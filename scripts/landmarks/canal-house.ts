@@ -61,6 +61,34 @@ export function windowRail(b: BuildingTools, F: FR, s: number, w: number, y0: nu
   if (o.rings) for (let k = 0; k < Math.round(w / 0.2); k++) ringSlab(b, F.f, s - w / 2 + 0.1 + 0.2 * k, y0 + 0.12, 0.05, 0.075, 0.02, col, out + 0.01, 8);
 }
 
+/** A raking bracket under a balcony or oriel, its top at `y`: three steps running out from the wall. */
+function bracket(b: BuildingTools, F: FR, s: number, y: number, h: number, d: number, col: Col) {
+  for (let k = 0; k < 3; k++) slab(b, F.f, s, y - h * (k + 1) / 3, 0.13, h / 3, d * (1 - k / 3), col, 0);
+}
+/** One balcony: a canted slab on a moulded foot, its rail round three sides. `d` how far it stands out. */
+export function cantedBalcony(b: BuildingTools, F: FR, s: number, w: number, y: number, d: number, c: {slab: Col; rail: Col}, o: {foot?: number; h?: number; bars?: number} = {}) {
+  const foot = o.foot ?? 0.35, h = o.h ?? 0.9, cut = Math.min(0.45, d * 0.6);
+  slab(b, F.f, s, y - 0.14, w, 0.14, d - cut, c.slab, 0); slab(b, F.f, s, y - 0.14, w - 2 * cut, 0.14, cut, c.slab, d - cut);
+  slab(b, F.f, s, y - 0.24, w - cut, 0.1, d * 0.7, c.slab, 0); for (const e of [-1, 1]) bracket(b, F, s + e * (w / 2 - cut - 0.1), y - 0.24, foot, d * 0.75, c.slab);
+  windowRail(b, F, s, w - 2 * cut, y + 0.06, h - 0.1, c.rail, {out: d - 0.08, bars: o.bars ?? Math.round((w - 2 * cut) / 0.16)});
+  for (const e of [-1, 1]) { const n = Math.max(2, Math.round(d / 0.2)); for (let k = 0; k < n; k++) slab(b, F.f, s + e * (w / 2 - 0.04 - (k > n - 3 ? cut * (k - n + 3) / 3 : 0)), y, 0.022, h, 0.022, c.rail, 0.03 + (d - 0.14) * k / n); slab(b, F.f, s + e * (w / 2 - 0.04), y + h - 0.04, 0.035, 0.035, d - cut, c.rail, 0); }
+}
+/** A wooden oriel over one storey: a foot, a panelled breast, `n` lights between posts, a lid. */
+export function oriel(b: BuildingTools, F: FR, s: number, w: number, y: [number, number], d: number, c: {wood: Col; frame: Col; dark: Col}, o: {breast?: number; n?: number; foot?: number} = {}) {
+  const breast = o.breast ?? 0.7, n = o.n ?? 3, foot = o.foot ?? 0.5, y0 = y[0] - breast, p = w / n;
+  slab(b, F.f, s, y0 - 0.12, w - 0.16, 0.12, d - 0.1, c.wood, 0); for (const e of [-1, 1]) bracket(b, F, s + e * (w / 2 - 0.35), y0 - 0.12, foot, d * 0.75, c.wood);
+  slab(b, F.f, s, y0, w, breast, d, c.wood, 0); slab(b, F.f, s, y[0], w - 0.12, y[1] - y[0], d - 0.08, c.dark, 0);
+  for (let k = 0; k <= n; k++) slab(b, F.f, s - w / 2 + 0.05 + (w - 0.1) * k / n, y[0], 0.1, y[1] - y[0], d, c.frame, 0);
+  if (n > 1) for (let k = 0; k < n; k++) slab(b, F.f, s - w / 2 + p * (k + 0.5), y[0] + (y[1] - y[0]) * 0.7, p - 0.1, 0.06, d - 0.03, c.frame, 0);
+  slab(b, F.f, s, y[1], w + 0.16, 0.16, d + 0.1, c.wood, 0);
+}
+/** A round-headed opening drawn on the wall: the dark mouth and its ring of stone or brick, `r` its half width, springing at `y`. */
+export function archMouth(b: BuildingTools, F: FR, s: number, y0: number, y: number, r: number, c: {ring: Col; dark: Col}, o: {band?: number; out?: number} = {}) {
+  const band = o.band ?? 0.2, out = o.out ?? 0.07, half = (q: number, n = 12) => Array.from({length: n + 1}, (_, i): [number, number] => [q * Math.cos(Math.PI * i / n), q * Math.sin(Math.PI * i / n)]);
+  poly(b, F.f, s, y, [[r, y0 - y], ...half(r), [-r, y0 - y]], 0.04, c.dark, 0);
+  poly(b, F.f, s, y, [...half(r + band), ...half(r).reverse()], out, c.ring, 0);
+}
+
 type Surface = {type: string; rings: number[][][]};
 export type RowSource = {surfaces: Surface[]; nativeRings: number[][][]; surfacePand: number[]};
 /** A crowstep gable in one outline, cap stones on its steps, its lights on the face. */
