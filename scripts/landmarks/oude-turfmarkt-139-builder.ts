@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, poly, slab} from './nearbar-kit';
-import {neckGable} from './neck-gable';
+import {corniceRun, scrollNeckGable} from './canal-gables';
 import {roofPrism} from './roof-prism-kit';
 import {capRoofsUnderFronts, clipHalf, frontCoords, type FrontZone, type Ring3} from '../../src/canalRecall/landmarks/frontZones';
 import {chordLength, frameAt, makeFrontKit, type Chord, type Col, type FrontKit, type Sec} from './street-front-kit';
@@ -297,41 +297,47 @@ function houses(K: FrontKit, b: BuildingTools) {
     slab(b, fH, m, 3.55, h.s1 - h.s0, 0.25, 0.1, 'gold');
     bellGable(K, b, h, 15.0, 17.6, h.wall);
   }
-  // 2. neck gable, dark brick (5784)
+  // 2. the scrolled neck gable, dark brick (5784); this and the next read off TMX7316010203-001975_pano_0000_001297 and _001299 (January 2021)
   {
-    const h: House = {s0: 5.6, s1: 11.9, wall: 'greyBrick'}, AX = [6.65, 8.75, 10.85];
-    const S = K.sec(HOUSES, h.s0, h.s1, 0, 14.4, h.wall);
-    for (const s of AX) K.opening(S, s, 0.25, 1.0, 0.85, {back: 'dark', frame: 'white', depth: 0.14});
-    K.opening(S, AX[0], 1.7, 1.0, 3.5, {back: 'dark', frame: 'white', bars: [2.55], depth: 0.22});
-    for (const s of AX.slice(1)) K.opening(S, s, 1.9, 1.2, 3.4, {cols: 2, rows: 4, frame: 'white', bars: [2.2]});
+    const h: House = {s0: 5.6, s1: 11.9, wall: 'greyBrick'}, AX = [6.85, 8.75, 10.6], ax = AX[1];
+    const S = K.sec(HOUSES, h.s0, h.s1, 0, 13.65, h.wall);
+    for (const s of AX.slice(1)) K.opening(S, s, 0.1, 1.0, 0.7, {back: 'dark', frame: 'white', depth: 0.14});
+    K.opening(S, AX[0], 1.3, 1.05, 3.4, {back: 'dark', frame: 'white', bars: [2.45], depth: 0.22});
+    for (const s of AX.slice(1)) K.opening(S, s, 1.55, 1.2, 3.15, {cols: 3, rows: 5, frame: 'white'});
     for (const s of AX) {
-      K.opening(S, s, 6.2, 1.2, 2.4, {cols: 2, rows: 4, frame: 'white'});
-      K.opening(S, s, 9.5, 1.2, 1.9, {cols: 2, rows: 3, frame: 'white'});
-      K.opening(S, s, 12.5, 1.2, 1.4, {cols: 2, rows: 2, frame: 'white'});
+      K.opening(S, s, 5.65, 1.25, 2.25, {cols: 3, rows: 4, frame: 'white'});
+      K.opening(S, s, 8.8, 1.25, 1.85, {cols: 3, rows: 3, frame: 'white'});
     }
-    slab(b, fH, 8.75, 0, 3.6, 1.6, 1.2, 'stone');                                   // stoep with the stair
-    neckGable(b, fH, {x0: h.s0 + 0.05, x1: h.s1 - 0.05, axis: 8.75, neckHalf: 1.3, shoulderY: 14.4, clawTopY: 15.5, corniceY: 16.9, corniceH: 0.28,
-      corniceHalf: 1.55, apexY: 17.7, thick: 0.45, crown: 'segment', footScroll: false}, {wall: h.wall, trim: 'gold', neck: h.wall});
-    slab(b, fH, 8.75, 14.7, 1.15, 1.1, 0.06, 'glass');
-    slab(b, fH, (h.s0 + h.s1) / 2, 14.15, h.s1 - h.s0 - 0.1, 0.25, 0.14, 'gold');
+    for (const s of [AX[0], AX[2]]) K.opening(S, s, 11.7, 1.25, 1.25, {cols: 4, rows: 3, frame: 'white'});
+    K.opening(S, ax, 11.4, 1.2, 1.6, {back: 'green', frame: 'white', cols: 2});   // the hoist hatch
+    slab(b, fH, 7.1, 0, 2.6, 1.2, 1.2, 'stone');                                   // stoep with the stair
+    scrollNeckGable(b, fH, {x0: h.s0 + 0.03, x1: h.s1 - 0.03, axis: ax, neckHalf: 1.2, shoulderY: 13.65, clawTopY: 16.05, corniceY: 16.4, corniceH: 0.24, corniceHalf: 1.42, apexY: 17.35, crown: 'segment', thick: 0.45},
+      {flush: true, brick: h.wall, stone: 'gold', frame: 'white', scroll: 0.32, wingTop: 0.24, crownHalf: 1.0, shell: true, lights: [{s: ax, w: 1.0, y: [13.85, 14.95], cols: 1, sill: 'gold'}]});
+    slab(b, fH, ax, 15.55, 0.22, 0.24, 0.8, 'gold', 0);
   }
-  // 3. Vingboons' pilaster neck gable (5785): white cornices on every storey, the ornate white top
+  // 3. Vingboons' pilaster neck gable (5785): the white base, entablatures over both orders, the festoon panels, the attic with
+  // its lights, the neck between scrolled wings with the framed oval light, the two cornices and the pediment
   {
-    const h: House = {s0: 11.9, s1: 18.3, wall: 'greyBrick'}, AX = [13.0, 15.1, 17.2];
-    const S = K.sec(HOUSES, h.s0, h.s1, 0, 13.6, h.wall);
-    K.opening(S, AX[2], 1.4, 1.0, 3.1, {back: 'dark', frame: 'white', depth: 0.22});
-    for (const s of AX.slice(0, 2)) K.opening(S, s, 1.4, 1.25, 3.2, {cols: 2, rows: 4, frame: 'white'});
+    const h: House = {s0: 11.9, s1: 18.3, wall: 'greyBrick'}, AX = [13.0, 15.1, 17.2], ax = AX[1], m = (h.s0 + h.s1) / 2, W = h.s1 - h.s0 - 0.1;
+    const base = K.sec(HOUSES, h.s0, h.s1, 0, 1.9, 'gold');
+    K.opening(base, AX[0], 0.05, 1.3, 1.7, {back: 'dark', frame: 'white', depth: 0.3, cols: 2, rise: 0.2});
+    K.opening(base, 14.75, 0.7, 0.5, 0.8, {back: 'dark', frame: 'white', depth: 0.2});
+    const S = K.sec(HOUSES, h.s0, h.s1, 1.9, 14.0, h.wall);
+    K.opening(S, AX[2], 2.05, 1.2, 3.9, {back: 'dark', frame: 'white', depth: 0.22, bars: [2.6]});
+    for (const s of AX.slice(0, 2)) K.opening(S, s, 2.75, 1.35, 3.2, {cols: 4, rows: 5, frame: 'white'});
     for (const s of AX) {
-      K.opening(S, s, 6.2, 1.25, 2.2, {cols: 2, rows: 3, frame: 'white'});
-      K.opening(S, s, 9.4, 1.25, 2.0, {cols: 2, rows: 3, frame: 'white'});
+      K.opening(S, s, 7.35, 1.35, 2.05, {cols: 4, rows: 4, frame: 'white'});
+      K.opening(S, s, 10.65, 1.35, 1.65, {cols: 4, rows: 3, frame: 'white'});
+      slab(b, fH, s, 9.55, 1.45, 0.95, 0.07, 'gold', 0);                             // festoon panels
     }
-    for (const y of [5.2, 8.6, 11.7]) slab(b, fH, (h.s0 + h.s1) / 2, y, h.s1 - h.s0 - 0.1, 0.35, 0.18, 'gold');
-    for (const s of [h.s0 + 0.3, 14.05, 16.15, h.s1 - 0.3]) slab(b, fH, s, 5.55, 0.35, 6.1, 0.12, 'gold');   // pilasters
-    slab(b, fH, 15.1, 0, 4.5, 1.4, 1.3, 'stone');
-    neckGable(b, fH, {x0: h.s0 + 0.05, x1: h.s1 - 0.05, axis: 15.1, neckHalf: 1.7, shoulderY: 13.6, clawTopY: 14.9, corniceY: 16.9, corniceH: 0.35,
-      corniceHalf: 2.0, apexY: 17.9, thick: 0.45, crown: 'segment', footScroll: false}, {wall: h.wall, trim: 'gold', neck: h.wall});
-    for (const s of [14.4, 15.8]) slab(b, fH, s, 14.1, 0.8, 1.3, 0.06, 'glass');
-    slab(b, fH, 15.1, 12.2, 4.8, 1.3, 0.1, 'gold');                                // carved frieze under the neck
+    for (const [y, hh, d] of [[6.1, 0.75, 0.1], [6.9, 0.22, 0.26], [12.45, 0.4, 0.1], [12.85, 0.2, 0.24], [13.72, 0.24, 0.3]]) slab(b, fH, m, y, W, hh, d, 'gold', 0);
+    slab(b, fH, AX[2] + 0.1, 0, 2.0, 1.95, 1.3, 'stone', 0);                         // the stoop before the door
+    scrollNeckGable(b, fH, {x0: h.s0 + 0.03, x1: h.s1 - 0.03, axis: ax, neckHalf: 1.45, shoulderY: 14.9, clawTopY: 18.0, corniceY: 19.15, corniceH: 0.28, corniceHalf: 1.68, apexY: 20.2, crown: 'triangle', thick: 0.45},
+      {flush: true, brick: h.wall, stone: 'gold', frame: 'white', footY: 14.0, scroll: 0.4, wingTop: 0.3, tympanum: h.wall,
+        lights: [{s: ax, w: 1.5, y: [14.05, 15.1], cols: 2, sill: 'gold'}, {s: AX[0] + 0.1, w: 0.55, y: [14.05, 14.65]}, {s: AX[2] - 0.1, w: 0.55, y: [14.05, 14.65]},
+          {s: ax, w: 0.55, y: [16.45, 17.15], head: 'oval', ring: {w: 0.4, c: 'gold'}}]});
+    slab(b, fH, ax, 18.75, 2.95, 0.3, 0.06, 'gold', 0);
+    corniceRun(b, fH, ax - 1.5, ax + 1.5, 18.2, 0.34, 0.2, 'gold');
   }
   // 4. the 1884 neo-renaissance front (5786): red brick with white bands, sunburst fans, stepped gable
   {

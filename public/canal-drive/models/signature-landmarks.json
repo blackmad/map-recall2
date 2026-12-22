@@ -91273,7 +91273,7 @@
           4.89341787,
           52.36856306
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -4.7683716530855236e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -91284,8 +91284,8 @@
         "depthMetres": 101.03506469726562,
         "depthCoverage": 1.0093413056669893
       },
-      "triangles": 27859,
-      "bytes": 388712,
+      "triangles": 30992,
+      "bytes": 422432,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "19007b54b0636c4b",
@@ -256195,7 +256195,7 @@
         "max": [
           21.940279006958008,
           19.200000762939453,
-          11.187273979187012
+          11.552248001098633
         ]
       },
       "placement": {
@@ -256211,11 +256211,11 @@
       "extent": {
         "widthMetres": 41.32444190979004,
         "heightMetres": 19.200000762939453,
-        "depthMetres": 27.306273460388184,
-        "depthCoverage": 0.6725683118322212
+        "depthMetres": 27.671247482299805,
+        "depthCoverage": 0.6815578197610789
       },
-      "triangles": 8363,
-      "bytes": 128636,
+      "triangles": 12135,
+      "bytes": 166008,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "8872c72288f75f9f",
@@ -257165,9 +257165,9 @@
           -20.53427505493164
         ],
         "max": [
-          15.158600807189941,
-          18.68130874633789,
-          18.421436309814453
+          15.163843154907227,
+          19.049999237060547,
+          18.421459197998047
         ]
       },
       "placement": {
@@ -257181,13 +257181,13 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 38.955711364746094,
-        "heightMetres": 18.68130874633789,
-        "depthMetres": 25.352975845336914,
-        "depthCoverage": 1.0060704700530523
+        "widthMetres": 38.95573425292969,
+        "heightMetres": 19.049999237060547,
+        "depthMetres": 25.3582181930542,
+        "depthCoverage": 1.006278499724373
       },
-      "triangles": 5325,
-      "bytes": 88684,
+      "triangles": 8232,
+      "bytes": 113264,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "eda7afb163c8f553",
@@ -293920,7 +293920,7 @@
           -4.240856170654297
         ],
         "max": [
-          11.365777015686035,
+          11.365772247314453,
           19.600000381469727,
           30.783000946044922
         ]
@@ -293930,7 +293930,7 @@
           4.88447895,
           52.37359751
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -2.3841858265427618e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -293938,11 +293938,11 @@
       "extent": {
         "widthMetres": 35.02385711669922,
         "heightMetres": 19.600000405311583,
-        "depthMetres": 28.413777351379395,
-        "depthCoverage": 0.8381645236395102
+        "depthMetres": 28.413772583007812,
+        "depthCoverage": 0.8381643829795815
       },
-      "triangles": 9210,
-      "bytes": 143156,
+      "triangles": 11445,
+      "bytes": 164676,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "04b0480edce490ea",
@@ -295097,7 +295097,7 @@
           4.89323849,
           52.3786959
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -2.3841858265427618e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -295108,8 +295108,8 @@
         "depthMetres": 67.10735893249512,
         "depthCoverage": 0.9007699185569814
       },
-      "triangles": 19714,
-      "bytes": 285228,
+      "triangles": 22329,
+      "bytes": 314232,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "2df5889edf125424",
@@ -298364,7 +298364,7 @@
           4.88850377,
           52.37384282
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -2.3841858265427618e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -298375,8 +298375,8 @@
         "depthMetres": 31.91278839111328,
         "depthCoverage": 0.4341875971580038
       },
-      "triangles": 13880,
-      "bytes": 209516,
+      "triangles": 15558,
+      "bytes": 226920,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "7dd71b50b9a71ee7",
@@ -298986,10 +298986,10 @@
         "min": [
           -63.59437561035156,
           -1.4305114426349519e-8,
-          -54.410430908203125
+          -54.41042709350586
         ],
         "max": [
-          10.000389099121094,
+          10.000385284423828,
           22.450000762939453,
           7.568258285522461
         ]
@@ -298999,19 +298999,19 @@
           4.90683351,
           52.37294934
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.4305114426349519e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 73.59476470947266,
+        "widthMetres": 73.59476089477539,
         "heightMetres": 22.45000077724457,
-        "depthMetres": 61.978689193725586,
-        "depthCoverage": 0.8455482836797488
+        "depthMetres": 61.97868537902832,
+        "depthCoverage": 0.8455482316374942
       },
-      "triangles": 20263,
-      "bytes": 286328,
+      "triangles": 22286,
+      "bytes": 305792,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "2f6fdaff7f1b7015",
@@ -303791,8 +303791,8 @@
         "depthMetres": 46.611778259277344,
         "depthCoverage": 1.0067338716906555
       },
-      "triangles": 13508,
-      "bytes": 193476,
+      "triangles": 14257,
+      "bytes": 202516,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "93fe8728e5134c17",
