@@ -55,7 +55,7 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
   }
   // The window: what the shop puts at the glass, bay by bay.
   for (const [b, [x0, x1]] of room.bays.entries()) {
-    const bw = x1 - x0; if (bw < 0.7) continue;
+    const bw = x1 - x0; if (bw < 0.7 || !win.ids.length) continue;
     // A deck at the sill carries it, so nothing hides below the glass; stools stand on the floor.
     const z = win.deck ? Math.max(0, Math.min(0.75, room.sill - 0.02)) : 0;
     if (z > 0.08) put('any-deck', (x0 + x1) / 2, D - wd - 0.18, 0, { sx: bw, sy: wd + 0.16, sz: z });

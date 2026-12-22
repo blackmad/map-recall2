@@ -40,7 +40,14 @@ const TRADE_OF: Readonly<Record<string, Kind>> = { shoes: 'shoes', sports: 'spor
   butcher: 'butcher', fishmonger: 'fishmonger', deli: 'deli', nuts: 'deli', stach: 'deli', wineShop: 'wineShop', gallgall: 'wineShop', grapedistrict: 'wineShop',
   minimarket: 'grocery', ah: 'grocery', jumbo: 'grocery', dirk: 'grocery', lidl: 'grocery', aldi: 'grocery', vomar: 'grocery', spar: 'grocery', supermarket: 'grocery', organic: 'grocery', toko: 'toko', greengrocer: 'greengrocer',
   fastCasual: 'takeaway', subway: 'takeaway', burgerKing: 'takeaway', mcdonalds: 'takeaway', salsaShop: 'takeaway', wokToWalk: 'takeaway', saladBar: 'takeaway', nyp: 'takeaway', dominos: 'takeaway', snackbar: 'takeaway', frites: 'takeaway',
-  doner: 'doner', febo: 'snackWall', gelato: 'iceCream', ijscuypje: 'iceCream', waffle: 'iceCream', wakuli: 'cafe', cafecito: 'cafe', anneMax: 'cafe', joeJuice: 'cafe', breakfastClub: 'cafe', pancake: 'restaurant', duck: 'restaurant',
+  doner: 'doner', febo: 'snackWall', gelato: 'iceCream', ijscuypje: 'iceCream', waffle: 'iceCream', wakuli: 'cafe', cafecito: 'cafe', anneMax: 'cafe', joeJuice: 'cafe', breakfastClub: 'cafe', pancake: 'restaurant', duck: 'souvenir',
+  souvenir: 'souvenir', toyShop: 'toys', toys: 'toys', daycare: 'daycare', books: 'books', stationery: 'cards', bruna: 'cards', primera: 'cards', recordShop: 'records', musicStore: 'records',
+  famGoods: 'variety', variety: 'variety', hema: 'variety', action: 'variety', blokker: 'variety',
+  furnishing: 'furniture', homeShop: 'furniture', leenBakker: 'furniture', jysk: 'furniture', kwantum: 'furniture', carpet: 'furniture', bedroom: 'bedroom', lighting: 'lighting', hardware: 'hardware', locksmith: 'hardware', heating: 'hardware', laundry: 'laundry',
+  jeweller: 'jeweller', luggage: 'boutique', opticien: 'optician', optician: 'optician', phone: 'phone', kpn: 'phone', odido: 'phone', electronics: 'electronics', appliance: 'electronics', gallery: 'gallery', casino: 'arcade',
+  bike: 'bikes', garage: 'garage', fitness: 'gym', yoga: 'gym', florist: 'florist', petShop: 'petShop', petshop: 'petShop', veterinary: 'practice', exchange: 'office', moneyTransfer: 'office',
+  apotheek: 'pharmacy', benu: 'pharmacy', serviceApotheek: 'pharmacy', drugstore: 'drugstore', kruidvat: 'drugstore', etos: 'drugstore', hb: 'drugstore', vanharen: 'shoes', tailor: 'tailor', tattoo: 'tattoo',
+  coffeeshop: 'coffeeshop', smartshop: 'tobacco', tobacco: 'tobacco', cigo: 'tobacco', vape: 'tobacco', redLight: 'redLight', erotic: 'boutique', vacant: 'vacant',
 };
 export const tradeOfArchetype = (arch: string): Kind | null => TRADE_OF[arch] ?? null;
 

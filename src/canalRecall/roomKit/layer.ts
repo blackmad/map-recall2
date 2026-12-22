@@ -15,7 +15,9 @@ import type { KitRoom } from './slots.js';
 export const NEAR_M = 9, MID_M = 22, FAR_M = 140;
 /** Rooms change level with this much slack, so a rider on the line does not flicker between two. */
 const SLACK_M = 1.5;
-const PALETTE_ROWS = 256;
+const PALETTE_ROWS = 1024;
+/** Meshes made in one frame at most: a street that comes into view with thirty new ones would hold the frame up. */
+const NEW_MESHES = 6;
 
 const VERTEX = /* glsl */`
 attribute vec4 packN; attribute vec4 packC; attribute float row;
@@ -175,9 +177,17 @@ export class RoomKitLayer {
     }).catch(e => { this.packs.set(trade, 'failed'); console.warn(`room kit: ${trade} unavailable`, e); });
   }
   get loading(): boolean { return [...this.packs.values()].includes('loading'); }
+  /** Compile the kit's programs while the ride loads, not in the first frame that shows a shop. */
+  warm(renderer: any, camera: any): void {
+    const spare = this.instanced(new this.THREE.BufferGeometry(), this.material, 'warm', true), held = [this.shell, this.shadow, this.glass, spare].map(b => { const v = b.mesh.visible; b.mesh.visible = true; return v; });
+    renderer.compile(this.root, camera);
+    [this.shell, this.shadow, this.glass, spare].forEach((b, i) => { b.mesh.visible = held[i]; }); this.root.remove(spare.mesh); spare.mesh.geometry.dispose();
+  }
+  private made = 0;
   private batch(id: string, level: number): Batch | null {
     const key = `${id}#${level}`, held = this.batches.get(key); if (held) return held;
     const at = this.module.get(id); if (!at) return null;
+    if (this.made++ >= NEW_MESHES) { this.dirty = true; this.opts.repaint(); return this.batches.get(`${id}#2`) ?? this.batches.get(`${id}#1`) ?? this.batches.get(`${id}#0`) ?? null; }
     const THREE = this.THREE, l = at.m.levels[level], g = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(new Int16Array(at.pack.buffer, l.v, l.vn * 6), 6), bytes = new Int8Array(at.pack.buffer, l.v, l.vn * 12), ubytes = new Uint8Array(at.pack.buffer, l.v, l.vn * 12);
     g.setAttribute('position', new THREE.InterleavedBufferAttribute(ib, 3, 0, false));
     // The normal's and colour's bytes share the vertex: own small arrays, as three.js wants one type per buffer.
@@ -213,7 +223,7 @@ export class RoomKitLayer {
   }
   private fill(list: Placed[]): void {
     const t0 = performance.now(), THREE = this.THREE, all = [this.shell, this.shadow, this.glass, ...this.batches.values()];
-    for (const b of all) b.used = 0;
+    for (const b of all) b.used = 0; this.made = 0;
     const levels = [0, 0, 0];
     const add = (b: Batch, row: number, e: number[]): void => {
       if (b.used >= b.mesh.instanceMatrix.count) {

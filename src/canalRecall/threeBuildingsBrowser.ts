@@ -2970,6 +2970,7 @@ export class ThreeBuildings {
         base: 'room-kit', nearM: isTouchPointer(window as never) ? 6 : undefined, repaint: () => this.map.triggerRepaint(),
         liftOf: (chunk, id) => { const entry = this.chunks.get(chunk); return !entry || this.hidden.has(id) || entry.lift?.pending.has(id) ? undefined : entry.lift?.applied.get(id) ?? 0; },
       });
+      this.roomKit.warm(renderer, camera);
     }
     if (this.roomKit) scene.add(this.roomKit.root);
     // CPU copies are freed after upload, so a restored context needs fresh meshes: the shared frame calls

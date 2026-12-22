@@ -163,7 +163,7 @@ export class KitMesh {
     return this.loft(profile.map(([r, z]) => Array.from({ length: n }, (_, k) => { const a = k / n * Math.PI * 2; return [x + r * Math.cos(a), y + r * Math.sin(a), z] as V3; })), c, { cap0: o.cap0, cap1: o.cap1 ?? true });
   }
   ball(x: number, y: number, z: number, r: number, c: Paint, o: { sx?: number; sy?: number; sz?: number } = {}): this {
-    const h = this.lod === 0 ? (r < 0.03 ? 3 : 7) : this.lod === 1 ? 3 : 2, n = r < 0.03 ? [5, 4, 3][this.lod] : this.seg(r), rings: V3[][] = [];
+    const h = this.lod === 0 ? (r < 0.03 ? 3 : r < 0.07 ? 4 : r < 0.12 ? 5 : 7) : this.lod === 1 ? 3 : 2, n = r < 0.03 ? [5, 4, 3][this.lod] : this.seg(r), rings: V3[][] = [];
     for (let i = 0; i <= h; i++) { const t = -Math.PI / 2 + Math.PI * i / h; rings.push(Array.from({ length: n }, (_, k) => { const a = k / n * Math.PI * 2; return [x + r * (o.sx ?? 1) * Math.cos(t) * Math.cos(a), y + r * (o.sy ?? 1) * Math.cos(t) * Math.sin(a), z + r * (o.sz ?? 1) * Math.sin(t)] as V3; })); }
     return this.loft(rings, c);
   }
