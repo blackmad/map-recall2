@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Leafier trees, each kind in its own shape",
+      "text": "The trees along the streets and in the parks now have crowns of leaves with sky between them, on a real trunk and branches. Fourteen kinds have their own shape: the tall open elm of the canals, the broad plane with its pale trunk, round limes, slim poplars, white birches, weeping willows and more. Height and kind come from the city's own tree list.",
+      "where": [
+        4.90103,
+        52.37436
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-geldersekade-before.jpg",
+          "alt": "Canal street with smooth faceted green balls for trees",
+          "caption": "Geldersekade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-geldersekade-after.jpg",
+          "alt": "The same canal street under tall elms with leafy crowns",
+          "caption": "Geldersekade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-vondelpark-before.jpg",
+          "alt": "Park path between trees with faceted crowns on thin poles",
+          "caption": "Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-leafy-trees-vondelpark-after.jpg",
+          "alt": "The same park path under leafy planes with pale trunks and branches",
+          "caption": "Vondelpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Bakery Cafe Mensink is black again",
       "text": "The corner of Kinkerstraat and Bilderdijkstraat had a dusty-pink shop storey. Street photos from June 2025 show Bakery Cafe Mensink's black front wrapping both streets, so the corner is now painted black. The black awnings and the BAKERY CAFE MENSINK sign are still to come.",
       "where": [
