@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   dealOrder, decodeCorners, directions, gradeFor, localWay, metresBetween, nextHelp, pickStand, sayDirections, sayLocalWay,
-  seededRandom, SHIFT_DOORS, shiftSummary, STANDS, streetWeights, warmthOf,
+  seededRandom, SHIFT_DOORS, shiftSummary, signPosts, STANDS, streetWeights, warmthOf,
   type DeliveryCornersFile, type Order, type RouteSample, type StreetKnowledge,
 } from './delivery.ts';
 
@@ -125,4 +125,12 @@ test('a shift sums its doors and the signs they earned', () => {
   ]);
   assert.deepEqual(summary, { doors: 2, signs: ['A'], riddenM: 1900 });
   assert.equal(pickStand({ lat: 52.3725, lng: 4.9 }, seededRandom(1)).name, 'Nieuwmarkt');
+});
+
+test('three streets that meet share one sign post, with every name on it', () => {
+  const door = corners.find(c => [c.a, c.b].includes('Tweede Boomdwarsstraat') && [c.a, c.b].includes('Lindenstraat'))!;
+  const posts = signPosts(corners, door, 60);
+  assert.ok(posts[0].names.includes('Tweede Boomdwarsstraat') && posts[0].names.includes('Lindenstraat'));
+  assert.equal(new Set(posts.map(p => `${p.lat},${p.lng}`)).size, posts.length);
+  for (const post of posts) assert.equal(new Set(post.names).size, post.names.length);
 });

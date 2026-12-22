@@ -13,7 +13,7 @@
  */
 import {
   dealOrder, decodeCorners, deliveryEnabled, directions, DELIVERY_CORNERS_FILE, gradeFor, localWay, metresBetween,
-  nextHelp, pickStand, sayDirections, sayLocalWay, seededRandom, SHIFT_DOORS, shiftSummary, streetWeights, warmthOf,
+  nextHelp, pickStand, sayDirections, sayLocalWay, seededRandom, SHIFT_DOORS, shiftSummary, signPosts, streetWeights, warmthOf,
   type Corner, type DeliveryCornersFile, type HelpStep, type Order, type OrderResult, type RouteSample, type Stand,
 } from './delivery';
 import { inkMap, signStrip, type ArrivalCardModel } from './arrivalCard';
@@ -32,8 +32,10 @@ const MAX_CORNER_SIGNS = 3;
 /** The customer steps out when the rider is this close; the stall stands at the first of these distances that has room. */
 const CUSTOMER_OUT_M = 110;
 const STALL_AHEAD_M = [13, 17, 22, 28];
+/** The customer stands this far ahead of where the bag is handed over, the door itself first. */
+const CUSTOMER_AHEAD_M = [13, 15, 17, 11, 20, 23];
 /** Sideways per metre ahead that a portrait phone still shows. */
-const STALL_VIEW = 0.3;
+const IN_VIEW = 0.3;
 /** The bag is handed over this close to the door: the ordinary finish ring (26 m) is across the street from it. */
 const HAND_OVER_M = 12;
 /** Seconds the customer's thanks stays on the ticket before the next bag. */
@@ -238,22 +240,22 @@ class GameDeliveryRuntime {
       this.vectorMap.setCamView?.('fps', false);
     }
     this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS);
-    round.stall = this._deliveryStall();
+    // A narrow street has no room for a stall on its pavement: then half on the kerb, as a real one would be.
+    round.stall = this._deliveryInView(this.player!, this.player!.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
   }
 
   /**
-   * The stall the bags come from: on a pavement ahead of the start, inside the first view of a portrait phone too (so a
-   * wide street puts it further on). A narrow street has no such room: then half on the kerb, as a real stall would be.
+   * The first place something can stand in view of a rider at `eye` looking along `heading`: at one of these distances
+   * ahead, a little to the right or else the left, never further aside than a portrait phone shows. The first of
+   * `rooms` that fits anywhere wins, so a narrow street gets a tighter place and not none.
    */
-  _deliveryStall(this: Self): ScenePlace | null {
-    const { x, y, angle } = this.player!;
-    for (const room of [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]) {
-      for (const aheadM of STALL_AHEAD_M) for (const hand of [1, -1]) for (let sideM = 3; sideM <= aheadM * STALL_VIEW; sideM += 0.5) {
-        const at = {
-          x: x + (Math.cos(angle) * aheadM - Math.sin(angle) * hand * sideM) * PIXELS_PER_METER,
-          y: y + (Math.sin(angle) * aheadM + Math.cos(angle) * hand * sideM) * PIXELS_PER_METER,
-        };
-        const place = this._deliveryStand(at, { ...room, toward: { x, y } });
+  _deliveryInView(this: Self, eye: Point, heading: number, aheads: readonly number[], fromSideM: number, rooms: ReadonlyArray<{ roadM: number; wallM: number }>): ScenePlace | null {
+    for (const room of rooms) for (const aheadM of aheads) for (const hand of [1, -1]) {
+      for (let sideM = fromSideM; sideM <= aheadM * IN_VIEW; sideM += 0.5) {
+        const place = this._deliveryStand({
+          x: eye.x + (Math.cos(heading) * aheadM - Math.sin(heading) * hand * sideM) * PIXELS_PER_METER,
+          y: eye.y + (Math.sin(heading) * aheadM + Math.cos(heading) * hand * sideM) * PIXELS_PER_METER,
+        }, { ...room, toward: eye });
         if (place) return place;
       }
     }
@@ -267,12 +269,13 @@ class GameDeliveryRuntime {
     if (round.waiting || !finish || !this.player || this.track.getDistanceToFinish(this.player.x, this.player.y) > CUSTOMER_OUT_M * PIXELS_PER_METER) return;
     round.waiting = true;
     const path = this.routePath ?? [];
-    // Where the rider comes from: the route a little before the door.
-    const from = [...path].reverse().find(p => Math.hypot(p.x - finish.x, p.y - finish.y) > 15 * PIXELS_PER_METER) ?? this.player;
+    // Where the bag changes hands, and the way the rider looks there: the customer stands in that view.
+    const from = pointBefore(path, finish, HAND_OVER_M * PIXELS_PER_METER) ?? this.player;
     const heading = Math.atan2(finish.y - from.y, finish.x - from.x);
-    const by = { side: heading + Math.PI / 5, toward: from };
-    // No pavement here (a quay, a shared street): at the edge of the carriageway.
-    const spot = this._deliverySpot(finish, { ...by, roadM: 0.4, wallM: 0.3 }) ?? this._deliverySpot(finish, { ...by, roadM: -0.8, wallM: 0.2 });
+    // After a real pavement, the edge of the carriageway (a quay), then the side of a lane from wall to wall (the Jordaan).
+    const lane = { roadM: -3, wallM: 0.2 };
+    const spot = this._deliveryInView(from, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane])
+      ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: from });
     round.atDoor = !!spot;
     this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: spot && { ...spot, look: round.results.length } });
   }
@@ -498,18 +501,14 @@ class GameDeliveryRuntime {
     if (!here) return;
     const road = this.track.getNearestRoad(player.x, player.y, player.angle);
     const current = (road && this.track.segments?.[road.segIdx]?.name) || '';
-    const near = corners
-      .map(corner => ({ corner, d: metresBetween(corner, here) }))
-      .filter(entry => entry.d <= CORNER_SIGN_M)
-      .sort((x, y) => x.d - y.d)
-      .slice(0, MAX_CORNER_SIGNS);
+    const near = signPosts(corners, here, CORNER_SIGN_M).slice(0, MAX_CORNER_SIGNS);
     const ctx = this.ctx;
     const height = this.viewport.mode === 'compact' ? 18 : 22;
-    for (const { corner } of near) {
-      const world = loader.latLngToWorld(corner.lat, corner.lng);
+    for (const post of near) {
+      const world = loader.latLngToWorld(post.lat, post.lng);
       const at = this.camera.worldToScreen(world.x, world.y);
       if (!at || at.offView || at.x < -40 || at.y < -40 || at.x > CANVAS_W + 40 || at.y > CANVAS_H + 40) continue;
-      const names = corner.a === current ? [corner.b] : corner.b === current ? [corner.a] : [corner.a, corner.b];
+      const names = post.names.filter(name => name !== current);
       let top = at.y - height * names.length - 14;
       for (const name of names) {
         const layout = enamelSignLayout(
@@ -611,6 +610,16 @@ class GameDeliveryRuntime {
 
 function deliveryPlace(order: Order): { id: string; name: string; lat: number; lng: number } {
   return { id: `delivery-${order.id}`, name: order.street, lat: order.lat, lng: order.lng };
+}
+
+/** Where a route is still `gapPx` (straight) from `end`: its own points can be a whole block apart. */
+function pointBefore(path: readonly Point[], end: Point, gapPx: number): Point | null {
+  for (let i = path.length - 1; i > 0; i--) {
+    const near = path[i], far = path[i - 1];
+    const a = Math.hypot(near.x - end.x, near.y - end.y), b = Math.hypot(far.x - end.x, far.y - end.y);
+    if (a < gapPx && b >= gapPx) { const t = (gapPx - a) / (b - a); return { x: near.x + (far.x - near.x) * t, y: near.y + (far.y - near.y) * t }; }
+  }
+  return null;
 }
 
 function pathLengthPx(path: readonly Point[]): number {

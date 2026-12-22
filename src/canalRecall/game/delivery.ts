@@ -413,3 +413,18 @@ export function pickStand(near: { lat: number; lng: number } | null, rand: () =>
   }
   return STANDS[Math.floor(rand() * STANDS.length) % STANDS.length];
 }
+
+export interface SignPost { lat: number; lng: number; names: string[] }
+
+/** The street-name posts within `reachM`, nearest first. Three streets that meet are three pairs at one point: one post. */
+export function signPosts(corners: readonly Corner[], here: { lat: number; lng: number }, reachM: number): SignPost[] {
+  const posts = new Map<string, SignPost>();
+  for (const corner of corners) {
+    if (metresBetween(corner, here) > reachM) continue;
+    const key = `${corner.lat},${corner.lng}`;
+    const post = posts.get(key);
+    if (!post) posts.set(key, { lat: corner.lat, lng: corner.lng, names: [corner.a, corner.b] });
+    else for (const name of [corner.a, corner.b]) if (!post.names.includes(name)) post.names.push(name);
+  }
+  return [...posts.values()].sort((x, y) => metresBetween(x, here) - metresBetween(y, here));
+}

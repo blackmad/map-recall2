@@ -1422,8 +1422,8 @@ export class GamePresentationRuntime {
       score: free || this._delivery ? null
         : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
       attempts: this.quizAttempts, rule: view.restrictionNote,
-      // The start's "Ride toward X" repeats the goal card beside it.
-      feedback: this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? '' : view.feedback,
+      // The start's "Ride toward X" repeats the goal card beside it; a delivery says it all on its ticket.
+      feedback: this._delivery || this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? '' : view.feedback,
       goal,
     });
     const key = JSON.stringify(model);

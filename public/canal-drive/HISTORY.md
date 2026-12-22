@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Delivery: one continuous shift (2026-12-22)
+
+David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found
+the door for you. Item 1 of the gameplay plan of 22 Dec (chosen on a card) replaces it, still behind `?delivery=1`; `&deliverySeed=N` repeats a shift.
+
+- **No screens between doors.** `deliveryRuntime.ts` loads into first person beside a stall (`deliveryScene/kit.ts`, `engine/deliveryLayer.ts`) with four
+  bags in the crate (`bikeHud.ts` `bikeCargoGeometry`). Each next bag is dealt and routed where the rider stands (10 to 90 ms), without a reload. One
+  arrival card after the fourth door.
+- **Directions are the game.** `localWay` (`delivery.ts`) names the two or three biggest streets the route follows or crosses, by how many corners a
+  street has, in at most 90 characters: "Along Utrechtsestraat, then cross Prinsengracht. It is off Keizersgracht." No distance, no needle, no route line.
+- **Help in steps, never spent:** the next turns in words, a 170 m circle on the minimap (off centre, so its middle is not the answer), the needle.
+  Only the needle costs the sign: the street is then filed as seen, not known. After it, H gives the words again.
+- **The door is a person.** They step out at 110 m, once the buildings there are loaded, and stand in view of where the bag changes hands (12 m): on the
+  pavement, else the edge of the carriageway, else the side of a lane. 16 of 16 doors placed in two test shifts; with pavement only, 5 of 8 Jordaan
+  doors had nobody. Without a place the finish marks the door as before.
+- **Corner signs:** the corner file has one entry per pair of streets, so where three meet the plates were drawn on top of each other and the address
+  itself could be hidden (Tweede Boomdwarsstraat at Lindenstraat). `signPosts` makes one post with all names.
+- The ticket is the riding screen's goal card (`_deliveryGoal`); the bag's heat, warmer/colder and the help strip with its costs are gone.
+
 ## The riding screen: one sign, one card (2026-12-22)
 
 David on a delivery round: "look at this fuckin' UI", and on the destination card "what is the mystery street?". About ten plates in as many
