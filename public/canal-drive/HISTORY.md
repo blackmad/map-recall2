@@ -13,6 +13,8 @@ split "Boutique", rework the butcher, deli, wine and book fronts.
   `chainRooms.test.ts` holds them to the chain table.
 - **Boutique split.** `scripts/retail-ground/build-boutique-split.ts --stage` moved 360 of 1,016 to what they sell, by name and source category
   (receipts in `data/retail-ground/boutique-split.json`). New rooms for children's clothes, second-hand, bags and lingerie (`trades/wear.ts`).
+- **MediaMarkt and Decathlon.** De Opgang's window bays stand 0.62 m before its entrances, so one shop had two rooms. Bays of a shop within 1 m in depth
+  (`BAY_STEP_M`, roomKit/slots.ts) share a room that starts at the inner line; both chains have their own goods, not an office.
 - **Tea, coffee and herbs.** 91 rows read as a deli; about 40 sell one thing. Two new rooms (`trades/brew.ts`: `teaShop` with tins and little drawers,
   `roastery` with bean silos and a drum roaster), and `CHAIN_ROOMS` sends each by the name on its board, checked against its OSM shop tag: Jacob Hooy, 't Zonnetje,
   Badeta; espresso bars, cheese shops and Holland & Barrett go to rooms that were there. The front stays the deli's; no template was added.

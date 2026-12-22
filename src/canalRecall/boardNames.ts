@@ -42,7 +42,11 @@ export function boardName(name: string, max = BOARD_MAX): string {
 /** Whether `name` is the business a staged sign word was made from. */
 export function isStagedFrom(name: string, staged: string): boolean {
   const want = letters(staged);
-  return !!want && (letters(signWord(name)) === want || letters(fullSignWord(name)) === want);
+  if (!want) return false;
+  const now = letters(signWord(name));
+  // An older stage stopped on a joining word (FLAVOURS OF); signWord now goes on to the next word, or stops before it.
+  const cut = staged.split(' '), stem = letters(trimEnd(cut).join(' '));
+  return now === want || letters(fullSignWord(name)) === want || (cut.length > 1 && DANGLING.test(cut[cut.length - 1]) && !!stem && (now === stem || now.startsWith(want)));
 }
 
 /** The better sign for a staged word whose business is called `name`, or null when it has nothing to add. */

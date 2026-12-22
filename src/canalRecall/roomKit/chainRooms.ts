@@ -20,6 +20,7 @@ export const CHAIN_ROOMS: Readonly<Record<string, ChainRoom>> = {
   kruidvat: c('#e3061f', '#ffffff', { look: 1, wall: '#f7f5f3', fixture: '#f1efec' }), etos: c('#0b4f9c', '#dfeaf2', { look: 1, wall: '#f5f7f8', fixture: '#eef0f0' }), 'holland-barrett': c('#005040', '#d9e2c8', { kind: 'drugstore', look: 0, wall: '#f3f1e6' }), 'holland-and-barrett': c('#005040', '#d9e2c8', { kind: 'drugstore', look: 0, wall: '#f3f1e6' }),
   benu: c('#103070', '#dfe6ee', { look: 1 }), 'service-apotheek': c('#002050', '#dfeaee', { look: 1 }),
   gamma: c('#003878', '#f2f2f0'), praxis: c('#f4c818', '#3a3e42'),
+  mediamarkt: { kind: 'electronics', look: 0, accent: '#d02020', accent2: '#3a3a40' }, decathlon: { kind: 'sports', look: 0 },
   // Filed under a trade whose goods they don't sell.
   'simon-meijssen': { kind: 'bakery' }, huisartsenpraktijk: { kind: 'practice' }, 'de-japanner': { kind: 'japanese' }, wagamama: { kind: 'japanese' },
   // The rows filed as a deli that sell one thing (OSM shop=tea, coffee, spices, health_food, 2026-12-22).

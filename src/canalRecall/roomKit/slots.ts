@@ -75,23 +75,34 @@ export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** 
 export const ROOM_MERGE_GAP_M = 2.2;
 /** ...in a hand-made building, whose bays are one shop's where no other shop stands between them, however wide its piers. */
 export const BAY_MERGE_GAP_M = 8;
+/** Window bays of such a shop that stand forward of its entrances by up to this much still look into its one room. */
+export const BAY_STEP_M = 1;
 
 export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
   const groups = new Map<string, RoomSlot[]>(), f = (v: number, k = 10): string => (Math.round(v * k) / k).toFixed(1);
-  for (const s of slots) { if (s.door) continue; const k = [s.id, s.key, f(s.e.nx), f(s.e.ny), f(s.e.x0 * s.e.nx + s.e.y0 * s.e.ny, 4), f(s.z0)].join('|'), l = groups.get(k); if (l) l.push(s); else groups.set(k, [s]); }
+  const off = (s: RoomSlot): number => s.e.x0 * s.e.nx + s.e.y0 * s.e.ny;
+  for (const s of slots) {
+    if (s.door) continue;
+    // A shop's bays in a hand-made building may step (a window bay, a set-back entrance, a window bay): one wall to its room.
+    const step = s.id.endsWith(':bay') && oneShopOn(), wall = [s.id, s.key, f(s.e.nx), f(s.e.ny)].join('|');
+    const near = step ? [...groups].find(([k, l]) => k.startsWith(`${wall}|`) && k.endsWith(`|${f(s.z0)}`) && l.every(o => Math.abs(off(o) - off(s)) <= BAY_STEP_M)) : undefined;
+    const k = near?.[0] ?? [wall, f(off(s), 4), f(s.z0)].join('|'), l = groups.get(k);
+    if (l) l.push(s); else groups.set(k, [s]);
+  }
   const out: KitRoom[] = [];
   for (const list of groups.values()) {
-    // Along-wall positions on the first slot's line.
-    const e = list[0].e, along = (s: RoomSlot, a: number): number => (s.e.x0 + s.e.ux * a - e.x0) * e.ux + (s.e.y0 + s.e.uy * a - e.y0) * e.uy;
+    // The room starts at the wall line furthest in; a bay standing before it loses that step from its depth. Along-wall
+    // positions on that line.
+    const inmost = list.reduce((a, b) => (off(b) < off(a) - 0.05 ? b : a)), e = inmost.e, lost = (s: RoomSlot): number => { const d = off(s) - off(inmost); return d > 0.05 ? d : 0; }, along = (s: RoomSlot, a: number): number => (s.e.x0 + s.e.ux * a - e.x0) * e.ux + (s.e.y0 + s.e.uy * a - e.y0) * e.uy;
     const bays = list.map(s => ({ s, c: [along(s, s.c0), along(s, s.c1)].sort((a, b) => a - b), r: [along(s, s.r0), along(s, s.r1)].sort((a, b) => a - b) })).sort((a, b) => a.c[0] - b.c[0]);
     let run: typeof bays = [];
     const flush = (): void => {
       if (!run.length) return;
       const lo = Math.min(...run.map(b => b.r[0])), hi = Math.max(...run.map(b => b.r[1]));
-      const fit = fitRoom(run.flatMap(b => (b.s.spans ?? [[b.s.r0, b.s.r1, b.s.depth] as DepthSpan]).map(([p, q, d]): DepthSpan => { const u = along(b.s, p), v = along(b.s, q); return [Math.min(u, v), Math.max(u, v), d]; })), lo, hi, KIT_DEPTH_M);
+      const fit = fitRoom(run.flatMap(b => (b.s.spans ?? [[b.s.r0, b.s.r1, b.s.depth] as DepthSpan]).map(([p, q, d]): DepthSpan => { const u = along(b.s, p), v = along(b.s, q); return [Math.min(u, v), Math.max(u, v), d - lost(b.s)]; })), lo, hi, KIT_DEPTH_M);
       // Bays that each have a room but none together (a corner cut between them) keep their own.
       if (!fit && run.length > 1) { const all = run; for (const b of all) { run = [b]; flush(); } return; }
-      const r0 = lo, r1 = hi, mid = (r0 + r1) / 2, D = fit?.depth ?? Math.min(...run.map(b => b.s.depth)), z0 = Math.min(...run.map(b => b.s.z0)), H = Math.max(...run.map(b => b.s.z1)) - z0;
+      const r0 = lo, r1 = hi, mid = (r0 + r1) / 2, D = fit?.depth ?? Math.min(...run.map(b => b.s.depth - lost(b.s))), z0 = Math.min(...run.map(b => b.s.z0)), H = Math.max(...run.map(b => b.s.z1)) - z0;
       // Kit x is y (out) crossed with z (up); it may run against the wall's own direction.
       const ax: [number, number] = [e.ny, -e.nx], s = ax[0] * e.ux + ax[1] * e.uy < 0 ? -1 : 1;
       out.push({ id: run[0].s.id, key: run[0].s.key, trade: run[0].s.trade, seed: run[0].s.seed, at: [e.x0 + e.ux * mid - e.nx * D, e.y0 + e.uy * mid - e.ny * D], ax, ay: [e.nx, e.ny], z0, W: r1 - r0, D, H, ...(fit && (fit.tl || fit.tr) ? { tl: s > 0 ? fit.tl : fit.tr, tr: s > 0 ? fit.tr : fit.tl } : {}), sill: Math.max(...run.map(b => b.s.sill)),

@@ -91,4 +91,10 @@ test('a hand-made building: one room behind a shop\'s bays however wide the pier
   assert.equal(none.length, 0); assert.equal(room.W, 11); assert.equal(room.bays.length, 3);
   assert.equal(roomsOfSlots([at(0, 2), at(3, 5, { key: 'other' }), at(6, 8)]).length, 3);
   assert.equal(roomsOfSlots([at(0, 2), at(2 + BAY_MERGE_GAP_M + 1, 14)]).length, 2);
+  // De Opgang's MediaMarkt: window bays, and entrances 0.62 m further in between them. One room, starting at the inner line.
+  const e = slot().e, back = (d: number): RoomSlot['e'] => ({ ...e, x0: e.x0 - e.nx * d, y0: e.y0 - e.ny * d });
+  const [one, ...others] = roomsOfSlots([at(0, 4), at(5, 7, { e: back(0.62) }), at(8, 12), at(13, 15, { e: back(0.62) })]), [flat] = roomsOfSlots([at(0, 4), at(5, 15)]);
+  assert.equal(others.length, 0); assert.equal(one.W, 15); assert.equal(one.bays.length, 4);
+  assert.ok(Math.abs(flat.D - one.D - 0.62) < 1e-9, 'the back wall stays where it was');
+  assert.equal(roomsOfSlots([at(0, 4), at(5, 7, { e: back(1.4) })]).length, 2, 'a wall further back is another front');
 });

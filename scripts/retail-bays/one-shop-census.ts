@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import { bayFronts, type BayFrontIn, type BayPiece } from '../../src/canalRecall/retailBays/mesh.ts';
 import type { RetailBaysExtract } from '../../src/canalRecall/retailBays/types.ts';
-import { BAY_MERGE_GAP_M } from '../../src/canalRecall/roomKit/slots.ts';
+import { BAY_MERGE_GAP_M, BAY_STEP_M } from '../../src/canalRecall/roomKit/slots.ts';
 
 type Shops = { templates: string[]; buildings: Record<string, [number, number, number, string?]>; units?: Record<string, Array<[number, number, number, number, number, string?]>> };
 const read = <T>(f: string): T => JSON.parse(fs.readFileSync(`public/data/extracts/amsterdam/${f}.json`, 'utf8')) as T;
@@ -23,7 +23,9 @@ export function shopRuns(): ShopRun[] {
     const front: BayFrontIn = { template: x.templates[b[0]], at: [b[1], b[2]], ...(b[3] ? { word: b[3] } : {}), ...(units ? { units } : {}) };
     const lines = new Map<string, BayPiece[]>();
     for (const p of bayFronts(list, front, { lng: b[1], lat: b[2] })) {
-      const { x0, y0, nx, ny } = p.edge, k = [nx.toFixed(1), ny.toFixed(1), Math.round((x0 * nx + y0 * ny) * 2)].join('|');
+      const { x0, y0, nx, ny } = p.edge, off = x0 * nx + y0 * ny, dir = [nx.toFixed(1), ny.toFixed(1)].join('|');
+      // Set-back entrances between the windows are the same front (roomKit/slots.ts BAY_STEP_M).
+      const k = [...lines].find(([key, l]) => key.startsWith(`${dir}|`) && l.every(q => Math.abs(q.edge.x0 * q.edge.nx + q.edge.y0 * q.edge.ny - off) <= BAY_STEP_M))?.[0] ?? `${dir}|${off.toFixed(2)}`;
       (lines.get(k) ?? lines.set(k, []).get(k)!).push(p);
     }
     for (const line of lines.values()) {
