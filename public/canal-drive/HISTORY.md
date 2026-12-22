@@ -1,5 +1,9 @@
 # Canal Recall — what is built
 
+## Jan Evertsenstraat 7-41, the row by Fort Negen (2026-12-22)
+
+- **The row David missed** ("seems like we missed the part by fort negen?"): the block face, held out of #568 until David approved live shops in it, is installed as `chunk-face-evertsen-7-41`, with a dated row in `scripts/retail-bays/allow.json`, its shop bays published and the world recompiled. Each shop's sign stands on the canopy through the sign bays of the entry below.
+
 ## Sign bays, rigid canopies, and the Kinkerstraat arcades (2026-12-22)
 
 - **Sign bays (David: "in addition to store bays, can we make sign bays so signs slot in naturally"):** `RetailBay.signs` (`retailBays/types.ts`) is the place a model gives its tenant's sign: a `main` slot (board or loose letters on the building's beam) and a small `under` slot, each a height band and a distance out from the bay. `retailBays/signBay.ts` sizes the board to the name, and `retailFront.ts` then letters the slot instead of the shop's own fascia. A bay without `signs` draws byte for byte as before. `each` keeps a sign on both streets of a corner shop (HEMA); `behindHex` is the ground under loose letters; a name the template's face cannot set legibly falls back to the bold sans.
