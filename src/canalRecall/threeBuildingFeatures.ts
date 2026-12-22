@@ -540,9 +540,10 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     }
   }
   // Lane 2d-f (specRooms.ts, `?specRooms=0` off): a storefront spec's open shop windows, each a room in this pand, of the
-  // pand's own template (its business's row), else the template its painted kind stands for.
+  // pand's own template (its business's row), else the template its painted kind stands for. Beside another business's front
+  // (`shopBesideSpec`) the row is that business's: a restaurant's window showed the bakery's bread next door.
   if (specRoomsOn() && typeof p.frontCarrier === 'string' && Array.isArray(p.frontGlass) && p.frontGlass.length) {
-    const own = Array.isArray(p.shopTemplate) && (RETAIL_TEMPLATES as readonly string[]).includes(String(p.shopTemplate[0])) ? String(p.shopTemplate[0]) : undefined;
+    const own = !besideSpec && Array.isArray(p.shopTemplate) && (RETAIL_TEMPLATES as readonly string[]).includes(String(p.shopTemplate[0])) ? String(p.shopTemplate[0]) : undefined;
     const rects = (p.frontGlass as unknown[]).filter((r): r is SpecGlassStamp => Array.isArray(r) && r.length === 6 && r.every(Number.isFinite));
     if (rects.length) building.specGlass = { rects, template: (own ?? PAINTED_TEMPLATE[p.shopKind as ShopKind] ?? 'famGoods') as RetailTemplate, word: p.frontCarrier, ...(typeof p.frontGlassHex === 'string' && /^#[0-9a-f]{6}$/i.test(p.frontGlassHex) ? { glassHex: p.frontGlassHex } : {}) };
   }

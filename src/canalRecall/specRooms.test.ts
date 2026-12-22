@@ -8,7 +8,8 @@ import { compileStorefront } from './storefronts.js';
 import { STOREFRONT_SPECS } from './storefrontSpecs.js';
 import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
 import { STOREFRONT_BY_SLUG, decorateFront } from './landmarkFrontData.js';
-import { buildFeatureChunk, ORIGIN } from './threeBuildingFeatures.js';
+import { PAINTED_TEMPLATE } from './paintedShops.js';
+import { buildFeatureChunk, meshBuildingFor, ORIGIN } from './threeBuildingFeatures.js';
 import { fitSpec, specFitOn } from './storefrontSpecFit.js';
 import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
 
@@ -127,4 +128,35 @@ test("a spec's own glass colour: carried from the spec to its pand, tints its pa
     assert.deepEqual([...tinted.positions], [...plain.positions], `${mode}: same geometry`);
     assert.notDeepEqual([...tinted.tints], [...plain.tints], `${mode}: the colour differs`);
   }
+});
+
+test('beside another business the spec window is open over its whole pane, with its own kind of room (De Aardige Pers)', () => {
+  // Its ground floor carries painted shop cells beside the bakery's front; the cell under the window opened instead of the window,
+  // so half the window looked at brick, and the room held the bakery's bread.
+  const id = 'NL.IMBAG.Pand.0363100012158278', wall = [[4.874416, 52.374178], [4.874265, 52.374214]];
+  const feature = decorateFront({ type: 'Feature', properties: { id, tier: 3, minHeight: 0, height: 14.12, groundFloorHeightM: 3.2, sideColour: '#8c5b4d', groundColour: '#8c5b4d', facade: 'c19-priorBrickRed', facadeStyle: 'c19',
+    shopKind: 'shopCafe', shopColour: '#d6c7a1', shopBesideSpec: 1, shopTemplate: ['bakery', 4.874401, 52.374182, 'SALVO'], shopUnits: [['bakery', 4.874416, 52.374178, 4.8743548, 52.3741926, 'SALVO']] },
+  geometry: { type: 'Polygon', coordinates: [[...wall, [4.874195, 52.374106], [4.874347, 52.374071], wall[0]]] } } as never) as never;
+  const building = meshBuildingFor(feature, 'photo');
+  assert.equal(building?.specGlass?.template, PAINTED_TEMPLATE.shopCafe);
+  assert.equal(building?.specGlass?.rects.length, 2);
+  g.__canalRecallShop3dInteriors = true;
+  try {
+    const { positions: P, indices: I } = withFlag(true, () => buildFeatureChunk([feature], 'photo'));
+    const kx = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180), at = ([lng, lat]: number[]) => [(lng - ORIGIN.lng) * kx, (lat - ORIGIN.lat) * 110540];
+    const [s, e] = wall.map(at), len = Math.hypot(e[0] - s[0], e[1] - s[1]), u = [(e[0] - s[0]) / len, (e[1] - s[1]) / len], n = [u[1], -u[0]];
+    // Solid wall standing in the wall's own plane at `x` metres along it, 1.75 m up.
+    const wallAt = (x: number): boolean => {
+      for (let q = 0; q < I.length; q += 3) {
+        const [a, b, c] = [0, 1, 2].map(k => { const v = I[q + k] * 3, dx = P[v] - s[0], dy = P[v + 1] - s[1]; return [dx * u[0] + dy * u[1], P[v + 2], dx * n[0] + dy * n[1]]; });
+        const d = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+        if (Math.abs(d) < 1e-6 || Math.max(Math.abs(a[2]), Math.abs(b[2]), Math.abs(c[2])) > 0.008) continue;
+        const i = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (1.75 - a[1])) / d, j = ((b[0] - a[0]) * (1.75 - a[1]) - (x - a[0]) * (b[1] - a[1])) / d;
+        if (i >= 0 && j >= 0 && i + j <= 1) return true;
+      }
+      return false;
+    };
+    for (const x of [4.85, 5.2, 5.6, 6.3, 7, 7.6]) assert.equal(wallAt(x), false, `open at ${x} m`);
+    for (const x of [9, 10]) assert.equal(wallAt(x), true, `wall at ${x} m`);
+  } finally { delete g.__canalRecallShop3dInteriors; }
 });
