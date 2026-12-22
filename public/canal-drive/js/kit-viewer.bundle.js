@@ -14409,6 +14409,41 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var WALLS = validateWalls(corrected_walls_default).walls;
   var CORRECTED_WALL_COUNT = Object.keys(WALLS).length;
 
+  // src/canalRecall/look/eraWindows.ts
+  var ERA_WINDOWS_DEFAULT = true;
+  function eraWindowsOn(search) {
+    try {
+      const g3 = globalThis;
+      const q2 = search ?? g3.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("eraWindows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g3.__canalRecallEraWindows === "boolean") return g3.__canalRecallEraWindows;
+      const e = search === void 0 ? g3.process?.env?.ERA_WINDOWS : void 0;
+      return e === void 0 || e === "" ? ERA_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return ERA_WINDOWS_DEFAULT;
+    }
+  }
+  var ERA_SHAPE = {
+    canal: { pitchM: 1.94, occupancy: 0.55, height: 0.67 },
+    c19: { pitchM: 2.03, occupancy: 0.58, height: 0.69 },
+    school: { pitchM: 1.94, occupancy: 0.6, height: 0.56 }
+  };
+  var isEra = (a) => a in ERA_SHAPE;
+  function eraPreset(archetype, style, preset) {
+    if (!isEra(archetype)) return preset;
+    if (preset.openingGroup || preset.groundAssembly || preset.entranceAssembly || preset.facadeAssembly || preset.windows === 1) return preset;
+    const s = ERA_SHAPE[archetype];
+    if (archetype === "school") {
+      if (style > 1) return preset;
+      return { ...preset, proportions: "balanced", openingOccupancy: s.occupancy, openingHeight: s.height, sash: "paired-transom", trimDensity: "restrained", lintel: preset.lintel ?? "none", frameCm: 9 };
+    }
+    if (archetype === "c19") return preset.openingOccupancy !== void 0 && preset.openingOccupancy > s.occupancy ? { ...preset, openingOccupancy: s.occupancy } : preset;
+    return { ...preset, openingOccupancy: s.occupancy, openingHeight: Math.max(preset.openingHeight ?? 0, s.height) };
+  }
+
   // src/canalRecall/look/c19Windows.ts
   var C19_WINDOWS_DEFAULT = true;
   function c19WindowsOn(search) {
@@ -14681,7 +14716,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var ARCHETYPES = Object.keys(BAY_STYLES);
   var C19_FIX = c19WindowsOn();
   var MODERN_FIX = modernWindowsOn();
-  var bayPreset = (archetype, style) => C19_FIX && archetype === "c19" && C19_CORRECTED[style] || MODERN_FIX && archetype === "modern" && MODERN_CORRECTED[style] || BAY_STYLES[archetype][style];
+  var ERA_FIX = eraWindowsOn();
+  var listedPreset = (archetype, style) => C19_FIX && archetype === "c19" && C19_CORRECTED[style] || MODERN_FIX && archetype === "modern" && MODERN_CORRECTED[style] || BAY_STYLES[archetype][style];
+  var bayPreset = (archetype, style) => ERA_FIX ? eraPreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
   var RESTRAINED_SHOP_CELL = { groundShop: "shopCafe", shopCafe: "shopCafe", shopBar: "shopBar", shopWindow: "shopWindow", shopDeli: "shopWindow", shopFlorist: "shopWindow", shopBike: "shopWindow" };
   var sharedRestrainedShops = newbuildFamilyEnabled() || buurtKitEnabled();
   var KIT_GROUND_SHARED = /* @__PURE__ */ new Set([PLAN_ZUID_CASEMENT, PLAN_ZUID_PAIRED]);
@@ -15312,6 +15349,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return c.layout.doorMirror ? { ...o, door: { ...o.door, axis: 1 - o.door.axis }, doorWindow: o.doorWindow ? { ...o.doorWindow, axes: o.doorWindow.axes.map((a) => 1 - a), ...o.doorWindow.widths ? { widths: [...o.doorWindow.widths] } : {} } : null } : o;
   };
   var storeyZ = (c, s) => c.base + c.layout.groundM + s * c.layout.storeyM;
+  function ironBalconyPlaces(c, r) {
+    if (c.readBalconies?.length) return { rows: [...c.readBalconies], all: false, on: (i, windows) => windows < 3 ? i === 0 : i % 3 === 1 && i < windows - 1 };
+    const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick3 = per === 3 ? 1 : Math.floor(r * 7) % per;
+    return { rows: [0, 1, 2].filter((k) => k < c.layout.storeys), all, on: (i) => all || i % per === pick3 };
+  }
   function windowSpans(c, s) {
     const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g3 = l.gridStartM ?? 0, out = [];
     const doors = new Set(l.doorBays);
@@ -16451,18 +16493,20 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     { id: "iron-balconies", styles: CANAL, p: { c19: 0.6, canal: 0.12 }, wide: true, street: true, group: "balcony", build: (c, s, r) => {
       if (c.layout.storeys < 1) return;
-      const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick3 = per === 3 ? 1 : Math.floor(r * 7) % per;
-      const spans = (k) => windowSpans(c, k).filter((_, i) => all || i % per === pick3);
-      const n = all ? 1 : Math.max(1, Math.min(3, c.layout.storeys, Math.floor(s.room() / Math.max(1, spans(0).length * 44))));
-      for (let k = 0; k < n; k++) for (const w of spans(k)) {
+      const { on, all, rows: placed } = ironBalconyPlaces(c, r);
+      const spans = (k) => windowSpans(c, k).filter((_, i, all2) => on(i, all2.length));
+      const room3 = Math.floor(s.room() / Math.max(1, spans(0).length * 44));
+      const rows = placed.slice(0, all ? 1 : Math.max(1, room3));
+      for (const k of rows) for (const w of spans(k)) {
         const a0 = w.x - w.hw - 0.12, a1 = w.x + w.hw + 0.12, z = w.z0 - 0.02;
         s.box(c.f, a0, a1, 0, 0.42, z - 0.1, z, STONE, true);
         for (const x of [a0 + 0.14, a1 - 0.14]) s.strip(c.f, x - 0.07, x + 0.07, 0.3, z - 0.32, z - 0.1, STONE);
-        s.strip(c.f, a0, a1, 0.4, z + 0.86, z + 0.92, IRON, 0.04);
-        s.strip(c.f, a0, a1, 0.4, z + 0.1, z + 0.14, IRON, 0.03);
+        const rail3 = c.readBalconies ? 0.09 : 0.06, bar = c.readBalconies ? 0.035 : 0.02;
+        s.strip(c.f, a0, a1, 0.4, z + 0.92 - rail3, z + 0.92, IRON, 0.04);
+        s.strip(c.f, a0, a1, 0.4, z + 0.1, z + 0.08 + rail3, IRON, 0.03);
         for (let i = 0; i < 4; i++) {
           const x = a0 + 0.1 + (a1 - a0 - 0.2) * i / 3;
-          s.strip(c.f, x - 0.02, x + 0.02, 0.4, z, z + 0.9, IRON, 0.03);
+          s.strip(c.f, x - bar, x + bar, 0.4, z, z + 0.9, IRON, 0.03);
         }
       }
     } },
@@ -21166,9 +21210,9 @@ ${HIGHLIGHT_GLSL}`
       }
     } else if (id === "iron-balconies") {
       if (c.layout.storeys < 1) return { parts, fits: true, missing };
-      const per = openingsOf(zc).upper.axes.length, all = r < 0.25, pick3 = per === 3 ? 1 : Math.floor(r * 7) % per;
-      for (let k = 0; k < Math.min(3, c.layout.storeys); k++) windowSpans(zc, k).forEach((w, i) => {
-        if (all || i % per === pick3) push(k, w.x, 0.12, 2 * w.hw + 0.24, (d) => [d.z0 - 0.42, d.z0 + 0.92]);
+      const { on, rows } = ironBalconyPlaces(zc, r);
+      for (const k of rows) windowSpans(zc, k).forEach((w, i, all) => {
+        if (on(i, all.length)) push(k, w.x, 0.12, 2 * w.hw + 0.24, (d) => [d.z0 - 0.42, d.z0 + 0.92]);
       });
     }
     const byRow = /* @__PURE__ */ new Map();
