@@ -3,8 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
-      "title": "Bigger windows and real balconies on 62 shop blocks",
-      "text": "The windows above the shops were too narrow, with a bar down the middle that most of them do not have. On 62 blocks, among them on the Ceintuurbaan, the Bilderdijkstraat and the Jan Pieter Heijestraat, their size now comes from 289 fronts measured on street photos, and iron balconies stick out over the street.",
+      "title": "Modern churches and mosques have windows",
+      "text": "Eighteen churches, mosques and synagogues built after 1960 stood in the game as plain boxes. Each now has the walls and windows of its own street photos, such as the pointed windows of the Taibah mosque.",
+      "where": [
+        4.979867,
+        52.315325
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-church-windows-taibah-before.jpg",
+          "alt": "A plain brown brick box without windows beside the metro line",
+          "caption": "Taibah mosque — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.1,
+              0.65,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-church-windows-taibah-after.jpg",
+          "alt": "The same building in white with three rows of windows, two of them pointed",
+          "caption": "Taibah mosque — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Shops fill their whole front, with bigger windows above",
+      "text": "Shops beside a stair door left a strip of brick next to the glass, or stood across the door. On 93 shop blocks, among them on the Ceintuurbaan, the Bilderdijkstraat and the Jan Pieter Heijestraat, the shop now runs from wall to wall and stops at the stair door, and about 110 stair doors were put right on street photos. The windows above are as wide as on the photos, and iron balconies stick out over the street.",
       "where": [
         4.892653,
         52.353013
@@ -12,38 +41,38 @@
       "images": [
         {
           "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-before.jpg",
-          "alt": "Small windows with a bar down the middle in a dark brick front",
+          "alt": "A shop on part of its front, with a stair door beside it that the photo does not show",
           "caption": "Ceintuurbaan 117 — Before",
           "guard": {
             "target": [
               0.1,
               0,
               0.75,
-              0.55
+              0.6
             ]
           }
         },
         {
           "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-after.jpg",
-          "alt": "The same front with wide windows and iron balconies",
+          "alt": "The same shop filling the whole front, with wide windows and an iron balcony above",
           "caption": "Ceintuurbaan 117 — After"
         },
         {
           "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-137-before.jpg",
-          "alt": "Narrow upstairs windows with a bar down the middle, and flat railings",
+          "alt": "Shops with brick beside the glass, and narrow windows upstairs",
           "caption": "Ceintuurbaan 137 — Before",
           "guard": {
             "target": [
               0.1,
               0,
               0.75,
-              0.55
+              0.6
             ]
           }
         },
         {
           "src": "whats-new/2026-12-22-front-windows-ceintuurbaan-137-after.jpg",
-          "alt": "The same front with wide windows and balconies that stick out",
+          "alt": "The same shops running from wall to stair door, with wide windows upstairs",
           "caption": "Ceintuurbaan 137 — After"
         }
       ]

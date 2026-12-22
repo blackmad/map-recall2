@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Photographed windows are cut into the wall (2026-12-22)
+
+- **Cause:** `scripts/landmarks/wall-windows.ts` laid the windows it read from photos a few centimetres in front of the wall, so they looked like stickers
+  and `check:window-stickers` counted them.
+- **Fix:** `cutOpening()` (`src/canalRecall/landmarks/cutOpening.ts`) cuts a convex hole through every wall face, course and plinth behind the window and
+  returns the reveals; the glass sits 0.21 m back. Where the cut is refused, the window stays on the wall and the build prints the reason. 29 landmarks rebuilt.
+- **Far versions** of cut models are simplified from an uncut copy (`scripts/landmarks/lod1-sources/`): the simplifier tore see-through holes in the cut
+  walls. A cut model needs 16-bit positions, except four in `CUT_14BIT_IDS`.
+- **Left alone:** nine models that the set-in lane owns, among them the Concertgebouw and the Haarlemmerpoort.
+- **Shop names:** a name the glass cannot hold whole goes on the board (`letterTheBoard`, O My Bag read "O MY"). An open bay may take 0.3 m more brick when
+  the room behind it is at least 2 m deep.
+- **Two blank walls of the Esso on the Marnixstraat** are really blank (`blank-walls-confirmed.json`).
+
 ## Shops run wall to wall and no longer cover the stair door (2026-12-22)
 
 - **David on Ceintuurbaan 117 and 137:** the shop front cut into the stair door, and on the photo the shop fills the whole front.
