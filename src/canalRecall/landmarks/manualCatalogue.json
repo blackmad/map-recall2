@@ -60072,22 +60072,29 @@
         52.36679106
       ],
       "northOffsetDegrees": 0,
-      "source": "Vertex average of the BAG 0363100012242951 outline (RD, 3DBAG LoD0); volumes from the 3DBAG LoD2.2 roof and wall planes of that pand (CC BY 4.0): main roof 21.3 m, corner pieces to 23.8 m, courtyard deck 4.7 / 8.0 m, in native east/south metres (scripts/landmarks/de-makroon-prepare.ts). Storeys, window columns, bands, the slate entrance tower and the canopy measured on rectified Gemeente Amsterdam panorama crops (CC BY 4.0); palette and notes cross-checked with the uninstalled recipe scripts/building-recipes/houses/passeerdersstraat-242951 (scripts/landmarks/de-makroon-inventory.json)."
+      "source": "Vertex average of the BAG 0363100012242951 outline (RD, 3DBAG LoD0); volumes from the 3DBAG LoD2.2 roof and wall planes of that pand (CC BY 4.0): main roof 21.3 m, corner pieces to 23.8 m, courtyard deck 4.7 / 8.0 m, in native east/south metres (scripts/landmarks/de-makroon-prepare.ts). The canal front and the open corner by the bridge follow the LoD2.2 roof edge; storeys, window columns, bands, zinc slices, shops and awnings measured on Gemeente Amsterdam panoramas (CC BY 4.0) rectified on each wall plane (scripts/landmarks/de-makroon-builder.ts)."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "heightMetres": 23.8,
     "bagYear": 2015,
     "materialOverrides": {
-      "red": "#8d4a38",
-      "ochre": "#d2b48a",
-      "concrete": "#7a7c7a",
-      "stone": "#9a9792",
-      "glass": "#4f6570",
-      "frame": "#e8e6df",
-      "dark": "#2e3133",
-      "bronze": "#4a4c4e",
-      "slate": "#8a8782"
+      "brick": "#9c8472",
+      "ochre": "#ece3c4",
+      "concrete": "#b3bfc1",
+      "greyBrick": "#667073",
+      "bronze": "#525b5e",
+      "stone": "#93989a",
+      "gold": "#f0d98f",
+      "slate": "#8a8c8a",
+      "frame": "#efede5",
+      "glass": "#7295a2",
+      "dark": "#2e3437",
+      "white": "#f0efea",
+      "red": "#d5d8d5",
+      "pink": "#6d574c",
+      "green": "#5fc0b0",
+      "blue": "#27303f"
     },
     "attribution": {
       "title": "De Makroon, Nieuwe Passeerdersstraat / Marnixstraat (2015-16, Architekten Cie. with Pi de Bruijn)",
@@ -60095,7 +60102,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Nieuwe_Passeerdersstraat",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) and 3DBAG LoD2.2 volumes (CC BY 4.0): the U-shaped red-brown brick block with its yellow-brick top storeys, stone bands, French windows with balconettes, top-floor balcony boxes, shopfronts on Nieuwe Passeerdersstraat and Marnixstraat, and the slate-clad entrance tower with its canopy lettered 'de MAKROON'; read for proportion only from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) and 3DBAG LoD2.2 volumes (CC BY 4.0): the U-shaped brown brick block with its pale yellow brick piers and corner pieces, set-back top storey, French windows with bowed railings and yellow awnings, shops, and the two zinc-clad slices, the entrance one with its canopy lettered 'de MAKROON'; read for proportion only from Gemeente Amsterdam panoramas (CC BY 4.0)."
     },
     "buildingFootprint": {
       "type": "Polygon",
