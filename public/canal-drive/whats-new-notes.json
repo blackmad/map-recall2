@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Your neighbours' real front doors, all over the city",
+      "text": "The doors to the homes above the shops now follow the street photos on 2,900 more shops: which end of the front they are at, how many there are, and their colour. On the Molukkenstraat you ride past a row of red ones. About 700 of those shops turned out to have no home door, so their windows run the full width.",
+      "where": [
+        4.92568,
+        52.360519
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-stair-doors-last-cheap-bike-before.jpg",
+          "alt": "A bike shop with a pale door at its left end",
+          "caption": "Cheap Bike — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.32,
+              0.29,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-stair-doors-last-cheap-bike-after.jpg",
+          "alt": "The same shop with a bright blue door at its right end",
+          "caption": "Cheap Bike — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-stair-doors-last-molukkenstraat-before.jpg",
+          "alt": "Three shops with one door each in different colours",
+          "caption": "Molukkenstraat — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.34,
+              0.65,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-stair-doors-last-molukkenstraat-after.jpg",
+          "alt": "The same three shops with rows of dark red and bright red doors",
+          "caption": "Molukkenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Stairs up to the homes, where they really are",
       "text": "The little doors beside the shops now follow the street photos on about 1,230 shops on 25 streets: the right end of the front, the right colour, and the real kind of entrance. Some are raised doors behind a few steps, and on the Amstelveenseweg, Maasstraat and Overtoom you ride past open stairs under an arch. About 175 doors that were missing, most of them at corner shops, are there now too.",
       "where": [
