@@ -84,6 +84,7 @@ import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyM
 import { deckPad, type DeckSurface, type GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { surveyedUnder } from './surveyedUnder.js';
 import { edgeSquares } from './edgeSquares.js';
+import { splitGreenStrips } from './greenStrips.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
@@ -720,6 +721,12 @@ export function buildCell(input: CellInput): BuiltCell {
       keep.push(idx[t], idx[t + 1], idx[t + 2]);
     }
     if (keep.length !== idx.length) landMesh = { ...landMesh, indices: keep };
+  }
+  // What is left of it in a narrow strip between two greens is grass, not paving (greenStrips.ts).
+  if (greenEdges && landMesh.indices.length) {
+    const split = splitGreenStrips(landMesh, step, { green: inGreenUnion, covered: (x, y) => (!!roadCover && roadCover.find(x, y) >= 0) || (!!cover && cover.find(x, y) >= 0), edge: greenEdges });
+    landMesh = split.land;
+    if (split.strips) add('park', split.strips, 'park'); // the lowest green: where it lies under another one it does not show
   }
   add('land', landMesh, 'land');
   phase('land');
