@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Windowless walls: a citywide count, and 39 landmarks corrected (2026-12-22)
+
+David, at the Nieuwe Kerk: "is this windowless? should we have a more general double-check pass for overly windowless walls in GLBs?"
+
+- **Nieuwe Kerk:** no, the photos show arch windows, houses and a café on that side. Its Dam side, the café and the lane fronts are rebuilt
+  (`nieuwe-kerk-street-fronts.ts`); the red block at 52.373717, 4.891413 is gone (`w747924620` suppressed).
+- **`npm run check:blank-walls`:** every custom model's plain wall patches of 40 m2 or more that a rider sees from a street and that no neighbour
+  covers. It started at 3,065 walls on 692 of 1,567 models. The square metres per model (`blank-walls-allowlist.json`) may only fall, and a new
+  model with such a wall fails. A wall that is blank on a photo goes in `blank-walls-confirmed.json` with the panorama (72 so far).
+- **Photographs:** of the ~96 biggest walls, about three in four really have windows. `<id>-wall-windows.json` puts openings read from a photo on
+  a wall without touching the model's builder (`wall-windows.ts`); 38 models use it.
+- **Signs as blank boards:** commit 91eedce92 (14 Dec) wrote a wall `materialSlot` on sign lettering, so the shared look painted the whole board one
+  colour on every model exported since (Melkweg 52.364530, 4.880590; 27 models). `slotForMaterial` and the recipe look now leave `signLabel`
+  materials alone and the builder no longer writes the slot. It also cost those models their lod2 (`hasRecipeSlots`).
+- **Open:** see TODO "Windowless walls".
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

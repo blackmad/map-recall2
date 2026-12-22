@@ -9,11 +9,18 @@
  * The patches come from src/canalRecall/landmarks/blankElevation.ts. A patch counts when at least SEEN_MIN metres of
  * street or path within REACH_M look at it over the neighbouring roofs, and when no neighbour stands against it (a party
  * wall above a lower house). Rank = area x metres of street that see it.
+ *
+ * The gate: a counted wall is fine when blank-walls-confirmed.json holds it (someone saw it blank on the cited panorama).
+ * The rest is a debt per model in blank-walls-allowlist.json that may only fall: more unconfirmed wall than the entry fails,
+ * and a model with no entry (a new one) may have none. Fix a wall by giving it the openings its photo shows
+ * (`<id>-wall-windows.json`, wall-windows.ts), confirm it with the photo (blank-wall-photos.ts puts the two side by side),
+ * then `--write` lowers the entries. `--write` never raises one.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {allSpecs, buildingsIn, readJson, ROOT} from '../lib/placedFootprints';
+import {allSpecs, buildingsIn, readJson, ROOT, touching} from '../lib/placedFootprints';
+import {Derived, codeKey, fileKey} from '../gate/derived';
 import {loadMaterialSoup} from './material-soup';
 import {placementFor, type SignatureModelSpec} from '../../src/canalRecall/landmarks/signaturePlacement';
 import {blankPatches, CLASS_CODE, surfaceClass, type BlankPatch, type ElevationSoup} from '../../src/canalRecall/landmarks/blankElevation';
@@ -72,13 +79,19 @@ export interface SeenPatch extends BlankPatch {id: string; at: LngLat; seenM: nu
 /** Which patches of a placed model are seen, from how much street, and whether a neighbour stands against them. */
 export function seen(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPatch[]): SeenPatch[] {
   const own = new Set(spec.suppressOsmIds ?? []), m = kx(anchor[1]), [ax, ay] = xy(anchor);
+  if (!patches.length) return [];
+  // The neighbours of the whole model once, in metres; each patch then keeps those within reach.
+  const span = (REACH_M + Math.max(...patches.map(p => Math.hypot(p.centre[0], p.centre[2]) + p.widthM))) / 60_000;
+  const window = {w: anchor[0] - span, e: anchor[0] + span, s: anchor[1] - span, n: anchor[1] + span};
+  const around: Block[] = touching(buildingsIn(window), window).filter(b => !own.has(b.id)).map(b => {
+    const rings = b.rings.map(q => q.map(v => xy(v as unknown as LngLat))), box: Block['box'] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (const q of rings) for (const [x, y] of q) { box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); }
+    return {id: b.id, h: b.height ?? 8, rings, box};
+  });
   return patches.map(p => {
     const cx = ax + p.centre[0], cy = ay + p.centre[2], r = p.bearingDeg * Math.PI / 180, nx = Math.sin(r), ny = -Math.cos(r), tx = -ny, ty = nx;
-    const at: LngLat = [anchor[0] + p.centre[0] / m, anchor[1] - p.centre[2] / KY], pad = (REACH_M + p.widthM) / 60_000;
-    const blocks: Block[] = buildingsIn({w: at[0] - pad, e: at[0] + pad, s: at[1] - pad, n: at[1] + pad}).filter(b => !own.has(b.id)).map(b => {
-      const rings = b.rings.map(q => q.map(v => xy(v as unknown as LngLat))), f = rings.flat();
-      return {id: b.id, h: b.height ?? 8, rings, box: [Math.min(...f.map(v => v[0])), Math.min(...f.map(v => v[1])), Math.max(...f.map(v => v[0])), Math.max(...f.map(v => v[1]))] as [number, number, number, number]};
-    }).filter(b => Math.hypot(Math.max(b.box[0] - cx, 0, cx - b.box[2]), Math.max(b.box[1] - cy, 0, cy - b.box[3])) < REACH_M);
+    const at: LngLat = [anchor[0] + p.centre[0] / m, anchor[1] - p.centre[2] / KY];
+    const blocks = around.filter(b => Math.hypot(Math.max(b.box[0] - cx, 0, cx - b.box[2]), Math.max(b.box[1] - cy, 0, cy - b.box[3])) < REACH_M);
     const along = [-0.35, 0, 0.35].map(k => [cx + tx * p.widthM * k, cy + ty * p.widthM * k] as const);
     const party = along.filter(([x, y]) => blocks.some(b => inside(x + nx * 0.8, y + ny * 0.8, b))).length >= 2;
     let seenN = 0; const names = new Map<string, number>(), R = Math.ceil((REACH_M + 10) / 50), gx = Math.floor(cx / 50), gy = Math.floor(cy / 50);
@@ -99,24 +112,57 @@ export function seen(spec: SignatureModelSpec, anchor: LngLat, patches: BlankPat
   });
 }
 
+export interface ConfirmedBlank {id: string; at: LngLat; bearing: number; width: number; bottom: number; height: number; what: string; photo: string; date: string}
+/** Is this patch part of a wall someone saw blank on a photo? Its middle lies on the confirmed wall, facing the same way. */
+export function isConfirmed(p: Pick<SeenPatch, 'id' | 'at' | 'bearingDeg' | 'centre'>, list: ConfirmedBlank[]): boolean {
+  return list.some(c => {
+    if (c.id !== p.id || Math.abs(((p.bearingDeg - c.bearing + 540) % 360) - 180) > 20) return false;
+    const e = (p.at[0] - c.at[0]) * kx(c.at[1]), n = (p.at[1] - c.at[1]) * KY, b = c.bearing * Math.PI / 180;
+    return Math.abs(e * Math.cos(b) - n * Math.sin(b)) <= c.width / 2 + 2 && Math.abs(e * Math.sin(b) + n * Math.cos(b)) <= 4 && p.centre[1] >= c.bottom - 1 && p.centre[1] <= c.bottom + c.height + 1;
+  });
+}
+
+/** The code whose text decides a model's plain patches (scripts/gate/derived.ts); who sees them is worked out every run. */
+const BLANK_CODE = {files: ['scripts/landmarks/blank-walls.ts'], closures: ['src/canalRecall/landmarks/blankElevation.ts', 'src/canalRecall/landmarks/signaturePlacement.ts', 'scripts/landmarks/material-soup.ts']};
+
+/** Unconfirmed square metres over a model's entry; a few metres of play for a street or a neighbour that moved in the data. */
+export const SLACK_M2 = 40;
+export const overDebt = (m2: number, allowed: number | undefined): boolean => allowed === undefined ? m2 > 0 : m2 > allowed + Math.max(SLACK_M2, allowed * 0.1);
+
+const CONFIRMED = path.join(ROOT, 'scripts/landmarks/blank-walls-confirmed.json'), DEBT = path.join(ROOT, 'scripts/landmarks/blank-walls-allowlist.json');
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 
 async function main() {
   const ids = arg('id')?.split(','), [k, n] = (arg('shard') ?? '0/1').split('/').map(Number);
   const specs = allSpecs().filter(s => !ids || ids.includes(s.id)).filter((_, i) => i % n === k), rows: SeenPatch[] = [];
+  const verdicts = new Derived<{anchor: LngLat; patches: BlankPatch[]}>('blank-walls', codeKey(BLANK_CODE).key);
   let models = 0;
   for (const s of specs) {
     const file = path.join(ROOT, 'public/canal-drive', s.modelUrl.replace(/^\.\//, '').replace(/\?.*$/, ''));
     if (!fs.existsSync(file)) continue;
     models++;
-    const t = Date.now(), {soup, anchor} = await placedSoup(s, file), patches = seen(s, anchor, blankPatches(soup));
+    const t = Date.now(), {anchor, patches: plain} = await verdicts.through([s, fileKey(path.relative(ROOT, file))], async () => { const {soup, anchor} = await placedSoup(s, file); return {anchor, patches: blankPatches(soup)}; }, s.id), patches = seen(s, anchor, plain);
     rows.push(...patches);
     if (Date.now() - t > 5000) console.error(`${s.id}: ${Date.now() - t} ms`);
   }
   rows.sort((a, b) => b.rank - a.rank);
   if (arg('out')) fs.writeFileSync(arg('out')!, JSON.stringify({models, rows}, null, 0));
-  const live = rows.filter(r => !r.party && r.seenM >= SEEN_MIN);
-  console.log(`${models} models, ${rows.length} plain patches, ${live.length} seen from a street and not against a neighbour, on ${new Set(live.map(r => r.id)).size} models`);
-  for (const r of ids ? rows : live.slice(0, 40)) console.log(`${r.id.padEnd(34)} ${r.widthM}x${r.heightM} m from ${r.bottomM} m, faces ${r.bearingDeg}, seen ${r.seenM} m ${r.street}${r.party ? ' PARTY' : ''} @ ${r.at[1]},${r.at[0]}`);
+  const live = rows.filter(r => !r.party && r.seenM >= SEEN_MIN), confirmed = (JSON.parse(fs.readFileSync(CONFIRMED, 'utf8')) as {walls: ConfirmedBlank[]}).walls, open = live.filter(r => !isConfirmed(r, confirmed));
+  console.log(`${models} models, ${rows.length} plain patches, ${live.length} seen from a street and not against a neighbour, on ${new Set(live.map(r => r.id)).size} models; ${live.length - open.length} confirmed blank on a photo, ${open.length} not (${verdicts.summary()})`);
+  if (ids) for (const r of rows) console.log(`${r.id.padEnd(34)} ${r.widthM}x${r.heightM} m from ${r.bottomM} m, faces ${r.bearingDeg}, seen ${r.seenM} m ${r.street}${r.party ? ' PARTY' : ''}${isConfirmed(r, confirmed) ? ' CONFIRMED' : ''} @ ${r.at[1]},${r.at[0]}`);
+  const debt = JSON.parse(fs.readFileSync(DEBT, 'utf8')) as {note: string; models: Record<string, number>}, now = new Map<string, number>();
+  for (const s of specs) now.set(s.id, 0);
+  for (const r of open) now.set(r.id, (now.get(r.id) ?? 0) + r.areaM2);
+  const over = [...now].filter(([id, m2]) => overDebt(m2, debt.models[id])), lower = [...now].filter(([id, m2]) => debt.models[id] !== undefined && m2 < debt.models[id]);
+  for (const [id, m2] of over) {
+    console.error(`BLANK WALL ${id}: ${m2} m2 of plain wall seen from the street without a photo saying so, ${debt.models[id] === undefined ? 'a model without an entry may have none' : `allowed ${debt.models[id]}`}`);
+    for (const r of open.filter(q => q.id === id).slice(0, 4)) console.error(`     ${r.widthM} x ${r.heightM} m from ${r.bottomM} m, faces ${r.bearingDeg}, seen from ${r.street || 'a path'} @ ${r.at[1]},${r.at[0]}`);
+  }
+  if (process.argv.includes('--write') && lower.length) {
+    for (const [id, m2] of lower) if (m2) debt.models[id] = m2; else delete debt.models[id];
+    fs.writeFileSync(DEBT, JSON.stringify(debt, null, 1) + '\n');
+    console.log(`lowered ${lower.length} entries`);
+  } else if (lower.length) console.log(`${lower.length} models are under their entry (--write lowers them)`);
+  if (over.length) { console.error('Give the wall the openings its photo shows (<id>-wall-windows.json), or confirm it in blank-walls-confirmed.json with the photo: blank-wall-photos.ts puts them side by side.'); process.exitCode = 1; }
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
