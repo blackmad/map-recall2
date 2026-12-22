@@ -1,0 +1,130 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-241",
+ "pand": "0363100012172926",
+ "brief": "scripts/landmarks/prinsengracht-241-brief.md",
+ "signature": [
+  "panels",
+  "dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-300",
+   "bearing": 300,
+   "lengthM": 27.1,
+   "centre": [
+    4.884758,
+    52.3760955
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01942",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "panels",
+     "kind": "other",
+     "where": "grey panels under the windows, blue ones between the topmost",
+     "approxSizeM": [
+      27,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_001173",
+     "how": "slabs"
+    },
+    {
+     "id": "dormers",
+     "kind": "crest",
+     "where": "seven tall dormers in the slate mansard",
+     "approxSizeM": [
+      27,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_001173",
+     "how": "slabs, faceWindow"
+    }
+   ]
+  },
+  {
+   "tag": "w02-209",
+   "bearing": 209,
+   "lengthM": 15.2,
+   "centre": [
+    4.884759,
+    52.375956
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002950_pano_0000_000141",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-panels",
+     "kind": "other",
+     "where": "the same panels and dormers on the side street",
+     "approxSizeM": [
+      15,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002950_pano_0000_000141",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-30",
+   "bearing": 30,
+   "lengthM": 14.1,
+   "centre": [
+    4.884945,
+    52.376171
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "back and side walls, plain render"
+  },
+  {
+   "tag": "w04-120",
+   "bearing": 120,
+   "lengthM": 9.3,
+   "centre": [
+    4.8850015,
+    52.3761035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "back and side walls, plain render"
+  },
+  {
+   "tag": "w05-120",
+   "bearing": 120,
+   "lengthM": 4.3,
+   "centre": [
+    4.8849375,
+    52.376056
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "back and side walls, plain render"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

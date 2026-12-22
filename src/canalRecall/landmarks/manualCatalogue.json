@@ -308475,5 +308475,290 @@
         ]
       ]
     }
+  },
+ {
+  "id": "prinsengracht-289-293",
+  "name": "Prinsengracht 289-293 and Westermarkt 21",
+  "modelUrl": "./models/prinsengracht-289-293.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012164997"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88366419,
+    52.37373253
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 34.6,
+   "widthMetres": 43.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.88366419,
+    52.37373253
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012164997 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19,
+  "galleryView": {
+   "yawDeg": -90,
+   "pitchDeg": 10
+  },
+  "bagYear": 1700,
+  "materialOverrides": {
+   "bronze": "#4a4646",
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "ochre": "#b7afa2",
+   "brick": "#a27d4d",
+   "red": "#7d2c30"
+  },
+  "attribution": {
+   "title": "Prinsengracht 289-293 and Westermarkt 21",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8839992,
+      52.3737498
+     ],
+     [
+      4.8839593,
+      52.3737511
+     ],
+     [
+      4.8839607,
+      52.3737668
+     ],
+     [
+      4.8839725,
+      52.3739033
+     ],
+     [
+      4.8839711,
+      52.3739041
+     ],
+     [
+      4.88389,
+      52.3739073
+     ],
+     [
+      4.8838889,
+      52.373907
+     ],
+     [
+      4.8838756,
+      52.3737538
+     ],
+     [
+      4.8838214,
+      52.3737556
+     ],
+     [
+      4.8837524,
+      52.3737578
+     ],
+     [
+      4.8836888,
+      52.3737599
+     ],
+     [
+      4.8836246,
+      52.373762
+     ],
+     [
+      4.8836252,
+      52.3737691
+     ],
+     [
+      4.8835929,
+      52.3737702
+     ],
+     [
+      4.8835927,
+      52.3737686
+     ],
+     [
+      4.8833703,
+      52.3737759
+     ],
+     [
+      4.8833695,
+      52.3737759
+     ],
+     [
+      4.8833692,
+      52.3737724
+     ],
+     [
+      4.8833679,
+      52.3737567
+     ],
+     [
+      4.8833661,
+      52.3737348
+     ],
+     [
+      4.8833647,
+      52.3737176
+     ],
+     [
+      4.8833643,
+      52.3737139
+     ],
+     [
+      4.8833619,
+      52.3736868
+     ],
+     [
+      4.8833588,
+      52.3736527
+     ],
+     [
+      4.8833559,
+      52.3736211
+     ],
+     [
+      4.8833555,
+      52.3736174
+     ],
+     [
+      4.8835088,
+      52.3736124
+     ],
+     [
+      4.8835869,
+      52.3736098
+     ],
+     [
+      4.8837039,
+      52.373606
+     ],
+     [
+      4.8839291,
+      52.3735987
+     ],
+     [
+      4.883986,
+      52.3735969
+     ],
+     [
+      4.88399,
+      52.373643
+     ],
+     [
+      4.8839944,
+      52.3736947
+     ],
+     [
+      4.8839992,
+      52.3737498
+     ]
+    ]
+   ]
   }
+ },
+ {
+  "id": "prinsengracht-241",
+  "name": "Prinsengracht 241",
+  "modelUrl": "./models/prinsengracht-241.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012172926"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88489772,
+    52.3760556
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 31,
+   "widthMetres": 25.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.88489772,
+    52.3760556
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012172926 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19,
+  "galleryView": {
+   "yawDeg": -60,
+   "pitchDeg": 10
+  },
+  "bagYear": 1980,
+  "materialOverrides": {
+   "concrete": "#85868a",
+   "stone": "#dcdcd6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#4a4a4e",
+   "glass": "#4e5f68",
+   "ochre": "#c9a866",
+   "pink": "#66779c"
+  },
+  "attribution": {
+   "title": "Prinsengracht 241",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8850321,
+      52.3761381
+     ],
+     [
+      4.8848526,
+      52.3761996
+     ],
+     [
+      4.8846587,
+      52.3759866
+     ],
+     [
+      4.8848538,
+      52.3759213
+     ],
+     [
+      4.8849501,
+      52.3760266
+     ],
+     [
+      4.8849194,
+      52.3760371
+     ],
+     [
+      4.8849498,
+      52.3760704
+     ],
+     [
+      4.8849653,
+      52.3760651
+     ],
+     [
+      4.8850321,
+      52.3761381
+     ]
+    ]
+   ]
+  }
+ }
 ]
