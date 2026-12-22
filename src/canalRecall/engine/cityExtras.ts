@@ -20,6 +20,7 @@ import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
+import { StreetIconLayer, fishStallsOn, harbourCranesOn } from './streetIconLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
@@ -63,6 +64,8 @@ export class CityExtras {
   flags: FlagLayer | null = null;
   /** The wind turbines, their rotors turning (turbineLayer.ts); `?windTurbines=0` never builds it. */
   turbines: TurbineLayer | null = null;
+  /** The harbour cranes and the herring stalls (streetIconLayer.ts); `?harbourCranes=0`, `?fishStalls=0`. */
+  icons: StreetIconLayer | null = null;
   private roofFeatures: any[] = [];
   /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */
   private kitIds: { of: readonly unknown[]; ids: Set<string> } | null = null;
@@ -172,6 +175,13 @@ export class CityExtras {
         void this.turbines.load(h.extractPath());
       } catch (error) { h.fail('wind turbines', error); }
     }
+    if ((harbourCranesOn() || fishStallsOn()) && three) {
+      try {
+        this.icons = new StreetIconLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
+        W().__canalStreetIcons = this.icons;
+        this.icons.load(h.extractPath());
+      } catch (error) { h.fail('street icons', error); }
+    }
     this.syncEnabled();
   }
 
@@ -206,7 +216,7 @@ export class CityExtras {
 
   /** The start flight holds what the driving view loaded; landing resumes (vector-map.js sync). */
   setSuspended(suspended: boolean): void {
-    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines]) s?.setSuspended?.(suspended);
+    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines, this.icons]) s?.setSuspended?.(suspended);
   }
 
   /** Own ground: models and trees stand on the relief / decks (vector-map.js _syncOwnGroundConsumers). */
@@ -223,6 +233,7 @@ export class CityExtras {
       ...(this.terraces ? [() => this.terraces!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.flags ? [() => this.flags!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.turbines ? [() => this.turbines!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
+      ...(this.icons ? [() => this.icons!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number, id?: string) => (id && ground.modelBase ? ground.modelBase(id, anchor, halfM) : ground.pointBase(anchor, halfM)), (id: string) => ground.modelSlope?.(id) ?? null,
         // Street chunks stand on the street side's level, as the buildings and their live shops do (ownGround/chunkBases.ts).
         chunkFrontsOn() ? { base: (ring: [number, number][]) => ground.footprintBase(ring), foot: (lngLat: [number, number]) => ground.pointBase(lngLat) } : null),
@@ -243,6 +254,7 @@ export class CityExtras {
     this.terraces?.refreshGroundBases();
     this.flags?.refreshGroundBases();
     this.turbines?.refreshGroundBases();
+    this.icons?.refreshGroundBases();
     this.landmarkRebaseDue = true;
     this.tick(now);
   }
@@ -319,6 +331,7 @@ export class CityExtras {
     this.syncHostWallOpenings();
     const hide = this.suppressedIds();
     this.host.threeBuildings()?.setHidden?.('signature', hide);
+    if (this.icons) this.host.threeBuildings()?.setHidden?.('street-icons', this.icons.hiddenPands());
     this.roofs?.setHidden?.(hide);
     this.host.repaint();
   }

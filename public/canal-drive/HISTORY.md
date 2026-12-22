@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Harbour cranes and herring stalls (2026-12-22)
+
+David on the wind turbines: "what other iconic non-building stuff can we find and model?", then "harbour cranes yes, herring stalls yes".
+
+- **Cranes (`streetIcons/harbourCranes.ts`):** OpenStreetMap maps 38; the 16 that the street or aerial photo confirms are drawn: NDSM shipyard (7),
+  Oostenburg (2), kraan 2868, the Paard van Noord, Entrepotdok, and four container cranes. Position and height are hand-checked per crane. Harbour
+  cranes slew +-0.38 rad in 90 s and the trolleys run. 364 to 1,632 triangles each. `?harbourCranes=0`.
+- **Stalls (`streetIcons/fishStalls.ts`):** the ten free-standing fish stalls that `kiosks` did not have. The panoramas often show them shut; they are
+  drawn open. Three stand on a register building of their own, whose plain box is hidden while the stall is drawn (ids need the `NL.IMBAG.Pand.` prefix).
+  A stall reads its ground 0.6 m in front of the counter: at its centre the relief already falls to the canal. `?fishStalls=0`.
+- `engine/streetIconLayer.ts` draws both, cranes within 3 km and stalls within 450 m, and builds at most one model a frame.
+
 ## De Clercqstraat 24-40 from reusable pieces (2026-12-22)
 
 David: why can't a street of near-identical houses be modelled quickly and cheaply? Earlier tries described a house and let a kit draw it. This one
