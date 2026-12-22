@@ -117,7 +117,7 @@ import { measuredRoofFurniture } from './roofs/roofFurniture.js';
 import { BOX_H_M, BOX_HEX, BOX_L_M, BOX_W_M, FLAT_SURFACE_BUDGET, LIP_H_M, parapetLipTris, roofBoxTris, stairCorePoint } from './roofs/flatRoofSurface.js';
 import type { FurnitureItem } from './roofs/roofSlots.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
-import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit, shellCurveCells } from './bentFrontFacets.js';
+import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, flatRecessOn, flattenRecesses, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit, shellCurveCells } from './bentFrontFacets.js';
 import { narrowerUpperCells } from './narrowFacetCells.js';
 import { SeamIndex, sliverSeams, sliverSeamsOn } from './sliverSeams.js';
 import { computeWarehouseOpenings, type WarehouseOpening } from './warehouseBayLayout.js';
@@ -1506,8 +1506,10 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       return false;
     };
     // A front stepped by sub-metre jogs is one run, its jogs plain wall (bentFrontFacets.ts mergeSteppedRuns, feedback f8f282).
-    const stepped = steppedFrontsOn() && !b.recipe && !b.specRecipe && !b.rowSeries && !b.designSlice && b.plainLayer !== undefined ? mergeSteppedRuns(wallRuns(rings[bi], hiddenEdge), COS_RUN) : null;
-    const runList = stepped ? stepped.runs : wallRuns(rings[bi], hiddenEdge), stepJogs = stepped?.jogs;
+    const oneWall = !b.recipe && !b.specRecipe && !b.rowSeries && !b.designSlice && b.plainLayer !== undefined;
+    const stepped = steppedFrontsOn() && oneWall ? mergeSteppedRuns(wallRuns(rings[bi], hiddenEdge), COS_RUN) : null;
+    // A short piece a hand's width behind a level front is drawn flush with it (bentFrontFacets.ts flattenRecesses, note f46f3753).
+    const runList = stepped ? stepped.runs : oneWall && flatRecessOn() ? flattenRecesses(wallRuns(rings[bi], hiddenEdge), COS_RUN, e => !!wallCuts.get(e)?.length) : wallRuns(rings[bi], hiddenEdge), stepJogs = stepped?.jogs;
     const runLengths = (run: ReadonlyArray<{ e: Edge }>) => run.map(r => stepJogs?.has(r.e) ? 0 : r.e.len);
     // House rows: a stated stoop stands on the building's longest street run only (rowDressOnEdge).
     const runLen = (r: Array<{ e: Edge }>) => r.reduce((s, { e }) => s + e.len, 0);

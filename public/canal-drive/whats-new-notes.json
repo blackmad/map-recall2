@@ -2,6 +2,27 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "No more bare strip beside the windows",
+      "text": "Some fronts had a bare strip where the map draws a dent the width of a hand. They are one flat front again, with a full row of windows, like this house on the Nieuwezijds Voorburgwal.",
+      "where": [
+        4.89297,
+        52.37633
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-empty-column-before.jpg",
+          "alt": "A red house with a bare strip of wall left of its windows",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-empty-column-after.jpg",
+          "alt": "The same house with four full columns of windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Paint on the herring stall",
       "text": "The back of Stubbe's Haring by the Haarlemmersluis was a blank white box. It now has the big red letters and tags that cover it in the street.",
