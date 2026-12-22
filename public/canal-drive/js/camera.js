@@ -84,6 +84,8 @@ class Camera {
     // leads it in chase and cockpit).
     this.targetX = followTarget.x;
     this.targetY = followTarget.y;
+    // The heading the view follows (the landing glide's, off a ferry): the first-person eye turns with it.
+    this.targetAngle = followTarget.angle;
     const ui = window.CanalRecallUi;
     const prefs = window.CanalRecallPreferences;
     const followOptions = prefs && prefs.CAMERA_FOLLOW_DEFAULTS;
