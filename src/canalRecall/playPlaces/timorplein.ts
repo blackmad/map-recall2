@@ -4,8 +4,8 @@
 // How it was read (+x east, +y north, z over the turf): 95 clicks on feet, joints and corners in one fit over twelve
 // panoramas of 16 September 2024 and 26 September 2025 (mean error 0.07 degrees, about 2 cm); the outline of the turf, the
 // wall and the brick corner from the 2025 and 2026 aerial photos.
-import earcut from 'earcut';
 import type { IconSoup, V } from '../streetIcons/soup';
+import { fill, smooth, tube } from './shapes';
 import type { PlayPlace } from './types';
 
 type P = [number, number];
@@ -14,24 +14,6 @@ const WOOD = '#c9b08f', WOOD_GREY = '#aa9d8b', ROOF = '#8f948f', LARCH = '#d0965
 const WALL = '#7d837f', WALL_TOP = '#a7aeaa', BRICK = '#a8705f', KERB = '#cbc9bf', CROC = '#c39a72', CROC_TOP = '#ab9d8a';
 
 const mix = (a: V, c: V, t: number): V => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t, a[2] + (c[2] - a[2]) * t];
-function tube(b: IconSoup, pts: readonly V[], w: number, hex: string, sides = 8): void { for (let i = 0; i + 1 < pts.length; i++) b.bar(pts[i], pts[i + 1], w, hex, sides); }
-/** A smooth line through `pts`, `n` steps between each two. */
-function smooth(pts: readonly V[], n = 4): V[] {
-  const at = (i: number): V => pts[Math.max(0, Math.min(pts.length - 1, i))], out: V[] = [];
-  for (let i = 0; i + 1 < pts.length; i++) for (let k = 0; k < n; k++) {
-    const t = k / n, [p, q, r, s] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-    out.push([0, 1, 2].map(j => 0.5 * (2 * q[j] + (r[j] - p[j]) * t + (2 * p[j] - 5 * q[j] + 4 * r[j] - s[j]) * t * t + (3 * q[j] - p[j] - 3 * r[j] + s[j]) * t * t * t)) as V);
-  }
-  return [...out, pts[pts.length - 1]];
-}
-function fill(b: IconSoup, ring: readonly P[], z: number, hex: string): void {
-  const at = earcut(ring.flat());
-  for (let i = 0; i < at.length; i += 3) {
-    const [p, q, r] = [ring[at[i]], ring[at[i + 1]], ring[at[i + 2]]], up = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]) > 0;
-    b.tri([...p, z], [...(up ? q : r), z], [...(up ? r : q), z], hex);
-  }
-}
-
 export const TURF_EDGE: P[] = [[-12.78, 9.09], [-10.78, 9.52], [-4.49, 7.23], [0.94, 5.37], [0.94, 3.52], [5.51, 2.09], [6.94, 2.95], [7.74, 4.8], [16.51, 1.95], [14.08, -1.2], [10.79, -4.34], [2.65, -9.2], [2.08, -9.05], [-5.63, -3.63], [-6.49, -3.63], [-13.06, -8.05], [-14.49, -0.2], [-14.2, 7.23]];
 const BRICKS: P[] = [[0.94, 5.37], [0.94, 3.52], [5.51, 2.09], [6.94, 2.95], [7.74, 4.8], [5.6, 5.5]];
 function turf(b: IconSoup): void {

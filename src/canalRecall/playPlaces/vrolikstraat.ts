@@ -8,14 +8,14 @@
 import { IconSoup, type V } from '../streetIcons/soup';
 import type { PlayPlace } from './types';
 
-type P = [number, number];
+export type P = [number, number];
 const POST = '#a3a9ac', STEEL = '#bcc4c8', BRIGHT = '#dfe5e8', DECK = '#8f979b', DARK = '#7b8488', ROPE = '#2f6d92', GOLD = '#d9b04a', SEAT = '#2f7fc9';
 const BRICK = ['#85695f', '#7b6058', '#8f7267', '#80655c'], CONCRETE = '#bdb8aa', SOIL = '#5d5142';
-const add = (a: P, b: P, t = 1): P => [a[0] + b[0] * t, a[1] + b[1] * t];
-const mid = (a: P, b: P, t = 0.5): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const unit = (a: P, b: P): P => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
-const v3 = (p: P, z: number): V => [p[0], p[1], z];
-function path(b: IconSoup, pts: V[], w: number, hex: string, sides = 6): void { for (let i = 0; i + 1 < pts.length; i++) b.bar(pts[i], pts[i + 1], w, hex, sides); }
+export const add = (a: P, b: P, t = 1): P => [a[0] + b[0] * t, a[1] + b[1] * t];
+export const mid = (a: P, b: P, t = 0.5): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+export const unit = (a: P, b: P): P => { const d = Math.hypot(b[0] - a[0], b[1] - a[1]); return [(b[0] - a[0]) / d, (b[1] - a[1]) / d]; };
+export const v3 = (p: P, z: number): V => [p[0], p[1], z];
+export function path(b: IconSoup, pts: V[], w: number, hex: string, sides = 6): void { for (let i = 0; i + 1 < pts.length; i++) b.bar(pts[i], pts[i + 1], w, hex, sides); }
 
 /** Posts of the tower. `square`: west-south, south-east, north-east, north-west; `six` runs from the bridge's south post round by the street. */
 export const TOWER = {
@@ -26,10 +26,10 @@ export const TOWER = {
   decks: [1.03, 1.26, 1.26, 1.26, 1.03, 1.26], squareDeck: 1.27, rail: 2.03, lowRail: 1.8,
 };
 
-function post(b: IconSoup, p: P, top: number, cap = STEEL): void {
+export function post(b: IconSoup, p: P, top: number, cap = STEEL): void {
   b.bar(v3(p, -0.2), v3(p, top), 0.105, POST, 10); b.drum(p[0], p[1], top - 0.02, top + 0.01, 0.066, cap, 10); b.bar(v3(p, top + 0.01), v3(p, top + 0.05), 0.07, cap, 6, 0.01);
 }
-function deck(b: IconSoup, pts: P[], top: number): void { // anticlockwise from above
+export function deck(b: IconSoup, pts: P[], top: number): void { // anticlockwise from above
   const c = pts.reduce((s, p) => add(s, p, 1 / pts.length), [0, 0] as P);
   pts.forEach((p, i) => {
     const q = pts[(i + 1) % pts.length];
@@ -38,12 +38,12 @@ function deck(b: IconSoup, pts: P[], top: number): void { // anticlockwise from 
   });
 }
 /** A railing between two posts: top and bottom tube and `n` thin uprights. */
-function railing(b: IconSoup, p: P, q: P, low: number, high: number, n: number): void {
+export function railing(b: IconSoup, p: P, q: P, low: number, high: number, n: number): void {
   b.bar(v3(p, high), v3(q, high), 0.042, BRIGHT, 8); b.bar(v3(p, low), v3(q, low), 0.035, STEEL, 6);
   for (let k = 1; k <= n; k++) { const m = mid(p, q, k / (n + 1)); b.bar(v3(m, low), v3(m, high), 0.026, STEEL, 5); }
 }
 /** A tube that leaves a rail at `from`, bends and stands on the ground at `to`. */
-function pole(b: IconSoup, from: P, to: P, z: number): void {
+export function pole(b: IconSoup, from: P, to: P, z: number): void {
   const L = Math.hypot(to[0] - from[0], to[1] - from[1]), r = Math.min(0.16, L), pts: V[] = [v3(from, z)];
   for (let i = 0; i <= 5; i++) { const a = i / 5 * Math.PI / 2; pts.push(v3(mid(from, to, (L - r + r * Math.sin(a)) / L), z - r + r * Math.cos(a))); }
   path(b, [...pts, v3(to, -0.1)], 0.038, STEEL);
@@ -83,12 +83,13 @@ function bridge(b: IconSoup): void {
   for (let k = 1; k < 24; k++) for (const [q, r, hex] of [[-0.21, -0.1, '#e7ebea'], [-0.1, 0.1, ROPE], [0.1, 0.21, '#e7ebea']] as const) b.bar(at(k / 24, q, 1.34), at(k / 24, r, 1.34), 0.034, hex, 5);
 }
 /** Height of the slide's floor and of its sides, by metres from the deck. */
-export const SLIDE: { from: P; to: P; width: number; run: [number, number, number][] } = {
+export interface Slide { from: P; to: P; width: number; run: [number, number, number][] }
+export const SLIDE: Slide = {
   from: [-1.26, -0.78], to: [1.28, 0.33], width: 0.66,
   run: [[0, 1.33, 1.84], [0.22, 1.32, 1.84], [0.42, 1.2, 1.62], [0.7, 0.99, 1.32], [1.05, 0.73, 1.0], [1.4, 0.5, 0.74], [1.7, 0.37, 0.58], [1.95, 0.32, 0.5], [2.25, 0.3, 0.45], [2.48, 0.29, 0.41], [2.62, 0.24, 0.34], [2.72, 0.12, 0.2], [2.77, 0, 0.03]],
 };
-function slide(b: IconSoup): void {
-  const { from, to, width, run } = SLIDE, u = unit(from, to), n: P = [-u[1], u[0]];
+export function slide(b: IconSoup, { from, to, width, run }: Slide = SLIDE): void {
+  const u = unit(from, to), n: P = [-u[1], u[0]];
   const at = (s: number, off: number, z: number): V => v3(add(add(from, u, s), n, off), z);
   for (let i = 0; i + 1 < run.length; i++) {
     const [s0, z0, t0] = run[i], [s1, z1, t1] = run[i + 1], w = width / 2, c = 0.1;
@@ -120,7 +121,7 @@ function roundabout(b: IconSoup): void {
   }
 }
 /** A spring seat, its handle end on +x: a bar to hold, or on the eastern one a wheel. */
-const springer = (spring: string, wheel: boolean) => (b: IconSoup): void => {
+export const springer = (spring: string, wheel: boolean) => (b: IconSoup): void => {
   b.box(-0.17, -0.17, -0.05, 0.17, 0.17, 0.015, '#a09d94');
   const coil = (t: number): V => [0.1 * Math.cos(t * 11 * Math.PI), 0.1 * Math.sin(t * 11 * Math.PI), 0.04 + 0.33 * t];
   for (let i = 0; i < 66; i++) b.bar(coil(i / 66), coil((i + 1) / 66), 0.032, i < 12 ? SEAT : spring, 5);
@@ -153,9 +154,18 @@ function floor(b: IconSoup): void {
 }
 
 /** Outer line of the wall, from its end by the west pavement round the street side to its end in the east. */
-export const WALL = { height: 1.08, thick: 0.44, line: [[-11.35, -4.4], [-9.62, -8.48], [4.25, -2.5], [8.1, -0.38], [10.73, 1.45], [13.1, 3.36], [11.5, 6]] as P[] };
+export interface BoxWall {
+  height: number; thick: number; line: P[];
+  /** Corners of the line with a concrete corner stone. */
+  stones: number[];
+  boxes: { seg: number; at: number; plants: [string, number, number][] }[];
+  brick: string[];
+  /** A pale strip along the inner edge between the boxes. */
+  strip?: string;
+}
+export const WALL = { height: 1.08, thick: 0.44, line: [[-11.35, -4.4], [-9.62, -8.48], [4.25, -2.5], [8.1, -0.38], [10.73, 1.45], [13.1, 3.36], [11.5, 6]] as P[], stones: [1, 5], brick: BRICK };
 /** Start of each flower box on the outer line's segments, metres from the segment's start; and what grew in it. */
-const BOXES: { seg: number; at: number; plants: [string, number, number][] }[] = [
+const BOXES: BoxWall['boxes'] = [
   { seg: 0, at: 1.98, plants: [['#c98872', 0.34, 6], ['#8aa05c', 0.26, 5]] },
   { seg: 1, at: 2.95, plants: [['#8c9d86', 0.3, 5], ['#7fa352', 0.18, 4]] },
   { seg: 1, at: 5.02, plants: [['#a3ada0', 0.36, 5], ['#6fa04a', 0.24, 5]] },
@@ -170,32 +180,32 @@ const BOXES: { seg: number; at: number; plants: [string, number, number][] }[] =
   { seg: 4, at: 0.8, plants: [['#5d9043', 0.2, 8], ['#d9493c', 0.26, 2]] },
   { seg: 5, at: 0.9, plants: [['#86ad4f', 0.18, 4], ['#5f8f4c', 0.42, 6]] },
 ];
-function wall(b: IconSoup): void {
-  const { height: H, thick: T, line } = WALL;
+export function wall(b: IconSoup, { height: H, thick: T, line, stones, boxes, brick, strip }: BoxWall = { ...WALL, boxes: BOXES }): void {
   for (let s = 0; s + 1 < line.length; s++) {
     const p = line[s], q = line[s + 1], u = unit(p, q), L = Math.hypot(q[0] - p[0], q[1] - p[1]), n: P = [-u[1], u[0]]; // n points inside
     const at = (d: number, off: number, z: number): V => v3(add(add(p, u, d), n, off), z);
     const m = Math.round(L / 0.44), rows = 9;
     for (let r = 0; r < rows; r++) for (let k = 0; k < m; k++) {
-      const z0 = r ? H * r / rows : -0.3, z1 = H * (r + 1) / rows - 0.012, o = r % 2 ? 0.5 : 0, d0 = Math.min(L, Math.max(0, (k - o) * L / m)), d1 = Math.min(L, (k + 1 - (k === m - 1 ? 0 : o)) * L / m), hex = BRICK[(r * 3 + k * 5 + (k >> 2)) % 4];
+      const z0 = r ? H * r / rows : -0.3, z1 = H * (r + 1) / rows - 0.012, o = r % 2 ? 0.5 : 0, d0 = Math.min(L, Math.max(0, (k - o) * L / m)), d1 = Math.min(L, (k + 1 - (k === m - 1 ? 0 : o)) * L / m), hex = brick[(r * 3 + k * 5 + (k >> 2)) % 4];
       b.quad(at(d0, 0, z0), at(d1, 0, z0), at(d1, 0, z1), at(d0, 0, z1), hex);
       if (r === 0 || r > 1) b.quad(at(d1, T, z0), at(d0, T, z0), at(d0, T, z1), at(d1, T, z1), hex);
       b.quad(at(d0, 0, z1), at(d1, 0, z1), at(d1, 0, z1 + 0.012), at(d0, 0, z1 + 0.012), '#6a5a53');
       b.quad(at(d1, T, z1), at(d0, T, z1), at(d0, T, z1 + 0.012), at(d1, T, z1 + 0.012), '#6a5a53');
     }
     const heads = Math.round(L / 0.105);
-    for (let k = 0; k < heads; k++) { const g = 0.008; b.quad(at(k * L / heads, 0, H), at((k + 1) * L / heads - g, 0, H), at((k + 1) * L / heads - g, T, H), at(k * L / heads, T, H), BRICK[(k * 7 + (k >> 2)) % 4]); b.quad(at((k + 1) * L / heads - g, 0, H - 0.004), at((k + 1) * L / heads, 0, H - 0.004), at((k + 1) * L / heads, T, H - 0.004), at((k + 1) * L / heads - g, T, H - 0.004), '#5f5a48'); }
-    if (s === 0) b.quad(at(0, T, -0.3), at(0, 0, -0.3), at(0, 0, H), at(0, T, H), BRICK[0]);
-    if (s + 2 === line.length) b.quad(at(L, 0, -0.3), at(L, T, -0.3), at(L, T, H), at(L, 0, H), BRICK[0]);
+    for (let k = 0; k < heads; k++) { const g = 0.008; b.quad(at(k * L / heads, 0, H), at((k + 1) * L / heads - g, 0, H), at((k + 1) * L / heads - g, T, H), at(k * L / heads, T, H), brick[(k * 7 + (k >> 2)) % 4]); b.quad(at((k + 1) * L / heads - g, 0, H - 0.004), at((k + 1) * L / heads, 0, H - 0.004), at((k + 1) * L / heads, T, H - 0.004), at((k + 1) * L / heads - g, T, H - 0.004), '#5f5a48'); }
+    if (strip) b.quad(at(0, T - 0.11, H + 0.006), at(L, T - 0.11, H + 0.006), at(L, T, H + 0.006), at(0, T, H + 0.006), strip);
+    if (s === 0) b.quad(at(0, T, -0.3), at(0, 0, -0.3), at(0, 0, H), at(0, T, H), brick[0]);
+    if (s + 2 === line.length) b.quad(at(L, 0, -0.3), at(L, T, -0.3), at(L, T, H), at(L, 0, H), brick[0]);
   }
-  for (const { seg, at: d, plants } of BOXES) {
+  for (const { seg, at: d, plants } of boxes) {
     const p = line[seg], u = unit(p, line[seg + 1]), box = new IconSoup();
     flowerTrough(box, plants, seg * 7 + Math.round(d));
     const o = add(p, u, d); b.add(box, o[0], o[1], 0, Math.atan2(u[1], u[0]));
   }
   // The two concrete corner stones.
-  for (const i of [1, 5]) {
-    const p = line[i], u = unit(p, line[i - 1]), w = unit(p, line[i + 1]), out = add(add(p, u, -0.012), w, -0.012), a = add(out, u, 0.46), c = add(a, w, 0.46), e = add(out, w, 0.46), ring = [out, e, c, a];
+  for (const i of stones) {
+    const p = line[i], u = unit(p, line[i - 1]), w = line[i + 1] ? unit(p, line[i + 1]) : [-u[1], u[0]] as P, out = add(add(p, u, -0.012), w, -0.012), a = add(out, u, 0.46), c = add(a, w, 0.46), e = add(out, w, 0.46), ring = [out, e, c, a];
     ring.forEach((g, k) => { const h = ring[(k + 1) % 4]; b.quad(v3(g, 0.74), v3(h, 0.74), v3(h, 1.11), v3(g, 1.11), CONCRETE); });
     b.quad(v3(ring[0], 1.11), v3(ring[1], 1.11), v3(ring[2], 1.11), v3(ring[3], 1.11), '#cbc7ba');
   }

@@ -1,8 +1,29 @@
 // Shapes the play places share: tube bars, tiled roofs, board walls, mesh fences, animals.
+import earcut from 'earcut';
 import { IconSoup, type V } from '../streetIcons/soup';
 
 export const STEEL = '#dce3e6', FENCE_GREEN = '#1f5a45', WHITE = '#f2f1ea';
 const lerp = (a: V, b: V, t: number): V => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t) as V;
+
+/** A bent tube through `pts`. */
+export function tube(b: IconSoup, pts: readonly V[], w: number, hex: string, sides = 8): void { for (let i = 0; i + 1 < pts.length; i++) b.bar(pts[i], pts[i + 1], w, hex, sides); }
+/** A smooth line through `pts`, `n` steps between each two. */
+export function smooth(pts: readonly V[], n = 4): V[] {
+  const at = (i: number): V => pts[Math.max(0, Math.min(pts.length - 1, i))], out: V[] = [];
+  for (let i = 0; i + 1 < pts.length; i++) for (let k = 0; k < n; k++) {
+    const t = k / n, [p, q, r, s] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    out.push([0, 1, 2].map(j => 0.5 * (2 * q[j] + (r[j] - p[j]) * t + (2 * p[j] - 5 * q[j] + 4 * r[j] - s[j]) * t * t + (3 * q[j] - p[j] - 3 * r[j] + s[j]) * t * t * t)) as V);
+  }
+  return [...out, pts[pts.length - 1]];
+}
+/** A flat face over any ring, seen from above. */
+export function fill(b: IconSoup, ring: readonly [number, number][], z: number, hex: string): void {
+  const at = earcut(ring.flat());
+  for (let i = 0; i < at.length; i += 3) {
+    const [p, q, r] = [ring[at[i]], ring[at[i + 1]], ring[at[i + 2]]], up = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]) > 0;
+    b.tri([...p, z], [...(up ? q : r), z], [...(up ? r : q), z], hex);
+  }
+}
 
 /** A roof face in rows of pantiles running up the slope from the eave e0-e1 to the ridge r0-r1 (a hip narrows; a point is r0 = r1). */
 export function tiledFace(b: IconSoup, e0: V, e1: V, r0: V, r1: V, tones: readonly string[], pitch = 0.3): void {
