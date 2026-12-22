@@ -17,6 +17,12 @@ type P = [number, number];
 export const TIP_WIDTH_M = 0.8;
 /** A corner is a tip when that width is only reached this many widths back from the point (0.9: sharper than about 67 degrees). */
 export const TIP_SHARPNESS = 0.9;
+/**
+ * Blunter corners, up to a square one, are rounded too: from the saddle a flared 70 degree bay end reads as a needle just
+ * the same (Jan Vrijmanstraat), and no kerb turns a square corner. Only a plain corner: the width grows evenly from the
+ * point (half of it half-way, within CORNER_EVEN), so the ends of narrow dividers and beds keep their shape.
+ */
+export const CORNER_SHARPNESS = 0.68, CORNER_EVEN = 0.08;
 /** Never cut more than this off (m, along either side); a longer needle is left and counted. */
 export const TIP_MAX_CUT_M = 4;
 /** A tip keeps widening: over the last TIP_GROW_BACK_M before the cut by at least TIP_GROW_M. A narrow strip does not, and stays. */
@@ -109,6 +115,8 @@ export function roundTips(cells: readonly RoadCell[]): { cells: RoadCell[]; stat
     return null;
   };
 
+  /** Points this run put in: never a corner to round again. */
+  const made = new Set<string>();
   const roundAt = (i: number, t: number): boolean => {
     const poly = polys[i], r = poly.rings[0], n = r.length, T = r[t], sign = Math.sign(signed(r));
     const a = r[(t + n - 1) % n], b = r[(t + 1) % n];
@@ -121,7 +129,13 @@ export function roundTips(cells: readonly RoadCell[]): { cells: RoadCell[]; stat
     }
     const long = d > MAX;
     if (long || !back || !on) { if (long) stats.left++; return false; }
-    if (d < TIP_SHARPNESS * dist(back.at, on.at)) return false;
+    const width = dist(back.at, on.at);
+    if (d < TIP_SHARPNESS * width) {
+      const h1 = walk(i, r, t, -1, Math.round(d / 2)), h2 = walk(i, r, t, 1, Math.round(d / 2));
+      if (d < CORNER_SHARPNESS * width || made.has(`${T}`) || back.pts.length || on.pts.length || !h1 || !h2 || Math.abs(dist(h1.at, h2.at) / width - Math.round(d / 2) / d) > CORNER_EVEN) return false;
+      // Behind the corner the piece goes on: the sides run on past the cut.
+      if (!walk(i, r, t, -1, 1.5 * d) || !walk(i, r, t, 1, 1.5 * d)) return false;
+    }
     const A = back.at, B = on.at, nearA = walk(i, r, t, -1, d - TIP_GROW_BACK_M * 10), nearB = walk(i, r, t, 1, d - TIP_GROW_BACK_M * 10);
     if (!nearA || !nearB || dist(A, B) - dist(nearA.at, nearB.at) < TIP_GROW_M * 10) return false;
     // The chain that goes: A … T … B, and the curve that takes its place.
@@ -189,6 +203,7 @@ export function roundTips(cells: readonly RoadCell[]): { cells: RoadCell[]; stat
     if (!swap(taker, chain.slice(s, e + 1), round)) return false;
     if (!swap(i, chain, curve)) { for (const q of polys[taker].rings) unlink(taker, q); polys[taker].rings = before; for (const q of before) link(taker, q); return false; }
 
+    for (const p of curve) made.add(`${p}`);
     // The kerb goes round the end.
     const gone = new Set<string>();
     for (let k = 0; k + 1 < chain.length; k++) gone.add(edgeKey(chain[k], chain[k + 1]));

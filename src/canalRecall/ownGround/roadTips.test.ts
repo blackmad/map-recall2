@@ -43,9 +43,16 @@ test('the pieces may lie in different cells', () => {
   for (const p of mine.filter(q => q !== '0,40')) assert.ok(theirs.has(p), `${p} is a corner of the road or the bay too`);
 });
 
-test('square corners, flush verges and points against a footway stay', () => {
-  const square = cell('0_0', [road, poly('parking', [point, [100, 40], [200, 40], [200, 0]]), poly('berm', [[0, 0], [0, 40], [100, 40], point])], [kerb]);
-  assert.equal(roundTips([square]).cells[0], square);
+test('a square corner between two roads is rounded once', () => {
+  const input = cell('0_0', [road, poly('parking', [point, [100, 40], [200, 40], [200, 0]]), poly('berm', [[0, 0], [0, 40], [100, 40], point])], [line([[0, 0], point, [100, 40]])]);
+  const once = roundTips([input]);
+  assert.deepEqual(once.stats.rounded, { berm: 1 });
+  assert.equal(roundTips(once.cells).cells[0], once.cells[0]);
+});
+
+test('blunt corners, flush verges and points against a footway stay', () => {
+  const blunt = cell('0_0', [road, poly('parking', [point, [140, 40], [200, 40], [200, 0]]), poly('berm', [[0, 0], [0, 40], [140, 40], point])], []);
+  assert.equal(roundTips([blunt]).cells[0], blunt);
   const flush = cell('0_0', [road, bay, { ...paving, c: 'verge', f: 1 }], []);
   assert.equal(roundTips([flush]).cells[0], flush);
   const footway = cell('0_0', [road, { ...bay, c: 'foot' }, paving], [kerb]);

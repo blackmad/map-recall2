@@ -13,7 +13,15 @@ const argOf = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ?
 const DIR = argOf('--dir') ?? 'public/data/extracts/amsterdam/roads-v1/cells-v3', OUT = argOf('--out') ?? DIR, check = process.argv.includes('--check');
 const files = readdirSync(DIR).filter(f => f.endsWith('.json.gz')).sort();
 const before = files.map(f => JSON.parse(gunzipSync(readFileSync(`${DIR}/${f}`)).toString()) as RoadCell);
-const { cells, stats } = roundTips(before);
+// A cut can leave a new corner beside it: rounds until nothing changes, so that --check finds nothing after a run.
+let { cells, stats } = roundTips(before), rounds = 1;
+for (let more = stats.where.length; more && rounds < 6; rounds++) {
+  const next = roundTips(cells);
+  more = next.stats.where.length;
+  cells = next.cells;
+  for (const [c, n] of Object.entries(next.stats.rounded)) stats.rounded[c] = (stats.rounded[c] ?? 0) + n;
+  stats = { rounded: stats.rounded, left: next.stats.left, cutM2: stats.cutM2 + next.stats.cutM2, where: [...stats.where, ...next.stats.where] };
+}
 const { where, ...counts } = stats;
 if (!check) mkdirSync(OUT, { recursive: true });
 let changed = 0;

@@ -17,7 +17,7 @@ import { auditCell } from '../../src/canalRecall/ownGround/groundAudit.ts';
 import { FEEDBACK_GROUND_SPOTS, GROUND_SPOTS, GROUND_SPOT_RADIUS_M } from '../../src/canalRecall/ownGround/groundRegressions.ts';
 import { R2_GROUND_PROBES, R2_GROUND_SPOTS, R2_ROAD_PROBES, R2_ZFIGHT_M2 } from '../../src/canalRecall/ownGround/r2GroundRegressions.ts';
 import { OPEN_GROUND_LAYER } from '../../src/canalRecall/ownGround/groundSurface.ts';
-import { layersAt } from '../../src/canalRecall/ownGround/groundCell.ts';
+import { layersAt, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { bridgeFeedbackRegressions } from './bridge-feedback-pins.ts';
 import { CROSSINGS } from '../../src/canalRecall/ownGround/crossings.ts';
 import { pointInRing } from '../../src/canalRecall/ownGround/decks.ts';
@@ -197,6 +197,7 @@ async function main(): Promise<void> {
   await bridgeFeedbackRegressions(read, check);
   await feedbackPlaces(store);
   await seamTearPlaces(store);
+  await streetsUnderBridges(store);
   console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed');
   if (failed) process.exitCode = 1;
 }
@@ -208,6 +209,21 @@ async function seamTearPlaces(store: GroundStore): Promise<void> {
     const t = seamTears(buildCell(await store.cellInput(key, 0)).layers);
     const m2 = t.list.reduce((a, e) => a + (Math.hypot(e.x - x, e.y - y) <= s.r ? e.m2 : 0), 0);
     check(m2 <= s.maxM2, `${s.id} (${s.notes.join(', ')}): seam tears ${m2.toFixed(3)} m2 within ${s.r} m <= ${s.maxM2}`);
+    store.forgetCells(new Set(GroundStore.neighbours(key)));
+  }
+}
+/**
+ * Paving that lies under a high bridge is drawn there (groundCell carryLand, 2026-12-22): the bridge's rise was measured
+ * from the riding surface, which is the bridge itself, so it counted as lying on the ground and the street under it was cut.
+ */
+const UNDER_BRIDGE: readonly { id: string; lng: number; lat: number; layer: GroundLayer; what: string }[] = [
+  { id: 'westerdokskade-berm', lng: 4.890238, lat: 52.382071, layer: 'paving', what: 'the strip between the red path and the clinkers, ragged where the cut ended' },
+];
+async function streetsUnderBridges(store: GroundStore): Promise<void> {
+  for (const s of UNDER_BRIDGE) {
+    const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y), { hits } = layersAt(buildCell(await store.cellInput(key, 0)), x, y);
+    const deck = hits.find(h => h.layer === 'deckBody')?.z ?? -Infinity, street = hits.find(h => h.layer === s.layer && h.z < deck - 2);
+    check(!!street, `${s.id}: ${s.layer} under the bridge (${s.what}); found ${hits.map(h => `${h.layer}@${h.z.toFixed(2)}`).join(' ')}`);
     store.forgetCells(new Set(GroundStore.neighbours(key)));
   }
 }
