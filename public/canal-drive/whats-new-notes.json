@@ -3,6 +3,85 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Foam has its real front door",
+      "text": "The photography museum on the Keizersgracht had a flat grey arch with its name painted on it. It has glass doors under the arch now, stone steps, the red banner, and its two brick neighbours with their high front steps.",
+      "where": [
+        4.89326,
+        52.36405
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-foam-before.jpg",
+          "alt": "A flat grey arch without a door",
+          "caption": "Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-foam-after.jpg",
+          "alt": "Glass doors under a stone arch, a red banner and a house with high steps",
+          "caption": "Keizersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Escape shows its name properly",
+      "text": "The club on the Rembrandtplein has crisp letters, a lit screen over its painted doors, a sloping glass canopy and the wooden café front beside it.",
+      "where": [
+        4.89637,
+        52.36655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-escape-before.jpg",
+          "alt": "A pale front with solid blocks for names",
+          "caption": "Rembrandtplein — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.1,
+              0.55,
+              0.43
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-escape-after.jpg",
+          "alt": "ESCAPE in black letters over orange and blue doors and a glass canopy",
+          "caption": "Rembrandtplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Cafe Sameplace has a door again",
+      "text": "The corner café on the Nassaukade was a brown panel with no way in. It has its double corner door, dark red woodwork, slatted windows and its name above the door.",
+      "where": [
+        4.87465,
+        52.37406
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cafe-sameplace-before.jpg",
+          "alt": "A flat brown corner without a door",
+          "caption": "Nassaukade — Before",
+          "guard": {
+            "target": [
+              0.455,
+              0.3,
+              0.115,
+              0.31
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cafe-sameplace-after.jpg",
+          "alt": "A dark red wooden front with a double corner door and the name above it",
+          "caption": "Nassaukade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The cruise terminal by the IJ is a whale of glass",
       "text": "The Passenger Terminal on the Piet Heinkade had blank orange walls. It has its long curved glass hall now, on a base of red-brown tiles, with the glazed entrance, the white air pipes, the flags and the brick wing beside it.",
       "where": [

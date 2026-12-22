@@ -3616,6 +3616,31 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     pink: {slot: 'accent', measured: '#d0628f', why: 'palette name only: flags and the picture strip'},
     bronze: {slot: 'accent', measured: '#2f4f9a', why: 'palette name only: the blue of the flags and the picture strip'},
   },
+  // Panoramas 20241203_0939_Track10-1_Sphere_00044 to _00046, recording_2025-06-16_06-42-40_01075 to _01080
+  'foam': {
+    brick: {slot: 'brick', measured: '#735c4e', why: 'grey-brown brick of numbers 611 and 613'},
+    concrete: {slot: 'paint', measured: '#a19f98', why: 'palette name only: smooth grey stone of the basements, steps and plinth'},
+    pink: {slot: 'paint', measured: '#f0ece0', why: 'palette name only: canvas window blinds'},
+    red: {slot: 'paint', measured: '#dc4530', why: 'the foam sign and banner, not brick'},
+  },
+  // Panoramas recording_2025-06-18_08-56-14_01066 to _01069
+  'sameplace': {
+    dark: {slot: 'paint', measured: '#4d2d27', why: 'ox-blood painted timber of the ground floor'},
+    concrete: {slot: 'paint', measured: '#5e352c', why: 'palette name only: door leaves and the name board'},
+    red: {slot: 'paint', measured: '#784a3e', why: 'palette name only: door panels and frames, not brick'},
+  },
+  // Panoramas recording_2025-06-19_03-28-47_01634 to _01636
+  perdu: {pink: {slot: 'paint', measured: '#ebe8df', why: 'palette name only: the white name board'}},
+  universiteitstheater: {pink: {slot: 'paint', measured: '#ece7da', why: 'palette name only: the white name boards and the plaster swags'}},
+  'escape-rembrandtplein': {
+    red: {slot: 'paint', measured: '#b02a2a', why: 'canopy strip and star, not brick'},
+    gold: {slot: 'paint', measured: '#e08a2c', why: 'palette name only: orange of the painted doors'},
+    copper: {slot: 'paint', measured: '#2f9fd6', why: 'palette name only: lit screen over the porch'},
+    pink: {slot: 'paint', measured: '#c23a8c', why: 'palette name only: lit screen over the porch'},
+    ochre: {slot: 'paint', measured: '#74503a', why: 'varnished timber of the cafe front'},
+    slate: {slot: 'paint', measured: '#1d2531', why: 'palette name only: porch walls and the big screen'},
+    greyBrick: {slot: 'paint', measured: '#9fb3ad', why: 'palette name only: glazing bars of the canopy'},
+  },
   'boom-chicago': {
     brick: {slot: 'brick', measured: '#5f443b', why: 'dark brown brick of the two towers, the drum and the hall (panoramas 2025-07-03)'},
     red: {slot: 'paint', measured: '#b82924', why: 'letters, banner and show posters, not brick'},

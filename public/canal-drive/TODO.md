@@ -116,7 +116,7 @@ Free for Antigravity:
     of the bar (there: ground-floor glass too dark, red brick too orange).
     Ranked by how often they are ridden past and how well known they are (2026-12-22): Hotel Krasnapolsky (held: wrong windows), Heineken brewery,
     De Hallen (ask the street-markets lane what stands on the Ten Katestraat side first), Van Gogh Museum, EYE, De Kleine Komedie,
-    Compagnietheater (held), Escape on the Rembrandtplein. Stadsschouwburg, Paradiso, De Papegaai, the
+    Compagnietheater (held). Escape's upper floors and side are still plain. Stadsschouwburg, Paradiso, De Papegaai, the
     Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
     The Beurs' water side, Beursstraat and north half still have the old window grid. The cruise terminal
     and the Mövenpick hotel on Piet Heinkade are done too; the low restaurant pavilion before them (sloping dark roof in the photos) is still a brick box.

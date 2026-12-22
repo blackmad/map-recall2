@@ -647,10 +647,16 @@
   }
  },
  "muziekgebouw-bimhuis": {
-  "sourceHash": "1078e89e8c261a75",
+  "sourceHash": "bc6284ac2115b30e",
   "buildVersion": 2,
-  "bytes": 43260,
-  "triangles": 915
+  "bytes": 43180,
+  "triangles": 915,
+  "lod2": {
+   "sourceHash": "bc6284ac2115b30e",
+   "buildVersion": 6,
+   "bytes": 26768,
+   "triangles": 343
+  }
  },
  "olvg-west": {
   "sourceHash": "f25854c3c0cab108",
@@ -676,6 +682,14 @@
    "buildVersion": 6,
    "bytes": 10520,
    "triangles": 564
+  }
+ },
+ "van-gogh-museum": {
+  "lod2": {
+   "sourceHash": "5c3b609e5dd4ba65",
+   "buildVersion": 6,
+   "bytes": 5964,
+   "triangles": 154
   }
  },
  "stedelijk-museum": {
@@ -757,7 +771,13 @@
   "sourceHash": "94ef7d2cb1f0f4c5",
   "buildVersion": 2,
   "bytes": 53484,
-  "triangles": 1668
+  "triangles": 1668,
+  "lod2": {
+   "sourceHash": "94ef7d2cb1f0f4c5",
+   "buildVersion": 6,
+   "bytes": 25696,
+   "triangles": 184
+  }
  },
  "silodam": {
   "sourceHash": "d2c86d728effc252",
@@ -818,40 +838,36 @@
   }
  },
  "felix-meritis": {
-  "sourceHash": "c4038eb5a4e83b7b",
+  "sourceHash": "2941e111978e4d8a",
   "buildVersion": 2,
-  "bytes": 26600,
-  "triangles": 1188,
+  "bytes": 39864,
+  "triangles": 1018,
   "lod2": {
-   "sourceHash": "c4038eb5a4e83b7b",
+   "sourceHash": "2941e111978e4d8a",
    "buildVersion": 6,
-   "bytes": 27152,
-   "triangles": 1545
+   "bytes": 44208,
+   "triangles": 1563
   }
  },
  "kleine-komedie": {
-  "sourceHash": "1305963d9b8347f4",
-  "buildVersion": 2,
-  "bytes": 20160,
-  "triangles": 558,
   "lod2": {
-   "sourceHash": "1305963d9b8347f4",
+   "sourceHash": "f5a1376d85fcade7",
    "buildVersion": 6,
-   "bytes": 4264,
-   "triangles": 66,
+   "bytes": 2960,
+   "triangles": 36,
    "cap": 600
   }
  },
  "de-balie": {
-  "sourceHash": "f7eb7c6559566ef9",
+  "sourceHash": "7cd3f038122891fd",
   "buildVersion": 2,
-  "bytes": 29072,
-  "triangles": 1290,
+  "bytes": 43272,
+  "triangles": 1184,
   "lod2": {
-   "sourceHash": "f7eb7c6559566ef9",
+   "sourceHash": "7cd3f038122891fd",
    "buildVersion": 6,
-   "bytes": 6544,
-   "triangles": 164
+   "bytes": 6324,
+   "triangles": 148
   }
  },
  "anne-frank-house": {
@@ -1268,16 +1284,15 @@
   }
  },
  "foam": {
-  "sourceHash": "90bae2c0c451ff1a",
-  "buildVersion": 3,
-  "bytes": 91660,
-  "triangles": 4328,
-  "far": true,
+  "sourceHash": "c12f7b26072edc2a",
+  "buildVersion": 2,
+  "bytes": 66780,
+  "triangles": 2656,
   "lod2": {
-   "sourceHash": "90bae2c0c451ff1a",
+   "sourceHash": "c12f7b26072edc2a",
    "buildVersion": 6,
-   "bytes": 10400,
-   "triangles": 473
+   "bytes": 14116,
+   "triangles": 707
   }
  },
  "huis-marseille": {
@@ -3448,16 +3463,16 @@
   }
  },
  "zevenlandenhuizen": {
-  "sourceHash": "150229fdc5785de5",
+  "sourceHash": "4a7ea9981a570681",
   "buildVersion": 3,
-  "bytes": 158640,
-  "triangles": 8588,
+  "bytes": 162944,
+  "triangles": 7852,
   "far": true,
   "lod2": {
-   "sourceHash": "150229fdc5785de5",
+   "sourceHash": "4a7ea9981a570681",
    "buildVersion": 6,
-   "bytes": 17528,
-   "triangles": 520,
+   "bytes": 14792,
+   "triangles": 404,
    "cap": 600
   }
  },
@@ -3568,16 +3583,16 @@
   }
  },
  "lloyd-hotel": {
-  "sourceHash": "b4bdac787a4d99e2",
+  "sourceHash": "8d4f31e13e8e289c",
   "buildVersion": 3,
-  "bytes": 141704,
-  "triangles": 8612,
+  "bytes": 152352,
+  "triangles": 8096,
   "far": true,
   "lod2": {
-   "sourceHash": "b4bdac787a4d99e2",
+   "sourceHash": "8d4f31e13e8e289c",
    "buildVersion": 6,
-   "bytes": 15016,
-   "triangles": 528
+   "bytes": 12560,
+   "triangles": 417
   }
  },
  "ronde-lutherse-kerk": {
@@ -3658,15 +3673,15 @@
   }
  },
  "artis-aquarium": {
-  "sourceHash": "faa8b522debe6126",
+  "sourceHash": "32ab8c95dcec5756",
   "buildVersion": 2,
-  "bytes": 51220,
-  "triangles": 2145,
+  "bytes": 60676,
+  "triangles": 1803,
   "lod2": {
-   "sourceHash": "faa8b522debe6126",
+   "sourceHash": "32ab8c95dcec5756",
    "buildVersion": 6,
-   "bytes": 10512,
-   "triangles": 294
+   "bytes": 10768,
+   "triangles": 306
   }
  },
  "krasnapolsky": {
@@ -3707,28 +3722,28 @@
   }
  },
  "pakhuis-de-zwijger": {
-  "sourceHash": "4943a8260e5c4e03",
+  "sourceHash": "6cec9e8856866a95",
   "buildVersion": 2,
-  "bytes": 42444,
-  "triangles": 2194,
+  "bytes": 46788,
+  "triangles": 1234,
   "lod2": {
-   "sourceHash": "4943a8260e5c4e03",
+   "sourceHash": "6cec9e8856866a95",
    "buildVersion": 6,
-   "bytes": 7032,
-   "triangles": 195
+   "bytes": 7040,
+   "triangles": 197
   }
  },
  "victoria-hotel": {
-  "sourceHash": "b042ae725fb5ece8",
+  "sourceHash": "ee30fdc391017442",
   "buildVersion": 3,
-  "bytes": 247844,
-  "triangles": 15425,
+  "bytes": 254728,
+  "triangles": 14945,
   "far": true,
   "lod2": {
-   "sourceHash": "b042ae725fb5ece8",
+   "sourceHash": "ee30fdc391017442",
    "buildVersion": 6,
-   "bytes": 17864,
-   "triangles": 693
+   "bytes": 12936,
+   "triangles": 464
   }
  },
  "woongebouw-wladiwostok": {
@@ -4588,22 +4603,22 @@
  },
  "de-otter": {
   "lod2": {
-   "sourceHash": "20c9d0dace2174e1",
+   "sourceHash": "dc8834936fcd3013",
    "buildVersion": 6,
    "bytes": 5300,
    "triangles": 60
   }
  },
  "d-admiraal": {
-  "sourceHash": "a75d487e29023373",
+  "sourceHash": "2c53eccbe44ee7fd",
   "buildVersion": 2,
-  "bytes": 35520,
-  "triangles": 984,
+  "bytes": 44660,
+  "triangles": 746,
   "lod2": {
-   "sourceHash": "a75d487e29023373",
+   "sourceHash": "2c53eccbe44ee7fd",
    "buildVersion": 6,
-   "bytes": 6200,
-   "triangles": 99
+   "bytes": 5812,
+   "triangles": 98
   }
  },
  "stationsplein-paviljoens": {
@@ -5350,7 +5365,13 @@
   "sourceHash": "441bdb8ab8fbd9e8",
   "buildVersion": 2,
   "bytes": 101008,
-  "triangles": 4874
+  "triangles": 4874,
+  "lod2": {
+   "sourceHash": "441bdb8ab8fbd9e8",
+   "buildVersion": 6,
+   "bytes": 32528,
+   "triangles": 1499
+  }
  },
  "apollo-hotel": {
   "sourceHash": "4bb31820a7282b1c",
@@ -5590,7 +5611,13 @@
   "buildVersion": 3,
   "bytes": 161524,
   "triangles": 8890,
-  "far": true
+  "far": true,
+  "lod2": {
+   "sourceHash": "8c6176ccf630b90c",
+   "buildVersion": 6,
+   "bytes": 34904,
+   "triangles": 1500
+  }
  },
  "albert-heijn-museumplein": {
   "lod2": {
@@ -5654,16 +5681,15 @@
   }
  },
  "ibis-city-west": {
-  "sourceHash": "00703acccf1cbad5",
-  "buildVersion": 3,
-  "bytes": 109088,
-  "triangles": 8077,
-  "far": true,
+  "sourceHash": "0acf5c81cb92c112",
+  "buildVersion": 2,
+  "bytes": 113476,
+  "triangles": 6991,
   "lod2": {
-   "sourceHash": "00703acccf1cbad5",
+   "sourceHash": "0acf5c81cb92c112",
    "buildVersion": 6,
-   "bytes": 27880,
-   "triangles": 1500
+   "bytes": 27368,
+   "triangles": 1499
   }
  },
  "winkelcentrum-plein-40-45": {
@@ -5684,7 +5710,13 @@
   "buildVersion": 3,
   "bytes": 217492,
   "triangles": 14870,
-  "far": true
+  "far": true,
+  "lod2": {
+   "sourceHash": "6b04ab5093a15b90",
+   "buildVersion": 6,
+   "bytes": 28140,
+   "triangles": 1496
+  }
  },
  "oude-turfmarkt-139": {
   "sourceHash": "19007b54b0636c4b",
@@ -5854,7 +5886,14 @@
   "buildVersion": 3,
   "bytes": 227928,
   "triangles": 13661,
-  "far": true
+  "far": true,
+  "lod2": {
+   "sourceHash": "7b7ab39b8fbd84c2",
+   "buildVersion": 6,
+   "bytes": 15728,
+   "triangles": 598,
+   "cap": 600
+  }
  },
  "nieuw-engeland": {
   "sourceHash": "99f4007b7bd0d0f5",
@@ -5961,15 +6000,15 @@
   }
  },
  "sameplace": {
-  "sourceHash": "dd74481ee0b4d680",
+  "sourceHash": "7c2a520efd7d9351",
   "buildVersion": 2,
-  "bytes": 64072,
-  "triangles": 1901,
+  "bytes": 68264,
+  "triangles": 2041,
   "lod2": {
-   "sourceHash": "dd74481ee0b4d680",
+   "sourceHash": "7c2a520efd7d9351",
    "buildVersion": 6,
-   "bytes": 7408,
-   "triangles": 200
+   "bytes": 8364,
+   "triangles": 204
   }
  },
  "blok0-ij4you": {
@@ -6045,7 +6084,13 @@
   "sourceHash": "56f4de117eb89add",
   "buildVersion": 2,
   "bytes": 43236,
-  "triangles": 940
+  "triangles": 940,
+  "lod2": {
+   "sourceHash": "56f4de117eb89add",
+   "buildVersion": 6,
+   "bytes": 5668,
+   "triangles": 107
+  }
  },
  "rijksakademie": {
   "sourceHash": "b8a59ba2871d4c35",
@@ -6064,7 +6109,21 @@
   "sourceHash": "cc4be67417febb7a",
   "buildVersion": 2,
   "bytes": 35764,
-  "triangles": 602
+  "triangles": 602,
+  "lod2": {
+   "sourceHash": "cc4be67417febb7a",
+   "buildVersion": 6,
+   "bytes": 4748,
+   "triangles": 73
+  }
+ },
+ "conservatorium-van-amsterdam": {
+  "lod2": {
+   "sourceHash": "aae8398e6af7ef9f",
+   "buildVersion": 6,
+   "bytes": 3876,
+   "triangles": 60
+  }
  },
  "arti-et-amicitiae": {
   "sourceHash": "fce8f3b50993c78d",
@@ -6106,11 +6165,25 @@
    "triangles": 79
   }
  },
+ "escape-rembrandtplein": {
+  "lod2": {
+   "sourceHash": "e88246ec34eae3fc",
+   "buildVersion": 6,
+   "bytes": 8952,
+   "triangles": 215
+  }
+ },
  "bitterzoet": {
   "sourceHash": "6c90e377cc576263",
   "buildVersion": 2,
   "bytes": 52164,
-  "triangles": 1203
+  "triangles": 1203,
+  "lod2": {
+   "sourceHash": "6c90e377cc576263",
+   "buildVersion": 6,
+   "bytes": 7224,
+   "triangles": 146
+  }
  },
  "skatecafe": {
   "sourceHash": "364b001ec96ba141",
@@ -6140,13 +6213,25 @@
   "sourceHash": "bae07b75b68b410e",
   "buildVersion": 2,
   "bytes": 52472,
-  "triangles": 1378
+  "triangles": 1378,
+  "lod2": {
+   "sourceHash": "bae07b75b68b410e",
+   "buildVersion": 6,
+   "bytes": 7980,
+   "triangles": 156
+  }
  },
  "q-factory": {
   "sourceHash": "8224a34c0c027138",
   "buildVersion": 2,
   "bytes": 82168,
-  "triangles": 3326
+  "triangles": 3326,
+  "lod2": {
+   "sourceHash": "8224a34c0c027138",
+   "buildVersion": 6,
+   "bytes": 9708,
+   "triangles": 343
+  }
  },
  "westergas-bazenwoning-west": {
   "sourceHash": "2d4f9b3f4a3ce1d7",
@@ -6172,42 +6257,48 @@
   "sourceHash": "681070935d5d8eca",
   "buildVersion": 2,
   "bytes": 46120,
-  "triangles": 1115
+  "triangles": 1115,
+  "lod2": {
+   "sourceHash": "681070935d5d8eca",
+   "buildVersion": 6,
+   "bytes": 8980,
+   "triangles": 271
+  }
  },
  "universiteitstheater": {
-  "sourceHash": "9f4352a89f243458",
+  "sourceHash": "cd205d6de5a746df",
   "buildVersion": 2,
-  "bytes": 45224,
-  "triangles": 1895,
+  "bytes": 59152,
+  "triangles": 1672,
   "lod2": {
-   "sourceHash": "9f4352a89f243458",
+   "sourceHash": "cd205d6de5a746df",
    "buildVersion": 6,
    "bytes": 8580,
    "triangles": 259
   }
  },
  "perdu": {
-  "sourceHash": "94166a5620444b41",
+  "sourceHash": "07de04c63cf760cb",
   "buildVersion": 2,
-  "bytes": 33272,
-  "triangles": 1264,
+  "bytes": 49016,
+  "triangles": 1094,
   "lod2": {
-   "sourceHash": "94166a5620444b41",
+   "sourceHash": "07de04c63cf760cb",
    "buildVersion": 6,
-   "bytes": 6380,
-   "triangles": 190
+   "bytes": 6828,
+   "triangles": 192
   }
  },
  "crea": {
-  "sourceHash": "91fec7525e9b5de9",
+  "sourceHash": "0757b7b8f089c732",
   "buildVersion": 3,
-  "bytes": 137832,
-  "triangles": 8223,
+  "bytes": 147992,
+  "triangles": 7922,
   "far": true,
   "lod2": {
-   "sourceHash": "91fec7525e9b5de9",
+   "sourceHash": "0757b7b8f089c732",
    "buildVersion": 6,
-   "bytes": 16992,
+   "bytes": 16988,
    "triangles": 1037
   }
  },
@@ -6215,25 +6306,37 @@
   "sourceHash": "3f77d1b4ac806fbb",
   "buildVersion": 2,
   "bytes": 50164,
-  "triangles": 1272
+  "triangles": 1272,
+  "lod2": {
+   "sourceHash": "3f77d1b4ac806fbb",
+   "buildVersion": 6,
+   "bytes": 8336,
+   "triangles": 231
+  }
  },
  "cristofori": {
-  "sourceHash": "cb3733a0c3c11244",
+  "sourceHash": "9dd3067ae6be9fe1",
   "buildVersion": 2,
-  "bytes": 27308,
-  "triangles": 1081,
+  "bytes": 39196,
+  "triangles": 942,
   "lod2": {
-   "sourceHash": "cb3733a0c3c11244",
+   "sourceHash": "9dd3067ae6be9fe1",
    "buildVersion": 6,
-   "bytes": 5808,
-   "triangles": 146
+   "bytes": 5796,
+   "triangles": 144
   }
  },
  "zaal-100": {
   "sourceHash": "d9cdc2527ca289aa",
   "buildVersion": 2,
   "bytes": 65276,
-  "triangles": 2098
+  "triangles": 2098,
+  "lod2": {
+   "sourceHash": "d9cdc2527ca289aa",
+   "buildVersion": 6,
+   "bytes": 28452,
+   "triangles": 323
+  }
  },
  "afas-live": {
   "sourceHash": "26e3479ae1557d11",
@@ -7178,7 +7281,13 @@
   "buildVersion": 3,
   "bytes": 153960,
   "triangles": 7889,
-  "far": true
+  "far": true,
+  "lod2": {
+   "sourceHash": "53f76865d2432e43",
+   "buildVersion": 6,
+   "bytes": 13812,
+   "triangles": 462
+  }
  },
  "hans-en-grietje-spiegelgracht": {
   "sourceHash": "b00085d0e37cca7d",
@@ -7370,7 +7479,13 @@
   "sourceHash": "403a93f47d7b2a5b",
   "buildVersion": 2,
   "bytes": 93892,
-  "triangles": 2988
+  "triangles": 2988,
+  "lod2": {
+   "sourceHash": "403a93f47d7b2a5b",
+   "buildVersion": 6,
+   "bytes": 11536,
+   "triangles": 283
+  }
  },
  "cafe-riche-rokin": {
   "sourceHash": "6bed19fe79330639",
@@ -7458,23 +7573,29 @@
   }
  },
  "lloyd-prins-hendrikkade-33": {
-  "sourceHash": "f13db3e2a1e5d751",
+  "sourceHash": "518f463163a564e2",
   "buildVersion": 3,
-  "bytes": 159900,
-  "triangles": 8915,
+  "bytes": 175676,
+  "triangles": 8903,
   "far": true,
   "lod2": {
-   "sourceHash": "f13db3e2a1e5d751",
+   "sourceHash": "518f463163a564e2",
    "buildVersion": 6,
-   "bytes": 17200,
-   "triangles": 557
+   "bytes": 16676,
+   "triangles": 532
   }
  },
  "batavia-prins-hendrikkade": {
   "sourceHash": "f46c14f631f9b35f",
   "buildVersion": 2,
   "bytes": 44492,
-  "triangles": 1056
+  "triangles": 1056,
+  "lod2": {
+   "sourceHash": "f46c14f631f9b35f",
+   "buildVersion": 6,
+   "bytes": 3976,
+   "triangles": 66
+  }
  },
  "leidsestraat-1": {
   "sourceHash": "37fd2d0c3e767ee4",
@@ -7524,6 +7645,14 @@
    "triangles": 119
   }
  },
+ "sluyswacht": {
+  "lod2": {
+   "sourceHash": "405ef6bb955108d4",
+   "buildVersion": 6,
+   "bytes": 2908,
+   "triangles": 24
+  }
+ },
  "damrak-37": {
   "sourceHash": "76bc2be97c59bedb",
   "buildVersion": 2,
@@ -7540,7 +7669,13 @@
   "sourceHash": "f51945ba8d22be83",
   "buildVersion": 2,
   "bytes": 96568,
-  "triangles": 3771
+  "triangles": 3771,
+  "lod2": {
+   "sourceHash": "f51945ba8d22be83",
+   "buildVersion": 6,
+   "bytes": 14028,
+   "triangles": 377
+  }
  },
  "raadhuisstraat-52": {
   "sourceHash": "70c96e7854e2c004",
@@ -9712,7 +9847,13 @@
   "sourceHash": "5c33b534fa875044",
   "buildVersion": 2,
   "bytes": 84012,
-  "triangles": 3575
+  "triangles": 3575,
+  "lod2": {
+   "sourceHash": "5c33b534fa875044",
+   "buildVersion": 6,
+   "bytes": 33428,
+   "triangles": 1469
+  }
  },
  "amstel-127-135": {
   "sourceHash": "1cf5aec56216b7ae",
@@ -10867,7 +11008,13 @@
   "sourceHash": "35aea06be560531c",
   "buildVersion": 2,
   "bytes": 64292,
-  "triangles": 2003
+  "triangles": 2003,
+  "lod2": {
+   "sourceHash": "35aea06be560531c",
+   "buildVersion": 6,
+   "bytes": 9732,
+   "triangles": 288
+  }
  },
  "onze-lieve-vrouwekerk": {
   "sourceHash": "23963dd5087c5943",
@@ -11304,14 +11451,26 @@
   "sourceHash": "7b45e5ceb1e6338c",
   "buildVersion": 2,
   "bytes": 43172,
-  "triangles": 1020
+  "triangles": 1020,
+  "lod2": {
+   "sourceHash": "7b45e5ceb1e6338c",
+   "buildVersion": 6,
+   "bytes": 5828,
+   "triangles": 88
+  }
  },
  "da-costakade-49": {
   "sourceHash": "79be4a77d59e5511",
   "buildVersion": 3,
   "bytes": 282316,
   "triangles": 17202,
-  "far": true
+  "far": true,
+  "lod2": {
+   "sourceHash": "79be4a77d59e5511",
+   "buildVersion": 6,
+   "bytes": 21548,
+   "triangles": 1066
+  }
  },
  "houseboat-mondrian-bilderdijk": {
   "sourceHash": "4bef0337d9b4f703",
@@ -11654,7 +11813,13 @@
   "sourceHash": "844dec06637bd7fb",
   "buildVersion": 2,
   "bytes": 72284,
-  "triangles": 2572
+  "triangles": 2572,
+  "lod2": {
+   "sourceHash": "844dec06637bd7fb",
+   "buildVersion": 6,
+   "bytes": 11256,
+   "triangles": 318
+  }
  },
  "houseboat-car-roof": {
   "sourceHash": "4ceff7b15f7fc0e3",
@@ -11997,7 +12162,13 @@
   "sourceHash": "9aabd93f40281ca5",
   "buildVersion": 2,
   "bytes": 45620,
-  "triangles": 1037
+  "triangles": 1037,
+  "lod2": {
+   "sourceHash": "9aabd93f40281ca5",
+   "buildVersion": 6,
+   "bytes": 4884,
+   "triangles": 113
+  }
  },
  "montessorischool-de-eilanden": {
   "sourceHash": "7d972e2d9d9014d3",

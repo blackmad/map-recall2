@@ -251,10 +251,6 @@
    "poke": 1,
    "outside": 3
   },
-  "foam": {
-   "float": 8,
-   "outside": 38
-  },
   "frascati": {
    "poke": 1,
    "outside": 9

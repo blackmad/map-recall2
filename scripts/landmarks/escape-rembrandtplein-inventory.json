@@ -59,8 +59,8 @@
       0.53
      ],
      "plan": "modelled",
-     "seenIn": "b_20241211_0954_Track19_Sphere_00100",
-     "how": "mixed-case glyph runs (venue-kit lettering, 0.5 m tracking) in black"
+     "seenIn": "recording_2025-06-19_03-28-47_01634",
+     "how": "sign labels one letter at a time (venue-kit lettering, 0.3 m tracking) in black"
     },
     {
      "id": "e-bavaria",
@@ -89,26 +89,26 @@
     {
      "id": "e-canopy",
      "kind": "canopy",
-     "where": "glass canopy over the whole ground floor at 3.5 m, projecting about 2 m, dark fascia",
+     "where": "sloping glass canopy over the cafe on the east half",
      "approxSizeM": [
       18.1,
       0.3
      ],
      "plan": "modelled",
-     "seenIn": "b_20241211_0954_Track19_Sphere_00100",
-     "how": "green-grey canopy glass slab with a dark fascia"
+     "seenIn": "recording_2025-06-19_03-28-47_01634",
+     "how": "sloped glass sheet with nine glazing bars and a red strip along its foot"
     },
     {
      "id": "e-awning",
      "kind": "canopy",
-     "where": "the cafe red awning across the east half of the ground floor",
+     "where": "the red strip along the canopy foot",
      "approxSizeM": [
       9.4,
       0.7
      ],
      "plan": "modelled",
-     "seenIn": "b_20241211_0954_Track19_Sphere_00100",
-     "how": "curved awning (nearbar awning) in red"
+     "seenIn": "recording_2025-06-19_03-28-47_01634",
+     "how": "red slab under the canopy edge"
     },
     {
      "id": "e-club",

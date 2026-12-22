@@ -75,8 +75,9 @@ function transformPoint(m: ArrayLike<number>, p: ArrayLike<number>, out: Float32
 /** Whether a model's materials take the recipe look at runtime (explicit slots): its lod2 colours would be wrong. */
 export function hasRecipeSlots(document: Document): boolean {
   return document.getRoot().listMaterials().some(m => {
-    const extras = m.getExtras() as { materialSlot?: unknown; materialSlotSource?: unknown };
-    return !!extras?.materialSlot && extras.materialSlotSource !== 'inferred';
+    const extras = m.getExtras() as { materialSlot?: unknown; materialSlotSource?: unknown; signLabel?: unknown };
+    // Sign labels built before 2026-12-22 carry an unsourced slot by accident; they are no recipe look.
+    return !extras?.signLabel && !!extras?.materialSlot && extras.materialSlotSource !== 'inferred';
   });
 }
 

@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {planarPolygon} from './worship-shell';
 import {wallsOf, wallTop, type Wall} from './worship-walls';
-import {archSlab, frameOf, poly, roofHeightAt, setSink, slab, type Frame} from './nearbar-kit';
+import {archSlab, frameOf, letters, poly, roofHeightAt, setSink, slab, type Frame} from './nearbar-kit';
 import source from './victoria-hotel-footprints.json';
 
 /**
@@ -157,8 +157,8 @@ export function buildVictoriaHotel(_w: number, _d: number, b: BuildingTools & {m
   {
     const a = 70 * Math.PI / 180, n: [number, number] = [Math.sin(a), -Math.cos(a)], f: Frame = {origin: [3.2, 1.0], tangent: [n[1], -n[0]], n};
     const base = (roofHeightAt(source.surfaces as never, 3.2, 1.0) ?? 25.5) + 0.7;
-    glyphs(b, f, 'VICTORIA', 0, base + 1.5, 0.1, 0.2, 0.18, 'gold');
-    glyphs(b, f, 'HOTEL', 0, base, 0.1, 0.13, 0.15, 'gold');
+    letters(b, f, 'VICTORIA', 0, base + 1.5, 0.1, 0.2, 0.18, 'gold');
+    letters(b, f, 'HOTEL', 0, base, 0.1, 0.13, 0.15, 'gold');
     slab(b, f, 0, base + 1.5 + 0.55, 9.6, 0.14, 0.26, 'dark', 0.0);      // letter rails
     slab(b, f, 0, base + 0.35, 3.9, 0.12, 0.22, 'dark', 0.0);
     for (const t of [-4.4, 0, 4.4]) slab(b, f, t, base - 0.7, 0.14, 3.0, 0.12, 'dark', 0.0);
@@ -166,31 +166,3 @@ export function buildVictoriaHotel(_w: number, _d: number, b: BuildingTools & {m
   setSink(0);
 }
 
-const GL: Record<string, string[]> = {
-  V: ['10001', '10001', '10001', '10001', '01010', '01010', '00100'],
-  I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
-  C: ['01111', '10000', '10000', '10000', '10000', '10000', '01111'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
-  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
-  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-};
-function glyphs(b: BuildingTools, f: Frame, text: string, t: number, y: number, out: number, px: number, d: number, colour: string) {
-  const total = ([...text].length * 6 - 1) * px; let u = t - total / 2;
-  for (const ch of text) {
-    const rows = GL[ch];
-    if (rows) for (let j = 0; j < 7; j++) {
-      const row = rows[j]; let k = 0;
-      while (k < 5) {
-        if (row[k] !== '1') { k++; continue; }
-        let e = k; while (e < 5 && row[e] === '1') e++;
-        slab(b, f, u + (k + e) / 2 * px, y + (6 - j) * px, (e - k) * px, px, d, colour, out);
-        k = e;
-      }
-    }
-    u += 6 * px;
-  }
-}

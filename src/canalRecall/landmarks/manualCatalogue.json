@@ -2969,6 +2969,19 @@
       "NL.IMBAG.Pand.0363100012167978"
     ],
     "spatialSuppression": false,
+    "materialOverrides": {
+      "stone": "#c0b59c",
+      "concrete": "#a19f98",
+      "brick": "#735c4e",
+      "white": "#f1eee4",
+      "pink": "#f0ece0",
+      "dark": "#22292d",
+      "bronze": "#2f3536",
+      "red": "#dc4530",
+      "gold": "#d3a740",
+      "glass": "#3d4a50",
+      "slate": "#5a5553"
+    },
     "footprint": {
       "centre": [
         4.893417347733199,
@@ -78503,14 +78516,15 @@
       "white": "#f0efe4",
       "frame": "#f2f1ea",
       "glass": "#3f4c54",
-      "dark": "#4f3226",
+      "dark": "#4d2d27",
       "slate": "#4a4b53",
       "stone": "#2f3030",
       "blue": "#3e6299",
       "gold": "#e2683c",
       "bronze": "#26282a",
       "ochre": "#eeede2",
-      "concrete": "#d9d6cc",
+      "concrete": "#5e352c",
+      "red": "#784a3e",
       "pink": "#eadfc6",
       "green": "#8e99a2",
       "copper": "#b8435a"
@@ -82310,7 +82324,12 @@
       "green": "#2e7a3a",
       "red": "#b02a2a",
       "bronze": "#18191b",
-      "canopyGlass": "#7a948c"
+      "canopyGlass": "#7a948c",
+      "gold": "#e08a2c",
+      "copper": "#2f9fd6",
+      "pink": "#c23a8c",
+      "ochre": "#74503a",
+      "greyBrick": "#9fb3ad"
     },
     "attribution": {
       "title": "Escape, Rembrandtplein 11, Amsterdam: the nightclub in the former Rembrandtpleintheater",
@@ -84161,6 +84180,7 @@
     },
     "bagYear": 1632,
     "materialOverrides": {
+      "pink": "#ece7da",
       "brick": "#b4705a",
       "red": "#6e4d49",
       "white": "#ece7da",
@@ -84344,6 +84364,7 @@
     },
     "bagYear": 1989,
     "materialOverrides": {
+      "pink": "#ebe8df",
       "brick": "#6e4c3a",
       "red": "#5b3a2f",
       "white": "#ebe8df",

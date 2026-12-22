@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Foam, Escape and Cafe Sameplace; names set in real letters; signs that drew as solid blocks (2026-12-22)
+
+David's older ride notes 7c6d4726 (Escape), 56d184b2 (Cafe Sameplace) and ebb742c7 (Foam), each traced to its cause and counted over all landmark models.
+
+- **Foam** (`foam-fronts.ts`): the arch was one pane of grey with FOAM painted across it. Now cut masonry fronts for all three houses: Museum Fodor's stone
+  front with glass doors under the arch, the red banner and sign, and the two brick houses with stoops, blinds and neck gables. The opening
+  allowance (8 floating, 38 outside) is gone.
+- **Escape:** porch with painted doors under the lit screen, sloping glass canopy, timber café bays. **Cafe Sameplace:** its door leaf had the colour of
+  the wall, so it could not be seen. `timberDoor()` in `venue-kit.ts` now refuses a leaf in the wall's colour. A scan of 72 doors in the landmark builders found
+  this fault only here.
+- **Spaced lettering** fell back to 5x7 pixel glyphs, one box a dot (note 7c6d4726). `lettering()` with `track` now sets one sign label a letter, and
+  the builders with a pixel font of their own use the same labels: 17 landmarks besides Escape, among them the Victoria Hotel, De Balie, Pathé de Munt,
+  Felix Meritis, the two mills and the Lloyd Hotel. Still pixel or stroke fonts: CREA's and Zaal 100's upright signs (labels cannot turn in the wall plane
+  yet), IJdock, Mezrab, The Edge, the Rietveld Academie and the station.
+- **Names as solid blocks:** `build-manual-landmarks.ts` gave a sign label the material slot of its colour. The city look then replaced its font texture
+  by a flat slot (47 models: Melkweg, Meervaart, Van Gogh Museum...), and `build-landmark-lods.ts` took the unsourced slot for a recipe look and dropped the
+  model's lod2. Labels carry no slot any more, `slotForMaterial` leaves them alone, and those 47 models have an lod2 again (lod2 total 13.27 to 13.90 MB).
+
 ## The cruise terminal and the Mövenpick hotel by the IJ (2026-12-22)
 
 David's older notes 507f1877 (a blank orange wall with a grey mass behind it) and 1343dd2e (a gap under the glass tower), both on Piet Heinkade.

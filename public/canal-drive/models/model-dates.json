@@ -512,18 +512,13 @@
       "dateSource": "asset-update"
     },
     "artis-aquarium": {
-      "updatedAt": "2026-10-20T10:16:53.348Z",
-      "version": "faa8b522debe6126",
+      "updatedAt": "2026-12-22T15:51:41.933Z",
+      "version": "32ab8c95dcec5756",
       "dateSource": "asset-update"
     },
     "artis-aquarium.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.315Z",
-      "version": "02ffdc6d036767ce",
-      "dateSource": "asset-update"
-    },
-    "artis-aquarium.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.132Z",
-      "version": "8a15c6d50c9a2a58",
+      "updatedAt": "2026-12-22T15:37:18.981Z",
+      "version": "5b2ef53b122254f9",
       "dateSource": "asset-update"
     },
     "artis-entrance": {
@@ -1912,33 +1907,23 @@
       "dateSource": "asset-update"
     },
     "crea": {
-      "updatedAt": "2026-11-15T08:30:31.115Z",
-      "version": "91fec7525e9b5de9",
+      "updatedAt": "2026-12-22T15:51:42.633Z",
+      "version": "0757b7b8f089c732",
       "dateSource": "asset-update"
     },
     "crea.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.257Z",
-      "version": "0f446464e4a9f07f",
-      "dateSource": "asset-update"
-    },
-    "crea.lod2": {
-      "updatedAt": "2026-11-15T10:29:50.580Z",
-      "version": "0f9af3c4a06f0f67",
+      "updatedAt": "2026-12-22T15:37:20.029Z",
+      "version": "6359b31b0fe45d38",
       "dateSource": "asset-update"
     },
     "cristofori": {
-      "updatedAt": "2026-11-15T09:07:24.666Z",
-      "version": "cb3733a0c3c11244",
+      "updatedAt": "2026-12-22T15:51:42.757Z",
+      "version": "9dd3067ae6be9fe1",
       "dateSource": "asset-update"
     },
     "cristofori.lod1": {
-      "updatedAt": "2026-11-15T08:01:44.706Z",
-      "version": "81c77fb10095811c",
-      "dateSource": "asset-update"
-    },
-    "cristofori.lod2": {
-      "updatedAt": "2026-11-15T08:01:44.706Z",
-      "version": "82ffb9bef8ddeb82",
+      "updatedAt": "2026-12-22T15:37:20.165Z",
+      "version": "05caa62c1c5cb985",
       "dateSource": "asset-update"
     },
     "cromhouthuizen": {
@@ -1957,18 +1942,13 @@
       "dateSource": "asset-update"
     },
     "d-admiraal": {
-      "updatedAt": "2026-10-25T08:03:40.844Z",
-      "version": "a75d487e29023373",
+      "updatedAt": "2026-12-22T15:51:42.145Z",
+      "version": "2c53eccbe44ee7fd",
       "dateSource": "asset-update"
     },
     "d-admiraal.lod1": {
-      "updatedAt": "2026-10-25T08:03:44.377Z",
-      "version": "b84acf9e0dc7d483",
-      "dateSource": "asset-update"
-    },
-    "d-admiraal.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.142Z",
-      "version": "36fb822cb51f4fc3",
+      "updatedAt": "2026-12-22T15:37:19.385Z",
+      "version": "b3a1c9013b8bb20d",
       "dateSource": "asset-update"
     },
     "da-costakade-13": {
@@ -2112,18 +2092,13 @@
       "dateSource": "asset-update"
     },
     "de-balie": {
-      "updatedAt": "2026-12-13T10:42:05.425Z",
-      "version": "f7eb7c6559566ef9",
+      "updatedAt": "2026-12-22T15:51:41.285Z",
+      "version": "7cd3f038122891fd",
       "dateSource": "asset-update"
     },
     "de-balie.lod1": {
-      "updatedAt": "2026-12-13T09:08:42.588Z",
-      "version": "76861295a341b35f",
-      "dateSource": "asset-update"
-    },
-    "de-balie.lod2": {
-      "updatedAt": "2026-12-13T09:08:43.047Z",
-      "version": "b65ce9d7dcfe442e",
+      "updatedAt": "2026-12-22T15:37:18.369Z",
+      "version": "50f8648edc3be286",
       "dateSource": "asset-update"
     },
     "de-bazel": {
@@ -2437,13 +2412,8 @@
       "dateSource": "asset-update"
     },
     "de-otter": {
-      "updatedAt": "2026-10-25T08:03:38.707Z",
-      "version": "20c9d0dace2174e1",
-      "dateSource": "asset-update"
-    },
-    "de-otter.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.145Z",
-      "version": "f48220ab522165d7",
+      "updatedAt": "2026-12-22T15:51:42.121Z",
+      "version": "dc8834936fcd3013",
       "dateSource": "asset-update"
     },
     "de-papegaai": {
@@ -3332,8 +3302,8 @@
       "dateSource": "asset-update"
     },
     "escape-rembrandtplein": {
-      "updatedAt": "2026-12-14T08:06:27.251Z",
-      "version": "7d4002106de29984",
+      "updatedAt": "2026-12-22T15:51:42.373Z",
+      "version": "e88246ec34eae3fc",
       "dateSource": "asset-update"
     },
     "europarking-marnixstraat": {
@@ -3392,18 +3362,13 @@
       "dateSource": "asset-update"
     },
     "felix-meritis": {
-      "updatedAt": "2026-12-01T12:08:46.215Z",
-      "version": "c4038eb5a4e83b7b",
+      "updatedAt": "2026-12-22T15:51:41.165Z",
+      "version": "2941e111978e4d8a",
       "dateSource": "asset-update"
     },
     "felix-meritis.lod1": {
-      "updatedAt": "2026-12-01T12:23:35.034Z",
-      "version": "ed135e2e7b9d1e17",
-      "dateSource": "asset-update"
-    },
-    "felix-meritis.lod2": {
-      "updatedAt": "2026-12-01T12:23:37.137Z",
-      "version": "cdc007ae8fb54c4a",
+      "updatedAt": "2026-12-22T15:37:18.241Z",
+      "version": "295d0b557c8aa03f",
       "dateSource": "asset-update"
     },
     "figure-decoupee": {
@@ -3632,18 +3597,13 @@
       "dateSource": "asset-update"
     },
     "foam": {
-      "updatedAt": "2026-12-13T21:28:25.192Z",
-      "version": "90bae2c0c451ff1a",
+      "updatedAt": "2026-12-22T15:51:41.429Z",
+      "version": "c12f7b26072edc2a",
       "dateSource": "asset-update"
     },
     "foam.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.192Z",
-      "version": "0ccbea055a588a66",
-      "dateSource": "asset-update"
-    },
-    "foam.lod2": {
-      "updatedAt": "2026-12-13T22:08:56.881Z",
-      "version": "9c794a78b5cfe637",
+      "updatedAt": "2026-12-22T15:19:50.589Z",
+      "version": "e0ef3e0bee5714c1",
       "dateSource": "asset-update"
     },
     "food-center-gate": {
@@ -5867,18 +5827,13 @@
       "dateSource": "asset-update"
     },
     "ibis-city-west": {
-      "updatedAt": "2026-11-06T23:28:24.287Z",
-      "version": "00703acccf1cbad5",
+      "updatedAt": "2026-12-22T15:51:42.301Z",
+      "version": "0acf5c81cb92c112",
       "dateSource": "asset-update"
     },
     "ibis-city-west.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.482Z",
-      "version": "857f1003e7dd6968",
-      "dateSource": "asset-update"
-    },
-    "ibis-city-west.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.161Z",
-      "version": "4c3ad7edf773c128",
+      "updatedAt": "2026-12-22T15:37:19.569Z",
+      "version": "62ba0d3910e56722",
       "dateSource": "asset-update"
     },
     "idfa-pavilion": {
@@ -6862,18 +6817,8 @@
       "dateSource": "asset-update"
     },
     "kleine-komedie": {
-      "updatedAt": "2026-12-13T10:42:05.250Z",
-      "version": "1305963d9b8347f4",
-      "dateSource": "asset-update"
-    },
-    "kleine-komedie.lod1": {
-      "updatedAt": "2026-12-13T09:08:42.530Z",
-      "version": "592e95c432569b2d",
-      "dateSource": "asset-update"
-    },
-    "kleine-komedie.lod2": {
-      "updatedAt": "2026-12-13T09:08:42.837Z",
-      "version": "bb20c67b63abf4e3",
+      "updatedAt": "2026-12-22T15:51:41.205Z",
+      "version": "f5a1376d85fcade7",
       "dateSource": "asset-update"
     },
     "kleine-trippenhuis": {
@@ -7657,33 +7602,23 @@
       "dateSource": "asset-update"
     },
     "lloyd-hotel": {
-      "updatedAt": "2026-10-24T16:58:18.172Z",
-      "version": "b4bdac787a4d99e2",
+      "updatedAt": "2026-12-22T15:51:41.865Z",
+      "version": "8d4f31e13e8e289c",
       "dateSource": "asset-update"
     },
     "lloyd-hotel.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.574Z",
-      "version": "50ca0ab4138c2b37",
-      "dateSource": "asset-update"
-    },
-    "lloyd-hotel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.167Z",
-      "version": "05b294bf9128f832",
+      "updatedAt": "2026-12-22T15:37:18.841Z",
+      "version": "2a03bd07ae6a0850",
       "dateSource": "asset-update"
     },
     "lloyd-prins-hendrikkade-33": {
-      "updatedAt": "2026-11-27T10:19:58.632Z",
-      "version": "f13db3e2a1e5d751",
+      "updatedAt": "2026-12-22T15:51:42.909Z",
+      "version": "518f463163a564e2",
       "dateSource": "asset-update"
     },
     "lloyd-prins-hendrikkade-33.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.576Z",
-      "version": "2d2cb604dde0f01b",
-      "dateSource": "asset-update"
-    },
-    "lloyd-prins-hendrikkade-33.lod2": {
-      "updatedAt": "2026-11-27T20:55:01.138Z",
-      "version": "d717f1c4707faa95",
+      "updatedAt": "2026-12-22T15:37:20.385Z",
+      "version": "dd83f0effbbcdd0d",
       "dateSource": "asset-update"
     },
     "lofi": {
@@ -8562,13 +8497,13 @@
       "dateSource": "asset-update"
     },
     "muziekgebouw-bimhuis": {
-      "updatedAt": "2026-12-22T15:04:50.385Z",
-      "version": "1078e89e8c261a75",
+      "updatedAt": "2026-12-22T15:51:41.093Z",
+      "version": "bc6284ac2115b30e",
       "dateSource": "asset-update"
     },
     "muziekgebouw-bimhuis.lod1": {
-      "updatedAt": "2026-12-22T14:58:26.405Z",
-      "version": "de7c3bc891373f17",
+      "updatedAt": "2026-12-22T15:04:56.873Z",
+      "version": "fb4b16e22a296904",
       "dateSource": "asset-update"
     },
     "muziekschool-jacob-van-campen": {
@@ -9782,18 +9717,13 @@
       "dateSource": "asset-update"
     },
     "pakhuis-de-zwijger": {
-      "updatedAt": "2026-10-20T10:16:53.440Z",
-      "version": "4943a8260e5c4e03",
+      "updatedAt": "2026-12-22T15:51:41.973Z",
+      "version": "6cec9e8856866a95",
       "dateSource": "asset-update"
     },
     "pakhuis-de-zwijger.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.686Z",
-      "version": "7948a74ba484874b",
-      "dateSource": "asset-update"
-    },
-    "pakhuis-de-zwijger.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.177Z",
-      "version": "f9cb5c4efc9bf25f",
+      "updatedAt": "2026-12-22T15:37:19.089Z",
+      "version": "ea507ad54502ac22",
       "dateSource": "asset-update"
     },
     "palace-on-the-dam": {
@@ -9912,8 +9842,8 @@
       "dateSource": "asset-update"
     },
     "pathe-de-munt": {
-      "updatedAt": "2026-10-29T12:42:47.630Z",
-      "version": "ba5562b87eac40c2",
+      "updatedAt": "2026-12-22T15:51:41.477Z",
+      "version": "3a2a25bfffb2b001",
       "dateSource": "asset-update"
     },
     "pentagon": {
@@ -9932,18 +9862,13 @@
       "dateSource": "asset-update"
     },
     "perdu": {
-      "updatedAt": "2026-11-15T08:54:38.063Z",
-      "version": "94166a5620444b41",
+      "updatedAt": "2026-12-22T15:51:42.457Z",
+      "version": "07de04c63cf760cb",
       "dateSource": "asset-update"
     },
     "perdu.lod1": {
-      "updatedAt": "2026-11-15T10:29:50.981Z",
-      "version": "9e809c8f723e5e37",
-      "dateSource": "asset-update"
-    },
-    "perdu.lod2": {
-      "updatedAt": "2026-11-15T10:29:50.983Z",
-      "version": "f06aca0bae6cd881",
+      "updatedAt": "2026-12-22T15:37:19.853Z",
+      "version": "f95dd958dc91463e",
       "dateSource": "asset-update"
     },
     "peters-amstelveenseweg": {
@@ -11077,18 +11002,13 @@
       "dateSource": "asset-update"
     },
     "sameplace": {
-      "updatedAt": "2026-12-13T21:53:03.994Z",
-      "version": "dd74481ee0b4d680",
+      "updatedAt": "2026-12-22T15:51:42.349Z",
+      "version": "7c2a520efd7d9351",
       "dateSource": "asset-update"
     },
     "sameplace.lod1": {
-      "updatedAt": "2026-12-13T22:08:48.136Z",
-      "version": "0aead693286fe61b",
-      "dateSource": "asset-update"
-    },
-    "sameplace.lod2": {
-      "updatedAt": "2026-12-13T22:09:26.385Z",
-      "version": "87c4753bf81c53f6",
+      "updatedAt": "2026-12-22T15:19:50.913Z",
+      "version": "151ae90e30673e18",
       "dateSource": "asset-update"
     },
     "sarphati-plaza": {
@@ -12677,18 +12597,13 @@
       "dateSource": "asset-update"
     },
     "universiteitstheater": {
-      "updatedAt": "2026-11-14T14:27:32.122Z",
-      "version": "9f4352a89f243458",
+      "updatedAt": "2026-12-22T15:51:42.421Z",
+      "version": "cd205d6de5a746df",
       "dateSource": "asset-update"
     },
     "universiteitstheater.lod1": {
-      "updatedAt": "2026-11-14T15:15:04.947Z",
-      "version": "a6ca652c608bbf36",
-      "dateSource": "asset-update"
-    },
-    "universiteitstheater.lod2": {
-      "updatedAt": "2026-11-14T15:15:05.545Z",
-      "version": "0e663c9a6b5039fa",
+      "updatedAt": "2026-12-22T15:38:05.385Z",
+      "version": "ec6d6b2587398c72",
       "dateSource": "asset-update"
     },
     "utrechtsestraat-9-17": {
@@ -12922,18 +12837,13 @@
       "dateSource": "asset-update"
     },
     "victoria-hotel": {
-      "updatedAt": "2026-11-30T01:10:33.233Z",
-      "version": "b042ae725fb5ece8",
+      "updatedAt": "2026-12-22T15:51:42.101Z",
+      "version": "ee30fdc391017442",
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.505Z",
-      "version": "5cfb93e39745101a",
-      "dateSource": "asset-update"
-    },
-    "victoria-hotel.lod2": {
-      "updatedAt": "2026-12-01T06:46:12.203Z",
-      "version": "6198f9d5ef6a8726",
+      "updatedAt": "2026-12-22T15:37:19.241Z",
+      "version": "7d4837fcbf3d8cf1",
       "dateSource": "asset-update"
     },
     "victoriabad": {
@@ -14137,18 +14047,13 @@
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {
-      "updatedAt": "2026-10-20T10:16:34.312Z",
-      "version": "150229fdc5785de5",
+      "updatedAt": "2026-12-22T15:51:41.709Z",
+      "version": "4a7ea9981a570681",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.582Z",
-      "version": "8a1f997590605a55",
-      "dateSource": "asset-update"
-    },
-    "zevenlandenhuizen.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.201Z",
-      "version": "064e17edfd8a1850",
+      "updatedAt": "2026-12-22T15:37:18.653Z",
+      "version": "cecf74e4d406e865",
       "dateSource": "asset-update"
     },
     "ziggo-dome": {

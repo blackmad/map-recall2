@@ -363,3 +363,9 @@ test('coplanar parts: a trim always wins from the wall in its plane, by less tha
     assert.ok(coplanarShare(trim, d, 1) * d <= COPLANAR_MAX_M + 1e-9 && COPLANAR_MAX_M < 0.025, `${trim} at ${d} m moves less than the audit's least step`);
   }
 });
+
+test('sign letters keep the font texture they are cut from, whatever slot their colour was given', () => {
+  const material = Object.assign(new THREE.MeshStandardMaterial({ map: new THREE.Texture() }), { userData: { signLabel: true, materialSlot: 'stucco', tint: '#ebe7e2' } });
+  assert.equal(slotForMaterial(material, true), null);
+  assert.equal(slotForMaterial(Object.assign(material, { userData: { materialSlot: 'stucco', tint: '#ebe7e2' } }), true)?.slot, 'stucco');
+});
