@@ -249,7 +249,7 @@ export interface StepOptions {
   bridgeShards?: number;
   /** Shards of check:viaducts (default 3). */
   viaductShards?: number;
-  /** Shard processes of check:rail-joins (default min(4, jobs)). */
+  /** Shard processes of check:rail-joins (default 4; 2 on a small machine, where it leaves a slot and memory for the rest). */
   railJoinJobs?: number;
   /** The production Storybook build (part core; default on). */
   storybook?: boolean;
@@ -275,7 +275,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
   };
   const bridgeShards = options.bridgeShards ?? 6;
   const viaductShards = options.viaductShards ?? 3;
-  const railJoinJobs = Math.max(1, Math.min(options.railJoinJobs ?? 4, options.jobs));
+  const railJoinJobs = Math.max(1, Math.min(options.railJoinJobs ?? (options.jobs < 6 ? 2 : 4), options.jobs));
   for (const part of parts) {
     if (part === 'core') {
       for (const name of CORE_CHECKS) add('core', name);
