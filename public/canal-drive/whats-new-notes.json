@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "De Clercqstraat gets its own houses",
+      "text": "The row at De Clercqstraat 24–40 and the corner of Da Costakade now look like the real ones from 1901: brown, red and buff brick, gables with hoist beams, white cornices, iron balconies and a white bay window. All ten are built from one set of parts.",
+      "where": [
+        4.87145,
+        52.3713
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clercq-block-before.jpg",
+          "alt": "Plain red-brown houses with odd empty window outlines",
+          "caption": "De Clercqstraat 24–38 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.05,
+              0.9,
+              0.7
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-clercq-block-after.jpg",
+          "alt": "The row with its own gables, balconies and brick colours",
+          "caption": "De Clercqstraat 24–38 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The rest of De Clercqstraat gets today's shops",
       "text": "Seventeen more shops on De Clercqstraat show who is there now. Kelly Phan Nails replaces a to-let sign, Schoonenberg replaces Makker, and Maurice Bikes, a shoe repairer, Mensplace barbers, Picture It and the Sterk night shop get their names. Closed shops at nos. 17 and 72 are drawn empty.",
       "where": [
