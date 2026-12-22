@@ -343,19 +343,22 @@ function slotCanvas(doc: Document, cell: SlotLayer['cell'], brick: CanvasImageSo
   }
 }
 
+/** The slot layers' cells, drawn at their own sizes. */
+export const slotCanvases = (doc: Document, brick: CanvasImageSource | null): HTMLCanvasElement[] => SLOT_LAYERS.map(layer => slotCanvas(doc, layer.cell, brick));
+
 /**
  * The slot layers as texture-array pixels (`size` square, rows bottom-up like
  * `buildLookTextures`): colour RGBA and mask RG (r = 255: the whole cell takes
  * the tint; g = 0: no accent).
  */
-export function paintSlotLayers(doc: Document, brick: CanvasImageSource | null, size: number): { colour: Uint8Array; mask: Uint8Array } {
+export function paintSlotLayers(doc: Document, brick: CanvasImageSource | null, size: number, cells: readonly CanvasImageSource[] = slotCanvases(doc, brick)): { colour: Uint8Array; mask: Uint8Array } {
   const px = size * size, colour = new Uint8Array(px * 4 * SLOT_LAYER_COUNT), mask = new Uint8Array(px * 2 * SLOT_LAYER_COUNT);
   const scratch = doc.createElement('canvas'); scratch.width = scratch.height = size;
   const ctx = scratch.getContext('2d', { willReadFrequently: true })!;
   ctx.imageSmoothingQuality = 'high';
-  SLOT_LAYERS.forEach((layer, i) => {
+  SLOT_LAYERS.forEach((_layer, i) => {
     ctx.clearRect(0, 0, size, size);
-    ctx.drawImage(slotCanvas(doc, layer.cell, brick), 0, 0, size, size);
+    ctx.drawImage(cells[i], 0, 0, size, size);
     const pixels = ctx.getImageData(0, 0, size, size).data;
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
       const from = ((size - 1 - y) * size + x) * 4, at = i * px + y * size + x;
@@ -366,10 +369,13 @@ export function paintSlotLayers(doc: Document, brick: CanvasImageSource | null, 
   return { colour, mask };
 }
 
+/** The city's brick photo, from the page's folder. */
+export const CITY_BRICK_PATH = 'materials/ambientcg/Bricks057/colour.jpg';
+
 /** Decode the city's brick photo (Bricks057); null keeps the drawn bond. */
 export async function loadCityBrick(doc: Document = document): Promise<HTMLImageElement | null> {
   const image = new Image();
-  image.src = new URL('materials/ambientcg/Bricks057/colour.jpg', doc.baseURI).href;
+  image.src = new URL(CITY_BRICK_PATH, doc.baseURI).href;
   try { await image.decode(); return image; } catch { return null; }
 }
 

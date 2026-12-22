@@ -71,6 +71,7 @@ import { PROCEDURAL_RECIPE_LAYER_OFFSET } from './streetFacadeRendering.js';
 import { buildingMercatorFromLocal } from './buildingProjectionScale.js';
 import { createFacadeDepthMaterial, createLitFacadeMaterial } from './rendererShared/litFacadeMaterial.js';
 import { HIDDEN, HIGHLIGHT_GLSL, attachHighlightPasses, detachHighlightPasses, footprintCentroid, highlightDefines, highlightRecipe, mPerDegLng, DESATURATE_RADIUS_M, type HighlightFocus, type LngLat } from './look/highlight.js';
+import { paintAtlasInWorker } from './look/atlasPaint.js';
 import { ROOF_LAYER_COUNT, RESTORE_TEXTURE_SLICE_MS, TEXTURE_SLICE_MS, calmBayLayers, lookAtlasLayers, paintCrispLetterPages, paintLookArrays, type LookAtlasArrays } from './look/paintLookAtlas.js';
 import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount } from './look/crispLetters.js';
 import { loadLookAtlas, lookAtlasStamp, readCachedLookAtlas, storeCachedLookAtlas } from './look/lookAtlas.js';
@@ -304,6 +305,7 @@ const infoOf = (chunk: Chunk): ChunkInfo => ({
   bytes: chunk.positions.byteLength + chunk.uvs.byteLength + chunk.layers.byteLength + chunk.tints.byteLength + chunk.accents.byteLength + chunk.indices.byteLength + chunk.vertexCount,
 });
 
+export { paintAtlasInWorker };
 export { calmBayLayers, RESTORE_TEXTURE_SLICE_MS, paintLookArrays, lookAtlasLayers };
 // Lane R3-A (#230): the owner view's classes, for tests/e2e/swap-zfight.spec.ts ZFIGHT_OWNER.
 export { THIN_OWNER_CLASSES } from './look/thinFade.js';
@@ -933,7 +935,10 @@ export class ThreeBuildings {
     this.atlasSource = { reason: load.reason, ms: Math.round(load.ms), file: load.file };
     if (load.atlas) return this.withColourMips(lookTexturesOf(this.THREE, load.atlas, anisotropy), load.atlas, sliceMs, look);
     const paintStarted = performance.now();
-    const painted = await paintLookArrays(look, size, { slotLayers: slots, sliceMs: () => this.atlasSliceMs ?? sliceMs ?? TEXTURE_SLICE_MS });
+    // In a worker of its own (look/atlasPaint.ts), else here in slices.
+    const inWorker = await paintAtlasInWorker(BUNDLE_SRC, { look, size, slotLayers: slots });
+    const painted = inWorker ?? await paintLookArrays(look, size, { slotLayers: slots, sliceMs: () => this.atlasSliceMs ?? sliceMs ?? TEXTURE_SLICE_MS });
+    if (inWorker) this.atlasSource.reason = 'worker';
     this.atlasSource.paintMs = Math.round(performance.now() - paintStarted);
     storeCachedLookAtlas(stamp, painted, look, slots);
     return this.withColourMips(lookTexturesOf(this.THREE, painted, anisotropy), painted, sliceMs, look);

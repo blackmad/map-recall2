@@ -152,6 +152,9 @@ export function isDrawable(source: CanvasImageSource): boolean {
   return true;
 }
 
+/** The side of one tile of the brick photo on a bay cell, px. */
+export const BAY_BRICK_PX = 105;
+
 function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archetype: Archetype, material?: 'brick' | 'smooth', kind?: BayKind): void {
   const { ctx } = p;
   if (p.pass === 'mask') { p.fill('wall', ''); ctx.fillRect(0, 0, w, h); return; }
@@ -173,7 +176,7 @@ function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archet
     }
     return;
   }
-  for (let y = 0; y < h; y += 105) for (let x = 0; x < w; x += 105) ctx.drawImage(brick, x, y, 105, 105);
+  for (let y = 0; y < h; y += BAY_BRICK_PX) for (let x = 0; x < w; x += BAY_BRICK_PX) ctx.drawImage(brick, x, y, BAY_BRICK_PX, BAY_BRICK_PX);
   ctx.strokeStyle = 'rgba(235,223,205,0.18)'; ctx.lineWidth = 1.7;
   for (let row = 0, y = 6; y < h; y += 14, row++) {
     ctx.beginPath(); ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();

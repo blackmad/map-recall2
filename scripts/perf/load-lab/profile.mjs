@@ -3,7 +3,7 @@
 //   node scripts/perf/load-lab/profile.mjs <file.trace.json> [fromMs] [toMs] [--self] [--top 40] [--under name] [--thread main|<n>] [--native]
 import fs from 'node:fs'; import path from 'node:path';
 import { TraceMap, originalPositionFor } from '@jridgewell/trace-mapping';
-const argv = process.argv.slice(2), nums = argv.filter(a => /^\d+$/.test(a)).map(Number), i = argv.indexOf('--top'), top = i >= 0 ? Number(argv[i + 1]) : 40;
+const argv = process.argv.slice(2), nums = argv.filter((a, k) => /^\d+$/.test(a) && !/^--(thread|top)$/.test(argv[k - 1] ?? "")).map(Number), i = argv.indexOf('--top'), top = i >= 0 ? Number(argv[i + 1]) : 40;
 const ui = argv.indexOf('--under'), under = ui >= 0 ? argv[ui + 1] : '';
 const js = path.resolve(import.meta.dirname, '../../../public/canal-drive/js');
 const trace = JSON.parse(fs.readFileSync(argv[0])).traceEvents, tn = new Map();

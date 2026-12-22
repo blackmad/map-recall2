@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Wall and window pictures painted in a worker (2026-12-22)
+
+No house is drawn before the 251 facade cells (walls, windows, roofs, shop fronts) are painted, and a first visit painted them on the main
+thread: 3 to 4 s of work in 6 ms slices, stretched to 20 s and more by a busy start. `look/atlasWorker.ts` now runs the same painter in a
+worker of its own, which ends when it is done (`look/atlasPaint.ts`; `?atlasWorker=0`, no OffscreenCanvas or a failed worker paint on the
+page as before). Load lab, cloud without a graphics card, two runs each: houses can be drawn after 16.2 and 16.5 s on a phone (23.0 and 25.0
+before), after 16.6 and 18.2 s on desktop (before: not within 12 s of the ride's start, 33 s). The phone's ride starts as before; the desktop's
+starts 2 to 7 s later there (23.5 and 27.3 s, from 20.4 and 21.1), because its houses are now put in place before the start instead of after it.
+Not timed on a real graphics card.
+- **The picture:** 0.3 % of the colour values differ, nearly all by under 10 of 255 along curtain and frame edges; masks are identical. The brick
+  photo is scaled on the page and sent along: a worker's bitmap scaled visibly rougher (up to 46 levels in the joints).
+- **Trap:** without GPU compositing, Chrome makes the first use of every worker canvas, and every draw from one worker canvas to another, wait for
+  the page's main thread: 27 s in one busy start. `atlasWorkerEnv.ts` reuses canvases and hands finished cells over as pixels.
+
 ## Trees: the kept set rests (2026-12-22)
 
 Every frame of a ride tested every tree part near the view's edge only to find that the set drawn already held all of them. `ViewRest`

@@ -44,6 +44,9 @@ const init = () => {
       const p = g._startHoldTicking || L.marks.racing ? g.vectorMap.pendingWork() : null, t = Math.round(performance.now());
       if (p) { (L.pending = L.pending || []).push([t, p.join(',')]); for (const k of p) (L.partDone = L.partDone || {})[k] = t; if (!p.length && !L.marks.streetDone) mark('streetDone'); if (p.length) delete L.marks.streetDone; }
     } catch { /* shape */ }
+    // The wall and window pictures: no house is drawn before them.
+    const tb = g.vectorMap?._threeBuildings;
+    if (tb?.ready) { mark('facadesReady'); L.atlas = tb.atlasSource; }
     if (!L.marks.racing) return;
     const v = g.vectorMap, og = v?._ownGround;
     try { if (og && og.pending?.size === 0) mark('groundIdle'); } catch { /* shape */ }

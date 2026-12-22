@@ -24,7 +24,7 @@ import { CRISP_LETTER_PX, crispLetterMap, crispPageLayers } from './crispLetters
 import { CHAIN_LOGO_PAGES, chainLogoPath } from '../retailChainLogos.js';
 import { FACADE_STYLES } from '../genericFacades.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from '../streetFacadeRendering.js';
-import { SLOT_LAYER_COUNT, loadCityBrick, paintSlotLayers } from './cityLook.js';
+import { SLOT_LAYER_COUNT, loadCityBrick, paintSlotLayers, slotCanvases } from './cityLook.js';
 import { flatRoofSurfaceEnabled, flatRoofSurfaceLayer, paintFlatRoofSurfaceCell } from '../roofs/flatRoofSurface.js';
 
 export const ROOF_LAYER_COUNT = 4;
@@ -93,16 +93,26 @@ export function calmBayLayers(colour: Uint8Array, mask: Uint8Array, layers: numb
   }
 }
 
+/** What a finished cell's canvas is drawn from (`paintLookArrays` `drawable`). */
+export type Drawable = (canvas: HTMLCanvasElement) => Promise<CanvasImageSource>;
+
+async function citySlotLayers(size: number, drawable?: Drawable): Promise<{ colour: Uint8Array; mask: Uint8Array }> {
+  const brick = await loadCityBrick(document);
+  return paintSlotLayers(document, brick, size, drawable && await Promise.all(slotCanvases(document, brick).map(drawable)));
+}
+
 /**
  * Paint a look's arrays on the main thread, in `sliceMs` slices. `slotLayers` paints the city look's material-slot
  * layers (look/cityLook.ts `paintSlotLayers`) after the bay cells (`?cityLook=1` in the shared frame); a caller may
  * pass them already painted instead (`true` paints them here). `sliceMs` may be a function, read at every yield (the
  * settle hold lengthens the slices while it waits). Byte for byte what buildLookTextures always uploaded.
+ * `drawable` stands in for drawing a cell's canvas directly (look/atlasWorker.ts).
  */
-export async function paintLookArrays(look: Look, size = CELL_PX, options: { slotLayers?: boolean | { colour: Uint8Array; mask: Uint8Array }; sliceMs?: number | (() => number) } = {}): Promise<LookAtlasArrays> {
+export async function paintLookArrays(look: Look, size = CELL_PX, options: { slotLayers?: boolean | { colour: Uint8Array; mask: Uint8Array }; sliceMs?: number | (() => number); drawable?: Drawable } = {}): Promise<LookAtlasArrays> {
   // 512 px: the desktop-high texture policy (look/texturePolicy.ts); the bay drawings are 520 x 310 px of their own.
   if (size !== CELL_PX && size !== CELL_PX / 2 && !(size > CELL_PX && size <= CELL_PX * 2)) throw new Error('Unsupported building texture size');
-  const slotLayers = options.slotLayers === true ? paintSlotLayers(document, await loadCityBrick(document), size) : options.slotLayers || undefined;
+  const drawable = options.drawable;
+  const slotLayers = options.slotLayers === true ? await citySlotLayers(size, drawable) : options.slotLayers || undefined;
   const { layers, total } = lookAtlasLayers(look, !!slotLayers);
   // Facade chunks store their layer as a byte; slot meshes carry their own (small) slot ordinal.
   if (layers > 256) throw new Error('Building texture array exceeds byte layer indices');
@@ -183,7 +193,7 @@ export async function paintLookArrays(look: Look, size = CELL_PX, options: { slo
     const painted = bayTextures(bayVariant(entry), brick, bayLook);
     const layer = entry.layer;
     for (const [source, isMask] of [[painted.colour, false], [painted.mask, true]] as const) {
-      ctx.clearRect(0, 0, size, size); ctx.drawImage(source, 0, 0, size, size);
+      ctx.clearRect(0, 0, size, size); ctx.drawImage(drawable ? await drawable(source) : source, 0, 0, size, size);
       const pixels = ctx.getImageData(0, 0, size, size).data;
       for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
         const from = ((size - 1 - y) * size + x) * 4, at = layer * px + y * size + x;
@@ -213,6 +223,7 @@ function paintGoodsPage(colour: Uint8Array, mask: Uint8Array, layer: number, siz
   const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
   paint(ctx as unknown as Ctx2D, page, size);
   const pixels = ctx.getImageData(0, 0, size, size).data;
+  canvas.width = 0; // read: free it now
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     const from = ((size - 1 - y) * size + x) * 4, at = layer * px + y * size + x;
     colour[at * 4] = pixels[from]; colour[at * 4 + 1] = pixels[from + 1]; colour[at * 4 + 2] = pixels[from + 2]; colour[at * 4 + 3] = 255;
@@ -230,6 +241,7 @@ function paintShopRoomPage(colour: Uint8Array, mask: Uint8Array, layer: number, 
   paintShopRoomLayer(colCtx as unknown as Ctx2D, emCtx as unknown as Ctx2D, page, size);
   const colPx = colCtx.getImageData(0, 0, size, size).data;
   const emPx = emCtx.getImageData(0, 0, size, size).data;
+  colCanvas.width = emCanvas.width = 0; // read: free them now
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
     const from = ((size - 1 - y) * size + x) * 4, at = layer * px + y * size + x;
     colour[at * 4] = colPx[from]; colour[at * 4 + 1] = colPx[from + 1]; colour[at * 4 + 2] = colPx[from + 2]; colour[at * 4 + 3] = 255;
@@ -260,6 +272,7 @@ async function paintLogoLayer(colour: Uint8Array, mask: Uint8Array, layer: numbe
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
   try { const image = new Image(); image.src = new URL(path, document.baseURI).href; await image.decode(); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(image, 0, 0, size, size); } catch { /* white board */ }
   const pixels = ctx.getImageData(0, 0, size, size).data;
+  canvas.width = 0; // read: free it now
   // Round 3c (lane retail-look): the lettering cell is white, its glyph coverage in the tint channel (the letters'
   // colour) and the rest in the accent channel (the board's), so a letter quad takes both from its triangle.
   const g = glyphCellBox(), gx0 = Math.round(g.x * size), gx1 = Math.round((g.x + g.w) * size), gy0 = Math.round(g.y * size), gy1 = Math.round((g.y + g.h) * size);

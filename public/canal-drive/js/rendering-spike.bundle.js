@@ -28954,6 +28954,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     if (typeof HTMLImageElement !== "undefined" && source instanceof HTMLImageElement) return source.complete && source.naturalWidth > 0;
     return true;
   }
+  var BAY_BRICK_PX = 105;
   function wall(p, w, h, brick, archetype, material, kind) {
     const { ctx } = p;
     if (p.pass === "mask") {
@@ -28995,7 +28996,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
       return;
     }
-    for (let y = 0; y < h; y += 105) for (let x = 0; x < w; x += 105) ctx.drawImage(brick, x, y, 105, 105);
+    for (let y = 0; y < h; y += BAY_BRICK_PX) for (let x = 0; x < w; x += BAY_BRICK_PX) ctx.drawImage(brick, x, y, BAY_BRICK_PX, BAY_BRICK_PX);
     ctx.strokeStyle = "rgba(235,223,205,0.18)";
     ctx.lineWidth = 1.7;
     for (let row = 0, y = 6; y < h; y += 14, row++) {
