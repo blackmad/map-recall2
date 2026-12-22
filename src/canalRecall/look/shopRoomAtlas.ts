@@ -1057,7 +1057,7 @@ function paintMotif(col: Ctx2D, em: Ctx2D | null, pal: RoomPalette, x0: number, 
         col.fillStyle = k === 2 ? '#c4c8cc' : '#f6f7f8'; col.fillRect(x + 1, Y(top), w - 3, Y(0.95) - Y(top));
         col.fillStyle = 'rgba(0,0,0,0.16)'; col.fillRect(x + w - 4, Y(top), 2, Y(0.95) - Y(top));
         if (tall) { col.fillStyle = '#8a9096'; col.fillRect(x + 2, Y(0.55), w - 6, 1.5); col.fillRect(x + w - 8, Y(0.42), 2, Y(0.52) - Y(0.42)); }
-        else { const r = w * 0.3; col.fillStyle = '#6a747c'; col.beginPath(); col.arc(x + w / 2 - 1, Y(0.8), r, 0, Math.PI * 2); col.fill(); col.fillStyle = '#2a3a4a'; col.beginPath(); col.arc(x + w / 2 - 1, Y(0.8), r - 2, 0, Math.PI * 2); col.fill(); }
+        else { const r = w * 0.3; col.fillStyle = '#6a747c'; col.beginPath(); col.arc(x + w / 2 - 1, Y(0.8), r, 0, Math.PI * 2); col.fill(); col.fillStyle = '#2a3a4a'; col.beginPath(); col.arc(x + w / 2 - 1, Y(0.8), Math.max(0, r - 2), 0, Math.PI * 2); col.fill(); }
         col.fillStyle = '#ff6a1a'; col.fillRect(x + 3, Y(top) + 3, w * 0.4, 3);
       }
       break;
