@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Room kit: shop interiors from shared goods, a pilot behind `?roomKit=1` (2026-12-22)
+
+David asked for shops that look better and load faster. Off by default until David has seen it.
+
+- **Why today's rooms look dark:** their colours are pulled toward glass-dark (`glassTone`) and shaded as an outside wall. **Why they come late:** each
+  room is a second worker job that lays the whole block's walls out again; on the Kalverstraat those jobs are 82 % of the workers' time.
+- **The kit** (`src/canalRecall/roomKit/`): 32 modules (a wall of shoes, a rail of shirts, a sweet barrel, a cafe bar) modelled once in code at three levels,
+  their light baked into the vertices, one file a trade (`npx tsx scripts/room-kit/build.ts` -> `public/canal-drive/room-kit/`). A shop is a recipe:
+  palette row, layout, seed (`layout.ts`). `layer.ts` draws every module as one instanced mesh a level.
+- **No second job:** the walls chunk records each window bay (`shopSlot.ts`, `slots.ts`) and the rooms travel with it (`Chunk.kitRooms`), so a room is there
+  when its wall is. `threeBuildingMesh.ts` and `retailFront.ts` draw neither pane nor room for such a bay. Rooms are up to 4.5 m deep, not 2.4.
+- **Far view, tested both ways** (`scripts/room-kit/far-test.mjs`): a 256x128 picture projected on the room box against the kit's own simple level at 15, 25
+  and 40 m. The picture stretches whatever stands in front of the walls as soon as the shop is seen aslant, which on a street is always. Simple 3D won.
+- **Measured** (`scripts/room-kit/cost.mjs`, cloud, drawing off, 60 s from the ride's start and down the Kalverstraat): worker time 165 s today, 132 s with four
+  trades, 27 s with no room jobs left; the first interiors 32 s, 32 s and 20 s after the ride appears. Riding, today's rooms drew 82 m ahead of the rider;
+  the kit's were all in before the ride began. At most 490,000 triangles in 18 draws, four shops at full detail. Not yet timed on a real graphics card.
+- Gotcha: a new flag has to be in every bundle that can start the worker pool (`build:canal-3d` too): phones ignored the switch until it was.
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

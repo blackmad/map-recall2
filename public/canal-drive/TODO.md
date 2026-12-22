@@ -319,6 +319,14 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **Kinkerstraat 392** has a live shop and no bay.
 - Models with a baked sign label lose their lod2 on rebuild (galerij, NZV 159-177 and 20 others).
 - **Wall exposure**: the pilot faces' and the migrated faces' chunkWallExposureData entries need the strip archive to regenerate.
+## Room kit: what is left (P1, 2026-12-22) — HISTORY "Room kit"
+
+- Waiting for David's yes on the pilot (`?roomKit=1`: shoes, sports, sweets, cafes; about 670 of 11,471 shops) before other trades are made.
+- Time it on a real graphics card and a real phone before it goes on by default. If triangles hurt, NEAR_M in `roomKit/layer.ts` first.
+- First new trade: a sit-down restaurant (David on Mamas & Tapas: no order sign, no digital menu); `bistro` is the largest kind, 1,927 shops.
+- Open bays in block faces and landmark models (`retailBays`) still draw today's rooms: their fronts are built without a room tier.
+- Compress `room-kit/*.bin` on the host (about 45 % smaller), as the models' header rule does.
+
 ## Sign bays and overhangs: what is left (P1, 2026-12-22) — HISTORY "Sign bays, rigid canopies, and the Kinkerstraat arcades"
 
 - **Jan Evertsenstraat 52-56, low end**: its upper storeys stand about 3 m back behind the canopy in the photo; the model has them on

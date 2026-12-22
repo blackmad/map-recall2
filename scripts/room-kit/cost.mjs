@@ -1,7 +1,7 @@
 /**
  * What shop rooms cost on the Kalverstraat, today's against the kit's (`?roomKit=1`), for the shops the kit furnishes:
  * worker time, triangles and graphics memory, the wait until each room draws at the start and during a ride, and how near
- * the rider was by then. node scripts/room-kit/cost.mjs [desktop|phone] [runs]
+ * the rider was by then. A third run (`every`) leaves out the rooms chunks of the trades still to do: the load once all are in the kit. node scripts/room-kit/cost.mjs [desktop|phone] [runs]
  * Without a graphics card the frame rate means nothing, so headless runs skip the drawing itself and time only the loading.
  * HEADED=1 on a real machine draws and gives frame rates.
  */
@@ -16,7 +16,9 @@ await new Promise(r => setTimeout(r, 1200));
 const browser = await chromium.launch({ headless: !headed, ...(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {}), args: headed ? [] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const median = a => { const s = a.filter(Number.isFinite).sort((x, y) => x - y); return s.length ? +s[s.length >> 1].toFixed(2) : null; };
 
-async function measure(kit) {
+const MODES = { today: '', kit: '&roomKit=1', every: '&roomKit=only' };
+async function measure(mode) {
+  const kit = mode !== 'today';
   const shape = device === 'phone' ? { ...devices['iPhone 13'], defaultBrowserType: undefined, deviceScaleFactor: headed ? 3 : 1 } : { viewport: headed ? { width: 1440, height: 900 } : { width: 640, height: 400 } };
   const page = await (await browser.newContext(shape)).newPage();
   await page.addInitScript(() => {
@@ -29,15 +31,16 @@ async function measure(kit) {
     };
   });
   if (!headed) await page.addInitScript(() => { for (const C of [window.WebGL2RenderingContext, window.WebGLRenderingContext]) if (C) for (const f of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) if (C.prototype[f]) C.prototype[f] = () => {}; });
-  await page.goto(`http://127.0.0.1:${port}/canal-drive/?engine=own&ride=free&cam=fps&tier=high&governor=0&detailNotch=0${kit ? '&roomKit=1' : ''}#start=${RIDE[0][1]},${RIDE[0][0]}`);
+  await page.goto(`http://127.0.0.1:${port}/canal-drive/?engine=own&ride=free&cam=fps&tier=high&governor=0&detailNotch=0${MODES[mode]}#start=${RIDE[0][1]},${RIDE[0][0]}`);
   await page.waitForFunction(() => window.canalRecallGame?.state === 4 && window.canalRecallGame.camera?.introOverview === 0 && window.canalRecallGame.freeRide, null, { timeout: 200000, polling: 250 });
   const loaded = await page.evaluate(kit => {
     const g = canalRecallGame; g.player.update = function () { this.speed = 0; this.vx = 0; this.vy = 0; };
     const car = window.CanalRecallCar; if (car) { const guard = car.constrainCarToRoad; window.CanalRecallCar = { ...car, constrainCarToRoad: (...a) => (g.__free ? 'on-road' : guard(...a)) }; } g.__free = true;
     window.__place = (lng, lat, ang) => { const l = g.osmLoader, ppm = (0, eval)('PIXELS_PER_METER'), kx = 111320 * Math.cos(l._lastCenterLat * Math.PI / 180) * ppm, w = l.latLngToWorld?.(lat, lng); [g.player.x, g.player.y] = w ? [w.x, w.y] : [l._lastOffsetX + (lng - l._lastCenterLng) * kx, l._lastOffsetY - (lat - l._lastCenterLat) * 111320 * ppm]; g.player.angle = ang; };
-    window.__drawn = {}; window.__at = null;
-    // A shop's room is drawn once the chunk that holds it is in: today a rooms chunk, with the kit the wall's own.
+    window.__drawn = {}; window.__walls = {}; window.__at = null;
+    // A shop's inside shows once its detailed wall is in (the far shell has no window) and its room: today a rooms chunk of its own, with the kit the wall's.
     window.__poll = () => { const tb = g.vectorMap._threeBuildings, now = performance.now(); let n = 0;
+      for (const [key, e] of tb.chunks) if (key.startsWith('near:') && e.mesh) for (const id of e.ranges.keys()) __walls[id.replace(/:.*$/, '')] ??= { t: now, at: __at };
       for (const [key, e] of tb.chunks) if (kit ? false : /^(cell)?rooms:/.test(key) && e.mesh) for (const id of e.ranges.keys()) __drawn[id.replace(/:.*$/, '')] ??= { t: now, at: __at };
       if (kit && tb.roomKit) for (const list of tb.roomKit.rooms.values()) for (const p of list) if (typeof tb.roomKit.packs.get(p.room.trade) === 'object') { (window.__rooms ??= {})[p.room.id + '/' + p.room.key] ??= { ...p.room, z: p.z }; __drawn[p.room.id] ??= { t: now, at: __at }; n++; }
       const k = tb.roomKit?.stats; if (k && (window.__peak?.triangles ?? -1) < k.triangles) window.__peak = { ...k };
@@ -53,21 +56,21 @@ async function measure(kit) {
   for (;;) { const s = (Date.now() - t1) / 1000 * SPEED; if (s > L) break; await step(s); await page.waitForTimeout(60); }
   const out = await page.evaluate(([f, t]) => {
     const tb = canalRecallGame.vectorMap._threeBuildings, rooms = window.__rooms ?? {}, sum = (re, f) => [...tb.chunks].filter(([k]) => re.test(k)).reduce((s, [, e]) => s + f(e), 0);
-    return { fps: (__cost.frames - f) / (performance.now() - t) * 1000, rideStart: t, drawn: __drawn, ms: __cost.ms, kit: tb.roomKit ? { ...tb.roomKit.stats, peak: window.__peak } : null, rooms, heldRoomTriangles: sum(/^(cell)?rooms:/, e => e.mesh ? [...e.ranges.values()].reduce((n, r) => n + r.count, 0) / 3 : 0) };
+    return { fps: (__cost.frames - f) / (performance.now() - t) * 1000, rideStart: t, drawn: Object.fromEntries(Object.entries(__drawn).filter(([id]) => __walls[id]).map(([id, d]) => [id, __walls[id].t > d.t ? __walls[id] : d])), ms: __cost.ms, kit: tb.roomKit ? { ...tb.roomKit.stats, peak: window.__peak } : null, rooms, heldRoomTriangles: sum(/^(cell)?rooms:/, e => e.mesh ? [...e.ranges.values()].reduce((n, r) => n + r.count, 0) / 3 : 0) };
   }, f1);
   await page.close();
   const roomMs = Object.entries(out.ms).filter(([k]) => /^(cell)?rooms:/.test(k)), wallMs = Object.entries(out.ms).filter(([k]) => k.startsWith('near:'));
-  return { loaded, ...out, stats: out.kit, kit, ms: undefined, roomJobs: roomMs.length, roomMs: Math.round(roomMs.reduce((s, [, v]) => s + v, 0)), wallJobs: wallMs.length, wallMs: Math.round(wallMs.reduce((s, [, v]) => s + v, 0)) };
+  return { loaded, ...out, stats: out.kit, kit, mode, ms: undefined, roomJobs: roomMs.length, roomMs: Math.round(roomMs.reduce((s, [, v]) => s + v, 0)), wallJobs: wallMs.length, wallMs: Math.round(wallMs.reduce((s, [, v]) => s + v, 0)) };
 }
 try {
-  const all = []; for (let i = 0; i < runs; i++) for (const kit of [false, true]) { const r = await measure(kit); all.push(r); console.log(kit ? 'kit  ' : 'today', JSON.stringify({ ...r, drawn: Object.keys(r.drawn).length, rooms: Object.keys(r.rooms).length })); }
+  const all = []; for (let i = 0; i < runs; i++) for (const mode of Object.keys(MODES)) { const r = await measure(mode); all.push(r); console.log(mode.padEnd(5), JSON.stringify({ ...r, drawn: Object.keys(r.drawn).length, rooms: Object.keys(r.rooms).length })); }
   fs.mkdirSync('artifacts/room-kit', { recursive: true }); fs.writeFileSync(`artifacts/room-kit/cost-${device}.json`, JSON.stringify(all));
   // The same shops in both: those the kit furnishes. When each room drew, and how far off the rider was then.
   const kitRun = all.find(r => r.kit), where = new Map(Object.values(kitRun.rooms).map(r => [r.id, r.at])), kx = 111320 * Math.cos(52.37 * Math.PI / 180);
   const ids = Object.keys(kitRun.drawn).filter(id => all.every(r => r.drawn[id])), off = (at, id) => { const [x, y] = where.get(id); return Math.hypot(x - (at[0] - 4.9) * kx, y - (at[1] - 52.37) * 110540); };
   const start = ids.filter(id => off(RIDE[0], id) < 60);
-  for (const kit of [false, true]) {
-    const mine = all.filter(r => r.kit === kit), rode = mine.flatMap(r => ids.filter(id => r.drawn[id].t > r.rideStart).map(id => off(r.drawn[id].at, id)));
-    console.log(kit ? 'kit  ' : 'today', `at the start: ${start.length} shops within 60 m, drawn ${median(mine.flatMap(r => start.map(id => (r.drawn[id].t - r.loaded) / 1000)))} s after the ride appears (median); riding: ${rode.length} rooms, the rider ${median(rode)} m off when they drew (median)`);
+  for (const mode of Object.keys(MODES)) {
+    const mine = all.filter(r => r.mode === mode), rode = mine.flatMap(r => ids.filter(id => r.drawn[id].t > r.rideStart).map(id => off(r.drawn[id].at, id)));
+    console.log(mode.padEnd(5), `at the start: ${start.length} shops within 60 m, drawn ${median(mine.flatMap(r => start.map(id => (r.drawn[id].t - r.loaded) / 1000)))} s after the ride appears (median); riding: ${rode.length} rooms, the rider ${median(rode)} m off when they drew (median)`);
   }
 } finally { await browser.close(); server.kill(); }
