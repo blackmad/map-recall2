@@ -215,3 +215,15 @@ test('thinFade=smooth (aabfa8b4, a trial): off unless asked; the coverage goes t
     assert.match(m.fragmentShader, /gl_FragColor\.a = thinAlpha;\n#endif\n\}$/);
   } finally { delete g.__canalRecallThinFade; }
 });
+
+test('thinFade=pixel (a trial): the smooth ramp with the usual draw state, no blending and no sample mask', () => {
+  const g = globalThis as { __canalRecallThinFade?: unknown };
+  const make = () => ({ vertexShader: 'void main() {\nvFacDist = length(p);\n}', fragmentShader: 'void main() {\nif (HL_GHOST(vHighlight)) discard;\n}', uniforms: {} });
+  assert.ok(!('CITY_THIN_PIXEL' in installThinFade(make(), false, { debug: null }).defines));
+  try {
+    g.__canalRecallThinFade = 'pixel';
+    const m = installThinFade(make(), false, { debug: null });
+    assert.ok('CITY_THIN_PIXEL' in m.defines && !('CITY_THIN_SMOOTH' in m.defines));
+    assert.deepEqual([m.alphaToCoverage, m.blending], [undefined, undefined]);
+  } finally { delete g.__canalRecallThinFade; }
+});

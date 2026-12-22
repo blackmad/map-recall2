@@ -249,8 +249,10 @@ float thinAlpha = 1.0;
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
   float thinCover = clamp((thinPx - ${R2(A2)}) / ${R2(_d-A2)}, 0.0, 1.0);
-#ifdef CITY_THIN_SMOOTH
+#if defined(CITY_THIN_SMOOTH) || defined(CITY_THIN_PIXEL)
   thinCover = clamp((thinPx - ${R2(T_)}) / ${R2(QX-T_)}, 0.0, 1.0);
+#endif
+#ifdef CITY_THIN_SMOOTH
   if (thinCover <= 0.0) discard;
   thinAlpha = thinCover;
 #else

@@ -118,6 +118,16 @@ export function thinFadeSmooth(): boolean {
 }
 
 /**
+ * `?thinFade=pixel`: the same limits as `smooth` (solid from one pixel up) with today's dropped pixels below them, a trial, off
+ * by default. `smooth` cost 3 to 4.5 ms a frame on an M4 Pro (2026-12-22): it blends every wall and writes a sample mask. This
+ * one only moves the ramp, so it draws with the same state as today.
+ */
+export function thinFadeFromOnePixel(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  return (g.__canalRecallThinFade ?? pageParam('thinFade')) === 'pixel';
+}
+
+/**
  * `?thinPanels=0` (or `window.__canalRecallThinPanels = false`, THIN_PANELS=0) turns it off. Feedback fc2db7f2 (café
  * Hendrix, Da Costabuurt, David: "what's the black diagonal line here about?"): a fascia panel on the corner's chamfer
  * was cut into four triangles, two of them slivers along its diagonal (the panel's two edges stood 1 cm apart in height).
@@ -209,8 +219,10 @@ float thinAlpha = 1.0;
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
   float thinCover = clamp((thinPx - ${f(THIN_FADE_FROM_PX)}) / ${f(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
-#ifdef CITY_THIN_SMOOTH
+#if defined(CITY_THIN_SMOOTH) || defined(CITY_THIN_PIXEL)
   thinCover = clamp((thinPx - ${f(THIN_SMOOTH_FROM_PX)}) / ${f(THIN_SMOOTH_TO_PX - THIN_SMOOTH_FROM_PX)}, 0.0, 1.0);
+#endif
+#ifdef CITY_THIN_SMOOTH
   if (thinCover <= 0.0) discard;
   thinAlpha = thinCover;
 #else
@@ -277,16 +289,16 @@ export function patchThinShaders(vertex: string, fragment: string, lit: boolean)
  * The one hook: patch a facade-chunk material (city look, lit or unlit, or the lit facade material) for the thin fade
  * and the owner view. A no-op (the material and its program key untouched) when both are off.
  */
-export function installThinFade(material: any, lit: boolean, options: { fade?: boolean; debug?: 'owner' | null; smooth?: boolean } = {}): any {
+export function installThinFade(material: any, lit: boolean, options: { fade?: boolean; debug?: 'owner' | null; smooth?: boolean; fromOnePixel?: boolean } = {}): any {
   const fade = options.fade ?? thinFadeEnabled(), debug = options.debug === undefined ? thinDebugMode() : options.debug;
   if (!fade && !debug) return material;
-  const smooth = fade && (options.smooth ?? thinFadeSmooth());
+  const smooth = fade && (options.smooth ?? thinFadeSmooth()), fromOnePixel = fade && !smooth && (options.fromOnePixel ?? thinFadeFromOnePixel());
   if (smooth) {
     material.alphaToCoverage = true;
     // The alpha is the mask only: the picture's own alpha stays 1 (the page would show through the canvas).
     Object.assign(material, { blending: 5 /* CustomBlending */, blendEquation: 100 /* Add */, blendSrc: 201 /* One */, blendDst: 200 /* Zero */, blendSrcAlpha: 200, blendDstAlpha: 201 });
   }
-  material.defines = { ...(material.defines ?? {}), ...(fade ? { CITY_THIN_FADE: '' } : {}), ...(smooth ? { CITY_THIN_SMOOTH: '' } : {}), ...(debug ? { CITY_THIN_OWNER: '' } : {}) };
+  material.defines = { ...(material.defines ?? {}), ...(fade ? { CITY_THIN_FADE: '' } : {}), ...(smooth ? { CITY_THIN_SMOOTH: '' } : {}), ...(fromOnePixel ? { CITY_THIN_PIXEL: '' } : {}), ...(debug ? { CITY_THIN_OWNER: '' } : {}) };
   // A mesh without `thin` (kits, boats) reads the attribute's generic value, which WebGL shares across programs per
   // location: pin it to (0, 0) (not thin, class other) so a value another program left there cannot fade a kit out.
   material.defaultAttributeValues = { ...(material.defaultAttributeValues ?? {}), thin: [0, 0] };
