@@ -770,7 +770,7 @@ import {buildKinkerstraat386_392} from './kinkerstraat-386-392-builder';
 import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
 import {takeRetailBays} from './hand-block-kit';
-import {addWallWindows} from './wall-windows';
+import {addWallWindows,wallWindowsFile} from './wall-windows';
 import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
 import {buildKinkerstraat86_110} from './kinkerstraat-86-110-builder';
@@ -1070,12 +1070,18 @@ function dropNeedles(id:string){
  }
  console.log(id,'needles dropped',n);
 }
-async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true){
+// Models with cut walls that stay at 14-bit corners: their allowed openings-gate counts were read there, and at 16 bits the reader groups two of their old panes with another wall.
+// Models built in this run with holes cut in their walls: their far stand-ins are simplified from the wall without the holes (lod1-sources.ts), or
+// the simplifier drops the glass before the hole and the street shows through (zwembad-bijlmer, 2026-12-22).
+const cutModels=new Set<string>();
+const CUT_14BIT_IDS=new Set(['boomkerk','royal-theater-carre','conservatorium','zwembad-bijlmer']);
+async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true,cut=true){
  triReport(id);
  if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
  // Openings a street photo shows on walls the builder left plain (wall-windows.ts, `<id>-wall-windows.json`; none: unchanged). After the snap, which judges the builder's own openings as a set.
- if(snap){const added=addWallWindows(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts);if(added){const {at,...counts}=added;console.log(id,'wall windows',JSON.stringify(counts));if(process.env.WALL_WINDOWS_AT)fs.appendFileSync(process.env.WALL_WINDOWS_AT,JSON.stringify({id,at})+'\n');}}
+ let cutWalls=false; // a wall with holes keeps 16-bit corners: at 14 bits the pieces of a 100 m wall part by up to 6 mm and light shows between them
+ if(snap){const added=addWallWindows(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts,cut);if(added){const {at,...counts}=added;cutWalls=added.placed>Object.values(added.onWall).reduce((s,n)=>s+n,0);if(cutWalls)cutModels.add(id);console.log(id,'wall windows',JSON.stringify(counts));if(process.env.WALL_WINDOWS_AT)fs.appendFileSync(process.env.WALL_WINDOWS_AT,JSON.stringify({id,at})+'\n');}}
  const spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;
  // Window set-in pass (set-in-parts.ts): opted-in ids only; sticker glass goes into a reveal cut in its wall.
  if(setIn&&SET_IN_IDS.has(id)){const slotOf=(name:Colour)=>{const hex=spec.materialOverrides?.[name]??palette[name],tag=slotTagFor(id,name);return (tag?tagExtras(inferredSlotExtras(name,hex),tag):inferredSlotExtras(name,hex)).materialSlot;};
@@ -1135,7 +1141,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   await quantizeOrdinaryMesh(doc,mesh,ordinaryNode);
   await doc.transform(quantize({pattern:/^(?!POSITION$).+/,patternTargets:/^(?!POSITION$).+/}));
   doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
- }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord','gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid','kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat','gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid','walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat','gulden-nigelle-aurikel','gulden-nigelle-fresia','leliman-tugela-west','leliman-tugela-oost','zeeburgerdijk-59-109','geldersekade-3-55','kromme-waal-9-38','binnen-bantammerstraat-3-27','geldersekade-75-83','noorlander-bellamystraat','noorlander-hasebroekstraat',...VORKINK_IDS,...WALENKAMP_MEEUWEN_IDS,...PETERS_IDS,...LELIMAN_KOEKOEK_IDS,...BAANDERS_ROOSEVELT_IDS,...NIEUWEN_AMSTEL_IDS,...VERSTEEG_IDS,...DUNNEBIER_IDS,...STAAL_LINNAEUS_IDS,...BERLAGE_SPREEUWEN_IDS,...EPEN_VOGELBUURT_IDS,...MERKELBACH_IDS,...ROODENBURGH_IDS,...KUIPERS_ZAANHOF_IDS,...VDMEY_IDS,...GRATAMA_APOLLO_IDS,...KRAMER_GIBRALTAR_IDS,...STAALK_IDS,...ROODENBURGH_VESPUCCI_IDS,...LOOGMAN_IDS,...LAMMERS_IDS,...LOOY_IDS,...ROODENBURGH_SURINAME_IDS,...DEJONG_LAIRESSE_IDS].includes(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
+ }else await doc.transform(meshopt({encoder:MeshoptEncoder,level:'medium',...(['electric-ladyland','westerkerk','cafe-kobalt','collectie-six','hoofdbureau-elandsgracht','voormalige-schouwburgpoort','maagdenhuis','hoofdweg-kramer','hoofdweg-wijdeveld-west','hoofdweg-wijdeveld-oost','stuyt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid','stuyt-hilligaert-noord','gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid','kuipers-vaartstraat','kuipers-vlietstraat','kuipers-lutmastraat','kuipers-talmastraat','gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid','walenkamp-tasmanstraat','walenkamp-bontekoestraat','walenkamp-nova-zemblastraat','gulden-nigelle-aurikel','gulden-nigelle-fresia','leliman-tugela-west','leliman-tugela-oost','zeeburgerdijk-59-109','geldersekade-3-55','kromme-waal-9-38','binnen-bantammerstraat-3-27','geldersekade-75-83','noorlander-bellamystraat','noorlander-hasebroekstraat',...VORKINK_IDS,...WALENKAMP_MEEUWEN_IDS,...PETERS_IDS,...LELIMAN_KOEKOEK_IDS,...BAANDERS_ROOSEVELT_IDS,...NIEUWEN_AMSTEL_IDS,...VERSTEEG_IDS,...DUNNEBIER_IDS,...STAAL_LINNAEUS_IDS,...BERLAGE_SPREEUWEN_IDS,...EPEN_VOGELBUURT_IDS,...MERKELBACH_IDS,...ROODENBURGH_IDS,...KUIPERS_ZAANHOF_IDS,...VDMEY_IDS,...GRATAMA_APOLLO_IDS,...KRAMER_GIBRALTAR_IDS,...STAALK_IDS,...ROODENBURGH_VESPUCCI_IDS,...LOOGMAN_IDS,...LAMMERS_IDS,...LOOY_IDS,...ROODENBURGH_SURINAME_IDS,...DEJONG_LAIRESSE_IDS].includes(id)||cutWalls&&!CUT_14BIT_IDS.has(id)?{quantizePosition:16}:{}),...(NORMAL8_IDS.has(id)?{quantizeNormal:8}:{})}));
  await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder}).write(dest,doc);
  const bounds={min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity]};
  for(let i=0;i<all.length;i++){const axis=i%3;bounds.min[axis]=Math.min(bounds.min[axis],all[i]);bounds.max[axis]=Math.max(bounds.max[axis],all[i]);}
@@ -2118,9 +2124,9 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   // Keep the lod1 and lod2 records (lod2 was dropped here until 2026-11-22: a full rebuild erased 537 lod2 entries);
   // build:landmark-lods / check:landmark-lods catch either going stale.
   // Set-in models whose lod1/lod2 would grow or blank from the cut walls simplify the model as it was without the pass (lod1-sources.ts).
-  const preSetIn=SET_IN_FLAT_LOD1_IDS.has(id)?parts.map(p=>({...p,g:p.g.clone()})):null;
+  const preSetIn=SET_IN_FLAT_LOD1_IDS.has(id)||fs.existsSync(wallWindowsFile(process.cwd(),id))?parts.map(p=>({...p,g:p.g.clone()})):null;
   {const prev=manifest.models[id];manifest.models[id]=await save(id);if(prev?.lod1)manifest.models[id].lod1=prev.lod1;if(prev?.lod2)manifest.models[id].lod2=prev.lod2;}
-  if(preSetIn){parts=preSetIn;await save(id,lod1SourcePath(id),true,false);}
+  if(preSetIn&&(SET_IN_FLAT_LOD1_IDS.has(id)||cutModels.has(id))){parts=preSetIn;await save(id,lod1SourcePath(id),true,false,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
   if(id==='stadhuis'){parts=[];setSink(0);setStoperaOpeningsMode('flat');try{const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;buildStadhuis(w,d,helpers);}finally{setStoperaOpeningsMode('reveal');}await save(id,lod1SourcePath(id),false);}
 }

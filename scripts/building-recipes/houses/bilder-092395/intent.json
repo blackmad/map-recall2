@@ -25,26 +25,15 @@
    "storeys": 5,
    "bays": 3,
    "doorBay": null,
-   "shopfront": {
-    "colour": "brown",
-    "fascia": true,
-    "fasciaColour": "cream",
-    "entrance": "centre-recessed",
-    "glazing": "transom",
-    "stallriser": "low",
+   "bands": "storey",
+   "retailSlot": {
+    "paint": "brown",
     "residentialDoor": {
      "side": "left",
      "colour": "dark-red"
     },
-    "evidence": "front-alt 2025-07-31: cream band with the oval BENU pharmacy sign, brown joinery, recessed glazed entrance in the middle. OSM node \"Benu\" (pharmacy) 1 m away. The oval sign and green cross are not modelled.",
-    "name": "BENU Apotheek",
-    "sign": {
-     "text": "BENU",
-     "textColour": "#1f5f9a",
-     "span": 0.4
-    }
-   },
-   "bands": "storey"
+    "evidence": "front-alt 2025-07-31: cream band with the oval BENU pharmacy sign, brown joinery, recessed glazed entrance in the middle. OSM node \"Benu\" (pharmacy) 1 m away. The oval sign and green cross are not modelled."
+   }
   }
  ],
  "roof": {

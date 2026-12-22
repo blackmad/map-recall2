@@ -26,6 +26,8 @@ import {OTHER_LIKE_FRONTS, type LargeBuildingIntent, type RoofMaterial} from './
 import {ROOF_COLOURS} from './fit.ts';
 import {FLAT_ROOF_TONES} from '../look/palette.ts';
 import {isPartyPanel} from './otherWalls.ts';
+import {addPhotoOpenings, type PhotoOpeningReport} from '../blockFace/photoOpenings.ts';
+import {windowWallProblems} from '../landmarks/wallOpenings.ts';
 import {WINDOW_GRID_WALL_SLOT, fitLarge, panelEaves, type LargeBuildingRecipe, type LargeFitReport, type LargeGroupFit, type LargeRoofFit} from './fitLarge.ts';
 import {applyCrownCantilever, type CrownReport} from './crownCantilever.ts';
 
@@ -33,6 +35,8 @@ export interface LargeComponentCounts { facePanels?: number; claddingLines?: num
 export interface CompiledLargeBuilding {
   kind: 'large'; group: T.Group; recipe: LargeBuildingRecipe; fit: LargeFitReport; anchorRD: [number, number]; facts: BuildingFacts;
   stats: Record<string, number>; components: LargeComponentCounts; blockGates: GateReport;
+  /** what `facts.photoWindows` placed, for the report */
+  photoOpenings?: PhotoOpeningReport;
   /** the crown cantilever this house opted into (`intent.crown`), for the report */
   crown?: CrownReport;
   /** plan rectangles (local x, z) of the stacked blocks (`walls[].stackedBlocks`), which the footprint gate adds to the core */
@@ -567,8 +571,19 @@ export function compileLargeBuilding(intent: LargeBuildingIntent, inputFacts: Bu
   let crown: CrownReport | undefined;
   if (intent.crown) { crown = applyCrownCantilever(res.mesh, recipe, intent.crown, res.panels); counts.crowns = (counts.crowns ?? 0) + 1; }
   const blockGates = runGates(res.mesh, recipe.set, {budget: budgetTriangles});
-  return {kind: 'large', group: largeMeshToGroup(res.mesh, recipe), recipe, fit: report, anchorRD: recipe.anchorRD, facts, stats: res.stats, components: counts, blockGates, budgetTriangles, panels: res.panels, ...(crown ? {crown} : {}), ...(blockPlans.length ? {blockPlans} : {}), ...(intent.footprintParts ? {footprintParts: true as const} : {})};
+  const group = largeMeshToGroup(res.mesh, recipe);
+  // Openings read off a street photo on walls no group describes (`facts.photoWindows`); without the field nothing here runs.
+  const photoWalls = inputFacts.photoWindows, wrong = photoWalls ? windowWallProblems(photoWalls) : [];
+  if (wrong.length) throw Error(`${intent.id}: photoWindows${wrong.join('; photoWindows')}`);
+  // They are cut into the wall, all of them or (when the holes would break the house's own triangle budget) none.
+  const room = (intent.budgetTriangles ?? 12000) - trianglesOf(group), uncut = group.clone();
+  const openings = (g: T.Group, cut: boolean) => addPhotoOpenings(g, intent.pandId, recipe.anchorRD, photoWalls!, {trim: recipe.spec.palette.frame, glass: recipe.spec.palette.glass}, {cut});
+  let photoOpenings = photoWalls ? openings(group, true) : null, finished = group;
+  if (photoOpenings && trianglesOf(group) - trianglesOf(uncut) > room) { finished = uncut; photoOpenings = {...openings(uncut, false), onWall: {'triangle budget': photoOpenings.placed}}; }
+  return {kind: 'large', group: finished, ...(photoOpenings ? {photoOpenings} : {}), recipe, fit: report, anchorRD: recipe.anchorRD, facts, stats: res.stats, components: counts, blockGates, budgetTriangles, panels: res.panels, ...(crown ? {crown} : {}), ...(blockPlans.length ? {blockPlans} : {}), ...(intent.footprintParts ? {footprintParts: true as const} : {})};
 }
+
+const trianglesOf = (g: T.Object3D) => { let n = 0; g.traverse(o => { if (o instanceof T.Mesh) { const b = o.geometry as T.BufferGeometry; n += (b.index ?? b.getAttribute('position')).count / 3; } }); return n; };
 
 /** Runs of consecutive bays (each cell's left edge on the previous cell's right edge) among floor-0 garage cells. */
 export function garageRuns(cells: Cell[]): Cell[][] {

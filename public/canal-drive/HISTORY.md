@@ -657,6 +657,10 @@ the same three reasons, so those were fixed on all of them first.
 - **Too red brick:** colours nobody measured snapped to the city palette, which is vivid orange. They are now read by eye from municipal
   panoramas and marked as measured (`measured.otherWalls` covers the copied walls).
 - Then the 124 one by one beside two street photos each: storeys, bays, window shapes, balconies, bands, roof edge. The other 54 looked at too.
+- **Last blank walls:** the citywide check left 18 models. Twelve got the windows of their photo: large recipes as `photoWindows` in facts.json
+  (cut into the wall, `landmarks/cutOpening.ts`, the same code as PR 619), hand-made ones as `<id>-wall-windows.json`; Zeeburgerdijk's west block had
+  a glazed return marked as hidden. Fifteen walls are closed on the photo and stand in blank-walls-confirmed.json with the panorama. The rear of
+  Damstraat 22-34 is on no city panorama: it has plain period windows, and its file says so. Bilderdijkstraat 092395 (BENU) now has a live shop.
 - 176 of 178 reinstalled. `pand-094874` and `pand-137174` have no recipe in the repository. `install-large.ts --reviewed=<note>` reinstalls a model
   compared by eye instead of by the likeness gate; the geometry gates still have to pass. All are meshopt-compressed: 106 MB became 56 MB, though
   they hold more triangles (63 have a higher budget of their own).

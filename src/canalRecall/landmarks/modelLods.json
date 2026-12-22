@@ -12294,30 +12294,30 @@
   }
  },
  "zeeburgerdijk-glasblok-oost": {
-  "sourceHash": "425adcbfc1ce4180",
+  "sourceHash": "faf40b496bc8ee40",
   "buildVersion": 3,
-  "bytes": 128360,
+  "bytes": 128384,
   "triangles": 7991,
   "far": true,
   "lod2": {
-   "sourceHash": "425adcbfc1ce4180",
+   "sourceHash": "faf40b496bc8ee40",
    "buildVersion": 6,
-   "bytes": 15492,
+   "bytes": 15476,
    "triangles": 600,
    "cap": 600
   }
  },
  "zeeburgerdijk-glasblok-west": {
-  "sourceHash": "56fd9bd02de60cb6",
+  "sourceHash": "6cd07486afc573c8",
   "buildVersion": 3,
-  "bytes": 94004,
-  "triangles": 6247,
+  "bytes": 95100,
+  "triangles": 6343,
   "far": true,
   "lod2": {
-   "sourceHash": "56fd9bd02de60cb6",
+   "sourceHash": "6cd07486afc573c8",
    "buildVersion": 6,
-   "bytes": 13048,
-   "triangles": 600,
+   "bytes": 12860,
+   "triangles": 599,
    "cap": 600
   }
  },
@@ -12413,10 +12413,11 @@
  },
  "zeeburgerdijk-dakwoningen": {
   "lod2": {
-   "sourceHash": "51e1da3d4bed054e",
+   "sourceHash": "32fb2f0af5c51f91",
    "buildVersion": 6,
    "bytes": 9672,
-   "triangles": 303
+   "triangles": 303,
+   "lod1SourceHash": "51e1da3d4bed054e"
   }
  },
  "prins-hendrikkade-120-129": {
@@ -12609,28 +12610,32 @@
   }
  },
  "damstraat-22-34": {
-  "sourceHash": "9f0614983286e838",
+  "sourceHash": "868d0d630c52bac7",
   "buildVersion": 2,
-  "bytes": 83440,
-  "triangles": 3777,
+  "bytes": 90080,
+  "triangles": 4173,
+  "lod1SourceHash": "794f9bf718c0e580",
   "lod2": {
-   "sourceHash": "9f0614983286e838",
+   "sourceHash": "868d0d630c52bac7",
    "buildVersion": 6,
-   "bytes": 15860,
+   "bytes": 16228,
    "triangles": 420,
+   "lod1SourceHash": "794f9bf718c0e580",
    "cap": 420
   }
  },
  "damstraat-18-20": {
-  "sourceHash": "cf333e6789cc8dae",
+  "sourceHash": "f65df29550887706",
   "buildVersion": 2,
-  "bytes": 35364,
-  "triangles": 1118,
+  "bytes": 41452,
+  "triangles": 1434,
+  "lod1SourceHash": "41a221312c8c8068",
   "lod2": {
-   "sourceHash": "cf333e6789cc8dae",
+   "sourceHash": "f65df29550887706",
    "buildVersion": 6,
-   "bytes": 10000,
-   "triangles": 242
+   "bytes": 10368,
+   "triangles": 242,
+   "lod1SourceHash": "41a221312c8c8068"
   }
  },
  "damstraat-1-7": {
@@ -12673,15 +12678,17 @@
   }
  },
  "nieuwe-hoogstraat-1-13": {
-  "sourceHash": "231585338bab0cdc",
+  "sourceHash": "d3ce3614104d8151",
   "buildVersion": 2,
-  "bytes": 72772,
-  "triangles": 3502,
+  "bytes": 75976,
+  "triangles": 3798,
+  "lod1SourceHash": "231585338bab0cdc",
   "lod2": {
-   "sourceHash": "231585338bab0cdc",
+   "sourceHash": "d3ce3614104d8151",
    "buildVersion": 6,
    "bytes": 14432,
    "triangles": 420,
+   "lod1SourceHash": "231585338bab0cdc",
    "cap": 420
   }
  },

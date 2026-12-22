@@ -576,6 +576,21 @@
       },
       {
        "w": 0
+      },
+      {
+       "w": 1.62,
+       "at": 0.5,
+       "h": 0.48,
+       "sill": 0.3
+      },
+      {
+       "w": 0
+      },
+      {
+       "w": 0.9,
+       "at": 0.5,
+       "h": 0.48,
+       "sill": 0.3
       }
      ]
     }
@@ -596,7 +611,9 @@
   }
  ],
  "otherWalls": "like-fronts",
- "likeFronts": {"minWidth": 1.3},
+ "likeFronts": {
+  "minWidth": 1.3
+ },
  "courtyardWalls": [
   5,
   16,

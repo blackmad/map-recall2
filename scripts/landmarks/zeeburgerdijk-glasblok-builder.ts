@@ -24,6 +24,8 @@ function east(b: BuildingTools) {
   const head = insetRing(headSlab, [1.9, 0.45, 2, 0.45, 0.45, 0.45]), low = insetRing(lowSlab, [0.5, 0.5, 0.5, -0.4]);
   const street: Strip = {fields: [post(0.45), pane(1.65), oval(1.3), pane(1.65)]}, water: Strip = {fields: [post(0.4), pane(1.35), oval(1), post(0.12), oval(1), pane(1.35)]};
   const end: Strip = {fields: [post(0.2), panel(1.9, 'sandstone'), oval(1.3), panel(1.75, 'sandstone')]}, gable: Strip = {fields: [post(0.4), panel(1.1, 'sandstone'), oval(1.3), pane(1.4), post(0.35), panel(1.45, 'sandstone'), pane(1.3), panel(1.2, 'sandstone')]};
+  // the head's side over the low wing: the same fields, no two panels side by side (TMX7316010203-001984_pano_0000_000036)
+  const over: Strip = {fields: [post(0.4), panel(1.1, 'sandstone'), pane(1.4), oval(1.3), post(0.35), panel(1.45, 'sandstone'), pane(1.3), panel(1.2, 'sandstone')]};
   // ground floor: glazed towards street and water, grey panels at the ends
   const doors: Strip = {fields: [post(0.3, 'concrete'), pane(1.5), panel(1.2, 'concrete'), pane(1.5), post(0.35, 'concrete'), pane(4.5, 3), post(0.35, 'concrete'), pane(4.7, 3), post(0.35, 'concrete'), pane(4.7, 3), post(1.2, 'concrete'), pane(1.6), post(0.4, 'concrete'), pane(1.9), panel(10.6, 'greyBrick'), post(0.9, 'concrete'), pane(1.4), post(0.3, 'concrete')], repeat: false};
   const closed: Strip = {fields: [panel(1.65, 'concrete')]}, wet: Strip = {fields: [post(0.4), pane(4.6, 3)]}, under: Strip = {fields: [post(0.35, 'concrete'), pane(1.5), panel(1.3, 'concrete'), pane(1.5)]};
@@ -32,7 +34,7 @@ function east(b: BuildingTools) {
   plate(b, G, headSlab, F1, TH, 'stone'); plate(b, G, lowSlab, F1, TH, 'stone');
   for (let k = 0; k < 7; k++) {
     const y0 = ys[k], y1 = ys[k + 1] - TH, shut = k < 3;
-    storey(b, G, head, y0, y1, 'stone', [street, shut ? undefined : gable, water, gable, undefined, gable]);
+    storey(b, G, head, y0, y1, 'stone', [street, shut ? undefined : over, water, gable, undefined, gable]);
     plate(b, G, headSlab, ys[k + 1], TH, 'stone', k === 6 ? 'slate' : 'stone');
     // balconies towards the street and the water
     balustrade(b, G, [0.05, 0.12], [20.2, 0.12], y0, 1.05, 'sandstone', 'stone');
@@ -73,7 +75,7 @@ function west(b: BuildingTools) {
   storey(b, G, head, 0, F1 - TH, 'bronze', [corner, short, corner, short, corner, front, undefined, front, undefined, front, quay, undefined, quay, quay, undefined, undefined], {glassTop: 0.1});
   storey(b, G, low, 0, F1 - TH, 'bronze', [shop, undefined, shop2, undefined, quay, quay], {glassTop: 0.1});
   plate(b, G, headSlab, F1, 0.3, 'stone'); plate(b, G, lowSlab, F1, 0.3, 'stone');
-  const sides = (hidden: boolean) => insetRing(headSlab, 0.5).map((p, i, r) => { const q = r[(i + 1) % r.length], len = Math.hypot(q[0] - p[0], q[1] - p[1]); return hidden && (i === 13 || i === 15) ? undefined : len < 1 ? undefined : len < 4 ? short : strip; });
+  const sides = (hidden: boolean) => insetRing(headSlab, 0.5).map((p, i, r) => { const q = r[(i + 1) % r.length], len = Math.hypot(q[0] - p[0], q[1] - p[1]); return hidden && i === 15 ? undefined : len < 1 ? undefined : len < 4 ? short : strip; });
   for (let k = 0; k < 7; k++) {
     storey(b, G, head, ys[k], ys[k + 1] - 0.3, 'greyBrick', sides(k < 3));
     plate(b, G, headSlab, ys[k + 1], 0.3, 'stone', k === 6 ? 'slate' : 'stone');
