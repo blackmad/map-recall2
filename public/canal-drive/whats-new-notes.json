@@ -68,6 +68,53 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Red brick streets and grey-brown ones",
+      "text": "Street brick had nearly one colour across the city. Streets that are clearly red on the aerial photo are red now, and clearly grey-brown ones are grey-brown. Everything in between keeps its colour, because the photo says too little there.",
+      "where": [
+        4.79041,
+        52.362395
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-brick-hues-zonzeelstraat-before.jpg",
+          "alt": "The Zonzeelstraat before: a grey-brown road",
+          "caption": "Zonzeelstraat — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.5,
+              0.7,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-hues-zonzeelstraat-after.jpg",
+          "alt": "The same road in red brick",
+          "caption": "Zonzeelstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-hues-poeldijkstraat-before.jpg",
+          "alt": "The Poeldijkstraat before: a sand-coloured road",
+          "caption": "Poeldijkstraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.5,
+              0.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-hues-poeldijkstraat-after.jpg",
+          "alt": "The same road in reddish brick",
+          "caption": "Poeldijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Cycle paths in their real paving",
       "text": "Every cycle path was painted the same pink. Now some 2,300 stretches are grey asphalt and as many are laid in red tiles or brick, as they are on the street. Red asphalt is a deeper brick red. Where the city's register is silent, the colour comes from the aerial photo.",
       "where": [

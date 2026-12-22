@@ -6,7 +6,7 @@ import type { PackedMesh } from '../ownGround/groundCell.js';
 import { slabScan, tileScan } from '../look/tileScan.js';
 import { SETT_SCAN, settScan } from '../look/settScan.js';
 import { applyLooks, lookLayer } from './applyLooks.js';
-import { type RGB, NUDGE_MAX, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redOf, redness, runOf, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
+import { type RGB, NUDGE_MAX, brickOf, coverLook, coverOf, cycleTile, decodePaving, encodeLook, greyCycle, lookBytes, lookOf, redness, runOf, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf } from './looks.js';
 
 test('brick and tiles take a look of their own', () => {
   assert.equal(brickOf('Straatbaksteen'), 'baked'); assert.equal(brickOf('Betonstraatstenen'), 'concrete');
@@ -18,15 +18,16 @@ test('road, bay and pavement of one brick differ, and the pavement lies in runni
   assert.equal(new Set([r, b, p].map(l => l.rgb.join())).size, 3);
   assert.deepEqual([r.bond, b.bond, p.bond], ['herringbone', 'herringbone', 'running']); assert.equal(useOf('verge'), null);
 });
-test('a photo reading moves the colour a little, never far', () => {
-  const base = lookOf('baked', 'road').rgb, wild = lookOf('baked', 'road', 0, [255, 10, 150], [150, 140, 130]).rgb;
-  wild.forEach((v, i) => assert.ok(Math.abs(v / base[i] - 1) <= NUDGE_MAX + 0.01));
-  assert.deepEqual(lookOf('baked', 'road', 0, [150, 140, 130], [150, 140, 130]).rgb, base);
+test('a photo reading moves the brightness a little, and the hue from grey-brown to red', () => {
+  const l = (c: RGB) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], usual = [150, 140, 130] as const, base = lookOf('baked', 'road', 0, usual, usual).rgb;
+  for (const seen of [[255, 235, 215], [60, 55, 50]] as const) assert.ok(Math.abs(l(lookOf('baked', 'road', 0, seen, usual).rgb) / l(base) - 1) <= NUDGE_MAX + 0.01);
+  const reds = [[150, 149, 140], [150, 146, 138], [150, 140, 130], [160, 140, 128]].map(c => redness(lookOf('concrete', 'road', 0, c as unknown as RGB, usual).rgb));
+  assert.deepEqual([...reds].sort((a, b) => a - b), reds); assert.ok(reds[0] < 0.1 && reds[3] > 0.2, String(reds));
 });
-test('a concrete clinker is as red as the photo says', () => {
-  const tile = [150, 146, 138] as const, brick = [150, 137, 126] as const;
-  assert.equal(redOf(brick, tile, brick), 1); assert.equal(redOf(tile, tile, brick), 0); assert.equal(redOf(null, tile, brick), 0.5);
-  assert.deepEqual(lookOf('concrete', 'road', 0, null, null, 1).rgb, lookOf('baked', 'road').rgb);
+test('a surface in the shade takes the usual tone of its kind there; a tile keeps its grey', () => {
+  const usual = [160, 140, 128] as const;
+  assert.deepEqual(lookOf('baked', 'bay', 0, null, usual).rgb, lookOf('baked', 'bay', 0, usual, usual).rgb);
+  assert.deepEqual(lookOf('tile', 'pavement', 0, usual, usual).rgb, lookOf('tile', 'pavement').rgb);
 });
 test('shade, glare and white lines are not read as paving', () => {
   assert.ok(sunlitPaving([155, 139, 132])); assert.ok(!sunlitPaving([70, 72, 85])); assert.ok(!sunlitPaving([230, 230, 228]));

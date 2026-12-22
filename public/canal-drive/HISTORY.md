@@ -9,8 +9,12 @@
   surfaces within 15 m of the same use borrow them.
 - **Two bonds more**, `sett` and `slab` (`settScan.ts`, `tileScan.ts` with a `Layout`), both computed at start, nothing to download. Cobbles are 12 cm
   courses: a first version of 15 cm read as too big in the blind check, and slabs with strong joints as too light.
-- Blind review: 4 of 4 closer to the photo (Dam, Westermarkt, IJburg, Johan Cruijff Boulevard). It names what is left: IJburg's parking bays are red where
-  the photo shows grey-brown, the Westermarkt's carriageway is pinker than its brick.
+- Blind review: 4 of 4 closer to the photo (Dam, Westermarkt, IJburg, Johan Cruijff Boulevard). It names what is left: IJburg's parking bays are redder
+  than on the photo, the Westermarkt's carriageway is pinker than its brick.
+- **Brick hue** (`brickTone` in `looks.ts`). The aerial's redness tells the ends apart (36 surfaces beside street photos: below 0.03 grey-brown, above 0.1 red)
+  and little in between. Two versions that coloured every surface by it lost blind checks on the Van Houweningenstraat and the Poeldijkstraat; with a dead band
+  round each use's median it is 3 closer, 1 equal, 0 worse. Parked cars grey the reading of a bay, so bays have their own scale. A surface in shade takes the
+  nearest of its kind within 60 m.
 - Checked and left alone: red cycle paths the aerial shows as grey. On 36 street photos the register's "Rood" was right; shade fools the aerial.
 
 ## Cycle paths in their own paving, garden hedges, and plants on eight more streets (2026-12-22)

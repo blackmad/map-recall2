@@ -1,18 +1,18 @@
 {
  "pair": "wn-cobbles-ijburg",
- "sheet": "/tmp/blind6-key",
+ "sheet": "/tmp/blind10-key",
  "n": 1,
  "outcome": "win",
  "why": "after closer",
- "reason": "the blue-grey stone setts in rows match the photo's carriageway where 2 has brown herringbone brick, but the parking strips are red brick where the photo's are dark grey-brown",
+ "reason": "the light blue-grey block-paved road in running rows matches the photo's pale grey setts, unlike 2's brown herringbone, but the photo's parking strips are dark grey-brown rather than red brick",
  "valid": true,
  "after": 1,
  "pairs": [
   {
    "row": "desktop",
-   "before": "4e5b6278ceb5bc6004db86538aac6caaf1219874",
+   "before": "ab18715e8d6283d7e7e28e23405d794d4aaaf735",
    "after": "00cea08b4abe55b7a1ff90e5aa17e3c5fcfc3b99"
   }
  ],
- "answer": "/tmp/blind6-key/answer.txt"
+ "answer": "/tmp/blind10-key/answer.txt"
 }

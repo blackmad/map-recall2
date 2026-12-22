@@ -16,14 +16,14 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, wri
 import { gunzipSync, gzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { decodeRoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
-import { brickOf, coverLook, coverOf, cycleTile, encodeLook, greyCycle, lookOf, redOf, runOf, STONE_KINDS, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf, warmth, type Brick, type Cover, type PavingCell, type PavingManifest, type SurfaceLook, type StoneKind, type RGB, type Use } from '../../src/canalRecall/paving/looks.ts';
+import { brickOf, coverLook, coverOf, cycleTile, encodeLook, greyCycle, lookOf, runOf, STONE_KINDS, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf, warmth, type Brick, type Cover, type PavingCell, type PavingManifest, type SurfaceLook, type StoneKind, type RGB, type Use } from '../../src/canalRecall/paving/looks.ts';
 import { lngLatToRd } from '../../src/canalRecall/rdCoordinates.ts';
 import { fromLocal } from '../../src/canalRecall/terraces/extract.ts';
 
 const argOf = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const READ = 'artifacts/street-life/paving-read', CYCLE = 'artifacts/street-life/cycle-read', STONE = 'artifacts/street-life/stone-read', SURVEY = 'artifacts/street-life/paving-survey.json', RAW = 'artifacts/street-life/raw', ROADS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', CELL = 1000;
 /** The photo at 25 cm: the tone of a surface, not its bricks. */
-const PX = 4, TILE = 500, BIN = 50, SAMPLES = 160, BORROW_M = 15;
+const PX = 4, TILE = 500, BIN = 50, SAMPLES = 160, BORROW_M = 15, SAME_STREET_M = 60;
 mkdirSync(READ, { recursive: true }); mkdirSync(CYCLE, { recursive: true }); mkdirSync(STONE, { recursive: true }); mkdirSync(RAW, { recursive: true });
 
 /** One surface's reading: its key (looks.ts surfaceKey), register material, the game's own drawn mesh, use, run (degrees), the sunlit tone or null. */
@@ -147,6 +147,7 @@ function toRdOf(key: string): (x: number, y: number) => [number, number] {
   const o = rd(ci * CELL, cj * CELL), ex = rd((ci + 1) * CELL, cj * CELL), ey = rd(ci * CELL, (cj + 1) * CELL);
   return (x, y) => { const u = x / CELL - ci, v = y / CELL - cj; return [o[0] + (ex[0] - o[0]) * u + (ey[0] - o[0]) * v, o[1] + (ex[1] - o[1]) * u + (ey[1] - o[1]) * v]; };
 }
+const midOf = (ring: readonly (readonly [number, number])[]): [number, number] => [ring.reduce((s, p) => s + p[0], 0) / ring.length, ring.reduce((s, p) => s + p[1], 0) / ring.length];
 const roadCell = (key: string) => decodeRoadCell(JSON.parse(gunzipSync(readFileSync(`${ROADS}/${key}.json.gz`)).toString())).surfaces;
 
 /** Points spread over a surface, in RD: rows and columns off by a golden share. */
@@ -242,14 +243,18 @@ if (argOf('--stone')) {
     const list: number[][] = [], here = new Map<string, RGB>();
     // The photo's own light changes along the flight: a kind is compared with its own kilometre where that has enough of it.
     for (const k of new Set(c.readings.map(kind))) { const v = c.readings.filter(r => r.seen && kind(r) === k).map(r => r.seen!); const u = v.length >= 25 ? mid3(v) : city.get(k); if (u) here.set(k, u); }
-    const look = (r: Reading) => lookOf(r.brick!, r.use, r.run, r.seen, here.get(kind(r)) ?? null, redOf(r.seen, here.get('tile pavement') ?? null, here.get(`baked ${r.use}`) ?? city.get(`baked ${r.use}`) ?? null));
+    // In shade on the photo: the hue of the nearest one of its kind along the street, then the kilometre's.
+    const at = new Map<number, readonly [number, number]>(); for (const { rings: [ring] } of roadCell(c.key)) if (ring?.length) at.set(surfaceKey(ring), midOf(ring));
+    const lit = c.readings.filter(r => r.seen && r.brick && at.has(r.key));
+    const beside = (r: Reading): RGB | null => { const p = at.get(r.key); let d = SAME_STREET_M, out: RGB | null = null; if (p) for (const o of lit) if (kind(o) === kind(r)) { const q = at.get(o.key)!, e = Math.hypot(p[0] - q[0], p[1] - q[1]); if (e < d) { d = e; out = o.seen; } } return out; };
+    const look = (r: Reading) => lookOf(r.brick!, r.use, r.run, r.seen, (r.seen ? null : beside(r)) ?? here.get(kind(r)) ?? null);
     const grey = new Map((existsSync(`${CYCLE}/${c.key}.json`) ? JSON.parse(readFileSync(`${CYCLE}/${c.key}.json`, 'utf8')) as [number, string, RGB | null][] : []).filter(([, type, tone]) => greyCycle(type.split('|')[1] ?? null, tone)).map(([key, type]) => [key, type]));
     for (const [key, type] of grey) { list.push(encodeLook(key, coverLook('asphalt'))); cycle[type && type[0] !== '|' ? 'grey' : 'greyByPhoto']++; }
     for (const r of c.readings) if (r.brick && !grey.has(r.key)) { const own = look(r), tiled = r.drawn === 'cycle' && r.brick === 'tile'; if (r.drawn === 'cycle') cycle[r.brick]++; list.push(encodeLook(r.key, tiled ? cycleTile(own, r.seen, here.get('tile pavement') ?? city.get('tile pavement') ?? null) : own)); looks++; if (r.seen) seen++; }
     const stone = new Map((stoneRead.get(c.key) ?? []).map(r => [r[0], r])), ofStone = (r: StoneRead, run = r[3]): SurfaceLook | null => {
       const [, type, use, , tone] = r, kind = stoneKind(r);
       if (kind) return stoneLook(kind, use, run, tone ? luma(tone) / median(shine.get(kind)!) : 1);
-      return type.startsWith('Gemengde') ? lookOf('concrete', use, run, null, null, redOf(tone, here.get('tile pavement') ?? city.get('tile pavement') ?? null, here.get('baked pavement') ?? city.get('baked pavement') ?? null)) : null;
+      return type.startsWith('Gemengde') ? lookOf('concrete', use, run, tone, here.get(`concrete ${use}`) ?? city.get(`concrete ${use}`) ?? null) : null;
     };
     for (const r of stone.values()) {
       const [key, type] = r, kind = stoneKind(r), l = ofStone(r);
@@ -269,7 +274,7 @@ if (argOf('--stone')) {
       // A road or bay drawn as brick that the register calls asphalt: the photos agree with the register (6 of 6 that show it, 2026-12-22).
       if (s.k === 'klinker' && use !== 'pavement' && r && coverOf(r.type) === 'asphalt') { list.push(encodeLook(surfaceKey(ring), coverLook('asphalt'))); covers.road++; continue; }
       if (said === 'asphalt' || said === 'gravel') { list.push(encodeLook(surfaceKey(ring), coverLook(said))); covers[said]++; continue; }
-      if (said && !r?.brick) { list.push(encodeLook(surfaceKey(ring), lookOf(said, use, runOf(ring), null, null, 0.5))); surveyed++; continue; }
+      if (said && !r?.brick) { list.push(encodeLook(surfaceKey(ring), lookOf(said, use, runOf(ring), null, here.get(`${said} ${use}`) ?? city.get(`${said} ${use}`) ?? null))); surveyed++; continue; }
       if (!r) { if (use === 'pavement' ? s.h === 0 : s.k === 'klinker') left.push({ ring, use }); continue; }
       if (r.brick || stone.has(r.key)) for (const [x, y] of ring) { const k = `${Math.floor(x / BORROW_M)},${Math.floor(y / BORROW_M)}`, l = near.get(k); if (l) l.push({ x, y, r }); else near.set(k, [{ x, y, r }]); }
     }

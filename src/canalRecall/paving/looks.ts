@@ -47,7 +47,7 @@ export const useOf = (c: RoadClass): Use | null => (c === 'carriage' || c === 'c
 
 type Base = Pick<SurfaceLook, 'rgb' | 'mix' | 'bond'>;
 const LOOKS: Readonly<Record<Brick, Readonly<Record<Use, Base>>>> = {
-  baked: { road: { rgb: [150, 134, 123], mix: 0.6, bond: 'herringbone' }, bay: { rgb: [141, 118, 110], mix: 1, bond: 'herringbone' }, pavement: { rgb: [148, 134, 123], mix: 0.5, bond: 'running' } },
+  baked: { road: { rgb: [147, 131, 120], mix: 0.6, bond: 'herringbone' }, bay: { rgb: [141, 118, 110], mix: 1, bond: 'herringbone' }, pavement: { rgb: [148, 134, 123], mix: 0.5, bond: 'running' } },
   concrete: { road: { rgb: [140, 137, 131], mix: 0.25, bond: 'herringbone' }, bay: { rgb: [140, 137, 131], mix: 0.25, bond: 'herringbone' }, pavement: { rgb: [160, 156, 148], mix: 0.25, bond: 'running' } },
   tile: { road: { rgb: [160, 158, 152], mix: 0.5, bond: 'tile' }, bay: { rgb: [160, 158, 152], mix: 0.5, bond: 'tile' }, pavement: { rgb: [166, 163, 156], mix: 0.5, bond: 'tile' } },
 };
@@ -113,19 +113,26 @@ export function cycleTile(look: SurfaceLook, seen: RGB | null, tile: RGB | null)
 /** How warm a colour is for its brightness: brick about 0.15, grey tiles about 0.08 on the photo. */
 export const warmth = (c: RGB): number => (c[0] - c[2]) / Math.max(1, 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]);
 /**
- * Concrete clinkers are made grey and made red, and the register does not say which. `red` 0..1: where the photo puts
- * this one between the grey tiles (0) and the baked brick (1) of the same neighbourhood; half without a reading.
+ * Street brick runs from grey-brown to red, baked and concrete alike, and the register does not say which. The photo's
+ * redness does at its ends: on 36 surfaces beside street photos those below 0.03 were grey-brown, above 0.1 red. In between
+ * it says little, so round its use's median a surface keeps the usual look. Parked cars grey the reading of a bay.
  */
-export function redOf(seen: RGB | null, tile: RGB | null, baked: RGB | null): number {
-  if (!seen || !tile || !baked || warmth(baked) - warmth(tile) < 0.02) return 0.5;
-  return Math.max(0, Math.min(1, (warmth(seen) - warmth(tile)) / (warmth(baked) - warmth(tile))));
+const HUES = { grey: [139, 128, 120], red: [148, 117, 107] } as const;
+const REDNESS: Readonly<Record<Use, readonly [grey: number, from: number, to: number, red: number]>> = { road: [0.02, 0.045, 0.085, 0.12], bay: [0.028, 0.045, 0.07, 0.105], pavement: [0.02, 0.04, 0.075, 0.115] };
+const luma = (c: RGB): number => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+/** `like` as a surface of this redness: as bright, its usual hue that of baked brick. Grey brick is more even: the scan's odd bricks are red. */
+export function brickTone(red: number, use: Use, like: Base): Base {
+  const [g, from, to, r] = REDNESS[use], usual = LOOKS.baked[use].rgb, [end, at] = red < from ? [HUES.grey, (from - red) / (from - g)] : red > to ? [HUES.red, (red - to) / (r - to)] : [usual, 0], near = Math.min(1, at);
+  const e = luma(end) / luma(usual), c = usual.map((v, i) => v + (end[i] / e - v) * near), k = luma(like.rgb) / luma(usual);
+  return { ...like, rgb: c.map(v => Math.round(v * k)) as unknown as RGB, mix: end === HUES.grey ? like.mix + (Math.min(like.mix, 0.25) - like.mix) * near : like.mix };
 }
-/** `seen`: the surface's colour on the photo; `usual`: the median of its kind there, so the photo's own light cancels. */
-export function lookOf(brick: Brick, use: Use, run = 0, seen: RGB | null = null, usual: RGB | null = null, red = 0): SurfaceLook {
-  const own = LOOKS[brick][use], base = brick === 'concrete' && red ? { ...own, rgb: own.rgb.map((v, i) => Math.round(v + (LOOKS.baked[use].rgb[i] - v) * red)) as unknown as RGB } : own, turn = (run + TURN[base.bond]) % 180;
+/** `seen`: the surface's colour on the photo; `usual`: the median of its kind there, which stands in where the photo shows it in shade. */
+export function lookOf(brick: Brick, use: Use, run = 0, seen: RGB | null = null, usual: RGB | null = null): SurfaceLook {
+  const own = LOOKS[brick][use], photo = seen ?? usual, base = brick !== 'tile' && photo ? brickTone(redness(photo), use, own) : own, turn = (run + TURN[base.bond]) % 180;
   if (!seen || !usual) return { ...base, turn };
-  const rgb = base.rgb.map((v, i) => Math.round(v * Math.max(1 - NUDGE_MAX, Math.min(1 + NUDGE_MAX, seen[i] / Math.max(1, usual[i]))))) as unknown as RGB;
-  return { ...base, rgb, turn };
+  // Brick has its hue already, so only its brightness follows the photo; a tile's channels each do.
+  const nudge = (r: number) => Math.max(1 - NUDGE_MAX, Math.min(1 + NUDGE_MAX, r)), k = luma(seen) / Math.max(1, luma(usual));
+  return { ...base, turn, rgb: base.rgb.map((v, i) => Math.round(v * nudge(brick === 'tile' ? seen[i] / Math.max(1, usual[i]) : k))) as unknown as RGB };
 }
 /** Whether a photo pixel is paving in the sun: bright enough, warm, not a white line. */
 export const sunlitPaving = (c: RGB): boolean => { const l = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; return l > 112 && l < 196 && c[0] - c[2] > 6 && c[0] - c[2] < 60; };
