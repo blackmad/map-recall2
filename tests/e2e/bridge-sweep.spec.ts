@@ -206,6 +206,9 @@ test('the bike crosses every bridge in both directions without wedging', async (
         for (let i = 0; i < route.length - 1 && !crosses; i++) crosses = segDist(midpoint, route[i], route[i + 1]) < 12;
         if (!crosses) { skipped++; skipReasons.missesDeck++; skippedAt.push(['missesDeck', bridge.id, ...bridge.path[0]] as any); continue; }
         driven++;
+        // A drive may end aboard a ferry (routing_36550, the Prins Hendrikkade pier): put ashore first, or the next drives
+        // are a boat on land, which cannot move (13 bridges in a row read as traps, nightly 14-22 Dec 2026).
+        if (player.ferryOrigin) (window as any).CanalRecallFerry.disembark(player, player.ferryOrigin);
         Object.assign(player, { x: from.x, y: from.y, speed: 0, vx: 0, vy: 0, angle: Math.atan2(route[1].y - from.y, route[1].x - from.x) });
         player._uTurnHeading = null;
         game._blockedCarFrames = 0;

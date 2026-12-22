@@ -816,21 +816,26 @@ function railUnderpassCuts(ways: readonly CutWay[], rails: readonly (readonly Ve
     const qx = c[0] - a[0], qy = c[1] - a[1], t = (qx * sy - qy * sx) / den, u = (qx * ry - qy * rx) / den;
     return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null;
   };
+  // Boxes with a hair of room: a segment pair whose boxes are apart cannot cross (each way met every rail segment of the
+  // 3×3 before, a fifth of a cell's build).
+  const boxOf = (pts: readonly Vec2[]) => pts.reduce((b, [x, y]) => [Math.min(b[0], x - 1e-3), Math.min(b[1], y - 1e-3), Math.max(b[2], x + 1e-3), Math.max(b[3], y + 1e-3)], [Infinity, Infinity, -Infinity, -Infinity]);
+  const apart = (a: readonly number[], b: readonly number[]) => a[2] < b[0] || b[2] < a[0] || a[3] < b[1] || b[3] < a[1];
+  const lines = rails.map(r => ({ box: boxOf(r), segs: r.slice(1).map((d, j) => ({ c: r[j], d, box: boxOf([r[j], d]) })) }));
   for (const w of ways) {
     if (w.tunnel || !rideableTags(w.tags) || existing.some(c => c.way === w.id)) continue;
+    const wayBox = boxOf(w.points), near = lines.filter(l => !apart(wayBox, l.box)).flatMap(l => l.segs.filter(q => !apart(wayBox, q.box)));
+    if (!near.length) continue;
     const hits: { s: number; p: Vec2 }[] = [];
     let sAcc = 0;
     for (let i = 0; i + 1 < w.points.length; i++) {
       const a = w.points[i], b = w.points[i + 1], segL = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      for (const r of rails) {
-        for (let j = 0; j + 1 < r.length; j++) {
-          const t = crossPt(a, b, r[j], r[j + 1]);
-          if (t === null) continue;
-          const p: Vec2 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-          if (!within(p)) continue;
-          const s = sAcc + segL * t;
-          if (!hits.some(h => Math.abs(h.s - s) < 30)) hits.push({ s, p });
-        }
+      for (const q of near) {
+        const t = crossPt(a, b, q.c, q.d);
+        if (t === null) continue;
+        const p: Vec2 = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        if (!within(p)) continue;
+        const s = sAcc + segL * t;
+        if (!hits.some(h => Math.abs(h.s - s) < 30)) hits.push({ s, p });
       }
       sAcc += segL;
     }

@@ -66,6 +66,9 @@ export const MARKET_TONES = {
   cardboard: '#b08a5c',
   glass: '#3a4a52',
   tyre: '#26282a',
+  /** Fresh softwood crates; pale flower buckets. */
+  crateLight: '#c99a5e',
+  bucketPale: '#cfd6d2',
   white: '#ece9e1',
 } as const;
 
@@ -75,6 +78,8 @@ export const MARKET_TONES = {
  */
 export const PRODUCE = ['#c27a45', '#a24a3e', '#6b8a47', '#c4ad52', '#4e3d4c', '#93a85e', '#b05c40', '#b89a50', '#7d9a52', '#8c3f3a'] as const;
 export const FABRIC = ['#3a4660', '#7a4046', '#c9c2b4', '#4a6458', '#a89058', '#5e5068', '#2e2f33', '#8e6450', '#b0a89a', '#56606a'] as const;
+/** Clothes and cloth close up (stallGoodsNear.ts), brighter than the far blocks. */
+export const FABRIC_BRIGHT = ['#d8433f', '#2f5fa8', '#f1ece0', '#2f8f7a', '#e9a53a', '#7a4f9e', '#25304a', '#e57fa0', '#8fbf5a', '#c96a3a', '#5fb0cf', '#3a3a3f', '#efd06a', '#a83250'] as const;
 export const FLOWERS = ['#c4486e', '#d9b444', '#cf6a35', '#9a5aa8', '#ece6d8', '#b0405e'] as const;
 /** A tone scaled toward black (shade < 1) or white (shade > 1): the sunlit and shaded sides of one heap. */
 export function shadeOf(hex: string, k: number): string {
@@ -87,9 +92,10 @@ export type MarketPartId =
   | 'stall-frame' | 'stall-table' | 'roof-plain' | 'roof-striped' | 'roof-parasol'
   | 'goods-produce' | 'goods-fabric' | 'goods-fish' | 'goods-general' | 'goods-cheese' | 'goods-flowers'
   | 'van' | 'stall-bare' | 'roof-open' | 'roof-open-striped' | 'goods-rack' | 'goods-bolts'
-  | 'roof-flat' | 'stall-crates' | 'flag-feather';
+  | 'roof-flat' | 'stall-crates' | 'flag-feather'
+  | 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign';
 /** `roof-flat`, `stall-crates`, `flag-feather` (lane tenkatemarkt-20261211): the Ten Katemarkt's own stall fronts. */
-export const MARKET_PART_IDS: readonly MarketPartId[] = ['stall-frame', 'stall-table', 'roof-plain', 'roof-striped', 'roof-parasol', 'goods-produce', 'goods-fabric', 'goods-fish', 'goods-general', 'goods-cheese', 'goods-flowers', 'van', 'stall-bare', 'roof-open', 'roof-open-striped', 'goods-rack', 'goods-bolts', 'roof-flat', 'stall-crates', 'flag-feather'];
+export const MARKET_PART_IDS: readonly MarketPartId[] = ['stall-frame', 'stall-table', 'roof-plain', 'roof-striped', 'roof-parasol', 'goods-produce', 'goods-fabric', 'goods-fish', 'goods-general', 'goods-cheese', 'goods-flowers', 'van', 'stall-bare', 'roof-open', 'roof-open-striped', 'goods-rack', 'goods-bolts', 'roof-flat', 'stall-crates', 'flag-feather', 'stall-dress', 'sign-top', 'sign-skirt', 'poffertjes', 'hallen-gate', 'hallen-sign'];
 /** `rack` and `bolts` (lane market-stalls-20261120): the Dappermarkt's clothes rails and the Westerstraat's fabric piles. */
 export type GoodsKind = 'produce' | 'fabric' | 'fish' | 'general' | 'cheese' | 'flowers' | 'rack' | 'bolts';
 export const GOODS_KINDS: readonly GoodsKind[] = ['produce', 'fabric', 'fish', 'general', 'cheese', 'flowers', 'rack', 'bolts'];
@@ -101,8 +107,10 @@ export const GOODS_KINDS: readonly GoodsKind[] = ['produce', 'fabric', 'fish', '
 export const MARKET_TRI_CAPS: Readonly<Record<MarketPartId, number>> = {
   'stall-frame': 64, 'stall-table': 64, 'roof-plain': 40, 'roof-striped': 140, 'roof-parasol': 40,
   'goods-produce': 140, 'goods-fabric': 160, 'goods-fish': 120, 'goods-general': 140, 'goods-cheese': 140, 'goods-flowers': 140,
-  van: 160, 'stall-bare': 120, 'roof-open': 40, 'roof-open-striped': 140, 'goods-rack': 160, 'goods-bolts': 140,
+  van: 160, 'stall-bare': 120, 'roof-open': 140, 'roof-open-striped': 140, 'goods-rack': 160, 'goods-bolts': 144,
   'roof-flat': 48, 'stall-crates': 80, 'flag-feather': 48,
+  // One of each in the city, or (`stall-dress`) no far model: stallGoodsNear.ts draws it on near stalls only.
+  'stall-dress': 0, 'sign-top': 2, 'sign-skirt': 2, poffertjes: 1800, 'hallen-gate': 900, 'hallen-sign': 4,
 };
 export const STALL_TRI_CAP = 360;
 /**
@@ -121,7 +129,7 @@ export const linearOf = (hex: string): [number, number, number] => hexToRgb(hex)
 export const isSlot = (r: number, g: number, b: number): boolean => r > 0.98 && g < 0.02 && b > 0.98;
 
 /** Minimal triangle-soup builder (flat shading: the material computes normals from the faces). */
-class Soup {
+export class Soup {
   readonly p: number[] = []; readonly c: number[] = [];
   tri(a: V, b: V, d: V, hex: string): void { const col = linearOf(hex); for (const v of [a, b, d]) { this.p.push(...v); this.c.push(...col); } }
   quad(a: V, b: V, d: V, e: V, hex: string): void { this.tri(a, b, d, hex); this.tri(a, d, e, hex); }
@@ -147,18 +155,19 @@ const S = STALL, L = S.length / 2;
 export const roofZ = (y: number): number => S.roofFrontZ + (S.roofBackZ - S.roofFrontZ) * (-y / S.depth);
 
 /** Counter: a board on trestles at the front, the cloth skirt hiding the crates under it (frame and table stalls). */
-function counter(b: Soup): void {
+function counter(b: Soup, cloth: string = MARKET_TONES.counterCloth): void {
   const T = MARKET_TONES;
   b.box(-L + 0.08, -S.counterDepth, S.counterH - S.counterT, L - 0.08, 0.02, S.counterH, T.counter, true, true);
-  b.quad([-L + 0.1, 0.03, 0.05], [L - 0.1, 0.03, 0.05], [L - 0.1, 0.03, S.counterH - S.counterT], [-L + 0.1, 0.03, S.counterH - S.counterT], T.counterCloth);
+  // Both windings: until 2026-12-22 only the trader saw the cloth, and riders looked through under every counter.
+  b.quad2([-L + 0.1, 0.03, 0.05], [L - 0.1, 0.03, 0.05], [L - 0.1, 0.03, S.counterH - S.counterT], [-L + 0.1, 0.03, S.counterH - S.counterT], cloth);
 }
 
 /** Frame: four posts up to the canvas, the front roof rail, the counter. */
 export function frameModel(): MarketMesh {
   const b = new Soup(), p = S.post / 2, T = MARKET_TONES;
   for (const x of [-L + p, L - p]) for (const y of [-p, -S.depth + p]) b.box(x - p, y - p, -0.2, x + p, y + p, roofZ(y), T.steel, false);
-  b.box(-L, -p, roofZ(0) - 0.07, L, p, roofZ(0) - 0.02, T.steel, false, true);
-  counter(b);
+  b.box(-L, -p, roofZ(0) - 0.19, L, p, roofZ(0) - 0.14, T.steel, true, true); // clear of the canvas where it hangs (openRoof)
+  counter(b, SLOT);
   return b.done('stall-frame');
 }
 
@@ -166,7 +175,7 @@ export function frameModel(): MarketMesh {
 export function tableModel(): MarketMesh {
   const b = new Soup(), T = MARKET_TONES;
   for (const x of [-L + 0.15, L - 0.2]) for (const y of [-0.08, -S.counterDepth + 0.05]) b.box(x, y, -0.2, x + 0.05, y + 0.04, S.counterH - S.counterT, T.steelDark, false);
-  counter(b);
+  counter(b, SLOT);
   b.box(-L + 0.3, -S.depth + 0.3, 0, -L + 1.0, -S.depth + 0.85, 0.75, T.crate);
   return b.done('stall-table');
 }
@@ -195,16 +204,21 @@ function roof(stripes: number): MarketMesh {
  * racks and skirted tables. A closed end seen from the next stall read as a billboard.
  */
 function openRoof(stripes: number): MarketMesh {
-  const b = new Soup(), y0 = S.overhang, y1 = -S.depth - 0.05, z0 = roofZ(y0), z1 = roofZ(y1), R = S.roofLength / 2, v = S.valance;
-  const n = Math.max(1, stripes), w = S.roofLength / n;
+  // Eight strips along the row; the cloth hangs a little between the frames and between the front and back rails, and
+  // the street valance is scalloped, one tongue a strip.
+  const b = new Soup(), n = 8, R = S.roofLength / 2, w = S.roofLength / n, y0 = S.overhang, y1 = -S.depth - 0.05, ym = (y0 + y1) / 2, v = S.valance;
+  const dip = (x: number): number => 0.07 * (1 - (x / R) ** 2), z = (x: number, y: number): number => roofZ(y) - dip(x) - (y === ym ? 0.07 : 0);
   for (let i = 0; i < n; i++) {
-    const hex = n > 1 && i % 2 === 1 ? MARKET_TONES.white : SLOT, xa = -R + i * w, xb = xa + w;
-    b.quad2([xa, y1, z1], [xb, y1, z1], [xb, y0, z0], [xa, y0, z0], hex);
-    b.quad2([xa, y0, z0], [xb, y0, z0], [xb, y0, z0 - v], [xa, y0, z0 - v], hex);
+    const hex = stripes > 1 && i % 2 === 1 ? MARKET_TONES.white : SLOT, xa = -R + i * w, xb = xa + w, xm = (xa + xb) / 2;
+    b.quad2([xa, y1, z(xa, y1)], [xb, y1, z(xb, y1)], [xb, ym, z(xb, ym)], [xa, ym, z(xa, ym)], hex);
+    b.quad2([xa, ym, z(xa, ym)], [xb, ym, z(xb, ym)], [xb, y0, z(xb, y0)], [xa, y0, z(xa, y0)], hex);
+    const za = z(xa, y0), zb = z(xb, y0), lip = Math.min(za, zb) - v * 0.62, q: V[] = [[xa, y0, za], [xb, y0, zb], [xb, y0, lip], [xa, y0, lip]], tip: V = [xm, y0, roofZ(y0) - v];
+    b.quad2(q[0], q[1], q[2], q[3], hex); b.tri(q[3], q[2], tip, hex); b.tri(q[2], q[3], tip, hex);
   }
-  b.quad2([-R, y1, z1 - v * 0.7], [R, y1, z1 - v * 0.7], [R, y1, z1], [-R, y1, z1], SLOT);
-  for (const x of [-R, R]) b.quad2([x, y1, z1 - v * 0.7], [x, y0, z0 - v * 0.7], [x, y0, z0], [x, y1, z1], SLOT);
-  return b.done(n > 1 ? 'roof-open-striped' : 'roof-open');
+  const zb = roofZ(y1), zf = roofZ(y0);
+  b.quad2([-R, y1, zb - v * 0.7], [R, y1, zb - v * 0.7], [R, y1, zb - 0.02], [-R, y1, zb - 0.02], SLOT);
+  for (const x of [-R, R]) b.quad2([x, y1, zb - v * 0.7], [x, y0, zf - v * 0.7], [x, y0, zf], [x, y1, zb], SLOT);
+  return b.done(stripes > 1 ? 'roof-open-striped' : 'roof-open');
 }
 export const roofOpenModel = (): MarketMesh => openRoof(1);
 export const roofOpenStripedModel = (): MarketMesh => openRoof(8);
@@ -341,8 +355,8 @@ export function vanModel(): MarketMesh {
 }
 
 /** A cloth skirt from the counter top to the ground on the aisle side, in the instance colour (red, blue, black). */
-function skirt(b: Soup): void {
-  b.quad([-L + 0.08, 0.05, 0.02], [L - 0.08, 0.05, 0.02], [L - 0.08, 0.05, S.counterH - 0.01], [-L + 0.08, 0.05, S.counterH - 0.01], SLOT);
+export function skirt(b: Soup): void {
+  b.quad2([-L + 0.08, 0.05, 0.02], [L - 0.08, 0.05, 0.02], [L - 0.08, 0.05, S.counterH - 0.01], [-L + 0.08, 0.05, S.counterH - 0.01], SLOT);
   for (const x of [-L + 0.08, L - 0.08]) b.quad2([x, 0.05, 0.02], [x, -S.counterDepth, 0.02], [x, -S.counterDepth, S.counterH - 0.01], [x, 0.05, S.counterH - 0.01], SLOT);
 }
 
@@ -468,7 +482,8 @@ export function featherFlagModel(): MarketMesh {
   return b.done('flag-feather');
 }
 
-export const MARKET_MODELS: Readonly<Record<MarketPartId, () => MarketMesh>> = {
+/** Models built in their own modules (stallSigns.ts, poffertjesStand.ts, hallenEntrance.ts) join in marketModels.ts. */
+export const KIT_MODELS: Readonly<Record<Exclude<MarketPartId, 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign'>, () => MarketMesh>> = {
   'stall-frame': frameModel, 'stall-table': tableModel, 'roof-plain': roofPlainModel, 'roof-striped': roofStripedModel, 'roof-parasol': parasolModel,
   'goods-produce': produceModel, 'goods-fabric': fabricModel, 'goods-fish': fishModel, 'goods-general': generalModel,
   'goods-cheese': cheeseModel, 'goods-flowers': flowersModel, van: vanModel, 'stall-bare': bareModel,

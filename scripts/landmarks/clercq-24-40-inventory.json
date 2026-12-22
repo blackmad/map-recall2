@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-24-40",
+ "pand": "0363100012155538",
+ "brief": "scripts/landmarks/clercq-row-builder.ts",
+ "signature": [
+  "brown-gables",
+  "console-cornice",
+  "red-bay-window",
+  "buff-stepped-gable",
+  "iron-balconies",
+  "corner-bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-161",
+   "bearing": 161,
+   "lengthM": 53.5,
+   "centre": [
+    4.871471497103517,
+    52.371318002229835
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00463",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "brown-gables",
+     "kind": "other",
+     "where": "the six brown houses: a narrow stepped or bell gable over the middle bay, with hoist beam and arched window",
+     "approxSizeM": [
+      2.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00463",
+     "plan": "modelled",
+     "how": "pieces.ts gable, hoistBeam, archedLight"
+    },
+    {
+     "id": "console-cornice",
+     "kind": "other",
+     "where": "white cornice either side of each brown gable",
+     "approxSizeM": [
+      1.85,
+      0.75
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00463",
+     "plan": "simplified",
+     "how": "pieces.ts consoleCornice; the acanthus carving of the consoles is a plain scroll"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "balcony with double doors on the middle bay of each storey",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00463",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "red-bay-window",
+     "kind": "other",
+     "where": "two-storey white bay window on nos. 40 and 28",
+     "approxSizeM": [
+      1.52,
+      6.3
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00463",
+     "plan": "modelled",
+     "how": "pieces.ts bayWindow"
+    },
+    {
+     "id": "red-shouldered-gable",
+     "kind": "other",
+     "where": "shouldered gable across nos. 40 and 28",
+     "approxSizeM": [
+      5.0,
+      3.2
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00463",
+     "plan": "modelled",
+     "how": "clercq-row-builder.ts redHouse"
+    },
+    {
+     "id": "glazed-bands",
+     "kind": "other",
+     "where": "dark glazed brick bands on nos. 40 and 28",
+     "approxSizeM": [
+      5.5,
+      0.12
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00463",
+     "plan": "modelled",
+     "how": "pieces.ts bands"
+    },
+    {
+     "id": "buff-stepped-gable",
+     "kind": "other",
+     "where": "full-width stepped gable of no. 34 in paler brick over three round arches",
+     "approxSizeM": [
+      5.5,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00463",
+     "plan": "modelled",
+     "how": "clercq-row-builder.ts buffHouse"
+    }
+   ]
+  },
+  {
+   "tag": "w02-112",
+   "bearing": 112,
+   "lengthM": 16.4,
+   "centre": [
+    4.871847497041137,
+    52.37146150223428
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00425",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-bands",
+     "kind": "other",
+     "where": "yellow brick bands round the Da Costakade corner",
+     "approxSizeM": [
+      16.4,
+      0.12
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00425",
+     "plan": "modelled",
+     "how": "pieces.ts bands"
+    },
+    {
+     "id": "corner-round-arches",
+     "kind": "other",
+     "where": "round-arched top windows and small attic lights",
+     "approxSizeM": [
+      1.2,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00425",
+     "plan": "modelled",
+     "how": "pieces.ts archedLight and sashWindow"
+    },
+    {
+     "id": "corner-gable",
+     "kind": "other",
+     "where": "bell gable at the canal end",
+     "approxSizeM": [
+      2.8,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_08-35-58_00425",
+     "plan": "modelled",
+     "how": "pieces.ts gable"
+    }
+   ]
+  },
+  {
+   "tag": "w03-288",
+   "bearing": 288,
+   "lengthM": 8.0,
+   "centre": [
+    4.8708414970992475,
+    52.37138050222273
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_00944",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "b29-front",
+     "kind": "other",
+     "where": "Bilderdijkstraat 29, filed in the pand of no. 34",
+     "approxSizeM": [
+      8.0,
+      16.0
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_00944",
+     "plan": "simplified",
+     "how": "clercq-row-builder.ts bilderdijk29"
+    }
+   ],
+   "note": "the left half stands behind a tree in the panorama and is a guess that mirrors the right half"
+  }
+ ]
+}
