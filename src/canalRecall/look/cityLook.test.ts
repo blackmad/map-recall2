@@ -351,3 +351,9 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433', windowGrid: true } }, false), { slot: 'brick', tint: '#884433', inferred: false, windowGrid: true });
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
+
+test('sign letters keep their own cut-out material, whatever slot the builder\'s colour names', () => {
+  const label = (extras: object) => slotForMaterial({ name: 'sign-label-stone', userData: { materialSlot: 'stone', tint: '#ebe7dc', ...extras } }, true);
+  assert.equal(label({ signLabel: true }), null);
+  assert.equal(label({})?.slot, 'stone');
+});

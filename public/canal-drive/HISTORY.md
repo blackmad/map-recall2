@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Prins Hendrikkade 120–129 and readable sign letters (2026-12-22)
+
+- **Prins Hendrikkade 120–129** (52.37427, 4.90530): ten fronts from rectified panoramas (April 2022, January 2025), one bespoke model with one roof per
+  house, 18,622 triangles. New shared parts in `scripts/landmarks/quay-row-kit.ts`: a classical entablature, lights in a frieze, corner blocks beside
+  windows, and the street stoop with side or front steps and its rail. Rear walls are inferred. Shopfronts are plain: live rooms need David's own yes.
+- **Sign letters drew as blank plates.** `letters()` makes a cut-out texture per word, but the game picks a surface by the material's slot, and a letter
+  colour that maps to a slot (stone, white, frame, gold, dark) lost its texture. About 40 materials over the hand-made models. `slotForMaterial`
+  (`src/canalRecall/look/cityLook.ts`) now leaves a material marked `signLabel` alone; pinned in `cityLook.test.ts`.
+- **Gotchas:** an opening whose foot is exactly a band's edge is dropped (keep 5 cm); rounded front corners more than 0.1 mm apart give a stray vertex
+  that doubles window bars; `partyWallBearings` in the spec for tall party walls over a low neighbour; no alley inside one model (split it).
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.
