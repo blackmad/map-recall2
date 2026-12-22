@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "No more lift shafts on low houses",
+      "text": "Many terraced houses had a big beige box on the roof: a lift shaft, on a house of two or three floors. Lift shafts and air conditioners now stand only on buildings tall enough for them, and solar panels no longer stick out over the front. That clears about 50,000 roofs.",
+      "where": [
+        4.992658,
+        52.298388
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-low-roofs-before.jpg",
+          "alt": "Terraced houses with beige boxes on their roofs and solar panels hanging over the front",
+          "caption": "Vreeswijkpad — Before",
+          "guard": {
+            "target": [
+              0.77,
+              0,
+              0.14,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-low-roofs-after.jpg",
+          "alt": "The same houses with clear roof lines",
+          "caption": "Vreeswijkpad — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Garden sheds match their houses",
       "text": "Along many paths in the newer neighbourhoods the storage sheds stood in green, white, red and yellow brick, each a colour of its own. They now have the brick of the houses they belong to, like in the street. That changes about 5,400 sheds.",
       "where": [

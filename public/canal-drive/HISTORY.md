@@ -8,6 +8,11 @@
   drew as a building of its own in a colour of the identity palette. 5,662 low ones in the city have nothing read about them. The street photo shows them in the row's own brick, windowless. `isStreetShed` finds them and
   `houseNear` (`look/annexes.ts`) gives each the wall, tone and wall run of the nearest house within 25 m; about 4 % find none and take the muted shed colours. A shop, a kit, an industrial building or a measured wall keeps what it has.
 
+- **Lift shafts on terraced houses** (same street; `ROOF_COMPONENTS`, `facadeExtras.ts`). The roof parts are drawn by chance per style and nothing asked how tall the building is: 27,083 buildings under 9 m and 6,054
+  under 14 m had a beige shaft of 2.4 m, 27,784 and 6,775 had air conditioners, 341 a water tank on legs. Homes get a shaft and plant from 14 m, offices plant at any height, a tank nobody. The green cube in the middle of a roof garden is gone too.
+- **Solar panels over the front**: the row was counted from 0.35 of the roof's length, so on 8,106 of 25,648 roofs the last panel stuck out. It is centred now. `publicUse.test.ts` draws every roof part on five sizes of roof and
+  fails when one passes the edge.
+
 ## Balcony railings that hold across a street (random ride 8, 2026-12-22)
 
 `ride:random -- --seed 523`, 12 pictures looked at.

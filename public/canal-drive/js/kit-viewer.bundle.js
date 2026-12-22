@@ -21098,6 +21098,7 @@ ${HIGHLIGHT_GLSL}`
       for (let z = 2; z < h; z += 2) s.box(c.f, 0, L, 0.3, 1, c.base + z, c.base + z + 0.05, "#c9a76a", true);
     } }
   ];
+  var LIFT_FROM_M = 14;
   var ROOF_COMPONENTS = [
     { id: "roof-terrace", styles: ["canal", "c19", "school", "postwar"], p: 0.18, build: (c, s, r) => {
       const { len, wid } = c.rect, u = len * 0.25, v = wid * 0.25;
@@ -21112,6 +21113,7 @@ ${HIGHLIGHT_GLSL}`
       roofBox(c, s, -len * 0.3, len * 0.3, -wid * 0.12, -wid * 0.1, c.z + 0.3, c.z + 2.2, GLASS3);
     } },
     { id: "ac-units", styles: ["postwar", "modern", "tower", "school"], p: 0.35, build: (c, s) => {
+      if (c.z < LIFT_FROM_M && !c.notHome) return;
       for (let k = 0; k < 3; k++) {
         const u = (hash012(`${c.id}:ac${k}`) - 0.5) * c.rect.len * 0.7, v = (hash012(`${c.id}:av${k}`) - 0.5) * c.rect.wid * 0.7;
         roofBox(c, s, u - 0.5, u + 0.5, v - 0.4, v + 0.4, c.z, c.z + 0.9, "#c9cbcd");
@@ -21124,9 +21126,9 @@ ${HIGHLIGHT_GLSL}`
       }
     } },
     { id: "solar-panels", styles: ["c19", "school", "postwar", "modern"], p: 0.25, build: (c, s) => {
-      const { len, wid } = c.rect;
-      for (let k = 0; k < Math.min(5, Math.floor(len / 2.2)); k++) {
-        const u = -len * 0.35 + k * 2.2;
+      const { len, wid } = c.rect, n = Math.min(5, Math.floor((len - 0.5) / 2.2));
+      for (let k = 0; k < n; k++) {
+        const u = -(n * 2.2 - 0.5) / 2 + k * 2.2;
         roofBox(c, s, u, u + 1.7, -wid * 0.3, -wid * 0.3 + 1, c.z + 0.2, c.z + 0.45, "#2b3a55");
       }
     } },
@@ -21137,9 +21139,9 @@ ${HIGHLIGHT_GLSL}`
     { id: "roof-garden", styles: ["postwar", "modern", "school"], p: 0.15, build: (c, s) => {
       const { len, wid } = c.rect;
       roofBox(c, s, -len * 0.35, len * 0.35, -wid * 0.35, wid * 0.35, c.z, c.z + 0.08, "#5f8a4a");
-      roofBox(c, s, -0.6, 0.6, -0.6, 0.6, c.z + 0.08, c.z + 1.4, GREEN);
     } },
     { id: "lift-housing", styles: ["postwar", "modern", "tower"], p: 0.4, build: (c, s) => {
+      if (c.z < LIFT_FROM_M) return;
       const u = c.rect.len * 0.2;
       roofBox(c, s, u - 1.2, u + 1.2, -1.2, 1.2, c.z, c.z + 2.4, "#a7a49c");
     } },
@@ -21149,7 +21151,8 @@ ${HIGHLIGHT_GLSL}`
         roofBox(c, s, u - 0.1, u + 0.1, -0.1 + k * 0.4, 0.1 + k * 0.4, c.z, c.z + 0.9, "#6a6d70");
       }
     } },
-    { id: "water-tank", styles: ["school", "postwar"], p: 0.06, build: (c, s) => {
+    // Never dice (p 0): a tank on legs is a New York roof. Register-stated only.
+    { id: "water-tank", styles: ["school", "postwar"], p: 0, build: (c, s) => {
       roofBox(c, s, -1.2, 1.2, -1.2, 1.2, c.z + 1.6, c.z + 3.6, "#7c6a58");
       for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c, s, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c.z, c.z + 1.6, IRON2);
     } }
