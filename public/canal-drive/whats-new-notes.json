@@ -3,6 +3,113 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Windows round the corner",
+      "text": "On 34 shop-street blocks the side round the corner was bare brick: on the Mercatorplein, along the Bilderdijkstraat and on the Da Costakade, for example. Those sides have their windows, and the biggest ones also their shop fronts, as the street photos show them.",
+      "where": [
+        4.851671,
+        52.369389
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-mercatorplein-before.jpg",
+          "alt": "A corner block with a side of plain brown brick",
+          "caption": "Mercatorplein — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.03,
+              0.42,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-mercatorplein-after.jpg",
+          "alt": "The same side with rows of windows and three arched doors",
+          "caption": "Mercatorplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bilderdijkstraat-corner-before.jpg",
+          "alt": "Red brick walls without windows behind young trees",
+          "caption": "Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.01,
+              0.5,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bilderdijkstraat-corner-after.jpg",
+          "alt": "The same walls with windows and shop fronts",
+          "caption": "Bilderdijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Windows back on blank walls",
+      "text": "The Nieuwe Kerk has its arch windows, its café and its little houses again on the side of the Dam, and the red block beside it is gone. We then looked for large blank walls on every specially modelled building in the city and compared the worst with street photos: 38 more buildings, such as the warehouses on the Veemkade, De Bazel and the Tropenmuseum, now have the windows and doors they really have.",
+      "where": [
+        4.891413,
+        52.373717
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-nieuwe-kerk-before.jpg",
+          "alt": "The Nieuwe Kerk with brick walls across its arch windows and a red block beside it",
+          "caption": "Nieuwe Kerk from the Dam — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-nieuwe-kerk-after.jpg",
+          "alt": "The Nieuwe Kerk with whole arch windows, a porch and small houses with a café",
+          "caption": "Nieuwe Kerk from the Dam — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-veemkade-before.jpg",
+          "alt": "A warehouse with a wide wall of plain dark brick",
+          "caption": "Veemkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-veemkade-after.jpg",
+          "alt": "The same warehouse with rows of arched and square windows",
+          "caption": "Veemkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Names you can read again",
+      "text": "On 27 buildings the letters on the front had turned into a plain board: the Melkweg's name was a white rectangle. The letters are back.",
+      "where": [
+        4.88059,
+        52.36453
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-melkweg-sign-before.jpg",
+          "alt": "The Melkweg with a blank white board in its gable",
+          "caption": "Melkweg — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.05,
+              0.24,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-melkweg-sign-after.jpg",
+          "alt": "The Melkweg with its name in white letters in the gable",
+          "caption": "Melkweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Street doors for the homes above the shops",
       "text": "Most Amsterdam shops have homes above them, and those homes have their own small door to the stairs, right beside the shop window. The ride left the doors out and filled the gap with plain wall. About 6,000 shop buildings now have them, and the shopfront runs right up to the door.",
       "where": [

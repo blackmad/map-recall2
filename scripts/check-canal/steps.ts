@@ -195,6 +195,7 @@ export const REST_CHECKS = [
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'test:building-types',
   'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'test:landmark-abutters',
   'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:landmark-lods',
+  'check:blank-walls', 'test:blank-walls',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
   'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
   'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees',

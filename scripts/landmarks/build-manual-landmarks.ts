@@ -730,6 +730,7 @@ import {buildKinkerstraat386_392} from './kinkerstraat-386-392-builder';
 import {buildKinkerstraat1_29} from './kinkerstraat-1-29-builder';
 import {buildKinkerstraat2_30} from './kinkerstraat-2-30-builder';
 import {takeRetailBays} from './hand-block-kit';
+import {addWallWindows} from './wall-windows';
 import {writeRetailBaySidecar} from './retail-bay-sidecar';
 import {buildKinkerstraat56_84} from './kinkerstraat-56-84-builder';
 import {buildKinkerstraat86_110} from './kinkerstraat-86-110-builder';
@@ -1029,6 +1030,8 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  triReport(id);
  if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
+ // Openings a street photo shows on walls the builder left plain (wall-windows.ts, `<id>-wall-windows.json`; none: unchanged). After the snap, which judges the builder's own openings as a set.
+ if(snap){const added=addWallWindows(process.cwd(),MANUAL_LANDMARKS.find(s=>s.id===id)! as never,parts);if(added){const {at,...counts}=added;console.log(id,'wall windows',JSON.stringify(counts));if(process.env.WALL_WINDOWS_AT)fs.appendFileSync(process.env.WALL_WINDOWS_AT,JSON.stringify({id,at})+'\n');}}
  const spec=MANUAL_LANDMARKS.find(s=>s.id===id)!;
  // Window set-in pass (set-in-parts.ts): opted-in ids only; sticker glass goes into a reveal cut in its wall.
  if(setIn&&SET_IN_IDS.has(id)){const slotOf=(name:Colour)=>{const hex=spec.materialOverrides?.[name]??palette[name],tag=slotTagFor(id,name);return (tag?tagExtras(inferredSlotExtras(name,hex),tag):inferredSlotExtras(name,hex)).materialSlot;};
@@ -1063,7 +1066,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
   const positions=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('position').array)));
   const normals=Float32Array.from(group.geometries.flatMap(g=>Array.from(g.getAttribute('normal').array)));
   for(const value of positions)all.push(value);
-  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true,...(slotExtras(group.colour,group.hex)??{})}:slotExtras(name,group.hex)??{});
+  const rgb=new T.Color(group.hex),material=doc.createMaterial(name).setBaseColorFactor([rgb.r,rgb.g,rgb.b,1]).setMetallicFactor(0).setRoughnessFactor(.9).setDoubleSided(true).setExtras(group.label?{signLabel:true}:slotExtras(name,group.hex)??{});
   if(group.label&&fontTexture){material.setBaseColorTexture(fontTexture).setAlphaMode('MASK').setAlphaCutoff(0.45);}
   if(group.unlit)material.setExtension('KHR_materials_unlit',unlitExtension!.createUnlit());
   // Shared look (`?cityLook=1`, look/cityLook.ts): the slot follows from the palette name; audit:glb gates new exports at 100 %.
