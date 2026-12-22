@@ -12889,5 +12889,31 @@
    "triangles": 319,
    "cap": 320
   }
+ },
+ "keizersgracht-598-602": {
+  "sourceHash": "12e9f480325314df",
+  "buildVersion": 2,
+  "bytes": 35856,
+  "triangles": 1468,
+  "lod2": {
+   "sourceHash": "12e9f480325314df",
+   "buildVersion": 6,
+   "bytes": 10772,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "keizersgracht-521-527": {
+  "sourceHash": "e8716e0a7fb7320a",
+  "buildVersion": 2,
+  "bytes": 73832,
+  "triangles": 3602,
+  "lod2": {
+   "sourceHash": "e8716e0a7fb7320a",
+   "buildVersion": 6,
+   "bytes": 11468,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }

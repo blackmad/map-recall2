@@ -6471,6 +6471,16 @@
       "version": "83dad51f7619f1bd",
       "dateSource": "asset-update"
     },
+    "keizersgracht-390-396.lod1": {
+      "updatedAt": "2026-12-22T23:40:39.612Z",
+      "version": "88e98af959fe184f",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-390-396.lod2": {
+      "updatedAt": "2026-12-22T23:40:41.068Z",
+      "version": "de0788901cc916ab",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-406-416": {
       "updatedAt": "2026-12-22T21:50:21.332Z",
       "version": "a66e03643b0d0dd9",
@@ -6546,6 +6556,11 @@
       "version": "d4e833a3946e677f",
       "dateSource": "asset-update"
     },
+    "keizersgracht-521-527": {
+      "updatedAt": "2026-12-22T23:50:00.040Z",
+      "version": "e8716e0a7fb7320a",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-529-537": {
       "updatedAt": "2026-12-22T17:09:52.039Z",
       "version": "65e05ffebb402e5c",
@@ -6591,9 +6606,24 @@
       "version": "6c0aadf8b1f0c6c5",
       "dateSource": "asset-update"
     },
+    "keizersgracht-598-602": {
+      "updatedAt": "2026-12-22T23:47:28.860Z",
+      "version": "12e9f480325314df",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-640-646": {
       "updatedAt": "2026-12-22T23:40:29.600Z",
       "version": "56dc375d6e97de8b",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-640-646.lod1": {
+      "updatedAt": "2026-12-22T23:40:39.504Z",
+      "version": "ec953c5ab721b38a",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-640-646.lod2": {
+      "updatedAt": "2026-12-22T23:40:40.760Z",
+      "version": "d7751b157683fa7a",
       "dateSource": "asset-update"
     },
     "keizersgrachtkerk": {
@@ -10777,13 +10807,13 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-278-280.lod1": {
-      "updatedAt": "2026-12-22T23:36:28.728Z",
-      "version": "35e9f7f3ebf8c191",
+      "updatedAt": "2026-12-22T23:40:39.388Z",
+      "version": "bae36b64dfb9b7dc",
       "dateSource": "asset-update"
     },
     "prinsengracht-278-280.lod2": {
-      "updatedAt": "2026-12-22T23:36:29.668Z",
-      "version": "3abdda22e3808df5",
+      "updatedAt": "2026-12-22T23:40:40.224Z",
+      "version": "e755a4390afda7eb",
       "dateSource": "asset-update"
     },
     "prinsengracht-285-287": {
