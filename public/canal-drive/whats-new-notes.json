@@ -3,6 +3,25 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The bay windows of the Harmoniehof have glass",
+      "text": "The bay windows of four blocks round the Harmoniehof were plain brick columns. Each now has its windows on every storey and every side, with the front doors between them, and three stair towers on the Joh. M. Coenenstraat are back. The flats beside the Plein Theater, Stadsloket Noord and the Hudsonstraat side of the Mercatorplein shops got their windows too.",
+      "where": [4.880484, 52.351805],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-harmoniehof-bays-before.jpg",
+          "alt": "A brick front with a wide blank strip where the bay window stands",
+          "caption": "Joh. M. Coenenstraat — Before",
+          "guard": {"target": [0.35, 0.02, 0.25, 0.88]}
+        },
+        {
+          "src": "whats-new/2026-12-22-harmoniehof-bays-after.jpg",
+          "alt": "The same front with a bay window of three sides on every storey",
+          "caption": "Joh. M. Coenenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Modern churches and mosques have windows",
       "text": "Eighteen churches, mosques and synagogues built after 1960 stood in the game as plain boxes. Each now has the walls and windows of its own street photos, such as the pointed windows of the Taibah mosque.",
       "where": [

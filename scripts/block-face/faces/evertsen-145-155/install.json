@@ -726,6 +726,13 @@
      "buildVersion": 4,
      "bytes": 43876,
      "triangles": 1430
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-evertsen-145-155.kr.glb?asset=7a9efcb51825850b",
+     "sha256": "7a9efcb51825850be7176702bbfee56364e2e5998d092eee3b721c7cc50ac7a7",
+     "bytes": 251340,
+     "triangles": 9136,
+     "asOf": "2026-11-14"
     }
    }
   }

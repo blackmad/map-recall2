@@ -3587,7 +3587,7 @@
       "bounds": {
         "min": [
           -19.2172908782959,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -13.932360649108887
         ],
         "max": [
@@ -9275,7 +9275,7 @@
       "bounds": {
         "min": [
           -19.893112182617188,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -17.881860733032227
         ],
         "max": [
@@ -9942,7 +9942,7 @@
       "bounds": {
         "min": [
           -17.276670455932617,
-          -5.2452087118126656e-08,
+          -5.2452087118126656e-8,
           -19.4085750579834
         ],
         "max": [
@@ -19715,7 +19715,7 @@
       "bounds": {
         "min": [
           -14.545639991760254,
-          9.536743306171047e-08,
+          9.536743306171047e-8,
           -16.488889694213867
         ],
         "max": [
@@ -19815,7 +19815,7 @@
       "bounds": {
         "min": [
           -19.340869903564453,
-          -1.9073486612342094e-07,
+          -1.9073486612342094e-7,
           -29.3840274810791
         ],
         "max": [
@@ -20052,7 +20052,7 @@
       "bounds": {
         "min": [
           -22.37699317932129,
-          -1.9073486612342094e-07,
+          -1.9073486612342094e-7,
           -50.65300750732422
         ],
         "max": [
@@ -20269,7 +20269,7 @@
       "bounds": {
         "min": [
           -23.991369247436523,
-          -9.536743306171047e-08,
+          -9.536743306171047e-8,
           -15.057171821594238
         ],
         "max": [
@@ -20385,7 +20385,7 @@
       "bounds": {
         "min": [
           -14.917290687561035,
-          -3.814697322468419e-07,
+          -3.814697322468419e-7,
           -12.036028861999512
         ],
         "max": [
@@ -20492,7 +20492,7 @@
       "bounds": {
         "min": [
           -22.194652557373047,
-          -4.7683716530855236e-08,
+          -4.7683716530855236e-8,
           -8.861071586608887
         ],
         "max": [
@@ -25406,10 +25406,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012142138",
       "name": "Politiebureau Zuid (De Pijp), President Kennedylaan 11, Amsterdam (1995)",
-      "hash": "4629908904cacb019c6552510dabf870188fd176b1b0aa2d9b550dc4e02b3cd8",
-      "sha256": "00b315d2ceb6e068fbbf3198460c2a2bb2b422465cdd675ff574381db59d22f1",
-      "bytes": 63624,
-      "triangles": 1747,
+      "hash": "696001727a84de45dd2a077c9174c8c9916d405358575809e41064f8f1e34b17",
+      "sha256": "151ce3298afa1245638cef454eb4bd3a6fb9ac7f0c319e52ce87e147e52fbb29",
+      "bytes": 65920,
+      "triangles": 1823,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -25526,7 +25526,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012142138",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:09:43.933Z",
+      "updatedAt": "2026-12-22T22:33:27.958Z",
       "aliases": [
         "w1267660411",
         "w1267660412",
@@ -25534,7 +25534,7 @@
         "w1267660414",
         "w1267660415"
       ],
-      "meshHash": "1ef133d777c9a476",
+      "meshHash": "733b6e92e00b972e",
       "plainMeshHash": "6f627861c9edbeb6"
     },
     {
@@ -33004,11 +33004,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012104378",
       "name": "Stadsloket Noord, Buikslotermeerplein 2000, Amsterdam (1999 black-brick office tower with the three St Andrew's crosses)",
-      "hash": "448f055f68321bcea8cda389717b040c3edd68120aeb4a5ed8088f90c45f2c6e",
-      "sha256": "27a3af25f10ae244527e026a8fce2aa6e54ebd9bcbe4e2882a9120f4428bb17b",
-      "bytes": 184884,
-      "triangles": 6494,
-      "materials": 13,
+      "hash": "32420695f7e3cd2d8fa36988c39aa125d0a50d937ece092645e5ae8adfbfda15",
+      "sha256": "e5e3a54920df13de19f8f9e193464a23b725eb69b572f428e329a52c6e63daaa",
+      "bytes": 195712,
+      "triangles": 6880,
+      "materials": 14,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -33207,8 +33207,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012104378",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:09:38.905Z",
-      "meshHash": "ee1395b88d83e724",
+      "updatedAt": "2026-12-22T22:33:27.748Z",
+      "meshHash": "1ab2f59834982896",
       "plainMeshHash": "2ce66d96ae72cbe7"
     },
     {
@@ -46628,10 +46628,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012240270",
       "name": "Asterweg 37, Amsterdam-Noord (Buiksloot business park): 2014 distribution hall, 70 m by 46 m, clad in grey horizontally ribbed sheet steel with a slightly curved roof edge and a stepped north front",
-      "hash": "5b770e428960941147fb207b47e63b5116fddd3c682714a189125ce4f0ca214c",
-      "sha256": "1cc3daa86cef32d0ec00d841d564a6597adf0a40fd2665df5adbab52aada1ac7",
-      "bytes": 21488,
-      "triangles": 388,
+      "hash": "68a19a4334f1f6d777e143256632cc0f4f161877729f4b30d67880d0f9d5ba7a",
+      "sha256": "60ac21ff7579b8233acee1de87bfa9c1105c1b6e9165f7169bc02bbf6f6bc24a",
+      "bytes": 28084,
+      "triangles": 638,
       "materials": 6,
       "textures": 0,
       "scale": 1,
@@ -46715,8 +46715,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012240270",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:09:50.050Z",
-      "meshHash": "abb9d2fb8f68bb11",
+      "updatedAt": "2026-12-22T22:33:28.151Z",
+      "meshHash": "364acd7d6aa96f85",
       "plainMeshHash": "56ea06c24f78ab24"
     },
     {

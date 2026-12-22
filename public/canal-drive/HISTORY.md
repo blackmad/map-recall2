@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## The bay windows of the Harmoniehof have glass (2026-12-22)
+
+- **Cause:** the builders gave no window to a wall piece under 1.9 m, so every facet of a canted bay stayed brick, and dropped any window that met the
+  seam between two houses. About 50 blank walls on four models, now 1.
+- **Fix:** `isBayFacet()` (`harmoniehof-builder.ts`, tested) finds the face and cheeks of a bay by its outside corners; each takes one window a storey.
+  A wide bay on the seam of two houses is their entrance: a door either side of the seam, coupled windows above. The flats of West and Coenen let a
+  window straddle a seam (`straddle`). Three stair towers of Coenen's block were missing (`Tower.at`); the tower lights stand back in the wall.
+- **Budgets:** Noord, Zuid and West are 507-527 KB (own allowance in `check-manual-landmarks.ts`). The far copies went over their average, so
+  `gulden-nigellestraat` lost its uncapped far copy (74 to 17 KB).
+- **Also from photos:** the flats at the Plein Theater, Stadsloket Noord, Politie De Pijp, the Hilton's glass wall, Asterweg 37, Jan Evertsenstraat 91-135
+  on the Hudsonstraat. 12 walls were written down as really blank. Jan Evertsenstraat 145-155 got back its corner shop variant, lost in the last reinstall.
+- **Tool:** `blank-wall-photos.ts` drew a leftover `.kr.glb` for blocks whose manifest names none, and showed walls the game does not have.
+- **Refused, still blank:** Haarlemmerweg 337 and Polderweg 3 no longer compile to the installed mesh; they need `install-large.ts` first.
+
 ## Photographed windows are cut into the wall (2026-12-22)
 
 - **Cause:** `scripts/landmarks/wall-windows.ts` laid the windows it read from photos a few centimetres in front of the wall, so they looked like stickers

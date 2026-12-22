@@ -287,6 +287,8 @@ export const LOD2_MIN_ALPHA = 0.5;
  * canal row; capped 16 KB).
  */
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
+  // gulden-nigellestraat (2026-12-22): a housing block of one height, 74 KB uncapped; its savings pay for the Harmoniehof's bay windows
+  'gulden-nigellestraat',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert']);
 

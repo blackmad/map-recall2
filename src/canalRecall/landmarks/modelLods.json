@@ -1765,17 +1765,17 @@
   }
  },
  "plein-theater": {
-  "sourceHash": "c9ac1646a50cdf17",
+  "sourceHash": "4e16abbdfecd2259",
   "buildVersion": 2,
-  "bytes": 42304,
-  "triangles": 1263,
-  "lod1SourceHash": "4311f148789e20ea",
+  "bytes": 53548,
+  "triangles": 2041,
+  "lod1SourceHash": "38b98f8c92124950",
   "lod2": {
-   "sourceHash": "c9ac1646a50cdf17",
+   "sourceHash": "4e16abbdfecd2259",
    "buildVersion": 6,
-   "bytes": 4384,
-   "triangles": 85,
-   "lod1SourceHash": "4311f148789e20ea"
+   "bytes": 5384,
+   "triangles": 121,
+   "lod1SourceHash": "38b98f8c92124950"
   }
  },
  "hash-marihuana-hemp-museum": {
@@ -3937,16 +3937,17 @@
   }
  },
  "hilton-amsterdam": {
-  "sourceHash": "6a1872fcf8640f3f",
-  "buildVersion": 3,
-  "bytes": 240792,
-  "triangles": 16328,
-  "far": true,
+  "sourceHash": "f64cae3772752db1",
+  "buildVersion": 2,
+  "bytes": 139084,
+  "triangles": 7951,
+  "lod1SourceHash": "ae8dc10bab72f67b",
   "lod2": {
-   "sourceHash": "6a1872fcf8640f3f",
+   "sourceHash": "f64cae3772752db1",
    "buildVersion": 6,
-   "bytes": 16552,
-   "triangles": 639
+   "bytes": 16756,
+   "triangles": 651,
+   "lod1SourceHash": "ae8dc10bab72f67b"
   }
  },
  "booking-hq": {
@@ -8264,57 +8265,58 @@
   }
  },
  "harmoniehof-noord": {
-  "sourceHash": "c1f4f65291579725",
+  "sourceHash": "c98d25a538a57048",
   "buildVersion": 3,
-  "bytes": 159880,
-  "triangles": 11297,
+  "bytes": 216208,
+  "triangles": 15985,
   "far": true,
   "lod2": {
-   "sourceHash": "c1f4f65291579725",
+   "sourceHash": "c98d25a538a57048",
    "buildVersion": 6,
-   "bytes": 15880,
-   "triangles": 578,
-   "cap": 600
-  }
- },
- "harmoniehof-zuid": {
-  "sourceHash": "0e8f157eafc3a61c",
-  "buildVersion": 3,
-  "bytes": 167484,
-  "triangles": 11855,
-  "far": true,
-  "lod2": {
-   "sourceHash": "0e8f157eafc3a61c",
-   "buildVersion": 6,
-   "bytes": 17248,
-   "triangles": 630,
-   "cap": 600
-  }
- },
- "harmoniehof-west": {
-  "sourceHash": "973b8ae43509e934",
-  "buildVersion": 3,
-  "bytes": 187300,
-  "triangles": 13205,
-  "far": true,
-  "lod2": {
-   "sourceHash": "973b8ae43509e934",
-   "buildVersion": 6,
-   "bytes": 18768,
+   "bytes": 19980,
    "triangles": 739,
    "cap": 600
   }
  },
- "harmoniehof-coenen": {
-  "sourceHash": "3343e0ab1aadd38d",
-  "buildVersion": 2,
-  "bytes": 100824,
-  "triangles": 6744,
+ "harmoniehof-zuid": {
+  "sourceHash": "4a5f2bf46d2a5f6f",
+  "buildVersion": 3,
+  "bytes": 225576,
+  "triangles": 16689,
+  "far": true,
   "lod2": {
-   "sourceHash": "3343e0ab1aadd38d",
+   "sourceHash": "4a5f2bf46d2a5f6f",
    "buildVersion": 6,
-   "bytes": 14344,
-   "triangles": 600,
+   "bytes": 19300,
+   "triangles": 728,
+   "cap": 600
+  }
+ },
+ "harmoniehof-west": {
+  "sourceHash": "63d090f39c276e7d",
+  "buildVersion": 3,
+  "bytes": 212020,
+  "triangles": 15514,
+  "far": true,
+  "lod2": {
+   "sourceHash": "63d090f39c276e7d",
+   "buildVersion": 6,
+   "bytes": 20192,
+   "triangles": 803,
+   "cap": 600
+  }
+ },
+ "harmoniehof-coenen": {
+  "sourceHash": "57e4d56cd59da470",
+  "buildVersion": 3,
+  "bytes": 127664,
+  "triangles": 8749,
+  "far": true,
+  "lod2": {
+   "sourceHash": "57e4d56cd59da470",
+   "buildVersion": 6,
+   "bytes": 14996,
+   "triangles": 599,
    "cap": 600
   }
  },
@@ -8748,8 +8750,8 @@
   "lod2": {
    "sourceHash": "58b4a0b884865c01",
    "buildVersion": 6,
-   "bytes": 73780,
-   "triangles": 3992,
+   "bytes": 16812,
+   "triangles": 587,
    "cap": 600
   }
  },

@@ -258,8 +258,8 @@ export const CHUNK_WALL_EXPOSURE_DATA: Readonly<Record<string, {readonly white: 
   'face-wou-74-92-r1': {white: null, stripOverDrawn: null},
   'face-evertsen-52-66': {white: [172, 172, 151], stripOverDrawn: 1.002},
   'face-evertsen-59-89': {white: [171, 170, 147], stripOverDrawn: 1.005},
-  'face-evertsen-91-135': {white: [172, 171, 145], stripOverDrawn: 1},
   'face-schuyt-18-34': {white: [185, 175, 151], stripOverDrawn: 1.658},
   'face-heije-94-106': {white: [172, 175, 155], stripOverDrawn: 0.741},
   'face-haarlemmerdijk-93-113': {white: [225, 228, 230], stripOverDrawn: 1.183},
+  'face-evertsen-91-135': {white: [172, 171, 145], stripOverDrawn: 1},
 };

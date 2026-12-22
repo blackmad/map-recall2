@@ -4117,8 +4117,8 @@
       "dateSource": "asset-update"
     },
     "gulden-nigellestraat.lod2": {
-      "updatedAt": "2026-12-11T10:41:53.612Z",
-      "version": "f60c194047fa6362",
+      "updatedAt": "2026-12-22T22:46:34.511Z",
+      "version": "54db74b930543801",
       "dateSource": "asset-update"
     },
     "haarlemmerhof-molenwerf": {
@@ -4502,33 +4502,33 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-coenen": {
-      "updatedAt": "2026-12-06T21:31:26.437Z",
-      "version": "3343e0ab1aadd38d",
+      "updatedAt": "2026-12-22T22:45:41.571Z",
+      "version": "57e4d56cd59da470",
       "dateSource": "asset-update"
     },
     "harmoniehof-coenen.lod1": {
-      "updatedAt": "2026-12-07T00:39:15.841Z",
-      "version": "388cd3ca26af408b",
+      "updatedAt": "2026-12-22T22:45:45.119Z",
+      "version": "675e8ce5bad5abd2",
       "dateSource": "asset-update"
     },
     "harmoniehof-coenen.lod2": {
-      "updatedAt": "2026-12-07T14:42:20.380Z",
-      "version": "a09b3246b2d14d58",
+      "updatedAt": "2026-12-22T22:45:45.735Z",
+      "version": "4a8d5e46f49a6e03",
       "dateSource": "asset-update"
     },
     "harmoniehof-noord": {
-      "updatedAt": "2026-12-06T19:41:03.940Z",
-      "version": "c1f4f65291579725",
+      "updatedAt": "2026-12-22T22:29:48.338Z",
+      "version": "c98d25a538a57048",
       "dateSource": "asset-update"
     },
     "harmoniehof-noord.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.413Z",
-      "version": "7c05dec66e2afc02",
+      "updatedAt": "2026-12-22T22:35:48.519Z",
+      "version": "829a8d8352f1cf24",
       "dateSource": "asset-update"
     },
     "harmoniehof-noord.lod2": {
-      "updatedAt": "2026-12-07T14:42:20.383Z",
-      "version": "d24908f1a8734d2c",
+      "updatedAt": "2026-12-22T22:36:02.847Z",
+      "version": "10f3f5353bbb6efb",
       "dateSource": "asset-update"
     },
     "harmoniehof-staal": {
@@ -4547,33 +4547,33 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-west": {
-      "updatedAt": "2026-12-22T16:19:36.085Z",
-      "version": "973b8ae43509e934",
+      "updatedAt": "2026-12-22T22:27:30.798Z",
+      "version": "63d090f39c276e7d",
       "dateSource": "asset-update"
     },
     "harmoniehof-west.lod1": {
-      "updatedAt": "2026-12-22T17:01:05.845Z",
-      "version": "d903a81d06f2bfbe",
+      "updatedAt": "2026-12-22T22:35:48.811Z",
+      "version": "514ae559a5965e91",
       "dateSource": "asset-update"
     },
     "harmoniehof-west.lod2": {
-      "updatedAt": "2026-12-22T17:01:32.761Z",
-      "version": "6968d15a45c6966c",
+      "updatedAt": "2026-12-22T22:36:07.379Z",
+      "version": "616acf8199727a93",
       "dateSource": "asset-update"
     },
     "harmoniehof-zuid": {
-      "updatedAt": "2026-12-06T19:41:04.328Z",
-      "version": "0e8f157eafc3a61c",
+      "updatedAt": "2026-12-22T22:29:15.298Z",
+      "version": "4a5f2bf46d2a5f6f",
       "dateSource": "asset-update"
     },
     "harmoniehof-zuid.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.418Z",
-      "version": "9ccd8193251283c3",
+      "updatedAt": "2026-12-22T22:35:48.667Z",
+      "version": "5f7f9ad536587b15",
       "dateSource": "asset-update"
     },
     "harmoniehof-zuid.lod2": {
-      "updatedAt": "2026-12-07T14:42:20.398Z",
-      "version": "008aa7b9756c1601",
+      "updatedAt": "2026-12-22T22:36:05.783Z",
+      "version": "2f0233c49171c6fb",
       "dateSource": "asset-update"
     },
     "hart-museum": {
@@ -4962,18 +4962,18 @@
       "dateSource": "asset-update"
     },
     "hilton-amsterdam": {
-      "updatedAt": "2026-12-22T21:19:48.294Z",
-      "version": "6a1872fcf8640f3f",
+      "updatedAt": "2026-12-22T22:47:38.151Z",
+      "version": "f64cae3772752db1",
       "dateSource": "asset-update"
     },
     "hilton-amsterdam.lod1": {
-      "updatedAt": "2026-12-22T21:37:27.046Z",
-      "version": "3c6d49b6ee2be177",
+      "updatedAt": "2026-12-22T22:35:48.023Z",
+      "version": "db3c10d63c3d13ee",
       "dateSource": "asset-update"
     },
     "hilton-amsterdam.lod2": {
-      "updatedAt": "2026-12-22T21:37:40.910Z",
-      "version": "e5cad9207692684c",
+      "updatedAt": "2026-12-22T22:35:50.567Z",
+      "version": "fbd28c4529b6cf17",
       "dateSource": "asset-update"
     },
     "hirschgebouw": {
@@ -10082,18 +10082,18 @@
       "dateSource": "asset-update"
     },
     "plein-theater": {
-      "updatedAt": "2026-12-22T21:29:49.182Z",
-      "version": "c9ac1646a50cdf17",
+      "updatedAt": "2026-12-22T22:33:30.567Z",
+      "version": "4e16abbdfecd2259",
       "dateSource": "asset-update"
     },
     "plein-theater.lod1": {
-      "updatedAt": "2026-12-22T21:52:49.938Z",
-      "version": "b618bce49def8e29",
+      "updatedAt": "2026-12-22T22:35:47.679Z",
+      "version": "acac63b717b75adf",
       "dateSource": "asset-update"
     },
     "plein-theater.lod2": {
-      "updatedAt": "2026-12-22T21:52:56.198Z",
-      "version": "f924ce4917fdc9db",
+      "updatedAt": "2026-12-22T22:35:49.863Z",
+      "version": "499f67f0c951a983",
       "dateSource": "asset-update"
     },
     "pllek": {
