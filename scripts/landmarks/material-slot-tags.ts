@@ -2640,6 +2640,19 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     bronze: {slot: 'door', measured: '#b08a55', why: 'palette name only: the wooden entrance panels'},
     slate: {slot: 'bitumen', measured: '#74767a', why: 'palette name only: the flat roofs'},
   },
+  'hotel-de-l-europe': {
+    brick: {slot: 'brick', measured: '#a9604b', why: 'the red brick of the 1896 hotel, between the sunlit and the shaded boat panoramas of January 2021'},
+    red: {slot: 'brick', measured: '#8d6050', why: 'palette name only: the browner brick of the two annexes'},
+    stone: {slot: 'stone', measured: '#e6dcc6', why: 'the pale sandstone ground floor, courses, balconies, oriels and gable copings'},
+    pink: {slot: 'paint', measured: '#f2eee2', why: 'palette name only: the white-painted woodwork of the conservatories, the stacked oriel and the terrace rails, not window sashes'},
+    bronze: {slot: 'paint', measured: '#4a4039', why: 'palette name only: the dark balcony rails, sign frames and the entrance hood'},
+    copper: {slot: 'paint', measured: '#7fbfa6', why: 'the green copper spire'},
+    ochre: {slot: 'stucco', measured: '#d3c4a6', why: 'palette name only: the beige awnings, screens and the plastered top storey'},
+    blue: {slot: 'door', measured: '#6d4630', why: 'palette name only: the varnished wooden doors and the red granite column'},
+    green: {slot: 'door', measured: '#2f4d3f', why: 'the dark green doors on the Nieuwe Doelenstraat'},
+    concrete: {slot: 'bitumen', measured: '#8d9296', why: 'palette name only: lead and flat roofs'},
+    gold: {slot: 'paint', measured: '#d8b45c', why: 'palette name only: the gilt letters'},
+  },
   // Lane blocks-zuid-hoven-20261206: the Harmoniehof blocks (Van Epen and Lippits, 1920-23). Warm red-brown brick read from the
   // 2025 court crops (brick and mortar together); white eaves and frames need a stucco/frame slot or the city look greys them.
   'harmoniehof-noord': {

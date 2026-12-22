@@ -27,16 +27,20 @@
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
   "materialOverrides": {
-    "brick": "#a5503c",
-    "stone": "#e4dccb",
-    "slate": "#4a4f5a",
-    "glass": "#6b7f8c",
-    "frame": "#f2efe6",
-    "white": "#f4f1e8",
-    "dark": "#2a2c2f",
-    "copper": "#6aa593",
-    "greyBrick": "#8a8478",
-    "sandstone": "#d6cdb8"
+    "brick": "#bb6a50",
+    "red": "#9a6955",
+    "stone": "#e6dcc6",
+    "frame": "#f4f1e8",
+    "pink": "#f2eee2",
+    "slate": "#5a616c",
+    "glass": "#6f8ba0",
+    "bronze": "#4a4039",
+    "copper": "#7fbfa6",
+    "ochre": "#d3c4a6",
+    "blue": "#6d4630",
+    "green": "#2f4d3f",
+    "concrete": "#8d9296",
+    "gold": "#d8b45c"
   },
   "attribution": {
     "title": "Hotel de l'Europe",
@@ -48,5 +52,6 @@
   },
   "partyWallBearings": [
     58
-  ]
+  ],
+  "modifications": "Original texture-free geometry on the BAG footprint with 3DBAG heights; every front, the corner turret, oriels, balconies, conservatories, gables and dormers placed by hand from Gemeente Amsterdam panoramas (2020-2025); no pixels or meshes imported."
 }
