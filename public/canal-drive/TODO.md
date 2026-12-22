@@ -1400,12 +1400,13 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **6 were not tried** (they mention a browser, the network, a server or the emulator). Each needs a decision: gate, or stay listed with the reason.
 - **For David:** Spotlight indexes every worktree (`mds_stores` at 17 % CPU). Adding `~/Code/map-recall2-worktrees` to Spotlight's privacy list in System Settings stops that.
 
-## Window set-in pass (P2; batch 1 merged 2026-12-05, 12 models; re-grid of the modern fronts merged 2026-12-06; further set-in batches only alongside other work on a model)
+## Window set-in pass (P2; batch 1 merged 2026-12-05, 12 models; re-grid of the modern fronts merged 2026-12-06; 23 more 2026-12-22, further batches in ride order)
 
-- **Goal:** set the existing proud "sticker" glass into a reveal on about 320 landmark GLBs without re-laying their grids.
-  - Use `wallRunOpenings`' `openingBlocked` rule.
-  - Ratchet a per-model sticker baseline that only goes down (proposed: ≤ 20 % for new or rebuilt models).
-  - Give each converted model a flat lod1 source, so lod1 does not balloon.
+- **Goal:** set the existing proud "sticker" glass into a reveal on the landmark GLBs that still have it (407 models with 20 % or more on
+  2026-12-22; 340 of them queued in the lane "Set landmark windows into their walls") without re-laying their grids.
+  - Add the id to `SET_IN_BITS` (`set-in-parts.ts`) with 16 bits, or 15 or 14 where the openings gate needs it, and look at a picture: a
+    front where only every other window goes in is worse than before.
+  - Still skipped: windows inside a raised stone surround (about 1,300), and curtain glass over 5 m wide.
 - **Re-grid leftovers (2026-12-06):**
   - hva-wibautstraat-3's lod1 doubled (9.9k triangles, above p90); give it a flat lod1 source.
   - Kit gaps: arched openings in `holeShellWalls`/hand-block-kit (wiborgeiland's warehouse arches are still slabs), glazing behind piers or louvres, and strips that step a few cm (three wiborgeiland columns stay clipped).

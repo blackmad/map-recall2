@@ -165,3 +165,25 @@ test('an arched light is set in through a hole of its own outline: no open corne
   const glass = 1.2 * 1.4 + 8 * 0.5 * 0.36 * Math.sin(Math.PI / 8), edge = 1.2 + 2 * 1.4 + 8 * 2 * 0.6 * Math.sin(Math.PI / 16);
   assert.ok(Math.abs(area(s, 0, r.added, r.removed) - (brick0 + 3 * (edge * (0.15 + SET_IN_OPTIONS.lap) - glass))) < 1e-6);
 });
+
+test('nothing hangs in the hole: a band let into the wall is cut through, a deep transom goes in with its window', () => {
+  const s = facade(f => box(f, [0, 2.4, -0.5], [12, 2.6, 0], 'brick'));
+  box(s, [2.0, 2.9, -0.4], [3.2, 2.95, 0.14], 'frame'); // a transom built 0.4 m into the wall
+  const r = setInWindows(s), after = applied(s, r);
+  assert.ok(r.report.setIn > 0, JSON.stringify(r.report));
+  for (const [x, y] of r.report.openingsAt) for (let t = 0; t < after.triMaterial.length; t++) {
+    if (after.triMaterial[t] === 1) continue;
+    const v = [0, 1, 2].map(k => after.indices[t * 3 + k] * 3).map(i => [after.positions[i], after.positions[i + 1], after.positions[i + 2]]);
+    const c = [0, 1, 2].map(a => (v[0][a] + v[1][a] + v[2][a]) / 3);
+    assert.ok(!(Math.abs(c[0] - x) < 0.55 && Math.abs(c[1] - y) < 0.75 && c[2] > -0.1 && c[2] < 0.01), `left in the hole at ${c.map(q => q.toFixed(2))}, ${after.materials[after.triMaterial[t]].name}`);
+  }
+});
+
+test('dropHidden keeps only the front of glass that went in, and changes nothing else', () => {
+  const s = facade(), r = setInWindows(s, {dropHidden: true}), plain = setInWindows(facade());
+  assert.deepEqual(r.report, {...plain.report, removedTriangles: plain.report.removedTriangles + 6 * 10});
+  assert.deepEqual(r.added, plain.added);
+  const glass = [...s.triMaterial.keys()].filter(t => s.triMaterial[t] === 1 && !r.removed.has(t));
+  assert.equal(glass.length, 6 * 2);
+  for (const t of glass) for (let k = 0; k < 3; k++) assert.ok(Math.abs(s.positions[s.indices[t * 3 + k] * 3 + 2] + SET_IN_OPTIONS.depth) < 1e-6, 'the front face stays');
+});

@@ -10,7 +10,7 @@ import {analyseSoup} from '../../src/canalRecall/landmarks/glbQuality';
 import {geometryAudit, regressions} from '../../src/canalRecall/landmarks/geometryAudit';
 import type {ElevationsFile} from '../../src/canalRecall/landmarks/facadeCompare';
 import {LAYERED_SHEET_IDS, loadSoup} from '../audit-glb-quality';
-import {measureModel} from './check-glb-openings';
+import {measureSoup, overAllowance} from './check-glb-openings';
 import {loadMaterialSoup} from './material-soup';
 import type {GateReading} from './set-in-parts';
 
@@ -23,13 +23,14 @@ export const regressionKey = (r: string) => r.startsWith('coplanar overlap') ? '
 export async function setInGateReading(id: string, file: string): Promise<GateReading> {
   const counts: Record<string, number> = {};
   const offenders: GateReading['offenders'] = [];
-  const open = await measureModel(id, file);
+  const specFile = path.join(ROOT, 'scripts/landmarks', `${id}-elevations.json`);
+  const spec = fs.existsSync(specFile) ? (JSON.parse(fs.readFileSync(specFile, 'utf8')) as ElevationsFile) : undefined;
+  const soup = await loadMaterialSoup(file);
+  const g = geometryAudit(soup, {facades: spec?.facades, th: LAYERED_SHEET_IDS.has(id) ? {floatTol: 0.10, joinTol: 0.10} : undefined});
+  const open = measureSoup(id, soup, g);
   for (const [k, v] of Object.entries(open.counts)) counts[`open:${k}`] = v;
   for (const o of open.offenders) offenders.push({kind: `open:${o.kind}`, at: o.at});
 
-  const specFile = path.join(ROOT, 'scripts/landmarks', `${id}-elevations.json`);
-  const spec = fs.existsSync(specFile) ? (JSON.parse(fs.readFileSync(specFile, 'utf8')) as ElevationsFile) : undefined;
-  const g = geometryAudit(await loadMaterialSoup(file), {facades: spec?.facades, th: LAYERED_SHEET_IDS.has(id) ? {floatTol: 0.10, joinTol: 0.10} : undefined});
   const base = fs.existsSync(BASELINE) ? (JSON.parse(fs.readFileSync(BASELINE, 'utf8')) as {models: Record<string, Record<string, number>>}).models[id] : undefined;
   for (const r of regressions(g.counts, base)) {
     const k = regressionKey(r);
@@ -48,5 +49,5 @@ export async function setInGateReading(id: string, file: string): Promise<GateRe
   }
 
   for (const f of analyseSoup(await loadSoup(file)).findings) if (f.severity === 'fail') counts[`quality:${f.kind}`] = 1;
-  return {counts, offenders};
+  return {counts, offenders, over: overAllowance(id, open.counts)};
 }

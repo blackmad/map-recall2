@@ -1,5 +1,28 @@
 # Canal Recall — what is built
 
+## Windows set into the wall on 23 landmarks; the set-in step cuts any outline (2026-12-22)
+
+The same day's photographed windows (`<id>-wall-windows.json`) and the Nieuwe Kerk's new street fronts stood on the wall like stickers, so
+`check:window-stickers` was red for 23 models. All 23 now go through the set-in pass and are under their limits (no limit raised). What the pass
+(`windowSetIn.ts`, `set-in-parts.ts`) learned:
+
+- **Shapes.** Arched, round and canted lights are cut by their own convex outline; piers down to 6 cm and heads above a window that is already set
+  in count as wall enough; layered walls are cut through every layer.
+- **Nothing left in the hole.** The audits passed windows with a stone band's edges, a floor's end or a deep transom still hanging before the glass
+  (OBA Staatsliedenbuurt, Symphony; seen only in the pictures). The hole is now swept: wall in it is cut, deep bars move with the window, any
+  other trim leaves the window as it was.
+- **One bad window no longer costs the building.** The gate guard used to give a model up after eight rounds. It now finds the windows behind a
+  worse count by halving, and leaves only those alone. A reading takes a third of the time (`enclosed` steps along its ray; one audit, not two).
+- **Rounding.** Positions go out at 16 bits where the gates agree (`SET_IN_BITS`): at 14 a corner on a 100 m model moves up to 6 mm and a cut
+  wall is no longer flat.
+- **Size.** Normals go out at 8 bits for these models (as Stopera's do), which pays for the reveals: no byte or triangle limit was raised.
+  Klapmutsenveem 30 also drops the glass faces nobody can see (`dropHidden`) and keeps its small lights under the eaves on the wall.
+- **A false alarm in the opening audit.** "Past the wall's edge" is read a second time against planes clustered by distance, as the within-walls
+  audit already did: far from a model's origin one skewed sliver could move a facade's plane (Klapmutsenveem 30, five bay windows).
+
+By hand: the Nieuwe Kerk's Gravenstraat hall has a front wall with its arches cut out, the Eggertstraat shops have brick piers; Concertgebouw's glazed
+wing has 2.9 m windows so each bay keeps a pier; one Harmoniehof sill clears the plinth. Beest Boulders' doors stay as they were.
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.
