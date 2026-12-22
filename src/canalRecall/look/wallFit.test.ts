@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { bayLookFor } from '../bayLook.ts';
 import { brickToneHex } from './c19Windows.ts';
-import { FIT_TONE, WALL_FIT_CAP, fitWallHex, wallFitOn } from './wallFit.ts';
+import { FIT_TONE, WALL_FIT_CAP, fitStockBrick, fitWallHex, wallFitOn } from './wallFit.ts';
 import { labOf, wallFamilyFor } from './wallFamilies.ts';
 import TABLE from './wall-families.json' with { type: 'json' };
 
@@ -43,4 +43,11 @@ test('a described house whose wall nothing states takes the same correction as i
   const wall = (described: boolean) => bayLookFor(id, 1700, 14, 'photo', undefined, undefined, undefined, undefined, undefined, undefined, at, id, undefined, described).wallHex;
   assert.equal(wall(true), wall(false));
   assert.ok(!Object.values(swatches).flat().includes(wall(true)), `${wall(true)} is a raw swatch`);
+});
+
+test('a hand-made model with no stated colour draws the fitted brick, a stated one its own', () => {
+  assert.equal(fitStockBrick('#9a5240', true), fitWallHex('#9a5240', true));
+  assert.notEqual(fitStockBrick('#9a5240', true), '#9a5240');
+  assert.equal(fitStockBrick('#8c5b4d', true), '#8c5b4d');
+  assert.equal(fitStockBrick('#9a5240', false), '#9a5240');
 });

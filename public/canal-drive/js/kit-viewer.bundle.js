@@ -20663,6 +20663,15 @@ ${HIGHLIGHT_GLSL}`
     const xs = windowSpans(c, 0).map((w) => w.x);
     return xs.length ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
   }
+  function brickBalconySpots(c) {
+    const mid = c.f.len / 2, spans = windowSpans(c, 0);
+    if (!spans.length) return [];
+    const w = spans.reduce((a, b) => Math.abs(b.x - mid) < Math.abs(a.x - mid) ? b : a), hw = w.hw + 0.25;
+    if (w.x - hw < 0.3 || w.x + hw > c.f.len - 0.3) return [];
+    const out = [];
+    for (let k = c.shopfront ? 2 : 1; k < Math.min(3, c.layout.storeys + 1); k++) out.push({ x: w.x, hw, k });
+    return out;
+  }
   function julietSpans(c) {
     const row = rowWindowsOf(c).filter((w) => w.storey === 2);
     const spans = row.length ? row.map((w) => ({ x: (w.x0 + w.x1) / 2, hw: (w.x1 - w.x0) / 2 })) : windowSpans(c, 1).map((w) => ({ x: w.x, hw: w.hw }));
@@ -20955,10 +20964,10 @@ ${HIGHLIGHT_GLSL}`
     } },
     // --- Amsterdam School ------------------------------------------------------------
     { id: "brick-balcony", styles: ["school"], p: 0.3, build: (c, s) => {
-      for (let k = 1; k < Math.min(3, c.layout.storeys + 1); k++) {
-        const x = c.f.len / 2, z = storeyZ2(c, k - 1) + 0.05;
-        s.box(c.f, x - 1.2, x + 1.2, 0, 0.5, z, z + 0.12, c.wallHex, true);
-        s.box(c.f, x - 1.2, x + 1.2, 0.4, 0.5, z + 0.12, z + 0.8, c.wallHex);
+      for (const { x, hw, k } of brickBalconySpots(c)) {
+        const z = storeyZ2(c, k - 1) + 0.05;
+        s.box(c.f, x - hw, x + hw, 0, 0.5, z, z + 0.12, c.wallHex, true);
+        s.box(c.f, x - hw, x + hw, 0.4, 0.5, z + 0.12, z + 0.8, c.wallHex);
       }
     } },
     { id: "brick-bands", styles: ["school"], p: 0.35, build: (c, s) => {

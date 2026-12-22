@@ -124,6 +124,21 @@ function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);
   return xs.length ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
 }
+/**
+ * Where a generated brick balcony hangs: before the upper window nearest the wall's middle, as wide as that window and a hand
+ * either side, on the first two upper storeys. None on a wall with no window to step out of or no brick left beside the
+ * parapet, and none straight over a shop. It used to hang in the middle of every wall at a fixed 2.4 m, window or not: the
+ * blank brown boxes over the shops of the Jan van Galenstraat (note 886a199c).
+ */
+export function brickBalconySpots(c: ExtraContext): Array<{ x: number; hw: number; k: number }> {
+  const mid = c.f.len / 2, spans = windowSpans(c, 0);
+  if (!spans.length) return [];
+  const w = spans.reduce((a, b) => (Math.abs(b.x - mid) < Math.abs(a.x - mid) ? b : a)), hw = w.hw + 0.25;
+  if (w.x - hw < 0.3 || w.x + hw > c.f.len - 0.3) return [];
+  const out: Array<{ x: number; hw: number; k: number }> = [];
+  for (let k = c.shopfront ? 2 : 1; k < Math.min(3, c.layout.storeys + 1); k++) out.push({ x: w.x, hw, k });
+  return out;
+}
 /** `?extrasGrid=1`: the windows a French balcony stands before: the second upper storey's (its floor is the railing's
  *  foot, storeyZ(c, 1)), a described row's record boxes on that storey, else the bay grid's; each as wide as its window
  *  and a hand's width either side. At most four, as before. */
@@ -349,9 +364,9 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   { id: 'gutter', group: 'crown', styles: ['canal', 'c19', 'school'], p: 0.3, build: (c, s) => { s.box(c.f, 0, c.f.len, 0, 0.16, c.top - 0.12, c.top, '#3a3d40', true); } },
   // --- Amsterdam School ------------------------------------------------------------
   { id: 'brick-balcony', styles: ['school'], p: 0.3, build: (c, s) => {
-    for (let k = 1; k < Math.min(3, c.layout.storeys + 1); k++) { const x = c.f.len / 2, z = storeyZ(c, k - 1) + 0.05;
+    for (const { x, hw, k } of brickBalconySpots(c)) { const z = storeyZ(c, k - 1) + 0.05;
       // Shallow brick balconies (user 2026-10-03: "awful imposing extrusions on our canal house grammar"): 0.5 m out with a low parapet, not 1 m stacked boxes.
-      s.box(c.f, x - 1.2, x + 1.2, 0, 0.5, z, z + 0.12, c.wallHex, true); s.box(c.f, x - 1.2, x + 1.2, 0.4, 0.5, z + 0.12, z + 0.8, c.wallHex); } } },
+      s.box(c.f, x - hw, x + hw, 0, 0.5, z, z + 0.12, c.wallHex, true); s.box(c.f, x - hw, x + hw, 0.4, 0.5, z + 0.12, z + 0.8, c.wallHex); } } },
   { id: 'brick-bands', styles: ['school'], p: 0.35, build: (c, s) => {
     for (let k = 0; k < c.layout.storeys; k++) {
       const fit = fitBandToSpandrel(c, k, storeyZ(c, k) - 0.15, storeyZ(c, k));

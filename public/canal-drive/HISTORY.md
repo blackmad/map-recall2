@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## Offices without a year, corner houses in two bricks, and six of David's older notes (2026-12-22)
+
+- **Buildings with no building year (David Ricardostraat, "sand-coloured office drawn as a white house"):** the facts tiles take
+  the year from OSM's `start_date`; 7,846 drawn pieces had none, and the pieces the tile build cuts off (`passage:`, `tower:`,
+  `part:`) were never looked up. No year means no period, and the office rule passes the building by. `scripts/fill-bag-years.ts`
+  asks the building register and fills 6,286 (the other 1,560 are gone from the register or unknown there; `--check` holds that
+  number). `extend-from-bag.ts` then finds 195 more offices. Rows go last in the tile: `rows` counts positions. Run it after
+  every `build:building-facts -- --publish`.
+- **Corner houses in two bricks (f047e3ca, "really two diff colors?"):** a hand-made block has one `wall` colour for every wall
+  without a measured front, so a brown corner house got the row's red round the corner. 19 corner houses in 15 of the 141 blocks;
+  photos show one brick on all sixteen that have one. `BlockOpts.sidesFollowFront` (hand-block-kit.ts `sideColours`) gives side
+  walls the building's own front colour; rear walls keep the block's.
+- **Stock brick:** 153 of 1,738 models draw the builders' default `#9a5240` or `#ac624e`, which nobody read off a photo. They now take
+  the approved brick correction at draw time (`wallFit.ts` `fitStockBrick`); stated colours stay.
+- **Blank brown boxes over shops (886a199c):** three in ten Amsterdam School walls got a 2.4 m brick parapet in the middle, window or
+  not. `brickBalconySpots` hangs it at a window, as wide as that window, never on a wall too narrow for it or straight over a shop. Tile
+  8412/5384: 487 walls, now 348.
+- **Black slabs in the arched windows of Bilderdijkstraat 157-167 (33667bc3)** were four doors drawn as whole boards; they are glazed now.
+- **Stoops beside Foam (e7e3e669)** ended at a window, with posts and no rail: now solid steps, a landing, a front door and handrails.
+- Looked right already at the note's pose: 14dc637f (Danzigerkade), 5236dc41, 50b2a137, 4e6f7a9b (the crossed door is gone; the
+  real stoop is still missing), 487614c2 and e52afef2.
+
 ## Brick in the photos' colours, cornices back on cut roofs, no empty window columns (2026-12-22)
 
 - **Colours (David picked them for the whole city, 2026-12-22):** three faults, none in the palette. Described houses (1 in 5 in the

@@ -106,7 +106,7 @@ const W01: Front = {
 };
 
 export function buildKinkerstraat142_178(_w: number, _d: number, b: BuildingTools) {
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 15.2,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
     zoned: defaultRowZone(C.brick, C.frame, UPPER_HIST),

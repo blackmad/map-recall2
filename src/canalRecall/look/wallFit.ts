@@ -64,3 +64,11 @@ export function fitWallHex(hex: string, on = wallFitOn()): string {
   const h2 = (h < HUE_FLOOR ? (h + HUE_FLOOR) / 2 : h) * Math.PI / 180, C2 = softCap(C);
   return '#' + labToRgb([L2, C2 * Math.cos(h2), C2 * Math.sin(h2)]).map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 }
+
+/** The brick and red brick a hand-made model draws when its author stated no colour (build-manual-landmarks.ts `palette`): 166
+ *  of the 986 models on 2026-12-22, Foam's houses among them. Nobody read them off a photo. */
+const STOCK_BRICKS: ReadonlySet<string> = new Set(['#9a5240', '#ac624e']);
+/** A model's stock brick, fitted like a generated wall, so it does not stand orange beside its neighbours. Stated colours stay. */
+export function fitStockBrick(hex: string, on = wallFitOn()): string {
+  return on && STOCK_BRICKS.has(hex.toLowerCase()) ? fitWallHex(hex, true) : hex;
+}

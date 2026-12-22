@@ -4,6 +4,7 @@ import '../testing/glassViewOff.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sunlitMeasuredWall } from './sunny.ts';
+import { fitStockBrick } from './wallFit.ts';
 import * as THREE from 'three';
 import { MATERIAL_SLOTS, CITY_ROOF, cityMeasuredGlassTint, cityTint, hexToRgb, rgbToHsl, PHOTO_WALL_CELL_MEAN, BRICK_CELL_MEAN, rgbToHex } from './palette.ts';
 import { BOX_PANE_UV, cityProgramKey, createCityLookMaterial, createCityUniforms, BRICK20_FROM, CITY_LIT_LEVEL, CITY_LIT_LEVELS, cityLitLevel, cityLookTint, SLOT_LAYERS, SLOT_LAYER_COUNT, cityLookEnabled, createCityLook, slotLayerOf, slotLayerBytes, slotParams, slotForMaterial, slotTintBytes, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
@@ -46,9 +47,9 @@ test('slot tints are the city palette mapping (one rule for recipe houses and la
   // Since the re-level (2026-10-30) the city look's chunks take the sunny wall exposure (litFacadeWallGain), so brick
   // without an exposure record takes the default look's generic sunlit gain (#73) too, and the slots still match the
   // chunks (building-look.spec "share one brick", #76). The legacy look keeps the plain tint.
-  assert.deepEqual(slotTintBytes('brick', '#9a5240'), [...hexToRgb(photoMatchedWallTint('brick', cityTint('brick', '#9a5240'), null, null, 'sunny')), 255]);
-  assert.notDeepEqual(slotTintBytes('brick', '#9a5240'), [...hexToRgb(cityTint('brick', '#9a5240')), 255]);
-  assert.deepEqual(slotTintBytes('brick', '#9a5240', null, 'legacy'), [...hexToRgb(cityTint('brick', '#9a5240')), 255]);
+  assert.deepEqual(slotTintBytes('brick', '#9a5240'), [...hexToRgb(photoMatchedWallTint('brick', cityTint('brick', fitStockBrick('#9a5240')), null, null, 'sunny')), 255]);
+  assert.notDeepEqual(slotTintBytes('brick', '#9a5240'), [...hexToRgb(cityTint('brick', fitStockBrick('#9a5240'))), 255]);
+  assert.deepEqual(slotTintBytes('brick', '#9a5240', null, 'legacy'), [...hexToRgb(cityTint('brick', fitStockBrick('#9a5240'))), 255]);
   assert.deepEqual(slotTintBytes('brick', '#808080', null, 'legacy'), [...hexToRgb(cityLookTint('brick', '#808080')), 255], 'the city look mapping (grey brick stays grey)');
   assert.deepEqual(slotTintBytes('stone', '#cfc2a6'), [...hexToRgb(cityLookTint('stone', '#cfc2a6')), 255], 'stone takes no gain');
   assert.deepEqual(slotTintBytes('glass', '#123456'), [255, 255, 255, 255]);
@@ -262,7 +263,7 @@ test('review corrections: light slate keeps its lightness, mid-grey joinery and 
   // Grey brick stays neutral (no hue cast from the saturation floor); brick-coloured brick is the palette mapping.
   assert.ok(rgbToHsl(hexToRgb(cityLookTint('brick', '#696a65')))[1] < 0.12);
   assert.ok(rgbToHsl(hexToRgb(cityTint('brick', '#696a65')))[1] >= 0.119);
-  assert.equal(cityLookTint('brick', '#9a5240'), cityTint('brick', '#9a5240'));
+  assert.equal(cityLookTint('brick', '#9a5240'), cityTint('brick', fitStockBrick('#9a5240')));
   // A red-brown roof named slate takes the pantile tint.
   assert.equal(cityLookTint('slate', '#7d5144'), cityTint('roofTile', '#7d5144'));
   // Every other slot is the palette mapping.
