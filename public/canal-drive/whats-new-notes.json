@@ -16,10 +16,10 @@
           "caption": "Westerpark — Before",
           "guard": {
             "target": [
-              0.1,
-              0.35,
-              0.8,
-              0.35
+              0,
+              0.3,
+              1,
+              0.7
             ]
           }
         },
@@ -45,10 +45,10 @@
           "caption": "Frederik Hendrikplantsoen — Before",
           "guard": {
             "target": [
-              0.0,
+              0.4,
               0.34,
-              1.0,
-              0.32
+              0.24,
+              0.3
             ]
           }
         },
@@ -103,10 +103,10 @@
           "caption": "Vondelpark — Before",
           "guard": {
             "target": [
-              0.0,
-              0.44,
-              0.7,
-              0.22
+              0,
+              0.3,
+              1,
+              0.6
             ]
           }
         },
@@ -132,10 +132,10 @@
           "caption": "Bickersgracht — Before",
           "guard": {
             "target": [
-              0.05,
-              0.3,
-              0.8,
-              0.35
+              0,
+              0.2,
+              1,
+              0.7
             ]
           }
         },
