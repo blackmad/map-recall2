@@ -103,11 +103,17 @@ test('a wrong turn costs nothing: the right sign lights and the route bends back
       g.player.x = x; g.player.y = y; g.player.angle = angle; g.raceTime += 0.2;
       for (let k = 0; k < 6; k++) g._updateCanalQuiz(0.1);
     };
-    go(call.x, call.y, g.player.angle);
-    // Down an arm that is not the one called, or straight past when there is no other.
-    const arm = call.signs.find((sign: any) => sign.name === call.from) ?? call.signs.find((sign: any) => sign.name !== call.to);
-    const angle = Math.atan2(arm.y - call.y, arm.x - call.x);
-    for (let m = 6; m <= 40 && g._junctionCall?.litUntil == null; m += 2) go(call.x + Math.cos(angle) * m * 3, call.y + Math.sin(angle) * m * 3, angle);
+    // Down another side street: from the call's first junction along the arm its sign stands on.
+    const arm = call.signs.find((sign: any) => sign.name !== call.to && sign.name !== call.from);
+    let foot = before.path[0], best = Infinity;
+    for (let i = 0; i < before.path.length - 1; i++) {
+      const p = before.path[i], q = before.path[i + 1], dx = q.x - p.x, dy = q.y - p.y;
+      const t = Math.max(0, Math.min(1, ((arm.x - p.x) * dx + (arm.y - p.y) * dy) / (dx * dx + dy * dy || 1)));
+      const at = { x: p.x + dx * t, y: p.y + dy * t }, d = Math.hypot(at.x - arm.x, at.y - arm.y);
+      if (d < best) { best = d; foot = at; }
+    }
+    const angle = Math.atan2(arm.y - foot.y, arm.x - foot.x);
+    for (let m = 0; m <= 80 && g._junctionCall?.litUntil == null; m += 2) go(foot.x + Math.cos(angle) * m * 3, foot.y + Math.sin(angle) * m * 3, angle);
     return {
       lit: g._junctionCall?.litUntil != null, line: g.quizFeedback, asked: g.quizPromptName || '',
       newPath: g.routePath !== before.path, attempts: g.quizAttempts - before.attempts, lineEnd: g._junctionLineEnd(),
@@ -121,10 +127,12 @@ test('a wrong turn costs nothing: the right sign lights and the route bends back
 });
 
 // Every call must be answerable by simply riding the planned route: a rider who does that is never told they are wrong.
+/** `CALL_RIDES=60` for a wider sweep. */
+const RIDES = Number(process.env.CALL_RIDES || 10);
 test('ten rides that follow the route exactly get calls and never a wrong turn', async ({ page }) => {
   test.setTimeout(400_000);
   await ride(page);
-  const out = await page.evaluate(() => {
+  const out = await page.evaluate(RIDES => {
     const g = (window as any).canalRecallGame;
     g._updateRacing = () => {}; // only this loop moves the rider
     g._hasMetName = () => true;
@@ -135,7 +143,7 @@ test('ten rides that follow the route exactly get calls and never a wrong turn',
       .filter((p: any) => p && Math.hypot(p.x - home.x, p.y - home.y) < 2000 * PX);
     const wrong: string[] = [], calls: string[] = [];
     let rides = 0, unanswered = 0;
-    for (let tries = 0; rides < 10 && tries < 400; tries++) {
+    for (let tries = 0; rides < RIDES && tries < 1000; tries++) {
       const a = near[Math.floor(random() * near.length)], b = near[Math.floor(random() * near.length)];
       const metres = Math.hypot(a.x - b.x, a.y - b.y) / PX;
       if (metres < 700 || metres > 2000) continue;
@@ -164,9 +172,9 @@ test('ten rides that follow the route exactly get calls and never a wrong turn',
       if (g._junctionCall) unanswered++;
     }
     return { rides, calls, wrong, unanswered };
-  });
+  }, RIDES);
   console.log('rides', JSON.stringify(out));
-  expect(out.rides).toBe(10);
+  expect(out.rides).toBe(RIDES);
   expect(out.calls.length).toBeGreaterThan(5);
   expect(out.wrong).toEqual([]);
 });

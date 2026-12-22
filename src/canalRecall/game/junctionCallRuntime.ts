@@ -6,7 +6,7 @@ import { t } from '../../i18n/index.ts';
 import { drawEnamelSign, enamelSignLayout, signRevealPose } from '../enamelSign.ts';
 import type { RecallHost } from './host';
 import {
-  ARM_PROBE_M, ARM_SIGN_M, armSigns, armsAhead, bend, callSigns, CLEAR_OF_FINISH_M, isRealChoice, CALL_THROUGH_M, judgeCall, junctionCallsEnabled, LIT_SECONDS, placeSigns, planTurns,
+  ARM_PROBE_M, ARM_SIGN_M, armSigns, armsAhead, bend, callSigns, CLEAR_OF_FINISH_M, isRealChoice, CALL_THROUGH_M, judgeCall, junctionCallsEnabled, LIT_SECONDS, ON_ROUTE_M, placeSigns, planTurns,
   turnToCall, type ApproachPoint, type ArmProbe, type ArmSign, type RoutePointSample, type Turn,
 } from './junctionCall';
 import { isTransit } from './modes';
@@ -143,9 +143,11 @@ export class GameJunctionCallRuntime {
       if (street === call.to || this.raceTime > call.litUntil) self._closeJunctionCall();
       return false;
     }
-    if (!street || street === call.from || street === call.to) call.offSince = null;
+    const metresFromRoute = this.routePath?.length ? nearestRouteIndex(this.routePath, player).distance / PIXELS_PER_METER : Infinity;
+    if (!street || street === call.from || street === call.to || metresFromRoute <= ON_ROUTE_M) call.offSince = null;
     else call.offSince ??= this.raceTime;
-    const verdict = judgeCall({ call, street, metresFromCorner: metres, reached: call.reached, offFor: call.offSince === null ? 0 : this.raceTime - call.offSince });
+    const verdict = judgeCall({ call, street, metresFromCorner: metres, reached: call.reached, metresFromRoute,
+      offFor: call.offSince === null ? 0 : this.raceTime - call.offSince });
     if (verdict === 'open') {
       this.quizFeedback = t('ride.call.next', { name: this._shownName(call.to) });
       return true;

@@ -6731,6 +6731,7 @@
   var CALL_THROUGH_M = 16;
   var CALL_LOST_M = 220;
   var WRONG_AFTER_S = 1;
+  var ON_ROUTE_M = 12;
   var CLEAR_OF_FINISH_M = 150;
   var ARM_PROBE_M = 15;
   var ARM_SIGN_M = 8;
@@ -6770,9 +6771,10 @@
     return next && next.metres <= CALL_FROM_M && next.metres >= CALL_MIN_M && askable(next.to) ? next : null;
   }
   function judgeCall(input) {
-    const { call, street, metresFromCorner, reached, offFor } = input;
+    const { call, street, metresFromCorner, reached, offFor, metresFromRoute } = input;
     if (metresFromCorner > CALL_LOST_M) return "dropped";
     if (street === call.to) return "right";
+    if (metresFromRoute <= ON_ROUTE_M) return "open";
     if (offFor >= WRONG_AFTER_S) return "wrong";
     return reached && street === call.from && metresFromCorner >= CALL_THROUGH_M ? "wrong" : "open";
   }
@@ -6925,9 +6927,17 @@
         if (street === call.to || this.raceTime > call.litUntil) self._closeJunctionCall();
         return false;
       }
-      if (!street || street === call.from || street === call.to) call.offSince = null;
+      const metresFromRoute = this.routePath?.length ? nearestRouteIndex(this.routePath, player).distance / PIXELS_PER_METER : Infinity;
+      if (!street || street === call.from || street === call.to || metresFromRoute <= ON_ROUTE_M) call.offSince = null;
       else call.offSince ??= this.raceTime;
-      const verdict = judgeCall({ call, street, metresFromCorner: metres, reached: call.reached, offFor: call.offSince === null ? 0 : this.raceTime - call.offSince });
+      const verdict = judgeCall({
+        call,
+        street,
+        metresFromCorner: metres,
+        reached: call.reached,
+        metresFromRoute,
+        offFor: call.offSince === null ? 0 : this.raceTime - call.offSince
+      });
       if (verdict === "open") {
         this.quizFeedback = t("ride.call.next", { name: this._shownName(call.to) });
         return true;

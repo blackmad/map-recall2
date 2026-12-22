@@ -14,6 +14,7 @@ Part two of the same plan. Medium only, off by default. Rules in `game/junctionC
 - **No street cards at all with it on.** A street entered without a call shows its sign. The asked name is withheld from map labels, the
   destination and place names while the call is open; landmark and bridge questions wait.
 - The line is drawn on these rides even where the difficulty hides it, since where it stops is the question.
+- **Following the route is never wrong.** Within 12 m of it no turn is judged: Westeinde to the Weteringschans crosses a piece of the Frederiksplein.
 - **Bridge names are not streets.** The route names a deck after its bridge ("Brug 69"); a first version called that a turn, and following the
   route was then judged wrong. Route names now give the street the deck carries.
 - `tests/e2e/junction-calls.spec.ts`: Weteringstraat to the Prinsengracht, one right and one wrong turn, and ten random rides that follow

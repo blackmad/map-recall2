@@ -22,6 +22,8 @@ export const CALL_THROUGH_M = 16;
 export const CALL_LOST_M = 220;
 /** This long on another street is a wrong turn; a side street's name flickers past at a crossing. */
 export const WRONG_AFTER_S = 1;
+/** Within this of the planned route the rider is following it, whatever the street is called there. */
+export const ON_ROUTE_M = 12;
 /** No call within this of the destination: its pin and arrow would point the way. */
 export const CLEAR_OF_FINISH_M = 150;
 /** How far down each arm it is looked for, clear of the crossing itself. */
@@ -103,10 +105,14 @@ export function judgeCall(input: {
   reached: boolean;
   /** Seconds without a break on a named street that is neither of the call's two. */
   offFor: number;
+  /** Metres from the planned route. */
+  metresFromRoute: number;
 }): CallVerdict {
-  const { call, street, metresFromCorner, reached, offFor } = input;
+  const { call, street, metresFromCorner, reached, offFor, metresFromRoute } = input;
   if (metresFromCorner > CALL_LOST_M) return 'dropped';
   if (street === call.to) return 'right';
+  // The route may cross a square or a bridge with a name of its own between the two streets.
+  if (metresFromRoute <= ON_ROUTE_M) return 'open';
   if (offFor >= WRONG_AFTER_S) return 'wrong';
   // Straight on, past the corner.
   return reached && street === call.from && metresFromCorner >= CALL_THROUGH_M ? 'wrong' : 'open';
