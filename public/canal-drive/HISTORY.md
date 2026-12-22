@@ -1,5 +1,29 @@
 # Canal Recall — what is built
 
+## Off the ferry and up the road (2026-12-22)
+
+- **Fault (backlog, David 2026-12-18 "ferry-to-bike feels awkward"; measured by docking at all 12 stops with forward held):** at Buiksloterweg the bike
+  was set down facing 6 degrees, along the waterfront, turned round at the point and was back on the ferry within seconds. The heading was the
+  access line's (stop to land point), which says how to reach the street and not where it goes. Reboarding was held off for 1.8 s only (#489).
+- **Fix:** `ferry/landingHeading.ts` faces the route where it follows a street from the landing, else the way along the streets there that gets
+  furthest from the pier. No water test: the rendered water covers the quay at Buiksloterweg and Zeeburgereiland. `landingHoldsBoarding` keeps the
+  rider ashore until they are 15 m away, slow down (turning back is a choice) or 10 s have passed; other piers are never held.
+- **Camera:** the landing is 19 to 51 m from the berth and #489's glide always took 0.75 s, up to 100 m/s. It now takes 0.75 to 2.2 s by distance
+  (`handoverCameraDuration`), and the first-person eye turns with the glide (`camera.targetAngle`) instead of snapping to the new heading.
+
+## Round corners get their windows back (2026-12-22)
+
+- **Fault (note ef179f82, Jan van Galenstraat 52.37293, 4.84945, pand 0363100012070659):** the round corner tower beside Domino's was a blank brick
+  drum. BAG files such a curve as a zigzag of 0.1 to 1.4 m edges whose joints turn both ways (-58, -39, 0, +15 degrees), so `wallRuns` ended the
+  wall at every joint and every piece was too narrow for a window.
+- **Fix:** `jaggedCurves.ts` replaces the zigzag by the arc it approximates, in facets of 15 degrees or less; the existing curve rule then keeps the
+  windows. 1,573 outlines of 350,902 change, none by more than 0.45 m. A canted bay (more than 14 % of the radius off the circle) is no arc.
+- **What stays as filed (`drawnOutline`):** a corner within 0.45 m of another building (616 of the first 1,987 candidates moved a vertex a neighbour
+  shares: 345 open seams on tile 8414/5384), a ring whose arc would cross itself, houses a street survey names (pand 0363100012178308 lost its
+  surveyed front), and walls read or traced edge by edge.
+- **The light version (`shell`, phones and streets still loading)** put a whole window cell on every facet of a curve, squeezed to 0.4 m, on clean curves
+  too. `bentFrontFacets.ts shellCurveCells` spreads whole cells over the curve.
+- `open-seam-census.ts` measures against the drawn outline; its ceilings did not move. Baked cells need `world:compile -- --shell`.
 ## Jan Evertsenstraat 52-66: one canopy, and a board on its own slab at 66 (2026-12-22)
 
 - **The last row between Fort Negen and the Hudsonhof**, held since 2026-10-16, is installed as `chunk-face-evertsen-52-66`: canopy, glass-block band and sign bays from 64 to 52, three two-light windows a storey at the corner block 66. 66's BAG rear edge still sits 4.5 cm inside 64 (an interference finding inside the party wall, not visible), so it was installed with `--force-install`.
@@ -11,6 +35,8 @@
 
 - **Water above the land (Bloemendalergouw 52.40807, 5.02485; Slochterweg 52.41893, 4.94697):** a two-tone strip beside the road, half blue and half pale. `water-levels.json` has levels from AGV's peilgebieden only; Noord and Waterland belong to another waterschap, and so do strips west and south of the city, so 7,100 polygons sat at the canal belt's -0.40 m NAP. 5,115 of 12,779 polygons stood above half their own bank, up to 3.6 m. The pale strip was the flat overview, seen under the raised sheet through the cut land.
 - **Fix:** `elevation/bankLevels.ts` + `scripts/own-ground/settle-bank-levels.ts` read the level from the relief 2.5 m outside the shore: low bank (10th percentile) less 0.25 m, touching waters within 0.4 m share a level. 5,014 polygons lowered, 101 left above half their bank. AGV levels are untouched, and so is water whose banks are mostly above the default (IJ, IJmeer, Nieuwe Meer). Run it again after `build-polder-levels.ts`. The real HHNK levels would be better; its server is not reachable from the cloud.
+- **IJdoornlaan bridge (`check:bridge-gaps`):** the lower water closed 205 m² of holes in its roadway (211 → 33 m² off the road). The pin's limits are
+  re-measured: at most 60 m² with the deck fix, at least 250 m² without it.
 - **Ditch banks:** polder water with less than 1.2 m of bank drew the canals' brick wall and coping. `water.ts DITCH` gives it grass, earth and a timber edge (`quayWallMesh`).
 - **Buildings 5 m too high (Etnastraat 52.35655, 4.76724; Valburgdreef 52.30153, 4.98272):** a baked cell more than 2.1 km behind the rider lets its CPU positions go (`bakedCoarse.ts settle`) but kept `liftable`, so `reliftNear` never fetched it again. A cell settled before its relief came kept its buildings at z 0 for the whole session. It is now fetched and lifted again on the way back. Seen in the game: 5_-8 with `lift: false` on return before, lifted after.
 ## Rooms chunks see the buildings across the courtyard (2026-12-22)

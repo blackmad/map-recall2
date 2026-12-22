@@ -3,6 +3,56 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Off the ferry and up the road",
+      "text": "When a ferry docks, you now ride off facing the road into the neighbourhood. At Buiksloterweg you were put down facing along the waterfront, and holding forward took you straight back onto the ferry. The view also moves from boat to bike more slowly.",
+      "where": [
+        4.90319,
+        52.38222
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-ferry-landing-before.jpg",
+          "alt": "Seconds after docking at Buiksloterweg, the rider is on the ferry again, heading out over the water",
+          "caption": "Seconds after docking \u2014 Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-ferry-landing-after.jpg",
+          "alt": "Seconds after docking at Buiksloterweg, the rider is on the bike, on the road into Noord",
+          "caption": "Seconds after docking \u2014 After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Round corners have windows again",
+      "text": "Many round corner buildings were blank brick drums, like the one beside Domino's on Jan van Galenstraat. The city register draws those curves as a jagged line, too narrow for a window. They are now smooth curves with windows on every floor.",
+      "where": [
+        4.84945,
+        52.37293
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-round-corner-before.jpg",
+          "alt": "A round brick corner without a single window between two houses",
+          "caption": "Jan van Galenstraat \u2014 Before",
+          "guard": {
+            "target": [
+              0.5,
+              0,
+              0.14,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-round-corner-after.jpg",
+          "alt": "The same round corner with two windows on every floor",
+          "caption": "Jan van Galenstraat \u2014 After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Ditches lie in the fields again",
       "text": "In Noord and Waterland, and at the west and south edges of the city, about 5,000 ditches and ponds were drawn higher than their own banks, some above the road beside them. They now lie just below the grass. Ditches in the polders also have grass banks with a timber edge instead of brick canal walls.",
       "where": [

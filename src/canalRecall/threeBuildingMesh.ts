@@ -114,7 +114,7 @@ import { measuredRoofFurniture } from './roofs/roofFurniture.js';
 import { BOX_H_M, BOX_HEX, BOX_L_M, BOX_W_M, FLAT_SURFACE_BUDGET, LIP_H_M, parapetLipTris, roofBoxTris, stairCorePoint } from './roofs/flatRoofSurface.js';
 import type { FurnitureItem } from './roofs/roofSlots.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
-import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit } from './bentFrontFacets.js';
+import { bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit, shellCurveCells } from './bentFrontFacets.js';
 import { narrowerUpperCells } from './narrowFacetCells.js';
 import { SeamIndex, sliverSeams, sliverSeamsOn } from './sliverSeams.js';
 import { computeWarehouseOpenings, type WarehouseOpening } from './warehouseBayLayout.js';
@@ -1187,6 +1187,9 @@ function rowDressOnEdge(b: MeshBuilding, runM: number, edgeStartM: number, edgeM
   return { ...stoop, ...(b.rowDress?.cornice ? { cornice: b.rowDress.cornice } : {}), ...(b.rowDress?.corniceDress ? { corniceDress: b.rowDress.corniceDress } : {}), windows };
 }
 
+/** The shell's one centred window per cell, as curvedFacets reads a row. */
+const SHELL_CURVE_ROW = { axes: [0.5], width: 0.45, sill: 0.2, head: 0.84 };
+
 export function wallRuns(rings: readonly (readonly Edge[])[], hidden: (e: Edge) => boolean): Array<Array<{ e: Edge }>> {
   const runs: Array<Array<{ e: Edge }>> = [];
   for (const ring of rings) {
@@ -1576,9 +1579,12 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         const dims = STYLE_DIMS[b.style], bay = dims.bay * runScale.bay, storey = dims.storey * runScale.storey;
         const layer = (b.plainWalls || b.bare) && b.plainLayer !== undefined ? b.plainLayer : b.layers ? b.layers.upper : cellLayer(b.style, 'upper', variant);
         const tint: [number, number, number, number] = [Math.min(255, r * jitter), Math.min(255, g * jitter), Math.min(255, bl * jitter), 255];
-        for (const { e } of run) {
+        const edges = run.map(q => q.e);
+        const curveCells = curvedFrontsOn() && !units ? shellCurveCells(edges.map(e => e.len), bay, curvedFacets(edges, bay, SHELL_CURVE_ROW)) : null;
+        for (const [k, e] of edges.entries()) {
           walls++;
-          quads.push({ kind: 'shell-wall', e, u0: 0, u1: units ? Math.max(cellU, e.len / bay * cellU) : Math.max(1, e.len / bay), v1: Math.max(1, (top - base) / storey), layer, accent, z0: base, z1: top, tint, along0: 0, along1: 1 });
+          const cells = curveCells?.get(k);
+          quads.push({ kind: 'shell-wall', e, u0: cells ? cells[0] : 0, u1: cells ? cells[1] : units ? Math.max(cellU, e.len / bay * cellU) : Math.max(1, e.len / bay), v1: Math.max(1, (top - base) / storey), layer, accent, z0: base, z1: top, tint, along0: 0, along1: 1 });
         }
         continue;
       }

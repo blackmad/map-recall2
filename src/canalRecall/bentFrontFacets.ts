@@ -307,3 +307,20 @@ export function narrowFacetFit(lenM: number, bayM: number, layer: number, row: O
   const s = span(row, best.i, scale);
   return s ? { branch: 'squeeze', layer, ...s, scale, windowM: best.w * bayM * scale } : null;
 }
+
+/**
+ * The one-quad-per-wall shell's cells on a curve (`curve` from curvedFacets): whole cells spread over each stretch of
+ * consecutive curve facets, so its windows run on across the joints. A cell per facet squeezed a whole window onto
+ * 0.4 m of wall. Facets outside a curve have no entry.
+ */
+export function shellCurveCells(lens: readonly number[], bayM: number, curve: ReadonlySet<number>): Map<number, readonly [number, number]> {
+  const out = new Map<number, readonly [number, number]>();
+  for (let i = 0; i < lens.length;) {
+    if (!curve.has(i)) { i++; continue; }
+    let j = i, total = 0;
+    while (j < lens.length && curve.has(j)) total += lens[j++];
+    const perM = Math.max(1, Math.round(total / bayM)) / total;
+    for (let s = 0; i < j; i++) { out.set(i, [s * perM, (s + lens[i]) * perM]); s += lens[i]; }
+  }
+  return out;
+}

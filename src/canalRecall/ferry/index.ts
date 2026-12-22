@@ -5,3 +5,4 @@ export * from './travel';
 export * from './pierEdge';
 export * from './horizonBeacons';
 export * from './handover';
+export * from './landingHeading';
