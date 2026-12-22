@@ -5657,13 +5657,13 @@
       "dateSource": "asset-update"
     },
     "hugo-de-groot-68.lod1": {
-      "updatedAt": "2026-12-22T21:45:38.288Z",
-      "version": "65dd8e5ca14de188",
+      "updatedAt": "2026-12-22T21:51:46.012Z",
+      "version": "549b7d0aada8ed03",
       "dateSource": "asset-update"
     },
     "hugo-de-groot-68.lod2": {
-      "updatedAt": "2026-12-22T21:45:40.292Z",
-      "version": "98e65c1681479cf5",
+      "updatedAt": "2026-12-22T21:54:26.292Z",
+      "version": "6ec4142e9d356582",
       "dateSource": "asset-update"
     },
     "hugo-de-vries-laboratorium": {
@@ -13747,8 +13747,8 @@
       "dateSource": "asset-update"
     },
     "weteringschans-165": {
-      "updatedAt": "2026-12-22T19:33:57.400Z",
-      "version": "e2a28c4423a3780d",
+      "updatedAt": "2026-12-22T22:20:53.544Z",
+      "version": "1e457f72ad7ca978",
       "dateSource": "asset-update"
     },
     "weteringschans-165.lod1": {
@@ -14184,6 +14184,21 @@
     "zeeburgerdijk-59-109.lod2": {
       "updatedAt": "2026-12-13T08:51:17.581Z",
       "version": "4b99f90701048a66",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-94": {
+      "updatedAt": "2026-12-22T22:16:17.988Z",
+      "version": "7304175b19d1999e",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-94.lod1": {
+      "updatedAt": "2026-12-22T22:16:30.072Z",
+      "version": "3fa2f0af028a8fec",
+      "dateSource": "asset-update"
+    },
+    "zeeburgerpad-94.lod2": {
+      "updatedAt": "2026-12-22T22:16:30.452Z",
+      "version": "93fe07fa3d15ec07",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {

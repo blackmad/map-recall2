@@ -1069,6 +1069,11 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "zeeburgerpad-94": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Zeeburgerpad 94 (2026-12-22): the five shop windows of Amafitness Studios are open and draw as one live gym; its glass entrance, the garage door and the window strips upstairs are the building's own."
+    },
     "hugo-de-groot-68": {
       "mode": "open",
       "kind": "mixed-block",

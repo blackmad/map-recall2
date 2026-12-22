@@ -27,13 +27,13 @@ const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number
 };
 
 /** `stacked`: one letter under the other, for an upright sign. */
-const WORDS: Record<string, string | {text: string; font?: string; stacked?: true}> = {'de-opgang': 'De Opgang', passage: 'Passage', 'albert-heijn': 'Albert Heijn', wework: {text: 'wework', font: 'DejaVu Serif'}, 'snack-corner': 'Snack Corner', 'screaming-beans': 'SCREAMING BEANS', kringloop: 'KRINGLOOP West', 'koffie-bar-prut': 'KOFFIE BAR Prut', marktzicht: 'Café Marktzicht', become: {text: 'BECOME', stacked: true}, yoga: {text: 'YOGA', stacked: true}};
+const WORDS: Record<string, string | {text: string; font?: string; stacked?: true}> = {'de-opgang': 'De Opgang', passage: 'Passage', 'albert-heijn': 'Albert Heijn', wework: {text: 'wework', font: 'DejaVu Serif'}, 'snack-corner': 'Snack Corner', 'screaming-beans': 'SCREAMING BEANS', kringloop: 'KRINGLOOP West', 'koffie-bar-prut': 'KOFFIE BAR Prut', marktzicht: 'Café Marktzicht', 'amafitness-aa': 'AA', amafitness: 'AMAFITNESS', 'personal-training': 'Personal Training', hyrox: 'HYROX', 'hyrox-official': 'OFFICIAL', 'hyrox-gym': 'GYM', become: {text: 'BECOME', stacked: true}, yoga: {text: 'YOGA', stacked: true}};
 
 const wordSvg = (word: string, font: string, weight: number, stacked: boolean) => {
   const text = (x: number, y: number, t: string, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-weight="${weight}" font-size="110">${t}</text>`;
   return stacked
     ? `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="${word.length * 105 + 40}">${[...word].map((c, i) => text(90, 105 + i * 105, c, 'middle')).join('')}</svg>`
-    : `<svg xmlns="http://www.w3.org/2000/svg" width="${word.length * 80}" height="180">${text(20, 125, word)}</svg>`;
+    : `<svg xmlns="http://www.w3.org/2000/svg" width="${word.length * 80 + 60}" height="180">${text(20, 125, word)}</svg>`;
 };
 
 const area = (r: Pt[]) => r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;

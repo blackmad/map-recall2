@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Zeeburgerpad 94: a gym in a corrugated steel box (2026-12-22)
+
+- **The hall at the bridge** (BAG 0363100012145763, 1998) drew as a white block with 60 small windows. `zeeburgerpad-94-builder.ts` draws the silver
+  corrugated steel (`corrugate()`, ridges of 20 cm where the real sheet has about 8), two window strips over each other, the garage door, the hood
+  over the entrance and the water side as seen from a boat. About 8,000 triangles. Inferred: the west wall over the neighbour's roof.
+- **A flat roof as the measure on a sloping street.** The street climbs 1.4 m along the front, so every flattened stretch was hung from the roof;
+  the strips then agree on three sides within 10 cm.
+- **Tenant**: Amafitness Studios, new in the shop list (`shopNoteFixes.ts` big-stores-20261222e). Short words in `chain-logo-outlines.ts` lost the end of
+  their last letter; the canvas is wider now, which also completed the k of wework.
+
 ## Tweede Hugo de Grootstraat 58-80: a curved block of 1933 (2026-12-22)
 
 - **The block with Kringloop West** (BAG 0363100012236745, 41 homes) drew as a flat brick block with small windows. `hugo-de-groot-68-builder.ts` draws

@@ -856,6 +856,7 @@ import {buildDeOpgang} from './de-opgang-builder';
 import {buildWeteringschans165} from './weteringschans-165-builder';
 import {buildHaarlemmerstraat165} from './haarlemmerstraat-165-builder';
 import {buildHugoDeGroot68} from './hugo-de-groot-68-builder';
+import {buildZeeburgerpad94} from './zeeburgerpad-94-builder';
 import {buildWaterlooplein131} from './waterlooplein-131-builder';
 import {buildSarphatistraat141} from './sarphatistraat-141-builder';
 const out=path.resolve('public/canal-drive/models');
@@ -2003,6 +2004,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='de-opgang')buildDeOpgang(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='sarphatistraat-141')buildSarphatistraat141(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='hugo-de-groot-68')buildHugoDeGroot68(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='zeeburgerpad-94')buildZeeburgerpad94(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='waterlooplein-131')buildWaterlooplein131(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='haarlemmerstraat-165')buildHaarlemmerstraat165(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='weteringschans-165')buildWeteringschans165(helpers,(g,hex)=>addDecal(g,hex,false));

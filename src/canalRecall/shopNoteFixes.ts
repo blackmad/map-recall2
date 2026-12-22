@@ -70,6 +70,12 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
       { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
     ] },
+  { note: 'big-stores-20261222e', place: 'Zeeburgerpad 94', pand: P('012145763'), why: 'Amafitness Studios is lettered on every shop window on the panoramas of 2025-06-16 and 2025-09-26 (Official Hyrox Gym, Personal Training); the shop unit of 939 m2 had no row',
+    row: { template: 'fitness', word: 'AMAFITNESS', at: [4.945876, 52.367072] },
+    layout: [
+      { template: 'fitness', word: 'AMAFITNESS', s: [4.945876, 52.367003, 4.945875, 52.36714] },
+      { template: 'fitness', word: 'AMAFITNESS', s: [4.94576, 52.367001, 4.945875, 52.367002] },
+    ] },
   { note: 'big-stores-20261222c', place: 'Sarphatistraat 131-141', pand: P('012170471'), why: "Albert Heijn (141K) has its own page on the chain's site (store 1009, 22 December 2026); StudiJob (131-A) and UvA / HvA Job Service (131-B) are lettered on the panoramas of 2025-06-19. Stretches as measured there, the flats' hall and bicycle doors between them left out",
     row: { template: 'ah', word: '', at: [4.912396, 52.362233] },
     layout: [

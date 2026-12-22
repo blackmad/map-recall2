@@ -344188,17 +344188,17 @@
         "depthMetres": 24.526206970214844,
         "depthCoverage": 1.0219252904256184
       },
-      "triangles": 8018,
-      "bytes": 124464,
+      "triangles": 8022,
+      "bytes": 124436,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e2a28c4423a3780d",
+        "sourceHash": "1e457f72ad7ca978",
         "buildVersion": 2,
-        "bytes": 52172,
-        "triangles": 2580
+        "bytes": 52084,
+        "triangles": 2576
       },
       "lod2": {
-        "sourceHash": "e2a28c4423a3780d",
+        "sourceHash": "1e457f72ad7ca978",
         "buildVersion": 6,
         "bytes": 18028,
         "triangles": 734
@@ -345419,6 +345419,149 @@
         "bytes": 14068,
         "triangles": 430,
         "cap": 450
+      }
+    },
+    "zeeburgerpad-94": {
+      "id": "zeeburgerpad-94",
+      "name": "Zeeburgerpad 94",
+      "modelUrl": "./models/zeeburgerpad-94.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012145763"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.94575779,
+          52.36712314
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 25,
+        "widthMetres": 20.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.94575779,
+          52.36712314
+        ],
+        "northOffsetDegrees": -0.354,
+        "source": "Vertex average of the BAG 0363100012145763 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground, 0.78 m NAP (scripts/landmarks/zeeburgerpad-94-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/zeeburgerpad-94-inventory.json. North offset -0.35: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 9.7,
+      "bagYear": 1998,
+      "materialOverrides": {
+        "concrete": "#b3b7bb",
+        "stone": "#c6c9ca",
+        "copper": "#454d54",
+        "gold": "#55585b",
+        "slate": "#77797a",
+        "frame": "#343b41",
+        "glass": "#56666f"
+      },
+      "attribution": {
+        "title": "Zeeburgerpad 94 (1998)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012145763",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): silver corrugated steel, dark window strips, a garage door and shop windows; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.94587413,
+              52.36718479
+            ],
+            [
+              4.9458565,
+              52.36718465
+            ],
+            [
+              4.94585626,
+              52.36720049
+            ],
+            [
+              4.94585612,
+              52.36720951
+            ],
+            [
+              4.94585594,
+              52.36722407
+            ],
+            [
+              4.94557432,
+              52.3672229
+            ],
+            [
+              4.9455778,
+              52.36700059
+            ],
+            [
+              4.94559884,
+              52.36700073
+            ],
+            [
+              4.94565282,
+              52.36700108
+            ],
+            [
+              4.9458752,
+              52.36700254
+            ],
+            [
+              4.94587413,
+              52.36718479
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -12.518237113952637,
+          -0.30000001192092896,
+          -11.318602561950684
+        ],
+        "max": [
+          8.087634086608887,
+          9.680000305175781,
+          14.37352466583252
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.94575779,
+          52.36712314
+        ],
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 89.64600000000002,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 25.692127227783203,
+        "heightMetres": 9.98000031709671,
+        "depthMetres": 20.605871200561523,
+        "depthCoverage": 1.0100917255177218
+      },
+      "triangles": 8298,
+      "bytes": 100652,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7304175b19d1999e",
+        "buildVersion": 2,
+        "bytes": 36900,
+        "triangles": 1636
+      },
+      "lod2": {
+        "sourceHash": "7304175b19d1999e",
+        "buildVersion": 6,
+        "bytes": 9904,
+        "triangles": 299,
+        "cap": 300
       }
     }
   }

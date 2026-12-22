@@ -3581,6 +3581,14 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'windows'},
   },
   // Tweede Hugo de Grootstraat 58-80: crops w01-205, w02-113 of hugo-de-groot-68-inventory.json
+  'zeeburgerpad-94': {
+    concrete: {slot: 'paint', measured: '#b3b7bb', why: 'palette name only: silver corrugated steel (recording_2025-06-16_12-22-09_01235, sunlit #b4b9be, shade #8f949a)'},
+    stone: {slot: 'paint', measured: '#c6c9ca', why: 'palette name only: pale posts between the windows, corner trims'},
+    copper: {slot: 'paint', measured: '#454d54', why: 'palette name only: anthracite garage door, panels and roof edge'},
+    gold: {slot: 'paint', measured: '#55585b', why: 'palette name only: concrete doorstep'},
+    slate: {slot: 'bitumen', measured: '#77797a', why: 'flat roof (PDOK orthophoto)'},
+    glass: {slot: 'glass', why: 'windows'},
+  },
   'hugo-de-groot-68': {
     brick: {slot: 'brick', measured: '#5f433b', why: 'the dark red-brown brick (w01-205 in shade #5a3a34, w02-113 sunlit #8a5f50)'},
     stone: {slot: 'paint', measured: '#e9e7e0', why: 'palette name only: white window frames, bands and the edge of the eave'},

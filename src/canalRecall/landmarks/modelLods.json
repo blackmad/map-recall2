@@ -12245,12 +12245,12 @@
   }
  },
  "weteringschans-165": {
-  "sourceHash": "e2a28c4423a3780d",
+  "sourceHash": "1e457f72ad7ca978",
   "buildVersion": 2,
-  "bytes": 52172,
-  "triangles": 2580,
+  "bytes": 52084,
+  "triangles": 2576,
   "lod2": {
-   "sourceHash": "e2a28c4423a3780d",
+   "sourceHash": "1e457f72ad7ca978",
    "buildVersion": 6,
    "bytes": 18028,
    "triangles": 734
@@ -12306,6 +12306,19 @@
    "bytes": 14068,
    "triangles": 430,
    "cap": 450
+  }
+ },
+ "zeeburgerpad-94": {
+  "sourceHash": "7304175b19d1999e",
+  "buildVersion": 2,
+  "bytes": 36900,
+  "triangles": 1636,
+  "lod2": {
+   "sourceHash": "7304175b19d1999e",
+   "buildVersion": 6,
+   "bytes": 9904,
+   "triangles": 299,
+   "cap": 300
   }
  }
 }
