@@ -71150,14 +71150,15 @@
     "heightMetres": 26.8,
     "bagYear": 1981,
     "materialOverrides": {
-      "brick": "#574c48",
-      "white": "#e6eaea",
-      "slate": "#56585b",
-      "concrete": "#92908a",
-      "copper": "#6f8c86",
-      "glass": "#7d8a8e",
-      "dark": "#2a2c2b",
-      "frame": "#e6eaea"
+      "brick": "#8b7c74",
+      "copper": "#7fa595",
+      "concrete": "#b3b1a9",
+      "stone": "#dedbd1",
+      "bronze": "#5b595c",
+      "frame": "#ebe8de",
+      "dark": "#3a3d3d",
+      "glass": "#7d929b",
+      "slate": "#77777a"
     },
     "attribution": {
       "title": "Het Noortse Bosch, Vijzelgracht 46-58, Amsterdam (Cornelis Wegener Sleeswijk, 1981)",
