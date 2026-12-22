@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Jan Evertsenstraat 52-66: one canopy, and a board on its own slab at 66 (2026-12-22)
+
+- **The last row between Fort Negen and the Hudsonhof**, held since 2026-10-16, is installed as `chunk-face-evertsen-52-66`: canopy, glass-block band and sign bays from 64 to 52, three two-light windows a storey at the corner block 66. 66's BAG rear edge still sits 4.5 cm inside 64 (an interference finding inside the party wall, not visible), so it was installed with `--force-install`.
+- **`awning.ledge: true` (`buildingRecipe/luifel.ts`):** the 2025 panorama shows no deep canopy at 66, only a thin slab over the shop with the tenant's board standing on it. That is a sign bay too. Absent, a canopy compiles byte for byte as before.
+- **`ownGround/rowLevels.ts`:** a building stands on the high ground round all its walls, so 52-56 rose with the Admiralengracht quay and broke the canopy at 58. A house listed there takes its neighbour's base. One entry so far.
+- **Shops (`shopNoteFixes.ts`):** 66 letters Ufuk, as 64 does, and 58 is Akdeniz Reizen, both read off the panoramas.
+
 ## Jan Evertsenstraat 7-41, the row by Fort Negen (2026-12-22)
 
 - **The row David missed** ("seems like we missed the part by fort negen?"): the block face, held out of #568 until David approved live shops in it, is installed as `chunk-face-evertsen-7-41`, with a dated row in `scripts/retail-bays/allow.json`, its shop bays published and the world recompiled. Each shop's sign stands on the canopy through the sign bays of the entry below.
