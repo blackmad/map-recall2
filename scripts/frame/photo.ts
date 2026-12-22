@@ -9,13 +9,16 @@ export interface Photo { image: Buffer; year: number; distM: number }
 export const horizontalFov = (vfovDeg: number, width: number, height: number): number => 2 * Math.atan(Math.tan(vfovDeg * Math.PI / 360) * width / height) * 180 / Math.PI;
 
 const RADII_M = [12, 30];
-/** Newest capture first, then the nearest; null when no camera car came within 30 m. */
-export async function streetPhoto(p: Pose, vfovDeg: number, aspect: number): Promise<Photo | null> {
+/**
+ * Newest capture first, then the nearest; null when no camera came within 30 m. `fromWater` takes the city's boat
+ * missions (tag surface-water) instead of the camera car, which stands on the quay.
+ */
+export async function streetPhoto(p: Pose, vfovDeg: number, aspect: number, fromWater = false): Promise<Photo | null> {
   // Imported late: these modules fetch, and the proxy settings below must be in place first.
   const { listPanosNear, captureYear, panoramaThumbnailUrl } = await import('../panoramas/pick.ts');
   const { cachedBytes } = await import('../pand-reference/core.ts');
   for (const radius of RADII_M) {
-    const near = (await listPanosNear([p.lng, p.lat], radius)).map(c => {
+    const near = (await listPanosNear([p.lng, p.lat], radius, { tags: fromWater ? 'surface-water' : undefined })).map(c => {
       const [lng, lat] = c.geometry.coordinates;
       return { id: String(c.pano_id), year: captureYear(c), distM: Math.hypot((lng - p.lng) * 111_320 * Math.cos(p.lat * Math.PI / 180), (lat - p.lat) * 111_320) };
     }).sort((a, b) => b.year - a.year || a.distM - b.distM);

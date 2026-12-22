@@ -84,7 +84,7 @@ async function main(o: Options): Promise<boolean> {
     const size = await sharp(pair[0].shot.image).metadata(), row: Tile[] = [];
     if (o.photo) {
       let photo: Photo | null = null, why = 'no street photo within 30 m';
-      try { photo = await streetPhoto(p, pair[0].shot.vfovDeg ?? 65, size.width! / size.height!); } catch (e) { why = `street photo failed: ${String((e as Error).message).slice(0, 120)}`; }
+      try { photo = await streetPhoto(p, pair[0].shot.vfovDeg ?? 65, size.width! / size.height!, o.boat); } catch (e) { why = `street photo failed: ${String((e as Error).message).slice(0, 120)}`; }
       if (photo) fs.writeFileSync(path.join(out, `${p.name}-${device}-photo.jpg`), photo.image); else console.log(`${p.name}: ${why}`);
       row.push({ image: photo?.image ?? null, caption: photo ? `street ${photo.year}, taken ${photo.distM.toFixed(0)} m away` : why });
     }
