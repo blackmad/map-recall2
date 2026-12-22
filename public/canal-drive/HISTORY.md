@@ -26,7 +26,8 @@
   10 cm photo counts, because at 50 cm a 2 m path takes the colour of the grass beside it.
 - **Red across a junction** follows: a strip is drawn only on red paths, and over a mouth only between two red ones (`laneStrips.ts`, `cycleThrough.ts`).
 - **parks-v1 repeats the fietspad polygons** of roads-v1 without a colour, and its red showed through the grey in patches (88,000 m2). `ground:survey` found it, not
-  the pictures. A park cycle path now takes the colour of the road polygon it repeats (`isGreyCycle`, parks.ts).
+  the pictures. A park cycle path now takes the colour of the road polygon it repeats (`isGreyCycle`, parks.ts), and so does one OSM draws as an
+  area (`greyCycleArea`, groundCell.ts).
 - **Checked by eye:** 30 carriageways and about 100 cycle paths beside the 8 cm photo. Of 15 streets set to asphalt 2 or 3 looked doubtful.
 - **Not known:** 5.9 million m2 of asphalt carriageway has no product in the register. 286 cycle paths (68,000 m2) have no register colour and lie in the shade: still red
   (`colourUnknown` in `paving-fixes.json`). Far-away paths (far ring) and paths only OSM knows are still drawn red.

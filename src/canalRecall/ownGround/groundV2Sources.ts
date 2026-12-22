@@ -7,7 +7,7 @@
 // deck bodies stay worker-built overlays; no constraint providers yet (G2c).
 
 import type { CellInput, GroundLayer } from './groundCell.js';
-import { GROUND_LAYERS, COURTYARD_ROAD_M } from './groundCell.js';
+import { greyCycleArea, GROUND_LAYERS, COURTYARD_ROAD_M } from './groundCell.js';
 import type { GroundSource } from './sourceTrace.js';
 import type { PartitionFeature, PartitionGroup, Vec2 } from './groundPartition.js';
 import { decodeRoadLine, type RoadClass } from './roadCells.js';
@@ -168,6 +168,7 @@ export function partitionSources(input: CellInput, o: SourceOptions = {}): Parti
     if (!layer) continue;
     const rings = a.rings.map(r => r.map(p => input.project(p) as Vec2));
     if (!near(rings)) continue;
+    if (layer === 'cycle' && index && greyCycleArea(index, rings)) layer = 'asphalt';
     if ((layer === 'park' || layer === 'wood') && isCourtyard(rings)) layer = 'garden';
     push(layer === 'parking' ? RANK.parking : RANK.osm, layer, 0, 'osmArea', `a${a.id}`, rings);
   }

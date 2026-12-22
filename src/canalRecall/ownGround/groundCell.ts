@@ -760,6 +760,7 @@ export function buildCell(input: CellInput): BuiltCell {
   for (const a of input.bakedSurface ? around(areas, (input.osmAround ?? []).flatMap(o => o.areas)) : areas) {
     let layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
     if (!layer) continue;
+    if (layer === 'cycle' && roadIndex && greyCycleArea(roadIndex, a.rings.map(r => r.map(input.project)))) layer = 'asphalt';
     if ((layer === 'park' || layer === 'wood') && isCourtyard(a)) { layer = 'garden'; courtyardGreens++; }
     // Keep area fills clear of the ±5 mm z-fight band on slopes at full detail.
     const clearance = fine ? -0.006 : CLEARANCE_FAR_M;
@@ -1300,6 +1301,17 @@ const UNDER_DECK_LAND_M = 1.5;
 
 /** Layers that do not hide the land from above (vertical faces, thin marks on bands, the land itself). */
 const NOT_COVER: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['land', 'kerb', 'bollard', 'furniture', 'hedge', 'deckBody', 'paint', 'tram', 'track']);
+
+/** Is a cycle path that OSM draws as an area grey where the road survey has the path? By majority: its outline is not the survey's (Haarlemmerweg 52.3868,4.80345). */
+export function greyCycleArea(roads: RoadIndex, rings: readonly (readonly Vec2[])[]): boolean {
+  let grey = 0, red = 0;
+  for (const r of rings) {
+    const xs = r.map(p => p[0]), ys = r.map(p => p[1]), inside = insideRings([r as Vec2[]]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), step = Math.max(1, Math.sqrt((x1 - x0) * (y1 - y0) / 2500));
+    for (let x = x0 + step / 2; x < x1; x += step) for (let y = y0 + step / 2; y < y1; y += step) if (inside(x, y) && roads.classAt(x, y) === 'cycle') { if (roads.greyCycleAt(x, y)) grey++; else red++; }
+  }
+  return grey > red;
+}
 
 type PocketSurface = 'asphalt' | 'klinker' | 'paving';
 /** Does a ground-level street surface of the survey (`bridge`: one on a deck) with a hard top lie here (railTracks.ts `paved`)? Its gravel tram beds, verges and grass are not. */
