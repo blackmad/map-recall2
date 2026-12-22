@@ -8,7 +8,8 @@ now keeps both (curly quotes fold to '), never starts or ends a word on '&', and
 the old letters. Staged words were repaired without a rebuild (`scripts/retail-ground/sign-punctuation.ts`,
 `src/canalRecall/signPunctuation.ts`): a lone S after a word of two or more letters is a possessive (except stylised
 names, STYLISED_S: Balanz~S), and an '&' comes back where an FSQ place within 40 m has the name with it. 548 words:
-96 ampersands, the rest apostrophes. Note-fix words and the Ram's Roti pin follow. Baked world-v1 cells need the batch
+96 ampersands, the rest apostrophes. Note-fix words and the Ram's Roti pin follow. Same PR: Flash Casino (Reguliersbreestraat 11, both pands) drawn
+vacant, its listing (2024-04) older than the 2025-06 photo of a signless front (note fixes `flash-casino`). Baked world-v1 cells need the batch
 compile.
 
 ## De Clercqstraat 24-40: today's tenants (2026-12-22)

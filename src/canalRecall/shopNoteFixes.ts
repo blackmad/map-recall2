@@ -93,4 +93,6 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'clercq-79-109', place: 'De Clercqstraat 105 (Fabus)', pand: P('012125629'), why: 'FSQ "Fabus", 2026-10-31', row: { template: 'famHoreca', word: 'FABUS' } },
   { note: 'clercq-111-129', place: 'De Clercqstraat 111 (Artizara)', pand: P('012131224'), why: 'panorama 2025-07: Artizara, oriental furniture and interiors (read by the block thread)', row: { template: 'furnishing', word: 'ARTIZARA' } },
   { note: 'clercq-111-129', place: 'De Clercqstraat 121 (Hiddenbody)', pand: P('012105186'), why: 'panorama 2025-06: Hiddenbody, unnamed in the game; trade not read, so the family front stays', row: { template: 'famGoods', word: 'HIDDENBODY' } },
+  { note: 'flash-casino', place: 'Reguliersbreestraat 11 (Flash Casino)', pand: P('012179462'), why: 'panorama 2025-06: a tall wooden front with no sign between the gift shop and Dolce & Gelato; FSQ last saw Flash Casino 2024-04-20 (Ride the city, 2026-12-22)', row: { template: 'vacant', word: '' } },
+  { note: 'flash-casino', place: 'Reguliersbreestraat 11, second pand (Flash Casino)', pand: P('012179465'), why: 'the same casino row on the next pand; the listing is older than the 2025-06 photo, so no casino is drawn here either', row: { template: 'vacant', word: '' } },
 ];
