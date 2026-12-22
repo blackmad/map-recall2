@@ -151,7 +151,7 @@ function bin(b: IconSoup): void {
 }
 
 /** The game's paving rises about 1 cm a metre from the street to the far wall. All parts take one height, read on the paving well away from the sunk sand, and the same slight rise. */
-const UP = 0.06, RISE = 0.011, READ: P = [3, 0.5];
+const UP = 0.075, RISE = 0.011, READ: P = [3, 0.5];
 const on = (id: string, at: P, draw: (b: IconSoup) => void): PlayPart => ({ id, foot: READ, build: b => { const s = new IconSoup(); draw(s); b.add(s, at[0] - READ[0], at[1] - READ[1], UP, 0, RISE); } });
 
 export const HOBBEMAKADE: PlayPlace = {

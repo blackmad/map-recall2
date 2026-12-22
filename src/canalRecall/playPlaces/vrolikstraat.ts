@@ -184,13 +184,12 @@ export function wall(b: IconSoup, { height: H, thick: T, line, stones, boxes, br
   for (let s = 0; s + 1 < line.length; s++) {
     const p = line[s], q = line[s + 1], u = unit(p, q), L = Math.hypot(q[0] - p[0], q[1] - p[1]), n: P = [-u[1], u[0]]; // n points inside
     const at = (d: number, off: number, z: number): V => v3(add(add(p, u, d), n, off), z);
-    const m = Math.round(L / 0.44), rows = 9;
-    for (let r = 0; r < rows; r++) for (let k = 0; k < m; k++) {
-      const z0 = r ? H * r / rows : -0.3, z1 = H * (r + 1) / rows - 0.012, o = r % 2 ? 0.5 : 0, d0 = Math.min(L, Math.max(0, (k - o) * L / m)), d1 = Math.min(L, (k + 1 - (k === m - 1 ? 0 : o)) * L / m), hex = brick[(r * 3 + k * 5 + (k >> 2)) % 4];
-      b.quad(at(d0, 0, z0), at(d1, 0, z0), at(d1, 0, z1), at(d0, 0, z1), hex);
-      if (r === 0 || r > 1) b.quad(at(d1, T, z0), at(d0, T, z0), at(d0, T, z1), at(d1, T, z1), hex);
-      b.quad(at(d0, 0, z1), at(d1, 0, z1), at(d1, 0, z1 + 0.012), at(d0, 0, z1 + 0.012), '#6a5a53');
-      b.quad(at(d1, T, z1), at(d0, T, z1), at(d0, T, z1 + 0.012), at(d1, T, z1 + 0.012), '#6a5a53');
+    // joints as one sheet a side, with the bricks 2 mm before it
+    const m = Math.round(L / 0.22), rows = Math.round(H / 0.066), J = '#6a5a53', g = 0.006;
+    b.quad(at(0, 0.002, -0.3), at(L, 0.002, -0.3), at(L, 0.002, H), at(0, 0.002, H), J); b.quad(at(L, T - 0.002, -0.3), at(0, T - 0.002, -0.3), at(0, T - 0.002, H), at(L, T - 0.002, H), J);
+    for (let r = -1; r < rows; r++) for (let k = 0; k < m + (r % 2 ? 1 : 0); k++) {
+      const z0 = r < 0 ? -0.3 : H * r / rows, z1 = H * (r + 1) / rows - 0.012, o = r % 2 ? 0.5 : 0, d0 = Math.max(0, (k - o) * L / m), d1 = Math.min(L, (k + 1 - o) * L / m) - g, hex = brick[(r * 3 + k * 5 + (k >> 2) + 4) % 4];
+      b.quad(at(d0, 0, z0), at(d1, 0, z0), at(d1, 0, z1), at(d0, 0, z1), hex); b.quad(at(d1, T, z0), at(d0, T, z0), at(d0, T, z1), at(d1, T, z1), hex);
     }
     const heads = Math.round(L / 0.105);
     for (let k = 0; k < heads; k++) { const g = 0.008; b.quad(at(k * L / heads, 0, H), at((k + 1) * L / heads - g, 0, H), at((k + 1) * L / heads - g, T, H), at(k * L / heads, T, H), brick[(k * 7 + (k >> 2)) % 4]); b.quad(at((k + 1) * L / heads - g, 0, H - 0.004), at((k + 1) * L / heads, 0, H - 0.004), at((k + 1) * L / heads, T, H - 0.004), at((k + 1) * L / heads - g, T, H - 0.004), '#5f5a48'); }
@@ -210,7 +209,7 @@ export function wall(b: IconSoup, { height: H, thick: T, line, stones, boxes, br
     b.quad(v3(ring[0], 1.11), v3(ring[1], 1.11), v3(ring[2], 1.11), v3(ring[3], 1.11), '#cbc7ba');
   }
 }
-/** A concrete box hung over the wall, 1.15 m long on +x, its street side on -y; the plants as rounded clumps. */
+/** A concrete box hung over the wall, 1.15 m long on +x, its street side on -y; each plant a stem with leaves that grow smaller towards its top. */
 function flowerTrough(b: IconSoup, plants: [string, number, number][], seed: number): void {
   const L = 1.15, y0 = -0.07, y1 = 0.5, z0 = 0.68, z1 = 1.14, t = 0.05;
   b.box(0, y0, z0, L, y0 + t, z1, CONCRETE, '#cbc7ba'); b.box(0, y1 - t, 0.82, L, y1, z1, CONCRETE, '#cbc7ba');
@@ -219,7 +218,14 @@ function flowerTrough(b: IconSoup, plants: [string, number, number][], seed: num
   let k = seed;
   plants.forEach(([hex, h, n], g) => {
     const x0 = 0.1 + g * (L - 0.2) / plants.length, w = (L - 0.2) / plants.length;
-    for (let i = 0; i < n * 3; i++, k++) { const f = (i + 0.5) / (n * 3), r = 0.05 + 0.03 * ((k * 5) % 4) / 3, lift = h * (0.35 + 0.65 * ((k * 7) % 5) / 4); b.blob([x0 + w * f, 0.06 + 0.32 * ((k * 3) % 7) / 6, z1 - 0.05 + lift * 0.8], [r * 1.25, r * 1.15, r + lift * 0.22], hex, 6); }
+    for (let i = 0; i < n * 3; i++, k++) {
+      const x = x0 + w * (i + 0.5) / (n * 3), y = 0.06 + 0.32 * ((k * 3) % 7) / 6, tall = h * (0.45 + 0.75 * ((k * 7) % 5) / 4), lean = 0.05 * Math.sin(k * 2.1), z = z1 - 0.06;
+      b.bar([x, y, z], [x + lean, y - lean, z + tall], 0.012, '#6f7f4a', 3, 0.004);
+      for (let c = 0; c < 8; c++) {
+        const f = (c + 0.5) / 8, a = c * 2.4 + k, reach = (0.13 - 0.07 * f) * (0.8 + 0.1 * (k % 4)), half = reach * 0.3, [u, v] = [Math.cos(a), Math.sin(a)], o: V = [x + lean * f, y - lean * f, z + tall * f];
+        b.sheet(o, [o[0] + u * reach * 0.5 + v * half, o[1] + v * reach * 0.5 - u * half, o[2] + reach * 0.4], [o[0] + u * reach, o[1] + v * reach, o[2] + reach * 0.35], [o[0] + u * reach * 0.5 - v * half, o[1] + v * reach * 0.5 + u * half, o[2] + reach * 0.4], c % 3 ? hex : '#7f9a5c');
+      }
+    }
   });
 }
 
