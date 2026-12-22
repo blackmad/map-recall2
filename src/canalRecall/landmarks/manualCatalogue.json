@@ -327443,5 +327443,2496 @@
     ]
    ]
   }
+ },
+ {
+  "id": "bol-2-8",
+  "name": "Ferdinand Bolstraat 2-8",
+  "modelUrl": "./models/bol-2-8.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012166420",
+   "NL.IMBAG.Pand.0363100012161404",
+   "NL.IMBAG.Pand.0363100012166796",
+   "NL.IMBAG.Pand.0363100012163371"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8905948,
+    52.35785419
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 26.2,
+   "widthMetres": 21.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.8905948,
+    52.35785419
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15.6,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1879,
+  "materialOverrides": {
+   "brick": "#75584e",
+   "greyBrick": "#8d5f50",
+   "sandstone": "#9f8168",
+   "red": "#7a3f33",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#dcd8cb",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#bdb8aa",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#46474b"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 2-8 (1879)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.89071,
+       52.3578733
+      ],
+      [
+       4.8905552,
+       52.3578822
+      ],
+      [
+       4.8905422,
+       52.3578637
+      ],
+      [
+       4.8905375,
+       52.3578569
+      ],
+      [
+       4.8905605,
+       52.3578556
+      ],
+      [
+       4.8905565,
+       52.357828
+      ],
+      [
+       4.8907016,
+       52.3578196
+      ],
+      [
+       4.89071,
+       52.3578733
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8907016,
+       52.3578196
+      ],
+      [
+       4.8905565,
+       52.357828
+      ],
+      [
+       4.8905421,
+       52.3578288
+      ],
+      [
+       4.8905221,
+       52.35783
+      ],
+      [
+       4.8904918,
+       52.3577776
+      ],
+      [
+       4.8905338,
+       52.3577751
+      ],
+      [
+       4.8906933,
+       52.3577659
+      ],
+      [
+       4.8907016,
+       52.3578196
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8906933,
+       52.3577659
+      ],
+      [
+       4.8905338,
+       52.3577751
+      ],
+      [
+       4.890399,
+       52.3577829
+      ],
+      [
+       4.8903907,
+       52.3577293
+      ],
+      [
+       4.8905255,
+       52.3577214
+      ],
+      [
+       4.8906839,
+       52.3577123
+      ],
+      [
+       4.8906851,
+       52.3577122
+      ],
+      [
+       4.8906933,
+       52.3577659
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8906839,
+       52.3577123
+      ],
+      [
+       4.8904881,
+       52.3577236
+      ],
+      [
+       4.8904827,
+       52.3576885
+      ],
+      [
+       4.8904503,
+       52.3576904
+      ],
+      [
+       4.8904456,
+       52.3576602
+      ],
+      [
+       4.8904588,
+       52.3576594
+      ],
+      [
+       4.8905514,
+       52.357654
+      ],
+      [
+       4.8906738,
+       52.3576469
+      ],
+      [
+       4.8906839,
+       52.3577123
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-16-18",
+  "name": "Ferdinand Bolstraat 16-18",
+  "modelUrl": "./models/bol-16-18.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012156424",
+   "NL.IMBAG.Pand.0363100012159231"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89029936,
+    52.35712121
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 17.7,
+   "widthMetres": 32.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.89029936,
+    52.35712121
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1875,
+  "materialOverrides": {
+   "brick": "#4e4a49",
+   "greyBrick": "#7b655e",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#bdb8aa",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#525356"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 16-18 (1875)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8905918,
+       52.3571183
+      ],
+      [
+       4.8904125,
+       52.3571287
+      ],
+      [
+       4.8902917,
+       52.3571357
+      ],
+      [
+       4.8902447,
+       52.3571385
+      ],
+      [
+       4.8902396,
+       52.3571388
+      ],
+      [
+       4.8902346,
+       52.3571391
+      ],
+      [
+       4.8901373,
+       52.3571447
+      ],
+      [
+       4.8901354,
+       52.3571448
+      ],
+      [
+       4.8901248,
+       52.357075
+      ],
+      [
+       4.890581,
+       52.3570485
+      ],
+      [
+       4.8905918,
+       52.3571183
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.890581,
+       52.3570485
+      ],
+      [
+       4.8901248,
+       52.357075
+      ],
+      [
+       4.8901156,
+       52.3570141
+      ],
+      [
+       4.8902992,
+       52.3570035
+      ],
+      [
+       4.8903686,
+       52.3569995
+      ],
+      [
+       4.8905716,
+       52.3569877
+      ],
+      [
+       4.890581,
+       52.3570485
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-28-38",
+  "name": "Ferdinand Bolstraat 28-38",
+  "modelUrl": "./models/bol-28-38.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012236685",
+   "NL.IMBAG.Pand.0363100012159016",
+   "NL.IMBAG.Pand.0363100012165314",
+   "NL.IMBAG.Pand.0363100012140727"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89039122,
+    52.35655211
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 39.5,
+   "widthMetres": 22
+  },
+  "surveyed": {
+   "anchor": [
+    4.89039122,
+    52.35655211
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15.6,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1876,
+  "materialOverrides": {
+   "brick": "#80675a",
+   "greyBrick": "#a26c55",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#b4d0c0",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#6e3f2d",
+   "copper": "#55565a",
+   "stone": "#c9c6bb",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 28-38 (1876)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.890509,
+       52.3566076
+      ],
+      [
+       4.8903283,
+       52.3566175
+      ],
+      [
+       4.8903193,
+       52.3565561
+      ],
+      [
+       4.8903102,
+       52.3564947
+      ],
+      [
+       4.8904892,
+       52.3564848
+      ],
+      [
+       4.890509,
+       52.3566076
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8904892,
+       52.3564848
+      ],
+      [
+       4.8903102,
+       52.3564947
+      ],
+      [
+       4.8902652,
+       52.3564971
+      ],
+      [
+       4.8902493,
+       52.356498
+      ],
+      [
+       4.8902225,
+       52.3564995
+      ],
+      [
+       4.8902135,
+       52.356438
+      ],
+      [
+       4.8902563,
+       52.3564357
+      ],
+      [
+       4.8904793,
+       52.3564235
+      ],
+      [
+       4.8904892,
+       52.3564848
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8904694,
+       52.3563565
+      ],
+      [
+       4.8904723,
+       52.3563761
+      ],
+      [
+       4.890281,
+       52.3563878
+      ],
+      [
+       4.8902775,
+       52.3563617
+      ],
+      [
+       4.890283,
+       52.3563454
+      ],
+      [
+       4.8902811,
+       52.3563335
+      ],
+      [
+       4.890464,
+       52.3563229
+      ],
+      [
+       4.8904694,
+       52.3563565
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.890464,
+       52.3563229
+      ],
+      [
+       4.8902811,
+       52.3563335
+      ],
+      [
+       4.890283,
+       52.3563454
+      ],
+      [
+       4.8902775,
+       52.3563617
+      ],
+      [
+       4.890281,
+       52.3563878
+      ],
+      [
+       4.8904723,
+       52.3563761
+      ],
+      [
+       4.8904793,
+       52.3564235
+      ],
+      [
+       4.8902563,
+       52.3564357
+      ],
+      [
+       4.8902135,
+       52.356438
+      ],
+      [
+       4.8902075,
+       52.3563981
+      ],
+      [
+       4.89019,
+       52.3562769
+      ],
+      [
+       4.8904357,
+       52.3562631
+      ],
+      [
+       4.8904566,
+       52.3562738
+      ],
+      [
+       4.890464,
+       52.3563229
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-46-48",
+  "name": "Ferdinand Bolstraat 46-48",
+  "modelUrl": "./models/bol-46-48.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012157768",
+   "NL.IMBAG.Pand.0363100012237023"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89019777,
+    52.35596075
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 14,
+   "widthMetres": 25.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.89019777,
+    52.35596075
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15.9,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1876,
+  "materialOverrides": {
+   "brick": "#89746a",
+   "greyBrick": "#a86d56",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#d8d5ca",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#c5c0b0",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#8f9294"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 46-48 (1876)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8904073,
+       52.3559713
+      ],
+      [
+       4.8901766,
+       52.355984
+      ],
+      [
+       4.8901106,
+       52.3559877
+      ],
+      [
+       4.8900653,
+       52.3559901
+      ],
+      [
+       4.8900569,
+       52.3559397
+      ],
+      [
+       4.8901687,
+       52.3559332
+      ],
+      [
+       4.890399,
+       52.3559192
+      ],
+      [
+       4.8904073,
+       52.3559713
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8903988,
+       52.3559188
+      ],
+      [
+       4.8901686,
+       52.3559328
+      ],
+      [
+       4.8900438,
+       52.35594
+      ],
+      [
+       4.8900347,
+       52.3558862
+      ],
+      [
+       4.8903903,
+       52.3558654
+      ],
+      [
+       4.8903988,
+       52.3559188
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-58-60",
+  "name": "Ferdinand Bolstraat 58-60",
+  "modelUrl": "./models/bol-58-60.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012155925"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8902223,
+    52.35551414
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 15.3,
+   "widthMetres": 12.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.8902223,
+    52.35551414
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1876,
+  "materialOverrides": {
+   "brick": "#d6cfbe",
+   "greyBrick": "#d6cfbe",
+   "sandstone": "#9f8168",
+   "red": "#8c3138",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#cfcabb",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 58-60 (1876)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8901743,
+      52.3555885
+     ],
+     [
+      4.8901641,
+      52.3555214
+     ],
+     [
+      4.8901657,
+      52.3555213
+     ],
+     [
+      4.8901667,
+      52.3555194
+     ],
+     [
+      4.8902038,
+      52.355451
+     ],
+     [
+      4.890229,
+      52.3554562
+     ],
+     [
+      4.8903293,
+      52.3554763
+     ],
+     [
+      4.8903455,
+      52.355579
+     ],
+     [
+      4.8901743,
+      52.3555885
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-7-9",
+  "name": "Ferdinand Bolstraat 7-9",
+  "modelUrl": "./models/bol-7-9.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012155856",
+   "NL.IMBAG.Pand.0363100012236688"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8908524,
+    52.35661619
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 14.1,
+   "widthMetres": 17.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.8908524,
+    52.35661619
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 13.9,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1875,
+  "materialOverrides": {
+   "brick": "#80524a",
+   "greyBrick": "#7b655e",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 7-9 (1875)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8909755,
+       52.3566362
+      ],
+      [
+       4.8907381,
+       52.3566506
+      ],
+      [
+       4.8907293,
+       52.3565962
+      ],
+      [
+       4.8909668,
+       52.3565818
+      ],
+      [
+       4.8909755,
+       52.3566362
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8909668,
+       52.3565818
+      ],
+      [
+       4.8907293,
+       52.3565962
+      ],
+      [
+       4.8907202,
+       52.3565398
+      ],
+      [
+       4.8909577,
+       52.3565252
+      ],
+      [
+       4.8909668,
+       52.3565818
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-13-19",
+  "name": "Ferdinand Bolstraat 13-19",
+  "modelUrl": "./models/bol-13-19.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012161978",
+   "NL.IMBAG.Pand.0363100012236110",
+   "NL.IMBAG.Pand.0363100012236388"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89091044,
+    52.35645986
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 27.5,
+   "widthMetres": 26.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.89091044,
+    52.35645986
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.6,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1875,
+  "materialOverrides": {
+   "brick": "#8a6a5e",
+   "greyBrick": "#9a7362",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#d8d2c0",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#3c6b58",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 13-19 (1875)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8910608,
+       52.3564667
+      ],
+      [
+       4.8910236,
+       52.3564689
+      ],
+      [
+       4.8909398,
+       52.3564736
+      ],
+      [
+       4.8908815,
+       52.3564771
+      ],
+      [
+       4.8907118,
+       52.3564873
+      ],
+      [
+       4.8907032,
+       52.3564337
+      ],
+      [
+       4.8910523,
+       52.3564116
+      ],
+      [
+       4.8910608,
+       52.3564667
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8909292,
+       52.3563581
+      ],
+      [
+       4.8909563,
+       52.3563565
+      ],
+      [
+       4.8910444,
+       52.3563515
+      ],
+      [
+       4.8910523,
+       52.3564116
+      ],
+      [
+       4.8907032,
+       52.3564337
+      ],
+      [
+       4.8906933,
+       52.3563725
+      ],
+      [
+       4.8908481,
+       52.3563622
+      ],
+      [
+       4.8908685,
+       52.3563612
+      ],
+      [
+       4.8908729,
+       52.3563933
+      ],
+      [
+       4.8909342,
+       52.3563902
+      ],
+      [
+       4.8909292,
+       52.3563581
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8908691,
+       52.3563351
+      ],
+      [
+       4.8908448,
+       52.3563365
+      ],
+      [
+       4.8908481,
+       52.3563622
+      ],
+      [
+       4.8906933,
+       52.3563725
+      ],
+      [
+       4.8906718,
+       52.3562506
+      ],
+      [
+       4.8908558,
+       52.3562409
+      ],
+      [
+       4.8908691,
+       52.3563351
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-23-29",
+  "name": "Ferdinand Bolstraat 23-29",
+  "modelUrl": "./models/bol-23-29.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012152738",
+   "NL.IMBAG.Pand.0363100012154150",
+   "NL.IMBAG.Pand.0363100012159334"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89071923,
+    52.35602404
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 21.1,
+   "widthMetres": 17.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.89071923,
+    52.35602404
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1873,
+  "materialOverrides": {
+   "brick": "#7a665a",
+   "greyBrick": "#8e6759",
+   "sandstone": "#9f8168",
+   "red": "#8f3036",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#2c4687",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#4a4c52"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 23-29 (1873)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8908053,
+       52.3560456
+      ],
+      [
+       4.8906416,
+       52.3560554
+      ],
+      [
+       4.8906331,
+       52.356003
+      ],
+      [
+       4.8907969,
+       52.3559922
+      ],
+      [
+       4.8908053,
+       52.3560456
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8907953,
+       52.3559822
+      ],
+      [
+       4.8907969,
+       52.3559922
+      ],
+      [
+       4.8906331,
+       52.356003
+      ],
+      [
+       4.8906248,
+       52.3559543
+      ],
+      [
+       4.8907892,
+       52.3559432
+      ],
+      [
+       4.8907893,
+       52.3559436
+      ],
+      [
+       4.8907953,
+       52.3559822
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8907892,
+       52.3559432
+      ],
+      [
+       4.8906248,
+       52.3559543
+      ],
+      [
+       4.8906177,
+       52.3559086
+      ],
+      [
+       4.8906166,
+       52.3559013
+      ],
+      [
+       4.8906139,
+       52.3558838
+      ],
+      [
+       4.8908683,
+       52.3558665
+      ],
+      [
+       4.890875,
+       52.3559074
+      ],
+      [
+       4.8907844,
+       52.3559127
+      ],
+      [
+       4.8907892,
+       52.3559432
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-33-43",
+  "name": "Ferdinand Bolstraat 33-43",
+  "modelUrl": "./models/bol-33-43.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012236036"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89068756,
+    52.3556211
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 33.8,
+   "widthMetres": 25.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.89068756,
+    52.3556211
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18.2,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1876,
+  "materialOverrides": {
+   "brick": "#5d4e4a",
+   "greyBrick": "#7b655e",
+   "sandstone": "#544844",
+   "red": "#b02a2f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#e4e0d4",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 33-43 (1876)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8909001,
+      52.3558132
+     ],
+     [
+      4.8908998,
+      52.3558115
+     ],
+     [
+      4.8906053,
+      52.3558315
+     ],
+     [
+      4.8905882,
+      52.355728
+     ],
+     [
+      4.890592,
+      52.3557278
+     ],
+     [
+      4.8905844,
+      52.355683
+     ],
+     [
+      4.8905808,
+      52.3556831
+     ],
+     [
+      4.8905641,
+      52.3555819
+     ],
+     [
+      4.8905575,
+      52.3555398
+     ],
+     [
+      4.8905578,
+      52.3555383
+     ],
+     [
+      4.8905584,
+      52.3555368
+     ],
+     [
+      4.8905593,
+      52.3555354
+     ],
+     [
+      4.8905605,
+      52.355534
+     ],
+     [
+      4.8905619,
+      52.3555328
+     ],
+     [
+      4.8905635,
+      52.3555316
+     ],
+     [
+      4.8905654,
+      52.3555306
+     ],
+     [
+      4.8905674,
+      52.3555297
+     ],
+     [
+      4.8905695,
+      52.355529
+     ],
+     [
+      4.8905718,
+      52.3555284
+     ],
+     [
+      4.8905742,
+      52.355528
+     ],
+     [
+      4.8905767,
+      52.3555277
+     ],
+     [
+      4.8905791,
+      52.3555276
+     ],
+     [
+      4.8905816,
+      52.3555277
+     ],
+     [
+      4.8907562,
+      52.355563
+     ],
+     [
+      4.8907559,
+      52.3555635
+     ],
+     [
+      4.8907596,
+      52.3555642
+     ],
+     [
+      4.890759,
+      52.3555651
+     ],
+     [
+      4.8907733,
+      52.3555682
+     ],
+     [
+      4.8907738,
+      52.3555671
+     ],
+     [
+      4.8907773,
+      52.3555678
+     ],
+     [
+      4.8907762,
+      52.3555704
+     ],
+     [
+      4.8907478,
+      52.3556242
+     ],
+     [
+      4.8907965,
+      52.355688
+     ],
+     [
+      4.8908786,
+      52.3557045
+     ],
+     [
+      4.8908642,
+      52.3557333
+     ],
+     [
+      4.8908816,
+      52.3557373
+     ],
+     [
+      4.8908594,
+      52.3557795
+     ],
+     [
+      4.8909264,
+      52.3557793
+     ],
+     [
+      4.8909094,
+      52.3558099
+     ],
+     [
+      4.8909001,
+      52.3558132
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-47-49",
+  "name": "Ferdinand Bolstraat 47-49",
+  "modelUrl": "./models/bol-47-49.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012237150"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89061416,
+    52.35527837
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 18.3,
+   "widthMetres": 19.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.89061416,
+    52.35527837
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18.6,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1885,
+  "materialOverrides": {
+   "brick": "#82625b",
+   "greyBrick": "#7b655e",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#a3a79f",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#c2bdb0",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#e2dfd3",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 47-49 (1885)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8907738,
+      52.3552942
+     ],
+     [
+      4.8907385,
+      52.3553621
+     ],
+     [
+      4.8907211,
+      52.355359
+     ],
+     [
+      4.8907126,
+      52.3553758
+     ],
+     [
+      4.8905248,
+      52.3553417
+     ],
+     [
+      4.8905173,
+      52.3552961
+     ],
+     [
+      4.890525,
+      52.3552955
+     ],
+     [
+      4.8905234,
+      52.3552859
+     ],
+     [
+      4.8905158,
+      52.3552864
+     ],
+     [
+      4.8905058,
+      52.3552253
+     ],
+     [
+      4.8905168,
+      52.3552245
+     ],
+     [
+      4.8905155,
+      52.3552165
+     ],
+     [
+      4.8905044,
+      52.3552171
+     ],
+     [
+      4.8905034,
+      52.3552106
+     ],
+     [
+      4.8906832,
+      52.3552443
+     ],
+     [
+      4.8907093,
+      52.3552493
+     ],
+     [
+      4.8907747,
+      52.355262
+     ],
+     [
+      4.8907894,
+      52.3552642
+     ],
+     [
+      4.8907738,
+      52.3552942
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-98-102",
+  "name": "Ferdinand Bolstraat 98-102",
+  "modelUrl": "./models/bol-98-102.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012236327"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8902939,
+    52.35421987
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 21.1,
+   "widthMetres": 19.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.8902939,
+    52.35421987
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.6,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1884,
+  "materialOverrides": {
+   "brick": "#937767",
+   "greyBrick": "#ab7a64",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#8a5434",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 98-102 (1884)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8903974,
+      52.3543086
+     ],
+     [
+      4.8902273,
+      52.3542776
+     ],
+     [
+      4.8901728,
+      52.3542672
+     ],
+     [
+      4.8901741,
+      52.3542638
+     ],
+     [
+      4.8901822,
+      52.3542461
+     ],
+     [
+      4.8902358,
+      52.3541186
+     ],
+     [
+      4.8903509,
+      52.3541385
+     ],
+     [
+      4.8904607,
+      52.3541575
+     ],
+     [
+      4.8904439,
+      52.354201
+     ],
+     [
+      4.8903974,
+      52.3543086
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-106-108",
+  "name": "Ferdinand Bolstraat 106-108",
+  "modelUrl": "./models/bol-106-108.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012153320"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89050953,
+    52.35377844
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 15.5,
+   "widthMetres": 19.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.89050953,
+    52.35377844
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15.2,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1884,
+  "materialOverrides": {
+   "brick": "#705a50",
+   "greyBrick": "#7b655e",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#5a4a43"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 106-108 (1884)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8905924,
+      52.3538346
+     ],
+     [
+      4.8903468,
+      52.353799
+     ],
+     [
+      4.8903833,
+      52.3536944
+     ],
+     [
+      4.8906318,
+      52.3537296
+     ],
+     [
+      4.8905933,
+      52.3538347
+     ],
+     [
+      4.8905924,
+      52.3538346
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-114-116",
+  "name": "Ferdinand Bolstraat 114-116",
+  "modelUrl": "./models/bol-114-116.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012158607"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89055821,
+    52.35356133
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 13,
+   "widthMetres": 17.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.89055821,
+    52.35356133
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.3,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1893,
+  "materialOverrides": {
+   "brick": "#96695b",
+   "greyBrick": "#7b655e",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#3b4144",
+   "copper": "#55565a",
+   "stone": "#c9c6bb",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 114-116 (1893)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.890666,
+      52.3536398
+     ],
+     [
+      4.8904477,
+      52.3536101
+     ],
+     [
+      4.8904562,
+      52.3535874
+     ],
+     [
+      4.8904806,
+      52.3535223
+     ],
+     [
+      4.8904971,
+      52.3535247
+     ],
+     [
+      4.8905386,
+      52.3535306
+     ],
+     [
+      4.8905404,
+      52.353531
+     ],
+     [
+      4.8906982,
+      52.353553
+     ],
+     [
+      4.890699,
+      52.3535531
+     ],
+     [
+      4.890666,
+      52.3536398
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-132-134",
+  "name": "Ferdinand Bolstraat 132-134",
+  "modelUrl": "./models/bol-132-134.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012165185"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89072879,
+    52.35303423
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 12.7,
+   "widthMetres": 17.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.89072879,
+    52.35303423
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15.4,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1894,
+  "materialOverrides": {
+   "brick": "#a27564",
+   "greyBrick": "#7b655e",
+   "sandstone": "#9f8168",
+   "red": "#8f2f33",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 132-134 (1894)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8908696,
+      52.3530916
+     ],
+     [
+      4.8906404,
+      52.3530606
+     ],
+     [
+      4.8906473,
+      52.3530393
+     ],
+     [
+      4.8906709,
+      52.3530428
+     ],
+     [
+      4.8906785,
+      52.3530232
+     ],
+     [
+      4.8906928,
+      52.3529763
+     ],
+     [
+      4.890902,
+      52.3530059
+     ],
+     [
+      4.8908696,
+      52.3530916
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-140-142",
+  "name": "Ferdinand Bolstraat 140-142",
+  "modelUrl": "./models/bol-140-142.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012153323"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89099041,
+    52.35251645
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 22.8,
+   "widthMetres": 16.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89099041,
+    52.35251645
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.4,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1894,
+  "materialOverrides": {
+   "brick": "#7d6764",
+   "greyBrick": "#7b655e",
+   "sandstone": "#9f8168",
+   "red": "#93383a",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#a99a93",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#6c4433",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 140-142 (1894)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8910239,
+      52.3526385
+     ],
+     [
+      4.8909512,
+      52.3526301
+     ],
+     [
+      4.8909936,
+      52.3525196
+     ],
+     [
+      4.8909991,
+      52.352503
+     ],
+     [
+      4.8909891,
+      52.3525013
+     ],
+     [
+      4.8909915,
+      52.3524955
+     ],
+     [
+      4.890944,
+      52.3524896
+     ],
+     [
+      4.8908717,
+      52.3524807
+     ],
+     [
+      4.8908692,
+      52.3524804
+     ],
+     [
+      4.8908879,
+      52.3524328
+     ],
+     [
+      4.8911065,
+      52.3524606
+     ],
+     [
+      4.8911019,
+      52.3524729
+     ],
+     [
+      4.891094,
+      52.3524938
+     ],
+     [
+      4.8910421,
+      52.3526314
+     ],
+     [
+      4.8910239,
+      52.3526385
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-166-168",
+  "name": "Ferdinand Bolstraat 166-168",
+  "modelUrl": "./models/bol-166-168.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012165567"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8910079,
+    52.35175726
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 13.8,
+   "widthMetres": 24.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.8910079,
+    52.35175726
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.6,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1904,
+  "materialOverrides": {
+   "brick": "#c0b9a4",
+   "greyBrick": "#8f6658",
+   "sandstone": "#9f8168",
+   "red": "#85543f",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#7a5136",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#c9b98e",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 166-168 (1904)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.891229,
+      52.3518271
+     ],
+     [
+      4.8908662,
+      52.3517819
+     ],
+     [
+      4.8908682,
+      52.3517766
+     ],
+     [
+      4.8908797,
+      52.3517439
+     ],
+     [
+      4.8908801,
+      52.3517428
+     ],
+     [
+      4.8908936,
+      52.3517015
+     ],
+     [
+      4.8910029,
+      52.3517154
+     ],
+     [
+      4.8912243,
+      52.3517417
+     ],
+     [
+      4.8912271,
+      52.3517844
+     ],
+     [
+      4.891229,
+      52.3518271
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "bol-190-194",
+  "name": "Ferdinand Bolstraat 190-194",
+  "modelUrl": "./models/bol-190-194.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012082032",
+   "NL.IMBAG.Pand.0363100012148038"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89112984,
+    52.35003434
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 66.5,
+   "widthMetres": 24.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.89112984,
+    52.35003434
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.7,
+  "galleryView": {
+   "theta": 0.6,
+   "phi": 1.2
+  },
+  "bagYear": 1926,
+  "materialOverrides": {
+   "brick": "#8f6957",
+   "greyBrick": "#7f5d52",
+   "sandstone": "#9f8168",
+   "red": "#c47d5c",
+   "slate": "#5a5c5d",
+   "ochre": "#dfdccf",
+   "white": "#e4e1d6",
+   "frame": "#e4e2d8",
+   "green": "#2b3230",
+   "bronze": "#2f9c80",
+   "copper": "#55565a",
+   "stone": "#a5a49c",
+   "concrete": "#6d7478",
+   "dark": "#1f2422",
+   "pink": "#938974",
+   "gold": "#b39c70",
+   "glass": "#3b4448",
+   "blue": "#454c4c"
+  },
+  "attribution": {
+   "title": "Ferdinand Bolstraat 190-194 (1926)",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8913234,
+       52.3502168
+      ],
+      [
+       4.8909925,
+       52.3502357
+      ],
+      [
+       4.8909887,
+       52.3502036
+      ],
+      [
+       4.8911355,
+       52.3501956
+      ],
+      [
+       4.89112,
+       52.3500758
+      ],
+      [
+       4.8910625,
+       52.3500788
+      ],
+      [
+       4.8910537,
+       52.3500018
+      ],
+      [
+       4.89111,
+       52.3499988
+      ],
+      [
+       4.891094,
+       52.349879
+      ],
+      [
+       4.8910033,
+       52.3498838
+      ],
+      [
+       4.8910017,
+       52.3498772
+      ],
+      [
+       4.8909981,
+       52.349851
+      ],
+      [
+       4.8912746,
+       52.3498365
+      ],
+      [
+       4.8912761,
+       52.3498365
+      ],
+      [
+       4.8913236,
+       52.3501892
+      ],
+      [
+       4.8913199,
+       52.3501893
+      ],
+      [
+       4.8913234,
+       52.3502168
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8912746,
+       52.3498365
+      ],
+      [
+       4.8909981,
+       52.349851
+      ],
+      [
+       4.8909712,
+       52.3496533
+      ],
+      [
+       4.8912484,
+       52.3496392
+      ],
+      [
+       4.8912746,
+       52.3498365
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

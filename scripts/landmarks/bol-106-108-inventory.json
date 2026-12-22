@@ -1,0 +1,63 @@
+{
+ "schemaVersion": 1,
+ "id": "bol-106-108",
+ "pand": "0363100012153320",
+ "brief": "scripts/landmarks/ferdinandbolstraat-builder.ts",
+ "signature": [
+  "street-gables",
+  "window-railings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 78,
+   "lengthM": 12.0,
+   "centre": [
+    4.8906128,
+    52.3537817
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_00453",
+   "capturedAt": "2025-09-29T09:24:23Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "two stepped brick gables with a hoist window",
+     "approxSizeM": [
+      4,
+      3.8
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00453",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "window-railings",
+     "kind": "other",
+     "where": "low iron railings before tall windows",
+     "approxSizeM": [
+      1.3,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00453",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00453",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

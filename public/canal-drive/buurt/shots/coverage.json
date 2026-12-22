@@ -107,7 +107,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 78,
+  "buildings": 95,
   "kits": 0,
   "facts": 38,
   "origins": 94,
@@ -450,7 +450,7 @@
  },
  {
   "slug": "nieuwe-pijp",
-  "buildings": 15,
+  "buildings": 18,
   "kits": 0,
   "facts": 16,
   "origins": 36,
@@ -542,7 +542,7 @@
  },
  {
   "slug": "oude-pijp",
-  "buildings": 39,
+  "buildings": 53,
   "kits": 0,
   "facts": 26,
   "origins": 33,

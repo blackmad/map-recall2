@@ -99,3 +99,8 @@ export const cornerBody = (b: BuildingTools, chain: P2[], deep: number, slope: S
   const u = dir(chain[0], chain[1]), v = dir(chain[n - 2], chain[n - 1]), first = back(chain[0], u), last = back(chain[n - 1], v), c = u[0] * v[1] - u[1] * v[0], s = ((last[0] - first[0]) * v[1] - (last[1] - first[1]) * v[0]) / c;
   blockBody(b, [...chain, last, [first[0] + u[0] * s, first[1] + u[1] * s], first], Array.from({length: n - 1}, (_, i) => i), slope, k.wall, 'copper');
 };
+/** Cloth awnings: middles, width, the height of the front edge, how far it climbs to the wall and stands out. */
+export const awnings = (ts: number[], w: number, y: number, c: Col, h = 0.7, out = 0.75): Piece => p => { for (const t of ts) {
+  const a = t - w / 2, z = t + w / 2; p.quad([a, y, out], [z, y, out], [z, y + h, 0.02], [a, y + h, 0.02], c); p.quad([z, y, out], [a, y, out], [a, y + h, 0.01], [z, y + h, 0.01], c);
+  p.tris([[a, y, 0.02], [a, y, out], [a, y + h, 0.02]], c); p.tris([[z, y, out], [z, y, 0.02], [z, y + h, 0.02]], c); p.box(a, z, y - 0.18, y, out - 0.03, out, c);
+} };
