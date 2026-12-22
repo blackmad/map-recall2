@@ -72,7 +72,8 @@ export function wholeColumnPieces<Q extends CellPiece>(pieces: Q[], plainLayer: 
     const strips: Q[] = [];
     for (const side of [0, 1] as const) {
       const a = (side === 0 ? p.along0 : p.along1) * edgeLenM;
-      if (!ends.some(e => Math.abs(e - a) < 0.01)) continue;
+      // Where the wall itself stops nothing is cut: the storeys over a front that runs to the corner keep their windows.
+      if (a < 0.01 || a > edgeLenM - 0.01 || !ends.some(e => Math.abs(e - a) < 0.01)) continue;
       const uAt = side === 0 ? p.u0 : p.u1, uFar = side === 0 ? p.u1 : p.u0;
       const dir = Math.sign(uFar - uAt);
       if (!dir) continue;

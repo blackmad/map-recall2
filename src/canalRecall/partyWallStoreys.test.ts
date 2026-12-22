@@ -42,3 +42,9 @@ test('wholeColumnPieces: a cell a shopfront ends in part-way through its window 
   assert.deepEqual(split.map(p => [p.kind, +(p.along0 * 12).toFixed(2), +(p.along1 * 12).toFixed(2)]), [['upper-wall', 6.8, 8], ['ground', 8, 12]]);
   assert.equal(split[1].u0, 2);
 });
+
+test('wholeColumnPieces: the end of the wall is no cut (Rozengracht, windowless storeys over a bakery)', async () => {
+  const { wholeColumnPieces } = await import('./partyWallStoreys.ts');
+  const over = { kind: 'upper', layer: 3, z0: 3.5, z1: 15, v0: 0, v1: 4, u0: 0.6, u1: 1.7, along0: 0, along1: 1 };
+  assert.equal(wholeColumnPieces([over], 9, 5.3, [0, 5.3])[0], over);
+});

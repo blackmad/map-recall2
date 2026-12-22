@@ -15,6 +15,14 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Building heights: what is left (P2, 2026-12-22) — HISTORY "Buildings with more than one height"
+
+- **World recompile** (`npm run world:compile -- --shell --against=none --install`): the default mode draws the baked cells, so the separate heights
+  show there only after it.
+- **Buildings under 250 m2** were not read. `scripts/roof-parts/read-3dbag.ts` takes them from the same 3DBAG tiles (on David's Mac; `data.3dbag.nl` is not
+  reachable from the cloud).
+- **Kits, house rows and walk-in shop walls** keep one height (`takesRoofParts`).
+
 ## Antigravity pickup, night of 2026-12-19 (read this first)
 
 Self-contained packets for Antigravity (Gemini) while Claude is out of quota. Read `GEMINI.md`, `AGENTS.md`, `CLAUDE.md`;

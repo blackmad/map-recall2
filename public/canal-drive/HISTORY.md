@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## Buildings with more than one height (2026-12-22)
+
+David rejected a picture of Daguerrestraat: its corner is 25 m tall and drew at 16.6 m. The cause was citywide. A pand was published with one height, 3DBAG's
+70th roof percentile, so a tall corner was cut off and a low wing was drawn up to the long roof.
+
+- **Count.** Of 10,500 buildings over 250 m2 whose 3DBAG LoD1.3 roof has two or more levels, 6,778 differ by 3 m or more over at least 30 m2 of roof;
+  6,203 of them are drawn by the generator (the rest have a model). Left at one height: 104 whose tower is already a feature of its own (`towerPodium.ts`),
+  23 with a height from another source, 787 that are not in the tiles.
+- **Data.** `scripts/roof-parts/read-3dbag.ts` reads the roof faces, `build-roof-parts.ts --faces=` cuts them (`src/canalRecall/roofParts.ts`) into pieces that tile
+  the published outline, kept in `scripts/data/roof-parts/parts.json.gz`; `--write` stamps them as one packed `roofParts` property on `building-tiles`
+  and `bag-tiles`. The feature stays whole, so covers, shops, addresses and picking by id do not notice. Seams are straightened (3DBAG's follow
+  its height raster) and leftovers under 30 m2 join the piece they lean on, else they stand as pillars.
+- **Drawing.** `roofPartsMesh.ts` `withRoofParts` gives the mesher one building per piece, under the pand's id. The piece with the most volume keeps the
+  roof; a shop stays on the piece it stands at. A pitched roof read off the whole block is dropped where the main piece is another height or under 60 %
+  of the ground. Landmark kits, house rows and walk-in shop walls keep one height. Far prisms get one per piece (`shellBake.ts` `bakeFar`).
+  `?roofParts=0` (`ROOF_PARTS=0`) restores.
+- **Found on the way:** `wholeColumnPieces` took the end of a wall for a cut and drew the storeys over a shop that runs to the corner without windows
+  (BBROOD, Rozengracht). Not tied to roof parts, so it is fixed everywhere.
+- **Kept in place** by `check:roof-parts` in the gate: a tile rebuild that drops the parts fails, `build-roof-parts.ts --write` puts them back.
+- **Size.** Whole city, compiled: cells +6 % (10.7 to 11.4 MB), far prisms +4 %, near shells +3 % (91.0 to 93.9 MB). A near shell grows by 0.7 KB in the median, 60 KB at most. `building-tiles` +5 % (15.4 to 16.1 MB).
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

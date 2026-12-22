@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Tall corners and low wings at their own height",
+      "text": "Big buildings used to be drawn at one height all over. About 6,200 of them now have their tall corners, towers and low wings at the heights they really have, such as the block on the corner of the Daguerrestraat.",
+      "where": [
+        4.9919,
+        52.3584
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-roof-parts-daguerrestraat-before.jpg",
+          "alt": "A brick block with one flat roof on a street corner",
+          "caption": "Daguerrestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-roof-parts-daguerrestraat-after.jpg",
+          "alt": "The same block with its far corner three storeys taller",
+          "caption": "Daguerrestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-roof-parts-rozengracht-before.jpg",
+          "alt": "A row of shops under one long, level brick front",
+          "caption": "Rozengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-roof-parts-rozengracht-after.jpg",
+          "alt": "The same row with a taller building in the middle",
+          "caption": "Rozengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Wind turbines over the harbour",
       "text": "The 46 large wind turbines of the harbour, Noord and the city's edge now stand where they really are, with their blades turning. You can see them from far off, for example by the Nieuwe Hemweg.",
       "where": [

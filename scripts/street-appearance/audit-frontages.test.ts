@@ -15,6 +15,7 @@ import test from 'node:test';
 // Re-recorded 2026-12-11 (round 44) after the shop lanes (71d88dfeee host pui paint, shop-interiors round 2) touched threeBuildingFeatures.ts and threeBuildingMesh.ts; frontages and profiles byte-identical, only the two admission input hashes and the manifest's survey hash moved.
 // Re-recorded 2026-12-17 (CI on main) after the 12-13/14 storefront and landmark merges moved the admission inputs; frontages and profiles byte-identical, only input hashes moved.
 // Re-recorded 2026-12-17 evening after the day's merges moved the admission inputs again; only input hashes moved.
+// Re-recorded 2026-12-22 after the building tiles gained roofParts (outlines, heights and years unchanged): only the tiles' source hashes moved, every assignment kept.
 // Re-recorded 2026-12-18 after the overnight ground/rail and sign-wall merges; only input hashes moved.
 import assert from 'node:assert/strict';
 import { auditFrontages } from './audit-frontages.ts';

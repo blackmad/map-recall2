@@ -8,7 +8,7 @@
   "sources": [
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8413/5383.geojson.gz",
-      "sha256": "558f6f6a8a88a3adca0d6115efef550de4913a4bc07c9497a3aa921d499c41e4"
+      "sha256": "ac6dde5f8bb5c1c5995243ad57b05436c69f3c0afbad5fe1cc832b21f2a642d0"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8413/5383.json.gz",
@@ -16,7 +16,7 @@
     },
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8413/5384.geojson.gz",
-      "sha256": "b430f80f15cb7f186a51f28287237f2417b73ce474c623824585c145105f9d97"
+      "sha256": "c60ae9f45bc3a7f244c528036f2aede844cd63e67da5cd3c63b082582befde5e"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8413/5384.json.gz",
@@ -24,7 +24,7 @@
     },
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8414/5383.geojson.gz",
-      "sha256": "e6759be769b54df595963a8e5552d807ab490a141b52e502fbe5fa9cbee0addc"
+      "sha256": "92a245e6b7ff2d26a4f48fbfe9712bb20ae12522f44fbf773eddbe6a165e6c56"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8414/5383.json.gz",
@@ -32,7 +32,7 @@
     },
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8414/5384.geojson.gz",
-      "sha256": "2788b003dd13d22ace5e9217f4aa3e9d7621f922ea32179f210bbec3435de9af"
+      "sha256": "fa4aa00a77426775b2a84c6241fd16f7c6e9c8c0f51f9fe07055578dd70449e6"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8414/5384.json.gz",
@@ -40,7 +40,7 @@
     },
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8415/5384.geojson.gz",
-      "sha256": "a59ff57b7b14c693d93b9a9cb2d939ae11271bbb29c54dbbe286403c0e9b6f2a"
+      "sha256": "36c692b3b9c3dca00d5a5d056226b87b3bc157558593b0a41c328b6dae34f6ca"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8415/5384.json.gz",
