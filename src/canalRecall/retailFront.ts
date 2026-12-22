@@ -687,6 +687,9 @@ export type RetailFrontInput = {
    *  that shows behind letters on the wall. */
   brand?: string;
   wallHex?: string;
+  /** The front fills an opening of a custom model: with no name, its band takes the shopfront's own frame colour. The
+   *  pand's `wallHex` is not the model's wall there (a brown strip in Kinkerstraat's blue stone). */
+  bandInFrame?: true;
   /** Lane retail-real: the host front's ground-floor cells across [s0, s1] where a read or register traced them
    *  (specRecipe.groundBoxes); a red-light front puts one door in each. Absent: doors at the measured 1.15 m pitch. */
   bays?: number;
@@ -1421,7 +1424,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead, and the
       // band above it is plain wall, flush, so the shop cell's painted fascia behind (in the board's colour) is covered.
       b.slab(cap0, cap1, 0.01, FRONT.capOutM, bottom, bottom + FRONT.capM, cap, 'bottom');
-      b.slab(cap0, cap1, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, wallHex, 'bottom', false);
+      b.slab(cap0, cap1, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, input.bandInFrame ? frame : wallHex, 'bottom', false);
     } else {
       b.slab(p0, p1, 0.01, boardOut, bottom, top, board, 'bottom', { start: !joinL, end: !joinR }, look.lit);
       if (flush) b.slab(p0, p1, 0.01, boardOut, top, top + FRONT.capM, frame, 'bottom');

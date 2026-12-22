@@ -921,7 +921,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
   // Lane shop-glass-20261212 (`?roomClip`, shopCellRooms.ts roomDepthIn; note 2a6c7f00): each room no deeper than the footprint.
   const placed = rooms.length ? { ...placed0, rooms, ...(roomTier && shop3dInteriorsOn() ? { roomTier } : {}), ...(roomClipOn() ? { roomDepthM: (r0: number, r1: number) => roomDepthIn(e, r0, r1, ring, ROOM.depthM) } : {}) } : placed0;
   // `?noEmptyBoard=1` (note 4c8f913e): an unnamed front's blank band is drawn in the pand's wall colour, so it needs it.
-  const tris0 = retailFrontTris(front.brand ? { ...placed, brand: front.brand, ...(b.wallHex ? { wallHex: b.wallHex } : {}) } : noEmptyBoardOn() && b.wallHex ? { ...placed, wallHex: b.wallHex } : placed, e, s0, s1, base, groundM);
+  const tris0 = retailFrontTris(front.brand ? { ...placed, brand: front.brand, ...(b.wallHex ? { wallHex: b.wallHex } : {}) } : noEmptyBoardOn() && b.wallHex ? { ...placed, wallHex: b.wallHex, ...(front.minSpanM !== undefined ? { bandInFrame: true as const } : {}) } : placed, e, s0, s1, base, groundM);
   // Lane storefront-20261217 (frontFit.ts clipTrisAlong): nothing of the front past its run's ends, but where a span
   // member's board runs on into the next building's.
   const tris: SignTri[] = frontFitOn() && !front.signOnly ? clipTrisAlong(tris0 as SignTri[], e, spanRun?.joinStart ? -Infinity : 0, spanRun?.joinEnd ? Infinity : L) : tris0;

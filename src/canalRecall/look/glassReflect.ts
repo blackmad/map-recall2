@@ -626,17 +626,18 @@ export const glassViewCoherentInto = (n0: readonly number[], v: readonly number[
  * What a custom model's pane reflects: the row across a street `streetM` wide, as houses with storeys and windows and
  * the sky over their roofs. A model's glass has no window table (PANE_NONE), so one pane can be a whole shopfront; the
  * soft bars of glassViewEnvInto, fine in a 1 m window, then spread into metre-wide blurs (David 2026-12-22 on the
- * Kalverstraat: "what's with the very blurry building on the right?"). Metres; `minNv` fades the detail at grazing views.
+ * Kalverstraat: "what's with the very blurry building on the right?"). Metres; `minNv` fades the detail at grazing views;
+ * `stepM` shifts the storeys from house to house, so a wide pane does not read as a punched sheet (Madame Tussauds).
  */
-export const GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 11, roofVarM: 4, window: 0.5, minNv: 0.05 } as const;
+export const GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 } as const;
 const rowHash = (k: number) => fract(Math.sin(k * 12.9898) * 43758.5453);
 /** The reflected row (linear): `r` the reflected direction, `n` the pane's normal, `at` the pixel (metres, z up), `dist` its distance from the eye. */
 export function glassRowInto(r: readonly number[], n: readonly number[], at: readonly number[], dist: number, out: number[], P: GlassViewParams = GLASS_VIEW_COHERENT): void {
   const G = GLASS_ROW, l = Math.hypot(n[0], n[1]) + 1e-6, tx = -n[1] / l, ty = n[0] / l, nv = Math.max(0, r[0] * n[0] + r[1] * n[1] + r[2] * n[2]);
-  const t = G.streetM / Math.max(nv, G.minNv), X = (at[0] + r[0] * t) * tx + (at[1] + r[1] * t) * ty, Z = at[2] + r[2] * t, s = 0.02 + 0.0016 * (dist + t);
+  const t = G.streetM / Math.max(nv, G.minNv), X = (at[0] + r[0] * t) * tx + (at[1] + r[1] * t) * ty, Z = at[2] + r[2] * t, s = 0.05 + 0.0016 * (dist + t);
   const house = Math.floor(X / G.houseM), h = rowHash(house), top = G.roofM + G.roofVarM * fract(h * 7.7);
-  const cx = Math.abs(fract(X / G.bayM) - 0.5) * G.bayM, cz = fract(Z / G.storeyM) * G.storeyM;
-  const win = (1 - smooth(G.winHalfM - s, G.winHalfM + s, cx)) * smooth(G.winLowM - s, G.winLowM + s, cz) * (1 - smooth(G.winHighM - s, G.winHighM + s, cz)) * (1 - smooth(0.4, 1.2, s));
+  const cx = Math.abs(fract(X / G.bayM) - 0.5) * G.bayM, cz = fract((Z + G.stepM * fract(h * 5.3)) / G.storeyM) * G.storeyM, half = G.winHalfM * (0.75 + 0.5 * fract(h * 3.1));
+  const win = (1 - smooth(half - s, half + s, cx)) * smooth(G.winLowM - s, G.winLowM + s, cz) * (1 - smooth(G.winHighM - s, G.winHighM + s, cz)) * (1 - smooth(0.4, 1.2, s));
   const up = smooth(GLASS_REFLECT.skyline, 1, Math.max(r[2], 0) + SKY0), sky = smooth(top - s, top + s, Z), tone = linHex(P.rowTone), H = GLASS_ENV_LINEAR.horizon, S = GLASS_ENV_LINEAR.zenith;
   const k = (0.75 + 0.55 * h) * (1 - (1 - G.window) * win);
   for (let c = 0; c < 3; c++) out[c] = tone[c] * k * (1 - sky) + (H[c] + (S[c] - H[c]) * up) * sky;
@@ -647,11 +648,11 @@ varying vec4 vSlotPos;
 // TS twin: glassRowInto.
 vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
   vec2 T = vec2(-n.y, n.x) / (length(n.xy) + 1e-6);
-  float t = ${f(GLASS_ROW.streetM)} / max(dot(r, n), ${f(GLASS_ROW.minNv)}), s = 0.02 + 0.0016 * (dist + t);
+  float t = ${f(GLASS_ROW.streetM)} / max(dot(r, n), ${f(GLASS_ROW.minNv)}), s = 0.05 + 0.0016 * (dist + t);
   float X = dot(vSlotPos.xy + r.xy * t, T), Z = vSlotPos.z + r.z * t;
   float h = fract(sin(floor(X / ${f(GLASS_ROW.houseM)}) * 12.9898) * 43758.5453), top = ${f(GLASS_ROW.roofM)} + ${f(GLASS_ROW.roofVarM)} * fract(h * 7.7);
-  float cx = abs(fract(X / ${f(GLASS_ROW.bayM)}) - 0.5) * ${f(GLASS_ROW.bayM)}, cz = fract(Z / ${f(GLASS_ROW.storeyM)}) * ${f(GLASS_ROW.storeyM)};
-  float win = (1.0 - smoothstep(${f(GLASS_ROW.winHalfM)} - s, ${f(GLASS_ROW.winHalfM)} + s, cx)) * smoothstep(${f(GLASS_ROW.winLowM)} - s, ${f(GLASS_ROW.winLowM)} + s, cz) * (1.0 - smoothstep(${f(GLASS_ROW.winHighM)} - s, ${f(GLASS_ROW.winHighM)} + s, cz)) * (1.0 - smoothstep(0.4, 1.2, s));
+  float cx = abs(fract(X / ${f(GLASS_ROW.bayM)}) - 0.5) * ${f(GLASS_ROW.bayM)}, cz = fract((Z + ${f(GLASS_ROW.stepM)} * fract(h * 5.3)) / ${f(GLASS_ROW.storeyM)}) * ${f(GLASS_ROW.storeyM)}, wh = ${f(GLASS_ROW.winHalfM)} * (0.75 + 0.5 * fract(h * 3.1));
+  float win = (1.0 - smoothstep(wh - s, wh + s, cx)) * smoothstep(${f(GLASS_ROW.winLowM)} - s, ${f(GLASS_ROW.winLowM)} + s, cz) * (1.0 - smoothstep(${f(GLASS_ROW.winHighM)} - s, ${f(GLASS_ROW.winHighM)} + s, cz)) * (1.0 - smoothstep(0.4, 1.2, s));
   vec3 rowC = ${v3(linHex(GLASS_VIEW_COHERENT.rowTone))} * (0.75 + 0.55 * h) * (1.0 - ${f(1 - GLASS_ROW.window)} * win);
   return mix(rowC, mix(${v3(GLASS_ENV_LINEAR.horizon)}, ${v3(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f(SKY0)})), smoothstep(top - s, top + s, Z));
 }

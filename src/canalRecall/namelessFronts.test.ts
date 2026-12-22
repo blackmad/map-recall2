@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { namelessInput } from './retailFront.js';
+import { namelessInput, retailFrontTris } from './retailFront.js';
 import { AWNING_CANVAS, TRADE_WORDS, namelessDress } from './namelessFronts.js';
 import { TEMPLATE_LOOKS, type RetailTemplate } from './retailTemplates.js';
 
@@ -25,4 +25,10 @@ test('every type that letters a name has a word, an awning or a reason to stay p
   const plain = new Set(['office', 'practice', 'daycare', 'erotic', 'queerBar', 'famHealth']);
   const missing = Object.entries(TEMPLATE_LOOKS).filter(([t, l]) => l.word === 'name' && !namelessDress(t, 'x') && !plain.has(t)).map(([t]) => t);
   assert.deepEqual(missing, []);
+});
+test('Kinkerstraat: a nameless front in a custom model has no strip of the hidden pand\'s wall colour over it', () => {
+  const e = { x0: 0, y0: 0, x1: 5, y1: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 5 } as unknown as Parameters<typeof retailFrontTris>[1];
+  const inks = (o: Record<string, unknown>) => JSON.stringify(retailFrontTris(input({ template: 'famGoods', wallHex: '#6b4a35', ...o }), e, 0, 5, 0, 3.6));
+  assert.ok(inks({}).includes('#6b4a35'), 'an ordinary house keeps its own wall there');
+  assert.ok(!inks({ bandInFrame: true }).includes('#6b4a35'));
 });

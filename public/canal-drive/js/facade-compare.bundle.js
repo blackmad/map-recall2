@@ -18481,7 +18481,7 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   var GLASS_VIEW_ROLLER_LINEAR = linHex(GLASS_VIEW.roller);
   var GLASS_VIEW_NET_LINEAR = linHex(GLASS_VIEW.net);
   var SKY0 = GLASS_REFLECT.skyline + bandWidth(GLASS_REFLECT.roughness) + 0.01;
-  var GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 11, roofVarM: 4, window: 0.5, minNv: 0.05 };
+  var GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 };
   var GLASS_ROW_GLSL = (
     /* glsl */
     `
@@ -18490,11 +18490,11 @@ varying vec4 vSlotPos;
 // TS twin: glassRowInto.
 vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
   vec2 T = vec2(-n.y, n.x) / (length(n.xy) + 1e-6);
-  float t = ${f6(GLASS_ROW.streetM)} / max(dot(r, n), ${f6(GLASS_ROW.minNv)}), s = 0.02 + 0.0016 * (dist + t);
+  float t = ${f6(GLASS_ROW.streetM)} / max(dot(r, n), ${f6(GLASS_ROW.minNv)}), s = 0.05 + 0.0016 * (dist + t);
   float X = dot(vSlotPos.xy + r.xy * t, T), Z = vSlotPos.z + r.z * t;
   float h = fract(sin(floor(X / ${f6(GLASS_ROW.houseM)}) * 12.9898) * 43758.5453), top = ${f6(GLASS_ROW.roofM)} + ${f6(GLASS_ROW.roofVarM)} * fract(h * 7.7);
-  float cx = abs(fract(X / ${f6(GLASS_ROW.bayM)}) - 0.5) * ${f6(GLASS_ROW.bayM)}, cz = fract(Z / ${f6(GLASS_ROW.storeyM)}) * ${f6(GLASS_ROW.storeyM)};
-  float win = (1.0 - smoothstep(${f6(GLASS_ROW.winHalfM)} - s, ${f6(GLASS_ROW.winHalfM)} + s, cx)) * smoothstep(${f6(GLASS_ROW.winLowM)} - s, ${f6(GLASS_ROW.winLowM)} + s, cz) * (1.0 - smoothstep(${f6(GLASS_ROW.winHighM)} - s, ${f6(GLASS_ROW.winHighM)} + s, cz)) * (1.0 - smoothstep(0.4, 1.2, s));
+  float cx = abs(fract(X / ${f6(GLASS_ROW.bayM)}) - 0.5) * ${f6(GLASS_ROW.bayM)}, cz = fract((Z + ${f6(GLASS_ROW.stepM)} * fract(h * 5.3)) / ${f6(GLASS_ROW.storeyM)}) * ${f6(GLASS_ROW.storeyM)}, wh = ${f6(GLASS_ROW.winHalfM)} * (0.75 + 0.5 * fract(h * 3.1));
+  float win = (1.0 - smoothstep(wh - s, wh + s, cx)) * smoothstep(${f6(GLASS_ROW.winLowM)} - s, ${f6(GLASS_ROW.winLowM)} + s, cz) * (1.0 - smoothstep(${f6(GLASS_ROW.winHighM)} - s, ${f6(GLASS_ROW.winHighM)} + s, cz)) * (1.0 - smoothstep(0.4, 1.2, s));
   vec3 rowC = ${v33(linHex(GLASS_VIEW_COHERENT.rowTone))} * (0.75 + 0.55 * h) * (1.0 - ${f6(1 - GLASS_ROW.window)} * win);
   return mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f6(SKY0)})), smoothstep(top - s, top + s, Z));
 }

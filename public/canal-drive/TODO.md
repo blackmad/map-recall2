@@ -327,6 +327,15 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   Check each against its photo then.
 - Neighbouring canopies can meet in a step of a few centimetres where two pands' storey lines differ.
 
+## Kalverstraat faults: what is left (P2, 2026-12-22) — HISTORY "Kalverstraat: Uniqlo, painted things drawn as brick"
+
+- 18 brick surfaces in a colour no Amsterdam brick has (`UNREAD_BRICK_COLOURS` in `scripts/landmarks/painted-not-brick.ts`): read each against a photo,
+  then tag it brick or paint. Silodam's containers and the Atrium's blue-grey walls first.
+- Kalverstraat 109 (Taft): the live front starts 0.35 m past the block face's opening, a black gap beside it. Belongs to the shopfront-fit work.
+- The paving's edge runs in teeth along the dark wall near Kalverstraat 150 (52.36880, 4.89110): ground work.
+- 23 shops in hand-built blocks (Menno Kroon, Cornelis Schuytstraat) have their name in the extract, but the block's own board is modelled blank.
+- Fronts with a trade word or an awning in place of a name: 395, list by `node --import tsx scripts/retail-ground/fill-by-address.ts`.
+
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
 - One-storey schools, clubs and site offices now have a glazed front, but no blank walls: the Westpoort yard cabin (52.38, 4.85, pand 0363100012252846) is mostly closed panels in the photo.

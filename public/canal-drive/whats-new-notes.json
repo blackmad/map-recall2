@@ -3,6 +3,93 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Uniqlo and its neighbours on the Kalverstraat",
+      "text": "The striped grey glass at Uniqlo is gone: you now look into the shop, under a real sign. Pull & Bear, The Sting, HEMA, Rancho and Holland & Barrett got proper fronts too, and a blank red wall by the Spui is three old houses again. Large windows on other custom buildings now mirror the street across from them.",
+      "where": [
+        4.892,
+        52.37233
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kalverstraat-uniqlo-before.jpg",
+          "alt": "A wall of striped grey glass with a faint red sign",
+          "caption": "Kalverstraat 11 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.05,
+              0.5,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kalverstraat-uniqlo-after.jpg",
+          "alt": "Uniqlo's glass front with clothes behind it and a red logo",
+          "caption": "Kalverstraat 11 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Cleaner brick beside shops",
+      "text": "The strip of wall beside a shopfront is now the same brick as the house above it, no longer white or green. Brick on narrow walls is no longer smeared, and window sills without a window are gone. This was wrong all over the city.",
+      "where": [
+        4.8911,
+        52.3688
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-brick-beside-shops-before.jpg",
+          "alt": "Smeared dark walls, and white brick strips between the shops",
+          "caption": "Kalverstraat 150 — Before",
+          "guard": {
+            "target": [
+              0.32,
+              0.2,
+              0.2,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-beside-shops-after.jpg",
+          "alt": "The same walls in plain, even brick",
+          "caption": "Kalverstraat 150 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Hundreds of shops have their names back",
+      "text": "More than 400 shops with an empty sign board show their name again. Where the name isn't known, the sign says what kind of shop it is.",
+      "where": [
+        4.87552,
+        52.36818
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-names-back-before.jpg",
+          "alt": "Shops with empty sign boards",
+          "caption": "Kinkerstraat — Before",
+          "guard": {
+            "target": [
+              0.62,
+              0.3,
+              0.12,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-names-back-after.jpg",
+          "alt": "The same shops with their names",
+          "caption": "Kinkerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Today's shops on De Clercqstraat",
       "text": "Several shops on De Clercqstraat between Da Costakade and Bilderdijkstraat had moved on. Cheech & Chong's now has its own front at no. 30, since IJscuypje moved to the corner. Stacks Deli has replaced Flowers & Powers, A & Meer sells bikes and vintage at no. 28, and Sunny Bites is at no. 26. The kitchen studio at 36–38 has just left, so its windows are empty.",
       "where": [
