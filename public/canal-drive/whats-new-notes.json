@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Café planters hold small olive trees",
+      "text": "Restaurants and cafés that stand planters at their door, like Carletto on Gerard Doustraat, drew a brown box under a green cube. They now draw the square grey planter with a small olive or bay tree that the street photos show, a little different at each door.",
+      "where": [
+        4.891763,
+        52.355626
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-carletto-planters-before.jpg",
+          "alt": "Three brown boxes with green cubes on top in front of a black shopfront",
+          "caption": "Carletto, Gerard Doustraat — Before",
+          "guard": {
+            "target": [
+              0.22,
+              0.3,
+              0.4,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-carletto-planters-after.jpg",
+          "alt": "Three grey planters with small leafy trees in front of a black shopfront",
+          "caption": "Carletto, Gerard Doustraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more half windows beside shopfronts",
+      "text": "Where a shopfront ended part-way across a house window in the ground storey, the wall beside it kept half the window against the front's frame (Wax Bar on Van Baerlestraat, SISSY-BOY on Ceintuurbaan). That part of the wall is now plain brick, and whole windows beyond it stay.",
+      "where": [
+        4.880876,
+        52.355228
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-waxbar-cut-window-before.jpg",
+          "alt": "A white shopfront with half a house window squeezed against its right edge",
+          "caption": "Wax Bar, Van Baerlestraat — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.2,
+              0.2,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-waxbar-cut-window-after.jpg",
+          "alt": "The same shopfront with plain brick to its right",
+          "caption": "Wax Bar, Van Baerlestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Ditches lie in the fields again",
       "text": "In Noord and Waterland, and at the west and south edges of the city, about 5,000 ditches and ponds were drawn higher than their own banks, some above the road beside them. They now lie just below the grass. Ditches in the polders also have grass banks with a timber edge instead of brick canal walls.",
       "where": [

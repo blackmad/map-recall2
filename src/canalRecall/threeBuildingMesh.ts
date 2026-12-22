@@ -24,7 +24,7 @@ import { planRepeatedTerraceFrontage, type RepeatedTerraceFrontagePlan } from '.
 // Positions are metres east / north / up from a caller-supplied origin.
 
 import { applyHostWallOpenings, type ChunkHostOpeningConfig } from './hostWallOpenings.js';
-import { wholeCellPieces } from './partyWallStoreys.js';
+import { cutColumnsOn, wholeCellPieces, wholeColumnPieces } from './partyWallStoreys.js';
 import { sharedWallCuts, subtractWallCuts, subtractConvex, polygonArea, type Point2, type WallCut, NEAR_COPLANAR_M } from './coplanarSurfaces.js';
 import { presetOpenings, recipeBayOpenings, type DoorOpening, type Openings, type OpeningRow } from './facadeOpenings.js';
 import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PROCEDURAL_RECIPE_LAYER_OFFSET, SPEC_SOUTERRAIN_GROUND_MIN, type FrontageBays, type StreetFacadeContext } from './streetFacadeRendering.js';
@@ -2003,6 +2003,20 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const v = (z: number) => (p.v0 ?? 0) + (p.v1 - (p.v0 ?? 0)) * (z - p.z0) / (p.z1 - p.z0);
       return { ...p, ...r, u0: u(r.along0), u1: u(r.along1), v0: v(r.z0), v1: v(r.z1) };
     }), b.plainLayer, q.e.len, (wallCuts.get(q.e) ?? []).map(c => c.z1))).flatMap(clampToSource);
+    // A house window the shopfront's end lands in is drawn as plain wall, not half a window (partyWallStoreys.ts cutColumns).
+    if (cutColumnsOn() && retail && (retail.cut || retail.cuts?.length || retail.spans?.length)) {
+      // The front's ends on each edge: its cuts' ends and the ends of the wall pieces drawn behind it (ground-under/-wall).
+      const ends = new Map<Edge, number[]>();
+      const add = (e: Edge, a: number) => { const l = ends.get(e) ?? []; l.push(a); ends.set(e, l); };
+      for (const c of [...(retail.cut ? [retail.cut] : []), ...(retail.cuts ?? [])]) { add(c.e, c.cut.a0 * c.e.len); add(c.e, c.cut.a1 * c.e.len); }
+      for (const q of visibleQuads) if (q.kind === 'ground-under' || q.kind === 'ground-wall') { add(q.e, q.along0 * q.e.len); add(q.e, q.along1 * q.e.len); }
+      for (let i = visibleQuads.length - 1; i >= 0; i--) {
+        const q = visibleQuads[i], at = ends.get(q.e);
+        if (!at) continue;
+        const pieces = wholeColumnPieces([q], b.plainLayer, q.e.len, at);
+        if (pieces.length !== 1 || pieces[0] !== q) visibleQuads.splice(i, 1, ...pieces);
+      }
+    }
     let roof: StreetCrownTri[] = cornice;
     if(b.surveyedEnvelope){
       roof.push(...b.surveyedEnvelope.roofTriangles.map(t=>{const r={...t,uv:t.p.map(p=>[p[0]/5,p[1]/5])as RoofTri['uv'],part:'trim' as const,hex:'#4a525d'};surveyedRoofTris.add(r);return r;}),...b.surveyedEnvelope.closureTriangles.map(t=>({...t,uv:t.p.map(p=>[p[0]/5,p[2]/3])as RoofTri['uv'],part:'plate' as const,facadeLayer:b.plainLayer})));
