@@ -5,6 +5,7 @@
  */
 import { fitRoom, type DepthSpan } from './fit.js';
 import type { Kind } from './plans.js';
+import { oneShopOn } from '../retailBays/flag.js';
 
 export type RoomSlot = {
   /** The pand (its ground lift moves the room), and the shop: its name's key, or its template. */
@@ -72,6 +73,8 @@ export const bayScope = (): BayScope | null => bay;
 export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]>; /** How far in the side walls stand at the back (fit.ts). */ tl?: number; tr?: number; /** Seen through a door only: a back wall and a lamp. */ aisle?: boolean };
 /** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */
 export const ROOM_MERGE_GAP_M = 2.2;
+/** ...in a hand-made building, whose bays are one shop's where no other shop stands between them, however wide its piers. */
+export const BAY_MERGE_GAP_M = 8;
 
 export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
   const groups = new Map<string, RoomSlot[]>(), f = (v: number, k = 10): string => (Math.round(v * k) / k).toFixed(1);
@@ -98,7 +101,12 @@ export function roomsOfSlots(slots: readonly RoomSlot[]): KitRoom[] {
     for (const b of bays) {
       const last = run[run.length - 1];
       if (last && Math.abs(b.c[0] - last.c[0]) < 0.02 && Math.abs(b.c[1] - last.c[1]) < 0.02) continue; // one bay met twice
-      if (last && b.c[0] - Math.max(...run.map(q => q.c[1])) > ROOM_MERGE_GAP_M) flush();
+      const from = last ? Math.max(...run.map(q => q.c[1])) : 0, gap = last ? b.c[0] - from : 0;
+      if (gap > ROOM_MERGE_GAP_M && !(gap <= BAY_MERGE_GAP_M && b.s.id.endsWith(':bay') && oneShopOn() && !slots.some(o => {
+        // Another shop's bay between the two: the room can't run past it.
+        if (o.id !== b.s.id || o.key === b.s.key || o.e.nx * e.nx + o.e.ny * e.ny < 0.9 || Math.abs((o.e.x0 - e.x0) * e.nx + (o.e.y0 - e.y0) * e.ny) > 1) return false;
+        const m = along(o, (o.c0 + o.c1) / 2); return m > from && m < b.c[0];
+      }))) flush();
       run.push(b);
     }
     flush();

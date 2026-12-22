@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "One shop behind all its windows",
+      "text": "In hand-made buildings, a shop with several windows side by side looked like a row of small boxes, each with its own little room between dark walls. The room now runs on behind the whole front, at 94 shops in the city.",
+      "where": [
+        4.862841,
+        52.364617
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-one-shop-hema-before.jpg",
+          "alt": "HEMA windows, each a small room of its own, one with a dark brick wall across it",
+          "caption": "HEMA, Jan Pieter Heijestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-one-shop-hema-after.jpg",
+          "alt": "The same windows look into one long shop",
+          "caption": "HEMA, Jan Pieter Heijestraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-one-shop-eko-before.jpg",
+          "alt": "Three Ekoplaza windows with different goods and black edges",
+          "caption": "Ekoplaza, Jan Pieter Heijestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-one-shop-eko-after.jpg",
+          "alt": "One supermarket runs on behind the three windows",
+          "caption": "Ekoplaza, Jan Pieter Heijestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Shop signs with the whole name",
       "text": "Almost 4,000 shop signs stopped short: \"A Sense Of\" now reads \"A Sense Of Place\", and \"Salvo Italian\" is \"Salvo Italian Bakehouse\" again. Names on shop windows stand on the glass, without dark plates behind the letters. A few restaurants with a flat, dark window can be looked into, and show their own tables, not the shop next door.",
       "where": [

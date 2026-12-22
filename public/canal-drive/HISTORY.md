@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## One shop behind all its bays (2026-12-22)
+
+David on MediaMarkt and Decathlon: "this is still doing the thing where the bays don't look continuous". In hand-made buildings 94 shops have two or more
+open bays side by side (228 bays). Two causes, both in the shared code:
+- **A window without a sign did not know its shop.** `quietFront` drops the word so that nothing is lettered, and the room kit named the room after the
+  word: the second window was a nameless shop with its own room, goods and colours. 67 of the 94. The bay now carries `shopWord`, which is never drawn.
+- **The building's dark lining stood between the bays.** Every open bay is a lined box in the model, so a joined room was cut up by dark walls. The lining
+  (`canalhouseSurface: 'void'`) is now a backdrop: near the camera only its depth is pushed back 14 m along the view ray (`CITY_LINING`, look/cityLook.ts),
+  so the live room draws over it, and where no room stands it still closes the building. No model was rebuilt.
+A room also runs on past piers up to 8 m wide (`BAY_MERGE_GAP_M`), never past another shop. `?oneShop=0` is the old way. Counted by
+`scripts/retail-bays/one-shop-census.ts`; `retailBays/oneShop.test.ts` holds the counts.
+
 ## Whole names on signs, kiosks as stalls, names on glass (2026-12-22)
 
 From going round David's older shopfront notes at their real spots. Each cause was counted over the city.

@@ -6,7 +6,7 @@ import { layoutRoom, recipeFor } from './layout.js';
 import { MODULES } from './modules.js';
 import { PLANS, type Kind } from './plans.js';
 import { decodePack } from './pack.js';
-import { collectSlots, recordSlot, roomsOfSlots, type RoomSlot } from './slots.js';
+import { BAY_MERGE_GAP_M, collectSlots, recordSlot, roomsOfSlots, type RoomSlot } from './slots.js';
 import { kitSlot } from './shopSlot.js';
 
 const TRADES = [...new Set(MODULES.map(m => m.trade))].filter(t => t !== 'any'), KINDS = Object.keys(PLANS) as Kind[];
@@ -83,4 +83,12 @@ test('a shop shows through its door: the room that reaches past it, else an aisl
   assert.equal(more.length, 0); assert.equal(room.aisle, undefined); assert.equal(aisle.aisle, true);
   assert.ok(Math.abs(aisle.D - 3.9) < 1e-9 && Math.abs(aisle.W - 1) < 1e-9); assert.deepEqual(aisle.at.map(v => +v.toFixed(3)), [12.6, 9.5]);
   for (const kind of KINDS) for (const i of layoutRoom(kind, aisle, 7)) assert.ok(Math.abs(i.x) <= 0.5 && i.y <= 3.9);
+});
+
+test('a hand-made building: one room behind a shop\'s bays however wide the pier, never past another shop', () => {
+  const at = (c0: number, c1: number, o: Partial<RoomSlot> = {}): RoomSlot => slot({ id: 'b:bay', c0, c1, r0: c0, r1: c1, ...o });
+  const [room, ...none] = roomsOfSlots([at(0, 2), at(6, 8), at(9, 11)]);
+  assert.equal(none.length, 0); assert.equal(room.W, 11); assert.equal(room.bays.length, 3);
+  assert.equal(roomsOfSlots([at(0, 2), at(3, 5, { key: 'other' }), at(6, 8)]).length, 3);
+  assert.equal(roomsOfSlots([at(0, 2), at(2 + BAY_MERGE_GAP_M + 1, 14)]).length, 2);
 });

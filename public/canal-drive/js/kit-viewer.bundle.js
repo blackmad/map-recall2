@@ -18915,10 +18915,26 @@ vGrid = 0.0;
 #endif
 ${SHOP_INTERIOR_VERTEX_BODY}`
   );
+  var LINING_PUSH_M = 14;
+  var LINING_NEAR_M = 60;
+  var LINING_FAR_M = 90;
+  var LINING_PUSH = (
+    /* glsl */
+    `
+#ifdef CITY_LINING
+{
+  vec3 lining = (modelViewMatrix * vec4(position, 1.0)).xyz;
+  float liningD = max(length(lining), 0.1);
+  vec4 liningClip = projectionMatrix * vec4(lining * (1.0 + ${glslFloat2(LINING_PUSH_M)} * (1.0 - smoothstep(${glslFloat2(LINING_NEAR_M)}, ${glslFloat2(LINING_FAR_M)}, liningD)) / liningD), 1.0);
+  if (gl_Position.w > 0.0 && liningClip.w > 0.0) gl_Position.z = liningClip.z / liningClip.w * gl_Position.w;
+}
+#endif`
+  );
   var VERTEX_HIDE = (
     /* glsl */
     `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
+${LINING_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`
   );
   var fragmentDecls = (windowSdf) => (
