@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Thicker brackets under the balconies of Nassaukade 145 (2026-12-22)
+
+- **Note bf9e3654** ("balcony supports too narrow"): the timber brackets of `buildingRecipe/oudWest.ts` were 8 cm thick and are 16 cm on the panorama.
+  Of the five block faces that state this bracket only `nassau-145-152` is in the game, and only number 145 in it; the rest take it when installed.
+- **The block was blocked on triangles:** 147A had 3,034 of 3,000. Every bar of an iron guard drew a top and a bottom inside its two rails
+  (`amsterdamSchool.ts balconyRunGeometry`); without them no visible part had to go.
+
 ## Small-paned windows at the share the photos show (2026-12-22)
 
 - **Measured** (`scripts/look/small-panes.ts`, 432 photo reads with a year and a place): a grid of small panes upstairs on 45 of
@@ -20,6 +27,7 @@ biggest rows first) is read by eye for its brick, bay windows and balconies, and
 - **Fronts:** `rows` in `read-fronts.json` (`houseLine/readFronts.ts`, `?readFronts=0`). A house's own reading beats its row's. A row seen without
   bays or balconies gets none, which is most of them. The bay itself is new (`read-bay` in `facadeOrnaments.ts`): canted, first floor to eaves, brick
   with white frames between the wars, white timber before 1906, one per nine metres of front and only over whole windows.
+  1,849 photographs, one per row and the biggest rows first, are read now: 3,533 homes with bays, 4,951 with balconies, 225 with both and 19,747 with neither, of 45,020.
 - **Brick:** `look/prewarWalls.ts` (`?prewarWalls=0`). The drawn mix was hardly better than chance: brown fronts drew brown 39 % of the time (38 % of
   all fronts did), yellow ones never yellow. A row of 1906-1944 is one builder's brick and draws one swatch; older rows vary house by house.
 - **Why some streets stayed near-black:** 6,568 of the 6,578 generated row records state a front colour with no source, 2,430 of them the same `#604c41`.
@@ -51,6 +59,9 @@ David: "surprising how much we're missing the vibe, textures, colors". Three cau
   `?stockBrickRead=0`). (2) An unmeasured brick is never drawn with more chroma than a photographed one (`wallFit.ts capModelBrick`, 253 models).
   (3) Fifteen drew walls in a palette name nobody looked at: Het Veem (707193ab, "too yellow") had 65 % of its walls in the paint called
   `gold`, the Centrale Markthal was ochre and is dark red-brown. Read into `material-slot-tags.ts`, which now keeps the manifest's sizes in step.
+  (4) 126 more stated an orange or red from memory. Each was read beside its photo: 47 show another wall and take it (`READ_STATED`, keyed on
+  the stated hex, so a rebuilt model falls out), the others are red brick, have a useless photo or show another fault. This closes the
+  board's "orange sweep" of about 194 landmarks, which waited for a white reference to measure against; reading by eye needs none.
 - **Triage sheets show a model's base colour, not the measured one the game draws:** 172 of the 563 "wrong colour" flags are false alarms.
 - **Hoofdweg 458-576 (6fac7be6, "weird seam"):** the seam is real; the south end of the east wing is grey-green panels with storey-high glass
   beside a blank brick end. Budget 31,000 triangles. Not drawn: the three dark rails per window.

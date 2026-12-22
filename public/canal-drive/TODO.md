@@ -582,12 +582,6 @@ open, each checked again on main 32fb98d6e (in-game frames at the note poses, `s
   storey-high dark panes; same on Nieuwe Spiegelstraat, note e7d76eca, with a heavy white frame round them; the photo has small
   framed shop windows on a sill). The front records do not
   feed `facadeStyle` yet, so the same houses still take postwar facade extras from a grey wall prior (HISTORY 9d56fb6a).
-- **Da Costabuurt block face (face-nassau-145-152):** bf9e3654 balcony supports too narrow, landing on the white brick:
-  the timber brackets of `buildingRecipe/oudWest.ts` timberBalconyGeometry are 8 cm thick. Widening them needs the face
-  recompiled and installed (`scripts/block-face/compile.ts --face=nassau-145-152 --install`); in the cloud the compile
-  fails gate 160273/triangle-budget (3,034 of 3,000), so run it where the gate is settled. 16 cm is right (panorama 2025-06-18);
-  four more faces use the bracket (concertgebouwplein-21-29, evertsen-337-403, evertsen-405-471, leliedwars-18-24). (85ec8220 stripes and db81c580 plinth: done,
-  HISTORY 2026-12-19; both were city-chunk extras, not the face.)
 - Etnastraat (random ride 2026-12-22): thin pale lines in the verges, no ground layer at all in a strip about 2 m wide at 52.35650, 4.76719
   (`probe-transect.ts 4.76640 52.35650 4.76790 52.35650 2`, 54 m). For the ground lane.
 - Baked buildings more than about 1 km off in the polders wait at z 0 until the facade layer lists them (`liftPending`): 5 m too high on the
@@ -1066,7 +1060,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - bellamy-127-141's lean.json still records `failed`; its restaged verdict is only in `artifacts/lean-faces/bellamy-127-141/judged/`.
     - Retail-template faces on Van Baerlestraat, Ferdinand Bolstraat and Bellamystraat stay held until David rules.
   - **Landmark tone picks left:**
-    - **Orange sweep:** about 194 landmarks still draw the default or a near-default orange brick (`orange-sweep.tsv` in the landmark-r6 lane). The front pick is fixed (`landmark-front.ts`), but Nassaukerk and De Hallen take named `FRONT_OVERRIDES`, which the test pins; neither has a usable white reference, so both stay untagged. The main blocker is now the white reference: most famous fronts have only cream or weathered stone as their lightest member. A stone-referenced ratio was tested on 2026-12-02 and does not work. On one building, stone-to-white is stable across dates (1–9 %). Across buildings the CV is 11 % (0.59–0.80), in two groups: dark weathered grey stone at about 0.6 and buff sandstone at about 0.75. Choosing the group is a judgement from the same photo, so it can't be the reference. Zuiderkerk, Oude Kerk, Walloon Church, Jewish Museum, Beurs van Berlage, Rijksmuseum, Huis met de Hoofden and others stay blocked until a white member or another reference is found. One clean date only: Frascati, Schreierstoren, Wijnkopersgildehuis, Coymanshuis, West-Indisch Pakhuis, Montelbaanstoren.
+    - **Orange brick:** the sweep is done by eye (HISTORY 2026-12-22, `look/stockBrickRead.ts`). Left: models whose triage photo is useless, which keep the capped brick; begijnhof is one brick mass and should be white houses beside the brown gate.
     - **Hard-coded builder colours:** brand-bij-ca, effectenbeurs, magna-plaza and waag need their own measured tags.
     - **Krasnapolsky:** held; model its brick bays, then tag.
     - **Anne Frank House label:** sits about 26 m west and 22 m south of the house. The label comes from `landmarks.json` `extract_landmarks_614625734` `center`, while the model footprint centre is in `signature-landmarks.json`.

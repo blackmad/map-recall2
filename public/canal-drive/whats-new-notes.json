@@ -47,7 +47,7 @@
     {
       "date": "2026-12-22",
       "title": "Bay windows and balconies where they really are",
-      "text": "Bay windows, balconies and brick on streets built between 1870 and 1944 were read from photos of their rows. More than 3,000 homes gain their bay windows, about 4,000 their balconies, and invented ones are gone from nearly 15,000 others.",
+      "text": "Bay windows, balconies and brick on streets built between 1870 and 1944 were read from photos of their rows. About 3,500 homes have the bay windows and nearly 5,000 the balconies their row really has. On 19,700 others, whose photo shows neither, no invented ones appear.",
       "where": [
         4.860309,
         52.375565
@@ -134,6 +134,28 @@
           "src": "whats-new/2026-12-22-postwar-estate-after.jpg",
           "alt": "The same row in white",
           "caption": "Watergraafsmeer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "47 landmarks in their own colour",
+      "text": "The West-Indisch Huis is dark brown instead of orange. It is one of 47 hand-made buildings, with the Waldorf Astoria, Magna Plaza and the Zuiderkerk, that now have the wall colour of their street photo.",
+      "where": [
+        4.891885,
+        52.380058
+      ],
+      "images": [
+        {
+          "guard": { "target": [0.37, 0.12, 0.35, 0.6] },
+          "src": "whats-new/2026-12-22-west-indisch-huis-before.jpg",
+          "alt": "The West-Indisch Huis on Haarlemmerstraat in orange brick",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-west-indisch-huis-after.jpg",
+          "alt": "The same building in dark brown brick",
+          "caption": "After"
         }
       ]
     },
