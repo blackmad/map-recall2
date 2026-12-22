@@ -12456,5 +12456,18 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "prinsengracht-230-246": {
+  "sourceHash": "bea2a9d8af4f6a15",
+  "buildVersion": 2,
+  "bytes": 56592,
+  "triangles": 2612,
+  "lod2": {
+   "sourceHash": "bea2a9d8af4f6a15",
+   "buildVersion": 6,
+   "bytes": 17448,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

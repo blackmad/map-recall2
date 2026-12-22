@@ -6286,6 +6286,16 @@
       "version": "f23f2ea05dd40999",
       "dateSource": "asset-update"
     },
+    "keizersgracht-574-590.lod1": {
+      "updatedAt": "2026-12-22T20:20:08.827Z",
+      "version": "2b0c1b846ab15535",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-574-590.lod2": {
+      "updatedAt": "2026-12-22T20:20:12.331Z",
+      "version": "f59b9232853de287",
+      "dateSource": "asset-update"
+    },
     "keizersgrachtkerk": {
       "updatedAt": "2026-12-01T21:06:58.173Z",
       "version": "096f85959e2ed030",
@@ -10386,6 +10396,11 @@
       "version": "f10f8f057d32fb9f",
       "dateSource": "asset-update"
     },
+    "prinsengracht-230-246": {
+      "updatedAt": "2026-12-22T20:24:53.443Z",
+      "version": "bea2a9d8af4f6a15",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-318-332": {
       "updatedAt": "2026-12-22T16:55:03.751Z",
       "version": "3375f8e5b5eb30a6",
@@ -10404,6 +10419,16 @@
     "prinsengracht-336-350": {
       "updatedAt": "2026-12-22T20:13:19.411Z",
       "version": "52b452c98135f33e",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-336-350.lod1": {
+      "updatedAt": "2026-12-22T20:20:08.607Z",
+      "version": "29ca89f7c9ed41c2",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-336-350.lod2": {
+      "updatedAt": "2026-12-22T20:20:11.035Z",
+      "version": "a2dd4b8a7cd6cf27",
       "dateSource": "asset-update"
     },
     "prinsengracht-375-411": {
@@ -10509,6 +10534,16 @@
     "prinsengracht-646-652-vijzelgracht-1-7": {
       "updatedAt": "2026-12-22T20:06:46.711Z",
       "version": "c09c52760bcd880e",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-646-652-vijzelgracht-1-7.lod1": {
+      "updatedAt": "2026-12-22T20:20:08.459Z",
+      "version": "948c908734fec2f6",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-646-652-vijzelgracht-1-7.lod2": {
+      "updatedAt": "2026-12-22T20:20:09.699Z",
+      "version": "5a311cba1a40b0ee",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807": {
