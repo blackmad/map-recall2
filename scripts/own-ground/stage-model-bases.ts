@@ -5,7 +5,7 @@
 // that clears the walls without leaving others hanging. Every other model stays where it is.
 //   npm run stage:model-bases            writes src/canalRecall/ownGround/modelBases.json, prints the distribution before and after
 //   npm run check:model-bases            exits 1 when the file is stale or a named model stands in the ground
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { a10Ring, inRingLL } from './levels/ringCells.ts';
@@ -22,6 +22,7 @@ const NAMED = [
   { id: 'nieuwe-herengracht-181-235', note: 'east-west 7-pand row (45 m wide); 79 % under ground when lengthMetres alone gated slope' },
   { id: 'epen-hobbemakade', note: 'anchor 65 m from centroid; 70 % of walls under ground before lift' },
   { id: 'lammers-amsteldijk-noord', note: 'anchor 54 m from centroid; 60 % of walls under ground before sloped lift' },
+  { id: 'hart-museum', note: 'no outline in its record, so never measured until 2026-12-22 (like 236 others); 80 % of walls under ground' },
   { id: 'de-duif', note: '65 % of walls under ground; discrete quantile search missed the 0.18 m lift' },
 ];
 
@@ -29,12 +30,30 @@ const read = async (p: string) => { const b = readFileSync(`public/data/extracts
 const store = new GroundStore(read, { parks: true, roads: true, rails: true });
 await store.init();
 const ring = a10Ring(), specs = (JSON.parse(readFileSync('src/canalRecall/landmarks/manualCatalogue.json', 'utf8')) as Spec[]).filter(s => !s.chunkPands);
+/** The rings of the buildings a model replaces, for a model whose record has no outline of its own: from the building tiles around its anchor. */
+const TILES = 'public/data/extracts/amsterdam/building-tiles/14', N = 2 ** 14, tiles = new Map<string, Map<string, V[][]>>();
+function tileRings(s: Spec, [lng, lat]: V): V[][] {
+  const want = new Set((s.suppressOsmIds ?? []).filter(id => !id.startsWith('passage:'))), out = new Map<string, V[][]>();
+  if (!want.size) return [];
+  const tx = Math.floor((lng + 180) / 360 * N), ty = Math.floor((1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * N);
+  for (let x = tx - 1; x <= tx + 1; x++) for (let y = ty - 1; y <= ty + 1; y++) {
+    const key = `${x}/${y}`;
+    if (!tiles.has(key)) {
+      const file = `${TILES}/${key}.geojson.gz`, by = new Map<string, V[][]>();
+      if (existsSync(file)) for (const f of JSON.parse(gunzipSync(readFileSync(file)).toString()).features) by.set(String(f.properties.id ?? f.id), (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).map((p: V[][]) => p[0]));
+      tiles.set(key, by);
+    }
+    // A building over a tile's edge is whole in both.
+    for (const [id, r] of tiles.get(key)!) if (want.has(id)) out.set(id, r);
+  }
+  return [...out.values()].flat();
+}
 interface Group { anchor: V; pands: number; len: number; b0: number; pts: [number, number, number][] }
 const groups = new Map<string, Group>(); let bare = 0;
 for (const s of specs) {
   const anchor = s.surveyed?.anchor ?? s.footprint.centre, g = s.buildingFootprint;
   if (!inRingLL(anchor, ring)) continue;
-  const polys: V[][] = g?.type === 'MultiPolygon' ? (g.coordinates as V[][][]).map(p => p[0]) : g?.type === 'Polygon' ? [(g.coordinates as V[][])[0]] : [];
+  const polys: V[][] = g?.type === 'MultiPolygon' ? (g.coordinates as V[][][]).map(p => p[0]) : g?.type === 'Polygon' ? [(g.coordinates as V[][])[0]] : tileRings(s, anchor);
   if (!polys.length) { bare++; continue; }
   const [x, y] = toLocal(...anchor), rings = polys.map(r => r.map(q => toLocal(q[0], q[1]) as V)), all = [[x, y] as V, ...rings.flat()];
   await store.ensureRelief([Math.min(...all.map(p => p[0])) - 20, Math.min(...all.map(p => p[1])) - 20, Math.max(...all.map(p => p[0])) + 20, Math.max(...all.map(p => p[1])) + 20]);
@@ -53,7 +72,7 @@ for (const s of specs) {
   }
   if (pts.length < 8) { bare++; continue; }
   // By id: the two halves of the Hoofdweg block share one anchor. Use the longer footprint axis so east-west rows qualify.
-  groups.set(s.id, { anchor, pands: s.suppressOsmIds?.length ?? 1, len: Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0), b0, pts });
+  groups.set(s.id, { anchor, pands: g ? s.suppressOsmIds?.length ?? 1 : 1 /* the tiles do not say that it is a row: no slope for a tower */, len: Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0), b0, pts });
 }
 /** Share of the walls the ground stands over DEEP_M above the floor (buried), and as far under it (hanging). */
 const shares = (over: number[]): [number, number] => [over.filter(v => v > DEEP_M).length / over.length, over.filter(v => v < -DEEP_M).length / over.length];
