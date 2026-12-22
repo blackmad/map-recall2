@@ -32,6 +32,11 @@ export { ExtraSink, hash01, chanceFor } from './facadeExtraCore.js';
 export type { V3, FlatTri, WallFrame, ExtraContext, RoofContext, WallComponent, RoofComponent, Chance } from './facadeExtraCore.js';
 export { ORNAMENT_COMPONENTS } from './facadeOrnaments.js';
 
+/** A railing's bar and a balcony door's frame, m. The city drops a part narrower than two pixels bit by bit and wholly at
+ *  one (look/thinFade.ts): the 2 cm bars this had were dotted from 7 m and gone at 14 m on a 900 px screen, so every balcony on a new street
+ *  was a bare shelf with a dashed line over it (random ride 8, Zwanebloemlaan, 2026-12-22). 4 cm, and the extras' own limits, hold to 28 m. */
+const BAR = .04;
+
 /** A compact balcony assembly repeats on one real opening axis, never an alternating wall fraction. */
 export function openBalconyStack(c: ExtraContext, s: ExtraSink, depth = .85): void {
   if (!c.layout.storeys || c.recipe?.facadeAssembly && c.assemblyOwner === false) return;
@@ -86,20 +91,24 @@ export function openBalconyStack(c: ExtraContext, s: ExtraSink, depth = .85): vo
     const glass = Math.min(opening.z0 + .008, opening.z1 - .04);
     if (glass > deck + .05) {
       const l = opening.x - opening.hw, right = opening.x + opening.hw, frame = c.recipe?.frameHex ?? WHITE;
-      s.strip(c.f, l + .015, right - .015, .012, deck + .035, glass, GLASS, .006);
-      s.strip(c.f, l - .015, l + .015, .018, deck + .025, glass, frame, .01);
-      s.strip(c.f, right - .015, right + .015, .018, deck + .025, glass, frame, .01);
-      if (divided) s.strip(c.f, opening.x - .015, opening.x + .015, .02, deck + .035, glass, frame, .01);
+      // Flat faces, two triangles each: a ledge 1 cm deep on a pane shows nobody anything, and what it cost buys the side bars.
+      const flat = (from: number, to: number, out: number, z0: number, hex: string) => s.slope(c.f, from, to, out, out, glass, z0, hex);
+      // Only a stated frame gets its two sides: unstated they were white beside the window's own blue, grey or green one.
+      const sides = c.recipe?.frameHex ? BAR / 2 : 0;
+      flat(l + sides, right - sides, .012, deck + .035, GLASS);
+      if (sides) for (const x of [l, right]) flat(x - sides, x + sides, .018, deck + .025, frame);
+      if (divided) flat(opening.x - BAR / 2, opening.x + BAR / 2, .02, deck + .035, frame);
     }
-    s.strip(c.f, a0, a1, depth - .02, rail, rail + .04, railHex, .025);
+    s.strip(c.f, a0, a1, depth - .02, rail - .02, rail + .04, railHex, .04);
     for (let i = 0; i < 8; i++) {
-      const x = a0 + .035 + (a1 - a0 - .07) * i / 7;
-      // A front-facing flat bar needs two triangles; eight fine bars cost the old four solids.
-      s.slope(c.f, x - .010, x + .010, depth - .02, depth - .02, rail + .02, deck, railHex);
+      const x = a0 + BAR / 2 + (a1 - a0 - BAR) * i / 7;
+      // A front-facing flat bar needs two triangles; eight bars cost the old four solids.
+      s.slope(c.f, x - BAR / 2, x + BAR / 2, depth - .02, depth - .02, rail + .02, deck, railHex);
     }
     for (const [x, sign] of [[a0, -1], [a1, 1]] as const) {
       const side = { x0: c.f.x0 + c.f.ux * x, y0: c.f.y0 + c.f.uy * x, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth };
-      s.strip(side, .02, depth - .02, .015, rail, rail + .04, railHex, .025);
+      s.strip(side, .02, depth - .02, .02, rail - .02, rail + .04, railHex, .04);
+      for (const t of [1 / 3, 2 / 3]) s.slope(side, depth * t - BAR / 2, depth * t + BAR / 2, .02, .02, rail + .02, deck, railHex);
     }
     s.commit();
   }

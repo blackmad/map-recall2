@@ -17468,6 +17468,8 @@ float cityContactShade() {
   ];
   var THIN_FADE_FROM_PX = 1;
   var THIN_FADE_TO_PX = 2;
+  var THIN_FADE_EXTRAS_FROM_PX = 0.5;
+  var THIN_FADE_EXTRAS_TO_PX = 1;
   var THIN_TRIM_DEPTH_BIAS = 4e-6;
   var f4 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
   var v32 = (rgb2) => `vec3(${rgb2.map((c) => (c / 255).toFixed(4)).join(", ")})`;
@@ -17498,7 +17500,10 @@ ${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f4(k.id + 0.5)}) return ${v32(k.rgb
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
-  float thinCover = clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  bool thinExtra = vThinClass > ${f4(THIN_CLASS.frontage - 0.5)} && vThinClass < ${f4(THIN_CLASS.extrasOther + 0.5)};
+  float thinCover = thinExtra
+    ? clamp((thinPx - ${f4(THIN_FADE_EXTRAS_FROM_PX)}) / ${f4(THIN_FADE_EXTRAS_TO_PX - THIN_FADE_EXTRAS_FROM_PX)}, 0.0, 1.0)
+    : clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
   if (thinCover < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= thinCover) discard;
 }
 #endif
@@ -20679,6 +20684,7 @@ ${HIGHLIGHT_GLSL}`
   var POSTWAR_COMPONENT_IDS = new Set(POSTWAR_COMPONENTS.map((c) => c.id));
 
   // src/canalRecall/facadeExtras.ts
+  var BAR = 0.04;
   function openBalconyStack(c, s, depth = 0.85) {
     if (!c.layout.storeys || c.recipe?.facadeAssembly && c.assemblyOwner === false) return;
     const joint = c.recipe?.facadeAssembly === "stacked-open-balcony";
@@ -20727,19 +20733,21 @@ ${HIGHLIGHT_GLSL}`
       const glass = Math.min(opening2.z0 + 8e-3, opening2.z1 - 0.04);
       if (glass > deck + 0.05) {
         const l = opening2.x - opening2.hw, right = opening2.x + opening2.hw, frame = c.recipe?.frameHex ?? WHITE2;
-        s.strip(c.f, l + 0.015, right - 0.015, 0.012, deck + 0.035, glass, GLASS3, 6e-3);
-        s.strip(c.f, l - 0.015, l + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
-        s.strip(c.f, right - 0.015, right + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
-        if (divided) s.strip(c.f, opening2.x - 0.015, opening2.x + 0.015, 0.02, deck + 0.035, glass, frame, 0.01);
+        const flat = (from, to, out, z0, hex3) => s.slope(c.f, from, to, out, out, glass, z0, hex3);
+        const sides = c.recipe?.frameHex ? BAR / 2 : 0;
+        flat(l + sides, right - sides, 0.012, deck + 0.035, GLASS3);
+        if (sides) for (const x of [l, right]) flat(x - sides, x + sides, 0.018, deck + 0.025, frame);
+        if (divided) flat(opening2.x - BAR / 2, opening2.x + BAR / 2, 0.02, deck + 0.035, frame);
       }
-      s.strip(c.f, a0, a1, depth - 0.02, rail3, rail3 + 0.04, railHex, 0.025);
+      s.strip(c.f, a0, a1, depth - 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
       for (let i = 0; i < 8; i++) {
-        const x = a0 + 0.035 + (a1 - a0 - 0.07) * i / 7;
-        s.slope(c.f, x - 0.01, x + 0.01, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
+        const x = a0 + BAR / 2 + (a1 - a0 - BAR) * i / 7;
+        s.slope(c.f, x - BAR / 2, x + BAR / 2, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
       }
       for (const [x, sign] of [[a0, -1], [a1, 1]]) {
         const side = { x0: c.f.x0 + c.f.ux * x, y0: c.f.y0 + c.f.uy * x, ux: c.f.nx, uy: c.f.ny, nx: c.f.ux * sign, ny: c.f.uy * sign, len: depth };
-        s.strip(side, 0.02, depth - 0.02, 0.015, rail3, rail3 + 0.04, railHex, 0.025);
+        s.strip(side, 0.02, depth - 0.02, 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
+        for (const t of [1 / 3, 2 / 3]) s.slope(side, depth * t - BAR / 2, depth * t + BAR / 2, 0.02, 0.02, rail3 + 0.02, deck, railHex);
       }
       s.commit();
     }
