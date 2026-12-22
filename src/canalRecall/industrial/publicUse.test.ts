@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { gunzipSync } from 'node:zlib';
 import path from 'node:path';
 import { isPublicUse, type PublicUseFacts } from './publicUse.ts';
 import type { IndustrialTable } from './industrialTable.ts';
@@ -63,4 +64,18 @@ test('no flower box, balcony or roof garden on an office, whatever its dice; a h
   assert.ok(house.has('flower-boxes') && house.has('roof-garden'), [...house].join());
   assert.deepEqual([...work].filter(id => HOME_EXTRAS.has(id)), []);
   assert.ok(work.has('ac-units'), 'the plant on the roof stays');
+});
+
+// Random ride of 2026-12-22, Ankerweg: the pieces of one office (`part:`, `passage:`, `tower:`) that start above the
+// street or are too small alone stood as flats with front doors beside its office pieces. 184 buildings, 399 pieces.
+const EXTRACT = new URL('../../../public/data/extracts/amsterdam', import.meta.url).pathname;
+test('a building drawn in pieces has one use: no office piece beside a piece drawn as homes', () => {
+  const of = new Map<string, string[]>();
+  for (const x of fs.readdirSync(`${EXTRACT}/building-tiles/14`)) for (const file of fs.readdirSync(`${EXTRACT}/building-tiles/14/${x}`)) {
+    for (const m of gunzipSync(fs.readFileSync(`${EXTRACT}/building-tiles/14/${x}/${file}`)).toString().matchAll(/"id":\s*"((?:part|passage|tower):NL\.IMBAG\.Pand\.(\d{16})[^"]*)"/g)) (of.get(m[2]) ?? of.set(m[2], []).get(m[2])!).push(m[1]);
+  }
+  assert.ok(of.size > 100, `${of.size} buildings in pieces`);
+  const { ids } = JSON.parse(fs.readFileSync(`${EXTRACT}/industrial-buildings.json`, 'utf8')) as { ids: Record<string, string> };
+  assert.equal(ids['part:NL.IMBAG.Pand.0363100012255036:0c'], 'office');
+  assert.deepEqual([...of.values()].filter(list => list.some(id => ids[id] === 'office') && list.some(id => !ids[id])).map(list => list[0]), []);
 });
