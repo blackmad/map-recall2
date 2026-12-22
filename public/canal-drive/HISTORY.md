@@ -11,6 +11,8 @@
 - **`bankFacing` is new, on by default** (`levels/slopePaving.ts`): paving the survey marks `op_talud` (`fetch-bgt-slopes.ts`; 1,174 banks) takes its material from
   the PDOK air photo (`tone-bank-facings.ts`): 810 weathered stone, 23 green, 28 in shade (drawn as stone), 313 truly pale and kept. A motorway's shoulder and
   median (survey classes berm and island only) are asphalt, and a bare deck top is toned toward the road.
+- **Phones** use a coarser cut (`SETTLE_TOUCH`): the desktop's cuts cost the phone cell 30 to 55 % more triangles, found by the detail-level test. Pieces are 5 m at
+  a border and a hidden one sinks whole: 4 to 6 % more triangles, 87 to 93 % less ground through its cover (five cells). Desktop: 2 to 10 % more triangles.
 - **Tried and dropped:** calling every paved face on a slope a bank (grass cut into cycle paths); brown brick for stone (it read as a brick floor); all paving
   within 9 m of a motorway (footpaths and a plaza turned to asphalt).
 - **City count, before -> after:** lower ground through its cover 677,355 -> 50,993 m2; pale paving on green or stone banks 199,641 -> 0 m2.
