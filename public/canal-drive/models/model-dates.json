@@ -4137,8 +4137,8 @@
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-165.lod1": {
-      "updatedAt": "2026-12-22T19:55:47.212Z",
-      "version": "de912ee33eb7d86a",
+      "updatedAt": "2026-12-22T20:02:57.448Z",
+      "version": "76d27c31f97f402d",
       "dateSource": "asset-update"
     },
     "haarlemmerstraat-165.lod2": {
@@ -13439,6 +13439,21 @@
     "waterdraagster-bellamyplein.lod2": {
       "updatedAt": "2026-11-07T14:08:58.198Z",
       "version": "b8cad9deea765b86",
+      "dateSource": "asset-update"
+    },
+    "waterlooplein-131": {
+      "updatedAt": "2026-12-22T21:27:22.244Z",
+      "version": "de9eedf0a3680446",
+      "dateSource": "asset-update"
+    },
+    "waterlooplein-131.lod1": {
+      "updatedAt": "2026-12-22T21:25:06.196Z",
+      "version": "f17e4bfce4170fbb",
+      "dateSource": "asset-update"
+    },
+    "waterlooplein-131.lod2": {
+      "updatedAt": "2026-12-22T21:25:07.252Z",
+      "version": "3c808c3586159ae4",
       "dateSource": "asset-update"
     },
     "watertoren-amstelveenseweg": {

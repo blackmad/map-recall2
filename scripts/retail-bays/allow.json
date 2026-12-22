@@ -1069,6 +1069,11 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "waterlooplein-131": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Waterlooplein 129-131 and Jodenbreestraat 96 (2026-12-22): Screaming Beans' corner on two streets, Ekoplaza's glass wall and Kruidvat's six bays are open and draw as live tenants with one door each street; the flats' porch, the games room, the loading bay and the cash machines are the building's own."
+    },
     "sarphatistraat-141": {
       "mode": "open",
       "kind": "mixed-block",

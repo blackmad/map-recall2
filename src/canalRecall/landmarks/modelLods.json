@@ -12280,5 +12280,19 @@
    "bytes": 15664,
    "triangles": 572
   }
+ },
+ "waterlooplein-131": {
+  "sourceHash": "de9eedf0a3680446",
+  "buildVersion": 3,
+  "bytes": 129380,
+  "triangles": 7429,
+  "far": true,
+  "lod2": {
+   "sourceHash": "de9eedf0a3680446",
+   "buildVersion": 6,
+   "bytes": 15596,
+   "triangles": 699,
+   "cap": 700
+  }
  }
 }

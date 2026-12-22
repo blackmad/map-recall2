@@ -55,6 +55,15 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'doner', word: 'UFUK' } },
   { note: 'evertsen-52-66', place: 'Jan Evertsenstraat 58 (Akdeniz Reizen)', pand: P('012134101'), why: 'panoramas 2024-12-06 and 2025-09-26: the board on the canopy reads Akdeniz Reizen; the pand had no row and drew the vacant front',
     row: { template: 'travelAgency', word: 'AKDENIZ REIZEN', at: [4.855841, 52.371146] } },
+  { note: 'big-stores-20261222d', place: 'Waterlooplein 129-131 / Jodenbreestraat 96', pand: P('012171991'), why: "Ekoplaza (131) and Screaming Beans (129, square and round the corner) are lettered on the panoramas of 2025-06-19, Kruidvat along the whole Jodenbreestraat front on those of 2025-01-08 and 2025-06-17; opening-hours listings of December 2026 still hold Ekoplaza and Kruidvat there. Stretches as measured; the flats' porch and the cash machines left out",
+    row: { template: 'supermarket', word: '@ekoplaza', at: [4.902283, 52.368496] },
+    layout: [
+      { template: 'supermarket', word: '@ekoplaza', s: [4.902194, 52.368533, 4.902372, 52.368459] },
+      { template: 'coffeeBar', word: 'SCREAMING BEANS', s: [4.902029, 52.368601, 4.902111, 52.368567] },
+      { template: 'coffeeBar', word: 'SCREAMING BEANS', s: [4.902127, 52.368693, 4.902028, 52.368605] },
+      // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
+      { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
+    ] },
   { note: 'big-stores-20261222c', place: 'Sarphatistraat 131-141', pand: P('012170471'), why: "Albert Heijn (141K) has its own page on the chain's site (store 1009, 22 December 2026); StudiJob (131-A) and UvA / HvA Job Service (131-B) are lettered on the panoramas of 2025-06-19. Stretches as measured there, the flats' hall and bicycle doors between them left out",
     row: { template: 'ah', word: '', at: [4.912396, 52.362233] },
     layout: [

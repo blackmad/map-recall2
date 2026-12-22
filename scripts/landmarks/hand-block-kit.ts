@@ -129,7 +129,7 @@ export type RetailBayOpts = {
    *  fascia; empty: no sign and no fascia here (the shop's name hangs on another bay). */
   signs?: SignSlots;
   /** How far the shopfront stands behind the pand's outline (an arcade): its business is then looked for that much further out. */
-  setbackM?: number;
+  setbackM?: number; pavementM?: number;
   door?: false;
 };
 /** The bay's default void depth (m); the contract's RETAIL_BAY_DEFAULT_DEPTH_M (src/canalRecall/retailBays/types.ts). */
@@ -160,7 +160,7 @@ export type CutRetailBay = {
   depthM: number; askedDepthM: number;
   /** The colour of the wall band the bay is cut in (the pui paint the model draws around it). */
   wallCol: Col;
-  paint?: string; storeys?: 1 | 2; canopySoffitM?: number; signs?: SignSlots; setbackM?: number; /** The photos show glass and no way in (retailBays/types.ts). */ door?: false;
+  paint?: string; storeys?: 1 | 2; canopySoffitM?: number; signs?: SignSlots; setbackM?: number; /** The pavement before the bay over the model's zero (retailBays/types.ts). */ pavementM?: number; /** The photos show glass and no way in (retailBays/types.ts). */ door?: false;
 };
 let RETAIL_BAYS: CutRetailBay[] = [];
 /** The bays cut since the last call, in cut order; clears the collector (one model per build). */
@@ -188,7 +188,7 @@ export function faceRetailBay(b: BuildingTools, F: Face, t0: number, t1: number,
     ...(opts.paint ? {paint: opts.paint} : {}), ...(opts.storeys ? {storeys: opts.storeys} : {}),
     ...(opts.canopySoffitM !== undefined ? {canopySoffitM: opts.canopySoffitM} : {}),
     ...(opts.signs ? {signs: opts.signs} : {}),
-    ...(opts.setbackM ? {setbackM: opts.setbackM} : {}),
+    ...(opts.setbackM ? {setbackM: opts.setbackM} : {}), ...(opts.pavementM ? {pavementM: opts.pavementM} : {}),
     ...(opts.door === false ? {door: opts.door} : {}),
   };
   RETAIL_BAYS.push(bay);

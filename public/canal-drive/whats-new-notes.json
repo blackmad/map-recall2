@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "The flats over Ekoplaza on the Waterlooplein",
+      "text": "The big block between the Waterlooplein and the Jodenbreestraat has its white panels, six-sided windows and roof hoists now, with Screaming Beans, Ekoplaza and Kruidvat open below.",
+      "where": [
+        4.9022,
+        52.3685
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-waterlooplein-corner-before.jpg",
+          "alt": "A plain red brick block with even rows of windows on the corner of a square",
+          "caption": "Waterlooplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-waterlooplein-corner-after.jpg",
+          "alt": "The same corner with white window panels in grey frames, six-sided windows and concrete hoists on the roof",
+          "caption": "Waterlooplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-waterlooplein-joden-before.jpg",
+          "alt": "A flat brick wall over a wide row of dark and red shop windows",
+          "caption": "Jodenbreestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-waterlooplein-joden-after.jpg",
+          "alt": "A dark shop floor with six Kruidvat windows under brick and white-panelled flats",
+          "caption": "Jodenbreestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Rounded windows on the Sarphatistraat",
       "text": "The grey building with Albert Heijn has its long rounded windows and balconies now, above the shop, the bicycle store and the job agency on the ground floor.",
       "where": [

@@ -22,10 +22,12 @@ const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number
   decathlon: {file: 'decathlon.png', ink: (r, g, b) => Math.max(r, g, b) < 90},
   mediamarkt: {file: 'mediamarkt.png', ink: () => true},
   kfc: {file: 'kfc.png', ink: () => true},
+  kruidvat: {file: 'kruidvat.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
+  ekoplaza: {file: 'ekoplaza.png', ink: (r, g, b) => g < 80 && b > 90}, 'ekoplaza-leaf': {file: 'ekoplaza.png', ink: (r, g) => g > r},
 };
 
 /** `stacked`: one letter under the other, for an upright sign. */
-const WORDS: Record<string, string | {text: string; font?: string; stacked?: true}> = {'de-opgang': 'De Opgang', passage: 'Passage', 'albert-heijn': 'Albert Heijn', wework: {text: 'wework', font: 'DejaVu Serif'}, 'snack-corner': 'Snack Corner', become: {text: 'BECOME', stacked: true}, yoga: {text: 'YOGA', stacked: true}};
+const WORDS: Record<string, string | {text: string; font?: string; stacked?: true}> = {'de-opgang': 'De Opgang', passage: 'Passage', 'albert-heijn': 'Albert Heijn', wework: {text: 'wework', font: 'DejaVu Serif'}, 'snack-corner': 'Snack Corner', 'screaming-beans': 'SCREAMING BEANS', become: {text: 'BECOME', stacked: true}, yoga: {text: 'YOGA', stacked: true}};
 
 const wordSvg = (word: string, font: string, weight: number, stacked: boolean) => {
   const text = (x: number, y: number, t: string, anchor = 'start') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${font}" font-weight="${weight}" font-size="110">${t}</text>`;

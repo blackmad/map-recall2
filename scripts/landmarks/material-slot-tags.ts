@@ -3580,6 +3580,21 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     slate: {slot: 'bitumen', measured: '#6b6760', why: 'flat gravel roofs (PDOK orthophoto)'},
     glass: {slot: 'glass', why: 'windows'},
   },
+  // Waterlooplein 129-165: crops w01-305, w02-34, w03-214 of waterlooplein-131-inventory.json
+  'waterlooplein-131': {
+    brick: {slot: 'brick', measured: '#77493d', why: 'the red-brown brick (w03-214 in shade #6e4a42, w02-34 sunlit #8a5143)'},
+    stone: {slot: 'paint', measured: '#eceae3', why: 'palette name only: white window frames, panels, bands and shop glazing'},
+    concrete: {slot: 'paint', measured: '#9b9c98', why: 'palette name only: the grey concrete frames, piers and hoists, aluminium shop glazing'},
+    sandstone: {slot: 'paint', measured: '#4a4e52', why: 'palette name only: the dark slate of the shop floor'},
+    copper: {slot: 'paint', measured: '#25272a', why: 'palette name only: black doors, the open loading bay'},
+    red: {slot: 'paint', measured: '#d62a2c', why: 'Kruidvat red on its closed window (w01-305)'},
+    pink: {slot: 'paint', measured: '#5b2c66', why: 'palette name only: the purple strip across the supermarket glass (w03-214)'},
+    gold: {slot: 'paint', measured: '#f2c21a', why: 'palette name only: the yellow cash machines (w02-34)'},
+    ochre: {slot: 'paint', measured: '#9477b5', why: 'palette name only: the lilac posters under the railing (w01-305)'},
+    blue: {slot: 'paint', measured: '#2b3350', why: 'the dark blue letter boxes (w02-34)'},
+    slate: {slot: 'bitumen', measured: '#6b6864', why: 'flat roofs (PDOK orthophoto)'},
+    glass: {slot: 'glass', why: 'windows'},
+  },
   // Sarphatistraat 131-141: crops w01-162 of sarphatistraat-141-inventory.json
   'sarphatistraat-141': {
     stone: {slot: 'stone', measured: '#8d8c89', why: 'the grey fine-grained concrete panels (2025-06-19 in shade #7b7a78, sunlit #b3aea4; 2021-12-31 overcast)'},

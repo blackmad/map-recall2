@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Waterlooplein 131: the flats over Ekoplaza and Kruidvat (2026-12-22)
+
+- **The 1966 block between the Waterlooplein and the Jodenbreestraat** (BAG 0363100012171991, 32 x 43 m) drew as a flat brick block.
+  `waterlooplein-131-builder.ts` draws its three street fronts from panoramas of 2020 to 2025: grey concrete frames full of white panels and glass, tall,
+  square, boxed and six-sided windows, the A-shaped hoists, the zigzag top floor, the studio over the Jodenbreestraat and the shops. About 21,000
+  triangles. Inferred: the yard, the top floor's windows, the depth of the porch and the loading bay.
+- **Two streets, two heights.** The Jodenbreestraat lies 1.5 m above the square, and a shop bay counted its sill from the model's zero, so Kruidvat would
+  have stood on a 1.5 m wall without a door. A bay can now say `pavementM`, the height of the pavement before it.
+- **Tenants** (`shopNoteFixes.ts` big-stores-20261222d): Ekoplaza, Screaming Beans on both sides of the corner, Kruidvat along the whole Jodenbreestraat.
+  A unit without a word is taken for the pand's own row, so Kruidvat first drew as a second Ekoplaza: write `@kruidvat`.
+
 ## Sarphatistraat 131-141: long rounded windows over Albert Heijn (2026-12-22)
 
 - **The 2001 flats on the Sarphatistraat** (BAG 0363100012170471, 54.7 m) drew as a dark brick office block. `sarphatistraat-141-builder.ts` draws the
