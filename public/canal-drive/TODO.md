@@ -809,8 +809,10 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   shutter that is always down in photos, crude cartouches); Stubbe's graffiti and serif ridge lettering not drawn, and its
   orientation is uncertain between the 2023 and 2024 panoramas. Group 3 (2026-12-17): Soundgarden and the Food Center gate done. Soundgarden has no street
   sign in any photo, so the model draws none (the gold SOUNDGARDEN fascia was the template's invention; ask David if he
-  wants lettering anyway); the gate's canopy depth and column grid are inferred. Left: Ten Katestraat 73-99 around the De Hallen
-  entrance draws brown brick, the photo is charcoal (house colours, not the market kit), Dominicuskerk NW/NE walls not re-read (Spuistraat side and transept
+  wants lettering anyway); the gate's canopy depth and column grid are inferred. Street markets not placed because no photo
+  shows a stall (2026-12-22): Stadionplein, Ganzenhoef, Minervaplein, zuiderMRKT. Westerstraat's rows stand back to back facing the street; the 2019 and
+  2023 panoramas hint at a middle aisle in places, unsettled. Lindengracht's layout is inferred (no Saturday photo). Left: five buildings with a
+  passage that straddle a map-tile edge still have no year on one side (`splitPands.ts`, 2026-12-22), Dominicuskerk NW/NE walls not re-read (Spuistraat side and transept
   done 2026-12-17; brick banding, trefoil heads, clerestory openwork still beyond the kit), Mr. Blou done 2026-12-17 (words stay level on the arch; hand-painted face, mascot eye white and
   chalk menu text not drawn). The Hirschgebouw Apple/AH fit was checked in a game frame: it draws. Group 4: OLVG West entrance
   done 2026-12-17 (courtyard wings and towers inferred, no photo; open bike-parking floor drawn as a dark band); the

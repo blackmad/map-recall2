@@ -4,6 +4,7 @@
  * imports so the leaf modules (genericFacades, roofMesh, threeBuildingFeatures, threeBuildingMesh) can read it without
  * pulling the decorator in. Absent (flag off, a one-pand segment, a pand in no segment): every reader behaves as before.
  */
+import { wholePandId } from '../splitPands.js';
 export interface DesignUnitDraw {
   /** The segment's seed: every per-building prior hashes on it instead of the pand id. */
   seed: string;
@@ -77,8 +78,8 @@ export function segmentBayM(moduleM: number, nominalM: number): number {
   return moduleM / Math.max(1, Math.round(moduleM / nominalM));
 }
 
-/** The id every per-building prior hashes on: the segment seed for a segment member, else the pand id. */
+/** The id every per-building prior hashes on: the segment seed for a segment member, else the pand id (a piece's: its building's). */
 export function seedIdOf(p: Record<string, unknown> | null | undefined): string {
   const d = p?.designUnit as { seed?: unknown } | undefined;
-  return d && typeof d.seed === 'string' && d.seed ? d.seed : String(p?.id ?? '');
+  return d && typeof d.seed === 'string' && d.seed ? d.seed : wholePandId(p);
 }

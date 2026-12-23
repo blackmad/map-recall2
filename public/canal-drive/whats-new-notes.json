@@ -1977,6 +1977,139 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Buildings you ride through are one building again",
+      "text": "Where a street or path runs through a building, the game drew each part of it in a colour of its own: 312 buildings had two or more. They are one building now, with the right age and roof, and 165 of the newer ones have the wall colour of their street photo. The flats on Kattenburg are white, as they should be.",
+      "where": [
+        4.911505,
+        52.382069
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-split-buildings-kattenburg-before.jpg",
+          "alt": "A long block of flats in white, black, grey and dark red pieces around the cycle path",
+          "caption": "Kattenburg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-split-buildings-kattenburg-after.jpg",
+          "alt": "The same block all in white, with the cycle path running under it",
+          "caption": "Kattenburg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-split-buildings-hogendorp-before.jpg",
+          "alt": "A block over a street, each side in another colour",
+          "caption": "Van Hogendorpstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-split-buildings-hogendorp-after.jpg",
+          "alt": "The same block in one colour",
+          "caption": "Van Hogendorpstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The sheds on Waterlooplein, and markets in Reigersbos, Osdorp and Weesp",
+      "text": "The 28 market sheds on Waterlooplein were plain grey walls. They are now ribbed bronze-green boxes, and seven stand open with coats or books. Three more markets have come out too: 74 stalls through the Reigersbos shopping street, a long row on Tussen Meer in Osdorp, and a small one by the church in Weesp.",
+      "where": [
+        4.90122,
+        52.36875
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-more-markets-sheds-before.jpg",
+          "alt": "A long plain grey wall on the square",
+          "caption": "Waterlooplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-sheds-after.jpg",
+          "alt": "The same sheds in ribbed bronze-green steel, one open with coats and one with books",
+          "caption": "Waterlooplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-tussenmeer-before.jpg",
+          "alt": "The cycle path past the shops of Tussen Meer",
+          "caption": "Tussen Meer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-tussenmeer-after.jpg",
+          "alt": "Cheese and clothes stalls in a long row beside the same path",
+          "caption": "Tussen Meer — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-reigersbos-before.jpg",
+          "alt": "The empty shopping street under the metro bridge",
+          "caption": "Reigersbos — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-more-markets-reigersbos-after.jpg",
+          "alt": "Stalls with hats, bags and clothes on both sides of the cycle path",
+          "caption": "Reigersbos — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Twelve more street markets",
+      "text": "Markets now stand on Nieuwmarkt, Waterlooplein, Spui, Haarlemmerplein, Van der Pekstraat, Plein '40-'45, Buikslotermeerplein, Anton de Komplein, Van Eesterenlaan, Amstelveld, Lambertus Zijlplein and at Kraaiennest, and the Noordermarkt fills its whole square. The rows stand where aerial photos show them on market days. Look for the long fruit wagon on Nieuwmarkt, the book stalls on the Spui, the plants on the Amstelveld and the second-hand tables on Waterlooplein.",
+      "where": [
+        4.90015,
+        52.37259
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-square-markets-nieuwmarkt-before.jpg",
+          "alt": "An empty Nieuwmarkt in front of canal houses",
+          "caption": "Nieuwmarkt — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-nieuwmarkt-after.jpg",
+          "alt": "The same square with a long red fruit wagon and a flower stall",
+          "caption": "Nieuwmarkt — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-spui-before.jpg",
+          "alt": "The empty Spui between its trees",
+          "caption": "Spui — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-spui-after.jpg",
+          "alt": "Two long rows of book stalls under white canvas on the Spui",
+          "caption": "Spui — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-amstelveld-before.jpg",
+          "alt": "The empty Amstelveld between its trees",
+          "caption": "Amstelveld — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-amstelveld-after.jpg",
+          "alt": "Rows of plant stalls with pots set out on the ground",
+          "caption": "Amstelveld — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-plein4045-before.jpg",
+          "alt": "An empty paved square",
+          "caption": "Plein '40-'45 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-plein4045-after.jpg",
+          "alt": "An aisle between rows of clothes stalls under white canvas",
+          "caption": "Plein '40-'45 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-pek-before.jpg",
+          "alt": "The empty central strip of the Van der Pekstraat",
+          "caption": "Van der Pekstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-square-markets-pek-after.jpg",
+          "alt": "Market stalls with fruit and bags along both sides of the strip",
+          "caption": "Van der Pekstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
       "where": [

@@ -1,5 +1,64 @@
 # Canal Recall — what is built
 
+## Buildings with a road through them are one building again (2026-12-22)
+
+Started as "Ten Katestraat 73-99 draws brown, the photo is charcoal". The cause was not that house.
+
+- **Cause.** A pand a road runs through is stored in the tiles as pieces (`passage:<pand>:n`), as are towers on a podium (`tower:`) and pands cut in
+  measured parts (`part:`): 589 buildings on the ride map. The construction year, the row's brick, the measured roof and every pick by lot were looked
+  up by the piece's id, which no table knows. So none of the 589 had a year, and 312 of the 466 with more than one piece drew more than one wall
+  colour: one left of the road, another right of it, a third over it.
+- **Fix.** `src/canalRecall/splitPands.ts`: a piece answers to its building (`wholePandId`) wherever something is known of or drawn by lot for the
+  building; it keeps its own id for hiding and picking. The tile enricher stamps the whole building's middle and floor area on each piece
+  (`stampPandPieces`), because the measured wall pool and the housing/office guess look at those. The deck over a passage takes its house's style, and a
+  piece the industrial table leaves out is what its named pieces agree on.
+- **Counts.** With a year: 0 -> 539 of 589 (the rest have none on file). More than one colour: 312 -> 13 of 466. Ten Katestraat 73-99 (2006) drew charcoal
+  as soon as its year arrived.
+- **Read from photos.** One colour is not yet the right colour: Hollandia Kattenburg went from four colours to brown brick, and it is white plaster. So
+  the 210 of these buildings in the city from after 1945 were photographed at their passage and read by eye: 165 have their wall in
+  `modern-pand-wall-corrections.json`, each with its panorama; 45 were too dark, overexposed or hidden. The 107 older ones keep their period's brick.
+- **Read walls stay read.** The rule that gives touching buildings of one year one brick (`unifyComplexWalls`) painted over 77 hand-read walls; the
+  near-black block on the Bogortuin drew orange. A wall in the corrections table is now `fixed` there: never repainted, and not spread to neighbours
+  either (as a preferred donor it would have changed 377 other houses).
+- **Left.** Five of the 13 straddle a tile edge, and the facts tile next door does not name them; the others are large new-build blocks.
+- A piece takes its roof's colour, not its furniture: the placements count from the whole outline's first vertex.
+- Shows only after `npm run world:compile`.
+
+## Waterlooplein's market sheds; Reigersbos, Tussen Meer and Weesp (2026-12-22)
+
+- **The sheds** (`markets/waterlooSheds.ts`). BAG has the 28 steel boxes of 2022 as buildings without a use, so the tiles drew four grey or brick
+  walls. The shed is a shell 0.4 m outside that block: the drawn wall stands up to 0.35 m proud of the BAG outline, and a shell needs no rebuild of
+  the compiled city. Panels, plinth, cap and the open shutters follow the panoramas of 2025-01-08, 2025-01-30 and 2025-06-19. Which sheds are open is
+  a pattern (every other one on the north-east side, as in January 2025), not a record.
+- **Reigersbos**: traced on the 2026 aerial; the 2024 one shows the same rows. The canvas stands 1 to 2 m from the BAG outline under the arcades, so the
+  market has its own `walkwayM`, and a row that would reach into a front steps into the aisle by at most `NUDGE_MAX_M`.
+- **Tussen Meer**: no aerial shows a Tuesday. The panoramas of 2025-09-09 show the row along the arcade, but the game's cycle path runs exactly there, so
+  the stalls stand on the parking strip beside it, about 3.5 m north, still facing the shops.
+- **Weesp**: only what two panoramas of 2018-08-14 show, three clothes stalls and a fish wagon. The real market is probably larger.
+- **Left out for want of a market-day photo**: Stadionplein, Ganzenhoef, Minervaplein, zuiderMRKT.
+
+## The markets on the squares, placed from aerial photos (2026-12-22)
+
+David: "please fix and build as much as you can like wild in the next 48 hours or so"; the ask for this lane was every real street market in the city.
+
+- **Which markets.** The city's 2026 market fee ordinance (gmb-2025-501674) lists them. New: Plein '40-'45, Anton de Komplein, Buikslotermeerplein,
+  Waterlooplein, Nieuwmarkt, Van der Pekstraat, Spui (books), Haarlemmerplein, Van Eesterenlaan, Kraaiennest,
+  Amstelveld (plants), Lambertus Zijlplein. The Noordermarkt went from one row to
+  the fifteen that show on the 2022 aerial. 464 stalls and wagons in all.
+- **How a row is measured.** A square has no kerb to measure from (`build-lines.ts` does that on streets), but PDOK's orthophotos show the canvas on
+  market days. `scripts/data/markets/traced-rows.json` keeps every row as the canvas edge over the aisle, in pixels of a named photo, so it can be laid
+  over the same photo again: `scripts/markets/traced-rows.ts --overlay`. Trees, house fronts and the rider's lines cut the rows
+  (`markets/tracedRows.ts`). `--publish` replaces only the traced markets by id and refuses while any stall overlaps another, a front or a route.
+- **Which photo shows which day.** Most flights were on days without the Monday markets; the 2022 one was a Monday and is the only one that shows the
+  Amstelveld and Lambertus Zijlplein. Three of the Amstelveld's rows stand on its routed footways, so they are left out.
+- **Rows that step back.** The Van der Pekstraat's aisle is about 2 m wide and the routed way runs down its middle. A row may stand up to 1.25 m
+  further back than photographed to keep the 1 m clear. Where that is not enough the row is left out (one on Buikslotermeerplein).
+- **Buildings that are only a permit.** BAG holds an outline in the Van der Pekstraat's market strip and several on Anton de Komplein that do not
+  stand yet. Only outlines "in gebruik" or under renovation count as houses.
+- **New parts** (`markets/squareGoods.ts`): a sales wagon with an open side, the flea market's tables and standing clothes rails without canvas, books,
+  plants and chickens on the spit.
+- **Close-up goods are capped** at the nearest 48 stalls, 20 on a touch screen: a street shows about forty within reach, Plein '40-'45 over a hundred.
+- Goods per stall are a mix per market from the panoramas, not a record of who stands where. Boards still name trades, never firms.
 ## Trees no longer pop (2026-12-23)
 
 David: "trees have a lot of pop-in". On a fixed ride down the Plantage (`npm run check:tree-pops`: the game's own tree layer and camera, 60 frames a
