@@ -395635,6 +395635,2594 @@
         "bytes": 31096,
         "triangles": 1499
       }
+    },
+    "nieuwe-spiegelstraat-20-22": {
+      "id": "nieuwe-spiegelstraat-20-22",
+      "name": "Nieuwe Spiegelstraat 20-22",
+      "modelUrl": "./models/nieuwe-spiegelstraat-20-22.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176162",
+        "NL.IMBAG.Pand.0363100012176165"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88954931,
+          52.36457739
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 23.3,
+        "widthMetres": 20.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.88954931,
+          52.36457739
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012176162 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.2,
+      "galleryView": {
+        "yawDeg": 120,
+        "pitchDeg": 10
+      },
+      "bagYear": 1905,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "bronze": "#76564a",
+        "red": "#7f5c4d",
+        "sandstone": "#a38c7e",
+        "pink": "#33373a",
+        "gold": "#6e2b32",
+        "green": "#24302d",
+        "copper": "#8c4f3d",
+        "brick": "#8a5445"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 20-22",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8896667,
+                52.3646125
+              ],
+              [
+                4.8895554,
+                52.3646496
+              ],
+              [
+                4.889534,
+                52.3646355
+              ],
+              [
+                4.8895544,
+                52.3646238
+              ],
+              [
+                4.8895354,
+                52.3646113
+              ],
+              [
+                4.8895151,
+                52.3646229
+              ],
+              [
+                4.8894239,
+                52.3645609
+              ],
+              [
+                4.8895335,
+                52.364497
+              ],
+              [
+                4.8895439,
+                52.364491
+              ],
+              [
+                4.8895643,
+                52.364493
+              ],
+              [
+                4.8896159,
+                52.3645539
+              ],
+              [
+                4.8896667,
+                52.3646125
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8897211,
+                52.3646714
+              ],
+              [
+                4.8896329,
+                52.3647008
+              ],
+              [
+                4.8896013,
+                52.36468
+              ],
+              [
+                4.8895589,
+                52.364652
+              ],
+              [
+                4.8895554,
+                52.3646496
+              ],
+              [
+                4.8896667,
+                52.3646125
+              ],
+              [
+                4.8896683,
+                52.364612
+              ],
+              [
+                4.8897211,
+                52.3646714
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -9.460371017456055,
+          -9.53674295089968e-9,
+          -13.76009750366211
+        ],
+        "max": [
+          12.322606086730957,
+          18.799999237060547,
+          10.356701850891113
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88954931,
+          52.36457739
+        ],
+        "altitudeMetres": -9.53674295089968e-9,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 24.116799354553223,
+        "heightMetres": 18.799999246597288,
+        "depthMetres": 21.78297710418701,
+        "depthCoverage": 1.0730530593195573
+      },
+      "triangles": 12236,
+      "bytes": 187448,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "bcf855e6f0f9083c",
+        "buildVersion": 2,
+        "bytes": 68732,
+        "triangles": 2886
+      },
+      "lod2": {
+        "sourceHash": "bcf855e6f0f9083c",
+        "buildVersion": 6,
+        "bytes": 21424,
+        "triangles": 765
+      }
+    },
+    "nieuwe-spiegelstraat-23-35": {
+      "id": "nieuwe-spiegelstraat-23-35",
+      "name": "Nieuwe Spiegelstraat 23-35",
+      "modelUrl": "./models/nieuwe-spiegelstraat-23-35.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176069",
+        "NL.IMBAG.Pand.0363100012176152",
+        "NL.IMBAG.Pand.0363100012176151",
+        "NL.IMBAG.Pand.0363100012176150",
+        "NL.IMBAG.Pand.0363100012176158"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88930561,
+          52.36390021
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 45.9,
+        "widthMetres": 28.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.88930561,
+          52.36390021
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012176069 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15.2,
+      "galleryView": {
+        "yawDeg": 300,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "greyBrick": "#34373b",
+        "ochre": "#e6e2d6",
+        "brick": "#6d5750",
+        "bronze": "#64493c",
+        "red": "#94604a",
+        "blue": "#4a5870",
+        "gold": "#b06a24",
+        "sandstone": "#c8b288",
+        "green": "#2b2f2e",
+        "pink": "#a3a29b"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 23-35",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.889258,
+                52.3639776
+              ],
+              [
+                4.8891992,
+                52.3639103
+              ],
+              [
+                4.8892763,
+                52.3638837
+              ],
+              [
+                4.8892729,
+                52.3638797
+              ],
+              [
+                4.8893142,
+                52.3638655
+              ],
+              [
+                4.8893587,
+                52.3638502
+              ],
+              [
+                4.8893773,
+                52.363902
+              ],
+              [
+                4.8893883,
+                52.3639326
+              ],
+              [
+                4.889258,
+                52.3639776
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8891992,
+                52.3639103
+              ],
+              [
+                4.8891756,
+                52.3638834
+              ],
+              [
+                4.8891673,
+                52.3638741
+              ],
+              [
+                4.8892855,
+                52.3638334
+              ],
+              [
+                4.8893142,
+                52.3638655
+              ],
+              [
+                4.8892729,
+                52.3638797
+              ],
+              [
+                4.8892763,
+                52.3638837
+              ],
+              [
+                4.8891992,
+                52.3639103
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8892855,
+                52.3638334
+              ],
+              [
+                4.8891673,
+                52.3638741
+              ],
+              [
+                4.8891594,
+                52.3638652
+              ],
+              [
+                4.8890882,
+                52.3637857
+              ],
+              [
+                4.8893082,
+                52.3637098
+              ],
+              [
+                4.8893341,
+                52.3637818
+              ],
+              [
+                4.8893003,
+                52.3637935
+              ],
+              [
+                4.8893241,
+                52.3638201
+              ],
+              [
+                4.8892855,
+                52.3638334
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8890882,
+                52.3637857
+              ],
+              [
+                4.889044,
+                52.3637364
+              ],
+              [
+                4.8892314,
+                52.3636717
+              ],
+              [
+                4.889242,
+                52.3636836
+              ],
+              [
+                4.8892484,
+                52.3636814
+              ],
+              [
+                4.8892625,
+                52.3636971
+              ],
+              [
+                4.8892991,
+                52.3636845
+              ],
+              [
+                4.8893082,
+                52.3637098
+              ],
+              [
+                4.8890882,
+                52.3637857
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8892447,
+                52.3636672
+              ],
+              [
+                4.8892314,
+                52.3636717
+              ],
+              [
+                4.889044,
+                52.3637364
+              ],
+              [
+                4.8890121,
+                52.3636994
+              ],
+              [
+                4.8889773,
+                52.363661
+              ],
+              [
+                4.8892031,
+                52.3635831
+              ],
+              [
+                4.8892561,
+                52.3635649
+              ],
+              [
+                4.8892624,
+                52.3635826
+              ],
+              [
+                4.8892643,
+                52.3635878
+              ],
+              [
+                4.8892214,
+                52.3636026
+              ],
+              [
+                4.8892447,
+                52.3636672
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -23.128019332885742,
+          -1.1920929132713809e-8,
+          -8.937308311462402
+        ],
+        "max": [
+          5.808100700378418,
+          15.979999542236328,
+          34.756103515625
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88930561,
+          52.36390021
+        ],
+        "altitudeMetres": -1.1920929132713809e-8,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 43.6934118270874,
+        "heightMetres": 15.979999554157256,
+        "depthMetres": 28.93612003326416,
+        "depthCoverage": 1.0261035472788709
+      },
+      "triangles": 16030,
+      "bytes": 239664,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "09909f83d715a4af",
+        "buildVersion": 2,
+        "bytes": 80752,
+        "triangles": 3632
+      },
+      "lod2": {
+        "sourceHash": "09909f83d715a4af",
+        "buildVersion": 6,
+        "bytes": 23792,
+        "triangles": 823
+      }
+    },
+    "nieuwe-spiegelstraat-26-32": {
+      "id": "nieuwe-spiegelstraat-26-32",
+      "name": "Nieuwe Spiegelstraat 26-32",
+      "modelUrl": "./models/nieuwe-spiegelstraat-26-32.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176073",
+        "NL.IMBAG.Pand.0363100012176070",
+        "NL.IMBAG.Pand.0363100012171582",
+        "NL.IMBAG.Pand.0363100012171584"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88893677,
+          52.363874
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 32.7,
+        "widthMetres": 27.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.88893677,
+          52.363874
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012176073 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.6,
+      "galleryView": {
+        "yawDeg": 120,
+        "pitchDeg": 10
+      },
+      "bagYear": 1744,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "ochre": "#b98d4f",
+        "bronze": "#75665f",
+        "red": "#7d5646",
+        "greyBrick": "#4a403d",
+        "brick": "#94503f",
+        "blue": "#454d66",
+        "green": "#24302d",
+        "copper": "#8c4f3d"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 26-32",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8890165,
+                52.3638817
+              ],
+              [
+                4.8889055,
+                52.3639167
+              ],
+              [
+                4.8888543,
+                52.3638671
+              ],
+              [
+                4.8889707,
+                52.3638305
+              ],
+              [
+                4.8890165,
+                52.3638817
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8890631,
+                52.3639339
+              ],
+              [
+                4.8889556,
+                52.3639678
+              ],
+              [
+                4.8889018,
+                52.3639847
+              ],
+              [
+                4.8888812,
+                52.3639711
+              ],
+              [
+                4.8887799,
+                52.3639041
+              ],
+              [
+                4.8888338,
+                52.3638736
+              ],
+              [
+                4.8888543,
+                52.3638671
+              ],
+              [
+                4.8889055,
+                52.3639167
+              ],
+              [
+                4.8890165,
+                52.3638817
+              ],
+              [
+                4.8890631,
+                52.3639339
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8891097,
+                52.363986
+              ],
+              [
+                4.8890232,
+                52.3640126
+              ],
+              [
+                4.8889915,
+                52.3639771
+              ],
+              [
+                4.8889766,
+                52.3639817
+              ],
+              [
+                4.8889556,
+                52.3639678
+              ],
+              [
+                4.8890631,
+                52.3639339
+              ],
+              [
+                4.8891097,
+                52.363986
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.889114,
+                52.3641251
+              ],
+              [
+                4.8889018,
+                52.3639847
+              ],
+              [
+                4.8889556,
+                52.3639678
+              ],
+              [
+                4.8889766,
+                52.3639817
+              ],
+              [
+                4.8890232,
+                52.3640126
+              ],
+              [
+                4.8891097,
+                52.363986
+              ],
+              [
+                4.8891871,
+                52.3640726
+              ],
+              [
+                4.8891855,
+                52.3640735
+              ],
+              [
+                4.8891809,
+                52.3640853
+              ],
+              [
+                4.8891823,
+                52.3640862
+              ],
+              [
+                4.889114,
+                52.3641251
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.49891996383667,
+          0,
+          -28.00642204284668
+        ],
+        "max": [
+          18.18678855895996,
+          17.700000762939453,
+          5.223687171936035
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88893677,
+          52.363874
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 33.230109214782715,
+        "heightMetres": 17.700000762939453,
+        "depthMetres": 23.68570852279663,
+        "depthCoverage": 0.8489501262651122
+      },
+      "triangles": 12044,
+      "bytes": 188680,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4af6620ff7a8c74c",
+        "buildVersion": 2,
+        "bytes": 67484,
+        "triangles": 2908
+      },
+      "lod2": {
+        "sourceHash": "4af6620ff7a8c74c",
+        "buildVersion": 6,
+        "bytes": 23416,
+        "triangles": 787
+      }
+    },
+    "nieuwe-spiegelstraat-34-44": {
+      "id": "nieuwe-spiegelstraat-34-44",
+      "name": "Nieuwe Spiegelstraat 34-44",
+      "modelUrl": "./models/nieuwe-spiegelstraat-34-44.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012171428",
+        "NL.IMBAG.Pand.0363100012171431"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8886649,
+          52.36367411
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 30.9,
+        "widthMetres": 31.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.8886649,
+          52.36367411
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012171428 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 14.2,
+      "galleryView": {
+        "yawDeg": 120,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "ochre": "#8a4f45",
+        "bronze": "#75594d",
+        "red": "#a5654f",
+        "greyBrick": "#2f3335",
+        "brick": "#7d4a3c",
+        "blue": "#6f9a8a",
+        "green": "#24302d",
+        "copper": "#8c4f3d",
+        "pink": "#cfc8b8"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 34-44",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8888268,
+                52.3636695
+              ],
+              [
+                4.8887093,
+                52.3637065
+              ],
+              [
+                4.8886934,
+                52.3636887
+              ],
+              [
+                4.8886641,
+                52.363698
+              ],
+              [
+                4.8886482,
+                52.3636802
+              ],
+              [
+                4.8886221,
+                52.3636885
+              ],
+              [
+                4.8885976,
+                52.3636962
+              ],
+              [
+                4.888582,
+                52.3636754
+              ],
+              [
+                4.8885778,
+                52.3636721
+              ],
+              [
+                4.8886238,
+                52.3636576
+              ],
+              [
+                4.8886597,
+                52.3636463
+              ],
+              [
+                4.888774,
+                52.3636103
+              ],
+              [
+                4.8888268,
+                52.3636695
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8889707,
+                52.3638305
+              ],
+              [
+                4.8888543,
+                52.3638671
+              ],
+              [
+                4.8888338,
+                52.3638736
+              ],
+              [
+                4.8888156,
+                52.3638533
+              ],
+              [
+                4.888755,
+                52.3638876
+              ],
+              [
+                4.8886507,
+                52.3638186
+              ],
+              [
+                4.8886478,
+                52.3638167
+              ],
+              [
+                4.8886079,
+                52.3637903
+              ],
+              [
+                4.8885082,
+                52.3637243
+              ],
+              [
+                4.8885976,
+                52.3636962
+              ],
+              [
+                4.8886221,
+                52.3636885
+              ],
+              [
+                4.8886538,
+                52.363724
+              ],
+              [
+                4.8887093,
+                52.3637065
+              ],
+              [
+                4.8888268,
+                52.3636695
+              ],
+              [
+                4.8889707,
+                52.3638305
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -0.5988800525665283,
+          0,
+          -21.628877639770508
+        ],
+        "max": [
+          21.82278823852539,
+          14.899999618530273,
+          7.842857360839844
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8886649,
+          52.36367411
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 29.47173500061035,
+        "heightMetres": 14.899999618530273,
+        "depthMetres": 22.42166829109192,
+        "depthCoverage": 0.7095464649079721
+      },
+      "triangles": 11068,
+      "bytes": 166424,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "246d0f2c4e11887b",
+        "buildVersion": 2,
+        "bytes": 63528,
+        "triangles": 2535
+      },
+      "lod2": {
+        "sourceHash": "246d0f2c4e11887b",
+        "buildVersion": 6,
+        "bytes": 18864,
+        "triangles": 603
+      }
+    },
+    "nieuwe-spiegelstraat-37-45": {
+      "id": "nieuwe-spiegelstraat-37-45",
+      "name": "Nieuwe Spiegelstraat 37-45",
+      "modelUrl": "./models/nieuwe-spiegelstraat-37-45.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176072",
+        "NL.IMBAG.Pand.0363100012176071",
+        "NL.IMBAG.Pand.0363100012176075",
+        "NL.IMBAG.Pand.0363100012167616"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88908131,
+          52.36357113
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 29.5,
+        "widthMetres": 29.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.88908131,
+          52.36357113
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012176072 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15.7,
+      "galleryView": {
+        "yawDeg": 300,
+        "pitchDeg": 10
+      },
+      "bagYear": 1727,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "bronze": "#6e5348",
+        "ochre": "#cdc9c1",
+        "greyBrick": "#433c3b",
+        "blue": "#525863",
+        "red": "#7a1f2b",
+        "gold": "#a9672f",
+        "pink": "#96202c",
+        "copper": "#7f4b3c",
+        "green": "#26292b"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 37-45",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8889773,
+                52.363661
+              ],
+              [
+                4.88892,
+                52.3635998
+              ],
+              [
+                4.8891037,
+                52.3635364
+              ],
+              [
+                4.8891379,
+                52.3635246
+              ],
+              [
+                4.8891458,
+                52.3635219
+              ],
+              [
+                4.8892031,
+                52.3635831
+              ],
+              [
+                4.8889773,
+                52.363661
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.88892,
+                52.3635998
+              ],
+              [
+                4.8888634,
+                52.3635383
+              ],
+              [
+                4.8888625,
+                52.3635374
+              ],
+              [
+                4.889047,
+                52.3634747
+              ],
+              [
+                4.8891037,
+                52.3635364
+              ],
+              [
+                4.88892,
+                52.3635998
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.889047,
+                52.3634747
+              ],
+              [
+                4.8888625,
+                52.3635374
+              ],
+              [
+                4.8888615,
+                52.3635366
+              ],
+              [
+                4.8888166,
+                52.3634846
+              ],
+              [
+                4.8888756,
+                52.3634688
+              ],
+              [
+                4.888934,
+                52.3634532
+              ],
+              [
+                4.8889056,
+                52.3634105
+              ],
+              [
+                4.8889612,
+                52.3634033
+              ],
+              [
+                4.888982,
+                52.3634006
+              ],
+              [
+                4.8890199,
+                52.3633957
+              ],
+              [
+                4.889047,
+                52.3634747
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8888756,
+                52.3634688
+              ],
+              [
+                4.8888166,
+                52.3634846
+              ],
+              [
+                4.8887776,
+                52.3634405
+              ],
+              [
+                4.8887762,
+                52.3634402
+              ],
+              [
+                4.888777,
+                52.3634391
+              ],
+              [
+                4.8887865,
+                52.3634257
+              ],
+              [
+                4.8887879,
+                52.3634261
+              ],
+              [
+                4.8888577,
+                52.3634167
+              ],
+              [
+                4.8888756,
+                52.3634688
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -21.772310256958008,
+          0,
+          -10.286264419555664
+        ],
+        "max": [
+          5.4365105628967285,
+          15.720199584960938,
+          19.78324317932129
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88908131,
+          52.36357113
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 30.069507598876953,
+        "heightMetres": 15.720199584960938,
+        "depthMetres": 27.208820819854736,
+        "depthCoverage": 0.931808932186806
+      },
+      "triangles": 13095,
+      "bytes": 201024,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "49f4978fad8d7605",
+        "buildVersion": 2,
+        "bytes": 73604,
+        "triangles": 3107
+      },
+      "lod2": {
+        "sourceHash": "49f4978fad8d7605",
+        "buildVersion": 6,
+        "bytes": 21932,
+        "triangles": 750
+      }
+    },
+    "nieuwe-spiegelstraat-46-52": {
+      "id": "nieuwe-spiegelstraat-46-52",
+      "name": "Nieuwe Spiegelstraat 46-52",
+      "modelUrl": "./models/nieuwe-spiegelstraat-46-52.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012177098",
+        "NL.IMBAG.Pand.0363100012177099",
+        "NL.IMBAG.Pand.0363100012177100",
+        "NL.IMBAG.Pand.0363100012177097"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88863718,
+          52.36351108
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 20.3,
+        "widthMetres": 15.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.88863718,
+          52.36351108
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012177098 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 14.8,
+      "galleryView": {
+        "yawDeg": 120,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "greyBrick": "#3b3a3d",
+        "bronze": "#79604f",
+        "red": "#a4553e",
+        "ochre": "#d8bd86",
+        "blue": "#33456e",
+        "green": "#24302d",
+        "copper": "#8c4f3d",
+        "gold": "#b9974f",
+        "pink": "#2e3134"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 46-52",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8886069,
+                52.3635659
+              ],
+              [
+                4.8885632,
+                52.3635397
+              ],
+              [
+                4.8886199,
+                52.3635043
+              ],
+              [
+                4.8886415,
+                52.3634909
+              ],
+              [
+                4.8886416,
+                52.3634903
+              ],
+              [
+                4.8886679,
+                52.3634912
+              ],
+              [
+                4.8886679,
+                52.3634916
+              ],
+              [
+                4.8886886,
+                52.3635148
+              ],
+              [
+                4.8886069,
+                52.3635659
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8886665,
+                52.3636088
+              ],
+              [
+                4.8886293,
+                52.3636205
+              ],
+              [
+                4.888604,
+                52.3635936
+              ],
+              [
+                4.8886278,
+                52.3635785
+              ],
+              [
+                4.8886069,
+                52.3635659
+              ],
+              [
+                4.8886886,
+                52.3635148
+              ],
+              [
+                4.8887166,
+                52.3635462
+              ],
+              [
+                4.8886435,
+                52.363588
+              ],
+              [
+                4.8886665,
+                52.3636088
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8887493,
+                52.3635827
+              ],
+              [
+                4.8886665,
+                52.3636088
+              ],
+              [
+                4.8886435,
+                52.363588
+              ],
+              [
+                4.8887166,
+                52.3635462
+              ],
+              [
+                4.8887493,
+                52.3635827
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8886597,
+                52.3636463
+              ],
+              [
+                4.8886474,
+                52.3636325
+              ],
+              [
+                4.8886115,
+                52.3636438
+              ],
+              [
+                4.8886238,
+                52.3636576
+              ],
+              [
+                4.8885778,
+                52.3636721
+              ],
+              [
+                4.8885533,
+                52.3636529
+              ],
+              [
+                4.8885445,
+                52.3636473
+              ],
+              [
+                4.8885661,
+                52.3636404
+              ],
+              [
+                4.8885763,
+                52.3636372
+              ],
+              [
+                4.8886046,
+                52.3636283
+              ],
+              [
+                4.8886293,
+                52.3636206
+              ],
+              [
+                4.8886665,
+                52.3636088
+              ],
+              [
+                4.8887493,
+                52.3635827
+              ],
+              [
+                4.8887578,
+                52.3635922
+              ],
+              [
+                4.8887645,
+                52.3635997
+              ],
+              [
+                4.888774,
+                52.3636103
+              ],
+              [
+                4.8886597,
+                52.3636463
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.366062164306641,
+          -2.38418573772492e-9,
+          -15.226037979125977
+        ],
+        "max": [
+          10.031739234924316,
+          14.979999542236328,
+          3.3429322242736816
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88863718,
+          52.36351108
+        ],
+        "altitudeMetres": -2.38418573772492e-9,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 18.568970203399658,
+        "heightMetres": 14.979999544620513,
+        "depthMetres": 15.397801399230957,
+        "depthCoverage": 0.9870385512327536
+      },
+      "triangles": 10096,
+      "bytes": 164116,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ebd9abd92202c97e",
+        "buildVersion": 2,
+        "bytes": 61400,
+        "triangles": 2294
+      },
+      "lod2": {
+        "sourceHash": "ebd9abd92202c97e",
+        "buildVersion": 6,
+        "bytes": 16312,
+        "triangles": 502
+      }
+    },
+    "nieuwe-spiegelstraat-54-58": {
+      "id": "nieuwe-spiegelstraat-54-58",
+      "name": "Nieuwe Spiegelstraat 54-58",
+      "modelUrl": "./models/nieuwe-spiegelstraat-54-58.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012177102",
+        "NL.IMBAG.Pand.0363100012177094"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88835113,
+          52.36337963
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17.8,
+        "widthMetres": 24.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.88835113,
+          52.36337963
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012177102 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 14.8,
+      "galleryView": {
+        "yawDeg": 120,
+        "pitchDeg": 10
+      },
+      "bagYear": 1900,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "red": "#8b5d4b",
+        "bronze": "#7c685c",
+        "brick": "#94614d",
+        "greyBrick": "#4a3a36",
+        "sandstone": "#a89a86",
+        "blue": "#7fa9b8",
+        "gold": "#b0713a",
+        "green": "#54796b",
+        "pink": "#a8685a",
+        "copper": "#8c4f3d"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 54-58",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8884422,
+                52.3633871
+              ],
+              [
+                4.8884366,
+                52.363389
+              ],
+              [
+                4.88839,
+                52.3633605
+              ],
+              [
+                4.8883659,
+                52.3633753
+              ],
+              [
+                4.8883607,
+                52.3633785
+              ],
+              [
+                4.8883555,
+                52.3633753
+              ],
+              [
+                4.8883399,
+                52.3633849
+              ],
+              [
+                4.8883001,
+                52.3634093
+              ],
+              [
+                4.8882543,
+                52.3634373
+              ],
+              [
+                4.8882238,
+                52.3634186
+              ],
+              [
+                4.888229,
+                52.3634155
+              ],
+              [
+                4.8882103,
+                52.363404
+              ],
+              [
+                4.8883339,
+                52.3633283
+              ],
+              [
+                4.8884796,
+                52.3632787
+              ],
+              [
+                4.8885452,
+                52.3633521
+              ],
+              [
+                4.8884422,
+                52.3633871
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8885153,
+                52.3634318
+              ],
+              [
+                4.8884422,
+                52.3633871
+              ],
+              [
+                4.8885452,
+                52.3633521
+              ],
+              [
+                4.8885757,
+                52.3633862
+              ],
+              [
+                4.8885732,
+                52.3633963
+              ],
+              [
+                4.8885153,
+                52.3634318
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          1.5882925987243652,
+          0,
+          -5.7667107582092285
+        ],
+        "max": [
+          15.467095375061035,
+          16,
+          12.031360626220703
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88835113,
+          52.36337963
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 17.79807138442993,
+        "heightMetres": 16,
+        "depthMetres": 13.87880277633667,
+        "depthCoverage": 0.5573816376038824
+      },
+      "triangles": 5175,
+      "bytes": 94800,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "440db6a10a9dc628",
+        "buildVersion": 2,
+        "bytes": 49292,
+        "triangles": 1739
+      },
+      "lod2": {
+        "sourceHash": "440db6a10a9dc628",
+        "buildVersion": 6,
+        "bytes": 16268,
+        "triangles": 606
+      }
+    },
+    "nieuwe-spiegelstraat-57-67": {
+      "id": "nieuwe-spiegelstraat-57-67",
+      "name": "Nieuwe Spiegelstraat 57-67",
+      "modelUrl": "./models/nieuwe-spiegelstraat-57-67.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012177074",
+        "NL.IMBAG.Pand.0363100012177627",
+        "NL.IMBAG.Pand.0363100012177153",
+        "NL.IMBAG.Pand.0363100012177152",
+        "NL.IMBAG.Pand.0363100012177624",
+        "NL.IMBAG.Pand.0363100012177620"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88852365,
+          52.36302838
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 26.2,
+        "widthMetres": 26.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.88852365,
+          52.36302838
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012177074 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.9,
+      "galleryView": {
+        "yawDeg": 300,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "greyBrick": "#34373d",
+        "bronze": "#6b5548",
+        "red": "#b5613f",
+        "pink": "#7d1f2b",
+        "green": "#24302d",
+        "copper": "#8c4f3d",
+        "brick": "#5b463d",
+        "blue": "#4b5058",
+        "gold": "#a5713c"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 57-67",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8884494,
+                52.3630746
+              ],
+              [
+                4.8884483,
+                52.363075
+              ],
+              [
+                4.8884262,
+                52.3630506
+              ],
+              [
+                4.888424,
+                52.3630482
+              ],
+              [
+                4.8884252,
+                52.3630477
+              ],
+              [
+                4.8885229,
+                52.3630155
+              ],
+              [
+                4.8885911,
+                52.362993
+              ],
+              [
+                4.8886437,
+                52.3629756
+              ],
+              [
+                4.8886512,
+                52.3629969
+              ],
+              [
+                4.8886547,
+                52.3630068
+              ],
+              [
+                4.8884494,
+                52.3630746
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8885229,
+                52.3630155
+              ],
+              [
+                4.8884252,
+                52.3630477
+              ],
+              [
+                4.8884145,
+                52.3630357
+              ],
+              [
+                4.8884091,
+                52.3630298
+              ],
+              [
+                4.8884011,
+                52.3630207
+              ],
+              [
+                4.8885454,
+                52.362973
+              ],
+              [
+                4.8885443,
+                52.3629699
+              ],
+              [
+                4.8885479,
+                52.3629694
+              ],
+              [
+                4.8885638,
+                52.3629875
+              ],
+              [
+                4.888513,
+                52.3630042
+              ],
+              [
+                4.8885229,
+                52.3630155
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8884011,
+                52.3630207
+              ],
+              [
+                4.8883598,
+                52.3629756
+              ],
+              [
+                4.888455,
+                52.3629441
+              ],
+              [
+                4.8884806,
+                52.3629357
+              ],
+              [
+                4.888527,
+                52.3629204
+              ],
+              [
+                4.8885443,
+                52.3629699
+              ],
+              [
+                4.8885454,
+                52.362973
+              ],
+              [
+                4.8884011,
+                52.3630207
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.888455,
+                52.3629441
+              ],
+              [
+                4.8883598,
+                52.3629756
+              ],
+              [
+                4.8883393,
+                52.3629507
+              ],
+              [
+                4.888459,
+                52.3629112
+              ],
+              [
+                4.8884696,
+                52.3629232
+              ],
+              [
+                4.888444,
+                52.3629316
+              ],
+              [
+                4.888455,
+                52.3629441
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8883393,
+                52.3629507
+              ],
+              [
+                4.8883384,
+                52.362951
+              ],
+              [
+                4.8883158,
+                52.3629266
+              ],
+              [
+                4.8883813,
+                52.362905
+              ],
+              [
+                4.888435,
+                52.3628873
+              ],
+              [
+                4.8884379,
+                52.3628956
+              ],
+              [
+                4.8884475,
+                52.3629027
+              ],
+              [
+                4.888459,
+                52.3629112
+              ],
+              [
+                4.8883393,
+                52.3629507
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8883813,
+                52.362905
+              ],
+              [
+                4.8883158,
+                52.3629266
+              ],
+              [
+                4.8882609,
+                52.3628636
+              ],
+              [
+                4.8882712,
+                52.3628499
+              ],
+              [
+                4.888358,
+                52.3628388
+              ],
+              [
+                4.8883813,
+                52.362905
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -18.97321319580078,
+          0,
+          -5.381009578704834
+        ],
+        "max": [
+          5.5587358474731445,
+          16.899999618530273,
+          21.627071380615234
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88852365,
+          52.36302838
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 27.00808095932007,
+        "heightMetres": 16.899999618530273,
+        "depthMetres": 24.531949043273926,
+        "depthCoverage": 0.9119683659209639
+      },
+      "triangles": 14179,
+      "bytes": 217980,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "13f500f4b7428f4f",
+        "buildVersion": 2,
+        "bytes": 68684,
+        "triangles": 2837
+      },
+      "lod2": {
+        "sourceHash": "13f500f4b7428f4f",
+        "buildVersion": 6,
+        "bytes": 17880,
+        "triangles": 600,
+        "cap": 600
+      }
+    },
+    "nieuwe-spiegelstraat-70-74": {
+      "id": "nieuwe-spiegelstraat-70-74",
+      "name": "Nieuwe Spiegelstraat 70-74",
+      "modelUrl": "./models/nieuwe-spiegelstraat-70-74.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170890",
+        "NL.IMBAG.Pand.0363100012170891",
+        "NL.IMBAG.Pand.0363100012167603"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88819652,
+          52.36305198
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 15.6,
+        "widthMetres": 14.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.88819652,
+          52.36305198
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012170890 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 11.6,
+      "galleryView": {
+        "yawDeg": 120,
+        "pitchDeg": 10
+      },
+      "bagYear": 1900,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "red": "#a9674c",
+        "bronze": "#b07a5c",
+        "brick": "#8c4d3a",
+        "greyBrick": "#26292b",
+        "ochre": "#e4ddcc",
+        "green": "#24302d",
+        "copper": "#8c4f3d",
+        "gold": "#b9974f"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 70-74",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8881562,
+                52.3630915
+              ],
+              [
+                4.8881268,
+                52.3630585
+              ],
+              [
+                4.8881774,
+                52.3630413
+              ],
+              [
+                4.8882464,
+                52.3630178
+              ],
+              [
+                4.8882759,
+                52.3630508
+              ],
+              [
+                4.8881562,
+                52.3630915
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8883051,
+                52.3630836
+              ],
+              [
+                4.888224,
+                52.3631111
+              ],
+              [
+                4.8882124,
+                52.3630981
+              ],
+              [
+                4.8881739,
+                52.3631112
+              ],
+              [
+                4.8881562,
+                52.3630915
+              ],
+              [
+                4.8882759,
+                52.3630508
+              ],
+              [
+                4.8883051,
+                52.3630836
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8882158,
+                52.3631576
+              ],
+              [
+                4.888188,
+                52.3631269
+              ],
+              [
+                4.8882265,
+                52.3631139
+              ],
+              [
+                4.888224,
+                52.3631111
+              ],
+              [
+                4.8883051,
+                52.3630836
+              ],
+              [
+                4.8883351,
+                52.3631171
+              ],
+              [
+                4.8882158,
+                52.3631576
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -2.2549612522125244,
+          0,
+          -10.159966468811035
+        ],
+        "max": [
+          9.915185928344727,
+          11,
+          4.288351058959961
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88819652,
+          52.36305198
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 14.448317527770996,
+        "heightMetres": 11,
+        "depthMetres": 12.170147180557251,
+        "depthCoverage": 0.8570526183491022
+      },
+      "triangles": 3842,
+      "bytes": 72776,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "09bc28a3eaab089a",
+        "buildVersion": 2,
+        "bytes": 35556,
+        "triangles": 1034
+      },
+      "lod2": {
+        "sourceHash": "09bc28a3eaab089a",
+        "buildVersion": 6,
+        "bytes": 10836,
+        "triangles": 236
+      }
+    },
+    "nieuwe-spiegelstraat-47-55": {
+      "id": "nieuwe-spiegelstraat-47-55",
+      "name": "Nieuwe Spiegelstraat 47-55",
+      "modelUrl": "./models/nieuwe-spiegelstraat-47-55.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012177263",
+        "NL.IMBAG.Pand.0363100012177260",
+        "NL.IMBAG.Pand.0363100012177259",
+        "NL.IMBAG.Pand.0363100012177258",
+        "NL.IMBAG.Pand.0363100012167604",
+        "NL.IMBAG.Pand.0363100012167599"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88869603,
+          52.36330526
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 37.9,
+        "widthMetres": 22
+      },
+      "surveyed": {
+        "anchor": [
+          4.88869603,
+          52.36330526
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012177263 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15.4,
+      "galleryView": {
+        "yawDeg": 300,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "stone": "#ece8dc",
+        "concrete": "#96938c",
+        "frame": "#ece9e0",
+        "dark": "#2a2f2b",
+        "slate": "#4f4a4a",
+        "iron": "#2c2f30",
+        "glass": "#54666f",
+        "greyBrick": "#34373d",
+        "bronze": "#6b5548",
+        "red": "#b5613f",
+        "pink": "#7d1f2b",
+        "green": "#24302d",
+        "copper": "#8c4f3d",
+        "sandstone": "#7a675a",
+        "ochre": "#ddd0ae",
+        "gold": "#b9974f",
+        "brick": "#6b4a3f"
+      },
+      "attribution": {
+        "title": "Nieuwe Spiegelstraat 47-55",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.88877,
+                52.3633353
+              ],
+              [
+                4.8887678,
+                52.3633355
+              ],
+              [
+                4.888737,
+                52.36334
+              ],
+              [
+                4.8886867,
+                52.3633474
+              ],
+              [
+                4.8886781,
+                52.3633376
+              ],
+              [
+                4.8886677,
+                52.3633257
+              ],
+              [
+                4.8886517,
+                52.3633075
+              ],
+              [
+                4.8886226,
+                52.3632744
+              ],
+              [
+                4.8886229,
+                52.3632742
+              ],
+              [
+                4.8887164,
+                52.3632433
+              ],
+              [
+                4.8887355,
+                52.363237
+              ],
+              [
+                4.88877,
+                52.3633353
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8887164,
+                52.3632433
+              ],
+              [
+                4.8886229,
+                52.3632742
+              ],
+              [
+                4.8885924,
+                52.3632377
+              ],
+              [
+                4.8887208,
+                52.3631953
+              ],
+              [
+                4.8887279,
+                52.3632153
+              ],
+              [
+                4.8886999,
+                52.3632245
+              ],
+              [
+                4.8887164,
+                52.3632433
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8885924,
+                52.3632377
+              ],
+              [
+                4.8885633,
+                52.363203
+              ],
+              [
+                4.8886649,
+                52.3631695
+              ],
+              [
+                4.8886783,
+                52.3631847
+              ],
+              [
+                4.8887131,
+                52.3631732
+              ],
+              [
+                4.8887203,
+                52.3631936
+              ],
+              [
+                4.8887208,
+                52.3631953
+              ],
+              [
+                4.8885924,
+                52.3632377
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8886649,
+                52.3631695
+              ],
+              [
+                4.8885633,
+                52.363203
+              ],
+              [
+                4.8885327,
+                52.3631685
+              ],
+              [
+                4.8886929,
+                52.3631156
+              ],
+              [
+                4.8886965,
+                52.363126
+              ],
+              [
+                4.8887069,
+                52.3631556
+              ],
+              [
+                4.8886649,
+                52.3631695
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8885327,
+                52.3631685
+              ],
+              [
+                4.888532,
+                52.3631687
+              ],
+              [
+                4.8884934,
+                52.3631245
+              ],
+              [
+                4.8886749,
+                52.3630646
+              ],
+              [
+                4.8886929,
+                52.3631156
+              ],
+              [
+                4.8885327,
+                52.3631685
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8884934,
+                52.3631245
+              ],
+              [
+                4.8884495,
+                52.3630746
+              ],
+              [
+                4.8886547,
+                52.3630068
+              ],
+              [
+                4.8886749,
+                52.3630646
+              ],
+              [
+                4.8884934,
+                52.3631245
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -17.05001449584961,
+          -1.8596649553614952e-8,
+          -5.185555934906006
+        ],
+        "max": [
+          5.2119574546813965,
+          15.380000114440918,
+          33.06243133544922
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88869603,
+          52.36330526
+        ],
+        "altitudeMetres": -1.8596649553614952e-8,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 38.247987270355225,
+        "heightMetres": 15.380000133037568,
+        "depthMetres": 22.261971950531006,
+        "depthCoverage": 1.0119078159332275
+      },
+      "triangles": 12312,
+      "bytes": 204936,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "3d71de752788583a",
+        "buildVersion": 2,
+        "bytes": 88352,
+        "triangles": 3137
+      },
+      "lod2": {
+        "sourceHash": "3d71de752788583a",
+        "buildVersion": 6,
+        "bytes": 18260,
+        "triangles": 600,
+        "cap": 600
+      }
     }
   }
 }

@@ -14595,5 +14595,127 @@
    "bytes": 31096,
    "triangles": 1499
   }
+ },
+ "nieuwe-spiegelstraat-20-22": {
+  "sourceHash": "bcf855e6f0f9083c",
+  "buildVersion": 2,
+  "bytes": 68732,
+  "triangles": 2886,
+  "lod2": {
+   "sourceHash": "bcf855e6f0f9083c",
+   "buildVersion": 6,
+   "bytes": 21424,
+   "triangles": 765
+  }
+ },
+ "nieuwe-spiegelstraat-23-35": {
+  "sourceHash": "09909f83d715a4af",
+  "buildVersion": 2,
+  "bytes": 80752,
+  "triangles": 3632,
+  "lod2": {
+   "sourceHash": "09909f83d715a4af",
+   "buildVersion": 6,
+   "bytes": 23792,
+   "triangles": 823
+  }
+ },
+ "nieuwe-spiegelstraat-26-32": {
+  "sourceHash": "4af6620ff7a8c74c",
+  "buildVersion": 2,
+  "bytes": 67484,
+  "triangles": 2908,
+  "lod2": {
+   "sourceHash": "4af6620ff7a8c74c",
+   "buildVersion": 6,
+   "bytes": 23416,
+   "triangles": 787
+  }
+ },
+ "nieuwe-spiegelstraat-34-44": {
+  "sourceHash": "246d0f2c4e11887b",
+  "buildVersion": 2,
+  "bytes": 63528,
+  "triangles": 2535,
+  "lod2": {
+   "sourceHash": "246d0f2c4e11887b",
+   "buildVersion": 6,
+   "bytes": 18864,
+   "triangles": 603
+  }
+ },
+ "nieuwe-spiegelstraat-37-45": {
+  "sourceHash": "49f4978fad8d7605",
+  "buildVersion": 2,
+  "bytes": 73604,
+  "triangles": 3107,
+  "lod2": {
+   "sourceHash": "49f4978fad8d7605",
+   "buildVersion": 6,
+   "bytes": 21932,
+   "triangles": 750
+  }
+ },
+ "nieuwe-spiegelstraat-46-52": {
+  "sourceHash": "ebd9abd92202c97e",
+  "buildVersion": 2,
+  "bytes": 61400,
+  "triangles": 2294,
+  "lod2": {
+   "sourceHash": "ebd9abd92202c97e",
+   "buildVersion": 6,
+   "bytes": 16312,
+   "triangles": 502
+  }
+ },
+ "nieuwe-spiegelstraat-54-58": {
+  "sourceHash": "440db6a10a9dc628",
+  "buildVersion": 2,
+  "bytes": 49292,
+  "triangles": 1739,
+  "lod2": {
+   "sourceHash": "440db6a10a9dc628",
+   "buildVersion": 6,
+   "bytes": 16268,
+   "triangles": 606
+  }
+ },
+ "nieuwe-spiegelstraat-57-67": {
+  "sourceHash": "13f500f4b7428f4f",
+  "buildVersion": 2,
+  "bytes": 68684,
+  "triangles": 2837,
+  "lod2": {
+   "sourceHash": "13f500f4b7428f4f",
+   "buildVersion": 6,
+   "bytes": 17880,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "nieuwe-spiegelstraat-70-74": {
+  "sourceHash": "09bc28a3eaab089a",
+  "buildVersion": 2,
+  "bytes": 35556,
+  "triangles": 1034,
+  "lod2": {
+   "sourceHash": "09bc28a3eaab089a",
+   "buildVersion": 6,
+   "bytes": 10836,
+   "triangles": 236
+  }
+ },
+ "nieuwe-spiegelstraat-47-55": {
+  "sourceHash": "3d71de752788583a",
+  "buildVersion": 2,
+  "bytes": 88352,
+  "triangles": 3137,
+  "lod2": {
+   "sourceHash": "3d71de752788583a",
+   "buildVersion": 6,
+   "bytes": 18260,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

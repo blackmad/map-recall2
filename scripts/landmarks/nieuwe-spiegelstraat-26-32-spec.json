@@ -1,0 +1,40 @@
+{
+ "id": "nieuwe-spiegelstraat-26-32",
+ "name": "Nieuwe Spiegelstraat 26-32",
+ "heightMetres": 17.6,
+ "galleryView": {
+  "yawDeg": 120,
+  "pitchDeg": 10
+ },
+ "bagYear": 1744,
+ "surveyedSource": "BAG pand 0363100012176073 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012176073 Nieuwe Spiegelstraat 32; 0363100012176070 Nieuwe Spiegelstraat 30; 0363100012171582 Nieuwe Spiegelstraat 28; 0363100012171584 Nieuwe Spiegelstraat 26 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#b98d4f",
+  "bronze": "#75665f",
+  "red": "#7d5646",
+  "greyBrick": "#4a403d",
+  "brick": "#94503f",
+  "blue": "#454d66",
+  "green": "#24302d",
+  "copper": "#8c4f3d"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 26-32",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  209
+ ]
+}
