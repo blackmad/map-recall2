@@ -8434,16 +8434,16 @@
         "depthCoverage": 1.0173002969501375
       },
       "triangles": 7854,
-      "bytes": 127732,
+      "bytes": 127728,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "3396d9692ae9e186",
+        "sourceHash": "2229909bcf5fd21f",
         "buildVersion": 2,
-        "bytes": 50100,
+        "bytes": 50096,
         "triangles": 1810
       },
       "lod2": {
-        "sourceHash": "3396d9692ae9e186",
+        "sourceHash": "2229909bcf5fd21f",
         "buildVersion": 6,
         "bytes": 13424,
         "triangles": 480,
@@ -252016,7 +252016,7 @@
     },
     "bloemgracht-121-129": {
       "id": "bloemgracht-121-129",
-      "name": "Bloemgracht 121-129 & Tweede Leliedwarsstraat",
+      "name": "Bloemgracht 121-129 & Bloemstraat 146-150",
       "modelUrl": "./models/bloemgracht-121-129.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012167950",
@@ -252041,7 +252041,7 @@
           52.37382608
         ],
         "northOffsetDegrees": 0,
-        "source": "5 contiguous BAG panden (0363100012167950 + 4 neighbours incl. Rijksmonument 541) merged by block-complex-prepare.ts --surface-pand --party=shell --foot-to-ground; details read off Gemeente Amsterdam panoramas in scripts/landmarks/bloemgracht-121-129-brief.md."
+        "source": "Five BAG panden (0363100012167948 to ...7952); four street fronts read off Gemeente Amsterdam panoramas, see scripts/landmarks/bloemgracht-121-129-brief.md."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
@@ -252052,18 +252052,24 @@
       },
       "bagYear": 1896,
       "materialOverrides": {
-        "brick": "#7a5a4e",
-        "red": "#945d4a",
-        "greyBrick": "#323538",
-        "stone": "#e5e3dc",
-        "sandstone": "#868b90",
-        "concrete": "#b9c6d0",
-        "frame": "#e4dfd0",
-        "green": "#4b543b",
-        "bronze": "#4b2d22",
-        "ochre": "#854534",
-        "slate": "#4c4c4a",
-        "glass": "#3b4448"
+        "brick": "#6d5a51",
+        "red": "#8c5847",
+        "greyBrick": "#3f3e40",
+        "white": "#eeebe2",
+        "stone": "#d9d3c4",
+        "sandstone": "#b9c4cb",
+        "concrete": "#4d5257",
+        "ochre": "#a8553a",
+        "slate": "#55575a",
+        "bronze": "#2f4a3d",
+        "green": "#5c7f5a",
+        "copper": "#4f7a3f",
+        "gold": "#c9a24a",
+        "pink": "#6e2a30",
+        "blue": "#2f5f9e",
+        "paintBlack": "#24382f",
+        "dark": "#26292b",
+        "glass": "#5f8597"
       },
       "attribution": "3DBAG LoD2.2 shell & BAG footprints (CC BY 4.0 / CC0); Gemeente Amsterdam panoramas (CC BY 4.0)",
       "buildingFootprint": {
@@ -252322,14 +252328,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -26.260740280151367,
-          -2.3841858265427618e-8,
-          -33.48530197143555
+          -26.100000381469727,
+          -0.17999999225139618,
+          -33.48866271972656
         ],
         "max": [
-          21.511825561523438,
-          21.84600067138672,
-          32.49795913696289
+          21.399999618530273,
+          21.799999237060547,
+          32.75318145751953
         ]
       },
       "placement": {
@@ -252337,33 +252343,31 @@
           4.87871006,
           52.37382608
         ],
-        "altitudeMetres": -2.3841858265427618e-8,
+        "altitudeMetres": -0.17999999225139618,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 65.98326110839844,
-        "heightMetres": 21.846000695228575,
-        "depthMetres": 47.772565841674805,
-        "depthCoverage": 1.0036253328082942
+        "widthMetres": 66.2418441772461,
+        "heightMetres": 21.979999229311943,
+        "depthMetres": 47.5,
+        "depthCoverage": 0.9978991596638656
       },
-      "triangles": 9820,
-      "bytes": 154024,
+      "triangles": 8264,
+      "bytes": 114784,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "921ddca6b84a85c9",
+        "sourceHash": "85bd690bc2bbe2db",
         "buildVersion": 2,
-        "bytes": 66000,
-        "triangles": 3486,
-        "lod1SourceHash": "a6063f4b6e7a4b16"
+        "bytes": 70732,
+        "triangles": 2924
       },
       "lod2": {
-        "sourceHash": "921ddca6b84a85c9",
+        "sourceHash": "85bd690bc2bbe2db",
         "buildVersion": 6,
-        "bytes": 17388,
-        "triangles": 600,
-        "lod1SourceHash": "a6063f4b6e7a4b16",
+        "bytes": 17964,
+        "triangles": 564,
         "cap": 600
       }
     },

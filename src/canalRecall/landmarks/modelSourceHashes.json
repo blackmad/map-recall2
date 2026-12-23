@@ -1,5 +1,5 @@
 {
-  "toolchain": "f3ef350ef70789cce75e8ec43533b8639ef55d6cddf89abdeb878c2c12995936",
+  "toolchain": "b92b4bd02d79ad14e7d08db9da5265698b11a3ada0fd37aa7c7fbbddc5bc6077",
   "models": {
     "abn-amro-hoofdkantoor": "45b3feae1ea8ef02e29c0fc98f379d434b5cde34b0cc79c09324d0ed4701eab5",
     "academie-theater-dans": "66bf3c04ec1164fc3ee4eb7d7dcfa74fa02a5cd9048a0644bf5e3fb1528f2488",
@@ -79,7 +79,7 @@
     "blauwbrug": "02d20468aa4963e2111341db0dfb76ae0082dd6b1fd741916e0d1799d0d474a9",
     "blauwe-theehuis": "129de17b1a4ac2276072a44039991710d9ca476ce4118eba79079b83f3a78393",
     "bloemenmarkt-stalls": "2b647b00f5ff6bd39d0e416f2e9894909f901e64a4e4ff2db1fc6ccd01623d99",
-    "bloemgracht-121-129": "aae1868154eda0bb35a0da5454b419b7c2b53d522ad405daae884025768367bd",
+    "bloemgracht-121-129": "36ca74972fdf1d896c2d2aef657bfc862c8fc08f6cbb3f57d797ca8979f889b3",
     "bloemgracht-20-36": "ed44510e314295af0037220377ddc2e8a9e837a0bbff0217e960df6d324754a0",
     "bloemgracht-63-87": "781fc74dc6fdf6aad98495a9b5a6802b16e86e66c9e36286117d23ff19be422d",
     "bloemgrachtkerk": "8a85e8febbf7d7fc9d35068ed9bc9d259ce42d6997ed270547bde3f62cd56249",
@@ -260,7 +260,7 @@
     "foam": "5fbb7c4255603a55cce53d48369d160a3651c30204984cc568a6df7ef1c8fda3",
     "food-center-gate": "73034e755a6b55d6bd039a7193e0107e7694cae55ba7389c06243ab9b97b6a09",
     "forum-office": "37216140059151c2737dadda9512cbe50c70989e0a6cf78084bff798714870c0",
-    "frascati": "39adcd56b95882267971199e70a4799fcfc05f048dc30d05d76804401049a955",
+    "frascati": "93fb45bae936320f0014d67a98c21ca10c6879f5ff2c3c5a3dba28d0ff2e8e21",
     "gandhi-churchill-laan": "a1d2139819f8649fb326aa710962eec12478ab1e0cb97d747a6de5151c7a8481",
     "garage-noord": "849ad1c75d59439ed25e50401224e0a599f961a6e8e285748d11b10de746ce84",
     "gashouder": "a6a8c8fcdf2141c67bc5bab5c5a822674a9ad0fe652615c7edf5b73620f6d9b4",

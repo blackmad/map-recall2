@@ -37,6 +37,7 @@
  *
  * Flag off, nothing here runs: every adapter keeps its previous code path.
  */
+import { drawnSlot } from '../landmarks/materialSlots.ts';
 import { glassCutGlsl } from '../signFlush.js';
 import { modelWallFloorOn, modelWallTint } from './modelWallFloor.ts';
 import { contactShadeDefines, injectContactShade } from './contactShadeGlsl.ts';
@@ -1214,6 +1215,7 @@ export function slotForMaterial(material: any, infer: boolean, glassReflect: boo
     // The wall rule (wallRule.ts, `?wallRule=1`) reads a record or measured wall tint as measured.
     // Glass: an authored kit glass colour is drawn like a measured one, never lighter than the stock pane (palette.ts `glassSlotTint`).
     const inferred = ud.materialSlotSource === INFERRED_SLOT_SOURCE;
+    if (drawnSlot(material.name ?? '', ud.materialSlot, ud.tint) !== ud.materialSlot) return { slot: 'paint', tint: ud.tint, inferred };
     const ruled = glassSlotTint(ud.materialSlot, ud.tint, ruledSlotSource(ud.materialSlot, ud.tint, ud.tintSource === 'measured' ? 'measured' : undefined), inferred);
     const measured = ruled.source === 'measured';
     return { slot: ud.materialSlot, tint: ruled.tint, inferred, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true && (ud.chunkReturn !== true || chunkReturnsOn()) ? { windowGrid: true as const, ...gridOf(ud) } : {}) };

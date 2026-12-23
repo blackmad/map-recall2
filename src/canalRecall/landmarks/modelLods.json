@@ -1289,12 +1289,12 @@
   }
  },
  "frascati": {
-  "sourceHash": "3396d9692ae9e186",
+  "sourceHash": "2229909bcf5fd21f",
   "buildVersion": 2,
-  "bytes": 50100,
+  "bytes": 50096,
   "triangles": 1810,
   "lod2": {
-   "sourceHash": "3396d9692ae9e186",
+   "sourceHash": "2229909bcf5fd21f",
    "buildVersion": 6,
    "bytes": 13424,
    "triangles": 480,
@@ -9881,17 +9881,15 @@
   }
  },
  "bloemgracht-121-129": {
-  "sourceHash": "921ddca6b84a85c9",
+  "sourceHash": "85bd690bc2bbe2db",
   "buildVersion": 2,
-  "bytes": 66000,
-  "triangles": 3486,
-  "lod1SourceHash": "a6063f4b6e7a4b16",
+  "bytes": 70732,
+  "triangles": 2924,
   "lod2": {
-   "sourceHash": "921ddca6b84a85c9",
+   "sourceHash": "85bd690bc2bbe2db",
    "buildVersion": 6,
-   "bytes": 17388,
-   "triangles": 600,
-   "lod1SourceHash": "a6063f4b6e7a4b16",
+   "bytes": 17964,
+   "triangles": 564,
    "cap": 600
   }
  },

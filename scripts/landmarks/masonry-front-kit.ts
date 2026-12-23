@@ -171,6 +171,28 @@ export function roof(b: BuildingTools, pts: P3[], c: Col) {
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(f, 3)); g.computeVertexNormals(); b.add(g, c);
 }
 
+/** The hole between two t's and two heights. */
+export const opening = (t0: number, t1: number, y0: number, y1: number): Hole => ({t: (t0 + t1) / 2, w: t1 - t0, y0, y1});
+
+/** Plain walls up to `y` along a ground ring in BAG order (outside on the viewer's side), without the edges listed in `skip`. */
+export function ringWalls(b: BuildingTools, ring: P2[], y: number, c: Col, skip: number[] = [], y0 = 0) {
+  ring.forEach((p, i) => { if (!skip.includes(i)) { const f = new Front(b, p, ring[(i + 1) % ring.length]); f.patch(0, f.len, y0, y, 0, c); } });
+}
+
+/** A flat roof over a ground ring, facing up. */
+export function deck(b: BuildingTools, ring: P2[], y: number, c: Col) {
+  const at = ring.map(p => new T.Vector2(...p)), f: P3[] = T.ShapeUtils.triangulateShape(at, []).flatMap(k => {
+    const [p, q, r] = k.map(i => ring[i]), up = (q[1] - p[1]) * (r[0] - p[0]) - (q[0] - p[0]) * (r[1] - p[1]) >= 0;
+    return (up ? [p, q, r] : [p, r, q]).map(v => [v[0], y, v[1]] as P3);
+  });
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(f.flat(), 3)); g.computeVertexNormals(); b.add(g, c);
+}
+
+/** A box on a front closed on all sides, for pieces that stand free of the wall. */
+export function solidBox(f: Front, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
+  f.put(new T.BoxGeometry(t1 - t0, y1 - y0, o1 - o0).translate((t0 + t1) / 2, (y0 + y1) / 2, (o0 + o1) / 2), c);
+}
+
 /**
  * A curved bay on a Front: the arc of a circle standing `proj` out of the wall over t0..t1. Along it `s` runs from the viewer's left
  * (0..len, metres of arc), `y` up, `o` out along the arc's own normal. Openings are cut and glazed on the curve.

@@ -17503,6 +17503,29 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   // src/canalRecall/signFlush.ts
   var glassCutGlsl = (m) => `if (vTint.r > 0.99 && vTint.g < 0.01 && vTint.b > 0.99) { if (${m}.r > 0.5) discard; ${m}.r = 0.0; }`;
 
+  // src/canalRecall/landmarks/materialSlots.ts
+  var PALETTE_SLOT = {
+    brick: "brick",
+    greyBrick: "brick",
+    red: "brick",
+    stone: "stone",
+    sandstone: "stone",
+    concrete: "stone",
+    white: "stucco",
+    pink: "stucco",
+    ochre: "stucco",
+    slate: "slate",
+    bronze: "slate",
+    copper: "slate",
+    glass: "glass",
+    dark: "door",
+    frame: "frame",
+    gold: "accent",
+    blue: "accent",
+    green: "accent"
+  };
+  var PALETTE_NAMES = /* @__PURE__ */ new Set([...Object.keys(PALETTE_SLOT), "greyBrick", "paintBlack"]);
+
   // src/canalRecall/look/contactShadeGlsl.ts
   var CROWN_CODE = {
     off: { lo: -0.3, hi: 0.6 },

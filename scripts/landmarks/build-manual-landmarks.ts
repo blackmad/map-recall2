@@ -1951,7 +1951,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='de-walvis')buildDeWalvis(w,d,helpers);
     else if(id==='hotel-arena')buildHotelArena(w,d,helpers);
     else if(id==='transvaal-kraaipan-noord')buildTransvaalKraaipanNoord(w,d,helpers);
-    else if(id==='bloemgracht-121-129')buildBloemgracht121129(w,d,helpers);
+    else if(id==='bloemgracht-121-129')buildBloemgracht121129(helpers);
     else if(id==='bloemgracht-20-36')buildBloemgracht2036(w,d,helpers);
     else if(id==='kloveniersburgwal-29-39')buildKloveniersburgwal2939(w,d,helpers);
     else if(id==='bloemgracht-63-87')buildBloemgracht6387(w,d,helpers);

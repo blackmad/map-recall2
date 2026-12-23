@@ -1107,18 +1107,18 @@
       "dateSource": "asset-update"
     },
     "bloemgracht-121-129": {
-      "updatedAt": "2026-12-23T01:08:56.646Z",
-      "version": "921ddca6b84a85c9",
+      "updatedAt": "2026-12-23T04:38:26.051Z",
+      "version": "85bd690bc2bbe2db",
       "dateSource": "asset-update"
     },
     "bloemgracht-121-129.lod1": {
-      "updatedAt": "2026-12-23T01:20:09.562Z",
-      "version": "8b948b1e50716f53",
+      "updatedAt": "2026-12-23T04:36:39.859Z",
+      "version": "9bb50a535d4ad76d",
       "dateSource": "asset-update"
     },
     "bloemgracht-121-129.lod2": {
-      "updatedAt": "2026-12-23T03:48:34.523Z",
-      "version": "31b14cdc57b59edb",
+      "updatedAt": "2026-12-23T04:36:41.187Z",
+      "version": "4ab6e97834ae92c5",
       "dateSource": "asset-update"
     },
     "bloemgracht-20-36": {
@@ -3712,18 +3712,18 @@
       "dateSource": "asset-update"
     },
     "frascati": {
-      "updatedAt": "2026-12-23T04:17:12.923Z",
-      "version": "3396d9692ae9e186",
+      "updatedAt": "2026-12-23T04:32:06.603Z",
+      "version": "2229909bcf5fd21f",
       "dateSource": "asset-update"
     },
     "frascati.lod1": {
-      "updatedAt": "2026-12-23T04:14:41.227Z",
-      "version": "66f9b02057b4110d",
+      "updatedAt": "2026-12-23T04:32:11.015Z",
+      "version": "49fce47cab2f456e",
       "dateSource": "asset-update"
     },
     "frascati.lod2": {
-      "updatedAt": "2026-12-23T04:14:43.147Z",
-      "version": "2f1d768a2993ba59",
+      "updatedAt": "2026-12-23T04:32:12.155Z",
+      "version": "a3f8389652097278",
       "dateSource": "asset-update"
     },
     "gandhi-churchill-laan": {

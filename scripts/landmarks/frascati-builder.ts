@@ -13,7 +13,7 @@
  */
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {Front, outline, rect, roof, round, strokeLetters, type Col, type Hole, type P2} from './masonry-front-kit';
+import {deck, Front, opening, outline, rect, roof, ringWalls, solidBox, strokeLetters, type Col, type Hole, type P2} from './masonry-front-kit';
 
 const BRICK: Col = 'brick', ARCH: Col = 'ochre', TRIM: Col = 'white', GREY: Col = 'concrete', PLASTER: Col = 'stone', SIDE: Col = 'greyBrick';
 /** Along the Nes: where the tall part ends, and the piers' middles. */
@@ -28,28 +28,23 @@ export const NES_ARCHES: {t: number; w: number; blind?: boolean}[] = [
 export const NES_UPPER: P2[] = [[1.4, 2.15], [2.4, 3.6], [3.9, 4.65], [4.95, 5.75], [7.15, 7.75], [8.05, 9.2], [9.5, 10.2], [11.5, 13.2], [14.45, 15.1], [15.4, 16.5], [16.8, 17.45], [18.75, 19.5], [19.95, 21.25], [21.75, 22.4], [23.75, 24.65]];
 
 export function buildFrascati(b: BuildingTools) {
-  const add = (g: T.BufferGeometry, c: Col) => { const n = g.index ? g.toNonIndexed() : g; n.deleteAttribute('uv'); n.computeVertexNormals(); b.add(n, c); };
-  /** Plain walls along a ring (BAG order) up to `y`, without the edges listed in `skip`. */
-  const walls = (ring: P2[], y: number, c: Col, skip: number[] = [], y0 = 0) => ring.forEach((p, i) => { if (!skip.includes(i)) { const f = new Front(b, p, ring[(i + 1) % ring.length]); f.patch(0, f.len, y0, y, 0, c); } });
-  const deck = (ring: P2[], y: number, c: Col = 'slate') => { const g = new T.ShapeGeometry(new T.Shape(ring.map(p => new T.Vector2(...p)))).rotateX(Math.PI / 2).translate(0, y, 0), p = g.toNonIndexed(), a = p.getAttribute('position'); for (let i = 0; i < a.count; i += 3) { const [x, z] = [a.getX(i + 1), a.getZ(i + 1)]; a.setXYZ(i + 1, a.getX(i + 2), y, a.getZ(i + 2)); a.setXYZ(i + 2, x, y, z); } add(p, c); };
-  /** A box closed on all sides, for pieces that stand free of the wall. */
-  const solid = (f: Front, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) => f.put(new T.BoxGeometry(t1 - t0, y1 - y0, o1 - o0).translate((t0 + t1) / 2, (y0 + y1) / 2, (o0 + o1) / 2), c);
+  const walls = (ring: P2[], y: number, c: Col, skip: number[] = []) => ringWalls(b, ring, y, c, skip), box = opening, solid = solidBox;
 
   const N = new Front(b, [-17.7, 23.9], [19.6, 26.4]), K = new Front(b, [11.4, -26.6], [5.1, -27.6]);
 
   // ---- volumes behind the fronts ------------------------------------------------------------------------------------------------------------
   const step = N.at(TALL), back = N.at(TALL, -5.4);
   const front: P2[] = [N.at(0), step, back, [4.9, 19], [-12.3, 19], [-12.3, -7.5], [-16.3, -7.5], [-16.1, 0.9]];
-  walls(front, TOP, BRICK, [0]); deck(front, TOP);
+  walls(front, TOP, BRICK, [0]); deck(b, front, TOP, 'slate');
   const right: P2[] = [step, N.at(N.len), [19.9, 19.3], [14.8, 19.5], back];
-  walls(right, LOW, BRICK, [0]); deck(right, LOW);
+  walls(right, LOW, BRICK, [0]); deck(b, right, LOW, 'slate');
   // stage house: a flat top between two steep slopes
   const [x0, x1, x2, x3] = [-12.3, -9.3, 2, 4.8], [z0, z1] = [-7.3, 22], eave = 11, top = 16.1;
   for (const z of [z0, z1]) { const f = z === z1 ? new Front(b, [x0, z], [x3, z]) : new Front(b, [x3, z], [x0, z]), w = x3 - x0, m = (v: number) => (z === z1 ? v - x0 : x3 - v); const ring: P2[] = [[0, 0], [w, 0], [w, eave], ...(z === z1 ? [[m(x2), top], [m(x1), top]] : [[m(x1), top], [m(x2), top]]) as P2[], [0, eave]]; f.face(ring, [], 0, BRICK); }
   roof(b, [[x0, eave, z0], [x1, top, z0], [x1, top, z1], [x0, eave, z1]], 'slate'); roof(b, [[x1, top, z0], [x2, top, z0], [x2, top, z1], [x1, top, z1]], 'slate'); roof(b, [[x2, top, z0], [x3, eave, z0], [x3, eave, z1], [x2, top, z1]], 'slate');
   new Front(b, [x3, z1], [x3, z0]).patch(0, z1 - z0, 0, eave, 0, BRICK); new Front(b, [x0, z0], [x0, z1]).patch(0, z1 - z0, 0, eave, 0, BRICK);
   // low halls east of it, one with a pitched roof along the courtyard
-  const hall: P2[] = [[x3, 5.6], [x3, 19.2], [14.8, 19.5], [14.9, 5.5]]; walls(hall, 7, BRICK); deck(hall, 7);
+  const hall: P2[] = [[x3, 5.6], [x3, 19.2], [14.8, 19.5], [14.9, 5.5]]; walls(hall, 7, BRICK); deck(b, hall, 7, 'slate');
   const shed: P2[] = [[13.7, 5.4], [13.7, 15.9], [19.4, 15.9], [19.1, 5.4]]; walls(shed, 6.7, BRICK);
   for (const [z, s] of [[15.9, 1], [5.4, -1]] as const) { const f = s > 0 ? new Front(b, [13.7, z], [19.4, z]) : new Front(b, [19.1, z], [13.7, z]); f.face(s > 0 ? [[0, 6.7], [f.len, 6.7], [1.3, 9]] : [[0, 6.7], [f.len, 6.7], [f.len - 1.3, 9]], [], 0, BRICK); }
   roof(b, [[13.7, 6.7, 5.4], [15, 9, 5.4], [15, 9, 15.9], [13.7, 6.7, 15.9]], 'slate'); roof(b, [[15, 9, 5.4], [19.1, 6.7, 5.4], [19.4, 6.7, 15.9], [15, 9, 15.9]], 'slate');
@@ -60,13 +55,12 @@ export function buildFrascati(b: BuildingTools) {
     roof(b, [A, e, p, q, B], 'slate'); roof(b, [e, D, r, p], 'slate'); roof(b, [p, r, C, q], 'slate');
     new Front(b, [x3, 0.2], [14.4, 0.1]).face([[0, 8.8], [9.6, 8.8], [8.1, 10.9], [0, 10.9]], [], 0, BRICK); new Front(b, [14.2, -7.1], [x3, -7.1]).face([[0, 8.8], [9.4, 8.8], [9.4, 13.9], [2.8, 13.9]], [], 0, BRICK); }
   // low roof between the stage house and the canal house, and the lean-to in the west corner
-  const link: P2[] = [[14.2, -7], [18.3, -7.1], [17.7, -15], [10.8, -15.4], [10.9, -17.6], [4.6, -17.6], [4.1, -8.8], [-5.8, -8.7], [-5.8, -7.4]]; walls(link, 7, BRICK); deck(link, 7);
+  const link: P2[] = [[14.2, -7], [18.3, -7.1], [17.7, -15], [10.8, -15.4], [10.9, -17.6], [4.6, -17.6], [4.1, -8.8], [-5.8, -8.7], [-5.8, -7.4]]; walls(link, 7, BRICK); deck(b, link, 7, 'slate');
   roof(b, [[-16.2, 7.7, -7.5], [-16.1, 7.7, 0.9], [-18.9, 3.4, 0.7], [-18.4, 3.4, -7.5]], 'slate');
   new Front(b, [-18.4, -7.5], [-18.9, 0.7]).patch(0, 8.2, 0, 3.4, 0, BRICK); new Front(b, [-16.2, -7.5], [-18.4, -7.5]).face([[0, 0], [2.2, 0], [2.2, 3.4], [0, 7.7]], [], 0, BRICK); { const f = new Front(b, [-18.9, 0.7], [-16.1, 0.9]); f.face([[0, 0], [f.len, 0], [f.len, 7.7], [0, 3.4]], [], 0, BRICK); const g = new Front(b, [-16.1, 0.9], [-16.2, -7.5]); g.patch(0, g.len, 0, 7.7, 0, BRICK); }
 
   // ---- the Nes front ------------------------------------------------------------------------------------------------------------------------
   const arch = (a: typeof NES_ARCHES[number]): Hole => ({t: a.t, w: a.w, y0: 4.2, y1: 6.32, rise: Math.min(2.1, a.w / 2), seg: 12});
-  const box = (t0: number, t1: number, y0: number, y1: number): Hole => ({t: (t0 + t1) / 2, w: t1 - t0, y0, y1});
   const lights = NES_ARCHES.filter(a => !a.blind).map(arch), upper = NES_UPPER.map(([p, q]) => box(p, q, 8.65, 10.1));
   const cafe = box(1.45, 5.0, 0.12, 3.3), porch = box(5.2, 6.0, 0.12, 3.3), kassa = box(11.55, 13.25, 0.12, 3.35), gate = box(18.75, 22.4, 0.12, 3.35), shop = box(23.65, 26.4, 0.95, 4.0), door = box(28.05, 30.75, 0.12, 3.35), side = box(31.0, 32.1, 0.12, 3.35), shop2 = box(33.4, 36.35, 0.95, 4.0);
   const ground = [cafe, porch, kassa, gate, shop, door, side, shop2];
@@ -150,7 +144,7 @@ export function buildFrascati(b: BuildingTools) {
   const inset: P2[] = [[10.4, -17.6], [10.75, -25.5], [5.9, -26.2], [5.3, -17.6]], RT = 13.9;
   const foot: P2[] = [house[0], [11.38, -26.1], [5.075, -27.1], house[3]]; roof(b, [[11.4, EAVE, -26.6], [5.1, EAVE, -27.6], [5.075, EAVE, -27.1], [11.38, EAVE, -26.1]], 'slate');
   foot.forEach((p, i) => { const j = (i + 1) % 4, [q, r, s] = [foot[j], inset[j], inset[i]]; if (i < 3) roof(b, [[p[0], EAVE, p[1]], [q[0], EAVE, q[1]], [r[0], RT, r[1]], [s[0], RT, s[1]]], 'slate'); else new Front(b, p, q).face([[0, EAVE], [6.4, EAVE], [5.8, RT], [0.7, RT]], [], 0, SIDE); });
-  deck(inset, RT);
+  deck(b, inset, RT, 'slate');
   // dormer with a pediment, a scroll at each side and the hoisting beam
   const dw: Hole = {t: M, w: 0.8, y0: 11.5, y1: 12.75, rise: 0.4, seg: 8}, o = -0.02;
   K.wall(rect(M - 1, M + 1, 11.15, 13.2), [dw], PLASTER, o, 0.2); K.glaze(dw, {frame: TRIM, depth: 0.18, lights: 2, bar: 0.07, transoms: [12.1]}, o);
