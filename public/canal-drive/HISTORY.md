@@ -11,6 +11,10 @@
 - **One bore for both ways** (`tunnels.ts` `footBeside`, `parallelRuns`, `slotCut`): a sidewalk tunnel beside a rideable one widens
   its side of the cut, raised 0.13 m behind a kerb. Its wall is pale; the tiles' pattern is not drawn. Under three or more tracks the
   walls reach the decks (`wallsToDecks`). Each end runs on 6 to 16 m until the street is level (`runOn`).
+- **Its ends (2026-12-23):** a paving corner exactly on the wall line took the floor's level while its triangle lay outside, and stood up as a spike of up to
+  4 m; `clipMeshAtCuts` now gives it the level of the side the triangle lies on, at every tunnel. The parapets of a passage with a foot side rise with
+  the wall. The fill of a street dip at its mouth is not drawn (`surface.ts` `atMouth`: a ridge of 0.24 m at the city end). The asphalt floor stops at the
+  kerb. Only a cycle passage gets a foot side: the Overschiestraat, a road, had paving laid over it in an earlier version of this change.
 - **`npm run check:bores`:** looks along every tunnel's lane, and its foot side, for faces standing across it. 67 bores; what is
   still in the way is recorded in `bores-known.json` and may only fall.
   On main's code it finds 20 faces across the Cuyperspassage and 23 bores with something in the way; now none there and 20.

@@ -397,11 +397,20 @@ test('the foot side of a cycle passage lies in its bore, on its own side, raised
   assert.ok(Math.abs(slot.left[10] - 6.5) < 0.01 && Math.abs(slot.right[10] - 2.5) < 0.01, `reach ${slot.left[10]} left, ${slot.right[10]} right`);
   assert.equal(slot.foot?.side, 1);
   const zs = cutMeshes(slot, () => true).foot.positions.filter((_, i) => i % 3 === 2);
-  assert.ok(zs.length > 0 && zs.every(z => Math.abs(z - FOOT_SIDE_M) < 0.02), 'the foot side is raised over the floor');
+  assert.ok(zs.some(z => Math.abs(z - FOOT_SIDE_M) < 0.02) && zs.every(z => Math.abs(z - FOOT_SIDE_M) < 0.02 || z < 0.03), 'the foot side is raised over the floor, level past the mouths');
   const track = (x: number): Vec2[] => [[x, -20], [x, 20]];
   assert.equal(wallsToDecks(slot, [track(0.5), track(5.5)]), slot, 'two tracks are no yard');
   const tall = wallsToDecks({ ...slot, rimL: slot.rimL.map(() => 1), rimR: slot.rimR.map(() => 1) }, [track(-5.5), track(0.5), track(5.5)]);
   assert.ok(tall.rimL[slot.x.length >> 1] > 2.3);
+  // The floor stops at the kerb under it: no asphalt under the pavement.
+  const fz = cutMeshes(slot, () => true).floor.positions;
+  assert.ok(fz.every((_, i) => i % 3 !== 1 || fz[i] < slot.foot!.from + 0.3), 'the floor ends at the kerb');
+  // Its parapets start from the level street: no wall end stands up beside the path.
+  const low = cutMeshes({ ...slot, portals: [], rimL: slot.floor.map(z => z + 0.2), rimR: slot.floor.map(z => z + 0.2) }, () => true).walls.positions.filter((_, i) => i % 3 === 2);
+  assert.ok(Math.max(...low) < 0.35, `a parapet of ${Math.max(...low)} m on a wall of 0.2 m`);
+  // A road tunnel's footway is no foot side (the Overschiestraat under the A10 got paving over its road).
+  const road = { ...way(9, { highway: 'tertiary', name: 'Cuyperspassage', tunnel: 'yes' }, cycle.points, 4) };
+  assert.equal(parallelRuns(tunnelRuns([road, foot, ...open])).length, 2, 'only a cycle passage has a foot side');
   // A foot tunnel of another name on another level stays out.
   const other = way(7, { highway: 'footway', name: 'Westtunnel', layer: '-1', tunnel: 'yes', bicycle: 'no' }, [[-40, 4], [40, 4]], 2.5);
   assert.equal(parallelRuns(tunnelRuns([cycle, other, ...open])).length, 2);

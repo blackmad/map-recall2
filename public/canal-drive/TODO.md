@@ -156,11 +156,9 @@ Free for Antigravity:
 - 20 of 67 bores still have something in the way (2026-12-23): 15 in the lane, 5 at head height only (`scripts/own-ground/bores-known.json`;
   `npm run check:bores` prints each place and layer).
   Track parts at six places (425316696, 513872539, 529707940/1, 405890309, 553813489); at the rest kerbs and paving of a street nearby.
-- Cuyperspassage: posts stand on the kerb line (from a station model, not the ground), a slit of sky above the west wall, paving
-  spikes through the tiled wall at the IJ side, a ridge in the cycle path at the city side, a plain
-  slab where the city entrance has a brick front with a round concrete frame, no tile pattern and no lamps.
-  Blind review 2026-12-23, worst first: those spikes (a paving triangle spans the bore's edge, floor on one side and bank on the other);
-  the other wall's end over the path edge at the IJ side, red paving through it, its cap loose; the ridge; a black strip along the wall foot.
+- Cuyperspassage: posts stand on the kerb line (from a station model, not the ground), a slit of sky above the west wall, a small
+  scrap of paving on the tiled wall and a shard of red on the other one at the IJ side, a hairline seam in the road at the city side, a black strip
+  along the wall foot, a plain slab where the city entrance has a brick front with a round concrete frame, no tile pattern and no lamps.
 - Not counted yet: passages whose second way has no bore, and street highlights drawn well over or under the riding floor.
 
 ## Footbridge decks that sag between their banks (2026-12-19, updated 2026-12-20)

@@ -750,10 +750,10 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
 const lowerMedian = (v: number[]): number => { const s = v.filter(x => x === x).sort((a, b) => a - b); return s.length ? s[(s.length - 1) >> 1] : NaN; };
 
 type Run = ReturnType<typeof tunnelRuns>[number];
-/** A foot tunnel on the same level as the ride beside it: its pavement (`footway=sidewalk`) or of its name. */
+/** A foot tunnel on the same level as the cycle passage beside it: its pavement (`footway=sidewalk`) or of its name. Not a road's: the Overschiestraat's slot holds its footway already, and a foot side laid paving over the road. */
 const footBeside = (ride: Run, foot: Run): boolean => {
   const a = ride.ways[0].tags, b = foot.ways[0].tags;
-  return rideableTags(a) && !rideableTags(b) && (b.highway === 'footway' || b.highway === 'pedestrian' || b.highway === 'path') && (a.layer ?? '0') === (b.layer ?? '0')
+  return a.highway === 'cycleway' && !rideableTags(b) && (b.highway === 'footway' || b.highway === 'pedestrian' || b.highway === 'path') && (a.layer ?? '0') === (b.layer ?? '0')
     && (b.footway === 'sidewalk' || (!!a.name && a.name === b.name));
 };
 /**
@@ -1389,12 +1389,19 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
     const mx = (c.x[i] + c.x[i + 1]) / 2, my = (c.y[i] + c.y[i + 1]) / 2;
     if (!owns(mx, my)) continue;
     // Floor: edge to edge at the floor (the bands' own lifts sit above it).
-    const fl = [edge(i, 1), edge(i + 1, 1), edge(i + 1, -1), edge(i, -1)];
+    // On the foot side it stops at the kerb: that pavement is its own floor.
+    const raised = !!c.foot && c.s[i] >= c.foot.ext[0] - 0.1 && c.s[i + 1] <= c.s[n - 1] - c.foot.ext[1] + 0.1, stop = (j: number, sg: 1 | -1) => (c.foot?.side === sg ? edge(j, sg, c.foot.from + FOOT_KERB_M / 2 - (sg > 0 ? c.left : c.right)[j]) : edge(j, sg));
+    const fl = [stop(i, 1), stop(i + 1, 1), stop(i + 1, -1), stop(i, -1)];
     const zf = [c.floor[i], c.floor[i + 1], c.floor[i + 1], c.floor[i]].map(z => z + FLOOR_LIFT_M);
     const k = fl.map((p, q) => vertex(floor, p[0], p[1], zf[q]));
     // Up-facing: left edge (a, b) then right edge (b', a'): a, b, b', a' runs clockwise from above when the left normal is left.
     floor.indices.push(k[0], k[2], k[1], k[0], k[3], k[2]);
-    if (c.foot && c.s[i] >= c.foot.ext[0] - 0.1 && c.s[i + 1] <= c.s[n - 1] - c.foot.ext[1] + 0.1) {
+    // Past the mouths the pavement lies level with the ride: its floor is paving too.
+    if (c.foot && !raised) {
+      const sg = c.foot.side, q = [stop(i, sg), stop(i + 1, sg), edge(i + 1, sg), edge(i, sg)].map((e, j) => vertex(foot, e[0], e[1], zf[j] - FLOOR_LIFT_M - 0.02)); // under the street's own layers
+      if (sg > 0) foot.indices.push(q[0], q[1], q[2], q[0], q[2], q[3]); else foot.indices.push(q[0], q[2], q[1], q[0], q[3], q[2]);
+    }
+    if (raised && c.foot) {
       const sg = c.foot.side, reach = sg > 0 ? c.left : c.right, at = (j: number, o: number) => edge(j, sg, o - reach[j]), f0 = c.foot.from, f1 = f0 + FOOT_KERB_M;
       const za = c.floor[i] + FOOT_SIDE_M, zb = c.floor[i + 1] + FOOT_SIDE_M, a0 = at(i, f0), b0 = at(i + 1, f0), a1 = at(i, f1), b1 = at(i + 1, f1), a2 = edge(i, sg), b2 = edge(i + 1, sg), nm = normalAt(c, i);
       quad(walls, [[a0[0], a0[1], c.floor[i]], [b0[0], b0[1], c.floor[i + 1]], [b0[0], b0[1], zb], [a0[0], a0[1], za]], [-nm[0] * sg, -nm[1] * sg, 0], C.parapet);
@@ -1423,7 +1430,9 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
       if (!w[i] || !w[i + 1]) continue;
       if (rim[i] - c.floor[i] < 0.15 && rim[i + 1] - c.floor[i + 1] < 0.15) continue;
       const a = edge(i, sg), b = edge(i + 1, sg), into: [number, number, number] = [-(normalAt(c, i)[0]) * sg, -(normalAt(c, i)[1]) * sg, 0];
-      const ta = rim[i] + parapet, tb = rim[i + 1] + parapet, la = ta - COPING_LIP_M, lb = tb - COPING_LIP_M;
+      // A passage with a foot side: its parapets rise with the wall under them, from nothing at the level street.
+      const over = (j: number) => (c.foot ? parapet * Math.max(0, Math.min(1, (rim[j] - c.floor[j] - 0.15) / 0.85)) : parapet);
+      const ta = rim[i] + over(i), tb = rim[i + 1] + over(i + 1), la = ta - COPING_LIP_M, lb = tb - COPING_LIP_M;
       const fa = c.floor[i] - 0.3, fb = c.floor[i + 1] - 0.3;
       // Face: from under the floor up to the coping's lip, stained at the foot.
       quad(walls, [[a[0], a[1], fa], [b[0], b[1], fb], [b[0], b[1], lb], [a[0], a[1], la]], into,
@@ -1491,7 +1500,7 @@ export function cutMeshes(c: Cut, owns: (x: number, y: number) => boolean): CutM
 // ------------------------------------------------------------------ portal clip (engine round 5, R5-C2, issue #263)
 
 /** A ground triangle spanning a wall line by more than this (metres of height) is clipped there. */
-export const PORTAL_CLIP_SPAN_M = 0.3;
+export const PORTAL_CLIP_SPAN_M = 0.3, FOOT_CLIP_SPAN_M = 0.12;
 /** A vertex this far (metres) inside or outside a strip's edge counts as on that side; nearer is on the line. */
 const PORTAL_CLIP_EPS_M = 0.05;
 /** Lift kept over the side's level by a clipped piece, clamped (metres). */
@@ -1585,6 +1594,8 @@ export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x:
   if (!cuts.length || !m.indices.length) return m;
   // The ring's own box (a cut's bbox may be its centreline's: the strip reaches past it).
   const rings = cuts.flatMap(cutOpenRings).map(r => { return { ring: [r.map(q => [q[0], q[1]] as [number, number])] as Polygon, bbox: [Math.min(...r.map(q => q[0])), Math.min(...r.map(q => q[1])), Math.max(...r.map(q => q[0])), Math.max(...r.map(q => q[1]))] }; });
+  // A foot side's bore is as wide as the street: its shallow ends (an ankle's depth) are cut at the wall too.
+  const footCuts = cuts.filter(c => c.foot), nearFoot = (b: readonly number[]) => footCuts.some(c => b[0] <= c.bbox[2] && b[2] >= c.bbox[0] && b[1] <= c.bbox[3] && b[3] >= c.bbox[1]);
   const p = m.positions, keep: number[] = [], added: number[] = [];
   let out: MeshArrays | null = null;
   const st = stats ?? { split: 0, pieces: 0, dropped: 0, failed: 0 };
@@ -1599,7 +1610,7 @@ export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x:
     if (area2 < 1e-4) { keep.push(...v); continue; }
     const tb = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
     const local = rings.filter(r => !(r.bbox[2] < tb[0] || r.bbox[0] > tb[2] || r.bbox[3] < tb[1] || r.bbox[1] > tb[3])).map(r => r.ring);
-    if (!local.length || (keepInside && span <= PORTAL_CLIP_SPAN_M)) { keep.push(...v); continue; }
+    if (!local.length || (keepInside && span <= (footCuts.length && nearFoot(tb) ? FOOT_CLIP_SPAN_M : PORTAL_CLIP_SPAN_M))) { keep.push(...v); continue; }
     const side = v.map((_, j) => cutMargin(cuts, xs[j], ys[j], opts));
     const ins = side.filter(s => s.margin > PORTAL_CLIP_EPS_M).length, outs = side.filter(s => s.margin < -PORTAL_CLIP_EPS_M).length;
     // A !keepInside layer (land, park fills: masked out inside open tunnel slots anyway) whose triangle lies entirely
@@ -1610,6 +1621,19 @@ export function clipMeshAtCuts(m: MeshArrays, cuts: readonly Cut[], outside: (x:
     // headwall closes it), however near an open side its inside vertices are.
     const lid = ends ? v.map((_, j) => (side[j].margin < -PORTAL_CLIP_EPS_M ? mouthLid(cuts, xs[j], ys[j]) : NaN)) : null;
     const overLid = !!lid && side.every((q, j) => !(q.margin < -PORTAL_CLIP_EPS_M) || lid[j] === lid[j]);
+    // A corner on the wall line itself belongs to the side the others lie on: the drape gave it the other side's level, and
+    // the triangle stood up along the wall (the paving spikes at the Cuyperspassage's ends, 2026-12-23).
+    if (keepInside && !ins !== !outs) {
+      const wrong = v.map((_, j) => { if (Math.abs(side[j].margin) > PORTAL_CLIP_EPS_M || !side[j].walled) return NaN; const z = ins ? side[j].floor : outZ(xs[j], ys[j]); return Math.abs(zs[j] - z) > PORTAL_CLIP_LIFT_MAX_M && (ins ? zs[j] > z : zs[j] < z) ? z : NaN; });
+      if (wrong.some(z => z === z)) {
+        const lifts = v.flatMap((_, j) => (Math.abs(side[j].margin) > PORTAL_CLIP_EPS_M ? [zs[j] - (ins ? side[j].floor : outZ(xs[j], ys[j]))] : [])), lift = Math.max(0, Math.min(PORTAL_CLIP_LIFT_MAX_M, lifts.reduce((a, b) => a + b, 0) / lifts.length));
+        out ??= { positions: m.positions.slice(), uvs: m.uvs.slice(), indices: [], ...(m.colors ? { colors: m.colors.slice() } : {}) };
+        const o = out;
+        added.push(...v.map((q, j) => (wrong[j] === wrong[j] ? vertex(o, xs[j], ys[j], wrong[j] + lift, m.colors ? [m.colors[q * 3], m.colors[q * 3 + 1], m.colors[q * 3 + 2]] : undefined) : q)));
+        st.split++; st.pieces++;
+        continue;
+      }
+    }
     if (!ins || !outs || (!overLid && side.some(q => !q.walled && Math.abs(q.margin) < 6))) { keep.push(...v); continue; }
     const tri: Polygon = [[[xs[0], ys[0]], [xs[1], ys[1]], [xs[2], ys[2]], [xs[0], ys[0]]]];
     let outer: MultiPolygon, inner: MultiPolygon;

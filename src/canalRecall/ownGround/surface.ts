@@ -170,6 +170,9 @@ const inBank = (p: DeckProfile, s: number): boolean => !!p.banks && p.banks.some
 /** The lateral blend at station `s`, `rise` metres of deck over the relief (BANK_SIDE_GRADE beside a bank climb). */
 const blendAt = (p: DeckProfile, s: number, rise: number): number => (p.banks && inBank(p, s) ? Math.min(BANK_SIDE_MAX_M, Math.max(DECK_BLEND_M, rise / BANK_SIDE_GRADE)) : DECK_BLEND_M);
 
+/** A street dip's fill this near a passage's mouth is not drawn (GroundSurface.atMouth), metres. */
+const MOUTH_FILL_M = 8;
+
 export class GroundSurface {
   readonly decks: DeckSurface[] = [];
   /** Decks by BUCKET_M square, keyed bucketKey(bx, by) (a number: the template-string key allocated on every lookup). */
@@ -295,11 +298,26 @@ export class GroundSurface {
         (this.fillBuckets.get(k) ?? this.fillBuckets.set(k, []).get(k)!).push(f);
       }
   }
+  /**
+   * Does a fill lie at the mouth of a passage with a foot side (tunnels.ts Cut.foot)? The street's dip there is the way down
+   * into it, not a culvert: filled, it stood as a ridge 0.24 m high across the city end of the Cuyperspassage.
+   */
+  private atMouth(f: Fill): boolean {
+    if (this.mouths.version !== this.cutVersion) this.mouths = { version: this.cutVersion, at: this.cuts.filter(c => c.foot).flatMap(c => [0, c.x.length - 1].map((i): Vec2 => [c.x[i], c.y[i]])), of: new WeakMap() };
+    if (!this.mouths.at.length) return false;
+    const was = this.mouths.of.get(f);
+    if (was !== undefined) return was;
+    const is = f.pts.some(p => this.mouths.at.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < MOUTH_FILL_M));
+    this.mouths.of.set(f, is);
+    return is;
+  }
+  private mouths: { version: number; at: Vec2[]; of: WeakMap<Fill, boolean> } = { version: -1, at: [], of: new WeakMap() };
+
   private filled(x: number, y: number, r: number): number {
     const list = this.fillBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     if (!list) return r;
     let z = r;
-    for (const f of list) { const v = fillAt(f, x, y, r); if (v === v && v > z) z = v; }
+    for (const f of list) { const v = fillAt(f, x, y, r); if (v === v && v > z && !this.atMouth(f)) z = v; }
     return z;
   }
 
