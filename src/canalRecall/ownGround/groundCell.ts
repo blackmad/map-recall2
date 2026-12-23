@@ -24,6 +24,7 @@
 // (LOD 0) or 2 m (LOD 1).
 
 import earcut from 'earcut';
+import { FILL_SINK_VISIBLE_M, FLUSH_SINK_VISIBLE_M, landDrop, sinkUnderFlush } from './sinkUnderFlush.js';
 import { trialOn, type GroundTrialFlags } from './groundFixes.js';
 import { RAIL_LIGHT_M } from './railLight.js';
 import { buildWaterMask, maskDistance, maskTexels, quayWallMesh, splitShoresAtRings, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water.js';
@@ -770,6 +771,13 @@ export function buildCell(input: CellInput): BuiltCell {
     landMesh = split.land;
     if (split.strips) add('garden', split.strips, 'land'); // under the greens (STRIP_SINK_M): where one covers it, it does not show
   }
+  // Under a flush road piece the land and the grass fills go down (sinkUnderFlush.ts).
+  const flushRoadAt = (x: number, y: number) => { const k = roadCover!.find(x, y); return k >= 0 && roadIndex!.records[k].f === 1 && roadIndex!.records[k].h === 0 && roadDrawn!(k); };
+  const roadDrawnAt = (x: number, y: number) => { const k = roadCover!.find(x, y); return k >= 0 && roadDrawn!(k); };
+  const underFlush = !!(roadIndex && roadCover && roadDrawn);
+  // The land lies under the green as well, and a fill goes no further down than the land did, or the land would show through it.
+  if (underFlush && landMesh.indices.length) landMesh = sinkUnderFlush(landMesh, flushRoadAt, (x, y) => roadDrawnAt(x, y) || (!!cover && cover.find(x, y) >= 0) || inGreenUnion(x, y), FLUSH_SINK_VISIBLE_M);
+  const fillMost = underFlush ? landDrop(landMesh, gridZ, step) : undefined;
   add('land', landMesh, 'land');
   phase('land');
 
@@ -863,6 +871,7 @@ export function buildCell(input: CellInput): BuiltCell {
     }
     if (cover && (layer === 'park' || layer === 'garden')) { const r = cullCovered(m, cover); m = r.mesh; parkFillCulled += r.dropped; }
     m = cullUnderRoads(m);
+    if (underFlush && m.indices.length && (layer === 'park' || layer === 'wood' || layer === 'garden')) m = sinkUnderFlush(m, flushRoadAt, roadDrawnAt, FILL_SINK_VISIBLE_M, fillMost);
     add(layer, m, 'osmArea');
   }
 
