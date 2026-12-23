@@ -13713,5 +13713,45 @@
    "triangles": 319,
    "cap": 320
   }
+ },
+ "keizersgracht-280-294": {
+  "sourceHash": "ee2cf9393bccba4e",
+  "buildVersion": 3,
+  "bytes": 93468,
+  "triangles": 4967,
+  "far": true,
+  "lod2": {
+   "sourceHash": "ee2cf9393bccba4e",
+   "buildVersion": 6,
+   "bytes": 11860,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "keizersgracht-370-376": {
+  "sourceHash": "96cc7160b9880d41",
+  "buildVersion": 2,
+  "bytes": 41208,
+  "triangles": 1428,
+  "lod2": {
+   "sourceHash": "96cc7160b9880d41",
+   "buildVersion": 6,
+   "bytes": 13280,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "singel-367-373": {
+  "sourceHash": "e28848bf18f52b53",
+  "buildVersion": 2,
+  "bytes": 53264,
+  "triangles": 2187,
+  "lod2": {
+   "sourceHash": "e28848bf18f52b53",
+   "buildVersion": 6,
+   "bytes": 11880,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }

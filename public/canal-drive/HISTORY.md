@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## 310 more canal buildings, 88 models (2026-12-23)
+## 325 more canal buildings, 91 models (2026-12-23)
 
 The next stretches of block D on the four canals, from the most-seen list down, in the way of the entry of 22 December.
 
@@ -17,8 +17,8 @@ The next stretches of block D on the four canals, from the most-seen list down, 
 - Four older models whose gables were flat cut-outs (Cromhouthuizen, Odeon, Waldorf Astoria, Barbizon Palace) have carved claws now: `carvedClaws` in
   `canal-gables.ts`. The Waldorf's two hoist dormers got their round tops. Letters of the sign font no longer count as an untagged wall in `audit:glb`.
 - Shops in these rows are live: David said yes to live shop fronts in rebuilt rows on the four main canals (card, 2026-12-23). The window is a
-  `retailBay` in the house's `wins`, the model writes `<id>-retail-bays.json` and stands in `scripts/retail-bays/allow.json`. First seven rows:
-  Prinsengracht 176-182, 260-270, 284-288 and 290-294, Keizersgracht 467-471, Singel 413-419 and 426-428. A shop or cafe whose window stands more than
+  `retailBay` in the house's `wins`, the model writes `<id>-retail-bays.json` and stands in `scripts/retail-bays/allow.json`. First eight rows:
+  Prinsengracht 176-182, 260-270, 284-288 and 290-294, Keizersgracht 467-471, Singel 367-373, 413-419 and 426-428. A shop or cafe whose window stands more than
   1.6 m over the pavement keeps plain glass.
 - Twelve rows built before that yes got the same treatment: 30 shop windows (Singel 238-240, 381-385, 387-401, 390-408 and 480-500, Prinsengracht 186-192,
   255-261, 375-411 and 646-652, Keizersgracht 431-453 and 486-506, Herengracht 441-453). Small-paned fronts (Prinsengracht 124

@@ -4997,13 +4997,13 @@
       "dateSource": "asset-update"
     },
     "herengracht-441-453.lod1": {
-      "updatedAt": "2026-12-22T19:59:43.339Z",
-      "version": "68c9d801aa56b672",
+      "updatedAt": "2026-12-23T06:25:10.849Z",
+      "version": "cc02752ce76a6ae6",
       "dateSource": "asset-update"
     },
     "herengracht-441-453.lod2": {
-      "updatedAt": "2026-12-23T02:10:31.671Z",
-      "version": "59ea2282c3328b48",
+      "updatedAt": "2026-12-23T06:25:27.469Z",
+      "version": "b6a2e61a62195572",
       "dateSource": "asset-update"
     },
     "herengracht-448-456": {
@@ -6671,6 +6671,11 @@
       "version": "d7026d11ffb091af",
       "dateSource": "asset-update"
     },
+    "keizersgracht-280-294": {
+      "updatedAt": "2026-12-23T06:41:32.469Z",
+      "version": "ee2cf9393bccba4e",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-281": {
       "updatedAt": "2026-12-22T21:57:56.500Z",
       "version": "82305db90bd19db6",
@@ -6729,6 +6734,11 @@
     "keizersgracht-351-355.lod2": {
       "updatedAt": "2026-12-23T00:32:57.088Z",
       "version": "c0ccfc5aa6ee9d1a",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-370-376": {
+      "updatedAt": "2026-12-23T06:43:10.881Z",
+      "version": "96cc7160b9880d41",
       "dateSource": "asset-update"
     },
     "keizersgracht-385-397": {
@@ -6812,13 +6822,13 @@
       "dateSource": "asset-update"
     },
     "keizersgracht-431-453.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.959Z",
-      "version": "89684fe23c82b13e",
+      "updatedAt": "2026-12-23T06:25:10.705Z",
+      "version": "f886d41a8698c659",
       "dateSource": "asset-update"
     },
     "keizersgracht-431-453.lod2": {
-      "updatedAt": "2026-12-23T02:10:32.187Z",
-      "version": "4279b580a70c6b9a",
+      "updatedAt": "2026-12-23T06:25:26.913Z",
+      "version": "6bd42c09bb26dc8f",
       "dateSource": "asset-update"
     },
     "keizersgracht-463-465": {
@@ -6872,13 +6882,13 @@
       "dateSource": "asset-update"
     },
     "keizersgracht-486-506.lod1": {
-      "updatedAt": "2026-12-22T19:26:15.927Z",
-      "version": "1885acfa6e5524ae",
+      "updatedAt": "2026-12-23T06:25:10.213Z",
+      "version": "bca27979606b198b",
       "dateSource": "asset-update"
     },
     "keizersgracht-486-506.lod2": {
-      "updatedAt": "2026-12-23T02:10:32.247Z",
-      "version": "38f2696d7b778096",
+      "updatedAt": "2026-12-23T06:25:18.133Z",
+      "version": "125793e8a8c6a912",
       "dateSource": "asset-update"
     },
     "keizersgracht-514-524": {
@@ -11287,13 +11297,13 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.423Z",
-      "version": "efec031e592d5344",
+      "updatedAt": "2026-12-23T06:25:10.561Z",
+      "version": "875a9164081afc61",
       "dateSource": "asset-update"
     },
     "prinsengracht-186-192.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.099Z",
-      "version": "5dfa635255829c45",
+      "updatedAt": "2026-12-23T06:25:19.129Z",
+      "version": "e2aed00a43a6948b",
       "dateSource": "asset-update"
     },
     "prinsengracht-194-204": {
@@ -11392,13 +11402,13 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-255-261.lod1": {
-      "updatedAt": "2026-12-23T01:30:30.462Z",
-      "version": "ecd7e43fa5d56ef8",
+      "updatedAt": "2026-12-23T06:25:11.457Z",
+      "version": "61b3faaa2c426952",
       "dateSource": "asset-update"
     },
     "prinsengracht-255-261.lod2": {
-      "updatedAt": "2026-12-23T01:30:31.362Z",
-      "version": "7255b0d75e527695",
+      "updatedAt": "2026-12-23T06:25:30.065Z",
+      "version": "375a2be7263c0cc6",
       "dateSource": "asset-update"
     },
     "prinsengracht-260-270": {
@@ -11552,13 +11562,13 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-375-411.lod1": {
-      "updatedAt": "2026-12-22T19:59:43.567Z",
-      "version": "2ea868c1ba7b3b79",
+      "updatedAt": "2026-12-23T06:25:10.973Z",
+      "version": "a84ebedf51128388",
       "dateSource": "asset-update"
     },
     "prinsengracht-375-411.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.107Z",
-      "version": "dc1e7de91cd6b9de",
+      "updatedAt": "2026-12-23T06:25:28.569Z",
+      "version": "666c367dabe8dd0a",
       "dateSource": "asset-update"
     },
     "prinsengracht-382-398": {
@@ -11727,13 +11737,13 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-646-652-vijzelgracht-1-7.lod1": {
-      "updatedAt": "2026-12-22T20:20:08.459Z",
-      "version": "948c908734fec2f6",
+      "updatedAt": "2026-12-23T06:25:11.089Z",
+      "version": "821e576a168744be",
       "dateSource": "asset-update"
     },
     "prinsengracht-646-652-vijzelgracht-1-7.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.223Z",
-      "version": "398aee8a7dccf1bf",
+      "updatedAt": "2026-12-23T06:25:28.861Z",
+      "version": "58cc4bf3fb29a54a",
       "dateSource": "asset-update"
     },
     "prinsengracht-652-670": {
@@ -12817,13 +12827,13 @@
       "dateSource": "asset-update"
     },
     "singel-238-240.lod1": {
-      "updatedAt": "2026-12-22T21:35:33.424Z",
-      "version": "447b31175cb80716",
+      "updatedAt": "2026-12-23T06:25:11.209Z",
+      "version": "e5a74b9cb86ff156",
       "dateSource": "asset-update"
     },
     "singel-238-240.lod2": {
-      "updatedAt": "2026-12-22T21:35:35.476Z",
-      "version": "6bfd43ae76ea89a2",
+      "updatedAt": "2026-12-23T06:25:29.113Z",
+      "version": "89b18290644368a2",
       "dateSource": "asset-update"
     },
     "singel-364-372": {
@@ -12839,6 +12849,11 @@
     "singel-364-372.lod2": {
       "updatedAt": "2026-12-23T05:08:50.532Z",
       "version": "d851924dfdb22877",
+      "dateSource": "asset-update"
+    },
+    "singel-367-373": {
+      "updatedAt": "2026-12-23T06:42:22.229Z",
+      "version": "e28848bf18f52b53",
       "dateSource": "asset-update"
     },
     "singel-374-388": {
@@ -12862,13 +12877,13 @@
       "dateSource": "asset-update"
     },
     "singel-381-385.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.247Z",
-      "version": "149a7d1923107da9",
+      "updatedAt": "2026-12-23T06:25:10.441Z",
+      "version": "b1e3a01980a56b02",
       "dateSource": "asset-update"
     },
     "singel-381-385.lod2": {
-      "updatedAt": "2026-12-22T19:26:49.479Z",
-      "version": "d11c70cb22f26217",
+      "updatedAt": "2026-12-23T06:25:18.905Z",
+      "version": "32a6cc5c6759f6f7",
       "dateSource": "asset-update"
     },
     "singel-387-401": {
@@ -12877,13 +12892,13 @@
       "dateSource": "asset-update"
     },
     "singel-387-401.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.079Z",
-      "version": "8ea0d513eb8fb626",
+      "updatedAt": "2026-12-23T06:25:10.325Z",
+      "version": "073788849726f167",
       "dateSource": "asset-update"
     },
     "singel-387-401.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.635Z",
-      "version": "ab137dcbb0075c00",
+      "updatedAt": "2026-12-23T06:25:18.637Z",
+      "version": "276feb35f1e904be",
       "dateSource": "asset-update"
     },
     "singel-390-408": {
@@ -12892,13 +12907,13 @@
       "dateSource": "asset-update"
     },
     "singel-390-408.lod1": {
-      "updatedAt": "2026-12-22T21:43:44.160Z",
-      "version": "2eaebaddc64daeac",
+      "updatedAt": "2026-12-23T06:25:11.345Z",
+      "version": "2b5c350cadf5e609",
       "dateSource": "asset-update"
     },
     "singel-390-408.lod2": {
-      "updatedAt": "2026-12-22T21:43:45.020Z",
-      "version": "6734c83d30b96022",
+      "updatedAt": "2026-12-23T06:25:29.685Z",
+      "version": "269ee67e417daaaf",
       "dateSource": "asset-update"
     },
     "singel-413-419": {
@@ -12982,13 +12997,13 @@
       "dateSource": "asset-update"
     },
     "singel-480-500.lod1": {
-      "updatedAt": "2026-12-22T19:26:15.799Z",
-      "version": "045fffb22f14f285",
+      "updatedAt": "2026-12-23T06:25:10.065Z",
+      "version": "294c84b08a76b4ef",
       "dateSource": "asset-update"
     },
     "singel-480-500.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.639Z",
-      "version": "e2c8b758e2476f3d",
+      "updatedAt": "2026-12-23T06:25:16.817Z",
+      "version": "4931d577ebe3de05",
       "dateSource": "asset-update"
     },
     "singel-512-514": {
