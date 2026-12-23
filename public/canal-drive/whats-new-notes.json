@@ -3,6 +3,63 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Windows that belong to their house",
+      "text": "Homes from 1985 to 2004 that were built as one complex now look like one complex: the same brick, the same wide windows, and floors that line up over the passage. Windows cut in half where two houses meet are gone too: 2,878 houses had one, and 86 are left. Schools and cinemas drawn without a photo got white windows with crossbars in place of dark slabs, and shopfronts now run to the corner of their house instead of leaving a slice of window beside them.",
+      "where": [
+        4.88368,
+        52.42267
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-potvisstraat-windows-before.jpg",
+          "alt": "A complex drawn as a dozen different red-brick houses with mismatched windows",
+          "caption": "Potvisstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-potvisstraat-windows-after.jpg",
+          "alt": "The same complex in yellow and dark brown brick with matching wide windows on level floors",
+          "caption": "Potvisstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-school-windows-before.jpg",
+          "alt": "A school with large bare dark slabs for windows",
+          "caption": "Ruysdaelkade — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.27,
+              0.85
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-school-windows-after.jpg",
+          "alt": "The same school with narrower white windows with crossbars",
+          "caption": "Ruysdaelkade — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-half-window-before.jpg",
+          "alt": "A sliver of a house window beside the front of Brut de Mer",
+          "caption": "Marie Heinekenplein — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.1,
+              0.25,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-half-window-after.jpg",
+          "alt": "The front of Brut de Mer runs to the corner of its house",
+          "caption": "Marie Heinekenplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Old rows, sheds and workshops as they really look",
       "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have. The smaller rows of homes from before the war were read the same way: their own brick, with bay windows and balconies where the photo has them.",
       "where": [
@@ -1726,7 +1783,14 @@
         },
         {
           "src": "whats-new/2026-12-22-postwar-small-windows-before.jpg",
-          "guard": { "target": [0, 0.3, 1, 0.24] },
+          "guard": {
+            "target": [
+              0,
+              0.3,
+              1,
+              0.24
+            ]
+          },
           "alt": "Red-brown flats with wide windows on the ground floor",
           "caption": "Slauerhoffstraat — Before"
         },

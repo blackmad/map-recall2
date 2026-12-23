@@ -1,5 +1,5 @@
 /**
- * What the street fronts of generated flats built 1945-1984 carry (lane post-war housing, 2026-12-22): balcony stacks with
+ * What the street fronts of generated flats built 1945-2004 carry (lane post-war housing, 2026-12-22): balcony stacks with
  * panel or bar fronts, pale floor bands and coloured panels under the windows. `?postwarFronts=0` restores the earlier dice.
  *
  * Shares from the 106 fronts read on city panoramas (scripts/postwar-fronts/readings.json; seeded sample):
@@ -17,6 +17,7 @@
  */
 import type { ExtraContext, ExtraSink, WallComponent } from '../facadeExtraCore.js';
 import { doorSpan, drawClearBand, shadeHex, storeyZ, windowSpans } from '../facadeOrnaments.js';
+import { LATE_YEARS } from '../look/housingBlocks.js';
 import { hashSeed } from '../wallBays.js';
 
 type FlagGlobals = { __canalRecallPostwarFronts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -37,16 +38,21 @@ export type PostwarFront = {
   /** The stacks: standing free on their slabs, or between side walls as a loggia reads; `deck` a balustrade the length of every storey. */
   balcony?: 'slab' | 'framed' | 'deck'; front?: 'bars' | 'panel'; frontHex?: string;
   bands?: true; panelHex?: string;
+  /** 1985-2004: the wall ends in its own brick, without the diced white fascia. */
+  bareTop?: true;
   /** A closed ground storey (storage or garages, no homes) on the street side: what stands in its bare brick. */
   ground?: 'garages' | 'stores' | 'lights'; groundHex?: string;
 };
 type Shares = { balcony: number; panelFront: number; bands: number; panels: number };
 /** Shares of the read fronts; french balconies (a rail on a window) are not a stack and are left out. */
-export const FRONT_SHARES: Readonly<Record<'flat-1945' | 'flat-1965' | 'flat-1975' | 'row', Shares>> = {
+export const FRONT_SHARES: Readonly<Record<'flat-1945' | 'flat-1965' | 'flat-1975' | 'flat-1985' | 'row' | 'row-1985', Shares>> = {
   'flat-1945': { balcony: 24 / 43, panelFront: 6 / 24, bands: 4 / 43, panels: 7 / 43 },
   'flat-1965': { balcony: 7 / 11, panelFront: 6 / 7, bands: 3 / 11, panels: 2 / 11 },
   'flat-1975': { balcony: 13 / 21, panelFront: 7 / 12, bands: 11 / 21, panels: 10 / 21 },
   row: { balcony: 0, panelFront: 0, bands: 3 / 31, panels: 11 / 31 },
+  // 2026-12-23: 28 flats and 31 low houses of 1985-2004 whose front could be read, sampled the same way.
+  'flat-1985': { balcony: 10 / 28, panelFront: 3 / 10, bands: 1 / 28, panels: 4 / 28 },
+  'row-1985': { balcony: 0, panelFront: 0, bands: 2 / 31, panels: 1 / 31 },
 };
 const PANEL_FRONTS = ['#e4e2da', '#e4e2da', '#c9cdca', '#8d9ea6', '#6f8f86', '#5f7f9a'] as const;
 const BAR_FRONTS = ['#3a3f42', '#3a3f42', '#e9e7e0', '#4f6b5e'] as const;
@@ -64,15 +70,16 @@ export function longestWallM(polygons: readonly number[][][][]): number {
 
 /** The closed ground storeys of the read flats, by what stands in them: garage doors; storage doors between small windows; or
  *  small high windows alone. Blank ones (8 of the 35) count as small windows. Never a shop's ground, never a low row's. */
-export const GROUND_SHARES: Readonly<Record<'flat-1945' | 'flat-1955' | 'flat-1965' | 'flat-1975', { garages: number; stores: number; lights: number }>> = {
+export const GROUND_SHARES: Readonly<Record<'flat-1945' | 'flat-1955' | 'flat-1965' | 'flat-1975' | 'flat-1985', { garages: number; stores: number; lights: number }>> = {
   'flat-1945': { garages: 0, stores: 5 / 19, lights: 5 / 19 }, 'flat-1955': { garages: 5 / 22, stores: 2 / 22, lights: 8 / 22 },
   'flat-1965': { garages: 5 / 11, stores: 0, lights: 2 / 11 }, 'flat-1975': { garages: 0, stores: 0, lights: 3 / 20 },
+  'flat-1985': { garages: 3 / 28, stores: 1 / 28, lights: 2 / 28 },
 };
 const GROUND_DOORS = ['#7d8a90', '#7d8a90', '#3b4348', '#3b4348', '#c9ccc6', '#c9ccc6', '#d8cfae', '#8c4a3e', '#4a6d8f', '#5b7363'] as const;
 /** The front with its closed ground storey, when the block draws one. */
 export function withClosedGround(front: PostwarFront, year: number, storeys: number, blockSeed: string): PostwarFront {
   if (storeys < 3) return front;
-  const p = GROUND_SHARES[year < 1955 ? 'flat-1945' : year < 1965 ? 'flat-1955' : year < 1975 ? 'flat-1965' : 'flat-1975'];
+  const p = GROUND_SHARES[year < 1955 ? 'flat-1945' : year < 1965 ? 'flat-1955' : year < 1975 ? 'flat-1965' : year < LATE_YEARS.from ? 'flat-1975' : 'flat-1985'];
   const at = (hashSeed(`ground|${blockSeed}`) >>> 5) % 10000 / 10000;
   const ground = at < p.garages ? 'garages' : at < p.garages + p.stores ? 'stores' : at < p.garages + p.stores + p.lights ? 'lights' : null;
   return ground ? { ...front, ground, groundHex: GROUND_DOORS[(hashSeed(`ground-hex|${blockSeed}`) >>> 9) % GROUND_DOORS.length] } : front;
@@ -81,10 +88,10 @@ export function withClosedGround(front: PostwarFront, year: number, storeys: num
 /** A block's front, or an empty one: nothing to add, and the dice stay off. `storeys` counts the ground storey;
  *  `longSlab`: the pand has a street wall of DECK.lengthM. */
 export function postwarFrontFor(year: number, storeys: number, blockSeed: string, longSlab = false): PostwarFront {
-  const kind = storeys < 3 ? 'row' : year < 1965 ? 'flat-1945' : year < 1975 ? 'flat-1965' : 'flat-1975', p = FRONT_SHARES[kind];
+  const late = year >= LATE_YEARS.from, kind = storeys < 3 ? (late ? 'row-1985' : 'row') : year < 1965 ? 'flat-1945' : year < 1975 ? 'flat-1965' : late ? 'flat-1985' : 'flat-1975', p = FRONT_SHARES[kind];
   const draw = (salt: string) => (hashSeed(`${salt}|${blockSeed}`) >>> 5) % 10000 / 10000;
   const of = <T>(list: readonly T[], salt: string) => list[(hashSeed(`${salt}|${blockSeed}`) >>> 9) % list.length];
-  const out: PostwarFront = {};
+  const out: PostwarFront = late ? { bareTop: true } : {};
   if (draw('balcony') < p.balcony) {
     out.front = draw('front') < p.panelFront ? 'panel' : 'bars';
     // 21 loggias to 16 slab balconies were read.
@@ -92,7 +99,7 @@ export function postwarFrontFor(year: number, storeys: number, blockSeed: string
     out.frontHex = of(out.front === 'panel' ? PANEL_FRONTS : BAR_FRONTS, 'front-hex');
   }
   // The stated length is the wall's (balconyStacks): a shorter wall of the same block takes stacks.
-  if (storeys >= DECK.storeys && kind !== 'row' && longSlab) { out.balcony = 'deck'; out.front = 'panel'; out.frontHex = of(PANEL_FRONTS, 'front-hex'); }
+  if (storeys >= DECK.storeys && storeys >= 3 && longSlab) { out.balcony = 'deck'; out.front = 'panel'; out.frontHex = of(PANEL_FRONTS, 'front-hex'); }
   if (draw('bands') < p.bands) out.bands = true;
   if (draw('panels') < p.panels) out.panelHex = of(PANELS, 'panel-hex');
   return out;

@@ -28509,6 +28509,28 @@ void main() {
     }
   }
 
+  // src/canalRecall/look/clearWindows.ts
+  var CLEAR_WINDOWS_DEFAULT = false;
+  function clearWindowsOn(search) {
+    try {
+      const g = globalThis, q2 = search ?? g.location?.search;
+      if (q2) {
+        const v = new URLSearchParams(q2).get("clearWindows");
+        if (v !== null && v !== "") return v !== "0";
+      }
+      if (search === void 0 && typeof g.__canalRecallClearWindows === "boolean") return g.__canalRecallClearWindows;
+      const e = search === void 0 ? g.process?.env?.CLEAR_WINDOWS : void 0;
+      return e === void 0 || e === "" ? CLEAR_WINDOWS_DEFAULT : e !== "0";
+    } catch {
+      return CLEAR_WINDOWS_DEFAULT;
+    }
+  }
+  var CLEAR_WINDOWS = clearWindowsOn();
+  var frameWidth = (v, on = CLEAR_WINDOWS) => v.frameCm ?? (v.trimDensity === "restrained" ? on ? 9 : 5 : v.paleAccents ? 13 : on ? 10 : 9);
+  var frameColour = (v, on = CLEAR_WINDOWS) => v.frameHex ?? (v.openingGroup || v.frameTone === "dark" ? "#2c302f" : v.paintedFrames ? "#ffffff" : on ? "#fdfdfb" : "#f1ede2");
+  var BAR_HALF = CLEAR_WINDOWS ? { bar: 3.5, rail: 4, pane: 2 } : { bar: 2, rail: 3, pane: 1.5 };
+  var REVEAL = CLEAR_WINDOWS ? { shareX: 0.05, maxX: 5, shareY: 0.05, maxY: 7, near: 0.7, far: 0.88, soffit: 0.55 } : { shareX: 0.1, maxX: 10, shareY: 0.1, maxY: 14, near: 0.58, far: 0.82, soffit: 0.4 };
+
   // src/canalRecall/look/windowSdf.ts
   var CELL_DEBUG_CLASSES = [
     { name: "magnified (rho < 1)", rgb: [255, 0, 0] },
@@ -28568,6 +28590,8 @@ vec3 cellDebugColour(float layer) {
   var GLASS_STOPS = glassStops();
   var hexV3 = (hex) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
   var WINDOW_RECESS = windowRecessOn();
+  var fl = (n) => n.toFixed(1);
+  var B = { bar: fl(BAR_HALF.bar), bar2: fl(2 * BAR_HALF.bar), rail: fl(BAR_HALF.rail), rail2: fl(2 * BAR_HALF.rail), pane: fl(BAR_HALF.pane), pane4: fl(4 * BAR_HALF.pane) };
   var WINDOW_SDF_GLSL = windowSdfGlsl(false);
   function windowSdfGlsl(glassView, recess = WINDOW_RECESS) {
     const fc = recess ? "fc" : "frame.rgb";
@@ -28649,12 +28673,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     if (outer <= 0.0) continue;${recess ? `
     // Window recess (look/windowRecess.ts): the frame sits back in the opening; the masonry reveal shows between, the
     // soffit in shadow and the two jambs lit differently. The frame and glass below are drawn in the inset opening.
-    float rvx = min(10.0, 0.10 * (r.y - r.x)), rvy = min(14.0, 0.10 * (r.w - r.z));
+    float rvx = min(${fl(REVEAL.maxX)}, ${REVEAL.shareX.toFixed(2)} * (r.y - r.x)), rvy = min(${fl(REVEAL.maxY)}, ${REVEAL.shareY.toFixed(2)} * (r.w - r.z));
     r = vec4(r.x + rvx, r.y - rvx, r.z, r.w - rvy);
     float inner = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
     float reveal = max(outer - inner, 0.0);
     float soffit = smoothstep(r.w - fw.y, r.w + fw.y, p.y);
-    float revealShade = mix(p.x < 0.5 * (r.x + r.y) ? 0.58 : 0.82, 0.40, soffit);
+    float revealShade = mix(p.x < 0.5 * (r.x + r.y) ? ${REVEAL.near.toFixed(2)} : ${REVEAL.far.toFixed(2)}, ${REVEAL.soffit.toFixed(2)}, soffit);
     c = mix(c, vec3(revealShade * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)}), reveal * wk); m = mix(m, vec2(1.0, 0.0), reveal * wk);
     outer = inner;
     if (outer <= 0.0) continue;` : ""}
@@ -28678,20 +28702,20 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float bh = 1.0, bv = 1.0;
     float hp = max(py1 - py0, 1e-3), wp = max(px1 - px0, 1e-3);
     if (muntin > 0.5 && muntin < 1.5) {
-      if (band) { bh = wsBarFade(2.0, fpx.y); barMean = (1.0 - bh) * 4.0 / hp; }
-      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, 2.0);
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); barMean = (1.0 - bh) * ${B.bar2} / hp; }
+      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, ${B.bar});
     } else if (muntin < 2.5 && muntin > 1.5) {
-      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 / wp; }
-      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, 2.0), bv * wsBarV(p, fw, py0, py1, xm, 2.0));
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); bv = wsBarFade(${B.bar}, fpx.x); barMean = (1.0 - bh) * ${B.bar2} / hp + (1.0 - bv) * ${B.bar2} / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, ${B.bar}), bv * wsBarV(p, fw, py0, py1, xm, ${B.bar}));
     } else if (muntin < 3.5 && muntin > 2.5) {
       if (band) { bh = wsBarFade(4.0, fpx.y); bv = wsBarFade(4.0, fpx.x); barMean = (1.0 - bh) * 8.0 / hp + (1.0 - bv) * 8.0 / wp; }
       bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.42 * h - 4.0, 4.0), bv * wsBarV(p, fw, py0, py1, xm, 4.0));
     } else if (muntin < 4.5 && muntin > 3.5) {
       float bh3 = 1.0, bh15 = 1.0, bv15 = 1.0;
-      if (band) { bh3 = wsBarFade(3.0, fpx.y); bh15 = wsBarFade(1.5, fpx.y); bv15 = wsBarFade(1.5, fpx.x); barMean = ((1.0 - bh3) * 6.0 + (1.0 - bh15) * 6.0) / hp + (1.0 - bv15) * 6.0 / wp; }
-      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
+      if (band) { bh3 = wsBarFade(${B.rail}, fpx.y); bh15 = wsBarFade(${B.pane}, fpx.y); bv15 = wsBarFade(${B.pane}, fpx.x); barMean = ((1.0 - bh3) * ${B.rail2} + (1.0 - bh15) * ${B.pane4}) / hp + (1.0 - bv15) * ${B.pane4} / wp; }
+      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, ${B.rail}), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, ${B.pane}), wsBarH(p, fw, px0, px1, top - 0.75 * h, ${B.pane})));
       float third = (px1 - px0) / 3.0;
-      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
+      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, ${B.pane}), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, ${B.pane})));
     } else if (muntin > 4.5 && muntin < 5.5) {
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
@@ -28711,8 +28735,8 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
       // mullion stopping at the toplight bar.
       float tb = top - 0.27 * h;
-      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 * (tb - py0) / (hp * wp); }
-      bars = max(bh * wsBarH(p, fw, px0, px1, tb, 2.0), bv * wsBarV(p, fw, py0, tb, xm, 2.0));
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); bv = wsBarFade(${B.bar}, fpx.x); barMean = (1.0 - bh) * ${B.bar2} / hp + (1.0 - bv) * ${B.bar2} * (tb - py0) / (hp * wp); }
+      bars = max(bh * wsBarH(p, fw, px0, px1, tb, ${B.bar}), bv * wsBarV(p, fw, py0, tb, xm, ${B.bar}));
     }
     float glass = pane * (1.0 - bars);${recess ? `
     // Window recess (look/windowRecess.ts): the head's shadow down the top of the pane (following an arched or segmental
@@ -29245,7 +29269,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         ctx.fill();
       } else ctx.fillRect(x - 11, y - 11, w + 22, h + 22);
     }
-    const frameColour = v.frameHex ?? (v.openingGroup || v.frameTone === "dark" ? "#2c302f" : v.paintedFrames ? "#ffffff" : "#f1ede2");
+    const frameColour2 = frameColour(v);
     if (v.sill === "board") {
       p.fill("ink", "#dcd8cf");
       ctx.fillRect(x - 6, y + h, w + 12, 7);
@@ -29254,7 +29278,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         ctx.fillRect(x - 6, y + h + 7, w + 12, 4);
       });
     }
-    p.fill(v.paintedFrames ? "accent" : "ink", frameColour);
+    p.fill(v.paintedFrames ? "accent" : "ink", frameColour2);
     if (shape === "segmental") segmentalPath(ctx, x, y, w, h, headRise);
     else if (shape === "arch") {
       ctx.beginPath();
@@ -29267,7 +29291,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       p.rr(x, y, w, h, Math.min(w / 2, 28));
     } else p.rr(x, y, w, h, topR);
     ctx.fill();
-    const m = v.frameCm ?? (restrained ? 5 : v.paleAccents ? 13 : 9);
+    const m = frameWidth(v);
     p.shade(() => {
       const g = ctx.createLinearGradient(0, y, 0, y + h);
       g.addColorStop(0, GLASS_STOPS[0]);
@@ -29320,16 +29344,16 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         ctx.fill();
       } else ctx.fillRect(x + m, y + m, w - 2 * m, h - 2 * m);
     }
-    p.fill(v.paintedFrames ? "accent" : "ink", frameColour);
+    p.fill(v.paintedFrames ? "accent" : "ink", frameColour2);
     if (v.sash === "paired-transom") {
-      const bar = 4;
+      const bar = 2 * BAR_HALF.bar;
       ctx.fillRect(x + m, y + h * 0.27 - bar / 2, w - 2 * m, bar);
       const mb = v.mullionShare ? Math.round(w * v.mullionShare) : bar;
       ctx.fillRect(x + w / 2 - mb / 2, v.mullionShare ? y : y + m, mb, v.mullionShare ? h : h - 2 * m);
     } else if (v.sash === "transom") {
-      ctx.fillRect(x + m, y + h * 0.29 - 2, w - 2 * m, 4);
+      ctx.fillRect(x + m, y + h * 0.29 - BAR_HALF.bar, w - 2 * m, 2 * BAR_HALF.bar);
     } else if (v.sash === "t-window") {
-      const bar = 4, tb = y + h * 0.27;
+      const bar = 2 * BAR_HALF.bar, tb = y + h * 0.27;
       ctx.fillRect(x + m, tb - bar / 2, w - 2 * m, bar);
       ctx.fillRect(x + w / 2 - bar / 2, tb, bar, y + h - m - tb);
     } else if (v.sash === "wide-narrow" || v.sash === "narrow-wide") {
@@ -29345,9 +29369,10 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       ctx.fillRect(x + w / 2 - 4, y + m, 8, h - 2 * m);
       ctx.fillRect(x + m, y + h * 0.42, w - 2 * m, 8);
     } else {
-      ctx.fillRect(x + m, y + h / 2 - 3, w - 2 * m, 6);
-      for (let c = 1; c < 3; c++) ctx.fillRect(x + m + (w - 2 * m) * c / 3 - 1.5, y + m, 3, h - 2 * m);
-      for (const half of [0, 1]) ctx.fillRect(x + m, y + h / 4 + half * (h / 2) - 1.5, w - 2 * m, 3);
+      const { rail: rail2, pane } = BAR_HALF;
+      ctx.fillRect(x + m, y + h / 2 - rail2, w - 2 * m, 2 * rail2);
+      for (let c = 1; c < 3; c++) ctx.fillRect(x + m + (w - 2 * m) * c / 3 - pane, y + m, 2 * pane, h - 2 * m);
+      for (const half of [0, 1]) ctx.fillRect(x + m, y + h / 4 + half * (h / 2) - pane, w - 2 * m, 2 * pane);
     }
   }
   function canalGroundGeometry(v) {
@@ -29558,15 +29583,15 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var BROWN_CAFE = { fasciaTop: 20, fasciaH: 46, glassTop: 90, riser: 72, side: 30, mullions: 3, transom: 0.26 };
   function brownCafeAt(p, w, groundY) {
-    const { ctx } = p, B = BROWN_CAFE;
+    const { ctx } = p, B2 = BROWN_CAFE;
     const timber = "#2e1c12", panel = "#3b261a";
-    const x0 = B.side, x1 = w - B.side, y0 = B.glassTop, y1 = groundY - B.riser, gw = x1 - x0, gh = y1 - y0;
+    const x0 = B2.side, x1 = w - B2.side, y0 = B2.glassTop, y1 = groundY - B2.riser, gw = x1 - x0, gh = y1 - y0;
     p.fill("ink", timber);
     ctx.fillRect(0, 10, w, groundY - 10);
-    fascia(p, 14, B.fasciaTop, w - 28, B.fasciaH);
-    const panes = B.mullions + 1, pw = gw / panes;
+    fascia(p, 14, B2.fasciaTop, w - 28, B2.fasciaH);
+    const panes = B2.mullions + 1, pw = gw / panes;
     p.fill("ink", panel);
-    for (let k = 0; k < panes; k++) ctx.fillRect(x0 + k * pw + 10, y1 + 14, pw - 20, B.riser - 30);
+    for (let k = 0; k < panes; k++) ctx.fillRect(x0 + k * pw + 10, y1 + 14, pw - 20, B2.riser - 30);
     glassRect(p, x0, y0, gw, gh, 1);
     p.shade(() => {
       for (let k = 0; k < panes; k++) {
@@ -29588,7 +29613,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     });
     p.fill("ink", timber);
     for (let k = 1; k < panes; k++) ctx.fillRect(x0 + Math.round(k * pw) - 4, y0, 8, gh);
-    ctx.fillRect(x0, y0 + Math.round(gh * B.transom), gw, 6);
+    ctx.fillRect(x0, y0 + Math.round(gh * B2.transom), gw, 6);
     p.shade(() => {
       ctx.fillStyle = "rgba(0,0,0,0.40)";
       ctx.fillRect(x0, y0, gw, 7);

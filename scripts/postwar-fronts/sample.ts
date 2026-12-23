@@ -1,7 +1,7 @@
 /**
- * Post-war housing (1945-84), step 1: a photo of the street front of a random sample of the houses the generator draws.
+ * Post-war housing (1945-2004), step 1: a photo of the street front of a random sample of the houses the generator draws.
  *
- *   node --import tsx scripts/postwar-fronts/sample.ts [--scale=<n>]
+ *   node --import tsx scripts/postwar-fronts/sample.ts [--scale=<n>] [--strata=flat-1985,row-1985]
  *
  * Strata: flats (over 9 m or 150 m2) per decade and low rows. The pick is a hash of the pand id, at most one per 250 m
  * cell; houses with a model of their own, sheds and non-housing uses are left out. Each front is the longest road-facing
@@ -24,13 +24,14 @@ core.http.minGapMs = 120;
 const OUT = path.resolve(import.meta.dirname, '../../artifacts/postwar-fronts');
 fs.mkdirSync(path.join(OUT, 'photos'), { recursive: true });
 const scale = Number(process.argv.find(a => a.startsWith('--scale='))?.slice(8) ?? 1);
-const QUOTA: Record<Stratum, number> = { 'flat-1945': 24, 'flat-1955': 36, 'flat-1965': 24, 'flat-1975': 24, 'row-1945': 24, 'row-1965': 18 };
+const QUOTA: Record<Stratum, number> = { 'flat-1945': 24, 'flat-1955': 36, 'flat-1965': 24, 'flat-1975': 24, 'row-1945': 24, 'row-1965': 18, 'flat-1985': 36, 'row-1985': 36 };
+const only = process.argv.find(a => a.startsWith('--strata='))?.slice(9).split(',');
 
 const rank = (id: string) => createHash('sha256').update(`postwar-fronts:${id}`).digest('hex');
 const short = (id: string) => id.replace(/^NL\.IMBAG\.Pand\./, '');
 const covered = modelCoveredIds();
 const pool = loadCity().map(b => ({ b, id: short(b.id), s: stratumOf(b) }))
-  .filter((r): r is { b: CityBuilding; id: string; s: Stratum } => !!r.s && r.id.startsWith('0363') && !covered.has(r.id))
+  .filter((r): r is { b: CityBuilding; id: string; s: Stratum } => !!r.s && r.id.startsWith('0363') && !covered.has(r.id) && (!only || only.includes(r.s)))
   .sort((p, q) => (rank(p.id) < rank(q.id) ? -1 : 1));
 const SAMPLE = path.join(OUT, 'sample.json');
 const out: Record<string, any> = fs.existsSync(SAMPLE) ? JSON.parse(fs.readFileSync(SAMPLE, 'utf8')) : {};

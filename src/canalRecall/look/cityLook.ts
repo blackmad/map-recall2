@@ -65,6 +65,7 @@ import { accentGlsl, packMask } from './maskPacking.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
+import { CLEAR_WINDOWS } from './clearWindows.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
@@ -552,7 +553,7 @@ const GLASS_REFLECT_EMISSIVE = /* glsl */ `else {
  * so the colour divided by (1 - share) is the frame/wall the pixel's remainder shows, drawn in linear light.
  */
 const GLASS_VIEW_SLOT_SHARE = /* glsl */ `
-cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : 0.0;`;
+cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : ${CLEAR_WINDOWS ? `vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glassTint}.0) < 0.5 ? 0.75 : ` : ''}0.0;`;
 const GLASS_VIEW_CHUNK_SHARE = /* glsl */ `
 cityC /= max(1.0 - cityGlassK, 1e-4);`;
 /**

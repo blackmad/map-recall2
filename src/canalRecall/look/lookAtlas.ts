@@ -6,6 +6,7 @@
 // - a versioned extract built offline by scripts/look-atlas/build-look-atlas.ts
 //   (public/data/extracts/amsterdam/look-atlas-v1/; its --check paints in a browser and compares bytes with the
 //   published file): opt-in, `?lookAtlas=extract`.
+import { clearWindowsOn } from './clearWindows.js';
 import type { Look } from '../bayTextures.js';
 import type { LookAtlasArrays } from './paintLookAtlas.js';
 import { flushStamp } from '../signFlush.js';
@@ -115,7 +116,8 @@ export function lookAtlasStamp(bundleSrc: string, search?: string): string | nul
     if (!stamp) return stamp;
     // `?windowRecess=0` (windowRecess.ts) paints the cells without the recess, sills and plinth contact: its own too.
     // `?doorRecess=0` (doorRecess.ts) paints the doors flat as before: its own too.
-    return `${stamp}${paneFillOn() ? '' : '~paneFill0'}${stoneAccentsOn(search) ? '~stoneAccents' : ''}${windowRecessOn(search) ? '' : '~windowRecess0'}${doorRecessOn(search) ? '' : '~doorRecess0'}`;
+    // `?clearWindows=1` (clearWindows.ts) paints wider white frames: its own until it is the default.
+    return `${stamp}${paneFillOn() ? '' : '~paneFill0'}${stoneAccentsOn(search) ? '~stoneAccents' : ''}${windowRecessOn(search) ? '' : '~windowRecess0'}${doorRecessOn(search) ? '' : '~doorRecess0'}${clearWindowsOn(search) ? '~clearWindows' : ''}`;
   } catch { return null; }
 }
 

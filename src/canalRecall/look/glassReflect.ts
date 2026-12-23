@@ -20,6 +20,7 @@
  * Flag off, or a material without the extra: no variant, define, program key or shader text changes (cityLook.ts
  * `reflect` is never set). GLBs without the tag are byte-identical (scripts/landmarks/glass-finish-tags.ts).
  */
+import { CLEAR_GLASS, CLEAR_WINDOWS } from './clearWindows.ts';
 import { SKY } from './sunny.ts';
 import { SUN_DIRECTION } from '../rendererShared/lightRig.ts';
 
@@ -288,6 +289,10 @@ export const GLASS_VIEW = {
   foldPitch: [0.06, 0.2],
   foldDepth: [0.05, 0.15],
   head: 0.25,
+  /** Shares of Venetian and roller blinds let down to the sill, and of drawn curtains standing apart. */
+  fullVenetian: 0.3,
+  fullRoller: 0.2,
+  parted: 0.5,
   hemBar: 0.4,
   hemShadow: 0.3,
   fadePx: [8, 16],
@@ -373,6 +378,7 @@ export const GLASS_VIEW_COHERENT: GlassViewParams = {
   roomShift: 0.35,
   venetianShare: 0.25,
   lampWarmth: 0.35,
+  ...(CLEAR_WINDOWS ? CLEAR_GLASS : {}),
 };
 /** Plan grid (m) the front's uv origin is quantised to for its house hash. */
 export const GLASS_HOUSE_GRID_M = 2.0;
@@ -550,7 +556,7 @@ export function glassViewCoverInto(
   }
   if (kind === 'venetian') {
     if (!inBox) return;
-    const hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
+    const hem = e < P.fullVenetian ? -1.2 : -0.7 + 1.4 * e;
     const cover = smooth(hem - edge, hem + edge, qy) * fade;
     const slatFreq = 18 + 10 * fract(hash * 23.7);
     const slatPitch = 0.85 / slatFreq;
@@ -565,7 +571,7 @@ export function glassViewCoverInto(
   }
   if (kind === 'roller') {
     if (!inBox) return;
-    const hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
+    const hem = e < P.fullRoller ? -1.2 : -0.6 + 1.3 * e;
     const cover = smooth(hem - edge, hem + edge, qy) * fade;
     const bar = 1 - P.hemBar * (1 - smooth(0, 2 * edge + 0.04, qy - hem)) * smooth(hem - edge, hem, qy);
     const shadow = 1 - P.hemShadow * fade * (1 - smooth(0, 0.25, hem - qy)) * (1 - smooth(hem - edge, hem + edge, qy));
@@ -574,7 +580,7 @@ export function glassViewCoverInto(
     return;
   }
   if (!inBox) return;
-  const parted = fract(hash * 19.3) < 0.5;
+  const parted = fract(hash * 19.3) < P.parted;
   const cover = (parted ? smooth(0.1 + 0.2 * e, 0.3 + 0.2 * e, Math.abs(qx)) : 1) * fade;
   const pitch = P.foldPitch[0] + (P.foldPitch[1] - P.foldPitch[0]) * fract(hash * 17.1), depth = P.foldDepth[0] + (P.foldDepth[1] - P.foldDepth[0]) * fract(hash * 21.7);
   const w = 2 * Math.PI * xm / pitch;
@@ -695,7 +701,7 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
     if (k >= kinds.x && k < kinds.y) {
       o = mix(o, ${v3(linHex(P.net))} * (0.9 + 0.1 * covQ.y) * revealAo * (1.0 - 0.5 * F), ${f(P.netCover)});
     } else if (isVenetian) {
-      float hem = e < 0.3 ? -1.2 : -0.7 + 1.4 * e;
+      float hem = e < ${f(P.fullVenetian)} ? -1.2 : -0.7 + 1.4 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float slatFreq = 18.0 + 10.0 * fract(hash * 23.7);
       float slatPitch = 0.85 / slatFreq;
@@ -706,13 +712,13 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? 'float house, float 
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v3(linHex(P.roller))} * slatShade * revealAo * (1.0 - 0.35 * F), cover * 0.88);
     } else if (k < kinds.x) {
-      float hem = e < 0.2 ? -1.2 : -0.6 + 1.3 * e;
+      float hem = e < ${f(P.fullRoller)} ? -1.2 : -0.6 + 1.3 * e;
       float cover = smoothstep(hem - edge, hem + edge, covQ.y) * fade;
       float bar = 1.0 - ${f(P.hemBar)} * (1.0 - smoothstep(0.0, 2.0 * edge + 0.04, covQ.y - hem)) * smoothstep(hem - edge, hem, covQ.y);
       float shadow = 1.0 - ${f(P.hemShadow)} * fade * (1.0 - smoothstep(0.0, 0.25, hem - covQ.y)) * (1.0 - smoothstep(hem - edge, hem + edge, covQ.y));
       o = mix(o * shadow, ${v3(linHex(P.roller))} * (0.82 + 0.18 * smoothstep(-1.0, 1.0, -covQ.y)) * revealAo * bar * (1.0 - 0.4 * F), cover);
     } else {
-      float cover = (fract(hash * 19.3) < 0.5 ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
+      float cover = (fract(hash * 19.3) < ${f(P.parted)} ? smoothstep(0.1 + 0.2 * e, 0.3 + 0.2 * e, abs(covQ.x)) : 1.0) * fade;
       float pitch = ${f(P.foldPitch[0])} + ${f(P.foldPitch[1] - P.foldPitch[0])} * fract(hash * 17.1), w = 6.2831853 * covXm / pitch;
       float fold = 1.0 + (${f(P.foldDepth[0])} + ${f(P.foldDepth[1] - P.foldDepth[0])} * fract(hash * 21.7)) * (1.0 - smoothstep(0.16, 0.34, qa.w / pitch)) * (0.5 * sin(w + 40.0 * hash) + 0.3 * sin(w * 0.618 + 23.0 * hash) + 0.2 * sin(w * 1.37 + 7.0 * hash));
       o = mix(o, ${v3(linHex(P.curtain))} * fold * (1.0 - ${f(P.head)} * smoothstep(0.62, 0.74, covQ.y)) * revealAo * (1.0 - 0.5 * F), cover);

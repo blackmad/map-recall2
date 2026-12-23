@@ -20,6 +20,7 @@
 import { BALCONY_BAND_TOP_PX, BAY_PX, GROUND_PX, STOREY_PX, SHOP_KINDS, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, isSmoothCell, pairLayout, RIBBON_GROUND, sashAt, type BayVariant, type Look } from '../bayTextures.js';
 import { BAY_ENTRIES, bayVariant } from '../bayLook.js';
 import { LOOK_VARIANTS } from './palette.js';
+import { frameColour, frameWidth } from './clearWindows.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from '../streetFacadeRendering.js';
 import { lookAtlasLayers } from './paintLookAtlas.js';
 
@@ -50,9 +51,8 @@ function muntinOf(v: BayVariant): number {
 
 /** windowAt's frame and inset for the photo look (`drawn` false): the painter's literal values. */
 function windowOf(x: number, y: number, w: number, h: number, v: BayVariant): CanvasWindow {
-  const restrained = v.trimDensity === 'restrained';
-  const inset = v.frameCm ?? (restrained ? 5 : v.paleAccents ? 13 : 9);
-  const frame = v.frameHex ?? (v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2');
+  const inset = frameWidth(v);
+  const frame = frameColour(v);
   const shape = v.shape === 'segmental' ? 'segmental' : v.shape === 'arch' ? 'arch' : 'rect';
   return { x, y, w, h, shape, muntin: muntinOf(v), inset, frame, accent: !!v.paintedFrames, rise: Math.min(w * .10, h * .07) };
 }

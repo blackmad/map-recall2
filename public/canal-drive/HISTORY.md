@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Windows that belong to their house (2026-12-23)
+
+- **David on the Potvisstraat: "windows weird here".** Three causes. Homes of 1985-2004 took their design per house, so one
+  complex drew fourteen: a complex is now one reading (`scripts/look/complexes.ts`, `housing-blocks.ts`; 44,410 homes in read
+  complexes, 12,505 of them take a neighbour's reading). Rows of these homes are told apart from complexes by height as well as
+  distance (`HEIGHT_AS_M`). And the storeys of a house over a passage stood off its neighbours'.
+- **Half windows at a party wall.** A wall split where a neighbour's roof ends cut the painted window grid anywhere;
+  `wholeColumnPieces` / `cutSides` (`partyWallStoreys.ts`) cut only between windows. City count: 2,878 houses before, 86 after
+  (nearly all a ground storey over a slope). `check:cut-house-windows` holds four tiles; its count may only fall.
+- **"These windows look real bad" (Ruysdaelkade).** The generated 1912 school: 166 schools and 7 cinemas had no frame colour
+  read off a photo and drew bare dark slabs. They get slim white crossbarred windows, and pre-war ones at most 1.6 m wide.
+- **"Half-window" (beside Brut de Mer).** A front read off a photo ends where its span ends, and the house's own window grid
+  showed in the strip left over. `STRIP` (`storefronts.ts`): under 0.8 m the shop runs to the corner (31 strips); up to 1.7 m
+  the strip gets one whole stair door (76); wider strips keep the house.
+- **"Something weird about the look of windows everywhere".** Beside street photos: foggy grey glass on every window, thin
+  cream frames, an almost black line down the reveal, and one teal paint for the upper windows of described rows.
+  `look/clearWindows.ts` (`?clearWindows=1`) draws dark glass with some sky, curtains drawn back, half blinds and 9 cm white
+  frames. **Off until David has answered the card**; then set `CLEAR_WINDOWS_DEFAULT`.
+- Street recipes' own balcony stacks are never skipped by the post-war fronts (`facadeExtras.ts`, `definingComponent`).
+
 ## Closed ground floors under post-war flats (2026-12-22)
 
 - 35 of the 72 sampled flats of 1945-1984 whose ground floor could be read have no homes there: garages (10), storage doors (7), small high

@@ -6,6 +6,7 @@
 // S3 the 1962 Weesperstraat slab "moving stripes over its window grid while the camera moves".
 import { cityGlassGlsl, glassStops } from './cityGlass.ts';
 import { windowRecessOn } from './windowRecess.ts';
+import { BAR_HALF, REVEAL } from './clearWindows.ts';
 import { PHOTO_WALL_CELL_MEAN } from './palette.ts';
 
 /**
@@ -282,6 +283,9 @@ const hexV3 = (hex: string) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.s
  */
 /** Window recess (look/windowRecess.ts): head, jamb and bar shade on the glass, a bevel on the frame. Read once. */
 const WINDOW_RECESS = windowRecessOn();
+const fl = (n: number) => n.toFixed(1);
+/** The sash bars' half widths and areas as GLSL (look/clearWindows.ts BAR_HALF). */
+const B = { bar: fl(BAR_HALF.bar), bar2: fl(2 * BAR_HALF.bar), rail: fl(BAR_HALF.rail), rail2: fl(2 * BAR_HALF.rail), pane: fl(BAR_HALF.pane), pane4: fl(4 * BAR_HALF.pane) };
 export const WINDOW_SDF_GLSL = windowSdfGlsl(false);
 
 /**
@@ -370,12 +374,12 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     if (outer <= 0.0) continue;${recess ? `
     // Window recess (look/windowRecess.ts): the frame sits back in the opening; the masonry reveal shows between, the
     // soffit in shadow and the two jambs lit differently. The frame and glass below are drawn in the inset opening.
-    float rvx = min(10.0, 0.10 * (r.y - r.x)), rvy = min(14.0, 0.10 * (r.w - r.z));
+    float rvx = min(${fl(REVEAL.maxX)}, ${REVEAL.shareX.toFixed(2)} * (r.y - r.x)), rvy = min(${fl(REVEAL.maxY)}, ${REVEAL.shareY.toFixed(2)} * (r.w - r.z));
     r = vec4(r.x + rvx, r.y - rvx, r.z, r.w - rvy);
     float inner = wsOpening(p, fw, r.x, r.y, r.z, r.w, shape, rise);
     float reveal = max(outer - inner, 0.0);
     float soffit = smoothstep(r.w - fw.y, r.w + fw.y, p.y);
-    float revealShade = mix(p.x < 0.5 * (r.x + r.y) ? 0.58 : 0.82, 0.40, soffit);
+    float revealShade = mix(p.x < 0.5 * (r.x + r.y) ? ${REVEAL.near.toFixed(2)} : ${REVEAL.far.toFixed(2)}, ${REVEAL.soffit.toFixed(2)}, soffit);
     c = mix(c, vec3(revealShade * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)}), reveal * wk); m = mix(m, vec2(1.0, 0.0), reveal * wk);
     outer = inner;
     if (outer <= 0.0) continue;` : ''}
@@ -399,20 +403,20 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float bh = 1.0, bv = 1.0;
     float hp = max(py1 - py0, 1e-3), wp = max(px1 - px0, 1e-3);
     if (muntin > 0.5 && muntin < 1.5) {
-      if (band) { bh = wsBarFade(2.0, fpx.y); barMean = (1.0 - bh) * 4.0 / hp; }
-      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, 2.0);
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); barMean = (1.0 - bh) * ${B.bar2} / hp; }
+      bars = bh * wsBarH(p, fw, px0, px1, top - 0.29 * h, ${B.bar});
     } else if (muntin < 2.5 && muntin > 1.5) {
-      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 / wp; }
-      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, 2.0), bv * wsBarV(p, fw, py0, py1, xm, 2.0));
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); bv = wsBarFade(${B.bar}, fpx.x); barMean = (1.0 - bh) * ${B.bar2} / hp + (1.0 - bv) * ${B.bar2} / wp; }
+      bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.27 * h, ${B.bar}), bv * wsBarV(p, fw, py0, py1, xm, ${B.bar}));
     } else if (muntin < 3.5 && muntin > 2.5) {
       if (band) { bh = wsBarFade(4.0, fpx.y); bv = wsBarFade(4.0, fpx.x); barMean = (1.0 - bh) * 8.0 / hp + (1.0 - bv) * 8.0 / wp; }
       bars = max(bh * wsBarH(p, fw, px0, px1, top - 0.42 * h - 4.0, 4.0), bv * wsBarV(p, fw, py0, py1, xm, 4.0));
     } else if (muntin < 4.5 && muntin > 3.5) {
       float bh3 = 1.0, bh15 = 1.0, bv15 = 1.0;
-      if (band) { bh3 = wsBarFade(3.0, fpx.y); bh15 = wsBarFade(1.5, fpx.y); bv15 = wsBarFade(1.5, fpx.x); barMean = ((1.0 - bh3) * 6.0 + (1.0 - bh15) * 6.0) / hp + (1.0 - bv15) * 6.0 / wp; }
-      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, 3.0), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, 1.5), wsBarH(p, fw, px0, px1, top - 0.75 * h, 1.5)));
+      if (band) { bh3 = wsBarFade(${B.rail}, fpx.y); bh15 = wsBarFade(${B.pane}, fpx.y); bv15 = wsBarFade(${B.pane}, fpx.x); barMean = ((1.0 - bh3) * ${B.rail2} + (1.0 - bh15) * ${B.pane4}) / hp + (1.0 - bv15) * ${B.pane4} / wp; }
+      bars = max(bh3 * wsBarH(p, fw, px0, px1, top - 0.5 * h, ${B.rail}), bh15 * max(wsBarH(p, fw, px0, px1, top - 0.25 * h, ${B.pane}), wsBarH(p, fw, px0, px1, top - 0.75 * h, ${B.pane})));
       float third = (px1 - px0) / 3.0;
-      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, 1.5), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, 1.5)));
+      bars = max(bars, bv15 * max(wsBarV(p, fw, py0, py1, px0 + third, ${B.pane}), wsBarV(p, fw, py0, py1, px0 + 2.0 * third, ${B.pane})));
     } else if (muntin > 4.5 && muntin < 5.5) {
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
@@ -432,8 +436,8 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
       // mullion stopping at the toplight bar.
       float tb = top - 0.27 * h;
-      if (band) { bh = wsBarFade(2.0, fpx.y); bv = wsBarFade(2.0, fpx.x); barMean = (1.0 - bh) * 4.0 / hp + (1.0 - bv) * 4.0 * (tb - py0) / (hp * wp); }
-      bars = max(bh * wsBarH(p, fw, px0, px1, tb, 2.0), bv * wsBarV(p, fw, py0, tb, xm, 2.0));
+      if (band) { bh = wsBarFade(${B.bar}, fpx.y); bv = wsBarFade(${B.bar}, fpx.x); barMean = (1.0 - bh) * ${B.bar2} / hp + (1.0 - bv) * ${B.bar2} * (tb - py0) / (hp * wp); }
+      bars = max(bh * wsBarH(p, fw, px0, px1, tb, ${B.bar}), bv * wsBarV(p, fw, py0, tb, xm, ${B.bar}));
     }
     float glass = pane * (1.0 - bars);${recess ? `
     // Window recess (look/windowRecess.ts): the head's shadow down the top of the pane (following an arched or segmental

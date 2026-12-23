@@ -95,6 +95,8 @@ test('never dice: every part is forced by the block\'s draw', () => {
 test('closed grounds: the read shares, never on a low row, and only the drawn kind', () => {
   const { fronts } = JSON.parse(fs.readFileSync(new URL('../../../scripts/postwar-fronts/readings.json', import.meta.url), 'utf8')) as { fronts: { stratum: string; ground?: string; groundKind?: string }[] };
   for (const [key, p] of Object.entries(GROUND_SHARES)) {
+    // The 28 flats of 1985-2004 were read as counts, not one by one: whole houses out of 28.
+    if (key === 'flat-1985') { for (const share of Object.values(p)) assert.ok(Math.abs(share * 28 - Math.round(share * 28)) < 1e-9); continue; }
     const read = fronts.filter(f => f.stratum === key && (f.ground === 'closed' || f.ground === 'homes'));
     for (const kind of ['garages', 'stores', 'lights'] as const) assert.ok(Math.abs(read.filter(f => f.groundKind === kind).length / read.length - p[kind]) < 1e-9, `${key} ${kind}`);
   }

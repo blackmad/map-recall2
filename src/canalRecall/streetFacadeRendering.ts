@@ -81,6 +81,8 @@ export function streetWallBuilding(building: MeshBuilding, wall: {
     layers: { upper: bay.layers.upper + offset, ground: bay.layers.ground + offset, door: bay.layers.door + offset },
     plainLayer: bay.plain + offset, groundHex: recipe.groundWallHex && !context.mappedWallHex ? bay.groundHex : building.groundHex ?? bay.groundHex,
     recipe,
+    // The recipe says what its windows are and how far apart: not the block's post-war grid.
+    ...(building.postwarGrid ? { postwarGrid: undefined } : {}),
     ...((recipe.facadeAssembly === 'stacked-open-balcony' || recipe.entranceAssembly || recipe.openingGroup) && !building.shopfront ? { shop: false } : {}),
   };
 }

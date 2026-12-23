@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { POSTWAR_PRESETS, WIDE_NARROW_SHARE, postwarColumns, postwarStoreys, postwarWindowFor, postwarWindowsOn } from './postwarWindows.ts';
+import { POSTWAR_PRESETS, WIDE_NARROW_SHARE, postwarColumns, postwarStoreys, postwarWindowFor, postwarWindowsOn, unpainted } from './postwarWindows.ts';
 import { MUNTIN, canvasWindows } from './windowTable.ts';
 import { BAY_PX, STOREY_PX } from '../bayTextures.ts';
 
@@ -20,6 +20,9 @@ const look = (m: typeof on, i: number, year: number, spec?: { pale?: boolean }, 
   return m.bayLookFor(id, year, 14, 'photo', 'quiet', undefined, undefined, null, f, spec, f.at, id, null, described);
 };
 
+// A front that keeps its pick never wears a repainted cell: it takes that cell's smooth twin.
+const twin = unpainted;
+
 test('the flag reads the page query and is on by default', () => {
   assert.equal(postwarWindowsOn('?postwarWindows=0'), false);
   assert.equal(postwarWindowsOn('?postwarWindows=1'), true);
@@ -32,27 +35,30 @@ test('no layer is added and only presets 4 and 5 are repainted', () => {
     if (!POSTWAR_PRESETS[style]) assert.deepEqual(on.bayPreset('modern', style), off.bayPreset('modern', style), `preset ${style}`);
 });
 
-test('housing of 1945-1984 takes the post-war cells; other years, and described fronts, keep their pick', () => {
-  let wide = 0, n = 0;
+test('housing of 1945-2004 takes the post-war cells; other years, and described fronts, keep their pick', () => {
+  let wide = 0, n = 0, lateN = 0;
   for (let i = 0; i < 400; i++) {
     for (const year of [1950, 1984]) {
       const a = look(on, i, year), b = look(off, i, year);
-      if (b.style > 1 && b.style !== 8) continue;
+      if (b.style > 1 && b.style !== 8 || a.modern?.use !== 'housing') continue;
       n++; if (a.style === 4) wide++;
       assert.ok(a.style === 4 || a.style === 5, `${year} drew preset ${a.style}`);
       assert.ok(a.postwarGrid);
       assert.equal(a.wallHex, b.wallHex, 'the wall colour is not this rule\'s');
     }
-    for (const year of [1938, 1985, 2010]) { const a = look(on, i, year); assert.equal(a.style, look(off, i, year).style); assert.equal(a.postwarGrid, undefined); }
-    const d = look(on, i, 1955, undefined, true); assert.equal(d.style, look(off, i, 1955, undefined, true).style); assert.equal(d.postwarGrid, undefined);
+    const late = look(on, i, 1995); if (late.postwarGrid) { lateN++; assert.ok(late.postwarGrid.pitchM >= 2.1 && late.postwarGrid.pitchM <= 2.85); }
+    for (const year of [1938, 2010]) { const a = look(on, i, year); assert.equal(a.style, twin(look(off, i, year).style)); assert.equal(a.postwarGrid, undefined); }
+    const d = look(on, i, 1955, undefined, true); assert.equal(d.style, twin(look(off, i, 1955, undefined, true).style)); assert.equal(d.postwarGrid, undefined);
     assert.equal(look(on, i, 1955, { pale: false }).postwarGrid, undefined);
   }
+  assert.ok(lateN > 300, `${lateN} of 400 houses of 1995`);
   assert.ok(n > 300 && Math.abs(wide / n - WIDE_NARROW_SHARE) < 0.08, `${wide} of ${n}`);
 });
 
 test('one block, one window', () => {
   assert.deepEqual(postwarWindowFor(0, 1955, 'a'), postwarWindowFor(1, 1955, 'a'));
-  assert.equal(postwarWindowFor(2, 1955, 'a'), null, 'smooth walls keep their cell');
+  assert.deepEqual(postwarWindowFor(2, 1955, 'a'), postwarWindowFor(0, 1955, 'a'), 'a painted house has its brick neighbour\'s window');
+  assert.equal(postwarWindowFor(9, 1955, 'a'), null, 'a banded front keeps its cell');
   assert.equal(postwarWindowFor(0, null, 'a'), null);
 });
 

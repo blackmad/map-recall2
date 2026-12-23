@@ -95,9 +95,11 @@ test('deterministic, brick walls take brick swatches and smooth walls concrete o
     assert.equal(off.wallHex, v.wall);
     // Window flags at 0: the vocabulary's preset as listed; on (the default): its frame twin.
     assert.equal(off.style, v.styleIndex);
-    // Generated housing of 1945-1984 takes its block's post-war cell (look/postwarWindows.ts).
-    if (look.postwarGrid) { assert.ok(f.year < 1985 && v.use === 'housing' && (isBrick || v.style === 'gallery')); assert.ok(look.style === 4 || look.style === 5); continue; }
-    assert.equal(look.style, modernWindowsOn() ? modernFrameStyle(v.styleIndex, f.year, modernBlockSeed(id, f.year, f.heightM, undefined), id) : v.styleIndex);
+    // Generated housing of 1945-2004 takes its complex's post-war cell, painted walls too (look/postwarWindows.ts).
+    if (look.postwarGrid) { assert.ok(f.year < 2005 && v.use === 'housing'); assert.ok([4, 5, 11].includes(look.style) || (f.year >= 1985 && look.style <= 3)); continue; }
+    // Presets 4 and 5 paint those cells now, so any other front that picks one takes its smooth twin.
+    const own = modernWindowsOn() ? modernFrameStyle(v.styleIndex, f.year, modernBlockSeed(id, f.year, f.heightM, undefined), id) : v.styleIndex;
+    assert.equal(look.style, own === 5 ? 3 : own === 4 ? 2 : own);
     if (v.style === 'ribbon' || v.style === 'curtain') { assert.equal(look.accentHex, v.accent); assert.equal(off.accentHex, v.accent); }
   }
 });

@@ -25,7 +25,8 @@ import { planRepeatedTerraceFrontage, type RepeatedTerraceFrontagePlan } from '.
 // Positions are metres east / north / up from a caller-supplied origin.
 
 import { applyHostWallOpenings, type ChunkHostOpeningConfig } from './hostWallOpenings.js';
-import { cutColumnsOn, wholeCellPieces, wholeColumnPieces } from './partyWallStoreys.js';
+import { cutColumnsOn, cutSides, cutWindowProbe, wholeCellPieces, wholeColumnPieces, wholeWindowsOn } from './partyWallStoreys.js';
+import { deckLayout, isPassageDeck, underDeck } from './passageFloors.js';
 import { BUSINESS_JOIN_M, businessRoomProbe, businessRoomsOn, businessShell, cornerKey, internalWalls, type BusinessRoom } from './businessRooms.js';
 import { sharedWallCuts, subtractWallCuts, subtractConvex, polygonArea, type Point2, type WallCut, NEAR_COPLANAR_M } from './coplanarSurfaces.js';
 import { presetOpenings, recipeBayOpenings, type DoorOpening, type Openings, type OpeningRow } from './facadeOpenings.js';
@@ -1585,6 +1586,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         if(candidate.recipe?.shopCanopy)b=candidate;
       }
       if (shopKeep && !shopKeep[runList.indexOf(run)] && !b.recipe) b = quietShopRun(b);
+      // The wall beside a passage: brick, not windows looking into it (passageFloors.ts).
+      if (wholeWindowsOn() && !b.recipe && b.plainLayer !== undefined && run.every(({ e }) => underDeck(wallCuts.get(e), base))) b = { ...b, plainWalls: true };
       // Note 228f57ec (HEMA, Jan Pieter Heijestraat 0363100012093995): a block's long street run is not the front's shop; its
       // shop cells keep the pand's own colour, not the board's red end to end. A canal house's short front is unchanged.
       const multiUnitBlock = (b.retailFront?.units?.length ?? 0) > 1;
@@ -1597,9 +1600,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const parapetSpec = b.parapetM && !b.bare && top - b.parapetM - base >= 5 ? b.parapetM : 0;
       // The storey count fits street runs (H9); with H11's fit released (`storeysFit`) every ground-level run, to the nearest
       // count the clamp allows, with the stated ground height (streetFacadeRendering.ts specStoreyFit).
+      // The storeys over a passage carry on from the house beside it, so they are laid out from the street (passageFloors.ts).
+      const deck = wholeWindowsOn() && isPassageDeck(b.id, base) && !b.recipe && b.plainLayer !== undefined;
       const streetRun = run.some(({ e }) => doorAllowed.has(e)), fitAll = !!b.specRecipe?.storeysFit && base < 0.5;
       const specBays: FrontageBays | undefined = !b.recipe && ((streetRun && (b.specRecipe?.bays || b.specRecipe?.storeys)) || (fitAll && b.specRecipe?.storeys))
-        ? { ...(streetRun && b.specRecipe!.bays ? { bays: b.specRecipe!.bays, ...(b.rowSeries ? { exact: true as const } : {}) } : {}), axesPerCell: b.openings?.upper?.axes.length ?? 1, ...(b.specRecipe!.storeys ? { storeys: b.specRecipe!.storeys, exposedM: top - parapetSpec - base, ...(b.specRecipe!.storeysFit ? { fit: 'nearest' as const, ...(b.specRecipe!.groundM ? { groundM: b.specRecipe!.groundM } : {}) } : {}) } : {}) } : priorBays(b, streetRun, streetCorner, base, top - parapetSpec - base, run.reduce((sum, r) => sum + r.e.len, 0));
+        ? { ...(streetRun && b.specRecipe!.bays ? { bays: b.specRecipe!.bays, ...(b.rowSeries ? { exact: true as const } : {}) } : {}), axesPerCell: b.openings?.upper?.axes.length ?? 1, ...(b.specRecipe!.storeys ? { storeys: b.specRecipe!.storeys, exposedM: top - parapetSpec - base, ...(b.specRecipe!.storeysFit ? { fit: 'nearest' as const, ...(b.specRecipe!.groundM ? { groundM: b.specRecipe!.groundM } : {}) } : {}) } : {}) } : priorBays(b, streetRun, streetCorner, deck ? 0 : base, top - parapetSpec - (deck ? 0 : base), run.reduce((sum, r) => sum + r.e.len, 0));
       // Lane WG (houseSpec/storeyPlan.ts): the stated count against 3DBAG's eaves, with a souterrain and a roof storey; a
       // pitch outside the period range drops the count (the style's own draws) and is logged for a second read.
       let eavesBand = 0;
@@ -1689,7 +1694,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       }
       // The eaves/crown band this run's storeys were lowered by (0: not lowered).
       let lowered = 0;
-      const layout = b.bare ? null : layoutRun(b.style, runLengths(run), facadeTop - base, runSeed(b, first, streetRun), base < 0.5, runScale, run.map(r => doorAllowed.has(r.e)));
+      const layout = b.bare ? null : deck ? deckLayout(layoutRun(b.style, runLengths(run), facadeTop, runSeed(b, first, streetRun), false, runScale), facadeTop - base) : layoutRun(b.style, runLengths(run), facadeTop - base, runSeed(b, first, streetRun), base < 0.5, runScale, run.map(r => doorAllowed.has(r.e)));
       // The roof's eaves and the crown extras hang in front of the wall's top: the same storeys go under them, the plain
       // band fills the rest (eavesClearance.ts). One band per building; a recipe, a stated plan and a row keep their grid.
       if (layout && b.plainLayer !== undefined && !b.recipe && !b.specRecipe && !b.rowSeries && !eavesBand && !b.plainWalls && !b.bare) {
@@ -1813,7 +1818,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const facetOpenings = facetOk ? b.openings ?? (b.layers ? undefined : presetOpenings(b.id, b.style)) : undefined;
       const facetCellM = STYLE_DIMS[b.style].bay * runScale.bay;
       const upperFacet: FacetSpan | null = facetOk ? facetSpan(layout.lengthM, facetCellM, facetOpenings?.upper) : null;
-      const groundFacet: FacetSpan | null = facetOk && !b.shop && !b.shopfront ? facetSpan(layout.lengthM, facetCellM, facetOpenings?.ground ?? undefined) : null;
+      const groundFacet: FacetSpan | null = deck ? 'plain' : facetOk && !b.shop && !b.shopfront ? facetSpan(layout.lengthM, facetCellM, facetOpenings?.ground ?? undefined) : null;
       // Post-1965 kit, round 2 (postwarKit/curve.ts): the facets of a curved run carry the kit's continuous parts, short
       // ones too, and run them through the joints. Only for a kit pand with geometry; absent, nothing changes.
       const curvedK = b.postwarKit ? curvedRunEdges(run.map(r => r.e)) : null;
@@ -1898,6 +1903,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         // An exact frontage and a traced ground storey are drawn whole above. From 20 to 22 December the ordinary ground
         // storey was drawn over them too (the warehouse branch had cut the `else`): brick over basement windows and doors.
         else if (compound || regular || terrace || groundCut) { /* drawn above */ }
+        else if (deck && layout.groundM < 0.01) { /* the deck starts on a floor line */ }
         else if (groundFacet === 'plain' || (b.underViaduct && !streetRun && b.plainLayer !== undefined)) quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint: paint, along0: 0, along1: 1 });
         else if (groundFacet) quads.push({ kind: 'ground', e, u0: facetU(groundFacet, s, layout.lengthM), u1: facetU(groundFacet, s + e.len, layout.lengthM), v1: 1, tint: paint, layer: b.layers ? b.layers.ground : cellLayer(b.style, 'ground', variant), accent, z0: base, z1: groundTop, along0: 0, along1: 1 });
         else for (const piece of edgeGroundPieces(layout, k, e.len)) {
@@ -2165,7 +2171,17 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const u = (a: number) => p.u0 + (p.u1 - p.u0) * (a - p.along0) / (p.along1 - p.along0);
       const v = (z: number) => (p.v0 ?? 0) + (p.v1 - (p.v0 ?? 0)) * (z - p.z0) / (p.z1 - p.z0);
       return { ...p, ...r, u0: u(r.along0), u1: u(r.along1), v0: v(r.z0), v1: v(r.z1) };
-    }), b.plainLayer, q.e.len, (wallCuts.get(q.e) ?? []).map(c => c.z1))).flatMap(clampToSource);
+    }), b.plainLayer, q.e.len, (wallCuts.get(q.e) ?? []).map(c => c.z1), wholeWindowsOn() ? (wallCuts.get(q.e) ?? []).map(c => c.z0) : undefined)).flatMap(clampToSource);
+    // Likewise a window a neighbour's box cuts upright, where it starts or stops part-way along the wall.
+    const perCell = (b.openings ?? presetOpenings(b.id, b.style))?.upper?.axes.length || 1;
+    const boxEnds = (e: Edge) => (wallCuts.get(e) ?? []).flatMap(c => [c.a0 * e.len, c.a1 * e.len]);
+    if (wholeWindowsOn() && !b.surveyedEnvelope) for (let i = visibleQuads.length - 1; i >= 0; i--) {
+      const q = visibleQuads[i], ends = boxEnds(q.e);
+      if (!ends.length) continue;
+      const pieces = wholeColumnPieces([q], b.plainLayer, q.e.len, ends, perCell);
+      if (pieces.length !== 1 || pieces[0] !== q) visibleQuads.splice(i, 1, ...pieces);
+    }
+    if (cutWindowProbe.sink && !b.plainWalls && !b.recipe) for (const q of visibleQuads) if (q.layer !== b.plainLayer) for (const side of wallCuts.get(q.e)?.length ? cutSides(q, q.e.len, boxEnds(q.e), perCell) : []) cutWindowProbe.sink(b.id, side);
     // A house window the shopfront's end lands in is drawn as plain wall, not half a window (partyWallStoreys.ts cutColumns).
     if (cutColumnsOn() && retail && (retail.cut || retail.cuts?.length || retail.spans?.length)) {
       // The front's ends on each edge: its cuts' ends and the ends of the wall pieces drawn behind it (ground-under/-wall).

@@ -73,6 +73,8 @@ import { ccwRing, gardenRoomDesign, gardenRoomGlassHex, gardenRoomLidHex, garden
 import { GARDEN_ROOM_TONES } from './look/palette.js';
 import { buurtProfileAt } from './buurtProfiles/data.js';
 import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } from './contemporaryFamily.js';
+import { deckFloorM, isPassageDeck } from './passageFloors.js';
+import { wholeWindowsOn } from './partyWallStoreys.js';
 import { postwarStoreys } from './look/postwarWindows.js';
 import { DECK, longestWallM, postwarFrontFor, postwarFrontIds, postwarFrontsOn, withClosedGround } from './postwarKit/fronts.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
@@ -397,6 +399,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
   if (bay.postwarGrid) building.postwarGrid = bay.postwarGrid;
+  // Over a passage the building starts on one of its own floor lines (passageFloors.ts).
+  if (building.postwarGrid && wholeWindowsOn() && isPassageDeck(id, minHeightM)) building.minHeightM = deckFloorM(heightM, postwarStoreys(heightM), minHeightM);
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);
   if (storeyScale !== 1) building.storeyScale = storeyScale;
   // One design per run (`?runDesign=1`, look/runDesign.ts): an undescribed run member's storey and ground scale and crown
@@ -448,8 +452,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     // Lane E (`?wallSurface=1`): the finish rule moved this front to brick, but the pand's own stated colour (drawn above)
     // is not a brick colour (a neutral grey or a paint): today's cells, as an own measured wall keeps today's draw.
     if (sourced && bay.layersKept && !postwarBrickColour(String(sourced))) {
-      building.layers = bay.layersKept; delete building.postwarGrid;
-      if (bay.plainKept !== undefined && building.plainLayer === bay.plain) building.plainLayer = bay.plainKept;
+      building.layers = bay.layersKept; if (!bay.wallKept?.grid) delete building.postwarGrid;
+      if (bay.wallKept && building.plainLayer === bay.plain) building.plainLayer = bay.wallKept.plain;
     }
     // A wall the pale-warm guard held keeps its period colour, in a brick family (wallColour.ts heldBrickWall, H9g).
     if (specRecipe?.heldBrick && p.sideColourSource !== 'measured-accepted' && archetype) building.wallHex = heldBrickWall(building.wallHex, periodWallList('photo', archetype, PERIOD_WALLS.photo[archetype as keyof typeof PERIOD_WALLS.photo]), hashSeed(sid) >>> 7);
@@ -700,12 +704,12 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     building.readBay = p.readBay;
     if (p.readBay) building.registerForce = [...(building.registerForce ?? []), 'read-bay'];
   }
-  // Generated flats of 1945-1984 (postwarKit/fronts.ts): the block's balcony stacks, floor bands and window panels. A read
+  // Generated flats of 1945-2004 (postwarKit/fronts.ts): the block's balcony stacks, floor bands and window panels. A read
   // balcony or a 1965+ kit read keeps its own.
   if (building.postwarGrid && building.extras && !building.postwarKit && !p.gardenShed && postwarFrontsOn()) {
     const year = Number(p.constructionYear), storeys = postwarStoreys(heightM - minHeightM), seed = building.postwarGrid.seed;
-    const drawn = postwarFrontFor(year, storeys, seed, longestWallM(polygons) >= DECK.lengthM);
-    const front = building.shop || building.shopfront || minHeightM > 0.5 || building.plainLayer === undefined ? drawn : withClosedGround(drawn, year, storeys, seed);
+    const drawn = building.postwarGrid.old ? {} : postwarFrontFor(year, storeys, seed, longestWallM(polygons) >= DECK.lengthM);
+    const front = building.shop || building.shopfront || minHeightM > 0.5 || building.postwarGrid.old || building.plainLayer === undefined ? drawn : withClosedGround(drawn, year, storeys, seed);
     if (building.readBalconies) { delete front.balcony; delete front.front; delete front.frontHex; }
     building.postwarFront = front;
     const ids = postwarFrontIds(front);

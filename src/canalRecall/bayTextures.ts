@@ -14,6 +14,7 @@ import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
 import { PALETTES, periodForYear, type Period, type TexturedLook } from './look/palette.js';
 // The glazing gradient: the measured city glass (look/cityGlass.ts), shared with the analytic redraw (look/windowSdf.ts).
 import { GLASS_STOPS } from './look/windowSdf.js';
+import { BAR_HALF, frameColour as frameColourOf, frameWidth } from './look/clearWindows.js';
 import { paintSurface, wallSurfaceOn, wallSurfaceStrength, type CellPart } from './look/wallSurface.js';
 import { stoneAccentsOn, stoneCellHex } from './look/stoneAccents.js';
 import { windowRecessOn } from './look/windowRecess.js';
@@ -340,7 +341,7 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     if (shape === 'segmental') { segmentalPath(ctx,x-11,y-11,w+22,h+22,headRise+3); ctx.fill(); }
     else ctx.fillRect(x - 11, y - 11, w + 22, h + 22);
   }
-  const frameColour = v.frameHex ?? (v.openingGroup || v.frameTone === 'dark' ? '#2c302f' : v.paintedFrames ? '#ffffff' : '#f1ede2');
+  const frameColour = frameColourOf(v);
   // Lane C pass 2: a light sill board under the opening, its shadow on the wall below.
   if (v.sill === 'board') { p.fill('ink', '#dcd8cf'); ctx.fillRect(x - 6, y + h, w + 12, 7); p.shade(() => { ctx.fillStyle = 'rgba(30,22,16,0.35)'; ctx.fillRect(x - 6, y + h + 7, w + 12, 4); }); }
   p.fill(v.paintedFrames ? 'accent' : 'ink', frameColour);
@@ -348,7 +349,7 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   else if (shape === 'arch') { ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + w / 2); ctx.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); ctx.lineTo(x + w, y + h); ctx.closePath(); }
   else if (shape === 'round') { p.rr(x, y, w, h, Math.min(w / 2, 28)); } else p.rr(x, y, w, h, topR);
   ctx.fill();
-  const m = v.frameCm ?? (restrained ? 5 : v.paleAccents ? 13 : 9);
+  const m = frameWidth(v);
   p.shade(() => {
     const g = ctx.createLinearGradient(0, y, 0, y + h);
     g.addColorStop(0, GLASS_STOPS[0]); g.addColorStop(0.55, GLASS_STOPS[1]); g.addColorStop(1, GLASS_STOPS[2]);
@@ -379,15 +380,15 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
   // Muntins: six-over-six sashes, a cross in a punched opening.
   p.fill(v.paintedFrames ? 'accent' : 'ink', frameColour);
   if (v.sash === 'paired-transom') {
-    const bar = 4;
+    const bar = 2 * BAR_HALF.bar;
     ctx.fillRect(x + m, y + h * .27 - bar / 2, w - 2 * m, bar);
     const mb = v.mullionShare ? Math.round(w * v.mullionShare) : bar;
     ctx.fillRect(x + w / 2 - mb / 2, v.mullionShare ? y : y + m, mb, v.mullionShare ? h : h - 2 * m);
   } else if (v.sash === 'transom') {
-    ctx.fillRect(x + m, y + h * .29 - 2, w - 2 * m, 4);
+    ctx.fillRect(x + m, y + h * .29 - BAR_HALF.bar, w - 2 * m, 2 * BAR_HALF.bar);
   } else if (v.sash === 't-window') {
     // Lane C pass 3b: the T-window, an undivided toplight over two leaves; the mullion stops at the toplight bar (MUNTIN.tWindow).
-    const bar = 4, tb = y + h * .27;
+    const bar = 2 * BAR_HALF.bar, tb = y + h * .27;
     ctx.fillRect(x + m, tb - bar / 2, w - 2 * m, bar);
     ctx.fillRect(x + w / 2 - bar / 2, tb, bar, y + h - m - tb);
   } else if (v.sash === 'wide-narrow' || v.sash === 'narrow-wide') {
@@ -405,9 +406,10 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     // Unsubdivided modern opening; perimeter frame already drawn.
   } else if (v.family === 'punched') { ctx.fillRect(x + w / 2 - 4, y + m, 8, h - 2 * m); ctx.fillRect(x + m, y + h * 0.42, w - 2 * m, 8); }
   else {
-    ctx.fillRect(x + m, y + h / 2 - 3, w - 2 * m, 6);
-    for (let c = 1; c < 3; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 3 - 1.5, y + m, 3, h - 2 * m);
-    for (const half of [0, 1]) ctx.fillRect(x + m, y + h / 4 + half * (h / 2) - 1.5, w - 2 * m, 3);
+    const { rail, pane } = BAR_HALF;
+    ctx.fillRect(x + m, y + h / 2 - rail, w - 2 * m, 2 * rail);
+    for (let c = 1; c < 3; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 3 - pane, y + m, 2 * pane, h - 2 * m);
+    for (const half of [0, 1]) ctx.fillRect(x + m, y + h / 4 + half * (h / 2) - pane, w - 2 * m, 2 * pane);
   }
 }
 

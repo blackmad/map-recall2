@@ -18,7 +18,8 @@ const HOUTHAVEN: [number, number] = [4.8775, 52.3935], IJBURG: [number, number] 
 const ids = Array.from({ length: 400 }, (_, i) => `NL.IMBAG.Pand.03631000122${String(i).padStart(5, '0')}`);
 
 test('on: the tall French-balcony and balcony-band presets are in the array', () => {
-  assert.equal(BAY_STYLES.modern.length, 11);
+  // Two of its own, then the dark-framed wide window of 1985-2004 (look/postwarWindows.ts LATE_DARK_STYLE).
+  assert.equal(BAY_STYLES.modern.length, 12);
   assert.equal(BAY_STYLES.modern[TALL_PRESET_INDEX].facadeAssembly, 'french-balcony');
   assert.equal(BAY_STYLES.modern[BAND_PRESET_INDEX].facadeAssembly, 'balcony-band');
   assert.ok(BAY_ENTRIES.some(e => e.archetype === 'modern' && e.style === TALL_PRESET_INDEX && e.kind === 'upper'));

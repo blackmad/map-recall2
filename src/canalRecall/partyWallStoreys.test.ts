@@ -61,3 +61,16 @@ test('wholeColumnPieces: the wall\'s own end is no front end (A Sense Of Place, 
   const beside = { ...upper, kind: 'ground', u0: 0.6, along0: 0.4 };
   assert.equal(wholeColumnPieces([beside], 75, 7.75, [3.1, 7.75])[0].kind, 'upper-wall');
 });
+
+test('Potvisstraat: a window row cut at its head by a deck, or at its foot, is drawn plain; a whole one stays', async () => {
+  const { cutSides, wholeColumnPieces } = await import('./partyWallStoreys.ts');
+  // The top storey stops 1 m short of its line: the head of its windows would be missing.
+  const cut = { ...q, z1: 11.2, v1: 2 + 2 / 3 };
+  assert.ok(cutSides(cut, 10, []).includes('top'), 'the fault as it was drawn');
+  assert.deepEqual(cutSides(q, 10, []), []);
+  // A neighbour's box ends 4.5 m along a wall of 2.5 m cells: 0.8 of the way into the second.
+  const beside = { ...q, along0: 0.45, u0: 1.8 };
+  assert.deepEqual(cutSides(beside, 10, [4.5]), ['end']);
+  assert.deepEqual(cutSides(beside, 10, []), [], 'only where a box ends');
+  for (const p of wholeColumnPieces([beside], 1, 10, [4.5]).filter(p => p.layer !== 1)) assert.deepEqual(cutSides(p, 10, [4.5]), []);
+});

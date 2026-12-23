@@ -856,8 +856,8 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (c.notHome && HOME_EXTRAS.has(comp.id) && !c.registerForce?.includes(comp.id)) continue;
     // The post-1965 kit owns its walls' balconies: the dice slabs and glass stacks give way to the read (or none).
     if (c.postwarKit && (comp.group === 'balcony' || comp.id === 'gallery-walkway') && !POSTWAR_COMPONENT_IDS.has(comp.id)) continue;
-    // A generated post-war block's drawn front takes the place of these dice (a register-stated part still draws).
-    if (c.postwarFront && POSTWAR_FRONT_REPLACES.has(comp.id) && !c.registerForce?.includes(comp.id)) continue;
+    // A generated post-war block's drawn front takes the place of these dice (a register-stated part, or a street recipe's own balcony stack, still draws).
+    if (c.postwarFront && !definingComponent && (POSTWAR_FRONT_REPLACES.has(comp.id) || (c.postwarFront.bareTop && comp.id === 'white-fascia')) && !c.registerForce?.includes(comp.id)) continue;
     // A diced erker on the balconies' axis covered the window behind them (Overtoom, pand 0363100012163406).
     if (c.readBalconies?.length && (comp.id === 'bay-window' || comp.id === 'oriel') && !c.registerForce?.includes(comp.id)) continue;
     if (c.readBay !== undefined && (comp.id === 'bay-window' || comp.id === 'oriel') && !c.registerForce?.includes(comp.id)) continue;
