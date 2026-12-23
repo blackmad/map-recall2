@@ -4996,6 +4996,16 @@
       "version": "77a779ead03f9ec8",
       "dateSource": "asset-update"
     },
+    "herengracht-434-446.lod1": {
+      "updatedAt": "2026-12-23T07:06:17.473Z",
+      "version": "1b86f288766a8ade",
+      "dateSource": "asset-update"
+    },
+    "herengracht-434-446.lod2": {
+      "updatedAt": "2026-12-23T07:06:19.197Z",
+      "version": "7ec9a09f1320c827",
+      "dateSource": "asset-update"
+    },
     "herengracht-441-453": {
       "updatedAt": "2026-12-23T05:56:45.845Z",
       "version": "4989234bef667bcd",
@@ -5234,6 +5244,11 @@
     "herengracht-607-615.lod2": {
       "updatedAt": "2026-12-22T22:51:43.864Z",
       "version": "4d4266516b2abe1e",
+      "dateSource": "asset-update"
+    },
+    "herengracht-623-627": {
+      "updatedAt": "2026-12-23T07:12:52.905Z",
+      "version": "7b5744556d2807ca",
       "dateSource": "asset-update"
     },
     "herepoort-bergpoort": {
@@ -6709,6 +6724,16 @@
     "keizersgracht-328-332": {
       "updatedAt": "2026-12-23T07:04:10.889Z",
       "version": "4b5be89b66759f64",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-328-332.lod1": {
+      "updatedAt": "2026-12-23T07:06:17.265Z",
+      "version": "8c9effbf01bc0746",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-328-332.lod2": {
+      "updatedAt": "2026-12-23T07:06:17.785Z",
+      "version": "2753fb3ced3d4a71",
       "dateSource": "asset-update"
     },
     "keizersgracht-337-343": {
@@ -11824,6 +11849,16 @@
     "prinsengracht-697-699": {
       "updatedAt": "2026-12-23T07:04:51.613Z",
       "version": "af1fa1e018ab03f5",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-697-699.lod1": {
+      "updatedAt": "2026-12-23T07:06:17.357Z",
+      "version": "b8a05fbb6175d09e",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-697-699.lod2": {
+      "updatedAt": "2026-12-23T07:06:18.165Z",
+      "version": "101440174e68bbec",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807": {
