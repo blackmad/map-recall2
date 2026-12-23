@@ -3,7 +3,7 @@
  * 109, a black gap beside the shopfront; the bays of whole streets stood up to half a metre beside their openings).
  *
  *   npm run check:bay-fit                    the gate: no bay may slip, and the unmeasured ones may only fall
- *   npm run check:bay-fit -- --model=<id>    one model, every bay printed
+ *   npm run check:bay-fit -- --model=<id>    one model, every bay printed (--list: the unmeasured ones)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,8 +14,8 @@ import type { RetailBay, RetailBaysExtract } from '../../src/canalRecall/retailB
 import { loadMaterialSoup } from '../landmarks/material-soup.ts';
 import { nativeToEastNorth, type SurveyedSpec } from '../landmarks/retail-bay-sidecar.ts';
 
-/** Bays with no wall beside them to measure (glass or a column line runs on), 2026-12-22. May only fall. */
-const UNMEASURED_MAX = 10;
+/** Bays with no wall beside them to measure (glass or a column line runs on): 10 on 2026-12-22, 21 on 2026-12-23 when 111 more models brought their bays. May only fall. */
+const UNMEASURED_MAX = 21;
 /** Wall this close to the bay's line, m, counts as its own wall. */
 const PLANE_M = 0.15;
 
@@ -46,7 +46,7 @@ for (const [id, list] of [...byModel].sort()) {
     }
     const f = bayFit(spans, len);
     if (only) console.log(b.pandId, `${len.toFixed(2)} m`, f ? `left ${f.left.toFixed(2)} right ${f.right.toFixed(2)}` : 'nothing to measure');
-    if (!f) { unmeasured++; continue; }
+    if (!f) { unmeasured++; if (process.argv.includes('--list')) console.log('nothing to measure', id, b.pandId, len.toFixed(2)); continue; }
     measured++;
     if (slipped(f)) bad.push(`${id} ${b.pandId}: the front stands beside its opening (left ${f.left.toFixed(2)} m, right ${f.right.toFixed(2)} m)`);
   }

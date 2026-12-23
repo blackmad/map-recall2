@@ -13,13 +13,6 @@
    "image": "source-data://pand-reference-walls/0363100012134024/w02-74L.jpg",
    "sha256": "6a8dd7e544ba3713d99936b4334b842ea04042846f1b6c09c441c0ca9e8e13bf",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
-  },
-  {
-   "id": "pano-2024-10-21-walls",
-   "kind": "street-panorama",
-   "capturedAt": "2024-10-21",
-   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-21_10-00-27_00756/",
-   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -60,7 +53,69 @@
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  5,
+  9,
+  17,
+  24,
+  25,
+  26,
+  29,
+  30,
+  36,
+  38,
+  41,
+  43,
+  49,
+  50,
+  51,
+  52,
+  55,
+  56,
+  57,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  92,
+  94,
+  95,
+  96,
+  97,
+  102,
+  103,
+  104,
+  105,
+  106,
+  108
+ ],
  "roof": {
   "material": "bitumen",
   "flatHex": "#6e7074",
@@ -85,8 +140,7 @@
   "roof.flatHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 107/107/107, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
   "roof.pitchedHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 107/107/107, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
   "walls[0].palette.brick #57423e -> #94736c (sunlit-walls.ts, issue #73): measured from w02-74L in shade (brick luma 57); the same brick reads 127 in the sunlit crop w02-74 (2021-06-16); hue kept, drawn 71 -> 128.",
-  "Triage pass 2026-12-22 (seen beside the street panorama): dark brown cladding.",
-  "2026-12-23: the walls no group lists were read off photographs (blankWalls, facts.photoWindows), so they do not copy the front (like-fronts)."
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark brown cladding."
  ],
  "measured": {
   "date": "2026-10-14",
@@ -94,9 +148,5 @@
    0
   ],
   "otherWalls": true
- },
- "blankWalls": {
-  "source": "pano-2024-10-21-walls",
-  "note": "The walls no group lists have no storey grid of windows; what they do have is in facts.json, photoWindows."
  }
 }

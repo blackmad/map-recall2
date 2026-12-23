@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
+import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { tileDatumAnchor } from '../../src/canalRecall/streetChunks/chunkDatum.ts';
 import { placedPoint } from '../../src/canalRecall/retailBays/frame.ts';
 import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
@@ -105,7 +106,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const chunkAnchors = new Map((read('public/canal-drive/ordinary-buildings-data/chunks.json').chunks as Array<{ id: string; instance: { anchor: [number, number] } }>).map(c => [c.id, c.instance.anchor] as const));
   const houseAnchors = new Map((read('public/canal-drive/ordinary-buildings-data/catalogue.json').models as Array<{ id: string; instance?: { anchor: [number, number] } }>).flatMap(m => m.instance ? [[m.id, m.instance.anchor] as const] : []));
-  const { extract, refused, problems } = buildRetailBays(sidecars, allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors, houseAnchors);
+  // A single-house model another model has replaced (a row built later over the same pand) is not drawn: its bays would stand in that model's wall.
+  const drawn = new Set((await gameModels(ROOT, [4.89, 52.37], 1e9)).specs.map(s => s.id)), replaced = sidecars.filter(s => s.model.startsWith('ordinary-') && !drawn.has(s.model)).map(s => s.model);
+  if (replaced.length) console.log('houses another model has replaced, bays left out', replaced);
+  const { extract, refused, problems } = buildRetailBays(sidecars.filter(s => !replaced.includes(s.model)), allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors, houseAnchors);
   console.log('backed bays', Object.values(extract.bays).flat().filter(b => b.clearM !== undefined).map(b => `${b.pandId} ${b.model} ${b.clearM}`));
   // Coverage: live shops (shop-templates.json) under each model's pands, with and without a bay.
   const templates = read('public/data/extracts/amsterdam/shop-templates.json') as { buildings: Record<string, unknown> };

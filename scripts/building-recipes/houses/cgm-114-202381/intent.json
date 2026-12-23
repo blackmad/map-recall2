@@ -28,13 +28,6 @@
    "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002552_pano_0002_000054/",
    "image": "staging/pand-reference-walls/0363100012202381/w04-204.jpg",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
-  },
-  {
-   "id": "pano-2022-04-29-walls",
-   "kind": "street-panorama",
-   "capturedAt": "2022-04-29",
-   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002552_pano_0002_000064/",
-   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -106,7 +99,24 @@
    ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  16,
+  17,
+  18,
+  19,
+  21,
+  22,
+  23,
+  28,
+  29,
+  30,
+  32,
+  33,
+  36,
+  37,
+  39
+ ],
  "roof": {
   "material": "bitumen",
   "flatHex": "#6e7074",
@@ -125,8 +135,7 @@
   "Modelled: the west front (panels 13 and 31) as a two-storey group with a glazed ground floor under a closed fascia storey and a cornice carrying the name ARIE RUSTENBURG GROENTEN & FRUIT; the 191 m east wall (panel 9) as a blank concrete wall; the south-west end (panel 34) as a blank brown-clad wall. Roof is the 3DBAG LoD2.2 shell.",
   "Simplified: four of the roller doors are recessed garage doors at the right end of the arcade and the rest of the ground storey is one glazed row (door positions not counted from the photograph), the canopy is the cornice band, the sign boards other than the first are not drawn, the buff brick base of the south-west wall is the cladding brown. Not modelled: the north and south ends and the short canopy returns (no useful view).",
   "roof.flatHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5383: slot slate, rgb 107/107/107, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
-  "Triage pass 2026-12-22 (seen beside the street panorama): brown walls, red doors.",
-  "2026-12-23: the walls no group lists were read off photographs (blankWalls, facts.photoWindows), so they do not copy the front (like-fronts)."
+  "Triage pass 2026-12-22 (seen beside the street panorama): brown walls, red doors."
  ],
  "closedBands": true,
  "layeredKit": true,
@@ -138,9 +147,5 @@
    2
   ],
   "otherWalls": true
- },
- "blankWalls": {
-  "source": "pano-2022-04-29-walls",
-  "note": "The walls no group lists have no storey grid of windows; what they do have is in facts.json, photoWindows."
  }
 }

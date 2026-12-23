@@ -527,13 +527,13 @@
       "dateSource": "asset-update"
     },
     "artis-aquarium.lod1": {
-      "updatedAt": "2026-12-22T16:39:30.877Z",
-      "version": "082854466dbe695e",
+      "updatedAt": "2026-12-23T06:38:13.900Z",
+      "version": "cfcdb24416a9f676",
       "dateSource": "asset-update"
     },
     "artis-aquarium.lod2": {
-      "updatedAt": "2026-12-22T15:52:09.429Z",
-      "version": "efa61aeaa5f50ca4",
+      "updatedAt": "2026-12-23T06:38:34.300Z",
+      "version": "b0a377a1fb7c3952",
       "dateSource": "asset-update"
     },
     "artis-entrance": {
@@ -1247,13 +1247,13 @@
       "dateSource": "asset-update"
     },
     "bloemgracht-63-87.lod1": {
-      "updatedAt": "2026-12-22T21:09:32.641Z",
-      "version": "d5dbbeab9c453d96",
+      "updatedAt": "2026-12-23T06:38:14.288Z",
+      "version": "7e3e1491b282eb55",
       "dateSource": "asset-update"
     },
     "bloemgracht-63-87.lod2": {
-      "updatedAt": "2026-12-22T19:54:18.405Z",
-      "version": "25dc67414cfdb773",
+      "updatedAt": "2026-12-23T06:38:36.952Z",
+      "version": "b16083efe0a5ace6",
       "dateSource": "asset-update"
     },
     "bloemgrachtkerk": {
@@ -3967,13 +3967,13 @@
       "dateSource": "asset-update"
     },
     "flesseman": {
-      "updatedAt": "2026-12-23T06:30:46.475Z",
-      "version": "38750ac6881658ff",
+      "updatedAt": "2026-12-23T07:00:16.916Z",
+      "version": "a6c799dd5d8b7103",
       "dateSource": "asset-update"
     },
     "flesseman.lod1": {
-      "updatedAt": "2026-12-23T06:30:46.475Z",
-      "version": "d718a006191de165",
+      "updatedAt": "2026-12-23T07:00:25.624Z",
+      "version": "8d58af0c6e431fa4",
       "dateSource": "asset-update"
     },
     "flesseman.lod2": {
@@ -6017,8 +6017,8 @@
       "dateSource": "asset-update"
     },
     "het-veem.lod1": {
-      "updatedAt": "2026-12-23T06:34:08.343Z",
-      "version": "f2737eb5f3939e1a",
+      "updatedAt": "2026-12-23T06:38:13.748Z",
+      "version": "ceac8109e0e7a5c0",
       "dateSource": "asset-update"
     },
     "het-veem.lod2": {
@@ -7132,13 +7132,13 @@
       "dateSource": "asset-update"
     },
     "jan-swammerdam-complex.lod1": {
-      "updatedAt": "2026-12-22T20:57:29.401Z",
-      "version": "87894aadc6914b84",
+      "updatedAt": "2026-12-23T06:38:14.572Z",
+      "version": "9378a3970618b85d",
       "dateSource": "asset-update"
     },
     "jan-swammerdam-complex.lod2": {
-      "updatedAt": "2026-12-22T20:13:02.901Z",
-      "version": "6286c649fb9d8eed",
+      "updatedAt": "2026-12-23T06:38:43.476Z",
+      "version": "7240bc319fc142f7",
       "dateSource": "asset-update"
     },
     "jan-van-galenstraat-168": {
@@ -7152,8 +7152,8 @@
       "dateSource": "asset-update"
     },
     "jan-van-galenstraat-168.lod2": {
-      "updatedAt": "2026-12-22T22:03:59.453Z",
-      "version": "5e1d939addebdfd8",
+      "updatedAt": "2026-12-23T07:00:35.232Z",
+      "version": "939bbcc93e77ccd2",
       "dateSource": "asset-update"
     },
     "jeruzalemkerk": {
@@ -8797,13 +8797,13 @@
       "dateSource": "asset-update"
     },
     "leonardo-rembrandtpark": {
-      "updatedAt": "2026-12-23T06:30:46.703Z",
-      "version": "e353e6d855249326",
+      "updatedAt": "2026-12-23T07:00:16.840Z",
+      "version": "a85ac08435c7c26b",
       "dateSource": "asset-update"
     },
     "leonardo-rembrandtpark.lod1": {
-      "updatedAt": "2026-12-23T06:30:46.703Z",
-      "version": "75f57e7d1cb09edc",
+      "updatedAt": "2026-12-23T07:00:25.536Z",
+      "version": "4209037ab6da1e2e",
       "dateSource": "asset-update"
     },
     "leonardo-rembrandtpark.lod2": {
@@ -10777,13 +10777,13 @@
       "dateSource": "asset-update"
     },
     "onderstation-westerpark": {
-      "updatedAt": "2026-12-23T06:30:46.747Z",
-      "version": "3a2c09b8628e1c88",
+      "updatedAt": "2026-12-23T07:00:17.000Z",
+      "version": "32cd2e689b585dff",
       "dateSource": "asset-update"
     },
     "onderstation-westerpark.lod1": {
-      "updatedAt": "2026-12-23T06:30:46.747Z",
-      "version": "8f6624b0138de9fa",
+      "updatedAt": "2026-12-23T07:00:25.716Z",
+      "version": "c4541962232a71cc",
       "dateSource": "asset-update"
     },
     "onderstation-westerpark.lod2": {
@@ -12742,8 +12742,8 @@
       "dateSource": "asset-update"
     },
     "roode-bioscoop.lod2": {
-      "updatedAt": "2026-12-22T20:12:56.701Z",
-      "version": "38f74a5be43f33de",
+      "updatedAt": "2026-12-23T07:00:29.044Z",
+      "version": "c2a067aea5e4766e",
       "dateSource": "asset-update"
     },
     "roode-leeuw-damrak": {
@@ -14747,8 +14747,8 @@
       "dateSource": "asset-update"
     },
     "van-gogh-museum.lod2": {
-      "updatedAt": "2026-12-22T20:12:44.177Z",
-      "version": "2678fca37f5f407f",
+      "updatedAt": "2026-12-23T06:38:31.760Z",
+      "version": "902220a3849bc06a",
       "dateSource": "asset-update"
     },
     "van-hallstraat-noord": {
@@ -14907,13 +14907,13 @@
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod1": {
-      "updatedAt": "2026-12-22T16:39:31.093Z",
-      "version": "57eb8bb6bfb2770a",
+      "updatedAt": "2026-12-23T06:38:14.092Z",
+      "version": "a604166daf313e06",
       "dateSource": "asset-update"
     },
     "victoria-hotel.lod2": {
-      "updatedAt": "2026-12-22T15:52:10.005Z",
-      "version": "cde81c28fdb33b4a",
+      "updatedAt": "2026-12-23T06:38:34.832Z",
+      "version": "0ed22b8664ed2ad4",
       "dateSource": "asset-update"
     },
     "victoriabad": {
@@ -15017,8 +15017,8 @@
       "dateSource": "asset-update"
     },
     "volkshotel": {
-      "updatedAt": "2026-12-23T06:30:47.195Z",
-      "version": "34d4827cfb0399ed",
+      "updatedAt": "2026-12-23T07:00:16.548Z",
+      "version": "13b2572556ffa78f",
       "dateSource": "asset-update"
     },
     "volkshotel.lod2": {
@@ -15167,13 +15167,13 @@
       "dateSource": "asset-update"
     },
     "vorkink-doormanstraat": {
-      "updatedAt": "2026-12-23T06:37:39.428Z",
-      "version": "656519577d686ad6",
+      "updatedAt": "2026-12-23T07:02:14.048Z",
+      "version": "454798a41b04f771",
       "dateSource": "asset-update"
     },
     "vorkink-doormanstraat.lod1": {
-      "updatedAt": "2026-12-23T04:00:57.467Z",
-      "version": "f82d1d22f017189a",
+      "updatedAt": "2026-12-23T06:38:14.200Z",
+      "version": "f99cac33f96e70b5",
       "dateSource": "asset-update"
     },
     "vorkink-doormanstraat.lod2": {
@@ -15767,8 +15767,8 @@
       "dateSource": "asset-update"
     },
     "wg-bastiaansestraat-2-10.lod1": {
-      "updatedAt": "2026-12-22T22:01:52.021Z",
-      "version": "f2d2fde8ac74689e",
+      "updatedAt": "2026-12-23T06:38:14.396Z",
+      "version": "c25706de418bee0d",
       "dateSource": "asset-update"
     },
     "wg-bastiaansestraat-2-10.lod2": {

@@ -22,13 +22,6 @@
    "image": "source-data://pand-reference-walls/0363100012076903/w03-105L.jpg",
    "sha256": "40f06e75a8ff050a3b1470a775bf56fc90f55fd747773e710bdcf5c76b2d9779",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
-  },
-  {
-   "id": "pano-2025-10-02-walls",
-   "kind": "street-panorama",
-   "capturedAt": "2025-10-02",
-   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-10-02_12-00-03_01163/",
-   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -140,7 +133,79 @@
    ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  4,
+  7,
+  8,
+  12,
+  14,
+  19,
+  20,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  46,
+  50,
+  52,
+  53,
+  54,
+  55,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  69,
+  70,
+  71,
+  72,
+  74,
+  75,
+  78,
+  79,
+  81,
+  82,
+  85,
+  86,
+  87,
+  89,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  106
+ ],
  "closedBands": true,
  "roof": {
   "material": "bitumen",
@@ -163,8 +228,7 @@
   "The south wall (surfaces 90 and 67) and the east end (56) have no panorama (candidates 0); they carry an INFERRED ribbon-window grid so the audit blank-wall gate passes, matching the west end. Colours: pale grey concrete is the wall palette, dark glass frames.",
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 2, 3 take the photo's wall and glass colour, window shape, bay count and front class; walls[2] glass #39484c not used (not darker than the wall #524c49 by 10 L*, or tinted): kit glass kept; walls[3] glass #696665 not used (not darker than the wall #5e5e5d by 10 L*, or tinted): kit glass kept.",
   "roof.flatHex #818380: the PDOK orthophoto's reading of this pand (roof-facts 14/8411/5383: slot slate, rgb 132/132/123, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
-  "roof.pitchedHex #818380: the PDOK orthophoto's reading of this pand (roof-facts 14/8411/5383: slot slate, rgb 132/132/123, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
-  "2026-12-23: the walls no group lists were read off photographs (blankWalls, facts.photoWindows), so they do not copy the front (like-fronts)."
+  "roof.pitchedHex #818380: the PDOK orthophoto's reading of this pand (roof-facts 14/8411/5383: slot slate, rgb 132/132/123, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
  ],
  "measured": {
   "date": "2026-10-14",
@@ -174,9 +238,5 @@
   ],
   "otherWalls": true
  },
- "budgetTriangles": 15000,
- "blankWalls": {
-  "source": "pano-2025-10-02-walls",
-  "note": "The walls no group lists have no storey grid of windows; what they do have is in facts.json, photoWindows."
- }
+ "budgetTriangles": 15000
 }

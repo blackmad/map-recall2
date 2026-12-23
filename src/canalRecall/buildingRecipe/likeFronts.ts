@@ -111,7 +111,8 @@ export function wallChains(panels: FrontPanel[], canted = false): FrontPanel[][]
 
 /**
  * Is this wall one of those read off a photo (`facts.photoWindows`)? It faces the same way (20 degrees), stands within 1.5 m of the
- * photographed wall and is mostly covered by it. Its own windows follow from the photo, so it takes no copy of a front.
+ * photographed wall, is mostly covered by it, and the windows read there span half its face or more. Its own windows follow from the
+ * photo, so it takes no copy of a front. Where a tree or a neighbour hid most of the wall, the copy fills the rest.
  */
 export function photographed(p: Panel, walls: readonly WindowWall[], anchorRD: readonly number[]): boolean {
   return walls.some(w => {
@@ -120,7 +121,8 @@ export function photographed(p: Panel, walls: readonly WindowWall[], anchorRD: r
     const rd = lngLatToRd(w.at as [number, number]), dx = rd.x - NSGI_ALIGNMENT_M.east - anchorRD[0] - p.o[0], dz = anchorRD[1] - (rd.y - NSGI_ALIGNMENT_M.north) - p.o[2];
     if (Math.abs(dx * p.n[0] + dz * p.n[2]) > 1.5) return false;
     const u = dx * p.r[0] + dz * p.r[2], shared = Math.min(p.uMax, u + w.width / 2) - Math.max(p.uMin, u - w.width / 2);
-    return shared > 0.5 * (p.uMax - p.uMin);
+    const read = w.rows.reduce((sum, r) => sum + ((r.to ?? 1) - (r.from ?? 0)) * (r.h + ((r.storeys ?? 1) - 1) * (r.storey ?? 3)), 0); // metres of height read, over the wall's width
+    return shared > 0.5 * (p.uMax - p.uMin) && read > 0.5 * (p.vMax - Math.max(0, p.vMin));
   });
 }
 
