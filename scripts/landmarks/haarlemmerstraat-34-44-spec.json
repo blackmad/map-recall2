@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerstraat-34-44",
+ "name": "Haarlemmerstraat 34-44",
+ "heightMetres": 18.2,
+ "galleryView": {
+  "yawDeg": 204,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012179143 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012179143 Haarlemmerstraat 34; 0363100012178177 Haarlemmerstraat 36; 0363100012178172 Haarlemmerstraat 38; 0363100012171154 Haarlemmerstraat 40; 0363100012171153 Haarlemmerstraat 42; 0363100012171142 Haarlemmerstraat 44 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "ochre": "#e2d7bd",
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#5a4a45",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353",
+  "bronze": "#594a44",
+  "brick": "#7c5b4e",
+  "pink": "#5f4c46",
+  "greyBrick": "#3f393b",
+  "red": "#6b4a48",
+  "blue": "#50393a",
+  "green": "#5f7040",
+  "sandstone": "#a7a39b",
+  "gold": "#76595c"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 34-44",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

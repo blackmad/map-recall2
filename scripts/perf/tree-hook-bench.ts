@@ -5,6 +5,9 @@
 // slowest hooks (the landing: every cell placed while a hand-off is pending).
 //
 //   npx tsx scripts/perf/tree-hook-bench.ts [--trees 40000] [--crossings 6] [--qs 'treesRedetailSwap=0']
+//
+// `ride`: then ten seconds at 5 m/s and 60 frames a second with a swaying chase camera, ms a frame (mean, p99, worst) of
+// the whole hook, of placing cells (`sync`) and of choosing what is on screen (`cull`).
 import * as THREE from 'three';
 
 const argv = process.argv.slice(2);
@@ -55,7 +58,7 @@ const uploadBytes = () => {
 };
 const timed = () => { const t0 = performance.now(); frame!(ctx); return performance.now() - t0; };
 const fill: number[] = [];
-for (let i = 0; i < 2000; i++) { await sleep(2); fill.push(timed()); if (layer.cellSet?.instances > 0 && !layer.cellJob && !layer.cellQueue.length && !layer.handoff && !layer.cellSet.leaving) break; }
+for (let i = 0; i < 20000; i++) { await sleep(2); fill.push(timed()); if (layer.cellSet?.instances > 0 && !layer.cellJob && !layer.cellQueue.length && !layer.handoff && !layer.cellSet.leaving) break; }
 for (let i = 0; i < 5; i++) timed();
 uploadBytes();
 const steady: number[] = [];
@@ -70,6 +73,18 @@ for (let k = 0; k < CROSS; k++) {
   out.push({ ms: +ms.toFixed(2), uploadMB: +mb.toFixed(2) });
   for (let i = 0; i < 3; i++) { timed(); uploadBytes(); }
 }
+const rideCam = new THREE.PerspectiveCamera(45, 1.6, 0.5, 2500), flip = new THREE.Matrix4().makeScale(1, -1, 1);
+rideCam.up.set(0, 0, 1);
+const parts = { hook: [] as number[], sync: [] as number[], cull: [] as number[] };
+const tap = (r: any, into: number[]) => { const push = r.push.bind(r); r.push = (at: number, ms: number) => { into.push(ms); push(at, ms); }; };
+tap(layer.debugHook, parts.hook); tap(layer.debugHookSync, parts.sync); tap(layer.debugHookCull, parts.cull);
+for (let f = 0; f < 600; f++) {
+  const x = -200 + f * 5 / 60, a = 0.12 * Math.sin(f / 40);
+  rideCam.position.set(x, 0, 12); rideCam.lookAt(x + Math.cos(a) * 20, Math.sin(a) * 20, 6); rideCam.updateMatrixWorld();
+  ctx.clipFromWorld.multiplyMatrices(rideCam.projectionMatrix, rideCam.matrixWorldInverse).multiply(flip);
+  frame!(ctx); uploadBytes();
+}
+const ride = Object.fromEntries(Object.entries(parts).map(([k, v]) => { v.sort((a, b) => a - b); return [k, { mean: +(v.reduce((a, b) => a + b, 0) / v.length).toFixed(3), p50: +v[v.length >> 1].toFixed(3), p99: +v[Math.floor(v.length * 0.99)].toFixed(2), max: +v[v.length - 1].toFixed(2) }]; }));
 steady.sort((a, b) => a - b);
 fill.sort((a, b) => b - a);
-console.log(JSON.stringify({ qs: g.location.search, trees: N, firstFillFrames: fill.length, firstFillMaxMs: fill.slice(0, 3).map(x => +x.toFixed(1)), instances: layer.cellSet.instances, batchCapacity: caps, batches: layer.cellSet.batches.size, redetails: layer.debugCells.redetails, steadyHookP50: +steady[15].toFixed(2), crossings: out }));
+console.log(JSON.stringify({ ride, qs: g.location.search, trees: N, firstFillFrames: fill.length, firstFillMaxMs: fill.slice(0, 3).map(x => +x.toFixed(1)), instances: layer.cellSet.instances, batchCapacity: caps, batches: layer.cellSet.batches.size, redetails: layer.debugCells.redetails, steadyHookP50: +steady[15].toFixed(2), crossings: out }));

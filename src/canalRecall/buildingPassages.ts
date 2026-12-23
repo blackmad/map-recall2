@@ -22,7 +22,7 @@ export const RIDDEN_HIGHWAYS: ReadonlySet<string> = new Set([
   'motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link',
   'tertiary', 'tertiary_link', 'unclassified', 'residential', 'living_street', 'service', 'busway', 'cycleway', 'pedestrian',
 ]);
-const CAR_HIGHWAYS: ReadonlySet<string> = new Set([
+export const CAR_HIGHWAYS: ReadonlySet<string> = new Set([
   'motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link',
   'tertiary', 'tertiary_link', 'unclassified', 'residential', 'living_street', 'busway',
 ]);

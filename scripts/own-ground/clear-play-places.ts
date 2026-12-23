@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { PLAY_PLACES } from '../../src/canalRecall/playPlaces';
-import { clearGeneric } from '../../src/canalRecall/playPlaces/clearGeneric';
+import { clearGeneric, clearWalls } from '../../src/canalRecall/playPlaces/clearGeneric';
 
 const DIR = 'public/data/extracts/amsterdam/parks-v1/cells';
 for (const f of readdirSync(DIR)) {
@@ -11,6 +11,14 @@ for (const f of readdirSync(DIR)) {
   if (!r.points && !r.lines && !r.hedge) continue;
   writeFileSync(`${DIR}/${f}`, gzipSync(Buffer.from(JSON.stringify(r.cell)), { level: 9 }));
   console.log(`${f}: ${r.points} generic pieces and ${r.lines} fence lines removed, ${r.hedge} hedge corners`);
+}
+
+const EXTRAS = 'public/data/extracts/amsterdam/ground-extras-v1/cells';
+for (const f of readdirSync(EXTRAS)) {
+  const cell = JSON.parse(gunzipSync(readFileSync(`${EXTRAS}/${f}`)).toString()), r = clearWalls(cell.lines);
+  if (!r.removed) continue;
+  writeFileSync(`${EXTRAS}/${f}`, gzipSync(Buffer.from(JSON.stringify({ ...cell, lines: r.lines })), { level: 9 }));
+  console.log(`${f}: ${r.removed} plaza walls removed or cut`);
 }
 
 const TREES = 'public/data/extracts/amsterdam/municipal-trees/tiles', Z = 15;

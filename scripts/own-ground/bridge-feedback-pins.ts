@@ -193,7 +193,7 @@ export async function f1bRegressions(readExtract: Read, check: Check): Promise<v
       const { lines } = await parapetLines(readExtract, opts, reg.at, [reg.id]);
       return [...lines.values()].flatMap(l => l.pieces).reduce((a, l) => a + parapetCrossings(l, () => false).turnM, 0);
     };
-    const t = await turns({}), was = await turns({ capSmooth: false });
+    const t = await turns({}), was = await turns({ capSmooth: false, approachRamps: false }); // the fault stood on the old, short ramps
     check(t === 0, `${reg.id} (survey caps smoothed): railing turns ${t.toFixed(1)} m (0)`);
     check(was >= reg.pinMinM, `${reg.id}: without capSmooth ${was.toFixed(1)} m of turns (>= ${reg.pinMinM}, the pin is live)`);
   }
@@ -279,7 +279,14 @@ export function junctionSunk(st: GroundStore, cell: ReturnType<typeof buildCell>
   for (const layer of JUNCTION_LAYERS) {
     const g = cell.layers[layer], pos = g?.positions, ix = g?.indices;
     if (!pos) continue;
+    // Only the road itself: the foot of a pavement's own side (seamTears.ts `free`, two vertical triangles) lies lower by design.
+    const lies = new Uint8Array(pos.length / 3);
+    if (ix) for (let t = 0; t < ix.length; t += 3) {
+      const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
+      if (Math.abs((pos[b] - pos[a]) * (pos[c + 1] - pos[a + 1]) - (pos[c] - pos[a]) * (pos[b + 1] - pos[a + 1])) > 1e-9) lies[a / 3] = lies[b / 3] = lies[c / 3] = 1;
+    }
     for (let i = 0; i < pos.length; i += 3) {
+      if (ix && !lies[i / 3]) continue;
       const sunk = sunkAt(pos[i], pos[i + 1], pos[i + 2], true);
       if (sunk) { n++; maxM = Math.max(maxM, sunk); }
     }
@@ -568,7 +575,9 @@ export const DECLERCQ_SEAM = { label: 'De Clercqstraat, the seam across the road
  * Since 2026-12-22 a third fix holds it: the survey has a street under this bridge (surveyedUnder.ts), so the kerb's land
  * is that street and not the bridge's lift (groundCell.ts carryLand). The before turns that off too (`holeStreets: false`).
  */
-export const FLYING_KERB = { label: 'Korte Prinsengracht east quay at the Haarlemmer Houttuinen (434f9ae2)', at: [4.88990, 52.38185] as [number, number], half: 14, maxM: 1.3, pinMinM: 3 }; // measured 2026-11-30: 1.05 / 4.88 (a bollard's 0.86 m on the 0.15 m kerb); 2026-12-17: 1.05, kerbLevels alone 1.05, both off 4.83
+export const FLYING_KERB = { label: 'Korte Prinsengracht east quay at the Haarlemmer Houttuinen (434f9ae2)', at: [4.88990, 52.38185] as [number, number],
+  /** 130 m up the same quay, where the old build still lifts the kerb (1.05 / 4.45): at `at` the kerb line is cut at the cell's border since 2026-12-22 and lies right either way. */
+  pinAt: [4.89029, 52.38297] as [number, number], half: 14, maxM: 1.3, pinMinM: 3 }; // measured 2026-11-30: 1.05 / 4.88 (a bollard's 0.86 m on the 0.15 m kerb); 2026-12-17: 1.05, kerbLevels alone 1.05, both off 4.83
 export async function kerbFloat(readExtract: Read, opts: Record<string, boolean>, at: [number, number], half: number): Promise<number> {
   const st = new GroundStore(readExtract, { roads: true, ...opts });
   await st.init();
@@ -600,9 +609,10 @@ export async function floatingDeckEnds(readExtract: Read, opts: Record<string, b
   return buildCell(await st.cellInput(st.cellAt(cx, cy), 0)).stats.bridges.floating.filter(f => f.startsWith(`${id}:`));
 }
 export async function fbNight20261130Regressions(readExtract: Read, check: Check): Promise<void> {
-  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false, deckLevelReach: false, holeStreets: false }, k.at, k.half);
+  const k = FLYING_KERB, now = await kerbFloat(readExtract, {}, k.at, k.half), was = await kerbFloat(readExtract, { kerbLevels: false, deckLevelReach: false, holeStreets: false, approachRamps: false }, k.pinAt, k.half), there = await kerbFloat(readExtract, {}, k.pinAt, k.half);
   const kerbOnly = await kerbFloat(readExtract, { deckLevelReach: false, holeStreets: false }, k.at, k.half);
   check(now <= k.maxM, `${k.label}: highest kerb/bollard vertex ${now.toFixed(2)} m over the riding surface (<= ${k.maxM})`);
+  check(there <= k.maxM, `${k.label}: 130 m north ${there.toFixed(2)} m (<= ${k.maxM})`);
   check(kerbOnly <= k.maxM, `${k.label}: kerbLevels alone (no deckLevelHeight reach bound, no holeStreets) ${kerbOnly.toFixed(2)} m (<= ${k.maxM})`);
   check(was >= k.pinMinM, `${k.label}: without kerbLevels, the deckLevelHeight reach bound and holeStreets ${was.toFixed(2)} m (>= ${k.pinMinM}, the pin is live)`);
   const b = LAMONG_BRIDGE, ends = await floatingDeckEnds(readExtract, {}, b.at, b.id), before = await floatingDeckEnds(readExtract, { reachDeckWidth: false }, b.at, b.id);

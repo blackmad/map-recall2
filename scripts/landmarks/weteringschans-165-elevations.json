@@ -1,0 +1,48 @@
+{
+  "id": "weteringschans-165",
+  "countedBy": "builder, 2026-12-22, from Gemeente Amsterdam panoramas recording_2025-09-29_09-14-27_01392 (2025-09-29) and, for the part behind the trees, b_20241211_0954_Track10_Sphere_00032 (2024-12-11); not a blind count",
+  "facades": [
+    {
+      "name": "street (office storeys)",
+      "bearing": 186,
+      "photo": "recording_2025-09-29_09-14-27_01392, rectified (w02-186)",
+      "heightM": [4, 15.5],
+      "rows": [12, 12, 9],
+      "columns": 12,
+      "mixedRows": [
+        {"row": 0, "rowSizes": "mixed", "evidence": "recording_2025-09-29_09-14-27_01392 and _01387: seven panes at both ends, six beside the west end, five between, the last one narrower", "openings": [
+          {"kind": "window", "w": 4.42, "h": 1.88},
+          {"kind": "window", "w": 3.88, "h": 1.88},
+          {"kind": "window", "w": 3.13, "h": 1.88},
+          {"kind": "window", "w": 3.13, "h": 1.88},
+          {"kind": "window", "w": 3.13, "h": 1.88},
+          {"kind": "window", "w": 3.13, "h": 1.88},
+          {"kind": "window", "w": 3.13, "h": 1.88},
+          {"kind": "window", "w": 3.13, "h": 1.88},
+          {"kind": "window", "w": 3.13, "h": 1.88},
+          {"kind": "window", "w": 3.13, "h": 1.88},
+          {"kind": "window", "w": 2.75, "h": 1.88},
+          {"kind": "window", "w": 4.30, "h": 1.88}
+        ]},
+        {"row": 1, "rowSizes": "mixed", "evidence": "recording_2025-09-29_09-14-27_01392 and _01387: seven panes at both ends, six beside the west end, five between, the last one narrower", "openings": [
+          {"kind": "window", "w": 4.42, "h": 1.90},
+          {"kind": "window", "w": 3.88, "h": 1.90},
+          {"kind": "window", "w": 3.13, "h": 1.90},
+          {"kind": "window", "w": 3.13, "h": 1.90},
+          {"kind": "window", "w": 3.13, "h": 1.90},
+          {"kind": "window", "w": 3.13, "h": 1.90},
+          {"kind": "window", "w": 3.13, "h": 1.90},
+          {"kind": "window", "w": 3.13, "h": 1.90},
+          {"kind": "window", "w": 3.13, "h": 1.90},
+          {"kind": "window", "w": 3.13, "h": 1.90},
+          {"kind": "window", "w": 2.75, "h": 1.90},
+          {"kind": "window", "w": 4.30, "h": 1.90}
+        ]}
+      ],
+      "symmetric": false,
+      "gables": 1,
+      "openings": ["glass"],
+      "note": "Bands of five-pane windows between white bars 0.15 m wide, one opening each: twelve on the first and second floors, nine on the third, where two louvres stand over the second window. The one peak is the taller middle part, a storey above both ends."
+    }
+  ]
+}

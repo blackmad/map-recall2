@@ -24,6 +24,14 @@ export function wordColours(ink: string, board: string, flush = signFlushOn()): 
   return flush ? { hex: board, accentHex: ink } : { hex: ink, accentHex: board };
 }
 
+/**
+ * A name lettered on glass with a furnished room behind it: this board colour is cut away, so the letters stand on the
+ * glass instead of on dark plates (roomKit; A Sense Of, Willemsstraat). No board is pure magenta.
+ */
+export const GLASS_CUT_HEX = '#ff00ff';
+/** The cut in the facade fragment shaders, on the sampled masks `m` (x the board, y the ink). */
+export const glassCutGlsl = (m: string): string => `if (vTint.r > 0.99 && vTint.g < 0.01 && vTint.b > 0.99) { if (${m}.r > 0.5) discard; ${m}.r = 0.0; }`;
+
 /** The look-atlas cache stamp under the flag (the pages differ, so a flag-off visit's stored atlas must not be read). */
 export const flushStamp = (stamp: string | null, flush = signFlushOn()): string | null => (stamp && flush ? `${stamp}~signFlush` : stamp);
 

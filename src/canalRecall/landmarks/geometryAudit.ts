@@ -251,9 +251,13 @@ class TriGrid {
   /** Triangles whose box spans too many cells to bin (a big diagonal wall or roof): kept aside and tested by box on every query. */
   private big: number[] = [];
   readonly box: Float64Array;
+  /** Query number a triangle was last tested in: a stamp per triangle instead of a Set per query (same result, same order). */
+  private seen: Int32Array;
+  private query = 0;
   private static key = (x: number, y: number, z: number) => ((x + 1024) * 2048 + (y + 1024)) * 2048 + (z + 1024);
   constructor(private s: MaterialSoup, tris: number[], private cell = 1) {
     this.box = new Float64Array((s.indices.length / 3) * 6);
+    this.seen = new Int32Array(s.indices.length / 3);
     for (const t of tris) {
       const [a, b, c] = triVerts(s, t);
       for (let k = 0; k < 3; k++) { this.box[t * 6 + k] = Math.min(a[k], b[k], c[k]); this.box[t * 6 + 3 + k] = Math.max(a[k], b[k], c[k]); }
@@ -267,19 +271,27 @@ class TriGrid {
   }
   /** Triangles whose AABB intersects [min, max]. */
   near(min: V3, max: V3): number[] {
-    const out = new Set<number>(), c = this.cell, B = this.box;
-    for (let x = Math.floor(min[0] / c); x <= Math.floor(max[0] / c); x++) for (let y = Math.floor(min[1] / c); y <= Math.floor(max[1] / c); y++) for (let z = Math.floor(min[2] / c); z <= Math.floor(max[2] / c); z++) {
-      for (const t of this.cells.get(TriGrid.key(x, y, z)) ?? []) {
-        if (out.has(t)) continue;
-        if (B[t * 6] > max[0] || B[t * 6 + 3] < min[0] || B[t * 6 + 1] > max[1] || B[t * 6 + 4] < min[1] || B[t * 6 + 2] > max[2] || B[t * 6 + 5] < min[2]) continue;
-        out.add(t);
+    const out: number[] = [], c = this.cell, B = this.box, seen = this.seen, q = ++this.query;
+    const [ax, ay, az] = min, [bx, by, bz] = max;
+    const x1 = Math.floor(bx / c), y1 = Math.floor(by / c), z1 = Math.floor(bz / c), y0 = Math.floor(ay / c), z0 = Math.floor(az / c);
+    for (let x = Math.floor(ax / c); x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) {
+      const l = this.cells.get(TriGrid.key(x, y, z));
+      if (!l) continue;
+      for (let i = 0; i < l.length; i++) {
+        const t = l[i];
+        if (seen[t] === q) continue;
+        seen[t] = q;
+        const k = t * 6;
+        if (B[k] > bx || B[k + 3] < ax || B[k + 1] > by || B[k + 4] < ay || B[k + 2] > bz || B[k + 5] < az) continue;
+        out.push(t);
       }
     }
     for (const t of this.big) {
-      if (B[t * 6] > max[0] || B[t * 6 + 3] < min[0] || B[t * 6 + 1] > max[1] || B[t * 6 + 4] < min[1] || B[t * 6 + 2] > max[2] || B[t * 6 + 5] < min[2]) continue;
-      out.add(t);
+      const k = t * 6;
+      if (B[k] > bx || B[k + 3] < ax || B[k + 1] > by || B[k + 4] < ay || B[k + 2] > bz || B[k + 5] < az) continue;
+      out.push(t);
     }
-    return [...out];
+    return out;
   }
 }
 
@@ -466,7 +478,7 @@ export function nonOpeningShape(s: MaterialSoup, tris: number[], axis: [number, 
  * wall really covers. With it on, Valley's terrace balustrade glass (on the slab at a wall's top) fell under the 0.35 drop share and was
  * kept hanging (overhang 6 -> 9, fail 1 -> 3 after 76a26204e; lane valley-felix 2026-10-24). The snap is then stricter than the gate.
  */
-export function auditOpenings(s: MaterialSoup, th: GeometryAuditThresholds = GEOMETRY_THRESHOLDS, part = partsOf(s, th.weld), opts: {thinStrips?: boolean} = {}): {assemblies: number; issues: OpeningIssue[]} {
+export function auditOpenings(s: MaterialSoup, th: GeometryAuditThresholds = GEOMETRY_THRESHOLDS, part = partsOf(s, th.weld), opts: {thinStrips?: boolean; centroidPlane?: boolean} = {}): {assemblies: number; issues: OpeningIssue[]} {
   const nTri = s.indices.length / 3;
   const isOpeningMat = s.materials.map(m => OPENING_MATERIAL.test(m.name));
   // Parts by id.
@@ -508,7 +520,7 @@ export function auditOpenings(s: MaterialSoup, th: GeometryAuditThresholds = GEO
   // Planes under 1 m either way never host a part, but they may be a sliver of one (a pand front 1 degree off its row is cut by the
   // greedy clustering into the row plane, a 1.2 m piece and a 0.23 m end strip, Ferdinand Bolstraat 44, #96): they only extend a
   // host's silhouette where they are flush with it (`measure`).
-  const segments = clusterWalls(hostSoup, {outwardOnly: false, minArea: 1.5, splitGap: 0.6}), isHostSize = (w: WallSegment) => w.vMax - w.vMin >= 1 && w.uMax - w.uMin >= 1;
+  const segments = clusterWalls(hostSoup, {outwardOnly: false, minArea: 1.5, splitGap: 0.6, centroidPlane: opts.centroidPlane}), isHostSize = (w: WallSegment) => w.vMax - w.vMin >= 1 && w.uMax - w.uMin >= 1;
   const walls = segments.filter(isHostSize), slivers = segments.filter(w => !isHostSize(w));
   // Host triangles that belong to a wall plane; trim touching only other host surfaces (a cartouche, a pediment, a roof) is applied ornament.
   const wallTris = new Set<number>();
@@ -558,13 +570,23 @@ export function auditOpenings(s: MaterialSoup, th: GeometryAuditThresholds = GEO
     const nearTris = near.filter(t => !own.has(t)).map(t => triVerts(s, t));
     /** First host surface along a horizontal ray is the back of a wall (we are inside the building's shell)? */
     const enclosed = (o: V3, d: V3, L = 40): boolean => {
-      const st: V3 = [o[0] + d[0] * 0.02, o[1], o[2] + d[2] * 0.02], e: V3 = [st[0] + d[0] * L, st[1], st[2] + d[2] * L];
-      let tBest = Infinity, nBest: V3 | undefined;
-      for (const t of grid.near([Math.min(st[0], e[0]), st[1], Math.min(st[2], e[2])], [Math.max(st[0], e[0]), st[1], Math.max(st[2], e[2])])) {
-        if (!hostTri[t]) continue;
-        const [a, b, c] = triVerts(s, t), hit = rayTriangle(st, d, a, b, c, L);
-        if (hit >= 0 && hit < tBest) { tBest = hit; nBest = triNormal(a, b, c).n; }
-      }
+      const st: V3 = [o[0] + d[0] * 0.02, o[1], o[2] + d[2] * 0.02];
+      let tBest = Infinity, nBest: V3 | undefined, tie = false;
+      const scan = (from: number, to: number, pad: number) => {
+        const p: V3 = [st[0] + d[0] * from, st[1], st[2] + d[2] * from], e: V3 = [st[0] + d[0] * to, st[1], st[2] + d[2] * to];
+        for (const t of grid.near([Math.min(p[0], e[0]) - pad, st[1] - pad, Math.min(p[2], e[2]) - pad], [Math.max(p[0], e[0]) + pad, st[1] + pad, Math.max(p[2], e[2]) + pad])) {
+          if (!hostTri[t]) continue;
+          const [a, b, c] = triVerts(s, t), hit = rayTriangle(st, d, a, b, c, L);
+          if (hit < 0 || hit > tBest) continue;
+          const n = triNormal(a, b, c).n;
+          if (hit < tBest) { tBest = hit; nBest = n; tie = false; }
+          else if (nBest && n[0] * nBest[0] + n[1] * nBest[1] + n[2] * nBest[2] < 0.999) tie = true;
+        }
+      };
+      // Two metres at a time and no further than the first hit: the box round a slanting 40 m ray holds half the building.
+      // Two faces met at the same distance are left to the whole box, whose order has always settled them.
+      for (let from = 0; from < L && tBest > from; from += 2) scan(from, Math.min(from + 2, L), 1e-4);
+      if (tie) { tBest = Infinity; nBest = undefined; scan(0, L, 0); }
       return !!nBest && nBest[0] * d[0] + nBest[1] * d[1] + nBest[2] * d[2] > 0.2;
     };
     /** Host geometry along a horizontal ray within L metres? */
@@ -817,6 +839,15 @@ export function auditOpenings(s: MaterialSoup, th: GeometryAuditThresholds = GEO
     else if (gap > th.floatTol) issues.push({...base, kind: 'floating', severity: gap > th.floatFail && best ? 'fail' : 'warn'});
     else if (outside > th.overhangWarn) issues.push({...base, kind: 'overhang', severity: outside > th.overhangFail ? 'fail' : 'warn'});
     else if (buried > th.buriedWarn) issues.push({...base, kind: 'buried', severity: 'warn'});
+  }
+  // Past the wall's edge: read again against the planes clustered by distance, as `openingsWithinWalls` does. The default clustering
+  // takes a far-off sliver a degree or two askew into a facade's plane, or the facade into the sliver's, and which it is changes
+  // with the triangle order (Klapmutsenveem 30, 75 m from its origin). An opening that hangs past its wall does so in both readings.
+  if (!opts.centroidPlane && issues.some(i => i.kind === 'overhang')) {
+    const again = auditOpenings(s, th, part, {...opts, centroidPlane: true}).issues, key = (i: OpeningIssue) => [...i.min, ...i.max].join();
+    const second = new Map(again.map(i => [key(i), i]));
+    const kept = issues.flatMap(i => i.kind !== 'overhang' ? [i] : second.has(key(i)) ? [second.get(key(i))!.kind === 'overhang' ? i : second.get(key(i))!] : []);
+    issues.splice(0, issues.length, ...kept);
   }
   return {assemblies: groups.size, issues: issues.sort((a, b) => issueWeight(b) - issueWeight(a))};
 }
@@ -1830,8 +1861,9 @@ export function materialSlotCoverage(s: MaterialSoup): MaterialSlotCoverage {
   let area = 0, tagged = 0;
   const untagged: {material: string; area: number}[] = [];
   for (const [m, a] of byMat) {
-    area += a;
     const mat = s.materials[m];
+    if (mat?.signLabel) continue; // lettering draws from the sign-font atlas: it must not carry a wall slot
+    area += a;
     if (mat?.slot && mat.tint) tagged += a; else untagged.push({material: mat?.name ?? 'unnamed', area: +a.toFixed(1)});
   }
   untagged.sort((p, q) => q.area - p.area);

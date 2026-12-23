@@ -9,7 +9,8 @@ const { PROCEDURAL_RECIPE_LAYER_OFFSET } = await import('./streetFacadeRendering
 const { lookAtlasLayers } = await import('./look/paintLookAtlas.js');
 const { createCanvas } = await import('@napi-rs/canvas');
 const { createHash } = await import('node:crypto');
-const { BAND_PRESET_INDEX, TALL_PRESET_INDEX, contemporaryLookFor, ownContemporaryWall } = await import('./contemporaryFamily.js');
+const { BAND_PRESET_INDEX, TALL_PRESET_INDEX, contemporaryLookFor, greenBrick, ownContemporaryWall } = await import('./contemporaryFamily.js');
+const { BRICK_MIN_CHROMA, chromaOf } = await import('./modernFacades.js');
 const { buildFeatureChunk, meshBuildingFor, withSetbackCrown } = await import('./threeBuildingFeatures.js');
 const { lightnessOfHex } = { lightnessOfHex: (hex: string) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); const y = 0.2126 * r + 0.7152 * g + 0.0722 * b; return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y; } };
 
@@ -94,6 +95,20 @@ test('on: a tagged block draws a set-back glazed top storey over a terrace, in i
   assert.equal(chunk.ranges[0].count, chunk.vertexCount);
 });
 
+test('on: with a shop on its ground floor the top storey still lies in the pand\'s range, and carries no shop of its own (Houthavenkade 26)', () => {
+  const ring = [[4.8770, 52.3930], [4.8780, 52.3930], [4.8780, 52.3936], [4.8770, 52.3936], [4.8770, 52.3930]];
+  const id = 'NL.IMBAG.Pand.0363100012247232', at = [4.8775, 52.3930];
+  const f = { type: 'Feature' as const, properties: { id, height: 20, minHeight: 0, constructionYear: 2018, facade: 'modern|x', facadeStyle: 'modern', shopTemplate: ['cafe', ...at], shopKind: 'shopCafe', shopSignature: at, shopAnchors: [at] }, geometry: { type: 'Polygon', coordinates: [ring] } };
+  assert.equal(withSetbackCrown(meshBuildingFor(f, 'photo')!, 'photo').length, 2);
+  const chunk = buildFeatureChunk([f], 'photo', 'walls', new Float32Array([-1600, 2540, -1400, 2540]));
+  assert.ok(chunk.ranges.length > 1, 'the shop has a range of its own');
+  assert.deepEqual(chunk.ranges.filter(r => r.id.includes(':setback')), []);
+  const own = chunk.ranges[0], top = (from: number, to: number) => { let z = -Infinity; for (let v = from; v < to; v++) z = Math.max(z, chunk.positions[v * 3 + 2]); return z; };
+  assert.equal(own.id, id);
+  assert.ok(top(own.start, own.start + own.count) >= 20 - 1e-3, 'the top storey is in the pand\'s range');
+  assert.ok(top(own.count, chunk.vertexCount) < 8, 'nothing outside it stands higher than the shop');
+});
+
 test('on: a pand with its own measured front draws it, not the area draw (round 2, houthaven-2018 and Zeeburgereiland strips)', () => {
   // houthaven-2018-dark: no T0 row, this lane's own sample (dark panel cladding) stands.
   const dark = contemporaryLookFor({ id: 'NL.IMBAG.Pand.0363100012247676', year: 2018, heightM: 17.6, use: 'housing', at: HOUTHAVEN })!;
@@ -109,4 +124,14 @@ test('on: a pand with its own measured front draws it, not the area draw (round 
   assert.ok(lightnessOfHex(z.wall) < 40);
   // Unmeasured ids still draw from their area.
   assert.equal(contemporaryLookFor({ id: ids[0], year: 2018, heightM: 20, use: 'housing', at: HOUTHAVEN })!.wallSource, 'area');
+});
+
+test('no unmeasured building draws a green brick; away from the new districts it draws a brick of the period', () => {
+  const at = { pooled: [4.8048, 52.3639], IJburg: [4.99, 52.356] } as const;
+  for (const [where, point] of Object.entries(at)) for (let i = 0; i < 400; i++) {
+    const look = contemporaryLookFor({ id: `NL.IMBAG.Pand.99999999${String(i).padStart(8, '0')}`, year: 2009, heightM: 20, use: 'housing', at: point })!;
+    if (look.painted) continue;
+    assert.equal(greenBrick(`b${look.wall.slice(1)}`), false, `${where} ${look.wall}`);
+    if (where === 'pooled') assert.ok(chromaOf(look.wall) >= BRICK_MIN_CHROMA, `${look.wall} is grey`);
+  }
 });

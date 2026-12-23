@@ -81,7 +81,8 @@ export interface WalkBridgeExclusion {
 }
 
 const FLAT_FOOT = new Set(['footway', 'path', 'pedestrian']);
-const CLOSED = new Set(['no', 'private']);
+const CLOSED = new Set(['no', 'private', 'customers']);
+const OPEN = new Set(['yes', 'designated', 'permissive']);
 
 const metres = (a: LatLon, b: LatLon) => { const [ax, ay] = toXY(a), [bx, by] = toXY(b); return Math.hypot(ax - bx, ay - by); };
 const lineMetres = (line: readonly LatLon[]) => line.slice(1).reduce((sum, point, i) => sum + metres(line[i], point), 0);
@@ -89,6 +90,7 @@ const key7 = ([lat, lon]: LatLon) => `${lat.toFixed(7)},${lon.toFixed(7)}`;
 const round6 = (v: number) => Math.round(v * 1e6) / 1e6;
 
 export function closedToPeople(tags: OsmWay['tags']): boolean {
+  if (OPEN.has(tags.foot || '')) return false;
   return CLOSED.has(tags.access || '') || CLOSED.has(tags.foot || '');
 }
 

@@ -1,0 +1,41 @@
+{
+ "id": "herengracht-441-453",
+ "name": "Herengracht 441-453",
+ "heightMetres": 22,
+ "galleryView": {
+  "yawDeg": -135,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012171671 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012171671 Herengracht 453; 0363100012171675 Herengracht 451; 0363100012171674 Herengracht 449; 0363100012171673 Herengracht 445-447, Koningsplein 13; 0363100012176248 Herengracht 441, Koningsplein 15",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#765d52",
+  "pink": "#7d5a4b",
+  "bronze": "#46464a",
+  "ochre": "#bd9e74",
+  "greyBrick": "#dcd5c0",
+  "sandstone": "#bdb39d",
+  "red": "#74302b",
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#4b484a",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Herengracht 441-453",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  313,
+  133,
+  43,
+  61
+ ]
+}

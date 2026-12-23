@@ -39,7 +39,8 @@ const entry = {
   id: spec.id,
   name: spec.name,
   modelUrl: `./models/${spec.id}.glb`,
-  suppressOsmIds: ['NL.IMBAG.Pand.0363100012131061'],
+  // The two pieces of the neighbouring block (cut open by its passage) that stand inside the model's courtyard wing.
+  suppressOsmIds: ['NL.IMBAG.Pand.0363100012131061', 'passage:NL.IMBAG.Pand.0363100012246234:4', 'passage:NL.IMBAG.Pand.0363100012246234:8'],
   spatialSuppression: false,
   footprint: {
     centre: [Math.round((aLng + best.cx / mPerLng) * 1e7) / 1e7, Math.round((aLat - best.cz / mPerLat) * 1e7) / 1e7],

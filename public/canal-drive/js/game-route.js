@@ -72,7 +72,14 @@ class GameRouteRuntime {
       if (this._delivery && typeof this._deliveryAction === 'function' && this._deliveryAction(id)) return;
       if (this.state === GameState.FINISHED) this._runFinishTap(id);
     };
+    this._overlay.callbacks.onNotice = (what) => {
+      if (what === 'open') this._expandLandmarkNotice();
+      else if (what === 'close') this._clearLandmarkNotice();
+      else this._noticeLandmark();
+    };
+    this._overlay.callbacks.onPauseAction = (id) => { if (this.state === GameState.PAUSED) this._runPauseAction(id); };
     this._overlay.callbacks.onDeliveryHelp = () => { if (this._delivery) this._deliveryHelp(); };
+    this._overlay.callbacks.onShopClose = () => this._clearLandmarkNotice();
     this._routeFrom = document.getElementById('route-from');
     this._routeTo = document.getElementById('route-to');
     this._settingsPanel = 'settings';
@@ -1331,6 +1338,7 @@ class GameRouteRuntime {
 
   /** Leave the ride and show route setup (pause M, finish Esc, settings). */
   _openRouteSetup() {
+    document.documentElement.classList.remove('direct-start');
     this._closeUtilityPanels();
     if (this.sound && typeof this.sound.silence === 'function') this.sound.silence();
     // Drop an in-flight quiz so it does not sit invisible under the setup rail.
@@ -1806,6 +1814,8 @@ class GameRouteRuntime {
       if (restored) { markLoadStep('world:restored'); return { key, lat: centre.lat, lng: centre.lng, ways, segments, ...restored, loaded, cached: true }; }
       const buildScheduling = { cancelled: () => cancelled() || !!restored, get budgetMs() { return scheduling.budgetMs; } };
       const building = (async () => {
+        const inWorker = await RoadNetwork.buildWorldInWorker(segments, cache, buildScheduling.cancelled);
+        if (inWorker) return inWorker;
         const routingGraph = await RoadNetwork.prepareRoutingGraph(segments, buildScheduling.cancelled, buildScheduling);
         const surfaceIndex = await RoadNetwork.prepareSurfaceIndex(segments, routingGraph, buildScheduling.cancelled, buildScheduling);
         return { routingGraph, surfaceIndex };
@@ -1815,7 +1825,7 @@ class GameRouteRuntime {
       if (cancelled()) throw new DOMException('City world build superseded', 'AbortError');
       if (restored && won === restored) { markLoadStep('world:restored'); return { key, lat: centre.lat, lng: centre.lng, ways, segments, ...restored, loaded, cached: true }; }
       markLoadStep('world:graph');
-      RoadNetwork.storeWorld(cache, segments, won.routingGraph, won.surfaceIndex);
+      RoadNetwork.storeWorld(cache, segments, won.routingGraph, won.surfaceIndex, won.record);
       return { key, lat: centre.lat, lng: centre.lng, ways, segments, routingGraph: won.routingGraph, surfaceIndex: won.surfaceIndex, loaded };
     })();
     // A failed build is not kept: the ride builds at submit as before.
@@ -1861,6 +1871,8 @@ class GameRouteRuntime {
     if (!world) {
       this.state = GameState.LOADING;
       this._loadedWorld = null;
+      // The start's own surroundings load while its streets do (engine/startCentre.ts).
+      if (startLL && this.vectorMap && this.vectorMap.headForStart) this.vectorMap.headForStart(startLL.lat, startLL.lng);
     }
     markLoadStep(world ? 'ride:reuse' : 'ride:loading');
     this.loadingProgress = 0.03; // marks squeezed into 0-0.5: the start hold owns 0.5-0.94 (src/canalRecall/game/loadProgress.ts)

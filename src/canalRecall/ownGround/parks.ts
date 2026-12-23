@@ -329,12 +329,19 @@ export function drapeBisect(m: MeshArrays, coords: ArrayLike<number>, tris: Arra
 
 export type ParkLayer = 'lawn' | 'bed' | 'shrub' | 'bark' | 'sand' | 'parkGravel' | 'parkPath' | 'pond' | 'hedge' | 'furniture';
 /** Park surfaces drawn into existing street layers (same look as the street's paving and cycle paths). */
-export type SharedLayer = 'paving' | 'cycle';
+export type SharedLayer = 'paving' | 'cycle' | 'asphalt';
 
 /** Lift above the relief per park surface (metres): above OSM areas (0.015), below every street band (0.03+). */
 export const PARK_LIFT: Record<ParkSurface, number> = {
   lawn: 0.018, bed: 0.021, shrub: 0.021, bark: 0.021, sand: 0.022, gravel: 0.024, path: 0.024, paving: 0.024, cycle: 0.025, pond: 0.023,
 };
+/** Whether the road survey has a grey cycle path at a point (roads-v1 `asphalt`, pavingRegister.ts). */
+export type GreyCycle = (x: number, y: number) => boolean;
+/** parks-v1 repeats the fietspad polygons of roads-v1 and has no colour: a park cycle path (or its paving: a tiled fietspad, 52.323868,4.846848) is as grey as the road polygon it repeats, or its red showed through the grey in patches. */
+export function isGreyCycle(k: ParkSurface, rings: readonly (readonly Vec2[])[], grey: GreyCycle): boolean {
+  const at = k === 'cycle' || k === 'paving' ? interiorPoint(rings) : null;
+  return !!at && grey(at[0], at[1]);
+}
 export const SURFACE_LAYER: Record<ParkSurface, ParkLayer | SharedLayer> = {
   lawn: 'lawn', bed: 'bed', shrub: 'shrub', bark: 'bark', sand: 'sand', gravel: 'parkGravel', path: 'parkPath', paving: 'paving', cycle: 'cycle', pond: 'pond',
 };
@@ -595,7 +602,7 @@ const GREEN: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'san
  * `touch` (a `touch` detail cell, CANAL-RECALL-7) drape the surfaces as `lod` 1
  * does and drop the same objects while keeping the cell's LOD 0 semantics.
  */
-export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean; paths?: readonly PathAcross[]; /** What the green lies on, where not on `height` (the park's own paths stay on that). */ green?: HeightFn } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
+export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean; paths?: readonly PathAcross[]; /** What the green lies on, where not on `height` (the park's own paths stay on that). */ green?: HeightFn; greyCycle?: GreyCycle } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
   const layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>> = {};
   const fine = lod === 0 && !touch;
   const get = (l: ParkLayer | SharedLayer, colours = false) => (layers[l] ??= emptyMesh(colours));
@@ -610,7 +617,7 @@ export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWate
       const at = interiorPoint(rings);
       if (at && isWater(at[0], at[1])) { stats.pondsInWater++; continue; }
     }
-    drapeBisect(get(SURFACE_LAYER[s.k]), flat, tris, (GREEN.has(SURFACE_LAYER[s.k]) && trial.green) || height, PARK_LIFT[s.k], fine ? 8 : 20, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, fine ? 5 : 10, bound);
+    drapeBisect(get(trial.greyCycle && isGreyCycle(s.k, rings, trial.greyCycle) ? 'asphalt' : SURFACE_LAYER[s.k]), flat, tris, (GREEN.has(SURFACE_LAYER[s.k]) && trial.green) || height, PARK_LIFT[s.k], fine ? 8 : 20, fine ? CLEARANCE_M : CLEARANCE_FAR_M, fine ? 1 : 2, fine ? 5 : 10, bound);
     stats.surfaces++;
   }
   const hedge = get('hedge', true);

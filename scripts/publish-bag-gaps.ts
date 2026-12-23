@@ -15,6 +15,7 @@ import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { tileFor, tileKey } from '../src/canalRecall/slippyTiles';
 import { appendSupplement, forBuildingTiles, type SupplementFeature } from '../src/canalRecall/bagGaps';
+import { registerIdOf } from '../src/canalRecall/tornDown';
 import type { LngLat, Ring } from '../src/canalRecall/landmarks/osmUnderModels';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -24,7 +25,10 @@ const extract = path.join(ROOT, 'public/data/extracts/amsterdam');
 const outRoot = path.resolve(flag('root') ?? extract);
 const supplementRel = flag('supplement') ?? 'scripts/data/bag-gaps/bag-gaps-supplement.geojson';
 const supplementFile = path.resolve(ROOT, supplementRel);
-const supplement = (JSON.parse(fs.readFileSync(supplementFile, 'utf8')) as { features: SupplementFeature[] }).features;
+// The register's torn-down list wins (scripts/remove-torn-down.ts): a fill it takes out again is not appended.
+const tornDown = (JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/torn-down.json'), 'utf8')) as { buildings: Record<string, { fate: string }> }).buildings;
+const supplement = (JSON.parse(fs.readFileSync(supplementFile, 'utf8')) as { features: SupplementFeature[] }).features
+  .filter(f => { const r = registerIdOf(f.properties.id); return !(r && tornDown[r] && tornDown[r].fate !== 'held'); });
 const ringsOf = (g: unknown): Ring[] => {
   const geom = g as { type: string; coordinates: unknown } | null;
   return !geom ? [] : geom.type === 'Polygon' ? [(geom.coordinates as LngLat[][])[0]] : geom.type === 'MultiPolygon' ? (geom.coordinates as LngLat[][][]).map(p => p[0]) : [];

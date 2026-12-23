@@ -1,0 +1,64 @@
+# Brief: haarlemmerdijk-120-122 (BAG 0363100012176654)
+
+Generated 2026-12-22 by `node --import tsx scripts/landmarks/landmark-brief.ts --pand=0363100012176654 --id=haarlemmerdijk-120-122`. Crops are under
+`artifacts/landmark-briefs/haarlemmerdijk-120-122/` (not committed; re-run the command, responses are cached). Panoramas: Gemeente Amsterdam, CC BY 4.0.
+
+**Rules.** Describe the building only from the crops and the cited texts below; nothing from memory. Fill
+`scripts/landmarks/haarlemmerdijk-120-122-inventory.json` wall by wall **before** writing geometry: every relief, sculpture, crest, gable stone,
+lettering, sign, clock, canopy, ironwork, lamp, tower, dome, colonnade or unusual window shape a rider would notice at 1.7 m or on a
+gallery card, with its size, the panorama it was seen in, and its plan (`modelled`, `simplified` + how, or `skipped` + a coded reason).
+"No component" and "the facade systems cannot express it" are not reasons: the bespoke builder exists for exactly those parts.
+Then answer the signature question and budget the hand triangles against the inventory.
+
+## Signature question
+
+Name the features that make this building recognisable, most recognisable first (item ids in the
+inventory's `signature`). Each must end up `modelled` or `simplified`; a signature item can never be skipped.
+
+## Facts
+
+| fact | value | source |
+|---|---|---|
+| BAG pand | 0363100012176654 | BAG, api.data.amsterdam.nl (CC0) |
+| construction year (BAG) | 1941 | BAG |
+| BAG status / storeys | Pand in gebruik / - | BAG |
+| roof max / ridge / 70th pct / ground (m NAP) | 15.3 / 15.1 / 15.1 / 1.8 | 3DBAG (CC BY 4.0) |
+| 3DBAG roof type | slanted | 3DBAG |
+| tile height | 13.3 m | building-tiles extract |
+| roof shape (OSM/aerial) | - | buildings-colored.geojson |
+| exposed walls | 2 (2 >= 3 m in this brief) | footprint vs neighbours |
+
+## Register and encyclopedia text (verbatim, cited)
+
+No municipal or national monument record links this pand (scripts/data/amsterdam-monument-register snapshot). That is not evidence of no ornament: look at the crops.
+
+No Wikipedia article cited by the POI card; pass `--wiki=nl:<Title>` if one exists.
+
+## Walls
+
+Contact sheet: ![all walls](../../artifacts/landmark-briefs/haarlemmerdijk-120-122/contact.jpg)
+
+| tag | facing | length | panorama | captured | camera | obliquity | second view |
+|---|---|---|---|---|---|---|---|
+| w01-313 | NW 313 | 16.4 m | recording_2025-07-03_06-23-16_00268 | 2025-07-03 | 22 m | 35 deg | b_20241211_1256_Track12_Sphere_00602 (2024) |
+| w02-221 | SW 221 | 3.6 m | recording_2025-07-03_06-23-16_00015 | 2025-07-03 | 23 m | 17 deg | b_20241217_0841_Track07_Sphere_00025 (2024) |
+
+### w01-313: faces NW (313 deg), 16.4 m
+
+![w01-313 rectified](../../artifacts/landmark-briefs/haarlemmerdijk-120-122/w01-313.jpg)
+![w01-313 2024](../../artifacts/landmark-briefs/haarlemmerdijk-120-122/w01-313.alt.jpg)
+![w01-313 aimed](../../artifacts/landmark-briefs/haarlemmerdijk-120-122/w01-313.thumb.jpg)
+
+Panorama recording_2025-07-03_06-23-16_00268 (2025-07-03), https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_06-23-16_00268/
+
+Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w01-313]`.
+
+### w02-221: faces SW (221 deg), 3.6 m
+
+![w02-221 rectified](../../artifacts/landmark-briefs/haarlemmerdijk-120-122/w02-221.jpg)
+![w02-221 2024](../../artifacts/landmark-briefs/haarlemmerdijk-120-122/w02-221.alt.jpg)
+![w02-221 aimed](../../artifacts/landmark-briefs/haarlemmerdijk-120-122/w02-221.thumb.jpg)
+
+Panorama recording_2025-07-03_06-23-16_00015 (2025-07-03), https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-07-03_06-23-16_00015/
+
+Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w02-221]`.

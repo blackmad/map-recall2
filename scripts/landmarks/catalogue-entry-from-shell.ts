@@ -45,7 +45,9 @@ const entry: Record<string, unknown> = {
   ...(part ? {pandParts: [part]} : {}),
   spatialSuppression: false,
   footprint: {centre: src.anchor, headingDegrees: heading, lengthMetres: Math.round((Math.max(...zs) - Math.min(...zs)) * 10) / 10, widthMetres: Math.round((Math.max(...xs) - Math.min(...xs)) * 10) / 10},
-  surveyed: {anchor: src.anchor, northOffsetDegrees: 0, source: spec.surveyedSource},
+  // spec `northOffsetDegrees`: the native frame is the RD grid, which runs 0.41 deg off true north here; a row tens of metres long
+  // parts from its neighbours at the ends without it (-0.41 for Amsterdam)
+  surveyed: {anchor: src.anchor, northOffsetDegrees: typeof spec.northOffsetDegrees === 'number' ? spec.northOffsetDegrees : 0, source: spec.surveyedSource},
   // spec `groundAltitudeMetres`: a shell whose 3DBAG maaiveld lies below the street (a sunken court or basement read as
   // the pand's ground, Reade on the Overtoom 2026-12-12) is sunk by that much so its street wall stands on the pavement
   groundAltitudeMetres: typeof spec.groundAltitudeMetres === 'number' ? spec.groundAltitudeMetres : 0, facingOffsetDegrees: 0,

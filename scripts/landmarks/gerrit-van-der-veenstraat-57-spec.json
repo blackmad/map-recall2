@@ -1,0 +1,20 @@
+{
+  "id": "gerrit-van-der-veenstraat-57",
+  "pand": "0363100012098993",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Gerrit van der Veenstraat 57, Beethovenstraat 27-39; 74 verblijfsobjecten in the BAG",
+    "bouwjaar": 1996,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: ah.nl, openingstijden.nl; lettered on 2025-07-15"
+  },
+  "streetNAP": 0.5,
+  "partyWallBearings": [
+    96
+  ],
+  "partyWallNote": "The east side adjoins blocks of 18 m.",
+  "zeroAt": [
+    4.87748,
+    52.34868
+  ]
+}

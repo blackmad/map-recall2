@@ -115,6 +115,14 @@ test('raised bay (Baarsjesweg 310-312, 1.0 m sill): the front stands on its sill
   } finally { delete g.__canalRecallRetailBays; }
 });
 
+test('pavementM: a bay on a street above the model\'s zero stands on that pavement, not on a 1.5 m sill (Waterlooplein 131, Jodenbreestraat side)', () => {
+  const front = { template: 'clothes', at: ll(6, -0.3), word: 'X' } as const;
+  const [level] = bayFronts([{ ...bay, y0: 1.56, y1: 3.98, pavementM: 1.5 }], front, origin);
+  assert.equal(level.y0, 1.56); assert.equal(level.front.sillM, undefined, 'a 6 cm step is no sill');
+  const [sill] = bayFronts([{ ...bay, y0: 2.5, y1: 4.5, pavementM: 1.5 }], front, origin);
+  assert.equal(sill.y0, 1.5); assert.ok(Math.abs(Number(sill.front.sillM) - 1) < 1e-9, 'the sill counts from the pavement');
+});
+
 test('a raised front: no street door; without a sill the front is byte-identical', async () => {
   const { retailDoor, retailFrontTris } = await import('../retailFront.js');
   assert.ok(retailDoor({ template: 'clothes', seed: 'x' }, 0, 4));

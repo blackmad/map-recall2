@@ -592,5 +592,12 @@
       "reason": "Low 6 m NE building:part of the Van Gogh Museum (BAG 0363100012098679) on Paulus Potterstraat; 86% (293 m²) lies outside the current 2026-10-03 low-poly GLB so it stays drawn by the city layer until the museum is remodelled.",
       "evidence": "scripts/landmarks/landmark-abutters-facts.json (tilePands w754324681 -> 0363100012098679, osm building:part); audit-building-overlaps.ts (48 m² / 14.1% of 341 m² inside GLB)"
     }
+  },
+  "oude-waal-34-43": {
+    "NL.IMBAG.Pand.0363100012170379": {
+      "verdict": "fine",
+      "reason": "Separate white house of 1715 with a pointed gable on the Oudeschans (rijksmonument 4026) behind the corner house; the generated house draws it.",
+      "evidence": "pano TMX7316010203-000711_pano_0000_004273 (2018, heading 330): white gable and tiled roof beside the brick corner house"
+    }
   }
 }

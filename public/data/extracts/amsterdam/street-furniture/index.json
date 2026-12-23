@@ -36,7 +36,7 @@
   ],
   "headingMeaning": "heading = kerb axis (compass degrees, 0-180) of the nearest street centreline, or a container cluster's own principal axis; facing = compass bearing from the object to that street. Absent when no street lies within 30 m.",
   "lampMeaning": "Lamp subtype is a documented prior (src/canalRecall/streetFurniture/extract.ts lampStyle): the classic hooked mast inside stadsdeel Centrum on residential/living/pedestrian/service streets, the straight modern pole elsewhere; lamp height comes from the road class (models.ts LAMP_HEIGHT_BY_ROAD).",
-  "total": 135608,
+  "total": 131677,
   "counts": {
     "container": {
       "rest": 9033,
@@ -47,8 +47,8 @@
       "unknown": 354
     },
     "lamp": {
-      "pole": 113617,
-      "lantern": 6322
+      "pole": 109752,
+      "lantern": 6256
     },
     "ad-column": {
       "reclamezuil": 241
@@ -265,8 +265,8 @@
     {
       "key": "15/16816/10768",
       "url": "tiles/15-16816-10768.json.gz",
-      "count": 84,
-      "bytes": 2702
+      "count": 83,
+      "bytes": 2499
     },
     {
       "key": "15/16816/10769",
@@ -373,8 +373,8 @@
     {
       "key": "15/16817/10772",
       "url": "tiles/15-16817-10772.json.gz",
-      "count": 271,
-      "bytes": 8440
+      "count": 270,
+      "bytes": 7875
     },
     {
       "key": "15/16818/10759",
@@ -403,8 +403,8 @@
     {
       "key": "15/16818/10765",
       "url": "tiles/15-16818-10765.json.gz",
-      "count": 231,
-      "bytes": 7902
+      "count": 229,
+      "bytes": 7423
     },
     {
       "key": "15/16818/10766",
@@ -445,8 +445,8 @@
     {
       "key": "15/16818/10772",
       "url": "tiles/15-16818-10772.json.gz",
-      "count": 563,
-      "bytes": 17199
+      "count": 547,
+      "bytes": 15763
     },
     {
       "key": "15/16819/10759",
@@ -499,8 +499,8 @@
     {
       "key": "15/16819/10767",
       "url": "tiles/15-16819-10767.json.gz",
-      "count": 356,
-      "bytes": 11578
+      "count": 351,
+      "bytes": 10791
     },
     {
       "key": "15/16819/10768",
@@ -517,26 +517,26 @@
     {
       "key": "15/16819/10770",
       "url": "tiles/15-16819-10770.json.gz",
-      "count": 771,
-      "bytes": 24469
+      "count": 769,
+      "bytes": 23180
     },
     {
       "key": "15/16819/10771",
       "url": "tiles/15-16819-10771.json.gz",
-      "count": 811,
-      "bytes": 25214
+      "count": 808,
+      "bytes": 23856
     },
     {
       "key": "15/16819/10772",
       "url": "tiles/15-16819-10772.json.gz",
-      "count": 645,
-      "bytes": 20178
+      "count": 643,
+      "bytes": 19086
     },
     {
       "key": "15/16819/10773",
       "url": "tiles/15-16819-10773.json.gz",
-      "count": 323,
-      "bytes": 9967
+      "count": 322,
+      "bytes": 9320
     },
     {
       "key": "15/16819/10774",
@@ -583,14 +583,14 @@
     {
       "key": "15/16820/10766",
       "url": "tiles/15-16820-10766.json.gz",
-      "count": 267,
-      "bytes": 8750
+      "count": 266,
+      "bytes": 8234
     },
     {
       "key": "15/16820/10767",
       "url": "tiles/15-16820-10767.json.gz",
-      "count": 883,
-      "bytes": 28229
+      "count": 857,
+      "bytes": 25959
     },
     {
       "key": "15/16820/10768",
@@ -607,20 +607,20 @@
     {
       "key": "15/16820/10770",
       "url": "tiles/15-16820-10770.json.gz",
-      "count": 891,
-      "bytes": 27333
+      "count": 849,
+      "bytes": 24676
     },
     {
       "key": "15/16820/10771",
       "url": "tiles/15-16820-10771.json.gz",
-      "count": 806,
-      "bytes": 24475
+      "count": 794,
+      "bytes": 22866
     },
     {
       "key": "15/16820/10772",
       "url": "tiles/15-16820-10772.json.gz",
-      "count": 624,
-      "bytes": 20483
+      "count": 623,
+      "bytes": 19435
     },
     {
       "key": "15/16820/10773",
@@ -631,8 +631,8 @@
     {
       "key": "15/16820/10774",
       "url": "tiles/15-16820-10774.json.gz",
-      "count": 167,
-      "bytes": 5212
+      "count": 164,
+      "bytes": 4785
     },
     {
       "key": "15/16820/10775",
@@ -685,38 +685,38 @@
     {
       "key": "15/16821/10767",
       "url": "tiles/15-16821-10767.json.gz",
-      "count": 887,
-      "bytes": 27797
+      "count": 868,
+      "bytes": 25803
     },
     {
       "key": "15/16821/10768",
       "url": "tiles/15-16821-10768.json.gz",
-      "count": 558,
-      "bytes": 17739
+      "count": 543,
+      "bytes": 16324
     },
     {
       "key": "15/16821/10769",
       "url": "tiles/15-16821-10769.json.gz",
-      "count": 604,
-      "bytes": 19208
+      "count": 573,
+      "bytes": 17220
     },
     {
       "key": "15/16821/10770",
       "url": "tiles/15-16821-10770.json.gz",
-      "count": 604,
-      "bytes": 19032
+      "count": 576,
+      "bytes": 17270
     },
     {
       "key": "15/16821/10771",
       "url": "tiles/15-16821-10771.json.gz",
-      "count": 869,
-      "bytes": 27171
+      "count": 840,
+      "bytes": 24885
     },
     {
       "key": "15/16821/10772",
       "url": "tiles/15-16821-10772.json.gz",
-      "count": 1177,
-      "bytes": 36927
+      "count": 1150,
+      "bytes": 34223
     },
     {
       "key": "15/16821/10773",
@@ -787,44 +787,44 @@
     {
       "key": "15/16822/10768",
       "url": "tiles/15-16822-10768.json.gz",
-      "count": 521,
-      "bytes": 17034
+      "count": 467,
+      "bytes": 14458
     },
     {
       "key": "15/16822/10769",
       "url": "tiles/15-16822-10769.json.gz",
-      "count": 51,
-      "bytes": 1937
+      "count": 18,
+      "bytes": 772
     },
     {
       "key": "15/16822/10770",
       "url": "tiles/15-16822-10770.json.gz",
-      "count": 497,
-      "bytes": 16386
+      "count": 468,
+      "bytes": 14595
     },
     {
       "key": "15/16822/10771",
       "url": "tiles/15-16822-10771.json.gz",
-      "count": 727,
-      "bytes": 22967
+      "count": 724,
+      "bytes": 21699
     },
     {
       "key": "15/16822/10772",
       "url": "tiles/15-16822-10772.json.gz",
-      "count": 1014,
-      "bytes": 32090
+      "count": 1013,
+      "bytes": 30499
     },
     {
       "key": "15/16822/10773",
       "url": "tiles/15-16822-10773.json.gz",
-      "count": 212,
-      "bytes": 7429
+      "count": 209,
+      "bytes": 6965
     },
     {
       "key": "15/16822/10774",
       "url": "tiles/15-16822-10774.json.gz",
-      "count": 18,
-      "bytes": 827
+      "count": 15,
+      "bytes": 703
     },
     {
       "key": "15/16822/10775",
@@ -883,32 +883,32 @@
     {
       "key": "15/16823/10767",
       "url": "tiles/15-16823-10767.json.gz",
-      "count": 970,
-      "bytes": 30166
+      "count": 917,
+      "bytes": 27014
     },
     {
       "key": "15/16823/10768",
       "url": "tiles/15-16823-10768.json.gz",
-      "count": 698,
-      "bytes": 22448
+      "count": 661,
+      "bytes": 20231
     },
     {
       "key": "15/16823/10769",
       "url": "tiles/15-16823-10769.json.gz",
-      "count": 766,
-      "bytes": 23684
+      "count": 750,
+      "bytes": 22016
     },
     {
       "key": "15/16823/10770",
       "url": "tiles/15-16823-10770.json.gz",
-      "count": 1125,
-      "bytes": 35429
+      "count": 1122,
+      "bytes": 33558
     },
     {
       "key": "15/16823/10771",
       "url": "tiles/15-16823-10771.json.gz",
-      "count": 724,
-      "bytes": 22526
+      "count": 718,
+      "bytes": 21191
     },
     {
       "key": "15/16823/10772",
@@ -919,14 +919,14 @@
     {
       "key": "15/16823/10773",
       "url": "tiles/15-16823-10773.json.gz",
-      "count": 280,
-      "bytes": 9430
+      "count": 270,
+      "bytes": 8608
     },
     {
       "key": "15/16823/10774",
       "url": "tiles/15-16823-10774.json.gz",
-      "count": 29,
-      "bytes": 1124
+      "count": 26,
+      "bytes": 983
     },
     {
       "key": "15/16824/10760",
@@ -961,8 +961,8 @@
     {
       "key": "15/16824/10765",
       "url": "tiles/15-16824-10765.json.gz",
-      "count": 434,
-      "bytes": 14650
+      "count": 429,
+      "bytes": 13742
     },
     {
       "key": "15/16824/10766",
@@ -973,38 +973,38 @@
     {
       "key": "15/16824/10767",
       "url": "tiles/15-16824-10767.json.gz",
-      "count": 828,
-      "bytes": 26083
+      "count": 787,
+      "bytes": 23508
     },
     {
       "key": "15/16824/10768",
       "url": "tiles/15-16824-10768.json.gz",
-      "count": 660,
-      "bytes": 21581
+      "count": 659,
+      "bytes": 20477
     },
     {
       "key": "15/16824/10769",
       "url": "tiles/15-16824-10769.json.gz",
-      "count": 833,
-      "bytes": 25419
+      "count": 810,
+      "bytes": 23472
     },
     {
       "key": "15/16824/10770",
       "url": "tiles/15-16824-10770.json.gz",
-      "count": 754,
-      "bytes": 24002
+      "count": 745,
+      "bytes": 22533
     },
     {
       "key": "15/16824/10771",
       "url": "tiles/15-16824-10771.json.gz",
-      "count": 685,
-      "bytes": 21360
+      "count": 682,
+      "bytes": 20226
     },
     {
       "key": "15/16824/10772",
       "url": "tiles/15-16824-10772.json.gz",
-      "count": 624,
-      "bytes": 19947
+      "count": 621,
+      "bytes": 18896
     },
     {
       "key": "15/16824/10773",
@@ -1051,8 +1051,8 @@
     {
       "key": "15/16825/10765",
       "url": "tiles/15-16825-10765.json.gz",
-      "count": 487,
-      "bytes": 15893
+      "count": 485,
+      "bytes": 14969
     },
     {
       "key": "15/16825/10766",
@@ -1063,50 +1063,50 @@
     {
       "key": "15/16825/10767",
       "url": "tiles/15-16825-10767.json.gz",
-      "count": 1050,
-      "bytes": 33080
+      "count": 989,
+      "bytes": 29608
     },
     {
       "key": "15/16825/10768",
       "url": "tiles/15-16825-10768.json.gz",
-      "count": 719,
-      "bytes": 22392
+      "count": 684,
+      "bytes": 20274
     },
     {
       "key": "15/16825/10769",
       "url": "tiles/15-16825-10769.json.gz",
-      "count": 661,
-      "bytes": 20875
+      "count": 582,
+      "bytes": 17309
     },
     {
       "key": "15/16825/10770",
       "url": "tiles/15-16825-10770.json.gz",
-      "count": 717,
-      "bytes": 22743
+      "count": 665,
+      "bytes": 19943
     },
     {
       "key": "15/16825/10771",
       "url": "tiles/15-16825-10771.json.gz",
-      "count": 732,
-      "bytes": 23077
+      "count": 729,
+      "bytes": 21799
     },
     {
       "key": "15/16825/10772",
       "url": "tiles/15-16825-10772.json.gz",
-      "count": 431,
-      "bytes": 14447
+      "count": 428,
+      "bytes": 13680
     },
     {
       "key": "15/16825/10773",
       "url": "tiles/15-16825-10773.json.gz",
-      "count": 391,
-      "bytes": 13149
+      "count": 331,
+      "bytes": 10657
     },
     {
       "key": "15/16825/10774",
       "url": "tiles/15-16825-10774.json.gz",
-      "count": 114,
-      "bytes": 3969
+      "count": 96,
+      "bytes": 3201
     },
     {
       "key": "15/16826/10759",
@@ -1153,38 +1153,38 @@
     {
       "key": "15/16826/10766",
       "url": "tiles/15-16826-10766.json.gz",
-      "count": 364,
-      "bytes": 12368
+      "count": 340,
+      "bytes": 10918
     },
     {
       "key": "15/16826/10767",
       "url": "tiles/15-16826-10767.json.gz",
-      "count": 657,
-      "bytes": 20710
+      "count": 653,
+      "bytes": 19564
     },
     {
       "key": "15/16826/10768",
       "url": "tiles/15-16826-10768.json.gz",
-      "count": 782,
-      "bytes": 24595
+      "count": 774,
+      "bytes": 23206
     },
     {
       "key": "15/16826/10769",
       "url": "tiles/15-16826-10769.json.gz",
-      "count": 708,
-      "bytes": 21199
+      "count": 702,
+      "bytes": 20032
     },
     {
       "key": "15/16826/10770",
       "url": "tiles/15-16826-10770.json.gz",
-      "count": 524,
-      "bytes": 16008
+      "count": 467,
+      "bytes": 13428
     },
     {
       "key": "15/16826/10771",
       "url": "tiles/15-16826-10771.json.gz",
-      "count": 620,
-      "bytes": 20257
+      "count": 609,
+      "bytes": 18928
     },
     {
       "key": "15/16826/10772",
@@ -1201,14 +1201,14 @@
     {
       "key": "15/16826/10774",
       "url": "tiles/15-16826-10774.json.gz",
-      "count": 543,
-      "bytes": 17410
+      "count": 511,
+      "bytes": 15593
     },
     {
       "key": "15/16826/10775",
       "url": "tiles/15-16826-10775.json.gz",
-      "count": 709,
-      "bytes": 21651
+      "count": 698,
+      "bytes": 20196
     },
     {
       "key": "15/16826/10776",
@@ -1249,50 +1249,50 @@
     {
       "key": "15/16827/10764",
       "url": "tiles/15-16827-10764.json.gz",
-      "count": 143,
-      "bytes": 5022
+      "count": 139,
+      "bytes": 4647
     },
     {
       "key": "15/16827/10765",
       "url": "tiles/15-16827-10765.json.gz",
-      "count": 337,
-      "bytes": 11316
+      "count": 324,
+      "bytes": 10408
     },
     {
       "key": "15/16827/10766",
       "url": "tiles/15-16827-10766.json.gz",
-      "count": 622,
-      "bytes": 20043
+      "count": 554,
+      "bytes": 16857
     },
     {
       "key": "15/16827/10767",
       "url": "tiles/15-16827-10767.json.gz",
-      "count": 693,
-      "bytes": 22616
+      "count": 675,
+      "bytes": 20952
     },
     {
       "key": "15/16827/10768",
       "url": "tiles/15-16827-10768.json.gz",
-      "count": 662,
-      "bytes": 21468
+      "count": 650,
+      "bytes": 20122
     },
     {
       "key": "15/16827/10769",
       "url": "tiles/15-16827-10769.json.gz",
-      "count": 663,
-      "bytes": 19848
+      "count": 657,
+      "bytes": 18774
     },
     {
       "key": "15/16827/10770",
       "url": "tiles/15-16827-10770.json.gz",
-      "count": 444,
-      "bytes": 14569
+      "count": 315,
+      "bytes": 9544
     },
     {
       "key": "15/16827/10771",
       "url": "tiles/15-16827-10771.json.gz",
-      "count": 638,
-      "bytes": 20345
+      "count": 637,
+      "bytes": 19342
     },
     {
       "key": "15/16827/10772",
@@ -1303,20 +1303,20 @@
     {
       "key": "15/16827/10773",
       "url": "tiles/15-16827-10773.json.gz",
-      "count": 644,
-      "bytes": 21369
+      "count": 640,
+      "bytes": 20119
     },
     {
       "key": "15/16827/10774",
       "url": "tiles/15-16827-10774.json.gz",
-      "count": 808,
-      "bytes": 24850
+      "count": 777,
+      "bytes": 22646
     },
     {
       "key": "15/16827/10775",
       "url": "tiles/15-16827-10775.json.gz",
-      "count": 784,
-      "bytes": 24015
+      "count": 769,
+      "bytes": 22347
     },
     {
       "key": "15/16827/10776",
@@ -1333,14 +1333,14 @@
     {
       "key": "15/16828/10761",
       "url": "tiles/15-16828-10761.json.gz",
-      "count": 782,
-      "bytes": 25813
+      "count": 780,
+      "bytes": 24450
     },
     {
       "key": "15/16828/10762",
       "url": "tiles/15-16828-10762.json.gz",
-      "count": 694,
-      "bytes": 22396
+      "count": 692,
+      "bytes": 21149
     },
     {
       "key": "15/16828/10763",
@@ -1357,20 +1357,20 @@
     {
       "key": "15/16828/10765",
       "url": "tiles/15-16828-10765.json.gz",
-      "count": 476,
-      "bytes": 15334
+      "count": 458,
+      "bytes": 14036
     },
     {
       "key": "15/16828/10766",
       "url": "tiles/15-16828-10766.json.gz",
-      "count": 627,
-      "bytes": 21176
+      "count": 599,
+      "bytes": 19270
     },
     {
       "key": "15/16828/10767",
       "url": "tiles/15-16828-10767.json.gz",
-      "count": 487,
-      "bytes": 15910
+      "count": 485,
+      "bytes": 15026
     },
     {
       "key": "15/16828/10768",
@@ -1381,14 +1381,14 @@
     {
       "key": "15/16828/10769",
       "url": "tiles/15-16828-10769.json.gz",
-      "count": 515,
-      "bytes": 17287
+      "count": 497,
+      "bytes": 15863
     },
     {
       "key": "15/16828/10770",
       "url": "tiles/15-16828-10770.json.gz",
-      "count": 612,
-      "bytes": 20371
+      "count": 535,
+      "bytes": 16969
     },
     {
       "key": "15/16828/10771",
@@ -1399,26 +1399,26 @@
     {
       "key": "15/16828/10772",
       "url": "tiles/15-16828-10772.json.gz",
-      "count": 456,
-      "bytes": 14918
+      "count": 445,
+      "bytes": 13792
     },
     {
       "key": "15/16828/10773",
       "url": "tiles/15-16828-10773.json.gz",
-      "count": 230,
-      "bytes": 7968
+      "count": 192,
+      "bytes": 6277
     },
     {
       "key": "15/16828/10774",
       "url": "tiles/15-16828-10774.json.gz",
-      "count": 812,
-      "bytes": 24903
+      "count": 748,
+      "bytes": 21743
     },
     {
       "key": "15/16828/10775",
       "url": "tiles/15-16828-10775.json.gz",
-      "count": 786,
-      "bytes": 24294
+      "count": 767,
+      "bytes": 22490
     },
     {
       "key": "15/16829/10759",
@@ -1435,8 +1435,8 @@
     {
       "key": "15/16829/10761",
       "url": "tiles/15-16829-10761.json.gz",
-      "count": 639,
-      "bytes": 21691
+      "count": 637,
+      "bytes": 20553
     },
     {
       "key": "15/16829/10762",
@@ -1465,14 +1465,14 @@
     {
       "key": "15/16829/10766",
       "url": "tiles/15-16829-10766.json.gz",
-      "count": 251,
-      "bytes": 8382
+      "count": 242,
+      "bytes": 7691
     },
     {
       "key": "15/16829/10767",
       "url": "tiles/15-16829-10767.json.gz",
-      "count": 544,
-      "bytes": 18413
+      "count": 543,
+      "bytes": 17528
     },
     {
       "key": "15/16829/10768",
@@ -1489,8 +1489,8 @@
     {
       "key": "15/16829/10770",
       "url": "tiles/15-16829-10770.json.gz",
-      "count": 452,
-      "bytes": 15058
+      "count": 437,
+      "bytes": 13866
     },
     {
       "key": "15/16829/10771",
@@ -1507,20 +1507,20 @@
     {
       "key": "15/16829/10773",
       "url": "tiles/15-16829-10773.json.gz",
-      "count": 606,
-      "bytes": 19374
+      "count": 604,
+      "bytes": 18343
     },
     {
       "key": "15/16829/10774",
       "url": "tiles/15-16829-10774.json.gz",
-      "count": 366,
-      "bytes": 12526
+      "count": 250,
+      "bytes": 8107
     },
     {
       "key": "15/16829/10775",
       "url": "tiles/15-16829-10775.json.gz",
-      "count": 282,
-      "bytes": 9746
+      "count": 213,
+      "bytes": 7010
     },
     {
       "key": "15/16829/10776",
@@ -1531,8 +1531,8 @@
     {
       "key": "15/16830/10759",
       "url": "tiles/15-16830-10759.json.gz",
-      "count": 1,
-      "bytes": 151
+      "count": 0,
+      "bytes": 67
     },
     {
       "key": "15/16830/10760",
@@ -1543,8 +1543,8 @@
     {
       "key": "15/16830/10761",
       "url": "tiles/15-16830-10761.json.gz",
-      "count": 403,
-      "bytes": 13509
+      "count": 399,
+      "bytes": 12695
     },
     {
       "key": "15/16830/10762",
@@ -1555,8 +1555,8 @@
     {
       "key": "15/16830/10763",
       "url": "tiles/15-16830-10763.json.gz",
-      "count": 582,
-      "bytes": 19480
+      "count": 580,
+      "bytes": 18510
     },
     {
       "key": "15/16830/10764",
@@ -1567,32 +1567,32 @@
     {
       "key": "15/16830/10765",
       "url": "tiles/15-16830-10765.json.gz",
-      "count": 484,
-      "bytes": 16154
+      "count": 483,
+      "bytes": 15329
     },
     {
       "key": "15/16830/10766",
       "url": "tiles/15-16830-10766.json.gz",
-      "count": 651,
-      "bytes": 21042
+      "count": 568,
+      "bytes": 17415
     },
     {
       "key": "15/16830/10767",
       "url": "tiles/15-16830-10767.json.gz",
-      "count": 253,
-      "bytes": 8815
+      "count": 252,
+      "bytes": 8325
     },
     {
       "key": "15/16830/10768",
       "url": "tiles/15-16830-10768.json.gz",
-      "count": 574,
-      "bytes": 19528
+      "count": 573,
+      "bytes": 18558
     },
     {
       "key": "15/16830/10769",
       "url": "tiles/15-16830-10769.json.gz",
-      "count": 562,
-      "bytes": 18529
+      "count": 550,
+      "bytes": 17237
     },
     {
       "key": "15/16830/10770",
@@ -1609,14 +1609,14 @@
     {
       "key": "15/16830/10772",
       "url": "tiles/15-16830-10772.json.gz",
-      "count": 859,
-      "bytes": 25904
+      "count": 847,
+      "bytes": 24305
     },
     {
       "key": "15/16830/10773",
       "url": "tiles/15-16830-10773.json.gz",
-      "count": 493,
-      "bytes": 16153
+      "count": 464,
+      "bytes": 14459
     },
     {
       "key": "15/16830/10774",
@@ -1627,8 +1627,8 @@
     {
       "key": "15/16830/10775",
       "url": "tiles/15-16830-10775.json.gz",
-      "count": 62,
-      "bytes": 2234
+      "count": 54,
+      "bytes": 1862
     },
     {
       "key": "15/16830/10776",
@@ -1639,8 +1639,8 @@
     {
       "key": "15/16831/10760",
       "url": "tiles/15-16831-10760.json.gz",
-      "count": 6,
-      "bytes": 214
+      "count": 4,
+      "bytes": 190
     },
     {
       "key": "15/16831/10761",
@@ -1651,32 +1651,32 @@
     {
       "key": "15/16831/10762",
       "url": "tiles/15-16831-10762.json.gz",
-      "count": 603,
-      "bytes": 19944
+      "count": 590,
+      "bytes": 18550
     },
     {
       "key": "15/16831/10763",
       "url": "tiles/15-16831-10763.json.gz",
-      "count": 1023,
-      "bytes": 32890
+      "count": 988,
+      "bytes": 30168
     },
     {
       "key": "15/16831/10764",
       "url": "tiles/15-16831-10764.json.gz",
-      "count": 743,
-      "bytes": 24930
+      "count": 677,
+      "bytes": 21506
     },
     {
       "key": "15/16831/10765",
       "url": "tiles/15-16831-10765.json.gz",
-      "count": 652,
-      "bytes": 22262
+      "count": 598,
+      "bytes": 19492
     },
     {
       "key": "15/16831/10766",
       "url": "tiles/15-16831-10766.json.gz",
-      "count": 806,
-      "bytes": 26823
+      "count": 803,
+      "bytes": 25415
     },
     {
       "key": "15/16831/10767",
@@ -1687,38 +1687,38 @@
     {
       "key": "15/16831/10768",
       "url": "tiles/15-16831-10768.json.gz",
-      "count": 618,
-      "bytes": 20628
+      "count": 617,
+      "bytes": 19572
     },
     {
       "key": "15/16831/10769",
       "url": "tiles/15-16831-10769.json.gz",
-      "count": 362,
-      "bytes": 12031
+      "count": 357,
+      "bytes": 11310
     },
     {
       "key": "15/16831/10770",
       "url": "tiles/15-16831-10770.json.gz",
-      "count": 689,
-      "bytes": 22359
+      "count": 627,
+      "bytes": 19261
     },
     {
       "key": "15/16831/10771",
       "url": "tiles/15-16831-10771.json.gz",
-      "count": 779,
-      "bytes": 25062
+      "count": 777,
+      "bytes": 23830
     },
     {
       "key": "15/16831/10772",
       "url": "tiles/15-16831-10772.json.gz",
-      "count": 681,
-      "bytes": 22763
+      "count": 680,
+      "bytes": 21660
     },
     {
       "key": "15/16831/10773",
       "url": "tiles/15-16831-10773.json.gz",
-      "count": 479,
-      "bytes": 15392
+      "count": 459,
+      "bytes": 13965
     },
     {
       "key": "15/16831/10774",
@@ -1735,26 +1735,26 @@
     {
       "key": "15/16832/10762",
       "url": "tiles/15-16832-10762.json.gz",
-      "count": 358,
-      "bytes": 11745
+      "count": 356,
+      "bytes": 11124
     },
     {
       "key": "15/16832/10763",
       "url": "tiles/15-16832-10763.json.gz",
-      "count": 623,
-      "bytes": 20948
+      "count": 621,
+      "bytes": 19858
     },
     {
       "key": "15/16832/10764",
       "url": "tiles/15-16832-10764.json.gz",
-      "count": 669,
-      "bytes": 22234
+      "count": 666,
+      "bytes": 21056
     },
     {
       "key": "15/16832/10765",
       "url": "tiles/15-16832-10765.json.gz",
-      "count": 716,
-      "bytes": 23862
+      "count": 662,
+      "bytes": 20791
     },
     {
       "key": "15/16832/10766",
@@ -1765,38 +1765,38 @@
     {
       "key": "15/16832/10767",
       "url": "tiles/15-16832-10767.json.gz",
-      "count": 299,
-      "bytes": 9377
+      "count": 295,
+      "bytes": 8800
     },
     {
       "key": "15/16832/10768",
       "url": "tiles/15-16832-10768.json.gz",
-      "count": 588,
-      "bytes": 18814
+      "count": 571,
+      "bytes": 17427
     },
     {
       "key": "15/16832/10769",
       "url": "tiles/15-16832-10769.json.gz",
-      "count": 842,
-      "bytes": 27446
+      "count": 829,
+      "bytes": 25726
     },
     {
       "key": "15/16832/10770",
       "url": "tiles/15-16832-10770.json.gz",
-      "count": 906,
-      "bytes": 29152
+      "count": 883,
+      "bytes": 26963
     },
     {
       "key": "15/16832/10771",
       "url": "tiles/15-16832-10771.json.gz",
-      "count": 711,
-      "bytes": 22736
+      "count": 673,
+      "bytes": 20387
     },
     {
       "key": "15/16832/10772",
       "url": "tiles/15-16832-10772.json.gz",
-      "count": 886,
-      "bytes": 28399
+      "count": 858,
+      "bytes": 26090
     },
     {
       "key": "15/16832/10773",
@@ -1849,32 +1849,32 @@
     {
       "key": "15/16833/10764",
       "url": "tiles/15-16833-10764.json.gz",
-      "count": 853,
-      "bytes": 27558
+      "count": 827,
+      "bytes": 25326
     },
     {
       "key": "15/16833/10765",
       "url": "tiles/15-16833-10765.json.gz",
-      "count": 641,
-      "bytes": 21499
+      "count": 564,
+      "bytes": 18025
     },
     {
       "key": "15/16833/10766",
       "url": "tiles/15-16833-10766.json.gz",
-      "count": 30,
-      "bytes": 1184
+      "count": 29,
+      "bytes": 1097
     },
     {
       "key": "15/16833/10767",
       "url": "tiles/15-16833-10767.json.gz",
-      "count": 205,
-      "bytes": 6781
+      "count": 203,
+      "bytes": 6386
     },
     {
       "key": "15/16833/10768",
       "url": "tiles/15-16833-10768.json.gz",
-      "count": 652,
-      "bytes": 20701
+      "count": 580,
+      "bytes": 17495
     },
     {
       "key": "15/16833/10769",
@@ -1885,8 +1885,8 @@
     {
       "key": "15/16833/10770",
       "url": "tiles/15-16833-10770.json.gz",
-      "count": 911,
-      "bytes": 27851
+      "count": 907,
+      "bytes": 26379
     },
     {
       "key": "15/16833/10771",
@@ -1897,14 +1897,14 @@
     {
       "key": "15/16833/10772",
       "url": "tiles/15-16833-10772.json.gz",
-      "count": 461,
-      "bytes": 14852
+      "count": 452,
+      "bytes": 13831
     },
     {
       "key": "15/16833/10773",
       "url": "tiles/15-16833-10773.json.gz",
-      "count": 477,
-      "bytes": 15984
+      "count": 476,
+      "bytes": 15163
     },
     {
       "key": "15/16833/10774",
@@ -1915,8 +1915,8 @@
     {
       "key": "15/16833/10775",
       "url": "tiles/15-16833-10775.json.gz",
-      "count": 146,
-      "bytes": 4972
+      "count": 144,
+      "bytes": 4672
     },
     {
       "key": "15/16833/10776",
@@ -1975,32 +1975,32 @@
     {
       "key": "15/16834/10763",
       "url": "tiles/15-16834-10763.json.gz",
-      "count": 59,
-      "bytes": 2125
+      "count": 58,
+      "bytes": 1994
     },
     {
       "key": "15/16834/10764",
       "url": "tiles/15-16834-10764.json.gz",
-      "count": 654,
-      "bytes": 21534
+      "count": 576,
+      "bytes": 18048
     },
     {
       "key": "15/16834/10765",
       "url": "tiles/15-16834-10765.json.gz",
-      "count": 755,
-      "bytes": 24265
+      "count": 741,
+      "bytes": 22585
     },
     {
       "key": "15/16834/10766",
       "url": "tiles/15-16834-10766.json.gz",
-      "count": 258,
-      "bytes": 8916
+      "count": 239,
+      "bytes": 7876
     },
     {
       "key": "15/16834/10767",
       "url": "tiles/15-16834-10767.json.gz",
-      "count": 83,
-      "bytes": 2863
+      "count": 75,
+      "bytes": 2451
     },
     {
       "key": "15/16834/10768",
@@ -2011,8 +2011,8 @@
     {
       "key": "15/16834/10769",
       "url": "tiles/15-16834-10769.json.gz",
-      "count": 647,
-      "bytes": 21386
+      "count": 630,
+      "bytes": 19807
     },
     {
       "key": "15/16834/10770",
@@ -2029,26 +2029,26 @@
     {
       "key": "15/16834/10772",
       "url": "tiles/15-16834-10772.json.gz",
-      "count": 406,
-      "bytes": 13268
+      "count": 360,
+      "bytes": 11141
     },
     {
       "key": "15/16834/10773",
       "url": "tiles/15-16834-10773.json.gz",
-      "count": 272,
-      "bytes": 8871
+      "count": 268,
+      "bytes": 8320
     },
     {
       "key": "15/16834/10775",
       "url": "tiles/15-16834-10775.json.gz",
-      "count": 362,
-      "bytes": 11444
+      "count": 360,
+      "bytes": 10815
     },
     {
       "key": "15/16834/10776",
       "url": "tiles/15-16834-10776.json.gz",
-      "count": 647,
-      "bytes": 20710
+      "count": 593,
+      "bytes": 17938
     },
     {
       "key": "15/16834/10777",
@@ -2101,8 +2101,8 @@
     {
       "key": "15/16835/10764",
       "url": "tiles/15-16835-10764.json.gz",
-      "count": 374,
-      "bytes": 12599
+      "count": 368,
+      "bytes": 11760
     },
     {
       "key": "15/16835/10765",
@@ -2113,8 +2113,8 @@
     {
       "key": "15/16835/10766",
       "url": "tiles/15-16835-10766.json.gz",
-      "count": 275,
-      "bytes": 9571
+      "count": 257,
+      "bytes": 8536
     },
     {
       "key": "15/16835/10767",
@@ -2125,20 +2125,20 @@
     {
       "key": "15/16835/10768",
       "url": "tiles/15-16835-10768.json.gz",
-      "count": 439,
-      "bytes": 14110
+      "count": 437,
+      "bytes": 13344
     },
     {
       "key": "15/16835/10769",
       "url": "tiles/15-16835-10769.json.gz",
-      "count": 171,
-      "bytes": 6111
+      "count": 167,
+      "bytes": 5645
     },
     {
       "key": "15/16835/10770",
       "url": "tiles/15-16835-10770.json.gz",
-      "count": 115,
-      "bytes": 4123
+      "count": 113,
+      "bytes": 3838
     },
     {
       "key": "15/16835/10771",
@@ -2155,32 +2155,32 @@
     {
       "key": "15/16835/10773",
       "url": "tiles/15-16835-10773.json.gz",
-      "count": 18,
-      "bytes": 660
+      "count": 16,
+      "bytes": 586
     },
     {
       "key": "15/16835/10775",
       "url": "tiles/15-16835-10775.json.gz",
-      "count": 444,
-      "bytes": 14464
+      "count": 442,
+      "bytes": 13641
     },
     {
       "key": "15/16835/10776",
       "url": "tiles/15-16835-10776.json.gz",
-      "count": 824,
-      "bytes": 26508
+      "count": 816,
+      "bytes": 24853
     },
     {
       "key": "15/16835/10777",
       "url": "tiles/15-16835-10777.json.gz",
-      "count": 634,
-      "bytes": 20789
+      "count": 484,
+      "bytes": 14971
     },
     {
       "key": "15/16835/10778",
       "url": "tiles/15-16835-10778.json.gz",
-      "count": 651,
-      "bytes": 21196
+      "count": 600,
+      "bytes": 18524
     },
     {
       "key": "15/16835/10779",
@@ -2239,8 +2239,8 @@
     {
       "key": "15/16836/10768",
       "url": "tiles/15-16836-10768.json.gz",
-      "count": 470,
-      "bytes": 15012
+      "count": 468,
+      "bytes": 14179
     },
     {
       "key": "15/16836/10769",
@@ -2251,50 +2251,50 @@
     {
       "key": "15/16836/10770",
       "url": "tiles/15-16836-10770.json.gz",
-      "count": 72,
-      "bytes": 2694
+      "count": 69,
+      "bytes": 2461
     },
     {
       "key": "15/16836/10771",
       "url": "tiles/15-16836-10771.json.gz",
-      "count": 73,
-      "bytes": 2223
+      "count": 63,
+      "bytes": 1818
     },
     {
       "key": "15/16836/10775",
       "url": "tiles/15-16836-10775.json.gz",
-      "count": 608,
-      "bytes": 20245
+      "count": 476,
+      "bytes": 14917
     },
     {
       "key": "15/16836/10776",
       "url": "tiles/15-16836-10776.json.gz",
-      "count": 880,
-      "bytes": 28015
+      "count": 878,
+      "bytes": 26533
     },
     {
       "key": "15/16836/10777",
       "url": "tiles/15-16836-10777.json.gz",
-      "count": 772,
-      "bytes": 25060
+      "count": 703,
+      "bytes": 21560
     },
     {
       "key": "15/16836/10778",
       "url": "tiles/15-16836-10778.json.gz",
-      "count": 462,
-      "bytes": 15555
+      "count": 407,
+      "bytes": 13027
     },
     {
       "key": "15/16836/10779",
       "url": "tiles/15-16836-10779.json.gz",
-      "count": 958,
-      "bytes": 31871
+      "count": 957,
+      "bytes": 30225
     },
     {
       "key": "15/16836/10780",
       "url": "tiles/15-16836-10780.json.gz",
-      "count": 793,
-      "bytes": 26331
+      "count": 764,
+      "bytes": 24112
     },
     {
       "key": "15/16836/10781",
@@ -2335,50 +2335,50 @@
     {
       "key": "15/16837/10770",
       "url": "tiles/15-16837-10770.json.gz",
-      "count": 339,
-      "bytes": 10965
+      "count": 282,
+      "bytes": 8581
     },
     {
       "key": "15/16837/10771",
       "url": "tiles/15-16837-10771.json.gz",
-      "count": 31,
-      "bytes": 1041
+      "count": 14,
+      "bytes": 531
     },
     {
       "key": "15/16837/10774",
       "url": "tiles/15-16837-10774.json.gz",
-      "count": 32,
-      "bytes": 1295
+      "count": 18,
+      "bytes": 784
     },
     {
       "key": "15/16837/10775",
       "url": "tiles/15-16837-10775.json.gz",
-      "count": 577,
-      "bytes": 19258
+      "count": 473,
+      "bytes": 14958
     },
     {
       "key": "15/16837/10776",
       "url": "tiles/15-16837-10776.json.gz",
-      "count": 872,
-      "bytes": 28382
+      "count": 865,
+      "bytes": 26669
     },
     {
       "key": "15/16837/10777",
       "url": "tiles/15-16837-10777.json.gz",
-      "count": 658,
-      "bytes": 22373
+      "count": 628,
+      "bytes": 20312
     },
     {
       "key": "15/16837/10778",
       "url": "tiles/15-16837-10778.json.gz",
-      "count": 265,
-      "bytes": 9387
+      "count": 246,
+      "bytes": 8326
     },
     {
       "key": "15/16837/10779",
       "url": "tiles/15-16837-10779.json.gz",
-      "count": 932,
-      "bytes": 30459
+      "count": 931,
+      "bytes": 28858
     },
     {
       "key": "15/16837/10780",
@@ -2395,8 +2395,8 @@
     {
       "key": "15/16838/10760",
       "url": "tiles/15-16838-10760.json.gz",
-      "count": 77,
-      "bytes": 1238
+      "count": 70,
+      "bytes": 1003
     },
     {
       "key": "15/16838/10764",
@@ -2431,8 +2431,8 @@
     {
       "key": "15/16838/10770",
       "url": "tiles/15-16838-10770.json.gz",
-      "count": 628,
-      "bytes": 19227
+      "count": 616,
+      "bytes": 17944
     },
     {
       "key": "15/16838/10771",
@@ -2443,26 +2443,26 @@
     {
       "key": "15/16838/10775",
       "url": "tiles/15-16838-10775.json.gz",
-      "count": 8,
-      "bytes": 511
+      "count": 4,
+      "bytes": 366
     },
     {
       "key": "15/16838/10776",
       "url": "tiles/15-16838-10776.json.gz",
-      "count": 280,
-      "bytes": 9418
+      "count": 272,
+      "bytes": 8660
     },
     {
       "key": "15/16838/10777",
       "url": "tiles/15-16838-10777.json.gz",
-      "count": 248,
-      "bytes": 8726
+      "count": 125,
+      "bytes": 4201
     },
     {
       "key": "15/16838/10778",
       "url": "tiles/15-16838-10778.json.gz",
-      "count": 66,
-      "bytes": 2479
+      "count": 56,
+      "bytes": 2011
     },
     {
       "key": "15/16838/10779",
@@ -2473,8 +2473,8 @@
     {
       "key": "15/16838/10780",
       "url": "tiles/15-16838-10780.json.gz",
-      "count": 360,
-      "bytes": 11715
+      "count": 328,
+      "bytes": 10155
     },
     {
       "key": "15/16839/10759",
@@ -2515,14 +2515,14 @@
     {
       "key": "15/16839/10770",
       "url": "tiles/15-16839-10770.json.gz",
-      "count": 88,
-      "bytes": 2953
+      "count": 86,
+      "bytes": 2757
     },
     {
       "key": "15/16839/10771",
       "url": "tiles/15-16839-10771.json.gz",
-      "count": 626,
-      "bytes": 19198
+      "count": 619,
+      "bytes": 18066
     },
     {
       "key": "15/16839/10772",
@@ -2533,8 +2533,8 @@
     {
       "key": "15/16839/10777",
       "url": "tiles/15-16839-10777.json.gz",
-      "count": 40,
-      "bytes": 1589
+      "count": 33,
+      "bytes": 1276
     },
     {
       "key": "15/16839/10778",
@@ -2545,8 +2545,8 @@
     {
       "key": "15/16839/10779",
       "url": "tiles/15-16839-10779.json.gz",
-      "count": 46,
-      "bytes": 1633
+      "count": 43,
+      "bytes": 1480
     },
     {
       "key": "15/16840/10762",
@@ -2581,14 +2581,14 @@
     {
       "key": "15/16840/10771",
       "url": "tiles/15-16840-10771.json.gz",
-      "count": 357,
-      "bytes": 11244
+      "count": 355,
+      "bytes": 10647
     },
     {
       "key": "15/16840/10772",
       "url": "tiles/15-16840-10772.json.gz",
-      "count": 129,
-      "bytes": 4427
+      "count": 128,
+      "bytes": 4183
     },
     {
       "key": "15/16840/10777",
@@ -2629,8 +2629,8 @@
     {
       "key": "15/16841/10771",
       "url": "tiles/15-16841-10771.json.gz",
-      "count": 64,
-      "bytes": 2205
+      "count": 53,
+      "bytes": 1794
     },
     {
       "key": "15/16841/10774",

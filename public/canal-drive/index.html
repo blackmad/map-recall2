@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="js/runtime-config.js"></script>
 <script src="js/i18n.bundle.js?v=20261025-free-ride"></script>
+<script>if(location.hash.indexOf('#race=')===0)document.documentElement.classList.add('direct-start');</script>
 <script>/* Language before paint: Dutch browsers open in Dutch, and `lang` matches. */if(window.CanalI18n)CanalI18n.applyDocumentLanguage();</script>
 <script>/* Sentry loads only once a DSN is configured, off the critical path. */(function(){var c=window.CANAL_RUNTIME_CONFIG;if(!c||!c.sentryDsn)return;var s=document.createElement("script");s.src="js/monitoring.bundle.js";s.async=true;document.head.appendChild(s);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,12 +28,15 @@
 <meta name="twitter:title" content="Ride Amsterdam — learn the city by name">
 <meta name="twitter:description" content="Steer a boat or bike through a 3D Amsterdam built from open city data, and name each canal and street before the map gives it away.">
 <meta name="twitter:image" content="https://rideamsterdam.nl/assets/landing/share-ride.jpg">
+<!-- Every ride waits for these streets (osm-loader.js _fetchRoadExtract); without this they are asked for only after all scripts ran. -->
+<link rel="preload" as="fetch" type="application/octet-stream" crossorigin="anonymous" fetchpriority="high" href="../data/extracts/amsterdam/roads-v2/streets-routing.bin.gz">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link href="css/enamel.css" rel="stylesheet">
 <link href="css/short-phone-card.css" rel="stylesheet">
 <link href="css/arrival-card.css" rel="stylesheet">
+<link href="css/shop-card.css" rel="stylesheet">
 <link href="css/ride-hud.css" rel="stylesheet">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -116,16 +120,16 @@ canvas { display: block; position: relative; z-index: 2; }
   pointer-events: auto;
 }
 #canal-card { position: relative; }
-.prompt-kind { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; padding: 4px 10px 4px 7px; border: 1px solid var(--day-line-strong); border-radius: 999px; background: var(--day-fill); color: var(--day-accent-ink); font: 800 12px/1 var(--font-plaque); letter-spacing: .14em; text-transform: uppercase; }
+.prompt-kind { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; padding: 4px 10px 4px 7px; border: 1px solid var(--day-line-strong); border-radius: 999px; background: var(--day-fill); color: var(--day-accent-ink); font: 800 12px/1 var(--font-plaque); }
 .prompt-kind .prompt-kind-icon { display: grid; place-items: center; width: 18px; height: 18px; line-height: 1; letter-spacing: 0; }
 .prompt-kind .prompt-kind-icon svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .prompt-kind .prompt-kind-icon svg.filled { fill: currentColor; stroke: none; }
 .prompt-kind[data-kind="bridge"] { border-color: var(--day-accent); background: var(--day-accent-soft); color: var(--day-accent-ink); }
 .prompt-kind[data-kind="street"] { border-color: var(--day-line-strong); background: var(--day-fill-hover); color: var(--ink); }
-#canal-card h2 { color: var(--ink); margin-bottom: 4px; font: 800 22px/1.15 var(--font-plaque); letter-spacing: .02em; text-transform: uppercase; }
+#canal-card h2 { color: var(--ink); margin-bottom: 4px; font: 800 22px/1.15 var(--font-plaque); }
 #canal-card p { color: var(--enamel-muted); margin-bottom: 12px; font-size: 12px; }
 #canal-answer { width: 100%; margin-bottom: 10px; padding: 12px 14px; border: 1px solid var(--day-line-strong); border-radius: var(--radius-sm); background: var(--day-fill); color: var(--ink); font: 16px var(--font-ui); }
-#canal-submit { width: 100%; padding: 11px; border: 0; border-radius: var(--radius-sm); background: linear-gradient(180deg, #e0ad6c, #c9844a 55%, #bd7a3c); color: var(--ink); font: 800 15px/1 var(--font-plaque); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+#canal-submit { width: 100%; padding: 11px; border: 0; border-radius: var(--radius-sm); background: linear-gradient(180deg, #e0ad6c, #c9844a 55%, #bd7a3c); color: var(--ink); font: 800 15px/1 var(--font-plaque); cursor: pointer; }
 #canal-feedback { margin: 0 0 10px; font: 700 15px/1.3 var(--font-ui); color: var(--day-accent-ink); }
 #canal-feedback:empty { display: none; }
 /* After an answer the choices become the lesson: the right one turns green
@@ -146,14 +150,14 @@ canvas { display: block; position: relative; z-index: 2; }
    like a missing control (clarity review 13). */
 #canal-card.answered #canal-no-idea { display: none; }
 #canal-riding-on { display: none; }
-#canal-card.answered #canal-riding-on { display: flex; align-items: center; gap: 10px; margin-top: 6px; color: var(--enamel-muted); font: 700 11px/1 var(--font-plaque); letter-spacing: .12em; text-transform: uppercase; }
+#canal-card.answered #canal-riding-on { display: flex; align-items: center; gap: 10px; margin-top: 6px; color: var(--enamel-muted); font: 700 11px/1 var(--font-plaque); }
 #canal-riding-on i { flex: 1; height: 3px; border-radius: 2px; background: var(--day-line-strong); transform-origin: left center; animation: canal-riding-on var(--answer-hold, 1s) linear forwards; }
 @keyframes canal-riding-on { to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { #canal-riding-on i { animation: none; } }
 #canal-choices { display: none; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
 #canal-no-idea { width: 100%; margin-top: 6px; padding: 9px 8px; border: 1px dashed var(--day-line-strong); border-radius: var(--radius-sm); background: transparent; color: var(--enamel-muted); font-weight: 600; cursor: pointer; font-size: 13px; }
 #canal-no-idea .canal-choice-key { margin-right: 0; margin-left: 6px; }
-.canal-choice { padding: 10px 8px; border: 1px solid var(--day-line); border-radius: var(--radius-sm); background: var(--day-fill); color: var(--ink); font: 700 13px/1.2 var(--font-plaque); letter-spacing: .04em; text-transform: uppercase; cursor: pointer; }
+.canal-choice { padding: 10px 8px; border: 1px solid var(--day-line); border-radius: var(--radius-sm); background: var(--day-fill); color: var(--ink); font: 700 13px/1.2 var(--font-plaque); cursor: pointer; }
 /* Hover only where a pointer really hovers: touch latches `:hover` at the
    lifted finger, and the next question's fresh button under it came up
    pre-tinted — reading as a hint before any pick. */
@@ -164,9 +168,9 @@ canvas { display: block; position: relative; z-index: 2; }
 .canal-choice-key { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; margin-right: 8px; border-radius: 4px; background: var(--day-fill-hover); color: var(--enamel-muted); font-size: 11px; font-weight: bold; }
 
 /* ---- Shared form components (both themes) ---- */
-.setup-section-title { margin: 24px 0 10px; color: var(--accent-ink); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+.setup-section-title { margin: 24px 0 10px; color: var(--accent-ink); font-size: 12px; }
 .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.setup-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sunk); color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; }
+.setup-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-sunk); color: var(--muted); font-size: 12px; font-weight: 800; }
 .setup-field:focus-within { border-color: var(--line-strong); background: var(--surface-sunk-focus); box-shadow: 0 0 0 3px var(--accent-soft); }
 .setup-field select, .setup-field input[type="text"] { width: 100%; padding: 0 24px 0 0; border: 0; border-radius: 0; outline: 0; background: transparent; color: var(--ink); font: 600 14px/1.3 var(--font-ui); }
 .preference-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
@@ -196,13 +200,10 @@ canvas { display: block; position: relative; z-index: 2; }
   margin: 0 0 6px;
   color: var(--day-ink-muted);
   font: 600 12px/1 var(--font-plaque);
-  letter-spacing: .14em;
-  text-transform: uppercase;
 }
 .setup-choice-current {
   color: var(--day-accent-ink);
   font: 650 12px/1 var(--font-plaque);
-  letter-spacing: .06em;
   opacity: .92;
 }
 .setup-choice-gloss {
@@ -219,8 +220,6 @@ canvas { display: block; position: relative; z-index: 2; }
 .setup-choice-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .setup-choice-text strong {
   font: 650 14px/1.15 var(--font-plaque);
-  letter-spacing: .03em;
-  text-transform: uppercase;
   color: var(--ink);
 }
 .setup-choice-text small { color: var(--enamel-muted); font: 500 12px/1.3 var(--font-ui); }
@@ -254,7 +253,7 @@ canvas { display: block; position: relative; z-index: 2; }
   padding: 8px 4px;
 }
 .setup-choice-row.strip .setup-choice-text small { display: none; }
-.setup-choice-row.strip .setup-choice-text strong { font-size: 12px; letter-spacing: .06em; }
+.setup-choice-row.strip .setup-choice-text strong { font-size: 12px; }
 .setup-choice-row.icons .enamel-icon { width: 22px; height: 22px; }
 .setup-choice-row.strip { margin-top: 10px; }
 /* Pair View under Travel — one cluster, not another full section stack. */
@@ -265,7 +264,7 @@ canvas { display: block; position: relative; z-index: 2; }
    The checkbox itself is visually hidden but still focusable. */
 .setup-choice-row.toggles .setup-choice-options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .toggle-tile { position: relative; min-height: 44px; padding: 8px 10px; gap: 9px; }
-.toggle-tile .setup-choice-text strong { font-size: 12px; letter-spacing: .05em; }
+.toggle-tile .setup-choice-text strong { font-size: 12px; }
 .toggle-tile .setup-choice-text small { font-size: 11px; }
 .toggle-tile-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
 .toggle-tile-mark {
@@ -313,8 +312,6 @@ canvas { display: block; position: relative; z-index: 2; }
   display: block;
   color: var(--ink);
   font: 650 13px/1.15 var(--font-plaque);
-  letter-spacing: .02em;
-  text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -336,8 +333,6 @@ canvas { display: block; position: relative; z-index: 2; }
   color: var(--ink);
   cursor: pointer;
   font: 600 12px/1 var(--font-plaque);
-  letter-spacing: .05em;
-  text-transform: uppercase;
 }
 .account-button.enamel-quiet:hover { background: var(--day-fill-hover); }
 a.account-button { display: inline-flex; align-items: center; text-decoration: none; }
@@ -415,8 +410,6 @@ a.account-button { display: inline-flex; align-items: center; text-decoration: n
   box-shadow: 0 2px 8px rgba(0,0,0,.14);
   cursor: pointer;
   font: 650 12px/1 var(--font-plaque);
-  letter-spacing: .06em;
-  text-transform: uppercase;
   animation: setup-cue-nudge 1.8s ease-in-out 2;
 }
 .setup-scroll-cue[data-idle] { visibility: hidden; animation: none; }
@@ -424,7 +417,7 @@ a.account-button { display: inline-flex; align-items: center; text-decoration: n
 @media (prefers-reduced-motion: reduce) { .setup-scroll-cue { animation: none; } }
 /* Destructive actions, fenced and labelled; both still confirm first. */
 .setup-danger { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--day-line); display: grid; gap: 8px; }
-.setup-danger-title { margin: 0; color: var(--day-ink-muted); font: 700 12px/1 var(--font-plaque); letter-spacing: .12em; text-transform: uppercase; }
+.setup-danger-title { margin: 0; color: var(--day-ink-muted); font: 700 12px/1 var(--font-plaque); }
 .account-button.setup-danger-button { width: 100%; min-height: 44px; color: var(--day-danger); border-color: rgba(168,50,31,.35); background: transparent; }
 .account-button.setup-danger-button:hover { background: rgba(168,50,31,.07); }
 /* Keycap badges document keyboard shortcuts; a finger has no digit keys. */
@@ -460,12 +453,12 @@ a.account-button { display: inline-flex; align-items: center; text-decoration: n
     url('assets/media/setup-backdrop.jpg') center / cover no-repeat;
   background-color: var(--day-paper-sunk);
 }
+/* A share link rides straight away: the setup's picture (0.5 MB) waits until the setup is opened (game-route.js _openRouteSetup). */
+.direct-start .enamel-setup-vista { background-image: none; }
 .enamel-title {
   margin: 0;
   padding: 14px 16px;
   font: 750 clamp(24px, 3.6vw, 30px)/1.05 var(--font-plaque);
-  letter-spacing: .03em;
-  text-transform: uppercase;
   text-align: center;
   flex-shrink: 0;
 }
@@ -478,8 +471,6 @@ a.account-button { display: inline-flex; align-items: center; text-decoration: n
   background: var(--day-fill);
   color: var(--enamel-muted);
   font: 700 12px/1 var(--font-plaque);
-  letter-spacing: .12em;
-  text-transform: uppercase;
 }
 #route-card .setup-field select,
 #route-card .setup-field input[type="text"],
@@ -509,8 +500,6 @@ a.account-button { display: inline-flex; align-items: center; text-decoration: n
 #route-card .advanced-options summary {
   color: var(--enamel-muted);
   font: 700 13px/1 var(--font-plaque);
-  letter-spacing: .1em;
-  text-transform: uppercase;
   padding: 12px 0;
   cursor: pointer;
 }
@@ -520,8 +509,6 @@ a.account-button { display: inline-flex; align-items: center; text-decoration: n
   padding: 15px 16px;
   cursor: pointer;
   font: 750 18px/1 var(--font-plaque);
-  letter-spacing: .07em;
-  text-transform: uppercase;
   /* Night ink on copper — white-on-copper failed WCAG (~3.1:1). */
   color: var(--night);
   /* Every stop keeps ink at >= 4.8:1. The old bottom stop (#8a5524) put the
@@ -577,8 +564,6 @@ body.setup-open #utility-buttons #open-settings { display: none; }
   flex: none; margin-bottom: 10px;
   color: var(--ink);
   font: 800 22px/1.1 var(--font-plaque);
-  letter-spacing: .06em;
-  text-transform: uppercase;
 }
 .utility-card table { width: 100%; border-collapse: collapse; color: var(--ink); }
 .utility-card td { padding: 5px 4px; border-bottom: 1px solid var(--day-fill-hover); font-size: 13px; }
@@ -609,7 +594,7 @@ body.setup-open #utility-buttons #open-settings { display: none; }
 .enamel-utility .setup-field select,
 .enamel-utility .setup-field input { color: var(--ink); }
 .help-section { margin: 0 0 14px; }
-.utility-card h3 { margin: 0 0 4px; color: var(--day-ink); font: 750 15px/1.2 var(--font-plaque); letter-spacing: .06em; text-transform: uppercase; }
+.utility-card h3 { margin: 0 0 4px; color: var(--day-ink); font: 750 15px/1.2 var(--font-plaque); }
 .help-section p { margin: 0; color: var(--day-ink); font: 14px/1.5 var(--font-ui); max-width: 60ch; }
 .help-section em { font-style: normal; font-weight: 700; }
 /* Touch readers get the thumbstick, pointer readers the keys; neither needs
@@ -619,26 +604,25 @@ body.setup-open #utility-buttons #open-settings { display: none; }
   .help-touch { display: block; }
   .help-pointer { display: none; }
 }
-.help-replay { margin: 0 0 14px; min-height: 40px; padding: 0 14px; border: 1px solid var(--day-line-strong); border-radius: 8px; background: var(--day-paper-raised); color: var(--day-ink); cursor: pointer; font: 700 13px/1 var(--font-plaque); letter-spacing: .06em; text-transform: uppercase; }
+.help-replay { margin: 0 0 14px; min-height: 40px; padding: 0 14px; border: 1px solid var(--day-line-strong); border-radius: 8px; background: var(--day-paper-raised); color: var(--day-ink); cursor: pointer; font: 700 13px/1 var(--font-plaque); }
 .help-replay:hover { border-color: var(--day-accent-ink); }
-.help-keys h4 { margin: 12px 0 2px; color: var(--enamel-muted); font: 700 12px/1.2 var(--font-plaque); letter-spacing: .12em; text-transform: uppercase; }
+.help-keys h4 { margin: 12px 0 2px; color: var(--enamel-muted); font: 700 12px/1.2 var(--font-plaque); }
 .help-keys td:first-child { width: 42%; font-weight: 600; white-space: nowrap; }
 .help-dev-keys { margin-top: 12px; }
-.help-dev-keys summary { cursor: pointer; color: var(--enamel-muted); font: 700 12px/1.2 var(--font-plaque); letter-spacing: .12em; text-transform: uppercase; }
+.help-dev-keys summary { cursor: pointer; color: var(--enamel-muted); font: 700 12px/1.2 var(--font-plaque); }
 .help-credits { margin: 12px 0 0; color: var(--enamel-muted); font: 12px/1.45 var(--font-ui); }
 .help-credits a { color: var(--day-accent-ink); }
 /* The landmark panel is the card's expanded form: the full extract, at length,
    with real scrolling. The canvas card is a glance; this is the read. */
 #landmark-panel .utility-card { display: flex; flex-direction: column; width: min(100%, 640px); max-height: min(86dvh, 760px); }
 #landmark-panel-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-#landmark-panel-badges span { padding: 3px 7px; border-radius: 3px; background: rgba(183,129,37,.18); color: #7a5514; font-size: 11px; font-weight: bold; letter-spacing: .04em; }
-#landmark-panel-badges span[data-kind="lang"] { background: rgba(104,116,110,.16); color: #54605a; }
-#landmark-panel-badges span[data-kind="fact"] { background: rgba(94,74,124,.15); color: #5b4a7c; }
+#landmark-panel-badges span { color: var(--day-ink-muted); font-size: 14px; }
+#landmark-panel-badges span + span::before { content: "·"; margin-right: 6px; }
 #landmark-panel h2 { margin-bottom: 12px; }
 #landmark-panel-scroll { overflow-y: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; }
 #landmark-panel-image { float: right; width: 168px; margin: 0 0 12px 14px; border-radius: var(--radius-sm); }
-#landmark-panel-body { font-size: 13px; line-height: 1.65; white-space: pre-wrap; }
-#landmark-panel-link { display: inline-block; margin-top: 14px; color: var(--day-accent-ink); font-size: 12px; }
+#landmark-panel-body { font-size: 15px; line-height: 1.65; white-space: pre-wrap; }
+#landmark-panel-link, #landmark-panel-research-source { display: inline-block; margin-top: 14px; color: var(--day-accent-ink); font-size: 14px; }
 @media (max-width: 760px) { #landmark-panel-image { float: none; width: 100%; margin: 0 0 12px; } }
 input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); background: transparent; }
 /* Free Ride (game/freeRideRuntime.ts): an enamel "Free ride" sign and Exit,
@@ -646,11 +630,8 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
    on a phone. */
 #free-ride-bar { position: fixed; z-index: 12; display: flex; align-items: center; gap: 8px; pointer-events: none; }
 #free-ride-bar[hidden] { display: none; }
-#free-ride-bar .free-ride-badge { padding: 7px 12px 6px; font: 800 14px/1 var(--font-plaque); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-#free-ride-bar button { pointer-events: auto; min-height: 36px; padding: 0 14px; border: 1px solid rgba(31,28,23,.18); border-radius: 18px; background: rgba(251,248,242,.95); color: var(--day-ink); font: 700 13px/1 var(--font-ui); letter-spacing: .02em; cursor: pointer; box-shadow: 0 2px 8px rgba(31,28,23,.18); }
-#free-ride-bar button:hover { background: #fff; }
-#free-ride-bar button:focus-visible { outline: 2px solid var(--day-accent-ink); outline-offset: 2px; }
-@media (pointer: coarse) { #free-ride-bar button { min-height: 44px; padding: 0 18px; border-radius: 22px; } #free-ride-bar .free-ride-badge { font-size: 13px; } }
+#free-ride-bar .free-ride-badge { padding: 7px 12px 6px; font: 700 18px/1 var(--font-plaque); white-space: nowrap; }
+#free-ride-bar button { pointer-events: auto; }
 #utility-buttons { position: fixed; right: 12px; bottom: 10px; z-index: 32; display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
 /* Tucked away while riding; a tap on the map or a mouse move brings them back. */
 #utility-buttons #open-settings,
@@ -659,7 +640,9 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
 #utility-buttons.tucked #open-help { opacity: 0; pointer-events: none; }
 /* Desktop (presentationRuntime `tucked-all`, 2026-10-13): the whole corner goes, Feedback and the build stamp too,
    3 s into the ride and 3 s after the mouse last moved; a wiggle or a key brings it back. */
-#utility-buttons > * { transition: opacity .25s ease; }
+/* The gaps of the grid are not a button: on a phone they lay over an answer. */
+#utility-buttons { pointer-events: none; }
+#utility-buttons > * { pointer-events: auto; transition: opacity .25s ease; }
 #utility-buttons.tucked.tucked-all > * { opacity: 0; pointer-events: none; }
 /* Same paper plate as the canvas readouts (hudSurface.card). */
 #utility-buttons button {
@@ -719,9 +702,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   margin: 0;
   color: var(--ink);
   font: 800 clamp(28px, 3vw, 42px)/1 var(--font-plaque);
-  letter-spacing: .025em;
   text-align: center;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 .knowledge-header p {
@@ -738,7 +719,6 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   color: var(--ink); background: transparent;
   cursor: pointer;
   font: 700 13px/1 var(--font-plaque);
-  letter-spacing: .06em; text-transform: uppercase;
 }
 .knowledge-back:hover { background: var(--day-fill-hover); }
 .knowledge-back svg { width: 19px; height: 19px; }
@@ -750,7 +730,6 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   color: var(--night);
   background: linear-gradient(180deg, #e0ad6c, #c9844a 55%, #bd7a3c);
   font: 750 14px/1 var(--font-plaque);
-  letter-spacing: .055em; text-transform: uppercase;
 }
 .knowledge-plan svg { width: 18px; height: 18px; }
 .knowledge-plan:hover:not(:disabled) { filter: brightness(1.06); }
@@ -794,7 +773,6 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   display: block; margin-top: 10px;
   color: var(--ink);
   font: 750 18px/1 var(--font-plaque);
-  letter-spacing: .08em; text-transform: uppercase;
 }
 .knowledge-due-block p,
 .knowledge-context p {
@@ -822,7 +800,6 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   margin: 0;
   color: var(--ink);
   font: 750 17px/1.1 var(--font-plaque);
-  letter-spacing: .06em; text-transform: uppercase;
 }
 .knowledge-legend div {
   display: flex; align-items: center; gap: 9px;
@@ -890,7 +867,6 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   color: var(--enamel-muted); background: transparent;
   cursor: pointer;
   font: 700 12px/1 var(--font-plaque);
-  letter-spacing: .045em; text-transform: uppercase;
   white-space: nowrap;
 }
 .knowledge-tabs button:hover { color: var(--ink); }
@@ -925,7 +901,6 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   margin: 0;
   color: var(--ink);
   font: 700 17px/1.15 var(--font-plaque);
-  letter-spacing: .02em;
 }
 .knowledge-item-name p,
 .knowledge-item-history {
@@ -965,7 +940,6 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   background: var(--day-fill);
   cursor: pointer;
   font: 700 11px/1 var(--font-plaque);
-  letter-spacing: .04em; text-transform: uppercase;
   white-space: nowrap;
 }
 .knowledge-practice:hover:not(:disabled) {
@@ -993,7 +967,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   display: grid; place-content: center;
   min-height: 230px; text-align: center;
 }
-.knowledge-no-results h3 { margin: 0; font: 750 18px/1 var(--font-plaque); text-transform: uppercase; }
+.knowledge-no-results h3 { margin: 0; font: 750 18px/1 var(--font-plaque); }
 .knowledge-no-results p { margin: 8px 0 0; color: var(--enamel-muted); font-size: 12px; }
 
 .knowledge-context { display: flex; flex-direction: column; gap: 32px; }
@@ -1014,7 +988,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   border-radius: 2px 2px 0 0;
   background: var(--day-accent-ink);
 }
-.knowledge-activity small { color: var(--enamel-muted); font: 11px/1 var(--font-ui); text-transform: uppercase; }
+.knowledge-activity small { color: var(--enamel-muted); font: 11px/1 var(--font-ui); }
 .knowledge-cities { margin-top: 8px; }
 .knowledge-cities > div {
   display: grid; grid-template-columns: 1fr auto; gap: 4px 10px;
@@ -1041,8 +1015,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
 .knowledge-empty-mark svg { width: 34px; height: 34px; }
 .knowledge-empty h2 {
   margin: 0;
-  font: 800 clamp(28px, 4vw, 44px)/1 var(--font-plaque);
-  letter-spacing: .02em; text-transform: uppercase; text-wrap: balance;
+  font: 800 clamp(28px, 4vw, 44px)/1 var(--font-plaque); text-wrap: balance;
 }
 .knowledge-empty p { max-width: 54ch; margin: 16px 0 24px; color: var(--enamel-muted); line-height: 1.6; }
 .knowledge-empty .knowledge-plan { justify-self: auto; }
@@ -1256,6 +1229,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   .canal-choice, #canal-submit, #canal-no-idea { min-height: 44px; }
 }
 </style>
+<link href="css/ui.css" rel="stylesheet">
 </head>
 <body>
 <div id="vector-map"></div>
@@ -1383,7 +1357,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
 <script src="js/road-surface.bundle.js?v=20261026-squares"></script>
 <script src="js/ferry-network.bundle.js?v=20261025-dock"></script>
 <script src="js/ferry-travel.js"></script>
-<script src="js/road-network.js?v=20261119-start-tag"></script>
+<script src="js/road-network.js?v=20261222-start-tag"></script>
 <script src="js/loading-screen.js"></script>
 <script src="js/car-road-guard.bundle.js"></script>
 <script src="js/neighborhood-state.bundle.js"></script>

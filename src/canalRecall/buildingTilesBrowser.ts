@@ -33,7 +33,6 @@ import {
 import { bagTilesEnabled, hiddenIdsFor, type CoversFile } from './bagTiles.js';
 import { tileFor, tileKey, tilesCovering } from './slippyTiles.js';
 // The per-area hand-over's helpers ride on this bundle's global (their reader, vector-map.js, is gone).
-export { PENDING_SOURCE_LAYERS, PENDING_SUFFIX, pendingDone, pendingLayer } from './pendingWalls.js';
 import { mapHasStyle, mapRemoved } from './mapStyle.js';
 import { onViewChange, worldCameraOf } from './engine/worldCameraOf.js';
 import type { WorldCamera } from './engine/worldViewApi.js';
@@ -1088,9 +1087,16 @@ export class BuildingTileStreamer {
     this.contextualGrounds = grounds; this.contextualRoofs = roofs;
   }
 
+  private lastLandmarkBuilding: { features: unknown; of: string; id: string | null } | null = null;
   /** The resident building a landmark card is about; see `buildingForLandmark`. */
   buildingForLandmark(query: LandmarkBuildingQuery): string | null {
-    return buildingForLandmark(this.cache.collection().features, query, feature => String(feature.properties?.id ?? ''));
+    // Asked again for the same landmark whenever any model arrives; the list is the same array until a tile comes or goes.
+    const features = this.cache.collection().features, of = `${query.lng},${query.lat},${query.wayId ?? ''},${query.maxMetres ?? ''}`;
+    const last = this.lastLandmarkBuilding;
+    if (last && last.features === features && last.of === of) return last.id;
+    const id = buildingForLandmark(features, query, feature => String(feature.properties?.id ?? ''));
+    this.lastLandmarkBuilding = { features, of, id };
+    return id;
   }
 
   /** For diagnostics: how much of the city is resident right now. */

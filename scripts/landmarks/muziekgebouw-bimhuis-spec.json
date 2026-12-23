@@ -13,7 +13,7 @@
  },
  "surveyedSource": "Vertex average of the BAG 0363100012118833 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/muziekgebouw-bimhuis-footprints.json, written by venue-prepare.ts). The hall's IJ, west and Piet Heinkade faces and the Bimhuis box are drawn from rectified Gemeente Amsterdam panoramas (CC BY 4.0, venue-face-crops.ts at 25 px/m: TMX7316010203-002532_pano_0000_002541, recording_2025-06-16_09-52-43_02257, TMX7316010203-001668_pano_0000_000103, TMX7316010203-001668_pano_0000_000089 and the face-west/bimS crops); the hall's roofs and the Mövenpick hotel podium and tower in the same pand keep the 3DBAG LoD2.2 shell (CC BY 4.0). Per wall in scripts/landmarks/muziekgebouw-bimhuis-inventory.json.",
  "materialOverrides": {
-  "brick": "#a5573e",
+  "brick": "#7e4a3c",
   "white": "#d6d8d0",
   "green": "#b9dccf",
   "glass": "#51646d",

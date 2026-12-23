@@ -17,7 +17,7 @@
  *
  * Pure: no THREE, no DOM. Tested in treeModels.test.ts.
  */
-import { BARK_UV } from './leafAtlas.ts';
+import { BARK_UV, leafMean } from './leafAtlas.ts';
 
 export const TREE_STYLES = ['clean', 'leafy', 'lush'] as const;
 export type TreeStyle = (typeof TREE_STYLES)[number];
@@ -33,6 +33,7 @@ export function treeStyle(search?: string, g: any = globalThis): TreeStyle | nul
   return (TREE_STYLES as readonly string[]).includes(v) ? (v as TreeStyle) : null;
 }
 
+/** `speck` is the tree far down the street: one closed crown (specks()), no leaf cards. */
 export type TreeLod = 'near' | 'far';
 export type MeshData = { positions: Float32Array; normals: Float32Array; colours: Float32Array; bark: Float32Array; uvs: Float32Array | null; triangles: number };
 
@@ -189,10 +190,12 @@ function shade(up: number, depth: number, height01: number): V3 {
   return [l * (0.86 + 0.2 * t), l, l * (1.08 - 0.24 * t)];
 }
 
-function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
+/** Coarser clumps than a tree's, for the bushes of planting/plantingModels.ts: ball detail, sprays a clump and their half size, metres. */
+export type ClumpDetail = { ball: number; sprays: number; spray: number };
+function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod, o?: ClumpDetail): void {
   const rand = rng((m.variant + 1) * 104729), far = lod === 'far';
   const lush = style === 'lush';
-  const ball = icosphere(far ? 0 : style === 'clean' ? 2 : 1);
+  const ball = icosphere(o ? o.ball : far ? 0 : style === 'clean' ? 2 : 1);
   const zs = m.clumps.map(k => k.c[2]), z0 = Math.min(...zs), z1 = Math.max(...zs), axis = (z0 + z1) / 2;
   const depthAt = (p: V3) => { const rr = Math.hypot(p[0], p[1]) / m.radius, zz = Math.abs(p[2] - axis) / (m.height - axis); return clamp01(1.15 - Math.hypot(rr, zz * 0.9) * 1.25); };
   const clumps = far ? m.clumps.filter(k => !k.detail) : m.clumps;
@@ -206,7 +209,7 @@ function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
       return [k.c[0] + x * co - y * si, k.c[1] + x * si + y * co, k.c[2] + u[2] * k.r[2] * lump * grow];
     };
     const normal = (u: V3): V3 => { const x = u[0] / k.r[0], y = u[1] / k.r[1]; return unit([x * co - y * si, x * si + y * co, u[2] / k.r[2]]); };
-    const col = (p: V3, up: number) => shade(up, depthAt(p), clamp01((p[2] - z0) / (z1 - z0)));
+    const col = (p: V3, up: number) => shade(up, depthAt(p), clamp01((p[2] - z0) / (z1 - z0 || m.height)));
     for (const [a, b, c] of ball) {
       const pa = at(a), pb = at(b), pc = at(c);
       // A triangle wholly inside another clump is never seen.
@@ -219,11 +222,11 @@ function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
     }
     if (lush) {
       // Leaf sprays: square cards lying on the clump, each tipped its own way; both sides drawn, lit as the clump is.
-      const count = far ? 7 : 26;
+      const count = o ? o.sprays : far ? 7 : 26;
       for (let i = 0; i < count; i++) {
         const z = 1 - (2 * (i + 0.5)) / count, a = i * 2.39996 + w2, s = Math.sqrt(1 - z * z), u: V3 = [Math.cos(a) * s, Math.sin(a) * s, z], p = at(u);
         if (clumps.some(o => o !== k && inside(o, p, 0.8))) continue;
-        const n = normal(u), t0 = unit(cross(n, Math.abs(n[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1])), b0 = cross(n, t0), roll = rand() * 6.28, tip = 0.35 + rand() * 0.5, size = (far ? 1.2 : 0.84) * (0.8 + 0.4 * rand());
+        const n = normal(u), t0 = unit(cross(n, Math.abs(n[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1])), b0 = cross(n, t0), roll = rand() * 6.28, tip = 0.35 + rand() * 0.5, size = (o ? o.spray : far ? 1.2 : 0.84) * (0.8 + 0.4 * rand());
         const t1 = [0, 1, 2].map(q => t0[q] * Math.cos(roll) + b0[q] * Math.sin(roll)) as V3, b1 = cross(n, t1);
         const t2 = [0, 1, 2].map(q => t1[q] * Math.cos(tip) + n[q] * Math.sin(tip)) as V3;
         const c0 = [0, 1, 2].map(q => p[q] + n[q] * 0.12) as V3, corner = (x: number, y: number) => [0, 1, 2].map(q => c0[q] + (t2[q] * x + b1[q] * y) * size) as V3;
@@ -253,6 +256,13 @@ function crown(out: Soup, m: TreeModel, style: TreeStyle, lod: TreeLod): void {
       out.tri(base, l, tip, nl, nl, nl, g, g, g); out.tri(base, tip, r, nr, nr, nr, g, g, g);
     }
   }
+}
+
+/** A leafy mesh of clumps alone, 1 high (a bush: no wood). */
+export function clumpMesh(m: TreeModel, lod: TreeLod, detail: ClumpDetail): MeshData {
+  const out = new Soup();
+  crown(out, m, 'lush', lod, detail);
+  return out.finish(m);
 }
 
 /** Trunk and limbs: tapered prisms, open at both ends (the ends are in the ground, in the trunk or in a clump). */
@@ -299,30 +309,64 @@ export function modelOf(species: string, archetype: string): TreeKind | null {
   }
 }
 
-/** Within this of the eye a tree is drawn from its `near` mesh, metres (the whole 48 m cell switches). */
-export const TREE_NEAR_M = 60;
-/** The same on a phone or tablet: only the cells round the rider. A third fewer tree triangles in Sarphatipark, and it looks the same there. */
-export const TREE_NEAR_TOUCH_M = 12;
-/** The near distance on this device; `?treeNear=<metres>` sets it. */
-export function treeNearM(search?: string, g: any = globalThis): number {
-  try { const v = new URLSearchParams(search ?? g.location?.search ?? '').get('treeNear'); if (v && Number(v) >= 0) return Number(v); } catch { /* no URLSearchParams */ }
-  try { return g.matchMedia?.('(pointer: coarse)')?.matches ? TREE_NEAR_TOUCH_M : TREE_NEAR_M; } catch { return TREE_NEAR_M; }
-}
-
 /** Instance scale [sideways, up] for a `kind` tree `h` high whose crown is `ratio` of its height wide (null: as modelled). */
 export function modelScale(kind: TreeKind, h: number, ratio: number | null): [number, number] {
   const own = (2 * (kind === 'elm' ? 4.8 : KINDS[kind].r)) / 15;
   return [h * (ratio === null ? 1 : Math.min(1.3, Math.max(0.58, ratio / own))), h];
 }
 
+const SPECK_SIDES = 8, SPECK_RINGS = 5;
+/** Mean colour of a mesh's leaves or bark as drawn, by area: its vertex colours times the leaf picture's. */
+function meanColour(mesh: MeshData, bark: boolean): V3 {
+  const { positions: p, colours: c, uvs } = mesh, sum: V3 = [0, 0, 0]; let area = 0;
+  for (let i = 0; i < p.length; i += 9) {
+    if ((mesh.bark[i / 3] > 0.5) !== bark) continue;
+    const at = (k: number): V3 => [p[i + 3 * k], p[i + 3 * k + 1], p[i + 3 * k + 2]], n = cross(sub(at(1), at(0)), sub(at(2), at(0)));
+    const leaf = uvs && !bark ? leafMean((uvs[2 * i / 3] + uvs[2 * i / 3 + 2] + uvs[2 * i / 3 + 4]) / 3, (uvs[2 * i / 3 + 1] + uvs[2 * i / 3 + 3] + uvs[2 * i / 3 + 5]) / 3) : { rgb: [1, 1, 1] as V3, cover: 1 }, a = Math.hypot(...n) * leaf.cover;
+    area += a; for (let q = 0; q < 3; q++) sum[q] += a * leaf.rgb[q] * (c[i + q] + c[i + 3 + q] + c[i + 6 + q]) / 3;
+  }
+  return area ? sum.map(v => v / area) as V3 : [1, 1, 1];
+}
+/** The crown's outline as one closed shape round its axis, on a bare trunk, in the far mesh's mean colours. */
+function speck(out: Soup, m: TreeModel, far: MeshData): void {
+  const lo = Math.min(...m.clumps.map(k => k.c[2] - k.r[2])) - 0.3, hi = Math.max(...m.clumps.map(k => k.c[2] + k.r[2])) + 0.3, cx = m.clumps.reduce((s, k) => s + k.c[0], 0) / m.clumps.length, cy = m.clumps.reduce((s, k) => s + k.c[1], 0) / m.clumps.length;
+  // How far the clumps reach from the axis round height z towards angle a, over the ring's own band and sector, with the leaf cards that stand off them.
+  const reach = (z: number, a: number, dz: number): number => {
+    let best = 0.1;
+    for (const e of [-0.4, 0, 0.4]) for (const f of [-0.35, 0, 0.35]) for (let r = m.radius * 1.3; r > best; r -= 0.1) if (m.clumps.some(k => inside(k, [cx + Math.cos(a + f) * r, cy + Math.sin(a + f) * r, z + e * dz], 1))) { best = r; break; }
+    return best + 0.3;
+  };
+  const rings: V3[][] = [];
+  for (let i = 0; i <= SPECK_RINGS; i++) {
+    const t = i / SPECK_RINGS, z = lo + (hi - lo) * (0.5 - 0.5 * Math.cos(Math.PI * t)), dz = (hi - lo) / SPECK_RINGS;
+    rings.push(Array.from({ length: SPECK_SIDES }, (_, q) => { const a = ((q + (i % 2) / 2) / SPECK_SIDES) * Math.PI * 2, r = i === 0 || i === SPECK_RINGS ? 0 : reach(z, a, dz); return [cx + Math.cos(a) * r, cy + Math.sin(a) * r, z] as V3; }));
+  }
+  const mid: V3 = [cx, cy, (lo + hi) / 2], h = (hi - lo) / 2, normal = (p: V3): V3 => unit([(p[0] - cx) / m.radius, (p[1] - cy) / m.radius, (p[2] - mid[2]) / h]);
+  const want = meanColour(far, false), raw = (p: V3) => shade((p[2] - mid[2]) / h, 0.1, (p[2] - lo) / (hi - lo)), tris: [V3, V3, V3][] = [];
+  const quad = (a: V3, b: V3, c: V3, d: V3) => { for (const t of [[a, b, c], [a, c, d]] as [V3, V3, V3][]) if (Math.hypot(...cross(sub(t[1], t[0]), sub(t[2], t[0]))) > 1e-6) tris.push(t); };
+  for (let i = 0; i < SPECK_RINGS; i++) for (let q = 0; q < SPECK_SIDES; q++) { const w = (q + 1) % SPECK_SIDES; quad(rings[i][q], rings[i][w], rings[i + 1][w], rings[i + 1][q]); }
+  const mean: V3 = [0, 0, 0]; let area = 0;
+  for (const t of tris) { const a = Math.hypot(...cross(sub(t[1], t[0]), sub(t[2], t[0]))); area += a; for (const p of t) raw(p).forEach((v, q) => { mean[q] += (v * a) / 3; }); }
+  const col = (p: V3) => raw(p).map((v, q) => (v * want[q] * area) / mean[q]) as V3;
+  for (const [a, b, c] of tris) out.tri(a, b, c, normal(a), normal(b), normal(c), col(a), col(b), col(c));
+  const bark = meanColour(far, true), trunk = m.limbs.find(l => l.from[2] === 0);
+  if (!trunk) return;
+  const top = lo + (hi - lo) * 0.25, at = (q: number, z: number, r: number): V3 => [Math.cos((q / 3) * Math.PI * 2) * r, Math.sin((q / 3) * Math.PI * 2) * r, z], out1 = (q: number): V3 => [Math.cos((q / 3) * Math.PI * 2), Math.sin((q / 3) * Math.PI * 2), 0];
+  for (let q = 0; q < 3; q++) {
+    const a = at(q, 0, trunk.r0), b = at(q + 1, 0, trunk.r0), c = at(q + 1, top, trunk.r1), d = at(q, top, trunk.r1);
+    out.tri(a, b, c, out1(q), out1(q + 1), out1(q + 1), bark, bark, bark, 1); out.tri(a, c, d, out1(q), out1(q + 1), out1(q), bark, bark, bark, 1);
+  }
+}
+
 const cache = new Map<string, MeshData>();
 /** The mesh of an instance group key: `tree-elm-0`. `shadow` is the far clumps, closed: leaf cards only make noise there. */
-export function modelMesh(key: string, style: TreeStyle, lod: TreeLod | 'shadow'): MeshData {
+export function modelMesh(key: string, style: TreeStyle, lod: TreeLod | 'speck' | 'shadow'): MeshData {
   const id = `${key}/${style}/${lod}`;
   let mesh = cache.get(id);
   if (!mesh) {
-    const [, kind, v] = key.split('-'), m = kindModel(kind, Number(v)), out = new Soup(), s = lod === 'shadow' ? 'clean' : style, l = lod === 'shadow' ? 'far' : lod;
-    crown(out, m, s, l); wood(out, m, s, l);
+    const [, kind, v] = key.split('-'), m = kindModel(kind, Number(v)), out = new Soup(), s = lod === 'shadow' ? 'clean' : style, l = lod === 'near' ? 'near' : 'far';
+    if (lod === 'speck') speck(out, m, modelMesh(key, style, 'far'));
+    else { crown(out, m, s, l); wood(out, m, s, l); }
     cache.set(id, mesh = out.finish(m));
   }
   return mesh;

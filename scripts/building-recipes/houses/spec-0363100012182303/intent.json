@@ -20,15 +20,6 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e6e2d8",
-    "fascia": false,
-    "glazing": "transom",
-    "entrance": "left",
-    "stallriser": "low",
-    "displayWindows": 2,
-    "evidence": "white timber pui with an entresol of lights (glare on the crop), 2022-04-26"
-   },
    "storeyHeights": [
     1.6,
     1,
@@ -40,7 +31,11 @@
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.62,
-   "windows": "cross"
+   "windows": "cross",
+   "retailSlot": {
+    "paint": "#e6e2d8",
+    "evidence": "white timber pui with an entresol of lights (glare on the crop), 2022-04-26"
+   }
   }
  ],
  "roof": {

@@ -1,0 +1,315 @@
+{
+ "schemaVersion": 1,
+ "id": "hugo-de-groot-68",
+ "pand": "0363100012236745",
+ "brief": "scripts/landmarks/hugo-de-groot-68-brief.md",
+ "signature": [
+  "eave",
+  "frieze",
+  "bays",
+  "grilles",
+  "stairs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-205",
+   "bearing": 205,
+   "lengthM": 47.5,
+   "centre": [
+    4.8707,
+    52.3753
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001040_pano_0006_000471",
+   "capturedAt": "2019-01-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "white eave a metre over the street, stepping down section by section",
+     "approxSizeM": [
+      45,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000471",
+     "how": "eave()"
+    },
+    {
+     "id": "frieze",
+     "kind": "other",
+     "where": "chess board of light and dark bricks between the attic windows",
+     "approxSizeM": [
+      40,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000471",
+     "how": "frieze()"
+    },
+    {
+     "id": "bays",
+     "kind": "window-shape",
+     "where": "canted brick bays through three storeys at the ends of each section",
+     "approxSizeM": [
+      2.65,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000471",
+     "how": "oriel()"
+    },
+    {
+     "id": "grilles",
+     "kind": "other",
+     "where": "stair windows behind iron grilles that stand out of the wall",
+     "approxSizeM": [
+      1.15,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000471",
+     "how": "grille()"
+    },
+    {
+     "id": "stairs",
+     "kind": "other",
+     "where": "open stairs between piers with pale stone heads",
+     "approxSizeM": [
+      1.25,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_11-17-15_01551",
+     "how": "stairs(); depth inferred"
+    },
+    {
+     "id": "piers",
+     "kind": "other",
+     "where": "brick end walls that rise over the eave",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000471",
+     "how": "pier()"
+    },
+    {
+     "id": "kringloop",
+     "kind": "other",
+     "where": "brown wooden shopfronts of Kringloop West, both sides of two stairs",
+     "approxSizeM": [
+      20,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_11-17-15_01551",
+     "how": "three live bays"
+    },
+    {
+     "id": "prut",
+     "kind": "other",
+     "where": "wooden shopfront of Koffie Bar Prut",
+     "approxSizeM": [
+      4.5,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_11-17-15_01548",
+     "how": "live bay"
+    },
+    {
+     "id": "marktzicht",
+     "kind": "other",
+     "where": "Cafe Marktzicht on the corner under a red awning",
+     "approxSizeM": [
+      6,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000475",
+     "how": "live bay, awning"
+    },
+    {
+     "id": "ground-homes",
+     "kind": "other",
+     "where": "wide windows and dark red doors of the ground-floor homes",
+     "approxSizeM": [
+      3.2,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000465",
+     "how": "opening(), door()"
+    },
+    {
+     "id": "shelter",
+     "kind": "other",
+     "where": "bus shelter, trees, bicycles, benches",
+     "approxSizeM": [
+      6,
+      2.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_11-17-15_01551",
+     "skip": {
+      "reason": "temporary",
+      "note": "street furniture, not the building"
+     }
+    },
+    {
+     "id": "flags",
+     "kind": "other",
+     "where": "two flags of the thrift shop",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_11-17-15_01551",
+     "skip": {
+      "reason": "temporary",
+      "note": "flags put out in the day"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w08-208",
+   "bearing": 208,
+   "lengthM": 12.1,
+   "centre": [
+    4.87035,
+    52.37541
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001040_pano_0006_000465",
+   "capturedAt": "2019-01-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "wing",
+     "kind": "other",
+     "where": "shop-high wing before the west section, a balcony with an iron rail on its roof",
+     "approxSizeM": [
+      3,
+      5.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000467",
+     "how": "ground(): the wing"
+    },
+    {
+     "id": "nameplate",
+     "kind": "other",
+     "where": "street name plates, lamps, gutters",
+     "approxSizeM": [
+      0.8,
+      0.2
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001040_pano_0006_000465",
+     "skip": {
+      "reason": "too-small",
+      "note": "too small"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-113",
+   "bearing": 113,
+   "lengthM": 15.4,
+   "centre": [
+    4.87106,
+    52.37527
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001040_pano_0006_000481",
+   "capturedAt": "2019-01-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "pairs",
+     "kind": "window-shape",
+     "where": "paired windows either side of the grille on the first floor",
+     "approxSizeM": [
+      2.4,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000481",
+     "how": "opening() with a wide post"
+    },
+    {
+     "id": "shutter",
+     "kind": "other",
+     "where": "roller shutter, brown door and yellow advertisement over it",
+     "approxSizeM": [
+      2.8,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_08-56-14_01788",
+     "how": "opening() with slats, door(); the advertisement left blank"
+    },
+    {
+     "id": "cafe-side",
+     "kind": "other",
+     "where": "the side window of the cafe",
+     "approxSizeM": [
+      2.5,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001040_pano_0006_000481",
+     "how": "live bay without a door"
+    }
+   ]
+  },
+  {
+   "tag": "w06-298",
+   "bearing": 298,
+   "lengthM": 11.7,
+   "centre": [
+    4.87031,
+    52.37548
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_01565",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "chimney-wall",
+     "kind": "other",
+     "where": "blind brick wall that rises over the roof, a bay beside it",
+     "approxSizeM": [
+      3.7,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_11-17-15_01565",
+     "how": "pier(), oriel()"
+    },
+    {
+     "id": "bridge-house",
+     "kind": "other",
+     "where": "yellow brick bridge keeper's house before the wall",
+     "approxSizeM": [
+      8,
+      4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_11-17-15_01565",
+     "skip": {
+      "reason": "temporary",
+      "note": "another building"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -18,8 +18,10 @@ export function turned(b: BuildingTools, theta: number, ox = 0, oz = 0): Buildin
     g.rotateY(angle); g.translate(x, y, z); g.rotateY(theta); g.translate(ox, 0, oz); b.add(g, c);
   };
   const box = (x: number, y: number, z: number, w: number, h: number, d: number, c: C, angle = 0) => add(new T.BoxGeometry(w, h, d), c, x, y + h / 2, z, angle);
-  const no = () => { throw new Error('windmill-kit: use add/box on a turned frame'); };
-  return {add, box, prism: no, gableRoof: no, hip: no, window: no, clock: no, sign: no};
+  const no = () => { throw new Error('windmill-kit: use add/box/sign on a turned frame'); };
+  const sign: BuildingTools['sign'] = (text, x, y, z, pixel, c, maxWidth, angle = 0) =>
+    b.sign(text, ox + x * Math.cos(theta) + z * Math.sin(theta), y, oz - x * Math.sin(theta) + z * Math.cos(theta), pixel, c, maxWidth, angle + theta);
+  return {add, box, prism: no, gableRoof: no, hip: no, window: no, clock: no, sign};
 }
 
 /** Y rotation that turns the +Z sail face to a compass bearing (degrees clockwise from north; +Z is south). */
@@ -139,33 +141,11 @@ export function windingWheel(b: BuildingTools, at: P, r: number, c: C): void {
   for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4; beam(b, [at[0] - Math.cos(a) * r, at[1] - Math.sin(a) * r, at[2]], [at[0] + Math.cos(a) * r, at[1] + Math.sin(a) * r, at[2]], .05, c, 'winding-wheel'); }
 }
 
-/** 5x7 pixel glyphs for the names painted on mill beards and boards; unknown characters are spaces. */
-const GLYPHS: Record<string, string[]> = {
-  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'], D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'], I: ['01110', '00100', '00100', '00100', '00100', '00100', '01110'],
-  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'], M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
-  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'], R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'], "'": ['00100', '00100', '01000', '00000', '00000', '00000', '00000'],
-  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'], '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'],
-  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'], '9': ['01110', '10001', '10001', '01111', '00001', '00001', '01110'],
-};
 
-/** Pixel lettering centred on (x, y) in the XY plane at z, facing +Z; runs of pixels in a row merge into one box. */
-export function pixelText(b: BuildingTools, text: string, x: number, y: number, z: number, height: number, c: C, depth = .05): number {
-  const px = height / 7, width = (text.length * 6 - 1) * px; let u = x - width / 2;
-  for (const ch of text.toUpperCase()) {
-    const rows = GLYPHS[ch];
-    if (rows) for (let j = 0; j < 7; j++) {
-      let k = 0;
-      while (k < 5) {
-        if (rows[j][k] !== '1') { k++; continue; }
-        let e = k; while (e < 5 && rows[j][e] === '1') e++;
-        b.box(u + (k + e) / 2 * px, y - height / 2 + (6 - j) * px, z + depth / 2, (e - k) * px * .95, px * .9, depth, c);
-        k = e;
-      }
-    }
-    u += 6 * px;
-  }
+/** Lettering centred on (x, y) in the XY plane at z, facing +Z, in the crisp label face. */
+export function pixelText(b: BuildingTools, text: string, x: number, y: number, z: number, height: number, c: C): number {
+  const px = height / 7, width = (text.length * 6 - 1) * px;
+  b.sign(text.toUpperCase(), x, y - height / 2, z, px, c, width);
   return width;
 }
 

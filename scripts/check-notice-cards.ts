@@ -165,10 +165,10 @@ const stub = (text: string, font: string) => {
   assert.equal(short.nameFontSize, 24, 'a short name keeps the full size');
   assert.ok(long.nameFontSize < short.nameFontSize, 'a long name shrinks');
   assert.ok(long.nameFontSize >= 16, 'but never below the readable floor');
-  assert.equal(short.heading, 'ENTERING NEIGHBOURHOOD');
+  assert.equal(short.heading, 'Entering neighbourhood');
   // OSM's place kinds read as a rider says them (2026-12-17): a quarter is a neighbourhood, a suburb a district.
-  assert.equal(measurePostcard({ name: 'De Pijp', kind: 'quarter' }, stub).heading, 'ENTERING NEIGHBOURHOOD');
-  assert.equal(measurePostcard({ name: 'Oud-Zuid', kind: 'suburb' }, stub).heading, 'ENTERING DISTRICT');
+  assert.equal(measurePostcard({ name: 'De Pijp', kind: 'quarter' }, stub).heading, 'Entering neighbourhood');
+  assert.equal(measurePostcard({ name: 'Oud-Zuid', kind: 'suburb' }, stub).heading, 'Entering district');
   assert.ok(short.textLeft >= short.photoWidth,
     'the name starts at or past the photo edge, never under it');
 }
@@ -177,8 +177,8 @@ const stub = (text: string, font: string) => {
 {
   const card = measurePostcard({ name: 'Marineterrein', imageArea: 'Centrum', checklist: '3 of 9 places' }, stub);
   assert.equal(card.caption, '3 of 9 places · Amsterdam');
-  assert.equal(card.heading, 'ENTERING NEIGHBOURHOOD');
-  assert.equal(measurePostcard({ name: 'Marineterrein', checklist: 'all 9 places', stamped: true }, stub).heading, 'PASSPORT STAMP');
+  assert.equal(card.heading, 'Entering neighbourhood');
+  assert.equal(measurePostcard({ name: 'Marineterrein', checklist: 'all 9 places', stamped: true }, stub).heading, 'Passport stamp');
   assert.equal(measurePostcard({ name: 'Marineterrein', checklist: '' }, stub).caption, 'Amsterdam', 'no list, no change');
 }
 
@@ -218,7 +218,7 @@ const stub = (text: string, font: string) => {
   assert.equal(last.kind, 'more', 'the MORE chip survives');
   const wide = measureLandmarkCard(props, stub, 900);
   assert.deepEqual(wide.badges.map(badge => badge.kind), ['category', 'fact', 'article', 'more'], 'a wide card keeps them all');
-  assert.equal(wide.badges.find(badge => badge.kind === 'article')?.label, 'W  WIKIPEDIA');
+  assert.equal(wide.badges.find(badge => badge.kind === 'article')?.label, 'W  Wikipedia');
 }
 
 // --- A street card is compact: chip and name on one row, "more" a link -----
@@ -234,7 +234,7 @@ const stub = (text: string, font: string) => {
   assert.equal(card.headerInline, true, 'STREET and PRINSENGRACHT share the header row');
   const chip = card.badges.find(b => b.kind === 'category')!;
   const more = card.badges.find(b => b.kind === 'more')!;
-  assert.equal(more.label, 'MORE ›', 'more reads as an action, not a tag');
+  assert.equal(more.label, 'Read more', 'more reads as an action, not a tag');
   assert.ok(card.nameX >= chip.x + chip.width + 8, 'the name clears the chip');
   assert.ok(more.x + more.width <= card.width - 16 + 0.001, 'more stays inside the right padding');
   assert.ok(more.x >= card.nameX + 13 * 16 * 0.6 + 12, 'more does not crowd the name');

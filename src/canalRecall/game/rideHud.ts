@@ -26,6 +26,8 @@ export interface RideHudGoal {
 }
 
 export interface RideHudModel {
+  /** Said above the sign when it is not the street you are on: the turn to find (junctionCallRuntime.ts). */
+  lead?: string;
   /** A phone: tighter cards and no keycaps. */
   compact: boolean;
   /** A portrait phone: the goal card under the sign, not across from it. */
@@ -41,6 +43,7 @@ export interface RideHudInput {
   street: string;
   hidden: boolean;
   neighborhood: string;
+  lead?: string;
   reveal: boolean;
   /** Written by the caller in the rider's language; null when this ride has no score (Free Ride, a delivery). */
   score: string | null;
@@ -68,7 +71,7 @@ export function rideHudModel(input: RideHudInput): RideHudModel {
   const here: RideHudSign | null = input.hidden ? { name: '', hidden: true, sub: input.neighborhood || undefined }
     : input.street ? { name: input.street, sub: input.neighborhood || undefined, reveal: input.reveal || undefined }
       : input.neighborhood ? { name: input.neighborhood } : null;
-  return { compact: input.compact, stacked: input.stacked, here, notes, goal: input.goal };
+  return { compact: input.compact, stacked: input.stacked, ...(input.lead && here && !here.hidden ? { lead: input.lead } : {}), here, notes, goal: input.goal };
 }
 
 /** `?rideHud=canvas` draws the older canvas plaque, destination card and compass. */

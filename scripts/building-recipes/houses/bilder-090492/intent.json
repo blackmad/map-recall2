@@ -25,19 +25,6 @@
    "storeys": 5,
    "bays": 2,
    "doorBay": null,
-   "shopfront": {
-    "colour": "dark-brown",
-    "fascia": false,
-    "entrance": "right",
-    "glazing": "single",
-    "stallriser": "medium",
-    "stallriserColour": "dark-blue",
-    "residentialDoor": {
-     "side": "left",
-     "colour": "dark-red"
-    },
-    "evidence": "front.jpg 2025-07-31 + front-alt 2022-04-29: dark-red street door with three slots at the left, one frosted pane, dark side door at the right, blue-grey stall riser. No sign of its own; the BENU pharmacy (OSM Benu, 1 m from 092395) is its neighbour."
-   },
    "bayWindows": {
     "bay": 1,
     "storeys": [
@@ -45,6 +32,14 @@
      2,
      3
     ]
+   },
+   "retailSlot": {
+    "paint": "dark-brown",
+    "residentialDoor": {
+     "side": "left",
+     "colour": "dark-red"
+    },
+    "evidence": "front.jpg 2025-07-31 + front-alt 2022-04-29: dark-red street door with three slots at the left, one frosted pane, dark side door at the right, blue-grey stall riser. No sign of its own; the BENU pharmacy (OSM Benu, 1 m from 092395) is its neighbour."
    }
   }
  ],

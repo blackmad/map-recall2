@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-69-71",
+ "pand": "0363100012175442",
+ "brief": "scripts/landmarks/haarlemmerstraat-69-71-brief.md",
+ "signature": [
+  "h69-box",
+  "h71-gable",
+  "h71-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-24",
+   "bearing": 24,
+   "lengthM": 11.2,
+   "centre": [
+    4.8924735,
+    52.3800825
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02185",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h69-box",
+     "kind": "other",
+     "where": "69: white box with big panes that stands out over the street above two window strips",
+     "approxSizeM": [
+      4.4,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01_Sphere",
+     "how": "slab, timberWindow"
+    },
+    {
+     "id": "h71-gable",
+     "kind": "other",
+     "where": "71: curved gable with a round head, a hoist box and an arched loft window",
+     "approxSizeM": [
+      4.3,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01_Sphere",
+     "how": "scrollGable"
+    },
+    {
+     "id": "h71-shop",
+     "kind": "other",
+     "where": "71: cream shop front with two doors under small top lights",
+     "approxSizeM": [
+      5.7,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01_Sphere",
+     "how": "lightRow, shopBay"
+    }
+   ]
+  },
+  {
+   "tag": "w02-201",
+   "bearing": 201,
+   "lengthM": 5.8,
+   "centre": [
+    4.89245,
+    52.379976
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

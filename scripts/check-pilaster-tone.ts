@@ -60,7 +60,8 @@ type Build = ReturnType<typeof buildFeatureChunk>;
 function build(features: Feature[], context: Feature[], streets: Float32Array | undefined, flag: string): { chunk: Build; walls: ExtraContext[]; used: Map<string, string[]> } {
   process.env.PILASTER_TONE = flag; resetPilasterToneFlag();
   const walls: ExtraContext[] = [], used = new Map<string, string[]>();
-  extraUsage.record = (c, u) => { walls.push(c); used.set(`${c.id}|${c.wallKey}`, [...u]); };
+  // Two pieces of one building (roofPartsMesh.ts) can start at the same corner: join what they draw.
+  extraUsage.record = (c, u) => { const key = `${c.id}|${c.wallKey}`; walls.push(c); used.set(key, [...used.get(key) ?? [], ...u]); };
   try { return { chunk: buildFeatureChunk(features as never, 'photo', 'extras', streets, profiles, context as never), walls, used }; }
   finally { extraUsage.record = null; }
 }
@@ -80,6 +81,7 @@ for (const tile of tiles) {
   assert.deepEqual(a.positions, b.positions, `${tile}: same positions (the fix only recolours)`);
   assert.deepEqual(a.indices, b.indices, `${tile}: same indices`);
   assert.deepEqual(a.layers, b.layers, `${tile}: same layers`);
+  // a building with more than one height meshes per piece (roofPartsMesh.ts); its walls and vertices are the pand's
   const pilastered = new Set([...on.used].filter(([, u]) => u.includes('corner-pilasters')).map(([k]) => k.split('|')[0]));
   for (const r of b.ranges) {
     let same = true;

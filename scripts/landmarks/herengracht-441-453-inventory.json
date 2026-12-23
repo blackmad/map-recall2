@@ -1,0 +1,199 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-441-453",
+ "pand": "0363100012171671",
+ "brief": "scripts/landmarks/herengracht-441-453-brief.md",
+ "signature": [
+  "h441-mansard",
+  "h441-oriel",
+  "h441-balcony",
+  "h445-bell",
+  "h449-stonefront"
+ ],
+ "walls": [
+  {
+   "tag": "w01-313",
+   "bearing": 313,
+   "lengthM": 21.1,
+   "centre": [
+    4.889049,
+    52.366739
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "Koningsplein fronts of 441 and 445 (modelled, see the items) or party wall"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 14.4,
+   "centre": [
+    4.889022,
+    52.366625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00518",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h441-mansard",
+     "kind": "other",
+     "where": "441: slate mansard with ornate stone dormers and spires on both fronts",
+     "approxSizeM": [
+      10,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0007_000213",
+     "how": "shell hip, slabs, polys"
+    },
+    {
+     "id": "h441-oriel",
+     "kind": "other",
+     "where": "441: stone oriel over the shop on the canal side",
+     "approxSizeM": [
+      2.6,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000551",
+     "how": "oriel, windowRail"
+    },
+    {
+     "id": "h441-balcony",
+     "kind": "balcony-ironwork",
+     "where": "441: stone balcony on brackets on the Koningsplein",
+     "approxSizeM": [
+      5.5,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0007_000213",
+     "how": "slabs, windowRail"
+    },
+    {
+     "id": "h441-shop",
+     "kind": "other",
+     "where": "441: black shop front with gold capitals and red window frames",
+     "approxSizeM": [
+      16,
+      5.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002361_pano_0007_000213",
+     "how": "puiPosts, capitals left plain black"
+    },
+    {
+     "id": "h441-tiles",
+     "kind": "other",
+     "where": "441: small tile lozenges between the windows",
+     "approxSizeM": [
+      0.3,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002361_pano_0007_000213",
+     "how": "left out of the brick"
+    },
+    {
+     "id": "h445-bell",
+     "kind": "crest",
+     "where": "445: black bell gable with white scrolls and crest",
+     "approxSizeM": [
+      4,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000552",
+     "how": "bellGable"
+    },
+    {
+     "id": "h447-bell",
+     "kind": "crest",
+     "where": "447: small bell gable",
+     "approxSizeM": [
+      4,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000552",
+     "how": "bellGable"
+    },
+    {
+     "id": "h445-sign",
+     "kind": "sign",
+     "where": "445: shop name on a dark board",
+     "approxSizeM": [
+      2.6,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000552",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop names change; the board is drawn"
+     }
+    },
+    {
+     "id": "h449-stonefront",
+     "kind": "other",
+     "where": "449: limestone ground storey with six little windows and a canopied door",
+     "approxSizeM": [
+      5,
+      6.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000553",
+     "how": "openings, slabs"
+    },
+    {
+     "id": "h449-attic",
+     "kind": "other",
+     "where": "449: white attic with three small-paned lights",
+     "approxSizeM": [
+      5,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0009_000128",
+     "how": "lijst, faceWindow"
+    },
+    {
+     "id": "h451-stoop",
+     "kind": "other",
+     "where": "451: hardstone stoop with iron rail",
+     "approxSizeM": [
+      3.6,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002984_pano_0009_000129",
+     "how": "stoop"
+    },
+    {
+     "id": "h453-dormer",
+     "kind": "other",
+     "where": "453: balustrade and arched dormer over the cornice",
+     "approxSizeM": [
+      4.7,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001048_pano_0000_002417",
+     "how": "slabs, archMouth"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

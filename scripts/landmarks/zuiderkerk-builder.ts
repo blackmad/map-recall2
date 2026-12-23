@@ -1,352 +1,360 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {addShell, type Surface} from './worship-shell';
-import {archWindow, facePoly, wallPoint} from './worship-kit';
-import {onWall, wallsOf, wallTop, type Wall} from './worship-walls';
-import source from './zuiderkerk-footprints.json';
+import type {GothicWindow} from './gothic-wall';
+import {addPolys, type Col, type FR} from './modern-front-kit';
+import {BRICK, IRON, PALE, SKIN, SLATE, archBand, arched, bands, column, cutWall, disc, hole, poly, put, ringSlab, skin, slab, turnedTools, type Pt} from './monument-front-kit';
+import {letters} from './nearbar-kit';
 
 /**
- * Zuiderkerk, Zuiderkerkhof (Hendrick de Keyser, 1603-1611). One BAG pand holds church and tower.
- * Massing is the 3DBAG LoD2.2 shell (nave ridge 24.6 m, aisles eave about 10.4 m). 3DBAG sees the tower only as a
- * stepped brick needle, so everything of it above the brick base (y 30.2 m, flat) is dropped and rebuilt:
- *   brick base 9.6 m square (to 30.2) -> stone cornice and balustrade -> cream stone stage with free corner columns
- *   and blind arched niches (to 43) -> octagonal clock stage with four pedimented clock faces (to 52) ->
- *   lead-grey panelled octagon, balustrade, open belfry with arches (to 66.5) -> onion dome, lantern, crown,
- *   needle and weathervane (about 80 m).
- * The tower stands at the south-west corner of the church, flush with the west aisle wall.
+ * Zuiderkerk (Hendrick de Keyser, 1603-1611, tower 1614). The plan is the registered outline (zuiderkerk-footprints.json, nativeRing); roof and
+ * tower heights are the national height survey: ridge 24.2 m, nave eaves 15.6, flat lead aisle roofs 13.4, eaves 10.4, tower platform 30.7,
+ * column cornice 38.5, gallery 48.9, belfry cornice 56.8, lead bell 60. Fronts and tower were read on 23 December 2026 off panoramas:
+ *  - square (east): TMX7316010203-002031_pano_0000_001304 to _001308 (8 March 2021);
+ *  - Zandstraat (south) and the tower foot: _001310 to _001315 of that run and TMX7316010203-000709_pano_0000_002126 (7 May 2018);
+ *  - alley on the west: _001328 and _001330, and TMX7316010203-002791_pano_0001_000017 (5 September 2022).
+ * Coordinates are the church's own: +x across to the square, +z along the nave to the tower end; `turnedTools` turns them into the model's.
+ * Guessed: the north gable, which stands against the houses of the Sint Antoniesbreestraat and is drawn as the south one without its rose.
  */
-type Colour = Parameters<BuildingTools['add']>[1];
+const LEAD: Col = 'bronze', CREAM: Col = 'sandstone', TRIM: Col = 'white', SASH: Col = 'ochre', DARK: Col = 'dark', RED: Col = 'red', GILT: Col = 'gold';
+const X0 = -17.42, X1 = 9.94, Z0 = -23.87, Z1 = 17.93;
+const RIDGE = -3.75, EAVES = 10.4, FLAT = 13.35;
+const TURN = Math.asin(-0.4833);
 
-// Tower frame: centre and axes fitted to the four 3DBAG base corners (9.6 m square, rotated 26.3 degrees).
-const CX = -19.67, CZ = 6.48, ANG = -26.3 * Math.PI / 180;
-const E1: [number, number] = [Math.cos(ANG), -Math.sin(ANG)]; // local +x in world (x,z)
-const E2: [number, number] = [Math.sin(ANG), Math.cos(ANG)]; // local +z in world (x,z)
-const HALF = 4.75, BASE_TOP = 30.2;
-const wx = (lx: number, lz: number) => CX + lx * E1[0] + lz * E2[0];
-const wz = (lx: number, lz: number) => CZ + lx * E1[1] + lz * E2[1];
+type P3 = [number, number, number];
 
-function clipBelow(ring: number[][], ymax: number): number[][] {
-  const out: number[][] = [];
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], b = ring[(i + 1) % ring.length];
-    const ina = a[1] <= ymax, inb = b[1] <= ymax;
-    if (ina) out.push(a);
-    if (ina !== inb) {
-      const t = (ymax - a[1]) / (b[1] - a[1]);
-      out.push([a[0] + (b[0] - a[0]) * t, ymax, a[2] + (b[2] - a[2]) * t]);
-    }
-  }
-  return out;
+/** A solid with an upright polygon (x, y) as its section, run along the nave from z0 to z1. */
+function alongNave(b: BuildingTools, section: Pt[], z0: number, z1: number, c: Col) {
+  b.add(new T.ExtrudeGeometry(new T.Shape(section.map(p => new T.Vector2(p[0], p[1]))), {depth: z1 - z0, bevelEnabled: false}), c, 0, 0, z0);
+}
+const octagon = (r: number): Pt[] => Array.from({length: 8}, (_, i): Pt => { const a = Math.PI / 8 + i * Math.PI / 4, k = r / Math.cos(Math.PI / 8); return [k * Math.cos(a), k * Math.sin(a)]; });
+/** A square with its corners cut: `r` to the main faces, `f` half their width. */
+const cutSquare = (r: number, f: number): Pt[] => [[r, -f], [r, f], [f, r], [-f, r], [-r, f], [-r, -f], [-f, -r], [f, -r]];
+
+/** Flat white bars along a line of points, just in front of the glass. */
+function glazingBar(b: BuildingTools, F: FR, pts: Pt[], w: number, out: number) {
+  addPolys(b, F.f, pts.slice(1).map((q, i) => {
+    const p = pts[i], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -(q[1] - p[1]) / l * w / 2, ny = (q[0] - p[0]) / l * w / 2;
+    return {pts: [[p[0] - nx, p[1] - ny, out], [q[0] - nx, q[1] - ny, out], [q[0] + nx, q[1] + ny, out], [p[0] + nx, p[1] + ny, out]] as P3[]};
+  }), SASH);
 }
 
-export function buildZuiderkerk(_w: number, _d: number, b: BuildingTools) {
-  // ---- shell: drop / clip the 3DBAG tower needle
-  const surfaces: Surface[] = [];
-  for (const s of (source as {surfaces: Surface[]}).surfaces) {
-    const ys = s.rings[0].map(p => p[1]);
-    if (s.type === 'GroundSurface') { surfaces.push(s); continue; }
-    {
-      // 3DBAG wall pieces of the tower shaft jog by up to a metre; the shaft is rebuilt as one exact box below.
-      const inBox = (p: number[], m: number) => {
-        const dx = p[0] - CX, dz = p[2] - CZ;
-        return Math.abs(dx * E1[0] + dz * E1[1]) < HALF + m && Math.abs(dx * E2[0] + dz * E2[1]) < HALF + m;
-      };
-      const inTurret = (p: number[]) => {
-        const dx = p[0] - CX, dz = p[2] - CZ, lx = dx * E1[0] + dz * E1[1], lz = dx * E2[0] + dz * E2[1];
-        return lx > -3.9 && lx < 1.3 && lz > -8.9 && lz < -3.7;
-      };
-      const horiz = Math.hypot(Math.max(...s.rings[0].map(p => p[0])) - Math.min(...s.rings[0].map(p => p[0])), Math.max(...s.rings[0].map(p => p[2])) - Math.min(...s.rings[0].map(p => p[2])));
-      if (s.type === 'WallSurface' && (s.rings[0].every(p => inBox(p, 0.35) || inTurret(p)) || (horiz < 1.0 && s.rings[0].every(p => inBox(p, 2.2))) || (s.rings[0].every(p => inBox(p, 1.3)) && (Math.min(...ys) >= 12 || Math.max(...ys) > 25)))) continue;
-    }
-    if (s.type === 'RoofSurface') {
-      const r = s.rings[0], inTurretZone = r.every(p => { const dx = p[0] - CX, dz = p[2] - CZ, lx = dx * E1[0] + dz * E1[1], lz = dx * E2[0] + dz * E2[1]; return lx > -4.9 && lx < 2.3 && lz > -9.9 && lz < -3.7; });
-      if (Math.min(...ys) < 29 && !(inTurretZone && Math.min(...ys) > 12)) surfaces.push(s);
-      continue;
-    }
-    if (Math.min(...ys) >= 29.9) continue;
-    if (Math.max(...ys) <= BASE_TOP + 0.05) { surfaces.push(s); continue; }
-    const r = clipBelow(s.rings[0], BASE_TOP);
-    if (r.length >= 3) surfaces.push({type: s.type, rings: [r, ...s.rings.slice(1).map(h => clipBelow(h, BASE_TOP)).filter(h => h.length >= 3)]});
+/** White-painted window: `lights` tall lights of small panes in a stone frame whose blocks run in and out of the brick. */
+function churchWindow(b: BuildingTools, F: FR, w: GothicWindow, lights = 3) {
+  const r = w.w / 2, round = !!w.arch, spring = round ? w.top - r : w.top, l = w.w / lights;
+  for (let i = 1; i < lights; i++) slab(b, F.f, w.t - r + i * l, w.y, 0.17, spring - w.y, 0.16, SASH, -0.25, 'post');
+  for (let y = w.y + 0.62; y < w.top - 0.3; y += 0.62) {
+    const half = y > spring ? Math.sqrt(Math.max(0, r * r - (y - spring) ** 2)) : r;
+    glazingBar(b, F, [[w.t - half, y], [w.t + half, y]], 0.06, -0.2);
   }
-  const shell = {...(source as never as {nativeRing: number[][]}), surfaces};
-  addShell(b, shell as never, {wall: 'brick', roof: 'slate'});
-  (b as {mark?: (n: string) => void}).mark?.('shell');
-
-  addNaveWindows(b, shell as never);
-  buildTower(b);
+  for (let i = 0; i < lights; i++) for (const k of [1 / 3, 2 / 3]) glazingBar(b, F, [[w.t - r + (i + k) * l, w.y], [w.t - r + (i + k) * l, spring + (round ? r * 0.35 : 0)]], 0.05, -0.19);
+  if (round) {
+    // each mullion parts in two at the spring and runs on with the curve of the arch, as Gothic tracery does
+    for (let i = 1; i < lights; i++) for (const s of [-1, 1]) {
+      const from = w.t - r + i * l, pts: Pt[] = [];
+      for (let k = 0; k <= 12; k++) {
+        const a = k / 12 * Math.PI / 2, p: Pt = [from + s * r * (1 - Math.cos(a)), spring + r * Math.sin(a)];
+        if ((p[0] - w.t) ** 2 + (p[1] - spring) ** 2 > r * r) break;
+        pts.push(p);
+      }
+      if (pts.length > 1) glazingBar(b, F, pts, 0.13, -0.12);
+    }
+    archBand(b, F.f, w.t, spring, r, r + 0.34, 0.1, PALE, 0, 10);
+  } else {
+    for (let i = 0; i < lights; i++) for (const s of [-1, 1]) { // small round heads in the square frame
+      const c = w.t - r + (i + 0.5) * l, h = l / 2;
+      addPolys(b, F.f, [{pts: (s > 0 ? [[c + h, w.top - 0.42, -0.17], [c + h, w.top, -0.17], [c, w.top, -0.17], [c + h * 0.7, w.top - 0.14, -0.17]] : [[c - h, w.top - 0.42, -0.17], [c - h * 0.7, w.top - 0.14, -0.17], [c, w.top, -0.17], [c - h, w.top, -0.17]]) as P3[]}], SASH);
+    }
+    slab(b, F.f, w.t, w.top, w.w + 0.68, 0.36, 0.1, PALE, 0, true);
+  }
+  const n = Math.round((spring - w.y) / 0.62), step = (spring - w.y) / n;
+  for (const s of [-1, 1]) {
+    slab(b, F.f, w.t + s * (r + 0.17), w.y, 0.34, spring - w.y, 0.1, PALE, 0, s > 0 ? 'right' : 'left');
+    for (let i = 0; i < n; i += 2) slab(b, F.f, w.t + s * (r + 0.47), w.y + i * step, 0.28, step, 0.09, PALE, 0, true);
+  }
+  slab(b, F.f, w.t, w.y - 0.3, w.w + 1, 0.3, 0.2, PALE, 0, true);
 }
 
-/**
- * Tall aisle window as photographed on the east side: rectangular head, fine white lattice (about 5 lights wide, one pane
- * every ~0.5 m), thick stone surround of alternating quoin blocks. Sill sits at 40% and head at 92% of the eaves height.
- */
-function zkWindow(b: BuildingTools, w: Wall, t: number, y: number, wd: number, h: number) {
-  onWall(b, w, t, y - 0.25, wd + 0.8, 0.25, 0.22, 'stone', 0); // sill
-  onWall(b, w, t, y + h, wd + 0.8, 0.28, 0.2, 'stone', 0); // lintel
-  onWall(b, w, t, y, wd, h, 0.06, 'glass', 0.02, 'pane');
-  const rows = Math.max(3, Math.round(h / 0.5));
-  for (let k = 1; k < rows; k++) onWall(b, w, t, y + h * k / rows - 0.02, wd, 0.04, 0.09, 'frame', 0.02);
-  const cols = Math.max(3, Math.round(wd / 0.5));
-  for (let k = 0; k <= cols; k++) onWall(b, w, t - wd / 2 + 0.025 + (wd - 0.05) * k / cols, y, 0.05, h, 0.09, 'frame', 0.02);
-  for (const sgn of [-1, 1]) for (let q = 0, yy = y - 0.1; yy < y + h + 0.1; q++, yy += 0.6) {
-    const ex = q % 2 ? 0.22 : 0;
-    onWall(b, w, t + sgn * (wd / 2 + 0.17 + ex / 2), yy, 0.34 + ex, 0.56, 0.16, 'stone', 0);
-  }
+/** Buttress: a wider foot under a stone slope, a pale band, a stone cornice and a barrel-shaped cap. */
+function buttress(b: BuildingTools, F: FR, t: number, w: number, top = 9.15, d = 1.38, foot = true) {
+  const f = F.f;
+  if (foot) { slab(b, f, t, 0, w + 0.16, 1.1, d + 0.16, PALE); slab(b, f, t, 1.1, w + 0.1, 2.9, d + 0.12, BRICK); }
+  poly(b, f, t, 4, [[-w / 2 - 0.1, 0], [w / 2 + 0.1, 0], [w / 2, 0.45], [-w / 2, 0.45]], d + 0.14, PALE);
+  slab(b, f, t, 4.4, w, top - 4.4, d, BRICK, 0, 'post');
+  slab(b, f, t, top - 1, w + 0.14, 0.28, d + 0.08, PALE);
+  slab(b, f, t, top, w + 0.24, 0.26, d + 0.12, PALE);
+  slab(b, f, t, top + 0.26, w + 0.6, 0.3, d + 0.32, PALE);
+  const h = w / 2 + 0.3, arc = Array.from({length: 7}, (_, i): Pt => { const u = 1 - i / 3; return [u * h, 0.5 * (1 - u * u)]; });
+  poly(b, f, t, top + 0.56, arc, d + 0.32, LEAD);
 }
 
-/** Large pointed window with stone surround, mullions and a tracery head (transept / end-gable window). */
-function pointedWindow(b: BuildingTools, w: Wall, t: number, y: number, wd: number, h: number) {
-  const rise = wd * 0.8, r0 = h - rise;
-  const outline = (grow: number) => {
-    const s = new T.Shape(), hw = wd / 2 + grow;
-    s.moveTo(-hw, 0); s.lineTo(hw, 0); s.lineTo(hw, r0);
-    s.quadraticCurveTo(hw, r0 + rise * 0.75 + grow, 0, h + grow);
-    s.quadraticCurveTo(-hw, r0 + rise * 0.75 + grow, -hw, r0); s.lineTo(-hw, 0);
-    return s;
-  };
-  const place = (g: T.BufferGeometry, colour: string, out: number, tag?: string) => {
-    g.rotateY(Math.atan2(w.n[0], w.n[1]));
-    const p = wallPoint(w, t, out);
-    g.translate(p[0], w.base + y, p[1]);
-    if (tag) g.userData.tag = tag;
-    b.add(g, colour as never);
-  };
-  place(new T.ExtrudeGeometry(outline(0.3), {depth: 0.12, bevelEnabled: false, curveSegments: 8}), 'stone', 0);
-  place(new T.ExtrudeGeometry(outline(0), {depth: 0.1, bevelEnabled: false, curveSegments: 8}), 'glass', 0.1, 'pane');
-  const cols = Math.max(4, Math.round(wd / 0.55));
-  for (let k = 1; k < cols; k++) onWall(b, w, t - wd / 2 + wd * k / cols, y, 0.05, r0 + rise * 0.55, 0.1, 'frame', 0.1);
-  const rows = Math.round(r0 / 0.55);
-  for (let k = 1; k < rows; k++) onWall(b, w, t, y + r0 * k / rows, wd, 0.04, 0.1, 'frame', 0.1);
-  onWall(b, w, t, y + r0, wd, 0.07, 0.1, 'frame', 0.1);
+/** Stone attic over a tall window: pediment, open balustrade between two posts, balls on the posts. */
+function attic(b: BuildingTools, F: FR, t: number, y: number) {
+  const f = F.f, h = 2.05, deep = 0.4;
+  slab(b, f, t, y, 2 * h + 0.5, 0.26, 0.42, PALE);
+  poly(b, f, t, y + 0.26, [[-h - 0.2, 0], [h + 0.2, 0], [0, 0.72]], 0.36, PALE);
+  poly(b, f, t, y + 0.3, [[-h + 0.45, 0.06], [h - 0.45, 0.06], [0, 0.5]], 0.07, BRICK, 0.36);
+  const box = (dt: number, y0: number, w: number, hh: number, d = deep) => put(b, f, new T.BoxGeometry(w, hh, d).translate(0, hh / 2, 0), t + dt, y0, -deep / 2, PALE);
+  box(0, y + 0.26, 2 * h, 0.7);
+  box(0, y + 0.96, 2 * h - 0.02, 0.16, deep - 0.02);
+  for (const s of [-1, 1]) {
+    box(s * (h - 0.25), y + 1.12, 0.5, 1.02);
+    put(b, f, new T.SphereGeometry(0.24, 7, 5), t + s * (h - 0.25), y + 2.62, -deep / 2, PALE);
+  }
+  for (let i = 0; i < 5; i++) box((i - 2) * 0.62, y + 1.12, 0.22, 0.8, 0.22);
+  box(0, y + 1.92, 2 * h - 0.9, 0.2, deep - 0.04);
+  box(0, y + 2.12, 2 * h + 0.24, 0.2, deep + 0.2);
 }
 
-/** Dwarshuis: a brick dormer-gable flush with the aisle wall, stone cornice, scrolled pediment, one small window, slate flanks. */
-function dwarshuis(b: BuildingTools, w: Wall, t: number, eave: number) {
-  const hw = 1.75, y0 = eave - 0.2, y1 = eave + 2.9, apex = y1 + 1.15, depth = 2.2;
-  onWall(b, w, t, y0, 2 * hw, y1 - y0, depth, 'brick', -depth + 0.12);
-  onWall(b, w, t, y0, 2 * hw + 0.6, 0.35, 0.3, 'stone', 0);
-  const place = (g: T.BufferGeometry, colour: string, out: number) => {
-    g.rotateY(Math.atan2(w.n[0], w.n[1]));
-    const p = wallPoint(w, t, out);
-    g.translate(p[0], 0, p[1]);
-    b.add(g, colour as never);
-  };
-  const tri = new T.Shape(); tri.moveTo(-hw - 0.3, y1); tri.lineTo(hw + 0.3, y1); tri.lineTo(0, apex); tri.closePath();
-  place(new T.ExtrudeGeometry(tri, {depth: 0.3, bevelEnabled: false}), 'stone', 0.12);
-  const inner = new T.Shape(); inner.moveTo(-hw + 0.2, y1 + 0.1); inner.lineTo(hw - 0.2, y1 + 0.1); inner.lineTo(0, apex - 0.55); inner.closePath();
-  place(new T.ExtrudeGeometry(inner, {depth: 0.1, bevelEnabled: false}), 'brick', 0.42);
-  for (const sg of [-1, 1]) { // scroll ears stepping down to the eave
-    onWall(b, w, t + sg * (hw + 0.55), y0 + 0.35, 0.5, y1 - y0 - 0.2, 0.3, 'stone', 0.0);
-    onWall(b, w, t + sg * (hw + 0.55), y1 - 0.1, 0.62, 0.22, 0.34, 'stone', 0.0);
+type Side = {F: FR & {at: (v: number) => number}; square: number[]; tall: number[]; posts: number[]; /** low sheds stand against the foot of the middle bays */ sheds?: boolean};
+
+/** Long side: three square-headed and two tall bays between buttresses, the tall ones running up into a gable of their own. */
+function longSide(b: BuildingTools, {F, square, tall, posts, sheds}: Side) {
+  const L = F.len, wins = [
+    ...square.map(z => hole(F.at(z), 4.35, 2.5, 5.15)),
+    ...tall.map(z => arched(F.at(z), 4.35, 2.5, 8)),
+  ].sort((p, q) => p.t - q.t);
+  const pts: Pt[] = [[0, 0], [L, 0], [L, EAVES - 0.3]];
+  for (const z of [...tall].sort((p, q) => F.at(q) - F.at(p))) {
+    const t = F.at(z);
+    pts.push([t + 3.5, EAVES - 0.3], [t + 3.5, 10.9], [t + 3.05, 11.25], [t + 2.5, 12.3], [t + 2.05, 12.95], [t - 2.05, 12.95], [t - 2.5, 12.3], [t - 3.05, 11.25], [t - 3.5, 10.9], [t - 3.5, EAVES - 0.3]);
   }
-  {
-    const aw = 1.6, ah = 2.55, ar = aw / 2;
-    const sh = new T.Shape(); sh.moveTo(-aw / 2, 0); sh.lineTo(aw / 2, 0); sh.lineTo(aw / 2, ah - ar); sh.absarc(0, ah - ar, ar, 0, Math.PI, false); sh.closePath();
-    const sur = new T.Shape(); const gw = aw / 2 + 0.22; sur.moveTo(-gw, 0); sur.lineTo(gw, 0); sur.lineTo(gw, ah - ar); sur.absarc(0, ah - ar, gw, 0, Math.PI, false); sur.closePath();
-    for (const [shape, col, out, dp, tag] of [[sur, 'stone', 0.12, 0.1, ''], [sh, 'glass', 0.2, 0.06, 'pane']] as const) {
-      const g = new T.ExtrudeGeometry(shape, {depth: dp, bevelEnabled: false, curveSegments: 6});
-      g.rotateY(Math.atan2(w.n[0], w.n[1]));
-      const pp = wallPoint(w, t, out); g.translate(pp[0], y0 + 0.4, pp[1]);
-      if (tag) g.userData.tag = tag;
-      b.add(g, col as never);
+  pts.push([0, EAVES - 0.3]);
+  cutWall(b, F, pts, wins, BRICK);
+  for (const w of wins) churchWindow(b, F, w);
+  for (const z of tall) {
+    const t = F.at(z);
+    attic(b, F, t, 12.95);
+    for (const s of [-1, 1]) { // scrolls on the shoulders
+      put(b, F.f, new T.CylinderGeometry(0.42, 0.42, 0.42, 10).rotateX(Math.PI / 2), t + s * 3.12, 11.25, -0.02, PALE);
+      poly(b, F.f, t, 0, s > 0 ? [[2.75, 11.4], [3.1, 11.5], [2.62, 12.5], [2.25, 13], [2.05, 12.98]] : [[-2.05, 12.98], [-2.25, 13], [-2.62, 12.5], [-3.1, 11.5], [-2.75, 11.4]], 0.1, PALE);
     }
-    for (const x of [-0.4, 0, 0.4]) onWall(b, w, t + x, y0 + 0.4, 0.05, ah - ar, 0.1, 'frame', 0.2);
-    for (const yy of [0.7, 1.3, 1.9]) onWall(b, w, t, y0 + 0.4 + yy, aw, 0.04, 0.1, 'frame', 0.2);
+    slab(b, F.f, t - 2.4, 10.35, 1.5, 0.26, 0.08, PALE, 0, true); slab(b, F.f, t + 2.4, 10.35, 1.5, 0.26, 0.08, PALE, 0, true);
   }
-  const P = (tt: number, y: number, o: number) => [w.origin[0] + w.tangent[0] * tt + w.n[0] * o, y, w.origin[1] + w.tangent[1] * tt + w.n[1] * o];
-  facePoly(b, [P(t - hw - 0.3, y1, 0.42), P(t, apex, 0.42), P(t, apex, -depth), P(t - hw - 0.3, y1, -depth)], 'slate', [-w.tangent[0] * 0.5, 1, -w.tangent[1] * 0.5], 'roof');
-  facePoly(b, [P(t + hw + 0.3, y1, 0.42), P(t, apex, 0.42), P(t, apex, -depth), P(t + hw + 0.3, y1, -depth)], 'slate', [w.tangent[0] * 0.5, 1, w.tangent[1] * 0.5], 'roof');
+  // white gutter on small stone brackets between the tall bays
+  const cuts = tall.map(z => F.at(z)).sort((p, q) => p - q), runs: Pt[] = [];
+  let from = 0;
+  for (const t of cuts) { if (t - 3.5 > from + 0.5) runs.push([from, t - 3.5]); from = t + 3.5; }
+  if (L - from > 0.5) runs.push([from, L]);
+  for (const [p, q] of runs) {
+    slab(b, F.f, (p + q) / 2, EAVES - 0.3, q - p, 0.34, 0.8, TRIM, -0.38);
+    for (let i = 0, n = Math.round((q - p) / 1.1); i < n; i++) slab(b, F.f, p + (q - p) * (i + 0.5) / n, EAVES - 0.58, 0.22, 0.2, 0.18, PALE);
+  }
+  bands(b, F, [0.95], [], {h: 0.24, d: 0.12});
+  for (const z of posts) buttress(b, F, F.at(z), 1.28, 9.15, 1.38, !sheds || Math.abs(z + 2.35) > 7);
 }
 
-function addNaveWindows(b: BuildingTools, shell: {surfaces: Surface[]; nativeRing: number[][]}) {
-  const sides = new Map<number, {w: Wall; t: number; eave: number}[]>();
-  for (const w of wallsOf(shell)) {
-    const mx = w.origin[0] + w.tangent[0] * w.length / 2, mz = w.origin[1] + w.tangent[1] * w.length / 2;
-    if (Math.hypot(mx - CX, mz - CZ) < 7.5) continue; // tower shaft has its own windows
-    const top = Math.max(...w.poly.map(p => p[1]));
-    if (w.base > 0.5 || w.length < 2.6 || top < 7) continue;
-    const eave = Math.min(top, 10.4), wy = 0.4 * eave, h = 0.52 * eave;
-    const n = w.length >= 8 ? 2 : 1, wd = Math.min(2.6, w.length / n - 1.7);
-    if (wd < 1.0) continue;
-    for (let i = 0; i < n; i++) {
-      const t = w.length * (i + 0.5) / n;
-      if (wallTop(w, t - wd / 2 - 0.6) < wy + h + 0.4 || wallTop(w, t + wd / 2 + 0.6) < wy + h + 0.4) continue;
-      zkWindow(b, w, t, wy, wd, h);
-    }
-    const bearing = Math.round((Math.atan2(w.n[0], -w.n[1]) * 180 / Math.PI + 360) % 360);
-    if ((bearing === 119 && w.length >= 4.4 && eave >= 9.5) || (bearing === 299 && w.length >= 3 && eave >= 8.5)) { // west is inferred (mirror of the photographed east rhythm)
-      const list = sides.get(bearing) ?? [];
-      list.push({w, t: w.length / 2, eave});
-      sides.set(bearing, list);
-    }
-  }
-  // Low porches/annexes on the east side get an arched double door.
-  for (const w of wallsOf(shell)) {
-    const top = Math.max(...w.poly.map(p => p[1])), bearing = Math.round((Math.atan2(w.n[0], -w.n[1]) * 180 / Math.PI + 360) % 360);
-    if (w.base < 0.5 && bearing === 119 && top < 5 && w.length >= 4) archWindow(b, w, w.length / 2, 0, 1.5, Math.min(2.1, top - 0.35), {trim: 'stone', glass: 'dark', mullions: 1});
-  }
-  // Pointed traceried end-gable windows (inferred from the photographed transept window): north end wall and the nave's south gable.
-  for (const w of wallsOf(shell)) {
-    const top = Math.max(...w.poly.map(p => p[1])), bearing = Math.round((Math.atan2(w.n[0], -w.n[1]) * 180 / Math.PI + 360) % 360);
-    if (w.base > 0.5) continue;
-    if (bearing === 29 && w.length > 7 && top > 12) pointedWindow(b, w, w.length / 2, 3.2, 3.0, Math.min(8.2, top - 3.2 - 1.2));
-    if (bearing === 209 && w.length > 3.5 && w.length < 4.5 && top > 23) pointedWindow(b, w, w.length / 2, 14.5, 2.4, 7.5);
-  }
-  // dwarshuizen over every second bay of each long side, counted along the church axis
-  for (const list of sides.values()) {
-    list.sort((a, c) => (a.w.origin[0] + a.w.tangent[0] * a.t) - (c.w.origin[0] + c.w.tangent[0] * c.t));
-    list.forEach((e, i) => { if (i % 2 === 1) dwarshuis(b, e.w, e.t, e.eave); });
-  }
+/** Aisle and nave roofs: slates up from the eaves, a flat lead walk, the low wall of the nave with its white gutter, the steep nave roof. */
+function roofs(b: BuildingTools) {
+  const z0 = Z0 + 0.42, z1 = Z1 - 0.42, zt = 10.75; // the tower stands in the west aisle from here on
+  const aisle = (s: 1 | -1, end: number) => {
+    const at = (d: number) => RIDGE + s * d, wall = s > 0 ? X1 : X0, order = (p: Pt[]) => s > 0 ? p : p.reverse();
+    alongNave(b, order([[at(6.4), 9.7], [wall - s * 0.36, 9.7], [wall - s * 0.36, EAVES], [wall - s * 2.35, FLAT - 0.05], [at(6.4), FLAT - 0.05]]), z0, end, SLATE);
+    b.box((at(6.4) + wall - s * 2.35) / 2, FLAT - 0.04, (z0 + end) / 2, Math.abs(wall - s * 2.35 - at(6.4)), 0.12, end - z0 - 0.02, LEAD);
+    const n = Math.round((end - z0) / 3); // lead rolls across the walk
+    for (let i = 1; i < n; i++) b.box((at(6.5) + wall - s * 2.4) / 2, FLAT + 0.08, z0 + (end - z0) * i / n, Math.abs(wall - s * 2.4 - at(6.5)), 0.07, 0.1, LEAD);
+  };
+  aisle(1, z1); aisle(-1, zt);
+  b.box(RIDGE, 9.7, (z0 + z1) / 2, 12.7, 5.5, z1 - z0 - 0.04, BRICK);
+  b.box(RIDGE, 15.2, (z0 + z1) / 2, 13.5, 0.4, z1 - z0 - 0.02, TRIM);
+  alongNave(b, [[RIDGE - 6.65, 15.6], [RIDGE + 6.65, 15.6], [RIDGE, 24.2]], z0, z1, SLATE);
+  b.box(RIDGE, 24.08, (z0 + z1) / 2, 0.36, 0.2, z1 - z0 - 0.03, LEAD);
+}
+/** The slated roof behind a tall bay's gable, running back into the aisle roof. */
+function bayRoof(b: BuildingTools, z: number, s: 1 | -1) {
+  const wall = s > 0 ? X1 : X0, x0 = Math.min(wall - s * 0.4, wall - s * 3), prism = new T.Shape([[-3.45, 10], [3.45, 10], [3.45, 10.6], [2, FLAT + 0.02], [-2, FLAT + 0.02], [-3.45, 10.6]].map(p => new T.Vector2(p[0], p[1])));
+  b.add(new T.ExtrudeGeometry(prism, {depth: 2.6, bevelEnabled: false}).rotateY(Math.PI / 2), SLATE, x0, 0, z);
 }
 
-function buildTower(b: BuildingTools) {
-  const part = (g: T.BufferGeometry, c: Colour | string, lx: number, y: number, lz: number, a = 0) => {
-    // author in tower-local axes; a = extra local rotation
-    g.rotateY(a + ANG);
-    b.add(g, c as never, wx(lx, lz), y, wz(lx, lz));
-  };
-  const box = (lx: number, y: number, lz: number, w: number, h: number, d: number, c: string, a = 0) => {
-    const g = new T.BoxGeometry(w, h, d); g.translate(0, h / 2, 0); part(g, c, lx, y, lz, a);
-  };
-  const K = 1 / Math.cos(Math.PI / 8);
-  /** Octagonal prism (flats face the four cardinal local directions); r is the apothem. */
-  const oct = (r: number, h: number, y: number, c: string, rTop = r) => {
-    const g = new T.CylinderGeometry(rTop * K, r * K, h, 8, 1); g.rotateY(Math.PI / 8); g.translate(0, h / 2, 0); part(g, c, 0, y, 0);
-  };
-  const lathe = (pts: number[][], seg: number, y: number, c: string, rot = 0) => {
-    const g = new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), seg); g.rotateY(rot); part(g, c, 0, y, 0);
-  };
-  const cyl = (r: number, h: number, lx: number, y: number, lz: number, c: string, seg = 10) => {
-    const g = new T.CylinderGeometry(r, r, h, seg); g.translate(0, h / 2, 0); part(g, c, lx, y, lz);
-  };
-  const vase = (lx: number, y: number, lz: number, s: number) => {
-    box(lx, y, lz, 0.55 * s, 0.25 * s, 0.55 * s, 'white');
-    const body = new T.SphereGeometry(0.34 * s, 8, 6); body.scale(1, 1.25, 1); body.translate(0, 0.42 * s, 0); part(body, 'slate', lx, y + 0.25 * s, lz);
-    const fin = new T.ConeGeometry(0.13 * s, 0.4 * s, 6); fin.translate(0, 0.2 * s, 0); part(fin, 'gold', lx, y + 0.25 * s + 0.82 * s, lz);
-  };
-  /** Square balustrade ring: rail resting on short posts and a plinth. */
-  const ringBalustrade = (half: number, y: number, h: number, colour: string, pitch = 0.75) => {
-    box(0, y + h - 0.14, 0, 2 * half + 0.3, 0.14, 2 * half + 0.3, colour);
-    const n = Math.floor(2 * half / pitch);
-    for (const s of [-1, 1]) for (let i = 0; i <= n; i++) {
-      const t = -half + (2 * half) * i / n;
-      box(t, y, s * half, 0.16, h - 0.14, 0.16, colour);
-      box(s * half, y, t, 0.16, h - 0.14, 0.16, colour);
+/** End gable: nave front with great window and rose between cornices, the lower aisle front beside it with its own pediment. */
+function endGable(b: BuildingTools, F: FR & {at: (v: number) => number}, o: {rose: boolean; left: number; right: number}) {
+  const ax = F.at(RIDGE), pts: Pt[] = [[o.left, 0], [o.right, 0]], hw = 6.4, L = F.len;
+  // the outline from right to left over the top; an aisle front stands beside the nave where the wall goes on
+  const aisle = (s: 1 | -1): Pt[] => [[ax + s * (13.69 - 0.02), EAVES + 0.2], [ax + s * 13.1, 11.5], [ax + s * 11.3, 13.9], [ax + s * 11.3, 14.6], [ax + s * hw, 14.6]];
+  if (o.right > ax + hw + 1) pts.push(...aisle(1).map((p): Pt => [Math.min(p[0], L), p[1]])); else pts.push([o.right, 18.6]);
+  pts.push([ax + hw, 18.6], [ax + 1.25, 24.5], [ax - 1.25, 24.5]);
+  if (o.left < ax - hw - 1) pts.push([ax - hw, 18.6], ...aisle(-1).reverse().map((p): Pt => [Math.max(p[0], 0), p[1]])); else pts.push([o.left, 18.6 + 5.9 * Math.max(0, (o.left - ax + hw) / (hw - 1.25))]);
+  const clean = pts.filter((p, i) => i === 0 || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.05);
+  const great = arched(ax, 5.2, 3.7, 9), beside = [1, -1].map(s => ax + s * 9.4).filter(t => t > o.left + 2 && t < o.right - 2).map(t => arched(t, 4.6, 2.7, 8.2));
+  const doors = beside.filter(() => o.rose).map(w => arched(w.t, 0, 1.9, 3, {depth: 0.3, back: DARK}));
+  cutWall(b, F, clean, [great, ...beside, ...doors].sort((p, q) => p.t - q.t || p.y - q.y), BRICK);
+  churchWindow(b, F, great, 4);
+  for (const w of beside) { churchWindow(b, F, w); slab(b, F.f, w.t, 13.4, 3.9, 0.24, 0.4, PALE); poly(b, F.f, w.t, 13.64, [[-1.95, 0], [1.95, 0], [0, 0.75]], 0.36, PALE); slab(b, F.f, w.t - Math.sign(w.t - ax) * 0.55, 14.6, 5, 0.3, 0.5, PALE, -0.2); }
+  for (const d of doors) { archBand(b, F.f, d.t, d.top - 0.95, 0.95, 1.25, 0.12, PALE, 0, 8); for (const s of [-1, 1]) slab(b, F.f, d.t + s * 1.1, 0, 0.3, 2.05, 0.12, PALE, 0, s > 0 ? 'right' : 'left'); }
+  // cornices of the nave front, broken by the hood over the rose
+  const lo = Math.max(o.left, ax - hw), hi = Math.min(o.right, ax + hw), gap = o.rose ? 2.7 : 0;
+  for (const [p, q] of gap ? [[lo, ax - gap], [ax + gap, hi]] as Pt[] : [[lo, hi] as Pt]) { slab(b, F.f, (p + q) / 2, 18.25, q - p, 0.24, 0.3, PALE); slab(b, F.f, (p + q) / 2, 18.49, q - p, 0.24, 0.55, PALE); }
+  if (o.rose) {
+    const y = 17.2;
+    disc(b, F.f, ax, y, 1.95, 0.06, 'glass', 0, 24);
+    ringSlab(b, F.f, ax, y, 1.9, 2.3, 0.24, PALE, 0, 24);
+    archBand(b, F.f, ax, y, 2.3, 2.72, 0.5, PALE, 0, 14);
+    ringSlab(b, F.f, ax, y, 0.22, 0.4, 0.14, SASH, 0, 10);
+    for (let i = 0; i < 10; i++) {
+      const a = i * Math.PI / 5, d: Pt = [Math.cos(a), Math.sin(a)];
+      glazingBar(b, F, [[ax + 0.38 * d[0], y + 0.38 * d[1]], [ax + 1.2 * d[0], y + 1.2 * d[1]]], 0.1, 0.13);
+      ringSlab(b, F.f, ax + 1.5 * d[0], y + 1.5 * d[1], 0.3, 0.42, 0.13, SASH, 0, 8);
     }
-  };
-  /** Arched niche / window group extruded on face k (outward local normal at angle k*90 degrees). */
-  const archOn = (k: number, x: number, y: number, w: number, h: number, face: number, depth: number, c: string) => {
-    const s = new T.Shape();
-    s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - w / 2); s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false); s.closePath();
-    const g = new T.ExtrudeGeometry(s, {depth, bevelEnabled: false, curveSegments: 6});
-    g.translate(x, y, face); g.rotateY(k * Math.PI / 2); part(g, c, 0, 0, 0);
-  };
-
-  // ---- brick shaft details (measured from the frontal c.1900 print and the 2005/2024 photographs):
-  // stone string courses, corner quoins, and per face a pair of arched lights over a tall arched niche between two roundels.
-  box(0, 0, 0, 2 * HALF, 30.2, 2 * HALF, 'brick');
-  box(5.45, 0, 3.72, 1.7, 24.0, 2.05, 'brick'); // fills the 1.5 m gap between the nave's south gable and the shaft
-  box(-1.3, 0, -6.35, 3.2, 30.2, 3.3, 'brick'); // stair turret on the north face, as 3DBAG's walls show
-  box(0, 30.2, 0, 2 * HALF + 0.9, 0.6, 2 * HALF + 0.9, 'stone');
-  box(-1.3, 30.0, -6.35, 3.6, 0.3, 3.7, 'stone'); // turret cap
-  for (const y of [9.6, 17.4, 28.9]) box(0, y, 0, 2 * HALF + 0.14, 0.3, 2 * HALF + 0.14, 'stone');
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) for (let y = 0.4; y < 29; y += 1.2) {
-    const q = Math.round(y / 1.2) % 2;
-    const qw = 0.55 + q * 0.4, qd = 0.55 + (1 - q) * 0.4;
-    box(sx * (HALF - qw / 2 + 0.07), y, sz * (HALF - qd / 2 + 0.07), qw, 0.6, qd, 'stone');
+    // niche with a shell head near the top
+    for (const s of [-1, 1]) slab(b, F.f, ax + s * 0.86, 20.75, 0.4, 2.1, 0.26, PALE);
+    poly(b, F.f, ax, 20.85, [[-0.66, 0], [0.66, 0], ...Array.from({length: 7}, (_, i): Pt => [0.66 * Math.cos(Math.PI * i / 6), 1.75 + 0.66 * Math.sin(Math.PI * i / 6)])], 0.05, PALE);
+    archBand(b, F.f, ax, 22.6, 0.66, 1.06, 0.26, PALE, 0, 8);
   }
+  bands(b, F, [20.55], [{t: ax, w: 2.2, y: 20, top: 23}], {t0: Math.max(o.left, ax - 4.85), t1: Math.min(o.right, ax + 4.85), h: 0.22, d: 0.06});
+  bands(b, F, [0.95], doors.map(d => ({...d, w: 2.5})), {h: 0.24, d: 0.12, t0: o.left, t1: o.right});
+  // coping with balls, and the block on the top
+  for (const s of [-1, 1]) {
+    const foot: Pt = [ax + s * hw, 18.75], top: Pt = [ax + s * 1.2, 24.5], end = s < 0 ? o.left : o.right, k = Math.max(0, Math.min(1, s < 0 ? (end - foot[0]) / (top[0] - foot[0]) : (foot[0] - end) / (foot[0] - top[0])));
+    const q: Pt = [foot[0] + (top[0] - foot[0]) * k, foot[1] + (top[1] - foot[1]) * k], l = Math.hypot(top[0] - q[0], top[1] - q[1]);
+    put(b, F.f, new T.BoxGeometry(l, 0.24, 0.62).rotateZ(Math.atan2(top[1] - q[1], top[0] - q[0])), (q[0] + top[0]) / 2, (q[1] + top[1]) / 2, -0.12, PALE);
+    for (const u of [0.02, 0.36, 0.7]) if (u >= k) {
+      const x = foot[0] + (top[0] - foot[0]) * u, yy = foot[1] + (top[1] - foot[1]) * u;
+      put(b, F.f, new T.BoxGeometry(0.55, 0.6, 0.6), x, yy + 0.2, -0.12, PALE); put(b, F.f, new T.SphereGeometry(0.26, 7, 5), x, yy + 0.72, -0.12, PALE);
+    }
+  }
+  put(b, F.f, new T.BoxGeometry(2, 1.5, 0.7), ax, 24.75, -0.15, PALE);
+  put(b, F.f, new T.BoxGeometry(2.7, 0.35, 1.1), ax, 25.65, -0.15, LEAD);
+  put(b, F.f, new T.SphereGeometry(0.34, 8, 6), ax, 26.1, -0.15, PALE);
+}
+
+/** Low white house against the church, and the low sheds along the alley. */
+function annexes(b: BuildingTools) {
+  const x0 = X1 - 0.2, x1 = 15.08, z0 = -14.99, z1 = -9.47, zc = (z0 + z1) / 2, xc = (11.3 + x1) / 2, h = 4.25;
+  b.box((x0 + x1) / 2, 0, zc, x1 - x0, h, z1 - z0, SASH);
+  b.box((x0 + x1) / 2 + 0.1, 0, zc, x1 - x0 + 0.1, 0.5, z1 - z0 + 0.16, PALE);
+  b.box((x0 + x1) / 2 + 0.12, h, zc, x1 - x0 + 0.24, 0.26, z1 - z0 + 0.5, SASH);
+  const roof = new T.ConeGeometry(Math.SQRT1_2, 2.9, 4, 1).rotateY(Math.PI / 4).scale(x1 - 11.3 + 0.5, 1, z1 - z0 + 0.4);
+  b.add(roof, SLATE, xc, h + 0.26 + 1.45, zc);
+  const E = skin([x1 - SKIN, z1], [x1 - SKIN, z0]), S = skin([11.3, z1 - SKIN], [x1, z1 - SKIN]);
+  for (const t of [2.1, 4.2]) { slab(b, E.f, t, 1.75, 1.05, 2, 0.08, IRON); for (const y of [2, 3.4]) slab(b, E.f, t + 0.6, y, 0.3, 0.08, 0.1, IRON); }
+  slab(b, S.f, 2.6, 1.75, 1, 2, 0.08, IRON);
+  // sheds: brick with a lead lean-to roof, wide black doors under wire-glass lights
+  const w0 = -18.81, za = -9.76, zb = 4.96, W = skin([w0 + SKIN, za], [w0 + SKIN, zb]);
+  b.box((w0 + X0) / 2 + 0.2, 0, (za + zb) / 2, X0 - w0 + 0.4, 3.45, zb - za, BRICK);
+  b.add(new T.ExtrudeGeometry(new T.Shape([[w0 - 0.12, 3.45], [X0 + 0.2, 3.45], [X0 + 0.2, 4.05], [w0 - 0.12, 3.6]].map(p => new T.Vector2(p[0], p[1]))), {depth: zb - za + 0.1, bevelEnabled: false}), LEAD, 0, 0, za - 0.05);
+  for (const [t, w] of [[3.6, 1], [5.6, 2.5], [10.4, 2.5]] as const) {
+    slab(b, W.f, t, 0.1, w + 0.3, 3.2, 0.05, SASH); slab(b, W.f, t, 0.1, w, 2.15, 0.1, IRON);
+    slab(b, W.f, t, 2.42, w, 0.72, 0.09, DARK); slab(b, W.f, t, 2.3, w + 0.3, 0.12, 0.16, SASH);
+    if (w > 2) slab(b, W.f, t, 2.42, 0.1, 0.72, 0.13, SASH);
+  }
+  // sunken yard under the tall window near the tower: low wall and iron railing, two old stone tablets above it
+  const y0 = X1, y1 = 11.19, zs = 5.06, ze = 10.14;
+  b.box((y0 + y1) / 2, 0, (zs + ze) / 2, y1 - y0, 0.45, ze - zs, BRICK);
+  b.box((y0 + y1) / 2 + 0.03, 0.45, (zs + ze) / 2, y1 - y0 + 0.1, 0.14, ze - zs, PALE);
+  for (const y of [0.85, 1.55]) b.box(y1 - 0.12, y, (zs + ze) / 2, 0.06, 0.06, ze - zs, IRON);
+  for (let i = 0; i <= 17; i++) b.box(y1 - 0.12, 0.59, zs + 0.06 + (ze - zs - 0.12) * i / 17, 0.05, 1.15, 0.05, IRON);
+  const Y = skin([X1 - SKIN, ze], [X1 - SKIN, zs]);
+  for (const t of [1.8, 2.9]) { slab(b, Y.f, t, 2.75, 0.75, 0.5, 0.1, PALE); slab(b, Y.f, t, 3.25, 0.42, 0.5, 0.12, PALE); }
+}
+
+/** The tower: brick to 30 m, stone stage with a free column at each corner, clocks of 1614, lead lantern with the open belfry. */
+function tower(b0: BuildingTools) {
+  const CX = -14.1, CZ = 15.45, H = 4.78;
+  const at = (add: BuildingTools['add']): BuildingTools['add'] => (g, c, x = 0, y = 0, z = 0, a = 0) => add(g, c, x + CX, y, z + CZ, a);
+  const b = {...b0, add: at(b0.add), box: (x: number, y: number, z: number, w: number, h: number, d: number, c: Col, a = 0) => b0.box(x + CX, y, z + CZ, w, h, d, c, a)} as BuildingTools;
+  const i = H - SKIN, corners: Pt[] = [[-i, i], [i, i], [i, -i], [-i, -i]];
+  b.box(0, 0, 0, 2 * i, 30.1, 2 * i, BRICK);
   for (let k = 0; k < 4; k++) {
-    const face = HALF + 0.02;
-    // tall arched niche, flanking roundels, two arched lights above
-    archOn(k, 0, 19.9, 2.5, 4.9, face, 0.14, 'stone');
-    archOn(k, 0, 20.0, 1.9, 4.3, face + 0.13, 0.05, 'dark');
-    for (const sx of [-1, 1]) {
-      const g = new T.CylinderGeometry(0.55, 0.55, 0.14, 14); g.rotateX(Math.PI / 2); g.translate(sx * 2.7, 27.5, face + 0.07); g.rotateY(k * Math.PI / 2); part(g, 'stone', 0, 0, 0);
+    const F = skin(corners[k], corners[(k + 1) % 4], true, true), m = F.len / 2, f = F.f, door = k === 0 || k === 3;
+    const blind = [arched(m, 12.3, 1.9, 4.1, {back: PALE}), arched(m, 18.95, 2, 5.4, {back: PALE}), ...[-1, 1].map(s => arched(m + s * 0.72, 24.85, 0.95, 2.6, {back: DARK, depth: 0.3}))];
+    const panels = [-1, 1].flatMap(s => [hole(m + s * 3.1, 12.3, 1, 4.6, {back: BRICK, depth: 0.14}), hole(m + s * 3.1, 18.95, 1, 4.6, {back: BRICK, depth: 0.14}), hole(m + s * 3.1, 24.6, 0.75, 1.2, {back: DARK})]);
+    const low = door ? [arched(m, 0, 1.7, 3.1, {back: DARK, depth: 0.3}), hole(m, 8.2, 0.35, 1.2, {back: DARK})] : [];
+    cutWall(b, F, [[0, 0], [F.len, 0], [F.len, 30], [0, 30]], [...blind, ...panels, ...low], BRICK);
+    if (door) {
+      archBand(b, f, m, 3.6, 1.25, 1.7, 0.16, PALE, 0, 12);
+      for (const s of [-1, 1]) for (let y = 0, q = 0; y < 3.5; y += 0.6, q++) slab(b, f, m + s * (1.4 + (q % 2) * 0.1), y, 0.6 + (q % 2) * 0.2, 0.6, 0.16, PALE, 0, true);
+      archBand(b, f, m, 2.25, 0.85, 1.1, 0.12, PALE, 0, 8);
+      slab(b, f, m, 0, 1.5, 2.15, 0.06, IRON, -0.3);
+      ringSlab(b, f, m, 4.1, 0.4, 0.62, 0.14, PALE, 0, 12); disc(b, f, m, 4.1, 0.42, 0.05, IRON, 0, 10);
+      slab(b, f, m, 7.95, 0.9, 0.25, 0.14, PALE);
     }
-    for (const sx of [-0.62, 0.62]) { archOn(k, sx, 25.2, 1.0, 2.5, face, 0.14, 'stone'); archOn(k, sx, 25.3, 0.7, 2.2, face + 0.13, 0.05, 'dark'); }
-    // upper brick-faced zone: three-light window group (west/south free faces carry it in the photos)
-    for (const sx of [-1.25, 0, 1.25]) { archOn(k, sx, 12.0, 1.0, 3.6, face, 0.1, 'stone'); archOn(k, sx, 12.1, 0.72, 3.3, face + 0.09, 0.05, 'glass'); }
+    for (const w of blind.slice(0, 2)) { archBand(b, f, m, w.top - w.w / 2, w.w / 2, w.w / 2 + 0.28, 0.1, PALE, 0, 8); for (const s of [-1, 1]) slab(b, f, m + s * (w.w / 2 + 0.14), w.y, 0.28, w.top - w.w / 2 - w.y, 0.1, PALE, 0, s > 0 ? 'right' : 'left'); }
+    for (const w of blind.slice(2)) { archBand(b, f, w.t, w.top - w.w / 2, w.w / 2, w.w / 2 + 0.2, 0.12, PALE, 0, 7); for (const s of [-1, 1]) slab(b, f, w.t + s * 0.575, w.y, 0.2, w.top - w.w / 2 - w.y, 0.12, PALE, 0, true); }
+    archBand(b, f, m, 26.85, 1.95, 2.3, 0.12, PALE, 0, 12);
+    for (const s of [-1, 1]) { ringSlab(b, f, m + s * 3.1, 27.75, 0.42, 0.85, 0.14, PALE, 0, 14); slab(b, f, m + s * 3.1, 24.35, 1.1, 0.25, 0.12, PALE); }
+    for (const [y, h, d] of [[9.75, 0.35, 0.22], [11.85, 0.25, 0.1], [17.45, 0.3, 0.12], [18.4, 0.35, 0.2]]) slab(b, f, m, y, F.len + 2 * d - 0.02, h, d, PALE);
+    for (const [e, s] of [[0, 1], [F.len, -1]] as const) for (let y = 0.02, q = k % 2; y < 28.6; y += 0.95, q++) if (Math.abs(y - 9.7) > 0.5) slab(b, f, e + s * (0.4 + (q % 2) * 0.17), y, 0.8 + (q % 2) * 0.34, 0.5, 0.09, PALE, 0, true);
+    // cornice under the gallery: architrave, brick frieze with stone consoles, moulding
+    slab(b, f, m, 28.75, F.len + 0.3, 0.3, 0.16, PALE);
+    for (const u of [-4.4, -1.5, 1.5, 4.4]) slab(b, f, m + u, 29.05, 0.62, 0.95, 0.5, PALE);
+    // shallow niche between two pairs of pilasters on the stone stage, balustrade in front
+    const S = skin([corners[k][0] * 3.32 / i, corners[k][1] * 3.32 / i], [corners[(k + 1) % 4][0] * 3.32 / i, corners[(k + 1) % 4][1] * 3.32 / i]), c = S.len / 2;
+    poly(b, S.f, c, 32.1, [[-1.05, 0], [1.05, 0], ...Array.from({length: 9}, (_, j): Pt => [1.05 * Math.cos(Math.PI * j / 8), 3.4 + 1.05 * Math.sin(Math.PI * j / 8)])], 0.04, PALE);
+    archBand(b, S.f, c, 35.5, 1.05, 1.32, 0.16, CREAM, 0, 8);
+    for (const s of [-1, 1]) {
+      slab(b, S.f, c + s * 1.19, 32.1, 0.27, 3.4, 0.16, CREAM, 0, true);
+      slab(b, S.f, c + s * 1.98, 30.7, 1, 6.3, 0.24, CREAM); slab(b, S.f, c + s * 1.98, 36.4, 1.14, 0.45, 0.34, CREAM);
+      slab(b, S.f, c + s * 1.98, 30.7, 1.14, 1.1, 0.34, CREAM);
+    }
+    const G = (H + 0.05) - (3.32 + SKIN); // gallery front
+    for (const [y, h, d] of [[30.7, 0.18, 0.3], [31.6, 0.18, 0.34]]) put(b, S.f, new T.BoxGeometry(5.2, h, d).translate(0, h / 2, 0), c, y, G, CREAM);
+    for (let j = 0; j < 9; j++) put(b, S.f, new T.BoxGeometry(j % 8 ? 0.17 : 0.4, 0.72, j % 8 ? 0.17 : 0.32), c - 2.4 + j * 0.6, 31.24, G, CREAM);
+    // clock of the year 1614 in a stone frame under a small pediment
+    const K = skin([corners[k][0] * 2.95 / i, corners[k][1] * 2.95 / i], [corners[(k + 1) % 4][0] * 2.95 / i, corners[(k + 1) % 4][1] * 2.95 / i]), q = K.len / 2, face = 0.55;
+    slab(b, K.f, q, 38.9, 3.1, 4.35, face, CREAM, -0.6);
+    slab(b, K.f, q, 38.9, 3.1, 0.3, face + 0.15, PALE); slab(b, K.f, q, 42.05, 3.1, 0.2, 0.14, PALE); slab(b, K.f, q, 43.1, 3.3, 0.22, 0.4, PALE);
+    slab(b, K.f, q, 39.45, 2.4, 2.45, 0.08, RED, 0); slab(b, K.f, q, 42.32, 2.2, 0.72, 0.08, RED, 0);
+    letters(b, K.f, '1614', q, 42.42, 0.08, 0.075, 0.04, GILT);
+    poly(b, K.f, q, 43.32, [[-1.55, 0], [1.55, 0], [0, 0.85]], 0.3, PALE, -0.2);
+    for (let h = 0; h < 12; h++) { const a = h * Math.PI / 6; put(b, K.f, new T.BoxGeometry(0.13, 0.36, 0.05).rotateZ(-a), q + 0.92 * Math.sin(a), 40.67 + 0.92 * Math.cos(a), 0.11, GILT); }
+    ringSlab(b, K.f, q, 40.67, 0.62, 0.68, 0.11, GILT, 0, 16);
+    for (const [a, l] of [[-0.75, 0.75], [2.0, 0.5]]) put(b, K.f, new T.BoxGeometry(0.09, l, 0.05).translate(0, l / 2, 0).rotateZ(-a), q, 40.67, 0.15, GILT);
   }
-
-  // ---- stage 1 (30.8 .. 38.5): cream stone, free corner columns, blind arched niches, balustrade at its foot
-  const S1 = 30.8;
-  box(0, S1, 0, 7.3, 7.7, 7.3, 'white');
-  ringBalustrade(HALF - 0.1, S1, 1.05, 'white', 0.8);
-  for (let k = 0; k < 4; k++) archOn(k, 0, S1 + 1.7, 2.5, 4.9, 3.65, 0.18, 'stone');
+  // gallery floor and stone stage
+  b.box(0, 30, 0, 2 * H + 0.8, 0.35, 2 * H + 0.8, PALE); b.box(0, 30.35, 0, 2 * H + 1.2, 0.35, 2 * H + 1.2, PALE);
+  column(b, cutSquare(3.67, 2.6), 30.7, 6.4, CREAM);
+  column(b, cutSquare(3.95, 2.75), 37.1, 0.75, CREAM); column(b, cutSquare(4.35, 2.95), 37.85, 0.6, PALE);
+  column(b, cutSquare(3.6, 2.5), 38.45, 0.95, CREAM);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const lx = sx * 3.85, lz = sz * 3.85;
-    box(lx, S1 + 1.0, lz, 1.2, 0.4, 1.2, 'stone');
-    cyl(0.5, 5.2, lx, S1 + 1.4, lz, 'white', 12);
-    box(lx, S1 + 6.6, lz, 1.25, 0.45, 1.25, 'stone');
-    box(lx, S1 + 7.05, lz, 1.5, 0.3, 1.5, 'stone');
+    const x = sx * 3.95, z = sz * 3.95;
+    b.box(x, 30.7, z, 1.2, 0.95, 1.2, CREAM); b.box(x, 31.65, z, 1.3, 0.18, 1.3, PALE);
+    b.add(new T.CylinderGeometry(0.42, 0.5, 4.75, 12, 1, true), CREAM, x, 34.2, z);
+    b.box(x, 36.55, z, 1.15, 0.55, 1.15, PALE); b.box(x, 37.12, z, 1.3, 0.72, 1.3, CREAM); b.box(x, 37.86, z, 1.8, 0.65, 1.8, PALE);
+    b.box(x - sx * 0.75, 37.14, z - sz * 0.75, 1.1, 0.7, 1.1, CREAM, Math.PI / 4); b.box(x - sx * 0.7, 37.88, z - sz * 0.7, 1.5, 0.46, 1.5, PALE, Math.PI / 4);
+    b.box(x, 38.44, z, 1.05, 1.15, 1.05, CREAM); b.box(x, 39.59, z, 1.25, 0.18, 1.25, PALE); b.box(x - sx * 0.9, 38.42, z - sz * 0.9, 1.7, 0.95, 0.5, CREAM, sx * sz * Math.PI / 4);
+    b.add(new T.SphereGeometry(0.32, 7, 5).scale(1, 1.2, 1), LEAD, x, 40.1, z); b.add(new T.ConeGeometry(0.12, 0.5, 5), GILT, x, 40.65, z);
   }
-  box(0, 37.35, 0, 8.7, 0.6, 8.7, 'stone');
-  box(0, 37.95, 0, 9.4, 0.55, 9.4, 'stone');
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) vase(sx * 3.95, 38.5, sz * 3.95, 1.1);
-  { // lead slope stepping in to the clock stage
-    const g = new T.CylinderGeometry(3.3 * K * 0.92, 4.5 * Math.SQRT2 * 0.95, 0.9, 4, 1); g.rotateY(Math.PI / 4); g.translate(0, 0.45, 0); part(g, 'slate', 0, 38.5, 0);
-  }
-
-  // ---- clock stage (39.4 .. 43.4): octagon, four red dials with gilt rings, pediments
-  oct(3.2, 4.0, 39.4, 'white');
-  for (let k = 0; k < 4; k++) {
-    const a = k * Math.PI / 2, nx = Math.sin(a), nz = Math.cos(a), r = 3.2, yc = 41.2;
-    const dial = new T.CylinderGeometry(1.1, 1.1, 0.14, 24); dial.rotateX(Math.PI / 2); dial.translate(0, yc, r + 0.1); dial.rotateY(a); part(dial, 'red', 0, 0, 0);
-    const ring = new T.CylinderGeometry(1.28, 1.28, 0.12, 24); ring.rotateX(Math.PI / 2); ring.translate(0, yc, r + 0.05); ring.rotateY(a); part(ring, 'gold', 0, 0, 0);
-    for (let i = 0; i < 12; i++) {
-      const th = i * Math.PI / 6, u = 0.9 * Math.sin(th), v = 0.9 * Math.cos(th);
-      const tick = new T.BoxGeometry(0.14, 0.22, 0.08); tick.translate(u, yc + v, 0); tick.rotateY(a); tick.translate(nx * (r + 0.2), 0, nz * (r + 0.2)); part(tick, 'gold', 0, 0, 0);
-    }
-    const hand = new T.BoxGeometry(0.1, 0.8, 0.08); hand.translate(0, 0.35, 0); hand.rotateZ(-0.5); hand.translate(0, yc, 0); hand.rotateY(a); hand.translate(nx * (r + 0.22), 0, nz * (r + 0.22)); part(hand, 'gold', 0, 0, 0);
-    const hand2 = new T.BoxGeometry(0.1, 0.6, 0.08); hand2.translate(0, 0.25, 0); hand2.rotateZ(1.7); hand2.translate(0, yc, 0); hand2.rotateY(a); hand2.translate(nx * (r + 0.22), 0, nz * (r + 0.22)); part(hand2, 'gold', 0, 0, 0);
-    const ped = new T.Shape(); ped.moveTo(-1.7, 0); ped.lineTo(1.7, 0); ped.lineTo(0, 1.0); ped.closePath();
-    const pg = new T.ExtrudeGeometry(ped, {depth: 0.5, bevelEnabled: false}); pg.translate(0, 42.45, r - 0.05); pg.rotateY(a); part(pg, 'stone', 0, 0, 0);
-    const entab = new T.BoxGeometry(3.9, 0.3, 0.7); entab.translate(0, 42.2, r + 0.2); entab.rotateY(a); part(entab, 'stone', 0, 0, 0);
-  }
-  oct(3.55, 0.5, 43.3, 'stone');
-
-  // ---- lead octagon (43.8 .. 47.1), panelled
-  oct(2.8, 3.3, 43.8, 'slate');
-  oct(3.2, 0.5, 47.1, 'stone');
-  for (let k = 0; k < 4; k++) {
-    const a = k * Math.PI / 2, nx = Math.sin(a), nz = Math.cos(a);
-    const g = new T.BoxGeometry(1.8, 2.2, 0.12); g.translate(0, 44.2 + 1.1, 0); g.rotateY(a); g.translate(nx * 2.84, 0, nz * 2.84); part(g, 'stone', 0, 0, 0);
-    const g2 = new T.BoxGeometry(1.5, 1.9, 0.1); g2.translate(0, 44.35 + 0.95, 0); g2.rotateY(a); g2.translate(nx * 2.9, 0, nz * 2.9); part(g2, 'slate', 0, 0, 0);
-  }
-  // ---- octagonal balustrade (47.6 .. 48.5), then the open belfry (48.5 .. 55.0)
-  {
-    const rr = 3.0 * K;
-    const g = new T.CylinderGeometry(rr, rr, 0.16, 8); g.rotateY(Math.PI / 8); g.translate(0, 47.6 + 0.84, 0); part(g, 'stone', 0, 0, 0);
-    for (let i = 0; i < 24; i++) {
-      const th = Math.PI / 8 + i * Math.PI / 12;
-      box(2.85 * K * Math.sin(th) * 0.97, 47.6, 2.85 * K * Math.cos(th) * 0.97, 0.17, 0.84, 0.17, 'white');
-    }
-  }
-  oct(2.4, 6.5, 48.5, 'slate');
+  // lead lantern
+  column(b, octagon(3.3), 39.4, 0.6, LEAD); column(b, octagon(3), 40, 7.4, LEAD);
   for (let k = 0; k < 8; k++) {
-    const a = k * Math.PI / 4, w = 1.1, h = 3.7;
-    const s = new T.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - w / 2); s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false); s.closePath();
-    const fr = new T.ExtrudeGeometry(s, {depth: 0.14, bevelEnabled: false, curveSegments: 6}); fr.scale(1.28, 1, 1); fr.translate(0, 49.7, 2.4); fr.rotateY(a); part(fr, 'stone', 0, 0, 0);
-    const op = new T.ExtrudeGeometry(s, {depth: 0.12, bevelEnabled: false, curveSegments: 6}); op.translate(0, 49.7, 2.4 + 0.1); op.rotateY(a); part(op, 'dark', 0, 0, 0);
-    const bell = new T.ConeGeometry(0.3, 0.65, 8); bell.translate(0, 51.0, 2.25); bell.rotateY(a); part(bell, 'bronze', 0, 0, 0);
+    const a = k * Math.PI / 4, on = (g: T.BufferGeometry, y: number, r: number, c: Col) => b.add(g.translate(0, y, r).rotateY(a), c);
+    on(new T.BoxGeometry(1.7, 2, 0.1), 45.6, 3.02, LEAD); on(new T.BoxGeometry(1.25, 1.5, 0.1), 45.6, 3.1, SLATE);
+    const e = a + Math.PI / 8, R = (r: number, y: number, g: T.BufferGeometry, c: Col) => b.add(g.rotateY(e), c, r * Math.sin(e), y, r * Math.cos(e));
+    // belfry: a post at each corner, a round arch between them, a bell in each
+    R(2.32, 52.4, new T.BoxGeometry(0.5, 6.4, 0.45), LEAD);
+    R(2.72, 49.75, new T.BoxGeometry(0.36, 1.6, 0.36), LEAD); R(2.72, 50.85, new T.ConeGeometry(0.17, 0.75, 6), LEAD);
+    R(1.75, 60.1, new T.ConeGeometry(0.15, 0.9, 5), LEAD);
+    const w = 0.72, arch = new T.Shape([[w + 0.12, 0], [w + 0.12, 1.5], [-w - 0.12, 1.5], [-w - 0.12, 0], ...Array.from({length: 7}, (_, j) => [-w * Math.cos(Math.PI * j / 6), w * Math.sin(Math.PI * j / 6)])].map(p => new T.Vector2(p[0], p[1])));
+    on(new T.ExtrudeGeometry(arch, {depth: 0.3, bevelEnabled: false}), 54.15, 1.93, LEAD);
+    on(new T.BoxGeometry(1.6, 0.9, 0.3), 49.7, 2.05, LEAD);
+    on(new T.CylinderGeometry(0.16, 0.44, 0.75, 9), 53.2, 1.55, GILT);
+    for (let j = 0; j < 4; j++) { const u = (j + 0.5) / 4 - 0.5; on(new T.BoxGeometry(0.13, 0.85, 0.13).translate(u * 2.75, 0, 0), 48.45, 3.32, LEAD); }
   }
-  for (let k = 0; k < 8; k++) {
-    const th = Math.PI / 8 + k * Math.PI / 4;
-    vase(2.55 * K * Math.sin(th) * 0.95, 48.5, 2.55 * K * Math.cos(th) * 0.95, 0.85);
-  }
-  oct(2.8, 0.5, 55.0, 'slate');
-  oct(2.45, 0.35, 55.5, 'stone');
-  // ---- onion dome, neck, small bulb, crown, needle and vane (top about 67.5 m)
-  lathe([[0.001, 0], [1.75, 0], [1.9, 0.3], [1.65, 0.95], [1.05, 1.55], [0.55, 1.9], [0.001, 1.95]], 8, 55.85, 'slate', Math.PI / 8);
-  cyl(0.32, 1.7, 0, 57.75, 0, 'slate', 8);
-  lathe([[0.001, 0], [0.4, 0.05], [0.75, 0.5], [0.7, 0.9], [0.35, 1.3], [0.12, 1.6], [0.001, 1.65]], 10, 59.0, 'slate');
-  {
-    const c1 = new T.TorusGeometry(0.42, 0.06, 5, 12); c1.rotateX(Math.PI / 2); c1.translate(0, 60.9, 0); part(c1, 'gold', 0, 0, 0);
-    const c2 = new T.TorusGeometry(0.42, 0.06, 5, 12); c2.rotateY(Math.PI / 2); c2.translate(0, 60.9, 0); part(c2, 'gold', 0, 0, 0);
-  }
-  cyl(0.07, 5.6, 0, 60.4, 0, 'dark', 6);
-  { const ball = new T.SphereGeometry(0.24, 8, 6); ball.translate(0, 63.3, 0); part(ball, 'gold', 0, 0, 0); }
-  box(0, 64.3, 0, 0.1, 0.1, 0.9, 'gold'); box(0, 64.8, 0, 0.1, 0.1, 0.1, 'gold');
-  box(0, 65.1, 0, 0.6, 0.07, 0.07, 'gold');
-  { const f = new T.ConeGeometry(0.15, 0.9, 5); f.translate(0, 0.45 + 65.4, 0); part(f, 'gold', 0, 0, 0); }
+  column(b, octagon(3.45), 47.4, 0.3, LEAD); column(b, octagon(3.62), 47.7, 0.32, LEAD); column(b, octagon(3.45), 48.85, 0.18, LEAD); column(b, octagon(2.5), 48.02, 1.25, LEAD);
+  b.add(new T.CylinderGeometry(0.55, 0.55, 6.5, 8), LEAD, 0, 52.4, 0);
+  column(b, octagon(2.5), 55.55, 0.5, LEAD); column(b, octagon(2.95), 56.05, 0.4, LEAD); column(b, octagon(2.65), 56.45, 0.3, LEAD);
+  const turned = (pts: Pt[], y: number, c: Col, n = 8) => b.add(new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), n, Math.PI / 8), c, 0, y, 0);
+  turned([[0.001, 0], [2.3, 0], [2.25, 0.9], [1.95, 1.7], [1.5, 2.2], [1.6, 2.5], [1.55, 2.9], [0.95, 3.4], [0.5, 3.9], [0.36, 4.6], [0.001, 4.65]], 56.75, LEAD);
+  for (let k = 0; k < 2; k++) b.add(new T.TorusGeometry(0.75, 0.09, 5, 14).rotateY(k * Math.PI / 2), LEAD, 0, 62.1, 0);
+  b.add(new T.TorusGeometry(0.75, 0.1, 5, 14).rotateX(Math.PI / 2), GILT, 0, 62.1, 0);
+  b.add(new T.CylinderGeometry(0.07, 0.12, 7.4, 6), IRON, 0, 64.9, 0);
+  b.add(new T.SphereGeometry(0.36, 9, 7), GILT, 0, 64, 0);
+  b.box(0, 66.3, 0, 1.5, 0.09, 0.09, IRON); b.box(0, 66.3, 0, 0.09, 0.09, 1.5, IRON);
+  b.add(new T.OctahedronGeometry(0.4).scale(1.6, 0.9, 0.25), GILT, 0, 68.5, 0);
+}
+
+export function buildZuiderkerk(_w: number, _d: number, tools: BuildingTools) {
+  const b = turnedTools(tools, TURN), i = SKIN;
+  b.box((X0 + X1) / 2, 0, (Z0 + Z1) / 2, X1 - X0 - 2 * i, 9.75, Z1 - Z0 - 2 * i, BRICK);
+  roofs(b);
+  const E = skin([X1 - i, Z1 - i], [X1 - i, Z0 + i], true, true), W = skin([X0 + i, Z0 + i], [X0 + i, 10.7], true, false);
+  longSide(b, {F: E, square: [14.1, 0.95, -4.95, -19.1], tall: [7.55, -12.2], posts: [17.4, 10.85, 3.85, -2.35, -8.85, -15.6, -22.3]});
+  longSide(b, {F: W, square: [0.95, -5.6, -19.1], tall: [7.55, -12.35], posts: [4.3, -2.35, -9.1, -15.6, -22.4], sheds: true});
+  for (const z of [7.55, -12.2]) bayRoof(b, z, 1);
+  for (const z of [7.55, -12.35]) bayRoof(b, z, -1);
+  const S = skin([-9.3, Z1 - i], [X1 - i, Z1 - i], false, true), N = skin([X1 - i, Z0 + i], [X0 + i, Z0 + i], true, true);
+  endGable(b, S, {rose: true, left: 0, right: S.len});
+  endGable(b, N, {rose: false, left: 0, right: N.len});
+  buttress(b, S, S.at(1.9), 1.3, 11.3, 1.24); buttress(b, S, S.at(9.2), 1.28, 9.15, 1.24); buttress(b, S, S.at(-8.5), 1.4, 12, 1.2);
+  annexes(b);
+  tower(b);
 }

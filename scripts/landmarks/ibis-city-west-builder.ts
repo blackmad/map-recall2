@@ -1,6 +1,5 @@
 import type {BuildingTools} from './cultural-builders';
-import {poly} from './nearbar-kit';
-import {glyphRuns} from './mixed-case-glyphs';
+import {letters, poly} from './nearbar-kit';
 import {P, face, flushFaces, ledgeStrip, opening, planFrame, resetFaces, slab, strut, sub, wall, type Col, type Face, type FR, type P2} from './modern-front-kit';
 
 /**
@@ -42,11 +41,11 @@ const BU0 = 68.65, BU1 = 163.16;
 const ribbon = (b: BuildingTools, F: Face, t0: number, t1: number, row: [number, number], depth = 0.12) =>
   opening(b, F, (t0 + t1) / 2, row[0], t1 - t0, row[1] - row[0], {depth, cols: Math.max(1, Math.round((t1 - t0) / 1.35)), sill: false});
 
-/** Pixel lettering on face frame f, starting at t0, baseline y, `colour(i)` per character index. */
+/** Lettering on face frame f, starting at t0, baseline y, `colour(i)` per character index. */
 function lettering(b: BuildingTools, F: FR, s: string, t0: number, y: number, px: number, colour: (i: number) => Col) {
   [...s].forEach((ch, i) => {
     if (ch === ' ') return;
-    for (const r of glyphRuns(ch, px).runs) ledgeStrip(b, F.f, t0 + i * 6 * px + (r.t0 + r.t1) / 2, y + r.y0, r.t1 - r.t0, r.y1 - r.y0, 0.06, colour(i), 0.05);
+    letters(b, F.f, ch, t0 + (i * 6 + 2.5) * px, y, 0.05, px, 0.06, colour(i));
   });
 }
 

@@ -354,9 +354,31 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   for (const slot of ['glass', 'door', 'frame', 'roofTile', 'slate', 'bitumen', 'paint'] as const) assert.equal(slotLayerOf(slot, { windowGrid: true }), slotLayerOf(slot), slot);
   // The GLB extra reaches the hints; a material without it is read as before.
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433', windowGrid: true } }, false), { slot: 'brick', tint: '#884433', inferred: false, windowGrid: true });
+  assert.equal(slotForMaterial({ userData: { signLabel: true, materialSlot: 'brick', tint: '#884433' } }, true), null, 'letters keep their own texture');
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
 
+test('coplanar parts: a trim always wins from the wall in its plane, by less than a real step (note 4f960194, Rijksmuseum)', async () => {
+  const { COPLANAR_MAX_M, coplanarShare } = await import('./cityLook.ts');
+  for (const wall of ['brick', 'brick20', 'stucco', 'whiteStucco'] as const) for (const trim of ['stone', 'glass', 'door', 'white'] as const) for (const d of [5, 30, 90, 400]) {
+    // The worst tints: the wall's pushes it forward most, the trim's not at all.
+    const gap = (coplanarShare(trim, d, 0) - coplanarShare(wall, d, 1)) * d;
+    assert.ok(gap > 0, `${trim} in front of ${wall} at ${d} m`);
+    // A 24-bit depth buffer with the near plane at 0.3 m steps d^2 / (0.3 * 2^24) metres.
+    if (d <= 90) assert.ok(gap > 2 * d * d / (0.3 * 2 ** 24), `${trim}/${wall} at ${d} m: ${(gap * 1000).toFixed(2)} mm is more than two depth steps`);
+    assert.ok(coplanarShare(trim, d, 1) * d <= COPLANAR_MAX_M + 1e-9 && COPLANAR_MAX_M < 0.025, `${trim} at ${d} m moves less than the audit's least step`);
+  }
+});
+
+test("an open bay's dark lining keeps its place on screen and gives way to the shop's room", () => {
+  const uniforms = createCityUniforms(THREE), slot: CityVariant = { lit: true, kind: 'slot', uv: 'box' };
+  const plain = createCityLookMaterial(THREE, slot, uniforms), lining = createCityLookMaterial(THREE, { ...slot, lining: true }, uniforms);
+  assert.ok('CITY_LINING' in lining.defines); assert.ok(!('CITY_LINING' in plain.defines));
+  assert.notEqual(lining.customProgramCacheKey(), plain.customProgramCacheKey());
+  const lib = THREE.ShaderLib.lambert, shader = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: THREE.UniformsUtils.clone(lib.uniforms) };
+  lining.onBeforeCompile(shader, null);
+  assert.match(shader.vertexShader, /#ifdef CITY_LINING[\s\S]*gl_Position\.z = /); assert.doesNotMatch(shader.vertexShader, /gl_Position\.[xyw]+ =/);
+});
 test('sign letters keep the font texture they are cut from, whatever slot their colour was given', () => {
   const material = Object.assign(new THREE.MeshStandardMaterial({ map: new THREE.Texture() }), { userData: { signLabel: true, materialSlot: 'stucco', tint: '#ebe7e2' } });
   assert.equal(slotForMaterial(material, true), null);

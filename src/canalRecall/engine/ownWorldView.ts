@@ -16,12 +16,16 @@
 // `UNIMPLEMENTED` and answers as a no-op until its step lands (overlays,
 // labels, landmarks, trees: steps 4–5, lane L5).
 
+import { pageLoadsEarly } from '../earlyLoad.js';
+import { DEFAULT_CENTRE, headingCentre, isDefaultCentre, linkedStart } from './startCentre.js';
+import { frontPointsOf } from '../ownGround/shopBase.js';
 import { framePhases } from './framePhases';
 import { hitchBegin, hitchEnd, hitchRecorder, PH } from './hitchRecorder';
 import { chooseTier, retier, TIER_RECHECK_AFTER_MS, TIER_SETTINGS, type QualityTier } from '../renderGovernor';
 import { tierProbe } from './tierProbe';
 import { GlCounters, GlResident, objectLabel } from './glCounters';
 import { PerfHud, type PerfSnapshot } from './perfHud';
+import { latOfFrameMercatorY, lngOfFrameMercatorX } from '../rendererShared/worldFrame';
 import { SharedFrame } from '../rendererShared/sharedFrame';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny';
 import { FrameHost, type FrameSimulation } from './frameHost';
@@ -517,7 +521,7 @@ export class OwnWorldView implements WorldViewOracles {
     console.info('[canal-recall] quality tier', tier, reasons.join(', ') || '-', probe ? `probe ${probe.frameMs} ms @${probe.fill.width}x${probe.fill.height}` : '');
     const prefs = W().CanalRecallPreferences;
     const maxPitch = prefs && Number.isFinite(prefs.MAP_MAX_PITCH) ? Math.max(60, prefs.MAP_MAX_PITCH) : 60;
-    this.cameraMap = new CameraMap(this.host, { center: [4.9041, 52.3676], zoom: 17, maxPitch });
+    this.cameraMap = new CameraMap(this.host, { center: (pageLoadsEarly() ? linkedStart(W().location?.hash) : null) ?? [...DEFAULT_CENTRE], zoom: 17, maxPitch });
     // Settled (WorldCamera.whenIdle, game-route.js _waitForMapSettle) means every loader has caught up with the view.
     // Once the cold-start hold is armed (holdRidePose), and until the loading screen goes, it owns the ground question: settle.ts's 300 m box, judged at
     // the racing pose, held 5/5 cold desktop starts to the 6 s cap with no ground cell built (R5-B2 #261).
@@ -950,6 +954,7 @@ export class OwnWorldView implements WorldViewOracles {
 
   private async loadOwnGround(): Promise<void> {
     try {
+      this._threeBuildings?.expectGround?.(true); // loadBuildings has made it by now
       const three = W().CanalRecallThree;
       if (!W().CanalRecallOwnGround) {
         await new Promise((resolve, reject) => {
@@ -969,7 +974,9 @@ export class OwnWorldView implements WorldViewOracles {
         repaint: () => this.host.triggerRepaint(),
         setBasemapGroundHidden: () => { /* no basemap */ },
         // The start neighbourhood builds during the hold (ownGround/groundPrefetch.ts, R5-A #260).
-        startView: () => { const c = this.cameraMap.camera; return { lngLat: [c.lng, c.lat], zoom: c.zoom, pitch: c.pitch }; },
+        // Not while the camera still waits at the default centre: that built Rembrandtplein for a ride elsewhere, one worker's
+        // first 10 to 20 s, beside the ride's own streets (load lab, 2026-12-23).
+        startView: () => { const c = this.cameraMap.camera; return isDefaultCentre(c.lng, c.lat) ? null : { lngLat: [c.lng, c.lat], zoom: c.zoom, pitch: c.pitch }; },
         // Under the loading screen: cells install without the dissolve, several a frame (startHold.ts, `?startHoldFrames=0` off).
         covered: () => this.startHoldFramesOn && W().canalRecallGame?.state === LOADING_STATE,
       }, { workerUrl: new URL(OWN_GROUND_WORKER, W().location.href).href, ...budget });
@@ -980,7 +987,7 @@ export class OwnWorldView implements WorldViewOracles {
       if (s.highlight !== undefined) this._ownGround.setHighlight(s.highlight);
       if (s.destination !== undefined) this._ownGround.setDestination(s.destination);
       this.status.ownGround = true;
-    } catch (error) { this.fail('ownGround', error); this._ownGround = null; }
+    } catch (error) { this.fail('ownGround', error); this._ownGround = null; this._threeBuildings?.expectGround?.(false); }
   }
 
   /** Create the far tier once the facades and a compiled world (with far prisms) are up; feed it the far radius. */
@@ -1131,7 +1138,8 @@ export class OwnWorldView implements WorldViewOracles {
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
         if (Array.isArray(anchor)) return ground.modelBase(feature.properties.retailBayModel, anchor as [number, number], LANDMARK_BASE_HALF_M, ring?.length ? [ring.reduce((a: number, p: number[]) => a + p[0], 0) / ring.length, ring.reduce((a: number, p: number[]) => a + p[1], 0) / ring.length] : undefined);
-        return ring && ring.length >= 3 ? ground.footprintBase(ring) : null;
+        // A building stands on the pavement at its own front (ownGround/shopBase.ts).
+        return ring && ring.length >= 3 ? ground.footprintBase(ring, frontPointsOf(feature?.properties)) : null;
       });
     }
     this.extras.hookGround(ground, this.stagedGroundHook);
@@ -1143,7 +1151,7 @@ export class OwnWorldView implements WorldViewOracles {
       return;
     }
     if (this.groundBasesAerialOn && this.syncGroundBasesAerial(ground, tb, aerial, centre, lap)) return;
-    if (ground.surfaceRevision === this.groundRevision) return;
+    if (ground.surfaceRevision === this.groundRevision) { this.liftArrivedRelief(ground, tb, centre); return; }
     const now = performance.now();
     if (this.groundRefreshAt && now - this.groundRefreshAt < 400) return;
     this.groundRefreshAt = now;
@@ -1155,6 +1163,23 @@ export class OwnWorldView implements WorldViewOracles {
     hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras');
     lap?.('ground update: extras bases');
   }
+
+  /**
+   * Buildings installed before their relief was here (ThreeBuildings.expectGround) are lifted as its tiles arrive, in
+   * slices, nearest first: `surfaceRevision` moves only once a whole cell is prepared, which a phone reaches late.
+   */
+  private liftArrivedRelief(ground: any, tb: any, centre: readonly [number, number]): void {
+    const tiles = ground.reliefTiles, now = performance.now();
+    const restart = tiles !== undefined && tiles !== this.reliefSeen && now - this.reliefLiftAt >= 400;
+    if (!tb || !(restart || this.reliefSlicing)) return;
+    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; }
+    const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
+    hitchBegin(); tb.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'relief');
+    this.reliefSlicing = budget.done === false;
+  }
+  private reliefSeen = 0;
+  private reliefLiftAt = 0;
+  private reliefSlicing = false;
 
   /**
    * `?groundBasesAerial` (default on): hold the re-base while aerial, then catch up in slices. True when this frame's
@@ -1600,6 +1625,17 @@ export class OwnWorldView implements WorldViewOracles {
     this.pendingAim = { worldX, worldY, loader, options };
     if (Number.isFinite(options.pitch)) this.solver.pitchSmoothed = options.pitch!;
     this.applyPendingAim();
+  }
+  /**
+   * A ride's start is known, its streets are not (game-route.js _onLocationSelected): the camera goes there now, so
+   * the ground workers build the start's cells while the streets load (groundPrefetch.ts). aimAtWorld sets the real pose
+   * afterwards. The houses still wait for it: planned this early they shared the main thread with the street graph and
+   * the ride started 1-2 s later, with its walls no sooner (load lab, 2026-12-22). Touch devices only (earlyLoad.ts).
+   */
+  headForStart(lat: unknown, lng: unknown): void {
+    const at = pageLoadsEarly() ? headingCentre(lat, lng) : null;
+    if (!at) return;
+    this.cameraMap.jumpTo({ center: at });
   }
   private applyPendingAim(): void {
     const p = this.pendingAim;
@@ -2113,7 +2149,17 @@ export class OwnWorldView implements WorldViewOracles {
     // The label's text and point carry no pand, so the card had its name but not its building's year (#258): pick the
     // building under the tap and under the label's own anchor, and keep the one that holds the label's point.
     if (label) return withLabelPand(label, [this.surfaceAt(x, y), this.surfaceAt(...this.anchorOnScreen(label.lngLat))]);
-    return this.surfaceAt(x, y);
+    const hit = this.surfaceAt(x, y);
+    return hit && Number.isFinite(hit.depth) ? { ...hit, surface: this.surfacePoint(x, y, hit.depth) } : hit;
+  }
+  /** Where a pick landed: lng/lat on the wall itself and metres above the street (a pick's `lngLat` is the ground beyond it). */
+  private surfacePoint(x: number, y: number, depth: number): { lngLat: [number, number]; heightM: number; from: [number, number] } | undefined {
+    const vp = this.host.viewport();
+    const p = this._sharedFrame?.mercatorAt(x / vp.width * 2 - 1, 1 - y / vp.height * 2, depth);
+    if (!p) return undefined;
+    const lngLat: [number, number] = [lngOfFrameMercatorX(p.x), latOfFrameMercatorY(p.y)];
+    const eye = this.cameraMap.camera.eye();
+    return { lngLat, from: [eye.lng, eye.lat], heightM: p.altitudeM - (this._ownGround?.ready ? Number(this._ownGround.heightAt(lngLat)) || 0 : 0) };
   }
   /** Landmark models first; the nearer surface wins (vector-map.js inspectBuilding). Viewport px. */
   private surfaceAt(x: number, y: number): any {
@@ -2298,6 +2344,15 @@ export class OwnWorldView implements WorldViewOracles {
   /** The card's landmark: its building(s) lit through the facades, and the marker (look/highlightMarker.ts). */
   setActiveLandmark(landmark: any): void {
     this.activeLandmark = landmark || null;
+    // A shop lights only its own front: no building, no pavement ring, no beacon.
+    if (landmark?.front) {
+      this.extras.setActiveLandmark(null);
+      this.landmarkHighlight.apply([], null, { owner: this._threeBuildings, setHighlighted: (lit, focus) => this._threeBuildings?.setHighlighted?.(lit, focus), footprint: () => null, marker: () => {} });
+      const eye = this.cameraMap.camera.eye(), { wall, heightM } = landmark.front;
+      this._highlightMarker?.set({ lngLat: [(wall[0] + wall[2]) / 2, (wall[1] + wall[3]) / 2], front: { wall, heightM, from: [eye.lng, eye.lat] } });
+      this.host.triggerRepaint();
+      return;
+    }
     const { modelLit, detailed } = this.extras.setActiveLandmark(landmark);
     let ids: string[] = [];
     if (landmark && Array.isArray(landmark.buildingIds) && landmark.buildingIds.length) ids = landmark.buildingIds.map(String);

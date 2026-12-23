@@ -197,7 +197,9 @@ export function placeTerrace(id: string, style: TerraceStyle, polys: readonly Po
   };
   let grid: PlacedUnit[] = layOut(gridIn(extent(polys, axis)));
   if (polys.length > 1 && terracePerPolygonOn()) {
-    const each = polys.flatMap(poly => layOut(gridIn(extent([poly], axis))));
+    // Permits list touching or overlapping polygons too: a table that would stand in an earlier polygon's one is left out.
+    const apart = Math.min(size.pitchX, size.pitchY) * 0.9, each: PlacedUnit[] = [];
+    for (const u of polys.flatMap(poly => layOut(gridIn(extent([poly], axis))))) if (each.every(o => Math.hypot(o.x - u.x, o.y - u.y) >= apart)) each.push(u);
     if (each.length > grid.length) grid = each;
   }
   if (grid.length > MAX_TABLE_UNITS) {

@@ -38,15 +38,6 @@
    "gable": "step",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#2a2a2c",
-    "fascia": true,
-    "awning": {
-     "style": "fabric-straight",
-     "colour": "#2d2f33"
-    },
-    "stallriser": "low"
-   },
    "speklagen": {
     "spacing": 12,
     "courses": 2
@@ -54,7 +45,10 @@
    "storeys": 4,
    "street": "Kloveniersburgwal",
    "windowSurround": "stone-lintel",
-   "windows": "cross"
+   "windows": "cross",
+   "retailSlot": {
+    "paint": "#2a2a2c"
+   }
   }
  ],
  "roof": {
