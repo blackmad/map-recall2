@@ -1,28 +1,28 @@
 {
   "modelId": "pulitzer-amsterdam",
-  "triangles": 39178,
+  "triangles": 39595,
   "bounds": [
     [
-      -43.76511764526367,
-      -0.00500003807246685,
-      -45.686737060546875
+      -44.043235778808594,
+      0,
+      -45.64181900024414
     ],
     [
-      46.85699462890625,
+      46.689308166503906,
       21.688905715942383,
-      33.863746643066406
+      34.457462310791016
     ]
   ],
   "roofRegions": 172,
   "downwardRoofFaces": 0,
-  "numericalRoofFaces": 0,
+  "numericalRoofFaces": 11,
   "maxSourcePlaneResidual": 0.00159,
-  "paneSamples": 8640,
-  "joinerySamples": 0,
+  "paneSamples": 390,
+  "joinerySamples": 35,
   "paneFailures": [],
   "sourceColumnSamples": 150,
   "sourceColumnFailures": [],
-  "sourceDoorwaySamples": 6,
+  "sourceDoorwaySamples": 12,
   "courtProbes": 4,
   "courtFailures": [],
   "sourceGardenSamples": 30,

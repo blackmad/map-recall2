@@ -1,0 +1,18 @@
+{
+ "pair": "wn-brick-hues-red",
+ "sheet": "/tmp/blind9-key",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the uniformly red brick road matches the photo's where 2's is brown-grey, but the parking strips are red-brown herringbone instead of the photo's pale grey, weedy paving",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "a92c6453727cbb897ece625378a49d814098aa80",
+   "after": "c9d09b4cbcbe738b87df84b743480e16a458ea72"
+  }
+ ],
+ "answer": "/tmp/blind9-key/answer.txt"
+}

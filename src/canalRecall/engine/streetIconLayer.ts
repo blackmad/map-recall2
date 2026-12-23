@@ -13,6 +13,8 @@ import { IconSoup, offsetFrom, yawOf, type IconArrays } from '../streetIcons/sou
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
 export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, PLAY_RANGE_M = 320, MIN_ZOOM = 13;
+/** How often what is near reads its ground again, s. */
+const STAND_EVERY_S = 0.25;
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 const on = (flag: string, env: string): boolean => {
   const g = globalThis as G;
@@ -30,14 +32,14 @@ export function stallFoot(s: FishStall): [number, number] {
 
 type GroundBase = (p: [number, number]) => number | null | undefined;
 interface Built { group: any; moving: any; motion: CraneMotion | null; triangles: number }
-interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; build(): Built; built: Built | null }
+interface Icon { id: string; at: [number, number]; /** Where its ground is read. */ foot: [number, number]; yaw: number; range: number; phase: number; build(): Built; built: Built | null; /** Its ground's height has been read. */ known?: boolean }
 
 export class StreetIconLayer {
   readonly debug = { icons: 0, built: 0, drawn: 0, triangles: 0 };
   private readonly scene: any; private readonly transform: any; private readonly origin: any; private readonly scale: number;
   private unregister: (() => void) | null;
   private icons: Icon[] = []; private material: any = null; private signs: any = null;
-  private suspended = false; private groundBase: GroundBase | null = null;
+  private suspended = false; private groundBase: GroundBase | null = null; private stoodAt = -Infinity;
 
   constructor(private readonly cameraMap: any, private readonly mercator: any, private readonly opts: { sharedFrame?: any; rider?: () => [number, number] | null } = {}) {
     const { THREE } = W().CanalRecallThree;
@@ -86,12 +88,19 @@ export class StreetIconLayer {
   update(seconds: number): number {
     const v = this.opts.rider?.() ?? (() => { const c = this.cameraMap.getCenter?.(); return c ? [c.lng, c.lat] as [number, number] : null; })();
     let drawn = 0, triangles = 0, building = false;
+    // The ground's own news comes late (the buildings re-base first, in slices, and each new piece of relief starts them
+    // again), so after a jump or on a slow machine a playground stood at the canal streets' level: half a metre into the
+    // grass on the Zeeburgerdijk. Few things are near at a time, so each reads its own ground.
+    const restand = seconds - this.stoodAt >= STAND_EVERY_S || seconds < this.stoodAt;
+    if (restand) this.stoodAt = seconds;
     for (const i of this.icons) {
       const near = !!v && Math.hypot((i.at[0] - v[0]) * 111320 * Math.cos(i.at[1] * Math.PI / 180), (i.at[1] - v[1]) * 111250) <= i.range;
       if (near && !i.built && !building) { building = true; i.built = i.build(); this.scene.add(i.built.group); this.place(i); this.debug.built++; }
       if (!i.built) continue;
-      i.built.group.visible = near;
-      if (!near) continue;
+      if (near && restand) this.stand(i);
+      // Nothing is shown at a guessed height while its ground is still loading (rendererShared/knownGround.ts).
+      i.built.group.visible = near && (!this.groundBase || !!i.known);
+      if (!i.built.group.visible) continue;
       drawn++; triangles += i.built.triangles;
       if (i.built.moving && i.built.motion) { const m = craneAt(i.built.motion, seconds, i.phase); i.built.moving.rotation.z = m.turn; i.built.moving.position.x = m.x; }
     }
@@ -106,7 +115,7 @@ export class StreetIconLayer {
   }
   private stand(i: Icon): void {
     const h = this.groundBase?.(i.foot);
-    if (h !== undefined && h !== null && Number.isFinite(h)) i.built!.group.position.z = h + RIDE_BASE_LIFT_M;
+    if (h !== undefined && h !== null && Number.isFinite(h)) { i.built!.group.position.z = h + RIDE_BASE_LIFT_M; i.known = true; }
   }
   private assemble(id: string, still: IconArrays, moving: IconArrays | null, motion: CraneMotion | null): Built {
     const { THREE } = W().CanalRecallThree;

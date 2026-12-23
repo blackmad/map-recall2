@@ -79,6 +79,10 @@ plaque frames. Photographic backdrops are real CC0 (or the live map): see
 3. Barlow Condensed for names and stamps, the system sans for sentences, monospace only for numbers that tick.
 4. Text is 15 px (12 px only on a keycap); signs 22 and 28 px. Corners: 6 px controls and signs, 10 px cards. One shadow.
 5. One card, one message. A second message replaces the first.
+6. Nothing shouts: labels, buttons and tags are sentence case. No capitals, no letter-spacing, no emoji as an icon.
+
+The pieces are `.ui-card`, `.ui-title`, `.ui-label`, `.ui-button` (`.primary` for the copper one), `.ui-numbers` and `.street-sign` in
+`css/ui.css`, and Storybook's "UI kit" shows them together. A tag on the map (dock, start) is `game/mapMarker.ts`. Use these before writing a style.
 
 ## Surfaces
 

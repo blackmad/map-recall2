@@ -50,7 +50,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0002_000075",
-     "how": "per-front colour segments along the measured wall line, the right front a 0.15 m proud band"
+     "how": "one wall plane in per-front brick colours; each mauve-grey front carries a projecting brick panel 0.38 m proud, with the stair light between the pair"
     },
     {
      "id": "nw-ribbons",
@@ -62,7 +62,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0002_000075",
-     "how": "ribbon openings with five lights; glass-block panels as grey slabs under the lower windows"
+     "how": "cut ribbon openings stepped per bay with pale panels; steel grid of posts and beams with yellow-framed windows over gridded glass-block panels"
     },
     {
      "id": "nw-bay-stack",
@@ -74,7 +74,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0002_000075",
-     "how": "closed white box with a glass pane and transom per storey, bar rail on top"
+     "how": "four glazed bays 0.75 m proud with cut front and side lights on a black slab, open balcony on top; a second stack on the right red front"
     },
     {
      "id": "nw-stair-window",
@@ -86,7 +86,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002031_pano_0002_000075",
-     "how": "one tall opening with a bar at each floor"
+     "how": "four cut lights of the measured heights with bars"
     },
     {
      "id": "nw-shopfronts",
@@ -98,7 +98,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002031_pano_0002_000075",
-     "how": "dark-framed glazed openings and a dark fascia band; shop lettering left out (changes with tenants)"
+     "how": "dark-framed glazed openings, black ROCHEBOBOIS sign boxes; window lettering left out; one bay open for the live shop layer"
     },
     {
      "id": "nw-penthouse",
@@ -110,7 +110,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002031_pano_0002_000075",
-     "how": "set-back faces get a grey glazed window grid"
+     "how": "glazed penthouse boxes with oversailing roofs at the seen places; plain brick volumes between them inferred"
     }
    ]
   },
@@ -161,7 +161,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-000711_pano_0000_003407",
-     "how": "1.5 m deep openings with brown brick backs and a rail strip"
+     "how": "1.4 m deep openings with red brick backs, windows and two rail bars"
     },
     {
      "id": "ne-doors",
@@ -173,7 +173,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-000711_pano_0000_003407",
-     "how": "door openings with coloured backs, rail strips"
+     "how": "double doors in red, black and navy in cut openings, French windows with black guards over them"
     }
    ]
   },
@@ -200,7 +200,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002048_pano_0000_000007",
-     "how": "balcony() slabs with bar rails, canopy slab on top"
+     "how": "slabs with solid pale panels standing for the perforated steel, black canopy on top"
     },
     {
      "id": "w-corner-balconies",
@@ -212,7 +212,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002048_pano_0000_000007",
-     "how": "six balcony slabs with rails and a round column"
+     "how": "six slabs following the outline with bar rails and timber handrail, round white column up to the flying roof"
     },
     {
      "id": "w-strings",
@@ -224,7 +224,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002048_pano_0000_000007",
-     "how": "ledge strips, deep dark slot openings"
+     "how": "string-course strips, 0.9 m deep loggia slots with bars, white posts"
     },
     {
      "id": "w-shop-fascia",
@@ -236,7 +236,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002048_pano_0000_000007",
-     "how": "glazed openings, grey band; lettering left out"
+     "how": "shop recessed 1 m behind a round column, pale fascia with black sign box"
     }
    ]
   },
@@ -263,7 +263,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-000711_pano_0000_003370",
-     "how": "proud render band with two tall gridded openings"
+     "how": "rendered panel 0.5 m proud, two recessed glazed fields with teal spandrels, narrow lights with guard panels"
     }
    ]
   },
@@ -290,7 +290,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002933_pano_0011_000040",
-     "how": "cut openings, colour segments"
+     "how": "cut openings; brick porches with mailbox panel and canopy"
     }
    ]
   },
@@ -317,7 +317,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002370_pano_0000_000074",
-     "how": "colour segment with two tall gridded openings"
+     "how": "same panel as the white one in rose render"
     }
    ]
   },
@@ -342,9 +342,9 @@
       5.6,
       4
      ],
-     "plan": "modelled",
+     "plan": "simplified",
      "seenIn": "b_20241210_1246_Track20_Sphere_00245",
-     "how": "balcony() with rounded corners, white render band over a brick base"
+     "how": "rendered corner block over set-back brick, straight balconies with solid pale panels (the mesh and the rounded ends are not drawn)"
     }
    ]
   },

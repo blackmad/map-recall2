@@ -1,0 +1,18 @@
+{
+ "pair": "wn-paving-pijp",
+ "sheet": "/tmp/blind-key",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the pavement in 1 is mid-grey tile beside a warm brown-red brick road as in the photo; in 2 the road is too dark, the pavement too white, and the kerb's lower edge is ragged",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "5e27aee5fcb0f9b5cd6435c6ef3dd6348c73e420",
+   "after": "e0f69d081028194669450864d0d113280f8ff46a"
+  }
+ ],
+ "answer": "/tmp/blind-key/answer.txt"
+}

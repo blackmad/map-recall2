@@ -1,0 +1,358 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-375-411",
+ "pand": "0363100012169017",
+ "brief": "scripts/landmarks/prinsengracht-375-411-brief.md",
+ "signature": [
+  "p381-bay",
+  "p397-arch",
+  "p383-front",
+  "p379-arch",
+  "p377-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-273",
+   "bearing": 273,
+   "lengthM": 45.5,
+   "centre": [
+    4.8831795,
+    52.371556
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02842",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "p375-mansard",
+     "kind": "other",
+     "where": "375: slate mansard with pedimented dormer over a deep white cornice",
+     "approxSizeM": [
+      5.6,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000625",
+     "how": "lijst, dormer, polys"
+    },
+    {
+     "id": "p375-pui",
+     "kind": "other",
+     "where": "375: dark carved ground storey with three arches",
+     "approxSizeM": [
+      5.6,
+      4.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002978_pano_0004",
+     "how": "openings with segment heads, carving left out"
+    },
+    {
+     "id": "p377-gable",
+     "kind": "crest",
+     "where": "377: stepped gable under a round white head",
+     "approxSizeM": [
+      5.8,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000601",
+     "how": "stepGable, polys"
+    },
+    {
+     "id": "p377-pui",
+     "kind": "other",
+     "where": "377: brown wooden cafe front with a band of little lights",
+     "approxSizeM": [
+      5.8,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000601",
+     "how": "openings, longBand"
+    },
+    {
+     "id": "p379-arch",
+     "kind": "other",
+     "where": "379: great coach-house arch and small arched door in red brick",
+     "approxSizeM": [
+      5,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000794",
+     "how": "openings with heads"
+    },
+    {
+     "id": "p381-bay",
+     "kind": "other",
+     "where": "381: white wooden bay over two storeys with a balcony on it",
+     "approxSizeM": [
+      4.4,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000602",
+     "how": "oriel, windowRail, longBand"
+    },
+    {
+     "id": "p381-point",
+     "kind": "crest",
+     "where": "381: broad white pointed gable with a group of lights",
+     "approxSizeM": [
+      5.6,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000602",
+     "how": "stepGable swept, faceWindow"
+    },
+    {
+     "id": "p383-front",
+     "kind": "other",
+     "where": "383-385: red brick and white stone front with a stone bay and pinnacled dormer",
+     "approxSizeM": [
+      5.7,
+      15
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001974_pano_0000_000793",
+     "how": "read through a bare tree; carving left out"
+    },
+    {
+     "id": "p397-arch",
+     "kind": "crest",
+     "where": "397: white cornice bent up round the hoist door under a round gable",
+     "approxSizeM": [
+      5.9,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000603",
+     "how": "slabs, polys, crest"
+    },
+    {
+     "id": "p399-flats",
+     "kind": "other",
+     "where": "399-401: mirrored flats of about 1975, glazed strips beside open balconies",
+     "approxSizeM": [
+      11.1,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000791",
+     "how": "deep openings, slabs"
+    },
+    {
+     "id": "p403-pui",
+     "kind": "other",
+     "where": "403: white pilastered ground storey on a stoop",
+     "approxSizeM": [
+      5.6,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000621",
+     "how": "puiPosts, stoop"
+    },
+    {
+     "id": "p405-awning",
+     "kind": "canopy",
+     "where": "405: blue awning and shop name",
+     "approxSizeM": [
+      3.4,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001974_pano_0000_000790",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop names and blinds change"
+     }
+    },
+    {
+     "id": "p407-attic",
+     "kind": "other",
+     "where": "407-409: higher white cornice with three attic lights",
+     "approxSizeM": [
+      5.1,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004",
+     "how": "slabs, faceWindow"
+    },
+    {
+     "id": "p411-surrounds",
+     "kind": "other",
+     "where": "411: eared white window surrounds, broad dormer",
+     "approxSizeM": [
+      5.1,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000619",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-183",
+   "bearing": 183,
+   "lengthM": 24.8,
+   "centre": [
+    4.8833435,
+    52.371346
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w03-92",
+   "bearing": 92,
+   "lengthM": 17.5,
+   "centre": [
+    4.8837155,
+    52.3716645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w04-185",
+   "bearing": 185,
+   "lengthM": 10.1,
+   "centre": [
+    4.883637,
+    52.3715897
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w05-94",
+   "bearing": 94,
+   "lengthM": 8.9,
+   "centre": [
+    4.883529,
+    52.37138
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w06-184",
+   "bearing": 184,
+   "lengthM": 7.8,
+   "centre": [
+    4.8834395,
+    52.371506
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w07-183",
+   "bearing": 183,
+   "lengthM": 6.3,
+   "centre": [
+    4.8833929,
+    52.3714485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w08-7",
+   "bearing": 7,
+   "lengthM": 5.8,
+   "centre": [
+    4.883401,
+    52.371494
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w09-94",
+   "bearing": 94,
+   "lengthM": 5.6,
+   "centre": [
+    4.8835604,
+    52.3715681
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w10-89",
+   "bearing": 89,
+   "lengthM": 5.5,
+   "centre": [
+    4.883307,
+    52.3715005
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  },
+  {
+   "tag": "w11-184",
+   "bearing": 184,
+   "lengthM": 4.6,
+   "centre": [
+    4.883567,
+    52.3714185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party, garden or rear wall; plain brick"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

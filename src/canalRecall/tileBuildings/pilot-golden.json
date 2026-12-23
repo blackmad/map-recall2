@@ -8,8 +8,8 @@
   },
   "0363100012137280": {
    "kind": "large",
-   "triangles": 8708,
-   "triangleHash": "2f9428795a5a4f0e",
+   "triangles": 13018,
+   "triangleHash": "a30d0888ca25e519",
    "unit": null
   },
   "0363100012152363": {
@@ -74,22 +74,22 @@
   },
   "0363100012236799": {
    "kind": "large",
-   "triangles": 15683,
-   "triangleHash": "c75c94908b34dbcf",
+   "triangles": 17427,
+   "triangleHash": "ac46b61ef39d7a1c",
    "unit": null
   }
  },
  "16/33656/21539": {
   "0363100012090765": {
    "kind": "large",
-   "triangles": 7282,
-   "triangleHash": "201e4e60026bab79",
+   "triangles": 26586,
+   "triangleHash": "a670a842656114b3",
    "unit": null
   },
   "0363100012165427": {
    "kind": "large",
-   "triangles": 14250,
-   "triangleHash": "afd64842456e9bf5",
+   "triangles": 18597,
+   "triangleHash": "6124656615492224",
    "unit": null
   },
   "0363100012165488": {
@@ -106,8 +106,8 @@
   },
   "0363100012169471": {
    "kind": "large",
-   "triangles": 3114,
-   "triangleHash": "98eaa14d110594ec",
+   "triangles": 3826,
+   "triangleHash": "7bef73b582016b5b",
    "unit": null
   },
   "0363100012173447": {
@@ -120,9 +120,9 @@
  "16/33657/21536": {
   "0363100012164998": {
    "kind": "glb",
-   "triangles": 30574,
-   "triangleHash": "7bdf7974421cd926",
-   "unit": "gc20980afe84c981"
+   "triangles": 39744,
+   "triangleHash": "b526d432cc47d927",
+   "unit": "gcf8f38a52f693be"
   },
   "0363100012169583": {
    "kind": "glb",
