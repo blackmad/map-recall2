@@ -196,7 +196,9 @@ Free for Antigravity:
 11b. **Large models whose shops still do not open** (HISTORY "Live shop bays in large recipe models", list in
     /mnt/project-files/retail-bays/large-bays-20261222/models.md): 28 with no glazed ground near a shop unit (check on photos
     whether the shop has another front), 3 whose only units run over 40 m (Haarlemmerweg 325, Da Costakade 146, Spinozastraat 51:
-    re-lay the units from photos), and the Bos en Lommerplein pharmacy unit of 113 m.
+    re-lay the units from photos), the Bos en Lommerplein pharmacy unit of 113 m, and 8 models a landmark draws over
+    (Apollohal, Kinkerstraat 32 and 89, Europarking, Park Centraal, Westerdok 748, Weteringschans corner, Van Oldenbarneveldtstraat 48):
+    their shops would need bays in the landmark itself.
 
 13. **Shops still hidden in custom models** (2026-12-22, lane house-bays): 50 converted per-house intents wait for their
     reinstall by "Fix weak large-building models" (list: /mnt/project-files/large-building-models/pand-list.json, second
@@ -374,6 +376,12 @@ Free for Antigravity:
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Shop card leftovers (P3, 2026-12-22)
+
+- 294 of 12,002 shops are matched on a looser name; `npm run shops:directory -- --report=<file>` lists them for a read-through.
+- Refresh `data/shops/listings.json.gz` (`shops:listings`) with the monthly `retail:refresh`: hours and websites age.
+- Building stories on the card are English in the Dutch game (`buildingFacts.ts` has no Dutch).
+
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
 Plan reviewed with David on 2026-12-19. Only about 3 of the 20 shop notes from his 18 Dec ride were stale tenants. The rest were
@@ -387,7 +395,7 @@ wrong bays or categories (BAG unit matching) and drawing bugs. Order, each step 
    ATP chains and horeca licences, then staleness with a diff. Add the FSQ recency rule: a place refreshed in the last 18 months
    beats OSM. The BAG unit decides the bay, because recency alone can't separate neighbours (Dubble and Monks at Bilderdijkstraat 46
    were refreshed 5 days apart).
-3. A "this shop is wrong" action on the building card, feeding the Firestore feedback queue with the pand id. Needs a What's New note.
+3. A "this shop is wrong" action on the shop card (`overlay/ShopCard.tsx`), feeding the Firestore feedback queue with the pand id. Needs a What's New note.
 4. Truth set: David's feedback notes plus one short phone video ride (Kinkerstraat) instead of a 300-front walk. Key it by BAG VBO
    (address unit) and score every source against it in retailStaleness.test.ts.
 5. Later: KvK API used as a signal only (the terms forbid passing names on). Mainly catches closures. About EUR 6.40/month plus a

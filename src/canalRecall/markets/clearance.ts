@@ -6,7 +6,7 @@
  * overhang included (stallFootprint): a rider on the line never meets canvas, a frame or a van.
  */
 import { stallFootprint, type LngLat, type MarketInstance } from './placer.js';
-import { STALL, VAN, WAGON } from './stallKit.js';
+import { STAND_PARTS, STALL, VAN, WAGON } from './stallKit.js';
 
 /** Minimum distance (m) from any routed line to a stall footprint (the Albert Cuyp regression's floor). */
 export const ROUTE_CLEAR_M = 1.0;
@@ -56,7 +56,7 @@ export function routeConflicts(instances: readonly MarketInstance[], lines: read
   const hits: RouteHit[] = [];
   for (const i of instances) {
     const isVan = i.part === 'van' || i.part === 'wagon';
-    if (!isVan && i.part !== 'stall-frame' && i.part !== 'stall-table' && i.part !== 'stall-bare' && i.part !== 'poffertjes') continue;
+    if (!isVan && !STAND_PARTS.has(i.part) && i.part !== 'stall-bare' && i.part !== 'poffertjes') continue;
     const poly = i.part === 'van' ? vanFootprint(i) : i.part === 'wagon' ? wagonFootprint(i) : stallFootprint(i), samples: LngLat[] = [];
     for (let k = 0; k < 4; k++) {
       const a = poly[k], b = poly[(k + 1) % 4], n = 20;

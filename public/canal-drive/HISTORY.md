@@ -9,15 +9,64 @@ models (`kind: large`) stand on a pand with a shop row; their glazed ground was 
   the row's point when it has no units) is cut as a lined void up to 3 m deep, as deep as the 3DBAG ground allows behind both
   ends and the middle (`src/canalRecall/buildingRecipe/largeRetailBays.ts`). Off unless the intent says `"retailBays": true`.
 - `install-large.ts` writes `houses/<id>/retail-bays.json`; `scripts/retail-bays/build.ts` reads it (as for per-house models).
-- **Publishing recipe bays again** (2026-12-23): `build.ts` now needs each model's anchor and looked only in `signature-landmarks.json`, so every
-  per-house and large recipe sidecar failed with "no anchor" and the extract could not be republished. It now takes the anchor from
-  `catalogue.json` (`recipeAnchors`, placement unchanged). Republishing also brought in 128 allow-listed models of other lanes whose
-  bays had been staged but not published (1,744 bays in 329 models, from 1,081 in 182). David said yes to all 19 on 2026-12-23;
-  the Piri Reisplein and Stadhouderskade models name a hotel and carry `nameCleared`.
-- **19 models, 183 bays** published with allow-list entries. Units stretched over 40 m are not trusted: on the Bos en Lommerplein
-  a pharmacy "unit" ran 113 m along an office ground and opened 43 bays; the street photo shows office windows.
-- Read, not drawn: 28 models have no glazed ground near a shop, 3 lost every bay to the 40 m rule, 7 are drawn by another model,
+- **Publishing recipe bays again** (2026-12-23): `build.ts` needs each model's anchor and looked only in `signature-landmarks.json`,
+  so every per-house and large recipe sidecar failed with "no anchor". It now takes the anchor from `catalogue.json`
+  (`recipeAnchors`) and leaves out a recipe model the game does not draw (a landmark shadows it, a hold, or a block chunk took
+  its pand): check:bay-fit had 17 such per-house models on merge group 7.
+- **Drawn models only** (2026-12-23): 8 of the 19 are shadowed by hand-built landmarks (Apollohal, Kinkerstraat 32 and 89,
+  Europarking, Park Centraal, Westerdok 748, the Weteringschans corner office) or kept out (Van Oldenbarneveldtstraat 48).
+  They are back as they were; **11 models, 93 bays** stay. David said yes to all 19 on a card (2026-12-23); Piri Reisplein's
+  name holds a hotel, so it carries `nameCleared`.
+- **Projection** (2026-12-23): `install-large.ts` projected the voids through RD, whose grid north is ~0.4 deg off here, and
+  check:bay-fit found the fronts up to 0.8 m beside their openings. It now writes east/north off the entry's anchor in the
+  sidecar's degrees (`retailBays/frame.ts`). The 11 sidecars were projected again and checked against their GLBs with
+  `scripts/retail-bays/snap-to-openings.ts` (all within 0.02 m, none dropped). bay-fit: 0 slipped, no unmeasured bay of these.
+- Units stretched over 40 m are not trusted: on the Bos en Lommerplein a pharmacy "unit" ran 113 m along an office ground and
+  opened 43 bays; the street photo shows office windows.
+- Read, not drawn: 28 models have no glazed ground near a shop, 3 lost every bay to the 40 m rule, 7 are drawn by another model, 8 by a landmark,
   13 public buildings were left out. List: /mnt/project-files/retail-bays/large-bays-20261222/models.md.
+## Every market stall differs from its neighbour (2026-12-23)
+
+David: "albert cuyp needs greater diversity of stalls, but looks good!"
+
+- **Cause.** The kit knew six trades for the Cuyp, each with one model, and the placer let a quarter of the stalls copy their neighbour on purpose. Of
+  252 stalls 95 stood beside one of their own trade, 74 of them under the same canvas, up to six in a row. The same held in every market: 77 of 157 on
+  the Dapper, 68 of 147 on the Westerstraat.
+- **What it sells.** Read off the one full market-day drive (panoramas of 2021-04-23, both rows, every ten metres): bread, nuts, olives, stroopwafels, juice,
+  spices, toiletries, socks, phone cases, sausages, hot food, wool, suitcases, sunglasses and a coffee cart joined the kit (`markets/tradeGoods.ts`).
+  The city's thumbnails stop at the horizon; the counters only show in the equirectangular images.
+- **Looks.** Common trades have two or three close-up models (`markets/stallLooks.ts`): fruit by the bowl or farm crates, jeans or football shirts, a wall of
+  cheese, tulips by the crate, pans or toys. A look is close-up only: all looks share the trade's far model.
+  Trailers with an awning, pop-up tents, chalk boards, bunting, lamps and lanterns vary the stand itself. Boards still name trades, not firms.
+- **Placing** (`chooseStall`). Never the neighbour's trade while the market has another; a quarter as likely when one stands within 13 m, so not across the
+  aisle or one row over either; a trade that must repeat takes the look used least nearby. Coloured canvas never hangs beside its own colour. Each of
+  the 21 palettes has a mix of its own. The Spui sells only books, so its neighbours alternate between spines and prints.
+- **Counts.** The Cuyp: 6 trades -> 25, the poffertjes stand not counted. Neighbours of one trade, all markets but the Spui: from 454 to 0, held by a test.
+- **Found on the way.** The far fruit model was wound face down, so beyond 42 m every fruit stall was a bare counter, and the far fish hid behind a dark
+  guard. Both show now, and a test asks every far model to face the aisle.
+- **Cost.** One instanced draw per trade and look took the Cuyp from 21 draws to 67. All goods are now one `THREE.BatchedMesh`
+  (`engine/marketGoodsBatch.ts`): 13 draws, the poles, canvas and boards included, shadows aside. A close-up model is built when the first stall needs it, one
+  a frame. The close-up goods on the Cuyp went from 66 k to 81 k triangles (phone 30 k to
+  43 k), the rest stayed the same. Frame rate not timed.
+- `npx tsx scripts/markets/goods-sheet.ts` draws every trade and look on contact sheets in seven seconds, without a browser.
+
+## Click a shop, get the shop (2026-12-23)
+
+David: "when I click a business, I want the info card to be info about the business and a link to it somewhere". A click on any shopfront said only
+"BUILT 1635".
+
+- **Data** (`npm run shops:directory`, 12 s, no network; sources `data/shops/listings.json.gz`, refreshed by `npm run shops:listings`): every front the
+  ride letters, matched to OpenStreetMap or Overture. 13,229 fronts, 12,002 with a business: website 8,777 (52 of them the chain's), Wikipedia 940 (66
+  about the shop itself, the rest the chain), OpenStreetMap 10,394, Google Maps search link all, readable hours about 4,900. The 1,227 others (register
+  guesses, vacant, red light) get no business card. Tiles of about 8 KB load on the first click, nothing at the start.
+  **After a change to shop-templates.json run `npm run shops:directory`**; `check:shops-directory` fails otherwise. `shops/index.json` is for search.
+- **Which shop** (`shopDirectory/pick.ts`): the pick's real surface point (`surface`), up to 4.2 m above the street, against each shop's own span of wall.
+  Glass set back in an arcade counts when the look passes through the street wall (Kinkerstraat 89). Higher clicks stay the building's.
+- **Card** (`overlay/ShopCard.tsx`, model `shopDirectory/card.ts`, game side `game/shopRuntime.ts`): in the overlay, because its links must be links.
+  Hours that are not plain ("by appointment", weeks of the year) are left out rather than guessed.
+- **Spoilers:** on a ride with questions the address, Google Maps and OpenStreetMap follow the map labels' rule: only for a street already told or known,
+  never the asked one. A delivery round never shows them.
+- **Outline:** one frame round the shop's front (`HighlightFocus.front`); the old highlight traced every window bar and washed the pavement.
 ## Shops by what they sell, and no board without a name (2026-12-23)
 
 - **Why:** David on the Elandsgracht: "what is in the front of the rum baba window?" (a coffee roaster filed as a deli, with the deli's jars), then "maybe use 4sq to
