@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { alongBay, bayEdge, bayLengthM, bayProblems, baysOf, clipUnitToBay, isProtectedName, modelVerdict, openBaysOf, retailBaysOn, setRetailBays, type RetailBay, type RetailBaysAllowList } from './index.js';
-import { bayFit, slipped } from './fit.js';
+import { bayFit, slipped, withoutPosts } from './fit.js';
 import { MODEL_M_PER_DEG } from './frame.js';
 
 const origin = { lng: 4.87, lat: 52.36 }, kx = 111_320 * Math.cos(origin.lat * Math.PI / 180);
@@ -119,4 +119,12 @@ test('a front beside its opening is a slip; a narrow or wide one, or a wall acro
   assert.ok(!slipped(bayFit([[-1, 0], [4.65, 6]], 4.65)!));
   assert.ok(!slipped(bayFit([[-1, -0.2], [4.85, 6]], 4.65)!), 'wider on both sides');
   assert.equal(bayFit([[1, 3], [-1, 0], [4.65, 6]], 4.65), null);
+});
+
+test('a front with a post in its middle is measured at its ends, and one buried in wall still is not', () => {
+  // Haarlemmerdijk 32-36: a 9 cm window post in the middle of a 3.16 m front
+  const post = [[-0.56, -0.25], [-0.25, 0], [1.54, 1.58], [1.58, 1.62], [3.16, 3.36]] as const;
+  assert.equal(bayFit([...post, [1.55, 1.61]], 3.16), null);
+  assert.deepEqual(bayFit(withoutPosts([...post, [1.55, 1.61]], 3.16), 3.16), { left: 0, right: 0 });
+  assert.equal(bayFit(withoutPosts([[-1, 0], [0.8, 2.4], [3.16, 4]], 3.16), 3.16), null, 'a wall across the middle is no post');
 });
