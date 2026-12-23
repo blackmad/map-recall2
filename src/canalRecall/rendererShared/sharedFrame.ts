@@ -21,6 +21,8 @@
 
 import { SHADOW_STAND_IN_SOURCE, shadowOnlyLayerPass } from './shadowStandIns.js';
 import { frameMatrices, mercatorOfLngLat, mercatorUnitsPerMetre, worldOfMercator, type FrameMatrices, type Mat4, type Vec3 } from './frameMath.js';
+import { ContactAo } from './contactAo.js';
+import { LIVELY_LIGHTS, installLivelyTone, lightLookFrom, type LivelyLight } from './livelyLight.js';
 import { createLightRig, type LightRig, type LightRigOptions } from './lightRig.js';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny.js';
 import { DEPTH_FADE_OFF_RANGE, depthFadeFlag, depthFadeMultiples, depthFadeRange, distanceHazeOn, installDepthFade } from '../look/depthFade.js';
@@ -141,7 +143,9 @@ export type SharedFrameOptions = {
   host?: FrameRendererHost;
 };
 
-/** What the frame needs from a host that owns the renderer (engine/frameHost.ts). */
+/** Contact darkening is a street-level cue: from the air the reach is under a pixel. */
+const CONTACT_AO_MIN_ZOOM = 16.5;
+
 export interface FrameRendererHost {
   /** The live renderer, or null while the context is lost. A restore hands out a new one. */
   renderer(): any | null;
@@ -226,6 +230,7 @@ export class SharedFrame {
     this.map = map;
     this.options = options;
     this.shadowsOn = options.shadows ?? true;
+    this.host = options.host ?? null;
     this.scene = new THREE.Scene();
     this.scene.name = 'shared-frame';
     // Shadow depth ignores instance colour: one depth program fewer per shadow side (depthInstanceColor.ts).
@@ -244,18 +249,31 @@ export class SharedFrame {
     this.camera.matrixWorldAutoUpdate = false;
     this.rig = createLightRig(THREE, { ...options.light, shadows: options.shadows ?? true, shadowMapSize: options.shadowMapSize ?? options.light?.shadowMapSize });
     for (const object of this.rig.objects) this.scene.add(object);
+    // `?light=` (livelyLight.ts, default bright): the tone curve and the contact darkening; the rig above already took its light.
+    const look = lightLookFrom();
+    if (look !== 'today' && this.host) {
+      this.lively = LIVELY_LIGHTS[look];
+      installLivelyTone(THREE, this.lively);
+      // A touch device keeps the light and the tone but not the contact shade: a full-screen pass and a depth copy every
+      // frame, never timed on a phone. `?contactAo=1` tries it there, `=0` drops it anywhere.
+      const asked = /[?&]contactAo=([01])/.exec(typeof location === 'undefined' ? '' : location.search)?.[1];
+      const touch = typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches;
+      if (asked ? asked === '1' : !touch) this.contactAo = new ContactAo();
+    }
     this.worldFromMercatorM = new THREE.Matrix4();
     this.tmp = new THREE.Matrix4();
     this.mainLayer = this.makeLayer(SHARED_FRAME_MAIN_ID, 'main');
     this.overlayLayer = this.makeLayer(SHARED_FRAME_OVERLAY_ID, 'overlay');
     // MapLibre rebuilds its style after a context loss (`setStyle` from a serialised copy) and drops custom layers
     // ("cannot be restored after WebGL context loss"): until 2026-10-24 the 3D layer stayed blank until a reload.
-    this.host = options.host ?? null;
     this.map.on?.('webglcontextlost', () => this.contextLost());
     this.map.on?.('webglcontextrestored', () => this.contextRestored());
   }
 
   private readonly host: FrameRendererHost | null;
+  /** The livelier light, or null (`?light=today`); a probe may null it to draw the same page without tone or contact shade. */
+  lively: LivelyLight | null = null;
+  private contactAo: ContactAo | null = null;
   private readonly skyGradient: SkyGradientHandle | null = null;
 
   private contextLost(): void {
@@ -265,6 +283,7 @@ export class SharedFrame {
     this.restorePending = true;
     this.removedLayers = 0;
     this.shadowKey = '';
+    if (this.contactAo) this.contactAo = new ContactAo();
     // Its GL objects are gone with the context; dispose drops its canvas listeners and caches.
     // A host's renderer is the host's to dispose; it makes a new one on restore.
     if (!this.host) { try { old?.dispose(); } catch (_) { /* lost context */ } }
@@ -917,10 +936,16 @@ export class SharedFrame {
       let ok: boolean;
       // Submit without the shadow pass inside it (that is its own slot and a `shadow-redraw` mark).
       if (rec) rec.openExcept(PH.submit, PH.shadow);
+      // The overlay pass (route ribbon, question street) keeps its exact colours: the curve is the main pass's only.
+      if (this.lively) renderer.toneMapping = this.THREE.CustomToneMapping;
       try { ok = renderLosingContext(renderer, this.scene, this.camera, gl); }
-      finally { if (primer) { disposeShadowPrimer(primer); this.shadowPrimed = true; } if (rec) rec.closeExcept(PH.submit, PH.shadow); }
+      finally { if (this.lively) renderer.toneMapping = this.THREE.NoToneMapping; if (primer) { disposeShadowPrimer(primer); this.shadowPrimed = true; } if (rec) rec.closeExcept(PH.submit, PH.shadow); }
       if (phases) phases.add('three render main', performance.now() - r1);
       if (!ok) return;
+      if (this.lively && this.contactAo && ctx.zoom >= CONTACT_AO_MIN_ZOOM) {
+        this.contactAo.draw(gl, fm.clipFromWorld, this.camera.projectionMatrixInverse.elements, { strength: this.lively.contact, reachM: this.lively.contactM });
+        renderer.resetState();
+      }
     } else {
       const r0 = phases ? performance.now() : 0;
       if (rec) rec.open(PH.submit);

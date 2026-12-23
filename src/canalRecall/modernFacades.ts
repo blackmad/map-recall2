@@ -20,6 +20,7 @@
 import { isPaintedHex, pickWeighted, unitDraw, type EraProfile } from './buurtProfiles/profiles.js';
 import { rgbToLab } from './look/brickTone.js';
 import type { OwnWall } from './buurtProfiles/modernPandWalls.js';
+import type { OfficeFront } from './industrial/officeFronts.js';
 import { postwarFinishOn, postwarRunBrick, smoothPool } from './look/postwarFinish.js';
 
 /** CIE L* of a hex: a very light measured swatch (cream render, white panels) is paint whatever its tint. */
@@ -124,7 +125,10 @@ export type ModernVocabulary = { era: ModernEra; use: ModernUse; style: ModernSt
  * drew Haarlemmer Houttuinen's white render and Van Reigersbergenstraat's buff as dark brick). Ribbon and curtain
  * offices keep their concrete and pale spandrels. Without walls the city distribution stands.
  */
-export function modernVocabulary(f: ModernFacts, measured?: EraProfile | null, own?: OwnWall | null, run?: string | null, finishRule = postwarFinishOn(), pool?: string | null): ModernVocabulary | null {
+export function modernVocabulary(f: ModernFacts, measured?: EraProfile | null, own?: OwnWall | null, run?: string | null, finishRule = postwarFinishOn(), pool?: string | null, front?: OfficeFront | null): ModernVocabulary | null {
+  // An office somebody looked at (industrial/officeFronts.ts) draws what the photo shows, ahead of every draw.
+  const era = front && f.year !== null ? modernEraFor(f.year) : null;
+  if (front && era) return { era, use: 'office', style: front.style, styleIndex: MODERN_STYLE[front.style], family: front.brick ? 'own-brick' : 'own-paint', wall: front.wall, ...(front.accent ? { accent: front.accent } : {}) };
   const today = vocabularyToday(f, measured, own);
   return finishRule && today && !own ? postwarFinish(f, today, measured, postwarRunBrick(run), smoothPool(pool), run ?? null) : today;
 }
