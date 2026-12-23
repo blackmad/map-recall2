@@ -51,6 +51,7 @@ export type Design = Glaze & {
   /** panes across, from an opening's width */ colsPerWindow?: (w: number) => number;
   railC?: Col; rail?: RailKind; slab?: Col; panel?: Col; door?: Col; gate?: Col; soffit?: Col;
   /** the coping along the top: height, how far out, colour */ coping?: [number, number, Col];
+  /** anything the letters cannot say (a frame of loggias, balcony posts, a wavy parapet), drawn on the finished wall */ extra?: (b: BuildingTools, F: FR) => void;
 };
 export type Penthouse = {
   /** set back from the front and the rear wall, height over the roof, wall colour */ front: number; rear: number; h: number; wall: Col;
@@ -72,10 +73,11 @@ type Q3 = [number, number, number];
 const rect = (t0: number, t1: number, y0: number, y1: number, o: number): {pts: Q3[]} => ({pts: [[t0, y0, o], [t1, y0, o], [t1, y1, o], [t0, y1, o]]});
 
 /** A closed box on a wall: along t0..t1, up y0..y1, out o0..o1 (the back is left off when it stands on the wall). */
-export function box(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
+export function box(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col, ends = true) {
   const q: {pts: Q3[]}[] = [rect(t0, t1, y0, y1, o1),
     {pts: [[t0, y1, o1], [t1, y1, o1], [t1, y1, o0], [t0, y1, o0]]}, {pts: [[t0, y0, o0], [t1, y0, o0], [t1, y0, o1], [t0, y0, o1]]},
     {pts: [[t0, y0, o0], [t0, y0, o1], [t0, y1, o1], [t0, y1, o0]]}, {pts: [[t1, y0, o1], [t1, y0, o0], [t1, y1, o0], [t1, y1, o1]]}];
+  if (!ends) q.length = 3;
   if (Math.abs(o0) > 1e-6) q.push({pts: [[t1, y0, o0], [t0, y0, o0], [t0, y1, o0], [t1, y1, o0]]});
   addPolys(b, F.f, q, c);
 }
@@ -93,7 +95,7 @@ export function pane(b: BuildingTools, F: Face, t0: number, t1: number, y0: numb
   if (g.sill) box(b, F, t0 - 0.05, t1 + 0.05, y0 - g.sill[0], y0, 0, g.sill[1], g.sill[2]);
 }
 /** A rail along the front (and the ends) of a slab standing `out` m from the wall. */
-export function rail(b: BuildingTools, F: FR, t0: number, t1: number, y: number, out: number, kind: RailKind, c: Col, ends = true, h = 1.05) {
+export function rail(b: BuildingTools, F: FR, t0: number, t1: number, y: number, out: number, kind: RailKind, c: Col, ends = true, h = 1.05, step = 0.2) {
   if (kind === 'none') return;
   /* the exporter's materials are double-sided: one sheet is seen from both sides */
   const two = (pts: Q3[], col: Col) => addPolys(b, F.f, [{pts}], col);
@@ -103,7 +105,7 @@ export function rail(b: BuildingTools, F: FR, t0: number, t1: number, y: number,
     two([at(0, y + h - 0.07), at(1, y + h - 0.07), at(1, y + h), at(0, y + h)], c);
     if (kind === 'glass') { two([at(0, y + 0.08), at(1, y + 0.08), at(1, y + h - 0.07), at(0, y + h - 0.07)], 'canopyGlass'); return; }
     two([at(0, y + 0.08), at(1, y + 0.08), at(1, y + 0.13), at(0, y + 0.13)], c);
-    const n = Math.max(2, Math.round(L / 0.2)), e = 0.018 / L;
+    const n = Math.max(2, Math.round(L / step)), e = 0.018 / L;
     for (let k = 0; k <= n; k++) { const u = Math.min(1 - e, Math.max(e, k / n)); two([at(u - e, y + 0.13), at(u + e, y + 0.13), at(u + e, y + h - 0.07), at(u - e, y + h - 0.07)], c); }
   };
   run([t0, out], [t1, out]);
@@ -189,9 +191,43 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
     if (h.kind === 'gate') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: d.gate ?? 'bronze', edge: 0.08, depth: 0.25, cols: Math.max(2, Math.round(h.w / 0.6))}, 'dark'); continue; }
     pane(b, main, t0, t1, h.y[0], h.y[1], {...g, cols: h.cols ?? d.colsPerWindow?.(h.w) ?? (h.w > 3.3 ? 3 : h.w > 1.45 ? 2 : 1)});
   }
-  for (const [t0, t1, a, c, p, col] of d.boxes ?? []) if (a < y1) box(b, F, Math.max(0, t0), Math.min(F.len, t1), Math.max(a, y0), Math.min(c, y1 + 0.3), 0, p, col);
+  for (const [t0, t1, a, c, p, col] of d.boxes ?? []) if (a < y1) box(b, F, Math.max(0, t0), Math.min(F.len, t1), Math.max(a, y0), Math.min(c, y1 + 0.3), 0, p, col, !(d.thin && p <= 0.05));
   if (d.coping) box(b, F, 0, F.len, y1 - d.coping[0], y1 + 0.06, 0, d.coping[1], d.coping[2]);
   for (const f of later) f();
+  d.extra?.(b, F);
+}
+/** Flat courses in another brick along a wall, broken where an opening stands: heights of their middles, course height, how far out, colour. */
+export const stripes = (items: Item[], t0: number, t1: number, ys: number[], h: number, out: number, c: Col, gap = 0.02): NonNullable<Design['boxes']> => ys.flatMap(y => {
+  const hit = items.filter(i => i.y[0] < y + h / 2 && i.y[1] > y - h / 2).map(i => [i.t - i.w / 2 - gap, i.t + i.w / 2 + gap]).sort((p, q) => p[0] - q[0]), r: NonNullable<Design['boxes']> = [];
+  let s = t0;
+  for (const [a, z] of [...hit, [t1, t1]]) { if (Math.min(a, t1) - s > 0.12) r.push([s, Math.min(a, t1), y - h / 2, y + h / 2, out, c]); s = Math.max(s, z); }
+  return r;
+});
+/** Short light blocks beside an opening at the given heights. */
+export const quoins = (items: Item[], ys: number[], w: number, h: number, out: number, c: Col): NonNullable<Design['boxes']> => items.flatMap(i => ys.filter(y => y > i.y[0] - 0.4 && y < i.y[1] + 0.4)
+  .flatMap(y => [[i.t - i.w / 2 - 0.02 - w, i.t - i.w / 2 - 0.02, y - h / 2, y + h / 2, out, c], [i.t + i.w / 2 + 0.02, i.t + i.w / 2 + 0.02 + w, y - h / 2, y + h / 2, out, c]] as [number, number, number, number, number, Col][]));
+/** A parapet with a drawn top (waves, zigzags, steps): [along, height] points over the wall's flat top `y`, `D` thick, with a coping. */
+export function crest(b: BuildingTools, F: FR, y: number, pts: [number, number][], D: number, c: Col, cop?: [number, number, Col]) {
+  const body: {pts: Q3[]}[] = [], top: {pts: Q3[]}[] = [], n = pts.length, k = cop?.[0] ?? 0, o = cop?.[1] ?? 0;
+  for (let i = 0; i + 1 < n; i++) {
+    const [a, p] = pts[i], [z, q] = pts[i + 1];
+    if (z - a > 1e-4) body.push({pts: [[a, y, 0], [z, y, 0], [z, q, 0], [a, p, 0]]}, {pts: [[z, y, -D], [a, y, -D], [a, p, -D], [z, q, -D]]});
+    top.push({pts: [[a, p, o], [z, q, o], [z, q, -D], [a, p, -D]]});
+    if (cop) top.push({pts: [[a, p - k, o], [z, q - k, o], [z, q, o], [a, p, o]]}, {pts: [[a, p - k, 0], [z, q - k, 0], [z, q - k, o], [a, p - k, o]]});
+  }
+  for (const [i, s] of [[0, 1], [n - 1, -1]]) { const [a, p] = pts[i]; if (p > y + 0.01) body.push({pts: s > 0 ? [[a, y, -D], [a, y, 0], [a, p, 0], [a, p, -D]] : [[a, y, 0], [a, y, -D], [a, p, -D], [a, p, 0]]}); }
+  addPolys(b, F.f, body, c); addPolys(b, F.f, top, cop?.[2] ?? c);
+}
+/** A light frame of balconies standing before a wall: posts at `ts`, a slab at every height of `ys` (the last is the top beam), rails between. */
+export function balconyFrame(b: BuildingTools, F: FR, ts: number[], ys: number[], out: number, c: Col, kind: RailKind, o: {post?: number; slabT?: number; railC?: Col; foot?: number; h?: number; roof?: boolean; step?: number} = {}) {
+  const w = o.post ?? 0.22, s = o.slabT ?? 0.28, a = ts[0], z = ts[ts.length - 1];
+  for (const [i, y] of ys.entries()) if (i < ys.length - 1 || o.roof !== false) box(b, F, a, z, y - s, y, 0, out, c);
+  const levels = [o.foot ?? ys[0], ...ys];
+  for (let i = 0; i + 1 < levels.length; i++) {
+    const lo = levels[i], hi = levels[i + 1] - s; if (hi - lo < 0.2) continue;
+    for (const [k, t] of ts.entries()) { const t0 = k === 0 ? a : k === ts.length - 1 ? z - w : t - w / 2; box(b, F, t0, t0 + w, lo, hi, out - w, out, c); }
+  }
+  for (const y of ys.slice(0, -1)) rail(b, F, a + 0.08, z - 0.08, y, out - 0.1, kind, o.railC ?? c, true, o.h ?? 1, o.step);
 }
 /** The design read the other way round (a neighbour built in mirror image). */
 export const mirror = (d: Design, w: number): Design => ({...d,

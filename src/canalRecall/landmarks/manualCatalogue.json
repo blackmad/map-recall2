@@ -313681,5 +313681,200 @@
     ]
    ]
   }
+ },
+ {
+  "id": "memel-153",
+  "name": "Memeleiland, park side",
+  "modelUrl": "./models/memel-153.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012253898"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88262554,
+    52.39321959
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 84.4,
+   "widthMetres": 97.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88262554,
+    52.39321959
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012253898 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama recording_2024-10-16_06-25-31_02611 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.95,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2023,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#b3583f",
+   "red": "#994a3e",
+   "greyBrick": "#6c6660",
+   "blue": "#66717c",
+   "stone": "#eee8da",
+   "white": "#eceae2",
+   "concrete": "#a5a5a0",
+   "ochre": "#a85a2c"
+  },
+  "attribution": {
+   "title": "Memeleiland, park side",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-16_06-25-31_02611/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8836077,
+      52.3935854
+     ],
+     [
+      4.8835567,
+      52.3936223
+     ],
+     [
+      4.8834417,
+      52.3937052
+     ],
+     [
+      4.8834134,
+      52.3936913
+     ],
+     [
+      4.8833916,
+      52.3937079
+     ],
+     [
+      4.8832854,
+      52.3936531
+     ],
+     [
+      4.88329,
+      52.3936498
+     ],
+     [
+      4.8833136,
+      52.3936326
+     ],
+     [
+      4.8833352,
+      52.393617
+     ],
+     [
+      4.8823679,
+      52.3931147
+     ],
+     [
+      4.8823427,
+      52.3931329
+     ],
+     [
+      4.8823222,
+      52.3931476
+     ],
+     [
+      4.8823176,
+      52.3931509
+     ],
+     [
+      4.8822288,
+      52.3931047
+     ],
+     [
+      4.8821943,
+      52.3930869
+     ],
+     [
+      4.8821872,
+      52.3930833
+     ],
+     [
+      4.8821803,
+      52.3930797
+     ],
+     [
+      4.8821857,
+      52.3930759
+     ],
+     [
+      4.8821956,
+      52.3930686
+     ],
+     [
+      4.8821971,
+      52.3930675
+     ],
+     [
+      4.8822655,
+      52.3930176
+     ],
+     [
+      4.8822677,
+      52.3930187
+     ],
+     [
+      4.8822867,
+      52.3930052
+     ],
+     [
+      4.8822844,
+      52.393004
+     ],
+     [
+      4.8823177,
+      52.3929805
+     ],
+     [
+      4.8823362,
+      52.3929674
+     ],
+     [
+      4.8823379,
+      52.3929684
+     ],
+     [
+      4.8823711,
+      52.3929451
+     ],
+     [
+      4.8823828,
+      52.3929511
+     ],
+     [
+      4.8823845,
+      52.3929499
+     ],
+     [
+      4.8825086,
+      52.3930147
+     ],
+     [
+      4.8829194,
+      52.393227
+     ],
+     [
+      4.8836077,
+      52.3935854
+     ]
+    ]
+   ]
+  }
  }
 ]
