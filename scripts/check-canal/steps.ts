@@ -192,7 +192,7 @@ export const REST_CHECKS = [
   'check:pilaster-tone', 'test:markets', 'test:terraces', 'test:street-life', 'check:tunnels', 'test:map-guard',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
-  'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'test:bag-tiles',
+  'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'test:building-types',
   'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'test:landmark-abutters',
@@ -215,7 +215,7 @@ export const REST_CHECKS = [
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
   'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
-  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:empty-bays', 'check:shared-outlines', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges',
+  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */

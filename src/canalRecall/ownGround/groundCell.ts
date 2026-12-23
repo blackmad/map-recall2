@@ -637,8 +637,17 @@ export function buildCell(input: CellInput): BuiltCell {
     .filter(r => r.pts.length >= 3).map(({ pts, holes }) => ({ pts, holes, bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))] }))
     .filter(g => g.bb[2] > x0 && g.bb[0] < x1 && g.bb[3] > y0 && g.bb[1] < y1 && g.bb[2] - g.bb[0] >= step + 0.5 && g.bb[3] - g.bb[1] >= step + 0.5);
   let greenCulled = 0;
+  // The rings by GREEN_BIN_M squares: nine probes a land quad each walked every ring of the cell (1.5 s of two LOD 0
+  // cells, 2026-12-22). Any ring holding the point answers, so the order they are met in does not matter.
+  const GREEN_BIN_M = 32, greenBins = new Map<number, typeof greenRings>(), binKey = (i: number, j: number) => (i + 1_048_576) * 2_097_152 + (j + 1_048_576);
+  for (const g of greenRings) {
+    const i1 = Math.floor(Math.min(g.bb[2], x1 + 2 * step) / GREEN_BIN_M), j1 = Math.floor(Math.min(g.bb[3], y1 + 2 * step) / GREEN_BIN_M);
+    for (let i = Math.floor(Math.max(g.bb[0], x0 - 2 * step) / GREEN_BIN_M); i <= i1; i++) for (let j = Math.floor(Math.max(g.bb[1], y0 - 2 * step) / GREEN_BIN_M); j <= j1; j++) { const k = binKey(i, j), l = greenBins.get(k); if (l) l.push(g); else greenBins.set(k, [g]); }
+  }
+  // Asked only of the land grid's quads and their probes, within two steps of the cell (the bins' reach).
   const inGreenUnion = (x: number, y: number) => {
-    for (const g of greenRings) {
+    const bin = greenBins.get(binKey(Math.floor(x / GREEN_BIN_M), Math.floor(y / GREEN_BIN_M)));
+    if (bin) for (const g of bin) {
       if (x < g.bb[0] || x > g.bb[2] || y < g.bb[1] || y > g.bb[3]) continue;
       if (pointInRing(g.pts, x, y) && !g.holes.some(h => pointInRing(h, x, y))) return true;
     }

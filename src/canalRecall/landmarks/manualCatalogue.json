@@ -298912,7 +298912,9 @@
     "name": "Raadhuis Nieuwer-Amstel",
     "modelUrl": "./models/raadhuis-nieuwer-amstel.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012131061"
+      "NL.IMBAG.Pand.0363100012131061",
+      "passage:NL.IMBAG.Pand.0363100012246234:4",
+      "passage:NL.IMBAG.Pand.0363100012246234:8"
     ],
     "spatialSuppression": false,
     "footprint": {

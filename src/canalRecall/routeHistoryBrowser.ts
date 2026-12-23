@@ -95,6 +95,7 @@ export interface ShareHost {
   /** For the share card (G6): game.js GameState.FINISHED is 5. */
   state?: number;
   raceTime?: number;
+  _heldTime?: number;
   player?: (ShareCardPoint & { distancePx?: number }) | null;
   routePath?: ShareCardPoint[] | null;
   track?: { startPoint?: ShareCardPoint; finishPoint?: ShareCardPoint } | null;
@@ -159,7 +160,7 @@ export function shareCardInput(game: ShareHost): ShareCardInput {
     route,
     destination: game.routeTo?.name || labels.fallbackPlace,
     distanceM: (game.player?.distancePx ?? 0) / PX_PER_M,
-    timeS: game.raceTime ?? 0,
+    timeS: Math.max(0, (game.raceTime ?? 0) - (game._heldTime ?? 0)),
     ribbon: game.gameyFeatures && game._ribbon ? game._ribbon : null,
     modeLabel: mode,
     area: game.currentNeighborhood || null,

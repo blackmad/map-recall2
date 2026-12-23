@@ -131,8 +131,8 @@ export const BRICK_TONE: Readonly<Record<string, { hueTarget: number; chromaKeep
 export const BRICK_TONE_FAMILIES: readonly string[] = Object.keys(BRICK_TONE);
 
 /** A brick hex of `family` corrected at strength `s` (0 = unchanged): chroma and hue moved s of the way to the family's target, L kept. */
-export function brickToneHex(hex: string, s: number, family = 'red-brick'): string {
-  const t = BRICK_TONE[family];
+export function brickToneHex(hex: string, s: number, family = 'red-brick', tones = BRICK_TONE): string {
+  const t = tones[family];
   if (!t || !(s > 0) || !/^#[0-9a-f]{6}$/i.test(hex)) return hex;
   const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
   const [L, a, b] = rgbToLab(rgb), C = Math.hypot(a, b), h = Math.atan2(b, a) * 180 / Math.PI;

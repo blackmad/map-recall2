@@ -370,3 +370,30 @@ test('a machine with no idle time still compiles its trees', () => {
   assert.equal(treeIdleBudgetMs(late, true, 250), 5, 'timed out: 2 % of the wait');
   assert.equal(treeIdleBudgetMs(late, true, 5000), 12, 'and never a long hitch');
 });
+
+test('a resting cull never lacks an instance the view meets, and tests far fewer frames', () => {
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const b = new GroupBatch('g', false);
+  for (let c = 0; c < 120; c++) {
+    const x = (c % 12) * 60 - 330, y = Math.floor(c / 12) * 60 - 270, at = b.reserve(c, 30);
+    for (let i = at; i < at + 30; i++) { b.matrices.set(new THREE.Matrix4().toArray(), 16 * i); b.spheres.set([x + rnd() * 60, y + rnd() * 60, 4 + rnd() * 8, 2 + rnd() * 4], 4 * i); }
+    b.bound(b.segs[c], at);
+  }
+  const make = (cap: number) => new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial(), cap);
+  const cull = new BatchCull(THREE, b, make, false, null), camera = new THREE.PerspectiveCamera(45, 1.6, 0.5, 2500), frustum = new THREE.Frustum(), clip = new THREE.Matrix4();
+  camera.up.set(0, 0, 1);
+  let rested = 0;
+  for (let f = 0; f < 1200; f++) {
+    // 5 m/s at 60 fps with a sway, a sharp turn at 600 and a jump at 900.
+    const x = -250 + f * 5 / 60 + (f >= 900 ? 200 : 0), a = 0.12 * Math.sin(f / 40) + (f >= 600 ? Math.min(1.6, (f - 600) / 30) : 0);
+    camera.position.set(x, 0, 12); camera.lookAt(x + Math.cos(a) * 20, Math.sin(a) * 20, 6); camera.updateMatrixWorld();
+    clip.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    frustum.setFromProjectionMatrix(clip);
+    if (cull.rest.holds(frustum.planes, f * 1000 / 60)) rested++;
+    cull.update(clip, undefined, f * 1000 / 60);
+    const flags = (cull as unknown as { keptFlags: Uint8Array }).keptFlags;
+    for (let i = 0; i < b.n; i++) if (!flags[i]) assert.ok(!frustum.intersectsSphere(new THREE.Sphere(new THREE.Vector3(b.spheres[4 * i], b.spheres[4 * i + 1], b.spheres[4 * i + 2]), b.spheres[4 * i + 3])), `frame ${f}: instance ${i} is in view and not drawn`);
+  }
+  assert.ok(rested > 700, `rested ${rested} of 1200 frames`);
+});

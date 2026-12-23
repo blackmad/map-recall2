@@ -95,6 +95,9 @@ export interface BuildingFactTile {
 }
 
 export const BUILDING_FACT_ZOOM = 14;
+/** The building a drawn piece belongs to (`part:`, `passage:`, `tower:` tile features); any other id is its own. Facts
+ *  (year, use, wall) and the look are the building's: pieces drew without a year, each in its own colour and windows. */
+export const pieceOwnerId = (id: string) => /^(?:part|passage|tower):(NL\.IMBAG\.Pand\.\d{16}|[wr]\d+)/.exec(id)?.[1] ?? id;
 export const shortBuildingId = (id: string) => id.replace(/^NL\.IMBAG\.Pand\./, 'P');
 
 /** A year the register means, not a placeholder (BAG uses 1005 for unknown). */
