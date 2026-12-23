@@ -2133,16 +2133,17 @@
   }
  },
  "amstel-hotel": {
-  "sourceHash": "97368883a7a23cd1",
+  "sourceHash": "b2d004f158caa954",
   "buildVersion": 3,
-  "bytes": 257996,
-  "triangles": 19985,
+  "bytes": 258064,
+  "triangles": 20002,
   "far": true,
   "lod2": {
-   "sourceHash": "97368883a7a23cd1",
+   "sourceHash": "b2d004f158caa954",
    "buildVersion": 6,
-   "bytes": 25484,
-   "triangles": 1500
+   "bytes": 19384,
+   "triangles": 995,
+   "cap": 1000
   }
  },
  "faralda-crane-hotel": {
@@ -4181,8 +4182,9 @@
   "lod2": {
    "sourceHash": "4fc0fcd2df2a866a",
    "buildVersion": 6,
-   "bytes": 34000,
-   "triangles": 1499
+   "bytes": 22904,
+   "triangles": 897,
+   "cap": 900
   }
  },
  "max-euwe-centrum": {
@@ -9742,8 +9744,9 @@
   "lod2": {
    "sourceHash": "c8868fac87e810bb",
    "buildVersion": 6,
-   "bytes": 33920,
-   "triangles": 1499
+   "bytes": 19508,
+   "triangles": 700,
+   "cap": 700
   }
  },
  "bloemgracht-20-36": {

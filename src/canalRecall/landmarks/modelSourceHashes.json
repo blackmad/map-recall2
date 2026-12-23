@@ -1,5 +1,5 @@
 {
-  "toolchain": "3dfaed95bad049230cd0aca84bcbe5ba12744d6d17f9f2a810257a8c059e92b7",
+  "toolchain": "6e6ba9c88086d67f756e77d6e75a59253a065b44ab27c4e3e5114ae501144a40",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -17,7 +17,7 @@
     "amsta-de-poort": "798d74f0e58f713de7a268130327fa368bd4b9d4283625247c4ed142c22d9d33",
     "amstel-127-135": "d0a56bc5fed93aa817ffa0e3836936d40048cf632c55802326c79cb3eecbb551",
     "amstel-179": "655a6646d5e61a6b75e42cacb36963a9e31e98a8afa4e9d0bf50bf2bea1e5385",
-    "amstel-hotel": "2776dfc56e4b86bef48fda45a6a75c9ae0b92f97fcb2b2d165e0fbee29203a59",
+    "amstel-hotel": "d670ba6705984fc2a8ad3b0f5990066cdc3125b97bb2b61abdbbb41c436f66bc",
     "amstelkerk": "7d0006e501242445f708021bd1799c630ed4e47c2e6a99e7bd86353bed7ef21f",
     "amstelstation": "5bce853c442ed4257d2f5f92329a504b5c4dbaa30dcb1ad01af3720192ba8290",
     "amsterdam-dungeon": "61ba0aa92791dcf7e4f8aaedbdfc44b0bcd19ab360398c5f5f835873105b6b44",

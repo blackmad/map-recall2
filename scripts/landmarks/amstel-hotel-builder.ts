@@ -216,12 +216,12 @@ function body(b: BuildingTools) {
   b.add(g(0, 22.7), BRICK); b.add(g(22.69, 22.96), 'slate');
   // long roofs: steep slate to a flat ridge, the lift and plant rooms on top
   for (const h of [S, N]) {
-    const [x0, x1] = [Math.min(h.turret0, h.wall1 + Math.sign(h.wall1)), Math.max(h.turret0, h.wall1 + Math.sign(h.wall1))], p: [number, number][] = [[EAST + 0.55, 22.9], [-9.9, 25.7], [-4.4, 26.95], [-2.2, 26.95], [4.6, 25.75], [WEST - 0.55, 22.9]];
+    const [x0, x1] = [Math.min(h.turret0, h.wall1 + Math.sign(h.wall1)), Math.max(h.turret0, h.wall1 + Math.sign(h.wall1))], p: [number, number][] = [[EAST + 0.55, 22.9], [-9.9, 25.7], [-4.4, 27.08], [-2.2, 27.08], [4.6, 25.75], [WEST - 0.55, 22.9]];
     hull(b, [...p.slice(1).map((q, i) => [[[x0, p[i][1], p[i][0]], [x1, p[i][1], p[i][0]], [x1, q[1], q[0]], [x0, q[1], q[0]]], 'slate'] as [P3[], Col]), [p.map(([z, y]) => [x0, y, z] as P3), 'slate'], [p.map(([z, y]) => [x1, y, z] as P3), 'slate'], [[[x0, 22.9, EAST + 0.55], [x1, 22.9, EAST + 0.55], [x1, 22.9, WEST - 0.55], [x0, 22.9, WEST - 0.55]], 'slate']]);
-    const c = (h.wall1 + h.end) / 2; mansard(b, [c - 4.35, c + 4.35, -11.45, 6.15], 22.9, [c - 3.05, c + 3.05, -9.95, 4.65], 28.3, true);
+    const c = (h.wall1 + h.end) / 2; mansard(b, [c - 4.35, c + 4.35, -11.45, 6.15], 22.9, [c - 3.05, c + 3.05, -9.95, 4.65], 28.36, true);
     for (const east of [true, false]) { const z = east ? EAST - FORWARD : WEST + FORWARD, f = east ? new Front(b, [c + 2, z], [c - 2, z]) : new Front(b, [c - 2, z], [c + 2, z]); dormer(f, 2, 23.05, 2.0, 2.7, -0.95, true); }
   }
-  mansard(b, [N.turret0 + 0.15, S.turret0 - 0.15, EAST + 0.6, WEST - 0.6], 22.9, [N.turret0 + 1.25, S.turret0 - 1.25, -9.6, 4.3], 29.45, true);
+  mansard(b, [N.turret0 + 0.15, S.turret0 - 0.15, EAST + 0.6, WEST - 0.6], 22.9, [N.turret0 + 1.25, S.turret0 - 1.25, -9.6, 4.3], 29.54, true);
   const f = new Front(b, [0, 0], [1, 0]); for (const [x0, x1, z0, z1, y] of [[8.4, 13, -3.8, 1.4, 28.65], [20.6, 24.9, -6.6, -1.9, 28.65], [-11.6, -8.3, -7.8, 1.8, 28.65], [-27.0, -23.4, -4.6, -1.7, 28.55]]) solid(f, x0, x1, 25.6, y, z0, z1, 'slate');
 }
 
