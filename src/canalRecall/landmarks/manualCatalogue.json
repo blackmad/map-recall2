@@ -301555,5 +301555,195 @@
         ]
       ]
     }
+  },
+  {
+    "id": "overtoom-120",
+    "name": "Overtoom 120",
+    "modelUrl": "./models/overtoom-120.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012089314"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.87448552,
+        52.36302655
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 64,
+      "widthMetres": 46
+    },
+    "surveyed": {
+      "anchor": [
+        4.87448552,
+        52.36302655
+      ],
+      "northOffsetDegrees": -0.403,
+      "source": "Vertex average of the BAG 0363100012089314 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.1 m under NAP (scripts/landmarks/overtoom-120-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/overtoom-120-inventory.json. North offset -0.40: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 20.2,
+    "bagYear": 1927,
+    "materialOverrides": {
+      "brick": "#7d6655",
+      "red": "#7d584b",
+      "greyBrick": "#5f4d47",
+      "stone": "#e9e8e2",
+      "sandstone": "#b9b0a0",
+      "concrete": "#a3aab0",
+      "copper": "#3a322e",
+      "slate": "#2c3236",
+      "green": "#4c6b58",
+      "ochre": "#9a5f30",
+      "blue": "#7893a0",
+      "gold": "#aaa076",
+      "pink": "#939d97",
+      "frame": "#e9e8e2",
+      "glass": "#5d6f7a"
+    },
+    "attribution": {
+      "title": "Overtoom 120 (1927)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012089314",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): brown brick between two towers, a terrace with blue hotel letters, oak shopfronts with coloured glass; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.87465602,
+            52.36298301
+          ],
+          [
+            4.87465367,
+            52.36298644
+          ],
+          [
+            4.87462451,
+            52.36302913
+          ],
+          [
+            4.87459834,
+            52.36306744
+          ],
+          [
+            4.87458112,
+            52.36306304
+          ],
+          [
+            4.87457249,
+            52.36307573
+          ],
+          [
+            4.87454588,
+            52.36311488
+          ],
+          [
+            4.87453986,
+            52.36312398
+          ],
+          [
+            4.87453257,
+            52.36313501
+          ],
+          [
+            4.87446672,
+            52.36323461
+          ],
+          [
+            4.87446633,
+            52.36323519
+          ],
+          [
+            4.87446217,
+            52.36323416
+          ],
+          [
+            4.8744625,
+            52.36323366
+          ],
+          [
+            4.87440067,
+            52.36321828
+          ],
+          [
+            4.87439443,
+            52.36321673
+          ],
+          [
+            4.87445995,
+            52.36311684
+          ],
+          [
+            4.87445925,
+            52.36311667
+          ],
+          [
+            4.87449217,
+            52.36306773
+          ],
+          [
+            4.87442253,
+            52.3630502
+          ],
+          [
+            4.87443726,
+            52.36302806
+          ],
+          [
+            4.87434981,
+            52.36300578
+          ],
+          [
+            4.87427295,
+            52.36298621
+          ],
+          [
+            4.87417883,
+            52.36296224
+          ],
+          [
+            4.8741199,
+            52.36294723
+          ],
+          [
+            4.87423948,
+            52.36278035
+          ],
+          [
+            4.8743196,
+            52.36266076
+          ],
+          [
+            4.87440119,
+            52.36268119
+          ],
+          [
+            4.87479733,
+            52.36277668
+          ],
+          [
+            4.87472801,
+            52.3628776
+          ],
+          [
+            4.87472267,
+            52.36288542
+          ],
+          [
+            4.87469302,
+            52.36292884
+          ],
+          [
+            4.87465602,
+            52.36298301
+          ]
+        ]
+      ]
+    }
   }
 ]

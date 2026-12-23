@@ -859,6 +859,7 @@ import {buildHugoDeGroot68} from './hugo-de-groot-68-builder';
 import {buildZeeburgerpad94} from './zeeburgerpad-94-builder';
 import {buildSpaarndammerdijk3} from './spaarndammerdijk-3-builder';
 import {buildOvertoom2} from './overtoom-2-builder';
+import {buildOvertoom120} from './overtoom-120-builder';
 import {buildTweedeNassaustraat23} from './tweede-nassaustraat-23-builder';
 import {buildWaterlooplein131} from './waterlooplein-131-builder';
 import {buildSarphatistraat141} from './sarphatistraat-141-builder';
@@ -2010,6 +2011,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='zeeburgerpad-94')buildZeeburgerpad94(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='spaarndammerdijk-3')buildSpaarndammerdijk3(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='overtoom-2')buildOvertoom2(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='overtoom-120')buildOvertoom120(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='tweede-nassaustraat-23')buildTweedeNassaustraat23(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='waterlooplein-131')buildWaterlooplein131(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='haarlemmerstraat-165')buildHaarlemmerstraat165(helpers,(g,hex)=>addDecal(g,hex,false));

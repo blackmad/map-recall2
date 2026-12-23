@@ -1069,6 +1069,11 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "overtoom-120": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Overtoom 120 (2026-12-22): the four shop windows of Albert Heijn under Hotel Abba are open and draw as one live supermarket; the oak gate, the hotel's stairs, the coloured glass and the letters are the building's own."
+    },
     "tweede-nassaustraat-23": {
       "mode": "open",
       "kind": "mixed-block",

@@ -9731,6 +9731,21 @@
       "version": "2100d5c8020baff2",
       "dateSource": "asset-update"
     },
+    "overtoom-120": {
+      "updatedAt": "2026-12-22T23:53:31.332Z",
+      "version": "ee14b2ea8da0f2fc",
+      "dateSource": "asset-update"
+    },
+    "overtoom-120.lod1": {
+      "updatedAt": "2026-12-22T23:47:07.800Z",
+      "version": "835b58b2c3b34a68",
+      "dateSource": "asset-update"
+    },
+    "overtoom-120.lod2": {
+      "updatedAt": "2026-12-22T23:47:08.500Z",
+      "version": "1a079c2ec4b97794",
+      "dateSource": "asset-update"
+    },
     "overtoom-197": {
       "updatedAt": "2026-10-20T10:16:57.781Z",
       "version": "8d85fc2556b3d741",
@@ -12717,13 +12732,13 @@
       "dateSource": "asset-update"
     },
     "tweede-nassaustraat-23.lod1": {
-      "updatedAt": "2026-12-22T23:24:04.484Z",
-      "version": "8698bd4906eb871b",
+      "updatedAt": "2026-12-22T23:30:42.048Z",
+      "version": "ffe38244dc3ad625",
       "dateSource": "asset-update"
     },
     "tweede-nassaustraat-23.lod2": {
-      "updatedAt": "2026-12-22T23:24:05.032Z",
-      "version": "7f004f2ff122e1b2",
+      "updatedAt": "2026-12-22T23:30:43.032Z",
+      "version": "a9fee7a957ebf51d",
       "dateSource": "asset-update"
     },
     "uilenburger-synagoge": {

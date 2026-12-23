@@ -70,6 +70,9 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
       { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
     ] },
+  { note: 'big-stores-20261222i', place: 'Overtoom 120', pand: P('012089314'), why: 'Albert Heijn is lettered on the shop windows between the two stairs and right of them on the panoramas of 2025-07-31 (and of 2019-01-07); one supermarket behind the whole front, Hotel Abba above it; the night shop the list had is not there: the old house on the left has no shop',
+    row: { template: 'ah', word: '', at: [4.87457, 52.362715] },
+    layout: [{ template: 'ah', word: '', s: [4.874453, 52.362693, 4.874782, 52.362772] }] },
   { note: 'big-stores-20261222h', place: 'Tweede Nassaustraat 23', pand: P('012140258'), why: 'Dirk van den Broek is on the boards of both streets on the panoramas of 2025-06-18 (and of 2019-01-07); one supermarket behind the whole arcade',
     row: { template: 'dirk', word: '', at: [4.877895, 52.38256] },
     layout: [

@@ -1,5 +1,5 @@
 {
-  "toolchain": "6b07b06ea26c7b41ee2bbfe31a2f96044fbb8e3893e391afdab49fb5e2649744",
+  "toolchain": "5b2a5cf1eae631b7c488e66950b352237beeaf69dab329509bbe026c51a53c2f",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -677,6 +677,7 @@
     "oudezijds-achterburgwal-151-155": "26084e73054b0d0372d982b0cbdadf0563a0771ba00b2bc885eef73ce317b0b0",
     "oudezijds-achterburgwal-74-82": "7da2be3f60540343eca20ac36b5bb1d267bee8e1bf909646455719d33ebc9e6c",
     "oudezijds-voorburgwal-92-160": "9b4449e15c33a639ccbbfafbecd0b473268dc19be4895acabd3800a9a498e4d8",
+    "overtoom-120": "3830199ed0d981dc8272e62f0ea9599e093278e9e6cd12151720acc4cf6e21f7",
     "overtoom-197": "818f8486b937ad83a2c09dcfa1611bb8c37e493a0dd0fdea89cfeed4f804ee91",
     "overtoom-1982-hollandsche-manege": "d6c37b86f319b91d567d807a03a3b397c44b6a8e32388145094cad5c14068ef2",
     "overtoom-2": "f84f5a53189c8280a212e994161edc76b13f8d6d4aab71b1b1d4c4cd26469623",

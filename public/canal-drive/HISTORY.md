@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Overtoom 120: Hotel Abba over a supermarket, and two old houses (2026-12-23)
+
+- **One BAG pand, three buildings**: 0363100012089314 (BAG year 1927) holds the hotel, the old house on its left and a house on the street behind,
+  joined by the low supermarket hall. `overtoom-120-builder.ts` gives each its own front. About 10,000 triangles.
+- **How far a parapet stands before the wall** shows on flat photos too: at the seam between two panoramas a strip is lost (here one B of ABBA).
+  `lost = spacing * depth / (distance - depth)`, so 1.15 m.
+- Inferred: the courtyard sides. The bent shopfront at the right is drawn straight.
+
 ## Tweede Nassaustraat 23: flats over an arcade, with a supermarket behind it (2026-12-22)
 
 - **The corner of the Tweede Nassaustraat and De Wittenstraat** (BAG 0363100012140258, 1987): `tweede-nassaustraat-23-builder.ts` has the arched stair

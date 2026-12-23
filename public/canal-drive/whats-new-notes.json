@@ -2,6 +2,37 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "Hotel Abba and its supermarket on the Overtoom",
+      "text": "Hotel Abba stands on the Overtoom with its two brick towers, a terrace over the whole width and blue letters. Albert Heijn is open below, behind oak shopfronts with coloured glass.",
+      "where": [
+        4.87458,
+        52.36271
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-overtoom120-front-before.jpg",
+          "alt": "A plain block with rows of small windows",
+          "caption": "The front — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-overtoom120-front-after.jpg",
+          "alt": "A brown brick hotel between two towers, a terrace and a supermarket below",
+          "caption": "The front — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-overtoom120-shop-before.jpg",
+          "alt": "The ground floor of a plain block",
+          "caption": "The shops — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-overtoom120-shop-after.jpg",
+          "alt": "Oak shopfronts with coloured glass, Albert Heijn and Hotel Abba in blue letters",
+          "caption": "The shops — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Yellow stairs and blue balconies at the Tweede Nassaustraat",
       "text": "The flats on the corner of the Tweede Nassaustraat and De Wittenstraat have their arched green and yellow stair windows, blue balconies and white bays. Dirk van den Broek is open behind the arcade.",
