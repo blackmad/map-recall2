@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Doors stand on the street (2026-12-23)
+
+- **Why:** three ride notes on one morning (e98847fd Weteringschans "door not at street levle", 3aa19bd8 and 16d61410 "not on ground").
+- **Whole blocks held up by their yard:** a house comes down to the pavement at its street walls, but no other wall was let more than 0.5 m under its
+  ground, so a garage deck behind kept the block at the Weteringschans 1.2 m up. A yard wall may go 1.5 m under now (`ownGround/shopBase.ts YARD_BURY_M`);
+  shops keep the half metre, because their other walls can stand on a street. `house-fronts.json` rebuilt: 8,882 houses.
+- **Bare wall under every door:** a wall reaches down to a falling pavement and its door does not, and the plain painted door stands 24 cm up its cell.
+  Every street door of a generated house has a stone step whose foot reaches down with the wall (`doorFoot.ts`), on its own allowance, so no house changes
+  its other parts. Stoops, raised entrances, porches and shops bring their own.
+- **Counted** on the 171,805 doors near a cafe table: more than 15 cm up 14,567 to 13,526, more than half a metre 3,833 to 3,173; those stand on their step.
+  What is left lies between two streets at different levels, which one storey line cannot both meet.
+
 ## Balcony brackets, corner sign boards, a panelled block and black corners (2026-12-23)
 
 - **"supports too narrow" (bf9e3654, Nassaukade 145):** an earlier pass made the brackets 16 cm wide and the picture did not change. Every face across

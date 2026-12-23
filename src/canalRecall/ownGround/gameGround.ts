@@ -34,7 +34,7 @@
 // supplies the camera; `GroundHost` is the thin adapter the page implements
 // (repaint, hiding the basemap's own ground). THREE is injected.
 
-import { shopBaseOn, shopFrontBase } from './shopBase.js';
+import { shopBaseOn, shopFrontBase, type FrontPoints } from './shopBase.js';
 import { RiderLevel, sameLevel } from './riderLevel.js';
 import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
 import { railLightTone } from './railLight.js';
@@ -1885,7 +1885,7 @@ export class OwnGround {
     if (!local.every(p => this.store.hasRelief(p[0], p[1]))) return undefined;
     if (!groundFrontsOn()) return footprintBase(local, this.store.surface.ground).base;
     const base = frontBase(local, this.store.surface.ground).base;
-    return at ? shopFrontBase(local, at.map(p => toLocal(p[0], p[1]) as Vec2), base, this.store.surface.ground) : base;
+    return at ? shopFrontBase(local, at.map(p => toLocal(p[0], p[1]) as Vec2), base, this.store.surface.ground, (at as FrontPoints).buryM) : base;
   }
 
   /**
