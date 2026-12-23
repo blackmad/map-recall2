@@ -1,5 +1,75 @@
 # Canal Recall — what is built
 
+## Cmd-K finds a shop by all its names and by its trade (2026-12-23)
+
+David: "why can't I find 'the plug' or 'the string' (guitar shops) in cmd-k, or Muziekhandel Sacksioni". The search of 2026-12-22 was not live yet,
+and it knew De Plug and Sacksioni Guitarshop by one name each.
+
+- **Names** (`shopDirectory/knownNames.ts`): about 3,150 more names on 2,600 shops, from the OSM, Foursquare and Overture listings already in the repository. A
+  listing counts as the same business only when its own words match (trade words, the city and the shop's street name left out) at the same door or a
+  few metres off, or when it has the same website at the same door. A name that a neighbour's front carries stays the neighbour's.
+- **Addresses:** 404 shops without one take it from such a listing; 414 of 11,790 still have none.
+- **Trade** (`game/tradeTerms.ts`): English and Dutch words per kind ("guitar", "gitaar", "muziekwinkel") and the mapped kitchen ("sushi"), ranked after every
+  match on a name or address. A violin or piano maker is not listed for "guitar", when its name says so.
+- `check:bundles-fresh` now also covers the four ride bundles (`esbuild-ride-bundle.mjs`): a merge had kept a stale route-selection bundle and every jump threw.
+- An artwork that was both a map pin and on the street-art list was listed twice; now once, with its maker.
+- **Tested:** 50 random shops: all 74 names they have in the listings find them in the first eight results; one abbreviation ("Awco" for Amsterdam Watch Company)
+  does not.
+- An article a name lacks costs little: "the plug" is De Plug without any alias.
+
+## 83 nameless shopfronts named from street photos (2026-12-22)
+
+David's notes 75b74aca, 2249e5e6, 2e84186e, 79b34597 ("what's this generic no name front?"). 856 shop and food fronts had no name. 455 get
+one from a listing at their own address (`addressFills.ts`, the Kalverstraat lane); these are the other 395.
+
+- **Read from photos:** 365 have a 2025 street panorama. 105 looked like they had a readable sign; 83 passed the check below and are rows in
+  `shopNoteFixesNameless.ts`, each with what was read and the photo's date. The other 312 stay nameless: no photo, shut, blank or unsure.
+- **Whose sign is it:** the first check drew each footprint's outer bearings over the photo. Seen at an angle these include the hidden rear corners,
+  so the band reaches over the neighbour, and 22 of the 105 signs were next door's (New Balance, Burgerbar, 24K, ...). What works is casting a ray per
+  photo column at every footprint around the camera and keeping the first wall it hits.
+- **Where a name does not reach the front:** 7 of the 83 are in the data and in Cmd-K only. Three are hotels, which draw the house's own ground
+  storey by rule (`hotelFront.ts`, 264 hotels); four are hand-built models with no live shop bay (Mensen Onder Elkaar, Miele, Cartier, Jansz).
+- **d4c6f05d** (Oudezijds Achterburgwal 120) read HEART OF: `signWord` stops at 14 letters or a dropped city word. This name is fixed by hand, the rest are in TODO. Its front
+  still draws two empty shop windows, because it is a hotel.
+- **Search has no button** on the ride screen, so phones cannot open it: offered to David with a picture, he chose to leave it out.
+
+## Cmd-K finds every building and shop (2026-12-22)
+
+David: "why no condomeria? or at least, can't cmd-k for it". The model was there; the search was not told.
+
+- **Cause:** Cmd-K listed the ride's destination pool, and a model without a landmark record (`landmarkId`) is no destination: 559 of the 983
+  hand-made landmark models had none. Shops came from the OSM types the label catalogue ranks, plus chains. Measured on main: 486 of 918 landmark models, 587 of 613 other
+  modelled buildings, 191 of 326 parks and squares and 5,453 of 13,052 named fronts were not found by their own name.
+- **Lists:** `search-places.json` (`npm run build:search-places`: every placed model and block face, landmarks, parks, squares; 2,080 rows, 55 KB
+  gzipped) and `shops/index.json` (the shop directory's rows; 350 KB gzipped), both fetched when the palette first opens.
+  `searchCoverage.test.ts` rebuilds the first and searches every name in both, so a new model that is not listed fails `test:hud`.
+- **Matching** (`placeSearch.ts`): one typo from four letters, two from eight, swapped letters counting as one, also half typed; only when too few names match as typed,
+  and only the nearest spelling. Spacing is no typo ("albertheijn", "hm"), and a trade word too many is dropped ("cafe t smalle"). A chain
+  typed in full lists its branches nearest first with address and distance; half typed, three of them and then other names.
+  At 4x CPU slowdown: about 10 ms a letter (median), 70 ms for the first.
+- **Quiz rides:** no address, square or street-named building is listed or matched, since the street may be the answer (`namesAllowed`).
+- **Arrival** (`jumpStand.ts`): on the place's own street, by the front's bearing, then the street in its address, then the nearest named street,
+  looking at it. The nearest road to a building's middle is often the alley behind. Of the shops with an address, 91 % stand on that street; the rest are
+  mostly corners whose front looks onto the other one. A boat rider is put on the bike, as the nearest canal can be 100 m off (111 m for the Condomerie).
+  The first such jump loads the street network.
+## Click a shop, get the shop (2026-12-23)
+
+David: "when I click a business, I want the info card to be info about the business and a link to it somewhere". A click on any shopfront said only
+"BUILT 1635".
+
+- **Data** (`npm run shops:directory`, 12 s, no network; sources `data/shops/listings.json.gz`, refreshed by `npm run shops:listings`): every front the
+  ride letters, matched to OpenStreetMap or Overture. 13,229 fronts, 12,002 with a business: website 8,777 (52 of them the chain's), Wikipedia 940 (66
+  about the shop itself, the rest the chain), OpenStreetMap 10,394, Google Maps search link all, readable hours about 4,900. The 1,227 others (register
+  guesses, vacant, red light) get no business card. Tiles of about 8 KB load on the first click, nothing at the start.
+  **After a change to shop-templates.json run `npm run shops:directory`**; `check:shops-directory` fails otherwise. `shops/index.json` is for search.
+- **Which shop** (`shopDirectory/pick.ts`): the pick's real surface point (`surface`), up to 4.2 m above the street, against each shop's own span of wall.
+  Glass set back in an arcade counts when the look passes through the street wall (Kinkerstraat 89). Higher clicks stay the building's.
+- **Card** (`overlay/ShopCard.tsx`, model `shopDirectory/card.ts`, game side `game/shopRuntime.ts`): in the overlay, because its links must be links.
+  Hours that are not plain ("by appointment", weeks of the year) are left out rather than guessed.
+- **Spoilers:** on a ride with questions the address, Google Maps and OpenStreetMap follow the map labels' rule: only for a street already told or known,
+  never the asked one. A delivery round never shows them.
+- **Outline:** one frame round the shop's front (`HighlightFocus.front`); the old highlight traced every window bar and washed the pavement.
+
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's

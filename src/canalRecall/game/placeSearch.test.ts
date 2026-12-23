@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  buildPlaceIndex, namedLinePlaces, namesAllowed, normalizeName, placesFromSources, ringCentroid, searchPlaces,
+  buildPlaceIndex, namedLinePlaces, namesAllowed, normalizeName, placesFromSources, prefixTypos, ringCentroid, searchPlaces,
 } from './placeSearch.ts';
 
 const index = buildPlaceIndex(placesFromSources({
@@ -45,7 +45,8 @@ test('a compound part finds the whole word; every token must match', () => {
   assert.equal(searchPlaces(index, 'kerk')[0].name, 'Westerkerk');
   assert.equal(searchPlaces(index, 'albert zzz').length, 0);
   assert.equal(searchPlaces(index, '').length, 0);
-  assert.equal(searchPlaces(index, 'albert')[0].detail, 'a supermarket · Westerstraat 1');
+  const albert = searchPlaces(index, 'albert')[0];
+  assert.deepEqual([albert.detail, albert.address], ['a supermarket', 'Westerstraat 1']);
 });
 
 test('centroid of a square ring is its middle', () => {
@@ -65,10 +66,10 @@ test('chain businesses at distinct locations are all kept, while same-spot dupli
   }));
   const hits = searchPlaces(chains, 'breakfast club');
   assert.equal(hits.length, 3);
-  assert.deepEqual(hits.map(h => h.detail), [
-    'a restaurant · Cornelis Troostplein 4-H',
-    'a restaurant · Haarlemmerplein 31-H',
-    'a restaurant · Bellamystraat 2-H',
+  assert.deepEqual(hits.map(h => h.address), [
+    'Cornelis Troostplein 4-H',
+    'Haarlemmerplein 31-H',
+    'Bellamystraat 2-H',
   ]);
 });
 
@@ -107,10 +108,8 @@ test('an artwork is found by its name, its title and its artist', () => {
 // chemists, so the Blokker shops were missing and only the Blokker pub and Blokkerstraat came up.
 test('chain shops are searchable, the nearest first (Blokker)', async () => {
   const { readFileSync } = await import('node:fs');
-  const { chainShopPlaces } = await import('./placeSearch');
-  const { RETAIL_CHAINS } = await import('../retailChains');
-  const extract = JSON.parse(readFileSync('public/data/extracts/amsterdam/shop-templates.json', 'utf8'));
-  const shops = chainShopPlaces(extract, key => RETAIL_CHAINS[key]?.name);
+  const { shopPlaces } = await import('./searchCatalogue');
+  const shops = shopPlaces(JSON.parse(readFileSync('public/data/extracts/amsterdam/shops/index.json', 'utf8')));
   assert.ok(shops.filter(p => p.name === 'Blokker').length >= 5, 'Blokker shops in the index');
   assert.ok(shops.some(p => p.name === 'Kruidvat') && shops.some(p => p.name === 'Etos'), 'template chains are named');
   const index = buildPlaceIndex(placesFromSources({ shops }));
@@ -120,4 +119,60 @@ test('chain shops are searchable, the nearest first (Blokker)', async () => {
   const d = (p: { lat: number; lng: number }, q: { lat: number; lng: number }) => Math.hypot(p.lat - q.lat, (p.lng - q.lng) * 0.61);
   assert.ok(d(atCentre[0], rozengracht) < d(atCentre[1], rozengracht), 'nearest first');
   assert.notDeepEqual(atCentre[0], atZuidoost[0], 'the first Blokker follows the rider');
+});
+
+// ---- Typos, spacing, branches and addresses (David 2026-12-22, "why no condomeria?") ----
+
+test('a wrong, missing, extra or swapped letter is one typo, also half typed', () => {
+  assert.equal(prefixTypos('condomeria', 'condomerie', 2), 1);
+  assert.equal(prefixTypos('rijksmusuem', 'rijksmuseum', 2), 1);
+  assert.equal(prefixTypos('rijksmusu', 'rijksmuseum', 2), 1);
+  assert.equal(prefixTypos('smale', 'smalle', 1), 1);
+  assert.equal(prefixTypos('blokker', 'condomerie', 2), 3);
+});
+
+const shopsIndex = buildPlaceIndex(placesFromSources({
+  landmarks: [{ id: 'c', name: 'Central Station', lat: 52.3791, lng: 4.9003, aliases: ['Centraal Station'] }],
+  businesses: [
+    ['a', "'t Smalle", 4.884, 52.376, 'food', 'a bar', 'Egelantiersgracht 12', ''],
+    ['b', 'Albert Heijn', 4.89, 52.37, 'shop', 'a supermarket', 'Westerstraat 1', ''],
+    ['b2', 'Albert Heijn', 4.88, 52.37, 'shop', 'a supermarket', 'Marnixstraat 1', ''],
+    ['b3', 'Albert Heijn', 4.87, 52.37, 'shop', 'a supermarket', 'Kinkerstraat 1', ''],
+    ['b4', 'Albert Heijn', 4.86, 52.37, 'shop', 'a supermarket', 'Jan Evertsenstraat 1', ''],
+    ['d', 'Albertine Mode', 4.80, 52.37, 'shop', 'a clothing shop', '', ''],
+    ['e', 'H&M', 4.893, 52.373, 'shop', 'a clothing shop', 'Dam 4', ''],
+    ['f', 'Centraal Station', 4.8995, 52.3789, 'shop', 'a kiosk', '', ''],
+  ],
+}));
+
+test('small typos, spacing and an added trade word still find the place', () => {
+  for (const [query, name] of [['albret heijn', 'Albert Heijn'], ['albertheijn', 'Albert Heijn'], ['hm', 'H&M'], ['cafe t smale', "'t Smalle"], ['café t smalle', "'t Smalle"]]) {
+    assert.equal(searchPlaces(shopsIndex, query)[0]?.name, name, query);
+  }
+});
+
+test('a chain typed in full lists its branches nearest first; half typed, three of them and then the other names', () => {
+  const near = { lat: 52.37, lng: 4.86 };
+  assert.deepEqual(searchPlaces(shopsIndex, 'albert heijn', 8, near).map(p => p.address), ['Jan Evertsenstraat 1', 'Kinkerstraat 1', 'Marnixstraat 1', 'Westerstraat 1']);
+  assert.deepEqual(searchPlaces(shopsIndex, 'albert', 4, near).map(p => p.name), ['Albert Heijn', 'Albert Heijn', 'Albert Heijn', 'Albertine Mode']);
+});
+
+test('a landmark comes first by any of its whole names', () => {
+  assert.equal(searchPlaces(shopsIndex, 'centraal station')[0].name, 'Central Station');
+});
+
+test('a quiz ride neither shows nor matches an address', () => {
+  const quiz = buildPlaceIndex(placesFromSources({ addresses: false, businesses: [['b', 'Albert Heijn', 4.89, 52.37, 'shop', 'a supermarket', 'Westerstraat 1', '']] }));
+  assert.equal(searchPlaces(quiz, 'westerstraat').length, 0);
+  assert.equal(searchPlaces(quiz, 'albert heijn')[0].address, undefined);
+});
+
+test('an artwork on both the map and the street-art list is one answer, with its maker', () => {
+  const both = buildPlaceIndex(placesFromSources({
+    businesses: [['n9', 'Faun with guitar', 4.88, 52.35, 'other', 'an artwork', '', ''], ['n10', 'Faun with guitar', 4.93, 52.35, 'other', 'an artwork', '', '']],
+    art: [{ id: 'a1', name: 'Faun with Guitar', lat: 52.35, lng: 4.8801, k: 'statue', a: 'Hildo Krop', y: '1927' }],
+  }));
+  const found = searchPlaces(both, 'faun');
+  // The second pin is another spot, 3 km away: it stays.
+  assert.deepEqual(found.map(place => place.kind).sort(), ['art', 'business']);
 });

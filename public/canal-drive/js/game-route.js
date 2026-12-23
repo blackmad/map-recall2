@@ -73,6 +73,7 @@ class GameRouteRuntime {
       if (this.state === GameState.FINISHED) this._runFinishTap(id);
     };
     this._overlay.callbacks.onDeliveryHelp = () => { if (this._delivery) this._deliveryHelp(); };
+    this._overlay.callbacks.onShopClose = () => this._clearLandmarkNotice();
     this._routeFrom = document.getElementById('route-from');
     this._routeTo = document.getElementById('route-to');
     this._settingsPanel = 'settings';
@@ -640,8 +641,24 @@ class GameRouteRuntime {
   async _jumpToPlace(place) {
     if (!this._overlay || !place || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) return;
     if (this._prefs().routePattern !== 'free') this._overlay.store.patchPrefs({ routePattern: 'free' }, this._overlayZoom());
-    this._freeRideStartOverride = { id: 'jump', name: place.name, lat: place.lat, lng: place.lng };
+    // A building or a shop is on a street: a boat would stop at the nearest canal, a hundred metres off.
+    const area = place.kind === 'area' || place.kind === 'water';
+    if (!area && this._prefs().travelMode === 'boat') this._overlay.store.patchPrefs({ travelMode: 'car' }, this._overlayZoom());
+    // `look`: the ride starts on the street in front of the place, facing it (jumpStand.ts). An area, a street or a
+    // canal has no front: its start faces along the road as any other.
+    const look = area || place.kind === 'street' ? null
+      : { lat: place.lat, lng: place.lng, facing: place.facing, address: place.address };
+    this._freeRideStartOverride = { id: 'jump', name: place.name, lat: place.lat, lng: place.lng, ...(look ? { look } : {}) };
     await this._startConfiguredRoute();
+  }
+
+  /** A lat/lng in world px, by the projection the loaded network was built with. */
+  _lookPoint({ lat, lng }) {
+    const l = this.osmLoader;
+    return {
+      x: l._lastOffsetX + (lng - l._lastCenterLng) * 111320 * Math.cos(l._lastCenterLat * Math.PI / 180) * PIXELS_PER_METER,
+      y: l._lastOffsetY - (lat - l._lastCenterLat) * 111320 * PIXELS_PER_METER,
+    };
   }
 
   /** Prefer two-leg transfers so surprise play teaches changing lines. */
@@ -1575,7 +1592,10 @@ class GameRouteRuntime {
     // The road's tangent points either way along it; face the way the route goes, so the
     // bike starts pointing down its line and the camera (which follows the heading) is behind it.
     const roadAngle = startInfo ? startInfo.angle : 0;
-    const startAngle = window.CanalRecallRoute && window.CanalRecallRoute.startHeading
+    // A Cmd-K jump looks at the place it went to, across the street it stands on.
+    const look = this.routeFrom && this.routeFrom.look;
+    const lookAngle = look ? window.CanalRecallRoute.lookAngle({ x: startX, y: startY }, this._lookPoint(look)) : null;
+    const startAngle = lookAngle !== null ? lookAngle : window.CanalRecallRoute && window.CanalRecallRoute.startHeading
       ? window.CanalRecallRoute.startHeading(roadAngle, { x: startX, y: startY }, this.routePath, this.track.finishPoint)
       : roadAngle;
 
@@ -1975,6 +1995,8 @@ class GameRouteRuntime {
         const finishSnapLimit = this._isGenerousSnapOrigin(this.routeTo) ? HOME_MAX_SNAP_DIST : MAX_SNAP_DIST;
         start = this.osmLoader.latLngToGamePoint(startLL.lat, startLL.lng, lat, lng, segments, startSnapLimit);
         finish = this.osmLoader.latLngToGamePoint(finishLL.lat, finishLL.lng, lat, lng, segments, finishSnapLimit);
+        const look = this.routeFrom && this.routeFrom.look;
+        if (start && look) start = CanalRecallRoute.standInFront({ ...this._lookPoint(look), facing: look.facing, address: look.address }, segments) || start;
         // Not every landmark in the extract sits within snapping range of a
         // mapped waterway or street. Rather than bouncing the player back to
         // the setup screen, swap in the nearest destination that does snap.

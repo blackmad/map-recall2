@@ -320,6 +320,12 @@ Free for Antigravity:
   AGB (Vektis) / LRZa bulk availability is still unchecked.
 - **`lane/heije-high-streets-20261214`** is fully on main as cherry-picks 970444a1b and e88c58eff; archive it.
 
+## Shop card leftovers (P3, 2026-12-22)
+
+- 294 of 12,002 shops are matched on a looser name; `npm run shops:directory -- --report=<file>` lists them for a read-through.
+- Refresh `data/shops/listings.json.gz` (`shops:listings`) with the monthly `retail:refresh`: hours and websites age.
+- Building stories on the card are English in the Dutch game (`buildingFacts.ts` has no Dutch).
+
 ## Fresher shop tenants (P2, queued by David 2026-12-19)
 
 Plan reviewed with David on 2026-12-19. Only about 3 of the 20 shop notes from his 18 Dec ride were stale tenants. The rest were
@@ -333,7 +339,7 @@ wrong bays or categories (BAG unit matching) and drawing bugs. Order, each step 
    ATP chains and horeca licences, then staleness with a diff. Add the FSQ recency rule: a place refreshed in the last 18 months
    beats OSM. The BAG unit decides the bay, because recency alone can't separate neighbours (Dubble and Monks at Bilderdijkstraat 46
    were refreshed 5 days apart).
-3. A "this shop is wrong" action on the building card, feeding the Firestore feedback queue with the pand id. Needs a What's New note.
+3. A "this shop is wrong" action on the shop card (`overlay/ShopCard.tsx`), feeding the Firestore feedback queue with the pand id. Needs a What's New note.
 4. Truth set: David's feedback notes plus one short phone video ride (Kinkerstraat) instead of a 300-front walk. Key it by BAG VBO
    (address unit) and score every source against it in retailStaleness.test.ts.
 5. Later: KvK API used as a signal only (the terms forbid passing names on). Mainly catches closures. About EUR 6.40/month plus a
@@ -752,6 +758,11 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   Hand-offs: db01db2e slit inside `kinkerstraat-206-242`; c16f5a91 / 3b911726 gap beside `boom-chicago.glb`.
 - **Riding.** 48c3a4fe needs the BGT class of a 4 m strip (PDOK); 3364e549 waits on lane 0 (A10 over Heemstedestraat);
   Cmd-K street rows say only "street".
+  Condomerie beside its photo (2026-12-22): the hanging yellow sign is missing and the window displays are plain blocks; The Stroopist next door is black, its front is pale yellow.
+- **Shop signs cut mid-name.** `signWord` (retailTemplates.ts) stops at 14 letters, so 177 signs (147 buildings, 30 more units) end on a joining
+  word: BOEKHANDEL VAN, KINGDOM OF, WINEKITCHEN AT. The full names are in `shops/index.json`. Build on PR 611, which changes the same function.
+  Hotels show no name, and some still draw empty shop windows (d4c6f05d, Oudezijds Achterburgwal 120): 264 hotel rows, no plaque or flag sign in the kit.
+  Nameless fronts: 312 of 856 stay blank on purpose (no photo, shut or unreadable); 2e84186e (Amstelstraat 31) and 2249e5e6 (Overtoom 439) are two.
 - **Custom models.** David's order is in `poi-work-queue.json` (`order`: 1 signature shopfronts, 2 Hirschgebouw, 3 neighbourhood
   landmarks, 4 institutional, 5 odd areas, 6 violin-case statue). Done 2026-12-17: Dijkman Muziek (new GLB), Condomerie
   front, Stubbe's Haring stall detail. Dr. Falafel done the same day (kiosk kit: clear glass, room, outline

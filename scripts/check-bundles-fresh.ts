@@ -3,7 +3,7 @@
  * own-ground bundles carried a stale workerPool.ts flag list, so `?windowRecess=0` never reached the mesher).
  *
  * Rebuilds, into a temp dir, every package.json script that is a single `esbuild … --outfile=<path>` command plus the
- * 3D bundles (scripts/build-3d-bundles.mjs --outdir) and the engine bundle (scripts/build-canal-engine.mjs --outdir), and compares the .js bytes with the committed files.
+ * ride bundles (scripts/esbuild-ride-bundle.mjs), the 3D bundles (scripts/build-3d-bundles.mjs --outdir) and the engine bundle (scripts/build-canal-engine.mjs --outdir), and compares the .js bytes with the committed files.
  *
  *   node --import tsx scripts/check-bundles-fresh.ts            exit 1 and list the stale bundles with their npm script
  *   node --import tsx scripts/check-bundles-fresh.ts --list     the bundles it covers
@@ -44,6 +44,17 @@ for (const j of jobs) {
   const built = j.args.find(a => a.startsWith('--outfile='))!.slice('--outfile='.length);
   if (!same(built, path.join(ROOT, j.out))) stale.push(`${j.out} (npm run ${j.script})`);
 }
+// The ride's bundles that share the manual-model catalogue (scripts/esbuild-ride-bundle.mjs <entry> <outfile> …): a merge on
+// 2026-12-23 kept the other side's route-selection bundle, and a jump from the search threw on the missing standInFront.
+let ride = 0;
+for (const [script, command] of Object.entries(pkg.scripts)) {
+  const [, runner, entry, out, ...flags] = command.split(/\s+/);
+  if (runner !== 'scripts/esbuild-ride-bundle.mjs' || /[;|&]/.test(command)) continue;
+  const built = path.join(tmp, 'ride', path.basename(out));
+  execFileSync(process.execPath, [runner, entry, built, ...flags], {cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe']});
+  ride++;
+  if (!same(built, path.join(ROOT, out))) stale.push(`${out} (npm run ${script})`);
+}
 const dir3d = path.join(tmp, '3d');
 execFileSync(process.execPath, ['scripts/build-3d-bundles.mjs', `--outdir=${dir3d}`], {cwd: ROOT, stdio: ['ignore', 'ignore', 'pipe']});
 for (const f of fs.readdirSync(dir3d).filter(f => f.endsWith('.js'))) {
@@ -57,4 +68,4 @@ execFileSync(process.execPath, ['scripts/build-canal-engine.mjs', `--outdir=${di
 if (!same(path.join(dirEngine, 'engine.bundle.js'), path.join(ROOT, 'public/canal-drive/js/engine.bundle.js'))) stale.push('public/canal-drive/js/engine.bundle.js (npm run build:canal-engine)');
 fs.rmSync(tmp, {recursive: true, force: true});
 if (stale.length) { console.log(`bundles stale against their sources (${stale.length}):\n  ${stale.join('\n  ')}`); process.exit(1); }
-console.log(`bundles fresh: ${jobs.length} esbuild scripts, the 3D bundles and the engine bundle match their sources`);
+console.log(`bundles fresh: ${jobs.length} esbuild scripts, ${ride} ride bundles, the 3D bundles and the engine bundle match their sources`);

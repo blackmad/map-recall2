@@ -14,7 +14,7 @@
 import fs from 'node:fs';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import sharp from 'sharp';
-import type { Cam, Device, Pose } from './options.ts';
+import type { Cam, Device, Options, Pose } from './options.ts';
 import { holesInShot, holesNote, SKY_MARK, type Holes } from './holes.ts';
 import type { Site } from './site.ts';
 
@@ -78,7 +78,7 @@ export function changedShare(a: Uint8Array, b: Uint8Array, tolerance = 14): numb
 }
 
 export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null; /** Sky showing below the horizon (holes.ts); null when the view has no sky to mark. */ holes: Holes | null }
-export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; boat: boolean; timeoutMs: number }
+export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; tap: Options['tap']; boat: boolean; timeoutMs: number }
 
 export class Ride {
   private readonly errors: string[] = [];
@@ -164,6 +164,19 @@ export class Ride {
     return last.pending.length ? last : { ...last, pending: ['the building count'] };
   }
 
+  /** Click a point of the world where it is drawn; false when it is off the screen. */
+  private async tap([lat, lng, heightM]: [number, number, number]): Promise<boolean> {
+    const at = await this.page.evaluate(({ lat, lng, heightM }) => {
+      const g = (window as any).canalRecallGame, vm = g.vectorMap, ground = vm._ownGround?.ready ? Number(vm._ownGround.heightAt([lng, lat])) || 0 : 0;
+      const p = vm.cameraMap.camera.project([lng, lat], ground + heightM), rect = g.canvas.getBoundingClientRect(), view = vm.host.viewport();
+      return p.depth > 0 ? { x: rect.left + p.x * rect.width / view.width, y: rect.top + p.y * rect.height / view.height, w: rect.width, h: rect.height } : null;
+    }, { lat, lng, heightM });
+    if (!at || at.x < 0 || at.y < 0 || at.x > at.w || at.y > at.h) return false;
+    await this.page.mouse.click(at.x, at.y);
+    await this.page.waitForTimeout(1500);
+    return true;
+  }
+
   /** Draw at this pixel ratio while loading; null is the screen's own, with live shadows, for the picture. */
   private pixelRatio(ratio: number | null): Promise<void> {
     return this.page.evaluate(r => { const w = window as any, h = w.canalRecallGame.vectorMap.host; h.setPixelRatio(r ?? w.__frameRatio); w.__frameLoading = r !== null; h.triggerRepaint(); }, ratio);
@@ -198,6 +211,7 @@ export class Ride {
     if (placed.offStreetM !== null && placed.offStreetM > 3) notes.push(`stands ${placed.offStreetM.toFixed(0)} m off the nearest street`);
     const loaded = await this.settle(deadline);
     await this.pixelRatio(null);
+    if (this.o.tap && !await this.tap(this.o.tap)) problems.push('the point to click is not on the screen');
     // The first shot only shows what was still coming: keep the one that matches the shot before it.
     let state = loaded.pending.length ? loaded : await this.settle(deadline), image = await this.page.screenshot({ type: 'png' }), small = await thumb(image), moved = 1;
     for (let k = 1; k < MAX_SHOTS && moved > STILL_SHARE && !state.pending.length; k++) {

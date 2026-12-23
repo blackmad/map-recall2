@@ -1043,6 +1043,19 @@
     "arrival.stamp": "Passport stamp: {name}",
     "arrival.details": "Details",
     "arrival.hideDetails": "Hide details",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Open now",
+    "shop.closed": "Closed now",
+    "shop.today": "today {hours}",
+    "shop.closedToday": "closed all day today",
+    "shop.links": "Links to this business",
+    "shop.chainSite": "{site} (chain)",
+    "shop.wikipediaChain": "Wikipedia (chain)",
+    "shop.heldStreet": "The address and map links appear once you know this street.",
+    "shop.heldDelivery": "No address or map links during a delivery: finding the way is the game.",
+    "shop.building": "The building",
+    "shop.buildingArticle": "Wikipedia about the building",
+    "shop.close": "Close",
     // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
     "signWall.title": "Your street signs",
     "signWall.count.one": "{count} sign earned. Grey signs are the streets of that neighbourhood still to learn.",
@@ -1908,6 +1921,19 @@
     "arrival.stamp": "Paspoortstempel: {name}",
     "arrival.details": "Meer details",
     "arrival.hideDetails": "Details verbergen",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Nu open",
+    "shop.closed": "Nu gesloten",
+    "shop.today": "vandaag {hours}",
+    "shop.closedToday": "vandaag de hele dag gesloten",
+    "shop.links": "Links naar deze zaak",
+    "shop.chainSite": "{site} (keten)",
+    "shop.wikipediaChain": "Wikipedia (keten)",
+    "shop.heldStreet": "Het adres en de kaartlinks verschijnen zodra je deze straat kent.",
+    "shop.heldDelivery": "Geen adres of kaartlinks tijdens een bezorging: de weg vinden is het spel.",
+    "shop.building": "Het gebouw",
+    "shop.buildingArticle": "Wikipedia over het gebouw",
+    "shop.close": "Sluiten",
     // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
     "signWall.title": "Jouw straatnaambordjes",
     "signWall.count.one": "{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.",
@@ -2246,22 +2272,22 @@
     if (image) ctx.drawImage(image, -size / 2, -size / 2, size, size);
     ctx.restore();
     const textX = x + size + 14;
-    const room = Math.max(40, input2.x + input2.width - textX);
+    const room3 = Math.max(40, input2.x + input2.width - textX);
     ctx.save();
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#b4682c";
     ctx.font = `700 11px ${input2.fontMono}`;
-    ctx.fillText(t(input2.isNew ? "stamps.cardLabel" : "stamps.cardLabelAgain"), textX, y + 18, room);
+    ctx.fillText(t(input2.isNew ? "stamps.cardLabel" : "stamps.cardLabelAgain"), textX, y + 18, room3);
     ctx.fillStyle = "#1f1c17";
     ctx.font = '700 19px "Barlow Condensed", system-ui, sans-serif';
-    ctx.fillText(input2.name, textX, y + 40, room);
-    const held = !input2.held ? "" : input2.total ? t("stamps.heldOf", { count: input2.held, total: input2.total }) : t(input2.held === 1 ? "stamps.held.one" : "stamps.held.other", { count: input2.held });
-    const foot = [held, input2.more ? t("stamps.more", { count: input2.more }) : ""].filter(Boolean).join("  \xB7  ");
+    ctx.fillText(input2.name, textX, y + 40, room3);
+    const held2 = !input2.held ? "" : input2.total ? t("stamps.heldOf", { count: input2.held, total: input2.total }) : t(input2.held === 1 ? "stamps.held.one" : "stamps.held.other", { count: input2.held });
+    const foot = [held2, input2.more ? t("stamps.more", { count: input2.more }) : ""].filter(Boolean).join("  \xB7  ");
     if (foot) {
       ctx.fillStyle = "#6d655a";
       ctx.font = "600 12px system-ui, sans-serif";
-      ctx.fillText(foot, textX, y + 58, room);
+      ctx.fillText(foot, textX, y + 58, room3);
     }
     ctx.restore();
     return size;
@@ -2416,11 +2442,11 @@
     const earned = stamps.filter((stamp) => stamp.earned).length;
     return { stamps, earned, total: stamps.length };
   }
-  function stampList(store, catalogue = AMSTERDAM_STAMP_BUURTS) {
-    return buildStampAlbum(catalogue, readStampSources(store));
+  function stampList(store, catalogue2 = AMSTERDAM_STAMP_BUURTS) {
+    return buildStampAlbum(catalogue2, readStampSources(store));
   }
-  function stampCount(store, catalogue = AMSTERDAM_STAMP_BUURTS) {
-    const { earned, total } = stampList(store, catalogue);
+  function stampCount(store, catalogue2 = AMSTERDAM_STAMP_BUURTS) {
+    const { earned, total } = stampList(store, catalogue2);
     return { earned, total };
   }
 
@@ -2873,7 +2899,7 @@
     const cell = SIMILAR_NAME_NEAR_M, kLng = metresPerLng(52.37);
     const cellOf = (c) => [Math.floor(c.lng * kLng / cell), Math.floor(c.lat * 111320 / cell)];
     const near = /* @__PURE__ */ new Map();
-    const byName2 = /* @__PURE__ */ new Map();
+    const byName = /* @__PURE__ */ new Map();
     const buildings = [];
     const keep = /* @__PURE__ */ new Set();
     const dropped = [];
@@ -2885,7 +2911,7 @@
     for (const { c } of order) {
       let found = null;
       const key = nameKey(c.name);
-      for (const w of byName2.get(key) || []) {
+      for (const w of byName.get(key) || []) {
         const limit = c.cls === "venue" && w.cls === "venue" ? SAME_VENUE_NEAR_M : SAME_NAME_NEAR_M;
         if (distanceM(w, c) <= limit) {
           found = { w, reason: "same-name" };
@@ -2919,7 +2945,7 @@
         continue;
       }
       keep.add(c);
-      push(byName2, key, c);
+      push(byName, key, c);
       const [cx, cy] = cellOf(c);
       push(near, `${cx},${cy}`, c);
       const foot = footprints.get(c.id);
@@ -3016,7 +3042,7 @@
         h: request.height
       };
       if (box.x < 4 || box.y < 4 || box.x + box.w > screen.width - 4 || request.anchorY > screen.height - 4) continue;
-      if (blocked.some((rect) => overlaps(box, rect, 4))) continue;
+      if (blocked.some((rect3) => overlaps(box, rect3, 4))) continue;
       if (placed.some((other) => overlaps(box, other.box, 3))) continue;
       placed.push({ ...request, box });
     }
@@ -4162,13 +4188,13 @@
       }
       requests.sort((a, b) => Number(fade.alpha(b.key) > 0) - Number(fade.alpha(a.key) > 0));
       const layout = this._hudRects();
-      const rect = (r) => r && r.width > 0 && r.height > 0 ? { x: r.x, y: r.y, w: r.width, h: r.height } : null;
+      const rect3 = (r) => r && r.width > 0 && r.height > 0 ? { x: r.x, y: r.y, w: r.width, h: r.height } : null;
       const vehicle = this.camera.worldToScreen(this.player.x, this.player.y);
       const blocked = [
-        rect(layout.recall),
-        rect(layout.compass),
-        this.showMiniMap ? rect(layout.minimap) : null,
-        layout.dpad ? rect(layout.dpad.bounds) : null,
+        rect3(layout.recall),
+        rect3(layout.compass),
+        this.showMiniMap ? rect3(layout.minimap) : null,
+        layout.dpad ? rect3(layout.dpad.bounds) : null,
         this._landmarkCardBounds,
         { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 },
         this._freeRideBarRect()
@@ -4359,10 +4385,10 @@
     /** True when the tap lands on open water: nothing drawn (building, model, label) over a ground point that is water. */
     _freeRideTapOnWater(clientX, clientY) {
       const isWater = this._freeRideIsWater();
-      const rect = this.canvas.getBoundingClientRect();
-      const world = isWater ? this.vectorMap.screenToWorld?.(clientX - rect.left, clientY - rect.top, rect, this.osmLoader) : null;
+      const rect3 = this.canvas.getBoundingClientRect();
+      const world = isWater ? this.vectorMap.screenToWorld?.(clientX - rect3.left, clientY - rect3.top, rect3, this.osmLoader) : null;
       if (!isWater || !world || !isWater(world.x, world.y)) return false;
-      return tapOnOpenWater(this.vectorMap.inspectBuilding(clientX - rect.left, clientY - rect.top, rect), true);
+      return tapOnOpenWater(this.vectorMap.inspectBuilding(clientX - rect3.left, clientY - rect3.top, rect3), true);
     }
     /** Open a landmark's card by id (the token's place need not have a marker). */
     _openFreeRideLandmark(key) {
@@ -4405,8 +4431,8 @@
     /** The street or canal under a tap, named; its origin card when the
      *  extract has one. False when the tap is not on a way. */
     _openFreeRideWayAt(clientX, clientY) {
-      const rect = this.canvas.getBoundingClientRect();
-      const world = this.vectorMap.screenToWorld?.(clientX - rect.left, clientY - rect.top, rect, this.osmLoader);
+      const rect3 = this.canvas.getBoundingClientRect();
+      const world = this.vectorMap.screenToWorld?.(clientX - rect3.left, clientY - rect3.top, rect3, this.osmLoader);
       if (!world || !this.track) return false;
       const contact = this.track.getNearestRoad(world.x, world.y);
       if (!contact || !tapNamesWay(contact, WAY_TAP_SLOP_PX)) return false;
@@ -4491,20 +4517,20 @@
       const bar = this._freeRideBar;
       if (!bar || !this.freeRide) return;
       const layout = this._hudRects();
-      const rect = this.canvas.getBoundingClientRect();
-      const sx = rect.width / CANVAS_W;
-      const sy = rect.height / CANVAS_H;
+      const rect3 = this.canvas.getBoundingClientRect();
+      const sx = rect3.width / CANVAS_W;
+      const sy = rect3.height / CANVAS_H;
       const hidden = !!this._utilityOpen || this.state !== GameState.RACING;
       let key;
       let style;
       if (layout.destinationInRecall) {
-        const top = (layout.recall.y + layout.recall.height + 10) * sy + rect.top;
+        const top = (layout.recall.y + layout.recall.height + 10) * sy + rect3.top;
         key = `c|${top.toFixed(1)}|${hidden}`;
         style = { top: `${top}px`, left: "50%", right: "", transform: "translateX(-50%)" };
       } else {
         const d = layout.destination;
-        const top = d.y * sy + rect.top;
-        const right = window.innerWidth - ((d.x + d.width) * sx + rect.left);
+        const top = d.y * sy + rect3.top;
+        const right = window.innerWidth - ((d.x + d.width) * sx + rect3.left);
         key = `w|${top.toFixed(1)}|${right.toFixed(1)}|${hidden}`;
         style = { top: `${top}px`, right: `${right}px`, left: "", transform: "" };
       }
@@ -4721,10 +4747,10 @@
       item: poi,
       weight: destinationWeight(poi, openness, floor)
     }));
-    const pick2 = pickWeighted(scored, chooseUnit);
-    if (!pick2 || kmBetween(pick2, from) >= SURPRISE_MIN_PAIR_KM) return pick2;
+    const pick4 = pickWeighted(scored, chooseUnit);
+    if (!pick4 || kmBetween(pick4, from) >= SURPRISE_MIN_PAIR_KM) return pick4;
     const apart = scored.filter((entry) => kmBetween(entry.item, from) >= SURPRISE_MIN_PAIR_KM);
-    return apart.length ? pickWeighted(apart, chooseUnit) ?? pick2 : pick2;
+    return apart.length ? pickWeighted(apart, chooseUnit) ?? pick4 : pick4;
   }
 
   // src/canalRecall/landmarks/surveyedLandmarks.json
@@ -8283,6 +8309,474 @@
   var A_LIST_GROUP = /* @__PURE__ */ new Map();
   for (const entry of A_LIST) for (const name of [entry.name, ...entry.aliases ?? []]) A_LIST_GROUP.set(normaliseAnswer(name), entry.name);
 
+  // src/canalRecall/game/tradeTerms.ts
+  var TRADES = [
+    [/musical instrument|piano/, "music muziek muziekwinkel muziekhandel muziekinstrumenten instruments"],
+    [/musical instrument/, "guitar guitars gitaar gitaren drums"],
+    [/violin/, "viool vioolbouwer"],
+    [/music shop|record shop/, "records vinyl lp platen platenzaak platenwinkel cd music muziek"],
+    [/bicycle|bike/, "bike bikes bicycle cycle fiets fietsen fietsenwinkel fietsenmaker rijwielhandel"],
+    [/bicycle rental/, "rent hire fietsverhuur"],
+    [/bookshop/, "books bookstore boek boeken boekhandel boekwinkel"],
+    [/clothing|boutique|clothes/, "clothes fashion mode kleding kledingwinkel boutique"],
+    [/children’s clothing|baby goods/, "kids baby kinderkleding babywinkel"],
+    [/shoe shop/, "shoes sneakers schoenen schoenenwinkel"],
+    [/shoemaker|shoe repair/, "cobbler shoe repair schoenmaker"],
+    [/bakery|patisserie/, "baker bread pastry cake bakker bakkerij brood banket taart"],
+    [/butcher/, "meat slager slagerij vlees"],
+    [/fishmonger/, "fish herring vis viswinkel vishandel haring"],
+    [/cheese/, "kaas kaaswinkel"],
+    [/greengrocer/, "vegetables fruit groente groenteboer groentewinkel"],
+    [/supermarket|grocery/, "supermarkt groceries boodschappen"],
+    [/convenience store/, "night shop avondwinkel nachtwinkel minimarket buurtsuper"],
+    [/off-licence|wine shop|winery/, "liquor wine drinks slijterij wijn wijnhandel wijnwinkel"],
+    [/deli/, "delicatessen delicatessenwinkel traiteur"],
+    [/caterer/, "catering traiteur"],
+    [/chocolate/, "chocolade chocolaterie bonbons"],
+    [/sweet shop|nut and sweet|nuts shop/, "candy sweets nuts snoep snoepwinkel noten"],
+    [/ice-cream/, "ice cream icecream gelato ijs ijssalon ijswinkel"],
+    [/tea shop/, "thee theewinkel"],
+    [/waffle|pancake/, "waffles pancakes wafels pannenkoeken"],
+    [/café|coffee bar|coffee shop|internet cafe/, "cafe coffee espresso koffie koffiebar koffiezaak"],
+    [/coffeeshop|marihuana|hemp|growshop|headshop|drug paraphernalia/, "weed cannabis marijuana wiet coffeeshop"],
+    [/smartshop/, "truffles smartshop"],
+    [/pub|\bbar\b|brown café|nightclub/, "bar pub cafe kroeg beer bier drinks borrel"],
+    [/nightclub/, "club disco nachtclub"],
+    [/cocktail/, "cocktails"],
+    [/restaurant|place to eat|food court/, "restaurant food dinner lunch eten eethuis"],
+    [/fast-food|snack bar|takeaway|chip shop/, "fastfood snackbar snack fries chips friet patat frituur cafetaria afhaal"],
+    [/kebab/, "kebab doner shoarma"],
+    [/pizz/, "pizza pizzeria"],
+    [/toko/, "asian indonesian surinamese"],
+    [/hotel|hostel|guest house/, "hotel sleep overnachten bed breakfast accommodation"],
+    [/hairdress/, "hair haircut barber kapper kapsalon barbershop"],
+    [/beauty salon/, "nails beauty nagels nagelstudio schoonheidssalon"],
+    [/massage/, "spa massagesalon"],
+    [/tattoo/, "piercing tatoeage"],
+    [/chemist|pharmacy/, "drugstore drogist drogisterij apotheek medicine medicijnen"],
+    [/cosmetics|perfumery/, "makeup perfume parfum parfumerie"],
+    [/optician|sunglasses/, "glasses eyewear bril brillen opticien"],
+    [/hearing-aid/, "audicien hoortoestel hearing"],
+    [/jeweller|watch shop|gold buyer/, "jewelry jewellery jewels rings sieraden juwelier horloge horloges goud diamonds"],
+    [/florist/, "flowers flower plants bloemen bloemist bloemenwinkel planten"],
+    [/garden centre/, "plants tuincentrum planten"],
+    [/gift shop|tourist shop/, "gifts souvenir souvenirs cadeau cadeauwinkel"],
+    [/homeware|furniture|furnishing|bed shop|kitchen shop|lighting|carpet|flooring|curtain|bathroom/, "interior home interieur woonwinkel meubels"],
+    [/bed shop/, "mattress matras bedden slapen"],
+    [/kitchen shop/, "keuken keukens"],
+    [/lighting/, "lamps lamp lampen verlichting"],
+    [/carpet|flooring/, "rugs floor tapijt vloer vloeren"],
+    [/curtain|window blind/, "gordijnen curtains"],
+    [/bathroom/, "badkamer sanitair"],
+    [/hardware|DIY|paint shop|tool hire/, "tools paint diy gereedschap ijzerwaren ijzerhandel doe het zelf bouwmarkt verf verfwinkel"],
+    [/key cutter|locksmith/, "keys sleutels slotenmaker sleutelmaker"],
+    [/second-hand|charity|antiques/, "vintage thrift secondhand second hand tweedehands kringloop kringloopwinkel antiek"],
+    [/gallery|arts centre|atelier/, "art gallery kunst galerie"],
+    [/frame shop/, "framing lijst lijsten lijstenmaker"],
+    [/museum/, "museum art"],
+    [/toy shop|games shop|model shop/, "toys games speelgoed spellen speelgoedwinkel"],
+    [/pet shop|pet grooming/, "pets dog cat dierenwinkel huisdier trimsalon hond kat"],
+    [/\bvet\b/, "veterinary animal dierenarts"],
+    [/phone shop/, "mobile telecom telefoon telefoonwinkel"],
+    [/computer|electronics|appliance|hifi|electrical/, "electronics computers laptop audio elektronica witgoed"],
+    [/photo|camera/, "camera photography foto fotograaf fotowinkel"],
+    [/copy shop|printer ink/, "printing print copy drukkerij kopieerwinkel"],
+    [/stationery|craft shop/, "paper pens papier kantoorartikelen kantoorboekhandel hobby art supplies"],
+    [/fabric|sewing|wool/, "fabrics sewing knitting yarn stoffen stof naaimachine wol garen fournituren"],
+    [/tailor/, "alterations kleermaker kledingreparatie"],
+    [/laundry|dry clean/, "laundrette launderette dry cleaning wasserette stomerij wassalon"],
+    [/tobacconist|newsagent|kiosk|e-cigarette/, "tobacco cigarettes cigars vape magazines tabak sigaren sigarenwinkel tijdschriften"],
+    [/sports|outdoor|ski shop|scuba/, "sport sports sportwinkel outdoor"],
+    [/gym|sports centre/, "fitness sportschool"],
+    [/yoga/, "yoga pilates"],
+    [/bag shop|leather|accessories/, "bags bag tassen tassenwinkel leer handbags"],
+    [/dentist|dentures/, "dental tandarts tandartspraktijk"],
+    [/doctors|clinic|health (centre|practice)/, "doctor gp huisarts dokter kliniek"],
+    [/physiotherap/, "physio fysio fysiotherapie fysiotherapeut"],
+    [/psychotherap|counselling/, "psychologist psycholoog therapy therapie"],
+    [/midwife/, "verloskundige"],
+    [/childcare/, "daycare nursery kinderopvang kinderdagverblijf creche"],
+    [/estate agent/, "real estate makelaar makelaardij"],
+    [/travel agency/, "travel reisbureau reizen"],
+    [/money|currency exchange|\bbank\b/, "bank exchange wisselkantoor geld"],
+    [/garage|car (dealer|parts)|tyre/, "car cars auto autogarage garage banden autodealer"],
+    [/moped|scooter|motorcycle/, "scooter scooters moped motor motorbike brommer"],
+    [/filling station/, "petrol gas benzine tankstation"],
+    [/erotic|strip club/, "sex seksshop sexshop erotiek erotica"],
+    [/variety|department store|general shop/, "warenhuis department huishoudelijk"],
+    [/party shop/, "costumes feest feestwinkel"],
+    [/post office/, "post postkantoor"],
+    [/funeral/, "uitvaart begrafenis"],
+    [/upholsterer/, "stoffeerder upholstery"],
+    [/health food|supplements|vegan/, "organic biologisch natuurwinkel reformwinkel"]
+  ];
+  var held = /* @__PURE__ */ new Map();
+  function tradeTerms(kind, extra = "", name = "") {
+    if (kind.includes("musical instrument") && /viool|violin|strijk|cello|piano|vleugel/i.test(name)) kind = /piano|vleugel/i.test(name) ? "a piano shop" : "a violin shop, music";
+    let words2 = held.get(kind);
+    if (words2 === void 0) {
+      const own = kind.replace(/^an? /, "");
+      words2 = !own ? "" : [own, .../\bshop\b|\bstore\b/.test(own) ? ["shop store winkel"] : [], ...TRADES.filter(([says]) => says.test(own)).map(([, terms]) => terms)].join(" ");
+      held.set(kind, words2);
+    }
+    return extra ? `${words2} ${extra}` : words2;
+  }
+
+  // src/canalRecall/game/placeSearch.ts
+  function normalizeName(text) {
+    const plain = /[^\x00-\x7f]/.test(text) ? text.normalize("NFD").replace(/[̀-ͯ]/g, "") : text;
+    return plain.toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  var KIND_ORDER = { area: 0, landmark: 1, street: 2, water: 2, art: 3, business: 4, building: 5 };
+  var SAME_SPOT_M = 50;
+  var LANDMARK_SPOT_M = 150;
+  function metersApart(a, b) {
+    const dLat = (a.lat - b.lat) * 111320;
+    const dLng = (a.lng - b.lng) * 111320 * Math.cos(a.lat * Math.PI / 180);
+    return Math.hypot(dLat, dLng);
+  }
+  function letterMask(word) {
+    let mask = 0;
+    for (let i = 0; i < word.length; i++) {
+      const c = word.charCodeAt(i);
+      mask |= 1 << (c >= 97 ? c - 97 : 26 + (c - 48 >> 1));
+    }
+    return mask;
+  }
+  function samePlace(held2, next) {
+    const landmark = held2.kind === "landmark" || next.kind === "landmark";
+    if (metersApart(held2, next) >= (landmark ? LANDMARK_SPOT_M : SAME_SPOT_M)) return false;
+    const line = (kind) => kind === "street" || kind === "water" || kind === "area";
+    if (line(held2.kind) || line(next.kind)) return held2.kind === next.kind;
+    if (landmark || held2.kind === "building") return held2.kind !== next.kind || !held2.address || !next.address || held2.address === next.address;
+    return held2.kind === next.kind;
+  }
+  function buildPlaceIndex(places) {
+    const byName = /* @__PURE__ */ new Map();
+    const wordIds = /* @__PURE__ */ new Map();
+    const vocab = [];
+    const idsOf = (norm2) => norm2.split(" ").map((word) => {
+      let id = wordIds.get(word);
+      if (id === void 0) {
+        id = vocab.length;
+        vocab.push(word);
+        wordIds.set(word, id);
+      }
+      return id;
+    });
+    const aliasIds = (texts) => [...new Set(texts.flatMap((text) => {
+      const n = normalizeName(text);
+      return n ? idsOf(n) : [];
+    }))];
+    const trades = /* @__PURE__ */ new Map();
+    const tradeIds = (trade) => trade ? trades.get(trade) ?? trades.set(trade, aliasIds([trade])).get(trade) : [];
+    const out = [];
+    for (const place of places) {
+      if (!place.name || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue;
+      const norm2 = normalizeName(place.name);
+      if (!norm2) continue;
+      const others = [...place.aliases ?? [], ...place.address ? [place.address] : []];
+      const same = byName.get(norm2);
+      const held2 = same?.find((other) => samePlace(other, place));
+      if (held2) {
+        if (place.aliases) held2.aliasNorms.push(...place.aliases.map(normalizeName));
+        if (others.length) held2.aliasWords = [.../* @__PURE__ */ new Set([...held2.aliasWords, ...aliasIds(others)])];
+        held2.address ??= place.address;
+        if (place.trade && !held2.tradeWords.length) held2.tradeWords = tradeIds(place.trade);
+        if (held2.facing === void 0 && place.facing !== void 0) {
+          held2.facing = place.facing;
+          held2.lat = place.lat;
+          held2.lng = place.lng;
+        }
+        continue;
+      }
+      const entry = { ...place, norm: norm2, squash: norm2.replaceAll(" ", ""), aliasNorms: (place.aliases ?? []).map(normalizeName), words: idsOf(norm2), aliasWords: others.length ? aliasIds(others) : [], tradeWords: tradeIds(place.trade) };
+      if (same) same.push(entry);
+      else byName.set(norm2, [entry]);
+      out.push(entry);
+    }
+    const users = vocab.map(() => []);
+    out.forEach((place, i) => {
+      for (const word of /* @__PURE__ */ new Set([...place.words, ...place.aliasWords, ...place.tradeWords])) users[word].push(i);
+    });
+    return { places: out, vocab, masks: Int32Array.from(vocab, letterMask), users };
+  }
+  var typosAllowed = (length) => length >= 8 ? 2 : length >= 4 ? 1 : 0;
+  function prefixTypos(token, word, max) {
+    const n = token.length, m = Math.min(word.length, n + max);
+    if (m < n - max) return max + 1;
+    let before = [], prev = Array.from({ length: m + 1 }, (_, j) => j);
+    for (let i = 1; i <= n; i++) {
+      const row = [i];
+      let low = i;
+      for (let j = 1; j <= m; j++) {
+        const same = token[i - 1] === word[j - 1];
+        let d = Math.min(prev[j - 1] + (same ? 0 : 1), prev[j] + 1, row[j - 1] + 1);
+        if (i > 1 && j > 1 && token[i - 1] === word[j - 2] && token[i - 2] === word[j - 1]) d = Math.min(d, before[j - 2] + 1);
+        row.push(d);
+        if (d < low) low = d;
+      }
+      if (low > max) return max + 1;
+      before = prev;
+      prev = row;
+    }
+    return Math.min(max + 1, ...prev);
+  }
+  var NONE = 255;
+  var TYPO = 20;
+  var TRADE = 10;
+  var ARTICLES = /* @__PURE__ */ new Set(["the", "de", "het", "een", "a", "t"]);
+  var OTHER_ARTICLE = 4;
+  function wordScores(index2, token, typos) {
+    const { vocab, masks } = index2;
+    const scores = new Uint8Array(vocab.length).fill(NONE);
+    const max = typos ? typosAllowed(token.length) : 0, mask = letterMask(token);
+    for (let i = 0; i < vocab.length; i++) {
+      const word = vocab[i];
+      let missing = mask & ~masks[i], lacks = 0;
+      while (missing && lacks <= max) {
+        missing &= missing - 1;
+        lacks++;
+      }
+      if (lacks > max) continue;
+      if (word.startsWith(token)) scores[i] = 2;
+      else if (token.length >= 3 && word.includes(token)) scores[i] = 3;
+      else if (max) {
+        const d = prefixTypos(token, word, max);
+        if (d <= max) scores[i] = TYPO * d + Math.min(9, Math.abs(word.length - token.length));
+      }
+    }
+    return scores;
+  }
+  function scoreByWord(index2, norm2, tokens2, typos, skip) {
+    const table = tokens2.map((token) => wordScores(index2, token, typos));
+    const longest = tokens2.reduce((best, token, t2) => token.length > tokens2[best].length ? t2 : best, 0);
+    const candidates = /* @__PURE__ */ new Set();
+    table[longest].forEach((score, word) => {
+      if (score !== NONE) for (const i of index2.users[word]) candidates.add(i);
+    });
+    const out = [];
+    for (const i of candidates) {
+      const place = index2.places[i];
+      if (skip.has(place)) continue;
+      let score = 0;
+      for (let t2 = 0; t2 < tokens2.length && score !== Infinity; t2++) {
+        const scores = table[t2];
+        let best = NONE;
+        for (const w of place.words) if (scores[w] < best) best = scores[w];
+        if (best === 2 && place.norm.startsWith(tokens2[t2])) best = 1;
+        if (best > 3) {
+          for (const w of place.aliasWords) if (scores[w] !== 3 && scores[w] + 2 < best) best = scores[w] + 2;
+        }
+        if (best > TRADE) {
+          for (const w of place.tradeWords) if (scores[w] !== 3 && scores[w] !== NONE) best = Math.min(best, scores[w] + TRADE - 2);
+        }
+        if (best > OTHER_ARTICLE && tokens2.length > 1 && ARTICLES.has(tokens2[t2])) best = OTHER_ARTICLE;
+        score = best === NONE ? Infinity : score + best;
+      }
+      if (score === Infinity) continue;
+      if (place.norm === norm2) score = -1;
+      else if (place.aliasNorms.includes(norm2)) score = place.kind === "landmark" ? -1 : 0;
+      else if (tokens2.length > 1 && place.norm.startsWith(norm2)) score = 0.5;
+      out.push({ place, score });
+    }
+    return out;
+  }
+  function scoreBySpacing(index2, squash, skip) {
+    const out = [];
+    for (const place of index2.places) {
+      if (!place.squash.startsWith(squash) || skip.has(place)) continue;
+      if (place.squash === squash) out.push({ place, score: 0 });
+      else if (squash.length >= 4) out.push({ place, score: 3 });
+    }
+    return out;
+  }
+  var BRANCHES_FIRST = 3;
+  var LOOSE_WORDS = new Set("cafe eetcafe bar restaurant hotel shop store winkel coffeeshop bakkerij bakery slagerij museum amsterdam de het een the t".split(" "));
+  function searchPlaces(index2, query, limit = 8, near, typos = true) {
+    const norm2 = normalizeName(query);
+    if (!norm2) return [];
+    const tokens2 = norm2.split(" ");
+    const scored = scoreByWord(index2, norm2, tokens2, false, /* @__PURE__ */ new Set());
+    const found = () => new Set(scored.map((s) => s.place));
+    if (scored.length < limit) scored.push(...scoreBySpacing(index2, tokens2.join(""), found()));
+    if (typos && scored.length < limit && tokens2.some((token) => typosAllowed(token.length))) {
+      const corrected = scoreByWord(index2, norm2, tokens2, true, found());
+      const best = Math.floor(corrected.reduce((low, hit) => Math.min(low, hit.score), Infinity) / TYPO);
+      scored.push(...corrected.filter((hit) => Math.floor(hit.score / TYPO) === best));
+    }
+    if (!scored.length) {
+      const core = tokens2.filter((token) => !LOOSE_WORDS.has(token));
+      return core.length && core.length < tokens2.length ? searchPlaces(index2, core.join(" "), limit, near, typos) : [];
+    }
+    const gap = new Map(near ? scored.map((s) => [s.place, metersApart(near, s.place)]) : []);
+    scored.sort((a, b) => a.score - b.score || KIND_ORDER[a.place.kind] - KIND_ORDER[b.place.kind] || (near ? gap.get(a.place) - gap.get(b.place) : 0) || a.place.name.length - b.place.name.length || a.place.name.localeCompare(b.place.name));
+    const listed = /* @__PURE__ */ new Map(), first = [], rest = [];
+    for (const hit of scored) {
+      const count = listed.get(hit.place.norm) ?? 0;
+      listed.set(hit.place.norm, count + 1);
+      if (hit.score <= 0 || count < BRANCHES_FIRST) first.push(hit);
+      else rest.push(hit);
+      if (first.length === limit) break;
+    }
+    return [...first, ...rest].slice(0, limit).map(({ place: { norm: _n, squash: _s, aliasNorms: _o, words: _w, aliasWords: _a, tradeWords: _t, trade: _r, ...shown } }) => shown);
+  }
+  function ringCentroid(ring) {
+    if (!ring.length) return null;
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [y0, x0] = ring[j], [y1, x1] = ring[i];
+      const f = x0 * y1 - x1 * y0;
+      a += f;
+      cx += (x0 + x1) * f;
+      cy += (y0 + y1) * f;
+    }
+    if (Math.abs(a) < 1e-12) {
+      const lat = ring.reduce((s, p) => s + p[0], 0) / ring.length;
+      const lng = ring.reduce((s, p) => s + p[1], 0) / ring.length;
+      return { lat, lng };
+    }
+    return { lat: cy / (3 * a), lng: cx / (3 * a) };
+  }
+  var AREA_KINDS = /* @__PURE__ */ new Set(["neighbourhood", "neighborhood", "quarter", "suburb", "district", "borough", "island"]);
+  var SAME_NAME_CLUSTER_M = 1200;
+  function namedLinePlaces(lines, kind) {
+    const byName = /* @__PURE__ */ new Map();
+    for (const line of lines) {
+      const name = line.name?.trim();
+      if (!name) continue;
+      const lines2 = line.paths ?? (line.path ? [line.path] : []);
+      for (const path of lines2.length ? lines2 : line.center ? [[line.center]] : []) {
+        if (!path.length) continue;
+        let length = 0;
+        const legs = [];
+        for (let i = 1; i < path.length; i++) {
+          const m = metersApart({ lat: path[i - 1][0], lng: path[i - 1][1] }, { lat: path[i][0], lng: path[i][1] });
+          legs.push(m);
+          length += m;
+        }
+        let mid = { lat: path[0][0], lng: path[0][1] };
+        for (let i = 0, walked = 0; i < legs.length; i++) {
+          if (walked + legs[i] >= length / 2) {
+            const t2 = legs[i] ? (length / 2 - walked) / legs[i] : 0;
+            mid = { lat: path[i][0] + (path[i + 1][0] - path[i][0]) * t2, lng: path[i][1] + (path[i + 1][1] - path[i][1]) * t2 };
+            break;
+          }
+          walked += legs[i];
+        }
+        const clusters = byName.get(name) ?? byName.set(name, []).get(name);
+        const home = clusters.find((c) => metersApart(c.at, mid) < SAME_NAME_CLUSTER_M);
+        if (!home) clusters.push({ name, at: mid, best: mid, bestM: length });
+        else if (length > home.bestM) {
+          home.best = mid;
+          home.bestM = length;
+        }
+      }
+    }
+    const out = [];
+    for (const [name, clusters] of byName) {
+      clusters.forEach((c, i) => out.push({
+        id: `${kind}:${normalizeName(name)}:${i}`,
+        name,
+        lat: c.best.lat,
+        lng: c.best.lng,
+        kind,
+        detail: kind === "water" ? "water" : "street"
+      }));
+    }
+    return out;
+  }
+  function namesAllowed(game2) {
+    if (game2.freeRide) return true;
+    return game2.state !== 4 && game2.state !== 6;
+  }
+  function placesFromSources(input2) {
+    const out = [];
+    const push = (place) => {
+      if (input2.addresses === false && place.address) {
+        const { address: _hidden, ...rest } = place;
+        out.push(rest);
+      } else out.push(place);
+    };
+    for (const b of input2.boundaries ?? []) {
+      if (!b.name || !AREA_KINDS.has(String(b.kind)) || !b.geometry?.length) continue;
+      const outer = [...b.geometry].sort((p, q) => (q[0]?.length ?? 0) - (p[0]?.length ?? 0))[0]?.[0];
+      const c = outer ? ringCentroid(outer) : null;
+      if (c) out.push({ id: `area:${b.id}`, name: b.name, lat: c.lat, lng: c.lng, kind: "area", detail: String(b.kind) });
+    }
+    for (const poi of input2.landmarks ?? []) {
+      if (poi.name) out.push({ id: `lm:${poi.id}`, name: poi.name, lat: poi.lat, lng: poi.lng, kind: "landmark", detail: "landmark", ...poi.aliases?.length ? { aliases: [...poi.aliases] } : {} });
+    }
+    for (const place of input2.buildings ?? []) push(place);
+    for (const place of input2.shops ?? []) push(place);
+    const art = /* @__PURE__ */ new Map();
+    for (const point of input2.art ?? []) if (point.name) {
+      const key = normalizeName(point.name);
+      art.set(key, [...art.get(key) ?? [], point]);
+    }
+    for (const row of input2.businesses ?? []) {
+      const [osmId, name, lng, lat, , description, address] = row;
+      if (!name) continue;
+      if (/\bartwork$/.test(description ?? "") && art.get(normalizeName(name))?.some((point) => metersApart(point, { lat, lng }) < SAME_SPOT_M)) continue;
+      push({ id: `poi:${osmId}`, name, lat, lng, kind: "business", detail: description, trade: tradeTerms(description, "", name), ...address ? { address } : {} });
+    }
+    for (const point of input2.art ?? []) {
+      if (!point.name || !Number.isFinite(point.lat) || !Number.isFinite(point.lng)) continue;
+      const by = [point.a, point.y].filter(Boolean).join(", ");
+      out.push({
+        id: `art:${point.id ?? `${point.lat},${point.lng}`}`,
+        name: point.name,
+        lat: point.lat,
+        lng: point.lng,
+        kind: "art",
+        detail: [point.k || "artwork", by].filter(Boolean).join(" \xB7 "),
+        aliases: [point.t, point.a].filter((x) => !!x)
+      });
+    }
+    out.push(...input2.streets ?? [], ...input2.water ?? []);
+    return out;
+  }
+
+  // src/canalRecall/game/jumpStand.ts
+  var PPM = 3;
+  var ADDRESS_STREET_M = 120;
+  var NAMED_EXTRA_M = 15;
+  var FRONT_PROBE_M = 6;
+  var SIDE_STREET_M = 8;
+  var MIN_STREET_NAME = 3;
+  function nearestOn(points, at) {
+    let best = null;
+    for (let i = 0; i + 1 < points.length; i++) {
+      const a = points[i], dx = points[i + 1].x - a.x, dy = points[i + 1].y - a.y, len = dx * dx + dy * dy;
+      const t2 = len ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len)) : 0;
+      const x = a.x + dx * t2, y = a.y + dy * t2, d = Math.hypot(x - at.x, y - at.y);
+      if (!best || d < best.d) best = { x, y, d };
+    }
+    return best;
+  }
+  function standInFront(target, streets2) {
+    const bearing = target.facing === void 0 ? null : target.facing * Math.PI / 180;
+    const at = bearing === null ? target : { x: target.x + Math.sin(bearing) * FRONT_PROBE_M * PPM, y: target.y - Math.cos(bearing) * FRONT_PROBE_M * PPM };
+    const address = target.address ? ` ${normalizeName(target.address)} ` : "";
+    let any = null, named = null, own = null;
+    for (const street of streets2) {
+      if (!street.points) continue;
+      const hit = nearestOn(street.points, at);
+      if (!hit) continue;
+      const found = { ...hit, ...street.name ? { street: street.name } : {} };
+      if (!any || hit.d < any.d) any = found;
+      if (!street.name) continue;
+      if (!named || hit.d < named.d) named = found;
+      if (address && hit.d <= ADDRESS_STREET_M * PPM && (!own || hit.d < own.d)) {
+        const norm2 = normalizeName(street.name);
+        if (norm2.length >= MIN_STREET_NAME && address.includes(` ${norm2} `)) own = found;
+      }
+    }
+    const ownInFront = own && any && (bearing === null || own.d <= any.d + SIDE_STREET_M * PPM && (own.x - target.x) * Math.sin(bearing) - (own.y - target.y) * Math.cos(bearing) > 0);
+    const best = ownInFront ? own : named && any && named.d <= any.d + NAMED_EXTRA_M * PPM ? named : any;
+    return best && { x: best.x, y: best.y, ...best.street ? { street: best.street } : {} };
+  }
+
   // src/canalRecall/game/rideDistance.ts
   function formatRideDistance(km, options = {}) {
     const safe = Number.isFinite(km) && km > 0 ? km : 0;
@@ -8412,11 +8906,11 @@
   var RUN_LIST_LIMIT = 12;
   var RUN_PATH_POINTS = 48;
   function thinLegPath(path, max = RUN_PATH_POINTS) {
-    const round = (v) => Math.round(v * 1e5) / 1e5;
+    const round3 = (v) => Math.round(v * 1e5) / 1e5;
     const clean = [];
     for (const p of path ?? []) {
       if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) continue;
-      const q = [round(p[0]), round(p[1])];
+      const q = [round3(p[0]), round3(p[1])];
       const last = clean[clean.length - 1];
       if (!last || last[0] !== q[0] || last[1] !== q[1]) clean.push(q);
     }
@@ -9148,14 +9642,14 @@
     /** The run card: stamped stops, total, best streak, names, one line of story. */
     _renderRunCard(run) {
       const ctx = this.ctx;
-      const W = this.viewport.width, H = this.viewport.height;
+      const W2 = this.viewport.width, H2 = this.viewport.height;
       ctx.fillStyle = "rgba(28,24,18,.34)";
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(0, 0, W2, H2);
       const compact = this.viewport.mode === "compact";
       const calm = !this.gameyFeatures;
-      const cardW = Math.min(520, W - 24);
+      const cardW = Math.min(520, W2 - 24);
       const padX = compact ? 18 : 30;
-      const cx = W / 2;
+      const cx = W2 / 2;
       const cardX = cx - cardW / 2;
       const innerW = cardW - padX * 2;
       const font = window.CanalRecallUi.hudSurface.fontMono;
@@ -9168,13 +9662,13 @@
       const canShare = !!this._shareUrl;
       const actionsH = compact ? BUTTON_H * (canShare ? 3 : 2) + 8 * (canShare ? 2 : 1) : 34;
       const fixedH = 30 + 74 + story.length * 18 + 16 + 24 + 64 + 24 + actionsH + 26;
-      const room = H - MARGIN - bottomReserve;
-      const listRows = Math.max(1, Math.min(run.stops.length, Math.floor((room - fixedH) / ROW)));
+      const room3 = H2 - MARGIN - bottomReserve;
+      const listRows = Math.max(1, Math.min(run.stops.length, Math.floor((room3 - fixedH) / ROW)));
       const hidden = run.stopCount - listRows;
       const shown = run.stops.slice(-listRows);
       const cardH = fixedH + listRows * ROW;
-      const scale = Math.min(1, room / cardH);
-      const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(Math.round((H - cardH) / 2), H - cardH - bottomReserve));
+      const scale = Math.min(1, room3 / cardH);
+      const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(Math.round((H2 - cardH) / 2), H2 - cardH - bottomReserve));
       ctx.save();
       if (scale < 1) {
         ctx.translate(cx, cardY);
@@ -9599,14 +10093,14 @@
     if (input2.inRun) actions.push({ id: "end", key: "E", caption: input2.say.endRun, primary: false });
     return actions;
   }
-  function domToCanvasBounds(rect, canvasRect, logicalWidth, logicalHeight) {
+  function domToCanvasBounds(rect3, canvasRect, logicalWidth, logicalHeight) {
     const sx = canvasRect.width > 0 ? logicalWidth / canvasRect.width : 1;
     const sy = canvasRect.height > 0 ? logicalHeight / canvasRect.height : 1;
     return {
-      x: (rect.left - canvasRect.left) * sx,
-      y: (rect.top - canvasRect.top) * sy,
-      w: rect.width * sx,
-      h: rect.height * sy
+      x: (rect3.left - canvasRect.left) * sx,
+      y: (rect3.top - canvasRect.top) * sy,
+      w: rect3.width * sx,
+      h: rect3.height * sy
     };
   }
 
@@ -9643,12 +10137,12 @@
     const maxFont = Math.round(height * 0.66);
     const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
     let text = String(opts.text || "");
-    const room = Math.max(10, opts.maxWidth - padX * 2);
+    const room3 = Math.max(10, opts.maxWidth - padX * 2);
     let size = maxFont;
-    while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
-    if (measure(text, enamelSignFont(size, family)) > room) {
+    while (size > minFont && measure(text, enamelSignFont(size, family)) > room3) size -= 1;
+    if (measure(text, enamelSignFont(size, family)) > room3) {
       let cut = text;
-      while (cut.length > 1 && measure(`${cut}\u2026`, enamelSignFont(size, family)) > room) cut = cut.slice(0, -1);
+      while (cut.length > 1 && measure(`${cut}\u2026`, enamelSignFont(size, family)) > room3) cut = cut.slice(0, -1);
       text = `${cut.trimEnd()}\u2026`;
     }
     const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
@@ -9970,25 +10464,25 @@
     }
     /** Every frame while a shift is on. */
     _deliveryTick() {
-      const round = this._delivery;
-      if (!round) return;
+      const round3 = this._delivery;
+      if (!round3) return;
       if (this.state === GameState.MENU) {
         this._deliveryStop();
         this._overlay?.store.setSetupOpen(true);
         return;
       }
       if (this.state === GameState.RACING) {
-        if (round.phase === "loading") {
+        if (round3.phase === "loading") {
           this.routePath = pathFromRider(this.routePath ?? [], this.player, ON_ROUTE_M * PIXELS_PER_METER);
           this._deliveryFace(this.routePath);
-          if (this._deliveryTrouble(this.routePath, this.track.finishPoint ?? this.player, round.current.street)) this._deliveryNext();
+          if (this._deliveryTrouble(this.routePath, this.track.finishPoint ?? this.player, round3.current.street)) this._deliveryNext();
           this._deliveryOpen();
           this._deliverySetOff();
         }
-        if (round.phase === "door" && round.tries < PLAN_TRIES) this._deliveryPlan();
-        if (round.phase === "riding") this._deliveryCustomer();
-        if (round.phase === "riding" && this.input.wasPressed("KeyH")) this._deliveryHelp();
-        if (round.phase === "door" && this.raceTime >= round.doorUntil) this._deliveryNext();
+        if (round3.phase === "door" && round3.tries < PLAN_TRIES) this._deliveryPlan();
+        if (round3.phase === "riding") this._deliveryCustomer();
+        if (round3.phase === "riding" && this.input.wasPressed("KeyH")) this._deliveryHelp();
+        if (round3.phase === "door" && this.raceTime >= round3.doorUntil) this._deliveryNext();
         const needle = this._deliveryNeedle();
         if (this.routeOptions.line || this.routeOptions.arrow !== needle) this.routeOptions = { ...this.routeOptions, line: false, arrow: needle };
       }
@@ -10003,16 +10497,16 @@
     }
     /** The ride has just opened at the stand: through the rider's eyes, where the signs are read and the bags are seen. */
     _deliveryOpen() {
-      const round = this._delivery;
+      const round3 = this._delivery;
       this.track.hideStartTag = true;
       if (!new URLSearchParams(globalThis.location?.search ?? "").has("cam")) {
-        round.camera = this.vectorMap.camViewNow?.() ?? null;
+        round3.camera = this.vectorMap.camViewNow?.() ?? null;
         this.vectorMap.setCamView?.("fps", false);
       }
       const speed = Number(new URLSearchParams(globalThis.location?.search ?? "").get("deliverySpeed")) || TOP_SPEED;
       this.player.speedLimit = speed * PIXELS_PER_METER;
       this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS);
-      round.stall = this._deliveryInView(this.player, this.player.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
+      round3.stall = this._deliveryInView(this.player, this.player.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
     }
     /**
      * The first place something can stand in view of a rider at `eye` looking along `heading`: at one of these distances
@@ -10020,12 +10514,12 @@
      * `rooms` that fits anywhere wins, so a narrow street gets a tighter place and not none.
      */
     _deliveryInView(eye, heading, aheads, fromSideM, rooms) {
-      for (const room of rooms) for (const aheadM of aheads) for (const hand of [1, -1]) {
+      for (const room3 of rooms) for (const aheadM of aheads) for (const hand of [1, -1]) {
         for (let sideM = fromSideM; sideM <= aheadM * IN_VIEW; sideM += 0.5) {
           const place = this._deliveryStand({
             x: eye.x + (Math.cos(heading) * aheadM - Math.sin(heading) * hand * sideM) * PIXELS_PER_METER,
             y: eye.y + (Math.sin(heading) * aheadM + Math.cos(heading) * hand * sideM) * PIXELS_PER_METER
-          }, { ...room, toward: eye });
+          }, { ...room3, toward: eye });
           if (place) return place;
         }
       }
@@ -10033,17 +10527,17 @@
     }
     /** The customer comes out once the rider is near: by then the buildings round the door are loaded. */
     _deliveryCustomer() {
-      const round = this._delivery;
+      const round3 = this._delivery;
       const finish = this.track.finishPoint;
-      if (round.waiting || !finish || !this.player || this.track.getDistanceToFinish(this.player.x, this.player.y) > CUSTOMER_OUT_M * PIXELS_PER_METER) return;
-      round.waiting = true;
+      if (round3.waiting || !finish || !this.player || this.track.getDistanceToFinish(this.player.x, this.player.y) > CUSTOMER_OUT_M * PIXELS_PER_METER) return;
+      round3.waiting = true;
       const path = this.routePath ?? [];
       const from = pointBefore(path, finish, HAND_OVER_M * PIXELS_PER_METER) ?? this.player;
       const heading = Math.atan2(finish.y - from.y, finish.x - from.x);
       const lane = { roadM: -3, wallM: 0.2 };
       const spot = this._deliveryInView(from, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane]) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: from });
-      round.atDoor = !!spot;
-      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: spot && { ...spot, look: round.results.length } });
+      round3.atDoor = !!spot;
+      this.vectorMap.setDeliveryScene?.({ stall: round3.stall, customer: spot && { ...spot, look: round3.results.length } });
     }
     /** Whether something can stand at `at`: `roadM` clear of every carriageway, `wallM` of every building, and dry. */
     _deliveryStand(at, { roadM, wallM, toward }) {
@@ -10069,58 +10563,58 @@
     }
     /** A leg begins: its length, its odometer and the stallholder's directions, from the route as planned. */
     _deliverySetOff() {
-      const round = this._delivery;
+      const round3 = this._delivery;
       const path = this.routePath ?? [];
-      round.phase = "riding";
-      round.help = [];
-      round.answer = "";
-      round.shortestM = pathLengthPx(path) / PIXELS_PER_METER;
-      round.startPx = this._playerDistancePx();
-      round.plan = null;
-      round.tries = 0;
-      round.passed = /* @__PURE__ */ new Set([round.current.id]);
-      round.way = sayWay(this._deliveryWay(path, this.player.angle, round.current.street), waySay());
-      round.waiting = round.atDoor = false;
-      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
+      round3.phase = "riding";
+      round3.help = [];
+      round3.answer = "";
+      round3.shortestM = pathLengthPx(path) / PIXELS_PER_METER;
+      round3.startPx = this._playerDistancePx();
+      round3.plan = null;
+      round3.tries = 0;
+      round3.passed = /* @__PURE__ */ new Set([round3.current.id]);
+      round3.way = sayWay(this._deliveryWay(path, this.player.angle, round3.current.street), waySay());
+      round3.waiting = round3.atDoor = false;
+      this.vectorMap.setDeliveryScene?.({ stall: round3.stall, customer: null });
     }
     /**
      * One more try at the next door: dealt from where the rider stands, routed, and kept when its way in words is the
      * easiest so far. One try a frame, while the customer talks, so no frame carries them all.
      */
     _deliveryPlan() {
-      const round = this._delivery;
+      const round3 = this._delivery;
       const player = this.player, world = this._loadedWorld, loader = this.osmLoader;
       const here = player && this._deliveryLatLng(player);
-      if (!player || !world || !loader || !here || round.results.length >= SHIFT_DOORS) {
-        round.tries = PLAN_TRIES;
+      if (!player || !world || !loader || !here || round3.results.length >= SHIFT_DOORS) {
+        round3.tries = PLAN_TRIES;
         return;
       }
-      round.tries += 1;
-      const order = this._deliveryDeal(here, round.results.length, round.results, round.rand, round.passed);
+      round3.tries += 1;
+      const order = this._deliveryDeal(here, round3.results.length, round3.results, round3.rand, round3.passed);
       if (!order) {
-        round.tries = PLAN_TRIES;
+        round3.tries = PLAN_TRIES;
         return;
       }
-      round.passed.add(order.id);
+      round3.passed.add(order.id);
       const finish = loader.latLngToGamePoint(order.lat, order.lng, world.lat, world.lng, world.segments, 60 * PIXELS_PER_METER);
       const path = finish ? this._deliveryRoute(finish) : [];
       if (!finish || path.length < 2) return;
-      if (round.phase === "loading") this._deliveryFace(path);
+      if (round3.phase === "loading") this._deliveryFace(path);
       const trouble = this._deliveryTrouble(path, finish, order.street);
-      if (!round.plan || trouble < round.plan.trouble) round.plan = { order, finish, trouble };
-      if (!trouble) round.tries = PLAN_TRIES;
+      if (!round3.plan || trouble < round3.plan.trouble) round3.plan = { order, finish, trouble };
+      if (!trouble) round3.tries = PLAN_TRIES;
     }
     /** The next bag, from where the rider stands: new endpoints on the loaded network, nothing is reloaded. */
     _deliveryNext() {
-      const round = this._delivery;
+      const round3 = this._delivery;
       const player = this.player;
-      if (!round || !player) return;
-      while (round.tries < PLAN_TRIES) this._deliveryPlan();
-      const plan = round.plan;
+      if (!round3 || !player) return;
+      while (round3.tries < PLAN_TRIES) this._deliveryPlan();
+      const plan = round3.plan;
       const start = { x: player.x, y: player.y };
       const path = plan ? this._deliveryRoute(plan.finish) : [];
       if (!plan || path.length < 2) {
-        if (round.phase !== "loading") this._deliveryFinish();
+        if (round3.phase !== "loading") this._deliveryFinish();
         return;
       }
       this.track.setEndpoints(start, plan.finish);
@@ -10129,8 +10623,8 @@
       this._liveRoutePath = null;
       this._liveRouteIndex = -1;
       this.routeTo = deliveryPlace(plan.order);
-      round.current = plan.order;
-      if (round.phase === "loading") this._deliveryFace(path);
+      round3.current = plan.order;
+      if (round3.phase === "loading") this._deliveryFace(path);
       this._deliverySetOff();
     }
     /** The shift's card, on the ordinary finish state. */
@@ -10144,23 +10638,23 @@
      * bag over once, at the door. True always: a shift never ends on the ordinary arrival.
      */
     _deliveryDoor() {
-      const round = this._delivery;
-      if (round?.phase !== "riding") return !!round;
+      const round3 = this._delivery;
+      if (round3?.phase !== "riding") return !!round3;
       if (this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > HAND_OVER_M) return true;
       const riddenM = this._deliveryRiddenM();
-      const warmth = warmthOf({ riddenM, shortestM: round.shortestM, help: round.help });
+      const warmth = warmthOf({ riddenM, shortestM: round3.shortestM, help: round3.help });
       const result = {
-        order: round.current,
+        order: round3.current,
         warmth,
-        grade: gradeFor(warmth, round.help, round.current.familiarity),
+        grade: gradeFor(warmth, round3.help, round3.current.familiarity),
         riddenM,
-        shortestM: round.shortestM,
-        help: round.help
+        shortestM: round3.shortestM,
+        help: round3.help
       };
-      round.results.push(result);
-      round.phase = "door";
-      round.doorUntil = this.raceTime + DOOR_SECONDS;
-      this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS - round.results.length);
+      round3.results.push(result);
+      round3.phase = "door";
+      round3.doorUntil = this.raceTime + DOOR_SECONDS;
+      this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS - round3.results.length);
       this._deliveryGrade(result);
       return true;
     }
@@ -10169,33 +10663,33 @@
      * help button. At the door the same card says what the customer says, and that the sign is yours.
      */
     _deliveryGoal(needleDeg) {
-      const round = this._delivery;
-      if (!round || round.phase !== "riding" && round.phase !== "door") return null;
-      const last = round.phase === "door" ? round.results[round.results.length - 1] : null;
-      const number = last ? round.results.length : round.results.length + 1;
+      const round3 = this._delivery;
+      if (!round3 || round3.phase !== "riding" && round3.phase !== "door") return null;
+      const last = round3.phase === "door" ? round3.results[round3.results.length - 1] : null;
+      const number = last ? round3.results.length : round3.results.length + 1;
       const earned = !!last && last.grade !== "exposure";
-      const step = nextHelp(round.help);
+      const step = nextHelp(round3.help);
       return {
         kind: "delivery",
         label: last ? t(`delivery.tip.${last.warmth}`) : t("delivery.bagOf", { number, total: SHIFT_DOORS }),
         sign: {
-          name: round.current.street,
-          sub: earned ? `\u2713 ${t("delivery.door.sign")}` : t("delivery.corner", { cross: round.current.cross }),
+          name: round3.current.street,
+          sub: earned ? `\u2713 ${t("delivery.door.sign")}` : t("delivery.corner", { cross: round3.current.cross }),
           reveal: earned || void 0
         },
         needleDeg: this._deliveryNeedle() ? needleDeg : null,
-        line: last ? t(`delivery.door.${(number - 1) % 4 + 1}`) : round.answer || round.way,
+        line: last ? t(`delivery.door.${(number - 1) % 4 + 1}`) : round3.answer || round3.way,
         // Once the steps are spent H gives the way from here again, so nobody is ever stuck.
         help: last ? null : { id: step ?? "again", label: t(`delivery.help.${step ?? "ask"}`) }
       };
     }
     /** The next help step: the way from here in words, the area lit on the minimap, the needle; then the words again. */
     _deliveryHelp() {
-      const round = this._delivery;
-      if (round?.phase !== "riding") return;
-      const step = nextHelp(round.help);
-      if (step) round.help = [...round.help, step];
-      round.answer = step === "area" ? t("delivery.said.area") : step === "needle" ? t("delivery.said.needle") : this._deliveryDirections();
+      const round3 = this._delivery;
+      if (round3?.phase !== "riding") return;
+      const step = nextHelp(round3.help);
+      if (step) round3.help = [...round3.help, step];
+      round3.answer = step === "area" ? t("delivery.said.area") : step === "needle" ? t("delivery.said.needle") : this._deliveryDirections();
     }
     /** The next turns from where the rider is now, in words. */
     _deliveryDirections() {
@@ -10257,16 +10751,16 @@
     }
     /** The customer marks the door. Where nobody could be placed the finish does, from 40 m or once the needle is on. */
     _deliveryHidesDoor() {
-      const round = this._delivery;
-      if (!round || !this.player || !this.track.finishPoint) return false;
-      if (round.phase !== "riding" || round.atDoor) return true;
+      const round3 = this._delivery;
+      if (!round3 || !this.player || !this.track.finishPoint) return false;
+      if (round3.phase !== "riding" || round3.atDoor) return true;
       return !this._deliveryNeedle() && this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > CUSTOMER_VISIBLE_M;
     }
     /** The lit area for the minimap once that help step is used: a circle the door is somewhere in. */
     _deliveryArea() {
-      const round = this._delivery;
-      if (round?.phase !== "riding" || !round.help.includes("area")) return null;
-      const { lat, lng, id } = round.current;
+      const round3 = this._delivery;
+      if (round3?.phase !== "riding" || !round3.help.includes("area")) return null;
+      const { lat, lng, id } = round3.current;
       const bearing = [...id].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 360, 7) * Math.PI / 180;
       return {
         lat: lat + Math.cos(bearing) * AREA_OFFSET_M / 111320,
@@ -10276,11 +10770,11 @@
     }
     /** On-screen enamel signs on the corners near the rider: the cross street, pinned to the junction. */
     _renderDeliveryCornerSigns() {
-      const round = this._delivery;
+      const round3 = this._delivery;
       const corners = this._deliveryCorners?.corners;
       const loader = this.osmLoader;
       const player = this.player;
-      if (!round || round.phase === "loading" || !corners?.length || !loader?.latLngToWorld || !player) return;
+      if (!round3 || round3.phase === "loading" || !corners?.length || !loader?.latLngToWorld || !player) return;
       const here = this._deliveryLatLng(player);
       if (!here) return;
       const road = this.track.getNearestRoad(player.x, player.y, player.angle);
@@ -10342,15 +10836,15 @@
       this._syncArrivalBounds?.();
     }
     _deliveryCardModel(compact) {
-      const round = this._delivery;
-      const summary = shiftSummary(round.results);
+      const round3 = this._delivery;
+      const summary = shiftSummary(round3.results);
       const strip = signStrip(summary.signs, compact ? 4 : 6);
       const trail = this._shareTrail && this._shareTrail.owner === this.player ? this._shareTrail.points : [];
       return {
         header: t("delivery.shift.header"),
         place: t("delivery.shift.place"),
         fromTo: "",
-        story: { kicker: t("delivery.shift.kicker"), text: t("delivery.shift.story", { stand: round.stand.name, streets: round.results.map((r) => r.order.street).join(", ") }), photoUrl: null },
+        story: { kicker: t("delivery.shift.kicker"), text: t("delivery.shift.story", { stand: round3.stand.name, streets: round3.results.map((r) => r.order.street).join(", ") }), photoUrl: null },
         signs: strip.signs,
         moreSigns: strip.more,
         ink: inkMap(trail),
@@ -10366,13 +10860,13 @@
     }
     /** A button on the shift's card. Returns false for ids that are not the shift's. */
     _deliveryAction(id) {
-      const round = this._delivery;
-      if (!round || !id.startsWith("delivery:")) return false;
+      const round3 = this._delivery;
+      if (!round3 || !id.startsWith("delivery:")) return false;
       if (id === "delivery:end") {
         this._deliveryStop();
         this._runFinishAction("route");
       } else if (id === "delivery:again") {
-        void this._deliveryStart(round.current);
+        void this._deliveryStart(round3.current);
       }
       return true;
     }
@@ -10425,213 +10919,6 @@
     }
   }
 
-  // src/canalRecall/game/placeSearch.ts
-  function normalizeName(text) {
-    return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[’'`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
-  }
-  var KIND_ORDER = { area: 0, landmark: 1, street: 2, water: 2, art: 3, business: 4 };
-  var MULTI_SITE = /* @__PURE__ */ new Set(["business", "street", "water", "art"]);
-  var SAME_SPOT_M = 50;
-  function metersApart(a, b) {
-    const dLat = (a.lat - b.lat) * 111320;
-    const dLng = (a.lng - b.lng) * 111320 * Math.cos(a.lat * Math.PI / 180);
-    return Math.hypot(dLat, dLng);
-  }
-  function buildPlaceIndex(places) {
-    const seen = /* @__PURE__ */ new Set();
-    const businessesByName = /* @__PURE__ */ new Map();
-    const out = [];
-    for (const place of places) {
-      if (!place.name || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue;
-      const norm2 = normalizeName(place.name);
-      if (!norm2) continue;
-      const key = `${place.kind}:${norm2}`;
-      const aliasWords = [...new Set((place.aliases ?? []).flatMap((alias) => normalizeName(alias).split(" ")).filter(Boolean))];
-      if (MULTI_SITE.has(place.kind)) {
-        if (place.kind !== "street" && place.kind !== "water" && seen.has(`landmark:${norm2}`)) continue;
-        const existing = businessesByName.get(key);
-        if (existing?.some((other) => metersApart(other, place) < SAME_SPOT_M)) continue;
-        const entry = { ...place, norm: norm2, words: norm2.split(" "), aliasWords };
-        if (existing) existing.push(entry);
-        else businessesByName.set(key, [entry]);
-        out.push(entry);
-        continue;
-      }
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({ ...place, norm: norm2, words: norm2.split(" "), aliasWords });
-    }
-    return { places: out };
-  }
-  function tokenScore(token, place) {
-    if (place.norm === token) return 0;
-    if (place.norm.startsWith(token)) return 1;
-    if (place.words.some((word) => word.startsWith(token))) return 2;
-    if (token.length >= 3 && place.norm.includes(token)) return 3;
-    if (place.aliasWords.some((word) => word.startsWith(token))) return 4;
-    return Infinity;
-  }
-  function searchPlaces(index2, query, limit = 8, near) {
-    const norm2 = normalizeName(query);
-    if (!norm2) return [];
-    const tokens = norm2.split(" ");
-    const scored = [];
-    for (const place of index2.places) {
-      let score = 0;
-      for (const token of tokens) {
-        const s = tokenScore(token, place);
-        if (s === Infinity) {
-          score = Infinity;
-          break;
-        }
-        score += s;
-      }
-      if (place.norm === norm2) score = -1;
-      if (score !== Infinity) scored.push({ place, score });
-    }
-    scored.sort((a, b) => a.score - b.score || KIND_ORDER[a.place.kind] - KIND_ORDER[b.place.kind] || (near ? metersApart(near, a.place) - metersApart(near, b.place) : 0) || a.place.name.length - b.place.name.length || a.place.name.localeCompare(b.place.name));
-    return scored.slice(0, limit).map(({ place: { norm: _n, words: _w, aliasWords: _a, ...rest } }) => rest);
-  }
-  function ringCentroid(ring) {
-    if (!ring.length) return null;
-    let a = 0, cx = 0, cy = 0;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const [y0, x0] = ring[j], [y1, x1] = ring[i];
-      const f = x0 * y1 - x1 * y0;
-      a += f;
-      cx += (x0 + x1) * f;
-      cy += (y0 + y1) * f;
-    }
-    if (Math.abs(a) < 1e-12) {
-      const lat = ring.reduce((s, p) => s + p[0], 0) / ring.length;
-      const lng = ring.reduce((s, p) => s + p[1], 0) / ring.length;
-      return { lat, lng };
-    }
-    return { lat: cy / (3 * a), lng: cx / (3 * a) };
-  }
-  var AREA_KINDS = /* @__PURE__ */ new Set(["neighbourhood", "neighborhood", "quarter", "suburb", "district", "borough", "island"]);
-  var SAME_NAME_CLUSTER_M = 1200;
-  function namedLinePlaces(lines, kind) {
-    const byName2 = /* @__PURE__ */ new Map();
-    for (const line of lines) {
-      const name = line.name?.trim();
-      if (!name) continue;
-      const lines2 = line.paths ?? (line.path ? [line.path] : []);
-      for (const path of lines2.length ? lines2 : line.center ? [[line.center]] : []) {
-        if (!path.length) continue;
-        let length = 0;
-        const legs = [];
-        for (let i = 1; i < path.length; i++) {
-          const m = metersApart({ lat: path[i - 1][0], lng: path[i - 1][1] }, { lat: path[i][0], lng: path[i][1] });
-          legs.push(m);
-          length += m;
-        }
-        let mid = { lat: path[0][0], lng: path[0][1] };
-        for (let i = 0, walked = 0; i < legs.length; i++) {
-          if (walked + legs[i] >= length / 2) {
-            const t2 = legs[i] ? (length / 2 - walked) / legs[i] : 0;
-            mid = { lat: path[i][0] + (path[i + 1][0] - path[i][0]) * t2, lng: path[i][1] + (path[i + 1][1] - path[i][1]) * t2 };
-            break;
-          }
-          walked += legs[i];
-        }
-        const clusters = byName2.get(name) ?? byName2.set(name, []).get(name);
-        const home = clusters.find((c) => metersApart(c.at, mid) < SAME_NAME_CLUSTER_M);
-        if (!home) clusters.push({ name, at: mid, best: mid, bestM: length });
-        else if (length > home.bestM) {
-          home.best = mid;
-          home.bestM = length;
-        }
-      }
-    }
-    const out = [];
-    for (const [name, clusters] of byName2) {
-      clusters.forEach((c, i) => out.push({
-        id: `${kind}:${normalizeName(name)}:${i}`,
-        name,
-        lat: c.best.lat,
-        lng: c.best.lng,
-        kind,
-        detail: kind === "water" ? "water" : "street"
-      }));
-    }
-    return out;
-  }
-  function namesAllowed(game2) {
-    if (game2.freeRide) return true;
-    return game2.state !== 4 && game2.state !== 6;
-  }
-  var TEMPLATE_CHAIN_NAMES = {
-    ah: "Albert Heijn",
-    jumbo: "Jumbo",
-    dirk: "Dirk",
-    etos: "Etos",
-    hema: "HEMA",
-    action: "Action",
-    febo: "FEBO",
-    stach: "Stach",
-    sla: "SLA",
-    bruna: "Bruna",
-    gallgall: "Gall & Gall",
-    mcdonalds: "McDonald's",
-    kruidvat: "Kruidvat"
-  };
-  function chainShopPlaces(extract, chainName) {
-    const out = [];
-    const add = (pand, k, t2, lng, lat, word) => {
-      const template = typeof t2 === "number" ? extract.templates[t2] : void 0;
-      const w = typeof word === "string" ? word : "";
-      const name = w.startsWith("@") ? chainName(w.slice(1)) : !w && template ? TEMPLATE_CHAIN_NAMES[template] : void 0;
-      if (!name || typeof lng !== "number" || typeof lat !== "number") return;
-      out.push({ id: `shop:${pand}:${k}`, name, lat, lng, kind: "business", detail: "chain shop" });
-    };
-    for (const [pand, row] of Object.entries(extract.buildings)) add(pand, 0, row[0], row[1], row[2], row[3]);
-    for (const [pand, units] of Object.entries(extract.units ?? {})) {
-      units.forEach((u, i) => add(
-        pand,
-        i + 1,
-        u[0],
-        typeof u[1] === "number" && typeof u[3] === "number" ? (u[1] + u[3]) / 2 : void 0,
-        typeof u[2] === "number" && typeof u[4] === "number" ? (u[2] + u[4]) / 2 : void 0,
-        u[5]
-      ));
-    }
-    return out;
-  }
-  function placesFromSources(input2) {
-    const out = [];
-    for (const b of input2.boundaries ?? []) {
-      if (!b.name || !AREA_KINDS.has(String(b.kind)) || !b.geometry?.length) continue;
-      const outer = [...b.geometry].sort((p, q) => (q[0]?.length ?? 0) - (p[0]?.length ?? 0))[0]?.[0];
-      const c = outer ? ringCentroid(outer) : null;
-      if (c) out.push({ id: `area:${b.id}`, name: b.name, lat: c.lat, lng: c.lng, kind: "area", detail: String(b.kind) });
-    }
-    for (const poi of input2.landmarks ?? []) {
-      if (poi.name) out.push({ id: `lm:${poi.id}`, name: poi.name, lat: poi.lat, lng: poi.lng, kind: "landmark", detail: "landmark", ...poi.aliases?.length ? { aliases: [...poi.aliases] } : {} });
-    }
-    for (const row of input2.businesses ?? []) {
-      const [osmId, name, lng, lat, , description, address] = row;
-      if (!name) continue;
-      out.push({ id: `poi:${osmId}`, name, lat, lng, kind: "business", detail: [description, address].filter(Boolean).join(" \xB7 ") });
-    }
-    for (const point of input2.art ?? []) {
-      if (!point.name || !Number.isFinite(point.lat) || !Number.isFinite(point.lng)) continue;
-      const by = [point.a, point.y].filter(Boolean).join(", ");
-      out.push({
-        id: `art:${point.id ?? `${point.lat},${point.lng}`}`,
-        name: point.name,
-        lat: point.lat,
-        lng: point.lng,
-        kind: "art",
-        detail: [point.k || "artwork", by].filter(Boolean).join(" \xB7 "),
-        aliases: [point.t, point.a].filter((x) => !!x)
-      });
-    }
-    out.push(...input2.shops ?? []);
-    out.push(...input2.streets ?? [], ...input2.water ?? []);
-    return out;
-  }
-
   // src/canalRecall/game/searchAliases.ts
   function mergeAliasLists(own, ...lists) {
     const seen = /* @__PURE__ */ new Set([normalizeName(own)]);
@@ -10655,25 +10942,1061 @@
     });
   }
 
-  // src/canalRecall/retailChains.gen.ts
-  var RETAIL_CHAINS_GEN = { "primera": { "name": "Primera", "word": "Primera", "wikidata": "Q2176149", "names": ["Primera"], "template": "tobacco", "fascia": "#1e3c96", "letters": "#ffffff", "pois": 31 }, "new-york-pizza": { "name": "New York Pizza", "word": "New York Pizza", "wikidata": "Q2639128", "names": ["New York Pizza"], "template": "fastFood", "fascia": "#1c2533", "letters": "#ffffff", "pois": 26 }, "starbucks": { "name": "Starbucks", "word": "Starbucks", "wikidata": "Q37158", "names": ["Starbucks"], "template": "cafe", "fascia": "#1e3932", "letters": "#ffffff", "pois": 21 }, "lidl": { "name": "Lidl", "word": "Lidl", "wikidata": "Q151954", "names": ["Lidl"], "template": "supermarket", "fascia": "#0050aa", "letters": "#fff000", "pois": 19 }, "holland-and-barrett": { "name": "Holland & Barrett", "word": "Holland & Barrett", "wikidata": "Q5880870", "names": ["Holland & Barrett"], "template": "chemist", "fascia": "#ffffff", "letters": "#005040", "pois": 19 }, "vomar": { "name": "Vomar", "word": "Vomar", "wikidata": "Q3202837", "names": ["Vomar"], "template": "supermarket", "fascia": "#d9262e", "letters": "#ffffff", "pois": 18 }, "pearle": { "name": "Pearle", "word": "Pearle", "wikidata": "Q2231148", "names": ["Pearle"], "template": "optician", "fascia": "#00957f", "letters": "#ffffff", "pois": 18 }, "coffee-company": { "name": "Coffee Company", "word": "Coffee Company", "wikidata": "Q108927063", "names": ["Coffee Company"], "template": "cafe", "fascia": "#3b2e29", "letters": "#ffffff", "pois": 18 }, "bagels-and-beans": { "name": "Bagels & Beans", "word": "Bagels & Beans", "wikidata": "Q13433690", "names": ["Bagels & Beans"], "template": "cafe", "fascia": "#3a3836", "letters": "#efe6cf", "pois": 18 }, "ijscuypje": { "name": "IJscuypje", "word": "IJscuypje", "wikidata": "Q121742244", "names": ["IJscuypje"], "template": "gelato", "fascia": "#ffffff", "letters": "#002060", "pois": 18 }, "zeeman": { "name": "Zeeman", "word": "Zeeman", "wikidata": "Q184399", "names": ["Zeeman"], "template": "clothes", "fascia": "#f4c818", "letters": "#1246a8", "pois": 17 }, "domino-s": { "name": "Domino's", "word": "Domino's", "wikidata": "Q839466", "names": ["Domino's"], "template": "fastFood", "fascia": "#25282b", "letters": "#ffffff", "pois": 17 }, "benu": { "name": "Benu", "word": "Benu", "wikidata": "Q62562792", "names": ["Benu", "BENU"], "template": "apotheek", "fascia": "#ffffff", "letters": "#103070", "pois": 15 }, "subway": { "name": "Subway", "word": "Subway", "wikidata": "Q244457", "names": ["Subway"], "template": "fastFood", "fascia": "#1d4d2e", "letters": "#ffffff", "pois": 14 }, "rituals": { "name": "Rituals", "word": "Rituals", "wikidata": "Q62874140", "names": ["Rituals"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#000000", "pois": 12 }, "het-zwarte-fietsenplan": { "name": "Het Zwarte Fietsenplan", "word": "Het Zwarte Fietsenplan", "names": ["Het Zwarte Fietsenplan", "Het zwarte fietsenplan"], "template": "bike", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 12 }, "douglas": { "name": "Douglas", "word": "Douglas", "wikidata": "Q2052213", "names": ["Douglas"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 11 }, "cigo": { "name": "Cigo", "word": "Cigo", "wikidata": "Q62391977", "names": ["Cigo"], "template": "tobacco", "fascia": "#1d1d1b", "letters": "#e2001a", "pois": 11 }, "odido": { "name": "Odido", "word": "Odido", "wikidata": "Q28406140", "names": ["Odido"], "template": "telecom", "fascia": "#45484c", "letters": "#ffffff", "pois": 11 }, "de-pizzabakkers": { "name": "De Pizzabakkers", "word": "De Pizzabakkers", "wikidata": "Q124218622", "names": ["De Pizzabakkers", "De Pizzabakkers To Go"], "template": "restaurant", "fascia": "#5d5a55", "letters": "#ffffff", "pois": 11 }, "bbrood": { "name": "BBrood", "word": "BBrood", "names": ["BBrood", "BBrood!", "Bbrood"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#cc5a39", "pois": 11 }, "alexanderhoeve": { "name": "Alexanderhoeve", "word": "Alexanderhoeve", "wikidata": "Q136252218", "names": ["Alexanderhoeve"], "template": "cheese", "fascia": "#2f4f38", "letters": "#ffffff", "pois": 11 }, "burger-king": { "name": "Burger King", "word": "Burger King", "wikidata": "Q177054", "names": ["Burger King"], "template": "fastFood", "fascia": "#4a4e54", "letters": "#ffffff", "pois": 10 }, "geldmaat": { "name": "Geldmaat", "word": "Geldmaat", "wikidata": "Q74051230", "names": ["Geldmaat"], "template": "exchange", "fascia": "#ffd200", "letters": "#f0c020", "pois": 10 }, "hans-anders": { "name": "Hans Anders", "word": "Hans Anders", "wikidata": "Q1884976", "names": ["Hans Anders"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 10 }, "ekoplaza": { "name": "Ekoplaza", "word": "Ekoplaza", "wikidata": "Q47017915", "names": ["Ekoplaza"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 10 }, "jamin": { "name": "Jamin", "word": "Jamin", "wikidata": "Q2291848", "names": ["Jamin"], "template": "nuts", "fascia": "#ffffff", "letters": "#f02080", "pois": 10 }, "hunkemoller": { "name": "Hunkem\xF6ller", "word": "Hunkem\xF6ller", "wikidata": "Q2604175", "names": ["Hunkem\xF6ller"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#000000", "goods": "lingerie", "pois": 10 }, "praxis": { "name": "Praxis", "word": "Praxis", "wikidata": "Q2741995", "names": ["Praxis"], "template": "variety", "fascia": "#3a3e42", "letters": "#f4c818", "pois": 9 }, "spar-city": { "name": "SPAR city", "word": "SPAR city", "wikidata": "Q124630664", "names": ["SPAR city"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e00030", "pois": 9 }, "kfc": { "name": "KFC", "word": "KFC", "wikidata": "Q524757", "names": ["KFC"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#201020", "pois": 9 }, "specsavers": { "name": "Specsavers", "word": "Specsavers", "wikidata": "Q2000610", "names": ["Specsavers"], "template": "optician", "fascia": "#18995d", "letters": "#ffffff", "pois": 9 }, "pizza-beppe": { "name": "Pizza Beppe", "word": "Pizza Beppe", "wikidata": "Q138975625", "names": ["Pizza Beppe"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 9 }, "nelson-schoenen": { "name": "Nelson Schoenen", "word": "Nelson Schoenen", "wikidata": "Q114905305", "names": ["Nelson Schoenen", "Nelson"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 9 }, "aldi": { "name": "ALDI", "word": "ALDI", "wikidata": "Q41171373", "names": ["ALDI"], "template": "supermarket", "fascia": "#00005f", "letters": "#1d6fb8", "pois": 8 }, "joe-and-the-juice": { "name": "Joe & The Juice", "word": "Joe & The Juice", "wikidata": "Q26221514", "names": ["Joe & The Juice"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "vanharen": { "name": "vanHaren", "word": "vanHaren", "wikidata": "Q62390668", "names": ["vanHaren"], "template": "shoes", "fascia": "#ffffff", "letters": "#ffa915", "pois": 8 }, "gwk-travelex": { "name": "GWK Travelex", "word": "GWK Travelex", "wikidata": "Q2337964", "names": ["GWK Travelex", "GWK travelex"], "template": "exchange", "fascia": "#ffffff", "letters": "#103090", "pois": 8 }, "h-and-m": { "name": "H&M", "word": "H&M", "wikidata": "Q188326", "names": ["H&M"], "template": "clothes", "fascia": "#ffffff", "letters": "#c00010", "pois": 8 }, "eye-wish": { "name": "Eye Wish", "word": "Eye Wish", "wikidata": "Q62391641", "names": ["Eye Wish"], "template": "optician", "fascia": "#1d1d1b", "letters": "#f0d000", "pois": 8 }, "grapedistrict": { "name": "Grapedistrict", "word": "Grapedistrict", "wikidata": "Q140023063", "names": ["Grapedistrict"], "template": "liquor", "fascia": "#56636b", "letters": "#f4d428", "frame": "#46525a", "pois": 8 }, "wakuli": { "name": "Wakuli", "word": "Wakuli", "names": ["Wakuli"], "template": "cafe", "fascia": "#f5e938", "letters": "#0062ff", "pois": 8 }, "sissy-boy": { "name": "Sissy-Boy", "word": "Sissy-Boy", "wikidata": "Q17125357", "names": ["Sissy-Boy"], "template": "clothes", "fascia": "#ffffff", "letters": "#201020", "pois": 8 }, "kpn": { "name": "KPN", "word": "KPN", "wikidata": "Q338633", "names": ["KPN"], "template": "telecom", "fascia": "#ffffff", "letters": "#00b140", "pois": 8 }, "service-apotheek": { "name": "Service Apotheek", "word": "Service Apotheek", "wikidata": "Q124129179", "names": ["Service Apotheek"], "template": "apotheek", "fascia": "#fcfeff", "letters": "#002050", "pois": 8 }, "pauw": { "name": "Pauw", "word": "Pauw", "wikidata": "Q140812029", "names": ["Pauw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 8 }, "de-lekkere-dingen-bakker": { "name": "De Lekkere Dingen Bakker", "word": "De Lekkere Dingen Bakker", "wikidata": "Q136440521", "names": ["De Lekkere Dingen Bakker"], "template": "bakery", "fascia": "#ffffff", "letters": "#b00030", "pois": 8 }, "the-breakfast-club": { "name": "The Breakfast Club", "word": "The Breakfast Club", "wikidata": "Q138774027", "names": ["The Breakfast Club"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 7 }, "gamma": { "name": "Gamma", "word": "Gamma", "wikidata": "Q2294120", "names": ["Gamma"], "template": "variety", "fascia": "#003878", "letters": "#ffffff", "pois": 7 }, "pets-place": { "name": "Pets Place", "word": "Pets Place", "wikidata": "Q116951772", "names": ["Pets Place"], "template": "variety", "fascia": "#e2001a", "letters": "#ffffff", "pois": 7 }, "loetje": { "name": "Loetje", "word": "Loetje", "wikidata": "Q60729740", "names": ["Loetje"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "frame": "#80564a", "awning": "#6a605a", "pois": 7 }, "jysk": { "name": "JYSK", "word": "JYSK", "wikidata": "Q138913", "names": ["JYSK"], "template": "variety", "fascia": "#034694", "letters": "#ffffff", "pois": 7 }, "bloem": { "name": "Bloem", "word": "Bloem", "wikidata": "Q130461714", "names": ["Bloem", "BLOEM!"], "template": "florist", "fascia": "#ffffff", "letters": "#000000", "pois": 7 }, "vitaminstore": { "name": "Vitaminstore", "word": "Vitaminstore", "wikidata": "Q123535847", "names": ["Vitaminstore"], "template": "chemist", "fascia": "#ffffff", "letters": "#204050", "pois": 7 }, "salsa-shop": { "name": "Salsa Shop", "word": "Salsa Shop", "names": ["Salsa Shop", "Salsa shop"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e03020", "pois": 7 }, "cafecito": { "name": "Cafecito", "word": "Cafecito", "names": ["Cafecito"], "template": "cafe", "fascia": "#5a645a", "letters": "#ffffff", "pois": 7 }, "the-bulldog": { "name": "The Bulldog", "word": "The Bulldog", "wikidata": "Q2466162", "names": ["The Bulldog"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#f4ab37", "pois": 7 }, "vodafone": { "name": "Vodafone", "word": "Vodafone", "wikidata": "Q122141", "names": ["Vodafone"], "template": "telecom", "fascia": "#ffffff", "letters": "#e01020", "pois": 7 }, "xenos": { "name": "Xenos", "word": "Xenos", "wikidata": "Q16547960", "names": ["Xenos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00060", "pois": 7 }, "simon-levelt": { "name": "Simon L\xE9velt", "word": "Simon L\xE9velt", "wikidata": "Q2220070", "names": ["Simon L\xE9velt"], "template": "cafe", "fascia": "#ffffff", "letters": "#203030", "pois": 7 }, "ici-paris-xl": { "name": "ICI PARIS XL", "word": "ICI PARIS XL", "wikidata": "Q769749", "names": ["ICI PARIS XL"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#e00080", "pois": 7 }, "trekpleister": { "name": "Trekpleister", "word": "Trekpleister", "wikidata": "Q2551576", "names": ["Trekpleister"], "template": "chemist", "fascia": "#ffffff", "letters": "#3070b0", "pois": 7 }, "dunkin": { "name": "Dunkin'", "word": "Dunkin'", "wikidata": "Q847743", "names": ["Dunkin'"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#ff671f", "pois": 6 }, "c-and-a": { "name": "C&A", "word": "C&A", "wikidata": "Q701338", "names": ["C&A"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "beter-bed": { "name": "Beter Bed", "word": "Beter Bed", "wikidata": "Q831076", "names": ["Beter Bed"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "leen-bakker": { "name": "Leen Bakker", "word": "Leen Bakker", "wikidata": "Q3333662", "names": ["Leen Bakker"], "template": "variety", "fascia": "#d0007e", "letters": "#ffffff", "pois": 6 }, "america-today": { "name": "America Today", "word": "America Today", "wikidata": "Q97011125", "names": ["America Today"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "ekoplaza-foodmarqt": { "name": "Ekoplaza Foodmarqt", "word": "Ekoplaza Foodmarqt", "wikidata": "Q140024015", "names": ["Ekoplaza Foodmarqt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 6 }, "beter-horen": { "name": "Beter Horen", "word": "Beter Horen", "wikidata": "Q98282942", "names": ["Beter Horen"], "template": "optician", "fascia": "#ffffff", "letters": "#c00030", "pois": 6 }, "ace-and-tate": { "name": "Ace & Tate", "word": "Ace & Tate", "wikidata": "Q110516413", "names": ["Ace & Tate", "Ace & tate"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "hizi-hair": { "name": "Hizi Hair", "word": "Hizi Hair", "wikidata": "Q122903761", "names": ["Hizi Hair"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "taco-mundo": { "name": "Taco Mundo", "word": "Taco Mundo", "wikidata": "Q108923671", "names": ["Taco Mundo"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e01020", "pois": 6 }, "kwalitaria": { "name": "Kwalitaria", "word": "Kwalitaria", "wikidata": "Q108923597", "names": ["Kwalitaria"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d01000", "pois": 6 }, "we-are-labels": { "name": "We Are Labels", "word": "We Are Labels", "names": ["We Are Labels"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "manfield": { "name": "Manfield", "word": "Manfield", "wikidata": "Q58328872", "names": ["Manfield"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "intertoys": { "name": "Intertoys", "word": "Intertoys", "wikidata": "Q1891407", "names": ["Intertoys"], "template": "variety", "fascia": "#4a5553", "letters": "#000000", "pois": 6 }, "henri-willig": { "name": "Henri Willig", "word": "Henri Willig", "names": ["Henri Willig"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "da": { "name": "DA", "word": "DA", "wikidata": "Q4899756", "names": ["DA"], "template": "chemist", "fascia": "#ffffff", "letters": "#e00070", "pois": 6 }, "grandoptical": { "name": "GrandOptical", "word": "GrandOptical", "wikidata": "Q3113677", "names": ["GrandOptical"], "template": "optician", "fascia": "#ffffff", "letters": "#100010", "pois": 6 }, "wibra": { "name": "Wibra", "word": "Wibra", "wikidata": "Q943405", "names": ["Wibra"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#f0e000", "pois": 6 }, "spar-express": { "name": "SPAR express", "word": "SPAR express", "wikidata": "Q12321004", "names": ["SPAR express"], "template": "supermarket", "fascia": "#fbf4f4", "letters": "#e00010", "pois": 6 }, "odin": { "name": "Odin", "word": "Odin", "wikidata": "Q114839627", "names": ["Odin"], "template": "supermarket", "fascia": "#ffffff", "letters": "#c00040", "pois": 6 }, "wok-to-walk": { "name": "Wok to Walk", "word": "Wok to Walk", "wikidata": "Q4020634", "names": ["Wok to Walk"], "template": "fastFood", "fascia": "#ffffff", "letters": "#f04010", "pois": 5 }, "dekamarkt": { "name": "DekaMarkt", "word": "DekaMarkt", "wikidata": "Q2489350", "names": ["DekaMarkt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e01010", "pois": 5 }, "blokker": { "name": "Blokker", "word": "Blokker", "wikidata": "Q33903645", "names": ["Blokker"], "template": "variety", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 5 }, "plus": { "name": "PLUS", "word": "PLUS", "wikidata": "Q1978981", "names": ["PLUS"], "template": "supermarket", "fascia": "#ffffff", "letters": "#70b010", "pois": 5 }, "keurslager": { "name": "Keurslager", "word": "Keurslager", "wikidata": "Q114637402", "names": ["Keurslager"], "template": "butcher", "fascia": "#0d0759", "letters": "#000050", "pois": 5 }, "leonidas": { "name": "Leonidas", "word": "Leonidas", "wikidata": "Q80335", "names": ["Leonidas"], "template": "nuts", "fascia": "#6a4625", "letters": "#000000", "pois": 5 }, "burgerbar": { "name": "Burgerbar", "word": "Burgerbar", "names": ["Burgerbar"], "template": "steakhouse", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "kwantum": { "name": "Kwantum", "word": "Kwantum", "wikidata": "Q2262591", "names": ["Kwantum"], "template": "variety", "fascia": "#e86418", "letters": "#ffffff", "pois": 5 }, "coco": { "name": "COCO", "word": "COCO", "wikidata": "Q65084369", "names": ["COCO", "CoCo", "Coco"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "mediamarkt": { "name": "MediaMarkt", "word": "MediaMarkt", "wikidata": "Q2381223", "names": ["MediaMarkt"], "template": "telecom", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "smullers": { "name": "Smullers", "word": "Smullers", "wikidata": "Q92552501", "names": ["Smullers"], "template": "fastFood", "fascia": "#ffffff", "letters": "#a0c0e0", "pois": 5 }, "poke-perfect": { "name": "Pok\xE9 Perfect", "word": "Pok\xE9 Perfect", "names": ["Pok\xE9 Perfect"], "template": "eatery", "fascia": "#ffffff", "letters": "#80c0a0", "pois": 5 }, "normal": { "name": "Normal", "word": "Normal", "wikidata": "Q19562429", "names": ["Normal"], "template": "chemist", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "simon-meijssen": { "name": "Simon Meijssen", "word": "Simon Meijssen", "names": ["Simon Meijssen"], "template": "bakery", "fascia": "#1f4b31", "letters": "#d2ab55", "frame": "#b5792c", "awning": "#6b4636", "pois": 5 }, "the-seafood-bar": { "name": "The Seafood Bar", "word": "The Seafood Bar", "names": ["The Seafood Bar"], "template": "eatery", "fascia": "#ffffff", "letters": "#605040", "pois": 5 }, "used-products": { "name": "Used Products", "word": "Used Products", "wikidata": "Q110806922", "names": ["Used Products"], "template": "variety", "fascia": "#ffffff", "letters": "#f06030", "pois": 5 }, "sushito": { "name": "Sushito", "word": "Sushito", "names": ["Sushito"], "template": "japanese", "fascia": "#ffffff", "letters": "#305020", "pois": 5 }, "dille-and-kamille": { "name": "Dille & Kamille", "word": "Dille & Kamille", "wikidata": "Q65154379", "names": ["Dille & Kamille"], "template": "variety", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "episode": { "name": "Episode", "word": "Episode", "names": ["Episode"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "swarovski": { "name": "Swarovski", "word": "Swarovski", "wikidata": "Q611115", "names": ["Swarovski"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "le-pain-quotidien": { "name": "Le Pain Quotidien", "word": "Le Pain Quotidien", "wikidata": "Q2046903", "names": ["Le Pain Quotidien"], "template": "cafe", "fascia": "#fdfcf9", "letters": "#000000", "pois": 5 }, "jd-sports": { "name": "JD Sports", "word": "JD Sports", "wikidata": "Q6108019", "names": ["JD Sports"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "dolce-and-gelato": { "name": "Dolce & Gelato", "word": "Dolce & Gelato", "names": ["Dolce & Gelato"], "template": "gelato", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "toolstation": { "name": "Toolstation", "word": "Toolstation", "wikidata": "Q7824103", "names": ["Toolstation"], "template": "variety", "fascia": "#6ea2ce", "letters": "#2060a0", "pois": 5 }, "kik": { "name": "KiK", "word": "KiK", "wikidata": "Q883965", "names": ["KiK"], "template": "clothes", "fascia": "#f5a3a8", "letters": "#e00010", "pois": 5 }, "keuken-kampioen": { "name": "Keuken Kampioen", "word": "Keuken Kampioen", "wikidata": "Q122903882", "names": ["Keuken Kampioen"], "template": "variety", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "rataplan": { "name": "RataPlan", "word": "RataPlan", "wikidata": "Q100890251", "names": ["RataPlan"], "template": "variety", "fascia": "#ffffff", "letters": "#104020", "pois": 5 }, "amazing-oriental": { "name": "Amazing Oriental", "word": "Amazing Oriental", "wikidata": "Q56683003", "names": ["Amazing Oriental"], "template": "supermarket", "fascia": "#5eb52b", "letters": "#ffffff", "pois": 4 }, "uniqlo": { "name": "Uniqlo", "word": "Uniqlo", "wikidata": "Q26070", "names": ["Uniqlo"], "template": "clothes", "fascia": "#ffffff", "letters": "#e00010", "pois": 4 }, "maoz": { "name": "Maoz", "word": "Maoz", "names": ["Maoz"], "template": "takeaway", "fascia": "#ffffff", "letters": "#308040", "pois": 4 }, "wagamama": { "name": "Wagamama", "word": "Wagamama", "wikidata": "Q503715", "names": ["Wagamama"], "template": "restaurant", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "dirck-iii": { "name": "Dirck III", "word": "Dirck III", "wikidata": "Q109188079", "names": ["Dirck III"], "template": "liquor", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "zara": { "name": "Zara", "word": "Zara", "wikidata": "Q147662", "names": ["Zara"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-sting": { "name": "The Sting", "word": "The Sting", "wikidata": "Q2518794", "names": ["The Sting"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "timberland": { "name": "Timberland", "word": "Timberland", "wikidata": "Q1539185", "names": ["Timberland"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "goods": "outdoor", "pois": 4 }, "mango": { "name": "Mango", "word": "Mango", "wikidata": "Q136503", "names": ["Mango"], "template": "clothes", "fascia": "#ececec", "letters": "#101010", "pois": 4 }, "guess": { "name": "Guess", "word": "Guess", "wikidata": "Q2470307", "names": ["Guess"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "goudwisselkantoor": { "name": "Goudwisselkantoor", "word": "Goudwisselkantoor", "wikidata": "Q123943113", "names": ["Goudwisselkantoor"], "template": "exchange", "fascia": "#ffffff", "letters": "#a09060", "pois": 4 }, "kinki": { "name": "Kinki", "word": "Kinki", "names": ["Kinki"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f00000", "pois": 4 }, "vlaamsch-broodhuys": { "name": "Vlaamsch Broodhuys", "word": "Vlaamsch Broodhuys", "names": ["Vlaamsch Broodhuys"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "multivlaai": { "name": "MultiVlaai", "word": "MultiVlaai", "wikidata": "Q5439846", "names": ["MultiVlaai"], "template": "bakery", "fascia": "#ffffff", "letters": "#f08000", "pois": 4 }, "vlaamsch-broodhuis": { "name": "Vlaamsch Broodhuis", "word": "Vlaamsch Broodhuis", "names": ["Vlaamsch Broodhuis"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "hugo-boss": { "name": "Hugo Boss", "word": "Hugo Boss", "wikidata": "Q491627", "names": ["Hugo Boss"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "printerette": { "name": "Printerette", "word": "Printerette", "names": ["Printerette"], "template": "copyShop", "fascia": "#ffffff", "letters": "#002050", "pois": 4 }, "foot-locker": { "name": "Foot Locker", "word": "Foot Locker", "wikidata": "Q63335", "names": ["Foot Locker"], "template": "shoes", "fascia": "#ffffff", "letters": "#e02030", "pois": 4 }, "cheese-and-more": { "name": "Cheese & More", "word": "Cheese & More", "names": ["Cheese & More"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "tk-maxx": { "name": "TK Maxx", "word": "TK Maxx", "wikidata": "Q23823668", "names": ["TK Maxx"], "template": "variety", "fascia": "#ffffff", "letters": "#e01020", "pois": 4 }, "q-and-q": { "name": "Q&Q", "word": "Q&Q", "names": ["Q&Q"], "template": "souvenir", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "wok-to-go": { "name": "Wok To Go", "word": "Wok To Go", "wikidata": "Q125169083", "names": ["Wok To Go"], "template": "fastFood", "fascia": "#ffffff", "letters": "#202020", "pois": 4 }, "zuivelhoeve": { "name": "Zuivelhoeve", "word": "Zuivelhoeve", "wikidata": "Q106581549", "names": ["Zuivelhoeve", "Zuivelhoeve by Kaashuis Tromp"], "template": "cheese", "fascia": "#ffffff", "letters": "#001050", "pois": 4 }, "birkenstock": { "name": "Birkenstock", "word": "Birkenstock", "wikidata": "Q648458", "names": ["Birkenstock"], "template": "shoes", "fascia": "#ffffff", "letters": "#003080", "pois": 4 }, "siebel": { "name": "Siebel", "word": "Siebel", "wikidata": "Q15910342", "names": ["Siebel"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "amsterdam-cheese-company": { "name": "Amsterdam Cheese Company", "word": "Amsterdam Cheese Company", "names": ["Amsterdam Cheese Company", "Amsterdam cheese company"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#d8cfa0", "pois": 4 }, "kiko-milano": { "name": "KIKO Milano", "word": "KIKO Milano", "wikidata": "Q3812045", "names": ["KIKO Milano", "KIKO MILANO", "Kiko Milano"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "yoyo": { "name": "YOYO!", "word": "YOYO!", "wikidata": "Q136231871", "names": ["YOYO!"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "we": { "name": "WE", "word": "WE", "wikidata": "Q1987861", "names": ["WE"], "template": "clothes", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "30ml": { "name": "30ML", "word": "30ML", "wikidata": "Q140987197", "names": ["30ML"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "samsonite": { "name": "Samsonite", "word": "Samsonite", "wikidata": "Q1203426", "names": ["Samsonite"], "template": "clothes", "fascia": "#ffffff", "letters": "#303080", "goods": "luggage", "pois": 4 }, "the-color": { "name": "The Color", "word": "The Color", "names": ["The Color"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#100000", "pois": 4 }, "keukenconcurrent": { "name": "KeukenConcurrent", "word": "KeukenConcurrent", "wikidata": "Q130608048", "names": ["KeukenConcurrent"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "pontmeyer": { "name": "PontMeyer", "word": "PontMeyer", "wikidata": "Q96291283", "names": ["PontMeyer"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "anne-and-max": { "name": "Anne&Max", "word": "Anne&Max", "wikidata": "Q123420280", "names": ["Anne&Max"], "template": "cafe", "fascia": "#2b2724", "letters": "#1d1d1b", "pois": 4 }, "bouwmaat": { "name": "Bouwmaat", "word": "Bouwmaat", "wikidata": "Q126917506", "names": ["Bouwmaat"], "template": "variety", "fascia": "#ffffff", "letters": "#0050d0", "pois": 4 }, "papa-john-s": { "name": "Papa John's", "word": "Papa John's", "wikidata": "Q2759586", "names": ["Papa John's"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d02020", "pois": 4 }, "lucardi": { "name": "Lucardi", "word": "Lucardi", "wikidata": "Q13774940", "names": ["Lucardi"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#500070", "pois": 4 }, "intertoys-xl": { "name": "Intertoys XL", "word": "Intertoys XL", "wikidata": "Q136805683", "names": ["Intertoys XL"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "technische-unie": { "name": "Technische Unie", "word": "Technische Unie", "wikidata": "Q27768229", "names": ["Technische Unie"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "brainwash": { "name": "BrainWash", "word": "BrainWash", "wikidata": "Q114905133", "names": ["BrainWash"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f05000", "pois": 4 }, "de-stadsfiets": { "name": "De Stadsfiets", "word": "De Stadsfiets", "names": ["De Stadsfiets"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "massimo-gelato": { "name": "Massimo Gelato", "word": "Massimo Gelato", "names": ["Massimo Gelato"], "template": "gelato", "fascia": "#faf9ef", "letters": "#507040", "pois": 4 }, "cafe-bonjour": { "name": "Caf\xE9 Bonjour", "word": "Caf\xE9 Bonjour", "wikidata": "Q110278299", "names": ["Caf\xE9 Bonjour"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "decathlon": { "name": "Decathlon", "word": "Decathlon", "wikidata": "Q509349", "names": ["Decathlon"], "template": "clothes", "fascia": "#ffffff", "letters": "#202020", "goods": "sports", "pois": 4 }, "hermes": { "name": "Herm\xE8s", "word": "Herm\xE8s", "wikidata": "Q843887", "names": ["Herm\xE8s"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-doner-company": { "name": "The D\xF6ner Company", "word": "The D\xF6ner Company", "wikidata": "Q108923682", "names": ["The D\xF6ner Company"], "template": "doner", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "kinki-kappers": { "name": "Kinki Kappers", "word": "Kinki Kappers", "wikidata": "Q124152910", "names": ["Kinki Kappers"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "cotton-club": { "name": "Cotton Club", "word": "Cotton Club", "wikidata": "Q124460958", "names": ["Cotton Club"], "template": "clothes", "fascia": "#fcfcfc", "letters": "#706060", "pois": 3 }, "kwekkeboom": { "name": "Kwekkeboom", "word": "Kwekkeboom", "names": ["Kwekkeboom"], "template": "bakery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "screaming-beans": { "name": "Screaming Beans", "word": "Screaming Beans", "names": ["Screaming Beans", "Screaming beans"], "template": "coffeeBar", "fascia": "#ffffff", "letters": "#202020", "pois": 3 }, "gollem": { "name": "Gollem", "word": "Gollem", "names": ["Gollem"], "template": "brownBar", "fascia": "#ffffff", "letters": "#101010", "pois": 3 }, "hulleman": { "name": "Hulleman", "word": "Hulleman", "names": ["Hulleman"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "burgermeester": { "name": "Burgermeester", "word": "Burgermeester", "names": ["Burgermeester"], "template": "steakhouse", "fascia": "#ffffff", "letters": "#b00000", "pois": 3 }, "g-star-raw": { "name": "G-Star Raw", "word": "G-Star Raw", "wikidata": "Q1484081", "names": ["G-Star Raw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "the-body-shop": { "name": "The Body Shop", "word": "The Body Shop", "wikidata": "Q837851", "names": ["The Body Shop"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#005040", "pois": 3 }, "julia-s": { "name": "Julia's", "word": "Julia's", "wikidata": "Q123421877", "names": ["Julia's"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bake-my-day": { "name": "Bake my Day", "word": "Bake my Day", "names": ["Bake my Day"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "menspire": { "name": "Menspire", "word": "Menspire", "names": ["Menspire"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "levi-s": { "name": "Levi's", "word": "Levi's", "wikidata": "Q127962", "names": ["Levi's"], "template": "clothes", "fascia": "#ffffff", "letters": "#c01030", "pois": 3 }, "nespresso": { "name": "Nespresso", "word": "Nespresso", "wikidata": "Q301301", "names": ["Nespresso"], "template": "cafe", "fascia": "#111111", "letters": "#ffffff", "pois": 3 }, "bever": { "name": "Bever", "word": "Bever", "wikidata": "Q123596881", "names": ["Bever"], "template": "clothes", "fascia": "#ffffff", "letters": "#204040", "goods": "sports", "pois": 3 }, "flying-tiger-copenhagen": { "name": "Flying Tiger Copenhagen", "word": "Flying Tiger Copenhagen", "wikidata": "Q2786319", "names": ["Flying Tiger Copenhagen"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "bagelboy": { "name": "Bagelboy", "word": "Bagelboy", "names": ["Bagelboy", "BagelBoy"], "template": "takeaway", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kadinsky": { "name": "Kadinsky", "word": "Kadinsky", "names": ["Kadinsky"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "old-amsterdam-cheese-store": { "name": "Old Amsterdam Cheese Store", "word": "Old Amsterdam Cheese Store", "names": ["Old Amsterdam Cheese Store"], "template": "cheese", "fascia": "#1f1c1a", "letters": "#ffffff", "pois": 3 }, "kaldi": { "name": "Kaldi", "word": "Kaldi", "wikidata": "Q136352595", "names": ["Kaldi"], "template": "cafe", "fascia": "#ffffff", "letters": "#705030", "pois": 3 }, "the-lebanese-sajeria": { "name": "The Lebanese Sajeria", "word": "The Lebanese Sajeria", "names": ["The Lebanese Sajeria"], "template": "eatery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "lush": { "name": "Lush", "word": "Lush", "wikidata": "Q1585448", "names": ["Lush"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#00a040", "pois": 3 }, "la-panetteria": { "name": "La Panetteria", "word": "La Panetteria", "names": ["La Panetteria"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "mac-cosmetics": { "name": "MAC Cosmetics", "word": "MAC Cosmetics", "wikidata": "Q2624442", "names": ["MAC Cosmetics"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#100000", "pois": 3 }, "kiehl-s": { "name": "Kiehl's", "word": "Kiehl's", "wikidata": "Q3196447", "names": ["Kiehl's"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pandora": { "name": "Pandora", "word": "Pandora", "wikidata": "Q2241604", "names": ["Pandora"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kvik": { "name": "Kvik", "word": "Kvik", "wikidata": "Q12323219", "names": ["Kvik"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "coco-and-sebas": { "name": "Coco & Sebas", "word": "Coco & Sebas", "wikidata": "Q137915921", "names": ["Coco & Sebas"], "template": "nuts", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-bakkerszonen": { "name": "De Bakkerszonen", "word": "De Bakkerszonen", "names": ["De Bakkerszonen"], "template": "bakery", "fascia": "#111111", "letters": "#a06020", "pois": 3 }, "mr-sushi": { "name": "Mr. Sushi", "word": "Mr. Sushi", "names": ["Mr. Sushi"], "template": "japanese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "johnny-s-burger-company": { "name": "Johnny's Burger Company", "word": "Johnny's Burger Company", "wikidata": "Q108920805", "names": ["Johnny's Burger Company"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e02020", "pois": 3 }, "maxi-zoo": { "name": "Maxi Zoo", "word": "Maxi Zoo", "wikidata": "Q108403242", "names": ["Maxi Zoo"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pieter-bas": { "name": "Pieter Bas", "word": "Pieter Bas", "names": ["Pieter Bas"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "eazie": { "name": "Eazie", "word": "Eazie", "wikidata": "Q123412939", "names": ["Eazie"], "template": "fastFood", "fascia": "#ffffff", "letters": "#301020", "pois": 3 }, "norah": { "name": "Norah", "word": "Norah", "wikidata": "Q136475857", "names": ["Norah"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "makker": { "name": "Makker", "word": "Makker", "wikidata": "Q137169736", "names": ["Makker"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "shell-select": { "name": "Shell Select", "word": "Shell Select", "wikidata": "Q124359752", "names": ["Shell Select"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "schoonenberg": { "name": "Schoonenberg", "word": "Schoonenberg", "wikidata": "Q109186345", "names": ["Schoonenberg"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "praxis-city": { "name": "Praxis City", "word": "Praxis City", "wikidata": "Q124871026", "names": ["Praxis City"], "template": "variety", "fascia": "#363437", "letters": "#ffd500", "pois": 3 }, "claudia-strater": { "name": "Claudia Str\xE4ter", "word": "Claudia Str\xE4ter", "wikidata": "Q52903369", "names": ["Claudia Str\xE4ter"], "template": "clothes", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 3 }, "thephonelab": { "name": "ThePhoneLab", "word": "ThePhoneLab", "names": ["ThePhoneLab"], "template": "phone", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "cut-throat": { "name": "Cut Throat", "word": "Cut Throat", "names": ["Cut Throat", "Cut throat"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-japanner": { "name": "De Japanner", "word": "De Japanner", "names": ["De Japanner"], "template": "eatery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pipoos": { "name": "pipoos", "word": "pipoos", "wikidata": "Q106581278", "names": ["pipoos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00000", "pois": 3 }, "karwei": { "name": "Karwei", "word": "Karwei", "wikidata": "Q2097480", "names": ["Karwei"], "template": "variety", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "halal-fried-chicken": { "name": "Halal Fried Chicken", "word": "Halal Fried Chicken", "wikidata": "Q108133913", "names": ["Halal Fried Chicken"], "template": "fastFood", "fascia": "#6b2330", "letters": "#ffffff", "pois": 3 }, "victoria-s-secret": { "name": "Victoria's Secret", "word": "Victoria's Secret", "wikidata": "Q332477", "names": ["Victoria's Secret"], "template": "clothes", "fascia": "#ffffff", "letters": "#303030", "pois": 3 }, "burberry": { "name": "Burberry", "word": "Burberry", "wikidata": "Q390107", "names": ["Burberry"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "doppio-espresso": { "name": "Doppio Espresso", "word": "Doppio Espresso", "wikidata": "Q108927102", "names": ["Doppio Espresso"], "template": "cafe", "fascia": "#3a2a22", "letters": "#ffffff", "pois": 3 }, "bakkerij-kara-firin": { "name": "Bakkerij Kara Firin", "word": "Bakkerij Kara Firin", "names": ["Bakkerij Kara Firin"], "template": "turkishBakery", "fascia": "#2b1c14", "letters": "#ffffff", "pois": 3 }, "fiets-and-service": { "name": "Fiets & Service", "word": "Fiets & Service", "wikidata": "Q134972535", "names": ["Fiets & Service"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "sanistunter": { "name": "Sanistunter", "word": "Sanistunter", "wikidata": "Q131799590", "names": ["Sanistunter"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "abn-amro": { "name": "ABN AMRO", "word": "ABN AMRO", "names": ["ABN AMRO"], "template": "office", "fascia": "#ffffff", "letters": "#004040", "pois": 3 }, "asn-bank": { "name": "ASN Bank", "word": "ASN Bank", "names": ["ASN Bank"], "template": "office", "fascia": "#ffffff", "letters": "#505050", "pois": 3 }, "autotaalglas": { "name": "Autotaalglas", "word": "Autotaalglas", "names": ["Autotaalglas"], "template": "garage", "fascia": "#123a6b", "letters": "#ffffff", "pois": 3 }, "basic-fit": { "name": "Basic-Fit", "word": "Basic-Fit", "names": ["Basic-Fit", "Basic Fit"], "template": "fitness", "fascia": "#ffffff", "letters": "#e06000", "pois": 3 }, "bershka": { "name": "Bershka", "word": "Bershka", "names": ["Bershka"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "calzedonia": { "name": "Calzedonia", "word": "Calzedonia", "names": ["Calzedonia"], "template": "lingerie", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "cannibale-royale": { "name": "Cannibale Royale", "word": "Cannibale Royale", "names": ["Cannibale Royale", "Cannibale Royale du Nord", "Cannibale Royale Lange Niezel"], "template": "eatery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "carglass": { "name": "Carglass", "word": "Carglass", "names": ["Carglass"], "template": "garage", "fascia": "#ffffff", "letters": "#d02010", "pois": 3 }, "chatime": { "name": "Chatime", "word": "Chatime", "names": ["Chatime"], "template": "coffeeBar", "fascia": "#4a2f7a", "letters": "#ffffff", "pois": 3 }, "coolblue": { "name": "Coolblue", "word": "Coolblue", "names": ["Coolblue"], "template": "appliance", "fascia": "#ffffff", "letters": "#f06000", "pois": 3 }, "cos": { "name": "COS", "word": "COS", "names": ["COS"], "template": "boutique", "fascia": "#ffffff", "letters": "#101010", "pois": 3 }, "d-reizen": { "name": "D-reizen", "word": "D-reizen", "names": ["D-reizen", "D Reizen"], "template": "travelAgency", "fascia": "#ff7a00", "letters": "#ffffff", "pois": 3 }, "diesel": { "name": "Diesel", "word": "Diesel", "names": ["Diesel"], "template": "boutique", "fascia": "#d5001c", "letters": "#ffffff", "pois": 3 }, "ecco": { "name": "ECCO", "word": "ECCO", "names": ["ECCO"], "template": "shoeShop", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "gauchos": { "name": "Gauchos", "word": "Gauchos", "names": ["Gauchos"], "template": "steakhouse", "fascia": "#ffffff", "letters": "#909090", "pois": 3 }, "kwik-fit": { "name": "Kwik Fit", "word": "Kwik Fit", "names": ["Kwik Fit", "KwikFit"], "template": "garage", "fascia": "#ffffff", "letters": "#004080", "pois": 3 }, "livera": { "name": "Livera", "word": "Livera", "names": ["Livera"], "template": "lingerie", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "ms-mode": { "name": "MS Mode", "word": "MS Mode", "names": ["MS Mode"], "template": "boutique", "fascia": "#ffffff", "letters": "#202010", "pois": 3 }, "plts": { "name": "PLTS", "word": "PLTS", "names": ["PLTS"], "template": "fitness", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pull-and-bear": { "name": "Pull & Bear", "word": "Pull & Bear", "names": ["Pull & Bear"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "rabobank": { "name": "Rabobank", "word": "Rabobank", "names": ["Rabobank"], "template": "office", "fascia": "#ffffff", "letters": "#203090", "pois": 3 }, "saint-jean": { "name": "Saint-Jean", "word": "Saint-Jean", "names": ["Saint-Jean", "Saint Jean"], "template": "bakery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "shurgard": { "name": "Shurgard", "word": "Shurgard", "names": ["Shurgard", "Shurgard Self Storage"], "template": "office", "fascia": "#cf0a2c", "letters": "#ffffff", "pois": 3 }, "sportcity": { "name": "SportCity", "word": "SportCity", "names": ["SportCity"], "template": "fitness", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "stradivarius": { "name": "Stradivarius", "word": "Stradivarius", "names": ["Stradivarius"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "sundays": { "name": "Sunday's", "word": "Sunday's", "names": ["Sunday's"], "template": "beautySalon", "fascia": "#ffffff", "letters": "#0050a0", "pois": 3 }, "swapfiets": { "name": "Swapfiets", "word": "Swapfiets", "names": ["Swapfiets"], "template": "bike", "fascia": "#ffffff", "letters": "#00a0e0", "pois": 3 }, "takumi": { "name": "Takumi", "word": "Takumi", "names": ["Takumi", "Takumi Ramen"], "template": "japanese", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "tommy-hilfiger": { "name": "Tommy Hilfiger", "word": "Tommy Hilfiger", "names": ["Tommy Hilfiger"], "template": "boutique", "fascia": "#ffffff", "letters": "#001040", "pois": 3 }, "tours-and-tickets": { "name": "Tours & Tickets", "word": "Tours & Tickets", "names": ["Tours & Tickets"], "template": "travelAgency", "fascia": "#ffffff", "letters": "#f03030", "pois": 3 }, "tui": { "name": "TUI", "word": "TUI", "names": ["TUI"], "template": "travelAgency", "fascia": "#ffffff", "letters": "#d00010", "pois": 3 }, "urban-outfitters": { "name": "Urban Outfitters", "word": "Urban Outfitters", "names": ["Urban Outfitters"], "template": "boutique", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "warmteservice": { "name": "Warmteservice", "word": "Warmteservice", "names": ["Warmteservice"], "template": "hardware", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 } };
+  // src/canalRecall/retailSources.ts
+  var GENERIC2 = /* @__PURE__ */ new Set(["cafe", "eetcafe", "grandcafe", "restaurant", "bar", "de", "het", "t", "the", "en", "and", "bv", "vof", "amsterdam", "coffeeshop", "proeflokaal", "bistro", "brasserie", "pizzeria", "snackbar", "cafetaria", "lunchroom", "hotel", "b", "v"]);
+  function nameTokens(s) {
+    return (s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[’'`´]/g, "").replace(/&/g, " en ").split(/[^a-z0-9]+/).filter((t2) => t2 && !GENERIC2.has(t2));
+  }
+  function sameName(a, b) {
+    const x = nameTokens(a), y = nameTokens(b);
+    if (!x.length || !y.length) return false;
+    const raw = (v) => (v ?? "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+    if (raw(a) === raw(b)) return true;
+    const jx = x.join(""), jy = y.join("");
+    if (jx === jy) return true;
+    const [s, l] = x.length <= y.length ? [x, y] : [y, x];
+    if (s.join("").length >= 4 && s.every((t2) => l.includes(t2))) return true;
+    const [gs, gl] = jx.length <= jy.length ? [jx, jy] : [jy, jx];
+    return gs.length >= 5 && gl.includes(gs);
+  }
 
-  // src/canalRecall/retailChains.ts
-  var RETAIL_CHAINS = RETAIL_CHAINS_GEN;
-  var byWikidata = /* @__PURE__ */ new Map();
-  var byName = /* @__PURE__ */ new Map();
-  var normChainName = (v) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9&'. -]+/g, " ").replace(/\s+/g, " ").trim();
-  var prefixEntries = [];
-  for (const [k, c] of Object.entries(RETAIL_CHAINS)) {
-    if (c.wikidata) byWikidata.set(c.wikidata, k);
-    for (const n of c.names) {
-      const low = n.trim().toLowerCase(), norm2 = normChainName(n);
-      byName.set(low, k);
-      if (norm2 && !byName.has(norm2)) byName.set(norm2, k);
-      if (norm2.length >= 4) prefixEntries.push({ norm: norm2, key: k });
+  // src/canalRecall/retailRoomTone.ts
+  var ROOM_FAMILIES = ["shop", "takeaway", "sweet", "warm", "dark"];
+  var FAMILY_FILLERS = {
+    shop: ["promoPoster", "counterTill", "plinthDisplay", "drinksFridge", "blind"],
+    takeaway: ["tablesBright", "drinksFridge", "menuPoster", "windowBar"],
+    sweet: ["tablesBright", "windowBar", "menuPoster"],
+    warm: ["tablesWarm", "counterTill", "wallShelves", "lamps", "windowBar", "plinthDisplay", "plantGlass"],
+    dark: ["lounge", "lamps", "counterTill", "promoPoster", "plinthDisplay"]
+  };
+
+  // src/canalRecall/shopProps/flags.ts
+  function flag(global, query, env) {
+    let cached7;
+    return () => {
+      const g = globalThis;
+      if (typeof g[global] === "boolean") return g[global];
+      return cached7 ??= query.test(g.location?.search ?? "") || g.process?.env?.[env] === "1";
+    };
+  }
+  function flagDefaultOn(global, off, env) {
+    let cached7;
+    return () => {
+      const g = globalThis;
+      if (typeof g[global] === "boolean") return g[global];
+      return cached7 ??= !off.test(g.location?.search ?? "") && g.process?.env?.[env] !== "0";
+    };
+  }
+  var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
+  var shopInteriorsOn = flag("__canalRecallShopInteriors", /[?&]shopInteriors=(1|all)\b/, "SHOP_INTERIORS");
+  var shopInteriorsAllOn = flag("__canalRecallShopInteriorsAll", /[?&]shopInteriors=all\b/, "SHOP_INTERIORS_ALL");
+  var shop3dInteriorsOn = flagDefaultOn("__canalRecallShop3dInteriors", /[?&]shop3dInteriors=0\b/, "SHOP_3D_INTERIORS");
+  var queerFlagsOn = flagDefaultOn("__canalRecallQueerFlags", /[?&]queerFlags=0\b/, "QUEER_FLAGS");
+  var roomCoplanarOn = flagDefaultOn("__canalRecallRoomCoplanar", /[?&]roomCoplanar=0\b/, "ROOM_COPLANAR");
+  var flagClothOn = flagDefaultOn("__canalRecallFlagCloth", /[?&]flagCloth=0\b/, "FLAG_CLOTH");
+  var noHouseFlagDiceOn = flagDefaultOn("__canalRecallNoHouseFlagDice", /[?&]houseFlagDice=1\b/, "NO_HOUSE_FLAG_DICE");
+  var frontCoplanarOn = flagDefaultOn("__canalRecallFrontCoplanar", /[?&]frontCoplanar=0\b/, "FRONT_COPLANAR");
+  var shopUpgradesOn = flagDefaultOn("__canalRecallShopUpgrades", /[?&]shopUpgrades=0\b/, "SHOP_UPGRADES");
+  var paneGlassOn = flagDefaultOn("__canalRecallPaneGlass", /[?&]paneGlass=0\b/, "PANE_GLASS");
+  var roomFadeOn = flagDefaultOn("__canalRecallRoomFade", /[?&]roomFade=0\b/, "ROOM_FADE");
+
+  // src/canalRecall/retailR3.ts
+  function flag2(param, envName, global) {
+    const re = new RegExp(`[?&]${param}=([01])\\b`);
+    let cached7;
+    const enabled = (search, env) => {
+      const q = search ? re.exec(search)?.[1] : void 0;
+      const v = q ?? (env === "0" || env === "1" ? env : void 0);
+      return v === void 0 ? true : v === "1";
+    };
+    return {
+      enabled,
+      on() {
+        const g = globalThis;
+        if (typeof g[global] === "boolean") return g[global];
+        return cached7 ??= enabled(g.location?.search ?? null, g.process?.env?.[envName] ?? null);
+      }
+    };
+  }
+  var SALON3 = flag2("salon3", "SALON3", "__canalRecallSalon3");
+  var SHOP_BOARD = flag2("shopBoard", "SHOP_BOARD", "__canalRecallShopBoard");
+  var TPL_BLADE = flag2("tplBlade", "TPL_BLADE", "__canalRecallTplBlade");
+  var HB_MARK = flag2("hbMark", "HB_MARK", "__canalRecallHbMark");
+  var BLADE_CLEAR = flag2("bladeClear", "BLADE_CLEAR", "__canalRecallBladeClear");
+
+  // src/canalRecall/retailIndie3.ts
+  var RETAIL_INDIE3_DEFAULT = true;
+  function retailIndie3Enabled(search, env) {
+    const q = search ? /[?&]retailIndie3=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE3_DEFAULT : v === "1";
+  }
+  var cached3;
+  function retailIndie3On() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailIndie3 === "boolean") return g.__canalRecallRetailIndie3;
+    return cached3 ??= retailIndie3Enabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE3 ?? null);
+  }
+
+  // src/canalRecall/retailIndie2.ts
+  var RETAIL_INDIE2_DEFAULT = true;
+  function retailIndie2Enabled(search, env) {
+    const q = search ? /[?&]retailIndie2=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE2_DEFAULT : v === "1";
+  }
+  var cached4;
+  function retailIndie2On() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailIndie2 === "boolean") return g.__canalRecallRetailIndie2;
+    return cached4 ??= retailIndie2Enabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE2 ?? null);
+  }
+
+  // src/canalRecall/retailIndependents.ts
+  var INDIE_TEMPLATES = [
+    "eatery",
+    "takeaway",
+    "boutique",
+    "beautySalon",
+    "minimarket",
+    "coffeeBar",
+    "jeweller",
+    "furnishing",
+    "laundry",
+    "fishmonger",
+    // Lane r25-c-shop-looks-20261129 (INDIE_R4, `?retailIndie3=0` off): the census's next trades, then five trade families.
+    "sportsShop",
+    "drugstore",
+    "opticien",
+    "electronics",
+    "wineShop",
+    "gallery",
+    "famFood",
+    "famGoods",
+    "famServices",
+    "famHealth",
+    "famHoreca",
+    "homeShop",
+    "secondHand"
+  ];
+  var INDIE_BREAKOUT_TEMPLATES = [
+    "chocolatier",
+    "deli",
+    "recordShop",
+    "toyShop",
+    "petShop",
+    "hardware",
+    "stationery",
+    "tailor",
+    "fitness",
+    "hotel",
+    "cocktailBar",
+    "dentalClinic",
+    "veterinary",
+    // Lane shop-interiors-20261211 (shopKinds2.ts, `?shopKinds2=1`): refinements a row takes only through the extract's
+    // `refine` map with the flag on; appended last so every index above is unchanged.
+    "lighting",
+    "appliance",
+    "queerBar",
+    // Lane shop-tenant-data-20261211 (shopTrades.ts, `?shopTrades=0` off): trades a row takes only through the extract's
+    // `trade` map; appended last so every index above is unchanged.
+    "locksmith",
+    "estateAgent",
+    "travelAgency",
+    "garage",
+    "copyShop",
+    "erotic",
+    "office",
+    "practice",
+    // Cuisine-specific restaurant storefronts (shopKinds2.ts, `?shopKinds2=0` off): refined from `eatery` / `takeaway`
+    // via OSM `cuisine=*`; appended last so every existing template index stays unchanged.
+    "pizzeria",
+    "japanese",
+    "asian",
+    "indian",
+    "steakhouse",
+    "mexican",
+    // Pass 2 Lane F (feedback 92265097 vape shop, a1a86844 piano/music instrument store): appended last so indices stay unchanged.
+    "vape",
+    "musicStore",
+    // Pass 3 Lane K (feedback 49443449 Partou / Dutch kinderopvang chains): appended last so indices stay unchanged.
+    "daycare",
+    // Lane shopdata-20261217 (shopKinds2.ts STUDIO_TRADE_TEMPLATES; notes 62dfcbce, 78ec4674, 6bc0a2d5, 0cfdfeb7, fd4b1574):
+    // yoga/pilates studios, bag and luggage shops, carpet shops, children's clothing; appended last.
+    "yoga",
+    "bags",
+    "carpet",
+    "kidsClothes",
+    // David 2026-12-19 (note b72d59e7 Evenstars): lingerie is its own generic kind, not a boutique. Appended last.
+    "lingerie",
+    // P1 #7 (lane storefronts-boutique-20261219): independent shoe shops refined out of generic boutique. Appended last.
+    "shoeShop",
+    // Store backlog 2026-12-21 (family census: 13 casinos and arcades drew a generic horeca or services front). Appended last.
+    "casino"
+  ];
+  var RETAIL_INDIE_DEFAULT = true;
+  function retailIndieEnabled(search, env) {
+    const q = search ? /[?&]retailIndie=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_INDIE_DEFAULT : v === "1";
+  }
+  var cached5;
+  function retailIndieOn() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailIndie === "boolean") return g.__canalRecallRetailIndie;
+    return cached5 ??= retailIndieEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_INDIE ?? null);
+  }
+  var INDIE_ACCEPTED = /* @__PURE__ */ new Set(["takeaway", "boutique", "minimarket", "coffeeBar"]);
+  var INDIE_R2 = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
+  var INDIE_R2_ACCEPTED = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
+  var isIndieTemplate = (t2) => INDIE_TEMPLATES.includes(t2) || INDIE_BREAKOUT_TEMPLATES.includes(t2);
+  var indieDrawn = (t2) => isIndieTemplate(t2) && retailIndieOn() && (INDIE_R4.has(t2) ? retailIndie2On() && retailIndie3On() && INDIE_R4_ACCEPTED.has(t2) : t2 === "beautySalon" && retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED ? true : t2 === "beautySalon" && retailIndie2On() && SALON3.on() ? SALON3_ACCEPTED : retailIndie2On() && INDIE_R2.has(t2) ? INDIE_R2_ACCEPTED.has(t2) : INDIE_ACCEPTED.has(t2));
+  var INDIE_R4 = /* @__PURE__ */ new Set([
+    "sportsShop",
+    "drugstore",
+    "opticien",
+    "electronics",
+    "wineShop",
+    "gallery",
+    "famFood",
+    "famGoods",
+    "famServices",
+    "famHealth",
+    "famHoreca",
+    "homeShop",
+    "secondHand",
+    ...INDIE_BREAKOUT_TEMPLATES
+  ]);
+  var INDIE_R4_ACCEPTED = /* @__PURE__ */ new Set([
+    "sportsShop",
+    "opticien",
+    "electronics",
+    "famFood",
+    "famGoods",
+    "famServices",
+    "famHoreca",
+    "homeShop",
+    "secondHand",
+    "drugstore",
+    "wineShop",
+    "gallery",
+    "famHealth",
+    ...INDIE_BREAKOUT_TEMPLATES
+  ]);
+  var SALON4_ACCEPTED = true;
+  var SALON3_ACCEPTED = false;
+  var INDIE_LOOKS = {
+    eatery: { fascia: "#2b2724", letters: "#efe6d2", word: "name", content: "counter", lit: false, goods: "cafe", face: "serif" },
+    takeaway: { fascia: "#232323", letters: "#ffffff", word: "name", content: "counter", lit: true, goods: "fastfood", face: "condensed" },
+    boutique: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" },
+    beautySalon: { fascia: "#f1eeea", letters: "#4a3a40", word: "name", content: "salon", lit: true, goods: "hair", face: "script" },
+    minimarket: { fascia: "#f4f2ee", letters: "#c4161c", word: "name", content: "shelves", lit: true, goods: "aisles", face: "condensed" },
+    coffeeBar: { fascia: "#ece8df", letters: "#3a2e26", word: "name", content: "counter", lit: false, goods: "cafe", face: "script" },
+    // Lane retail-r2-20261129, read off 10-16 panorama cuts per category (artifacts/retail-r2/contact, CC BY 4.0):
+    //   jeweller    a dark board, gold serif letters (Wirin, Topkapi, Gotu Lobi), small lit vitrines on a dark wall.
+    //   furnishing  a near-black board or front (Moooi, Le Feu, Fabricati), cream letters, a warm lit showroom.
+    //   laundry     a blue board with white letters (Kinker Stomerij, Supervorm, Wassalon), machines and bagged garments.
+    //   fishmonger  a white board, navy letters (Molenaar, Vishandel 't Centrum), white tiles and an iced counter.
+    jeweller: { fascia: "#262022", letters: "#d9b56a", word: "name", content: "shelves", lit: true, goods: "jewels", face: "serif" },
+    furnishing: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
+    laundry: { fascia: "#2756a0", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "laundry", face: "condensed" },
+    fishmonger: { fascia: "#f2f0ea", letters: "#1f3f73", word: "name", content: "counter", lit: true, goods: "fish", face: "condensed" },
+    // Lane r25-c-shop-looks-20261129, read off 9-14 panorama cuts per trade (artifacts/retail-r4/contact, CC BY 4.0):
+    //   sportsShop   a black board with white condensed letters (Run2Day, Smit-Cruyff, Peter Jan), a lit room of kit.
+    //   drugstore    a dark green board, cream serif letters (Grimme, Hermanusje's DROGIST), lit shelves of bottles.
+    //   opticien     a white board, dark letters, a lit wall of frames.
+    //   electronics  a white board, blue condensed letters (Electronics City, PC Rider, Radio Holi), lit phones and posters.
+    //   wineShop     a near-black board, cream serif letters, dim shelves of bottles (as Gall & Gall's measured board).
+    //   gallery      a pale board, dark small serif letters, a white room with framed work.
+    //   famFood      a cream board, brown serif letters, a deli counter; famGoods a charcoal board, cream letters, a lit
+    //   room of mixed goods; famServices a navy board, white letters, no goods: the pand's own shop glass (De Beste, Tours &
+    //   Tickets, King's Tailor: posters and blinds, not a display); famHealth a pale board, blue-grey letters, its own glass;
+    //   famHoreca a dark board, cream serif letters, a dim room.
+    sportsShop: { fascia: "#1e1f22", letters: "#ffffff", word: "name", content: "shelves", lit: true, goods: "sports", face: "condensed" },
+    // Round 4b (the first green board lost 1-2: Pink Gellac and Parfumerie Omnia are dark fronts, Froccella red letters on
+    // black, Skins and Zamalia dark wood): a near-black board, warm light serif letters, lit shelves of cosmetics.
+    drugstore: { fascia: "#231f22", letters: "#f2e6e0", word: "name", content: "shelves", lit: true, goods: "cosmetics", face: "serif" },
+    opticien: { fascia: "#f3f2ee", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "optician", face: "serif" },
+    electronics: { fascia: "#f2f2ef", letters: "#1f4fa0", word: "name", content: "shelves", lit: true, goods: "phones", face: "condensed" },
+    // Authentic Dutch wijnhandel: grachtengroen painted head band & frame (no saloon brown), warm lit bottle wall inside.
+    wineShop: { fascia: "#1f302a", letters: "#f0e7d6", word: "name", content: "shelves", lit: true, goods: "liquor", face: "serif", frame: "#1f302a", board: "frame", letterM: 0.4 },
+    gallery: { fascia: "#ebe8e2", letters: "#2a2a2a", word: "name", content: "shelves", lit: true, goods: "gallery", face: "serif" },
+    famFood: { fascia: "#efe7d6", letters: "#5a2e1e", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
+    famGoods: { fascia: "#2c2b2d", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "serif" },
+    famServices: { fascia: "#2c3a4e", letters: "#ffffff", word: "name", content: "shelves", lit: false, face: "condensed" },
+    famHealth: { fascia: "#eef1f1", letters: "#3a5a6e", word: "name", content: "shelves", lit: false, face: "condensed" },
+    famHoreca: { fascia: "#2b2724", letters: "#e9d9b0", word: "name", content: "counter", lit: false, goods: "dining", face: "serif" },
+    homeShop: { fascia: "#2a2724", letters: "#efe6d2", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif" },
+    secondHand: { fascia: "#e9e6e0", letters: "#262626", word: "name", content: "shelves", lit: true, goods: "clothing", face: "serif" },
+    chocolatier: { fascia: "#2a1812", letters: "#e8c268", word: "name", content: "counter", lit: true, goods: "deli", face: "serif" },
+    deli: { fascia: "#293d31", letters: "#f4ebd8", word: "name", content: "counter", lit: true, goods: "deli", face: "serif", frame: "#25352b" },
+    recordShop: { fascia: "#241c20", letters: "#f4ede0", word: "name", content: "shelves", lit: true, goods: "books", face: "condensed" },
+    toyShop: { fascia: "#c8382c", letters: "#fff8ec", word: "name", content: "shelves", lit: true, goods: "ducks", face: "script" },
+    petShop: { fascia: "#264844", letters: "#f4f0e8", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "condensed" },
+    hardware: { fascia: "#262b30", letters: "#f4c828", word: "name", content: "shelves", lit: true, goods: "goodsMixed", face: "condensed" },
+    stationery: { fascia: "#223048", letters: "#e8c468", word: "name", content: "shelves", lit: true, goods: "books", face: "serif" },
+    tailor: { fascia: "#202834", letters: "#f2ece0", word: "name", content: "shelves", lit: false, face: "serif" },
+    fitness: { fascia: "#1c1e22", letters: "#ffffff", word: "name", content: "shelves", lit: true, face: "condensed" },
+    hotel: { fascia: "#22201e", letters: "#e6c268", word: "name", content: "counter", lit: true, goods: "dining", face: "serif" },
+    cocktailBar: { fascia: "#181822", letters: "#ff9838", word: "name", content: "counter", lit: false, goods: "dining", face: "serif" },
+    dentalClinic: { fascia: "#eef3f2", letters: "#2a585c", word: "name", content: "shelves", lit: true, face: "condensed" },
+    veterinary: { fascia: "#2c4e42", letters: "#f4f2ec", word: "name", content: "shelves", lit: true, face: "condensed" },
+    // Lane shop-interiors-20261211: no goods tiles; the glass shows the trade's room (look/shopRoomAtlas.ts, `?shopRooms2=1`).
+    lighting: { fascia: "#26231f", letters: "#f4e2b8", word: "name", content: "shelves", lit: true, face: "serif" },
+    // Lane shop-interiors: refined kinds keep the goods of the template they replace (electronics, brownBar) so a front
+    // with no room cut (Coolblue, Bilderdijkstraat) is never emptier than before; a cut room still draws instead.
+    appliance: { fascia: "#f4f5f6", letters: "#1d5fb4", word: "name", content: "shelves", lit: true, goods: "phones", face: "condensed" },
+    queerBar: { fascia: "#1e1824", letters: "#ffd2ec", word: "name", content: "counter", lit: true, goods: "brownBar", face: "serif" },
+    // Lane shop-tenant-data-20261211 (shopTrades.ts): the trades David's notes and the family census name.
+    //   locksmith     Sleutelkluis and Sleutelkoning: a yellow board, black condensed letters, a lit counter (10bafcd5).
+    //   estateAgent   a makelaar: a white board, navy serif letters, house placards in the window.
+    //   travelAgency  a travel or ticket agent: a blue board, white letters, placards.
+    //   garage        a car repair or dealer: a dark grey board, white letters, an unlit workshop.
+    //   copyShop      a copy or photo shop: a white board, red condensed letters, placards.
+    //   erotic        a black board, pink letters, frosted (blacked-out) glass.
+    locksmith: { fascia: "#f2c419", letters: "#1a1a1a", word: "name", content: "counter", lit: true, goods: "goodsMixed", face: "condensed" },
+    estateAgent: { fascia: "#f4f3ef", letters: "#1f2f52", word: "name", content: "placards", lit: true, face: "serif" },
+    travelAgency: { fascia: "#1f5fa8", letters: "#ffffff", word: "name", content: "placards", lit: true, face: "condensed" },
+    garage: { fascia: "#3a3d40", letters: "#ffffff", word: "name", content: "shelves", lit: false, face: "condensed" },
+    copyShop: { fascia: "#f4f4f2", letters: "#c8202a", word: "name", content: "placards", lit: true, face: "condensed" },
+    erotic: { fascia: "#141214", letters: "#ff6fae", word: "name", content: "frosted", lit: false, face: "script" },
+    //   office        a street-level office: a pale grey board, dark small letters, frosted lower glass, no goods.
+    //   practice      a physio or therapy practice: a white board, teal letters, frosted lower glass.
+    office: { fascia: "#e6e6e2", letters: "#2a2c30", word: "name", content: "frosted", lit: true, face: "condensed", letterM: 0.32 },
+    practice: { fascia: "#f4f6f5", letters: "#1f6e6a", word: "name", content: "frosted", lit: true, face: "condensed" },
+    // Cuisine-specific restaurant storefronts: all keep `goods: 'dining'` so a front without a room cut is never emptier
+    // than `eatery`, while differentiating fascia palette, lettering face, and frame tone by cuisine.
+    pizzeria: { fascia: "#7d2f22", letters: "#f6efe2", word: "name", content: "counter", lit: false, goods: "dining", face: "serif", frame: "#2c231f" },
+    japanese: { fascia: "#232426", letters: "#f2eadc", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#2a2622" },
+    asian: { fascia: "#5c1c1a", letters: "#f0cc78", word: "name", content: "counter", lit: false, goods: "dining", face: "serif", frame: "#261e1c" },
+    indian: { fascia: "#4e1d26", letters: "#ecc874", word: "name", content: "counter", lit: false, goods: "dining", face: "serif", frame: "#2a1f22" },
+    steakhouse: { fascia: "#1f1d1c", letters: "#e8c488", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#1e1b19" },
+    mexican: { fascia: "#9e3e24", letters: "#f7f0e2", word: "name", content: "counter", lit: false, goods: "dining", face: "condensed", frame: "#264246" },
+    vape: { fascia: "#1a1c26", letters: "#4ce0f5", word: "name", content: "shelves", lit: true, goods: "tobacco", face: "condensed", frame: "#181a22" },
+    musicStore: { fascia: "#261c16", letters: "#e8c468", word: "name", content: "shelves", lit: true, goods: "books", face: "serif", frame: "#2a1e16" },
+    daycare: { fascia: "#f5f2ea", letters: "#1f6e5c", word: "name", content: "shelves", lit: true, face: "condensed", frame: "#e8e4da" },
+    // Lane shopdata-20261217. yoga: a calm pale board, a warm wood studio behind half-frosted glass (no machines, the gym's
+    // dumbbells were note 62dfcbce's complaint); bags: a dark board and a lit room of bags and cases (luggage goods);
+    // carpet: a deep red board, rugs hung and rolled; kidsClothes: a pale board, coloured letters, small racks.
+    yoga: { fascia: "#efe9de", letters: "#3c5a4a", word: "name", content: "frosted", lit: true, goods: "beauty", face: "condensed", frame: "#d8cfc0" },
+    bags: { fascia: "#202226", letters: "#f2efe8", word: "name", content: "shelves", lit: true, goods: "luggage", face: "condensed", frame: "#1c1e22" },
+    carpet: { fascia: "#6e1f22", letters: "#f2e2c4", word: "name", content: "shelves", lit: true, goods: "furnishing", face: "serif", frame: "#2a1e1a" },
+    kidsClothes: { fascia: "#f6f1e6", letters: "#d0533e", word: "name", content: "shelves", lit: true, goods: "clothing", face: "condensed", frame: "#e6dccb" },
+    // Lingerie (Evenstars, Mary-Ann, Salon de Lingerie, Zardonni): a black board, blush script letters, a soft-lit room of
+    // dressed forms (shopProps 'lingerie' archetype).
+    lingerie: { fascia: "#1c181a", letters: "#f2cfd6", word: "name", content: "shelves", lit: true, goods: "lingerie", face: "script", frame: "#1c181a" },
+    // Independent shoe shops (P1 #7): dark espresso board, warm cream serif letters, shoe display shelves (shopProps 'shoes' archetype).
+    shoeShop: { fascia: "#26211e", letters: "#f2eadc", word: "name", content: "shelves", lit: true, goods: "shoes", face: "serif", frame: "#26211e" },
+    // Casinos and amusement arcades (Flash Casino, Lucky Jack, Casino City on the Damrak and Rembrandtplein): a black board,
+    // gold lit letters and blacked-out lower glass; the room behind is slot machines in a dim red hall (shopProps 'casino').
+    casino: { fascia: "#121014", letters: "#ffd23c", word: "name", content: "frosted", lit: true, face: "condensed", frame: "#121014" }
+  };
+  var INDIE_R2_LOOKS = {
+    // Round 2's blind (artifacts/retail-r2, sheets 01-04): the dark front won 4/4, but the name on the glass "reads as
+    // wrong" (the panoramas letter the head board); the name goes on the dark board.
+    eatery: { fascia: "#2b2724", letters: "#d9b56a", goods: "dining", face: "serif", lit: false, board: "frame" },
+    beautySalon: { fascia: "#ece8e2", letters: "#5a4650", goods: "beauty", face: "script", lit: true, frame: "#ece8e2", board: "frame", glassWord: { ink: "#6a4a58", ground: "#dedad7", at: 0.5 } }
+  };
+  var SALON3_LETTER_M = 0.48;
+  var INDIE_R3_LOOKS = {
+    beautySalon: { fascia: "#262325", letters: "#ece4da", goods: "beautyDim", face: "serif", lit: false, frame: "#262325", board: "frame", glassWord: void 0, letterM: SALON3_LETTER_M }
+  };
+  var SALON4_LETTER_M = 0.48;
+  var INDIE_R4_LOOKS = {
+    beautySalon: { fascia: "#3a3234", letters: "#f1e6dc", goods: "beautyDim", face: "serif", lit: false, frame: void 0, board: void 0, glassWord: void 0, letterM: SALON4_LETTER_M }
+  };
+
+  // src/canalRecall/shopCellRooms.ts
+  function laneFlag(name, env, fallback) {
+    const g = globalThis, key = `__canalRecall${name[0].toUpperCase()}${name.slice(1)}`;
+    if (typeof g[key] === "boolean") return g[key];
+    const m = new RegExp(`[?&]${name}=(0|1)\\b`).exec(g.location?.search ?? "");
+    if (m) return m[1] === "1";
+    const v = g.process?.env?.[env];
+    return v === "1" ? true : v === "0" ? false : fallback;
+  }
+  var paneFillOn = () => laneFlag("paneFill", "PANE_FILL", true);
+
+  // src/canalRecall/retailGoods.ts
+  var GOODS_W = 150;
+  var GOODS_H = 250;
+  var GOODS_KINDS = [
+    "aisles",
+    "drugstore",
+    "bread",
+    "butcher",
+    "cheese",
+    "produce",
+    "flowers",
+    "books",
+    "phones",
+    "gelato",
+    "waffles",
+    "doner",
+    "souvenirs",
+    "tobacco",
+    "exchange",
+    "bikes",
+    "coffeeshop",
+    "smartshop",
+    "clothing",
+    "magazines",
+    "ducks",
+    "deli",
+    "bowls",
+    "automatiek",
+    "fastfood",
+    "bainMarie",
+    "jars",
+    "liquor",
+    "hair",
+    "pharmacy",
+    "frites",
+    "cafe",
+    "optician",
+    "shoes",
+    "cosmetics",
+    "pancakes",
+    "brownBar",
+    "pizza",
+    "redWindow",
+    "tattoo",
+    // Lane shopfront-feedback-20261123: kinds a chain takes in place of its template's (retailChains.ts RetailChain.goods).
+    "sports",
+    "outdoor",
+    "luggage",
+    "lingerie"
+  ];
+  var GOODS_GRID = 2;
+  var GOODS_PER_LAYER = GOODS_GRID * GOODS_GRID;
+  var GOODS_LAYERS = Math.ceil(GOODS_KINDS.length / GOODS_PER_LAYER);
+  function stream(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = a + 1831565813 >>> 0;
+      let t2 = a;
+      t2 = Math.imul(t2 ^ t2 >>> 15, t2 | 1);
+      t2 ^= t2 + Math.imul(t2 ^ t2 >>> 7, t2 | 61);
+      return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  var pick2 = (r, list2) => list2[Math.floor(r() * list2.length) % list2.length];
+  var W = GOODS_W;
+  var H = GOODS_H;
+  function rect(p, x, y, w, h, fill2) {
+    p.c.fillStyle = fill2;
+    p.c.fillRect(x, y, w, h);
+  }
+  function round(p, x, y, w, h, rad, fill2) {
+    const c = p.c, q = Math.min(rad, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + q, y);
+    c.lineTo(x + w - q, y);
+    c.quadraticCurveTo(x + w, y, x + w, y + q);
+    c.lineTo(x + w, y + h - q);
+    c.quadraticCurveTo(x + w, y + h, x + w - q, y + h);
+    c.lineTo(x + q, y + h);
+    c.quadraticCurveTo(x, y + h, x, y + h - q);
+    c.lineTo(x, y + q);
+    c.quadraticCurveTo(x, y, x + q, y);
+    c.closePath();
+    c.fillStyle = fill2;
+    c.fill();
+  }
+  function oval(p, x, y, rx, ry, fill2) {
+    p.c.beginPath();
+    p.c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+    p.c.fillStyle = fill2;
+    p.c.fill();
+  }
+  function poly(p, pts, fill2) {
+    const c = p.c;
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (const [x, y] of pts.slice(1)) c.lineTo(x, y);
+    c.closePath();
+    c.fillStyle = fill2;
+    c.fill();
+  }
+  function vgrad(p, x, y, w, h, stops) {
+    const g = p.c.createLinearGradient(0, y, 0, y + h);
+    for (const [o, s] of stops) g.addColorStop(o, s);
+    p.c.fillStyle = g;
+    p.c.fillRect(x, y, w, h);
+  }
+  function glow(p, x, y, rad, rgb2, a) {
+    const g = p.c.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, `rgba(${rgb2},${a})`);
+    g.addColorStop(1, `rgba(${rgb2},0)`);
+    p.c.fillStyle = g;
+    p.c.fillRect(x - rad, y - rad, rad * 2, rad * 2);
+  }
+  var DADO_Y = 168;
+  function room(p, wall, floor, ceilingLight = "255,236,200", lights = 3) {
+    const o = p.room;
+    if (o) {
+      wall = o.wall;
+      floor = o.floor;
+      ceilingLight = o.light;
+      lights = o.lights;
+    }
+    rect(p, 0, 0, W, H, wall);
+    vgrad(p, 0, 0, W, 40, [[0, "rgba(0,0,0,0.35)"], [1, "rgba(0,0,0,0)"]]);
+    if (o) {
+      rect(p, 0, DADO_Y, W, H - 26 - DADO_Y, o.dado);
+      rect(p, 0, DADO_Y - 3, W, 3, shade(o.dado, 0.8));
+    }
+    rect(p, 0, H - 26, W, 26, floor);
+    vgrad(p, 0, H - 26, W, 26, [[0, "rgba(0,0,0,0.25)"], [1, "rgba(0,0,0,0)"]]);
+    for (let k = 0; k < lights; k++) {
+      const x = W * (k + 0.5) / lights;
+      rect(p, x - 9, 6, 18, 3, `rgb(${ceilingLight})`);
+      glow(p, x, 10, 34, ceilingLight, 0.28);
     }
   }
-  prefixEntries.sort((a, b) => b.norm.length - a.norm.length);
+  function shelves(p, ys, edge, x0 = 0, x1 = W) {
+    for (const y of ys) {
+      rect(p, x0, y, x1 - x0, 4, edge);
+      rect(p, x0, y + 4, x1 - x0, 2, "rgba(0,0,0,0.25)");
+    }
+  }
+  function packets(p, x0, x1, y, hMin, hMax, colours, wMin = 5, wMax = 11) {
+    for (let x = x0 + 1; x < x1 - 3; ) {
+      const w = wMin + p.r() * (wMax - wMin), h = hMin + p.r() * (hMax - hMin), col = pick2(p.r, colours);
+      rect(p, x, y - h, Math.min(w, x1 - x), h, col);
+      rect(p, x, y - h, Math.min(w, x1 - x), Math.max(1.5, h * 0.18), "rgba(255,255,255,0.22)");
+      x += w + 0.8;
+    }
+  }
+  function mannequin(p, x, y, s, cloth, skin = "#e8dccb") {
+    oval(p, x, y - 150 * s, 9 * s, 11 * s, skin);
+    rect(p, x - 3 * s, y - 140 * s, 6 * s, 8 * s, skin);
+    poly(p, [[x - 17 * s, y - 132 * s], [x + 17 * s, y - 132 * s], [x + 13 * s, y - 92 * s], [x + 24 * s, y - 40 * s], [x - 24 * s, y - 40 * s], [x - 13 * s, y - 92 * s]], cloth);
+    poly(p, [[x - 17 * s, y - 132 * s], [x - 23 * s, y - 128 * s], [x - 26 * s, y - 80 * s], [x - 19 * s, y - 80 * s]], cloth);
+    poly(p, [[x + 17 * s, y - 132 * s], [x + 23 * s, y - 128 * s], [x + 26 * s, y - 80 * s], [x + 19 * s, y - 80 * s]], cloth);
+    rect(p, x - 9 * s, y - 40 * s, 5 * s, 34 * s, skin);
+    rect(p, x + 4 * s, y - 40 * s, 5 * s, 34 * s, skin);
+    rect(p, x - 1.5 * s, y - 6 * s, 3 * s, 6 * s, "#555");
+    rect(p, x - 14 * s, y - 2 * s, 28 * s, 2 * s, "#444");
+  }
+  function rail(p, x0, x1, y, colours, len = 60) {
+    rect(p, x0, y, x1 - x0, 3, "#8a8a88");
+    for (let x = x0 + 3; x < x1 - 6; x += 6 + p.r() * 3) {
+      const col = pick2(p.r, colours), l = len * (0.7 + 0.4 * p.r());
+      poly(p, [[x, y + 3], [x + 9, y + 3], [x + 10, y + 3 + l], [x - 1, y + 3 + l]], col);
+      rect(p, x, y + 3, 1.5, l, "rgba(0,0,0,0.25)");
+    }
+  }
+  function loaf(p, x, y, w, h, crust) {
+    oval(p, x, y, w / 2, h / 2, crust);
+    oval(p, x - w * 0.08, y - h * 0.18, w * 0.32, h * 0.2, "rgba(255,230,180,0.35)");
+    for (let k = -1; k <= 1; k++) rect(p, x + k * w * 0.22 - 1, y - h * 0.35, 2, h * 0.45, "rgba(90,50,20,0.45)");
+  }
+  function bottle(p, x, y, h, glass, label) {
+    const w = h * 0.28;
+    round(p, x - w / 2, y - h * 0.72, w, h * 0.72, w * 0.25, glass);
+    rect(p, x - w * 0.18, y - h, w * 0.36, h * 0.3, glass);
+    rect(p, x - w / 2, y - h * 0.5, w, h * 0.22, label);
+    rect(p, x - w / 2 + 1, y - h * 0.7, 1.4, h * 0.6, "rgba(255,255,255,0.3)");
+  }
+  function menuBoard(p, x, y, w, h, bg, ink, photos = 0, photoCols = ["#c8782f", "#e0b04a", "#a8422a"]) {
+    rect(p, x - 2, y - 2, w + 4, h + 4, "#141414");
+    rect(p, x, y, w, h, bg);
+    let yy = y + 5;
+    if (photos) {
+      const pw = (w - 6 - (photos - 1) * 3) / photos;
+      for (let k = 0; k < photos; k++) {
+        round(p, x + 3 + k * (pw + 3), yy, pw, h * 0.38, 2, pick2(p.r, photoCols));
+        oval(p, x + 3 + k * (pw + 3) + pw / 2, yy + h * 0.2, pw * 0.3, h * 0.1, "rgba(255,240,200,0.35)");
+      }
+      yy += h * 0.38 + 4;
+    }
+    for (; yy < y + h - 4; yy += 6) {
+      rect(p, x + 4, yy, (w - 8) * (0.45 + 0.35 * p.r()), 2.2, ink);
+      rect(p, x + w - 14, yy, 10, 2.2, ink);
+    }
+  }
+  var PRODUCT = ["#d8452f", "#f2b92e", "#3f8f4a", "#2f6fb0", "#e8e2d2", "#c0392b", "#7cb342", "#ee7f2c", "#6a3d8f", "#f4f1ea"];
+  var PASTEL = ["#f4c6d6", "#bcd8f0", "#f6f0e4", "#d6eccf", "#f2b5c4", "#ffffff", "#c9b8e8", "#4a8fd6", "#e8457a"];
+  function shade(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
+    return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
+  }
+  function glassOver(p, lit) {
+    const c = p.c;
+    c.fillStyle = `rgba(22,18,14,${(0.5 - 0.3 * lit).toFixed(3)})`;
+    c.fillRect(0, 0, W, H);
+    if (paneFillOn()) vgrad(p, 0, 0, W, H * 0.2, [[0, "rgba(150,164,174,0.2)"], [1, "rgba(150,164,174,0)"]]);
+    else vgrad(p, 0, 0, W, H * 0.4, [[0, "rgba(150,164,174,0.55)"], [0.5, "rgba(140,154,164,0.25)"], [1, "rgba(150,164,174,0)"]]);
+    poly(p, [[W * 0.58, 0], [W * 0.78, 0], [W * 0.38, H], [W * 0.18, H]], "rgba(214,222,228,0.08)");
+    vgrad(p, 0, 0, W, 10, [[0, "rgba(0,0,0,0.45)"], [1, "rgba(0,0,0,0)"]]);
+  }
+  var goodsPaint = { stream, pick: pick2, rect, round, oval, poly, vgrad, glow, room, shelves, packets, mannequin, rail, loaf, bottle, menuBoard, glassOver, PRODUCT, PASTEL };
+
+  // src/canalRecall/retailTypeFaces.ts
+  var TYPE_FACES = ["serif", "condensed", "script"];
+
+  // src/canalRecall/retailChainLogos.gen.ts
+  var CHAIN_LOGO_PACK = { "size": 512, "pages": 18, "logos": { "keurslager": [0, 3, 3, 105, 133], "da": [0, 114, 3, 118, 118], "kik": [0, 238, 3, 118, 118], "karwei": [0, 362, 3, 135, 104], "leonidas": [0, 3, 142, 137, 102], "gollem": [13, 3, 3, 94, 102], "used-products": [13, 103, 3, 98, 97], "the-lebanese-sajeria": [13, 207, 3, 97, 97], "mr-sushi": [13, 310, 3, 98, 97], "johnny-s-burger-company": [13, 3, 111, 97, 97], "de-japanner": [13, 106, 111, 97, 97], "coolblue": [13, 209, 111, 97, 97], "h-and-m": [0, 146, 142, 146, 96], "chatime": [13, 312, 111, 102, 93], "loetje": [0, 298, 142, 152, 92], "america-today": [0, 3, 250, 152, 92], "takumi": [13, 3, 214, 104, 91], "the-seafood-bar": [13, 113, 214, 106, 90], "wok-to-go": [0, 161, 250, 160, 87], "c-and-a": [0, 327, 250, 164, 85], "doppio-espresso": [13, 225, 214, 111, 85], "lidl": [0, 3, 348, 167, 84], "the-body-shop": [0, 176, 348, 168, 83], "levi-s": [1, 3, 3, 168, 83], "we": [1, 177, 3, 171, 82], "ms-mode": [13, 342, 214, 116, 82], "vomar": [1, 3, 92, 173, 81], "eye-wish": [1, 182, 92, 173, 81], "the-color": [13, 3, 311, 117, 81], "alexanderhoeve": [1, 3, 179, 175, 80], "wibra": [1, 184, 179, 175, 80], "keukenconcurrent": [13, 126, 311, 120, 79], "dekamarkt": [1, 3, 265, 179, 78], "lush": [1, 188, 265, 179, 78], "kpn": [1, 3, 349, 183, 77], "zara": [1, 192, 349, 182, 77], "printerette": [13, 252, 311, 123, 77], "normal": [1, 3, 432, 184, 76], "screaming-beans": [13, 381, 311, 126, 76], "odin": [13, 3, 398, 126, 75], "brainwash": [1, 193, 432, 190, 74], "service-apotheek": [2, 3, 3, 191, 73], "trekpleister": [2, 200, 3, 192, 73], "multivlaai": [13, 135, 398, 132, 72], "episode": [2, 3, 82, 197, 71], "shurgard": [13, 273, 398, 134, 71], "bloem": [2, 206, 82, 202, 69], "kiko-milano": [2, 3, 159, 202, 69], "eazie": [2, 211, 159, 204, 69], "jd-sports": [2, 3, 234, 207, 68], "pipoos": [2, 216, 234, 205, 68], "jamin": [2, 3, 308, 210, 67], "cotton-club": [2, 219, 308, 210, 67], "diesel": [14, 3, 3, 145, 66], "amazing-oriental": [2, 3, 381, 215, 65], "goudwisselkantoor": [14, 154, 3, 147, 65], "kaldi": [14, 307, 3, 146, 65], "d-reizen": [14, 3, 75, 147, 65], "tui": [14, 156, 75, 147, 65], "kfc": [2, 224, 381, 217, 64], "lucardi": [3, 3, 3, 220, 64], "new-york-pizza": [3, 229, 3, 222, 63], "de-pizzabakkers": [3, 3, 73, 221, 63], "aldi": [3, 230, 73, 221, 63], "praxis": [3, 3, 142, 227, 62], "salsa-shop": [3, 236, 142, 226, 62], "keuken-kampioen": [14, 309, 75, 152, 62], "kinki": [14, 3, 146, 153, 62], "swapfiets": [14, 162, 146, 152, 62], "bruna": [3, 3, 210, 226, 62], "wagamama": [3, 235, 210, 228, 61], "kwekkeboom": [14, 320, 146, 157, 61], "kiehl-s": [3, 3, 278, 229, 61], "plts": [14, 3, 214, 157, 61], "odido": [3, 238, 278, 233, 60], "intertoys": [3, 3, 345, 234, 60], "spar-express": [3, 243, 345, 235, 60], "rataplan": [14, 166, 214, 160, 60], "30ml": [14, 332, 214, 159, 60], "pearle": [3, 3, 411, 236, 59], "benu": [3, 245, 411, 238, 59], "sissy-boy": [4, 3, 3, 243, 58], "cos": [14, 3, 281, 164, 58], "xenos": [4, 252, 3, 248, 57], "kwalitaria": [4, 3, 67, 248, 57], "kwantum": [4, 257, 67, 244, 57], "smullers": [4, 3, 130, 245, 57], "papa-john-s": [4, 254, 130, 244, 57], "decathlon": [4, 3, 193, 244, 57], "gallgall-wordmark": [4, 253, 193, 247, 57], "beter-bed": [4, 3, 256, 249, 56], "tk-maxx": [4, 258, 256, 251, 56], "yoyo": [14, 173, 281, 169, 56], "nespresso": [4, 3, 318, 248, 56], "gauchos": [14, 3, 345, 168, 56], "simon-levelt": [4, 3, 380, 254, 55], "dirck-iii": [14, 177, 345, 174, 55], "bever": [4, 3, 441, 253, 55], "sundays": [14, 3, 407, 172, 55], "primera": [5, 3, 3, 259, 54], "domino-s": [5, 3, 63, 259, 54], "toolstation": [5, 3, 123, 260, 54], "pandora": [5, 3, 183, 259, 54], "ijscuypje": [5, 3, 243, 265, 53], "subway": [5, 3, 302, 265, 53], "wakuli": [5, 3, 361, 266, 53], "taco-mundo": [5, 3, 420, 263, 53], "blokker": [6, 3, 3, 265, 53], "plus": [6, 3, 62, 265, 53], "anne-and-max": [6, 3, 121, 263, 53], "basic-fit": [14, 181, 407, 180, 53], "jumbo-wordmark": [6, 3, 180, 264, 53], "cigo": [6, 3, 239, 269, 52], "pets-place": [6, 3, 297, 271, 52], "sushito": [15, 3, 3, 182, 52], "uniqlo": [6, 3, 355, 269, 52], "douglas": [6, 3, 413, 274, 51], "bbrood": [7, 3, 3, 273, 51], "geldmaat": [15, 191, 3, 185, 51], "timberland": [7, 3, 60, 277, 51], "praxis-city": [7, 3, 117, 272, 51], "ecco": [15, 3, 61, 188, 51], "ah-wordmark": [7, 3, 174, 276, 51], "starbucks": [7, 3, 231, 278, 50], "rituals": [7, 3, 287, 282, 50], "nelson-schoenen": [7, 3, 343, 278, 50], "dunkin": [7, 3, 399, 279, 50], "guess": [7, 3, 455, 281, 50], "hermes": [8, 3, 3, 282, 50], "flying-tiger-copenhagen": [8, 3, 59, 280, 50], "carglass": [15, 197, 61, 189, 50], "coffee-company": [8, 3, 115, 284, 49], "the-bulldog": [8, 3, 170, 288, 49], "poke-perfect": [15, 3, 118, 195, 49], "abn-amro": [15, 204, 118, 196, 49], "bagels-and-beans": [8, 3, 225, 381, 48], "zeeman": [8, 3, 279, 290, 48], "burger-king": [8, 3, 333, 376, 48], "ekoplaza": [8, 3, 387, 294, 48], "spar-city": [8, 3, 441, 292, 48], "specsavers": [9, 3, 3, 292, 48], "gwk-travelex": [9, 3, 57, 414, 48], "grapedistrict": [9, 3, 111, 290, 48], "gamma": [9, 3, 165, 292, 48], "vodafone": [9, 3, 219, 302, 48], "ekoplaza-foodmarqt": [9, 3, 273, 476, 48], "ace-and-tate": [9, 3, 327, 291, 48], "wok-to-walk": [9, 3, 381, 291, 48], "simon-meijssen": [9, 3, 435, 411, 48], "dille-and-kamille": [10, 3, 3, 409, 48], "mango": [10, 3, 57, 289, 48], "vlaamsch-broodhuys": [10, 3, 111, 295, 48], "vlaamsch-broodhuis": [10, 3, 165, 295, 48], "zuivelhoeve": [15, 3, 173, 196, 48], "birkenstock": [10, 3, 219, 294, 48], "massimo-gelato": [10, 3, 273, 497, 48], "menspire": [15, 205, 173, 197, 48], "de-bakkerszonen": [10, 3, 327, 440, 48], "dirk-wordmark": [10, 3, 381, 395, 48], "samsonite": [10, 3, 435, 299, 47], "grandoptical": [11, 3, 3, 302, 46], "g-star-raw": [11, 3, 55, 304, 46], "hunkemoller": [11, 3, 107, 312, 45], "foot-locker": [11, 3, 158, 312, 45], "bouwmaat": [15, 3, 227, 212, 45], "pauw": [15, 221, 227, 216, 44], "beter-horen": [11, 3, 209, 316, 44], "swarovski": [11, 3, 259, 322, 44], "claudia-strater": [11, 3, 309, 316, 44], "livera": [15, 3, 278, 215, 44], "vitaminstore": [11, 3, 359, 328, 43], "mediamarkt": [11, 3, 408, 323, 43], "technische-unie": [15, 224, 278, 223, 43], "burberry": [11, 3, 457, 323, 43], "asn-bank": [15, 3, 328, 222, 43], "kwik-fit": [15, 231, 328, 223, 43], "ici-paris-xl": [12, 3, 3, 334, 42], "maxi-zoo": [15, 3, 377, 228, 42], "rabobank": [15, 237, 377, 229, 42], "warmteservice": [15, 3, 425, 228, 42], "hizi-hair": [15, 237, 425, 230, 41], "hugo-boss": [12, 3, 51, 341, 41], "de-lekkere-dingen-bakker": [12, 3, 98, 353, 40], "manfield": [14, 3, 468, 240, 40], "burgerbar": [14, 249, 468, 235, 40], "maoz": [16, 3, 3, 239, 40], "holland-and-barrett": [12, 3, 144, 355, 39], "mac-cosmetics": [12, 3, 189, 356, 39], "autotaalglas": [16, 248, 3, 244, 39], "stradivarius": [16, 3, 49, 243, 39], "bershka": [16, 252, 49, 253, 38], "cannibale-royale": [16, 3, 94, 250, 38], "sportcity": [16, 259, 94, 249, 38], "hans-anders": [12, 3, 234, 382, 37], "the-sting": [16, 3, 138, 254, 37], "burgermeester": [16, 3, 181, 257, 37], "old-amsterdam-cheese-store": [16, 3, 224, 258, 37], "pull-and-bear": [16, 3, 267, 259, 37], "le-pain-quotidien": [12, 3, 277, 502, 35], "bagelboy": [15, 3, 473, 272, 35], "vanharen": [16, 3, 310, 276, 34], "victoria-s-secret": [12, 3, 318, 412, 34], "saint-jean": [16, 3, 350, 282, 34], "tours-and-tickets": [16, 3, 390, 280, 34], "the-breakfast-club": [16, 3, 430, 287, 33], "calzedonia": [16, 3, 469, 295, 32], "urban-outfitters": [17, 3, 3, 295, 32], "cafecito": [12, 3, 358, 451, 31], "we-are-labels": [17, 3, 41, 305, 31], "bakkerij-kara-firin": [12, 3, 395, 502, 28], "siebel": [13, 3, 479, 348, 27], "het-zwarte-fietsenplan": [12, 3, 429, 502, 26], "halal-fried-chicken": [12, 3, 461, 502, 23], "tommy-hilfiger": [17, 3, 78, 414, 23] } };
+
+  // src/canalRecall/retailChainLogos.ts
+  var CHAIN_LOGO_PAGES = CHAIN_LOGO_PACK.pages;
+
+  // src/canalRecall/retailPaneFillers.ts
+  var FILLER_CELLS = ROOM_FAMILIES.flatMap((family) => FAMILY_FILLERS[family].map((filler) => ({ family, filler })));
+  var FILLER_LAYERS = Math.ceil(FILLER_CELLS.length / GOODS_PER_LAYER);
+  var { rect: rect2, round: round2, oval: oval2, poly: poly2, glow: glow2, room: room2, shelves: shelves2, packets: packets2, pick: pick3, PRODUCT: PRODUCT2 } = goodsPaint;
+
+  // src/canalRecall/look/shopRoomAtlas.ts
+  var SHOP_ROOM_FAMILIES = [
+    "warmBakery",
+    "supermarketAisle",
+    "brownCafeAmber",
+    "boutiqueMinimal",
+    "bookshopWood",
+    "pharmacyClean",
+    "floristBotanical",
+    "salonMirrors",
+    "takeawayCounter",
+    "bikeWorkshop",
+    "redlightVelvet",
+    "vacantPapered"
+  ];
+  var SHOP_ROOM_GRID = 2;
+  var SHOP_ROOM_PER_LAYER = SHOP_ROOM_GRID * SHOP_ROOM_GRID;
+  var SHOP_ROOM_LAYERS = Math.ceil(SHOP_ROOM_FAMILIES.length / SHOP_ROOM_PER_LAYER);
+
+  // src/canalRecall/retailPages.ts
+  var RETAIL_REAL_DEFAULT = true;
+  function retailRealEnabled(search, env) {
+    const q = search ? /[?&]retailReal=([01])\b/.exec(search)?.[1] : void 0;
+    const v = q ?? (env === "0" || env === "1" ? env : void 0);
+    return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
+  }
+  var cached6;
+  function retailRealOn() {
+    const g = globalThis;
+    if (typeof g.__canalRecallRetailReal === "boolean") return g.__canalRecallRetailReal;
+    return cached6 ??= retailRealEnabled(g.location?.search ?? null, g.process?.env?.RETAIL_REAL ?? null);
+  }
+  var GOODS_BASE = 2;
+  var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
+  var CHAIN_LOGO_BASE = TYPE_BASE + TYPE_FACES.length;
+  var VARIETY_BASE = CHAIN_LOGO_BASE + CHAIN_LOGO_PAGES;
+
+  // src/canalRecall/retailTemplates.ts
+  var RETAIL_TEMPLATES = [
+    "ah",
+    "jumbo",
+    "dirk",
+    "etos",
+    "hema",
+    "action",
+    "febo",
+    "stach",
+    "sla",
+    "bruna",
+    "bestseller",
+    "duck",
+    "moneyTransfer",
+    "gallgall",
+    "mcdonalds",
+    "kruidvat",
+    "coffeeshop",
+    "smartshop",
+    "brownBar",
+    "bike",
+    "redLight",
+    "doner",
+    "toko",
+    "butcher",
+    "greengrocer",
+    "florist",
+    "apotheek",
+    "hairdresser",
+    "turkishBakery",
+    "bakery",
+    "nuts",
+    "frites",
+    "cheese",
+    "waffle",
+    "pancake",
+    "souvenir",
+    "books",
+    "tobacco",
+    "phone",
+    "gelato",
+    "exchange",
+    // Lane retail-real: the shop types other chains draw under their own board (retailChains.ts); only a chain is given
+    // one, and only with retailReal on.
+    "supermarket",
+    "chemist",
+    "fastFood",
+    "pizza",
+    "restaurant",
+    "cafe",
+    "clothes",
+    "shoes",
+    "optician",
+    "telecom",
+    "cosmetics",
+    "liquor",
+    "variety",
+    // Lane retail-real (coordinator 2026-11-15, De Wallen): tattoo studios and snack bars, by type; only with retailReal on.
+    "tattoo",
+    "snackbar",
+    // Lane retail-categories-20261128 (retailIndependents.ts): independents' type fronts; only with retailReal and retailIndie on.
+    ...INDIE_TEMPLATES,
+    // Lane r25-d-shop-hosting-20261129: an honestly vacant unit (OSM shop=vacant or disused:*): papered glass and a
+    // TE HUUR board. Only rows the fill lists (`?shopFill=0` drops them, shopSpan.ts shopFillOn).
+    "vacant",
+    // Lane storefronts-3d-20261208: subcategories broken out from famFood/famGoods/famServices/famHoreca/famHealth.
+    ...INDIE_BREAKOUT_TEMPLATES
+  ];
+  var CHAIN_TYPE_TEMPLATES = ["supermarket", "chemist", "fastFood", "pizza", "restaurant", "cafe", "clothes", "shoes", "optician", "telecom", "cosmetics", "liquor", "variety"];
+  var REAL_ONLY_TEMPLATES = [...CHAIN_TYPE_TEMPLATES, "tattoo", "snackbar", ...INDIE_TEMPLATES, ...INDIE_BREAKOUT_TEMPLATES];
+  var LOOKS_N = {
+    // Lane chain-logos-20261116 (David's note and Arnhem photo; round-7 readers on two Amsterdam fronts, retailBrandStyles.gen.ts):
+    // light-blue 'Albert Heijn' with its mark on a dark grey band (was the AH blue board). Bruna: its red logo on a white
+    // board (the readers' white fascia with red lowercase letters; David: "white/blue colormatch is off").
+    ah: { fascia: "#3e434a", letters: "#3aa0e0", word: "ALBERT HEIJN", content: "shelves", lit: true },
+    jumbo: { fascia: "#ffcc00", letters: "#1d1d1b", word: "JUMBO", content: "shelves", lit: true },
+    dirk: { fascia: "#e30613", letters: "#ffffff", word: "DIRK", content: "shelves", lit: true },
+    etos: { fascia: "#f4f4f4", letters: "#0b4f9c", word: "ETOS", content: "shelves", lit: true },
+    hema: { fascia: "#e2001a", letters: "#ffffff", word: "HEMA", content: "shelves", lit: true },
+    action: { fascia: "#f4f4f4", letters: "#0a58a8", word: "ACTION", content: "shelves", lit: true },
+    // David 2026-12-11 (lane shops-onesource): red FEBO letters on a white board, as at Leidsestraat, Nieuwendijk 220 and
+    // Schiphol (was the yellow board).
+    febo: { fascia: "#ffffff", letters: "#d62026", word: "FEBO", content: "automatiek", lit: true },
+    stach: { fascia: "#f3efe6", letters: "#1d1d1b", word: "STACH", content: "deli", lit: true },
+    sla: { fascia: "#ffffff", letters: "#2f7d32", word: "SLA", content: "bowls", lit: true },
+    bruna: { fascia: "#ffffff", letters: "#f00000", word: "BRUNA", content: "magazines", lit: true },
+    bestseller: { fascia: "#1d1d1b", letters: "#ffffff", word: "BESTSELLER", content: "magazines", lit: true, pavement: "racks" },
+    duck: { fascia: "#ffd400", letters: "#1d1d1b", word: "DUCK STORE", content: "ducks", lit: true },
+    moneyTransfer: { fascia: "#ffdd00", letters: "#1d1d1b", word: "MONEY TRANSFER", content: "stickers", lit: true },
+    // Round 6, measured on open panoramas (data/retail-ground/template-samples.json chains): Gall & Gall, Utrechtsestraat
+    // and three more: a near-black board (#282221) and front (#140e0f) with off-white letters (#d6d4c8); one historic
+    // branch is cream (held as the exception). McDonald's: charcoal or dark burgundy bands with white letters (Damrak
+    // McCafe, Leidsestraat, Ferdinand Bolstraat); its golden M wants the second logo layer (not drawn yet).
+    // Round 6b: both draw their Commons logo from the second logo page (retailLogos.ts LOGOS_2); the glyph cell has & and '.
+    gallgall: { fascia: "#282221", letters: "#e6e3d6", word: "GALL & GALL", content: "shelves", lit: true, frame: "#2a2321" },
+    mcdonalds: { fascia: "#2b2422", letters: "#ffffff", word: "McDONALD'S", content: "counter", lit: true, frame: "#3a3533" },
+    // Round 6b, from the fixed sampler's cuts (Ferdinand Bolstraat, Overtoom area, Javastraat, Bos en Lommerweg): red
+    // window frames (measured #95090d and #852629, drawn #a4201c by retailPuiPaint.ts drawnPaint), red decals, a red
+    // logo box over the door and red product racks out front. The board takes the brand red of its Commons logo
+    // (#e3061f, David 2026-11-15: a chain's sign colour may come from its logo; frames stay measured).
+    kruidvat: { fascia: "#e3061f", letters: "#ffffff", word: "KRUIDVAT", content: "shelves", lit: true, frame: "#a4201c", pavement: "promo", rack: "#c8102e" },
+    coffeeshop: { fascia: "#1f5a2e", letters: "#e8f0d8", word: "name", content: "frosted", lit: false },
+    smartshop: { fascia: "#2a1640", letters: "#ff4fd8", word: "name", content: "neon", lit: true },
+    brownBar: { fascia: "#24160e", letters: "#e2c48a", word: "name", content: "barGlow", lit: false, blade: "#7a1f12", frame: "#2a1a10", surround: "#2e1c12", paneM: 1.3 },
+    bike: { fascia: "#22313a", letters: "#ffffff", word: "name", content: "bikes", lit: false, pavement: "bikes" },
+    redLight: { fascia: "#2a0a12", letters: "#2a0a12", content: "redGlow", lit: true, tube: "#ff2a3a" },
+    doner: { fascia: "#d42a1e", letters: "#ffffff", word: "name", content: "menu", lit: true },
+    toko: { fascia: "#f3e7c9", letters: "#7a1f12", word: "name", content: "bainMarie", lit: true },
+    butcher: { fascia: "#7c2026", letters: "#f6f2ea", word: "SLAGERIJ", content: "meat", lit: true, frame: "#24352d" },
+    greengrocer: { fascia: "#2f6b2a", letters: "#ffffff", word: "name", content: "produce", lit: false, awning: "#2f6b2a", pavement: "crates" },
+    // Round 6, from open panoramas (scripts/retail-ground/front-photos.ts, data/retail-ground/template-samples.json):
+    // Het Groene Paradijs (green awnings, plant tables), Hugo's (green awnings, plant racks), Sevgi bloemhuis (green and
+    // white awning, white board, green letters, buckets out front), Arjan bloemen (dark grey awnings, a plant table and
+    // potted olives), Fleurmonde (dark board, white script). The pavement display is the signature; the awning green.
+    // Round 6b, from the fixed sampler's cuts (data/retail-ground/template-samples.json): De Ruyter Apotheek (white board,
+    // blue-grey 'apotheek', a green cross; board #909697 in shade, letters #4f5b68, cross #325649, drawn by
+    // retailPuiPaint.ts drawnPaint), Ferdinand Bol Apotheek (white board, blue letters, red doors), Transvaal Alphega
+    // (green signs, white frames). The cross hangs as a blade.
+    apotheek: { fascia: "#dfe6e7", letters: "#5c6875", word: "APOTHEEK", content: "shelves", lit: true, frame: "#dfe6e7", blade: "#3e6254" },
+    // Barbershop (black front, off-white letters: band #2b2825, letters #a0a59d), Hofman Kappers (black awnings, white
+    // letters), a barber's grey glass band with white letters: a dark band, pale letters; frames vary (left to the cell).
+    hairdresser: { fascia: "#403c39", letters: "#e1e6de", word: "name", content: "salon", lit: false },
+    florist: { fascia: "#24382c", letters: "#f4f1ea", word: "name", content: "produce", lit: false, awning: "#2f5d3f", pavement: "flowers" },
+    turkishBakery: { fascia: "#f2b01e", letters: "#7a1f12", word: "name", content: "bread", lit: true },
+    bakery: { fascia: "#f3e7c9", letters: "#6b3a1e", word: "name", content: "bread", lit: true },
+    nuts: { fascia: "#f2b01e", letters: "#1d1d1b", word: "name", content: "jars", lit: true },
+    frites: { fascia: "#f7c600", letters: "#c4161c", word: "FRITES", content: "counter", lit: true },
+    cheese: { fascia: "#f2c230", letters: "#3b2a12", word: "KAAS", content: "cheese", lit: true },
+    waffle: { fascia: "#ff6fa8", letters: "#ffffff", word: "name", content: "waffles", lit: true },
+    pancake: { fascia: "#7a1f12", letters: "#f3e7c9", word: "name", content: "curtains", lit: true, blade: "#c9a227", paneM: 1.2 },
+    souvenir: { fascia: "#c4161c", letters: "#ffffff", word: "SOUVENIRS", content: "souvenirs", lit: true, pavement: "racks" },
+    books: { fascia: "#1e382e", letters: "#f4ede0", word: "name", content: "books", lit: true, frame: "#22362e", pavement: "boards" },
+    tobacco: { fascia: "#6e1216", letters: "#ffd200", word: "TABAK LOTTO", content: "placards", lit: true, blade: "#1a3a8f", doorM: 0.8, frame: "#2a2420" },
+    phone: { fascia: "#1d1d1b", letters: "#ffdd00", word: "PHONE", content: "stickers", lit: true },
+    gelato: { fascia: "#f6b6c8", letters: "#5a2340", word: "GELATO", content: "counter", lit: true },
+    exchange: { fascia: "#0a3d91", letters: "#ffffff", word: "EXCHANGE", content: "stickers", lit: true },
+    // Lane retail-real chain types: the chain's own colours replace fascia and letters (retailFront.ts input.chain).
+    supermarket: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    chemist: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    fastFood: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: true },
+    pizza: { fascia: "#c4161c", letters: "#ffffff", content: "counter", lit: true },
+    restaurant: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: false },
+    cafe: { fascia: "#2b2422", letters: "#ffffff", content: "counter", lit: false },
+    clothes: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    shoes: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    optician: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    telecom: { fascia: "#1d1d1b", letters: "#ffffff", content: "stickers", lit: true },
+    cosmetics: { fascia: "#1d1d1b", letters: "#ffffff", content: "shelves", lit: true },
+    liquor: { fascia: "#282221", letters: "#ffffff", content: "shelves", lit: true },
+    variety: { fascia: "#ffffff", letters: "#1d1d1b", content: "shelves", lit: true },
+    tattoo: { fascia: "#1d1d1b", letters: "#e8dcc0", word: "name", content: "neon", lit: false },
+    snackbar: { fascia: "#1d1d1b", letters: "#f2d16b", word: "name", content: "counter", lit: true },
+    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, { goods: _g, face: _f, ...v }]) => [k, v])),
+    // Lane r25-d: a vacant unit as the street shows one: whitewashed or papered glass, an agent's white board with red
+    // TE HUUR, no goods, a plain grey frame.
+    vacant: { fascia: "#f4f2ec", letters: "#c8341f", word: "TE HUUR", content: "papered", lit: false, frame: "#5b5a57" }
+  };
+  var TEMPLATE_REAL = {
+    ah: { goods: "aisles" },
+    jumbo: { goods: "aisles" },
+    dirk: { goods: "aisles" },
+    etos: { goods: "drugstore" },
+    hema: { goods: "drugstore" },
+    action: { goods: "aisles" },
+    febo: { goods: "automatiek" },
+    stach: { goods: "deli" },
+    sla: { goods: "bowls" },
+    bruna: { goods: "magazines" },
+    bestseller: { goods: "magazines" },
+    duck: { goods: "ducks" },
+    moneyTransfer: { goods: "exchange", face: "condensed" },
+    gallgall: { goods: "liquor" },
+    mcdonalds: { goods: "fastfood" },
+    kruidvat: { goods: "drugstore" },
+    coffeeshop: { goods: "coffeeshop", face: "script" },
+    smartshop: { goods: "smartshop", face: "condensed" },
+    brownBar: { goods: "brownBar", face: "serif" },
+    bike: { goods: "bikes", face: "condensed" },
+    redLight: { goods: "redWindow" },
+    doner: { goods: "doner", face: "condensed" },
+    toko: { goods: "bainMarie", face: "condensed" },
+    butcher: { goods: "butcher", face: "serif" },
+    greengrocer: { goods: "produce", face: "condensed" },
+    florist: { goods: "flowers", face: "script" },
+    apotheek: { goods: "pharmacy" },
+    hairdresser: { goods: "hair", face: "serif", lit: true },
+    turkishBakery: { goods: "bread", face: "condensed" },
+    bakery: { goods: "bread", face: "script" },
+    nuts: { goods: "jars", face: "script" },
+    frites: { goods: "frites", face: "condensed" },
+    cheese: { goods: "cheese", face: "serif" },
+    waffle: { goods: "waffles", face: "script" },
+    pancake: { goods: "pancakes", face: "serif" },
+    souvenir: { goods: "souvenirs", face: "condensed" },
+    books: { goods: "books", face: "serif" },
+    tobacco: { goods: "tobacco", face: "serif" },
+    phone: { goods: "phones", face: "condensed" },
+    gelato: { goods: "gelato", face: "script" },
+    exchange: { goods: "exchange", face: "condensed" },
+    supermarket: { goods: "aisles" },
+    chemist: { goods: "drugstore" },
+    fastFood: { goods: "fastfood" },
+    pizza: { goods: "pizza" },
+    restaurant: { goods: "cafe" },
+    cafe: { goods: "cafe" },
+    clothes: { goods: "clothing" },
+    shoes: { goods: "shoes" },
+    optician: { goods: "optician" },
+    telecom: { goods: "phones" },
+    cosmetics: { goods: "cosmetics" },
+    liquor: { goods: "liquor" },
+    variety: { goods: "aisles" },
+    tattoo: { goods: "tattoo", face: "serif" },
+    snackbar: { goods: "frites", face: "condensed" },
+    ...Object.fromEntries(Object.entries(INDIE_LOOKS).map(([k, v]) => [k, { goods: v.goods, face: v.face }])),
+    vacant: {}
+  };
+  var REAL_ACCEPTED = /* @__PURE__ */ new Set([
+    "redLight",
+    // 3-0-3, and lane R's part (2-0 in its own review)
+    "brownBar",
+    // 5-0-2 with Hendrix (feedback 7be6c55a) a win
+    "coffeeshop",
+    "souvenir",
+    "cheese",
+    "smartshop",
+    "tobacco",
+    "doner",
+    "bakery",
+    "books",
+    "phone",
+    "gelato",
+    // each a net win, no loss
+    "snackbar",
+    // 0-2-0 with the red board, 2-0-1 with the dark one
+    "tattoo",
+    // 2-1-2
+    "shoes",
+    "supermarket",
+    "clothes",
+    "cafe",
+    "chemist",
+    "cosmetics",
+    // chain types, each a net win
+    // Lane shopfront-feedback-20261123: David's Shopfronts note 7fb182c1 ("can we see some ducks in the window?"; round n's
+    // window drew rows of flat yellow chips): Duck Store shows its goods cell, the rubber ducks on shelves. Not blind-judged.
+    "duck"
+  ]);
+  var realAccepted = (t2) => REAL_ACCEPTED.has(t2) || indieDrawn(t2);
+  var LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k] }]));
+  var r2 = (looks, real, over = INDIE_R2_LOOKS) => ({ ...looks, ...Object.fromEntries(Object.entries(over).map(([k, { goods, face, ...v }]) => [k, { ...looks[k], ...v, ...real ? { goods, face } : {} }])) });
+  var LOOKS_N_R2 = r2(LOOKS_N, false);
+  var LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
+  var LOOKS_N_R3 = r2(LOOKS_N_R2, false, INDIE_R3_LOOKS);
+  var LOOKS_REAL_R3 = r2(LOOKS_REAL_R2, true, INDIE_R3_LOOKS);
+  var LOOKS_N_R4 = r2(LOOKS_N_R2, false, INDIE_R4_LOOKS);
+  var LOOKS_REAL_R4 = r2(LOOKS_REAL_R2, true, INDIE_R4_LOOKS);
+  var TEMPLATE_LOOKS = new Proxy(LOOKS_N, { get: (_, k) => {
+    const r4 = retailIndie2On() && retailIndie3On() && SALON4_ACCEPTED, r3 = !r4 && retailIndie2On() && SALON3.on();
+    return (retailRealOn() && realAccepted(k) ? r4 ? LOOKS_REAL_R4 : r3 ? LOOKS_REAL_R3 : retailIndie2On() ? LOOKS_REAL_R2 : LOOKS_REAL : r4 ? LOOKS_N_R4 : r3 ? LOOKS_N_R3 : retailIndie2On() ? LOOKS_N_R2 : LOOKS_N)[k];
+  } });
+  var TRADE_WORDS = /^(BAKKERIJ|BAKKER|WARME|BANKETBAKKERIJ|KEURSLAGERIJ|SLAGERIJ|SLAGER|GROENTE|FRUIT|GROENTEN|RESTAURANT|SNACKBAR|SIGARENMAGAZIJN|TABAK|KAAS|KAASHANDEL|VISHANDEL|VISWINKEL|STOMERIJ|STOMERIJEN|JUWELIER|JUWELIERS|EDELSMID|GOUDSMID|MEUBELMAKERIJ|MEUBELMAKERS)$/;
+  var ownWords = (all) => {
+    const own = all.filter((w) => !TRADE_WORDS.test(w));
+    return own.length ? own : all;
+  };
+  function signWord(name) {
+    const keep = signPunctOn() ? /[^A-Z0-9 &']+/g : /[^A-Z0-9 ]+/g;
+    const folded = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019\u02bc`´]/g, "'").toUpperCase().replace(keep, " ").replace(/(^|\s)'+|'+(?=\s|$)/g, "$1");
+    const all = folded.split(/\s+/).filter((w) => w && !/^(COFFEESHOP|COFFEE|SHOP|CAFE|EETCAFE|AMSTERDAM|BV|THE|DE|HET)$/.test(w));
+    const words2 = ownWords(all);
+    while (words2[0] === "&") words2.shift();
+    let out = "";
+    let used = 0;
+    for (const w of words2) {
+      const next = out ? `${out} ${w}` : w;
+      if (next.length > 14) break;
+      out = next;
+      used++;
+    }
+    if (signCutsOn()) {
+      const cutAt = () => CONNECTOR.test(out.split(" ").pop() ?? "") && out.includes(" ");
+      if (cutAt() && used < words2.length && `${out} ${words2[used]}`.length <= SIGN_STRETCH) out = `${out} ${words2[used]}`;
+      while (cutAt()) out = out.replace(/\s+\S+$/, "");
+    }
+    out = out.replace(/(^|\s)&$/, "").trim();
+    return out || (words2.find((w) => w !== "&") ?? "").slice(0, 14);
+  }
+  var CONNECTOR = /^(VAN|VON|OF|DE|DER|DEN|DES|EN|&|THE|LA|LE|LES|DI|DEL|DELLA|DA|DU|AND|IN|OP|AAN|BY|TO|HET|VOOR|ET|Y|E|A|AL|EL|AT|ON|FOR|TER|TEN|UIT|BIJ|MET|N)$/;
+  var SIGN_STRETCH = 22;
+  function signCutsOn() {
+    const g = globalThis;
+    if (typeof g.__canalRecallSignCuts === "boolean") return g.__canalRecallSignCuts;
+    return !/[?&]signCuts=0\b/.test(g.location?.search ?? "") && g.process?.env?.SIGN_CUTS !== "0";
+  }
+  function signPunctOn() {
+    const g = globalThis;
+    if (typeof g.__canalRecallSignPunct === "boolean") return g.__canalRecallSignPunct;
+    return !/[?&]signPunct=0\b/.test(g.location?.search ?? "") && g.process?.env?.SIGN_PUNCT !== "0";
+  }
+
+  // src/canalRecall/retailStaleness.ts
+  var TRADE2 = /* @__PURE__ */ new Set(["steak", "steakhouse", "house", "food", "foods", "kitchen", "pizza", "pizzeria", "sushi", "grill", "shop", "store", "coffee", "wine", "deli", "bakery", "bakkerij", "bakker", "kapper", "kapsalon", "hair", "salon", "studio", "beauty", "nails", "fashion", "market", "markt", "supermarkt", "supermarket", "snack", "snackbar", "lunch", "lounge", "kebab", "shoarma", "burger", "burgers", "noodle", "noodles", "thai", "turkish", "italian", "indian", "china", "chinese", "japanese", "restaurant", "eethuis", "cafe", "bar", "amsterdam", "west", "oost", "noord", "zuid", "centrum", "firma", "store", "boutique", "mode", "optiek", "fietsen", "bikes", "dental", "tandarts", "apotheek", "drogist", "slagerij", "groente", "fruit", "bloemen", "flowers", "tattoo", "barber", "barbershop", "nail", "spa", "yoga", "gym", "fitness", "smoke", "tabak", "phone", "repair", "telecom", "travel", "reizen", "makelaar", "makelaardij", "company", "group", "design", "art", "gallery", "galerie", "van", "den", "der", "la", "le", "el", "il"]);
+  var tokens = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’`´]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+  function editWithin(a, b, k) {
+    if (Math.abs(a.length - b.length) > k) return false;
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i];
+      for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = cur;
+    }
+    return prev[b.length] <= k;
+  }
+  function looseSameName(a, b) {
+    if (sameName(a, b)) return true;
+    const x = tokens(a).filter((t2) => t2.length >= 4 && !TRADE2.has(t2)), y = new Set(tokens(b).filter((t2) => t2.length >= 4 && !TRADE2.has(t2)));
+    if (x.some((t2) => y.has(t2) || [...y].some((u) => t2.length >= 4 && u.length >= 4 && t2[0] === u[0] && editWithin(t2, u, 1)) || [...y].some((u) => (u.startsWith(t2) || t2.startsWith(u)) && Math.min(t2.length, u.length) >= 5))) return true;
+    const short = (p, q) => {
+      const w = tokens(p).filter((t2) => !TRADE2.has(t2));
+      return w.length === 1 && w[0].length >= 3 && tokens(q).includes(w[0]);
+    };
+    if (short(a, b) || short(b, a)) return true;
+    const ja = tokens(a).join(""), jb = tokens(b).join("");
+    return ja.length >= 5 && jb.length >= 5 && editWithin(ja, jb, 2);
+  }
+  function shopGapSureEnabled(search, env) {
+    const v = (search ? /[?&]shopGapSure=([01])\b/.exec(search)?.[1] : void 0) ?? (env === "0" || env === "1" ? env : void 0);
+    return v !== "0";
+  }
+  function shopGapSureOn() {
+    const g = globalThis;
+    if (typeof g.__canalRecallShopGapSure === "boolean") return g.__canalRecallShopGapSure;
+    return shopGapSureEnabled(g.location?.search ?? null, g.process?.env?.SHOP_GAP_SURE ?? null);
+  }
+  function sureTierOf(table, gapOn = shopGapSureOn()) {
+    return /* @__PURE__ */ new Set([...table.staleSure ?? [], ...gapOn ? table.gapSure ?? [] : []]);
+  }
+  var RETIRED_LABEL_M = 30;
+  function retiredLabel(text, at, gone) {
+    const word = signWord(text);
+    return gone.some(([lng, lat, w]) => Math.hypot((lng - at[0]) * 67967, (lat - at[1]) * 111320) <= RETIRED_LABEL_M && (w === word || looseSameName(w, text)));
+  }
+
+  // src/canalRecall/game/searchCatalogue.ts
+  function splitName(full) {
+    const comma = full.indexOf(", ");
+    if (comma < 0) return { name: full };
+    return { name: full.slice(0, comma), address: full.slice(comma + 2) };
+  }
+  var SAYS_STREET = /\d|(straat|gracht|kade|weg|laan|plein|dijk|steeg|burgwal|markt|plantsoen|pad)\b/i;
+  var CATALOGUE_KIND = {
+    l: { kind: "landmark", detail: "" },
+    b: { kind: "building", detail: "" },
+    p: { kind: "area", detail: "park" },
+    s: { kind: "area", detail: "square" }
+  };
+  function cataloguePlaces(file, listed, names = true) {
+    const out = [];
+    for (const [id, full, lat, lng, k, landmarkIds] of file.places) {
+      if (landmarkIds?.some((landmarkId) => listed.has(landmarkId))) continue;
+      if (!names && (k === "s" || k === "b")) continue;
+      const { name, address } = splitName(full);
+      if (!names && SAYS_STREET.test(name)) continue;
+      out.push({ id: `place:${id}`, name, lat, lng, ...CATALOGUE_KIND[k], ...address ? { address } : {} });
+    }
+    return out;
+  }
+  function shopPlaces(file) {
+    return file.rows.map(([key, name, detail, address, lng, lat, facing, aliases, trade]) => ({
+      id: `shop:${key}`,
+      name,
+      lat,
+      lng,
+      kind: "business",
+      detail,
+      trade: tradeTerms(detail, trade, name),
+      ...address ? { address } : {},
+      ...facing >= 0 ? { facing } : {},
+      ...aliases?.length ? { aliases } : {}
+    }));
+  }
+  function currentBusinesses(rows, extract) {
+    if (!extract?.stale) return [...rows];
+    const gone = [];
+    for (const pand of sureTierOf(extract)) {
+      const row = extract.buildings[pand];
+      if (extract.stale[pand] && typeof row?.[1] === "number" && typeof row[2] === "number" && typeof row[3] === "string" && row[3]) gone.push([row[1], row[2], row[3]]);
+    }
+    return gone.length ? rows.filter((row) => !retiredLabel(row[1], [row[2], row[3]], gone)) : [...rows];
+  }
+  var SAME_FRONT_M = 40;
+  function businessesNotIn(rows, shops) {
+    const cell = (lat, lng) => `${Math.floor(lat / 5e-4)}:${Math.floor(lng / 8e-4)}`;
+    const grid = /* @__PURE__ */ new Map();
+    for (const { name, aliases, lat, lng } of shops) {
+      const key = cell(lat, lng);
+      (grid.get(key) ?? grid.set(key, []).get(key)).push({ lat, lng, words: normalizeName([name, ...aliases ?? []].join(" ")).split(" ") });
+    }
+    return rows.filter(([, name, lng, lat]) => {
+      const words2 = normalizeName(name).split(" ");
+      for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+        for (const shop of grid.get(cell(lat + i * 5e-4, lng + j * 8e-4)) ?? []) {
+          if (words2.every((word) => shop.words.some((own) => own.startsWith(word))) && metersApart({ lat, lng }, shop) < SAME_FRONT_M) return false;
+        }
+      }
+      return true;
+    });
+  }
+
+  // src/canalRecall/shopDirectory/format.ts
+  var SHOP_INDEX_PATH = "shops/index.json";
 
   // src/canalRecall/game/placeJump.ts
   var STYLE = `
@@ -10685,10 +12008,11 @@
 .pj-item{display:flex;gap:10px;align-items:baseline;padding:8px 16px;cursor:pointer}
 .pj-item[aria-selected=true]{background:#e6e0d2}
 .pj-kind{flex:none;width:86px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#6b6a63}
+.pj-item>span:last-child{min-width:0}
 .pj-name{font-weight:600}
 .pj-detail{font-size:13px;color:#6b6a63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pj-hint{margin:0;padding:8px 16px;font-size:12px;color:#6b6a63;border-top:1px solid #d4cfc3}`;
-  var KIND_LABEL = { area: "Area", landmark: "Landmark", street: "Street", water: "Water", art: "Artwork", business: "Place" };
+  var KIND_LABEL = { area: "Area", landmark: "Landmark", street: "Street", water: "Water", art: "Artwork", business: "Place", building: "Building" };
   var game = () => window.canalRecallGame;
   var dialog = null;
   var input;
@@ -10705,16 +12029,33 @@
   var water = null;
   var waterLoading = null;
   var streets = null;
-  var shops = null;
-  var shopsLoading = null;
-  var PPM = 3;
+  var catalogue = null;
+  var shopIndex = null;
+  var tenants = null;
+  var filesAsked = /* @__PURE__ */ new Set();
+  var listsReady = false;
+  async function loadFile(g, name, keep) {
+    const path = g._activeCity?.().extractPath;
+    if (!path || filesAsked.has(name)) return;
+    filesAsked.add(name);
+    try {
+      const response = await fetch(new URL(`${path}/${name}`, location.href));
+      if (!response.ok) throw new Error(`${name}: ${response.status}`);
+      keep(await response.json());
+      if (listsReady) index = null;
+    } catch (error) {
+      filesAsked.delete(name);
+      console.warn("Cmd-K list unavailable:", error);
+    }
+  }
+  var PPM2 = 3;
   function streetPlaces(g) {
     const l = g.osmLoader;
     const segments = l?._roadSnapSegments;
     if (!l || !segments?.length || !Number.isFinite(l._lastCenterLat) || !Number.isFinite(l._lastCenterLng)) return [];
     if (streets?.from === segments) return streets.places;
     const lat0 = l._lastCenterLat, lng0 = l._lastCenterLng, ox = l._lastOffsetX ?? 0, oy = l._lastOffsetY ?? 0;
-    const kLat = 111320 * PPM, kLng = 111320 * Math.cos(lat0 * Math.PI / 180) * PPM;
+    const kLat = 111320 * PPM2, kLng = 111320 * Math.cos(lat0 * Math.PI / 180) * PPM2;
     const lines = [];
     for (const segment of segments) {
       if (!segment.name || !segment.points?.length) continue;
@@ -10736,24 +12077,11 @@
     });
     return waterLoading;
   }
-  function loadShops(g) {
-    if (shops || shopsLoading) return shopsLoading ?? Promise.resolve();
-    const path = g._activeCity?.().extractPath;
-    if (!path) return Promise.resolve();
-    shopsLoading = fetch(new URL(`${path}/shop-templates.json`, location.href)).then((r) => r.ok ? r.json() : null).then((x) => {
-      shops = x?.buildings ? chainShopPlaces(x, (key) => RETAIL_CHAINS[key]?.name) : [];
-    }).catch(() => {
-      shops = [];
-    }).finally(() => {
-      shopsLoading = null;
-    });
-    return shopsLoading;
-  }
   function riderLatLng(g) {
     const l = g.osmLoader, p = g.player;
     if (!l || !p || !Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(l._lastCenterLat) || !Number.isFinite(l._lastCenterLng)) return null;
     const lat0 = l._lastCenterLat, lng0 = l._lastCenterLng;
-    return { lat: lat0 - (p.y - (l._lastOffsetY ?? 0)) / (111320 * PPM), lng: lng0 + (p.x - (l._lastOffsetX ?? 0)) / (111320 * Math.cos(lat0 * Math.PI / 180) * PPM) };
+    return { lat: lat0 - (p.y - (l._lastOffsetY ?? 0)) / (111320 * PPM2), lng: lng0 + (p.x - (l._lastOffsetX ?? 0)) / (111320 * Math.cos(lat0 * Math.PI / 180) * PPM2) };
   }
   function loadAliases(g) {
     if (aliasFile || aliasLoading) return aliasLoading ?? Promise.resolve();
@@ -10788,13 +12116,49 @@
     const art = g._streetArt?.all?.() ?? [];
     const names = namesAllowed(g);
     const streetList = names ? streetPlaces(g) : [];
-    const waterList = names ? water ?? [] : [];
-    const key = `${landmarks.length}:${businesses.length}:${boundaries?.length ?? -1}:${art.length}:${streetList.length}:${waterList.length}:${shops?.length ?? -1}`;
+    const waterList = names && listsReady ? water ?? [] : [];
+    const key = `${landmarks.length}:${businesses.length}:${listsReady ? 1 : 0}:${art.length}:${streetList.length}:${waterList.length}:${names}`;
     if (!index || key !== indexKey) {
-      index = buildPlaceIndex(placesFromSources({ landmarks, businesses, boundaries: boundaries ?? [], art, streets: streetList, water: waterList, shops: shops ?? [] }));
+      const listed = new Set(landmarks.map((poi) => poi.landmarkId ?? "").filter(Boolean));
+      const shops = listsReady && shopIndex ? shopPlaces(shopIndex) : [];
+      index = buildPlaceIndex(placesFromSources({
+        landmarks,
+        shops,
+        businesses: businessesNotIn(currentBusinesses(businesses, tenants), shops),
+        boundaries: listsReady ? boundaries ?? [] : [],
+        art,
+        streets: streetList,
+        water: waterList,
+        addresses: names,
+        buildings: listsReady && catalogue ? cataloguePlaces(catalogue, listed, names) : []
+      }));
       indexKey = key;
     }
     return index;
+  }
+  var streetOf = /* @__PURE__ */ new Map();
+  function streetName(g, place) {
+    const held2 = streetOf.get(place.id);
+    if (held2 !== void 0) return held2;
+    const l = g.osmLoader, segments = l?._roadSnapSegments;
+    if (!l || !segments?.length || !Number.isFinite(l._lastCenterLat) || !Number.isFinite(l._lastCenterLng)) return "";
+    const lat0 = l._lastCenterLat, lng0 = l._lastCenterLng;
+    const at = {
+      x: (l._lastOffsetX ?? 0) + (place.lng - lng0) * 111320 * Math.cos(lat0 * Math.PI / 180) * PPM2,
+      y: (l._lastOffsetY ?? 0) - (place.lat - lat0) * 111320 * PPM2
+    };
+    const stand = standInFront({ ...at, facing: place.facing }, segments);
+    const near = stand && Math.hypot(stand.x - at.x, stand.y - at.y) < 40 * PPM2 ? stand.street ?? "" : "";
+    streetOf.set(place.id, near);
+    return near;
+  }
+  function detailLine(place) {
+    const g = game();
+    if (!g || place.kind === "street" || place.kind === "water") return place.detail;
+    const where = !namesAllowed(g) ? "" : place.address ?? (place.kind === "business" && g.travelMode === "car" ? streetName(g, place) : "");
+    const at = riderLatLng(g), m = at && place.kind !== "area" ? metersApart(at, place) : NaN;
+    const far = !Number.isFinite(m) ? "" : m < 1e3 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1e3).toFixed(m < 1e4 ? 1 : 0)} km`;
+    return [where, far, place.kind === "landmark" ? "" : place.detail.replace(/^an? /, "")].filter(Boolean).join(" \xB7 ");
   }
   function render() {
     list.replaceChildren();
@@ -10812,10 +12176,11 @@
       name.className = "pj-name";
       name.textContent = place.name;
       text.append(name);
-      if (place.detail && place.kind !== "landmark") {
+      const line = detailLine(place);
+      if (line) {
         const detail = document.createElement("div");
         detail.className = "pj-detail";
-        detail.textContent = place.detail;
+        detail.textContent = line;
         text.append(detail);
       }
       li.append(kind, text);
@@ -10939,17 +12304,24 @@
     render();
     dialog.showModal();
     input.focus();
-    void loadBoundaries(g).then(() => {
-      if (dialog?.open && input.value) update();
-    });
-    void loadAliases(g).then(() => {
-      if (dialog?.open && input.value) update();
-    });
-    void loadShops(g).then(() => {
-      if (dialog?.open && input.value) update();
-    });
-    if (namesAllowed(g)) void loadWater(g).then(() => {
-      if (dialog?.open && input.value) update();
+    void Promise.all([
+      loadBoundaries(g),
+      loadAliases(g),
+      ...namesAllowed(g) ? [loadWater(g)] : [],
+      loadFile(g, "search-places.json", (file) => {
+        catalogue = file;
+      }),
+      loadFile(g, SHOP_INDEX_PATH, (file) => {
+        shopIndex = file;
+      }),
+      loadFile(g, "shop-templates.json", (file) => {
+        tenants = file;
+      })
+    ]).then(() => {
+      listsReady = true;
+      if (!dialog?.open) return;
+      if (input.value) update();
+      else currentIndex(g);
     });
   }
   function otherDialogOpen() {
@@ -11054,18 +12426,18 @@
   var labelGrams = /* @__PURE__ */ new Map();
   var fullLengths = /* @__PURE__ */ new WeakMap();
   function labelSpoils(label, index2) {
-    let held = labelGrams.get(label);
-    if (!held) {
+    let held2 = labelGrams.get(label);
+    if (!held2) {
       const words2 = normaliseSpoilerName(label).split(" ").filter(Boolean), grams = [];
       for (let size = 1; size <= Math.min(SPOILER_MAX_WORDS, words2.length); size++)
         for (let start = 0; start + size <= words2.length; start++) grams.push(words2.slice(start, start + size).join(" "));
-      labelGrams.set(label, held = { words: words2, grams });
+      labelGrams.set(label, held2 = { words: words2, grams });
     }
-    for (const gram of held.grams) if (index2.names.has(gram)) return true;
+    for (const gram of held2.grams) if (index2.names.has(gram)) return true;
     if (index2.full && index2.full.size) {
       let lengths = fullLengths.get(index2.full);
       if (!lengths) fullLengths.set(index2.full, lengths = [...new Set([...index2.full].map((n) => n.length))].filter((n) => n >= SPOILER_MIN_LENGTH).sort((a, b) => a - b));
-      for (const word of held.words) {
+      for (const word of held2.words) {
         for (const n of lengths) {
           if (n >= word.length) break;
           if (index2.full.has(word.slice(0, n))) return true;
@@ -11277,8 +12649,8 @@
     return { x: cx, y: cy, dist: Math.hypot(px - cx, py - cy) };
   }
   function spanOf(index2, id) {
-    const cached3 = index2.spanCache[id];
-    if (cached3) return cached3;
+    const cached7 = index2.spanCache[id];
+    if (cached7) return cached7;
     const segIdx = index2.spanSeg[id], code = index2.spanPt[id], width = index2.widths[segIdx];
     let span;
     if (code >= 0) {
@@ -12380,24 +13752,24 @@
         if (!response.ok) throw new Error(`overview ${response.status}`);
         let bytes = new Uint8Array(await response.arrayBuffer());
         if (bytes[0] === 31 && bytes[1] === 139) {
-          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
-          bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+          const stream2 = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+          bytes = new Uint8Array(await new Response(stream2).arrayBuffer());
         }
         const file = JSON.parse(new TextDecoder().decode(bytes));
         const unit = file.unit;
         const packPolys = (polys) => {
           let points2 = 0, rings = 0;
-          for (const poly of polys) for (const ring of poly) {
+          for (const poly3 of polys) for (const ring of poly3) {
             points2 += ring.length >> 1;
             rings++;
           }
           const coords2 = new Float32Array(points2 * 2), ringStart = new Uint32Array(rings + 1), polyRing = new Uint32Array(polys.length + 1);
           const bbox2 = new Float32Array(polys.length * 4);
           let p2 = 0, r = 0;
-          polys.forEach((poly, i) => {
+          polys.forEach((poly3, i) => {
             polyRing[i] = r;
             let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
-            for (const ring of poly) {
+            for (const ring of poly3) {
               ringStart[r++] = p2;
               let x = 0, y = 0;
               for (let k = 0; k + 1 < ring.length; k += 2) {
@@ -12628,12 +14000,12 @@
      * transform carries the device pixel ratio). The rect's shorter side is the
      * diameter; the radar is centred in it.
      */
-    draw(ctx, rect, view, minRadiusM) {
+    draw(ctx, rect3, view, minRadiusM) {
       const started = performance.now();
       const dpr = ctx.getTransform().a || 1;
-      const diameter = Math.min(rect.width, rect.height);
+      const diameter = Math.min(rect3.width, rect3.height);
       const R = diameter / 2;
-      const cx = rect.x + rect.width / 2, cy = rect.y + rect.height / 2;
+      const cx = rect3.x + rect3.width / 2, cy = rect3.y + rect3.height / 2;
       const inner = R - 3;
       const scale = inner / view.radiusM;
       this.ensureScale(inner / minRadiusM, dpr);
@@ -13269,9 +14641,9 @@
     }
     /** Logical canvas coordinates shared by mouse, pointer, and touch input. */
     _eventPoint(event) {
-      const rect = this.canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return { x: 0, y: 0 };
-      return { x: (event.clientX - rect.left) * CANVAS_W / rect.width, y: (event.clientY - rect.top) * CANVAS_H / rect.height };
+      const rect3 = this.canvas.getBoundingClientRect();
+      if (!rect3.width || !rect3.height) return { x: 0, y: 0 };
+      return { x: (event.clientX - rect3.left) * CANVAS_W / rect3.width, y: (event.clientY - rect3.top) * CANVAS_H / rect3.height };
     }
     // ---- Start-of-ride orientation flight ----
     /** Open the ride on an overview of start and destination, then fly down.
@@ -13312,7 +14684,7 @@
       const previous = { introOverview: this.camera.introOverview, rotation: this.camera.rotation };
       this.camera.introOverview = 1;
       this.camera.rotation = 0;
-      for (let round = 0; round < 2; round++) {
+      for (let round3 = 0; round3 < 2; round3++) {
         this._applyIntroCamera(from.x, from.y, from.zoom);
         this.vectorMap.sync(this.camera, this.osmLoader, this.canvas);
         this.vectorMap.setFerryTerminals?.(this.track, this.osmLoader);
@@ -14159,9 +15531,9 @@
       const kind = byFerry ? "ferry" : byBoat ? "boat" : byTransit ? "transit" : "bike";
       let vehicleBox = null;
       const meshBox = meshReady ? this.vectorMap.playerScreenBox?.(kind) ?? null : null;
-      const rect = meshBox ? this.canvas.getBoundingClientRect() : null;
-      if (meshBox && rect && rect.width > 0 && rect.height > 0) {
-        const sx = CANVAS_W / rect.width, sy = CANVAS_H / rect.height;
+      const rect3 = meshBox ? this.canvas.getBoundingClientRect() : null;
+      if (meshBox && rect3 && rect3.width > 0 && rect3.height > 0) {
+        const sx = CANVAS_W / rect3.width, sy = CANVAS_H / rect3.height;
         vehicleBox = { left: meshBox.left * sx, right: meshBox.right * sx, top: meshBox.top * sy, bottom: meshBox.bottom * sy };
       }
       if (!vehicleBox) {
@@ -14243,8 +15615,8 @@
           }
         });
         const self2 = this;
-        const held = (self2._freeRidePlaqueHold ||= new PlaqueNameHold(HOLD_METRES * PIXELS_PER_METER)).update(named, player.x, player.y);
-        visibleRouteName = held ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), held) : "";
+        const held2 = (self2._freeRidePlaqueHold ||= new PlaqueNameHold(HOLD_METRES * PIXELS_PER_METER)).update(named, player.x, player.y);
+        visibleRouteName = held2 ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), held2) : "";
       } else {
         const plaque = routePlaqueName({
           roadName: roadName || "",
@@ -14400,7 +15772,7 @@
         this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
         this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
       }
-      for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
+      for (const rect3 of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect3);
     }
     _clearRideHud() {
       if (!this._rideHudKey) return;
@@ -14480,13 +15852,13 @@
     _renderZoomBadge() {
       if (this._zoomBadgeTimer <= 0) return;
       const ctx = this.ctx;
-      const rect = this._hudRects().zoomBadge;
+      const rect3 = this._hudRects().zoomBadge;
       const surface = window.CanalRecallUi.hudSurface;
-      this.hud.paperCard(ctx, rect, { radius: 9 });
+      this.hud.paperCard(ctx, rect3, { radius: 9 });
       ctx.fillStyle = surface.inkMuted;
       ctx.font = `700 11px ${surface.fontMono}`;
       ctx.textAlign = "center";
-      ctx.fillText(zoomBadgeText(this.camera.zoom), rect.x + rect.width / 2, rect.y + 15);
+      ctx.fillText(zoomBadgeText(this.camera.zoom), rect3.x + rect3.width / 2, rect3.y + 15);
     }
     _renderRecenterButton() {
       if (Math.hypot(this.camera.panX, this.camera.panY) <= 40) {
@@ -14533,8 +15905,8 @@
     _renderMinimap() {
       if (this._radarAvailable()) this._renderRadar();
       else this.hud.drawCityOverview(this.ctx, this);
-      const rect = this._hudRects().minimap;
-      if (rect) this.hud.noteCard?.(rect);
+      const rect3 = this._hudRects().minimap;
+      if (rect3) this.hud.noteCard?.(rect3);
     }
     /** The riding radar: centred on the rider, turning with the main view. */
     _renderRadar() {
@@ -14564,18 +15936,18 @@
       this._radarAt = now;
       this._radarRadiusM = this._radarRadiusM == null ? target : this._radarRadiusM + (target - this._radarRadiusM) * Math.min(1, dt * 1.5);
       const source = this._liveRoutePath || this.routePath;
-      let cached3 = this._radarRoute;
-      if (source && (!cached3 || cached3.source !== source || cached3.offsetX !== loader._lastOffsetX || cached3.offsetY !== loader._lastOffsetY)) {
+      let cached7 = this._radarRoute;
+      if (source && (!cached7 || cached7.source !== source || cached7.offsetX !== loader._lastOffsetX || cached7.offsetY !== loader._lastOffsetY)) {
         const flat = new Float32Array(source.length * 2);
         source.forEach((p, i) => {
           const [x, y] = local(p.x, p.y);
           flat[i * 2] = x;
           flat[i * 2 + 1] = y;
         });
-        cached3 = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
+        cached7 = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
         this._radarRouteIndex = 0;
       }
-      const route = this.routeOptions?.line !== false && source && cached3 ? cached3.local : null;
+      const route = this.routeOptions?.line !== false && source && cached7 ? cached7.local : null;
       if (route) this._radarRouteIndex = nearestRouteIndex(route, at, this._radarRouteIndex ?? 0);
       const finish = this.track.finishPoint;
       radar.draw(this.ctx, layout.minimap, {
@@ -14598,14 +15970,14 @@
     _renderControlsHint() {
       if (rideHudOn() || this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
       const ctx = this.ctx;
-      const rect = this._hudRects().controlsHint;
+      const rect3 = this._hudRects().controlsHint;
       const surface = window.CanalRecallUi.hudSurface;
       const text = t("ride.controlsHint");
       ctx.save();
       ctx.globalAlpha = Math.min(1, CONTROLS_HINT_DURATION - this.raceTime);
       ctx.font = `600 11px ${surface.fontMono}`;
       const width = Math.min(ctx.measureText(text).width + 24, CANVAS_W - 16);
-      const plate = { x: Math.round(rect.x + rect.width / 2 - width / 2), y: rect.y - 6, width, height: 22 };
+      const plate = { x: Math.round(rect3.x + rect3.width / 2 - width / 2), y: rect3.y - 6, width, height: 22 };
       this.hud.paperCard(ctx, plate, { radius: 9 });
       ctx.fillStyle = surface.inkMuted;
       ctx.textAlign = "center";
@@ -14663,7 +16035,7 @@
         rule: RULE2,
         good: GOOD,
         fontMono: surface.fontMono,
-        paper: (rect) => this.hud.paperCard(ctx, { x: rect.x, y: rect.y, width: rect.w, height: rect.h }, { solid: true, radius: 12 }),
+        paper: (rect3) => this.hud.paperCard(ctx, { x: rect3.x, y: rect3.y, width: rect3.w, height: rect3.h }, { solid: true, radius: 12 }),
         roundRect,
         doneId: copied ? "copy" : null,
         mouse: compact ? null : this.hud.hoverPoint
@@ -14732,7 +16104,7 @@
       const card = typeof document === "undefined" ? null : document.getElementById("arrival-card");
       if (!card || !this.canvas) return;
       const canvasRect = this.canvas.getBoundingClientRect();
-      const toCanvas = (rect) => domToCanvasBounds(rect, canvasRect, CANVAS_W, CANVAS_H);
+      const toCanvas = (rect3) => domToCanvasBounds(rect3, canvasRect, CANVAS_W, CANVAS_H);
       this._finishCardBounds = toCanvas(card.getBoundingClientRect());
       const buttons = [];
       card.querySelectorAll("[data-arrival-action]").forEach((button) => {
@@ -15024,14 +16396,14 @@
           const stampCard = passportFresh.length > 0;
           for (const sentence2 of [story.headline, story.detail, stampCard ? null : story.passport, story.streak, story.guestTease]) {
             if (!sentence2) continue;
-            const room2 = lineBudget - storyLines.length;
-            if (!storyLines.length && wrapText(ctx, sentence2, innerW, 2).length > room2 && sentence2.includes(" \xB7 ")) {
-              storyLines.push(...wrapText(ctx, sentence2.split(" \xB7 ")[0], innerW, room2));
+            const room4 = lineBudget - storyLines.length;
+            if (!storyLines.length && wrapText(ctx, sentence2, innerW, 2).length > room4 && sentence2.includes(" \xB7 ")) {
+              storyLines.push(...wrapText(ctx, sentence2.split(" \xB7 ")[0], innerW, room4));
               if (storyLines.length >= lineBudget) break;
               continue;
             }
-            const wrapped = wrapText(ctx, sentence2, innerW, Math.min(2, room2));
-            if (!storyLines.length || wrapText(ctx, sentence2, innerW, 2).length <= room2) storyLines.push(...wrapped);
+            const wrapped = wrapText(ctx, sentence2, innerW, Math.min(2, room4));
+            if (!storyLines.length || wrapText(ctx, sentence2, innerW, 2).length <= room4) storyLines.push(...wrapped);
             if (storyLines.length >= lineBudget) break;
           }
           const knowledgeH = (knowledgeStacked ? 34 : 18) + (fresh.length ? 18 : 0) + storyLines.length * 16 + 10;
@@ -15065,9 +16437,9 @@
             }
           } });
           if (stampCard) {
-            let held = { earned: 0, total: 0 };
+            let held2 = { earned: 0, total: 0 };
             try {
-              held = stampCount(localStorage);
+              held2 = stampCount(localStorage);
             } catch {
             }
             blocks2.push({ height: ARRIVAL_STAMP_HEIGHT + 12, rule: true, draw: (top) => {
@@ -15079,8 +16451,8 @@
                 width: innerW,
                 fontMono: window.CanalRecallUi.hudSurface.fontMono,
                 more: passportFresh.length - 1,
-                held: held.earned,
-                total: held.total
+                held: held2.earned,
+                total: held2.total
               });
             } });
           }
@@ -15216,7 +16588,7 @@
       };
       const MARGIN = 16;
       const bottomReserve = compact ? 76 : MARGIN;
-      const room = CANVAS_H - MARGIN - bottomReserve;
+      const room3 = CANVAS_H - MARGIN - bottomReserve;
       const spacing = (level2) => ({
         GAP: [16, 12, 10, 8][level2],
         PAD_TOP: [30, 24, 20, 18][level2],
@@ -15233,19 +16605,19 @@
         return height;
       };
       let cardH = measureCard(0, blocks);
-      while (cardH > room && level < 3) {
+      while (cardH > room3 && level < 3) {
         level += 1;
         blocks = buildBlocks(level);
         cardH = measureCard(level, blocks);
       }
       const { GAP: GAP2, PAD_TOP } = spacing(level);
       const leadFor = (block, index2) => index2 === 0 ? 0 : block.rule ? GAP2 * 2 : GAP2;
-      let scale = Math.min(1, room / cardH);
+      let scale = Math.min(1, room3 / cardH);
       for (let pass = 0; compact && scale < 1 && touchButtonH * scale < 44 && pass < 4; pass++) {
         touchButtonH = Math.ceil(44 / scale * 4) / 4;
         blocks = buildBlocks(level);
         cardH = measureCard(level, blocks);
-        scale = Math.min(1, room / cardH);
+        scale = Math.min(1, room3 / cardH);
       }
       const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(
         Math.round((CANVAS_H - cardH) / 2),
@@ -15286,8 +16658,8 @@
     /** The ARRIVED card's text for this arrival (finishBlurb.ts): chosen once per route, since the card redraws every
      *  frame, and the chosen fact committed then so the next card tells another. */
     _finishBlurbText(landmark) {
-      const cached3 = this._finishBlurb;
-      if (cached3 && cached3.route === this.routeTo && cached3.id === landmark.id) return cached3.text;
+      const cached7 = this._finishBlurb;
+      if (cached7 && cached7.route === this.routeTo && cached7.id === landmark.id) return cached7.text;
       const chosen = finishBlurb(landmark, this._facts, this._factRotation, `A place to remember on your ${this._cityDisplayName()} map.`);
       if (chosen.choice) this._factRotation = commitShownFact(typeof localStorage === "undefined" ? null : localStorage, this._factRotation, chosen.choice);
       this._finishBlurb = { route: this.routeTo, id: landmark.id, text: chosen.text };
@@ -15301,10 +16673,10 @@
       if (exactId) return this.landmarks.find((landmark) => landmark.id === exactId) ?? null;
       if (this.routeTo.tourStop) return null;
       const wanted = this._normaliseCanalName(this.routeTo.name);
-      const byName2 = this.landmarks.find(
+      const byName = this.landmarks.find(
         (landmark) => this._normaliseCanalName(landmark.name) === wanted
       );
-      if (byName2) return byName2;
+      if (byName) return byName;
       if (!this.track) return null;
       let nearest = null;
       let nearestDistance = 220;

@@ -840,6 +840,7 @@ export {
   pointInGeocodeViewbox,
   resolveGpsOrigin,
 } from './gpsOrigin.ts';
+export { standInFront, lookAngle } from './jumpStand';
 export { quickStartPatch } from './teachFirst.ts';
 export { FREE_RIDE_START_ROTATION, freeRideGpsStart, nextFreeRideStart } from './freeRideStart.ts';
 
