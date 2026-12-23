@@ -2,6 +2,71 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "Plants and benches on eight more streets",
+      "text": "The Tichelstraat, the Palestrinastraat, the Kwakersstraat, the Bloemstraat and four side streets in the Jordaan have the shrubs, climbers, pots and benches seen on the street photos, about 240 in all. Hedges and shrubs have fuller, finer leaves, and plants no longer stand in front of a house's door.",
+      "where": [
+        4.8807695,
+        52.379043
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-plants-tichelstraat-before.jpg",
+          "alt": "Tichelstraat before: bare walls on both sides",
+          "caption": "Tichelstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.55,
+              0.45,
+              0.44
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-tichelstraat-after.jpg",
+          "alt": "The same street with shrubs and climbers along the walls",
+          "caption": "Tichelstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-kwakersstraat-before.jpg",
+          "alt": "Kwakersstraat before: a bare row of houses",
+          "caption": "Kwakersstraat — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.35,
+              0.53,
+              0.37
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-kwakersstraat-after.jpg",
+          "alt": "The same houses with climbing roses and shrubs between the doors",
+          "caption": "Kwakersstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-schellingwouderdijk-before.jpg",
+          "alt": "Schellingwouderdijk before: hedges with a few large leaves on a flat green box",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              0.56,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-schellingwouderdijk-after.jpg",
+          "alt": "The same hedges covered in small leaves",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Cobbles where the city has cobbles",
       "text": "The Dam, the Spui, the Westermarkt and nearly all of IJburg's streets are cobbled now, and squares like the Johan Cruijff Boulevard have their big concrete slabs. They were all drawn as plain brick or tiles. The city's register says where the stone lies; 190 of the streets were checked by eye on photos. Brick streets that are clearly red or clearly grey-brown on the aerial photo lean that way too.",
