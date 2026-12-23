@@ -106,13 +106,13 @@ export function buildRevaleiland187(_w: number, _d: number, b: BuildingTools) {
   const F = front(at, W3, S0);
   V.forEach((p, k) => p.forEach(t => {
     const v: [number, number][] = [[t - 1.42, 0], [t - 1.42, 0.12], [t, 1.15], [t + 1.42, 0.12], [t + 1.42, 0]];
-    if (k !== 1) prow(b, F, v, 3.35, 10.3, 'brick', {glaze: [[4.5, 6.3], [7.75, 9.6]], g: {surround: undefined, edge: 0.24, depth: 0.12}, margin: 0.1});
+    if (k !== 1) prow(b, F, v, 3.35, 10.3, 'brick', {glaze: [[4.5, 6.3], [7.75, 9.6]], g: {frame: 'white', edge: 0.24, depth: 0.12}, margin: 0.1});
     for (const y of [logY[2][0], 14.9]) prow(b, F, v, y - (y < 12 && k !== 1 ? 0.25 : 0.75), y, 'brick', {rail: k === 2 ? 'glass' : 'solid', railC: 'concrete', railH: 0.85});
   }));
   for (const t of V) { const m = (t[0] + t[1]) / 2; prow(b, F, [[m - 0.05, 0], [m - 0.05, 0.16], [m + 0.05, 0.16], [m + 0.05, 0]], 0, 17.9, 'bronze'); }
   // the bay towers and the shafts over the roof
   const SF = front(at, S2, E), NF = front(at, M1, W0), nf = front(at, N, M);
-  const bay = storeys(4.35, 6.75, STEP, 4), tall = {glaze: bay, g: {edge: 0.12, bars: [0.28]}, margin: 0.12};
+  const bay = storeys(4.35, 6.75, STEP, 4), tall = {glaze: bay, g: {frame: 'white' as const, edge: 0.12, bars: [0.28]}, margin: 0.12};
   prow(b, SF, [[14.02, 0], [14.02, 0.72], [15.86, 1.46], [17.68, 0.73], [17.68, 0]], 3.2, 19.5, 'brick', {...tall});
   prow(b, NF, [[31.4, 0], [31.4, 0.5], [33.2, 1.47], [35, 0.75], [35.4, 0]], 3.2, 19.5, 'brick', {...tall});
   const cap = (Fr: typeof SF, t0: number, t1: number) => { prow(b, Fr, [[t0, -3], [t0, 0], [t1, 0], [t1, -3]], TOP, 19.5, 'brick', {top: 'slate'}); prow(b, Fr, [[t1, -3], [t0, -3]], TOP, 19.5, 'brick'); };

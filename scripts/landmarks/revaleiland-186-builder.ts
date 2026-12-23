@@ -36,7 +36,7 @@ const FRONTS: Spec[] = [
     ground: [...pui([[2.4, 1.9], [5.7, 1.5]]), door(9.4, 'glass'), door(11.6, 'ochre'), door(13.1, 'red'), {t: 17.7, w: 6.6, y: [0.03, 2.35], kind: 'gate'}, ...gw([22.9, 26]), door(27.95, 'red'), door(30.4, 'ochre', 1.2), ...gw([32.6, 35.6]), door(37.8, 'slate'), ...gw([39.7, 42.5]), door(44.2, 'slate'), door(45.7, 'red'), door(47.4, 'ochre', 1.2), door(49.6, 'glass', 1), door(51.4, 'slate'), ...gw([54.9, 56.4], 0.85)]},
   {a: n1, z: W, ia: iN, iz: iW, bays: [], twins: [29.2, 32.5], foot: [[99, 'red']],
     all: [[19.2, 1], [22, 1.9], [24.7, 1.9], [27.6, 0.8], [34.3, 0.9], [37.4, 1.9], [40.3, 2], [43.1, 0.9]], one: [[6.4, 2], [11.7, 1.9], [50.7, 1.4], [56.2, 1.7], [58.5, 0.9], [60.8, 1.9]], two: [[4, 2.2], [8.3, 3], [54.7, 3], [60, 4]],
-    log: [[8.7, 2.3, 'one', 8.7], [14.2, 2.2, 'one', 14.2], [12.9, 4.4, 'two', 14.2], [17.3, 2.4, 'all', 17.3], [45.1, 2.3, 'all', 45.1], [48.6, 2.4, 'one', 48.6], [49.4, 4.2, 'two', 48.6], [53.9, 2.1, 'one', 53.9]],
+    log: [[8.7, 2.3, 'one', 8.7], [14.2, 2.4, 'one', 14.2], [12.9, 4.4, 'two', 14.2], [17.3, 2.4, 'all', 17.3], [45.1, 2.3, 'all', 45.1], [48.6, 2.4, 'one', 48.6], [49.4, 4.2, 'two', 48.6], [53.9, 2.1, 'one', 53.9]],
     blocks: [[0, 9.4, 'plain', 1], [22.3, 39.7, 'ribs'], [51.9, 99, 'plain']], top: [...w2([[3.3, 3], [54.7, 3], [60, 4]], [TW]), ...slits(24.2, 3), ...slits(34.9, 4)],
     ground: [...gw([2.2, 3.9, 6, 7.5], 0.85), door(9.1, 'slate'), ...gw([11.3, 12.9], 0.85), door(14.5, 'slate'), door(16.5, 'slate'), ...gw([18.3, 20.7]), door(22.7, 'slate'), ...gw([24.9, 27.4]), door(30.1, 'ochre', 1.2), door(32.6, 'red'), ...gw([34.4, 37.7]), door(39.7, 'slate'), ...gw([41.6, 44.2]), door(46.2, 'slate'), door(48, 'slate'), ...gw([49.5, 51.1], 0.85), door(53.2, 'slate'), ...gw([54.7, 56.3, 58.5, 60.2, 62], 0.85)]},
   {a: W, z: S0, ia: iW, iz: iS, bays: [], twins: [27.8, 30.95], foot: [[51.1, 'red'], [99, 'shop']],
@@ -60,7 +60,7 @@ export function buildRevaleiland186(_w: number, _d: number, b: BuildingTools) {
   for (const s of FRONTS) {
     const L = Lof(s.a, s.z), low = lowOf(s, L), F = front(at, s.a, s.z), foot = s.foot.map(([t, k], i) => ({t0: i ? s.foot[i - 1][0] : 0, t1: Math.min(t, L), k})).filter(f => f.t1 > f.t0);
     buildMass(b, at, {ring: [...foot.map(f => on(s.a, s.z, f.t0)), s.z, s.iz, s.ia], top: SET, c: 'brick', walls: [
-      ...foot.map(f => slice(low, f.t0, f.t1, f.k === 'red' ? {base: [0.85, 'greyBrick']} : f.k === 'dark' ? {base: [4.3, 'greyBrick']} : {base: [3.4, 'white'], zones: [[3.4, 4.3, 'greyBrick']]})), 'none', {d: court(Lof(s.iz, s.ia), 0), from: 3.4}, 'none']});
+      ...foot.map(f => slice(low, f.t0, f.t1, f.k === 'red' ? {base: [0.85, 'greyBrick']} : f.k === 'dark' ? {base: [4.3, 'greyBrick']} : {base: [3.4, 'sandstone'], zones: [[3.4, 4.3, 'greyBrick']]})), 'none', {d: court(Lof(s.iz, s.ia), 0), from: 3.4}, 'none']});
     // the top storey: blocks to the front, terraces between them
     const ring: P2[] = [], walls: MassWall[] = [], T = D(s.top), blocks = s.blocks.map(([a, z, ...r]) => [a, Math.min(z, L), ...r] as Spec['blocks'][number]);
     blocks.forEach(([a, z], i) => {
@@ -83,7 +83,7 @@ export function buildRevaleiland186(_w: number, _d: number, b: BuildingTools) {
     // glass on the terrace parapets
     blocks.slice(1).forEach(([a], i) => { const z0 = blocks[i][1] + (blocks[i][3] === 1 ? 2 : 0), a1 = a - (blocks[i + 1][3] === -1 ? 2 : 0); prow(b, F, [[z0, -0.3], [z0, -0.2], [a1, -0.2], [a1, -0.3]], SET, SET + 0.12, 'slate', {rail: 'glass', railC: 'slate', railH: 0.85}); });
     // glazed bays: singles on three storeys, the twins up to the shafts over the roof
-    const G3: [number, number][] = [[5.05, 6.95], [7.98, 9.9], [10.88, 12.85]], g = {edge: 0.1, cols: 2, bars: [0.4]};
+    const G3: [number, number][] = [[5.05, 6.95], [7.98, 9.9], [10.88, 12.85]], g = {frame: 'white' as const, edge: 0.1, cols: 2, bars: [0.4]};
     for (const [t, w] of s.bays) prow(b, F, [[t - w / 2, 0], [t - w / 2, 0.6], [t + w / 2, 0.6], [t + w / 2, 0]], 4, 13.4, 'brick', {glaze: G3, margin: 0.06, g});
     for (const t of s.twins) { const h = 1.18;
       prow(b, F, [[t - h, 0], [t - h, 0.62], [t + h, 0.62], [t + h, 0]], 4, TOP, 'brick', {glaze: [...G3, [14.75, 17.6]], margin: 0.06, g}); prow(b, F, [[t - 0.09, 0.62], [t - 0.09, 0.74], [t + 0.09, 0.74], [t + 0.09, 0.62]], 14.75, 18.3, 'stone');
@@ -94,10 +94,10 @@ export function buildRevaleiland186(_w: number, _d: number, b: BuildingTools) {
   // the rounded north and south corners, one window a storey
   const corner = (pts: P2[], inner: P2, k: number, foot: Partial<Design>, rows: [number, number][]) => { for (const [y0, y1] of [[0, SET], [SET - 0.01, TOP]]) buildMass(b, at, {ring: [...pts, inner], y0, top: y1, c: 'brick', walls: [...pts.slice(0, -1).map((p, i): MassWall => { const L = Lof(p, pts[i + 1]); return y0 ? {...D([]), coping: [0.14, 0.05, 'slate']} as Design : D([...(i === k ? grid([[L / 2, L - 0.3]], rows) : []), ...(foot.zones && L > 0.7 ? [{t: L / 2, w: L - 0.12, y: [0.45, 2.8] as [number, number], frame: 'bronze' as const}] : [])], {...foot, boxes: [...STRINGS, 13.75].map(y => [0, L, y, y + 0.11, 0.05, 'slate'] as [number, number, number, number, number, 'slate'])}); }), 'none', 'none']}); };
   corner([n0, [-243.1, 58.75], [-244.1, 58.85], n1], iN, 1, {base: [0.85, 'greyBrick']}, R23);
-  corner([S0, [-255.4, -26.88], [-254.2, -27], S1], iS, 1, {base: [3.4, 'white'], zones: [[3.4, 4.3, 'greyBrick']]}, R);
+  corner([S0, [-255.4, -26.88], [-254.2, -27], S1], iS, 1, {base: [3.4, 'sandstone'], zones: [[3.4, 4.3, 'greyBrick']]}, R);
   // the white window box round the north corner
   const e = (t: number, o: number) => on(E, N, t, o), n = (t: number, o: number) => on(N, W, t, o), LE = Lof(E, N), cx: P2 = [N[0] + 0.05, N[1] + 0.68];
-  buildMass(b, at, {ring: [e(LE - 2.9, -0.45), cx, n(6.2, -0.45), n(6.2, 0), n(1.2, 0), [-243.6, 58.6], e(LE - 1.2, 0), e(LE - 2.9, 0)], y0: 4.2, top: 7.25, c: 'white', roof: 'white', soffit: 'white', walls: [D([{t: 1.75, w: 2.4, y: [4.75, 6.8], cols: 2, bars: [0.33, 0.66]}], {wall: 'white'}), D([{t: 1, w: 0.9, y: [4.75, 6.8], bars: [0.33, 0.66]}, {t: 4.6, w: 2.9, y: [4.75, 6.8], cols: 3, bars: [0.33, 0.66]}], {wall: 'white'}), 'plain', 'none', 'none', 'none', 'none', 'none']});
+  buildMass(b, at, {ring: [e(LE - 3.15, -0.45), cx, n(6.2, -0.45), n(6.2, 0), n(1.2, 0), [-243.6, 58.6], e(LE - 1.2, 0), e(LE - 3.15, 0)], y0: 4.2, top: 7.25, c: 'sandstone', roof: 'sandstone', soffit: 'sandstone', walls: [D([{t: 1.8, w: 1.95, y: [4.95, 6.75], cols: 2, bars: [0.33, 0.66]}], {wall: 'sandstone'}), D([{t: 1, w: 0.9, y: [4.75, 6.8], bars: [0.33, 0.66]}, {t: 4.6, w: 2.9, y: [4.75, 6.8], cols: 3, bars: [0.33, 0.66]}], {wall: 'sandstone'}), 'plain', 'none', 'none', 'none', 'none', 'none']});
   buildMass(b, at, {ring: [iN, iW, iS, iE], top: 3.4, c: 'brick', roof: 'green', walls: ['none', 'none', 'none', 'none']});
   endParts(b);
 }
