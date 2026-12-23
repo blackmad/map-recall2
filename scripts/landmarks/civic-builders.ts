@@ -50,14 +50,5 @@ export function buildCivicLandmark(id:string,w:number,d:number,b:BuildingTools){
   // Simplified ridge beasts and lifted corner finials retain the roof silhouette
   // without copying decorative reference pixels or inventing unreadable text.
   for(const x of [-gate*.24,gate*.24]){add(new T.IcosahedronGeometry(.22,0),'gold',x,10.25,z-.27);box(x,10.15,z-.27,.12,.6,.12,'gold');}
- }else if(id==='haarlemmerpoort'){
-  // Open porticos on both sides, with inhabited side pavilions. No solid box
-  // through the central gate: the passage remains visibly open at street level.
-  const passage=w*.48,wing=(w-passage)/2;
-  for(const x of [-(passage+wing)/2,(passage+wing)/2]){box(x,0,0,wing*.98,10.7,d*.94,'stone');for(const z of [-(d*.47+.07),d*.47+.07]){multiWindow(x,1.6,z,2.1,3.4,z>0?0:Math.PI);multiWindow(x,6.6,z,2.1,1.6,z>0?0:Math.PI);}/* frame back 1 cm proud of the wing face (d*.47); at d*.48 it stood 12 cm off (geometry audit 2026-10-13) */box(x,10.7,0,wing+1,.55,d+.2,'stone');}
-  box(0,10.35,0,w+.2,1.4,d*.95,'stone');box(0,11.75,0,w+.6,.55,d+.4,'stone');box(0,12.3,0,passage+1.5,1.85,d*.81,'stone');box(0,14.15,0,passage+2,.2,d*.84,'slate');
-  for(const side of [-1,1]){const z=side*d*.42;for(const x of [-passage*.42,-passage*.15,passage*.15,passage*.42])column(x,.1,z,.52,10.25);for(let x=-w*.48;x<=w*.48;x+=.8)box(x,11.5,z+side*.85,.28,.5,.22,'stone');}
-  // Clock cartouches facing both approaches; inset dark circular dials.
-  for(const side of [-1,1]){const z=side*d*.491;box(0,12.2,z,4.4,1.8,.23,'stone');add(new T.CylinderGeometry(1.25,1.25,.15,20).rotateX(Math.PI/2),'stone',0,13.85,z);if(side>0)clock(0,13.85,z+.13,1.15);else{const g=new T.CylinderGeometry(.94,.94,.2,20).rotateX(Math.PI/2);add(g,'dark',0,13.85,z-.14);box(0,13.85,z-.28,.07,.75,.08,'gold');box(0,13.82,z-.29,.6,.07,.08,'gold');}}
  }else throw new Error(`No civic builder for ${id}`);
 }

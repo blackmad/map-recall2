@@ -1,11 +1,32 @@
 {
   "id": "eye-filmmuseum",
-  "countedBy": "pending blind count",
+  "countedBy": "EYE rebuild 2026-12-22 from TMX7316010203-001587_pano_0000_002488",
   "facades": [
     {
       "name": "water side",
       "bearing": 227.5,
-      "photo": "artifacts/landmark-lanes/eye-filmmuseum/ref-b.jpg"
+      "photo": "TMX7316010203-001587_pano_0000_002488 (2020-01-23)",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-001587_pano_0000_002488: the ground-floor glass west of the green panes is one band, cut by the dark frames of two entrances",
+          "openings": [
+            {
+              "kind": "glass-band-west",
+              "w": 10.8
+            },
+            {
+              "kind": "glass-between-entrances",
+              "w": 4.9
+            },
+            {
+              "kind": "glass-band-east",
+              "w": 9.8
+            }
+          ]
+        }
+      ]
     }
   ]
 }

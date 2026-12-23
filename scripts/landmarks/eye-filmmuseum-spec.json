@@ -1,6 +1,620 @@
 {
-  "id": "eye-filmmuseum",
-  "note": "Audit thresholds for the EYE GLB (scripts/audit-glb-quality.ts reads <id>-spec.json); the builder's own data is eye-spec.json / eye-footprint.json.",
-  "belowGroundMetres": -0.65,
-  "belowGroundEvidence": "The game seats a landmark on the lowest relief within 3 m of its anchor (0.11 m scene here); the AHN relief along the EYE's west end is 0.27-0.28 m lower (-0.16 m at native (-50,0) and (-30,30)), so the walls continue 0.6 m below y = 0 instead of hanging over the lawn (feedback d1423818, 'floating wall on the left')."
+ "id": "eye-filmmuseum",
+ "note": "Audit thresholds for the EYE GLB (scripts/audit-glb-quality.ts reads <id>-spec.json); the builder's own data is eye-spec.json / eye-footprint.json.",
+ "belowGroundMetres": -0.65,
+ "belowGroundEvidence": "The game seats a landmark on the lowest relief within 3 m of its anchor (0.11 m scene here); the AHN relief along the EYE's west end is 0.27-0.28 m lower (-0.16 m at native (-50,0) and (-30,30)), so the walls continue 0.6 m below y = 0 instead of hanging over the lawn (feedback d1423818, 'floating wall on the left').",
+ "throughPassages": [
+  {
+   "axisBearing": 0,
+   "corridor": [
+    [
+     -58,
+     -45
+    ],
+    [
+     -20,
+     -46
+    ],
+    [
+     -4,
+     -19
+    ],
+    [
+     -17,
+     -16
+    ],
+    [
+     -28,
+     -28.8
+    ],
+    [
+     -46,
+     -27.9
+    ],
+    [
+     -44.5,
+     -3
+    ],
+    [
+     -53,
+     -3
+    ]
+   ],
+   "evidence": "Open delivery yard under the north and west overhang; the shell's lower edge is 7-8 m up and the service core stands 12-15 m back (recording_2024-10-21_08-31-01_01937, _01942)"
+  },
+  {
+   "axisBearing": 30,
+   "corridor": [
+    [
+     -58,
+     -45
+    ],
+    [
+     -20,
+     -46
+    ],
+    [
+     -4,
+     -19
+    ],
+    [
+     -17,
+     -16
+    ],
+    [
+     -28,
+     -28.8
+    ],
+    [
+     -46,
+     -27.9
+    ],
+    [
+     -44.5,
+     -3
+    ],
+    [
+     -53,
+     -3
+    ]
+   ],
+   "evidence": "Open delivery yard under the north and west overhang; the shell's lower edge is 7-8 m up and the service core stands 12-15 m back (recording_2024-10-21_08-31-01_01937, _01942)"
+  },
+  {
+   "axisBearing": 60,
+   "corridor": [
+    [
+     -58,
+     -45
+    ],
+    [
+     -20,
+     -46
+    ],
+    [
+     -4,
+     -19
+    ],
+    [
+     -17,
+     -16
+    ],
+    [
+     -28,
+     -28.8
+    ],
+    [
+     -46,
+     -27.9
+    ],
+    [
+     -44.5,
+     -3
+    ],
+    [
+     -53,
+     -3
+    ]
+   ],
+   "evidence": "Open delivery yard under the north and west overhang; the shell's lower edge is 7-8 m up and the service core stands 12-15 m back (recording_2024-10-21_08-31-01_01937, _01942)"
+  },
+  {
+   "axisBearing": 90,
+   "corridor": [
+    [
+     -58,
+     -45
+    ],
+    [
+     -20,
+     -46
+    ],
+    [
+     -4,
+     -19
+    ],
+    [
+     -17,
+     -16
+    ],
+    [
+     -28,
+     -28.8
+    ],
+    [
+     -46,
+     -27.9
+    ],
+    [
+     -44.5,
+     -3
+    ],
+    [
+     -53,
+     -3
+    ]
+   ],
+   "evidence": "Open delivery yard under the north and west overhang; the shell's lower edge is 7-8 m up and the service core stands 12-15 m back (recording_2024-10-21_08-31-01_01937, _01942)"
+  },
+  {
+   "axisBearing": 120,
+   "corridor": [
+    [
+     -58,
+     -45
+    ],
+    [
+     -20,
+     -46
+    ],
+    [
+     -4,
+     -19
+    ],
+    [
+     -17,
+     -16
+    ],
+    [
+     -28,
+     -28.8
+    ],
+    [
+     -46,
+     -27.9
+    ],
+    [
+     -44.5,
+     -3
+    ],
+    [
+     -53,
+     -3
+    ]
+   ],
+   "evidence": "Open delivery yard under the north and west overhang; the shell's lower edge is 7-8 m up and the service core stands 12-15 m back (recording_2024-10-21_08-31-01_01937, _01942)"
+  },
+  {
+   "axisBearing": 150,
+   "corridor": [
+    [
+     -58,
+     -45
+    ],
+    [
+     -20,
+     -46
+    ],
+    [
+     -4,
+     -19
+    ],
+    [
+     -17,
+     -16
+    ],
+    [
+     -28,
+     -28.8
+    ],
+    [
+     -46,
+     -27.9
+    ],
+    [
+     -44.5,
+     -3
+    ],
+    [
+     -53,
+     -3
+    ]
+   ],
+   "evidence": "Open delivery yard under the north and west overhang; the shell's lower edge is 7-8 m up and the service core stands 12-15 m back (recording_2024-10-21_08-31-01_01937, _01942)"
+  },
+  {
+   "axisBearing": 0,
+   "corridor": [
+    [
+     -4,
+     -21
+    ],
+    [
+     58,
+     8
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     22,
+     4.5
+    ],
+    [
+     -1,
+     -8
+    ]
+   ],
+   "evidence": "The prow hangs 9-15 m over the open forecourt; the entrance glass stands 25 m back (recording_2024-10-21_08-31-01_01968, _01973, _01977)"
+  },
+  {
+   "axisBearing": 30,
+   "corridor": [
+    [
+     -4,
+     -21
+    ],
+    [
+     58,
+     8
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     22,
+     4.5
+    ],
+    [
+     -1,
+     -8
+    ]
+   ],
+   "evidence": "The prow hangs 9-15 m over the open forecourt; the entrance glass stands 25 m back (recording_2024-10-21_08-31-01_01968, _01973, _01977)"
+  },
+  {
+   "axisBearing": 60,
+   "corridor": [
+    [
+     -4,
+     -21
+    ],
+    [
+     58,
+     8
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     22,
+     4.5
+    ],
+    [
+     -1,
+     -8
+    ]
+   ],
+   "evidence": "The prow hangs 9-15 m over the open forecourt; the entrance glass stands 25 m back (recording_2024-10-21_08-31-01_01968, _01973, _01977)"
+  },
+  {
+   "axisBearing": 90,
+   "corridor": [
+    [
+     -4,
+     -21
+    ],
+    [
+     58,
+     8
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     22,
+     4.5
+    ],
+    [
+     -1,
+     -8
+    ]
+   ],
+   "evidence": "The prow hangs 9-15 m over the open forecourt; the entrance glass stands 25 m back (recording_2024-10-21_08-31-01_01968, _01973, _01977)"
+  },
+  {
+   "axisBearing": 120,
+   "corridor": [
+    [
+     -4,
+     -21
+    ],
+    [
+     58,
+     8
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     22,
+     4.5
+    ],
+    [
+     -1,
+     -8
+    ]
+   ],
+   "evidence": "The prow hangs 9-15 m over the open forecourt; the entrance glass stands 25 m back (recording_2024-10-21_08-31-01_01968, _01973, _01977)"
+  },
+  {
+   "axisBearing": 150,
+   "corridor": [
+    [
+     -4,
+     -21
+    ],
+    [
+     58,
+     8
+    ],
+    [
+     58,
+     34
+    ],
+    [
+     26,
+     34
+    ],
+    [
+     22,
+     4.5
+    ],
+    [
+     -1,
+     -8
+    ]
+   ],
+   "evidence": "The prow hangs 9-15 m over the open forecourt; the entrance glass stands 25 m back (recording_2024-10-21_08-31-01_01968, _01973, _01977)"
+  },
+  {
+   "axisBearing": 0,
+   "corridor": [
+    [
+     -53,
+     -3
+    ],
+    [
+     -44.4,
+     -3
+    ],
+    [
+     -43.6,
+     5.4
+    ],
+    [
+     -26.5,
+     25.1
+    ],
+    [
+     -20,
+     25.4
+    ],
+    [
+     -20,
+     28.5
+    ],
+    [
+     -43,
+     27
+    ]
+   ],
+   "evidence": "The balcony slab stands 1-4 m out over the quay in front of the ground-floor glass (TMX7316010203-001587_pano_0000_002488, recording_2024-10-21_08-31-01_02169)"
+  },
+  {
+   "axisBearing": 30,
+   "corridor": [
+    [
+     -53,
+     -3
+    ],
+    [
+     -44.4,
+     -3
+    ],
+    [
+     -43.6,
+     5.4
+    ],
+    [
+     -26.5,
+     25.1
+    ],
+    [
+     -20,
+     25.4
+    ],
+    [
+     -20,
+     28.5
+    ],
+    [
+     -43,
+     27
+    ]
+   ],
+   "evidence": "The balcony slab stands 1-4 m out over the quay in front of the ground-floor glass (TMX7316010203-001587_pano_0000_002488, recording_2024-10-21_08-31-01_02169)"
+  },
+  {
+   "axisBearing": 60,
+   "corridor": [
+    [
+     -53,
+     -3
+    ],
+    [
+     -44.4,
+     -3
+    ],
+    [
+     -43.6,
+     5.4
+    ],
+    [
+     -26.5,
+     25.1
+    ],
+    [
+     -20,
+     25.4
+    ],
+    [
+     -20,
+     28.5
+    ],
+    [
+     -43,
+     27
+    ]
+   ],
+   "evidence": "The balcony slab stands 1-4 m out over the quay in front of the ground-floor glass (TMX7316010203-001587_pano_0000_002488, recording_2024-10-21_08-31-01_02169)"
+  },
+  {
+   "axisBearing": 90,
+   "corridor": [
+    [
+     -53,
+     -3
+    ],
+    [
+     -44.4,
+     -3
+    ],
+    [
+     -43.6,
+     5.4
+    ],
+    [
+     -26.5,
+     25.1
+    ],
+    [
+     -20,
+     25.4
+    ],
+    [
+     -20,
+     28.5
+    ],
+    [
+     -43,
+     27
+    ]
+   ],
+   "evidence": "The balcony slab stands 1-4 m out over the quay in front of the ground-floor glass (TMX7316010203-001587_pano_0000_002488, recording_2024-10-21_08-31-01_02169)"
+  },
+  {
+   "axisBearing": 120,
+   "corridor": [
+    [
+     -53,
+     -3
+    ],
+    [
+     -44.4,
+     -3
+    ],
+    [
+     -43.6,
+     5.4
+    ],
+    [
+     -26.5,
+     25.1
+    ],
+    [
+     -20,
+     25.4
+    ],
+    [
+     -20,
+     28.5
+    ],
+    [
+     -43,
+     27
+    ]
+   ],
+   "evidence": "The balcony slab stands 1-4 m out over the quay in front of the ground-floor glass (TMX7316010203-001587_pano_0000_002488, recording_2024-10-21_08-31-01_02169)"
+  },
+  {
+   "axisBearing": 150,
+   "corridor": [
+    [
+     -53,
+     -3
+    ],
+    [
+     -44.4,
+     -3
+    ],
+    [
+     -43.6,
+     5.4
+    ],
+    [
+     -26.5,
+     25.1
+    ],
+    [
+     -20,
+     25.4
+    ],
+    [
+     -20,
+     28.5
+    ],
+    [
+     -43,
+     27
+    ]
+   ],
+   "evidence": "The balcony slab stands 1-4 m out over the quay in front of the ground-floor glass (TMX7316010203-001587_pano_0000_002488, recording_2024-10-21_08-31-01_02169)"
+  }
+ ]
 }

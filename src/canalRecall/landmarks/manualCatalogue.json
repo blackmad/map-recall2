@@ -158,26 +158,68 @@
       "w754324685",
       "w754324682",
       "w754324684",
-      "w754324679"
+      "w754324679",
+      "w754324681",
+      "w1230401241",
+      "w1230401242",
+      "NL.IMBAG.Pand.0363100012098679",
+      "NL.IMBAG.Pand.0363100012211564"
     ],
     "footprint": {
       "centre": [
-        4.881046973181264,
-        52.35839801249034
+        4.88105,
+        52.3584
       ],
-      "headingDegrees": 147.75744680394797,
-      "lengthMetres": 59.00779161686317,
-      "widthMetres": 52.127957130108186
+      "headingDegrees": 66,
+      "lengthMetres": 80,
+      "widthMetres": 105
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Van Gogh Museum",
       "author": "Map Recall",
       "sourceUrl": "https://www.vangoghmuseum.nl/nl/over/organisatie/het-gebouw",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+      "modifications": "Original texture-free geometry on the BAG outlines and 3DBAG heights: Rietveld's brick wings, entrance recess and gallery block, the glass office block and lantern, Kurokawa's oval wing and the glass entrance hall, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "spatialSuppression": false,
+    "surveyed": {
+      "anchor": [
+        4.88105,
+        52.3584
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012098679 and 0363100012211564 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.6 m NAP, podium 7.2 m, Van Baerlestraat wing 13 m, gallery block 21 m, glass block 18.9 m, lantern 24 m, oval 10.5-15 m) in native east/south metres. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2022-2025."
+    },
+    "bagYear": 1973,
+    "heightMetres": 26.5,
+    "galleryView": {
+      "theta": 0.9,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "brick": "#b1aa9d",
+      "stone": "#c3c6c3",
+      "pink": "#b8bbb9",
+      "copper": "#cdcfcb",
+      "white": "#ecebe4",
+      "dark": "#2c3133",
+      "slate": "#6b6d6c",
+      "concrete": "#b9bcba",
+      "greyBrick": "#838785",
+      "blue": "#1f2635",
+      "ochre": "#efb71f",
+      "green": "#93b3a6",
+      "red": "#8b9190",
+      "bronze": "#5f7d47",
+      "gold": "#2e3436",
+      "glass": "#64767a",
+      "canopyGlass": "#a9c6c8"
+    },
+    "materialOpacity": {
+      "canopyGlass": 0.42
     }
   },
   {
@@ -657,11 +699,38 @@
       "lengthMetres": 38.7,
       "widthMetres": 33.3
     },
+    "surveyed": {
+      "anchor": [
+        4.88449931907834,
+        52.38388108169651
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG outlines (CC0) in native east/south metres above the back street's pavement; fronts drawn from straightened Gemeente Amsterdam panoramas of December 2024 (CC BY 4.0), roofs and halls after 3DBAG (CC BY 4.0)"
+    },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "attribution": {
       "title": "The Movies",
-      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "modifications": "Texture-free reconstruction of the four fronts on the Haarlemmerdijk and the two on the back street, measured on Gemeente Amsterdam panoramas (CC BY 4.0), with BAG outlines and roofs simplified after 3DBAG (CC BY 4.0); the courtyard walls are plain"
+    },
+    "heightMetres": 14.9,
+    "materialOverrides": {
+      "brick": "#6b5347",
+      "greyBrick": "#574840",
+      "ochre": "#7a5a47",
+      "stone": "#e0dbc6",
+      "white": "#ebe8dc",
+      "bronze": "#a4583a",
+      "slate": "#5b5955",
+      "red": "#a62a22",
+      "copper": "#1e2022",
+      "green": "#1d3329",
+      "blue": "#45602f",
+      "pink": "#5d8ea8",
+      "gold": "#e2a94c",
+      "dark": "#24282a",
+      "glass": "#3d474e"
     },
     "bagYear": 1912,
     "spatialSuppression": false,
@@ -1634,28 +1703,49 @@
         4.9012522,
         52.369299500000004
       ],
-      "headingDegrees": 304.19839036962065,
-      "lengthMetres": 16.397795731819166,
-      "widthMetres": 17.55161456163473
+      "headingDegrees": 124.7,
+      "lengthMetres": 17.6,
+      "widthMetres": 17.4
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Rembrandt House",
       "author": "Map Recall",
       "sourceUrl": "https://www.rembrandthuis.nl/en/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour reconstruction guided by museum photographs and OpenStreetMap building geometry. Historic building only; adjoining museum extensions and neighboring houses retain their own geometry."
+      "modifications": "Texture-free reconstruction of the house of 1607 and the museum wing of 1998, measured on Gemeente Amsterdam panoramas (CC BY 4.0); roofs simplified after 3DBAG (CC BY 4.0)"
     },
     "surveyed": {
       "anchor": [
         4.9012522,
         52.369299500000004
       ],
-      "northOffsetDegrees": 214.19839036962065
+      "northOffsetDegrees": 0,
+      "source": "Two BAG pands (CC0) in native east/south metres above the pavement; both fronts drawn from straightened Gemeente Amsterdam panoramas of 8 January 2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
     },
     "spatialSuppression": false,
+    "heightMetres": 19.5,
+    "materialOverrides": {
+      "brick": "#6f6258",
+      "stone": "#d3cab8",
+      "sandstone": "#8d8375",
+      "white": "#d9cfba",
+      "red": "#b5472f",
+      "copper": "#c2502f",
+      "green": "#2b5846",
+      "slate": "#4b4947",
+      "greyBrick": "#74767a",
+      "concrete": "#7d7a73",
+      "pink": "#cfcad2",
+      "ochre": "#a9c6c0",
+      "bronze": "#4f9a90",
+      "blue": "#1f3a86",
+      "gold": "#c79a4a",
+      "dark": "#26282a",
+      "glass": "#3a444c"
+    },
     "bagYear": 1607
   },
   {
@@ -1829,15 +1919,59 @@
       "lengthMetres": 35.36444542075912,
       "widthMetres": 19.964773212277446
     },
+    "surveyed": {
+      "anchor": [
+        4.883079796368743,
+        52.384966999977514
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG outline (CC0) in native east/south metres above the pavement; four sides drawn from straightened Gemeente Amsterdam panoramas of 2021-2024 (CC BY 4.0), roof heights after 3DBAG (CC BY 4.0)"
+    },
+    "spatialSuppression": false,
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Haarlemmerpoort",
       "author": "Map Recall",
       "sourceUrl": "https://stadsherstel.nl/monumenten/haarlemmerpoort/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+      "modifications": "Texture-free reconstruction measured on Gemeente Amsterdam panoramas (CC BY 4.0) of all four sides, with BAG outline and 3DBAG heights (CC BY 4.0)"
+    },
+    "heightMetres": 14.9,
+    "throughPassages": [
+      {
+        "axisBearing": 133.0,
+        "corridor": [
+          [
+            3.53,
+            12.44
+          ],
+          [
+            13.21,
+            2.06
+          ],
+          [
+            -3.1,
+            -13.15
+          ],
+          [
+            -12.78,
+            -2.76
+          ]
+        ],
+        "evidence": "The open passage between the two pavilions, eight columns inside it: Gemeente Amsterdam panorama b_20241216_0911_Track51_Sphere_00047 (CC BY 4.0) looks right through it to the Westerpark."
+      }
+    ],
+    "materialOverrides": {
+      "ochre": "#d2c5a3",
+      "stone": "#a9a08c",
+      "sandstone": "#857c6a",
+      "green": "#2f2824",
+      "dark": "#2a2622",
+      "slate": "#6b6a66",
+      "gold": "#dcc27a",
+      "glass": "#39424a"
     },
     "bagYear": 1840
   },
@@ -4407,26 +4541,43 @@
         4.898971038437082,
         52.36568706873301
       ],
-      "headingDegrees": 163.11579731148294,
-      "lengthMetres": 25.94850886864895,
-      "widthMetres": 14.953045719179908
+      "headingDegrees": 163.4,
+      "lengthMetres": 28.4,
+      "widthMetres": 15.2
     },
     "surveyed": {
       "anchor": [
         4.898971038437082,
         52.36568706873301
       ],
-      "northOffsetDegrees": -16
+      "northOffsetDegrees": 0,
+      "source": "BAG outline (CC0) in native east/south metres above the pavement; front drawn from straightened Gemeente Amsterdam panoramas of December 2024 and January 2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": -89.11579731148294,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Willet-Holthuysen House",
       "author": "Map Recall",
       "sourceUrl": "https://www.amsterdammuseum.nl/en/tickets-and-visit/locations/huis-willet-holthuysen/3632",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly museum reconstruction from primary museum photographs and exact OSM/current PDOK BAG building outlines. Willet-Holthuysen’s open French garden and the Pipe Museum’s central courtyard notch are retained; adjacent canal houses are outside the model and suppression scope."
+      "modifications": "Texture-free reconstruction of the canal front measured on Gemeente Amsterdam panoramas (CC BY 4.0), with BAG outline and roofs simplified after 3DBAG (CC BY 4.0); the garden side is plain"
+    },
+    "heightMetres": 20.5,
+    "materialOverrides": {
+      "brick": "#7d6c5b",
+      "sandstone": "#aa9c80",
+      "stone": "#d2c8ae",
+      "white": "#e6e0cd",
+      "copper": "#22292a",
+      "green": "#1f2725",
+      "slate": "#55524f",
+      "greyBrick": "#8d8b83",
+      "red": "#c8391f",
+      "pink": "#b8285f",
+      "bronze": "#4f8a76",
+      "dark": "#24282a",
+      "glass": "#3a444c"
     },
     "bagYear": 1687
   },
@@ -4524,20 +4675,20 @@
         4.893568102495726,
         52.37212259797889
       ],
-      "headingDegrees": 102.7116791473693,
-      "lengthMetres": 26.57905429659337,
-      "widthMetres": 24.20944735155051
+      "headingDegrees": 102.7,
+      "lengthMetres": 26.8,
+      "widthMetres": 24.5
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 180.1196208526307,
+    "facingOffsetDegrees": 0,
     "spatialSuppression": false,
     "surveyed": {
       "anchor": [
         4.893404379268778,
         52.372135134784074
       ],
-      "northOffsetDegrees": 102.8313,
-      "source": "Current individual BAG polygon, actual street facade surveyed against OSM geometry. Primary facade photographs and AHN5/3DBAG heights above local terrain."
+      "northOffsetDegrees": 0,
+      "source": "BAG outline (CC0) in native east/south metres above the pavement; three street sides drawn from straightened Gemeente Amsterdam panoramas of 2019-2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
     },
     "attribution": {
       "title": "Scheltema / Rokin 9–15",
@@ -4545,7 +4696,21 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Rokin_9-15,_Asd_(01).jpg",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction; no imported meshes or photographic textures. Exact mapped parent retained with neighboring buildings excluded."
+      "modifications": "Texture-free reconstruction of the Rokin, lane and Nes sides measured on Gemeente Amsterdam panoramas (CC BY 4.0), with BAG outline and roofs simplified after 3DBAG (CC BY 4.0)"
+    },
+    "heightMetres": 25.1,
+    "materialOverrides": {
+      "brick": "#80574a",
+      "sandstone": "#a39272",
+      "stone": "#d6d2c8",
+      "white": "#dcd5c0",
+      "greyBrick": "#8b8a87",
+      "ochre": "#8f8063",
+      "copper": "#33363a",
+      "dark": "#23272a",
+      "slate": "#5a5653",
+      "blue": "#3c6f8f",
+      "glass": "#3a444c"
     },
     "bagYear": 1830
   },
@@ -4642,26 +4807,40 @@
         4.900947893723509,
         52.37012639422018
       ],
-      "headingDegrees": 72.79839529693228,
-      "lengthMetres": 21.772135341096394,
-      "widthMetres": 12.27648518938112
+      "headingDegrees": 72.8,
+      "lengthMetres": 21.8,
+      "widthMetres": 18.1
     },
     "surveyed": {
       "anchor": [
         4.900947893723509,
         52.37012639422018
       ],
-      "northOffsetDegrees": 78
+      "northOffsetDegrees": 0,
+      "source": "BAG outline (CC0) in native east/south metres above the pavement; front drawn from a straightened Gemeente Amsterdam panorama of 8 January 2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 95.20160470306772,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Huis De Pinto",
       "author": "Map Recall",
       "sourceUrl": "https://stadsherstel.nl/monumenten/huis-de-pinto/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction of the exact mapped museum/cultural-house building, cross-checked against current PDOK BAG. Pinto’s twin historic roofs remain behind the monumental parapet; the Tulip Museum occupies the actual combined 1927 Prinsengracht116–118 apartment/shop block with straight brick cornice. Neighboring buildings and any open rear spaces are retained."
+      "modifications": "Texture-free reconstruction measured on Gemeente Amsterdam panoramas (CC BY 4.0), with BAG outline and roofs simplified after 3DBAG (CC BY 4.0)"
+    },
+    "heightMetres": 15.5,
+    "materialOverrides": {
+      "ochre": "#d9d3ca",
+      "stone": "#e2ddd4",
+      "white": "#ece8e0",
+      "copper": "#26272a",
+      "green": "#1f2623",
+      "gold": "#c2a052",
+      "brick": "#6b5348",
+      "slate": "#474a50",
+      "red": "#a5623f",
+      "glass": "#3a444c"
     },
     "bagYear": 1680
   },
@@ -5685,9 +5864,26 @@
       "sourceUrl": "https://www.dmaa.at/work/eye-film-institute",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free folded-shell reconstruction. Current BAG parent scope, recorded lower-level outline and approximate roof heights constrain original rounded control points. White inclined panels, southern glass ribbon, recessed lower storey and eastern cantilever are interpreted from architect photographs and the supplied Warehouse viewer. Individual roof folds, glazing contours, mullion spacing and stairs remain approximations. No imported Warehouse or survey mesh geometry; no photo pixels. The extract teaching ID681957397 is retained only as teaching identity, not suppressed as a current OSM way: current OSM way681957397 is in another country. Only verified EYE parent/levels are suppressed; A’DAM, promenade and park remain separate."
+      "modifications": "Original reconstruction. Every shell corner, the balcony, glass fronts, ramp and stairs were measured by intersecting sight lines from City of Amsterdam panoramas (CC BY 4.0, 2020-2024); roof folds from 3DBAG LoD2.2; stair outline from OpenStreetMap. The panel joints follow the real pattern of rhombic panels but not its exact layout. No photo pixels, no imported mesh."
     },
-    "bagYear": 2011
+    "bagYear": 2011,
+    "materialOverrides": {
+      "white": "#e8ebe8",
+      "stone": "#a9b0ae",
+      "gold": "#28313a",
+      "green": "#4d6a66",
+      "copper": "#a9c8b4",
+      "pink": "#f2f6f5",
+      "concrete": "#8d9493",
+      "greyBrick": "#c9cecb",
+      "ochre": "#8a857b",
+      "bronze": "#77736a",
+      "glass": "#3f5a6b",
+      "canopyGlass": "#bcd8d4"
+    },
+    "materialOpacity": {
+      "canopyGlass": 0.35
+    }
   },
   {
     "id": "royal-theater-carre",
@@ -8018,6 +8214,23 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free hidden church and domestic Singel 452 frontage, sourced straight cornices, round-head tracery, open forecourt, iron rail and surveyed intersecting hipped roofs. No imported render meshes or photo pixels. Tiny reliefs and roof details simplified; source pack archived privately."
     },
+    "materialOverrides": {
+      "brick": "#66554a",
+      "stone": "#d6cdb8",
+      "greyBrick": "#8b8880",
+      "dark": "#23282a"
+    },
+    "detachedStructures": [
+      {
+        "box": [
+          -29.9,
+          27.2,
+          -17.8,
+          38.7
+        ],
+        "evidence": "The forecourt's iron fence with its lantern piers on the building line of the Herengracht, between numbers 429 and 433: Gemeente Amsterdam panorama b_20241203_0939_Track01_Sphere_00218 (CC BY 4.0), ends on the neighbours' BAG corners."
+      }
+    ],
     "bagYear": 1639
   },
   {
@@ -9169,6 +9382,11 @@
     "spatialSuppression": false,
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
+    "heightMetres": 44,
+    "materialOverrides": {
+      "brick": "#6a5344",
+      "greyBrick": "#67635a"
+    },
     "footprint": {
       "centre": [
         4.926172908055607,
@@ -9184,7 +9402,7 @@
         52.36680769280531
       ],
       "northOffsetDegrees": -5.2,
-      "source": "Current in-use BAG0363100012169758 rectangle, official Funenkade5 VBO0363010000641344. Author +X bearing84.8deg from BAG long edges. Gallery17.8m and sailspan26.6m from owner. Tower/cap heights photo-calibrated approximation; cap and stationary sails are a representative rotational state."
+      "source": "Current in-use BAG0363100012169758 rectangle, official Funenkade5 VBO0363010000641344. Author +X bearing84.8deg from BAG long edges. Gallery17.8m and sailspan26.6m from owner. Smock, gallery and cap measured on winter panoramas of January 2025; cap and sails stand as they did then."
     },
     "attribution": {
       "title": "De Gooyer",
@@ -15606,7 +15824,8 @@
       "white": "#d9d5c8",
       "frame": "#3c3a36",
       "copper": "#6aa38c",
-      "ochre": "#a9733f",
+      "ochre": "#d9c89a",
+      "red": "#a8402e",
       "bronze": "#4b4a42"
     },
     "attribution": {

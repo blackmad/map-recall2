@@ -770,6 +770,24 @@ ones stood, pediment and frieze, and every window of that front cut into the wal
 was wrong, but the fault is common: the triage of 22 December notes "no door where the photo shows one" on 189 of 1,562 custom models (120 landmarks, 58
 large ordinary buildings, 11 block faces). Those follow in their own change.
 
+## Eleven landmarks rebuilt from photos: Van Gogh Museum, EYE, De Gooyer, Rembrandt House and more (2026-12-23)
+Eleven well-known buildings from the 22 December triage, each measured on straightened Gemeente Amsterdam panoramas and compared in the game before and after.
+- **Van Gogh Museum, EYE:** taken over from branch `claude/project-thread-8v15la`, finished and checked.
+- **De Gooyer:** the smock was a round tower. It is now the thatched octagon on the square brick foot, with gallery, tail poles and sails. The far
+  models dropped the sails and lattice, so the mill has its own error limits in `landmarkLod.ts` (`LOD1_MAX_ERROR_BY_ID`, `LOD2_MAX_ERROR_M_BY_ID`).
+- **Sint Olofskapel:** both gates (1671), deep windows, buttresses and the lean-to houses. `hull()` in `shell-front-kit.ts` draws a closed solid from
+  its planes.
+- **Singelkerk:** three round-headed axes between two wings on the forecourt; Singel 452 with cut-in windows; the church's own strip beside it no longer
+  has loose parts. The forecourt fence stands on the building line of the Herengracht, not half way up the court (panorama
+  b_20241203_0939_Track01_Sphere_00218). It is declared in the spec as `detachedStructures`.
+- **Rembrandt House, Muntplein 1, Huis de Pinto, Haarlemmerpoort, Scheltema:** every opening is cut into its wall by the builder;
+  `haarlemmerpoort-wall-windows.json` is gone. Scheltema has all three streets (Rokin, the lane, Nes).
+- **Willet-Holthuysen:** canal front with stoop, balcony and banners. The garden side is read through the fence on the Amstelstraat, 50 m away.
+- **Colour slots:** the `accent` slot draws as coloured brick. Signs, iron, banners, posters and ivy take `paint`, grey stone takes `stone`.
+- **Far models:** a front of cut-in windows costs 16-20 KB at the default cap, and the set is at its average limit, so these have caps in
+  `LOD2_MAX_TRIANGLES_BY_ID`.
+- Counts that went down with them: window stickers (eight models, five of them to 0), openings off their wall, blank walls, two hidden houses. The Van
+  Gogh Museum's four plain walls are confirmed on photos in `blank-walls-confirmed.json`.
 ## Beurs van Berlage: the café tables no longer block the doors (2026-12-22)
 
 David's note 3fee40d1 ("floating tables, blocked doors"). The model had six table sets across the three porch doors (`beurs-berlage-front.ts`). There are
