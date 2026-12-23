@@ -171,8 +171,8 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
   for (const word of ENGLISH) expect(arrival, `arrival card: no "${word}"`).not.toContain(word);
   expect(joined).not.toMatch(/\bneighborhoods?\b|NEW STAMP|\bof 89\b|\bpoints\b|\bchain\b/);
   if (!phone) expect(arrival).toContain('Reeks beëindigen');
-  expect(arrival).toContain('REEKS');
-  expect(arrival).toEqual(expect.arrayContaining(['Punten', 'Tijd', 'Afstand', 'KENNIS VAN DE STAD']));
+  expect(arrival).toContain('Reeks');
+  expect(arrival).toEqual(expect.arrayContaining(['Punten', 'Tijd', 'Afstand', 'Kennis van de stad']));
   expect(joined).toMatch(/1 stop\s+·\s+1 naam\s+·\s+150 punten/);
   expect(joined).toContain('3 van 89 buurtstempels');
 
@@ -183,6 +183,6 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
   const card = await drawnText(page);
   await page.screenshot({ path: shot('06-run-card-nl') });
   for (const word of ENGLISH) expect(card, `run card: no "${word}"`).not.toContain(word);
-  expect(card).toEqual(expect.arrayContaining(['REEKS VOLTOOID', '1 stop', 'STOPS', 'Punten', 'Beste reeks', 'Namen', 'Nieuwe reeks']));
+  expect(card).toEqual(expect.arrayContaining(['Reeks voltooid', '1 stop', 'Stops', 'Punten', 'Beste reeks', 'Namen', 'Nieuwe reeks']));
   expect(card.join(' | ')).toMatch(/Eén stop .*1( \| | )naam op de kaart\./);
 });
