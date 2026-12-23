@@ -12531,6 +12531,16 @@
       "version": "0f2910e7a6c0567e",
       "dateSource": "asset-update"
     },
+    "stettineiland-north": {
+      "updatedAt": "2026-12-23T06:36:52.598Z",
+      "version": "fa34fc142bf1367d",
+      "dateSource": "asset-update"
+    },
+    "stettineiland-south": {
+      "updatedAt": "2026-12-23T06:37:04.350Z",
+      "version": "47a4c8efd142663c",
+      "dateSource": "asset-update"
+    },
     "straat-museum": {
       "updatedAt": "2026-12-07T18:48:27.000Z",
       "version": "b02a55431ed946bc",

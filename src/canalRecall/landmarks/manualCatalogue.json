@@ -315581,5 +315581,559 @@
     ]
    ]
   }
+ },
+ {
+  "id": "stettineiland-north",
+  "name": "Stettineiland, the northern row of water houses",
+  "modelUrl": "./models/stettineiland-north.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012252867",
+   "NL.IMBAG.Pand.0363100012252863",
+   "NL.IMBAG.Pand.0363100012252864",
+   "NL.IMBAG.Pand.0363100012252866"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87772594,
+    52.39331703
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 22.5,
+   "widthMetres": 24
+  },
+  "surveyed": {
+   "anchor": [
+    4.87772594,
+    52.39331703
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012252867 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002057_pano_0001_000077 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.1,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2021,
+  "materialOverrides": {
+   "frame": "#7d8482",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#45454a",
+   "bronze": "#7b858a",
+   "canopyGlass": "#b7c8cb",
+   "brick": "#b0503a",
+   "concrete": "#dfdbcf",
+   "white": "#ece8dd",
+   "red": "#a83029",
+   "blue": "#2b3850",
+   "stone": "#a9a59b"
+  },
+  "attribution": {
+   "title": "Stettineiland, the northern row of water houses",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002057_pano_0001_000077/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8776863,
+       52.3933869
+      ],
+      [
+       4.8776826,
+       52.3933895
+      ],
+      [
+       4.8775928,
+       52.393343
+      ],
+      [
+       4.8776767,
+       52.3932826
+      ],
+      [
+       4.8776923,
+       52.3932912
+      ],
+      [
+       4.8777217,
+       52.3932699
+      ],
+      [
+       4.8777799,
+       52.3933001
+      ],
+      [
+       4.8777773,
+       52.393302
+      ],
+      [
+       4.8777888,
+       52.3933079
+      ],
+      [
+       4.8777914,
+       52.393306
+      ],
+      [
+       4.8777954,
+       52.3933081
+      ],
+      [
+       4.8776863,
+       52.3933869
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8779449,
+       52.3934062
+      ],
+      [
+       4.8778685,
+       52.3934611
+      ],
+      [
+       4.8778641,
+       52.3934642
+      ],
+      [
+       4.877852,
+       52.3934729
+      ],
+      [
+       4.877794,
+       52.3934428
+      ],
+      [
+       4.8779031,
+       52.3933639
+      ],
+      [
+       4.8779072,
+       52.393366
+      ],
+      [
+       4.8779415,
+       52.3933839
+      ],
+      [
+       4.8779377,
+       52.3933868
+      ],
+      [
+       4.8779399,
+       52.3934037
+      ],
+      [
+       4.8779449,
+       52.3934062
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.877794,
+       52.3934428
+      ],
+      [
+       4.8777401,
+       52.3934148
+      ],
+      [
+       4.8778494,
+       52.393336
+      ],
+      [
+       4.8778535,
+       52.3933382
+      ],
+      [
+       4.8778953,
+       52.3933599
+      ],
+      [
+       4.8779031,
+       52.3933639
+      ],
+      [
+       4.877794,
+       52.3934428
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8777401,
+       52.3934148
+      ],
+      [
+       4.8777236,
+       52.3934062
+      ],
+      [
+       4.8777199,
+       52.3934088
+      ],
+      [
+       4.8776826,
+       52.3933895
+      ],
+      [
+       4.8776863,
+       52.3933869
+      ],
+      [
+       4.8777954,
+       52.3933081
+      ],
+      [
+       4.8777995,
+       52.3933102
+      ],
+      [
+       4.8778414,
+       52.3933319
+      ],
+      [
+       4.8778494,
+       52.393336
+      ],
+      [
+       4.8777401,
+       52.3934148
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "stettineiland-south",
+  "name": "Stettineiland, the southern row of water houses",
+  "modelUrl": "./models/stettineiland-south.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012252872",
+   "NL.IMBAG.Pand.0363100012252868",
+   "NL.IMBAG.Pand.0363100012252869",
+   "NL.IMBAG.Pand.0363100012252870",
+   "NL.IMBAG.Pand.0363100012252871",
+   "NL.IMBAG.Pand.0363100012252865"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87778115,
+    52.39313947
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 28.8,
+   "widthMetres": 31.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.87778115,
+    52.39313947
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012252872 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002057_pano_0001_000077 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.1,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2021,
+  "materialOverrides": {
+   "frame": "#7d8482",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#45454a",
+   "bronze": "#7b858a",
+   "canopyGlass": "#b7c8cb",
+   "brick": "#b0503a",
+   "concrete": "#dfdbcf",
+   "white": "#ece8dd",
+   "red": "#a83029",
+   "blue": "#2b3850",
+   "stone": "#a9a59b"
+  },
+  "attribution": {
+   "title": "Stettineiland, the southern row of water houses",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002057_pano_0001_000077/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8777831,
+       52.3931837
+      ],
+      [
+       4.8777789,
+       52.3931817
+      ],
+      [
+       4.8777815,
+       52.3931799
+      ],
+      [
+       4.8777699,
+       52.3931738
+      ],
+      [
+       4.8777672,
+       52.3931757
+      ],
+      [
+       4.877709,
+       52.3931456
+      ],
+      [
+       4.8777293,
+       52.3931307
+      ],
+      [
+       4.8777383,
+       52.3931242
+      ],
+      [
+       4.8777224,
+       52.393116
+      ],
+      [
+       4.8778063,
+       52.3930554
+      ],
+      [
+       4.8778959,
+       52.3931021
+      ],
+      [
+       4.877892,
+       52.3931049
+      ],
+      [
+       4.8777831,
+       52.3931837
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8780731,
+       52.3933136
+      ],
+      [
+       4.8780681,
+       52.3933111
+      ],
+      [
+       4.8780406,
+       52.3933125
+      ],
+      [
+       4.8780366,
+       52.3933155
+      ],
+      [
+       4.878002,
+       52.3932976
+      ],
+      [
+       4.8779981,
+       52.3932955
+      ],
+      [
+       4.8781076,
+       52.3932168
+      ],
+      [
+       4.8781655,
+       52.3932469
+      ],
+      [
+       4.8781543,
+       52.393255
+      ],
+      [
+       4.8781538,
+       52.3932554
+      ],
+      [
+       4.8781492,
+       52.3932587
+      ],
+      [
+       4.8780731,
+       52.3933136
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8779981,
+       52.3932955
+      ],
+      [
+       4.8779901,
+       52.3932914
+      ],
+      [
+       4.8779752,
+       52.3932836
+      ],
+      [
+       4.8779486,
+       52.3932698
+      ],
+      [
+       4.8779443,
+       52.3932676
+      ],
+      [
+       4.8780536,
+       52.3931888
+      ],
+      [
+       4.8781076,
+       52.3932168
+      ],
+      [
+       4.8779981,
+       52.3932955
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8779443,
+       52.3932676
+      ],
+      [
+       4.8779365,
+       52.3932635
+      ],
+      [
+       4.877895,
+       52.393242
+      ],
+      [
+       4.8778907,
+       52.3932398
+      ],
+      [
+       4.8779999,
+       52.3931609
+      ],
+      [
+       4.8780536,
+       52.3931888
+      ],
+      [
+       4.8779443,
+       52.3932676
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8778907,
+       52.3932398
+      ],
+      [
+       4.8778827,
+       52.3932357
+      ],
+      [
+       4.877841,
+       52.393214
+      ],
+      [
+       4.8778366,
+       52.3932117
+      ],
+      [
+       4.8779461,
+       52.393133
+      ],
+      [
+       4.8779999,
+       52.3931609
+      ],
+      [
+       4.8778907,
+       52.3932398
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8778366,
+       52.3932117
+      ],
+      [
+       4.8778289,
+       52.3932077
+      ],
+      [
+       4.8777871,
+       52.3931858
+      ],
+      [
+       4.8777831,
+       52.3931837
+      ],
+      [
+       4.877892,
+       52.3931049
+      ],
+      [
+       4.8778959,
+       52.3931021
+      ],
+      [
+       4.8779334,
+       52.3931216
+      ],
+      [
+       4.8779295,
+       52.3931244
+      ],
+      [
+       4.8779461,
+       52.393133
+      ],
+      [
+       4.8778366,
+       52.3932117
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]
