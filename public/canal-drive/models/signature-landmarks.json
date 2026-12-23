@@ -12488,7 +12488,7 @@
         "min": [
           -14.0649995803833,
           -3.814697322468419e-7,
-          -11.079999923706055
+          -11.068751335144043
         ],
         "max": [
           15.513932228088379,
@@ -12509,23 +12509,25 @@
       "extent": {
         "widthMetres": 29.57893180847168,
         "heightMetres": 13.910000228881842,
-        "depthMetres": 23.109999656677246,
-        "depthCoverage": 1.0774281643219623
+        "depthMetres": 23.098751068115234,
+        "depthCoverage": 1.0769037356631292
       },
-      "triangles": 3181,
-      "bytes": 65068,
+      "triangles": 3085,
+      "bytes": 65544,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b59344d3a8c073bd",
+        "sourceHash": "783f412c10ba6486",
         "buildVersion": 2,
-        "bytes": 39356,
-        "triangles": 683
+        "bytes": 40464,
+        "triangles": 778,
+        "lod1SourceHash": "9881d11434ef9a11"
       },
       "lod2": {
-        "sourceHash": "b59344d3a8c073bd",
+        "sourceHash": "783f412c10ba6486",
         "buildVersion": 6,
-        "bytes": 6632,
-        "triangles": 170
+        "bytes": 6636,
+        "triangles": 170,
+        "lod1SourceHash": "9881d11434ef9a11"
       }
     },
     "plein-theater": {
@@ -23492,22 +23494,22 @@
         "depthMetres": 18.090219020843506,
         "depthCoverage": 1.0050121678246393
       },
-      "triangles": 7277,
-      "bytes": 101596,
+      "triangles": 7393,
+      "bytes": 103812,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e64a42d07a91a519",
+        "sourceHash": "43c31afa44bbe604",
         "buildVersion": 2,
-        "bytes": 39652,
-        "triangles": 1963,
-        "lod1SourceHash": "bd0bb8b401424467"
+        "bytes": 39152,
+        "triangles": 1935,
+        "lod1SourceHash": "6bb1e43b8f85b515"
       },
       "lod2": {
-        "sourceHash": "e64a42d07a91a519",
+        "sourceHash": "43c31afa44bbe604",
         "buildVersion": 6,
-        "bytes": 5452,
-        "triangles": 144,
-        "lod1SourceHash": "bd0bb8b401424467"
+        "bytes": 5336,
+        "triangles": 138,
+        "lod1SourceHash": "6bb1e43b8f85b515"
       }
     },
     "fire-station-zebra": {
@@ -24100,22 +24102,22 @@
         "depthMetres": 65.14333152770996,
         "depthCoverage": 1.0068521101655326
       },
-      "triangles": 15510,
-      "bytes": 216096,
+      "triangles": 15671,
+      "bytes": 218560,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e694fefc961ba124",
+        "sourceHash": "53e4ec8431f25e80",
         "buildVersion": 2,
-        "bytes": 65216,
-        "triangles": 3501,
-        "lod1SourceHash": "92f2b25780f75475"
+        "bytes": 65680,
+        "triangles": 3533,
+        "lod1SourceHash": "c7379b448fe46495"
       },
       "lod2": {
-        "sourceHash": "e694fefc961ba124",
+        "sourceHash": "53e4ec8431f25e80",
         "buildVersion": 6,
-        "bytes": 21876,
+        "bytes": 21868,
         "triangles": 1063,
-        "lod1SourceHash": "92f2b25780f75475"
+        "lod1SourceHash": "c7379b448fe46495"
       }
     },
     "huize-frankendael": {

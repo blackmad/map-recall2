@@ -1804,15 +1804,17 @@
   }
  },
  "tobacco-theater": {
-  "sourceHash": "b59344d3a8c073bd",
+  "sourceHash": "783f412c10ba6486",
   "buildVersion": 2,
-  "bytes": 39356,
-  "triangles": 683,
+  "bytes": 40464,
+  "triangles": 778,
+  "lod1SourceHash": "9881d11434ef9a11",
   "lod2": {
-   "sourceHash": "b59344d3a8c073bd",
+   "sourceHash": "783f412c10ba6486",
    "buildVersion": 6,
-   "bytes": 6632,
-   "triangles": 170
+   "bytes": 6636,
+   "triangles": 170,
+   "lod1SourceHash": "9881d11434ef9a11"
   }
  },
  "plein-theater": {
@@ -3044,17 +3046,17 @@
   }
  },
  "fire-station-pieter": {
-  "sourceHash": "e64a42d07a91a519",
+  "sourceHash": "43c31afa44bbe604",
   "buildVersion": 2,
-  "bytes": 39652,
-  "triangles": 1963,
-  "lod1SourceHash": "bd0bb8b401424467",
+  "bytes": 39152,
+  "triangles": 1935,
+  "lod1SourceHash": "6bb1e43b8f85b515",
   "lod2": {
-   "sourceHash": "e64a42d07a91a519",
+   "sourceHash": "43c31afa44bbe604",
    "buildVersion": 6,
-   "bytes": 5452,
-   "triangles": 144,
-   "lod1SourceHash": "bd0bb8b401424467"
+   "bytes": 5336,
+   "triangles": 138,
+   "lod1SourceHash": "6bb1e43b8f85b515"
   }
  },
  "fire-station-zebra": {
@@ -3117,17 +3119,17 @@
   }
  },
  "luther-museum": {
-  "sourceHash": "e694fefc961ba124",
+  "sourceHash": "53e4ec8431f25e80",
   "buildVersion": 2,
-  "bytes": 65216,
-  "triangles": 3501,
-  "lod1SourceHash": "92f2b25780f75475",
+  "bytes": 65680,
+  "triangles": 3533,
+  "lod1SourceHash": "c7379b448fe46495",
   "lod2": {
-   "sourceHash": "e694fefc961ba124",
+   "sourceHash": "53e4ec8431f25e80",
    "buildVersion": 6,
-   "bytes": 21876,
+   "bytes": 21868,
    "triangles": 1063,
-   "lod1SourceHash": "92f2b25780f75475"
+   "lod1SourceHash": "c7379b448fe46495"
   }
  },
  "huize-frankendael": {

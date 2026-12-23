@@ -8,7 +8,7 @@ out the four that do: a black neck-gable house, Garage Bakker, Bloemstraat 146-1
 same for the theatre's brick front on the Nes and its cream house on the canal. The court walls of both are inferred.
 
 The other four causes were small. Three models drew windows along a straight line between two corners while the outline steps back in between
-(fire station Pieter, the Luther Museum, the Tobacco Theater); the Zuiderbad's flagpoles and the sign of the Dominicus Savio school ended above
+(fire station Pieter, the Luther Museum, the Tobacco Theater; the moved windows are now cut in by their `-wall-windows.json`); the Zuiderbad's flagpoles and the sign of the Dominicus Savio school ended above
 what carries them. The glass listed at Rinus Michelslaan 1 and the white floor at Podium Mozaiek are inside the buildings, where nobody sees them.
 
 In the game Frascati's creepers and posters came out as brick: the slot `accent`, meant for coloured brick courses, always took the brick layer.

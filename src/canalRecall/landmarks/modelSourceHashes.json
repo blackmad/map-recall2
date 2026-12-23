@@ -1,5 +1,5 @@
 {
-  "toolchain": "220fe747abf622b390d99d8d017f81d75d9471fc8c7f95cd99221b0eefaa72d7",
+  "toolchain": "d2fadbd0a949c9b11c247e7f6576af4abd25471401d8e98d43306383ffd2a405",
   "models": {
     "abn-amro-hoofdkantoor": "45b3feae1ea8ef02e29c0fc98f379d434b5cde34b0cc79c09324d0ed4701eab5",
     "academie-theater-dans": "66bf3c04ec1164fc3ee4eb7d7dcfa74fa02a5cd9048a0644bf5e3fb1528f2488",
@@ -249,7 +249,7 @@
     "fire-station-ijsbrand": "e0f3502c36e410b4daa0d7acc3f2296287b148b6cd29fff24e4a87a35804694a",
     "fire-station-nico": "a7457faf25e3f5525e56efe6b000f50ba25514e1e5ef292655d8dd85afa0d5a2",
     "fire-station-osdorp": "ac5f534e9206225e814d106588ea81dc5e7d0be154a36e745cf7f10706d99269",
-    "fire-station-pieter": "f4a1c355bdcb04ee25f583e6b977b503748c585f2f298ea713d7f1fb275e5831",
+    "fire-station-pieter": "aa2398870e6f00862758dd0daa3c4a6a2f757834207a12ad35432ed3246653e5",
     "fire-station-teunis": "c5421b7aa0024736c63b57b5b3d9900cb453b6b9bff1872cf3b0ddcb6111b517",
     "fire-station-victor": "347b1e482c0c062cc61c6af69db5eaa008beed0f29f766645bddbca657a17ec3",
     "fire-station-weesp": "31450b413622383920c4f032d0d96b1e7a451ee996fb8ac223218df65d232bb9",
@@ -555,7 +555,7 @@
     "looy-hugo-de-grootkade": "e8292ab716b59e28df90996babfccfb48cce8734a235ef16bfe4e245922b384d",
     "looy-van-houweningenstraat": "bf9868a09d19e3636d5f22d3bc24d542a7df0fd1595ad31d75636c1c1c5d5837",
     "looy-van-reigersbergenstraat": "a12836d4e57e6e477603329119550384f105f82f9a930e7539c3fb821953faab",
-    "luther-museum": "71d5170dc5654de5b26118110407439aab92e77432e452aaad92cd7bee6c82db",
+    "luther-museum": "79507bc087a720796ad2f015ee8d66c407cb691148ec8cce92494656fa2798c0",
     "maagdenhuis": "1ae9822f8fc0c48378494db150e81698bfea152db4588aa6db62cca737573bdc",
     "maarten-lutherkerk": "d9c52df626ee80ca8816f35b824b4a9588148a0a44ec2d561dbb9571c679c9af",
     "machinegebouw": "1db1318e6edc88ac71105e69295c13a42b996bd81ffaccb0b1f228d46a597e40",
@@ -889,7 +889,7 @@
     "this-is-holland": "2efd0586664e6386e2fe955499427bdc8feb2cb0246b552faf68b6985bc302b4",
     "thomaskerk": "7ae56e3c7da964a788ca5b56e15d020b6416df8ef17c6e3be301cbacd7e1c80f",
     "thorbecke-standbeeld": "e6036d91e6d685bd22143bf1fddd39dbf9842a1f1574de778d1946eba4f5f914",
-    "tobacco-theater": "48a1188cc9c0cfc8a4ac38d136b7c047f916f606dc2ea45fd612107e76769741",
+    "tobacco-theater": "bed24b5b37270fd1d952b462a8b7369f5432a758c66cd6218a1779783c7d26f8",
     "toekomstmuziek": "a3bad764ad07de63c5bbf3c1afcc77f31a27495c61fc9fff821dde9755b3dd68",
     "tolhuis-paviljoen": "bd1270cf2b666ae4c52d8166e01d3e5c3bfce388d0e74ae18236d130019f68ab",
     "tolstraat-160-tempel": "612b671054e8383b2acfb54e0119fac13c16e3accb06f84ea3ad01c8b0e10530",
