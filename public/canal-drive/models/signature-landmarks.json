@@ -361366,6 +361366,166 @@
       "triangles": 18788,
       "bytes": 245424,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "wiborgeiland-solar": {
+      "id": "wiborgeiland-solar",
+      "name": "Wiborgeiland, the solar house at the head of the island",
+      "modelUrl": "./models/wiborgeiland-solar.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012247676"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87954814,
+          52.39466732
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 29.1,
+        "widthMetres": 22.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.87954814,
+          52.39466732
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012247676 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002051_pano_0000_000544 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.5,
+      "galleryView": {
+        "yawDeg": 20,
+        "pitchDeg": 14
+      },
+      "bagYear": 2018,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#3f4552",
+        "bronze": "#4b4742",
+        "canopyGlass": "#b7c8cb",
+        "sandstone": "#dcc39c",
+        "ochre": "#b89a62",
+        "blue": "#232b45",
+        "white": "#efece3",
+        "concrete": "#d5cebd",
+        "pink": "#c78d42",
+        "green": "#a3d3b8",
+        "copper": "#b4dcc4",
+        "stone": "#cfc8b8"
+      },
+      "attribution": {
+        "title": "Wiborgeiland, the solar house at the head of the island",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002051_pano_0000_000544/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8795228,
+              52.3947874
+            ],
+            [
+              4.8793833,
+              52.3947151
+            ],
+            [
+              4.8794253,
+              52.3946276
+            ],
+            [
+              4.8794316,
+              52.394614
+            ],
+            [
+              4.8794715,
+              52.3945307
+            ],
+            [
+              4.8794735,
+              52.3945266
+            ],
+            [
+              4.8794737,
+              52.394526
+            ],
+            [
+              4.8797132,
+              52.3946505
+            ],
+            [
+              4.8797013,
+              52.394659
+            ],
+            [
+              4.8796959,
+              52.3946629
+            ],
+            [
+              4.8796947,
+              52.3946638
+            ],
+            [
+              4.8795701,
+              52.3947533
+            ],
+            [
+              4.8795701,
+              52.3947534
+            ],
+            [
+              4.8795476,
+              52.3947697
+            ],
+            [
+              4.8795475,
+              52.3947698
+            ],
+            [
+              4.8795228,
+              52.3947874
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -12.736446380615234,
+          0,
+          -15.213398933410645
+        ],
+        "max": [
+          11.548667907714844,
+          20.10141372680664,
+          15.824908256530762
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87954814,
+          52.39466732
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 31.038307189941406,
+        "heightMetres": 20.10141372680664,
+        "depthMetres": 24.285114288330078,
+        "depthCoverage": 1.0841568878718786
+      },
+      "triangles": 4630,
+      "bytes": 79348,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

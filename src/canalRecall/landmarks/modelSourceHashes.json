@@ -1,5 +1,5 @@
 {
-  "toolchain": "ca1ce07e0bbefc82c5eedb12b3bb62a02cdb3a2702349ee0108c2a98385617eb",
+  "toolchain": "d32a263c781730c6500c54b4c7a7b856ec9b092ba5e15281d7978d0eb9bc5efd",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -996,6 +996,7 @@
     "wg-helmersplantsoen-1-11": "13a2fc65fa6ff668a61fb0d13b5f34060756f1e0ee0e4586d2f3b9c958a94165",
     "wg-pesthuislaan-2-88": "acd0749518fe0cae53dc96df365e7031416aa3f51d3543fe4593cba41059e83a",
     "wiborgeiland-76": "aa1de78309892faa61e6e7fe4593a7cbb1d8267f72e764d79e15416d811cbab2",
+    "wiborgeiland-solar": "81260cefc9538068698b73bc798193d7f3ea2885141cb9c49182a52ff916a6a2",
     "wilhelmina-ruiterstandbeeld": "2ad083f08ea2554af7acb8d8d7f1295e8037e3fb7a5c2f303b38259e1ac33470",
     "wilhelminatoren": "1431a5ec5c1635c655992ffd884d1a3ff44146052d3bc59721fbc4153f9740da",
     "willem-de-zwijgerkerk": "bffbc49bca534584bbb3acd9cac27f4bfb4126d570730765736476618166a795",
