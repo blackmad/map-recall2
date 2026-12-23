@@ -265,7 +265,7 @@
   "gashouder": 0,
   "gebouw-parnas": 1,
   "geldersekade-2-16": 0.065,
-  "geldersekade-3-55": 0.03,
+  "geldersekade-3-55": 0.039,
   "geldersekade-75-83": 0.086,
   "generator-mauritskade": 1,
   "gerard-dou-synagogue": 1,
@@ -991,6 +991,9 @@
   "zuiveringshal-west": 1,
   "zwembad-bijlmer": 1,
   "carrousel-casino": 0,
-  "movenpick-hotel": 0
+  "movenpick-hotel": 0,
+  "keizersgracht-160-172": 0.303,
+  "keizersgracht-514-524": 0.545,
+  "prinsengracht-499": 0.5
  }
 }
