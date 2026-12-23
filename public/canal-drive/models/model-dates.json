@@ -2,8 +2,8 @@
   "description": "Model asset update dates, not historical building construction dates.",
   "models": {
     "abn-amro-hoofdkantoor": {
-      "updatedAt": "2026-12-22T13:35:21.293Z",
-      "version": "3b83fd89d6c7c5b9",
+      "updatedAt": "2026-12-23T01:46:36.518Z",
+      "version": "cd64e4eb8f25cf12",
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod1": {
@@ -9112,8 +9112,8 @@
       "dateSource": "asset-update"
     },
     "nieuwe-achtergracht-129": {
-      "updatedAt": "2026-11-20T12:33:44.060Z",
-      "version": "52b31c7c8d50836c",
+      "updatedAt": "2026-12-23T01:45:47.146Z",
+      "version": "9ed1f0f5312a485f",
       "dateSource": "asset-update"
     },
     "nieuwe-achtergracht-129.lod1": {
@@ -9177,13 +9177,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13.lod1": {
-      "updatedAt": "2026-12-22T23:31:18.998Z",
-      "version": "1d547aab118b2308",
+      "updatedAt": "2026-12-23T00:30:46.806Z",
+      "version": "bf2054e03dc5f602",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13.lod2": {
-      "updatedAt": "2026-12-22T23:23:07.058Z",
-      "version": "1aebfed51e70304e",
+      "updatedAt": "2026-12-23T00:30:46.806Z",
+      "version": "662f1c4ba492f7f7",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-15-23": {
