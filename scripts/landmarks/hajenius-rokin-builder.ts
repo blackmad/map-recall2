@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {archBand, disc, getSink, letters, poly, put, ringSlab, segBand, setSink, slab, type Frame} from './nearbar-kit';
-import {neckGable} from './neck-gable';
+import {scrollNeckGable} from './canal-gables';
 import {stripedAwningOn} from './striped-awning-kit';
 import source from './hajenius-rokin-footprints.json';
 
@@ -160,16 +160,9 @@ function balcony(b: BuildingTools, F: Frame, t: number, y: number, w: number, o:
 // ---------------------------------------------------------------- the black neck-gable house
 function black(b: BuildingTools) {
   const F = EF, [t0, t1] = BLACK, tc = (t0 + t1) / 2, o = -0.015, shoulder = 14.3;
-  neckGable(b, F, {x0: t0 + 0.05, x1: t1 - 0.05, axis: tc, neckHalf: 1.45, shoulderY: shoulder, clawTopY: 16.6, corniceY: 16.85, corniceH: 0.25,
-    corniceHalf: 1.75, apexY: 17.9, thick: 0.5, crown: 'segment', footScroll: false}, {wall: 'greyBrick', trim: 'concrete'});
-  // pale scroll claws either side of the neck (the crop's carved volutes at 14.3-15.3 m) and the crown shell
-  for (const s of [-1, 1]) {
-    disc(b, F, tc + s * 1.8, shoulder + 0.45, 0.34, 0.16, S('concrete'), o - 0.1);
-    disc(b, F, tc + s * 2.25, shoulder + 0.25, 0.2, 0.18, S('concrete'), o - 0.1);
-  }
-  disc(b, F, tc, 17.35, 0.3, 0.14, S('concrete'), o + 0.1);
-  // the hoisting window in the neck (14.0-15.0 m in the crop; raised to 14.45 m to clear the shell's 14.4 m roof edge)
-  slab(b, F, tc, 14.45, 0.85, 0.9, 0.1, S('white'), o);
+  // read off TMX7316010203-001547_pano_0000_000999 (January 2020): a neck between slender scrolled wings, the shell in its round crown
+  scrollNeckGable(b, F, {x0: t0 + 0.03, x1: t1 - 0.03, axis: tc, neckHalf: 1.38, shoulderY: shoulder, clawTopY: 16.7, corniceY: 17.0, corniceH: 0.3, corniceHalf: 1.58, apexY: 17.95, crown: 'segment', thick: 0.5},
+    {flush: true, brick: 'greyBrick', stone: 'concrete', frame: 'white', scroll: 0.26, wingTop: 0.16, crownHalf: 1.0, shell: true, ledge: true, lights: [{s: tc, w: 0.9, y: [14.47, 15.3], cols: 1, glass: 'white'}]});
   // two white-framed sash windows per storey, a sill and a low guard rail each
   for (const t of [tc - 1.1, tc + 1.1]) {
     for (const [y0, y1] of [[4.5, 7.2], [8.3, 10.55], [11.6, 13.4]] as V2[]) {

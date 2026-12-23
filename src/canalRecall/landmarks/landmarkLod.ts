@@ -151,7 +151,9 @@ export const LOD2_MAX_TRIANGLES = 1500;
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
-  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
+  // Two rows of house fronts that took ~33 KB each at the default cap (2026-12-23)
+  'bloemgracht-121-129': 600, 'nieuwezijds-voorburgwal-159-177': 700,
+  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 600,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
@@ -175,6 +177,21 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'prinsengracht-318-332': 400,
   // Prinsengracht 791-807 and Nieuwe Spiegelstraat 60-68 (2026-12-11): twelve houses on two fronts at the corner
   'prinsengracht-791-807': 400,
+  // Weak landmarks round 3 (2026-12-22): 26-111 KB at the default cap, 700 keeps gables, domes and the two courts
+  'industrieele-groote-club': 700, 'hart-museum': 700, 'scheepvaarthuis': 800, 'portuguese-synagogue': 600, 'tweede-hugo-de-grootstraat-43': 600, 'hotel-de-l-europe': 700,
+  // A long housing row the guard re-baked uncapped (74 KB); the block cap of 600 tears its long roofs, 1,500 keeps them
+  'gulden-nigellestraat': 1500,
+  'bercylaan-801-855': 600,
+  // Weak landmarks round 4 (2026-12-22)
+  'hortus-greenhouses': 600, 'begijnhof': 600, 'weteringschans-corner-office': 600, 'kloveniersburgwal-29-39': 650, 'volewijkshof': 650, 'national-holocaust-museum': 500, 'moco-museum': 500,
+  'beta-boulders': 400, 'harmoniehof-staal': 450, 'olvg-oost': 700, 'academie-van-bouwkunst': 500,
+  // Weak landmarks round 5 (2026-12-22): the lod2 average has no room left, so a rebuilt model may not weigh more than the one it replaces
+  'westerkerk': 1100, 'allard-pierson': 700, 'rapenburgerstraat-220': 700, 'melkweg': 600, 'handelsbank-singel-250': 600, 'oude-lutherse-kerk': 450, 'de-jaren': 450, 'schreierstoren': 400,
+  // Weak landmarks round 6 (2026-12-23): same rule as round 5
+  'artis-library': 600, 'huize-lydia': 500, 'micropia-ledenlokalen': 500, 'de-krakeling': 600, 'vondelstraat-39': 400, 'weesperstraat-284': 450, 'hva-rhijnspoorplein-2': 450,
+  // Weak landmarks round 7 (2026-12-23): same rule as round 5
+  'harmoniehof-coenen': 500, 'valkenburgerstraat-69': 1000, 'nieuwe-achtergracht-129': 800, 'pulitzer-amsterdam': 1100, 'roodenburgh-surinamestraat': 1100,
+  'haarlemmerweg-333': 450,
   'herengracht-155-165': 400,
   // Herengracht 169-177, Singel 162-182, Herengracht 141 and 147 (2026-12-12): ensemble 25's second pass, canal rows
   'herengracht-169-177': 400,
@@ -193,7 +210,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'oudezijds-achterburgwal-133-149': 400,
   // monument ensembles (lane mon-herengracht-178-20261209): two corner runs of canal and street fronts, ~32 KB each at
   // 1,500 triangles, which lifted the set's average over its 14 KB budget; from the air their outline and roofs read at 600
-  'herengracht-174-184': 500, 'raadhuisstraat-38-50': 480,
+  'herengracht-174-184': 500,
   // Prins Hendrikkade quay ensembles (2026-12-09): 16.7-16.9 KB at the automatic 600 for six and seven pands
   'prins-hendrikkade-171-175': 480, 'prins-hendrikkade-162-170': 480,
   // Keizersgracht 208-216 (2026-12-09): five canal houses; the guard re-baked 1.25 m at 0.75 m (983 triangles, 25.6 KB) and
@@ -245,6 +262,13 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'oba-waterlandplein': 500, 'oba-postjesweg': 450, 'oba-bijlmerplein': 450, 'oba-ganzenhoef': 450,
   'stadsloket-nieuw-west': 450, 'hva-wibauthuis': 500, 'oba-buitenveldert': 450, 'oba-reigersbos': 450,
   'danzigerkade-165': 500, 'moermanskkade-241b': 450, 'huis-met-de-kabouters': 500, 'spinoza20first': 450,
+  // Weak-model pass, round 2 (2026-12-22): blocks of 34-40k triangles that hit the 1,500 cap at 30-36 KB
+  'de-bazel': 700, 'sint-jacob-plantage': 800, 'de-makroon': 600, 'jodenbreestraat-11': 1000, 'mozes-en-aaronkerk': 850, 'pentagon': 700, 'raadhuisstraat-38-50': 480,
+  // Canal rows of block D (2026-12-22): six to twelve houses each, 16-27 KB at the automatic cap; the roofs and gables' outlines read at 320
+  'herengracht-441-453': 320, 'singel-480-500': 320, 'prinsengracht-186-192': 320, 'prinsengracht-230-246': 320,
+  'keizersgracht-574-590': 320, 'keizersgracht-160-172': 320, 'singel-387-401': 320, 'keizersgracht-431-453': 320,
+  'keizersgracht-486-506': 320, 'prinsengracht-336-350': 320, 'prinsengracht-375-411': 320, 'prinsengracht-646-652-vijzelgracht-1-7': 320,
+  'keizersgracht-464-484': 320, 'keizersgracht-514-524': 320, 'prinsengracht-533-551': 320, 'keizersgracht-557-565': 320,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**
@@ -252,7 +276,7 @@ export const LOD2_CAP_ERROR_M = 3;
  * lanterns, and Centraal's storey bands (see LOD1_MAX_ERROR_BY_ID).
  */
 export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
-  'centraal-station': 0.5, westerkerk: 0.5, rijksmuseum: 0.5,
+  'centraal-station': 0.5, westerkerk: 1.0, rijksmuseum: 0.5,
   // The open lantern is thin columns: at 0.75 m (the guard's bound) the shaft squares off and the lantern goes.
   'munttoren-amsterdam': 0.2,
   // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window
@@ -264,6 +288,8 @@ export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
   // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
   'keizersgracht-557-565': 1.0,
+  // The Vondelpark pavilion (2026-12-23): capped, its roof floats off the walls; 0.9 m keeps towers, mansard and arches.
+  'idfa-pavilion': 0.9,
 };
 /**
  * Silhouette guard (build-landmark-lods.ts lostSurfaceShare): when more than LOD2_GUARD_SHARE of the sampled source
@@ -292,7 +318,19 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   // diamantbuurt-granaatstraat (2026-12-22): a three-storey row, 75 KB uncapped once its last walls got their windows (4.1 % "lost")
   'diamantbuurt-granaatstraat',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
-  'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert']);
+  'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
+  // weak landmarks round 4 (2026-12-22): cable masts over a folded roof, stoops and neck gables, the villa's chimneys and the Scheepvaarthuis turrets read as lost surface
+  'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum', 'scheepvaarthuis',
+  // round 5 (2026-12-22): balcony stacks and roof storeys of a closed block, no slender stage
+  'rapenburgerstraat-220',
+  // round 6 (2026-12-23): chimney stacks, finials and the thin spire of the Lydia, a canal row's gables
+  'de-krakeling', 'huize-lydia', 'vondelstraat-39', 'prinsengracht-318-332',
+  // the Vondelpark pavilion's balusters and dormers, and a canal row's gables (2026-12-23)
+  'idfa-pavilion', 'bloemgracht-121-129',
+  // round 7 (2026-12-23): the gables of 25 canal houses
+  'pulitzer-amsterdam',
+  // a long housing row it re-baked uncapped at 74 KB, and a black tower whose dark window grid it kept for 65 KB (2026-12-22)
+  'gulden-nigellestraat', 'bercylaan-801-855']);
 
 /**
  * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long

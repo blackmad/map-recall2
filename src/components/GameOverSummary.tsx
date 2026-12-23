@@ -259,7 +259,7 @@ export const GameOverSummary: React.FC<GameOverSummaryProps> = ({
               {GROUPS.map(({ id, title, hint }) => groups[id].length > 0 && (
                 <section key={id} className="space-y-1.5" data-testid={`session-group-${id}`}>
                   <div className="flex items-baseline justify-between gap-2 px-1">
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-white/70">
+                    <h3 className="text-xs font-bold text-white/70">
                       {t(title)} <span className="text-white/45">{groups[id].length}</span>
                     </h3>
                     <span className="text-xs text-white/45">{t(hint)}</span>

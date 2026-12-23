@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { KnowledgeItem } from '../knowledgeReview.ts';
 import { loadSignWallStreets, signWall, ELSEWHERE, type SignWallStreets } from '../signWall.ts';
 import { useKnowledgeMapGeometry } from './KnowledgeMap.tsx';
-import { EnamelSign } from './ArrivalCard.tsx';
+import { StreetSign } from './StreetSign.tsx';
 import { useT } from '../../i18n/useT.ts';
 
 /** Groups shown before "Show all buurten". */
@@ -39,12 +39,10 @@ export function SignWall({ items }: { items: readonly KnowledgeItem[] }) {
               {group.total > group.owned.length ? <span> {group.owned.length} / {group.total}</span> : null}
             </h3>
             <div className="sign-wall-signs">
-              {group.owned.map(sign => <EnamelSign key={sign.key} name={sign.name} small />)}
+              {group.owned.map(sign => <StreetSign key={sign.key} sign={{ name: sign.name }} size="small" />)}
               {group.gaps.map(name => (
-                <span className="enamel-sign small gap" key={`gap-${name}`} title={t('signWall.gap')} aria-label={t('signWall.gap')}>
-                  <span className="enamel-sign-screw" aria-hidden="true" />
-                  <span className="enamel-sign-name">{name}</span>
-                  <span className="enamel-sign-screw" aria-hidden="true" />
+                <span className="street-sign small gap" key={`gap-${name}`} title={t('signWall.gap')} aria-label={t('signWall.gap')}>
+                  <span className="street-sign-name">{name}</span>
                 </span>
               ))}
               {group.moreGaps > 0 ? <span className="sign-wall-more">{t('signWall.more', { count: group.moreGaps })}</span> : null}

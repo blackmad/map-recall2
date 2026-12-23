@@ -1,12 +1,12 @@
 import type {BuildingTools} from './cultural-builders';
 import {letters, poly, ringSlab, slab, type Frame} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, retailBay, mergeGableHalves, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, retailBay, mergeGableHalves, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
-import {cornice, oculus, stoop, weldTJunctions} from './canal-front-kit';
+import {cornice, stoop, weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {clipSlab, houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
-import {neckGable, type NeckGableSpec} from './neck-gable';
+import {bellGable, gableSeat} from './canal-gables';
 import source from './nieuwezijds-voorburgwal-159-177-footprints.json';
 
 /**
@@ -66,14 +66,6 @@ const door = (s: number, w: number, y: [number, number], back: Col = C.door): Wi
 const cols = (ss: number[], w: number, ys: [number, number][], n = 2): Win[] => ss.flatMap(s => ys.map(y => sash(s, w, y, n)));
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
 
-/** A light drawn on a gable above the shell's eaves (no wall to cut there): white frame, glass, a meeting bar. */
-function gableLight(b: BuildingTools, F: FR, s: number, y0: number, y1: number, w: number, out = 0, glass: Col = 'glass') {
-  const e = 0.07, h = y1 - y0, back = 0.12;
-  slab(b, F.f, s, y0 + e, w - 2 * e, h - 2 * e, back + 0.11, glass, out - back);
-  for (const side of [-1, 1]) slab(b, F.f, s + side * (w - e) / 2, y0, e, h, back + 0.16, C.frame, out - back);
-  for (const y of [y0, y1 - e]) slab(b, F.f, s, y, w - 2 * e, e, back + 0.16, C.frame, out - back);
-  slab(b, F.f, s, y0 + e, 0.05, h - 2 * e, back + 0.16, C.frame, out - back);
-}
 /** A red-and-white hourglass shutter (zandloper): white leaf, red triangles from top and bottom meeting at its centre. */
 function hourglassShutter(b: BuildingTools, F: FR, s: number, y0: number, y1: number, w: number, out: number) {
   const h = y1 - y0;
@@ -114,11 +106,13 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
     cut(north, zOf, -99, -28.6), cut(north, zOf, -28.6, 99), cut(east, xOf, -99, 14.0), cut(east, xOf, 14.0, 99),
   ];
   const nzS = {street: {a: SA, n: nS}}, lane = {street: {a: [20.8, -35.7] as Pt, n: norm2(-0.31, -0.95)}}, spui = {street: {a: [25.3, -21.9] as Pt, n: norm2(0.95, -0.31)}};
+  // a gable's seat: the front cut down behind it, 0.3 m past the party lines; the roof runs back from it
+  const seat = (o: Pt, t: Pt, s0: number, s1: number, y: number) => ({across: true, steps: [gableSeat([o[0] + t[0] * (s0 - 0.3), o[1] + t[1] * (s0 - 0.3)], [o[0] + t[0] * (s1 + 0.3), o[1] + t[1] * (s1 + 0.3)], y)]});
   const HOUSES: Record<number, HouseShell> = {
-    // neck gables: a saddle parallel to the street from the shoulder; the neck and claws stand on the front
-    4: {depth: 14, eaves: 10.6, ridge: 13.6, run: 4.0, rear: 4.9},
-    0: {depth: 12.5, eaves: 11.2, ridge: 14.2, run: 4.0, rear: 16.4, ...nzS},
-    1: {depth: 30, eaves: 11.0, ridge: 14.0, run: 3.5, ...nzS},
+    // neck gables: a saddle running back from the bell gable on the front
+    4: {depth: 14, eaves: 10.65, ridge: 12.9, rear: 4.9, ...seat(NA, tN, 0, 5.75, 10.55)},
+    0: {depth: 12.5, eaves: 11.25, ridge: 13.7, rear: 16.4, ...nzS, ...seat(SA, tS, 6.0, 11.75, 11.15)},
+    1: {depth: 30, eaves: 11.0, ridge: 13.3, ...nzS, ...seat(SA, tS, 11.75, 17.05, 10.7)},
     // cornice houses: a short slope back from the attic top; the MIU house flat
     3: {depth: 30, eaves: 13.65, ridge: 13.75, run: 0.4},
     5: {depth: 12, eaves: 15.9, ridge: 17.6, run: 3.0, rear: 14.2},
@@ -153,7 +147,7 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
     a: NA,
     b: NB,
     n: nN,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       // the Tabak house: white shop front with two shop windows under transoms and the door; two storeys of three bays
       {s: [0, 5.75], bands: [[4.5, C.stone], [99, C.brick]], wins: [
@@ -186,12 +180,9 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
       slab(t, F.f, 2.0, 2.6, 4.0, 0.42, 0.12, C.marble, oT - 0.04);
       letters(t, F.f, 'TABAK', 1.6, 2.68, oT + 0.08, 0.045, 0.02, C.stone);
       cornice(t, F.f, 0, 5.75, 4.2, {h: 0.3, proj: 0.25, col: C.stone, out: oT - 0.04});
-      const tabak: NeckGableSpec = {x0: 0.05, x1: 5.7, axis: 2.62, neckHalf: 1.37, shoulderY: 10.6, clawTopY: 12.9, corniceY: 13.3,
-        corniceH: 0.25, corniceHalf: 1.6, apexY: 14.25, crown: 'segment', footScroll: false, thick: 0.4};
-      neckGable(t, shifted(F.f, oT), tabak, {wall: C.stone, trim: C.stone, neck: C.brick});
-      gableLight(t, F, 2.62, 10.8, 12.2, 0.6, oT);
-      for (const s of [1.85, 3.4]) hourglassShutter(t, F, s, 10.8, 12.2, 0.6, oT);
-      ringSlab(t, F.f, 2.62, 13.85, 0.07, 0.2, 0.12, C.stone, oT + 0.12, 12);
+      bellGable(t, shifted(F.f, oT), {x0: 0.02, x1: 5.73, axis: 2.75, neckHalf: 1.6, shoulderY: 10.65, clawTopY: 12.9, corniceY: 13.25, corniceH: 0.2, corniceHalf: 1.9, apexY: 14.1, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 10.55, band: 0.26, feet: {kind: 'scroll', r: 0.36}, crest: {kind: 'palmette', h: 0.6}, lights: [{s: 2.75, w: 1.15, y: [10.75, 12.15], cols: 3, rows: 3, sill: C.stone}]});
+      for (const s of [1.87, 3.63]) hourglassShutter(t, F, s, 10.75, 12.15, 0.55, oT);
       // the MIU house: gold fascia lettering, the gable plaque, attic mouldings and cornice
       const oM = onHouse(F, fNZV_N, HO.miu);
       letters(t, F.f, 'MIU', 7.4, 2.55, oM + 0.02, 0.06, 0.03, C.gold);
@@ -218,7 +209,7 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
     a: SA,
     b: SB,
     n: nS,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       // pand 2: white ground floor with two entrances, charcoal brick, three bays, white attic
       {s: [0, 6.0], bands: [[3.75, C.stone], [14.6, C.charcoal], [99, C.stone]], wins: [
@@ -229,7 +220,7 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
       {s: [6.0, 11.75], bands: [[99, C.brick]], wins: [
         door(7.05, 1.05, [1.6, 3.5]), grid(7.05, 1.05, [3.6, 4.5], 2, 1),
         ...[8.9, 10.6].flatMap(s => [grid(s, 1.2, [1.75, 4.75], 2, 3), grid(s, 1.0, [0.3, 1.2], 2, 1)]),
-        ...cols([7.1, 8.9, 10.6], 1.2, [[5.9, 8.0], [8.9, 10.4]]),
+        ...cols([7.1, 8.9, 10.6], 1.3, [[5.9, 8.0]]), ...cols([7.0, 10.75], 0.9, [[8.95, 10.4]]), ...cols([8.9], 1.35, [[8.95, 10.4]]),
       ]},
       // pand 1: stoop door, two tall windows, two storeys of three bays
       {s: [11.75, 17.05], bands: [[99, C.brick]], wins: [
@@ -261,20 +252,19 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
       poly(t, F.f, 7.05, 4.55, [[-0.79, 0], [0.79, 0], [0.79, 0.15], [0.55, 0.5], [0, 0.68], [-0.55, 0.5], [-0.79, 0.15]], 0.18, C.stone, o0 - 0.08);
       // the landing before the arched door case, its flight down south along the front over the basement light, rails (Track10_Sphere_00130)
       stoop(t, shifted(F.f, o0 - 0.05), {t0: 6.25, t1: 7.85, top: 1.5, depth: 1.3, flights: [{t: 7.85, dir: 1, n: 5}], stone: C.plinth, rail: C.flatRoof});
-      slab(t, F.f, 8.9, 8.45, 5.2, 0.3, 0.1, C.stone, o0 - 0.04);
-      const p0: NeckGableSpec = {x0: 6.05, x1: 11.7, axis: 8.9, neckHalf: 1.45, shoulderY: 11.2, clawTopY: 13.4, corniceY: 14.75, corniceH: 0.25,
-        corniceHalf: 1.75, apexY: 15.6, crown: 'segment', footScroll: false, thick: 0.4};
-      neckGable(t, shifted(F.f, o0), p0, {wall: C.plinth, trim: C.stone, neck: C.brick});
-      gableLight(t, F, 8.9, 11.45, 12.55, 1.0, o0);
-      oculus(t, F.f, 8.9, 13.75, 0.38, {ring: C.stone, frame: C.frame, out: o0});
+      // grey stone dress; the lions on its shoulders drawn as the kit's carved feet, the oval's bell as a plain disc
+      bellGable(t, shifted(F.f, o0), {x0: 6.02, x1: 11.73, axis: 8.9, neckHalf: 1.42, shoulderY: 11.25, clawTopY: 13.3, corniceY: 14.7, corniceH: 0.24, corniceHalf: 1.74, apexY: 15.65, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.plinth, frame: C.frame, footY: 11.15, band: 0.22, feet: {kind: 'carved', w: 1.3, h: 1.5}, lights: [{s: 8.9, w: 1.1, y: [11.35, 12.6], cols: 2, sill: C.stone}]});
+      ringSlab(t, F.f, 8.9, 13.8, 0.3, 0.46, 0.12, C.plinth, o0, 14);
+      poly(t, F.f, 8.9, 13.8, Array.from({length: 14}, (_, k): [number, number] => [0.31 * Math.cos(k / 7 * Math.PI), 0.31 * Math.sin(k / 7 * Math.PI)]), 0.06, C.door, o0);
+      poly(t, F.f, 8.9, 13.62, [[-0.2, 0], [0.2, 0], [0.12, 0.12], [0.1, 0.3], [0, 0.4], [-0.1, 0.3], [-0.12, 0.12]], 0.12, C.stone, o0);
       // pand 1: stoop, the neck gable and its shuttered light
       const o1 = onHouse(F, fNZV_S, HO.p1);
       // the landing, its flight down south along the front, rails (Track10_Sphere_00130)
       stoop(t, shifted(F.f, o1 - 0.05), {t0: 11.85, t1: 13.35, top: 1.1, depth: 1.1, flights: [{t: 13.35, dir: 1, n: 3}], stone: C.plinth, rail: C.flatRoof});
-      const p1: NeckGableSpec = {x0: 11.8, x1: 17.0, axis: 14.4, neckHalf: 1.1, shoulderY: 11.0, clawTopY: 12.9, corniceY: 14.5, corniceH: 0.22,
-        corniceHalf: 1.35, apexY: 15.3, crown: 'segment', footScroll: false, thick: 0.4};
-      neckGable(t, shifted(F.f, o1), p1, {wall: C.stone, trim: C.stone, neck: C.brick});
-      gableLight(t, F, 14.4, 11.2, 12.5, 0.95, o1, C.door);
+      bellGable(t, shifted(F.f, o1), {x0: 11.77, x1: 17.03, axis: 14.45, neckHalf: 1.12, shoulderY: 11.0, clawTopY: 13.4, corniceY: 14.4, corniceH: 0.2, corniceHalf: 1.36, apexY: 15.35, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.plinth, frame: C.frame, footY: 10.7, band: 0.2, feet: {kind: 'scroll', r: 0.32}, lights: [{s: 14.45, w: 1.2, y: [10.85, 12.25], cols: 2, rows: 1, glass: C.door, sill: C.stone}]});
+      drawHoistBeam(t, {...F, f: shifted(F.f, o1)}, 14.45, 13.6, {c: C.stone, hookC: C.door, hood: {}, hook: {}});
     },
   };
 
@@ -284,7 +274,7 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
     a: [-9.0, 19.6],
     b: [-0.8, 17.1],
     n: norm2(0.292, 0.957),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [{
       s: [0, 8.6],
       bands: [[3.6, C.stone], [99, C.brick]],
@@ -302,7 +292,7 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
     a: [20.80, -35.70],
     b: [8.10, -31.70],
     n: norm2(-0.31, -0.95),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       {s: [0, 7.6], bands: [[3.55, C.walnut], [99, C.charcoal]], wins: [
         retailBay(3.5, 3.2, [0.35, 2.75]), door(6.2, 1.1, [0.05, 2.75]),
@@ -324,6 +314,8 @@ export function buildNieuwezijdsVoorburgwal159177(_w: number, _d: number, b: Bui
     return {bands: [[99, wallAt(w)]], rows};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [fNZV_N, fNZV_S, fNorth, fSouth]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fNZV_N, fNZV_S, fNorth, fSouth],

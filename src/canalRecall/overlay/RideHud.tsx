@@ -3,25 +3,8 @@
  * the wheels turn (David, 2026-12-22, on the delivery round's ten separate plates). The game builds the model
  * (game/rideHud.ts); the minimap stays on the canvas, because it is a picture of the world.
  */
-import type { RideHudModel, RideHudSign } from '../game/rideHud.ts';
-
-/** Blue enamel, and only for a place name. The small line is the neighbourhood, as on the real signs. */
-export function StreetSign({ sign, size = 'large' }: { sign: RideHudSign; size?: 'large' | 'medium' }) {
-  if (sign.hidden) {
-    return (
-      <span className={`street-sign ${size} blank`} data-sign-hidden>
-        <span className="street-sign-name">? ? ?</span>
-        {sign.sub ? <span className="street-sign-sub">{sign.sub}</span> : null}
-      </span>
-    );
-  }
-  return (
-    <span className={`street-sign ${size}${size === 'medium' && sign.reveal ? ' reveal' : ''}`} title={sign.name}>
-      <span className="street-sign-name">{sign.name}</span>
-      {sign.sub ? <span className="street-sign-sub">{sign.sub}</span> : null}
-    </span>
-  );
-}
+import type { RideHudModel } from '../game/rideHud.ts';
+import { StreetSign } from './StreetSign.tsx';
 
 export function RideHud({ hud, onHelp }: { hud: RideHudModel; onHelp?: (id: string) => void }) {
   const { here, notes, goal } = hud;
@@ -29,6 +12,7 @@ export function RideHud({ hud, onHelp }: { hud: RideHudModel; onHelp?: (id: stri
     <div className={`ride-hud${hud.compact ? ' compact' : ''}${hud.stacked ? ' stacked' : ''}`}>
       {here || notes.length ? (
         <section className="ride-here">
+          {hud.lead ? <p className="ride-here-lead ui-label">{hud.lead}</p> : null}
           {here ? (
             <span className={`ride-here-sign${here.reveal ? ' reveal' : ''}`} key={here.hidden ? '?' : here.name}>
               <StreetSign sign={here} />

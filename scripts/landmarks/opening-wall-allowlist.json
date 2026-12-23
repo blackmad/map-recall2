@@ -61,9 +61,6 @@
   "artis-entrance": {
    "poke": 3
   },
-  "artis-library": {
-   "poke": 13
-  },
   "athenaeum": {
    "outside": 9
   },
@@ -129,8 +126,8 @@
    "outside": 18
   },
   "concertgebouw": {
-   "poke": 11,
-   "outside": 4
+   "poke": 10,
+   "outside": 3
   },
   "conservatorium": {
    "poke": 6,
@@ -144,9 +141,6 @@
    "float": 2,
    "outside": 27
   },
-  "de-bazel": {
-   "poke": 55
-  },
   "de-bijenkorf": {
    "poke": 7,
    "outside": 41
@@ -157,14 +151,11 @@
   "de-hallen": {
    "poke": 1
   },
-  "de-krakeling": {
-   "outside": 1
-  },
   "de-nederlandsche-bank": {
    "outside": 2
   },
   "de-piramides": {
-   "poke": 8
+   "poke": 6
   },
   "de-wester": {
    "float": 9,
@@ -238,7 +229,6 @@
   },
   "fire-station-zebra": {
    "float": 1,
-   "poke": 1,
    "outside": 3
   },
   "foam": {
@@ -266,8 +256,7 @@
    "outside": 6
   },
   "groote-museum": {
-   "float": 5,
-   "poke": 2
+   "float": 5
   },
   "haarlemmermeerstation": {
    "float": 4,
@@ -277,15 +266,12 @@
   "haarlemmerpoort": {
    "outside": 1
   },
-  "haarlemmerweg-333": {
-   "poke": 3
-  },
   "hannekes-boom": {
    "poke": 6,
    "outside": 3
   },
   "haparandaweg-2-4": {
-   "poke": 35,
+   "poke": 17,
    "outside": 16
   },
   "haparandaweg-57": {
@@ -359,11 +345,8 @@
    "outside": 4
   },
   "huize-lydia": {
-   "poke": 20,
+   "poke": 17,
    "outside": 5
-  },
-  "hva-rhijnspoorplein-2": {
-   "poke": 11
   },
   "ij-toren": {
    "poke": 4,
@@ -379,9 +362,6 @@
   "jewish-museum": {
    "poke": 8,
    "outside": 10
-  },
-  "jodenbreestraat-11": {
-   "poke": 27
   },
   "kattenkabinet": {
    "outside": 14
@@ -445,11 +425,6 @@
    "float": 12,
    "poke": 2
   },
-  "moco-museum": {
-   "float": 6,
-   "poke": 14,
-   "outside": 9
-  },
   "mondriaan-tower": {
    "poke": 6
   },
@@ -506,9 +481,6 @@
    "float": 8,
    "poke": 10
   },
-  "nieuwe-kerk": {
-   "poke": 3
-  },
   "nieuwendammerkerk": {
    "poke": 3
   },
@@ -562,10 +534,6 @@
    "poke": 3,
    "outside": 9
   },
-  "oude-lutherse-kerk": {
-   "float": 2,
-   "outside": 4
-  },
   "overtoom-197": {
    "poke": 45,
    "outside": 6
@@ -583,7 +551,7 @@
    "outside": 4
   },
   "petruskerk": {
-   "poke": 2
+   "poke": 1
   },
   "pianola-museum": {
    "outside": 2
@@ -597,14 +565,14 @@
   },
   "portuguese-synagogue": {
    "poke": 1,
-   "outside": 3
+   "outside": 1
   },
   "posthoornkerk": {
    "poke": 1,
    "outside": 14
   },
   "pulitzer-amsterdam": {
-   "poke": 6,
+   "poke": 5,
    "outside": 23
   },
   "rem-eiland": {
@@ -671,7 +639,7 @@
    "outside": 1
   },
   "social-history": {
-   "float": 25,
+   "float": 20,
    "poke": 3,
    "outside": 9
   },
@@ -714,7 +682,7 @@
    "float": 1
   },
   "valley": {
-   "poke": 23,
+   "poke": 22,
    "outside": 54
   },
   "victoria-hotel": {
@@ -784,7 +752,7 @@
    "poke": 36
   },
   "zevenlandenhuizen": {
-   "poke": 12,
+   "poke": 11,
    "outside": 22
   },
   "zuiderkerk": {

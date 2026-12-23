@@ -62,6 +62,18 @@ export const NOTE_FIXES: readonly NoteFix[] = [
     row: { template: 'doner', word: 'UFUK' } },
   { note: 'evertsen-52-66', place: 'Jan Evertsenstraat 58 (Akdeniz Reizen)', pand: P('012134101'), why: 'panoramas 2024-12-06 and 2025-09-26: the board on the canopy reads Akdeniz Reizen; the pand had no row and drew the vacant front',
     row: { template: 'travelAgency', word: 'AKDENIZ REIZEN', at: [4.855841, 52.371146] } },
+  // The 2026-12-17 corrections were staged and never published; each checked against newer listings on 2026-12-22.
+  { note: '91bd835d', place: 'Jan van Galenstraat 169 (Meneer van Galen)', pand: P('012143309'), why: 'café licence granted 2026-08-26 and FSQ 2026-08-13 both say Meneer van Galen; the staged Jantje van Galen was the café before it',
+    row: { template: 'brownBar', word: 'MENEER VAN GALEN', at: [4.856069, 52.374244] } },
+  { note: '62dfcbce', place: 'Prinseneiland 20G (Balanzs)', pand: P('012177384'), why: 'David: a yoga studio; FSQ "Balanzs", refreshed 2026-02-18, pilates and yoga; it was drawn as a gym lettered BALANZ S',
+    row: { template: 'fitness', word: 'BALANZS' }, refine: 'yoga' },
+  { note: 'ab430234', place: 'Postjesweg 103 (Simit Paleis)', pand: P('012130557'), why: 'David: simit, Turkish bakery; FSQ "Simit Paleis", refreshed 2026-10-26', refine: 'turkishBakery' },
+  { note: '78ec4674', place: 'Runstraat 26 (Nortvi)', pand: P('012173548'), why: 'David: luggage; FSQ "Nortvi", Luggage Store, refreshed 2026-11-11', refine: 'bags' },
+  { note: '6bc0a2d5', place: 'Runstraat 24 (Freitag)', pand: P('012174854'), why: 'David: bags; FSQ "Freitag", refreshed 2026-11-11', refine: 'bags' },
+  { note: '79b34597', place: 'Jan van Galenstraat / Mercatorstraat 87 (Helal Lokma)', pand: P('012104782'), why: 'the 2025 street photo letters HELAL LOKMA in red across this front, and FSQ has "Helal Lokma" at that point; the pand had no row and drew a house',
+    row: { template: 'takeaway', word: 'HELAL LOKMA', at: [4.849761, 52.372785] } },
+  { note: 'd9f1a280', place: 'Revaleiland 1 (Bar Hout)', pand: P('012246062'), why: 'FSQ "Bar Hout", refreshed 2026-11-01, at the south corner, where the street photo has its sign and terrace; the OSM point put the front round the back',
+    row: { template: 'coffeeBar', word: 'BAR HOUT', at: [4.87859, 52.39248] } },
   // De Clercqstraat 24-40 (David 2026-12-22 on the clercq-24-40 block: "a bunch of those businesses are gone"). Read from the
   // 2025-07-03 panoramas and David's December 2026 photo (/mnt/project-files/de-clercqstraat-rows/shops-on-davids-photo.jpg);
   // Le Smash (34), Stacks Diner (32), Froda's at 40 (FSQ "Froda's - Sourdough Focaccia", 40H, 2026-11-13; Pasta Bros on the

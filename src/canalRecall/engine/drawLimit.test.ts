@@ -1,7 +1,7 @@
 // Draw limit and pop fade (lane P2, #325). Run: node --import tsx --test src/canalRecall/engine/drawLimit.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clampToDrawLimit, drawLimitColour, drawLimitFlag, drawLimitFogFragment, drawLimitFogRange, drawLimitM, drawLimitWeights, packFogFar, unpackFogFar, DRAW_LIMIT_STREET_M } from './drawLimit.js';
+import { clampToDrawLimit, drawLimitColour, drawLimitFlag, drawLimitFogFragment, drawLimitFogRange, drawLimitM, drawLimitWeights, highView, packFogFar, unpackFogFar, DRAW_LIMIT_STREET_M } from './drawLimit.js';
 import { LeavingFades, popFadeFlag } from './popFade.js';
 import { keepReachM, pastMinDwell, RESIDENCY_MIN_DWELL_MS } from '../landmarks/landmarkResidency.js';
 import { DEPTH_FADE_DETAIL_GLSL, depthFadeColour, depthFadeRange, DEPTH_FADE_DESATURATE, DEPTH_FADE_HAZE } from '../look/depthFade.js';
@@ -18,6 +18,16 @@ test('the limit: fixed on the street, a clamped multiple of the eye-to-centre di
   assert.equal(drawLimitM(true, 300), 4000);
   assert.equal(drawLimitM(true, 1000), 6000);
   assert.equal(drawLimitM(true, 5000), 9000);
+});
+
+test('the start overview is never inside the haze: whatever the height, the view centre stays clear of the ramp', () => {
+  assert.equal(highView(250, 2800), false, 'a chase view keeps the street limit');
+  for (const eye of [500, 1500, 2500, 3967, 8000, 20000]) {
+    assert.equal(highView(eye, 2800), true, `${eye} m`);
+    const limit = drawLimitM(true, eye, 2800, 4000), range = drawLimitFogRange(depthFadeRange(eye), limit, true);
+    // The corner of a flat 16:9 view is about 1.2 times as far as its centre.
+    assert.equal(drawLimitWeights(eye * 1.2, range.near, range.far).opaque, 0, `${eye} m: no opaque haze over the map`);
+  }
 });
 
 test('fogFar packs the limit and the gentle ratio; float32 round trip within 0.5 %', () => {

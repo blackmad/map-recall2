@@ -77,7 +77,7 @@ const PostcardStrip: React.FC<{ name: string; photo?: string; onOpen: () => void
   >
     {photo && <img src={photo} referrerPolicy="no-referrer" alt="" className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25" />}
     <span className="relative flex-none text-[15px] leading-none text-[#1f4f7a]" style={{ fontFamily: 'Pacifico, cursive' }}>{t('quiz.greetingsFrom')}</span>
-    <span className="relative min-w-0 truncate text-[20px] uppercase leading-none tracking-wide text-[#b5441b]" style={{ fontFamily: 'Anton, Impact, sans-serif', WebkitTextStroke: '0.6px #2b1a0c' }}>{name}</span>
+    <span className="relative min-w-0 truncate text-[20px] leading-none text-[#b5441b]" style={{ fontFamily: 'Anton, Impact, sans-serif', WebkitTextStroke: '0.6px #2b1a0c' }}>{name}</span>
   </button>;
 };
 

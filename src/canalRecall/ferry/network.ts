@@ -93,7 +93,7 @@ export function ferrySegments(network: TransitNetwork, land: readonly Segment[],
 /** Add sea links after street junction construction. Crossing ferry shapes
  * are never stitched to one another or to a shoreline midway through a trip.
  * The links go into a copy of the graph's flat storage (`appendRoadGraph`). */
-export function connectFerryGraph<T>(graph: RoadGraph<T>, segments: readonly Segment[]): RoadGraph<T> {
+export function connectFerryGraph<T>(graph: RoadGraph<T>, segments: readonly { points: readonly Point[]; ferryLink?: Pick<FerryLink, 'id'> }[]): RoadGraph<T> {
   const { x, y, nodeCount } = graph.storage;
   const nodes: { x: number; y: number; key: string }[] = [];
   const links: { a: number; b: number; segmentIndex: number; metadata: T }[] = [];

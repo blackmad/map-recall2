@@ -160,7 +160,7 @@ test('a drive-by card offers Noticed, and one tap counts the landmark', async ({
   test.skip(testInfo.project.name !== 'desktop', 'one project is enough');
   test.setTimeout(180000);
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=1' });
-  const bounds = await page.evaluate(() => {
+  await page.evaluate(() => {
     const game = (window as any).canalRecallGame;
     const landmark = game.landmarks.find((l: any) => l.name === 'Westerkerk');
     game._landmarkSightingsCache = {};
@@ -171,16 +171,11 @@ test('a drive-by card offers Noticed, and one tap counts the landmark', async ({
     game._showLandmarkNotice(landmark, { kind: 'sticky' }, 'drive-by');
     game._landmarkNoticeAlpha = 1;
     game._landmarkNoticeState.elapsed = 1;
-    game._renderLandmarkNotice();
-    const rect = game.canvas.getBoundingClientRect();
-    const b = game._landmarkActionBounds;
-    return b && { x: rect.left + (b.x + b.w / 2) * rect.width / game.viewport.width, y: rect.top + (b.y + b.h / 2) * rect.height / game.viewport.height };
   });
-  expect(bounds, 'the drive-by card has a Noticed pill').not.toBeNull();
+  const pill = page.locator('#notice-card [data-notice-action]');
+  await expect(pill, 'the drive-by card has a Noticed pill').toBeVisible();
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/desktop-drive-by-noticed.png` });
-  // The live frame redraws the card; wait until its pill is where we measured.
-  await expect.poll(() => page.evaluate(() => !!(window as any).canalRecallGame._landmarkActionBounds)).toBe(true);
-  await page.mouse.click(bounds!.x, bounds!.y);
+  await pill.click();
   const after = await page.evaluate(() => ({
     sightings: JSON.parse(localStorage.getItem('canalRecall.landmarkSightings.v1') || '{}'),
     session: { ...(window as any).__canalRecallSession },

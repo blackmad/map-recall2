@@ -1068,7 +1068,7 @@ export default function App() {
               <PostcardRack placement="rail" cityId={currentCityId} cityCenter={currentCity.center} states={reviewStates} />
 
               <div className="space-y-2 pt-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-white/45">{t('quiz.also')}</p>
+                <p className="text-xs font-bold text-white/45">{t('quiz.also')}</p>
                 <div className="grid grid-cols-2 gap-1.5">
                   {FEATURE_CATEGORIES.filter((c) => !['all', 'water', 'streets', 'neighborhoods'].includes(c.id)).map((category) => (
                     <button

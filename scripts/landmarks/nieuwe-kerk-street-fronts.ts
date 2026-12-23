@@ -124,11 +124,18 @@ export function buildStreetFronts(b: BuildingTools, residual: number[][][][]): {
   for (const poly of cut(-6, -33, 27, -21)) if (areaOf(outer(poly)) > 8) { slab(outer(poly), 0, 6.4, 'greyBrick', 'slate'); low.push({height: 6.5, localPolygons: [poly]}); }
   {
     const g = wall([20.4, -31.6], [-3.9, -29.6], [0, -1]), n = 7, bay = g.len / n;
-    on(g, g.len / 2, 0, g.len, 0.9, 0.14, 'concrete'); on(g, g.len / 2, 5.75, g.len + 0.3, 0.75, 0.32, 'stone'); on(g, g.len / 2, 5.4, g.len, 0.2, 0.2, 'stone');
-    for (let k = 0; k <= n; k++) { const u = Math.min(g.len - 0.25, Math.max(0.25, k * bay)); on(g, u, 0.9, 0.42, 4.5, 0.2, 'stone'); on(g, u, 0, 0.7, 1.1, 0.3, 'concrete'); }
+    // The wall is a skin 0.22 m in front of the hall with the arches cut out of it, so the windows stand back in it.
+    // Its back lies inside the hall: on the hall's own face it would read as the wall the windows hang on.
+    const skin = 0.22, face = {...g, at: (u: number, o = 0) => g.at(u, o + skin)}, w = 2.05, foot = (k: number) => k === 4 ? 0 : 1.35;
+    const front = new T.Shape([[-g.len / 2, 0], [g.len / 2, 0], [g.len / 2, 6.4], [-g.len / 2, 6.4]].map(p => new T.Vector2(p[0], p[1])));
+    for (let k = 0; k < n; k++) { const y = foot(k) || 0.01, c = (k + 0.5) * bay - g.len / 2; front.holes.push(new T.Path(roundShape(w + 0.2, 5.15 - y).getPoints(6).reverse().map(p => new T.Vector2(p.x + c, p.y + y)))); }
+    plate(g, front, g.len / 2, 0, 'greyBrick', -0.25, skin + 0.25);
+    for (let k = 0; k < n; k++) if (foot(k)) on(face, (k + 0.5) * bay, 0, bay, 0.9, 0.14, 'concrete');
+    on(face, g.len / 2, 5.75, g.len + 0.3, 0.75, 0.32, 'stone'); on(face, g.len / 2, 5.4, g.len, 0.2, 0.2, 'stone');
+    for (let k = 0; k <= n; k++) { const u = Math.min(g.len - 0.25, Math.max(0.25, k * bay)); on(face, u, 0.9, 0.42, 4.5, 0.2, 'stone'); on(face, u, 0, 0.7, 1.1, 0.3, 'concrete'); }
     for (let k = 0; k < n; k++) {
-      const u = (k + 0.5) * bay, door = k === 4, y = door ? 0 : 1.35, w = 2.05, h = 5.05 - y;
-      plate(g, ring(roundShape(w + 0.7, h + 0.35), roundShape(w + 0.2, h + 0.1)), u, y, 'red', 0.01, 0.05);
+      const u = (k + 0.5) * bay, door = k === 4, y = foot(k), h = 5.05 - y;
+      plate(face, ring(roundShape(w + 0.7, h + 0.35), roundShape(w + 0.2, h + 0.1)), u, y, 'red', 0.01, 0.05);
       plate(g, ring(roundShape(w + 0.2, h + 0.1), roundShape(w - 0.1, h - 0.08)), u, y, 'white', 0.01, 0.14);
       plate(g, roundShape(w, h), u, y, 'glass', 0.02, 0.04);
       if (door) { on(g, u, 0, w, 3.4, 0.12, 'dark'); on(g, u, 3.4, w, 0.14, 0.16, 'white'); }
@@ -145,8 +152,18 @@ export function buildStreetFronts(b: BuildingTools, residual: number[][][][]): {
       const o: P2 = ccw ? [q[1] - p[1], p[0] - q[0]] : [p[1] - q[1], q[0] - p[0]];
       if (o[0] / len < 0.25) return; // faces the chapels, not the street
       const w = wall(p, q, o), n = Math.max(1, Math.round(len / 1.9)), step = (len - 0.6) / n;
-      on(w, len / 2, 3.62, len + 0.1, 0.46, 0.25, 'stone');
-      for (let k = 0; k < n; k++) { const u = 0.3 + (k + 0.5) * step, dr = n > 2 && k === Math.floor(n / 2); on(w, u, dr ? 0 : 0.6, step - 0.08, dr ? 3.05 : 2.95, 0.07, 'white'); on(w, u, dr ? 0 : 0.75, step - 0.35, dr ? 2.2 : 1.7, 0.12, dr ? 'dark' : 'glass'); on(w, u, 2.6, step - 0.35, 0.8, 0.12, 'glass'); }
+      on(w, len / 2, 3.62, len + 0.1, 0.46, 0.42, 'stone');
+      // Brick piers and a knee-high wall 0.3 m proud of the slab: the shop windows stand back between them.
+      const pier = 0.24, front = 0.3, back = (front - 0.25) / 2;
+      for (let k = 0; k <= n; k++) { const wide = k % n ? pier : 0.3 + pier / 2; on(w, k === 0 ? wide / 2 : k === n ? len - wide / 2 : 0.3 + k * step, 0, wide, 3.62, front + 0.25, 'brick', back); }
+      for (let k = 0; k < n; k++) {
+        const u = 0.3 + (k + 0.5) * step, dr = n > 2 && k === Math.floor(n / 2), ww = step - pier;
+        if (!dr) on(w, u, 0, ww, 0.6, front + 0.25, 'brick', back);
+        on(w, u, dr ? 0 : 0.6, ww, dr ? 3.6 : 3, 0.07, 'white');
+        // The light over a shop door is one dark sheet with the door (the shop behind both is unlit).
+        on(w, u, dr ? 0 : 0.75, ww - 0.2, dr ? 3.45 : 2.7, 0.12, dr ? 'dark' : 'glass');
+        on(w, u, dr ? 2.2 : 2.45, ww - 0.1, dr ? 0.4 : 0.15, 0.17, 'white');
+      }
     });
   }
   return low;

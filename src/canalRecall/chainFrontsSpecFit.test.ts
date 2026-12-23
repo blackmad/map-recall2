@@ -90,7 +90,7 @@ const rowOf = (slug: string) => templates.buildings[STOREFRONT_WALLS[slug].pand]
 
 test('names: a shared significant word, the spec name or its reference slug', () => {
   assert.ok(nameMatches('De Aardige Pers', 'AARDIGE PERS'));
-  assert.ok(!nameMatches('De Aardige Pers', 'SALVO ITALIAN'));
+  assert.ok(!nameMatches('De Aardige Pers', 'SALVO ITALIAN BAKEHOUSE'));
   assert.ok(nameMatches(['Golden Chopsticks', slugName('oriental-city-78751')], 'ORIENTAL CITY'));
   assert.ok(!nameMatches('De Aardige Pers', undefined));
 });
@@ -100,7 +100,7 @@ test('De Aardige Pers gives Salvo Italian its 4.4 m (notes 093d1931, eccff7f9)',
   assert.ok(b);
   const L = STOREFRONT_WALLS['de-aardige-pers-58278'].lengthM;
   assert.ok(Math.abs(b.span[0] * L - 4.47) < 0.05 && Math.abs(b.span[1] * L - L) < 0.05, `span ${b.span.map(v => (v * L).toFixed(2))}`);
-  assert.deepEqual(b.units.map(u => u[5]), ['SALVO ITALIAN']);
+  assert.deepEqual(b.units.map(u => u[5]), ['SALVO ITALIAN BAKEHOUSE']);
   assert.equal(templates.templates[b.row[0]], 'bakery');
   assert.deepEqual(STOREFRONT_SPEC_FIT['de-aardige-pers-58278'].span, [4.47, 11.04]);
   // The ODIN sign read on Salvo's stretch goes with it.
@@ -185,6 +185,17 @@ test('hotels draw their own house front (batch 2, note fb253929, SWEETS)', async
   } finally { delete g.__canalRecallHotelPlain; }
   const sweets = Object.entries(templates.buildings).filter(([, r]) => templates.templates[r[0]] === 'hotel' && /SWEETS/.test(String(r[3] ?? '')));
   assert.equal(sweets.length, 5);
+});
+
+test('a hotel with no shop beside it is marked quiet, not a painted shop (fb253929 SWEETS, d4c6f05d)', () => {
+  setShopTemplates(templates); setShopfronts({ version: 1, source: 'test', kinds: ['groundShop'], buildings: {} } as never);
+  const at = (pand: string) => (decorateShopfront({ type: 'Feature', geometry: null, properties: { id: `NL.IMBAG.Pand.${pand}` } } as never) as { properties: Record<string, unknown> }).properties;
+  try {
+    for (const pand of ['0363100012196113', '0363100012171242']) { assert.equal(at(pand).shopQuiet, true, pand); assert.equal(at(pand).shopKind, undefined, pand); }
+    assert.equal(at('0363100012173841').shopKind, 'groundShop', 'Wiechmann shares its floor with the Amstelstroom');
+    g.__canalRecallHotelPlain = false;
+    assert.equal(at('0363100012196113').shopKind, 'groundShop', '?hotelPlain=0');
+  } finally { delete g.__canalRecallHotelPlain; setShopfronts(null); setShopTemplates(null); }
 });
 
 test('corner meet (batch 2, notes 82f80a53 STACH, df2059f4 Tea Stories): flag and which end is the corner', async () => {

@@ -105,7 +105,23 @@
       ],
       "northOffsetDegrees": 59.387481311342526
     },
-    "spatialSuppression": false
+    "spatialSuppression": false,
+    "materialOverrides": {
+      "brick": "#92766d",
+      "concrete": "#d0c9b8",
+      "ochre": "#cdbb95",
+      "stone": "#f2ebda",
+      "red": "#8c4b44",
+      "frame": "#f3efe4",
+      "glass": "#5f8494",
+      "dark": "#33302e",
+      "slate": "#87939a",
+      "copper": "#8a9c9b",
+      "bronze": "#5a656b",
+      "green": "#93ab79",
+      "pink": "#fb86c2",
+      "gold": "#fbf8f0"
+    }
   },
   {
     "id": "museum-van-loon",
