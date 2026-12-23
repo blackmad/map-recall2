@@ -10,6 +10,7 @@ import type {BuildingTools} from './cultural-builders';
 import type {P2} from './hand-block-kit';
 import type {Look, Pen, Pt, Slope} from './amsterdam-1900/pieces';
 import type {Floor} from './clercq-84-builder';
+import {cornerBody} from './amsterdam-1930-row';
 import {BRICK, doors, front as anyFront, GREY, PAINT, shop, STONE, TRIM, win, WOOD, type Bay, type Front, type Head, type Top} from './amsterdam-1910-row';
 
 type Line = Omit<Front, 'S' | 'slope'> & {S: Floor[]; e: number};
@@ -47,8 +48,15 @@ export function buildDaCostakade67Row(_w: number, _d: number, b: BuildingTools) 
     {k: DARK, S: storeys([6.6, 9.8, 13.0], [4.4, 7.7, 10.9]), e: 14.6, bays: [{t: 2.35, w: 3.0}, {t: 5.2}], tops: [stepped(2.35, 14.6, 18.0, [14.45, 16.2])], pipe: 6.0, g: {windows: low(1.35, 3.3), doors: doors(4.3, 2, WOOD, 0.75)}},
     {k: DARK, S: storeys([6.65, 9.95, 13.2], [4.4, 7.8, 11.1]), e: 14.8, bays: [{t: 1.35}, {t: 3.5, door: 0, floors: [0, 1]}, {t: 3.5, floors: [2], top: 'field'}, {t: 5.65}], tops: [stepped(3.5, 14.8, 18.3, [14.7, 16.5])], pipe: 6.85, g: {windows: low(1.35, 3.5), doors: doors(4.9, 2, 'dark', 0.75)}},
     {S: storeys([7.4, 10.7, 13.9], [5.2, 8.4, 11.6]), e: 15.1, bays: [{t: 1.4}, {t: 3.45, door: 0, floors: [0, 1]}, {t: 3.45, floors: [2], top: 'field'}, {t: 5.5}], tops: [stepped(3.45, 15.1, 18.45, [15.0, 16.8])], g: {windows: [win(1.4, 1.15, 1.2, 3.6), win(3.45, 1.15, 1.2, 3.6)], doors: doors(4.8, 2, 'dark', 0.75)}},
-    {k: DARK, S: storeys([7.4, 10.7, 14.0], [5.1, 8.6, 11.8]), e: 15.35, bays: [{t: 2.85, w: 3.1}, {t: 6.0}], tops: [stepped(2.85, 15.35, 18.8, [15.5, 17.3])], pipe: 0.1, g: {shops: [shop(3.7, 6.6, GREY, 0.95, 2.95, 0.75)], windows: [win(2.4, 1.15, 1.2, 3.3)], doors: doors(0.5, 1, 'dark', 0.95)}},
+    {bare: true, k: DARK, S: storeys([7.4, 10.7, 14.0], [5.1, 8.6, 11.8]), e: 15.35, bays: [{t: 2.85, w: 3.1}, {t: 6.0}], tops: [stepped(2.85, 15.35, 18.8, [15.5, 17.3])], pipe: 0.1, g: {shops: [shop(3.7, 6.6, GREY, 0.95, 2.95, 0.75)], windows: [win(2.4, 1.15, 1.2, 3.3)], doors: doors(0.5, 1, 'dark', 0.95)}},
   ]);
+  // No. 81 turns the corner of the Allard Piersonstraat: a narrow front with balconies, then the plain side wall with three rows of windows (panoramas 2025-07-03).
+  const turn: P2[] = [[-9.62, 39.7], [-9.33, 46.66], [-7.2, 48.12], [2.82, 44.12]];
+  row(b, turn.slice(1), [
+    {bare: true, k: DARK, S: storeys([6.7, 9.9, 13.1], [4.5, 7.8, 11.0]), e: 15.35, heads: ['arch', 'arch', 'field'], bays: [{t: 1.29, w: 1.0, door: 0}], tops: [{m: 1.29, half: [[1.25, 17.2]], w: 0.95, y: [14.2, 16.0], round: true, hoist: false}], g: {doors: doors(0.8, 1, PAINT, 1.0)}},
+    {bare: true, k: DARK, S: storeys([7.0, 10.0, 13.2], [4.7, 8.0, 11.2]), e: 15.35, bays: [5.85, 7.25, 9.35].map(t => ({t, w: 1.05})), tops: [{m: 6.5, half: [[1.3, 16.4], [1.0, 16.4], [1.0, 17.3]], w: 1.1, y: [14.5, 16.1]}], g: {shops: [shop(0.7, 3.8, PAINT, 0.6, 3.3, 0.5)], windows: [win(6.2, 1.1, 1.0, 3.2), win(9.3, 1.1, 1.0, 3.2)]}},
+  ]);
+  cornerBody(b, turn, 9, roof(15.35), DARK);
 }
 
 /* 1903: round-headed windows in threes under one arch, or balconies on brackets; pointed attic fronts, white cornices, hoods over the hoist. */

@@ -151,6 +151,11 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'boutique', word: 'MUNRO', s: [4.87822846, 52.34973671, 4.8782114, 52.34970113] },
       { template: 'boutique', word: 'MUNRO', s: [4.87821464, 52.34969567, 4.87825142, 52.34968068] },
     ] },
+  { note: 'ten-streets', place: 'Beethovenstraat 81-91 (Sim Strength In Motion)', pand: P('012070836'), why: 'panorama 2025-07: Sim right of the doors, K/C Move left of them', row: { template: 'fitness', word: 'SIM STRENGTH IN MOTION', at: [4.8769887, 52.3461909] },
+    layout: [
+      { template: 'fitness', word: 'SIM STRENGTH IN MOTION', s: [4.876994, 52.3462222, 4.8769835, 52.3461596] },
+      { template: 'fitness', word: 'K C MOVE', s: [4.8770187, 52.3463706, 4.8770081, 52.3463071] },
+    ] },
   { note: 'ten-streets', place: 'Beethovenstraat 93-103 (I Do I Do)', pand: P('012085412'), why: 'panorama 2025-07: the physiotherapist left of the doors, I Do I Do right of them', row: { template: 'tailor', word: 'I DO I DO', at: [4.8768926, 52.3455697] },
     layout: [
       { template: 'tailor', word: 'I DO I DO', s: [4.8769013, 52.3456234, 4.8768839, 52.345516] },
