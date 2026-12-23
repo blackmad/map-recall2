@@ -4,7 +4,7 @@
 // detail level. A few of many (fronts, `merged`): one mesh of them all. One vertex-colour material a set, whose magenta faces take the item's paint; within `near` the full shape, beyond it the light
 // one; a screen-door dither fades items out from `fade` to `radius`. A dark patch under each stands in for its shadow,
 // so the sun's shadow pass draws none of them.
-// Cars are off unless `?parkedCars=1` (PARKED_CARS_DEFAULT). `?frontGreens=0`: that set is not fetched, registered or drawn.
+// Cars are off unless `?parkedCars=1` (PARKED_CARS_DEFAULT). `?frontGreens=0`, `?frontLeaves=0` (the leaves of front-leaves-v1): that set is not fetched, registered or drawn.
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
 import { GroundWait, onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
@@ -14,6 +14,8 @@ import { toLocal } from '../terraces/extract';
 import { carModel, CAR_SHAPES, type CarMesh, type CarModelId } from '../parkedCars/carModels';
 import { CAR_PAINTS, CAR_TILE_M, PARKED_CARS_DEFAULT, PARKED_CARS_EXTRACT, decodeTile, tileKeyAt, type CarPaint } from '../parkedCars/extract';
 import { FRONT_GREENS_DEFAULT, FRONT_GREENS_EXTRACT, decodeGreens } from '../frontGreens/extract';
+import { FRONT_LEAVES_EXTRACT, decodeLeaves } from '../frontGreens/leaves';
+import { tuftModel, type Tuft } from '../frontGreens/tuft';
 import { GREEN_SHADE, greenModel, type GreenModelId } from '../frontGreens/models';
 
 const W = () => globalThis as any;
@@ -23,9 +25,10 @@ function flagOn(name: string, env: string, kill: string, dflt: boolean): boolean
   return v === '1' || dflt;
 }
 export const parkedCarsOn = (): boolean => flagOn('parkedCars', 'PARKED_CARS', '__canalRecallParkedCars', PARKED_CARS_DEFAULT);
+export const frontLeavesOn = (): boolean => flagOn('frontLeaves', 'FRONT_LEAVES', '__canalRecallFrontLeaves', true);
 export const frontGreensOn = (): boolean => flagOn('frontGreens', 'FRONT_GREENS', '__canalRecallFrontGreens', FRONT_GREENS_DEFAULT);
 
-export interface StreetItem { model: string; paint: CarPaint; lng: number; lat: number; yaw: number; scale?: number }
+export interface StreetItem { model: string; paint: CarPaint; lng: number; lat: number; yaw: number; scale?: number; /** Metres over the ground. */ z?: number }
 /** Radius, fade start and full-shape distance, metres. */
 export interface StreetRange { radius: number; fade: number; near: number }
 export interface StreetSet {
@@ -38,8 +41,8 @@ export interface StreetSet {
   lift: number;
   decode(key: string, tile: any): StreetItem[];
   mesh(model: string, lo: boolean): CarMesh;
-  /** The dark patch: length along the item, depth, and its middle's distance along the item's +y. */
-  shade(model: string): readonly [number, number, number];
+  /** The dark patch: length along the item, depth, and its middle's distance along the item's +y. Nothing stands in for a shadow without it. */
+  shade?(model: string): readonly [number, number, number];
 }
 export const PARKED_CARS: StreetSet = {
   name: 'parked-cars', extract: PARKED_CARS_EXTRACT, order: 34, roughness: 0.42, lift: ROAD_LIFT.parking,
@@ -51,6 +54,11 @@ export const FRONT_GREENS: StreetSet = {
   name: 'front-greens', extract: FRONT_GREENS_EXTRACT, order: 35, roughness: 0.85, merged: true, lift: SIDEWALK_TOP,
   range: { desktop: { radius: 120, fade: 90, near: 26 }, touch: { radius: 75, fade: 55, near: 14 } },
   decode: decodeGreens, mesh: (m, lo) => greenModel(m as GreenModelId, lo), shade: m => GREEN_SHADE[m as GreenModelId],
+};
+export const FRONT_LEAVES: StreetSet = {
+  name: 'front-leaves', extract: FRONT_LEAVES_EXTRACT, order: 35, roughness: 0.85, lift: SIDEWALK_TOP,
+  range: { desktop: { radius: 120, fade: 90, near: 22 }, touch: { radius: 70, fade: 50, near: 12 } },
+  decode: decodeLeaves, mesh: (m, lo) => tuftModel(m as Tuft, lo),
 };
 export const MIN_ZOOM = 16;
 export const REBUILD_M = 15;
@@ -196,7 +204,7 @@ export class StreetLifeLayer {
     this.patch.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3)); this.patch.setAttribute('color', new THREE.BufferAttribute(new Float32Array(col), 4));
     this.patch.computeBoundingSphere(); this.patch.userData.triangles = pos.length / 9;
   }
-  private foot(item: StreetItem): number { return (this.groundBase?.([item.lng, item.lat]) ?? 0) + this.set.lift; }
+  private foot(item: StreetItem): number { return (this.groundBase?.([item.lng, item.lat]) ?? 0) + this.set.lift + (item.z ?? 0); }
   /** All items as one mesh, in place. */
   private merge(THREE: any, near: readonly number[], far: readonly number[]): void {
     const parts = [...near.map(i => ({ i, lo: false })), ...far.map(i => ({ i, lo: true }))].map(({ i, lo }) => ({ ...this.items[i], m: this.set.mesh(this.items[i].item.model, lo) }));
@@ -238,7 +246,7 @@ export class StreetLifeLayer {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 0, 1), pos = new THREE.Vector3(), size = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
     const place = (mesh: any, items: number[], patch: boolean) => {
       items.forEach((i, j) => {
-        const { item, x, y } = this.items[i], k = item.scale ?? 1, [length, depth, off] = this.set.shade(item.model), o = patch ? off * k : 0;
+        const { item, x, y } = this.items[i], k = item.scale ?? 1, [length, depth, off] = this.set.shade?.(item.model) ?? [0, 0, 0], o = patch ? off * k : 0;
         pos.set(x - Math.sin(item.yaw) * o, y + Math.cos(item.yaw) * o, this.foot(item) + (patch ? 0.012 : 0)); q.setFromAxisAngle(up, item.yaw);
         if (patch) size.set(length * k, depth * k, 1); else size.set(k, k, k);
         mesh.setMatrixAt(j, m4.compose(pos, q, size)); if (!patch) mesh.setColorAt(j, col.set(CAR_PAINTS[item.paint]));
@@ -248,7 +256,7 @@ export class StreetLifeLayer {
       this.scene.add(mesh); this.meshes.push(mesh); this.culls.push(new InstanceCull(THREE, mesh, { castShadow: false }));
     };
     const all = [...near, ...far];
-    if (all.length) { const m = new THREE.InstancedMesh(this.patch, this.patchMaterial, all.length); m.name = `${this.set.name}/shade`; m.renderOrder = -1; place(m, all, true); }
+    if (all.length && this.set.shade) { const m = new THREE.InstancedMesh(this.patch, this.patchMaterial, all.length); m.name = `${this.set.name}/shade`; m.renderOrder = -1; place(m, all, true); }
     if (this.set.merged) this.merge(THREE, near, far);
     else for (const [key, g] of groups) { const m = new THREE.InstancedMesh(this.geometry(g.id, g.lo), this.material, g.items.length); m.name = `${this.set.name}/${key}`; place(m, g.items, false); }
     Object.assign(this.debug, { near: near.length, far: far.length, rebuilds: this.debug.rebuilds + 1, buildMs: +(performance.now() - t0).toFixed(2) });
