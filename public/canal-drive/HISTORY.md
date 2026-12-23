@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Trees no longer pop (2026-12-23)
+
+David: "trees have a lot of pop-in". On a fixed ride down the Plantage (`npm run check:tree-pops`: the game's own tree layer and camera, 60 frames a
+second, no browser) a rider saw 894 trees appear and 251 change shape, each in one step or a 0.6 s dissolve.
+
+- **Two causes.** Whole 48 m squares of trees changed between the near and the far model at 60 m, in one frame, up to a quarter of the screen high. And trees
+  stood only where the camera's view box ends, some 230 m ahead of a rider plus padding, so rows began 415 to 570 m off in plain sight (haze starts
+  at 500 m). PR 631 (trees not tested every frame) had no part in it: the counts are the same with it off.
+- **By distance, not by clock** (`trees/treeReach.ts`). Round each line both models are drawn and share the pixels between them, more of the next with
+  every metre, tree by tree. The last model thins out the same way at 900 m (650 m on a phone), where a tree is under 2 % of the screen.
+- **A third model.** Past 190 m (120 on a phone; farther behind a longer lens) a tree is a `speck`: one closed crown of about 70 triangles, against 300
+  to 820, in the far model's mean colour. It pays for the longer reach.
+- **Measured**, same ride, before and after: pops 1,158 to 0; triangles a frame 423,000 to 289,000 (at most 789,000 to 416,000); trees drawn 558 to
+  1,858. From behind 283,000 to 172,000 triangles, on a phone 136,000 to 91,000 with 510 pops to 0. The tree step of a frame costs 0.3 ms more on the
+  processor on desktop. Not timed on a real graphics card.
+- **Shadows** are cast by trees within 450 m, further than the shadow box reaches.
+- **The check** keeps pops and triangles in `scripts/trees/tree-pops.known.json`; its test puts both old faults back and must see them.
+
 ## Planting that stands up, and trees on their feet (2026-12-22)
 
 Beside street photos the parks and boulevards were bare under the trees: shrub beds were a flat dark green with ovals, hedges outside the parks were

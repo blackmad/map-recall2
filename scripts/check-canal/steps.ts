@@ -200,7 +200,7 @@ export const REST_CHECKS = [
   'check:blank-walls', 'test:blank-walls',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
   'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
-  'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees',
+  'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees', 'check:tree-pops',
   'test:house-spec', 'test:house-publish', 'test:shopfront-gate', 'test:glb-raster', 'test:coverage',
   'test:street-appearance', 'test:building-nesting', 'test:bgt-plazas', 'test:glass-parts', 'test:world-format',
   'test:frame-budget', 'test:walk-bridges',
