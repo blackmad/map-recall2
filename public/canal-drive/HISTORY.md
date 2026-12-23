@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## A cornice on the second street of a house between two streets (2026-12-23)
+
+Ride note 3b59f783 (David, Beursstraat): "these tops look way too flat". Beursstraat 3 and 5 also front the Warmoesstraat.
+
+- Cause: `streetGableEnds` crowns only the nearer street (so no house shows its ornate gable twice) and treated the other street as
+  a rear: a bare brick triangle, whatever the house's stated cornice. 276 houses in the city stand between two streets.
+- Now `secondStreetFront` marks that end and `roofMesh.ts` draws a level cornice front there with the roof hipped behind it: the
+  cornice's own line on a cornice house, at most 1.2 m above the eaves under any other gable. `trimCutRoof` puts it back after a cut.
+- The random bracket belt and gutter no longer cross a front the roof crowns (`roofs/crownOnWall.ts`).
+- Count: `npx tsx scripts/audit-rear-crowns.ts` prints the through-lots and the street fronts without a full crown. Pinned in
+  `streetGableEnds.test.ts` with both houses' outlines.
+
 ## 136 plain canal houses, one entry a house (2026-12-22)
 
 Block D of the coverage list: the most-seen plain houses of the Keizersgracht, Prinsengracht, Herengracht and Singel, 21 models of 1 to 12 houses.

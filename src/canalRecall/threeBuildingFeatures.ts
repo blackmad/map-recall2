@@ -863,7 +863,7 @@ function gardenRoomTrisFor(f: Feature, building: MeshBuilding, look: BuildingLoo
  * blocks out changed grey lid → pitched coloured roof in one frame (the user's S1 pop-in at the Hoftuin).
  */
 export const shellRoofPlan = (plan: RoofPlan): RoofPlan => ({
-  ...plan, kind: SHELL_ROOF_KIND[plan.kind] ?? plan.kind, dormers: false, chimney: false, accents: false, shutters: false, streetRidge: undefined, streetEnds: undefined, sourceCrownFront: undefined,
+  ...plan, kind: SHELL_ROOF_KIND[plan.kind] ?? plan.kind, dormers: false, chimney: false, accents: false, shutters: false, streetRidge: undefined, streetEnds: undefined, secondFront: undefined, sourceCrownFront: undefined,
   gable: 'plain', clipToOutline: plan.clipToOutline, pieces: plan.pieces?.map(p => ({ ...p, plan: shellRoofPlan(p.plan) })),
 });
 /**
