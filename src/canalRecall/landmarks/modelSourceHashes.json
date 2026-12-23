@@ -1,5 +1,5 @@
 {
-  "toolchain": "5af92a7ede60f96fc14853bab96ebf719d6ebb65b1c7031741bfb5662000ec65",
+  "toolchain": "3dd5727e2af8b582c7035e04518ef8c87c069473c8e15efdf39999edc3f17d39",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -778,7 +778,7 @@
     "sarphatistraat-47": "b3f83dfc5d34559c786dfba236c741601896645439f1f946f373c0f904b5bb9b",
     "scheepvaarthuis": "fd4ae64b496c6ec26c657ef9f6bfd1288149bb8e6309c5f0bf7968d33b7311dd",
     "scheepvaartmuseum": "604346d60be05577e934f65f45dd14bbc39592e40323dae091eeee816ea29246",
-    "scheltema": "7385d037ba27cdeab65dbb1817f5411205bc8ea9852c6700f0f4f5d31ba05db1",
+    "scheltema": "c4acad330704cc0648a1d91b520ae16a47e0f6fbdd1e0cf9b7f75808f3e6e0f1",
     "schiller-rembrandtplein": "28610bf7c27bad69ebcd5cae11f80426316433708de80fddbbdbf38e2ae23bc7",
     "school-marnixstraat-2": "5480a0e9bcaa2c12e513fe58b59ef7db79f062b8f9cc0c97df72a925c79ae153",
     "school-raamplein-1": "9f5e9ad599fe75851b2bf8cb690d00b847293b4fcc7a6af74c82785cc32a5d7f",

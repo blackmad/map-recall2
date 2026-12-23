@@ -4198,20 +4198,20 @@
         4.893568102495726,
         52.37212259797889
       ],
-      "headingDegrees": 102.7116791473693,
-      "lengthMetres": 26.57905429659337,
-      "widthMetres": 24.20944735155051
+      "headingDegrees": 102.7,
+      "lengthMetres": 26.8,
+      "widthMetres": 24.5
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 180.1196208526307,
+    "facingOffsetDegrees": 0,
     "spatialSuppression": false,
     "surveyed": {
       "anchor": [
         4.893404379268778,
         52.372135134784074
       ],
-      "northOffsetDegrees": 102.8313,
-      "source": "Current individual BAG polygon, actual street facade surveyed against OSM geometry. Primary facade photographs and AHN5/3DBAG heights above local terrain."
+      "northOffsetDegrees": 0,
+      "source": "BAG outline (CC0) in native east/south metres above the pavement; three street sides drawn from straightened Gemeente Amsterdam panoramas of 2019-2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
     },
     "attribution": {
       "title": "Scheltema / Rokin 9–15",
@@ -4219,7 +4219,21 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2022_Rokin_9-15,_Asd_(01).jpg",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction; no imported meshes or photographic textures. Exact mapped parent retained with neighboring buildings excluded."
+      "modifications": "Texture-free reconstruction of the Rokin, lane and Nes sides measured on Gemeente Amsterdam panoramas (CC BY 4.0), with BAG outline and roofs simplified after 3DBAG (CC BY 4.0)"
+    },
+    "heightMetres": 25.1,
+    "materialOverrides": {
+      "brick": "#80574a",
+      "sandstone": "#a39272",
+      "stone": "#d6d2c8",
+      "white": "#dcd5c0",
+      "greyBrick": "#8b8a87",
+      "ochre": "#8f8063",
+      "copper": "#33363a",
+      "dark": "#23272a",
+      "slate": "#5a5653",
+      "blue": "#3c6f8f",
+      "glass": "#3a444c"
     },
     "bagYear": 1830
   },

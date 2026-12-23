@@ -1224,6 +1224,13 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     concrete: {slot: 'accent', measured: '#7d7a73', why: 'the grey concrete frame of the museum wing, same panorama'},
     greyBrick: {slot: 'accent', measured: '#74767a', why: 'the grey metal window frames and zinc side walls of the museum wing, and the lead of the old panes'},
   },
+  scheltema: {
+    brick: {slot: 'brick', measured: '#80574a', why: 'the red-brown brick of Rokin 9-15 between its sandstone dressings, b_20250108_1349_Track24_Sphere_00204 (the lane side reads a little browner in TMX7316010203-002031_pano_0003_000217)'},
+    ochre: {slot: 'accent', measured: '#8f8063', why: 'the darker stone inside the blind arch of the left gable, same panorama'},
+    copper: {slot: 'accent', measured: '#33363a', why: 'dark letters, lamps and window sills, b_20250108_1349_Track25_Sphere_00041'},
+    greyBrick: {slot: 'accent', measured: '#8b8a87', why: 'the grey stone piers and feet of the shop storey, same panoramas'},
+    blue: {slot: 'accent', measured: '#3c6f8f', why: 'the framed poster at the corner of the Nes'},
+  },
   'huis-de-pinto': {
     ochre: {slot: 'stucco', measured: '#d9d3ca', why: 'the white-painted plaster front of Sint Antoniesbreestraat 69, b_20250108_1349_Track02_Sphere_00042'},
     copper: {slot: 'accent', measured: '#26272a', why: 'the black iron scrolls, brackets and notice case, same panorama'},

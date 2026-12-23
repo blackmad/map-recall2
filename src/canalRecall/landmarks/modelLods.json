@@ -1558,17 +1558,18 @@
   }
  },
  "scheltema": {
-  "sourceHash": "c18d6bd1c3587ccc",
+  "sourceHash": "3da93adacec77185",
   "buildVersion": 2,
-  "bytes": 67124,
-  "triangles": 2598,
-  "lod1SourceHash": "dc705a97405b41e0",
+  "bytes": 104500,
+  "triangles": 5300,
+  "lod1SourceHash": "3da93adacec77185",
   "lod2": {
-   "sourceHash": "c18d6bd1c3587ccc",
+   "sourceHash": "3da93adacec77185",
    "buildVersion": 6,
-   "bytes": 6592,
-   "triangles": 161,
-   "lod1SourceHash": "dc705a97405b41e0"
+   "bytes": 59476,
+   "triangles": 2976,
+   "lod1SourceHash": "3da93adacec77185",
+   "cap": 330
   }
  },
  "haarlemmermeerstation": {
