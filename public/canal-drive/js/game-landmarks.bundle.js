@@ -314,8 +314,6 @@
     "setup.freeRideLandmarkQuiz": "Quiz me on landmarks",
     "setup.freeRideLandmarkQuizHint": "A modelled building in view, four names, one right",
     "freeRide.badge": "Free ride",
-    "freeRide.exit": "Exit",
-    "freeRide.exitLabel": "Leave free ride and go back to setup",
     "freeRide.wayCyclePath": "Cycle path",
     "freeRide.wayFootbridge": "Footbridge",
     "freeRide.wayPath": "Path",
@@ -1198,8 +1196,6 @@
     "setup.freeRideLandmarkQuiz": "Overhoor me op gebouwen",
     "setup.freeRideLandmarkQuizHint": "Een gemodelleerd gebouw in zicht, vier namen, \xE9\xE9n goed",
     "freeRide.badge": "Vrij rijden",
-    "freeRide.exit": "Stoppen",
-    "freeRide.exitLabel": "Stop met vrij rijden en ga terug naar het startscherm",
     "freeRide.wayCyclePath": "Fietspad",
     "freeRide.wayFootbridge": "Voetbrug",
     "freeRide.wayPath": "Pad",
@@ -3070,6 +3066,8 @@ Map source: ${osmUrl(places[i][0])}`);
   };
 
   // src/canalRecall/game/landmarkNotice.ts
+  var LEAVE_METRES = 250;
+  var LEAVE_SECONDS = 20;
   var DEFAULT_NOTICE_CONFIG = {
     exitRadius: 480,
     minSeconds: 6,
@@ -3086,7 +3084,7 @@ Map source: ${osmUrl(places[i][0])}`);
     let held;
     switch (hold.kind) {
       case "sticky":
-        held = true;
+        held = !hold.leave || !playerPosition || elapsed < LEAVE_SECONDS || Math.hypot(hold.leave.from.x - playerPosition.x, hold.leave.from.y - playerPosition.y) <= hold.leave.radius;
         break;
       case "timed":
         held = elapsed < hold.seconds;
@@ -3497,6 +3495,14 @@ Map source: ${osmUrl(places[i][0])}`);
   }
   function canShowMiniMap(enabled, input) {
     return enabled && !input.utilityOpen;
+  }
+
+  // src/canalRecall/game/freeRideTrivia.ts
+  function mayOpenTriviaCard(freeRide, viewportMode, gate) {
+    return freeRide ? canShowTeachingCard(gate) : canShowDriveByCard(viewportMode, gate);
+  }
+  function slimTriviaCard(freeRide, viewportMode, source) {
+    return freeRide && viewportMode === "compact" && (source === "drive-by" || source === "street");
   }
 
   // src/canalRecall/game/freeRideCollectionDraw.ts
@@ -8957,7 +8963,7 @@ ${register}` : detail,
      *  landmark, and "Noted" once it has been tapped. */
     _landmarkCardAction() {
       const notice = this._landmarkNotice;
-      if (!notice || this._landmarkNoticeSource !== "drive-by") return null;
+      if (!notice || this._landmarkNoticeSource !== "drive-by" || this.freeRide) return null;
       if (!this.landmarks.some((item) => item.id === notice.id)) return null;
       if (/[?&]landmarkQuestions=(0|false|off)(&|$)/.test(search())) return null;
       const done = !!this._landmarkSightings()[notice.id];
@@ -9095,7 +9101,7 @@ ${register}` : detail,
         this._neighborhoodNoticeTimer = 0;
       }
       this._landmarkNotice = this._withRotatedFact(notice, streetEntry);
-      this._landmarkNoticeHold = hold;
+      this._landmarkNoticeHold = hold.kind === "sticky" && source !== "arrival" && this.player ? { ...hold, leave: { from: { x: this.player.x, y: this.player.y }, radius: LEAVE_METRES * PIXELS_PER_METER } } : hold;
       this._landmarkNoticeSource = source;
       this._landmarkNoticeState = openNotice();
       if (source !== "arrival") this._lastTriviaAt = this.raceTime;
@@ -9562,8 +9568,8 @@ ${register}` : detail,
         candidates.push(landmark);
       }
       if (this._tryLandmarkQuestion()) return;
-      if (this.freeRide) return;
-      if (!canShowDriveByCard(this.viewport?.mode, this._teachingGate())) return;
+      const free = !!this.freeRide;
+      if (!mayOpenTriviaCard(free, this.viewport?.mode, this._teachingGate())) return;
       if (!driveByGapElapsed(this._lastDriveByAt, this.raceTime)) return;
       if (this._landmarkNotice && !mayReplaceNotice(
         this._landmarkNoticeSource ?? null,
@@ -9580,7 +9586,7 @@ ${register}` : detail,
         this._showLandmarkNotice(nearest, { kind: "sticky" }, "drive-by");
         this._lastDriveByAt = this.raceTime;
         this.vectorMap.setActiveLandmark(nearest);
-      }
+      } else if (free) this._freeRideStreetOrigin?.();
     }
     _neighborhoodAt(x, y) {
       return neighborhoodAt(this.neighborhoods, x, y);
@@ -9627,7 +9633,8 @@ ${register}` : detail,
       const ctx = this.ctx;
       const alpha = this._landmarkNoticeAlpha;
       if (alpha <= 0) return;
-      const collapsed = cardCollapsed(this._landmarkNoticeSource, this._landmarkNoticeState.elapsed);
+      const slim = slimTriviaCard(!!this.freeRide, this.viewport?.mode, this._landmarkNoticeSource);
+      const collapsed = slim || cardCollapsed(this._landmarkNoticeSource, this._landmarkNoticeState.elapsed);
       const shortPhone = this.viewport?.mode === "compact" && (this.viewport?.height ?? Infinity) < 800 && !!this._landmarkCardAction();
       const img = collapsed || shortPhone ? null : this._landmarkImages && this._landmarkImages.get(lm.id);
       const hasImage = !!(img && img.complete && img.naturalWidth > 0);
@@ -9646,7 +9653,7 @@ ${register}` : detail,
           body,
           lines,
           photoUrl: hasImage && img ? img.currentSrc || img.src : "",
-          more: lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55 ? t("card.more") : "",
+          more: !slim && (lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55) ? t("card.more") : "",
           action: action2,
           inline: shortPhone,
           stamped: false,

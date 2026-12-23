@@ -54,8 +54,6 @@ export const nl: Record<MessageKey, string> = {
   'setup.freeRideLandmarkQuiz': 'Overhoor me op gebouwen',
   'setup.freeRideLandmarkQuizHint': 'Een gemodelleerd gebouw in zicht, vier namen, één goed',
   'freeRide.badge': 'Vrij rijden',
-  'freeRide.exit': 'Stoppen',
-  'freeRide.exitLabel': 'Stop met vrij rijden en ga terug naar het startscherm',
   'freeRide.wayCyclePath': 'Fietspad',
   'freeRide.wayFootbridge': 'Voetbrug',
   'freeRide.wayPath': 'Pad',

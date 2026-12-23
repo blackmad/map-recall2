@@ -275,8 +275,6 @@
     "setup.freeRideLandmarkQuiz": "Quiz me on landmarks",
     "setup.freeRideLandmarkQuizHint": "A modelled building in view, four names, one right",
     "freeRide.badge": "Free ride",
-    "freeRide.exit": "Exit",
-    "freeRide.exitLabel": "Leave free ride and go back to setup",
     "freeRide.wayCyclePath": "Cycle path",
     "freeRide.wayFootbridge": "Footbridge",
     "freeRide.wayPath": "Path",
@@ -1159,8 +1157,6 @@
     "setup.freeRideLandmarkQuiz": "Overhoor me op gebouwen",
     "setup.freeRideLandmarkQuizHint": "Een gemodelleerd gebouw in zicht, vier namen, \xE9\xE9n goed",
     "freeRide.badge": "Vrij rijden",
-    "freeRide.exit": "Stoppen",
-    "freeRide.exitLabel": "Stop met vrij rijden en ga terug naar het startscherm",
     "freeRide.wayCyclePath": "Fietspad",
     "freeRide.wayFootbridge": "Voetbrug",
     "freeRide.wayPath": "Pad",
@@ -3196,6 +3192,40 @@
     return { point, inside: true, moved: false };
   }
 
+  // src/canalRecall/game/teachingSurface.ts
+  function canShowMiniMap(enabled, input2) {
+    return enabled && !input2.utilityOpen;
+  }
+  function canShowPoiLabels(labelsWanted, input2) {
+    return labelsWanted && !input2.quizOpen && !input2.promptVisible;
+  }
+
+  // src/canalRecall/game/freeRideTrivia.ts
+  var STREET_ORIGIN_AFTER_SECONDS = 3;
+  var StreetOriginCue = class {
+    name = "";
+    since = 0;
+    told = /* @__PURE__ */ new Set();
+    /** The name to explain now, or ''. It stays due until `tell` says its card had its turn. */
+    due(name, now) {
+      if (name !== this.name) {
+        this.name = name;
+        this.since = now;
+      }
+      return name && !this.told.has(name) && now - this.since >= STREET_ORIGIN_AFTER_SECONDS ? name : "";
+    }
+    tell(name) {
+      this.told.add(name);
+    }
+  };
+
+  // src/canalRecall/game/routeKnowledge.ts
+  function routeKnowledgeFor(index2, name, type, normalise2) {
+    const key = normalise2(name);
+    if (type === "bridge") return index2.get(`bridge:${key}`);
+    return index2.get(`${type}:${key}`) || index2.get(`${type === "street" ? "water" : "street"}:${key}`);
+  }
+
   // src/canalRecall/game/landmarkNotice.ts
   var DEFAULT_NOTICE_CONFIG = {
     exitRadius: 480,
@@ -3946,6 +3976,7 @@
       this._freeRideMarkers = [];
       this._freeRideRefresh = 0;
       this._freeRideOpened = /* @__PURE__ */ new Set();
+      this._freeRideOriginCue = null;
       this._freeRideCollection = null;
       if (this._freeRideLists) this._freeRideLists.reach = void 0;
       if (collectionEnabled(typeof location === "undefined" ? "" : location.search)) {
@@ -3962,7 +3993,6 @@
           collected: null
         };
       }
-      this._showFreeRideBar(true);
     }
     /** Back to the quiz rules: spoiler screening and the player's own label
      *  setting return. Safe to call when no free ride is running. */
@@ -3978,7 +4008,6 @@
       if (restore && !restore.labels) map?.setLabelsVisible?.(false);
       this._freeRideRestore = null;
       if (this.track) this.track.hideStartTag = false;
-      this._showFreeRideBar(false);
     }
     /** Every street and canal name is labelled in Free Ride. The anchors are
      *  indexed once per network and only those near the camera are tested. */
@@ -4204,8 +4233,7 @@
         this.showMiniMap ? rect(layout.minimap) : null,
         layout.dpad ? rect(layout.dpad.bounds) : null,
         this._landmarkCardBounds,
-        { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 },
-        this._freeRideBarRect()
+        { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 }
       ].filter((r) => !!r);
       const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked);
       const activeId = this._landmarkNotice?.id || "";
@@ -4326,16 +4354,6 @@
       drawDiscoveryToken(this.ctx, at.x, at.y, size, alpha);
       collection.tokenScreen = { key: token.key, x: at.x, y: at.y, size, alpha };
     }
-    /** The Free ride · Exit bar in canvas units, so markers keep off it. */
-    _freeRideBarRect() {
-      const bar = this._freeRideBar;
-      if (!bar || bar.hidden) return null;
-      const box = bar.getBoundingClientRect();
-      const canvas = this.canvas.getBoundingClientRect();
-      if (!box.width || !canvas.width) return null;
-      const sx = CANVAS_W / canvas.width, sy = CANVAS_H / canvas.height;
-      return { x: (box.left - canvas.left) * sx, y: (box.top - canvas.top) * sy, w: box.width * sx, h: box.height * sy };
-    }
     /** The engine's water test (water.json), or null before the water index is up. */
     _freeRideIsWater() {
       const map = this.vectorMap;
@@ -4453,6 +4471,18 @@
       this._noteFreeRideOpened(this._landmarkNotice?.id || name);
       return true;
     }
+    /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
+    _freeRideStreetOrigin() {
+      const cue = this._freeRideOriginCue ||= new StreetOriginCue();
+      const name = cue.due(this._lastPlaqueName || "", this.raceTime);
+      if (!name) return;
+      const before = this._landmarkNotice;
+      cue.tell(name);
+      const type = isBoat(this.travelMode) ? "water" : "street";
+      if (!routeKnowledgeFor(this.streetKnowledge, name, type, (value) => this._normaliseCanalName(value))?.nameOrigin) return;
+      this._showStreetKnowledge(name, type, true);
+      if (this._landmarkNotice !== before) this._lastDriveByAt = this.raceTime;
+    }
     /** Open the shipped origin/register card for a name, even if it was shown
      *  earlier this ride (a tap is a request, not a drive-by). */
     _openKnowledgeCard(name, type) {
@@ -4493,59 +4523,6 @@
         }
       }
       saveCollection(store, collection.state);
-    }
-    /** The "Free ride · Exit" bar: where the destination card sits on a wide
-     *  screen, under the plaque on a phone. */
-    _showFreeRideBar(visible) {
-      let bar = this._freeRideBar ?? document.getElementById("free-ride-bar");
-      if (!bar && visible) {
-        bar = document.createElement("div");
-        bar.id = "free-ride-bar";
-        bar.setAttribute("role", "group");
-        bar.innerHTML = '<span class="free-ride-badge enamel-plaque"></span><button id="free-ride-exit" type="button"></button>';
-        bar.querySelector("button").addEventListener("click", () => {
-          this._openRouteSetup?.();
-        });
-        document.body.appendChild(bar);
-      }
-      this._freeRideBar = bar;
-      if (!bar) return;
-      bar.hidden = !visible;
-      this._freeRideBarKey = "";
-      if (!visible) return;
-      bar.setAttribute("aria-label", t("freeRide.badge"));
-      bar.querySelector(".free-ride-badge").textContent = t("freeRide.badge");
-      const exit = bar.querySelector("button");
-      exit.textContent = t("freeRide.exit");
-      exit.setAttribute("aria-label", t("freeRide.exitLabel"));
-    }
-    /** Called each frame while riding free; moves the bar only when the layout
-     *  moved. Hidden while a card or panel owns the screen. */
-    _placeFreeRideBar() {
-      const bar = this._freeRideBar;
-      if (!bar || !this.freeRide) return;
-      const layout = this._hudRects();
-      const rect = this.canvas.getBoundingClientRect();
-      const sx = rect.width / CANVAS_W;
-      const sy = rect.height / CANVAS_H;
-      const hidden = !!this._utilityOpen || this.state !== GameState.RACING;
-      let key;
-      let style;
-      if (layout.destinationInRecall) {
-        const top = (layout.recall.y + layout.recall.height + 10) * sy + rect.top;
-        key = `c|${top.toFixed(1)}|${hidden}`;
-        style = { top: `${top}px`, left: "50%", right: "", transform: "translateX(-50%)" };
-      } else {
-        const d = layout.destination;
-        const top = d.y * sy + rect.top;
-        const right = window.innerWidth - ((d.x + d.width) * sx + rect.left);
-        key = `w|${top.toFixed(1)}|${right.toFixed(1)}|${hidden}`;
-        style = { top: `${top}px`, right: `${right}px`, left: "", transform: "" };
-      }
-      if (key === this._freeRideBarKey) return;
-      this._freeRideBarKey = key;
-      Object.assign(bar.style, style);
-      bar.hidden = hidden;
     }
   };
   function installFreeRide(target) {
@@ -12202,14 +12179,6 @@
     }
   };
 
-  // src/canalRecall/game/teachingSurface.ts
-  function canShowMiniMap(enabled, input2) {
-    return enabled && !input2.utilityOpen;
-  }
-  function canShowPoiLabels(labelsWanted, input2) {
-    return labelsWanted && !input2.quizOpen && !input2.promptVisible;
-  }
-
   // src/canalRecall/game/trackpadTwist.ts
   var TWIST_DEADZONE_DEG = 6;
   var WHEEL_TWIST_DEG_PER_PX = 0.25;
@@ -13042,12 +13011,16 @@
     const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
     return (deg % 360 + 360) % 360;
   }
+  function signSub(name, neighborhood) {
+    const plain = (text) => text.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "").toLowerCase();
+    return neighborhood && plain(neighborhood) !== plain(name) ? neighborhood : void 0;
+  }
   function rideHudModel(input2) {
     const notes = [];
     if (input2.rule) notes.push({ id: "rule", text: input2.rule });
     if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
     if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
-    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: input2.neighborhood || void 0, reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
+    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: signSub(input2.street, input2.neighborhood), reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
     return { compact: input2.compact, stacked: input2.stacked, ...input2.lead && here && !here.hidden ? { lead: input2.lead } : {}, here, notes, goal: input2.goal };
   }
   function rideHudOn() {
@@ -13067,10 +13040,13 @@
     if (!root || !box?.width || !box.height) return null;
     const sx = canvasW / box.width, sy = canvasH / box.height;
     const rectOf = (selector) => {
-      const r = root.querySelector(selector)?.getBoundingClientRect();
-      return r?.width && r.height ? { x: (r.left - box.left) * sx, y: (r.top - box.top) * sy, width: r.width * sx, height: r.height * sy } : null;
+      const shown = [...root.querySelectorAll(selector)].map((el) => el.getBoundingClientRect()).filter((r) => r.width && r.height);
+      if (!shown.length) return null;
+      const left = Math.min(...shown.map((r) => r.left)), top = Math.min(...shown.map((r) => r.top));
+      const right = Math.max(...shown.map((r) => r.right)), bottom = Math.max(...shown.map((r) => r.bottom));
+      return { x: (left - box.left) * sx, y: (top - box.top) * sy, width: (right - left) * sx, height: (bottom - top) * sy };
     };
-    const here = rectOf(".ride-here");
+    const here = rectOf(".ride-here > *");
     const goal = rectOf(".ride-goal");
     return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
   }
@@ -14178,10 +14154,7 @@
       if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
       if (showMiniMap) this._renderMinimap();
       this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
-      if (free) {
-        this._renderFreeRideMarkers();
-        this._placeFreeRideBar();
-      }
+      if (free) this._renderFreeRideMarkers();
       this._renderLandmarkNotice();
       this._renderNeighborhoodNotice();
       this._renderZoomBadge();

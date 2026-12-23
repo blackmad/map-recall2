@@ -3,6 +3,48 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Free ride tells you things",
+      "text": "Ride past a church, a museum or another known place in free ride and its card opens by itself, with a fact and a photo. Turn into a street and you read where its name comes from. Nothing is asked. On a phone the card is a small strip; tap it for the whole story. On every ride, a card now makes way for the next one, or closes once you have ridden well away from it.",
+      "where": [
+        4.884,
+        52.3741
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-free-ride-trivia-before.jpg",
+          "alt": "Free ride on the Prinsengracht by the Westerkerk, without a card, on a computer and a phone",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-free-ride-trivia-after.jpg",
+          "alt": "The same spot with the Westerkerk card open: a photo and three facts on a computer, a two-line strip on a phone",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A clear view in free ride",
+      "text": "The \"Free ride\" badge and the Exit button are gone. To stop, press P and choose Route setup; on a phone, tap the map, then the gear. A street with the same name as its neighbourhood, such as Narva-eiland, is named once on the sign. In a narrow window a long name gets smaller letters, so the sign no longer breaks it in the middle of a word.",
+      "where": [
+        4.8814,
+        52.39315
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-free-ride-clear-before.jpg",
+          "alt": "The top corners of the screen at Narva-eiland, on a computer and a phone: the sign says the name twice, with a Free ride badge and an Exit button",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-free-ride-clear-after.jpg",
+          "alt": "The same corners with one name on the sign and no badge or button",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Shops that sell what they really sell",
       "text": "About 640 shops had the wrong goods inside. A coffee bar now has beans in the window, an art supplier has paint and easels, a tanning studio has a sunbed, and a warung has hot dishes behind glass. Butchers, fishmongers, delis, wine shops and tobacconists no longer share one window of jars. Of the 391 shops with an empty sign, 79 now show their name and 78 turned out to be houses.",
       "where": [

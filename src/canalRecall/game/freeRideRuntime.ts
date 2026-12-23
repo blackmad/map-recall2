@@ -1,6 +1,6 @@
 // Free Ride, the browser half: markers over the notable places near the
-// rider, taps that open their cards, the plaque's tally line, and the small
-// "Free ride · Exit" bar.
+// rider, taps that open their cards, and the plaque's tally line. The way
+// out is every ride's: Route setup, on the pause card and in settings.
 //
 // What gets a marker and where markers may sit is decided in `freeRide.ts`,
 // tested without a canvas. The cards themselves are the game's own landmark,
@@ -36,6 +36,8 @@ import { isBoat } from './modes';
 import { bridgeMarkerAnchor, facadeNudge, freeRideWayTapAllowed, landAnchor, tapOnOpenWater, type IsWater } from './freeRideWater';
 import type { LandmarkHost } from './host';
 import type { Hud, Track } from './collaborators';
+import { StreetOriginCue } from './freeRideTrivia';
+import { routeKnowledgeFor } from './routeKnowledge';
 import { DEFAULT_NOTICE_CONFIG, type NoticeHold } from './landmarkNotice';
 import type { NoticeSource } from './driveByTrigger';
 import type { LandmarkNotice, WorldPoint } from './worldTypes';
@@ -99,9 +101,10 @@ export interface FreeRideHost extends LandmarkHost {
   _freeRidePinSight?: PinSightCache;
   _freeRideMarkerLast?: Map<string, { x: number; y: number; label: string; kind: FreeRideNearby['kind']; width: number; height: number }>;
   _freeRideOpened?: Set<string>;
+  _freeRideOriginCue?: StreetOriginCue | null;
+  /** What the street sign says (presentationRuntime.ts). */
+  _lastPlaqueName?: string;
   _freeRideRestore?: { labels: boolean } | null;
-  _freeRideBar?: HTMLElement | null;
-  _freeRideBarKey?: string;
   _freeRideLabels?: { labels: unknown; names: Set<string>; index: StreetLabelCandidates<StreetLabelAnchor> } | null;
   /** The collection (freeRideCollection.ts); null unless `?collection=1` (off by default, F1 #311). */
   _freeRideCollection?: FreeRideCollectionState | null;
@@ -116,7 +119,6 @@ export interface FreeRideHost extends LandmarkHost {
   _ensureLandmarkImage(landmark: LandmarkNotice | null): void;
   _inspectBuildingAt(clientX: number, clientY: number): void;
   _hudRects(): HudLayout;
-  _openRouteSetup?(): void;
 }
 
 export interface FreeRideListsCache {
@@ -188,6 +190,7 @@ export class GameFreeRideRuntime {
     this._freeRideMarkers = [];
     this._freeRideRefresh = 0;
     this._freeRideOpened = new Set();
+    this._freeRideOriginCue = null;
     this._freeRideCollection = null;
     if (this._freeRideLists) this._freeRideLists.reach = undefined;
     if (collectionEnabled(typeof location === 'undefined' ? '' : location.search)) {
@@ -197,7 +200,6 @@ export class GameFreeRideRuntime {
         token: null, tokenScreen: null, tokenHidden: null, corridor: null, stampMoment: null, stampPostcard: null, collected: null,
       };
     }
-    this._showFreeRideBar(true);
   }
 
   /** Back to the quiz rules: spoiler screening and the player's own label
@@ -214,7 +216,6 @@ export class GameFreeRideRuntime {
     if (restore && !restore.labels) map?.setLabelsVisible?.(false);
     this._freeRideRestore = null;
     if (this.track) this.track.hideStartTag = false;
-    this._showFreeRideBar(false);
   }
 
   /** Every street and canal name is labelled in Free Ride. The anchors are
@@ -465,7 +466,6 @@ export class GameFreeRideRuntime {
       layout.dpad ? rect(layout.dpad.bounds) : null,
       this._landmarkCardBounds,
       { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 },
-      this._freeRideBarRect(),
     ].filter((r): r is ScreenRect => !!r);
     const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked);
     const activeId = this._landmarkNotice?.id || '';
@@ -578,17 +578,6 @@ export class GameFreeRideRuntime {
     collection.tokenHidden = null;
     drawDiscoveryToken(this.ctx, at.x, at.y, size, alpha);
     collection.tokenScreen = { key: token.key, x: at.x, y: at.y, size, alpha };
-  }
-
-  /** The Free ride · Exit bar in canvas units, so markers keep off it. */
-  _freeRideBarRect(): ScreenRect | null {
-    const bar = this._freeRideBar;
-    if (!bar || bar.hidden) return null;
-    const box = bar.getBoundingClientRect();
-    const canvas = this.canvas.getBoundingClientRect();
-    if (!box.width || !canvas.width) return null;
-    const sx = CANVAS_W / canvas.width, sy = CANVAS_H / canvas.height;
-    return { x: (box.left - canvas.left) * sx, y: (box.top - canvas.top) * sy, w: box.width * sx, h: box.height * sy };
   }
 
   /** The engine's water test (water.json), or null before the water index is up. */
@@ -720,6 +709,20 @@ export class GameFreeRideRuntime {
     return true;
   }
 
+  /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
+  _freeRideStreetOrigin(): void {
+    const cue = (this._freeRideOriginCue ||= new StreetOriginCue());
+    const name = cue.due(this._lastPlaqueName || '', this.raceTime);
+    if (!name) return;
+    const before = this._landmarkNotice;
+    cue.tell(name);
+    const type = isBoat(this.travelMode) ? 'water' : 'street';
+    if (!routeKnowledgeFor(this.streetKnowledge, name, type, value => this._normaliseCanalName(value))?.nameOrigin) return;
+    // The caller has checked that an open card has had its time (`mayReplaceNotice`).
+    this._showStreetKnowledge(name, type, true);
+    if (this._landmarkNotice !== before) this._lastDriveByAt = this.raceTime;
+  }
+
   /** Open the shipped origin/register card for a name, even if it was shown
    *  earlier this ride (a tap is a request, not a drive-by). */
   _openKnowledgeCard(name: string, type: 'street' | 'water' | 'bridge'): boolean {
@@ -766,61 +769,6 @@ export class GameFreeRideRuntime {
       }
     }
     saveCollection(store, collection.state);
-  }
-
-  /** The "Free ride · Exit" bar: where the destination card sits on a wide
-   *  screen, under the plaque on a phone. */
-  _showFreeRideBar(visible: boolean): void {
-    let bar = this._freeRideBar ?? document.getElementById('free-ride-bar');
-    if (!bar && visible) {
-      bar = document.createElement('div');
-      bar.id = 'free-ride-bar';
-      bar.setAttribute('role', 'group');
-      bar.innerHTML = '<span class="free-ride-badge enamel-plaque"></span><button id="free-ride-exit" type="button"></button>';
-      bar.querySelector('button')!.addEventListener('click', () => {
-        this._openRouteSetup?.();
-      });
-      document.body.appendChild(bar);
-    }
-    this._freeRideBar = bar;
-    if (!bar) return;
-    bar.hidden = !visible;
-    this._freeRideBarKey = '';
-    if (!visible) return;
-    bar.setAttribute('aria-label', tr('freeRide.badge'));
-    bar.querySelector('.free-ride-badge')!.textContent = tr('freeRide.badge');
-    const exit = bar.querySelector('button')!;
-    exit.textContent = tr('freeRide.exit');
-    exit.setAttribute('aria-label', tr('freeRide.exitLabel'));
-  }
-
-  /** Called each frame while riding free; moves the bar only when the layout
-   *  moved. Hidden while a card or panel owns the screen. */
-  _placeFreeRideBar(): void {
-    const bar = this._freeRideBar;
-    if (!bar || !this.freeRide) return;
-    const layout = this._hudRects();
-    const rect = this.canvas.getBoundingClientRect();
-    const sx = rect.width / CANVAS_W;
-    const sy = rect.height / CANVAS_H;
-    const hidden = !!this._utilityOpen || this.state !== GameState.RACING;
-    let key: string;
-    let style: Partial<CSSStyleDeclaration>;
-    if (layout.destinationInRecall) {
-      const top = (layout.recall.y + layout.recall.height + 10) * sy + rect.top;
-      key = `c|${top.toFixed(1)}|${hidden}`;
-      style = { top: `${top}px`, left: '50%', right: '', transform: 'translateX(-50%)' };
-    } else {
-      const d = layout.destination;
-      const top = d.y * sy + rect.top;
-      const right = window.innerWidth - ((d.x + d.width) * sx + rect.left);
-      key = `w|${top.toFixed(1)}|${right.toFixed(1)}|${hidden}`;
-      style = { top: `${top}px`, right: `${right}px`, left: '', transform: '' };
-    }
-    if (key === this._freeRideBarKey) return;
-    this._freeRideBarKey = key;
-    Object.assign(bar.style, style);
-    bar.hidden = hidden;
   }
 }
 

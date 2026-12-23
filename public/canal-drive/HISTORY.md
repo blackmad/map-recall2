@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Free Ride tells its facts, and lost its badge (2026-12-23)
+
+David: "don't need these controls", over the "Free ride" badge and the Exit button, and "free ride should show trivia".
+
+- The bar is gone. While loading it had no place yet and lay in the top left corner. The way out is every ride's: Route setup, on the pause card
+  (P or Esc) and in settings, which is also how a phone gets there.
+- `game/freeRideTrivia.ts`: the drive-by cards of the other rides open in Free Ride too, at their pace (15 s apart), and the origin of a street's
+  name opens after 3 s on it, once a ride, when no place nearby has the card. No question, no "Noticed" button. On a phone, where quiz rides open
+  no card by themselves, it is a strip of two lines: a full card lay over the bike.
+- Cards cycle, on every ride (David: "it should have some auto-cycle based on time/distance"). The next place or, in Free Ride, the next street's name
+  takes over 15 s after the last card; with nothing next, a card closes once the rider is 250 m from where it opened and it has been up for 20 s
+  (`landmarkNotice.LEAVE_METRES`). Since 2026-10-03 cards stayed until closed or replaced, because they vanished mid-sentence; in Free Ride nothing
+  replaced them, and one stayed for five minutes. Standing still keeps a card, so nobody loses it while reading.
+- A sign says a name once when the street and the neighbourhood share it (Narva-eiland).
+- A long name no longer breaks inside a word in a narrow window ("Utrechtsestr / aat" at 540 px): the type is sized by the longest word and the
+  room beside the card (`--sign-word`). Of the 300 longest-worded street names all broke there at 540 px and 16 at 620 px; now none do.
+
 ## Shops by what they sell, and no board without a name (2026-12-23)
 
 - **Why:** David on the Elandsgracht: "what is in the front of the rum baba window?" (a coffee roaster filed as a deli, with the deli's jars), then "maybe use 4sq to
@@ -16,6 +33,7 @@
   house beside its address. `paintedNames.ts`: 79 take the name of the business in the building, 78 become houses (the business is drawn next door, or it is no shop), 226 stay blank and 8 are baked into a house model of their own.
 - **Checked** against the 2025 street photos at Srikandi, Van Beek, two Sunday's, Rum Baba, Coffee+Kids, Biblos, New Draver, Candy Pirates and Madelief: all right; receipts for every change in `data/retail-ground/settled-trades.json`.
 - Run it after any rebuild of `shop-templates.json`, then `world:compile`; a second run changes nothing more.
+
 ## The street under the rider first (2026-12-23)
 
 - **Why:** David in the Houthavens: "ground is taking way too long to load". The ground is built in squares of about 1 km and nothing of a square is drawn until

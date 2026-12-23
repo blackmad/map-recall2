@@ -627,10 +627,6 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
 /* Free Ride (game/freeRideRuntime.ts): an enamel "Free ride" sign and Exit,
    placed each frame where the destination card would be, or under the plaque
    on a phone. */
-#free-ride-bar { position: fixed; z-index: 12; display: flex; align-items: center; gap: 8px; pointer-events: none; }
-#free-ride-bar[hidden] { display: none; }
-#free-ride-bar .free-ride-badge { padding: 7px 12px 6px; font: 700 18px/1 var(--font-plaque); white-space: nowrap; }
-#free-ride-bar button { pointer-events: auto; }
 #utility-buttons { position: fixed; right: 12px; bottom: 10px; z-index: 32; display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
 /* Tucked away while riding; a tap on the map or a mouse move brings them back. */
 #utility-buttons #open-settings,
