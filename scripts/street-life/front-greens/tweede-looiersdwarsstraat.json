@@ -1,0 +1,27 @@
+{"street": "Tweede Looiersdwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_10-00-02_00208", "at": [4.8795655, 52.3691175], "items": [
+  [234,"bistro"]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00211", "at": [4.8796679, 52.3689994], "items": [
+  [200,"climber-up",{"scale":0.9}],
+  [221,"bench"],
+  [266,"shrub-tall",{"scale":1.5}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00213", "at": [4.87973, 52.3689256], "items": [
+  [33,"shrub-wall",{"scale":0.5}],
+  [52,"climber-up",{"scale":1.1}],
+  [93,"pot-conifer",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00215", "at": [4.8798013, 52.368842], "items": [
+  [74,"climber-up",{"scale":0.7}],
+  [262,"climber-rose",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00223", "at": [4.8800788, 52.3685216], "items": [
+  [25,"shrub-tall",{"scale":0.6}],
+  [53,"shrub-wall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00228", "at": [4.8802514, 52.3683249], "items": [
+  [90,"shrub-wall",{"scale":0.8}],
+  [278,"shrub-wall",{"scale":0.3}]
+ ]}
+]}

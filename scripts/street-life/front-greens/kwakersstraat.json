@@ -1,0 +1,33 @@
+{"street": "Kwakersstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-31_10-03-10_00778", "at": [4.8691954, 52.368527], "items": [
+  [156,"shrub-tall",{"scale":0.7}],
+  [331,"shrub-tall",{"scale":1.6}]
+ ]},
+ {"id": "recording_2025-07-31_10-03-10_00782", "at": [4.868918, 52.3684689], "items": [
+  [22,"shrub-wall",{"scale":0.8}],
+  [304,"shrub-tall"],
+  [359,"pot-tree"]
+ ]},
+ {"id": "recording_2025-07-31_10-03-10_00785", "at": [4.8687151, 52.3684159], "items": [
+  [316,"shrub-wall",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-31_10-03-10_00787", "at": [4.8685787, 52.3683824], "items": [
+  [3,"climber-rose",{"scale":0.8}],
+  [303,"shrub-big",{"scale":0.9}],
+  [312,"shrub-big",{"scale":0.8}],
+  [325,"shrub-wall",{"scale":0.8}],
+  [326,"climber-rose",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-31_10-03-10_00789", "at": [4.8684418, 52.3683509], "items": [
+  [0,"shrub-big",{"scale":0.6}],
+  [296,"pot-tree",{"scale":0.8}],
+  [311,"climber-up",{"scale":0.9}],
+  [324,"shrub-wall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-07-31_10-03-10_00780", "at": [4.8690542, 52.3685024], "items": [
+  [11,"pot-flowers",{"scale":1.4}],
+  [330,"shrub-tall",{"scale":1.4}],
+  [343,"shrub-wall",{"scale":0.9}],
+  [356,"climber",{"scale":0.8}]
+ ]}
+]}
