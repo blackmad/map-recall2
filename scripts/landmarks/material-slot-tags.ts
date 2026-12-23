@@ -717,11 +717,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   // Read by eye off each model's street photo, 2026-12-22 (building triage, 'wrong colour'): walls drawn in a palette's
   // stock paint or in a guessed orange-red. Het Veem's whole front was the palette's gold paint (note 707193ab).
-  'het-veem': {
-    gold: {slot: 'brick', measured: '#998b76', why: 'palette name only: the buff brick of the walls, towers and gables (2025 street side, 2020 canal side), not gold'},
-    brick: {slot: 'brick', measured: '#6b574c', why: 'the brown brick bands and plinth'},
-    red: {slot: 'door', measured: '#6e3531', why: 'palette name only: the oxblood loading doors'},
-  },
   ketelhuis: {
     gold: {slot: 'stone', measured: '#c9b594', why: 'palette name only: the pale arches, bands and window frames, not gold'},
   },
@@ -6325,6 +6320,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     blue: {slot: 'glass', measured: '#38699b', why: 'the dark blue glass of the stair'},
     copper: {slot: 'paint', measured: '#a3a8aa', why: 'palette name only: the light grey metal plant rooms'},
     ochre: {slot: 'paint', measured: '#e09a78', why: 'palette name only: the terracotta soffit under the overhang'},
+  },
   // Haarlemmerstraat 165: crops w01-44, w02-300, w04-300 of haarlemmerstraat-165-inventory.json
   'haarlemmerstraat-165': {
     brick: {slot: 'brick', measured: '#6a5149', why: 'the dark brown brick (w01-44 in shade #5f4a44, sunlit #a07a5c; w02-300 under a blue sky #4a3c3e)'},
