@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-pillen",
+ "pand": "0363100012170471",
+ "brief": "scripts/landmarks/sarphati-pillen-brief.md",
+ "signature": [
+  "lozenge-windows",
+  "glass-ground-floor",
+  "joints"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 54.7,
+   "centre": [
+    4.9120855,
+    52.36217
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03434",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "lozenge-windows",
+     "kind": "other",
+     "where": "wide windows with round ends, seven on each of five floors",
+     "approxSizeM": [
+      5.3,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03434",
+     "how": "openings with filled corners"
+    },
+    {
+     "id": "glass-ground-floor",
+     "kind": "other",
+     "where": "glass ground floor set back under the front",
+     "approxSizeM": [
+      52,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03434",
+     "how": "tier()"
+    },
+    {
+     "id": "joints",
+     "kind": "other",
+     "where": "thin upright joints between the windows",
+     "approxSizeM": [
+      0.04,
+      14.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_04-38-42_03434",
+     "how": "slabs"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "weteringschans-huis-2004",
+ "name": "Weteringschans: yellow brick with a rounded gable and round canal balconies",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2004,
+ "surveyedSource": "BAG pand 0363100012179522 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012179522 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#b5a07c",
+  "stone": "#d8ccb4",
+  "bronze": "#2b2d31",
+  "slate": "#565458",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#35383b",
+  "concrete": "#d9d5c9"
+ },
+ "attribution": {
+  "title": "Weteringschans: yellow brick with a rounded gable and round canal balconies",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

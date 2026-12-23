@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Sarphatistraat: flats, pavilions, a tower, the Hyatt and eight fronts (2026-12-23)
+
+Count 19,232 → 19,255. Eighteen models in `sarphatistraat-villas-builder.ts`, `-blokken-`, `-hyatt-`, `-huizen-` and `-hoeken-builder.ts`: the five pale flats of 1988 on the Singelgracht and their dark sister on the street (one design, six
+buildings), the Nescio pavilions, the grey front with lozenge windows, the block of white window boxes with orange blinds and its 45 m tower, the dark corner beside it, the Hyatt with the three old fronts it swallowed, and eight single fronts.
+
+- **The Hyatt replaces a large recipe** (one yellow box with plain windows and a blank west end): `SHADOWED_BY_LANDMARK`.
+- **The front kit learned** `Light.reveal`: the sides of an opening in their own colour, which is what makes the white window boxes.
+- **Colours were judged in the game against the same panorama:** nine bricks came out too red or too yellow and were made greyer.
+- **Guessed:** rear walls, and the right-hand bay of the arched front below its second floor (a tree). **Not live:** shops are plain glass.
+
+## Weteringschans: eight buildings from 1954 to 2004 (2026-12-23)
+
+Count 19,224 → 19,232. Models `weteringschans-*` in `weteringschans-boogbalkons-builder.ts` and `weteringschans-huizen-builder.ts`: two long blocks with curved balconies, the flats beside the Museumplaza, three houses, a villa, and the little white park house
+that the register calls a transformer building.
+
+- **The outline kit learned** wide windows with two narrow side lights (`sideLight`).
+- **Round windows** are two solid discs, not painted shapes: a painted pane floats in front of its wall and fails the opening check.
+
 ## Beethovenstraat: the long rows on the west side and the hotel of 2013 (2026-12-23)
 
 Count 19,218 → 19,224. Seven models in `beethovenstraat-west-builder.ts`, across the street from the 1956 slabs and from the same kit: white balconies beside glass stairs, green and black half-round balconies in

@@ -35,6 +35,9 @@ export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
   // Apollohal, Apollolaan 2 (large recipe): the bespoke landmark draws Albert Boeken's 1934 barrel-vaulted steel-and-glass hall,
   // cantilevered SE entrance canopy, APOLLOHAL lettering, arched porches and brick director's house with porthole window.
   'ordinary-0363100012134507': 'apollohal',
+  // Hyatt Regency, Sarphatistraat / Spinozastraat 51 (large recipe): one yellow box with plain windows and a blank west end; the hand model
+  // (2026-12-23) draws the splayed brick bays and the three old fronts beside them.
+  'ordinary-0363100012243487': 'sarphati-hyatt',
   // Hotel Arena, 's-Gravesandestraat 51 (large recipe): the hand landmark (lane landmarks-east-20261206) draws the former
   // Sint Elisabeth Gesticht on the same 3DBAG shell with its gables, ridge turret and set-in cross windows.
   'ordinary-0363100012236788': 'hotel-arena',

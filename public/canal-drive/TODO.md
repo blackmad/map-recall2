@@ -332,6 +332,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.
 
 - **Zeeburgerdijk, three left:** the low round church hall (pand 0363100012119304), the gate lodge (0363100012184242) and a hut hidden in trees (0363100012186784).
+- **Sarphatistraat and Weteringschans:** after-1950 buildings are done (HISTORY). Left: 181046, 180766, 170467, 570341 and Weteringschans 171974, 172644, 193147, 184747, 167511, 175092.
+- **Sint Antoniesbreestraat:** the most-seen buildings still missing; being built.
 - **Beethovenstraat:** both sides between the Stadionkade and the De Boelelaan are done (HISTORY). Left: 088744, 126552, 105329, number 1 and Apollolaan 86.
 - **Ferdinand Bolstraat:** 1985 to 1987 is done (HISTORY). Left: 098285, 130876, 086323 (1993), 244385 (2016), and the hall 116974, 114096, 135128.
 - **Spaarndammerbuurt:** the blocks of 1975 to 1991 are done (HISTORY). Left: 156474, 162590, 153400 (old fronts), 245770 (2017), 127052 (1981), 134214, 130356, 089186, and the care home 065969.

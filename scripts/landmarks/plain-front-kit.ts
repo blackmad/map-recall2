@@ -10,7 +10,7 @@ import {addPolys, balcony, face, flushFaces, opening, pipe, planFrame, resetFace
 import {solid} from './timber-front-kit';
 
 /** One window or door: middle, foot, width, height, and how it is divided. */
-export type Light = {t: number; y: number; w: number; h: number; at?: number[]; cols?: number; bars?: number[]; frame?: Col; back?: Col; depth?: number; sill?: Col | false; edge?: number; bar?: number; shop?: boolean};
+export type Light = {t: number; y: number; w: number; h: number; at?: number[]; cols?: number; bars?: number[]; frame?: Col; back?: Col; depth?: number; sill?: Col | false; edge?: number; bar?: number; shop?: boolean; /** colour of the sides of the opening; absent: the wall's */ reveal?: Col};
 export type Roof = {kind: 'flat'; edge?: Col; edgeH?: number} | {kind: 'pitched'; ridge: number; c: Col; /** the hips' run at the viewer's left and right; absent or 0: a gable */ hipL?: number; hipR?: number; over?: number; gutter?: Col; /** flat top: how far the slopes run in from the walls before they stop at `ridge` */ run?: number; /** ridge parallel to `v`: a gable towards the street */ across?: boolean};
 export type Plain = {
   /** front line, viewer's left to right */ a: P2; c: P2; depth: number; top: number; wall: Col; roofing: Col;
@@ -46,7 +46,7 @@ export const row = (t0: number, d: number, n: number, ys: number[], l: Omit<Ligh
 export const each = (ts: number[], ys: number[], l: Omit<Light, 't' | 'y'>): Light[] => ys.flatMap(y => ts.map(t => ({...l, t, y})));
 
 export function light(b: BuildingTools, F: Face, l: Light) {
-  opening(b, F, l.t, l.y, l.w, l.h, {depth: l.depth ?? 0.13, frame: l.frame ?? 'frame', edge: l.edge ?? 0.08, bar: l.bar ?? 0.07, cols: l.cols ?? 1, ...(l.at ? {colsAt: l.at} : {}), ...(l.bars ? {bars: l.bars} : {}), ...(l.back ? {back: l.back} : {}), sill: l.sill ?? false, ...(l.shop ? {shopGlass: true} : {})});
+  opening(b, F, l.t, l.y, l.w, l.h, {depth: l.depth ?? 0.13, frame: l.frame ?? 'frame', edge: l.edge ?? 0.08, bar: l.bar ?? 0.07, cols: l.cols ?? 1, ...(l.at ? {colsAt: l.at} : {}), ...(l.bars ? {bars: l.bars} : {}), ...(l.back ? {back: l.back} : {}), sill: l.sill ?? false, ...(l.shop ? {shopGlass: true} : {}), ...(l.reveal ? {reveal: l.reveal} : {})});
 }
 /** The frame of a front line: u from a to c, v into the block. */
 export function frontFrame(a: P2, c: P2) {

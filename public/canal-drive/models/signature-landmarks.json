@@ -384835,6 +384835,5270 @@
         "triangles": 600,
         "cap": 600
       }
+    },
+    "weteringschans-boogbalkons-noord": {
+      "id": "weteringschans-boogbalkons-noord",
+      "name": "Weteringschans: grey balconies under white arches",
+      "modelUrl": "./models/weteringschans-boogbalkons-noord.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012165036"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89043401,
+          52.35989463
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22,
+        "widthMetres": 33.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.89043401,
+          52.35989463
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012165036 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1985,
+      "materialOverrides": {
+        "brick": "#b09c85",
+        "stone": "#e2dfd4",
+        "bronze": "#2b2d31",
+        "slate": "#565458",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#85898c",
+        "concrete": "#d9d5c9"
+      },
+      "attribution": {
+        "title": "Weteringschans: grey balconies under white arches",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.89038,
+              52.3597619
+            ],
+            [
+              4.8905007,
+              52.359755
+            ],
+            [
+              4.890589,
+              52.3597998
+            ],
+            [
+              4.8906047,
+              52.3599025
+            ],
+            [
+              4.8906091,
+              52.3599313
+            ],
+            [
+              4.8906091,
+              52.3599316
+            ],
+            [
+              4.8905834,
+              52.359933
+            ],
+            [
+              4.8905759,
+              52.3599389
+            ],
+            [
+              4.8905665,
+              52.3599461
+            ],
+            [
+              4.8904571,
+              52.3599523
+            ],
+            [
+              4.8904366,
+              52.3599414
+            ],
+            [
+              4.890431,
+              52.3599417
+            ],
+            [
+              4.8904309,
+              52.3599405
+            ],
+            [
+              4.8904106,
+              52.3599417
+            ],
+            [
+              4.890404,
+              52.3598978
+            ],
+            [
+              4.890204,
+              52.3599092
+            ],
+            [
+              4.890202,
+              52.3598963
+            ],
+            [
+              4.8901356,
+              52.3599001
+            ],
+            [
+              4.8901159,
+              52.3597769
+            ],
+            [
+              4.89038,
+              52.3597619
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -21.757478713989258,
+          -0.46000000834465027,
+          -6.408999919891357
+        ],
+        "max": [
+          12.05208683013916,
+          15.449999809265137,
+          15.982272148132324
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89043401,
+          52.35989463
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 33.80956554412842,
+        "heightMetres": 15.909999817609787,
+        "depthMetres": 22.39127206802368,
+        "depthCoverage": 0.6644294382202872
+      },
+      "triangles": 7905,
+      "bytes": 116928,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "5af3650c17c54184",
+        "buildVersion": 2,
+        "bytes": 49560,
+        "triangles": 2683
+      },
+      "lod2": {
+        "sourceHash": "5af3650c17c54184",
+        "buildVersion": 6,
+        "bytes": 13456,
+        "triangles": 499,
+        "cap": 500
+      }
+    },
+    "weteringschans-boogbalkons-zuid": {
+      "id": "weteringschans-boogbalkons-zuid",
+      "name": "Weteringschans: grey balconies under white arches, south side",
+      "modelUrl": "./models/weteringschans-boogbalkons-zuid.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012165002"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.890027404726799,
+          52.359501070053675
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 47.6,
+        "widthMetres": 32.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.890027404726799,
+          52.359501070053675
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012165002 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1986,
+      "materialOverrides": {
+        "brick": "#7a6156",
+        "stone": "#e2dfd4",
+        "bronze": "#2b2d31",
+        "slate": "#565458",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#85898c",
+        "concrete": "#d9d5c9"
+      },
+      "attribution": {
+        "title": "Weteringschans: grey balconies under white arches, south side",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8896206,
+              52.3597146
+            ],
+            [
+              4.8895526,
+              52.3596156
+            ],
+            [
+              4.8898496,
+              52.3595438
+            ],
+            [
+              4.8898475,
+              52.3594456
+            ],
+            [
+              4.8895533,
+              52.3593805
+            ],
+            [
+              4.8896086,
+              52.359287
+            ],
+            [
+              4.8897591,
+              52.3593208
+            ],
+            [
+              4.8897486,
+              52.3593386
+            ],
+            [
+              4.8897897,
+              52.3593477
+            ],
+            [
+              4.8897904,
+              52.3593465
+            ],
+            [
+              4.8897948,
+              52.3593475
+            ],
+            [
+              4.8897944,
+              52.3593481
+            ],
+            [
+              4.8898088,
+              52.3593513
+            ],
+            [
+              4.8898185,
+              52.3593349
+            ],
+            [
+              4.8898214,
+              52.3593356
+            ],
+            [
+              4.8898219,
+              52.3593348
+            ],
+            [
+              4.8900222,
+              52.3593792
+            ],
+            [
+              4.8900252,
+              52.359518
+            ],
+            [
+              4.8900273,
+              52.3596168
+            ],
+            [
+              4.8896372,
+              52.3597111
+            ],
+            [
+              4.8896369,
+              52.3597107
+            ],
+            [
+              4.8896206,
+              52.3597146
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -32.20000076293945,
+          -0.46000000834465027,
+          -24.18000030517578
+        ],
+        "max": [
+          0.7398474812507629,
+          15.550000190734863,
+          24.512208938598633
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.890027404726799,
+          52.359501070053675
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 48.692209243774414,
+        "heightMetres": 16.010000199079514,
+        "depthMetres": 32.939848244190216,
+        "depthCoverage": 1.0135337921289298
+      },
+      "triangles": 11879,
+      "bytes": 166604,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7b844451dddfb3ca",
+        "buildVersion": 2,
+        "bytes": 69816,
+        "triangles": 4278
+      },
+      "lod2": {
+        "sourceHash": "7b844451dddfb3ca",
+        "buildVersion": 6,
+        "bytes": 14500,
+        "triangles": 600,
+        "cap": 600
+      }
+    },
+    "weteringschans-museumplaza": {
+      "id": "weteringschans-museumplaza",
+      "name": "Weteringschans: Museum Plaza, grey glass bays and a tower with a curved lid",
+      "modelUrl": "./models/weteringschans-museumplaza.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012171823"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88711075,
+          52.36125895
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 36.1,
+        "widthMetres": 35.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.88711075,
+          52.36125895
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012171823 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1983,
+      "materialOverrides": {
+        "brick": "#8f7560",
+        "stone": "#7c837f",
+        "bronze": "#2b2d31",
+        "slate": "#5b5f60",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#8a918d",
+        "concrete": "#d9d7ce"
+      },
+      "attribution": {
+        "title": "Weteringschans: Museum Plaza, grey glass bays and a tower with a curved lid",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8869712,
+              52.3613197
+            ],
+            [
+              4.8869686,
+              52.3613205
+            ],
+            [
+              4.886882,
+              52.3612177
+            ],
+            [
+              4.8869389,
+              52.3611902
+            ],
+            [
+              4.886941,
+              52.3611892
+            ],
+            [
+              4.8869469,
+              52.3611863
+            ],
+            [
+              4.8870627,
+              52.3611303
+            ],
+            [
+              4.8870647,
+              52.3611319
+            ],
+            [
+              4.8871096,
+              52.3611102
+            ],
+            [
+              4.8871075,
+              52.3611087
+            ],
+            [
+              4.8872051,
+              52.3610617
+            ],
+            [
+              4.8874054,
+              52.3612156
+            ],
+            [
+              4.8874069,
+              52.3612168
+            ],
+            [
+              4.8873952,
+              52.3612222
+            ],
+            [
+              4.8873027,
+              52.3612647
+            ],
+            [
+              4.887289,
+              52.361271
+            ],
+            [
+              4.8872218,
+              52.3613019
+            ],
+            [
+              4.887208,
+              52.3613082
+            ],
+            [
+              4.887182,
+              52.3613202
+            ],
+            [
+              4.8871513,
+              52.3613343
+            ],
+            [
+              4.8870922,
+              52.3613614
+            ],
+            [
+              4.8870574,
+              52.3613774
+            ],
+            [
+              4.8870399,
+              52.3613856
+            ],
+            [
+              4.8870276,
+              52.361376
+            ],
+            [
+              4.8870267,
+              52.3613753
+            ],
+            [
+              4.8869918,
+              52.3613481
+            ],
+            [
+              4.8869942,
+              52.361347
+            ],
+            [
+              4.8869712,
+              52.3613197
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -15.61400032043457,
+          -0.46000000834465027,
+          -14.123000144958496
+        ],
+        "max": [
+          20.13599967956543,
+          20.350000381469727,
+          21.98699951171875
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88711075,
+          52.36125895
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 36.109999656677246,
+        "heightMetres": 20.810000389814377,
+        "depthMetres": 35.75,
+        "depthCoverage": 0.9986033519553074
+      },
+      "triangles": 6187,
+      "bytes": 96600,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4a4aa9fee63d0fdb",
+        "buildVersion": 2,
+        "bytes": 43516,
+        "triangles": 2153
+      },
+      "lod2": {
+        "sourceHash": "4a4aa9fee63d0fdb",
+        "buildVersion": 6,
+        "bytes": 13316,
+        "triangles": 444,
+        "cap": 450
+      }
+    },
+    "weteringschans-villa": {
+      "id": "weteringschans-villa",
+      "name": "Weteringschans: a white double villa with brick sides",
+      "modelUrl": "./models/weteringschans-villa.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012173420"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.885092997799492,
+          52.36161483075889
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 19.8,
+        "widthMetres": 20.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.885092997799492,
+          52.36161483075889
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012173420 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1990,
+      "materialOverrides": {
+        "brick": "#8c5447",
+        "stone": "#e3ddcb",
+        "bronze": "#2b2d31",
+        "slate": "#565a62",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#5d6062",
+        "concrete": "#d9d5c9"
+      },
+      "attribution": {
+        "title": "Weteringschans: a white double villa with brick sides",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8852358,
+              52.3616742
+            ],
+            [
+              4.8851788,
+              52.3617011
+            ],
+            [
+              4.8851138,
+              52.3617319
+            ],
+            [
+              4.8850986,
+              52.3617199
+            ],
+            [
+              4.8850898,
+              52.3617241
+            ],
+            [
+              4.8850907,
+              52.3617248
+            ],
+            [
+              4.8850844,
+              52.3617278
+            ],
+            [
+              4.8850796,
+              52.3617239
+            ],
+            [
+              4.8850809,
+              52.3617233
+            ],
+            [
+              4.8850799,
+              52.3617226
+            ],
+            [
+              4.8850783,
+              52.3617226
+            ],
+            [
+              4.8850767,
+              52.3617226
+            ],
+            [
+              4.8850752,
+              52.3617224
+            ],
+            [
+              4.8850737,
+              52.3617222
+            ],
+            [
+              4.8850721,
+              52.361722
+            ],
+            [
+              4.8850707,
+              52.3617216
+            ],
+            [
+              4.8850693,
+              52.3617212
+            ],
+            [
+              4.885068,
+              52.3617206
+            ],
+            [
+              4.8850667,
+              52.3617201
+            ],
+            [
+              4.8850656,
+              52.3617194
+            ],
+            [
+              4.8850645,
+              52.3617187
+            ],
+            [
+              4.8850635,
+              52.3617179
+            ],
+            [
+              4.8850627,
+              52.3617172
+            ],
+            [
+              4.885062,
+              52.3617164
+            ],
+            [
+              4.8850615,
+              52.3617156
+            ],
+            [
+              4.885061,
+              52.3617148
+            ],
+            [
+              4.8850606,
+              52.3617139
+            ],
+            [
+              4.8850604,
+              52.3617131
+            ],
+            [
+              4.8850602,
+              52.3617122
+            ],
+            [
+              4.8850602,
+              52.3617113
+            ],
+            [
+              4.8850603,
+              52.3617104
+            ],
+            [
+              4.8850605,
+              52.3617095
+            ],
+            [
+              4.8850609,
+              52.3617087
+            ],
+            [
+              4.8850613,
+              52.3617078
+            ],
+            [
+              4.8850603,
+              52.3617071
+            ],
+            [
+              4.885059,
+              52.3617077
+            ],
+            [
+              4.8850542,
+              52.3617038
+            ],
+            [
+              4.8850605,
+              52.3617008
+            ],
+            [
+              4.8850614,
+              52.3617016
+            ],
+            [
+              4.8850703,
+              52.3616974
+            ],
+            [
+              4.8850005,
+              52.3616422
+            ],
+            [
+              4.8850603,
+              52.3616139
+            ],
+            [
+              4.8850578,
+              52.3616119
+            ],
+            [
+              4.8850704,
+              52.3616059
+            ],
+            [
+              4.8850686,
+              52.3616045
+            ],
+            [
+              4.885089,
+              52.3615949
+            ],
+            [
+              4.8851095,
+              52.3615852
+            ],
+            [
+              4.8851113,
+              52.3615866
+            ],
+            [
+              4.8851238,
+              52.3615807
+            ],
+            [
+              4.8851263,
+              52.3615827
+            ],
+            [
+              4.8851862,
+              52.3615544
+            ],
+            [
+              4.8852559,
+              52.3616096
+            ],
+            [
+              4.8852648,
+              52.3616054
+            ],
+            [
+              4.8852638,
+              52.3616047
+            ],
+            [
+              4.8852701,
+              52.3616017
+            ],
+            [
+              4.8852749,
+              52.3616055
+            ],
+            [
+              4.8852736,
+              52.3616061
+            ],
+            [
+              4.8852746,
+              52.3616069
+            ],
+            [
+              4.8852762,
+              52.3616069
+            ],
+            [
+              4.8852778,
+              52.3616069
+            ],
+            [
+              4.8852794,
+              52.3616071
+            ],
+            [
+              4.885281,
+              52.3616073
+            ],
+            [
+              4.8852825,
+              52.3616076
+            ],
+            [
+              4.885284,
+              52.3616079
+            ],
+            [
+              4.8852854,
+              52.3616084
+            ],
+            [
+              4.8852867,
+              52.3616089
+            ],
+            [
+              4.885288,
+              52.3616095
+            ],
+            [
+              4.8852892,
+              52.3616102
+            ],
+            [
+              4.8852902,
+              52.3616109
+            ],
+            [
+              4.8852912,
+              52.3616117
+            ],
+            [
+              4.8852921,
+              52.3616126
+            ],
+            [
+              4.8852928,
+              52.3616135
+            ],
+            [
+              4.8852934,
+              52.3616145
+            ],
+            [
+              4.8852939,
+              52.3616155
+            ],
+            [
+              4.8852941,
+              52.3616165
+            ],
+            [
+              4.8852943,
+              52.3616176
+            ],
+            [
+              4.8852942,
+              52.3616186
+            ],
+            [
+              4.8852941,
+              52.3616196
+            ],
+            [
+              4.8852937,
+              52.3616207
+            ],
+            [
+              4.8852932,
+              52.3616217
+            ],
+            [
+              4.8852942,
+              52.3616224
+            ],
+            [
+              4.8852955,
+              52.3616218
+            ],
+            [
+              4.8853003,
+              52.3616257
+            ],
+            [
+              4.885294,
+              52.3616286
+            ],
+            [
+              4.8852931,
+              52.3616279
+            ],
+            [
+              4.8852843,
+              52.3616321
+            ],
+            [
+              4.8852994,
+              52.3616441
+            ],
+            [
+              4.8852358,
+              52.3616742
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -7.002559661865234,
+          -0.46000000834465027,
+          -14.162559509277344
+        ],
+        "max": [
+          15.1825590133667,
+          19.09000015258789,
+          7.452559471130371
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.885092997799492,
+          52.36161483075889
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 22.185118675231934,
+        "heightMetres": 19.55000016093254,
+        "depthMetres": 21.615118980407715,
+        "depthCoverage": 1.059564655902339
+      },
+      "triangles": 4248,
+      "bytes": 72064,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "73c77ecbf6f2ff2a",
+        "buildVersion": 2,
+        "bytes": 29540,
+        "triangles": 1228
+      },
+      "lod2": {
+        "sourceHash": "73c77ecbf6f2ff2a",
+        "buildVersion": 6,
+        "bytes": 10744,
+        "triangles": 349,
+        "cap": 350
+      }
+    },
+    "weteringschans-huis-2004": {
+      "id": "weteringschans-huis-2004",
+      "name": "Weteringschans: yellow brick with a rounded gable and round canal balconies",
+      "modelUrl": "./models/weteringschans-huis-2004.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012179522"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89430699,
+          52.35961782
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 14.8,
+        "widthMetres": 13
+      },
+      "surveyed": {
+        "anchor": [
+          4.89430699,
+          52.35961782
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012179522 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2004,
+      "materialOverrides": {
+        "brick": "#b5a07c",
+        "stone": "#d8ccb4",
+        "bronze": "#2b2d31",
+        "slate": "#565458",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#35383b",
+        "concrete": "#d9d5c9"
+      },
+      "attribution": {
+        "title": "Weteringschans: yellow brick with a rounded gable and round canal balconies",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8943597,
+              52.3596348
+            ],
+            [
+              4.8943625,
+              52.3596525
+            ],
+            [
+              4.8943629,
+              52.3596549
+            ],
+            [
+              4.8943608,
+              52.359655
+            ],
+            [
+              4.8941881,
+              52.359662
+            ],
+            [
+              4.8941729,
+              52.3595362
+            ],
+            [
+              4.8943419,
+              52.3595294
+            ],
+            [
+              4.8943597,
+              52.3596348
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -9.196000099182129,
+          -0.46000000834465027,
+          -6.2843499183654785
+        ],
+        "max": [
+          3.8340001106262207,
+          17.510000228881836,
+          10.147990226745605
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89430699,
+          52.35961782
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 16.432340145111084,
+        "heightMetres": 17.970000237226486,
+        "depthMetres": 13.03000020980835,
+        "depthCoverage": 1.0023077084467962
+      },
+      "triangles": 3490,
+      "bytes": 56744,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7c1476944da376c5",
+        "buildVersion": 2,
+        "bytes": 22124,
+        "triangles": 950
+      },
+      "lod2": {
+        "sourceHash": "7c1476944da376c5",
+        "buildVersion": 6,
+        "bytes": 7848,
+        "triangles": 250,
+        "cap": 250
+      }
+    },
+    "weteringschans-huis-2003": {
+      "id": "weteringschans-huis-2003",
+      "name": "Weteringschans: a red front with a patterned brick tower and a round window",
+      "modelUrl": "./models/weteringschans-huis-2003.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012178188"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89364999,
+          52.35963339
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17.9,
+        "widthMetres": 10.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.89364999,
+          52.35963339
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012178188 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2003,
+      "materialOverrides": {
+        "brick": "#8a5f54",
+        "stone": "#e2dfd4",
+        "bronze": "#2b2d31",
+        "slate": "#6d7173",
+        "glass": "#647a84",
+        "copper": "#7e4a40",
+        "greyBrick": "#4c5257",
+        "concrete": "#d9d5c9",
+        "sandstone": "#b58d7d"
+      },
+      "attribution": {
+        "title": "Weteringschans: a red front with a patterned brick tower and a round window",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8937566,
+              52.3597143
+            ],
+            [
+              4.8936219,
+              52.3597213
+            ],
+            [
+              4.8936134,
+              52.3596842
+            ],
+            [
+              4.8936116,
+              52.3596843
+            ],
+            [
+              4.8936046,
+              52.3596372
+            ],
+            [
+              4.8936241,
+              52.359636
+            ],
+            [
+              4.8936134,
+              52.3595665
+            ],
+            [
+              4.8936606,
+              52.359564
+            ],
+            [
+              4.8936607,
+              52.359565
+            ],
+            [
+              4.8937331,
+              52.3595611
+            ],
+            [
+              4.8937566,
+              52.3597143
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -3.0940001010894775,
+          -0.46000000834465027,
+          -9.767380714416504
+        ],
+        "max": [
+          7.297916889190674,
+          17.68000030517578,
+          8.191282272338867
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89364999,
+          52.35963339
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 17.95866298675537,
+        "heightMetres": 18.14000031352043,
+        "depthMetres": 10.391916990280151,
+        "depthCoverage": 0.9992227875269376
+      },
+      "triangles": 3576,
+      "bytes": 64516,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d9382bc263fcd487",
+        "buildVersion": 2,
+        "bytes": 27680,
+        "triangles": 991
+      },
+      "lod2": {
+        "sourceHash": "d9382bc263fcd487",
+        "buildVersion": 6,
+        "bytes": 9204,
+        "triangles": 250,
+        "cap": 250
+      }
+    },
+    "weteringschans-huis-weteringplein": {
+      "id": "weteringschans-huis-weteringplein",
+      "name": "Weteringschans: a brown corner house over a dark shop",
+      "modelUrl": "./models/weteringschans-huis-weteringplein.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012178427"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89787603,
+          52.35958607
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 9.8,
+        "widthMetres": 8.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.89787603,
+          52.35958607
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012178427 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1990,
+      "materialOverrides": {
+        "brick": "#6b5349",
+        "stone": "#e2dfd4",
+        "bronze": "#44424a",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#2f3236",
+        "concrete": "#d9d5c9"
+      },
+      "attribution": {
+        "title": "Weteringschans: a brown corner house over a dark shop",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8978813,
+              52.3596461
+            ],
+            [
+              4.8977845,
+              52.3596303
+            ],
+            [
+              4.8978158,
+              52.3595574
+            ],
+            [
+              4.8978982,
+              52.3595702
+            ],
+            [
+              4.8978986,
+              52.3595693
+            ],
+            [
+              4.8979078,
+              52.3595709
+            ],
+            [
+              4.8979075,
+              52.3595716
+            ],
+            [
+              4.8979146,
+              52.3595727
+            ],
+            [
+              4.8978813,
+              52.3596461
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.203000068664551,
+          -0.46000000834465027,
+          -6.823231220245361
+        ],
+        "max": [
+          2.8583054542541504,
+          15.869999885559082,
+          3.5852653980255127
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89787603,
+          52.35958607
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 10.408496618270874,
+        "heightMetres": 16.329999893903732,
+        "depthMetres": 9.061305522918701,
+        "depthCoverage": 1.0296938094225796
+      },
+      "triangles": 812,
+      "bytes": 22844,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "031cd42908fcaf44",
+        "buildVersion": 6,
+        "bytes": 7404,
+        "triangles": 128
+      }
+    },
+    "weteringschans-trafohuisje": {
+      "id": "weteringschans-trafohuisje",
+      "name": "Weteringschans: the little white house with columns in the park",
+      "modelUrl": "./models/weteringschans-trafohuisje.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176829"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88810131,
+          52.36029342
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 10.1,
+        "widthMetres": 9.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.88810131,
+          52.36029342
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012176829 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1986,
+      "materialOverrides": {
+        "brick": "#75594b",
+        "stone": "#e2dfd4",
+        "bronze": "#2b2d31",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#74797a",
+        "concrete": "#dedbd0"
+      },
+      "attribution": {
+        "title": "Weteringschans: the little white house with columns in the park",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.888142,
+              52.3603169
+            ],
+            [
+              4.8881397,
+              52.360318
+            ],
+            [
+              4.88812,
+              52.3603277
+            ],
+            [
+              4.8880948,
+              52.3603086
+            ],
+            [
+              4.888092,
+              52.3603064
+            ],
+            [
+              4.8880959,
+              52.3603045
+            ],
+            [
+              4.8881076,
+              52.3602987
+            ],
+            [
+              4.8880893,
+              52.3602848
+            ],
+            [
+              4.8880776,
+              52.3602906
+            ],
+            [
+              4.8880737,
+              52.3602925
+            ],
+            [
+              4.8880708,
+              52.3602903
+            ],
+            [
+              4.8880456,
+              52.3602711
+            ],
+            [
+              4.8880655,
+              52.3602613
+            ],
+            [
+              4.8881153,
+              52.3602367
+            ],
+            [
+              4.8881897,
+              52.3602933
+            ],
+            [
+              4.888142,
+              52.3603169
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -4.256831645965576,
+          -0.46000000834465027,
+          -4.256411552429199
+        ],
+        "max": [
+          6.473278522491455,
+          4.880000114440918,
+          6.764474868774414
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88810131,
+          52.36029342
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 11.020886421203613,
+        "heightMetres": 5.340000122785568,
+        "depthMetres": 10.730110168457031,
+        "depthCoverage": 1.0949092008629624
+      },
+      "triangles": 670,
+      "bytes": 17588,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "0f073b2a8794327a",
+        "buildVersion": 6,
+        "bytes": 4348,
+        "triangles": 72
+      }
+    },
+    "sarphati-villa-straat": {
+      "id": "sarphati-villa-straat",
+      "name": "Sarphatistraat: dark brick flats of 1988 with white frames and red rails",
+      "modelUrl": "./models/sarphati-villa-straat.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012180955"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91285155,
+          52.3619215
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 23.2,
+        "widthMetres": 29.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.91285155,
+          52.3619215
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012180955 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1988,
+      "materialOverrides": {
+        "brick": "#59504e",
+        "stone": "#dddbd2",
+        "bronze": "#2b2d31",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#5b6066",
+        "concrete": "#d3d1c8",
+        "pink": "#b8564f"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: dark brick flats of 1988 with white frames and red rails",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9130077,
+              52.3620496
+            ],
+            [
+              4.9128499,
+              52.3620172
+            ],
+            [
+              4.9128555,
+              52.362007
+            ],
+            [
+              4.9127796,
+              52.3619914
+            ],
+            [
+              4.912774,
+              52.3620016
+            ],
+            [
+              4.9127699,
+              52.3620007
+            ],
+            [
+              4.9126214,
+              52.3619702
+            ],
+            [
+              4.9126168,
+              52.3619693
+            ],
+            [
+              4.9126519,
+              52.3619051
+            ],
+            [
+              4.9126859,
+              52.3619121
+            ],
+            [
+              4.912725,
+              52.3618403
+            ],
+            [
+              4.9127792,
+              52.3618517
+            ],
+            [
+              4.9127779,
+              52.3618541
+            ],
+            [
+              4.9127755,
+              52.3618536
+            ],
+            [
+              4.9127675,
+              52.3618684
+            ],
+            [
+              4.9127946,
+              52.3618739
+            ],
+            [
+              4.9127988,
+              52.3618664
+            ],
+            [
+              4.9127978,
+              52.3618662
+            ],
+            [
+              4.912799,
+              52.3618639
+            ],
+            [
+              4.9129655,
+              52.361898
+            ],
+            [
+              4.9129642,
+              52.3619004
+            ],
+            [
+              4.9129633,
+              52.3619002
+            ],
+            [
+              4.9129591,
+              52.3619078
+            ],
+            [
+              4.9129864,
+              52.3619134
+            ],
+            [
+              4.9129946,
+              52.3618986
+            ],
+            [
+              4.9129922,
+              52.3618981
+            ],
+            [
+              4.9129935,
+              52.3618957
+            ],
+            [
+              4.913048,
+              52.361907
+            ],
+            [
+              4.9130095,
+              52.3619785
+            ],
+            [
+              4.9130425,
+              52.3619851
+            ],
+            [
+              4.9130077,
+              52.3620496
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -15.988780975341797,
+          -0.46000000834465027,
+          -14.250874519348145
+        ],
+        "max": [
+          13.432754516601562,
+          15.289999961853027,
+          8.992596626281738
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91285155,
+          52.3619215
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 29.42153549194336,
+        "heightMetres": 15.749999970197678,
+        "depthMetres": 23.243471145629883,
+        "depthCoverage": 0.7932925305675728
+      },
+      "triangles": 8088,
+      "bytes": 120284,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "23a0331960c6db69",
+        "buildVersion": 2,
+        "bytes": 49632,
+        "triangles": 2839
+      },
+      "lod2": {
+        "sourceHash": "23a0331960c6db69",
+        "buildVersion": 6,
+        "bytes": 8592,
+        "triangles": 298,
+        "cap": 300
+      }
+    },
+    "sarphati-villa-singel-3": {
+      "id": "sarphati-villa-singel-3",
+      "name": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+      "modelUrl": "./models/sarphati-villa-singel-3.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170608"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91362369,
+          52.36167638
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22.2,
+        "widthMetres": 26.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.91362369,
+          52.36167638
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012170608 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1988,
+      "materialOverrides": {
+        "brick": "#bdb7a8",
+        "stone": "#71808f",
+        "bronze": "#2b2d31",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#5b6066",
+        "concrete": "#d3d1c8",
+        "pink": "#b8564f"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9137402,
+              52.3616401
+            ],
+            [
+              4.9137442,
+              52.3616329
+            ],
+            [
+              4.9137984,
+              52.3616441
+            ],
+            [
+              4.9137944,
+              52.3616513
+            ],
+            [
+              4.9137789,
+              52.361679
+            ],
+            [
+              4.9137731,
+              52.3616895
+            ],
+            [
+              4.9137586,
+              52.3617154
+            ],
+            [
+              4.9137629,
+              52.3617163
+            ],
+            [
+              4.9137671,
+              52.3617172
+            ],
+            [
+              4.9137922,
+              52.3617223
+            ],
+            [
+              4.913757,
+              52.3617865
+            ],
+            [
+              4.913632,
+              52.3617608
+            ],
+            [
+              4.9135997,
+              52.3617542
+            ],
+            [
+              4.9136076,
+              52.3617399
+            ],
+            [
+              4.9135739,
+              52.3617329
+            ],
+            [
+              4.9135659,
+              52.3617471
+            ],
+            [
+              4.9135335,
+              52.3617405
+            ],
+            [
+              4.9134086,
+              52.3617147
+            ],
+            [
+              4.9134438,
+              52.3616506
+            ],
+            [
+              4.9134681,
+              52.3616556
+            ],
+            [
+              4.913474,
+              52.3616568
+            ],
+            [
+              4.9134773,
+              52.3616575
+            ],
+            [
+              4.9134889,
+              52.3616363
+            ],
+            [
+              4.9134953,
+              52.3616247
+            ],
+            [
+              4.9135126,
+              52.3615932
+            ],
+            [
+              4.9135166,
+              52.361586
+            ],
+            [
+              4.913571,
+              52.3615972
+            ],
+            [
+              4.913567,
+              52.3616044
+            ],
+            [
+              4.9135929,
+              52.3616097
+            ],
+            [
+              4.9137148,
+              52.3616348
+            ],
+            [
+              4.9137402,
+              52.3616401
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.64335823059082,
+          -0.46000000834465027,
+          -12.2747220993042
+        ],
+        "max": [
+          11.921814918518066,
+          16.25,
+          10.056297302246094
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91362369,
+          52.36167638
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 26.565173149108887,
+        "heightMetres": 16.71000000834465,
+        "depthMetres": 22.331019401550293,
+        "depthCoverage": 0.8426799774169922
+      },
+      "triangles": 7888,
+      "bytes": 117680,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ce74667a36d719c6",
+        "buildVersion": 2,
+        "bytes": 48716,
+        "triangles": 2748
+      },
+      "lod2": {
+        "sourceHash": "ce74667a36d719c6",
+        "buildVersion": 6,
+        "bytes": 8656,
+        "triangles": 300,
+        "cap": 300
+      }
+    },
+    "sarphati-nescio": {
+      "id": "sarphati-nescio",
+      "name": "Sarphatistraat: Nescio, three brick pavilions with white rounded windows",
+      "modelUrl": "./models/sarphati-nescio.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170679",
+        "NL.IMBAG.Pand.0363100012180954",
+        "NL.IMBAG.Pand.0363100012170675",
+        "NL.IMBAG.Pand.0363100012181379",
+        "NL.IMBAG.Pand.0363100012170678",
+        "NL.IMBAG.Pand.0363100012180956"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91394267,
+          52.36215106
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 63.7,
+        "widthMetres": 100.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.91394267,
+          52.36215106
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012170679 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1988,
+      "materialOverrides": {
+        "brick": "#74584f",
+        "stone": "#e6e2d6",
+        "bronze": "#2b2d31",
+        "slate": "#5a5350",
+        "glass": "#647a84",
+        "copper": "#7a5a4c",
+        "greyBrick": "#d9d6cc",
+        "concrete": "#cfccc2",
+        "sandstone": "#a89484",
+        "green": "#3c4a44"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: Nescio, three brick pavilions with white rounded windows",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.9140577,
+                52.3622657
+              ],
+              [
+                4.9137373,
+                52.3622
+              ],
+              [
+                4.913805,
+                52.3620773
+              ],
+              [
+                4.9139568,
+                52.3621084
+              ],
+              [
+                4.9139742,
+                52.362112
+              ],
+              [
+                4.914125,
+                52.3621429
+              ],
+              [
+                4.9140577,
+                52.3622657
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.9136146,
+                52.3620572
+              ],
+              [
+                4.9135707,
+                52.3621368
+              ],
+              [
+                4.9134488,
+                52.3621115
+              ],
+              [
+                4.9134388,
+                52.3621094
+              ],
+              [
+                4.9134245,
+                52.3621353
+              ],
+              [
+                4.9132951,
+                52.3621087
+              ],
+              [
+                4.9132025,
+                52.3620896
+              ],
+              [
+                4.9132018,
+                52.3620895
+              ],
+              [
+                4.9132776,
+                52.3619521
+              ],
+              [
+                4.9133231,
+                52.3619614
+              ],
+              [
+                4.9135011,
+                52.3619983
+              ],
+              [
+                4.9134978,
+                52.3620045
+              ],
+              [
+                4.9134907,
+                52.3620172
+              ],
+              [
+                4.9134836,
+                52.3620301
+              ],
+              [
+                4.9136146,
+                52.3620572
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.9137373,
+                52.3622
+              ],
+              [
+                4.9136883,
+                52.3621899
+              ],
+              [
+                4.9137026,
+                52.3621641
+              ],
+              [
+                4.9135707,
+                52.3621368
+              ],
+              [
+                4.9136146,
+                52.3620572
+              ],
+              [
+                4.913716,
+                52.3620782
+              ],
+              [
+                4.9137365,
+                52.3620824
+              ],
+              [
+                4.9137461,
+                52.3620844
+              ],
+              [
+                4.9137556,
+                52.3620671
+              ],
+              [
+                4.913805,
+                52.3620773
+              ],
+              [
+                4.9137373,
+                52.3622
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.9142527,
+                52.3622772
+              ],
+              [
+                4.9141205,
+                52.3622501
+              ],
+              [
+                4.9141064,
+                52.3622757
+              ],
+              [
+                4.9140577,
+                52.3622657
+              ],
+              [
+                4.914125,
+                52.3621429
+              ],
+              [
+                4.9141753,
+                52.3621533
+              ],
+              [
+                4.9141658,
+                52.3621707
+              ],
+              [
+                4.9141743,
+                52.3621724
+              ],
+              [
+                4.9141944,
+                52.3621765
+              ],
+              [
+                4.9142964,
+                52.3621975
+              ],
+              [
+                4.9142527,
+                52.3622772
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.9142527,
+                52.3622772
+              ],
+              [
+                4.9142964,
+                52.3621975
+              ],
+              [
+                4.9144283,
+                52.3622245
+              ],
+              [
+                4.9144355,
+                52.3622114
+              ],
+              [
+                4.9144427,
+                52.3621983
+              ],
+              [
+                4.9144463,
+                52.3621917
+              ],
+              [
+                4.914624,
+                52.3622288
+              ],
+              [
+                4.9146701,
+                52.3622384
+              ],
+              [
+                4.9145936,
+                52.3623758
+              ],
+              [
+                4.9143708,
+                52.3623301
+              ],
+              [
+                4.9143849,
+                52.3623044
+              ],
+              [
+                4.9142527,
+                52.3622772
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.9135018,
+                52.3619033
+              ],
+              [
+                4.9134701,
+                52.3619608
+              ],
+              [
+                4.9135165,
+                52.3619704
+              ],
+              [
+                4.9135011,
+                52.3619983
+              ],
+              [
+                4.9133231,
+                52.3619614
+              ],
+              [
+                4.9133792,
+                52.36186
+              ],
+              [
+                4.9134129,
+                52.361799
+              ],
+              [
+                4.9135445,
+                52.3618261
+              ],
+              [
+                4.9135074,
+                52.3618933
+              ],
+              [
+                4.9135018,
+                52.3619033
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -51.06733322143555,
+          -0.46000000834465027,
+          -25.285856246948242
+        ],
+        "max": [
+          50.1198844909668,
+          19.530000686645508,
+          39.453094482421875
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91394267,
+          52.36215106
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 101.18721771240234,
+        "heightMetres": 19.990000694990158,
+        "depthMetres": 64.73895072937012,
+        "depthCoverage": 0.646742764529172
+      },
+      "triangles": 15490,
+      "bytes": 214296,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e58f2fd20048a247",
+        "buildVersion": 2,
+        "bytes": 67908,
+        "triangles": 4047
+      },
+      "lod2": {
+        "sourceHash": "e58f2fd20048a247",
+        "buildVersion": 6,
+        "bytes": 14648,
+        "triangles": 587,
+        "cap": 600
+      }
+    },
+    "sarphati-pillen": {
+      "id": "sarphati-pillen",
+      "name": "Sarphatistraat: a smooth grey front with lozenge windows",
+      "modelUrl": "./models/sarphati-pillen.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170471"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91205468,
+          52.36223553
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 33.2,
+        "widthMetres": 56.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.91205468,
+          52.36223553
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012170471 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2001,
+      "materialOverrides": {
+        "brick": "#75594b",
+        "stone": "#b1aca3",
+        "bronze": "#2f3133",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#4a4d50"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: a smooth grey front with lozenge windows",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.912463,
+              52.3622469
+            ],
+            [
+              4.9124621,
+              52.3622486
+            ],
+            [
+              4.9123876,
+              52.3623905
+            ],
+            [
+              4.9120538,
+              52.3623211
+            ],
+            [
+              4.9116276,
+              52.3622326
+            ],
+            [
+              4.9116862,
+              52.3621201
+            ],
+            [
+              4.9117025,
+              52.3620889
+            ],
+            [
+              4.912463,
+              52.3622469
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -29.140092849731445,
+          -0.46000000834465027,
+          -17.097999572753906
+        ],
+        "max": [
+          27.834604263305664,
+          18.1200008392334,
+          16.18996238708496
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91205468,
+          52.36223553
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 56.97469711303711,
+        "heightMetres": 18.58000084757805,
+        "depthMetres": 33.28796195983887,
+        "depthCoverage": 0.5850256934945319
+      },
+      "triangles": 3470,
+      "bytes": 56484,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "02c429e71430696a",
+        "buildVersion": 2,
+        "bytes": 25024,
+        "triangles": 1204
+      },
+      "lod2": {
+        "sourceHash": "02c429e71430696a",
+        "buildVersion": 6,
+        "bytes": 11212,
+        "triangles": 400,
+        "cap": 400
+      }
+    },
+    "sarphati-toren": {
+      "id": "sarphati-toren",
+      "name": "Sarphatistraat: deep white window boxes with orange blinds, and the brown tower behind",
+      "modelUrl": "./models/sarphati-toren.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012164968",
+        "NL.IMBAG.Pand.0363100012165552"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.9126701,
+          52.36241473
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 67.3,
+        "widthMetres": 117.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.9126701,
+          52.36241473
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012164968 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2002,
+      "materialOverrides": {
+        "brick": "#8a7f74",
+        "stone": "#d8d5cb",
+        "bronze": "#2f3133",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#7c6f64",
+        "greyBrick": "#4a4d50",
+        "red": "#65595a",
+        "ochre": "#dd8a35",
+        "green": "#8f9a3c",
+        "sandstone": "#b9b6ac"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: deep white window boxes with orange blinds, and the brown tower behind",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.9131272,
+                52.3626463
+              ],
+              [
+                4.913041,
+                52.3626295
+              ],
+              [
+                4.9119981,
+                52.3624272
+              ],
+              [
+                4.9120538,
+                52.3623211
+              ],
+              [
+                4.9123876,
+                52.3623905
+              ],
+              [
+                4.9124621,
+                52.3622486
+              ],
+              [
+                4.912463,
+                52.3622469
+              ],
+              [
+                4.9132495,
+                52.3624104
+              ],
+              [
+                4.9132486,
+                52.362412
+              ],
+              [
+                4.9131272,
+                52.3626463
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.913041,
+                52.3626295
+              ],
+              [
+                4.9130208,
+                52.3626681
+              ],
+              [
+                4.9130123,
+                52.3626845
+              ],
+              [
+                4.9130987,
+                52.3627013
+              ],
+              [
+                4.9130415,
+                52.362811
+              ],
+              [
+                4.913025,
+                52.3628427
+              ],
+              [
+                4.9122134,
+                52.3626841
+              ],
+              [
+                4.9122706,
+                52.3625745
+              ],
+              [
+                4.9117852,
+                52.3624796
+              ],
+              [
+                4.9115252,
+                52.3624289
+              ],
+              [
+                4.9116276,
+                52.3622326
+              ],
+              [
+                4.9120538,
+                52.3623211
+              ],
+              [
+                4.9119981,
+                52.3624272
+              ],
+              [
+                4.913041,
+                52.3626295
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -77.97799682617188,
+          -0.46000000834465027,
+          -47.46500015258789
+        ],
+        "max": [
+          39.575347900390625,
+          49.58000183105469,
+          19.80500030517578
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.9126701,
+          52.36241473
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 117.5533447265625,
+        "heightMetres": 50.04000183939934,
+        "depthMetres": 67.27000045776367,
+        "depthCoverage": 0.5729983003216667
+      },
+      "triangles": 11918,
+      "bytes": 181424,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "bb87cb31b73399dd",
+        "buildVersion": 2,
+        "bytes": 74136,
+        "triangles": 4183
+      },
+      "lod2": {
+        "sourceHash": "bb87cb31b73399dd",
+        "buildVersion": 6,
+        "bytes": 16400,
+        "triangles": 599,
+        "cap": 600
+      }
+    },
+    "sarphati-hoek": {
+      "id": "sarphati-hoek",
+      "name": "Sarphatistraat: a dark brick corner with tall slots and a top floor standing out over the street",
+      "modelUrl": "./models/sarphati-hoek.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170472"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91148055,
+          52.36225662
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 43.4,
+        "widthMetres": 28.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.91148055,
+          52.36225662
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012170472 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2002,
+      "materialOverrides": {
+        "brick": "#68666a",
+        "stone": "#c9c5bb",
+        "bronze": "#2f3133",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#4a4d50"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: a dark brick corner with tall slots and a top floor standing out over the street",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9115252,
+              52.3624289
+            ],
+            [
+              4.9112852,
+              52.3623821
+            ],
+            [
+              4.9112814,
+              52.3623814
+            ],
+            [
+              4.9112782,
+              52.3623808
+            ],
+            [
+              4.9114582,
+              52.3620382
+            ],
+            [
+              4.9117025,
+              52.3620889
+            ],
+            [
+              4.9116862,
+              52.3621201
+            ],
+            [
+              4.9116276,
+              52.3622326
+            ],
+            [
+              4.9115252,
+              52.3624289
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.048707962036133,
+          -0.46000000834465027,
+          -19.155000686645508
+        ],
+        "max": [
+          15.74720287322998,
+          26,
+          26.543746948242188
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91148055,
+          52.36225662
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 45.698747634887695,
+        "heightMetres": 26.46000000834465,
+        "depthMetres": 29.795910835266113,
+        "depthCoverage": 1.0381850465249518
+      },
+      "triangles": 3494,
+      "bytes": 56564,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f1106fb08aa35e75",
+        "buildVersion": 2,
+        "bytes": 26140,
+        "triangles": 1130
+      },
+      "lod2": {
+        "sourceHash": "f1106fb08aa35e75",
+        "buildVersion": 6,
+        "bytes": 9900,
+        "triangles": 299,
+        "cap": 300
+      }
+    },
+    "sarphati-villa-singel-1": {
+      "id": "sarphati-villa-singel-1",
+      "name": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+      "modelUrl": "./models/sarphati-villa-singel-1.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012180958"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91256567,
+          52.36152102
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22.5,
+        "widthMetres": 26.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.91256567,
+          52.36152102
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012180958 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1988,
+      "materialOverrides": {
+        "brick": "#bdb7a8",
+        "stone": "#71808f",
+        "bronze": "#2b2d31",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#5b6066",
+        "concrete": "#d3d1c8",
+        "pink": "#b8564f"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9126619,
+              52.3614848
+            ],
+            [
+              4.9126659,
+              52.3614775
+            ],
+            [
+              4.9127201,
+              52.3614887
+            ],
+            [
+              4.9127161,
+              52.361496
+            ],
+            [
+              4.9127143,
+              52.3614991
+            ],
+            [
+              4.9127028,
+              52.361519
+            ],
+            [
+              4.9126997,
+              52.3615245
+            ],
+            [
+              4.9126915,
+              52.3615387
+            ],
+            [
+              4.9126781,
+              52.361562
+            ],
+            [
+              4.912714,
+              52.3615698
+            ],
+            [
+              4.9126844,
+              52.3616222
+            ],
+            [
+              4.9126777,
+              52.361634
+            ],
+            [
+              4.9125201,
+              52.3616015
+            ],
+            [
+              4.9125282,
+              52.3615868
+            ],
+            [
+              4.9124941,
+              52.3615798
+            ],
+            [
+              4.912486,
+              52.3615945
+            ],
+            [
+              4.9123289,
+              52.3615621
+            ],
+            [
+              4.9123641,
+              52.3614979
+            ],
+            [
+              4.9123976,
+              52.3615047
+            ],
+            [
+              4.91242,
+              52.3614639
+            ],
+            [
+              4.912423,
+              52.3614584
+            ],
+            [
+              4.9124343,
+              52.3614379
+            ],
+            [
+              4.9124382,
+              52.3614307
+            ],
+            [
+              4.9124925,
+              52.3614418
+            ],
+            [
+              4.9124885,
+              52.3614491
+            ],
+            [
+              4.9126619,
+              52.3614848
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.03135871887207,
+          -0.46000000834465027,
+          -12.288722038269043
+        ],
+        "max": [
+          10.533814430236816,
+          16.43000030517578,
+          10.04229736328125
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91256567,
+          52.36152102
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 26.565173149108887,
+        "heightMetres": 16.89000031352043,
+        "depthMetres": 22.331019401550293,
+        "depthCoverage": 0.8395120075770787
+      },
+      "triangles": 7888,
+      "bytes": 118008,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d42aa8dc1fbda89a",
+        "buildVersion": 2,
+        "bytes": 48692,
+        "triangles": 2751
+      },
+      "lod2": {
+        "sourceHash": "d42aa8dc1fbda89a",
+        "buildVersion": 6,
+        "bytes": 8568,
+        "triangles": 300,
+        "cap": 300
+      }
+    },
+    "sarphati-villa-singel-2": {
+      "id": "sarphati-villa-singel-2",
+      "name": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+      "modelUrl": "./models/sarphati-villa-singel-2.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012180957"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91309512,
+          52.3616045
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22.3,
+        "widthMetres": 26.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.91309512,
+          52.3616045
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012180957 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1988,
+      "materialOverrides": {
+        "brick": "#bdb7a8",
+        "stone": "#71808f",
+        "bronze": "#2b2d31",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#5b6066",
+        "concrete": "#d3d1c8",
+        "pink": "#b8564f"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9132041,
+              52.3615572
+            ],
+            [
+              4.9132081,
+              52.36155
+            ],
+            [
+              4.9132623,
+              52.3615612
+            ],
+            [
+              4.9132583,
+              52.3615684
+            ],
+            [
+              4.9132425,
+              52.3615971
+            ],
+            [
+              4.9132352,
+              52.3616105
+            ],
+            [
+              4.9132227,
+              52.3616332
+            ],
+            [
+              4.9132561,
+              52.3616401
+            ],
+            [
+              4.9132362,
+              52.3616762
+            ],
+            [
+              4.9132269,
+              52.3616932
+            ],
+            [
+              4.9132207,
+              52.3617043
+            ],
+            [
+              4.9130857,
+              52.3616765
+            ],
+            [
+              4.9130635,
+              52.3616719
+            ],
+            [
+              4.9130713,
+              52.3616578
+            ],
+            [
+              4.9130375,
+              52.3616508
+            ],
+            [
+              4.9130297,
+              52.3616649
+            ],
+            [
+              4.9130054,
+              52.3616599
+            ],
+            [
+              4.9128724,
+              52.3616326
+            ],
+            [
+              4.9128904,
+              52.3615999
+            ],
+            [
+              4.9129077,
+              52.3615684
+            ],
+            [
+              4.912941,
+              52.3615753
+            ],
+            [
+              4.9129723,
+              52.3615182
+            ],
+            [
+              4.9129766,
+              52.3615104
+            ],
+            [
+              4.9129806,
+              52.3615032
+            ],
+            [
+              4.9130348,
+              52.3615144
+            ],
+            [
+              4.9130309,
+              52.3615216
+            ],
+            [
+              4.9132041,
+              52.3615572
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -15.16635799407959,
+          -0.46000000834465027,
+          -11.067721366882324
+        ],
+        "max": [
+          11.398815155029297,
+          16.299999237060547,
+          11.263297080993652
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91309512,
+          52.3616045
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 26.565173149108887,
+        "heightMetres": 16.759999245405197,
+        "depthMetres": 22.331018447875977,
+        "depthCoverage": 0.8426799414292822
+      },
+      "triangles": 7888,
+      "bytes": 117080,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "fd6b7886e3f21bbd",
+        "buildVersion": 2,
+        "bytes": 48812,
+        "triangles": 2751
+      },
+      "lod2": {
+        "sourceHash": "fd6b7886e3f21bbd",
+        "buildVersion": 6,
+        "bytes": 8528,
+        "triangles": 300,
+        "cap": 300
+      }
+    },
+    "sarphati-villa-singel-4": {
+      "id": "sarphati-villa-singel-4",
+      "name": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+      "modelUrl": "./models/sarphati-villa-singel-4.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012181381"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91415334,
+          52.36177315
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22.2,
+        "widthMetres": 26.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.91415334,
+          52.36177315
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012181381 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1988,
+      "materialOverrides": {
+        "brick": "#bdb7a8",
+        "stone": "#71808f",
+        "bronze": "#2b2d31",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#5b6066",
+        "concrete": "#d3d1c8",
+        "pink": "#b8564f"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9142702,
+              52.3617339
+            ],
+            [
+              4.9142741,
+              52.3617268
+            ],
+            [
+              4.9143283,
+              52.3617379
+            ],
+            [
+              4.9143243,
+              52.3617451
+            ],
+            [
+              4.9143157,
+              52.3617608
+            ],
+            [
+              4.9143144,
+              52.3617631
+            ],
+            [
+              4.9143063,
+              52.3617779
+            ],
+            [
+              4.9142889,
+              52.3618095
+            ],
+            [
+              4.9143224,
+              52.3618164
+            ],
+            [
+              4.9143148,
+              52.3618302
+            ],
+            [
+              4.9142915,
+              52.3618726
+            ],
+            [
+              4.9142871,
+              52.3618806
+            ],
+            [
+              4.914155,
+              52.3618534
+            ],
+            [
+              4.9141297,
+              52.3618482
+            ],
+            [
+              4.9141375,
+              52.361834
+            ],
+            [
+              4.9141037,
+              52.361827
+            ],
+            [
+              4.9140959,
+              52.3618412
+            ],
+            [
+              4.9140783,
+              52.3618376
+            ],
+            [
+              4.9139439,
+              52.3618099
+            ],
+            [
+              4.9139387,
+              52.3618088
+            ],
+            [
+              4.913974,
+              52.3617446
+            ],
+            [
+              4.9139983,
+              52.3617496
+            ],
+            [
+              4.9140032,
+              52.3617507
+            ],
+            [
+              4.9140071,
+              52.3617515
+            ],
+            [
+              4.914021,
+              52.3617262
+            ],
+            [
+              4.9140273,
+              52.3617147
+            ],
+            [
+              4.9140425,
+              52.361687
+            ],
+            [
+              4.9140464,
+              52.3616799
+            ],
+            [
+              4.9141011,
+              52.3616912
+            ],
+            [
+              4.9140972,
+              52.3616983
+            ],
+            [
+              4.9141229,
+              52.3617036
+            ],
+            [
+              4.9142455,
+              52.3617288
+            ],
+            [
+              4.9142702,
+              52.3617339
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.611358642578125,
+          -0.46000000834465027,
+          -11.96372127532959
+        ],
+        "max": [
+          11.953814506530762,
+          16.259998321533203,
+          10.367297172546387
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91415334,
+          52.36177315
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 26.565173149108887,
+        "heightMetres": 16.719998329877853,
+        "depthMetres": 22.331018447875977,
+        "depthCoverage": 0.8426799414292822
+      },
+      "triangles": 7888,
+      "bytes": 117076,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0a4d70f2aafc8c08",
+        "buildVersion": 2,
+        "bytes": 48760,
+        "triangles": 2748
+      },
+      "lod2": {
+        "sourceHash": "0a4d70f2aafc8c08",
+        "buildVersion": 6,
+        "bytes": 8620,
+        "triangles": 300,
+        "cap": 300
+      }
+    },
+    "sarphati-villa-singel-5": {
+      "id": "sarphati-villa-singel-5",
+      "name": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+      "modelUrl": "./models/sarphati-villa-singel-5.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012181380"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91463264,
+          52.36191227
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 22.2,
+        "widthMetres": 26.5
+      },
+      "surveyed": {
+        "anchor": [
+          4.91463264,
+          52.36191227
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012181380 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1988,
+      "materialOverrides": {
+        "brick": "#bdb7a8",
+        "stone": "#71808f",
+        "bronze": "#2b2d31",
+        "slate": "#6a6864",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#5b6066",
+        "concrete": "#d3d1c8",
+        "pink": "#b8564f"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: pale brick flats of 1988 with red balcony rails on the Singelgracht",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9147706,
+              52.3618806
+            ],
+            [
+              4.9147745,
+              52.3618734
+            ],
+            [
+              4.9148291,
+              52.3618846
+            ],
+            [
+              4.9148251,
+              52.3618918
+            ],
+            [
+              4.9148229,
+              52.361896
+            ],
+            [
+              4.9147899,
+              52.3619561
+            ],
+            [
+              4.9148233,
+              52.361963
+            ],
+            [
+              4.9147879,
+              52.3620272
+            ],
+            [
+              4.9147872,
+              52.362027
+            ],
+            [
+              4.9146306,
+              52.3619949
+            ],
+            [
+              4.9146384,
+              52.3619806
+            ],
+            [
+              4.9146046,
+              52.3619737
+            ],
+            [
+              4.9145968,
+              52.3619879
+            ],
+            [
+              4.9144394,
+              52.3619555
+            ],
+            [
+              4.9144465,
+              52.3619425
+            ],
+            [
+              4.914455,
+              52.3619271
+            ],
+            [
+              4.9144746,
+              52.3618913
+            ],
+            [
+              4.9144954,
+              52.3618955
+            ],
+            [
+              4.9145032,
+              52.3618971
+            ],
+            [
+              4.914508,
+              52.3618981
+            ],
+            [
+              4.9145221,
+              52.3618724
+            ],
+            [
+              4.9145301,
+              52.3618578
+            ],
+            [
+              4.9145433,
+              52.3618339
+            ],
+            [
+              4.9145472,
+              52.3618266
+            ],
+            [
+              4.9146018,
+              52.3618379
+            ],
+            [
+              4.9145978,
+              52.3618451
+            ],
+            [
+              4.9146231,
+              52.3618503
+            ],
+            [
+              4.9147452,
+              52.3618754
+            ],
+            [
+              4.9147706,
+              52.3618806
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -13.150358200073242,
+          -0.46000000834465027,
+          -12.807722091674805
+        ],
+        "max": [
+          13.414814949035645,
+          16.810001373291016,
+          9.523297309875488
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91463264,
+          52.36191227
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 26.565173149108887,
+        "heightMetres": 17.270001381635666,
+        "depthMetres": 22.331019401550293,
+        "depthCoverage": 0.8426799774169922
+      },
+      "triangles": 7888,
+      "bytes": 117532,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a3fa6c0450a74ac0",
+        "buildVersion": 2,
+        "bytes": 48820,
+        "triangles": 2748
+      },
+      "lod2": {
+        "sourceHash": "a3fa6c0450a74ac0",
+        "buildVersion": 6,
+        "bytes": 8656,
+        "triangles": 300,
+        "cap": 300
+      }
+    },
+    "sarphati-roeterhoek": {
+      "id": "sarphati-roeterhoek",
+      "name": "Sarphatistraat: ochre corner of 1993 with round balconies and a glass stair",
+      "modelUrl": "./models/sarphati-roeterhoek.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170417"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.9108153,
+          52.3623209
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 25.6,
+        "widthMetres": 21.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.9108153,
+          52.3623209
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012170417 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1993,
+      "materialOverrides": {
+        "brick": "#cda55f",
+        "stone": "#e4e0d4",
+        "bronze": "#34373c",
+        "slate": "#5d5a58",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#77736d",
+        "concrete": "#bdb8ab",
+        "blue": "#2f4a86",
+        "green": "#8fb5a4"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: ochre corner of 1993 with round balconies and a glass stair",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9108651,
+              52.3623089
+            ],
+            [
+              4.9108786,
+              52.3623116
+            ],
+            [
+              4.9108801,
+              52.362312
+            ],
+            [
+              4.9108815,
+              52.3623124
+            ],
+            [
+              4.9108829,
+              52.3623129
+            ],
+            [
+              4.9108843,
+              52.3623135
+            ],
+            [
+              4.9108855,
+              52.3623141
+            ],
+            [
+              4.9108867,
+              52.3623149
+            ],
+            [
+              4.9108877,
+              52.3623156
+            ],
+            [
+              4.9108886,
+              52.3623164
+            ],
+            [
+              4.9108894,
+              52.3623173
+            ],
+            [
+              4.9108902,
+              52.3623182
+            ],
+            [
+              4.9108907,
+              52.3623192
+            ],
+            [
+              4.9108912,
+              52.3623202
+            ],
+            [
+              4.9108914,
+              52.3623212
+            ],
+            [
+              4.9108916,
+              52.3623223
+            ],
+            [
+              4.9108916,
+              52.3623233
+            ],
+            [
+              4.9108914,
+              52.3623243
+            ],
+            [
+              4.9108911,
+              52.3623254
+            ],
+            [
+              4.9108906,
+              52.3623264
+            ],
+            [
+              4.9108863,
+              52.3623345
+            ],
+            [
+              4.9108308,
+              52.3624372
+            ],
+            [
+              4.9108202,
+              52.3624567
+            ],
+            [
+              4.9108025,
+              52.3624896
+            ],
+            [
+              4.9106145,
+              52.3624511
+            ],
+            [
+              4.9106611,
+              52.3623658
+            ],
+            [
+              4.9105714,
+              52.3623476
+            ],
+            [
+              4.9106194,
+              52.3622591
+            ],
+            [
+              4.9107083,
+              52.3622763
+            ],
+            [
+              4.9107018,
+              52.3622882
+            ],
+            [
+              4.910779,
+              52.362304
+            ],
+            [
+              4.9107796,
+              52.3623031
+            ],
+            [
+              4.9107803,
+              52.3623022
+            ],
+            [
+              4.9107811,
+              52.3623013
+            ],
+            [
+              4.9107821,
+              52.3623005
+            ],
+            [
+              4.9107832,
+              52.3622997
+            ],
+            [
+              4.9107843,
+              52.362299
+            ],
+            [
+              4.9107856,
+              52.3622983
+            ],
+            [
+              4.910787,
+              52.3622977
+            ],
+            [
+              4.9107884,
+              52.3622972
+            ],
+            [
+              4.91079,
+              52.3622967
+            ],
+            [
+              4.9107917,
+              52.3622963
+            ],
+            [
+              4.9107934,
+              52.362296
+            ],
+            [
+              4.9107952,
+              52.3622958
+            ],
+            [
+              4.910797,
+              52.3622958
+            ],
+            [
+              4.9107988,
+              52.3622958
+            ],
+            [
+              4.9108006,
+              52.3622959
+            ],
+            [
+              4.9108023,
+              52.3622961
+            ],
+            [
+              4.9108041,
+              52.3622964
+            ],
+            [
+              4.9108651,
+              52.3623089
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.588899612426758,
+          -0.46000000834465027,
+          -18.75005340576172
+        ],
+        "max": [
+          5.217629909515381,
+          17.89000129699707,
+          6.880692481994629
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.9108153,
+          52.3623209
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 25.630745887756348,
+        "heightMetres": 18.35000130534172,
+        "depthMetres": 21.80652952194214,
+        "depthCoverage": 1.000299519355144
+      },
+      "triangles": 5783,
+      "bytes": 91104,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "86fcd7dce082b5ea",
+        "buildVersion": 2,
+        "bytes": 41412,
+        "triangles": 1896
+      },
+      "lod2": {
+        "sourceHash": "86fcd7dce082b5ea",
+        "buildVersion": 6,
+        "bytes": 12008,
+        "triangles": 400,
+        "cap": 400
+      }
+    },
+    "sarphati-spinozahuis": {
+      "id": "sarphati-spinozahuis",
+      "name": "Sarphatistraat: brown brick front with white pilasters and two balconies",
+      "modelUrl": "./models/sarphati-spinozahuis.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012180669"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.9205358,
+          52.36422414
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 13.1,
+        "widthMetres": 12.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.9205358,
+          52.36422414
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012180669 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1995,
+      "materialOverrides": {
+        "brick": "#6f544c",
+        "stone": "#e4e0d4",
+        "bronze": "#2b2d31",
+        "slate": "#5d5a58",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#45474a",
+        "concrete": "#bdb8ab"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: brown brick front with white pilasters and two balconies",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9205556,
+              52.3642788
+            ],
+            [
+              4.9204647,
+              52.3642417
+            ],
+            [
+              4.9204639,
+              52.3642413
+            ],
+            [
+              4.9205515,
+              52.3641608
+            ],
+            [
+              4.9206433,
+              52.3641982
+            ],
+            [
+              4.9205556,
+              52.3642788
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.200726509094238,
+          -0.46000000834465027,
+          -6.547894477844238
+        ],
+        "max": [
+          7.302999973297119,
+          16.149999618530273,
+          7.058000087738037
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.9205358,
+          52.36422414
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 13.605894565582275,
+        "heightMetres": 16.609999626874924,
+        "depthMetres": 12.503726482391357,
+        "depthCoverage": 1.024895613310767
+      },
+      "triangles": 1964,
+      "bytes": 38748,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "ca89faeb94daea11",
+        "buildVersion": 6,
+        "bytes": 7988,
+        "triangles": 193,
+        "cap": 220
+      }
+    },
+    "sarphati-kadehuis": {
+      "id": "sarphati-kadehuis",
+      "name": "Sarphatistraat: brown brick front with stone lines and arched windows",
+      "modelUrl": "./models/sarphati-kadehuis.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012170228"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91767803,
+          52.36415097
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 15.3,
+        "widthMetres": 12.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.91767803,
+          52.36415097
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012170228 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1994,
+      "materialOverrides": {
+        "brick": "#66504a",
+        "stone": "#d9d1be",
+        "bronze": "#2b2d31",
+        "slate": "#5d5a58",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#45474a",
+        "concrete": "#bdb8ab"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: brown brick front with stone lines and arched windows",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9177811,
+              52.3642019
+            ],
+            [
+              4.9176981,
+              52.3642314
+            ],
+            [
+              4.9176146,
+              52.3641424
+            ],
+            [
+              4.9175966,
+              52.3641232
+            ],
+            [
+              4.9176799,
+              52.3640939
+            ],
+            [
+              4.9176979,
+              52.3641131
+            ],
+            [
+              4.9177811,
+              52.3642019
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.524051189422607,
+          -0.46000000834465027,
+          -9.249631881713867
+        ],
+        "max": [
+          7.234329700469971,
+          19.5,
+          6.263360023498535
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91767803,
+          52.36415097
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 15.512991905212402,
+        "heightMetres": 19.96000000834465,
+        "depthMetres": 12.758380889892578,
+        "depthCoverage": 1.0125699118962364
+      },
+      "triangles": 2780,
+      "bytes": 48068,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "2246fdd39026e4c1",
+        "buildVersion": 6,
+        "bytes": 8436,
+        "triangles": 238,
+        "cap": 260
+      }
+    },
+    "sarphati-hyatt": {
+      "id": "sarphati-hyatt",
+      "name": "Sarphatistraat: yellow brick hotel of 2017 behind three old fronts",
+      "modelUrl": "./models/sarphati-hyatt.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012243487"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.91178107,
+          52.36171219
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 61.8,
+        "widthMetres": 92.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.91178107,
+          52.36171219
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012243487 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2017,
+      "materialOverrides": {
+        "brick": "#af9e70",
+        "stone": "#e4e0d4",
+        "bronze": "#4c4a4b",
+        "slate": "#5d5a58",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#45474a",
+        "concrete": "#bdb8ab",
+        "red": "#796760",
+        "green": "#5b6b45"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: yellow brick hotel of 2017 behind three old fronts",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9122295,
+              52.3619059
+            ],
+            [
+              4.9122058,
+              52.361901
+            ],
+            [
+              4.9121963,
+              52.3618989
+            ],
+            [
+              4.912154,
+              52.3618903
+            ],
+            [
+              4.9121443,
+              52.3618882
+            ],
+            [
+              4.9121017,
+              52.3618794
+            ],
+            [
+              4.9120922,
+              52.3618775
+            ],
+            [
+              4.9120496,
+              52.3618687
+            ],
+            [
+              4.9120399,
+              52.3618667
+            ],
+            [
+              4.9119972,
+              52.3618579
+            ],
+            [
+              4.9119876,
+              52.3618559
+            ],
+            [
+              4.9119451,
+              52.3618471
+            ],
+            [
+              4.9119355,
+              52.3618451
+            ],
+            [
+              4.9118929,
+              52.3618363
+            ],
+            [
+              4.9118833,
+              52.3618343
+            ],
+            [
+              4.9118407,
+              52.3618255
+            ],
+            [
+              4.911831,
+              52.3618235
+            ],
+            [
+              4.9117885,
+              52.3618148
+            ],
+            [
+              4.911779,
+              52.3618128
+            ],
+            [
+              4.9116322,
+              52.3617825
+            ],
+            [
+              4.9116227,
+              52.3617805
+            ],
+            [
+              4.9115799,
+              52.3617717
+            ],
+            [
+              4.9115702,
+              52.3617697
+            ],
+            [
+              4.9115276,
+              52.3617609
+            ],
+            [
+              4.9115181,
+              52.3617589
+            ],
+            [
+              4.9115142,
+              52.3617594
+            ],
+            [
+              4.9115132,
+              52.3617593
+            ],
+            [
+              4.9115127,
+              52.3617605
+            ],
+            [
+              4.9113502,
+              52.3617265
+            ],
+            [
+              4.9112465,
+              52.361705
+            ],
+            [
+              4.9112474,
+              52.3617034
+            ],
+            [
+              4.9112459,
+              52.3617031
+            ],
+            [
+              4.9112464,
+              52.3617022
+            ],
+            [
+              4.911239,
+              52.3617006
+            ],
+            [
+              4.9110735,
+              52.3616651
+            ],
+            [
+              4.9110731,
+              52.361666
+            ],
+            [
+              4.9110715,
+              52.3616657
+            ],
+            [
+              4.911071,
+              52.3616665
+            ],
+            [
+              4.9109486,
+              52.3616411
+            ],
+            [
+              4.9110117,
+              52.3615273
+            ],
+            [
+              4.9110213,
+              52.3615101
+            ],
+            [
+              4.9110244,
+              52.3615107
+            ],
+            [
+              4.9110661,
+              52.3614349
+            ],
+            [
+              4.9110763,
+              52.3614111
+            ],
+            [
+              4.9111123,
+              52.3613458
+            ],
+            [
+              4.9111243,
+              52.3613483
+            ],
+            [
+              4.9112078,
+              52.3614117
+            ],
+            [
+              4.9112222,
+              52.3614146
+            ],
+            [
+              4.9117727,
+              52.3615279
+            ],
+            [
+              4.9119188,
+              52.3615583
+            ],
+            [
+              4.9119285,
+              52.3615602
+            ],
+            [
+              4.911971,
+              52.3615689
+            ],
+            [
+              4.9119806,
+              52.361571
+            ],
+            [
+              4.9120232,
+              52.3615796
+            ],
+            [
+              4.9120329,
+              52.3615818
+            ],
+            [
+              4.9120752,
+              52.3615904
+            ],
+            [
+              4.9120847,
+              52.3615924
+            ],
+            [
+              4.9121121,
+              52.3615981
+            ],
+            [
+              4.912128,
+              52.3616136
+            ],
+            [
+              4.9121333,
+              52.3616188
+            ],
+            [
+              4.9121658,
+              52.3616506
+            ],
+            [
+              4.9121711,
+              52.3616559
+            ],
+            [
+              4.9122035,
+              52.3616876
+            ],
+            [
+              4.9122089,
+              52.3616929
+            ],
+            [
+              4.9122413,
+              52.3617246
+            ],
+            [
+              4.9122466,
+              52.3617298
+            ],
+            [
+              4.9122791,
+              52.3617616
+            ],
+            [
+              4.9122843,
+              52.3617668
+            ],
+            [
+              4.9122987,
+              52.3617809
+            ],
+            [
+              4.9122926,
+              52.361791
+            ],
+            [
+              4.9122895,
+              52.3617967
+            ],
+            [
+              4.9122751,
+              52.3618229
+            ],
+            [
+              4.9122719,
+              52.3618287
+            ],
+            [
+              4.9122575,
+              52.3618549
+            ],
+            [
+              4.9122544,
+              52.3618607
+            ],
+            [
+              4.91224,
+              52.3618868
+            ],
+            [
+              4.9122368,
+              52.3618926
+            ],
+            [
+              4.9122295,
+              52.3619059
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -56.91823196411133,
+          -0.46000000834465027,
+          -21.50538444519043
+        ],
+        "max": [
+          35.385799407958984,
+          20.469999313354492,
+          40.305999755859375
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.91178107,
+          52.36171219
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 92.30403137207031,
+        "heightMetres": 20.929999321699142,
+        "depthMetres": 61.811384201049805,
+        "depthCoverage": 0.6711333789473378
+      },
+      "triangles": 13977,
+      "bytes": 207816,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "287074170776e124",
+        "buildVersion": 2,
+        "bytes": 68040,
+        "triangles": 3957
+      },
+      "lod2": {
+        "sourceHash": "287074170776e124",
+        "buildVersion": 6,
+        "bytes": 15256,
+        "triangles": 600,
+        "cap": 600
+      }
+    },
+    "sarphati-grachtenpand": {
+      "id": "sarphati-grachtenpand",
+      "name": "Sarphatistraat: dark brick canal house with a hoisting beam",
+      "modelUrl": "./models/sarphati-grachtenpand.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012181694"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.90887746,
+          52.36116195
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 16.7,
+        "widthMetres": 12.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.90887746,
+          52.36116195
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012181694 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2002,
+      "materialOverrides": {
+        "brick": "#5f4c49",
+        "stone": "#e4e0d4",
+        "bronze": "#2b2d31",
+        "slate": "#5d5a58",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#45474a",
+        "concrete": "#bdb8ab"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: dark brick canal house with a hoisting beam",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.908925,
+              52.3612192
+            ],
+            [
+              4.9088201,
+              52.3611974
+            ],
+            [
+              4.9088198,
+              52.3611981
+            ],
+            [
+              4.9088163,
+              52.3611973
+            ],
+            [
+              4.9088875,
+              52.3610686
+            ],
+            [
+              4.908996,
+              52.3610911
+            ],
+            [
+              4.908925,
+              52.3612192
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -4.254289627075195,
+          -0.46000000834465027,
+          -6.747344017028809
+        ],
+        "max": [
+          7.898617267608643,
+          19.23000144958496,
+          10.44145393371582
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.90887746,
+          52.36116195
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 17.18879795074463,
+        "heightMetres": 19.69000145792961,
+        "depthMetres": 12.152906894683838,
+        "depthCoverage": 0.9961399094003146
+      },
+      "triangles": 2056,
+      "bytes": 37884,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "25b1021e6e0bf0a2",
+        "buildVersion": 6,
+        "bytes": 8280,
+        "triangles": 220,
+        "cap": 220
+      }
+    },
+    "sarphati-dubbelgevel": {
+      "id": "sarphati-dubbelgevel",
+      "name": "Sarphatistraat: double house under two white scrolled gables",
+      "modelUrl": "./models/sarphati-dubbelgevel.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012181695"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.90913497,
+          52.36108218
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 31.1,
+        "widthMetres": 23
+      },
+      "surveyed": {
+        "anchor": [
+          4.90913497,
+          52.36108218
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012181695 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2000,
+      "materialOverrides": {
+        "brick": "#7a5147",
+        "stone": "#e4e0d4",
+        "bronze": "#2b2d31",
+        "slate": "#5d5a58",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#45474a",
+        "concrete": "#bdb8ab",
+        "sandstone": "#c9bda5"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: double house under two white scrolled gables",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9092073,
+              52.3611293
+            ],
+            [
+              4.9091329,
+              52.3612634
+            ],
+            [
+              4.9089248,
+              52.3612195
+            ],
+            [
+              4.908925,
+              52.3612192
+            ],
+            [
+              4.908996,
+              52.3610911
+            ],
+            [
+              4.9090555,
+              52.3609838
+            ],
+            [
+              4.9091138,
+              52.3609959
+            ],
+            [
+              4.9091598,
+              52.3610055
+            ],
+            [
+              4.9092248,
+              52.361019
+            ],
+            [
+              4.9092535,
+              52.3610249
+            ],
+            [
+              4.909254,
+              52.361025
+            ],
+            [
+              4.909264,
+              52.3610271
+            ],
+            [
+              4.9092432,
+              52.3610646
+            ],
+            [
+              4.9092073,
+              52.3611293
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.312215805053711,
+          -0.46000000834465027,
+          -20.28144073486328
+        ],
+        "max": [
+          8.788901329040527,
+          17.31999969482422,
+          10.914999961853027
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.90913497,
+          52.36108218
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 31.19644069671631,
+        "heightMetres": 17.77999970316887,
+        "depthMetres": 23.10111713409424,
+        "depthCoverage": 1.004396397134532
+      },
+      "triangles": 2454,
+      "bytes": 44420,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "1f063081fbf37896",
+        "buildVersion": 6,
+        "bytes": 8504,
+        "triangles": 260,
+        "cap": 260
+      }
+    },
+    "sarphati-golfdak": {
+      "id": "sarphati-golfdak",
+      "name": "Sarphatistraat: glass front under a sagging roof lid",
+      "modelUrl": "./models/sarphati-golfdak.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012182841"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.90713335,
+          52.36078461
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 18,
+        "widthMetres": 11.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.90713335,
+          52.36078461
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012182841 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1997,
+      "materialOverrides": {
+        "brick": "#75594b",
+        "stone": "#e4e0d4",
+        "bronze": "#2b2d31",
+        "slate": "#5d5a58",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#45474a",
+        "concrete": "#b9b8b2"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: glass front under a sagging roof lid",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9071577,
+              52.3608435
+            ],
+            [
+              4.9071522,
+              52.3608533
+            ],
+            [
+              4.9070651,
+              52.3608354
+            ],
+            [
+              4.9070619,
+              52.3608347
+            ],
+            [
+              4.9071238,
+              52.3607236
+            ],
+            [
+              4.9071415,
+              52.3606917
+            ],
+            [
+              4.9072312,
+              52.3607102
+            ],
+            [
+              4.9071577,
+              52.3608435
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -5.096882343292236,
+          -0.46000000834465027,
+          -8.186702728271484
+        ],
+        "max": [
+          6.610000133514404,
+          18.329999923706055,
+          10.336999893188477
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.90713335,
+          52.36078461
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 18.52370262145996,
+        "heightMetres": 18.789999932050705,
+        "depthMetres": 11.70688247680664,
+        "depthCoverage": 1.0269195155093545
+      },
+      "triangles": 1682,
+      "bytes": 33468,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "dae5354fb6d7ba41",
+        "buildVersion": 6,
+        "bytes": 6588,
+        "triangles": 128,
+        "cap": 200
+      }
+    },
+    "sarphati-huis-1954": {
+      "id": "sarphati-huis-1954",
+      "name": "Sarphatistraat: red brick house of 1954 with a railed top floor",
+      "modelUrl": "./models/sarphati-huis-1954.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012181020"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.90977918,
+          52.3617915
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17.6,
+        "widthMetres": 11.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.90977918,
+          52.3617915
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012181020 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1954,
+      "materialOverrides": {
+        "brick": "#86614f",
+        "stone": "#e4e0d4",
+        "bronze": "#2b2d31",
+        "slate": "#5d5a58",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#45474a",
+        "concrete": "#bdb8ab",
+        "ochre": "#c8703a"
+      },
+      "attribution": {
+        "title": "Sarphatistraat: red brick house of 1954 with a railed top floor",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9098248,
+              52.3618178
+            ],
+            [
+              4.9098217,
+              52.3618233
+            ],
+            [
+              4.9098098,
+              52.3618446
+            ],
+            [
+              4.9097127,
+              52.3618245
+            ],
+            [
+              4.9097158,
+              52.361819
+            ],
+            [
+              4.9097248,
+              52.3618033
+            ],
+            [
+              4.9097278,
+              52.3617977
+            ],
+            [
+              4.9097892,
+              52.3616865
+            ],
+            [
+              4.909886,
+              52.3617068
+            ],
+            [
+              4.9098248,
+              52.3618178
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -4.3322954177856445,
+          -0.46000000834465027,
+          -5.732541561126709
+        ],
+        "max": [
+          7.264797210693359,
+          14.819999694824219,
+          11.787163734436035
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.90977918,
+          52.3617915
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 17.519705295562744,
+        "heightMetres": 15.279999703168869,
+        "depthMetres": 11.597092628479004,
+        "depthCoverage": 0.9912044981605986
+      },
+      "triangles": 1468,
+      "bytes": 29484,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "7fae09a7f808490c",
+        "buildVersion": 6,
+        "bytes": 7876,
+        "triangles": 191,
+        "cap": 200
+      }
     }
   }
 }

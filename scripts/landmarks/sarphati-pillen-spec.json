@@ -1,0 +1,30 @@
+{
+ "id": "sarphati-pillen",
+ "name": "Sarphatistraat: a smooth grey front with lozenge windows",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2001,
+ "surveyedSource": "BAG pand 0363100012170471 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012170471 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#b1aca3",
+  "bronze": "#2f3133",
+  "slate": "#6a6864",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4a4d50"
+ },
+ "attribution": {
+  "title": "Sarphatistraat: a smooth grey front with lozenge windows",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

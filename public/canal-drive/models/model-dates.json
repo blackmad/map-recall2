@@ -987,13 +987,13 @@
       "dateSource": "asset-update"
     },
     "beethovenstraat-west-groen.lod1": {
-      "updatedAt": "2026-12-23T00:29:07.859Z",
-      "version": "1fdc12a7f04e1f7e",
+      "updatedAt": "2026-12-23T00:39:42.867Z",
+      "version": "bf0e4d97f2f9d45c",
       "dateSource": "asset-update"
     },
     "beethovenstraat-west-groen.lod2": {
-      "updatedAt": "2026-12-23T00:29:09.475Z",
-      "version": "c56944155ab97f88",
+      "updatedAt": "2026-12-23T00:39:43.975Z",
+      "version": "e485fe0b62bf94a5",
       "dateSource": "asset-update"
     },
     "beethovenstraat-west-rond": {
@@ -1017,8 +1017,8 @@
       "dateSource": "asset-update"
     },
     "beethovenstraat-west-stadionkade.lod1": {
-      "updatedAt": "2026-12-23T00:29:08.339Z",
-      "version": "203287a59da3376a",
+      "updatedAt": "2026-12-23T00:39:43.163Z",
+      "version": "52d721239ec0f9cb",
       "dateSource": "asset-update"
     },
     "beethovenstraat-west-stadionkade.lod2": {
@@ -1047,13 +1047,13 @@
       "dateSource": "asset-update"
     },
     "beethovenstraat-west-wit.lod1": {
-      "updatedAt": "2026-12-23T00:29:08.143Z",
-      "version": "b26c15f36e3e5cb1",
+      "updatedAt": "2026-12-23T00:39:43.071Z",
+      "version": "3ac10200a7d31839",
       "dateSource": "asset-update"
     },
     "beethovenstraat-west-wit.lod2": {
-      "updatedAt": "2026-12-23T00:29:10.687Z",
-      "version": "d2c101d18e644991",
+      "updatedAt": "2026-12-23T00:39:44.859Z",
+      "version": "47085795468c92f3",
       "dateSource": "asset-update"
     },
     "begijnhof": {
@@ -11956,6 +11956,116 @@
       "version": "87c4753bf81c53f6",
       "dateSource": "asset-update"
     },
+    "sarphati-dubbelgevel": {
+      "updatedAt": "2026-12-23T01:36:17.679Z",
+      "version": "1f063081fbf37896",
+      "dateSource": "asset-update"
+    },
+    "sarphati-dubbelgevel.lod2": {
+      "updatedAt": "2026-12-23T01:46:02.967Z",
+      "version": "9af3f52f0874eaa6",
+      "dateSource": "asset-update"
+    },
+    "sarphati-golfdak": {
+      "updatedAt": "2026-12-23T01:38:33.119Z",
+      "version": "dae5354fb6d7ba41",
+      "dateSource": "asset-update"
+    },
+    "sarphati-golfdak.lod2": {
+      "updatedAt": "2026-12-23T01:46:03.171Z",
+      "version": "5416f37657115749",
+      "dateSource": "asset-update"
+    },
+    "sarphati-grachtenpand": {
+      "updatedAt": "2026-12-23T01:38:21.727Z",
+      "version": "25b1021e6e0bf0a2",
+      "dateSource": "asset-update"
+    },
+    "sarphati-grachtenpand.lod2": {
+      "updatedAt": "2026-12-23T01:46:02.727Z",
+      "version": "785dd2a84461c387",
+      "dateSource": "asset-update"
+    },
+    "sarphati-hoek": {
+      "updatedAt": "2026-12-23T01:44:06.667Z",
+      "version": "f1106fb08aa35e75",
+      "dateSource": "asset-update"
+    },
+    "sarphati-hoek.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.983Z",
+      "version": "6cf83a74a6e95233",
+      "dateSource": "asset-update"
+    },
+    "sarphati-hoek.lod2": {
+      "updatedAt": "2026-12-23T01:45:59.407Z",
+      "version": "aac407ebe6009305",
+      "dateSource": "asset-update"
+    },
+    "sarphati-huis-1954": {
+      "updatedAt": "2026-12-23T01:59:10.267Z",
+      "version": "7fae09a7f808490c",
+      "dateSource": "asset-update"
+    },
+    "sarphati-huis-1954.lod2": {
+      "updatedAt": "2026-12-23T01:46:03.379Z",
+      "version": "1edec21e0409d914",
+      "dateSource": "asset-update"
+    },
+    "sarphati-hyatt": {
+      "updatedAt": "2026-12-23T01:58:58.927Z",
+      "version": "287074170776e124",
+      "dateSource": "asset-update"
+    },
+    "sarphati-hyatt.lod1": {
+      "updatedAt": "2026-12-23T01:45:53.711Z",
+      "version": "c1fa3bbee993a361",
+      "dateSource": "asset-update"
+    },
+    "sarphati-hyatt.lod2": {
+      "updatedAt": "2026-12-23T01:46:02.499Z",
+      "version": "b50fdc1ea14c0634",
+      "dateSource": "asset-update"
+    },
+    "sarphati-kadehuis": {
+      "updatedAt": "2026-12-23T01:59:31.251Z",
+      "version": "2246fdd39026e4c1",
+      "dateSource": "asset-update"
+    },
+    "sarphati-kadehuis.lod2": {
+      "updatedAt": "2026-12-23T01:46:01.443Z",
+      "version": "b1b29baa936d5998",
+      "dateSource": "asset-update"
+    },
+    "sarphati-nescio": {
+      "updatedAt": "2026-12-23T01:43:29.231Z",
+      "version": "e58f2fd20048a247",
+      "dateSource": "asset-update"
+    },
+    "sarphati-nescio.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.671Z",
+      "version": "498cf4d6fe0d3231",
+      "dateSource": "asset-update"
+    },
+    "sarphati-nescio.lod2": {
+      "updatedAt": "2026-12-23T01:45:57.143Z",
+      "version": "df954dd091bd248d",
+      "dateSource": "asset-update"
+    },
+    "sarphati-pillen": {
+      "updatedAt": "2026-12-23T01:43:42.699Z",
+      "version": "02c429e71430696a",
+      "dateSource": "asset-update"
+    },
+    "sarphati-pillen.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.759Z",
+      "version": "650b2f6759a280e7",
+      "dateSource": "asset-update"
+    },
+    "sarphati-pillen.lod2": {
+      "updatedAt": "2026-12-23T01:45:57.531Z",
+      "version": "a8db752861eabdca",
+      "dateSource": "asset-update"
+    },
     "sarphati-plaza": {
       "updatedAt": "2026-12-18T01:31:20.951Z",
       "version": "441bdb8ab8fbd9e8",
@@ -11964,6 +12074,136 @@
     "sarphati-plaza.lod1": {
       "updatedAt": "2026-12-18T14:21:26.228Z",
       "version": "8738af9c8f201962",
+      "dateSource": "asset-update"
+    },
+    "sarphati-roeterhoek": {
+      "updatedAt": "2026-12-23T01:59:21.075Z",
+      "version": "86fcd7dce082b5ea",
+      "dateSource": "asset-update"
+    },
+    "sarphati-roeterhoek.lod1": {
+      "updatedAt": "2026-12-23T01:45:53.579Z",
+      "version": "989a3000110ce88c",
+      "dateSource": "asset-update"
+    },
+    "sarphati-roeterhoek.lod2": {
+      "updatedAt": "2026-12-23T01:46:00.895Z",
+      "version": "d505ecaa7541f175",
+      "dateSource": "asset-update"
+    },
+    "sarphati-spinozahuis": {
+      "updatedAt": "2026-12-23T01:33:32.455Z",
+      "version": "ca89faeb94daea11",
+      "dateSource": "asset-update"
+    },
+    "sarphati-spinozahuis.lod2": {
+      "updatedAt": "2026-12-23T01:46:01.159Z",
+      "version": "f88c6d8c7de83187",
+      "dateSource": "asset-update"
+    },
+    "sarphati-toren": {
+      "updatedAt": "2026-12-23T01:43:54.851Z",
+      "version": "bb87cb31b73399dd",
+      "dateSource": "asset-update"
+    },
+    "sarphati-toren.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.875Z",
+      "version": "a0604ec8e8349b69",
+      "dateSource": "asset-update"
+    },
+    "sarphati-toren.lod2": {
+      "updatedAt": "2026-12-23T01:45:59.143Z",
+      "version": "251e811f5380df8b",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-1": {
+      "updatedAt": "2026-12-23T01:42:22.187Z",
+      "version": "d42aa8dc1fbda89a",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-1.lod1": {
+      "updatedAt": "2026-12-23T01:45:53.099Z",
+      "version": "14156559bfb28b15",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-1.lod2": {
+      "updatedAt": "2026-12-23T01:45:59.691Z",
+      "version": "194d7f8545ea2ad1",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-2": {
+      "updatedAt": "2026-12-23T01:42:35.679Z",
+      "version": "fd6b7886e3f21bbd",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-2.lod1": {
+      "updatedAt": "2026-12-23T01:45:53.215Z",
+      "version": "6b51626fcb41e5a4",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-2.lod2": {
+      "updatedAt": "2026-12-23T01:45:59.963Z",
+      "version": "0ebecaa947be24ae",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-3": {
+      "updatedAt": "2026-12-23T01:42:49.787Z",
+      "version": "ce74667a36d719c6",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-3.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.535Z",
+      "version": "962ebfde4be46787",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-3.lod2": {
+      "updatedAt": "2026-12-23T01:45:55.971Z",
+      "version": "8f96f1d95f6ce4e7",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-4": {
+      "updatedAt": "2026-12-23T01:43:03.027Z",
+      "version": "0a4d70f2aafc8c08",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-4.lod1": {
+      "updatedAt": "2026-12-23T01:45:53.323Z",
+      "version": "6cdb507c0a85e7c8",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-4.lod2": {
+      "updatedAt": "2026-12-23T01:46:00.255Z",
+      "version": "d990b43f78ba3fdf",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-5": {
+      "updatedAt": "2026-12-23T01:43:16.203Z",
+      "version": "a3fa6c0450a74ac0",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-5.lod1": {
+      "updatedAt": "2026-12-23T01:45:53.451Z",
+      "version": "eaae03738ebfd664",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-singel-5.lod2": {
+      "updatedAt": "2026-12-23T01:46:00.583Z",
+      "version": "cd68630ed2accf64",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-straat": {
+      "updatedAt": "2026-12-23T01:42:08.847Z",
+      "version": "23a0331960c6db69",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-straat.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.431Z",
+      "version": "3aa6d3be4082a986",
+      "dateSource": "asset-update"
+    },
+    "sarphati-villa-straat.lod2": {
+      "updatedAt": "2026-12-23T01:45:55.723Z",
+      "version": "c43c199aaebca9f2",
       "dateSource": "asset-update"
     },
     "sarphatimonument": {
@@ -15041,6 +15281,36 @@
       "version": "9f17e38d9bcd4c47",
       "dateSource": "asset-update"
     },
+    "weteringschans-boogbalkons-noord": {
+      "updatedAt": "2026-12-23T01:41:29.955Z",
+      "version": "5af3650c17c54184",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-boogbalkons-noord.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.083Z",
+      "version": "1c730833982b034b",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-boogbalkons-noord.lod2": {
+      "updatedAt": "2026-12-23T01:45:54.595Z",
+      "version": "7463f22dabf2dccf",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-boogbalkons-zuid": {
+      "updatedAt": "2026-12-23T00:58:10.019Z",
+      "version": "7b844451dddfb3ca",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-boogbalkons-zuid.lod1": {
+      "updatedAt": "2026-12-23T00:58:23.791Z",
+      "version": "16b2df5ee8ec98e3",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-boogbalkons-zuid.lod2": {
+      "updatedAt": "2026-12-23T00:58:25.299Z",
+      "version": "59f4801e00c8bc90",
+      "dateSource": "asset-update"
+    },
     "weteringschans-corner-office": {
       "updatedAt": "2026-11-06T23:36:15.505Z",
       "version": "f610c7dd12f32de1",
@@ -15054,6 +15324,86 @@
     "weteringschans-corner-office.lod2": {
       "updatedAt": "2026-11-07T14:08:58.200Z",
       "version": "8bea7b4f764175df",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-huis-2003": {
+      "updatedAt": "2026-12-23T01:41:42.707Z",
+      "version": "d9382bc263fcd487",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-huis-2003.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.315Z",
+      "version": "9d5231b82faad0b4",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-huis-2003.lod2": {
+      "updatedAt": "2026-12-23T01:45:55.423Z",
+      "version": "f49fa86a85a0c61d",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-huis-2004": {
+      "updatedAt": "2026-12-23T01:11:54.947Z",
+      "version": "7c1476944da376c5",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-huis-2004.lod1": {
+      "updatedAt": "2026-12-23T01:22:01.795Z",
+      "version": "bc36e761b03cadaf",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-huis-2004.lod2": {
+      "updatedAt": "2026-12-23T01:22:03.415Z",
+      "version": "bda1af95a8835d2a",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-huis-weteringplein": {
+      "updatedAt": "2026-12-23T00:52:03.091Z",
+      "version": "031cd42908fcaf44",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-huis-weteringplein.lod2": {
+      "updatedAt": "2026-12-23T00:58:26.351Z",
+      "version": "2d26a6e9cf15e5eb",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-museumplaza": {
+      "updatedAt": "2026-12-23T01:41:56.095Z",
+      "version": "4a4aa9fee63d0fdb",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-museumplaza.lod1": {
+      "updatedAt": "2026-12-23T01:45:52.195Z",
+      "version": "269d2acc38b32bd8",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-museumplaza.lod2": {
+      "updatedAt": "2026-12-23T01:45:55.203Z",
+      "version": "2212310cf7cd6613",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-trafohuisje": {
+      "updatedAt": "2026-12-23T01:11:44.975Z",
+      "version": "0f073b2a8794327a",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-trafohuisje.lod2": {
+      "updatedAt": "2026-12-23T01:22:03.547Z",
+      "version": "9b5bd28b9d8bfd83",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-villa": {
+      "updatedAt": "2026-12-23T00:53:11.223Z",
+      "version": "73c77ecbf6f2ff2a",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-villa.lod1": {
+      "updatedAt": "2026-12-23T00:58:23.975Z",
+      "version": "3d2944e2eedb30b1",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-villa.lod2": {
+      "updatedAt": "2026-12-23T00:58:25.883Z",
+      "version": "8749f2692ef28baa",
       "dateSource": "asset-update"
     },
     "wg-bastiaansestraat-2-10": {

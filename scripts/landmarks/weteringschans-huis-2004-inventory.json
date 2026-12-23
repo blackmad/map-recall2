@@ -1,0 +1,124 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-huis-2004",
+ "pand": "0363100012179522",
+ "brief": "scripts/landmarks/weteringschans-huis-2004-brief.md",
+ "signature": [
+  "round-gable",
+  "stone-porch",
+  "round-balconies",
+  "dormers",
+  "french-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 11.9,
+   "centre": [
+    4.8942785,
+    52.3596605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00668",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-4",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_01392",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-184",
+   "bearing": 184,
+   "lengthM": 11.5,
+   "centre": [
+    4.8942605,
+    52.359535
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_01392",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-gable",
+     "kind": "other",
+     "where": "brick gable with rounded shoulders and a pointed window",
+     "approxSizeM": [
+      3.6,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_01392",
+     "how": "extrude() and paint()"
+    },
+    {
+     "id": "stone-porch",
+     "kind": "other",
+     "where": "stone porch with slanted sides",
+     "approxSizeM": [
+      2.2,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_01392",
+     "how": "extrude()"
+    },
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "wide balconies with round ends on the canal",
+     "approxSizeM": [
+      7,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_01392",
+     "how": "balcony()"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "cream dormers in the dark roof",
+     "approxSizeM": [
+      1.5,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_01392",
+     "how": "lidDormer()"
+    },
+    {
+     "id": "french-windows",
+     "kind": "other",
+     "where": "tall windows with black rails",
+     "approxSizeM": [
+      1.3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_01392",
+     "how": "openings and rail()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

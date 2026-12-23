@@ -26,7 +26,7 @@ export type Notch = {e: number; t: Range; d: number; y: Range};
 export type Look = {
   rows: Range[]; band: number; H: number; upper: Col; lower: Col; rail: Col; stairFrame: Col; door: Col; door2: Col;
   /** level of floor 1, where the change of brick is not */ first?: number;
-  /** depth of the balconies, and the top of the stair glass and glass corners */ deep?: number; stair?: Range; /** false: no pale line over the ground floor */ line?: boolean; /** pale lintels over the windows */ lintel?: boolean; /** entrances `D` are glass in a frame of the door colour */ glassDoor?: boolean;
+  /** depth of the balconies, and the top of the stair glass and glass corners */ deep?: number; stair?: Range; /** false: no pale line over the ground floor */ line?: boolean; /** pale lintels over the windows */ lintel?: boolean; /** wide windows are one broad pane between two side lights this wide */ sideLight?: number; /** entrances `D` are glass in a frame of the door colour */ glassDoor?: boolean;
   /** flat roof standing out over the walls: how far, how thick */ eave?: Range; /** pale lines round the walls: lowest, step, number */ lines?: [number, number, number];
 };
 export type Block = {name?: string; ring: P2[]; walls: Record<number, Wall>; notches?: Notch[]; H?: number; /** edges against a neighbour: no windows */ party?: number[]; /** the block starts here instead of below the ground (over a passage) */ y0?: number; base?: Col};
@@ -86,8 +86,8 @@ export function outlineBlock(b: BuildingTools, o: Block, look: Look) {
       for (const r of [...floors].map(Number)) {
         const [y0, y1] = rows[r], fl = floor(r);
         if (look.lintel && 'bpn'.includes(K)) later.push(() => slab(b, F.f, (t0 + t1) / 2, y1 + 0.04, t1 - t0 + 0.3, 0.2, 0.05, 'concrete', -0.005));
-        if (K === 'b') put(y0, y1, {...S, cols: 3, bars: [0.4]}); else if (K === 'p') put(y0, y1, {...S, cols: 2, bars: [0.4]}); else if (K === 'n') put(y0, y1, {...S, bars: [0.4]});
-        else if (K === 'P') { put(y0, y1, {...S, cols: 3, sill: false}); later.push(() => slab(b, F.f, (t0 + t1) / 2, y0 - 0.95, t1 - t0, 0.87, 0.06, rail, -0.01)); }
+        if (K === 'b') put(y0, y1, {...S, ...(look.sideLight ? {at: [look.sideLight, t1 - t0 - look.sideLight]} : {cols: 3, bars: [0.4]})}); else if (K === 'p') put(y0, y1, {...S, cols: 2, bars: [0.4]}); else if (K === 'n') put(y0, y1, {...S, bars: [0.4]});
+        else if (K === 'P') { put(y0, y1, {...S, ...(look.sideLight ? {at: [look.sideLight, t1 - t0 - look.sideLight]} : {cols: 3}), sill: false}); later.push(() => slab(b, F.f, (t0 + t1) / 2, y0 - 0.95, t1 - t0, 0.87, 0.06, rail, -0.01)); }
         else if (K === 'h') put(y1 - 0.42, y1, {...S, cols: 2, sill: false}); else if (K === 's') put(y0, y0 + 1.2, S);
         else if (K === 'M') put(y0 + 1.5, y0 + 2.8, {...S, cols: Math.max(1, Math.round((t1 - t0) / 1.2)), sill: false});
         else if (K === 'f') put(r ? fl + 0.12 : y0, y1, {cols: Math.max(2, Math.round((t1 - t0) / 1.1)), sill: false, edge: 0.08, frame: 'stone'});

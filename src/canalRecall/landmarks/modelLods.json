@@ -13845,5 +13845,309 @@
    "triangles": 600,
    "cap": 600
   }
+ },
+ "weteringschans-boogbalkons-noord": {
+  "sourceHash": "5af3650c17c54184",
+  "buildVersion": 2,
+  "bytes": 49560,
+  "triangles": 2683,
+  "lod2": {
+   "sourceHash": "5af3650c17c54184",
+   "buildVersion": 6,
+   "bytes": 13456,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "weteringschans-boogbalkons-zuid": {
+  "sourceHash": "7b844451dddfb3ca",
+  "buildVersion": 2,
+  "bytes": 69816,
+  "triangles": 4278,
+  "lod2": {
+   "sourceHash": "7b844451dddfb3ca",
+   "buildVersion": 6,
+   "bytes": 14500,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "weteringschans-museumplaza": {
+  "sourceHash": "4a4aa9fee63d0fdb",
+  "buildVersion": 2,
+  "bytes": 43516,
+  "triangles": 2153,
+  "lod2": {
+   "sourceHash": "4a4aa9fee63d0fdb",
+   "buildVersion": 6,
+   "bytes": 13316,
+   "triangles": 444,
+   "cap": 450
+  }
+ },
+ "weteringschans-villa": {
+  "sourceHash": "73c77ecbf6f2ff2a",
+  "buildVersion": 2,
+  "bytes": 29540,
+  "triangles": 1228,
+  "lod2": {
+   "sourceHash": "73c77ecbf6f2ff2a",
+   "buildVersion": 6,
+   "bytes": 10744,
+   "triangles": 349,
+   "cap": 350
+  }
+ },
+ "weteringschans-huis-2004": {
+  "sourceHash": "7c1476944da376c5",
+  "buildVersion": 2,
+  "bytes": 22124,
+  "triangles": 950,
+  "lod2": {
+   "sourceHash": "7c1476944da376c5",
+   "buildVersion": 6,
+   "bytes": 7848,
+   "triangles": 250,
+   "cap": 250
+  }
+ },
+ "weteringschans-huis-2003": {
+  "sourceHash": "d9382bc263fcd487",
+  "buildVersion": 2,
+  "bytes": 27680,
+  "triangles": 991,
+  "lod2": {
+   "sourceHash": "d9382bc263fcd487",
+   "buildVersion": 6,
+   "bytes": 9204,
+   "triangles": 250,
+   "cap": 250
+  }
+ },
+ "weteringschans-huis-weteringplein": {
+  "lod2": {
+   "sourceHash": "031cd42908fcaf44",
+   "buildVersion": 6,
+   "bytes": 7404,
+   "triangles": 128
+  }
+ },
+ "weteringschans-trafohuisje": {
+  "lod2": {
+   "sourceHash": "0f073b2a8794327a",
+   "buildVersion": 6,
+   "bytes": 4348,
+   "triangles": 72
+  }
+ },
+ "sarphati-villa-straat": {
+  "sourceHash": "23a0331960c6db69",
+  "buildVersion": 2,
+  "bytes": 49632,
+  "triangles": 2839,
+  "lod2": {
+   "sourceHash": "23a0331960c6db69",
+   "buildVersion": 6,
+   "bytes": 8592,
+   "triangles": 298,
+   "cap": 300
+  }
+ },
+ "sarphati-villa-singel-3": {
+  "sourceHash": "ce74667a36d719c6",
+  "buildVersion": 2,
+  "bytes": 48716,
+  "triangles": 2748,
+  "lod2": {
+   "sourceHash": "ce74667a36d719c6",
+   "buildVersion": 6,
+   "bytes": 8656,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "sarphati-nescio": {
+  "sourceHash": "e58f2fd20048a247",
+  "buildVersion": 2,
+  "bytes": 67908,
+  "triangles": 4047,
+  "lod2": {
+   "sourceHash": "e58f2fd20048a247",
+   "buildVersion": 6,
+   "bytes": 14648,
+   "triangles": 587,
+   "cap": 600
+  }
+ },
+ "sarphati-pillen": {
+  "sourceHash": "02c429e71430696a",
+  "buildVersion": 2,
+  "bytes": 25024,
+  "triangles": 1204,
+  "lod2": {
+   "sourceHash": "02c429e71430696a",
+   "buildVersion": 6,
+   "bytes": 11212,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "sarphati-toren": {
+  "sourceHash": "bb87cb31b73399dd",
+  "buildVersion": 2,
+  "bytes": 74136,
+  "triangles": 4183,
+  "lod2": {
+   "sourceHash": "bb87cb31b73399dd",
+   "buildVersion": 6,
+   "bytes": 16400,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "sarphati-hoek": {
+  "sourceHash": "f1106fb08aa35e75",
+  "buildVersion": 2,
+  "bytes": 26140,
+  "triangles": 1130,
+  "lod2": {
+   "sourceHash": "f1106fb08aa35e75",
+   "buildVersion": 6,
+   "bytes": 9900,
+   "triangles": 299,
+   "cap": 300
+  }
+ },
+ "sarphati-villa-singel-1": {
+  "sourceHash": "d42aa8dc1fbda89a",
+  "buildVersion": 2,
+  "bytes": 48692,
+  "triangles": 2751,
+  "lod2": {
+   "sourceHash": "d42aa8dc1fbda89a",
+   "buildVersion": 6,
+   "bytes": 8568,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "sarphati-villa-singel-2": {
+  "sourceHash": "fd6b7886e3f21bbd",
+  "buildVersion": 2,
+  "bytes": 48812,
+  "triangles": 2751,
+  "lod2": {
+   "sourceHash": "fd6b7886e3f21bbd",
+   "buildVersion": 6,
+   "bytes": 8528,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "sarphati-villa-singel-4": {
+  "sourceHash": "0a4d70f2aafc8c08",
+  "buildVersion": 2,
+  "bytes": 48760,
+  "triangles": 2748,
+  "lod2": {
+   "sourceHash": "0a4d70f2aafc8c08",
+   "buildVersion": 6,
+   "bytes": 8620,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "sarphati-villa-singel-5": {
+  "sourceHash": "a3fa6c0450a74ac0",
+  "buildVersion": 2,
+  "bytes": 48820,
+  "triangles": 2748,
+  "lod2": {
+   "sourceHash": "a3fa6c0450a74ac0",
+   "buildVersion": 6,
+   "bytes": 8656,
+   "triangles": 300,
+   "cap": 300
+  }
+ },
+ "sarphati-roeterhoek": {
+  "sourceHash": "86fcd7dce082b5ea",
+  "buildVersion": 2,
+  "bytes": 41412,
+  "triangles": 1896,
+  "lod2": {
+   "sourceHash": "86fcd7dce082b5ea",
+   "buildVersion": 6,
+   "bytes": 12008,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "sarphati-spinozahuis": {
+  "lod2": {
+   "sourceHash": "ca89faeb94daea11",
+   "buildVersion": 6,
+   "bytes": 7988,
+   "triangles": 193,
+   "cap": 220
+  }
+ },
+ "sarphati-kadehuis": {
+  "lod2": {
+   "sourceHash": "2246fdd39026e4c1",
+   "buildVersion": 6,
+   "bytes": 8436,
+   "triangles": 238,
+   "cap": 260
+  }
+ },
+ "sarphati-hyatt": {
+  "sourceHash": "287074170776e124",
+  "buildVersion": 2,
+  "bytes": 68040,
+  "triangles": 3957,
+  "lod2": {
+   "sourceHash": "287074170776e124",
+   "buildVersion": 6,
+   "bytes": 15256,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "sarphati-grachtenpand": {
+  "lod2": {
+   "sourceHash": "25b1021e6e0bf0a2",
+   "buildVersion": 6,
+   "bytes": 8280,
+   "triangles": 220,
+   "cap": 220
+  }
+ },
+ "sarphati-dubbelgevel": {
+  "lod2": {
+   "sourceHash": "1f063081fbf37896",
+   "buildVersion": 6,
+   "bytes": 8504,
+   "triangles": 260,
+   "cap": 260
+  }
+ },
+ "sarphati-golfdak": {
+  "lod2": {
+   "sourceHash": "dae5354fb6d7ba41",
+   "buildVersion": 6,
+   "bytes": 6588,
+   "triangles": 128,
+   "cap": 200
+  }
+ },
+ "sarphati-huis-1954": {
+  "lod2": {
+   "sourceHash": "7fae09a7f808490c",
+   "buildVersion": 6,
+   "bytes": 7876,
+   "triangles": 191,
+   "cap": 200
+  }
  }
 }
