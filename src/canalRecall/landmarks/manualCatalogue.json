@@ -1430,28 +1430,49 @@
         4.9012522,
         52.369299500000004
       ],
-      "headingDegrees": 304.19839036962065,
-      "lengthMetres": 16.397795731819166,
-      "widthMetres": 17.55161456163473
+      "headingDegrees": 124.7,
+      "lengthMetres": 17.6,
+      "widthMetres": 17.4
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Rembrandt House",
       "author": "Map Recall",
       "sourceUrl": "https://www.rembrandthuis.nl/en/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour reconstruction guided by museum photographs and OpenStreetMap building geometry. Historic building only; adjoining museum extensions and neighboring houses retain their own geometry."
+      "modifications": "Texture-free reconstruction of the house of 1607 and the museum wing of 1998, measured on Gemeente Amsterdam panoramas (CC BY 4.0); roofs simplified after 3DBAG (CC BY 4.0)"
     },
     "surveyed": {
       "anchor": [
         4.9012522,
         52.369299500000004
       ],
-      "northOffsetDegrees": 214.19839036962065
+      "northOffsetDegrees": 0,
+      "source": "Two BAG pands (CC0) in native east/south metres above the pavement; both fronts drawn from straightened Gemeente Amsterdam panoramas of 8 January 2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
     },
     "spatialSuppression": false,
+    "heightMetres": 19.5,
+    "materialOverrides": {
+      "brick": "#6f6258",
+      "stone": "#d3cab8",
+      "sandstone": "#8d8375",
+      "white": "#d9cfba",
+      "red": "#b5472f",
+      "copper": "#c2502f",
+      "green": "#2b5846",
+      "slate": "#4b4947",
+      "greyBrick": "#74767a",
+      "concrete": "#7d7a73",
+      "pink": "#cfcad2",
+      "ochre": "#a9c6c0",
+      "bronze": "#4f9a90",
+      "blue": "#1f3a86",
+      "gold": "#c79a4a",
+      "dark": "#26282a",
+      "glass": "#3a444c"
+    },
     "bagYear": 1607
   },
   {

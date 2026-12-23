@@ -1,5 +1,5 @@
 {
-  "toolchain": "e946bee8298d46785035e7ee3c0cf15ef4b6ee3a1f1cca74cb68af070e1352ab",
+  "toolchain": "e4b87b759b81877384eb3d46dce2bea96471b0599dc6133bb4133e8237f51ec5",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -743,7 +743,7 @@
     "red-light-secrets": "194f29956d3a9f20cab05203aafa78fb479ed268c0d8f1e5c2fa15df0ffc28e6",
     "reinwardt-academie": "cb8730bb9f3164149e417c55685735502e10d89774cc065a187ee058da6ba22c",
     "rem-eiland": "6999f72e1d775e604e3104f3a539ba9ea45fa31310aade1e032718acc4702aab",
-    "rembrandt-house": "b9974f10344fda2613e09269c195bc7efa163f40269c96425417527835be41bb",
+    "rembrandt-house": "64ae314ad2d98146afe4d782bfacd3ef86c24cd13febf7c40af8eeaf5122f648",
     "rembrandt-tower": "b861894b75d11ddefb62686b056f88010f1fb35f1946d9e90b984ab58bbd1c81",
     "rembrandtmonument": "274ac5ced6f1ed183417befc675e48af2b0f19abe241aade06e354237c35f91c",
     "remise-koninginneweg": "db6a939fa0564d8f008cf36fa3f89b8b0aa60fd84b91ed025bae2d768b93bde1",

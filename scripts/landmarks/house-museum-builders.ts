@@ -36,23 +36,6 @@ export function buildHouseMuseumLandmark(id:string,w:number,d:number,b:BuildingT
   for(let x of [-w*.23,w*.23])for(let y of [3.7,7.1])sash(x,y,-d/2-.1,w*.29,2.2);
   // Small door plaque is proportionate, rather than a fictional giant sign.
   box(w*.31,3.27,d/2+.28,w*.26,.19,.04,'white');box(0,15.8,d/2+.37,.15,.15,.95,'dark');
- }else if(id==='rembrandt-house'){
-  box(0,0,0,w,17.4,d,'brick');prism(0,17.4,0,w,d,5.3,'slate');
-  const front=d/2+.03;
-  for(let y of [1.1,3.0,6.9,11.5,16.7,17.3])box(0,y,front,w+.07,.25,.35,'stone');
-  for(let x of [-w*.47,w*.47]){box(x,0,front,.44,17.5,.5,'stone');for(let y=1;y<17;y+=1.05)box(x,y,front+.1,.6,.25,.35,'stone');}
-  for(let x of [-w*.35,-w*.12,w*.12,w*.35]){
-   for(let y of [7.3,12.05])window(x,y,front+.09,w*.14,3.8);
-   for(const [y,h] of [[3.6,3.3],[8.3,2.8],[13.3,2.5]]){
-    sash(x,y,front+.25,w*.135,h);
-    for(let side of [-1,1])box(x+side*w*.105,y,front+.5,w*.065,h*.64,.16,'red',side*.27);
-   }
-  }
-  // Classical front pediment, double dormers and two chimney stacks.
-  prism(0,17.65,front+.13,w*.78,.55,3.2,'stone');prism(0,17.9,front+.44,w*.65,.12,2.45,'brick');
-  for(let x of [-w*.37,w*.37]){box(x,17.4,d*.23,w*.16,3.1,d*.15,'stone');sash(x,17.6,d*.31,w*.09,2);prism(x,20.5,d*.23,w*.19,d*.16,.65,'stone');}
-  for(let x of [-w*.23,w*.23]){box(x,20.3,-d*.1,.95,3.9,1.05,'brick');box(x,24.2,-d*.1,1.25,.3,1.35,'dark');}
-  stairs(0,front+.3,w*.19,1.3);window(0,1.3,front+.4,w*.14,4.3);prism(0,5.7,front+.45,w*.29,.45,1.2,'stone');
  }else if(id==='moco-museum'){
   box(0,0,0,w*.97,2.4,d*.94,'stone');box(0,2.4,0,w*.97,9,d*.94,'brick');
   box(0,11.4,0,w*.99,2.7,d*.96,'white');hip(0,14.1,0,w,d,5.5,'slate');

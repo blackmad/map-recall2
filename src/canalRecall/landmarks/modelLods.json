@@ -876,15 +876,15 @@
     }
   },
   "rembrandt-house": {
-    "sourceHash": "078293ec037206ad",
+    "sourceHash": "087112ae4ed0da9d",
     "buildVersion": 2,
-    "bytes": 22496,
-    "triangles": 742,
+    "bytes": 68304,
+    "triangles": 2750,
     "lod2": {
-      "sourceHash": "078293ec037206ad",
+      "sourceHash": "087112ae4ed0da9d",
       "buildVersion": 6,
-      "bytes": 5096,
-      "triangles": 66
+      "bytes": 19956,
+      "triangles": 700
     }
   },
   "moco-museum": {

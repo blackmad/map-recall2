@@ -1217,7 +1217,12 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'rembrandt-house': {
     brick: {slot: 'brick', measured: '#7c766c', why: 'the weathered grey-brown brick of Jodenbreestraat 4 (fronts/rb-35, BAG 0363100012182907 facing 35°). White: the window frames, 95th percentile of a window box. 2025-06-17 recording_2025-06-17_08-04-10_03573 brick 305,420-330,470 / 600,415-640,450 / 300,580-330,620 #7a7470 / #77716a / #726c6a (0.50 / 0.49 / 0.47 of 340,450-400,560); 2025-07-03 recording_2025-07-03_04-36-25_00402 300,420-330,470 / 600,430-640,460 / 310,590-330,630 #7e7c6d / #8d8471 / #787367 (0.53 / 0.57 / 0.50 of 340,480-400,600, white near clipping so if anything high). The dusk 2025-01-08 frame (0.32-0.42, red cast) was not used. Drawn #b5614d (orange) before.'},
-    stone: {slot: 'stone', measured: '#dcd8cd', why: 'the sandstone storey bands, arches, cornice and door and window dressings, near white in the photos: band rows (median across 300-700) 2025-06-17 L 137-146 against white 149 (0.93) and brick 70 (brick:band 0.50); 2025-07-03 bands clip at 246-249 against brick 126-142 (brick:band 0.51-0.57). Was the cream default #cfc2a6 (drawn #cfc5ae), which halved the band contrast'},
+    stone: {slot: 'stone', measured: '#d3cab8', why: 'the painted cornice, pediment and pale storey bands beside the window frames, b_20250108_1349_Track02_Sphere_00025'},
+    red: {slot: 'door', measured: '#b5472f', why: 'the orange-red painted shutters, same panorama'},
+    copper: {slot: 'accent', measured: '#c2502f', why: 'the printed letters and mark on the museum banner, b_20250108_1349_Track02_Sphere_00024'},
+    bronze: {slot: 'accent', measured: '#4f9a90', why: 'the sea-green drawing on the museum banner, b_20250108_1349_Track02_Sphere_00024'},
+    concrete: {slot: 'accent', measured: '#7d7a73', why: 'the grey concrete frame of the museum wing, same panorama'},
+    greyBrick: {slot: 'accent', measured: '#74767a', why: 'the grey metal window frames and zinc side walls of the museum wing, and the lead of the old panes'},
   },
   kattenkabinet: {
     brick: {slot: 'brick', measured: '#846b58', why: 'the brown brick of Herengracht 497 (fronts/kk-193, BAG 0363100012168340 facing 193°). White: the cream window surrounds, 95th percentile. 2023-01-11 TMX…002925_pano_0002_000400 piers 388,500-405,640 and 740,500-765,640, spandrel 300,455-700,470 #856a58 / #96755f / #8e6e59 (0.47 / 0.53 / 0.50 of 640,480-740,620); 2024-12-03 b_20241203_0939_Track01_Sphere_00925 pier 766,500-785,640 and spandrel 300,463-520,484 #7a6c58 / #715d4e (0.47 / 0.42 of 640,490-760,640). Leaf-off tree in front; the 2025-06-16 frames are behind leaves. Drawn #b5614d (orange) before.'},

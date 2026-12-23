@@ -5370,40 +5370,41 @@
           4.9012522,
           52.369299500000004
         ],
-        "headingDegrees": 304.19839036962065,
-        "lengthMetres": 16.397795731819166,
-        "widthMetres": 17.55161456163473
+        "headingDegrees": 124.7,
+        "lengthMetres": 17.6,
+        "widthMetres": 17.4
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 90,
+      "facingOffsetDegrees": 0,
       "attribution": {
         "title": "Rembrandt House",
         "author": "Map Recall",
         "sourceUrl": "https://www.rembrandthuis.nl/en/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original flat-colour reconstruction guided by museum photographs and OpenStreetMap building geometry. Historic building only; adjoining museum extensions and neighboring houses retain their own geometry."
+        "modifications": "Texture-free reconstruction of the house of 1607 and the museum wing of 1998, measured on Gemeente Amsterdam panoramas (CC BY 4.0); roofs simplified after 3DBAG (CC BY 4.0)"
       },
       "surveyed": {
         "anchor": [
           4.9012522,
           52.369299500000004
         ],
-        "northOffsetDegrees": 214.19839036962065
+        "northOffsetDegrees": 0,
+        "source": "Two BAG pands (CC0) in native east/south metres above the pavement; both fronts drawn from straightened Gemeente Amsterdam panoramas of 8 January 2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
       },
       "spatialSuppression": false,
       "bagYear": 1607,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -8.233898162841797,
-          0,
-          -8.77580738067627
+          -11.170000076293945,
+          -0.30000001192092896,
+          -12.473139762878418
         ],
         "max": [
-          8.233898162841797,
-          24.5,
-          10.845807075500488
+          11.851349830627441,
+          19.5,
+          11.677000045776367
         ]
       },
       "placement": {
@@ -5411,31 +5412,51 @@
           4.9012522,
           52.369299500000004
         ],
-        "altitudeMetres": 0,
-        "modelRotationDegrees": 304.1983903696207,
-        "facadeBearingDegrees": 34.198390369620654,
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 124.69999999999999,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 19.621614456176758,
-        "heightMetres": 24.5,
-        "depthMetres": 16.467796325683594,
-        "depthCoverage": 0.9382496560561326
+        "widthMetres": 24.150139808654785,
+        "heightMetres": 19.80000001192093,
+        "depthMetres": 23.021349906921387,
+        "depthCoverage": 1.3230660866046775
       },
-      "triangles": 3324,
-      "bytes": 51096,
+      "triangles": 12077,
+      "bytes": 167800,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "078293ec037206ad",
+        "sourceHash": "087112ae4ed0da9d",
         "buildVersion": 2,
-        "bytes": 22496,
-        "triangles": 742
+        "bytes": 68304,
+        "triangles": 2750
       },
       "lod2": {
-        "sourceHash": "078293ec037206ad",
+        "sourceHash": "087112ae4ed0da9d",
         "buildVersion": 6,
-        "bytes": 5096,
-        "triangles": 66
+        "bytes": 19956,
+        "triangles": 700
+      },
+      "heightMetres": 19.5,
+      "materialOverrides": {
+        "brick": "#6f6258",
+        "stone": "#d3cab8",
+        "sandstone": "#8d8375",
+        "white": "#d9cfba",
+        "red": "#b5472f",
+        "copper": "#c2502f",
+        "green": "#2b5846",
+        "slate": "#4b4947",
+        "greyBrick": "#74767a",
+        "concrete": "#7d7a73",
+        "pink": "#cfcad2",
+        "ochre": "#a9c6c0",
+        "bronze": "#4f9a90",
+        "blue": "#1f3a86",
+        "gold": "#c79a4a",
+        "dark": "#26282a",
+        "glass": "#3a444c"
       }
     },
     "moco-museum": {
