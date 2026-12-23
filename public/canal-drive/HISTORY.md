@@ -10,6 +10,9 @@ Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, 
 - **Live shops:** approved by David on 2026-12-23 for these ten streets only. The business of all 243 shop buildings was compared with its newest
   street photo; 52 notes in `shopNoteFixes.ts` correct it. A newer listing beats an older photo. Mar 218-222 and 236-242 have no live shops: those
   openings are stable and garage doors.
+- **Shop height:** a live shop draws its sill (0.5 m), glass and name board (0.9 m with the gaps) inside the bay it is given. The rows gave it the
+  glass alone, 2.2 m, so the window shrank to about 1 m under a second board, on all 617 bays of De Clercqstraat and these streets. `liveBay()` in
+  `amsterdam-1900/pieces.ts` now opens the bay from under the sill to the top of the painted board (3.2 m, as other hand-made fronts do).
 - **Side and rear walls:** `check:blank-walls` found 82 plain ones. 37 models have openings read from the street photo (`<id>-wall-windows.json`);
   the rest is confirmed plain, or hidden behind the house next door, with the panorama it was seen on. Yard sides that no photo shows take the storeys
   of the sides that are seen, and their file says so.
