@@ -8727,7 +8727,25 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free flat-color connected historic canal houses. Native currentBAG exteriors; original shells constructed from clipped survey roof-plane regions, four preserved sourcecourts, independently authored street elevations/windows/entries/plinths/crowns. Modern2016black entrance; diverse tuit/hals/klok/lijst family mixture; Saxenburg four-bay sandstonefront with attiek; Jansz corner/Reestraat row. Tinycarvedrelief and joinery spacing photo-guided; retiredaddress fuzzyfallbacks rejected. No downloadedmesh or photo pixels."
     },
-    "bagYear": 1625
+    "bagYear": 1625,
+    "materialOverrides": {
+      "brick": "#94775f",
+      "red": "#9a6f58",
+      "greyBrick": "#54555a",
+      "bronze": "#64524f",
+      "pink": "#8d8276",
+      "ochre": "#c4b48f",
+      "concrete": "#ddd1b8",
+      "stone": "#f0ebdd",
+      "frame": "#f2ede0",
+      "dark": "#383b41",
+      "green": "#333d39",
+      "blue": "#93a0ac",
+      "slate": "#666364",
+      "gold": "#b8694a",
+      "copper": "#7d7a76",
+      "glass": "#7c929d"
+    }
   },
   {
     "id": "de-gooyer",
