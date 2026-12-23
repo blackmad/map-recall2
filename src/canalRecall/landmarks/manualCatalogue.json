@@ -16869,176 +16869,189 @@
     "name": "Haparandaweg 952-1002",
     "modelUrl": "./models/haparandaweg-952-1002.glb",
     "suppressOsmIds": [
-      "NL.IMBAG.Pand.0363100012244592"
+      "NL.IMBAG.Pand.0363100012244592",
+      "NL.IMBAG.Pand.0363100012242809"
     ],
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.8786,
-        52.3952
+        4.87867047,
+        52.39525629
       ],
       "headingDegrees": 0,
-      "lengthMetres": 49.5,
-      "widthMetres": 50.9
+      "lengthMetres": 50.9,
+      "widthMetres": 49.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.87867047,
+        52.39525629
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012244592 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_20_07_00721 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "surveyed": {
-      "anchor": [
-        4.8786,
-        52.3952
-      ],
-      "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 NL.IMBAG.Pand.0363100012244592 (ground 0.73 m NAP)"
+    "heightMetres": 30.2,
+    "galleryView": {
+      "yawDeg": 320,
+      "pitchDeg": 14
     },
+    "bagYear": 2016,
     "materialOverrides": {
-      "wall": "#bdb8ae",
-      "roof": "#6a6d70",
-      "frame": "#7b1422",
-      "glass": "#3b434c",
-      "glassG": "#7f8c97",
-      "greyFrame": "#86888a",
-      "red": "#7b1422",
-      "door": "#661020",
-      "doorG": "#7a7c7e",
-      "dark": "#2a2c30",
-      "render": "#d9d5ca",
-      "slab": "#6e1220",
-      "rail": "#2a2c30",
-      "glassRail": "#5a6269",
-      "stone": "#6e1220",
-      "sign": "#e8e2d8",
-      "glass2": "#5c646c"
+      "frame": "#8d8a80",
+      "glass": "#4f626c",
+      "dark": "#2b2e31",
+      "slate": "#5b5d5e",
+      "bronze": "#4b4742",
+      "canopyGlass": "#a9b9bd",
+      "red": "#9c1c33",
+      "greyBrick": "#85847f",
+      "concrete": "#d8d4ca",
+      "stone": "#cfc6bc",
+      "white": "#e9ecec",
+      "sandstone": "#a69c90",
+      "green": "#6f7c55"
     },
-    "preservePositionPrecision": true,
     "attribution": {
-      "title": "Haparandaweg 952-1002 original architecture",
-      "author": "Map Recall",
-      "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012244592",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free native metre geometry: exact 3DBAG LoD2.2 walls and roofs with facade systems laid out from Gemeente Amsterdam panoramas (CC BY 4.0) by the block kit (src/canalRecall/blockBuilding). 5451 triangles. Rear and party walls are unmeasured. No invented POI."
+      "title": "Haparandaweg 952-1002",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00721/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
     },
     "buildingFootprint": {
-      "type": "Polygon",
+      "type": "MultiPolygon",
       "coordinates": [
         [
           [
-            4.878686958764192,
-            52.39505572224219
-          ],
+            [
+              4.8787959,
+              52.3953951
+            ],
+            [
+              4.8786342,
+              52.3955115
+            ],
+            [
+              4.8784296,
+              52.3954053
+            ],
+            [
+              4.8784265,
+              52.3954037
+            ],
+            [
+              4.8784287,
+              52.3954023
+            ],
+            [
+              4.8784006,
+              52.3953876
+            ],
+            [
+              4.8783983,
+              52.3953891
+            ],
+            [
+              4.8782955,
+              52.3953357
+            ],
+            [
+              4.8784596,
+              52.3952169
+            ],
+            [
+              4.8785908,
+              52.3951234
+            ],
+            [
+              4.8785898,
+              52.3951228
+            ],
+            [
+              4.8786846,
+              52.3950542
+            ],
+            [
+              4.8786859,
+              52.3950549
+            ],
+            [
+              4.878687,
+              52.3950557
+            ],
+            [
+              4.878786,
+              52.3951071
+            ],
+            [
+              4.878871,
+              52.3951512
+            ],
+            [
+              4.8789744,
+              52.395205
+            ],
+            [
+              4.8789943,
+              52.3952153
+            ],
+            [
+              4.8790242,
+              52.3952307
+            ],
+            [
+              4.8789291,
+              52.3952992
+            ],
+            [
+              4.8788793,
+              52.3952734
+            ],
+            [
+              4.8787945,
+              52.3952293
+            ],
+            [
+              4.8786614,
+              52.3953253
+            ],
+            [
+              4.8787959,
+              52.3953951
+            ]
+          ]
+        ],
+        [
           [
-            4.87868454446974,
-            52.395054266978086
-          ],
-          [
-            4.878589753969886,
-            52.39512285303629
-          ],
-          [
-            4.878590755018806,
-            52.395123392023
-          ],
-          [
-            4.878590018953424,
-            52.39512390406037
-          ],
-          [
-            4.87855296542211,
-            52.395150359324475
-          ],
-          [
-            4.878469834197902,
-            52.39520968379447
-          ],
-          [
-            4.878459617610404,
-            52.3952169690981
-          ],
-          [
-            4.878456025611341,
-            52.3952195742005
-          ],
-          [
-            4.878295504472903,
-            52.395335689902986
-          ],
-          [
-            4.87839830336411,
-            52.39538908551923
-          ],
-          [
-            4.87840054100287,
-            52.39538759432268
-          ],
-          [
-            4.878428673421758,
-            52.395402317642834
-          ],
-          [
-            4.878426524110844,
-            52.3954037459576
-          ],
-          [
-            4.87863415343371,
-            52.39551157024793
-          ],
-          [
-            4.878795881719374,
-            52.395395131153435
-          ],
-          [
-            4.878661387852833,
-            52.39532529644269
-          ],
-          [
-            4.878670662276641,
-            52.39531861300755
-          ],
-          [
-            4.878756325565762,
-            52.39525683614804
-          ],
-          [
-            4.878761080548128,
-            52.39525340459936
-          ],
-          [
-            4.878794439031226,
-            52.39522933884298
-          ],
-          [
-            4.878929035946921,
-            52.39529924541861
-          ],
-          [
-            4.879024209200773,
-            52.39523074020841
-          ],
-          [
-            4.878879130714043,
-            52.39515545274884
-          ],
-          [
-            4.878862613406878,
-            52.395146882860224
-          ],
-          [
-            4.878783206673502,
-            52.395105677326626
-          ],
-          [
-            4.878690742140254,
-            52.39505768954366
-          ],
-          [
-            4.878686958764192,
-            52.39505572224219
+            [
+              4.8787959,
+              52.3953951
+            ],
+            [
+              4.8786614,
+              52.3953253
+            ],
+            [
+              4.8787945,
+              52.3952293
+            ],
+            [
+              4.8788793,
+              52.3952734
+            ],
+            [
+              4.8789291,
+              52.3952992
+            ],
+            [
+              4.8787959,
+              52.3953951
+            ]
           ]
         ]
       ]
-    },
-    "heightMetres": 32.22
+    }
   },
   {
     "id": "haparandaweg-788-868",

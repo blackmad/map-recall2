@@ -27,7 +27,7 @@ export const placer = (anchor: readonly number[]) => {
 
 export type Glaze = {
   /** window frame colour, its width, panes across, heights of transoms as shares of the opening */
-  frame?: Col; edge?: number; cols?: number; bars?: number[]; depth?: number; glass?: Col;
+  frame?: Col; edge?: number; cols?: number; /** mullions at these shares of the width instead of even panes, and short transoms [from, to, height] in shares */ mull?: number[]; ticks?: [number, number, number][]; bars?: number[]; depth?: number; glass?: Col;
   /** a band round the opening: width, how far it stands out, colour; `head`/`sill` only over or under it */
   surround?: [number, number, Col]; head?: [number, number, Col]; sill?: [number, number, Col];
 };
@@ -87,8 +87,9 @@ export function pane(b: BuildingTools, F: Face, t0: number, t1: number, y0: numb
   F.holes.push({t0, t1, y0, y1, depth: d, back: back ?? g.glass ?? 'glass'});
   const q = [rect(t0, t1, y0, y0 + e, o), rect(t0, t1, y1 - e, y1, o), rect(t0, t0 + e, y0 + e, y1 - e, o), rect(t1 - e, t1, y0 + e, y1 - e, o)];
   const n = g.cols ?? 1, m = e * 0.9;
-  for (let k = 1; k < n; k++) { const t = t0 + (t1 - t0) * k / n; q.push(rect(t - m / 2, t + m / 2, y0 + e, y1 - e, o)); }
+  for (const u of g.mull ?? Array.from({length: n - 1}, (_, k) => (k + 1) / n)) { const t = t0 + (t1 - t0) * u; q.push(rect(t - m / 2, t + m / 2, y0 + e, y1 - e, o)); }
   for (const u of g.bars ?? []) { const y = y0 + (y1 - y0) * u; q.push(rect(t0 + e, t1 - e, y - m / 2, y + m / 2, o + 0.004)); }
+  for (const [a, z, u] of g.ticks ?? []) { const y = y0 + (y1 - y0) * u; q.push(rect(t0 + (t1 - t0) * a, t0 + (t1 - t0) * z, y - m / 2, y + m / 2, o + 0.004)); }
   addPolys(b, F.f, q, fr);
   if (g.surround) { const [w, p, c] = g.surround; box(b, F, t0 - w, t0, y0 - w, y1 + w, 0, p, c); box(b, F, t1, t1 + w, y0 - w, y1 + w, 0, p, c); box(b, F, t0, t1, y1, y1 + w, 0, p, c); box(b, F, t0, t1, y0 - w, y0, 0, p, c); }
   if (g.head) box(b, F, t0 - 0.08, t1 + 0.08, y1, y1 + g.head[0], 0, g.head[1], g.head[2]);
@@ -185,7 +186,7 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
       pane(b, B, m, S.len - m, h.y[0] + 0.08, h.y[1] - 0.2, {frame: g.frame, glass: g.glass, depth: 0.08, edge: 0.07, cols: g.cols && g.cols > 1 ? g.cols : Math.max(2, Math.round(S.len / 1.15))});
       continue;
     }
-    if (on.length > 1) for (const f of on) if (f !== main) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: g.depth ?? 0.18, back: g.glass ?? 'glass'});
+    if (on.length > 1) for (const f of on) if (f !== main) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: h.kind === 'door' ? 0.22 : h.kind === 'panel' ? 0.08 : h.kind === 'gate' ? 0.25 : g.depth ?? 0.18, back: h.kind === 'door' ? h.c ?? d.door ?? 'bronze' : h.kind === 'panel' ? h.c ?? d.panel ?? 'concrete' : h.kind === 'gate' ? 'dark' : g.glass ?? 'glass'});
     if (h.kind === 'panel') { main.holes.push({t0, t1, y0: h.y[0], y1: h.y[1], depth: 0.08, back: h.c ?? d.panel ?? 'concrete'}); continue; }
     if (h.kind === 'door') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: g.frame, edge: 0.07, depth: 0.22, cols: h.w > 1.5 ? 2 : 1, bars: [0.86], surround: g.surround}, h.c ?? d.door ?? 'bronze'); continue; }
     if (h.kind === 'gate') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: d.gate ?? 'bronze', edge: 0.08, depth: 0.25, cols: Math.max(2, Math.round(h.w / 0.6))}, 'dark'); continue; }
