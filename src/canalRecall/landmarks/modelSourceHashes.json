@@ -1,5 +1,5 @@
 {
-  "toolchain": "170bccdb4f454d062e4b9710983e6fa0de63e9b46e64aaed0cc17132a62916e4",
+  "toolchain": "9a5b4ed73aaee299a5a87ec9a6151447042456a0a4bbbb779f03effc830dca40",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -489,6 +489,9 @@
     "keizersgracht-640-646": "2c81838608c36d0b57a96671584d857b31475bd08d703d516ad2d59fa7ec8d97",
     "keizersgracht-662-668": "6aa45a066f6d66dfa01a87e64b4c628e802121d7ebacbe7bea4c9fa8a765eada",
     "keizersgracht-699-705": "a085426ba73ddfabc15c25a64cdae6df54497b8b74bfd975e4050163eadfc7f5",
+    "keizersgracht-768-776": "565b1e8b1d98c57362dd1526eabff1efb8b27f2cfb50f07c86fad58a648e9ceb",
+    "keizersgracht-778-788": "d47c01950f967bfb478ea4865101b5c62b1dd702594a3dbc22b0d77037d14ef7",
+    "keizersgracht-790-802": "bc86ecd424ae24e9eab579c07441b6f1e3a640585316b8d0c0a020170d757dc6",
     "keizersgrachtkerk": "3a0d0bee38045766edb4936053083600e907ef7191bb0160483c780d486ebaa0",
     "kesbeke": "30cbcbc7cf69695e54933c4f00765cb9edfc8810be38643f7fbb5348988e9edf",
     "kesbeke-shop": "941c255f608f51875478669457eebf643e16d5615d6c084672fb517eaa85d7e3",

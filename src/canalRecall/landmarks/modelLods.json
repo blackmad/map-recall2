@@ -13498,5 +13498,45 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "keizersgracht-778-788": {
+  "sourceHash": "6649337c696dd5f7",
+  "buildVersion": 3,
+  "bytes": 88668,
+  "triangles": 4687,
+  "far": true,
+  "lod2": {
+   "sourceHash": "6649337c696dd5f7",
+   "buildVersion": 6,
+   "bytes": 11244,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "keizersgracht-768-776": {
+  "sourceHash": "ed451aa2f6327e40",
+  "buildVersion": 2,
+  "bytes": 54892,
+  "triangles": 1414,
+  "lod2": {
+   "sourceHash": "ed451aa2f6327e40",
+   "buildVersion": 6,
+   "bytes": 12412,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "keizersgracht-790-802": {
+  "sourceHash": "3b816e335e66add0",
+  "buildVersion": 2,
+  "bytes": 62336,
+  "triangles": 3110,
+  "lod2": {
+   "sourceHash": "3b816e335e66add0",
+   "buildVersion": 6,
+   "bytes": 10928,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }

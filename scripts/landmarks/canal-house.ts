@@ -254,3 +254,18 @@ export function rowParts(Y: (y: number) => number, C: {stone: Col; hard: Col; ir
   };
   return {sill, cap, cased, doorcase};
 }
+
+/** Neighbours' shared corners, which the map gives a millimetre apart, made one: such a gap can leave a party wall drawn twice. */
+export function weldCorners(source: RowSource, tol = 0.02): RowSource {
+  const seen: number[][] = [];
+  return {...source, nativeRings: source.nativeRings.map(r => r.map(p => { const q = seen.find(s => Math.hypot(s[0] - p[0], s[1] - p[1]) < tol); if (!q) seen.push(p); return q ?? p; }))};
+}
+
+/** Curled leaves that stand out along either claw of a neck gable, from the shoulder up to the head. */
+export function clawLeaves(b: BuildingTools, F: FR, q: HouseGable, n: number, col: Col) {
+  const H = q.clawTopY - q.shoulderY;
+  for (const e of [-1, 1]) for (let k = 0; k < n; k++) {
+    const v = (k + 0.5) / n, out = 0.16 + (1 - v) ** 2.2 * 0.95;
+    lumps(b, F.f, q.axis + e * (q.neckHalf + out), q.shoulderY + 0.1 + v * (H - 0.2), -0.12, [[0, 0, 0.12, 1.25, 0.8, 1.1]], col);
+  }
+}
