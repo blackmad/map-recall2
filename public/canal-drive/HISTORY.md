@@ -9,8 +9,8 @@
   Nieuwe Haagseweg and rail-5501 about 950 m2 of land and park no longer comes through; about 215 m2 of open ground drops more than that (up to 25 cm), not visible in a frame there. A park fill goes no
   further down than the land did round it (`landDrop`), or the land comes through the park (auto-subway-4240-3419, auto-rail-service-6385-2701). Tried instead: raising the
   flush pieces 4 cm, draping them tighter, and lowering the land by 6 or 15 cm; none brought the test viaducts back.
-- `check:ground-counters`: in the seven panel cells cuts fall by about 730 m2 and shards by 157 m2. Two `steep` ceilings go up by hand (-5_-3 by 16 m2, 2_-4 by 4): sloping paving the land lay over is
-  counted now that it is seen. In the two cells looked at, 98 % or more of the new steep area was that. The city's other cells still have to be counted.
+- `check:ground-counters`, whole city: layers showing through one another fall by 23,673 m2, shards by 5,770 m2, wrong surface by 2,259 m2. Steep paving rises by 1,012 m2: sloping
+  paving the land lay over is counted now that it is seen (in the two cells looked at, 98 % or more of the new area). 85 ceilings went up by hand, 60 of them steep, the others by 12 at most.
 - **Grey cycle paths.** The bounded drape and the pavement cut of `redDedupe` looked at the red mesh, so a path that turned grey by the paving register lost both
   and left twice the thin slivers (auto-rail-2096-734, auto-subway-1136-2455). They go by the class `cycle` now, whatever the colour.
 
