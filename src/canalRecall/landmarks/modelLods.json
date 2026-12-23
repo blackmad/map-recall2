@@ -1526,15 +1526,16 @@
   }
  },
  "willet-holthuysen": {
-  "sourceHash": "9bbb734dbb542df9",
+  "sourceHash": "2e19a69484db9613",
   "buildVersion": 2,
-  "bytes": 22828,
-  "triangles": 955,
+  "bytes": 53332,
+  "triangles": 2265,
   "lod2": {
-   "sourceHash": "9bbb734dbb542df9",
+   "sourceHash": "2e19a69484db9613",
    "buildVersion": 6,
-   "bytes": 7144,
-   "triangles": 211
+   "bytes": 9564,
+   "triangles": 299,
+   "cap": 300
   }
  },
  "amsterdam-pipe-museum": {

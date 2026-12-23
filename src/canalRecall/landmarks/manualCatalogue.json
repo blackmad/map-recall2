@@ -4081,26 +4081,43 @@
         4.898971038437082,
         52.36568706873301
       ],
-      "headingDegrees": 163.11579731148294,
-      "lengthMetres": 25.94850886864895,
-      "widthMetres": 14.953045719179908
+      "headingDegrees": 163.4,
+      "lengthMetres": 28.4,
+      "widthMetres": 15.2
     },
     "surveyed": {
       "anchor": [
         4.898971038437082,
         52.36568706873301
       ],
-      "northOffsetDegrees": -16
+      "northOffsetDegrees": 0,
+      "source": "BAG outline (CC0) in native east/south metres above the pavement; front drawn from straightened Gemeente Amsterdam panoramas of December 2024 and January 2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": -89.11579731148294,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Willet-Holthuysen House",
       "author": "Map Recall",
       "sourceUrl": "https://www.amsterdammuseum.nl/en/tickets-and-visit/locations/huis-willet-holthuysen/3632",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly museum reconstruction from primary museum photographs and exact OSM/current PDOK BAG building outlines. Willet-Holthuysen’s open French garden and the Pipe Museum’s central courtyard notch are retained; adjacent canal houses are outside the model and suppression scope."
+      "modifications": "Texture-free reconstruction of the canal front measured on Gemeente Amsterdam panoramas (CC BY 4.0), with BAG outline and roofs simplified after 3DBAG (CC BY 4.0); the garden side is plain"
+    },
+    "heightMetres": 20.5,
+    "materialOverrides": {
+      "brick": "#7d6c5b",
+      "sandstone": "#aa9c80",
+      "stone": "#d2c8ae",
+      "white": "#e6e0cd",
+      "copper": "#22292a",
+      "green": "#1f2725",
+      "slate": "#55524f",
+      "greyBrick": "#8d8b83",
+      "red": "#c8391f",
+      "pink": "#b8285f",
+      "bronze": "#4f8a76",
+      "dark": "#24282a",
+      "glass": "#3a444c"
     },
     "bagYear": 1687
   },

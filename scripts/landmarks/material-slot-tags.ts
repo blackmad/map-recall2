@@ -1240,6 +1240,11 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     brick: {slot: 'brick', measured: '#846b58', why: 'the brown brick of Herengracht 497 (fronts/kk-193, BAG 0363100012168340 facing 193°). White: the cream window surrounds, 95th percentile. 2023-01-11 TMX…002925_pano_0002_000400 piers 388,500-405,640 and 740,500-765,640, spandrel 300,455-700,470 #856a58 / #96755f / #8e6e59 (0.47 / 0.53 / 0.50 of 640,480-740,620); 2024-12-03 b_20241203_0939_Track01_Sphere_00925 pier 766,500-785,640 and spandrel 300,463-520,484 #7a6c58 / #715d4e (0.47 / 0.42 of 640,490-760,640). Leaf-off tree in front; the 2025-06-16 frames are behind leaves. Drawn #b5614d (orange) before.'},
   },
   'willet-holthuysen': {
+    copper: {slot: 'accent', measured: '#22292a', why: 'the black iron of the stoop, balcony and window bars, b_20241203_0939_Track01_Sphere_00050'},
+    bronze: {slot: 'accent', measured: '#4f8a76', why: 'the green copper hoods of the two lanterns, same panorama'},
+    red: {slot: 'accent', measured: '#c8391f', why: 'the red museum banner and flag of 2024, same panorama'},
+    pink: {slot: 'accent', measured: '#b8285f', why: 'the pink museum flag of 2024, same panorama'},
+    greyBrick: {slot: 'accent', measured: '#8d8b83', why: 'the grey stone of the stoop, same panorama'},
     brick: {slot: 'brick', measured: '#7d6c5b', why: 'the brown-grey brick of Herengracht 605 (fronts/wh-164, BAG 0363100012171562 facing 164°). White: the window frames, 95th percentile. 2023-01-11 TMX…002925_pano_0009_000069 piers 378,450-425,580 and 810,450-860,580 #866f5f / #736256 (0.50 / 0.43 of 430,440-520,600); 2025-01-20 b_20250120_0926_Track30_Sphere_00022 piers 392,450-448,600 and 837,450-888,600 #806d56 / #756852 (0.48 / 0.45 of 455,440-530,620). The low-sun 2023-02-06 and leafy 2025-06-19 frames were not used. The grey stone dressings of the centre bay read at the brick level (0.49-0.58) in these boxes, so the stone slot is left for a closer crop. Drawn #b5614d (orange) before.'},
   },
   'huis-aan-drie-grachten': {

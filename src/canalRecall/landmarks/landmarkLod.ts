@@ -154,7 +154,7 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap.
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 800,
   // Fronts of cut-in windows between neighbours (2026-12-23): 16-20 KB each at the default cap.
-  'rembrandt-house': 340, 'singelkerk': 340, 'haarlemmerpoort': 300, 'huis-de-pinto': 300, 'scheltema': 220, 'de-gooyer': 600, 'van-gogh-museum': 460, 'sint-olofskapel': 450,
+  'rembrandt-house': 340, 'singelkerk': 340, 'haarlemmerpoort': 300, 'huis-de-pinto': 300, 'willet-holthuysen': 300, 'scheltema': 220, 'de-gooyer': 600, 'van-gogh-museum': 460, 'sint-olofskapel': 450,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
