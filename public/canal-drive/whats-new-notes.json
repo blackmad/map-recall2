@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The central library and the Conservatorium",
+      "text": "The library on the Oosterdokskade stood nine metres too low. It has its full height again, with the stone roof on its big piers, wooden window frames, the steps and the red letters over the door. Beside it the Conservatorium has its glass front, its orange fins and its name on the wall.",
+      "where": [
+        4.9083,
+        52.37601
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-central-library-before.jpg",
+          "alt": "A bare glass box behind a stone wall, no door",
+          "caption": "Central library, the entrance — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.7,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-central-library-after.jpg",
+          "alt": "A glass entrance with steps, columns and the red letters oba, under rows of wooden window frames",
+          "caption": "Central library, the entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-conservatorium-before.jpg",
+          "alt": "A flat black grid of windows beside an orange wall",
+          "caption": "Conservatorium — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-conservatorium-after.jpg",
+          "alt": "A glass front that leans out over the entrance, with orange fins along it",
+          "caption": "Conservatorium — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-library-and-conservatorium-before.jpg",
+          "alt": "A smooth library and a black glass box with thin letters",
+          "caption": "Both from the Oosterdokskade — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0,
+              0.55,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-library-and-conservatorium-after.jpg",
+          "alt": "The library with wooden windows, and the grey glass Conservatorium with large white letters",
+          "caption": "Both from the Oosterdokskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Tropenmuseum from the Oosterpark",
       "text": "Seen from the park the Tropenmuseum was a set of blank pink walls. Now the museum has its long front of arched windows between two towers, the middle wing its curved gable, and the institute its green doors between two round towers. The brick is the yellow-brown of the real one.",
       "where": [
