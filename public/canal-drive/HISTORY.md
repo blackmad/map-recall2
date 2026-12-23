@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Seven more landmarks rebuilt from photos: Amstel Hotel, Fatih Mosque, NDSM warehouse and more (2026-12-23)
+
+The next seven from the 22 December triage, measured like the two groups below. Per building, what the old model had wrong or what is special now:
+
+- **Amstel Hotel, Conservatorium Hotel:** every window cut in, courses and cornices from `street-course-kit.ts`; the Conservatorium's glass hall is see-through.
+- **Institute of Social History, Hotel Jakarta:** the plain walls are plain on the photos too and are confirmed in `blank-walls-confirmed.json`.
+- **Fatih Mosque:** pointed openings (`Hole.pointed` in `masonry-front-kit.ts`). The church is cut out of the 3DBAG shell and the rest closed again with `capCut` in
+  `shell-carve.ts`. The dark brick houses beside it were one bare red wall.
+- **Rijksakademie:** 3DBAG puts the eaves of the front range a metre too high, so that range is drawn by hand. The Singelgracht side was one blank wall. Its west side and
+  the courts cannot be seen from a street and stay plain.
+- **NDSM warehouse:** all four sides, 570 m of front, are measured. The footprint file was turned 0.4 degrees against true north, up to 0.7 m at the corners; it is fetched
+  again. The faded company names, the four white letters N D S M, the Vervako sign and the round sign on the water side are real. The graffiti is invented on purpose: the
+  real walls are painted over all the time. The old geometry script tested the earlier shape and was run by no gate, so it is gone.
+- **Far models:** all seven have a cap in `LOD2_MAX_TRIANGLES_BY_ID`.
+
 ## Nine more landmarks rebuilt from photos: He Hua Temple, Tuschinski, Anne Frank House and more (2026-12-23)
 
 The next nine from the 22 December triage, measured the same way as the twelve below. Per building, what the old model had wrong:
