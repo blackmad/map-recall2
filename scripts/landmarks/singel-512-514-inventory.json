@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-512-514",
+ "pand": "0363100012168473",
+ "brief": "scripts/landmarks/singel-512-514-brief.md",
+ "signature": [
+  "s514-shell",
+  "s512-gallery"
+ ],
+ "walls": [
+  {
+   "tag": "w01-193",
+   "bearing": 193,
+   "lengthM": 16.8,
+   "centre": [
+    4.8908741,
+    52.366577
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 16.3,
+   "centre": [
+    4.8909475,
+    52.3667745
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001358",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "s514-shell",
+     "kind": "crest",
+     "where": "514: white lijst round an arched loft light under a shell",
+     "approxSizeM": [
+      5.5,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001358",
+     "how": "cornice, archMouth, poly, lumps"
+    },
+    {
+     "id": "s512-gallery",
+     "kind": "crest",
+     "where": "512: glazed white gallery with arched lights",
+     "approxSizeM": [
+      10.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002033_pano_0001_000105",
+     "how": "segmental heads, slabs"
+    },
+    {
+     "id": "s512-arches",
+     "kind": "other",
+     "where": "512: twin white arches on pilasters",
+     "approxSizeM": [
+      4.2,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002033_pano_0001_000105",
+     "how": "poly, slabs"
+    },
+    {
+     "id": "s512-door",
+     "kind": "other",
+     "where": "512: arched door case under a curved hood",
+     "approxSizeM": [
+      2.7,
+      5.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001359",
+     "how": "poly, slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 4.2,
+   "centre": [
+    4.8908385,
+    52.3666725
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

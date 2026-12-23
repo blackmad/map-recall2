@@ -315368,5 +315368,376 @@
     ]
    ]
   }
+ },
+ {
+  "id": "singel-448-450",
+  "name": "Singel 448-450",
+  "modelUrl": "./models/singel-448-450.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012176302",
+   "NL.IMBAG.Pand.0363100012176301"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88840236,
+    52.36777939
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 26.8,
+   "widthMetres": 21.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.88840236,
+    52.36777939
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012176302 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18,
+  "galleryView": {
+   "yawDeg": 41,
+   "pitchDeg": 10
+  },
+  "bagYear": 1642,
+  "materialOverrides": {
+   "concrete": "#6f6a66",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#5c524d",
+   "red": "#8a4d2a"
+  },
+  "attribution": {
+   "title": "Singel 448-450",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8885438,
+       52.3677941
+      ],
+      [
+       4.8885083,
+       52.3678196
+      ],
+      [
+       4.8885093,
+       52.3678202
+      ],
+      [
+       4.88846,
+       52.3678556
+      ],
+      [
+       4.8884591,
+       52.367855
+      ],
+      [
+       4.8884245,
+       52.3678799
+      ],
+      [
+       4.8882694,
+       52.3677995
+      ],
+      [
+       4.8883195,
+       52.3677639
+      ],
+      [
+       4.8882693,
+       52.3677378
+      ],
+      [
+       4.8883377,
+       52.3676886
+      ],
+      [
+       4.88834,
+       52.367687
+      ],
+      [
+       4.8883725,
+       52.3677034
+      ],
+      [
+       4.8884172,
+       52.3677276
+      ],
+      [
+       4.8885438,
+       52.3677941
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8885909,
+       52.3677618
+      ],
+      [
+       4.8885762,
+       52.3677721
+      ],
+      [
+       4.8885648,
+       52.3677801
+      ],
+      [
+       4.8885444,
+       52.3677944
+      ],
+      [
+       4.8885438,
+       52.3677941
+      ],
+      [
+       4.8884172,
+       52.3677276
+      ],
+      [
+       4.8884437,
+       52.3677091
+      ],
+      [
+       4.8883987,
+       52.3676846
+      ],
+      [
+       4.8883725,
+       52.3677034
+      ],
+      [
+       4.88834,
+       52.367687
+      ],
+      [
+       4.8883377,
+       52.3676886
+      ],
+      [
+       4.8883072,
+       52.3676733
+      ],
+      [
+       4.8883541,
+       52.3676389
+      ],
+      [
+       4.8885909,
+       52.3677618
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "singel-512-514",
+  "name": "Singel 512-514",
+  "modelUrl": "./models/singel-512-514.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012168473",
+   "NL.IMBAG.Pand.0363100012168471"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8909714,
+    52.36667066
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 25.8,
+   "widthMetres": 21.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.8909714,
+    52.36667066
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012168473 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 21.4,
+  "galleryView": {
+   "yawDeg": 14,
+   "pitchDeg": 10
+  },
+  "bagYear": 1880,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#6d7277",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#7a5b50",
+   "bronze": "#4a4245",
+   "red": "#7a4128"
+  },
+  "attribution": {
+   "title": "Singel 512-514",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8910608,
+       52.3667558
+      ],
+      [
+       4.8910313,
+       52.3667592
+      ],
+      [
+       4.8909844,
+       52.3667648
+      ],
+      [
+       4.8909817,
+       52.3667651
+      ],
+      [
+       4.8909491,
+       52.3666779
+      ],
+      [
+       4.8909431,
+       52.366662
+      ],
+      [
+       4.8909787,
+       52.3666567
+      ],
+      [
+       4.890968,
+       52.3666262
+      ],
+      [
+       4.8909318,
+       52.3666316
+      ],
+      [
+       4.8909278,
+       52.3666208
+      ],
+      [
+       4.8909088,
+       52.3665701
+      ],
+      [
+       4.8909912,
+       52.3665579
+      ],
+      [
+       4.8910608,
+       52.3667558
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8909491,
+       52.3666779
+      ],
+      [
+       4.8909817,
+       52.3667651
+      ],
+      [
+       4.8909389,
+       52.3667719
+      ],
+      [
+       4.8909398,
+       52.3667739
+      ],
+      [
+       4.8908759,
+       52.3667841
+      ],
+      [
+       4.890875,
+       52.3667821
+      ],
+      [
+       4.8908283,
+       52.3667892
+      ],
+      [
+       4.8907918,
+       52.3666968
+      ],
+      [
+       4.8908427,
+       52.3666892
+      ],
+      [
+       4.8908294,
+       52.3666514
+      ],
+      [
+       4.8908115,
+       52.3666541
+      ],
+      [
+       4.8908061,
+       52.3666389
+      ],
+      [
+       4.8907711,
+       52.3666441
+      ],
+      [
+       4.8907503,
+       52.3665914
+      ],
+      [
+       4.8907513,
+       52.3665915
+      ],
+      [
+       4.8909088,
+       52.3665701
+      ],
+      [
+       4.8909278,
+       52.3666208
+      ],
+      [
+       4.8908821,
+       52.3666276
+      ],
+      [
+       4.8909023,
+       52.3666849
+      ],
+      [
+       4.8909491,
+       52.3666779
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

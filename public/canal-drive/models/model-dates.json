@@ -6516,6 +6516,16 @@
       "version": "b1648a5ea1c186ab",
       "dateSource": "asset-update"
     },
+    "keizersgracht-403-409.lod1": {
+      "updatedAt": "2026-12-23T00:03:52.092Z",
+      "version": "70ac4f0286426e22",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-403-409.lod2": {
+      "updatedAt": "2026-12-23T00:03:52.508Z",
+      "version": "fb3c2b26e63cf5cc",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-406-416": {
       "updatedAt": "2026-12-22T21:50:21.332Z",
       "version": "a66e03643b0d0dd9",
@@ -12111,6 +12121,11 @@
       "version": "133fa723a37a2e1f",
       "dateSource": "asset-update"
     },
+    "singel-448-450": {
+      "updatedAt": "2026-12-23T00:10:37.468Z",
+      "version": "edb0808a262bd9df",
+      "dateSource": "asset-update"
+    },
     "singel-480-500": {
       "updatedAt": "2026-12-22T17:36:16.499Z",
       "version": "8d5a8e430007527c",
@@ -12124,6 +12139,11 @@
     "singel-480-500.lod2": {
       "updatedAt": "2026-12-22T20:45:15.207Z",
       "version": "e2c8b758e2476f3d",
+      "dateSource": "asset-update"
+    },
+    "singel-512-514": {
+      "updatedAt": "2026-12-23T00:10:37.572Z",
+      "version": "cab7351427c8bb24",
       "dateSource": "asset-update"
     },
     "singelkerk": {
