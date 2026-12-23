@@ -1,4 +1,138 @@
 {
   "max": 1,
-  "real": []
+  "real": [
+    {
+      "pands": [
+        "0363100012178754",
+        "0363100012178755"
+      ],
+      "evidence": "Oude Doelenstraat 2-4: the sign stands over the upper lights, next door over the door (panorama TMX7316010203-002629_pano_0001_001106)"
+    },
+    {
+      "pands": [
+        "0363100012167914",
+        "0363100012167922"
+      ],
+      "evidence": "Damstraat 18-20: an awning over the snack bar, Dragon City a floor band higher (panorama recording_2025-06-16_06-42-40_02266)"
+    },
+    {
+      "pands": [
+        "0363100012179732",
+        "0363100012179731"
+      ],
+      "evidence": "Haarlemmerstraat 100-122: Grape District on a low blue fascia, Sukha on the high white one (panorama recording_2025-06-16_03-46-32_02154)"
+    },
+    {
+      "pands": [
+        "0363100012175143",
+        "0363100012175144"
+      ],
+      "evidence": "Haarlemmerstraat 76-80: the old front keeps its high fascia, the 1980s concrete front has a low band (panorama b_20241121_1354_Track01_Sphere_00363)"
+    },
+    {
+      "pands": [
+        "0363100012167915",
+        "0363100012180034"
+      ],
+      "evidence": "Damstraat 22-34: Pizza & Steak hangs under the first-floor band, New York Pizza over it (panorama TMX7316010203-002031_pano_0001_001715)"
+    },
+    {
+      "pands": [
+        "0363100012179180",
+        "0363100012167911"
+      ],
+      "evidence": "Damstraat 12-14: The Old Man on the high white band, Argentina Grill below its cornice (panorama TMX7316010203-002031_pano_0001_001708)"
+    },
+    {
+      "pands": [
+        "0363100012180034",
+        "0363100012180040"
+      ],
+      "evidence": "Damstraat 22-34: Steak House on a high fascia, Pizza & Steak lower (panorama TMX7316010203-002031_pano_0001_001716)"
+    },
+    {
+      "pands": [
+        "0363100012168274",
+        "0363100012176105"
+      ],
+      "evidence": "Haarlemmerstraat 128-148: a low front beside a tall wooden shop front (panorama b_20241211_1256_Track12_Sphere_00677)"
+    },
+    {
+      "pands": [
+        "0363100012180015",
+        "0363100012180016"
+      ],
+      "evidence": "Haarlemmerstraat 81-91: an awning beside a front with upper lights (panorama TMX7316010203-002037_pano_0001_000389)"
+    },
+    {
+      "pands": [
+        "0363100012180148",
+        "0363100012180143"
+      ],
+      "evidence": "Damstraat 36-44: Pasta Plaza lower than Middle East (panorama TMX7316010203-002031_pano_0001_001723)"
+    },
+    {
+      "pands": [
+        "0363100012180212",
+        "0363100012180143"
+      ],
+      "evidence": "Damstraat 36-44: the steakhouse lower than Middle East (panorama TMX7316010203-002031_pano_0001_001722)"
+    },
+    {
+      "pands": [
+        "0363100012180018",
+        "0363100012180020"
+      ],
+      "evidence": "Haarlemmerstraat 95-119: a front with oval upper lights beside the lower Lila front (panorama b_20241211_1256_Track12_Sphere_00688)"
+    },
+    {
+      "pands": [
+        "0363100012176102",
+        "0363100012176103"
+      ],
+      "evidence": "Haarlemmerdijk 12-14: the nail shop board hangs lower than the clothes repair board (panorama b_20241211_1256_Track12_Sphere_00659)"
+    },
+    {
+      "pands": [
+        "0363100012178829",
+        "0363100012178827"
+      ],
+      "evidence": "Oude Doelenstraat 2-20: a straight fascia beside a higher arched one (panorama TMX7316010203-002629_pano_0001_001103)"
+    },
+    {
+      "pands": [
+        "0363100012175140",
+        "0363100012175141"
+      ],
+      "evidence": "Haarlemmerstraat 58-82: a grey cornice beside the lower Ace & Tate board (panorama b_20241121_1354_Track01_Sphere_00368)"
+    },
+    {
+      "pands": [
+        "0363100012180022",
+        "0363100012180023"
+      ],
+      "evidence": "Haarlemmerstraat 95-119: the pub fascia stands higher than its neighbour (panorama TMX7316010203-002620_pano_0006_000009)"
+    },
+    {
+      "pands": [
+        "0363100012179179",
+        "0363100012179180"
+      ],
+      "evidence": "Damstraat 10-12: Argentina Grill higher than the green shop front under the box window (panorama TMX7316010203-002031_pano_0001_001707)"
+    },
+    {
+      "pands": [
+        "0363100012176172",
+        "0363100012176101"
+      ],
+      "evidence": "Haarlemmerdijk 6-14: the Subway board hangs lower than the white fascia next door (panorama b_20241211_1256_Track12_Sphere_00661)"
+    },
+    {
+      "pands": [
+        "0363100012180018",
+        "0363100012168429"
+      ],
+      "evidence": "Haarlemmerstraat 95-119: New & Greek over its lights, the next name lower on the wood (panorama TMX7316010203-002037_pano_0001_000371)"
+    }
+  ]
 }

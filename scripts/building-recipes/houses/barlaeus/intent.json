@@ -71,7 +71,10 @@
     "windowShape",
     "system",
     "baysPerStorey"
-   ]
+   ],
+   "palette": {
+    "brick": "#7a584d"
+   }
   },
   {
    "wallSurfaces": [
@@ -103,7 +106,9 @@
     "system",
     "baysPerStorey"
    ],
-   "palette": {}
+   "palette": {
+    "brick": "#7a584d"
+   }
   },
   {
    "wallSurfaces": [
@@ -136,15 +141,59 @@
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  2,
+  3,
+  5,
+  6,
+  7,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  17,
+  18,
+  19,
+  27,
+  28,
+  33,
+  35,
+  36,
+  37,
+  38,
+  39,
+  41,
+  42,
+  47,
+  49,
+  51,
+  52,
+  53,
+  54,
+  56,
+  57,
+  59,
+  61,
+  62,
+  63,
+  64,
+  65
+ ],
  "closedBands": true,
  "roof": {
   "material": "slate",
   "flatHex": "#7a7c7a",
-  "pitchedHex": "#7a7c7a"
+  "pitchedHex": "#7a7c7a",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#7a4a3a",
+  "brick": "#7a584d",
   "frame": "#e6e2d8",
   "door": "#2a2a2a",
   "stone": "#e0d8c4",
@@ -161,8 +210,10 @@
  "measured": {
   "date": "2026-10-14",
   "groups": [
+   0,
    1,
    2
-  ]
+  ],
+  "otherWalls": true
  }
 }

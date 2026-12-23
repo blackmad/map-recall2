@@ -50,10 +50,13 @@
     "rail": "bars"
    },
    "palette": {
-    "brick": "#e4e0d2",
+    "brick": "#8c8e8d",
     "frame": "#cfd6d8",
     "stone": "#e8e6dc"
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -68,10 +71,13 @@
    "ground": "system",
    "wallMaterial": "stucco",
    "palette": {
-    "brick": "#d8d2c2",
+    "brick": "#8c8e8d",
     "frame": "#9aa6aa",
     "stone": "#e8e6dc"
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -91,20 +97,77 @@
     1
    ],
    "palette": {
-    "brick": "#6e5e50",
+    "brick": "#8c8e8d",
     "frame": "#aeb8bc",
     "stone": "#8a8a86"
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  16,
+  18,
+  21,
+  29,
+  37,
+  45,
+  47,
+  56,
+  57,
+  58,
+  60,
+  61,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  75,
+  79,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  93,
+  95,
+  96,
+  99,
+  100,
+  104,
+  105,
+  106,
+  107,
+  108,
+  120,
+  122,
+  123,
+  124,
+  126,
+  129,
+  131,
+  136
+ ],
  "roof": {
   "material": "slate",
   "flatHex": "#898c89",
-  "pitchedHex": "#898c89"
+  "pitchedHex": "#898c89",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#c9c3b4",
+  "brick": "#8c8e8d",
   "frame": "#cfd6d8",
   "door": "#2a2a2a",
   "stone": "#e8e6dc"
@@ -116,6 +179,17 @@
   "walls[0] = panels 60 and 12 (S, 68.5 m and 23.5 m, eaves 14.8): the 4-storey front drawn as ribbon windows over a glazed ground with balcony runs on storeys 1-3 (bars). walls[1] = panels 58 and 7 (S, eaves 20.5, ground 14.8): the set-back top floor, one storey of ribbon glazing. walls[2] = panels 29 and 30 (NW, 75.7 m and 36.8 m, eaves 5.9-16.3): the timber hall wall, a glazed ground band under a closed timber storey. Simplified: the white balcony slabs are one slab and rail per storey run, the steel ribs of the hall and the lamp are not modelled, the curved roof is the 3DBAG roof.",
   "Not drawn: the north front of the bar (panels 14, 31, 82, no panorama within 35 m), the east hall front (panel 15 end) and the south-east wing, which stay blank wall.",
   "roof.flatHex #898c89: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5385: slot slate, rgb 148/148/140, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
-  "roof.pitchedHex #898c89: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5385: slot slate, rgb 148/148/140, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
- ]
+  "roof.pitchedHex #898c89: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5385: slot slate, rgb 148/148/140, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): grey panels, white balconies."
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2
+  ],
+  "otherWalls": true
+ },
+ "budgetTriangles": 23000
 }

@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-20-32",
+ "pand": "0363100012179493",
+ "brief": "scripts/landmarks/haarlemmerstraat-20-32-brief.md",
+ "signature": [
+  "b24-mosaic",
+  "b24-gable",
+  "b32-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-226",
+   "bearing": 226,
+   "lengthM": 9.5,
+   "centre": [
+    4.8934635,
+    52.3797205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02201",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b32-cornice",
+     "kind": "other",
+     "where": "32: cornice on tall brackets, round the corner",
+     "approxSizeM": [
+      4.8,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001593",
+     "how": "corniceRun"
+    },
+    {
+     "id": "b30-arches",
+     "kind": "relief",
+     "where": "30: cream arches and courses",
+     "approxSizeM": [
+      4.4,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001593",
+     "how": "archBand"
+    },
+    {
+     "id": "b24-mosaic",
+     "kind": "relief",
+     "where": "24: arched mosaic of Adam and Eve under the tree, a serpent round the trunk",
+     "approxSizeM": [
+      1.4,
+      4.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002310_pano_0000_001593",
+     "how": "animals reduced to simple shapes"
+    },
+    {
+     "id": "b24-gable",
+     "kind": "crest",
+     "where": "24: round gable with a brick hoist",
+     "approxSizeM": [
+      2.1,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001593",
+     "how": "poly, ribbon"
+    },
+    {
+     "id": "b24-balconies",
+     "kind": "other",
+     "where": "24: two iron balconies with curls",
+     "approxSizeM": [
+      1.6,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001593",
+     "how": "ribbon"
+    },
+    {
+     "id": "b24-columns",
+     "kind": "other",
+     "where": "24: red iron shop columns under a pediment",
+     "approxSizeM": [
+      9.5,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001593",
+     "how": "slab, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 4.4,
+   "centre": [
+    4.893708,
+    52.3799785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

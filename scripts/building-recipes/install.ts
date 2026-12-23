@@ -16,6 +16,10 @@ import {NodeIO} from '@gltf-transform/core';
 import {KHRMeshQuantization} from '@gltf-transform/extensions';
 import {compileHouse, shareMeshes, ARTIFACTS} from './compile.ts';
 import {rdToLngLat} from '../../src/canalRecall/facade/rdNew.ts';
+import * as T from 'three';
+import {retailVoidsInFrame, slotOf} from '../../src/canalRecall/buildingRecipe/retailSlot.ts';
+import {frontFrame, localToFrameMatrix, placementFor} from '../../src/canalRecall/buildingRecipe/instances.ts';
+import {chunkRetailBaySidecar} from '../../src/canalRecall/blockFace/retailBays.ts';
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const CATALOGUE = 'public/canal-drive/ordinary-buildings-data/catalogue.json', MODELS = 'public/canal-drive/models/ordinary-buildings';
@@ -29,6 +33,19 @@ const results = [];
 for (const id of ids) results.push(await compileHouse(id));
 const failed = results.filter(r => !r.report.passed);
 if (failed.length) throw Error(`gates failed for ${failed.map(r => r.report.id).join(', ')}; not installing`);
+// Open retail bays (`retailSlot`, buildingRecipe/retailSlot.ts; lane house-bays-20261222): each house's voids in its own
+// frontage frame, projected through its own placement (unmirrored: the bays are this house's, whichever mesh it shares),
+// written beside the intent as scripts/building-recipes/houses/<id>/retail-bays.json for scripts/retail-bays/build.ts.
+// Read before shareMeshes, which re-expresses the master groups in their frontage frames. A house with no open bay
+// loses any old sidecar.
+const sidecars = new Map(results.map(r => {
+  if (!r.built.fit.fronts.some(f => f.retailVoids?.length)) return [r.report.id, null] as const;
+  const frame = frontFrame(r.facts.fronts[0] as any), m = localToFrameMatrix(frame, r.built.anchorRD);
+  const toFrame = new T.Matrix4().set(m[0], m[1], m[2], m[3], m[4], m[5], m[6], m[7], m[8], m[9], m[10], m[11], 0, 0, 0, 1);
+  const own = placementFor(frame, false, p => { const ll = rdToLngLat({x: p[0], y: p[1]}); return [ll[0], ll[1]]; });
+  const voids = retailVoidsInFrame(r.built.group, r.built.fit, toFrame, r.report.pandId, id => { const s = r.intent.fronts.find(f => f.id === id)?.retailSlot; return s ? slotOf(s).paint : undefined; });
+  return [r.report.id, voids.length ? chunkRetailBaySidecar(`ordinary-${r.report.pandId}`, voids, own) : null] as const;
+}));
 const summary = await shareMeshes(results, {toleranceM: Number(arg('tolerance')) || undefined});
 
 const io = new NodeIO().registerExtensions([KHRMeshQuantization]);
@@ -73,6 +90,12 @@ const entries = summary.instances.map(inst => {
     reviewState: 'recipe-draft-gates-pass', sourceUrls: ['https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.' + inst.pandId, 'https://data.amsterdam.nl/'], updatedAt: now,
   };
 });
+for (const [id, sidecar] of sidecars) {
+  const file = path.join('scripts/building-recipes/houses', id, 'retail-bays.json');
+  if (process.argv.includes('--dry')) continue;
+  if (sidecar) { await fs.writeFile(file, JSON.stringify(sidecar, null, 1) + '\n'); console.log(`retail bays: ${sidecar.bays.length} open bays -> ${file}`); }
+  else await fs.rm(file, {force: true});
+}
 catalogue.models = [...catalogue.models.filter((m: any) => m.source !== 'building-recipes' || !entries.some(e => e.id === m.id)), ...entries];
 if (!process.argv.includes('--dry')) await fs.writeFile(CATALOGUE, JSON.stringify(catalogue, null, 2) + '\n');
 console.log(JSON.stringify({installed: entries.length, uniqueMeshes: summary.uniqueMeshes, sharedGroups: summary.sharedGroups, rejected: summary.rejected, bytes: [...meshInfo.values()].reduce((s, m) => s + m.bytes, 0)}));

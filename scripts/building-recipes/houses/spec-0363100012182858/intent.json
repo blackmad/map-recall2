@@ -23,25 +23,17 @@
    "gable": "bell",
    "hoist": true,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e6e2d8",
-    "fascia": true,
-    "entrance": "right",
-    "stallriser": "low",
-    "displayWindows": 1,
-    "sign": {
-     "text": "ALBERT HEIJN",
-     "textColour": "#2aa7c9"
-    },
-    "evidence": "white supermarket front with the sign in teal, door at the right, 2025-01-08"
-   },
    "storeys": 3,
    "street": "Nieuwmarkt",
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.62,
    "windowSurround": "sill",
-   "windows": "sash-small-panes"
+   "windows": "sash-small-panes",
+   "retailSlot": {
+    "paint": "#e6e2d8",
+    "evidence": "white supermarket front with the sign in teal, door at the right, 2025-01-08"
+   }
   }
  ],
  "roof": {

@@ -20,15 +20,6 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#2b2b2b",
-    "fascia": false,
-    "glazing": "transom",
-    "entrance": "right",
-    "stallriser": "low",
-    "displayWindows": 1,
-    "evidence": "dark gallery window and a black door up two steps, 2023-03-20"
-   },
    "storeys": 6,
    "street": "Geldersekade",
    "tallGround": true,
@@ -41,7 +32,11 @@
    },
    "windowHeights": "diminishing",
    "windowShare": 0.62,
-   "windows": "casement-toplight"
+   "windows": "casement-toplight",
+   "retailSlot": {
+    "paint": "#2b2b2b",
+    "evidence": "dark gallery window and a black door up two steps, 2023-03-20"
+   }
   }
  ],
  "roof": {

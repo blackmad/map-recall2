@@ -1,0 +1,33 @@
+{
+ "id": "sporthal-zeeburg",
+ "name": "Sporthal Zeeburg",
+ "heightMetres": 10.6,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1997,
+ "surveyedSource": "BAG pand 0363100012133694 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "Insulindeweg 1001-1003; pand 0363100012133694 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "greyBrick": "#a2a3a2",
+  "sandstone": "#dbdfe1",
+  "concrete": "#8f9290",
+  "stone": "#e9e6da",
+  "bronze": "#3a3e42",
+  "frame": "#ded9cb",
+  "blue": "#3f7fc0",
+  "pink": "#8cc3e6",
+  "gold": "#f2df1f",
+  "red": "#d5333c",
+  "slate": "#8a8a86",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Sporthal Zeeburg",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}
