@@ -1,5 +1,5 @@
 {
-  "toolchain": "d32a263c781730c6500c54b4c7a7b856ec9b092ba5e15281d7978d0eb9bc5efd",
+  "toolchain": "27923ddbe08366e240f544a7c0f2ba9fa222bb792d4c1c7a03c46e75549f60d0",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -8,6 +8,7 @@
     "admiraliteitslijnbaan": "667cb82d0baeba3aa6f6213e4856583747a47b4d347a690dafac57193b9f6479",
     "afas-live": "11798f62476dfafb3be102865015112146d26716de7f21b7386136c02c8f99b7",
     "afrikahuis": "a0dd712721d1d783c8506b4d946f8e142c5753f94183992b21b1ac2100c119f0",
+    "afzelia-houthavens": "383cfcf7d3b7cae0324ddc962ab317e3774d0fd1b65c34f8d02739bac4791fb7",
     "agnietenkapel": "7596cb023bb4b55f579a5fe753e3e624028fb6e70bd74245978a2ae39ba13340",
     "akzonobel-center": "2870df5910763b4cfaad249d807edfa36443038561c97d0f3cf2ec667c66ccf5",
     "albatrospad-1": "1169465dc1c57a471ae0091d2159b0d4f5502bcefa386baab120afa1698fbd88",
