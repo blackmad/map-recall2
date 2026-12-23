@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "A real front door for De Ateliers",
+      "text": "The art school on the Stadhouderskade had three strips of glass where its entrance should be. Now you ride past the dark green double door between its brick piers, with the name above it and the tall panes on both sides. Its windows sit in the walls too.",
+      "where": [
+        4.89467,
+        52.35767
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-de-ateliers-before.jpg",
+          "alt": "Three strips of glass in a brick wall, with small gold letters over one of them",
+          "caption": "Stadhouderskade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-de-ateliers-after.jpg",
+          "alt": "A dark green double door between brick piers, with the words de ateliers above it",
+          "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Old rows, sheds and workshops as they really look",
       "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have. The smaller rows of homes from before the war were read the same way: their own brick, with bay windows and balconies where the photo has them.",
       "where": [
@@ -2048,7 +2069,12 @@
           "alt": "A row of six café tables across three arched doors",
           "caption": "Beursplein — Before",
           "guard": {
-            "target": [0.21, 0.56, 0.6, 0.13]
+            "target": [
+              0.21,
+              0.56,
+              0.6,
+              0.13
+            ]
           }
         },
         {

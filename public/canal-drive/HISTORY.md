@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## De Ateliers: the entrance (2026-12-23)
+
+David's ride note aab767b6 ("doors look weird"). The model had no door: three strips of glass, each cut by a dark band, and the name beside them. The
+canal front is rebuilt (`de-ateliers-builder.ts`): recessed entrance with a double door, the sign, side lights, piers, one big window where eight narrow
+ones stood, pediment and frieze, and every window of that front cut into the wall. The entrance was drawn by hand for this one building, so no shared part
+was wrong, but the fault is common: the triage of 22 December notes "no door where the photo shows one" on 189 of 1,562 custom models (120 landmarks, 58
+large ordinary buildings, 11 block faces). Those follow in their own change.
+
 ## Beurs van Berlage: the café tables no longer block the doors (2026-12-22)
 
 David's note 3fee40d1 ("floating tables, blocked doors"). The model had six table sets across the three porch doors (`beurs-berlage-front.ts`). There are
