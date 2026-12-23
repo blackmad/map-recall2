@@ -65,6 +65,8 @@ import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallH
 import { asShopKiosk, shopKioskIds, shopKioskOn } from './shopKiosk.js';
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
 import { SegmentGrid } from './streetFronts.js';
+import { prewarWall } from './look/prewarWalls.js';
+import { postwarWall } from './look/postwarWalls.js';
 import { annexesOn, annexHostOf } from './look/annexes.js';
 import { archRoomsOn, archUnitOf, archUnitRing } from './archUnits.js';
 import { fromLocal, toLocal } from './ownGround/groundStore.js';
@@ -74,6 +76,8 @@ import { buurtProfileAt } from './buurtProfiles/data.js';
 import { SETBACK_CLADDING_HEX, SETBACK_INSET_M, SETBACK_STOREY_M, insetRing } from './contemporaryFamily.js';
 import { profileWallBeatsMaterial, storeyScaleOf } from './buurtProfiles/profiles.js';
 import { levelWallHex } from './look/paletteLevel.js';
+import { officeFront } from './industrial/officeFronts.js';
+import { fitWallHex } from './look/wallFit.js';
 import { heldBrickWall } from './houseSpec/wallColour.js';
 import { periodWallList } from './look/brickLift.js';
 import { hashSeed } from './wallBays.js';
@@ -629,14 +633,16 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   // The industrial kit (industrial/industrialKit.ts): tanks, silos and sheds the industrial table names lose the house
   // grammar; offices on an estate keep their windows but not a guessed shopfront. Without the stamp, nothing changes.
-  const industrial = typeof p.industrial === 'string' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled() ? p.industrial : null;
+  // An office whose photo shows a panel hall with hardly a window (industrial/officeFronts.ts) is drawn as one, in its own colour.
+  const hall = p.industrial === 'office' && !building.shopfront && !p.largeTier ? officeFront(String(p.id)) : null;
+  const industrial = typeof p.industrial === 'string' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled() ? hall?.hall ? 'works' : p.industrial : null;
   if (industrial === 'office') {
     building.notHome = true;
     if (!building.shopfront && !p.largeTier) { building.shop = false; if (building.layers && quietGround !== undefined) building.layers = { ...building.layers, ground: quietGround }; building.groundHex = undefined; }
   } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works') {
     const cells = look, tone = (hex: string) => hex;
     building.bare = true; building.plainWalls = false;
-    building.wallHex = sourcedWall ?? tone(industrialWallHex(id, industrial));
+    building.wallHex = sourcedWall ?? (hall?.hall ? hall.wall : tone(industrialWallHex(id, industrial)));
     const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
     building.plainLayer = surface ?? roofBase + 3;
     building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
@@ -688,6 +694,17 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   if (design) { building.seed = design.seed; building.designSlice = { fromM: design.fromM, toM: design.toM, moduleM: design.moduleM }; if (design.bays) building.designBays = design.bays; if (design.bayPitchM) building.designPitchM = design.bayPitchM; }
   if (Array.isArray(p.registerForce) && p.registerForce.length && building.extras) building.registerForce = p.registerForce as string[];
+  // Balconies read from a street photo (houseLine/readFronts.ts): the read decides instead of the dice, on the read rows.
+  // A described house, a row record, a design unit and the post-1965 kit state their own.
+  if (Array.isArray(p.readBalconies) && building.extras && !specRecipe && !design && typeof p.rowFront !== 'string' && !postwar && !industrial) {
+    building.readBalconies = p.readBalconies as number[];
+    if (building.readBalconies.some(r => r > 0) && !building.registerForce?.includes('iron-balconies')) building.registerForce = [...(building.registerForce ?? []), 'iron-balconies'];
+  }
+  // Bay windows read from the row's photo (same table): on the houses that have them, and no diced ones anywhere in the row.
+  if (typeof p.readBay === 'boolean' && building.extras && !specRecipe && !design && typeof p.rowFront !== 'string' && !postwar && !industrial) {
+    building.readBay = p.readBay;
+    if (p.readBay) building.registerForce = [...(building.registerForce ?? []), 'read-bay'];
+  }
   // A spec-stated stoop (houseSpec/decorate.ts specStoop, K-stoep #360): the extras draw it typed, first, on the door
   // wall nearest the street (threeBuildingMesh.ts stoopFor).
   if (p.specStoop && typeof p.specStoop === 'object' && building.extras) building.stoop = p.specStoop as StoopIntent;
@@ -727,6 +744,12 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       delete building.specBandM;
       building.onlyExtras = [...ROW_FRONT_EXTRAS.filter(id => (!boxed && !isWarehouse || (id !== 'window-sills' && id !== 'white-window-frames' && (!isWarehouse || id !== 'door-surround'))) && !dress?.omitExtras?.includes(id)), ...register, ...ids, ...(p.rowFrontHoist ? ['hoist-beam'] : [])];
     }
+    // A generated row that says nothing of bays or balconies takes the ones its street photo shows (houseLine/readFronts.ts).
+    if (building.extras && (p.specRecipe as { guessedFront?: unknown } | undefined)?.guessedFront === true && !building.rowDress?.erker) {
+      const parts = [...(p.readBay === true ? ['read-bay'] : []), ...(Array.isArray(p.readBalconies) && p.readBalconies.length ? ['iron-balconies'] : [])];
+      if (p.readBay === true) building.readBay = true;
+      if (parts.length) { building.readBalconies = (p.readBalconies as number[] | undefined) ?? []; building.registerForce = [...(building.registerForce ?? []), ...parts]; building.onlyExtras = [...(building.onlyExtras ?? []), ...parts]; }
+    }
     if (building.shopfront || building.shop) {
       // The photo's shopfront colour, muted (the row keeps its variety); none read: the plain dark band.
       const traced = (specRecipeOf(p) as { fasciaHex?: unknown } | undefined)?.fasciaHex;
@@ -737,7 +760,11 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   
   // The city-wide palette level (look/paletteLevel.ts, `?paletteLevel=0` for the before): generic photo-look walls only; a
   // landmark kit, a large recipe and a bare shed keep their authored colour.
-  if (look === 'photo' && !p.kitWall && !p.kitWallHex && !p.largeTier && !building.bare) building.wallHex = levelWallHex(building.wallHex);
+  if (look === 'photo' && !p.kitWall && !p.kitWallHex && !p.largeTier && !building.bare) {
+    building.wallHex = levelWallHex(building.wallHex);
+    // The brick refit (look/wallFit.ts, `?wallFit=0`): walls the generator chose; one somebody read or authored keeps its colour.
+    if (!rowLook && !design && !p.frontCarrier && !p.rowSeries && !p.facadeMappedColour && !specRecipe?.wallHex && !wallMeasured(p) && officeFront(String(p.id))?.brick !== false) building.wallHex = fitWallHex(building.wallHex);
+  }
   // An OSM glass or mirror part (skybridge, oriel, atrium; glassParts.ts) is a curtain wall, not a blue slab. Absent tag = as before.
   const glazing = glazingOf(p);
   // A Museumplein pavilion the panoramas read as glazed on every side (pavilionFronts.ts, `?pavilions=0` off).
@@ -1026,7 +1053,7 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   const complexOverrides = look === 'photo' && builtRaw.length >= 2 ? unifyComplexWalls(builtRaw.map((b): ComplexPart => {
     const p = featureById.get(b.id)?.properties ?? {};
     const yr = p.constructionYear == null || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
-    const authored = !!(p.kitWall || p.largeTier || p.frontCarrier || p.rowSeries || p.facadeMappedColour || specRecipeOf(p)?.wallHex || wallMeasured(p) || b.recipe?.wallHex);
+    const authored = !!(p.kitWall || p.largeTier || p.frontCarrier || p.rowSeries || p.facadeMappedColour || specRecipeOf(p)?.wallHex || wallMeasured(p) || b.recipe?.wallHex || prewarWall(b.id) || postwarWall(b.id));
     const eligible = !b.bare && !b.industrial && !p.gardenShed && !p.utilityKiosk && (b.polygons[0]?.[0]?.length ?? 0) >= 3;
     return { id: b.id, ring: b.polygons[0]?.[0] ?? [], year: yr, heightM: b.heightM, style: b.style, wallHex: b.wallHex, ...(b.wallRun ? { wallRun: b.wallRun } : {}), authored, eligible };
   }), ORIGIN.lat) : null;

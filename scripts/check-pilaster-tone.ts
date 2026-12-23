@@ -27,18 +27,23 @@ const ROOT = process.cwd();
 /** pand -> [z14 tile, what it is]. */
 const PINNED: Record<string, [string, string]> = {
   '0363100012167795': ['8414/5383', 'Haarlemmerdijk 29, beside 31 (167794): David\'s white bars, 2026-11-14'],
-  // Re-pinned 2026-12-12 (depth round 2): the two pins this tile had lost their pilasters, see DROPPED.
-  '0363100012161535': ['8413/5384', 'Jan Pieter Heijestraat, the house over the ice-cream shop (4.864167, 52.362715)'],
-  '0363100012120060': ['8413/5384', 'the house over the takeaway at 4.861199, 52.363954'],
+  // Re-pinned 2026-12-12 (depth round 2) and 2026-12-22 (read balconies): this tile's earlier pins lost theirs, see DROPPED.
+  '0363100012064564': ['8413/5384', 'a generic house with dice pilasters'],
+  // Its own photo was read as bare (scripts/look/prewar-front-readings.json), so no read balcony or bay will take its place.
+  '0363100012162398': ['8413/5384', 'a red-brick house read without balcony or bay'],
 };
 /**
- * Pands that drew dice corner-pilasters until the corrected windows (c19Windows, on by default since 2026-12-12): the wider
- * window reaches the pier, and the glass check (facadeExtras.ts cutsGlass) drops a part that newly crosses a drawn window.
- * 156 pands on this tile lose a pilaster that way; 131 keep theirs.
+ * Pands whose dice corner-pilasters something better evidenced displaced. Since 2026-12-22 a house whose photo shows
+ * balconies (houseLine/readFronts.ts) draws those first, and a dice pilaster gets only what is left of the wall's triangle
+ * budget: Jan Pieter Heijestraat's three rows of balconies leave nothing.
+ * Until that day this list pinned 0363100012157005 and 0363100012165159, where the 19th-century window of 0.66 of its axis
+ * reached the pier and the glass check (facadeExtras.ts cutsGlass) dropped the pilaster. The window measures 0.58
+ * (look/eraWindows.ts), so the pier is free and the pilaster stands again: 208 pands on this tile draw one, 123 did.
  */
 const DROPPED: Record<string, [string, string]> = {
-  '0363100012157005': ['8413/5384', 'Nassaukade, face nassau-139-144'],
-  '0363100012165159': ['8413/5384', 'face groot-3-19'],
+  '0363100012161535': ['8413/5384', 'Jan Pieter Heijestraat, the house over the ice-cream shop (4.864167, 52.362715), with read balconies'],
+  // Pinned as drawn until the last pre-war rows were read: its row has balconies, its own front shows in no photo.
+  '0363100012120060': ['8413/5384', 'the house over the takeaway at 4.861199, 52.363954, with the balconies read for its row'],
 };
 const MODEL = '0363100012167794'; // Haarlemmerdijk 31: the installed recipe model, not drawn by the generic extras
 
@@ -107,8 +112,8 @@ for (const tile of tiles) {
   for (const [id, [t, what]] of Object.entries(DROPPED)) {
     if (t !== tile) continue;
     assert.ok(on.walls.some(c => c.id === full(id)), `${id} (${what}): drawn in the near chunk`);
-    assert.ok(!on.walls.some(c => c.id === full(id) && on.used.get(`${c.id}|${c.wallKey}`)?.includes('corner-pilasters')), `${id} (${what}): no corner-pilasters under the corrected windows (the glass check drops them)`);
-    console.log(`ok ${id} ${what}: pilasters dropped where the corrected window reaches the pier`);
+    assert.ok(!on.walls.some(c => c.id === full(id) && on.used.get(`${c.id}|${c.wallKey}`)?.includes('corner-pilasters')), `${id} (${what}): no dice corner-pilasters beside the corrected windows and read balconies`);
+    console.log(`ok ${id} ${what}: no dice pilasters`);
   }
   if (tile === PINNED['0363100012167795'][0]) {
     // 31 is drawn by its installed recipe model; the runtime hides the generic copy built here (covers.json).
