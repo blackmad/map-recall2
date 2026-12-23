@@ -361429,6 +361429,244 @@
       "triangles": 11990,
       "bytes": 157940,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "libau-loodsen": {
+      "id": "libau-loodsen",
+      "name": "Libau-eiland, the timber warehouses",
+      "modelUrl": "./models/libau-loodsen.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012254563"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88364437,
+          52.39262141
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 122.7,
+        "widthMetres": 130.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.88364437,
+          52.39262141
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012254563 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00049 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 14.1,
+      "galleryView": {
+        "yawDeg": 230,
+        "pitchDeg": 14
+      },
+      "bagYear": 2023,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#787c80",
+        "bronze": "#3f3f40",
+        "canopyGlass": "#a9b9bd",
+        "blue": "#3b4146",
+        "brick": "#8f6053",
+        "ochre": "#a89c90",
+        "concrete": "#b4b4b0",
+        "gold": "#c2b9aa",
+        "green": "#7b8380",
+        "greyBrick": "#5c6063",
+        "pink": "#7c7067",
+        "stone": "#eeeae0",
+        "white": "#efece4",
+        "copper": "#c4c8ca"
+      },
+      "attribution": {
+        "title": "Libau-eiland, the timber warehouses",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00049/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.883017,
+              52.3924758
+            ],
+            [
+              4.8830281,
+              52.3924679
+            ],
+            [
+              4.883033,
+              52.3924644
+            ],
+            [
+              4.8831044,
+              52.3924135
+            ],
+            [
+              4.8831085,
+              52.3924155
+            ],
+            [
+              4.88311,
+              52.3924162
+            ],
+            [
+              4.8831335,
+              52.392428
+            ],
+            [
+              4.8831477,
+              52.3924177
+            ],
+            [
+              4.8831728,
+              52.3924307
+            ],
+            [
+              4.8831917,
+              52.3924405
+            ],
+            [
+              4.8832029,
+              52.3924463
+            ],
+            [
+              4.8832268,
+              52.3924587
+            ],
+            [
+              4.8833403,
+              52.3923777
+            ],
+            [
+              4.8833365,
+              52.3923757
+            ],
+            [
+              4.8833319,
+              52.3923733
+            ],
+            [
+              4.8832871,
+              52.3923502
+            ],
+            [
+              4.8832588,
+              52.3923356
+            ],
+            [
+              4.8832733,
+              52.3923246
+            ],
+            [
+              4.88325,
+              52.3923131
+            ],
+            [
+              4.8832464,
+              52.3923113
+            ],
+            [
+              4.8833191,
+              52.3922592
+            ],
+            [
+              4.883333,
+              52.3922492
+            ],
+            [
+              4.8839302,
+              52.3925593
+            ],
+            [
+              4.8840658,
+              52.3926296
+            ],
+            [
+              4.8849241,
+              52.3930749
+            ],
+            [
+              4.8849194,
+              52.3930782
+            ],
+            [
+              4.8848241,
+              52.393147
+            ],
+            [
+              4.88471,
+              52.3932297
+            ],
+            [
+              4.8848167,
+              52.3932851
+            ],
+            [
+              4.8847214,
+              52.3933538
+            ],
+            [
+              4.884717,
+              52.393357
+            ],
+            [
+              4.8847157,
+              52.3933579
+            ],
+            [
+              4.8836154,
+              52.3927858
+            ],
+            [
+              4.8834962,
+              52.3927246
+            ],
+            [
+              4.883017,
+              52.3924758
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -43.82132339477539,
+          -0.07999999821186066,
+          -83.14075469970703
+        ],
+        "max": [
+          87.95337677001953,
+          14.130000114440918,
+          42.559898376464844
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88364437,
+          52.39262141
+        ],
+        "altitudeMetres": -0.07999999821186066,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 131.77470016479492,
+        "heightMetres": 14.210000112652779,
+        "depthMetres": 125.70065307617188,
+        "depthCoverage": 0.9647018655116797
+      },
+      "triangles": 24567,
+      "bytes": 302092,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "toolchain": "a9c52c791f9be7c03945f28223e13b612a7aeb9f50e2bdc46cc6c874d3a18c35",
+  "toolchain": "da87b371e22529bdd9cd3f97078e3cac68cd3bcd85de554f3fe8089edec30660",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -554,6 +554,7 @@
     "lensbomen": "7adf4ea4ce5d39c000d091fd0103db3a9d9299776e5a08565d2b21cd097a128b",
     "leonardo-rembrandtpark": "9f3d18065747eed04e2eef8d3f6ef5ab1164ebab8146288ba0642616a22775eb",
     "levend-paardenmuseum": "883288e9186c077cfbb23d7c11e75b2b7a9465488a5ed2b408657107c80ee628",
+    "libau-loodsen": "f67a019682c7f882df840dc1c89fd8386f41d01b58c0a86c2c65aaa0b08e5f20",
     "libau-noord-oost": "1a589c4ec8b0b6600d8064d96dda1849e6e1ec473e65aaf44ea4aa17495b8878",
     "libau-noord-west": "23d84d16177eafcafe803307eac593a537eb2e8f078aec8e02858b99b6a88e25",
     "libau-park": "6d5c671661c1df119155db4c76408754e4a297e46b5d9cb9d3c3056a5c468db8",
