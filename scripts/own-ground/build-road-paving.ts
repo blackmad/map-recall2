@@ -76,11 +76,9 @@ async function closeRedness(rings: Rings, at: [number, number]): Promise<number 
   return photoRedness(photo, pixels, CLOSE_SUNLIT);
 }
 
-/**
- * Cycle paths read as red on the 2025 street photos where register and aerial photo said grey: the trees' shadow hides the
- * colour from above (Van Boshuizenstraat; the lane of the Van Heenvlietlaan, three pieces). A point (lat, lng) in each.
- */
-const READ_RED: readonly [number, number][] = [[52.324662, 4.873646], [52.330257, 4.882473], [52.330867, 4.882473], [52.329895, 4.882473]];
+/** Cycle paths read as red where the register said grey: a point (lat, lng) in each. The file says how each was read. */
+const READ = JSON.parse(readFileSync(new URL('./cycle-paths-read-red.json', import.meta.url), 'utf8')) as { street: [number, number][]; aerial: [number, number][]; road: [number, number][] };
+const READ_RED: readonly [number, number][] = [...READ.street, ...READ.aerial];
 
 async function main(): Promise<void> {
   const register = new PavingRegister((await Promise.all(USES.map(registerRows))).flat());
@@ -90,7 +88,9 @@ async function main(): Promise<void> {
   for (const dir of ['cells', ROAD_CELLS_V3_DIR]) mkdirSync(`${OUT}/${dir}`, { recursive: true });
   // The published cells already hold the corrections of earlier runs, so their list is carried on.
   const earlier = existsSync(`${FROM}/paving-fixes.json`) ? (JSON.parse(readFileSync(`${FROM}/paving-fixes.json`, 'utf8')) as { fixes: PavingFix[] }).fixes : [];
-  const fixes: PavingFix[] = [], red = READ_RED.map(([lat, lng]) => toLocal(lng, lat));
+  const fixes: PavingFix[] = [], red = READ_RED.map(([lat, lng]) => toLocal(lng, lat)), redRoad = READ.road.map(([lat, lng]) => toLocal(lng, lat));
+  // Pieces an earlier run made grey and this one turns back: their line leaves the list.
+  const undone: { cell: string; class: string; rings: Rings }[] = [];
   const index = elevationIndex();
   // The paving of a cell, and of the eight round it: a polygon is filed in the cell of its middle, so a neighbour can lie in the next one.
   interface Paving { rings: Rings; box: [number, number, number, number]; h: number; index: number; path: 'asphalt' | 'gravel' | null }
@@ -122,6 +122,14 @@ async function main(): Promise<void> {
     for (const raw of cell.surfaces) {
       if (!REGISTER_CLASSES.includes(raw.c) || (raw.k !== 'asphalt' && raw.k !== 'klinker')) continue;
       const rings = decodeRoadCell({ ...cell, surfaces: [raw], kerbs: [], coverWays: [] }).surfaces[0]?.rings as Rings | undefined;
+      if (rings && raw.c === 'carriage' && raw.k === 'asphalt' && redRoad.some(([x, y]) => inRings(rings, x, y))) {
+        const samples: number[] = [];
+        fillRings(r, rings, k => samples.push(k));
+        const at = pointIn(rings, r, samples);
+        changed.push({ rings, c: raw.c, h: raw.h, from: raw.k, to: 'cycle' }); undone.push({ cell: key, class: raw.c, rings }); raw.k = 'cycle';
+        if (at) fixes.push({ cell: key, at, class: raw.c, level: raw.h, from: 'asphalt', to: 'cycle', redness: null, m2: Math.round(areaOf(rings)) });
+        continue;
+      }
       const said = rings && register.under(rings, raw.h);
       if (!rings || !said || said.mesh === raw.k) continue;
       photo ??= await photoOf(r, key);
@@ -141,7 +149,7 @@ async function main(): Promise<void> {
       if (raw.c !== 'cycle' || (raw.k !== 'cycle' && raw.k !== 'asphalt')) continue;
       const rings = decodeRoadCell({ ...cell, surfaces: [raw], kerbs: [], coverWays: [] }).surfaces[0]?.rings as Rings | undefined;
       if (rings && red.some(([x, y]) => inRings(rings, x, y))) {
-        if (raw.k === 'asphalt') { changed.push({ rings, c: 'cycle', h: raw.h, from: 'asphalt', to: 'cycle' }); raw.k = 'cycle'; }
+        if (raw.k === 'asphalt') { changed.push({ rings, c: 'cycle', h: raw.h, from: 'asphalt', to: 'cycle' }); undone.push({ cell: key, class: 'cycle', rings }); raw.k = 'cycle'; }
         continue;
       }
       if (raw.k !== 'cycle') continue;
@@ -189,21 +197,21 @@ async function main(): Promise<void> {
     // The version-2 cells hold the same polygons before their slivers were merged: each follows the one it lies in.
     const older = readCell(`${FROM}/cells/${key}.json.gz`);
     for (const raw of older.surfaces) {
-      const ring = changed.some(c => c.c === raw.c && c.h === raw.h && c.from === raw.k) ? decodeRoadCell({ ...older, surfaces: [raw], kerbs: [], coverWays: [] }).surfaces[0]?.rings as Rings | undefined : undefined;
+      const ring = changed.some(c => c.c === raw.c && c.h === raw.h && (c.from === raw.k || (c.to === 'cycle' && raw.k === 'klinker'))) ? decodeRoadCell({ ...older, surfaces: [raw], kerbs: [], coverWays: [] }).surfaces[0]?.rings as Rings | undefined : undefined;
       if (!ring) continue;
       const inside: number[] = [];
       fillRings(r, ring, k => inside.push(k));
       if (!inside.length) continue;
       const k = inside[inside.length >> 1], x = r.x0 + (k % r.w + 0.5) * r.res, y = r.y0 + (Math.floor(k / r.w) + 0.5) * r.res;
-      const same = changed.find(c => c.c === raw.c && c.h === raw.h && c.from === raw.k && inRings(c.rings, x, y));
+      const same = changed.find(c => c.c === raw.c && c.h === raw.h && (c.from === raw.k || (c.to === 'cycle' && raw.k === 'klinker')) && inRings(c.rings, x, y));
       if (same) raw.k = same.to;
     }
     writeCell(`${OUT}/cells/${key}.json.gz`, older);
   }
   const same = (a: PavingFix, b: PavingFix) => a.cell === b.cell && a.class === b.class && a.level === b.level && a.at[0] === b.at[0] && a.at[1] === b.at[1];
-  const all = [...earlier.filter(e => !fixes.some(f => same(e, f)) && !READ_RED.some(p => p[0] === e.at[0] && p[1] === e.at[1])), ...fixes].sort((a, b) => (a.cell < b.cell ? -1 : a.cell > b.cell ? 1 : a.at[0] - b.at[0] || a.at[1] - b.at[1]));
+  const all = [...earlier.filter(e => !fixes.some(f => same(e, f)) && !(undone.some(u => u.cell === e.cell && u.class === e.class && inRings(u.rings, ...toLocal(e.at[1], e.at[0]))))), ...fixes].sort((a, b) => (a.cell < b.cell ? -1 : a.cell > b.cell ? 1 : a.at[0] - b.at[0] || a.at[1] - b.at[1]));
   writeFileSync(`${OUT}/paving-fixes.json`, `{"source":"Gemeente Amsterdam, Beheerobjecten openbare ruimte (verhardingen); photo PDOK","colourUnknown":${JSON.stringify({ polygons: open.polygons, m2: Math.round(open.m2) })},"fixes":[\n${all.map(f => JSON.stringify(f)).join(',\n')}\n]}\n`);
-  for (const to of ['klinker', 'asphalt', 'gravel']) for (const c of [...REGISTER_CLASSES, 'cycle', 'foot']) {
+  for (const to of ['klinker', 'asphalt', 'cycle', 'gravel']) for (const c of [...REGISTER_CLASSES, 'cycle', 'foot']) {
     const f = fixes.filter(x => x.to === to && x.class === c);
     if (!f.length) continue;
     console.log(`${c} to ${to}: ${f.length} polygons, ${f.reduce((t, x) => t + x.m2, 0)} m², ${new Set(f.map(x => x.street).filter(Boolean)).size} streets`);

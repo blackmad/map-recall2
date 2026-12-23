@@ -101,6 +101,18 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   528 red pieces, 72,000 m2, lie along them; of a random 48, 45 photos were readable and 40 show red. Kinkerstraat reads grey in low sun and is red: look at
   every piece before adding a street. Four streets are pinned in check:ground-spots.
 
+## Cycle paths wrongly made grey (2026-12-22)
+
+- The register calls some red cycle paths grey, and the photo test looked at one 20 m spot, under trees at the Cornelis Lelylaan. All 2,079 grey pieces over 60 m² were measured
+  again on PDOK's 10 cm photo, at up to six spots each: the share of sunlit pixels that are pink ((r-g)/light over 0.08 with g close to b; bare branches have g far over b).
+  Paths known to be red mostly score 0.4 to 0.95, grey ones 0. 53 candidates were looked at, 35 (10,300 m²) are plainly red: `scripts/own-ground/cycle-paths-read-red.json`.
+- 77 more pieces have one pink spot on an otherwise grey path: the path turns red near a junction. They stay grey, because a survey piece has one material.
+- **Red lanes the survey files as road:** 9,984 `carriage` pieces of asphalt under 5 m wide were measured the same way. 330 were pink and looked at: 222 (61,100 m²) are red asphalt, mostly the
+  strips along dyke roads, 23 of them cycle paths by the register. Their mesh is `cycle` now, their class stays `carriage`. The other 108 are red-brown brick streets the survey calls asphalt, and tram
+  beds: the same colour from above, so whole streets were judged by eye.
+- `check:ground-counters` on the 76 squares: wrong surface falls by 4,264 m2. 38 ceilings went up by hand (red 16, cut 10, mismatch 10, shard 1, steep 1): thin red slivers beside real lanes, and two paths
+  that are seen from above because the motorway deck over them is not drawn (52.421583,4.874031; it was counted as road while the path was grey).
+
 ## The land under flush verges, and grey cycle paths draped like red ones (2026-12-22)
 
 - `check:viaducts` failed at 13 viaducts on PR 601. Two causes, both in the drawing; no limit went up.
@@ -110,8 +122,8 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   Nieuwe Haagseweg and rail-5501 about 950 m2 of land and park no longer comes through; about 215 m2 of open ground drops more than that (up to 25 cm), not visible in a frame there. A park fill goes no
   further down than the land did round it (`landDrop`), or the land comes through the park (auto-subway-4240-3419, auto-rail-service-6385-2701). Tried instead: raising the
   flush pieces 4 cm, draping them tighter, and lowering the land by 6 or 15 cm; none brought the test viaducts back.
-- `check:ground-counters`: in the seven panel cells cuts fall by about 730 m2 and shards by 157 m2. Two `steep` ceilings go up by hand (-5_-3 by 16 m2, 2_-4 by 4): sloping paving the land lay over is
-  counted now that it is seen. In the two cells looked at, 98 % or more of the new steep area was that. The city's other cells still have to be counted.
+- `check:ground-counters`, whole city: layers showing through one another fall by 23,673 m2, shards by 5,770 m2, wrong surface by 2,259 m2. Steep paving rises by 1,012 m2: sloping
+  paving the land lay over is counted now that it is seen (in the two cells looked at, 98 % or more of the new area). 85 ceilings went up by hand, 60 of them steep, the others by 12 at most.
 - **Grey cycle paths.** The bounded drape and the pavement cut of `redDedupe` looked at the red mesh, so a path that turned grey by the paving register lost both
   and left twice the thin slivers (auto-rail-2096-734, auto-subway-1136-2455). They go by the class `cycle` now, whatever the colour.
 

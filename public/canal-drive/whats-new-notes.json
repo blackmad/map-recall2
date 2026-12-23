@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2026-12-22",
+      "title": "Red cycle lanes are red again",
+      "text": "Some red cycle paths and lanes were drawn as grey road, because the city's own maps have them wrong. All 12,000 larger grey paths and narrow road strips are now measured on a sharp aerial photo, and 257 of them are red again: the lanes along the dyke roads, both sides of the Rembrandtweg in Amstelveen, and the path along the Cornelis Lelylaan.",
+      "where": [
+        4.863109,
+        52.31006
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-red-lanes-amstelveen-before.jpg",
+          "alt": "A grey strip beside the street where the cycle path should be",
+          "caption": "Rembrandtweg, Amstelveen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              0.35,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-lanes-amstelveen-after.jpg",
+          "alt": "The same strip as a red cycle path",
+          "caption": "Rembrandtweg, Amstelveen — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-path-lelylaan-before.jpg",
+          "alt": "A grey cycle path beside the road, with a red one further on",
+          "caption": "Cornelis Lelylaan — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.48,
+              0.7,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-path-lelylaan-after.jpg",
+          "alt": "The same cycle path in red all the way",
+          "caption": "Cornelis Lelylaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
       "where": [
