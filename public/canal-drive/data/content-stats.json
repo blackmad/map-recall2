@@ -6,7 +6,7 @@
     "buildingsModelled": "1,300+",
     "landmarkModels": "910+",
     "kitBuildings": "13,000+",
-    "buildings3d": "350,000+",
+    "buildings3d": "340,000+",
     "placesToVisit": "430+",
     "factsToDiscover": "8,100+",
     "triviaFacts": "2,300+",
@@ -43,7 +43,7 @@
       ]
     },
     "buildings3d": {
-      "count": 350959,
+      "count": 349919,
       "note": "Every building in the 3D city: BAG footprints with 3DBAG heights, including the modelled ones.",
       "sources": [
         "public/data/extracts/amsterdam/building-tiles/index-z14.json"

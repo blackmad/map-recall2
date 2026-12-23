@@ -19,11 +19,21 @@ export function specRoomsOn(): boolean {
 }
 
 /**
- * Specs whose shop windows do not all land on a wall of their pand's footprint (the panorama wall line stands off or
- * across the BAG outline, or the pand has no building-tile footprint): they keep their opaque glass, since an open pane
- * with no room behind would show the wall through the frame. specRooms.test.ts recomputes the list from the tiles.
+ * Spec panes that land on no wall of their pand's footprint (the panorama wall line stands off or across the BAG outline, a
+ * sliver beside a door, or the pand has no building-tile footprint: 'all'): they keep their opaque glass, since an open
+ * pane with no room behind would show the wall through the frame. Numbered in the order the spec draws its shop windows.
+ * Until 2026-12-22 one such pane kept the whole front dead (De Aardige Pers: two slivers beside its door shut its two
+ * shop windows, note eccff7f9). specRooms.test.ts recomputes the list from the tiles.
  */
-export const SPEC_ROOMS_SKIP: ReadonlySet<string> = new Set(['balraj-67821', 'bistrot-des-alpes-82275', 'brut-de-mer-57580', 'de-aardige-pers-58278', 'full-moon-garden-74474', 'la-cacerola-71888', 'la-fucina-81789', 'mama-makan-43487', 'merza-45331', 'omg-burger-79311', 'ristorante-papa-carlo-82585', 'sababa-58581', 'salento-latino-78584', 'sham-87688']);
+export const SPEC_DEAD_PANES: Readonly<Record<string, 'all' | readonly number[]>> = {
+  'balraj-67821': 'all', 'bistrot-des-alpes-82275': [1], 'brut-de-mer-57580': 'all', 'de-aardige-pers-58278': [2, 3], 'full-moon-garden-74474': 'all', 'la-cacerola-71888': [0], 'la-fucina-81789': 'all', 'mama-makan-43487': [5],
+  'merza-45331': 'all', 'omg-burger-79311': [1], 'ristorante-papa-carlo-82585': 'all', 'sababa-58581': 'all', 'salento-latino-78584': 'all', 'sham-87688': 'all',
+};
+/** `opts.rooms` for a spec: which of its shop windows open (compileStorefront). */
+export function specOpenPanes(slug: string): boolean | ((pane: number) => boolean) {
+  const dead = SPEC_DEAD_PANES[slug];
+  return dead === undefined ? true : dead === 'all' ? false : k => !dead.includes(k);
+}
 
 /** A spec's open glass in its wall's frame: [x0, x1] metres along the wall from its start, [z0, z1] metres up. */
 export type SpecGlassRect = [number, number, number, number];

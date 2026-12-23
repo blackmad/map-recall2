@@ -230,7 +230,7 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
     return {bands: [[99, onLine(w, ZN, ZL) ? C.k55 : C.k47]], rows: ys.map(y => ({y, pitch: 2.6, w: 1.05, o: {...SASH(2), depth: 0.15}}))};
   };
 
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src: src as never,
     fronts: [fCanal],
     wall: C.k47,

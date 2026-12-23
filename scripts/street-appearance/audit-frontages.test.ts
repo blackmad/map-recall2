@@ -15,6 +15,7 @@ import test from 'node:test';
 // Re-recorded 2026-12-11 (round 44) after the shop lanes (71d88dfeee host pui paint, shop-interiors round 2) touched threeBuildingFeatures.ts and threeBuildingMesh.ts; frontages and profiles byte-identical, only the two admission input hashes and the manifest's survey hash moved.
 // Re-recorded 2026-12-17 (CI on main) after the 12-13/14 storefront and landmark merges moved the admission inputs; frontages and profiles byte-identical, only input hashes moved.
 // Re-recorded 2026-12-17 evening after the day's merges moved the admission inputs again; only input hashes moved.
+// Source hashes updated by hand 2026-12-22 after fill-bag-years.ts gave the facts tiles their missing building years; every cohort reproduces, so nothing was re-baked (a fresh bake would drop one house).
 // Re-recorded 2026-12-18 after the overnight ground/rail and sign-wall merges; only input hashes moved.
 // Re-recorded 2026-12-22 after the split outlines, the torn-down buildings and the opened passages (five building tiles); every cohort still reproduces, only their input hashes moved.
 // Re-recorded 2026-12-22 late after the measured heights of mapped outlines (scripts/settle-osm-pieces.ts); every cohort still reproduces, only the building tiles' hashes moved.

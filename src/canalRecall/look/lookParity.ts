@@ -27,6 +27,7 @@ import { BRICK_CELL_MEAN, LOOK_VARIANTS, cityTint, hexToRgb } from './palette.js
 import { litFacadeWallGain, srgbToLinear } from './sunny.js';
 import type { WallExposure } from './chunkWallExposure.js';
 import { createCityLook, createCityLookMaterial, createCityUniforms, paintSlotLayers } from './cityLook.js';
+import { fitWallHex } from './wallFit.js';
 import { faceNormal, lumaSpread, meanLuma, PARITY_FACES, type ParityFace, type ParityResult } from './lookParityMath.js';
 
 export { lumaSpread, PARITY_FACES };
@@ -183,7 +184,8 @@ export async function runLookParity(options: ParityOptions = {}): Promise<Parity
         const g = wallGeometry(normal, 1);
         const uv = g.getAttribute('uv') as THREE.BufferAttribute;
         for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * WALL_M / 5, uv.getY(i) * WALL_M / 3.2);
-        facadeAttributes(g, cityTint('brick', hex), plainLayer, wallShade(normal[0], normal[1]));
+        // The wall colour first goes through the brick fit (look/wallFit.ts), as threeBuildingFeatures.ts does for a generated wall nobody measured.
+        facadeAttributes(g, cityTint('brick', fitWallHex(hex)), plainLayer, wallShade(normal[0], normal[1]));
         const lit = pipeline === 'city-generic';
         const material = createCityLookMaterial(THREE, { lit, kind: 'chunk' }, createCityUniforms(THREE, {
           cells: { value: cityCells!.colour }, masks: { value: cityCells!.mask }, wallGain: { value: litFacadeWallGain(LOOK_VARIANTS.photo.litWallGain) } }));
