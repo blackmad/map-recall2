@@ -470,10 +470,10 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 
 ## New homepage and teaser video: what is left (P2, 2026-12-22) — HISTORY "Film a ride frame by frame"
 
-- **Homepage:** retake the shop picture after PR 648 (shops by trade); put four new silent loops on the media server and name them in `LOOPS` in
-  `landing.html`; use the shared classes of `css/ui.css` once that file is on main; retake "My progress" (`knowledge.webp`) in its new look.
-- **Teasers:** rough cuts of both exist. Left: David's remarks, the final film at full size, wide and upright, and four silent loops for
-  the homepage from the same shots.
+- **Homepage:** put the four silent loops (`npm run teaser:loops`; finished ones in `/mnt/project-files/homepage/final/loops/`) on the media server and
+  name them in `LOOPS` in `landing.html`; use the shared classes of `css/ui.css` once that file is on main; retake "My progress" (`knowledge.webp`).
+- **Teasers:** all four are cut (`/mnt/project-files/homepage/final/`: CD-ROM and "same corner, twice", wide and upright, 2026-12-23). Left: David's
+  remarks, and where to put them.
 
 ## Real playgrounds and children's farms (P2, 2026-12-22) — HISTORY "A real playground and a real children's farm"
 
