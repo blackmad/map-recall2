@@ -1,5 +1,29 @@
 # Canal Recall — what is built
 
+## Stair doors read on 2,900 more shops (2026-12-22)
+
+- Reads went from 1,462 to 4,362 shops: every shop with homes above it that a 2025 panorama shows well enough. 3,387 buildings now
+  draw the doors of a photo and 924 draw none, because the photo shows none; 1,645 still have the rule's guess, which was right on 53 % of the new reads.
+- The new reads showed two doors that were dropped. A front of 4 to 5 m with a door at each end kept one, because the leaf (0.95 m)
+  and the least glass (1.4 m) did not fit twice: `layHomeDoors` now falls back to 0.8 m leaves and a metre of glass. A row of
+  red-light windows never took a home's door at all: the row now gives way and the door stands in the wall beside it, with fewer windows.
+- `check:home-doors` over the city: 143 of 5,924 not drawn (was 198 of 6,580), none covered, none under 0.7 m.
+
+## Stair doors that were dropped, and 1,438 more shops read (2026-12-22)
+
+David on Ceintuurbaan 117 and 137: the front is "still cutting into the door", and the store "should go the whole length of
+the building". Those two are hand-made blocks, whose open bays had a brick pier over the door frame (being fixed with the
+block kit). The same count over every generated house: no door covered, but 373 of 6,663 not drawn at all.
+
+- Why they were dropped: a corner shop's second wall never took its doors (126; Kaldi on Van Woustraat), a door that
+  touched the one before it or left the shop too little glass was skipped (152), and walls over 30 m drew none (52).
+  `layHomeDoors` now moves a door by at most 1.8 m to where it fits, lets the front give way in a narrow strip, and hands
+  the second wall its own. 198 of 6,580 are left. A front and a door never share a strip of wall (4,000 random fronts in the test).
+- Reads went from 24 shops to 1,462 on 25 streets. 86 % have a home door, so a full-width front would be the worse guess;
+  but the guessed end is right on 54 %. Photos also gave steps, open porches and stairs, arches, leaf colours.
+- A stair at a party wall shows in both neighbours' photos and was drawn twice: `sameDoors` keeps one (35), three more by hand.
+- `npm run check:home-doors` counts missing, covered and sliver doors on a tile of De Pijp; the city's count is in its ledger.
+
 ## Map Quest, My progress, Buildings and What's New in the ride's look (2026-12-22)
 
 Same rules as `css/ui.css`: sentence case, Barlow for titles, one flat copper button, 6 px controls and 10 px cards. What's New had its own palette
@@ -937,8 +961,8 @@ the homes' door in the front, 22 at an end; about 6,000 of 11,469 shop buildings
   up to it; the front takes a leftover of 2.4 m or less beside it; a door past the front stands in the wall (Wax Bar's
   neighbour, number 57). `spanDoors.ts` keeps its 159 houses. The plain part window (`wholeColumnPieces`) is still
   what stands beside a front whose building has no homes, or a wider leftover.
-- BAG says that there is a door, not at which end: the rule is right on 8 of 12, so reads win
-  (`data/retail-ground/home-door-reads.json`, 24 buildings).
+- BAG says that there is a door, not at which end, so reads win (`data/retail-ground/home-door-reads.json`). The rule was
+  first put at 8 of 12 right; over 491 later reads it is 54 %.
 - City-wide after David's yes on five shops beside their photos: 6,855 doors on 6,009 buildings. Custom models (636), blocks with shared stairs
   or too short a front (551) and spans (165) keep what they had.
 - A door in the wall overlapping the neighbour's painted shop cell dropped that cell's lit room (57-H): `clearOfDoors` narrows the glass instead.
