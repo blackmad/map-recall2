@@ -880,7 +880,7 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   colour by an untraced path: 0362100001060419, w266944042, w1430202039, w1464936589, 0363100012131438,
   0363100012185528); measured post-war walls sit on a darker exposure scale than the swatches, so they cannot become
   weights yet. Census: `scripts/look/wall-finish-census.ts` (in-game counts first; `scripts/look/modelCovered.ts`).
-- **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): 2,551 plain walls on custom models are not yet compared with a photo. Next: the
+- **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): 2,549 plain walls on custom models are not yet compared with a photo. Next: the
   large ordinary buildings left in `held-installs.json` (halls and car parks need their own wall type, not the window grid); polderweg-3's openings
   land out of sight; pand-137174's tower has no intent. pand-094874 (De Boelelaan, 52.3343, 4.8838) looks demolished on the 2025 photos.
   Shop-street blocks that wait for the install gate, all on older faults: utrechtse-48-76 (black brick over roof tile on the gables of 169207 and

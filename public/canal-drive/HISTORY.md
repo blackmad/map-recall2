@@ -8,10 +8,13 @@
 - The Rooseveltlaan's open stair was cut in two by a pier at the seam of two houses: its openings now run on (`across`).
 - **Cause 2, the Harmoniehof's faults in sister blocks:** the bay facets and the windows on seams (below) are now on by default in
   `harmoniehof-flats-builder.ts`: the Diamantbuurt, Van Epen's, Vorkink's and Peters' blocks.
+- **Cause 3, openings a few centimetres out of their wall:** the kit dropped a door or window whole when its foot stood under the wall's foot (3DBAG's
+  uneven ground) or its top poked past the wall's top. `trimToWall()` now trims it: at most 0.5 m off the foot, 0.3 m off the top. 28 blocks changed.
+  Most of the 7,000 openings that fall away are courtyard templates that run on past their wall, and leave nothing blank.
 - **From photos:** 14 more blocks laid out by crop got `<id>-wall-windows.json`, and so did Blankenstraat 15, the houses at the Nassaukerk and Muiderkerk,
   the Olympic Stadium's band over the entrance, the Van Gogh Museum's strip and Kinkerstraat 65-87. 9 walls were written down as really blank.
 - **Check repaired:** the sticker audit read some set-in windows as standing 0.16 m proud where a wall has both facings in one plane, by rounding
-  (`nearerSide()`, `windowGridAudit.ts`, tested). The limits only fell.
+  (`isBackOf()`, `windowGridAudit.ts`, tested). The limits only fell.
 - **Budgets:** diamantbuurt-amsteldijk 41,000 triangles, olympisch-stadion 515 KB. `diamantbuurt-granaatstraat` keeps the capped far copy.
 - **Not done:** Het Sieraad's bay, the ground glass of Rinus Michelslaan 1 and the Noorderparkbad: photographed windows there fail the openings check.
 

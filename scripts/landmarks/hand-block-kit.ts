@@ -92,7 +92,8 @@ export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: 
   facing?: number;
   /** Measured openings crossing a band line are cut through every band face they cross (`facesCrossed`, lane
    * model-fixes-20261212; before, they were dropped without a word). `false` keeps the old drop for a front whose newly cut
-   * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut. */
+   * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut.
+   * `false` also leaves an opening that sticks out of its wall undrawn instead of trimming it (`trimToWall`). */
   bandCut?: boolean};
 export type Src = {surfaces: Surface[]; nativeRing: number[][]};
 
@@ -397,7 +398,19 @@ export function facesCrossed<Fc extends {y0: number; y1: number}>(faceAt: (y: nu
   }
   return out;
 }
-function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, win: Win, defaults: OpenOpts, straddle = false): boolean {
+/**
+ * An opening trimmed to the wall it stands in: its foot rises to 5 cm over the face's foot (3DBAG's uneven ground lifts a wall's foot
+ * over a door's, or a band line falls just under a sill) and its top comes down to 5 cm under the wall's top. At most 0.5 m off the
+ * foot, 0.3 m off the top and 30 % of its height goes; an opening further out is no part of this wall and stays as it was, for `cut` to refuse. Until
+ * 2026-12-23 every such door and window was dropped without a word. Pure.
+ */
+export function trimToWall(y: [number, number], foot: number, top: number): [number, number] {
+  const room = Math.min(0.5, 0.3 * (y[1] - y[0])), lo = Math.max(y[0], foot + 0.05), hi = Math.min(y[1], top - 0.05);
+  return lo - y[0] + (y[1] - hi) <= room + 1e-6 && y[1] - hi <= 0.3 + 1e-6 ? [lo, hi] : y;
+}
+function cut(b: BuildingTools, faceAt: (y: number) => Face, t: number, asked: Win, defaults: OpenOpts, straddle = false): boolean {
+  const fitted = !straddle ? asked.y : trimToWall(asked.y, faceAt(asked.y[0] + 0.01).y0, asked.gable ? Infinity : faceAt(Infinity).y1);
+  const win = fitted[0] === asked.y[0] && fitted[1] === asked.y[1] ? asked : {...asked, y: fitted};
   const F = faceAt(win.y[0] + 0.01), w = win.w, edge = win.head || win.across ? -1e-6 : 0.05;
   if (win.y[0] < F.y0 + 0.05 - 1e-6 || t - w / 2 < edge || t + w / 2 > F.len - edge) return false;
   // an opening over its foot face's top: a gable window (the gable carries the rest), a measured opening crossing a band line

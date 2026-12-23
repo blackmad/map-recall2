@@ -1065,7 +1065,7 @@ test('houseShells steps: a lower bay over part of the front, its own roof, step 
 
 // ---- a window across a gable foot (lane mon-gable-cut-20261211) ---------------------------------------------------------
 import {cutGable, gableWall} from './shell-gable-fit';
-import {notchShellRing, wallInfo} from './hand-block-kit';
+import {notchShellRing, trimToWall, wallInfo} from './hand-block-kit';
 
 test('cutGable: an opening reaching the foot notches it, one above the foot is a hole, one below the foot cuts nothing', () => {
   const tri: P2[] = [[0, 6], [6, 6], [3, 9]];
@@ -1470,4 +1470,13 @@ test('wallInfo: extra vertices along a level top leave the wall a rectangle; a s
   const slope = wall([[0, 9.2, 0], [0, 0, 0], [6.87, 0, 0], [6.87, 7, 0], [3.44, 8.1, 0]]);
   assert.equal(wallInfo({surfaces: [flat], nativeRing: []}, flat, 0)!.rect, true);
   assert.equal(wallInfo({surfaces: [slope], nativeRing: []}, slope, 0)!.rect, false);
+});
+
+test('trimToWall: a door or window a few centimetres out of its wall is trimmed, one further out is left for the cut to refuse', () => {
+  const near = (a: number[], b: number[]) => a.forEach((v, k) => assert.ok(Math.abs(v - b[k]) < 1e-9, `${a} is not ${b}`));
+  near(trimToWall([0.32, 2.4], 0.3, 13), [0.35, 2.4]);
+  near(trimToWall([10.1, 11.8], 0, 11.8), [10.1, 11.75]);
+  near(trimToWall([1, 2.5], 0, 13), [1, 2.5]);
+  near(trimToWall([0.1, 2.3], 1.4, 13), [0.1, 2.3]);
+  near(trimToWall([9.3, 10.8], 0, 10), [9.3, 10.8]);
 });
