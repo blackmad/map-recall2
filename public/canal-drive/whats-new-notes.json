@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "No more blank walls in front of houses and shops",
+      "text": "Sometimes, mostly on a phone, a plain beige wall stood in front of a whole block of real houses, with only the shop signs and benches sticking out. It was the simple version of the city meant for far away, loaded twice at the start: one copy was put away, the other was forgotten and stayed for the whole ride. Each part is now loaded once, everywhere in the city.",
+      "where": [
+        4.891129,
+        52.374181
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-blank-wall-before.jpg",
+          "alt": "A coffee shop's sign on a blank beige wall without windows",
+          "caption": "Nieuwezijds Voorburgwal on a phone: Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-blank-wall-after.jpg",
+          "alt": "The same shop with its windows, door and brick upper floors",
+          "caption": "The same spot: After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "No two market stalls alike, side by side",
       "text": "The Albert Cuyp sold six kinds of things, often the same at one stall after another. It now has 25 trades, read off photos of a real market day: nuts, olives, stroopwafels, spices, socks, phone cases, suitcases, a coffee cart. Common stalls come in two or three versions, some traders sell from a trailer or a tent, and in every market but the book market a stall never stands beside one of its own trade.",
       "where": [
