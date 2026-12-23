@@ -1,0 +1,222 @@
+{
+ "schemaVersion": 1,
+ "kind": "large",
+ "id": "stadsloket-west",
+ "pandId": "0363100012118358",
+ "address": "Stadsloket West, Bos en Lommerplein 250, Amsterdam (2003; shops, housing and the stadsdeel office in one pand)",
+ "sources": [
+  {
+   "id": "pano-2022-01-25-w03-163L",
+   "kind": "street-panorama",
+   "capturedAt": "2022-01-25",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002439_pano_0001_000018/",
+   "image": "source-data://pand-reference-walls/0363100012118358/w03-163L.jpg",
+   "sha256": "5d9d9cc1fc99747749016d6af2340ecd04ffb8993ce7e7c626d70d272b3326de",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2021-09-23-w01-285",
+   "kind": "street-panorama",
+   "capturedAt": "2021-09-23",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002324_pano_0006_001423/",
+   "image": "source-data://pand-reference-walls/0363100012118358/w01-285.jpg",
+   "sha256": "f39570bd84d5bbecd736133100a34421baf6c0310e18d965745a87d793731f4e",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2021-09-23-w11-285",
+   "kind": "street-panorama",
+   "capturedAt": "2021-09-23",
+   "image": "source-data://pand-reference-walls/0363100012118358/w11-285.jpg",
+   "sha256": "982b13ae5e4beb456028191b53d34cde1951abd8825d6058b3f912dbf06e3adc",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2024-12-23-w04-285L",
+   "kind": "street-panorama",
+   "capturedAt": "2024-12-23",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-12-23_09-14-39_09420/",
+   "image": "source-data://pand-reference-walls/0363100012118358/w04-285L.jpg",
+   "sha256": "88e5e2ffe4ea0457fc2296db08177c8c55dd18027a039b44ecf7b8cf08f91bd0",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "walls": [
+  {
+   "wallSurfaces": [
+    35,
+    153
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 5,
+   "baysPerStorey": 8,
+   "ground": "plinth-shopfronts",
+   "windows": "plain",
+   "balconies": {
+    "storeys": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "rail": "bars"
+   },
+   "crosses": {
+    "count": 3,
+    "size": "medium",
+    "colour": "#e4202a",
+    "side": "left"
+   },
+   "palette": {
+    "frame": "#7d8286"
+   },
+   "hand": [
+    "system",
+    "baysPerStorey"
+   ]
+  },
+  {
+   "wallSurfaces": [
+    31,
+    32,
+    45
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 6,
+   "baysPerStorey": 4,
+   "ground": "plinth-shopfronts",
+   "windows": "plain",
+   "balconies": {
+    "storeys": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "rail": "bars",
+    "windows": true,
+    "run": true
+   },
+   "palette": {
+    "frame": "#7d8286",
+    "brick": "#574d4d"
+   },
+   "hand": [
+    "system",
+    "baysPerStorey",
+    "windowShape",
+    "balconies.windows",
+    "balconies.run"
+   ],
+   "windowShape": {
+    "w": 0.6,
+    "h": 0.55,
+    "sill": 0.15
+   }
+  },
+  {
+   "wallSurfaces": [
+    6,
+    9
+   ],
+   "system": "curtain-wall",
+   "storeys": 6,
+   "ground": "mesh-plinth",
+   "palette": {
+    "frame": "#6a2a2f"
+   },
+   "baysPerStorey": 20,
+   "hand": [
+    "palette",
+    "windowShape",
+    "system",
+    "baysPerStorey",
+    "spandrels",
+    "groundFactor"
+   ],
+   "spandrels": {
+    "sill": 0.27,
+    "head": 0.15,
+    "colour": "#5c555a"
+   },
+   "groundFactor": 1.6
+  },
+  {
+   "wallSurfaces": [
+    15,
+    16,
+    23
+   ],
+   "system": "curtain-wall",
+   "storeys": 6,
+   "ground": "mesh-plinth",
+   "palette": {
+    "frame": "#6a2a2f"
+   },
+   "baysPerStorey": 20,
+   "hand": [
+    "palette",
+    "windowShape",
+    "system",
+    "baysPerStorey",
+    "spandrels"
+   ],
+   "spandrels": {
+    "sill": 0.27,
+    "head": 0.15,
+    "colour": "#5c555a"
+   }
+  },
+  {
+   "wallSurfaces": [
+    72,
+    142,
+    143
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 5,
+   "baysPerStorey": 14,
+   "ground": "system",
+   "windows": "plain",
+   "frames": false,
+   "hand": [
+    "system",
+    "baysPerStorey"
+   ]
+  }
+ ],
+ "otherWalls": "blank",
+ "closedBands": true,
+ "roof": {
+  "material": "bitumen",
+  "flatHex": "#87898d",
+  "pitchedHex": "#87898d"
+ },
+ "palette": {
+  "brick": "#4e4540",
+  "frame": "#8a2a2e",
+  "door": "#3a3d40",
+  "stone": "#bdb6a8",
+  "wallMaterial": "stucco"
+ },
+ "notes": [
+  "Pand 0363100012118358 (2003, 157 LoD2.2 surfaces, roof max 31.1 m) at Bos en Lommerplein 250; the match step marked it 'no-panorama' because its primary-wall pick had none, but all-walls.ts finds 2021-09-22/23 panoramas for the south, west and a second west wall (the east wall has no candidates). The whole pand is modelled: a dark-brown brick block of shops and housing with the stadsdeel office wing on the west.",
+  "South front (surfaces 35/153 and 31/32/45, 2021-09-23 panorama w03-163, sharp): dark brown brick, four storeys of balcony galleries with fine steel bar rails over a shop plinth (cream timber-clad fascias: MANZARAM, FEBO), a taller block at the right with deep loggias, and at the far left edge the red vertical stack of the three St Andrew's crosses on a pylon. West front (surfaces 6/9, w01-285, the A10 side, 65 m): a five-storey red-framed window wall with a rhythm of dark perforated screens in front of the glazing, over a dark mesh plinth.",
+  "Signature: the three crosses MODELLED (kit component crosses, red, at the left end of the south front); balcony galleries with bar rails MODELLED (balconies storeys 1 to 4, bars); shop plinth MODELLED (plinth-shopfronts; shop signs MANZARAM / FEBO SKIPPED: temporary tenants); the red-framed west window wall SIMPLIFIED (kit curtain wall with maroon frames, 36 bays; the perforated sun screens SKIPPED: too-small and temporary-looking panels 0.2 m proud); the left-edge crosses stand on a free pylon in the photograph, here on the wall; the stadsloket entrance is not identifiable in the panoramas (no sign legible): SKIPPED not-visible; the east wall (72/142/143, no panorama) carries an INFERRED plain window grid so it is not a blank slab.",
+  "The second west wall (surfaces 15/16/23, 2021-09-22 w04-285) is hidden behind a concrete ramp wall in its panorama; the red-framed storeys visible above it are the same facade as surfaces 6/9, so it carries the same curtain-wall group (INFERRED below the visible storeys). Both curtain walls use 20 bays per storey to fit the 12k budget (real pitch is finer).",
+  "layeredKit (2026-10-14): a layered curtain wall is one glass skin and cannot carry a blank ground, so the two west curtain-wall groups glazed the ground storey for one install; they now carry ground \"mesh-plinth\": the glass skin with a closed dark panel over the ground storey, as the photo's dark mesh plinth (SIMPLIFIED: the mesh is a flat dark panel, no perforation).",
+  "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 1, 2, 3 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #603c38 not used (not darker than the wall #574d4d by 10 L*, or tinted): kit glass kept.",
+  "Refit 2026-10-25 (issue #59): walls[1] 4 bays of wide punched windows (photo 4 columns, 37-42 % glass) behind front-wide galleries on storeys 1-4 (new kit balconies.run: the balconies stand on the window row and join across the bays). walls[2] and walls[3] keep the red-framed curtain grid with grey spandrel panels (sill 0.27, head 0.15, #5c555a, photo storeys 56-73 % glass) instead of full glass, walls[2] over a 1.6x mesh plinth. Gate reads: walls[1] storey 2 reads 4 % glass in the photo (dark reflections) and the model mask counts the joined balcony run as one 24 m ribbon. walls[2] the photo counts every thin red mullion (82) where the grid draws 20 bays, storey 1 behind the road sign and plinth top. walls[3] the w04-285L crop is covered below storey 4 by a dark foreground mass.",
+  "roof.flatHex #87898d: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5383: slot slate, rgb 140/140/140, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
+  "roof.pitchedHex #87898d: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5383: slot slate, rgb 140/140/140, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+ ],
+ "layeredKit": true,
+ "measured": {
+  "date": "2026-10-14",
+  "groups": [
+   1,
+   2,
+   3
+  ]
+ }
+}

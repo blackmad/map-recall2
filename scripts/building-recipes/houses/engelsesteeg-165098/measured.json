@@ -1,32 +1,33 @@
 {
  "id": "engelsesteeg-165098",
  "pandId": "0363100012165098",
- "date": "2026-10-14",
+ "date": "2026-12-22",
  "method": "measureFacade.ts (k=4 clusters on smoothed normalised Lab + texture, wall = clusters enriched in the floor zones, mixed edge cells by nearest pure colour, light-trim exposure normalisation, autocorrelated bay/storey rhythm, colour split along u) on all-walls.ts --archive crops paired by cropToPanel.ts; likeness.ts against the model elevation",
  "groups": [
   {
    "group": 0,
    "panel": 69,
-   "verdict": "NO EVIDENCE",
+   "verdict": "FAIL",
    "reasons": [
-    "foliage 26 % > 25 %"
+    "wall dL +0.13"
    ],
    "crop": {
     "ref": "source-data://pand-reference-walls/0363100012165098/w02-272.jpg",
-    "sha256": "b1a23ed2a006a8d4668816ada5949d29b91a4a0f84c9fb7fa40d40e42dd4f420",
-    "panoId": "b_20250109_1300_Track03_Sphere_00072",
-    "capturedAt": "2025-01-09",
-    "obliquityDeg": 0.3,
-    "cameraDistM": 9.9
+    "sha256": "158675e9b2f3457692987b10934ef2662a86c8bfee32bd945da997b69f236689",
+    "panoId": "recording_2025-06-16_03-46-32_01081",
+    "capturedAt": "2025-06-16",
+    "obliquityDeg": 6.1,
+    "cameraDistM": 10
    },
    "pieces": [
     {
      "tag": "w02-272",
      "ref": "source-data://pand-reference-walls/0363100012165098/w02-272.jpg",
-     "sha256": "b1a23ed2a006a8d4668816ada5949d29b91a4a0f84c9fb7fa40d40e42dd4f420",
-     "capturedAt": "2025-01-09",
+     "sha256": "158675e9b2f3457692987b10934ef2662a86c8bfee32bd945da997b69f236689",
+     "capturedAt": "2025-06-16",
      "u0": 0,
-     "u1": 32.988
+     "u1": 32.988,
+     "streetShiftM": -0.723
     }
    ],
    "coverage": 1,
@@ -40,7 +41,7 @@
     ],
     "shift": {
      "uM": 0.5,
-     "vM": -0.1
+     "vM": 0.2
     },
     "box": {
      "u0": -27.718,
@@ -52,129 +53,246 @@
    "likeness": {
     "shift": {
      "uM": 0.5,
-     "vM": -0.1
+     "vM": 0.2
     },
-    "iou": 0.32,
+    "iou": 0.188,
     "wall": {
-     "photo": "#866343",
-     "photoRaw": "#9a754d",
+     "photo": "#515a6c",
+     "photoRaw": "#616b80",
      "model": "#b76b47",
      "modelToday": "#b76b47",
      "photoFamily": "brick",
      "modelFamily": "brick",
-     "photoMaterial": "brick-red-brown",
+     "photoMaterial": "brick-grey",
      "modelMaterial": "brick-red",
-     "dL": 0.104,
-     "dHue": -9.4,
-     "pass": true
+     "dL": 0.127,
+     "dHue": 159.3,
+     "pass": false
     },
     "glass": {
-     "photo": "#3d392c",
+     "photo": null,
      "model": "#586a75"
     },
     "glazing": {
      "photo": [
       null,
-      0.616,
-      0.46,
-      0.516,
-      0.429,
+      0.3,
+      0.293,
+      0.293,
+      0.198,
       null
      ],
      "model": [
       null,
-      0.314,
-      0.296,
-      0.322,
-      0.371,
+      0.256,
+      0.248,
+      0.256,
+      0.257,
       null
      ],
-     "photoMean": 0.509,
-     "modelMean": 0.35,
-     "maxDiff": 0.302,
-     "meanDiff": 0.159,
-     "pass": false
+     "photoMean": 0.262,
+     "modelMean": 0.242,
+     "maxDiff": 0.059,
+     "meanDiff": 0.02,
+     "pass": true
     },
     "columns": {
-     "photo": 9,
+     "photo": 8,
      "model": 9,
+     "windows": {
+      "photo": 8,
+      "model": 9
+     },
      "pass": true
+    },
+    "photoGrid": {
+     "pitchM": 4.033,
+     "window": {
+      "w": 0.5,
+      "h": 0.55,
+      "sill": 0.2,
+      "aspect": 0.82,
+      "shape": "square"
+     }
     },
     "shape": {
      "photo": "square",
      "model": "square",
      "pass": true
     },
+    "openings": {
+     "photo": {
+      "count": 7,
+      "mix": {
+       "tall": 0.778,
+       "square": 0.222,
+       "wide": 0
+      },
+      "widthP50": 1.3,
+      "widthP90": 2.2,
+      "measured": 18
+     },
+     "model": {
+      "count": 8,
+      "mix": {
+       "tall": 0,
+       "square": 1,
+       "wide": 0
+      },
+      "widthP50": 1.7,
+      "widthP90": 1.7,
+      "measured": 32
+     },
+     "countPass": true,
+     "mixTv": 0.778,
+     "mixPass": false,
+     "widthPass": true,
+     "rowMismatch": [],
+     "reasons": [
+      "opening shapes tall/square/wide 0/100/0 vs photo 78/22/0 %"
+     ],
+     "sequenceMatch": false
+    },
     "classes": {
      "photo": "punched",
      "model": "punched"
     },
     "ground": {
-     "photo": 0.773,
-     "model": 0.98
+     "photo": 0.023,
+     "model": 0.359
     },
     "evidence": {
-     "usable": 0.731,
-     "foliage": 0.259,
-     "washedOut": 0.063,
-     "obliquityDeg": 0.3,
-     "cameraDistM": 9.9,
+     "usable": 0.768,
+     "foliage": 0.013,
+     "washedOut": 0.096,
+     "obliquityDeg": 6.1,
+     "cameraDistM": 10,
      "widthM": 32.99,
-     "abstain": [
-      "foliage 26 % > 25 %"
-     ]
+     "abstain": []
     }
    },
    "measured": {
-    "wall": "#866343",
-    "wallRaw": "#9a754d",
-    "glass": "#3d392c",
-    "trim": "#90979d",
-    "glazing": 0.513,
+    "wall": "#515a6c",
+    "wallRaw": "#616b80",
+    "glass": null,
+    "trim": "#9bcad0",
+    "glazing": 0.256,
     "storeyGlazing": [
      null,
-     0.612,
-     0.469,
-     0.504,
-     0.447,
+     0.287,
+     0.281,
+     0.305,
+     0.196,
      null
     ],
-    "ground": 0.763,
-    "bays": 9,
-    "pitchM": 3.825,
-    "storeyM": null,
+    "ground": 0.027,
+    "bays": 8,
+    "pitchM": 4.124,
+    "storeyM": 5.49,
     "window": {
-     "w": 0.6,
-     "h": 0.7,
-     "sill": 0.2,
-     "aspect": 0.91,
-     "shape": "square"
+     "w": 0.55,
+     "h": 0.5,
+     "sill": 0.25,
+     "aspect": 0.66,
+     "shape": "wide"
     },
     "frontClass": "punched",
     "normalisation": {
      "method": "light-trim p97 of neutral cells -> 215/255 when >= 25 L* above the median cell, else raw (gain 0.75..1.45, white balance +-8 %)",
      "ref": [
-      247,
-      254,
-      248
+      255,
+      255,
+      255
      ],
-     "gain": 0.862,
+     "gain": 0.843,
      "wb": [
-      1.011,
-      0.984,
-      1.006
+      1,
+      1,
+      1
      ]
     },
-    "usable": 0.69,
-    "foliage": 0.259,
-    "washedOut": 0.063,
-    "split": null
+    "usable": 0.744,
+    "foliage": 0.013,
+    "washedOut": 0.096,
+    "lightBands": [],
+    "split": {
+     "at": 0.805,
+     "left": "#525d71",
+     "right": "#68879e",
+     "dE": 15.9
+    },
+    "rowJoints": [
+     {
+      "from": 0,
+      "to": 0.744,
+      "hex": "#545e73"
+     },
+     {
+      "from": 0.744,
+      "to": 0.867,
+      "hex": "#8cb3d0"
+     },
+     {
+      "from": 0.867,
+      "to": 1,
+      "hex": "#64849c"
+     }
+    ],
+    "rowBands": {
+     "judged": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "ribbons": []
+    },
+    "lightRuns": [
+     {
+      "storey": 1,
+      "from": 0.326,
+      "to": 0.477
+     },
+     {
+      "storey": 1,
+      "from": 0.629,
+      "to": 0.864
+     },
+     {
+      "storey": 2,
+      "from": 0.712,
+      "to": 0.993
+     },
+     {
+      "storey": 3,
+      "from": 0.243,
+      "to": 0.341
+     },
+     {
+      "storey": 3,
+      "from": 0.667,
+      "to": 0.993
+     },
+     {
+      "storey": 4,
+      "from": 0.243,
+      "to": 0.333
+     },
+     {
+      "storey": 4,
+      "from": 0.758,
+      "to": 0.993
+     },
+     {
+      "storey": 5,
+      "from": 0,
+      "to": 0.993
+     }
+    ]
    },
    "gaps": {
     "kit": [],
-    "evidence": [
-     "no evidence: foliage 26 % > 25 %"
-    ]
+    "evidence": []
    }
   },
   {
@@ -182,24 +300,27 @@
    "panel": 149,
    "verdict": "FAIL",
    "reasons": [
-    "glazing storey band off by 0.17"
+    "glazing storey band off by 0.37 mean 0.26 vs photo 0.41",
+    "storey 5: widest opening 1.1 m vs photo 11.7 m (a ribbon against windows)",
+    "wall family unresolved (#50524e is dark and neutral, brick courses not resolved): lightness and hue judged only"
    ],
    "crop": {
     "ref": "source-data://pand-reference-walls/0363100012165098/w01-154L.jpg",
-    "sha256": "58bcd33ae63567b0f5ee82dd25b94e2c3603aadc65330330ba342464edaa0824",
-    "panoId": "TMX7316010203-002033_pano_0000_000493",
-    "capturedAt": "2021-03-08",
-    "obliquityDeg": 1.1,
-    "cameraDistM": 9.5
+    "sha256": "cc1310a953516857336f1dcb274af3f085cf611b292075502eb07ae214d79fa2",
+    "panoId": "b_20250109_1300_Track01_Sphere_00116",
+    "capturedAt": "2025-01-09",
+    "obliquityDeg": 15.2,
+    "cameraDistM": 8.9
    },
    "pieces": [
     {
      "tag": "w01-154L",
      "ref": "source-data://pand-reference-walls/0363100012165098/w01-154L.jpg",
-     "sha256": "58bcd33ae63567b0f5ee82dd25b94e2c3603aadc65330330ba342464edaa0824",
-     "capturedAt": "2021-03-08",
+     "sha256": "cc1310a953516857336f1dcb274af3f085cf611b292075502eb07ae214d79fa2",
+     "capturedAt": "2025-01-09",
      "u0": 0,
-     "u1": 21.899
+     "u1": 21.899,
+     "streetShiftM": -0.554
     }
    ],
    "coverage": 1,
@@ -212,8 +333,8 @@
      30.215
     ],
     "shift": {
-     "uM": 0.5,
-     "vM": 0.1
+     "uM": -0.1,
+     "vM": 0
     },
     "box": {
      "u0": 0,
@@ -224,297 +345,234 @@
    },
    "likeness": {
     "shift": {
-     "uM": 0.5,
-     "vM": 0.1
+     "uM": -0.1,
+     "vM": 0
     },
-    "iou": 0.232,
+    "iou": 0.197,
     "wall": {
-     "photo": "#6e6256",
-     "photoRaw": "#827265",
+     "photo": "#50524e",
+     "photoRaw": "#3f4746",
      "model": "#6e6256",
      "modelToday": "#6e6256",
-     "photoFamily": "brick",
+     "photoFamily": "unresolved",
      "modelFamily": "brick",
-     "photoMaterial": "brick-grey",
+     "photoMaterial": "painted-black",
      "modelMaterial": "brick-grey",
-     "dL": 0,
-     "dHue": 0,
+     "dL": 0.071,
+     "dHue": null,
      "pass": true
     },
     "glass": {
-     "photo": "#292830",
+     "photo": "#505859",
      "model": "#292830"
     },
     "glazing": {
      "photo": [
       null,
-      0.427,
-      0.25,
-      0.195,
-      0.142,
-      0.122,
+      0.389,
+      0.333,
+      0.302,
+      0.458,
+      0.553,
       null
      ],
      "model": [
       null,
-      0.259,
-      0.269,
-      0.259,
-      0.259,
-      0.242,
+      0.433,
+      0.333,
+      0.206,
+      0.206,
+      0.186,
       null
      ],
-     "photoMean": 0.23,
-     "modelMean": 0.244,
-     "maxDiff": 0.168,
-     "meanDiff": 0.014,
+     "photoMean": 0.409,
+     "modelMean": 0.258,
+     "maxDiff": 0.367,
+     "meanDiff": 0.151,
      "pass": false
     },
     "columns": {
-     "photo": 8,
+     "photo": null,
      "model": 8,
-     "pass": true
+     "windows": {
+      "photo": null,
+      "model": 8
+     },
+     "pass": null
+    },
+    "photoGrid": {
+     "pitchM": null,
+     "window": null
     },
     "shape": {
-     "photo": "square",
-     "model": "square",
-     "pass": true
+     "photo": null,
+     "model": "tall",
+     "pass": null
+    },
+    "openings": {
+     "photo": {
+      "count": 5,
+      "mix": {
+       "tall": 0.5,
+       "square": 0.35,
+       "wide": 0.15
+      },
+      "widthP50": 1.5,
+      "widthP90": 3.6,
+      "measured": 20
+     },
+     "model": {
+      "count": 8,
+      "mix": {
+       "tall": 0.718,
+       "square": 0.282,
+       "wide": 0
+      },
+      "widthP50": 1.1,
+      "widthP90": 1.5,
+      "measured": 39
+     },
+     "countPass": false,
+     "mixTv": 0.218,
+     "mixPass": true,
+     "widthPass": false,
+     "rowMismatch": [
+      {
+       "storey": 5,
+       "photoMaxM": 11.7,
+       "modelMaxM": 1.1
+      }
+     ],
+     "reasons": [
+      "storey 5: widest opening 1.1 m vs photo 11.7 m (a ribbon against windows)",
+      "openings per storey 8 vs photo 5",
+      "opening widths p50/p90 1.1/1.5 m vs photo 1.5/3.6 m"
+     ],
+     "sequenceMatch": false
     },
     "classes": {
      "photo": "punched",
      "model": "punched"
     },
     "ground": {
-     "photo": 0.402,
-     "model": 0.29
+     "photo": 0.169,
+     "model": 0.274
     },
     "evidence": {
-     "usable": 0.887,
-     "foliage": 0.068,
-     "washedOut": 0.117,
-     "obliquityDeg": 1.1,
-     "cameraDistM": 9.5,
+     "usable": 0.905,
+     "foliage": 0.098,
+     "washedOut": 0.051,
+     "obliquityDeg": 15.2,
+     "cameraDistM": 8.9,
      "widthM": 21.9,
      "abstain": []
     }
    },
    "measured": {
-    "wall": "#6e6256",
-    "wallRaw": "#827265",
-    "glass": "#292830",
-    "trim": "#a6a8a5",
-    "glazing": 0.23,
+    "wall": "#50524e",
+    "wallRaw": "#3f4746",
+    "glass": "#505859",
+    "trim": "#7d868a",
+    "glazing": 0.418,
     "storeyGlazing": [
      null,
-     0.432,
-     0.256,
-     0.194,
-     0.139,
-     0.121,
-     0.092
+     0.389,
+     0.333,
+     0.307,
+     0.461,
+     0.552,
+     0.678
     ],
-    "ground": 0.412,
-    "bays": 8,
-    "pitchM": 2.83,
-    "storeyM": 2.48,
-    "window": {
-     "w": 0.35,
-     "h": 0.3,
-     "sill": 0.35,
-     "aspect": 0.84,
-     "shape": "square"
-    },
-    "frontClass": "punched",
-    "normalisation": {
-     "method": "light-trim p97 of neutral cells -> 215/255 when >= 25 L* above the median cell, else raw (gain 0.75..1.45, white balance +-8 %)",
-     "ref": [
-      253,
-      252,
-      250
-     ],
-     "gain": 0.854,
-     "wb": [
-      0.994,
-      1,
-      1.006
-     ]
-    },
-    "usable": 0.858,
-    "foliage": 0.068,
-    "washedOut": 0.117,
-    "split": null
-   },
-   "gaps": {
-    "kit": [],
-    "evidence": []
-   }
-  },
-  {
-   "group": 2,
-   "panel": 55,
-   "verdict": "FAIL",
-   "reasons": [
-    "wall dL +0.15",
-    "glazing storey band off by 0.44 mean 0.01 vs photo 0.35",
-    "window shape none vs photo square",
-    "columns none vs photo 6"
-   ],
-   "crop": {
-    "ref": "source-data://pand-reference-walls/0363100012165098/w06-337L.jpg",
-    "sha256": "0e4ff93633968a619c4c5807dfae7d77cd27f6cefe2d5de10b40385b844a9407",
-    "panoId": "TMX7316010203-001055_pano_0000_000296",
-    "capturedAt": "2019-01-15",
-    "obliquityDeg": 10.1,
-    "cameraDistM": 35
-   },
-   "pieces": [
-    {
-     "tag": "w06-337L",
-     "ref": "source-data://pand-reference-walls/0363100012165098/w06-337L.jpg",
-     "sha256": "0e4ff93633968a619c4c5807dfae7d77cd27f6cefe2d5de10b40385b844a9407",
-     "capturedAt": "2019-01-15",
-     "u0": 0,
-     "u1": 20.054
-    }
-   ],
-   "coverage": 1,
-   "placement": {
-    "offsetM": 0.015,
-    "angleDeg": 0.042,
-    "overlap": 1,
-    "along": [
-     -0.001,
-     20.053
-    ],
-    "shift": {
-     "uM": 0,
-     "vM": 0
-    },
-    "box": {
-     "u0": 0,
-     "u1": 20.054,
-     "v0": 0.001,
-     "v1": 8.109
-    }
-   },
-   "likeness": {
-    "shift": {
-     "uM": 0,
-     "vM": 0
-    },
-    "iou": 0,
-    "wall": {
-     "photo": "#625650",
-     "photoRaw": "#443d35",
-     "model": "#b76b47",
-     "modelToday": "#b76b47",
-     "photoFamily": "brick",
-     "modelFamily": "brick",
-     "photoMaterial": "brick-grey",
-     "modelMaterial": "brick-red",
-     "dL": 0.149,
-     "dHue": -0.7,
-     "pass": false
-    },
-    "glass": {
-     "photo": "#684428",
-     "model": null
-    },
-    "glazing": {
-     "photo": [
-      null,
-      0.446,
-      0.256,
-      null,
-      null,
-      null
-     ],
-     "model": [
-      null,
-      0.01,
-      0.01,
-      null,
-      null,
-      null
-     ],
-     "photoMean": 0.35,
-     "modelMean": 0.01,
-     "maxDiff": 0.436,
-     "meanDiff": 0.34,
-     "pass": false
-    },
-    "columns": {
-     "photo": 6,
-     "model": null,
-     "pass": false
-    },
-    "shape": {
-     "photo": "square",
-     "model": null,
-     "pass": false
-    },
-    "classes": {
-     "photo": "punched",
-     "model": "blank"
-    },
-    "ground": {
-     "photo": 0.462,
-     "model": 0.01
-    },
-    "evidence": {
-     "usable": 0.95,
-     "foliage": 0.042,
-     "washedOut": 0.002,
-     "obliquityDeg": 10.1,
-     "cameraDistM": 35,
-     "widthM": 20.05,
-     "abstain": []
-    }
-   },
-   "measured": {
-    "wall": "#625650",
-    "wallRaw": "#443d35",
-    "glass": "#684428",
-    "trim": "#aca7a5",
-    "glazing": 0.344,
-    "storeyGlazing": [
-     null,
-     0.443,
-     0.254,
-     null,
-     null,
-     null
-    ],
-    "ground": 0.46,
-    "bays": 6,
-    "pitchM": 3.584,
+    "ground": 0.168,
+    "bays": null,
+    "pitchM": null,
     "storeyM": null,
-    "window": {
-     "w": 0.5,
-     "h": 0.5,
-     "sill": 0.15,
-     "aspect": 0.74,
-     "shape": "square"
-    },
+    "window": null,
     "frontClass": "punched",
     "normalisation": {
      "method": "light-trim p97 of neutral cells -> 215/255 when >= 25 L* above the median cell, else raw (gain 0.75..1.45, white balance +-8 %)",
      "ref": [
-      143,
-      144,
-      137
+      162,
+      188,
+      194
      ],
-     "gain": 1.45,
+     "gain": 1.186,
      "wb": [
-      0.989,
-      0.981,
-      1.031
+      1.08,
+      0.964,
+      0.935
      ]
     },
-    "usable": 0.884,
-    "foliage": 0.042,
-    "washedOut": 0.002,
-    "split": null
+    "usable": 0.861,
+    "foliage": 0.098,
+    "washedOut": 0.051,
+    "lightBands": [],
+    "split": null,
+    "rowJoints": [
+     {
+      "from": 0,
+      "to": 0.114,
+      "hex": "#6a706c"
+     },
+     {
+      "from": 0.114,
+      "to": 0.344,
+      "hex": "#757f7f"
+     },
+     {
+      "from": 0.344,
+      "to": 1,
+      "hex": "#606566"
+     }
+    ],
+    "rowBands": {
+     "judged": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "ribbons": [
+      {
+       "storey": 5,
+       "ribbonM": 11.7,
+       "against": 3
+      }
+     ]
+    },
+    "wallFamily": {
+     "proposal": null,
+     "why": "cell spread 0.2284, texture 0.045 not flat (<= 0.12, <= 0.035) and no rib period (best 1.72 m r 0.211)",
+     "cellCv": 0.2284,
+     "rib": {
+      "pitchM": 1.72,
+      "score": 0.211,
+      "prominence": 0.31
+     }
+    },
+    "lightRuns": [
+     {
+      "storey": 3,
+      "from": 0.114,
+      "to": 0.308
+     },
+     {
+      "storey": 4,
+      "from": 0.034,
+      "to": 0.559
+     },
+     {
+      "storey": 4,
+      "from": 0.731,
+      "to": 0.936
+     },
+     {
+      "storey": 5,
+      "from": 0.046,
+      "to": 0.993
+     }
+    ]
    },
    "gaps": {
     "kit": [],
@@ -530,6 +588,505 @@
     "kit": [],
     "evidence": [
      "no photo: no archived crop within 0.5 m / 5 deg / 60 % of panel 132"
+    ]
+   }
+  },
+  {
+   "group": 4,
+   "panel": 108,
+   "verdict": "NO EVIDENCE",
+   "reasons": [
+    "washed out 44 % > 30 %"
+   ],
+   "crop": {
+    "ref": "source-data://pand-reference-walls/0363100012165098/w01-154L.jpg",
+    "sha256": "cc1310a953516857336f1dcb274af3f085cf611b292075502eb07ae214d79fa2",
+    "panoId": "b_20250109_1300_Track01_Sphere_00116",
+    "capturedAt": "2025-01-09",
+    "obliquityDeg": 15.2,
+    "cameraDistM": 8.9
+   },
+   "pieces": [
+    {
+     "tag": "w01-154L",
+     "ref": "source-data://pand-reference-walls/0363100012165098/w01-154L.jpg",
+     "sha256": "cc1310a953516857336f1dcb274af3f085cf611b292075502eb07ae214d79fa2",
+     "capturedAt": "2025-01-09",
+     "u0": 0,
+     "u1": 7,
+     "streetShiftM": -0.554
+    }
+   ],
+   "coverage": 0.994,
+   "placement": {
+    "offsetM": 0.013,
+    "angleDeg": 0.349,
+    "overlap": 0.999,
+    "along": [
+     -0.004,
+     7.035
+    ],
+    "shift": {
+     "uM": -0.5,
+     "vM": 0.5
+    },
+    "box": {
+     "u0": 0,
+     "u1": 7.039,
+     "v0": 0.001,
+     "v1": 15.016
+    }
+   },
+   "likeness": {
+    "shift": {
+     "uM": -0.5,
+     "vM": 0.5
+    },
+    "iou": 0.296,
+    "wall": {
+     "photo": "#12130f",
+     "photoRaw": "#141711",
+     "model": "#6e6256",
+     "modelToday": "#857768",
+     "photoFamily": "unresolved",
+     "modelFamily": "brick",
+     "photoMaterial": "painted-black",
+     "modelMaterial": "brick-grey",
+     "dL": 0.318,
+     "dHue": -45,
+     "pass": false
+    },
+    "glass": {
+     "photo": "#151e20",
+     "model": "#292830"
+    },
+    "glazing": {
+     "photo": [
+      null,
+      0.54,
+      0.996,
+      0.995,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "model": [
+      null,
+      0.458,
+      0.312,
+      0.22,
+      0.22,
+      0,
+      null,
+      null,
+      null
+     ],
+     "photoMean": 0.831,
+     "modelMean": 0.269,
+     "maxDiff": 0.775,
+     "meanDiff": 0.562,
+     "pass": false
+    },
+    "columns": {
+     "photo": 8,
+     "model": 3,
+     "windows": {
+      "photo": 8,
+      "model": 3
+     },
+     "pass": null
+    },
+    "photoGrid": {
+     "pitchM": 0.915,
+     "window": null
+    },
+    "shape": {
+     "photo": null,
+     "model": "tall",
+     "pass": null
+    },
+    "classes": {
+     "photo": "curtain",
+     "model": "punched"
+    },
+    "ground": {
+     "photo": 0.167,
+     "model": 0.298
+    },
+    "evidence": {
+     "usable": 0.632,
+     "foliage": 0.163,
+     "washedOut": 0.436,
+     "obliquityDeg": 15.2,
+     "cameraDistM": 8.9,
+     "widthM": 7.04,
+     "abstain": [
+      "washed out 44 % > 30 %"
+     ]
+    },
+    "rereads": [
+     "0.2 m2 of pale photo openings read as the model's panels (solid cluster, colour within dE 20)"
+    ]
+   },
+   "measured": {
+    "wall": "#12130f",
+    "wallRaw": "#141711",
+    "glass": "#151e20",
+    "trim": "#8b979d",
+    "glazing": 0.798,
+    "storeyGlazing": [
+     null,
+     0.377,
+     0.996,
+     0.998,
+     0.994,
+     null,
+     null,
+     null,
+     null
+    ],
+    "ground": 0.273,
+    "bays": 2,
+    "pitchM": 3.371,
+    "storeyM": null,
+    "window": {
+     "w": 0.45,
+     "h": 1,
+     "sill": 0,
+     "aspect": 3.98,
+     "shape": "tall",
+     "perBay": 2
+    },
+    "frontClass": "curtain",
+    "normalisation": {
+     "method": "light-trim p97 of neutral cells -> 215/255 when >= 25 L* above the median cell, else raw (gain 0.75..1.45, white balance +-8 %)",
+     "ref": [
+      244,
+      255,
+      247
+     ],
+     "gain": 0.865,
+     "wb": [
+      1.019,
+      0.975,
+      1.007
+     ]
+    },
+    "usable": 0.606,
+    "foliage": 0.163,
+    "washedOut": 0.436,
+    "lightBands": [],
+    "split": null,
+    "rowJoints": [
+     {
+      "from": 0,
+      "to": 1,
+      "hex": "#151715"
+     }
+    ],
+    "rowBands": {
+     "judged": [
+      1
+     ],
+     "ribbons": []
+    },
+    "wallFamily": {
+     "proposal": null,
+     "why": "cell spread 0.5193, texture 0.158 not flat (<= 0.12, <= 0.035) and no rib period (best 0.9 m r 0.314)",
+     "cellCv": 0.5193,
+     "rib": {
+      "pitchM": 0.9,
+      "score": 0.314,
+      "prominence": 0.561
+     }
+    },
+    "lightRuns": [
+     {
+      "storey": 2,
+      "from": 0,
+      "to": 0.994
+     },
+     {
+      "storey": 3,
+      "from": 0,
+      "to": 0.994
+     },
+     {
+      "storey": 4,
+      "from": 0,
+      "to": 0.994
+     },
+     {
+      "storey": 5,
+      "from": 0,
+      "to": 0.994
+     }
+    ]
+   },
+   "gaps": {
+    "kit": [],
+    "evidence": [
+     "no evidence: washed out 44 % > 30 %"
+    ]
+   }
+  },
+  {
+   "group": 8,
+   "panel": 221,
+   "verdict": "NO PHOTO",
+   "coverage": 0,
+   "gaps": {
+    "kit": [],
+    "evidence": [
+     "no photo: no archived crop within 0.5 m / 5 deg / 60 % of panel 221"
+    ]
+   }
+  },
+  {
+   "group": 9,
+   "panel": 124,
+   "verdict": "NO EVIDENCE",
+   "reasons": [
+    "obliquity 46.9 deg > 45"
+   ],
+   "crop": {
+    "ref": "source-data://pand-reference-walls/0363100012165098/w05-145.jpg",
+    "sha256": "054471660cf0b905a21bc12961ec261d3155551e0e2031189b57d26636a674a0",
+    "panoId": "recording_2025-06-16_06-42-40_02572",
+    "capturedAt": "2025-06-16",
+    "obliquityDeg": 46.9,
+    "cameraDistM": 34.7
+   },
+   "pieces": [
+    {
+     "tag": "w05-145",
+     "ref": "source-data://pand-reference-walls/0363100012165098/w05-145.jpg",
+     "sha256": "054471660cf0b905a21bc12961ec261d3155551e0e2031189b57d26636a674a0",
+     "capturedAt": "2025-06-16",
+     "u0": 0,
+     "u1": 13.976,
+     "streetShiftM": 1.053
+    }
+   ],
+   "coverage": 1,
+   "placement": {
+    "offsetM": 0.009,
+    "angleDeg": 0.007,
+    "overlap": 1,
+    "along": [
+     -0.002,
+     13.974
+    ],
+    "shift": {
+     "uM": 0,
+     "vM": 0.5
+    },
+    "box": {
+     "u0": -12.584,
+     "u1": 1.393,
+     "v0": 0.001,
+     "v1": 13.217
+    }
+   },
+   "likeness": {
+    "shift": {
+     "uM": 0,
+     "vM": 0.5
+    },
+    "iou": 0.131,
+    "wall": {
+     "photo": "#3b2f2a",
+     "photoRaw": "#292421",
+     "model": "#b2a580",
+     "modelToday": "#b2a580",
+     "photoFamily": "unresolved",
+     "modelFamily": "brick",
+     "photoMaterial": "painted-black",
+     "modelMaterial": "brick-yellow",
+     "dL": 0.402,
+     "dHue": 26.8,
+     "pass": false
+    },
+    "glass": {
+     "photo": "#37312f",
+     "model": "#586a75"
+    },
+    "glazing": {
+     "photo": [
+      null,
+      0.145,
+      0.115,
+      0.111,
+      0.329
+     ],
+     "model": [
+      null,
+      0.153,
+      0.078,
+      0.072,
+      0.024
+     ],
+     "photoMean": 0.163,
+     "modelMean": 0.083,
+     "maxDiff": 0.305,
+     "meanDiff": 0.08,
+     "pass": false
+    },
+    "columns": {
+     "photo": null,
+     "model": 2,
+     "windows": {
+      "photo": null,
+      "model": 2
+     },
+     "pass": null
+    },
+    "photoGrid": {
+     "pitchM": null,
+     "window": null
+    },
+    "shape": {
+     "photo": null,
+     "model": "square",
+     "pass": null
+    },
+    "openings": {
+     "photo": {
+      "count": 1,
+      "mix": {
+       "tall": 0,
+       "square": 1,
+       "wide": 0
+      },
+      "widthP50": 2.1,
+      "widthP90": 2.1,
+      "measured": 2
+     },
+     "model": {
+      "count": 1,
+      "mix": {
+       "tall": 0.2,
+       "square": 0.8,
+       "wide": 0
+      },
+      "widthP50": 1.7,
+      "widthP90": 1.7,
+      "measured": 5
+     },
+     "countPass": null,
+     "mixTv": null,
+     "mixPass": null,
+     "widthPass": null,
+     "rowMismatch": [],
+     "reasons": [],
+     "sequenceMatch": false
+    },
+    "classes": {
+     "photo": "punched",
+     "model": "punched"
+    },
+    "ground": {
+     "photo": 0.157,
+     "model": 0.147
+    },
+    "evidence": {
+     "usable": 0.976,
+     "foliage": 0.012,
+     "washedOut": 0.017,
+     "obliquityDeg": 46.9,
+     "cameraDistM": 34.7,
+     "widthM": 13.98,
+     "abstain": [
+      "obliquity 46.9 deg > 45"
+     ]
+    },
+    "rereads": [
+     "1.9 m2 of pale photo openings read as the model's panels (solid cluster, colour within dE 20)"
+    ]
+   },
+   "measured": {
+    "wall": "#3b2f2a",
+    "wallRaw": "#292421",
+    "glass": "#37312f",
+    "trim": "#746e6f",
+    "glazing": 0.169,
+    "storeyGlazing": [
+     null,
+     0.147,
+     0.082,
+     0.168,
+     0.299
+    ],
+    "ground": 0.211,
+    "bays": null,
+    "pitchM": null,
+    "storeyM": 3.75,
+    "window": null,
+    "frontClass": "punched",
+    "normalisation": {
+     "method": "light-trim p97 of neutral cells -> 215/255 when >= 25 L* above the median cell, else raw (gain 0.75..1.45, white balance +-8 %)",
+     "ref": [
+      145,
+      165,
+      166
+     ],
+     "gain": 1.358,
+     "wb": [
+      1.08,
+      0.961,
+      0.956
+     ]
+    },
+    "usable": 0.917,
+    "foliage": 0.012,
+    "washedOut": 0.017,
+    "lightBands": [],
+    "split": null,
+    "rowJoints": [
+     {
+      "from": 0,
+      "to": 1,
+      "hex": "#493e37"
+     }
+    ],
+    "rowBands": {
+     "judged": [
+      1,
+      2,
+      3,
+      4
+     ],
+     "ribbons": []
+    },
+    "wallFamily": {
+     "proposal": null,
+     "why": "#3b2f2a is a warm dark (hue 18, saturation 0.17): blurred brick before paint",
+     "cellCv": 0.1422,
+     "rib": {
+      "pitchM": 1.78,
+      "score": 0.085,
+      "prominence": 0.198
+     }
+    },
+    "lightRuns": [
+     {
+      "storey": 3,
+      "from": 0.805,
+      "to": 0.984
+     },
+     {
+      "storey": 4,
+      "from": 0.733,
+      "to": 0.984
+     }
+    ]
+   },
+   "gaps": {
+    "kit": [],
+    "evidence": [
+     "no evidence: obliquity 46.9 deg > 45"
     ]
    }
   }

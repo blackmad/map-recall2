@@ -14,10 +14,11 @@ import {compileBuilding} from './compile.ts';
 import {mirrorIntent} from './instances.ts';
 import {letteringGeometry} from './signage.ts';
 import {cityDoorTint, hexToRgb, rgbToHsl} from '../look/palette.ts';
+import {kitIntent} from './recipeFixtures.ts';
 import type {BuildingFacts} from './facts.ts';
 
 const H = 'scripts/building-recipes/houses/bilder-087959';
-const base = JSON.parse(fs.readFileSync(`${H}/intent.json`, 'utf8'));
+const base = kitIntent('bilder-087959');
 const facts: BuildingFacts = JSON.parse(fs.readFileSync(`${H}/facts.json`, 'utf8'));
 const variant = (front: Record<string, unknown> = {}): CanalHouseIntent => validateIntent({
   ...base,

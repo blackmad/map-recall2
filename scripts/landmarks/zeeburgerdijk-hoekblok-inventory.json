@@ -1,0 +1,330 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-hoekblok",
+ "pand": "0363100012243265",
+ "brief": "scripts/landmarks/zeeburgerdijk-hoekblok-brief.md",
+ "signature": [
+  "bay-stacks",
+  "canopy",
+  "piers",
+  "oak-ground-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 94.3,
+   "centre": [
+    4.943203,
+    52.3658715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or courtyard side; no street sees it"
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 14.6,
+   "centre": [
+    4.9427165,
+    52.3660505
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01008",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bay-stacks",
+     "kind": "other",
+     "where": "six stacks of white bay windows on four storeys, raised over the roof edge",
+     "approxSizeM": [
+      3.7,
+      13.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "closed boxes with openings on three sides"
+    },
+    {
+     "id": "canopy",
+     "kind": "other",
+     "where": "brick canopy joining each pair of bays",
+     "approxSizeM": [
+      14.8,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "prism"
+    },
+    {
+     "id": "piers",
+     "kind": "other",
+     "where": "narrow piers beside the stairs, standing above the roof edge",
+     "approxSizeM": [
+      0.6,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "slabs"
+    },
+    {
+     "id": "oak-ground-floor",
+     "kind": "other",
+     "where": "oak doors and shop windows in the darker ground floor",
+     "approxSizeM": [
+      96,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "openings with an oak frame, stone foot"
+    }
+   ]
+  },
+  {
+   "tag": "w03-0",
+   "bearing": 0,
+   "lengthM": 13.9,
+   "centre": [
+    4.94318,
+    52.366052
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01002",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-0",
+     "kind": "other",
+     "where": "piece of the same street front",
+     "approxSizeM": [
+      13.9,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "part of the one front"
+    }
+   ]
+  },
+  {
+   "tag": "w04-357",
+   "bearing": 357,
+   "lengthM": 13.6,
+   "centre": [
+    4.9429785,
+    52.3660545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01005",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-357",
+     "kind": "other",
+     "where": "piece of the same street front",
+     "approxSizeM": [
+      13.6,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "part of the one front"
+    }
+   ]
+  },
+  {
+   "tag": "w05-359",
+   "bearing": 359,
+   "lengthM": 11.1,
+   "centre": [
+    4.9436285,
+    52.366054
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00996",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-359",
+     "kind": "other",
+     "where": "piece of the same street front",
+     "approxSizeM": [
+      11.1,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "part of the one front"
+    }
+   ]
+  },
+  {
+   "tag": "w06-0",
+   "bearing": 0,
+   "lengthM": 9.8,
+   "centre": [
+    4.94342,
+    52.366053
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00998",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-0",
+     "kind": "other",
+     "where": "piece of the same street front",
+     "approxSizeM": [
+      9.8,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "part of the one front"
+    }
+   ]
+  },
+  {
+   "tag": "w07-270",
+   "bearing": 270,
+   "lengthM": 9.1,
+   "centre": [
+    4.9425105,
+    52.36591
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or courtyard side; no street sees it"
+  },
+  {
+   "tag": "w08-355",
+   "bearing": 355,
+   "lengthM": 7.3,
+   "centre": [
+    4.943763,
+    52.366058
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00994",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w08-355",
+     "kind": "other",
+     "where": "piece of the same street front",
+     "approxSizeM": [
+      7.3,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "part of the one front"
+    }
+   ]
+  },
+  {
+   "tag": "w09-359",
+   "bearing": 359,
+   "lengthM": 5.3,
+   "centre": [
+    4.942516,
+    52.3660495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01011",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w09-359",
+     "kind": "other",
+     "where": "piece of the same street front",
+     "approxSizeM": [
+      5.3,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "part of the one front"
+    }
+   ]
+  },
+  {
+   "tag": "w10-0",
+   "bearing": 0,
+   "lengthM": 5.2,
+   "centre": [
+    4.943855,
+    52.366055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00993",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w10-0",
+     "kind": "other",
+     "where": "piece of the same street front",
+     "approxSizeM": [
+      5.2,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "part of the one front"
+    }
+   ]
+  },
+  {
+   "tag": "w11-352",
+   "bearing": 352,
+   "lengthM": 4.5,
+   "centre": [
+    4.943315,
+    52.366056
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00882",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w11-352",
+     "kind": "other",
+     "where": "piece of the same street front",
+     "approxSizeM": [
+      4.5,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01008",
+     "how": "part of the one front"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

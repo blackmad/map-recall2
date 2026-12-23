@@ -87,7 +87,7 @@
     "beam": 0.1
    },
    "palette": {
-    "brick": "#22272e",
+    "brick": "#46474a",
     "frame": "#c9cdcf",
     "stone": "#737a7e"
    },
@@ -140,7 +140,7 @@
    ],
    "ground": "system",
    "palette": {
-    "brick": "#22272e",
+    "brick": "#46474a",
     "frame": "#c9cdcf",
     "stone": "#737a7e"
    },
@@ -190,7 +190,7 @@
     "beam": 0.1
    },
    "palette": {
-    "brick": "#22272e",
+    "brick": "#46474a",
     "frame": "#c9cdcf",
     "stone": "#737a7e"
    },
@@ -288,7 +288,7 @@
     }
    ],
    "palette": {
-    "brick": "#22272e",
+    "brick": "#46474a",
     "frame": "#c9cdcf",
     "stone": "#737a7e"
    },
@@ -333,7 +333,7 @@
     6
    ],
    "palette": {
-    "brick": "#22272e",
+    "brick": "#46474a",
     "frame": "#c9cdcf",
     "stone": "#737a7e"
    },
@@ -377,7 +377,7 @@
     }
    ],
    "palette": {
-    "brick": "#22272e",
+    "brick": "#46474a",
     "frame": "#c9cdcf",
     "stone": "#737a7e"
    },
@@ -402,7 +402,7 @@
    "street": "Piet Heinkade",
    "system": "blank",
    "palette": {
-    "brick": "#22272e",
+    "brick": "#46474a",
     "frame": "#c9cdcf",
     "stone": "#737a7e"
    },
@@ -439,7 +439,7 @@
    },
    "ground": "blank",
    "palette": {
-    "brick": "#22272e",
+    "brick": "#46474a",
     "frame": "#c9cdcf",
     "stone": "#737a7e"
    },
@@ -454,9 +454,127 @@
    ]
   }
  ],
- "otherWalls": "window-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "likeFronts": {"minWidth": 0.8},
+ "courtyardWalls": [
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  23,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  34,
+  35,
+  36,
+  37,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  49,
+  52,
+  53,
+  54,
+  57,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  74,
+  75,
+  76,
+  80,
+  81,
+  82,
+  83,
+  85,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  95,
+  97,
+  98,
+  99,
+  100,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  114,
+  115,
+  116,
+  117,
+  120,
+  121,
+  124,
+  125,
+  126,
+  127,
+  128,
+  130,
+  132,
+  133,
+  134,
+  135,
+  136,
+  137,
+  138,
+  143,
+  145,
+  146,
+  148,
+  149,
+  151,
+  152,
+  153,
+  155,
+  159,
+  160,
+  161,
+  162,
+  163,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  173,
+  174,
+  176,
+  177
+ ],
  "palette": {
-  "brick": "#22272e",
+  "brick": "#46474a",
   "frame": "#c9cdcf",
   "door": "#2a2a2a",
   "stone": "#737a7e"
@@ -464,9 +582,24 @@
  "notes": [
   "Kit batch 2005+ (lane kit-batch-2005-20261121), hand-authored from the archived 2025-06-16 crops. Group 0: panel 4 (Veemkade N, 26.2 m, main) plus the small coplanar-ish panels east of it, from w04-16: 22 transom-window axes over 45 m, four brick storeys over a two-storey stone colonnade with glazed shops and a glazed mezzanine, the DETROIT entrance recess at the east end of panel 4.",
   "Group 1: panel 3 surface 78 (W, 12.8 m, 21.5 m) from w02-286: the six-storey north wing, four axes over three tall podium windows. Group 2: panel 6 (W, 30.8 m, 8 m podium) and surface 4 from w02-286: the stone colonnade with the car-park entrance. Groups 3-5: panel 111 (S tower, 18.4 m, 33 m), the tower shoulders (79 surfaces 158/122, panels 10, 139) and the podium surface 86 from w03-196: eight axes on storeys 2-5, four centred axes on storeys 6-9, the glazed stair slot over the entrance. Group 6: the plain brick podium ends (panels 7, 68, 55 W, panel 100 S).",
-  "Group 7: the upper setbacks over the W podium (panels 43 tower W face, 19, 44, 22, 92, 8 mid wing, 153 and 46 upper wing) from w02-286, on the tower's storey lines (alignWith 3), 10 axes on panel 153. The Purperhoedenveem (E) side, the N setback (panel 75) and the courtyard have no straight crop and take otherWalls window-grid in the house brick."
+  "Group 7: the upper setbacks over the W podium (panels 43 tower W face, 19, 44, 22, 92, 8 mid wing, 153 and 46 upper wing) from w02-286, on the tower's storey lines (alignWith 3), 10 axes on panel 153. The Purperhoedenveem (E) side, the N setback (panel 75) and the courtyard have no straight crop and take otherWalls window-grid in the house brick.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark grey brick."
  ],
  "closedBands": true,
  "shellRepair": true,
- "budgetTriangles": 30000
+ "budgetTriangles": 30000,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "otherWalls": true
+ }
 }

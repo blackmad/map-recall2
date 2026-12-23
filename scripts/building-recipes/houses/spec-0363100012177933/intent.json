@@ -35,16 +35,13 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e6e2d8",
-    "fascia": true,
-    "displayWindows": 2,
-    "stallriser": "low"
-   },
    "storeys": 5,
    "street": "Zeedijk",
    "windowSurround": "full-frame",
-   "windows": "sash"
+   "windows": "sash",
+   "retailSlot": {
+    "paint": "#e6e2d8"
+   }
   }
  ],
  "roof": {
