@@ -944,8 +944,9 @@
   "lod2": {
    "sourceHash": "0e3729d623346c28",
    "buildVersion": 6,
-   "bytes": 30448,
-   "triangles": 1389
+   "bytes": 14636,
+   "triangles": 441,
+   "cap": 700
   },
   "far": true
  },
@@ -1056,8 +1057,9 @@
   "lod2": {
    "sourceHash": "75e513aac172d93a",
    "buildVersion": 6,
-   "bytes": 24164,
-   "triangles": 1045
+   "bytes": 18312,
+   "triangles": 699,
+   "cap": 700
   },
   "far": true
  },
@@ -6174,8 +6176,9 @@
   "lod2": {
    "sourceHash": "a0622aedd307e1b0",
    "buildVersion": 6,
-   "bytes": 30680,
-   "triangles": 1460
+   "bytes": 12880,
+   "triangles": 346,
+   "cap": 640
   },
   "far": true
  },
@@ -6897,8 +6900,9 @@
   "lod2": {
    "sourceHash": "69c9523d301afb34",
    "buildVersion": 6,
-   "bytes": 32988,
-   "triangles": 1499
+   "bytes": 20264,
+   "triangles": 776,
+   "cap": 780
   }
  },
  "rapenburgerstraat-4": {
@@ -6910,8 +6914,9 @@
   "lod2": {
    "sourceHash": "9455096f834bb8c1",
    "buildVersion": 6,
-   "bytes": 32464,
-   "triangles": 1499
+   "bytes": 19636,
+   "triangles": 779,
+   "cap": 780
   }
  },
  "westerdoksdijk-215": {
@@ -8059,8 +8064,9 @@
   "lod2": {
    "sourceHash": "a1f2d9b46baf10f1",
    "buildVersion": 6,
-   "bytes": 32384,
-   "triangles": 1500
+   "bytes": 19908,
+   "triangles": 778,
+   "cap": 780
   }
  },
  "openbaar-ministerie-ijdok": {
