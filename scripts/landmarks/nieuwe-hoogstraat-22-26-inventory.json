@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-hoogstraat-22-26",
+ "pand": "0363100012178158",
+ "brief": "scripts/landmarks/nieuwe-hoogstraat-22-26-brief.md",
+ "signature": [
+  "h22-gable",
+  "h24-windows",
+  "h26-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-24",
+   "bearing": 24,
+   "lengthM": 4.8,
+   "centre": [
+    4.899963,
+    52.3706385
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03145",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h22-gable",
+     "kind": "other",
+     "where": "22: black-painted bell gable with white carved stones and a white hoist door",
+     "approxSizeM": [
+      4.8,
+      15.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere",
+     "how": "scrollGable"
+    },
+    {
+     "id": "h24-windows",
+     "kind": "other",
+     "where": "24: two wide three-light windows under shallow arches between banded pilasters",
+     "approxSizeM": [
+      2.8,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere",
+     "how": "archBand, slab"
+    },
+    {
+     "id": "h26-cornice",
+     "kind": "other",
+     "where": "26: deep cream cornice with panels and a round hoist dormer",
+     "approxSizeM": [
+      4.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere",
+     "how": "entablature, dormer"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

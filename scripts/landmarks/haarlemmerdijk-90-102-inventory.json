@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-90-102",
+ "pand": "0363100012167793",
+ "brief": "scripts/landmarks/haarlemmerdijk-90-102-brief.md",
+ "signature": [
+  "h94-balconies",
+  "h98-cornice",
+  "h92-awning"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 8.9,
+   "centre": [
+    4.8870865,
+    52.383043
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 8.7,
+   "centre": [
+    4.886891,
+    52.3829125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00178",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h94-balconies",
+     "kind": "other",
+     "where": "94: three balconies one over another, a loft under a wide arch",
+     "approxSizeM": [
+      4.4,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00621",
+     "how": "ironRail, ribbon"
+    },
+    {
+     "id": "h98-cornice",
+     "kind": "other",
+     "where": "98-102: one deep cream cornice over six windows a floor, a gate with a carved stone",
+     "approxSizeM": [
+      11.4,
+      11.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00621",
+     "how": "entablature"
+    },
+    {
+     "id": "h92-awning",
+     "kind": "other",
+     "where": "92: red awning over the bookshop, slate-black brick under a white attic",
+     "approxSizeM": [
+      6.3,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00621",
+     "how": "stripedAwningOn"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

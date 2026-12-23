@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-84-96",
+ "pand": "0363100012168427",
+ "brief": "scripts/landmarks/haarlemmerstraat-84-96-brief.md",
+ "signature": [
+  "b84-gable",
+  "b86-dormer",
+  "b96-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-205",
+   "bearing": 205,
+   "lengthM": 5.9,
+   "centre": [
+    4.8914455,
+    52.380462
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02169",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b96-cornice",
+     "kind": "other",
+     "where": "96: deep cream entablature",
+     "approxSizeM": [
+      4.8,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "entablature"
+    },
+    {
+     "id": "b96-corner",
+     "kind": "other",
+     "where": "96: the rounded corner and the alley side with its nine windows",
+     "approxSizeM": [
+      8.9,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "front"
+    },
+    {
+     "id": "b92-cornice",
+     "kind": "other",
+     "where": "92: white cornice, a tall loft light",
+     "approxSizeM": [
+      5.3,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "entablature"
+    },
+    {
+     "id": "b86-dormer",
+     "kind": "other",
+     "where": "86: corbelled brick hoist dormer",
+     "approxSizeM": [
+      1.7,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "b86-cornice",
+     "kind": "other",
+     "where": "86: cornice on cream brackets",
+     "approxSizeM": [
+      5.6,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "longBand, slabs"
+    },
+    {
+     "id": "b84-gable",
+     "kind": "crest",
+     "where": "84: neck gable with carved wings and crest",
+     "approxSizeM": [
+      5.9,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "scrollNeckGable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-29",
+   "bearing": 29,
+   "lengthM": 5.9,
+   "centre": [
+    4.891571,
+    52.3806275
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

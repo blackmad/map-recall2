@@ -20,20 +20,17 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#2a2a2a",
-    "fascia": true,
-    "entrance": "right",
-    "stallriser": "low",
-    "evidence": "shop storey behind a parasol (blurred), 2025-01-08"
-   },
    "storeys": 4,
    "street": "Nieuwmarkt",
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.62,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#2a2a2a",
+    "evidence": "shop storey behind a parasol (blurred), 2025-01-08"
+   }
   }
  ],
  "roof": {

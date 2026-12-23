@@ -1,0 +1,348 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-113",
+ "pand": "0363100012177023",
+ "brief": "scripts/landmarks/weteringschans-113-brief.md",
+ "signature": [
+  "tower",
+  "corner-oriel",
+  "side-bay",
+  "dormer",
+  "name"
+ ],
+ "walls": [
+  {
+   "tag": "w01-218",
+   "bearing": 218,
+   "lengthM": 12.37,
+   "centre": [
+    4.88843,
+    52.36047
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track24_Sphere_00054",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-oriel",
+     "kind": "other",
+     "where": "white bay window hung on the corner, on a tapering foot, under a black cap",
+     "approxSizeM": [
+      2.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "how": "oriel()"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "six white sash windows a floor under black brick arches",
+     "approxSizeM": [
+      1.17,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track24_Sphere_00054",
+     "how": "sash()"
+    },
+    {
+     "id": "hoods",
+     "kind": "other",
+     "where": "the two middle windows in white frames with carved panels and hoods",
+     "approxSizeM": [
+      1.72,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track24_Sphere_00054",
+     "how": "front()"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "two curled iron balconies",
+     "approxSizeM": [
+      1.44,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "how": "balcony()"
+    },
+    {
+     "id": "dormer",
+     "kind": "other",
+     "where": "brick dormer with a white pediment and side scrolls",
+     "approxSizeM": [
+      4.4,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track24_Sphere_00054",
+     "how": "front()"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "white frieze and cornice",
+     "approxSizeM": [
+      12.4,
+      1.65
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track24_Sphere_00054",
+     "how": "cornice()"
+    },
+    {
+     "id": "shop",
+     "kind": "other",
+     "where": "three shop windows with a white transom, door at the right",
+     "approxSizeM": [
+      2.95,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "how": "front()"
+    },
+    {
+     "id": "name",
+     "kind": "lettering",
+     "where": "CARL DENIG on the frieze and on the glass, SINCE 1912 under it",
+     "approxSizeM": [
+      2.6,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track24_Sphere_00054",
+     "how": "storeSign(), a stock sans"
+    },
+    {
+     "id": "plates",
+     "kind": "lettering",
+     "where": "street name plates",
+     "approxSizeM": [
+      0.7,
+      0.25
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "skip": {
+      "reason": "too-small",
+      "note": "two plates of 0.2 m high"
+     }
+    },
+    {
+     "id": "panel",
+     "kind": "other",
+     "where": "white advertising panel beside the shop window",
+     "approxSizeM": [
+      0.9,
+      1.7
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "skip": {
+      "reason": "temporary",
+      "note": "advertising"
+     }
+    },
+    {
+     "id": "plants",
+     "kind": "other",
+     "where": "planted strip along the front",
+     "approxSizeM": [
+      8,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_05-25-22_01215",
+     "skip": {
+      "reason": "temporary",
+      "note": "plants in the pavement"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-309",
+   "bearing": 309,
+   "lengthM": 23.37,
+   "centre": [
+    4.88846,
+    52.36059
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track19_Sphere_00144",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower",
+     "kind": "other",
+     "where": "white eight-sided wooden stair tower with two eaves and a zinc spire",
+     "approxSizeM": [
+      2.2,
+      21
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track19_Sphere_00144",
+     "how": "tower()"
+    },
+    {
+     "id": "side-bay",
+     "kind": "other",
+     "where": "white bay window over two floors",
+     "approxSizeM": [
+      2.85,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track19_Sphere_00144",
+     "how": "bay()"
+    },
+    {
+     "id": "box",
+     "kind": "window-shape",
+     "where": "white wooden box with a wide small-paned window",
+     "approxSizeM": [
+      3.15,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track19_Sphere_00144",
+     "how": "bay()"
+    },
+    {
+     "id": "hood",
+     "kind": "other",
+     "where": "black bracketed hood round the top window",
+     "approxSizeM": [
+      3.2,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track19_Sphere_00144",
+     "how": "garden()"
+    },
+    {
+     "id": "porch",
+     "kind": "other",
+     "where": "wooden porch with steps",
+     "approxSizeM": [
+      2.4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002988_pano_0018_000001",
+     "how": "tower()"
+    },
+    {
+     "id": "attic",
+     "kind": "window-shape",
+     "where": "strip of six small-paned attic windows between chimneys",
+     "approxSizeM": [
+      5.65,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track19_Sphere_00144",
+     "how": "roof()"
+    },
+    {
+     "id": "name-2",
+     "kind": "lettering",
+     "where": "CARL DENIG on the frieze",
+     "approxSizeM": [
+      2.7,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track19_Sphere_00144",
+     "how": "storeSign(), a stock sans"
+    },
+    {
+     "id": "scaffold",
+     "kind": "other",
+     "where": "scaffold round the tower",
+     "approxSizeM": [
+      4,
+      20
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_05-25-22_01218",
+     "skip": {
+      "reason": "temporary",
+      "note": "not there on the photos of 2024"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-38",
+   "bearing": 38.5,
+   "lengthM": 12.36,
+   "centre": [
+    4.88863,
+    52.36064
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track25_Sphere_00035",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "gable with white boarding cut to an arch, a tall window of three lights under it",
+     "approxSizeM": [
+      7,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track25_Sphere_00035",
+     "how": "rear()"
+    },
+    {
+     "id": "rear-windows",
+     "kind": "window-shape",
+     "where": "three stair windows at the left, small windows in the middle, a narrow dormer balcony",
+     "approxSizeM": [
+      0.9,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track25_Sphere_00035",
+     "how": "rear()"
+    },
+    {
+     "id": "annex",
+     "kind": "other",
+     "where": "low wing with two rows of five double windows",
+     "approxSizeM": [
+      10.2,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track25_Sphere_00035",
+     "how": "roof(), the low wings"
+    },
+    {
+     "id": "veranda",
+     "kind": "other",
+     "where": "white glazed veranda on the roof of the low wing",
+     "approxSizeM": [
+      9.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track25_Sphere_00035",
+     "how": "roof(), the low wings"
+    }
+   ]
+  }
+ ]
+}

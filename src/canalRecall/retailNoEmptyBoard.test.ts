@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { retailFrontTris, FRONT } from './retailFront.js';
+import { glassNameFor } from './glassName.js';
 import type { RetailTemplate } from './retailTemplates.js';
 
 // Named regression, note 4c8f913e (David's ride 2026-12-11, Jan Pieter Heijestraat 52.36274 4.86432, pand 161535):
@@ -30,4 +31,13 @@ test('noEmptyBoard: chains, logos, measured boards and span members keep their b
     const input = { template: 'famGoods' as RetailTemplate, seed: 'x', letters: 0, faces: 1, ...extra };
     assert.equal(JSON.stringify(withFlag(true, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2))), JSON.stringify(withFlag(false, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2))), JSON.stringify(extra));
   }
+});
+
+// David 2026-12-22, Gymshark on the Kalverstraat: "also leaving space for a sign when the text is now on the window".
+test('a name lettered on the glass leaves no blank board above it, and a sports shop keeps its name on the board', () => {
+  const seed = Array.from({ length: 200 }, (_, i) => `glass-${i}`).find(s => glassNameFor('gallery', s, { word: 'NOOR', spanM: 6.4 }, true))!;
+  const input = { template: 'gallery' as RetailTemplate, seed, word: 'NOOR', letters: 0, faces: 1 };
+  assert.ok(boardFace(withFlag(false, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2))).length > 0, 'off: the blank board, as before');
+  assert.equal(boardFace(withFlag(true, () => retailFrontTris(input, e, 0.3, 6.7, 0, 4.2))).length, 0, 'on: no board face');
+  for (let i = 0; i < 200; i++) assert.equal(glassNameFor('sportsShop', `s-${i}`, { word: 'GYMSHARK', spanM: 20 }, true), null);
 });

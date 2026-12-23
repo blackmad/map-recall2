@@ -1,0 +1,85 @@
+{
+ "id": "hugo-de-groot-68",
+ "countedBy": "builder, 2026-12-22, from Gemeente Amsterdam panorama TMX7316010203-001040_pano_0006_000481 (2019-01-07); not a blind count",
+ "facades": [
+  {
+   "name": "Gillis van Ledenberchstraat (flats)",
+   "bearing": 113,
+   "photo": "TMX7316010203-001040_pano_0006_000481, laid flat on the BAG outline",
+   "heightM": [
+    7.2,
+    13.2
+   ],
+   "rows": [
+    5,
+    5
+   ],
+   "columns": 5,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-001040_pano_0006_000481: one canted bay, counted by its front pane, then four windows",
+     "openings": [
+      {
+       "kind": "bay, front",
+       "w": 1.8
+      },
+      {
+       "kind": "sash",
+       "w": 1.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.38
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-001040_pano_0006_000481: one canted bay, counted by its front pane, then four windows",
+     "openings": [
+      {
+       "kind": "bay, front",
+       "w": 1.8
+      },
+      {
+       "kind": "sash",
+       "w": 1.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.38
+      },
+      {
+       "kind": "sash",
+       "w": 1.38
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "Second and third floor. The first floor has a pair of windows in one frame on either side of the grille, on other axes, and is left out. The curved front on the Tweede Hugo de Grootstraat has no single plane to count on; it was read stretch by stretch (brief).",
+   "alongM": [
+    0,
+    15.4
+   ]
+  }
+ ]
+}

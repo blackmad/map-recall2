@@ -7,6 +7,9 @@
  *
  *  - emptyColumns: pieces of wall that draw no window although the wall they belong to has room for it (windowlessProbe;
  *    note 2ff4eeb2, Damrak: "looks stretched also why empty column?"). bentFrontFacets.ts straightPieces.
+ *  - stepWalls: the same on a building drawn at several heights (roofPartsMesh.ts), for pieces that exist only because of the
+ *    height step: 1 to 2 m of brick beside it, too narrow for a window (NARROW_FACET_MIN_M). Seen on four previews
+ *    2026-12-23 as plain piers. A piece that is empty without the parts too stays in emptyColumns.
  *  - bareRoofs: roofs cut at their walls that keep less than half of the cornice, barge and eaves boards their remaining slope
  *    should carry (roofCutProbe; note 3b59f783, Beursstraat: "these tops look way too flat"). roofs/cutEdges.ts. Measured
  *    against the slope since 2026-12-22: a fitted box twice the size of its house loses half its boards rightly. With the
@@ -20,7 +23,7 @@ import { buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.t
 import { windowlessProbe } from '../../src/canalRecall/threeBuildingMesh.ts';
 
 const KNOWN = new URL('./check-bare-fronts.known.json', import.meta.url);
-type Counts = { emptyColumns: number; bareRoofs: number };
+type Counts = { emptyColumns: number; stepWalls: number; bareRoofs: number };
 const TILES = ['8414/5384', '8413/5384'];
 const areaM2 = (t: RoofTri) => {
   const [p, q, r] = t.p, a = q.map((v, i) => v - p[i]), b = r.map((v, i) => v - p[i]);
@@ -34,17 +37,26 @@ const slopeKept = (before: readonly RoofTri[], after: readonly RoofTri[]) => Mat
 const session = new PreviewSession('photo');
 const found: Record<string, Counts> = {};
 for (const tile of TILES) {
-  const walls = new Set<string>(), roofs = new Set<string>(); let id = '';
-  windowlessProbe.sink = (_, lenM, street) => { if (street || lenM > 0.8) walls.add(`${id} ${lenM.toFixed(2)}`); };
+  const walls = new Set<string>(), steps = new Set<string>(), roofs = new Set<string>(); let id = '', into = walls;
+  windowlessProbe.sink = (_, lenM, street) => { const wall = `${id} ${lenM.toFixed(2)}`; if ((street || lenM > 0.8) && !(into === steps && walls.has(wall))) into.add(wall); };
   roofCutProbe.sink = (plan, before, after) => { const m2 = trimM2(before); if (plan.accents && m2 > 0.5 && trimM2(after) < m2 / 2 * slopeKept(before, after)) roofs.add(id); };
-  for (const row of await session.rows(tile)) { id = String(row.styled.properties.id); buildFeatureChunk([row.styled], 'photo', 'walls'); }
-  found[tile] = { emptyColumns: walls.size, bareRoofs: roofs.size };
-  console.log(`${tile}: ${walls.size} walls with an empty column, ${roofs.size} roofs without their edge`);
-  if (process.argv.includes('--list')) console.log([...walls, ...roofs].join('\n'));
+  for (const row of await session.rows(tile)) {
+    const { roofParts, ...whole } = row.styled.properties as Record<string, unknown>;
+    id = String(row.styled.properties.id); into = walls;
+    if (roofParts) {
+      const sink = roofCutProbe.sink; roofCutProbe.sink = undefined;
+      buildFeatureChunk([{ ...row.styled, properties: whole } as typeof row.styled], 'photo', 'walls');
+      roofCutProbe.sink = sink; into = steps;
+    }
+    buildFeatureChunk([row.styled], 'photo', 'walls');
+  }
+  found[tile] = { emptyColumns: walls.size, stepWalls: steps.size, bareRoofs: roofs.size };
+  console.log(`${tile}: ${walls.size} walls with an empty column, ${steps.size} narrow walls at a height step, ${roofs.size} roofs without their edge`);
+  if (process.argv.includes('--list')) console.log([...walls, ...[...steps].map(w => `${w} step`), ...roofs].join('\n'));
 }
 const known = fs.existsSync(KNOWN) ? JSON.parse(fs.readFileSync(KNOWN, 'utf8')) as { note: string; tiles: Record<string, Counts> } : { note: 'Ceilings of check-bare-fronts.ts: lowered by --update, never raised.', tiles: {} };
 let worse = 0;
-for (const [tile, now] of Object.entries(found)) for (const k of ['emptyColumns', 'bareRoofs'] as const) {
+for (const [tile, now] of Object.entries(found)) for (const k of ['emptyColumns', 'stepWalls', 'bareRoofs'] as const) {
   const ceiling = known.tiles[tile]?.[k] ?? Infinity;
   if (now[k] > ceiling) { worse++; console.error(`${tile} ${k}: ${now[k]}, was ${ceiling}. Name them with --list.`); }
 }

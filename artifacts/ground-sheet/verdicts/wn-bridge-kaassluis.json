@@ -1,0 +1,18 @@
+{
+ "pair": "wn-bridge-kaassluis",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "road and pavement run fairly level and the railing is nearly straight, as in the photo; the other has a steep hump, a kinked and folded pavement and a railing bent into an arch",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "a86bcc286c129c6386651cb9cc6e026b7c745df4",
+   "after": "371fe291ed8106c9282cb4bf24a7351b52186a72"
+  }
+ ],
+ "answer": "03 1: road and pavement run fairly level and the railing is nearly straight, as in the photo; the other has a steep hump, a kinked and folded pavement and a railing bent into an arch"
+}

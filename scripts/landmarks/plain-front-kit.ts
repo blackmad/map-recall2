@@ -1,0 +1,100 @@
+/**
+ * Plain street buildings of the twentieth century as one table each: a closed block with its windows in rows, doors, bands, balconies
+ * and dormers, under a flat, gabled or hipped roof. Lane "Cover every building" (2026-12-22): a front laid flat under a metre grid
+ * (front-photo.ts) is copied number by number into the table, so a house costs minutes.
+ *
+ * Frame: `u` along the street front from the viewer's left, `v` into the block, heights from the pavement. Node-free.
+ */
+import type {BuildingTools} from './cultural-builders';
+import {addPolys, balcony, face, flushFaces, opening, pipe, planFrame, resetFaces, slab, type Col, type Face, type P2} from './modern-front-kit';
+import {solid} from './timber-front-kit';
+
+/** One window or door: middle, foot, width, height, and how it is divided. */
+export type Light = {t: number; y: number; w: number; h: number; at?: number[]; cols?: number; bars?: number[]; frame?: Col; back?: Col; depth?: number; sill?: Col | false; edge?: number; bar?: number; shop?: boolean};
+export type Roof = {kind: 'flat'; edge?: Col; edgeH?: number} | {kind: 'pitched'; ridge: number; c: Col; /** the hips' run at the viewer's left and right; absent or 0: a gable */ hipL?: number; hipR?: number; over?: number; gutter?: Col; /** flat top: how far the slopes run in from the walls before they stop at `ridge` */ run?: number; /** ridge parallel to `v`: a gable towards the street */ across?: boolean};
+export type Plain = {
+  /** front line, viewer's left to right */ a: P2; c: P2; depth: number; top: number; wall: Col; roofing: Col;
+  roof?: Roof;
+  /** where the block starts behind the front line (a set-back wing) */ v0?: number;
+  /** another colour for the foot of the front wall, up to `h` */ foot?: {h: number; c: Col};
+  front: Light[]; back?: Light[]; left?: Light[]; right?: Light[];
+  /** strips proud of the front: middle, foot, width, height, how far out, colour */ slabs?: [number, number, number, number, number, Col][];
+  pipes?: [number, Col][];
+  balconies?: {t0: number; w: number; d: number; y: number; slab?: Col; rail?: Col; parapet?: Col}[];
+  /** middle, width and height of a small box dormer on the front slope, its foot */ dormers?: {t: number; w: number; h: number; y: number; back: number; c: Col}[];
+};
+
+/**
+ * The same tools with everything `d` metres lower and nothing below 0. A photo's grid counts from the survey's ground, often half a metre
+ * under the pavement the model stands on: the table keeps the photo's own heights, the model starts at the pavement.
+ */
+export function sunk(b: BuildingTools, d: number): BuildingTools {
+  return {...b,
+    add: (g, c, x, y, z, angle) => {
+      const p = g.getAttribute('position'), at = y ?? 0;
+      for (let i = 0; i < p.count; i++) p.setY(i, Math.max(-at, p.getY(i) - d));
+      p.needsUpdate = true; b.add(g, c, x, y, z, angle);
+    },
+    box: (x, y, z, w, h, dp, c, angle) => { const y0 = Math.max(0, y - d), y1 = y + h - d; if (y1 > y0) b.box(x, y0, z, w, y1 - y0, dp, c, angle); }};
+}
+
+/** n equal windows from `t0` with step `d`, on every height in `ys`. */
+export const row = (t0: number, d: number, n: number, ys: number[], l: Omit<Light, 't' | 'y'>): Light[] => ys.flatMap(y => Array.from({length: n}, (_, i) => ({...l, t: t0 + i * d, y})));
+/** The same window at the given places. */
+export const each = (ts: number[], ys: number[], l: Omit<Light, 't' | 'y'>): Light[] => ys.flatMap(y => ts.map(t => ({...l, t, y})));
+
+export function light(b: BuildingTools, F: Face, l: Light) {
+  opening(b, F, l.t, l.y, l.w, l.h, {depth: l.depth ?? 0.13, frame: l.frame ?? 'frame', edge: l.edge ?? 0.08, bar: l.bar ?? 0.07, cols: l.cols ?? 1, ...(l.at ? {colsAt: l.at} : {}), ...(l.bars ? {bars: l.bars} : {}), ...(l.back ? {back: l.back} : {}), sill: l.sill ?? false, ...(l.shop ? {shopGlass: true} : {})});
+}
+/** The frame of a front line: u from a to c, v into the block. */
+export function frontFrame(a: P2, c: P2) {
+  const L = Math.hypot(c[0] - a[0], c[1] - a[1]), U: P2 = [(c[0] - a[0]) / L, (c[1] - a[1]) / L];
+  return {G: planFrame(a, U, [U[1], -U[0]]), L};
+}
+
+/** Closed pitched roof over u0..u1 × v0..v1: ridge along u (or along v with `across`), hips or gables at its ends. */
+export function pitched(b: BuildingTools, G: ReturnType<typeof planFrame>, box: [number, number, number, number], y: number, r: Extract<Roof, {kind: 'pitched'}>, gable: Col) {
+  const [u0, u1, v0, v1] = box, o = r.over ?? 0.25, at = (u: number, v: number, yy: number): [number, number, number] => { const p = G.A(u, v); return [p[0], yy, p[1]]; };
+  // in the roof's own frame: s along the ridge, q across it
+  const [s0, s1, q0, q1] = r.across ? [v0, v1, u0, u1] : [u0, u1, v0, v1], pt = (s: number, q: number, yy: number) => (r.across ? at(q, s, yy) : at(s, q, yy));
+  const m = (q0 + q1) / 2, half = (q1 - q0) / 2, drop = o * (r.ridge - y) / half, hl = r.hipL ?? 0, hr = r.hipR ?? 0, el = hl ? o : 0, er = hr ? o : 0, th = 0.14;
+  // gable walls under the slopes, then the roof as two closed slabs (or one hipped body)
+  if (!hl && !hr && !r.run) {
+    for (const [s, dir] of [[s0, -1], [s1, 1]] as [number, number][]) solid(b, [pt(s, q0, y), pt(s, q1, y), pt(s - dir * 0.25, q1, y), pt(s - dir * 0.25, q0, y)], [pt(s, m, r.ridge), pt(s, m + 0.01, r.ridge), pt(s - dir * 0.25, m + 0.01, r.ridge), pt(s - dir * 0.25, m, r.ridge)], gable);
+    for (const q of [q0 - o, q1 + o]) { const low = (yy: number) => [pt(s0 - 0.08, q, y - drop + yy), pt(s1 + 0.08, q, y - drop + yy), pt(s1 + 0.08, m, r.ridge + yy), pt(s0 - 0.08, m, r.ridge + yy)]; solid(b, low(0.01), low(th), r.c); }
+  } else {
+    if (r.run) {
+      const k = r.run, foot = [pt(s0 - el, q0 - o, y), pt(s1 + er, q0 - o, y), pt(s1 + er, q1 + o, y), pt(s0 - el, q1 + o, y)];
+      solid(b, foot, [pt(s0 + hl, q0 + k, r.ridge), pt(s1 - hr, q0 + k, r.ridge), pt(s1 - hr, q1 - k, r.ridge), pt(s0 + hl, q1 - k, r.ridge)], r.c);
+    } else {
+    const foot = [pt(s0 - el, q0 - o, y), pt(s1 + er, q0 - o, y), pt(s1 + er, q1 + o, y), pt(s0 - el, q1 + o, y)], ridge = [pt(s0 + hl, m, r.ridge), pt(s1 - hr, m, r.ridge), pt(s1 - hr, m + 0.02, r.ridge), pt(s0 + hl, m + 0.02, r.ridge)];
+    solid(b, foot, ridge, r.c);
+    }
+  }
+  if (r.gutter && !r.across) for (const [p, q] of [[[u0, v0 - o], [u1, v0 - o]], [[u1, v1 + o], [u0, v1 + o]]] as [P2, P2][]) { const f = G.fr(p, q); slab(b, f.f, f.len / 2, y - 0.16, f.len + 0.1, 0.18, 0.14, r.gutter, -0.1); }
+}
+
+export function plain(b: BuildingTools, h: Plain) {
+  const {G, L} = frontFrame(h.a, h.c), v0 = h.v0 ?? 0, v1 = v0 + h.depth, R: P2[] = [[0, v0], [L, v0], [L, v1], [0, v1]], roof = h.roof ?? {kind: 'flat'};
+  resetFaces();
+  const foot = h.foot, [F, E, B, W] = R.map((p, i) => face(G.fr(p, R[(i + 1) % 4]), i === 0 && foot ? foot.h : 0, h.top, h.wall));
+  const low = foot ? face(G.fr(R[0], R[1]), 0, foot.h, foot.c) : F;
+  for (const l of h.front) light(b, foot && l.y + l.h / 2 < foot.h ? low : F, l);
+  (h.back ?? []).forEach(l => light(b, B, l)); (h.left ?? []).forEach(l => light(b, W, l)); (h.right ?? []).forEach(l => light(b, E, l));
+  flushFaces(b);
+  G.capDown(b, R, 0, h.wall); G.capUp(b, R, h.top, h.roofing);
+  for (const [t, y, w, hh, out, c] of h.slabs ?? []) slab(b, F.f, t, y, w, hh, out, c);
+  for (const [t, c] of h.pipes ?? []) pipe(b, F, t, 0.1, h.top - 0.2, c);
+  for (const k of h.balconies ?? []) balcony(b, F, k.t0, k.w, k.d, k.y, {slab: k.slab ?? 'concrete', rail: k.rail ?? 'pink', ...(k.parapet ? {parapet: k.parapet} : {})});
+  if (roof.kind === 'flat') { if (roof.edge) for (const f of [F, E, B, W]) slab(b, f.f, f.len / 2, h.top - (roof.edgeH ?? 0.25) + 0.06, f.len + 0.06, roof.edgeH ?? 0.25, 0.1, roof.edge, -0.04); }
+  else pitched(b, G, [0, L, v0, v1], h.top, roof, h.wall);
+  for (const d of h.dormers ?? []) {
+    resetFaces();
+    const q: P2[] = [[d.t - d.w / 2, d.back], [d.t + d.w / 2, d.back], [d.t + d.w / 2, d.back + 2.2], [d.t - d.w / 2, d.back + 2.2]], f = q.map((p, i) => face(G.fr(p, q[(i + 1) % 4]), d.y, d.y + d.h, d.c))[0];
+    opening(b, f, d.w / 2, d.y + 0.16, d.w - 0.3, d.h - 0.32, {depth: 0.08, frame: 'frame', edge: 0.07});
+    flushFaces(b);
+    G.capUp(b, q, d.y + d.h, d.c); G.capDown(b, q, d.y, d.c);
+  }
+  return {G, L, F, back: B, left: W, right: E};
+}
+export {addPolys};

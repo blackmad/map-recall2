@@ -1,0 +1,77 @@
+{
+ "id": "de-opgang",
+ "pand": "0363100012094404",
+ "replaces": "the plain block the city data drew",
+ "identity": {
+  "addresses": "Buikslotermeerplein 226 (MediaMarkt), 226A (Decathlon) and the shops and flats round them: 54 verblijfsobjecten",
+  "bouwjaar": 2009,
+  "architect": "not named by the BAG; unconfirmed",
+  "tenantsChecked": "22 December 2026: MediaMarkt and Decathlon on their own store pages; KFC, Shabu to go and Amazing Oriental on the 2024 and 2025 panoramas"
+ },
+ "frame": {
+  "axes": "u along the street front from the west corner (native -47.862, -15.459), v into the block; U = (0.83357, 0.55242), V = (0.55242, -0.83357) in native (x east, z south)"
+ },
+ "streetNAP": -3.528,
+ "partyWallBearings": [],
+ "partyWallNote": "Free-standing: no BAG neighbour within 3 m.",
+ "levels": {
+  "flats": 17.9,
+  "decks": 23,
+  "eastScreen1": 21.3,
+  "link": 18.4,
+  "gapRoof": 14.9,
+  "shops": "glass 0.15-3.35, fascia 3.4-4.35, canopy 4.46-4.82",
+  "ribbons": "windows 6.5-8.0 and every 3 m above",
+  "balconies": [
+   7.9,
+   10.9,
+   13.9
+  ]
+ },
+ "throughPassages": [
+  {
+   "axisBearing": 33.5,
+   "corridor": [
+    [
+     35.29,
+     -35.21
+    ],
+    [
+     25.54,
+     -31.72
+    ],
+    [
+     19.2,
+     -35.92
+    ],
+    [
+     22.45,
+     -43.72
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panorama TMX7316010203-002576_pano_0000_000165 (2022-05-12, CC BY 4.0, w01-34): the centre's open entrance under the sign box, about 15 m wide and 6 to 8 m high, narrowing over about 8 m to the sliding doors of the Passage."
+  },
+  {
+   "axisBearing": 123.5,
+   "corridor": [
+    [
+     51.57,
+     5.57
+    ],
+    [
+     56.82,
+     9.05
+    ],
+    [
+     70.3,
+     -11.29
+    ],
+    [
+     65.05,
+     -14.77
+    ]
+   ],
+   "evidence": "Gemeente Amsterdam panorama TMX7316010203-001025_pano_0004_000613 (2018-12-19, CC BY 4.0, w02-124): the open goods yard under the decks on the south-east end, about 24 m wide and 4.4 m high with two columns, bins and pallets standing inside. Its back wall is not visible; the 5 m depth is inferred."
+  }
+ ]
+}

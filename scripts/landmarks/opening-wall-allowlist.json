@@ -120,8 +120,7 @@
    "outside": 8
   },
   "compagnietheater": {
-   "poke": 4,
-   "outside": 19
+   "outside": 1
   },
   "concertgebouw": {
    "outside": 2
@@ -143,9 +142,6 @@
   },
   "de-gooyer": {
    "float": 6
-  },
-  "de-hallen": {
-   "poke": 1
   },
   "de-nederlandsche-bank": {
    "outside": 2
@@ -227,10 +223,6 @@
    "float": 1,
    "outside": 3
   },
-  "foam": {
-   "float": 8,
-   "outside": 38
-  },
   "frascati": {
    "poke": 1,
    "outside": 9
@@ -286,11 +278,6 @@
   "haparandaweg-902-950": {
    "outside": 2
   },
-  "heineken-experience-amsterdam": {
-   "float": 5,
-   "poke": 2,
-   "outside": 2
-  },
   "hemp-gallery": {
    "poke": 2,
    "outside": 4
@@ -303,7 +290,7 @@
    "outside": 40
   },
   "het-veem": {
-   "poke": 20
+   "poke": 5
   },
   "hilton-amsterdam": {
    "poke": 1,
@@ -334,9 +321,6 @@
    "poke": 3,
    "outside": 4
   },
-  "huis-marseille": {
-   "poke": 1
-  },
   "huize-frankendael": {
    "outside": 4
   },
@@ -348,8 +332,8 @@
    "outside": 12
   },
   "ij-toren": {
-   "poke": 4,
-   "outside": 18
+   "poke": 2,
+   "outside": 16
   },
   "ing-house": {
    "outside": 12
@@ -382,7 +366,7 @@
    "poke": 1
   },
   "krasnapolsky": {
-   "outside": 7
+   "outside": 5
   },
   "lekstraat-synagoge": {
    "poke": 8,

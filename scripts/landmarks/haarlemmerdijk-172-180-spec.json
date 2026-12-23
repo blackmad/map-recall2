@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerdijk-172-180",
+ "name": "Haarlemmerdijk 172-180",
+ "heightMetres": 19.1,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1890,
+ "surveyedSource": "BAG pand 0363100012172754 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012172754 Haarlemmerdijk 180; 0363100012172847 Haarlemmerdijk 178; 0363100012173014 Haarlemmerdijk 176; 0363100012172848 Haarlemmerdijk 174; 0363100012172845 Haarlemmerdijk 172 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "pink": "#4a3a34",
+  "red": "#7a4f40",
+  "bronze": "#7d5745",
+  "greyBrick": "#6b5448",
+  "brick": "#7c3f33",
+  "ochre": "#d9d2bb",
+  "blue": "#8d9aa6"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 172-180",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

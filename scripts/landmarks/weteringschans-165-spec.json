@@ -1,0 +1,17 @@
+{
+ "id": "weteringschans-165",
+ "pand": "0363100012168275",
+ "replaces": "the plain block the city data drew",
+ "identity": {
+  "addresses": "Weteringschans 165 (WeWork, Printerette) and 165D (Albert Heijn); the BAG lists 4 verblijfsobjecten",
+  "bouwjaar": 1982,
+  "architect": "not named by the BAG; unconfirmed",
+  "tenantsChecked": "22 December 2026: Albert Heijn and WeWork on their own location pages; Printerette on the panoramas of 2025-07-14 and 2025-09-29"
+ },
+ "streetNAP": 1.116,
+ "partyWallBearings": [
+  96,
+  276
+ ],
+ "partyWallNote": "Both ends adjoin the neighbouring houses (panoramas TMX7316010203-001542_pano_0001_000272 and recording_2025-07-14_05-25-22_00104); the parts above their roofs are plain panels."
+}

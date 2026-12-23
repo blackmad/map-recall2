@@ -1,0 +1,155 @@
+{
+ "schemaVersion": 1,
+ "kind": "large",
+ "id": "nieuwe-achtergracht-253754",
+ "pandId": "0363100012253754",
+ "address": "Nieuwe Achtergracht 127 (BAG), Amsterdam: UvA Roeterseiland, 1932 brick wing on the Nieuwe Achtergracht / Nieuwe Prinsengracht",
+ "sources": [
+  {
+   "id": "pano-2021-01-22-w03-163",
+   "kind": "street-panorama",
+   "capturedAt": "2021-01-22",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001975_pano_0000_000883/",
+   "image": "source-data://pand-reference-walls/0363100012253754/w03-163.jpg",
+   "sha256": "e0c9a3e5912be7b78198afa419af4e9f454d3324b920f2bf2c489253c4c7b4b1",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "pano-2021-01-22-w05-30",
+   "kind": "street-panorama",
+   "capturedAt": "2021-01-22",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001975_pano_0000_001010/",
+   "image": "source-data://pand-reference-walls/0363100012253754/w05-30.jpg",
+   "sha256": "80bd7fce594ff07a0a49c11ed9a5657b2ecc88b08a8efc94cad612237df4a013",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "walls": [
+  {
+   "wallSurfaces": [
+    213,
+    272,
+    67
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "baysPerStorey": 13,
+   "ground": "system",
+   "windows": "two-light",
+   "palette": {
+    "brick": "#5e4e41",
+    "frame": "#e8e6df",
+    "stone": "#c9bda8"
+   },
+   "cornice": true,
+   "deepBars": true,
+   "hand": [
+    "system",
+    "baysPerStorey"
+   ],
+   "windowShape": {
+    "w": 0.65,
+    "h": 0.6,
+    "sill": 0
+   }
+  },
+  {
+   "wallSurfaces": [
+    26,
+    158
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "baysPerStorey": 13,
+   "ground": "system",
+   "windows": "three-light",
+   "palette": {
+    "brick": "#6e605a",
+    "frame": "#e8e6df",
+    "stone": "#c9bda8"
+   },
+   "cornice": true,
+   "deepBars": true,
+   "hand": [
+    "system",
+    "baysPerStorey",
+    "windowShape",
+    "storeyShapes",
+    "windows"
+   ],
+   "windowShape": {
+    "w": 0.7,
+    "h": 0.35,
+    "sill": 0.3
+   },
+   "storeyShapes": [
+    {
+     "storeys": [
+      1
+     ],
+     "w": 0.72,
+     "h": 0.5,
+     "sill": 0.18
+    },
+    {
+     "storeys": [
+      2,
+      3
+     ],
+     "w": 0.78,
+     "h": 0.72,
+     "sill": 0.1
+    }
+   ]
+  },
+  {
+   "wallSurfaces": [
+    184,
+    290
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "baysPerStorey": 10,
+   "ground": "system",
+   "windows": "plain",
+   "palette": {
+    "brick": "#7a5a48",
+    "frame": "#e8e6df",
+    "stone": "#c9bda8"
+   },
+   "cornice": true,
+   "hand": [
+    "system",
+    "baysPerStorey"
+   ]
+  }
+ ],
+ "otherWalls": "blank",
+ "palette": {
+  "brick": "#7a5a48",
+  "frame": "#e8e6df",
+  "door": "#2a2a2a",
+  "stone": "#c9bda8"
+ },
+ "roof": {
+  "material": "slate",
+  "flatHex": "#74767a",
+  "pitchedHex": "#74767a"
+ },
+ "notes": [
+  "Nieuwe Achtergracht 127 (BAG; UvA Roeterseiland), built 1932: a brown-brick teaching wing with a curved NE end. South front on the canal (w03-163, 2021-01-22): four levels (a low ground row of small windows, three storeys of paired windows with red roller shutters, a roof-edge row of small gabled dormers). NE front (w05-30, 2021-01-22): three storeys of wide multi-pane windows in a brick grid under a steep slate roof, a brick chimney and a glazed stair tower at its east end. West end (w01-280, 2020-04-29): a tan rendered rounded block with glass-block panels and a wide curved roof.",
+  "Modelled: brick-bay-grid with two-light windows (3.5 cm proud bars) and a cornice on the S and NE fronts (4 storeys, 13 and 12 bays), plain windows on the N and W end walls. Simplified: the low ground row is a full window storey; the red shutters, dormers and the glass stair tower are not drawn. The west block is brick-coloured although the photo shows tan render with glass blocks.",
+  "The dark glass-based cantilevered tower on this footprint (twin footprint, pand 0363100012185420, 39 m) is a separate pand and not part of this recipe; panels 62/141 to the west and the east block (w02-253, w06-73) show it.",
+  "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #493e34 not used (not darker than the wall #5e4e41 by 10 L*, or tinted): kit glass kept; walls[1] glass #62605b not used (not darker than the wall #6e605a by 10 L*, or tinted): kit glass kept.",
+  "Refit 2026-10-25 (issue #59): walls[1] (w05-30) re-read off the placed crop: 13 axes of white-framed multi-pane windows (three-light) between brick piers, a low ground row (w 0.7, h 0.35, sill 0.3), first-floor windows w 0.72 h 0.5, and taller second/third-floor windows w 0.78 h 0.72 (storeyShapes): likeness PASS (was FAIL on the storey glazing band).",
+  "roof.flatHex #74767a: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5384: slot slate, rgb 115/115/115, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
+  "roof.pitchedHex #74767a: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5384: slot slate, rgb 115/115/115, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+ ],
+ "measured": {
+  "date": "2026-10-14",
+  "groups": [
+   0,
+   1
+  ]
+ }
+}

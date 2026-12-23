@@ -1,0 +1,38 @@
+{
+ "id": "haarlemmerdijk-64-78",
+ "name": "Haarlemmerdijk 64-78",
+ "heightMetres": 13.6,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012177586 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012177586 Haarlemmerdijk 64; 0363100012177670 Haarlemmerdijk 66; 0363100012177671 Haarlemmerdijk 68; 0363100012177675 Haarlemmerdijk 70; 0363100012167807 Haarlemmerdijk 74-78 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "greyBrick": "#4b4d50",
+  "bronze": "#62473f",
+  "red": "#74584c",
+  "pink": "#66483b",
+  "ochre": "#e4dbc4",
+  "sandstone": "#c9c8c0"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 64-78",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313
+ ]
+}

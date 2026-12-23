@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-4-18",
+ "pand": "0363100012179490",
+ "brief": "scripts/landmarks/haarlemmerstraat-4-18-brief.md",
+ "signature": [
+  "b18-frieze",
+  "b12-gable",
+  "b4-loft"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 5.8,
+   "centre": [
+    4.89406,
+    52.379373
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02212",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b18-frieze",
+     "kind": "relief",
+     "where": "18: white frieze with four garlands",
+     "approxSizeM": [
+      8.3,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001590",
+     "how": "ribbon, entablature"
+    },
+    {
+     "id": "b14-bay",
+     "kind": "other",
+     "where": "14-16: white bay window of three floors",
+     "approxSizeM": [
+      3.8,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001590",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "b12-gable",
+     "kind": "crest",
+     "where": "12: bell gable with carved feet over the loft doors",
+     "approxSizeM": [
+      6.3,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001590",
+     "how": "bellGable"
+    },
+    {
+     "id": "b12-quatrefoils",
+     "kind": "relief",
+     "where": "12: two quatrefoil windows",
+     "approxSizeM": [
+      0.9,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001590",
+     "how": "poly"
+    },
+    {
+     "id": "b8-top",
+     "kind": "relief",
+     "where": "8: carved board between consoles",
+     "approxSizeM": [
+      2.4,
+      1.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002310_pano_0000_001590",
+     "how": "slab, crest"
+    },
+    {
+     "id": "b6-gable",
+     "kind": "crest",
+     "where": "6: bell gable under a carved segment head",
+     "approxSizeM": [
+      5.7,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001590",
+     "how": "bellGable, crest"
+    },
+    {
+     "id": "b4-loft",
+     "kind": "crest",
+     "where": "4: gabled loft window between vases",
+     "approxSizeM": [
+      5.8,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001590",
+     "how": "slabs, urn"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

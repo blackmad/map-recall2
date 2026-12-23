@@ -35,7 +35,7 @@ export function shopRuns(): ShopRun[] {
         let j = i + 1; while (j < row.length && row[j].p.shop === row[i].p.shop) j++;
         const run = row.slice(i, j); i = j;
         if (run.length < 2 || run[0].p.shop === 'vacant' || run[0].p.shop === 'legacy') continue;
-        out.push({ pand, model: list[0].model, shop: run[0].p.shop, word: String(run.map(r => r.p.front.word).find(Boolean) ?? run[0].p.front.template), bays: run.length, gaps: run.slice(1).map((r, k) => r.a - run[k].b), doors: run.filter(r => r.p.front.bayWindow === undefined).length, names: [...new Set(run.map(r => String(r.p.front.shopWord ?? r.p.front.word ?? r.p.front.template)))] });
+        out.push({ pand, model: list[0].model, shop: run[0].p.shop, word: String(run.map(r => r.p.front.word).find(Boolean) ?? run[0].p.front.template), bays: run.length, gaps: run.slice(1).map((r, k) => r.a - run[k].b), doors: run.filter(r => r.p.front.bayWindow === undefined && !r.p.front.noDoor).length, names: [...new Set(run.map(r => String(r.p.front.shopWord ?? r.p.front.word ?? r.p.front.template)))] });
       }
     }
   }

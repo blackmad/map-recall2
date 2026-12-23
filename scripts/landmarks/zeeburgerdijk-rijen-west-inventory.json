@@ -1,0 +1,188 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-rijen-west",
+ "pand": "0363100012117643",
+ "brief": "scripts/landmarks/zeeburgerdijk-rijen-west-brief.md",
+ "signature": [
+  "south-boards",
+  "south-recess",
+  "roof-lean"
+ ],
+ "walls": [
+  {
+   "tag": "w01-182",
+   "bearing": 182,
+   "lengthM": 63.5,
+   "centre": [
+    4.949627,
+    52.366329
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00138",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-boards",
+     "kind": "other",
+     "where": "path front, first floor",
+     "approxSizeM": [
+      63.0,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00254",
+     "how": "timber-front-kit boardedWall: separate lapped boards in three grey tones"
+    },
+    {
+     "id": "south-windows",
+     "kind": "other",
+     "where": "first floor: triples, doubles and small square windows out of step",
+     "approxSizeM": [
+      1.6,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00254",
+     "how": "openings cut in the boards, white casings, blue sash bars"
+    },
+    {
+     "id": "south-recess",
+     "kind": "other",
+     "where": "glazed ground floor set back a metre under the boards, on posts",
+     "approxSizeM": [
+      60.0,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00254",
+     "how": "openings with cream frames, lime doors with a porthole"
+    },
+    {
+     "id": "roof-lean",
+     "kind": "other",
+     "where": "lean-to roof over the terraces, on slanting struts",
+     "approxSizeM": [
+      61.0,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00254",
+     "how": "solid sheets from the 3DBAG eave and ridge heights"
+    },
+    {
+     "id": "pipes",
+     "kind": "other",
+     "where": "pale downpipes at the party lines",
+     "approxSizeM": [
+      0.1,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00254",
+     "how": "pipe()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-1",
+   "bearing": 1,
+   "lengthM": 62.8,
+   "centre": [
+    4.94963,
+    52.3664375
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000022",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "water-doors",
+     "kind": "other",
+     "where": "all storeys, wooden glazed doors with a side light in pairs",
+     "approxSizeM": [
+      1.0,
+      2.05
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000022",
+     "how": "woodDoor()"
+    },
+    {
+     "id": "water-brick",
+     "kind": "other",
+     "where": "ground floor in dark brick, boards above",
+     "approxSizeM": [
+      60.0,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000022",
+     "how": "brick wall under boardedWall"
+    }
+   ]
+  },
+  {
+   "tag": "w03-271",
+   "bearing": 271,
+   "lengthM": 4.9,
+   "centre": [
+    4.9491685,
+    52.366421
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00232",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-windows-w03-271",
+     "kind": "other",
+     "where": "one wide and one small window on the bulging end",
+     "approxSizeM": [
+      1.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00254",
+     "how": "openings cut in the boards"
+    }
+   ]
+  },
+  {
+   "tag": "w04-91",
+   "bearing": 91,
+   "lengthM": 4.9,
+   "centre": [
+    4.9500905,
+    52.36641
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00254",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-windows-w04-91",
+     "kind": "other",
+     "where": "one wide and one small window on the bulging end",
+     "approxSizeM": [
+      1.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00254",
+     "how": "openings cut in the boards"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

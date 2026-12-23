@@ -1,0 +1,39 @@
+{
+ "id": "the-movies",
+ "name": "The Movies",
+ "heightMetres": 12.4,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1912,
+ "surveyedSource": "BAG pand 0363100012172951 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012172951 Haarlemmerdijk 157; 0363100012171348 Haarlemmerdijk 161-163 (The Movies); 0363100012172950 Haarlemmerdijk 155 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#c3271d",
+  "brick": "#6b5045",
+  "greyBrick": "#725243",
+  "ochre": "#e6e1cf",
+  "green": "#1f3a2c",
+  "blue": "#5f9fc4"
+ },
+ "attribution": {
+  "title": "The Movies",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

@@ -270,7 +270,8 @@ function buildFrontHouse(b: BuildingTools) {
     const g = new T.BufferGeometry(), p = [[-w / 2, 0, -d / 2], [w / 2, 0, -d / 2], [w / 2, 0, d / 2], [-w / 2, 0, d / 2], [0, h, -ridge / 2], [0, h, ridge / 2]];
     g.setAttribute('position', new T.Float32BufferAttribute([0, 4, 1, 1, 4, 5, 1, 5, 2, 2, 5, 3, 3, 5, 4, 3, 4, 0].flatMap(i => p[i]), 3)); g.computeVertexNormals(); add(g, c, x, y, z);
   }
-  function text(t: string, x: number, y: number, z: number, p: number, c: C) { const letters: Record<string, string[]> = {E: ['111', '100', '110', '100', '111'], F: ['111', '100', '110', '100', '100'], I: ['111', '010', '010', '010', '111'], L: ['100', '100', '100', '100', '111'], M: ['10001', '11011', '10101', '10001', '10001'], R: ['110', '101', '110', '101', '101'], S: ['111', '100', '111', '001', '111'], T: ['111', '010', '010', '010', '010'], X: ['101', '101', '010', '101', '101']}; const total = [...t].reduce((v, ch) => v + (letters[ch]?.[0].length ?? 2) + 1, 0) * p; let u = x - total / 2; for (const ch of t) { const rows = letters[ch]; if (rows) for (let j = 0; j < 5; j++) for (let k = 0; k < rows[j].length; k++) if (rows[j][k] === '1') box(u + k * p, y + (4 - j) * p, z, p * .85, p * .85, .08, c); u += ((rows?.[0].length ?? 2) + 1) * p; } }
+  /** A name on a front, in the crisp label face; `p` is a fifth of the letter height. */
+  function text(t: string, x: number, y: number, z: number, p: number, c: C) { b.sign(t, z, y, -x, p * 5 / 7, c, undefined, Math.PI / 2); }
 
   const W = 18.63, X0 = 2.065, F = 43.19, Fs = F + 0.26, back = 25.0, cornice = 20.2, zS = 7.25, zN = -11.38;
   const tx = (t: number) => X0 - W / 2 + t;   // local x of a point t metres from the viewer's left (south) end of the front

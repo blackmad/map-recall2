@@ -13,6 +13,12 @@ function dish(m: KitMesh, x: number, y: number, z: number, i: number): void {
   if (i % 3 === 1) { for (let k = 0; k < 6; k++) m.box(x - 0.062 + k * 0.021, x - 0.048 + k * 0.021, y, y + 0.01, z - 0.02, z + 0.05 + (k * 7 % 4) * 0.012, FRY); m.box(x - 0.07, x + 0.07, y + 0.004, y + 0.016, z - 0.07, z + 0.01, RED); return; }
   m.ball(x, y, z - 0.01, 0.09, CHINA, { sy: 0.08, sz: 0.7 }); m.ball(x - 0.02, y + 0.006, z, 0.045, BUN, { sy: 0.2 }); m.ball(x + 0.035, y + 0.006, z - 0.01, 0.035, LEAF, { sy: 0.2 }); m.ball(x + 0.01, y + 0.008, z + 0.03, 0.025, RED, { sy: 0.2 });
 }
+/** A cone with its scoops, or a sundae glass, for an ice cream parlour's pictures. */
+function cone(m: KitMesh, x: number, y: number, z: number, i: number): void {
+  if (i % 2) { m.box(x - 0.05, x + 0.05, y, y + 0.01, z - 0.12, z - 0.105, CHINA); m.box(x - 0.008, x + 0.008, y, y + 0.01, z - 0.105, z - 0.05, CHINA); m.ball(x, y, z - 0.02, 0.075, CHINA, { sy: 0.1, sz: 0.6 }); }
+  else m.loft([[[x + 0.055, y + 0.008, z], [x - 0.055, y + 0.008, z]], [[x + 0.002, y + 0.008, z - 0.15], [x - 0.002, y + 0.008, z - 0.15]]].map(r => [...r].reverse() as [number, number, number][]), BUN, { open: true });
+  for (const [k, [dx, dz]] of ([[-0.03, 0.03], [0.032, 0.035], [0, 0.085]] as const).entries()) m.ball(x + dx, y + 0.004, z + dz, 0.046, g(k * 3 + i), { sy: 0.16 }); m.ball(x, y + 0.008, z + 0.135, 0.015, RED, { sy: 0.3 });
+}
 export const TAKEAWAY: Module[] = [
   mod('kitchen', 'wall', 1.2, 0.62, 2.3, lod => {
     // Fryers and a griddle under a steel hood; painted boards with the dishes above, lit from the lamps, not from inside.
@@ -30,11 +36,11 @@ export const TAKEAWAY: Module[] = [
     // A wall of small lit doors with a snack behind each.
     const m = new KitMesh(lod); m.box(-0.6, 0.6, 0.012, 0.2, 0, 2.3, ACC, { skip: '-y-z', step: 0.4 }); for (let r = 0; r < 6; r++) for (let i = 0; i < 4; i++) { const x = -0.435 + i * 0.29, z = 0.42 + r * 0.28; m.box(x - 0.125, x + 0.125, 0.2, 0.214, z, z + 0.24, CHROME, { r: 0.008, skip: '-y' }); m.rect([x + 0.1, 0.216, z + 0.03], [-0.2, 0, 0], [0, 0, 0.18], GLOW, 9); if (lod < 2) m.tube([[x - 0.05, 0.225, z + 0.08], [x + 0.05, 0.225, z + 0.1]], 0.024, (r + i) % 3 ? paint('#b06a2c') : BUN, { caps: true }); } m.box(-0.6, 0.6, 0.2, 0.24, 2.12, 2.26, ACC2, { r: 0.01, skip: '-y' }); return m;
   }),
-  mod('ledge', 'wall', 1.2, 0.5, 2.3, lod => {
-    // Tiled wall with a ledge to eat at and two stools.
+  ...(['ledge', 'ledge-ices'] as const).map((id, ices) => mod(id, 'wall', 1.2, 0.5, 2.3, lod => {
+    // Tiled wall with a ledge to eat at and two stools; an ice cream parlour's pictures are of cones, not burgers.
     const m = new KitMesh(lod); tiles(m, 0, 1.3, CHINA); m.rect([0.6, 0.012, 1.3], [-1.2, 0, 0], [0, 0, 1], SOFT, 0.3); m.box(-0.6, 0.6, 0, 0.03, 1.3, 1.34, ACC, { r: 0.006, skip: '-y' }); m.box(-0.6, 0.6, 0.012, 0.3, 1.0, 1.035, paint(2, { gloss: true }), { r: 0.01 }); for (const x of [-0.3, 0.3]) { m.lathe(x, 0.42, [[0.15, 0.7], [0.165, 0.715], [0.16, 0.75], [0.08, 0.76]], ACC); m.tube([[x, 0.42, 0.02], [x, 0.42, 0.7]], 0.02, CHROME); m.lathe(x, 0.42, [[0.17, 0], [0.03, 0.03]], CHROME); }
-    for (const [i, x] of [-0.32, 0.26].entries()) { m.box(x - 0.2, x + 0.2, 0.014, 0.04, 1.5, 2.04, FIX, { r: 0.008, skip: '-y' }); m.rect([x + 0.17, 0.042, 1.53], [-0.34, 0, 0], [0, 0, 0.48], i ? ACC2 : g(3), 9); if (lod < 2) dish(m, x, 0.044, 1.76, i); } m.lathe(0, 0.16, [[0.026, 1.035], [0.03, 1.15], [0.01, 1.2]], RED); m.lathe(0.07, 0.16, [[0.026, 1.035], [0.03, 1.14], [0.01, 1.19]], FRY); return m;
-  }),
+    for (const [i, x] of [-0.32, 0.26].entries()) { m.box(x - 0.2, x + 0.2, 0.014, 0.04, 1.5, 2.04, FIX, { r: 0.008, skip: '-y' }); m.rect([x + 0.17, 0.042, 1.53], [-0.34, 0, 0], [0, 0, 0.48], i ? ACC2 : g(3), 9); if (lod < 2) (ices ? cone : dish)(m, x, 0.044, 1.76, i); } if (ices) { for (let k = 0; k < 3; k++) cup(m, -0.1 + k * 0.1, 0.16, 1.035, k % 2 ? ACC2 : WHITE); return m; } m.lathe(0, 0.16, [[0.026, 1.035], [0.03, 1.15], [0.01, 1.2]], RED); m.lathe(0.07, 0.16, [[0.026, 1.035], [0.03, 1.14], [0.01, 1.19]], FRY); return m;
+  })),
   mod('drinks', 'wall', 1.2, 0.6, 2.3, lod => {
     const m = new KitMesh(lod); m.rect([0.6, 0.012, 0], [-1.2, 0, 0], [0, 0, 2.3], SOFT, 0.3); m.box(-0.56, 0.2, 0.02, 0.56, 0, 2.05, ACC, { r: 0.014, skip: '-y-z' }); m.rect([0.15, 0.562, 0.24], [-0.66, 0, 0], [0, 0, 1.5], paint('#e8f6fb', { glow: true }), 9); for (let r = 0; r < 5; r++) for (let i = 0; i < 7; i++) { const x = -0.46 + i * 0.093, z = 0.26 + r * 0.3; const c = g(r + (i >> 1), { gloss: true }); if (lod === 2) m.box(x - 0.03, x + 0.03, 0.562, 0.6, z, z + 0.2, c, { skip: '-y-z' }); else m.lathe(x, 0.6, r % 2 ? [[0.032, z], [0.032, z + 0.13]] : [[0.03, z], [0.03, z + 0.15], [0.012, z + 0.2], [0.012, z + 0.235]], c, { seg: 7 }); } for (let r = 0; r < 5; r++) m.box(-0.52, 0.16, 0.562, 0.63, 0.245 + r * 0.3, 0.258 + r * 0.3, STEEL); m.box(-0.5, 0.14, 0.56, 0.575, 1.8, 1.98, ACC2, { r: 0.01 });
     for (let k = 0; k < 4; k++) m.box(0.27 + (k % 2) * 0.02, 0.57, 0.1, 0.46, k * 0.24, 0.225 + k * 0.24, [ACC2, g(2), g(4)][k % 3], { r: 0.01 }); return m;

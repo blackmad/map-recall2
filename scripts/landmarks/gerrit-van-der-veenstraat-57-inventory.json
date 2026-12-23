@@ -1,0 +1,413 @@
+{
+ "schemaVersion": 1,
+ "id": "gerrit-van-der-veenstraat-57",
+ "pand": "0363100012098993",
+ "brief": "scripts/landmarks/gerrit-van-der-veenstraat-57-brief.md",
+ "signature": [
+  "bays",
+  "bands",
+  "oriel",
+  "eave"
+ ],
+ "walls": [
+  {
+   "tag": "w01-276",
+   "bearing": 276,
+   "lengthM": 44.05,
+   "centre": [
+    4.87755,
+    52.34868
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002918_pano_0005_000217",
+   "capturedAt": "2023-01-05",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays",
+     "kind": "other",
+     "where": "three broad bays, four floors, standing out over the shops",
+     "approxSizeM": [
+      11.8,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002918_pano_0005_000217",
+     "how": "bay()"
+    },
+    {
+     "id": "bands",
+     "kind": "other",
+     "where": "yellow brick bands in red brick",
+     "approxSizeM": [
+      44,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002918_pano_0005_000217",
+     "how": "layers() and lines()"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "wide white windows, four a floor in every bay, one big pane or four narrow ones",
+     "approxSizeM": [
+      2.58,
+      1.62
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002918_pano_0005_000217",
+     "how": "bay()"
+    },
+    {
+     "id": "side-windows",
+     "kind": "window-shape",
+     "where": "a narrow window in both sides of the bays",
+     "approxSizeM": [
+      0.62,
+      1.62
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01587",
+     "how": "bay()"
+    },
+    {
+     "id": "attic",
+     "kind": "window-shape",
+     "where": "grey top floor with dark framed windows",
+     "approxSizeM": [
+      2.7,
+      1.72
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002918_pano_0005_000217",
+     "how": "west()"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "wide flat eave over the top floor",
+     "approxSizeM": [
+      44,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002918_pano_0005_000217",
+     "how": "eave()"
+    },
+    {
+     "id": "louvers",
+     "kind": "other",
+     "where": "dark louvers over the canopy",
+     "approxSizeM": [
+      5.5,
+      1.12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01144",
+     "how": "west()"
+    },
+    {
+     "id": "canopy",
+     "kind": "other",
+     "where": "thin metal canopy",
+     "approxSizeM": [
+      41,
+      0.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01144",
+     "how": "canopy()"
+    },
+    {
+     "id": "fish",
+     "kind": "lettering",
+     "where": "Centrale Vishandel, cream on dark",
+     "approxSizeM": [
+      3.8,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002918_pano_0005_000217",
+     "how": "storeSign(), a stock sans"
+    },
+    {
+     "id": "cheese",
+     "kind": "lettering",
+     "where": "Alexanderhoeve",
+     "approxSizeM": [
+      1.5,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002918_pano_0005_000217",
+     "how": "storeSign(), a stock serif"
+    },
+    {
+     "id": "barrett",
+     "kind": "lettering",
+     "where": "HOLLAND & BARRETT",
+     "approxSizeM": [
+      1.6,
+      0.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01144",
+     "how": "storeSign(), a stock serif"
+    },
+    {
+     "id": "pearle",
+     "kind": "lettering",
+     "where": "Pearle, white on green",
+     "approxSizeM": [
+      1,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01144",
+     "how": "storeSign(), without the eye"
+    },
+    {
+     "id": "etos",
+     "kind": "lettering",
+     "where": "Etos, black on white",
+     "approxSizeM": [
+      0.8,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01144",
+     "how": "storeSign()"
+    },
+    {
+     "id": "loose",
+     "kind": "other",
+     "where": "racks, awnings, signs on the street",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-15_11-16-59_01144",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every day"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 48.6,
+   "centre": [
+    4.87798,
+    52.34889
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002404_pano_0003_000034",
+   "capturedAt": "2022-01-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "oriel",
+     "kind": "other",
+     "where": "round oriel of three floors at the corner",
+     "approxSizeM": [
+      2.9,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01587",
+     "how": "corner()"
+    },
+    {
+     "id": "north-bays",
+     "kind": "other",
+     "where": "two broad bays of three floors",
+     "approxSizeM": [
+      12,
+      9.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002404_pano_0003_000034",
+     "how": "bay()"
+    },
+    {
+     "id": "terrace",
+     "kind": "other",
+     "where": "terrace beside the oriel, the wall behind it set back",
+     "approxSizeM": [
+      2.1,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01587",
+     "how": "corner()"
+    },
+    {
+     "id": "round",
+     "kind": "window-shape",
+     "where": "round windows with a bar",
+     "approxSizeM": [
+      0.84,
+      0.84
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002404_pano_0003_000034",
+     "how": "round()"
+    },
+    {
+     "id": "grey",
+     "kind": "other",
+     "where": "grey clad top floors with dark glass boxes",
+     "approxSizeM": [
+      8,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002404_pano_0003_000034",
+     "how": "top() and north()"
+    },
+    {
+     "id": "ah",
+     "kind": "lettering",
+     "where": "Albert Heijn over the entrance",
+     "approxSizeM": [
+      2.6,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002404_pano_0003_000034",
+     "how": "storeSign(), a stock sans"
+    },
+    {
+     "id": "panels",
+     "kind": "other",
+     "where": "blue panel with the ah logo and a red one",
+     "approxSizeM": [
+      2.4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002404_pano_0003_000034",
+     "how": "north()"
+    },
+    {
+     "id": "parking",
+     "kind": "lettering",
+     "where": "COMPONISTEN QUARTIER over the garage doors",
+     "approxSizeM": [
+      4.6,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002404_pano_0003_000034",
+     "how": "storeSign(), a stock serif"
+    },
+    {
+     "id": "garage",
+     "kind": "other",
+     "where": "green doors at the low east end",
+     "approxSizeM": [
+      2.95,
+      4.25
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002404_pano_0003_000034",
+     "how": "north()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 48.2,
+   "centre": [
+    4.8779,
+    52.34845
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241217_0841_Track49_Sphere_00003",
+   "capturedAt": "2024-12-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-bays",
+     "kind": "other",
+     "where": "two broad bays of three floors",
+     "approxSizeM": [
+      12,
+      9.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241217_0841_Track49_Sphere_00003",
+     "how": "bay()"
+    },
+    {
+     "id": "porch",
+     "kind": "other",
+     "where": "slanting way in to the flats under the bay",
+     "approxSizeM": [
+      5,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241217_0841_Track49_Sphere_00003",
+     "how": "south()"
+    },
+    {
+     "id": "strip",
+     "kind": "window-shape",
+     "where": "long strip of high windows",
+     "approxSizeM": [
+      16.5,
+      0.66
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241217_0841_Track49_Sphere_00003",
+     "how": "south()"
+    },
+    {
+     "id": "film",
+     "kind": "window-shape",
+     "where": "Etos windows with film",
+     "approxSizeM": [
+      4.5,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_11-16-59_01458",
+     "how": "south()"
+    },
+    {
+     "id": "corner-terrace",
+     "kind": "other",
+     "where": "small terraces beside the corner",
+     "approxSizeM": [
+      1.2,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241217_0841_Track49_Sphere_00003",
+     "how": "south()"
+    },
+    {
+     "id": "scaffold",
+     "kind": "other",
+     "where": "scaffold at the low east end",
+     "approxSizeM": [
+      2.8,
+      10
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20241217_0841_Track49_Sphere_00003",
+     "skip": {
+      "reason": "temporary",
+      "note": "gone on the photos of July 2025"
+     }
+    }
+   ]
+  }
+ ]
+}

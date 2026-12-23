@@ -1,0 +1,18 @@
+{
+ "pair": "wn-kerb-corner",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the ground is nearly identical in both, but picture 2's pavement corner is blunted with separate kerb stones, more like a real kerb than picture 1's knife-sharp point (small difference)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "f58dfd73c30933bd9d422253aeb552ca94fc73fb",
+   "after": "6d7f4596e6495191613f7273c54fcb53a9373381"
+  }
+ ],
+ "answer": "sheet 1: 2 - the ground is nearly identical in both, but picture 2's pavement corner is blunted with separate kerb stones, more like a real kerb than picture 1's knife-sharp point (small difference)"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerdijk-22-30",
+ "name": "Haarlemmerdijk 22-30",
+ "heightMetres": 16.5,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1837,
+ "surveyedSource": "BAG pand 0363100012167819 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012167819 Haarlemmerdijk 22-24; 0363100012167820 Haarlemmerdijk 26; 0363100012167821 Haarlemmerdijk 28-30 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#8c7862",
+  "bronze": "#89564a",
+  "blue": "#4c4a4c",
+  "ochre": "#b9b2a1",
+  "pink": "#8a4a28",
+  "gold": "#b8733a",
+  "green": "#3f4954"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 22-30",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

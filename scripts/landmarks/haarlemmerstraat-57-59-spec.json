@@ -1,0 +1,36 @@
+{
+ "id": "haarlemmerstraat-57-59",
+ "name": "Haarlemmerstraat 57-59",
+ "heightMetres": 12.9,
+ "galleryView": {
+  "yawDeg": 44,
+  "pitchDeg": 10
+ },
+ "bagYear": 1730,
+ "surveyedSource": "BAG pand 0363100012179578 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012179578 Haarlemmerstraat 57-59 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "pink": "#54423d",
+  "sandstone": "#a89c8c",
+  "ochre": "#cfc5b0"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 57-59",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  314,
+  134
+ ]
+}

@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-128-148",
+ "pand": "0363100012180345",
+ "brief": "scripts/landmarks/haarlemmerstraat-128-148-brief.md",
+ "signature": [
+  "b132-gables",
+  "b138-gable",
+  "b146-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 7.2,
+   "centre": [
+    4.890094,
+    52.3811105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02145",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b146-bays",
+     "kind": "other",
+     "where": "146-148: two stacks of three white bay windows",
+     "approxSizeM": [
+      2.3,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002531_pano_0000_000106",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "b144-shop",
+     "kind": "other",
+     "where": "144: white timber front of two storeys",
+     "approxSizeM": [
+      3.6,
+      6.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002531_pano_0000_000106",
+     "how": "front, entablature"
+    },
+    {
+     "id": "b142-gable",
+     "kind": "crest",
+     "where": "142: tall bell gable with vases",
+     "approxSizeM": [
+      3.5,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002531_pano_0000_000106",
+     "how": "bellGable"
+    },
+    {
+     "id": "b138-gable",
+     "kind": "crest",
+     "where": "138-140: wide bell gable with scrolls and crest",
+     "approxSizeM": [
+      6.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002531_pano_0000_000106",
+     "how": "bellGable"
+    },
+    {
+     "id": "b132-gables",
+     "kind": "crest",
+     "where": "132-136: arched gable window and three timber gables",
+     "approxSizeM": [
+      13.8,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002531_pano_0000_000106",
+     "how": "poly, ribbon"
+    },
+    {
+     "id": "b132-name",
+     "kind": "sign",
+     "where": "132-136: tiled name St. Antonia Meisjesschool",
+     "approxSizeM": [
+      5.5,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002531_pano_0000_000106",
+     "how": "letters"
+    },
+    {
+     "id": "b132-anchors",
+     "kind": "relief",
+     "where": "132-136: wrought-iron wall anchors",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002531_pano_0000_000106",
+     "how": "anchor"
+    },
+    {
+     "id": "b128-cornice",
+     "kind": "other",
+     "where": "128-130: cream entablature broken by a loft window",
+     "approxSizeM": [
+      7.2,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002531_pano_0000_000106",
+     "how": "entablature, dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w02-40",
+   "bearing": 40,
+   "lengthM": 7.1,
+   "centre": [
+    4.890346,
+    52.3812805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-313",
+   "bearing": 313,
+   "lengthM": 6.2,
+   "centre": [
+    4.8902705,
+    52.3812255
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-314",
+   "bearing": 314,
+   "lengthM": 4.8,
+   "centre": [
+    4.890282,
+    52.3812855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

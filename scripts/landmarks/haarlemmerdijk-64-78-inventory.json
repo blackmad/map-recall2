@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-64-78",
+ "pand": "0363100012177586",
+ "brief": "scripts/landmarks/haarlemmerdijk-64-78-brief.md",
+ "signature": [
+  "h64-gable",
+  "h68-gable",
+  "h66-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-132",
+   "bearing": 132,
+   "lengthM": 10,
+   "centre": [
+    4.8875895,
+    52.38258
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 7.1,
+   "centre": [
+    4.8875025,
+    52.3825675
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_02379",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "h64-gable",
+     "kind": "other",
+     "where": "64: bell gable with carved lions on the shoulders over a black shop front",
+     "approxSizeM": [
+      7,
+      13.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "bellGable"
+    },
+    {
+     "id": "h68-gable",
+     "kind": "other",
+     "where": "68: bell gable with carved shoulders and a double window",
+     "approxSizeM": [
+      4.5,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "bellGable"
+    },
+    {
+     "id": "h66-cornice",
+     "kind": "other",
+     "where": "66: double white cornice with little frieze lights",
+     "approxSizeM": [
+      4.5,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "entablature"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
