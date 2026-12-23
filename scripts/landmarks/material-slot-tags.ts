@@ -700,6 +700,51 @@ const GULDEN_NIGELLE: Readonly<Record<string, SlotTag>> = {
 
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
   // Esso on the Marnixstraat: a sheet-metal building, so nearly every palette name is paint.
+  'metro-waterlooplein': {
+    blue: {slot: 'paint', measured: '#2f6cab', why: 'the blue steel frames and roof sheets'},
+    concrete: {slot: 'stone', measured: '#a39f94', why: 'weathered board-marked concrete'},
+    greyBrick: {slot: 'paint', measured: '#3b4045', why: 'dark steel posts and louvre frames'},
+    red: {slot: 'paint', measured: '#c22f2a', why: 'the red gate and the red band of the sign'},
+    dark: {slot: 'paint', measured: '#24272a', why: 'the unlit hall and stairs'},
+    ochre: {slot: 'paint', measured: '#f1f1ec', why: 'the white M'},
+    paintBlack: {slot: 'paint', measured: '#1f2b57', why: 'the dark blue sign cube and louvre blades'},
+  },
+  'rembrandt-tower': {
+    stone: {slot: 'stone', measured: '#b0aea7', why: 'grey granite, sunlit (recording_2025-06-20_12-01-53_01741)'},
+    concrete: {slot: 'stone', measured: '#a3a19b', why: 'the granite behind the grid and the sloping sills'},
+    slate: {slot: 'paint', measured: '#3a434e', why: 'the dark panel under every window'},
+  },
+  'mezrab-veemkade': {
+    brick: {slot: 'brick', measured: '#6e564f', why: 'brown warehouse brick, read off the panoramas of 2025-06-16'},
+    copper: {slot: 'brick', measured: '#87503f', why: 'the recesses of the five glazed bays, brick painted terracotta'},
+    pink: {slot: 'paint', measured: '#1e2124', why: 'the black sign boards and the flag'},
+    sandstone: {slot: 'paint', measured: '#e4e4de', why: 'the letters on them'},
+    slate: {slot: 'paint', measured: '#8fa3a8', why: 'the glass rails of the quay and the roof terrace'},
+  },
+  'metro-wibautstraat-west': {
+    concrete: {slot: 'stone', measured: '#a39f94', why: 'weathered board-marked concrete'},
+    greyBrick: {slot: 'paint', measured: '#3b4045', why: 'dark steel posts and louvre frames'},
+    red: {slot: 'paint', measured: '#c22f2a', why: 'the red gate and the red band of the sign'},
+    dark: {slot: 'paint', measured: '#24272a', why: 'the unlit hall and stairs'},
+    ochre: {slot: 'paint', measured: '#f1f1ec', why: 'the white M'},
+    paintBlack: {slot: 'paint', measured: '#1f2b57', why: 'the dark blue sign cube and louvre blades'},
+  },
+  'metro-wibautstraat-east': {
+    concrete: {slot: 'stone', measured: '#a39f94', why: 'weathered board-marked concrete'},
+    greyBrick: {slot: 'paint', measured: '#3b4045', why: 'dark steel posts and louvre frames'},
+    red: {slot: 'paint', measured: '#c22f2a', why: 'the red gate and the red band of the sign'},
+    dark: {slot: 'paint', measured: '#24272a', why: 'the unlit hall and stairs'},
+    ochre: {slot: 'paint', measured: '#f1f1ec', why: 'the white M'},
+    paintBlack: {slot: 'paint', measured: '#1f2b57', why: 'the dark blue sign cube and louvre blades'},
+  },
+  'metro-mauritskade': {
+    concrete: {slot: 'stone', measured: '#a39f94', why: 'weathered board-marked concrete'},
+    greyBrick: {slot: 'paint', measured: '#3b4045', why: 'dark steel posts and louvre frames'},
+    red: {slot: 'paint', measured: '#c22f2a', why: 'the red gate and the red band of the sign'},
+    dark: {slot: 'paint', measured: '#24272a', why: 'the unlit hall and stairs'},
+    ochre: {slot: 'paint', measured: '#f1f1ec', why: 'the white M'},
+    paintBlack: {slot: 'paint', measured: '#1f2b57', why: 'the dark blue sign cube and louvre blades'},
+  },
   'esso-marnixstraat': {
     stone: {slot: 'paint', measured: '#eceeea', why: 'the white sheet-metal fascia, columns and wall panels'},
     red: {slot: 'paint', measured: '#d8323a', why: 'the red Esso band, letters and boards'},

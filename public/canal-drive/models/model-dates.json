@@ -1832,13 +1832,13 @@
       "dateSource": "asset-update"
     },
     "concertgebouw.lod1": {
-      "updatedAt": "2026-12-23T00:56:50.962Z",
-      "version": "02be6136f20c14f2",
+      "updatedAt": "2026-12-23T03:37:29.848Z",
+      "version": "3bd69b6bcce1b63b",
       "dateSource": "asset-update"
     },
     "concertgebouw.lod2": {
-      "updatedAt": "2026-12-23T00:56:52.966Z",
-      "version": "8ee286aecac568e0",
+      "updatedAt": "2026-12-23T03:37:32.984Z",
+      "version": "1c82b35872fef904",
       "dateSource": "asset-update"
     },
     "condomerie": {
@@ -2902,13 +2902,13 @@
       "dateSource": "asset-update"
     },
     "driekoningenstraat-1-17.lod1": {
-      "updatedAt": "2026-12-22T19:26:13.699Z",
-      "version": "0485988db5fef9ef",
+      "updatedAt": "2026-12-23T03:37:30.620Z",
+      "version": "107aa2b4f9acc7f9",
       "dateSource": "asset-update"
     },
     "driekoningenstraat-1-17.lod2": {
-      "updatedAt": "2026-12-22T19:26:31.075Z",
-      "version": "c9096f33a8a4bea1",
+      "updatedAt": "2026-12-23T03:37:43.176Z",
+      "version": "712dd14936f2abfd",
       "dateSource": "asset-update"
     },
     "droogbak": {
@@ -4852,13 +4852,13 @@
       "dateSource": "asset-update"
     },
     "herengracht-411-435.lod1": {
-      "updatedAt": "2026-12-22T19:26:11.647Z",
-      "version": "a9413580d82e9164",
+      "updatedAt": "2026-12-23T03:37:30.284Z",
+      "version": "7bc7e1f2ba8c4c10",
       "dateSource": "asset-update"
     },
     "herengracht-411-435.lod2": {
-      "updatedAt": "2026-12-22T19:26:24.831Z",
-      "version": "7fa473c3e9b7a273",
+      "updatedAt": "2026-12-23T03:37:41.244Z",
+      "version": "0569dee0d6e38349",
       "dateSource": "asset-update"
     },
     "herengracht-441-453": {
@@ -5917,13 +5917,13 @@
       "dateSource": "asset-update"
     },
     "huize-lydia.lod1": {
-      "updatedAt": "2026-12-23T00:26:22.597Z",
-      "version": "ebce7aa799882c65",
+      "updatedAt": "2026-12-23T03:37:29.960Z",
+      "version": "403a417ef064abcf",
       "dateSource": "asset-update"
     },
     "huize-lydia.lod2": {
-      "updatedAt": "2026-12-23T00:27:19.289Z",
-      "version": "0b42b3c8711b96c7",
+      "updatedAt": "2026-12-23T03:37:33.264Z",
+      "version": "1a15f78d72aab259",
       "dateSource": "asset-update"
     },
     "hva-rhijnspoorplein-2": {
@@ -7062,13 +7062,13 @@
       "dateSource": "asset-update"
     },
     "klapmutsenveem-30.lod1": {
-      "updatedAt": "2026-12-22T22:22:51.671Z",
-      "version": "646c6f47d01eaab0",
+      "updatedAt": "2026-12-23T03:37:30.184Z",
+      "version": "aeb888558159e56a",
       "dateSource": "asset-update"
     },
     "klapmutsenveem-30.lod2": {
-      "updatedAt": "2026-12-22T22:23:27.059Z",
-      "version": "5c7c24dc5e0a6e50",
+      "updatedAt": "2026-12-23T03:37:40.732Z",
+      "version": "1ad4a8262ff2c05a",
       "dateSource": "asset-update"
     },
     "kleine-komedie": {
@@ -7452,13 +7452,13 @@
       "dateSource": "asset-update"
     },
     "kromme-waal-9-38.lod1": {
-      "updatedAt": "2026-12-22T19:26:15.239Z",
-      "version": "ef6673365bfff269",
+      "updatedAt": "2026-12-23T03:37:30.952Z",
+      "version": "8ff07449e91b318f",
       "dateSource": "asset-update"
     },
     "kromme-waal-9-38.lod2": {
-      "updatedAt": "2026-12-22T19:26:42.911Z",
-      "version": "5da9c476dff730aa",
+      "updatedAt": "2026-12-23T03:37:48.948Z",
+      "version": "7fa22e2396a8d7d0",
       "dateSource": "asset-update"
     },
     "kuipers-lutmastraat": {
@@ -8371,6 +8371,46 @@
       "version": "ce7814fea4b2f102",
       "dateSource": "asset-update"
     },
+    "metro-mauritskade": {
+      "updatedAt": "2026-12-23T03:49:50.368Z",
+      "version": "5e9e0f5ad1b629b1",
+      "dateSource": "asset-update"
+    },
+    "metro-mauritskade.lod2": {
+      "updatedAt": "2026-12-23T03:51:11.428Z",
+      "version": "126b9558f6f8be34",
+      "dateSource": "asset-update"
+    },
+    "metro-waterlooplein": {
+      "updatedAt": "2026-12-23T03:50:52.876Z",
+      "version": "43e3c343c5c896f9",
+      "dateSource": "asset-update"
+    },
+    "metro-waterlooplein.lod2": {
+      "updatedAt": "2026-12-23T03:51:11.052Z",
+      "version": "a809974c13c83341",
+      "dateSource": "asset-update"
+    },
+    "metro-wibautstraat-east": {
+      "updatedAt": "2026-12-23T03:49:50.352Z",
+      "version": "7f9df86514b61785",
+      "dateSource": "asset-update"
+    },
+    "metro-wibautstraat-east.lod2": {
+      "updatedAt": "2026-12-23T03:51:11.320Z",
+      "version": "bb542be807a03297",
+      "dateSource": "asset-update"
+    },
+    "metro-wibautstraat-west": {
+      "updatedAt": "2026-12-23T03:49:50.332Z",
+      "version": "07a6bec5570de495",
+      "dateSource": "asset-update"
+    },
+    "metro-wibautstraat-west.lod2": {
+      "updatedAt": "2026-12-23T03:51:11.196Z",
+      "version": "2deeaeaeb9340cfb",
+      "dateSource": "asset-update"
+    },
     "metz-keizersgracht-455": {
       "updatedAt": "2026-12-01T12:40:37.667Z",
       "version": "f8b5ec6158df89e6",
@@ -8387,18 +8427,18 @@
       "dateSource": "asset-update"
     },
     "mezrab-veemkade": {
-      "updatedAt": "2026-12-18T19:12:26.583Z",
-      "version": "775836657c5f4425",
+      "updatedAt": "2026-12-23T04:18:43.064Z",
+      "version": "3c2fe81ab756e3c8",
       "dateSource": "asset-update"
     },
     "mezrab-veemkade.lod1": {
-      "updatedAt": "2026-12-19T14:32:23.022Z",
-      "version": "d31e69ecc8ea0c18",
+      "updatedAt": "2026-12-23T04:08:07.172Z",
+      "version": "c293d504470c62f4",
       "dateSource": "asset-update"
     },
     "mezrab-veemkade.lod2": {
-      "updatedAt": "2026-12-19T14:32:23.022Z",
-      "version": "0ef7fa994673e0a9",
+      "updatedAt": "2026-12-23T04:08:11.616Z",
+      "version": "05fd79974c0fd3bc",
       "dateSource": "asset-update"
     },
     "micropia-ledenlokalen": {
@@ -10527,13 +10567,13 @@
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-162-170.lod1": {
-      "updatedAt": "2026-12-22T19:26:12.751Z",
-      "version": "6912376a4c499515",
+      "updatedAt": "2026-12-23T03:37:30.384Z",
+      "version": "1fe1c08f58d381e5",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-162-170.lod2": {
-      "updatedAt": "2026-12-22T19:26:27.843Z",
-      "version": "039b09687d750ad3",
+      "updatedAt": "2026-12-23T03:37:42.076Z",
+      "version": "0b7ccb9e9b11cc06",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-171-175": {
@@ -10767,13 +10807,13 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod1": {
-      "updatedAt": "2026-12-22T19:26:14.455Z",
-      "version": "e9b1c560232df31f",
+      "updatedAt": "2026-12-23T03:37:30.812Z",
+      "version": "6084e32941b9a08e",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807.lod2": {
-      "updatedAt": "2026-12-22T19:26:34.455Z",
-      "version": "295e8e1a1bf7083c",
+      "updatedAt": "2026-12-23T03:37:44.244Z",
+      "version": "fa6cc311692e4e97",
       "dateSource": "asset-update"
     },
     "prinsengracht-808": {
@@ -11077,8 +11117,8 @@
       "dateSource": "asset-update"
     },
     "rembrandt-tower": {
-      "updatedAt": "2026-12-13T21:30:20.420Z",
-      "version": "95bfba83de4c3598",
+      "updatedAt": "2026-12-23T04:18:42.852Z",
+      "version": "7cd54d4e929f4b0f",
       "dateSource": "asset-update"
     },
     "rembrandt-tower.lod1": {
@@ -11762,13 +11802,13 @@
       "dateSource": "asset-update"
     },
     "singel-20-34.lod1": {
-      "updatedAt": "2026-12-22T19:26:13.531Z",
-      "version": "ecb025b7a248945d",
+      "updatedAt": "2026-12-23T03:37:30.500Z",
+      "version": "86aff8241b447228",
       "dateSource": "asset-update"
     },
     "singel-20-34.lod2": {
-      "updatedAt": "2026-12-22T19:26:30.347Z",
-      "version": "eb23ef4eb83b2ead",
+      "updatedAt": "2026-12-23T03:37:42.656Z",
+      "version": "f2b5758856301c2b",
       "dateSource": "asset-update"
     },
     "singel-381-385": {
@@ -14187,13 +14227,13 @@
       "dateSource": "asset-update"
     },
     "westermarkt-1-17.lod1": {
-      "updatedAt": "2026-12-22T19:26:14.031Z",
-      "version": "b64b1db14bbcbe79",
+      "updatedAt": "2026-12-23T03:37:30.716Z",
+      "version": "ba8922491f080399",
       "dateSource": "asset-update"
     },
     "westermarkt-1-17.lod2": {
-      "updatedAt": "2026-12-22T19:26:32.491Z",
-      "version": "4625f3d12c5c4536",
+      "updatedAt": "2026-12-23T03:37:43.684Z",
+      "version": "e596490726f88336",
       "dateSource": "asset-update"
     },
     "westermoskee": {

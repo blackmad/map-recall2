@@ -38,6 +38,7 @@
 "lammers-amsteldijk-noord":{"lift":-0.18,"gx":0.0147,"gy":0.0164},
 "lippits-hilligaert":{"lift":0.02,"gx":-0.0014,"gy":0.0155},
 "marinekazerne-kattenburgerstraat":{"lift":0.23,"gx":0,"gy":0},
+"metro-waterlooplein":{"lift":0.29,"gx":0,"gy":0},
 "nieuwe-herengracht-181-235":{"lift":0.74,"gx":-0.0202,"gy":-0.0053},
 "nieuwen-amstel-maasstraat":{"lift":0.2,"gx":0,"gy":0},
 "nieuwezijds-voorburgwal-159-177":{"lift":0.09,"gx":0,"gy":0},

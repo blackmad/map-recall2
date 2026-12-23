@@ -2,10 +2,12 @@ import * as T from 'three';
 import type { BuildingTools } from './cultural-builders';
 import specs from './amstel-towers-specs.json';
 import sources from './amstel-towers-footprints.json';
+import {buildRembrandtTower} from './rembrandt-tower-builder';
 
-/** Three original, native-scale towers: granite Art Deco crown, curved glass
+/** Three original, native-scale towers: the granite Rembrandt Tower (rembrandt-tower-builder.ts), curved glass
  * corporate complex, and offset glass bays beside a solid central slab. */
 export function buildAmstelTowerLandmark(id: string, _width: number, _depth: number, b: BuildingTools): void {
+  if (id === 'rembrandt-tower') return buildRembrandtTower(b);
   type P = [number, number]; type C = Parameters<BuildingTools['add']>[1];
   const spec = specs.find(s => s.id === id), source = sources.find(s => s.id === id);
   if (!spec || !source) throw new Error(`No Amstel tower source for ${id}`);
@@ -77,33 +79,7 @@ export function buildAmstelTowerLandmark(id: string, _width: number, _depth: num
   const office = (x0: number, x1: number, z0: number, z1: number, base: number, top: number, colour: C = 'stone', pitch = 3.45, mullion: C = 'stone') => {
     const ring = part(x0, x1, z0, z1, base, top, colour); glassGrid(ring, base, top, pitch, mullion); return ring;
   };
-  if (id === 'rembrandt-tower') {
-    // The nine-storey stepped podium remains broad. Four glass corner oriels
-    // rise past the twenty regular office floors into freestanding crowns.
-    office(-100, 100, -100, 100, 0, 22.05, 'stone', 3.4);
-    office(-18.7, 20.8, -16.9, 22.0, 22.05, 37.02, 'stone', 3.7);
-    office(-15.4, 17.9, -13.6, 19.1, 37.02, 106.85, 'stone', 3.45);
-    for (const x of [-14.0, 16.1]) for (const z of [-11.9, 17.2]) {
-      const corners = part(x - 3.0, x + 3.0, z - 3.0, z + 3.0, 37.02, 120.47, 'glass');
-      glassGrid(corners, 37.02, 120.47, 3.45, 'frame');
-      b.box(x, 120.47, z, 6.0, .20, 6.0, 'frame');
-    }
-    office(-13.2, 16.1, -13.0, 17.6, 106.85, 110.1, 'stone', 3.25);
-    office(-11.6, 14.1, -10.3, 14.8, 110.1, 120.5, 'stone', 3.45);
-    office(-9.2, 12.3, -7.9, 13.1, 120.5, 132.4, 'stone', 3.8);
-    // Recessed crown eyes and small mechanical centre, not a large pyramid.
-    b.box(1.55, 132.4, 2.6, 7.0, 2.6, 6.8, 'stone');
-    for (const z of [-1, 6.2]) b.box(1.55, 133.2, z, 4.8, 1.5, .12, 'dark');
-    for (const y of [135, 136.2, 137.3]) b.add(new T.CylinderGeometry(1.4, 1.4, .33, 10), 'stone', 1.55, y, 2.6);
-    b.add(new T.CylinderGeometry(.22, .42, 12.3, 8), 'white', 1.55, 143.65, 2.6);
-    b.box(1.55, 149.7, 2.6, .48, .30, .48, 'gold');
-    // Photographed south-facing entrance portico: visibly open columns.
-    b.box(1.5, 4.8, 23.8, 25.4, .42, 5.5, 'stone');
-    for (const x of [-10.5, -5, 1.5, 8, 13.5]) b.box(x, 0, 25.7, .40, 4.8, .40, 'stone');
-    b.box(1.5, 5.2, 26.49, 12.4, 10.8, .13, 'glass');
-    for (const x of [-4.6, 1.5, 7.6]) b.box(x, 5.2, 26.62, .23, 10.8, .15, 'frame');
-    b.sign('REMBRANDT', 1.5, 4.94, 26.61, .15, 'dark');
-  } else if (id === 'breitner-tower') {
+  if (id === 'breitner-tower') {
     // One real physical parent: curved northern low-rise block, transparent
     // linking hall, and three stepped-height glass plates at the south end.
     office(-100, 100, -100, 13.0, 0, 16.55, 'white', 3.7, 'frame');

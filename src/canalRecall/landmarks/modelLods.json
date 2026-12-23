@@ -2008,15 +2008,16 @@
   }
  },
  "rembrandt-tower": {
-  "sourceHash": "95bfba83de4c3598",
-  "buildVersion": 2,
-  "bytes": 61332,
-  "triangles": 2382,
+  "sourceHash": "7cd54d4e929f4b0f",
+  "buildVersion": 3,
+  "bytes": 245820,
+  "triangles": 18850,
+  "far": true,
   "lod2": {
-   "sourceHash": "95bfba83de4c3598",
+   "sourceHash": "7cd54d4e929f4b0f",
    "buildVersion": 6,
-   "bytes": 7748,
-   "triangles": 314
+   "bytes": 36040,
+   "triangles": 1914
   }
  },
  "breitner-tower": {
@@ -2825,15 +2826,16 @@
   }
  },
  "mezrab-veemkade": {
-  "sourceHash": "775836657c5f4425",
-  "buildVersion": 2,
-  "bytes": 41912,
-  "triangles": 1636,
+  "sourceHash": "3c2fe81ab756e3c8",
+  "buildVersion": 3,
+  "bytes": 106116,
+  "triangles": 5862,
+  "far": true,
   "lod2": {
-   "sourceHash": "775836657c5f4425",
+   "sourceHash": "3c2fe81ab756e3c8",
    "buildVersion": 6,
-   "bytes": 8132,
-   "triangles": 182
+   "bytes": 25604,
+   "triangles": 1161
   }
  },
  "podium-mozaiek": {
@@ -12841,6 +12843,38 @@
    "bytes": 12092,
    "triangles": 319,
    "cap": 320
+  }
+ },
+ "metro-waterlooplein": {
+  "lod2": {
+   "sourceHash": "43e3c343c5c896f9",
+   "buildVersion": 6,
+   "bytes": 4580,
+   "triangles": 44
+  }
+ },
+ "metro-wibautstraat-west": {
+  "lod2": {
+   "sourceHash": "07a6bec5570de495",
+   "buildVersion": 6,
+   "bytes": 3484,
+   "triangles": 30
+  }
+ },
+ "metro-wibautstraat-east": {
+  "lod2": {
+   "sourceHash": "7f9df86514b61785",
+   "buildVersion": 6,
+   "bytes": 3484,
+   "triangles": 30
+  }
+ },
+ "metro-mauritskade": {
+  "lod2": {
+   "sourceHash": "5e9e0f5ad1b629b1",
+   "buildVersion": 6,
+   "bytes": 3368,
+   "triangles": 24
   }
  }
 }

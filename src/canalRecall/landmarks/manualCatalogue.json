@@ -6486,7 +6486,7 @@
         52.3450817261875
       ],
       "northOffsetDegrees": -20.3,
-      "source": "Current BAG 0363100012113758 and exact OSM parent; native +X heading 69.7 degrees, scale 1. Original simplified roof/terrace massing based on 3DBAG/AHN measured envelope and primary architectural references; published architecture heights guide visible crowns rather than copying a third-party mesh."
+      "source": "Plan and heights from AHN (0.5 m surface model) and BAG 0363100012113758; native +X heading 69.7 degrees, scale 1. Storeys, piers and windows read from Gemeente Amsterdam panoramas (CC BY 4.0) recording_2025-06-20_12-01-53_01741, _01762, _01767 and TMX7316010203-001920_pano_0008_001260."
     },
     "attribution": {
       "title": "Rembrandt Tower",
@@ -6495,6 +6495,15 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction. Exact physical parent scope; separate Blookerhuisje, Rotonda, neighbouring towers and the shared public square retained."
+    },
+    "materialOverrides": {
+      "stone": "#b0aea7",
+      "concrete": "#a3a19b",
+      "glass": "#4c6780",
+      "slate": "#3a434e",
+      "white": "#d5d8d6",
+      "dark": "#2b2f33",
+      "green": "#5d7a45"
     }
   },
   {
@@ -10404,7 +10413,7 @@
   },
   {
     "id": "mezrab-veemkade",
-    "name": "Mezrab, Veemkade 576 (Pakhuis Wilhelmina)",
+    "name": "Pakhuis Wilhelmina and Mezrab, Veemkade 576",
     "assetKind": "standalone-structure",
     "landmarkId": "requested-mezrab-veemkade",
     "modelUrl": "./models/mezrab-veemkade.glb",
@@ -10424,7 +10433,7 @@
         52.375992635979806
       ],
       "northOffsetDegrees": 0,
-      "source": "Baked native east/south axes (mezrab-veemkade-builder.ts). Anchor = the BAG front line of pand 0363100012118320 on Veemkade (wall RD 123763.70,487653.55 -> 123667.65,487681.42, BAG CC0) at 52.5 m from its east end, the axis of the 576 loading bay. The warehouse wall itself stays the installed large recipe (recipe-large-waagdragerhof-198-118320, its brick 0.22 m behind the BAG line here); this model adds the bay, perron, signs and flag in front of it. Read from Gemeente Amsterdam panoramas 2025-06-16 (CC BY 4.0): recording_2025-06-16_08-26-12_01555, 01558, and the wall rectified at 23.7 px/m."
+      "source": "Baked native east/south axes (mezrab-veemkade-builder.ts). Anchor = the BAG front line of pand 0363100012118320 on Veemkade (wall RD 123763.70,487653.55 -> 123667.65,487681.42, BAG CC0) at 52.5 m from its east end, the axis of the 576 loading bay. The model is a brick skin over the whole front, before the installed large recipe (recipe-large-waagdragerhof-198-118320), which keeps the tower, roofs and other sides. Read from 21 Gemeente Amsterdam panoramas of 2025-06-16 (CC BY 4.0), recording_2025-06-16_08-26-12_01545 to 01565, laid flat side by side."
     },
     "footprint": {
       "centre": [
@@ -10432,34 +10441,40 @@
         52.375992635979806
       ],
       "headingDegrees": 16,
-      "lengthMetres": 23,
-      "widthMetres": 4.2
+      "lengthMetres": 102,
+      "widthMetres": 6
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "doubleSided": false,
-    "heightMetres": 10.8,
+    "heightMetres": 17.3,
     "bagYear": 1897,
     "materialOverrides": {
-      "bronze": "#4b5552",
+      "bronze": "#5a6a71",
       "dark": "#1e2122",
       "glass": "#5f7886",
       "concrete": "#8d8b86",
-      "stone": "#c2b9a6",
-      "ochre": "#b2643f",
+      "stone": "#d3d1c8",
+      "ochre": "#a8603f",
       "white": "#e8e6df",
       "green": "#1f5a3a",
-      "brick": "#5a4446",
+      "brick": "#665049",
       "greyBrick": "#3f302c",
-      "frame": "#55605b"
+      "frame": "#55605b",
+      "gold": "#c6a467",
+      "copper": "#87503f",
+      "blue": "#4d7ba6",
+      "pink": "#1e2124",
+      "sandstone": "#e4e4de",
+      "slate": "#8fa3a8"
     },
     "attribution": {
-      "title": "Mezrab: the storytelling house's loading bay at Veemkade 576 (Pakhuis Wilhelmina)",
+      "title": "Pakhuis Wilhelmina on the Veemkade with the storytelling house Mezrab",
       "author": "Map Recall",
       "sourceUrl": "https://mezrab.nl/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry read from Gemeente Amsterdam panoramas (CC BY 4.0): the steel loading-bay column with its folding scissor gate, grille panels and two balconet french windows, the orange relieving arch, the perron with steps and glass balustrade, the 572-574 door, the Grolsch and MEZRAB blade signs and the MEZRAB flag. No photo pixels or imported meshes."
+      "modifications": "Original texture-free flat-colour geometry read from Gemeente Amsterdam panoramas (CC BY 4.0): the twenty bays of the warehouse front with their brick arches, loading doors, small windows, two gables, cornice and loading quay, and the steps, signs and flag of Mezrab. No photo pixels or imported meshes."
     }
   },
   {
@@ -309229,6 +309244,319 @@
               4.886477,
               52.385383
             ]
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "metro-waterlooplein",
+    "category": "ordinary",
+    "name": "Metro station Waterlooplein, east entrance",
+    "modelUrl": "./models/metro-waterlooplein.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012171841",
+      "w268782494"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9018,
+        52.36729
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 22,
+      "widthMetres": 14
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "surveyed": {
+      "anchor": [
+        4.9018,
+        52.36729
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG footprint of 0363100012171841 in native east/south metres; stair cover measured on the national aerial photograph, heights on Gemeente Amsterdam panoramas."
+    },
+    "bagYear": 1977,
+    "heightMetres": 5.3,
+    "materialOverrides": {
+      "blue": "#2f6cab",
+      "concrete": "#a39f94",
+      "greyBrick": "#3b4045",
+      "red": "#c22f2a",
+      "dark": "#24272a",
+      "ochre": "#f1f1ec",
+      "paintBlack": "#1f2b57",
+      "glass": "#5b6d78"
+    },
+    "attribution": {
+      "title": "Metro station Waterlooplein, east entrance, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_03-28-47_04342/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint of pand 0363100012171841 (CC0): the blue steel and glass entrance with its open well, red gate and turning M sign. Sizes and colours read from Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.9019305,
+            52.367323
+          ],
+          [
+            4.9018201,
+            52.3672222
+          ],
+          [
+            4.9017514,
+            52.3672504
+          ],
+          [
+            4.9019192,
+            52.3674019
+          ],
+          [
+            4.9019869,
+            52.3673745
+          ],
+          [
+            4.9019305,
+            52.367323
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "metro-wibautstraat-west",
+    "category": "ordinary",
+    "name": "Metro station Wibautstraat, west entrance",
+    "modelUrl": "./models/metro-wibautstraat-west.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012200825",
+      "NL.IMBAG.Pand.0363100012200824",
+      "w278086139",
+      "w278086043"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.9113,
+        52.355206
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 27,
+      "widthMetres": 14
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "surveyed": {
+      "anchor": [
+        4.9113,
+        52.355206
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG footprint of 0363100012200825 in native east/south metres; stair cover measured on the national aerial photograph, heights on Gemeente Amsterdam panoramas."
+    },
+    "bagYear": 1977,
+    "heightMetres": 5.6,
+    "materialOverrides": {
+      "concrete": "#a39f94",
+      "greyBrick": "#3b4045",
+      "red": "#c22f2a",
+      "dark": "#24272a",
+      "ochre": "#f1f1ec",
+      "paintBlack": "#1f2b57",
+      "glass": "#5b6d78"
+    },
+    "attribution": {
+      "title": "Metro station Wibautstraat, west entrance, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-02_08-12-25_00993/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint of pand 0363100012200825 (CC0): the concrete entrance with strip windows, louvre, long glass stair cover, red gate and M sign. Sizes and colours read from Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.9112882,
+            52.3552824
+          ],
+          [
+            4.9112206,
+            52.3552672
+          ],
+          [
+            4.9113532,
+            52.3550478
+          ],
+          [
+            4.9114208,
+            52.3550631
+          ],
+          [
+            4.9112882,
+            52.3552824
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "metro-wibautstraat-east",
+    "category": "ordinary",
+    "name": "Metro station Wibautstraat, east entrance",
+    "modelUrl": "./models/metro-wibautstraat-east.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012202327",
+      "NL.IMBAG.Pand.0363100012202326",
+      "w278086017",
+      "w278085684"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.911817,
+        52.355412
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 27,
+      "widthMetres": 14
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "surveyed": {
+      "anchor": [
+        4.911817,
+        52.355412
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG footprint of 0363100012202327 in native east/south metres; stair cover measured on the national aerial photograph, heights on Gemeente Amsterdam panoramas."
+    },
+    "bagYear": 1977,
+    "heightMetres": 5.6,
+    "materialOverrides": {
+      "concrete": "#a39f94",
+      "greyBrick": "#3b4045",
+      "red": "#c22f2a",
+      "dark": "#24272a",
+      "ochre": "#f1f1ec",
+      "paintBlack": "#1f2b57",
+      "glass": "#5b6d78"
+    },
+    "attribution": {
+      "title": "Metro station Wibautstraat, east entrance, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-02_08-12-25_00624/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint of pand 0363100012202327 (CC0): the concrete entrance with strip windows, louvre, long glass stair cover, red gate and M sign. Sizes and colours read from Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.9118008,
+            52.355483
+          ],
+          [
+            4.9117331,
+            52.3554678
+          ],
+          [
+            4.9118657,
+            52.3552484
+          ],
+          [
+            4.9119334,
+            52.3552637
+          ],
+          [
+            4.9118008,
+            52.355483
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "metro-mauritskade",
+    "category": "ordinary",
+    "name": "Metro station Weesperplein, Mauritskade entrance",
+    "modelUrl": "./models/metro-mauritskade.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012181699",
+      "w268999707"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.90854,
+        52.360965
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 16,
+      "widthMetres": 9
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "surveyed": {
+      "anchor": [
+        4.90854,
+        52.360965
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG footprint of 0363100012181699 in native east/south metres; stair cover measured on the national aerial photograph, heights on Gemeente Amsterdam panoramas."
+    },
+    "bagYear": 1977,
+    "heightMetres": 5.6,
+    "materialOverrides": {
+      "concrete": "#a39f94",
+      "greyBrick": "#3b4045",
+      "red": "#c22f2a",
+      "dark": "#24272a",
+      "ochre": "#f1f1ec",
+      "paintBlack": "#1f2b57",
+      "glass": "#5b6d78"
+    },
+    "attribution": {
+      "title": "Metro station Weesperplein, Mauritskade entrance, Amsterdam",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_03-28-47_03242/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint of pand 0363100012181699 (CC0): the short concrete entrance with strip windows, louvre, red gate and M sign. Sizes and colours read from Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.908515,
+            52.3609101
+          ],
+          [
+            4.9085827,
+            52.3609254
+          ],
+          [
+            4.9085143,
+            52.3610385
+          ],
+          [
+            4.9084466,
+            52.3610232
+          ],
+          [
+            4.908515,
+            52.3609101
           ]
         ]
       ]
