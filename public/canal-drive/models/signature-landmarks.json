@@ -27028,8 +27028,9 @@
         "white": "#d9d5c8",
         "frame": "#3c3a36",
         "copper": "#6aa38c",
-        "ochre": "#a9733f",
-        "bronze": "#4b4a42"
+        "ochre": "#d9c89a",
+        "bronze": "#4b4a42",
+        "red": "#a8402e"
       },
       "attribution": {
         "title": "Sint Olofskapel",
@@ -27202,14 +27203,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -14.859999656677246,
-          -3.814697322468419e-07,
-          -15.649999618530273
+          -14.95834732055664,
+          0,
+          -19.686946868896484
         ],
         "max": [
-          19.079999923706055,
-          24.899999618530273,
-          16.200000762939453
+          19.28262710571289,
+          23.15999984741211,
+          16.363523483276367
         ]
       },
       "placement": {
@@ -27223,19 +27224,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 33.9399995803833,
-        "heightMetres": 24.900000000000006,
-        "depthMetres": 31.850000381469727,
-        "depthCoverage": 0.8847222328186035
+        "widthMetres": 36.05047035217285,
+        "heightMetres": 23.15999984741211,
+        "depthMetres": 34.24097442626953,
+        "depthCoverage": 0.9511381785074869
       },
-      "triangles": 2338,
-      "bytes": 36980,
+      "triangles": 11398,
+      "bytes": 154116,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "99b0b0daaa02c5f0",
+        "sourceHash": "d3c4b587ae958aab",
         "buildVersion": 6,
-        "bytes": 5160,
-        "triangles": 62
+        "bytes": 15996,
+        "triangles": 568
+      },
+      "lod1": {
+        "sourceHash": "d3c4b587ae958aab",
+        "buildVersion": 2,
+        "bytes": 48248,
+        "triangles": 1840
       }
     },
     "koningskerk": {
