@@ -37,6 +37,8 @@ export type PostwarFront = {
   /** The stacks: standing free on their slabs, or between side walls as a loggia reads; `deck` a balustrade the length of every storey. */
   balcony?: 'slab' | 'framed' | 'deck'; front?: 'bars' | 'panel'; frontHex?: string;
   bands?: true; panelHex?: string;
+  /** The storey pitch a terrace's bands share (levelRunBands). */
+  bandPitchM?: number;
   /** A closed ground storey (storage or garages, no homes) on the street side: what stands in its bare brick. */
   ground?: 'garages' | 'stores' | 'lights'; groundHex?: string;
 };
@@ -190,9 +192,40 @@ function balconyStacks(c: ExtraContext, s: ExtraSink): void {
   }
 }
 
+const STYLES = ['postwar', 'modern'] as const;
+/** Heights this far apart are one eaves line: the terrace's bands then run at one height. */
+export const LEVEL_RUN_M = 0.6;
+/**
+ * A terrace shares its floor bands or has none: they stay only when every house of the run has them, with the same number of
+ * storeys at nearly one height, and then all run at the run's own pitch. A house of the run without a front of its own (a
+ * plaster wall keeps its cell) takes an empty one, so it rolls no slab bands or balconies beside the terrace's. `scripts/look/check-band-steps.ts` counts the misses.
+ */
+export function levelRunBands<B extends { postwarFront?: PostwarFront; heightM: number; style?: string; bare?: boolean; postwarKit?: unknown; recipe?: unknown; specRecipe?: unknown; industrial?: unknown; registerForce?: readonly string[] }>(buildings: readonly B[], runOf: (b: B) => string | null, storeysOf: (b: B) => number): B[] {
+  const runs = new Map<string, B[]>();
+  for (const b of buildings) { const run = b.bare ? null : runOf(b); if (run) (runs.get(run) ?? runs.set(run, []).get(run)!).push(b); }
+  const pitch = new Map<B, number | null>(), quiet = new Set<B>();
+  for (const members of runs.values()) {
+    if (members.length < 2) continue;
+    if (members.some(b => b.postwarFront)) for (const b of members) if (!b.postwarFront && (STYLES as readonly string[]).includes(b.style ?? '') && !b.postwarKit && !b.recipe && !b.specRecipe && !b.industrial) quiet.add(b);
+    if (!members.some(b => b.postwarFront?.bands)) continue;
+    const heights = members.map(b => b.heightM), storeys = storeysOf(members[0]);
+    const level = members.every(b => b.postwarFront?.bands && storeysOf(b) === storeys) && Math.max(...heights) - Math.min(...heights) <= LEVEL_RUN_M;
+    for (const b of members) if (b.postwarFront?.bands) pitch.set(b, level ? heights.reduce((n, h) => n + h, 0) / heights.length / storeys : null);
+  }
+  return pitch.size || quiet.size ? buildings.map(b => {
+    if (quiet.has(b)) return { ...b, postwarFront: {} };
+    const at = pitch.get(b);
+    if (at === undefined) return b;
+    if (at !== null) return { ...b, postwarFront: { ...b.postwarFront, bandPitchM: at } };
+    const { bands: _none, ...front } = b.postwarFront!;
+    return { ...b, postwarFront: front, registerForce: b.registerForce?.filter(id => id !== 'postwar-floor-bands') };
+  }) : [...buildings];
+}
+
 function floorBands(c: ExtraContext, s: ExtraSink): void {
   if (!c.postwarFront?.bands) return;
-  for (let k = 0; k < Math.min(10, c.layout.storeys); k++) { const z = storeyZ(c, k); drawClearBand(c, s, k, z - 0.11, z + 0.07, 0.06, '#dedbd2'); }
+  const pitch = c.postwarFront.bandPitchM;
+  for (let k = 0; k < Math.min(10, c.layout.storeys); k++) { const z = pitch ? c.base + (k + 1) * pitch : storeyZ(c, k); drawClearBand(c, s, k, z - 0.11, z + 0.07, 0.06, '#dedbd2'); }
 }
 
 /** A panel from each upper window's sill down to the head of the window below, or to just over the ground storey. */
@@ -241,7 +274,6 @@ function closedGround(c: ExtraContext, s: ExtraSink): void {
   });
 }
 
-const STYLES = ['postwar', 'modern'] as const;
 /** Never dice: a block's drawn front (threeBuildingFeatures.ts) forces the ones it has. */
 export const POSTWAR_FRONT_COMPONENTS: readonly WallComponent[] = [
   { id: 'postwar-balcony-stacks', styles: STYLES, p: 0, wide: true, street: true, group: 'balcony', build: (c, s) => balconyStacks(c, s) },

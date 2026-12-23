@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { FRONT_SHARES, longestWallM, POSTWAR_FRONT_COMPONENTS, postwarFrontFor, postwarFrontIds, postwarFrontsOn, stackAxes, GROUND_SHARES, withClosedGround } from './fronts.ts';
+import { FRONT_SHARES, longestWallM, POSTWAR_FRONT_COMPONENTS, postwarFrontFor, postwarFrontIds, levelRunBands, postwarFrontsOn, stackAxes, GROUND_SHARES, withClosedGround } from './fronts.ts';
 import { ExtraSink, type ExtraContext } from '../facadeExtraCore.ts';
 import { windowSpans } from '../facadeOrnaments.ts';
 import { WALL_COMPONENTS } from '../facadeExtras.ts';
@@ -116,4 +116,18 @@ test('a closed ground has no house windows on the street, its doors clear the fr
     assert.ok(windowSpans(c, 0).length > 0);
   }
   assert.ok(windowSpans(wall({ ground: 'lights', groundHex: '#2f5f93' }, { streetSide: false }), -1).length > 0, 'the back keeps its windows');
+});
+
+test('a terrace shares its floor bands or has none', () => {
+  type H = { id: string; run: string | null; heightM: number; style: string; postwarFront?: ExtraContext['postwarFront']; registerForce?: string[] };
+  const house = (id: string, run: string | null, heightM: number, bands = true): H => ({ id, run, heightM, style: 'modern', ...(bands ? { postwarFront: { bands: true as const }, registerForce: ['postwar-floor-bands', 'other'] } : {}) });
+  const of = (list: H[]) => levelRunBands(list, b => b.run, b => Math.round(b.heightM / 3.15));
+  const level = of([house('a', 'r', 9.4), house('b', 'r', 9.6)]);
+  assert.ok(level.every(b => b.postwarFront?.bands && Math.abs(b.postwarFront.bandPitchM! - 9.5 / 3) < 1e-9), 'one line for both');
+  for (const other of [house('b', 'r', 12.6), house('b', 'r', 9.4, false)]) {
+    const [a, b] = of([house('a', 'r', 9.4), other]);
+    assert.equal(a.postwarFront?.bands, undefined); assert.deepEqual(a.registerForce, ['other']); assert.equal(b.postwarFront?.bands, undefined);
+    assert.ok(b.postwarFront, 'the neighbour rolls no slab bands of its own');
+  }
+  assert.deepEqual(of([house('a', null, 9.4), house('b', null, 12.6)]).map(b => b.postwarFront), [{ bands: true }, { bands: true }], 'houses in no terrace keep theirs');
 });

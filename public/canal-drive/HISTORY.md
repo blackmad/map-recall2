@@ -6,7 +6,7 @@
   windows or bare brick (18). The game drew living-room windows on all of them. `withClosedGround` (`postwarKit/fronts.ts`) draws a closed
   street side per block at the read rate per decade (`GROUND_SHARES`): the wall is the bare brick cell between the doors, and the doors
   and small windows stand on the window axes above. Never on a shop, a low row or the back wall. The 8 bare ones draw small windows.
-- City count: 5,242 flats (1,641 garages, 759 storage doors, 2,842 small windows). `?postwarFronts=0` turns it off.
+- City count: 5,642 flats (1,760 garages, 892 storage doors, 2,990 small windows). `?postwarFronts=0` turns it off.
 
 ## Post-war housing drawn from street photos (2026-12-23)
 
@@ -20,7 +20,9 @@
   walls, with bars or panels; a balustrade along every storey of a long slab of six storeys or more; thin floor bands; panels
   under windows. Shares are the photos' own, per period (`FRONT_SHARES`). A read balcony always wins, described houses are untouched.
 - **City count** (`scripts/postwar-fronts/census.ts`; buildings on a tile edge can count twice): 68,018 buildings get the windows,
-  22,913 panels, 9,105 bands, 7,005 balconies; none is an office read off its photo. 31,251 sheds and garages of the period keep their bare walls.
+  22,910 panels, 3,156 bands, 7,312 balconies; none is an office read off its photo. 31,251 sheds and garages of the period keep their bare walls.
+- **Terraces share a front:** the draw is per terrace (`wallRun`), and floor bands stay only when every house of the run has them at one
+  height (`levelRunBands`), which leaves 3,156 of about 9,100. `check:band-steps` now counts this band too: 262 steps on main, 218 with it.
 - **Preview fix:** the Node preview (`houseSpec/softRaster.ts`) interpolated depth without perspective, so a band 6 cm off a wall
   came and went. Depth is now perspective-correct, with a test.
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)

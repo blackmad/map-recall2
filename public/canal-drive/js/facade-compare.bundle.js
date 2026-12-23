@@ -21145,10 +21145,12 @@ ${HIGHLIGHT_GLSL}`
       }
     }
   }
+  var STYLES2 = ["postwar", "modern"];
   function floorBands(c2, s2) {
     if (!c2.postwarFront?.bands) return;
+    const pitch = c2.postwarFront.bandPitchM;
     for (let k = 0; k < Math.min(10, c2.layout.storeys); k++) {
-      const z = storeyZ(c2, k);
+      const z = pitch ? c2.base + (k + 1) * pitch : storeyZ(c2, k);
       drawClearBand(c2, s2, k, z - 0.11, z + 0.07, 0.06, "#dedbd2");
     }
   }
@@ -21199,7 +21201,6 @@ ${HIGHLIGHT_GLSL}`
       else light2(x);
     });
   }
-  var STYLES2 = ["postwar", "modern"];
   var POSTWAR_FRONT_COMPONENTS = [
     { id: "postwar-balcony-stacks", styles: STYLES2, p: 0, wide: true, street: true, group: "balcony", build: (c2, s2) => balconyStacks(c2, s2) },
     { id: "postwar-floor-bands", styles: STYLES2, p: 0, wide: true, build: (c2, s2) => floorBands(c2, s2) },
