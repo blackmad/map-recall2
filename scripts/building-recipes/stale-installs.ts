@@ -10,6 +10,11 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import {compileLargeBuilding} from '../../src/canalRecall/buildingRecipe/largeCompile.ts';
+import {validateLargeIntent} from '../../src/canalRecall/buildingRecipe/largeIntent.ts';
+import {trustFactsGround} from '../../src/canalRecall/buildingRecipe/facts.ts';
+import {sharedTerrain} from '../lib/terrainField.ts';
+import {meshHashOf} from './mesh-hash.ts';
 import {execFileSync} from 'node:child_process';
 
 const HOUSES = 'scripts/building-recipes/houses', GOLDEN = 'scripts/building-recipes/large-mesh-golden.json', HELD = 'scripts/building-recipes/held-installs.json', MODELS = 'public/canal-drive/models/ordinary-buildings';
@@ -36,6 +41,12 @@ const catalogue = new Map<string, string>(
   (JSON.parse(fs.readFileSync(CATALOGUE, 'utf8')).models as {modelUrl?: string; meshHash?: string}[])
     .filter(m => m.meshHash && m.modelUrl).map(m => [path.basename(m.modelUrl!), m.meshHash!] as const));
 
+/** The mesh hash an install would record today. */
+function installHashNow(id: string): string {
+  const read = (f: string) => JSON.parse(fs.readFileSync(path.join(HOUSES, id, f), 'utf8'));
+  return meshHashOf(compileLargeBuilding(validateLargeIntent(read('intent.json')), trustFactsGround(read('facts.json'), sharedTerrain()), {budget: 1e9}).group);
+}
+
 export function staleInstalls() {
   const golden: Record<string, string> = JSON.parse(fs.readFileSync(GOLDEN, 'utf8'));
   const held: Record<string, string> = JSON.parse(fs.readFileSync(HELD, 'utf8')).held ?? {};
@@ -48,7 +59,8 @@ export function staleInstalls() {
     // Exact when the install recorded `meshHash` on its catalogue entry; otherwise the git heuristic.
     const recorded = catalogue.get(`recipe-large-${id}.glb`);
     const then = recorded ?? hashAtInstall(id, git('log', '-1', '--format=%H', '--', glb));
-    if (then !== golden[id]) { if (held[id]) heldStale.push(`${id} (${held[id]})`); else stale.push({id, installed: then, golden: golden[id]}); }
+    // The golden compiles the raw facts, an install the facts on the trusted terrain (reexport-large.ts): same mesh there = current.
+    if (then !== golden[id] && !(recorded && recorded === installHashNow(id))) { if (held[id]) heldStale.push(`${id} (${held[id]})`); else stale.push({id, installed: then, golden: golden[id]}); }
   }
   return {stale, notInstalled, heldStale};
 }

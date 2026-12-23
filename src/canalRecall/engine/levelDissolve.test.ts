@@ -93,6 +93,16 @@ test('warmth: cold keys compile once, then the swap may dissolve', async () => {
   await w.warmUp(cold, items => { groups++; return items; }, () => Promise.resolve());
   assert.equal(w.cold([r]).size, 0);
   assert.equal(groups, 1);
+  // Two variants: neither compiles in the caller's own step, and each has a step of its own.
+  const plain = new FakeMaterial(), coloured = new FakeMaterial(); plain.vertexColors = false; plain.side = 2; coloured.side = 1;
+  const two = w.cold([root(mesh(plain), mesh(coloured))]);
+  assert.equal(two.size, 2);
+  const sizes: number[] = [];
+  const warmed = w.warmUp(two, items => { sizes.push(items.length); return items; }, () => (sizes.length === 1 ? Promise.reject(new Error('lost')) : Promise.resolve()));
+  assert.deepEqual(sizes, []);
+  await warmed;
+  assert.deepEqual(sizes, [1, 1]);
+  assert.equal(w.cold([root(mesh(plain), mesh(coloured))]).size, 0, 'a failed compile counts as warm: its first draw compiles');
   const other = new FakeMaterial(); other.vertexColors = false;
   assert.notEqual(warmKey(other, true), warmKey(new FakeMaterial(), true));
   assert.notEqual(warmKey(new FakeMaterial(), false), warmKey(new FakeMaterial(), true));

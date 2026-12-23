@@ -72,6 +72,9 @@ export function widthRatio(species: string, archetype: string): number {
   return SPECIES_WIDTH_RATIO[species] ?? WIDTH_RATIO[archetype] ?? 0.55;
 }
 
+/** The measured crown width / height of `species` or its archetype, null where nothing was measured. */
+export const measuredWidthRatio = (species: string, archetype: string): number | null => SPECIES_WIDTH_RATIO[species] ?? WIDTH_RATIO[archetype] ?? null;
+
 // Lobes are horizontal ∝ r and vertical ∝ h in tree-typology.js, so an archetype's crown width is c·r for one c.
 const unitWidth = new Map<string, number>();
 function templateWidth(archetype: string, lobes: Lobe[], r: number, crownGeometry: string): number {

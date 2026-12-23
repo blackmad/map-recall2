@@ -195,10 +195,26 @@
    "frames": false
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  5,
+  6,
+  7,
+  8,
+  9,
+  11,
+  14,
+  15,
+  16,
+  19
+ ],
  "roof": {
   "material": "bitumen",
-  "flatHex": "#d7d7cf"
+  "flatHex": "#d7d7cf",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "roofPlant": true,
  "palette": {
@@ -226,6 +242,7 @@
   "groups": [
    0,
    1
-  ]
+  ],
+  "otherWalls": true
  }
 }

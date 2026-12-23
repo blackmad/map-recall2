@@ -72,7 +72,7 @@ class GameRouteRuntime {
       if (this._delivery && typeof this._deliveryAction === 'function' && this._deliveryAction(id)) return;
       if (this.state === GameState.FINISHED) this._runFinishTap(id);
     };
-    this._overlay.callbacks.onDeliveryHelp = (step) => { if (this._delivery) this._deliveryHelp(step); };
+    this._overlay.callbacks.onDeliveryHelp = () => { if (this._delivery) this._deliveryHelp(); };
     this._routeFrom = document.getElementById('route-from');
     this._routeTo = document.getElementById('route-to');
     this._settingsPanel = 'settings';
@@ -709,7 +709,9 @@ class GameRouteRuntime {
         && (from === this.homeBase || Route.kmBetween(poi, from) >= Route.HOME_NEXT_MIN_KM));
       recentIds = this._recentHomeDestinationIds();
     }
-    return Route.pickReviewRoute({ pois, due, from, maxKm, recentIds, samples: this._masterySamples() });
+    // Teach first: every ride ends at a named place, never on the hidden street under review.
+    const allowStop = !(this._teachFirstOn && this._teachFirstOn());
+    return Route.pickReviewRoute({ pois, due, from, maxKm, recentIds, samples: this._masterySamples(), allowStop });
   }
 
   /** Stretches of a review via's street for the planner to ride along,
@@ -866,13 +868,15 @@ class GameRouteRuntime {
   // A name goes on the map the moment the player has seen it.
 
   _updateLiveRouteLine() {
-    if (!this.routeOptions.line || !this.routePath || this.routePath.length < 2) return;
+    if (!(this._routeLineShown ? this._routeLineShown() : this.routeOptions.line) || !this.routePath || this.routePath.length < 2) return;
+    // While a junction call is open the line stops at the corner and is not planned round it (junctionCallRuntime.ts).
+    const callEnd = this._junctionLineEnd ? this._junctionLineEnd() : null;
     const decision = CanalRecallRoute.advanceLiveRoute(
       { index: this._liveRouteIndex, rerouteTimer: this._rerouteTimer },
       this.routePath, this.player, 0);
     this._rerouteTimer = decision.state.rerouteTimer;
     let bestIndex = decision.nearestIndex;
-    if (decision.shouldReroute) {
+    if (decision.shouldReroute && !callEnd) {
       const fresh = this.track.findRoute({ x: this.player.x, y: this.player.y }, this.track.finishPoint);
       if (fresh && fresh.length >= 2) {
         this.routePath = fresh;
@@ -882,7 +886,9 @@ class GameRouteRuntime {
     }
     if (this._liveRouteIndex === bestIndex && this._liveRoutePath) return;
     this._liveRouteIndex = bestIndex;
-    this._liveRoutePath = CanalRecallRoute.routeAhead(this.routePath, bestIndex, this.track.finishPoint);
+    this._liveRoutePath = callEnd
+      ? [...this.routePath.slice(Math.min(bestIndex, callEnd.at), callEnd.at + 1), { x: callEnd.x, y: callEnd.y }]
+      : CanalRecallRoute.routeAhead(this.routePath, bestIndex, this.track.finishPoint);
   }
 
   // Great-circle-ish distance in km; fine at city scale.
@@ -1325,6 +1331,7 @@ class GameRouteRuntime {
 
   /** Leave the ride and show route setup (pause M, finish Esc, settings). */
   _openRouteSetup() {
+    document.documentElement.classList.remove('direct-start');
     this._closeUtilityPanels();
     if (this.sound && typeof this.sound.silence === 'function') this.sound.silence();
     // Drop an in-flight quiz so it does not sit invisible under the setup rail.
@@ -1395,6 +1402,23 @@ class GameRouteRuntime {
     return true;
   }
 
+  /** Start riding without route setup (teachFirst.quickStartPatch); setup opens only if no ride can be made. */
+  async _quickStart() {
+    const Route = window.CanalRecallRoute, Prefs = window.CanalRecallPreferences;
+    let saved = null;
+    try { saved = localStorage.getItem(Prefs.PREFERENCES_STORAGE_KEY) ? this._prefs() : null; } catch (_) { /* storage unavailable */ }
+    // "At once" also means no flight over the city first.
+    this._skipNextIntro = true;
+    this._overlay.store.patchPrefs({ cityId: 'amsterdam', ...Route.quickStartPatch(saved) }, this._overlayZoom());
+    this._applyPrefsToRuntime(this._prefs());
+    // The loading screen at once: route setup never shows on the way in.
+    this._overlay.store.setSetupOpen(false);
+    this.state = GameState.LOADING;
+    const load = this._loadToken;
+    await this._startConfiguredRoute();
+    if (this._loadToken === load) this._openRouteSetup();
+  }
+
   _checkShareLink() {
     const atParam = new URLSearchParams(window.location.search).get('at');
     if (atParam && this._startAtLink(atParam)) return;
@@ -1428,6 +1452,13 @@ class GameRouteRuntime {
     if (openRunLeg) {
       this._dropRideParam();
       this._launchResumedRunLeg(openRunLeg);
+      return;
+    }
+    // `?ride=go` ("Start a ride", design rethink change 7): ride at once with the saved settings, or on the
+    // bike with the defaults; the settings stay behind the settings key.
+    if (landingRide === 'go' && !window.location.hash.startsWith('#race=')) {
+      this._dropRideParam();
+      this._quickStart();
       return;
     }
     if ((landingRide === 'daily' || landingRide === 'review') && !window.location.hash.startsWith('#race=')) {
@@ -1496,6 +1527,7 @@ class GameRouteRuntime {
   _setupRace() {
     this.cars = [];
     this.raceTime = 0;
+    this._heldTime = 0;
     // The finish card's stamp line and tour card belong to the ride that earned them.
     this._finishStamp = null;
     this._tourArrival = null;
@@ -1643,6 +1675,7 @@ class GameRouteRuntime {
       }
     }
     this._warmRouteNeighborhoodImages();
+    if (this._beginTeachFirstRide) this._beginTeachFirstRide();
     // Last: Free Ride clears the route and lifts the spoiler screening set above.
     this._syncFreeRide();
   }
@@ -1774,6 +1807,8 @@ class GameRouteRuntime {
       if (restored) { markLoadStep('world:restored'); return { key, lat: centre.lat, lng: centre.lng, ways, segments, ...restored, loaded, cached: true }; }
       const buildScheduling = { cancelled: () => cancelled() || !!restored, get budgetMs() { return scheduling.budgetMs; } };
       const building = (async () => {
+        const inWorker = await RoadNetwork.buildWorldInWorker(segments, cache, buildScheduling.cancelled);
+        if (inWorker) return inWorker;
         const routingGraph = await RoadNetwork.prepareRoutingGraph(segments, buildScheduling.cancelled, buildScheduling);
         const surfaceIndex = await RoadNetwork.prepareSurfaceIndex(segments, routingGraph, buildScheduling.cancelled, buildScheduling);
         return { routingGraph, surfaceIndex };
@@ -1783,7 +1818,7 @@ class GameRouteRuntime {
       if (cancelled()) throw new DOMException('City world build superseded', 'AbortError');
       if (restored && won === restored) { markLoadStep('world:restored'); return { key, lat: centre.lat, lng: centre.lng, ways, segments, ...restored, loaded, cached: true }; }
       markLoadStep('world:graph');
-      RoadNetwork.storeWorld(cache, segments, won.routingGraph, won.surfaceIndex);
+      RoadNetwork.storeWorld(cache, segments, won.routingGraph, won.surfaceIndex, won.record);
       return { key, lat: centre.lat, lng: centre.lng, ways, segments, routingGraph: won.routingGraph, surfaceIndex: won.surfaceIndex, loaded };
     })();
     // A failed build is not kept: the ride builds at submit as before.
@@ -1829,6 +1864,8 @@ class GameRouteRuntime {
     if (!world) {
       this.state = GameState.LOADING;
       this._loadedWorld = null;
+      // The start's own surroundings load while its streets do (engine/startCentre.ts).
+      if (startLL && this.vectorMap && this.vectorMap.headForStart) this.vectorMap.headForStart(startLL.lat, startLL.lng);
     }
     markLoadStep(world ? 'ride:reuse' : 'ride:loading');
     this.loadingProgress = 0.03; // marks squeezed into 0-0.5: the start hold owns 0.5-0.94 (src/canalRecall/game/loadProgress.ts)

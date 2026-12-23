@@ -2,7 +2,7 @@
 // 10 s of a ride that starts on a named street? Here mode starts wherever the
 // rider is; the geolocation is put on Van Boetzelaerstraat (Staatsliedenbuurt).
 // Records every canvas fillText/strokeText, every plaque routeName handed to
-// hud.drawPlaque, the DOM text, and the first question asked.
+// the riding screen (_syncRideHud), the DOM text, and the first question asked.
 import { expect, test, type Page } from '@playwright/test';
 
 const AT = { latitude: 52.382378, longitude: 4.872655 };
@@ -32,11 +32,11 @@ export async function watchRide(page: Page, seconds: number): Promise<{ street: 
   // Wait for the ride to be under way, then wrap the plaque and sample for `seconds`.
   await expect.poll(() => page.evaluate(() => (window as unknown as { canalRecallGame?: { state: number } }).canalRecallGame?.state), { timeout: 120_000 }).toBe(4);
   const street = await page.evaluate(() => {
-    const g = (window as unknown as { canalRecallGame: { track: { getRoadName(x: number, y: number, a: number): string }; player: { x: number; y: number; angle: number }; hud: { drawPlaque: (ctx: unknown, o: { routeName: string }) => void } } }).canalRecallGame;
+    const g = (window as unknown as { canalRecallGame: { track: { getRoadName(x: number, y: number, a: number): string }; player: { x: number; y: number; angle: number }; _syncRideHud: (o: { routeName: string }) => void } }).canalRecallGame;
     const probe = (window as unknown as { __namedStartProbe: Probe }).__namedStartProbe;
     probe.texts.length = 0;
-    const draw = g.hud.drawPlaque.bind(g.hud);
-    g.hud.drawPlaque = (ctx, o) => { if (!probe.open) probe.plaques.push(o.routeName); return draw(ctx, o); };
+    const draw = g._syncRideHud.bind(g);
+    g._syncRideHud = o => { if (!probe.open) probe.plaques.push(o.routeName); return draw(o); };
     return g.track.getRoadName(g.player.x, g.player.y, g.player.angle);
   });
   await page.screenshot({ path: `${shots}/named-start-0s-${test.info().project.name}.png` });

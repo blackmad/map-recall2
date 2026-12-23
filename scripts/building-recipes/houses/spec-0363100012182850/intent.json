@@ -20,15 +20,6 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e6e2d8",
-    "fascia": false,
-    "glazing": "transom",
-    "entrance": "centre",
-    "stallriser": "low",
-    "displayWindows": 2,
-    "evidence": "white painted timber pui with pilasters and a transom row, glazed door in the centre bay, 2025-01-08"
-   },
    "storeyHeights": [
     1.75,
     1,
@@ -46,7 +37,11 @@
    ],
    "windowShare": 0.56,
    "windowSurround": "sill",
-   "windows": "cross"
+   "windows": "cross",
+   "retailSlot": {
+    "paint": "#e6e2d8",
+    "evidence": "white painted timber pui with pilasters and a transom row, glazed door in the centre bay, 2025-01-08"
+   }
   }
  ],
  "roof": {

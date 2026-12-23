@@ -1,6 +1,7 @@
 {
   "about": "The reviewed list for live retail in custom buildings (plan 2026-12-17, ?retailBays=1). A model takes part only when named here; scripts/retail-bays/build.ts refuses every other model, protected buildings (churches, museums, venues, hotels, stations, civic buildings, monuments) even if listed, and open mode where no builder cut the void. Landmarks take aperture mode: the tenant shows inside builder-tagged shop glass only. `approved` is the date David (first of each kind) or an independent reader passed the frame pair; models without it are pilot-only and never publish by default.",
   "models": {
+    "jan-van-galenstraat-168": {"mode": "open", "kind": "shop-row", "why": "Three shops in one corner by hand: Gideon, Kapsalon Intermode, Domino's; panoramas of 2025-09-26. David: \"Yes, add them\" on the card with the frames.", "approved": "2026-12-22", "nameCleared": "2026-12-22 David on the decision card: approve-list this one building, past the check that takes \"Amsterdam School\" (the style) for a school"},
     "chunk-face-ceintuurbaan-93-101": {
       "mode": "open",
       "kind": "shop-row",
@@ -312,6 +313,12 @@
       "kind": "shop-row",
       "approved": "2026-12-17",
       "note": "citywide flip (David approved the pilot 2026-12-17)"
+    },
+    "clercq-24-40": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Hand-built row De Clercqstraat 24-40 with the Da Costakade corner: one open bay per shop. David approved this block and its shop fronts from the in-game picture.",
+      "approved": "2026-12-22"
     },
     "chunk-face-clercq-236681": {
       "mode": "open",
@@ -1115,6 +1122,615 @@
       "mode": "aperture",
       "kind": "mixed-block",
       "why": "The corner cafe of the 1889 row on the Zeeburgerdijk keeps the live room it already had, now behind its own photographed glass. Not one of the 13 shops David was asked about (card, 2026-12-22 18:53 UTC: keep them live); it follows that answer.",
+      "approved": "2026-12-22"
+    },
+    "de-opgang": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "De Opgang, Boven 't Y (2026-12-22): seven shops under the flats and the two store windows on the square are open bays, so MediaMarkt, Decathlon, KFC, Shabu to go and Amazing Oriental draw as live tenants and follow them; the car park's way in, the lobby and the goods door are the building's own.",
+      "approved": "2026-12-22"
+    },
+    "ordinary-0363100012177663": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Pilot (2026-12-22, notes afa819d5, c10dbaf2): per-house recipe model, Haarlemmerdijk 41 (Sabbatical); its baked shopfront hid the shop."
+    },
+    "ordinary-0363100012177659": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Pilot (2026-12-22, notes afa819d5, c10dbaf2): per-house recipe model, Haarlemmerdijk 45 (Thee & Koffie); its baked shopfront hid the shop."
+    },
+    "ordinary-0363100012080336": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1939 bay-window block, bay left): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012081118": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1909, arched top storey, balconies): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012087959": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1909 dark brick, balconies, arched top): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012090492": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1939 bay-window block, bay right): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012092394": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1939 plain block): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012152669": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1894 arched windows, pedimented dormer): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012154127": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1889 dark brick, shop window): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012155417": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1902 arched windows, balconies, mansard dormer): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012156286": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1903 yellow brick, stepped gable, balconies): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012156287": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1903 orange brick, stepped gable, balconies): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012156732": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1881 painted plum, heavy cornice): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012157154": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1902 dark brick, raised neck, balconies): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012157650": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Bilderdijkstraat (1908 dark red brick, big cross windows): its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012165073": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 123: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012167794": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 31: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012167816": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 16: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012167818": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 20: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012169539": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 143: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012170932": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 120: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012170933": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 118: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012170935": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 97: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171324": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 94: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171491": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 89: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171641": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 76: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171644": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 58: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171645": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 56: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171697": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 93: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171702": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 14: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171704": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 6: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171705": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 20: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171707": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 22-24: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171710": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 4: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171761": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 91: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012171851": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 6: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012172000": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 119: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012172012": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 104: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012172755": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 182: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012172756": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 184: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012173480": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 133A: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012173481": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 137: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012173483": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 141: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012176174": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 4: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012176280": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 50: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012176571": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 130C: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177877": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 60: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177909": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 130: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177932": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 136: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177933": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 134: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177934": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 132: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177939": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 137: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177978": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Oudezijds Achterburgwal 40: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177979": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Oudezijds Achterburgwal 38: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012177984": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Oudezijds Achterburgwal 44: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178198": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 36: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178199": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 32: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178200": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 34: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178293": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Oudezijds Achterburgwal 72: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178295": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Oudezijds Achterburgwal 66: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178302": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Oudezijds Achterburgwal 82: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178305": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 46: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178393": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 38: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012178396": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Oudezijds Achterburgwal 76: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012179005": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Oudezijds Achterburgwal 74: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182302": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 13: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182303": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 9: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182304": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 104: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182308": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 114: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182374": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 77: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182378": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 66: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182379": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 78: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182400": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 108: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182403": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Geldersekade 111: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182545": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 28: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182549": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 51: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182582": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 18: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182638": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 59: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182707": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 40: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182710": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 46: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182711": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 54: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182712": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 52: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182778": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Kloveniersburgwal 11-13: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182848": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 14: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182850": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 38: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182852": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 32-34: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182854": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 28: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182855": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 26: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182856": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 24: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182857": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 20-22: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012182858": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Nieuwmarkt 18: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012253819": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Haarlemmerdijk 33: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "ordinary-0363100012571534": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Per-house recipe model, Zeedijk 21: its baked shopfront hid the live shop (notes e7d76eca, afa819d5, c10dbaf2; 2026-12-22)."
+    },
+    "haarlemmerstraat-58-82": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Thirteen old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-95-119": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Thirteen old houses on the south side with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-100-122": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Eight old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-84-96": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-81-91": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Six old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-128-148": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-4-18": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Six old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-20-32": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Six old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-34-44": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Six old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-46-56": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "damstraat-2-16": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Nine old fronts with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "damstraat-36-44": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five narrow old fronts with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "damstraat-22-34": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Seven old fronts with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "damstraat-18-20": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Two brick fronts of about 1895 with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "damstraat-1-7": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Four wide old fronts with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "oude-doelenstraat-2-20": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Nine old houses with a shop each; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "oude-doelenstraat-3-11": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Four houses of one design and a corner house, shops along the whole street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "nieuwe-hoogstraat-1-13": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Seven fronts with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "nieuwe-hoogstraat-15-23": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses, four with a shop; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "nieuwe-hoogstraat-27-29": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "One old house with a two-storey shop front; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-6-14": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses, all with a shop; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-22-30": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-21-29": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
       "approved": "2026-12-22"
     }
   }

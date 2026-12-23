@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "id": "binnenkant-27-33",
+ "pand": "0363100012170511",
+ "brief": "scripts/landmarks/binnenkant-27-33-brief.md",
+ "signature": [
+  "b27-gable",
+  "b28-top",
+  "b29-hoods",
+  "b32-neck",
+  "b33-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 6.1,
+   "centre": [
+    4.904773,
+    52.3734105
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03988",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "b27-gable",
+     "kind": "crest",
+     "where": "27: neck gable with two swept steps a side, dark pediment, oval lights",
+     "approxSizeM": [
+      6.1,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "gableWall outline, ribbon, discs"
+    },
+    {
+     "id": "b28-top",
+     "kind": "crest",
+     "where": "28: white moulded top with three vases",
+     "approxSizeM": [
+      6.1,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "gableWall, ribbon, urn"
+    },
+    {
+     "id": "b28-shutters",
+     "kind": "other",
+     "where": "28: green hoist shutters in the middle axis",
+     "approxSizeM": [
+      1.3,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "slabs"
+    },
+    {
+     "id": "b28-lattice",
+     "kind": "relief",
+     "where": "28: lattice light over the door",
+     "approxSizeM": [
+      1.1,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "slabs"
+    },
+    {
+     "id": "b29-hoods",
+     "kind": "relief",
+     "where": "29: orange-red hoods round every window",
+     "approxSizeM": [
+      1.7,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "slabs"
+    },
+    {
+     "id": "b29-pediment",
+     "kind": "crest",
+     "where": "29: low white pediment with an aedicule and corner blocks",
+     "approxSizeM": [
+      6.2,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "poly, ribbon, slabs"
+    },
+    {
+     "id": "b30-pui",
+     "kind": "other",
+     "where": "30: grey stone street floor with two doors",
+     "approxSizeM": [
+      6.3,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "band colour, longBand"
+    },
+    {
+     "id": "b32-neck",
+     "kind": "crest",
+     "where": "32: neck under a round head",
+     "approxSizeM": [
+      6.4,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "gableWall, ribbon"
+    },
+    {
+     "id": "b33-gable",
+     "kind": "crest",
+     "where": "33: spout gable with a flat cap",
+     "approxSizeM": [
+      6.3,
+      5.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "gableWall, ribbon"
+    },
+    {
+     "id": "b33-sign",
+     "kind": "lettering",
+     "where": "33: PISTON HOUSE over the garage doors",
+     "approxSizeM": [
+      2.0,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "letters"
+    },
+    {
+     "id": "b33-rails",
+     "kind": "other",
+     "where": "33: balconettes at the first floor",
+     "approxSizeM": [
+      1.5,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000537",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-133",
+   "bearing": 133,
+   "lengthM": 4.2,
+   "centre": [
+    4.904931,
+    52.373512
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

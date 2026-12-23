@@ -31,10 +31,6 @@
     2
    ],
    "doorBay": null,
-   "shopfront": {
-    "colour": "black",
-    "fascia": true
-   },
    "balconies": {
     "storeys": [
      2,
@@ -49,7 +45,10 @@
     4
    ],
    "crownCap": "rounded",
-   "crownCapSpan": "wide"
+   "crownCapSpan": "wide",
+   "retailSlot": {
+    "paint": "black"
+   }
   }
  ],
  "roof": {

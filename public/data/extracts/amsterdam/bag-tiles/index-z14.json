@@ -1,6 +1,6 @@
 {
   "zoom": 14,
-  "features": 350965,
+  "features": 349921,
   "tiles": 295,
   "tileList": [
     "14/8405/5378",
@@ -304,8 +304,9 @@
     "source": "scripts/data/bag-gaps/bag-gaps-supplement.geojson (BAG WFS footprint, AHN dsm/dtm 05m height)",
     "sources": [
       "scripts/data/bag-gaps/bag-gaps-supplement.geojson (BAG WFS footprint, AHN dsm/dtm 05m height)",
-      "scripts/data/bag-gaps/new-pands-supplement.geojson"
+      "scripts/data/bag-gaps/new-pands-supplement.geojson",
+      "scripts/data/bag-gaps/bay-hosts-supplement.geojson"
     ],
-    "features": 2904
+    "features": 2907
   }
 }

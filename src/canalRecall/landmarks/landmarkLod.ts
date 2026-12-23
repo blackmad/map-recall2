@@ -149,6 +149,8 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
+  'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Zeeburgerdijk and Flevoparkweg (2026-12-22): long rows and blocks of one height, 23-32 KB each at 1,500 triangles
@@ -174,6 +176,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'zeeburgerdijk-werkplaatsen': 500, 'zeeburgerdijk-toren': 600, 'zeeburgerdijk-hoekblok': 500, 'flevoparkweg-hout': 500, 'sporthal-zeeburg': 500,
   'zeeburgerdijk-1914-west': 600, 'zeeburgerdijk-1914-midden': 600, 'zeeburgerdijk-1914-oost': 600, 'zeeburgerdijk-1926': 600, 'zeeburgerdijk-1977-west': 500,
   'zeeburgerdijk-1977-oost': 500, 'zeeburgerdijk-2000': 500, 'oostenburgergracht-1984': 600, 'oostenburgergracht-werkspoor': 600, 'sluisstraat-noord': 500, 'sluisstraat-zuid': 500, 'nieuwendammerdijk-1939': 500, 'nieuwendammerdijk-topgevels': 500, 'nieuwendammerdijk-houtrij': 500, 'nieuwendammerdijk-west': 700, 'nieuwendammerdijk-midden': 500, 'nieuwendammerdijk-zuid': 600, 'nieuwendammerdijk-oost-1': 500, 'nieuwendammerdijk-dijkeind-1': 450, 'nieuwendammerdijk-dijkeind-2': 550, 'nieuwendammerdijk-dijkeind-3': 450, 'nieuwendammerdijk-erkers-1': 450, 'nieuwendammerdijk-erkers-2': 400, 'nieuwendammerdijk-erkers-3': 400, 'nieuwendammerdijk-begin-noord-1': 500, 'nieuwendammerdijk-begin-noord-2': 400, 'nieuwendammerdijk-begin-noord-3': 550, 'nieuwendammerdijk-begin-oost': 600, 'nieuwendammerdijk-begin-zuid-1': 500, 'nieuwendammerdijk-begin-zuid-2': 450, 'nieuwendammerdijk-begin-zuid-3': 450, 'nieuwendammerdijk-begin-zuid-4': 400, 'schellingwouderdijk-1': 500, 'schellingwouderdijk-2': 500, 'schellingwouderdijk-3': 500, 'schellingwouderdijk-4': 500, 'schellingwouderdijk-5': 500, 'schellingwouderdijk-6': 500, 'schellingwouderdijk-7': 500, 'schellingwouderdijk-8': 500, 'schellingwouderdijk-9': 500, 'schellingwouderdijk-10': 500, 'schellingwouderdijk-11': 500, 'schellingwouderdijk-12': 500, 'schellingwouderdijk-13': 500, 'schellingwouderdijk-14': 500, 'schellingwouderdijk-15': 500, 'schellingwouderdijk-16': 500, 'schellingwouderdijk-17': 500, 'nieuwendammerdijk-dorp-1': 500, 'nieuwendammerdijk-dorp-2': 550, 'nieuwendammerdijk-dorp-3': 500, 'nieuwendammerdijk-dorp-4': 450, 'nieuwendammerdijk-oost-2': 500, 'nieuwendammerdijk-oost-3': 500,
+  // merge group B (2026-12-22): the 28 old rows took the set over its average; two big blocks of one height, 32 and 20 KB
+  'de-opgang': 600, 'zeeburgerdijk-woningen': 600,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles
@@ -266,6 +270,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'oba-waterlandplein': 500, 'oba-postjesweg': 450, 'oba-bijlmerplein': 450, 'oba-ganzenhoef': 450,
   'stadsloket-nieuw-west': 450, 'hva-wibauthuis': 500, 'oba-buitenveldert': 450, 'oba-reigersbos': 450,
   'danzigerkade-165': 500, 'moermanskkade-241b': 450, 'huis-met-de-kabouters': 500, 'spinoza20first': 450,
+  // Rows of old canal and shop houses (2026-12-22): five to ten narrow fronts each, 17-27 KB at the default cap
+  'binnenkant-18-26': 420, 'binnenkant-34-42': 420, 'damstraat-1-7': 420, 'damstraat-2-16': 420,
+  'damstraat-22-34': 420, 'damstraat-36-44': 420, 'haarlemmerdijk-22-30': 420, 'haarlemmerstraat-20-32': 420,
+  'haarlemmerstraat-4-18': 420, 'haarlemmerstraat-46-56': 420, 'haarlemmerstraat-81-91': 420, 'haarlemmerstraat-84-96': 420,
+  'haarlemmerstraat-95-119': 420, 'nieuwe-hoogstraat-1-13': 420, 'nieuwe-hoogstraat-15-23': 420, 'oude-doelenstraat-2-20': 420,
+  'oude-doelenstraat-3-11': 420, 'prins-hendrikkade-130-137': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

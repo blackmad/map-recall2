@@ -1,0 +1,147 @@
+{
+ "schemaVersion": 1,
+ "id": "damstraat-22-34",
+ "pand": "0363100012180315",
+ "brief": "scripts/landmarks/damstraat-22-34-brief.md",
+ "signature": [
+  "b34-bay",
+  "b32-oriel",
+  "b24-bow",
+  "b28-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-206",
+   "bearing": 206,
+   "lengthM": 5.4,
+   "centre": [
+    4.895114,
+    52.3718605
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-28",
+   "bearing": 28,
+   "lengthM": 5.1,
+   "centre": [
+    4.895241,
+    52.3720095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02257",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b34-bay",
+     "kind": "other",
+     "where": "34: three-sided brick bay of two floors between ribbed piers",
+     "approxSizeM": [
+      5,
+      14.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "b32-oriel",
+     "kind": "other",
+     "where": "32: white hanging oriel with a balcony on top",
+     "approxSizeM": [
+      1.6,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "cantedBayOn, balusters"
+    },
+    {
+     "id": "b32-dormer",
+     "kind": "other",
+     "where": "32: brick dormer with two shell arches under a curled white gable",
+     "approxSizeM": [
+      2.6,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "gableFace"
+    },
+    {
+     "id": "b30-dormer",
+     "kind": "other",
+     "where": "30: sandstone dormer with two shell arches and a bowed top",
+     "approxSizeM": [
+      3.4,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "gableFace"
+    },
+    {
+     "id": "b30-bands",
+     "kind": "relief",
+     "where": "30: carved bands and scrolled heads",
+     "approxSizeM": [
+      5,
+      1
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "triangular heads, garlands"
+    },
+    {
+     "id": "b28-gable",
+     "kind": "crest",
+     "where": "28: stepped brick gable with battlements and a fret band",
+     "approxSizeM": [
+      5.6,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "gableFace"
+    },
+    {
+     "id": "b24-bow",
+     "kind": "other",
+     "where": "24: bowed front of white glazed brick, slotted parapet",
+     "approxSizeM": [
+      7.7,
+      13.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "three flat faces"
+    },
+    {
+     "id": "b22-cornice",
+     "kind": "other",
+     "where": "22: deep black cornice on paired white brackets",
+     "approxSizeM": [
+      5.8,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "slab"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

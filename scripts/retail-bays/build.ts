@@ -7,10 +7,12 @@
 // Sources (RetailBaySidecar, schema retail-bays-sidecar-v1):
 //   scripts/landmarks/<model>-retail-bays.json          hand-built blocks (hand-block-kit retailBay())
 //   scripts/block-face/faces/<face>/retail-bays.json     block-face chunks (buildingRecipe retailSlot)
+//   scripts/building-recipes/houses/<id>/retail-bays.json per-house recipe models (building-recipes/install.ts)
 // A model not on scripts/retail-bays/allow.json is refused, with its reason; so is any protected building.
 import fs from 'node:fs';
 import path from 'node:path';
 import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
+import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
 import { RETAIL_BAY_DEFAULT_DEPTH_M, type RetailBay, type RetailBaySidecar, type RetailBaysAllowList, type RetailBaysExtract } from '../../src/canalRecall/retailBays/types.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -24,6 +26,9 @@ export function sidecarPaths(root = ROOT): string[] {
   for (const f of fs.readdirSync(lm)) if (f.endsWith('-retail-bays.json')) out.push(path.join(lm, f));
   const faces = path.join(root, 'scripts/block-face/faces');
   for (const d of fs.readdirSync(faces)) { const f = path.join(faces, d, 'retail-bays.json'); if (fs.existsSync(f)) out.push(f); }
+  // Per-house recipe models (catalogue ordinary-<pand>; lane house-bays-20261222): install.ts writes the sidecar.
+  const houses = path.join(root, 'scripts/building-recipes/houses');
+  if (fs.existsSync(houses)) for (const d of fs.readdirSync(houses)) { const f = path.join(houses, d, 'retail-bays.json'); if (fs.existsSync(f)) out.push(f); }
   return out.sort();
 }
 
@@ -63,7 +68,8 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
     for (const b0 of sc.bays) {
       const bay0: RetailBay = { ...b0, model: sc.model, mode: v.mode, depthM: b0.depthM ?? RETAIL_BAY_DEFAULT_DEPTH_M };
       const clearM = others.length ? backedClearM(bay0, others.filter(o => !o.pands || o.pands.includes(bay0.pandId))) : undefined;
-      const bay: RetailBay = clearM === undefined ? bay0 : { ...bay0, clearM };
+      const floorM = entry?.chunkPands || sc.model.startsWith('chunk-face-') ? rowFloorM(bay0.pandId) : undefined;
+      const bay: RetailBay = { ...bay0, ...(floorM !== undefined ? { floorM } : {}), ...(clearM !== undefined ? { clearM } : {}) };
       const p = bayProblems(bay);
       if (p.length) { problems.push(...p); continue; }
       (out.bays[bay.pandId] ??= []).push(bay);

@@ -34,7 +34,7 @@
    "storeys": 4,
    "baysPerStorey": 16,
    "ground": "system",
-   "wallMaterial": "stucco",
+   "wallMaterial": "brick",
    "piers": true,
    "entrance": {
     "bay": 5,
@@ -46,8 +46,8 @@
     "mount": "canopy"
    },
    "palette": {
-    "brick": "#584c45",
-    "frame": "#b8643c",
+    "brick": "#8a7062",
+    "frame": "#eae8e0",
     "stone": "#e8e6dc"
    },
    "windowShape": {
@@ -58,7 +58,9 @@
    "hand": [
     "system",
     "baysPerStorey",
-    "windowShape"
+    "windowShape",
+    "palette",
+    "wallMaterial"
    ]
   },
   {
@@ -69,11 +71,11 @@
    "storeys": 3,
    "baysPerStorey": 11,
    "ground": "system",
-   "wallMaterial": "stucco",
+   "wallMaterial": "brick",
    "piers": true,
    "palette": {
-    "brick": "#594643",
-    "frame": "#b8643c",
+    "brick": "#8a7062",
+    "frame": "#eae8e0",
     "stone": "#e8e6dc"
    },
    "windowShape": {
@@ -84,19 +86,108 @@
    "hand": [
     "system",
     "baysPerStorey",
-    "windowShape"
+    "windowShape",
+    "palette",
+    "wallMaterial"
    ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  6,
+  7,
+  8,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  21,
+  22,
+  23,
+  27,
+  28,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  46,
+  47,
+  48,
+  49,
+  54,
+  60,
+  61,
+  62,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  82,
+  83,
+  84,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  102,
+  103,
+  104,
+  105,
+  108,
+  109,
+  110,
+  111,
+  113
+ ],
  "roof": {
   "material": "bitumen",
   "flatHex": "#747c80",
-  "pitchedHex": "#747c80"
+  "pitchedHex": "#747c80",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#e4e2d8",
-  "frame": "#b8643c",
+  "brick": "#8a7062",
+  "frame": "#eae8e0",
   "door": "#8a2a22",
   "stone": "#e8e6dc"
  },
@@ -108,13 +199,15 @@
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #554943 not used (not darker than the wall #584c45 by 10 L*, or tinted): kit glass kept; walls[1] glass #545456 not used (not darker than the wall #594643 by 10 L*, or tinted): kit glass kept.",
   "Kit gap (photo review 2026-10-14): the concrete frame with timber spandrel and window infill is not modelled as such; drawn as ribbon windows (frame colour from the hand palette).",
   "roof.flatHex #747c80: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5386: slot slate, rgb 115/123/123, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
-  "roof.pitchedHex #747c80: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5386: slot slate, rgb 115/123/123, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+  "roof.pitchedHex #747c80: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5386: slot slate, rgb 115/123/123, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): brown brick between white frames."
  ],
  "measured": {
   "date": "2026-10-14",
   "groups": [
    0,
    1
-  ]
+  ],
+  "otherWalls": true
  }
 }
