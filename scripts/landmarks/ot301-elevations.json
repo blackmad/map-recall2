@@ -1,11 +1,75 @@
 {
-  "id": "ot301",
-  "countedBy": "pending blind count",
-  "facades": [
+ "id": "ot301",
+ "countedBy": "lane, from the rectified Gemeente Amsterdam panorama recording_2025-07-31_07-49-05_00151 (2025-07-31); not a blind count",
+ "facades": [
+  {
+   "name": "flats, Overtoom",
+   "bearing": 180,
+   "photo": "recording_2025-07-31_07-49-05_00151",
+   "span": [
+    -19.3,
+    -0.1
+   ],
+   "rows": [
+    7,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "name": "banded house, Overtoom 301",
+   "bearing": 180,
+   "photo": "recording_2025-07-31_07-49-05_00151",
+   "span": [
+    0,
+    5.8
+   ],
+   "rows": [
+    3,
+    3,
+    3,
+    3
+   ]
+  },
+  {
+   "name": "house beside it",
+   "bearing": 180,
+   "photo": "recording_2025-07-31_07-49-05_00151",
+   "span": [
+    5.85,
+    10.6
+   ],
+   "rows": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "mixedRows": [
     {
-      "name": "south",
-      "bearing": 182.5,
-      "photo": "artifacts/landmark-lanes/ot301/ref-s.jpg"
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-07-31_07-49-05_00151 (2025-07-31), rectified on the front at 45 px/m; edges read in px: light over the panelled door 1146-1172, shop window 1180-1262, second door 1288-1320",
+     "openings": [
+      {
+       "kind": "door light",
+       "w": 0.58
+      },
+      {
+       "kind": "shop window",
+       "w": 1.82
+      },
+      {
+       "kind": "shop door",
+       "w": 0.71
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

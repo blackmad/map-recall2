@@ -21,25 +21,7 @@ export function buildCommunityMusicLandmark(id:string,_w:number,_d:number,b:Buil
  const ownClock=(x:number,y:number,z:number,angle=0)=>{const g=new T.CircleGeometry(.94,16);g.rotateY(angle);add(g,'stone',x,y,z);const dx=Math.sin(angle),dz=Math.cos(angle),ux=Math.cos(angle),uz=-Math.sin(angle);for(let i=0;i<12;i++){const aa=i*Math.PI/6,gg=new T.CircleGeometry(.055,6);gg.rotateY(angle);add(gg,'dark',x+ux*Math.sin(aa)*.72+dx*.05,y+Math.cos(aa)*.72,z+uz*Math.sin(aa)*.72+dz*.05);}box(x+dx*.08,y,z+dz*.08,.045,.63,.045,'dark',angle);box(x+ux*.18+dx*.08,y-.03,z+uz*.18+dz*.08,.42,.05,.045,'dark',angle);};
  const gable=(x:number,y:number,z:number,w:number,hh:number,c:C='brick',angle=0)=>{const sh=new T.Shape();sh.moveTo(-w/2,0);sh.lineTo(w/2,0);sh.lineTo(0,hh);sh.closePath();const gg=new T.ShapeGeometry(sh);gg.rotateY(angle);add(gg,c,x,y,z);};
  const crop=(r:T.Vector2[],x0:number,x1:number,z0:number,z1:number)=>clip(clip(clip(clip(r,'x',x0,true),'x',x1,false),'y',z0,true),'y',z1,false);
- if(id==='ot301'){
-  // Individual AHN roof surfaces substantiate these unequal heights; seven mapped levels are not applied uniformly.
-  body(rings,4.4,'brick',true);plane(rings,4.4);const tall=region(-20,-.3,-7,11),entry=region(-.3,5.96,-1.25,11),side=region(5.96,11,-2.45,11);
-  body([tall],21.3,'brick',true);plane([tall],21.3);body([entry],14.4,'brick',true);plane([entry],14.4);body([side],13.0,'brick',true);plane([side],13.0);
-  const back=region(5.96,11,-3.8,-2.45);body([back],10.4,'brick',true);plane([back],10.4);
-  // Rooftop service room is visible in the primary current height data; modest flat parapets preserve the silhouette.
-  box(-9.7,21.3,.3,4.0,2.95,9.1,'brick');box(-9.7,24.25,.3,4.15,.13,9.25,'stone');
-  for(let x=-18;x<-.7;x+=2.4)for(const yy of [1.0,5.0,9.0,13.0,17.0])sash(x,yy,10.46,1.65,2.65);
-  box(-9.6,20.96,10.48,19.0,.35,.34,'stone');
-  // Real older three-window entrance: huge301 on timber double doors and a stone surround.
-  for(const x of [.8,2.8,4.8])for(const yy of [4.6,8.0,11.25])sash(x,yy,10.62,1.3,2.3);
-  box(3.0,.1,10.6,3.35,4.3,.2,'stone');box(3.0,.25,10.73,2.35,3.4,.12,'dark');box(3.0,.25,10.81,.065,3.4,.05,'stone');sign('301',3.0,2.24,10.84,.13,'white');sign('FILMACADEMIE',3.0,3.86,10.74,.035,'dark');
-  box(.35,.55,10.67,1.7,1.7,.15,'dark');box(.35,.72,10.77,1.4,1.34,.03,'white');sign('OT301',.35,1.8,10.83,.047,'dark');
-  for(const x of [7.1,9.0])for(const yy of [1.0,4.8,8.6])sash(x,yy,10.62,1.45,2.35);
-  for(let z=-4;z<10;z+=3.4)for(const yy of [1.1,5.1,9.1,13.1,17.1])sash(-19.25,yy,z,1.6,2.65,-Math.PI/2);
-  for(let z=-1.5;z<10;z+=3.4)for(const yy of [1.1,4.9,8.7])sash(10.58,yy,z,1.5,2.6,Math.PI/2);
-  for(let x=-17;x< -1;x+=3.7)for(const yy of [1.1,5.1,9.1,13.1,17.1])sash(x,yy,-5.89,1.65,2.65,Math.PI);
-  // Low irregular rear recess remains a separate volume, rather than a filled24m box.
- }else if(id==='cavia'){
+ if(id==='cavia'){
   // Registered1913 twin schools and shared gym/service wing, all three actual BAG parents.
   body(allRings[0],13.55,'brick',true);plane(allRings[0],13.55);body(allRings[1],14.92,'brick',true);plane(allRings[1],14.92);body(allRings[2],10.12,'brick',true);plane(allRings[2],10.12);
   // Higher narrow classroom wings flank mapped rear recesses; original courtyards stay unbuilt.

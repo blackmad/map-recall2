@@ -475,6 +475,7 @@ import {buildDeKrakeling} from './de-krakeling-builder';
 import {buildAmsterdamInMotion} from './amsterdam-in-motion-builder';
 import {buildZuiveringshalWest} from './zuiveringshal-west-builder';
 import {buildParadiso} from './paradiso-builder';
+import {buildOt301} from './ot301-builder';
 import {buildDeBalie} from './de-balie-builder';
 import {buildAllardPierson} from './allard-pierson-builder';
 import {buildMelkweg} from './melkweg-builder';
@@ -1375,7 +1376,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['rode-hoed','theater-amsterdam','vondelpark-open-air-theater'].includes(id))buildCanalStageLandmark(id,w,d,helpers);
     else if(['huis-aan-drie-grachten','de-dolphijn'].includes(id))buildCanalRenaissanceLandmark(id,w,d,helpers);
     else if(['huis-de-pinto','amsterdam-tulip-museum'].includes(id))buildPintoTulipLandmark(id,w,d,helpers);
-    else if(['ot301','cavia','orgelpark'].includes(id))buildCommunityMusicLandmark(id,w,d,helpers);
+    else if(id==='ot301')buildOt301(helpers);
+    else if(['cavia','orgelpark'].includes(id))buildCommunityMusicLandmark(id,w,d,helpers);
     else if(id==='de-dokwerker')buildDokwerker(w,d,helpers);
     else if(id==='homomonument')buildMemorialLandmark(id,w,d,helpers);
     else if(id==='artis-entrance')buildArtisEntryLandmark(id,w,d,helpers);
