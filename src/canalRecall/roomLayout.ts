@@ -37,11 +37,12 @@ function ringsOf(f: Feature): number[][] {
   walk((f.geometry as { coordinates?: unknown })?.coordinates);
   return out;
 }
-const cellKey = (x: number, y: number) => `${x},${y}`;
+/** One number per SNAP cell (|y| stays under 2^24, the whole under 2^53). */
+const cellKey = (x: number, y: number) => x * 2 ** 25 + y;
 
 /** A vertex index of one `near:` list: which features have a vertex in each SNAP cell. */
 export class TouchIndex {
-  private readonly cells = new Map<string, Feature[]>();
+  private readonly cells = new Map<number, Feature[]>();
   private readonly keys = new Map<Feature, Array<[number, number]>>();
   constructor(list: readonly Feature[]) {
     for (const f of list) {
@@ -70,7 +71,7 @@ export class TouchIndex {
       for (const f of front) for (const g of this.touching(f)) if (!seen.has(g)) { seen.add(g); next.push(g); }
       front = next;
     }
-    return [...seen].filter(f => !members.includes(f));
+    return [...seen].slice(new Set(members).size);
   }
   /** The list's features whose bounding box lies within `reachM` of a member's (members left out). */
   within(members: readonly Feature[], reachM: number): Feature[] {

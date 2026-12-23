@@ -64,7 +64,7 @@ async function startServer() {
     }));
 
     const vite = await createViteServer({
-      server: { middlewareMode: true, host: '0.0.0.0', port: PORT },
+      server: { middlewareMode: true, host: '0.0.0.0', port: PORT, ...(process.env.DEV_NO_WATCH ? { watch: null, hmr: false } : {}) }, // DEV_NO_WATCH=1: long shoots survive edits
       appType: 'spa',
     });
     app.use(vite.middlewares);

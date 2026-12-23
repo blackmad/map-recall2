@@ -460,7 +460,7 @@ export function buildKloveniersburgwal2939(_w: number, _d: number, b: BuildingTo
     };
   };
 
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src: src as never,
     fronts: [fW07, fW04, fW11, fW03, fW12, fW08, fW02, fW05, fW06, fW01, fW10, fW13, fW09],
     wall: C.brick,

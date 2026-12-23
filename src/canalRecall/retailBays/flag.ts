@@ -15,3 +15,12 @@ export function bayTenantsOn(): boolean {
   if (typeof g.__canalRecallBayTenants === 'boolean') return g.__canalRecallBayTenants;
   return !/[?&]bayTenants=0\b/.test(g.location?.search ?? '') && g.process?.env?.BAY_TENANTS !== '0';
 }
+
+/** A shop with several bays in a hand-made building is one shop (David 2026-12-22: "the bays don't look continuous"):
+ *  one room runs on behind its piers, and the building's dark lining no longer stands between the bays. On by default;
+ *  `?oneShop=0` (ONE_SHOP=0 in Node) gives each bay its own box again. */
+export function oneShopOn(): boolean {
+  const g = globalThis as { __canalRecallOneShop?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallOneShop === 'boolean') return g.__canalRecallOneShop;
+  return !/[?&]oneShop=0\b/.test(g.location?.search ?? '') && g.process?.env?.ONE_SHOP !== '0';
+}

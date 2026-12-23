@@ -68,6 +68,8 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
     if (hOk || vOk) { piece[k] = ++greenN; if (hOk) edgeN++; if (vOk) edgeN++; }
   }
   const bar = new Map<number, number>(); // edgeKey (k*2 for +x, k*2+1 for +y) -> max paved z, or NaN for non-paved/void
+  /** Bit 0: a barrier at key k * 2, bit 1: at k * 2 + 1. Asked before the map: a lawn's every sample asks four times. */
+  let barred: Uint8Array | null = null;
   if (edgeN > 0) {
     const edgeOf = new Int32Array(greenN * 2).fill(-1), edgeKey = new Int32Array(edgeN);
     let ei = 0;
@@ -77,6 +79,10 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
       if (i < w - 1 && own[k + 1] === 3 && Math.abs(top[k + 1] - top[k]) <= SAME_LEVEL_M) { edgeOf[g * 2] = ei; edgeKey[ei++] = k * 2; }
       if (k + w < own.length && own[k + w] === 3 && Math.abs(top[k + w] - top[k]) <= SAME_LEVEL_M) { edgeOf[g * 2 + 1] = ei; edgeKey[ei++] = k * 2 + 1; }
     }
+    // The samples with such an edge, by blocks of 8 × 8: a row steps over a block without any (most of a town cell, and
+    // nearly all of a large triangle's box).
+    const bw = (w + 7) >> 3, some = new Uint8Array(bw * ((h + 7) >> 3));
+    for (let k = 0; k < piece.length; k++) if (piece[k]) some[(((k / w) | 0) >> 3) * bw + ((k % w) >> 3)] = 1;
     const eTop = new Float32Array(edgeN * 3).fill(-Infinity), eOwn = new Uint8Array(edgeN * 3);
     const subT = [0.25, 0.5, 0.75];
     for (const name of layerOrder) {
@@ -93,6 +99,7 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
         for (let j = hj0; j <= hj1; j++) {
           const y = y0 + (j + 0.5) * R, row = j * w;
           for (let i = hi0; i <= hi1; i++) {
+            if (!some[(j >> 3) * bw + (i >> 3)]) { i |= 7; continue; }
             const g = piece[row + i] - 1; if (g < 0) continue;
             const e = edgeOf[g * 2]; if (e < 0) continue;
             for (let s = 0; s < 3; s++) {
@@ -110,6 +117,7 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
         for (let j = vj0; j <= vj1; j++) {
           const row = j * w;
           for (let i = vi0; i <= vi1; i++) {
+            if (!some[(j >> 3) * bw + (i >> 3)]) { i |= 7; continue; }
             const g = piece[row + i] - 1; if (g < 0) continue;
             const e = edgeOf[g * 2 + 1]; if (e < 0) continue;
             const x = x0 + (i + 0.5) * R;
@@ -125,17 +133,22 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
         }
       }
     }
+    barred = new Uint8Array(own.length);
     for (let e = 0; e < edgeN; e++) {
       let blocked = false, maxPaved = -Infinity;
       for (let s = 0; s < 3; s++) {
         const o = eOwn[e * 3 + s];
         if (o !== 3) { blocked = true; if (o === 2 && eTop[e * 3 + s] > maxPaved) maxPaved = eTop[e * 3 + s]; }
       }
-      if (blocked) bar.set(edgeKey[e], maxPaved > -Infinity ? maxPaved : NaN);
+      if (blocked) { bar.set(edgeKey[e], maxPaved > -Infinity ? maxPaved : NaN); barred[edgeKey[e] >> 1] |= 1 << (edgeKey[e] & 1); }
     }
     piece.fill(0);
   }
-  const edgeBar = (k: number, d: number) => d === 1 ? bar.get(k * 2) : d === -1 ? bar.get((k - 1) * 2) : d === w ? bar.get(k * 2 + 1) : bar.get((k - w) * 2 + 1);
+  const edgeBar = (k: number, d: number): number | undefined => {
+    if (!barred) return undefined;
+    const at = d < 0 ? k + d : k, bit = d === 1 || d === -1 ? 0 : 1;
+    return barred[at] & (1 << bit) ? bar.get(at * 2 + bit) : undefined;
+  };
   // The pieces: green samples joined where they stand level and are not separated by a sub-cell barrier.
   const lifts = [0], minN = BED_MIN_M2 / (R * R), maxN = BED_MAX_M2 / (R * R), steps = [1, -1, w, -w];
   let beds = 0;
@@ -145,6 +158,7 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
     const high = drops.filter(d => d > BED_MIN_STEP_M && d <= BED_MAX_STEP_M);
     return high.length >= BED_HIGH * border ? Math.min(high[high.length >> 1] - BED_UNDER_M, high[Math.floor(high.length / 10)] - TIE_M) : 0;
   };
+  let isCore: Uint8Array | null = null, subOf: Int32Array | null = null;
   for (let s = 0; s < own.length; s++) {
     if (own[s] !== 3 || piece[s]) continue;
     const id = lifts.length, list = [s], drops: number[] = [];
@@ -177,53 +191,53 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
         const i = k % w, n = k + d;
         return !(n < 0 || n >= own.length || (d === 1 && i === w - 1) || (d === -1 && i === 0)) && piece[n] === id && Math.abs(top[n] - top[k]) <= SAME_LEVEL_M && edgeBar(k, d) === undefined;
       };
-      const core = new Set<number>();
-      for (const k of list) if (open(k, 1) && open(k, -1) && open(k, w) && open(k, -w)) core.add(k);
-      const sub = new Map<number, number>(), coreSize = [0];
+      // Sample-sized arrays shared by the pieces, cleared after each: a park's piece holds 100,000 samples.
+      const core = isCore ??= new Uint8Array(own.length), sub = subOf ??= new Int32Array(own.length), coreSize = [0], cores: number[] = [];
+      for (const k of list) if (open(k, 1) && open(k, -1) && open(k, w) && open(k, -w)) { core[k] = 1; cores.push(k); }
       let subCount = 0;
-      for (const k of core) {
-        if (sub.has(k)) continue;
+      for (const k of cores) {
+        if (sub[k]) continue;
         const sid = ++subCount, q = [k];
-        sub.set(k, sid);
+        sub[k] = sid;
         for (let qi = 0; qi < q.length; qi++) {
           const c = q[qi];
-          for (const d of steps) if (open(c, d) && core.has(c + d) && !sub.has(c + d)) { sub.set(c + d, sid); q.push(c + d); }
+          for (const d of steps) if (core[c + d] && !sub[c + d] && open(c, d)) { sub[c + d] = sid; q.push(c + d); }
         }
         coreSize.push(q.length);
       }
       // 1-step dilation from cores (4-neighbors, plus corners 8-adjacent to a core through two open steps; ties go to the largest core).
       const dilated: [number, number][] = [];
       for (const k of list) {
-        if (core.has(k)) continue;
+        if (core[k]) continue;
         let best = 0, bestSz = -1;
         for (const d of steps) {
           if (!open(k, d)) continue;
-          const sid = core.has(k + d) ? sub.get(k + d)! : 0;
+          const sid = core[k + d] ? sub[k + d] : 0;
           if (sid && coreSize[sid] > bestSz) { bestSz = coreSize[sid]; best = sid; }
         }
         if (!best) {
           for (const dx of [1, -1]) for (const dy of [w, -w]) {
             if (!((open(k, dx) && open(k + dx, dy)) || (open(k, dy) && open(k + dy, dx)))) continue;
-            const c = k + dx + dy, sid = core.has(c) ? sub.get(c)! : 0;
+            const c = k + dx + dy, sid = core[c] ? sub[c] : 0;
             if (sid && coreSize[sid] > bestSz) { bestSz = coreSize[sid]; best = sid; }
           }
         }
         if (best) dilated.push([k, best]);
       }
-      for (const [k, sid] of dilated) sub.set(k, sid);
+      for (const [k, sid] of dilated) sub[k] = sid;
       // Remaining narrow appendages (width <= 2 samples) form their own sub-pieces.
       for (const k of list) {
-        if (sub.has(k)) continue;
+        if (sub[k]) continue;
         const sid = ++subCount, q = [k];
-        sub.set(k, sid);
+        sub[k] = sid;
         for (let qi = 0; qi < q.length; qi++) {
           const c = q[qi];
-          for (const d of steps) if (open(c, d) && !sub.has(c + d)) { sub.set(c + d, sid); q.push(c + d); }
+          for (const d of steps) if (!sub[c + d] && open(c, d)) { sub[c + d] = sid; q.push(c + d); }
         }
       }
       if (subCount > 1) {
         const groups: number[][] = Array.from({ length: subCount + 1 }, () => []);
-        for (const k of list) groups[sub.get(k)!].push(k);
+        for (const k of list) groups[sub[k]].push(k);
         for (let sid = 1; sid <= subCount; sid++) {
           const g = groups[sid];
           if (g.length < minN || g.length > maxN) continue;
@@ -237,7 +251,7 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
               const dz = top[n] - top[k];
               if (own[n] === 3 && Math.abs(dz) <= SAME_LEVEL_M) {
                 const bz = edgeBar(k, d);
-                if (bz === undefined) { if (piece[n] === id && sub.get(n) === sid) continue; sb++; continue; }
+                if (bz === undefined) { if (piece[n] === id && sub[n] === sid) continue; sb++; continue; }
                 sb++;
                 if (!Number.isNaN(bz)) sd.push(bz - top[k]);
                 continue;
@@ -255,6 +269,7 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
           }
         }
       }
+      for (const k of list) { core[k] = 0; sub[k] = 0; }
     }
   }
   if (!beds) return { beds, from };

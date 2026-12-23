@@ -18,8 +18,11 @@ type Part<C extends string> = {g: T.BufferGeometry; c: C; hex?: string; unlit?: 
 
 export const wallWindowsFile = (root: string, id: string) => path.join(root, 'scripts/landmarks', `${id}-wall-windows.json`);
 
+/** How far a stated brick surround stands out of the wall (m): past the glass (0.09) and its bars (0.13). */
+const SURROUND_OUT_M = 0.16;
+
 /** One opening in its own frame: x along the wall, y up from the sill, z out of the wall; 0 is the wall surface. */
-function openingParts<C extends string>(row: WallRow, frame: C, pane: C, door: C): {g: T.BufferGeometry; c: C}[] {
+export function openingParts<C extends string>(row: WallRow, frame: C, pane: C, door: C): {g: T.BufferGeometry; c: C}[] {
   const {w, h} = row, kind = row.kind ?? 'window', out: {g: T.BufferGeometry; c: C}[] = [], b = Math.min(0.12, w * 0.12), foot = row.sill < 0.2 ? 0 : b; // a door's frame stops at the pavement
   const box = (x: number, y: number, bw: number, bh: number, z0: number, z1: number, c: C) => out.push({g: new T.BoxGeometry(bw, bh, z1 - z0).translate(x, y + bh / 2, (z0 + z1) / 2).toNonIndexed(), c});
   const head = (hw: number, hh: number, y: number, z0: number, z1: number, c: C) => {
@@ -34,6 +37,12 @@ function openingParts<C extends string>(row: WallRow, frame: C, pane: C, door: C
     const n = Math.max(1, Math.round(w / (kind === 'shop' ? 2.2 : 1.3))) , top = kind === 'arch' ? h - w / 2 : h;
     for (let i = 1; i < n; i++) box(-w / 2 + w * i / n, 0, 0.09, top, 0.06, 0.13, frame);
     if (kind !== 'band' && h > 1.3) box(0, h * (kind === 'shop' ? 0.78 : 0.66), w, 0.09, 0.06, 0.13, frame);
+  }
+  if (row.surround && kind !== 'arch' && kind !== 'round') {
+    const q = row.surround.w, c = row.surround.c as C, below = kind === 'door' || row.sill < 0.2 ? 0 : q;
+    for (const side of [-1, 1]) box(side * (w + q) / 2, -below, q, h + below + q, -0.05, SURROUND_OUT_M, c);
+    box(0, h, w, q, -0.05, SURROUND_OUT_M, c);
+    if (below) box(0, -below, w, below, -0.05, SURROUND_OUT_M, c);
   }
   return out;
 }

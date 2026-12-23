@@ -112,9 +112,22 @@ export class OverviewFootprints {
     return byTile;
   }
 
-  /** The resident buildings (all of them, as the streamer hands them over). */
-  setFeatures(features: readonly FootprintFeatureLike[]): void {
+  /**
+   * The resident buildings (all of them, as the streamer hands them over). Only noted: sorting them by tile took
+   * 20-70 ms a delivery on a 4-core cloud machine, and at the riding zooms no footprint is ever drawn.
+   */
+  setFeatures(features: readonly FootprintFeatureLike[]): void { this.pending = features; }
+  private pending: readonly FootprintFeatureLike[] | null = null;
+
+  /** Sort the noted buildings by tile, at most one streamed tile a call; true once done. */
+  private takePending(): boolean {
+    const features = this.pending;
+    if (!features) return true;
     const segments = this.tilesPublish ? segmentsOf(features) : null;
+    const cold = segments?.filter(s => !this.segmentTiles.has(s)) ?? [];
+    if (cold.length) this.segmentTiles.set(cold[0], this.byTileOf(cold[0]));
+    if (cold.length > 1) return false;
+    this.pending = null;
     const byTile = segments ? this.byTileOfSegments(segments) : this.byTileOf(features);
     for (const [key, t] of this.tiles) if (!byTile.has(key)) { this.drop(t); this.tiles.delete(key); }
     for (const [key, list] of byTile) {
@@ -122,6 +135,7 @@ export class OverviewFootprints {
       const t = this.tiles.get(key);
       if (t) { t.features = list; t.sig = sig; } else this.tiles.set(key, { sig, features: list, mesh: null, built: '' });
     }
+    return true;
   }
 
   /**
@@ -132,8 +146,9 @@ export class OverviewFootprints {
     const opacity = footprintOpacity(zoom);
     this.root.visible = opacity > 0;
     this.material.uniforms.uOpacity.value = opacity;
-    if (opacity <= 0) return false;
-    let waiting = false, builtOne = false;
+    // Out of sight: only what an earlier look from above built is worth keeping up to date (its memory is given back).
+    if (opacity <= 0) { if (this.triangles) this.takePending(); return false; }
+    let waiting = !this.takePending(), builtOne = false;
     for (const t of this.tiles.values()) {
       if (t.built === t.sig) continue;
       if (builtOne) { waiting = true; break; }

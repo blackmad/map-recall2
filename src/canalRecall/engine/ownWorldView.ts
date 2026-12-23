@@ -16,6 +16,8 @@
 // `UNIMPLEMENTED` and answers as a no-op until its step lands (overlays,
 // labels, landmarks, trees: steps 4–5, lane L5).
 
+import { pageLoadsEarly } from '../earlyLoad.js';
+import { DEFAULT_CENTRE, headingCentre, linkedStart } from './startCentre.js';
 import { framePhases } from './framePhases';
 import { hitchBegin, hitchEnd, hitchRecorder, PH } from './hitchRecorder';
 import { chooseTier, retier, TIER_RECHECK_AFTER_MS, TIER_SETTINGS, type QualityTier } from '../renderGovernor';
@@ -69,6 +71,7 @@ import { boatHudFromQuery } from './boatHud';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
 import { AERIAL_POI_MAX, LabelLayer, type PointLabel } from './overlays/labelLayer';
 import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
+import { cardWithheldNames, textSpoils } from '../game/cardSpoilers';
 import { buildSpoilerIndex, type SpoilerIndex } from '../orientationPois';
 import type { MarkedPlace } from '../labels/labelDedupe';
 import { ownPoiFeatures, type OrientationPoiFile } from '../ownPois';
@@ -385,6 +388,7 @@ export class OwnWorldView implements WorldViewOracles {
   private loader: LoaderFrame | null = null;
   private answeredKey = '';
   private ferryTrack: unknown = null;
+  private ferryWithheld = '';
   private poisLoading = false;
   private brandedPois: PointLabel[] = [];
   private placePois: PointLabel[] = [];
@@ -515,7 +519,7 @@ export class OwnWorldView implements WorldViewOracles {
     console.info('[canal-recall] quality tier', tier, reasons.join(', ') || '-', probe ? `probe ${probe.frameMs} ms @${probe.fill.width}x${probe.fill.height}` : '');
     const prefs = W().CanalRecallPreferences;
     const maxPitch = prefs && Number.isFinite(prefs.MAP_MAX_PITCH) ? Math.max(60, prefs.MAP_MAX_PITCH) : 60;
-    this.cameraMap = new CameraMap(this.host, { center: [4.9041, 52.3676], zoom: 17, maxPitch });
+    this.cameraMap = new CameraMap(this.host, { center: (pageLoadsEarly() ? linkedStart(W().location?.hash) : null) ?? [...DEFAULT_CENTRE], zoom: 17, maxPitch });
     // Settled (WorldCamera.whenIdle, game-route.js _waitForMapSettle) means every loader has caught up with the view.
     // Once the cold-start hold is armed (holdRidePose), and until the loading screen goes, it owns the ground question: settle.ts's 300 m box, judged at
     // the racing pose, held 5/5 cold desktop starts to the 6 s cap with no ground cell built (R5-B2 #261).
@@ -948,6 +952,7 @@ export class OwnWorldView implements WorldViewOracles {
 
   private async loadOwnGround(): Promise<void> {
     try {
+      this._threeBuildings?.expectGround?.(true); // loadBuildings has made it by now
       const three = W().CanalRecallThree;
       if (!W().CanalRecallOwnGround) {
         await new Promise((resolve, reject) => {
@@ -978,7 +983,7 @@ export class OwnWorldView implements WorldViewOracles {
       if (s.highlight !== undefined) this._ownGround.setHighlight(s.highlight);
       if (s.destination !== undefined) this._ownGround.setDestination(s.destination);
       this.status.ownGround = true;
-    } catch (error) { this.fail('ownGround', error); this._ownGround = null; }
+    } catch (error) { this.fail('ownGround', error); this._ownGround = null; this._threeBuildings?.expectGround?.(false); }
   }
 
   /** Create the far tier once the facades and a compiled world (with far prisms) are up; feed it the far radius. */
@@ -1141,7 +1146,7 @@ export class OwnWorldView implements WorldViewOracles {
       return;
     }
     if (this.groundBasesAerialOn && this.syncGroundBasesAerial(ground, tb, aerial, centre, lap)) return;
-    if (ground.surfaceRevision === this.groundRevision) return;
+    if (ground.surfaceRevision === this.groundRevision) { this.liftArrivedRelief(ground, tb, centre); return; }
     const now = performance.now();
     if (this.groundRefreshAt && now - this.groundRefreshAt < 400) return;
     this.groundRefreshAt = now;
@@ -1153,6 +1158,23 @@ export class OwnWorldView implements WorldViewOracles {
     hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras');
     lap?.('ground update: extras bases');
   }
+
+  /**
+   * Buildings installed before their relief was here (ThreeBuildings.expectGround) are lifted as its tiles arrive, in
+   * slices, nearest first: `surfaceRevision` moves only once a whole cell is prepared, which a phone reaches late.
+   */
+  private liftArrivedRelief(ground: any, tb: any, centre: readonly [number, number]): void {
+    const tiles = ground.reliefTiles, now = performance.now();
+    const restart = tiles !== undefined && tiles !== this.reliefSeen && now - this.reliefLiftAt >= 400;
+    if (!tb || !(restart || this.reliefSlicing)) return;
+    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; }
+    const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
+    hitchBegin(); tb.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'relief');
+    this.reliefSlicing = budget.done === false;
+  }
+  private reliefSeen = 0;
+  private reliefLiftAt = 0;
+  private reliefSlicing = false;
 
   /**
    * `?groundBasesAerial` (default on): hold the re-base while aerial, then catch up in slices. True when this frame's
@@ -1599,6 +1621,17 @@ export class OwnWorldView implements WorldViewOracles {
     if (Number.isFinite(options.pitch)) this.solver.pitchSmoothed = options.pitch!;
     this.applyPendingAim();
   }
+  /**
+   * A ride's start is known, its streets are not (game-route.js _onLocationSelected): the camera goes there now, so
+   * the ground workers build the start's cells while the streets load (groundPrefetch.ts). aimAtWorld sets the real pose
+   * afterwards. The houses still wait for it: planned this early they shared the main thread with the street graph and
+   * the ride started 1-2 s later, with its walls no sooner (load lab, 2026-12-22). Touch devices only (earlyLoad.ts).
+   */
+  headForStart(lat: unknown, lng: unknown): void {
+    const at = pageLoadsEarly() ? headingCentre(lat, lng) : null;
+    if (!at) return;
+    this.cameraMap.jumpTo({ center: at });
+  }
   private applyPendingAim(): void {
     const p = this.pendingAim;
     if (!p || !this.ready || !p.loader || p.loader._lastCenterLat == null) return;
@@ -1865,11 +1898,12 @@ export class OwnWorldView implements WorldViewOracles {
   fpsEaseSpeed(speed: number, cap: number, dtS: number): number { return easeSpeedToCap(speed, cap, dtS); }
   /** The current rider camera (chase, close, fps). */
   camViewNow(): CamView { return this.camView; }
-  setCamView(view: CamView): void {
+  /** `remember` false: for this ride only, the rider's own choice stays stored. */
+  setCamView(view: CamView, remember = true): void {
     this.camView = view;
     this.fpsFov = null;
     this.fpsLook = { yawDeg: 0, downDeg: 0 }; this.fpsLookHeld = false;
-    try { globalThis.localStorage?.setItem('canalRecallCam', view); } catch { /* storage may be blocked */ }
+    if (remember) try { globalThis.localStorage?.setItem('canalRecallCam', view); } catch { /* storage may be blocked */ }
     this.host.triggerRepaint();
   }
   private readonly fpsKey = (() => {
@@ -1893,6 +1927,16 @@ export class OwnWorldView implements WorldViewOracles {
   private bikeHudMotion: BikeHudMotion = BIKE_HUD_REST;
   /** The frame the bars draw this frame (null: not drawn). */
   bikeHudFrame: import('./bikeHudLayer').BikeHudFrame | null = null;
+  /** Whether a person standing at `lngLat` would be in a wall, or within `reachM` of one (the buildings loaded here). */
+  insideBuilding(lngLat: [number, number], reachM = 0): boolean {
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
+    if (!city?.sampleFeatures) return false;
+    return !!eyeInsideBuilding({ lngLat, altitude: 1 }, clearanceResidents(city as { sampleFeatures(limit: number): any[] }), reachM);
+  }
+  private bikeCargo: number | null = null;
+  /** The delivery shift (game/deliveryRuntime.ts): bags in the bike's crate, null for no crate; its stall and customer. */
+  setDeliveryCargo(bags: number | null): void { this.bikeCargo = bags; this.host.triggerRepaint(); }
+  setDeliveryScene(scene: import('./deliveryLayer').DeliveryScene | null): void { this.extras?.setDeliveryScene(scene); }
   _bikeHud: BikeHudLayer | null = null;
   private stepBikeHud(dtS: number, speedPxS: number, bobM: number, fovDeg: number, vp: { width: number; height: number }): void {
     const player = W().canalRecallGame?.player;
@@ -1907,6 +1951,7 @@ export class OwnWorldView implements WorldViewOracles {
     this.bikeHudFrame = {
       kind, fovDeg, width: canvas?.width || vp.width, height: canvas?.height || vp.height,
       bodyBearingDeg: this.fpsYaw ?? 0, lookYawDeg: this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg,
+      cargo: this.bikeCargo,
       steer: this.bikeHudMotion.steer, lean: this.bikeHudMotion.lean, bobM: this.bikeHudMotion.bobM,
     };
   }
@@ -2350,13 +2395,17 @@ export class OwnWorldView implements WorldViewOracles {
   }
 
   setFerryTerminals(track: any, loader: LoaderFrame): void {
-    if (!this.ready || !track || !loader || this.ferryTrack === track) return;
+    if (!this.ready || !track || !loader) return;
+    // A stop named after the street under question drops its name until the answer (2026-12-22, stop Buiksloterweg).
+    const withheld = cardWithheldNames(W().canalRecallGame ?? {}), withheldKey = withheld.join('\u0000');
+    if (this.ferryTrack === track && this.ferryWithheld === withheldKey) return;
     this.ferryTrack = track;
+    this.ferryWithheld = withheldKey;
     const terminals = new Map<string, any>();
     for (const segment of track.segments) if (segment.ferryLink) for (const t of [segment.ferryLink.from, segment.ferryLink.to]) terminals.set(t.id, t);
     const merge = W().CanalRecallFerry?.terminalLabels;
     const list = merge ? merge([...terminals.values()], 150 * 3) : [...terminals.values()];
-    this._labels.setPoints('ferry', list.map((t: any, i: number) => ({ id: `f${i}`, text: `${t.name} ⛴`, kind: 'poi' as const, priority: 100, lngLat: worldToLngLat(t.x, t.y, loader) })));
+    this._labels.setPoints('ferry', list.map((t: any, i: number) => ({ id: `f${i}`, text: withheld.length && textSpoils(t.name, withheld) ? '⛴' : `${t.name} ⛴`, kind: 'poi' as const, priority: 100, lngLat: worldToLngLat(t.x, t.y, loader) })));
   }
 
   setCycleTracks(ways: unknown[]): void {
