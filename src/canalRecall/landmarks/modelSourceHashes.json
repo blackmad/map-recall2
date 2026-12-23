@@ -1,5 +1,5 @@
 {
-  "toolchain": "8a94c7cc763456c510bd592dffc21e62068df19cd4a1db8bfb88e3250d4fd9a8",
+  "toolchain": "8adad9b2ec2b050a75beb84c6a9c047e6ac591fdab617fcb58429db5f67887b8",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -783,6 +783,7 @@
     "revaleiland-121": "5c5d95caf806439ad8bbff0324c71ddec3a832a45c695d62d643331d69811901",
     "revaleiland-186": "d66222696c58cfb131dbe826ecfaa6900e83ff5f82be9fcc2f3884bb3025c23f",
     "revaleiland-187": "a2d0e3a2b0ed679590ce7982005660ad888e7adfcb162d4c731313c98308f33d",
+    "revaleiland-school": "d51bef0ad516ebc0b3e27afdc731119da4d7e9e31f1d53f9dd8570fb4ab8e591",
     "rialto": "1c84a495931152bb92eb1f7b81a0daeaa5963a80c17add2ff057ae51329442f4",
     "rietveld-academie-2006": "0b15b243e2d90a14fdaf0f5ed9adfac6d3f7502def2bc256449ef216c6774c2f",
     "rijksakademie": "5ff9f2cc7b8d31d3b65c880bff6ed39150c4cdbe826a65b5afeb04fb2eef2701",

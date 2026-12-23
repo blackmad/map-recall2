@@ -37,10 +37,10 @@ export function buildRevaleilandSchool(_w: number, _d: number, b: BuildingTools)
   const u = (t: number, o: number): P2 => { const L = len(E, N), k: P2 = [(N[0] - E[0]) / L, (N[1] - E[1]) / L]; return [E[0] + k[0] * t + k[1] * o, E[1] + k[1] * t - k[0] * o]; };
   buildMass(b, at, {ring: [u(14.8, 1.6), u(44, 1.6), u(44, 1.9), u(14.8, 1.9)].reverse() as P2[], y0: 5.1, top: 9.8, c: 'brick', roof: 'bronze', soffit: 'brick', walls: ['plain', 'plain', 'plain', 'plain'].map((_, i) => i === 0 ? {wall: 'brick', floors: [0, 4], cols: [], frame: 'frame', items: [[4.1, 6.1], [10.6, 3.9], [18.6, 3.9], [25, 6.1]].map(([t, w]) => ({t: 29.2 - t, w, y: [5.8, 9] as [number, number], cols: Math.round(w / 1.5), depth: 0.12}))} as Design : 'plain')});
   // the terrace on the yard: metal frame, columns, deck with a glass rail
-  for (const [t0, t1, y0, y1] of [[14, 14.72, 5, 12.95], [43.28, 44, 5, 12.95], [14, 44, 12.25, 12.95]]) box(b, Y, t0, t1, y0, y1, 0, 0.18, 'concrete');
+  for (const [t0, t1, y0, y1] of [[14, 14.72, 5.3, 12.25], [43.28, 44, 5.3, 12.25], [14, 44, 12.25, 12.95]]) box(b, Y, t0, t1, y0, y1, 0, 0.18, 'concrete');
   const p = (t: number, o: number) => [Y.f.origin[0] + Y.f.tangent[0] * t + Y.f.n[0] * o, Y.f.origin[1] + Y.f.tangent[1] * t + Y.f.n[1] * o];
   for (const t of [21.9, 29.4, 36.9]) { const [x, z] = p(t, -0.4); strut(b, [x, 5.3, z], [x, 12.25, z], 0.14, 'concrete', 8); }
-  prow(b, Y, [[14, 0], [14, 1.8], [44, 1.8], [44, 0]], 4.85, 5.3, 'concrete', {rail: 'glass', railC: 'bronze'});
+  prow(b, Y, [[14.1, 0], [14.1, 1.8], [43.9, 1.8], [43.9, 0]], 4.85, 5.3, 'concrete', {rail: 'glass', railC: 'bronze'});
   // white plant rooms and the ridge between them, seen from the bridges
   const house = (c: P2, w: number, d: number, h: number) => { const k: P2 = [0.761, 0.649], n: P2 = [-0.649, 0.761], q = (a: number, o: number): P2 => [c[0] + k[0] * a + n[0] * o, c[1] + k[1] * a + n[1] * o]; buildMass(b, at, {ring: [q(-w / 2, -d / 2), q(w / 2, -d / 2), q(w / 2, d / 2), q(-w / 2, d / 2)], y0: TOP - 0.01, top: h, c: 'sandstone', roof: 'sandstone', walls: ['plain', 'plain', 'plain', 'plain']}); };
   house([-449.5, -132.5], 10, 5, 20.2); house([-425.5, -160], 10, 5, 20.2); house([-436.5, -144], 10, 4.5, 18.6);

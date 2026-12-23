@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "revaleiland-school",
+ "pand": "0363100012246062",
+ "brief": "scripts/landmarks/revaleiland-school-brief.md",
+ "signature": [
+  "revaleiland-school-top",
+  "revaleiland-school-terrace",
+  "revaleiland-school-box"
+ ],
+ "walls": [
+  {
+   "tag": "w01-230",
+   "bearing": 230,
+   "lengthM": 59.1,
+   "centre": [
+    4.8783975,
+    52.3926195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 31.4,
+   "centre": [
+    4.878293,
+    52.3929135
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001716_pano_0000_001133",
+   "capturedAt": "2020-05-15",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-140",
+   "bearing": 140,
+   "lengthM": 24.4,
+   "centre": [
+    4.8788935,
+    52.392529
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0000_000028",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-51",
+   "bearing": 51,
+   "lengthM": 22.1,
+   "centre": [
+    4.8788045,
+    52.3927875
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00098",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-50",
+   "bearing": 50,
+   "lengthM": 14.8,
+   "centre": [
+    4.8789595,
+    52.3926505
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00095",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "revaleiland-school-top",
+     "kind": "other",
+     "where": "tall narrow windows between brick and grey metal piers right round the top",
+     "approxSizeM": [
+      59,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_02667",
+     "how": "tall() over two wall zones"
+    },
+    {
+     "id": "revaleiland-school-terrace",
+     "kind": "other",
+     "where": "two-storey terrace in a metal frame over the play yard",
+     "approxSizeM": [
+      30,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_02667",
+     "how": "loggia item, boxes, struts, prow"
+    },
+    {
+     "id": "revaleiland-school-box",
+     "kind": "other",
+     "where": "brick box with wide panes hung over the entrances",
+     "approxSizeM": [
+      30,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_02667",
+     "how": "prow and mass"
+    }
+   ]
+  },
+  {
+   "tag": "w06-50",
+   "bearing": 50,
+   "lengthM": 8.1,
+   "centre": [
+    4.8785075,
+    52.392977
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00105",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-50",
+   "bearing": 50,
+   "lengthM": 7.3,
+   "centre": [
+    4.8786635,
+    52.392888
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00102",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-137",
+   "bearing": 137,
+   "lengthM": 7.1,
+   "centre": [
+    4.8787155,
+    52.392439
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002498_pano_0000_000025",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w09-47",
+   "bearing": 47,
+   "lengthM": 6.7,
+   "centre": [
+    4.8785755,
+    52.392925
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00104",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

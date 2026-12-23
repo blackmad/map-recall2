@@ -101,6 +101,7 @@ export function rail(b: BuildingTools, F: FR, t0: number, t1: number, y: number,
     const at = (u: number, yy: number): Q3 => [a[0] + (z[0] - a[0]) * u, yy, a[1] + (z[1] - a[1]) * u], L = Math.hypot(z[0] - a[0], z[1] - a[1]);
     if (kind === 'solid') { two([at(0, y), at(1, y), at(1, y + h), at(0, y + h)], c); return; }
     two([at(0, y + h - 0.07), at(1, y + h - 0.07), at(1, y + h), at(0, y + h)], c);
+    if (kind === 'glass' && L > 12) { /* panels with a joint */ const n = Math.round(L / 3), g = 0.02 / L; for (let k = 0; k < n; k++) { const p = k / n + g, q = (k + 1) / n - g; two([at(p, y + 0.08), at(q, y + 0.08), at(q, y + h - 0.07), at(p, y + h - 0.07)], 'canopyGlass'); } return; }
     if (kind === 'glass') { two([at(0, y + 0.08), at(1, y + 0.08), at(1, y + h - 0.07), at(0, y + h - 0.07)], 'canopyGlass'); return; }
     two([at(0, y + 0.08), at(1, y + 0.08), at(1, y + 0.13), at(0, y + 0.13)], c);
     const n = Math.max(2, Math.round(L / 0.2)), e = 0.018 / L;
