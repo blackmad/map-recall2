@@ -1063,11 +1063,12 @@ export class OwnGround {
       if (!ask) continue;
       this.asks.delete(key);
       for (const n of GroundStore.neighbours(key)) this.loadedBy[wi].add(n);
-      if (!this.held[wi].size) this.startedNow.add(key);
+      const patch = this.patchFor(key, ask.lod);
+      // One with a patch does get a stand-in at once: around and under the patch the overview's water showed on the streets.
+      if (!this.held[wi].size && !patch) this.startedNow.add(key);
       this.held[wi].add(key);
       this.sentTo.set(key, wi);
       this.workerOf.set(key, wi);
-      const patch = this.patchFor(key, ask.lod);
       this.workers[wi].postMessage({ type: 'build', key, lod: ask.lod, detail: ask.detail, gen: this.gen, ...(patch ? { patch } : {}) });
     }
   }
