@@ -108,7 +108,7 @@ import { THIN_CLASS, panelThinCm, thinCm, thinPanelsOn } from './look/thinFade.j
 import { wallToneJitter } from './look/wallFamilies.js';
 import { groupScaleFactor, houseScaleFactor, runBandsOn, runLayoutScale } from './look/runDesign.js';
 import { remapStoneAccents, stoneAccentsOn } from './look/stoneAccents.js';
-import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, extraUsage, type ExtraContext } from './facadeExtras.js';
+import { ExtraSink, EXTRA_BUDGET, roofExtras, buildingWallExtras, buildingDoorFeet, extraUsage, type ExtraContext } from './facadeExtras.js';
 import type { FlatTri, ShadeRect } from './facadeExtraCore.js';
 import { extraUndersidesOn } from './facadeExtraCore.js';
 import { roofDepthOn, roofSlopeCodes } from './look/roofDepth.js';
@@ -2277,10 +2277,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
     if (extraSink) {
       const t0 = extraSink.tris.length;
-      buildingWallExtras(wallExtraContexts, extraSink);
+      const used = buildingWallExtras(wallExtraContexts, extraSink);
       // Contact shade: the added undersides join the extras (outside the budget the components were dressed in); the
       // roof extras that follow register nothing.
       if (extraSink.contact) { extraSink.tris.push(...extraSink.contact.faces); extraSink.contact = null; }
+      buildingDoorFeet(wallExtraContexts, used, extraSink);
       // Lane shop-interiors-20261211 (frontGround.ts): no ground-level extra stands before a template front.
       if (retail?.spans?.length) {
         const fr = retail.spans.map(sp => ({ ...sp, f: { x0: sp.e.x0, y0: sp.e.y0, ux: (sp.e.x1 - sp.e.x0) / sp.e.len, uy: (sp.e.y1 - sp.e.y0) / sp.e.len, nx: sp.e.nx, ny: sp.e.ny } }));

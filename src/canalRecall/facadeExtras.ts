@@ -22,6 +22,7 @@ import { anchorXs, dressFitOn, groundShutters } from './wallDressFit.js';
 import { fitProjectionFor, projectionProbe } from './projectionWindowFit.js';
 import { POSTWAR_COMPONENTS, POSTWAR_COMPONENT_IDS } from './postwarKit/components.js';
 import { postwarKitEnabled } from './postwarKit/flag.js';
+import { DOOR_FOOT, doorFeet } from './doorFoot.js';
 import { ORNAMENT_COMPONENTS, paleMasonryAccents, raisedPilasterEntrance, raisedPlainEntrance, canalSideEntrance, isStreetWall, openingsOf, doorSpans, rowWindowsOf, windowSpans, ironBalconyPlaces, fitBandToSpandrel, type Span } from './facadeOrnaments.js';
 import { extrasGridOn } from './shopFixFlags.js';
 import { noHouseFlagDiceOn } from './shopProps/flags.js';
@@ -648,16 +649,28 @@ function zerosPlan(contexts: readonly ExtraContext[], sink: ExtraSink, single: b
 type Replay = ZerosWall | null;
 
 /** Give every supported face its defining assembly before spending on optional trim. */
-export function buildingWallExtras(contexts: readonly ExtraContext[], sink: ExtraSink): void {
+export function buildingWallExtras(contexts: readonly ExtraContext[], sink: ExtraSink): readonly (readonly string[])[] {
   // `?stoops=1` (canalStoops.ts): a stated stoop is the only difference it makes. The walls dress as they would with no
   // stoop stated (same order, budgets and dice), then each stoop and its raised door are drawn on their own allowance.
   // Dressed first, the stoop wall had spent the building budget before the other walls, so they won different dice
   // parts (blind read 2026-12-12, Singel 296: shutters, flower boxes and a doorcase the photo does not have).
   const stoops = stoopsOn() ? contexts.filter(c => c.stoop) : [];
   const dressed = stoops.length ? contexts.map(c => withoutStoop(c, liftOf(c))) : contexts;
-  if (!dressed.some(flaggedWall)) dressBuilding(dressed, sink, null);
-  else dressBuilding(dressed, sink, zerosPlan(dressed, sink, false));
+  const states = dressBuilding(dressed, sink, dressed.some(flaggedWall) ? zerosPlan(dressed, sink, false) : null);
   for (const c of stoops) statedStoopAfter(c, sink);
+  return states.map(st => st.used);
+}
+/** The doors' steps, after everything else and on their own allowance (doorFoot.ts): no wall dresses differently for them. `used`: each wall's parts. */
+export function buildingDoorFeet(contexts: readonly ExtraContext[], used: readonly (readonly string[])[], sink: ExtraSink): void {
+  const outer = sink.budget;
+  contexts.forEach((c, i) => {
+    const doors = isStreetWall(c) ? doorSpans(c) : [], before = sink.tris.length;
+    if (!doors.length) return;
+    sink.budget = before + doors.length * DOOR_FOOT.tris;
+    doorFeet(c, sink, doors, used[i] ?? []);
+    if (sink.tris.length > before) extraUsage.built?.('door-foot', 'stoop', sink.tris.slice(before));
+  });
+  sink.budget = outer;
 }
 /** A context as it is with no stoop stated: no `stoop`, no pavement reach, no register-forced stoop. */
 function withoutStoop(c: ExtraContext, lift: ExtraContext['liftDoorFrame'] | null): ExtraContext {
