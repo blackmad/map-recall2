@@ -329068,5 +329068,150 @@
     ]
    ]
   }
+ },
+ {
+  "id": "keizersgracht-467-471",
+  "name": "Keizersgracht 467-471",
+  "modelUrl": "./models/keizersgracht-467-471.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012171596",
+   "NL.IMBAG.Pand.0363100012171660"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88723074,
+    52.36600803
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 27.7,
+   "widthMetres": 30.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.88723074,
+    52.36600803
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012171596 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18.4,
+  "galleryView": {
+   "yawDeg": -137,
+   "pitchDeg": 10
+  },
+  "bagYear": 1770,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#6e5a51",
+   "greyBrick": "#80604f",
+   "bronze": "#57504b",
+   "blue": "#2a3033"
+  },
+  "attribution": {
+   "title": "Keizersgracht 467-471",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8872919,
+       52.3659927
+      ],
+      [
+       4.8874028,
+       52.366062
+      ],
+      [
+       4.8873425,
+       52.3660963
+      ],
+      [
+       4.8872876,
+       52.3660702
+      ],
+      [
+       4.8872616,
+       52.3660578
+      ],
+      [
+       4.8872156,
+       52.3660359
+      ],
+      [
+       4.8871434,
+       52.3660016
+      ],
+      [
+       4.8870092,
+       52.3659378
+      ],
+      [
+       4.8871115,
+       52.3658797
+      ],
+      [
+       4.8872443,
+       52.3659628
+      ],
+      [
+       4.8872055,
+       52.3659848
+      ],
+      [
+       4.8872532,
+       52.3660147
+      ],
+      [
+       4.8872919,
+       52.3659927
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8874521,
+       52.366034
+      ],
+      [
+       4.8874028,
+       52.366062
+      ],
+      [
+       4.8872919,
+       52.3659927
+      ],
+      [
+       4.8872443,
+       52.3659628
+      ],
+      [
+       4.8871115,
+       52.3658797
+      ],
+      [
+       4.8871692,
+       52.3658469
+      ],
+      [
+       4.8874521,
+       52.366034
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

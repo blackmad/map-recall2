@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-467-471",
+ "pand": "0363100012171596",
+ "brief": "scripts/landmarks/keizersgracht-467-471-brief.md",
+ "signature": [
+  "dormer-467",
+  "pui-471"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 14.9,
+   "centre": [
+    4.887092,
+    52.3658945
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00432",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "dormer-467",
+     "kind": "crest",
+     "where": "467-469: tall white dormer with a hoist between two low ones",
+     "approxSizeM": [
+      4.4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000123",
+     "how": "slab, poly"
+    },
+    {
+     "id": "pui-471",
+     "kind": "other",
+     "where": "471: white pui two storeys high",
+     "approxSizeM": [
+      5.3,
+      6.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000123",
+     "how": "puiPosts, retailBay"
+    }
+   ]
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 10.2,
+   "centre": [
+    4.8874,
+    52.366067
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
