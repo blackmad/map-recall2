@@ -792,8 +792,8 @@
       "dateSource": "asset-update"
     },
     "barbizon-palace": {
-      "updatedAt": "2026-12-13T21:52:56.572Z",
-      "version": "569986132cb1cd06",
+      "updatedAt": "2026-12-23T03:35:50.608Z",
+      "version": "2ec7f197972bf018",
       "dateSource": "asset-update"
     },
     "barbizon-palace.lod1": {
@@ -1004,6 +1004,16 @@
     "beursstraat-3-5": {
       "updatedAt": "2026-12-23T03:30:22.840Z",
       "version": "67334a0998979c8a",
+      "dateSource": "asset-update"
+    },
+    "beursstraat-3-5.lod1": {
+      "updatedAt": "2026-12-23T03:30:37.760Z",
+      "version": "8e0039597173062f",
+      "dateSource": "asset-update"
+    },
+    "beursstraat-3-5.lod2": {
+      "updatedAt": "2026-12-23T03:30:38.224Z",
+      "version": "9d4a3cdfcb7722bc",
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27": {
@@ -1962,8 +1972,8 @@
       "dateSource": "asset-update"
     },
     "cromhouthuizen": {
-      "updatedAt": "2026-12-05T17:31:21.124Z",
-      "version": "a998a0ec34f837ca",
+      "updatedAt": "2026-12-23T03:34:13.508Z",
+      "version": "a76dbff2e745a105",
       "dateSource": "asset-update"
     },
     "cromhouthuizen.lod1": {
@@ -10012,8 +10022,8 @@
       "dateSource": "asset-update"
     },
     "odeon-singel": {
-      "updatedAt": "2026-11-01T22:15:52.895Z",
-      "version": "f45795786dc7c4de",
+      "updatedAt": "2026-12-23T03:35:50.444Z",
+      "version": "0210a49f6f9cb9e9",
       "dateSource": "asset-update"
     },
     "odeon-singel.lod1": {
@@ -14557,8 +14567,8 @@
       "dateSource": "asset-update"
     },
     "waldorf-astoria-herengracht": {
-      "updatedAt": "2026-11-01T21:09:17.238Z",
-      "version": "761e8a608fc3a710",
+      "updatedAt": "2026-12-23T03:36:58.240Z",
+      "version": "32e4f1484ecee9ab",
       "dateSource": "asset-update"
     },
     "waldorf-astoria-herengracht.lod1": {

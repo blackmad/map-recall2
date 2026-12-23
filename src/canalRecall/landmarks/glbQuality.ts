@@ -1197,9 +1197,11 @@ export function materialSlotCoverage(soup: MaterialSoup): SlotCoverage {
     area += a;
     const slotted = !!m.materialSlot && SLOT_NAMES.has(m.materialSlot) && typeof m.tint === 'string';
     const inferred = slotted && m.materialSlotSource === 'inferred';
-    if (m.unlit) exemptArea += a;
+    // Letters cut out of the sign font's atlas (`sign-label-*`) are lettering, as unlit decals are: no wall slot can fit them.
+    const lettering = !!m.unlit || m.name.startsWith('sign-label-');
+    if (lettering) exemptArea += a;
     else if (slotted) { slottedArea += a; if (inferred) inferredArea += a; }
-    if (a > 0) materials.push({name: m.name, area: +a.toFixed(2), share: 0, ...(slotted ? {slot: m.materialSlot} : {}), ...(inferred ? {inferred} : {}), ...(m.unlit ? {exempt: true} : {})});
+    if (a > 0) materials.push({name: m.name, area: +a.toFixed(2), share: 0, ...(slotted ? {slot: m.materialSlot} : {}), ...(inferred ? {inferred} : {}), ...(lettering ? {exempt: true} : {})});
   });
   for (const m of materials) m.share = area ? +(m.area / area).toFixed(4) : 0;
   materials.sort((x, y) => y.area - x.area);

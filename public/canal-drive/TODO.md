@@ -24,12 +24,11 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 ## Canal houses from photos (Claude, lane canal-gables)
 
 - 21 second street fronts and about 148 other fronts still lack a full crown: outlines with a chamfer, bay or step in the end wall
-  (`npx tsx scripts/audit-rear-crowns.ts --json=out.json`, field `bare`). Beursstraat 3 (black, wide window bands) and 5 (cream,
-  Frisco Inn, blue dormer storey) still need their own fronts from the photo.
+  (`npx tsx scripts/audit-rear-crowns.ts --json=out.json`, field `bare`).
 About 300 plain houses are done (HISTORY 2026-12-22 and 12-23). Left of block D: about 300 most-seen houses, nearly all singles between finished rows, list in
 the project's `coverage/block-D.json`. Rows that are mostly shops (named in HISTORY 2026-12-23) and the corners with the Leidsestraat and Heiligeweg wait
 for a yes to live shop fronts there.
-Flat old-style gables are still on Cromhouthuizen, Waldorf Astoria, Odeon and Barbizon Palace; Driekoningenstraat 15 and Oude Leliestraat 8 lack their bell.
+Driekoningenstraat 15 and Oude Leliestraat 8 lack their bell.
 
 ## Antigravity pickup, night of 2026-12-19 (read this first)
 

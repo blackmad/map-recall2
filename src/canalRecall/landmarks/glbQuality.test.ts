@@ -379,6 +379,10 @@ test('material slot coverage is area-weighted; unlit decals are exempt; an empty
   assert.deepEqual(c.materials.map(m => m.name), ['brick', 'glass', 'decal']);
   const full = materialSlotCoverage({positions, indices, triMaterial, materials: materials.map(m => ({...m, materialSlot: m.materialSlot ?? 'glass', tint: m.tint ?? '#527787'}))});
   assert.ok(full.coverage >= SLOT_COVERAGE_GATE);
+  // letters of the sign font are lettering too: exempt, whatever their colour
+  const lettered = materialSlotCoverage({positions, indices, triMaterial, materials: materials.map(m => m.name === 'glass' ? {...m, name: 'sign-label-white'} : m)});
+  assert.equal(lettered.exemptArea, 2);
+  assert.equal(lettered.coverage, 1);
   assert.equal(materialSlotCoverage({positions: [], indices: [], triMaterial: [], materials: []}).coverage, 1);
 });
 

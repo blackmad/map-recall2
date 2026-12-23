@@ -4819,30 +4819,30 @@
   }
  },
  "cromhouthuizen": {
-  "sourceHash": "a998a0ec34f837ca",
+  "sourceHash": "a76dbff2e745a105",
   "buildVersion": 2,
-  "bytes": 75104,
-  "triangles": 3926,
-  "lod1SourceHash": "7bc87d5fa8600fd2",
+  "bytes": 88832,
+  "triangles": 4778,
+  "lod1SourceHash": "60f5e3ac9b27accb",
   "lod2": {
-   "sourceHash": "a998a0ec34f837ca",
+   "sourceHash": "a76dbff2e745a105",
    "buildVersion": 6,
-   "bytes": 10256,
-   "triangles": 378,
-   "lod1SourceHash": "7bc87d5fa8600fd2"
+   "bytes": 11560,
+   "triangles": 456,
+   "lod1SourceHash": "60f5e3ac9b27accb"
   }
  },
  "waldorf-astoria-herengracht": {
-  "sourceHash": "761e8a608fc3a710",
+  "sourceHash": "32e4f1484ecee9ab",
   "buildVersion": 3,
-  "bytes": 102720,
-  "triangles": 5838,
+  "bytes": 102968,
+  "triangles": 5836,
   "far": true,
   "lod2": {
-   "sourceHash": "761e8a608fc3a710",
+   "sourceHash": "32e4f1484ecee9ab",
    "buildVersion": 6,
-   "bytes": 12692,
-   "triangles": 535
+   "bytes": 12696,
+   "triangles": 534
   }
  },
  "de-burcht": {
@@ -4988,15 +4988,15 @@
   }
  },
  "odeon-singel": {
-  "sourceHash": "f45795786dc7c4de",
+  "sourceHash": "0210a49f6f9cb9e9",
   "buildVersion": 2,
-  "bytes": 32264,
-  "triangles": 1344,
+  "bytes": 36664,
+  "triangles": 1596,
   "lod2": {
-   "sourceHash": "f45795786dc7c4de",
+   "sourceHash": "0210a49f6f9cb9e9",
    "buildVersion": 6,
-   "bytes": 7092,
-   "triangles": 162
+   "bytes": 7904,
+   "triangles": 184
   }
  },
  "doelen-hotel": {
@@ -5038,13 +5038,13 @@
   }
  },
  "barbizon-palace": {
-  "sourceHash": "569986132cb1cd06",
+  "sourceHash": "2ec7f197972bf018",
   "buildVersion": 3,
-  "bytes": 132900,
-  "triangles": 6411,
+  "bytes": 135552,
+  "triangles": 6607,
   "far": true,
   "lod2": {
-   "sourceHash": "569986132cb1cd06",
+   "sourceHash": "2ec7f197972bf018",
    "buildVersion": 6,
    "bytes": 14444,
    "triangles": 486,
