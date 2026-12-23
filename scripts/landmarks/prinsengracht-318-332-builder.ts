@@ -221,7 +221,9 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
     // shop with its timber transom between green tiled piers; the hotel door under the red awning
     f.glaze(shop, {frame: 'bronze', lights: 1, bar: 0.1, depth: D, transoms: [2.35]}); for (let i = 1; i < 9; i++) f.patch(0.75 + i * 2.6 / 9 - 0.025, 0.75 + i * 2.6 / 9 + 0.025, 2.4, 3.1, -D + 0.08, 'bronze'); f.patch(0.85, 3.25, 2.73, 2.78, -D + 0.09, 'bronze');
     for (const [p, q] of [[0.05, 0.75], [3.35, 4.0]]) f.box(p, q, 0, 3.1, 0, 0.06, 'green'); f.box(0.75, 3.35, 0, 0.45, 0, 0.06, 'green');
-    f.patch(4.05, 5.95, 0.05, 3.0, -D, 'stone'); f.box(4.95, 5.8, 0.05, 2.3, -D, -D + 0.06, 'bronze'); f.box(5.05, 5.7, 1.05, 2.15, -D, -D + 0.1, 'glass'); f.box(4.2, 4.75, 0.6, 2.2, -D, -D + 0.05, 'glass');
+    // the door's light and the side light stand 6 cm back in their leaf and frame
+    const lite = [rect(5.05, 5.7, 1.05, 2.15), rect(4.2, 4.75, 0.6, 2.2)]; f.face(rect(4.05, 5.95, 0.05, 3.0), lite, -D, 'stone'); f.face(rect(4.95, 5.8, 0.05, 2.3), [lite[0]], -D + 0.03, 'bronze'); f.rim(rect(4.95, 5.8, 0.05, 2.3), -D, -D + 0.03, 'bronze');
+    lite.forEach((r, i) => { f.rim(r, -D - 0.06, i ? -D : -D + 0.03, i ? 'stone' : 'bronze', true); f.face(r, [], -D - 0.06, 'glass'); });
     f.run([[0, 3.62], [0, 3.55], [1.0, 2.5], [1.05, 2.5], [1.05, 2.95], [0.75, 3.35]], 3.98, 6.02, 'copper'); strokeLetters(f, 'WIECHMANN', 5.0, 2.72, 1.08, 0.24, 'white', 1.6);
   }
   function i3(w: number) { return [-w / 6 + 0.01, w / 6 - 0.01]; }
@@ -312,8 +314,8 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
     const m = L / 2, R = 0.78, arc = (r: number): P2[] => Array.from({length: 13}, (_, k) => [m + r * Math.cos(k * Math.PI / 12), 11.95 + r * Math.sin(k * Math.PI / 12)] as P2);
     f.box(0, L, 11.25, 11.8, 0, 0.09, 'stone'); for (const t of [0.2, 1.18, 3.23, L - 0.2]) { f.box(t - 0.1, t + 0.1, 11.3, 11.85, 0, 0.3, 'stone'); f.box(t - 0.06, t + 0.06, 11.1, 11.3, 0, 0.18, 'stone'); }
     f.run(corniceProfile(11.8, 12.24, 0.45), 0, m - R - 0.1, 'white'); f.run(corniceProfile(11.8, 12.24, 0.45), m + R + 0.1, L, 'white');
-    f.prism([[m - R, 11.75], [m + R, 11.75], ...arc(R)], -0.6, 0.14, 'stone'); f.slab([...arc(R + 0.22), ...arc(R - 0.02).reverse()], -0.6, 0.42, 'white');
-    const eye: P2[] = [[m - 0.4, 11.75], [m + 0.4, 11.75], [m + 0.4, 12.0], [m + 0.24, 12.35], [m, 12.45], [m - 0.24, 12.35], [m - 0.4, 12.0]]; f.slab(eye, 0.14, 0.2, 'glass');
+    f.slab([...arc(R + 0.22), ...arc(R - 0.02).reverse()], -0.6, 0.42, 'white');
+    const eye: P2[] = [[m - 0.4, 11.75], [m + 0.4, 11.75], [m + 0.4, 12.0], [m + 0.24, 12.35], [m, 12.45], [m - 0.24, 12.35], [m - 0.4, 12.0]]; f.slab([[m - R, 11.75], [m + R, 11.75], ...arc(R)], -0.6, 0.14, 'stone', [eye]); f.prism([[m - R, 11.75], [m + R, 11.75], ...arc(R)], -0.62, -0.6, 'stone'); f.face(eye, [], 0.04, 'glass');
   }
   // --- Looiersgracht 10: white garage front, attic lights in the frieze ------------------------------------------------------------------------------------------------
   {

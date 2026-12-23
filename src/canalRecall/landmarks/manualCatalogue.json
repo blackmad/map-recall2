@@ -5300,7 +5300,7 @@
     },
     "bagYear": 1927,
     "materialOverrides": {
-      "brick": "#998c7a",
+      "brick": "#a59a89",
       "bronze": "#bcb29c",
       "greyBrick": "#7c7160",
       "white": "#efece2",
@@ -123815,7 +123815,7 @@
       "stone": "#dde0dc",
       "concrete": "#e6e6df",
       "ochre": "#99929c",
-      "brick": "#9c5a49",
+      "brick": "#925c50",
       "greyBrick": "#57504f",
       "bronze": "#c6d3d3",
       "copper": "#8b9498",

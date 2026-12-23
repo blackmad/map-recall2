@@ -75,45 +75,23 @@ export function buildZuiveringshallen(id: string, _w: number, _d: number, b: Bui
   const main = bounds(rings[0]);
   for (let j = 0; j < rings.length; j++) {
     const ring = rings[j], p = ensemble.parents[j], r = bounds(ring), mid = (r.z0 + r.z1) / 2;
-    if (id === 'de-krakeling' && j === 0) {
-      // Actual broad eastern parent contains high central hall plus low front/rear roofs.
-      const valley = 9.6, ridge = 15.0;
-      roofVolume(clip(clip(ring, -valley, true), valley, false), [-valley, 0, valley], z => 9.4 + 8.5 * (1 - Math.abs(z) / valley));
-      // The low roofs meet a vertical high-hall wall, rather than climbing to its eaves.
-      for (const side of [-1, 1]) {
-        const wing = clip(ring, side * valley, side > 0);
-        const breaks = side < 0 ? [r.z0 - .01, -ridge, -valley] : [valley, ridge, r.z1 + .01];
-        roofVolume(wing, breaks, z => 5.6 + 4.95 * Math.max(0, 1 - Math.abs(Math.abs(z) - ridge) / 5.6));
-      }
-    } else {
-      const half = (r.z1 - r.z0) / 2;
-      roofVolume(ring, [r.z0 - .01, mid, r.z1 + .01], z => p.eaveMetres + (p.ridgeMetres - p.eaveMetres) * Math.max(0, 1 - Math.abs(z - mid) / half));
-    }
+    const half = (r.z1 - r.z0) / 2;
+    roofVolume(ring, [r.z0 - .01, mid, r.z1 + .01], z => p.eaveMetres + (p.ridgeMetres - p.eaveMetres) * Math.max(0, 1 - Math.abs(z - mid) / half));
     // Main-hall clerestory above the lower roofs; roof-height hierarchy remains legible.
     if (j === 0) {
       for (const s of [-1, 1]) for (let x = r.x0 + 3; x < r.x1 - 1.6; x += 4.7) {
-        const z = id === 'de-krakeling' ? s * 9.645 : s < 0 ? main.z0 - .045 : main.z1 + .045;
+        const z = s < 0 ? main.z0 - .045 : main.z1 + .045;
         window(x, 7.3, z, 1.35, 2.1, s < 0, false);
         b.box(x + 2.1, 5.6, z, .30, 4.45, .36, 'brick');
       }
       // Three small ridge rooflights on West, one on the shorter Motion hall.
-      const count = id === 'zuiveringshal-west' ? 3 : id === 'amsterdam-in-motion' ? 1 : 2;
+      const count = id === 'zuiveringshal-west' ? 3 : 1;
       for (let i = 0; i < count; i++) {
         const x = r.x0 + (r.x1 - r.x0) * (i + 1) / (count + 1);
-        const rise = id === 'de-krakeling' ? .06 : .43;
+        const rise = .43;
         b.box(x, p.ridgeMetres - .12, mid, 8.1, rise + .03, 1.1, 'glass');
         b.box(x, p.ridgeMetres + rise - .08, mid, 8.35, .10, 1.36, 'slate');
         for (let u = -3.95; u <= 3.96; u += 1.32) b.box(x + u, p.ridgeMetres - .12, mid - .57, .08, rise + .03, .10, 'white');
-      }
-      if (id === 'de-krakeling') {
-        // Decorate only the actual long external low-wing segments, not partitions against attached bays.
-        for (let i = 0; i < ring.length; i++) {
-          const a = ring[i], q = ring[(i + 1) % ring.length];
-          if (Math.abs(q.x - a.x) < 5 || Math.abs(q.y - a.y) > .6 || Math.abs((a.y + q.y) / 2) < 18.9) continue;
-          const lo = Math.min(a.x, q.x), hi = Math.max(a.x, q.x), z = (a.y + q.y) / 2, front = z < 0;
-          for (let x = lo + 1.3; x < hi - .7; x += 2.5) { window(x, .9, z + (front ? -.05 : .05), 1.6, 2.7, front); window(x, 4.28, z + (front ? -.05 : .05), .70, .96, front); }
-          b.box((lo + hi) / 2, 5.45, z, hi - lo, .20, .30, 'stone');
-        }
       }
       continue;
     }

@@ -185,6 +185,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'beta-boulders': 400, 'harmoniehof-staal': 450, 'olvg-oost': 700, 'academie-van-bouwkunst': 500,
   // Weak landmarks round 5 (2026-12-22): the lod2 average has no room left, so a rebuilt model may not weigh more than the one it replaces
   'westerkerk': 1100, 'allard-pierson': 700, 'rapenburgerstraat-220': 700, 'melkweg': 600, 'handelsbank-singel-250': 600, 'oude-lutherse-kerk': 450, 'de-jaren': 450, 'schreierstoren': 400,
+  // Weak landmarks round 6 (2026-12-23): same rule as round 5
+  'artis-library': 600, 'huize-lydia': 500, 'micropia-ledenlokalen': 500, 'de-krakeling': 600, 'vondelstraat-39': 400, 'weesperstraat-284': 450, 'hva-rhijnspoorplein-2': 450,
   'herengracht-155-165': 400,
   // Herengracht 169-177, Singel 162-182, Herengracht 141 and 147 (2026-12-12): ensemble 25's second pass, canal rows
   'herengracht-169-177': 400,
@@ -305,6 +307,8 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum', 'scheepvaarthuis',
   // round 5 (2026-12-22): balcony stacks and roof storeys of a closed block, no slender stage
   'rapenburgerstraat-220',
+  // round 6 (2026-12-23): chimney stacks, finials and the thin spire of the Lydia, a canal row's gables
+  'de-krakeling', 'huize-lydia', 'vondelstraat-39', 'prinsengracht-318-332',
   // a long housing row it re-baked uncapped at 74 KB, and a black tower whose dark window grid it kept for 65 KB (2026-12-22)
   'gulden-nigellestraat', 'bercylaan-801-855']);
 

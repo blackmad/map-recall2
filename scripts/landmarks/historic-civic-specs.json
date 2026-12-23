@@ -134,7 +134,7 @@
       "modifications": "Original texture-free low-poly facade, roof and ornament geometry; no imported mesh or image. Exact parent suppression retains neighboring buildings and public open space."
     },
     "materialOverrides": {
-      "brick": "#998c7a",
+      "brick": "#a59a89",
       "bronze": "#bcb29c",
       "greyBrick": "#7c7160",
       "white": "#efece2",

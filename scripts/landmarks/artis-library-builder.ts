@@ -141,7 +141,7 @@ export function buildArtisLibrary(b: BuildingTools) {
     });
     [c[0], m, c[1]].forEach((t, i) => {
       f.box(t - 0.98, t + 0.98, 7.4, 8.14, -FIELD, -FIELD + 0.12, TRIM); f.slab(rect(t - 0.98, t + 0.98, 7.4, 8.14), 0.02, 0.07, 'white', [rect(t - 0.9, t + 0.9, 7.48, 8.06)]);
-      if (w) strokeLetters(f, w.names[i], t, 7.77, 0.055, 0.22, 'paintBlack', 1.66);
+      if (w) strokeLetters(f, w.names[i], t, 7.77, 0.055, 0.22, 'paintBlack', 1.66, 0.05);
     });
     belt(f, 0.02, L - 0.02, 6.74); f.band(0, L, 3.3, 3.42, 0.08, 'greyBrick'); f.band(0.1, L - 0.1, 8.52, 8.62, 0.06, 'greyBrick');
     f.run(cornice, 0, L, 'white'); base(f, gf.map(h => [h.t - h.w / 2 - 0.05, h.t + h.w / 2 + 0.05, 0.9, 2.3] as [number, number, number, number]));

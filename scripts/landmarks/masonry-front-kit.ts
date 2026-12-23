@@ -255,10 +255,10 @@ const STROKES: Record<string, P2[][]> = {
   '&': [[[1, 0], [0.2, 0.75], [0.25, 1], [0.6, 1], [0.65, 0.75], [0, 0.3], [0.2, 0], [0.6, 0], [1, 0.4]]],
 };
 
-/** Cut-out capitals on a front, centred on t: `cap` high, squeezed to `max` metres. Flat faces, so they keep the slot of their colour
+/** Cut-out capitals on a front, centred on t: `cap` high, squeezed to `max` metres, `stroke` half a stroke's width in cap heights. Flat faces, so they keep the slot of their colour
  * (`BuildingTools.sign` letters are a texture and take none). */
-export function strokeLetters(f: Front, text: string, t: number, y: number, o: number, cap: number, c: Col, max: number) {
-  const step = 0.95 * cap, w = Math.min(0.62 * cap, 0.62 * cap * max / (text.length * step)), adv = Math.min(step, max / text.length), th = cap * 0.09;
+export function strokeLetters(f: Front, text: string, t: number, y: number, o: number, cap: number, c: Col, max: number, stroke = 0.09) {
+  const step = 0.95 * cap, w = Math.min(0.62 * cap, 0.62 * cap * max / (text.length * step)), adv = Math.min(step, max / text.length), th = cap * stroke;
   [...text].forEach((ch, k) => {
     const x0 = t + (k - (text.length - 1) / 2) * adv - w / 2;
     for (const line of STROKES[ch] ?? []) for (let i = 1; i < line.length; i++) {

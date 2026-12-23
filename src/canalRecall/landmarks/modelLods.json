@@ -1207,15 +1207,17 @@
   }
  },
  "micropia-ledenlokalen": {
-  "sourceHash": "cf5fc0d235620377",
-  "buildVersion": 2,
-  "bytes": 49568,
-  "triangles": 1477,
+  "sourceHash": "43ab3fa2fcd8c57c",
+  "buildVersion": 3,
+  "bytes": 123604,
+  "triangles": 7319,
+  "far": true,
   "lod2": {
-   "sourceHash": "cf5fc0d235620377",
+   "sourceHash": "43ab3fa2fcd8c57c",
    "buildVersion": 6,
-   "bytes": 7544,
-   "triangles": 242
+   "bytes": 14240,
+   "triangles": 499,
+   "cap": 500
   }
  },
  "artis-entrance": {
@@ -1480,15 +1482,17 @@
   }
  },
  "artis-library": {
-  "sourceHash": "67bc70e61cd14505",
-  "buildVersion": 2,
-  "bytes": 46376,
-  "triangles": 2254,
+  "sourceHash": "5933ad1590a36939",
+  "buildVersion": 3,
+  "bytes": 127476,
+  "triangles": 7478,
+  "far": true,
   "lod2": {
-   "sourceHash": "67bc70e61cd14505",
+   "sourceHash": "5933ad1590a36939",
    "buildVersion": 6,
-   "bytes": 12576,
-   "triangles": 515
+   "bytes": 16480,
+   "triangles": 599,
+   "cap": 600
   }
  },
  "de-dokwerker": {
@@ -1872,15 +1876,17 @@
   }
  },
  "huize-lydia": {
-  "sourceHash": "abd833b9f8937fb0",
-  "buildVersion": 2,
-  "bytes": 54812,
-  "triangles": 2862,
+  "sourceHash": "c1683ac89663bbd7",
+  "buildVersion": 3,
+  "bytes": 95388,
+  "triangles": 6107,
+  "far": true,
   "lod2": {
-   "sourceHash": "abd833b9f8937fb0",
+   "sourceHash": "c1683ac89663bbd7",
    "buildVersion": 6,
-   "bytes": 8092,
-   "triangles": 306
+   "bytes": 11756,
+   "triangles": 482,
+   "cap": 500
   }
  },
  "eye-filmmuseum": {
@@ -2049,15 +2055,16 @@
   }
  },
  "de-krakeling": {
-  "sourceHash": "aad82236830324a4",
-  "buildVersion": 2,
-  "bytes": 23128,
-  "triangles": 891,
+  "sourceHash": "5143f189b108a71f",
+  "buildVersion": 3,
+  "bytes": 156364,
+  "triangles": 11973,
+  "far": true,
   "lod2": {
-   "sourceHash": "aad82236830324a4",
+   "sourceHash": "5143f189b108a71f",
    "buildVersion": 6,
-   "bytes": 6024,
-   "triangles": 174,
+   "bytes": 13952,
+   "triangles": 463,
    "cap": 600
   }
  },
@@ -3998,15 +4005,16 @@
   }
  },
  "hva-rhijnspoorplein-2": {
-  "sourceHash": "d0267f661bda5af4",
+  "sourceHash": "f9e9b88fe3fafc54",
   "buildVersion": 2,
-  "bytes": 21540,
-  "triangles": 1271,
+  "bytes": 153056,
+  "triangles": 9329,
   "lod2": {
-   "sourceHash": "d0267f661bda5af4",
+   "sourceHash": "f9e9b88fe3fafc54",
    "buildVersion": 6,
-   "bytes": 14316,
-   "triangles": 880
+   "bytes": 16956,
+   "triangles": 581,
+   "cap": 450
   }
  },
  "jacob-bontiusplaats-9": {
@@ -7730,15 +7738,16 @@
   }
  },
  "vondelstraat-39": {
-  "sourceHash": "2ccb8ccb90b044ff",
+  "sourceHash": "1c870e6fc5d2c4bf",
   "buildVersion": 2,
-  "bytes": 43868,
-  "triangles": 1507,
+  "bytes": 71396,
+  "triangles": 2994,
   "lod2": {
-   "sourceHash": "2ccb8ccb90b044ff",
+   "sourceHash": "1c870e6fc5d2c4bf",
    "buildVersion": 6,
-   "bytes": 5612,
-   "triangles": 104
+   "bytes": 12216,
+   "triangles": 348,
+   "cap": 400
   }
  },
  "eden-hotel": {
@@ -8064,15 +8073,16 @@
   }
  },
  "weesperstraat-284": {
-  "sourceHash": "01fe6f7043ec94b0",
+  "sourceHash": "3662ca0c17d66efc",
   "buildVersion": 2,
-  "bytes": 67216,
-  "triangles": 4220,
+  "bytes": 102560,
+  "triangles": 5748,
   "lod2": {
-   "sourceHash": "01fe6f7043ec94b0",
+   "sourceHash": "3662ca0c17d66efc",
    "buildVersion": 6,
-   "bytes": 30348,
-   "triangles": 1418
+   "bytes": 14400,
+   "triangles": 417,
+   "cap": 450
   }
  },
  "zaandammerplein-blok-a-zuid": {
@@ -10677,15 +10687,15 @@
   }
  },
  "prinsengracht-318-332": {
-  "sourceHash": "d7e995b3ca70b554",
+  "sourceHash": "aba0b4372bd1bf53",
   "buildVersion": 2,
-  "bytes": 51624,
-  "triangles": 2482,
+  "bytes": 86556,
+  "triangles": 4075,
   "lod2": {
-   "sourceHash": "d7e995b3ca70b554",
+   "sourceHash": "aba0b4372bd1bf53",
    "buildVersion": 6,
-   "bytes": 13532,
-   "triangles": 399,
+   "bytes": 15056,
+   "triangles": 385,
    "cap": 400
   }
  },

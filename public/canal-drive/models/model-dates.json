@@ -542,18 +542,18 @@
       "dateSource": "asset-update"
     },
     "artis-library": {
-      "updatedAt": "2026-10-20T10:12:57.931Z",
-      "version": "67bc70e61cd14505",
+      "updatedAt": "2026-12-23T00:23:52.917Z",
+      "version": "5933ad1590a36939",
       "dateSource": "asset-update"
     },
     "artis-library.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.315Z",
-      "version": "85f75bfdf3de1e70",
+      "updatedAt": "2026-12-23T00:26:22.425Z",
+      "version": "bca34a1f28c653f4",
       "dateSource": "asset-update"
     },
     "artis-library.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.133Z",
-      "version": "c2b2cae34cf8fb3e",
+      "updatedAt": "2026-12-23T00:26:27.977Z",
+      "version": "a05f21e0a1323b1f",
       "dateSource": "asset-update"
     },
     "artis-planetarium": {
@@ -2372,18 +2372,18 @@
       "dateSource": "asset-update"
     },
     "de-krakeling": {
-      "updatedAt": "2026-10-20T10:13:08.865Z",
-      "version": "aad82236830324a4",
+      "updatedAt": "2026-12-23T00:22:43.821Z",
+      "version": "5143f189b108a71f",
       "dateSource": "asset-update"
     },
     "de-krakeling.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.340Z",
-      "version": "03e77b4d1bb43237",
+      "updatedAt": "2026-12-23T00:26:22.761Z",
+      "version": "f7bab225794daa36",
       "dateSource": "asset-update"
     },
     "de-krakeling.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.144Z",
-      "version": "8294cda7609da1d9",
+      "updatedAt": "2026-12-23T00:27:21.037Z",
+      "version": "e3c6a20507faf520",
       "dateSource": "asset-update"
     },
     "de-kroon-rembrandtplein": {
@@ -5842,33 +5842,33 @@
       "dateSource": "asset-update"
     },
     "huize-lydia": {
-      "updatedAt": "2026-12-22T12:38:42.720Z",
-      "version": "abd833b9f8937fb0",
+      "updatedAt": "2026-12-23T00:24:10.941Z",
+      "version": "c1683ac89663bbd7",
       "dateSource": "asset-update"
     },
     "huize-lydia.lod1": {
-      "updatedAt": "2026-12-22T12:54:23.756Z",
-      "version": "e7a2ff19868a409d",
+      "updatedAt": "2026-12-23T00:26:22.597Z",
+      "version": "ebce7aa799882c65",
       "dateSource": "asset-update"
     },
     "huize-lydia.lod2": {
-      "updatedAt": "2026-12-22T12:54:33.148Z",
-      "version": "70bcddb86801732b",
+      "updatedAt": "2026-12-23T00:27:19.289Z",
+      "version": "0b42b3c8711b96c7",
       "dateSource": "asset-update"
     },
     "hva-rhijnspoorplein-2": {
-      "updatedAt": "2026-10-13T20:11:33.490Z",
-      "version": "d0267f661bda5af4",
+      "updatedAt": "2026-12-23T00:22:48.113Z",
+      "version": "f9e9b88fe3fafc54",
       "dateSource": "asset-update"
     },
     "hva-rhijnspoorplein-2.lod1": {
-      "updatedAt": "2026-10-13T20:21:25.573Z",
-      "version": "92f0dfbf1de80b59",
+      "updatedAt": "2026-12-23T00:26:22.901Z",
+      "version": "0c6cf53c92939955",
       "dateSource": "asset-update"
     },
     "hva-rhijnspoorplein-2.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.161Z",
-      "version": "93bc0d0034a94f80",
+      "updatedAt": "2026-12-23T00:27:01.001Z",
+      "version": "948a7c62b8db3439",
       "dateSource": "asset-update"
     },
     "hva-wibauthuis": {
@@ -8227,18 +8227,18 @@
       "dateSource": "asset-update"
     },
     "micropia-ledenlokalen": {
-      "updatedAt": "2026-12-13T21:28:25.004Z",
-      "version": "cf5fc0d235620377",
+      "updatedAt": "2026-12-23T00:22:41.077Z",
+      "version": "43ab3fa2fcd8c57c",
       "dateSource": "asset-update"
     },
     "micropia-ledenlokalen.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.087Z",
-      "version": "b24a2b0df24ec29f",
+      "updatedAt": "2026-12-23T00:26:22.189Z",
+      "version": "c72d4b5e77605dd4",
       "dateSource": "asset-update"
     },
     "micropia-ledenlokalen.lod2": {
-      "updatedAt": "2026-12-13T22:08:56.637Z",
-      "version": "ae6815beb391bac6",
+      "updatedAt": "2026-12-23T00:26:24.673Z",
+      "version": "7c901f415b9651e9",
       "dateSource": "asset-update"
     },
     "midwest": {
@@ -10387,18 +10387,18 @@
       "dateSource": "asset-update"
     },
     "prinsengracht-318-332": {
-      "updatedAt": "2026-12-12T10:55:22.864Z",
-      "version": "d7e995b3ca70b554",
+      "updatedAt": "2026-12-23T00:30:32.177Z",
+      "version": "aba0b4372bd1bf53",
       "dateSource": "asset-update"
     },
     "prinsengracht-318-332.lod1": {
-      "updatedAt": "2026-12-12T11:00:47.711Z",
-      "version": "18c48d8b53e988ff",
+      "updatedAt": "2026-12-23T00:30:09.609Z",
+      "version": "7e9338f4f2678319",
       "dateSource": "asset-update"
     },
     "prinsengracht-318-332.lod2": {
-      "updatedAt": "2026-12-12T11:00:47.711Z",
-      "version": "325ca1dce1fa3daa",
+      "updatedAt": "2026-12-23T00:30:11.541Z",
+      "version": "f8971b62fd18d9dc",
       "dateSource": "asset-update"
     },
     "prinsengracht-791-807": {
@@ -13142,18 +13142,18 @@
       "dateSource": "asset-update"
     },
     "vondelstraat-39": {
-      "updatedAt": "2026-11-29T03:21:32.889Z",
-      "version": "2ccb8ccb90b044ff",
+      "updatedAt": "2026-12-23T00:22:46.317Z",
+      "version": "1c870e6fc5d2c4bf",
       "dateSource": "asset-update"
     },
     "vondelstraat-39.lod1": {
-      "updatedAt": "2026-11-29T03:42:34.718Z",
-      "version": "c0ebb660ae84897c",
+      "updatedAt": "2026-12-23T00:26:23.005Z",
+      "version": "129eefc4faff2923",
       "dateSource": "asset-update"
     },
     "vondelstraat-39.lod2": {
-      "updatedAt": "2026-11-29T03:42:35.331Z",
-      "version": "063a2e507f748430",
+      "updatedAt": "2026-12-23T00:27:21.581Z",
+      "version": "a87fa9ffc655c691",
       "dateSource": "asset-update"
     },
     "vondeltuin": {
@@ -13507,18 +13507,18 @@
       "dateSource": "asset-update"
     },
     "weesperstraat-284": {
-      "updatedAt": "2026-12-06T18:16:22.327Z",
-      "version": "01fe6f7043ec94b0",
+      "updatedAt": "2026-12-23T00:25:09.593Z",
+      "version": "3662ca0c17d66efc",
       "dateSource": "asset-update"
     },
     "weesperstraat-284.lod1": {
-      "updatedAt": "2026-12-06T18:57:18.894Z",
-      "version": "537b54f994fab66f",
+      "updatedAt": "2026-12-23T00:26:23.189Z",
+      "version": "227c46e384bc6a57",
       "dateSource": "asset-update"
     },
     "weesperstraat-284.lod2": {
-      "updatedAt": "2026-12-06T18:57:18.894Z",
-      "version": "9ab54b131df50067",
+      "updatedAt": "2026-12-23T00:27:04.485Z",
+      "version": "7d38629975cca2d7",
       "dateSource": "asset-update"
     },
     "weesperzijde-23": {
