@@ -1266,6 +1266,56 @@
     },
     {
       "date": "2026-12-22",
+      "title": "136 canal houses as they really are",
+      "text": "Along the Keizersgracht, Prinsengracht, Herengracht and Singel, 136 houses are now drawn from photos of their own fronts: real colours, window sizes, front doors with their steps, cornices and gables. Another 33 rows in the old town got their real bell and neck gables.",
+      "where": [
+        4.88656671,
+        52.36634354
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-canal-houses-before.jpg",
+          "alt": "A canal row of orange, yellow and brown brick houses with plain tops",
+          "caption": "Keizersgracht 431-453, from across the water — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-canal-houses-after.jpg",
+          "alt": "The same row with black, grey and white fronts, tall windows, white cornices and three curved gables",
+          "caption": "Keizersgracht 431-453, from across the water — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Real gables on four canal rows",
+      "text": "The tops of the hand-made canal houses on the Korte Prinsengracht, Brouwersgracht, Oudezijds Achterburgwal and Singel now follow the real ones: bell gables that swing in and out, necks with rolled stone scrolls or garlands, and attic windows cut right through the brick. The big corner house at Singel 200 also has its sloping roof end.",
+      "where": [
+        4.88908,
+        52.38074
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-canal-gables-before.jpg",
+          "alt": "A canal house with a plain round-topped neck and flat triangular shoulders, its window missing",
+          "caption": "Korte Prinsengracht 99, from across the water — Before",
+          "guard": {
+            "target": [
+              0.275,
+              0.12,
+              0.1625,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-canal-gables-after.jpg",
+          "alt": "The same house with a curved bell gable, carved stone shoulders, an attic window and an ornament on top",
+          "caption": "Korte Prinsengracht 99, from across the water — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
       "where": [

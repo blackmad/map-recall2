@@ -262,6 +262,11 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'danzigerkade-165': 500, 'moermanskkade-241b': 450, 'huis-met-de-kabouters': 500, 'spinoza20first': 450,
   // Weak-model pass, round 2 (2026-12-22): blocks of 34-40k triangles that hit the 1,500 cap at 30-36 KB
   'de-bazel': 700, 'sint-jacob-plantage': 800, 'de-makroon': 600, 'jodenbreestraat-11': 1000, 'mozes-en-aaronkerk': 850, 'pentagon': 700, 'raadhuisstraat-38-50': 480,
+  // Canal rows of block D (2026-12-22): six to twelve houses each, 16-27 KB at the automatic cap; the roofs and gables' outlines read at 320
+  'herengracht-441-453': 320, 'singel-480-500': 320, 'prinsengracht-186-192': 320, 'prinsengracht-230-246': 320,
+  'keizersgracht-574-590': 320, 'keizersgracht-160-172': 320, 'singel-387-401': 320, 'keizersgracht-431-453': 320,
+  'keizersgracht-486-506': 320, 'prinsengracht-336-350': 320, 'prinsengracht-375-411': 320, 'prinsengracht-646-652-vijzelgracht-1-7': 320,
+  'keizersgracht-464-484': 320, 'keizersgracht-514-524': 320, 'prinsengracht-533-551': 320, 'keizersgracht-557-565': 320,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

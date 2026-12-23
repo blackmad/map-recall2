@@ -4,7 +4,7 @@ import type {Col, FR} from './modern-front-kit';
 import {buildHandBlock, drawHoistBeam, retailBay, longBand, squareFrontTops, type FrontTop, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
-import {neckGable, type NeckGableSpec} from './neck-gable';
+import {bellGable, scrollNeckGable} from './canal-gables';
 import {bell, cells, cornice, dormer, faceWindow, footScroll, front, gableEndsOn, line, nearestRing, onFront, pair, proud, stripesBetween,
   windowKinds, type Line} from './canal-monument-row-kit';
 import source from './geldersekade-3-55-footprints.json';
@@ -103,7 +103,7 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const partyWall = isParty(shells.party);
   // every top stands on a level wall: the fronts squared to the foot of their bell, neck or ogee
   const tops: [string, number][] = [['g3', 11.0], ['g7', 14.3], ['g11', 14.2], ['g13', 10.2], ['g15', 9.9], ['g17', 15.6], ['g21', 12.2],
-    ['g23', 12.2], ['g27', 12.1], ['g35', 12.6], ['g41', 12.0], ['g45', 17.3]];
+    ['g23', 12.1], ['g27', 12.1], ['g35', 12.6], ['g41', 11.9], ['g45', 17.3]];
   let surfaces = shells.surfaces;
   for (const [k, top] of tops) {
     const run: FrontTop = {s0: -0.05, s1: L[k].L + 0.05, top, keepRoof: true};
@@ -113,8 +113,6 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   const src = {...raw0, surfaces, surfacePand: surfaces.length === shells.pands.length ? shells.pands : surfaces.map(s => pandOf(s as Surface))};
 
   const hoist = (t: BuildingTools, F: FR, s: number, y: number) => drawHoistBeam(t, F, s, y, {c: C.white, reach: 0.8, out: 0.05, hood: {pitch: 40, half: 0.26}});
-  const neck = (t: BuildingTools, F: FR, g: Omit<NeckGableSpec, 'x0' | 'x1' | 'thick'>, wall: Col) =>
-    neckGable(t, proud(F.f), {x0: 0.05, x1: F.len - 0.05, thick: 0.35, ...g}, {wall: C.white, trim: C.white, neck: wall});
   const crest = (t: BuildingTools, F: FR, g: BellCrestSpec, wall: Col, openings?: {s: number; w: number; y: [number, number]}[]) =>
     bell(t, F, g, wall, {openings, rollaag: {width: 0.14, colour: C.white}});
 
@@ -170,9 +168,9 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
     cornice(t, F, 4.3, 4.6, 0.15, 0.25, C.white);
     for (const s of [0.95, 4.1]) ringSlab(t, F.f, s, 13.0, 0.22, 0.34, 0.06, C.white, 0);
     slab(t, F.f, 2.52, 12.05, 1.5, 0.08, 0.5, C.dark, 0);
-    neck(t, F, {axis: 2.52, neckHalf: 1.5, shoulderY: 14.2, clawTopY: 15.4, corniceY: 17.4, corniceH: 0.25, corniceHalf: 1.7, apexY: 18.1, crown: 'segment'}, C.redBrick);
-    faceWindow(t, F, 2.52, 14.35, 0.7, 0.95, 0.05, FD);
-    hoist(t, F, 2.52, 16.6);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.52, neckHalf: 1.32, shoulderY: 14.2, clawTopY: 16.6, corniceY: 17.05, corniceH: 0.25, corniceHalf: 1.45, apexY: 18.1, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.redBrick, stone: C.white, frame: C.frame, footY: 14.15, scroll: 0.3, wingTop: 0.16, crownHalf: 1.12, ledge: true, tympanum: C.white, lights: [{s: 2.52, w: 0.75, y: [14.6, 15.55], cols: 2, rows: 2, sill: C.white}]});
+    hoist(t, F, 2.52, 16.4);
   });
 
   // ---- 13: the concave top under its deep cap, the white blocks -------------------------------------------------------------
@@ -204,14 +202,14 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
   });
 
   // ---- 17: the tall neck gable under its fronton ----------------------------------------------------------------------------
-  const f17 = front('w04-286', L.g17, [[4.2, C.charcoal], [4.6, C.white], [99, C.b17]], [
+  const f17 = front('w04-286', L.g17, [[4.2, C.charcoal], [4.6, C.white], [99, C.brown]], [
     ...cells([1.1, 4.4], 0.95, [pair(5.5, 7.7)], SASH(2, 3), 0.3), at(2.75, 1.3, [5.5, 7.7], SASH(2, 3), {head: {spring: 7.4, segmental: true}}),
     ...cells([1.1, 4.4], 0.95, [pair(8.9, 11.0), pair(12.3, 14.3)], SASH(2, 3)), ...cells([2.75], 1.3, [pair(8.9, 11.0), pair(12.3, 14.3)], SASH(2, 3)),
     at(1.1, 0.9, [0.1, 3.2], DOOR(2.5)), bay(2.5, 5.1, 3.8),
   ], (t, F) => {
     cornice(t, F, 4.6, 4.8, 0.2, 0.25, C.white);
-    neck(t, F, {axis: 2.75, neckHalf: 0.95, shoulderY: 15.6, clawTopY: 16.6, corniceY: 18.2, corniceH: 0.25, corniceHalf: 1.25, apexY: 19.6}, C.b17);
-    faceWindow(t, F, 2.75, 15.8, 1.2, 1.1, 0.05, FD);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.75, neckHalf: 1.22, shoulderY: 15.6, clawTopY: 17.2, corniceY: 18.2, corniceH: 0.26, corniceHalf: 1.5, apexY: 19.4, crown: 'triangle', thick: 0.45},
+      {flush: true, brick: C.brown, stone: C.white, frame: C.frame, footY: 15.55, scroll: 0.36, wingTop: 0.2, ledge: true, lights: [{s: 2.75, w: 1.2, y: [15.7, 16.95], cols: 2, rows: 2, sill: C.white}]});
   });
 
   // ---- 21 and 23-25: neck gables with segmental crowns, tripled windows ------------------------------------------------------
@@ -223,9 +221,9 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
     at(1.55, 1.1, [0.1, 3.4], DOOR(2.6)), at(2.75, 1.1, [0.1, 3.4], DOOR(2.6)),
   ], (t, F) => {
     cornice(t, F, 3.65, 3.9, 0.15, 0.2, C.white);
-    neck(t, F, {axis: 2.12, neckHalf: 1.0, shoulderY: 12.2, clawTopY: 13.0, corniceY: 14.6, corniceH: 0.2, corniceHalf: 1.2, apexY: 15.5, crown: 'segment'}, C.redBrick);
-    faceWindow(t, F, 2.12, 12.3, 0.8, 0.85, 0.05, FD);
-    hoist(t, F, 2.12, 13.7);
+    bellGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.12, neckHalf: 0.95, shoulderY: 12.2, clawTopY: 14.1, corniceY: 14.6, corniceH: 0.2, corniceHalf: 1.22, apexY: 15.45, thick: 0.45},
+      {flush: true, brick: C.redBrick, stone: C.white, frame: C.frame, footY: 12.15, band: 0.24, feet: {kind: 'scroll', r: 0.33}, lights: [{s: 2.12, w: 0.85, y: [12.3, 13.25], cols: 1, sill: C.white}]});
+    hoist(t, F, 2.12, 13.95);
   });
   const f23 = front('w03-206', L.g23, [[4.0, C.white], [99, C.charcoal]], [
     ...cells([1.02, 3.17], 1.3, [pair(4.6, 6.9), pair(7.3, 9.2)], SASH(2, 3)),
@@ -233,9 +231,9 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
     bay(0.35, 2.05, 3.6), at(3.1, 1.3, [0.1, 3.6], DOOR(2.7)),
   ], (t, F) => {
     cornice(t, F, 3.75, 4.0, 0.15, 0.2, C.white);
-    neck(t, F, {axis: 2.08, neckHalf: 0.95, shoulderY: 12.2, clawTopY: 14.0, corniceY: 14.8, corniceH: 0.2, corniceHalf: 1.15, apexY: 15.4, crown: 'segment'}, C.charcoal);
-    faceWindow(t, F, 2.08, 12.2, 0.7, 0.8, 0.05, FD);
-    hoist(t, F, 2.08, 13.9);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.08, neckHalf: 1.0, shoulderY: 12.2, clawTopY: 14.5, corniceY: 14.9, corniceH: 0.22, corniceHalf: 1.2, apexY: 15.75, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.charcoal, stone: C.white, frame: C.frame, footY: 12.1, scroll: 0.32, wingTop: 0.18, crownHalf: 0.75, shell: true, ledge: true, lights: [{s: 2.08, w: 0.85, y: [12.2, 13.3], cols: 2, sill: C.white}]});
+    hoist(t, F, 2.08, 14.35);
   });
 
   // ---- 27-29: the bell over two bays --------------------------------------------------------------------------------------------
@@ -280,9 +278,9 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
     bay(0.2, 3.0, 3.3), at(4.0, 1.0, [0.1, 3.3], DOOR(2.6)),
   ], (t, F) => {
     cornice(t, F, 3.55, 3.8, 0.15, 0.2, C.white);
-    neck(t, F, {axis: 2.49, neckHalf: 1.1, shoulderY: 12.0, clawTopY: 12.9, corniceY: 14.0, corniceH: 0.2, corniceHalf: 1.3, apexY: 14.6, crown: 'segment'}, C.brown);
-    faceWindow(t, F, 2.49, 12.0, 0.85, 0.75, 0.05, FD);
-    hoist(t, F, 2.49, 13.4);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.49, neckHalf: 1.05, shoulderY: 12.0, clawTopY: 13.5, corniceY: 13.95, corniceH: 0.2, corniceHalf: 1.25, apexY: 14.7, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.brown, stone: C.white, frame: C.frame, footY: 11.9, scroll: 0.36, wingTop: 0.22, crownHalf: 0.75, shell: true, ledge: true, lights: [{s: 2.49, w: 1.0, y: [12.05, 13.05], cols: 1, sill: C.white}]});
+    hoist(t, F, 2.49, 13.5);
   });
 
   // ---- 43: the white cornice on consoles ------------------------------------------------------------------------------------------
@@ -358,12 +356,13 @@ export function buildGeldersekade355(_w: number, _d: number, b: BuildingTools) {
     slab(t, F.f, 1.2, 4.05, 1.7, 0.4, 0.25, C.white, 0);
   });
 
-  const wallCol: Col[] = [C.charcoal, C.slatePaint, C.redBrick, C.redBrick, C.redBrick, C.charcoal, C.b17, C.redBrick, C.charcoal,
+  const wallCol: Col[] = [C.charcoal, C.slatePaint, C.redBrick, C.redBrick, C.redBrick, C.charcoal, C.brown, C.redBrick, C.charcoal,
     C.charcoal, C.grey, C.grey, C.brown, C.brown, C.brown, C.white, C.darkBrick, C.charcoal];
   const fronts = [f3, f5, f7, f11, f13, f15, f17, f21, f23, f27, f35, f39, f41, f43, f45, f47, f47b, f53, f55];
   const lines = Object.values(L);
   const exposed = onFront(lines);
-  for (const F of fronts) for (const sg of F.segs) sg.wins = sg.wins.map(w => ({...w, across: true}));
+  // a window split at a neighbour's roof corner is one window, its bars whole
+  for (const F of fronts) { F.joinSplit = true; for (const sg of F.segs) sg.wins = sg.wins.map(w => ({...w, across: true})); }
   buildHandBlock(b, {
     src: src as never,
     fronts,
