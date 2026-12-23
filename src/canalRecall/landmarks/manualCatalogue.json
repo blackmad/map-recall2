@@ -331643,5 +331643,112 @@
     ]
    ]
   }
+ },
+ {
+  "id": "keizersgracht-508-512",
+  "name": "Keizersgracht 508-512",
+  "modelUrl": "./models/keizersgracht-508-512.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012169249"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88624244,
+    52.36571484
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 20.9,
+   "widthMetres": 18.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.88624244,
+    52.36571484
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012169249 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18.9,
+  "galleryView": {
+   "yawDeg": 43,
+   "pitchDeg": 10
+  },
+  "bagYear": 1800,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#3f3d3f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#6e5a51",
+   "ochre": "#e6e1d6",
+   "greyBrick": "#45464d",
+   "red": "#7a1f2a",
+   "blue": "#24272b"
+  },
+  "attribution": {
+   "title": "Keizersgracht 508-512",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8862658,
+      52.3657543
+     ],
+     [
+      4.8862191,
+      52.3657811
+     ],
+     [
+      4.8862192,
+      52.3657817
+     ],
+     [
+      4.8861901,
+      52.3657825
+     ],
+     [
+      4.88619,
+      52.3657817
+     ],
+     [
+      4.8861577,
+      52.3657663
+     ],
+     [
+      4.8862499,
+      52.3656938
+     ],
+     [
+      4.8861914,
+      52.3656659
+     ],
+     [
+      4.8862781,
+      52.3655977
+     ],
+     [
+      4.8862816,
+      52.365595
+     ],
+     [
+      4.886424,
+      52.3656633
+     ],
+     [
+      4.8862658,
+      52.3657543
+     ]
+    ]
+   ]
+  }
  }
 ]
