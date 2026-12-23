@@ -3,7 +3,7 @@
 //   node --import tsx --test src/canalRecall/ownGround/seamTears.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { seamPasses, seamTears, skirtSeams, SEAM_MAX_DZ_M } from './seamTears';
+import { seamPasses, seamTears, skirtSeams, FREE_MAX_DZ_M, SEAM_MAX_DZ_M } from './seamTears';
 import type { MeshArrays } from './drape';
 
 /** A flat square x0..x1 × 0..10 at height z, two triangles, CCW from above (optionally its border at x = xs split at y = 5, to zs). */
@@ -94,7 +94,7 @@ test('seamPasses free: a pavement over a car park that runs on under it gets a s
 
 test('seamPasses free: a level edge, a kerb face and a high wall need none', () => {
   const kerb: MeshArrays = { positions: [10, 0, 0, 10, 10, 0, 10, 10, 0.1, 10, 0, 0.1], uvs: [0, 0, 0, 0, 0, 0, 0, 0], indices: [0, 1, 2, 0, 2, 3] };
-  for (const layers of [{ paving: square(10, 20, 0.02), parking: square(0, 15, 0) }, { paving: square(10, 20, 0.1), parking: square(0, 15, 0), kerb }, { paving: square(10, 20, SEAM_MAX_DZ_M + 0.1), parking: square(0, 15, 0) }]) assert.equal(seamPasses(layers).free(layers).length, 0);
+  for (const layers of [{ paving: square(10, 20, 0.02), parking: square(0, 15, 0) }, { paving: square(10, 20, 0.1), parking: square(0, 15, 0), kerb }, { paving: square(10, 20, FREE_MAX_DZ_M + 0.1), parking: square(0, 15, 0) }]) assert.equal(seamPasses(layers).free(layers).length, 0);
 });
 
 test('a side already hung closes its own edge but stays the border a sliver beside it finds across', () => {
