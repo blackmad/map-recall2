@@ -125583,7 +125583,7 @@
     },
     "revaleiland-121": {
       "id": "revaleiland-121",
-      "name": "Revaleiland 121-286 housing block",
+      "name": "Revaleiland, the block with the rounded corners",
       "modelUrl": "./models/revaleiland-121.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012253889"
@@ -125603,38 +125603,35 @@
           4.88035597,
           52.3936686
         ],
-        "northOffsetDegrees": 0,
-        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012253889 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/revaleiland-121-footprints.json, bag-shell-prepare.ts); the fronts read from the rectified Gemeente Amsterdam panoramas 2025_09_29_07_54_42_00066, _00060, _00064, _00068, _00074 (2025, SE quay) and recording_2024-10-16_06-25-31_02863, _02868, _02872 (2024, NE), CC BY 4.0; the W and NW walls only have pre-completion captures and are inferred. Per wall in scripts/landmarks/revaleiland-121-inventory.json."
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012253889 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00077 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
-      "heightMetres": 17,
+      "heightMetres": 16.8,
       "galleryView": {
-        "theta": 0.9,
-        "phi": 1.05
+        "yawDeg": 160,
+        "pitchDeg": 14
       },
       "bagYear": 2023,
       "materialOverrides": {
-        "brick": "#bf9a72",
-        "sandstone": "#b38e6a",
-        "red": "#b5a08a",
-        "greyBrick": "#5e5953",
-        "stone": "#cdc6b6",
-        "concrete": "#bdb6a4",
-        "dark": "#33322f",
-        "ochre": "#6e5242",
-        "bronze": "#5a4a40",
-        "frame": "#4a3e35",
-        "glass": "#3e4a52",
-        "slate": "#4a4a48"
+        "frame": "#c9bda3",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#4a443f",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#c0a38b",
+        "stone": "#cdb49d",
+        "concrete": "#ddd0b2",
+        "green": "#4c5a4c",
+        "white": "#e2ded3"
       },
       "attribution": {
-        "title": "Revaleiland 121-286, Amsterdam (housing block, 2023)",
-        "author": "Map Recall",
-        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00066/",
-        "licence": "CC BY 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012253889 (CC0): the banded west block, the proud bays with recessed brick-parapet balconies over a stone colonnade, the paler east block, and the grey gallery block with concrete fins, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+        "title": "Revaleiland, the block with the rounded corners",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00077/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -126006,14 +126003,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -33.43524932861328,
+          -33.27827835083008,
           0,
-          -44.446170806884766
+          -45.45653533935547
         ],
         "max": [
-          49.42766571044922,
-          17.8439998626709,
-          54.18183898925781
+          50.05572509765625,
+          16.799999237060547,
+          54.13174819946289
         ]
       },
       "placement": {
@@ -126022,18 +126019,18 @@
           52.3936686
         ],
         "altitudeMetres": 0,
-        "modelRotationDegrees": 90,
+        "modelRotationDegrees": 89.59000000000003,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 98.62800979614258,
-        "heightMetres": 17.8439998626709,
-        "depthMetres": 82.8629150390625,
-        "depthCoverage": 1.001969952104746
+        "widthMetres": 99.58828353881836,
+        "heightMetres": 16.799999237060547,
+        "depthMetres": 83.33400344848633,
+        "depthCoverage": 1.0076663053021322
       },
-      "triangles": 18762,
-      "bytes": 257480,
+      "triangles": 25633,
+      "bytes": 295828,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "b67eae9faa5ccc15",
