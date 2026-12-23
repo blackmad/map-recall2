@@ -1,10 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type OpenOpts, type FR} from './modern-front-kit';
-import {buildHandBlock, longBand, mergeGableHalves, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, mergeGableHalves, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {cornice, weldTJunctions} from './canal-front-kit';
-import {neckGable} from './neck-gable';
+import {scrollNeckGable} from './canal-gables';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import source from './nieuwe-herengracht-181-235-footprints.json';
 
@@ -89,8 +89,8 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
   const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.95 ? [p[0], 0, p[2]] : p)))}));
   const CANAL0 = {a: [-6.91, 19.13] as P2, b: [19.03, -8.67] as P2};
   const TOPS0: FrontTop[] = [
-    {s0: 6.33, s1: 11.65, top: 12.9, keepRoof: true}, {s0: 11.65, s1: 16.83, top: 13.1, keepRoof: true}, {s0: 16.83, s1: 21.99, top: 13.1, keepRoof: true},
-    {s0: 21.99, s1: 26.7, top: 14.4, lift: true}, {s0: 26.7, s1: 31.48, top: 12.5, keepRoof: true}, {s0: 31.48, s1: 34.78, top: 14.1, lift: true},
+    {s0: 6.33, s1: 11.65, top: 11.55, keepRoof: true}, {s0: 11.65, s1: 16.83, top: 11.3, keepRoof: true}, {s0: 16.83, s1: 21.99, top: 11.3, keepRoof: true},
+    {s0: 21.99, s1: 26.7, top: 14.4, lift: true}, {s0: 26.7, s1: 31.48, top: 11.2, keepRoof: true}, {s0: 31.48, s1: 34.78, top: 14.1, lift: true},
   ];
   const sq = feet.map(f => squareFrontTops([f], CANAL0, TOPS0, 0.6));
   const mg = mergeGableHalves(sq.flat() as never, sq.flatMap((l, i) => l.map(() => dd.pands[i])));
@@ -106,7 +106,7 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
     a: CANAL.a,
     b: CANAL.b,
     n: norm2(0.731, 0.682),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       // A: brown brick, the white timber zone with the erker (drawn in extra) and a window either side of it
       {s: [0, 0.8], bands: [[99, C.brick]], wins: []},
@@ -119,19 +119,17 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
       {s: [6.33, 11.65], bands: [[1.2, C.plinth], [99, C.brick]], wins: [
         ...[7.2, 10.45].flatMap(t => [F1, F2].map(y => sash(t, 0.75, y, 1))), ...[F1, F2].map(y => sash(8.85, 1.2, y)),
         sash(7.2, 1.1, GR), sash(8.85, 1.2, GR), door(10.5, 0.8, [1.5, 3.8]), sash(10.5, 0.8, [3.95, 4.6], 1),
-        sash(8.85, 1.4, [11.5, 12.8]), ...[7.2, 8.85].map(t => sash(t, 1.0, [0.25, 0.95])),
+        ...[7.2, 8.85].map(t => sash(t, 1.0, [0.25, 0.95])),
       ]},
       // C: neck gable, two bays, door on the left
       {s: [11.65, 16.83], bands: [[1.2, C.plinth], [99, C.brick]], wins: [
         ...[13.05, 15.5].flatMap(t => [F1, F2].map(y => sash(t, 1.4, y))),
         door(12.35, 0.8, [1.5, 3.8]), sash(12.35, 0.8, [3.95, 4.6], 1), sash(15.0, 2.4, [1.9, 4.7], 3),
-        sash(14.2, 1.4, [11.3, 12.95]),
       ]},
       // D: neck gable, three bays, door on the right
       {s: [16.83, 21.99], bands: [[1.2, C.plinth], [99, C.brick]], wins: [
         ...[17.75, 21.05].flatMap(t => [F1, F2].map(y => sash(t, 0.8, y, 1))), ...[F1, F2].map(y => sash(19.35, 1.4, y)),
         sash(18.65, 2.7, [2.1, 4.7], 3), door(21.0, 0.8, [1.5, 3.8]), sash(21.0, 0.8, [3.95, 4.6], 1),
-        sash(19.35, 1.4, [11.2, 12.95]),
       ]},
       // E: cornice house, three bays, white attic
       {s: [21.99, 26.7], bands: [[1.2, C.plinth], [13.1, C.brick], [99, C.stone]], wins: [
@@ -142,7 +140,7 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
       {s: [26.7, 31.48], bands: [[1.1, C.plinth], [99, C.brick]], wins: [
         ...[27.95, 29.95].flatMap(t => [[5.4, 7.8], [8.4, 10.2]].map(y => sash(t, 1.3, y as [number, number]))),
         sash(28.3, 2.4, [2.0, 4.6], 3), door(30.55, 0.8, [1.45, 3.6]), sash(30.55, 0.8, [3.75, 4.6], 1),
-        sash(29.0, 1.3, [10.7, 12.35]), sash(27.8, 1.2, [0.2, 0.9]),
+        sash(27.8, 1.2, [0.2, 0.9]),
       ]},
       // G: narrow cornice house
       {s: [31.48, 34.78], bands: [[1.1, C.plinth], [12.2, C.brick], [99, C.stone]], wins: [
@@ -159,27 +157,28 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
     extra: (t, F) => {
       // A: string courses and the erker
       for (const y of [3.3, 11.6]) slab(t, F.f, 3.165, y, 6.33, 0.3, 0.08, C.stone, 0);
-      erker(t, F, 2.9, 2.4, [3.5, 6.4, 9.6, 12.8], 0.7);
+      erker(t, F, 2.9, 2.4, [3.5, 6.4, 9.6, 12.74], 0.7);
       // the neck gables: claw pieces, neck and segmental crown over each shoulder line; a window in each neck
-      const necks: [number, number, number, number, number, number, number, number][] = [
-        // x0, x1, axis, neckHalf, shoulder, clawTop, cornice, apex
-        [6.35, 11.63, 8.85, 1.3, 12.9, 15.0, 16.3, 17.4], [11.67, 16.81, 14.2, 1.3, 13.1, 15.0, 15.9, 16.7],
-        [16.85, 21.97, 19.35, 1.3, 13.1, 15.0, 15.6, 16.5], [26.72, 31.46, 29.1, 1.2, 12.5, 14.0, 15.4, 16.3],
-      ];
-      for (const [x0, x1, axis, neckHalf, sh, ct, cy, ap] of necks) {
-        neckGable(t, F.f, {x0, x1, axis, neckHalf, shoulderY: sh, clawTopY: ct, corniceY: cy, corniceH: 0.22, corniceHalf: neckHalf + 0.2,
-          apexY: ap, crown: 'segment', footScroll: false, thick: 0.4}, {wall: C.brick, trim: C.stone, neck: C.brick});
-        slab(t, F.f, axis, sh + 0.9, 0.75, 1.0, 0.06, C.dark, 0);
-        slab(t, F.f, axis, sh + 0.85, 0.9, 0.06, 0.1, C.frame, 0);
-        slab(t, F.f, axis, cy - 0.5, 0.16, 0.16, 1.0, C.walnut, -0.3);
-      }
+// read off the panorama of 22 January 2021: garlands down each neck, a light in the neck, the wider one across the ledge
+      scrollNeckGable(t, F.f, {x0: 6.35, x1: 11.63, axis: 8.85, neckHalf: 1.27, shoulderY: 12.6, clawTopY: 15.3, corniceY: 15.8, corniceH: 0.26, corniceHalf: 1.5, apexY: 16.9, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 11.55, wings: 'garland', wingTop: 0.26, ledge: true, tympanum: C.stone, lights: [{s: 8.85, w: 1.2, y: [11.65, 13.02], cols: 2, rows: 1, sill: C.stone}, {s: 8.85, w: 0.75, y: [13.27, 13.88], cols: 1, sill: C.stone}]});
+      drawHoistBeam(t, F, 8.85, 15.25, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      scrollNeckGable(t, F.f, {x0: 11.67, x1: 16.81, axis: 14.2, neckHalf: 1.27, shoulderY: 12.5, clawTopY: 15.2, corniceY: 15.7, corniceH: 0.26, corniceHalf: 1.5, apexY: 16.75, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 11.30, wings: 'garland', wingTop: 0.26, ledge: true, tympanum: C.stone, lights: [{s: 14.2, w: 1.2, y: [11.4, 12.92], cols: 2, rows: 1, sill: C.stone}, {s: 14.2, w: 0.75, y: [13.4, 14.35], cols: 1, sill: C.stone}]});
+      drawHoistBeam(t, F, 14.2, 15.15, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      scrollNeckGable(t, F.f, {x0: 16.85, x1: 21.97, axis: 19.35, neckHalf: 1.27, shoulderY: 12.6, clawTopY: 15.2, corniceY: 15.7, corniceH: 0.26, corniceHalf: 1.5, apexY: 16.7, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 11.30, wings: 'garland', wingTop: 0.26, ledge: true, tympanum: C.stone, lights: [{s: 19.35, w: 1.2, y: [11.4, 13.02], cols: 2, rows: 1, sill: C.stone}, {s: 19.35, w: 0.85, y: [13.45, 14.4], cols: 1, sill: C.stone}]});
+      drawHoistBeam(t, F, 19.35, 15.15, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      scrollNeckGable(t, F.f, {x0: 26.72, x1: 31.46, axis: 29.1, neckHalf: 1.27, shoulderY: 12.6, clawTopY: 15.0, corniceY: 15.5, corniceH: 0.26, corniceHalf: 1.5, apexY: 16.5, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 11.20, wings: 'garland', wingTop: 0.26, ledge: true, tympanum: C.stone, lights: [{s: 29.1, w: 1.2, y: [11.3, 13.02], cols: 2, rows: 1, sill: C.stone}, {s: 29.1, w: 0.75, y: [13.35, 14.25], cols: 1, sill: C.stone}]});
+      drawHoistBeam(t, F, 29.1, 14.95, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // E: cornice over the white attic; G: the deep box cornice and its hoist beam
       cornice(t, F.f, 21.99, 26.7, 14.0, {h: 0.4, proj: 0.4, col: C.stone});
       for (let k = 0; k < 6; k++) slab(t, F.f, 22.6 + k * 0.8, 13.45, 0.18, 0.18, 0.06, C.dark, 0);
       cornice(t, F.f, 31.48, 34.78, 13.3, {h: 0.8, proj: 0.7, col: C.stone});
       slab(t, F.f, 33.1, 12.7, 0.16, 0.16, 1.2, C.walnut, -0.2);
       // H: white shop-front posts and fascia, the two-storey erker, the brick corbel band
-      for (const s0 of [34.88, 36.62, 37.94]) slab(t, F.f, s0, 0, 0.2, 3.4, 0.1, C.stone, 0);
+      for (const s0 of [34.92, 36.62, 37.9]) slab(t, F.f, s0, 0, 0.2, 3.4, 0.1, C.stone, 0);
       erker(t, F, 36.1, 2.4, [3.6, 6.9, 10.3], 0.75);
       slab(t, F.f, 36.41, 12.4, 3.26, 0.7, 0.12, C.red, 0);
       // stoops
@@ -196,7 +195,7 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
     a: [-14.47, 11.99],
     b: [-6.97, 19.08],
     n: norm2(-0.682, 0.731),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [{
       s: [0, 10.32],
       bands: [[99, C.brick]],
@@ -214,7 +213,7 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
     a: [-25.40, 5.40],
     b: [-18.50, 12.00],
     n: norm2(-0.682, 0.731),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [{
       s: [0, 9.55],
       bands: [[99, C.brick]],
@@ -246,6 +245,8 @@ export function buildNieuweHerengracht181235(_w: number, _d: number, b: Building
     };
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [fCanal]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fCanal, fSW10, fSW12],

@@ -34,9 +34,9 @@
       30,
       3.6
      ],
-     "plan": "simplified",
-     "how": "3DBAG wall and lean-to roof kept; door added",
-     "seenIn": "TMX7316010203-002544_pano_0000_003037"
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002544_pano_0000_003037",
+     "how": "brick wall with a stone coping, tiled lean-to roof behind it, white paling at the south end, one door"
     },
     {
      "id": "gable-stone",
@@ -47,8 +47,8 @@
       1.2
      ],
      "plan": "simplified",
-     "how": "framed stone tablet with a central boss; the carving is not modelled",
-     "seenIn": "TMX7316010203-002544_pano_0000_003037"
+     "seenIn": "TMX7316010203-002544_pano_0000_003037",
+     "how": "framed stone tablet with three bosses; the carving is not modelled"
     },
     {
      "id": "ne-dormers",
@@ -58,8 +58,7 @@
       1.7,
       2.7
      ],
-     "plan": "simplified",
-     "how": "one of the two: slate box with a stone-tinted face, sash with stone bars and a round pediment at t 9.6; the second (nearer the corner) is left out because it collides with the Huis corner dormer",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002544_pano_0000_003037"
     },
     {
@@ -70,12 +69,9 @@
       0.5,
       0.9
      ],
-     "plan": "skipped",
-     "skip": {
-      "reason": "too-small",
-      "note": "0.5 m vases 14 m up behind the dormers; at gallery size they are a few pixels"
-     },
-     "seenIn": "TMX7316010203-002544_pano_0000_003037"
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002544_pano_0000_003037",
+     "how": "a ball on a block at each corner of the ridge"
     },
     {
      "id": "chimney",
@@ -96,12 +92,9 @@
       6,
       2
      ],
-     "plan": "skipped",
-     "skip": {
-      "reason": "not-visible",
-      "note": "inside the courtyard, its relief unreadable over the wall from the street (w01-44 shows only the pediment outline)"
-     },
-     "seenIn": "TMX7316010203-002544_pano_0000_003037"
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002544_pano_0000_003037",
+     "how": "pediment on a bay 25 cm proud over two rows of windows; the carved crest is a disc between two wedges"
     },
     {
      "id": "courtyard-dormers",
@@ -112,8 +105,8 @@
       1.8
      ],
      "plan": "simplified",
-     "how": "two brick dormers with white arched faces",
-     "seenIn": "TMX7316010203-002544_pano_0000_003037"
+     "seenIn": "TMX7316010203-002544_pano_0000_003037",
+     "how": "four white arched dormers; the tree hides the middle of the row, spacing inferred"
     },
     {
      "id": "ne-glazed-strip",
@@ -172,8 +165,8 @@
       0.4
      ],
      "plan": "simplified",
-     "how": "5 or 3 white blocks over each rectangular window, one block per jamb; not fanned",
-     "seenIn": "recording_2025-06-19_06-21-49_00258"
+     "seenIn": "recording_2025-06-19_06-21-49_00258",
+     "how": "three white blocks over each rectangular window, brick between them"
     },
     {
      "id": "boogblokken",
@@ -184,8 +177,8 @@
       0.8
      ],
      "plan": "simplified",
-     "how": "continuous white arch band with keystone and springer blocks; the alternating block joints are not cut",
-     "seenIn": "recording_2025-06-19_06-21-49_00258"
+     "seenIn": "recording_2025-06-19_06-21-49_00258",
+     "how": "brick arch with white shoulder blocks and keystone"
     },
     {
      "id": "ground-arches",
@@ -230,8 +223,8 @@
       0.9
      ],
      "plan": "simplified",
-     "how": "brick ring and disc 10 cm proud, no inner pattern",
-     "seenIn": "recording_2025-06-19_06-21-49_00258"
+     "seenIn": "recording_2025-06-19_06-21-49_00258",
+     "how": "brick relieving arches in relief, no inner pattern"
     },
     {
      "id": "gable-finials",
@@ -331,9 +324,9 @@
       1.1,
       2.1
      ],
-     "plan": "simplified",
-     "how": "four axes of small-paned sashes with white head boards on the 3DBAG wall",
-     "seenIn": "recording_2025-06-19_03-28-47_03038"
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03038",
+     "how": "eight axes with black shutters, two doors, hoist dormer and two chimneys"
     }
    ]
   },
@@ -369,8 +362,7 @@
       1.7,
       2.7
      ],
-     "plan": "simplified",
-     "how": "the north-corner dormer only (slate box, stone-tinted face, barred sash, round pediment); the south-west dormer is left out: on the 3DBAG roof there it sinks behind the wall (audit opening-buried)",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002310_pano_0001_001342"
     }
    ]
@@ -419,8 +411,8 @@
       2.9
      ],
      "plan": "simplified",
-     "how": "stone landing on two cheeks, stepped flights, straight sloped rail with balusters; the curved railing ends are straight",
-     "seenIn": "recording_2025-06-19_06-21-49_00254"
+     "seenIn": "recording_2025-06-19_06-21-49_00254",
+     "how": "landing, two flights behind curved stone cheeks, iron rail following the curve in straight pieces; the panels in the cheeks are left out"
     },
     {
      "id": "door-surround",

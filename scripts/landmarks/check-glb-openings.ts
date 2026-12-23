@@ -35,7 +35,7 @@ import {loadMaterialSoup} from './material-soup';
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const ALLOW = path.join(ROOT, 'scripts/landmarks/opening-wall-allowlist.json');
 const CACHE_DIR = path.join(ROOT, '.cache/glb-openings');
-const CHECK_VERSION = 7; // bump when the measurement changes (invalidates the cache)
+const CHECK_VERSION = 8; // bump when the measurement changes (invalidates the cache)
 
 export const GATED = ['float', 'poke', 'outside'] as const;
 export type Counts = Record<(typeof GATED)[number], number>;
@@ -48,11 +48,11 @@ export async function measureModel(id: string, file: string): Promise<ModelResul
   return measureSoup(id, await loadMaterialSoup(file));
 }
 
-export function measureSoup(id: string, soup: MaterialSoup): ModelResult {
+/** `read`: the two readings when the caller has them already (a geometryAudit of the same soup at the same thresholds). */
+export function measureSoup(id: string, soup: MaterialSoup, read?: {openings: ReturnType<typeof auditOpenings>; withinWalls: ReturnType<typeof openingsWithinWalls>}): ModelResult {
   const th = {...GEOMETRY_THRESHOLDS, ...(LAYERED_SHEET_IDS.has(id) ? {floatTol: 0.10, joinTol: 0.10} : {})};
-  const part = partsOf(soup, th.weld);
-  const op = auditOpenings(soup, th, part);
-  const within = openingsWithinWalls(soup, th);
+  const op = read?.openings ?? auditOpenings(soup, th, partsOf(soup, th.weld));
+  const within = read?.withinWalls ?? openingsWithinWalls(soup, th);
   const at = (i: {centre: number[]}) => i.centre.map(v => +v.toFixed(2)) as [number, number, number];
   const offenders: Offender[] = [];
   const float = op.issues.filter((i: OpeningIssue) => i.kind === 'floating' && i.gap > FLOAT_M);
@@ -84,6 +84,9 @@ export function lowered(counts: Counts, entry: Partial<Counts> | undefined): Par
   for (const k of GATED) { const v = Math.min(counts[k], entry?.[k] ?? 0); if (v > 0) out[k] = v; }
   return Object.keys(out).length ? out : undefined;
 }
+
+/** What the gate would hold against these counts of a model: over its allowance (a model without an entry is allowed none). */
+export const overAllowance = (id: string, counts: Counts): string[] => verdict(counts, readAllow().models[id]).over;
 
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3);
 const flag = (n: string) => process.argv.includes(`--${n}`);

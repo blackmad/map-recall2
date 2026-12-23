@@ -1,8 +1,48 @@
 // Shapes the play places share: tube bars, tiled roofs, board walls, mesh fences, animals.
+import earcut from 'earcut';
 import { IconSoup, type V } from '../streetIcons/soup';
 
 export const STEEL = '#dce3e6', FENCE_GREEN = '#1f5a45', WHITE = '#f2f1ea';
 const lerp = (a: V, b: V, t: number): V => [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * t) as V;
+
+/** A bent tube through `pts`. */
+export function tube(b: IconSoup, pts: readonly V[], w: number, hex: string, sides = 8): void { for (let i = 0; i + 1 < pts.length; i++) b.bar(pts[i], pts[i + 1], w, hex, sides); }
+/** A smooth line through `pts`, `n` steps between each two. */
+export function smooth(pts: readonly V[], n = 4): V[] {
+  const at = (i: number): V => pts[Math.max(0, Math.min(pts.length - 1, i))], out: V[] = [];
+  for (let i = 0; i + 1 < pts.length; i++) for (let k = 0; k < n; k++) {
+    const t = k / n, [p, q, r, s] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    out.push([0, 1, 2].map(j => 0.5 * (2 * q[j] + (r[j] - p[j]) * t + (2 * p[j] - 5 * q[j] + 4 * r[j] - s[j]) * t * t + (3 * q[j] - p[j] - 3 * r[j] + s[j]) * t * t * t)) as V);
+  }
+  return [...out, pts[pts.length - 1]];
+}
+/** A flat face over any ring, seen from above. */
+export function fill(b: IconSoup, ring: readonly [number, number][], z: number, hex: string): void {
+  const at = earcut(ring.flat());
+  for (let i = 0; i < at.length; i += 3) {
+    const [p, q, r] = [ring[at[i]], ring[at[i + 1]], ring[at[i + 2]]], up = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]) > 0;
+    b.tri([...p, z], [...(up ? q : r), z], [...(up ? r : q), z], hex);
+  }
+}
+
+type Flat = [number, number];
+/** A flat shape laid over sloping ground, `on` the height at each point, cut into squares of `cell` metres so that it follows it. */
+export function drape(b: IconSoup, ring: readonly Flat[], on: (p: Flat) => V, hex: string, cell = 1.5): void {
+  const tris = earcut(ring.flat()), clip = (poly: Flat[], axis: 0 | 1, at: number, sign: 1 | -1): Flat[] => {
+    const out: Flat[] = [], d = (p: Flat): number => (p[axis] - at) * sign;
+    poly.forEach((p, i) => { const q = poly[(i + 1) % poly.length], a = d(p), c = d(q); if (a >= 0) out.push(p); if (a >= 0 !== c >= 0) { const t = a / (a - c); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); } });
+    return out;
+  };
+  for (let t = 0; t < tris.length; t += 3) {
+    let tri: Flat[] = [ring[tris[t]], ring[tris[t + 1]], ring[tris[t + 2]]];
+    if ((tri[1][0] - tri[0][0]) * (tri[2][1] - tri[0][1]) - (tri[1][1] - tri[0][1]) * (tri[2][0] - tri[0][0]) < 0) tri = [tri[0], tri[2], tri[1]];
+    const xs = tri.map(p => p[0]), ys = tri.map(p => p[1]);
+    for (let i = Math.floor(Math.min(...xs) / cell); i * cell < Math.max(...xs); i++) for (let j = Math.floor(Math.min(...ys) / cell); j * cell < Math.max(...ys); j++) {
+      const c = clip(clip(clip(clip(tri, 0, i * cell, 1), 0, (i + 1) * cell, -1), 1, j * cell, 1), 1, (j + 1) * cell, -1);
+      for (let k = 1; k + 1 < c.length; k++) b.tri(on(c[0]), on(c[k]), on(c[k + 1]), hex);
+    }
+  }
+}
 
 /** A roof face in rows of pantiles running up the slope from the eave e0-e1 to the ridge r0-r1 (a hip narrows; a point is r0 = r1). */
 export function tiledFace(b: IconSoup, e0: V, e1: V, r0: V, r1: V, tones: readonly string[], pitch = 0.3): void {
@@ -93,4 +133,29 @@ export function hen(b: IconSoup, body: string, tail = body): void {
   b.bar([0.1, 0, 0.25], [0.14, 0, 0.37], 0.08, body, 5, 0.055); b.blob([0.15, 0, 0.39], [0.045, 0.035, 0.04], body, 6);
   b.box(0.12, -0.01, 0.42, 0.18, 0.01, 0.46, '#d23b33'); b.bar([0.18, 0, 0.385], [0.225, 0, 0.375], 0.025, '#e5a63a', 3, 0.005);
   for (const s of [-1, 1]) b.bar([0, s * 0.035, 0], [0, s * 0.035, 0.13], 0.018, '#d99a3c', 3);
+}
+
+/** A stem from p to q with `n` leaves wound up it, `size` long at the foot and smaller towards the top. `simple` leaves are plain triangles. */
+export function sprig(b: IconSoup, p: V, q: V, n: number, size: number, turn: number, tones: readonly string[], stem: string, simple = false): void {
+  b.bar(p, q, 0.012, stem, 3, 0.004);
+  for (let c = 0; c < n; c++) {
+    const f = (c + 0.5) / n, a = c * 2.4 + turn, reach = size * (1 - 0.54 * f), half = reach * 0.3, [u, v] = [Math.cos(a), Math.sin(a)], o = lerp(p, q, f), hex = tones[c % tones.length];
+    const l: V = [o[0] + u * reach * 0.5 + v * half, o[1] + v * reach * 0.5 - u * half, o[2] + reach * 0.4], r: V = [o[0] + u * reach * 0.5 - v * half, o[1] + v * reach * 0.5 + u * half, o[2] + reach * 0.4], tip: V = [o[0] + u * reach, o[1] + v * reach, o[2] + reach * 0.35];
+    if (simple) { b.tri(o, l, tip, hex); b.tri(o, tip, r, hex); b.tri(o, tip, l, hex); } else b.sheet(o, l, tip, r, hex);
+  }
+}
+
+/** A board cut to an outline in the upright x-z plane and `y0` to `y1` thick. */
+export function slab(b: IconSoup, ring: readonly [number, number][], y0: number, y1: number, hex: string, edge = hex): void {
+  const area = ring.reduce((s, p, i) => { const q = ring[(i + 1) % ring.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0), r = area > 0 ? ring : [...ring].reverse(), at = earcut(r.flat());
+  for (let i = 0; i < at.length; i += 3) {
+    const [p, q, s] = [r[at[i]], r[at[i + 1]], r[at[i + 2]]], turn = (q[0] - p[0]) * (s[1] - p[1]) - (q[1] - p[1]) * (s[0] - p[0]) > 0, [m, n] = turn ? [q, s] : [s, q];
+    b.tri([p[0], y0, p[1]], [m[0], y0, m[1]], [n[0], y0, n[1]], hex); b.tri([p[0], y1, p[1]], [n[0], y1, n[1]], [m[0], y1, m[1]], hex);
+  }
+  r.forEach((p, i) => { const q = r[(i + 1) % r.length]; b.quad([p[0], y0, p[1]], [p[0], y1, p[1]], [q[0], y1, q[1]], [q[0], y0, q[1]], edge); });
+}
+/** A spring standing on z0, wound round (x, y). */
+export function coil(b: IconSoup, x: number, y: number, z0: number, z1: number, r: number, wire: number, turns: number, hex: string): void {
+  const n = Math.round(turns * 12);
+  tube(b, Array.from({ length: n + 1 }, (_, i): V => [x + r * Math.cos(i / 6 * Math.PI), y + r * Math.sin(i / 6 * Math.PI), z0 + (z1 - z0) * i / n]), wire, hex, 5);
 }

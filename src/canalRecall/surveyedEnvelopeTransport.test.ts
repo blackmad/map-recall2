@@ -57,7 +57,7 @@ test('pyramid reason union preserves landmark hiding and supports late renderer 
  const raw=readFileSync(new URL('../../public/canal-drive/js/pyramidal-roofs-source.js',import.meta.url),'utf8');
  // Strip every import; the constructor makes the shared-frame root group (L1 step 6). The reason union is unchanged.
  const source=raw.replace(/import \{[\s\S]*?\} from [^;]+;/g,'').replace('export class PyramidalRoofs','class PyramidalRoofs');
- const window:any={CanalRecallThree:{THREE:{Matrix4:class{},Scene:class{},Group:class{}}}};runInNewContext(source,{window,eavesHeightM(){},effectiveRoofHeightM(){},wantsPyramidalRoof(){}});
+ const window:any={CanalRecallThree:{THREE:{Matrix4:class{},Scene:class{},Group:class{}}}};runInNewContext(source,{window,eavesHeightM(){},effectiveRoofHeightM(){},wantsPyramidalRoof(){},capsMergeOn:()=>false});
  const map:any={_surveyedEnvelopeRoofIds:['surveyed'],getLayer:()=>true,triggerRepaint(){}};
  const roofs=new window.CanalRecallPyramidalRoofs.PyramidalRoofs(map,{});roofs._entries=[{ids:['surveyed'],mesh:{}},{ids:['landmark'],mesh:{}}];
  roofs.setHidden(['landmark']);assert.equal(roofs._entries[0].mesh.visible,false);assert.equal(roofs._entries[1].mesh.visible,false);

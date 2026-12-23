@@ -1,0 +1,36 @@
+{
+ "id": "prinsengracht-646-652-vijzelgracht-1-7",
+ "name": "Prinsengracht 646-652 and Vijzelgracht 1-7",
+ "heightMetres": 15.5,
+ "galleryView": {
+  "yawDeg": -10,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012179991 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012179991 Prinsengracht 646; 0363100012180001 Prinsengracht 648; 0363100012179916 Prinsengracht 650; 0363100012179914 Prinsengracht 652, Vijzelgracht 7; 0363100012180000 Vijzelgracht 3-5; 0363100012179999 Vijzelgracht 1",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6d5b52",
+  "pink": "#684640",
+  "ochre": "#8d6b38",
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "bronze": "#51453e"
+ },
+ "attribution": {
+  "title": "Prinsengracht 646-652 and Vijzelgracht 1-7",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  103,
+  193
+ ]
+}

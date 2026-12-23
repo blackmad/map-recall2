@@ -24,17 +24,19 @@ import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes
 import { intoRoom, ROOM, roomTris } from './shopProps/interiors.js';
 import { cellPaneGoodsOn, ROOM_MIN_DEPTH_M, roomGlassOn } from './shopCellRooms.js';
 import { SPEC_GLASS_TINT, tintToward } from './specRooms.js';
-import { boardWord, CHAIN_TEMPLATES, CONNECTOR, signCutsOn, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
+import { DANGLING } from './boardNames.js';
+import { boardWord, CHAIN_TEMPLATES, signCutsOn, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
-import { HOME_DOOR, homeDoorHex, piecesBeside, type HomeBay } from './homeDoors.js';
+import { HOME_DOOR, homeDoorHex, piecesBeside, porchForm, type HomeBay } from './homeDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
-import { logoTint, wordColours } from './signFlush.js';
+import { GLASS_CUT_HEX, logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
 import { bestsellerPaletteFor } from './bestsellerPalette.js';
+import { tradeScheme } from './tradeSchemes.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
 import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
@@ -323,14 +325,15 @@ export function fitWord(text: string, availM: number, maxH: number, face?: TypeF
   }
   const cuts = signCutsOn();
   for (let k = words.length; k >= 1; k--) {
-    // A shortened name never ends on a joining word (BOEKHANDEL VAN): drop it with the cut (`?signCuts=0` off).
-    if (cuts && k < words.length && k > 1 && CONNECTOR.test(words[k - 1])) continue;
+    // A shortened name never ends on a joining word (BOEKHANDEL VAN; boardNames.ts): drop it with the cut (`?signCuts=0` off).
+    if (cuts && k < words.length && DANGLING.test(words[k - 1])) continue;
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
     const heightM = Math.min(maxH, availM / width);
     if (heightM >= minH - 1e-9) return { text: t, heightM, widthM: width * heightM };
   }
-  return null;
+  // On a front too narrow for THE DUCHESS, the name goes on without its article.
+  return words.length > 1 && /^(THE|DE|HET|'T)$/i.test(words[0]) ? fitWord(words.slice(1).join(' '), availM, maxH, face, opts) : null;
 }
 
 const PRODUCT = ['#d8452f', '#f2b92e', '#3f8f4a', '#2f6fb0', '#e8e2d2', '#c0392b', '#7cb342', '#ee7f2c'];
@@ -605,6 +608,8 @@ export type RetailFrontInput = {
   /** Lane bay-tenants: the model bay this piece fills; a store over several bays keeps one room theme and shows a
    *  different display in each (shopRoom3d props variant), not the same counter and shelves six times (HEMA Kinkerstraat). */
   bayAt?: number;
+  /** Whose window an unlettered bay is (retailBays/mesh.ts quietFront): never drawn, it only gives the bay its shop's own goods, props and room. */
+  shopWord?: string;
   /** Lane r25-h (spanDoors.ts, `?spanDoors=0` off): a span member's own street door, the bay [a0, a1] along the wall
    *  between its posts: the fascia and glass stop for it and the house's door stands set back in it (houseDoorOpening),
    *  its leaf `hex`; over the door's transom the wall (`wallHex`) shows. Absent: the front as before. */
@@ -1070,7 +1075,7 @@ export function roomShell(segs: ReadonlyArray<readonly [number, number]>, roomed
 }
 function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number, base: number, head: number, bay: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }, depthM?: number): void {
   // The chain's word, else the shop's own (an independent's name keys its room: Hong Kong -> the toko room, note 171d2e91).
-  const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const id = (input.shopWord ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const v = Math.floor(hash01(`${input.seed}:room3d`) * 4), arch = archetypeFor(input.template, id), theme = roomThemeFor(arch, v);
   const look = { wall: hexOf(theme.wall), floor: hexOf(theme.floor), ceiling: hexOf(theme.wall), lamp: hexOf(theme.light), accent: hexOf(theme.wainscot) };
   // Lane shop-glass-20261212 (`?roomClip`): a room the footprint makes shallower is drawn to that depth, its props pressed
@@ -1145,7 +1150,7 @@ export function roomBackstopOn(): boolean {
  *  opening and painted in the shop's own room theme (an empty shop, not a black hole: David, "lots of black"); a side the
  *  shell joins to its neighbour's room (roomShell) is left open, as the room leaves it. */
 function roomBackstop(b: Builder, input: RetailFrontInput, r0: number, r1: number, sides: readonly [boolean, boolean], z0: number, z1: number, depthM: number): void {
-  const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const id = (input.shopWord ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const theme = roomThemeFor(archetypeFor(input.template, id), Math.floor(hash01(`${input.seed}:room3d`) * 4));
   const pull = roomGlassOn() ? ROOM_3D_PULL : ROOM_PULL, wall = glassTone(hexOf(theme.wall), pull), floor = glassTone(hexOf(theme.floor), pull);
   const g = ROOM_BACKSTOP_GAP_M, A0 = r0 - g, A1 = r1 + g, Z0 = z0 - g, Z1 = z1 + g, O = -(depthM + g), P = b.P.bind(b), N = b.N.bind(b);
@@ -1199,7 +1204,7 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
   if (!skipBacking && look.content !== 'redGlow') {
     b.panel(c0, c1, FRONT.contentOutM - 0.004, zr, head, ROOM_BACKING_HEX, false, 0.9);
   }
-  const passProps = shopPassOn() && !!shopPropsFor(input.template, input.chain?.word ?? input.word)?.inside;
+  const passProps = shopPassOn() && !!shopPropsFor(input.template, input.shopWord ?? input.chain?.word ?? input.word)?.inside;
   if (look.window === 'plate' && !(cellPaneGoodsOn() && input.shopRoom !== undefined)) {
     if (cellPaneGoodsOn()) {
       glass(b, { ...look, lit: false }, c0, c1, zr, head, seed);
@@ -1235,7 +1240,8 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
  *  minimum) not lettered. */
 export const GLASS_LETTER_H = 0.5;
 function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
-  const g = look.glassWord!;
+  // Over a furnished room the letters stand on the glass itself, without their plate.
+  const g = kitFront(input) ? { ...look.glassWord!, ground: GLASS_CUT_HEX } : look.glassWord!;
   // The widest bay: fit the name cleanly inside one window pane if possible, or split multi-word names across two
   // adjacent panes so mullions never cut through letters (note 1c43a774, Mr Meat / Bank Hotel).
   let best: [number, number] | null = null;
@@ -1381,7 +1387,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Round 7: the chain's measured brand style over its template (retailBrandStyles.ts).
   const brand = input.brand && retailBrandOn() && brandAccepted(input.brand) ? brandLook(input.brand) : undefined, look1: TemplateLook = brand ? { ...look0, ...brand } : look0;
   // Lane generic-refine-20261218 (glassName.ts, `?glassName=0` off): some independents letter their name on the glass.
-  const onGlass = look1.glassWord ? null : glassNameFor(input.template, input.seed, { word: input.word, chain: !!(input.chain || brand || input.logo || input.board || input.span), fixed: look1.word !== 'name', spanM: s1 - s0 });
+  // A board on its own (signOnly) has no glass under it: its name stays on the board.
+  const onGlass = look1.glassWord || input.signOnly ? null : glassNameFor(input.template, input.seed, { word: input.word, chain: !!(input.chain || brand || input.logo || input.board || input.span), fixed: look1.word !== 'name', spanM: s1 - s0 });
   const look: TemplateLook = onGlass ? { ...look1, glassWord: onGlass } : look1;
   if (s1 - s0 < (input.minSpanM ?? 1.2)) return [];
   const b = new Builder(e), far = !!input.far;
@@ -1505,7 +1512,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     b.fin(h.a0 - HOME_DOOR.postM, h.a0, 0, FRONT.frameOutM - 0.02, base, puiTop, timber);
     b.fin(h.a1, h.a1 + HOME_DOOR.postM, 0, FRONT.frameOutM - 0.02, base, puiTop, timber);
     const hex = h.hex ?? homeDoorHex(`${input.seed}:home${i}`, timber), mid = (h.a0 + h.a1) / 2;
-    if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
+    if (h.porch) homePorch(b, h, hex, timber, base, puiTop);
+    else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, puiTop); homeDoorLeaf(b, mid, h.a1, hex, base, head, puiTop); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, puiTop);
   }
   const door = retailDoor(input, s0, s1);
@@ -1535,7 +1543,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // Close narrow header strip above the door so raw host brick never shows under the fascia bead.
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, puiTop, frame, 'bottom');
   }
-  const props = shopPropsFor(input.template, input.chain?.word ?? input.word);
+  const props = shopPropsFor(input.template, input.shopWord ?? input.chain?.word ?? input.word);
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   let paneAt = 0;
   for (const [bay, [c0, c1]] of segs.entries()) {
@@ -1706,12 +1714,12 @@ function houseDoor(b: Builder, sd: NonNullable<RetailFrontInput['spanDoor']>, ba
 
 /** The openings the mesher cuts for the homes' doors (the whole bay, up to the pui's top). */
 export function homeDoorOpenings(input: Pick<RetailFrontInput, 'homeDoors'>, base: number, groundM: number): Array<{ a0: number; a1: number; depthM: number; z1: number }> {
-  return (input.homeDoors ?? []).map(h => ({ a0: h.a0, a1: h.a1, depthM: HOUSE_DOOR.recessM, z1: retailPuiTop(base, groundM) }));
+  return (input.homeDoors ?? []).map(h => ({ a0: h.a0, a1: h.a1, depthM: porchForm(h.porch)?.depthM ?? HOUSE_DOOR.recessM, z1: retailPuiTop(base, groundM) }));
 }
 /** A home's door in the wall beside the shopfront: its top, under the ground storey's own. */
 const wallDoorTop = (base: number, groundM: number) => Math.min(base + 2.95, retailPuiTop(base, groundM));
 export function wallDoorOpenings(bays: readonly HomeBay[], base: number, groundM: number): Array<{ a0: number; a1: number; depthM: number; z1: number }> {
-  return bays.map(h => ({ a0: h.a0, a1: h.a1, depthM: HOUSE_DOOR.recessM, z1: wallDoorTop(base, groundM) }));
+  return bays.map(h => ({ a0: h.a0, a1: h.a1, depthM: porchForm(h.porch)?.depthM ?? HOUSE_DOOR.recessM, z1: wallDoorTop(base, groundM) }));
 }
 /** The homes' doors beside a shopfront: the leaves in a pale stone or timber surround. */
 export function wallDoorTris(bays: readonly HomeBay[], e: WallFrame, base: number, groundM: number, seed: string, far = false): FrontTri[] {
@@ -1721,10 +1729,50 @@ export function wallDoorTris(bays: readonly HomeBay[], e: WallFrame, base: numbe
     b.fin(h.a0 - p, h.a0, 0, 0.05, base, top, stone); b.fin(h.a1, h.a1 + p, 0, 0.05, base, top, stone);
     b.slab(h.a0 - p, h.a1 + p, 0, 0.06, top, top + 0.16, stone, 'bottom');
     const hex = h.hex ?? homeDoorHex(`${seed}:wall${i}`, '#23252a'), mid = (h.a0 + h.a1) / 2;
-    if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, top); homeDoorLeaf(b, mid, h.a1, hex, base, head, top); }
+    if (h.porch) homePorch(b, h, hex, stone, base, top);
+    else if (h.leaves === 2) { homeDoorLeaf(b, h.a0, mid, hex, base, head, top); homeDoorLeaf(b, mid, h.a1, hex, base, head, top); }
     else homeDoorLeaf(b, h.a0, h.a1, hex, base, head, top);
   }
   return b.out;
+}
+/** Rise and tread of a porch's stone steps (m). */
+const PORCH_STEP = { riseM: 0.19, treadM: 0.24, firstM: 0.12 } as const;
+/** A home's door set back in an open porch (homeDoors.ts porchForm): plastered sides, stone steps, and at the back the
+ *  raised leaves or the dark of the stairwell. The sides show both ways, since a shop's room may run past them. */
+function homePorch(b: Builder, h: HomeBay, hex: string, trim: string, base: number, top: number): void {
+  const f = porchForm(h.porch)!, d = f.depthM, { a0, a1 } = h, { riseM, treadM, firstM } = PORCH_STEP, wall = '#b9b1a2';
+  for (const [a, n] of [[a0, 1], [a1, -1]] as const) {
+    const q: V3[] = [b.P(a, -d, base), b.P(a, 0, base), b.P(a, 0, top), b.P(a, -d, top)];
+    b.face(q, b.N(n, 0, 0), wall, false, 0.62); b.face(q, b.N(-n, 0, 0), wall, false, 0.8);
+  }
+  b.face([b.P(a0, -d, base), b.P(a1, -d, base), b.P(a1, -d, top), b.P(a0, -d, top)], b.N(0, -1, 0), wall, false, 0.8);
+  b.face([b.P(a0, -d, top), b.P(a1, -d, top), b.P(a1, 0, top), b.P(a0, 0, top)], [0, 0, -1], '#8f887a', false, 0.5);
+  let z = base + 0.04, o = 0;
+  b.panel(a0, a1, 0, base, z, '#7d7b75');
+  for (let k = 0; k < f.steps && z + riseM < top - 0.2; k++) {
+    const from = o; o = Math.max(-d, k ? o - treadM : -firstM);
+    b.face([b.P(a0, o, z), b.P(a1, o, z), b.P(a1, from, z), b.P(a0, from, z)], [0, 0, 1], '#a5a196', false, 0.95 - 0.04 * k);
+    b.panel(a0, a1, o, z, z + riseM, '#77746c', false, 0.9 - 0.05 * k);
+    z += riseM;
+  }
+  b.face([b.P(a0, -d, z), b.P(a1, -d, z), b.P(a1, o, z), b.P(a0, o, z)], [0, 0, 1], '#8b8982', false, 0.8);
+  if (!f.door) b.panel(a0, a1, -d + 0.01, z, top, '#2a2724');
+  else {
+    const w = (a1 - a0) / h.leaves, head = Math.min(z + 2.05, top - 0.05), light = hexLuma(hex) > 0.4;
+    b.panel(a0, a1, -d + 0.01, z, top, shadeHex(hex, light ? 0.88 : 1.12));
+    for (let k = 0; k < h.leaves; k++) {
+      const l0 = a0 + w * k + 0.05, l1 = a0 + w * (k + 1) - 0.05, lw = l1 - l0, lh = head - z;
+      b.panel(l0, l1, -d + 0.02, z + 0.02, head, hex);
+      if (b.far) continue;
+      b.panel(l0 + lw * 0.17, l1 - lw * 0.17, -d + 0.03, z + lh * 0.09, z + lh * 0.42, shadeHex(hex, light ? 0.93 : 1.09));
+      b.panel(l0 + lw * 0.17, l1 - lw * 0.17, -d + 0.03, z + lh * 0.52, z + lh * 0.9, glassTone('#7f8b93', 0.4));
+    }
+    if (top - head > 0.2) b.panel(a0 + 0.05, a1 - 0.05, -d + 0.02, head + 0.05, top - 0.04, glassTone('#7f8b93', 0.5));
+  }
+  if (f.arch) {
+    const line = archLine(a0, a1, top - Math.min(0.55, (a1 - a0) / 2), Math.min(0.55, (a1 - a0) / 2));
+    for (let k = 1; k < line.length; k++) { const [x0, y0] = line[k - 1], [x1, y1] = line[k]; b.face([b.P(x0, 0.01, y0), b.P(x1, 0.01, y1), b.P(x1, 0.01, top), b.P(x0, 0.01, top)], b.N(0, 1, 0), trim); }
+  }
 }
 /** One leaf of a home's street door over [a0, a1], as houseDoor draws a span's: set back in its reveals, on a stone
  *  threshold, two raised panels, a letterbox, and a fanlight up to the shopfront's top. The board above runs on. */
@@ -1764,7 +1812,7 @@ export const GF_DEPTH = { pierOutStone: 0.08, pierOutPui: 0.04, recessMasonry: 0
 
 /** The template's look under a chain's board and letter colours (lane retail-real), and (lane shopfront-feedback-
  *  20261123) the chain's own goods kind where the template shows goods: Bever's sports gear, Samsonite's cases. */
-export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & Partial<Pick<RetailFrontInput, 'seed' | 'neutral'>>): TemplateLook {
+export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & Partial<Pick<RetailFrontInput, 'seed' | 'neutral' | 'word' | 'shopWord' | 'brand' | 'logo' | 'paint' | 'board' | 'frameHex'>>): TemplateLook {
   const t = TEMPLATE_LOOKS[input.template];
   if (input.chain) {
     return { ...t, fascia: input.chain.fascia, letters: input.chain.letters, cap: undefined, word: undefined, face: undefined, ...(input.chain.goods && t.goods ? { goods: input.chain.goods } : {}) };
@@ -1774,6 +1822,10 @@ export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & 
   if (input.template === 'bestseller' && !input.neutral && input.seed && frontToneOn()) {
     const p = bestsellerPaletteFor(input.seed);
     return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.awning ? { awning: p.awning } : {}) };
+  }
+  if (!input.neutral && !input.brand && !input.logo && !input.paint && !input.board && !input.frameHex && input.seed) {
+    const p = tradeScheme(input.template, input.seed, input.shopWord ?? input.word);
+    if (p) return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.face ? { face: p.face } : {}) };
   }
   return t;
 }
@@ -1952,7 +2004,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     for (const p of gf.piers) b.slab(s0 + p.a0 * W - 0.01, s0 + p.a1 * W + 0.01, 0, GF_DEPTH.pierOutStone + 0.03, base, base + h, hex, 'top', true);
   }
   // What fills each opening, set back in it.
-  const back = shifted(e, -recess), bb = new Builder(back), props = shopPropsFor(input.template, input.chain?.word ?? input.word);
+  const back = shifted(e, -recess), bb = new Builder(back), props = shopPropsFor(input.template, input.shopWord ?? input.chain?.word ?? input.word);
   const shops = ops.map((o, i) => ({ o, i })).filter(x => x.o.kind === 'shop');
   const signIdx = gf.sign.opening !== undefined && ops[gf.sign.opening] ? gf.sign.opening : shops.slice().sort((p, q) => (q.o.a1 - q.o.a0) - (p.o.a1 - p.o.a0))[0]?.i;
   const word = input.chain ? input.chain.word : boardWord(look, input.word, input.ownWord);

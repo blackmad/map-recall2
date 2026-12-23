@@ -71,6 +71,22 @@
       "northOffsetDegrees": 111.19999999999999,
       "source": "Current BAG/OSM exact parent footprint at native surveyed scale 1; original simplified volumes reconciled with 3DBAG LoD2.2 roof sections, heritage description and primary exterior photographs."
     },
+    "materialOverrides": {
+      "brick": "#9d8874",
+      "stone": "#a89e8b",
+      "sandstone": "#c3c4bf",
+      "greyBrick": "#77726b",
+      "slate": "#565c62",
+      "white": "#f3ecd2",
+      "ochre": "#efe5c0",
+      "pink": "#f4f1e6",
+      "glass": "#6b889b",
+      "dark": "#2f3133",
+      "bronze": "#4a4e50",
+      "copper": "#5f7a6c",
+      "red": "#8a3f34",
+      "gold": "#dcae45"
+    },
     "attribution": {
       "title": "Schreierstoren / Weepers Tower",
       "author": "Map Recall",
@@ -116,6 +132,21 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly facade, roof and ornament geometry; no imported mesh or image. Exact parent suppression retains neighboring buildings and public open space."
+    },
+    "materialOverrides": {
+      "brick": "#a59a89",
+      "bronze": "#bcb29c",
+      "greyBrick": "#7c7160",
+      "white": "#efece2",
+      "red": "#4b4f55",
+      "ochre": "#efece2",
+      "copper": "#2a57a5",
+      "slate": "#6c6b68",
+      "concrete": "#b3aa98",
+      "stone": "#ccd2d0",
+      "blue": "#2a57a5",
+      "dark": "#33363a",
+      "glass": "#5f7f8f"
     }
   }
 ]

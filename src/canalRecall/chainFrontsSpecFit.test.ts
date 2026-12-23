@@ -90,7 +90,7 @@ const rowOf = (slug: string) => templates.buildings[STOREFRONT_WALLS[slug].pand]
 
 test('names: a shared significant word, the spec name or its reference slug', () => {
   assert.ok(nameMatches('De Aardige Pers', 'AARDIGE PERS'));
-  assert.ok(!nameMatches('De Aardige Pers', 'SALVO ITALIAN'));
+  assert.ok(!nameMatches('De Aardige Pers', 'SALVO ITALIAN BAKEHOUSE'));
   assert.ok(nameMatches(['Golden Chopsticks', slugName('oriental-city-78751')], 'ORIENTAL CITY'));
   assert.ok(!nameMatches('De Aardige Pers', undefined));
 });
@@ -100,7 +100,7 @@ test('De Aardige Pers gives Salvo Italian its 4.4 m (notes 093d1931, eccff7f9)',
   assert.ok(b);
   const L = STOREFRONT_WALLS['de-aardige-pers-58278'].lengthM;
   assert.ok(Math.abs(b.span[0] * L - 4.47) < 0.05 && Math.abs(b.span[1] * L - L) < 0.05, `span ${b.span.map(v => (v * L).toFixed(2))}`);
-  assert.deepEqual(b.units.map(u => u[5]), ['SALVO ITALIAN']);
+  assert.deepEqual(b.units.map(u => u[5]), ['SALVO ITALIAN BAKEHOUSE']);
   assert.equal(templates.templates[b.row[0]], 'bakery');
   assert.deepEqual(STOREFRONT_SPEC_FIT['de-aardige-pers-58278'].span, [4.47, 11.04]);
   // The ODIN sign read on Salvo's stretch goes with it.
