@@ -4757,13 +4757,13 @@
   }
  },
  "abn-amro-hoofdkantoor": {
-  "sourceHash": "cd64e4eb8f25cf12",
+  "sourceHash": "7f8808286d1c8ff3",
   "buildVersion": 2,
   "bytes": 152444,
   "triangles": 9557,
   "lod1SourceHash": "41decf3903df796f",
   "lod2": {
-   "sourceHash": "cd64e4eb8f25cf12",
+   "sourceHash": "7f8808286d1c8ff3",
    "buildVersion": 6,
    "bytes": 38708,
    "triangles": 2382,

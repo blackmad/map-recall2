@@ -2,18 +2,18 @@
   "description": "Model asset update dates, not historical building construction dates.",
   "models": {
     "abn-amro-hoofdkantoor": {
-      "updatedAt": "2026-12-23T01:46:36.518Z",
-      "version": "cd64e4eb8f25cf12",
+      "updatedAt": "2026-12-23T06:42:32.483Z",
+      "version": "7f8808286d1c8ff3",
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod1": {
-      "updatedAt": "2026-12-22T13:35:29.341Z",
-      "version": "3d84b3de97ecca45",
+      "updatedAt": "2026-12-23T05:13:48.586Z",
+      "version": "cccf6fbcf585a5db",
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod2": {
-      "updatedAt": "2026-12-22T13:35:41.605Z",
-      "version": "60af5b7319a8f50c",
+      "updatedAt": "2026-12-23T05:13:50.958Z",
+      "version": "bc214953977e8bf2",
       "dateSource": "asset-update"
     },
     "academie-theater-dans": {
@@ -5257,13 +5257,13 @@
       "dateSource": "asset-update"
     },
     "het-veem.lod1": {
-      "updatedAt": "2026-12-22T23:05:58.794Z",
-      "version": "e821aab9c8e86479",
+      "updatedAt": "2026-12-23T02:47:17.302Z",
+      "version": "e58aacf45222878e",
       "dateSource": "asset-update"
     },
     "het-veem.lod2": {
-      "updatedAt": "2026-12-22T23:05:59.946Z",
-      "version": "cbc2a248e4b4264e",
+      "updatedAt": "2026-12-23T02:47:17.306Z",
+      "version": "e900bc32e8f47d84",
       "dateSource": "asset-update"
     },
     "hillehuis": {
@@ -6782,13 +6782,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod1": {
-      "updatedAt": "2026-12-22T19:37:33.858Z",
-      "version": "91e3a754b5153404",
+      "updatedAt": "2026-12-23T02:47:17.354Z",
+      "version": "a14339feb686b33b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod2": {
-      "updatedAt": "2026-12-22T19:37:33.858Z",
-      "version": "6e79902abbe9903d",
+      "updatedAt": "2026-12-23T02:47:17.354Z",
+      "version": "50d930573c9b5533",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173": {
@@ -9117,13 +9117,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-achtergracht-129.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.648Z",
-      "version": "2299d3488d18ad8d",
+      "updatedAt": "2026-12-23T05:13:48.778Z",
+      "version": "1f9b1d7f594f6727",
       "dateSource": "asset-update"
     },
     "nieuwe-achtergracht-129.lod2": {
-      "updatedAt": "2026-11-21T13:52:36.215Z",
-      "version": "b3d17bb04a36e827",
+      "updatedAt": "2026-12-23T05:13:52.186Z",
+      "version": "b78077f071cc875b",
       "dateSource": "asset-update"
     },
     "nieuwe-doelenstraat-12": {
