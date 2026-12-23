@@ -11,7 +11,7 @@
 //
 // Off (`?light=today`) nothing here runs: same rig object, no tone mapping, no pass.
 
-import { srgbToLinear, SKY } from '../look/sunny.js';
+import { sceneLookFrom, srgbToLinear, SKY } from '../look/sunny.js';
 import type { LightRigOptions } from './lightRig.js';
 
 export type LightLook = 'today' | 'soft' | 'bright';
@@ -52,13 +52,14 @@ export const LIGHT_DEFAULT: LightLook = 'bright';
 /**
  * `?light=today|soft|bright` or `window.__canalRecallLight`, else LIGHT_DEFAULT. A Node render (no page) stays on
  * today's rig unless asked: its rasteriser has no tone curve, and the rig without the curve would only draw darker. So
- * do the two older looks a page can still ask for (`?look=legacy`, `?lightHier=1`): they are comparisons with the past.
+ * do the two older looks a page can still ask for (`?look=legacy` or its page setting, `?lightHier=1`): they are
+ * comparisons with the past.
  */
 export function lightLookFrom(search?: string): LightLook {
   const g = globalThis as { __canalRecallLight?: string; location?: { search?: string } };
   const q = search ?? g.location?.search ?? '', v = /[?&]light=([\w-]+)/.exec(q)?.[1] ?? g.__canalRecallLight;
   if ((LIGHT_LOOKS as readonly string[]).includes(v ?? '')) return v as LightLook;
-  return g.location && !/[?&](look=legacy|lightHier=1)\b/.test(q) ? LIGHT_DEFAULT : 'today';
+  return g.location && sceneLookFrom(q) !== 'legacy' && !/[?&]lightHier=1\b/.test(q) ? LIGHT_DEFAULT : 'today';
 }
 
 const hexRgb = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));

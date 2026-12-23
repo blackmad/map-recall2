@@ -26,6 +26,7 @@ import { dressBespokeRooms } from '../../../src/canalRecall/kitRetail/bespokeRoo
 import { softenBakedGlare } from '../../../src/canalRecall/glassGlareThree.ts';
 import { depthFadeFlag, depthFadeOptOut } from '../../../src/canalRecall/look/depthFade.ts';
 import { countsAsLandmark } from '../../../src/canalRecall/buildingCategory.ts';
+import { readBrickOf } from '../../../src/canalRecall/look/stockBrickRead.ts';
 import { cityLookEnabled } from '../../../src/canalRecall/look/cityLook.ts';
 import { INFERRED_SLOT_SOURCE } from '../../../src/canalRecall/look/materialSlotInference.ts';
 import { landmarkHighlightStates } from '../../../src/canalRecall/look/highlightLandmarks.ts';
@@ -1187,7 +1188,7 @@ export class SignatureLandmarks {
         // When asked (`window.__canalRecallSoftGlareLog = []`): which chunks softened how many triangles.
         window.__canalRecallSoftGlareLog?.push([spec.id, gltf.scene.userData.softGlare]);
       }
-      look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null }); gltf.scene.userData.recipeLook = true;
+      look.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null, readBrick: readBrickOf(spec?.id) }); gltf.scene.userData.recipeLook = true;
       if (kitDress) gltf.scene.userData.kitDress = dressKitChunk(THREE, gltf.scene, kitDress, spec.chunkPands, retailLogoLayer() + shopRoomBase(), look.city?.uniforms);
       return gltf;
     });
@@ -1195,7 +1196,7 @@ export class SignatureLandmarks {
 
   /** LOD levels load synchronously into place: dress them too once the city look exists (`?cityLook=1` only). */
   _dressLevel(gltf, spec = null) {
-    if (this._recipeLook?.city) { this._recipeLook.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null }); gltf.scene.userData.recipeLook = true; }
+    if (this._recipeLook?.city) { this._recipeLook.apply(gltf.scene, { year: spec?.bagYear ?? null, wallExposure: spec?.wallExposure ?? null, readBrick: readBrickOf(spec?.id) }); gltf.scene.userData.recipeLook = true; }
     return gltf;
   }
 

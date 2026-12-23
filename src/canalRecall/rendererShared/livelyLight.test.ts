@@ -18,6 +18,8 @@ test('bright is the default on a page; a Node render and the older looks keep th
     assert.equal(lightLookFrom('?light=disco'), 'bright');
     for (const q of ['?light=today', '?look=legacy', '?a=1&lightHier=1']) assert.equal(lightLookFrom(q), 'today', q);
     assert.equal(lightLookFrom('?look=legacy&light=soft'), 'soft');
+    const page = globalThis as { __canalRecallLook?: string };
+    try { page.__canalRecallLook = 'legacy'; assert.equal(lightLookFrom(), 'today', 'the page setting counts as much as the address'); } finally { delete page.__canalRecallLook; }
   } finally { if (had === undefined) delete g.location; else g.location = had; }
   const { sky } = createLightRig(THREE);
   assert.deepEqual([sky.position.x, sky.position.y, sky.position.z], [0, 0, 1]);

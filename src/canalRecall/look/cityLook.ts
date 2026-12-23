@@ -57,6 +57,8 @@ import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
 import { brickLiftV2Tint } from './brickLift.ts';
+import { capModelBrick, fitStockBrick, readHouseWall, readStockBrick } from './wallFit.ts';
+import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
@@ -286,11 +288,15 @@ const isRedRoof = (h: number, s: number) => (h < 45 || h > 340) && s >= 0.2;
  * never calls this.
  */
 export function cityLookTint(slot: MaterialSlot, hex: string, source?: TintSource | null, look: SceneLook = sceneLookFrom(), white?: string | null, brickLift = false, modelWall = false): string {
-  // A model's unmeasured brick under `?modelWallFloor=1` (look/modelWallFloor.ts): no lighter than the generic path draws the same hex.
-  if (modelWall && (slot === 'brick' || slot === 'accent') && !isMeasuredTint(slot, source) && modelWallFloorOn()) return modelWallTint(cityLookTint(slot, hex, source, look, white, brickLift), hex);
+  // A model's unmeasured brick is never drawn stronger than a photographed one (look/wallFit.ts capModelBrick).
+  if (modelWall && (slot === 'brick' || slot === 'accent') && !isMeasuredTint(slot, source)) {
+    const drawn = cityLookTint(slot, hex, source, look, white, brickLift);
+    return capModelBrick(modelWallFloorOn() ? modelWallTint(drawn, hex) : drawn, hex);
+  }
   // Sunny look: a measured wall is first brought from its crop's white point to a sunlit white (look/sunny.ts);
   // painted stone and glass keep their own rules.
   if (isMeasuredTint(slot, source)) return cityTint(slot, sceneSlotHex(slot, hex, source, look, white), source);
+  if (slot === 'brick' || slot === 'accent') hex = fitStockBrick(hex);
   const rgb = hexToRgb(hex), [h, s, l] = rgbToHsl(rgb);
   if (slot === 'slate' && isRedRoof(h, s)) return cityTint('roofTile', hex);
   // brickLift v2 (look/brickLift.ts), asked for by the generic building tiles only (writeTile.ts appendBuckets; recipes and landmarks keep
@@ -320,7 +326,10 @@ export function slotTintBytes(slot: MaterialSlot, hex: string, source?: TintSour
   const tint = cityLookTint(slot, hex, source, look, white, brickLift, modelWall);
   // Since the re-level (2026-10-30) the city look's chunks take the sunny wall exposure (litFacadeWallGain), so an
   // unrecorded GLB's brick takes it too, as in the default look (#73): `photoMatchedWallTint` with no exposure record.
-  const [r, g, b] = hexToRgb(photoMatchedWallTint(slot, tint, exposure ?? null, source, look));
+  const gained = photoMatchedWallTint(slot, tint, exposure ?? null, source, look);
+  // The cap comes last (2026-12-22): a chunk's gain multiplies the capped colour, and its measured walls had no cap at all, so
+  // brown rows drew orange (Nassaukade 145). A measured wall is held to it too: no photo of a brick wall shows more.
+  const [r, g, b] = hexToRgb(modelWall && (slot === 'brick' || slot === 'accent') ? capModelBrick(gained, hex, undefined, true) : gained);
   return [r, g, b, 255];
 }
 
@@ -1244,7 +1253,7 @@ export interface CityLook {
    * landmark materials take the slot their name and colour say). Returns the
    * number of meshes changed.
    */
-  dress(root: any, options: { lit: boolean; infer?: boolean; year?: number | null; wallExposure?: WallExposure | null }): number;
+  dress(root: any, options: { lit: boolean; infer?: boolean; year?: number | null; wallExposure?: WallExposure | null; /** stockBrickRead.ts */ readBrick?: ReadBrick | null }): number;
   /** The same mesh's material with the highlight on or off. */
   highlighted(material: any, on: boolean): any;
   /** The same mesh's material desaturated (style c's neighbours) or not. */
@@ -1309,19 +1318,22 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
     uniforms,
     ready,
     material,
-    dress(root, { lit, infer = false, year = null, wallExposure = null }) {
+    dress(root, { lit, infer = false, year = null, wallExposure = null, readBrick = null }) {
       let changed = 0;
       root.traverse((o: any) => {
         if (!o.isMesh || Array.isArray(o.material) || o.material?.userData?.cityLook) return;
         const found = slotForMaterial(o.material, infer);
         if (!found) return;
+        const isWall = found.slot === 'brick' || found.slot === 'accent', house = isWall ? readHouseWall(found.tint, readBrick) : null;
+        if (house) Object.assign(found, { tint: house, source: null, white: null });
+        else if (!found.source && isWall) found.tint = readStockBrick(found.tint, readBrick);
         let geometry = o.geometry;
         if (!geometry?.getAttribute('position')) return;
         const hasUv = !!geometry.getAttribute('uv');
         if (!hasUv && !geometry.getAttribute('normal')) geometry.computeVertexNormals();
         // Variants: the BAG year picks the brick; an inferred white material takes the smooth render.
         const hints: SlotVariantHints = { year, white: found.inferred && isWhiteWord(o.material.name), source: found.source,
-          ...(found.white ? { whitePoint: found.white } : {}), ...(wallExposure ? { exposure: wallExposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
+          ...(found.white ? { whitePoint: found.white } : {}), ...(wallExposure && !house ? { exposure: wallExposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
         if (!setSlotAttributes(THREE, geometry, found.slot, found.tint, hints)) {
           // A geometry shared with another material: give this mesh its own attributes.
           geometry = o.geometry = geometry.clone();

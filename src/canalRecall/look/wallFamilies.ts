@@ -18,7 +18,9 @@
  *    luminance), unless it is a house-row member (the series keeps one wall).
  * Pure: no DOM. The tables are JSON so the survey can rewrite them.
  */
+import { prewarWall } from './prewarWalls.js';
 import TABLE from './wall-families.json' with { type: 'json' };
+import { wallFitOn } from './wallFit.ts';
 import { labToRgb, rgbToLab } from './brickTone.js';
 import { paintedFrontWall } from './paintedFrontsWall.ts';
 
@@ -183,6 +185,14 @@ export function familyDraw(seed: string, year: number | null, archetype: string,
   const list = family ? t.swatches[family] : undefined;
   if (!family || !list?.length) return null;
   return { hex: list[Math.floor(hash(seed, 'swatch:') * list.length)], family, painted: PAINTED_FAMILIES.has(family), source: 'family' };
+}
+/** The brick an eye read off the row's street photo (look/prewarWalls.ts): the family as read, the row's swatch or the seed's. */
+export function readPandWall(id: string, seed: string, t: WallFamilyTable = T): FamilyDraw | null {
+  const read = prewarWall(id), list = read ? t.swatches[read.family] : undefined;
+  if (!read || !list?.length) return null;
+  const at = read.swatch ?? Math.floor(mixedHash01(seed, 'swatch:') * list.length);
+  // 'run-family': a swatch, so it takes the same tone correction as a drawn one (bayLook.ts).
+  return { hex: list[at % list.length], family: read.family, painted: false, source: 'run-family' };
 }
 /** A pand's own measured wall (16-digit BAG id, with or without the NL.IMBAG.Pand. prefix), or null. */
 export function measuredPandWall(id: string, t: WallFamilyTable = T): FamilyDraw | null {
@@ -393,7 +403,15 @@ export function wallFamilyFor(seed: string, pandId: string | null, year: number 
   const paint = paintedFrontWall(pandId);
   if (paint) return paint;
   const own = pandId ? measuredPandWall(pandId) : null;
-  if (!run || !wallRunsOn()) return own ?? familyDraw(seed, year, archetype, at);
+  const read = !own && pandId ? readPandWall(pandId, run ?? seed) : null;
+  // Ahead of the run's measured wall: on read homes that calls red fronts red 40 % of the time (2026-12-22).
+  if (read) return read;
+  if (!wallRunsOn()) return own ?? familyDraw(seed, year, archetype, at);
+  if (!run) {
+    // The refit (look/wallFit.ts): a house in no run draws like a run of one. Its own draw hashed the id twice without
+    // mixing, so neighbours with consecutive ids all landed on one swatch, the palest buff: whole canal rows stood peach.
+    return own ?? (wallFitOn() ? runFamilyDraw(seed, year, archetype, at) : null) ?? familyDraw(seed, year, archetype, at);
+  }
   const measured = runValue ? runMeasuredWall(runValue) : null;
   if (measured) return measured;
   if (own && (!own.painted || TRUST_LONE_PAINT_IN_RUN)) return own;
