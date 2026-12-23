@@ -1,7 +1,7 @@
 [
  {
   "slug": "apollobuurt",
-  "buildings": 23,
+  "buildings": 10,
   "kits": 0,
   "facts": 25,
   "origins": 64,
@@ -63,7 +63,7 @@
  },
  {
   "slug": "chassebuurt",
-  "buildings": 28,
+  "buildings": 11,
   "kits": 0,
   "facts": 29,
   "origins": 40,
@@ -85,7 +85,7 @@
  },
  {
   "slug": "da-costabuurt",
-  "buildings": 42,
+  "buildings": 38,
   "kits": 0,
   "facts": 15,
   "origins": 22,
@@ -96,7 +96,7 @@
  },
  {
   "slug": "de-baarsjes",
-  "buildings": 53,
+  "buildings": 36,
   "kits": 710,
   "facts": 31,
   "origins": 87,
@@ -107,7 +107,7 @@
  },
  {
   "slug": "de-pijp",
-  "buildings": 95,
+  "buildings": 78,
   "kits": 0,
   "facts": 38,
   "origins": 94,
@@ -204,7 +204,7 @@
  },
  {
   "slug": "helmersbuurt",
-  "buildings": 36,
+  "buildings": 26,
   "kits": 0,
   "facts": 12,
   "origins": 26,
@@ -288,7 +288,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 62,
+  "buildings": 47,
   "kits": 0,
   "facts": 96,
   "origins": 140,
@@ -360,7 +360,7 @@
  },
  {
   "slug": "landlust",
-  "buildings": 54,
+  "buildings": 45,
   "kits": 0,
   "facts": 17,
   "origins": 56,
@@ -450,7 +450,7 @@
  },
  {
   "slug": "nieuwe-pijp",
-  "buildings": 18,
+  "buildings": 15,
   "kits": 0,
   "facts": 16,
   "origins": 36,
@@ -531,7 +531,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 131,
+  "buildings": 118,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -542,7 +542,7 @@
  },
  {
   "slug": "oude-pijp",
-  "buildings": 53,
+  "buildings": 39,
   "kits": 0,
   "facts": 26,
   "origins": 33,
@@ -564,7 +564,7 @@
  },
  {
   "slug": "overtoomse-sluis",
-  "buildings": 16,
+  "buildings": 3,
   "kits": 0,
   "facts": 15,
   "origins": 25,
@@ -702,7 +702,7 @@
  },
  {
   "slug": "spaarndammerbuurt",
-  "buildings": 41,
+  "buildings": 27,
   "kits": 0,
   "facts": 14,
   "origins": 35,
@@ -878,7 +878,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 35,
+  "buildings": 29,
   "kits": 0,
   "facts": 63,
   "origins": 42,

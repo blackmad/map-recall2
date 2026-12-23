@@ -149,9 +149,10 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
+  'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
-  // De Clercqstraat rows (2026-12-22): fifteen plain fronts of one street; three to ten pands each, 19 to 33 KB at the default caps
   // Admiraal de Ruijterweg, the same kind of row
   'adr-111-125': 320, 'adr-118-132': 320, 'adr-127-137': 320, 'adr-134-146': 320, 'adr-139-149': 320, 'adr-151-161': 320,
   'adr-167-177': 320, 'adr-168-178': 320, 'adr-179-189': 320, 'adr-29-43': 320, 'adr-45-55': 320, 'adr-57-63': 320,
@@ -181,9 +182,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'dac-83-87': 320, 'dac-91-95': 320,
   'adr-85-91': 320, 'adr-154-160': 320, 'adr-221-227': 320, 'adr-251-261': 320, 'adr-263-271': 320, 'adr-275-281': 320,
   'adr-262-268': 320, 'adr-385-389': 320,
-  'clercq-95-109': 420, 'clercq-79-93': 420, 'clercq-111-129': 420, 'clercq-52-66': 420, 'clercq-68-82': 420, 'clercq-84-94': 420,
-  'clercq-96-108': 420, 'clercq-110-122': 420, 'clercq-126-136': 420, 'clercq-42-50': 420, 'clercq-59-77': 420, 'clercq-29-41': 420,
-  'clercq-43-51': 420, 'clercq-17-27': 420, 'clercq-1-15': 420,
+  // De Clercqstraat rows (2026-12-22): fifteen plain fronts of one street; three to ten pands each, 19 to 33 KB at the default caps
+  // Two older models at the default cap (33 to 35 KB) kept the set over its budget
+  'da-costakade-146': 600, 'sarphati-plaza': 600,
+  'clercq-24-40': 320, 'clercq-95-109': 320, 'clercq-79-93': 320, 'clercq-111-129': 320, 'clercq-52-66': 320, 'clercq-68-82': 320, 'clercq-84-94': 320,
+  'clercq-96-108': 320, 'clercq-110-122': 320, 'clercq-126-136': 320, 'clercq-42-50': 320, 'clercq-59-77': 320, 'clercq-29-41': 320,
+  'clercq-43-51': 320, 'clercq-17-27': 320, 'clercq-1-15': 320,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles

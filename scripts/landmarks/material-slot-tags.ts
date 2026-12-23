@@ -1008,6 +1008,78 @@ const GULDEN_NIGELLE: Readonly<Record<string, SlotTag>> = {
 };
 
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
+  // Esso on the Marnixstraat: a sheet-metal building, so nearly every palette name is paint.
+  'esso-marnixstraat': {
+    stone: {slot: 'paint', measured: '#eceeea', why: 'the white sheet-metal fascia, columns and wall panels'},
+    red: {slot: 'paint', measured: '#d8323a', why: 'the red Esso band, letters and boards'},
+    slate: {slot: 'paint', measured: '#56636f', why: 'the blue-grey steel columns and roof edge of the pavilion'},
+    copper: {slot: 'paint', measured: '#5c6468', why: 'the grey-painted panels and hoses'},
+    concrete: {slot: 'paint', measured: '#c6cac9', why: 'the aluminium pump housings and lights'},
+    bronze: {slot: 'stone', measured: '#a9a69c', why: 'concrete pump islands and flat roof gravel'},
+    blue: {slot: 'paint', measured: '#1d57b0', why: 'the blue pump skirts and price board'},
+    greyBrick: {slot: 'stone', measured: '#4a3f3c', why: 'the dark glazed wall tiles'},
+    pink: {slot: 'paint', measured: '#e79ab6', why: 'posters'},
+    ochre: {slot: 'paint', measured: '#f0703a', why: 'pump adverts and price digits'},
+    green: {slot: 'paint', measured: '#6fae3a', why: 'the dot in the GO sign'},
+    dark: {slot: 'paint', measured: '#24272a', why: 'black boards, keys and steel'},
+  },
+  // Read by eye off each model's street photo, 2026-12-22 (building triage, 'wrong colour'): walls drawn in a palette's
+  // stock paint or in a guessed orange-red. Het Veem's whole front was the palette's gold paint (note 707193ab).
+  'het-veem': {
+    gold: {slot: 'brick', measured: '#998b76', why: 'palette name only: the buff brick of the walls, towers and gables (2025 street side, 2020 canal side), not gold'},
+    brick: {slot: 'brick', measured: '#6b574c', why: 'the brown brick bands and plinth'},
+    red: {slot: 'door', measured: '#6e3531', why: 'palette name only: the oxblood loading doors'},
+  },
+  ketelhuis: {
+    gold: {slot: 'stone', measured: '#c9b594', why: 'palette name only: the pale arches, bands and window frames, not gold'},
+  },
+  'tobacco-theater': {
+    gold: {slot: 'stone', measured: '#c9c3b4', why: 'palette name only: the pale stone pilasters beside the door, not gold'},
+    red: {slot: 'door', measured: '#6b3a2a', why: 'the varnished wooden doors'},
+  },
+  occii: {
+    gold: {slot: 'paint', measured: '#8a5c3a', why: 'palette name only: the varnished timber of the gable, not gold'},
+    red: {slot: 'paint', measured: '#83503a', why: 'palette name only: the red-brown boarded doors and gable field, not brick'},
+  },
+  'centrale-markthal': {
+    ochre: {slot: 'brick', measured: '#6e5349', why: 'palette name only: the dark red-brown brick of the hall, not ochre'},
+  },
+  'hollandsche-manege': {
+    brick: {slot: 'brick', measured: '#7c6657', why: 'the grey-brown brick of the gable'},
+  },
+  'theo-thijssen-museum': {
+    brick: {slot: 'brick', measured: '#7f6a5c', why: 'the grey-brown brick'},
+  },
+  vondelkerk: {
+    brick: {slot: 'brick', measured: '#80685a', why: 'the brown-grey brick'},
+    greyBrick: {slot: 'brick', measured: '#65524a', why: 'the darker brick bands'},
+  },
+  muiderkerk: {
+    red: {slot: 'brick', measured: '#84695c', why: 'palette name only: the brown-grey brick of the tower'},
+  },
+  'ronde-lutherse-kerk': {
+    brick: {slot: 'brick', measured: '#866656', why: 'the brown brick of the round church'},
+  },
+  'ndsm-warehouse-complex': {
+    greyBrick: {slot: 'brick', measured: '#7d5b50', why: 'palette name only: the red-brown brick of the hall'},
+    blue: {slot: 'paint', measured: '#4f93c4', why: 'the light blue doors and panels'},
+  },
+  'beest-het-lab': {
+    greyBrick: {slot: 'brick', measured: '#7c5d50', why: 'palette name only: the red-brown brick ground storey'},
+  },
+  'reinwardt-academie': {
+    brick: {slot: 'brick', measured: '#7f6356', why: 'the brown brick of the school'},
+    greyBrick: {slot: 'brick', measured: '#7a675c', why: 'the grey-brown side wall'},
+  },
+  oudemanhuispoort: {
+    brick: {slot: 'brick', measured: '#7c665b', why: 'the grey-brown brick of the corner house'},
+    greyBrick: {slot: 'brick', measured: '#75615a', why: 'the grey-brown brick of the corner house'},
+  },
+  'zaal-100': {
+    brick: {slot: 'brick', measured: '#b0917a', why: 'the light brick of the school front'},
+    red: {slot: 'brick', measured: '#a98870', why: 'palette name only: the light brick piers and arches'},
+    ochre: {slot: 'brick', measured: '#cdb06a', why: 'the yellow glazed brick bands'},
+  },
 
   // RAI rework (feedback 2a71d5b3 / 089363e3, 2026-12-18): the hall roofs were `greyBrick` and drew the city's brick texture
   // over 300 m of flat roof (the "speckled brick wing"); they are `slate` now, tagged bitumen. Panoramas around the complex
@@ -4031,6 +4103,74 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     copper: {slot: 'slate', measured: '#55575a', why: 'grey tiled saddle roofs'},
     slate: {slot: 'bitumen', measured: '#47494c', why: 'flat bitumen roofs'},
     glass: {slot: 'glass', why: 'sash glazing'},
+  },
+  stadsschouwburg: {
+    brick: {slot: 'brick', measured: '#a95c47', why: 'orange-red brick of the 1894 fronts (2025 sunlit crops)'},
+    ochre: {slot: 'brick', measured: '#d3a567', why: 'palette name only: the yellow brick pilasters and window surrounds'},
+    red: {slot: 'brick', measured: '#9c4d3b', why: 'palette name only: the moulded red brick arches and the stage house'},
+    greyBrick: {slot: 'brick', measured: '#8d6b62', why: 'palette name only: purple-brown brick of the former fire station'},
+    stone: {slot: 'stone', measured: '#d9cfb9', why: 'light sandstone bands, balustrades, columns and statuary'},
+    white: {slot: 'paint', measured: '#eee9dc', why: 'cream-white ironwork, dormers, door surrounds and the foyer edge'},
+    concrete: {slot: 'stone', measured: '#8f979a', why: 'palette name only: grey-blue stone plinth and string course'},
+    slate: {slot: 'slate', measured: '#59636d', why: 'the slate roofs'},
+    copper: {slot: 'paint', measured: '#5b3d40', why: 'palette name only: the dark maroon ribbed metal of the Rabozaal'},
+    frame: {slot: 'frame', measured: '#ece5d2', why: 'cream window frames'},
+    dark: {slot: 'frame', measured: '#2e3638', why: 'dark window frames and iron balconies'},
+    green: {slot: 'door', measured: '#2f4a42', why: 'dark green doors and column bases'},
+    bronze: {slot: 'door', measured: '#22322d', why: 'palette name only: the joints of the green doors'},
+    glass: {slot: 'glass', why: 'window glass'},
+    canopyGlass: {slot: 'paint', measured: '#3f9c86', why: 'palette name only: the green programme posters beside the entrance'},
+    gold: {slot: 'paint', measured: '#4d565c', why: 'palette name only: the dark grey fascia of the entrance canopy'},
+  },
+  'carrousel-casino': {
+    stone: {slot: 'stone', measured: '#e3dbc9', why: 'cream glazed tiles of the flanks and the slim columns'},
+    concrete: {slot: 'stucco', measured: '#d3c5a0', why: 'yellower cream plaster of the canopy and cornice'},
+    glass: {slot: 'paint', measured: '#1d1f26', why: 'black glass of the tall bays: tinted, so it never shows the bright reflection of the glass slot'},
+    glassShop: {slot: 'glass', why: 'palette name only: the clearer panes at the top of the bays'},
+    gold: {slot: 'paint', measured: '#b9923f', why: 'brass frames, rods, badges and sign letters'},
+    red: {slot: 'paint', measured: '#e8452f', why: 'red lamps, neon letters and lines'},
+    green: {slot: 'paint', measured: '#24262a', why: 'palette name only: black plinth, canopy trim and sign'},
+    slate: {slot: 'bitumen', measured: '#6b6a66', why: 'flat roofs'},
+    brick: {slot: 'brick', measured: '#b08558', why: 'yellow brick walls behind the front and on the alley'},
+  },
+  'de-beurs-van-berlage': {
+    greyBrick: {slot: 'brick', measured: '#67402f', why: 'palette name only: the darker moulded brick of the arches'},
+    pink: {slot: 'paint', measured: '#b8492f', why: 'palette name only: orange-red ironwork before the arched doors and windows, the red ring of the clock'},
+    green: {slot: 'paint', measured: '#262b2d', why: 'palette name only: cast iron of the two great lanterns and the café tables'},
+    bronze: {slot: 'door', measured: '#7a3c26', why: 'palette name only: red-brown wooden doors inside the porches'},
+    ochre: {slot: 'paint', measured: '#a8743f', why: 'palette name only: wooden chairs and table tops, patches of the festival banner'},
+    gold: {slot: 'paint', measured: '#d9b24c', why: 'clock numerals and corners, letters, patches of the festival banner'},
+    blue: {slot: 'paint', measured: '#3f5f9a', why: 'blue wall anchors and the ground of the festival banner'},
+  },
+  'de-papegaai': {
+    brick: {slot: 'brick', measured: '#8f5f4c', why: 'brown brick at the shoulders of the front and round the hidden hall'},
+    stone: {slot: 'stone', measured: '#a9a9a4', why: 'blue-grey sandstone of the neo-gothic front'},
+    concrete: {slot: 'stone', measured: '#83847f', why: 'palette name only: the shaded backs of niches and blind panels'},
+    white: {slot: 'stone', measured: '#c3c3bd', why: 'palette name only: the pale stone of Saint Joseph'},
+    glass: {slot: 'glass', why: 'leaded church glass'},
+    dark: {slot: 'frame', measured: '#33302d', why: 'wrought hinges, door joints and lead lines'},
+    bronze: {slot: 'door', measured: '#7a3f2f', why: 'palette name only: red-brown oak entrance doors'},
+    gold: {slot: 'accent', measured: '#d6a53c', why: 'yellow glass, the shield, the beak'},
+    blue: {slot: 'accent', measured: '#3d63a8', why: 'blue field of the shield window'},
+    green: {slot: 'accent', measured: '#7c8c70', why: 'the parrot, a little greener than its weathered stone'},
+    slate: {slot: 'slate', measured: '#5a626b', why: 'roofs'},
+  },
+  paradiso: {
+    brick: {slot: 'brick', measured: '#8c6653', why: 'warm brown brick of all fronts (2025 sunlit and 2024 overcast crops)'},
+    ochre: {slot: 'brick', measured: '#c9925c', why: 'palette name only: the orange-yellow brick dressings round every opening'},
+    red: {slot: 'brick', measured: '#8a4a3a', why: 'palette name only: the darker red moulded brick of hoods and friezes'},
+    stone: {slot: 'stone', measured: '#c3bca9', why: 'the stone portal and string courses'},
+    white: {slot: 'stucco', measured: '#e6e0d0', why: 'white cornices, corbels, keystones and the clock face'},
+    concrete: {slot: 'stone', measured: '#8f918e', why: 'palette name only: grey stone plinth and steps'},
+    bronze: {slot: 'door', measured: '#9a5f36', why: 'palette name only: varnished oak doors'},
+    slate: {slot: 'slate', measured: '#5f666b', why: 'the slate and zinc roofs'},
+    greyBrick: {slot: 'paint', measured: '#5b6164', why: 'palette name only: grey steel cladding of the side annex and the roof ventilators'},
+    dark: {slot: 'paint', measured: '#2f3638', why: 'dark window frames and steelwork'},
+    copper: {slot: 'paint', measured: '#3d4649', why: 'palette name only: the painted steel of the side veranda'},
+    glass: {slot: 'glass', why: 'leaded glazing'},
+    pink: {slot: 'accent', measured: '#d65a9b', why: 'programme posters'},
+    blue: {slot: 'accent', measured: '#3f6fae', why: 'programme posters'},
+    green: {slot: 'accent', measured: '#3f8f63', why: 'programme posters'},
   },
   'raadhuisstraat-38-50': {
     brick: {slot: 'brick', measured: '#684d3c', why: 'brown brick of \'t Binnenhuis, Raadhuisstraat 46-50'},

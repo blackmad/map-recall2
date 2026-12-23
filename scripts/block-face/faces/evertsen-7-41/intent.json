@@ -989,6 +989,7 @@
  "continuity": {
   "streetLevel": "shared",
   "partyClip": true,
+  "level": [{"pands": ["0363100012147692", "0363100012128604", "0363100012120124", "0363100012150064"], "evidence": "AHN surface model: the corner group 35-41 has its roofs at 16.45-16.5 m over a pavement that climbs 0.55 m"}],
   "corniceGroups": [
    {
     "pands": [

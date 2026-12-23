@@ -10,6 +10,7 @@ import path from 'node:path';
 import { allowIdsFor, recipeInstallPlan, BATCH_BUDGET_MS, blockFaceFactsFor, cellsOfTiles, coversDelta, defaultBatchName, describeViolation, classifyExtras, diffTiles, formatExtraTable, mergeRecipeIntent, MIN_BLANK_WALL_M, suppressionViolations, withHold, type AuditWall, type ClassifiedExtra, type PandDiff, type SuppressionAudit, type TileFile } from '../../src/canalRecall/houseSpec/publishPlan.ts';
 import { describeStaged, parseStaged, type StagedSpec } from '../../src/canalRecall/houseSpec/staged.ts';
 import { pandIdsIn } from '../../src/canalRecall/houseSpec/allow.ts';
+import { tilesAround } from '../world/spot.ts';
 import { changedCoversTiles } from '../../src/canalRecall/world/tileCovers.ts';
 
 export const HELP = `house:publish: publish the staged HouseSpecs as one batch (the integrator's command; lanes stop at house:stage).
@@ -31,8 +32,7 @@ export const HELP = `house:publish: publish the staged HouseSpecs as one batch (
                            extraRecords); only unexplained refuses the batch, with the classified table printed.
   --world-out <dir>        the world:compile staging directory (default artifacts/world/staging); needs a previous
                            index.json there for --changed
-  --full-bake              when the shell code changed since that compile (world:compile --shell --changed refuses), run a full
-                           world:compile --shell instead of stopping
+  --full-bake              accepted and ignored: a compile bakes every shell by itself when the mesh code changed
   --goldens                run the four goldens even for a generic-route-only batch (default: only when a spec has route recipe)
   --archive <dir>          the map-recall2-source-data checkout (default $MAP_RECALL_SOURCE_DATA): specs + receipts are copied
                            to <dir>/house-specs/<batch>/ (the integrator commits and pushes that worktree)
@@ -173,26 +173,26 @@ export function auditViaScript(run: Run): SuppressionAudit {
   };
 }
 
-/** world:compile --changed --shell into `out` (a full --shell bake when there is no index yet, or when the shell code changed
- *  and `fullBake` is set), then checks that every cell/shell/far file that differs from the previous index belongs to a cell of
- *  a touched tile or of a tile whose covers slice moved. Throws with the log tail on any failure. */
-function compileTouched(run: Run, out: string, env: NodeJS.ProcessEnv, touchedTiles: readonly string[], fullBake: boolean): { changed: string[]; full: boolean; note: string } {
+/** world:compile --changed --shell into `out`, which bakes only the shells whose inputs moved (scripts/world/units.ts; all of
+ *  them when the mesh code changed since that compile or there is none, reported as a full bake), then checks that every file
+ *  that differs from the previous index belongs to a touched tile or one whose covers slice moved: a cell file to that tile's
+ *  own cells, a shell to those or the next tiles' (a building's windows and party walls follow its neighbours). Throws with
+ *  the log tail on any failure. */
+function compileTouched(run: Run, out: string, env: NodeJS.ProcessEnv, touchedTiles: readonly string[]): { changed: string[]; full: boolean; note: string } {
   const before = existsSync(path.join(out, 'index.json')) ? readJson(path.join(out, 'index.json')) : null;
-  const compile = (changed: boolean) => run.sh('compile', { cmd: NODE, args: ['--max-old-space-size=12000', '--import', 'tsx', 'scripts/world/compile.ts', ...(changed && before ? ['--changed'] : []), '--shell', `--out=${out}`] }, env);
-  let r = compile(true), full = !before;
-  if (r.code !== 0 && /--shell --changed: the shell code changed/.test(r.tail)) {
-    if (!fullBake) throw Error(`the shell code changed since the last compile; run: npm run world:compile -- --shell   (or pass --full-bake)\n${r.tail}`);
-    r = compile(false); full = true;
-  }
+  const bakeCode = (): string | undefined => existsSync(path.join(out, 'report.json')) ? readJson(path.join(out, 'report.json')).shells?.bakeCode : undefined;
+  const codeBefore = bakeCode();
+  const r = run.sh('compile', { cmd: NODE, args: ['--max-old-space-size=12000', '--import', 'tsx', 'scripts/world/compile.ts', ...(before ? ['--changed'] : []), '--shell', `--out=${out}`] }, env);
   if (r.code !== 0) throw Error(`world:compile exited ${r.code}; log ${rel(run.log('compile'))}\n${r.tail}`);
-  const after = readJson(path.join(out, 'index.json'));
+  const after = readJson(path.join(out, 'index.json')), full = !before || bakeCode() !== codeBefore;
   const files = (e: any) => ({ cell: e?.sha256, shell: e?.shell?.sha256, far: e?.far?.sha256 });
   const changed = Object.keys(after.cells).filter(k => JSON.stringify(files(after.cells[k])) !== JSON.stringify(files(before?.cells?.[k]))).sort();
   if (before && !full) {
     const coversTiles = changedCoversTiles(Object.keys(after.tileCovers ?? {}), before.tileCovers, new Map(Object.entries(after.tileCovers ?? {})));
-    const expected = new Set(cellsOfTiles({ ...before.tileCells, ...after.tileCells }, [...touchedTiles, ...coversTiles]));
-    const outside = changed.filter(k => !expected.has(k));
-    if (outside.length) throw Error(`${outside.length} cells changed outside the touched tiles' cells (${outside.slice(0, 10).join(' ')}); expected only ${expected.size} cells`);
+    const tiles = [...touchedTiles, ...coversTiles], tileCells = { ...before.tileCells, ...after.tileCells };
+    const own = new Set(cellsOfTiles(tileCells, tiles)), near = new Set(cellsOfTiles(tileCells, [...tilesAround(tiles)]));
+    const outside = changed.filter(k => !(after.cells[k]?.sha256 === before.cells?.[k]?.sha256 ? near : own).has(k));
+    if (outside.length) throw Error(`${outside.length} cells changed outside the touched tiles' cells (${outside.slice(0, 10).join(' ')}); expected only ${own.size} cells and the shells of ${near.size}`);
   }
   return { changed, full, note: `${full ? 'FULL bake, ' : ''}${changed.length} cell/shell/far files changed of ${Object.keys(after.cells).length} cells${changed.length ? `: ${changed.slice(0, 40).join(' ')}${changed.length > 40 ? ' ...' : ''}` : ''}` };
 }
@@ -274,7 +274,7 @@ async function main(args: string[]): Promise<number> {
     cpSync(worldOut, scratch, { recursive: true });
     const idsCache = `${worldOut.replace(/\/$/, '')}.tile-ids.json`;
     if (existsSync(idsCache)) cpSync(idsCache, `${scratch}.tile-ids.json`);
-    await run.step('compile', () => ({ value: null, note: compileTouched(run, scratch, { HOUSE_SPECS_DIR: 'staging/house-specs' }, merged.diff.touchedTiles, args.includes('--full-bake')).note }));
+    await run.step('compile', () => ({ value: null, note: compileTouched(run, scratch, { HOUSE_SPECS_DIR: 'staging/house-specs' }, merged.diff.touchedTiles).note }));
     console.log(`\nscratch output: ${rel(scratch)} (delete it when done)`);
   }
   if (dry) {
@@ -337,7 +337,7 @@ async function main(args: string[]): Promise<number> {
 
   // ---- 4 compile: touched cells only ---------------------------------------------------------------------------------
   const cellsChanged = await run.step('compile', () => {
-    const r = compileTouched(run, worldOut, {}, merged.diff.touchedTiles, args.includes('--full-bake'));
+    const r = compileTouched(run, worldOut, {}, merged.diff.touchedTiles);
     return { value: r.changed, note: r.note };
   });
 
@@ -409,7 +409,7 @@ async function main(args: string[]): Promise<number> {
   const generic = merged.staged.filter(s => (s.spec.route ?? 'generic') === 'generic').length;
   console.log(`\n=== ${batch} published in ${(wallMs / 60000).toFixed(1)} min (budget ${BATCH_BUDGET_MS / 60000}) -> ${rel(path.join(PUBLISHED, `${batch}.json`))}`);
   console.log(`\nIntegrator, next:
-  1. copy the compiled world: for d in cells shells far; do rsync -a --delete ${rel(worldOut)}/$d/ public/data/extracts/amsterdam/world-v1/$d/; done; cp ${rel(worldOut)}/{index.json,tiles.json,strings.bin} public/data/extracts/amsterdam/world-v1/
+  1. copy the compiled world: for d in cells shells far; do rsync -a --delete ${rel(worldOut)}/$d/ public/data/extracts/amsterdam/world-v1/$d/; done; cp ${rel(worldOut)}/{index.json,tiles.json,strings.bin,units.json,report.json} public/data/extracts/amsterdam/world-v1/
   2. npm run world:verify -- --dir=${rel(worldOut)}   (globalFresh true, 0 stale, 0 differing), then npm run test:world-format
   3. covers.json${delta.added.length || delta.moved.length || delta.removed.length ? ' changed: rebuild the covers-dependent bundles/stamps your round needs, re-publish landmark cards if an extract regenerated' : ' unchanged'}
   4. commit scripts/house-specs/specs/*.json, the published extract (public/data/extracts/amsterdam/house-specs), world-v1${recipePands.length ? ', houses/*, ordinary-buildings GLBs + catalogue, covers.json, goldens' : ''}

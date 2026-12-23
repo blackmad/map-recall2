@@ -5,7 +5,478 @@
     {
       "name": "Damrak front",
       "bearing": 307.5,
-      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg"
+      "photo": "artifacts/landmark-lanes/de-beurs-van-berlage/ref-a.jpg",
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-16_06-42-40_01867 (Damrak, looking south): the porch bay beside the tower has its own window sizes (a tall three-light window, narrow single lights) and a door under its lower arch; the bays north of it are regular",
+          "openings": [
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "basement light",
+              "w": 0.75
+            },
+            {
+              "kind": "street door under the porch",
+              "w": 1.5
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-16_06-42-40_01867 (Damrak, looking south): the porch bay beside the tower has its own window sizes (a tall three-light window, narrow single lights) and a door under its lower arch; the bays north of it are regular",
+          "openings": [
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "single light of the porch bay",
+              "w": 0.4
+            },
+            {
+              "kind": "single light of the porch bay",
+              "w": 0.4
+            },
+            {
+              "kind": "single light of the porch bay",
+              "w": 0.4
+            }
+          ]
+        },
+        {
+          "row": 5,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-06-16_06-42-40_01867 (Damrak, looking south): the porch bay beside the tower has its own window sizes (a tall three-light window, narrow single lights) and a door under its lower arch; the bays north of it are regular",
+          "openings": [
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "bay window",
+              "w": 1.75
+            },
+            {
+              "kind": "three-light window of the porch bay",
+              "w": 1.3
+            },
+            {
+              "kind": "three-light window of the porch bay",
+              "w": 0.6
+            },
+            {
+              "kind": "single light of the porch bay",
+              "w": 0.4
+            },
+            {
+              "kind": "single light of the porch bay",
+              "w": 0.4
+            },
+            {
+              "kind": "single light of the porch bay",
+              "w": 0.4
+            }
+          ]
+        }
+      ]
     },
     {
       "name": "water side",
