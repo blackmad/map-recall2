@@ -693,9 +693,9 @@
   "lod2": {
    "sourceHash": "cae6b0ff0ef010ff",
    "buildVersion": 6,
-   "bytes": 16336,
-   "triangles": 560,
-   "cap": 560
+   "bytes": 15236,
+   "triangles": 459,
+   "cap": 460
   }
  },
  "stedelijk-museum": {
@@ -896,9 +896,9 @@
   "lod2": {
    "sourceHash": "087112ae4ed0da9d",
    "buildVersion": 6,
-   "bytes": 12944,
-   "triangles": 359,
-   "cap": 430
+   "bytes": 9816,
+   "triangles": 218,
+   "cap": 340
   }
  },
  "moco-museum": {
@@ -1566,10 +1566,10 @@
   "lod2": {
    "sourceHash": "3da93adacec77185",
    "buildVersion": 6,
-   "bytes": 59476,
-   "triangles": 2976,
+   "bytes": 10620,
+   "triangles": 266,
    "lod1SourceHash": "3da93adacec77185",
-   "cap": 330
+   "cap": 220
   }
  },
  "haarlemmermeerstation": {
@@ -2254,9 +2254,9 @@
   "lod2": {
    "sourceHash": "3da9d2951506d316",
    "buildVersion": 6,
-   "bytes": 12136,
-   "triangles": 430,
-   "cap": 430
+   "bytes": 10360,
+   "triangles": 334,
+   "cap": 340
   }
  },
  "sint-agneskerk": {
