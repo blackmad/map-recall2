@@ -2,7 +2,7 @@
  * Westerkerk and Westertoren, Prinsengracht 279-281 (Hendrick de Keyser, 1620-1631, tower 1638).
  *
  * Plan: OSM building parts and the BAG outline with its buttress piers (westerkerk-footprints.json). Heights above the pavement from
- * 3DBAG LoD2.2: aisle cornice 13.9 m, lean-to deck 16.5, nave and transept eaves 24.5, ridge 32.3, gable tops 35.3. Tower stages read off
+ * 3DBAG LoD2.2: aisle cornice 13.9 m, lean-to deck 16.5, nave and transept eaves 24.5, ridge 33.5 (35.1 m NAP), gable tops 35.3. Tower stages read off
  * the Bloemstraat panoramas and scaled to the documented 87 m weathercock. Fronts read from Gemeente Amsterdam panoramas (CC BY 4.0):
  * south TMX...001549_pano_0000_000790, 002361_pano_0005_000008/_000016, b_20241216_0911_Track31_Sphere_00098; east
  * TMX...002045_pano_0001_002867/_002859, 001549_pano_0000_000765; north 001549_pano_0000_000745/_000751; tower
@@ -17,7 +17,7 @@ import {upwardRoofPlane} from './house-geometry';
 import {Front, outline, rect, roof, round, type Col, type Hole, type P2} from './masonry-front-kit';
 
 const X0 = -19.5, X1 = 29.1, ZS = 12.9, ZN = -17.1;
-const AISLE = 13.9, DECK = 16.5, EAVE = 24.5, RIDGE = 32.3;
+const AISLE = 13.9, DECK = 16.5, EAVE = 24.5, RIDGE = 33.5;
 /** Nave walls, its east front, and the two transepts (from the outer edge of one buttress pier to the other). */
 const NS = 4.7, NN = -9.2, NE = 30.3, NW = -19.1, TRANSEPTS: P2[] = [[-12.6, -2.6], [11.2, 21.1]];
 /** Centres of the 2 m wide buttress piers along both aisles. */

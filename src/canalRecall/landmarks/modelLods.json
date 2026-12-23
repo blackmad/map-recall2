@@ -585,15 +585,15 @@
   }
  },
  "westerkerk": {
-  "sourceHash": "8c57ba8fc8ac5cd3",
+  "sourceHash": "584d958f6e92749a",
   "buildVersion": 3,
-  "bytes": 241008,
+  "bytes": 240972,
   "triangles": 18005,
   "far": true,
   "lod2": {
-   "sourceHash": "8c57ba8fc8ac5cd3",
+   "sourceHash": "584d958f6e92749a",
    "buildVersion": 6,
-   "bytes": 61288,
+   "bytes": 61240,
    "triangles": 3831,
    "cap": 1100
   }
