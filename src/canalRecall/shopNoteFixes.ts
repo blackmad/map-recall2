@@ -70,6 +70,17 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
       { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
     ] },
+  { note: 'big-stores-20261223d', place: 'Gerrit van der Veenstraat 57 (Beethovenstraat 27-39)', pand: P('012098993'), why: 'Albert Heijn on the Gerrit van der Veenstraat, and Centrale Vishandel, Alexanderhoeve, Holland & Barrett, Pearle and Etos on the Beethovenstraat are lettered on the panoramas of 2025-07-15; opening-hours listings of December 2026 still hold them there (openingstijden.nl, ah.nl). The fish shop is known from the panorama only',
+    row: { template: 'ah', word: '', at: [4.877878, 52.348865] },
+    layout: [
+      { template: 'ah', word: '', s: [4.87807, 52.348853, 4.877693, 52.348876] },
+      { template: 'fishmonger', word: 'CENTRALE VISHANDEL', s: [4.877677, 52.348877, 4.877607, 52.348882] },
+      { template: 'fishmonger', word: 'CENTRALE VISHANDEL', s: [4.877583, 52.348865, 4.877575, 52.348818] },
+      { template: 'cheese', word: 'ALEXANDERHOEVE', s: [4.877573, 52.348807, 4.877565, 52.34876] },
+      { template: 'chemist', word: '@holland-and-barrett', s: [4.877563, 52.348743, 4.877554, 52.34869] },
+      { template: 'optician', word: '@pearle', s: [4.877552, 52.348679, 4.877543, 52.348625] },
+      { template: 'etos', word: '@etos', s: [4.877541, 52.348615, 4.877523, 52.348504] },
+    ] },
   { note: 'big-stores-20261223c', place: 'Bos en Lommerplein 1', pand: P('012095582'), why: 'Dirk van den Broek is lettered over its doors on the west side and on the Bos en Lommerweg on the panoramas of 2025-10-02 and fills the whole ground floor; opening-hours listings of December 2026 still hold it there. Nothing on the photos names Blaauwe Hoofd in this building',
     row: { template: 'dirk', word: '', at: [4.847496, 52.377997] },
     layout: [{ template: 'dirk', word: '', s: [4.84748, 52.378027, 4.847513, 52.377966] }] },

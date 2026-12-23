@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The big shop corner of the Beethovenstraat",
+      "text": "The block with Albert Heijn, Etos, Pearle, Holland & Barrett, the cheese shop and the fish shop now looks like itself: red brick with yellow bands, broad bays of windows, a round oriel on the corner and a wide eave.",
+      "where": [
+        4.87755,
+        52.34868
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-beethovenstraat-corner-before.jpg",
+          "alt": "A plain brown block with the same window everywhere",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-beethovenstraat-corner-after.jpg",
+          "alt": "Red and yellow banded brick with a round oriel and broad window bays",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-beethovenstraat-west-before.jpg",
+          "alt": "A plain brown block over a row of shopfronts",
+          "caption": "Beethovenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-beethovenstraat-west-after.jpg",
+          "alt": "Three broad bays of windows over shops under one canopy",
+          "caption": "Beethovenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Dirk with the round corner",
       "text": "The Dirk van den Broek on the Bos en Lommerplein has its real building: brown brick flats with sunk balconies and a deep eave, and a low hall behind that turns the corner in a curve, with rows of narrow shop windows with a red foot.",
       "where": [

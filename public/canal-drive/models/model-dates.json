@@ -1256,6 +1256,16 @@
       "version": "80f9a50d1ad7d6ab",
       "dateSource": "asset-update"
     },
+    "bos-en-lommerplein-1.lod1": {
+      "updatedAt": "2026-12-23T00:59:02.680Z",
+      "version": "47716c96c195667b",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerplein-1.lod2": {
+      "updatedAt": "2026-12-23T00:59:03.572Z",
+      "version": "23a5b2b04ac84d2b",
+      "dateSource": "asset-update"
+    },
     "bos-en-lommerplein-kantoor": {
       "updatedAt": "2026-12-06T17:54:28.848Z",
       "version": "c088464ab003c4a4",
@@ -3869,6 +3879,11 @@
     "gerrit-rietveld-academie.lod2": {
       "updatedAt": "2026-11-07T14:08:58.152Z",
       "version": "f38330b9c873bc30",
+      "dateSource": "asset-update"
+    },
+    "gerrit-van-der-veenstraat-57": {
+      "updatedAt": "2026-12-23T01:10:12.812Z",
+      "version": "4d149be3f531667c",
       "dateSource": "asset-update"
     },
     "graansilo-korthals-altes": {

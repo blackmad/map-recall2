@@ -12412,5 +12412,19 @@
    "triangles": 500,
    "cap": 500
   }
+ },
+ "gerrit-van-der-veenstraat-57": {
+  "sourceHash": "4d149be3f531667c",
+  "buildVersion": 3,
+  "bytes": 129920,
+  "triangles": 7339,
+  "far": true,
+  "lod2": {
+   "sourceHash": "4d149be3f531667c",
+   "buildVersion": 6,
+   "bytes": 14308,
+   "triangles": 499,
+   "cap": 500
+  }
  }
 }

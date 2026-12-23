@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Gerrit van der Veenstraat 57: the shop block of the Beethovenstraat (2026-12-23)
+
+- **One BAG pand on three streets**: 0363100012098993 (1996), 48 by 44 m: Albert Heijn on the Gerrit van der Veenstraat and five shops on the
+  Beethovenstraat. `gerrit-van-der-veenstraat-57-builder.ts`, about 25,000 triangles.
+- **A bay is a stack of layers**: `layers()` draws brick strips and yellow window floors as faces that meet edge to edge, so nothing lies on top of
+  anything else; the same stack makes the flat bays, their sides and the round oriel.
+- **Etos' windows on the south side are filmed over** on the photos, so they are the building's own, not a second live room.
+- Inferred: the courtyard side, the middle of the roof floors behind their terraces. Pearle's eye mark is left out.
+
 ## Bos en Lommerplein 1: Dirk van den Broek with the round corner (2026-12-23)
 
 - **One BAG pand**: 0363100012095582 (1940): four floors of flats on the Bos en Lommerweg with sunk balconies, and a low hall behind them that turns
