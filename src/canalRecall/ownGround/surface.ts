@@ -64,7 +64,7 @@ export const RAMP_MAX_CROWDING = 0.45, RAMP_CROWDING_REACH_M = 3;
 /** The bridge's side goes from a ramp's slope to its own over this long, metres. */
 export const RAMP_SIDE_TAPER_M = 6;
 /** Up to this height a ramp still leans with the street it starts on: level across from its first metre, it stood 30 cm over the low side of the quay (Kaasmarktsluis, 52.36481, 4.89606). */
-export const RAMP_FOOT_RISE_M = 0.3;
+export const RAMP_FOOT_RISE_M = 0.3, RAMP_LEAN_MAX_M = 0.5;
 /**
  * Steepest grade a measured deck span may climb (1:8). The AHN DSM sees cars,
  * lamp posts and railings as deck; a lower envelope at this grade takes their
@@ -130,8 +130,8 @@ export interface DeckSurface {
   ease: [number, number];
   /** Stations by smoothed bisector lines, continuous across the centreline's bends (`deckBisect`, BISECT_HALF_M; locate). */
   bisect?: true;
-  /** Ramped decks: per station how much the surface keeps each point's own cross slope (1 where the ramp starts, 0 once it stands RAMP_FOOT_RISE_M up), and the relief on the centreline. */
-  foot?: { own: Float64Array; line: Float64Array };
+  /** Ramped decks: per station how much the surface keeps the cross slope of the street where the ramp starts (1 there, 0 once it stands RAMP_FOOT_RISE_M up), and per end of the deck that start: x, y, the normal, the relief. */
+  foot?: { own: Float64Array; at: ([number, number, number, number, number] | null)[] };
 }
 
 /**
@@ -546,20 +546,30 @@ export class GroundSurface {
   }
 
   /** DeckSurface.foot of a ramped deck. */
-  private static rampFoot(deck: DeckSurface, ground: (x: number, y: number) => number): { own: Float64Array; line: Float64Array } {
-    const p = deck.profile, line = Float64Array.from(p.s, (_, i) => ground(p.x[i], p.y[i]));
-    const rises = p.banks!.map(b => { const s = b[0] <= deck.span[0] ? b[1] : b[0], at = GroundSurface.at(p, s); return Math.min(RAMP_FOOT_RISE_M, Math.max(RAMP_MEET_M, GroundSurface.deckZ(p, deck.ends, s) - ground(at.x, at.y))); });
-    const own = Float64Array.from(p.s, (s, i) => { const k = p.banks!.findIndex(([a, b]) => s >= a && s <= b); return k < 0 ? 0 : 1 - smoothstep((deck.z[i] - line[i]) / rises[k]); });
-    return { own, line };
+  private static rampFoot(deck: DeckSurface, ground: (x: number, y: number) => number): NonNullable<DeckSurface['foot']> {
+    const p = deck.profile, n = p.s.length, own = new Float64Array(n), at: ([number, number, number, number, number] | null)[] = [null, null];
+    for (const [a, b] of p.banks!) {
+      const e = a <= deck.span[0] ? 0 : 1, foot = GroundSurface.at(p, e ? b : a), up = GroundSurface.at(p, e ? a : b), l = Math.hypot(up.x - foot.x, up.y - foot.y);
+      if (!(l > 1e-6)) continue;
+      at[e] = [foot.x, foot.y, -(up.y - foot.y) / l, (up.x - foot.x) / l, ground(foot.x, foot.y)];
+      const rise = Math.min(RAMP_FOOT_RISE_M, Math.max(RAMP_MEET_M, GroundSurface.deckZ(p, deck.ends, e ? a : b) - ground(up.x, up.y)));
+      for (let i = 0; i < n; i++) if (p.s[i] >= a && p.s[i] <= b) own[i] = 1 - smoothstep((deck.z[i] - ground(p.x[i], p.y[i])) / rise);
+    }
+    return { own, at };
   }
 
-  /** The deck's riding top at a located point whose own ground is `g`, before the blend beside it. */
-  static topAt(deck: DeckSurface, at: { z: number; s: number; own: number; line: number }, g: number): number {
+  /** The deck's riding top at a located point (x, y) whose own ground is `g`, before the blend beside it. */
+  topAt(deck: DeckSurface, at: { z: number; s: number; own: number }, x: number, y: number, g: number): number {
     const e = GroundSurface.easeWeight(at.s, deck.span, deck.ease);
     // The ease toward each deck end uses this point's own relief, so the deck corners meet sloping ground as exactly
-    // as the centreline does; the first metres of a ramp lean with it the same way (DeckSurface.foot).
-    const top = e >= 1 ? at.z : g + e * (GroundSurface.deckZ(deck.profile, deck.ends, at.s) - g);
-    return at.own > 0 ? top + e * at.own * (g - at.line) : top;
+    // as the centreline does; the first metres of a ramp lean with the street they start on (DeckSurface.foot).
+    let top = e >= 1 ? at.z : GroundSurface.deckZ(deck.profile, deck.ends, at.s);
+    const f = at.own > 0 ? deck.foot!.at[at.s < (deck.span[0] + deck.span[1]) / 2 ? 0 : 1] : null;
+    if (f) {
+      const v = (x - f[0]) * f[2] + (y - f[1]) * f[3];
+      top += at.own * Math.max(-RAMP_LEAN_MAX_M, Math.min(RAMP_LEAN_MAX_M, this.ground(f[0] + f[2] * v, f[1] + f[3] * v) - f[4]));
+    }
+    return e >= 1 ? top : g + e * (top - g);
   }
 
   /**
@@ -604,7 +614,7 @@ export class GroundSurface {
   }
 
   /** Where (x, y) sits relative to a deck: station index/fraction, lateral distance, deck z there. */
-  static locate(deck: DeckSurface, x: number, y: number): { d: number; z: number; halfWidth: number; s: number; lateral: number; own: number; line: number } {
+  static locate(deck: DeckSurface, x: number, y: number): { d: number; z: number; halfWidth: number; s: number; lateral: number; own: number } {
     const p = deck.profile, n = p.x.length;
     let best = Infinity, bi = 0, bt = 0;
     if (n < LOCATE_INDEX_MIN_STATIONS) {
@@ -656,7 +666,7 @@ export class GroundSurface {
     }
     // Only the deck span lifts the surface; the approaches are relief.
     const off = s <= deck.span[0] || s >= deck.span[1];
-    return { d: off ? Infinity : Math.sqrt(best), z: lerp(deck.z), halfWidth, s, lateral: Math.sqrt(best), own: deck.foot ? lerp(deck.foot.own) : 0, line: deck.foot ? lerp(deck.foot.line) : 0 };
+    return { d: off ? Infinity : Math.sqrt(best), z: lerp(deck.z), halfWidth, s, lateral: Math.sqrt(best), own: deck.foot ? lerp(deck.foot.own) : 0 };
   }
 
   /** Is any measured deck's padded box bucketed over this box (deckSideFine's gate, roadSurfaces.ts)? Reads the same buckets as deckWeight. */
@@ -721,7 +731,7 @@ export class GroundSurface {
       if (x < x0 - pad || x > x1 + pad || y < y0 - pad || y > y1 + pad) continue;
       const at = GroundSurface.locate(deck, x, y);
       if (at.d === Infinity) continue;
-      const g = this.ground(x, y), top = GroundSurface.topAt(deck, at, g);
+      const g = this.ground(x, y), top = this.topAt(deck, at, x, y, g);
       if (1 - smoothstep((at.d - at.halfWidth) / (p.banks ? blendAt(p, at.s, top - g) : DECK_BLEND_M)) <= 0) continue;
       out.push({ deck, top, crossed: GroundSurface.inUnderStreets(deck, at.s, x, y) && Math.abs(this.alongDeck(p, at.s, dir)) < 0.5 });
     }
@@ -764,7 +774,7 @@ export class GroundSurface {
         const dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1;
         if (Math.abs(heading[0] * (dx / l) + heading[1] * (dy / l)) < 0.5) continue;
       }
-      const top = GroundSurface.topAt(deck, at, g);
+      const top = this.topAt(deck, at, x, y, g);
       const w = 1 - smoothstep((at.d - at.halfWidth) / (p.banks ? blendAt(p, at.s, top - g) : DECK_BLEND_M));
       if (w <= 0) continue;
       // Never pull the surface below the relief: a deck only adds height.
@@ -793,10 +803,18 @@ export class GroundSurface {
     return this.relief(x, y);
   };
 
+  /**
+   * How far the drawn ground takes this surface instead of the land grid's own (groundCell.ts onLand): deckWeight, let out
+   * over the ease at a deck's ends. The grid lies up to 5 cm off the relief, and where the one took over from the other in
+   * one step the street had a lip across it at every bridge's end (Keizersgracht 52.37238, 4.88509).
+   */
+  gridWeight = (x: number, y: number): number => this.weight(x, y, undefined, false, true);
+  /** gridWeight without the decks' hole ranges (streetHeight). */
+  streetGridWeight = (x: number, y: number): number => this.weight(x, y, undefined, true, true);
   /** deckWeight without the decks' hole ranges (streetHeight). */
   streetDeckWeight = (x: number, y: number): number => this.weight(x, y, undefined, true);
 
-  private weight(x: number, y: number, family: string | undefined, skipUnder: boolean): number {
+  private weight(x: number, y: number, family: string | undefined, skipUnder: boolean, eased = false): number {
     const list = this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     if (!list) return 0;
     let best = 0;
@@ -809,7 +827,7 @@ export class GroundSurface {
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
       // Beside a bank climb the weight falls over the embankment's side (blendAt), as the surface does.
       const blend = p.banks && (p.ramped || inBank(p, at.s)) ? blendAt(p, at.s, at.z - this.ground(x, y)) : DECK_BLEND_M;
-      best = Math.max(best, 1 - smoothstep((at.lateral - at.halfWidth) / blend));
+      best = Math.max(best, (1 - smoothstep((at.lateral - at.halfWidth) / blend)) * (eased ? GroundSurface.easeWeight(at.s, deck.span, deck.ease) : 1));
     }
     return best;
   }

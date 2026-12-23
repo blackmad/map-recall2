@@ -498,7 +498,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   // On a deck the measured surface wins (blended over the deck's lateral blend).
   const onLand = (x: number, y: number) => {
-    const w = surface.deckWeight(x, y);
+    const w = surface.gridWeight(x, y);
     // Off every deck (nearly every vertex) the riding surface is the relief: the land grid's own surface, one lookup;
     // in a tunnel cut's strip, its floor.
     if (w <= 0) { if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; } return landZ(x, y); }
@@ -515,7 +515,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const dryOverStreets = surface.decks.some(d => d.profile.family === DRY_WAY_DECK && !d.profile.registered && !!d.profile.under?.length && reachesCell(d.profile.bbox));
   const holeStreets = input.holeStreets !== false && (dryOverStreets || input.decks.some(d => d.profile.under));
   const onStreet = !holeStreets ? onLand : (x: number, y: number) => {
-    const w = surface.streetDeckWeight(x, y);
+    const w = surface.streetGridWeight(x, y);
     if (w <= 0) { if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; } return landZ(x, y); }
     const h = surface.streetHeight(x, y);
     return w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w);

@@ -38,6 +38,8 @@ const MAX_EDGE_M = 2000;
 export const FREE_EDGE_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['paving', 'klinker', 'brick', 'asphalt', 'cycle', 'garden', 'park', 'lawn']);
 /** The least step a free edge hangs a side over, and how far outside the edge the ground is read, metres. */
 export const FREE_MIN_DZ_M = 0.04, FREE_PROBE_M = 0.06;
+/** And the deepest: the side of a bridge's ramp stands up to a metre over the bank beside it (52.37536, 4.84768), where a seam's own limit left it open. */
+export const FREE_MAX_DZ_M = 1.5;
 /** A face this close (plan) to a seam point closes it. */
 const FACE_NEAR_M = 0.06;
 /** Vertical tolerance (m) for a face's z span to overlap a ground seam (rejects overhead viaduct walls metres above). */
@@ -264,7 +266,7 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
         const step = E.len / Math.max(1, Math.min(200, Math.round(E.len)));
         for (let k = q.from; k < q.to; k += 2) {
           const x = points[k], y = points[k + 1], t = ((x - E.ax) * E.dx + (y - E.ay) * E.dy) / (E.len * E.len), z = E.az + (E.bz - E.az) * t, zo = below(x, y), d = z - zo;
-          if (!(d >= FREE_MIN_DZ_M && d <= SEAM_MAX_DZ_M) || faced(E.ax + E.dx * t, E.ay + E.dy * t, zo, z)) continue;
+          if (!(d >= FREE_MIN_DZ_M && d <= FREE_MAX_DZ_M) || faced(E.ax + E.dx * t, E.ay + E.dy * t, zo, z)) continue;
           if (d > depth) depth = d;
           area += d * step;
         }
