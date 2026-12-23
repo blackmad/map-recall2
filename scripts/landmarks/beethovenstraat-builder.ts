@@ -187,7 +187,7 @@ export function buildBeethoven23(_w: number, _d: number, b: BuildingTools) {
   cornerBody(b, [[-0.80, -8.90], [-4.20, -4.00], [-7.15, 0.85], [-2.62, 4.19]], 5.5, slope, k);
   loose(b, STREET, [[[-0.80, -8.90], [-4.20, -4.00]], [[-4.20, -4.00], [-7.15, 0.85]], [[-7.15, 0.85], [-2.62, 4.19]]], [
     {k, S, e: E, slope, foot: 5.2, heads: FLAT, bare: true, bays: [{t: 5.35, w: 0.8, grid: true}], more: lit(1.55), g: {shops: [shop(0.5, 4.3, 'dark', 1.0, 3.6, 0.8)]}},
-    {k, S, e: E, slope, foot: 5.2, heads: FLAT, bare: true, ends: [0, 2.0], bays: [{t: 0.6, w: 0.8, grid: true}], more: lit(3.9), g: {shops: [shop(1.0, 3.0, 'dark', 1.0, 2.6, 0.8)], doors: doors(3.7, 1, 'dark', 1.0)}},
+    {k, S, e: E, slope, foot: 5.2, heads: FLAT, bare: true, ends: [0, 2.0], bays: [{t: 0.6, w: 0.8, grid: true}], more: lit(3.9), g: {shops: [shop(1.0, 3.0, 'dark', 0.8, 2.7, 0.8)], doors: doors(3.7, 1, 'dark', 1.0)}},
     {k, S, e: E, slope, foot: 5.2, heads: FLAT, bare: true, ends: [2.0, 0], bays: two(1.4), more: () => {}, g: {shops: [shop(0.5, 3.9, TERRA, 0.6, 2.7, 0.7)], windows: [win(0.9, 0.4, 4.0, 4.7), win(2.2, 0.4, 4.0, 4.7)]}},
   ]);
 }

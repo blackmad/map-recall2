@@ -75,8 +75,8 @@ export function buildBol58(_w: number, _d: number, b: BuildingTools) {
   cornerBody(b, [[7.26, 4.26], [8.44, -7.15], [-3.21, -8.29]], 6, slope, RED);
   loose(b, STREET, [[[0.41, 6.45], [7.26, 4.26]], [[7.26, 4.26], [8.44, -7.15]], [[8.44, -7.15], [-3.21, -8.29]]], [
     {...base, S, e, bare: false, deep: 4, heads: ARCH, bays: at([1.9, 5.2], 1.05), more: cornice(e, 1.0, 0), g: {paint: [[0, 7.2]], col: PAINT, windows: [win(1.9, 1.1, 1.0, 2.9), win(5.2, 1.1, 1.0, 2.9)]}},
-    {...base, S, e, bays: at(T, 1.05), ends: [0, 1.2], more: all(cornice(e, 1.0, 0), course([3.95], TRIM, 0.16, 0.12)), g: {paint: [[0, 11.5]], col: PAINT, piers: true, shops: [shop(6.4, 10.4, 'dark', 0.8, 2.6, 0.4)], windows: [win(1.7, 1.2, 0.8, 2.6), win(3.0, 1.2, 0.8, 2.6)], doors: doors(4.5, 1, 'dark', 0.95)}},
-    {...base, S, e, bays: [...at([1.7, 4.8], 1.05), ...at([7.3, 8.75, 10.2], 0.9)], ends: [1.2, 0], lucarnes: [{t: 8.75, w: 1.4, flat: true, h: 1.6}], more: all(cornice(e, 1.0, 0), course([3.95], TRIM, 0.16, 0.12), awnings([2.95], 5.4, 2.2, TERRA, 1.3, 1.3), awnings([8.2], 4.4, 2.2, TERRA, 1.3, 1.3)), g: {street: 'Saenredamstraat', paint: [[0, 11.7]], col: PAINT, shops: [shop(0.8, 5.5, 'dark', 0.8, 2.6, 0.2), shop(6.2, 9.8, 'dark', 0.8, 2.6, 0.2)], doors: doors(10.3, 1, PAINT, 0.8)}},
+    {...base, S, e, bays: at(T, 1.05), ends: [0, 1.2], more: all(cornice(e, 1.0, 0), course([3.95], TRIM, 0.16, 0.12)), g: {paint: [[0, 11.5]], col: PAINT, piers: true, shops: [shop(6.4, 10.4, 'dark', 0.75, 2.65, 0.4)], windows: [win(1.7, 1.2, 0.8, 2.6), win(3.0, 1.2, 0.8, 2.6)], doors: doors(4.5, 1, 'dark', 0.95)}},
+    {...base, S, e, bays: [...at([1.7, 4.8], 1.05), ...at([7.3, 8.75, 10.2], 0.9)], ends: [1.2, 0], lucarnes: [{t: 8.75, w: 1.4, flat: true, h: 1.6}], more: all(cornice(e, 1.0, 0), course([3.95], TRIM, 0.16, 0.12), awnings([2.95], 5.4, 2.2, TERRA, 1.3, 1.3), awnings([8.2], 4.4, 2.2, TERRA, 1.3, 1.3)), g: {street: 'Saenredamstraat', paint: [[0, 11.7]], col: PAINT, shops: [shop(0.8, 5.5, 'dark', 0.75, 2.65, 0.2), shop(6.2, 9.8, 'dark', 0.75, 2.65, 0.2)], doors: doors(10.3, 1, PAINT, 0.8)}},
   ]);
 }
 

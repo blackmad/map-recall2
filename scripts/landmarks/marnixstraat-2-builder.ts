@@ -12,6 +12,8 @@ import {BAND, BRICK, doors, GREY, PAINT, shop, STONE, TERRA, TRIM, win, WOOD, ty
 import {all, at, balustrade, basement, cornice, course, glassAttic, juliet, loose, moulds, piers, portal, quoins, shells, storeys, stripes, surrounds, type Line, type Piece} from './amsterdam-1870-row';
 
 const STREET = 'Marnixstraat', BROWN: Look = {...BRICK, arch: 'sandstone'}, BLACK: Look = {...BRICK, wall: BAND, arch: BAND}, RED: Look = {...BRICK, wall: 'greyBrick', arch: 'greyBrick'}, WHITE: Look = {...BRICK, wall: TRIM, arch: TRIM};
+/** The two leaves of a stable or store door in the ground storey: no shop stands behind it. */
+const stable = (t0: number, t1: number, h: number) => [[t0, (t0 + t1) / 2 - 0.03], [(t0 + t1) / 2 + 0.03, t1]].map(([a, z]) => ({t0: a, t1: z, leaf: 'dark' as const, flat: true, h}));
 const BLOCKS: Head[] = ['blocks', 'blocks', 'blocks'], roof = (e: number, up = 1.5, lean = 0.9): Slope => ({eaves: e, roof: e + up, lean});
 
 export function buildMarnixstraat78Row(_w: number, _d: number, b: BuildingTools) {
@@ -54,17 +56,17 @@ const LOW = storeys([2.95, 6.1, 9.35], [5.0, 8.25, 11.5]), UP = [1, 2];
 export function buildMarnixstraat218Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[8.48, -1.39], [6.44, -6.09]], [[3.38, -13.28], [1.15, -18.53]], [[1.15, -18.53], [-1.07, -23.74]]], [
     {S: storeys([3.1, 5.8, 8.6], [4.75, 7.6, 10.4]), e: 11.8, slope: roof(11.8, 0.9), foot: 2.8, bays: [{t: 1.05, w: 1.8, floors: [0]}, {t: 0.85, w: 1.0, floors: UP}, {t: 2.25, w: 1.0, floors: UP}, {t: 3.75, w: 1.0, floors: UP}], lucarnes: [{t: 2.25, w: 1.1}], more: all(cornice(11.8, 0.35, 0), course([2.5], STONE, 0.4, 0.08, [0.1, 2.0]), p => { for (const t of [3.25, 4.0]) archRing(p, {t, w: 0.6, sill: 3.2, spring: 3.9, crown: 4.2}, STONE, {th: 0.1}); }),
-      g: {piers: true, shops: [shop(0.25, 1.9, 'dark', 0.15, 2.3, 0)], doors: doors(2.65, 2, 'dark', 0.76)}, doorTop: 2.7},
+      g: {piers: true, doors: [...doors(2.65, 2, 'dark', 0.76), ...stable(0.25, 1.9, 2.3)]}, doorTop: 2.7},
     {S: LOW, e: 13.4, slope: roof(13.4, 1.3), foot: 2.75, heads: ['arch', 'flat', 'flat'], bays: [{t: 1.2, w: 1.15, floors: UP}, {t: 2.95, w: 1.1}, {t: 4.55, w: 1.15}], lucarnes: [{t: 2.95, w: 1.4}], more: all(cornice(13.4, 0.85, 0), juliet([2.95], 6.15), juliet([2.95], 9.4), portal(1.2, 1.5, 3.0, STONE), course([4.0], STONE, 0.45, 0.06, [0.4, 2.0]), stripes([1.2, 2.95, 4.55], [11.65], 1.3, 'sandstone')),
-      g: {piers: true, shops: [shop(3.0, 4.6, 'dark', 0.15, 2.15, 0)], doors: doors(0.45, 2, 'dark', 0.72)}, doorTop: 2.5},
+      g: {piers: true, doors: [...doors(0.45, 2, 'dark', 0.72), ...stable(3.0, 4.6, 2.15)]}, doorTop: 2.5},
     {S: LOW, e: 12.9, slope: roof(12.9, 1.4), foot: 2.75, heads: BLOCKS, bays: [{t: 1.2, w: 1.15}, {t: 2.85, w: 1.1}, {t: 4.5, w: 1.15, floors: UP}], tops: [{m: 2.85, half: [[1.95, 13.2], [0.55, 15.9], [0.55, 16.7]], w: 1.1, y: [12.3, 14.3], round: true, coping: STONE, hoist: false}],
-      more: all(cornice(12.9, 0.25, 0), juliet([2.85], 6.15), juliet([2.85], 9.4), portal(4.6, 1.5, 3.0, STONE), course([4.0], STONE, 0.45, 0.06, [3.75, 5.4]), course([13.55], STONE, 0.2, 0.04, [0.9, 2.2]), course([13.55], STONE, 0.2, 0.04, [3.5, 4.8])), g: {piers: true, shops: [shop(1.2, 2.9, 'dark', 0.15, 2.15, 0)], doors: doors(3.85, 2, 'dark', 0.72), paint: [[0.2, 3.6]], col: STONE}, doorTop: 2.5},
+      more: all(cornice(12.9, 0.25, 0), juliet([2.85], 6.15), juliet([2.85], 9.4), portal(4.6, 1.5, 3.0, STONE), course([4.0], STONE, 0.45, 0.06, [3.75, 5.4]), course([13.55], STONE, 0.2, 0.04, [0.9, 2.2]), course([13.55], STONE, 0.2, 0.04, [3.5, 4.8])), g: {piers: true, doors: [...doors(3.85, 2, 'dark', 0.72), ...stable(1.2, 2.9, 2.15)], paint: [[0.2, 3.6]], col: STONE}, doorTop: 2.5},
   ]);
 }
 export function buildMarnixstraat236Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[7.93, -0.61], [5.94, -5.24]], [[1.99, -14.42], [-0.01, -19.07]]], [
-    {S: storeys([3.1, 6.3, 9.45], [5.15, 8.3, 11.4]), e: 13.4, slope: roof(13.4), foot: 2.95, heads: BLOCKS, bays: [{t: 0.95, w: 1.1}, {t: 2.35, w: 1.1}, {t: 3.85, w: 1.1, floors: UP}], lucarnes: [{t: 2.35, w: 1.3, flat: true, h: 1.8}], more: all(cornice(13.4, 1.1, 1.4), juliet([2.35], 6.35), juliet([2.35], 9.5), course([2.7], STONE, 0.24, 0.12, [0, 3.0]), portal(3.85, 1.05, 3.3, STONE, true)), g: {paint: [[0, 3.1]], col: STONE, piers: true, shops: [shop(0.7, 2.55, 'dark', 0.2, 1.95, 0)], doors: doors(3.35, 1, 'dark', 1.0)}, doorTop: 2.8},
-    {S: storeys([4.0, 6.85, 9.7], [5.95, 8.75, 11.55]), e: 13.2, slope: roof(13.2, 1.0), foot: 3.6, bays: at([0.75, 2.15, 3.6], 1.05), lucarnes: [{t: 2.15, w: 1.3}], more: cornice(13.2, 1.05, 0.9), g: {piers: true, shops: [shop(0.2, 1.9, 'dark', 0.3, 2.75, 0)], doors: doors(2.7, 2, 'dark', 0.68)}, doorTop: 2.75},
+    {S: storeys([3.1, 6.3, 9.45], [5.15, 8.3, 11.4]), e: 13.4, slope: roof(13.4), foot: 2.95, heads: BLOCKS, bays: [{t: 0.95, w: 1.1}, {t: 2.35, w: 1.1}, {t: 3.85, w: 1.1, floors: UP}], lucarnes: [{t: 2.35, w: 1.3, flat: true, h: 1.8}], more: all(cornice(13.4, 1.1, 1.4), juliet([2.35], 6.35), juliet([2.35], 9.5), course([2.7], STONE, 0.24, 0.12, [0, 3.0]), portal(3.85, 1.05, 3.3, STONE, true)), g: {paint: [[0, 3.1]], col: STONE, piers: true, doors: [...doors(3.35, 1, 'dark', 1.0), ...stable(0.7, 2.55, 1.95)]}, doorTop: 2.8},
+    {S: storeys([4.0, 6.85, 9.7], [5.95, 8.75, 11.55]), e: 13.2, slope: roof(13.2, 1.0), foot: 3.6, bays: at([0.75, 2.15, 3.6], 1.05), lucarnes: [{t: 2.15, w: 1.3}], more: cornice(13.2, 1.05, 0.9), g: {piers: true, doors: [...doors(2.7, 2, 'dark', 0.68), ...stable(0.2, 1.9, 2.75)]}, doorTop: 2.75},
   ]);
 }
 

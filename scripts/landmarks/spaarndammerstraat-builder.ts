@@ -30,7 +30,7 @@ const lucarne: Partial<Line> = {lucarnes: [{t: MID, w: 1.4}]};
 export function buildSpaarndammer760Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[-9.14, -1.54], [-3.31, 10.52]], [[-3.31, 10.52], [0.68, 18.78]], [[0.68, 18.78], [4.68, 27.08]], [[4.68, 27.08], [8.70, 35.40]], [[8.70, 35.40], [12.75, 43.78]], [[12.75, 43.78], [16.79, 52.14]], [[16.79, 52.14], [20.79, 60.43]], [[20.79, 60.43], [24.81, 68.74]], [[24.81, 68.74], [29.38, 78.22]]], [
     flat632(BROWN, {...tower(6.75), lucarnes: [{t: 2.6, w: 1.25}, {t: 11.0, w: 1.25}], heads: FLAT, gutter: 'arcade', more: cornice(13.7, 0.34, 0), bays: [{t: 1.0, w: 1.1}, {t: 2.6, w: 1.1, door: 0}, {t: 4.2, w: 1.1}, {t: 6.75, pair: 0.65, w: 0.66}, {t: 9.2, w: 1.1}, {t: 11.0, w: 1.1, door: 0}, {t: 12.5, w: 1.1}],
-      g: {paint: [[0, 4.9]], col: PAINT, piers: true, shops: [shop(0.5, 4.7, PAINT, 0.4, 2.9, 0.5), shop(8.5, 13.0, PAINT, 0.4, 2.9, 0.5)], doors: doors(5.5, 2, 'dark', 1.2)}}),
+      g: {paint: [[0, 4.9]], col: PAINT, piers: true, shops: [shop(0.5, 4.7, TRIM, 0.4, 2.9, 0.5), shop(8.5, 13.0, TRIM, 0.4, 2.9, 0.5)], doors: doors(5.5, 2, 'dark', 1.2)}}),
     flat632({...BROWN, ...LIGHT}, {...tower(MID), gutter: 'arcade'}, 'lintel'), flat632({...BROWN, ...LIGHT}, lucarne),
     flat632({...BROWN, ...LIGHT}, {...tower(MID), g: {paint: [[0, 9.25]], col: PAINT, shops: [shop(0.35, 2.9, PAINT, 0.4, 2.8, 0.4), shop(6.3, 8.9, PAINT, 0.4, 2.8, 0.4)], doors: doors(3.5, 2, 'dark', 1.06)}}),
     flat632(BROWN, lucarne), flat632(MAROON, tower(MID)), flat632(MAROON, lucarne), flat632({...MAROON, ...LIGHT}, tower(MID)),
