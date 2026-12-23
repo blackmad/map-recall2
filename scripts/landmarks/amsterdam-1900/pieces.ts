@@ -333,9 +333,27 @@ export function bands(p: Pen, c: Col, ys: number[], t0: number, t1: number, hole
 }
 
 export interface Pui {col: Col; fascia: Col; top: number; shop: {t0: number; t1: number}; y0?: number; y1?: number; doors: {t0: number; t1: number; c: Col}[]}
+/**
+ * The live shop fits its whole front into the bay: a 0.5 m sill below the glass, and 0.9 m above it for the head, the name board and
+ * the storey's gap (retailFront.ts FRONT). A bay cut to the glass alone, as read off a photo, left a window about 1 m high under a
+ * second board. So the bay runs from under the sill to the top of the painted board: `top` at most, and never into `keep`, another
+ * opening over or under the glass.
+ */
+export function liveBay(s: {t0: number; t1: number; y0: number; y1: number}, top: number, keep: Pt[][] = []): {y0: number; y1: number} {
+  let y0 = Math.max(0.25, s.y0 - 0.5), y1 = Math.max(s.y1, Math.min(top, s.y1 + 0.9));
+  for (const h of keep) {
+    const xs = h.map(q => q[0]), ys = h.map(q => q[1]), lo = Math.min(...ys), hi = Math.max(...ys);
+    if (Math.max(...xs) <= s.t0 + 0.02 || Math.min(...xs) >= s.t1 - 0.02) continue;
+    if ((lo + hi) / 2 < s.y0) y0 = Math.max(y0, Math.min(s.y0, hi + 0.1));
+    else if ((lo + hi) / 2 > s.y1) y1 = Math.min(y1, Math.max(s.y1, lo - 0.1));
+    else return {y0: s.y0, y1: s.y1};
+  }
+  return {y0, y1};
+}
+
 /** A shop front: piers, a fascia, panelled house doors and one open bay that the live shop layer fills. */
 export function shopFront(p: Pen, k: Look, w: number, s: Pui, street: string) {
-  const y0 = s.y0 ?? 0.15, y1 = s.y1 ?? 2.65, shop = rect(s.shop.t0, s.shop.t1, y0, y1), holes = [shop];
+  const y0 = s.y0 ?? 0.15, y1 = s.y1 ?? 2.65, split = y1 + 0.07, bay = liveBay({...s.shop, y0, y1}, s.top - 0.12), {t0, t1} = s.shop, holes: Pt[][] = [];
   for (const d of s.doors) {
     const r = rect(d.t0, d.t1, y0, y1);
     holes.push(r);
@@ -344,10 +362,15 @@ export function shopFront(p: Pen, k: Look, w: number, s: Pui, street: string) {
     p.box(d.t0 + 0.12, d.t1 - 0.12, y0 + 0.1, y1 - 0.55, -0.1, -0.06, d.c);
     p.face(rect(d.t0 + 0.09, d.t1 - 0.09, y1 - 0.44, y1 - 0.08), [], -0.18, k.glass);
   }
-  p.face(rect(0, w, 0, y1 + 0.07), holes, 0, s.col);
-  p.face(rect(0, w, y1 + 0.07, s.top), [], 0.02, s.fascia);
+  // the bay crosses from the pui into the fascia, so each is drawn left, right, under and over it
+  for (const [a, z] of [[0, t0], [t1, w]] as Pt[]) if (z - a > 0.01) {
+    p.face(rect(a, z, 0, split), holes.filter(h => h[0][0] >= a && h[1][0] <= z), 0, s.col);
+    p.face(rect(a, z, split, s.top), [], 0.02, s.fascia);
+  }
+  p.face(rect(t0, t1, 0, bay.y0), [], 0, s.col);
+  p.face(rect(t0, t1, bay.y1, s.top), [], 0.02, s.fascia);
   p.box(0, w, s.top - 0.08, s.top + 0.02, -0.02, 0.1, s.fascia);
-  shopBay(p, s.shop, y0, y1, street, s.col);
+  shopBay(p, s.shop, bay.y0, bay.y1, street, s.col);
 }
 
 /** The open shop behind a hole already cut in the front: its dark lining, and the bay the live shop layer fills. */

@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {fitShops} from './clercq-95-builder';
+import {liveBay} from './amsterdam-1900/pieces';
 
 const shop = (t0: number, t1: number) => ({t0, t1, y0: 0.6, y1: 2.9, col: 'white' as const}), at = (g: {shops?: {t0: number; t1: number}[]}) => g.shops!.map(s => [+s.t0.toFixed(2), +s.t1.toFixed(2)]);
 
@@ -12,3 +13,11 @@ test('real piers, and wide walls, stay', () => {
   assert.deepEqual(at(fitShops(9, {shops: [shop(0.4, 3.6)]})), [[0.4, 3.6]]);
 });
 test('paint follows the glass', () => assert.deepEqual(fitShops(6, {paint: [[0.8, 5]], shops: [shop(1, 4.9)]}).paint!.map(q => q.map(v => +v.toFixed(2))), [[0.25, 5.75]]));
+
+const bay = (top: number, keep?: [number, number][][]) => { const b = liveBay({t0: 1, t1: 4, y0: 0.6, y1: 2.4}, top, keep); return [+b.y0.toFixed(2), +b.y1.toFixed(2)]; };
+test('a live bay holds the sill, the glass and the name board', () => assert.deepEqual(bay(3.6), [0.25, 3.3]));
+test('a live bay stops at the painted board and at other openings', () => {
+  assert.deepEqual(bay(3.05), [0.25, 3.05]);
+  assert.deepEqual(bay(3.6, [[[2, 2.7], [3, 2.7], [3, 3.4], [2, 3.4]]]), [0.25, 2.6]);
+  assert.deepEqual(bay(3.6, [[[4.2, 0], [5, 0], [5, 3], [4.2, 3]]]), [0.25, 3.3]);
+});

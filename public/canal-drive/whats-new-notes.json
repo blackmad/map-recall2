@@ -2,6 +2,71 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "Ten more streets with their own houses",
+      "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
+      "where": [
+        4.858364,
+        52.375379
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-admiraal-before.jpg",
+          "alt": "Plain red houses with small windows and no shops",
+          "caption": "Admiraal de Ruijterweg 179–189 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-admiraal-after.jpg",
+          "alt": "Brown and red houses with wide balconies above a row of shops",
+          "caption": "Admiraal de Ruijterweg 179–189 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-overtoom-before.jpg",
+          "alt": "Plain brown houses with loose white lines",
+          "caption": "Overtoom 346–356 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-overtoom-after.jpg",
+          "alt": "Red brick houses with black balconies and painted shop fronts",
+          "caption": "Overtoom 346–356 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-bolstraat-before.jpg",
+          "alt": "A dark row of evenly spaced windows",
+          "caption": "Ferdinand Bolstraat 28–38 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bolstraat-after.jpg",
+          "alt": "Brown brick houses with their windows grouped as in real life",
+          "caption": "Ferdinand Bolstraat 28–38 — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "The whole of De Clercqstraat, house by house",
       "text": "Ride De Clercqstraat from the Singelgracht to the Kostverlorenvaart and nearly every house is now its own: stepped and pointed gables, arched balcony doors, open stair porches, the white corner house at Bilderdijkstraat and the brick blocks of 1931 at the far end. About ninety houses join the ten that came first, with live shop fronts below.",
