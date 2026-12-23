@@ -13250,5 +13250,18 @@
    "triangles": 225,
    "cap": 320
   }
+ },
+ "keizersgracht-550-558": {
+  "sourceHash": "3c24fe886baee6c4",
+  "buildVersion": 2,
+  "bytes": 59664,
+  "triangles": 2887,
+  "lod2": {
+   "sourceHash": "3c24fe886baee6c4",
+   "buildVersion": 6,
+   "bytes": 11212,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }
