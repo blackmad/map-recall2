@@ -32,6 +32,35 @@
     },
     {
       "date": "2026-12-23",
+      "title": "No more water over the quays while the city loads",
+      "text": "In the first half minute of a ride, canals lay across streets and quays. The quick version of the ground that you see first had streets only, over a flat map twelve metres lower. It now has its own land, lawns, water and quay walls, everywhere in the city.",
+      "where": [
+        4.90115,
+        52.37665
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-loading-ground-centraal-before.jpg",
+          "alt": "A half-loaded view of Centraal Station with blue water lying over the quay and the roads",
+          "caption": "Prins Hendrikkade, still loading: Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.4,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-loading-ground-centraal-after.jpg",
+          "alt": "The same half-loaded view with a whole quay and the water between its walls",
+          "caption": "Prins Hendrikkade, still loading: After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Old rows, sheds and workshops as they really look",
       "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have. The smaller rows of homes from before the war were read the same way: their own brick, with bay windows and balconies where the photo has them.",
       "where": [
