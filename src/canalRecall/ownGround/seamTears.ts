@@ -38,7 +38,7 @@ const MAX_EDGE_M = 2000;
 export const FREE_EDGE_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['paving', 'klinker', 'brick', 'asphalt', 'cycle', 'garden', 'park', 'lawn']);
 /** The least step a free edge hangs a side over, and how far outside the edge the ground is read, metres. */
 export const FREE_MIN_DZ_M = 0.04, FREE_PROBE_M = 0.06;
-/** And the deepest: the side of a bridge's ramp stands up to a metre over the bank beside it (52.37536, 4.84768), where a seam's own limit left it open. */
+/** And the deepest: the side of a bridge's ramp stands up to a metre over the bank beside it (52.37536, 4.84768), where a seam's own limit left it open. groundCell.ts keeps the ones over SEAM_MAX_DZ_M on ramps only: elsewhere they hung as curtains in the opening under a bridge. */
 export const FREE_MAX_DZ_M = 1.5;
 /** A face this close (plan) to a seam point closes it. */
 const FACE_NEAR_M = 0.06;

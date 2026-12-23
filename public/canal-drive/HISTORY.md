@@ -15,8 +15,15 @@ All found while tracing one sky sliver at the Erasmusgracht (52.37512, 4.84325);
 - **Tram stops and refuges** were planes of up to 8 m. Beside a bridge's new ramp (52.375359, 4.847547) they stood 40 to 50 cm over the road. They follow it now.
 - **A jagged sill where a bridge ramp starts (Keizersgracht at the Hartenstraat, 52.37236, 4.88514):** the ramps of the second round took the bridge's own end
   ease on top, which squeezed their first metre and a half to 1 in 5. The ease now lies on the street before the ramp: steps over 5 cm in 30 cm at 101 of 285 ramps
-  before, 1 after. And up to 30 cm high a ramp keeps the street's own cross slope (`RAMP_FOOT_RISE_M`); level across, it stood 30 cm over the low side of a
+  before, 2 after. And up to 30 cm high a ramp keeps the cross slope of the street it starts on (`RAMP_FOOT_RISE_M`); level across, it stood 30 cm over the low side of a
   quay (Kaasmarktsluis, 52.36481, 4.89606). Measured bridges climbing more than 16 %: 96 to 52 of 1,122.
+- **A crease across the street at every bridge's end:** on a deck the drawn ground takes the relief itself, elsewhere the land grid, which lies up to 5 cm off it, and
+  the one took over from the other in one step. `gridWeight` (surface.ts) lets the deck's own out over its end ease. Lips over 2.5 cm in cell -1_0: 3,966 to 3,000.
+- **Open sides of a ramp:** a pavement's free edge got a side only up to 30 cm over its neighbour; on a ramp it gets one up to 1.5 m now (`FREE_MAX_DZ_M`,
+  `onRamp`; 80 to 90 edges in each of cells -4_0 and -1_0). Not elsewhere: under a bridge such sides hung in the opening as curtains.
+- **Red that stopped at a ramped bridge (Hoofdweg at the Erasmusgracht, 52.3753, 4.8477, found by the blind reviewer):** the new ramps counted as the edge
+  of a bridge deck, over which no red is drawn across a side street's mouth. The ramp's own width is street now (`onRampRoad`). Rare: 2 mouths in seven square kilometres.
+- **Lanes that turned red halfway a bridge:** the plain lanes of the third round (`darkLanes.ts`) were greyed on the ground only; 9 pieces on bridges followed, 61 in all.
 - **A bridge's grey top through the bricks:** its corners lay under the street but the straight chord between them did not, on the side of a hump. `sinkUnderChords`
   lowers such a corner. OSM7039534 (52.351181, 4.999131) 1.5 to 0.7 m2, cell -4_0 31.6 to 11.0 m2.
 - Over the nine cells round -4_0, with the round before: gaps without a kerb face 275 to 162 m, needles 295 to 10, share of wrong surface 0.526 to 0.525 %. Cut

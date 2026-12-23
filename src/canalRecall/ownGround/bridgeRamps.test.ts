@@ -44,3 +44,13 @@ test('where the street leans, the foot of a ramp leans with it (Kaasmarktsluis, 
   assert.ok(g.height(s, -3) - g.ground(s, -3) < 0.12, `low side ${g.height(s, -3) - g.ground(s, -3)}`);
   assert.ok(Math.abs(g.height(30, -3) - g.height(30, 0)) < 1e-9, 'the bridge itself stays level across');
 });
+
+test('the road on a ramp counts as street, so the red of a bike lane runs on over it (Hoofdweg, 52.37530, 4.84765)', () => {
+  const g = surfaceOf(), deck = g.addDeck(bridge(), g.ground, true), start = deck.span[0];
+  for (let x = start - 1; x < 27; x += 0.5) assert.ok(g.onRampRoad(x, 0), `on the ramp at ${x}`);
+  for (let x = 0; x < 60; x += 0.25) for (const y of [0, 2, -3.9]) {
+    if (g.streetDeckWeight(x, y) > 0 && (x < 27 || x > 33)) assert.ok(g.onRampRoad(x, y), `no gap between street and ramp at ${x}, ${y}`);
+  }
+  assert.ok(!g.onRampRoad(start + 4, 5), 'the slope beside the ramp is not street');
+  assert.ok(!g.onRampRoad(start - 6, 0));
+});

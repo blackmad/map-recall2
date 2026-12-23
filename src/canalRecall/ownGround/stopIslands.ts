@@ -48,7 +48,7 @@ export const STOP_KERB_STEP_M = 1;
  * they were planes of up to 8 m, and over the bend at the foot of a bridge's ramp (surface.ts rampEnds) they stood
  * 40 to 50 cm over the asphalt instead of 25 (beside BRU0162 at the Erasmusgracht, 52.375359, 4.847547).
  */
-export const STOP_DRAPE_TOL_M = 0.03, STOP_MIN_EDGE_M = 0.75;
+export const STOP_DRAPE_TOL_M = 0.015, STOP_MIN_EDGE_M = 0.75;
 /** Width of the white edge line along the track side, metres. */
 export const STOP_EDGE_LINE_M = 0.3;
 /** Across an edge the neighbour class is read this far out. */

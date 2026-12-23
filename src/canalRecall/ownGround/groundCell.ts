@@ -82,7 +82,7 @@ import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
 import { paveOffBanks } from './levels/slopePaving.js';
 import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
-import { seamPasses, skirtSeams, type SeamEdge } from './seamTears.js';
+import { seamPasses, skirtSeams, type SeamEdge, SEAM_MAX_DZ_M } from './seamTears.js';
 import { raiseGreenBeds } from './greenBeds.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
@@ -1090,7 +1090,8 @@ export function buildCell(input: CellInput): BuiltCell {
     if (trialOn(input.trials, 'laneStrips')) {
       // laneStrips: one strip per cycleway chain across the mouths; the bridge ways keep cycleThrough's carried bands.
       // Covered passages: no strip over a roof (a mouth there is the street over the roof; the survey's own fietspad is drawn on the passage floor).
-      const blendOff = holeStreets ? (x: number, y: number) => (surface.streetDeckWeight(x, y) > 0 && !roadIndex.onDeck(x, y)) || (surface.deckWeight(x, y) > 0 && surface.streetDeckWeight(x, y) === 0) : null;
+      // A bridge's ramp over the street before it is street: counted as blend, the red stopped at every crossing there (Hoofdweg 52.3753, 4.8477).
+      const blendOff = holeStreets ? (x: number, y: number) => (surface.streetDeckWeight(x, y) > 0 && !roadIndex.onDeck(x, y) && !surface.onRampRoad(x, y)) || (surface.deckWeight(x, y) > 0 && surface.streetDeckWeight(x, y) === 0) : null;
       const roofOff = coverRings.length ? (x: number, y: number) => { const z = surface.coverFloor(x, y, 1); return z === z; } : null;
       const offLimits = blendOff && roofOff ? (x: number, y: number) => blendOff(x, y) || roofOff(x, y) : blendOff ?? roofOff;
       strips = laneStrips(red, ways, roadIndex, onMark, { emits: p => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1, window: [x0, y0, x1, y1], ...(offLimits ? { offLimits } : {}), ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) });
@@ -1361,7 +1362,7 @@ export function buildCell(input: CellInput): BuiltCell {
     const seams = seamPasses(built);
     // And the pavements no neighbour meets (over a car park or a yard): near cells only, 10 cm is not seen from afar.
     const listed = new Set(seams.first.list.map(e => `${e.layer}:${e.u}:${e.v}`));
-    const free = lod === 0 && input.freeEdges !== false ? seams.free(built).filter(e => !listed.has(`${e.layer}:${e.u}:${e.v}`)) : [];
+    const free = lod === 0 && input.freeEdges !== false ? seams.free(built).filter(e => !listed.has(`${e.layer}:${e.u}:${e.v}`) && (e.depth <= SEAM_MAX_DZ_M || surface.onRamp(e.x, e.y))) : [];
     for (const e of [...seams.first.list, ...free]) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     // Settled ground and lifted beds: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).

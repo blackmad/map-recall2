@@ -790,6 +790,26 @@ export class GroundSurface {
    */
   deckWeight = (x: number, y: number, family?: string): number => this.weight(x, y, family, false);
 
+  /** Is the point on a measured bridge's ramp over the street before it (rampEnds) or on the slope beside it, but not on the bridge itself? */
+  onRamp(x: number, y: number): boolean {
+    for (const deck of this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M))) ?? []) {
+      if (!deck.profile.ramped) continue;
+      const at = GroundSurface.locate(deck, x, y);
+      if (inBank(deck.profile, at.s) && at.lateral - at.halfWidth < BANK_SIDE_MAX_M) return true;
+    }
+    return false;
+  }
+
+  /** Is the point on the ramp's own width, from where its end ease starts on the street (DECK_EASE_M before the climb)? The road there is still the street. */
+  onRampRoad(x: number, y: number): boolean {
+    for (const deck of this.buckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M))) ?? []) {
+      if (!deck.profile.ramped) continue;
+      const at = GroundSurface.locate(deck, x, y);
+      if (at.lateral <= at.halfWidth && deck.profile.banks?.some(([a, b]) => at.s >= a - DECK_EASE_M && at.s <= b + DECK_EASE_M)) return true;
+    }
+    return false;
+  }
+
   /**
    * The ground as it is meant to lie: the relief, and beside a measured bridge its approach ramp and that ramp's slope
    * (rampEnds), which the relief leaves out. What the audits measure floating ground against.

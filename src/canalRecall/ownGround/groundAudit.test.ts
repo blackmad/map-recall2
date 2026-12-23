@@ -79,6 +79,7 @@ test('open ground on a curved bank culls land across adjacent polygons and stays
       deckWeight: () => 0,
       streetDeckWeight: () => 0,
       gridWeight: () => 0,
+      onRamp: () => false,
       streetGridWeight: () => 0,
       decksIn: () => false,
       cutFloor: () => NaN,
