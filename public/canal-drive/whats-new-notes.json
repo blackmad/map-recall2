@@ -2,6 +2,37 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "The cycle tunnel under Central Station is open",
+      "text": "In the Cuyperspassage, grey walls stood across the cycle path, one after another, and the footpath beside it was missing. You can now ride and walk right through, from the city side to the water. The tiles on the wall are still plain, and some paving still sticks up at the end by the water.",
+      "where": [
+        4.89833,
+        52.37945
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-entrance-before.jpg",
+          "alt": "The tunnel mouth ends in a grey wall, with paving heaped up beside it",
+          "caption": "City side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-entrance-after.jpg",
+          "alt": "The tunnel is open to the water at the far end, with a footpath beside the road",
+          "caption": "City side — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-inside-before.jpg",
+          "alt": "A grey wall right across the tunnel",
+          "caption": "Inside the tunnel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-cuyperspassage-inside-after.jpg",
+          "alt": "A clear road and a footpath, with daylight at the far end",
+          "caption": "Inside the tunnel — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "The oliebollen round is one ride now (?delivery=1)",
       "text": "The order form is gone. You start on the bike beside the oliebollen stall with four bags in the crate, and one small ticket says where the first one goes and how a local would send you: every turn, by street name. Read the corner signs to find them; the bike rides slower on a delivery so you can. Someone waves at the door, and the next bag starts from there. Stuck? Ask the way, then see roughly where it is on the map, then follow the needle. There is still no clock. Add ?delivery=1 to the ride's address to try it.",

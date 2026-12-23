@@ -1,0 +1,34 @@
+{
+ "pair": "wn-cuyperspassage",
+ "sheet": "blind-cuyperspassage-20261223",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Blind review by a separate agent that did not build the change (shuffled A/B, no key, the published JPEGs themselves; the final code): the after better in 4 of 4, because it can be ridden through and the before ends in a wall. Remaining faults named: paving spikes through the left wall at the IJ side, the right wall's end jutting over the path edge there with red paving through it and a loose cap, a ridge in the road at the city side, a pillar on the kerb line, a black strip along the wall foot, a flat blue-grey wall against a near-black one, slits between roof and wall.",
+ "valid": true,
+ "after": 4,
+ "before": 0,
+ "ties": 0,
+ "pairs": [
+  {
+   "row": "south-in",
+   "before": "913722026b44e7f0d6b2a472613082c3cb4bac42",
+   "after": "f0ec638a52ffe61b20f175d100a1c862d913e34f"
+  },
+  {
+   "row": "south-inside",
+   "before": "0adaaa3f186d88b26a3f4a6dce95eee5b08ca331",
+   "after": "97021823759e62e89c27e6596b61e684a3c7d71d"
+  },
+  {
+   "row": "mid-south",
+   "before": "833621c9bcb16067ad26b77ccf1b1499c913e6be",
+   "after": "fe4bf33c98b5e875a638fdf5c43d53c366fdeb5b"
+  },
+  {
+   "row": "north-in",
+   "before": "2335cef08ecc4ad9048b6fb6625332b5b8c502bf",
+   "after": "bf4393127bbf07476b3fea21334309ae775aba48"
+  }
+ ]
+}
