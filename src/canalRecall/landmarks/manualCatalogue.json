@@ -1249,7 +1249,17 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 90,
     "materialOverrides": {
-      "stone": "#bfb8a9"
+      "stone": "#bfb8a9",
+      "sandstone": "#a39a89",
+      "concrete": "#a5a19a",
+      "pink": "#b4b2ab",
+      "ochre": "#dcd9cf",
+      "bronze": "#2f3231",
+      "green": "#2c3034",
+      "greyBrick": "#5e463c",
+      "blue": "#2f6b98",
+      "glass": "#46525a",
+      "frame": "#e4e0d4"
     },
     "attribution": {
       "title": "Felix Meritis",

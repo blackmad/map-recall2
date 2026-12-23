@@ -845,16 +845,17 @@
   }
  },
  "felix-meritis": {
-  "sourceHash": "2941e111978e4d8a",
-  "buildVersion": 2,
-  "bytes": 39864,
-  "triangles": 1018,
+  "sourceHash": "7d70c6f69ccc8eb6",
+  "buildVersion": 3,
+  "bytes": 84384,
+  "triangles": 4720,
   "lod2": {
-   "sourceHash": "2941e111978e4d8a",
+   "sourceHash": "7d70c6f69ccc8eb6",
    "buildVersion": 6,
-   "bytes": 44208,
-   "triangles": 1563
-  }
+   "bytes": 44432,
+   "triangles": 2525
+  },
+  "far": true
  },
  "kleine-komedie": {
   "sourceHash": "3f0ac3f6712ca2d9",

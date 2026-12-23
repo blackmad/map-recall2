@@ -5064,7 +5064,17 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 90,
       "materialOverrides": {
-        "stone": "#bfb8a9"
+        "stone": "#bfb8a9",
+        "sandstone": "#a39a89",
+        "concrete": "#a5a19a",
+        "pink": "#b4b2ab",
+        "ochre": "#dcd9cf",
+        "bronze": "#2f3231",
+        "green": "#2c3034",
+        "greyBrick": "#5e463c",
+        "blue": "#2f6b98",
+        "glass": "#46525a",
+        "frame": "#e4e0d4"
       },
       "attribution": {
         "title": "Felix Meritis",
@@ -5086,12 +5096,12 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -43.681007385253906,
-          0,
+          -43.641700744628906,
+          -0.30000001192092896,
           -11.638910293579102
         ],
         "max": [
-          44.47999954223633,
+          45.4900016784668,
           29.5,
           11.310104370117188
         ]
@@ -5101,31 +5111,32 @@
           4.883664696612664,
           52.36999669819762
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.30000001192092896,
         "modelRotationDegrees": 93.27205563832933,
         "facadeBearingDegrees": 183.27205563832933,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 88.16100692749023,
-        "heightMetres": 29.5,
+        "widthMetres": 89.1317024230957,
+        "heightMetres": 29.80000001192093,
         "depthMetres": 22.94901466369629,
         "depthCoverage": 1.001103745078494
       },
-      "triangles": 4766,
-      "bytes": 86892,
+      "triangles": 20158,
+      "bytes": 246980,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "2941e111978e4d8a",
-        "buildVersion": 2,
-        "bytes": 39864,
-        "triangles": 1018
+        "sourceHash": "7d70c6f69ccc8eb6",
+        "buildVersion": 3,
+        "bytes": 84384,
+        "triangles": 4720,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "2941e111978e4d8a",
+        "sourceHash": "7d70c6f69ccc8eb6",
         "buildVersion": 6,
-        "bytes": 44208,
-        "triangles": 1563
+        "bytes": 44432,
+        "triangles": 2525
       }
     },
     "kleine-komedie": {
