@@ -139679,11 +139679,11 @@
         "min": [
           -7.3624653816223145,
           -5.817413395448057e-08,
-          -4.657796382904053
+          -5.091424465179443
         ],
         "max": [
           6.993905067443848,
-          18.049999237060547,
+          16.75,
           5.9079999923706055
         ]
       },
@@ -139692,31 +139692,31 @@
           4.89385793,
           52.36700052
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -5.817413395448057e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 14.356370449066162,
-        "heightMetres": 18.04999929523468,
-        "depthMetres": 10.565796375274658,
-        "depthCoverage": 1.046118452997491
+        "heightMetres": 16.750000058174134,
+        "depthMetres": 10.999424457550049,
+        "depthCoverage": 1.089051926490104
       },
-      "triangles": 16765,
-      "bytes": 254684,
+      "triangles": 16641,
+      "bytes": 252012,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "532e622ba379e4ae",
+        "sourceHash": "2aa3811615415d1a",
         "buildVersion": 2,
-        "bytes": 98904,
-        "triangles": 3779
+        "bytes": 95936,
+        "triangles": 3659
       },
       "lod2": {
-        "sourceHash": "532e622ba379e4ae",
+        "sourceHash": "2aa3811615415d1a",
         "buildVersion": 6,
-        "bytes": 12500,
-        "triangles": 334
+        "bytes": 12384,
+        "triangles": 330
       }
     },
     "koningsplein-1": {

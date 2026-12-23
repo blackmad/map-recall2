@@ -7524,15 +7524,15 @@
     }
   },
   "muntplein-1": {
-    "sourceHash": "532e622ba379e4ae",
+    "sourceHash": "2aa3811615415d1a",
     "buildVersion": 2,
-    "bytes": 98904,
-    "triangles": 3779,
+    "bytes": 95936,
+    "triangles": 3659,
     "lod2": {
-      "sourceHash": "532e622ba379e4ae",
+      "sourceHash": "2aa3811615415d1a",
       "buildVersion": 6,
-      "bytes": 12500,
-      "triangles": 334
+      "bytes": 12384,
+      "triangles": 330
     }
   },
   "koningsplein-1": {

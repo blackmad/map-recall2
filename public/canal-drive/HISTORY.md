@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Van Gogh Museum, EYE, De Gooyer, Sint Olofskapel and Singelkerk rebuilt from photos (2026-12-23)
+
+Five well-known buildings from the 22 December triage, each measured on straightened Gemeente Amsterdam panoramas and compared in the game before and after.
+
+- **Van Gogh Museum, EYE:** taken over from branch `claude/project-thread-8v15la`, finished and checked.
+- **De Gooyer:** the smock was a round tower. It is now the thatched octagon on the square brick foot, with gallery, tail poles and sails. The far
+  models dropped the sails and lattice, so the mill has its own error limits in `landmarkLod.ts` (`LOD1_MAX_ERROR_BY_ID`, `LOD2_MAX_ERROR_M_BY_ID`).
+- **Sint Olofskapel:** both gates (1671), deep windows, buttresses and the lean-to houses. `hull()` in `shell-front-kit.ts` draws a closed solid from
+  its planes.
+- **Singelkerk:** three round-headed axes between two wings on the forecourt; Singel 452 with cut-in windows; the church's own strip beside it no longer
+  has loose parts. The forecourt fence stands on the building line of the Herengracht, not half way up the court (panorama
+  b_20241203_0939_Track01_Sphere_00218). It is declared in the spec as `detachedStructures`.
+- Counts that went down with them: openings off their wall (Van Gogh, De Gooyer, Singelkerk), blank walls (De Gooyer, EYE, Olofskapel), one hidden house.
+
 ## Beurs van Berlage: the café tables no longer block the doors (2026-12-22)
 
 David's note 3fee40d1 ("floating tables, blocked doors"). The model had six table sets across the three porch doors (`beurs-berlage-front.ts`). There are
