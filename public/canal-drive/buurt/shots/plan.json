@@ -1235,6 +1235,17 @@
    "name": "Kattenburg",
    "shots": [
     {
+     "label": "Kattenburgergracht 11-17",
+     "lat": 52.37068501,
+     "lng": 4.91687366,
+     "view": "chase",
+     "at": [
+      4.917295,
+      52.370416,
+      316
+     ]
+    },
+    {
      "label": "Kattenburgerstraat 206-266, Amsterdam (Kattenburg)",
      "lat": 52.3731244,
      "lng": 4.9199042,

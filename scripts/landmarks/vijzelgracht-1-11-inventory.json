@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-1-11",
+ "pand": "0363100012179914",
+ "brief": "scripts/landmarks/vijzelgracht-1-11-brief.md",
+ "signature": [
+  "gables",
+  "h7",
+  "pub"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 9.1,
+   "centre": [
+    4.8919135,
+    52.361945
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 5.4,
+   "centre": [
+    4.8918395,
+    52.3619305
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00158",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "gables",
+     "kind": "other",
+     "where": "bell gables of 1 and 5, white neck gables of 1678 on 9-11",
+     "approxSizeM": [
+      5.4,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "bellGable, scrollNeckGable"
+    },
+    {
+     "id": "h7",
+     "kind": "other",
+     "where": "7: step gable over three round-arched lights",
+     "approxSizeM": [
+      6.4,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "gableFace, archBand"
+    },
+    {
+     "id": "pub",
+     "kind": "other",
+     "where": "1: corner pub in ochre wood under a red awning",
+     "approxSizeM": [
+      5.4,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "slab, stripedAwningOn"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

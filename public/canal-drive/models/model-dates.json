@@ -2187,13 +2187,13 @@
       "dateSource": "asset-update"
     },
     "damstraat-18-20.lod1": {
-      "updatedAt": "2026-12-23T04:33:58.161Z",
-      "version": "6a7a31f7c658511a",
+      "updatedAt": "2026-12-23T05:52:40.089Z",
+      "version": "a47ab5be1ead918d",
       "dateSource": "asset-update"
     },
     "damstraat-18-20.lod2": {
-      "updatedAt": "2026-12-23T04:33:58.161Z",
-      "version": "15b784544700308e",
+      "updatedAt": "2026-12-23T05:52:40.089Z",
+      "version": "40c70e69081defd7",
       "dateSource": "asset-update"
     },
     "damstraat-2-16": {
@@ -2217,13 +2217,13 @@
       "dateSource": "asset-update"
     },
     "damstraat-22-34.lod1": {
-      "updatedAt": "2026-12-23T04:33:58.165Z",
-      "version": "8a29fb6ebd27ead8",
+      "updatedAt": "2026-12-23T04:36:07.857Z",
+      "version": "03803be93d20f89e",
       "dateSource": "asset-update"
     },
     "damstraat-22-34.lod2": {
-      "updatedAt": "2026-12-23T04:33:58.165Z",
-      "version": "c4bddc335cfcc45d",
+      "updatedAt": "2026-12-23T04:36:08.545Z",
+      "version": "4684821b914933b3",
       "dateSource": "asset-update"
     },
     "damstraat-36-44": {
@@ -5817,13 +5817,13 @@
       "dateSource": "asset-update"
     },
     "het-veem.lod1": {
-      "updatedAt": "2026-12-22T23:05:58.794Z",
-      "version": "e821aab9c8e86479",
+      "updatedAt": "2026-12-23T04:33:18.897Z",
+      "version": "e58aacf45222878e",
       "dateSource": "asset-update"
     },
     "het-veem.lod2": {
-      "updatedAt": "2026-12-22T23:05:59.946Z",
-      "version": "cbc2a248e4b4264e",
+      "updatedAt": "2026-12-23T04:33:18.897Z",
+      "version": "e900bc32e8f47d84",
       "dateSource": "asset-update"
     },
     "hillehuis": {
@@ -7111,6 +7111,16 @@
       "version": "40be641726603959",
       "dateSource": "asset-update"
     },
+    "kattenburgergracht-11-17": {
+      "updatedAt": "2026-12-23T06:07:01.713Z",
+      "version": "47d392f6a0a41742",
+      "dateSource": "asset-update"
+    },
+    "kattenburgergracht-3-9": {
+      "updatedAt": "2026-12-23T06:06:51.405Z",
+      "version": "7fdc652e353b8e1a",
+      "dateSource": "asset-update"
+    },
     "kattenkabinet": {
       "updatedAt": "2026-12-02T01:04:02.967Z",
       "version": "b7bbf9910863e3d7",
@@ -7372,13 +7382,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod1": {
-      "updatedAt": "2026-12-22T19:37:33.858Z",
-      "version": "91e3a754b5153404",
+      "updatedAt": "2026-12-23T04:33:18.901Z",
+      "version": "a14339feb686b33b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod2": {
-      "updatedAt": "2026-12-22T19:37:33.858Z",
-      "version": "6e79902abbe9903d",
+      "updatedAt": "2026-12-23T04:33:18.901Z",
+      "version": "50d930573c9b5533",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173": {
@@ -7914,6 +7924,26 @@
     "kloveniersburgwal-47-55.lod2": {
       "updatedAt": "2026-12-22T15:04:07.985Z",
       "version": "809228af8dcf48b9",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-77-85": {
+      "updatedAt": "2026-12-23T06:07:43.993Z",
+      "version": "91dd5e5a095dfe8e",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-87-89": {
+      "updatedAt": "2026-12-23T06:07:55.713Z",
+      "version": "82e45195b4cc1da0",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-91-97": {
+      "updatedAt": "2026-12-23T06:08:07.761Z",
+      "version": "3c8e5fcf9e60a10d",
+      "dateSource": "asset-update"
+    },
+    "kloveniersburgwal-99-103": {
+      "updatedAt": "2026-12-23T06:08:18.289Z",
+      "version": "8966885176946ddb",
       "dateSource": "asset-update"
     },
     "koetshuis-keizersgracht-607": {
@@ -9731,6 +9761,16 @@
       "version": "c038071235e3be4e",
       "dateSource": "asset-update"
     },
+    "nieuwe-herengracht-14": {
+      "updatedAt": "2026-12-23T06:07:11.213Z",
+      "version": "79139ad52592fb26",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-herengracht-18": {
+      "updatedAt": "2026-12-23T06:07:21.977Z",
+      "version": "ee1f748d4b19b215",
+      "dateSource": "asset-update"
+    },
     "nieuwe-herengracht-181-235": {
       "updatedAt": "2026-12-09T13:36:25.546Z",
       "version": "c079e8114893c0a3",
@@ -9744,6 +9784,11 @@
     "nieuwe-herengracht-181-235.lod2": {
       "updatedAt": "2026-12-11T10:41:53.820Z",
       "version": "623e64849c7af9f6",
+      "dateSource": "asset-update"
+    },
+    "nieuwe-herengracht-20": {
+      "updatedAt": "2026-12-23T06:07:31.765Z",
+      "version": "ea7d7ce201eca213",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143": {
@@ -9767,13 +9812,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13.lod1": {
-      "updatedAt": "2026-12-23T04:33:58.165Z",
-      "version": "bf2054e03dc5f602",
+      "updatedAt": "2026-12-23T04:36:08.065Z",
+      "version": "5eb22520a186538d",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13.lod2": {
-      "updatedAt": "2026-12-23T04:33:58.165Z",
-      "version": "662f1c4ba492f7f7",
+      "updatedAt": "2026-12-23T04:36:09.257Z",
+      "version": "44be43f28b00066d",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-15-23": {
@@ -14179,6 +14224,56 @@
     "vijzelbank.lod2": {
       "updatedAt": "2026-12-01T12:23:39.560Z",
       "version": "e196c11cf6ef3299",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-1-11": {
+      "updatedAt": "2026-12-23T06:08:28.625Z",
+      "version": "e89d3f391b7f0827",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-12-18": {
+      "updatedAt": "2026-12-23T06:09:41.921Z",
+      "version": "cbdaf98fffa642d3",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-13-19": {
+      "updatedAt": "2026-12-23T06:08:40.053Z",
+      "version": "40d8b4fa1201e4dc",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-2": {
+      "updatedAt": "2026-12-23T06:10:06.049Z",
+      "version": "e250ce09583f00e7",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-20-26": {
+      "updatedAt": "2026-12-23T06:09:32.125Z",
+      "version": "829013be8ac2011f",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-21-25": {
+      "updatedAt": "2026-12-23T06:08:51.841Z",
+      "version": "2ceb180c726c24af",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-27-35": {
+      "updatedAt": "2026-12-23T06:09:01.201Z",
+      "version": "6152821ac244c49b",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-37-49": {
+      "updatedAt": "2026-12-23T06:09:11.881Z",
+      "version": "940b015ab92a6969",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-4-10": {
+      "updatedAt": "2026-12-23T06:09:53.829Z",
+      "version": "b18061e91b0bd4a2",
+      "dateSource": "asset-update"
+    },
+    "vijzelgracht-51-63": {
+      "updatedAt": "2026-12-23T06:09:21.369Z",
+      "version": "3b780b9055c9f471",
       "dateSource": "asset-update"
     },
     "villa-heineken": {

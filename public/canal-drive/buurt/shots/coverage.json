@@ -325,13 +325,13 @@
  },
  {
   "slug": "kattenburg",
-  "buildings": 1,
+  "buildings": 3,
   "kits": 0,
   "facts": 24,
   "origins": 20,
   "bridges": 2,
   "shots": 2,
-  "plan": 2,
+  "plan": 3,
   "lacks": []
  },
  {
@@ -463,7 +463,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 123,
+  "buildings": 127,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -498,7 +498,7 @@
  },
  {
   "slug": "oostelijke-eilanden",
-  "buildings": 27,
+  "buildings": 29,
   "kits": 0,
   "facts": 67,
   "origins": 98,
@@ -878,7 +878,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 29,
+  "buildings": 32,
   "kits": 0,
   "facts": 63,
   "origins": 42,
