@@ -42,7 +42,9 @@ export type { HouseDesign };
  *   fronts/N/readBalconies, readDormers, readBayWindow, readDoorSurround
  *                         describer prompt v4.3 reads (rows with balconies / {count, kind plain|gabled|none} / rows with a
  *                         bay window / a dressed doorcase): held for every compiler like rowHeads until each class is
- *                         scored at >= 0.8 against the author specs (D1-fix 3 item A)
+ *                         scored at >= 0.8 against the author specs (D1-fix 3 item A). Scored 2026-12-22 on 186 pands:
+ *                         balconies 25/28 and dormers 85/97 pass, and are drawn on undescribed houses from
+ *                         read-fronts.json (houseLine/readFronts.ts); door surrounds 0/13 and bay windows 1/1 stay held
  */
 /** Spec-level front reads no compiler draws yet (dropped by drawableDesign, reported as ignored). */
 export const SPEC_HELD_READS = ['rowHeads', 'readBalconies', 'readDormers', 'readBayWindow', 'readDoorSurround'] as const;
