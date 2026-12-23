@@ -33,7 +33,7 @@ class Near<T extends { at: P2 }> {
 const json = (f: string) => { const b = readFileSync(f); return JSON.parse((b[0] === 0x1f ? gunzipSync(b) : b).toString()); };
 const files = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? files(`${d}/${e.name}`) : [`${d}/${e.name}`]));
 const trees = new Near(files(`${TREES}/tiles`).flatMap(f => (json(f).trees as { lng: number; lat: number }[]).map(t => ({ at: toLocal(t.lng, t.lat) as P2 }))));
-const doors = new Near((json('artifacts/street-life/front-doors-city.json').doors as [number, number, number][]).map(d => ({ at: toLocal(d[0], d[1]) as P2, hw: d[2] })));
+const doors = new Near(files('artifacts/street-life/front-doors-city').flatMap(f => json(f).doors as [number, number, number][]).map(d => ({ at: toLocal(d[0], d[1]) as P2, hw: d[2] })));
 const byEye = new Near(readdirSync(GREENS).filter(f => f !== 'index.json').flatMap(f => decodeGreens(f.slice(0, -5), json(`${GREENS}/${f}`) as GreenTile)).filter(g => !/^(bench|picnic|bistro|scooter)$/.test(g.model)).map(g => ({ at: toLocal(g.lng, g.lat) as P2, half: (g.model === 'climber' ? 2.5 : GREEN_SHADE[g.model][0] / 2) * g.scale + 0.4 })));
 
 const count = { plants: 0, notPlant: 0, crown: 0, moss: 0, byEye: 0, moved: 0, atDoor: 0, kept: 0 }, fronts: { a: P2; b: P2; tufts: Tuft[] }[] = [], LIST = process.argv.includes('--list'), list: unknown[] = [];

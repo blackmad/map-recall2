@@ -1,14 +1,15 @@
 // Where the game draws the house doors near the plants at the fronts (lane street-realism, 2026-12-22):
 //
 //   npx tsx scripts/street-life/front-doors.ts            near the plants read by eye
-//   npx tsx scripts/street-life/front-doors.ts --masks    near those read by read-fronts.ts, to artifacts/street-life/front-doors-city.json
+//   npx tsx scripts/street-life/front-doors.ts --masks [--shard 0/3]   near those read by read-fronts.ts, a file per map
+//                                                         tile in artifacts/street-life/front-doors-city; done tiles are kept (--again)
 //
 // A plant read beside a door in the photo can land in front of the door the game draws, because most houses' doors stand
 // where a generated front puts them. This writes those doors to scripts/street-life/front-doors.json, and
 // build-front-greens.ts moves a plant off a door it blocks. Run it before the builder when a street is added. Doors of
 // custom models, block faces and shop fronts are not in it.
 import '../world/useBrowserMath.js';
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { ROOT, gameChain, loadTile, type Feature } from '../world/pipeline.js';
 import { shellProfiles, shellStreets } from '../world/shellBake.js';
 import { ORIGIN, buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.js';
@@ -39,22 +40,27 @@ const doors = new Map<string, [number, number, number]>();
 extraUsage.record = c => {
   for (const d of doorSpans(c)) {
     const x = c.f.x0 + c.f.ux * d.x, y = c.f.y0 + c.f.uy * d.x;
-    if (!isNear(x, y)) continue;
+    if (!MASKS && !isNear(x, y)) continue;
     const lng = +(ORIGIN.lng + x / kx).toFixed(7), lat = +(ORIGIN.lat + y / M_PER_DEG_LAT).toFixed(7);
     doors.set(`${lng},${lat}`, [lng, lat, +d.hw.toFixed(2)]);
   }
 };
+const CITY = 'artifacts/street-life/front-doors-city', s = process.argv.indexOf('--shard'), [mine, of] = (s > 0 ? process.argv[s + 1] : '0/1').split('/').map(Number);
+const list = () => `{"doors":[\n${[...doors.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(d => JSON.stringify(d)).join(',\n')}\n]}\n`;
+if (MASKS) mkdirSync(CITY, { recursive: true });
 const chain = gameChain();
-for (const t of [...tiles].sort()) {
+for (const [i, t] of [...tiles].sort().entries()) {
+  const file = `${CITY}/${t.replace('/', '_')}.json`;
+  if (MASKS && (i % of !== mine || (existsSync(file) && !process.argv.includes('--again')))) continue;
+  if (MASKS) doors.clear();
   const features = (await loadTile(t, chain)).map(r => r.styled) as Feature[];
   if (!features.length) continue;
   const wanted = features.filter(f => {
     const g = f.geometry as { type: string; coordinates: any } | null, ring: number[][] = !g ? [] : g.type === 'Polygon' ? g.coordinates[0] : g.type === 'MultiPolygon' ? g.coordinates[0][0] : [];
-    return ring.some(p => { const [x, y] = local(p[0], p[1]); return isNear(x, y, NEAR_M * 2); });
+    return MASKS || ring.some(p => { const [x, y] = local(p[0], p[1]); return isNear(x, y, NEAR_M * 2); });
   });
   buildFeatureChunk(wanted, 'photo', 'extras', shellStreets(ROOT, features), shellProfiles(ROOT), features);
+  if (MASKS) writeFileSync(file, list());
   console.log(`${t}: ${wanted.length} of ${features.length} buildings, ${doors.size} doors so far`);
 }
-const out = [...doors.values()].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-writeFileSync(MASKS ? 'artifacts/street-life/front-doors-city.json' : 'scripts/street-life/front-doors.json', `{"doors":[\n${out.map(d => JSON.stringify(d)).join(',\n')}\n]}\n`);
-console.log(`${out.length} doors`);
+if (!MASKS) writeFileSync('scripts/street-life/front-doors.json', list());

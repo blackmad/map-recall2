@@ -4,7 +4,7 @@
 // detail level. A few of many (fronts, `merged`): one mesh of them all. One vertex-colour material a set, whose magenta faces take the item's paint; within `near` the full shape, beyond it the light
 // one; a screen-door dither fades items out from `fade` to `radius`. A dark patch under each stands in for its shadow,
 // so the sun's shadow pass draws none of them.
-// Cars are off unless `?parkedCars=1` (PARKED_CARS_DEFAULT). `?frontGreens=0`, `?frontLeaves=0` (the leaves of front-leaves-v1): that set is not fetched, registered or drawn.
+// Cars are off unless `?parkedCars=1` (PARKED_CARS_DEFAULT). `?frontGreens=0`, `?frontLeaves=0` (the leaves of front-leaves-v1), `?streetPosts=0`: that set is not fetched, registered or drawn.
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
 import { GroundWait, onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
@@ -16,6 +16,7 @@ import { CAR_PAINTS, CAR_TILE_M, PARKED_CARS_DEFAULT, PARKED_CARS_EXTRACT, decod
 import { FRONT_GREENS_DEFAULT, FRONT_GREENS_EXTRACT, decodeGreens } from '../frontGreens/extract';
 import { FRONT_LEAVES_EXTRACT, decodeLeaves } from '../frontGreens/leaves';
 import { tuftModel, type Tuft } from '../frontGreens/tuft';
+import { POST_SHADE, STREET_POSTS_EXTRACT, decodePosts, postMesh } from '../streetPosts/extract';
 import { GREEN_SHADE, greenModel, type GreenModelId } from '../frontGreens/models';
 
 const W = () => globalThis as any;
@@ -26,6 +27,7 @@ function flagOn(name: string, env: string, kill: string, dflt: boolean): boolean
 }
 export const parkedCarsOn = (): boolean => flagOn('parkedCars', 'PARKED_CARS', '__canalRecallParkedCars', PARKED_CARS_DEFAULT);
 export const frontLeavesOn = (): boolean => flagOn('frontLeaves', 'FRONT_LEAVES', '__canalRecallFrontLeaves', true);
+export const streetPostsOn = (): boolean => flagOn('streetPosts', 'STREET_POSTS', '__canalRecallStreetPosts', true);
 export const frontGreensOn = (): boolean => flagOn('frontGreens', 'FRONT_GREENS', '__canalRecallFrontGreens', FRONT_GREENS_DEFAULT);
 
 export interface StreetItem { model: string; paint: CarPaint; lng: number; lat: number; yaw: number; scale?: number; /** Metres over the ground. */ z?: number }
@@ -59,6 +61,11 @@ export const FRONT_LEAVES: StreetSet = {
   name: 'front-leaves', extract: FRONT_LEAVES_EXTRACT, order: 35, roughness: 0.85, lift: SIDEWALK_TOP,
   range: { desktop: { radius: 120, fade: 90, near: 22 }, touch: { radius: 70, fade: 50, near: 12 } },
   decode: decodeLeaves, mesh: (m, lo) => tuftModel(m as Tuft, lo),
+};
+export const STREET_POSTS: StreetSet = {
+  name: 'street-posts', extract: STREET_POSTS_EXTRACT, order: 34, roughness: 0.6, lift: SIDEWALK_TOP,
+  range: { desktop: { radius: 130, fade: 100, near: 18 }, touch: { radius: 80, fade: 60, near: 10 } },
+  decode: decodePosts, mesh: (_m, lo) => postMesh(lo), shade: () => POST_SHADE,
 };
 export const MIN_ZOOM = 16;
 export const REBUILD_M = 15;

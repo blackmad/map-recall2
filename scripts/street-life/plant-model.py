@@ -2,7 +2,7 @@
 
     python3 -m venv venv && venv/bin/pip install tensorflow-cpu pillow
     curl -s https://storage.googleapis.com/download.tensorflow.org/models/deeplabv3_mnv2_ade20k_train_2018_12_03.tar.gz | tar xz -C <dir>
-    venv/bin/python -I scripts/street-life/plant-model.py <dir>/deeplabv3_mnv2_ade20k_train_2018_12_03/frozen_inference_graph.pb [--watch]
+    venv/bin/python -I scripts/street-life/plant-model.py <dir>/deeplabv3_mnv2_ade20k_train_2018_12_03/frozen_inference_graph.pb [--watch] [--shard 0/3]
 
 The model (DeepLab v3 on MobileNet, trained on ADE20K, Apache 2.0) names every spot of a photo. For each cell of
 artifacts/street-life/front-masks it writes front-plants/<cell>.json: per front, per plant, per square of leaves how sure
@@ -11,7 +11,7 @@ row] below it that are plant too: a shrub stands before the wall, so two photos 
 by eye, "at least 30 % sure" is right 94 times in 100 and keeps 83 % of the real plants; colour alone was right 74 times.
 --watch goes on until the readers stop. Views are deleted once read.
 """
-import json, os, shutil, subprocess, sys, time
+import json, os, shutil, subprocess, sys, time, zlib
 
 os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'
 import numpy as np
@@ -29,7 +29,7 @@ with graph.as_default():
     with open(sys.argv[1], 'rb') as f:
         definition.ParseFromString(f.read())
     tf.import_graph_def(definition, name='')
-session = tf.compat.v1.Session(graph=graph, config=tf.compat.v1.ConfigProto(intra_op_parallelism_threads=2, inter_op_parallelism_threads=1))
+session = tf.compat.v1.Session(graph=graph, config=tf.compat.v1.ConfigProto(intra_op_parallelism_threads=1 if '--shard' in sys.argv else 2, inter_op_parallelism_threads=1))
 
 
 def sure(path):
@@ -77,8 +77,9 @@ def read(key):
     return len(views)
 
 
+mine, of = map(int, sys.argv[sys.argv.index('--shard') + 1].split('/')) if '--shard' in sys.argv else (0, 1)
 while True:
-    keys = [n[:-5] for n in sorted(os.listdir(f'{BASE}/front-masks')) if n.endswith('.json') and os.path.isdir(f'{BASE}/front-views/{n[:-5]}')]
+    keys = [n[:-5] for n in sorted(os.listdir(f'{BASE}/front-masks')) if zlib.crc32(n.encode()) % of == mine and n.endswith('.json') and os.path.isdir(f'{BASE}/front-views/{n[:-5]}')]
     for key in keys:
         t = time.time()
         print(key, read(key), 'files of views', round(time.time() - t), 's', flush=True)
