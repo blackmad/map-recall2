@@ -22,5 +22,24 @@
   ],
   "built": "1888-1894",
   "style": "16-pand neo-renaissance Amsterdam brick shopfront row with speklagen, dormers, stepped gable, and Cafecito corner",
-  "notes": "16 contiguous BAG panden along the easternmost even stretch of Kinkerstraat: dark-painted 28, white-ground 24 with steep roof gable, twin-gabled 22, long 6-20 red-brick neo-renaissance row with white speklagen and pediment dormers, dark stepped gable at 4, and Cafecito white-ground corner at 2. Measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11; docs/images/kinkerstraat/kinker-2-30-sheet.jpg)."
+  "notes": "16 contiguous BAG panden from the Da Costastraat (30, cut corner with balconies and a slate spire) to the Bilderdijkkade (2, white ground floor, blind window columns): 28 painted black, 24-22 a taller pair 'ANNO 1888', 20-6 one design with white courses and lintel fans, mansard and a dormer per house, 4 a brick gable. Fronts read off Gemeente Amsterdam panoramas (CC BY 4.0) of June and July 2025; the ids are in the builder.",
+  "materialOverrides": {
+    "brick": "#917d75",
+    "ochre": "#9b8172",
+    "greyBrick": "#343a43",
+    "pink": "#826b63",
+    "stone": "#ebe8de",
+    "sandstone": "#b9ae9c",
+    "frame": "#f2f0e8",
+    "slate": "#474b52",
+    "concrete": "#8f8d88",
+    "gold": "#77756f",
+    "bronze": "#262a2f",
+    "copper": "#9c7f52",
+    "red": "#6b2a33",
+    "green": "#2f4138",
+    "blue": "#e9e7df",
+    "dark": "#22262a",
+    "glass": "#4f6d80"
+  }
 }
