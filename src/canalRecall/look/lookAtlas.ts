@@ -116,8 +116,8 @@ export function lookAtlasStamp(bundleSrc: string, search?: string): string | nul
     if (!stamp) return stamp;
     // `?windowRecess=0` (windowRecess.ts) paints the cells without the recess, sills and plinth contact: its own too.
     // `?doorRecess=0` (doorRecess.ts) paints the doors flat as before: its own too.
-    // `?clearWindows=1` (clearWindows.ts) paints wider white frames: its own until it is the default.
-    return `${stamp}${paneFillOn() ? '' : '~paneFill0'}${stoneAccentsOn(search) ? '~stoneAccents' : ''}${windowRecessOn(search) ? '' : '~windowRecess0'}${doorRecessOn(search) ? '' : '~doorRecess0'}${clearWindowsOn(search) ? '~clearWindows' : ''}`;
+    // `?clearWindows=0` (clearWindows.ts) paints the thin cream frames as before: its own too.
+    return `${stamp}${paneFillOn() ? '' : '~paneFill0'}${stoneAccentsOn(search) ? '~stoneAccents' : ''}${windowRecessOn(search) ? '' : '~windowRecess0'}${doorRecessOn(search) ? '' : '~doorRecess0'}${clearWindowsOn(search) ? '' : '~clearWindows0'}`;
   } catch { return null; }
 }
 

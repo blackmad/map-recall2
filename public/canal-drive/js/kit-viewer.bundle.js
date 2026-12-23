@@ -10463,7 +10463,7 @@
   }
 
   // src/canalRecall/look/clearWindows.ts
-  var CLEAR_WINDOWS_DEFAULT = false;
+  var CLEAR_WINDOWS_DEFAULT = true;
   function clearWindowsOn(search) {
     try {
       const g3 = globalThis, q2 = search ?? g3.location?.search;

@@ -12,8 +12,8 @@
  */
 type FlagGlobals = { __canalRecallClearWindows?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
-/** Off until David has seen it on one street. */
-export const CLEAR_WINDOWS_DEFAULT: boolean = false;
+/** On: David's yes for the whole city on two streets' before and after (2026-12-23). */
+export const CLEAR_WINDOWS_DEFAULT: boolean = true;
 export function clearWindowsOn(search?: string): boolean {
   try {
     const g = globalThis as FlagGlobals, q = search ?? g.location?.search;
