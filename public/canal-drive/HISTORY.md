@@ -15,7 +15,7 @@ each citywide:
   `roofSlab.ts` paints them as pale metal.
 
 `hallLook.ts` is new in the shed kit: a wall colour plus bands (glass, concrete, railing, with uprights) read off a street photo, listed by outline in
-`scripts/data/hall-looks.json`. The RAI's southern halls, their deck, the entrance building and the car park's three round ramps use it. It says bands
+`scripts/data/hall-looks.json`. The RAI's halls, their deck, the entrance building, the car park's three round ramps and the hall at the Oosterdok use it. It says bands
 that run round a whole building, nothing that differs per wall.
 
 **Hidden buildings stand whole in the tiles again.** A building cut for a street and later covered by a custom model lost its pieces without getting its
