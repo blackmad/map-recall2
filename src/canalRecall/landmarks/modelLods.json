@@ -1179,15 +1179,15 @@
   }
  },
  "hollandsche-schouwburg": {
-  "sourceHash": "8e49862cadb52062",
+  "sourceHash": "ba789b836b636f4e",
   "buildVersion": 2,
-  "bytes": 21328,
-  "triangles": 818,
+  "bytes": 68868,
+  "triangles": 3022,
   "lod2": {
-   "sourceHash": "8e49862cadb52062",
+   "sourceHash": "ba789b836b636f4e",
    "buildVersion": 6,
-   "bytes": 4928,
-   "triangles": 101
+   "bytes": 14120,
+   "triangles": 474
   }
  },
  "jewish-museum": {

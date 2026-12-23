@@ -2710,20 +2710,36 @@
         4.911038960823893,
         52.36635690328413
       ],
-      "headingDegrees": 29.417858823710475,
-      "lengthMetres": 34.30706097325767,
-      "widthMetres": 15.904390015706582
+      "headingDegrees": 0,
+      "lengthMetres": 37.6,
+      "widthMetres": 31.4
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": -0.4178588237104748,
+    "facingOffsetDegrees": 0,
     "spatialSuppression": false,
     "surveyed": {
       "anchor": [
         4.911038960823893,
         52.36635690328413
       ],
-      "northOffsetDegrees": 209,
-      "source": "Current PDOK BAG polygon contours; surveyed plan retains courtyard holes and explicitly identified contextual nursery."
+      "northOffsetDegrees": 0,
+      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012180950 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres; the street front measured on Gemeente Amsterdam panoramas b_20241210_1246_Track19_Sphere_00088 and recording_2025-06-19_04-38-42_01216 (CC BY 4.0)."
+    },
+    "materialOverrides": {
+      "concrete": "#aeb096",
+      "sandstone": "#bbbda4",
+      "pink": "#c6c7b2",
+      "ochre": "#857f4e",
+      "stone": "#878d93",
+      "bronze": "#24272a",
+      "dark": "#24272a",
+      "frame": "#d3d3c4",
+      "glass": "#46525a",
+      "slate": "#5a5d5f",
+      "greyBrick": "#6d7476",
+      "green": "#5d7a80",
+      "gold": "#c4b489",
+      "red": "#6e3a2c"
     },
     "attribution": {
       "title": "Hollandsche Schouwburg",
@@ -2731,7 +2747,7 @@
       "sourceUrl": "https://www.winhov.com/en/projects/national-holocaust-museum/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by Office Winhov and museum official imagery; current BAG contours fetched 2026-10-04, no imported meshes/textures."
+      "modifications": "Original texture-free geometry read from Gemeente Amsterdam panoramas (CC BY 4.0) on the BAG outline, with roofs and side galleries from 3DBAG (CC BY 4.0). No meshes or pixels imported."
     },
     "bagYear": 1892
   },

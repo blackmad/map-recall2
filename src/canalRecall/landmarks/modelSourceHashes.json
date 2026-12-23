@@ -1,5 +1,5 @@
 {
-  "toolchain": "99194e8c743d8d15e5bb1a982657e0a1997828e1f794c565a6a921b5396114b3",
+  "toolchain": "39e46df408b55956b4b188fd1445165aa237b5986ba1d9b58c40b2e96113fe1c",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -353,7 +353,7 @@
     "hofkerk": "bac8f6ca8283bec38843506cac148e36e11ae58c6d1865e7eb3a2969dc7e9156",
     "holland-casino-amsterdam": "09a534443426d85655ff2a4e8cbfefd661dfe3cb3e942dabd67eb08f656567df",
     "hollandsche-manege": "0ca28eeefa7251d488109dec929a44843ae230b0131a5a6b7aa14ca5e2ce8742",
-    "hollandsche-schouwburg": "d6263a7a3ccd424fec8d0c360fe5f22f27001bb466ed2989419e6a5953979860",
+    "hollandsche-schouwburg": "5259e343c32a70cef1af3e57ff629e176d92d0743ff8c4791067a296baed2dd5",
     "holocaust-namenmonument": "26a9b94960dd2ab598fa99cdf3f64ad819b38db1fec79de59ca505c8954397e7",
     "homo-sapiens-colonnade": "9070f2f567bff7e6d9b017390368839a3a4e30ecbd9e3cf2e5ee1dce561df585",
     "homomonument": "0c8d2c3804c0c9d8ed02bb4d085a4c030547580f444149c7648459ac774cf8d4",
