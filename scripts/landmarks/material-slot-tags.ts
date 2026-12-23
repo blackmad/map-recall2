@@ -1517,6 +1517,18 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     ochre: {slot: 'accent', measured: '#e0993f', why: 'palette name only: the orange programme banner'},
     blue: {slot: 'accent', measured: '#5b8794', why: 'the blue programme banner'},
   },
+  // Sint-Nicolaaslyceum (rebuilt 2026-12): colours read off the rectified 2022-03-23 panorama crops of the north, east and west walls.
+  'sint-nicolaaslyceum': {
+    concrete: {slot: 'stone', measured: '#9a9f95', why: 'the rough grey-green precast bands, columns and seating steps'},
+    ochre: {slot: 'stucco', measured: '#dedccd', why: 'palette name only: the cream wall panels, sun fins, soffits and railings'},
+    stone: {slot: 'stone', measured: '#454b50', why: 'the dark stone cladding of the base, the west block and the schoolyard deck'},
+    white: {slot: 'frame', measured: '#eceade', why: 'the pale sash frames and the white doors'},
+    bronze: {slot: 'frame', measured: '#8d7350', why: 'the wooden mullions and window frames'},
+    glass: {slot: 'glass', measured: '#56738a', why: 'window glass'},
+    canopyGlass: {slot: 'glass', measured: '#d2e8e4', why: 'the atrium roof, lit from behind'},
+    dark: {slot: 'door', measured: '#23282b', why: 'the ribbed garage doors in the base'},
+    red: {slot: 'paint', measured: '#b8323a', why: 'the red school name'},
+  },
   'de-bijenkorf': {
     stone: {slot: 'stone', measured: '#c5b8a6', why: 'the buff-grey sandstone piers, bands and cornices of the 1914 Damrak front. White reference: the white window frames in the same crop (90th-percentile pixels; the panes mirror a bright sky, so the reference runs a little high). Piers 0.75-0.84 per channel x #ece8dc: #c6b097, #c6ac91 (2025-06-16 recording_2025-06-16_06-42-40_01831/01834, warm low sun), #c9c1b4, #c6c3bc (2025-07-03 recording_2025-07-03_03-29-47_02582/02583, overcast cool). Was #cfc2a6 drawn #cfc5ae'},
     brick: {slot: 'brick', measured: '#826e63', why: 'the dull brown brick panels between the piers: #947c6d, #967c6c, #94827c, #928481 in the same four crops (0.55-0.58 of the frames), 0.69 of the stone piers. Drawn at #947e72 the panels read 0.80 of the piers in game (eye frame at the 02582 pose), so lowered to #826e63 to keep the brick/stone step of the photo. Was #9a5240, which the city brick rule drew #b5614d, an orange-red the front does not have'},

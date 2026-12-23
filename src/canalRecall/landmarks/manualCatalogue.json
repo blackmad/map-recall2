@@ -75928,12 +75928,15 @@
     "bagYear": 2013,
     "category": "landmark",
     "materialOverrides": {
-      "concrete": "#858a84",
-      "glass": "#4f5c63",
-      "sandstone": "#c9cbbd",
-      "stone": "#343a3e",
-      "red": "#a0473b",
-      "canopyGlass": "#6f8796"
+      "concrete": "#9a9f95",
+      "glass": "#56738a",
+      "ochre": "#dedccd",
+      "stone": "#454b50",
+      "red": "#b8323a",
+      "canopyGlass": "#d2e8e4",
+      "bronze": "#8d7350",
+      "white": "#eceade",
+      "dark": "#23282b"
     },
     "attribution": {
       "title": "Sint-Nicolaaslyceum (DP6 architectenbureau, 2012)",
