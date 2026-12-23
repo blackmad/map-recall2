@@ -3432,16 +3432,16 @@
   }
  },
  "zuiderkerk": {
-  "sourceHash": "99c27225164965b1",
+  "sourceHash": "37e8ba8770a448cc",
   "buildVersion": 3,
-  "bytes": 122992,
-  "triangles": 6828,
+  "bytes": 147884,
+  "triangles": 8659,
   "far": true,
   "lod2": {
-   "sourceHash": "99c27225164965b1",
+   "sourceHash": "37e8ba8770a448cc",
    "buildVersion": 6,
-   "bytes": 16908,
-   "triangles": 605
+   "bytes": 18048,
+   "triangles": 695
   }
  },
  "muiderkerk": {

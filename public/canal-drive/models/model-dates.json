@@ -12092,8 +12092,13 @@
       "dateSource": "asset-update"
     },
     "stadhuis.lod1": {
-      "updatedAt": "2026-12-05T15:52:33.853Z",
-      "version": "75607d1161eff685",
+      "updatedAt": "2026-12-23T01:14:21.942Z",
+      "version": "89716dbc63563368",
+      "dateSource": "asset-update"
+    },
+    "stadhuis.lod2": {
+      "updatedAt": "2026-12-23T01:15:29.062Z",
+      "version": "0b1617e13eb7d2e5",
       "dateSource": "asset-update"
     },
     "stadsbank-van-lening": {
@@ -14382,8 +14387,8 @@
       "dateSource": "asset-update"
     },
     "zuiderkerk": {
-      "updatedAt": "2026-10-19T19:27:00.588Z",
-      "version": "99c27225164965b1",
+      "updatedAt": "2026-12-23T01:30:18.794Z",
+      "version": "37e8ba8770a448cc",
       "dateSource": "asset-update"
     },
     "zuiderkerk.lod1": {

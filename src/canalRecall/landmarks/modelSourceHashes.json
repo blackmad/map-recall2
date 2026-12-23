@@ -1,5 +1,5 @@
 {
-  "toolchain": "8dfa33e07c2e75161ee2e0f6101ca29e2a025620bfde3d89c5e23891d35ccf02",
+  "toolchain": "ca87d8d5ea3e6a6158266513a8a140245520fd5c71a9a093e7db2d6fe61fde62",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -988,7 +988,7 @@
     "zonnehuis": "af265abdc802a01b476ddd45ceef48cf850e9a3a91a0820cea399133ae585d5f",
     "zuidelijk-ventilatiegebouw-ij-tunnel": "610ab7c8158abe464ac54c95405848c1ad4da8b0a49a789f30adf52d87eaf389",
     "zuiderbad": "c13e7dbbf9b4c36163e1d894d6f2b918fd83b0a7e1e1785dba7b30a993ded341",
-    "zuiderkerk": "6089905a4388a96e21775b4af58dd666750a84749ea68cf5d421634c52ce12b1",
+    "zuiderkerk": "aa55c881db52a356df8eaa9e68d526c220a75e2df311f9178c5854b60796ba10",
     "zuiveringshal-west": "5426a4c0649d844ba6db3b31ed725f85429530909bb9953e6d4e64308480f683",
     "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c"
   }

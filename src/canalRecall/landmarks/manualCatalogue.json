@@ -18346,7 +18346,7 @@
         52.37027264228956
       ],
       "northOffsetDegrees": 0,
-      "source": "Current BAG 0363100012171559 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the anchor."
+      "source": "Plan: registered outline (BAG 0363100012171559). Heights of roofs and tower: national height survey (AHN). Fronts and tower: municipal street panoramas of 2018, 2021 and 2022, laid on the walls."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -18360,7 +18360,9 @@
       "frame": "#e8e4d6",
       "gold": "#d9b44a",
       "red": "#9c2a22",
-      "bronze": "#4b4a42"
+      "bronze": "#62666a",
+      "sandstone": "#e6dfc8",
+      "ochre": "#efece4"
     },
     "attribution": {
       "title": "Zuiderkerk",
@@ -18368,7 +18370,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Zuiderkerk_(Amsterdam)",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry from BAG/3DBAG massing; reference photographs guided architectural detail, no pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The north gable, hidden behind houses, is guessed."
     },
     "buildingFootprint": {
       "type": "Polygon",
