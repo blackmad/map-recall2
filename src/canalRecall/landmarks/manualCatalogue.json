@@ -332420,5 +332420,180 @@
     ]
    ]
   }
+ },
+ {
+  "id": "herengracht-581-585",
+  "name": "Herengracht 581-585",
+  "modelUrl": "./models/herengracht-581-585.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012178941",
+   "NL.IMBAG.Pand.0363100012178775",
+   "NL.IMBAG.Pand.0363100012178776"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89732028,
+    52.36538691
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 24.5,
+   "widthMetres": 23.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.89732028,
+    52.36538691
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012178941 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.6,
+  "galleryView": {
+   "yawDeg": -163,
+   "pitchDeg": 10
+  },
+  "bagYear": 1750,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#765c50",
+   "pink": "#96705f",
+   "greyBrick": "#4f4a48",
+   "ochre": "#c2a15a",
+   "blue": "#24282a"
+  },
+  "attribution": {
+   "title": "Herengracht 581-585",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8973851,
+       52.3653934
+      ],
+      [
+       4.8973811,
+       52.3654014
+      ],
+      [
+       4.8973636,
+       52.3654364
+      ],
+      [
+       4.8973458,
+       52.365472
+      ],
+      [
+       4.897203,
+       52.3654448
+      ],
+      [
+       4.8972244,
+       52.3654018
+      ],
+      [
+       4.8972318,
+       52.365403
+      ],
+      [
+       4.897306,
+       52.3652513
+      ],
+      [
+       4.8974418,
+       52.3652781
+      ],
+      [
+       4.8973851,
+       52.3653934
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8974537,
+       52.3653699
+      ],
+      [
+       4.8974279,
+       52.365365
+      ],
+      [
+       4.8974077,
+       52.3654056
+      ],
+      [
+       4.8973811,
+       52.3654014
+      ],
+      [
+       4.8973851,
+       52.3653934
+      ],
+      [
+       4.8974418,
+       52.3652781
+      ],
+      [
+       4.8974946,
+       52.3652874
+      ],
+      [
+       4.8974537,
+       52.3653699
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8975171,
+       52.3653567
+      ],
+      [
+       4.8975049,
+       52.3653819
+      ],
+      [
+       4.8974523,
+       52.3653727
+      ],
+      [
+       4.8974537,
+       52.3653699
+      ],
+      [
+       4.8974946,
+       52.3652874
+      ],
+      [
+       4.8974982,
+       52.3652881
+      ],
+      [
+       4.897546,
+       52.3652972
+      ],
+      [
+       4.8975171,
+       52.3653567
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]
