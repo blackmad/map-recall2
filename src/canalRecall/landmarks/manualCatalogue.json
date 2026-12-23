@@ -525,7 +525,8 @@
     "suppressOsmIds": [
       "w267565714",
       "NL.IMBAG.Pand.0363100012169859",
-      "NL.IMBAG.Pand.0363100012168735"
+      "NL.IMBAG.Pand.0363100012168735",
+      "NL.IMBAG.Pand.0363100012169871"
     ],
     "footprint": {
       "centre": [
@@ -265829,7 +265830,8 @@
       "NL.IMBAG.Pand.0363100012253893",
       "NL.IMBAG.Pand.0363100012173841",
       "NL.IMBAG.Pand.0363100012173855",
-      "NL.IMBAG.Pand.0363100012173856"
+      "NL.IMBAG.Pand.0363100012173856",
+      "NL.IMBAG.Pand.0363100012253892"
     ],
     "spatialSuppression": false,
     "footprint": {
