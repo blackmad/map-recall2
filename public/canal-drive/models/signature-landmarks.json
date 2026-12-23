@@ -1814,17 +1814,29 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modifications": "Original texture-free shared-palette city-hall and opera ensemble, rebuilt against native current roof/part polygons. Curved marble foyer bays, brick auditorium, stepped office wings, glazed passage canopy and raised volumes preserve source apertures. No imported geometry/textures, whole-parcel cap or proposed future garden interiors."
       },
+      "materialOverrides": {
+        "brick": "#8a4c3b",
+        "stone": "#d6d5cf",
+        "sandstone": "#c2c0b8",
+        "frame": "#bfc4c3",
+        "greyBrick": "#474c4e",
+        "copper": "#4d6e5f",
+        "slate": "#6d6e6b",
+        "gold": "#c9a552",
+        "canopyGlass": "#9fbdb7",
+        "concrete": "#8d8c87"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -102.94824981689453,
-          0,
-          -103.60016632080078
+          -105.64666748046875,
+          -3.814697322468419e-7,
+          -103.52144622802734
         ],
         "max": [
-          106.49171447753906,
-          22,
-          94.93000793457031
+          106.37999725341797,
+          31.780000686645508,
+          94.66999816894531
         ]
       },
       "placement": {
@@ -1832,33 +1844,32 @@
           4.90086458624536,
           52.367798989750916
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -3.814697322468419e-7,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 90,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 209.4399642944336,
-        "heightMetres": 22,
-        "depthMetres": 198.5301742553711,
-        "depthCoverage": 1.0019206410497652
+        "widthMetres": 212.02666473388672,
+        "heightMetres": 31.78000106811524,
+        "depthMetres": 198.19144439697266,
+        "depthCoverage": 1.0002111757851413
       },
-      "triangles": 38103,
-      "bytes": 417172,
+      "triangles": 31311,
+      "bytes": 423864,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "9c2dbf672421e4d3",
-        "buildVersion": 2,
-        "bytes": 78376,
-        "triangles": 5663,
-        "lod1SourceHash": "496ec9570d8bbc8d"
+        "sourceHash": "481a4c2736211e24",
+        "buildVersion": 3,
+        "bytes": 322312,
+        "triangles": 22524,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "9c2dbf672421e4d3",
+        "sourceHash": "481a4c2736211e24",
         "buildVersion": 6,
-        "bytes": 50064,
-        "triangles": 3773,
-        "lod1SourceHash": "496ec9570d8bbc8d"
+        "bytes": 61908,
+        "triangles": 3343
       }
     },
     "teun-de-jager": {

@@ -561,17 +561,16 @@
   }
  },
  "stadhuis": {
-  "sourceHash": "9c2dbf672421e4d3",
-  "buildVersion": 2,
-  "bytes": 78376,
-  "triangles": 5663,
-  "lod1SourceHash": "496ec9570d8bbc8d",
+  "sourceHash": "481a4c2736211e24",
+  "buildVersion": 3,
+  "bytes": 322312,
+  "triangles": 22524,
+  "far": true,
   "lod2": {
-   "sourceHash": "9c2dbf672421e4d3",
+   "sourceHash": "481a4c2736211e24",
    "buildVersion": 6,
-   "bytes": 50064,
-   "triangles": 3773,
-   "lod1SourceHash": "496ec9570d8bbc8d"
+   "bytes": 61908,
+   "triangles": 3343
   }
  },
  "teun-de-jager": {

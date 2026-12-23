@@ -1,5 +1,5 @@
 {
-  "toolchain": "7d0b537fb1de1a7d1a88804e66ec197d835802af30d293f09a9013f1c9c3ef44",
+  "toolchain": "8dfa33e07c2e75161ee2e0f6101ca29e2a025620bfde3d89c5e23891d35ccf02",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -831,7 +831,7 @@
     "staalk-orteliusstraat-west-noord": "7db809f1927dc303585032399a25bb0b1e72a3f8c02c43af75b3a353867300cf",
     "staalk-orteliusstraat-west-zuid": "3bcaecf79154bf8ab628e2c0d389facd46b0a552b3b3e9423d1b5f94ed79b756",
     "stadhouderskade-105-114": "72af0b7194e17c6fb02258279035bdfd0924c9198f5807d630312b8e9a81afb5",
-    "stadhuis": "e92e38aeb5ccd92a475a4c01e125c71e72d3aa161497003ff5632548981d56b2",
+    "stadhuis": "95e02a0a4fe55cb44f4965912e8f1b82a27bcf3fc70f6ee6bf3eaabe853c0610",
     "stadsbank-van-lening": "a22765492c7e00b1dd19acf2fbf4accb289556ed309254f7718df439216b891f",
     "stadsloket-nieuw-west": "84b8fcc8b221c651dffff6c37c9feab8b2af008c8a0853d9f0e159ce18ae3bb1",
     "stadsloket-zuid": "ba19a987c53505010e14e2e22065b0931109b04d3ff4812cff5fe63a73ddee3d",

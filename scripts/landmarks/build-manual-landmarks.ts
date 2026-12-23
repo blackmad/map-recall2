@@ -279,7 +279,7 @@ import {buildSignLabelGeometry, getSignFontAtlas, type SignFontAtlas} from './si
 const signLabelAtlas: SignFontAtlas | null = process.env.SIGN_LABEL !== '0' ? await getSignFontAtlas() : null;
 import {buildNieuweKerk} from './nieuwe-kerk-builder';
 import {buildConcertgebouw} from './concertgebouw-builder';
-import {buildStadhuis,setStoperaOpeningsMode} from './stadhuis-builder';
+import {buildStadhuis} from './stadhuis-builder';
 import {lod1SourcePath} from './lod1-sources';
 import {SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './set-in-parts';
 import {buildHeinekenExperience} from './heineken-builder';
@@ -974,7 +974,7 @@ function snapPartOpenings(id:string){
 }
 // 8-bit normals (as street chunks, tiles and house recipes ship): flat-shaded walls lose nothing visible, and the vertex
 // stream shrinks by ~15 % (Stopera's window reveals, 2026-12-05: 491.7 -> 417 KB at the same 38k triangles).
-const NORMAL8_IDS=new Set(['stadhuis']);
+const NORMAL8_IDS=new Set<string>([]);
 // Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
 // (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
 const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof','cooperatiehof-noord','cooperatiehof-west','cooperatiehof-oost','diamantbuurt-amsteldijk','diamantbuurt-smaragdstraat','diamantbuurt-granaatstraat','diamantbuurt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid']);
@@ -2040,7 +2040,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   {const prev=manifest.models[id];manifest.models[id]=await save(id);if(prev?.lod1)manifest.models[id].lod1=prev.lod1;if(prev?.lod2)manifest.models[id].lod2=prev.lod2;}
   if(preSetIn){parts=preSetIn;await save(id,lod1SourcePath(id),true,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
-  if(id==='stadhuis'){parts=[];setSink(0);setStoperaOpeningsMode('flat');try{const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;buildStadhuis(w,d,helpers);}finally{setStoperaOpeningsMode('reveal');}await save(id,lod1SourcePath(id),false);}
 }
 // Record the source hash of every model this run built; skipped models already match. Models outside this run keep their recorded hash.
 {

@@ -6890,7 +6890,7 @@
         52.367798989750916
       ],
       "northOffsetDegrees": 0,
-      "source": "Exact current two same-BAG parents and 23 mapped parts including recorded elevated volumes/glazed passage roofs; mapped heights5–22m, complex 3DBAG maximum not assigned to whole component."
+      "source": "Registered outline in 23 parts; roof heights from the national height survey (offices 22.9 m, foyer 15.2, auditorium 22.2, stage tower 31.8); walls read on 23 December 2026 off panoramas TMX7316010203-002541_pano_0001_000129, TMX7316010203-001981_pano_0000_000773, TMX7316010203-000998_pano_0004_001144, TMX7316010203-002310_pano_0000_000190, TMX7316010203-000355_pano_0001_001574, TMX7316010203-001658_pano_0000_001018 and TMX7316010203-002541_pano_0001_000020."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -6900,7 +6900,19 @@
       "sourceUrl": "https://www.operaballet.nl/stopera-amsterdam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free shared-palette city-hall and opera ensemble, rebuilt against native current roof/part polygons. Curved marble foyer bays, brick auditorium, stepped office wings, glazed passage canopy and raised volumes preserve source apertures. No imported geometry/textures, whole-parcel cap or proposed future garden interiors."
+      "modifications": "Rebuilt by hand on 23 December 2026 from street panoramas and the height survey: six white marble slabs with great windows round the opera foyer, the brick auditorium and stage tower, brick office fronts with their glass stair drums, the covered street, the gate with the city arms and the marble and glass box over the Amstelhoek. No imported mesh or textures."
+    },
+    "materialOverrides": {
+      "brick": "#8a4c3b",
+      "stone": "#d6d5cf",
+      "sandstone": "#c2c0b8",
+      "frame": "#bfc4c3",
+      "greyBrick": "#474c4e",
+      "copper": "#4d6e5f",
+      "slate": "#6d6e6b",
+      "gold": "#c9a552",
+      "canopyGlass": "#9fbdb7",
+      "concrete": "#8d8c87"
     }
   },
   {

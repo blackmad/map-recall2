@@ -260,9 +260,8 @@ export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window
   // rows, the half-columns and the drum's windows for ~1,550 triangles instead of ~540.
   'felix-meritis': 0.25,
-  // Stopera (2026-12-05): baked from its flat-openings lod1 source (lod1-sources.ts); at 1.25 m every wall went blank
-  // (1.5k triangles), at 0.3 m the window grid reads for 3.8k triangles / 50 KB (the old sticker-box lod2: 7.0k / 123 KB).
-  stadhuis: 0.3,
+  // Stopera (rebuilt 2026-12-23 with cut windows): at 0.3 m it kept 9.7k triangles; the marble slabs and window rows still read at 0.75 m.
+  stadhuis: 0.75,
   // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
   // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
   'keizersgracht-557-565': 1.0,

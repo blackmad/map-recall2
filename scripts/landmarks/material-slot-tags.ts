@@ -1184,6 +1184,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // at HSL L >= 0.5 is lifted: darker stone is kept as authored (cityLook.ts STONE_KEEP_BELOW_L), and a measured tag would
   // draw it ~12 % lighter (hex / STONE_CELL_MEAN), so the dark stones (Trippenhuis #7c7870, De Uitkijk, Tolhuis, the
   // fire station, the Verzetsmonument stele) stay untagged.
+  stadhuis: {
+    slate: {slot: 'bitumen', measured: '#6d6e6b', why: 'the flat roofs of the city hall and the opera (national aerial photograph, 2025)'},
+  },
   'national-monument-on-the-dam': {
     // Read off recording_2025-07-03_03-29-47_02628 and _02606 (blue morning shade, corrected against the white of the travertine).
     white: {slot: 'stone', measured: '#d2cfc6', why: 'palette name only: the pale grey-white travertine of the pylon, wall, figures and lion blocks'},
