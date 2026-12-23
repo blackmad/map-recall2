@@ -1,5 +1,31 @@
 # Canal Recall — what is built
 
+## Softer edges: a shade line at the wall, lit corners, a darker brick foot (2026-12-22, Eggertstraat first)
+
+- **Why:** David on the Eggertstraat beside the Nieuwe Kerk: edges too "pixel-crisp, like where this building meets the road doesn't look right". A
+  clean brick wall ended in a bare line on clean paving. Shown four treatments beside a street photo, David picked B: shade and lighter corners plus a
+  darker foot. An edge course in the paving (C) was not picked.
+- **Shade line and lit corners, everywhere (`rendererShared/contactAo.ts`; `near`, `nearM`, `proud` in `livelyLight.ts`):** the contact shade gets a
+  second, 0.6 m reach with 8 more depth samples, and a corner that stands proud catches a little light. Kerbs are left out (a rise under 22 cm, or an
+  upright face that ends within 0.3 m, draws no line): the first version made them scruffy a few metres off. The blur now weighs a sample by its
+  distance off the surface, not from the eye. Desktop only, like the contact shade itself.
+- **Foot, 600 of the 1,410 brick models (`look/brickFoot.ts`; count with `scripts/look/brick-foot-census.ts`):** brick within 0.45 m of the pavement
+  is drawn about 45 % darker. A model is cut at 0.3 and 1.8 m: if 30 % of what stands at the street is stone, render or a low brick course, it has a
+  base already and is left alone. Phones too. Generated houses are not touched.
+- **The foot follows the street (`landmarks/footDrape.ts`):** a model stands on the lowest ground under it, so on a slope its own floor is up to half
+  a metre under the paving and the foot sank with it. The low brick vertices are measured against the relief once that is there (at most 3 ms
+  for the largest model in the centre).
+- **Found on the way, phones in first person:** models kept the height they had before the ground loaded (the Nieuwe Kerk 0.22 m too low), because the
+  phone's view was judged as one from the air. Fixed on main the same day (`!fps` in `ownWorldView`); the foot needs it, so it is written down here.
+- **Cost, first version too dear:** on David's Mac (M4 Pro, 2880 x 1800) the pass took 11 to 12 ms against 4.5 to 4.9 for the plain contact shade, 3 to
+  10 ms more a frame. The dear part was a 25-sample blur at full size. Occlusion and blur now run small (`shadeStep`: every third pixel there, every
+  second at 900 rows), the surface's normal is kept beside the shade instead of worked out again, and the full size stops after one lookup where nothing
+  is shaded. On the software renderer: 402 ms against 1,207, and 980 for the plain shade before; 0.04 % of the pixels differ by more than 8 of 255.
+- **Off by default (`?edges=1` shows it; `SOFT_EDGES_DEFAULT`)** until the cheaper pass is timed on a real graphics card. The cheaper contact shade itself and
+  the flowers are on for everyone.
+- **Flowers in window boxes (`ExtraSink.flowers`, `facadeExtras.ts`):** "a bright magenta slab on a facade" in both timing pictures was a box's flowers:
+  one flat block in one of six colours, one of them `#c04fd0`. About 44,000 houses have boxes upstairs and 9,200 at the ground. They are now leaves
+  hanging over the edge with four blossoms in two colours, in the same eight triangles, so no house loses another part. Baked cells need a recompile.
 ## 136 plain canal houses, one entry a house (2026-12-22)
 
 Block D of the coverage list: the most-seen plain houses of the Keizersgracht, Prinsengracht, Herengracht and Singel, 21 models of 1 to 12 houses.

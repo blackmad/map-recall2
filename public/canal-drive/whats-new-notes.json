@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Window boxes with real-looking flowers",
+      "text": "The flowers under upstairs windows were one flat block of a single colour, now and then bright magenta. They are leaves with blossoms now, on about 44,000 houses.",
+      "where": [
+        4.888476,
+        52.360363
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0.85,
+              0.08,
+              0.15,
+              0.14
+            ]
+          },
+          "src": "whats-new/2026-12-23-window-box-flowers-before.jpg",
+          "alt": "A window box on the Weteringschans filled with one flat magenta block",
+          "caption": "Weteringschans, Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-window-box-flowers-after.jpg",
+          "alt": "The same window box with green leaves and lilac and white blossoms",
+          "caption": "Weteringschans, After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Pulitzer's canal houses each get their own front",
       "text": "The Pulitzer hotel's row on the Keizersgracht, the shopping arcade on the Raadhuisstraat, the old laboratory on the Nieuwe Achtergracht and the homes on the Surinamestraat are drawn again from street photos.",
       "where": [

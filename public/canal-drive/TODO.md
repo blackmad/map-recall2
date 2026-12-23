@@ -45,6 +45,13 @@ Rules for every packet:
 ### Light and surfaces (Claude, lane lively-light-20261222)
 - What's New note for the Bright light, brick and clinker: held back. The ground verdict guard refuses it and David is asked whether it is a ground
   note; its pictures are in the screenshots repository (`whats-new/2026-12-22-{bright-light,wall-brick,clinkers}-*`).
+- Softer edges (`?edges=1`, off by default): the cheaper shade pass (2026-12-22) is not timed on a real graphics card yet. Aim: at most the plain shade's old
+  4.9 ms on David's Mac; then flip `SOFT_EDGES_DEFAULT` and add the What's New pair. Phones get the brick foot only.
+- Scanned brick, eye within about 30 cm of a wall: single pixels take another spot of the scan where a wall's metres per uv sit halfway between two 0.1 m
+  steps (`scanMetres` in `scannedSurfaces.ts`; derivatives are noisy that close). Seen at 52.37150,4.87180 heading 250. A per-vertex scale would end it.
+- Window-box flowers show in the default game only after the next world recompile.
+- Phones in first person: `applyAerialPower` still gets the chase camera's zoom, so street riding there probably runs under the limits meant for the
+  view from the air (lower frame rate, held shadows). Skipping it in first person fixes it, but lifts the load on phones: measure first.
 - Next scans: the pavement, then a second wall brick.
 - Frame time of the Bright light and the scans has not been measured on a real GPU.
 - Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
