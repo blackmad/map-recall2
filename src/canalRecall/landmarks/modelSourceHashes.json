@@ -1,10 +1,10 @@
 {
-  "toolchain": "66fb6ea41ee67e813124f6ae909031887e88c84f16a8ffea504285df07d7eefa",
+  "toolchain": "1054da1d61966b72eecbb4cc901b45ac55d3146ca94154fa460e5b7769a0f0f8",
   "models": {
     "abn-amro-hoofdkantoor": "78c81858223fda3ab247a738be62db81cc4c6a7926c650668f508caf9d4e7870",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
     "academie-van-bouwkunst": "64c47223da2e4cd39d54affdde33bcb9bbd8976371dd57f01a66471915b0916a",
-    "adam-tower": "cf5cbace1bcc83d8463ea83b0f3479ebd4bbdf2825873d5b915c34fa24a9bb0d",
+    "adam-tower": "55d570977e02d43e49e499104cb8691e110a43b501d1d7ae30fa95a0610a5393",
     "admiraliteitslijnbaan": "667cb82d0baeba3aa6f6213e4856583747a47b4d347a690dafac57193b9f6479",
     "afas-live": "11798f62476dfafb3be102865015112146d26716de7f21b7386136c02c8f99b7",
     "afrikahuis": "a0dd712721d1d783c8506b4d946f8e142c5753f94183992b21b1ac2100c119f0",
@@ -140,7 +140,7 @@
     "concertgebouw": "4358b7b81da31c253f946744ec7c7ebbdfaa69fe29f893a2abc546c77572a841",
     "condomerie": "d898e62ea39799399e50bb78e49fda414d8810f7048f74029bd02b2781eae739",
     "conservatorium": "8fa4c83bffb86d44e4e6d21735a0a8143225b554230607b0faf4c2a0b9fa21fb",
-    "conservatorium-van-amsterdam": "d2a55b041134d2d6bb474a15786371b7dab40a3d6ae5d35cdcdc27f28a7b62d0",
+    "conservatorium-van-amsterdam": "5b7c8b62603d761a9b653dc64af7c9c47702ff4935d53489084bd1f3938959b7",
     "cooperatiehof": "fae7af071fa6ae8fda4bf97c19e57d80e36a32a9f07623186ffa54f3ee00f9f9",
     "cooperatiehof-noord": "b0066160021206f4922839ce02662af37acfd61ebd8f02f63aa5363870ddd6ed",
     "cooperatiehof-oost": "5b1d61732d41d3d8a5263e6ce8e173057bdbea527bac9267acef357860037e79",
@@ -1135,7 +1135,7 @@
     "zonnehuis": "af265abdc802a01b476ddd45ceef48cf850e9a3a91a0820cea399133ae585d5f",
     "zuidelijk-ventilatiegebouw-ij-tunnel": "610ab7c8158abe464ac54c95405848c1ad4da8b0a49a789f30adf52d87eaf389",
     "zuiderbad": "c13e7dbbf9b4c36163e1d894d6f2b918fd83b0a7e1e1785dba7b30a993ded341",
-    "zuiderkerk": "abe9aaa44469a93add178f39e0ff987cc7ba3d4cb75350c73a1911a143fa9290",
+    "zuiderkerk": "de2e72ea3c9dda4fda258972116b507240509623609e63375b4d8bc8db2ca060",
     "zuiveringshal-west": "5426a4c0649d844ba6db3b31ed725f85429530909bb9953e6d4e64308480f683",
     "zwembad-bijlmer": "e28df930f350d26766e9847d349e36ca659706f1df058b57bda7a95f80d54b5c"
   }

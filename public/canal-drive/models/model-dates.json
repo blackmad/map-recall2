@@ -47,8 +47,8 @@
       "dateSource": "asset-update"
     },
     "adam-tower": {
-      "updatedAt": "2026-12-23T02:44:56.390Z",
-      "version": "0e77da7e3af53a3a",
+      "updatedAt": "2026-12-23T07:21:14.280Z",
+      "version": "fefecb273b40499b",
       "dateSource": "asset-update"
     },
     "adam-tower.lod1": {
@@ -2002,13 +2002,18 @@
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam": {
-      "updatedAt": "2026-12-23T06:46:10.696Z",
-      "version": "adea1d66e9b0d1a2",
+      "updatedAt": "2026-12-23T07:21:14.656Z",
+      "version": "ea87b7942befccf8",
+      "dateSource": "asset-update"
+    },
+    "conservatorium-van-amsterdam.lod1": {
+      "updatedAt": "2026-12-23T06:47:08.888Z",
+      "version": "c15d99816d5d587e",
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam.lod2": {
-      "updatedAt": "2026-12-23T06:42:57.232Z",
-      "version": "e9778801c0eecdb3",
+      "updatedAt": "2026-12-23T06:47:10.884Z",
+      "version": "d1a0a06025dadbdc",
       "dateSource": "asset-update"
     },
     "conservatorium": {
@@ -3972,8 +3977,8 @@
       "dateSource": "asset-update"
     },
     "flesseman.lod1": {
-      "updatedAt": "2026-12-23T06:13:50.064Z",
-      "version": "d718a006191de165",
+      "updatedAt": "2026-12-23T07:01:19.084Z",
+      "version": "8d58af0c6e431fa4",
       "dateSource": "asset-update"
     },
     "flesseman.lod2": {
@@ -6937,13 +6942,13 @@
       "dateSource": "asset-update"
     },
     "huize-lydia.lod1": {
-      "updatedAt": "2026-12-23T03:37:29.960Z",
-      "version": "403a417ef064abcf",
+      "updatedAt": "2026-12-23T07:01:19.228Z",
+      "version": "491cb2fccd66a038",
       "dateSource": "asset-update"
     },
     "huize-lydia.lod2": {
-      "updatedAt": "2026-12-23T03:37:33.264Z",
-      "version": "1a15f78d72aab259",
+      "updatedAt": "2026-12-23T07:01:19.232Z",
+      "version": "697a689a377b1ad5",
       "dateSource": "asset-update"
     },
     "hva-rhijnspoorplein-2": {
@@ -7152,8 +7157,8 @@
       "dateSource": "asset-update"
     },
     "jan-van-galenstraat-168.lod2": {
-      "updatedAt": "2026-12-22T22:03:59.453Z",
-      "version": "5e1d939addebdfd8",
+      "updatedAt": "2026-12-23T07:01:19.244Z",
+      "version": "939bbcc93e77ccd2",
       "dateSource": "asset-update"
     },
     "jeruzalemkerk": {
@@ -8802,8 +8807,8 @@
       "dateSource": "asset-update"
     },
     "leonardo-rembrandtpark.lod1": {
-      "updatedAt": "2026-12-23T06:13:50.444Z",
-      "version": "75f57e7d1cb09edc",
+      "updatedAt": "2026-12-23T07:01:19.284Z",
+      "version": "4209037ab6da1e2e",
       "dateSource": "asset-update"
     },
     "leonardo-rembrandtpark.lod2": {
@@ -9419,6 +9424,46 @@
     "metis-montessori-lyceum.lod2": {
       "updatedAt": "2026-12-13T22:10:04.816Z",
       "version": "ce7814fea4b2f102",
+      "dateSource": "asset-update"
+    },
+    "metro-mauritskade": {
+      "updatedAt": "2026-12-23T03:49:50.368Z",
+      "version": "5e9e0f5ad1b629b1",
+      "dateSource": "asset-update"
+    },
+    "metro-mauritskade.lod2": {
+      "updatedAt": "2026-12-23T03:51:11.428Z",
+      "version": "126b9558f6f8be34",
+      "dateSource": "asset-update"
+    },
+    "metro-waterlooplein": {
+      "updatedAt": "2026-12-23T03:50:52.876Z",
+      "version": "43e3c343c5c896f9",
+      "dateSource": "asset-update"
+    },
+    "metro-waterlooplein.lod2": {
+      "updatedAt": "2026-12-23T03:51:11.052Z",
+      "version": "a809974c13c83341",
+      "dateSource": "asset-update"
+    },
+    "metro-wibautstraat-east": {
+      "updatedAt": "2026-12-23T03:49:50.352Z",
+      "version": "7f9df86514b61785",
+      "dateSource": "asset-update"
+    },
+    "metro-wibautstraat-east.lod2": {
+      "updatedAt": "2026-12-23T03:51:11.320Z",
+      "version": "bb542be807a03297",
+      "dateSource": "asset-update"
+    },
+    "metro-wibautstraat-west": {
+      "updatedAt": "2026-12-23T03:49:50.332Z",
+      "version": "07a6bec5570de495",
+      "dateSource": "asset-update"
+    },
+    "metro-wibautstraat-west.lod2": {
+      "updatedAt": "2026-12-23T03:51:11.196Z",
+      "version": "2deeaeaeb9340cfb",
       "dateSource": "asset-update"
     },
     "metz-keizersgracht-455": {
@@ -10552,13 +10597,13 @@
       "dateSource": "asset-update"
     },
     "oba-oosterdok.lod1": {
-      "updatedAt": "2026-12-23T06:42:55.496Z",
-      "version": "06a9010b4d9f005d",
+      "updatedAt": "2026-12-23T06:47:08.744Z",
+      "version": "c09f167a2827adff",
       "dateSource": "asset-update"
     },
     "oba-oosterdok.lod2": {
-      "updatedAt": "2026-12-23T06:42:56.556Z",
-      "version": "15794615bf0df760",
+      "updatedAt": "2026-12-23T06:47:09.812Z",
+      "version": "52f9aeccd08729ee",
       "dateSource": "asset-update"
     },
     "oba-postjesweg": {
@@ -10782,8 +10827,8 @@
       "dateSource": "asset-update"
     },
     "onderstation-westerpark.lod1": {
-      "updatedAt": "2026-12-23T06:13:50.704Z",
-      "version": "8f6624b0138de9fa",
+      "updatedAt": "2026-12-23T07:01:19.328Z",
+      "version": "c4541962232a71cc",
       "dateSource": "asset-update"
     },
     "onderstation-westerpark.lod2": {
@@ -12742,8 +12787,8 @@
       "dateSource": "asset-update"
     },
     "roode-bioscoop.lod2": {
-      "updatedAt": "2026-12-22T20:12:56.701Z",
-      "version": "38f74a5be43f33de",
+      "updatedAt": "2026-12-23T07:01:19.816Z",
+      "version": "c2a067aea5e4766e",
       "dateSource": "asset-update"
     },
     "roode-leeuw-damrak": {
@@ -16447,8 +16492,8 @@
       "dateSource": "asset-update"
     },
     "zuiderkerk": {
-      "updatedAt": "2026-12-23T01:30:18.794Z",
-      "version": "37e8ba8770a448cc",
+      "updatedAt": "2026-12-23T07:21:14.516Z",
+      "version": "5b5ce246b856805e",
       "dateSource": "asset-update"
     },
     "zuiderkerk.lod1": {
@@ -16489,51 +16534,6 @@
     "zwembad-bijlmer.lod2": {
       "updatedAt": "2026-12-13T22:09:29.724Z",
       "version": "016a9da222c69144",
-      "dateSource": "asset-update"
-    },
-    "conservatorium-van-amsterdam.lod1": {
-      "updatedAt": "2026-12-23T06:42:55.620Z",
-      "version": "c800faefe438fb6a",
-      "dateSource": "asset-update"
-    },
-    "metro-mauritskade": {
-      "updatedAt": "2026-12-23T03:49:50.368Z",
-      "version": "5e9e0f5ad1b629b1",
-      "dateSource": "asset-update"
-    },
-    "metro-mauritskade.lod2": {
-      "updatedAt": "2026-12-23T03:51:11.428Z",
-      "version": "126b9558f6f8be34",
-      "dateSource": "asset-update"
-    },
-    "metro-waterlooplein": {
-      "updatedAt": "2026-12-23T03:50:52.876Z",
-      "version": "43e3c343c5c896f9",
-      "dateSource": "asset-update"
-    },
-    "metro-waterlooplein.lod2": {
-      "updatedAt": "2026-12-23T03:51:11.052Z",
-      "version": "a809974c13c83341",
-      "dateSource": "asset-update"
-    },
-    "metro-wibautstraat-east": {
-      "updatedAt": "2026-12-23T03:49:50.352Z",
-      "version": "7f9df86514b61785",
-      "dateSource": "asset-update"
-    },
-    "metro-wibautstraat-east.lod2": {
-      "updatedAt": "2026-12-23T03:51:11.320Z",
-      "version": "bb542be807a03297",
-      "dateSource": "asset-update"
-    },
-    "metro-wibautstraat-west": {
-      "updatedAt": "2026-12-23T03:49:50.332Z",
-      "version": "07a6bec5570de495",
-      "dateSource": "asset-update"
-    },
-    "metro-wibautstraat-west.lod2": {
-      "updatedAt": "2026-12-23T03:51:11.196Z",
-      "version": "2deeaeaeb9340cfb",
       "dateSource": "asset-update"
     }
   }
