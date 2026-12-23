@@ -1336,6 +1336,36 @@
       "version": "42608b592d1f1915",
       "dateSource": "asset-update"
     },
+    "bos-en-lommerweg-357": {
+      "updatedAt": "2026-12-23T06:58:52.299Z",
+      "version": "4518d133d8c7e827",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-357.lod1": {
+      "updatedAt": "2026-12-23T06:48:11.211Z",
+      "version": "403947f0bc79c63f",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-357.lod2": {
+      "updatedAt": "2026-12-23T06:48:12.427Z",
+      "version": "1d88024607489f60",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-369": {
+      "updatedAt": "2026-12-23T06:46:28.239Z",
+      "version": "8571d70dc2458bc1",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-369.lod1": {
+      "updatedAt": "2026-12-23T06:48:11.335Z",
+      "version": "53a4fefe49c96221",
+      "dateSource": "asset-update"
+    },
+    "bos-en-lommerweg-369.lod2": {
+      "updatedAt": "2026-12-23T06:48:13.359Z",
+      "version": "cce9fb6c9ebc709e",
+      "dateSource": "asset-update"
+    },
     "brakke-grond": {
       "updatedAt": "2026-12-02T01:25:40.950Z",
       "version": "26b869d033203dff",
@@ -3626,6 +3656,21 @@
       "version": "cdc007ae8fb54c4a",
       "dateSource": "asset-update"
     },
+    "ferdinand-bolstraat-93": {
+      "updatedAt": "2026-12-23T06:38:31.699Z",
+      "version": "4d056afeb550c8c6",
+      "dateSource": "asset-update"
+    },
+    "ferdinand-bolstraat-93.lod1": {
+      "updatedAt": "2026-12-23T06:38:39.839Z",
+      "version": "b7830947fa7d055c",
+      "dateSource": "asset-update"
+    },
+    "ferdinand-bolstraat-93.lod2": {
+      "updatedAt": "2026-12-23T06:38:40.359Z",
+      "version": "c56d55e3669afc0e",
+      "dateSource": "asset-update"
+    },
     "figure-decoupee": {
       "updatedAt": "2026-10-14T02:01:17.407Z",
       "version": "5a6de85a03cf46a9",
@@ -3932,13 +3977,13 @@
       "dateSource": "asset-update"
     },
     "funenpark-427.lod1": {
-      "updatedAt": "2026-12-23T06:04:35.983Z",
-      "version": "44a35cbd96b0dcb0",
+      "updatedAt": "2026-12-23T06:11:29.091Z",
+      "version": "56945580828fdb04",
       "dateSource": "asset-update"
     },
     "funenpark-427.lod2": {
-      "updatedAt": "2026-12-23T06:04:38.923Z",
-      "version": "9bbc77cf97f98bfb",
+      "updatedAt": "2026-12-23T06:11:32.187Z",
+      "version": "a4d66ae533e809c3",
       "dateSource": "asset-update"
     },
     "gandhi-churchill-laan": {

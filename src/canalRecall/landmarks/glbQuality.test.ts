@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {Accessor, Document} from '@gltf-transform/core';
 import {soupFromDocument} from '../../../scripts/audit-glb-quality';
-import {analyseSoup, materialSlotCoverage, SLOT_COVERAGE_GATE} from './glbQuality';
+import { findBlankWalls,analyseSoup, materialSlotCoverage, SLOT_COVERAGE_GATE} from './glbQuality';
 
 type Quad = [number, number, number][];
 
@@ -133,6 +133,12 @@ test('exempt bearings (party walls) are skipped, and a very large blank face fai
   const big = analyseSoup(soup(boxQuads(0, 0, 0, 30, 25, 10)));
   assert.ok(big.findings.some(f => f.kind === 'blank-wall' && f.severity === 'fail'), JSON.stringify(big.findings));
   assert.equal(big.pass, false);
+});
+
+test('the lining of an open retail bay is no blank wall', () => {
+  const s = soup(boxQuads(0, 0, 0, 30, 25, 10)), n = s.indices.length / 3;
+  assert.ok(findBlankWalls({...s, retailBay: new Uint8Array(n)}).length > 0);
+  assert.equal(findBlankWalls({...s, retailBay: new Uint8Array(n).fill(1)}).length, 0);
 });
 
 test('small walls are not examined', () => {

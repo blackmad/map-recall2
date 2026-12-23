@@ -22,7 +22,7 @@ export interface TriSoup {
   /**
    * Per-triangle: 1 on the lining of a declared open retail bay (buildingRecipe/retailSlot.ts, material extras
    * `canalhouseSurface: 'void'`). A street ray whose first hit is such a lining is closed (the bay is a lined room the
-   * live shop layer fills, not a hole into the house). Absent = no bays, every check unchanged.
+   * live shop layer fills, not a hole into the house), and the lining is no blank wall. Absent = no bays, every check unchanged.
    */
   retailBay?: Uint8Array;
 }
@@ -450,7 +450,9 @@ export function findBlankWalls(soup: TriSoup, th: Thresholds = DEFAULT_THRESHOLD
   const P = soup.positions, I = soup.indices, nTri = I.length / 3;
   const out: BlankWall[] = [];
   const CELL = 0.25;
-  const candidates = walls.filter(w => w.area >= th.blankWallMinArea && !th.blankWallExemptBearings.some(b => bearingDelta(b, w.bearingDeg) <= 15));
+  // The backs of a row of open retail bays lie in one plane 4 m in: rooms the live shops fill, not a wall (Bos en Lommerweg 369, ten bays).
+  const lining = (w: WallSegment) => !!soup.retailBay && w.tris.filter(t => soup.retailBay![t]).length > w.tris.length / 2;
+  const candidates = walls.filter(w => w.area >= th.blankWallMinArea && !lining(w) && !th.blankWallExemptBearings.some(b => bearingDelta(b, w.bearingDeg) <= 15));
   if (!candidates.length) return out;
   // Per-triangle centroid, area and horizontality for evidence lookup.
   const cen = new Float32Array(nTri * 3), area = new Float32Array(nTri), horiz = new Uint8Array(nTri);

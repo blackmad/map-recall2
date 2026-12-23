@@ -1,5 +1,5 @@
 {
-  "toolchain": "d342715c3b6e5f2d3fa09800c2713a944c53f0bf5971e63e9bc9375286f760c3",
+  "toolchain": "8c85a09dcb9e3f2594539fd978cdd7756c39d25298a018303986a4f724c0dae0",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -95,6 +95,8 @@
     "boomkerk": "6768ebcadabb46fed536d87006e2d5c15efb298471c7f1168c8b2b8a79b00651",
     "bos-en-lommerplein-1": "8d0756f30f2ba960d8a9fd84db0baf22e16c010e7abf6e20fee5f0021765f89e",
     "bos-en-lommerplein-kantoor": "a75f15b2bb6c20d4de16ac4f0d11a2e5aad3cb00eee63f3db629b8aaaa50cbfe",
+    "bos-en-lommerweg-357": "3ae763927a9b9f260a75766965aaea6c2e383b9273ff92c3f0d01bd2ad130230",
+    "bos-en-lommerweg-369": "f5a2516254c943fe9281ce52b9cc988b24fd17f087395bdc94dc747cd9c9d237",
     "brakke-grond": "793a9053a687c55c95b79e971a5a194084f861c196c431243eb44bfc089380a1",
     "brand-bij-ca": "1d3c7715964da9a3e7ba1021f3b7b556a87329ca9e1ebaee1001751c06a955e7",
     "brede-school-kinkerbuurt": "86cfaaaec4e468d7cf3ad908cd2ccb1f231910b3f06f428a0c4195df65a38597",
@@ -254,6 +256,7 @@
     "faralda-crane-hotel": "82a52e6dd27494ba2082995c7234590e2a751214c241f184803d10337e1f04df",
     "fatih-moskee": "1b556d06d2f08e51c9da1e7b5e5ab0c6772a24a35cfd3231fbe014184e4c09ae",
     "felix-meritis": "6e3274a166ef1d0100c8fe404a1f3f3f07e05d423617d159138748b3cb9659fa",
+    "ferdinand-bolstraat-93": "5949482adcc01ce912cdf8812ef4bf4085e8964b64d38a9681643b79113f79e4",
     "figure-decoupee": "b7dcb905e2242028b51a55b6e02ad8ef6d113b82be1644a72cee27743cb845aa",
     "fire-station-anton": "6b53757593494cfcf08aa0f5317d30ef1ff5c4b5743d635291341b2d8c1d9baa",
     "fire-station-dirk": "77a4c439aa4d4e96a5d2f3fad4535be4ec6ef1794bb0ccaca62c08f3afa08a92",

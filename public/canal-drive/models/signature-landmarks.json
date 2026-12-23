@@ -365679,6 +365679,664 @@
         "triangles": 384,
         "cap": 400
       }
+    },
+    "ferdinand-bolstraat-93": {
+      "id": "ferdinand-bolstraat-93",
+      "name": "HEMA, Ferdinand Bolstraat 93",
+      "modelUrl": "./models/ferdinand-bolstraat-93.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012233666"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.89113749,
+          52.35369338
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 44.1,
+        "widthMetres": 34.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.89113749,
+          52.35369338
+        ],
+        "northOffsetDegrees": -0.393,
+        "source": "Vertex average of the BAG 0363100012233666 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.4 m NAP (scripts/landmarks/ferdinand-bolstraat-93-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Fronts measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/ferdinand-bolstraat-93-inventory.json. North offset -0.39: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "bagYear": 1938,
+      "materialOverrides": {
+        "brick": "#968a74",
+        "greyBrick": "#7c766e",
+        "ochre": "#3a3f43",
+        "frame": "#dfe3e1",
+        "stone": "#dfe3e0",
+        "sandstone": "#a9aaa5",
+        "slate": "#353b3d",
+        "copper": "#4a3a30",
+        "bronze": "#6d7672",
+        "blue": "#2f4344",
+        "green": "#4c6b35",
+        "concrete": "#85888a",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "HEMA, Ferdinand Bolstraat 93 (1938)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012233666",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): grey brick bands and white panelled windows on the Ferdinand Bolstraat, yellow brick round a cut-off corner, a white canopy with red letters that turns the corner in a curve, homes with small balconies on the side street; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.89146624,
+              52.35385198
+            ],
+            [
+              4.89143862,
+              52.35384796
+            ],
+            [
+              4.89135608,
+              52.35383597
+            ],
+            [
+              4.89091713,
+              52.3537722
+            ],
+            [
+              4.89093378,
+              52.35372696
+            ],
+            [
+              4.89094385,
+              52.35372836
+            ],
+            [
+              4.89095082,
+              52.35370884
+            ],
+            [
+              4.89096249,
+              52.35371056
+            ],
+            [
+              4.89097632,
+              52.35367289
+            ],
+            [
+              4.89097024,
+              52.35367205
+            ],
+            [
+              4.89097326,
+              52.35366382
+            ],
+            [
+              4.89097934,
+              52.35366466
+            ],
+            [
+              4.89099373,
+              52.35362545
+            ],
+            [
+              4.89097221,
+              52.35362249
+            ],
+            [
+              4.89100376,
+              52.35353676
+            ],
+            [
+              4.89152441,
+              52.35361032
+            ],
+            [
+              4.89154639,
+              52.35361342
+            ],
+            [
+              4.89156616,
+              52.35361622
+            ],
+            [
+              4.89146624,
+              52.35385198
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -16.395557403564453,
+          0,
+          -17.490610122680664
+        ],
+        "max": [
+          29.158397674560547,
+          16.899999618530273,
+          19.048254013061523
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.89113749,
+          52.35369338
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.60699999999997,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 45.553955078125,
+        "heightMetres": 16.899999618530273,
+        "depthMetres": 36.53886413574219,
+        "depthCoverage": 1.0469588577576558
+      },
+      "triangles": 16896,
+      "bytes": 229116,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4d056afeb550c8c6",
+        "buildVersion": 2,
+        "bytes": 84244,
+        "triangles": 4456
+      },
+      "lod2": {
+        "sourceHash": "4d056afeb550c8c6",
+        "buildVersion": 6,
+        "bytes": 15644,
+        "triangles": 500,
+        "cap": 500
+      }
+    },
+    "bos-en-lommerweg-357": {
+      "id": "bos-en-lommerweg-357",
+      "name": "Bos en Lommerweg 357",
+      "modelUrl": "./models/bos-en-lommerweg-357.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012078174"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.84153283,
+          52.37795307
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 106,
+        "widthMetres": 42.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.84153283,
+          52.37795307
+        ],
+        "northOffsetDegrees": -0.432,
+        "source": "Vertex average of the BAG 0363100012078174 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.65 m NAP (scripts/landmarks/bos-en-lommerweg-357-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/bos-en-lommerweg-357-inventory.json. North offset -0.43: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 13.8,
+      "bagYear": 1956,
+      "materialOverrides": {
+        "brick": "#857b6c",
+        "greyBrick": "#47474c",
+        "stone": "#dcdfdb",
+        "frame": "#e3e6e3",
+        "slate": "#33363a",
+        "gold": "#c9ba5e",
+        "copper": "#c4703a",
+        "bronze": "#6f7275",
+        "ochre": "#5d4440",
+        "concrete": "#85888a",
+        "blue": "#2f3f78",
+        "sandstone": "#b3b6b0",
+        "green": "#7fae9c",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "Bos en Lommerweg 357 (1956)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012078174",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): a health centre with an orange strip on its glass, an open passage under a glazed link, shops, homes with small balconies on a terrace, yellow stairs; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.84110477,
+              52.37814769
+            ],
+            [
+              4.84110098,
+              52.37813855
+            ],
+            [
+              4.84105267,
+              52.37814543
+            ],
+            [
+              4.84100084,
+              52.37815283
+            ],
+            [
+              4.84100463,
+              52.37816198
+            ],
+            [
+              4.84055658,
+              52.37823273
+            ],
+            [
+              4.84049917,
+              52.37809413
+            ],
+            [
+              4.84094729,
+              52.37802355
+            ],
+            [
+              4.84104676,
+              52.37800762
+            ],
+            [
+              4.84139671,
+              52.37795321
+            ],
+            [
+              4.84161591,
+              52.37791914
+            ],
+            [
+              4.84161543,
+              52.37791792
+            ],
+            [
+              4.84161516,
+              52.37791667
+            ],
+            [
+              4.84161512,
+              52.37791542
+            ],
+            [
+              4.8416153,
+              52.37791416
+            ],
+            [
+              4.84161569,
+              52.37791293
+            ],
+            [
+              4.8416163,
+              52.37791173
+            ],
+            [
+              4.84161712,
+              52.37791057
+            ],
+            [
+              4.84161813,
+              52.37790947
+            ],
+            [
+              4.84161933,
+              52.37790845
+            ],
+            [
+              4.84162069,
+              52.37790752
+            ],
+            [
+              4.84162222,
+              52.37790668
+            ],
+            [
+              4.84162389,
+              52.37790594
+            ],
+            [
+              4.84162567,
+              52.37790532
+            ],
+            [
+              4.84162756,
+              52.37790482
+            ],
+            [
+              4.84162951,
+              52.37790444
+            ],
+            [
+              4.84167748,
+              52.37789698
+            ],
+            [
+              4.84167949,
+              52.37789674
+            ],
+            [
+              4.84168155,
+              52.37789664
+            ],
+            [
+              4.84168361,
+              52.37789665
+            ],
+            [
+              4.84168563,
+              52.37789682
+            ],
+            [
+              4.84168764,
+              52.37789711
+            ],
+            [
+              4.84168957,
+              52.37789753
+            ],
+            [
+              4.84169142,
+              52.37789808
+            ],
+            [
+              4.84169317,
+              52.37789875
+            ],
+            [
+              4.84169478,
+              52.37789953
+            ],
+            [
+              4.84169625,
+              52.37790041
+            ],
+            [
+              4.84169756,
+              52.37790137
+            ],
+            [
+              4.84169869,
+              52.37790243
+            ],
+            [
+              4.84169962,
+              52.37790355
+            ],
+            [
+              4.84170035,
+              52.37790472
+            ],
+            [
+              4.84170088,
+              52.37790594
+            ],
+            [
+              4.84199949,
+              52.37785951
+            ],
+            [
+              4.84202228,
+              52.3779144
+            ],
+            [
+              4.84205723,
+              52.37799863
+            ],
+            [
+              4.84175034,
+              52.37804666
+            ],
+            [
+              4.84110477,
+              52.37814769
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -70.3233871459961,
+          -0.12999999523162842,
+          -32.0548095703125
+        ],
+        "max": [
+          36.561279296875,
+          13.800000190734863,
+          11.199029922485352
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.84153283,
+          52.37795307
+        ],
+        "altitudeMetres": -0.12999999523162842,
+        "modelRotationDegrees": 89.56799999999998,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 106.8846664428711,
+        "heightMetres": 13.930000185966492,
+        "depthMetres": 43.25383949279785,
+        "depthCoverage": 1.0225493969928572
+      },
+      "triangles": 22398,
+      "bytes": 283228,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "4518d133d8c7e827",
+        "buildVersion": 3,
+        "bytes": 106732,
+        "triangles": 6696,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "4518d133d8c7e827",
+        "buildVersion": 6,
+        "bytes": 14280,
+        "triangles": 437,
+        "cap": 450
+      }
+    },
+    "bos-en-lommerweg-369": {
+      "id": "bos-en-lommerweg-369",
+      "name": "Bos en Lommerweg 369",
+      "modelUrl": "./models/bos-en-lommerweg-369.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012130909"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.83968083,
+          52.37825974
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 103.9,
+        "widthMetres": 42
+      },
+      "surveyed": {
+        "anchor": [
+          4.83968083,
+          52.37825974
+        ],
+        "northOffsetDegrees": -0.434,
+        "source": "Vertex average of the BAG 0363100012130909 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.65 m NAP (scripts/landmarks/bos-en-lommerweg-369-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Walls measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/bos-en-lommerweg-369-inventory.json. North offset -0.43: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 13.8,
+      "bagYear": 1956,
+      "materialOverrides": {
+        "brick": "#857b6c",
+        "greyBrick": "#47474c",
+        "stone": "#dcdfdb",
+        "frame": "#e3e6e3",
+        "slate": "#33363a",
+        "gold": "#c9ba5e",
+        "copper": "#c4703a",
+        "bronze": "#6f7275",
+        "ochre": "#5d4440",
+        "concrete": "#85888a",
+        "blue": "#2f3f78",
+        "sandstone": "#b3b6b0",
+        "green": "#7fae9c",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "Bos en Lommerweg 369 (1956)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012130909",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): ten shops in dark brick, homes with small balconies on a terrace, yellow stairs, a tree painted up the corner; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.83902863,
+              52.3783253
+            ],
+            [
+              4.83922741,
+              52.37829398
+            ],
+            [
+              4.83925344,
+              52.37828989
+            ],
+            [
+              4.83929867,
+              52.37828276
+            ],
+            [
+              4.8393105,
+              52.3782809
+            ],
+            [
+              4.83953559,
+              52.37824545
+            ],
+            [
+              4.83956098,
+              52.37824145
+            ],
+            [
+              4.83959805,
+              52.37823561
+            ],
+            [
+              4.83963223,
+              52.37823024
+            ],
+            [
+              4.8398958,
+              52.37818872
+            ],
+            [
+              4.84027436,
+              52.37812911
+            ],
+            [
+              4.84034564,
+              52.37811788
+            ],
+            [
+              4.84049887,
+              52.37809375
+            ],
+            [
+              4.84055628,
+              52.37823235
+            ],
+            [
+              4.84015049,
+              52.37829643
+            ],
+            [
+              4.83994245,
+              52.37832927
+            ],
+            [
+              4.83908654,
+              52.37846442
+            ],
+            [
+              4.83905892,
+              52.37839785
+            ],
+            [
+              4.83902863,
+              52.3783253
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -44.882041931152344,
+          -0.12999999523162842,
+          -23.631811141967773
+        ],
+        "max": [
+          59.706722259521484,
+          13.800000190734863,
+          19.650299072265625
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.83968083,
+          52.37825974
+        ],
+        "altitudeMetres": -0.12999999523162842,
+        "modelRotationDegrees": 89.56600000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 104.58876419067383,
+        "heightMetres": 13.930000185966492,
+        "depthMetres": 43.2821102142334,
+        "depthCoverage": 1.0305264336722237
+      },
+      "triangles": 15452,
+      "bytes": 220344,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "8571d70dc2458bc1",
+        "buildVersion": 2,
+        "bytes": 86628,
+        "triangles": 4797
+      },
+      "lod2": {
+        "sourceHash": "8571d70dc2458bc1",
+        "buildVersion": 6,
+        "bytes": 12576,
+        "triangles": 419,
+        "cap": 450
+      }
     }
   }
 }
