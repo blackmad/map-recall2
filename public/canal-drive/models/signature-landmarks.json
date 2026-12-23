@@ -391053,8 +391053,9 @@
       "lod2": {
         "sourceHash": "91dd5e5a095dfe8e",
         "buildVersion": 6,
-        "bytes": 29956,
-        "triangles": 1177
+        "bytes": 15800,
+        "triangles": 499,
+        "cap": 500
       }
     },
     "kloveniersburgwal-87-89": {
@@ -391748,8 +391749,9 @@
       "lod2": {
         "sourceHash": "3c8e5fcf9e60a10d",
         "buildVersion": 6,
-        "bytes": 28784,
-        "triangles": 1125
+        "bytes": 16064,
+        "triangles": 498,
+        "cap": 500
       }
     },
     "kloveniersburgwal-99-103": {
@@ -392970,8 +392972,9 @@
       "lod2": {
         "sourceHash": "2ceb180c726c24af",
         "buildVersion": 6,
-        "bytes": 27260,
-        "triangles": 1114
+        "bytes": 15352,
+        "triangles": 499,
+        "cap": 500
       }
     },
     "vijzelgracht-27-35": {
@@ -394407,8 +394410,9 @@
       "lod2": {
         "sourceHash": "865a6e520725e16f",
         "buildVersion": 6,
-        "bytes": 28604,
-        "triangles": 1124
+        "bytes": 16844,
+        "triangles": 498,
+        "cap": 500
       }
     },
     "vijzelgracht-20-26": {
@@ -395632,8 +395636,9 @@
       "lod2": {
         "sourceHash": "e250ce09583f00e7",
         "buildVersion": 6,
-        "bytes": 31096,
-        "triangles": 1499
+        "bytes": 11952,
+        "triangles": 500,
+        "cap": 500
       }
     },
     "nieuwe-spiegelstraat-20-22": {
@@ -395825,8 +395830,9 @@
       "lod2": {
         "sourceHash": "bcf855e6f0f9083c",
         "buildVersion": 6,
-        "bytes": 21424,
-        "triangles": 765
+        "bytes": 12120,
+        "triangles": 300,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-23-35": {
@@ -396139,8 +396145,9 @@
       "lod2": {
         "sourceHash": "09909f83d715a4af",
         "buildVersion": 6,
-        "bytes": 23792,
-        "triangles": 823
+        "bytes": 13112,
+        "triangles": 300,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-26-32": {
@@ -396394,8 +396401,9 @@
       "lod2": {
         "sourceHash": "4af6620ff7a8c74c",
         "buildVersion": 6,
-        "bytes": 23416,
-        "triangles": 787
+        "bytes": 12564,
+        "triangles": 300,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-34-44": {
@@ -396620,8 +396628,9 @@
       "lod2": {
         "sourceHash": "246d0f2c4e11887b",
         "buildVersion": 6,
-        "bytes": 18864,
-        "triangles": 603
+        "bytes": 12156,
+        "triangles": 300,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-37-45": {
@@ -396876,8 +396885,9 @@
       "lod2": {
         "sourceHash": "49f4978fad8d7605",
         "buildVersion": 6,
-        "bytes": 21932,
-        "triangles": 750
+        "bytes": 12640,
+        "triangles": 299,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-46-52": {
@@ -397160,8 +397170,9 @@
       "lod2": {
         "sourceHash": "ebd9abd92202c97e",
         "buildVersion": 6,
-        "bytes": 16312,
-        "triangles": 502
+        "bytes": 11876,
+        "triangles": 300,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-54-58": {
@@ -397363,8 +397374,9 @@
       "lod2": {
         "sourceHash": "440db6a10a9dc628",
         "buildVersion": 6,
-        "bytes": 16268,
-        "triangles": 606
+        "bytes": 9496,
+        "triangles": 194,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-57-67": {
@@ -397705,9 +397717,9 @@
       "lod2": {
         "sourceHash": "13f500f4b7428f4f",
         "buildVersion": 6,
-        "bytes": 17880,
-        "triangles": 600,
-        "cap": 600
+        "bytes": 12020,
+        "triangles": 300,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-70-74": {
@@ -397905,7 +397917,8 @@
         "sourceHash": "09bc28a3eaab089a",
         "buildVersion": 6,
         "bytes": 10836,
-        "triangles": 236
+        "triangles": 236,
+        "cap": 300
       }
     },
     "nieuwe-spiegelstraat-47-55": {
@@ -398219,9 +398232,9 @@
       "lod2": {
         "sourceHash": "3d71de752788583a",
         "buildVersion": 6,
-        "bytes": 18260,
-        "triangles": 600,
-        "cap": 600
+        "bytes": 12056,
+        "triangles": 300,
+        "cap": 300
       }
     }
   }
