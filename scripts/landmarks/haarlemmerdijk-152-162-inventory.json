@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-152-162",
+ "pand": "0363100012172946",
+ "brief": "scripts/landmarks/haarlemmerdijk-152-162-brief.md",
+ "signature": [
+  "h152-gable",
+  "h156-cornice",
+  "h156-shops"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 4.5,
+   "centre": [
+    4.8853985,
+    52.383909
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 4,
+   "centre": [
+    4.8852455,
+    52.383832
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00592",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h152-gable",
+     "kind": "other",
+     "where": "152: ochre brick gable with a round top between pinnacles, arched niches and white tympana",
+     "approxSizeM": [
+      3.8,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "gableFace, archBand"
+    },
+    {
+     "id": "h156-cornice",
+     "kind": "other",
+     "where": "156-158: tall cream cornice with dentils over small attic windows",
+     "approxSizeM": [
+      3.9,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "entablature"
+    },
+    {
+     "id": "h156-shops",
+     "kind": "other",
+     "where": "156-162: a pair of dark wooden shop fronts with stained glass top lights",
+     "approxSizeM": [
+      8.3,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00593",
+     "how": "shopFrame, lightRow"
+    }
+   ]
+  },
+  {
+   "tag": "w03-312",
+   "bearing": 312,
+   "lengthM": 3.4,
+   "centre": [
+    4.8853705,
+    52.3839175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

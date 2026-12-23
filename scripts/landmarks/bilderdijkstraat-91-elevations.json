@@ -1,0 +1,29 @@
+{
+ "id": "bilderdijkstraat-91",
+ "countedBy": "builder, 2026-12-23, from Gemeente Amsterdam panoramas recording_2025-07-31_10-53-44_00534 and b_20241129_0829_Track32_Sphere_00138; not a blind count",
+ "facades": [
+  {
+   "name": "Bilderdijkstraat, the nine windows over Coolblue and the door beside it, two cream floors",
+   "bearing": 250,
+   "photo": "recording_2025-07-31_10-53-44_00534 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    8.4,
+    14
+   ],
+   "rows": [
+    9,
+    9
+   ],
+   "columns": 9,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "From the second rain pipe to the bay window.",
+   "alongM": [
+    9.5,
+    26.5
+   ]
+  }
+ ]
+}

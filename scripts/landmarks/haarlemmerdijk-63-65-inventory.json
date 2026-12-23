@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-63-65",
+ "pand": "0363100012176283",
+ "brief": "scripts/landmarks/haarlemmerdijk-63-65-brief.md",
+ "signature": [
+  "h63-tiles",
+  "h65-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 11.2,
+   "centre": [
+    4.8873675,
+    52.382432
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 6.9,
+   "centre": [
+    4.8873865,
+    52.3824905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_02385",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "h63-tiles",
+     "kind": "other",
+     "where": "63: blue tiled shop front under a thin canopy, eaves on brackets, two dormers",
+     "approxSizeM": [
+      6.9,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "lightRow, eaves"
+    },
+    {
+     "id": "h65-gable",
+     "kind": "other",
+     "where": "65: bell gable with a vase on each shoulder over four floors",
+     "approxSizeM": [
+      5.5,
+      15.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00634",
+     "how": "bellGable"
+    }
+   ]
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 6.9,
+   "centre": [
+    4.887275,
+    52.382416
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

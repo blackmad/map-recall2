@@ -53,7 +53,7 @@
       52.35986465365779
     ],
     "northOffsetDegrees": 219.4,
-    "source": "OSM museum mainparent w431070185 and30 mappedparts with27\u201354m roof heights; exact groundpassage and roofedatrium voids retained."
+    "source": "Plan, heights of the thirty parts and the open passage from OpenStreetMap (w431070185); fronts, towers, dormers and roofs measured on street panoramas laid on each wall, 22 December 2026 (list in rijksmuseum-builder.ts)."
   },
   "spatialSuppression": false,
   "attribution": {
@@ -62,6 +62,19 @@
     "sourceUrl": "https://www.rijksmuseum.nl/en/visitor-information/inside-the-rijksmuseum/-the-building-from-the-exterior",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free shared-palette reconstruction of Cuypers museum from official exterior imagery and exact current OpenStreetMap polygons/heights. Open central bicycle passage, hollow roofed atria, tall paired towers and Philips wing retained. Warehouse reference viewed only; no imported geometry or photo textures."
+    "modifications": "Made for this game from the mapped plan and street panoramas of the City of Amsterdam (data.amsterdam.nl): four fronts with their towers, the passage with its columns, the two glass-roofed courtyards. No imported geometry or photo textures. The pier in the middle of the passage front is left out because the cycle path of the game runs through it."
+  },
+  "materialOverrides": {
+    "brick": "#8b5f50",
+    "stone": "#c3b59c",
+    "sandstone": "#ab9576",
+    "concrete": "#aba596",
+    "slate": "#4b5055",
+    "ochre": "#a08a63",
+    "bronze": "#6b5a49",
+    "canopyGlass": "#9fb3ad",
+    "copper": "#6f8f7d",
+    "greyBrick": "#6a6d70",
+    "red": "#8c4433"
   }
 }

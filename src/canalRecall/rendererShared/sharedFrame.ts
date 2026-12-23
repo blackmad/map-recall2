@@ -639,6 +639,16 @@ export class SharedFrame {
     this.invalidateShadows();
   }
 
+  /** Drawn Mercator [x, y] and height (m above z = 0) of a clip-space point (x, y, depth in -1..1): where a pick's surface stands. */
+  mercatorAt(nx: number, ny: number, depth: number): { x: number; y: number; altitudeM: number } | null {
+    const fm = this.lastFrame;
+    if (!fm || !this.THREE) return null;
+    const p = new this.THREE.Vector3(nx, ny, depth).applyMatrix4(this.camera.projectionMatrixInverse);
+    if (![p.x, p.y, p.z].every(Number.isFinite)) return null;
+    const u = fm.unitsPerMetre;
+    return { x: fm.eye[0] + p.x * u, y: fm.eye[1] - p.y * u, altitudeM: fm.eye[2] / u + p.z };
+  }
+
   /** The eye in the shared frame's world (metres), from the inverse of clipFromWorld (the eye maps to clip (0, 0, z, 0)). */
   private readEye(): any {
     const THREE = this.THREE;

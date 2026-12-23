@@ -23,7 +23,7 @@ export const SET_IN_IDS = new Map<string, SetInPartsOptions>([
   // lane custom-models-20261211: the canted bays' facet windows (canted-bay-kit timberWindow) are proud of their facets
   ['overtoom-1982-hollandsche-manege', {}],
   // lane reported-issues custom models 2026-12-17 (check:window-stickers): new or rebuilt fronts with flush glass
-  ['dijkman-muziek', {}], ['dominicuskerk', {}], ['olvg-west', {}], ['soundgarden', {}],
+  ['dijkman-muziek', {}], ['olvg-west', {}], ['soundgarden', {}],
   // houseboat one-offs 2026-12-17: deckhouse windows sat flush on their walls (de-ceuvel: the gate guard abandons the pass, baselined instead)
   ['pollux', {}], ['bunkerstation-slurink', {}],
   // low-poly upgrade 2026-12-17: houseboat cabin windows were stickers on the cabin walls (check:window-stickers 0.67-1.0);
@@ -33,6 +33,8 @@ export const SET_IN_IDS = new Map<string, SetInPartsOptions>([
   ['rozengracht-133', {}],
   // Esso on the Marnixstraat 2026-12-22: the two shop windows on the garage side
   ['esso-marnixstraat', {}],
+  // landmarks from street photos 2026-12-22: Foam's 59 windows, the Carrousel casino's side windows, Sameplace, and 19 of art'otel's 64
+  ['foam', {}], ['carrousel-casino', {}], ['sameplace', {}], ['lloyd-prins-hendrikkade-33', {}],
 ]);
 /**
  * The reveal style: strips in the wall's own material (2026-12-05). A dark lining cost the same (identical triangles, bytes within

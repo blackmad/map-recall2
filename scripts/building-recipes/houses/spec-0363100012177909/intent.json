@@ -36,13 +36,6 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#a8822e",
-    "fascia": true,
-    "displayWindows": 2,
-    "stallriser": "low",
-    "fasciaColour": "#a8822e"
-   },
    "speklagen": {
     "spacing": 12,
     "courses": 2
@@ -57,7 +50,10 @@
     }
    },
    "windowSurround": "none",
-   "windows": "sash"
+   "windows": "sash",
+   "retailSlot": {
+    "paint": "#a8822e"
+   }
   }
  ],
  "roof": {

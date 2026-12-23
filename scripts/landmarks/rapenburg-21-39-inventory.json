@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "rapenburg-21-39",
+ "pand": "0363100012181302",
+ "brief": "scripts/landmarks/rapenburg-21-39-brief.md",
+ "signature": [
+  "corner",
+  "stoop",
+  "warehouse",
+  "neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-312",
+   "bearing": 312,
+   "lengthM": 15.1,
+   "centre": [
+    4.907945,
+    52.371759
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-221",
+   "bearing": 221,
+   "lengthM": 5.6,
+   "centre": [
+    4.907903,
+    52.3716915
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_04021",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "21: corner shop with fluted cream pilasters and a cut-off corner door",
+     "approxSizeM": [
+      3,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13",
+     "how": "pilaster"
+    },
+    {
+     "id": "stoop",
+     "kind": "other",
+     "where": "29: arched door on a high stone stoop",
+     "approxSizeM": [
+      18.5,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13",
+     "how": "stoop, archBand"
+    },
+    {
+     "id": "warehouse",
+     "kind": "other",
+     "where": "35: red-brown warehouse with wide low-arched windows, red bars and red doors",
+     "approxSizeM": [
+      40,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13",
+     "how": "at"
+    },
+    {
+     "id": "neck",
+     "kind": "other",
+     "where": "39: narrow neck gable over a cream wooden front with a red door",
+     "approxSizeM": [
+      50,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13",
+     "how": "bellGable"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -7,10 +7,12 @@
 // Sources (RetailBaySidecar, schema retail-bays-sidecar-v1):
 //   scripts/landmarks/<model>-retail-bays.json          hand-built blocks (hand-block-kit retailBay())
 //   scripts/block-face/faces/<face>/retail-bays.json     block-face chunks (buildingRecipe retailSlot)
+//   scripts/building-recipes/houses/<id>/retail-bays.json per-house recipe models (building-recipes/install.ts)
 // A model not on scripts/retail-bays/allow.json is refused, with its reason; so is any protected building.
 import fs from 'node:fs';
 import path from 'node:path';
 import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
+import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { tileDatumAnchor } from '../../src/canalRecall/streetChunks/chunkDatum.ts';
 import { placedPoint } from '../../src/canalRecall/retailBays/frame.ts';
 import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
@@ -27,6 +29,9 @@ export function sidecarPaths(root = ROOT): string[] {
   for (const f of fs.readdirSync(lm)) if (f.endsWith('-retail-bays.json')) out.push(path.join(lm, f));
   const faces = path.join(root, 'scripts/block-face/faces');
   for (const d of fs.readdirSync(faces)) { const f = path.join(faces, d, 'retail-bays.json'); if (fs.existsSync(f)) out.push(f); }
+  // Per-house recipe models (catalogue ordinary-<pand>; lane house-bays-20261222): install.ts writes the sidecar.
+  const houses = path.join(root, 'scripts/building-recipes/houses');
+  if (fs.existsSync(houses)) for (const d of fs.readdirSync(houses)) { const f = path.join(houses, d, 'retail-bays.json'); if (fs.existsSync(f)) out.push(f); }
   return out.sort();
 }
 
@@ -53,7 +58,9 @@ export function backedClearM(bay: Pick<RetailBay, 'a' | 'b' | 'model'>, others: 
   return best === undefined ? undefined : Math.round(best * 100) / 100;
 }
 
-export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map()) {
+export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysAllowList, catalogue: Map<string, CatalogueEntry>, generated: string, others: readonly Footprint[] = [], chunkAnchors: ReadonlyMap<string, readonly [number, number]> = new Map(),
+  /** Per-house recipe models (ordinary-<pand>): where the catalogue places them. The game does not move those onto the tiles' datum. */
+  houseAnchors: ReadonlyMap<string, readonly [number, number]> = new Map()) {
   const out: RetailBaysExtract = { version: 1, generated, models: {}, bays: {} };
   const refused: Record<string, string> = {}, problems: string[] = [];
   for (const sc of sidecars) {
@@ -63,7 +70,7 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
     // A hand-built landmark stands on its anchor's base (types.ts anchors); a block-face chunk pand by pand.
     const entry = catalogue.get(sc.model), anchor = entry?.chunkPands ? undefined : entry?.placement?.anchor;
     if (anchor && sc.bays.length) (out.anchors ??= {})[sc.model] = [anchor[0], anchor[1]];
-    const chunkAt = chunkAnchors.get(sc.model), writtenAt = entry?.placement?.anchor ?? chunkAt;
+    const chunkAt = chunkAnchors.get(sc.model), writtenAt = entry?.placement?.anchor ?? chunkAt ?? houseAnchors.get(sc.model);
     if (!writtenAt) { problems.push(`${sc.model}: no anchor, so its bays cannot be placed on its openings`); continue; }
     const placedAt = chunkAt ? tileDatumAnchor(chunkAt) : writtenAt;
     for (const b0 of sc.bays) {
@@ -98,7 +105,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   }
   const chunkAnchors = new Map((read('public/canal-drive/ordinary-buildings-data/chunks.json').chunks as Array<{ id: string; instance: { anchor: [number, number] } }>).map(c => [c.id, c.instance.anchor] as const));
-  const { extract, refused, problems } = buildRetailBays(sidecars, allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors);
+  const houseAnchors = new Map((read('public/canal-drive/ordinary-buildings-data/catalogue.json').models as Array<{ id: string; instance?: { anchor: [number, number] } }>).flatMap(m => m.instance ? [[m.id, m.instance.anchor] as const] : []));
+  // A single-house model another model has replaced (a row built later over the same pand) is not drawn: its bays would stand in that model's wall.
+  const drawn = new Set((await gameModels(ROOT, [4.89, 52.37], 1e9)).specs.map(s => s.id)), replaced = sidecars.filter(s => s.model.startsWith('ordinary-') && !drawn.has(s.model)).map(s => s.model);
+  if (replaced.length) console.log('houses another model has replaced, bays left out', replaced);
+  const { extract, refused, problems } = buildRetailBays(sidecars.filter(s => !replaced.includes(s.model)), allow, catalogue, new Date().toISOString().slice(0, 10), others, chunkAnchors, houseAnchors);
   console.log('backed bays', Object.values(extract.bays).flat().filter(b => b.clearM !== undefined).map(b => `${b.pandId} ${b.model} ${b.clearM}`));
   // Coverage: live shops (shop-templates.json) under each model's pands, with and without a bay.
   const templates = read('public/data/extracts/amsterdam/shop-templates.json') as { buildings: Record<string, unknown> };

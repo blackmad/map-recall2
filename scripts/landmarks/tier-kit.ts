@@ -1,7 +1,8 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {upwardRoofPlane} from './house-geometry';
-import {GL, type Frame} from './nearbar-kit';
+import {type Frame} from './nearbar-kit';
+import {wordOutlines} from './letter-outlines';
 import {edgeNormal, type PlanPoint, type PlanPolygon} from '../../src/canalRecall/landmarks/roofTiers';
 
 /**
@@ -88,63 +89,33 @@ export function tube(a: PlanPoint, ya: number, c: PlanPoint, yc: number, r: numb
   g.translate(m.x, m.y, m.z);
   return g;
 }
-/** Pixel lettering as single front quads `out` m proud of the frame plane (2 triangles per glyph run, not 12). */
+/** The room a word may take: the grid of the 5x7 pixel font these signs were laid out in (`px` a seventh of the letter height). */
+const outlines = (text: string, px: number) => { const w = wordOutlines(text, 7 * px, ([...text].length * 6 - 1) * px); return {...w, lift: (7 * px - w.height) / 2}; };
+/** A triangle wound so its normal points along `want`. */
+function facing(acc: Acc, c: C, [a, b, d]: number[][], want: number[]) {
+  const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
+  const g = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  if (g[0] * want[0] + g[1] * want[1] + g[2] * want[2] > 0) acc.tri(c, a, b, d); else acc.tri(c, a, d, b);
+}
+/** Lettering as flat faces `out` m proud of the frame plane, centred on t with its foot at y. */
 export function flatLetters(acc: Acc, f: Frame, text: string, t: number, y: number, out: number, px: number, c: C) {
-  const total = ([...text].length * 6 - 1) * px; let u = t - total / 2;
-  const P = (tt: number, yy: number) => [f.origin[0] + f.tangent[0] * tt + f.n[0] * out, yy, f.origin[1] + f.tangent[1] * tt + f.n[1] * out];
-  for (const ch of text) {
-    const rows = GL[ch] ?? [];
-    rows.forEach((row, j) => {
-      let k = 0;
-      while (k < 5) {
-        if (row[k] !== '1') { k++; continue; }
-        let e = k; while (e < 5 && row[e] === '1') e++;
-        const y0 = y + (6 - j) * px, t0 = u + k * px, t1 = u + e * px;
-        acc.quad(c, P(t0, y0), P(t0, y0 + px), P(t1, y0 + px), P(t1, y0));   // frame tangent runs to the viewer's right
-        k = e;
-      }
-    });
-    u += 6 * px;
-  }
+  const w = outlines(text, px), P = ([tt, yy]: number[]) => [f.origin[0] + f.tangent[0] * (t + tt) + f.n[0] * out, y + w.lift + yy, f.origin[1] + f.tangent[1] * (t + tt) + f.n[1] * out];
+  for (const part of w.parts) for (const q of part.tris) facing(acc, c, q.map(P), [f.n[0], 0, f.n[1]]);
 }
 /**
- * Pixel lettering as solid channel letters: every glyph run is a closed box from `out` m proud of the frame plane back
- * `depth` m into it (front, back, top, bottom and both ends, 12 triangles a run). Free-standing roof letters (the
- * Volkshotel's VOLKSHOTEL) need a back: flatLetters' single quads are paper-thin, and seen from behind or edge-on they
- * read as a mirrored decal floating off the rail. flatLetters is unchanged; a builder opts in by calling this instead.
+ * Lettering as solid channel letters, closed from `out` m proud of the frame plane back `depth` m into it. Free-standing roof letters (the
+ * Volkshotel's VOLKSHOTEL) need a back: flatLetters' faces are paper-thin, and seen from behind or edge-on they read as a mirrored decal
+ * floating off the rail. Until 2026-12-22 both drew a 5x7 pixel font.
  */
 export function blockLetters(acc: Acc, f: Frame, text: string, t: number, y: number, out: number, depth: number, px: number, c: C) {
   if (!(depth > 0)) throw Error('blockLetters: depth must be positive');
-  const total = ([...text].length * 6 - 1) * px; let u = t - total / 2;
-  const P = (tt: number, yy: number, o: number) => [f.origin[0] + f.tangent[0] * tt + f.n[0] * o, yy, f.origin[1] + f.tangent[1] * tt + f.n[1] * o];
-  const n3 = (dt: number, dy: number, dn: number) => [f.tangent[0] * dt + f.n[0] * dn, dy, f.tangent[1] * dt + f.n[1] * dn];
-  // a face listed in either order, wound so its geometric normal points along `want`
-  const face = (q: number[][], want: number[]) => {
-    const [a, b, d] = q, u1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v1 = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
-    const g = [u1[1] * v1[2] - u1[2] * v1[1], u1[2] * v1[0] - u1[0] * v1[2], u1[0] * v1[1] - u1[1] * v1[0]];
-    // Acc.quad winds a-d-b, a-e-d: its normal is minus the a-b-d cross product
-    const flip = g[0] * want[0] + g[1] * want[1] + g[2] * want[2] > 0;
-    if (flip) acc.quad(c, q[0], q[3], q[2], q[1]); else acc.quad(c, q[0], q[1], q[2], q[3]);
-  };
-  const o0 = out, o1 = out - depth;
-  for (const ch of text) {
-    const rows = GL[ch] ?? [];
-    rows.forEach((row, j) => {
-      let k = 0;
-      while (k < 5) {
-        if (row[k] !== '1') { k++; continue; }
-        let e = k; while (e < 5 && row[e] === '1') e++;
-        const y0 = y + (6 - j) * px, y1 = y0 + px, t0 = u + k * px, t1 = u + e * px;
-        face([P(t0, y0, o0), P(t0, y1, o0), P(t1, y1, o0), P(t1, y0, o0)], n3(0, 0, 1));
-        face([P(t0, y0, o1), P(t0, y1, o1), P(t1, y1, o1), P(t1, y0, o1)], n3(0, 0, -1));
-        face([P(t0, y1, o0), P(t0, y1, o1), P(t1, y1, o1), P(t1, y1, o0)], n3(0, 1, 0));
-        face([P(t0, y0, o0), P(t0, y0, o1), P(t1, y0, o1), P(t1, y0, o0)], n3(0, -1, 0));
-        face([P(t0, y0, o0), P(t0, y1, o0), P(t0, y1, o1), P(t0, y0, o1)], n3(-1, 0, 0));
-        face([P(t1, y0, o0), P(t1, y1, o0), P(t1, y1, o1), P(t1, y0, o1)], n3(1, 0, 0));
-        k = e;
-      }
+  const w = outlines(text, px), P = ([tt, yy]: number[], o: number) => [f.origin[0] + f.tangent[0] * (t + tt) + f.n[0] * o, y + w.lift + yy, f.origin[1] + f.tangent[1] * (t + tt) + f.n[1] * o];
+  for (const part of w.parts) {
+    for (const q of part.tris) { facing(acc, c, q.map(p => P(p, out)), [f.n[0], 0, f.n[1]]); facing(acc, c, q.map(p => P(p, out - depth)), [-f.n[0], 0, -f.n[1]]); }
+    for (const ring of part.rings) ring.forEach((a, i) => {
+      const b = ring[(i + 1) % ring.length], nt = b[1] - a[1], ny = a[0] - b[0], n = [f.tangent[0] * nt, ny, f.tangent[1] * nt]; // the letter lies to the left of a -> b
+      facing(acc, c, [P(a, out), P(b, out), P(b, out - depth)], n); facing(acc, c, [P(a, out), P(b, out - depth), P(a, out - depth)], n);
     });
-    u += 6 * px;
   }
 }
 /** A downward-facing horizontal plane (soffit, underside of an overhang) over plan polygons at height y. */

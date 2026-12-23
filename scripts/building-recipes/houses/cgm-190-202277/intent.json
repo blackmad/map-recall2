@@ -22,13 +22,6 @@
    "image": "source-data://pand-reference-walls/0363100012202277/w03-78.jpg",
    "sha256": "a6ae98a492fb354abdcc28944d4b7f84f936be992b7c37213fc06d97cce17b43",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
-  },
-  {
-   "id": "pano-2022-04-29-walls",
-   "kind": "street-panorama",
-   "capturedAt": "2022-04-29",
-   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002552_pano_0002_000844/",
-   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -46,7 +39,7 @@
    "ground": "system",
    "deepBars": true,
    "palette": {
-    "brick": "#42424e",
+    "brick": "#6e6057",
     "frame": "#2f4a8f",
     "stone": "#c9b99a",
     "glass": "#383737"
@@ -57,7 +50,8 @@
     "system",
     "baysPerStorey",
     "storeyShapes",
-    "windowShape"
+    "windowShape",
+    "palette"
    ],
    "wallSplit": {
     "at": 0.293,
@@ -89,7 +83,7 @@
    "ground": "system",
    "deepBars": true,
    "palette": {
-    "brick": "#8d7762",
+    "brick": "#7d6e62",
     "frame": "#c9a82a",
     "stone": "#c9b99a"
    },
@@ -124,7 +118,7 @@
    ],
    "cornice": true,
    "palette": {
-    "brick": "#544943",
+    "brick": "#6e6057",
     "frame": "#6e8a8a",
     "stone": "#b8b4a8",
     "glass": "#232424"
@@ -136,7 +130,8 @@
    },
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ]
   },
   {
@@ -144,25 +139,117 @@
     39,
     86
    ],
-   "system": "blank",
+   "system": "brick-bay-grid",
    "storeys": 3,
    "baysPerStorey": 9,
    "ground": "system",
    "deepBars": true,
    "palette": {
-    "brick": "#e2e0d8",
+    "brick": "#6e6057",
     "frame": "#3f8a5f",
     "stone": "#c9c6bd"
+   },
+   "hand": [
+    "palette",
+    "system",
+    "windowShape"
+   ],
+   "windowShape": {
+    "w": 0.8,
+    "h": 0.4,
+    "sill": 0.35
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  5,
+  6,
+  8,
+  11,
+  12,
+  14,
+  19,
+  21,
+  33,
+  34,
+  37,
+  40,
+  43,
+  44,
+  45,
+  46,
+  48,
+  51,
+  52,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  80,
+  82,
+  83,
+  84,
+  85,
+  87,
+  88,
+  89,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  100,
+  101,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  121,
+  122,
+  123
+ ],
  "roof": {
   "material": "bitumen",
-  "flatHex": "#6e7074"
+  "flatHex": "#6e7074",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#b9b5aa",
+  "brick": "#6e6057",
   "frame": "#e8e6df",
   "door": "#c9a82a",
   "stone": "#b0aca4"
@@ -173,7 +260,8 @@
   "Simplified: the yellow roller doors are recessed sectional garage doors (layered kit: leaf, ribs and frame on separate sheet layers), the blue office window blocks and the corner-cut canopy are plain window rows, the shop signs along the arcade are not drawn (only the largest name), the yellow canopy struts are not drawn. Not modelled: the north and south walls and the long west wall behind the dock block (no panorama, or hidden by the dock block), roof plant and the brick tower.",
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 2 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] wall split #42424e | #594f48 at 29 % (dE 15.2).",
   "Refit 2026-10-25 (issue #59): walls[0] (w01-258L) 13 window columns with a lower first-floor row (w 0.6, h 0.42 over a 0.35 sill; the photo upper glazing 0.13-0.17): WARN, was FAIL. Allowed as inferred: walls[1] the dock block is hidden behind a parked Vroegop-Windig truck in w01-258L (its cab and trailer read as glazing 0.57); walls[2] (w03-78) the upper storey is behind the deep arcade canopy, its yellow struts and the shop boards (De Stigter AGF, Fresco del Sol), which the gate reads as 25 % glazing; the canopy itself is not a kit component (kit gap).",
-  "roof.flatHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5383: slot slate, rgb 107/107/107, confidence 1; roof-flat.ts), the colour the city drew it in before the install."
+  "roof.flatHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5383: slot slate, rgb 107/107/107, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark brown brick, no purple."
  ],
  "closedBands": true,
  "layeredKit": true,
@@ -182,11 +270,10 @@
   "groups": [
    0,
    1,
-   2
-  ]
+   2,
+   3
+  ],
+  "otherWalls": true
  },
- "blankWalls": {
-  "source": "pano-2022-04-29-walls",
-  "note": "The walls no group lists have no storey grid of windows; what they do have is in facts.json, photoWindows."
- }
+ "budgetTriangles": 14000
 }

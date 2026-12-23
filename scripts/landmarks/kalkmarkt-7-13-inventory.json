@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "kalkmarkt-7-13",
+ "pand": "0363100012164960",
+ "brief": "scripts/landmarks/kalkmarkt-7-13-brief.md",
+ "signature": [
+  "oriel",
+  "necks",
+  "bell",
+  "consoles"
+ ],
+ "walls": [
+  {
+   "tag": "w01-144",
+   "bearing": 144,
+   "lengthM": 8.3,
+   "centre": [
+    4.906433,
+    52.372537
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03956",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "oriel",
+     "kind": "other",
+     "where": "9: stone oriel over two floors on two lion heads, cream stone blocks, a stepped and curved gable",
+     "approxSizeM": [
+      22.2,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track11",
+     "how": "cantedBayOn, gableFace"
+    },
+    {
+     "id": "necks",
+     "kind": "other",
+     "where": "8 and 7: neck gables with white carved wings, crowns and hoist beams",
+     "approxSizeM": [
+      31.4,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track11",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "bell",
+     "kind": "other",
+     "where": "13: bell gable over an old cream wooden front",
+     "approxSizeM": [
+      2,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track11",
+     "how": "bellGable"
+    },
+    {
+     "id": "consoles",
+     "kind": "other",
+     "where": "10: white cornice on four consoles, a stoop with iron balusters",
+     "approxSizeM": [
+      15.9,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track11",
+     "how": "entablature, stoop"
+    }
+   ]
+  },
+  {
+   "tag": "w02-222",
+   "bearing": 222,
+   "lengthM": 5.5,
+   "centre": [
+    4.9063155,
+    52.3725525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-322",
+   "bearing": 322,
+   "lengthM": 3.9,
+   "centre": [
+    4.9063765,
+    52.372611
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

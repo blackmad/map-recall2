@@ -78,8 +78,8 @@
     "sill": 0.2
    },
    "palette": {
-    "brick": "#4f3a33",
-    "frame": "#b9bdb9",
+    "brick": "#a08a7c",
+    "frame": "#eceae4",
     "stone": "#a9aca8"
    },
    "bayWindows": [
@@ -366,8 +366,8 @@
     "sill": 0.05
    },
    "palette": {
-    "brick": "#4f3a33",
-    "frame": "#b9bdb9",
+    "brick": "#a08a7c",
+    "frame": "#eceae4",
     "stone": "#a9aca8"
    },
    "bayWindows": [
@@ -381,7 +381,7 @@
        "w": 0
       },
       {
-       "w": 1.0,
+       "w": 1,
        "at": 0.42,
        "h": 0.85,
        "sill": 0.04
@@ -424,8 +424,8 @@
     "sill": 0.3
    },
    "palette": {
-    "brick": "#4f3a33",
-    "frame": "#b9bdb9",
+    "brick": "#a08a7c",
+    "frame": "#eceae4",
     "stone": "#a9aca8"
    },
    "houses": [
@@ -470,8 +470,8 @@
     "sill": 0.28
    },
    "palette": {
-    "brick": "#4f3a33",
-    "frame": "#b9bdb9",
+    "brick": "#a08a7c",
+    "frame": "#eceae4",
     "stone": "#a9aca8"
    },
    "bayWindows": [
@@ -531,8 +531,8 @@
     "sill": 0.05
    },
    "palette": {
-    "brick": "#4f3a33",
-    "frame": "#b9bdb9",
+    "brick": "#a08a7c",
+    "frame": "#eceae4",
     "stone": "#a9aca8"
    },
    "windowHeads": {
@@ -647,21 +647,96 @@
    ]
   }
  ],
- "otherWalls": "window-grid",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  8,
+  9,
+  10,
+  11,
+  13,
+  14,
+  15,
+  16,
+  19,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  31,
+  32,
+  34,
+  35,
+  36,
+  37,
+  39,
+  40,
+  41,
+  43,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  67,
+  68,
+  69,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  79,
+  81,
+  82,
+  83,
+  86
+ ],
  "palette": {
-  "brick": "#4f3a33",
+  "brick": "#a08a7c",
   "frame": "#b9bdb9",
   "door": "#5b5f5c",
   "stone": "#a9aca8"
  },
  "notes": [
-  "Kit batch 2005+ b (lane kit-batch-2005b-20261122), hand-authored from the archived crops. Group 0 = panel 25 (W, 24.3 m) from w03-262 2024-08-29: half-sunk ground of low windows, six French windows on storey 1, nine casements and French windows on storey 2, each placed by bayWindows at its measured centre. Group 1 = panel 17 (W, 7.9 m) from the right of w03-262: the glazed entrance bay. Group 2 = panel 30 (W, 23.9 m) from w04-262L 2021-02-18: the Philarood gable (5.5 m) over the podium. Group 3 = panel 64 (E podium, 49.8 m) from w01-77 2025-09-22. Group 4 = panel 34 (E upper wall over the terrace, 43.1 m) from w01-77L 2019-12-11 (25 deg oblique), French doors onto the terrace and the storey-2 sequence read in order. North and south walls and the courtyards take otherWalls."
+  "Kit batch 2005+ b (lane kit-batch-2005b-20261122), hand-authored from the archived crops. Group 0 = panel 25 (W, 24.3 m) from w03-262 2024-08-29: half-sunk ground of low windows, six French windows on storey 1, nine casements and French windows on storey 2, each placed by bayWindows at its measured centre. Group 1 = panel 17 (W, 7.9 m) from the right of w03-262: the glazed entrance bay. Group 2 = panel 30 (W, 23.9 m) from w04-262L 2021-02-18: the Philarood gable (5.5 m) over the podium. Group 3 = panel 64 (E podium, 49.8 m) from w01-77 2025-09-22. Group 4 = panel 34 (E upper wall over the terrace, 43.1 m) from w01-77L 2019-12-11 (25 deg oblique), French doors onto the terrace and the storey-2 sequence read in order. North and south walls and the courtyards take otherWalls.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): pale brown brick, white frames."
  ],
  "roof": {
   "material": "black-tile",
-  "flatHex": "#8f8d86"
+  "flatHex": "#8f8d86",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "closedBands": true,
  "shellRepair": true,
- "budgetTriangles": 30000
+ "budgetTriangles": 30000,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "otherWalls": true
+ }
 }

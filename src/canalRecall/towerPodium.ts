@@ -238,3 +238,23 @@ export function towerTileFeature(pandId: string, tower: { polygons: LngLatRing[]
     geometry: polygons.length === 1 ? { type: 'Polygon', coordinates: polygons[0] } : { type: 'MultiPolygon', coordinates: polygons },
   };
 }
+
+type TileFeature = { properties: Record<string, unknown> };
+
+/**
+ * Towers brought down to the walls they stand on. The tiles start a tower at its podium's roof height, but a podium drawn
+ * with a pitched roof has its walls lowered to the eaves, so the tower hung in the air beside the slope: 12 in the city by
+ * 2.2 to 8.8 m (Eikenplein 2-22 by 4.2 m). A parapet still closes the wall up to the tower, so those stay. `wallTopM`
+ * gives a feature's drawn wall top; without a tower the list itself comes back.
+ */
+export function towersOnWalls<F extends TileFeature>(features: readonly F[], context: readonly F[], wallTopM: (p: Record<string, unknown>) => number): readonly F[] {
+  const isTower = (f: F): boolean => typeof f.properties.pand === 'string' && String(f.properties.id).startsWith('tower:');
+  if (!features.some(isTower)) return features;
+  return features.map(f => {
+    if (!isTower(f)) return f;
+    const podium = features.find(x => x.properties.id === f.properties.pand) ?? context.find(x => x.properties.id === f.properties.pand);
+    if (!podium || podium.properties.roofShape === 'parapet') return f;
+    const top = wallTopM(podium.properties);
+    return top < Number(f.properties.minHeight) ? { ...f, properties: { ...f.properties, minHeight: top } } : f;
+  });
+}

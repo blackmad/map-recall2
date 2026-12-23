@@ -1,0 +1,31 @@
+{
+ "id": "gerrit-van-der-veenstraat-57",
+ "countedBy": "builder, 2026-12-23, from Gemeente Amsterdam panoramas TMX7316010203-002918_pano_0005_000214 to 220; not a blind count",
+ "facades": [
+  {
+   "name": "Beethovenstraat, windows of the middle bay",
+   "bearing": 276,
+   "photo": "TMX7316010203-002918_pano_0005_000217 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    5.2,
+    15.5
+   ],
+   "rows": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "columns": 4,
+   "symmetric": true,
+   "openings": [
+    "glass"
+   ],
+   "note": "Four wide windows a floor in the middle bay, four floors; the other two are alike.",
+   "alongM": [
+    17,
+    30
+   ]
+  }
+ ]
+}

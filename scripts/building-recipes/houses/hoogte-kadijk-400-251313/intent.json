@@ -3,6 +3,7 @@
  "kind": "large",
  "id": "hoogte-kadijk-400-251313",
  "pandId": "0363100012251313",
+ "budgetTriangles": 15500,
  "address": "Hoogte Kadijk 400, Amsterdam-Centrum: 1903 brick industrial hall with giant arched windows and a small arched clerestory row, and a five-storey brick office wing with a stepped entrance",
  "sources": [
   {
@@ -22,13 +23,6 @@
    "image": "source-data://pand-reference-walls/0363100012251313/w02-121.jpg",
    "sha256": "5b3419123821d55943d21f186bbf3bd5fe4ae74da0d9feab96f26cb9337901fa",
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
-  },
-  {
-   "id": "pano-2025-06-19-walls",
-   "kind": "street-panorama",
-   "capturedAt": "2025-06-19",
-   "url": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-19_07-14-50_00469/",
-   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
  "walls": [
@@ -41,29 +35,38 @@
    "system": "brick-bay-grid",
    "storeys": 3,
    "baysPerStorey": 6,
-   "ground": "blank",
-   "windows": "narrow",
-   "blankStoreys": [
-    0
-   ],
+   "ground": "system",
+   "windows": "three-light",
    "deepBars": true,
    "arches": {
     "windows": "round",
     "storeys": [
-     1,
+     0,
      2
     ],
     "band": "stone"
    },
    "palette": {
-    "brick": "#4f4644",
+    "brick": "#938c7c",
     "frame": "#3a3a3a",
     "stone": "#c8b898"
    },
    "hand": [
     "system",
-    "baysPerStorey"
-   ]
+    "baysPerStorey",
+    "palette",
+    "ground",
+    "blankStoreys",
+    "windows",
+    "arches",
+    "windowShape",
+    "storeyFactors"
+   ],
+   "windowShape": {
+    "w": 0.72,
+    "h": 0.8,
+    "sill": 0.1
+   }
   },
   {
    "wallSurfaces": [
@@ -84,7 +87,7 @@
     "portal": true
    },
    "palette": {
-    "brick": "#544c3a",
+    "brick": "#938c7c",
     "frame": "#efe8d8",
     "stone": "#c8b898",
     "glass": "#312b1f"
@@ -92,23 +95,84 @@
    "hand": [
     "system",
     "baysPerStorey",
-    "windowShape"
+    "windowShape",
+    "palette"
    ],
    "windowShape": {
-    "w": 0.35,
-    "h": 0.58,
-    "sill": 0.28
+    "w": 0.55,
+    "h": 0.65,
+    "sill": 0.18
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  9,
+  14,
+  25,
+  27,
+  28,
+  29,
+  32,
+  33,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  56,
+  57,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  67,
+  68,
+  69,
+  70,
+  71,
+  74,
+  75,
+  76,
+  78,
+  79,
+  80,
+  81,
+  82,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  97
+ ],
  "roof": {
   "material": "slate",
   "flatHex": "#6e7074",
-  "pitchedHex": "#6e7074"
+  "pitchedHex": "#6e7074",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#5a4038",
+  "brick": "#938c7c",
   "frame": "#3a3a3a",
   "door": "#1e2e24",
   "stone": "#c8b898"
@@ -122,17 +186,15 @@
   "Not drawn: the north-west and south-west walls and the roof clerestory (3DBAG roof).",
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #50463f not used (not darker than the wall #4f4644 by 10 L*, or tinted): kit glass kept.",
   "roof.flatHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5384: slot slate, rgb 107/107/107, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
-  "roof.pitchedHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5384: slot slate, rgb 107/107/107, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+  "roof.pitchedHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5384: slot slate, rgb 107/107/107, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): grey-buff brick, giant arched ground windows."
  ],
  "measured": {
   "date": "2026-10-14",
   "groups": [
    0,
    1
-  ]
- },
- "blankWalls": {
-  "source": "pano-2025-06-19-walls",
-  "note": "The walls no group lists have no storey grid of windows; what they do have is in facts.json, photoWindows."
+  ],
+  "otherWalls": true
  }
 }

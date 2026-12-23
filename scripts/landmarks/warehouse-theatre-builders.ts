@@ -1,5 +1,6 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
+import {buildHetVeem} from './het-veem-builder';
 import specs from './warehouse-theatre-specs.json';
 import sources from './warehouse-theatre-footprints.json';
 type Colour=Parameters<BuildingTools['add']>[1];
@@ -18,44 +19,8 @@ export function buildWarehouseTheatreLandmark(id:string,_w:number,_d:number,b:Bu
  const arch=(x:number,y:number,z:number,w:number,hh:number,c:Colour,angle=0)=>{const r=w/2,sh=new T.Shape();sh.moveTo(-r,0);sh.lineTo(r,0);sh.lineTo(r,hh-r);sh.absarc(0,hh-r,r,0,Math.PI,false);sh.closePath();const g=new T.ShapeGeometry(sh);g.rotateY(angle);add(g,c,x,y,z);};
  const sash=(x:number,y:number,z:number,w:number,hh:number,angle=0,frame:Colour='frame')=>{box(x,y,z,w+.18,hh+.18,.14,frame,angle);const dx=Math.sin(angle),dz=Math.cos(angle);box(x+dx*.10,y+.09,z+dz*.10,w,hh,.07,'glass',angle);box(x+dx*.16,y+.09,z+dz*.16,.045,hh,.04,frame,angle);for(const yy of [y+hh*.35,y+hh*.70])box(x+dx*.16,yy,z+dz*.16,w,.045,.04,frame,angle);box(x,y-.14,z,w+.30,.14,.25,'stone',angle);};
  const triangle=(x:number,y:number,z:number,w:number,rise:number,c:Colour,angle=0)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-w/2,0,0,w/2,0,0,0,rise,0],3));g.computeVertexNormals();g.rotateY(angle);add(g,c,x,y,z);};
- if(id==='het-veem'){
-  // 60m yellow Oranje Nassau only. The adjacent red Koelit remains its own building.
-  body(rings[0],14.75,'gold');body(region(-31,31,-7.4,13.2),17.30,'gold');
-  const profile=[[-13.30,14.75],[-7.4,18.22],[-1.5,20.40],[5.2,17.35],[13.2,17.35]];
-  for(let i=0;i<profile.length-1;i++){const [z0,y0]=profile[i],[z1,y1]=profile[i+1];slope(region(-31,31,z0,z1),z0,y0,z1,y1,'slate');}
-  // Close the end roof profiles with simple original polygons, following the sampled cross-section.
-  for(const x of [-29.95,30.0])for(let i=0;i<profile.length-1;i++){const [z0,y0]=profile[i],[z1,y1]=profile[i+1];const ps=[[x,14.73,z0],[x,14.73,z1],[x,y1,z1],[x,y0,z0]];quad(x<0?ps:ps.reverse(),'gold');}
-  const front=13.17,rear=-12.13,bay=60/11;
-  for(const y of [1.25,4.8,8.35,11.9,15.45]){box(0,y,front,60,.13,.08,'brick');box(0,y,rear,60,.13,.08,'brick');}
-  box(0,0,front,60,1.35,.07,'brick');box(0,0,rear,60,1.35,.07,'brick');
-  for(let i=0;i<11;i++){const x=-27.27+i*bay,loading=i%2===1;
-   for(let floor=0;floor<4;floor++){const y=1.95+floor*3.52;
-    if(loading){const whiteLift=i===3||i===7;if(whiteLift)box(x,y-.38,front,2.95,3.65,.18,'white');arch(x,y,front+.16,1.87,2.65,'dark');arch(x,y+.09,front+.18,1.69,2.42,'red');box(x,y+1.25,front+.21,1.76,.045,.04,'frame');box(x,y+.12,front+.23,1.85,.07,.05,'dark');for(const dx of [-.77,-.51,-.25,0,.25,.51,.77])box(x+dx,y+.15,front+.26,.025,.65,.025,'dark');for(const dx of [-1.83,1.83])sash(x+dx,y+.10,front,.52,2.12);}
-    else for(const dx of [-1.57,0,1.57])sash(x+dx,y+.10,front,1.05,2.12);
-    // Rear windows alternate with loading balconies and their five attic tuitgables.
-    if(loading){arch(x,y,rear-.15,1.86,2.65,'dark',Math.PI);box(x,y-.14,rear-.56,2.05,.17,.72,'stone');beam([x-1.0,y-.10,rear-.91],[x+1.0,y-.10,rear-.91],.045,'dark');}
-    else for(const dx of [-1.57,0,1.57])sash(x+dx,y+.10,rear,1.05,2.12,Math.PI);
-   }
-   for(const dx of loading?[-1.45,1.45]:[-1.55,0,1.55])sash(x+dx,.32,front,.78,.71);
-   if(loading){box(x,13.52,rear,2.67,3.25,.17,'gold');triangle(x,16.77,rear-.10,2.67,2.14,'gold',Math.PI);arch(x,14.17,rear-.22,1.55,2.61,'dark',Math.PI);box(x,14.1,rear-.76,2.0,.15,1.1,'stone');beam([x,17.32,rear-.7],[x,17.32,rear-1.75],.065,'dark');}
-  }
-  // Two tall cantilever lift towers and the smaller central hoist box are distinctive front features.
-  for(const [x,base,height,z] of [[-10.91,17.25,3.00,11.40],[10.91,17.25,3.00,11.40],[0,13.44,3.15,13.66]]){
-   box(x,base,z,3.06,height,2.95,'gold');box(x,base-.16,z,3.32,.16,3.20,'stone');
-   for(const dx of [-.83,0,.83]){arch(x+dx,base+.63,z+1.50,.57,1.55,'dark');sash(x+dx,base+.71,z+1.51,.37,1.28);}
-   for(const dx of [-1.18,0,1.18])box(x+dx,base+height,z, .55,.40,2.95,'gold');
-   for(const dx of [-1.43,1.43])beam([x+dx,base-.07,z+1.48],[x+dx,base-2.24,z-.05],.08,'stone');
-  }
-  // Semicircular rear stair turrets are within the mapped parent outline.
-  for(const [x,z,hh,r] of [[-28.22,-12.49,18.28,1.06],[28.32,-12.65,17.14,1.83]]){
-   add(new T.CylinderGeometry(r,r,hh,12),'gold',x,hh/2,z);add(new T.ConeGeometry(r+.07,1.28,12),'slate',x,hh+.64,z);
-   for(const y of [1.65,5.18,8.7,12.22,15.70]){sash(x,y,z-r-.03,.55,1.70,Math.PI);box(x,y-.37,z,r*2,.15,.13,'brick');}
-  }
-  // Sloped rear daylight strips, with light metal divisions rather than a second solid roof.
-  for(const x of [-24.0,-17.2,-6.4,4.6,17.0,24.0]){quad([[x-2.0,19.49,-3.82],[x+2.0,19.49,-3.82],[x+2.0,16.53,-10.02],[x-2.0,16.53,-10.02]],'glass');for(const dx of [-2,-1,0,1,2])beam([x+dx,16.57,-10.02],[x+dx,19.53,-3.82],.045,'white');}
-  for(const x of [-10.91,0,10.91]){for(let i=0;i<7;i++)box(x,.20*i,front+2.0-i*.25,2.1,.20,.28,'stone');}
-  sign('HET VEEM',-25.9,3.0,front+.28,.12,'white');sign('THEATER',20.7,4.48,front+.22,.10,'stone');
- }else if(id==='plein-theater'){
+ if(id==='het-veem')buildHetVeem(b);
+ else if(id==='plein-theater'){
   // White shared housing block, lower theatre side hall and the separate low entrance porches.
   const plans=(source as typeof sources[2]).volumePlans!.map(p=>({name:p.name,height:p.height,ring:p.ring.map(v=>new T.Vector2(v[0],v[1]))}));
   for(const p of plans){body(p.ring,p.height,'white');flat(p.ring,p.height+.04);}

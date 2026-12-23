@@ -20,20 +20,16 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#2b2b2b",
-    "fascia": true,
-    "entrance": "left",
-    "stallriser": "low",
-    "displayWindows": 2,
-    "evidence": "shop with a yellow fascia sign, 2021-01-25"
-   },
    "storeys": 5,
    "street": "Geldersekade",
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.62,
-   "windows": "casement-toplight"
+   "windows": "casement-toplight",
+   "retailSlot": {
+    "paint": "#2b2b2b",
+    "evidence": "shop with a yellow fascia sign, 2021-01-25"
+   }
   }
  ],
  "roof": {

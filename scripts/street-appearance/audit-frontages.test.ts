@@ -16,6 +16,7 @@ import test from 'node:test';
 // Re-recorded 2026-12-17 (CI on main) after the 12-13/14 storefront and landmark merges moved the admission inputs; frontages and profiles byte-identical, only input hashes moved.
 // Re-recorded 2026-12-17 evening after the day's merges moved the admission inputs again; only input hashes moved.
 // Source hashes updated by hand 2026-12-22 after fill-bag-years.ts gave the facts tiles their missing building years; every cohort reproduces, so nothing was re-baked (a fresh bake would drop one house).
+// Re-recorded 2026-12-22 after the building tiles gained roofParts (outlines, heights and years unchanged): only the tiles' source hashes moved, every assignment kept.
 // Re-recorded 2026-12-18 after the overnight ground/rail and sign-wall merges; only input hashes moved.
 // Re-recorded 2026-12-22 after the split outlines, the torn-down buildings and the opened passages (five building tiles); every cohort still reproduces, only their input hashes moved.
 import assert from 'node:assert/strict';

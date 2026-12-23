@@ -11,6 +11,7 @@ import { industrialEnricher } from './industrial/industrialTable.js';
 import { readFrontsEnricher, readFrontsOn } from './houseLine/readFronts.js';
 import { ridgeAxesEnabled, ridgeAxesEnricher } from './roofs/ridgeFacts.js';
 import { houseSpecEnricher, houseSpecsEnabled } from './houseSpec/decorate.js';
+import { stampPandPieces } from './splitPands.js';
 
 type Tile = { z: number; x: number; y: number };
 type Enricher = (tile: Tile, signal: AbortSignal) => Promise<((features: any[]) => void) | undefined | void>;
@@ -43,7 +44,9 @@ export function gameTileEnricher(lib: TileFactsLib, extractPath: string, options
   const roofs = lib.composeEnrichers && lib.roofFactsEnricher;
   const facts = roofs ? lib.composeEnrichers!(years, lib.roofFactsEnricher!(extractPath, fetchImpl)) as Enricher : years;
   const json = fetchImpl ? (url: string) => fetchImpl(url).then(r => (r.ok ? r.json() : null)) : undefined;
-  const tables0 = composeTileEnrichers(composeTileEnrichers(facts as any, railInfraEnricher(extractPath, json)), industrialEnricher(extractPath, json) as any) as Enricher;
+  // A building in pieces (splitPands.ts): each piece carries the whole building's middle and floor area.
+  const whole = composeTileEnrichers(facts as any, (async () => stampPandPieces) as any) as Enricher;
+  const tables0 = composeTileEnrichers(composeTileEnrichers(whole as any, railInfraEnricher(extractPath, json)), industrialEnricher(extractPath, json) as any) as Enricher;
   // Petrol station roofs and pumps (fuelStations.ts; `?fuelStations=0` off).
   const tables1 = fuelStationsEnabled(options.search) ? composeTileEnrichers(tables0 as any, fuelStationEnricher(extractPath, json) as any) as Enricher : tables0;
   // The front points of houses that stood too high (houseFronts.ts, ownGround/shopBase.ts).

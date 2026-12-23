@@ -81,6 +81,12 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012171145": {
+      "reason": "Haarlemmerstraat 52 is part of the hand-made row haarlemmerstraat-46-56",
+      "heldAt": "2026-12-22",
+      "batch": "monument-rows",
+      "by": "monument-rows"
+    },
     "ordinary-0363100012171451": {
       "heldAt": "2026-11-13",
       "reason": "Kloveniersburgwal 53: install audit 2026-11-13 failed intrusion 0.31 m (0363100012178226)",
@@ -147,6 +153,12 @@
         "protrusion"
       ],
       "batch": "belt-20261113"
+    },
+    "ordinary-0363100012177503": {
+      "reason": "Haarlemmerdijk 27 is part of the hand-made row haarlemmerdijk-21-29",
+      "heldAt": "2026-12-22",
+      "batch": "monument-rows",
+      "by": "monument-rows"
     },
     "ordinary-0363100012177514": {
       "heldAt": "2026-11-13",

@@ -1,0 +1,23 @@
+{
+  "id": "national-monument-on-the-dam",
+  "detachedStructures": [
+    {
+      "box": [
+        -27.14,
+        5.38,
+        -23.740000000000002,
+        8.78
+      ],
+      "evidence": "One of the two stone lions on its own block on the square, 24-27 m from the pylon (panorama recording_2025-07-03_03-29-47_02636; mapped node)."
+    },
+    {
+      "box": [
+        -14.239999999999998,
+        -25.759999999999998,
+        -10.84,
+        -22.36
+      ],
+      "evidence": "One of the two stone lions on its own block on the square, 24-27 m from the pylon (panorama recording_2025-07-03_03-29-47_02636; mapped node)."
+    }
+  ]
+}
