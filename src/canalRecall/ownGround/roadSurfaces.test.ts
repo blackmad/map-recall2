@@ -109,6 +109,21 @@ test('road surfaces: the partition drapes without coplanar overlaps, at the clas
   assert.ok(index.coversBand(5, 20, 'cycle') && !index.coversBand(0, 20, 'cycle') && index.coversBand(-20, 20, 'paving') && index.coversBand(0, 20, 'paving') && index.coversBand(0, 20, 'asphalt') && index.coversBand(5, 20, 'asphalt') && !index.coversBand(80, 80, 'asphalt'));
 });
 
+test('road surfaces: beside a measured deck a parking bay follows the ramp as the road does (Wielingenstraat 52.344544, 4.885958)', () => {
+  // The ramp: 1.2 m at the deck (y 0), down 10 % to 0.8 m at y 4, level after it. A bay of 30 m beside it.
+  const ramp = (_x: number, y: number) => Math.max(0.8, 1.2 - 0.1 * y);
+  const over = (decksNear: boolean): number => {
+    const index = new RoadIndex([cellOf([{ c: 'parking', k: 'klinker', ring: [[0, 0], [2.6, 0], [2.6, 23], [0, 23]] }])]);
+    const m = buildRoadSurfaces(cellOf([{ c: 'parking', k: 'klinker', ring: [[0, 0], [2.6, 0], [2.6, 23], [0, 23]] }]), index, { ...input, height: ramp, deckHeight: ramp, ...(decksNear ? { decksNear: () => true } : {}) }).layers.klinker!;
+    // Along the edges too: a triangle's middle can lie right while its long side floats.
+    const p = m.positions; let worst = 0;
+    for (let t = 0; t < m.indices.length; t += 3) for (let e = 0; e < 3; e++) { const a = m.indices[t + e] * 3, b = m.indices[t + (e + 1) % 3] * 3; for (const f of [0.25, 0.5, 0.75]) { const y = p[a + 1] + (p[b + 1] - p[a + 1]) * f; worst = Math.max(worst, p[a + 2] + (p[b + 2] - p[a + 2]) * f - ROAD_LIFT.parking - ramp(0, y)); } }
+    return worst;
+  };
+  assert.ok(over(false) > 0.1, `the fault: ${over(false)}`);
+  assert.ok(over(true) < 0.06, `${over(true)} m over the ramp`);
+});
+
 test('road surfaces: a deck polygon over no deck and no water is skipped and counted; over water it is drawn on the deck surface', () => {
   const high: Poly = { c: 'carriage', k: 'asphalt', h: 1, ring: [[100, 100], [110, 100], [110, 110], [100, 110]] };
   const cell = cellOf([high]), index = new RoadIndex([cell]);

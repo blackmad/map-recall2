@@ -51,6 +51,8 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   (`greenStrips.ts` `sunkParts`); beside a raised pavement a strip was a pit that kept a 74 m2 bed at the Haarlemmer Houttuinen 12 cm down (`greenBeds.test.ts`),
   so there the land stays land (`raised`); `seamTears` took a side hung under one edge for the end of that border and reported its neighbour as torn; and
   `junctionSunk` counted the foot of a pavement's side as sunk road. No limit was raised.
+- Parking bays and cycle paths may float over a hollow in the relief (`DRAPE_TOL`), and a ramp's foot is one: beside the Wielingenstraat bridge (52.344544,
+  4.885958) a bay ran straight on 15 cm over the asphalt. Within a measured deck's reach nothing floats more than 3 cm now (`DECK_FLOAT_M`).
 - **Loose scraps of red beside cycle paths:** the survey count (PR 601) found 958 red pieces of 0.4 to 4 m2 where the survey has no cycle path. In the 24
   cells with most, 118 of 161 were the lane strip (`laneStrips.ts`): laid over the fietspad to carry it across side streets, held off the carriageway only,
   so where the path narrows or bends it lay on the grass. It now stops where the red fietspad stops, and a path drawn grey gets none. Of the 56 such

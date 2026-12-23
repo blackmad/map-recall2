@@ -81,6 +81,11 @@ export const DRAPE_TOL: Record<RoadClass, { sag: number; float: number }> = {
   foot: { sag: 0.1, float: 0.03 }, pedestrian: { sag: 0.1, float: 0.03 }, driveway: { sag: 0.1, float: 0.03 },
   island: { sag: 0.1, float: 0.03 }, berm: { sag: 0.1, float: 0.03 }, verge: { sag: 0.1, float: 0.03 }, square: { sag: 0.1, float: 0.03 },
 };
+/**
+ * Beside a measured deck no class floats freely: the road's ramp (surface.ts rampEnds) is a bend in the ground, and a
+ * parkeervlak ran straight on over it, 15 cm above the asphalt beside it (Wielingenstraat 52.344544, 4.885958).
+ */
+export const DECK_FLOAT_M = 0.03;
 /** A flush polygon (surfaceLift) lies as low over the land as the carriageway: its sag tolerance, the pavement's float. */
 const FLUSH_TOL = { sag: ROAD_LIFT.carriage - 0.008, float: 0.03 } as const;
 export const DRAPE_MAX_EDGE_M = 24, DRAPE_MIN_EDGE_M = 3;
@@ -1049,7 +1054,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     if (rec.h >= 1) drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DECK_DRAPE_MAX_EDGE_M : DECK_DRAPE_MAX_EDGE_M, DECK_DRAPE_TOL_M, 1.5, DECK_DRAPE_TOL_M, 0, Infinity, undefined, sealCtx);
     else if (pieces) {
       const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
-      const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale, floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
+      const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale, floatTol = ((low && input.drapeFloatTol) || (fine ? Math.min(tol.float, DECK_FLOAT_M) : tol.float)) * tolScale;
       for (const piece of pieces) {
         const f = flatten(piece);
         if (f.flat.length < 6) continue;
@@ -1062,7 +1067,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       // than a data sample: not by edge, and not by area, which on a verge strip's slivers is what the edge test misses.
       const step = input.dataStep?.(flat[0], flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale;
-      const floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
+      const floatTol = ((low && input.drapeFloatTol) || (fine ? Math.min(tol.float, DECK_FLOAT_M) : tol.float)) * tolScale;
       drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
     }
     // covers: the parts in a roof's strip on the passage floor (the drape is measured there: no coarse gates).
