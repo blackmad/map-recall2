@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Wall colours of tall blocks since 1945 (random ride 13, 2026-12-23)
+
+- **Why:** a white block on the Naritaweg (52.38729,4.83272) drew dark brown brick. Its complex had no reading, nor had one within 300 m, so the wall was a draw from the city's mix.
+  2,654 complexes of 14 m and more were in that state.
+- **What:** the 1,320 biggest were read by eye off street photos: 1,159 show a wall. A blind second look at 40 gave the same code for 36. With their estates and neighbours
+  3,281 buildings change colour. `postwar-walls.ts --list=3000 --tall=14` lists what is left.
+- **Needs a world recompile.**
+
 ## Transformer and pump houses, and one-spot compiles that broke a tile (random ride 13, 2026-12-23)
 
 `ride:random -- --seed 977`, 12 places. A blank brick cube stood on the Mariotteplein (52.35159,4.93917) and another on the Petroleumhavenweg.

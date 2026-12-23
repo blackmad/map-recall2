@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Tall apartment blocks in their own colour",
+      "text": "The game guessed the wall colour of many blocks of five floors or more. The biggest ones were looked up on street photos, and 3,281 buildings across the city now have the colour that stands there: white, cream, yellow, red or dark brick.",
+      "where": [
+        4.83272,
+        52.38729
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-tall-blocks-before.jpg",
+          "alt": "An apartment block in dark brown brick",
+          "caption": "Naritaweg — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.0,
+              0.56,
+              0.47
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-tall-blocks-after.jpg",
+          "alt": "The same block with white walls",
+          "caption": "Naritaweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Transformer and pump houses look like what they are",
       "text": "The small brick boxes on squares and beside paths were blank cubes. 710 of them across the city are transformer, gas or pump houses, and they now have steel doors, vents and a concrete roof edge, in the colours seen on street photos.",
       "where": [

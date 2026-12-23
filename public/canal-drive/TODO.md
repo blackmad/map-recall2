@@ -409,6 +409,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Paths of asphalt on dikes are drawn as slabs (Osdorp dike 52.37273,4.75901), and the grass bank beside one as paving with grey shards on the path
   (Kreugerlaan 52.29241,5.08492, heading 39): check after PR 608.
 - Pitched transformer houses still draw as little houses.
+- Wall colours: 1,300 smaller complexes of 14 m and more are photographed but not read, and some 5,000 lower ones since 1945 have no reading (`scripts/look/postwar-walls.ts --list`).
 
 - **Streets that still run through a solid building: 236 stretches, 126 buildings** (`check:street-passages` counts them). The camera car did not drive these (Radioweg 52.34826,4.94396, Hannie Dankbaarpassage 52.36645,4.86775,
   Esplanade de Meer, Waagdragerhof 52.37582,4.92737), so each needs a look at a photo: a walk-through goes in `passage-overrides.json`, a hall gets its street taken out of the routes.
