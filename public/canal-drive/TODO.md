@@ -23,8 +23,9 @@ Parked cars are built but off: David said "don't put cars in the city yet" (2026
 
 ## Canal houses from photos (Claude, lane canal-gables)
 
-136 plain houses are done (HISTORY 2026-12-22). Left of block D, about 470 most-seen houses, list in the project's `coverage/block-D.json`: first Prinsengracht
-289-293 and 241, Keizersgracht 281, Singel 9 and 238-240, Herengracht 205. The corners with the Leidsestraat and Heiligeweg wait for a yes to live shop fronts there.
+About 270 plain houses are done (HISTORY 2026-12-22 and 12-23). Left of block D: about 340 most-seen houses, nearly all singles between finished rows, list in
+the project's `coverage/block-D.json`. Rows that are mostly shops (named in HISTORY 2026-12-23) and the corners with the Leidsestraat and Heiligeweg wait
+for a yes to live shop fronts there.
 Flat old-style gables are still on Cromhouthuizen, Waldorf Astoria, Odeon and Barbizon Palace; Driekoningenstraat 15 and Oude Leliestraat 8 lack their bell.
 
 ## Antigravity pickup, night of 2026-12-19 (read this first)

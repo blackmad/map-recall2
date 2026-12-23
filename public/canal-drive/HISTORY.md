@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## 131 more canal buildings, 44 rows (2026-12-23)
+
+The next stretches of block D on the four canals, from the most-seen list down, in the way of the entry of 22 December.
+
+- One outline behind several old fronts (Herengracht 574-584, Keizersgracht 341-343) is cut into one ring per house at the party line; every ring gets
+  the outline's surfaces.
+- A porch, stoop or shallow jog that the map draws as house: `onOnePlane` (`canal-house.ts`) lays the front's corners on the line the photo shows
+  (Prinsengracht 580 stood 1.1 m forward on the map because of its stoop).
+- Bays come from the shared `cantedBayOn` (Keizersgracht 355, Herengracht 357); wall ornaments the photos show are drawn: the red deer of
+  Prinsengracht 357, the gilt crown of Keizersgracht 353, ANNO 1683 on Herengracht 219.
+- Ground floors with a shop or cafe show plain glass until David says yes to live fronts here: Wolvenstraat 32, Prinsengracht 122, 124, 166, 168, 204, 220,
+  287, 572, 574 and 811, Singel 422, 424 and 514, Herengracht 561, Keizersgracht 465, 521 and 600. Rows that are mostly shops wait for that answer:
+  Prinsengracht 176-178, 266-270 and 290-294, Keizersgracht 467-471, Singel 426-428 and the burger restaurant on the Singel (pands 12175920, 12175922).
+
 ## 136 plain canal houses, one entry a house (2026-12-22)
 
 Block D of the coverage list: the most-seen plain houses of the Keizersgracht, Prinsengracht, Herengracht and Singel, 21 models of 1 to 12 houses.

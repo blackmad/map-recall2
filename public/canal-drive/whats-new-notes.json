@@ -2,6 +2,27 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "131 more canal houses, with their own gables",
+      "text": "More of the Keizersgracht, Prinsengracht, Herengracht and Singel now looks like the real street: 131 more buildings, each drawn from photos of its own front. Look for the two red deer on the Prinsengracht, the gilt crown and red shutters on the Keizersgracht, and the bell, neck and step gables above them.",
+      "where": [
+        4.88503,
+        52.36915
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-more-canal-houses-before.jpg",
+          "alt": "A canal row of mostly red brick houses with plain flat tops behind trees",
+          "caption": "Keizersgracht 337-355, from across the water — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-more-canal-houses-after.jpg",
+          "alt": "The same row with dark brick houses under carved white cornices and a white house with a neck gable and red shutters",
+          "caption": "Keizersgracht 337-355, from across the water — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "136 canal houses as they really are",
       "text": "Along the Keizersgracht, Prinsengracht, Herengracht and Singel, 136 houses are now drawn from photos of their own fronts: real colours, window sizes, front doors with their steps, cornices and gables. Another 33 rows in the old town got their real bell and neck gables.",
