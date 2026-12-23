@@ -3,15 +3,15 @@
  "face": "middenweg-32-38",
  "chunks": [
   {
-   "seq": 206,
+   "seq": 239,
    "entry": {
     "id": "chunk-face-middenweg-32-38",
     "category": "street-survey",
     "name": "face-middenweg-32-38",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-middenweg-32-38.glb?asset=b2c4d3c4dde03665",
-    "sha256": "b2c4d3c4dde036658ea5e8e45ed343cebe65e8a273cf12d26186efcea885038e",
-    "bytes": 178848,
-    "triangles": 5965,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-middenweg-32-38.glb?asset=6d0fcd21d4093a48",
+    "sha256": "6d0fcd21d4093a4895fac563db195ae9f41dfff5a08d23ca3f7c48a7bd342dce",
+    "bytes": 178772,
+    "triangles": 5951,
     "primitives": 27,
     "instance": {
      "anchor": [
@@ -212,7 +212,7 @@
         0.244
        ]
       },
-      "triangles": 1476,
+      "triangles": 1472,
       "ranges": [
        {
         "primitive": 0,
@@ -227,7 +227,7 @@
        {
         "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 152
+        "triangleCount": 148
        },
        {
         "primitive": 7,
@@ -298,7 +298,7 @@
         0.294
        ]
       },
-      "triangles": 1359,
+      "triangles": 1357,
       "ranges": [
        {
         "primitive": 0,
@@ -313,7 +313,7 @@
        {
         "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 103
+        "triangleCount": 101
        },
        {
         "primitive": 14,
@@ -379,7 +379,7 @@
         0.212
        ]
       },
-      "triangles": 1069,
+      "triangles": 1065,
       "ranges": [
        {
         "primitive": 0,
@@ -394,7 +394,7 @@
        {
         "primitive": 11,
         "firstTriangle": 0,
-        "triangleCount": 111
+        "triangleCount": 107
        },
        {
         "primitive": 13,
@@ -455,7 +455,7 @@
         0.312
        ]
       },
-      "triangles": 1184,
+      "triangles": 1182,
       "ranges": [
        {
         "primitive": 0,
@@ -470,7 +470,7 @@
        {
         "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 86
+        "triangleCount": 84
        },
        {
         "primitive": 14,
@@ -536,7 +536,7 @@
         0.279
        ]
       },
-      "triangles": 877,
+      "triangles": 875,
       "ranges": [
        {
         "primitive": 0,
@@ -551,7 +551,7 @@
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 153
+        "triangleCount": 151
        },
        {
         "primitive": 10,
@@ -597,10 +597,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "b2c4d3c4dde03665",
+     "sourceHash": "6d0fcd21d4093a48",
      "buildVersion": 4,
-     "bytes": 41740,
-     "triangles": 1290
+     "bytes": 41864,
+     "triangles": 1293
     }
    }
   }

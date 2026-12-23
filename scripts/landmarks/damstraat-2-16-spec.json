@@ -1,0 +1,40 @@
+{
+ "id": "damstraat-2-16",
+ "name": "Damstraat 2-16",
+ "heightMetres": 18.8,
+ "galleryView": {
+  "yawDeg": 28,
+  "pitchDeg": 10
+ },
+ "bagYear": 1870,
+ "surveyedSource": "BAG pand 0363100012179176 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "panden 0363100012179176 Damstraat 2; 0363100012179140 Damstraat 2 (rear); 0363100012179177 Damstraat 4; 0363100012179175 Damstraat 6; 0363100012179178 Damstraat 8; 0363100012179179 Damstraat 10; 0363100012179180 Damstraat 12; 0363100012167911 Damstraat 14; 0363100012167910 Damstraat 16 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#4f453f",
+  "brick": "#cb9c6c",
+  "blue": "#3d4046",
+  "pink": "#6e5658",
+  "red": "#8d5a49",
+  "greyBrick": "#5f5355",
+  "ochre": "#ddd8c8",
+  "sandstone": "#bdb6a0",
+  "gold": "#5b4632",
+  "white": "#8e2f33",
+  "green": "#33503f"
+ },
+ "attribution": {
+  "title": "Damstraat 2-16",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

@@ -72,7 +72,7 @@
    "ground": "glazed",
    "windows": "plain",
    "palette": {
-    "brick": "#5f4f45",
+    "brick": "#746259",
     "frame": "#42484c",
     "stone": "#7a6656",
     "glass": "#2b2525"
@@ -80,7 +80,8 @@
    "hand": [
     "palette.brick",
     "baysPerStorey",
-    "system"
+    "system",
+    "palette"
    ],
    "windowShape": {
     "w": 0.95,
@@ -109,7 +110,7 @@
    "ground": "system",
    "windows": "plain",
    "palette": {
-    "brick": "#7c675b",
+    "brick": "#746259",
     "frame": "#42484c",
     "stone": "#7a6656"
    },
@@ -118,7 +119,9 @@
     "h": 0.4,
     "sill": 0.42
    },
-   "hand": []
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -133,7 +136,7 @@
    "windows": "wide",
    "entrance": true,
    "palette": {
-    "brick": "#7c675b",
+    "brick": "#746259",
     "frame": "#c8c9c4",
     "stone": "#6d5a4e"
    },
@@ -141,17 +144,137 @@
     "baysPerStorey",
     "system",
     "storeys",
-    "ground"
+    "ground",
+    "palette"
    ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  15,
+  25,
+  36,
+  64,
+  66,
+  71,
+  72,
+  73,
+  74,
+  104,
+  105,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  118,
+  119,
+  120,
+  122,
+  123,
+  125,
+  126,
+  127,
+  129,
+  130,
+  134,
+  135,
+  136,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  147,
+  149,
+  150,
+  151,
+  152,
+  154,
+  155,
+  156,
+  157,
+  158,
+  160,
+  161,
+  162,
+  163,
+  165,
+  166,
+  167,
+  169,
+  170,
+  171,
+  172,
+  173,
+  175,
+  178,
+  179,
+  180,
+  181,
+  184,
+  185,
+  187,
+  188,
+  190,
+  192,
+  195,
+  196,
+  197,
+  198,
+  201,
+  202,
+  203,
+  207,
+  208,
+  209,
+  210,
+  211,
+  212,
+  214,
+  215,
+  216,
+  217,
+  218,
+  220,
+  221,
+  222,
+  223,
+  224,
+  225,
+  226,
+  228,
+  229,
+  230,
+  231,
+  232,
+  233,
+  235,
+  236,
+  237,
+  238,
+  239,
+  240,
+  242,
+  243,
+  245,
+  246,
+  247
+ ],
  "roof": {
   "material": "bitumen",
-  "flatHex": "#878987"
+  "flatHex": "#878987",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#7c675b",
+  "brick": "#746259",
   "frame": "#42484c",
   "door": "#2a2c2d",
   "stone": "#7a6656"
@@ -165,12 +288,17 @@
   "Likeness 2026-10-21: walls[0] PASS (wall #4b4039 vs #5f4f45, dL 0.063; glazing 0.431 vs 0.399; columns 5 vs 6; IoU 0.657), walls[2] WARN (dL -0.014; glazing 0.334 vs 0.256; IoU 0.398). walls[1] (the plain taller wing, panels 86/143/151/160/206) has NO paired photo: the podium edge, not the wing, is the BAG outline edge that all-walls.ts rectifies, so every archived crop of this pand matches a podium or banded-wing panel; the wing's own south face stands 1.9 m behind the outline and no crop covers it.",
   "palette.brick hand-held on the banded wing at #5f4f45: the 2019 north crop measures #4b4039 (the darkest reading of the precast panels, an overcast November facade), the 2022 south crop reads the same precast at #826e64, and #5f4f45 sits inside the measured tolerance (dL 0.063) without drawing the block as near-black. The taller wing and the podium take #7c675b, the south crop's daylight value.",
   "baysPerStorey hand-held at 6 on the banded wing (the measured 22 is the window mullion pitch, 1.455 m; the front reads as six wide bands) and at 5 on the podium.",
-  "roof.flatHex #878987: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5383: slot slate, rgb 140/140/132, confidence 1; roof-flat.ts), the colour the city drew it in before the install."
+  "roof.flatHex #878987: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5383: slot slate, rgb 140/140/132, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark red-brown brick."
  ],
  "measured": {
   "date": "2026-10-21",
   "groups": [
-   0
-  ]
- }
+   0,
+   1,
+   2
+  ],
+  "otherWalls": true
+ },
+ "budgetTriangles": 18000
 }

@@ -325,6 +325,7 @@
  "continuity": {
   "streetLevel": "shared",
   "partyClip": true,
+  "level": [{"pands": ["0363100012065375", "0363100012144634", "0363100012112195", "0363100012130972"], "evidence": "AHN surface model: roofs at 15.0-15.03 m over a pavement that climbs 0.25 m"}],
   "corniceGroups": [],
   "identical": [],
   "measuredEaves": [

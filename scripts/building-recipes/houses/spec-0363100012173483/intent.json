@@ -29,19 +29,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#35302a",
-    "fascia": true,
-    "name": "COCO",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "residentialDoor": {
-     "side": "left",
-     "colour": "#2a2a2a"
-    },
-    "evidence": "auto-place: osm-only (winkelfunctie, shop=tobacco); fascia colour measured on the strip 2022-12-15 span 2343-2574"
-   },
    "storeyHeights": [
     4.3,
     2.7,
@@ -56,7 +43,15 @@
    ],
    "windowShare": 0.74,
    "windowSurround": "sill",
-   "windows": "casement-sidelights-toplight"
+   "windows": "casement-sidelights-toplight",
+   "retailSlot": {
+    "paint": "#35302a",
+    "residentialDoor": {
+     "side": "left",
+     "colour": "#2a2a2a"
+    },
+    "evidence": "auto-place: osm-only (winkelfunctie, shop=tobacco); fascia colour measured on the strip 2022-12-15 span 2343-2574"
+   }
   }
  ],
  "roof": {

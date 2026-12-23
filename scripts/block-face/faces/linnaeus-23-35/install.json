@@ -3,15 +3,15 @@
  "face": "linnaeus-23-35",
  "chunks": [
   {
-   "seq": 203,
+   "seq": 236,
    "entry": {
     "id": "chunk-face-linnaeus-23-35",
     "category": "street-survey",
     "name": "face-linnaeus-23-35",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-linnaeus-23-35.glb?asset=d6e456b66d5ae8cf",
-    "sha256": "d6e456b66d5ae8cf34915ba22da55203c2b414ccbe34a432e2dda83c8ba30b56",
-    "bytes": 253896,
-    "triangles": 9656,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-linnaeus-23-35.glb?asset=853fc884ebecf07a",
+    "sha256": "853fc884ebecf07ae110c2edbbd9c64d6fa8704ef4e2d51d24ee124d54f80751",
+    "bytes": 253124,
+    "triangles": 9617,
     "primitives": 29,
     "instance": {
      "anchor": [
@@ -442,7 +442,7 @@
         0.24
        ]
       },
-      "triangles": 1378,
+      "triangles": 1371,
       "ranges": [
        {
         "primitive": 0,
@@ -457,7 +457,7 @@
        {
         "primitive": 7,
         "firstTriangle": 0,
-        "triangleCount": 199
+        "triangleCount": 194
        },
        {
         "primitive": 16,
@@ -492,7 +492,7 @@
        {
         "primitive": 25,
         "firstTriangle": 0,
-        "triangleCount": 13
+        "triangleCount": 11
        }
       ]
      },
@@ -518,7 +518,7 @@
         0.505
        ]
       },
-      "triangles": 2978,
+      "triangles": 2946,
       "ranges": [
        {
         "primitive": 0,
@@ -528,12 +528,12 @@
        {
         "primitive": 13,
         "firstTriangle": 0,
-        "triangleCount": 131
+        "triangleCount": 108
        },
        {
         "primitive": 14,
         "firstTriangle": 0,
-        "triangleCount": 13
+        "triangleCount": 4
        },
        {
         "primitive": 16,
@@ -569,10 +569,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "d6e456b66d5ae8cf",
+     "sourceHash": "853fc884ebecf07a",
      "buildVersion": 4,
-     "bytes": 36168,
-     "triangles": 1044
+     "bytes": 35996,
+     "triangles": 1033
     }
    }
   }

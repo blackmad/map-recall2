@@ -29,24 +29,71 @@
    "windows": "low",
    "wallMaterial": "render",
    "palette": {
-    "brick": "#473c3b",
+    "brick": "#4c4b4b",
     "frame": "#e8e8e4",
     "stone": "#a8a6a0"
    },
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  4,
+  12,
+  14,
+  15,
+  16,
+  19,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  51,
+  52,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63
+ ],
  "roof": {
   "material": "bitumen",
   "flatHex": "#888b8f",
-  "pitchedHex": "#888b8f"
+  "pitchedHex": "#888b8f",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#6e6c6a",
+  "brick": "#4c4b4b",
   "frame": "#e8e8e4",
   "door": "#2a2a2a",
   "stone": "#a8a6a0",
@@ -59,12 +106,14 @@
   "walls[0] = panels 4 and 5 (E end, 20 m and 10 m, eaves 13.2): grey exposed-aggregate concrete panels with two ribbon-window bands, a projecting box window at the north corner and a blank concrete ground storey with one small window and a door; drawn as 3 storeys of ribbon windows over a blank ground, in render. Simplified: the curved corner is the 3DBAG wall (the shell is straight-faceted), the box window is part of the ribbon, the car-park undercroft on the south side is not drawn. Everything else (the 100 m north and south walls, the courtyard, the lower west block) stays blank concrete.",
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #423b3c not used (not darker than the wall #473c3b by 10 L*, or tinted): kit glass kept.",
   "roof.flatHex #888b8f: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 165/165/165, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
-  "roof.pitchedHex #888b8f: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 165/165/165, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+  "roof.pitchedHex #888b8f: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 165/165/165, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark brick, white window band."
  ],
  "measured": {
   "date": "2026-10-14",
   "groups": [
    0
-  ]
+  ],
+  "otherWalls": true
  }
 }

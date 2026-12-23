@@ -85,7 +85,8 @@
   "logoInk": "#ffffff"
  },
  "geldmaat": {
-  "fascia": "#ffd200"
+  "fascia": "#ffd200",
+  "template": "exchange"
  },
  "alexanderhoeve": {
   "fascia": "#2f4f38",
@@ -145,7 +146,8 @@
  },
  "grapedistrict": {
   "fascia": "#56636b",
-  "letters": "#f4d428"
+  "letters": "#f4d428",
+  "frame": "#46525a"
  },
  "cigo": {
   "fascia": "#1d1d1b",
@@ -300,5 +302,210 @@
   "fascia": "#ffffff",
   "letters": "#1d1d1b",
   "logoInk": "#1d1d1b"
+ },
+ "30ml": {
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "abn-amro": {
+  "template": "office"
+ },
+ "asn-bank": {
+  "template": "office"
+ },
+ "autotaalglas": {
+  "template": "garage",
+  "fascia": "#123a6b",
+  "letters": "#ffffff"
+ },
+ "bagelboy": {
+  "template": "takeaway"
+ },
+ "basic-fit": {
+  "template": "fitness"
+ },
+ "bershka": {
+  "template": "boutique"
+ },
+ "burgerbar": {
+  "template": "steakhouse",
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "burgermeester": {
+  "template": "steakhouse"
+ },
+ "calzedonia": {
+  "template": "lingerie"
+ },
+ "cannibale-royale": {
+  "template": "eatery",
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "carglass": {
+  "template": "garage"
+ },
+ "chatime": {
+  "template": "coffeeBar",
+  "fascia": "#4a2f7a",
+  "letters": "#ffffff"
+ },
+ "coolblue": {
+  "template": "appliance"
+ },
+ "cos": {
+  "template": "boutique"
+ },
+ "d-reizen": {
+  "template": "travelAgency",
+  "fascia": "#ff7a00",
+  "letters": "#ffffff"
+ },
+ "de-japanner": {
+  "template": "eatery",
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "diesel": {
+  "template": "boutique",
+  "fascia": "#d5001c",
+  "letters": "#ffffff"
+ },
+ "doppio-espresso": {
+  "fascia": "#3a2a22",
+  "letters": "#ffffff"
+ },
+ "ecco": {
+  "template": "shoeShop"
+ },
+ "gauchos": {
+  "template": "steakhouse"
+ },
+ "goudwisselkantoor": {
+  "template": "exchange"
+ },
+ "kaldi": {
+  "fascia": "#ffffff"
+ },
+ "kwik-fit": {
+  "template": "garage"
+ },
+ "livera": {
+  "template": "lingerie"
+ },
+ "maoz": {
+  "template": "takeaway"
+ },
+ "maxi-zoo": {
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "menspire": {
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "mr-sushi": {
+  "template": "japanese",
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "ms-mode": {
+  "template": "boutique"
+ },
+ "old-amsterdam-cheese-store": {
+  "fascia": "#1f1c1a",
+  "letters": "#ffffff"
+ },
+ "plts": {
+  "template": "fitness"
+ },
+ "poke-perfect": {
+  "template": "eatery"
+ },
+ "printerette": {
+  "template": "copyShop",
+  "fascia": "#ffffff"
+ },
+ "pull-and-bear": {
+  "template": "boutique"
+ },
+ "rabobank": {
+  "template": "office"
+ },
+ "saint-jean": {
+  "template": "bakery"
+ },
+ "screaming-beans": {
+  "template": "coffeeBar"
+ },
+ "shurgard": {
+  "template": "office",
+  "fascia": "#cf0a2c",
+  "letters": "#ffffff"
+ },
+ "sportcity": {
+  "template": "fitness",
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "stradivarius": {
+  "template": "boutique"
+ },
+ "sundays": {
+  "template": "beautySalon"
+ },
+ "sushito": {
+  "template": "japanese",
+  "fascia": "#ffffff"
+ },
+ "swapfiets": {
+  "template": "bike"
+ },
+ "takumi": {
+  "template": "japanese"
+ },
+ "technische-unie": {
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "the-breakfast-club": {
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "the-color": {
+  "fascia": "#ffffff"
+ },
+ "the-lebanese-sajeria": {
+  "template": "eatery",
+  "fascia": "#ffffff"
+ },
+ "the-seafood-bar": {
+  "template": "eatery",
+  "fascia": "#ffffff"
+ },
+ "tommy-hilfiger": {
+  "template": "boutique"
+ },
+ "tours-and-tickets": {
+  "template": "travelAgency"
+ },
+ "tui": {
+  "template": "travelAgency"
+ },
+ "urban-outfitters": {
+  "template": "boutique"
+ },
+ "warmteservice": {
+  "template": "hardware",
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
+ },
+ "we-are-labels": {
+  "template": "boutique"
+ },
+ "yoyo": {
+  "fascia": "#1d1d1b",
+  "letters": "#ffffff"
  }
 }

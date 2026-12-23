@@ -3,7 +3,7 @@
  "face": "hooft-101-105",
  "chunks": [
   {
-   "seq": 201,
+   "seq": 249,
    "entry": {
     "id": "chunk-face-hooft-101-105",
     "category": "street-survey",
@@ -1020,6 +1020,12 @@
      "bytes": 336728,
      "triangles": 8390,
      "asOf": "2026-11-14"
+    },
+    "lod2": {
+     "sourceHash": "4eba8cc608c03f06",
+     "buildVersion": 4,
+     "bytes": 66288,
+     "triangles": 1344
     }
    }
   }

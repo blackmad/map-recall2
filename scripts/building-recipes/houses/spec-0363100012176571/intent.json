@@ -30,15 +30,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#908773",
-    "fascia": true,
-    "name": "house of tattoos",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "evidence": "auto-place: osm-only (winkelfunctie, woonfunctie, shop=tattoo); fascia colour measured on the strip 2024-12-11 span 4856-4994"
-   },
    "storeyHeights": [
     4.5,
     2.9,
@@ -53,7 +44,11 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#908773",
+    "evidence": "auto-place: osm-only (winkelfunctie, woonfunctie, shop=tattoo); fascia colour measured on the strip 2024-12-11 span 4856-4994"
+   }
   }
  ],
  "roof": {

@@ -9,31 +9,36 @@
 // (a road on a deck). The slope is the field the normals use (settle.ts slopeField), so the cut is one smooth line.
 import type { MeshArrays } from '../drape.js';
 import type { Vec2 } from '../surface.js';
-import { ChunkSet } from './chunks.js';
+import { ChunkNodes } from './chunks.js';
 import { NORMAL_NEAR_M, NORMAL_STEP_M, type SlopeFn } from './settle.js';
 
 /** 15 degrees (undeclaredSteps.ts STEPS.rampDeg) over the field's 4 m baseline: a rise of 1.07 m. */
 export const BANK_GRADE = Math.tan((15 * Math.PI) / 180), BANK_BASE_M = 2 * NORMAL_STEP_M;
 /** A way climbs the slope where its line runs within this of the steepest direction (cosine), and keeps its paving this far each side. */
 export const RAMP_ALONG = 0.7, RAMP_REACH_M = 3;
+/**
+ * Paving this far over the deck structure beside it is not that deck's: the metro's slab at the foot of the cutting at the
+ * A10 south kept the asphalt up the bank 5 m over it (52.33844,4.88986; 74 -> 121 m2 when the slab grew by a station, 2026-12-20).
+ */
+export const OVER_DECK_M = 1;
 export const DECK_REACH_M = 10, QUAY_REACH_M = 3, CUT_EDGE_M = 1.5;
 export const BANKED_LAYERS: readonly string[] = ['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'square', 'parking'];
 /** The bank's surface: the open ground's grass (groundSurface.ts OPEN_GROUND_LAYER meadow). */
 export const BANK_LAYER = 'garden';
 
-/** Cells of `size` metres within `reach` of the given points. */
+/** Cells of `size` metres within `reach` of the given points, each with the highest `top` of the points that reach it. */
 class Near {
-  private readonly set = new ChunkSet();
+  private readonly tops = new ChunkNodes(1);
   /** Cell offsets within each reach asked for. */
   private readonly discs = new Map<number, number[]>();
   constructor(private readonly size: number) {}
-  add(x: number, y: number, reach: number): void {
+  add(x: number, y: number, reach: number, top = Infinity): void {
     const s = this.size, i = Math.floor(x / s), j = Math.floor(y / s);
     let d = this.discs.get(reach);
     if (!d) { this.discs.set(reach, d = []); const r = Math.ceil(reach / s); for (let b = -r; b <= r; b++) for (let a = -r; a <= r; a++) if (Math.hypot(a, b) * s <= reach + s / 2) d.push(a, b); }
-    for (let k = 0; k < d.length; k += 2) this.set.add(i + d[k], j + d[k + 1]);
+    for (let k = 0; k < d.length; k += 2) { const had = this.tops.find(i + d[k], j + d[k + 1]), { v, o } = this.tops; if (!had || v[o] < top) v[o] = top; }
   }
-  has(x: number, y: number): boolean { return this.set.has(Math.floor(x / this.size), Math.floor(y / this.size)); }
+  has(x: number, y: number, z: number): boolean { if (!this.tops.find(Math.floor(x / this.size), Math.floor(y / this.size))) this.tops.v[this.tops.o] = -Infinity; return z <= this.tops.v[this.tops.o] + OVER_DECK_M; }
 }
 
 /** A face this far over the park's own grass adds nothing to it, metres (a kerb's height and a little). */
@@ -91,11 +96,17 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
   const keep = new Near(1);
   for (const [name, reach] of [['deckTop', DECK_REACH_M], ['deckBody', DECK_REACH_M], ['quay', QUAY_REACH_M]] as const) {
     const m = layers[name]; if (!m) continue;
-    const p = m.positions, ix = m.indices, seen = new ChunkSet();
+    // One point per 2 m, at the highest the structure stands there.
+    const p = m.positions, ix = m.indices, seen = new ChunkNodes(1), at: number[] = [];
     for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) {
       const a = ix[t + e] * 3, b = ix[t + (e + 1) % 3] * 3, n = Math.max(1, Math.ceil(Math.hypot(p[b] - p[a], p[b + 1] - p[a + 1]) / 2));
-      for (let i = 0; i <= n; i++) { const x = p[a] + (p[b] - p[a]) * i / n, y = p[a + 1] + (p[b + 1] - p[a + 1]) * i / n, y2 = Math.round(y / 2); if (seen.add(Math.round(x / 2), y2)) keep.add(x, y, reach); }
+      for (let i = 0; i <= n; i++) {
+        const x = p[a] + (p[b] - p[a]) * i / n, y = p[a + 1] + (p[b + 1] - p[a + 1]) * i / n, z = p[a + 2] + (p[b + 2] - p[a + 2]) * i / n;
+        const had = seen.find(Math.round(x / 2), Math.round(y / 2)), { v, o } = seen;
+        if (!had) { v[o] = z; at.push(x, y); } else if (z > v[o]) v[o] = z;
+      }
     }
+    for (let i = 0; i < at.length; i += 2) { seen.find(Math.round(at[i] / 2), Math.round(at[i + 1] / 2)); keep.add(at[i], at[i + 1], reach, name === 'quay' ? Infinity : seen.v[seen.o]); }
   }
   for (const w of ways) for (let i = 1; i < w.length; i++) {
     const [ax, ay] = w[i - 1], [bx, by] = w[i], l = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(l));
@@ -111,7 +122,7 @@ export function paveOffBanks(layers: Partial<Record<string, MeshArrays>>, slope:
   type V = number[]; // x, y, z, u, v, [r, g, b], f
   for (const [name, list] of found) {
     const m = layers[name]!, p = m.positions, uv = m.uvs, col = m.colors, ix = m.indices, W = 5 + (col ? 3 : 0), gone = new Set(list), out: number[] = [];
-    const f = (v: V): V => { v[W] = keep.has(v[0], v[1]) ? -BANK_GRADE : steep(v[0], v[1], v[2]) - BANK_GRADE; return v; };
+    const f = (v: V): V => { v[W] = keep.has(v[0], v[1], v[2]) ? -BANK_GRADE : steep(v[0], v[1], v[2]) - BANK_GRADE; return v; };
     const at = (q: number): V => f([p[q * 3], p[q * 3 + 1], p[q * 3 + 2], uv[q * 2], uv[q * 2 + 1], ...(col ? [col[q * 3], col[q * 3 + 1], col[q * 3 + 2]] : []), 0]);
     const lerp = (a: V, b: V, t: number): V => a.map((v, i) => v + (b[i] - v) * t);
     for (let t = 0; t < ix.length; t += 3) if (!gone.has(t)) out.push(ix[t], ix[t + 1], ix[t + 2]);

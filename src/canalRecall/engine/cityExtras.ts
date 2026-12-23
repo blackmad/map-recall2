@@ -16,10 +16,13 @@
 //  - detailed buildings, when on, replace the landmarks (vector-map.js
 //    _syncDetailedBuildingLayers); off by default as in vector-map.js.
 
+import { DeliveryLayer, type DeliveryScene } from './deliveryLayer';
 import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
+import { StreetIconLayer, fishStallsOn, harbourCranesOn, playPlacesOn } from './streetIconLayer';
+import { FRONT_GREENS, PARKED_CARS, StreetLifeLayer, frontGreensOn, parkedCarsOn } from './streetLifeLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
@@ -55,7 +58,7 @@ export class CityExtras {
   artis: any = null;
   /** Street furniture from the open registers (street-furniture-source.js, lane #170). */
   furniture: any = null;
-  /** The street markets' stalls (marketLayer.ts); on by default during real opening hours, `?markets=0` off (MARKETS_DEFAULT). */
+  /** The street markets' stalls (marketLayer.ts); on by default at every hour, `?markets=0` off (MARKETS_DEFAULT). */
   markets: MarketLayer | null = null;
   /** Café and restaurant terraces from the horeca permits (terraceLayer.ts); only under `?terraces=1` (TERRACES=0 kills it). */
   terraces: TerraceLayer | null = null;
@@ -63,6 +66,21 @@ export class CityExtras {
   flags: FlagLayer | null = null;
   /** The wind turbines, their rotors turning (turbineLayer.ts); `?windTurbines=0` never builds it. */
   turbines: TurbineLayer | null = null;
+  /** The harbour cranes, the herring stalls and the real playgrounds and farms (streetIconLayer.ts); `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`. */
+  icons: StreetIconLayer | null = null;
+  /** Cars in the real parking bays, plants and benches along the fronts (streetLifeLayer.ts); the cars only with `?parkedCars=1`, the rest unless `?frontGreens=0`. */
+  streetLife: StreetLifeLayer[] = [];
+  /** The delivery shift's stall and customer (deliveryLayer.ts), made the first time a shift places one. */
+  delivery: DeliveryLayer | null = null;
+  setDeliveryScene(scene: DeliveryScene | null): void {
+    if (!this.delivery) {
+      if (!scene || !W().CanalRecallThree?.THREE) return;
+      this.delivery = new DeliveryLayer(this.host.cameraMap, this.host.mercator, { sharedFrame: this.host.sharedFrame });
+      const ground: any = this.hookedGround ?? this.hookingGround;
+      if (ground) this.delivery.setGroundBase((lngLat) => ground.pointBase(lngLat));
+    }
+    this.delivery.set(scene);
+  }
   private roofFeatures: any[] = [];
   /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */
   private kitIds: { of: readonly unknown[]; ids: Set<string> } | null = null;
@@ -172,6 +190,20 @@ export class CityExtras {
         void this.turbines.load(h.extractPath());
       } catch (error) { h.fail('wind turbines', error); }
     }
+    if ((harbourCranesOn() || fishStallsOn() || playPlacesOn()) && three) {
+      try {
+        this.icons = new StreetIconLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
+        W().__canalStreetIcons = this.icons;
+        this.icons.load(h.extractPath());
+      } catch (error) { h.fail('street icons', error); }
+    }
+    if (three) for (const set of [...(parkedCarsOn() ? [PARKED_CARS] : []), ...(frontGreensOn() ? [FRONT_GREENS] : [])]) {
+      try {
+        const layer = new StreetLifeLayer(set, h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, camera: h.cameraMap.api, rider: h.rider ? () => h.rider!() : undefined });
+        this.streetLife.push(layer); W().__canalStreetLife = this.streetLife;
+        void layer.load(h.extractPath());
+      } catch (error) { h.fail(set.name, error); }
+    }
     this.syncEnabled();
   }
 
@@ -206,7 +238,7 @@ export class CityExtras {
 
   /** The start flight holds what the driving view loaded; landing resumes (vector-map.js sync). */
   setSuspended(suspended: boolean): void {
-    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines]) s?.setSuspended?.(suspended);
+    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines, this.icons, ...this.streetLife]) s?.setSuspended?.(suspended);
   }
 
   /** Own ground: models and trees stand on the relief / decks (vector-map.js _syncOwnGroundConsumers). */
@@ -222,7 +254,10 @@ export class CityExtras {
       // Terraces only when the flag built them: off, the staging is exactly as before (four steps).
       ...(this.terraces ? [() => this.terraces!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.flags ? [() => this.flags!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
+      ...(this.delivery ? [() => this.delivery!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       ...(this.turbines ? [() => this.turbines!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
+      ...(this.icons ? [() => this.icons!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
+      ...this.streetLife.map(layer => () => layer.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))),
       () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number, id?: string) => (id && ground.modelBase ? ground.modelBase(id, anchor, halfM) : ground.pointBase(anchor, halfM)), (id: string) => ground.modelSlope?.(id) ?? null,
         // Street chunks stand on the street side's level, as the buildings and their live shops do (ownGround/chunkBases.ts).
         chunkFrontsOn() ? { base: (ring: [number, number][]) => ground.footprintBase(ring), foot: (lngLat: [number, number]) => ground.pointBase(lngLat) } : null),
@@ -243,6 +278,9 @@ export class CityExtras {
     this.terraces?.refreshGroundBases();
     this.flags?.refreshGroundBases();
     this.turbines?.refreshGroundBases();
+    this.icons?.refreshGroundBases();
+    for (const layer of this.streetLife) layer.refreshGroundBases();
+    this.delivery?.refreshGroundBases();
     this.landmarkRebaseDue = true;
     this.tick(now);
   }
@@ -319,6 +357,7 @@ export class CityExtras {
     this.syncHostWallOpenings();
     const hide = this.suppressedIds();
     this.host.threeBuildings()?.setHidden?.('signature', hide);
+    if (this.icons) this.host.threeBuildings()?.setHidden?.('street-icons', this.icons.hiddenPands());
     this.roofs?.setHidden?.(hide);
     this.host.repaint();
   }

@@ -1,0 +1,107 @@
+{
+ "schemaVersion": 1,
+ "id": "damstraat-1-7",
+ "pand": "0363100012179141",
+ "brief": "scripts/landmarks/damstraat-1-7-brief.md",
+ "signature": [
+  "d7-timber",
+  "d3-cornice",
+  "d5-steel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-213",
+   "bearing": 213,
+   "lengthM": 11.3,
+   "centre": [
+    4.894258,
+    52.372454
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01110",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "d7-timber",
+     "kind": "other",
+     "where": "7: three floors of red timber windows with arched glazing bars",
+     "approxSizeM": [
+      11.7,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "ribbon, slab"
+    },
+    {
+     "id": "d7-dormer",
+     "kind": "other",
+     "where": "7: white dormer with red shutters",
+     "approxSizeM": [
+      2.2,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "gableFace"
+    },
+    {
+     "id": "d3-cornice",
+     "kind": "other",
+     "where": "3: heavy grey cornice that steps forward three times, a carved block on each step",
+     "approxSizeM": [
+      14.9,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "corniceRun"
+    },
+    {
+     "id": "d5-steel",
+     "kind": "other",
+     "where": "5: black steel front of two floors",
+     "approxSizeM": [
+      9.3,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "openings"
+    },
+    {
+     "id": "d5-cornice",
+     "kind": "other",
+     "where": "5: bracketed cornice with garlands",
+     "approxSizeM": [
+      9.9,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "garland"
+    },
+    {
+     "id": "d1-heads",
+     "kind": "relief",
+     "where": "1: moulded window heads with a carved leaf",
+     "approxSizeM": [
+      1.4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "archBand"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

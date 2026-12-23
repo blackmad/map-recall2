@@ -41,22 +41,22 @@ function report(rows: UnderDeck[]): void {
     console.log(`  ${r.ring ? 'ring' : 'out '} ${r.kind} ${r.highway} ${r.name} w${r.way}@${r.at.map(v => v.toFixed(5)).join(',')} ${r.deck}: ${Object.entries(r.across).map(([l, q]) => `${l} from ${q.from.toFixed(1)} over ${q.m.toFixed(1)} of ${r.m.toFixed(0)} m`).join(', ')}`);
 }
 
-async function main(): Promise<void> {
-  const merge = arg('merge');
-  if (merge) { const rows = merge.split(',').flatMap(f => JSON.parse(readFileSync(f, 'utf8')) as UnderDeck[]), by = new Map<string, UnderDeck>(); for (const r of rows) { const k = `${r.way} ${r.deck} ${r.at}`, had = by.get(k); if (!had) { by.set(k, r); continue; } for (const [l, q] of Object.entries(r.across)) { had.lift = Math.max(had.lift, r.lift); const o = had.across[l]; had.across[l] = o ? { from: Math.min(o.from, q.from), m: o.m + q.m } : q; } } const all = [...by.values()]; if (arg('out')) writeFileSync(arg('out')!, JSON.stringify(all)); report(all); return; }
-  const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
-  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(process.argv.includes('--levels') ? { levels: true } : {}), ...(process.argv.includes('--registered') ? { dryWayDecks: 'registered' as const } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
-  await store.init();
+export interface Piece { row: UnderDeck; pts: V[]; cells: Set<string>; lead: [V[], V[]] }
+
+/** Every piece of a street or path that lies under a deck, citywide. `only`: these way ids; `within`: only under the decks that touch these cells. */
+export async function underDeckPieces(store: GroundStore, read: (p: string) => Promise<Uint8Array>, only?: readonly number[], within?: ReadonlySet<string>): Promise<{ decks: number; pieces: Piece[] }> {
   const runtime = JSON.parse(readFileSync('data/crossings/runtime.json', 'utf8')), records = (Array.isArray(runtime) ? runtime : runtime.records) as { id: string; reviewed?: boolean; plan: { decks: { ring: V[]; carries: string }[] } }[];
-  const decks = [
+  const every = [
     ...(JSON.parse(readFileSync('src/canalRecall/ownGround/railDeckRings.json', 'utf8')) as { id: string; ring: V[] }[]).map(d => ({ id: d.id, kind: 'rail' as const, geo: d.ring })),
     ...records.filter(r => r.reviewed).flatMap(r => r.plan.decks.filter(d => !/rail|metro|subway|tram/.test(d.carries)).map(d => ({ id: r.id, kind: 'road' as const, geo: d.ring }))),
   ].map(d => { const ring = d.geo.map(p => toLocal(p[0], p[1]) as V), xs = ring.map(p => p[0]), ys = ring.map(p => p[1]); return { ...d, ring, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] as const }; });
-  const keys = new Set<string>();
-  for (const d of decks) for (let x = d.box[0]; ; x = Math.min(x + 200, d.box[2])) { for (let y = d.box[1]; ; y = Math.min(y + 200, d.box[3])) { keys.add(store.cellAt(x, y)); if (y >= d.box[3]) break; } if (x >= d.box[2]) break; }
-  const ways = new Map<number, Way>(), only = arg('ways')?.split(',').map(Number);
+  const cellsOf = (d: { box: readonly [number, number, number, number] }) => { const out: string[] = []; for (let x = d.box[0]; ; x = Math.min(x + 200, d.box[2])) { for (let y = d.box[1]; ; y = Math.min(y + 200, d.box[3])) { out.push(store.cellAt(x, y)); if (y >= d.box[3]) break; } if (x >= d.box[2]) break; } return out; };
+  const decks = within ? every.filter(d => cellsOf(d).some(k => within.has(k))) : every, keys = new Set(decks.flatMap(cellsOf));
+  // A way is filed in the cells it was cut for: the whole city's reading finds it by a neighbour's deck, a short one has to ask.
+  if (within) for (const k of [...keys]) for (const n of GroundStore.neighbours(k)) keys.add(n);
+  const ways = new Map<number, Way>();
   for (const k of keys) { const o = await read(`own-ground-osm-v1/cells/${k}.json.gz`).then(b => JSON.parse(new TextDecoder().decode(b)) as { ways: Way[] }).catch(() => null); for (const w of o?.ways ?? []) if (!only || only.includes(w.id)) ways.set(w.id, w); }
-  const pieces: { row: UnderDeck; pts: V[]; cells: Set<string>; lead: [V[], V[]] }[] = [];
+  const pieces: Piece[] = [];
   for (const w of ways.values()) {
     const t = w.tags;
     if (!ROADS.test(t.highway ?? '') || (t.bridge && t.bridge !== 'no') || t.indoor === 'yes' || t.conveying || (t.level && t.level !== '0') || Number(t.layer ?? 0) > 0) continue;
@@ -71,21 +71,36 @@ async function main(): Promise<void> {
       }
     }
   }
+  return { decks: decks.length, pieces };
+}
+
+/** What stands across the rider on the pieces through the built cell `k`, added to their rows. */
+export function acrossCell(store: GroundStore, c: BuiltCell, k: string, pieces: readonly Piece[]): void {
+  for (const p of pieces) {
+    if (!p.cells.has(k)) continue;
+    const x0 = Math.min(...p.pts.map(q => q[0])) - 1, x1 = Math.max(...p.pts.map(q => q[0])) + 1, y0 = Math.min(...p.pts.map(q => q[1])) - 1, y1 = Math.max(...p.pts.map(q => q[1])) + 1;
+    const k0 = `@${k}`, seen = new Map<string, number>();
+    const near = { ...c, layers: Object.fromEntries(Object.entries(c.layers).filter(([, m]) => m?.indices).map(([l, m]) => { const P = m!.positions, I = m!.indices, o: number[] = []; for (let t = 0; t < I.length; t += 3) { const a = I[t] * 3, b = I[t + 1] * 3, e = I[t + 2] * 3; if (Math.max(P[a], P[b], P[e]) > x0 && Math.min(P[a], P[b], P[e]) < x1 && Math.max(P[a + 1], P[b + 1], P[e + 1]) > y0 && Math.min(P[a + 1], P[b + 1], P[e + 1]) < y1) o.push(I[t], I[t + 1], I[t + 2]); } return [l, { ...m!, indices: o }]; })) } as unknown as BuiltCell;
+    for (const back of [false, true]) {
+      const line = ride(store, back ? [...p.lead[1]].reverse() : p.lead[0], back ? [...p.pts].reverse() : p.pts), where = new Map<string, Set<number>>();
+      for (const [x, y, z] of line) p.row.lift = Math.max(p.row.lift, z - store.surface.ground(x, y));
+      for (const [l, from] of acrossRider([near], line, where)) { const had = p.row.across[l], m = where.get(l)!.size / 2, k = `${l}${k0}`, other = seen.get(k) ?? 0; p.row.across[l] = { from: Math.min(had?.from ?? 99, from), m: (had?.m ?? 0) - other + Math.max(other, m) }; seen.set(k, Math.max(other, m)); }
+    }
+  }
+}
+
+async function main(): Promise<void> {
+  const merge = arg('merge');
+  if (merge) { const rows = merge.split(',').flatMap(f => JSON.parse(readFileSync(f, 'utf8')) as UnderDeck[]), by = new Map<string, UnderDeck>(); for (const r of rows) { const k = `${r.way} ${r.deck} ${r.at}`, had = by.get(k); if (!had) { by.set(k, r); continue; } for (const [l, q] of Object.entries(r.across)) { had.lift = Math.max(had.lift, r.lift); const o = had.across[l]; had.across[l] = o ? { from: Math.min(o.from, q.from), m: o.m + q.m } : q; } } const all = [...by.values()]; if (arg('out')) writeFileSync(arg('out')!, JSON.stringify(all)); report(all); return; }
+  const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
+  const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(process.argv.includes('--levels') ? { levels: true } : {}), ...(process.argv.includes('--registered') ? { dryWayDecks: 'registered' as const } : {}), ...(process.env.VIADUCT_OPTS ? JSON.parse(process.env.VIADUCT_OPTS) as object : {}) });
+  await store.init();
+  const { decks, pieces } = await underDeckPieces(store, read, arg('ways')?.split(',').map(Number));
   const [i, n] = (arg('shard') ?? '0/1').split('/').map(Number), cells = [...new Set(pieces.flatMap(p => [...p.cells]))].sort().filter((_, k) => k % n === i);
-  console.error(`${decks.length} decks, ${pieces.length} pieces, ${cells.length} cells`);
+  console.error(`${decks} decks, ${pieces.length} pieces, ${cells.length} cells`);
   for (const k of cells) {
     const c = buildCell(await store.cellInput(k, 0));
-    for (const p of pieces) {
-      if (!p.cells.has(k)) continue;
-      const x0 = Math.min(...p.pts.map(q => q[0])) - 1, x1 = Math.max(...p.pts.map(q => q[0])) + 1, y0 = Math.min(...p.pts.map(q => q[1])) - 1, y1 = Math.max(...p.pts.map(q => q[1])) + 1;
-      const k0 = `@${k}`, seen = new Map<string, number>();
-      const near = { ...c, layers: Object.fromEntries(Object.entries(c.layers).filter(([, m]) => m?.indices).map(([l, m]) => { const P = m!.positions, I = m!.indices, o: number[] = []; for (let t = 0; t < I.length; t += 3) { const a = I[t] * 3, b = I[t + 1] * 3, e = I[t + 2] * 3; if (Math.max(P[a], P[b], P[e]) > x0 && Math.min(P[a], P[b], P[e]) < x1 && Math.max(P[a + 1], P[b + 1], P[e + 1]) > y0 && Math.min(P[a + 1], P[b + 1], P[e + 1]) < y1) o.push(I[t], I[t + 1], I[t + 2]); } return [l, { ...m!, indices: o }]; })) } as unknown as BuiltCell;
-      for (const back of [false, true]) {
-        const line = ride(store, back ? [...p.lead[1]].reverse() : p.lead[0], back ? [...p.pts].reverse() : p.pts), where = new Map<string, Set<number>>();
-        for (const [x, y, z] of line) p.row.lift = Math.max(p.row.lift, z - store.surface.ground(x, y));
-        for (const [l, from] of acrossRider([near], line, where)) { const had = p.row.across[l], m = where.get(l)!.size / 2, k = `${l}${k0}`, other = seen.get(k) ?? 0; p.row.across[l] = { from: Math.min(had?.from ?? 99, from), m: (had?.m ?? 0) - other + Math.max(other, m) }; seen.set(k, Math.max(other, m)); }
-      }
-    }
+    acrossCell(store, c, k, pieces);
     store.forgetCells(new Set(GroundStore.neighbours(k)));
   }
   // A shard answers for the pieces with a cell of its own; a piece over two shards' cells is in both, and --merge adds them up.
@@ -93,4 +108,4 @@ async function main(): Promise<void> {
   if (arg('out')) writeFileSync(arg('out')!, JSON.stringify(rows));
   report(rows);
 }
-void main();
+if (process.argv[1]?.endsWith('check-under-decks.ts')) void main();

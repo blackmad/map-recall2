@@ -3,15 +3,15 @@
  "face": "rozengracht-2-26",
  "chunks": [
   {
-   "seq": 215,
+   "seq": 241,
    "entry": {
     "id": "chunk-face-rozengracht-2-26",
     "category": "street-survey",
     "name": "face-rozengracht-2-26",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-2-26.glb?asset=822bc72eafa39ac3",
-    "sha256": "822bc72eafa39ac31afa5747fc4ff4b3717eb3d4541d79d3451a13dacac61ad2",
-    "bytes": 365328,
-    "triangles": 14952,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-2-26.glb?asset=5504f5135abfab76",
+    "sha256": "5504f5135abfab76ba44af34e66538dfe52cf3c421cdecd922c68a13645cc8ff",
+    "bytes": 365916,
+    "triangles": 14944,
     "primitives": 36,
     "instance": {
      "anchor": [
@@ -354,7 +354,7 @@
         0.672
        ]
       },
-      "triangles": 848,
+      "triangles": 840,
       "ranges": [
        {
         "primitive": 0,
@@ -369,7 +369,7 @@
        {
         "primitive": 14,
         "firstTriangle": 0,
-        "triangleCount": 178
+        "triangleCount": 170
        },
        {
         "primitive": 15,
@@ -430,7 +430,7 @@
         0.614
        ]
       },
-      "triangles": 1476,
+      "triangles": 1472,
       "ranges": [
        {
         "primitive": 0,
@@ -445,7 +445,7 @@
        {
         "primitive": 13,
         "firstTriangle": 0,
-        "triangleCount": 252
+        "triangleCount": 248
        },
        {
         "primitive": 20,
@@ -501,7 +501,7 @@
         0.552
        ]
       },
-      "triangles": 2824,
+      "triangles": 2817,
       "ranges": [
        {
         "primitive": 0,
@@ -511,7 +511,7 @@
        {
         "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 118
+        "triangleCount": 111
        },
        {
         "primitive": 18,
@@ -572,7 +572,7 @@
         0.242
        ]
       },
-      "triangles": 1218,
+      "triangles": 1216,
       "ranges": [
        {
         "primitive": 0,
@@ -587,7 +587,7 @@
        {
         "primitive": 4,
         "firstTriangle": 0,
-        "triangleCount": 227
+        "triangleCount": 225
        },
        {
         "primitive": 20,
@@ -643,7 +643,7 @@
         0.75
        ]
       },
-      "triangles": 1473,
+      "triangles": 1471,
       "ranges": [
        {
         "primitive": 0,
@@ -663,7 +663,7 @@
        {
         "primitive": 5,
         "firstTriangle": 0,
-        "triangleCount": 104
+        "triangleCount": 102
        },
        {
         "primitive": 20,
@@ -719,7 +719,7 @@
         0.684
        ]
       },
-      "triangles": 3632,
+      "triangles": 3624,
       "ranges": [
        {
         "primitive": 0,
@@ -739,7 +739,7 @@
        {
         "primitive": 17,
         "firstTriangle": 0,
-        "triangleCount": 217
+        "triangleCount": 209
        },
        {
         "primitive": 19,
@@ -795,7 +795,7 @@
         -0.052
        ]
       },
-      "triangles": 1327,
+      "triangles": 1322,
       "ranges": [
        {
         "primitive": 0,
@@ -810,7 +810,7 @@
        {
         "primitive": 10,
         "firstTriangle": 0,
-        "triangleCount": 102
+        "triangleCount": 97
        },
        {
         "primitive": 20,
@@ -866,7 +866,7 @@
         0.023
        ]
       },
-      "triangles": 2154,
+      "triangles": 2182,
       "ranges": [
        {
         "primitive": 0,
@@ -881,7 +881,7 @@
        {
         "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 253
+        "triangleCount": 245
        },
        {
         "primitive": 20,
@@ -896,7 +896,7 @@
        {
         "primitive": 27,
         "firstTriangle": 1800,
-        "triangleCount": 1148
+        "triangleCount": 1178
        },
        {
         "primitive": 29,
@@ -906,7 +906,7 @@
        {
         "primitive": 31,
         "firstTriangle": 1526,
-        "triangleCount": 244
+        "triangleCount": 250
        },
        {
         "primitive": 32,
@@ -922,10 +922,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "822bc72eafa39ac3",
+     "sourceHash": "5504f5135abfab76",
      "buildVersion": 4,
-     "bytes": 42216,
-     "triangles": 1451
+     "bytes": 42548,
+     "triangles": 1452
     }
    }
   }

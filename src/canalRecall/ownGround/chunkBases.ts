@@ -36,20 +36,22 @@ export function separatePands(index: ArrayLike<number>, vertexCount: number, ran
   const triPand = new Int32Array(index.length / 3).fill(-1);
   for (const [pand, first, count] of ranges) for (let t = first; t < first + count && t < triPand.length; t++) triPand[t] = pand;
   const firstOwner = new Int32Array(vertexCount).fill(-2);
-  const source: number[] = [], owner: number[] = [];
-  for (let v = 0; v < vertexCount; v++) { source.push(v); owner.push(-1); }
+  const added: number[] = [], addedOwner: number[] = [];
   const copies = new Map<number, number>(); // (vertex, pand) → copy
   const out = new Uint32Array(index.length);
   let duplicated = 0;
   for (let k = 0; k < index.length; k++) {
     const v = index[k], pand = triPand[(k / 3) | 0];
-    if (firstOwner[v] === -2 || firstOwner[v] === pand) { firstOwner[v] = pand; owner[v] = pand; out[k] = v; continue; }
+    if (firstOwner[v] === -2 || firstOwner[v] === pand) { firstOwner[v] = pand; out[k] = v; continue; }
     const key = v * 65536 + (pand + 1);
     let c = copies.get(key);
-    if (c === undefined) { c = source.length; source.push(v); owner.push(pand); copies.set(key, c); duplicated++; }
+    if (c === undefined) { c = vertexCount + added.length; added.push(v); addedOwner.push(pand); copies.set(key, c); duplicated++; }
     out[k] = c;
   }
-  return { index: out, source: Uint32Array.from(source), owner: Int32Array.from(owner), duplicated };
+  const source = new Uint32Array(vertexCount + added.length), owner = new Int32Array(source.length);
+  for (let v = 0; v < vertexCount; v++) { source[v] = v; owner[v] = firstOwner[v] === -2 ? -1 : firstOwner[v]; }
+  source.set(added, vertexCount); owner.set(addedOwner, vertexCount);
+  return { index: out, source, owner, duplicated };
 }
 
 /**
@@ -69,18 +71,36 @@ export function compactIndex(index: Uint32Array, vertexCount: number): Uint16Arr
   return vertexCount <= 65536 ? Uint16Array.from(index) : index;
 }
 
+/** The lowest `up` of each pand's vertices, by pand number (Infinity: none). */
+function lowestPerPand(owner: Int32Array, up: (i: number) => number): Float64Array {
+  let pands = 0;
+  for (let i = 0; i < owner.length; i++) if (owner[i] >= pands) pands = owner[i] + 1;
+  const low = new Float64Array(pands).fill(Infinity);
+  for (let i = 0; i < owner.length; i++) { const p = owner[i]; if (p < 0) continue; const z = up(i); if (z < low[p]) low[p] = z; }
+  return low;
+}
+
+/**
+ * Every vertex's world height in metres, once per mesh: `m` is the column-major mesh-to-Mercator matrix (affine) and
+ * `units` the Mercator units in a metre. The value `Vector3.applyMatrix4(m).z / units` gives, without the other two rows.
+ */
+export function vertexHeights(positions: ArrayLike<number>, m: ArrayLike<number>, units: number): Float64Array {
+  const out = new Float64Array(positions.length / 3), a = m[2], b = m[6], c = m[10], d = m[14];
+  for (let i = 0, k = 0; i < out.length; i++, k += 3) out[i] = (a * positions[k] + b * positions[k + 1] + c * positions[k + 2] + d) / units;
+  return out;
+}
+
 /**
  * Per pand, its ground-level vertices: within `tolM` of the pand's lowest
  * vertex along the world up axis. `up(i)` gives vertex i's world height in
  * metres. At most `maxPerPand`, spread evenly (the relief is sampled at each).
  */
 export function groundVertices(owner: Int32Array, up: (i: number) => number, tolM = 0.3, maxPerPand = 24): Map<number, number[]> {
-  const low = new Map<number, number>();
-  for (let i = 0; i < owner.length; i++) if (owner[i] >= 0) { const z = up(i); if (!(z >= (low.get(owner[i]) ?? Infinity))) low.set(owner[i], z); }
+  const low = lowestPerPand(owner, up);
   const out = new Map<number, number[]>();
   for (let i = 0; i < owner.length; i++) {
     const p = owner[i];
-    if (p < 0 || up(i) > low.get(p)! + tolM) continue;
+    if (p < 0 || up(i) > low[p] + tolM) continue;
     (out.get(p) ?? out.set(p, []).get(p)!).push(i);
   }
   for (const [p, list] of out) if (list.length > maxPerPand) {
@@ -98,9 +118,10 @@ export function groundVertices(owner: Int32Array, up: (i: number) => number, tol
  */
 export function liftPands(base: Float32Array, owner: Int32Array, dirPerMetre: readonly [number, number, number], delta: (pand: number) => number): Float32Array {
   const out = base.slice();
+  let pand = -1, d = 0;
   for (let i = 0; i < owner.length; i++) {
     if (owner[i] < 0) continue;
-    const d = delta(owner[i]);
+    if (owner[i] !== pand) { pand = owner[i]; d = delta(pand); }
     if (!d) continue;
     out[i * 3] += dirPerMetre[0] * d; out[i * 3 + 1] += dirPerMetre[1] * d; out[i * 3 + 2] += dirPerMetre[2] * d;
   }
@@ -117,9 +138,8 @@ export const CHUNK_FOOT_TOL_M = 0.02;
 /** The vertices a lowered relief may pull down: at the pand's own ground level, on a face that is not itself a floor
  *  (`flat(i)`: the normal's share along world up; a shop floor stays level). */
 export function footVertices(owner: Int32Array, up: (i: number) => number, flat: (i: number) => number, tolM = CHUNK_FOOT_TOL_M): number[] {
-  const low = new Map<number, number>(), out: number[] = [];
-  for (let i = 0; i < owner.length; i++) if (owner[i] >= 0) { const z = up(i); if (!(z >= (low.get(owner[i]) ?? Infinity))) low.set(owner[i], z); }
-  for (let i = 0; i < owner.length; i++) if (owner[i] >= 0 && up(i) <= low.get(owner[i])! + tolM && Math.abs(flat(i)) < 0.5) out.push(i);
+  const low = lowestPerPand(owner, up), out: number[] = [];
+  for (let i = 0; i < owner.length; i++) if (owner[i] >= 0 && up(i) <= low[owner[i]] + tolM && Math.abs(flat(i)) < 0.5) out.push(i);
   return out;
 }
 /** Lower the lifted feet to the relief under them (placement.ts drapeFoot), in place. Returns the vertices lowered. */

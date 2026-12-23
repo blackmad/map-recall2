@@ -3,16 +3,16 @@
  "face": "baerle-32-50",
  "chunks": [
   {
-   "seq": 237,
+   "seq": 215,
    "entry": {
     "id": "chunk-face-baerle-32-50",
     "category": "street-survey",
     "name": "face-baerle-32-50",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.glb?asset=eef6037189d2ed4d",
-    "sha256": "eef6037189d2ed4dc4ee37a0f6e337a29ccdfaa4ad95246b0fc067944ca16157",
-    "bytes": 396900,
-    "triangles": 16111,
-    "primitives": 40,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.glb?asset=2d01f190b817b1b9",
+    "sha256": "2d01f190b817b1b91b57d6c25e8e738443a0ae8f8c247ae10436c9dfcab67e2e",
+    "bytes": 398160,
+    "triangles": 16125,
+    "primitives": 41,
     "instance": {
      "anchor": [
       4.878043647561291,
@@ -25,7 +25,7 @@
      "min": [
       -42.207,
       0,
-      -29.397
+      -29.449
      ],
      "max": [
       24.975,
@@ -310,7 +310,7 @@
        "min": [
         -42.207,
         0,
-        -29.397
+        -29.449
        ],
        "max": [
         -17.137,
@@ -318,7 +318,7 @@
         0.641
        ]
       },
-      "triangles": 3032,
+      "triangles": 3046,
       "ranges": [
        {
         "primitive": 7,
@@ -371,32 +371,37 @@
         "triangleCount": 1200
        },
        {
-        "primitive": 26,
-        "firstTriangle": 0,
-        "triangleCount": 360
-       },
-       {
-        "primitive": 29,
-        "firstTriangle": 0,
-        "triangleCount": 184
-       },
-       {
-        "primitive": 31,
-        "firstTriangle": 0,
-        "triangleCount": 264
-       },
-       {
-        "primitive": 34,
+        "primitive": 25,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 38,
+        "primitive": 27,
+        "firstTriangle": 0,
+        "triangleCount": 360
+       },
+       {
+        "primitive": 30,
+        "firstTriangle": 0,
+        "triangleCount": 184
+       },
+       {
+        "primitive": 32,
+        "firstTriangle": 0,
+        "triangleCount": 266
+       },
+       {
+        "primitive": 35,
+        "firstTriangle": 0,
+        "triangleCount": 12
+       },
+       {
+        "primitive": 39,
         "firstTriangle": 0,
         "triangleCount": 77
        },
        {
-        "primitive": 39,
+        "primitive": 40,
         "firstTriangle": 0,
         "triangleCount": 34
        }
@@ -452,22 +457,22 @@
         "triangleCount": 540
        },
        {
-        "primitive": 25,
+        "primitive": 26,
         "firstTriangle": 0,
         "triangleCount": 160
        },
        {
-        "primitive": 31,
-        "firstTriangle": 264,
+        "primitive": 32,
+        "firstTriangle": 266,
         "triangleCount": 126
        },
        {
-        "primitive": 37,
+        "primitive": 38,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 39,
+        "primitive": 40,
         "firstTriangle": 34,
         "triangleCount": 9
        }
@@ -523,32 +528,32 @@
         "triangleCount": 432
        },
        {
-        "primitive": 25,
+        "primitive": 26,
         "firstTriangle": 160,
         "triangleCount": 136
        },
        {
-        "primitive": 26,
+        "primitive": 27,
         "firstTriangle": 360,
         "triangleCount": 240
        },
        {
-        "primitive": 31,
-        "firstTriangle": 390,
+        "primitive": 32,
+        "firstTriangle": 392,
         "triangleCount": 102
        },
        {
-        "primitive": 36,
+        "primitive": 37,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 38,
+        "primitive": 39,
         "firstTriangle": 77,
         "triangleCount": 29
        },
        {
-        "primitive": 39,
+        "primitive": 40,
         "firstTriangle": 43,
         "triangleCount": 6
        }
@@ -604,32 +609,32 @@
         "triangleCount": 480
        },
        {
-        "primitive": 26,
+        "primitive": 27,
         "firstTriangle": 600,
         "triangleCount": 240
        },
        {
-        "primitive": 28,
+        "primitive": 29,
         "firstTriangle": 0,
         "triangleCount": 124
        },
        {
-        "primitive": 31,
-        "firstTriangle": 492,
+        "primitive": 32,
+        "firstTriangle": 494,
         "triangleCount": 114
        },
        {
-        "primitive": 33,
+        "primitive": 34,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 38,
+        "primitive": 39,
         "firstTriangle": 106,
         "triangleCount": 16
        },
        {
-        "primitive": 39,
+        "primitive": 40,
         "firstTriangle": 49,
         "triangleCount": 5
        }
@@ -685,37 +690,37 @@
         "triangleCount": 424
        },
        {
-        "primitive": 26,
+        "primitive": 27,
         "firstTriangle": 840,
         "triangleCount": 240
        },
        {
-        "primitive": 29,
+        "primitive": 30,
         "firstTriangle": 184,
         "triangleCount": 124
        },
        {
-        "primitive": 30,
+        "primitive": 31,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 31,
-        "firstTriangle": 606,
+        "primitive": 32,
+        "firstTriangle": 608,
         "triangleCount": 100
        },
        {
-        "primitive": 35,
+        "primitive": 36,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 38,
+        "primitive": 39,
         "firstTriangle": 122,
         "triangleCount": 21
        },
        {
-        "primitive": 39,
+        "primitive": 40,
         "firstTriangle": 54,
         "triangleCount": 10
        }
@@ -771,27 +776,27 @@
         "triangleCount": 440
        },
        {
-        "primitive": 26,
+        "primitive": 27,
         "firstTriangle": 1080,
         "triangleCount": 324
        },
        {
-        "primitive": 31,
-        "firstTriangle": 706,
+        "primitive": 32,
+        "firstTriangle": 708,
         "triangleCount": 104
        },
        {
-        "primitive": 34,
+        "primitive": 35,
         "firstTriangle": 12,
         "triangleCount": 24
        },
        {
-        "primitive": 38,
+        "primitive": 39,
         "firstTriangle": 143,
         "triangleCount": 31
        },
        {
-        "primitive": 39,
+        "primitive": 40,
         "firstTriangle": 64,
         "triangleCount": 25
        }
@@ -847,27 +852,27 @@
         "triangleCount": 432
        },
        {
-        "primitive": 26,
+        "primitive": 27,
         "firstTriangle": 1404,
         "triangleCount": 256
        },
        {
-        "primitive": 31,
-        "firstTriangle": 810,
+        "primitive": 32,
+        "firstTriangle": 812,
         "triangleCount": 102
        },
        {
-        "primitive": 34,
+        "primitive": 35,
         "firstTriangle": 36,
         "triangleCount": 12
        },
        {
-        "primitive": 38,
+        "primitive": 39,
         "firstTriangle": 174,
         "triangleCount": 28
        },
        {
-        "primitive": 39,
+        "primitive": 40,
         "firstTriangle": 89,
         "triangleCount": 23
        }
@@ -928,40 +933,40 @@
         "triangleCount": 540
        },
        {
-        "primitive": 27,
+        "primitive": 28,
         "firstTriangle": 0,
         "triangleCount": 160
        },
        {
-        "primitive": 31,
-        "firstTriangle": 912,
+        "primitive": 32,
+        "firstTriangle": 914,
         "triangleCount": 126
        },
        {
-        "primitive": 32,
+        "primitive": 33,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 39,
+        "primitive": 40,
         "firstTriangle": 112,
         "triangleCount": 11
        }
       ]
      }
     ],
-    "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.kr.glb?asset=a8696a630e87647b",
-     "sha256": "a8696a630e87647bcb16357c24e76a7841b414da9f9f3df4641adf5caceffd5f",
-     "bytes": 420872,
-     "triangles": 17351,
-     "asOf": "2026-11-14"
-    },
     "lod2": {
-     "sourceHash": "eef6037189d2ed4d",
+     "sourceHash": "2d01f190b817b1b9",
      "buildVersion": 4,
-     "bytes": 51028,
-     "triangles": 1490
+     "bytes": 51352,
+     "triangles": 1498
+    },
+    "kitRetail": {
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-baerle-32-50.kr.glb?asset=9ef0063808d8481b",
+     "sha256": "9ef0063808d8481befaf72c3636caefac243b8eec723728f70c23575266afe04",
+     "bytes": 422140,
+     "triangles": 17365,
+     "asOf": "2026-11-14"
     }
    }
   }
