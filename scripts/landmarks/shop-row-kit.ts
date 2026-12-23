@@ -205,15 +205,16 @@ export function stairDoor(F: Front, d: Door) {
 export interface Pui {
   t0: number; t1: number; /** top of the shop front, where the brick starts */ top: number;
   c: Col; /** open retail bays: from, to, head (default `head`) */ bays?: [number, number, number?][]; head?: number; doors?: Door[]; /** glazed openings that stay with the building */ lights?: Hole[];
-  /** pilaster centres */ piers?: number[]; pierW?: number; /** the moulding on top, or false */ trim?: Col | false; /** fascia board between head and top */ board?: Col | false; bayDepth?: number; plinth?: Col | false; frame?: Col;
+  /** pilaster centres */ piers?: number[]; pierW?: number; /** the moulding on top, or false */ trim?: Col | false; /** fascia board between head and top */ board?: Col | false; bayDepth?: number; plinth?: Col | false; frame?: Col; /** how a light is divided, when not by the usual transom */ divide?: (h: Hole) => SashOpts;
 }
 /** A wooden shop front over a house's width: its open bays, doors and lights cut in, pilasters with caps, fascia and cornice. */
 export function pui(F: Front, g: Pui) {
-  const {t0, t1, top, c, bays = [], head = 3.35, doors = [], lights = [], piers = [], pierW = 0.26, trim = c, board = c, bayDepth, plinth = 'gold', frame = 'frame'} = g, y0 = 0.1;
+  const {t0, t1, top, c, bays = [], head = 3.35, doors = [], lights = [], piers = [], pierW = 0.26, trim = c, board = c, bayDepth, plinth = 'gold', frame = 'frame', divide} = g, y0 = 0.1;
   const open = bays.map(([a, e, y = head]) => rect(a, e, y0, y)), cut = [...doors.map(doorHole), ...lights].map(h => outline(h)), deep = (i: number) => Math.max(0.24, (doors[i]?.depth ?? 0) + 0.02);
   F.face(rect(t0, t1, 0, top), [...open, ...cut], 0, c); cut.forEach((r, i) => F.rim(r, -deep(i), 0, c, true));
   bays.forEach(([a, e, y = head]) => openShop(F, a, e, [y0, y], c, bayDepth));
   doors.forEach(d => stairDoor(F, {...d, ...(d.depth ? {} : {depth: 0.2})})); lights.forEach(h => {
+    if (divide) return sash(F, h, {frame, ...divide(h)});
     if (frame !== c) return sash(F, h, {frame, split: 0.72});
     F.face(outline(h), [], -0.135, 'glass'); F.box(h.t - h.w / 2, h.t + h.w / 2, h.y0 + (h.y1 - h.y0) * 0.72, h.y0 + (h.y1 - h.y0) * 0.72 + 0.08, -0.135, -0.04, c); // glazed straight into the front's own timber
   });
