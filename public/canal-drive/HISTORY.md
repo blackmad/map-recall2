@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The Timorplein school from flattened photos (2026-12-23)
+
+Looking for blank walls turned up StudioK's yard side without a window, and the other fronts were guesses: one window repeated,
+orange brick, gables loose on the roof. `timorplein-school-builder.ts` replaces that branch of `neighbourhood-venues-builders.ts`.
+Every front is laid out on panoramas projected onto the wall's own plane from the BAG outline, which gives window places to about
+0.2 m; heights are checked against 3DBAG. The walls round the courtyard are still inferred. The Elandsgracht police headquarters
+drew two rows of small portholes where the photo shows four rows of 0.9 m.
+
 ## Rooseveltlaan, the Diamantbuurt and 30 other blocks have their missing windows and doors (2026-12-23)
 
 - **Cause 1, wall pieces left plain:** `wallInfo()` (`hand-block-kit.ts`) rebuilt only walls whose every corner stood at one of the two ends. 3DBAG puts

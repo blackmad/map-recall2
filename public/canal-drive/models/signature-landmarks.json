@@ -9736,19 +9736,31 @@
         "sourceUrl": "https://arcam.nl/architectuur-gids/voormalige-technische-school-timorplein/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly reconstruction from primary architecture/venue photos; individual current BAG footprint with courtyards retained. No imported meshes."
+        "modifications": "Original texture-free reconstruction laid out on metre grids of the city's 2025 street panoramas (CC BY 4.0), roof heights from 3DBAG; BAG footprint with its courtyard retained. No imported meshes."
+      },
+      "materialOverrides": {
+        "brick": "#775c50",
+        "stone": "#8f8f82",
+        "white": "#ecebe4",
+        "gold": "#a98f52",
+        "dark": "#24272a",
+        "slate": "#54575a",
+        "bronze": "#4a3a2e",
+        "green": "#7fbfa8",
+        "blue": "#46506a",
+        "concrete": "#7c8084"
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -37.724998474121094,
-          -7.629394644936838e-7,
-          -25.635000228881836
+          -38.080360412597656,
+          0,
+          -26.350000381469727
         ],
         "max": [
-          37.54499816894531,
-          27.610000610351562,
-          26.524999618530273
+          38.20000076293945,
+          29.049999237060547,
+          26.350000381469727
         ]
       },
       "placement": {
@@ -9762,25 +9774,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 75.2699966430664,
-        "heightMetres": 27.610001373291027,
-        "depthMetres": 52.15999984741211,
-        "depthCoverage": 1.021117715792731
+        "widthMetres": 76.28036117553711,
+        "heightMetres": 29.049999237060547,
+        "depthMetres": 52.70000076293945,
+        "depthCoverage": 1.031689121141702
       },
-      "triangles": 14388,
-      "bytes": 194428,
+      "triangles": 23546,
+      "bytes": 273180,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "18855c659d53e71f",
-        "buildVersion": 2,
-        "bytes": 73412,
-        "triangles": 2989
+        "sourceHash": "907ef6ecdc203af0",
+        "buildVersion": 3,
+        "bytes": 131116,
+        "triangles": 8777,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "18855c659d53e71f",
+        "sourceHash": "907ef6ecdc203af0",
         "buildVersion": 6,
-        "bytes": 9204,
-        "triangles": 374
+        "bytes": 25904,
+        "triangles": 1490
       }
     },
     "groote-museum": {
@@ -50978,21 +50991,21 @@
         "depthMetres": 83.30898666381836,
         "depthCoverage": 1.0073638048829305
       },
-      "triangles": 37217,
-      "bytes": 490852,
+      "triangles": 37473,
+      "bytes": 495184,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4fc0fcd2df2a866a",
+        "sourceHash": "f9f8260e5f63ba24",
         "buildVersion": 3,
-        "bytes": 192784,
-        "triangles": 13712,
+        "bytes": 193160,
+        "triangles": 13739,
         "far": true
       },
       "lod2": {
-        "sourceHash": "4fc0fcd2df2a866a",
+        "sourceHash": "f9f8260e5f63ba24",
         "buildVersion": 6,
-        "bytes": 34000,
-        "triangles": 1499
+        "bytes": 34008,
+        "triangles": 1500
       }
     },
     "max-euwe-centrum": {

@@ -52,27 +52,6 @@ export function buildNeighbourhoodVenueLandmark(id:string,_w:number,_d:number,b:
   // Closed canal doors remain legible as a poster wall instead of a second active glass entrance.
   for(const z of [-9,-3,3,9]){box(xx-.25,.65,z,.13,1.85,2.5,'dark');box(xx-.34,.77,z,.05,1.55,2.15,'blue');}
   for(let z=-11;z<12;z+=4.4)for(const yy of [1,5,9,13])sash(z< -4?12.74:6.95,yy,z,2.3,2.7,Math.PI/2);
- }else if(id==='studiok'){
-  // Low internal workshop connectors plus four high street wings; the BAG hole stays entirely open.
-  body(rings,8.5,'brick',true);plane(rings,8.5);
-  const wings=[region(-39,-21,-27,27),region(-21,39,-27,-14),region(-21,31,6,27),region(17,39,-14,6)];
-  for(const r of wings){body([r],18.45,'brick',true);plane([r],18.45);}
-  // South Studio/K front: historic arches below gridded upper windows and the 1960s glazing band.
-  for(let x=-25;x<29;x+=4.4){arch(x,.55,25.45,2.6,3.35,'stone');arch(x,.68,25.5,2.35,3.12,'glass');for(const yy of [4.4,8.65])sash(x,yy,25.47,2.8,3.25);sash(x,13.4,25.47,3.6,3.8);}
-  box(1.0,13.05,25.35,60,.25,.36,'stone');box(1.0,17.83,25.35,60,.62,.48,'stone');
-  box(16.9,0,25.51,4.2,3.8,.14,'dark');box(16.9,3.8,25.95,5.2,.32,1.15,'stone');sign('STUDIO K',16.9,4.25,25.65,.11,'white');
-  // West school / hostel entrance with classical paired gables, separate from the cinema facade.
-  for(let z=-21;z<14;z+=4.35){arch(-37.37,.6,z,2.55,3.3,'white',-Math.PI/2);arch(-37.44,.72,z,2.3,3.05,'glass',-Math.PI/2);for(const yy of [4.4,8.65,13.15])sash(-37.43,yy,z,2.7,3.2,-Math.PI/2);}
-  for(const z of [-16,8]){tri(-37.48,18.4,z,10.5,3.4,'brick',-Math.PI/2);for(const dz of [-1.25,0,1.25])sash(-37.55,18.5,z+dz,.82,1.6,-Math.PI/2);b.gableRoof(-31.6,18.45,z,11.5,10.5,3.4,'slate');}
-  // Tower at south-west corner, verified from primary photos and 3DBAG27.61m ridge above local terrain.
-  const tr=region(-34.65,-28.63,16.1,25.36);body([tr],24.0,'brick',true);plane([tr],24.0);b.hip(-31.64,24.0,19.1,6.0,6.0,3.61,'glass');
-  for(const y of [1.0,5.4,9.8])for(const z of [17.8,20.5])sash(-34.75,y,z,1.05,2.1,-Math.PI/2);
-  arch(-34.75,15.1,19.1,3.2,3.5,'stone',-Math.PI/2);arch(-34.82,15.22,19.1,2.95,3.24,'glass',-Math.PI/2);ownClock(-34.8,22.18,19.1,-Math.PI/2);ownClock(-31.64,22.18,22.24);
-  for(let x=-30;x<33;x+=4.4)for(const yy of [1.0,4.8,8.8,13.0])sash(x,yy,-25.46,2.75,3.1,Math.PI);
-  for(let z=-21;z<0;z+=4.4)for(const yy of [1.0,4.8,8.8,13.0])sash(37.37,yy,z,2.75,3.1,Math.PI/2);
-  // Windows on the internal court faces; no ground or roof infill in its polygon hole.
-  for(const z of [-11,-7])for(const yy of [1.1,4.7,8.5])sash(-18.0,yy,z,2.25,2.7,Math.PI/2);
-  for(const x of [-13,-8,-3,2,7])for(const yy of [1.1,4.7])sash(x,yy,-13.42,2.25,2.7);
  }
  else throw new Error(`No neighbourhood venue builder for ${id}`);
 }

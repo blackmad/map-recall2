@@ -1,5 +1,5 @@
 {
-  "toolchain": "cff6de70e6204c915f34cd0a02aa4f8d05c6b672629a13f8c0d53d72754d8005",
+  "toolchain": "bbaffea55b746750b57a7c02b452ea41111cf55d647e7eb880edaa6731aef1c3",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -357,7 +357,7 @@
     "holocaust-namenmonument": "26a9b94960dd2ab598fa99cdf3f64ad819b38db1fec79de59ca505c8954397e7",
     "homo-sapiens-colonnade": "be20d2845149a479c98252fc60c1bdb3c2b83b131742d02e97f1bac196ae10e9",
     "homomonument": "0c8d2c3804c0c9d8ed02bb4d085a4c030547580f444149c7648459ac774cf8d4",
-    "hoofdbureau-elandsgracht": "3abf4f0cf8df9e55b7116e19734c4d3dac0f4a3b917b07e87c1dd0269bc1938b",
+    "hoofdbureau-elandsgracht": "198277707a8d001091af7928641842e07c5068c610866c5897d52bc82bd6f293",
     "hoofdweg-kramer": "3a05239e891961741dc9c52e81dd75599f79434dade907b26e3403c37168f0fe",
     "hoofdweg-wijdeveld-oost": "1cb3b525b02eb798b7b9d28425a49837a17c1c403174fb43185f0ce19ac37ac3",
     "hoofdweg-wijdeveld-west": "792f8547d80cef6c54ca17bd60e99247e3165507cc714b77ca58c632a3cc37e8",
@@ -841,7 +841,7 @@
     "straat-museum": "f5e52d8895a42ebef097035e91391040336f392416d269b8e89370cfa3127546",
     "strawinskylaan-10": "db3169d96278eaec3b1f429243644c763210b1bd42b1a585fd39b3e9e5b40cf8",
     "strawinskypad-100": "7209be0a3b322d801186c87409130e68a578a6e77c61aeb3149e6408ee0795fb",
-    "studiok": "1271ee16c631356d8eb8361eb5e15db635851707d44f3ff87adcc9021089dfb8",
+    "studiok": "2f8df0717b42522a804f9224e39dcddf62a2856af18e88f06ab12aaf1f9962e8",
     "stuyt-hilligaert-noord": "68085f11b457c7a7234e28a6c1fd6d3eb5ee8101fa8dd20374f874b45a842159",
     "stuyt-hilligaert-zuid": "0ce91c40cb28b1f024eb3e7b46d85a286672b37d71d1bb656866cea5965f637e",
     "stuyt-israelskade": "91d90314d33a1772b6c9afa49d689544fc3671d5b4b8e4098bc1772ab71745fd",

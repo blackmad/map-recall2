@@ -3740,7 +3740,19 @@
       "sourceUrl": "https://arcam.nl/architectuur-gids/voormalige-technische-school-timorplein/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction from primary architecture/venue photos; individual current BAG footprint with courtyards retained. No imported meshes."
+      "modifications": "Original texture-free reconstruction laid out on metre grids of the city's 2025 street panoramas (CC BY 4.0), roof heights from 3DBAG; BAG footprint with its courtyard retained. No imported meshes."
+    },
+    "materialOverrides": {
+      "brick": "#775c50",
+      "stone": "#8f8f82",
+      "white": "#ecebe4",
+      "gold": "#a98f52",
+      "dark": "#24272a",
+      "slate": "#54575a",
+      "bronze": "#4a3a2e",
+      "green": "#7fbfa8",
+      "blue": "#46506a",
+      "concrete": "#7c8084"
     }
   },
   {

@@ -1447,15 +1447,16 @@
   }
  },
  "studiok": {
-  "sourceHash": "18855c659d53e71f",
-  "buildVersion": 2,
-  "bytes": 73412,
-  "triangles": 2989,
+  "sourceHash": "907ef6ecdc203af0",
+  "buildVersion": 3,
+  "bytes": 131116,
+  "triangles": 8777,
+  "far": true,
   "lod2": {
-   "sourceHash": "18855c659d53e71f",
+   "sourceHash": "907ef6ecdc203af0",
    "buildVersion": 6,
-   "bytes": 9204,
-   "triangles": 374
+   "bytes": 25904,
+   "triangles": 1490
   }
  },
  "groote-museum": {
@@ -4155,16 +4156,16 @@
   }
  },
  "hoofdbureau-elandsgracht": {
-  "sourceHash": "4fc0fcd2df2a866a",
+  "sourceHash": "f9f8260e5f63ba24",
   "buildVersion": 3,
-  "bytes": 192784,
-  "triangles": 13712,
+  "bytes": 193160,
+  "triangles": 13739,
   "far": true,
   "lod2": {
-   "sourceHash": "4fc0fcd2df2a866a",
+   "sourceHash": "f9f8260e5f63ba24",
    "buildVersion": 6,
-   "bytes": 34000,
-   "triangles": 1499
+   "bytes": 34008,
+   "triangles": 1500
   }
  },
  "max-euwe-centrum": {

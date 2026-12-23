@@ -486,6 +486,7 @@ import {buildKramatplantsoen203} from './kramatplantsoen-203-builder';
 import {buildMontessorischoolDeEilanden} from './montessorischool-de-eilanden-builder';
 import {buildValkenburgerstraat69} from './valkenburgerstraat-69-builder';
 import {buildRapenburgerstraat220} from './rapenburgerstraat-220-builder';
+import {buildTimorpleinSchool} from './timorplein-school-builder';
 import {buildWesterdoksdijk215} from './westerdoksdijk-215-builder';
 import {buildRapenburgerstraat4} from './rapenburgerstraat-4-builder';
 import {buildSintJacobPlantage} from './sint-jacob-plantage-builder';
@@ -1384,7 +1385,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['groote-museum','artis-library'].includes(id))buildArtisHeritageLandmark(id,w,d,helpers);
     else if(id==='dominicuskerk')buildDominicuskerk(w,d,helpers);
     else if(id==='vredeskerk')buildNeoChurchLandmark(id,w,d,helpers);
-    else if(['badhuistheater','cinecenter','studiok'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
+    else if(id==='studiok')buildTimorpleinSchool(w,d,helpers);
+    else if(['badhuistheater','cinecenter'].includes(id))buildNeighbourhoodVenueLandmark(id,w,d,helpers);
     else if(id==='lab111')buildLab111(w,d,helpers);
     else if(id==='wg-helmersplantsoen-1-11')buildWgHelmersplantsoen111(w,d,helpers);
     else if(id==='wg-bastiaansestraat-2-10')buildWgBastiaansestraat210(w,d,helpers);

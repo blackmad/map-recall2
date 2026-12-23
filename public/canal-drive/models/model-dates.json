@@ -5107,18 +5107,18 @@
       "dateSource": "asset-update"
     },
     "hoofdbureau-elandsgracht": {
-      "updatedAt": "2026-11-23T01:27:02.325Z",
-      "version": "4fc0fcd2df2a866a",
+      "updatedAt": "2026-12-23T00:37:15.686Z",
+      "version": "f9f8260e5f63ba24",
       "dateSource": "asset-update"
     },
     "hoofdbureau-elandsgracht.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.454Z",
-      "version": "6bbd31f580beee41",
+      "updatedAt": "2026-12-23T00:25:56.883Z",
+      "version": "776915e2d36db08f",
       "dateSource": "asset-update"
     },
     "hoofdbureau-elandsgracht.lod2": {
-      "updatedAt": "2026-11-23T01:27:11.468Z",
-      "version": "205424b9ecab4a06",
+      "updatedAt": "2026-12-23T00:26:05.951Z",
+      "version": "71879df135fb4fb7",
       "dateSource": "asset-update"
     },
     "hoofdweg-kramer": {
@@ -12112,18 +12112,18 @@
       "dateSource": "asset-update"
     },
     "studiok": {
-      "updatedAt": "2026-12-13T21:29:46.212Z",
-      "version": "18855c659d53e71f",
+      "updatedAt": "2026-12-23T00:26:53.435Z",
+      "version": "907ef6ecdc203af0",
       "dateSource": "asset-update"
     },
     "studiok.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.619Z",
-      "version": "79d3330d3ab184c6",
+      "updatedAt": "2026-12-23T00:26:57.371Z",
+      "version": "0f934b7a600a0a55",
       "dateSource": "asset-update"
     },
     "studiok.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.190Z",
-      "version": "64b3ac7d7ae6acd6",
+      "updatedAt": "2026-12-23T00:26:59.139Z",
+      "version": "300993c776fbefd1",
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-noord": {
@@ -13722,13 +13722,13 @@
       "dateSource": "asset-update"
     },
     "westermarkt-1-17.lod1": {
-      "updatedAt": "2026-12-23T00:14:15.327Z",
-      "version": "ae6962e22cff8543",
+      "updatedAt": "2026-12-23T00:15:56.551Z",
+      "version": "daa66b643243ef9f",
       "dateSource": "asset-update"
     },
     "westermarkt-1-17.lod2": {
-      "updatedAt": "2026-12-23T00:14:15.807Z",
-      "version": "ac6c0321b217cdb4",
+      "updatedAt": "2026-12-23T00:15:57.139Z",
+      "version": "29b50fab0be78579",
       "dateSource": "asset-update"
     },
     "westermoskee": {

@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The old technical school on the Timorplein looks like itself",
+      "text": "Studio/K, the Stayokay hostel and the back of the building are drawn from measured street photos: brown brick, windows in threes, two gables, the entrance arch, the concrete top floor and the clock tower. It used to be an orange box with the same window all over. The police headquarters at the Elandsgracht also has all its round windows.",
+      "where": [
+        4.934902,
+        52.36519
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-timorplein-school-before.jpg",
+          "alt": "An orange block with one kind of window repeated over the whole front",
+          "caption": "Timorplein — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.02,
+              0.65,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-timorplein-school-after.jpg",
+          "alt": "The same school in brown brick with two gables, windows in threes, an entrance arch and a concrete top floor",
+          "caption": "Timorplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Rooseveltlaan and the Diamantbuurt have their missing windows and doors",
       "text": "Some fronts in the housing blocks of the 1920s were blank brick, with a step and no door. On the Rooseveltlaan the entrances, front doors and windows are back, and in the Diamantbuurt the bay windows have glass. About 30 blocks changed. Blankenstraat 15 and the houses beside the Nassaukerk and the Muiderkerk also have their windows, read from street photos.",
       "where": [
