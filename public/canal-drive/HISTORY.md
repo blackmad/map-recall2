@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Measured pitched roofs and greenhouses (random ride 12, 2026-12-23)
+
+Found at the Osdorp dike (52.37273,4.75901): the houses of Zwanenburg across the water were flat-topped city blocks, the greenhouse on the other side a brick row.
+
+- **Roofs:** `planRoof` draws a roof by chance per facade style and none at all for `modern`, which is every undescribed house since 1945. The laser's ridge
+  direction was in `ridge-axes` already, used only to turn a roof the dice had drawn: 90,460 of 123,742 pands with one measured ridge were flat.
+  `roofs/measuredSaddle.ts` decides which of them are one saddle: the tile height (70th percentile of the laser points) lies 0.7 of the way from eaves to ridge
+  over a saddle, and at the ridge over a slate slope with a flat top. `scripts/roofs/stamp-saddles.ts` puts eaves and ridge beside the direction (88,510 pands),
+  `decorateRoof` draws them on the 71,979 that nobody described (height = the ridge, walls end at the eaves). Canal and 19th-century fronts keep the crown they drew.
+  Not covered: 10,812 pands without eaves in bag-tiles, 4,050 under 35 m2, older ones with a partly flat top.
+- **Greenhouses:** the register calls them 'overige gebruiksfunctie' and OpenStreetMap maps a quarter. 1,231 large low roofs around the known ones were read off the
+  aerial photo: 239 greenhouses, 153 ha (`scripts/data/greenhouses.json`, `scripts/industrial/greenhouses.ts`, kind `greenhouse` in `industrialKit.ts`: panes between
+  white bars, one glass ridge per 6.4 m that never hangs over the outline).
+- **Gone:** nine more buildings are bare land on that photo though the register keeps them (`seen` in `scripts/data/torn-down.json`).
+- **Checks:** `check:saddles`, `measuredSaddle.test.ts`, two greenhouse tests in `industrial.test.ts`. `openSeams` probes under the eaves: it looked for a wall at 4.2 m
+  where the wall ends at 3.9 m.
+- **Cost:** 2 % more coarse triangles over the city, the baked shells 94 to 104 MB. **Needs a world recompile.**
+
 ## Ground tones and new homes under the Bright light (2026-12-23, random ride 11)
 
 - **Why:** riding the city on the new light showed salmon cycle paths (Uitdammerdijk), a nearly white square ('s-Gravesandeplein), lime grass, and a

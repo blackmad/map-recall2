@@ -21,8 +21,9 @@
  * Pre-war warehouses (the canal pakhuizen, tagged building=warehouse) keep the grammar: they have windows.
  */
 
-export type IndustrialKind = 'tank' | 'silo' | 'shed' | 'works' | 'office';
-export const INDUSTRIAL_KINDS: readonly IndustrialKind[] = ['tank', 'silo', 'shed', 'works', 'office'];
+/** `greenhouse` is never inferred: the glass was read off the aerial photo (scripts/data/greenhouses.json). */
+export type IndustrialKind = 'tank' | 'silo' | 'shed' | 'works' | 'office' | 'greenhouse';
+export const INDUSTRIAL_KINDS: readonly IndustrialKind[] = ['tank', 'silo', 'shed', 'works', 'office', 'greenhouse'];
 
 /** Footprint roundness (4 pi A / P^2) from which an outline is a cylinder. A square is 0.785, a 12-gon 0.989. */
 export const ROUND_Q = 0.9;

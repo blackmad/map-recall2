@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "72,000 houses get their real pitched roof",
+      "text": "Most houses built after 1945 had a flat roof in the game, whatever stands there. The city was measured from the air by laser, so 72,000 of them now have the pitched roof that was measured, with the right height and direction.",
+      "where": [
+        4.9938,
+        52.2972
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-measured-roofs-before.jpg",
+          "alt": "The end of a row of houses as a dark box with a flat roof",
+          "caption": "Gaasperdam — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.03,
+              0.28,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-measured-roofs-after.jpg",
+          "alt": "The same end wall as a tall white gable",
+          "caption": "Gaasperdam — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Greenhouses are made of glass",
+      "text": "The big greenhouses around Aalsmeer and Osdorp were drawn as endless brick rows of houses. All 239 now have glass walls and rows of glass roofs.",
+      "where": [
+        4.75901,
+        52.37273
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-greenhouses-before.jpg",
+          "alt": "A very long brick building with hundreds of windows behind the meadow",
+          "caption": "Osdorp — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.42,
+              0.38,
+              0.05
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-greenhouses-after.jpg",
+          "alt": "A long glass greenhouse in the same place",
+          "caption": "Osdorp — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Red cycle paths, grey squares, green grass",
       "text": "The brighter light turned cycle paths salmon pink, squares almost white and grass lime green. They have their own colours back, everywhere in the city. Roads and houses keep the brighter light.",
       "where": [

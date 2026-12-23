@@ -602,6 +602,7 @@
     "check:band-steps": "node --import tsx scripts/look/check-band-steps.ts",
     "check:empty-bays": "node --import tsx scripts/retail-bays/check-empty-bays.ts",
     "check:street-passages": "node --import tsx scripts/find-street-passages.ts",
+    "check:saddles": "node --import tsx scripts/roofs/stamp-saddles.ts",
     "check:torn-down": "node --import tsx scripts/remove-torn-down.ts",
     "check:osm-pieces": "node --import tsx scripts/settle-osm-pieces.ts",
     "check:shared-outlines": "node --import tsx scripts/split-shared-outlines.ts",

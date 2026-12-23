@@ -10,7 +10,7 @@
 
 type ChunkArrays = { positions: Float32Array; indices: Uint32Array };
 /** A building's outline in chunk metres (outer ring first, holes after; closed or not) and its wall's vertical extent. */
-export type SeamFootprint = { id: string; rings: ReadonlyArray<ReadonlyArray<readonly [number, number]>>; minM: number; topM: number };
+export type SeamFootprint = { id: string; rings: ReadonlyArray<ReadonlyArray<readonly [number, number]>>; minM: number; topM: number; /** Where a pitched roof starts: no wall to find above it. */ eavesM?: number };
 export type OpenSeam = { id: string; ring: number; edge: number; lenM: number; at: [number, number, number] };
 
 /** How far off the outline (m) a surface may lie and still close it, and how far out the "is a neighbour there" probe looks. */
@@ -89,7 +89,7 @@ export function openSeams(ch: ChunkArrays, footprints: readonly SeamFootprint[],
   const out: OpenSeam[] = [];
   for (const f of footprints) {
     if (!tested(f)) continue;
-    const z = f.minM + Math.min(SEAM_PROBE_Z_M, (f.topM - f.minM) * 0.6);
+    const z = f.minM + Math.min(SEAM_PROBE_Z_M, (f.topM - f.minM) * 0.6, ((f.eavesM ?? Infinity) - f.minM) * 0.9);
     f.rings.forEach((raw, ri) => {
       const ring = raw.length > 1 && raw[0][0] === raw[raw.length - 1][0] && raw[0][1] === raw[raw.length - 1][1] ? raw.slice(0, -1) : raw;
       // Outward is the right of travel on a counter-clockwise outer ring and on a clockwise hole.

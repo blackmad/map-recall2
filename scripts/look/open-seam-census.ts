@@ -27,8 +27,8 @@ const KX = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), KY = 110_540;
 /** The outlines a feature draws with (round corners as arcs, `pool` its neighbours) in chunk metres, one SeamFootprint per polygon. */
 export function seamFootprints(f: Feature, pool: readonly Feature[]): SeamFootprint[] {
   const p = f.properties as Record<string, unknown>;
-  const minM = Number(p.minHeight ?? 0) || 0, topM = Number(p.height ?? 0) || 0;
-  return drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT)).map(poly => ({ id: String(p.id), minM, topM, rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
+  const minM = Number(p.minHeight ?? 0) || 0, topM = Number(p.height ?? 0) || 0, eaves = p.roofPlanned ? Number(p.roofEavesHeightM) : 0;
+  return drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT)).map(poly => ({ id: String(p.id), minM, topM, ...(eaves > minM ? { eavesM: eaves } : {}), rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
 }
 /** Landmark-covered pand and OSM part ids (covers.json `p`, `o`): their model draws them. */
 export function coveredPands(): Set<string> {

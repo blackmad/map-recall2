@@ -627,16 +627,17 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (industrial === 'office') {
     building.notHome = true;
     if (!building.shopfront && !p.largeTier) { building.shop = false; if (building.layers && quietGround !== undefined) building.layers = { ...building.layers, ground: quietGround }; building.groundHex = undefined; }
-  } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works') {
+  } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works' || industrial === 'greenhouse') {
     const cells = look, tone = (hex: string) => hex;
     building.bare = true; building.plainWalls = false;
-    building.wallHex = sourcedWall ?? (hall?.hall ? hall.wall : tone(industrialWallHex(id, industrial)));
+    building.wallHex = (industrial === 'greenhouse' ? null : sourcedWall) ?? (hall?.hall ? hall.wall : tone(industrialWallHex(id, industrial)));
     const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
     building.plainLayer = surface ?? roofBase + 3;
     building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
     if (industrial === 'tank') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; }
     building.industrial = industrialMeshSpec(id, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone);
+    if (industrial === 'greenhouse') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; building.lid = { hex: building.industrial.glass!, flatLayer: roofBase + 3 }; }
   }
   // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).
