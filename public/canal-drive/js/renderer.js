@@ -165,24 +165,21 @@ class Renderer {
     // Behind the eye (first person) the projection mirrors into the view (game/offView.ts, feedback 6297869b).
     if (destination.offView && !offViewDrawn()) { this.destinationPillRect = { x: -9999, y: -9999, width: 0, height: 0 }; return; }
     // Pin and pill, in canvas px, so map labels keep clear of them.
-    this.destinationPillRect = { x: destination.x - 43, y: destination.y - 20, width: 86, height: 58 };
     ctx.save();
     ctx.translate(destination.x, destination.y);
     const surface = window.CanalRecallUi.hudSurface;
+    // The same paper tag as game/mapMarker.ts.
+    const pinLabel = window.CanalI18n ? window.CanalI18n.t('hud.destination') : 'Destination';
+    ctx.font = `600 14px ${surface.fontUi}`;
+    const pillWidth = Math.ceil(ctx.measureText(pinLabel).width) + 22;
+    this.destinationPillRect = { x: destination.x - pillWidth / 2, y: destination.y - 20, width: pillWidth, height: 70 };
     ctx.fillStyle = surface.cardSolid;
-    roundRect(ctx, -43, 18, 86, 20, 5);
+    roundRect(ctx, -pillWidth / 2, 20, pillWidth, 30, 6);
     ctx.fill();
     ctx.fillStyle = surface.ink;
-    ctx.font = `700 10px ${surface.fontPlaque}`;
     ctx.textAlign = 'center';
-    // Centre the ink in the pill by its measured bounds. A fixed alphabetic
-    // baseline at y 32 sat the caps on the pill's bottom edge (user 2026-10-16).
-    ctx.textBaseline = 'alphabetic';
-    const pinLabel = window.CanalI18n ? window.CanalI18n.t('hud.destination') : 'DESTINATION';
-    const ink = ctx.measureText(pinLabel);
-    const ascent = ink.actualBoundingBoxAscent || 7;
-    const descent = ink.actualBoundingBoxDescent || 0;
-    ctx.fillText(pinLabel, 0, 28 + (ascent - descent) / 2);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(pinLabel, 0, 35.5);
     ctx.fillStyle = surface.arrow;
     ctx.strokeStyle = surface.ink;
     ctx.lineWidth = 2;

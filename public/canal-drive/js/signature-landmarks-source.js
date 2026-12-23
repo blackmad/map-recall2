@@ -49,6 +49,7 @@ import { canSkipWalk, outsideSlack } from '../../../src/canalRecall/engine/viewS
 import { applyMeshHighlight, highlightRecipe, LANDMARK_WORLD_UP } from '../../../src/canalRecall/look/highlight.ts';
 // Landmarks from the air (lane R4-B #244): lod2 stand-ins and one batched draw for them.
 import { CHUNK_LOD2_DOWNGRADE_PX, chooseLandmarkLevel, farLodDefaultM, farLodLevel, landmarkFarLodM, initialLandmarkLevel, lod2IsCurrent, lod2Url, nearestRadiusPx, ordinaryLod1DowngradePx, projectedRadiusPx } from '../../../src/canalRecall/landmarks/landmarkLod.ts';
+import { drapeFoot, prepareFoot, remapFoot } from '../../../src/canalRecall/landmarks/footDrape.ts';
 import { LandmarkBatch, batchingMaterial, mergeLevelByLook, mergeLevelByMaterial, mergeSiblingsByMaterial } from '../../../src/canalRecall/landmarks/landmarkBatch.ts';
 import { isAerialView } from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import { lowestPandBase } from '../../../src/canalRecall/streetChunks/mergeRanges.ts';
@@ -968,7 +969,7 @@ export class SignatureLandmarks {
         // that streams in mid-ride no longer links its shaders inside a draw.
         this._fadeOptOut(spec, gltf.scene);
         if (level === 'lod2' && gltf.scene) this._prepareLod2(gltf.scene);
-        else if (gltf.scene) this._mergeShared(spec, gltf.scene);
+        else if (gltf.scene) { this._mergeShared(spec, gltf.scene); if (!spec.sharedModel) prepareFoot(THREE, gltf.scene); }
         (this._texCapSide() ? Promise.all([this._precompile(gltf.scene), this._texCapPrepare(spec, gltf.scene)]) : this._precompile(gltf.scene)).then(() => {
           if (this._removed || generation !== this._generation) { this._disposeModel(gltf.scene, spec, url); return; }
           if (!this.models.includes(spec)) { this._disposeModel(gltf.scene, spec, url); finish(); return; }
@@ -1234,7 +1235,9 @@ export class SignatureLandmarks {
    * prototype's rule). `fn(anchor, halfM)` → metres, undefined while that
    * relief is not resident; models wait at street level until it is.
    */
-  setGroundBase(fn, slope, front) {
+  setGroundBase(fn, slope, front, street) {
+    // `street(lngLat)`: the drawn street at a point, for the darker foot of brick walls (footDrape.ts).
+    this._streetHeight = street || null;
     this._groundBase = fn || null;
     // `slope(id)` → [up per metre east, up per metre north] or null: a row of houses on a climbing street (modelBases.ts).
     this._groundSlope = slope || null;
@@ -1267,6 +1270,28 @@ export class SignatureLandmarks {
   }
 
   _applyGroundBase(entry) {
+    const moved = this._standOnGround(entry), draped = this._drapeFoot(entry);
+    return moved || draped;
+  }
+
+  /** The brick foot follows the street: measured again whenever the relief under the wall changed. */
+  _drapeFoot(entry) {
+    if (!this._streetHeight || !entry.holder || entry.spec.sharedModel || !entry.imported?.userData.brickFoot) return false;
+    entry.group.updateMatrixWorld(true);
+    const inverse = new THREE.Matrix4().copy(entry.group.matrixWorld).invert(), toMercator = new THREE.Matrix4();
+    const ground = (x, y) => { const at = new this.maplibregl.MercatorCoordinate(x, y, 0).toLngLat(); return this._streetHeight([at.lng, at.lat]); };
+    let changed = false;
+    entry.imported.traverse(o => {
+      if (!o.isMesh || !o.geometry?.userData.foot) return;
+      toMercator.copy(entry.holder.matrix).multiply(entry.group.matrix).multiply(inverse).multiply(o.matrixWorld);
+      const before = o.geometry.attributes.foot.version;
+      drapeFoot(THREE, o.geometry, toMercator, entry.units, ground);
+      if (o.geometry.attributes.foot.version !== before) changed = true;
+    });
+    return changed;
+  }
+
+  _standOnGround(entry) {
     // Own ground is a shared-frame feature; a legacy holder maps Mercator to the anchor world instead.
     if (!entry.holder || !entry.units) return false;
     // Street chunks: each pand on its own relief (own-ground bundle helpers, src/canalRecall/ownGround/chunkBases.ts).
@@ -1423,6 +1448,7 @@ export class SignatureLandmarks {
         if (!plain) for (let v = 0; v < sep.source.length; v++) for (let c = 0; c < size; c++) out[v * size + c] = a[getters[c]](sep.source[v]);
         g.setAttribute(name, new THREE.BufferAttribute(out, size, false));
       }
+      remapFoot(g, sep.source);
       g.setIndex(new THREE.BufferAttribute(typed ? api.compactIndex(sep.index, sep.source.length) : sep.index, 1));
       // The split attributes are final now: free their CPU copies once uploaded (position stays for the lift).
       if (this._releaseOn()) releaseGeometryOnUpload(g);
@@ -1829,6 +1855,8 @@ export class SignatureLandmarks {
   _mergeSharedMaster(gltf) {
     if (this._mergeSharedFlag === undefined) this._mergeSharedFlag = !!this.sharedFrame && flagOn('landmarkMergeShared');
     if (this._mergeSharedFlag && gltf.scene?.userData.recipeLook) mergeSiblingsByMaterial(gltf.scene, THREE);
+    // One geometry for every instance: the foot keeps the model's own floor (no street to follow).
+    if (gltf.scene) prepareFoot(THREE, gltf.scene);
     return gltf;
   }
 
@@ -1981,7 +2009,7 @@ export class SignatureLandmarks {
       if (level === 'lod1') this._mergeLevel(scene);
       this._fadeOptOut(spec, scene);
       if (level === 'lod2') this._prepareLod2(scene);
-      else this._mergeShared(spec, scene);
+      else { this._mergeShared(spec, scene); prepareFoot(THREE, scene); }
       // As for a first load: its programs compile before the swap, not inside the frame that shows it.
       this._precompile(scene).then(() => {
         if (this._removed || generation !== this._generation || !this._entries.includes(entry)) { this._disposeResources(scene); done(); return; }
@@ -2031,6 +2059,7 @@ export class SignatureLandmarks {
     if (this.sharedFrame) this.sharedFrame.constructor.setShadows(entry.group, true, true);
     // A street chunk changes how it stands on the relief with its level (lane R4-C #245): per pand at full, one lift at lod2.
     if (entry.spec.chunkPands && this._groundBase && window.CanalRecallOwnGround?.separatePands) this._applyChunkPandBases(entry);
+    this._drapeFoot(entry);
     this._syncBatch(entry);
     if (entry.level === 'full') this._attachEntryApertures(entry.spec, entry.group, entry.imported, entry.holder?.matrix || entry.transform);
     else this._apertureBatch?.setVisible(entry.spec.id, false);

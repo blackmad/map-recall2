@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, gableSeat} from './canal-gables';
 import source from './herengracht-411-435-footprints.json';
 
 /**
@@ -65,11 +65,13 @@ export function buildHerengracht411435(_w: number, _d: number, b: BuildingTools)
   const feet = raw0.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const street = {a: [-16.33, 5.29] as P2, n: norm2(-0.6805, 0.7327)};
   // each house whole from its BAG footprint; the corner house's ridge runs along the Leidsegracht
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat = {across: true, acrossOnFront: true, steps: [gableSeat([street.a[0] + street.n[1] * 15.8, street.a[1] - street.n[0] * 15.8], [street.a[0] + street.n[1] * 22.7, street.a[1] - street.n[0] * 22.7], 11.95)]};
   const roofs = houseShells(feet, raw0.surfacePand, raw0.nativeRings, street, {
     3: {depth: 99, eaves: 11.4, ridge: 12.5, street: {a: [-16.3, 5.2], n: norm2(-0.811, -0.585)}},
     2: {depth: 14, eaves: 16.4, ridge: 16.4, rear: 12.0},
     0: {depth: 11, eaves: 13.6, ridge: 17.0, rear: 12.0},
-    1: {depth: 12, eaves: 13.3, ridge: 17.0, rear: 11.5},
+    1: {depth: 12.2, eaves: 12.55, ridge: 15.8, rear: 11.5, ...seat},
   });
   const partyWall = isParty(roofs.party);
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: roofs.surfaces};
@@ -79,7 +81,7 @@ export function buildHerengracht411435(_w: number, _d: number, b: BuildingTools)
     a: [-16.33, 5.29],
     b: [0.10, 20.56],
     n: norm2(-0.6805, 0.7327),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // pand 3, the corner house: white ground storey with its door, one bay of windows in dark brick
         s: [0, 3.2],
@@ -113,13 +115,14 @@ export function buildHerengracht411435(_w: number, _d: number, b: BuildingTools)
         ],
       },
       { // pand 1: white stucco souterrain with basement lights, three bays on three storeys, the door in the right bay
+        // storeys and the bell gable read off TMX7316010203-001975_pano_0000_000539 (January 2021)
         s: [16.1, 22.4],
-        bands: [[2.9, C.stone], [99, C.brick]],
+        bands: [[2.3, C.stone], [99, C.brick]],
         wins: [
-          ...cells([17.36, 19.46, 21.56], 1.0, [[0.6, 1.8]], SASH(2, 1)),
-          ...cells([17.36, 19.46], 1.3, [[3.2, 5.9]], SASH(2, 3)),
-          {s: 21.56, w: 1.1, y: [3.1, 5.9], o: DOOR(C.dark, 2.2)},
-          ...cells([17.36, 19.46, 21.56], 1.3, [[6.9, 9.4], [10.3, 12.5]], SASH(2, 3)),
+          ...cells([17.36, 19.46, 21.56], 1.0, [[0.5, 1.7]], SASH(2, 1)),
+          ...cells([17.36, 19.46], 1.3, [[2.75, 5.0]], SASH(3, 3)),
+          {s: 21.56, w: 1.1, y: [2.4, 5.0], o: DOOR(C.dark, 1.9)},
+          ...cells([17.36, 19.46, 21.56], 1.3, [[5.8, 8.2], [8.95, 11.0]], SASH(3, 3)),
         ],
       },
     ],
@@ -143,10 +146,10 @@ export function buildHerengracht411435(_w: number, _d: number, b: BuildingTools)
       });
       gableLight(tools, F, 13.0, 1.3, 13.9, 15.1, 0.03, 1);
       // pand 1: white stucco cornice over the souterrain, neck gable with a two-light window
-      longBand(tools, F, 16.1, 22.4, 2.8, 3.0, 0.12, C.stone);
-      neckGable(tools, F.f, {x0: 16.3, x1: 22.2, axis: 19.3, neckHalf: 1.9, shoulderY: 13.3, clawTopY: 14.6, corniceY: 16.4, corniceH: 0.2,
-        corniceHalf: 2.1, apexY: 17.4, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      gableLight(tools, F, 19.3, 1.6, 13.9, 15.1, 0.03, 1);
+      longBand(tools, F, 16.1, 22.4, 2.2, 2.4, 0.12, C.stone);
+      bellGable(tools, F.f, {x0: 16.13, x1: 22.37, axis: 19.46, neckHalf: 1.32, shoulderY: 12.55, clawTopY: 15.4, corniceY: 16.1, corniceH: 0.3, corniceHalf: 1.42, apexY: 17.0, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 11.95, feet: {kind: 'carved', w: 0.8, h: 0.5}, lights: [{s: 19.46, w: 1.35, y: [12.05, 13.3], cols: 3, rows: 3, sill: C.stone}, {s: 19.46, w: 0.7, y: [14.35, 15.05], cols: 1}]});
+      drawHoistBeam(tools, F, 19.46, 15.75, {c: C.stone, hookC: C.dark, hook: {}});
     },
   };
 

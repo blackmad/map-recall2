@@ -18,6 +18,7 @@
 
 import { pageLoadsEarly } from '../earlyLoad.js';
 import { DEFAULT_CENTRE, headingCentre, linkedStart } from './startCentre.js';
+import { frontPointsOf } from '../ownGround/shopBase.js';
 import { framePhases } from './framePhases';
 import { hitchBegin, hitchEnd, hitchRecorder, PH } from './hitchRecorder';
 import { chooseTier, retier, TIER_RECHECK_AFTER_MS, TIER_SETTINGS, type QualityTier } from '../renderGovernor';
@@ -1134,7 +1135,8 @@ export class OwnWorldView implements WorldViewOracles {
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
         if (Array.isArray(anchor)) return ground.modelBase(feature.properties.retailBayModel, anchor as [number, number], LANDMARK_BASE_HALF_M, ring?.length ? [ring.reduce((a: number, p: number[]) => a + p[0], 0) / ring.length, ring.reduce((a: number, p: number[]) => a + p[1], 0) / ring.length] : undefined);
-        return ring && ring.length >= 3 ? ground.footprintBase(ring) : null;
+        // A building stands on the pavement at its own front (ownGround/shopBase.ts).
+        return ring && ring.length >= 3 ? ground.footprintBase(ring, frontPointsOf(feature?.properties)) : null;
       });
     }
     this.extras.hookGround(ground, this.stagedGroundHook);

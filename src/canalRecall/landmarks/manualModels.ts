@@ -2,6 +2,7 @@ import type {SignatureModelSpec} from './signaturePlacement';
 import culturalCatalogue from './manualCatalogue.json' with { type: 'json' };
 import {manualEntryCategory} from '../buildingCategory';
 import hospitals from '../../../scripts/landmarks/hospital-footprints.json' with { type: 'json' };
+import olvgOost from '../../../scripts/landmarks/olvg-oost-spec.json' with { type: 'json' };
 const ownAttribution=(title:string,sourceUrl:string)=>({title,author:'Ride Amsterdam',sourceUrl,licence:'CC BY 4.0',licenceUrl:'https://creativecommons.org/licenses/by/4.0/',modifications:'Original low-poly reconstruction; reference used for silhouette only. Flat materials, no imported model geometry or image textures. Hospital footprints from OpenStreetMap (ODbL); heights and architectural details are approximate.'});
 /** Hospital-survey ids that match no BAG tile feature and no pand alias (check:covers, 2026-10-13): nothing to hide. */
 const OLVG_STALE_SUPPRESS=new Set(['w274704704','NL.IMBAG.Pand.0363100012186327','w1837609','w12206467']);
@@ -27,7 +28,7 @@ surveyed:{anchor:[4.91384647,52.37800849],northOffsetDegrees:0,source:"Vertex av
  // `category` in the JSON (absent = landmark) becomes the spec's `buildingCategory` (buildingCategory.ts).
  ...(culturalCatalogue as unknown as (SignatureModelSpec & {status?:string;category?:string})[]).map(entry=>({...entry,buildingCategory:manualEntryCategory(entry)})),
  // olvg-west is a manualCatalogue.json entry on its 3DBAG shell since 2026-12-17 (olvg-west-builder.ts); OLVG Oost stays here.
- ...hospitals.sites.filter(s=>s.id!=='olvg-west').map(s=>({id:s.id,name:s.id==='olvg-west'?'OLVG West':'OLVG Oost',landmarkId:s.id,modelUrl:`./models/${s.id}.glb`,suppressOsmIds:s.buildings.filter(f=>f.properties.building!=='construction').flatMap(f=>[f.id,...(f.properties['ref:bag']?[`NL.IMBAG.Pand.${f.properties['ref:bag']}`]:[])]).filter(id=>!OLVG_STALE_SUPPRESS.has(id)),spatialSuppression:false,groundAltitudeMetres:0,facingOffsetDegrees:0,surveyed:{anchor:(s.id==='olvg-west'?[4.8397,52.37115]:[4.9153,52.3582]) as [number,number],northOffsetDegrees:0,source:'OSM building rings; local east/south metres'},attribution:ownAttribution(s.id==='olvg-west'?'OLVG West':'OLVG Oost','https://www.olvg.nl/over-olvg/')})),
+ ...hospitals.sites.filter(s=>s.id!=='olvg-west').map(s=>({id:s.id,name:s.id==='olvg-west'?'OLVG West':'OLVG Oost',landmarkId:s.id,modelUrl:`./models/${s.id}.glb`,suppressOsmIds:s.buildings.filter(f=>f.properties.building!=='construction').flatMap(f=>[f.id,...(f.properties['ref:bag']?[`NL.IMBAG.Pand.${f.properties['ref:bag']}`]:[])]).filter(id=>!OLVG_STALE_SUPPRESS.has(id)),spatialSuppression:false,groundAltitudeMetres:0,facingOffsetDegrees:0,surveyed:{anchor:(s.id==='olvg-west'?[4.8397,52.37115]:[4.9153,52.3582]) as [number,number],northOffsetDegrees:0,source:olvgOost.surveyedSource},materialOverrides:olvgOost.materialOverrides,attribution:ownAttribution(s.id==='olvg-west'?'OLVG West':'OLVG Oost','https://www.olvg.nl/over-olvg/')})),
 ];
 
 // `status: 'held'` keeps a model in the catalogue (and its GLB in git) but

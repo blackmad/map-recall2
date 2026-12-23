@@ -3,7 +3,7 @@ import {slab} from './nearbar-kit';
 import {type Col, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, gableSeat} from './canal-gables';
 import {stoop, stoopFront} from './canal-front-kit';
 import source from './korte-prinsengracht-97-101-footprints.json';
 
@@ -67,10 +67,11 @@ export function buildKortePrinsengracht97101(_w: number, _d: number, b: Building
   const U = norm2(-9.45, 16.22);
   const N: P2 = [-U[1], U[0]];
   const street = {a: A, n: N};
+  const at = (s: number): P2 => [A[0] + U[0] * s, A[1] + U[1] * s];
   const rings = raw0.nativeRings.map(r => cutStoops(r, A, N));
   const roofs = houseShells(feet, raw0.surfacePand, rings, street, {
     1: {depth: 10, eaves: 14.9, ridge: 16.1, run: 2.2},
-    0: {depth: 10, eaves: 14.0, ridge: 17.0},
+    0: {depth: 10, eaves: 13.6, ridge: 16.2, across: true, steps: [gableSeat(at(5.4), at(12.8), 13.6)]},
     2: {depth: 9, eaves: 13.0, ridge: 15.1, run: 2.6},
   });
   const partyWall = isParty(roofs.party);
@@ -84,6 +85,7 @@ export function buildKortePrinsengracht97101(_w: number, _d: number, b: Building
     b: [A[0] + U[0] * 18.77, A[1] + U[1] * 18.77],
     n: N,
     ownEdge: true,
+    joinSplit: true,
     segs: [
       { // KP 97
         s: [0, 5.59],
@@ -105,9 +107,8 @@ export function buildKortePrinsengracht97101(_w: number, _d: number, b: Building
           {s: 6.87, w: 0.8, y: [0.05, 1.25], o: DOOR(C.dark)},
           ...cells([9.25, 10.5], 0.95, [[0.3, 1.3]], {...SASH(4, 1), frame: C.dark}),
           ...cells([6.87, 11.7], 1.0, [y99([2.27, 5.3])], DOOR(C.dark, 2.33)),
-          {s: 9.4, w: 1.4, y: y99([3.0, 5.3]), o: SASH(2, 2)},
-          ...cells([7.32, 9.32, 11.32], 1.18, [[6.18, 8.2], [9.18, 11.0], [11.9, 13.36]].map(y => y99(y as [number, number])), SASH(2, 2)),
-          {s: 9.35, w: 1.25, y: y99([14.3, 15.8]), o: SASH(2, 2)},
+          {s: 9.05, w: 1.7, y: y99([3.0, 5.3]), o: SASH(2, 2)},
+          ...cells([6.98, 9.0, 11.05], 1.28, [[6.0, 8.15], [9.05, 10.98], [11.88, 13.42]].map(y => y99(y as [number, number])), {...SASH(4, 4), bar: 0.03}),
         ],
       },
       { // KP 101
@@ -130,12 +131,11 @@ export function buildKortePrinsengracht97101(_w: number, _d: number, b: Building
       // black iron rails (recording_2025-06-16_03-46-32_00320, June 2025)
       stoop(tools, F.f, {t0: 6.15, t1: 7.6, top: 1.65, depth: 1.2, flights: [{t: 6.15, dir: -1, n: 4}, {t: 7.6, dir: 1, n: 3}], stone: C.hard, rail: C.slate});
       stoopFront(tools, F.f, {t: 11.7, w: 1.3, top: 1.65, depth: 0.9, n: 5, stone: C.hard, rail: C.slate});
-      longBand(tools, F, 5.59, 12.6, 13.95, 14.1, 0.1, C.stone);
-      neckGable(tools, F.f, {x0: 5.62, x1: 12.57, axis: 9.35, neckHalf: 1.82, shoulderY: 14.0, clawTopY: 15.0, corniceY: 15.75, corniceH: 0.15,
-        corniceHalf: 1.95, apexY: 17.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.k99, trim: C.stone});
-      slab(tools, F.f, 9.35, 16.55, 0.7, 0.45, 0.3, C.stone, 0);
-      for (const s of [6.0, 12.2]) slab(tools, F.f, s, 13.95, 0.7, 0.75, 0.35, C.stone, -0.1);
-      slab(tools, F.f, 9.35, 15.3, 0.16, 0.16, 0.6, C.dark, 0);
+      // the bell read off the two leaf-off canal views (2017 and 2021, front-pair.ts --lift=0.2)
+      bellGable(tools, F.f, {x0: 5.59, x1: 12.6, axis: 9.12, neckHalf: 1.45, shoulderY: 13.6, clawTopY: 15.55, corniceY: 16.12, corniceH: 0.3,
+        corniceHalf: 1.82, apexY: 17.45, thick: 0.45}, {flush: true, brick: C.k99, stone: C.stone, frame: C.frame, crest: {kind: 'palmette', h: 0.75},
+        feet: {kind: 'carved', w: 1.6, h: 0.95}, lights: [{s: 9.12, w: 1.3, y: [13.7, 15.35], cols: 2, rows: 1, sill: C.stone}]});
+      slab(tools, F.f, 9.12, 16.55, 0.16, 0.2, 0.75, C.stone, 0);
       // KP 101: the cream cornice on consoles, the dormer in the roof
       longBand(tools, F, 12.6, 18.77, 11.75, 12.75, 0.12, C.stone);
       longBand(tools, F, 12.6, 18.77, 12.75, 13.0, 0.4, C.stone);

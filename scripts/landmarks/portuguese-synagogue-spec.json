@@ -1,0 +1,62 @@
+{
+  "id": "portuguese-synagogue",
+  "name": "Portuguese Synagogue — Esnoga",
+  "landmarkId": "extract_landmarks_1311905515",
+  "modelUrl": "./models/portuguese-synagogue.glb",
+  "suppressOsmIds": [
+    "w57861363",
+    "NL.IMBAG.Pand.0363100012170255",
+    "w268783311",
+    "NL.IMBAG.Pand.0363100012170258",
+    "w268783350",
+    "NL.IMBAG.Pand.0363100012170254",
+    "w268783384",
+    "NL.IMBAG.Pand.0363100012170253",
+    "w268783415",
+    "NL.IMBAG.Pand.0363100012181882"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+    "centre": [
+      4.905113942222338,
+      52.36760831616318
+    ],
+    "headingDegrees": 119.70503311355918,
+    "lengthMetres": 80.01812229172724,
+    "widthMetres": 43.48098484850878
+  },
+  "surveyed": {
+    "anchor": [
+      4.905113942222338,
+      52.36760831616318
+    ],
+    "northOffsetDegrees": 28.672090322555675
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 204.29496688644082,
+  "attribution": {
+    "title": "Portuguese Synagogue",
+    "author": "Map Recall",
+    "sourceUrl": "https://jck.nl/en/press/beeldmateriaal/portuguese-synagogue",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original texture-free reconstruction. Outline from OpenStreetMap / BAG, heights from 3DBAG, fronts measured on Gemeente Amsterdam street panoramas (CC BY 4.0); the court side is simplified."
+  },
+  "bagYear": 1675,
+  "materialOverrides": {
+    "brick": "#957863",
+    "greyBrick": "#958779",
+    "stone": "#ddd0a9",
+    "ochre": "#d2c7b0",
+    "slate": "#66717b",
+    "concrete": "#6b7680",
+    "copper": "#8d9394",
+    "white": "#ecebe4",
+    "dark": "#454b4e",
+    "red": "#a07060",
+    "pink": "#75564b",
+    "bronze": "#4d4b47",
+    "gold": "#d9b24c",
+    "glass": "#58686e"
+  }
+}
