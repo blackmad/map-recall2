@@ -1,0 +1,145 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-337-343",
+ "pand": "0363100012172411",
+ "brief": "scripts/landmarks/keizersgracht-337-343-brief.md",
+ "signature": [
+  "k341-lijst",
+  "k343-lijst"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 28.9,
+   "centre": [
+    4.885162,
+    52.3693035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-274",
+   "bearing": 274,
+   "lengthM": 14.2,
+   "centre": [
+    4.884944,
+    52.3692475
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00885",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k341-lijst",
+     "kind": "crest",
+     "where": "341: carved lijst swelling into an arch",
+     "approxSizeM": [
+      4.5,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000169",
+     "how": "cornice, poly, lumps, festoon"
+    },
+    {
+     "id": "k343-lijst",
+     "kind": "crest",
+     "where": "343: lights between long brackets under a toothed lijst",
+     "approxSizeM": [
+      5.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000169",
+     "how": "cornice dentils, slabs, lumps"
+    },
+    {
+     "id": "k339-door",
+     "kind": "other",
+     "where": "339: white door case with a round light",
+     "approxSizeM": [
+      1.5,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000169",
+     "how": "slabs, ringSlab"
+    }
+   ]
+  },
+  {
+   "tag": "w03-4",
+   "bearing": 4,
+   "lengthM": 8.2,
+   "centre": [
+    4.8854109,
+    52.3692385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-94",
+   "bearing": 94,
+   "lengthM": 7,
+   "centre": [
+    4.885468,
+    52.3692045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-184",
+   "bearing": 184,
+   "lengthM": 6.1,
+   "centre": [
+    4.8854205,
+    52.3691745
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-94",
+   "bearing": 94,
+   "lengthM": 4.5,
+   "centre": [
+    4.885372,
+    52.369276
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

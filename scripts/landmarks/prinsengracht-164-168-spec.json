@@ -1,0 +1,37 @@
+{
+ "id": "prinsengracht-164-168",
+ "name": "Prinsengracht 164-168",
+ "heightMetres": 17.7,
+ "galleryView": {
+  "yawDeg": 87,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012571486 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012571486 Prinsengracht 168; 0363100012168699 Prinsengracht 166; 0363100012168698 Prinsengracht 164",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#5b4c47",
+  "pink": "#76787a",
+  "bronze": "#55565a",
+  "red": "#a3303b"
+ },
+ "attribution": {
+  "title": "Prinsengracht 164-168",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  160,
+  340,
+  250
+ ]
+}

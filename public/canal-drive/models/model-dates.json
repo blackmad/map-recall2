@@ -6481,6 +6481,11 @@
       "version": "21ba9bd4390e5615",
       "dateSource": "asset-update"
     },
+    "keizersgracht-337-343": {
+      "updatedAt": "2026-12-23T00:27:06.152Z",
+      "version": "33858b0d93da78f4",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-385-397": {
       "updatedAt": "2026-12-22T22:52:34.984Z",
       "version": "b6cac93a9ad09811",
@@ -10791,6 +10796,11 @@
       "version": "4662bb1992fa423c",
       "dateSource": "asset-update"
     },
+    "prinsengracht-164-168": {
+      "updatedAt": "2026-12-23T00:25:38.712Z",
+      "version": "ea4455192229cffa",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-186-192": {
       "updatedAt": "2026-12-22T18:21:29.979Z",
       "version": "eb6f05fcbe00d1cf",
@@ -10961,6 +10971,16 @@
       "version": "0e0dc16826ba125e",
       "dateSource": "asset-update"
     },
+    "prinsengracht-457-461.lod1": {
+      "updatedAt": "2026-12-23T00:21:11.688Z",
+      "version": "5a032e8d97ff0b9f",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-457-461.lod2": {
+      "updatedAt": "2026-12-23T00:21:12.652Z",
+      "version": "3c79fdb0925ef382",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-499": {
       "updatedAt": "2026-12-22T19:59:37.939Z",
       "version": "38cd4bdc8ddba230",
@@ -11064,6 +11084,16 @@
     "prinsengracht-572-574": {
       "updatedAt": "2026-12-23T00:20:47.436Z",
       "version": "10a33680a43cdc5e",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-572-574.lod1": {
+      "updatedAt": "2026-12-23T00:21:11.568Z",
+      "version": "9228cc0e99d1fc38",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-572-574.lod2": {
+      "updatedAt": "2026-12-23T00:21:12.260Z",
+      "version": "1a794c5af2e19adc",
       "dateSource": "asset-update"
     },
     "prinsengracht-646-652-vijzelgracht-1-7": {
