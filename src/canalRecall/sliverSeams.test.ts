@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SLIVER_MAX_M, SeamIndex, sliverSeams, type SeamEdge, type SeamOwner } from './sliverSeams.js';
-import { gapNear, partyWallGaps, sharedRuns, sliceAt, slitAt, type XY } from './partyWallGaps.js';
+import { gapNear, partyWallGaps, sharedRuns, sliceAt, slitAt, type XY, heightAtCorner } from './partyWallGaps.js';
 
 // Edges of a CCW rectangle (outward normal on the right of travel, as threeBuildingMesh.ts ringEdges lays them out).
 const rect = (x0: number, y0: number, x1: number, y1: number): SeamEdge[] => {
@@ -118,4 +118,13 @@ test('three buildings along one slit: no strip where one pair hands over to the 
   assert.equal(at(0).length, 1);
   assert.equal(at(20).length, 1);
   assert.deepEqual(at(10).map(s => [s.z0, s.z1]), [[6, 9]], 'only above the lower neighbour');
+});
+
+test('above a low wing the corner is open air: the height there is the wing\'s, not the building\'s', () => {
+  const box = (x0: number, x1: number): [number, number][] => [[x0, 0], [x1, 0], [x1, 8], [x0, 8]];
+  const parts = [{ heightM: 15, rings: [box(5, 20)] }, { heightM: 5.4, rings: [box(0, 5)] }];
+  assert.equal(heightAtCorner(parts, [0, 0]), 5.4);
+  assert.equal(heightAtCorner(parts, [20, 0]), 15);
+  assert.equal(heightAtCorner(parts, [5, 0]), 5.4);
+  assert.equal(heightAtCorner(parts, [40, 0]), null);
 });
