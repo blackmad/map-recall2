@@ -53,6 +53,400 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Fewer small-paned windows on old houses",
+      "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
+      "where": [
+        4.88145,
+        52.37545
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0.066,
+              0.2,
+              0.09,
+              0.42
+            ]
+          },
+          "src": "whats-new/2026-12-22-small-panes-before.jpg",
+          "alt": "Upper floors in a Jordaan street, nearly every window a grid of small panes",
+          "caption": "Jordaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-small-panes-after.jpg",
+          "alt": "The same houses with large panes under a top light",
+          "caption": "Jordaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Old houses with their tall, wide windows",
+      "text": "The windows of houses from before 1860 were measured on 31 street photos. In the game they were too small; now they fill about two thirds of the front, with narrow strips of brick between them.",
+      "where": [
+        4.887345,
+        52.379007
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-old-house-windows-before.jpg",
+          "alt": "A row of old houses with small windows in yellow, white and grey walls",
+          "caption": "Grachtengordel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-old-house-windows-after.jpg",
+          "alt": "The same row in brick, with larger windows",
+          "caption": "Grachtengordel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Bay windows and balconies where they really are",
+      "text": "Bay windows, balconies and brick on streets built between 1870 and 1944 were read from photos of their rows. About 3,500 homes have the bay windows and nearly 5,000 the balconies their row really has. On 19,700 others, whose photo shows neither, no invented ones appear.",
+      "where": [
+        4.860309,
+        52.375565
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-prewar-red-before.jpg",
+          "alt": "A near-black brick row with orange window bars",
+          "caption": "Landlust — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-prewar-red-after.jpg",
+          "alt": "The same row in red brick with white-framed bay windows",
+          "caption": "Landlust — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-prewar-museumkwartier-before.jpg",
+          "alt": "A flat brown brick front",
+          "caption": "Museumkwartier — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-prewar-museumkwartier-after.jpg",
+          "alt": "The same front in red brick with tall white bay windows",
+          "caption": "Museumkwartier — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Offices in their own colours",
+      "text": "More than 1,200 offices now have the wall colour and the kind of windows their street photo shows. Before, the game picked both by chance.",
+      "where": [
+        4.821537,
+        52.378516
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-office-colour-blue-before.jpg",
+          "alt": "A dark brick office with small house windows",
+          "caption": "Sloterdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-office-colour-blue-after.jpg",
+          "alt": "The same office in blue, with wide bands of glass",
+          "caption": "Sloterdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-office-colour-ricardo-before.jpg",
+          "alt": "A white office with small house windows",
+          "caption": "David Ricardostraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-office-colour-ricardo-after.jpg",
+          "alt": "The same office in sand colour with tall windows",
+          "caption": "David Ricardostraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Post-war neighbourhoods in the right brick",
+      "text": "The colours of 800 housing complexes from 1945 to 1984 were read from street photos. About 24,000 homes and blocks now follow them: brown and red brick where the game drew grey, and white or yellow estates where it drew brown.",
+      "where": [
+        4.962414,
+        52.392695
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-postwar-noord-before.jpg",
+          "alt": "A flat block in grey-purple stone",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-noord-after.jpg",
+          "alt": "The same block in red-brown brick",
+          "caption": "Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-estate-before.jpg",
+          "alt": "A row of homes in dark brown brick",
+          "caption": "Watergraafsmeer — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-postwar-estate-after.jpg",
+          "alt": "The same row in white",
+          "caption": "Watergraafsmeer — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "587 houses in the brick of their photo",
+      "text": "Houses in the hand-made blocks were compared with their street photos one by one. 587 had the wrong wall and now wear the right brick, from the pink fronts of Hasebroekstraat to the olive ones of Jan Evertsenstraat.",
+      "where": [
+        4.864286,
+        52.365784
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-block-walls-before.jpg",
+          "alt": "Houses on Hasebroekstraat with pink and orange walls",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-block-walls-after.jpg",
+          "alt": "The same houses in brown brick",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Rows of houses no longer bright orange",
+      "text": "Many hand-made rows drew their brick far too orange, such as these on Cornelis Schuytstraat. 140 rows and buildings across the city now keep to the brick colours that street photos show.",
+      "where": [
+        4.871276,
+        52.355197
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0.486,
+              0.3,
+              0.05,
+              0.27
+            ]
+          },
+          "src": "whats-new/2026-12-22-block-brick-before.jpg",
+          "alt": "Houses above shops on Cornelis Schuytstraat in bright orange brick",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-block-brick-after.jpg",
+          "alt": "The same houses in a calmer red-brown brick",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "47 landmarks in their own colour",
+      "text": "The West-Indisch Huis is dark brown instead of orange. It is one of 47 hand-made buildings, with the Waldorf Astoria, Magna Plaza and the Zuiderkerk, that now have the wall colour of their street photo.",
+      "where": [
+        4.891885,
+        52.380058
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0.37,
+              0.12,
+              0.35,
+              0.6
+            ]
+          },
+          "src": "whats-new/2026-12-22-west-indisch-huis-before.jpg",
+          "alt": "The West-Indisch Huis on Haarlemmerstraat in orange brick",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-west-indisch-huis-after.jpg",
+          "alt": "The same building in dark brown brick",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Het Veem is no longer yellow",
+      "text": "The warehouse Het Veem has its pale brick and dark red doors. The Centrale Markthal, the Portuguese Synagogue and some 300 other hand-made buildings also lost a yellow, orange or scarlet they never had.",
+      "where": [
+        4.8871,
+        52.390075
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-het-veem-brick-before.jpg",
+          "alt": "A warehouse with bright yellow walls and orange doors",
+          "caption": "Van Diemenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-het-veem-brick-after.jpg",
+          "alt": "The same warehouse in pale brick with dark red doors",
+          "caption": "Van Diemenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-synagogue-brick-before.jpg",
+          "alt": "A synagogue in bright scarlet brick",
+          "caption": "Jonas Daniël Meijerplein — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.54,
+              0.86,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-synagogue-brick-after.jpg",
+          "alt": "The same synagogue in brown brick",
+          "caption": "Jonas Daniël Meijerplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "A new end wall on Hoofdweg",
+      "text": "The south end of the flats at Hoofdweg 458 to 576 now has its grey-green panels, tall windows with glass balconies and blank brick edge.",
+      "where": [
+        4.848104,
+        52.375964
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hoofdweg-panels-before.jpg",
+          "alt": "A cream grid with large dark windows",
+          "caption": "Hoofdweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-hoofdweg-panels-after.jpg",
+          "alt": "Grey-green panels, tall windows with glass balconies and a brick edge",
+          "caption": "Hoofdweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Offices that look like offices",
+      "text": "Some 6,300 building parts had no building year in the game, so it guessed how they look. They now have the year from the city's register. About 200 more offices, like the one on David Ricardostraat, have wide glass fronts instead of white walls with house windows.",
+      "where": [
+        4.8261,
+        52.3413
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-office-ricardostraat-before.jpg",
+          "alt": "A cycle path beside a long white wall with small house windows",
+          "caption": "David Ricardostraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-office-ricardostraat-after.jpg",
+          "alt": "The same path beside an office with rows of wide glass",
+          "caption": "David Ricardostraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "One brick round the corner, and front doors at Foam",
+      "text": "Nineteen corner houses changed colour halfway round the corner; now both sides have the same brick. The steps beside Foam lead to a front door, with a handrail, where they used to end at a window.",
+      "where": [
+        4.8656,
+        52.3655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-corner-brick-before.jpg",
+          "alt": "A corner building with a brown front and a red side",
+          "caption": "Kinkerstraat — Before",
+          "guard": {
+            "target": [
+              0.49,
+              0.0,
+              0.26,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-corner-brick-after.jpg",
+          "alt": "The same corner in one brown brick",
+          "caption": "Kinkerstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-foam-stoop-before.jpg",
+          "alt": "Steps on Keizersgracht that end under a window",
+          "caption": "Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-foam-stoop-after.jpg",
+          "alt": "The same steps with a handrail and a green front door",
+          "caption": "Keizersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Brick streets in Amsterdam's browns and reds",
+      "text": "Whole rows of old houses were peach or bright scarlet. The game now picks brick colours that match street photos, a little lighter and cleaner than the real thing. Neighbouring houses vary again.",
+      "where": [
+        4.8817,
+        52.3759
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-brick-bloemgracht-before.jpg",
+          "alt": "A canal row with peach, yellow and scarlet houses",
+          "caption": "Bloemgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-bloemgracht-after.jpg",
+          "alt": "The same row in brown and red brick",
+          "caption": "Bloemgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-singel-before.jpg",
+          "alt": "Scarlet brick houses on the Singel",
+          "caption": "Singel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-brick-singel-after.jpg",
+          "alt": "The same houses in brown brick",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Roof edges, window columns and closed shutters",
+      "text": "Many old houses ended in a bare brick edge at the top; they have their white cornices back. Walls with an empty column where windows should be now have all their windows. Two house fronts on Oudezijds Achterburgwal and a shop on Cornelis Schuytstraat, drawn with grey shutters down, now show windows.",
+      "where": [
+        4.8957,
+        52.3641
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-roof-edges-before.jpg",
+          "alt": "Two red houses that end in a bare brick edge",
+          "caption": "Reguliersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-roof-edges-after.jpg",
+          "alt": "The same houses with white cornices along the top",
+          "caption": "Reguliersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The oliebollen round is one ride now (?delivery=1)",
       "text": "The order form is gone. You start on the bike beside the oliebollen stall with four bags in the crate, and one small ticket says where the first one goes and how a local would send you: every turn, by street name. Read the corner signs to find them; the bike rides slower on a delivery so you can. Someone waves at the door, and the next bag starts from there. Stuck? Ask the way, then see roughly where it is on the map, then follow the needle. There is still no clock. Add ?delivery=1 to the ride's address to try it.",
       "images": [

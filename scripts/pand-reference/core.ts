@@ -128,7 +128,8 @@ export async function findPands(ids: string[]): Promise<Map<string, Footprint>> 
   for (const xd of await fs.readdir(root)) for (const f of await fs.readdir(path.join(root, xd))) {
     const bytes = await fs.readFile(path.join(root, xd, f));
     const text = (bytes[0] === 0x1f ? zlib.gunzipSync(bytes) : bytes).toString('utf8');
-    if (![...want].some(id => text.includes(id))) continue;
+    // A text search per id is cheap for a handful; a list of thousands is quicker off the parsed tile.
+    if (want.size <= 40 && ![...want].some(id => text.includes(id))) continue;
     for (const fp of await loadTile(Number(xd), Number(f.split('.')[0]))) if (want.has(fp.id)) found.set(fp.id, fp);
     if (found.size === want.size) return found;
   }

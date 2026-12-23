@@ -3,7 +3,7 @@
 // natural width, or plain wall.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bentFrontFacet, facetSpan, facetU, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
+import { bentFrontFacet, straightPieces, windowlessFacet, facetSpan, facetU, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
 import { wallRuns } from './threeBuildingMesh.js';
 import { presetOpenings } from './facadeOpenings.js';
 import { STYLE_DIMS } from './facadeCells.js';
@@ -91,4 +91,19 @@ test('the shell spreads whole cells over a curve instead of one squeezed cell pe
   assert.deepEqual([...cells.keys()], [1, 2, 3, 4], 'flat walls keep their own cells');
   assert.deepEqual([...cells.values()].map(c => c.map(u => +u.toFixed(6))), [[0, 0.25], [0.25, 0.5], [0.5, 0.75], [0.75, 1]]);
   assert.equal(shellCurveCells(lens, 2, new Set()).size, 0);
+});
+
+// Ride note 2ff4eeb2 (2026-12-22, Damrak): a flat front traced in pieces drew an empty column on its short piece.
+test('straightPieces: a flat front traced in pieces keeps its windows; a chamfer does not join it', () => {
+  const row = { axes: [0.5], width: 0.5, sill: 0.2, head: 0.9 } as unknown as Parameters<typeof straightPieces>[2];
+  const wall = (pts: [number, number][]) => pts.slice(1).map(([x1, y1], i) => ({ x0: pts[i][0], y0: pts[i][1], x1, y1, len: Math.hypot(x1 - pts[i][0], y1 - pts[i][1]) }));
+  assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [8.1, 0.04]]), 2, row)], [0, 1]);
+  assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [7.8, 0.8]]), 2, row)], []);
+  assert.equal(straightPieces(wall([[0, 0], [7, 0]]), 2, row).size, 0, 'one piece is judged by straightPieces, windowlessFacet');
+});
+
+test('a window band is cut by a narrow facet, never blanked', () => {
+  const band = { axes: [0.5], width: 1, sill: 0.3, head: 0.8 };
+  assert.equal(windowlessFacet(0.5, 1.2, 4.8, band), false);
+  assert.equal(windowlessFacet(0.5, 1.2, 4.8, { ...band, width: 0.6 }), true, 'a separate window still is');
 });

@@ -432,7 +432,7 @@ export function buildOudezijdsAchterburgwal133149(_w: number, _d: number, b: Bui
     return {bands: [[99, C.brick143]], rows: rows.map(y => ({y, pitch: 2.6, w: 1.05, o: {...SASH(2, 2), depth: 0.10}}))};
   };
 
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src: src as never,
     fronts: [fCanal, fOH],
     wall: C.brick143,
