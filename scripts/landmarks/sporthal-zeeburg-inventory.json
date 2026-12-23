@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "id": "sporthal-zeeburg",
+ "pand": "0363100012133694",
+ "brief": "scripts/landmarks/sporthal-zeeburg-brief.md",
+ "signature": [
+  "ball-courses",
+  "logo-ball",
+  "entrance-panels"
+ ],
+ "walls": [
+  {
+   "tag": "w01-182",
+   "bearing": 182,
+   "lengthM": 64.7,
+   "centre": [
+    4.9513175,
+    52.365643
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_14-09-48_00083",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "ball-courses",
+     "kind": "other",
+     "where": "painted courses of bouncing balls over plinth and hall",
+     "approxSizeM": [
+      50,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "flat stripes just off the wall"
+    },
+    {
+     "id": "logo-ball",
+     "kind": "sign",
+     "where": "red ball on the raised middle",
+     "approxSizeM": [
+      2.3,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "flat disc with white seams"
+    },
+    {
+     "id": "entrance-panels",
+     "kind": "other",
+     "where": "blue and pale blue panels in the glazed entrance",
+     "approxSizeM": [
+      9.8,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "slabs in the porch"
+    }
+   ]
+  },
+  {
+   "tag": "w02-2",
+   "bearing": 2,
+   "lengthM": 48.7,
+   "centre": [
+    4.9513295,
+    52.3659905
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00025",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w02-2",
+     "kind": "other",
+     "where": "painted course or plain block wall",
+     "approxSizeM": [
+      4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "flat stripe, seams and roof edge"
+    }
+   ]
+  },
+  {
+   "tag": "w03-272",
+   "bearing": 272,
+   "lengthM": 23.9,
+   "centre": [
+    4.950847,
+    52.3657565
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "no close photograph; seen at an angle in September 2021: plain blocks with one red course"
+  },
+  {
+   "tag": "w04-91",
+   "bearing": 91,
+   "lengthM": 23.9,
+   "centre": [
+    4.9517955,
+    52.3657445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_14-09-48_00103",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w04-91",
+     "kind": "other",
+     "where": "painted course or plain block wall",
+     "approxSizeM": [
+      4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "flat stripe, seams and roof edge"
+    }
+   ]
+  },
+  {
+   "tag": "w05-272",
+   "bearing": 272,
+   "lengthM": 14.8,
+   "centre": [
+    4.9509695,
+    52.3659285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00015",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w05-272",
+     "kind": "other",
+     "where": "painted course or plain block wall",
+     "approxSizeM": [
+      4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "flat stripe, seams and roof edge"
+    }
+   ]
+  },
+  {
+   "tag": "w06-91",
+   "bearing": 91,
+   "lengthM": 14.8,
+   "centre": [
+    4.951685,
+    52.3659195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00036",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w06-91",
+     "kind": "other",
+     "where": "painted course or plain block wall",
+     "approxSizeM": [
+      4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "flat stripe, seams and roof edge"
+    }
+   ]
+  },
+  {
+   "tag": "w07-2",
+   "bearing": 2,
+   "lengthM": 7.9,
+   "centre": [
+    4.950909,
+    52.365863
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00010",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w07-2",
+     "kind": "other",
+     "where": "painted course or plain block wall",
+     "approxSizeM": [
+      4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "flat stripe, seams and roof edge"
+    }
+   ]
+  },
+  {
+   "tag": "w08-1",
+   "bearing": 1,
+   "lengthM": 7.9,
+   "centre": [
+    4.951741,
+    52.3658525
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00031",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "courses-w08-1",
+     "kind": "other",
+     "where": "painted course or plain block wall",
+     "approxSizeM": [
+      4,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_14-09-48_00083",
+     "how": "flat stripe, seams and roof edge"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

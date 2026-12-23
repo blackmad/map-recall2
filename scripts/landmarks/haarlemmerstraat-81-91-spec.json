@@ -1,0 +1,38 @@
+{
+ "id": "haarlemmerstraat-81-91",
+ "name": "Haarlemmerstraat 81-91",
+ "heightMetres": 17.9,
+ "galleryView": {
+  "yawDeg": 24,
+  "pitchDeg": 10
+ },
+ "bagYear": 1733,
+ "surveyedSource": "BAG pand 0363100012168425 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012168425 Haarlemmerstraat 81; 0363100012180016 Haarlemmerstraat 83; 0363100012180015 Haarlemmerstraat 85; 0363100012180014 Haarlemmerstraat 87; 0363100012180013 Haarlemmerstraat 89; 0363100012180012 Haarlemmerstraat 91 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#7a6055",
+  "ochre": "#d3b480",
+  "sandstone": "#b9ac97",
+  "blue": "#55444a",
+  "greyBrick": "#93796a",
+  "pink": "#5f4e47",
+  "red": "#94705c",
+  "bronze": "#8a6b5c",
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#5a4a45",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 81-91",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

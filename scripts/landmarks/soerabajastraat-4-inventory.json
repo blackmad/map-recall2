@@ -1,0 +1,372 @@
+{
+ "schemaVersion": 1,
+ "id": "soerabajastraat-4",
+ "pand": "0363100012108575",
+ "brief": "scripts/landmarks/soerabajastraat-4-brief.md",
+ "signature": [
+  "gallery",
+  "bays-w",
+  "loggias-w",
+  "board",
+  "corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-78",
+   "bearing": 78,
+   "lengthM": 44.36,
+   "centre": [
+    4.94073,
+    52.3614
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_09-39-19_00093",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "gallery",
+     "kind": "other",
+     "where": "white concrete gallery 1.45 m before the wall, a gap in its parapet every few metres",
+     "approxSizeM": [
+      44,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00093",
+     "how": "gallery()"
+    },
+    {
+     "id": "bays-e",
+     "kind": "window-shape",
+     "where": "three splayed bay windows of two floors",
+     "approxSizeM": [
+      2.25,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00093",
+     "how": "bay()"
+    },
+    {
+     "id": "loggias-e",
+     "kind": "other",
+     "where": "balconies before white recesses",
+     "approxSizeM": [
+      2.9,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00089",
+     "how": "loggia()"
+    },
+    {
+     "id": "stairs-e",
+     "kind": "window-shape",
+     "where": "square stair windows of four panes between the floors",
+     "approxSizeM": [
+      1.05,
+      1.08
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00093",
+     "how": "stairs()"
+    },
+    {
+     "id": "board",
+     "kind": "lettering",
+     "where": "Lidl disc on a blue board, one flat and one square to the wall",
+     "approxSizeM": [
+      1.2,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00089",
+     "how": "board() and flag(), the logo"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "sliding doors under the flat board",
+     "approxSizeM": [
+      4.2,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00089",
+     "how": "live bay"
+    },
+    {
+     "id": "film-e",
+     "kind": "other",
+     "where": "stock room windows with dark film",
+     "approxSizeM": [
+      16,
+      2.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00093",
+     "how": "film()"
+    },
+    {
+     "id": "pillars",
+     "kind": "other",
+     "where": "white pillars with a dark band",
+     "approxSizeM": [
+      0.42,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00093",
+     "how": "pillar()"
+    },
+    {
+     "id": "fruit-e",
+     "kind": "other",
+     "where": "large print of fruit over one window",
+     "approxSizeM": [
+      4.8,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00089",
+     "how": "fruit(), discs of colour"
+    },
+    {
+     "id": "bikes",
+     "kind": "other",
+     "where": "parked bicycles, scooters and bins",
+     "approxSizeM": [
+      20,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-26_09-39-19_00089",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every day"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-348",
+   "bearing": 348,
+   "lengthM": 46.95,
+   "centre": [
+    4.94032,
+    52.36155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_09-39-19_00086",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays-n",
+     "kind": "window-shape",
+     "where": "splayed bay windows up to the roof, some with a hoisting beam",
+     "approxSizeM": [
+      2.2,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00086",
+     "how": "bay()"
+    },
+    {
+     "id": "corner-n",
+     "kind": "window-shape",
+     "where": "narrow windows that turn the corner",
+     "approxSizeM": [
+      0.65,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00086",
+     "how": "win()"
+    },
+    {
+     "id": "flag-n",
+     "kind": "lettering",
+     "where": "Lidl board square to the wall",
+     "approxSizeM": [
+      1.15,
+      1.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00086",
+     "how": "flag()"
+    },
+    {
+     "id": "windows-n",
+     "kind": "window-shape",
+     "where": "white framed windows of two lights and narrow ones under pale lintels",
+     "approxSizeM": [
+      1.8,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00078",
+     "how": "win()"
+    },
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "rounded gallery over a glazed corner with a round column",
+     "approxSizeM": [
+      6,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00182",
+     "how": "galleryPath(), west()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-258",
+   "bearing": 258,
+   "lengthM": 49.16,
+   "centre": [
+    4.94006,
+    52.36128
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_09-39-19_00176",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays-w",
+     "kind": "window-shape",
+     "where": "two bay windows of three floors",
+     "approxSizeM": [
+      2.3,
+      9.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00176",
+     "how": "bay()"
+    },
+    {
+     "id": "loggias-w",
+     "kind": "other",
+     "where": "three stacks of balconies with upright white bars",
+     "approxSizeM": [
+      2.15,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00176",
+     "how": "loggia()"
+    },
+    {
+     "id": "fruit-w",
+     "kind": "other",
+     "where": "prints of fruit and vegetables over sixteen windows",
+     "approxSizeM": [
+      22,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00176",
+     "how": "fruit(), discs of colour"
+    },
+    {
+     "id": "shop-w",
+     "kind": "other",
+     "where": "clear shop windows in dark steel",
+     "approxSizeM": [
+      16,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00176",
+     "how": "live bays"
+    },
+    {
+     "id": "terrace-hole",
+     "kind": "other",
+     "where": "open window to the roof terrace",
+     "approxSizeM": [
+      1.25,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00176",
+     "how": "west()"
+    },
+    {
+     "id": "passage",
+     "kind": "other",
+     "where": "painted wall in the passage to the court",
+     "approxSizeM": [
+      4,
+      2.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-26_09-39-19_00169",
+     "skip": {
+      "reason": "temporary",
+      "note": "a mural by the neighbours"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-168",
+   "bearing": 168,
+   "lengthM": 16.95,
+   "centre": [
+    4.94069,
+    52.36114
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_09-39-19_00098",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "low-part",
+     "kind": "other",
+     "where": "low buff brick part with a white upper edge and a double steel door",
+     "approxSizeM": [
+      17,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00098",
+     "how": "south()"
+    },
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "blank south gable with two balconies at the back",
+     "approxSizeM": [
+      12,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_09-39-19_00098",
+     "how": "south()"
+    },
+    {
+     "id": "screen",
+     "kind": "other",
+     "where": "navy steel screen on the gallery end",
+     "approxSizeM": [
+      1,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-26_09-39-19_00098",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin mesh"
+     }
+    }
+   ]
+  }
+ ]
+}

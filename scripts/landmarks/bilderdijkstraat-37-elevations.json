@@ -1,0 +1,28 @@
+{
+ "id": "bilderdijkstraat-37",
+ "countedBy": "builder, 2026-12-23, from Gemeente Amsterdam panoramas recording_2025-07-31_10-53-44_00556 to 562 (2025-07-31) and TMX7316010203-002921_pano_0014_000071 and neighbours (2023-01-10); not a blind count",
+ "facades": [
+  {
+   "name": "Bilderdijkstraat, south part (first floor)",
+   "bearing": 270,
+   "photo": "recording_2025-07-31_10-53-44_00559 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    4.45,
+    6.7
+   ],
+   "rows": [
+    13
+   ],
+   "columns": 13,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "First floor of the straight southern 26 m.",
+   "alongM": [
+    37.75,
+    65.9
+   ]
+  }
+ ]
+}

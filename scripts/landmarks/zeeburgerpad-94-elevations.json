@@ -1,0 +1,49 @@
+{
+ "id": "zeeburgerpad-94",
+ "countedBy": "builder, 2026-12-22, from Gemeente Amsterdam panorama TMX7316010203-001983_pano_0001_000279 (2021-01-26); not a blind count",
+ "facades": [
+  {
+   "name": "Water side (upper floor, main windows)",
+   "bearing": 0,
+   "photo": "TMX7316010203-001983_pano_0001_000279, laid flat on the BAG outline",
+   "heightM": [
+    6.2,
+    7.7
+   ],
+   "rows": [
+    3
+   ],
+   "columns": 3,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-001983_pano_0001_000279: three windows, each a wide pane, a narrow light and a wide pane",
+     "openings": [
+      {
+       "kind": "window",
+       "w": 4.55
+      },
+      {
+       "kind": "window",
+       "w": 4.6
+      },
+      {
+       "kind": "window",
+       "w": 4.0
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "The main windows of the upper floor. The strip of 0.4 m high lights over them, on the same axes, is too thin for the counter and is left out; the lower floor has two of the three windows.",
+   "alongM": [
+    0,
+    19.2
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "prins-hendrikkade-138-141",
+ "name": "Prins Hendrikkade 138-141",
+ "heightMetres": 20.6,
+ "galleryView": {
+  "yawDeg": 47,
+  "pitchDeg": 10
+ },
+ "bagYear": 1675,
+ "surveyedSource": "BAG pand 0363100012181951 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012181951 Prins Hendrikkade 138-139; 0363100012181933 Prins Hendrikkade 140; 0363100012570894 Prins Hendrikkade 141 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "white": "#d6cba8",
+  "blue": "#44464c",
+  "ochre": "#6f635a",
+  "greyBrick": "#62574e",
+  "pink": "#875b4b",
+  "stone": "#ebe7dc",
+  "concrete": "#878d8f",
+  "frame": "#ece9e0",
+  "dark": "#2a2b2a",
+  "slate": "#5a5d5a",
+  "glass": "#54666f",
+  "iron": "#2c2f30"
+ },
+ "attribution": {
+  "title": "Prins Hendrikkade 138-141",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  132
+ ]
+}

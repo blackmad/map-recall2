@@ -1,0 +1,41 @@
+{
+ "id": "kalkmarkt-1-6",
+ "name": "Kalkmarkt 1-6",
+ "heightMetres": 18.4,
+ "galleryView": {
+  "yawDeg": 144,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012182748 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012182748 Kalkmarkt 6; 0363100012182828 Kalkmarkt 5; 0363100012182746 Kalkmarkt 4; 0363100012182747 Kalkmarkt 3; 0363100012182827 Kalkmarkt 2; 0363100012182752 Kalkmarkt 1 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#76493b",
+  "bronze": "#69483d",
+  "greyBrick": "#382921",
+  "brick": "#5f4638",
+  "pink": "#613f33",
+  "ochre": "#e6dfc6",
+  "green": "#1f2a28"
+ },
+ "attribution": {
+  "title": "Kalkmarkt 1-6",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  234,
+  4,
+  48
+ ]
+}

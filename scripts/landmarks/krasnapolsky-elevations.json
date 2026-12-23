@@ -31,8 +31,173 @@
       "bearing": 309,
       "photo": "artifacts/landmark-lanes/krasnapolsky/ref-dam-front-zoom2.jpg",
       "rows": [
-        null,
         1,
+        3,
+        3,
+        3,
+        1
+      ],
+      "columns": 3,
+      "symmetric": false,
+      "gables": 0,
+      "countedBy": "rebuild 2026-12-22, from the panoramas named in mixedRows",
+      "alongM": [
+        77.5,
+        81.9
+      ],
+      "heightM": [
+        0.8,
+        21
+      ],
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-03_03-29-47_02596 and _02590 (2025): one wide glass entrance under the vaulted canopy, below the group of three",
+          "openings": [
+            {
+              "kind": "entrance-doors",
+              "w": 3.6
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-03_03-29-47_02596 and _02590 (2025): one wide balcony window under the eave takes the width of the three narrow windows below",
+          "openings": [
+            {
+              "kind": "attic-window",
+              "w": 4.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Warmoesstraat, shop building at the alley (north-west)",
+      "bearing": 313,
+      "photo": "recording_2025-07-03_03-29-47_02655",
+      "rows": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "columns": 4,
+      "symmetric": false,
+      "gables": 0,
+      "countedBy": "rebuild 2026-12-22, from the panorama named in photo",
+      "alongM": [
+        2.9,
+        17.2
+      ],
+      "heightM": [
+        0,
+        16
+      ]
+    },
+    {
+      "name": "Warmoesstraat, White Room front, upper floors (north-west)",
+      "bearing": 313,
+      "photo": "recording_2025-07-03_03-29-47_02660",
+      "rows": [
+        6,
+        8,
+        6
+      ],
+      "columns": 6,
+      "symmetric": false,
+      "gables": 0,
+      "countedBy": "rebuild 2026-12-22, from the panorama named in photo",
+      "alongM": [
+        21.1,
+        39.2
+      ],
+      "heightM": [
+        6,
+        17.2
+      ],
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-03_03-29-47_02658 to _02662 (2025): the two balcony doors over the entrances are taller and wider than the four pedimented windows between them",
+          "openings": [
+            {
+              "kind": "balcony-door",
+              "w": 1.3
+            },
+            {
+              "kind": "pedimented-window",
+              "w": 1.15
+            },
+            {
+              "kind": "pedimented-window",
+              "w": 1.15
+            },
+            {
+              "kind": "pedimented-window",
+              "w": 1.15
+            },
+            {
+              "kind": "pedimented-window",
+              "w": 1.15
+            },
+            {
+              "kind": "balcony-door",
+              "w": 1.3
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-03_03-29-47_02658 to _02662 (2025): a pair of narrow windows over each entrance, four single windows between",
+          "openings": [
+            {
+              "kind": "paired-window",
+              "w": 0.8
+            },
+            {
+              "kind": "paired-window",
+              "w": 0.8
+            },
+            {
+              "kind": "single-window",
+              "w": 1.15
+            },
+            {
+              "kind": "single-window",
+              "w": 1.15
+            },
+            {
+              "kind": "single-window",
+              "w": 1.15
+            },
+            {
+              "kind": "single-window",
+              "w": 1.15
+            },
+            {
+              "kind": "paired-window",
+              "w": 0.8
+            },
+            {
+              "kind": "paired-window",
+              "w": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Warmoesstraat, dark-brown brick wing (north-west)",
+      "bearing": 313,
+      "photo": "recording_2025-07-03_03-29-47_02664",
+      "rows": [
+        3,
+        3,
         3,
         3,
         3
@@ -40,37 +205,38 @@
       "columns": 3,
       "symmetric": false,
       "gables": 0,
-      "countedBy": "blind haiku counter 2026-10-11",
+      "countedBy": "rebuild 2026-12-22, from the panorama named in photo",
       "alongM": [
-        77.5,
-        81.6
+        40.7,
+        50.2
       ],
       "heightM": [
-        1.5,
-        21
+        0.5,
+        19
       ]
     },
     {
-      "name": "Dam modern wing (north-west)",
-      "bearing": 314,
-      "photo": "artifacts/landmark-lanes/krasnapolsky/ref-dam-ne.jpg",
+      "name": "Dam, dark-brown brick house over tall shop windows (north-west)",
+      "bearing": 313,
+      "photo": "recording_2025-07-03_03-29-47_02590",
       "rows": [
-        4,
-        5,
-        4,
-        3
+        2,
+        2,
+        2,
+        2,
+        2
       ],
-      "columns": 5,
+      "columns": 2,
       "symmetric": false,
       "gables": 0,
-      "countedBy": "blind haiku counter 2026-10-11",
+      "countedBy": "rebuild 2026-12-22, from the panorama named in photo",
       "alongM": [
-        34.5,
-        52.0
+        50.4,
+        57.9
       ],
       "heightM": [
-        0,
-        13
+        0.5,
+        19
       ]
     }
   ]

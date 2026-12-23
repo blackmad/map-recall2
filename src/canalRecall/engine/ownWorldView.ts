@@ -17,7 +17,7 @@
 // labels, landmarks, trees: steps 4–5, lane L5).
 
 import { pageLoadsEarly } from '../earlyLoad.js';
-import { DEFAULT_CENTRE, headingCentre, linkedStart } from './startCentre.js';
+import { DEFAULT_CENTRE, headingCentre, isDefaultCentre, linkedStart } from './startCentre.js';
 import { frontPointsOf } from '../ownGround/shopBase.js';
 import { framePhases } from './framePhases';
 import { hitchBegin, hitchEnd, hitchRecorder, PH } from './hitchRecorder';
@@ -973,7 +973,9 @@ export class OwnWorldView implements WorldViewOracles {
         repaint: () => this.host.triggerRepaint(),
         setBasemapGroundHidden: () => { /* no basemap */ },
         // The start neighbourhood builds during the hold (ownGround/groundPrefetch.ts, R5-A #260).
-        startView: () => { const c = this.cameraMap.camera; return { lngLat: [c.lng, c.lat], zoom: c.zoom, pitch: c.pitch }; },
+        // Not while the camera still waits at the default centre: that built Rembrandtplein for a ride elsewhere, one worker's
+        // first 10 to 20 s, beside the ride's own streets (load lab, 2026-12-23).
+        startView: () => { const c = this.cameraMap.camera; return isDefaultCentre(c.lng, c.lat) ? null : { lngLat: [c.lng, c.lat], zoom: c.zoom, pitch: c.pitch }; },
         // Under the loading screen: cells install without the dissolve, several a frame (startHold.ts, `?startHoldFrames=0` off).
         covered: () => this.startHoldFramesOn && W().canalRecallGame?.state === LOADING_STATE,
       }, { workerUrl: new URL(OWN_GROUND_WORKER, W().location.href).href, ...budget });

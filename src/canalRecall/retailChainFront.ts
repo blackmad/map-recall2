@@ -247,8 +247,8 @@ export const VINYL_WORD = { share: 0.42, maxM: 0.2, minM: 0.035, padM: 0.04 } as
 
 const byWord = new Map<string, string>();
 for (const k of Object.keys(CHAIN_FRONTS)) { const c = RETAIL_CHAINS[k]; if (c) byWord.set(c.word.toLowerCase(), k); }
-/** A chain blanked to an unlettered window: its word '' and the chain front it keeps. */
-export function blankChain<C extends { word: string; style?: string }>(c: C, template?: string): C { const style = chainFrontKey({ chain: c, ...(template ? { template } : {}) }); return { ...c, word: '', ...(style ? { style } : {}) }; }
+/** A chain blanked to an unlettered window: its word '', the chain front it keeps, and `shop`, the word its room is still chosen by (a sports shop's other windows showed dresses). */
+export function blankChain<C extends { word: string; style?: string; shop?: string }>(c: C, template?: string): C { const style = chainFrontKey({ chain: c, ...(template ? { template } : {}) }); return { ...c, word: '', ...(c.word ? { shop: c.word } : {}), ...(style ? { style } : {}) }; }
 /** The chain front a game front draws: by its brand key, its chain template (ah, kruidvat, ...) or its chain's word. */
 export function chainFrontKey(input: { brand?: string; template?: string; chain?: { word: string; style?: string } }): string | undefined {
   if (input.brand && CHAIN_FRONTS[input.brand]) return input.brand;

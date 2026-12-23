@@ -16,10 +16,13 @@ import { FOOD } from './trades/food.js';
 import { GIFTS } from './trades/gifts.js';
 import { GROCER } from './trades/grocer.js';
 import { HOME } from './trades/home.js';
+import { LARDER } from './trades/larder.js';
 import { OFFICE } from './trades/office.js';
 import { RESTAURANT } from './trades/restaurant.js';
 import { SALON } from './trades/salon.js';
 import { SHOW } from './trades/show.js';
+import { SMOKE } from './trades/smoke.js';
+import { STUDIO } from './trades/studio.js';
 import { TAKEAWAY } from './trades/takeaway.js';
 import { WHEELS } from './trades/wheels.js';
 import { board, BLACK, CHROME, croissant, cup, DARK, heap, hung, mannequin, muffin, pair, pendant, plant, plinth, stack, sweetJar, swirl, trousers, WHITE, type ShoeKind } from './pieces.js';
@@ -222,6 +225,6 @@ const MODULES_LIST: Module[] = [
   { id: 'any-track', trade: 'any', w: 1.4, d: 0.2, h: 0.24, at: 'hang', build: lod => { const m = new KitMesh(lod); m.box(-0.7, 0.7, -0.015, 0.015, -0.03, 0, DARK, { skip: '+z' }); for (const x of [-0.45, 0, 0.45]) { m.tube([[x, 0, -0.03], [x, -0.01, -0.09]], 0.008, DARK, { seg: 4 }); m.tube([[x, 0.05, -0.08], [x, -0.05, -0.17]], [0.032, 0.045], DARK, { caps: true }); m.ball(x, -0.052, -0.172, 0.036, GLOW, { sy: 0.6, sz: 0.6 }); } return m; } },
   { id: 'any-pendant', trade: 'any', w: 0.5, d: 0.5, h: 0.5, at: 'hang', build: lod => pendant(lod, 0.42, 0.17, ACC) },
 ];
-export const MODULES: readonly Module[] = [...MODULES_LIST, ...RESTAURANT, ...CUISINE, ...BAR, ...FASHION, ...WEAR, ...DEPT, ...BREW, ...SALON, ...OFFICE, ...FOOD, ...GROCER, ...TAKEAWAY, ...GIFTS, ...HOME, ...SHOW, ...WHEELS, ...CARE];
+export const MODULES: readonly Module[] = [...MODULES_LIST, ...RESTAURANT, ...CUISINE, ...BAR, ...FASHION, ...WEAR, ...DEPT, ...BREW, ...LARDER, ...SMOKE, ...STUDIO, ...SALON, ...OFFICE, ...FOOD, ...GROCER, ...TAKEAWAY, ...GIFTS, ...HOME, ...SHOW, ...WHEELS, ...CARE];
 export const moduleOf = (id: string): Module => { const m = MODULES.find(x => x.id === id); if (!m) throw new Error(`room kit: no module ${id}`); return m; };
 export { ALL as GOODS_PAINTS };

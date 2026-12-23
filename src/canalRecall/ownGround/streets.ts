@@ -17,6 +17,7 @@
 //   - nothing draws a disc over a junction any more (the round fills pooled
 //     into red and grey blobs).
 
+import { isDarkLane } from './darkLanes.js';
 import { surveyedCarriageMesh } from './surveySurface.js';
 import { crossSection, type BgtWidthDm, type Band, type CrossSection, type OsmWay, type Surface } from './osmGround.js';
 import { cutIntervals, disc, drapeTriangles, edgeWall, emptyMesh, endCap, pointAt, ribbon, stations, triangleCount, type MeshArrays } from './drape.js';
@@ -709,6 +710,7 @@ export const LANE_CYCLE_CLEAR_M = 2;
  */
 function laneRibbon(m: MeshArrays, w: LocalWay, band: Band, road: [number, number][], bgt: RoadsOption, height: HeightFn, step: number): number {
   const index = bgt.index, bridge = isBridgeWay(w), side = band.offset > 0 ? 1 : -1;
+  if (isDarkLane(w.tags, side === 1 ? 'left' : 'right')) return 0;
   const runs = bgt.evidence ? (bgt.evidence.lanes.get(w.id) ?? []).filter(r => r.side === side).map(r => [r.s0, r.s1] as [number, number]) : null;
   if (runs && !runs.length) return 0;
   const reach = band.width / 2 + LANE_CYCLE_CLEAR_M;

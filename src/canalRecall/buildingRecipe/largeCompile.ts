@@ -22,7 +22,7 @@ import {drawFalseFront, drawSignBoards} from '../blockBuilding/signBoards.ts';
 import {drawTerraces, drawWallLights} from '../blockBuilding/wallFeatures.ts';
 import {fitsPanel, pointInRing, rectPoly, type Panel} from '../blockBuilding/panels.ts';
 import type {BuildingFacts} from './facts.ts';
-import type {LargeBuildingIntent, RoofMaterial} from './intent.ts';
+import {OTHER_LIKE_FRONTS, type LargeBuildingIntent, type RoofMaterial} from './intent.ts';
 import {ROOF_COLOURS} from './fit.ts';
 import {FLAT_ROOF_TONES} from '../look/palette.ts';
 import {isPartyPanel} from './otherWalls.ts';
@@ -453,6 +453,9 @@ export function largeMeshToGroup(mesh: MeshBuilder, recipe: LargeBuildingRecipe)
     if (measuredTint || (slot && measured.has(slot))) m.material.userData = {tintSource: 'measured'};
     // `otherWalls: 'window-grid'`: the exporter writes `windowGrid` and the city look paints windows on this wall
     if (slot === WINDOW_GRID_WALL_SLOT) m.material.userData = {...m.material.userData, windowGrid: true};
+    // a courtyard wall of `like-fronts`: the painted grid with the front's own window size and frame
+    const own = slot ? recipe.gridSlots?.[slot] : undefined;
+    if (own) m.material.userData = {...m.material.userData, windowGrid: true, windowGridW: own.w, windowGridH: own.h, windowGridFrame: own.frame};
     group.add(m);
   };
   for (const [slot, s] of [...mesh.slots].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
@@ -536,7 +539,8 @@ export function compileLargeBuilding(intent: LargeBuildingIntent, inputFacts: Bu
     recessM: recipe.recessM,
     sealSlivers: true,
     closedBoxes: true,
-    closedBands: !!intent.closedBands,
+    // `like-fronts` turns string courses round corners, onto walls that stand a little out of plane: their ends are closed too
+    closedBands: !!intent.closedBands || intent.otherWalls === OTHER_LIKE_FRONTS,
     ...(intent.layeredKit !== false ? {layered: true} : {}),
     ...(hooks.barOffsetM !== undefined ? {barOffsetM: hooks.barOffsetM} : {}),
     ...(hooks.glassBackM !== undefined ? {glassBackM: hooks.glassBackM} : {}),

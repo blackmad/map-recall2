@@ -1480,6 +1480,21 @@ test('trimToWall: a door or window a few centimetres out of its wall is trimmed,
   near(trimToWall([0.1, 2.3], 1.4, 13), [0.1, 2.3]);
   near(trimToWall([9.3, 10.8], 0, 10), [9.3, 10.8]);
 });
+
+import {isEntrance, isStoopDoor, turnedFront} from './hand-block-kit';
+test('turnedFront: a front written right to left is read along its walls, its `s` kept', () => {
+  // Kloveniersburgwal 67: written from its right end to its left, facing the canal
+  const front = {tag: 'w07-300', a: [-20.22, 8.75], b: [-17.32, 3.73], n: [-0.866, -0.5], segs: []} as unknown as Front;
+  const turned = turnedFront(front);
+  assert.deepEqual([turned.a, turned.b, turned.n], [front.b, front.a, front.n]);
+  assert.equal(turnedFront(turned), turned, 'the right way round: untouched');
+});
+test('isStoopDoor: a dark opening on a stoop is a door, a tall window beside it is not', () => {
+  const door = {y: [2, 5.25] as [number, number], w: 1.1, o: {back: 'dark' as const}};
+  assert.ok(!isEntrance(door) && isStoopDoor(door), 'the door of singel-20-34, w05-123, stands on its stoop');
+  assert.ok(!isStoopDoor({...door, o: {}}), 'a tall window beside it is no door');
+});
+
 test('houseShells hip: the ridge stops short of the hipped end, whose wall ends level at the eaves; absent unchanged', async () => {
   const {houseShells} = await import('./canal-ensemble-kit');
   const c = [[0, 0], [10, 0], [10, 12], [0, 12]];

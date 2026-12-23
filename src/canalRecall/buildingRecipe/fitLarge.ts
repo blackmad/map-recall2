@@ -16,13 +16,14 @@ import {fitJulietRails, fitWindowHeads} from '../blockBuilding/windowTrim.ts';
 import {ROOF_COLOURS} from './fit.ts';
 import type {BuildingFacts} from './facts.ts';
 import {resolveOtherWalls} from './otherWalls.ts';
-import {swatch, type LargeBuildingIntent, type LargeWallIntent, type RoofMaterial} from './intent.ts';
+import {LIKE_MIN_WIDTH_M, likeFrontsIntent, photographed, type PaintedWindow} from './likeFronts.ts';
+import {OTHER_LIKE_FRONTS, OTHER_WINDOW_GRID, swatch, type LargeBuildingIntent, type LargeWallIntent, type RoofMaterial} from './intent.ts';
 import {buildHost, insidePanel, pointInRing, type Panel} from '../blockBuilding/panels.ts';
 import {MeshBuilder} from '../blockBuilding/mesh.ts';
 import type {P3, SurfaceSet} from '../blockBuilding/types.ts';
 import type {BlockSpec, System} from '../blockBuilding/spec.ts';
 import {ARCADE_PROPORTIONS, DEFAULT_PITCH_M, largeSystem, LOGGIA, LOGGIA_BAND, PLINTH, SOUTERRAIN, type ArcadeFit, type LargeGround, type LargeSystemName} from '../blockBuilding/systems.ts';
-import {panelRuns, runBayAxes} from '../blockBuilding/curve.ts';
+import {panelRuns, runBayAxes, runLights} from '../blockBuilding/curve.ts';
 import type {Lantern} from '../blockBuilding/components.ts';
 import {MESH_SCREEN} from '../blockBuilding/components.ts';
 import {CLADDING, PANEL_ROW_M, claddingHeights, type CladdingFit} from '../blockBuilding/cladding.ts';
@@ -72,6 +73,8 @@ export const RENDER_WHITE = '#f1eee6';
 
 export interface PlantBox { centre: [number, number]; baseY: number; size: [number, number, number]; angleRad: number; kind: 'lift-overrun' | 'plant' }
 export interface LargeGroupFit {
+  /** a wall group `otherWalls: 'like-fronts'` added (likeFronts.ts), not one the intent describes */
+  likeFront?: true;
   index: number; system: LargeSystemName; specSystem: string;
   panels: number[]; surfaces: number[]; mainPanel: number | null; bearingDeg: number | null;
   widthM: number; eavesM: number; flatTop: boolean; storeys: number; storeyHeightsM: number[]; lines: number[];
@@ -164,6 +167,8 @@ export interface LargeHouseFit {
   localBays?: true;
 }
 export interface LargeBuildingRecipe {
+  /** the painted window of a courtyard wall's slot (likeFronts.ts `courtyardWalls`) */
+  gridSlots?: Record<string, PaintedWindow & {frame: string}>;
   id: string; pandId: string; anchorRD: [number, number]; set: SurfaceSet; spec: BlockSpec;
   /** group index per panel (`-1` = otherWalls) */
   panelGroup: number[];
@@ -193,6 +198,8 @@ export interface LargeFitReport {
   warnings: string[];
   /** only with `shellRepair` / `footprint: "bag"` (shellRepair.ts) */
   shellRepair?: ShellRepairReport;
+  /** only with `otherWalls: 'like-fronts'`: how many walls repeat a described front */
+  likeFronts?: number;
   /** only with `roof.levelRooftop` (roofLevel.ts) */
   roofLevel?: RoofLevelReport;
   /** only with `roof.tidy` (roofTidy.ts) */
@@ -370,26 +377,45 @@ export function shellOfWalls(walls: readonly {surface?: number}[]): number[] {
   return out;
 }
 
-/** The facts the fit works on: the shell-repaired facts when the intent opts in (shellRepair.ts), else the input. */
-export function largeShellFacts(intent: LargeBuildingIntent, facts: BuildingFacts): {facts: BuildingFacts; shell?: ShellRepairReport; roofLevel?: RoofLevelReport; roofTidy?: RoofTidyReport} {
+/**
+ * The facts the fit works on: the shell-repaired facts when the intent opts in (shellRepair.ts), else the input.
+ * `described`: how many of the walls a photo describes (`like-fronts` adds copies after them); only those pin the roof.
+ */
+export function largeShellFacts(intent: LargeBuildingIntent, facts: BuildingFacts, described = intent.walls.length): {facts: BuildingFacts; shell?: ShellRepairReport; roofLevel?: RoofLevelReport; roofTidy?: RoofTidyReport} {
   const shelled: {facts: BuildingFacts; shell?: ShellRepairReport} = !intent.shellRepair && (intent.footprint ?? 'lod22') === 'lod22' ? {facts}
     : (r => ({facts: r.facts, shell: r.report}))(prepareShell(facts, {repair: !!intent.shellRepair, footprint: intent.footprint ?? 'lod22', ...(intent.shellClose ? {close: true} : {})}));
+  const frontSurfaces = intent.walls.slice(0, described).flatMap(w => w.wallSurfaces);
   let out: {facts: BuildingFacts; shell?: ShellRepairReport; roofLevel?: RoofLevelReport; roofTidy?: RoofTidyReport} = shelled;
   if (intent.roof?.levelRooftop) {
     // roof.levelRooftop (roofLevel.ts): the rooftop above the photographed fronts becomes one flat level, after any shell repair
-    const levelled = levelRoofAbove(shelled.facts, rooftopLevel(shelled.facts, intent.walls.flatMap(w => w.wallSurfaces)));
+    const levelled = levelRoofAbove(shelled.facts, rooftopLevel(shelled.facts, frontSurfaces));
     out = {...shelled, facts: levelled.facts, roofLevel: levelled.report};
   }
   if (intent.roof?.tidy) {
     // roof.tidy (roofTidy.ts): level merge, sliver fold and spike clamp away from the photographed fronts
-    const tidy = tidyRoof(out.facts, {frontSurfaces: intent.walls.flatMap(w => w.wallSurfaces)});
+    const tidy = tidyRoof(out.facts, {frontSurfaces});
     out = {...out, facts: tidy.facts, roofTidy: tidy.report};
   }
   return out;
 }
 
-export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts): {recipe: LargeBuildingRecipe; report: LargeFitReport; facts: BuildingFacts} {
-  const {facts, shell, roofLevel, roofTidy} = largeShellFacts(intent, inputFacts);
+export interface LargeFit { recipe: LargeBuildingRecipe; report: LargeFitReport; facts: BuildingFacts; panels: Panel[] }
+
+export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts): LargeFit {
+  if (intent.otherWalls !== OTHER_LIKE_FRONTS) return fitLargeWalls(intent, inputFacts);
+  // `like-fronts` (likeFronts.ts): fit the described walls first, then once more with the free unlisted walls as groups of their own
+  const first = fitLargeWalls({...intent, otherWalls: OTHER_WINDOW_GRID}, inputFacts), {set, panelGroup, groups} = first.recipe;
+  const surfaces = set.walls.map(w => w.surface!), shellOf = new Set(surfaces).size < surfaces.length ? shellOfWalls(set.walls) : undefined;
+  const fronts = first.panels.map(p => ({panel: p, group: panelGroup[p.index], surfaces: p.walls.map(wi => surfaces[wi])}));
+  const {intent: described, added, painted} = likeFrontsIntent(intent, fronts, groups, shellOf && (i => shellOf[first.panels[i].walls[0]]), p => photographed(p, inputFacts.photoWindows ?? [], first.recipe.anchorRD));
+  const {recipe, report, facts, panels} = fitLargeWalls(described, inputFacts, intent.walls.length), like = recipe.groups.slice(intent.walls.length);
+  for (const g of like) g.likeFront = true;
+  const grids = like.flatMap(g => { const w = painted.get(g.index); return w ? [[g.slots.wall, {...w, frame: recipe.spec.palette[g.slots.frame]}] as const] : []; });
+  return {recipe: {...recipe, ...(grids.length ? {gridSlots: Object.fromEntries(grids)} : {})}, report: {...report, likeFronts: added.length}, facts, panels};
+}
+
+function fitLargeWalls(intent: LargeBuildingIntent, inputFacts: BuildingFacts, described = intent.walls.length): LargeFit {
+  const {facts, shell, roofLevel, roofTidy} = largeShellFacts(intent, inputFacts, described);
   const warnings: string[] = [];
   const {set, anchorRD} = largeSurfaceSet(facts, intent.groundClamp ? {groundClamp: true} : {});
   const known = new Set(set.walls.map(w => w.surface!));
@@ -676,12 +702,17 @@ export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts)
       const sys = systems[specSystem], ww = sys.typical.win?.w ?? 0.5, halfWin = (ww <= 1 ? ww * pitchM : ww) / 2;
       curve = [];
       for (const run of panelRuns(panels, p => panelGroup[p.index] === gi)) {
-        if (run.panels.length < 2) continue;
-        const nb = Math.max(1, Math.round(run.lengthM / pitchM)), axes = runBayAxes(panels, run, nb, halfWin, 0.12);
-        for (const [pi, centres] of axes) { const name = `${specSystem}c${pi}`; systems[name] = {...sys, minWidth: 0.5, bays: {first: 0, pitch: run.lengthM / nb, count: centres.length, centres}}; panelSystem[pi] = name; }
+        const copied = gi >= described && ww <= 1 && !intent.likeFronts?.plainBends, nb = Math.max(1, Math.round(run.lengthM / pitchM));
+        if (run.panels.length < 2 && !(copied && run.lengthM >= (intent.likeFronts?.minWidth ?? LIKE_MIN_WIDTH_M) && run.lengthM < sys.pitch * 0.6)) continue;
+        const axes = runBayAxes(panels, run, nb, halfWin, 0.12);
+        // a copied bend: over facets narrower than its windows they run in slim lights (runLights), one per facet
+        const lights = copied && [...axes.values()].reduce((n, c) => n + c.length, 0) < nb ? runLights(panels, run, nb, halfWin, pi => !axes.get(pi)!.length && panels[pi].uMax - panels[pi].uMin < 2 * halfWin + 0.24) : new Map<number, never>();
+        for (const [pi, {centre, widthM}] of lights) { const name = `${specSystem}c${pi}`; systems[name] = {...sys, minWidth: 0.4, bays: {first: 0, pitch: r3(widthM / ww), count: 1, centres: [centre]}}; panelSystem[pi] = name; }
+        for (const [pi, centres] of axes) { if (lights.has(pi)) continue; const name = `${specSystem}c${pi}`; systems[name] = {...sys, minWidth: 0.5, bays: {first: 0, pitch: run.lengthM / nb, count: centres.length, centres}}; panelSystem[pi] = name; }
         curve.push({panels: run.panels, lengthM: r3(run.lengthM), turnDeg: Math.round(run.turnDeg), bays: nb});
       }
-      if (!curve.length) warnings.push(`walls[${gi}].curve: no two panels of this group link end to end`);
+      // a copied bend (like-fronts) may end in single facets: nobody described it, so it is no mistake in the intent
+      if (!curve.length && gi < described) warnings.push(`walls[${gi}].curve: no two panels of this group link end to end`);
     }
     groups.push({index: gi, system: w.system, specSystem, panels: own.map(p => p.index), surfaces: [...w.wallSurfaces], mainPanel: main?.index ?? null, bearingDeg: main ? Math.round(bearingOfNormal(main.n)) : null,
       widthM: r3(widthM), eavesM: r3(eaves), flatTop, storeys: st.storeys, storeyHeightsM: st.heights, lines: st.lines, bays, pitchM: r3(pitchM), ground, cornice: !!w.cornice,
@@ -739,5 +770,5 @@ export function fitLarge(intent: LargeBuildingIntent, inputFacts: BuildingFacts)
     panels: panels.map(p => ({index: p.index, group: panelGroup[p.index], system: panelGroup[p.index] >= 0 ? groups[panelGroup[p.index]].system : otherName, widthM: r3(p.uMax - p.uMin), heightM: r3(p.vMax), bearingDeg: Math.round(bearingOfNormal(p.n)), surfaces: p.walls.map(wi => set.walls[wi].surface!)})),
     unlistedSurfaces, warnings, ...(shell ? {shellRepair: shell} : {}), ...(roofLevel ? {roofLevel} : {}), ...(roofTidy ? {roofTidy} : {}),
   };
-  return {recipe, report, facts};
+  return {recipe, report, facts, panels};
 }

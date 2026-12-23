@@ -33,7 +33,6 @@
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
- "otherWalls": "window-grid",
  "palette": {
   "brick": "#4e535b",
   "frame": "#e2e2de",
@@ -41,11 +40,14 @@
   "door": "#35558c"
  },
  "roof": {
-  "material": "bitumen"
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "shellRepair": true,
  "closedBands": true,
- "budgetTriangles": 20000,
+ "budgetTriangles": 37000,
  "walls": [
   {
    "wallSurfaces": [
@@ -1252,8 +1254,76 @@
    ]
   }
  ],
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  6,
+  13,
+  14,
+  20,
+  21,
+  24,
+  26,
+  27,
+  30,
+  31,
+  33,
+  37,
+  40,
+  41,
+  42,
+  49,
+  50,
+  51,
+  52,
+  53,
+  56,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  65,
+  66,
+  67,
+  70,
+  71,
+  73,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  95,
+  96,
+  98,
+  99,
+  102,
+  103
+ ],
  "notes": [
   "Kit batch 8504 (lane kit-batch-8504-20261121, group 2). Groups: 0 the W segment N front (w06-353 2024-10-16), 1 the middle segment N front (w02-345 2025-09-26, a tree over the middle units), 2 the E segment N front (w01-352 2025-09-26, a willow over the left two units): units of about 5.6 m between white joints (accent strips), a triple window in the upper timber storey, two windows in the lower one, the glazed attic ribbon, a dark brick ground with one blue door per unit. Window positions are measured per unit and laid on a ~1.9 m bay grid with offsets.",
   "The three S fronts have no usable crop (w04-172 2025 79 % foliage, w04-172o 2022 58 % foliage, no 2024-2025 panorama for w03/w05) and stay in the window grid; the orange-framed glazed atrium at the E end is seen only at the edge of w01-352 and is not modelled."
- ]
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2
+  ],
+  "otherWalls": true
+ }
 }

@@ -2,7 +2,8 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {setSink, slab} from './nearbar-kit';
 import {frameAt, makeFrontKit, type Chord, type FrontKit} from './street-front-kit';
-import {centroidXZ, cutFrontWalls, insidePoly, lettering, profileAlong, tiledFront, TriSink, verticalLettering, wallFacingXZ, type XZ} from './venue-kit';
+import {centroidXZ, cutFrontWalls, insidePoly, lettering, profileAlong, tiledFront, TriSink, wallFacingXZ, type XZ} from './venue-kit';
+import {uprightLetters} from './upright-letters';
 import source from './crea-footprints.json' with {type: 'json'};
 
 /**
@@ -107,7 +108,7 @@ function middleBlock(c: Ctx) {
   K.archHead(T.at(ec, 1), ec, eTop - ew / 2, ew, ew / 2, 0.22, 0.13, 'stone');
   lettering(b, f, 'DIAMANTSLIJPERIJ', (e0 + e1) / 2, eTop + 0.3, 0.036, 0.025, 'dark', 0.1, 0.01);
   slab(b, f, e0 - 0.25, Y(4.0), 0.36, 1.5, 0.08, 'dark', 0.16);
-  verticalLettering(b, f, 'CREA', e0 - 0.25, Y(4.0) + 0.2, 0.04, 0.02, 'white', 0.24);
+  uprightLetters(b, f, 'CREA', e0 - 0.25, Y(4.0) + 0.2, 0.3, 1.05, 0.02, 'white', 0.24);
   // white cornice band at the top of the brick
   profileAlong(b, f, S2 + 0.04, S3 - 0.04, [[-0.6, M_TOP], [0.1, M_TOP], [0.1, M_TOP + 0.55], [0.22, M_TOP + 0.7], [0.22, M_CORNICE], [-0.6, M_CORNICE]], 'white');
   // the set-back glass storey on the 3DBAG roof line (o -3.2 at s 29.2 to o -1.7 at s 53.0), with mullions

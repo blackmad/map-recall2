@@ -1,0 +1,28 @@
+{
+ "id": "weteringschans-113",
+ "countedBy": "builder, 2026-12-23, from Gemeente Amsterdam panoramas b_20241203_1333_Track24_Sphere_00054 and neighbours; not a blind count",
+ "facades": [
+  {
+   "name": "Weteringschans, third floor",
+   "bearing": 218,
+   "photo": "b_20241203_1333_Track24_Sphere_00054 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    11.1,
+    13.7
+   ],
+   "rows": [
+    6
+   ],
+   "columns": 6,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "Six sash windows on the top floor under the cornice.",
+   "alongM": [
+    2.3,
+    14
+   ]
+  }
+ ]
+}

@@ -68,7 +68,7 @@
     "sill": 0.06
    },
    "palette": {
-    "brick": "#4a302b",
+    "brick": "#6e554c",
     "frame": "#4e4a46",
     "stone": "#8c8e8c"
    },
@@ -76,7 +76,8 @@
     "system",
     "baysPerStorey",
     "palette.brick",
-    "windowShape"
+    "windowShape",
+    "palette"
    ]
   },
   {
@@ -95,14 +96,15 @@
     "sill": 0.1
    },
    "palette": {
-    "brick": "#4a302b",
+    "brick": "#6e554c",
     "frame": "#4e4a46",
     "stone": "#8c8e8c"
    },
    "hand": [
     "system",
     "palette.brick",
-    "windowShape"
+    "windowShape",
+    "palette"
    ]
   },
   {
@@ -122,7 +124,7 @@
     "band": "brick"
    },
    "palette": {
-    "brick": "#5a4c46",
+    "brick": "#6e554c",
     "frame": "#e2e2dc",
     "stone": "#c8c4bc",
     "arch": "#a85c3e"
@@ -143,7 +145,8 @@
     "baysPerStorey",
     "windowShape",
     "palette.brick",
-    "palette.arch"
+    "palette.arch",
+    "palette"
    ]
   },
   {
@@ -165,7 +168,7 @@
     "band": "brick"
    },
    "palette": {
-    "brick": "#735c59",
+    "brick": "#6e554c",
     "frame": "#e2e2dc",
     "stone": "#d8d6cc",
     "arch": "#8a4c40"
@@ -180,18 +183,103 @@
     "system",
     "baysPerStorey",
     "windowShape",
-    "palette.arch"
+    "palette.arch",
+    "palette"
    ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  4,
+  6,
+  7,
+  8,
+  9,
+  11,
+  12,
+  13,
+  14,
+  20,
+  24,
+  29,
+  30,
+  32,
+  33,
+  36,
+  37,
+  38,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  63,
+  65,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  82,
+  83,
+  84,
+  87,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  101,
+  102,
+  103,
+  105,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  126
+ ],
  "roof": {
   "material": "slate",
   "flatHex": "#888b8f",
-  "pitchedHex": "#888b8f"
+  "pitchedHex": "#888b8f",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#5a4446",
+  "brick": "#6e554c",
   "frame": "#4a5660",
   "door": "#2a2a2a",
   "stone": "#c8b8a0"
@@ -205,7 +293,8 @@
    1,
    2,
    3
-  ]
+  ],
+  "otherWalls": true
  },
  "notes": [
   "Waagdragerhof 198 (BAG pand 0363100012118320, built 2004, 126 3DBAG wall surfaces, roof max 34.9 m): the Pakhuis Wilhelmina block, a long retained brick warehouse of two to three storeys with round-arched windows and orange brick arch bands, with a dark red brick tower block of eleven storeys with a glazed commercial ground standing behind and over it, with a grey-clad bridging volume at the top. Four walls are drawn from panoramas: the tower south front (w04-196, 2022-12-28), the tower west front (w03-286, 2025-06-16), the warehouse south front with five tall arched windows lettered PAK HUIS WIL HEL MINA (w05-196, 2025-06-16) and the warehouse north front (w01-16, 2022-09-06, a 100 m crop).",
@@ -220,6 +309,8 @@
   "Kit gap: the tower's light rendered band storeys (w03-286), paired small arches and hoist-door axes of the warehouse, spandrel panels, the dentil cornice, the PAKHUIS WILHELMINA lettering on the glass, the bridge volume and stepped tower top.",
   "Refit 2026-10-25 (issue #59): walls[0] French windows widened to 0.68 of the bay (photo glazing 0.55, model now 0.55; WARN, was FAIL), walls[1] to 0.65; walls[2] takes the sunlit warehouse brick #5a4c46 of w05-196 (the purple #735c59 was walls[3]`s; hue was -15 deg off) and the stacked white bars of the tall windows (PASS, was FAIL). walls[1] allowed as inferred: the wall hue 173 deg is the blue sky cast on w03-286 (raw #323a3d), and the storey glazing band is off only where the top storeys reflect sky (0.90) and on the two storeys of the light rendered band (0.45, a part-width band the kit cannot draw).",
   "roof.flatHex #888b8f: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5383: slot slate, rgb 156/156/156, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
-  "roof.pitchedHex #888b8f: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5383: slot slate, rgb 156/156/156, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
- ]
+  "roof.pitchedHex #888b8f: the PDOK orthophoto's reading of this pand (roof-facts 14/8416/5383: slot slate, rgb 156/156/156, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): red-brown brick."
+ ],
+ "budgetTriangles": 25000
 }

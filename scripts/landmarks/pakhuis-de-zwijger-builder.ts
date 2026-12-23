@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, planarPolygon} from './worship-shell';
-import {poly, setSink, slab, type Frame} from './nearbar-kit';
+import {letters, poly, setSink, slab, type Frame} from './nearbar-kit';
 import source from './pakhuis-de-zwijger-footprints.json';
 
 /**
@@ -130,7 +130,7 @@ export function buildPakhuisDeZwijger(_w: number, _d: number, b: BuildingTools &
     };
     tower(13.0, true); tower(23.75, false);
     // concrete DE ZWYGER lettering over the east end of the overhang, as on the original front
-    glyphs(b, f, 'DE ZWYGER', 28.6, HS + 0.32, 0.0, 0.1, 0.07, 'bronze');
+    letters(b, f, 'DE ZWYGER', 28.6, HS + 0.32, 0.0, 0.1, 0.07, 'bronze');
   }
 
   // ---- north face: five tall glazed strips (narrow, wide, narrow, wide, narrow) between brick piers ----
@@ -163,29 +163,3 @@ export function buildPakhuisDeZwijger(_w: number, _d: number, b: BuildingTools &
   setSink(0);
 }
 
-/** 5x7 capitals for the fascia lettering; rows merged into runs. Back face at `out`. */
-const GL: Record<string, string[]> = {
-  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  Z: ['11111', '00001', '00010', '00100', '01000', '10000', '11111'],
-  W: ['10001', '10001', '10001', '10101', '10101', '11011', '10001'],
-  Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
-  G: ['01110', '10001', '10000', '10111', '10001', '10001', '01110'],
-  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-};
-function glyphs(b: BuildingTools, f: Frame, text: string, t: number, y: number, out: number, px: number, d: number, colour: string) {
-  const total = ([...text].length * 6 - 1) * px; let u = t - total / 2;
-  for (const ch of text) {
-    const rows = GL[ch];
-    if (rows) for (let j = 0; j < 7; j++) {
-      const row = rows[j]; let k = 0;
-      while (k < 5) {
-        if (row[k] !== '1') { k++; continue; }
-        let e = k; while (e < 5 && row[e] === '1') e++;
-        slab(b, f, u + (k + e) / 2 * px, y + (6 - j) * px, (e - k) * px, px, d, colour, out);
-        k = e;
-      }
-    }
-    u += 6 * px;
-  }
-}

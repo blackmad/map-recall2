@@ -124,7 +124,7 @@ function julietAt(c: ExtraContext, s: ExtraSink, x: number, hw: number, z: numbe
 }
 function windowXs(c: ExtraContext): number[] {
   const xs = windowSpans(c, 0).map(w => w.x);
-  return xs.length ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
+  return xs.length || c.glassCells ? xs : Array.from({ length: c.layout.bays }, (_, i) => bayCentre(c.layout, i));
 }
 /**
  * Where a generated brick balcony hangs: before the upper window nearest the wall's middle, as wide as that window and a hand

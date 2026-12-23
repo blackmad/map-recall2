@@ -1,0 +1,39 @@
+{
+ "id": "oude-doelenstraat-2-20",
+ "name": "Oude Doelenstraat 2-20",
+ "heightMetres": 17.5,
+ "galleryView": {
+  "yawDeg": 30,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012178753 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "panden 0363100012178753 Oude Doelenstraat 2; 0363100012178754 Oude Doelenstraat 4; 0363100012178755 Oude Doelenstraat 6-8; 0363100012178824 Oude Doelenstraat 10; 0363100012178827 Oude Doelenstraat 12; 0363100012178829 Oude Doelenstraat 14; 0363100012178830 Oude Doelenstraat 16; 0363100012178826 Oude Doelenstraat 18; 0363100012178828 Oude Doelenstraat 20 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#e3dfd2",
+  "sandstone": "#d9cfb6",
+  "blue": "#3c3c42",
+  "greyBrick": "#403c3d",
+  "red": "#85594f",
+  "bronze": "#66524a",
+  "pink": "#54474f",
+  "gold": "#a97434",
+  "brick": "#8a5a22",
+  "green": "#b5272f"
+ },
+ "attribution": {
+  "title": "Oude Doelenstraat 2-20",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

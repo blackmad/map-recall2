@@ -6,10 +6,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as T from 'three';
 import {compileBuilding, resolveIntent} from './compile.ts';
+import {kitIntent} from './recipeFixtures.ts';
 import type {BuildingFacts} from './facts.ts';
 import {validateIntent, DIMINISHING_WINDOW_HEIGHTS} from './intent.ts';
 
-const raw = (id: string) => JSON.parse(fs.readFileSync(`scripts/building-recipes/houses/${id}/intent.json`, 'utf8'));
+const raw = kitIntent;
 const facts = (id: string): BuildingFacts => JSON.parse(fs.readFileSync(`scripts/building-recipes/houses/${id}/facts.json`, 'utf8'));
 const build = (id: string) => compileBuilding(resolveIntent(raw(id), raw), facts(id));
 const names = (g: T.Object3D) => { const out: string[] = []; g.traverse(o => { if (o instanceof T.Mesh) out.push(o.name); }); return out; };

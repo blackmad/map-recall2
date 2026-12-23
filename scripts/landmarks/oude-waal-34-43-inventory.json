@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "oude-waal-34-43",
+ "pand": "0363100012170381",
+ "brief": "scripts/landmarks/oude-waal-34-43-brief.md",
+ "signature": [
+  "claws",
+  "neck",
+  "twins",
+  "cap"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 14.2,
+   "centre": [
+    4.9053715,
+    52.372144
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_02060",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "claws",
+     "kind": "other",
+     "where": "42: black neck gable with carved cream claws",
+     "approxSizeM": [
+      15.4,
+      10.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "bellGable"
+    },
+    {
+     "id": "neck",
+     "kind": "other",
+     "where": "40: tall neck gable with white scrolls",
+     "approxSizeM": [
+      24.1,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "twins",
+     "kind": "other",
+     "where": "35-37: brown twin gables ending in chimneys, a round hole over each entrance",
+     "approxSizeM": [
+      45,
+      16.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "gableFace"
+    },
+    {
+     "id": "cap",
+     "kind": "other",
+     "where": "34: gable with hollow sides under a white pediment",
+     "approxSizeM": [
+      56.2,
+      15.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track13",
+     "how": "gableFace, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-145",
+   "bearing": 145,
+   "lengthM": 5.8,
+   "centre": [
+    4.9054145,
+    52.372086
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

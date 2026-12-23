@@ -97,6 +97,9 @@ test('the build: anchors for hand-built models with a placement, none for chunk 
   assert.ok(Math.abs((hand.a[1] - 52.37) / (bay.a[1] - 52.37) - 110_540 / MODEL_M_PER_DEG) < 1e-4);
   assert.ok(Math.abs((chunk.a[1] - hand.a[1]) * MODEL_M_PER_DEG - 0.234) < 0.01);
   assert.deepEqual(buildRetailBays([sc('chunk-face-x')], allow, catalogue, 'x').problems.length, 1, 'no anchor: refused, not misplaced');
+  // a single-house recipe model stands where the catalogue puts it (43 such models lost every bay when this was missing, 2026-12-23)
+  const houses = buildRetailBays([sc('ordinary-1')], { models: { 'ordinary-1': { mode: 'open', kind: 'shop-row', why: 't' } } }, new Map(), 'x', [], new Map(), new Map([['ordinary-1', [4.9, 52.37] as const]]));
+  assert.deepEqual(houses.problems, []); assert.deepEqual(houses.extract.bays[bay.pandId][0].a, hand.a);
 });
 
 test('a bay pand with no live tenant still takes its bays, so it draws the vacant shell, not a black void (note 9990deb9)', async () => {

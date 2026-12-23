@@ -4,6 +4,7 @@ import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, letters, poly, ringSlab, setSink, slab} from './nearbar-kit';
 import {roofPrism} from './roof-prism-kit';
 import {archFillOutline, frameAt, makeFrontKit, type Chord, type FrontKit, type Sec} from './street-front-kit';
+import {timberDoor} from './venue-kit';
 import source from './sameplace-footprints.json' with {type: 'json'};
 
 /**
@@ -25,7 +26,7 @@ import source from './sameplace-footprints.json' with {type: 'json'};
  * three street faces with mitred corners (roofs from the front, not 3DBAG), the flat roof behind it at the 3DBAG
  * 18.3 m, and the annex as its own prism under its 3DBAG roof.
  */
-type C = 'brick' | 'white' | 'frame' | 'glass' | 'dark' | 'slate' | 'stone' | 'blue' | 'gold' | 'bronze' | 'ochre' | 'pink' | 'concrete' | 'green' | 'copper';
+type C = 'brick' | 'red' | 'white' | 'frame' | 'glass' | 'dark' | 'slate' | 'stone' | 'blue' | 'gold' | 'bronze' | 'ochre' | 'pink' | 'concrete' | 'green' | 'copper';
 // green and copper are the billboard's poster face and its pink strap (paint), named from the unused palette slots
 // white is window trim (an opening material for the audit); the dormers are rendered stucco ('ochre', same white tint), the sign letters 'pink' (cream)
 type XZ = [number, number];
@@ -71,6 +72,8 @@ const BLIND_N = new Set([1.65, 3.5]);            // painted-out windows nearest 
 const BALC_E = new Set([2.84]);                  // French balconies on every floor of axis 2
 
 type Ctx = {K: FrontKit; b: BuildingTools};
+/** The doors are the ox-blood of the panorama, lighter than the timber round them, with raised panels. */
+const DOOR = {leaf: 'concrete', panel: 'red', frame: 'red'} as const;
 const ff = (c: Ctx, S: Sec, proud = 0) => c.K.faceFrame(S, proud);
 
 /** Segments of [s0, s1] clear of the given opening intervals (each widened by `pad`). */
@@ -157,14 +160,14 @@ function entablature(c: Ctx, ch: Chord, s0: number, s1: number, axes: number[], 
 // ---- ground floor: timber shopfronts --------------------------------------------------------------------------------
 function shopEast(c: Ctx) {
   const {K} = c, S = K.sec(E, 0, E1, BASE, SHOP_TOP, 'dark'), f = ff(c, S);
-  K.opening(S, 0.65, 0, 0.8, 2.15, {cols: 1, frame: 'dark', back: 'dark', depth: 0.12, edge: 0.06});          // house door
+  timberDoor(K, c.b, S, 0.65, 0.86, 2.2, {...DOOR, plate: 'bronze'});                                          // house door
   K.opening(S, 2.71, 0.65, 2.92, 1.62, {cols: 1, frame: 'dark', depth: 0.16, edge: 0.08});                    // café window
   K.opening(S, 4.75, 0, 0.75, 2.2, {cols: 1, frame: 'dark', depth: 0.14, bars: [1.5], edge: 0.06});           // café door
-  K.opening(S, 6.39, 0, 0.8, 2.15, {cols: 1, frame: 'dark', back: 'dark', depth: 0.12, edge: 0.06});          // Sameplace door
+  timberDoor(K, c.b, S, 6.39, 0.8, 2.15, DOOR);                                                                // Sameplace door
   K.opening(S, 6.39, 2.3, 0.8, 0.32, {cols: 1, frame: 'dark', depth: 0.12, edge: 0.05});                      // its fanlight
   K.opening(S, 8.21, 0.62, 2.42, 2.03, {back: 'blue', edge: 0, depth: 0.1});                                   // the blue boarded window
-  K.opening(S, 2.71, 2.83, 5.05, 1.07, {cols: 6, rows: 3, frame: 'dark', depth: 0.12, edge: 0.06});           // clerestory grids
-  K.opening(S, 7.8, 2.8, 3.55, 1.08, {cols: 4, rows: 3, frame: 'dark', depth: 0.12, edge: 0.06});
+  K.opening(S, 2.71, 2.83, 5.05, 1.07, {cols: 3, rows: 3, frame: 'dark', depth: 0.12, edge: 0.06});           // clerestory grids
+  K.opening(S, 7.8, 2.8, 3.55, 1.08, {cols: 2, rows: 3, frame: 'dark', depth: 0.12, edge: 0.06});
   // black stone plinth under the piers, and the café awning box over the left shop
   for (const [a, b] of [[5.2, 5.97], [9.45, E1]]) slab(c.b, f, (a + b) / 2, BASE, b - a, 1.1 - BASE, 0.06, 'stone');
   slab(c.b, f, 2.7, 2.32, 5.35, 0.4, 0.32, 'bronze');
@@ -174,22 +177,22 @@ function shopEast(c: Ctx) {
 }
 function shopCorner(c: Ctx) {
   const {K} = c, S = K.sec(CH, C0, C1, BASE, SHOP_TOP, 'dark'), f = ff(c, S), m = (C0 + C1) / 2;
-  K.opening(S, m, 0, 0.95, 2.25, {cols: 1, frame: 'dark', back: 'dark', depth: 0.12, edge: 0.06});
-  K.opening(S, m, 3.2, 1.6, 0.95, {cols: 2, rows: 3, frame: 'dark', depth: 0.12, edge: 0.06});
+  timberDoor(K, c.b, S, m, 1.4, 2.25, {...DOOR, leaves: 2, plate: 'bronze', light: 'glass'});   // the cafe's double door (01067)
+  K.opening(S, m, 3.2, 1.6, 0.95, {cols: 1, rows: 3, frame: 'dark', depth: 0.12, edge: 0.06});
   // the "CAFE SAMEPLACE" board over the corner door: brown board, cream capitals
-  slab(c.b, f, m, 2.35, 1.82, 0.72, 0.08, 'dark');
-  letters(c.b, f, 'CAFE', m, 2.76, 0.08, 0.034, 0.05, 'pink');
-  letters(c.b, f, 'SAMEPLACE', m, 2.43, 0.08, 0.031, 0.05, 'pink');
+  slab(c.b, f, m, 2.33, 1.86, 0.84, 0.1, 'concrete');
+  letters(c.b, f, 'CAFE', m, 2.82, 0.1, 0.038, 0.05, 'pink');
+  letters(c.b, f, 'SAMEPLACE', m, 2.44, 0.1, 0.034, 0.05, 'pink', 0.034);
   ledgeStrip(c.b, f, m, SHOP_TOP - 0.12, S.s1 - S.s0, 0.12, 0.12, 'dark');
 }
 function shopNorth(c: Ctx) {
   const {K} = c, S = K.sec(N, N0, LN, BASE, SHOP_TOP, 'dark'), f = ff(c, S);
   // three timber bays between brick piers (BAG ring: bays 0.1 m behind the pier faces)
   const bays: [number, number][] = [[0.72, 2.56], [3.48, 5.32], [6.24, 8.24]];
-  for (const [a, b] of bays) K.opening(S, (a + b) / 2, 2.85, b - a - 0.1, 1.05, {cols: 4, rows: 3, frame: 'dark', depth: 0.12, edge: 0.06});
+  for (const [a, b] of bays) K.opening(S, (a + b) / 2, 2.85, b - a - 0.1, 1.05, {cols: 1, rows: 3, frame: 'dark', depth: 0.12, edge: 0.06});
   K.opening(S, 1.64, 0.6, 1.7, 2.05, {back: 'blue', edge: 0, depth: 0.1});
   K.opening(S, 4.4, 0.6, 1.7, 2.05, {back: 'blue', edge: 0, depth: 0.1});
-  K.opening(S, 6.8, 0, 0.9, 2.3, {cols: 1, frame: 'dark', back: 'dark', depth: 0.12, edge: 0.06});
+  timberDoor(K, c.b, S, 6.8, 0.9, 2.3, {...DOOR, plate: 'bronze'});
   K.opening(S, 7.78, 0.6, 0.8, 1.7, {cols: 1, frame: 'dark', depth: 0.14, edge: 0.06});
   for (const s of [1.64, 4.4]) sameplaceLogo(c, S, s, 1.3, 0.1);
   for (const [a, b] of [[N0, 0.72], [2.56, 3.48], [5.32, 6.24], [8.24, LN]]) slab(c.b, f, (a + b) / 2, BASE, b - a, 1.0 - BASE, 0.06, 'stone');

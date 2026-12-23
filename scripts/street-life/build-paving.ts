@@ -16,6 +16,7 @@ import { createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, wri
 import { gunzipSync, gzipSync } from 'node:zlib';
 import sharp from 'sharp';
 import { decodeRoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
+import { readRedKeys } from './read-red.ts';
 import { brickOf, coverLook, coverOf, cycleTile, encodeLook, greyCycle, lookOf, runOf, STONE_KINDS, stoneLook, stoneOf, sunlitPaving, surfaceKey, surveyOf, useOf, warmth, type Brick, type Cover, type PavingCell, type PavingManifest, type SurfaceLook, type StoneKind, type RGB, type Use } from '../../src/canalRecall/paving/looks.ts';
 import { lngLatToRd } from '../../src/canalRecall/rdCoordinates.ts';
 import { fromLocal } from '../../src/canalRecall/terraces/extract.ts';
@@ -249,6 +250,7 @@ if (argOf('--stone')) {
     const beside = (r: Reading): RGB | null => { const p = at.get(r.key); let d = SAME_STREET_M, out: RGB | null = null; if (p) for (const o of lit) if (kind(o) === kind(r)) { const q = at.get(o.key)!, e = Math.hypot(p[0] - q[0], p[1] - q[1]); if (e < d) { d = e; out = o.seen; } } return out; };
     const look = (r: Reading) => lookOf(r.brick!, r.use, r.run, r.seen, (r.seen ? null : beside(r)) ?? here.get(kind(r)) ?? null);
     const grey = new Map((existsSync(`${CYCLE}/${c.key}.json`) ? JSON.parse(readFileSync(`${CYCLE}/${c.key}.json`, 'utf8')) as [number, string, RGB | null][] : []).filter(([, type, tone]) => greyCycle(type.split('|')[1] ?? null, tone)).map(([key, type]) => [key, type]));
+    for (const key of readRedKeys(roadCell(c.key))) grey.delete(key);
     for (const [key, type] of grey) { list.push(encodeLook(key, coverLook('asphalt'))); cycle[type && type[0] !== '|' ? 'grey' : 'greyByPhoto']++; }
     for (const r of c.readings) if (r.brick && !grey.has(r.key)) { const own = look(r), tiled = r.drawn === 'cycle' && r.brick === 'tile'; if (r.drawn === 'cycle') cycle[r.brick]++; list.push(encodeLook(r.key, tiled ? cycleTile(own, r.seen, here.get('tile pavement') ?? city.get('tile pavement') ?? null) : own)); looks++; if (r.seen) seen++; }
     const stone = new Map((stoneRead.get(c.key) ?? []).map(r => [r[0], r])), ofStone = (r: StoneRead, run = r[3]): SurfaceLook | null => {

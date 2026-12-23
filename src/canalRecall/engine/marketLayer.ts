@@ -22,10 +22,10 @@ import { LeftOutWait, onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
 import { parseMarketDay, placeAll, type MarketInstance, type MarketLinesFile, type MarketSchedule } from '../markets/placer';
 import { hallenInstances } from '../markets/hallenEntrance';
-import { MARKET_MODELS } from '../markets/marketModels';
-import { NEAR_MODELS } from '../markets/stallGoodsNear';
+import { shedInstances } from '../markets/waterlooSheds';
+import { MARKET_MODELS, NEAR_MODELS } from '../markets/marketModels';
 import { MARKET_PART_IDS, type MarketMesh, type MarketPartId } from '../markets/stallKit';
-import { ATLAS_PX, paintSigns, signOffset, type SignMesh } from '../markets/stallSigns';
+import { ATLAS_H, ATLAS_W, paintSigns, signOffset, type SignMesh } from '../markets/stallSigns';
 
 const W = () => globalThis as any;
 /** Markets show by default (12-12 A/B round), at every hour (marketSchedule); `?markets=0` still turns them off. */
@@ -48,6 +48,13 @@ export const MARKET_RADIUS_M = 600;
 export const MARKET_BASE_LIFT_M = 0.15;
 /** Stalls this near the rider draw their close-up goods; a touch screen sees fewer pixels of them and has less to spend. */
 export const NEAR_M = { desktop: 42, touch: 26 } as const;
+/** At most this many of them: a street shows about forty stalls within NEAR_M, a square packed with rows over a hundred. */
+export const NEAR_STALLS = { desktop: 48, touch: 20 } as const;
+/** The distance the close-up goods reach: `most`, or as far as the nearest `stalls` of them. */
+export function nearReach(distances: readonly number[], most: number, stalls: number): number {
+  const within = distances.filter(d => d < most);
+  return within.length <= stalls ? most : within.sort((a, b) => a - b)[stalls];
+}
 /** The near set is chosen again after this much riding. */
 export const NEAR_STEP_M = 3;
 /** Minimum interval between ground re-bases of a built market (ms). */
@@ -66,13 +73,14 @@ export class MarketLayer {
   private instances: MarketInstance[] = []; private markets: { id: string; lng: number; lat: number; r: number }[] = [];
   private meshes: any[] = []; private culls: InstanceCull[] = []; private geometries = new Map<string, any>(); private material: any = null; private signs: any = null;
   private levels: { near: boolean; at: [number, number][]; cull: InstanceCull; mask: Uint8Array }[] = []; private nearAt: [number, number] | null = null;
-  private readonly nearM: number;
+  private readonly nearM: number; private readonly nearStalls: number; private stands: [number, number][] = [];
   private suspended = false; private builtFor = ''; private origin: any; private scale = 1;
   private readonly clipFromLocal: any; private readonly frustum: any;
   readonly debug = { draws: 0, instances: 0, triangles: 0, stalls: 0, markets: [] as string[], buildMs: 0 };
   constructor(private readonly cameraMap: any, private readonly mercator: any, private readonly opts: { sharedFrame?: any; rider?: () => [number, number] | null } = {}) {
     const { THREE } = W().CanalRecallThree;
-    this.nearM = W().matchMedia?.('(pointer: coarse)')?.matches ? NEAR_M.touch : NEAR_M.desktop;
+    const screen = W().matchMedia?.('(pointer: coarse)')?.matches ? 'touch' : 'desktop';
+    this.nearM = NEAR_M[screen]; this.nearStalls = NEAR_STALLS[screen];
     this.scene = new THREE.Group(); this.scene.name = 'markets';
     this.origin = mercator.MercatorCoordinate.fromLngLat(ORIGIN, 0); this.scale = this.origin.meterInMercatorCoordinateUnits();
     this.transform = new THREE.Matrix4().makeTranslation(this.origin.x, this.origin.y, this.origin.z).scale(new THREE.Vector3(this.scale, -this.scale, this.scale));
@@ -97,7 +105,7 @@ export class MarketLayer {
       if (!r.ok) return;
       const file = await r.json() as MarketLinesFile;
       if (file.version !== 1 || !Array.isArray(file.markets)) throw Error('Invalid market lines');
-      this.instances = [...placeAll(file, marketSchedule()).instances, ...hallenInstances()];
+      this.instances = [...placeAll(file, marketSchedule()).instances, ...hallenInstances(), ...shedInstances()];
       this.markets = file.markets.map(m => {
         const pts = m.sides.flatMap(s => s.kerb), lng = pts.reduce((a, p) => a + p[0], 0) / pts.length, lat = pts.reduce((a, p) => a + p[1], 0) / pts.length;
         const r = Math.max(...pts.map(p => Math.hypot((p[0] - lng) * 111320 * Math.cos(lat * Math.PI / 180), (p[1] - lat) * 110540)));
@@ -129,16 +137,17 @@ export class MarketLayer {
     const kx = 111320 * Math.cos(c[1] * Math.PI / 180), far = (p: readonly [number, number]) => Math.hypot((p[0] - c[0]) * kx, (p[1] - c[1]) * 110540);
     if (!force && this.nearAt && far(this.nearAt) < NEAR_STEP_M) return;
     this.nearAt = c;
+    const reach = nearReach(this.stands.map(far), this.nearM, this.nearStalls);
     for (const l of this.levels) {
       let changed = force;
-      l.at.forEach((p, i) => { const on = far(p) < this.nearM === l.near ? 1 : 0; if (l.mask[i] !== on) { l.mask[i] = on; changed = true; } });
+      l.at.forEach((p, i) => { const on = far(p) < reach === l.near ? 1 : 0; if (l.mask[i] !== on) { l.mask[i] = on; changed = true; } });
       if (changed) l.cull.setMask(l.mask);
     }
   }
   /** The lettered boards: one texture, each instance's cell in the red and green of its colour (stallSigns.ts signOffset). */
   private signMaterialOf(THREE: any): any {
     if (this.signs) return this.signs;
-    const canvas = document.createElement('canvas'); canvas.width = canvas.height = ATLAS_PX;
+    const canvas = document.createElement('canvas'); canvas.width = ATLAS_W; canvas.height = ATLAS_H;
     paintSigns(canvas.getContext('2d')!);
     const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
     const m = new THREE.MeshStandardMaterial({ map, roughness: 0.8, metalness: 0, polygonOffset: true, polygonOffsetFactor: -7, polygonOffsetUnits: -14 });
@@ -173,7 +182,8 @@ export class MarketLayer {
     const t0 = performance.now(), { THREE } = W().CanalRecallThree;
     this.clear(); this.waiting.clear();
     const marketOf = (stall: string) => stall.slice(0, stall.indexOf('/'));
-    const groups = groupByPart(this.instances.filter(i => ids.has(marketOf(i.stall))));
+    const standing = this.instances.filter(i => ids.has(marketOf(i.stall))), groups = groupByPart(standing);
+    this.stands = [...new Map(standing.filter(i => !i.part.startsWith('shed')).map(i => [i.stall, [i.lng, i.lat] as [number, number]])).values()];
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), z = new THREE.Vector3(0, 0, 1), pos = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), white = new THREE.Color(1, 1, 1), col = new THREE.Color();
     let instances = 0;
     for (const id of MARKET_PART_IDS) {

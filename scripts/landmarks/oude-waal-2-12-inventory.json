@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "oude-waal-2-12",
+ "pand": "0363100012171909",
+ "brief": "scripts/landmarks/oude-waal-2-12-brief.md",
+ "signature": [
+  "eaves",
+  "point",
+  "bell",
+  "swell",
+  "flats"
+ ],
+ "walls": [
+  {
+   "tag": "w01-222",
+   "bearing": 222,
+   "lengthM": 8.8,
+   "centre": [
+    4.903401,
+    52.3730785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-42",
+   "bearing": 42,
+   "lengthM": 8.7,
+   "centre": [
+    4.9035305,
+    52.373166
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002964_pano_0001_000025",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "eaves",
+     "kind": "other",
+     "where": "11-12: four floors under broad wooden eaves",
+     "approxSizeM": [
+      4.3,
+      14.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "longBand"
+    },
+    {
+     "id": "point",
+     "kind": "other",
+     "where": "9-11: brown pointed gable ending in a chimney",
+     "approxSizeM": [
+      12.4,
+      14.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "gableFace"
+    },
+    {
+     "id": "bell",
+     "kind": "other",
+     "where": "7: black bell gable over a carved cream shop front",
+     "approxSizeM": [
+      26.7,
+      13.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "bellGable"
+    },
+    {
+     "id": "swell",
+     "kind": "other",
+     "where": "4: white cornice that swells over the middle",
+     "approxSizeM": [
+      41.2,
+      13.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "ribbon"
+    },
+    {
+     "id": "flats",
+     "kind": "other",
+     "where": "2-3: flats with white panels under strips of windows, a boxed bay on the side wall",
+     "approxSizeM": [
+      49.3,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "longBand, planPrism"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

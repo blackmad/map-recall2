@@ -26,6 +26,5 @@ export const CHAIN_ROOMS: Readonly<Record<string, ChainRoom>> = {
   // The rows filed as a deli that sell one thing (OSM shop=tea, coffee, spices, health_food, 2026-12-22).
   ...each('teaShop', 'simon-levelt', 'simon-l-velt', 'tea', 't-zonnetje', 'formocha', 'het-kleinste-huis', 't-s-tea-bar', 'teahouse', 'jacob-hooy', 'de-peperbol', 'de-volkskruidentuin'),
   ...each('roastery', 'badeta-koffiebranders', 'coffee-roasters', 'koffie-van-kees', 'het-koffie-cultuur-centrum', 'harar-coffee', 'pipes-beans'),
-  ...each('cafe', 'buongiorno-espresso-bar', 'coffee-and-cakes-singel', 'de-huismeesters', 'hagen-espresso-bar', 'ikinari-coffee', 'kaffa', 'kota', 'rum-baba', 'sweet-art'),
   ...each('cheeseShop', 'gewoon-kaas', 'de-kaaswaag'), ...each('greengrocer', 'meer-asperges', 'stadsboerderij-osdorp'), ...each('fishmonger', 'frank-s-smoke-house'), ...each('grocery', 'delicious-food'), ...each('indian', 'delhi-indian'), ...each('asian', 'solo-asli', 'kokkita'),
 };

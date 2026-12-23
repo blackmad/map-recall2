@@ -33,7 +33,6 @@ import {
 import { bagTilesEnabled, hiddenIdsFor, type CoversFile } from './bagTiles.js';
 import { tileFor, tileKey, tilesCovering } from './slippyTiles.js';
 // The per-area hand-over's helpers ride on this bundle's global (their reader, vector-map.js, is gone).
-export { PENDING_SOURCE_LAYERS, PENDING_SUFFIX, pendingDone, pendingLayer } from './pendingWalls.js';
 import { mapHasStyle, mapRemoved } from './mapStyle.js';
 import { onViewChange, worldCameraOf } from './engine/worldCameraOf.js';
 import type { WorldCamera } from './engine/worldViewApi.js';
