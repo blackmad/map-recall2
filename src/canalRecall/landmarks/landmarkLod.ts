@@ -150,7 +150,7 @@ export const LOD2_MAX_TRIANGLES = 1500;
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420
-  'afzelia-houthavens': 420, 'blok0-ij4you': 420, 'de-rede': 420, 'haparanda': 420, 'haparandadam-2': 420, 'haparandaweg-247357': 420,
+  'afzelia-houthavens': 420, 'stettineiland-noordwest-oost': 700, 'stettineiland-noordwest-west': 700, 'stettineiland-zuidoost-oost': 700, 'stettineiland-zuidoost-west': 700, 'blok0-ij4you': 420, 'de-rede': 420, 'haparanda': 420, 'haparandadam-2': 420, 'haparandaweg-247357': 420,
   'haparandaweg-746-786': 420, 'haparandaweg-788-868': 420, 'haparandaweg-870-900': 420, 'haparandaweg-902-950': 420, 'haparandaweg-930-942': 420, 'haparandaweg-952-1002': 420,
   'haparandaweg-dok': 420, 'houthavenkade-26': 420, 'houthavenkade-45-51': 420, 'houthavenweg-gables': 420, 'karlskrona-hof': 420, 'libau-loodsen': 420,
   'libau-noord-oost': 420, 'libau-noord-west': 420, 'libau-park': 420, 'libau-zuid': 420, 'memel-153': 420, 'memel-west': 420,
