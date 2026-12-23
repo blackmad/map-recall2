@@ -13,7 +13,7 @@ import { compose } from '../../src/canalRecall/blockBuilding/compose.ts';
 import { loadSpec, shaper, writeGlb } from './build.ts';
 import { readGlb } from '../landmarks/infer-material-slots.ts';
 
-const ID = 'haparandaweg-746-786';
+const ID = 'haparandaweg-65';
 
 test('slotTags tag only the named materials, leave the geometry and the untagged materials alone, and are opt-in', async () => {
   const { spec, set } = loadSpec(ID);

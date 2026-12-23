@@ -2,6 +2,90 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "You can ride under the Houthavenkade gate",
+      "text": "The block at the start of the Houthavenkade stands over the road on tall columns. In the game the road ran into a closed wall. The block is rebuilt from street photos and the road is open.",
+      "where": [
+        4.87633,
+        52.39446
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houthavens-gate-before.jpg",
+          "alt": "Houthavenkade: a closed ochre wall across the road",
+          "caption": "Houthavenkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houthavens-gate-after.jpg",
+          "alt": "Houthavenkade: the grey block on columns with the road running under it",
+          "caption": "Houthavenkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Houthavens: every wall has its own windows",
+      "text": "38 buildings in the Houthavens are new models: the row along the Haparandaweg, Narva-, Memel-, Libau-, Reval- and Wiborgeiland. Before, only the photographed quay side of a block had been described, so inner streets like this one were blank brick. Each side is now drawn from its own street photos.",
+      "where": [
+        4.8822,
+        52.3938
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houthavens-narva-before.jpg",
+          "alt": "Narva-eiland, inner street: a long blank brown wall",
+          "caption": "Narva-eiland, inner street — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houthavens-narva-after.jpg",
+          "alt": "Narva-eiland, inner street: red, grey and yellow houses with windows and doors",
+          "caption": "Narva-eiland, inner street — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A way through the Haparanda building",
+      "text": "The pale building by the footbridge has its real open passage with the name over it, and the tower beside it has its own windows.",
+      "where": [
+        4.8791,
+        52.3957
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houthavens-haparanda-before.jpg",
+          "alt": "Haparandaweg: one brown block with small windows",
+          "caption": "Haparandaweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houthavens-haparanda-after.jpg",
+          "alt": "Haparandaweg: the open passage with HAPARANDA over it and a red tower beside it",
+          "caption": "Haparandaweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Memeleiland and Libau-eiland as they are",
+      "text": "The blocks on Memeleiland have their striped brick, porches and white bays, each from its own photo.",
+      "where": [
+        4.8812,
+        52.3924
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-houthavens-memel-before.jpg",
+          "alt": "Memeleiland: a plain orange brick block",
+          "caption": "Memeleiland — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-houthavens-memel-after.jpg",
+          "alt": "Memeleiland: striped brick fronts with porches and bays",
+          "caption": "Memeleiland — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
