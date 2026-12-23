@@ -22,7 +22,7 @@ import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
 import { StreetIconLayer, fishStallsOn, harbourCranesOn, playPlacesOn } from './streetIconLayer';
-import { FRONT_GREENS, FRONT_LEAVES, PARKED_CARS, STREET_BINS, STREET_POSTS, StreetLifeLayer, frontGreensOn, frontLeavesOn, parkedCarsOn, streetBinsOn, streetPostsOn } from './streetLifeLayer';
+import { FRONT_GREENS, FRONT_LEAVES, HANGING_LIGHTS, PARKED_CARS, ROAD_COVERS, STREET_BINS, STREET_POSTS, StreetLifeLayer, frontGreensOn, frontLeavesOn, hangingLightsOn, parkedCarsOn, roadCoversOn, streetBinsOn, streetPostsOn } from './streetLifeLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
 
@@ -197,7 +197,7 @@ export class CityExtras {
         this.icons.load(h.extractPath());
       } catch (error) { h.fail('street icons', error); }
     }
-    if (three) for (const set of [...(parkedCarsOn() ? [PARKED_CARS] : []), ...(frontGreensOn() ? [FRONT_GREENS] : []), ...(frontLeavesOn() ? [FRONT_LEAVES] : []), ...(streetPostsOn() ? [STREET_POSTS] : []), ...(streetBinsOn() ? [STREET_BINS] : [])]) {
+    if (three) for (const set of [...(parkedCarsOn() ? [PARKED_CARS] : []), ...(frontGreensOn() ? [FRONT_GREENS] : []), ...(frontLeavesOn() ? [FRONT_LEAVES] : []), ...(streetPostsOn() ? [STREET_POSTS] : []), ...(streetBinsOn() ? [STREET_BINS] : []), ...(hangingLightsOn() ? [HANGING_LIGHTS] : []), ...(roadCoversOn() ? [ROAD_COVERS] : [])]) {
       try {
         const layer = new StreetLifeLayer(set, h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, camera: h.cameraMap.api, rider: h.rider ? () => h.rider!() : undefined });
         this.streetLife.push(layer); W().__canalStreetLife = this.streetLife;

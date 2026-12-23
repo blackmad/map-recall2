@@ -662,7 +662,7 @@
     "structure:fit": "node --import tsx scripts/house-line/structure/fit.ts",
     "test:markets": "node --import tsx --test src/canalRecall/markets/markets.test.ts src/canalRecall/markets/marketDays.test.ts",
     "test:terraces": "node --import tsx --test src/canalRecall/terraces/terraces.test.ts src/canalRecall/terraces/fallback.test.ts",
-    "test:street-life": "node --import tsx --test src/canalRecall/parkedCars/parkedCars.test.ts src/canalRecall/frontGreens/frontLeaves.test.ts src/canalRecall/streetPosts/streetPosts.test.ts src/canalRecall/streetBins/streetBins.test.ts src/canalRecall/paving/looks.test.ts src/canalRecall/paving/groundTone.test.ts src/canalRecall/paving/bayLines.test.ts scripts/street-life/paved.test.ts scripts/street-life/offDoors.test.ts",
+    "test:street-life": "node --import tsx --test src/canalRecall/parkedCars/parkedCars.test.ts src/canalRecall/frontGreens/frontLeaves.test.ts src/canalRecall/streetPosts/streetPosts.test.ts src/canalRecall/streetBins/streetBins.test.ts src/canalRecall/roadCovers/overAndUnder.test.ts src/canalRecall/paving/looks.test.ts src/canalRecall/paving/groundTone.test.ts src/canalRecall/paving/bayLines.test.ts scripts/street-life/paved.test.ts scripts/street-life/offDoors.test.ts",
     "street-life:cars": "tsx scripts/street-life/build-parked-cars.ts",
     "street-life:paving": "tsx --max-old-space-size=5000 scripts/street-life/build-paving.ts",
     "street-life:bay-lines": "tsx scripts/street-life/build-bay-lines.ts",

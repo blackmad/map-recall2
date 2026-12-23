@@ -4,7 +4,7 @@
 // detail level. A few of many (fronts, `merged`): one mesh of them all. One vertex-colour material a set, whose magenta faces take the item's paint; within `near` the full shape, beyond it the light
 // one; a screen-door dither fades items out from `fade` to `radius`. A dark patch under each stands in for its shadow,
 // so the sun's shadow pass draws none of them.
-// Cars are off unless `?parkedCars=1` (PARKED_CARS_DEFAULT). `?frontGreens=0`, `?frontLeaves=0` (the leaves of front-leaves-v1), `?streetPosts=0`, `?streetBins=0`: that set is not fetched, registered or drawn.
+// Cars are off unless `?parkedCars=1` (PARKED_CARS_DEFAULT). `?frontGreens=0`, `?frontLeaves=0` (the leaves of front-leaves-v1), `?streetPosts=0`, `?streetBins=0`, `?hangingLights=0`, `?roadCovers=0`: that set is not fetched, registered or drawn.
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
 import { GroundWait, onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
@@ -19,6 +19,9 @@ import { tuftModel, type Tuft } from '../frontGreens/tuft';
 import { POST_SHADE, STREET_POSTS_EXTRACT, decodePosts, postMesh } from '../streetPosts/extract';
 import { STREET_BINS_EXTRACT, decodeBins } from '../streetBins/extract';
 import { binMesh, binShade, type BinId } from '../streetBins/binModels';
+import { HANGING_LIGHTS_EXTRACT, decodeLights } from '../hangingLights/extract';
+import { lightMesh } from '../hangingLights/models';
+import { ROAD_COVERS_EXTRACT, coverMesh, decodeCovers } from '../roadCovers/extract';
 import { GREEN_SHADE, greenModel, type GreenModelId } from '../frontGreens/models';
 
 const W = () => globalThis as any;
@@ -31,6 +34,8 @@ export const parkedCarsOn = (): boolean => flagOn('parkedCars', 'PARKED_CARS', '
 export const frontLeavesOn = (): boolean => flagOn('frontLeaves', 'FRONT_LEAVES', '__canalRecallFrontLeaves', true);
 export const streetPostsOn = (): boolean => flagOn('streetPosts', 'STREET_POSTS', '__canalRecallStreetPosts', true);
 export const streetBinsOn = (): boolean => flagOn('streetBins', 'STREET_BINS', '__canalRecallStreetBins', true);
+export const hangingLightsOn = (): boolean => flagOn('hangingLights', 'HANGING_LIGHTS', '__canalRecallHangingLights', true);
+export const roadCoversOn = (): boolean => flagOn('roadCovers', 'ROAD_COVERS', '__canalRecallRoadCovers', true);
 export const frontGreensOn = (): boolean => flagOn('frontGreens', 'FRONT_GREENS', '__canalRecallFrontGreens', FRONT_GREENS_DEFAULT);
 
 export interface StreetItem { model: string; paint: CarPaint; lng: number; lat: number; yaw: number; scale?: number; /** Metres over the ground. */ z?: number }
@@ -40,6 +45,8 @@ export interface StreetSet {
   name: string; extract: string; order: number; roughness: number;
   /** Draw all items as one mesh: fewer draws where few items share a model. */
   merged?: boolean;
+  /** Lies flat on the ground: drawn over the surface it is in. */
+  flat?: boolean;
   /** A touch screen keeps fewer. */
   range: { desktop: StreetRange; touch: StreetRange };
   /** The paving's plane over the relief the items stand on. */
@@ -74,6 +81,17 @@ export const STREET_BINS: StreetSet = {
   name: 'street-bins', extract: STREET_BINS_EXTRACT, order: 34, roughness: 0.55, lift: SIDEWALK_TOP,
   range: { desktop: { radius: 120, fade: 90, near: 20 }, touch: { radius: 75, fade: 55, near: 12 } },
   decode: decodeBins, mesh: (m, lo) => binMesh(m as BinId, lo), shade: m => binShade(m as BinId),
+};
+/** `merged`: a wire for each length would be a draw of its own. */
+export const HANGING_LIGHTS: StreetSet = {
+  name: 'hanging-lights', extract: HANGING_LIGHTS_EXTRACT, order: 34, roughness: 0.6, merged: true, lift: 0,
+  range: { desktop: { radius: 150, fade: 110, near: 26 }, touch: { radius: 90, fade: 65, near: 14 } },
+  decode: decodeLights, mesh: lightMesh,
+};
+export const ROAD_COVERS: StreetSet = {
+  name: 'road-covers', extract: ROAD_COVERS_EXTRACT, order: 33, roughness: 0.7, flat: true, lift: 0,
+  range: { desktop: { radius: 70, fade: 50, near: 16 }, touch: { radius: 45, fade: 30, near: 9 } },
+  decode: decodeCovers, mesh: coverMesh,
 };
 export const MIN_ZOOM = 16;
 export const REBUILD_M = 15;
@@ -208,7 +226,7 @@ export class StreetLifeLayer {
       m.customProgramCacheKey = () => key;
       return m;
     };
-    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true }), `canal-street-life-${radius}-${fade}`, true);
+    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}`, true);
     this.patchMaterial = dither(new THREE.MeshBasicMaterial({ color: '#0c0d10', transparent: true, depthWrite: false, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -16 }), `canal-street-life-patch-${radius}-${fade}`, false);
     // The patch: dark under the body, gone a hand's breadth outside it (alpha in the vertex colour).
     const inner = 0.40, outer = 0.60, pos: number[] = [], col: number[] = [], ring = (s: number): [number, number][] => [[-s, -s], [s, -s], [s, s], [-s, s]];

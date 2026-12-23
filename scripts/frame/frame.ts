@@ -13,7 +13,7 @@ import { restartBehindProxy, streetPhoto, type Photo } from './photo.ts';
 import { randomPoses } from './random.ts';
 import { changedShare, launchBrowser, Ride, type Shot } from './ride.ts';
 import { sheet, type Tile } from './sheet.ts';
-import { changedFiles, fileAt, resolveRef, serveSite } from './site.ts';
+import { changedFiles, filesAt, resolveRef, serveSite } from './site.ts';
 import { staleBundles, staleWorldInputs } from './stale.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -44,7 +44,7 @@ async function main(o: Options): Promise<boolean> {
     if (o.before) {
       const files = changed.filter(f => f.startsWith('public/') && !f.endsWith('.md'));
       if (!files.length) throw new Error(`nothing the game loads differs from ${base.slice(0, 9)}: before and after would be the same picture`);
-      swapped = new Map(files.map(f => [f, fileAt(ROOT, base, f)]));
+      swapped = filesAt(ROOT, base, files);
       console.log(`before: ${base.slice(0, 9)}, ${files.length} files swapped`);
     }
   }
