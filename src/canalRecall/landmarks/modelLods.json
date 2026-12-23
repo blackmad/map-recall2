@@ -3814,15 +3814,16 @@
   }
  },
  "hotel-jakarta": {
-  "sourceHash": "a3c90950b8489ac9",
+  "sourceHash": "4d13b442d0d918dc",
   "buildVersion": 2,
-  "bytes": 124692,
-  "triangles": 6373,
+  "bytes": 109560,
+  "triangles": 5886,
   "lod2": {
-   "sourceHash": "a3c90950b8489ac9",
+   "sourceHash": "4d13b442d0d918dc",
    "buildVersion": 6,
-   "bytes": 33248,
-   "triangles": 1473
+   "bytes": 20780,
+   "triangles": 790,
+   "cap": 700
   }
  },
  "odessa": {

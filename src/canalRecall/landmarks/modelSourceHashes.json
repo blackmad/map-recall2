@@ -1,5 +1,5 @@
 {
-  "toolchain": "1d671fd0828522954c5c6cb239bc79459a92f5eeb88399a64b8d8f41f1ceb49e",
+  "toolchain": "fb8de0e36063620555c0236da951c5859e810c1b73c18a2c95540594b62e1b79",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -365,7 +365,7 @@
     "hotel-arena": "2daade27cc90ab1b835324a5fcd3311568e793e26805131b6964bdc32edbb570",
     "hotel-boat-and-co": "92279bacaa61436929734e911a99ad9d857e2b13bd9b46bd2d2ac5e20c9f60f2",
     "hotel-de-l-europe": "0f8796bda26fd9ed03fb347e190593658bcd19a6be4a4a6c2ec765c7bd8f7872",
-    "hotel-jakarta": "e9b15b502dbb11b553b9c40cf2793e16a19ba66aa36ef1b6e51726af36eccfee",
+    "hotel-jakarta": "34c6b36584b865bb2d40d890d931b90f7b892dd4b6da0acd7965aea64662c9f2",
     "hotel-notting-hill": "01565db24cd919341e9e0c022fe34c2ef22c30e77474ef94ef690272796739b0",
     "hotel-okura": "3f9f9a08bfbd53bc09e2a8c399540aa2a141d23e372aa923a1842d5654ec8edf",
     "hotel-v-frederiksplein": "5c9c6ef3aa4a9ddd0aff311b320a7e48ddcb90a7700d15d5a0f9c39bf96cf201",

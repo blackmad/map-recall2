@@ -41613,18 +41613,16 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "slate": "#34383d",
-        "copper": "#8d7a5a",
-        "ochre": "#c99a5b",
-        "bronze": "#9a6f3e",
-        "glass": "#6e8497",
-        "green": "#6f8f84",
-        "frame": "#1f2226",
-        "dark": "#1a1c1f",
-        "concrete": "#8d8d89",
-        "red": "#7a4328",
-        "white": "#e8e4d8",
-        "greyBrick": "#6f6044"
+        "ochre": "#b98b58",
+        "bronze": "#6d5d47",
+        "glass": "#5d6f7a",
+        "green": "#dfe2e2",
+        "frame": "#26292c",
+        "dark": "#1c1d1f",
+        "concrete": "#8b8c8a",
+        "greyBrick": "#54585d",
+        "stone": "#77787a",
+        "canopyGlass": "#93aeb3"
       },
       "attribution": {
         "title": "Hotel Jakarta",
@@ -41632,7 +41630,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Hotel_Jakarta",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the BAG footprint and 3DBAG LoD2.2 massing; glazed plinth, timber-lined loggia grid, perforated copper-coloured panels, rotating-door drum and timber-and-glass atrium roof measured by eye from Commons photographs (2022, 2023) and municipal panoramas (2024, 2025), no pixels or meshes imported."
+        "modifications": "Original texture-free flat-colour geometry on 3DBAG wall lines and roof heights (CC BY 4.0). All sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): stepped timber room boxes behind glass in grey and brown panels, the two-storey glass ground floor, the winter garden, the glass prow with its timber roof, the shaft with the name."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -41745,14 +41743,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -22.76300048828125,
-          -0.0010000000474974513,
-          -15.97599983215332
+          -23.030000686645508,
+          -3.814697322468419e-07,
+          -15.967903137207031
         ],
         "max": [
-          73.73126220703125,
-          32.900001525878906,
-          28.155000686645508
+          73.4179916381836,
+          33.099998474121094,
+          28.515369415283203
         ]
       },
       "placement": {
@@ -41760,31 +41758,32 @@
           4.921889467933162,
           52.37939697615155
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -3.814697322468419e-07,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 79.5,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 96.4942626953125,
-        "heightMetres": 32.901001525926404,
-        "depthMetres": 44.13100051879883,
-        "depthCoverage": 0.7033949716097996
+        "widthMetres": 96.4479923248291,
+        "heightMetres": 33.099998855590826,
+        "depthMetres": 44.483272552490234,
+        "depthCoverage": 0.7090097633485851
       },
-      "triangles": 18227,
-      "bytes": 286380,
+      "triangles": 17102,
+      "bytes": 212612,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a3c90950b8489ac9",
+        "sourceHash": "4d13b442d0d918dc",
         "buildVersion": 2,
-        "bytes": 124692,
-        "triangles": 6373
+        "bytes": 109560,
+        "triangles": 5886
       },
       "lod2": {
-        "sourceHash": "a3c90950b8489ac9",
+        "sourceHash": "4d13b442d0d918dc",
         "buildVersion": 6,
-        "bytes": 33248,
-        "triangles": 1473
+        "bytes": 20780,
+        "triangles": 790,
+        "cap": 700
       }
     },
     "odessa": {
