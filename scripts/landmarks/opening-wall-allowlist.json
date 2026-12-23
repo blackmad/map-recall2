@@ -52,8 +52,7 @@
    "outside": 3
   },
   "anne-frank-house": {
-   "poke": 4,
-   "outside": 1
+   "poke": 1
   },
   "aron-schuster-synagoge": {
    "poke": 5,
@@ -321,9 +320,6 @@
   },
   "hnk-sloterdijk": {
    "outside": 24
-  },
-  "hollandsche-schouwburg": {
-   "float": 3
   },
   "hoofdbureau-elandsgracht": {
    "outside": 1
