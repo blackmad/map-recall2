@@ -472,9 +472,10 @@ pavement; six square metres in ten of the city's pavements are grey 30 cm tiles.
 - **Hotels as dark, empty shop windows (fb253929 SWEETS, d4c6f05d):** the fix for ecaaec22 painted every pand with a shop row as a ground-floor shop, and
   undid `hotelFront.ts` for the 245 hotels whose only row is the hotel. They are quiet house fronts again; a hotel that shares its floor keeps its shop.
 - **Bike piles (596f6b58):** bikes parked side-on were 0.65 m apart, less than half a bike. Now 1.3 m apart and at most four.
-- **"Weird building" on the Prinseneiland (365ab938):** three workshops drawn as brick boxes, now one model, `prinseneiland-workshops` (2,500 triangles):
+- **"Weird building" on the Prinseneiland (365ab938):** three workshops drawn as brick boxes, now one model, `prinseneiland-workshops` (3,500 triangles):
   orange lapped boards (2006), a board-and-batten hall under a barrel roof, and brick with a green roller door. Boarded walls are tagged `stucco`
   (`material-slot-tags.ts`): as `paint` the audits take them for things hung in front of a wall. The kit has no timber-wall slot. `covers.json` needs its rows.
+  Its 13 windows first lay flat on the walls (check:window-stickers, share 1); they now sit 18 cm back in holes cut in the walls.
 - **Shops:** Helal Lokma (79b34597, Jan van Galenstraat) from the 2025 street photo; Bar Hout (d9f1a280) at the south corner, where its terrace is.
 - **Flicker trial timed (`?thinFade=smooth`):** on a quiet M4 Pro 3 to 4.5 ms a frame more than today (7.0 to 9.8 ms and 7.7 to 12.2 ms), and one of its
   two runs far slower (41 ms) for a reason not found. It stays off. `CRAWL_TIME=1` on `scripts/frame/crawl.ts` does the timing.
