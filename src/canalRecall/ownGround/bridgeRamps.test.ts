@@ -30,3 +30,17 @@ test('a deck that already meets the ground is placed as before', () => {
   const x = a.addDeck(low, a.ground), y = b.addDeck(low, b.ground, true);
   assert.deepEqual(y, x);
 });
+
+test('a ramp leaves the street without a sill (Keizersgracht at the Hartenstraat, 52.37236, 4.88514)', () => {
+  const g = surfaceOf();
+  g.addDeck(bridge(), g.ground, true);
+  for (let x = 0; x < 27; x += 0.1) assert.ok(Math.abs(g.height(x + 0.3, 0) - g.height(x, 0)) < 0.05, `${x}`);
+});
+
+test('where the street leans, the foot of a ramp leans with it (Kaasmarktsluis, 52.36481, 4.89606)', () => {
+  const g = new GroundSurface({ heightRd: (_x: number, y: number) => 0.1 * y, dataStepAt: () => 2 } as never, { cx: 0, cy: 0, r: 1, a: [0, 1, 0, 0, 0, 0], b: [0, 0, 1, 0, 0, 0] } as never, 1);
+  const deck = g.addDeck(bridge(), g.ground, true), s = deck.span[0] + 3;
+  assert.ok(g.height(s, 0) - g.ground(s, 0) < 0.1, 'a station near the foot');
+  assert.ok(g.height(s, -3) - g.ground(s, -3) < 0.12, `low side ${g.height(s, -3) - g.ground(s, -3)}`);
+  assert.ok(Math.abs(g.height(30, -3) - g.height(30, 0)) < 1e-9, 'the bridge itself stays level across');
+});

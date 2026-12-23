@@ -817,9 +817,9 @@ export function deckLevelHeight(surface: GroundSurface, rect: readonly [number, 
       // polygons seamlessly at abutments instead of holding full un-eased deck height into a vertical cliff.
       const e = GroundSurface.easeWeight(at.s, d.span, d.ease);
       let top = at.z;
-      if (e < 1) {
+      if (e < 1 || at.own > 0) {
         if (g !== g) g = surface.ground(x, y);
-        top = g + e * (GroundSurface.deckZ(d.profile, d.ends, at.s) - g);
+        top = GroundSurface.topAt(d, at, g);
       }
       // A way deck's bank climb (DeckProfile.banks, lane crossing-grade 2026-11-14) lifts it to the bank tops: a point
       // inside another deck and off this one keeps its own deck's level. The Lelylaan slip (OSM 7382983) stood 0.4 m

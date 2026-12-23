@@ -6,13 +6,17 @@ All found while tracing one sky sliver at the Erasmusgracht (52.37512, 4.84325);
 
 - **Thin lines of sky under the kerbs:** a kerb's face ended 1 cm under the carriageway's lift and a seam's side 2 cm under its neighbour, but the street's
   triangles lie up to 5 cm under the relief. In cell -4_0 the foot stood open along 7.4 of 60 km of kerb, most of it 1 to 3 cm high. A face now goes 10 cm down
-  (`KERB_FACE_BOTTOM`; 1 cm on a bridge, whose deck is thin) and a side 6 cm (`SKIRT_OVERLAP_M`): 0.6 km is left.
+  (`KERB_FACE_BOTTOM`; 1 cm on a bridge, whose deck is thin) and a side 6 cm (`SKIRT_OVERLAP_M`), and near the rider the kerb bends every 0.5 m where a ramp starts (`KERB_MISS_STEP_M`): 0.4 km is left.
 - **Loose parking bays and cycle paths:** both could float freely over the relief (`DRAPE_TOL`), a saving from October. On an embankment (52.375707, 4.843696) an
   80 m bay tore by 37 cm between two of its own triangles; beside the Wielingenstraat bridge (52.344544, 4.885958) one stood 15 cm over the asphalt. Now 3 cm at
   most, everywhere, for 0.5 % more triangles.
 - **Triangles too large for a steep bend:** where the relief is coarse (4 m), a road's triangle was not split below 4 m even when it missed the ground by 20 cm. It
   is now halved, down to 0.75 m, while it misses by more than 5 cm (`DRAPE_MISS_M`): 2.6 % more triangles in the hilliest test cell, about none in flat ones.
 - **Tram stops and refuges** were planes of up to 8 m. Beside a bridge's new ramp (52.375359, 4.847547) they stood 40 to 50 cm over the road. They follow it now.
+- **A jagged sill where a bridge ramp starts (Keizersgracht at the Hartenstraat, 52.37236, 4.88514):** the ramps of the second round took the bridge's own end
+  ease on top, which squeezed their first metre and a half to 1 in 5. The ease now lies on the street before the ramp: steps over 5 cm in 30 cm at 101 of 285 ramps
+  before, 1 after. And up to 30 cm high a ramp keeps the street's own cross slope (`RAMP_FOOT_RISE_M`); level across, it stood 30 cm over the low side of a
+  quay (Kaasmarktsluis, 52.36481, 4.89606). Measured bridges climbing more than 16 %: 96 to 52 of 1,122.
 - **A bridge's grey top through the bricks:** its corners lay under the street but the straight chord between them did not, on the side of a hump. `sinkUnderChords`
   lowers such a corner. OSM7039534 (52.351181, 4.999131) 1.5 to 0.7 m2, cell -4_0 31.6 to 11.0 m2.
 - Over the nine cells round -4_0, with the round before: gaps without a kerb face 275 to 162 m, needles 295 to 10, share of wrong surface 0.526 to 0.525 %. Cut
