@@ -9,9 +9,9 @@
   Pixels that change with depth alone: Rijksmuseum 2,125 to 207, Haparandaweg 1,656 to 427 and 1,208 to 575, 57 stays (468 to
   433: a line where the canopy top meets the wall). A larger share was tried and dropped: many models have the frame a
   millimetre behind the pane.
-- **Containers in the road (b82e5627, De Tabakshoek):** the register gives a point, and 2,029 of 14,149 containers had a corner of
+- **Containers in the road (b82e5627, De Tabakshoek):** the register gives a point, and 2,045 of 14,149 containers had a corner of
   their plate over a carriageway, bay or cycle path. `scripts/street-furniture/off-road.ts` moves each row sideways off it, at most
-  2 m (3 m for one alone), and turns it along its kerb where that helps: 342 are left. Run it once after a new publish.
+  2 m (3 m for one alone), and turns it along its kerb where that helps: 352 are left. Run it once after a new publish.
 - **"this probably doesn't look like this" (3307ab81, Weteringcircuit):** a kiosk drawn as a brick house. About 2,000 small huts that
   stand alone by a street are painted boxes with a pale flat roof that sticks out and one door (`utilityKiosk.ts`, on by default,
   `?utilityKiosk=0`). Their paint is a guess from a few street photos; posters are not drawn.

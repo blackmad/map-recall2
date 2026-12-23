@@ -17819,11 +17819,24 @@ ${SHOP_INTERIOR_VERTEX_BODY}`
 }
 #endif`
   );
+  var SLOT_RANK = { brick: 0, brick20: 0, tile: 1, slate: 1, flat: 1, stucco: 1, whiteStucco: 1, stone: 2, glass: 3, glassTint: 3, door: 4, white: 5, frame: 5 };
+  var SLOT_RANK_DEPTH = 2e-5;
+  var SLOT_RANK_PUSH = (
+    /* glsl */
+    `
+#ifdef CITY_SLOT_RANK
+if (layer < 128.0) {
+  const float slotRank[${SLOT_LAYER_COUNT}] = float[${SLOT_LAYER_COUNT}](${SLOT_LAYERS.map((l) => glslFloat2(SLOT_RANK[l.cell])).join(", ")});
+  gl_Position.z += projectionMatrix[3][2] * ${SLOT_RANK_DEPTH.toExponential()} * (slotRank[int(vLayer - slotBase + 0.5)] + 0.8 * dot(tint.rgb, vec3(0.333)));
+}
+#endif`
+  );
   var VERTEX_HIDE = (
     /* glsl */
     `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 ${LINING_PUSH}
+${SLOT_RANK_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`
   );
   var COPLANAR_RANK = {
@@ -19939,11 +19952,15 @@ ${HIGHLIGHT_GLSL}`
     // --- Street life ------------------------------------------------------------------
     // Parked bikes and racks were removed 2026-10-03: drawn per facade they stood out from the
     // wall as dark pickets on the pavement (user: "bunch of weird artifacts here too").
+    // Two boards on two legs, for no more triangles than the lump had (a wall's allowance is tight): a seat box down to the pavement read as a lump of wood (note d4525726 "what is this").
     { id: "bench", styles: ["canal", "c19"], p: 0.1, build: (c2, s2) => {
       if (!c2.groundLevel || c2.shopfront) return;
-      const x = c2.f.len * 0.3;
-      s2.box(c2.f, x - 0.8, x + 0.8, 0.1, 0.5, c2.base, c2.base + 0.45, WOOD);
-      s2.box(c2.f, x - 0.8, x + 0.8, 0.05, 0.12, c2.base + 0.45, c2.base + 0.9, WOOD);
+      const x = c2.f.len * 0.3, z = c2.base;
+      s2.begin();
+      s2.box(c2.f, x - 0.8, x + 0.8, 0.08, 0.5, z + 0.39, z + 0.45, WOOD);
+      s2.strip(c2.f, x - 0.8, x + 0.8, 0.1, z + 0.6, z + 0.85, WOOD);
+      for (const a of [x - 0.7, x + 0.6]) s2.strip(c2.f, a, a + 0.1, 0.42, z, z + 0.39, IRON2);
+      s2.commit();
     } },
     { id: "door-lantern", styles: ["canal", "c19"], p: 0.3, build: (c2, s2) => {
       const x = doorX(c2);
