@@ -1,7 +1,13 @@
 {
   "about": "The reviewed list for live retail in custom buildings (plan 2026-12-17, ?retailBays=1). A model takes part only when named here; scripts/retail-bays/build.ts refuses every other model, protected buildings (churches, museums, venues, hotels, stations, civic buildings, monuments) even if listed, and open mode where no builder cut the void. Landmarks take aperture mode: the tenant shows inside builder-tagged shop glass only. `approved` is the date David (first of each kind) or an independent reader passed the frame pair; models without it are pilot-only and never publish by default.",
   "models": {
-    "jan-van-galenstraat-168": {"mode": "open", "kind": "shop-row", "why": "Three shops in one corner by hand: Gideon, Kapsalon Intermode, Domino's; panoramas of 2025-09-26. David: \"Yes, add them\" on the card with the frames.", "approved": "2026-12-22", "nameCleared": "2026-12-22 David on the decision card: approve-list this one building, past the check that takes \"Amsterdam School\" (the style) for a school"},
+    "jan-van-galenstraat-168": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Three shops in one corner by hand: Gideon, Kapsalon Intermode, Domino's; panoramas of 2025-09-26. David: \"Yes, add them\" on the card with the frames.",
+      "approved": "2026-12-22",
+      "nameCleared": "2026-12-22 David on the decision card: approve-list this one building, past the check that takes \"Amsterdam School\" (the style) for a school"
+    },
     "chunk-face-ceintuurbaan-93-101": {
       "mode": "open",
       "kind": "shop-row",
@@ -1680,6 +1686,228 @@
       "approved": "2026-12-22"
     },
     "haarlemmerdijk-21-29": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-35-39": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-52-58": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-40-48": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-55-61": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-63-65": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-64-78": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-13-19": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-90-102": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-32-36": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-80-86": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-115-121": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-104-118": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-125-131": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-124-128": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-120-122": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-132-134": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-135": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-136-142": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-144-150": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-152-162": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-172-180": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-186-188": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-164-168": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-147-155": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-163-175": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-145": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "nieuwe-hoogstraat-4-8": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "nieuwe-hoogstraat-22-26": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-57-59": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-69-71": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerstraat-131-139": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-18": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-43": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-49-53": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "haarlemmerdijk-93": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "oudezijds-voorburgwal-181": {
+      "mode": "open",
+      "kind": "shop-row",
+      "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
+      "approved": "2026-12-22"
+    },
+    "the-movies": {
       "mode": "open",
       "kind": "shop-row",
       "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",

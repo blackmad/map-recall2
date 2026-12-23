@@ -1,5 +1,73 @@
 # Canal Recall — what is built
 
+## Brouwersgracht 82–120, house by house (2026-12-23)
+
+- **Three models, 12 fronts and both sides of the Binnen Brouwersstraat** on `scripts/landmarks/quay-row-kit.ts`: `brouwersgracht-104-120` (the warehouse De
+  Kroon with its shutters and crown, the white neck gable of 120), `brouwersgracht-88-98` (carved wings on 98, bell gables on 92, 90 and 88, the cream corner shop)
+  and `brouwersgracht-82-86` (the blue-black neck gable of 86 with its porch and stair on the side street, the four floors of 84, the masks on 82).
+  Measured on straightened panoramas of November and December 2024 and checked against 3DBAG. No earlier model covered these houses.
+- **The quay bends:** 90, 88, 86, 84 and 82 each stand on a line of their own; 86 stands a metre before 84.
+- **One camera run was mapped 4 m off:** the November 2024 run gave heights at nearly twice the truth, outside the range tried first. The eaves in 3DBAG settled it.
+- **Two houses never share one plane twice:** where a party wall of 90 and 88 was written with the same corner in both outlines but bent away behind it, the two
+  walls lay in one plane and flickered; 4 cm between them ends that.
+- **Left out:** rear walls are inferred; masks, wings and the crown are plain relief; plants on the fronts, except the window boxes.
+
+## Rapenburg 1–39, house by house (2026-12-23)
+
+- **Two models, 13 fronts and both corners of the Peperstraat** on `scripts/landmarks/quay-row-kit.ts`: `rapenburg-1-19` (the bell gables of 5 and 7, the step
+  gable of 1614 at 13 with its hoist door, the 1981 flats at 15–19) and `rapenburg-21-39` (the corner shop of 21, the high stoop of 29, the warehouse at 35, the
+  neck gable of 39). Measured on straightened panoramas of January 2025, one for every 5 m, and checked against 3DBAG. The street between them splits the row in two.
+- **Corners from the start:** both walls on the Peperstraat were straightened on photographs square to them before the model was built. Number 21's side wall is
+  blind over its shop; that patch is confirmed on the photo in `blank-walls-confirmed.json`.
+- **A narrow camera distance differs per street:** the side street's photographs needed 1.15 for the heights where the front needed 1.1. Setting the storeys of the
+  side against those of the front, which are one building, gives the scale without a second source.
+- **One pand, more than one roof:** 1–3 has a low narrow part and 15–19 three heights, so each part has its own ring in the builder.
+- **Left out:** rear walls are inferred; the ship on 13 is a plain relief; shop floors are still glass (not one of the five live shop streets).
+
+## The quays round the Montelbaanstoren, house by house (2026-12-23)
+
+- **Nine models, about 65 fronts** on `scripts/landmarks/quay-row-kit.ts`: Binnenkant 43–50, Kalkmarkt 1–6 and 7–13, Prins Hendrikkade 153–156 and the whole
+  Oude Waal (2–12, 13–16, 17–21, 24–33, 34–43). Measured on straightened panoramas (January 2025; side walls of 2, 24 and 43 on January 2019 and June 2025)
+  and checked against 3DBAG. Among them the white glazed Art Nouveau front of Oude Waal 19, the twin gables of 35–37 and the 1987 flats at 2–3.
+- **Quiet fronts:** these are canal quays, not one of the five live shop streets, so shop floors are drawn as glass without a live room or a name. Kalkmarkt 1
+  had a generated tattoo shop ("Walls and Skin") on the ordinary house before; the model shows the corner's plain windows instead.
+- **`kalkmarkt-corner-kit.ts`:** the cornice, belt, wide window frame and dormer that two models share, because Kalkmarkt 1 and Prins Hendrikkade 156 are one
+  building with fronts on both streets. A corner whose halves are separate models needs its heights in one place.
+- **Gotchas:** the camera on the Oude Waal stands 3.5–4 m from the fronts, so a cornice 0.5 m proud looks 13 % too high; the photo's scale also changes along
+  the row (0.88 to 1.0), so each stretch is set against its house's known width. A dormer's window frame counts as an opening of the wall under it: draw it in
+  the dormer's own white. `DOOR(n)` puts a bar `n` m over the sill; one that falls in the leaf's top edge fails as hidden.
+- **Left out:** rear walls are inferred; carved figures, portraits and garlands are plain relief; the restaurant's lettering on Oude Waal 9–12.
+
+Row ends count as fronts. `check:blank-walls` found side walls on the street that the front photographs never show, so the corner houses got
+theirs from a photograph square to that wall: Kalkmarkt 13 (white, a high stoop with ivy), Oude Waal 21 (the joinery works' doors and lettering),
+the garden wing of Oude Waal 36, Damstraat 22 on its alley, Nieuwe Hoogstraat 1 on the Kloveniersburgwal with its pointed corner bay, and the
+white party wall of Haarlemmerdijk 169. Walls that are blind on the photograph are listed one by one in `blank-walls-confirmed.json`.
+
+## The Haarlemmerdijk, house by house, and the last gaps on the five shop streets (2026-12-23)
+
+- **40 models, about 132 houses** on `scripts/landmarks/quay-row-kit.ts`: Haarlemmerdijk 13–188 (rows of one to eight houses, among them the archway at
+  164–168 and the corner block Haarlemmerplein 2), Haarlemmerstraat 57–59, 69–71 and 131–139, Nieuwe Hoogstraat 4–8 and 22–26, and two houses with a
+  rounded corner, Oudezijds Voorburgwal 181 and Dam 15 (Café Zwart, static: the Dam is not one of the live shop streets). Measured on straightened
+  panoramas (January 2025, December and November 2024, side walls on older runs) and checked against 3DBAG heights. Shops are live bays, as on the rest of
+  these streets. With the houses that already had a model, the five streets have no generic house left except small back buildings.
+- **Names on narrow fascias (`retailBays/signBay.ts`):** a sign place under about 0.32 m got no name at all, because the board's margin left less than the
+  smallest legible letter. 16 to 31 cm is the normal height of an old shop fascia, so half the shops on the Haarlemmerdijk were nameless. The lettering
+  now takes the whole board there (its own lead is the margin), and a board under 25 cm grows a few centimetres round its middle.
+- **The Movies (Haarlemmerdijk 155–163) is rebuilt:** the old venue model covered three BAG buildings and drew the cinema's front alone, so three houses were
+  missing from the street and a hole opened beside the cinema. The new model keeps the id and the landmark, and draws all four fronts, with the red
+  letters, the programme board (lines, no film titles) and the halls behind. A model that covers several buildings must draw each front.
+- **Haarlemmerdijk 49 and 51–53 are one model:** BAG has split 51–53 off (pand 0363100100093883), the building tiles still hold one outline, so a model of 49
+  alone hid its neighbours. The same mismatch (tile outline over 20 % larger than the model's) shows at herengracht-174-184, prins-hendrikkade-162-170,
+  prinsengracht-318-332, gulden-nigellestraat and sportstraat-gratama-noord; not looked at yet.
+- **Damstraat 20:** the alley wall's windows are in the model now; `damstraat-18-20-wall-windows.json` is gone.
+- **New in the kit:** `roundCorner()` (`round-corner-kit.ts`: a rounded corner on a cut-off house corner, with bent windows, rings and rails), `surround()` (a flat frame round an opening) and `wallAnchors()` (iron anchors at given heights).
+- **Gotchas:** `multi-pand-shell-prepare.ts` heights are above that pand's own ground, which can lie a metre under the street; a front gable of the shell
+  must stay under a stepped gable's steps (lower the ridge, not the steps); a passage whose foot lies under 5 cm is dropped without a word; a dark board far
+  from a wall counts as a floating window, so name its colour iron, teal or white.
+- **Still red, already so before this work:** `check:row-steps` counts the real steps between two old houses' sign boards as faults (each house has its own
+  floor heights), and `check:blank-walls` lists party walls that show over a lower neighbour. Both need a look at the photo per wall, not a new limit.
+- **Left out:** rear walls are inferred; carving is simplified to plain relief; houses with their own older single model keep it.
+
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's
@@ -1047,6 +1115,8 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
   `retailFront.ts`). A first word of three letters is never lettered alone ("TER" of a longer name).
 - **Neighbouring shop signs** were compared pair by pair on one panorama each (35 stepped by more than 5 cm). Where the photo shows no step they now share
   a level (15 pairs, mostly under 20 cm, my reading errors); the real ones are listed with their panorama in `scripts/row-levels/steps.json`.
+- **Damstraat 20's alley wall** (Pieter Jacobszdwarsstraat) was 275 m2 of plain brick: `check:blank-walls` found it. It now has the windows, the red
+  corner and the shop front of recording_2025-06-16_06-42-40_02264. A corner house's side counts as a front: look for its photo before the PR.
 - **Gotchas:** a pand with two roofs goes in as two rings; a gable's loft light needs a `gableSeat` step in the roof behind it; a retail bay must be more
   than 1.8 m high, so draw it from the plinth and let the game draw the sill.
 

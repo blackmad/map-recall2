@@ -1,0 +1,35 @@
+{
+ "id": "dam-15",
+ "name": "Dam 15",
+ "heightMetres": 17.3,
+ "galleryView": {
+  "yawDeg": 250,
+  "pitchDeg": 10
+ },
+ "bagYear": 1855,
+ "surveyedSource": "BAG pand 0363100012179138 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012179138 Dam 15 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#e3ddcd",
+  "blue": "#2a2e30",
+  "greyBrick": "#5d5a55"
+ },
+ "attribution": {
+  "title": "Dam 15",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  32
+ ]
+}

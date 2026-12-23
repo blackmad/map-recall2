@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "brouwersgracht-104-120",
+ "pand": "0363100012571508",
+ "brief": "scripts/landmarks/brouwersgracht-104-120-brief.md",
+ "signature": [
+  "kroon",
+  "neck",
+  "swell"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 6.1,
+   "centre": [
+    4.889933,
+    52.3802695
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 5.9,
+   "centre": [
+    4.889671,
+    52.380092
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02099",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "kroon",
+     "kind": "other",
+     "where": "104-118: the warehouse De Kroon, two columns of round-arched hoist doors between open shutters, a carved crown over the entrance",
+     "approxSizeM": [
+      11.3,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "archBand, gableFace"
+    },
+    {
+     "id": "neck",
+     "kind": "other",
+     "where": "120: cream front with pilasters under a neck gable with scrolls and a pediment",
+     "approxSizeM": [
+      3,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "swell",
+     "kind": "other",
+     "where": "106: red-brown brick under a white cornice that swells over the middle",
+     "approxSizeM": [
+      19.5,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01",
+     "how": "ribbon"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

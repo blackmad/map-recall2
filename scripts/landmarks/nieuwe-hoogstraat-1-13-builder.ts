@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand} from './hand-block-kit';
-import {cells, front, pair, windowKinds} from './canal-monument-row-kit';
+import {cells, front, line, pair, windowKinds} from './canal-monument-row-kit';
 import {corniceRun, type V2} from './canal-gables';
 import {cantedBayOn} from './canted-bay-kit';
 import {archBand, at, entablature, ironRail, jambBlocks, joinRow, leafOver, quayRow, raiseRow, shopBay, shopFrame, type RowSource} from './quay-row-kit';
@@ -29,7 +29,7 @@ export function buildNieuweHoogstraat113(_w: number, _d: number, b: BuildingTool
   const X = P(28.9, 0), Y = P(37.0, 0);
   rings[3] = settle([r[3][0], r[3][1], r[3][2], r[3][3], X]); rings[4] = settle([r[4][0], r[4][1], X, Y]); rings[5] = settle([r[5][0], r[5][1], Y, r[5][4], r[5][5]]);
   // 1 stands in two parts: the tower part, and the lower one at the right
-  const M = P(7.9, 0), Z: V2 = [1.92, -3.92]; rings[6] = settle([M, r[0][14], ...r[0].slice(15, 18), Z]); rings[0] = settle([[-4.3, 0.375], M, Z, ...r[0].slice(18, 20), r[0][23], r[0][24]]);
+  const K: V2 = [-4.9, -1.642], M = P(7.9, 0), Z: V2 = [1.92, -3.92]; rings[6] = settle([M, r[0][14], ...r[0].slice(15, 18), Z]); rings[0] = settle([[-4.3, 0.375], M, Z, r[0][18], K]);
   joinRow(q, rings, [0, 6, 1, 2, 3, 4, 5]);
   const [s1, s2, s3] = [11.6, 17.62, 23.36];
 
@@ -86,8 +86,23 @@ export function buildNieuweHoogstraat113(_w: number, _d: number, b: BuildingTool
     strip(t, F, 0.72, 4.85, 4.7, 5.95); strip(t, F, 0.72, 4.85, 7.35, 8.65); strip(t, F, 0.72, 3.0, 10.05, 11.3); strip(t, F, 0.72, 4.85, 12.95, 14.05); ironRail(t, F, 4.02, 1.7, 3.95, 0.92, C.iron, 0.14); box(t, F, 4.1, 1.95, 9.55, [[9.85, 11.95]]); gabled(t, F, 3.03);
   });
 
+  // ---- 1 on the Kloveniersburgwal: two columns of windows between white panels, glass rails, the glazed shop on black posts
+  const LK = line([-2.359, -5.796], K), LC = line(K, [-4.3, 0.375]), yk: V2[] = [[5.9, 7.0], [8.1, 9.7], [10.8, 12.4]], yf: V2[] = [[5.1, 7.05], [7.65, 9.7], [10.3, 12.4]], yt: V2[] = [[13.4, 15.0], [16.0, 17.6]];
+  const f1k = front('w293', LK, [[99, C.grey]], [...yk.map(y => at(2.4, 1.2, y, SASH(2, 1))), ...yf.map(y => at(3.86, 1.24, y, SASH(2, 1))), ...yt.map(y => at(3.86, 1.24, y, SASH(2, 1))), at(0.95, 0.5, [0.2, 4.0], SASHD(1, 1)), at(3.6, 2.2, [0.2, 3.98], SASHD(3, 2))], (t, F) => {
+    for (const [y0, y1] of [[5.12, 5.84], [7.6, 8.04], [10.2, 10.74]]) slab(t, F.f, 2.4, y0, 1.3, y1 - y0, 0.06, C.white, 0); for (const y0 of [12.98, 15.3]) slab(t, F.f, 3.86, y0, 1.34, y0 < 14 ? 0.36 : 0.64, 0.06, C.white, 0);
+    for (const y of yf) ironRail(t, F, 3.86, 1.24, y[0] + 0.05, 0.85, C.iron, 0.08); for (const y of [7.2, 9.86, 12.5]) longBand(t, F, 1.7, 4.6, y, y + 0.2, 0.1, C.hard); longBand(t, F, 0, F.len, 12.72, 12.94, 0.16, C.iron);
+    longBand(t, F, 0, F.len, 4.18, 4.9, 0.1, C.hard); longBand(t, F, 0, F.len, 4.9, 5.06, 0.2, C.iron); for (const s of [1.62, 4.72]) slab(t, F.f, s, 0.02, 0.34, 4.16, 0.16, C.iron, 0); longBand(t, F, 0, F.len, 18.1, 18.5, 0.16, C.white);
+  });
+  // the corner between the two streets: the shop door under a glass box, three floors of a pointed bay, a roof terrace and the tower's prow
+  const mid = Math.hypot(0.6, 2.017) / 2, f1c = front('w254', LC, [[99, C.grey]], [at(mid, 1.4, [0.12, 2.5], SASHD(2, 1)), ...yt.map(y => at(mid, 1.3, y, SASH(2, 1)))], (t, F) => {
+    slab(t, F.f, mid, 2.62, 1.8, 1.5, 0.7, C.white, 0); slab(t, F.f, mid, 2.78, 1.56, 1.18, 0.06, 'glass', 0.7); for (const s of [-0.8, 0, 0.8]) slab(t, F.f, mid + s, 2.74, 0.06, 1.26, 0.1, C.iron, 0.7);
+    cantedBayOn(t, F.f, {plan: {t: mid, base: 1.96, front: 1.1, out: 0.8}, body: [5.0, 12.56], colours: {wall: C.white, trim: C.white, glass: 'glass', frame: C.frame}, windows: yk.map(([y0, y1]) => ({y0, y1: y1 - 0.05, cols: 2, rows: 1, sideCols: 1, margin: 0.08, out: 0.02})), bands: [5.0, 7.3, 10.0, 12.56].map(y => ({y, h: 0.16, d: 0.12, colour: C.iron})), corbel: {y0: 4.7, foot: 0.8, colour: C.iron}});
+    slab(t, F.f, mid, 12.72, 1.9, 0.12, 0.9, C.iron, 0); ironRail(t, F, mid, 1.86, 12.84, 0.9, C.iron, 0.8); longBand(t, F, 0, F.len, 4.18, 4.68, 0.12, C.iron);
+    poly(t, F.f, mid, 18.1, [[-1.04, 0], [1.04, 0], [1.04, 0.4], [-1.04, 0.4]], 1.0, C.white, 0);
+  });
+
   raiseRow(b, raw, q, rings, {
     0: {depth: 9.5, eaves: 18.45, ridge: 18.5, run: 2}, 6: {depth: 9.5, eaves: 13.1, ridge: 13.15, run: 2}, 1: {depth: 9, eaves: 14.75, ridge: 17.4, run: 3.5}, 2: {depth: 9, eaves: 12.9, ridge: 15.0, run: 3}, 3: {depth: 9, eaves: 14.7, ridge: 15.4, across: true, acrossOnFront: true},
     4: {depth: 9, eaves: 14.0, ridge: 14.05, run: 2, steps: [{a: P(28.88, 0), b: P(37.02, 0), top: 12.1, depth: 1.5}]}, 5: {depth: 9, eaves: 14.7, ridge: 15.4, across: true, acrossOnFront: true},
-  }, {walls: [C.grey, C.b3, C.b5, C.w9, C.w9, C.w9, C.grey], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.iron, C.iron, C.redF, C.white, C.shop]}, [f1, f3, f5, f9, f11, f13], [L0]);
+  }, {walls: [C.grey, C.b3, C.b5, C.w9, C.w9, C.w9, C.grey], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.iron, C.iron, C.redF, C.white, C.shop, null, null]}, [f1, f3, f5, f9, f11, f13, f1k, f1c], [L0, LK, LC]);
 }

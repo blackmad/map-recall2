@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-135",
+ "pand": "0363100012173482",
+ "brief": "scripts/landmarks/haarlemmerdijk-135-brief.md",
+ "signature": [
+  "h135-cornice",
+  "h135-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 9,
+   "centre": [
+    4.8852155,
+    52.3834435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-132",
+   "bearing": 132,
+   "lengthM": 6.4,
+   "centre": [
+    4.8852955,
+    52.3834375
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-44",
+   "bearing": 44,
+   "lengthM": 6.2,
+   "centre": [
+    4.885409,
+    52.3836
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00276",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h135-cornice",
+     "kind": "other",
+     "where": "deep white cornice with a dentil row between two scrolled brackets, a hoist beam through it",
+     "approxSizeM": [
+      6.2,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00597",
+     "how": "entablature"
+    },
+    {
+     "id": "h135-shop",
+     "kind": "other",
+     "where": "white framed shop window between two dark porches under a black fascia",
+     "approxSizeM": [
+      2.8,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00597",
+     "how": "shopBay"
+    }
+   ]
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 5,
+   "centre": [
+    4.885321,
+    52.3834935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

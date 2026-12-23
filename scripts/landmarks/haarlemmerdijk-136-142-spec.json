@@ -1,0 +1,43 @@
+{
+ "id": "haarlemmerdijk-136-142",
+ "name": "Haarlemmerdijk 136-142",
+ "heightMetres": 15.2,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1800,
+ "surveyedSource": "BAG pand 0363100012171357 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012171357 Haarlemmerdijk 142; 0363100012176636 Haarlemmerdijk 140; 0363100012171359 Haarlemmerdijk 138; 0363100012176637 Haarlemmerdijk 136 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#74493e",
+  "greyBrick": "#4e3c36",
+  "pink": "#8d7468",
+  "red": "#75493e",
+  "gold": "#b46a3b",
+  "ochre": "#dba98f",
+  "sandstone": "#dcd2a8",
+  "blue": "#7d8b98",
+  "brick": "#6e2c22",
+  "green": "#dd9f48"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 136-142",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

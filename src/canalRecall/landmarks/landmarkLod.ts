@@ -253,6 +253,17 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Rows of old canal and shop houses (2026-12-22): five to ten narrow fronts each, 17-27 KB at the default cap
   'binnenkant-18-26': 420, 'binnenkant-34-42': 420, 'damstraat-1-7': 420, 'damstraat-2-16': 420,
   'damstraat-22-34': 420, 'damstraat-36-44': 420, 'haarlemmerdijk-22-30': 420, 'haarlemmerstraat-20-32': 420,
+  // Haarlemmerdijk 13 to 188 and the last gaps on the five shop streets, 2026-12-23: rows of one to eight houses
+  'haarlemmerdijk-35-39': 420, 'haarlemmerdijk-52-58': 420, 'haarlemmerdijk-40-48': 420, 'haarlemmerdijk-55-61': 420, 'haarlemmerdijk-63-65': 420, 'haarlemmerdijk-64-78': 420,
+  'haarlemmerdijk-13-19': 420, 'haarlemmerdijk-90-102': 420, 'haarlemmerdijk-32-36': 420, 'haarlemmerdijk-80-86': 420, 'haarlemmerdijk-115-121': 420, 'haarlemmerdijk-104-118': 420,
+  'haarlemmerdijk-125-131': 420, 'haarlemmerdijk-124-128': 420, 'haarlemmerdijk-120-122': 420, 'haarlemmerdijk-132-134': 420, 'haarlemmerdijk-135': 420, 'haarlemmerdijk-136-142': 420,
+  'haarlemmerdijk-144-150': 420, 'haarlemmerdijk-152-162': 420, 'haarlemmerdijk-172-180': 420, 'haarlemmerdijk-186-188': 420, 'haarlemmerplein-2': 420, 'haarlemmerdijk-164-168': 420,
+  'haarlemmerdijk-147-155': 420, 'haarlemmerdijk-163-175': 420, 'haarlemmerdijk-139': 420, 'haarlemmerdijk-145': 420, 'nieuwe-hoogstraat-4-8': 420, 'nieuwe-hoogstraat-22-26': 420,
+  'haarlemmerstraat-57-59': 420, 'haarlemmerstraat-69-71': 420, 'haarlemmerstraat-131-139': 420, 'haarlemmerdijk-18': 420, 'haarlemmerdijk-43': 420, 'haarlemmerdijk-49-53': 420,
+  'haarlemmerdijk-93': 420,
+  'the-movies': 420,
+  'dam-15': 420,
+  'oudezijds-voorburgwal-181': 420,
   'haarlemmerstraat-4-18': 420, 'haarlemmerstraat-46-56': 420, 'haarlemmerstraat-81-91': 420, 'haarlemmerstraat-84-96': 420,
   'haarlemmerstraat-95-119': 420, 'nieuwe-hoogstraat-1-13': 420, 'nieuwe-hoogstraat-15-23': 420, 'oude-doelenstraat-2-20': 420,
   'oude-doelenstraat-3-11': 420, 'prins-hendrikkade-130-137': 420,
