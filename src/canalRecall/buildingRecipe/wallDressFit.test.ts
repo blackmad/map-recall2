@@ -5,6 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ExtraSink, EXTRA_BUDGET, wallExtras, type ExtraContext} from '../facadeExtras.ts';
 import {doorSpan, windowSpans} from '../facadeOrnaments.ts';
+import {bayLookOpenings} from '../facadeOpenings.ts';
+import {SHUTTERED_OCCUPANCY} from '../look/eraWindows.ts';
 import {anchorXs, DOOR_CLEAR_M, dressFitEnabled, shutterDoorClearEnabled} from '../wallDressFit.ts';
 
 const PAND = 'NL.IMBAG.Pand.0363100012181525';
@@ -12,6 +14,10 @@ const wall = (over: Partial<ExtraContext> = {}): ExtraContext => ({
   id: PAND, style: 'canal', wallKey: 'w0', f: {x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 8.4}, base: 0, top: 14,
   layout: {bays: 3, bayWidthM: 2.8, groundM: 3.4, storeys: 3, storeyM: 3.0, doorBays: [1]}, wallHex: '#8a3b2c', accentHex: '#ffffff', groundLevel: true, streetSide: true, ...over,
 });
+/** A house that draws the shuttered design: since the windows of old houses took their measured width (look/eraWindows.ts),
+ *  the other designs' piers have no room for open leaves of half a window. */
+const SHUTTERED = Array.from({length: 256}, (_, i) => `NL.IMBAG.Pand.03631000121${String(i).padStart(5, '0')}`)
+  .find(id => Math.abs(bayLookOpenings(id, 'canal').upper.width - SHUTTERED_OCCUPANCY / 2) < 1e-9)!;
 const g = globalThis as {__canalRecallDressFit?: boolean};
 const IRON = '#26282b';
 function draw(c: ExtraContext, id: string) {
@@ -34,13 +40,22 @@ test('0363100012181525: shutters hang beside the ground windows, never over thei
   const c = wall();
   try {
     g.__canalRecallDressFit = true;
-    const tris = draw(c, 'shutters-3d');
-    assert.ok(tris.length > 0, 'shutters drew');
-    const glass = [...windowSpans(c, -1), doorSpan(c)!];
-    for (const t of tris) {
-      const a = Math.min(...xs(t)), b = Math.max(...xs(t));
-      for (const w of glass) assert.ok(b <= w.x - w.hw + 1e-6 || a >= w.x + w.hw - 1e-6, `a shutter (${a.toFixed(2)}-${b.toFixed(2)} m) crosses an opening at ${w.x.toFixed(2)} +- ${w.hw.toFixed(2)}`);
-      assert.ok(a >= -1e-6 && b <= c.f.len + 1e-6, 'within the wall');
+    // The reported house's piers are too narrow for open leaves: stated shutters hang there folded in two.
+    for (const at of [c, wall({id: SHUTTERED})]) {
+      const tris = draw(at, 'shutters-3d');
+      assert.ok(tris.length > 0, 'shutters drew');
+      const glass = [...windowSpans(at, -1), doorSpan(at)!];
+      for (const t of tris) {
+        const a = Math.min(...xs(t)), b = Math.max(...xs(t));
+        for (const w of glass) assert.ok(b <= w.x - w.hw + 1e-6 || a >= w.x + w.hw - 1e-6, `a shutter (${a.toFixed(2)}-${b.toFixed(2)} m) crosses an opening at ${w.x.toFixed(2)} +- ${w.hw.toFixed(2)}`);
+        assert.ok(a >= -1e-6 && b <= at.f.len + 1e-6, 'within the wall');
+      }
+    }
+    // Shutters nobody stated are left off that pier, never folded onto it.
+    for (let i = 0; i < 64; i++) {
+      const s = new ExtraSink(EXTRA_BUDGET.building);
+      wallExtras({...wall({wallKey: `dice-${i}`}), onlyExtras: ['shutters-3d']}, s);
+      assert.equal(s.tris.length, 0, 'no dice shutters on the reported house');
     }
     g.__canalRecallDressFit = false;
     const off = draw(c, 'shutters-3d');
@@ -73,7 +88,7 @@ test('4b4080d5: no shutter leaf in any door, for walls with one, two or three do
   try {
     g.__canalRecallDressFit = true;
     // Before the fix this wall drew a leaf inside its second door (86 of the sweep's walls did).
-    const two = wall({f: {x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 16.8}, layout: {bays: 6, bayWidthM: 2.8, groundM: 3.4, storeys: 3, storeyM: 3.0, doorBays: [0, 2]}});
+    const two = wall({id: SHUTTERED, f: {x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 16.8}, layout: {bays: 6, bayWidthM: 2.8, groundM: 3.4, storeys: 3, storeyM: 3.0, doorBays: [0, 2]}});
     assert.ok(draw(two, 'shutters-3d').length > 0, 'shutters still drew beside the free windows');
     assert.equal(crossing(two), 0);
     // A sweep of fronts: bay counts, widths, door sets and mirrored doors.
@@ -81,7 +96,7 @@ test('4b4080d5: no shutter leaf in any door, for walls with one, two or three do
     for (const bays of [2, 3, 4, 5, 6]) for (const bw of [2.0, 2.4, 2.8, 3.4]) for (const mirror of [false, true]) {
       const sets = [[0], [bays - 1], [0, bays - 1], ...(bays >= 3 ? [[1], [0, 2]] : []), ...(bays >= 5 ? [[1, 3], [0, 2, 4]] : [])];
       for (const doorBays of sets) {
-        const c = wall({wallKey: `sweep-${bays}-${bw}-${doorBays.join('')}-${mirror}`, f: {x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: bays * bw},
+        const c = wall({id: SHUTTERED, wallKey: `sweep-${bays}-${bw}-${doorBays.join('')}-${mirror}`, f: {x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: bays * bw},
           layout: {bays, bayWidthM: bw, groundM: 3.4, storeys: 2, storeyM: 3.0, doorBays, ...(mirror ? {doorMirror: true as const} : {})}});
         assert.equal(crossing(c), 0, `${c.wallKey}: a shutter crosses a door`);
         drawn += draw(c, 'shutters-3d').length;
