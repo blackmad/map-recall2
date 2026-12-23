@@ -261,6 +261,14 @@ export function weldCorners(source: RowSource, tol = 0.02): RowSource {
   return {...source, nativeRings: source.nativeRings.map(r => r.map(p => { const q = seen.find(s => Math.hypot(s[0] - p[0], s[1] - p[1]) < tol); if (!q) seen.push(p); return q ?? p; }))};
 }
 
+/** Outlines without the little piers and porches the map draws along a front: every corner within `tol` metres of a house's own front line and between its ends goes. */
+export function plainFronts(source: RowSource, fronts: {k: number; at: Line}[], tol = 0.5): RowSource {
+  return {...source, nativeRings: source.nativeRings.map((r, k) => r.filter(p => !fronts.some(({k: own, at: F}) => {
+    const x = p[0] - F.A[0], z = p[1] - F.A[1], s = x * F.U[0] + z * F.U[1];
+    return own === k && s > 0.12 && s < F.L - 0.12 && Math.abs(x * F.N[0] + z * F.N[1]) < tol;
+  })))};
+}
+
 /** Curled leaves that stand out along either claw of a neck gable, from the shoulder up to the head. */
 export function clawLeaves(b: BuildingTools, F: FR, q: HouseGable, n: number, col: Col) {
   const H = q.clawTopY - q.shoulderY;

@@ -13586,5 +13586,31 @@
    "triangles": 136,
    "cap": 320
   }
+ },
+ "singel-374-388": {
+  "sourceHash": "761dce5b62a7491e",
+  "buildVersion": 2,
+  "bytes": 70272,
+  "triangles": 3373,
+  "lod2": {
+   "sourceHash": "761dce5b62a7491e",
+   "buildVersion": 6,
+   "bytes": 12036,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "singel-364-372": {
+  "sourceHash": "a71508a4325d8e18",
+  "buildVersion": 2,
+  "bytes": 57868,
+  "triangles": 2716,
+  "lod2": {
+   "sourceHash": "a71508a4325d8e18",
+   "buildVersion": 6,
+   "bytes": 10940,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }
