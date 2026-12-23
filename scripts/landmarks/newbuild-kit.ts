@@ -41,7 +41,7 @@ export type Column = {
 };
 export type Item = {t: number; w: number; y: [number, number]; /** `loggia`: a recess with glazing at its back and a rail; `balcony`: glazing to the floor behind a slab with a rail; `bay`: a glazed
    * box standing `deep` out of the wall; `hollow`: a recess with a bare back */
-  kind?: 'window' | 'panel' | 'door' | 'gate' | 'void' | 'loggia' | 'balcony' | 'bay' | 'hollow'} & Glaze & {c?: Col; deep?: number; rail?: RailKind; railC?: Col; railH?: number; slab?: Col; bw?: number; shift?: number};
+  kind?: 'window' | 'panel' | 'door' | 'gate' | 'void' | 'loggia' | 'balcony' | 'bay' | 'hollow'} & Glaze & {c?: Col; deep?: number; rail?: RailKind; railC?: Col; railH?: number; slab?: Col; bw?: number; shift?: number; /** an arched head: its rise in metres */ arch?: number};
 export type Design = Glaze & {
   wall: Col;
   /** finished floors, ground first; the last entry is the underside of the parapet zone */ floors: number[];
@@ -63,7 +63,7 @@ export type Penthouse = {
 export type House = {
   w: number; top: number; front: Design; rear?: Design; pent?: Penthouse;
   /** the street runs under it: from, to along the front, clear height */ passage?: [number, number, number];
-  /** a spout gable on the front (and rear): ridge height over `top`, width of its flat tip */ gable?: {h: number; tip: number; coping?: Col; rear?: boolean; roof?: Col};
+  /** a spout gable on the front (and rear): ridge height over `top`, width of its flat tip */ gable?: {h: number; tip: number; /** upright shoulders before the slope begins */ eave?: number; /** windows standing wholly over `top`, in the gable */ win?: Item[]; coping?: Col; rear?: boolean; roof?: Col};
   /** width at the rear when the rear line is cut elsewhere */ rw?: number;
 };
 export type Side = Design | 'plain' | 'none';
@@ -93,7 +93,7 @@ export function pane(b: BuildingTools, F: Face, t0: number, t1: number, y0: numb
   for (const u of g.bars ?? []) { const y = y0 + (y1 - y0) * u; q.push(rect(t0 + e, t1 - e, y - m / 2, y + m / 2, o + 0.004)); }
   for (const [a, z, u] of g.ticks ?? []) { const y = y0 + (y1 - y0) * u; q.push(rect(t0 + (t1 - t0) * a, t0 + (t1 - t0) * z, y - m / 2, y + m / 2, o + 0.004)); }
   addPolys(b, F.f, q, fr);
-  if (g.surround) { const [w, p, c] = g.surround; box(b, F, t0 - w, t0, y0 - w, y1 + w, 0, p, c); box(b, F, t1, t1 + w, y0 - w, y1 + w, 0, p, c); box(b, F, t0, t1, y1, y1 + w, 0, p, c, false); box(b, F, t0, t1, y0 - w, y0, 0, p, c, false); }
+  if (g.surround) { const [w, p, c] = g.surround, f = y0 < 0 ? y0 - w : Math.max(0, y0 - w); box(b, F, t0 - w, t0, f, y1 + w, 0, p, c); box(b, F, t1, t1 + w, f, y1 + w, 0, p, c); box(b, F, t0, t1, y1, y1 + w, 0, p, c, false); if (y0 > w || y0 < 0) box(b, F, t0, t1, y0 - w, y0, 0, p, c, false); }
   if (g.head) box(b, F, t0 - 0.08, t1 + 0.08, y1, y1 + g.head[0], 0, g.head[1], g.head[2]);
   if (g.sill) box(b, F, t0 - 0.05, t1 + 0.05, y0 - g.sill[0], y0, 0, g.sill[1], g.sill[2]);
 }
@@ -106,6 +106,7 @@ export function rail(b: BuildingTools, F: FR, t0: number, t1: number, y: number,
     const at = (u: number, yy: number): Q3 => [a[0] + (z[0] - a[0]) * u, yy, a[1] + (z[1] - a[1]) * u], L = Math.hypot(z[0] - a[0], z[1] - a[1]);
     if (kind === 'solid') { two([at(0, y), at(1, y), at(1, y + h), at(0, y + h)], c); return; }
     two([at(0, y + h - 0.07), at(1, y + h - 0.07), at(1, y + h), at(0, y + h)], c);
+    if (kind === 'glass' && L > 12) { /* panels with a joint */ const n = Math.round(L / 3), g = 0.02 / L; for (let k = 0; k < n; k++) { const p = k / n + g, q = (k + 1) / n - g; two([at(p, y + 0.08), at(q, y + 0.08), at(q, y + h - 0.07), at(p, y + h - 0.07)], 'canopyGlass'); } return; }
     if (kind === 'glass') { two([at(0, y + 0.08), at(1, y + 0.08), at(1, y + h - 0.07), at(0, y + h - 0.07)], 'canopyGlass'); return; }
     two([at(0, y + 0.08), at(1, y + 0.08), at(1, y + 0.13), at(0, y + 0.13)], c);
     const n = Math.max(2, Math.round(L / step)), e = 0.018 / L;
@@ -122,6 +123,30 @@ export function bayBox(b: BuildingTools, F: FR, t0: number, t1: number, y0: numb
   const S = face(sub(F, t0, t1 - t0, D), y0, y1, c);
   pane(b, S, 0.08, S.len - 0.08, y0 + 0.12, y1 - 0.12, {...g, depth: 0.08, edge: 0.06});
 }
+/** A volume on any plan hung on a wall (a V-shaped bay, a tapering balcony slab): `plan` runs from the viewer's left to right as [along, out], its ends
+ *  on the wall. `glaze` cuts a pane between the stated heights in every front longer than a metre; `rail` runs along the edge on top. */
+export function prow(b: BuildingTools, F: FR, plan: [number, number][], y0: number, y1: number, c: Col, o: {glaze?: [number, number][]; g?: Glaze; margin?: number; rail?: RailKind; railC?: Col; railH?: number; top?: Col} = {}) {
+  const w = plan.map(([t, u]): P2 => [F.f.origin[0] + F.f.tangent[0] * t + F.f.n[0] * u, F.f.origin[1] + F.f.tangent[1] * t + F.f.n[1] * u]);
+  for (let k = 0; k + 1 < w.length; k++) {
+    const S = G.fr(w[k], w[k + 1]), m = o.margin ?? 0.14;
+    if (o.glaze && S.len > 1) { const f = face(S, y0, y1, c); for (const [a, z] of o.glaze) pane(b, f, m, S.len - m, a, z, {depth: 0.1, ...o.g}); } else wall(b, S, y0, y1, c);
+    if (o.rail) rail(b, S, 0.02, S.len - 0.02, y1, -0.05, o.rail, o.railC ?? 'bronze', false, o.railH ?? 1.05);
+  }
+  G.capUp(b, w, y1, o.top ?? c); G.capDown(b, w, y0, c);
+}
+/** Upright ribs on a wall (pleated brick, standing seams), left out where an opening [t0, t1, y0, y1] is. */
+export function ribs(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, step: number, w: number, out: number, c: Col, skip: [number, number, number, number][] = []) {
+  const q: {pts: Q3[]}[] = [], n = Math.round((t1 - t0) / step);
+  for (let k = 0; k <= n; k++) {
+    const t = t0 + w / 2 + (t1 - t0 - w) * k / n, a = t - w / 2, z = t + w / 2;
+    let runs: [number, number][] = [[y0, y1]];
+    for (const [s0, s1, u0, u1] of skip) if (z > s0 - 0.03 && a < s1 + 0.03) runs = runs.flatMap(([p, r]): [number, number][] => u1 <= p || u0 >= r ? [[p, r]] : [[p, u0 - 0.05], [u1 + 0.05, r]]).filter(([p, r]) => r - p > 0.15) as [number, number][];
+    for (const [p, r] of runs) q.push(rect(a, z, p, r, out), {pts: [[a, p, 0], [a, p, out], [a, r, out], [a, r, 0]]}, {pts: [[z, p, out], [z, p, 0], [z, r, 0], [z, r, out]]}, {pts: [[a, r, out], [z, r, out], [z, r, 0], [a, r, 0]]});
+  }
+  addPolys(b, F.f, q, c);
+}
+/** The wall frame between two local points, seen from outside. */
+export const front = (at: (p: P2) => P2, a: P2, c: P2): FR => G.fr(at(a), at(c));
 /** Openings on a grid: columns as [middle, width], storeys as [foot, head]. */
 export const grid = (cols: [number, number][], rows: [number, number][], more: Partial<Item> = {}): Item[] => rows.flatMap(y => cols.map(([t, w]) => ({t, w, y, ...more})));
 /** `n` storeys `step` apart, the first from y0 to y1. */
@@ -168,11 +193,15 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
   if (o.passage) holes.push({t: (o.passage[0] + o.passage[1]) / 2, w: o.passage[1] - o.passage[0], y: [y0, o.passage[2]], kind: 'void', deep: -1});
   for (let i = 0; i + 1 < cuts.length; i++) faces.push(face(F, cuts[i], cuts[i + 1], colourAt((cuts[i] + cuts[i + 1]) / 2)));
   for (const h of holes) {
-    const t0 = h.t - h.w / 2, t1 = h.t + h.w / 2, g: Glaze = {frame: d.frame, edge: d.edge, depth: d.depth, glass: d.glass, surround: d.surround, head: d.head, sill: d.sill, bars: d.bars, ...Object.fromEntries(Object.entries(h).filter(([k, v]) => v !== undefined && !['t', 'w', 'y', 'kind', 'c', 'deep', 'rail', 'railC', 'railH', 'slab', 'bw', 'shift'].includes(k)))};
+    const t0 = h.t - h.w / 2, t1 = h.t + h.w / 2, g: Glaze = {frame: d.frame, edge: d.edge, depth: d.depth, glass: d.glass, surround: d.surround, head: d.head, sill: d.sill, bars: d.bars, ...Object.fromEntries(Object.entries(h).filter(([k, v]) => v !== undefined && !['t', 'w', 'y', 'kind', 'c', 'deep', 'rail', 'railC', 'railH', 'slab', 'bw', 'shift', 'arch'].includes(k)))};
     const on = faces.filter(f => h.y[0] < f.y1 - 1e-6 && h.y[1] > f.y0 + 1e-6);
     // an opening over a colour change is cut in the wall of the zone that holds most of it, and only the hole in the others
     const main = on.slice().sort((p, q) => Math.min(q.y1, h.y[1]) - Math.max(q.y0, h.y[0]) - (Math.min(p.y1, h.y[1]) - Math.max(p.y0, h.y[0])))[0];
     if (!main) continue;
+    if (h.arch) for (const e of [t0, t1]) { // the two corners over an arch, in the plane of the wall
+      const s = e === t0 ? 1 : -1, c: Q3 = [e, h.y[1], 0], p = Array.from({length: 6}, (_, k): Q3 => { const a = Math.PI / 2 * k / 5; return [e + s * h.w / 2 * (1 - Math.cos(a)), h.y[1] - h.arch! * (1 - Math.sin(a)), 0]; });
+      addPolys(b, F.f, p.slice(1).map((q, k) => ({pts: s > 0 ? [c, p[k], q] : [c, q, p[k]]})) as never, main.c);
+    }
     if (h.kind === 'bay') { bayBox(b, F, t0, t1, h.y[0], h.y[1], h.deep ?? 0.6, h.c ?? d.panel ?? 'concrete', {...g, cols: g.cols ?? 2}); continue; }
     if (h.kind === 'balcony') {
       const D = h.deep ?? 1.5, B = h.bw ?? h.w + 0.5, m = Math.max(0.02, h.t + (h.shift ?? 0) - B / 2), e = Math.min(F.len - 0.02, m + B), y = h.y[0], rc = h.railC ?? d.railC ?? 'bronze';
@@ -236,9 +265,33 @@ export function balconyFrame(b: BuildingTools, F: FR, ts: number[], ys: number[]
 export const mirror = (d: Design, w: number): Design => ({...d,
   cols: d.cols.map(c => ({...c, t: w - c.t, ...(c.shift ? {shift: -c.shift} : {})})), items: d.items?.map(i => ({...i, t: w - i.t})),
   boxes: d.boxes?.map(([a, c, ...r]) => [w - c, w - a, ...r] as [number, number, number, number, number, Col])});
+/** The stretch t0..t1 of a design as a design of its own (a dark foot under part of a wall, a wall that bends). An opening across the cut is left out. */
+export const slice = (d: Design, t0: number, t1: number, over: Partial<Design> = {}): Design => ({...d,
+  cols: d.cols.filter(c => c.t - c.w / 2 > t0 && c.t + c.w / 2 < t1).map(c => ({...c, t: c.t - t0})), items: d.items?.filter(i => i.t - i.w / 2 > t0 && i.t + i.w / 2 < t1).map(i => ({...i, t: i.t - t0})),
+  boxes: d.boxes?.filter(x => x[1] > t0 && x[0] < t1).map(([a, z, ...r]) => [Math.max(0, a - t0), Math.min(t1, z) - t0, ...r] as [number, number, number, number, number, Col]), ...over});
 /** Even columns: `n` windows `w` wide over a front `W` wide, all with the letters `s`. */
 export const even = (W: number, n: number, w: number, s: string, more: Partial<Column> = {}): Column[] => Array.from({length: n}, (_, k) => ({t: W * (k + 0.5) / n, w, s, ...more}));
 
+/** A gable wall with windows in it: upright strips between the window edges, each under the gable's outline. */
+function gableWall(b: BuildingTools, F: FR, d: Design, y: number, ye: number, Y: number, a: number, z: number, win: Item[]) {
+  const g = (t: number) => t < a ? ye + (Y - ye) * t / a : t > z ? ye + (Y - ye) * (F.len - t) / (F.len - z) : Y;
+  const ts = [...new Set([0, a, z, F.len, ...win.flatMap(i => [i.t - i.w / 2, i.t + i.w / 2])])].sort((p, q) => p - q), q: {pts: Q3[]}[] = [];
+  for (let k = 0; k + 1 < ts.length; k++) {
+    const p = ts[k], r = ts[k + 1], m = (p + r) / 2, i = win.find(w => m > w.t - w.w / 2 && m < w.t + w.w / 2);
+    if (i && i.y[0] > y + 0.01) q.push(rect(p, r, y, i.y[0], 0));
+    const f = i ? i.y[1] : y; q.push({pts: [[p, f, 0], [r, f, 0], [r, Math.max(f, g(r)), 0], [p, Math.max(f, g(p)), 0]]});
+  }
+  addPolys(b, F.f, q, d.wall);
+  for (const i of win) {
+    const p = i.t - i.w / 2, r = i.t + i.w / 2, [u, v] = i.y, D = i.depth ?? 0.18, e = i.edge ?? d.edge ?? 0.08, o = -D + 0.05, n = i.cols ?? 1, bar: {pts: Q3[]}[] = [];
+    addPolys(b, F.f, [{pts: [[p, u, 0], [p, u, -D], [p, v, -D], [p, v, 0]]}, {pts: [[r, u, -D], [r, u, 0], [r, v, 0], [r, v, -D]]}, {pts: [[p, v, -D], [r, v, -D], [r, v, 0], [p, v, 0]]}, {pts: [[p, u, 0], [r, u, 0], [r, u, -D], [p, u, -D]]}], d.wall);
+    addPolys(b, F.f, [rect(p, r, u, v, -D)], i.glass ?? d.glass ?? 'glass');
+    for (let k = 1; k < n; k++) { const t = p + i.w * k / n; bar.push(rect(t - e * 0.45, t + e * 0.45, u + e, v - e, o)); }
+    for (const x of i.bars ?? []) { const t = u + (v - u) * x; bar.push(rect(p + e, r - e, t - e * 0.45, t + e * 0.45, o + 0.004)); }
+    addPolys(b, F.f, [rect(p, r, u, u + e, o), rect(p, r, v - e, v, o), rect(p, p + e, u + e, v - e, o), rect(r - e, r, u + e, v - e, o), ...bar], i.frame ?? d.frame ?? 'frame');
+    if (i.sill) box(b, F, p - 0.05, r + 0.05, u - i.sill[0], u, 0, i.sill[1], i.sill[2]);
+  }
+}
 export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
   resetFaces();
   const [A, B] = r.front.map(at) as [P2, P2], [C, D] = r.rear.map(at) as [P2, P2], roof = r.roof ?? 'slate', foot = r.foot ?? 0;
@@ -262,13 +315,15 @@ export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
     if (h.gable) {
       const g = h.gable, mid = F.len / 2, half = g.tip / 2, y = h.top;
       for (const [Q, on] of [[F, true], [R, g.rear ?? true]] as [FR, boolean][]) if (on) {
-        addPolys(b, Q.f, [{pts: [[0, y, 0], [Q.len, y, 0], [mid + half, y + g.h, 0], [mid - half, y + g.h, 0]]}], h.front.wall);
-        const e = 0.16, k = g.coping ?? h.front.wall;
-        addPolys(b, Q.f, [{pts: [[0, y, 0.05], [e * 1.3, y, 0.05], [mid - half + e, y + g.h - e, 0.05], [mid - half, y + g.h, 0.05]]}, {pts: [[Q.len, y, 0.05], [mid + half, y + g.h, 0.05], [mid + half - e, y + g.h - e, 0.05], [Q.len - e * 1.3, y, 0.05]]}, {pts: [[mid - half, y + g.h - e, 0.05], [mid + half, y + g.h - e, 0.05], [mid + half, y + g.h, 0.05], [mid - half, y + g.h, 0.05]]}], k);
+        if (g.eave || g.win) gableWall(b, Q, h.front, y, y + (g.eave ?? 0), y + g.h, mid - half, mid + half, Q === F ? g.win ?? [] : []);
+        else addPolys(b, Q.f, [{pts: [[0, y, 0], [Q.len, y, 0], [mid + half, y + g.h, 0], [mid - half, y + g.h, 0]]}], h.front.wall);
+        const ye = y + (g.eave ?? 0); const e = 0.16, k = g.coping ?? h.front.wall;
+        addPolys(b, Q.f, [{pts: [[0, ye, 0.05], [e * 1.3, ye, 0.05], [mid - half + e, y + g.h - e, 0.05], [mid - half, y + g.h, 0.05]]}, {pts: [[Q.len, ye, 0.05], [mid + half, y + g.h, 0.05], [mid + half - e, y + g.h - e, 0.05], [Q.len - e * 1.3, ye, 0.05]]}, {pts: [[mid - half, y + g.h - e, 0.05], [mid + half, y + g.h - e, 0.05], [mid + half, y + g.h, 0.05], [mid - half, y + g.h, 0.05]]}], k);
       }
       const l0 = lerp(c.f0, c.f1, 0.5 - half / F.len), l1 = lerp(c.f0, c.f1, 0.5 + half / F.len), m0 = lerp(c.r0, c.r1, 0.5 - half / R.len), m1 = lerp(c.r0, c.r1, 0.5 + half / R.len), Y = y + g.h;
       const quad = (v: [P2, number][]) => { const f = {origin: [0, 0], tangent: [1, 0], n: [0, 1]} as FR['f']; addPolys(b, f, [{pts: v.map(([p, yy]) => [p[0], yy, p[1]] as Q3)}], g.roof ?? roof); };
-      quad([[c.f0, y], [l0, Y], [m0, Y], [c.r0, y]]); quad([[l0, Y], [l1, Y], [m1, Y], [m0, Y]]); quad([[l1, Y], [c.f1, y], [c.r1, y], [m1, Y]]);
+      const ye = y + (g.eave ?? 0); if (g.eave) for (const s of [G.fr(c.r0, c.f0), G.fr(c.f1, c.r1)]) wall(b, s, y, ye, h.front.wall);
+      quad([[c.f0, ye], [l0, Y], [m0, Y], [c.r0, ye]]); quad([[l0, Y], [l1, Y], [m1, Y], [m0, Y]]); quad([[l1, Y], [c.f1, ye], [c.r1, ye], [m1, Y]]);
     }
     if (h.pent) {
       const p = h.pent, inset = (a: P2, z: P2, d0: number, d1: number): [P2, P2] => { const L = Math.hypot(z[0] - a[0], z[1] - a[1]); return [lerp(a, z, d0 / L), lerp(a, z, 1 - d1 / L)]; };
