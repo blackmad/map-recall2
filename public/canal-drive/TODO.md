@@ -813,7 +813,6 @@ closer camera and the arrival card in the overlay", "Delivery round v0", "Delive
   AHN is 2020, so boats replaced since carry the old height; near-tier GPU cost on a phone is unmeasured.
 - After the stained boards (2026-12-23): 1,109 drawn boats take their wall colour from the shares, not from a photo; the photos are of 2016-2021, so
   a boat repainted since shows its old colour. Small private boats along the quays are not drawn yet (reading them from the 2026 aerial).
-  A sky-blue hole shows in a bridge's side on the Prinsengracht near 52.3672, 4.8824 looking 20 degrees.
 - Synthetic ship hulls moored alongside still hash their bow end (end-on ones read it from the berth since G5).
 - 21 long rectangles were unseen (trees, shadow) and stay arks; the remaining 1,192 boats without a photo form rely
   on the shape classifier.

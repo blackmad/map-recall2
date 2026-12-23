@@ -336,7 +336,8 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
   /** Openings planned along a side wall (G6) and drawn. */
   const wall = (start: number, end: number, wallB: number, floor: number, vocab: WallVocab, salt: string): Opening[] => {
     const plan = planOpenings(start, end, vocab, k => rnd(`${salt}:${k}`));
-    for (const [k, o] of plan.entries()) drawOpening(sink, fr, o, wallB, floor, tier, frameHex, dress ? { pane: paneTone(rnd(`${salt}:pane${k}`)), curtains: plan.length < 14 && rnd(`${salt}:curtain${k}`) < 0.55 } : undefined);
+    // The number goes first: this hash hardly stirs its last letter, and a whole wall drew the same blind.
+    for (const [k, o] of plan.entries()) drawOpening(sink, fr, o, wallB, floor, tier, frameHex, dress ? { pane: paneTone(rnd(`${k}:pane:${salt}`)), curtains: plan.length < 14 && rnd(`${k}:curtain:${salt}`) < 0.55 } : undefined);
     return plan;
   };
   /** An axis-aligned box in the boat frame; `hex` colours the lid (none when null), `side` the walls. */

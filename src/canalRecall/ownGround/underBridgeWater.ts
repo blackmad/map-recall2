@@ -16,13 +16,13 @@ export interface UnderBridge {
   shores: Vec2[][]; shoreLevels: number[];
 }
 
-/** A shore piece this long is tested as one. */
-const PIECE_M = 1;
+/** A shore piece this long is tested as one: as short as quayWallMesh cuts any, so both ask about the same pieces. */
+const PIECE_M = 0.5;
 /** The carried water reaches this far into the water at both ends, so no seam shows. */
 const LAP_M = 0.3;
 
 /**
- * The shores with a point every metre under a deck: whether a piece is a bank or lies across the canal is asked at its
+ * The shores with a point every half metre under a deck: whether a piece is a bank or lies across the canal is asked at its
  * middle, and an 8 m piece that is half of each left a slit of sky beside the bridge.
  */
 export function finerUnderDecks(shores: readonly Vec2[][], under: Test): Vec2[][] {

@@ -19,6 +19,11 @@
   with small ripples that take the tone of the houses, and of the sky only far off; no mirror and no sun disc (David, 2026-10-13). A quay
   is weathered brick (the scanned wall brick) with a wet foot, moss and stone blocks on top. All canals, one shader edit each on the
   ground's own materials: no extra draw, no new download.
+- **Water under bridges (`ownGround/underBridgeWater.ts`, `decks.ts quayUnderDeck`):** the extract's water polygons stop at a bridge's faces, and
+  every shore in a deck's corridor had its quay wall left out, real banks too. From the boat the sky showed through the arches (Leidsegracht at
+  the Herengracht, BRU0047) and beside the abutment (BRU0096). The water is carried from face to face with a wall along each side, and a bank
+  under a deck keeps its wall, up into a low bridge's slab or up to the bank under a viaduct. Around the Leidsegracht (cell -2_-1) 114 m of open
+  shore became 4 m.
 
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
