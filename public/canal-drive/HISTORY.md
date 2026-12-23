@@ -1,5 +1,30 @@
 # Canal Recall — what is built
 
+## Every market stall differs from its neighbour (2026-12-23)
+
+David: "albert cuyp needs greater diversity of stalls, but looks good!"
+
+- **Cause.** The kit knew six trades for the Cuyp, each with one model, and the placer let a quarter of the stalls copy their neighbour on purpose. Of
+  252 stalls 95 stood beside one of their own trade, 74 of them under the same canvas, up to six in a row. The same held in every market: 77 of 157 on
+  the Dapper, 68 of 147 on the Westerstraat.
+- **What it sells.** Read off the one full market-day drive (panoramas of 2021-04-23, both rows, every ten metres): bread, nuts, olives, stroopwafels, juice,
+  spices, toiletries, socks, phone cases, sausages, hot food, wool, suitcases, sunglasses and a coffee cart joined the kit (`markets/tradeGoods.ts`).
+  The city's thumbnails stop at the horizon; the counters only show in the equirectangular images.
+- **Looks.** Common trades have two or three close-up models (`markets/stallLooks.ts`): fruit by the bowl or farm crates, jeans or football shirts, a wall of
+  cheese, tulips by the crate, pans or toys. A look is close-up only: all looks share the trade's far model.
+  Trailers with an awning, pop-up tents, chalk boards, bunting, lamps and lanterns vary the stand itself. Boards still name trades, not firms.
+- **Placing** (`chooseStall`). Never the neighbour's trade while the market has another; a quarter as likely when one stands within 13 m, so not across the
+  aisle or one row over either; a trade that must repeat takes the look used least nearby. Coloured canvas never hangs beside its own colour. Each of
+  the 21 palettes has a mix of its own. The Spui sells only books, so its neighbours alternate between spines and prints.
+- **Counts.** The Cuyp: 6 trades -> 25, the poffertjes stand not counted. Neighbours of one trade, all markets but the Spui: from 454 to 0, held by a test.
+- **Found on the way.** The far fruit model was wound face down, so beyond 42 m every fruit stall was a bare counter, and the far fish hid behind a dark
+  guard. Both show now, and a test asks every far model to face the aisle.
+- **Cost.** One instanced draw per trade and look took the Cuyp from 21 draws to 67. All goods are now one `THREE.BatchedMesh`
+  (`engine/marketGoodsBatch.ts`): 13 draws, the poles, canvas and boards included, shadows aside. A close-up model is built when the first stall needs it, one
+  a frame. The close-up goods on the Cuyp went from 66 k to 81 k triangles (phone 30 k to
+  43 k), the rest stayed the same. Frame rate not timed.
+- `npx tsx scripts/markets/goods-sheet.ts` draws every trade and look on contact sheets in seven seconds, without a browser.
+
 ## Click a shop, get the shop (2026-12-23)
 
 David: "when I click a business, I want the info card to be info about the business and a link to it somewhere". A click on any shopfront said only
