@@ -1,5 +1,5 @@
 {
-  "toolchain": "d92992cc05a0ff9aee52cf2cb26b1ed3c4b836530a0dd3b6897a306c97c7de72",
+  "toolchain": "76a74603f562d8ba2e81c6260ccb4ae91abd16a2a069b9c62e7d5d941614c573",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -625,6 +625,7 @@
     "muziekgebouw-bimhuis": "f3b2f4a1a2f4d28da2d5698ba97a233856d74af11ee7376687acf7b02ab8e3a0",
     "muziekschool-jacob-van-campen": "269f4b426e89fecafabbda2e4fb61739622e276a48c2a5e1e3f0ec64b8300283",
     "naco-house": "fa0b1e0734b8cbbc2863c72be7280b3628f090202ee7c1d67438cb393ea2541a",
+    "narva-252366": "2807d4edfe6be5de5334893fa9aa63daa76317d9d4e0411dd4df79782fa67d8a",
     "nassaubioscoop": "92020555be6ecc9c3065352d2cc67b20f8ef3e68f6d597a4a91eadcb083e84b6",
     "nassaukerk": "e8d241c8187c328ca4902b6fe5aaf040129442d6a4e83d83ab218f3aea5808d9",
     "national-holocaust-museum": "7ea433609a15587b549839d0e79d67fa1199a4b1671d491e34b49c2ef5cab86e",

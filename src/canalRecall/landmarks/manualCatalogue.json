@@ -313681,5 +313681,137 @@
     ]
    ]
   }
+ },
+ {
+  "id": "narva-252366",
+  "name": "Narva-eiland, north-eastern rows",
+  "modelUrl": "./models/narva-252366.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012252366"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88226411,
+    52.3935784
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 103.4,
+   "widthMetres": 111.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88226411,
+    52.3935784
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012252366 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00020 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.1,
+  "galleryView": {
+   "yawDeg": 235,
+   "pitchDeg": 14
+  },
+  "bagYear": 2021,
+  "materialOverrides": {
+   "frame": "#3f4649",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#54585a",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#77665c",
+   "red": "#b46c53",
+   "pink": "#80534e",
+   "greyBrick": "#9b9289",
+   "blue": "#828a90",
+   "ochre": "#c4aa72",
+   "stone": "#e6e3da",
+   "white": "#efede6",
+   "concrete": "#b9b3aa"
+  },
+  "attribution": {
+   "title": "Narva-eiland, north-eastern rows",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00020/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8832128,
+      52.3938269
+     ],
+     [
+      4.8832082,
+      52.3938302
+     ],
+     [
+      4.8830725,
+      52.3939273
+     ],
+     [
+      4.8829239,
+      52.3940345
+     ],
+     [
+      4.8827891,
+      52.3941319
+     ],
+     [
+      4.8827844,
+      52.3941352
+     ],
+     [
+      4.8815819,
+      52.3935111
+     ],
+     [
+      4.8815934,
+      52.3935028
+     ],
+     [
+      4.8815985,
+      52.3934991
+     ],
+     [
+      4.8817193,
+      52.3934117
+     ],
+     [
+      4.8818717,
+      52.393302
+     ],
+     [
+      4.8818718,
+      52.3933019
+     ],
+     [
+      4.8819931,
+      52.3932147
+     ],
+     [
+      4.8819976,
+      52.3932114
+     ],
+     [
+      4.8819979,
+      52.3932112
+     ],
+     [
+      4.8820097,
+      52.3932027
+     ],
+     [
+      4.8832128,
+      52.3938269
+     ]
+    ]
+   ]
+  }
  }
 ]
