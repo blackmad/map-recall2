@@ -4554,6 +4554,13 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     frame: {slot: 'frame', measured: '#40474b', why: 'the dark grey window frames'},
     glass: {slot: 'glass', measured: '#5f8096', why: 'window glass, blue with sky'},
   },
+  'marinekazerne-kattenburgerstraat': {
+    red: {slot: 'brick', measured: '#8a6652', why: 'palette name only: the redder rubbed-brick arches of the blind niches and the gateway'},
+    white: {slot: 'paint', measured: '#b9bdba', why: 'palette name only: lead on ridges, hips, dormer cheeks and pediment'},
+    copper: {slot: 'slate', measured: '#777d82', why: 'palette name only: the standing-seam zinc roof of the yard pavilion'},
+    green: {slot: 'paint', measured: '#33483f', why: 'the dark green boarded lunette, folded gate leaves and hoist panel'},
+    blue: {slot: 'paint', measured: '#3c4854', why: 'palette name only: the blue-grey panels of the porter\'s lodge'},
+  },
 };
 
 /**
