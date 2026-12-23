@@ -43,7 +43,15 @@
         {
           "src": "whats-new/2026-12-23-micropia-ledenlokalen-before.jpg",
           "alt": "A red block with thin yellow window bars",
-          "caption": "Ledenlokalen, Plantage Middenlaan — Before"
+          "caption": "Ledenlokalen, Plantage Middenlaan — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0,
+              0.41,
+              0.45
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-23-micropia-ledenlokalen-after.jpg",
@@ -64,7 +72,15 @@
         {
           "src": "whats-new/2026-12-23-de-krakeling-before.jpg",
           "alt": "A plain red shed with a grey roof across the water",
-          "caption": "De Krakeling, Haarlemmerweg — Before"
+          "caption": "De Krakeling, Haarlemmerweg — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.2,
+              0.47,
+              0.26
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-23-de-krakeling-after.jpg",
@@ -74,7 +90,15 @@
         {
           "src": "whats-new/2026-12-23-vondelstraat-39-before.jpg",
           "alt": "A blank red box beside a tree",
-          "caption": "Vondelstraat 39 — Before"
+          "caption": "Vondelstraat 39 — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0,
+              0.34,
+              0.5
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-23-vondelstraat-39-after.jpg",
@@ -84,7 +108,15 @@
         {
           "src": "whats-new/2026-12-23-weesperstraat-284-before.jpg",
           "alt": "A white tower with equal dark windows",
-          "caption": "Weesperstraat 284-386 — Before"
+          "caption": "Weesperstraat 284-386 — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0,
+              0.19,
+              0.46
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-23-weesperstraat-284-after.jpg",
