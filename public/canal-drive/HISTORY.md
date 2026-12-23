@@ -1,5 +1,27 @@
 # Canal Recall — what is built
 
+## The next five real playgrounds (2026-12-22)
+
+Same standing choice ("The best photographed, any designer"), the next five after looking at 21 candidates in street photos.
+
+- **Quellijnstraat** (slide, spinning pole, rope web), **Vrolikstraat towers** (two towers with a rope bridge and slide, wall with flower boxes), **Celebesstraat** (swing, rocking arc, climbing arch and two slides, renewed in 2025), the **Willem Augustinpark hammocks** (second terrace: four hammocks between ten leaning posts, two sunk trampolines) and the **Hobbemakade** sandpit with its steel dome. 10,000 to 39,000 triangles each.
+- **Shared shapes** (`playPlaces/shapes.ts`): `tube`, `smooth`, `fill`, `slab` (a board cut to an outline), `coil` (a spring) and `drape` (a flat shape laid over sloping ground, first written for the Spinozastraat) and `sprig` (a stem with leaves). The two terraces of the Willem Augustinpark share their wall, steps, posts and ropes; the two Vrolikstraat places share deck, railing, slide, spring seat and box wall. The older places come out the same as before.
+- **Flower boxes and bricks on both Vrolikstraat walls:** the plants were smooth lumps and the bricks twice their real size; plants now have stems with leaves, bricks are 22 by 6.6 cm.
+- **Floors sank under the paving:** the game's ground rises towards the railway on the Celebesstraat and by 14 cm across the Hobbemakade, so a flat sheet read at one point went under it. The Celebesstraat follows a surface fitted to the ground (`ground`), the Hobbemakade leans 1 cm a metre with it (`IconSoup.add`'s `rise`).
+- **Benches:** the map put three benches of its own inside the Hobbemakade walls; `noBench` takes them out of parks-v1, and the place draws the real ones.
+- **Rejected after a look at the photos:** OSM 615896511, 1175463108, 1304892362, 1565520063, 1075625705, 526537512, 674043899, 4847791, 26219729, 108299001, 1163007204, 1393302004 and 1464425837/8: behind hedges or cars, too far from a camera, or mostly plain ball courts.
+
+## Five more real playgrounds, the best photographed ones (2026-12-22)
+
+David on which to build next: "The best photographed, any designer" (decision card). The playgrounds with clear street photos were ranked by how many ride routes pass them, and the top five built.
+
+- **Zeeburgerdijk** (climbing net and swing), **Vrolikstraat** (tower and slide), **Willem Augustinpark** (mesh houses hung on tall poles), **Timorplein** (spider frame with slide, basket swing, climbing boar, carved crocodile) and the **Spinozastraat** lawn (flower tower, turtle, numbered snake, blue ball court). One file each in `playPlaces/`, 4,000 to 28,000 triangles.
+- **Method:** 20 to 100 clicks on feet, joints and corners over four to twelve panoramas in one fit that also solves each camera's place, height and turn; mean error 0.07 to 0.4 degrees, 2 to 10 cm. The model's edges are then drawn over every photo and corrected. Street names come from the routing extract: the Timorplein was first named after the wrong one.
+- **Swapped:** the sunken basin on the Nieuwezijds Voorburgwal ranked higher, but the ground has no way to draw a pit. The Spinozastraat took its place.
+- **Sloping ground:** a place reads one ground height, so a wide flat surface needs its own slope. Willem Augustinpark has the real level terrace with walls; the Spinozastraat lawn follows a surface fitted to the game's ground.
+- **Doubled walls:** the city's map also has the Timorplein seat wall, and a round wall on the Spinozastraat that no photo shows. A place's `noWall` ring takes those stretches out of parks-v1 and ground-extras-v1 (`clearWalls`, run by `clear-play-places.ts` and by `build-ground-extras.ts`).
+- **Standing too low after a jump:** the street icon layer (playgrounds, cranes, herring stalls) waited for the ground's news, which comes after the buildings have re-based in slices and starts over with each piece of relief. In one run the Zeeburgerdijk net stood half a metre in the grass. What is near now reads its own ground four times a second, and nothing shows until its ground is known (`streetIcons.test.ts`).
+
 ## The tile compiler's reference runs everywhere (2026-12-22)
 
 `tileBuildings/golden.test.ts` asked for the source pack and skipped without it, so it ran on one Mac and had been wrong since 18 December (PR 434)

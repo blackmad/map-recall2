@@ -1768,6 +1768,172 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Another five real playgrounds",
+      "text": "The hammocks in the Willem Augustinpark, the swing and rocking arc by the railway on the Celebesstraat, the walled sandpit on the Hobbemakade, the slide and rope web on the Quellijnstraat and the towers with their rope bridge on the Vrolikstraat now stand where they really are, measured from street photos.",
+      "where": [
+        4.93352,
+        52.35985
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-playground-celebesstraat-before.jpg",
+          "alt": "Bare paving under the railway embankment",
+          "caption": "Celebesstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-celebesstraat-after.jpg",
+          "alt": "The same strip as a green lawn with a swing, a black rocking arc, a climbing arch and slides behind a green railing",
+          "caption": "Celebesstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-hobbemakade-before.jpg",
+          "alt": "A patch of paving with three benches in the grass",
+          "caption": "Hobbemakade — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.38,
+              0.65,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-hobbemakade-after.jpg",
+          "alt": "A low brick wall round a red and yellow slide, a steel dome, a spring seat and a sandpit",
+          "caption": "Hobbemakade — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-willem-hammocks-before.jpg",
+          "alt": "An empty paved square",
+          "caption": "Willem Augustinpark — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.18,
+              0.5,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-willem-hammocks-after.jpg",
+          "alt": "Coloured hammocks hung between tall leaning posts on a raised terrace",
+          "caption": "Willem Augustinpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-quellijnstraat-before.jpg",
+          "alt": "An empty pavement",
+          "caption": "Quellijnstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.2,
+              0.5,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-quellijnstraat-after.jpg",
+          "alt": "An orange play strip behind a grey railing, with a steel slide and a rope web",
+          "caption": "Quellijnstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-vrolikstraat-towers-before.jpg",
+          "alt": "An empty square in front of the houses",
+          "caption": "Vrolikstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.9
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-vrolikstraat-towers-after.jpg",
+          "alt": "Steel towers with a blue rope bridge and a slide behind a wall with flower boxes",
+          "caption": "Vrolikstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Five more real playgrounds",
+      "text": "The hanging houses in the Willem Augustinpark, the spider frame, boar and crocodile on the Timorplein, the flower tower and number snake on the Spinozastraat, the net tunnel on the Vrolikstraat and the climbing net on the Zeeburgerdijk now stand where they really are, measured from street photos.",
+      "where": [
+        4.91261,
+        52.36177
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-playground-spinozastraat-before.jpg",
+          "alt": "A paved square with a round brick wall that is not there in reality",
+          "caption": "Spinozastraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              1,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-spinozastraat-after.jpg",
+          "alt": "The same corner as a green lawn with a flower tower, a turtle, coloured dots, a number snake and a blue ball court",
+          "caption": "Spinozastraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-willem-augustinpark-before.jpg",
+          "alt": "An empty paved square with strips of grass",
+          "caption": "Willem Augustinpark — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-willem-augustinpark-after.jpg",
+          "alt": "Steps up to a terrace with orange, yellow and pink houses hung between tall poles",
+          "caption": "Willem Augustinpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-timorplein-before.jpg",
+          "alt": "The square with a low hedge and nothing to play on",
+          "caption": "Timorplein — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              1,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-playground-timorplein-after.jpg",
+          "alt": "The square with a steel spider frame and slide, a basket swing, a wooden boar and a carved crocodile",
+          "caption": "Timorplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "The oliebollen round is one ride now (?delivery=1)",
       "text": "The order form is gone. You start on the bike beside the oliebollen stall with four bags in the crate, and one small ticket says where the first one goes and how a local would send you: every turn, by street name. Read the corner signs to find them; the bike rides slower on a delivery so you can. Someone waves at the door, and the next bag starts from there. Stuck? Ask the way, then see roughly where it is on the map, then follow the needle. There is still no clock. Add ?delivery=1 to the ride's address to try it.",
       "images": [
