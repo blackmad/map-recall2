@@ -949,6 +949,10 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   window grid), and generated houses (`blank-walls-census.ts`). Eight shop-street blocks still need a recompile for their corner windows but fail
   the install gate on older faults: baerle-56-88, evertsen-43-57, hooft-114-142, hooft-29-63, utrechtse-48-76 (roof z-fight), evertsen-7-41
   (openings outside the wall), hooft-67-99 (roof under the crown), schuyt-8-16 (a dormer without room for its window).
+- **Post-war housing, left over** (fronts shipped 2026-12-22, HISTORY; sample and readings in `scripts/postwar-fronts/`): stair
+  doors and garages stand above the pavement where the wall's foot shows; the bay beside a stair door keeps its house window; stair glazing is not drawn; low rows
+  have flat roofs where photos show tiles; three-light windows are drawn as two; modern presets 2, 3 and 6 (smooth walls,
+  ribbons) are unchanged. Wall colours belong to the finish item above.
 - **Walls that draw no windows** (`lane/blank-walls-20261212`, brief
   `docs/handoffs/lane-depth-blank-walls-20261212.md`). What David's notes of 2026-12-11 turned out to be, and where
   each stands (the notes carry the same text in the feedback queue):

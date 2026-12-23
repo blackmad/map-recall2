@@ -83,7 +83,7 @@ export function windowSpans(c: ExtraContext, s: number): Span[] {
   const o = openingsOf(c), l = c.layout, bw = l.bayWidthM, g = l.gridStartM ?? 0, out: Span[] = [];
   const doors = new Set(l.doorBays);
   for (let i = 0; i < l.bays; i++) {
-    const row: OpeningRow | null = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront ? null : o.ground;
+    const row: OpeningRow | null = s >= 0 ? o.upper : doors.has(i) ? o.doorWindow : c.shopfront || (c.postwarFront?.ground && c.streetSide) ? null : o.ground;
     if (!row) continue;
     const z = s >= 0 ? storeyZ(c, s) : c.base, h = s >= 0 ? l.storeyM : l.groundM;
     // House rows: a stated window share (houseLine/rowSeries.ts ROW_TYPE_LOOK) widens the upper windows to that share of
@@ -966,7 +966,7 @@ function runBand(c: ExtraContext, s: ExtraSink, z0: number, z1: number, out: num
   if (!holes.length) s.strip(c.f, 0, c.f.len, out, z0, z1, hex);
   else rowBand(c, s, holes, z0, z1, out, hex);
 }
-function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1: number, out: number, hex: string, minH = 0.035): void {
+export function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1: number, out: number, hex: string, minH = 0.035): void {
   const openings = wallOpeningRects(c);
   const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
   if (!fit) return;

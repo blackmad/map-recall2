@@ -28696,6 +28696,17 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 6.5) {
+      // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
+      // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
+      float xb = muntin > 8.5 ? xm : r.x + (r.y - r.x) * (muntin < 7.5 ? 0.66 : 0.34);
+      if (band) { bv = wsBarFade(5.0, fpx.x); barMean = (1.0 - bv) * 10.0 / wp; }
+      bars = bv * wsBarV(p, fw, py0, py1, xb, 5.0);
+      if (muntin < 8.5) {
+        float ca = muntin < 7.5 ? xb : px0, cb = muntin < 7.5 ? px1 : xb;
+        if (band) { bh = wsBarFade(3.0, fpx.y); barMean += (1.0 - bh) * 6.0 * (cb - ca) / (hp * wp); }
+        bars = max(bars, bh * wsBarH(p, fw, ca, cb, top - 0.3 * h, 3.0));
+      }
     } else if (muntin > 5.5) {
       // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
       // mullion stopping at the toplight bar.
@@ -28716,7 +28727,7 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float jambShade = 1.0 - 0.30 * jambed * exp(-min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0)) / max(10.0, fpx.x));
     float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : muntin < 4.5 ? top - 0.5 * h - 3.0 : top - 0.27 * h - 2.0;
     float barShown = muntin > 3.5 && muntin < 4.5 ? (band ? wsBarFade(3.0, fpx.y) : 1.0) : bh;
-    float barShade = (muntin > 0.5 && muntin < 4.5) || muntin > 5.5 ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
+    float barShade = (muntin > 0.5 && muntin < 4.5) || (muntin > 5.5 && muntin < 6.5) ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
     float recessShade = headShade * jambShade * barShade;
     float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
     float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);
@@ -29145,6 +29156,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     });
     sillShade(p, x, bottom - 6, w, 6, 9, 0.5);
   }
+  var CASEMENT_SPLIT = 0.66;
+  var CASEMENT_POST_PX = 10;
+  var CASEMENT_TOPLIGHT = 0.3;
   function windowAt(p, x, y, w, h, v, door) {
     const { ctx } = p;
     const shape = v.shape, headRise = Math.min(w * 0.1, h * 0.07);
@@ -29318,6 +29332,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       const bar = 4, tb = y + h * 0.27;
       ctx.fillRect(x + m, tb - bar / 2, w - 2 * m, bar);
       ctx.fillRect(x + w / 2 - bar / 2, tb, bar, y + h - m - tb);
+    } else if (v.sash === "wide-narrow" || v.sash === "narrow-wide") {
+      const right = v.sash === "wide-narrow", xb = x + w * (right ? CASEMENT_SPLIT : 1 - CASEMENT_SPLIT), post = CASEMENT_POST_PX;
+      ctx.fillRect(xb - post / 2, y + m, post, h - 2 * m);
+      ctx.fillRect(right ? xb : x + m, y + h * CASEMENT_TOPLIGHT - 3, right ? x + w - m - xb : xb - x - m, 6);
+    } else if (v.sash === "two-lights") {
+      ctx.fillRect(x + w / 2 - CASEMENT_POST_PX / 2, y + m, CASEMENT_POST_PX, h - 2 * m);
     } else if (v.sash === "mullions") {
       for (let c = 1; c < 4; c++) ctx.fillRect(x + m + (w - 2 * m) * c / 4 - 1.5, y + m, 3, h - 2 * m);
     } else if (v.sash === "plain") {
@@ -29887,6 +29907,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const height = v.openingHeight !== void 0 ? Math.min((y === 70 || y === 76 ? GROUND_PX : STOREY_PX) * v.openingHeight, h * 1.18) : h * (v.proportions === "wide" ? 0.76 : v.proportions === "balanced" ? 0.88 : 1);
     return { width, y: y + (h - height) / 2, height };
   }
+  var sashAt = (v, i) => v.sash === "wide-narrow" && i % 2 === 0 ? { ...v, sash: "narrow-wide" } : v;
   function layoutWindows(p, v, w, y, h) {
     const geometry = bayWindowGeometry(v, y, h, p.look), ww = geometry.width;
     y = geometry.y;
@@ -29915,7 +29936,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       for (const q2 of pairLayout(w, ww)) windowAt(p, q2.x, y, q2.w, h, { ...v, sash: q2.sash });
       return;
     }
-    for (let i = 0; i < v.windows; i++) windowAt(p, (i + 0.5) / v.windows * w - ww / 2, y, ww, h, v);
+    for (let i = 0; i < v.windows; i++) windowAt(p, (i + 0.5) / v.windows * w - ww / 2, y, ww, h, sashAt(v, i));
     if (v.facadeAssembly === "french-balcony") frenchBalconyRails(p, v, w, ww, y, h);
     if (v.facadeAssembly === "balcony-band" && (v.kind === "upper" || v.kind === "upperTall")) balconyBand(p, w);
   }

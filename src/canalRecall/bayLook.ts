@@ -26,8 +26,9 @@ import { postwarKitFor, type PostwarKit, type PostwarStyle } from './postwarKit/
 import { labToRgb, rgbToLab } from './look/brickTone.js';
 import { eraPreset, eraWindowsOn } from './look/eraWindows.js';
 import { C19_SMALL_BASE, CANAL_LARGE_STYLE, CANAL_SMALL_STYLE, panePreset, smallPanesOn, statedPanes } from './look/smallPanes.js';
+import { POSTWAR_PRESETS, postwarWindowFor, postwarWindowsOn } from './look/postwarWindows.js';
 import { BRICK_TONE_FAMILIES, C19_CORRECTED, C19_DEFAULT_POOL, C19_KEYSTONE_OF_ARCH, brickToneHex, brickToneStrength, c19WindowsOn, statedPick, type StatedWindows } from './look/c19Windows.js';
-import { MODERN_CORRECTED, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
+import { MODERN_CORRECTED, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
 
 /**
  * The contemporary family's tall preset (contemporaryFamily.ts, `?newbuildFamily=1`): two tall windows to the floor per
@@ -126,7 +127,9 @@ const C19_FIX = c19WindowsOn();
 const MODERN_FIX = modernWindowsOn();
 // Lane street-look (`?eraWindows=1`, look/eraWindows.ts): the pre-1945 presets at their period's measured window shape, in place.
 const ERA_FIX = eraWindowsOn();
-const listedPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || (MODERN_FIX && archetype === 'modern' && MODERN_CORRECTED[style]) || BAY_STYLES[archetype][style];
+// Lane post-war housing (`?postwarWindows=1`, look/postwarWindows.ts): modern presets 4 and 5 are the two post-war cells.
+const POSTWAR_FIX = postwarWindowsOn();
+export const listedPreset = (archetype: Archetype, style: number): BayStyle => (C19_FIX && archetype === 'c19' && C19_CORRECTED[style]) || (MODERN_FIX && archetype === 'modern' && MODERN_CORRECTED[style]) || (POSTWAR_FIX && archetype === 'modern' && POSTWAR_PRESETS[style]) || BAY_STYLES[archetype][style];
 // Small panes (`?smallPanes=1`, look/smallPanes.ts): the pale-block canal preset paints large panes, in place.
 const PANES_FIX = smallPanesOn();
 const panedPreset = (archetype: Archetype, style: number): BayStyle => PANES_FIX ? panePreset(archetype, style, listedPreset(archetype, style)) : listedPreset(archetype, style);
@@ -487,10 +490,15 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // that paints it (Weteringschans: the 1880s T-window, large panes under a transom light, not six-over-six).
   const sashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, picked, spec.sash, spec.bays) : picked;
   const headed = spec?.plainHead && !recipe && !vocab && !contemporary && !painted ? plainHeadStyle(archetype, sashed, spec.bays) : sashed;
+  // Generated housing of 1945-1984 (look/postwarWindows.ts): its block's post-war cell and wall grid. A front whose frame
+  // was read off a photo, a kit read, an office or shop use, and anything described keep their pick. Presets 4 and 5 now paint those
+  // cells, so any other pick of them takes its smooth twin (2, 3).
+  const postwarWindow = POSTWAR_FIX && archetype === 'modern' && look === 'photo' && vocab?.use === 'housing' && !postwarRead && !recipe && !spec && !described && pandId !== null && measuredStyle === null && !painted && !MODERN_FRAME_READINGS.has(id.replace(/^NL\.IMBAG\.Pand\./, ''))
+    ? postwarWindowFor(headed, year, modernBlockSeed(id, year, heightM, at ?? modern?.at)) : null;
   // Lane C pass 4c (`?c19Windows`): the repainted c19 cells are shared, so a described front keeps the preset that still says
   // what it states (look/c19Windows.ts statedPick: head first, then the lights). Off, or nothing stated: as picked.
   const worded = C19_FIX && archetype === 'c19' && look === 'photo' && statedWindows && !recipe && !vocab && !contemporary && !painted && measuredStyle === null
-    ? statedPick(headed, statedWindows).style : headed;
+    ? statedPick(headed, statedWindows).style : postwarWindow ? postwarWindow.style : POSTWAR_FIX && archetype === 'modern' && (headed === 4 || headed === 5) ? headed - 2 : headed;
   // Small panes (`?smallPanes=1`, look/smallPanes.ts): what the front's photo says. The cell has a flat head and two windows.
   const panesOpen = PANES_FIX && look === 'photo' && !recipe && !vocab && !contemporary && !painted && measuredStyle === null && !spec?.sash;
   const photoPanes = panesOpen ? statedPanes(statedWindows?.kind) : null;
@@ -501,7 +509,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
   // The preset the same pand draws with the window flags at 0 (no corrected cells, no c19 or frame re-pick, no stated pick):
   // its openings decide every wall extra that is not window trim (facadeOpenings Openings.zeros), so the flags add or
   // remove no erker, balcony or canopy. Absent when the flags are off or change nothing about the preset.
-  const zStyle = (C19_FIX || MODERN_FIX || ERA_FIX || PANES_FIX) ? (() => {
+  const zStyle = (C19_FIX || MODERN_FIX || ERA_FIX || PANES_FIX || POSTWAR_FIX) ? (() => {
     const zPick = measuredStyle !== null ? measuredStyle : painted ? PAINTED_BASE_STYLE[archetype]! : ownStyle();
     const zSashed = spec?.sash && !recipe && !vocab && !contemporary && !painted ? sashStyle(archetype, zPick, spec.sash, spec.bays) : zPick;
     return spec?.plainHead && !recipe && !vocab && !contemporary && !painted ? plainHeadStyle(archetype, zSashed, spec.bays) : zSashed;
@@ -555,7 +563,7 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
     plain: painted ? painted.plain : bayLayer(archetype, style, 'plain'),
     // Lane E (`?wallSurface=1`): the finish rule moved a post-war style to its twin. A bare wall (a shed, no facade) paints
     // its own mapped colour, not the vocabulary's, so the mesher keeps today's plain cell for it (plainKept).
-    ...(!painted && (contemporary?.finishFrom ?? vocab?.finishFrom) !== undefined && style === (contemporary ?? vocab)!.styleIndex ? (() => {
+    ...(!painted && (contemporary?.finishFrom ?? vocab?.finishFrom) !== undefined && (style === (contemporary ?? vocab)!.styleIndex || postwarWindow) ? (() => {
       // Today's cells (the style before the move): a pand whose own stated colour is not a brick colour keeps them in the
       // mesher (threeBuildingFeatures.ts layersKept), as an own measured wall keeps today's draw.
       const was = (contemporary?.finishFrom ?? vocab?.finishFrom)!;
@@ -568,5 +576,6 @@ export function bayLookFor(id: string, year: number | null, heightM: number, loo
     // Lane C pass 3b: the pick is the corrected c19 set's own draw (c19GenericStyle), so its head dresses the extras.
     ...(c19Generic && measuredStyle === null && !painted ? { c19Generic: true as const } : {}),
     ...(zerosVariant ? { zerosVariant } : {}),
+    ...(postwarWindow ? { postwarGrid: postwarWindow.grid } : {}),
   };
 }

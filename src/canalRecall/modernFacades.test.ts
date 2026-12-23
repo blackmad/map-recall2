@@ -9,14 +9,14 @@ import { buurtProfileAt } from './buurtProfiles/data.js';
 import { newbuildFamilyEnabled } from './contemporaryFamily.js';
 import { modernBlockSeed, modernFrameStyle, modernWindowsOn } from './look/modernWindows.js';
 // Lane C (pass 4c): `?modernWindows` is on by default, so a generic pre-1995 pand on a dark-frame preset draws its light
-// twin unless its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). `zeros` is bayLook with the three
+// twin unless its block keeps the grey-blue (look/modernWindows.ts modernFrameStyle). `zeros` is bayLook with the four
 // window flags at 0 (the earlier draw), for the twin assertion below.
 const g0 = globalThis as Record<string, unknown>;
-const saved = [g0.__canalRecallC19Windows, g0.__canalRecallModernWindows, g0.__canalRecallBrickTone];
-g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0;
+const saved = [g0.__canalRecallC19Windows, g0.__canalRecallModernWindows, g0.__canalRecallBrickTone, g0.__canalRecallPostwarWindows];
+g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0; g0.__canalRecallPostwarWindows = false;
 const zerosUrl = './bayLook.js?zeros';
 const zeros = await import(zerosUrl) as typeof import('./bayLook.js');
-[g0.__canalRecallC19Windows, g0.__canalRecallModernWindows, g0.__canalRecallBrickTone] = saved;
+[g0.__canalRecallC19Windows, g0.__canalRecallModernWindows, g0.__canalRecallBrickTone, g0.__canalRecallPostwarWindows] = saved;
 
 const BUURT_PROFILES_FOR_TEST = buurtProfileAt(4.8821, 52.3768);
 
@@ -95,6 +95,8 @@ test('deterministic, brick walls take brick swatches and smooth walls concrete o
     assert.equal(off.wallHex, v.wall);
     // Window flags at 0: the vocabulary's preset as listed; on (the default): its frame twin.
     assert.equal(off.style, v.styleIndex);
+    // Generated housing of 1945-1984 takes its block's post-war cell (look/postwarWindows.ts).
+    if (look.postwarGrid) { assert.ok(f.year < 1985 && v.use === 'housing' && (isBrick || v.style === 'gallery')); assert.ok(look.style === 4 || look.style === 5); continue; }
     assert.equal(look.style, modernWindowsOn() ? modernFrameStyle(v.styleIndex, f.year, modernBlockSeed(id, f.year, f.heightM, undefined), id) : v.styleIndex);
     if (v.style === 'ribbon' || v.style === 'curtain') { assert.equal(look.accentHex, v.accent); assert.equal(off.accentHex, v.accent); }
   }

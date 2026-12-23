@@ -940,6 +940,17 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
       if (band) { bv = wsBarFade(3.0, fpx.x); barMean = (1.0 - bv) * 18.0 / wp; }
       float quarter = (px1 - px0) / 4.0;
       bars = bv * max(wsBarV(p, fw, py0, py1, px0 + quarter, 3.0), max(wsBarV(p, fw, py0, py1, px0 + 2.0 * quarter, 3.0), wsBarV(p, fw, py0, py1, px0 + 3.0 * quarter, 3.0)));
+    } else if (muntin > 6.5) {
+      // Post-war housing (look/postwarWindows.ts): 7 a wide light with a narrow casement at the right, 8 at the left, 9 two
+      // equal lights; the casement's toplight bar stops at the post (bayTextures.ts CASEMENT_*).
+      float xb = muntin > 8.5 ? xm : r.x + (r.y - r.x) * (muntin < 7.5 ? 0.66 : 0.34);
+      if (band) { bv = wsBarFade(5.0, fpx.x); barMean = (1.0 - bv) * 10.0 / wp; }
+      bars = bv * wsBarV(p, fw, py0, py1, xb, 5.0);
+      if (muntin < 8.5) {
+        float ca = muntin < 7.5 ? xb : px0, cb = muntin < 7.5 ? px1 : xb;
+        if (band) { bh = wsBarFade(3.0, fpx.y); barMean += (1.0 - bh) * 6.0 * (cb - ca) / (hp * wp); }
+        bars = max(bars, bh * wsBarH(p, fw, ca, cb, top - 0.3 * h, 3.0));
+      }
     } else if (muntin > 5.5) {
       // Lane C pass 3b, the T-window (bayTextures windowAt 't-window'): an undivided toplight over two leaves, the
       // mullion stopping at the toplight bar.
@@ -960,7 +971,7 @@ void windowSdf(vec2 uv, float layer, float weight, float glassGain, inout vec3 c
     float jambShade = 1.0 - 0.30 * jambed * exp(-min(max(p.x - px0, 0.0), max(px1 - p.x, 0.0)) / max(10.0, fpx.x));
     float barDropY = muntin < 1.5 ? top - 0.29 * h - 2.0 : muntin < 2.5 ? top - 0.27 * h - 2.0 : muntin < 3.5 ? top - 0.42 * h - 8.0 : muntin < 4.5 ? top - 0.5 * h - 3.0 : top - 0.27 * h - 2.0;
     float barShown = muntin > 3.5 && muntin < 4.5 ? (band ? wsBarFade(3.0, fpx.y) : 1.0) : bh;
-    float barShade = (muntin > 0.5 && muntin < 4.5) || muntin > 5.5 ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
+    float barShade = (muntin > 0.5 && muntin < 4.5) || (muntin > 5.5 && muntin < 6.5) ? 1.0 - 0.22 * barShown * step(p.y, barDropY) * exp(-max(barDropY - p.y, 0.0) / max(3.5, fpx.y)) : 1.0;
     float recessShade = headShade * jambShade * barShade;
     float fTop = smoothstep(0.0, max(1.6 * iyd, 1.0), r.w - p.y);
     float fBot = 1.0 - smoothstep(0.0, max(1.3 * iyd, 1.0), p.y - r.z);

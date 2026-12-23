@@ -49,7 +49,7 @@ export interface BayVariant {
   paleAccents?: boolean;
   openingOccupancy?: number;
   openingHeight?: number;
-  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions' | 't-window';
+  sash?: 'plain' | 'transom' | 'paired-transom' | 'six-over-six' | 'mullions' | 't-window' | 'wide-narrow' | 'narrow-wide' | 'two-lights';
   facadeAssembly?: 'stacked-open-balcony' | 'stacked-iron-balcony' | 'french-balcony' | 'balcony-band';
   openingGroup?: 'canal-two' | 'canal-three' | 'canal-return';
   groundAssembly?: 'tall-side-entry' | 'tall-commercial';
@@ -285,6 +285,8 @@ function doorThreshold(p: Painter, x: number, w: number, bottom: number): void {
   sillShade(p, x, bottom - 6, w, 6, 9, 0.5);
 }
 
+/** Post-war wide-and-narrow window: where the post stands (share of the width), its width, and the casement's toplight bar (share of the height). */
+export const CASEMENT_SPLIT = 0.66, CASEMENT_POST_PX = 10, CASEMENT_TOPLIGHT = 0.3;
 function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: BayVariant, door?: readonly [number, number]): void {
   const { ctx } = p;
   const shape = v.shape, headRise = Math.min(w * .10, h * .07);
@@ -388,6 +390,14 @@ function windowAt(p: Painter, x: number, y: number, w: number, h: number, v: Bay
     const bar = 4, tb = y + h * .27;
     ctx.fillRect(x + m, tb - bar / 2, w - 2 * m, bar);
     ctx.fillRect(x + w / 2 - bar / 2, tb, bar, y + h - m - tb);
+  } else if (v.sash === 'wide-narrow' || v.sash === 'narrow-wide') {
+    // Post-war housing (look/postwarWindows.ts): a wide fixed light beside a narrow casement under its own toplight (MUNTIN.wideNarrow).
+    const right = v.sash === 'wide-narrow', xb = x + w * (right ? CASEMENT_SPLIT : 1 - CASEMENT_SPLIT), post = CASEMENT_POST_PX;
+    ctx.fillRect(xb - post / 2, y + m, post, h - 2 * m);
+    ctx.fillRect(right ? xb : x + m, y + h * CASEMENT_TOPLIGHT - 3, right ? x + w - m - xb : xb - x - m, 6);
+  } else if (v.sash === 'two-lights') {
+    // Post-war housing: two equal lights, one post (MUNTIN.twoLights).
+    ctx.fillRect(x + w / 2 - CASEMENT_POST_PX / 2, y + m, CASEMENT_POST_PX, h - 2 * m);
   } else if (v.sash === 'mullions') {
     // Lane C pass 3: a wide ground window in four lights, three 3 px mullions at the quarters (MUNTIN.ribbon).
     for (let c = 1; c < 4; c++) ctx.fillRect(x + m + ((w - 2 * m) * c) / 4 - 1.5, y + m, 3, h - 2 * m);
@@ -786,6 +796,8 @@ export function bayWindowGeometry(v: Pick<BayVariant, 'windows' | 'proportions' 
   const height = v.openingHeight !== undefined ? Math.min((y === 70 || y === 76 ? GROUND_PX : STOREY_PX) * v.openingHeight, h * 1.18) : h * (v.proportions === 'wide' ? 0.76 : v.proportions === 'balanced' ? 0.88 : 1);
   return { width, y: y + (h - height) / 2, height };
 }
+/** The i-th window's sash: a wide-narrow cell mirrors its odd windows, as flats either side of a stair are. */
+export const sashAt = (v: BayVariant, i: number): BayVariant => v.sash === 'wide-narrow' && i % 2 === 0 ? { ...v, sash: 'narrow-wide' } : v;
 function layoutWindows(p: Painter, v: BayVariant, w: number, y: number, h: number): void {
   const geometry = bayWindowGeometry(v, y, h, p.look), ww = geometry.width;
   y = geometry.y; h = geometry.height;
@@ -794,7 +806,7 @@ function layoutWindows(p: Painter, v: BayVariant, w: number, y: number, h: numbe
   if(v.facadeAssembly==='stacked-open-balcony'){for(const axis of [.17,.5,.83]){const wide=w*(axis===.5?.28:.145);windowAt(p,w*axis-wide/2,y,wide,h,{...v,sash:axis===.5?'paired-transom':'transom'});}return;}
   if (v.groundWide && v.kind === 'ground') { const g = groundWideOf(w); windowAt(p, g.x, y, g.w, h, { ...v, sash: 'mullions' }); return; }
   if (v.pair === 'wide-narrow' && v.windows === 2) { for (const q of pairLayout(w, ww)) windowAt(p, q.x, y, q.w, h, { ...v, sash: q.sash }); return; }
-  for (let i = 0; i < v.windows; i++) windowAt(p, ((i + 0.5) / v.windows) * w - ww / 2, y, ww, h, v);
+  for (let i = 0; i < v.windows; i++) windowAt(p, ((i + 0.5) / v.windows) * w - ww / 2, y, ww, h, sashAt(v, i));
   if (v.facadeAssembly === 'french-balcony') frenchBalconyRails(p, v, w, ww, y, h);
   if (v.facadeAssembly === 'balcony-band' && (v.kind === 'upper' || v.kind === 'upperTall')) balconyBand(p, w);
 }
