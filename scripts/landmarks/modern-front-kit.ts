@@ -226,3 +226,5 @@ export function slotLoggia(b: BuildingTools, F: Face, o: SlotLoggiaOpts): Face {
 /** Downpipe from y0 to y1, 12 cm square, 6 cm off the wall. */
 export const pipe = (b: BuildingTools, F: FR, t: number, y0: number, y1: number, c: Col = 'frame') => slab(b, F.f, t, y0, 0.12, y1 - y0, 0.12, c, 0.06);
 export {ledgeStrip, slab};
+/** Upward roof cap over a ring of native points in either winding, at height y. */
+export function capRing(b: BuildingTools, ring: P2[], y: number, c: Col) { b.add(upwardRoofPlane(new T.Shape(ring.map(p => new T.Vector2(p[0], p[1]))), y), c); }

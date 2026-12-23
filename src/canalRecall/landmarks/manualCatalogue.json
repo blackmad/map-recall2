@@ -86938,7 +86938,7 @@
         52.36265158
       ],
       "northOffsetDegrees": 0,
-      "source": "Vertex average of the BAG 0363100012173447 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/holland-casino-amsterdam-footprints.json, written by bag-shell-prepare.ts). The casino stands on part of the pand (pandPart). The massing is the 3DBAG LoD2.2 shell (CC BY 4.0) clipped to that part. The canal front and the drum are drawn from rectified Gemeente Amsterdam panoramas (CC BY 4.0: TMX7316010203-001967_pano_0000_000698, TMX7316010203-001968_pano_0000_000135, TMX7316010203-001968_pano_0000_000136, TMX7316010203-001967_pano_0000_000694, recording_2025-07-14_05-25-22_02175). Per wall in scripts/landmarks/holland-casino-amsterdam-inventory.json."
+      "source": "Vertex average of the BAG 0363100012173447 ring (RD, PDOK BAG WFS, CC0) in native east/south metres. The three curved walls are circles fitted to the BAG outline, the 3DBAG LoD2.2 walls (CC BY 4.0) and the free wall ends, cut from bearings in two Gemeente Amsterdam panoramas (CC BY 4.0: recording_2025-07-14_05-25-22_02181 and _02184); heights from 3DBAG and the same panoramas; windows from bearings in TMX7316010203-001968_pano_0000_000132, 135, 136, 138 and recording_2025-07-14_06-43-08_00485."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -86949,23 +86949,24 @@
     },
     "bagYear": 1991,
     "materialOverrides": {
-      "concrete": "#e3e1da",
-      "stone": "#5b5d60",
-      "red": "#a8322c",
-      "ochre": "#9a6a3c",
-      "gold": "#d6a227",
-      "glass": "#2f3438",
-      "frame": "#3a3c3e",
-      "dark": "#2a2b2d",
-      "white": "#e8e6df",
-      "blue": "#203a6e",
-      "slate": "#6b6e72",
-      "bronze": "#2c2e2e",
-      "brick": "#8a4c3c",
-      "sandstone": "#e3dcc4",
-      "greyBrick": "#6f7378",
-      "pink": "#b7ad9a",
-      "green": "#2e2a26"
+      "concrete": "#eff2f1",
+      "stone": "#565c63",
+      "red": "#b8242a",
+      "ochre": "#b87a4a",
+      "gold": "#e2a820",
+      "glass": "#3d4c57",
+      "frame": "#8b969b",
+      "dark": "#2b2f33",
+      "white": "#f0eee6",
+      "blue": "#23466f",
+      "slate": "#8a9195",
+      "bronze": "#4a4144",
+      "brick": "#74504a",
+      "sandstone": "#efece0",
+      "greyBrick": "#55595f",
+      "pink": "#e6e2d6",
+      "green": "#3d4348",
+      "copper": "#5a6068"
     },
     "attribution": {
       "title": "Holland Casino Amsterdam, Max Euweplein 62 (1991)",
@@ -86973,7 +86974,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Holland_Casino_Amsterdam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0), the casino's part of the pand only, with the 3DBAG LoD2.2 shell (CC BY 4.0): the white-tiled drum storey with its sign and flags, the red-steel pergola with its timber lattice over the glazed canal floors, and the deck. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with heights from 3DBAG (CC BY 4.0): three curved white stone walls with granite surrounds, the canal pavilion with its timber canopy, the round hall, the concave glazed-brick street wall and the 1890s villa. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
