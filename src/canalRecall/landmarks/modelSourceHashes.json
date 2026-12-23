@@ -1,5 +1,5 @@
 {
-  "toolchain": "6c40545f805eabfcc08756ab62cd7fb3e3ec65dd28c05fe163d8d4f44fab3de9",
+  "toolchain": "e946bee8298d46785035e7ee3c0cf15ef4b6ee3a1f1cca74cb68af070e1352ab",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -797,7 +797,7 @@
     "sint-jorishof": "d45346169dc6e395670fae4fc658039a95313e65ce18e198acf3485f0c04ddde",
     "sint-nicolaas": "c032ac3735b322a853b576023b5b4905476d96cede981d12ab8f65da943554f9",
     "sint-nicolaaslyceum": "c30f4d1bc0788b56ce4ff6d277cfd3dfb95d141a04b9422643dceb35ceda24b5",
-    "sint-olofskapel": "59cc51a046b0e817008b78efe1881f5d6d49d1aab542dc0910539a70bf2cdade",
+    "sint-olofskapel": "6db2bd7d089de225bfc7d77695368374df35b88a1c524bee80f05d6e01e567ce",
     "skatecafe": "b31cd9a3cc40d9fef031630204f082b1e0c04a919cb084fd2659c16720bf1a59",
     "slavernijmonument": "5d98c7efce8893e6bbd7fd5d562e0dd98203762994cafaaf0f9ec4a19bcb1652",
     "sloterdijk-station": "5a8089238a4b441e55ec7cb229a992f86663552027da35720dea78664056433c",

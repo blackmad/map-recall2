@@ -3242,14 +3242,14 @@
   },
   "sint-olofskapel": {
     "lod2": {
-      "sourceHash": "d3c4b587ae958aab",
+      "sourceHash": "53c12bbf1f77835f",
       "buildVersion": 6,
       "bytes": 15996,
       "triangles": 568
     },
-    "sourceHash": "d3c4b587ae958aab",
+    "sourceHash": "53c12bbf1f77835f",
     "buildVersion": 2,
-    "bytes": 48248,
+    "bytes": 48300,
     "triangles": 1840
   },
   "koningskerk": {

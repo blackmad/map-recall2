@@ -11407,13 +11407,13 @@
       "dateSource": "asset-update"
     },
     "sint-olofskapel": {
-      "updatedAt": "2026-12-23T00:08:40.798Z",
-      "version": "d3c4b587ae958aab",
+      "updatedAt": "2026-12-23T00:24:17.366Z",
+      "version": "53c12bbf1f77835f",
       "dateSource": "asset-update"
     },
     "sint-olofskapel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.188Z",
-      "version": "e24a87f5c4327d71",
+      "updatedAt": "2026-12-23T00:08:49.142Z",
+      "version": "7d1285a95a168b90",
       "dateSource": "asset-update"
     },
     "skatecafe": {
@@ -14454,6 +14454,11 @@
     "van-gogh-museum.lod1": {
       "updatedAt": "2026-12-22T23:39:02.014Z",
       "version": "7ac007a90ec3cf09",
+      "dateSource": "asset-update"
+    },
+    "sint-olofskapel.lod1": {
+      "updatedAt": "2026-12-23T00:08:48.090Z",
+      "version": "a90d7f3751841dce",
       "dateSource": "asset-update"
     }
   }

@@ -1341,6 +1341,9 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     brick: {slot: 'brick', measured: '#826d63', why: 'the brown-red brick of the gable field and the banded lower storeys: gable field 0.54-0.65/0.46-0.53/0.43-0.49 of the plaster (classify.cjs, three crops clear of the tree), times the drawn plaster #e0ded8. Was #986f5d drawn #a88271, a light salmon stripe'},
     glass: {slot: 'glass', measured: '#3c4042', why: 'window glass: the portal arch and side windows read 0.21-0.37 of the plaster; the in-game pane runs about 51 + 0.57 x the tint grey (of 247; herengracht-475 glass), so #3c4042 for ~0.33. Was the stock pane, light blue'},
   },
+  'sint-olofskapel': {
+    red: {slot: 'door', measured: '#a8402e', why: 'the painted wooden shutters of the lean-to on the Zeedijk; without the tag they are drawn as brick'},
+  },
   singelkerk: {
     brick: {slot: 'brick', measured: '#685a4f', why: 'the dark brown brick of Singel 452, the church house on the canal (the church itself stands hidden in the block). White reference: its own white window frames (92nd-percentile pixels). Piers 0.43-0.46 of the frames in the overcast 2025-01-09 crops (b_20250109_1300_Track05_Sphere_00257/00258: #746658, #766858, #6c6156 per channel x #ece8dc), 0.50 in 2023-03-13 (TMX7316010203-002996_pano_0008_000020, #837267). A first pass at #75675b drew 0.49 of the frames in game (house frame at the 2023-03-13 pose), so it was lowered 10 % to meet the overcast 0.44. Was #9a5240, which the city brick rule drew #b5614d, bright orange-red'},
     glass: {slot: 'glass', measured: '#2c3033', why: 'window glass: the lower panes read 0.29-0.39 of the frames in all five crops (the upper ones mirror the sky). #3a3e41 drew 0.40 of the frames in game, so #2c3033 for ~0.35. Was the stock pane, light blue'},
