@@ -13,7 +13,7 @@
 //
 // Publish (integrator, after review): cp -r <out>/cells-v3 public/data/extracts/amsterdam/roads-v1/ and copy
 // <out>/cells.json over roads-v1/cells.json (it differs only by `v3: true` and the report's v3 block). `?roadSlivers=0`
-// keeps reading roads-v1/cells/.
+// keeps reading roads-v1/cells/. Then run build-flush-verges.ts on the published cells: it takes the kerbs off flush grass.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { roadCellProblems, ROAD_CELLS_V3_DIR, type RoadCell, type RoadsManifest } from '../../src/canalRecall/ownGround/roadCells.ts';

@@ -95,12 +95,23 @@ Free for Antigravity:
    52.33495,4.936262; Langbroekdreef 52.303246,4.977396; Nieuwe Purmerweg 52.396752,4.928377); a pointed pillar (Jan Evertsenstraat 52.369193,4.842126);
    spikes in the bank (Oosterlengte 52.406918,4.921686); 24 deck ends with a step of 0.4 to 1.24 m (`check-stack-ends.known.json`).
    **P0, measured against the survey** (`npm run ground:survey`, 2026-12-22, PDOK photo checked; causes not traced). After a fix: `check:ground-counters -- --all --update`.
+   - About 100 brick streets the survey calls asphalt are drawn as asphalt (108 candidates with tram beds among them: `/mnt/project-files/ground-viaducts/brick-as-asphalt/candidates.json`; each needs a look at the photo).
+   - Level 1+ road pieces that drop off where a deck stops too early, a jagged wall across the path: 73 places (52.331932,4.899179; 52.364405,4.970906), with "Fix the ground and viaducts".
+   - The small pieces, in the order of what a rider meets (HISTORY has the totals, `ground:survey` lists every one): gaps with no face 31 km, shards 14,290, kerbs in the
+     grass 305 km, land through the flush verges of PR 615 (52.331747,4.947994; 52.402491,4.952801), sharp corners 3,415, loose red 787, bridge paving on the ground 346.
    - The A10 between the blocks at Bos en Lommer is missing: 200 m of motorway drawn as a paved square (52.381132,4.844643; 6,200 m2 deckless).
    - Raised streets drawn as bare land: Zuidoost (52.316441,4.955357; 13,900 m2), Schiphol (52.309721,4.763656), Piet Heinkade (52.377773,4.909003), Sloterdijk (52.388984,4.837314).
    - Decks still flat on the street: 52.33666,4.940281; 52.337353,4.942862; 52.315145,4.956087; 52.331737,5.022656; 52.357796,4.827355.
    - The four half-round banks at the Henk Sneevlietweg (52.345652,4.841392) are pale paving; the photo shows overgrown banks.
    - A dam in the water is not drawn (52.366366,4.995816).
    - Artificial-turf pitches are drawn as asphalt or pale paving: most of the 1.23 km2 drawn paved where the spring photo shows green (52.311755,4.964185; 52.318702,4.891356).
+   - Park paths have their own material now (3,748 pieces). Left: about 1,450 pieces along streets where the register says asphalt or gravel; they stay grey on purpose
+     (`surfaceLayer`, "why isn't the grey continuous?"). Small tile circles where gravel paths meet have no register row (Vondelpark 52.3602,4.8717).
+   **P1, buildings that stand too deep:** 103 models still have over 30 % of their walls more than 30 cm under the street, and one height does not fit them (Het Veem, note 707193ab):
+   the model needs a sloping or stepped foot. `npm run check:model-bases` lists them.
+   **P2, the bank under a wide deck that runs along it** (Haarlemmer Houttuinen over the Korte Prinsengracht, 52.38243,4.88990): no quay wall is drawn there, `bankUnderDeck` cannot tell it
+   from a water polygon that stops at the bridge's face.
+   **P1, parts of building models that hang in the air** (`npm run check:floating-parts`, 34 models): Micropia, Social History, Frascati, He Hua temple, Studio K first.
    **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
    cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis
    52.343750,4.793733. Grey wedges in road and slope: Oostzanerdijk 52.42530,4.87382; IJdoornlaan 52.402565,4.933162 (loose paving across the road at the
@@ -147,6 +158,13 @@ Free for Antigravity:
 5. **Ground heave under the ring-road decks**: Ringweg-West, Ringweg-Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg.
 6. **Green/grey ground patchiness**: landed behind `?groundSettle=1` (default off, #490); awaits David's frame review to decide whether to enable by default.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
+
+### P0 small broken road pieces (plan doc section 16; HISTORY 2026-12-22 has what is done)
+- Sharp raised corners where parking bays and driveways end (Jan Vrijmanstraat 52.34942, 5.00340): BGT draws an inrit's flared ends, we lift them 14 cm
+  with a kerb. On the aerial the bays, inrit and footway are one level.
+- Toothed paving edge on the Westerdokskade (52.38215, 4.89025, heading 222), 0.5 to 0.9 m notches in the survey polygon.
+- Open steps that are left: 54 m in five test cells (3_-5, -3_-1, -1_0, 5_-1, 8_4), mostly ballast, track and deck tops.
+- Then the finish test: 60 random rider frames, judged by someone who did not build it, under 1 in 20 with a broken piece.
 
 ### P1 open faults after PR 618 (owner: thread "Get the main checks green again")
 

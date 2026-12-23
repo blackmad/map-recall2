@@ -1028,6 +1028,24 @@ const FLAT_FREEBOARD_M = 1.8;
  * e2e 2026-10-14). The quay walls skip shores in here.
  */
 export function underDeck(decks: readonly DeckSurface[], inset = 1.5, pad = 2): (x: number, y: number) => boolean {
+  const over = deckOver(decks, inset, pad);
+  return (x, y) => !!over(x, y);
+}
+
+/**
+ * Under a beam bridge's deck, a shore across the bridge's axis (n: its normal) is the bank the deck lands on: its wall is
+ * seen beside and under the slab (Prins Hendrikkade, BRU0486: 8 m of sky there). A shore along the axis is where the
+ * extract's water stops at the bridge's face, and an arch bridge's kit has its own abutments.
+ */
+export function bankUnderDeck(decks: readonly DeckSurface[]): (x: number, y: number, nx: number, ny: number) => boolean {
+  const over = deckOver(decks, 1.5, 2);
+  return (x, y, nx, ny) => { const o = over(x, y); return !!o && o.deck.profile.family !== 'masonry-arch' && Math.abs(nx * o.axis[0] + ny * o.axis[1]) > BANK_ACROSS_MIN; };
+}
+/** Within 45 degrees of square to the bridge. */
+const BANK_ACROSS_MIN = Math.SQRT1_2;
+
+/** The deck whose corridor over the water (see underDeck) holds a point, and its unit axis there. */
+function deckOver(decks: readonly DeckSurface[], inset: number, pad: number): (x: number, y: number) => { deck: DeckSurface; axis: Vec2 } | null {
   const boxes = decks.map(d => d.profile.bbox);
   return (x, y) => {
     for (let k = 0; k < decks.length; k++) {
@@ -1039,9 +1057,9 @@ export function underDeck(decks: readonly DeckSurface[], inset = 1.5, pad = 2): 
       if (best < 0 || p.s[best] < ext[0] + inset || p.s[best] > ext[1] - inset) continue;
       // Which side of the road line, and that side's half-width (DeckProfile.sides).
       const [dx, dy] = axisAt(p, best), l = Math.hypot(dx, dy) || 1, c = (-(x - p.x[best]) * dy + (y - p.y[best]) * dx) / l, [hl, hr] = sideWidths(p, best);
-      if ((c >= 0 ? c < hl + pad : -c < hr + pad)) return true;
+      if ((c >= 0 ? c < hl + pad : -c < hr + pad)) return { deck: decks[k], axis: [dx / l, dy / l] };
     }
-    return false;
+    return null;
   };
 }
 

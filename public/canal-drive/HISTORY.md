@@ -1,5 +1,121 @@
 # Canal Recall — what is built
 
+## Water over the quays while the city loads (2026-12-23)
+
+David: "lots of broken ground here - look at all that blue water poking through the ground" (Prins Hendrikkade, half a minute after opening). Fully loaded the place is whole.
+
+- **The cause:** a cell's roads-first stand-in had streets only, at street level. The land and water under it were the overview's, which lies 12 m below z = 0 at street zoom
+  (`OVERVIEW_STREET_Z`, for the polders). Seen at a slant its shoreline slid over the quays.
+- **The fix:** `standInLand.ts` gives a stand-in its own ground: land cut on the full cell's shoreline, lawns and shrubs, water at its level, a wall between. Ditches under 4 m wide wait for the full cell.
+- **At the seam:** a full cell leaves its land out under streets that a neighbour's file holds. Its stand-in now stays, 1.5 m lower, until the neighbours are in (`standInFate` `sink`).
+- **Counted** (`check:loading-ground`, 291 cells in 20 s, may only fall): land where water shows went from 5,171,290 m2 in all 291 cells to 225 m2 in 5. A stand-in builds in 65 ms (median, one
+  process; 95 % under 190 ms), was 8 ms; a full cell takes 1 to 4 s.
+
+## Cycle paths wrongly made grey (2026-12-22)
+
+- The register calls some red cycle paths grey, and the photo test looked at one 20 m spot, under trees at the Cornelis Lelylaan. All 2,079 grey pieces over 60 m² were measured
+  again on PDOK's 10 cm photo, at up to six spots each: the share of sunlit pixels that are pink ((r-g)/light over 0.08 with g close to b; bare branches have g far over b).
+  Paths known to be red mostly score 0.4 to 0.95, grey ones 0. 53 candidates were looked at, 35 (10,300 m²) are plainly red: `scripts/own-ground/cycle-paths-read-red.json`.
+- The realistic paving (`paving-v1`, PR 608) lays grey asphalt over cycle paths too, by the same register. Nine of these pieces would have turned grey again. `scripts/street-life/read-red.ts` takes those
+  looks out, and `build-paving.ts --merge` asks the same list.
+- 77 more pieces have one pink spot on an otherwise grey path: the path turns red near a junction. They stay grey, because a survey piece has one material.
+- **Red lanes the survey files as road:** 9,984 `carriage` pieces of asphalt under 5 m wide were measured the same way. 330 were pink and looked at: 222 (61,100 m²) are red asphalt, mostly the
+  strips along dyke roads, 23 of them cycle paths by the register. Their mesh is `cycle` now, their class stays `carriage`. The other 108 are red-brown brick streets the survey calls asphalt, and tram
+  beds: the same colour from above, so whole streets were judged by eye.
+- `check:ground-counters` on the 76 squares: wrong surface falls by 4,264 m2. 38 ceilings went up by hand (red 16, cut 10, mismatch 10, shard 1, steep 1): thin red slivers beside real lanes, and two paths
+  that are seen from above because the motorway deck over them is not drawn (52.421583,4.874031; it was counted as road while the path was grey).
+
+## The land under flush verges, and grey cycle paths draped like red ones (2026-12-22)
+
+- `check:viaducts` failed at 13 viaducts on PR 601. Two causes, both in the drawing; no limit went up.
+- **Flush pieces on slopes.** A verge or the paving inside it lies 3 cm over the land since the dyke-road fix (`f: 1`, it was 10 cm), and the land is drawn in 5 m squares of its own,
+  so on an embankment the land came through the paving (auto-rail-5501-2163: 21 m2 before, 95 after). `sinkUnderFlush.ts` takes the land and the park fills 25 cm down under a flush
+  piece. Ground nothing else covers should stay within 2 cm of where it was: on slopes over 8 % the squares at the piece's edge are cut into sixteen first. In the squares of the
+  Nieuwe Haagseweg and rail-5501 about 950 m2 of land and park no longer comes through; about 215 m2 of open ground drops more than that (up to 25 cm), not visible in a frame there. A park fill goes no
+  further down than the land did round it (`landDrop`), or the land comes through the park (auto-subway-4240-3419, auto-rail-service-6385-2701). Tried instead: raising the
+  flush pieces 4 cm, draping them tighter, and lowering the land by 6 or 15 cm; none brought the test viaducts back.
+- `check:ground-counters`, whole city: layers showing through one another fall by 23,673 m2, shards by 5,770 m2, wrong surface by 2,259 m2. Steep paving rises by 1,012 m2: sloping
+  paving the land lay over is counted now that it is seen (in the two cells looked at, 98 % or more of the new area). 85 ceilings went up by hand, 60 of them steep, the others by 12 at most.
+- **Grey cycle paths.** The bounded drape and the pavement cut of `redDedupe` looked at the red mesh, so a path that turned grey by the paving register lost both
+  and left twice the thin slivers (auto-rail-2096-734, auto-subway-1136-2455). They go by the class `cycle` now, whatever the colour.
+
+## Park paths in their own material (2026-12-22)
+
+- Every footpath drew as the one pale paving, whatever it is made of. The city's paving register (`Voetpad` rows) names asphalt, half paving (gravel, shells) and unpaved
+  paths; at 16 sampled paths the aerial photo agreed each time. `build-road-paving.ts` now gives 3,748 `foot` polygons (94 ha) their material: 2,335 asphalt, 1,413 gravel.
+- Only a path through the green takes it: at least 60 % of its edge touches no other paving (`edgeApart`, `PATH_APART`). Along a street the pavement stays the one continuous
+  grey of 2026-10-29 ("why isn't the grey continuous?"), also where the register says asphalt: about 1,400 pieces.
+- `surfaceLayer` draws a `foot` polygon by its own mesh when that is asphalt or gravel; every other pavement-level class still draws paving. Run the builder last after any
+  rebuild of roads-v1, as before.
+
+## Quays at bridges, buildings sunk in the street, a bridge that climbed on to another (2026-12-22)
+
+- **The pale line across bridges** (note 70271a7e, "can we please fix these broken textures city wide?", Lijnbaansgracht) was the quay's coping: the shore line runs on
+  under the street at both ends of a bridge, and the coping was drawn on top of the paving there. `quayWallMesh` takes `crossed` (the road survey has street
+  on both sides of the shore): the wall ends just under the street, without a coping. The coping ran through a street at 4,400 places
+  (32 km); it shows where it lies a centimetre over the paving, as a thin pale line.
+- **Open wall beside and under bridges** (Prins Hendrikkade 52.37805,4.90490: sky under the pavement): the wall was left out under a bridge's reach, 1 to 3 m wider than what is
+  drawn of it. `underDrawnDeck` leaves it out only under the drawn deck, and a segment is split at that edge: 110 places over 2 m, 650 m of wall. Under the deck itself the bank
+  a beam bridge lands on gets its wall too, without a coping (`bankUnderDeck`: the shore lies across the bridge's axis). Arch bridges bring their own abutments, and a shore
+  along the axis is where the extract's water stops at a wide bridge's face (the Torensluis), so those stay open.
+- **A low bridge that climbed on to a high one** (notes 8dcca1ef, 76b10d46, 1ac67000, 9a94f2dd): the survey polygons of the cycle bridge over the Korte Prinsengracht took the
+  level of the Haarlemmer Houttuinen from 15 m beside it, 3.3 m up in one triangle. `ownDeck.ts`: a deck that puts a jump in a polygon lying mostly off it, and whose
+  absence takes the jump away, is another bridge's. The slab and railing of a footprint without a measured deck follow the same rule. 21 pieces at 15 places (52.331633,5.022879; 52.401999,4.934793; 52.387494,4.838926).
+- **Buildings sunk in the street:** `stage-model-bases.ts` skipped 237 models without an outline of their own. It takes the building tiles' outline now, and 16 more models go up
+  by 16 to 89 cm (the Bijenkorf, Huis Marseille, the Kattenkabinet, H'ART, the Hugo de Vries laboratory): 84 of 892 in all. 103 stay with over 30 % of their walls more than
+  30 cm under the street because one height does not fit (Het Veem, note 707193ab: the street is 1 m higher on one side); those need a change to the model.
+- **Light under the walls:** a hand-built model ends in a flat plane and the pavement round it slopes: at 79 of the 84 models above, part of the walls ended 2 to 30 cm over it
+  (the Bijenkorf). `landmarks/modelFoot.ts` takes the foot 60 cm down when a model loads, floors excepted; 958 of 983 models have such a flat foot, the others bring their own
+  foundation. A model is still set down by its floor (`standingMinY`), not by the end of its foot.
+- **Holes along a cell's edge are not holes:** the 5 m land squares there are drawn by the neighbouring cell. The count leaves them out (cell -9_3: 646 to 3 m2). Found by
+  "Fix the little broken road pieces".
+
+## Tram rails in the street, and things that hang in the air (2026-12-22)
+
+- **Tram banks:** `rail-v1` keeps a tram way wherever no street beside it says `embedded_rails=tram`, and each drew a gravel bed on top of the paving, ending
+  dead where the next street had the tag (Frederik Hendrikplantsoen). 14.4 km at 299 places, and 1.8 km over 76 bridges. `railMeshes` now takes `paved` /
+  `pavedDeck` (the road survey has a carriageway or pavement there): rails set in the surface, no bed, bridges up to 40 m laid straight from street to street,
+  and gaps up to 9 m between two paved pieces count as street. Tram track in grass and every railway keep their bed.
+- **The "truss bridge" over the Houthavens** (notes e9b18f19, 39411b07) was the set-back top storey of the plain building a model replaces. Its mesh range was cut in two
+  by the shop's glass and nothing addressed the second part, so it stayed when the building was hidden. `threeBuildingMesh.ts` joins the range again. Of 25,102
+  buildings checked 2 have such a storey, and 1 showed it.
+- **Things that hang in the air** get a check: `npm run check:floating-parts` finds parts of a building model that touch neither the ground nor another part.
+  34 of 1,688 models have one (worst: Micropia, 2,700 m2 of surface); ceilings per model, only falling. Many may be thin joints left open: look before fixing.
+
+## Clinkers, asphalt and grey cycle paths from the city's paving register (2026-12-22)
+
+- **Faults (David: the Van Houweningenstraat is clinkers and the game drew asphalt; the Slibveldenweg "doesn't capture the real road surface color"):** the survey
+  (BGT) only says closed or open paving and is often old (the Van Houweningenstraat reads closed since 2014, brick since 1992), and it has no colour at all, so
+  every cycle path was drawn red.
+- **Source:** Amsterdam's register of the paving it maintains (`objectenopenbareruimte` v2, `verhardingen`): the product under a carriageway or bay, the colour under a
+  cycle path (`ownGround/pavingRegister.ts`). `npm run build:road-paving` lays it on the published roads-v1 cells and writes `paving-fixes.json`, one line per
+  changed polygon. Run it last after any rebuild of roads-v1, then `check:flush-verges`.
+- **The spring photo has the casting vote.** Carriageways: 705 to clinkers (206,000 m2, 368 streets), 271 to asphalt, 494 left alone because the photo sided with the
+  survey; 302 parking bays to clinkers. Cycle paths: 2,741 pieces to grey (716,000 m2 of 2.91 million). The register says red: red (where the photo read
+  grey there, it was looking at a viaduct, a tree or a shadow). It says grey: grey unless the photo is plainly red. It says nothing (paths of other owners): only a
+  10 cm photo counts, because at 50 cm a 2 m path takes the colour of the grass beside it.
+- **Red across a junction** follows: a strip is drawn only on red paths, and over a mouth only between two red ones (`laneStrips.ts`, `cycleThrough.ts`).
+- **parks-v1 repeats the fietspad polygons** of roads-v1 without a colour, and its red showed through the grey in patches (88,000 m2). `ground:survey` found it, not
+  the pictures. A park cycle path now takes the colour of the road polygon it repeats (`isGreyCycle`, parks.ts), and so does one OSM draws as an
+  area (`greyCycleArea`, groundCell.ts).
+- **Checked by eye:** 30 carriageways and about 100 cycle paths beside the 8 cm photo. Of 15 streets set to asphalt 2 or 3 looked doubtful.
+- **Not known:** 5.9 million m2 of asphalt carriageway has no product in the register. 286 cycle paths (68,000 m2) have no register colour and lie in the shade: still red
+  (`colourUnknown` in `paving-fixes.json`). Far-away paths (far ring) and paths only OSM knows are still drawn red.
+
+## The small broken pieces, counted (2026-12-22)
+
+- **Why:** "make a real plan for the little broken pieces". The area counters of `ground:survey` saw three of David's six example places. `ownGround/groundPieces.ts` counts what
+  is too small, thin or upright for them, on 25 cm samples: holes, steps with no face, faces that stop short, shards, bridge paving on the ground, kerbs on
+  verges, sharp pavement corners, loose red. They are columns of `check:ground-counters` with a ceiling per cell; `ground:survey` lists each piece in `pieces.json`.
+- **False alarms taken out by looking:** edges that face a garden or a house, pieces under rail bridges, holes a neighbouring cell fills (parks are drawn whole by one cell).
+- **The city, 291 cells (584 + 615 + 601), all / within 15 m of a way for cycling or cars:** gaps 6,984 = 31.3 km / 29.2 km, 940 of them open to the sky (2.1 km); faces that
+  stop short 1,289 = 2.9 km / 2.5 km; shards 14,290 = 41,000 m2 / 29,500 m2; raised bridge paving 346 = 4,200 m2; sharp corners 3,415; loose red 787 = 1,077 m2;
+  kerbs left in the grass 305 km (1,290 km before PR 615); holes 9,428 = 60,800 m2 / 21,200 m2.
+- **The area counters moved with it:** wrong surface 455,000 -> 411,000 m2, layers crossing 344,000 -> 322,000 m2, blocked 103 -> 101. 115 cells cross more (17,400 m2 in all):
+  verges flush since PR 615 lie low enough for the bare land to come through them; those ceilings went up once, by hand.
+- **It does not see:** faults in the bridge and rail models, lane markings, and anything above the ground.
+  Every cell is built at full detail, so it also misses pieces that vanish when a far cell is drawn coarse.
+
 ## Kalverstraat: Uniqlo, painted things drawn as brick, smeared pillars, lost shop names (2026-12-22)
 
 David rode the Kalverstraat and sent ten pictures; his rule is to look for the citywide cause behind each one.
@@ -1840,6 +1956,43 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
 - **`check:landmark-inventory` "shallow git clone" on every pull request:** in Actions, Playwright fetches a pull request's base commit with `--depth=1` for
   its report, which makes the full clone shallow for whatever runs after it. `captureGitInfo: { diff: false }` in `playwright.config.ts`.
 
+- **Fault (David: "How do we still have missing viaducts"):** 741 bridge ways, 18.6 km, were drawn lying on the street under them; most are in no crossing record.
+- **Measured decks (`stackDecks.ts`, `stackDecks.json`, on by default):** 426 ways for cars get a deck (533 pieces, 39.4 km) at the height the national height model
+  gives the road surface. 37 low automatic decks go. The streets under them are lowered (`stackDeckFloors.json`), and 370 strips raise the road behind the
+  ends (`stackDeckRamps.json`). Reviewed crossing records keep priority; `dryWayDecks` is unchanged.
+- **Planning settles:** decks -> floors -> ramps -> decks (`npm run stage:stack-decks`, `stage:stack-floors`, `stage:stack-ramps`) until two passes are identical. A
+  floor stays while a bridge crosses it: without that, at the Ringweg-Oost (52.33495,4.936262) an older deck took over once the street was low, the floor went in
+  the next pass, and the cycle path ran up a wall. Found by a blind review, not by a check.
+- **`check-under-decks.ts` now covers the measured decks too** (it only knew rail and recorded decks). 30 decks came out because a street that joins them or
+  passes under them would have been blocked. Under the measured decks 153 of 2,376 crossings were blocked before, 103 now, 12 of them new: ten kerb or
+  paving slivers of 1 m or less on cycle and foot paths, and two motorway carriageways that lie beside a deck (Westrandweg 221381761, Ringweg-West 293658316).
+  Under the rail and recorded decks: 73 -> 72, none new.
+  `check:under-rail`: 21 -> 20, none new. It now judges a street on the lower line where a measured deck lowered it further.
+- **Ends:** the deck stops where the surveyed deck stops; the road surface is carried on over a slanted end (`endCarry`), the deck keeps its width (`squareEnds`).
+  Guard: `npm run check:stack-ends` (24 known steps over 0.4 m, at most 1.24 m).
+- **`check:undecked-bridges`:** 741 -> 432 ways, 18.6 -> 7.6 km. One way was added to the list by hand: 1175182752 (Geerdinkhofpad, 16 m) rode by accident on
+  a low automatic Gaasperdammerweg deck that is gone; a deck of its own would end in the air.
+- **Blind review by an agent that did not build it**, 15 places drawn at random over the city: new version better at 14, no difference at 1 (Bijlmerdreef, left out).
+
+## Small broken road pieces, first round: kerbs in the grass, open steps, lines on clinkers (2026-12-22)
+
+David: "still some broken road surface", "make a real plan for the little broken pieces and prioritize it". The plan is section 16 of the ground plan doc. Three of its
+kinds are done here; the pale shards of land mesh go with the ground lane's embankment work.
+
+- **Kerbs in the grass (Uitdammerdijk 52.38279, 5.00768; Buikslotermeerdijk 52.41052, 4.94102):** every grass verge was drawn as pavement, 14 cm up
+  with a granite kerb, about 1,290 km of it, polder dykes included. BGT does not say where a kerb is. On about 100 street photos taken at random along
+  those edges, a verge with no footway beside it lay flush wherever the edge could be seen, except small beds in town. `ownGround/roadVerges.ts`
+  decides from the verge's neighbours: under a quarter footway in its border means flush (`f: 1` on the polygon in roads-v1/cells-v3, kerbs taken out);
+  verges under 150 m2 within 15 m of a footway keep theirs. 6,532 of 34,629 verges are flush, with 2,510 farm drives, paved berms and yards beside
+  them; kerbs fall from 5,543 to 4,452 km. `npm run build:flush-verges` runs after build-road-slivers.ts; `check:flush-verges` is in the gate.
+  Street furniture now reaches 14 cm under its foot, so a lamp post stands in flush grass and does not hang over it.
+- **Sky-blue bands beside pavement (Dickenslaan 52.32378, 4.94575):** the seam skirts test an edge at its ends and at the neighbour's corners. A step
+  that begins and ends at a kerb is closed at both, so the whole step was read as closed and the sky showed through. `tearOf` now also looks half-way
+  between those points. Open steps over 6 cm in five test cells: 265 to 54 m, most of the rest along railway ballast. Pinned in check:ground-spots
+  (2.38 m2 before, 0 after).
+- **White centre lines on clinkers (Jan Vrijmanstraat 52.34942, 5.00340):** `surveyMarkings.ts` painted dashes on any two-way road wide enough: 834
+  clinker ways, 23.4 km. None of 25 looked up on the aerial photo has one, so clinkers get no dashes.
+- Not fixed: the sharp raised corners at parking bays (also Jan Vrijmanstraat). They are in the survey; the aerial shows them flush.
 ## Rows of old shop and canal houses: Haarlemmerstraat to Nieuwe Hoogstraat (2026-12-22)
 
 - **28 models, about 165 houses,** each front measured on straightened panoramas and checked against 3DBAG eaves: Haarlemmerstraat 4–148 (even) and
@@ -2472,8 +2625,6 @@ Both faults come from a random ride over 40 streets, one per 1.1 km cell, frames
 - `check:under-rail`: 51 of 125 streets blocked before, 35 after. `--where` prints what stands where along each.
 - `check:under-rail-edges` judges a faulty street with the cells round it: 90 hole points before, of which 89 were ground the next
   cell draws.
-
-
 
 ## Park walls open where a path crosses them (2026-12-19)
 
@@ -3547,7 +3698,6 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
   `bunkerstation-slurink` (on w280034281). New `scripts/landmarks/tall-ship-kit.ts` (square rig, furled yards,
   shrouds, stays, bowsprit; tested). Kit limits: no running rigging or set sails, simplified carving, boxed stern
   galleries, no lettering.
-
 
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
@@ -6933,7 +7083,6 @@ The worst thing in frame was a blank slab at Kinkerstraat 86–88. It was not a 
 
 User on F1b: "these roads should probably figure out 'I don't dip down'" (Lelylaan slip 7382983 over the Slotervaart). `?bankClimb` (default on): where a way deck dips > 0.3 m below the line between its bank tops, the deck extends up the banks (≤ 30 m, > 4 % climb) and bundled dual carriageways climb as one deck (`wayDecks.ts`); embankment sides slope 1:2 up to 8 m (`surface.ts`); the bridge kit stays on the bridge itself (`groundCell.ts` `kitDeck`); a polygon inside one deck ignores a higher climbed deck it lies outside (`roadSurfaces.ts`). The first trial opened a hole beside the slip because the bundled main carriageway stayed low while `deckLevelHeight` lifted its asphalt to the slip. Crossings dipping > 0.3 m: 28 → 19; > 1 m: 10 → 4. Pins `BANK_DIPS` in bridge-feedback-pins; rail-joins allow-list 722 → 718.
 
-
 ## Café fronts glazed; signature awnings stop at corners (2026-11-14)
 
 This came from feedback 7be6c55a, about café Hendrix on the Bilderdijkkade / De Clercqstraat corner. Hendrix is an OSM `amenity=pub`, so it gets `shopBar`.
@@ -6959,7 +7108,6 @@ The new plan makes the row the unit. Unstated fields take the series value or a 
 ## Coarse shells per world cell (2026-11-14)
 
 Feedback 748b1a8f (bare blocks while panning). Reproduced on production only with a drag (`scripts/pan-fill.mjs`; a single jump filled in 0.2–2.2 s; the note's pan was 1.29 km, not 3.9). Network was not it (all CDN hits, ~20 ms). In storybook (no baked tier) the runtime coarse shell was one chunk per z14 tile; each world-cell top-up changed the tile's list, so the whole tile rebuilt (0.4–2.1 s) and the next top-up made it stale before it landed. `coarseSplit.ts` keys coarse shells `coarse:x/y~i_j` (tile ∩ world cell) so a top-up builds only the new cell (`?coarseSplit`, desktop on, touch off). Local A/B at production latency: bottom-of-screen bare-seconds during the drag 1.7–3.2 → 0.6–1.0, settle after the drag 1.6–5.8 s → 0.9–1.1 s; 0 stale builds; parked triangles 243k → 224k. Next levers: world-cell reads pinned to one worker queue behind coarse builds; own-ground workers saturated for the whole drag; `?asset=` models could be immutable.
-
 
 ## View priority while detached (2026-11-14)
 
@@ -7027,16 +7175,13 @@ User on F1b: "this is almost worse - before there was just a seam line, now ther
 
 The Pontsteiger's chequer (feedback a4013653) was `cultural-builders.ts` `grid()` laying a window grid on every face of every box; coplanar leg/skybridge faces got two grids out of phase. `landmarks/wallGrid.ts` `planWallGrids` merges coplanar faces (0.5 m) into one wall with one phase and drops panes at least half covered by another box; byte-identical for lone faces (only melkweg changed, 15 buried panes). The Pontsteiger got its own photo-based builder (`pontsteiger-builder.ts`) with new kit parts `staggeredOpenings.ts` and `warrenTruss.ts`. Massing (leg widths, ~51 m soffit vs OSM min_height 58) is a judgement call between photos and OSM.
 
-
 ## Unlisted walls take the window grid (2026-11-14)
 
 Feedback 21dc1e32 / 174d2455 / 9aa8d03b ("no windows, really?"): large recipes drew every wall not in `intent.walls` blank when `otherWalls` was `blank`, so walls nobody had a photo of became flat planes (Buitenzagerij 45's gallery spine, Kromhout's west halls); Kazerne Hendrik's builder had no openings on its curved west wall. `buildingRecipe/otherWalls.ts` now gives unlisted walls the shader grid unless the intent cites a photo in `blankWalls`; party panels never take it. Of 99 re-fitted installs, a Node before/after sheet with panorama crops (`_pruned-sheets/blank-walls/review/`) passed 60; 31 holds (metal/glass halls, car parks, tall single-room halls, photo-blind gables) and 8 needs-photo sit in `held-installs.json`. Pinned in `feedbackBlankWalls.test.ts`. Buitenzagerij's card said Jordaan; it now says Amsterdam-Noord.
 
-
 ## Set-back crowns need evidence (2026-11-14)
 
 Feedback 09e7bce0 / 6070a7e5: the blue glazed top storey on generic flat roofs was `contemporaryFamily.ts` drawing a set-back crown for 35 % of 2005+ housing pands ≥ 14 m by hash (852 pands); a 12-roof PDOK sample showed solar fields and plant, never an inset glass storey. Crowns now need the `setback` tag (`scripts/newbuild/front-tags.json` → `contemporary-walls.json`), seeded with Houthavenkade 26 and Revaleiland 437: 852 → 2. The crown was also its own `<pand>:setback` mesh range, so landmark suppression, ghosting and picking missed it and Grasweg 116-124's crown floated over `grasweg-116.glb`; `MeshBuilding.rangeOwner` folds it into its pand's range. Pinned by `check:roof-glazing` (in check:canal:rest).
-
 
 ## Box-UV landmark glass (2026-11-14)
 

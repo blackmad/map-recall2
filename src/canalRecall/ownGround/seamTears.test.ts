@@ -39,6 +39,14 @@ test('seamTears: a kerb face along the seam closes it', () => {
   assert.equal(seamTears({ lawn: square(0, 10, 0), paving: square(10, 20, 0.1), kerb }).m2, 0);
 });
 
+test('seamTears: a kerb that only touches the ends of a seam does not close it (Dickenslaan: sky under the pavement)', () => {
+  // Kerb faces turning away from the seam's two corners, as round a parking bay; nothing stands along x = 10 itself.
+  const kerb: MeshArrays = { positions: [10, 0, 0, 15, -5, 0, 15, -5, 0.1, 10, 0, 0.1, 10, 10, 0, 15, 15, 0, 15, 15, 0.1, 10, 10, 0.1], uvs: new Array(16).fill(0), indices: [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7] };
+  const lawn = square(0, 10, 0), paving = square(10, 20, 0.1), t = seamTears({ lawn, paving, kerb });
+  assert.ok(t.m2 >= 0.5, `the 10 m seam is open between its ends, got ${t.m2} m2`);
+  assert.equal(seamTears({ lawn, paving: skirtSeams(paving, t.list), kerb }).m2, 0);
+});
+
 test('seamTears: an overhead deckBody face above the street does not hide a ground seam (Centraal west 4.89615,52.37995; Duivendrecht 4.93519,52.32346)', () => {
   // Viaduct side wall 5 m overhead at x = 10, directly over a 12 cm ground seam between klinker (z = -0.85) and paving (z = -0.73).
   const overheadDeck: MeshArrays = { positions: [10, 0, 3.5, 10, 10, 3.5, 10, 10, 5.5, 10, 0, 5.5], uvs: [0, 0, 0, 0, 0, 0, 0, 0], indices: [0, 1, 2, 0, 2, 3] };

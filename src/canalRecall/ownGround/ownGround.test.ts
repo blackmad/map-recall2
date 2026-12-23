@@ -1565,6 +1565,10 @@ test('parks: surfaces drape between the OSM areas and the street bands; furnitur
   for (let i = 2; i < f.positions.length; i += 3) top = Math.max(top, f.positions[i]);
   assert.ok(top > 4.5 && top < 5, `lamp head ${top}`);
   const far = buildParks(cell, ground, 1);
+  // A park cycle path repeats a fietspad of the road survey and takes its colour: grey there, grey here (5_-2, Diemerpark).
+  const path: ParksCell = { ...cell, surfaces: [{ k: 'cycle', r: [sq(0, 0, 4)] }] };
+  assert.deepEqual(Object.keys(buildParks(path, ground, 0).layers).filter(l => l === 'cycle' || l === 'asphalt'), ['cycle']);
+  assert.deepEqual(Object.keys(buildParks(path, ground, 0, undefined, false, undefined, { greyCycle: x => x < 4 }).layers).filter(l => l === 'cycle' || l === 'asphalt'), ['asphalt']);
   assert.ok(far.layers.lawn && far.layers.hedge && !far.layers.furniture, 'far ring: surfaces and hedges, no furniture');
   assert.ok(far.layers.lawn!.indices.length < lawn.indices.length);
 });

@@ -1,7 +1,7 @@
 // Roads first (lane roads-first 2026-11-30): a stand-in per wanted cell not drawn yet, the far build of that one cell.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildFarBlock } from './farRing.ts';
+import { buildFarBlock, FAR_COLOURS } from './farRing.ts';
 import { GroundBuildQueue } from './buildQueue.ts';
 import { buildRoadsStandIn, roadsFirstFlag, standInAsks, standInFate, standInWorker } from './roadsFirst.ts';
 import type { OsmGroundExtract, OsmWay } from './osmGround.ts';
@@ -45,7 +45,8 @@ test('a stand-in draws bridge ways at bank height (never dipping into the canal)
   const b = buildRoadsStandIn(input(withBridge, canalGround));
   assert.ok(b.stats.byLayer.street > buildRoadsStandIn(input(plain, canalGround)).stats.byLayer.street);
   const pos = b.parts[0].mesh.positions, zs: number[] = [];
-  for (let k = 0; k < pos.length; k += 3) if (Math.abs(pos[k + 1] - 700) < 10 && pos[k] > 300 && pos[k] < 700) zs.push(pos[k + 2]);
+  const tones = b.parts[0].mesh.colors!, onLand = (k: number) => Math.abs(tones[k] - FAR_COLOURS.land[0]) < 1e-3;
+  for (let k = 0; k < pos.length; k += 3) if (!onLand(k) && Math.abs(pos[k + 1] - 700) < 10 && pos[k] > 300 && pos[k] < 700) zs.push(pos[k + 2]);
   assert.ok(zs.length > 0 && zs.every(z => z >= 2), `bridge dipped into water (${Math.min(...zs).toFixed(2)})`);
   // `skipBridges` opt-in still omits bridges if requested.
   assert.equal(buildFarBlock(input(withBridge), undefined, { budget: Infinity, skipBridges: true, drapeStreets: true, streetsOnly: true }).stats.byLayer.street, buildRoadsStandIn(input(plain)).stats.byLayer.street);
@@ -82,6 +83,8 @@ test('standInFate: kept until its cell has dissolved in, dropped when the ring l
   assert.equal(standInFate(true, false, false), 'keep');
   assert.equal(standInFate(true, true, true), 'keep');
   assert.equal(standInFate(true, true, false), 'drop');
+  assert.equal(standInFate(true, true, false, true), 'sink');
+  assert.equal(standInFate(true, false, false, true), 'keep');
   assert.equal(standInFate(false, false, false), 'drop');
 });
 
@@ -110,16 +113,21 @@ test('nextRoads hands the roads pump the best-ranked stand-in only, never a cell
   assert.equal(q.next()?.key, 'c1');
 });
 
-test('a stand-in draws streets only: never land (or green, or water) over the overview layer\'s water', () => {
-  const ways = [street(1, [[100, 300], [900, 300]]), street(2, [[500, 50], [520, 950]], { highway: 'cycleway' })];
-  const withWater = input(ways);
-  withWater.cells[0].water = { polygons: [[[[0, 400], [1000, 400], [1000, 460], [0, 460]]]] } as never;
-  const b = buildRoadsStandIn(withWater);
-  assert.equal(b.stats.byLayer.land, 0);
-  assert.equal(b.stats.byLayer.green, 0);
-  assert.equal(b.stats.byLayer.water, 0);
-  assert.ok(b.stats.byLayer.street > 0);
-  assert.equal(b.stats.triangles, b.stats.byLayer.street);
-  // The far ring itself still fills the land.
-  assert.ok(buildFarBlock(withWater).stats.byLayer.land > 0);
+test('a stand-in brings its own land, cut on the shoreline, with the water at its level and a wall between (2026-12-23)', () => {
+  const canal: [number, number][] = [[410, 0], [440, 0], [440, 1000], [410, 1000]];
+  const water = { polygons: [[canal]], shores: [], levels: [-1.77] }, ground = (x: number) => (x >= 410 && x <= 440 ? -1.8 : 1.2);
+  const i = input([street(1, [[100, 300], [900, 300]], { bridge: 'yes' })], ground), b = buildRoadsStandIn({ ...i, cells: [{ ...i.cells[0], water }] });
+  assert.ok(b.stats.byLayer.land > 0 && b.stats.byLayer.water > 0 && b.stats.byLayer.quay > 0);
+  const { positions: p, indices: t, colors: c } = b.parts[0].mesh, is = (k: number, rgb: readonly number[]) => rgb.every((v, n) => Math.abs(c![k + n] - v) < 1e-3);
+  let land = 0, wet = 0;
+  for (let k = 0; k < t.length; k += 3) {
+    const [q, r, s] = [t[k] * 3, t[k + 1] * 3, t[k + 2] * 3], area = ((p[r] - p[q]) * (p[s + 1] - p[q + 1]) - (p[r + 1] - p[q + 1]) * (p[s] - p[q])) / 2;
+    if (is(q, FAR_COLOURS.land)) {
+      land += area;
+      // The bank stays at street level up to the wall.
+      if (Math.abs(area) > 1e-6) for (const v of [q, r, s]) { assert.ok(p[v] <= 410.001 || p[v] >= 439.999, `land over the canal at ${p[v]}`); assert.ok(p[v + 2] > 1.1, `the bank sinks to ${p[v + 2]}`); }
+    }
+    if (is(q, FAR_COLOURS.water)) { wet += area; assert.ok(Math.abs(p[q + 2] + 1.82) < 1e-3); }
+  }
+  assert.ok(Math.abs(land - 970_000) < 1 && Math.abs(wet - 30_000) < 1, `${land} m2 of land, ${wet} m2 of water, facing up`);
 });

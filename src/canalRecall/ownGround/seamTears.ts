@@ -9,8 +9,8 @@
 // The measure: every boundary edge of the ground surface layers (groundAudit.ts SURFACE_LAYERS) is compared with the
 // boundary edges running the other way along it within SEAM_ON_EDGE_M (its neighbours across the seam, any surface
 // layer). At its ends and at every neighbour vertex on it, the edge standing SEAM_MIN_DZ_M to SEAM_MAX_DZ_M over the
-// neighbour opens a slit under it: its area is the integral of that height difference along the edge. Each slit counts
-// once, from its higher side. A seam with a face drawn along it (kerb, quay, deck body, furniture: SEAM_FACE_LAYERS) is
+// neighbour, or half-way between two of those points, opens a slit under it: its area is the integral of that height
+// difference along the edge. Each slit counts once, from its higher side. A seam with a face drawn along it (kerb, quay, deck body, furniture: SEAM_FACE_LAYERS) is
 // closed.
 //
 // The fix (`skirtSeams`, default on, off: `?seamSkirts=0`): each such edge hangs a skirt, a vertical strip of its own
@@ -199,6 +199,10 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
     }
     if (!again) for (const j of opp) opps.push(j);
     if (!opp.length) return null;
+    ts.sort((a, b) => a - b);
+    // And half-way between them: an edge that starts and ends at a kerb was read as closed though nothing stands along it
+    // (Dickenslaan 52.32378, 4.94575: pavement beside a crossing strip drawn as street, 5.6 m of sky under it).
+    for (let k = ts.length - 1; k > 0; k--) if ((ts[k] - ts[k - 1]) * E.len > 4 * FACE_NEAR_M) ts.push((ts[k] + ts[k - 1]) / 2);
     ts.sort((a, b) => a - b);
     let area = 0, depth = 0, prevT = -1, prevD = 0;
     for (const t of ts) {

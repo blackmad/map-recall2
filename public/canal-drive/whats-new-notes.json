@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "No more water over the quays while the city loads",
+      "text": "In the first half minute of a ride, canals lay across streets and quays. The quick version of the ground that you see first had streets only, over a flat map twelve metres lower. It now has its own land, lawns, water and quay walls, everywhere in the city.",
+      "where": [
+        4.90115,
+        52.37665
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-loading-ground-centraal-before.jpg",
+          "alt": "A half-loaded view of Centraal Station with blue water lying over the quay and the roads",
+          "caption": "Prins Hendrikkade, still loading: Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.4,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-loading-ground-centraal-after.jpg",
+          "alt": "The same half-loaded view with a whole quay and the water between its walls",
+          "caption": "Prins Hendrikkade, still loading: After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "A real front door for De Ateliers",
       "text": "The art school on the Stadhouderskade had three strips of glass where its entrance should be. Now you ride past the dark green double door between its brick piers, with the name above it and the tall panes on both sides. Its windows sit in the walls too.",
       "where": [
@@ -447,6 +476,352 @@
           "src": "whats-new/2026-12-23-new-homepage-after.jpg",
           "alt": "The new homepage: the Reguliersgracht from the handlebars, with the question Which canal is this?",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Red cycle lanes are red again",
+      "text": "Some red cycle paths and lanes were drawn as grey road, because the city's own maps have them wrong. All 12,000 larger grey paths and narrow road strips are now measured on a sharp aerial photo, and 257 of them are red again: the lanes along the dyke roads, both sides of the Rembrandtweg in Amstelveen, and the path along the Cornelis Lelylaan.",
+      "where": [
+        4.863109,
+        52.31006
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-red-lanes-amstelveen-before.jpg",
+          "alt": "A grey strip beside the street where the cycle path should be",
+          "caption": "Rembrandtweg, Amstelveen — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              0.35,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-lanes-amstelveen-after.jpg",
+          "alt": "The same strip as a red cycle path",
+          "caption": "Rembrandtweg, Amstelveen — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-red-path-lelylaan-before.jpg",
+          "alt": "A grey cycle path beside the road, with a red one further on",
+          "caption": "Cornelis Lelylaan — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.48,
+              0.7,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-red-path-lelylaan-after.jpg",
+          "alt": "The same cycle path in red all the way",
+          "caption": "Cornelis Lelylaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "You ride straight over the low cycle bridge",
+      "text": "The cycle bridge below the Haarlemmer Houttuinen climbed up to the big bridge above it, like a wall across the cycle path. A low bridge now keeps its own height. The same happened at 14 other places in the city, and they are fixed too.",
+      "where": [
+        4.889934,
+        52.382503
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-houttuinen-bridge-before.jpg",
+          "alt": "A cycle path on a low bridge that turns into a steep wall",
+          "caption": "Haarlemmer Houttuinen — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.27,
+              0.35,
+              0.36
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-houttuinen-bridge-after.jpg",
+          "alt": "The same cycle path running flat to the other side",
+          "caption": "Haarlemmer Houttuinen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more holes in the quay beside bridges",
+      "text": "Beside some bridges a piece of the quay wall was missing, and you saw the sky under the street. The wall now runs on to the bridge at 110 places. The stone edge of the quay no longer runs across the street at a bridge either: that was the thin pale line you sometimes rode over.",
+      "where": [
+        4.9049,
+        52.37805
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-quay-wall-before.jpg",
+          "alt": "A pale hole in the quay wall below the street",
+          "caption": "Prins Hendrikkade — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.58,
+              0.26,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-quay-wall-after.jpg",
+          "alt": "The quay wall complete up to the bridge",
+          "caption": "Prins Hendrikkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Buildings no longer stand too deep in the street",
+      "text": "Sixteen buildings, among them Huis Marseille, the Kattenkabinet and the Hugo de Vries laboratory, stood 15 to 90 centimetres too deep. They now stand at the height of the street, so you see their steps and cellar windows again. The walls of nearly all hand-made buildings also run on below the street, so no light shines through under them on a slope.",
+      "where": [
+        4.908201,
+        52.367322
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-sunk-buildings-before.jpg",
+          "alt": "A brick laboratory with its front steps and cellar windows below the street",
+          "caption": "Hugo de Vries laboratory, Plantage Middenlaan — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.36,
+              1.0,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-sunk-buildings-after.jpg",
+          "alt": "The same building with its steps and cellar windows showing",
+          "caption": "Hugo de Vries laboratory, Plantage Middenlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Park paths of gravel and asphalt",
+      "text": "It is not only the parks: footpaths along the water, through grass and between the blocks were light tiles as well. In all, 3,748 paths through the green now look as they do in the city's own register: 2,335 are asphalt and 1,413 are gravel.",
+      "where": [
+        4.871255,
+        52.360069
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-park-paths-vondelpark-before.jpg",
+          "alt": "A path of light tiles between the trees of the Vondelpark",
+          "caption": "Vondelpark — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.42,
+              0.85,
+              0.58
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-vondelpark-after.jpg",
+          "alt": "The same path in sandy gravel",
+          "caption": "Vondelpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-oosterpark-before.jpg",
+          "alt": "Light tiles between the round planters of the Oosterpark",
+          "caption": "Oosterpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-oosterpark-after.jpg",
+          "alt": "The same place in dark asphalt",
+          "caption": "Oosterpark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Tram rails lie in the street",
+      "text": "In some streets the tram rails lay on a long heap of gravel on top of the asphalt, and the heap stopped dead in the middle of the road. That was so for 16 kilometres of track, in about 370 places. The rails now lie flush in the street.",
+      "where": [
+        4.875742,
+        52.378724
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-tram-rails-before.jpg",
+          "alt": "A bank of gravel with tram rails lying on the asphalt and stopping dead",
+          "caption": "Frederik Hendrikplantsoen — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.49,
+              0.54,
+              0.11
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-tram-rails-after.jpg",
+          "alt": "Thin tram rails set in the asphalt",
+          "caption": "Frederik Hendrikplantsoen — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Nothing floats over the Houthavens any more",
+      "text": "What looked like a loose truss bridge over the water was the top floor of a building that had been replaced by a better model. It is gone.",
+      "where": [
+        4.87854,
+        52.39442
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-houthavens-frame-before.jpg",
+          "alt": "A glass frame like a truss bridge hanging in the air over the canal",
+          "caption": "Houthavens — Before",
+          "guard": {
+            "target": [
+              0.57,
+              0.24,
+              0.12,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-houthavens-frame-after.jpg",
+          "alt": "The same canal with open sky",
+          "caption": "Houthavens — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "More grey cycle paths, and brick streets are brick",
+      "text": "About a quarter of the city's cycle paths, 2,700 of them, are plain grey asphalt in real life, mostly on the edges of the city. They now are in the game too. And 368 streets that were drawn as asphalt are back in brick, such as the Van Houweningenstraat. Both come from the city's own list of what each street is paved with, checked against aerial photos.",
+      "where": [
+        4.768576,
+        52.372248
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-paving-slibveldenweg-before.jpg",
+          "alt": "A bright red cycle path between two rows of trees",
+          "caption": "Slibveldenweg, Osdorp — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-paving-slibveldenweg-after.jpg",
+          "alt": "The same path in grey asphalt",
+          "caption": "Slibveldenweg, Osdorp — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more kerbs in the grass",
+      "text": "Dyke roads and cycle paths through the green had a stone kerb along the grass, more than a thousand kilometres of it. The road now runs straight into the verge, as it does outside. Grass strips between a street and its footway keep their kerb.",
+      "where": [
+        5.00768,
+        52.38279
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-road-edges-uitdammerdijk-before.jpg",
+          "alt": "A dyke road between two pale stone kerbs, with grass behind them",
+          "caption": "Uitdammerdijk — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.5,
+              0.4,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-uitdammerdijk-after.jpg",
+          "alt": "The same dyke road running straight into the grass on both sides",
+          "caption": "Uitdammerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-buikslotermeerdijk-before.jpg",
+          "alt": "A path on a dyke with pale kerb slabs along the grass",
+          "caption": "Buikslotermeerdijk — Before",
+          "guard": {
+            "target": [
+              0.6,
+              0.46,
+              0.4,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-buikslotermeerdijk-after.jpg",
+          "alt": "The same path without kerbs, grass right up to its edge",
+          "caption": "Buikslotermeerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Closed pavement edges, and no lines on brick streets",
+      "text": "Some pavements had a sky-blue strip under their edge where you looked straight through the ground. Those edges are closed now. Brick streets also lost the white dashed line down the middle, which real ones don't have.",
+      "where": [
+        4.94575,
+        52.32378
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-road-edges-dickenslaan-before.jpg",
+          "alt": "A sky-blue strip runs along the foot of the left pavement",
+          "caption": "Dickenslaan — Before",
+          "guard": {
+            "target": [
+              0,
+              0.56,
+              0.2,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-dickenslaan-after.jpg",
+          "alt": "The same pavement with a closed stone edge",
+          "caption": "Dickenslaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-janvrijman-before.jpg",
+          "alt": "A white dashed line runs down the middle of a brick street",
+          "caption": "Jan Vrijmanstraat — Before",
+          "guard": {
+            "target": [
+              0.54,
+              0.75,
+              0.08,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-edges-janvrijman-after.jpg",
+          "alt": "The same brick street without the line",
+          "caption": "Jan Vrijmanstraat — After"
         }
       ]
     },
