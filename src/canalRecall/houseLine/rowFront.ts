@@ -10,6 +10,7 @@
  * The record type meets lane 2's front records (`src/canalRecall/houseLine/frontRecord.ts`, `data/front-records/`):
  * `rowFrontFromRecord` is the one adapter. Flag off, or no record: the same feature object back (byte-identical).
  */
+import { drawnReadWall } from '../look/readWall.js';
 import { interimBoxes } from './boxPlacement.js';
 import { GABLE_SHAPES, roofPlanForFeature, type GableShape } from '../roofMesh.js';
 import { heightAbovePandGround, type FrontRecord, type FrontRecordTable } from './frontRecord.js';
@@ -414,10 +415,15 @@ export const runTakesSteps = (runM: number, spanM: number | undefined): boolean 
 export const ROW_FRONT_WINDOW_SHARE = 0.64;
 
 export function levels(sr: Record<string, unknown> | null, rec: RowFrontRecord, eavesM: number, corniceCrown: boolean): { specRecipe?: Record<string, unknown> } {
-  const measured = !rec.fallback && rec.storeys !== undefined && rec.storeys >= 1, wallHex = recordWall(rec);
+  const measured = !rec.fallback && rec.storeys !== undefined && rec.storeys >= 1;
+  // A generated row's record names no source for its wall: 6,568 of the 6,578 (2026-12-22), 2,430 of them one brown. That
+  // is a guess, and what an eye read off the row's photo beats it (look/readWall.ts); so do its bays and balconies.
+  const guessed = !!rec.wall && rec.wall.source === 'judged' && !rec.sources?.wall;
+  const wallHex = (guessed && rec.pandId ? drawnReadWall(rec.pandId, rec.series?.id ?? rec.pandId) : null) ?? recordWall(rec);
   if (!sr && !measured && !wallHex) return {};
   const out: Record<string, unknown> = { ...(sr ?? {}), eavesM, ...(corniceCrown ? { corniceCrown: true } : {}) };
   if (wallHex) { out.wallHex = wallHex; delete out.heldBrick; }
+  if (guessed && !buurtKitOf(rec.buurtKit)?.erkers.length && !rec.series?.erker) out.guessedFront = true;
   // The photo's fascia colour per front, muted by lane 2's trace (drawn as is: threeBuildingFeatures).
   if (rec.fasciaHex) out.fasciaHex = rec.fasciaHex;
   if (rec.subFronts) out.subFronts = rec.subFronts;
