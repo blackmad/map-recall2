@@ -1937,17 +1937,17 @@
   }
  },
  "huize-lydia": {
-  "sourceHash": "c1683ac89663bbd7",
+  "sourceHash": "66fb2fe0274a4990",
   "buildVersion": 2,
-  "bytes": 74336,
-  "triangles": 4538,
-  "lod1SourceHash": "db3ded995b3cbac9",
+  "bytes": 81360,
+  "triangles": 4993,
+  "lod1SourceHash": "9e7a830669b28ac8",
   "lod2": {
-   "sourceHash": "c1683ac89663bbd7",
+   "sourceHash": "66fb2fe0274a4990",
    "buildVersion": 6,
-   "bytes": 8136,
-   "triangles": 307,
-   "lod1SourceHash": "db3ded995b3cbac9",
+   "bytes": 11396,
+   "triangles": 485,
+   "lod1SourceHash": "9e7a830669b28ac8",
    "cap": 500
   }
  },

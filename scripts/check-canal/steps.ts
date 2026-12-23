@@ -80,6 +80,8 @@ export const CORE_CHECKS = [
   // Files no step ran until 2026-12-23 (unrun-tests.txt); new tests go beside their neighbours, not here.
   'test:strays',
   'test:building-facts',
+  'test:shops',
+  'check:shops-directory',
   'test:street-articles',
   'test:street-art',
   'test:building-recipes', 'test:canal-elevation', 'test:large-tier', 'test:glb-quality', 'test:facade-compare', 'test:block-kit-installed', 'test:own-ground', 'test:block-face', 'test:own-map', 'test:building-taxonomy', 'test:landmark-cards', 'test:finish-blurb', 'check:bag-gaps', 'check:signature-bundle', 'test:bridge-street-name', 'test:landmark-shading', 'test:rose-gardens', 'test:prism-pick', 'audit:landmark-filler', 'test:geometry-audit',

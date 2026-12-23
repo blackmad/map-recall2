@@ -13666,6 +13666,21 @@
         "modifications": "Original texture-free low-poly facade, roof and ornament geometry; no imported mesh or image. Exact parent suppression retains neighboring buildings and public open space."
       },
       "bagYear": 1927,
+      "materialOverrides": {
+        "brick": "#a59a89",
+        "bronze": "#bcb29c",
+        "greyBrick": "#7c7160",
+        "white": "#efece2",
+        "red": "#4b4f55",
+        "ochre": "#efece2",
+        "copper": "#2a57a5",
+        "slate": "#6c6b68",
+        "concrete": "#b3aa98",
+        "stone": "#ccd2d0",
+        "blue": "#2a57a5",
+        "dark": "#33363a",
+        "glass": "#5f7f8f"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -13695,38 +13710,23 @@
         "depthMetres": 39.37574577331543,
         "depthCoverage": 1.0108174301651598
       },
-      "triangles": 20472,
-      "bytes": 241280,
+      "triangles": 21055,
+      "bytes": 216172,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c1683ac89663bbd7",
+        "sourceHash": "66fb2fe0274a4990",
         "buildVersion": 2,
-        "bytes": 74336,
-        "triangles": 4538,
-        "lod1SourceHash": "db3ded995b3cbac9"
+        "bytes": 81360,
+        "triangles": 4993,
+        "lod1SourceHash": "9e7a830669b28ac8"
       },
       "lod2": {
-        "sourceHash": "c1683ac89663bbd7",
+        "sourceHash": "66fb2fe0274a4990",
         "buildVersion": 6,
-        "bytes": 8136,
-        "triangles": 307,
-        "lod1SourceHash": "db3ded995b3cbac9",
+        "bytes": 11396,
+        "triangles": 485,
+        "lod1SourceHash": "9e7a830669b28ac8",
         "cap": 500
-      },
-      "materialOverrides": {
-        "brick": "#a59a89",
-        "bronze": "#bcb29c",
-        "greyBrick": "#7c7160",
-        "white": "#efece2",
-        "red": "#4b4f55",
-        "ochre": "#efece2",
-        "copper": "#2a57a5",
-        "slate": "#6c6b68",
-        "concrete": "#b3aa98",
-        "stone": "#ccd2d0",
-        "blue": "#2a57a5",
-        "dark": "#33363a",
-        "glass": "#5f7f8f"
       }
     },
     "eye-filmmuseum": {
@@ -14559,7 +14559,7 @@
       "bounds": {
         "min": [
           -13.674473762512207,
-          -0.0000015258789289873675,
+          -1.5258789289873675e-6,
           -57.618064880371094
         ],
         "max": [
@@ -38278,7 +38278,7 @@
       "bounds": {
         "min": [
           -63.781795501708984,
-          -0.000003051757857974735,
+          -3.051757857974735e-6,
           -32.63179397583008
         ],
         "max": [
@@ -38292,7 +38292,7 @@
           4.893743313830874,
           52.34866634571453
         ],
-        "altitudeMetres": -0.000003051757857974735,
+        "altitudeMetres": -3.051757857974735e-6,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -61986,7 +61986,7 @@
       "bounds": {
         "min": [
           -2.6284806728363037,
-          -0.000032692314562154934,
+          -3.2692314562154934e-5,
           -2.3708391189575195
         ],
         "max": [
@@ -320825,7 +320825,7 @@
       "bounds": {
         "min": [
           -23.407867431640625,
-          -0.0000015258789289873675,
+          -1.5258789289873675e-6,
           -19.248390197753906
         ],
         "max": [

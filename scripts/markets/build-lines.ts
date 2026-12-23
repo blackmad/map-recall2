@@ -23,7 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { FRONT_SETBACK_M, MIN_DEPTH_M, ROOF_CLEAR_M, placeAll, stallFootprint, type LngLat, type MarketLine, type MarketLinesFile, type MarketPaletteId, type MarketSide, type Weekday } from '../../src/canalRecall/markets/placer.ts';
-import { STALL } from '../../src/canalRecall/markets/stallKit.ts';
+import { STAND_PARTS, STALL } from '../../src/canalRecall/markets/stallKit.ts';
 import { distToLine, routeConflicts, routedLinesNear, ROUTE_CLEAR_M, type RoutingStreet } from '../../src/canalRecall/markets/clearance.ts';
 import { FACADE_CLEAR_M, STALL_BACK_M, facadeClearances, facadesNear } from '../../src/canalRecall/markets/facades.ts';
 
@@ -519,7 +519,7 @@ export async function measure(cfg: MarketConfig, data: any): Promise<{ line: Mar
   const aisleClasses = cfg.mode.kind === 'carriageway' || cfg.mode.kind === 'median' ? cfg.mode.aisle.filter(c => c !== 'parkeervlak') : ['rijbaan lokale weg', 'fietspad', 'OV-baan'];
   const { instances, stalls } = placeAll({ version: 1, sources: [], markets: [line] });
   let intrusions = 0; const intrudingStalls = new Set<string>();
-  for (const i of instances) if (i.part === 'stall-frame') {
+  for (const i of instances) if (STAND_PARTS.has(i.part)) {
     const c = stallFootprint(i);
     for (let k = 0; k < 4; k++) for (let t = 0; t <= 1; t += 0.25) {
       const a = c[k], b = c[(k + 1) % 4], p: LngLat = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
