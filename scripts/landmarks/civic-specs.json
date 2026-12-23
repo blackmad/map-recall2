@@ -40,19 +40,46 @@
         4.900066205093341,
         52.373727761786604
       ],
-      "headingDegrees": 4.424469025937611,
-      "lengthMetres": 38.46371394807869,
-      "widthMetres": 15.688531853006925
+      "headingDegrees": 0,
+      "lengthMetres": 40.6,
+      "widthMetres": 20.4
     },
+    "surveyed": {
+      "anchor": [
+        4.900066205093341,
+        52.373727761786604
+      ],
+      "northOffsetDegrees": 0,
+      "source": "3DBAG LoD2.2 shell of BAG panden 0363100012177921 and 0363100012177927 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres; the street side measured on Gemeente Amsterdam panoramas recording_2025-07-03_03-29-47_02862 to _02864 (CC BY 4.0)"
+    },
+    "spatialSuppression": false,
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "sandstone": "#efe5cd",
+      "pink": "#dcc998",
+      "ochre": "#b5854a",
+      "red": "#93262c",
+      "stone": "#5f666b",
+      "green": "#2f7f68",
+      "blue": "#28507f",
+      "concrete": "#8dbcb4",
+      "gold": "#d8b25a",
+      "bronze": "#3b2826",
+      "brick": "#7d5a50",
+      "greyBrick": "#cbbfa4",
+      "slate": "#5b5d5f",
+      "glass": "#46525a",
+      "frame": "#e6e2d6",
+      "dark": "#26282a"
+    },
     "attribution": {
       "title": "Fo Guang Shan He Hua Temple",
       "author": "Map Recall",
       "sourceUrl": "https://ibps.nl/he-hua-temple/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+      "modifications": "Original texture-free geometry read from Gemeente Amsterdam panoramas (CC BY 4.0) on the BAG outline, with walls and roofs from 3DBAG (CC BY 4.0); the gate's characters after LXGW WenKai TC (OFL 1.1). No meshes or pixels imported."
     }
   },
   {

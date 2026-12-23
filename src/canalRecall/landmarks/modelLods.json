@@ -936,16 +936,17 @@
   }
  },
  "he-hua-temple": {
-  "sourceHash": "d1a480d1464f4fdf",
-  "buildVersion": 2,
-  "bytes": 38828,
-  "triangles": 940,
+  "sourceHash": "0e3729d623346c28",
+  "buildVersion": 3,
+  "bytes": 116576,
+  "triangles": 6012,
   "lod2": {
-   "sourceHash": "d1a480d1464f4fdf",
+   "sourceHash": "0e3729d623346c28",
    "buildVersion": 6,
-   "bytes": 4792,
-   "triangles": 112
-  }
+   "bytes": 30448,
+   "triangles": 1389
+  },
+  "far": true
  },
  "haarlemmerpoort": {
   "sourceHash": "b1d8eef292614b7c",

@@ -5760,32 +5760,32 @@
           4.900066205093341,
           52.373727761786604
         ],
-        "headingDegrees": 4.424469025937611,
-        "lengthMetres": 38.46371394807869,
-        "widthMetres": 15.688531853006925
+        "headingDegrees": 0,
+        "lengthMetres": 40.6,
+        "widthMetres": 20.4
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 90,
+      "facingOffsetDegrees": 0,
       "attribution": {
         "title": "Fo Guang Shan He Hua Temple",
         "author": "Map Recall",
         "sourceUrl": "https://ibps.nl/he-hua-temple/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+        "modifications": "Original texture-free geometry read from Gemeente Amsterdam panoramas (CC BY 4.0) on the BAG outline, with walls and roofs from 3DBAG (CC BY 4.0); the gate's characters after LXGW WenKai TC (OFL 1.1). No meshes or pixels imported."
       },
       "bagYear": 2000,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.03953742980957,
-          -9.536743306171047e-08,
-          -8.201150894165039
+          -9.62399959564209,
+          -0.30000001192092896,
+          -19.628999710083008
         ],
         "max": [
-          19.03953742980957,
-          10.75,
-          9.466068267822266
+          9.921146392822266,
+          14.590999603271484,
+          21.117000579833984
         ]
       },
       "placement": {
@@ -5793,31 +5793,59 @@
           4.900066205093341,
           52.373727761786604
         ],
-        "altitudeMetres": 0,
-        "modelRotationDegrees": 4.424469025937583,
-        "facadeBearingDegrees": 94.42446902593758,
-        "scale": 1.0101010618004127
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
       },
       "extent": {
-        "widthMetres": 38.07907485961914,
-        "heightMetres": 10.750000095367433,
-        "depthMetres": 17.667219161987305,
-        "depthCoverage": 1.126123166113924
+        "widthMetres": 40.74600028991699,
+        "heightMetres": 14.890999615192413,
+        "depthMetres": 19.545145988464355,
+        "depthCoverage": 0.95809539159139
       },
-      "triangles": 5642,
-      "bytes": 107460,
+      "triangles": 30030,
+      "bytes": 363268,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d1a480d1464f4fdf",
-        "buildVersion": 2,
-        "bytes": 38828,
-        "triangles": 940
+        "sourceHash": "0e3729d623346c28",
+        "buildVersion": 3,
+        "bytes": 116576,
+        "triangles": 6012,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "d1a480d1464f4fdf",
+        "sourceHash": "0e3729d623346c28",
         "buildVersion": 6,
-        "bytes": 4792,
-        "triangles": 112
+        "bytes": 30448,
+        "triangles": 1389
+      },
+      "surveyed": {
+        "anchor": [
+          4.900066205093341,
+          52.373727761786604
+        ],
+        "northOffsetDegrees": 0,
+        "source": "3DBAG LoD2.2 shell of BAG panden 0363100012177921 and 0363100012177927 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres; the street side measured on Gemeente Amsterdam panoramas recording_2025-07-03_03-29-47_02862 to _02864 (CC BY 4.0)"
+      },
+      "spatialSuppression": false,
+      "materialOverrides": {
+        "sandstone": "#efe5cd",
+        "pink": "#dcc998",
+        "ochre": "#b5854a",
+        "red": "#93262c",
+        "stone": "#5f666b",
+        "green": "#2f7f68",
+        "blue": "#28507f",
+        "concrete": "#8dbcb4",
+        "gold": "#d8b25a",
+        "bronze": "#3b2826",
+        "brick": "#7d5a50",
+        "greyBrick": "#cbbfa4",
+        "slate": "#5b5d5f",
+        "glass": "#46525a",
+        "frame": "#e6e2d6",
+        "dark": "#26282a"
       }
     },
     "haarlemmerpoort": {
