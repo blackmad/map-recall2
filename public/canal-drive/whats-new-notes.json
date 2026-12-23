@@ -3,6 +3,48 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Stettineiland: the inner street with its red doors",
+      "text": "All 120 houses of the four long rows on Stettineiland are new models. The street between them has the tall red houses and the low purple ones in their real groups, each with its own door and windows.",
+      "where": [
+        4.878348,
+        52.393542
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-stettineiland-street-before.jpg",
+          "alt": "Stettineiland, inner street: two plain brick blocks with the same small windows",
+          "caption": "Stettineiland, inner street — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-stettineiland-street-after.jpg",
+          "alt": "Stettineiland, inner street: low purple houses and tall red houses with red front doors and pale bands",
+          "caption": "Stettineiland, inner street — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Stettineiland from the bridge",
+      "text": "From the water the rows show their slate roofs, dormers, solar panels and long bands of windows, with a taller corner house at the IJ end.",
+      "where": [
+        4.878569,
+        52.393057
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-stettineiland-water-before.jpg",
+          "alt": "Stettineiland from the bridge: flat-roofed orange brick blocks",
+          "caption": "Stettineiland from the bridge — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-stettineiland-water-after.jpg",
+          "alt": "Stettineiland from the bridge: red and purple rows with slate roofs, dormers and long window bands",
+          "caption": "Stettineiland from the bridge — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "You can ride under the Houthavenkade gate",
       "text": "The block at the start of the Houthavenkade stands over the road on tall columns. In the game the road ran into a closed wall. The block is rebuilt from street photos and the road is open.",
       "where": [

@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Stettineiland: 120 houses in four rows (2026-12-23)
+
+David: "some of the islands of houthavens have a repeated look, maybe will help you model the whole thing".
+
+- **Two designs, one file:** `scripts/landmarks/stettineiland-rows.ts` draws a row from its house widths and a list of groups (`tall`, `dormers`,
+  `low`, `wide`); the four builders hold only those lists. The rows across the inner street are the same drawing in mirror image.
+- **The inner street is open.** The register has two garages under it (247673, 249553), already on the underground list; the footbridge path
+  crosses both western rows through their real slanted gaps.
+- **Colour:** a stated brick stronger than chroma 48 counts as painted enamel (`capModelBrick`) and skips the brick cap, so the two water-house
+  blocks (`stettineiland-north`, `-south`) drew bright orange. No other new Houthavens model is over the line.
+- **Kit:** `newbuild-kit.ts` now names every opening written down by hand that cannot be cut (past its wall, over its top, over another one).
+- **Same cause elsewhere:** plain walls on large ordinary buildings that were described from one photographed front: 86 buildings, 232 walls seen
+  from a street outside the Houthavens (`check:blank-walls`), being worked through with photographed windows (PR 619).
+
 ## Houthavens: 38 buildings from photographs, passages open (2026-12-23)
 
 David, riding there: "why no windows? houthavens needs a redo", "I think a cut through?", "there should be a custom building here with a hole".
