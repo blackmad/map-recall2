@@ -20,6 +20,9 @@ const ROW_PANDS = 3, ROW_M = 40, SLOPE_MAX = 0.025;
 const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   // De Clercqstraat climbs 0.7 m from Bilderdijkstraat to the Da Costakade bridge: level, the row hung 0.3 m over the pavement at one end
   'clercq-24-40': { lift: 0.16, gx: 0.0139, gy: 0.005 },
+  // wide flat monuments on a foot of their own (onFoot in scripts/landmarks/memorial-frame.ts): the foot goes into the ground, the floor lies just over it
+  'rembrandtmonument': { lift: -0.12, gx: 0, gy: 0 }, 'slavernijmonument': { lift: -0.15, gx: 0, gy: 0 }, 'spanjemonument': { lift: -0.18, gx: 0, gy: 0 }, 'walraven-van-hall': { lift: -0.2, gx: 0, gy: 0 },
+  'rijksmuseum': { lift: -1.3, gx: 0, gy: 0 }, 'de-schreeuw-oosterpark': { lift: 0.12, gx: 0, gy: 0 },
 };
 const NAMED = [
   { id: 'vdmey-hoofdweg-noord', note: 'e383d4e5 Hoofdweg 449-493: doors and windows half under the pavement' },

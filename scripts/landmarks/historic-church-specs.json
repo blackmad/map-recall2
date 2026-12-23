@@ -20,7 +20,11 @@
       "w747868981",
       "w747868982",
       "w747868984",
-      "w747868995"
+      "w747868995",
+      "w749242498",
+      "w749242497",
+      "w747868956",
+      "w749242502"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -47,7 +51,7 @@
       "sourceUrl": "https://www.oudekerk.nl/nu-te-zien/evenementen/bezoek-oudekerkstoren/39591",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free Gothic reconstruction using museum photographic references and actual OpenStreetMap church/chapel/tower polygons. Surveyed placement in metres; decorative tracery and roof details are approximate."
+      "modifications": "Rebuilt 22 December 2026: plan from the BAG outline, roofs and ridges from 3DBAG (CC BY 4.0), fronts, windows, porches, church houses and tower crown read from the city's street panoramas. Statues and the finest tracery are simplified."
     }
   },
   {

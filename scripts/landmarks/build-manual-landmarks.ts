@@ -90,6 +90,7 @@ import {buildRaadhuisstraat3850} from './raadhuisstraat-38-50-builder';
 import {buildKeizersgracht181183} from './keizersgracht-181-183-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
+import {buildOudeKerk} from './oude-kerk-builder';
 import {buildWaag} from './waag-builder';
 import {inferredSlotExtras} from '../../src/canalRecall/look/materialSlotInference';
 import {slotTagFor, statedOverrideExtras, tagExtras} from './material-slot-tags';
@@ -1194,6 +1195,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='conservatorium-van-amsterdam')buildConservatoriumVanAmsterdam(w,d,helpers);
     else if(id==='toekomstmuziek')buildToekomstmuziek(w,d,helpers);
     else if(id==='waag')buildWaag(w,d,helpers);
+    else if(id==='oude-kerk')buildOudeKerk(w,d,helpers);
     else if(id==='scheepvaartmuseum')buildScheepvaartmuseum(w,d,helpers);
     else if(id==='odessa')buildOdessa(w,d,helpers);
     else if(id==='hotel-jakarta')buildHotelJakarta(w,d,helpers);

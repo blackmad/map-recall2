@@ -254,7 +254,9 @@ export const LOD2_CAP_ERROR_M = 3;
 export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   'centraal-station': 0.5, westerkerk: 0.5, rijksmuseum: 0.5,
   // The open lantern is thin columns: at 0.75 m (the guard's bound) the shaft squares off and the lantern goes.
-  'munttoren-amsterdam': 0.2,
+  'munttoren-amsterdam': 0.25,
+  // The Waag's four corner spires, and the pylon on the Dam, go at the default bound (2026-12-22).
+  waag: 0.7, 'national-monument-on-the-dam': 1,
   // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window
   // rows, the half-columns and the drum's windows for ~1,550 triangles instead of ~540.
   'felix-meritis': 0.25,

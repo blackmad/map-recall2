@@ -2068,7 +2068,12 @@
       "w747868994",
       "w749242499",
       "w749242500",
-      "w749242501"
+      "w749242501",
+      "w57857592",
+      "w749242498",
+      "w749242497",
+      "w747868956",
+      "w749242502"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -2095,7 +2100,7 @@
       "sourceUrl": "https://www.oudekerk.nl/nu-te-zien/evenementen/bezoek-oudekerkstoren/39591",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free Gothic reconstruction using museum photographic references and actual OpenStreetMap church/chapel/tower polygons. Surveyed placement in metres; decorative tracery and roof details are approximate."
+      "modifications": "Rebuilt 22 December 2026: plan from the BAG outline, roofs and ridges from 3DBAG (CC BY 4.0), fronts, windows, porches, church houses and tower crown read from the city's street panoramas. Statues and the finest tracery are simplified."
     },
     "bagYear": 1646
   },
@@ -5274,7 +5279,7 @@
         52.35986465365779
       ],
       "northOffsetDegrees": 219.4,
-      "source": "OSM museum mainparent w431070185 and30 mappedparts with27–54m roof heights; exact groundpassage and roofedatrium voids retained."
+      "source": "Plan, heights of the thirty parts and the open passage from OpenStreetMap (w431070185); fronts, towers, dormers and roofs measured on street panoramas laid on each wall, 22 December 2026 (list in rijksmuseum-builder.ts)."
     },
     "spatialSuppression": false,
     "attribution": {
@@ -5283,9 +5288,22 @@
       "sourceUrl": "https://www.rijksmuseum.nl/en/visitor-information/inside-the-rijksmuseum/-the-building-from-the-exterior",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free shared-palette reconstruction of Cuypers museum from official exterior imagery and exact current OpenStreetMap polygons/heights. Open central bicycle passage, hollow roofed atria, tall paired towers and Philips wing retained. Warehouse reference viewed only; no imported geometry or photo textures."
+      "modifications": "Made for this game from the mapped plan and street panoramas of the City of Amsterdam (data.amsterdam.nl): four fronts with their towers, the passage with its columns, the two glass-roofed courtyards. No imported geometry or photo textures. The pier in the middle of the passage front is left out because the cycle path of the game runs through it."
     },
-    "bagYear": 1885
+    "bagYear": 1885,
+    "materialOverrides": {
+      "brick": "#8b5f50",
+      "stone": "#c3b59c",
+      "sandstone": "#ab9576",
+      "concrete": "#aba596",
+      "slate": "#4b5055",
+      "ochre": "#a08a63",
+      "bronze": "#6b5a49",
+      "canopyGlass": "#9fb3ad",
+      "copper": "#6f8f7d",
+      "greyBrick": "#6a6d70",
+      "red": "#8c4433"
+    }
   },
   {
     "id": "silodam",
@@ -5631,7 +5649,7 @@
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/3729",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free shared-palette reconstruction from exact current mapped footing/host/tier polygons and current conservation expert photographs. Round brick base, octagonal stone/lead tiers, large black/gold dials and open bell/pear-shaped finial. Window/ornament details approximate; no imported geometry/photo texture. Covered ground link retained; bridge, streets and neighbors omitted."
+      "modifications": "Rebuilt 22 December 2026 from the city's street panoramas on the mapped footing, guard house and tower outlines: brick foot with stone courses, timber octagon, open bell lantern and spire. Ornament is simplified."
     }
   },
   {
@@ -5673,7 +5691,7 @@
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/530906",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free shared-palette reconstruction from the exact mapped podium, curved wall, pylon/relief base and separate lion positions, primary heritage description and Committee photographs. Six concentric steps, pale conical pylon, curved urn wall and original faceted sculpture silhouettes. Internal details approximate; surrounding Dam square and host buildings retained. No downloaded geometry or photo pixels."
+      "modifications": "Rebuilt 22 December 2026 on the mapped podium, wall and pylon from the city's street panoramas: stepped podium, urn wall with coats of arms, posed relief figures, lions and doves. Figures are simplified."
     }
   },
   {
@@ -6509,7 +6527,7 @@
       "sourceUrl": "https://www.rpbw.com/project/nemo-national-center-for-science-and-technology",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction from current mapped parent/ten parts and primary architect/museum exterior photographs. Copper-green flared wedge, ascending roof stairs, mapped green roof and glazed lobby. Curvature and ornaments approximate; no downloaded mesh or photo pixels. Bridge, tunnel approaches and nearby buildings retained."
+      "modifications": "Original texture-free reconstruction. Roof edge from the mapped outline, heights from 3DBAG; the leaning copper walls, the cuts between bow and stern, the copper box over the east entrance, the brick tower and every window group measured on 22 December 2026 from panoramas of the City of Amsterdam, most of them taken from boats. The low building at the foot of the bow is approximate on its west side; roof terrace furniture and handrails are left out. Footbridge, tunnel approaches and nearby buildings retained."
     }
   },
   {
@@ -32459,7 +32477,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Waag_(Amsterdam)",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the two stone-banded round towers with corbelled arcades, the four conical caps, the central gate arch, mullioned windows with red shutters and the roof dormers measured by eye from the 2020-2025 municipal panoramas, no pixels or meshes imported."
+      "modifications": "Original texture-free geometry on the BAG footprint: every wall, tower, turret, window, roof and dormer read off the 2020-2025 municipal panoramas laid on a metre grid, tower and spire heights from 3DBAG; no pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -37681,20 +37699,20 @@
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.8965948,
-        52.3660041
+        4.8965882,
+        52.3660005
       ],
       "headingDegrees": 0,
-      "lengthMetres": 11.3,
-      "widthMetres": 6.8
+      "lengthMetres": 14,
+      "widthMetres": 16.4
     },
     "surveyed": {
       "anchor": [
-        4.8965948,
-        52.3660041
+        4.8965882,
+        52.3660005
       ],
       "northOffsetDegrees": 0,
-      "source": "Backlog destination point (OSM memorial); statue position and facing read from Gemeente Amsterdam panoramas (2025-06-19); the facing is a visual estimate, not a surveyed bearing"
+      "source": "Middle of the pedestal, sighted from four panoramas of the City of Amsterdam at once (recording_2025-06-19_03-28-47_01666 to 01668 and TMX7316010203-001900_pano_0005_000734), 0.1 to 0.4 m apart; the terrace from the aerial photo (PDOK)"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -37711,7 +37729,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rembrandtplein_(11).jpg",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Rembrandtplein (11).jpg\" by Elekes Andor (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Rembrandtplein_(11).jpg); \"Louis Royer-Rembrandt-Amsterdam.jpg\" by Yair Haklai (CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Louis_Royer-Rembrandt-Amsterdam.jpg); \"Rembrandt.JPG\" by Владимир Шеляпин (CC0, https://commons.wikimedia.org/wiki/File:Rembrandt.JPG); \"Rembrandt (42707741651).jpg\" by Julien Chatelain from Paris, France (CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Rembrandt_(42707741651).jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/rembrandtmonument.json."
+      "modifications": "Original texture-free reconstruction. Statue, pedestal, walls and terrace measured on 23 December 2026 from panoramas of the City of Amsterdam (2020 and 2025, CC BY 4.0) and the PDOK aerial photo (CC BY 4.0); the north side of the statue is hidden by trees and kept plain. The Night Watch group is left out: it left the square in 2020. No pixels or third-party meshes imported."
     }
   },
   {
@@ -37848,8 +37866,8 @@
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.918031,
-        52.358616
+        4.9179014,
+        52.3586543
       ],
       "headingDegrees": 0,
       "lengthMetres": 12.4,
@@ -37857,11 +37875,11 @@
     },
     "surveyed": {
       "anchor": [
-        4.918031,
-        52.358616
+        4.9179014,
+        52.3586543
       ],
       "northOffsetDegrees": 0,
-      "source": "Backlog destination point (OSM memorial); platform orientation is a visual estimate from Commons photographs, not a surveyed bearing"
+      "source": "Middle of the plinth, sighted from three to five street panoramas at once (23 December 2026); the plinth points 15.4 degrees south of east"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -37876,7 +37894,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Erwin_de_Vries_-_Nationaal_Monument_Slavernijverleden_1.jpg",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free geometric figures and platform. Composition read from CC0 photographs by RoMaVo and Ceescamel, a CC BY-SA 4.0 photograph by Arthena and Gemeente Amsterdam panoramas (CC BY 4.0); dimensions estimated. No pixels or third-party meshes imported."
+      "modifications": "Original texture-free reconstruction. Place, direction and size of the plinth and of the three groups measured on 23 December 2026 from panoramas of the City of Amsterdam (2021, 2022, 2025, CC BY 4.0); the people in the middle of the file are placed by eye. No pixels or third-party meshes imported."
     }
   },
   {
@@ -38907,29 +38925,31 @@
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.8996307,
-        52.359946
+        4.8996629,
+        52.3599465
       ],
       "headingDegrees": 0,
-      "lengthMetres": 11,
-      "widthMetres": 11
+      "lengthMetres": 15.4,
+      "widthMetres": 15.4
     },
     "surveyed": {
       "anchor": [
-        4.8996307,
-        52.359946
+        4.8996629,
+        52.3599465
       ],
       "northOffsetDegrees": 0,
-      "source": "Backlog destination point (OSM memorial) in the Frederiksplein park; orientation read from Gemeente Amsterdam panoramas recording_2025-06-19_04-38-42_02947 and recording_2025-07-14_06-43-08_01048; the facing is a visual estimate"
+      "source": "Middle of the brick round, fitted to 13 points of its kerb sighted from three panoramas of the City of Amsterdam (TMX7316010203-001176_pano_0000_001373 to 001375, May 2019); fits within 0.2 m"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "assetKind": "memorial",
     "materialOverrides": {
       "bronze": "#37403f",
-      "brick": "#8a4b40",
+      "brick": "#8a4b45",
       "concrete": "#8f8c75",
-      "gold": "#9aa39a"
+      "gold": "#9aa39a",
+      "stone": "#8b8884",
+      "greyBrick": "#5f5b52"
     },
     "attribution": {
       "title": "Monument Walraven van Hall - original low-poly reconstruction",
@@ -38937,7 +38957,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/Category:Monument_Walraven_van_Hall",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly fallen tree, stump, paving, wall and plaque. Layout and proportions from Commons photographs (CC BY-SA 4.0) and Gemeente Amsterdam panoramas (CC BY 4.0); the branch pattern is procedural. No pixels or third-party meshes imported."
+      "modifications": "Original texture-free reconstruction. The round, the wall and every branch of the tree measured on 23 December 2026 from panoramas of the City of Amsterdam (2017 and 2019, CC BY 4.0); the plaque from Wikimedia Commons photographs by Ceescamel (CC BY-SA 4.0), its direction is a guess. No pixels or third-party meshes imported."
     }
   },
   {
@@ -41959,20 +41979,20 @@
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.9222558,
-        52.3595317
+        4.922262,
+        52.3595227
       ],
       "headingDegrees": 0,
-      "lengthMetres": 3.4,
-      "widthMetres": 2.4
+      "lengthMetres": 4.4,
+      "widthMetres": 3.2
     },
     "surveyed": {
       "anchor": [
-        4.9222558,
-        52.3595317
+        4.922262,
+        52.3595227
       ],
       "northOffsetDegrees": 0,
-      "source": "Backlog destination \"De Schreeuw\" (extract_landmarks_889547307, 52.35959 N 4.92236 E); the statue itself stands 10 m SW of that point at 52.35953 N 4.92226 E (three panoramas of 2016 and 2020, ray intersection, +-4 m, so the anchor is the intersection); the seven stainless blades and the plate read from Wikimedia Commons photographs (Ceescamel CC BY-SA 4.0; De schreeuw - oosterpark CC BY-SA 3.0); the facing (110 degrees, +-30) and the 3.7 m height are estimates"
+      "source": "Foot, plane and height sighted from four panoramas of the City of Amsterdam at once (TMX7316010203-001184_pano_0000_004111 and 004112, 2019; TMX7316010203-002468_pano_0001_000775, 2022; recording_2025-06-20_10-43-25_02992), 0.1 to 0.35 m apart"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -41985,7 +42005,7 @@
       "title": "De Schreeuw (Oosterpark) - original low-poly reconstruction",
       "author": "Map Recall; after De Schreeuw by Jeroen Henneman (2007)",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020_De_Schreeuw_(08).jpg",
-      "modifications": "Original texture-free low-poly blades and plate built from Commons photographs: 2020 De Schreeuw 01, 03, 06, 08 (Ceescamel, CC BY-SA 4.0) and De schreeuw - oosterpark (CC BY-SA 3.0). No pixels or third-party meshes imported.",
+      "modifications": "Original texture-free reconstruction. The outline of the six ribs was traced on a panorama of the City of Amsterdam (May 2019, CC BY 4.0) and laid on the measured plane; the plate in the grass from Wikimedia Commons photographs by Ceescamel (CC BY-SA 4.0). No pixels or third-party meshes imported.",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/"
     }
@@ -42085,7 +42105,7 @@
         52.3874585
       ],
       "headingDegrees": 0,
-      "lengthMetres": 9,
+      "lengthMetres": 16.2,
       "widthMetres": 14
     },
     "surveyed": {
@@ -42094,7 +42114,7 @@
         52.3874585
       ],
       "northOffsetDegrees": 0,
-      "source": "Backlog destination \"Spanjemonument\" (extract_landmarks_1299755268); the steel ribbon, the two flying bronzes, the paving circle and the brick wall with its pink plaque read from Wikimedia Commons photographs (Ceescamel CC BY-SA 4.0; Eddy Roos CC BY-SA 4.0) and Gemeente Amsterdam panorama TMX7316010203-001303_pano_0002_000532 (2019, CC BY 4.0, 5 m away); the facing (235 degrees, +-30, the flight direction) comes from that panorama; the wall position (3.7 m ahead of the flight) and the 5.4 m height are estimates"
+      "source": "Stem and bodies sighted from three to five panoramas of the City of Amsterdam at once (TMX7316010203-001303_pano_0002_000530 to 000534, July 2019); brick wall sighted from two of them"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -42109,11 +42129,11 @@
     },
     "attribution": {
       "title": "Spanjemonument (Amsterdam-Noord) - reconstruction from photographs",
-      "author": "Map Recall; sculpture by Eddy Roos (1986); figure reconstructed from photographs by Eddy Roos, Ceescamel, Roland Gerrits / Anefo",
+      "author": "Map Recall; sculpture by Eddy Roos (1986)",
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Spanje_monument_groot.jpg",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "modifications": "Figure reconstructed (TRELLIS.2 multi-view) from Wikimedia Commons photographs: \"Spanje monument groot.jpg\" by Eddy Roos (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Spanje_monument_groot.jpg); \"2021 Spanjemonument-beeld (4).jpg\" by Ceescamel (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2021_Spanjemonument-beeld_(4).jpg); \"2021 Spanjemonument-beeld (1).jpg\" by Ceescamel (CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2021_Spanjemonument-beeld_(1).jpg); \"Opdracht Tendenzen Spanje-Monument, Bestanddeelnr 933-6767.jpg\" by Roland Gerrits / Anefo (CC0, https://commons.wikimedia.org/wiki/File:Opdracht_Tendenzen_Spanje-Monument,_Bestanddeelnr_933-6767.jpg). Decimated to about 6,000 triangles per figure in the kit's material, no photo colour; plinth, pier and setting are the original low-poly kit model. Provenance: scripts/sculptures/rebuild-sources/spanjemonument.json."
+      "modifications": "Original texture-free reconstruction. Stem, bodies and wall measured on 23 December 2026 from panoramas of the City of Amsterdam (July 2019, CC BY 4.0); the wording of the plate from Wikimedia Commons photographs by Ceescamel (CC BY-SA 4.0). No pixels or third-party meshes imported."
     }
   },
   {

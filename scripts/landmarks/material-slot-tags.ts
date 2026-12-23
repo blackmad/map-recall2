@@ -1184,13 +1184,65 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // at HSL L >= 0.5 is lifted: darker stone is kept as authored (cityLook.ts STONE_KEEP_BELOW_L), and a measured tag would
   // draw it ~12 % lighter (hex / STONE_CELL_MEAN), so the dark stones (Trippenhuis #7c7870, De Uitkijk, Tolhuis, the
   // fire station, the Verzetsmonument stele) stay untagged.
+  'national-monument-on-the-dam': {
+    // Read off recording_2025-07-03_03-29-47_02628 and _02606 (blue morning shade, corrected against the white of the travertine).
+    white: {slot: 'stone', measured: '#d2cfc6', why: 'palette name only: the pale grey-white travertine of the pylon, wall, figures and lion blocks'},
+    slate: {slot: 'bitumen', measured: '#74777a', why: 'palette name only: the grey clinkers of the round steps'},
+    greyBrick: {slot: 'stone', measured: '#8b8d8c', why: 'palette name only: the grey stone kerbs of the steps'},
+    concrete: {slot: 'bitumen', measured: '#94979a', why: 'palette name only: the lighter path up the steps'},
+  },
+  nemo: {
+    // 22 Dec 2026, by eye from the panoramas in nemo-builder.ts: recording_2025-10-01_11-02-55_00938 and _00941 (sun on the south front),
+    // TMX7316010203-001982_pano_0000_000360 (shade) and _000504 (low winter sun, too yellow to use on its own).
+    copper: {slot: 'paint', measured: '#4d8570', why: 'the green patina of the copper skin'},
+    green: {slot: 'paint', measured: '#5a937c', why: 'palette name only: the lighter one of the skin\'s two tones'},
+    bronze: {slot: 'paint', measured: '#2f4a41', why: 'the open joints between the copper strips and the window bars'},
+    brick: {slot: 'brick', measured: '#a0604a', why: 'the orange-red brick of the tower and the low building round the foot'},
+    pink: {slot: 'paint', measured: '#8b8389', why: 'palette name only: the mauve-grey render in the cuts between bow and stern'},
+    greyBrick: {slot: 'bitumen', measured: '#7c7d78', why: 'palette name only: the flat roofs'},
+    blue: {slot: 'paint', measured: '#1f7a55', why: 'palette name only: the green letters on the tower'},
+  },
+  'oude-kerk': {
+    // 22 Dec 2026, read beside the white window frames of the church houses in the same frames: b_20250114_1026_Track12_Sphere_00032 (south) and
+    // b_20250114_1026_Track02_Sphere_00076 (south transept), both open shade, so by eye and not by the pixel alone.
+    brick: {slot: 'brick', measured: '#8a604a', why: 'the red-brown brick of the third south chapel, the south transept and the choir'},
+    greyBrick: {slot: 'stone', measured: '#a09b8b', why: 'palette name only: the pale stone of the older chapels, north and south-west, and the vestry'},
+    ochre: {slot: 'brick', measured: '#73604a', why: 'palette name only: the brown brick of the tower and the church houses'},
+    sandstone: {slot: 'stone', measured: '#aaa18c', why: 'the dressed stone of copings, tracery, buttress caps and courses'},
+    stone: {slot: 'stucco', measured: '#d8d2c0', why: 'palette name only: the cream cornices and door frames of the church houses'},
+    slate: {slot: 'slate', measured: '#666b6d', why: 'the grey slates of every roof'},
+    bronze: {slot: 'bitumen', measured: '#50554f', why: 'palette name only: the dark lead and timber of the tower crown and the shaded doorways'},
+    pink: {slot: 'paint', measured: '#7f2c20', why: 'palette name only: the red shutters of the stone vestry'},
+    red: {slot: 'door', measured: '#7f2c20', why: 'the red doors and closed shutters'},
+    green: {slot: 'paint', measured: '#24382a', why: 'palette name only: the dark green shutters of the church house on the south transept'},
+  },
+  'de-dokwerker': {
+    slate: {slot: 'bitumen', measured: '#565a5d', why: 'palette name only: the single block of dark grey granite (recording_2025-06-19_03-28-47_02996)'},
+  },
+  waag: {
+    // Read by eye against the white window frames in the same frames: TMX7316010203-001660_pano_0000_002061 (sun, 2020) and -002031_pano_0000_000026
+    // (open shade, 2021), recording_2025-07-03_03-29-47_02928 (shade, 2025). Replaces the pixel reading #7e6e69 (2025-01-14 and 2025-07-03 frames,
+    // all in open shade, where brown brick measures as grey).
+    brick: {slot: 'brick', measured: '#7d5a49', why: 'the old brown-red brick of walls and towers, far from the orange red it was drawn in'},
+    sandstone: {slot: 'stone', measured: '#c9c2b2', why: 'the pale stone courses, corner stones and gate arches'},
+    stone: {slot: 'stucco', measured: '#d8d0b4', why: 'palette name only: the cream painted cornices, sills and the canopy fascia'},
+    greyBrick: {slot: 'stone', measured: '#6d655c', why: 'palette name only: the blackened stone attic over the gate'},
+    slate: {slot: 'slate', measured: '#666a6e', why: 'the grey slates of the towers, the lantern and the main roofs'},
+    copper: {slot: 'bitumen', measured: '#a3adb0', why: 'palette name only: the pale lead of the turret spires, ridges and dormer caps, and the zinc canopy'},
+    red: {slot: 'door', measured: '#9c2f2b', why: 'the red gate doors'},
+    pink: {slot: 'paint', measured: '#9c2f2b', why: 'palette name only: the red shutters, folded back on the wall or beside the dormers'},
+    green: {slot: 'paint', measured: '#5d7f70', why: 'palette name only: the copper cap of the tall chimney'},
+  },
   'munttoren-amsterdam': {
+    // 22 Dec 2026: greyBrick, ochre and sandstone re-read side by side in one frame (recording_2025-06-16_06-42-40_01674 and recording_2025-06-19_03-28-47_01595).
+    // The older readings below (#8a8a87, #968579, #99938b) came from different frames and drew stone courses, brick and timber stage in one tone.
+    bronze: {slot: 'stone', measured: '#565c5f', why: 'palette name only: the shaded backs of the arched niches in the timber stage'},
     // Lane landmark-r6-20261202, round 2: rectified data.amsterdam.nl crops of BAG pand 0363100012168045 (front.ts; artifacts/landmark-r6/fronts/
     // munttoren3 = the Muntplein (north-east) face of the tower, mt-270 = the west gable of the Muntgebouw with the stage above it), per channel
     // against white sash frames in the same frame (lref.cjs, anchor #ece8dc). Sunlit and backlit frames (2024-12-11, 2025-06-30) only checked the in-frame ratios.
-    greyBrick: {slot: 'stone', measured: '#8a8a87', why: 'palette name only: the octagonal stone stage (munttoren-builder.ts `stageStone`: the 13-24 m parts, their bands and window surrounds). Neutral grey about as light as the tower brick, not pale cream (drawn #cfc5ae, 1.7x the brick before). Stage box 520,1050-780,1280: 2025-06-16 01685 #888985 (0.59 of the white frames 860,1700-980,1800), 2025-06-19 01215 #919093 (0.62); west face 2023-01-13 TMX…002932_pano_0004_000010 (box 462,805-500,840 against the gable window mullion 748,800-758,1010) 0.55, 2025-06-19 01579 0.59. Stage / tower brick L 0.96-1.16 in all six Muntplein frames.'},
-    ochre: {slot: 'brick', measured: '#968579', why: 'palette name only: the brick of the round tower (munttoren-builder.ts `towerBrick`, parts w751698384 and w751683819), a muted grey-brown. Box 520,1350-780,1620 against the white frames: 2025-06-16 01685 #9a8a7b (0.60), 2025-06-19 01215 #9b8982 (0.60), lower shaft 700,1650-790,1800 #8b7b6d-#99867d; 2025-01-08 00321/00322 (backlit, dim white) #988b77/#89775f agree. Drawn #b5614d (orange-red) before.'},
-    sandstone: {slot: 'stone', measured: '#99938b', why: 'palette name only: the Muntgebouw dressings (munttoren-builder.ts `dressing`: eaves bands of the brick parts, window surrounds on them, the band under the stage), grey-buff sandstone, darker than the shared pale `stone` (#cfc5ae drawn), which keeps only the lantern posts, rods and finial base (0.85 of white). West gable against the sash mullions: 2023-01-13 TMX…002932_pano_0004_000010 bands 480,889-580,897 and 600,1052-690,1062 #8e8a84 / #9e978e (0.60 / 0.65 of the mullion 748,800-758,1010); 2025-06-19 01579 bands 600,1068-760,1080 and 600,898-760,915, quoin block 765,975-795,998, cornice 620,745-990,762 at 0.58 / 0.67 / 0.63 / 0.73 of the mullion 894,920-902,1050 (hue from 2023, the 2025 frame has a cyan cast). 1.4-1.55x the Muntgebouw brick in both frames.'},
+    greyBrick: {slot: 'stone', measured: '#7f8486', why: 'palette name only: the octagonal stone stage (munttoren-builder.ts `stageStone`: the 13-24 m parts, their bands and window surrounds). Neutral grey about as light as the tower brick, not pale cream (drawn #cfc5ae, 1.7x the brick before). Stage box 520,1050-780,1280: 2025-06-16 01685 #888985 (0.59 of the white frames 860,1700-980,1800), 2025-06-19 01215 #919093 (0.62); west face 2023-01-13 TMX…002932_pano_0004_000010 (box 462,805-500,840 against the gable window mullion 748,800-758,1010) 0.55, 2025-06-19 01579 0.59. Stage / tower brick L 0.96-1.16 in all six Muntplein frames.'},
+    ochre: {slot: 'brick', measured: '#7f6a5b', why: 'palette name only: the brick of the round tower (munttoren-builder.ts `towerBrick`, parts w751698384 and w751683819), a muted grey-brown. Box 520,1350-780,1620 against the white frames: 2025-06-16 01685 #9a8a7b (0.60), 2025-06-19 01215 #9b8982 (0.60), lower shaft 700,1650-790,1800 #8b7b6d-#99867d; 2025-01-08 00321/00322 (backlit, dim white) #988b77/#89775f agree. Drawn #b5614d (orange-red) before.'},
+    sandstone: {slot: 'stone', measured: '#b7b1a6', why: 'palette name only: the Muntgebouw dressings (munttoren-builder.ts `dressing`: eaves bands of the brick parts, window surrounds on them, the band under the stage), grey-buff sandstone, darker than the shared pale `stone` (#cfc5ae drawn), which keeps only the lantern posts, rods and finial base (0.85 of white). West gable against the sash mullions: 2023-01-13 TMX…002932_pano_0004_000010 bands 480,889-580,897 and 600,1052-690,1062 #8e8a84 / #9e978e (0.60 / 0.65 of the mullion 748,800-758,1010); 2025-06-19 01579 bands 600,1068-760,1080 and 600,898-760,915, quoin block 765,975-795,998, cornice 620,745-990,762 at 0.58 / 0.67 / 0.63 / 0.73 of the mullion 894,920-902,1050 (hue from 2023, the 2025 frame has a cyan cast). 1.4-1.55x the Muntgebouw brick in both frames.'},
     brick: {slot: 'brick', measured: '#87655c', why: 'the 1887 Muntgebouw brick around the tower (the compound parts), deeper red-brown than the tower: west gable box 580,915-660,950, 2023-01-13 #7b5550 (0.40 of the gable window mullion) and 2025-06-19 01579 box 705,950-760,1050 #916566 (0.47 of the sash mullion 894,920-902,1050); the Muntplein side reads 0.50-0.55 (#7f7268-#977b6e). Drawn #b5614d before, the same lightness but orange.'},
   },
   'nieuwe-kerk': {
@@ -1228,9 +1280,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'huis-aan-drie-grachten': {
     brick: {slot: 'brick', measured: '#765c4f', why: 'the dark red-brown brick of Oudezijds Voorburgwal 249 (fronts/hd-284, BAG 0363100012168466 facing 284°). White: the window frames, 95th percentile of 575,540-660,700. 2025-01-08 b_20250108_1349_Track14_Sphere_00136/00137 piers 543,740-572,800 / 433,740-458,800 / 660,560-690,600: #755941 / #6d4d3a / #755a4e and #7b5647 / #6e523e / #785b4c (0.36-0.41); 2025-06-16 recording_2025-06-16_06-42-40_02178/02179 same boxes #79635a / #69574f / #806c66 and #7b665b / #6e5b53 / #826e66 (0.39-0.49). The flared 2025-06-30 frames were not used. Drawn #b5614d (orange) before.'},
-  },
-  waag: {
-    brick: {slot: 'brick', measured: '#7e6e69', why: 'the weathered dark brick of the Waag, Nieuwmarkt 4 (fronts/wa-334, BAG 0363100012171850 facing 334°). White: the window frames, 95th percentile. 2025-01-14 b_20250114_1026_Track08_Sphere_00042 wall 600,450-650,520 / 330,450-390,520 / tower 770,500-830,640: #857e76 / #7f7269 / #7c675c (0.55 / 0.50 / 0.46 of 410,260-570,390); 2025-07-03 recording_2025-07-03_03-29-47_02882 / 02881 wall 600,640-650,700 and tower 780,600-840,700: #7a6867 / #85716f / #766563 (0.46 / 0.50 / 0.45 of 410,490-570,620; the box left of the arch is in the plane tree\'s shade there and was dropped). The low-sun 2025-01-08 frames were not used. Was the builder\'s own #8a4a39 (drawn #a85a45), close to the orange default.'},
   },
   agnietenkapel: {
     brick: {slot: 'brick', measured: '#837366', why: 'the brown-grey brick of the Agnietenkapel gable, Oudezijds Voorburgwal 231 (fronts/ag-117, BAG 0363100012180211 facing 117°). White: the door pediment and frames, 95th percentile of 400,660-540,720. Piers 330,490-384,620 and 575,490-640,620 beside the arched windows: 2023-02-13 TMX…002963_pano_0004_000016 #84736a / #87786f (0.51 / 0.53); 2023-03-06 TMX…002987_pano_0002_000071 #87766b / #8c7a6f (0.52 / 0.54); 2025-01-08 b_20250108_1349_Track16_Sphere_00107 #786955 / #796d5a (0.46 / 0.48). The 2025-06-30 frames are behind leaves. Drawn #b5614d (orange) before.'},
