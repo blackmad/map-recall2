@@ -5,9 +5,9 @@ import {addPolys, type Col, type FR} from './modern-front-kit';
 import {put, type Frame} from './nearbar-kit';
 
 /**
- * Cuypers's wall parts for the Rijksmuseum: one brick skin per front with its windows cut through, and on it the pale bands, the
- * cross windows with a carved half-round over each, quoins, tile pictures, dormers and eaves on corbels. All sizes were read off
- * street panoramas laid flat on each wall (22 December 2026; the list is in rijksmuseum-builder.ts).
+ * Wall parts for large brick-and-stone monuments, first written for the Rijksmuseum (22 December 2026) and shared with the Concertgebouw:
+ * one brick skin per front with its windows cut through, and on it the pale bands, stone-framed windows, quoins, tile pictures, dormers
+ * and eaves on corbels, at few enough triangles for a building a hundred metres long. Sizes come from the builder that calls a part.
  */
 export type Pt = [number, number];
 /** Skins stand this far in front of the mapped wall, so a window can be cut 25 cm deep and still keep clear of it. */

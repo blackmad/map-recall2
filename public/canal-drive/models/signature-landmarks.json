@@ -2123,7 +2123,7 @@
           52.35621988842513
         ],
         "northOffsetDegrees": 247.3,
-        "source": "Current BAG whole parent with both inner courts retained, current OSM mapped parts and primary Concertgebouw facade/restoration photographs. Native front axis337.3 degrees, +Z faces northeast. AHN5 roof plane envelopes guide original low-poly roof surfaces; old OSM25m pavilion tags rejected for measured21.6m caps."
+        "source": "Registered outline with both inner courts, roof planes of the national height survey, and the fronts read on 23 December 2026 off panoramas TMX7316010203-002411_pano_0012_000342 and _000343 (Van Baerlestraat), TMX7316010203-001061_pano_0001_001256, _001258 and _001261 (Jan Willem Brouwersstraat) and TMX7316010203-002118_pano_0000_004793, _004794 and _004797 (Concertgebouwplein). +z faces the Van Baerlestraat."
       },
       "attribution": {
         "title": "Royal Concertgebouw",
@@ -2131,19 +2131,33 @@
         "sourceUrl": "https://www.concertgebouw.nl/en/our-history/history",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original project-native pale-stone/red-brick classical facade, columned pediment, golden lyre, four roof pavilions and Pi de Bruijn glass promenade. No imported legacy mesh or textures; roof contours derived from open surveyed data."
+        "modifications": "Rebuilt by hand on 23 December 2026 from street panoramas and the height survey: temple front with six Corinthian columns, carved pediment and gilt lyre, four corner pavilions with slate roofs, banded brick side fronts, the oval Small Hall and Pi de Bruijn's glass foyer. No imported mesh or textures."
+      },
+      "materialOverrides": {
+        "brick": "#74503f",
+        "stone": "#cbbfa8",
+        "sandstone": "#b9ab91",
+        "concrete": "#77746e",
+        "slate": "#4d5258",
+        "frame": "#a3a9ab",
+        "pink": "#a4766a",
+        "copper": "#6e7f78",
+        "greyBrick": "#6b7078",
+        "bronze": "#4a5a4e",
+        "ochre": "#a08467",
+        "gold": "#d9b24c"
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -33.8592643737793,
-          -9.536743306171047e-8,
-          -39.80350112915039
+          -35.50864028930664,
+          -1.9073486612342094e-7,
+          -40.78833770751953
         ],
         "max": [
-          34.71661376953125,
-          27.84000015258789,
-          42.849998474121094
+          36.45000076293945,
+          27.65999984741211,
+          43.119998931884766
         ]
       },
       "placement": {
@@ -2151,31 +2165,32 @@
           4.879044208914783,
           52.35621988842513
         ],
-        "altitudeMetres": -9.536743306171047e-8,
+        "altitudeMetres": -1.9073486612342094e-7,
         "modelRotationDegrees": 337.29999999999995,
         "facadeBearingDegrees": 67.30000000000001,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 82.65349960327148,
-        "heightMetres": 27.840000247955324,
-        "depthMetres": 68.57587814331055,
-        "depthCoverage": 1.0674536036841187
+        "widthMetres": 83.9083366394043,
+        "heightMetres": 27.660000038146975,
+        "depthMetres": 71.9586410522461,
+        "depthCoverage": 1.1201097643534146
       },
-      "triangles": 17855,
-      "bytes": 274376,
+      "triangles": 26538,
+      "bytes": 333632,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "aee9cd05a4552c1c",
-        "buildVersion": 2,
-        "bytes": 131764,
-        "triangles": 6958
+        "sourceHash": "000b8d1661aeab33",
+        "buildVersion": 3,
+        "bytes": 233048,
+        "triangles": 15273,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "aee9cd05a4552c1c",
+        "sourceHash": "000b8d1661aeab33",
         "buildVersion": 6,
-        "bytes": 32552,
-        "triangles": 1402
+        "bytes": 23628,
+        "triangles": 1191
       }
     },
     "heineken-experience-amsterdam": {

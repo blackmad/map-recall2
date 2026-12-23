@@ -1822,8 +1822,8 @@
       "dateSource": "asset-update"
     },
     "concertgebouw": {
-      "updatedAt": "2026-12-22T13:32:27.929Z",
-      "version": "aee9cd05a4552c1c",
+      "updatedAt": "2026-12-23T00:55:26.094Z",
+      "version": "000b8d1661aeab33",
       "dateSource": "asset-update"
     },
     "concertgebouw.lod1": {
@@ -10932,13 +10932,13 @@
       "dateSource": "asset-update"
     },
     "rijksmuseum.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.351Z",
-      "version": "c7b548b8618f6b5d",
+      "updatedAt": "2026-12-23T00:44:05.026Z",
+      "version": "6dc696f2ccbe93c5",
       "dateSource": "asset-update"
     },
     "rijksmuseum.lod2": {
-      "updatedAt": "2026-11-29T04:47:06.499Z",
-      "version": "f42bea241205bfb0",
+      "updatedAt": "2026-12-23T00:44:26.318Z",
+      "version": "5ae54250d147b1d9",
       "dateSource": "asset-update"
     },
     "rinus-michelslaan-1": {

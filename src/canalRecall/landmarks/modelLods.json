@@ -601,15 +601,16 @@
   }
  },
  "concertgebouw": {
-  "sourceHash": "aee9cd05a4552c1c",
-  "buildVersion": 2,
-  "bytes": 131764,
-  "triangles": 6958,
+  "sourceHash": "000b8d1661aeab33",
+  "buildVersion": 3,
+  "bytes": 233048,
+  "triangles": 15273,
+  "far": true,
   "lod2": {
-   "sourceHash": "aee9cd05a4552c1c",
+   "sourceHash": "000b8d1661aeab33",
    "buildVersion": 6,
-   "bytes": 32552,
-   "triangles": 1402
+   "bytes": 23628,
+   "triangles": 1191
   }
  },
  "heineken-experience-amsterdam": {

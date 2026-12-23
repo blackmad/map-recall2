@@ -7,7 +7,7 @@ import {letters} from './nearbar-kit';
 import {
   BRICK, DOOR, IRON, LIGHT, PALE, PLINTH, RELIEF, SKIN, SLATE, TILE_DARK, archBand, archedFrieze, arched, bands, crest, cross, dormer, eaves, finial, frustum, cutWall, greatWindow, hole,
   medallion, poly, put, quoin, relief, ringSlab, skin, slab, tilePicture, tympanum, disc, type Pt,
-} from './rijksmuseum-fronts';
+} from './monument-front-kit';
 import footprint from './rijksmuseum-footprints.json';
 
 /**
