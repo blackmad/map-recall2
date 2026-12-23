@@ -13699,5 +13699,18 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "prinsengracht-247": {
+  "sourceHash": "23363b5154e8f79d",
+  "buildVersion": 2,
+  "bytes": 53788,
+  "triangles": 1410,
+  "lod2": {
+   "sourceHash": "23363b5154e8f79d",
+   "buildVersion": 6,
+   "bytes": 11980,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }

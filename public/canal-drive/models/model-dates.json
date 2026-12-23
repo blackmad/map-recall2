@@ -11271,6 +11271,16 @@
       "version": "dc0b2bbf1a68917f",
       "dateSource": "asset-update"
     },
+    "prinsengracht-176-182.lod1": {
+      "updatedAt": "2026-12-23T05:44:00.721Z",
+      "version": "be00b4b1358563f3",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-176-182.lod2": {
+      "updatedAt": "2026-12-23T05:44:01.097Z",
+      "version": "b03e65c125031ae9",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-186-192": {
       "updatedAt": "2026-12-22T18:21:29.979Z",
       "version": "eb6f05fcbe00d1cf",
@@ -11344,6 +11354,11 @@
     "prinsengracht-241.lod2": {
       "updatedAt": "2026-12-22T21:35:34.300Z",
       "version": "6e9a17dc45aac61f",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-247": {
+      "updatedAt": "2026-12-23T05:47:26.293Z",
+      "version": "23363b5154e8f79d",
       "dateSource": "asset-update"
     },
     "prinsengracht-249-253": {

@@ -378973,6 +378973,179 @@
         "triangles": 320,
         "cap": 320
       }
+    },
+    "prinsengracht-247": {
+      "id": "prinsengracht-247",
+      "name": "Prinsengracht 247",
+      "modelUrl": "./models/prinsengracht-247.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012169065"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88444373,
+          52.37568456
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 15.8,
+        "widthMetres": 15.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.88444373,
+          52.37568456
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012169065 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 15.6,
+      "galleryView": {
+        "yawDeg": 31,
+        "pitchDeg": 10
+      },
+      "bagYear": 1789,
+      "materialOverrides": {
+        "concrete": "#8e8b85",
+        "stone": "#e9e4d6",
+        "frame": "#ece8de",
+        "dark": "#25282a",
+        "slate": "#57483f",
+        "gold": "#2b2d2e",
+        "glass": "#4e5f68",
+        "brick": "#6e5a51",
+        "greyBrick": "#67504a",
+        "bronze": "#6c5148",
+        "pink": "#5b656e",
+        "ochre": "#d9702b",
+        "blue": "#26292c"
+      },
+      "attribution": {
+        "title": "Prinsengracht 247",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8845827,
+              52.3756943
+            ],
+            [
+              4.8845484,
+              52.3757065
+            ],
+            [
+              4.8845338,
+              52.3757117
+            ],
+            [
+              4.8844332,
+              52.3757474
+            ],
+            [
+              4.8844129,
+              52.3757248
+            ],
+            [
+              4.8844033,
+              52.3757141
+            ],
+            [
+              4.8843917,
+              52.3757012
+            ],
+            [
+              4.8843921,
+              52.375701
+            ],
+            [
+              4.8843896,
+              52.3756983
+            ],
+            [
+              4.8843836,
+              52.3756917
+            ],
+            [
+              4.8843811,
+              52.375689
+            ],
+            [
+              4.8843517,
+              52.375657
+            ],
+            [
+              4.8843525,
+              52.3756567
+            ],
+            [
+              4.8845013,
+              52.3756056
+            ],
+            [
+              4.8845064,
+              52.3756111
+            ],
+            [
+              4.8845355,
+              52.3756428
+            ],
+            [
+              4.8845827,
+              52.3756943
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.655885219573975,
+          -1.4901161415892261e-9,
+          -7.683933734893799
+        ],
+        "max": [
+          9.963191032409668,
+          15.260000228881836,
+          8.887492179870605
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88444373,
+          52.37568456
+        ],
+        "altitudeMetres": -1.4901161415892261e-9,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 16.619076251983643,
+        "heightMetres": 15.260000230371952,
+        "depthMetres": 16.571425914764404,
+        "depthCoverage": 1.0488244249850889
+      },
+      "triangles": 6055,
+      "bytes": 118692,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "23363b5154e8f79d",
+        "buildVersion": 2,
+        "bytes": 53788,
+        "triangles": 1410
+      },
+      "lod2": {
+        "sourceHash": "23363b5154e8f79d",
+        "buildVersion": 6,
+        "bytes": 11980,
+        "triangles": 319,
+        "cap": 320
+      }
     }
   }
 }
