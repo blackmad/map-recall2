@@ -8,7 +8,7 @@
   "sources": [
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8413/5383.geojson.gz",
-      "sha256": "8f6edfafec21189d0ef8bac4e3ceaefd7fb9a9653f449de697e8d7e612775514"
+      "sha256": "d3bb3551828e51421671473ea85dbffb62df64670e89d572b0a26fd955960c36"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8413/5383.json.gz",
@@ -16,7 +16,7 @@
     },
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8413/5384.geojson.gz",
-      "sha256": "7e3bb5a2b831937881633ae36e0a0606294e5a2246ecad77c95dc0202566b269"
+      "sha256": "743fa6dafe97aef267bb5186f0e9bc523459c4b7b996094fb0cda5a80e2cd892"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8413/5384.json.gz",
@@ -24,7 +24,7 @@
     },
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8414/5383.geojson.gz",
-      "sha256": "e890cc343ec0e3b2c49283f1bc2625e6f77bb4d6eb7cf776cb0b92e469ff41d2"
+      "sha256": "bfcf7ee954c61ddd2f051cf9cea8cb3018b15413e6a95998aaa5a12032ecf31f"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8414/5383.json.gz",
@@ -32,7 +32,7 @@
     },
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8414/5384.geojson.gz",
-      "sha256": "7e9425e64f2d9bfd9abcd337fb8309a3f78f5d90b7ecee8e2682d9f08b365422"
+      "sha256": "a63adb15a4e2749818a42c78cd4b9fdb136aa31dd9ce88e4162d65cc4596ca8a"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8414/5384.json.gz",
@@ -40,7 +40,7 @@
     },
     {
       "file": "public/data/extracts/amsterdam/building-tiles/14/8415/5384.geojson.gz",
-      "sha256": "6f22292917b89322227cf81149e631c8065310cf12a10dcb2f7538ce42f405cc"
+      "sha256": "389502fe135db5f1beda02c0e836e4f464c37b81dfeca5c987c48c78aa14313e"
     },
     {
       "file": "public/data/extracts/amsterdam/building-facts/14/8415/5384.json.gz",
@@ -54,7 +54,7 @@
     },
     {
       "file": "public/canal-drive/models/signature-landmarks.json",
-      "sha256": "18f3b3b673218eec8fd572227c0640487cca98568588b198d4989a48d5d3f742"
+      "sha256": "e03bd481870d1b2d00e6213af50755906f9d51e6b032ee1394e5e31137c088a8"
     },
     {
       "file": "scripts/street-appearance/bake-frontages.ts",
@@ -70,7 +70,7 @@
     },
     {
       "file": "src/canalRecall/threeBuildingFeatures.ts",
-      "sha256": "61ad0e617240397e4bed107fb367f7181f76df6daf57f3e93a5e01900b5cf436"
+      "sha256": "02b84d0397597742a0af603cee1b7251768af87cb0e66e4eef4d631165648f39"
     },
     {
       "file": "src/canalRecall/threeBuildingMesh.ts",

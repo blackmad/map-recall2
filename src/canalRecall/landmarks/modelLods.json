@@ -4757,15 +4757,17 @@
   }
  },
  "abn-amro-hoofdkantoor": {
-  "sourceHash": "3b83fd89d6c7c5b9",
+  "sourceHash": "cd64e4eb8f25cf12",
   "buildVersion": 2,
-  "bytes": 112696,
-  "triangles": 6288,
+  "bytes": 152444,
+  "triangles": 9557,
+  "lod1SourceHash": "41decf3903df796f",
   "lod2": {
-   "sourceHash": "3b83fd89d6c7c5b9",
+   "sourceHash": "cd64e4eb8f25cf12",
    "buildVersion": 6,
-   "bytes": 38760,
-   "triangles": 2382
+   "bytes": 38708,
+   "triangles": 2382,
+   "lod1SourceHash": "41decf3903df796f"
   }
  },
  "wolkenkrabber": {
@@ -6670,16 +6672,17 @@
   }
  },
  "nieuwe-achtergracht-129": {
-  "sourceHash": "52b31c7c8d50836c",
-  "buildVersion": 3,
-  "bytes": 185076,
-  "triangles": 12637,
-  "far": true,
+  "sourceHash": "9ed1f0f5312a485f",
+  "buildVersion": 2,
+  "bytes": 145472,
+  "triangles": 9472,
+  "lod1SourceHash": "c2fe935136dac324",
   "lod2": {
-   "sourceHash": "52b31c7c8d50836c",
+   "sourceHash": "9ed1f0f5312a485f",
    "buildVersion": 6,
-   "bytes": 17404,
-   "triangles": 653
+   "bytes": 18032,
+   "triangles": 663,
+   "lod1SourceHash": "c2fe935136dac324"
   }
  },
  "kramatplantsoen-203": {
