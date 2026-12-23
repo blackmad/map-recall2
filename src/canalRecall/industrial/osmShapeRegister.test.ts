@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
+import zlib from 'node:zlib';
 import { applyIndustrial, type IndustrialTable } from './industrialTable.ts';
 import { osmShapeId, osmShapeKind, registerUnder, type RegisterRow } from './osmShapeRegister.ts';
 
@@ -31,4 +32,10 @@ test('the southern RAI halls are halls built in the 1960s (ride note, 52.33924, 
   const f = ['w199414695', 'w806904235', 'w548207840', 'w57861817'].map(id => ({ properties: { id } as Record<string, unknown> }));
   assert.equal(applyIndustrial(f, table), 4);
   assert.ok(f.every(x => x.properties.industrial === 'shed' && [1960, 1961].includes(Number(x.properties.constructionYear))));
+});
+
+test('the low deck before the RAI halls stands at its measured 3.8 m, not at the 9 m guess', () => {
+  const tile = JSON.parse(zlib.gunzipSync(fs.readFileSync('public/data/extracts/amsterdam/building-tiles/14/8414/5386.geojson.gz')).toString()) as { features: Array<{ properties: { id: string; height: number; heightSource?: string } }> };
+  const deck = tile.features.find(f => f.properties.id === 'w1239504124')!.properties;
+  assert.ok(deck.height > 3.5 && deck.height < 4 && deck.heightSource === 'ahn-dsm-p70');
 });
