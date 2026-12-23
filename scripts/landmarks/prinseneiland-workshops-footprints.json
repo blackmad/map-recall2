@@ -1,0 +1,76 @@
+{
+ "id": "prinseneiland-workshops",
+ "bagId": "0363100012177043",
+ "extraBagIds": [
+  "0363100012177045",
+  "0363100012177044"
+ ],
+ "anchor": [
+  4.88636129,
+  52.38530986
+ ],
+ "coordinateConvention": "metres, x east, z south, from the anchor",
+ "sources": "BAG panden (CC0) from the city tiles",
+ "plans": {
+  "brick": [
+   [
+    7.454,
+    -2.687
+   ],
+   [
+    7.862,
+    -8.142
+   ],
+   [
+    -9.396,
+    -9.366
+   ],
+   [
+    -9.804,
+    -3.912
+   ]
+  ],
+  "barrel": [
+   [
+    8.541,
+    3.324
+   ],
+   [
+    9.017,
+    -2.576
+   ],
+   [
+    -7.697,
+    -3.8
+   ],
+   [
+    -8.037,
+    1.988
+   ]
+  ],
+  "orange": [
+   [
+    10.376,
+    8.556
+   ],
+   [
+    10.647,
+    3.547
+   ],
+   [
+    -5.659,
+    2.211
+   ],
+   [
+    -5.999,
+    7.22
+   ]
+  ]
+ },
+ "order": [
+  "south-east",
+  "north-east",
+  "north-west",
+  "south-west"
+ ]
+}

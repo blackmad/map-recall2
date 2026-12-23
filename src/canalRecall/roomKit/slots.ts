@@ -40,7 +40,7 @@ const TRADE_OF: Readonly<Record<string, Kind>> = { shoes: 'shoes', sports: 'spor
   hairdresser: 'hairdresser', kinki: 'hairdresser', beautySalon: 'beautySalon', cosmetics: 'beautySalon', rituals: 'beautySalon',
   office: 'office', telecom: 'office', practice: 'practice', famHealth: 'practice', dentalClinic: 'dental', hotel: 'hotel',
   bakery: 'bakery', bbrood: 'bakery', vlaamschBrood: 'bakery', simonLevelt: 'deli', turkishBakery: 'pastryShop', chocolatier: 'pastryShop', donuts: 'pastryShop', cheese: 'cheeseShop', henriWillig: 'cheeseShop', amsterdamCheese: 'cheeseShop', zuivelhoeve: 'cheeseShop',
-  butcher: 'butcher', fishmonger: 'fishmonger', deli: 'deli', nuts: 'deli', stach: 'deli', wineShop: 'wineShop', gallgall: 'wineShop', grapedistrict: 'wineShop',
+  butcher: 'butcher', fishmonger: 'fishmonger', deli: 'deli', nuts: 'nutShop', stach: 'deli', wineShop: 'wineShop', gallgall: 'wineShop', grapedistrict: 'wineShop',
   minimarket: 'grocery', ah: 'grocery', jumbo: 'grocery', dirk: 'grocery', lidl: 'grocery', aldi: 'grocery', vomar: 'grocery', spar: 'grocery', supermarket: 'grocery', organic: 'grocery', toko: 'toko', greengrocer: 'greengrocer',
   fastCasual: 'takeaway', subway: 'takeaway', burgerKing: 'takeaway', mcdonalds: 'takeaway', salsaShop: 'takeaway', wokToWalk: 'takeaway', saladBar: 'takeaway', nyp: 'takeaway', dominos: 'takeaway', snackbar: 'takeaway', frites: 'takeaway',
   doner: 'doner', febo: 'snackWall', gelato: 'iceCream', ijscuypje: 'iceCream', waffle: 'iceCream', wakuli: 'cafe', cafecito: 'cafe', anneMax: 'cafe', joeJuice: 'cafe', breakfastClub: 'cafe', pancake: 'restaurant', duck: 'souvenir',
@@ -50,7 +50,7 @@ const TRADE_OF: Readonly<Record<string, Kind>> = { shoes: 'shoes', sports: 'spor
   jeweller: 'jeweller', luggage: 'bags', opticien: 'optician', optician: 'optician', phone: 'phone', kpn: 'phone', odido: 'phone', electronics: 'electronics', appliance: 'electronics', gallery: 'gallery', casino: 'arcade',
   bike: 'bikes', garage: 'garage', fitness: 'gym', yoga: 'gym', florist: 'florist', petShop: 'petShop', petshop: 'petShop', veterinary: 'practice', exchange: 'office', moneyTransfer: 'office',
   apotheek: 'pharmacy', benu: 'pharmacy', serviceApotheek: 'pharmacy', drugstore: 'drugstore', kruidvat: 'drugstore', etos: 'drugstore', hb: 'drugstore', vanharen: 'shoes', tailor: 'tailor', tattoo: 'tattoo',
-  coffeeshop: 'coffeeshop', smartshop: 'tobacco', tobacco: 'tobacco', cigo: 'tobacco', vape: 'tobacco', redLight: 'redLight', erotic: 'boutique', vacant: 'vacant',
+  coffeeshop: 'coffeeshop', smartshop: 'smartshop', tobacco: 'tobacco', cigo: 'tobacco', vape: 'tobacco', redLight: 'redLight', erotic: 'boutique', vacant: 'vacant',
 };
 export const tradeOfArchetype = (arch: string): Kind | null => TRADE_OF[arch] ?? null;
 
@@ -73,8 +73,9 @@ export const bayScope = (): BayScope | null => bay;
 export type KitRoom = { id: string; key: string; trade: Kind; seed: string; /** The back-left corner's wall point is `at`; x runs along `ax`, y along `ay` (out to the street). */ at: [number, number]; ax: [number, number]; ay: [number, number]; z0: number; W: number; D: number; H: number; sill: number; bays: Array<[number, number]>; /** How far in the side walls stand at the back (fit.ts). */ tl?: number; tr?: number; /** Seen through a door only: a back wall and a lamp. */ aisle?: boolean };
 /** Bays of one shop closer than this along the wall look into one room (a door or a pier between them). */
 export const ROOM_MERGE_GAP_M = 2.2;
-/** ...in a hand-made building, whose bays are one shop's where no other shop stands between them, however wide its piers. */
-export const BAY_MERGE_GAP_M = 8;
+/** ...in a hand-made building, whose bays are one shop's where no other shop stands between them, however wide its piers (18: the brick
+ *  between the two groups of windows of the Lidl on Nobelweg 27 is 17.4 m). */
+export const BAY_MERGE_GAP_M = 18;
 /** Window bays of such a shop that stand forward of its entrances by up to this much still look into its one room. */
 export const BAY_STEP_M = 1;
 

@@ -3,7 +3,7 @@ import {disc, poly, ringSlab, slab} from './nearbar-kit';
 import {fabricAwning, type Col} from './modern-front-kit';
 import {buildHandBlock, drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop, stoopFront} from './canal-front-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
 import {bell, cells, cornice, dormer, faceWindow, footScroll, front, gableEndsOn, line, nearestRing, onFront, pair, proud, puiFront, windowKinds, type Line} from './canal-monument-row-kit';
@@ -91,6 +91,8 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
   const singel = {a: L172.A, n: L172.N};
   const jog = (F: Line) => ({a: F.A, n: F.N});
 
+  // #182's gable stands on its cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat182 = {across: true, acrossOnFront: true, steps: [gableSeat([L182.A[0] - L182.U[0] * 0.3, L182.A[1] - L182.U[1] * 0.3], [L182.A[0] + L182.U[0] * (L182.L + 0.3), L182.A[1] + L182.U[1] * (L182.L + 0.3)], 9.75)]};
   const shells = houseShells(feet, raw0.surfacePand, rings, singel, {
     0: {depth: 14, eaves: 13.2, ridge: 17.6, across: true, acrossOnFront: true, rear: 11.0, jog: jog(L162)},
     1: {depth: 12, eaves: 12.72, ridge: 14.4, run: 2.0, rear: 10.0},
@@ -99,9 +101,9 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
     4: {depth: 14, eaves: 16.3, ridge: 19.9, run: 2.0, rear: 12.0},
     5: {depth: 13, eaves: 15.6, ridge: 16.6, run: 2.0, rear: 12.0},
     6: {depth: 12, eaves: 12.85, ridge: 14.5, run: 2.0, rear: 10.0, jog: jog(L176)},
-    7: {depth: 12, eaves: 12.6, ridge: 15.0, across: true, acrossOnFront: true, rear: 10.0},
+    7: {depth: 12.2, eaves: 12.6, ridge: 15.0, across: true, acrossOnFront: true, rear: 10.0},
     8: {depth: 12, eaves: 14.1, ridge: 17.0, run: 2.0, rear: 10.0},
-    9: {depth: 9, eaves: 8.5, ridge: 12.9, across: true, acrossOnFront: true, rear: 8.5},
+    9: {depth: 9, eaves: 9.8, ridge: 12.7, rear: 8.5, ...seat182},
   });
   const partyWall = isParty(shells.party);
   const src: Src = {...raw0, surfacePand: shells.pands, surfaces: shells.surfaces};
@@ -255,16 +257,18 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
   });
 
   // ---- 182: the shop and blue awning, the neck between white claws --------------------------------------------------------
-  const b182 = [0.85, 2.58, 4.31];
-  const f182 = front('w01-125', L182, [[3.69, C.hard], [4.07, C.white], [99, C.s182]], [
+  // storeys read off the panorama of 11 January 2019, set on the 3DBAG eaves (9.8)
+  const b182 = [0.8, 2.52, 4.3];
+  const f182 = front('w01-125', L182, [[0.9, C.hard], [4.07, C.white], [99, C.s182]], [
     retailBay(2.2, 2.8, [0.85, 3.5]), // the shop under the blue awning: an open retail bay (live retail, 2D sweep 2026-12-18)
     {s: 4.5, w: 0.8, y: [0.1, 3.4], o: DOOR(2.7)},
-    ...cells(b182, 1.15, [pair(4.73, 6.92), pair(7.49, 9.29)], SASH(2, 3)),
+    ...cells(b182, 1.15, [[4.65, 6.65], [7.45, 9.0]], SASH(2, 2)),
   ], (t, F) => {
     fabricAwning(t, F, 0.1, 3.8, 3.6, 1.0, 0.25, C.awning, C.dark);
-    neckGable(t, proud(F.f), {x0: 0.05, x1: L182.L - 0.05, axis: 2.58, neckHalf: 1.28, shoulderY: 9.77, clawTopY: 10.8, corniceY: 12.7,
-      corniceH: 0.2, corniceHalf: 1.45, apexY: 13.57, crown: 'segment', thick: 0.35}, {wall: C.white, trim: C.white, neck: C.s182});
-    faceWindow(t, F, 2.58, 9.96, 1.0, 1.2, 0.05, FD);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: L182.L - 0.02, axis: 2.52, neckHalf: 1.3, shoulderY: 9.8, clawTopY: 12.3, corniceY: 12.7, corniceH: 0.26, corniceHalf: 1.5, apexY: 13.8, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.s182, stone: C.white, frame: C.frame, footY: 9.75, scroll: 0.42, wingTop: 0.3, crownHalf: 1.1, shell: true, lights: [{s: 2.52, w: 1.1, y: [9.95, 11.25], cols: 2, rows: 2, sill: C.white}]});
+    cornice(t, F, 3.85, 4.07, 0.16, 0.3, C.white, 0, F.len);
+    drawHoistBeam(t, F, 2.52, 11.95, {c: C.white, hookC: C.dark, hood: {}, hook: {}});
   });
   const w182s: Win[] = [
     {s: 5.3, w: 1.6, y: [0.3, 3.0], o: SHOP(2)},

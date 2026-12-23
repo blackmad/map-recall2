@@ -1,0 +1,16 @@
+{"street": "Eerste Egelantiersdwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_07-31-54_00664", "at": [4.8840743, 52.3770557], "items": [
+  [56,"shrub-wall"],
+  [217,"climber-up",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_01233", "at": [4.8841447, 52.376898], "items": [
+  [211,"shrub-wall",{"scale":0.5}],
+  [226,"shrub-wall",{"scale":0.5}],
+  [290,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_01230", "at": [4.8842202, 52.3767702], "items": [
+  [43,"shrub-tall",{"scale":0.6}],
+  [212,"climber-rose",{"scale":0.9}],
+  [231,"climber-up"]
+ ]}
+]}

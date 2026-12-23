@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ExtraSink, EXTRA_BUDGET, FRONT_OF_WINDOW, WALL_COMPONENTS, WINDOW_PARTS, WINDOW_TRIM_COMPONENTS, buildingWallExtras, cutsGlass, extraUsage, wallExtras, windowPartDrops, windowPartPlan, hash01, type ExtraContext } from './facadeExtras.js';
-import { windowSpans } from './facadeOrnaments.js';
+import { pilasterFit, windowSpans } from './facadeOrnaments.js';
 import { bayVariantOpenings, type Openings } from './facadeOpenings.js';
 import { BAY_STYLES } from './bayLook.js';
 import { C19_CORRECTED } from './look/c19Windows.js';
@@ -16,9 +16,9 @@ import type { BayVariant } from './bayTextures.js';
 // Every other part is placed by its own code against the drawn openings (canal-front-row, 2026-12-12: a string course left
 // at the zeros sill line ran across the taller windows' glass): one placed from the wall alone draws exactly as with zeros,
 // and one that would now cut the drawn glass where it did not cut the zeros glass is dropped (`id:glass`).
-/** Parts placed from the wall alone (floor lines, corners, eaves, plinth): geometry identical with and without the flags. */
+/** Parts placed from the wall alone (floor lines, eaves, plinth; a corner pilaster narrows beside a window: pilasterFit): geometry identical with and without the flags. */
 const WALL_PLACED = new Set(['kroonlijst', 'console-cornice', 'corbel-roofline', 'stepped-parapet', 'white-fascia', 'cornice-brackets', 'gutter',
-  'floor-cornices', 'corner-pilasters', 'rusticated-plinth', 'stone-plinth-band', 'plinth', 'hoist-beam', 'hoist-hood', 'gable-stone', 'brick-balcony', 'climbing-ivy', 'geveltuin']);
+  'floor-cornices', 'rusticated-plinth', 'stone-plinth-band', 'plinth', 'hoist-beam', 'hoist-hood', 'gable-stone', 'brick-balcony', 'climbing-ivy', 'geveltuin']);
 const openingsOf = (v: Omit<BayVariant, 'kind' | 'archetype'>): Openings => bayVariantOpenings({ archetype: 'c19', kind: 'upper', ...v } as BayVariant);
 const wall = (id: string, key: string, len: number, openings: Openings, streetSide: boolean): ExtraContext => ({
   id, style: 'c19', period: 'c19', wallKey: key, f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len }, base: 0, top: 15.5,
@@ -60,7 +60,7 @@ const wallPlaced = (parts: string[] | undefined, glassDrops: string[] = []) => (
 const glassDropped = (d: { dropped: string[] }, k: string) => d.dropped.filter(x => x.startsWith(`${k}:`) && x.endsWith(':glass')).map(x => x.split(':')[1]);
 
 test('the window flags add no wall extra that is not window trim, drop only parts that no longer fit, move only parts placed on openings', () => {
-  let walls = 0, bays = 0, unguarded = 0, sized = 0, drops = 0, moved = 0, still = 0;
+  let walls = 0, bays = 0, sized = 0, drops = 0, moved = 0, still = 0;
   for (const style of [5, 6, 7, 8, 9]) {
     const zeros = openingsOf(BAY_STYLES.c19[style]), corrected = C19_CORRECTED[style];
     assert.ok(corrected, `c19 ${style} is repainted`);
@@ -79,10 +79,8 @@ test('the window flags add no wall extra that is not window trim, drop only part
         for (const kind of b.cuts.get(k)!) assert.ok(a.cuts.get(k)!.includes(kind), `${id} c19/${style} ${k}: ${kind} cuts the drawn glass`);
         walls++; if (a.used.get(k)!.includes('bay-window')) bays++;
       }
-      // The same corrected openings without the zeros ones (the draw before this fix) do change parts: the fixture bites.
-      // Without the replay (no zeros openings, no c19 head): parts appear, disappear or cut glass the zeros wall did not.
-      const { zeros: _z, c19Head: _h, ...bare } = on; void _z; void _h; const u = dress(fronts(bare));
-      if (['front', 'side', 'back'].some(k => JSON.stringify(u.used.get(k)) !== JSON.stringify(a.used.get(k)) || u.cuts.get(k)!.some(x => !a.cuts.get(k)!.includes(x)))) unguarded++;
+      // The one part of this fixture that cut the drawn glass, the corner pilaster, narrows beside it now (pilasterFit).
+      assert.ok(!b.dropped.some(d => d.includes('corner-pilasters')), `${id}: no pilaster dropped`);
       drops += b.dropped.length;
       assert.ok(b.tris <= a.tris, `${id}: the flags add no extras triangles (${b.tris} vs ${a.tris}): window parts keep their bar count, trim stays within the zeros trim's`);
       // Every window part drawn sits on a drawn window, as wide as it plus its own margin (at most 0.12 m a side).
@@ -105,7 +103,6 @@ test('the window flags add no wall extra that is not window trim, drop only part
   }
   assert.equal(walls, 900);
   assert.ok(bays > 0, 'the fixture reaches the bay window');
-  assert.ok(unguarded > 0, `without the replay the flags would add, drop or cut parts (${unguarded} buildings)`);
   assert.ok(sized > 0, 'the fixture reaches window parts');
   assert.ok(still > 0 && moved > 0, `the fixture reaches parts placed from the wall (${still}) and walls whose parts follow the openings (${moved})`);
   void drops;
@@ -203,4 +200,15 @@ test('members of one run draw one crown on their street front; without the seed 
   const ids = Array.from({ length: 24 }, (_, i) => `NL.IMBAG.Pand.9363100099${String(i).padStart(6, '0')}`);
   assert.equal(new Set(ids.map(id => crownOf(id, 'run:fixture'))).size, 1, 'one crown along the run');
   assert.ok(new Set(ids.map(id => crownOf(id))).size > 1, 'the fixture bites: own dice draw several crowns');
+});
+
+test('pilasterFit: a corner pilaster narrows to the brick beside a wide window, and is left out under 0.2 m', () => {
+  const c = wall('NL.IMBAG.Pand.9363100000000001', 'front', 9.48, openingsOf(BAY_STYLES.c19[5]), true);
+  const edge = Math.min(...Array.from({ length: c.layout.storeys }, (_, k) => windowSpans(c, k)).flat().map(w => w.x - w.hw));
+  // the same wall, its edge moved so that `room` metres of brick stand left of the first window
+  const withRoom = (room: number) => ({ ...c, layout: { ...c.layout, gridStartM: (c.layout.gridStartM ?? 0) + room - edge } });
+  assert.deepEqual(pilasterFit(withRoom(0.6), 0), { a0: 0, a1: 0.42, cap: 0.05 });
+  const narrow = pilasterFit(withRoom(0.34), 0)!;
+  assert.ok(narrow.a0 === 0 && Math.abs(narrow.a1 - 0.31) < 1e-9, `${narrow.a1}`);
+  assert.equal(pilasterFit(withRoom(0.2), 0), null);
 });

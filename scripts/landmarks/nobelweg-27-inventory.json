@@ -1,0 +1,321 @@
+{
+ "schemaVersion": 1,
+ "id": "nobelweg-27",
+ "pand": "0363100012075250",
+ "brief": "scripts/landmarks/nobelweg-27-brief.md",
+ "signature": [
+  "balconies",
+  "galleries",
+  "stair-nw",
+  "board",
+  "bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-226",
+   "bearing": 226,
+   "lengthM": 77.73,
+   "centre": [
+    4.92459,
+    52.35061
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-02_13-17-06_01244",
+   "capturedAt": "2024-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "a recessed balcony with a concrete panel and a red-brown rail for every home, two floors",
+     "approxSizeM": [
+      3.9,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001604_pano_0000_000668",
+     "how": "front()"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "one wide window a home: narrow casement with a low light, one big pane",
+     "approxSizeM": [
+      3.55,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001604_pano_0000_000668",
+     "how": "front()"
+    },
+    {
+     "id": "bands",
+     "kind": "other",
+     "where": "concrete band over the shop and a ribbed white roof edge",
+     "approxSizeM": [
+      77.7,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_13-17-06_01244",
+     "how": "front(), buildNobelweg27()"
+    },
+    {
+     "id": "board",
+     "kind": "lettering",
+     "where": "Lidl disc on a blue board on a white panel with two dark lines",
+     "approxSizeM": [
+      1.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_13-17-06_01244",
+     "how": "lidlMark()"
+    },
+    {
+     "id": "shopfront",
+     "kind": "other",
+     "where": "entrance and rows of shop windows in dark steel",
+     "approxSizeM": [
+      25.5,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_13-17-06_01244",
+     "how": "live bays"
+    },
+    {
+     "id": "fruit",
+     "kind": "other",
+     "where": "dark panels and a large print of vegetables",
+     "approxSizeM": [
+      7.4,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_13-17-06_01244",
+     "how": "front(), fruitPrint()"
+    },
+    {
+     "id": "posters",
+     "kind": "lettering",
+     "where": "advertising boards on the brick",
+     "approxSizeM": [
+      3.1,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-02_13-17-06_01251",
+     "how": "poster(), the mark and discs of colour"
+    },
+    {
+     "id": "street",
+     "kind": "other",
+     "where": "bicycles, flags and trees",
+     "approxSizeM": [
+      10,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001604_pano_0000_000668",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every day"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-316",
+   "bearing": 316,
+   "lengthM": 9.74,
+   "centre": [
+    4.92422,
+    52.3509
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_08-09-45_03487",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-nw",
+     "kind": "other",
+     "where": "dark brick stair tower with a chimney and a glazed side",
+     "approxSizeM": [
+      4.6,
+      9.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_03487",
+     "how": "end()"
+    },
+    {
+     "id": "porch-nw",
+     "kind": "other",
+     "where": "low glass porch under a white canopy",
+     "approxSizeM": [
+      4,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_03487",
+     "how": "end()"
+    },
+    {
+     "id": "board-nw",
+     "kind": "lettering",
+     "where": "Lidl board on the end wall",
+     "approxSizeM": [
+      1.25,
+      1.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_08-09-45_03487",
+     "how": "lidlMark()"
+    },
+    {
+     "id": "trolleys",
+     "kind": "other",
+     "where": "shopping trolleys and bicycles",
+     "approxSizeM": [
+      7,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-20_08-09-45_03487",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every day"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-46",
+   "bearing": 46,
+   "lengthM": 86.78,
+   "centre": [
+    4.92473,
+    52.35069
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-08_11-31-22_00382",
+   "capturedAt": "2024-10-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "galleries",
+     "kind": "other",
+     "where": "two open galleries with white posts and grey railings",
+     "approxSizeM": [
+      77.6,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-08_11-31-22_00382",
+     "how": "back()"
+    },
+    {
+     "id": "front-doors",
+     "kind": "other",
+     "where": "a recessed front door and two windows a home",
+     "approxSizeM": [
+      8.6,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-08_11-31-22_00382",
+     "how": "back()"
+    },
+    {
+     "id": "blind-wall",
+     "kind": "other",
+     "where": "red-brown shop wall with two steel doors and high windows at both ends",
+     "approxSizeM": [
+      86.8,
+      3.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-08_11-31-22_00382",
+     "how": "back()"
+    },
+    {
+     "id": "posters-ne",
+     "kind": "lettering",
+     "where": "two advertising boards",
+     "approxSizeM": [
+      3.1,
+      1.65
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-08_11-31-22_00382",
+     "how": "poster()"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "window-shape",
+     "where": "glazed stairs at both ends",
+     "approxSizeM": [
+      2.7,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-08_11-31-22_00382",
+     "how": "end()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-136",
+   "bearing": 136,
+   "lengthM": 9.61,
+   "centre": [
+    4.92505,
+    52.35038
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-30_08-33-50_00747",
+   "capturedAt": "2025-09-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-se",
+     "kind": "other",
+     "where": "dark brick stair tower with pale panels",
+     "approxSizeM": [
+      4.6,
+      9.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_08-33-50_00747",
+     "how": "end()"
+    },
+    {
+     "id": "porch-se",
+     "kind": "other",
+     "where": "glass porch under a white canopy",
+     "approxSizeM": [
+      4.5,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_08-33-50_00747",
+     "how": "end()"
+    },
+    {
+     "id": "slits",
+     "kind": "window-shape",
+     "where": "two low windows in the yellow end wall",
+     "approxSizeM": [
+      1.85,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_08-33-50_00747",
+     "how": "end()"
+    }
+   ]
+  }
+ ]
+}

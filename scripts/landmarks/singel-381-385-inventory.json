@@ -1,0 +1,126 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-381-385",
+ "pand": "0363100012177380",
+ "brief": "scripts/landmarks/singel-381-385-brief.md",
+ "signature": [
+  "h385-point",
+  "h383-tower",
+  "h383-arch",
+  "h381-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-345",
+   "bearing": 345,
+   "lengthM": 18.5,
+   "centre": [
+    4.8883255,
+    52.3689165
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "back of the row or its alley end; 385's alley side is drawn from TMX7316060226-000030_pano_0001_000101"
+  },
+  {
+   "tag": "w02-278",
+   "bearing": 278,
+   "lengthM": 6.1,
+   "centre": [
+    4.8881895,
+    52.368867
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00590",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h381-dormer",
+     "kind": "crest",
+     "where": "381: bell-shaped dormer with scrolls over the lijst",
+     "approxSizeM": [
+      3.7,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_01378",
+     "how": "case, half-round head, side scrolls"
+    },
+    {
+     "id": "h381-porch",
+     "kind": "other",
+     "where": "381: recessed white porch with steps",
+     "approxSizeM": [
+      1.1,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_04-42-37_01378",
+     "how": "door opening and steps; the recess is only as deep as the door"
+    },
+    {
+     "id": "h383-tower",
+     "kind": "other",
+     "where": "383: brick hoist tower with a flat lid",
+     "approxSizeM": [
+      2.4,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_01377",
+     "how": "slabs, hoist beam"
+    },
+    {
+     "id": "h383-arch",
+     "kind": "window-shape",
+     "where": "383: round shop arch, oak door, arched porch with a red door",
+     "approxSizeM": [
+      5.4,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_04-42-37_01377",
+     "how": "round-headed openings, door leaves"
+    },
+    {
+     "id": "h385-point",
+     "kind": "crest",
+     "where": "385: pointed gable with white verge boards and three lights",
+     "approxSizeM": [
+      3.8,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001389",
+     "how": "gable from the roof itself, boards, openings"
+    },
+    {
+     "id": "h385-sign",
+     "kind": "lettering",
+     "where": "385: the bakery's name on the plaster",
+     "approxSizeM": [
+      2,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_001389",
+     "skip": {
+      "reason": "temporary",
+      "note": "the tenant's painted name; may change"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -4,7 +4,7 @@ import type {Col} from './modern-front-kit';
 import {buildHandBlock, drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {cartouche, oculus} from './canal-front-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {cells, cornice, faceWindow, front, gableEndsOn, line, nearestRing, onFront, pair, proud, windowKinds, type Line} from './canal-monument-row-kit';
 import source from './bergstraat-5-11-footprints.json';
 
@@ -65,7 +65,7 @@ export function buildBergstraat511(_w: number, _d: number, b: BuildingTools) {
   const L5 = line([16.998, -18.242], [13.199, -20.702]);
   const L11 = line([5.818, -25.778], [2.159, -28.313]);
   const shells = houseShells(feet, raw0.surfacePand, rings, {a: L5.A, n: L5.N}, {
-    0: {depth: 11.1, eaves: 10.6, ridge: 14.0, across: true, acrossOnFront: true, rear: 4.5},
+    0: {depth: 11.1, eaves: 10.6, ridge: 13.4, across: true, acrossOnFront: true, rear: 4.5, steps: [gableSeat([L5.A[0] - L5.U[0] * 0.3, L5.A[1] - L5.U[1] * 0.3], [L5.A[0] + L5.U[0] * (L5.L + 0.3), L5.A[1] + L5.U[1] * (L5.L + 0.3)], 10.6)]},
     1: {street: {a: L11.A, n: L11.N}, depth: 5.9, eaves: 10.84, ridge: 13.85, backEaves: 7.94, jog: {a: L11.A, n: L11.N}},
   });
   const partyWall = isParty(shells.party);
@@ -86,10 +86,8 @@ export function buildBergstraat511(_w: number, _d: number, b: BuildingTools) {
     for (const [s, w] of [[0.2, 0.4], [3.17, 0.3], [4.38, 0.3]] as [number, number][]) slab(t, F.f, s, 0, w, 3.5, 0.12, C.white, 0);
     // the neck gable: brick neck, white sandstone claws with their pierced flowers, the segmental crown
     const P = proud(F.f);
-    neckGable(t, P, {x0: 0.03, x1: F.len - 0.03, axis: 2.27, neckHalf: 1.0, shoulderY: 10.6, clawTopY: 12.5, corniceY: 12.75,
-      corniceH: 0.22, corniceHalf: 1.2, apexY: 14.0, crown: 'segment', thick: 0.35, footScroll: false},
-    {wall: C.claw, trim: C.claw, neck: C.h5, flower: {r: 0.3, hole: C.dark}});
-    faceWindow(t, F, 2.27, 10.85, 0.8, 0.95, 0.05, FD);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.27, neckHalf: 1.0, shoulderY: 10.75, clawTopY: 12.4, corniceY: 12.75, corniceH: 0.22, corniceHalf: 1.2, apexY: 14.0, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.h5, stone: C.claw, frame: C.frame, footY: 10.6, scroll: 0.36, wingTop: 0.2, crownHalf: 1.05, ledge: true, tympanum: C.claw, lights: [{s: 2.27, w: 0.85, y: [10.85, 11.8], cols: 2, rows: 2, sill: C.claw}]});
     // the oeil-de-boeuf round the hoist beam, the cartouche in the crown
     oculus(t, P, 2.27, 12.32, 0.24, {ring: C.claw, frame: C.claw, glass: C.dark, spokes: 0, out: 0});
     drawHoistBeam(t, F, 2.27, 12.22, {c: C.dark, reach: 0.85, out: 0.05, hood: {pitch: 35, half: 0.24}, hook: {}});

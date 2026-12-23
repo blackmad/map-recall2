@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import type {MaterialSoup} from './facadeCompare';
 import {measureWindowGrid} from './windowGridAudit';
-import {setInWindows, subtractRects} from './windowSetIn';
+import {convexHull, SET_IN_OPTIONS, setInWindows, subtractConvex, subtractRects} from './windowSetIn';
 
 type V3 = [number, number, number];
 const MATS = ['brick', 'glass', 'frame', 'dark'];
@@ -73,8 +73,8 @@ test('sticker panes are set 0.15 m into the wall, the wall is cut and the reveal
   assert.equal(m.panes, 6);
   assert.equal(m.stickerFrac, 0);
   assert.ok(Math.abs(m.revealMedian + 0.15) < 1e-6, String(m.revealMedian));
-  // the wall loses six holes and gains four strips each: 6 * (-1.92 + 2 * (1.2 + 1.6) * 0.15)
-  assert.ok(Math.abs(area(s, 0, r.added, r.removed) - (brick0 + 6 * (-1.2 * 1.6 + 2 * 2.8 * 0.15))) < 1e-6);
+  // the wall loses six holes and gains four strips each: 6 * (-1.92 + 2 * (1.2 + 1.6) * (0.15 + lap))
+  assert.ok(Math.abs(area(s, 0, r.added, r.removed) - (brick0 + 6 * (-1.2 * 1.6 + 2 * 2.8 * (0.15 + SET_IN_OPTIONS.lap)))) < 1e-6);
   // every glass vertex now lies behind the wall face
   const glassZ = s.indices.filter((_, k) => s.triMaterial[Math.floor(k / 3)] === 1).map(i => s.positions[i * 3 + 2]);
   assert.ok(Math.max(...glassZ) <= -0.15 + 1e-9);
@@ -83,7 +83,7 @@ test('sticker panes are set 0.15 m into the wall, the wall is cut and the reveal
 test('dark style lines the reveal in the dark material', () => {
   const s = facade();
   const r = setInWindows(s, {style: 'dark', darkMaterial: 3});
-  assert.ok(Math.abs(area(s, 3, r.added) - 6 * 2 * 2.8 * 0.15) < 1e-6);
+  assert.ok(Math.abs(area(s, 3, r.added) - 6 * 2 * 2.8 * (0.15 + SET_IN_OPTIONS.lap)) < 1e-6);
 });
 
 test('a glazing bar inside the opening moves with the glass; mullion-split lights are one opening', () => {
@@ -137,4 +137,53 @@ test('excluded points leave their openings alone (the builder adapter feeds new 
   const r = setInWindows(s, {exclude: [[2.6, 2.3, 0.05]]});
   assert.equal(r.report.skipped.gate, 1);
   assert.equal(r.report.setIn, 5);
+});
+
+test('subtractConvex leaves the polygon minus a convex hole; clear of it the polygon stays whole', () => {
+  const area2 = (p: [number, number][]) => p.reduce((t, v, i) => { const q = p[(i + 1) % p.length]; return t + v[0] * q[1] - q[0] * v[1]; }, 0) / 2;
+  const sq: [number, number][] = [[0, 0], [4, 0], [4, 3], [0, 3]], tri: [number, number][] = [[1, 1], [2, 1], [1.5, 2]];
+  const pieces = subtractConvex(sq, tri);
+  assert.ok(Math.abs(pieces.reduce((t, p) => t + area2(p), 0) - 11.5) < 1e-9);
+  assert.ok(pieces.every(p => area2(p) > 0));
+  assert.deepEqual(subtractConvex(sq, [[5, 0], [6, 0], [6, 1]]), [sq]);
+  assert.equal(convexHull([[0, 0], [1, 0], [2, 0], [2, 2], [0, 2], [1, 1]]).length, 4);
+});
+
+test('an arched light is set in through a hole of its own outline: no open corners, no wall left in front', () => {
+  const s = newSoup();
+  box(s, [0, 0, -8], [12, 9, 0], 'brick');
+  const arch = (x: number) => {
+    const out: [number, number][] = [[x - 0.6, 2], [x + 0.6, 2]];
+    for (let i = 0; i <= 8; i++) out.push([x + 0.6 * Math.cos(Math.PI * i / 8), 3.4 + 0.6 * Math.sin(Math.PI * i / 8)]);
+    const push = (p: V3, q: V3, r: V3) => { for (const v of [p, q, r]) { s.indices.push(s.positions.length / 3); s.positions.push(...v); } s.triMaterial.push(1); };
+    for (let i = 1; i + 1 < out.length; i++) { push([...out[0], 0.1], [...out[i], 0.1], [...out[i + 1], 0.1]); push([...out[0], 0], [...out[i + 1], 0], [...out[i], 0]); }
+    out.forEach((p, i) => { const q = out[(i + 1) % out.length]; push([...p, 0], [...q, 0], [...q, 0.1]); push([...p, 0], [...q, 0.1], [...p, 0.1]); });
+  };
+  for (const x of [2.5, 6, 9.5]) arch(x);
+  const brick0 = area(s, 0), r = setInWindows(s);
+  assert.equal(r.report.setIn, 3, JSON.stringify(r.report));
+  const glass = 1.2 * 1.4 + 8 * 0.5 * 0.36 * Math.sin(Math.PI / 8), edge = 1.2 + 2 * 1.4 + 8 * 2 * 0.6 * Math.sin(Math.PI / 16);
+  assert.ok(Math.abs(area(s, 0, r.added, r.removed) - (brick0 + 3 * (edge * (0.15 + SET_IN_OPTIONS.lap) - glass))) < 1e-6);
+});
+
+test('nothing hangs in the hole: a band let into the wall is cut through, a deep transom goes in with its window', () => {
+  const s = facade(f => box(f, [0, 2.4, -0.5], [12, 2.6, 0], 'brick'));
+  box(s, [2.0, 2.9, -0.4], [3.2, 2.95, 0.14], 'frame'); // a transom built 0.4 m into the wall
+  const r = setInWindows(s), after = applied(s, r);
+  assert.ok(r.report.setIn > 0, JSON.stringify(r.report));
+  for (const [x, y] of r.report.openingsAt) for (let t = 0; t < after.triMaterial.length; t++) {
+    if (after.triMaterial[t] === 1) continue;
+    const v = [0, 1, 2].map(k => after.indices[t * 3 + k] * 3).map(i => [after.positions[i], after.positions[i + 1], after.positions[i + 2]]);
+    const c = [0, 1, 2].map(a => (v[0][a] + v[1][a] + v[2][a]) / 3);
+    assert.ok(!(Math.abs(c[0] - x) < 0.55 && Math.abs(c[1] - y) < 0.75 && c[2] > -0.1 && c[2] < 0.01), `left in the hole at ${c.map(q => q.toFixed(2))}, ${after.materials[after.triMaterial[t]].name}`);
+  }
+});
+
+test('dropHidden keeps only the front of glass that went in, and changes nothing else', () => {
+  const s = facade(), r = setInWindows(s, {dropHidden: true}), plain = setInWindows(facade());
+  assert.deepEqual(r.report, {...plain.report, removedTriangles: plain.report.removedTriangles + 6 * 10});
+  assert.deepEqual(r.added, plain.added);
+  const glass = [...s.triMaterial.keys()].filter(t => s.triMaterial[t] === 1 && !r.removed.has(t));
+  assert.equal(glass.length, 6 * 2);
+  for (const t of glass) for (let k = 0; k < 3; k++) assert.ok(Math.abs(s.positions[s.indices[t * 3 + k] * 3 + 2] + SET_IN_OPTIONS.depth) < 1e-6, 'the front face stays');
 });

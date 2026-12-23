@@ -1,0 +1,18 @@
+{
+  "id": "molukkenstraat-190",
+  "pand": "0363100012148668",
+  "replaces": "nothing: the generated block",
+  "identity": {
+    "addresses": "Molukkenstraat 190; 1 verblijfsobject in the BAG",
+    "bouwjaar": 1992,
+    "architect": "unconfirmed",
+    "tenantsChecked": "23 December 2026: Praxis Amsterdam Oost, Molukkenstraat 190 (praxis.nl, openingstijden.nl)"
+  },
+  "streetNAP": 0.0,
+  "partyWallBearings": [],
+  "zeroAt": [
+    4.94025,
+    52.35795
+  ],
+  "belowGroundMetres": 0.6
+}

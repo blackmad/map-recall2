@@ -144,6 +144,7 @@ function beyondEnd(w: LocalWay, atStart: boolean, ends: Map<string, LocalWay[]>,
   for (let s = STEP; s <= Math.min(reach, total); s += STEP) {
     const x = pointAt(pts, st, s);
     if (index.classAt(x[0], x[1]) !== 'cycle') continue;
+    if (index.meshAt(x[0], x[1]) !== 'cycle') return false; // a grey fietspad carries no red on
     for (let j = 1; j < THROUGH_SOLID_M && s + j * STEP <= total; j++) { const q = pointAt(pts, st, s + j * STEP); if (index.classAt(q[0], q[1]) !== 'cycle') return false; }
     return true;
   }
@@ -175,6 +176,8 @@ export function cycleThrough(m: MeshArrays, ways: readonly LocalWay[], own: (w: 
         const at = from + dir * k;
         if (at < 0 || at >= n) return beyondEnd(w, at < 0, ends, index, THROUGH_REACH_M - k + 1);
         if (cls[at] === 'cycle') {
+          const on = pointAt(w.points, st, Math.min(at * STEP, total));
+          if (index.meshAt(on[0], on[1]) !== 'cycle') return false; // a grey fietspad carries no red on
           // A fietspad, not a crossing strip inside the junction: THROUGH_SOLID_M of cycle on from there (to the way's end).
           for (let j = 1; j < THROUGH_SOLID_M; j++) { const q = at + dir * j; if (q < 0 || q >= n) break; if (cls[q] !== 'cycle') return false; }
           return true;

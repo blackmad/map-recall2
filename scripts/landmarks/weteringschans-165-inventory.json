@@ -1,0 +1,234 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-165",
+ "pand": "0363100012168275",
+ "brief": "scripts/landmarks/weteringschans-165-brief.md",
+ "signature": [
+  "rounded-windows",
+  "white-panels",
+  "dark-ground-floor",
+  "wework-letters",
+  "canal-bay"
+ ],
+ "walls": [
+  {
+   "tag": "w02-186",
+   "bearing": 186,
+   "lengthM": 45.6,
+   "centre": [
+    4.891779,
+    52.359679
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01392",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "rounded-windows",
+     "kind": "window-shape",
+     "where": "three bands of five-pane windows, 3.13 m wide every 3.93 m; the top row has rounded upper corners",
+     "approxSizeM": [
+      3.13,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01392",
+     "how": "windowBay() with roundCorners(), radius 0.55 m"
+    },
+    {
+     "id": "white-panels",
+     "kind": "other",
+     "where": "white steel panels with a joint under every window bar",
+     "approxSizeM": [
+      0.63,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01392",
+     "how": "windowBay(): joint strips below each window"
+    },
+    {
+     "id": "dark-ground-floor",
+     "kind": "other",
+     "where": "dark steel and glass set back under the white wall, posts between",
+     "approxSizeM": [
+      45,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01392",
+     "how": "street(): two open bays for the supermarket, entrance and glass of the offices, goods passage"
+    },
+    {
+     "id": "albert-heijn-letters",
+     "kind": "sign",
+     "where": "blue letters on the white wall over the supermarket",
+     "approxSizeM": [
+      4.4,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01392",
+     "how": "the live shop's own letters in the bay's sign slot"
+    },
+    {
+     "id": "wework-letters",
+     "kind": "sign",
+     "where": "grey metal letters over the offices' entrance",
+     "approxSizeM": [
+      4.8,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01392",
+     "how": "storeSign('wework')"
+    },
+    {
+     "id": "louvres",
+     "kind": "other",
+     "where": "two tall louvres over the first window, no window there on the top floor",
+     "approxSizeM": [
+      0.6,
+      2.65
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01392",
+     "how": "cut back 0.12 m with nine blades"
+    },
+    {
+     "id": "masts",
+     "kind": "other",
+     "where": "two phone masts at the front edge",
+     "approxSizeM": [
+      1.1,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track10_Sphere_00032",
+     "how": "rest(): pole and three panels each"
+    },
+    {
+     "id": "goods-passage",
+     "kind": "other",
+     "where": "open passage right of the glass",
+     "approxSizeM": [
+      2.85,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00670",
+     "how": "hole 3 m deep with a white door"
+    }
+   ]
+  },
+  {
+   "tag": "w03-186",
+   "bearing": 186,
+   "lengthM": 6.1,
+   "centre": [
+    4.891401,
+    52.359703
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01387",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "low-end",
+     "kind": "window-shape",
+     "where": "lower end block with seven-pane windows, rounded on its top floor",
+     "approxSizeM": [
+      4.45,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_09-14-27_01387",
+     "how": "BAYS[0]; the east end is the same (half behind trees)"
+    },
+    {
+     "id": "printerette",
+     "kind": "other",
+     "where": "print shop glass behind a concrete planter",
+     "approxSizeM": [
+      4.65,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00676",
+     "how": "open live bay and planter"
+    },
+    {
+     "id": "bracket-sign",
+     "kind": "sign",
+     "where": "black bracket sign",
+     "approxSizeM": [
+      0.25,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_07-34-51_00676",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's small sign, belongs to the live shop"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w01-6",
+   "bearing": 6,
+   "lengthM": 51.6,
+   "centre": [
+    4.891761,
+    52.359848
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00634",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "canal-bay",
+     "kind": "other",
+     "where": "glazed ground floor with a curved white cap on a bare concrete foot in the water",
+     "approxSizeM": [
+      31.3,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001260",
+     "how": "canal(): bay 0.4 m proud (depth inferred), quarter-round cap"
+    },
+    {
+     "id": "canal-windows",
+     "kind": "window-shape",
+     "where": "the same window bays as the street, rounded on the upper row",
+     "approxSizeM": [
+      3.13,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_00634",
+     "how": "offices' bays mirrored"
+    },
+    {
+     "id": "canal-ladder",
+     "kind": "other",
+     "where": "ladder and cable ducts on the wall",
+     "approxSizeM": [
+      0.6,
+      8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-14_05-25-22_00634",
+     "skip": {
+      "reason": "too-small",
+      "note": "too thin to read from across the canal"
+     }
+    }
+   ]
+  }
+ ]
+}

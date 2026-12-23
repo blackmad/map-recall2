@@ -42,7 +42,7 @@ function report(name: string, canvas: string[], dom = '') {
 }
 
 // Words that must not appear (English UI vocabulary of these surfaces).
-export const ENGLISH = /\b(RIBBON|Recall \d|Unaided|Efficiency|personal best|ARRIVED|TOUR COMPLETE|PAUSED|Resume|Route setup|named|DESTINATION|NEIGHBOURHOOD|Share route|Link copied|landmarks?\b)/;
+export const ENGLISH = /\b(RIBBON|Recall \d|Unaided|Efficiency|personal best|ARRIVED|Arrived|TOUR COMPLETE|Tour complete|PAUSED|Resume|Route setup|named|DESTINATION|Destination|NEIGHBOURHOOD|Neighbourhood|Share route|Link copied|landmarks?\b)/;
 
 test('Dutch: HUD, pause, landmark question, arrival', async ({ page }) => {
   test.setTimeout(300_000);

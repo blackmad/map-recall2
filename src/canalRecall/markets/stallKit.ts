@@ -43,6 +43,9 @@ export const STALL = {
 /** Van / food truck at a row end (the 2021 Albert Cuypstraat west-end capture: a coffee trailer and a white van). */
 export const VAN = { length: 5.4, width: 2.05, height: 2.55, cabLength: 1.25, wheelR: 0.36 } as const;
 
+/** Sales wagon with one long side open over the aisle (Nieuwmarkt, Buikslotermeerplein): squareGoods.ts builds it. */
+export const WAGON = { length: 7.2, width: 2.4, height: 2.8 } as const;
+
 export const MARKET_TONES = {
   steel: '#9a9d9b',
   steelDark: '#6d706f',
@@ -93,12 +96,14 @@ export type MarketPartId =
   | 'goods-produce' | 'goods-fabric' | 'goods-fish' | 'goods-general' | 'goods-cheese' | 'goods-flowers'
   | 'van' | 'stall-bare' | 'roof-open' | 'roof-open-striped' | 'goods-rack' | 'goods-bolts'
   | 'roof-flat' | 'stall-crates' | 'flag-feather'
-  | 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign';
+  | 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign'
+  | 'wagon' | 'goods-flea' | 'goods-rails' | 'goods-books' | 'goods-plants' | 'goods-snacks' | 'shed' | 'shed-clothes' | 'shed-books';
 /** `roof-flat`, `stall-crates`, `flag-feather` (lane tenkatemarkt-20261211): the Ten Katemarkt's own stall fronts. */
-export const MARKET_PART_IDS: readonly MarketPartId[] = ['stall-frame', 'stall-table', 'roof-plain', 'roof-striped', 'roof-parasol', 'goods-produce', 'goods-fabric', 'goods-fish', 'goods-general', 'goods-cheese', 'goods-flowers', 'van', 'stall-bare', 'roof-open', 'roof-open-striped', 'goods-rack', 'goods-bolts', 'roof-flat', 'stall-crates', 'flag-feather', 'stall-dress', 'sign-top', 'sign-skirt', 'poffertjes', 'hallen-gate', 'hallen-sign'];
+export const MARKET_PART_IDS: readonly MarketPartId[] = ['stall-frame', 'stall-table', 'roof-plain', 'roof-striped', 'roof-parasol', 'goods-produce', 'goods-fabric', 'goods-fish', 'goods-general', 'goods-cheese', 'goods-flowers', 'van', 'stall-bare', 'roof-open', 'roof-open-striped', 'goods-rack', 'goods-bolts', 'roof-flat', 'stall-crates', 'flag-feather', 'stall-dress', 'sign-top', 'sign-skirt', 'poffertjes', 'hallen-gate', 'hallen-sign', 'wagon', 'goods-flea', 'goods-rails', 'goods-books', 'goods-plants', 'goods-snacks', 'shed', 'shed-clothes', 'shed-books'];
+/** `flea` on (lane square-markets-20261222): the squares' own trades, squareGoods.ts. */
 /** `rack` and `bolts` (lane market-stalls-20261120): the Dappermarkt's clothes rails and the Westerstraat's fabric piles. */
-export type GoodsKind = 'produce' | 'fabric' | 'fish' | 'general' | 'cheese' | 'flowers' | 'rack' | 'bolts';
-export const GOODS_KINDS: readonly GoodsKind[] = ['produce', 'fabric', 'fish', 'general', 'cheese', 'flowers', 'rack', 'bolts'];
+export type GoodsKind = 'produce' | 'fabric' | 'fish' | 'general' | 'cheese' | 'flowers' | 'rack' | 'bolts' | 'flea' | 'rails' | 'books' | 'plants' | 'snacks';
+export const GOODS_KINDS: readonly GoodsKind[] = ['produce', 'fabric', 'fish', 'general', 'cheese', 'flowers', 'rack', 'bolts', 'flea', 'rails', 'books', 'plants', 'snacks'];
 
 /**
  * Per-part triangle caps (the street-furniture rule: one instanced draw per part, so a part's triangles multiply by
@@ -110,7 +115,8 @@ export const MARKET_TRI_CAPS: Readonly<Record<MarketPartId, number>> = {
   van: 160, 'stall-bare': 120, 'roof-open': 140, 'roof-open-striped': 140, 'goods-rack': 160, 'goods-bolts': 144,
   'roof-flat': 48, 'stall-crates': 80, 'flag-feather': 48,
   // One of each in the city, or (`stall-dress`) no far model: stallGoodsNear.ts draws it on near stalls only.
-  'stall-dress': 0, 'sign-top': 2, 'sign-skirt': 2, poffertjes: 1800, 'hallen-gate': 900, 'hallen-sign': 4,
+  'stall-dress': 0, 'sign-top': 2, 'sign-skirt': 2, poffertjes: 1800, 'hallen-gate': 900, 'hallen-sign': 4, shed: 360, 'shed-clothes': 1000, 'shed-books': 1900,
+  wagon: 140, 'goods-flea': 144, 'goods-rails': 240, 'goods-books': 160, 'goods-plants': 160, 'goods-snacks': 48,
 };
 export const STALL_TRI_CAP = 360;
 /**
@@ -482,8 +488,9 @@ export function featherFlagModel(): MarketMesh {
   return b.done('flag-feather');
 }
 
-/** Models built in their own modules (stallSigns.ts, poffertjesStand.ts, hallenEntrance.ts) join in marketModels.ts. */
-export const KIT_MODELS: Readonly<Record<Exclude<MarketPartId, 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign'>, () => MarketMesh>> = {
+/** Models built in their own modules (stallSigns.ts, poffertjesStand.ts, hallenEntrance.ts, squareGoods.ts) join in marketModels.ts. */
+export const KIT_MODELS: Readonly<Record<Exclude<MarketPartId, 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign'
+  | 'wagon' | 'goods-flea' | 'goods-rails' | 'goods-books' | 'goods-plants' | 'goods-snacks' | 'shed' | 'shed-clothes' | 'shed-books'>, () => MarketMesh>> = {
   'stall-frame': frameModel, 'stall-table': tableModel, 'roof-plain': roofPlainModel, 'roof-striped': roofStripedModel, 'roof-parasol': parasolModel,
   'goods-produce': produceModel, 'goods-fabric': fabricModel, 'goods-fish': fishModel, 'goods-general': generalModel,
   'goods-cheese': cheeseModel, 'goods-flowers': flowersModel, van: vanModel, 'stall-bare': bareModel,

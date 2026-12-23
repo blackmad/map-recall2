@@ -1,0 +1,293 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-486-506",
+ "pand": "0363100012176403",
+ "brief": "scripts/landmarks/keizersgracht-486-506-brief.md",
+ "signature": [
+  "h506-neck",
+  "h504-neck",
+  "h502-steps",
+  "h494-arches",
+  "h488-neck",
+  "h486-neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-44",
+   "bearing": 44,
+   "lengthM": 38.3,
+   "centre": [
+    4.885825,
+    52.3660065
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-003026_pano_0003_000057",
+   "capturedAt": "2023-04-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h506-neck",
+     "kind": "crest",
+     "where": "506: neck with garlands between long carved wings, pediment",
+     "approxSizeM": [
+      5,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000129",
+     "how": "scrollNeckGable, garland"
+    },
+    {
+     "id": "h506-pui",
+     "kind": "other",
+     "where": "506: white pui with a high transom of four lights",
+     "approxSizeM": [
+      5,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_001741",
+     "how": "openings, puiPosts, bands"
+    },
+    {
+     "id": "h504-neck",
+     "kind": "crest",
+     "where": "504: the twin neck with a round pediment",
+     "approxSizeM": [
+      5,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000129",
+     "how": "scrollNeckGable, garland"
+    },
+    {
+     "id": "h504-door",
+     "kind": "window-shape",
+     "where": "504: door over a stoop with rings in its light",
+     "approxSizeM": [
+      1.2,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-003014_pano_0005_000014",
+     "how": "ringSlab, puiPosts, stoop"
+    },
+    {
+     "id": "h502-steps",
+     "kind": "crest",
+     "where": "502: crowstep gable with white caps",
+     "approxSizeM": [
+      5,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000130",
+     "how": "the step gable of canal-house.ts"
+    },
+    {
+     "id": "h502-shop",
+     "kind": "lettering",
+     "where": "502: gold shop name on the black fascia",
+     "approxSizeM": [
+      2.4,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000130",
+     "skip": {
+      "reason": "temporary",
+      "note": "the tenant may change; the fascia is plain black"
+     }
+    },
+    {
+     "id": "h500-dormer",
+     "kind": "other",
+     "where": "500: slate mansard with a white pedimented dormer",
+     "approxSizeM": [
+      2,
+      2.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000130",
+     "how": "slab, pediment, side leaves; the mansard's hipped ends are plain"
+    },
+    {
+     "id": "h500-pui",
+     "kind": "other",
+     "where": "500: white shop front of three glass bands between hardstone posts",
+     "approxSizeM": [
+      8.2,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002537_pano_0002_000572",
+     "how": "openings, slabs"
+    },
+    {
+     "id": "h498-balcony",
+     "kind": "balcony-ironwork",
+     "where": "498: small balcony under the studio window",
+     "approxSizeM": [
+      1.35,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000085",
+     "how": "slab, windowRail"
+    },
+    {
+     "id": "h494-arches",
+     "kind": "window-shape",
+     "where": "494-496: five arched bays in sandstone, toothed cornice, flag pole",
+     "approxSizeM": [
+      9.8,
+      14.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000132",
+     "how": "segmental openings, hood bands, lijst with dentils"
+    },
+    {
+     "id": "h492-neck",
+     "kind": "crest",
+     "where": "492: low neck with a shell, vases on the shoulders",
+     "approxSizeM": [
+      5.5,
+      3.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000132",
+     "how": "scrollNeckGable, palmette, vases; the carving is behind a tree in the photos"
+    },
+    {
+     "id": "h490-ovals",
+     "kind": "window-shape",
+     "where": "490: two ovals in cartouches beside the attic light",
+     "approxSizeM": [
+      0.6,
+      0.85
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000133",
+     "how": "ovalLight"
+    },
+    {
+     "id": "h488-neck",
+     "kind": "crest",
+     "where": "488: tall neck with white wings, garlands, ovals and vases",
+     "approxSizeM": [
+      5.5,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000133",
+     "how": "scrollNeckGable, garland, ovalLight, crest"
+    },
+    {
+     "id": "h488-sills",
+     "kind": "relief",
+     "where": "488: carved festoons under the top windows",
+     "approxSizeM": [
+      1.3,
+      0.45
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000133",
+     "how": "three small garlands a window"
+    },
+    {
+     "id": "h486-neck",
+     "kind": "crest",
+     "where": "486: the same tall neck over three of the four bays",
+     "approxSizeM": [
+      5.8,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000134",
+     "how": "scrollNeckGable with its own x0"
+    },
+    {
+     "id": "h486-stone",
+     "kind": "gable-stone",
+     "where": "486: lettered gable stone over the small shop light",
+     "approxSizeM": [
+      1.2,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001543_pano_0000_001730",
+     "how": "a red tablet in a white frame without its words"
+    }
+   ]
+  },
+  {
+   "tag": "w02-314",
+   "bearing": 314,
+   "lengthM": 25.7,
+   "centre": [
+    4.885489,
+    52.366041
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row, not seen from a street"
+  },
+  {
+   "tag": "w03-134",
+   "bearing": 134,
+   "lengthM": 8.3,
+   "centre": [
+    4.885486,
+    52.365904
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row, not seen from a street"
+  },
+  {
+   "tag": "w04-224",
+   "bearing": 224,
+   "lengthM": 8.3,
+   "centre": [
+    4.885402,
+    52.3659325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row, not seen from a street"
+  },
+  {
+   "tag": "w05-225",
+   "bearing": 225,
+   "lengthM": 6,
+   "centre": [
+    4.8855715,
+    52.365876
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row, not seen from a street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

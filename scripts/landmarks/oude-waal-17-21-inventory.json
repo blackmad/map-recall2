@@ -1,0 +1,99 @@
+{
+ "schemaVersion": 1,
+ "id": "oude-waal-17-21",
+ "pand": "0363100012182107",
+ "brief": "scripts/landmarks/oude-waal-17-21-brief.md",
+ "signature": [
+  "glazed",
+  "doors",
+  "gable",
+  "consoles"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 13.2,
+   "centre": [
+    4.9040165,
+    52.3728145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-42",
+   "bearing": 42,
+   "lengthM": 5.2,
+   "centre": [
+    4.9040535,
+    52.3728735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_02005",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "glazed",
+     "kind": "other",
+     "where": "19: white glazed brick with grey blocks, yellow frames and a round window the width of the house",
+     "approxSizeM": [
+      12.1,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "round, archBand, ironRail"
+    },
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "19 to 21: bright yellow workshop doors with small panes",
+     "approxSizeM": [
+      6,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "at"
+    },
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "18: white scrolled gable with two niches over a canted oriel",
+     "approxSizeM": [
+      16.6,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "gableFace, cantedBayOn"
+    },
+    {
+     "id": "consoles",
+     "kind": "other",
+     "where": "17: carved cornice on five consoles",
+     "approxSizeM": [
+      23,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "entablature"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

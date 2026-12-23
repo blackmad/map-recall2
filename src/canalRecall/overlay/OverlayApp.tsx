@@ -34,9 +34,12 @@ import { useT, type Translate } from '../../i18n/useT.ts';
 import { LanguageSwitch } from '../../components/LanguageSwitch.tsx';
 import { KnowledgeAtlas, useKnowledgeAtlasFilter } from './KnowledgeAtlas.tsx';
 import { ArrivalCard } from './ArrivalCard.tsx';
+import { NoticeCard } from './NoticeCard.tsx';
+import { PauseCard } from './PauseCard.tsx';
 import { RideHud } from './RideHud.tsx';
 import { SignWall } from './SignWall.tsx';
 import type { ArrivalActionId } from '../game/arrivalCard.ts';
+import type { PauseActionId } from '../game/pauseCard.ts';
 
 /** The ride's own links to the landing page and Map Quest, by where this page is served. */
 const siteLinksHere = canalPageLinks(typeof location === 'undefined' ? '/' : location.pathname);
@@ -57,6 +60,8 @@ export interface OverlayCallbacks {
   onNewRoute: () => void;
   /** An arrival-card action (the same ids as the game's ENTER / M / C / E). */
   onArrivalAction: (id: ArrivalActionId) => void;
+  onNotice?: (what: 'open' | 'close' | 'action') => void;
+  onPauseAction?: (id: PauseActionId) => void;
   /** The delivery shift's next help step (game/deliveryRuntime.ts). */
   onDeliveryHelp?: () => void;
 }
@@ -1080,6 +1085,13 @@ export function OverlayApp({
       </div>
       {state.ride && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
         <RideHud hud={state.ride} onHelp={() => callbacks.onDeliveryHelp?.()} />
+      ) : null}
+      {state.notice && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
+        <NoticeCard model={state.notice} onOpen={() => callbacks.onNotice?.('open')} onClose={() => callbacks.onNotice?.('close')}
+          onAction={() => callbacks.onNotice?.('action')} />
+      ) : null}
+      {state.pause && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
+        <PauseCard model={state.pause} onAction={id => callbacks.onPauseAction?.(id)} />
       ) : null}
       {state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
         <ArrivalCard model={state.arrival} compact={state.arrivalCompact} onAction={id => callbacks.onArrivalAction(id)} />

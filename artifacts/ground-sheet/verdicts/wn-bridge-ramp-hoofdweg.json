@@ -1,0 +1,18 @@
+{
+ "pair": "wn-bridge-ramp-hoofdweg",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "in picture 1 a dark beam cuts across the road, bike lane and pavement; in picture 2 they run on over the bridge as in the photo (faults left: jagged pavement edge at the water, dark gaps at the kerb by the bollards)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "4655ef764c0f69481cbc7953f6db8cc01dd5c301",
+   "after": "6f35b9612a65db00599abf2b307e79c15df93488"
+  }
+ ],
+ "answer": "sheet 1: 2 - in picture 1 a dark beam cuts across the road, bike lane and pavement; in picture 2 they run on over the bridge as in the photo (faults left: jagged pavement edge at the water, dark gaps at the kerb by the bollards)"
+}
