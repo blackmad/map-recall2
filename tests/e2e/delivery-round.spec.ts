@@ -58,7 +58,7 @@ test('a delivery shift: into the street, directions, help in steps, four doors a
   await expect(card).toBeVisible({ timeout: 60_000 });
   await expect(ticket).toHaveCount(0);
   expect(await game('g._delivery.results.map(r => r.grade)'), 'the needle earns no sign, the other three do').toEqual(['exposure', 'hard', 'hard', 'hard']);
-  await expect(card.locator('.arrival-sign-strip .enamel-sign')).toHaveCount(3);
+  await expect(card.locator('.arrival-sign-strip .street-sign')).toHaveCount(3);
   await card.locator('[data-arrival-action="delivery:end"]').click();
   await page.waitForFunction(() => !(window as any).canalRecallGame._delivery, null, { timeout: 10_000 });
 });

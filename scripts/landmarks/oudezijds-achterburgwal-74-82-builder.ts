@@ -1,11 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {clipSlab, houseShells, isParty} from './canal-ensemble-kit';
-import {clawOutline, neckGable} from './neck-gable';
+import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
-import {bellCrestOutline, gableWall} from './shell-gable-fit';
 import source from './oudezijds-achterburgwal-74-82-footprints.json';
 
 /**
@@ -146,14 +145,18 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
   const oz = onStreet(ozv0, OA, OU, ON);
   rings[OZV] = oz.ring;
   streets[OZV] = oz.street;
+  // a gable's seat on its house, 0.3 m past the party lines, on the canal front and on the Voorburgwal one
+  const seatOn = (o: P2, u: P2) => (s0: number, s1: number, y: number) => gableSeat([o[0] + u[0] * (s0 - 0.3), o[1] + u[1] * (s0 - 0.3)], [o[0] + u[0] * (s1 + 0.3), o[1] + u[1] * (s1 + 0.3)], y);
+  const seat = seatOn(A, U), seatOzv = seatOn(OA, OU);
+  // the gabled houses' roofs run back from the street (across), and stop behind their gables
   const roofs = houseShells(feet, raw0.surfacePand, rings, {a: A, n: N}, {
     0: {depth: 15.0, eaves: 14.25, ridge: 16.0, run: 4.0, rear: 10.8, street: streets[0]},
-    [OZV]: {depth: 15.0, eaves: 12.85, ridge: 16.6, rear: 10.8, street: streets[OZV]},
-    1: {depth: 12.5, eaves: 14.3, ridge: 17.2, street: streets[1]},
-    2: {depth: 8.0, eaves: 12.3, ridge: 15.6, rear: 11.9, street: streets[2]},
-    3: {depth: 6.0, eaves: 9.9, ridge: 12.3, rear: 9.9, street: streets[3]},
+    [OZV]: {depth: 15.0, eaves: 12.85, ridge: 15.6, rear: 10.8, street: streets[OZV], across: true, steps: [seatOzv(0, 7.1, 12.3)]},
+    1: {depth: 12.5, eaves: 13.6, ridge: 16.6, street: streets[1], across: true, steps: [seat(18.47, 26.06, 12.6)]},
+    2: {depth: 8.0, eaves: 12.65, ridge: 15.4, rear: 11.9, street: streets[2], across: true, steps: [seat(5.57, 11.29, 12.6)]},
+    3: {depth: 6.0, eaves: 9.9, ridge: 11.9, rear: 9.9, street: streets[3], across: true, steps: [seat(26.06, 31.12, 9.8)]},
     4: {depth: 13.0, eaves: 15.3, ridge: 17.8, run: 2.0, rear: 10.0, street: streets[4]},
-    5: {depth: 9.0, eaves: 9.95, ridge: 12.2, street: streets[5]},
+    5: {depth: 9.0, eaves: 9.95, ridge: 12.0, street: streets[5], across: true, steps: [seat(31.12, LEN, 9.85)]},
   });
   const partyWall = isParty(roofs.party);
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: roofs.surfaces};
@@ -169,6 +172,7 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
     b: B,
     n: N,
     ownEdge: true,
+    joinSplit: true,
     segs: [
       { // #82: the cream souterrain, the bel-etage door up the stoop and two windows, three storeys of three bays
         s: [0, 5.57],
@@ -190,8 +194,8 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
           {s: 6.94, w: 1.35, y: [2.3, 5.0], o: SASH(2, 3, C.darkFrame)},
           {s: 8.78, w: 1.3, y: [2.3, 5.0], o: SASH(2, 3, C.darkFrame)},
           {s: 10.48, w: 1.2, y: [2.2, 5.0], o: DOOR([2.1], C.dark, C.darkFrame)},
-          ...cells(C80, 1.1, [[6.5, 8.5]], {...SASH(2, 3), edge: 0.1}),
-          ...cells(C80, 1.1, [[9.6, 11.3]], {...SASH(2, 2), edge: 0.1}),
+          ...cells(C80, 1.15, [[6.65, 8.7]], {...SASH(2, 3), edge: 0.1}),
+          ...cells(C80, 1.15, [[9.85, 11.4]], {...SASH(2, 2), edge: 0.1}),
         ],
       },
       { // #78A: the grey plinth and souterrain door, three storeys of three tall bays, the plastered frieze
@@ -211,7 +215,7 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
           retailBay(19.9, 1.45, [0.05, 2.6]),
           retailBay(22.3, 1.55, [0.05, 2.45]),
           {s: 24.75, w: 0.75, y: [0.05, 2.4], o: DOOR([], C.dark, C.darkFrame)},
-          ...cells([22.3], 1.45, [[3.15, 5.75], [6.4, 9.25], [10.15, 11.9], [12.85, 14.2]], SASH(2, 3, C.darkFrame)),
+          ...cells([22.3], 1.45, [[3.15, 5.75], [6.4, 9.25], [10.15, 11.9]], SASH(2, 3, C.darkFrame)),
           ...cells([19.9, 24.6], 0.95, [[4.25, 5.8], [7.6, 9.25], [10.9, 11.9]], SASH(2, 2, C.darkFrame, C.curtain)),
         ],
       },
@@ -254,19 +258,17 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
       stoop(tools, F.f, {t0: 9.75, t1: 11.25, top: 2.2, depth: 1.1, flights: [{t: 9.75, dir: -1, n: 6}], stone: C.plinth, rail: C.flatRoof});
       longBand(tools, F, 5.6, 11.29, 5.0, 5.3, 0.1, C.darkFrame);
       longBand(tools, F, 5.57, 11.29, 6.15, 6.4, 0.1, C.stone);
-      for (const t of [6.85, 10.43]) slab(tools, F.f, t, 8.85, 0.95, 0.45, 0.08, C.stone, 0);
-      slab(tools, F.f, 8.72, 8.9, 0.85, 0.35, 0.06, C.stone, 0);
-      longBand(tools, F, 5.57, 11.29, 12.0, 12.3, 0.12, C.stone);
-      neckGable(tools, F.f, {x0: 5.61, x1: 11.25, axis: 8.55, neckHalf: 1.2, shoulderY: 12.3, clawTopY: 15.6, corniceY: 16.2, corniceH: 0.3,
-        corniceHalf: 1.35, apexY: 16.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.red, trim: C.red});
-      slab(tools, F.f, 8.6, 12.42, 1.4, 0.12, 0.12, C.stone, 0);
-      gableLight(tools, F, 8.6, 1.2, 12.55, 13.65, 0, 1);
-      gableLight(tools, F, 8.6, 0.55, 14.5, 15.3, 0);
-      slab(tools, F.f, 8.6, 15.4, 0.35, 0.25, 0.5, C.stone, 0);
+      for (const t of [6.85, 10.43]) slab(tools, F.f, t, 9.05, 0.95, 0.45, 0.08, C.stone, 0);
+      slab(tools, F.f, 8.72, 9.1, 0.85, 0.35, 0.06, C.stone, 0);
+      longBand(tools, F, 5.57, 11.29, 12.38, 12.62, 0.14, C.stone);
+      bellGable(tools, F.f, {x0: 5.59, x1: 11.27, axis: 8.6, neckHalf: 1.22, shoulderY: 12.7, clawTopY: 15.6, corniceY: 16.35, corniceH: 0.16, corniceHalf: 1.36, apexY: 16.6, thick: 0.45},
+        {flush: true, brick: C.red, stone: C.stone, frame: C.frame, footY: 12.6, band: 0.12, headIn: 0.1, feet: {kind: 'scroll', r: 0.14},
+          lights: [{s: 8.6, w: 1.15, y: [12.85, 13.85], cols: 2, rows: 1, sill: C.stone}, {s: 8.6, w: 0.75, y: [14.6, 15.35], cols: 1, sill: C.stone}]});
+      drawHoistBeam(tools, F, 8.6, 15.75, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // #78A: the cornice over the plastered frieze
       longBand(tools, F, 11.29, 18.47, 13.95, 14.25, 0.3, C.stone);
       // #78: the white lintels of the loft stack, the side-window sills, the shoulder blocks, the neck gable and its top light
-      for (const [y0, y1, w] of [[5.8, 6.35, 1.75], [9.3, 10.05, 1.75], [12.0, 12.5, 1.75], [14.35, 14.85, 1.75], [16.3, 16.7, 1.4]]) {
+      for (const [y0, y1, w] of [[5.8, 6.35, 1.75], [9.3, 10.05, 1.75], [12.0, 12.5, 1.75], [14.3, 14.8, 1.75], [16.3, 16.65, 1.4]]) {
         slab(tools, F.f, 22.3, y0, w, y1 - y0, 0.08, C.stone, 0);
       }
       // the iron railings across the three upper loft doors (two rails and three bars each)
@@ -275,29 +277,27 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
         for (const t of [21.6, 22.3, 23.0]) slab(tools, F.f, t, y0 + 0.05, 0.04, 0.95, 0.05, C.dark, 0);
       }
       for (const s of [19.9, 24.6]) for (const y of [4.25, 7.6, 10.9]) slab(tools, F.f, s, y - 0.12, 1.1, 0.12, 0.1, C.stone, 0);
-      for (const s of [19.05, 25.45]) {
-        slab(tools, F.f, s, 13.9, 1.05, 0.4, 0.14, C.stone, 0);
-        slab(tools, F.f, s, 14.3, 0.6, 0.45, 0.14, C.stone, 0);
-      }
-      neckGable(tools, F.f, {x0: 18.51, x1: 26.02, axis: 22.3, neckHalf: 1.2, shoulderY: 14.3, clawTopY: 17.0, corniceY: 17.35, corniceH: 0.4,
-        corniceHalf: 1.75, apexY: 18.35, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      gableLight(tools, F, 22.3, 0.85, 15.2, 16.25, 0, 0, C.darkFrame);
+      bellGable(tools, F.f, {x0: 18.49, x1: 26.04, axis: 22.3, neckHalf: 1.32, shoulderY: 13.6, clawTopY: 16.9, corniceY: 17.6, corniceH: 0.3, corniceHalf: 1.6, apexY: 18.3, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.darkFrame, footY: 12.6, band: 0.2, feet: {kind: 'carved', w: 1.15, h: 1.05}, crest: {kind: 'palmette', h: 0.7},
+          lights: [{s: 22.3, w: 1.45, y: [12.85, 14.25], cols: 2, rows: 2, glass: C.curtain}, {s: 22.3, w: 0.95, y: [14.95, 16.25], cols: 2, rows: 1, glass: C.curtain}]});
+      drawHoistBeam(tools, F, 22.3, 17.0, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // #76: the pui cornice, the string course and its two tablets, the gable foot band, the neck gable with white claws,
       // its light and the oval cartouche
       longBand(tools, F, 26.06, 31.12, 4.45, 4.75, 0.15, C.stone);
       longBand(tools, F, 26.06, 31.12, 7.0, 7.3, 0.06, C.stone);
       for (const t of [27.23, 30.33]) slab(tools, F.f, t, 7.4, 0.9, 0.4, 0.06, C.stone, 0);
       longBand(tools, F, 26.06, 31.12, 9.45, 9.85, 0.1, C.stone);
-      neckGable(tools, F.f, {x0: 26.1, x1: 31.08, axis: 28.65, neckHalf: 1.15, shoulderY: 9.9, clawTopY: 11.6, corniceY: 12.45, corniceH: 0.3,
-        corniceHalf: 1.25, apexY: 13.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.stone, neck: C.charcoal, trim: C.stone});
-      gableLight(tools, F, 28.65, 1.0, 10.05, 10.95, 0, 1);
-      poly(tools, F.f, 0, 0, oval(28.65, 11.9, 0.42, 0.47), 0.12, C.stone, 0);
-      poly(tools, F.f, 0, 0, oval(28.65, 11.9, 0.27, 0.32), 0.16, C.curtain, 0);
+      scrollNeckGable(tools, F.f, {x0: 26.08, x1: 31.1, axis: 28.7, neckHalf: 1.0, shoulderY: 9.95, clawTopY: 11.7, corniceY: 12.75, corniceH: 0.24, corniceHalf: 1.22, apexY: 13.6, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.charcoal, stone: C.stone, frame: C.frame, footY: 9.8, scroll: 0.24, wingTop: 0.16, ledge: false, crownHalf: 1.05, tympanum: C.charcoal,
+          lights: [{s: 28.7, w: 1.0, y: [10.1, 11.05], cols: 2, rows: 1, sill: C.stone}]});
+      poly(tools, F.f, 0, 0, oval(28.7, 11.85, 0.42, 0.52), 0.12, C.stone, 0);
+      poly(tools, F.f, 0, 0, oval(28.7, 11.85, 0.27, 0.36), 0.16, C.curtain, 0);
       // #74: the pui cornice and the neck gable with its white edge and light
       longBand(tools, F, 31.12, LEN, 4.3, 4.55, 0.15, C.stone);
-      neckGable(tools, F.f, {x0: 31.16, x1: 36.8, axis: 34.05, neckHalf: 1.25, shoulderY: 9.95, clawTopY: 12.0, corniceY: 12.35, corniceH: 0.3,
-        corniceHalf: 1.45, apexY: 13.4, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.pink, trim: C.stone});
-      gableLight(tools, F, 34.05, 1.2, 10.05, 11.15, 0, 1);
+      bellGable(tools, F.f, {x0: 31.14, x1: 36.82, axis: 34.1, neckHalf: 1.12, shoulderY: 10.0, clawTopY: 11.9, corniceY: 12.35, corniceH: 0.24, corniceHalf: 1.42, apexY: 13.25, thick: 0.45},
+        {flush: true, brick: C.pink, stone: C.stone, frame: C.frame, footY: 9.85, band: 0.2, feet: {kind: 'carved', w: 1.0, h: 1.0}, crest: {kind: 'palmette', h: 0.45},
+          lights: [{s: 34.1, w: 1.2, y: [10.1, 11.2], cols: 1, sill: C.stone}]});
+      drawHoistBeam(tools, F, 34.1, 11.9, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
     },
   };
 
@@ -309,6 +309,7 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
     b: OB,
     n: ON,
     ownEdge: true,
+    joinSplit: true,
     segs: [{
       s: [-0.2, 7.2],
       bands: [[1.9, C.plinth], [99, C.brick]],
@@ -325,15 +326,9 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
       stoop(tools, F.f, {t0: 4.95, t1: 7.1, top: 1.75, depth: 1.3, flights: [{t: 4.95, dir: -1, n: 5}], stone: C.plinth, rail: C.flatRoof});
       for (const t of [5.03, 6.47]) slab(tools, F.f, t, 1.75, 0.3, 3.65, 0.12, C.stone, 0);
       slab(tools, F.f, 5.75, 5.4, 2.0, 0.35, 0.25, C.stone, 0);
-      const bell = {axis: 3.55, half: 3.5, neckHalf: 1.1, footY: 12.85, shoulderY: 16.0, neckTopY: 16.1};
-      gableWall(tools, F.f, bellCrestOutline({...bell, neckHalf: bell.neckHalf + 0.14, neckTopY: bell.neckTopY + 0.05}), 0.3, C.stone, -0.1);
-      gableWall(tools, F.f, bellCrestOutline(bell), 0.4, C.brick, 0);
-      // the white scrolls at the bell's feet
-      const g = {x0: 0.02, x1: 7.08, axis: 3.55, neckHalf: 1.95, shoulderY: 12.85, clawTopY: 14.2, corniceY: 0, corniceH: 0, corniceHalf: 0, apexY: 0};
-      for (const side of [-1, 1] as const) poly(tools, F.f, 0, 0, clawOutline(g, side), 0.42, C.stone, -0.3);
-      gableLight(tools, F, 3.55, 1.45, 12.45, 14.2, 0, 1);
-      // the crest over the head (rijkgekuifd)
-      poly(tools, F.f, 0, 0, [[2.75, 16.95], [4.35, 16.95], [3.95, 17.8], [3.75, 18.6], [3.35, 18.6], [3.15, 17.8]], 0.4, C.stone, -0.3);
+      bellGable(tools, F.f, {x0: 0.02, x1: 7.08, axis: 3.55, neckHalf: 1.32, shoulderY: 12.85, clawTopY: 15.8, corniceY: 16.35, corniceH: 0.3, corniceHalf: 1.62, apexY: 17.45, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 12.3, band: 0.24, feet: {kind: 'carved', w: 1.5, h: 1.15}, crest: {kind: 'palmette', h: 1.15},
+          lights: [{s: 3.55, w: 1.45, y: [12.45, 14.2], cols: 2, rows: 2, sill: C.stone}]});
     },
   };
 
@@ -353,6 +348,8 @@ export function buildOudezijdsAchterburgwal7482(_w: number, _d: number, b: Build
     return {bands: [[99, C.brick]], rows: rows.map(y => ({y, pitch: 2.6, w: 1.05, o: {...SASH(2, 2), depth: 0.10}}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [fCanal, fOzv]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fCanal, fOzv],

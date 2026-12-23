@@ -4,6 +4,7 @@ import { pieceOwnerId } from './buildingFacts.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
+import { HOME_PORCHES, type HomePorch } from './homeDoors.js';
 import { hotelPlainSkips } from './hotelFront.js';
 import { PAINTED_TEMPLATE, paintedShopColour, paintedShopsOn } from './paintedShops.js';
 import { specRoomsOn, type SpecGlassStamp } from './specRooms.js';
@@ -60,7 +61,7 @@ import { bayVariantOpenings, proceduralOpenings } from './facadeOpenings.js';
 import type { StreetAppearanceProfile } from './streetAppearance.js';
 import { SUPERMARKET_CHAINS, type RedLightRow } from './shopfronts.js';
 import { appendAllotmentHouses, isAllotmentHouse } from './allotmentHouses.js';
-import { postwarBrickColour } from './modernFacades.js';
+import { MODERN_STYLE, postwarBrickColour } from './modernFacades.js';
 import { SHED_LID_HEX, eavesOf, isGardenShed, ringAreaM2, shedHeightM, shedWallHex, mappedWallHex, streetAnnexOn, streetAnnexParent, wallMeasured } from './gardenSheds.js';
 import { asShopKiosk, shopKioskIds, shopKioskOn } from './shopKiosk.js';
 import { asUtilityKiosk, kioskIds, utilityKioskOn } from './utilityKiosk.js';
@@ -517,7 +518,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
       // Lane r25-h (spanDoors.ts; the decorator stamps these only with `?spanDoors` / `?spanEven` on).
       ...(isSpan(p.shopSpan) && Array.isArray(p.shopSpanDoor) && isSpan(p.shopSpanDoor.slice(0, 4)) ? { spanDoor: { at: p.shopSpanDoor.slice(0, 4) as [number, number, number, number], ...(typeof p.shopSpanDoor[4] === 'string' && /^#[0-9a-f]{6}$/i.test(p.shopSpanDoor[4]) ? { hex: p.shopSpanDoor[4] } : {}) } } : {}),
       // homeDoors.ts (the decorator stamps it only with `?homeDoors` on).
-      ...(Array.isArray(p.shopHomeDoors) && !isSpan(p.shopSpan) ? { homeDoors: (p.shopHomeDoors as unknown[]).flatMap(d => Array.isArray(d) && typeof d[0] === 'number' && typeof d[1] === 'number' ? [{ at: [d[0], d[1]] as [number, number], ...(d[2] === 2 ? { leaves: 2 as const } : {}), ...(typeof d[3] === 'string' && /^#[0-9a-f]{6}$/i.test(d[3]) ? { hex: d[3] } : {}) }] : []), ...(p.shopHomeWhole === 1 ? { homeWhole: true } : {}) } : {}),
+      ...(Array.isArray(p.shopHomeDoors) && !isSpan(p.shopSpan) ? { homeDoors: (p.shopHomeDoors as unknown[]).flatMap(d => Array.isArray(d) && typeof d[0] === 'number' && typeof d[1] === 'number' ? [{ at: [d[0], d[1]] as [number, number], ...(d[2] === 2 ? { leaves: 2 as const } : {}), ...(typeof d[3] === 'string' && /^#[0-9a-f]{6}$/i.test(d[3]) ? { hex: d[3] } : {}), ...(HOME_PORCHES.includes(d[4] as HomePorch) ? { porch: d[4] as HomePorch } : {}) }] : []), ...(Array.isArray(p.shopHomeShopDoor) && p.shopHomeShopDoor.length === 2 && p.shopHomeShopDoor.every(Number.isFinite) ? { homeShopDoor: p.shopHomeShopDoor as [number, number] } : {}), ...(p.shopHomeWhole === 1 ? { homeWhole: true } : {}) } : {}),
       ...(isSpan(p.shopSpan) && typeof p.shopSpanGround === 'number' && p.shopSpanGround > 0 ? { spanGround: p.shopSpanGround } : {}),
       // Lane shop-host-fit (`?hostPui=1`): the pand's measured pui paint for its host front even when it reads dark or the
       // shop is a chain (the template path keeps neither: a chain draws its brand, a dark read the dark default).
@@ -633,22 +634,26 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   }
   // The industrial kit (industrial/industrialKit.ts): tanks, silos and sheds the industrial table names lose the house
   // grammar; offices on an estate keep their windows but not a guessed shopfront. Without the stamp, nothing changes.
-  // An office whose photo shows a panel hall with hardly a window (industrial/officeFronts.ts) is drawn as one, in its own colour.
-  const hall = p.industrial === 'office' && !building.shopfront && !p.largeTier ? officeFront(String(p.id)) : null;
-  const industrial = typeof p.industrial === 'string' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled() ? hall?.hall ? 'works' : p.industrial : null;
+  // What the photo shows beats the register (industrial/officeFronts.ts): an office that is a hall with hardly a window
+  // is drawn as one, and a shed or workshop with rows of windows keeps them; each in its own wall colour.
+  const isShed = p.industrial === 'shed' || p.industrial === 'works';
+  const read = (isShed || p.industrial === 'office' && !building.shopfront) && !p.largeTier ? officeFront(String(p.id)) : null;
+  const industrial = typeof p.industrial === 'string' && !p.kitWall && !p.frontCarrier && !p.gardenShed && industrialKitEnabled()
+    ? !read ? p.industrial : !read.hall ? 'office' : isShed ? p.industrial : 'works' : null;
   if (industrial === 'office') {
     building.notHome = true;
     if (!building.shopfront && !p.largeTier) { building.shop = false; if (building.layers && quietGround !== undefined) building.layers = { ...building.layers, ground: quietGround }; building.groundHex = undefined; }
   } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works') {
     const cells = look, tone = (hex: string) => hex;
     building.bare = true; building.plainWalls = false;
-    building.wallHex = sourcedWall ?? (hall?.hall ? hall.wall : tone(industrialWallHex(id, industrial)));
-    const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
+    const brickHall = !!read?.brick && look === 'photo';
+    building.wallHex = brickHall ? fitWallHex(read!.wall) : sourcedWall ?? read?.wall ?? tone(industrialWallHex(id, industrial));
+    const surface = brickHall ? bayLayer('modern', MODERN_STYLE.brick, 'plain') : (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
     building.plainLayer = surface ?? roofBase + 3;
     building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
     if (industrial === 'tank') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; }
-    building.industrial = industrialMeshSpec(id, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone);
+    building.industrial = industrialMeshSpec(id, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone, brickHall);
   }
   // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).

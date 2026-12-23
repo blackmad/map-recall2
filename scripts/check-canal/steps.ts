@@ -77,6 +77,8 @@ export const CORE_CHECKS = [
   'test:orientation-pois',
   'test:cycle-tracks',
   'test:own-pois',
+  // Files no step ran until 2026-12-23 (unrun-tests.txt); new tests go beside their neighbours, not here.
+  'test:strays',
   'test:building-facts',
   'test:street-articles',
   'test:street-art',
@@ -195,7 +197,7 @@ export const REST_CHECKS = [
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
   'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:roof-parts', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'check:building-coverage', 'test:building-types',
-  'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'test:landmark-abutters',
+  'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'check:home-doors', 'test:landmark-abutters',
   'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:landmark-lods',
   'check:blank-walls', 'test:blank-walls',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
