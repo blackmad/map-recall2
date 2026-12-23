@@ -62,11 +62,11 @@ export function buildModernPapaverweg(tools: BuildingTools) {
   const mirror = (l: Light[]): Light[] => l.map(q => ({...q, t: 9.9 - q.t})), deep = rows.flatMap(h => each(5, i => span(0.5 + i * 4.45, 4.4 + i * 4.45, h, 2.25, {...pale, cols: 4})));
   s.body([[0, 0], [LOG[0], 0], [LOG[0], 1.7], [LOG[1], 1.7], [LOG[1], 0], [L, 0], [L, D], [0, D]], 5.0, TOP, 'brick', {0: rooms(0), 2: deep, 4: mirror(rooms(0)), 5: rows.flatMap(h => [span(0.8, 5.8, h, 2.25, {...pale, cols: 4}), span(6.8, 12.0, h, 2.25, {...pale, cols: 4})]), 6: yard(L, rows), 7: rows.flatMap(h => [span(0.8, 5.8, h, 2.25, {...pale, cols: 4}), span(6.8, 12.0, h, 2.25, {...pale, cols: 4})])});
   // floors and posts before the loggias; the posts jump from storey to storey
-  for (let k = 0; k <= 8; k++) s.body(s.box(LOG[0] - 0.1, LOG[1] + 0.1, 0.01, 1.8), y(k) - 0.55, y(k) - 0.05, 'sandstone');
+  for (let k = 0; k <= 8; k++) s.body(s.box(LOG[0] - 0.1, LOG[1] + 0.1, 0.01, 1.698), y(k) - 0.55, y(k) - 0.05, 'sandstone');
   for (let k = 0; k < 8; k++) { for (const t of k % 2 ? [14.2, 19.3, 24.4, 29.6] : [16.8, 22.0, 27.2, 32.3]) s.body(s.box(t - 0.33, t + 0.33, 0.03, 0.7), y(k) - 0.1, y(k + 1) - 0.5, 'brick'); slab(b, s.F.f, 22.35, y(k) + 0.0, 22.6, 0.95, 0.04, 'concrete', -0.2); }
-  for (const [p, q] of [[0, LOG[0]], [LOG[1], L]]) for (let k = 0; k <= 8; k++) slab(b, s.F.f, (p + q) / 2, y(k) - 0.55, q - p - 0.02, 0.45, 0.07, 'sandstone', -0.02);
+  for (const [p, q] of [[0, LOG[0]], [LOG[1], L]]) for (let k = 0; k <= 8; k++) slab(b, s.F.f, (p + q) / 2, y(k) - 0.55, q - p - 0.02, 0.45, 0.45, 'sandstone', -0.4);
   // the short ends stand out over the pavement: deep balconies in a frame of brick
-  for (const [t0, t1] of [[-1.8, 0.05], [L - 0.05, L + 1.8]]) { for (let k = 0; k <= 8; k++) s.body(s.box(t0, t1, 0, D), y(k) - 0.55, y(k) - 0.07, 'sandstone'); const [x0, x1] = t0 < 0 ? [t0 + 0.03, t0 + 0.55] : [t1 - 0.55, t1 - 0.03], g = t0 < 0 ? side(b, s, [t0, D], [t0, 0]) : side(b, s, [t1, 0], [t1, D]);
+  for (const [t0, t1] of [[-1.8, -0.002], [L + 0.002, L + 1.8]]) { for (let k = 0; k <= 8; k++) s.body(s.box(t0, t1, 0, D), y(k) - 0.55, y(k) - 0.07, 'sandstone'); const [x0, x1] = t0 < 0 ? [t0 + 0.03, t0 + 0.55] : [t1 - 0.55, t1 - 0.03], g = t0 < 0 ? side(b, s, [t0, D], [t0, 0]) : side(b, s, [t1, 0], [t1, D]);
     for (let k = 0; k < 8; k++) { for (const v of [0.35, k % 2 ? 4.3 : 7.2, D - 0.35]) s.body(s.box(x0, x1, v - 0.33, v + 0.33), y(k) - 0.12, y(k + 1) - 0.5, 'brick'); slab(b, g.F.f, D / 2, y(k), D - 0.7, 0.95, 0.04, 'concrete', -0.25); } }
   slab(b, s.F.f, L / 2, TOP - 0.05, L + 0.05, 0.12, 0.3, 'concrete', -0.25); s.body(s.box(12.6, 17.4, 4, 9), TOP - 0.05, 32.2, 'concrete'); s.body(s.box(34.2, 43.4, 1.9, 10.8), TOP - 0.05, 30.8, 'concrete');
   // shops and doors in pale render below, the low back with its two terraces

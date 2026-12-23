@@ -17,10 +17,10 @@ const arc = (t: number, y: number, r: number, a0: number, a1: number, n = 6, ry 
 
 export function buildSarphatiGrachtenpand(tools: BuildingTools) {
   const b = up(tools, -0.8, -0.51), ring = local([[-1579.26, -567.27], [-1586.68, -569.65], [-1581.92, -584.01], [-1574.51, -581.55]], [-1582.538, -573.614]), {G, F, L, at} = edgeFrame(ring, 0), P = frontFrame(W(ring[0]), W(ring[1])).G, D = edgeFrame(ring, 1).L, H = 15.0;
-  const ts = [1.9, 4.0, 6.1], w = (t: number, y: number, h: number): Light => span(t - 0.72, t + 0.72, y, h, {...sash, cols: 2, bars: [h - 0.75]}), rear = (y: number): Light[] => [span(0.95, 2.15, y, 1.7, {...sash, bars: [1.2]}), span(5.45, 6.75, y, 1.7, {...sash, bars: [1.2]}), span(2.7, 4.75, y - 0.55, 2.35, {frame: 'greyBrick', cols: 2, depth: 1.0})];
+  const ts = [1.9, 4.0, 6.1], w = (t: number, y: number, h: number): Light => span(t - 0.72, t + 0.72, y, h, {...sash, cols: 2, bars: [h - 0.75]}), rear = (y: number): Light[] => [span(0.95, 2.15, y, 1.7, {...sash, bars: [1.2]}), span(5.45, 6.75, y, 1.7, {...sash, bars: [1.2]}), span(2.7, 4.75, y - 0.55, 2.35, {frame: 'greyBrick', cols: 2, depth: 0.7})];
   tier(b, G, [at(0, 0), at(L, 0), at(L, D - 1.6), at(0, D - 1.6)], -9, H, 'brick', {0: [w(1.9, 1.7, 2.5), w(4.0, 1.7, 2.5), ...ts.flatMap(t => [w(t, 5.8, 2.5), w(t, 9.45, 2.1), w(t, 12.5, 1.75)]), ...[1.9, 4.0].map(t => span(t - 0.7, t + 0.7, 0.15, 0.75, {frame: 'greyBrick', cols: 2, edge: 0.06})), span(5.4, 6.8, 0.05, 4.2, {frame: 'stone', back: 'greyBrick', edge: 0.08, bars: [2.95]})]}, 'slate');
-  slab(b, F.f, 6.1, 3.15, 1.2, 0.95, 0.05, 'glass', -0.1); slab(b, F.f, L / 2, 0, L - 0.04, 0.12, 0.09, 'stone', -0.01); slab(b, F.f, 2.95, 1.05, 5.0, 0.2, 0.07, 'stone', -0.01);
-  slab(b, F.f, L / 2, H - 0.06, L - 0.04, 0.5, 0.45, 'stone', -0.02); slab(b, F.f, L / 2, H - 0.4, L - 0.06, 0.3, 0.13, 'stone', -0.01);
+  slab(b, F.f, 6.1, 3.15, 1.2, 0.95, 0.05, 'glass', -0.1); slab(b, F.f, L / 2, 0, L - 0.04, 0.12, 0.078, 'stone', 0.002); slab(b, F.f, 2.95, 1.05, 5.0, 0.2, 0.058, 'stone', 0.002);
+  slab(b, F.f, L / 2, H - 0.06, L - 0.04, 0.5, 0.428, 'stone', 0.002); slab(b, F.f, L / 2, H - 0.4, L - 0.06, 0.3, 0.118, 'stone', 0.002);
   balcony(b, F, 3.05, 1.9, 0.35, 5.7, {slab: 'greyBrick', slabT: 0.1, railH: 0.95, rail: 'greyBrick'}); pipe(b, F, L - 0.2, 0.3, H - 0.5, 'greyBrick');
   // rear, white, with sunken balconies between the windows
   const back = [at(0, D - 1.6), at(L, D - 1.6), at(L, D), at(0, D)] as P2[], ys = [2.0, 5.2, 8.3, 11.5, 14.6];

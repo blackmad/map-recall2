@@ -93,12 +93,12 @@ export function buildModernHuygensstraat(tools: BuildingTools) {
   };
   tower([[0, 0], [15.75, 0], [15.75, 11.8], [6.0, 12.7], [0.02, 8.41]], {0: [1.9, 5.4, 8.95, 12.3], 4: [3.6]}, {1: yard(9, ys).map(l => ({...l, t: l.t + 2.4})), 2: yard(9, ys), 4: ys.map((y, i) => span(0.35, 2.4, y - (i ? 0.3 : 0), i ? 2.2 : 1.3, {...dark, depth: 1.0, cols: 2}))});
   s.body([[0.05, 8.5], [5.9, 12.75], [8.6, 13.75], [-0.48, 13.5], [-0.32, 8.45]], 5.55, 17.5, 'brick', {3: win(0.3, ys.slice(0, 4)).concat(win(2.7, ys.slice(0, 4)))});
-  tower([[32.75, 0], [47.12, 0], [47.12, 17.0], [32.75, 17.0]], {0: [1.65, 4.4, 7.8, 12.0]}, {3: yard(13.8, ys)});
+  tower([[32.75, 0], [47.12, 0], [47.12, 17.0], [32.75, 17.0]], {0: [1.65, 4.4, 7.8, 12.0]}, {1: yard(17, ys), 3: yard(13.8, ys)});
   // the open decks between the towers, on slim posts
   for (const y of [8.35, 11.2, 14.05, 16.0]) { s.body(s.box(15.6, 32.9, 0.3, 1.9), y - 0.25, y, 'stone'); if (y < 16) for (const h of [0.5, 1.0]) s.body(s.box(15.7, 32.8, 0.34, 0.4), y + h, y + h + 0.06, 'greyBrick'); }
   for (let t = 17.2; t < 32; t += 2.9) for (const v of [0.42, 1.7]) s.body(s.box(t, t + 0.16, v, v + 0.16), 5.5, 15.8, 'greyBrick');
   // the deep block behind, higher at its far side
-  s.body([[31.2, 17.05], [47.05, 17.05], [47.05, 41.95], [31.2, 41.95]], 5.55, H, 'brick', {2: yard(16, ys), 3: yard(25, ys)}); s.body([[34.7, 3.6], [43.3, 3.6], [43.3, 33.5], [34.6, 33.5]], H - 0.05, 25.1, 'sandstone', {0: yard(8.6, [21.5]), 1: yard(30, [21.5]), 3: yard(30, [21.5])});
+  s.body([[31.2, 17.05], [47.05, 17.05], [47.05, 41.95], [31.2, 41.95]], 5.55, H, 'brick', {1: yard(24.9, ys), 2: yard(16, ys), 3: yard(25, ys)}); s.body([[34.7, 3.6], [43.3, 3.6], [43.3, 33.5], [34.6, 33.5]], H - 0.05, 25.1, 'sandstone', {0: yard(8.6, [21.5]), 1: yard(30, [21.5]), 3: yard(30, [21.5])});
   // the shop floor under a pale patterned band
   const foot: P2[] = [[0.03, 0.05], [47.1, 0.05], [47.1, 42.0], [23.35, 42.0], [23.3, 14.05], [8.7, 14.0], [-0.45, 13.45], [-0.28, 8.45], [0.05, 8.4]], under: P2[] = foot.map(([t, v]) => [t < 1 ? t + 0.4 : t > 47 ? t - 0.05 : t, v < 1 ? 0.5 : v > 41 ? v - 0.3 : v]);
   s.body(foot, 3.77, 5.55, 'concrete', {}, 'slate'); s.body(under, -9, 3.77, 'greyBrick', {0: each(12, i => span(0.3 + i * 3.88, 3.7 + i * 3.88, 0.4, 2.9, {...dark, cols: 3, bars: [2.2], shop: true})), 2: yard(22, [1.0]), 6: [span(0.6, 4.3, 0.4, 2.9, {...dark, cols: 3})], 8: [span(0.8, 3.8, 0.4, 2.9, {...dark, cols: 3, shop: true}), span(4.4, 7.4, 0.4, 2.9, {...dark, cols: 3, shop: true})]});

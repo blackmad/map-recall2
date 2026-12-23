@@ -2,13 +2,17 @@
 
 ## Fifty-three modern buildings all over the city, the most ridden past first (2026-12-23)
 
-Count 19,272 → 19,325. The list is now ordered by how often riders pass a building that has no evidence yet, wherever it stands, so these run from the Westerdok to Betondorp. The new builders
+Count 19,272 → 19,325 (19,512 with what landed on main meanwhile). The list is now ordered by how often riders pass a building that has no evidence yet, wherever it stands, so these run from the Westerdok to Betondorp. The new builders
 are `amsteldijk-stirumstraat-`, `bolstraat-bernhardplein-`, `dapper-huygens-`, `hogesluis-offices-`, `mosplein-ndsm-`, `noord-irenestraat-`, `panamalaan-roomtuintjes-`, `vijzelgracht-herengracht-205-`, `westerdok-ruijterkade-`
 and `wibautstraat-singel-builder.ts`; ten more models sit in builders of the entries below.
 
 - **Two designs were used twice:** the Ferdinand Bolstraat corners of 1993 (numbers 146 and 131) are one description of bays, `bolLights`/`bolTrim`, and all of them share `streetLine()` and the plain front kit. Every model has its own far version.
 - **A street below the model's zero** (Wibautstraat 31, Prins Bernhardplein) is built with `sunk()` down to that pavement, with `belowGroundMetres` and its reason in the spec.
 - **A model over a building that the game also draws as a tower** needs `tower:<pand>` in `suppressOsmIds`, or both show (Bosrankstraat).
+- **Windowless walls:** all 246 plain stretches of these and the earlier models in this batch were laid beside a flat photo of the same wall. 71 models got the missing windows (`<id>-wall-windows.json`), 134 stretches are really blank
+  (`blank-walls-confirmed.json`, with the photo), and where no photo sees a wall its windows follow the storeys of the rest and the file says so. The south corners of the Ferdinand Bolstraat got the round balconies the photo shows.
+- **A window that crosses the roof of a lower block** in front fails the openings check: rows stop below or start above it. Old panes that fail only after a cut are rounding: `CUT_14BIT_IDS`.
+- **The sticker check** picked a trim band 1 cm in the wall as the wall itself: trim now starts at the wall face or well behind the glass.
 - **Guessed:** courts and rear walls, and what trees or scaffolding hid; each builder's header says which. **Not live:** shops are plain glass.
 
 ## Sint Antoniesbreestraat, Weesperstraat, Plantage and the hotel on the Nieuwezijds: seventeen modern blocks (2026-12-23)

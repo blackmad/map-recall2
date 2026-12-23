@@ -36,10 +36,23 @@ const SIX: Look = {...FOUR, rows: [[1.8, 3.8], [5.0, 6.6], [7.8, 9.4], [10.6, 12
 /** Above the fourth floor the front stands back. */
 const TOP: Range = [13, 99];
 
+/** The south ends bow out in a stack of round balconies before a flat wall of glass doors: `bow` is the curve on the outline, first to last corner. */
+const BOWS: Record<string, [number, number]> = {'140430': [3, 7], '079535': [3, 7]}, IN = 1.1;
+const set = (p: P2, q: P2): [P2, P2] => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy), n: P2 = [-dy / l * IN, dx / l * IN]; return [[p[0] + n[0], p[1] + n[1]], [q[0] + n[0], q[1] + n[1]]]; };
+function bowBalconies(b: BuildingTools, o: P2, id: string, look: Look) {
+  const all = local(id, o), [i, j] = BOWS[id], bow = all.slice(i, j + 1), [p, q] = set(bow[0], bow[bow.length - 1]), {G} = edgeFrame(all, 0), {rows, band} = look, step = rows[2][0] - rows[1][0];
+  const m: P2 = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], inner = bow.map(([x, y]): P2 => { const l = Math.hypot(m[0] - x, m[1] - y); return [x + (m[0] - x) / l * 0.09, y + (m[1] - y) / l * 0.09]; });
+  for (const r of rows.keys()) if (r) {
+    const y = band + (r - 1) * step; tier(b, G, [...bow, q, p], y - 0.3, y, 'concrete', {}, 'concrete');
+    tier(b, G, [...bow, ...inner.reverse()], y + 0.01, y + 0.42, 'concrete', {}, 'concrete'); inner.reverse(); tier(b, G, [...bow, ...inner.reverse()], y + 0.95, y + 1.03, 'stone', {}, 'stone'); inner.reverse();
+    for (let k = 0; k < bow.length; k++) { const c = inner[k], e = bow[k]; tier(b, G, [[e[0], e[1]], [e[0] + 0.05, e[1]], [c[0] + 0.05, c[1]], [c[0], c[1]]], y + 0.4, y + 0.96, 'stone', {}, 'stone'); }
+  }
+}
+
 /** The stair set back between two curved balconies: `x` = left end, stair left, stair right, right end in photo metres; `win` rows of windows instead of glass. */
 type Stair = {e: number; x: [number, number, number, number]; o?: number; k?: number; mid?: number; top: number; glassTop?: number; win?: number[]; wins?: number[]};
 function place(b: BuildingTools, o: P2, id: string, look: Look, walls: Block['walls'], x: Partial<Block> & {stairs?: Stair[]} = {}) {
-  const ring = local(id, o), notches = [...(x.notches ?? [])], {rows, band} = look, step = rows[2][0] - rows[1][0], H = x.H ?? look.H, done: (() => void)[] = [];
+  const all0 = local(id, o), bw = BOWS[id], ring = bw ? [...all0.slice(0, bw[0] + 1), ...set(all0[bw[0]], all0[bw[1]]), ...all0.slice(bw[1])] : all0, notches = [...(x.notches ?? [])], {rows, band} = look, step = rows[2][0] - rows[1][0], H = x.H ?? look.H, done: (() => void)[] = [];
   for (const s of x.stairs ?? []) {
     const {G, L, F, at} = edgeFrame(ring, s.e), w = walls[s.e], mid = w.mid ?? L / 2, X = (t: number) => (t - (w.o ?? 0.5) - mid) * (w.k ?? 1) + mid, [t0, t1, t2, t3] = s.x.map(X), D = 1.9;
     const over = notches.filter(n => n.e === s.e).map(n => n.y[0]), cap = Math.min(H, ...over); notches.push(all(s.e, D, [-9, cap], [t0, t3]));
@@ -57,7 +70,7 @@ function place(b: BuildingTools, o: P2, id: string, look: Look, walls: Block['wa
     const q = (t: number) => (t - mid) / (w.k ?? 1) + mid + (w.o ?? 0.5), rs = rows.map((_, r) => r).filter(r => r && rows[r][1] < cap).join('');
     walls = {...walls, [s.e]: {...w, items: [...w.items, ...([[t0 + 0.2, t1 - 0.1], [t2 + 0.1, t3 - 0.2]] as Range[]).filter(([p, r]) => r - p > 0.7).map(([p, r]): Item => [q(p), q(r), rs, 'f'])]}};
   }
-  outlineBlock(b, {name: id, ring, walls, ...x, notches}, look); for (const f of done) f();
+  outlineBlock(b, {name: id, ring, walls, ...x, notches}, look); for (const f of done) f(); if (bw) bowBalconies(b, o, id, look);
 }
 
 export function buildBolstraat1986West(tools: BuildingTools) {
@@ -75,8 +88,8 @@ export function buildBolstraat1986West(tools: BuildingTools) {
     {party: [0, 4], stairs: [{e: 5, x: [2.9, 4.7, 6.8, 8.7], top: 16.4}], notches: [all(5, 2.6, [15.5, 99], [4.2, 6.3])]});
   place(b, o, '126009', SIX, {1: {k: 0.98, items: [[1.4, 4.4, '01234', 'b'], [11.6, 14.3, '01234', 'b'], [1.4, 2.8, '5', 'p'], [3.4, 4.3, '5', 'p'], [4.8, 6, '5', 'p'], [10, 11.2, '5', 'p'], [12.7, 13.8, '5', 'p']]}},
     {party: [0, 2], stairs: [{e: 1, x: [5.2, 6.95, 9, 11], top: 17.4, glassTop: 10, win: [3, 4]}], notches: [all(1, 2.6, [15.5, 99], [6.4, 8.5])]});
-  place(b, o, '140430', SIX, {1: {k: 0.98, items: [[1.3, 2.8, '12345', 'p'], [3.9, 5.1, '012345', 'p'], [5.8, 7.1, '12345', 'p'], [8.9, 10.4, '1234', 'p'], [11, 12.5, '1234', 'p'], [1.3, 3.2, '', 'D'], [6.4, 7.8, '', 'X'], [8.7, 10.1, '', 'X'], [10.9, 12.5, '', 'X']]}},
-    {party: [0, 8], notches: [all(1, 3, [15.8, 99], [9, 99])]});
+  place(b, o, '140430', SIX, {1: {k: 0.98, items: [[1.3, 2.8, '12345', 'p'], [3.9, 5.1, '012345', 'p'], [5.8, 7.1, '12345', 'p'], [8.9, 10.4, '1234', 'p'], [11, 12.5, '1234', 'p'], [1.3, 3.2, '', 'D'], [6.4, 7.8, '', 'X'], [8.7, 10.1, '', 'X'], [10.9, 12.5, '', 'X']]}, 4: {k: 1, items: [[0.8, 4.7, '012345', 'f']]}},
+    {party: [0, 7], notches: [all(1, 3, [15.8, 99], [9, 99])]});
 }
 export function buildBolstraat1986Noord(tools: BuildingTools) {
   const b = up(tools, -0.31, -0.49), o: P2 = [-2726.777, -1763.056];
@@ -93,7 +106,7 @@ export function buildBolstraat1986Oost(tools: BuildingTools) {
   place(b, o, '130758', FOUR, {5: {k: 1, items: [[0.9, 3.7, '0123', 'b'], [10.1, 12.4, '0123', 'b'], ...top(1.2, 10.3)]}}, {party: [0, 4], notches: [all(5, 2.2, TOP)], stairs: [{e: 5, x: [4.2, 5.5, 7.9, 9.7], top: 14.85}]});
   place(b, o, '145027', FOUR, {7: {k: 1, items: [[1, 3.2, '0123', 'b'], [10.1, 12.8, '0123', 'b'], [13.7, 14.5, '0123', 'n'], ...top(1.2, 10.3)]}}, {party: [0, 6], notches: [all(7, 2.2, TOP)], stairs: [{e: 7, x: [4.2, 6.1, 8.1, 9.6], top: 14.85}]});
   place(b, o, '072356', FOUR, {7: {k: 1, items: [[0.6, 2.7, '0123', 'b'], [9, 11.6, '0123', 'b'], [12.6, 13.2, '0123', 'n'], ...top(1, 9.5)]}}, {party: [0, 6], notches: [all(7, 2.2, TOP)], stairs: [{e: 7, x: [3.1, 4.8, 6.9, 8.4], top: 14.85}]});
-  place(b, o, '079535', FOUR, {8: {k: 0.98, items: [[1.2, 2.5, '0123', 'p'], [3, 4.3, '0123', 'p'], [6.1, 7, '1234', 'p'], [7.6, 8.5, '1234', 'p'], [9.6, 10.8, '1234', 'p'], [5.3, 6.5, '0', 'p'], [7.5, 8.5, '0', 'p'], [9.2, 11.1, '', 'V'], [11.9, 13.6, '0123', 'b']]}}, {party: [1, 9], notches: [all(8, 2.2, TOP, [0, 4.1]), all(8, 2.2, TOP, [11, 99])]});
+  place(b, o, '079535', FOUR, {4: {k: 1, items: [[0.8, 4.7, '0123', 'f'], [1.2, 4.3, '4', 'b']]}, 7: {k: 0.98, items: [[1.2, 2.5, '0123', 'p'], [3, 4.3, '0123', 'p'], [6.1, 7, '1234', 'p'], [7.6, 8.5, '1234', 'p'], [9.6, 10.8, '1234', 'p'], [5.3, 6.5, '0', 'p'], [7.5, 8.5, '0', 'p'], [9.2, 11.1, '', 'V'], [11.9, 13.6, '0123', 'b']]}}, {party: [1, 8], notches: [all(7, 2.2, TOP, [0, 4.1]), all(7, 2.2, TOP, [11, 99])]});
 }
 export function buildBolstraat1986Zuid(tools: BuildingTools) {
   const b = up(tools, -0.39, -0.59), o: P2 = [-2738.926, -1826.025], l: Look = {...FOUR, H: 13};
