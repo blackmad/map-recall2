@@ -3,6 +3,57 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Old rows, sheds and workshops as they really look",
+      "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have. The smaller rows of homes from before the war were read the same way: their own brick, with bay windows and balconies where the photo has them.",
+      "where": [
+        4.945777,
+        52.385505
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-prewar-row-before.jpg",
+          "alt": "A row of homes in red brick with flat fronts",
+          "caption": "Zuid — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-prewar-row-after.jpg",
+          "alt": "The same row in yellow-brown brick with bay windows",
+          "caption": "Zuid — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-red-works-before.jpg",
+          "alt": "A tall grey metal hall with painted-on office bands",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-red-works-after.jpg",
+          "alt": "The same building in red brick with four floors of windows",
+          "caption": "Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-blue-hall-before.jpg",
+          "alt": "A long hall in grey metal",
+          "caption": "Westpoort — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-blue-hall-after.jpg",
+          "alt": "The same hall in blue metal",
+          "caption": "Westpoort — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-yellow-hall-before.jpg",
+          "alt": "A low hall in white metal",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-yellow-hall-after.jpg",
+          "alt": "The same hall in yellow-brown brick",
+          "caption": "Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Road bridges are solid again",
       "text": "For less than a day 119 road bridges stood as thin footbridges: no underside, a double set of railings, and daylight between the roads on them. They are full bridges again when you ride under them.",
       "where": [

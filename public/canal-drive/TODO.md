@@ -1726,11 +1726,14 @@ These older sections were moved verbatim to `TODO-archive-20261217.md`. Check an
 - P2 — Weight and reach
 - P3 — Bets worth a spike, on their own branch
 - Ongoing reliability work
-- **Wall colours still by chance:** offices on sheets 25-40 of each shard (small ones), 160 post-war complexes behind trees, 4,806 sheds and 812
-  works. Same way: `scripts/industrial/front-photos.ts --class=works`, then read. Post-1984 buildings still use the pixel reader's "painted" walls.
+- **Wall colours still by chance:** offices on sheets 25-40 of each shard (small ones), 160 post-war complexes behind trees, the 1,806 smallest sheds and
+  the sheds and works no street shows. Same way: `scripts/industrial/front-photos.ts --class=shed`, then read. Post-1984 buildings still use the pixel
+  reader's "painted" walls.
+- **Shed doors are still by chance:** number, size and colour of the roller doors do not come from the photo (the blue hall at 52.4058,4.8357 has one yellow door
+  and a strip of low windows; the game draws five grey doors).
 - **Hand-made models drawn a shade off:** evertsen-139-143, evertsen-146-150, coppelstock and leijnsen draw olive brown where the photo is red-brown.
 - **Het Veem's windows** are in threes; the photo has small arched ones in pairs, and double stairs with railings at the doors.
 - **Door surrounds** on ordinary houses: 0 of 13 held readings were right, so they need reading by eye (`scripts/look/prewar-fronts.ts` shows how).
 - **Het Veem's windows stand 23 cm proud of the wall** (sticker share 0.863): take it along in the window set-in batch.
-- **1870-1944 rows still diced:** the smaller rows nobody photographed (`prewar-fronts.ts --list=2000`), and which house of a mixed row has the bay.
+- **1870-1944 rows still diced:** 6,906 houses that stand alone in year or height (`prewar-fronts.ts --list=7000`), and which house of a mixed row has the bay.
 - **Read bay windows** are one shape; the photos also show rounded, square and two-storey ones.

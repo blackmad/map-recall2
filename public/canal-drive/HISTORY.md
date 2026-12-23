@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Sheds, workshops and the smaller pre-war rows, read off photographs (2026-12-23)
+
+- **Sheds and workshops (`industrial/officeFronts.ts`, `?officeFronts=0`):** every one of the 5,618 was ribbed metal in a colour drawn by chance, also
+  brick garages and halls that are offices from end to end. The 812 workshops and the 3,000 largest sheds were looked up in the city's panoramas; 2,279 show
+  from a street, 1,897 of those show a wall, and each got one code by eye (`office-fronts.json`, `scripts/industrial/office-fronts.ts`). 260 are brick, 637 have rows of
+  windows and now draw as the office kit does, the rest keep the shed in its own panel colour. A brick shed takes the plain brick cell at 5 m a tile and
+  the wall fit; its doors, plinth and coping stay. This also covers the 34 brick offices read as "hardly a window", which kept windows for want of a cell.
+- **Pre-war rows (`look/prewar-walls.json`, `read-fronts.json`):** every remaining row of two or more houses from 1870-1944 was photographed (2,784). Of
+  45,011 homes 4,090 now have a bay window, 6,148 a balcony, 241 both and 24,403 neither, and 32,768 draw their row's brick. A blind
+  second reading of 100 rows gave another brick for one in five, so the 1,329 rows with anything but plain brown were read twice and the 530 disagreements
+  a third time: 317 changed, mostly yellow that is brown. A blind second reading of 60 halls agreed on brick or panel for all 60, on hall or office for 53 and on the exact shade for 45; the misses are mostly one grey for the next.
+- `paintedFronts.regression.test.ts` allows a read brick where the painted front is switched off: a house beside 0363100012172624 was read as brown brick.
 ## Stair doors read on 2,900 more shops (2026-12-22)
 
 - Reads went from 1,462 to 4,362 shops: every shop with homes above it that a 2025 panorama shows well enough. 3,387 buildings now
