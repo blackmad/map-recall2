@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Houthavens: 38 buildings from photographs, passages open (2026-12-23)
+
+David, riding there: "why no windows? houthavens needs a redo", "I think a cut through?", "there should be a custom building here with a hole".
+
+- **Cause of the blank walls:** these panden were `recipe-large` models whose description held one photographed quay front; the other walls fell
+  back to plain brick. The gate block and the Haparanda had no passage because a recipe cannot say one. They are hand models now, with every wall
+  read from its own panorama strip (`blank-walls-confirmed.json` lists the nine that are plain in the photo too).
+- **Shared kit, `scripts/landmarks/newbuild-kit.ts`:** post-2005 blocks in a few lines: `buildMass` takes any outline with a design per wall and an
+  open passage, `buildRow` a street of houses, items are windows, bays, loggias, balconies, gates and doors, all cut in. It prints `DROPPED` when an
+  opening stands across a seam or past the end of its wall; dropping them silently had cost two buildings a column of windows.
+- **Passages you can ride through:** Houthavenkade under pand 247232 (6.5 m clear, on columns), HAPARANDA through 247438, and the road under the new
+  building on the Houthavenweg (255140, still going up in the 2025 photos, so its heights are estimates).
+- Left out: 092285 and 571467 on Karlskrona-eiland (in scaffolding on every photo). Tools and one config per building: `/mnt/project-files/houthavens`.
+
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's
