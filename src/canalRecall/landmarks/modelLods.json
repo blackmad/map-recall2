@@ -12372,5 +12372,19 @@
    "triangles": 497,
    "cap": 500
   }
+ },
+ "bilderdijkstraat-37": {
+  "sourceHash": "134f98c44a5e2b9b",
+  "buildVersion": 3,
+  "bytes": 89340,
+  "triangles": 5321,
+  "far": true,
+  "lod2": {
+   "sourceHash": "134f98c44a5e2b9b",
+   "buildVersion": 6,
+   "bytes": 14432,
+   "triangles": 593,
+   "cap": 600
+  }
  }
 }

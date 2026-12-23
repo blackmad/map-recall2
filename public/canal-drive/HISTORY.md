@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Bilderdijkstraat 37: twelve old houses over three chains (2026-12-23)
+
+- **One BAG pand, twelve houses of 1902**: 0363100012236605, corner of De Clercqstraat. `bilderdijkstraat-37-builder.ts` lists each house as data
+  (windows, balcony axis, gable or dormer, how far its floors lie below the others) over one grey fascia. About 21,000 triangles.
+- **Decathlon instead of Casa** at number 49, by Decathlon's own store page; the photos of July 2025 still show Casa, closed. Its sign is inferred.
+- **A chain's other windows lost its trade**: the bays without the sign had the chain's word blanked, and the room is chosen by that word, so a sports
+  shop showed dresses. `blankChain` keeps the word as `shop` for the room only. 82 chains depend on their word; 17 hand-made buildings had it.
+- **The sign and door go to a bay that may have a door** (`door: false` bays come last), not simply to the widest window.
+- `old-row-kit.ts` holds the boxes, iron balconies and arched windows shared with Overtoom 120.
+- Inferred: the courtyard side.
+
 ## Overtoom 120: Hotel Abba over a supermarket, and two old houses (2026-12-23)
 
 - **One BAG pand, three buildings**: 0363100012089314 (BAG year 1927) holds the hotel, the old house on its left and a house on the street behind,

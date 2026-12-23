@@ -110,13 +110,13 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
     if (best) { e.pieces = [{ key: best.key, u: best.u, s0: 0, s1: bayLengthM(e.bay) }]; changed = true; }
     }
   }
-  // One sign per business: the bay piece nearest its point (the pand's own business) or the longest piece (a unit)
-  // carries the word, logo and door; its other pieces are its windows.
+  // One sign per business: the bay piece nearest its point (the pand's own business) or the longest piece (a unit;
+  // one that may have a door goes first) carries the word, logo and door; its other pieces are its windows.
   const signOf = new Map<string, { k: number; j: number; d: number }>();
   for (const { bay, k, pieces } of plan) pieces.forEach((p, j) => {
     if (p.key === 'vacant' || p.key === 'legacy') return;
     const m = pointOnBay(bay, (p.s0 + p.s1) / 2);
-    const d = p.key === 'own' && front ? Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6) : -(p.s1 - p.s0);
+    const d = p.key === 'own' && front ? Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6) : -(p.s1 - p.s0) + (bay.door === false ? 1000 : 0);
     const best = signOf.get(p.key);
     if (!best || d < best.d) signOf.set(p.key, { k, j, d });
   });

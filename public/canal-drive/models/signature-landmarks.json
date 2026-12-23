@@ -346462,6 +346462,235 @@
         "triangles": 497,
         "cap": 500
       }
+    },
+    "bilderdijkstraat-37": {
+      "id": "bilderdijkstraat-37",
+      "name": "Bilderdijkstraat 37",
+      "modelUrl": "./models/bilderdijkstraat-37.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012236605"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87084123,
+          52.37059203
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 66,
+        "widthMetres": 43
+      },
+      "surveyed": {
+        "anchor": [
+          4.87084123,
+          52.37059203
+        ],
+        "northOffsetDegrees": -0.403,
+        "source": "Vertex average of the BAG 0363100012236605 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.5 m NAP (scripts/landmarks/bilderdijkstraat-37-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/bilderdijkstraat-37-inventory.json. North offset -0.40: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.6,
+      "bagYear": 1902,
+      "materialOverrides": {
+        "brick": "#74594c",
+        "stone": "#e8e7e1",
+        "greyBrick": "#5b646b",
+        "copper": "#454e5c",
+        "slate": "#2d3135",
+        "gold": "#b39b63",
+        "concrete": "#9aa3a8",
+        "blue": "#4d7391",
+        "ochre": "#a5804f",
+        "pink": "#8a9394",
+        "frame": "#e8e7e1",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "Bilderdijkstraat 37 (1902)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012236605",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): twelve old brick houses with iron balconies, hoisting gables and mansards over one grey shop fascia; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.87107659,
+              52.37073789
+            ],
+            [
+              4.87107751,
+              52.37076159
+            ],
+            [
+              4.87101672,
+              52.37076559
+            ],
+            [
+              4.87092321,
+              52.37077174
+            ],
+            [
+              4.87082652,
+              52.3709307
+            ],
+            [
+              4.87066971,
+              52.37089494
+            ],
+            [
+              4.87064816,
+              52.3708793
+            ],
+            [
+              4.87062541,
+              52.37075006
+            ],
+            [
+              4.87062311,
+              52.37073199
+            ],
+            [
+              4.87062096,
+              52.37071391
+            ],
+            [
+              4.87061898,
+              52.37069582
+            ],
+            [
+              4.87061716,
+              52.37067772
+            ],
+            [
+              4.8706155,
+              52.37065962
+            ],
+            [
+              4.87061401,
+              52.37064151
+            ],
+            [
+              4.87060982,
+              52.37057267
+            ],
+            [
+              4.87060798,
+              52.37050379
+            ],
+            [
+              4.87060851,
+              52.3704349
+            ],
+            [
+              4.87060953,
+              52.37040358
+            ],
+            [
+              4.87061102,
+              52.37037228
+            ],
+            [
+              4.87061301,
+              52.37034099
+            ],
+            [
+              4.8708549,
+              52.37034825
+            ],
+            [
+              4.87104003,
+              52.37035692
+            ],
+            [
+              4.87103845,
+              52.37036955
+            ],
+            [
+              4.87109341,
+              52.37037166
+            ],
+            [
+              4.87122886,
+              52.37037684
+            ],
+            [
+              4.87123068,
+              52.37037691
+            ],
+            [
+              4.87123121,
+              52.37055148
+            ],
+            [
+              4.87110617,
+              52.37055327
+            ],
+            [
+              4.87110826,
+              52.3706074
+            ],
+            [
+              4.87107156,
+              52.37060792
+            ],
+            [
+              4.87107659,
+              52.37073789
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -17.228252410888672,
+          -0.30000001192092896,
+          -38.13092041015625
+        ],
+        "max": [
+          26.52899932861328,
+          16.6299991607666,
+          27.825557708740234
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87084123,
+          52.37059203
+        ],
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 89.59699999999998,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 65.95647811889648,
+        "heightMetres": 16.92999917268753,
+        "depthMetres": 43.75725173950195,
+        "depthCoverage": 1.0176105055698128
+      },
+      "triangles": 21403,
+      "bytes": 273744,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "134f98c44a5e2b9b",
+        "buildVersion": 3,
+        "bytes": 89340,
+        "triangles": 5321,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "134f98c44a5e2b9b",
+        "buildVersion": 6,
+        "bytes": 14432,
+        "triangles": 593,
+        "cap": 600
+      }
     }
   }
 }

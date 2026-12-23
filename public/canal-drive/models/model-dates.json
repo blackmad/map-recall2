@@ -1001,6 +1001,21 @@
       "version": "b3bac9967a757b14",
       "dateSource": "asset-update"
     },
+    "bilderdijkstraat-37": {
+      "updatedAt": "2026-12-23T00:22:16.016Z",
+      "version": "134f98c44a5e2b9b",
+      "dateSource": "asset-update"
+    },
+    "bilderdijkstraat-37.lod1": {
+      "updatedAt": "2026-12-23T00:13:06.952Z",
+      "version": "23e007aff40b3922",
+      "dateSource": "asset-update"
+    },
+    "bilderdijkstraat-37.lod2": {
+      "updatedAt": "2026-12-23T00:13:08.656Z",
+      "version": "03f34052afa31bba",
+      "dateSource": "asset-update"
+    },
     "binnen-bantammerstraat-3-27": {
       "updatedAt": "2026-12-18T00:00:22.625Z",
       "version": "532a556ebbff7aa0",
@@ -9737,8 +9752,8 @@
       "dateSource": "asset-update"
     },
     "overtoom-120.lod1": {
-      "updatedAt": "2026-12-22T23:47:07.800Z",
-      "version": "835b58b2c3b34a68",
+      "updatedAt": "2026-12-22T23:53:41.416Z",
+      "version": "b17fd1e86022d9fe",
       "dateSource": "asset-update"
     },
     "overtoom-120.lod2": {

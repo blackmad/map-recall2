@@ -2,6 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {band, face, flushFaces, geom, opening, planFrame, resetFaces, strut, sub, wall, type Col, type Face, type FR, type P2} from './modern-front-kit';
 import {archBand, awning, ledgeStrip, poly, slab} from './nearbar-kit';
 import {faceRetailBay} from './hand-block-kit';
+import {at, box, ironBalcony} from './old-row-kit';
 import {storeSign, type Decal} from './store-sign-kit';
 
 /**
@@ -17,12 +18,6 @@ const {fr, capUp, capDown} = planFrame([0, 0], [1, 0], [0, -1]);
 const FRONT = fr([-11.589, -40.633], [21.045, -27.953]), X0 = 6.15, L = FRONT.len;
 const WHITE: Col = 'stone', OAK: Col = 'ochre', pane = {depth: 0.17, edge: 0.09, frame: WHITE};
 const TL: [number, number] = [7.1, 9.9], TR: [number, number] = [31.65, 34.45], TOP = 17.65, TOWER = 20, STEP = 12.9;
-const at = (F: FR, t: number, o: number): P2 => [F.f.origin[0] + F.f.tangent[0] * t + F.f.n[0] * o, -(F.f.origin[1] + F.f.tangent[1] * t + F.f.n[1] * o)];
-/** A box before (or behind) the wall: from t0 to t1, from o0 to o1 off it. */
-function box(b: BuildingTools, F: FR, t0: number, t1: number, o0: number, o1: number, y0: number, y1: number, c: Col, top: Col = c, under: Col = c) {
-  const p = [at(F, t0, o1), at(F, t1, o1), at(F, t1, o0), at(F, t0, o0)];
-  p.forEach((q, i) => wall(b, fr(q, p[(i + 1) % 4]), y0, y1, c)); capUp(b, p, y1, top); capDown(b, p, y0, under);
-}
 
 /** Sash windows side by side: `n` lights, the meeting rail over the middle, a green sill. */
 const sashes = (b: BuildingTools, F: Face, t: number, y: number, n: number, w = n * 1.02, h = 1.7) => { opening(b, F, t, y, w, h, {...pane, cols: n, bar: 0.15, bars: [h * 0.56]}); slab(b, F.f, t, y - 0.09, w + 0.08, 0.09, 0.07, 'green'); };
@@ -83,12 +78,6 @@ function ground(b: BuildingTools, decal: Decal) {
 /** A tall window of the 1880s: two lights under a small top light, white head stone. */
 function old(b: BuildingTools, F: Face, t: number, y: number, h: number, w = 1.14, doors = false) {
   opening(b, F, t, y, w, h, {...pane, ...(doors ? {cols: 2, bar: 0.14} : {}), bars: [h * 0.7]}); slab(b, F.f, t, y - 0.1, w + 0.16, 0.1, 0.09, WHITE); slab(b, F.f, t, y + h + 0.02, w + 0.14, 0.13, 0.07, WHITE); slab(b, F.f, t, y + h + 0.02, 0.2, 0.36, 0.1, WHITE);
-}
-/** An iron balcony on two stone brackets. */
-function ironBalcony(b: BuildingTools, F: FR, t: number, y: number, w = 1.9) {
-  box(b, F, t - w / 2, t + w / 2, 0, 0.75, y - 0.16, y, WHITE); for (const s of [-1, 1]) slab(b, F.f, t + s * (w / 2 - 0.2), y - 0.7, 0.16, 0.54, 0.4, WHITE);
-  const R = sub(F, t - w / 2, w, 0.7), n = 12; for (const r of [0.08, 0.5, 0.88]) ledgeStrip(b, R.f, w / 2, y + r, w, 0.035, 0.035, 'slate'); for (let k = 0; k <= n; k++) ledgeStrip(b, R.f, 0.02 + (w - 0.04) * k / n, y + 0.02, 0.025, 0.88, 0.025, 'slate');
-  for (const s of [-1, 1]) for (const r of [0.08, 0.88]) slab(b, F.f, t + s * (w / 2 - 0.02), y + r, 0.035, 0.035, 0.7, 'slate');
 }
 function oldHouse(b: BuildingTools) {
   const A = sub(FRONT, 0, X0), F = face(A, 1.95, 12.1, 'red'), G = face(A, -0.3, 1.95, 'concrete'), x = [1.42, 3.32, 5.15];
