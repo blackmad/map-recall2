@@ -105,6 +105,8 @@ export interface AuditInput {
   dtm: (x: number, y: number) => number;
   windows?: readonly Window[];
   openRings?: readonly OpenRing[];
+  /** Does a surface of another cell cover (x, y)? That cell draws it whole, so nothing of this one there is no crack. */
+  neighbour?(x: number, y: number): boolean;
   resM?: number;
   /** Skip the T-junction pass (it is the slowest). */
   noTJunctions?: boolean;
@@ -257,6 +259,7 @@ export function auditCell(input: AuditInput): CellAudit {
         for (let li = 0; li < rasterLayers.length; li++) {
           if (buf_ok(bufs[li][o])) { covered = true; if (li < nSurface) present.push(li); if (RAISED.has(rasterLayers[li].layer)) raised = true; }
         }
+        if (!covered && input.neighbour?.(px, py)) continue;
         if (!covered) { record(narrow[o] ? 'crack' : 'void', 'none', px, py, sample); continue; }
         // Poke and z-fight: every pair of surface layers at the sample.
         let flagged = false, top = NaN, street = -Infinity;

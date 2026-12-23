@@ -76,7 +76,9 @@ async function feedbackPlaces(store: GroundStore): Promise<void> {
   for (const s of FEEDBACK_GROUND_SPOTS) { const [x, y] = toLocal(s.lng, s.lat), k = store.cellAt(x, y); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(s); }
   for (const [key, spots] of [...byCell].sort((a, b) => a[0].localeCompare(b[0]))) {
     const input = await store.cellInput(key, 0), cell = buildCell(input);
-    const audit = auditCell({ cell, dtm: store.surface.relief, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: s.r }; }), noTJunctions: true });
+    // The next square's parks reach over the border and are drawn whole: the Spaarndammerbuurt's is 8,200 m2 of one (2026-12-22).
+    const next = input.osmAround.flatMap(o => o.areas).map(a => a.rings.map(r => r.map(p => toLocal(p[0], p[1]))));
+    const audit = auditCell({ cell, neighbour: (x, y) => next.some(([outer, ...holes]) => pointInRing(outer, x, y) && !holes.some(h => pointInRing(h, x, y))), dtm: store.surface.relief, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: s.r }; }), noTJunctions: true });
     for (const s of spots) {
       const d = audit.windows[s.id].d, cap = s.shardM2 * SLACK;
       const line = `${s.id} [${s.notes.join(' ')}]: shard ${d.shardM2.toFixed(0)} m2 within ${s.r} m (poke ${d.pokeM2.toFixed(0)}, > 5 cm ${d.pokeSevereM2.toFixed(0)}, z-fight ${d.zfightM2.toFixed(0)}, crack ${d.crackM2.toFixed(0)}, float ${d.floatM2.toFixed(0)}, thin ${d.thinM2.toFixed(0)})`;

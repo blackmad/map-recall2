@@ -21,6 +21,8 @@ Both rewrite roads-v1/cells-v3. The order after any rebuild of those cells is `b
   only within 350 m of the rider. 1,944 polygons, 1.38 km2, reached over 50 m into another cell and left sky there while their own cell was far.
   `overhangs.ts` cuts them on the borders; bridge decks stay whole. A part is marked `p: 1` and keeps the flush verdict of the whole verge: judged
   alone, parts in 53 cells got another verdict and 1.7 km of kerb would have gone.
+  The spot audit reads one cell: footpaths cut into the Spaarndammerbuurt's cell split a void that the next cell's park covers, and 118 m2 read as cracks.
+  It now leaves out what a neighbour's area draws (`groundAudit.ts` `neighbour`). The Korte Prinsengracht kerb pin proves itself 130 m further up the quay.
 
 ## Small broken road pieces, second round: bridge ramps, streets under high bridges (2026-12-22)
 
