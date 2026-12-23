@@ -14,7 +14,7 @@ test('a row on the paving, and one the survey puts well into the road, stay', ()
   assert.equal(rowShift([{ x: 0, y: 2 }], u, road), 0);
   assert.equal(rowShift([{ x: 0, y: -6 }], u, road), 0);
 });
-test('a plate the row cannot take along moves on its own (Karel du Jardinstraat, two strips either side of a cycle path)', () => {
+test('a plate the row cannot take along moves on its own (Ruysdaelstraat, two strips either side of a cycle path)', () => {
   const path = (x: number, y: number) => (x < 1 ? y < 0 || y > 1.9 : y < 1.4); // the second plate's paving starts where the first one's ends
   const shifts = plateShifts([{ x: 0, y: 0.9 }, { x: 2, y: 0.9 }], u, path);
   assert.deepEqual(shifts[0], { shift: 0, own: false });

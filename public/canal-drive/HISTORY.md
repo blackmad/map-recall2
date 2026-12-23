@@ -12,7 +12,7 @@
 - **Containers in the road (b82e5627, De Tabakshoek):** the register gives a point, and 2,045 of 14,149 containers had a corner of
   their plate over a carriageway, bay or cycle path. `scripts/street-furniture/off-road.ts` moves each row sideways off it, at most
   2 m (3 m for one alone), and turns it along its kerb where that helps: 352 are left. Run it once after a new publish.
-- **"this probably doesn't look like this" (3307ab81, Weteringcircuit):** a kiosk drawn as a brick house. About 2,000 small huts that
+- **"this probably doesn't look like this" (3307ab81, Ferdinand Bolstraat):** a kiosk drawn as a brick house. About 2,000 small huts that
   stand alone by a street are painted boxes with a pale flat roof that sticks out and one door (`utilityKiosk.ts`, on by default,
   `?utilityKiosk=0`). Their paint is a guess from a few street photos; posters are not drawn.
 - **A brown block before a house (d4525726):** a bench drawn as one lump; it has a seat, a back and legs.

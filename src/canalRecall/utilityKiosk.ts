@@ -5,7 +5,7 @@
  * lost to the shed rule) and the generic facade then gave it house windows.
  *
  * Such a pand draws as the street photos show them: a painted sheet-steel box, a pale flat roof that sticks out, one
- * door, no window grid. On by default since 2026-12-23 (feedback 3307ab81, the kiosk with posters on the Weteringcircuit
+ * door, no window grid. On by default since 2026-12-23 (feedback 3307ab81, the kiosk with posters on the Ferdinand Bolstraat
  * drawn as a brick house); `?utilityKiosk=0` (env UTILITY_KIOSK=0; forwarded to the building worker): as before.
  */
 import type { FlatTri } from './facadeExtraCore.js';
@@ -82,7 +82,7 @@ export function kioskIds(features: readonly KioskFeature[], context: readonly Ki
   return out;
 }
 
-/** What the street photos show: sheet steel or boards in dark green, greys and an off-white (Weteringcircuit 3307ab81, Beukenplein, Nieuwmarkt). */
+/** What the street photos show: sheet steel or boards in dark green, greys and an off-white (Ferdinand Bolstraat 3307ab81, Beukenplein, Nieuwmarkt). */
 export const KIOSK_PAINTS = ['#3f4a43', '#7f8583', '#c9c7bd', '#4b5254', '#3f4a43', '#9a9c94'] as const;
 export const KIOSK_LID_HEX = '#d3d1c8', KIOSK_ROOF_HEX = '#6d6f6d';
 /** The tallest a kiosk stands under its lid, metres; a laser height over it is a tree or a mast. */

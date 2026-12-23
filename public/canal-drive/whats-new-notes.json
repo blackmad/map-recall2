@@ -3,6 +3,89 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Doors on the street, kiosks as kiosks, walls that hold still",
+      "text": "Fixed after this morning's ride. Front doors stand on the pavement: blocks no longer hang above it, and every door has a stone step. About 2,000 kiosks and small huts along the streets are painted boxes with a flat roof, not little brick houses. More than 1,600 rubbish containers stand on the pavement instead of half in the road. Benches before a house have legs. And walls and window frames flicker far less as you ride past.",
+      "where": [
+        4.89017,
+        52.3551
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-kiosk-bolstraat-before.jpg",
+          "alt": "A small brick house with a red door between the trees",
+          "caption": "Ferdinand Bolstraat — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.3,
+              0.26,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-kiosk-bolstraat-after.jpg",
+          "alt": "A grey kiosk with a pale flat roof",
+          "caption": "Ferdinand Bolstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-door-weteringschans-before.jpg",
+          "alt": "A door that hangs half a metre above the pavement",
+          "caption": "Weteringschans — Before",
+          "guard": {
+            "target": [
+              0.08,
+              0.25,
+              0.6,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-door-weteringschans-after.jpg",
+          "alt": "The same door on the pavement with a stone step",
+          "caption": "Weteringschans — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-containers-tabakshoek-before.jpg",
+          "alt": "Two containers, each half over the cycle path",
+          "caption": "Ruysdaelstraat — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.42,
+              0.36,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-containers-tabakshoek-after.jpg",
+          "alt": "The containers in line on the pavement by the shop",
+          "caption": "Ruysdaelstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-bench-before.jpg",
+          "alt": "A solid brown block beside a door",
+          "caption": "A house with a bench — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.52,
+              0.17,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bench-after.jpg",
+          "alt": "A bench with a seat, a back and legs",
+          "caption": "A house with a bench — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Every street's own brick colour",
       "text": "Brick roads, parking bays and pavements across the city have the colour they have on the street photos: grey, brown or red. The colour came from the aerial photo before, which left some streets half red and half grey and drew the parking bays on IJburg far too red.",
       "where": [
@@ -8469,7 +8552,7 @@
         {
           "src": "whats-new/2026-12-22-ah-karel-du-jardin-before.jpg",
           "alt": "Albert Heijn shopfront with an empty grey room and two blue stickers behind the glass",
-          "caption": "Karel du Jardinstraat — Before",
+          "caption": "Ruysdaelstraat — Before",
           "guard": {
             "after": "whats-new/2026-12-22-ah-karel-du-jardin-after.jpg",
             "target": [
@@ -8483,7 +8566,7 @@
         {
           "src": "whats-new/2026-12-22-ah-karel-du-jardin-after.jpg",
           "alt": "The same shopfront with lit shelves of groceries and a fruit counter behind the glass",
-          "caption": "Karel du Jardinstraat — After"
+          "caption": "Ruysdaelstraat — After"
         }
       ]
     },
