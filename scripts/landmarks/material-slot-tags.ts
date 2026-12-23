@@ -1409,6 +1409,18 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Round 2, same lane: landmarks still on the default palette stone #cfc2a6 (city stone rule draws it #cfc5ae, ~0.85 of
   // white). Measured only where a rectified front gave an agreeing reading in at least two crops (artifacts/landmark-tone/r2/,
   // tools/lref.cjs: per-channel sample / white member x #ece8dc).
+  'amstel-hotel': {
+    brick: {slot: 'brick', why: 'the red-brown brick of all four sides (b_20241204_1003_Track13_Sphere_00143, TMX7316010203-001984_pano_0000_000362)'},
+    ochre: {slot: 'brick', why: 'the yellow brick of the piers, columns and bands, same panoramas'},
+    stone: {slot: 'stone', why: 'the cream stone and render of the window frames, frieze and cornices, same panoramas'},
+    concrete: {slot: 'stone', why: 'the weathered grey stone of the plinth, string course, terrace and steps'},
+    bronze: {slot: 'paint', why: 'the dark iron balconies and railings'},
+    green: {slot: 'paint', why: 'the grey-green painted iron porch (b_20241204_1003_Track14_Sphere_00019)'},
+    pink: {slot: 'stucco', why: 'palette name only: the cream render of the river terrace and the glass lounge (TMX7316010203-001984_pano_0000_000358)'},
+    copper: {slot: 'paint', why: 'the green roof crests, the ribs of the glass roof and the plants'},
+    gold: {slot: 'paint', why: 'the gilded name on the frieze'},
+    red: {slot: 'paint', why: 'the city arms on the middle roof'},
+  },
   'arti-et-amicitiae': {
     greyBrick: {slot: 'brick', why: 'the dark brown brick of Kalverstraat 140 (recording_2025-06-30_05-16-46_01298, TMX7316010203-002628_pano_0000_000188)'},
     ochre: {slot: 'brick', why: 'yellow brick bands of Kalverstraat 138'},

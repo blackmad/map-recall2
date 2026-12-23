@@ -7322,13 +7322,30 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -90,
+    "materialOverrides": {
+      "brick": "#7a5146",
+      "ochre": "#b79a68",
+      "stone": "#d3c6a4",
+      "concrete": "#8f8a7c",
+      "bronze": "#3b403c",
+      "green": "#7c8279",
+      "frame": "#4a2a24",
+      "pink": "#ddd8c4",
+      "copper": "#5f7469",
+      "slate": "#5a6068",
+      "glass": "#3c4a50",
+      "white": "#dfddd0",
+      "gold": "#d8a83a",
+      "red": "#a8322c",
+      "canopyGlass": "#7f979b"
+    },
     "attribution": {
       "title": "Amstel Hotel",
       "author": "Map Recall",
       "sourceUrl": "https://www.amstelhotel.com/history/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly architecture calibrated to the current canonical PDOK parent and large AHN5/3DBAG roof levels. Principal mansard roofs25.3–27.1m, end pavilions28.35m and central pavilion29.54m retain low3.5m terrace and8.5–11.5m river conservatory. Primary hotel/Intercontinental photos guide original masonry/window/dormer rhythm and simplified corner lion sculptures. Ornament and turrets approximate from photographs; no imported mesh or texture and no neighboring suppression."
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). All four sides drawn from straightened Gemeente Amsterdam panoramas (CC BY 4.0): red-brown brick with cream stone frames, yellow brick columns, iron balconies, the entrance porch, the river terrace and its glass lounge. The lions, capitals and city arms are simplified."
     },
     "bagYear": 1867
   },

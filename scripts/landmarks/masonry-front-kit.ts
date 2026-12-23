@@ -13,18 +13,18 @@ export type P2 = [number, number];
 type P3 = [number, number, number];
 
 /** An opening: `rise` is the height of its arch (0 flat, w/2 round), `y1` the crown. */
-export interface Hole {t: number; w: number; y0: number; y1: number; rise?: number}
+export interface Hole {t: number; w: number; y0: number; y1: number; rise?: number; /** Straight pieces in the arch, for a building with very many of them. */ seg?: number}
 
 const ARC = 10;
 /** Points of a hole's arch from left spring to right spring, grown outward by `g`. */
-function archLine(h: Hole, g = 0, seg = ARC): P2[] {
+function archLine(h: Hole, g = 0, seg = h.seg ?? ARC): P2[] {
   const rise = h.rise ?? 0, w = h.w / 2;
   if (rise < 1e-3) return [[h.t - w - g, h.y1 + g], [h.t + w + g, h.y1 + g]];
   const r = (w * w + rise * rise) / (2 * rise), cy = h.y1 - r, half = rise >= w - 1e-6 ? Math.PI / 2 : Math.asin(Math.min(1, w / r));
   return Array.from({length: seg + 1}, (_, k) => { const a = -half + 2 * half * k / seg; return [h.t + (r + g) * Math.sin(a), cy + (r + g) * Math.cos(a)] as P2; });
 }
 /** Outline of a hole, counter-clockwise from its lower left, grown by `g` at the sides and top. */
-export const outline = (h: Hole, g = 0, seg = ARC): P2[] => [[h.t - h.w / 2 - g, h.y0], [h.t + h.w / 2 + g, h.y0], ...archLine(h, g, seg).reverse()];
+export const outline = (h: Hole, g = 0, seg = h.seg ?? ARC): P2[] => [[h.t - h.w / 2 - g, h.y0], [h.t + h.w / 2 + g, h.y0], ...archLine(h, g, seg).reverse()];
 export const round = (t: number, w: number, y0: number, y1: number): Hole => ({t, w, y0, y1, rise: w / 2});
 export const rect = (t0: number, t1: number, y0: number, y1: number): P2[] => [[t0, y0], [t1, y0], [t1, y1], [t0, y1]];
 
@@ -85,7 +85,7 @@ export class Front {
   }
   /** Glass at the back of a reveal, its frame, mullions and transoms. */
   glaze(h: Hole, g: Glazing = {}, o = 0) {
-    const {frame = 'dark', glass = 'glass', depth = 0.24, lights = 2, transoms = [], bar = 0.07} = g, z = o - depth, inner: Hole = {t: h.t, w: h.w - 2 * bar, y0: h.y0 + bar, y1: h.y1 - bar, rise: h.rise ? h.rise - (h.rise >= h.w / 2 - 1e-6 ? bar : 0) : 0};
+    const {frame = 'dark', glass = 'glass', depth = 0.24, lights = 2, transoms = [], bar = 0.07} = g, z = o - depth, inner: Hole = {t: h.t, w: h.w - 2 * bar, y0: h.y0 + bar, y1: h.y1 - bar, seg: h.seg, rise: h.rise ? h.rise - (h.rise >= h.w / 2 - 1e-6 ? bar : 0) : 0};
     this.face(outline(h), [], z, glass);
     this.face(outline(h), [outline(inner)], z + 0.06, frame);
     if (g.rail) this.quad([inner.t - inner.w / 2, inner.y0, z + 0.06], [inner.t + inner.w / 2, inner.y0, z + 0.06], [inner.t + inner.w / 2, inner.y0, z], [inner.t - inner.w / 2, inner.y0, z], frame);

@@ -2133,16 +2133,16 @@
   }
  },
  "amstel-hotel": {
-  "sourceHash": "e41dd9b73159c0b8",
+  "sourceHash": "97368883a7a23cd1",
   "buildVersion": 3,
-  "bytes": 120876,
-  "triangles": 7547,
+  "bytes": 257996,
+  "triangles": 19985,
   "far": true,
   "lod2": {
-   "sourceHash": "e41dd9b73159c0b8",
+   "sourceHash": "97368883a7a23cd1",
    "buildVersion": 6,
-   "bytes": 14320,
-   "triangles": 820
+   "bytes": 25484,
+   "triangles": 1500
   }
  },
  "faralda-crane-hotel": {

@@ -15272,20 +15272,20 @@
         "sourceUrl": "https://www.amstelhotel.com/history/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly architecture calibrated to the current canonical PDOK parent and large AHN5/3DBAG roof levels. Principal mansard roofs25.3–27.1m, end pavilions28.35m and central pavilion29.54m retain low3.5m terrace and8.5–11.5m river conservatory. Primary hotel/Intercontinental photos guide original masonry/window/dormer rhythm and simplified corner lion sculptures. Ornament and turrets approximate from photographs; no imported mesh or texture and no neighboring suppression."
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). All four sides drawn from straightened Gemeente Amsterdam panoramas (CC BY 4.0): red-brown brick with cream stone frames, yellow brick columns, iron balconies, the entrance porch, the river terrace and its glass lounge. The lions, capitals and city arms are simplified."
       },
       "bagYear": 1867,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -42.673248291015625,
-          0,
-          -13.260000228881836
+          -42.7400016784668,
+          -7.629394644936838e-07,
+          -17.8799991607666
         ],
         "max": [
-          43.91020965576172,
-          30.649999618530273,
-          17.475553512573242
+          44.040000915527344,
+          30.25,
+          17.65999984741211
         ]
       },
       "placement": {
@@ -15293,32 +15293,49 @@
           4.905142672706717,
           52.35999084096068
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -7.629394644936838e-07,
         "modelRotationDegrees": 163.21486459741868,
         "facadeBearingDegrees": 73.21486459741868,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 86.58345794677734,
-        "heightMetres": 30.649999618530273,
-        "depthMetres": 30.735553741455078,
-        "depthCoverage": 1.0101663724245769
+        "widthMetres": 86.78000259399414,
+        "heightMetres": 30.250000762939464,
+        "depthMetres": 35.53999900817871,
+        "depthCoverage": 1.1680710936937657
       },
-      "triangles": 20724,
-      "bytes": 251284,
+      "triangles": 39836,
+      "bytes": 420724,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e41dd9b73159c0b8",
+        "sourceHash": "97368883a7a23cd1",
         "buildVersion": 3,
-        "bytes": 120876,
-        "triangles": 7547,
+        "bytes": 257996,
+        "triangles": 19985,
         "far": true
       },
       "lod2": {
-        "sourceHash": "e41dd9b73159c0b8",
+        "sourceHash": "97368883a7a23cd1",
         "buildVersion": 6,
-        "bytes": 14320,
-        "triangles": 820
+        "bytes": 25484,
+        "triangles": 1500
+      },
+      "materialOverrides": {
+        "brick": "#7a5146",
+        "ochre": "#b79a68",
+        "stone": "#d3c6a4",
+        "concrete": "#8f8a7c",
+        "bronze": "#3b403c",
+        "green": "#7c8279",
+        "frame": "#4a2a24",
+        "pink": "#ddd8c4",
+        "copper": "#5f7469",
+        "slate": "#5a6068",
+        "glass": "#3c4a50",
+        "white": "#dfddd0",
+        "gold": "#d8a83a",
+        "red": "#a8322c",
+        "canopyGlass": "#7f979b"
       }
     },
     "faralda-crane-hotel": {
