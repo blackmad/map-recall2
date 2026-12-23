@@ -709,6 +709,13 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     ochre: {slot: 'paint', measured: '#f1f1ec', why: 'the white M'},
     paintBlack: {slot: 'paint', measured: '#1f2b57', why: 'the dark blue sign cube and louvre blades'},
   },
+  'mondriaan-tower': {
+    stone: {slot: 'stone', measured: '#b9ac96', why: 'sand-coloured stone slabs (recording_2024-10-08_12-29-10_00236)'},
+    concrete: {slot: 'stone', measured: '#a99d89', why: 'the same stone behind the grid'},
+    slate: {slot: 'paint', measured: '#2f363d', why: 'dark panels over and under the windows'},
+    bronze: {slot: 'paint', measured: '#68737b', why: 'grey steel canopy'},
+    copper: {slot: 'paint', measured: '#b4bcc0', why: 'aluminium bars of the hanging bays and the glass link'},
+  },
   'rembrandt-tower': {
     stone: {slot: 'stone', measured: '#b0aea7', why: 'grey granite, sunlit (recording_2025-06-20_12-01-53_01741)'},
     concrete: {slot: 'stone', measured: '#a3a19b', why: 'the granite behind the grid and the sloping sills'},

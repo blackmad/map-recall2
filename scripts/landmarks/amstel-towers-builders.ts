@@ -2,12 +2,14 @@ import * as T from 'three';
 import type { BuildingTools } from './cultural-builders';
 import specs from './amstel-towers-specs.json';
 import sources from './amstel-towers-footprints.json';
+import {buildMondriaanTower} from './mondriaan-tower-builder';
 import {buildRembrandtTower} from './rembrandt-tower-builder';
 
 /** Three original, native-scale towers: the granite Rembrandt Tower (rembrandt-tower-builder.ts), curved glass
  * corporate complex, and offset glass bays beside a solid central slab. */
 export function buildAmstelTowerLandmark(id: string, _width: number, _depth: number, b: BuildingTools): void {
   if (id === 'rembrandt-tower') return buildRembrandtTower(b);
+  if (id === 'mondriaan-tower') return buildMondriaanTower(b);
   type P = [number, number]; type C = Parameters<BuildingTools['add']>[1];
   const spec = specs.find(s => s.id === id), source = sources.find(s => s.id === id);
   if (!spec || !source) throw new Error(`No Amstel tower source for ${id}`);
@@ -92,25 +94,5 @@ export function buildAmstelTowerLandmark(id: string, _width: number, _depth: num
     part(-3.4, 2.4, 39.5, 47.2, 93.45, 95.0, 'slate');
     b.box(-.5, 4.4, 16.3, 19.2, .27, 4.6, 'white');
     for (const x of [-8.6, 7.6]) b.box(x, 0, 17.8, .26, 4.4, .26, 'frame');
-  } else if (id === 'mondriaan-tower') {
-    // Solid spine with unequal-height volumes and offset transparent bays.
-    office(-100, -14.7, -100, 100, 0, 11.35, 'stone', 3.55);
-    // Three-storey entrance height below the thirty regular office floors.
-    office(-14.7, 28.5, -5.65, 9.3, 0, 11.35, 'stone', 11.0);
-    office(-14.7, -4.7, -5.65, 9.3, 11.35, 92.25, 'stone', 3.5);
-    office(-4.7, 28.5, -5.65, 9.3, 11.35, 117.3, 'stone', 3.5);
-    office(0, 17.0, -14.4, -5.65, 0, 11.35, 'glass', 11.0, 'frame');
-    office(0, 22.0, 9.3, 15.0, 0, 11.35, 'glass', 11.0, 'frame');
-    office(0, 17.0, -14.4, -5.65, 11.35, 106.5, 'glass', 3.5, 'frame');
-    office(0, 22.0, 9.3, 15.0, 11.35, 106.5, 'glass', 3.5, 'frame');
-    // The architect's "crow's nest" is a glass cube near the upper floors.
-    b.box(7.6, 106.5, -8.55, 14.7, 8.0, 6.0, 'glass');
-    for (const x of [.5, 5.2, 10, 14.7]) b.box(x, 106.5, -11.63, .18, 8.1, .12, 'frame');
-    for (const y of [106.5, 110.3, 114.5]) b.box(7.6, y, -11.63, 14.8, .13, .12, 'frame');
-    part(.5, 27.5, -5.6, 9.2, 117.3, 119.0, 'stone');
-    // Equipment measured above the architectural120m headline remains small.
-    b.box(4.7, 119.0, .9, 5.6, 3.3, 4.8, 'slate');
-    b.box(-24.5, 4.0, 8.7, 10.1, .28, 3.7, 'stone');
-    b.sign('MONDRIAAN', -22.0, 5.0, 9.4, .10, 'dark');
   } else throw new Error(`No Amstel tower builder for ${id}`);
 }

@@ -8432,13 +8432,13 @@
       "dateSource": "asset-update"
     },
     "mezrab-veemkade.lod1": {
-      "updatedAt": "2026-12-23T04:08:07.172Z",
-      "version": "c293d504470c62f4",
+      "updatedAt": "2026-12-23T04:22:26.740Z",
+      "version": "45fc1feed5e2f4c1",
       "dateSource": "asset-update"
     },
     "mezrab-veemkade.lod2": {
-      "updatedAt": "2026-12-23T04:08:11.616Z",
-      "version": "05fd79974c0fd3bc",
+      "updatedAt": "2026-12-23T04:22:26.748Z",
+      "version": "398db16711dda5ed",
       "dateSource": "asset-update"
     },
     "micropia-ledenlokalen": {
@@ -8532,8 +8532,8 @@
       "dateSource": "asset-update"
     },
     "mondriaan-tower": {
-      "updatedAt": "2026-12-13T21:30:20.487Z",
-      "version": "daa40a0358a07ced",
+      "updatedAt": "2026-12-23T04:26:30.224Z",
+      "version": "8da44fbd515f40f0",
       "dateSource": "asset-update"
     },
     "mondriaan-tower.lod1": {
@@ -11122,13 +11122,13 @@
       "dateSource": "asset-update"
     },
     "rembrandt-tower.lod1": {
-      "updatedAt": "2026-12-13T22:08:45.814Z",
-      "version": "fc34b0201aa47485",
+      "updatedAt": "2026-12-23T04:22:26.752Z",
+      "version": "c85cd472053edbd8",
       "dateSource": "asset-update"
     },
     "rembrandt-tower.lod2": {
-      "updatedAt": "2026-12-13T22:09:03.875Z",
-      "version": "2483025a7f2a181d",
+      "updatedAt": "2026-12-23T04:22:26.752Z",
+      "version": "444910a32982487d",
       "dateSource": "asset-update"
     },
     "rembrandtmonument": {

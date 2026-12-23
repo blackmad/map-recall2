@@ -1,5 +1,5 @@
 {
-  "toolchain": "4a847eb83fe319b09dda3c0545fb499460ea17790b859ac9984fd82e2b927e85",
+  "toolchain": "e114f4c29a00f8600762444f938a89ef91e0dc874ccb19102b9a1259db0e00f1",
   "models": {
     "abn-amro-hoofdkantoor": "45b3feae1ea8ef02e29c0fc98f379d434b5cde34b0cc79c09324d0ed4701eab5",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -589,7 +589,7 @@
     "moermanskkade-241": "52547a4b020517d4ae94c42e24215114efa9ab174b0ad96fffb2c26c283a88b5",
     "moermanskkade-241b": "ea67e4cf25e41d92011a7d3683761d680f1674c249a232eb781d50c4eb319315",
     "molenwerf-2-10": "8d7dad4422482854a96e2afdd14bcfb1eb8add2e87ee51d73809c441f2f38efc",
-    "mondriaan-tower": "ec907f060892963db20e50148578081b8f6807e775ad5aad85792b61e80f29a2",
+    "mondriaan-tower": "13873df3fcbede3d14554f714c4f9ac2b59ce7af0442588409e8bf1e0a433850",
     "monk-amsterdam": "d0beec4ac1538dedba7f82c995f1bb7d72734ff2f06ca7ceeedc372aa0f74dd9",
     "montelbaanstoren-amsterdam": "d6d3ce0d620e3f9121e5016dad19a8507c32b2f400e704ac639198f23b5d2008",
     "montessorischool-de-eilanden": "998cf1a0fb43c6f4c61ae6938a43d7e84c049c05a5ac75e9310d4498791f46ef",
@@ -766,7 +766,7 @@
     "reinwardt-academie": "cb8730bb9f3164149e417c55685735502e10d89774cc065a187ee058da6ba22c",
     "rem-eiland": "6999f72e1d775e604e3104f3a539ba9ea45fa31310aade1e032718acc4702aab",
     "rembrandt-house": "b9974f10344fda2613e09269c195bc7efa163f40269c96425417527835be41bb",
-    "rembrandt-tower": "3f3568019cf207e970548969275bcf4d00195ab15f599d625d54b26e4035f758",
+    "rembrandt-tower": "da11084c2c29ef9b7a77de8ff442fd137f8c48ffb0bd81f8f2867ff00df3ffe9",
     "rembrandtmonument": "05a0660cbfd5f9bfe8823a1c26e45eb7d316c2df42a247ca1f1f7bd5ec4b506b",
     "remise-koninginneweg": "db6a939fa0564d8f008cf36fa3f89b8b0aa60fd84b91ed025bae2d768b93bde1",
     "renaultgebouw": "d643eed8cbf5c284fb9660fd17a637f1a6eb52de2181f5419472a539990f7d75",

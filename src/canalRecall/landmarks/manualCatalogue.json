@@ -6583,7 +6583,7 @@
         52.34402338555016
       ],
       "northOffsetDegrees": -20.3,
-      "source": "Current BAG 0363100012097541 and exact OSM parent; native +X heading 69.7 degrees, scale 1. Original simplified roof/terrace massing based on 3DBAG/AHN measured envelope and primary architectural references; published architecture heights guide visible crowns rather than copying a third-party mesh."
+      "source": "Plan from BAG 0363100012097541 and AHN (0.5 m surface model); native +X heading 69.7 degrees, scale 1. Storeys, windows and glass bays read from Gemeente Amsterdam panoramas (CC BY 4.0) recording_2025-06-20_12-01-53_01669, _01682, _01691, _01695 and recording_2024-10-08_12-29-10_00178, _00236, _00263."
     },
     "attribution": {
       "title": "Mondriaan Tower",
@@ -6592,6 +6592,17 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction. Exact physical parent scope; separate Blookerhuisje, Rotonda, neighbouring towers and the shared public square retained."
+    },
+    "materialOverrides": {
+      "stone": "#b9ac96",
+      "concrete": "#a99d89",
+      "glass": "#5b7488",
+      "slate": "#2f363d",
+      "white": "#cdd2d3",
+      "dark": "#23272b",
+      "bronze": "#68737b",
+      "canopyGlass": "#9db4bb",
+      "copper": "#b4bcc0"
     }
   },
   {

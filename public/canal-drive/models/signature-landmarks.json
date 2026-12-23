@@ -14263,7 +14263,7 @@
           52.34402338555016
         ],
         "northOffsetDegrees": -20.3,
-        "source": "Current BAG 0363100012097541 and exact OSM parent; native +X heading 69.7 degrees, scale 1. Original simplified roof/terrace massing based on 3DBAG/AHN measured envelope and primary architectural references; published architecture heights guide visible crowns rather than copying a third-party mesh."
+        "source": "Plan from BAG 0363100012097541 and AHN (0.5 m surface model); native +X heading 69.7 degrees, scale 1. Storeys, windows and glass bays read from Gemeente Amsterdam panoramas (CC BY 4.0) recording_2025-06-20_12-01-53_01669, _01682, _01691, _01695 and recording_2024-10-08_12-29-10_00178, _00236, _00263."
       },
       "attribution": {
         "title": "Mondriaan Tower",
@@ -14273,17 +14273,28 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modifications": "Original texture-free low-poly reconstruction. Exact physical parent scope; separate Blookerhuisje, Rotonda, neighbouring towers and the shared public square retained."
       },
+      "materialOverrides": {
+        "stone": "#b9ac96",
+        "concrete": "#a99d89",
+        "glass": "#5b7488",
+        "slate": "#2f363d",
+        "white": "#cdd2d3",
+        "dark": "#23272b",
+        "bronze": "#68737b",
+        "canopyGlass": "#9db4bb",
+        "copper": "#b4bcc0"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -30.971466064453125,
-          -3.814697322468419e-7,
-          -14.475310325622559
+          -30.899999618530273,
+          -7.629394644936838e-7,
+          -22.100000381469727
         ],
         "max": [
-          28.64645767211914,
+          30.6200008392334,
           122.30000305175781,
-          15.0659761428833
+          16.5
         ]
       },
       "placement": {
@@ -14291,31 +14302,31 @@
           4.917383745624289,
           52.34402338555016
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -7.629394644936838e-7,
         "modelRotationDegrees": 69.69999999999999,
         "facadeBearingDegrees": 159.70000000000005,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 59.617923736572266,
-        "heightMetres": 122.30000343322754,
-        "depthMetres": 29.54128646850586,
-        "depthCoverage": 1.0068383467744328
+        "widthMetres": 61.52000045776367,
+        "heightMetres": 122.30000381469728,
+        "depthMetres": 38.60000038146973,
+        "depthCoverage": 1.3155811819842225
       },
-      "triangles": 11790,
-      "bytes": 174784,
+      "triangles": 19592,
+      "bytes": 246060,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "daa40a0358a07ced",
+        "sourceHash": "8da44fbd515f40f0",
         "buildVersion": 2,
-        "bytes": 45732,
-        "triangles": 1600
+        "bytes": 58816,
+        "triangles": 2922
       },
       "lod2": {
-        "sourceHash": "daa40a0358a07ced",
+        "sourceHash": "8da44fbd515f40f0",
         "buildVersion": 6,
-        "bytes": 6492,
-        "triangles": 236
+        "bytes": 10852,
+        "triangles": 390
       }
     },
     "de-piramides": {

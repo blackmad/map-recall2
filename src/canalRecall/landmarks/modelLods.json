@@ -2033,15 +2033,15 @@
   }
  },
  "mondriaan-tower": {
-  "sourceHash": "daa40a0358a07ced",
+  "sourceHash": "8da44fbd515f40f0",
   "buildVersion": 2,
-  "bytes": 45732,
-  "triangles": 1600,
+  "bytes": 58816,
+  "triangles": 2922,
   "lod2": {
-   "sourceHash": "daa40a0358a07ced",
+   "sourceHash": "8da44fbd515f40f0",
    "buildVersion": 6,
-   "bytes": 6492,
-   "triangles": 236
+   "bytes": 10852,
+   "triangles": 390
   }
  },
  "de-piramides": {
