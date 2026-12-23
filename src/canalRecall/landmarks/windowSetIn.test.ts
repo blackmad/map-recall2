@@ -278,6 +278,32 @@ test('raised: the hole ends at a pilaster that laps the side of the glass, the p
   assert.ok(Math.abs(front - 0.14) < 1e-6);
 });
 
+test('raised: a sill two centimetres under the glass: the hole runs on to it and the slit under the glass is closed (De Burcht)', () => {
+  const s = facade(q => box(q, [1.5, 1.32, -0.05], [10.5, 1.48, 0.16], 'white'));
+  const r = setInWindows(s, {raised: true, relay: true}), l = r.added.get(0)!;
+  assert.equal(r.report.setIn, 6, JSON.stringify(r.report));
+  let above = 0, riser = 0;
+  for (let k = 0; k < l.length; k += 9) {
+    const p = [0, 3, 6].map(j => [l[k + j]!, l[k + j + 1]!, l[k + j + 2]!] as const), area = Math.hypot(...[[1, 2], [2, 0], [0, 1]].map(([a, b]) => (p[1]![a!]! - p[0]![a!]!) * (p[2]![b!]! - p[0]![b!]!) - (p[1]![b!]! - p[0]![b!]!) * (p[2]![a!]! - p[0]![a!]!))) / 2;
+    if (p.every(q => Math.abs(q[1] - 1.5) < 1e-6)) above += area;
+    if (p.every(q => q[1] > 1.479 && q[1] < 1.501 && q[2] < -0.1)) riser += area;
+  }
+  assert.equal(above, 0); // no lining just above the sill
+  assert.ok(Math.abs(riser - 3 * 1.2 * 0.02) < 1e-4, String(riser));
+});
+
+test('raised: a painted batten running on behind the glass is cut with the wall (the houseboats)', () => {
+  const s = facade(q => { for (const x of [2, 5.4, 8.8]) box(q, [x + 0.5, 0.2, 0], [x + 0.56, 8.5, 0.07], 'dark'); });
+  const r = setInWindows(s, {raised: true, relay: true}), dark = MATS.indexOf('dark');
+  assert.equal(r.report.setIn, 6, JSON.stringify(r.report));
+  const after = applied(s, r);
+  for (let i = 0; i < after.indices.length; i += 3) {
+    if (after.triMaterial[i / 3] !== dark) continue;
+    const y = [0, 1, 2].map(j => after.positions[after.indices[i + j]! * 3 + 1]!);
+    assert.ok(Math.max(...y) < 1.501 || Math.min(...y) > 6.599 || (Math.min(...y) > 3.099 && Math.max(...y) < 5.001), `a batten left in the window at ${y}`);
+  }
+});
+
 test('raised: a window behind a panel of the wall is left alone, the panel stays whole', () => {
   const s = facade(q => { for (const x of [2, 5.4, 8.8]) box(q, [x - 0.2, 2.2, 0], [x + 1.4, 3.3, 0.102], 'brick'); }), r = setInWindows(s, {raised: true, relay: true});
   assert.equal(r.report.setIn, 3, JSON.stringify(r.report));

@@ -445,7 +445,7 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
   const claimedComp = new Set<number>();
   const drillHoles = new Map<number, Cut[]>();
   const moves: {verts: number[]; nx: number; nz: number; shift: number}[] = [];
-  const strips: {f: Frame; rect: Rect; top: number; ends: [number, number, number, number]; material: number; /** Where a sill's top, a lintel's underside or a post's side already lines the hole: that strip starts behind it. */ from?: [number, number, number, number]; outline?: P2[]; steps: {s: number; material: number; shape: P2[]}[]; ring?: {glass: Rect | P2[]; s: number; material: number}}[] = [];
+  const strips: {f: Frame; rect: Rect; top: number; ends: [number, number, number, number]; material: number; /** Foot and head of the frame, where the hole runs a few cm past them to a stone. */ short?: [number | undefined, number | undefined]; /** Where a sill's top, a lintel's underside or a post's side already lines the hole: that strip starts behind it. */ from?: [number, number, number, number]; outline?: P2[]; steps: {s: number; material: number; shape: P2[]}[]; ring?: {glass: Rect | P2[]; s: number; material: number}}[] = [];
   const movedV = new Set<number>();
 
   for (const [run, list] of byRun) {
@@ -545,11 +545,17 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       }
       // a sill standing before the foot of the glass (or a lintel before its head) already hides that strip: the hole ends at the sill, which stays
       // whole (De Dolphijn, Koningskerk)
+      const short: [number | undefined, number | undefined] = [undefined, undefined];
       if (o.raised) for (const ci of new Set([...near].map(t => compOf[t]))) {
         if (ci < 0 || mine.includes(ci) || claimedComp.has(ci) || glassMat[comps[ci].mat]) continue;
         const e = extOf(ci);
-        if (e.a0 > hole.u0 + 0.02 || e.a1 < hole.u1 - 0.02 || e.a1 - e.a0 > hole.u1 - hole.u0 + 1 || e.f0 > wallFront + 0.005 || e.f1 < wallFront + 0.02 || e.b1 - e.b0 > 0.5) continue;
+        if (e.a0 > hole.u0 + 0.02 || e.a1 < hole.u1 - 0.02 || e.f0 > wallFront + 0.005 || e.f1 < wallFront + 0.02 || e.b1 - e.b0 > 0.5) continue;
         const sill = e.b1 - hole.y0, lintel = hole.y1 - e.b0;
+        // one that stops one to three centimetres short of the glass, also a long one under several windows: the lining would flicker just
+        // above it, so the hole runs on to the stone and the wall's material closes what is left under the frame (Andaz, De Burcht)
+        if (sill < -0.003 && sill > -0.035 && e.b0 < hole.y0) { short[0] = hole.y0; hole.y0 = e.b1; continue; }
+        if (lintel < -0.003 && lintel > -0.035 && e.b1 > hole.y1) { short[1] = hole.y1; hole.y1 = e.b0; continue; }
+        if (e.a1 - e.a0 > hole.u1 - hole.u0 + 1) continue;
         if (sill > 0.003 && sill <= o.sillLap && e.b0 < hole.y0 + 0.02) hole.y0 = e.b1;
         else if (lintel > 0.003 && lintel <= o.sillLap && e.b1 > hole.y1 - 0.02) hole.y1 = e.b0;
       }
@@ -586,6 +592,9 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       // a brick or stone post (or cross bar) in the opening that runs back past the face of the glass where it will stand: it stays, glass on either side
       const stays = (ci: number) => { if (!o.raised || ci < 0 || movedComps.has(ci) || !wallMat[comps[ci].mat]) return false; const e = extOf(ci);
         return e.f0 <= wallFront - o.depth - 0.01 && e.f1 > gFront + 0.005 && e.a0 >= hole.u0 - 0.02 && e.a1 <= hole.u1 + 0.02 && e.b0 >= hole.y0 - 0.02 && e.b1 <= hole.y1 + 0.02; };
+      // a painted batten of a boarded wall that runs on past the window behind its glass: cut with the wall, like a stone course (the houseboats)
+      const batten = (ci: number) => { if (!o.raised || ci < 0 || movedComps.has(ci) || wallMat[comps[ci].mat] || glassMat[comps[ci].mat] || !lit[comps[ci].mat]) return false; const e = extOf(ci);
+        return e.f1 <= gFront + 0.005 && e.f0 <= wallFront + 0.02 && (e.a0 < hole.u0 - 0.05 || e.a1 > hole.u1 + 0.05 || e.b0 < hole.y0 - 0.05 || e.b1 > hole.y1 + 0.05) && Math.min(e.a1 - e.a0, e.b1 - e.b0) < 0.12; };
       const glassThick = gFront - gBack;
       // what the hole goes through: every triangle parallel to the wall in the hole's prism, from in front of the wall to the new
       // glass back. At or behind the wall face it is drilled (what lies behind the facade never blocks: openingBlocked); in front
@@ -619,6 +628,7 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
               drill.push(t); continue;
             }
             const ci = compOf[t], e = ci >= 0 ? extOf(ci) : undefined;
+            if (batten(ci)) { drill.push(t); if (facing > 0) steps.push({t, s: sv}); continue; }
             if (!wallMat[soup.triMaterial[t]]) {
               // a render or cladding layer the old glass stood in front of is the facade face: drilled if it covers the hole;
               // anything smaller (a frame, shutter, rail or sign) stays in front
@@ -761,7 +771,7 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
         if (whole < 1e-6) continue;
         const left = subtractCut(v, coursed.has(ci) ? seenCourse : seen, 1e-7);
         if (left.length === 1 && left[0] === v) continue;
-        if (wallMat[soup.triMaterial[t]]) { crossing.push(t); continue; }
+        if (wallMat[soup.triMaterial[t]] || batten(ci)) { crossing.push(t); continue; }
         if (o.raised && ci >= 0 && extOf(ci).f1 > gFront + 0.3) continue; // the back of an awning box
         if (lit[soup.triMaterial[t]]) { trim = true; break; }
       }
@@ -787,11 +797,11 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       const glassAfter = gFront - shift, deepest = Math.min(glassAfter, ...backs.map(ci => extOf(ci).f1 - shift));
       const ends: [number, number, number, number] = [deepest, deepest, deepest, deepest];
       for (const ci of mine) {
-        const e = extOf(ci), fa = Math.min(e.f1 - shift, top), fullH = e.b0 <= hole.y0 + 0.01 && e.b1 >= hole.y1 - 0.01, fullW = e.a0 <= hole.u0 + 0.01 && e.a1 >= hole.u1 - 0.01;
+        const e = extOf(ci), fa = Math.min(e.f1 - shift, top), fullH = e.b0 <= (short[0] ?? hole.y0) + 0.01 && e.b1 >= (short[1] ?? hole.y1) - 0.01, fullW = e.a0 <= hole.u0 + 0.01 && e.a1 >= hole.u1 - 0.01;
         if (e.a0 <= hole.u0 + 0.01 && fullH) ends[0] = Math.max(ends[0], fa);
         if (e.a1 >= hole.u1 - 0.01 && fullH) ends[1] = Math.max(ends[1], fa);
-        if (e.b0 <= hole.y0 + 0.01 && fullW) ends[2] = Math.max(ends[2], fa);
-        if (e.b1 >= hole.y1 - 0.01 && fullW) ends[3] = Math.max(ends[3], fa);
+        if (e.b0 <= (short[0] ?? hole.y0) + 0.01 && fullW) ends[2] = Math.max(ends[2], fa);
+        if (e.b1 >= (short[1] ?? hole.y1) - 0.01 && fullW) ends[3] = Math.max(ends[3], fa);
       }
       // a sill that runs back into the wall with its top at the hole's edge (a lintel with its underside there, a post beside the window) lines
       // the hole itself: a strip in the same plane would flicker against it. Left, right, sill, head as in `ends`
@@ -818,7 +828,7 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       const wider = hole.u0 < rect.u0 - 0.01 || hole.u1 > rect.u1 + 0.01 || hole.y0 < rect.y0 - 0.01 || hole.y1 > rect.y1 + 0.01;
       const ringMat = backs.length ? soup.triMaterial[comps[backs.reduce((a, b) => (extOf(b).a1 - extOf(b).a0) * (extOf(b).b1 - extOf(b).b0) > (extOf(a).a1 - extOf(a).a0) * (extOf(a).b1 - extOf(a).b0) ? b : a)].tris[0]] : -1;
       strips.push({f, rect: hole, top, ends, steps: steps.map(q => ({s: q.s, material: soup.triMaterial[q.t], shape: triV(q.t).map(v => [u(v), v[1]] as P2)})), material: o.style === 'dark' && o.darkMaterial !== undefined ? o.darkMaterial : wallMatIdx,
-        ...(from.some(v => v < top) ? {from} : {}), ...(outline ? {outline} : {}), ...(wider && ringMat >= 0 ? {ring: {glass: glassOutline ?? rect, s: glassAfter, material: ringMat}} : {})});
+        ...(from.some(v => v < top) ? {from} : {}), ...(short.some(v => v !== undefined) && !outline ? {short} : {}), ...(outline ? {outline} : {}), ...(wider && ringMat >= 0 ? {ring: {glass: glassOutline ?? rect, s: glassAfter, material: ringMat}} : {})});
       if (o.dropHidden) {
         for (const t of glassTris) {
           const n = triNormal(t), vs = triV(t);
@@ -872,6 +882,9 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       if (sR - eR > o.lap + 0.005) quad(at(u1, y0, sR), at(u1, y1, sR), at(u1, y1, eR), at(u1, y0, eR), [-T[0], 0, -T[2]]);
       if (sS - eS > o.lap + 0.005) quad(at(u0, y0, sS), at(u1, y0, sS), at(u1, y0, eS), at(u0, y0, eS), [0, 1, 0]); // sill faces up
       if (sH - eH > o.lap + 0.005) quad(at(u0, y1, sH), at(u1, y1, sH), at(u1, y1, eH), at(u0, y1, eH), [0, -1, 0]); // head soffit faces down
+      const N: V3 = [f.nx, 0, f.nz], [foot, head] = st.short ?? [];
+      if (foot !== undefined) quad(at(u0, y0, st.ends[2] - 0.005), at(u1, y0, st.ends[2] - 0.005), at(u1, foot, st.ends[2] - 0.005), at(u0, foot, st.ends[2] - 0.005), N);
+      if (head !== undefined) quad(at(u0, head, st.ends[3] - 0.005), at(u1, head, st.ends[3] - 0.005), at(u1, y1, st.ends[3] - 0.005), at(u0, y1, st.ends[3] - 0.005), N);
     }
     // where the hole cuts through a raised stone, its own thickness on top of the wall's
     if (st.steps.length) {

@@ -6325,6 +6325,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     blue: {slot: 'glass', measured: '#38699b', why: 'the dark blue glass of the stair'},
     copper: {slot: 'paint', measured: '#a3a8aa', why: 'palette name only: the light grey metal plant rooms'},
     ochre: {slot: 'paint', measured: '#e09a78', why: 'palette name only: the terracotta soffit under the overhang'},
+  },
   // Haarlemmerstraat 165: crops w01-44, w02-300, w04-300 of haarlemmerstraat-165-inventory.json
   'haarlemmerstraat-165': {
     brick: {slot: 'brick', measured: '#6a5149', why: 'the dark brown brick (w01-44 in shade #5f4a44, sunlit #a07a5c; w02-300 under a blue sky #4a3c3e)'},
