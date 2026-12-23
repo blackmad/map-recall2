@@ -149,14 +149,14 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
-  // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 600
-  'afzelia-houthavens': 600, 'blok0-ij4you': 600, 'de-rede': 600, 'haparanda': 600, 'haparandadam-2': 600, 'haparandaweg-247357': 600,
-  'haparandaweg-746-786': 600, 'haparandaweg-788-868': 600, 'haparandaweg-870-900': 600, 'haparandaweg-902-950': 600, 'haparandaweg-930-942': 600, 'haparandaweg-952-1002': 600,
-  'haparandaweg-dok': 600, 'houthavenkade-26': 600, 'houthavenkade-45-51': 600, 'houthavenweg-gables': 600, 'karlskrona-hof': 600, 'libau-loodsen': 600,
-  'libau-noord-oost': 600, 'libau-noord-west': 600, 'libau-park': 600, 'libau-zuid': 600, 'memel-153': 600, 'memel-west': 600,
-  'narva-247036': 600, 'narva-247037': 600, 'narva-247038': 600, 'narva-250155': 600, 'narva-250156': 600, 'narva-252366': 600,
-  'revaleiland-121': 600, 'revaleiland-186': 600, 'revaleiland-187': 600, 'revaleiland-school': 600, 'stettineiland-north': 600, 'stettineiland-south': 600,
-  'wiborgeiland-76': 600, 'wiborgeiland-solar': 600,
+  // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 420
+  'afzelia-houthavens': 420, 'blok0-ij4you': 420, 'de-rede': 420, 'haparanda': 420, 'haparandadam-2': 420, 'haparandaweg-247357': 420,
+  'haparandaweg-746-786': 420, 'haparandaweg-788-868': 420, 'haparandaweg-870-900': 420, 'haparandaweg-902-950': 420, 'haparandaweg-930-942': 420, 'haparandaweg-952-1002': 420,
+  'haparandaweg-dok': 420, 'houthavenkade-26': 420, 'houthavenkade-45-51': 420, 'houthavenweg-gables': 420, 'karlskrona-hof': 420, 'libau-loodsen': 420,
+  'libau-noord-oost': 420, 'libau-noord-west': 420, 'libau-park': 420, 'libau-zuid': 420, 'memel-153': 420, 'memel-west': 420,
+  'narva-247036': 420, 'narva-247037': 420, 'narva-247038': 420, 'narva-250155': 1000, 'narva-250156': 1000, 'narva-252366': 420,
+  'revaleiland-121': 420, 'revaleiland-186': 420, 'revaleiland-187': 420, 'revaleiland-school': 420, 'stettineiland-north': 420, 'stettineiland-south': 420,
+  'wiborgeiland-76': 420, 'wiborgeiland-solar': 420,
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
@@ -307,7 +307,9 @@ export const LOD2_MIN_ALPHA = 0.5;
  */
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
-  'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert']);
+  'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
+  // Houthavens: blocks of one height with many balconies; the guard's re-bake tripled them
+  'narva-250155', 'narva-250156', 'karlskrona-hof']);
 
 /**
  * Housing blocks (a landmark over LOD2_BLOCK_MIN_PANDS BAG pands: Harmoniehof, De Bazel, Diamantbuurt…) are long

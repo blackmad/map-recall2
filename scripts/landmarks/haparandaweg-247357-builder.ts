@@ -42,25 +42,26 @@ export function buildHaparandaweg247357(_w: number, _d: number, b: BuildingTools
   const at = placer(source.anchor), s = plot([-362.03, 228.92], [-390.68, 203.72]), q = plot([-363.98, 172.65], [-335.46, 197.61]), E = 38.15;
   beginParts();
   // the tile grid runs on for two bays and a storey-high step, with its glass boxes floors in turn
-  const X = 6.9, dark = tiles([1.75, 5.35], [0, 1, 2, 3, 4], {ground: true, out: [[0, 1], [0, 3], [1, 0], [1, 2], [1, 4]]});
-  buildMass(b, at, {ring: slab(s, 0, X, 0, 15.5), top: 23.75, c: 'bronze', walls: [dark, 'none', {d: tiles([1.75, 5.35], [0, 1, 2, 3, 4]), from: 4.4}, 'plain']});
+  const X = 6.9, dark = tiles([1.7, 5.15], [0, 1, 2, 3, 4], {ground: true, out: [[0, 1], [0, 3], [1, 0], [1, 2], [1, 4]]});
+  buildMass(b, at, {ring: slab(s, 0, X, 0, 15.5), top: 23.75, c: 'bronze', walls: [dark, 'none', {d: tiles([1.7, 5.15], [0, 1, 2, 3, 4]), from: 4.4}, 'plain']});
+  const PATIO: Design = {wall: 'sandstone', floors: [0], cols: [], frame: 'frame', items: grid([[2.4, 2], [6.6, 2], [10.8, 2]], [[24.1, 26.4]], {cols: 2})};
   rail(b, frontOf(at, s(0, 0), s(X, 0)), 0.1, X - 0.1, 23.75, -0.15, 'glass', 'frame', false);
-  const part = (t0: number, t1: number, front: Design, c: 'sandstone' | 'brick' | 'concrete', left: 'plain' | 'none', right: 'plain' | 'none', v0 = 0) => {
+  const part = (t0: number, t1: number, front: Design, c: 'sandstone' | 'brick' | 'concrete', left: 'plain' | 'none' | {d: Design; from: number}, right: 'plain' | 'none', v0 = 0) => {
     const L = t1 - t0, k: 'sandstone' | 'brick' = c === 'brick' ? 'brick' : 'sandstone';
     buildMass(b, at, {ring: slab(s, t0, t1, v0, 13.6), top: 28.8, c: k, walls: [front, right, {d: REAR(L, k, [[25.65, 27.9]]), from: 25.5}, left]});
     buildMass(b, at, {ring: slab(s, t0, t1, 13.6, 15.8), top: 25.5, c: k, walls: ['none', right, {d: REAR(L, k, [[22.65, 24.9]]), from: 22.5}, left]});
     buildMass(b, at, {ring: slab(s, t0, t1, 15.8, 18.1), top: 22.5, c: k, walls: ['none', right, REAR(L, k, storeys(4.6, 6.8, 2.9, 6)), left]});
     for (const [v, y] of [[15.8, 25.5], [18.1, 22.5]]) rail(b, frontOf(at, s(t1, v), s(t0, v)), 0.05, L - 0.05, y, -0.12, 'glass', 'frame', false);
   };
-  part(X, 16, PALE_L, 'sandstone', 'plain', 'none'); part(16, 22.4, STACK, 'concrete', 'none', 'none'); part(22.4, 30.35, PALE_R, 'sandstone', 'none', 'none'); part(30.35, E, REDDISH, 'brick', 'none', 'plain');
+  part(X, 16, PALE_L, 'sandstone', {d: PATIO, from: 23.75}, 'none'); part(16, 22.4, STACK, 'concrete', 'none', 'none'); part(22.4, 30.35, PALE_R, 'sandstone', 'none', 'none'); part(30.35, E, REDDISH, 'brick', 'none', 'plain');
   // the raised garden over the stone plinth
   const G = 41 - 18.1 - 0.02;
   buildMass(b, at, {ring: [q(0, 0), q(6, 0), q(6, 11.5), q(24.25, 11.5), q(24.25, 0), q(37.9, 0), q(37.9, G + 2.4), q(31.4, G + 2.4), q(31.4, G), q(0, G)], top: 4.45, c: 'stone', roof: 'green', walls: [PLINTH_L, 'none', 'none', 'none', PLINTH_R, 'plain', 'plain', 'none', 'plain', 'plain']});
-  for (const [a, z] of [[0, 6], [24.25, 36.2]]) rail(b, frontOf(at, q(a, 0), q(z, 0)), 0.05, z - a - 0.05, 4.45, -0.1, a ? 'glass' : 'bars', a ? 'white' : 'bronze', false);
+  for (const [a, z] of [[0, 6], [24.25, 36.2]]) rail(b, frontOf(at, q(a, 0), q(z, 0)), 0.05, z - a - 0.05, 4.45, -0.06, a ? 'glass' : 'bars', a ? 'white' : 'bronze', false);
   // the quay houses: front terraces at 10.7 m between fins, the attic behind
   const h = (t: number, v: number): P2 => q(6 + t, v), L = 18.25;
   buildMass(b, at, {ring: slab(h, 0, L, 0, 3), top: 10.7, c: 'brick', walls: [QUAY, {d: {...CHEEK(true), items: [CHEEK(true).items![0]]}, from: 0}, 'none', {d: {...CHEEK(false), items: [W(0.4, 2.4, 7.7, 9.9, 1, {kind: 'loggia', deep: 1.4, c: 'white'})]}, from: 0}]});
-  buildMass(b, at, {ring: slab(h, 0, L, 3, 11.5), top: 13.6, c: 'brick', walls: [{d: ATTIC, from: 10.7}, {d: {...CHEEK(true), items: [W(2.5, 3.7, 5, 7, 1), W(2.5, 3.7, 7.9, 9.8, 1)]}, from: 0}, {d: BACK, from: 4.45}, {d: {...CHEEK(false), items: [W(4.8, 6, 5, 7, 1), W(4.8, 6, 7.9, 9.8, 1)]}, from: 0}]});
+  buildMass(b, at, {ring: slab(h, 0, L, 3, 11.5), top: 13.6, c: 'brick', walls: [{d: ATTIC, from: 10.7}, {d: {...CHEEK(true), items: [W(2.5, 3.7, 5, 7, 1), W(2.5, 3.7, 7.9, 9.8, 1), W(5.6, 7.1, 7.9, 9.8, 1)]}, from: 0}, {d: BACK, from: 4.45}, {d: {...CHEEK(false), items: [W(4.8, 6, 5, 7, 1), W(4.8, 6, 7.9, 9.8, 1), W(1.6, 2.8, 7.9, 9.8, 1)]}, from: 0}]});
   for (const k of [0, 1, 2, 3]) { const t = k === 3 ? L - 0.68 : HOUSE * k; buildMass(b, at, {ring: slab(h, t, t + 0.68, 0, 3), y0: 10.69, top: 13.6, c: 'brick', walls: ['plain', 'plain', 'none', 'plain']}); }
   endParts(b);
 }

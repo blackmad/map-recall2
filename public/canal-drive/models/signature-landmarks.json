@@ -28304,11 +28304,18 @@
       "triangles": 6392,
       "bytes": 90912,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c0ac6610f016c241",
+        "buildVersion": 2,
+        "bytes": 49784,
+        "triangles": 2431
+      },
       "lod2": {
-        "sourceHash": "08bbb5afa02a6771",
+        "sourceHash": "c0ac6610f016c241",
         "buildVersion": 6,
-        "bytes": 7384,
-        "triangles": 252
+        "bytes": 11988,
+        "triangles": 420,
+        "cap": 420
       }
     },
     "haparandaweg-650-706": {
@@ -28964,11 +28971,18 @@
       "triangles": 3302,
       "bytes": 55716,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2c7c564bab0470b8",
+        "buildVersion": 2,
+        "bytes": 39308,
+        "triangles": 1634
+      },
       "lod2": {
-        "sourceHash": "0a203537f621bc8f",
+        "sourceHash": "2c7c564bab0470b8",
         "buildVersion": 6,
-        "bytes": 6272,
-        "triangles": 170
+        "bytes": 14092,
+        "triangles": 419,
+        "cap": 420
       }
     },
     "haparandaweg-870-900": {
@@ -29121,16 +29135,17 @@
       "bytes": 56896,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "096faadbd3087afa",
+        "sourceHash": "aae17e2ba9125f5b",
         "buildVersion": 2,
-        "bytes": 30444,
-        "triangles": 919
+        "bytes": 34936,
+        "triangles": 1364
       },
       "lod2": {
-        "sourceHash": "096faadbd3087afa",
+        "sourceHash": "aae17e2ba9125f5b",
         "buildVersion": 6,
-        "bytes": 11344,
-        "triangles": 407
+        "bytes": 12396,
+        "triangles": 409,
+        "cap": 420
       }
     },
     "haparandaweg-952-1002": {
@@ -29354,16 +29369,17 @@
       "bytes": 82440,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d0c351045d289a86",
+        "sourceHash": "b25375287340decd",
         "buildVersion": 2,
-        "bytes": 25688,
-        "triangles": 1327
+        "bytes": 44792,
+        "triangles": 1859
       },
       "lod2": {
-        "sourceHash": "d0c351045d289a86",
+        "sourceHash": "b25375287340decd",
         "buildVersion": 6,
-        "bytes": 10576,
-        "triangles": 618
+        "bytes": 13148,
+        "triangles": 420,
+        "cap": 420
       }
     },
     "haparandaweg-788-868": {
@@ -29592,11 +29608,18 @@
       "triangles": 4062,
       "bytes": 64712,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "24c39179c0bf67ea",
+        "buildVersion": 2,
+        "bytes": 43044,
+        "triangles": 2112
+      },
       "lod2": {
-        "sourceHash": "8073532d86b175be",
+        "sourceHash": "24c39179c0bf67ea",
         "buildVersion": 6,
-        "bytes": 5960,
-        "triangles": 165
+        "bytes": 11256,
+        "triangles": 420,
+        "cap": 420
       }
     },
     "haparandaweg-65": {
@@ -100052,16 +100075,17 @@
       "bytes": 114784,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "21f09645ab843ca1",
+        "sourceHash": "d06102d9771a50f1",
         "buildVersion": 2,
-        "bytes": 44548,
-        "triangles": 2089
+        "bytes": 70248,
+        "triangles": 3687
       },
       "lod2": {
-        "sourceHash": "21f09645ab843ca1",
+        "sourceHash": "d06102d9771a50f1",
         "buildVersion": 6,
-        "bytes": 13760,
-        "triangles": 590
+        "bytes": 11844,
+        "triangles": 419,
+        "cap": 420
       }
     },
     "de-rede": {
@@ -100244,16 +100268,17 @@
       "bytes": 83484,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "462b2cbcbb31d51e",
+        "sourceHash": "54315f601b8a409b",
         "buildVersion": 2,
-        "bytes": 33208,
-        "triangles": 990
+        "bytes": 41940,
+        "triangles": 2013
       },
       "lod2": {
-        "sourceHash": "462b2cbcbb31d51e",
+        "sourceHash": "54315f601b8a409b",
         "buildVersion": 6,
-        "bytes": 8136,
-        "triangles": 212
+        "bytes": 11284,
+        "triangles": 420,
+        "cap": 420
       }
     },
     "oba-spaarndammerbuurt": {
@@ -116169,21 +116194,22 @@
         "depthMetres": 71.56331062316895,
         "depthCoverage": 0.79338481843868
       },
-      "triangles": 32282,
-      "bytes": 393904,
+      "triangles": 32278,
+      "bytes": 393872,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d24603ae880fedc5",
+        "sourceHash": "9a222cee1d1549e0",
         "buildVersion": 3,
-        "bytes": 154308,
-        "triangles": 10291,
+        "bytes": 200756,
+        "triangles": 13830,
         "far": true
       },
       "lod2": {
-        "sourceHash": "d24603ae880fedc5",
+        "sourceHash": "9a222cee1d1549e0",
         "buildVersion": 6,
-        "bytes": 30396,
-        "triangles": 1499
+        "bytes": 18976,
+        "triangles": 647,
+        "cap": 420
       }
     },
     "park-centraal-stadhouderskade": {
@@ -126053,16 +126079,18 @@
       "bytes": 295828,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b67eae9faa5ccc15",
-        "buildVersion": 2,
-        "bytes": 124004,
-        "triangles": 8159
+        "sourceHash": "f5e9f6c578403385",
+        "buildVersion": 3,
+        "bytes": 164008,
+        "triangles": 11333,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "b67eae9faa5ccc15",
+        "sourceHash": "f5e9f6c578403385",
         "buildVersion": 6,
-        "bytes": 30404,
-        "triangles": 1499
+        "bytes": 14644,
+        "triangles": 524,
+        "cap": 420
       }
     },
     "tweede-atjehstraat-2": {
@@ -127427,17 +127455,18 @@
       "bytes": 376816,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f70eb5bfc81d2e12",
+        "sourceHash": "d3d58a5da5a77568",
         "buildVersion": 3,
-        "bytes": 221188,
-        "triangles": 14500,
+        "bytes": 193096,
+        "triangles": 12794,
         "far": true
       },
       "lod2": {
-        "sourceHash": "f70eb5bfc81d2e12",
+        "sourceHash": "d3d58a5da5a77568",
         "buildVersion": 6,
-        "bytes": 30996,
-        "triangles": 1496
+        "bytes": 20328,
+        "triangles": 681,
+        "cap": 420
       }
     },
     "erotic-museum": {
@@ -319626,16 +319655,17 @@
       "bytes": 84760,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "5fe2b401e5de7fb7",
+        "sourceHash": "48ce342215bdffaf",
         "buildVersion": 2,
-        "bytes": 66288,
-        "triangles": 3314
+        "bytes": 52396,
+        "triangles": 2886
       },
       "lod2": {
-        "sourceHash": "5fe2b401e5de7fb7",
+        "sourceHash": "48ce342215bdffaf",
         "buildVersion": 6,
-        "bytes": 10776,
-        "triangles": 416
+        "bytes": 9984,
+        "triangles": 420,
+        "cap": 420
       }
     },
     "hva-wibauthuis": {
@@ -360340,7 +360370,20 @@
       },
       "triangles": 14354,
       "bytes": 182024,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "eb89de829b73d811",
+        "buildVersion": 2,
+        "bytes": 100124,
+        "triangles": 6094
+      },
+      "lod2": {
+        "sourceHash": "eb89de829b73d811",
+        "buildVersion": 6,
+        "bytes": 14388,
+        "triangles": 478,
+        "cap": 420
+      }
     },
     "haparandaweg-930-942": {
       "id": "haparandaweg-930-942",
@@ -360509,7 +360552,20 @@
       },
       "triangles": 5116,
       "bytes": 74808,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "91ea8c2a792ff561",
+        "buildVersion": 2,
+        "bytes": 44572,
+        "triangles": 1836
+      },
+      "lod2": {
+        "sourceHash": "91ea8c2a792ff561",
+        "buildVersion": 6,
+        "bytes": 12880,
+        "triangles": 420,
+        "cap": 420
+      }
     },
     "houthavenkade-45-51": {
       "id": "houthavenkade-45-51",
@@ -360727,7 +360783,14 @@
       },
       "triangles": 2112,
       "bytes": 38952,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "d0db5284c938e933",
+        "buildVersion": 6,
+        "bytes": 10520,
+        "triangles": 341,
+        "cap": 420
+      }
     },
     "haparandaweg-247357": {
       "id": "haparandaweg-247357",
@@ -360934,7 +360997,7 @@
         "min": [
           -27.527732849121094,
           0,
-          -23.665794372558594
+          -23.698816299438477
         ],
         "max": [
           27.919273376464844,
@@ -360953,14 +361016,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 56.76710510253906,
+        "widthMetres": 56.800127029418945,
         "heightMetres": 28.799999237060547,
         "depthMetres": 55.44700622558594,
         "depthCoverage": 1.0026583404265088
       },
-      "triangles": 6892,
-      "bytes": 102044,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 7292,
+      "bytes": 106364,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c803a3d968116113",
+        "buildVersion": 2,
+        "bytes": 71876,
+        "triangles": 3884
+      },
+      "lod2": {
+        "sourceHash": "c803a3d968116113",
+        "buildVersion": 6,
+        "bytes": 12764,
+        "triangles": 420,
+        "cap": 420
+      }
     },
     "haparandaweg-dok": {
       "id": "haparandaweg-dok",
@@ -361080,9 +361156,22 @@
         "depthMetres": 57.79884147644043,
         "depthCoverage": 0.8601018076851255
       },
-      "triangles": 19238,
-      "bytes": 227316,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 19236,
+      "bytes": 227436,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "db8bd90c1186b8d7",
+        "buildVersion": 2,
+        "bytes": 149304,
+        "triangles": 10311
+      },
+      "lod2": {
+        "sourceHash": "db8bd90c1186b8d7",
+        "buildVersion": 6,
+        "bytes": 13148,
+        "triangles": 440,
+        "cap": 420
+      }
     },
     "afzelia-houthavens": {
       "id": "afzelia-houthavens",
@@ -361645,7 +361734,20 @@
       },
       "triangles": 15184,
       "bytes": 195340,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d025a96a86849ca0",
+        "buildVersion": 2,
+        "bytes": 103548,
+        "triangles": 6261
+      },
+      "lod2": {
+        "sourceHash": "d025a96a86849ca0",
+        "buildVersion": 6,
+        "bytes": 14348,
+        "triangles": 445,
+        "cap": 420
+      }
     },
     "houthavenweg-gables": {
       "id": "houthavenweg-gables",
@@ -361913,7 +362015,20 @@
       },
       "triangles": 18788,
       "bytes": 245424,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "7516457a603a8c66",
+        "buildVersion": 2,
+        "bytes": 132416,
+        "triangles": 8194
+      },
+      "lod2": {
+        "sourceHash": "7516457a603a8c66",
+        "buildVersion": 6,
+        "bytes": 20476,
+        "triangles": 726,
+        "cap": 420
+      }
     },
     "karlskrona-hof": {
       "id": "karlskrona-hof",
@@ -362175,7 +362290,20 @@
       },
       "triangles": 19222,
       "bytes": 225080,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "8d3f77ca46c50d38",
+        "buildVersion": 2,
+        "bytes": 112508,
+        "triangles": 7125
+      },
+      "lod2": {
+        "sourceHash": "8d3f77ca46c50d38",
+        "buildVersion": 6,
+        "bytes": 11200,
+        "triangles": 405,
+        "cap": 420
+      }
     },
     "libau-loodsen": {
       "id": "libau-loodsen",
@@ -362413,7 +362541,21 @@
       },
       "triangles": 24489,
       "bytes": 301380,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d31ddf2be68a48d7",
+        "buildVersion": 3,
+        "bytes": 188796,
+        "triangles": 12771,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "d31ddf2be68a48d7",
+        "buildVersion": 6,
+        "bytes": 26204,
+        "triangles": 949,
+        "cap": 420
+      }
     },
     "libau-noord-oost": {
       "id": "libau-noord-oost",
@@ -362576,7 +362718,20 @@
       },
       "triangles": 11978,
       "bytes": 157864,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "1310917834449893",
+        "buildVersion": 2,
+        "bytes": 86736,
+        "triangles": 5055
+      },
+      "lod2": {
+        "sourceHash": "1310917834449893",
+        "buildVersion": 6,
+        "bytes": 13576,
+        "triangles": 416,
+        "cap": 420
+      }
     },
     "libau-noord-west": {
       "id": "libau-noord-west",
@@ -362842,7 +362997,20 @@
       },
       "triangles": 14712,
       "bytes": 190720,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f71d2be6cc9f1921",
+        "buildVersion": 2,
+        "bytes": 104240,
+        "triangles": 6169
+      },
+      "lod2": {
+        "sourceHash": "f71d2be6cc9f1921",
+        "buildVersion": 6,
+        "bytes": 13372,
+        "triangles": 417,
+        "cap": 420
+      }
     },
     "libau-park": {
       "id": "libau-park",
@@ -363078,7 +363246,20 @@
       },
       "triangles": 19508,
       "bytes": 247660,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "347193a19de40e70",
+        "buildVersion": 2,
+        "bytes": 136736,
+        "triangles": 8520
+      },
+      "lod2": {
+        "sourceHash": "347193a19de40e70",
+        "buildVersion": 6,
+        "bytes": 14956,
+        "triangles": 417,
+        "cap": 420
+      }
     },
     "libau-zuid": {
       "id": "libau-zuid",
@@ -363251,7 +363432,20 @@
       },
       "triangles": 5996,
       "bytes": 84112,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "ac845c409a1269f5",
+        "buildVersion": 2,
+        "bytes": 53808,
+        "triangles": 2898
+      },
+      "lod2": {
+        "sourceHash": "ac845c409a1269f5",
+        "buildVersion": 6,
+        "bytes": 11872,
+        "triangles": 416,
+        "cap": 420
+      }
     },
     "memel-153": {
       "id": "memel-153",
@@ -363478,7 +363672,21 @@
       },
       "triangles": 30013,
       "bytes": 388788,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0ddc50188244b78b",
+        "buildVersion": 3,
+        "bytes": 162252,
+        "triangles": 10481,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "0ddc50188244b78b",
+        "buildVersion": 6,
+        "bytes": 15616,
+        "triangles": 494,
+        "cap": 420
+      }
     },
     "memel-west": {
       "id": "memel-west",
@@ -364018,7 +364226,21 @@
       },
       "triangles": 30006,
       "bytes": 382820,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "fb150c3e78ca401e",
+        "buildVersion": 3,
+        "bytes": 186288,
+        "triangles": 12270,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "fb150c3e78ca401e",
+        "buildVersion": 6,
+        "bytes": 18040,
+        "triangles": 589,
+        "cap": 420
+      }
     },
     "narva-247036": {
       "id": "narva-247036",
@@ -364247,7 +364469,20 @@
       },
       "triangles": 6762,
       "bytes": 101112,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "bb58c0434a66e3fa",
+        "buildVersion": 2,
+        "bytes": 66400,
+        "triangles": 3563
+      },
+      "lod2": {
+        "sourceHash": "bb58c0434a66e3fa",
+        "buildVersion": 6,
+        "bytes": 13280,
+        "triangles": 420,
+        "cap": 420
+      }
     },
     "narva-247037": {
       "id": "narva-247037",
@@ -364567,7 +364802,20 @@
       },
       "triangles": 9024,
       "bytes": 128732,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "28ea1190df3deabc",
+        "buildVersion": 2,
+        "bytes": 85884,
+        "triangles": 4840
+      },
+      "lod2": {
+        "sourceHash": "28ea1190df3deabc",
+        "buildVersion": 6,
+        "bytes": 13268,
+        "triangles": 400,
+        "cap": 420
+      }
     },
     "narva-247038": {
       "id": "narva-247038",
@@ -364884,7 +365132,20 @@
       },
       "triangles": 6528,
       "bytes": 98824,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "1c389ba3b466f0e5",
+        "buildVersion": 2,
+        "bytes": 66928,
+        "triangles": 3424
+      },
+      "lod2": {
+        "sourceHash": "1c389ba3b466f0e5",
+        "buildVersion": 6,
+        "bytes": 13368,
+        "triangles": 419,
+        "cap": 420
+      }
     },
     "narva-250155": {
       "id": "narva-250155",
@@ -365272,7 +365533,20 @@
       },
       "triangles": 18168,
       "bytes": 242288,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "20684a12f2e9c609",
+        "buildVersion": 2,
+        "bytes": 119616,
+        "triangles": 7256
+      },
+      "lod2": {
+        "sourceHash": "20684a12f2e9c609",
+        "buildVersion": 6,
+        "bytes": 22848,
+        "triangles": 935,
+        "cap": 1000
+      }
     },
     "narva-250156": {
       "id": "narva-250156",
@@ -365473,7 +365747,20 @@
       },
       "triangles": 11292,
       "bytes": 162324,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "921661d36d629d50",
+        "buildVersion": 2,
+        "bytes": 90412,
+        "triangles": 4880
+      },
+      "lod2": {
+        "sourceHash": "921661d36d629d50",
+        "buildVersion": 6,
+        "bytes": 24072,
+        "triangles": 1000,
+        "cap": 1000
+      }
     },
     "narva-252366": {
       "id": "narva-252366",
@@ -365637,7 +365924,21 @@
       },
       "triangles": 35548,
       "bytes": 437720,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "9d97e692b379ceab",
+        "buildVersion": 3,
+        "bytes": 263244,
+        "triangles": 18109,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "9d97e692b379ceab",
+        "buildVersion": 6,
+        "bytes": 20840,
+        "triangles": 653,
+        "cap": 420
+      }
     },
     "revaleiland-186": {
       "id": "revaleiland-186",
@@ -365995,9 +366296,23 @@
         "depthMetres": 87.13665008544922,
         "depthCoverage": 0.9992735101542342
       },
-      "triangles": 20773,
-      "bytes": 271980,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "triangles": 20851,
+      "bytes": 272920,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2cee7c4be3a4cc64",
+        "buildVersion": 3,
+        "bytes": 167160,
+        "triangles": 10830,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "2cee7c4be3a4cc64",
+        "buildVersion": 6,
+        "bytes": 14716,
+        "triangles": 420,
+        "cap": 420
+      }
     },
     "revaleiland-187": {
       "id": "revaleiland-187",
@@ -366418,7 +366733,21 @@
       },
       "triangles": 24107,
       "bytes": 309744,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "bf9b37891d7ae0ea",
+        "buildVersion": 3,
+        "bytes": 188832,
+        "triangles": 13112,
+        "far": true
+      },
+      "lod2": {
+        "sourceHash": "bf9b37891d7ae0ea",
+        "buildVersion": 6,
+        "bytes": 18424,
+        "triangles": 697,
+        "cap": 420
+      }
     },
     "revaleiland-school": {
       "id": "revaleiland-school",
@@ -366741,7 +367070,20 @@
       },
       "triangles": 7950,
       "bytes": 110112,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "912dea941d8573e8",
+        "buildVersion": 2,
+        "bytes": 54200,
+        "triangles": 2857
+      },
+      "lod2": {
+        "sourceHash": "912dea941d8573e8",
+        "buildVersion": 6,
+        "bytes": 9940,
+        "triangles": 420,
+        "cap": 420
+      }
     },
     "stettineiland-north": {
       "id": "stettineiland-north",
@@ -367011,7 +367353,14 @@
       },
       "triangles": 2682,
       "bytes": 49932,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "fa34fc142bf1367d",
+        "buildVersion": 6,
+        "bytes": 10012,
+        "triangles": 267,
+        "cap": 420
+      }
     },
     "stettineiland-south": {
       "id": "stettineiland-south",
@@ -367359,7 +367708,20 @@
       },
       "triangles": 3474,
       "bytes": 59864,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "47a4c8efd142663c",
+        "buildVersion": 2,
+        "bytes": 39980,
+        "triangles": 1679
+      },
+      "lod2": {
+        "sourceHash": "47a4c8efd142663c",
+        "buildVersion": 6,
+        "bytes": 10524,
+        "triangles": 330,
+        "cap": 420
+      }
     },
     "wiborgeiland-solar": {
       "id": "wiborgeiland-solar",
@@ -367519,7 +367881,20 @@
       },
       "triangles": 4630,
       "bytes": 79348,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "58b57be27713cbd4",
+        "buildVersion": 2,
+        "bytes": 44920,
+        "triangles": 1942
+      },
+      "lod2": {
+        "sourceHash": "58b57be27713cbd4",
+        "buildVersion": 6,
+        "bytes": 10892,
+        "triangles": 367,
+        "cap": 420
+      }
     }
   }
 }

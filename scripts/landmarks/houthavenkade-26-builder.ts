@@ -21,9 +21,9 @@ const OCHRE: Design = {wall: 'ochre', floors: [0], cols: [], frame: 'frame', pan
   ...grid([1.1, 5.5, 7.05, 8.55, 10, 14.55, 16, 20.8, 22.3, 23.75, 25.3, 29.7].map(t => [t, 0.85]), storeys(4.65, 6.25, 3, 7)),
   ...BAYS.flatMap(t => storeys(3.65, 6.55, 3.05, 7).map(y => ({t, w: 2.5, y, kind: 'bay', deep: 0.55, c: 'concrete', cols: 2, bars: [0.4]} as Item))),
   ...grid(BAYS.map(t => [t, 2.3]), [[0.12, 2.95]], {cols: 3, sill: undefined}), ...grid([[5.5, 0.9], [8.55, 0.95], [14.9, 1.7], [22.3, 0.95], [25.3, 0.9]], [[0.12, 2.95]], {bars: [0.75]}), ...grid([[7.05, 0.8], [10, 0.8], [20.8, 0.85], [29.7, 0.8]], [[0.5, 2.9]])],
-  boxes: [[0, 30.5, 25.75, 26.1, 0.14, 'bronze']]};
+  boxes: [[0, 30.5, 25.7, 26, 0.14, 'bronze']]};
 const RED_BAYS = [34.7, 41.85, 49.6].map(t => t - 30.5);
-const PLUM: Design = {wall: 'red', floors: [0], cols: [], frame: 'frame', panel: 'red', base: [3.35, 'concrete'], coping: [0.2, 0.06, 'bronze'], items: [
+const PLUM: Design = {wall: 'red', floors: [0], cols: [], frame: 'frame', panel: 'red', base: [3.35, 'concrete'], items: [
   ...grid([[1.75, 1.9], [6.35, 0.85], [8.7, 1.7], [13.9, 0.9], [16.2, 1.85], [21.35, 0.85], [23.5, 1.5], [28.9, 0.85]], storeys(3.95, 6.25, 3, 7)),
   ...grid([[26.4, 2.6]], storeys(3.9, 6.5, 3, 7), {kind: 'panel', c: 'red'}),
   ...RED_BAYS.flatMap(t => storeys(3.75, 6.6, 3.05, 7).map(y => ({t, w: 2.6, y, kind: 'bay', deep: 0.45, c: 'stone', cols: 2, bars: [0.4]} as Item))),
@@ -38,6 +38,8 @@ const RANGE: Design = {wall: 'greyBrick', floors: [0], cols: [], frame: 'frame',
   ...[[2.9, 0], [6.95, 0]].flatMap(([t]) => [[4.35, 6.75], [7.45, 9.85]].map(y => ({t, w: 1.8, y, kind: 'bay', deep: 0.5, c: 'gold', cols: 2} as Item))),
   ...grid([[1, 0.85], [5, 0.85], [9.2, 0.95], [11.7, 0.95]], [[4.15, 6.35], [7.2, 9.45]], {cols: 1, bars: [0.35]}), ...grid([[1, 0.9], [9.2, 1]], [[2.45, 3.25]]), {t: 5, w: 0.9, y: [0.06, 2.3], kind: 'door', c: 'bronze'}, ...grid([[1.4, 1], [7, 1.2], [9.2, 1], [11.7, 1]], [[0.4, 2]])],
   boxes: [3.5, 6.75, 9.95].map(y => [0, 13.2, y, y + 0.3, 0.08, 'stone'] as Boxes[number])};
+/** The end that waits for the building on the Haparandaweg: dark panels, no openings (photo 22 October 2024). */
+const PANEL: Design = {wall: 'bronze', floors: [0], cols: [], frame: 'frame', items: []};
 const ROWS = storeys(4.4, 6.65, 2.98, 4);
 const SHOPS: Design = {wall: 'red', floors: [0], cols: [], frame: 'frame', railC: 'bronze', panel: 'concrete', coping: [0.2, 0.05, 'bronze'], items: [
   ...grid([[1.2, 1], [10.3, 1], [13.6, 1.75], [16.2, 1], [19.2, 1]], ROWS, {guard: ['bars', 'bronze', 0.95]}), ...grid([[23.2, 1.7]], ROWS, {kind: 'loggia', deep: 1.4, c: 'red'}),
@@ -85,7 +87,7 @@ export function buildHouthavenkade26(_w: number, _d: number, b: BuildingTools) {
   buildMass(b, at, {ring: [N0, N1, R1, R0], top: 26.05, c: 'ochre', walls: [OCHRE, 'none', COURT(29.5, 10, 5, 7), 'none']});
   const u0 = along(N0, N3, 0.05, 2.4), u1 = along(N0, N3, 30.5, 2.4), u2 = along(N0, N3, 30.5, 12.8), u3 = along(N0, N3, 0.05, 12.8), top: Design = {wall: 'bronze', floors: [0], cols: [], frame: 'frame', items: Array.from({length: 9}, (_, k) => ({t: 30.4 * (k + 0.5) / 9, w: 2.2, y: [26.35, 28] as [number, number], cols: 2}))};
   buildMass(b, at, {ring: [u0, u1, u2, u3], y0: 26.04, top: 28.6, c: 'bronze', walls: [top, 'none', top, 'none']});
-  buildMass(b, at, {ring: [N1, N3, [-639.51, 40.07], [-636.8, 39.97], [-636.92, 34.05], W0, R2, R1], top: 28.75, c: 'brick', walls: [PLUM, 'plain', 'none', 'plain', 'none', TOWER_W, {...COURT(30.3, 10, 5, 7), wall: 'red'}, {d: 'plain', from: 26.05}]});
+  buildMass(b, at, {ring: [N1, N3, [-639.51, 40.07], [-636.8, 39.97], [-636.92, 34.05], W0, R2, R1], top: 28.75, c: 'brick', walls: [PLUM, PANEL, 'plain', PANEL, 'plain', TOWER_W, {...COURT(30.3, 10, 5, 7), wall: 'red'}, {d: 'plain', from: 26.05}]});
   // the tower arm down to the raised court
   const A1 = T(20.5), A2: P2 = [-575.3, 19.3], A3: P2 = [-579.5, 25.5];
   buildMass(b, at, {ring: [T9, N0, R0, A3, A2, A1], top: 29.1, c: 'brick', walls: ['plain', {d: 'plain', from: 26.05}, 'plain', COURT(7.5, 2, 5, 7), {...TOWER_S}, TOWER_E]});
@@ -113,6 +115,6 @@ export function buildHouthavenkade26(_w: number, _d: number, b: BuildingTools) {
   // the gate, its columns, and the slice of red brick at its far end
   buildMass(b, at, {ring: [along(GW0, GW9, 0, OUT), along(GW0, GW9, 22.4, OUT), along(GE0, GE9, 0, OUT), along(GE0, GE9, 22.42, OUT)], y0: Y0, top: 25.95, c: 'concrete', soffit: 'concrete', walls: [GATE_W, 'plain', GATE_E, 'plain']});
   for (const t of [7.2, 17.1]) for (const [i, d] of [1.4, 4.6, 7.8, 11].entries()) { const lean = i === 0 ? (t < 10 ? -1 : 1) * 0.9 : 0, p = at(along(GE0, GE9, t - lean, d)), q = at(along(GE0, GE9, t + lean * 0.3, d)); strut(b, [q[0], 0, q[1]], [p[0], Y0 + 0.02, p[1]], 0.24, 'concrete', 8); }
-  buildMass(b, at, {ring: [[-553.35, 49], [-551.14, 50.86], [-554.93, 55.28], [-557.15, 53.42]], top: 28.6, c: 'red', walls: [{wall: 'red', floors: [0], cols: [], frame: 'frame', items: grid([[1.45, 1.1]], storeys(4, 6.1, 3, 8))}, 'none', 'plain', 'plain']});
+  buildMass(b, at, {ring: [[-553.35, 49], [-551.14, 50.86], [-554.93, 55.28], [-557.15, 53.42]], top: 28.6, c: 'red', walls: [{wall: 'red', floors: [0], cols: [], frame: 'frame', items: grid([[1.45, 1.1]], storeys(4, 6.1, 3, 8))}, 'plain', 'plain', 'plain']});
   endParts(b);
 }

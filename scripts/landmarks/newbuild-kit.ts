@@ -200,7 +200,8 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
     const on = faces.filter(f => h.y[0] < f.y1 - 1e-6 && h.y[1] > f.y0 + 1e-6);
     // an opening over a colour change is cut in the wall of the zone that holds most of it, and only the hole in the others
     const main = on.slice().sort((p, q) => Math.min(q.y1, h.y[1]) - Math.max(q.y0, h.y[0]) - (Math.min(p.y1, h.y[1]) - Math.max(p.y0, h.y[0])))[0];
-    if (!main) continue;
+    if (!main) { dropped('above or below its wall', h as Item); continue; }
+    if (t0 < 0 || t1 > F.len) dropped(`past the end of its wall (${F.len.toFixed(2)})`, h as Item);
     if (h.arch) for (const e of [t0, t1]) { // the two corners over an arch, in the plane of the wall
       const s = e === t0 ? 1 : -1, c: Q3 = [e, h.y[1], 0], p = Array.from({length: 6}, (_, k): Q3 => { const a = Math.PI / 2 * k / 5; return [e + s * h.w / 2 * (1 - Math.cos(a)), h.y[1] - h.arch! * (1 - Math.sin(a)), 0]; });
       addPolys(b, F.f, p.slice(1).map((q, k) => ({pts: s > 0 ? [c, p[k], q] : [c, q, p[k]]})) as never, main.c);
@@ -268,8 +269,11 @@ export function balconyFrame(b: BuildingTools, F: FR, ts: number[], ys: number[]
 export const mirror = (d: Design, w: number): Design => ({...d,
   cols: d.cols.map(c => ({...c, t: w - c.t, ...(c.shift ? {shift: -c.shift} : {})})), items: d.items?.map(i => ({...i, t: w - i.t})),
   boxes: d.boxes?.map(([a, c, ...r]) => [w - c, w - a, ...r] as [number, number, number, number, number, Col])});
+/** An opening that stands across a seam falls out of both slices, and one past the end of its wall is never cut: say so, never drop it silently. */
+const dropped = (what: string, i: Item) => console.warn(`newbuild-kit DROPPED ${i.kind ?? 'window'} ${what}: t ${i.t.toFixed(2)} w ${i.w.toFixed(2)} y ${i.y[0].toFixed(2)}-${i.y[1].toFixed(2)}`);
+const seamCheck = (d: Design, t0: number, t1: number) => d.items?.forEach(i => { const a = i.t - i.w / 2, z = i.t + i.w / 2; if ((a <= t0 && z > t0 && t0 > 0) || (z >= t1 && a < t1 && t0 === 0)) dropped(`across a seam (${t0.toFixed(2)}-${t1.toFixed(2)})`, i); });
 /** The stretch t0..t1 of a design as a design of its own (a dark foot under part of a wall, a wall that bends). An opening across the cut is left out. */
-export const slice = (d: Design, t0: number, t1: number, over: Partial<Design> = {}): Design => ({...d,
+export const slice = (d: Design, t0: number, t1: number, over: Partial<Design> = {}): Design => (seamCheck(d, t0, t1), {...d,
   cols: d.cols.filter(c => c.t - c.w / 2 > t0 && c.t + c.w / 2 < t1).map(c => ({...c, t: c.t - t0})), items: d.items?.filter(i => i.t - i.w / 2 > t0 && i.t + i.w / 2 < t1).map(i => ({...i, t: i.t - t0})),
   boxes: d.boxes?.filter(x => x[1] > t0 && x[0] < t1).map(([a, z, ...r]) => [Math.max(0, a - t0), Math.min(t1, z) - t0, ...r] as [number, number, number, number, number, Col]), ...over});
 /** Even columns: `n` windows `w` wide over a front `W` wide, all with the letters `s`. */

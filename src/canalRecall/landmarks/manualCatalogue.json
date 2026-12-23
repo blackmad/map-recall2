@@ -16006,6 +16006,7 @@
   },
   {
     "id": "haparandaweg-902-950",
+    "category": "ordinary",
     "name": "Het Pakhuis, Haparandaweg 902-950",
     "modelUrl": "./models/haparandaweg-902-950.glb",
     "suppressOsmIds": [
@@ -16522,6 +16523,7 @@
   },
   {
     "id": "haparandaweg-746-786",
+    "category": "ordinary",
     "name": "Haparandaweg 746-786",
     "modelUrl": "./models/haparandaweg-746-786.glb",
     "suppressOsmIds": [
@@ -16677,6 +16679,7 @@
   },
   {
     "id": "haparandaweg-870-900",
+    "category": "ordinary",
     "name": "Haparandaweg 870-900",
     "modelUrl": "./models/haparandaweg-870-900.glb",
     "suppressOsmIds": [
@@ -16795,6 +16798,7 @@
   },
   {
     "id": "haparandaweg-952-1002",
+    "category": "ordinary",
     "name": "Haparandaweg 952-1002",
     "modelUrl": "./models/haparandaweg-952-1002.glb",
     "suppressOsmIds": [
@@ -16984,6 +16988,7 @@
   },
   {
     "id": "haparandaweg-788-868",
+    "category": "ordinary",
     "name": "Haparandaweg 788-868",
     "modelUrl": "./models/haparandaweg-788-868.glb",
     "suppressOsmIds": [
@@ -78568,6 +78573,7 @@
   },
   {
     "id": "blok0-ij4you",
+    "category": "ordinary",
     "name": "IJ4You",
     "modelUrl": "./models/blok0-ij4you.glb",
     "suppressOsmIds": [
@@ -78790,6 +78796,7 @@
   },
   {
     "id": "de-rede",
+    "category": "ordinary",
     "name": "De Rede",
     "modelUrl": "./models/de-rede.glb",
     "suppressOsmIds": [
@@ -93067,6 +93074,7 @@
   },
   {
     "id": "houthavenkade-26",
+    "category": "ordinary",
     "name": "Houthavenkade 26 block, Houthavens",
     "modelUrl": "./models/houthavenkade-26.glb",
     "suppressOsmIds": [
@@ -100996,6 +101004,7 @@
   },
   {
     "id": "wiborgeiland-76",
+    "category": "ordinary",
     "name": "Wiborgeiland, the long row of gables",
     "modelUrl": "./models/wiborgeiland-76.glb",
     "suppressOsmIds": [
@@ -101564,6 +101573,7 @@
   },
   {
     "id": "revaleiland-121",
+    "category": "ordinary",
     "name": "Revaleiland, the block with the rounded corners",
     "modelUrl": "./models/revaleiland-121.glb",
     "suppressOsmIds": [
@@ -279094,6 +279104,7 @@
   },
   {
     "id": "haparandadam-2",
+    "category": "ordinary",
     "name": "Haparandadam 2",
     "modelUrl": "./models/haparandadam-2.glb",
     "suppressOsmIds": [
@@ -313701,6 +313712,7 @@
   },
  {
   "id": "haparanda",
+  "category": "ordinary",
   "name": "Haparanda, Haparandaweg and Houthavenkade",
   "modelUrl": "./models/haparanda.glb",
   "suppressOsmIds": [
@@ -313896,9 +313908,14 @@
  },
  {
   "id": "haparandaweg-930-942",
+  "category": "ordinary",
   "name": "Haparandaweg 930-942 and Houthavenkade 61-67",
   "modelUrl": "./models/haparandaweg-930-942.glb",
   "suppressOsmIds": [
+   "w401424709",
+   "w401424715",
+   "w401424716",
+   "w401424730",
    "NL.IMBAG.Pand.0363100012243479"
   ],
   "spatialSuppression": false,
@@ -314033,9 +314050,12 @@
  },
  {
   "id": "houthavenkade-45-51",
+  "category": "ordinary",
   "name": "Houthavenkade 45-51",
   "modelUrl": "./models/houthavenkade-45-51.glb",
   "suppressOsmIds": [
+   "w401424717",
+   "w401424711",
    "NL.IMBAG.Pand.0363100012243793",
    "NL.IMBAG.Pand.0363100012243795",
    "NL.IMBAG.Pand.0363100012243797",
@@ -314219,6 +314239,7 @@
  },
  {
   "id": "haparandaweg-247357",
+  "category": "ordinary",
   "name": "Haparandaweg and Houthavenkade, west of Haparandadam 2",
   "modelUrl": "./models/haparandaweg-247357.glb",
   "suppressOsmIds": [
@@ -314420,6 +314441,7 @@
  },
  {
   "id": "haparandaweg-dok",
+  "category": "ordinary",
   "name": "Dok",
   "modelUrl": "./models/haparandaweg-dok.glb",
   "suppressOsmIds": [
@@ -314510,6 +314532,7 @@
  },
  {
   "id": "afzelia-houthavens",
+  "category": "ordinary",
   "name": "Afzelia, five gables between two brick blocks",
   "modelUrl": "./models/afzelia-houthavens.glb",
   "suppressOsmIds": [
@@ -315041,9 +315064,11 @@
  },
  {
   "id": "houthavenweg-gables",
+  "category": "ordinary",
   "name": "Houthavenweg, the gabled block round the raised court",
   "modelUrl": "./models/houthavenweg-gables.glb",
   "suppressOsmIds": [
+   "w1229657355",
    "NL.IMBAG.Pand.0363100012247551"
   ],
   "spatialSuppression": false,
@@ -315277,6 +315302,7 @@
  },
  {
   "id": "karlskrona-hof",
+  "category": "ordinary",
   "name": "Court at the Karlskrona side of Libau-eiland, round corners and waves",
   "modelUrl": "./models/karlskrona-hof.glb",
   "suppressOsmIds": [
@@ -315507,6 +315533,7 @@
  },
  {
   "id": "libau-loodsen",
+  "category": "ordinary",
   "name": "Libau-eiland, the timber warehouses",
   "modelUrl": "./models/libau-loodsen.glb",
   "suppressOsmIds": [
@@ -315713,9 +315740,11 @@
  },
  {
   "id": "libau-noord-oost",
+  "category": "ordinary",
   "name": "Libau-eiland, U-block east",
   "modelUrl": "./models/libau-noord-oost.glb",
   "suppressOsmIds": [
+   "w1301262174",
    "NL.IMBAG.Pand.0363100012570386"
   ],
   "spatialSuppression": false,
@@ -315844,6 +315873,7 @@
  },
  {
   "id": "libau-noord-west",
+  "category": "ordinary",
   "name": "Libau-eiland, U-block west with the pavilion",
   "modelUrl": "./models/libau-noord-west.glb",
   "suppressOsmIds": [
@@ -316078,6 +316108,7 @@
  },
  {
   "id": "libau-park",
+  "category": "ordinary",
   "name": "Libau-eiland, park side",
   "modelUrl": "./models/libau-park.glb",
   "suppressOsmIds": [
@@ -316282,6 +316313,7 @@
  },
  {
   "id": "libau-zuid",
+  "category": "ordinary",
   "name": "Libau-eiland, timber sheds south of the bridge",
   "modelUrl": "./models/libau-zuid.glb",
   "suppressOsmIds": [
@@ -316423,6 +316455,7 @@
  },
  {
   "id": "memel-153",
+  "category": "ordinary",
   "name": "Memeleiland, park side",
   "modelUrl": "./models/memel-153.glb",
   "suppressOsmIds": [
@@ -316618,6 +316651,7 @@
  },
  {
   "id": "memel-west",
+  "category": "ordinary",
   "name": "Memeleiland west, two blocks and the bridge over the passage",
   "modelUrl": "./models/memel-west.glb",
   "suppressOsmIds": [
@@ -317126,6 +317160,7 @@
  },
  {
   "id": "narva-247036",
+  "category": "ordinary",
   "name": "Narva-eiland 247036",
   "modelUrl": "./models/narva-247036.glb",
   "suppressOsmIds": [
@@ -317323,6 +317358,7 @@
  },
  {
   "id": "narva-247037",
+  "category": "ordinary",
   "name": "Narva-eiland 247037",
   "modelUrl": "./models/narva-247037.glb",
   "suppressOsmIds": [
@@ -317611,6 +317647,7 @@
  },
  {
   "id": "narva-247038",
+  "category": "ordinary",
   "name": "Narva-eiland 247038",
   "modelUrl": "./models/narva-247038.glb",
   "suppressOsmIds": [
@@ -317896,6 +317933,7 @@
  },
  {
   "id": "narva-250155",
+  "category": "ordinary",
   "name": "Narva-eiland 250155",
   "modelUrl": "./models/narva-250155.glb",
   "suppressOsmIds": [
@@ -318252,6 +318290,7 @@
  },
  {
   "id": "narva-250156",
+  "category": "ordinary",
   "name": "Narva-eiland 250156",
   "modelUrl": "./models/narva-250156.glb",
   "suppressOsmIds": [
@@ -318421,9 +318460,12 @@
  },
  {
   "id": "narva-252366",
+  "category": "ordinary",
   "name": "Narva-eiland, north-eastern rows",
   "modelUrl": "./models/narva-252366.glb",
   "suppressOsmIds": [
+   "w725476475",
+   "w936343679",
    "NL.IMBAG.Pand.0363100012252366"
   ],
   "spatialSuppression": false,
@@ -318553,6 +318595,7 @@
  },
  {
   "id": "revaleiland-186",
+  "category": "ordinary",
   "name": "Revaleiland, the red block with the twin shafts",
   "modelUrl": "./models/revaleiland-186.glb",
   "suppressOsmIds": [
@@ -318881,6 +318924,7 @@
  },
  {
   "id": "revaleiland-187",
+  "category": "ordinary",
   "name": "De Nieuwe Houthaven, Revaleiland",
   "modelUrl": "./models/revaleiland-187.glb",
   "suppressOsmIds": [
@@ -319270,6 +319314,7 @@
  },
  {
   "id": "revaleiland-school",
+  "category": "ordinary",
   "name": "The school on Revaleiland",
   "modelUrl": "./models/revaleiland-school.glb",
   "suppressOsmIds": [
@@ -319561,6 +319606,7 @@
  },
  {
   "id": "stettineiland-north",
+  "category": "ordinary",
   "name": "Stettineiland, the northern row of water houses",
   "modelUrl": "./models/stettineiland-north.glb",
   "suppressOsmIds": [
@@ -319799,6 +319845,7 @@
  },
  {
   "id": "stettineiland-south",
+  "category": "ordinary",
   "name": "Stettineiland, the southern row of water houses",
   "modelUrl": "./models/stettineiland-south.glb",
   "suppressOsmIds": [
@@ -320115,6 +320162,7 @@
  },
  {
   "id": "wiborgeiland-solar",
+  "category": "ordinary",
   "name": "Wiborgeiland, the solar house at the head of the island",
   "modelUrl": "./models/wiborgeiland-solar.glb",
   "suppressOsmIds": [

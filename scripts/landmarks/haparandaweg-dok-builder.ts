@@ -51,12 +51,13 @@ export function buildHaparandawegDok(_w: number, _d: number, b: BuildingTools) {
   buildMass(b, at, {ring: slab(p, 0, B, 0, D), y0: UNDER, top: TOP, c: 'brick', soffit: 'concrete', walls: [BRIDGE, 'plain', court(B, BR.map(t => [B - t, 1.05]), TOP, UNDER + 1), 'plain']});
   buildMass(b, at, {ring: slab(p, B, L, 0, D), top: TOP, c: 'brick', walls: [NORTH, 'plain', SOUTH, GATE]});
   const T1 = 26.9, W0 = 37.8, W1 = 49, V1 = 29.3, V2 = 37.3, V3 = 56.2, X1 = 46;
+  const yardSide = tower(V1 - D, [[2.2, 1.7], [5.6, 1.7], [9, 1.7], [12.4, 1.7], [15.7, 1.7]], 7.5); yardSide.items = [...yardSide.items!, ...foot(6, V1 - D)];
   // the west wing
   const WV = 21;
   buildMass(b, at, {ring: slab(p, W0, W1, D, WV), top: TOP - 0.4, c: 'brick', walls: ['plain', court(WV - D, [[2.3, 1.05], [4.75, 2.2], [7.2, 1.05]], TOP - 0.4, 0), court(W1 - W0, [[2, 2.2], [5.6, 1.05], [9.2, 2.2]], TOP - 0.4, 0), court(WV - D, [[2.3, 1.05], [4.75, 2.2], [7.2, 1.05]], TOP - 0.4, 0)]});
   // the tower on its colonnade, and the terrace link to the low block
   const tw: [number, number][] = [[2.6, 1.7], [5.7, 1.7], [8.8, 1.7]];
-  buildMass(b, at, {ring: slab(p, B, T1, D, V1), top: TT, c: 'sandstone', walls: [{wall: 'sandstone', floors: [0], cols: [], frame: 'bronze', items: grid([[2.6, 1.7], [5.7, 1.7], [8.8, 1.7]], [[28.1, 29.45]], {surround: [0.12, 0.05, 'ochre']}), boxes: cap(T1 - B, TT, 'sandstone')}, tower(V1 - D, [[2.2, 1.7], [5.6, 1.7], [9, 1.7], [12.4, 1.7], [15.7, 1.7]], 0), {...tower(T1 - B, tw, LINK + 1)}, EAST]});
+  buildMass(b, at, {ring: slab(p, B, T1, D, V1), top: TT, c: 'sandstone', walls: [{wall: 'sandstone', floors: [0], cols: [], frame: 'bronze', items: grid([[2.6, 1.7], [5.7, 1.7], [8.8, 1.7]], [[28.1, 29.45]], {surround: [0.12, 0.05, 'ochre']}), boxes: cap(T1 - B, TT, 'sandstone')}, yardSide, {...tower(T1 - B, tw, LINK + 1)}, EAST]});
   const lk = V2 - V1;
   buildMass(b, at, {ring: slab(p, B, T1, V1, V2), top: LINK, c: 'sandstone', roof: 'green', walls: ['plain', {wall: 'sandstone', floors: [0], cols: [], frame: 'bronze', items: foot(3, lk)}, 'plain', {wall: 'sandstone', floors: [0], cols: [], frame: 'bronze', items: foot(3, lk), boxes: [[0, lk, 6.75, 7.4, 0.12, 'sandstone']]}]});
   rail(b, frontOf(at, p(B, V1), p(B, V2)), 0.05, lk - 0.05, LINK, -0.2, 'bars', 'bronze', false);
