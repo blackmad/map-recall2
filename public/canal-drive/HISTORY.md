@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## 246 more canal buildings, 74 models (2026-12-23)
+## 264 more canal buildings, 76 models (2026-12-23)
 
 The next stretches of block D on the four canals, from the most-seen list down, in the way of the entry of 22 December.
 

@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-672-686",
+ "pand": "0363100012179162",
+ "brief": "scripts/landmarks/prinsengracht-672-686-brief.md",
+ "signature": [
+  "gable-678",
+  "top-682",
+  "gable-672"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 23.1,
+   "centre": [
+    4.8932085,
+    52.3617655
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002979_pano_0006_000073",
+   "capturedAt": "2023-02-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable-678",
+     "kind": "crest",
+     "where": "678: black neck gable hung with carved garlands under a round head",
+     "approxSizeM": [
+      5.3,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001187",
+     "how": "scrollNeckGable, clawLeaves"
+    },
+    {
+     "id": "top-682",
+     "kind": "crest",
+     "where": "682: broad white round-headed top with an arched light",
+     "approxSizeM": [
+      4.1,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001188",
+     "how": "poly, dome, lumps"
+    },
+    {
+     "id": "gable-672",
+     "kind": "crest",
+     "where": "672: low brown gable with hollow sides and two round lights",
+     "approxSizeM": [
+      6.0,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001185",
+     "how": "step gable, sweptEdge"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 18.1,
+   "centre": [
+    4.8933455,
+    52.3616625
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-282",
+   "bearing": 282,
+   "lengthM": 17.2,
+   "centre": [
+    4.893017,
+    52.3617135
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 6.3,
+   "centre": [
+    4.8931156,
+    52.361593
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-193",
+   "bearing": 193,
+   "lengthM": 6.3,
+   "centre": [
+    4.8932164,
+    52.36161
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-193",
+   "bearing": 193,
+   "lengthM": 6.2,
+   "centre": [
+    4.8930115,
+    52.361565
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-282",
+   "bearing": 282,
+   "lengthM": 5.6,
+   "centre": [
+    4.8929755,
+    52.3615955
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w08-103",
+   "bearing": 103,
+   "lengthM": 4.6,
+   "centre": [
+    4.8930631,
+    52.361579
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w09-193",
+   "bearing": 193,
+   "lengthM": 4.2,
+   "centre": [
+    4.893287,
+    52.361587
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

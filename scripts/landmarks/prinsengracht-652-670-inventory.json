@@ -1,0 +1,131 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-652-670",
+ "pand": "0363100012179985",
+ "brief": "scripts/landmarks/prinsengracht-652-670-brief.md",
+ "signature": [
+  "gable-656",
+  "gable-668",
+  "bay-654"
+ ],
+ "walls": [
+  {
+   "tag": "w01-14",
+   "bearing": 14,
+   "lengthM": 14,
+   "centre": [
+    4.892309,
+    52.3618895
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002952_pano_0003_000787",
+   "capturedAt": "2023-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable-656",
+     "kind": "crest",
+     "where": "656: black gable with white pinnacles and a pointed top",
+     "approxSizeM": [
+      6.2,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001181",
+     "how": "step gable, sweptEdge"
+    },
+    {
+     "id": "gable-668",
+     "kind": "crest",
+     "where": "668: black neck gable with hollow sides, a round head and a carved oval",
+     "approxSizeM": [
+      6.1,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001184",
+     "how": "step gable, sweptEdge, ringSlab"
+    },
+    {
+     "id": "bay-654",
+     "kind": "other",
+     "where": "654: white wooden bay with a balcony on it",
+     "approxSizeM": [
+      1.8,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002979_pano_0008_000045",
+     "how": "oriel, windowRail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 12.5,
+   "centre": [
+    4.8923094,
+    52.361718
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-103",
+   "bearing": 103,
+   "lengthM": 12.3,
+   "centre": [
+    4.8923895,
+    52.361821
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-283",
+   "bearing": 283,
+   "lengthM": 11,
+   "centre": [
+    4.892258,
+    52.3617185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-103",
+   "bearing": 103,
+   "lengthM": 5.8,
+   "centre": [
+    4.8922113,
+    52.3617485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
