@@ -22,7 +22,7 @@ export function buildNieuweHerengracht14(_w: number, _d: number, b: BuildingTool
   const mansard = (f: number, r: number, k: number, l: number): HipBox['levels'] => [{y: 11.3, in: [0, 0, 0, 0]}, {y: 13.5, in: [f, r, k, l]}, {y: 14.1, in: [f * 1.9, r * 1.9, k * 1.9, l * 1.9]}];
   const main: HipBox = {s: [0, LEN], d: [0, -10.66], levels: mansard(0.85, 0.85, 0.85, 0.85)}, rear: HipBox = {s: [7.8, 17.38], d: [-10.69, -16.42], levels: mansard(0, 0.85, 0.85, 0.85)};
   const wing: HipBox = {s: [LEN + 0.03, LEN + 4.75], d: [-0.87, -9.32], levels: [{y: 9.5, in: [0, 0, 0, 0]}, {y: 13.7, in: [3.0, 0, 3.0, 0]}]};
-  const [L0, , , east] = sides(P, main), [W0] = sides(P, wing);
+  const [L0, , , east] = sides(P, main), [W0] = sides(P, wing), [, rw, , re] = sides(P, rear);
   const wide = [-10.6, -7.87, -5.07, 5.07, 7.87, 10.6].map(s => ax + s), slim = [ax - 1.92, ax + 1.92];
   const arched = (s: number, w: number, y: V2, c: number): Win => at(s, w, y, SASH(c, 4), {head: {spring: y[1] - 0.13, segmental: true}} as Partial<Win>);
   const heads = (t: BuildingTools, F: FR, s: number, w: number, y: V2, sill: boolean) => { archBand(t, F, s, y[1] - 0.12, w + 0.12, 0.13, C.head, 0.26, 0.05); if (sill) slab(t, F.f, s, y[0] - 0.12, w + 0.2, 0.12, 0.16, C.hard, 0); for (const sg of [-1, 1]) slab(t, F.f, s + sg * (w / 2 + 0.05), y[0], 0.1, y[1] - y[0] - 0.14, 0.05, C.stone, 0); };
@@ -45,5 +45,7 @@ export function buildNieuweHerengracht14(_w: number, _d: number, b: BuildingTool
   });
   const fe = front('nh14e', east, [[99, C.brick]], [3.4, 7.2].flatMap(s => ROWS.map(y => arched(s, 1.04, y, 3))), (t, F) => { for (const y of ROWS) for (const s of [3.4, 7.2]) heads(t, F, s, 1.04, y, true); for (const y of [1.0, 4.22, 7.58]) longBand(t, F, 0, F.len, y, y + 0.1, 0.08, C.hard); eaves(t, F, 10.2, 11.34, 0.5, C.stone); });
   const WR: [number, number][] = [[1.0, 3.0], [4.3, 6.24], [7.36, 8.5]], fw = front('nh14w', W0, [[99, C.brick]], WR.map(y => at(2.26, 1.24, y, SASH(3, y[1] - y[0] > 1.5 ? 4 : 3))), (t, F) => { for (const y of WR) { archBand(t, F, 2.26, y[1], 1.3, 0.06, C.head, 0.24, 0.05); slab(t, F.f, 2.26, y[0] - 0.12, 1.44, 0.12, 0.13, C.hard, 0); } eaves(t, F, 8.96, 9.54, 0.36, C.stone); });
-  raiseBoxes(b, raw, hipBoxes(P, [main, rear, wing]), [f, fe, fw], {wall: C.brick, roof: C.roof, ledge: C.white, frame: C.frame}, w => w.len < 6 && w.n[0] * L0.N[0] + w.n[1] * L0.N[1] > -0.9);
+  /** the back wing's sides, inferred like the east side */
+  const back = (tag: string, L: typeof L0) => { const c = [L.L * 0.29, L.L * 0.73]; return front(tag, L, [[99, C.brick]], c.flatMap(s => ROWS.map(y => arched(s, 1.04, y, 3))), (t, F) => { for (const y of ROWS) for (const s of c) heads(t, F, s, 1.04, y, true); eaves(t, F, 10.2, 11.34, 0.4, C.stone); }); };
+  raiseBoxes(b, raw, hipBoxes(P, [main, rear, wing]), [f, fe, fw, back('nh14v', rw), back('nh14r', re)], {wall: C.brick, roof: C.roof, ledge: C.white, frame: C.frame}, w => w.len < 6 && w.n[0] * L0.N[0] + w.n[1] * L0.N[1] > -0.9);
 }

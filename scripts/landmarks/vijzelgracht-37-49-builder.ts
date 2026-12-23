@@ -37,7 +37,7 @@ export function buildVijzelgracht3749(_w: number, _d: number, b: BuildingTools) 
 
   // ---- 37 and its side wall with the painted advertisements
   const w37 = grid([[0.98, 0.7], [2.5, 1.34], [4.2, 0.7]], [[4.04, 5.3], [6.3, 7.84], [8.56, 10.02]], w => SASHD(w > 1 ? 2 : 1, 2));
-  const f37 = front('s300a', L(0), [[3.86, C.white], [99, C.h37]], [...w37, at(0.96, 0.86, [0.5, 2.7], SASHD(1, 2)), shopBay(2.0, 4.6, [0.98, 2.5], [2.9, 3.24])], (t, F) => {
+  const f37 = front('s300a', L(0), [[3.86, C.white], [99, C.h37]], [...w37, at(0.96, 0.86, [0.5, 2.7], SASHD(1, 2)), at(3.3, 2.6, [0.98, 2.5], SASHD(1, 1))], (t, F) => {
     const s = S(t, F); trim(t, F, w37, C.h39); s(2.5, 5.52, 1.5, 0.52, 0.09, C.white); poly(t, F.f, 2.5, 6.04, [[-0.75, 0], [0.75, 0], [0, 0.14]], 0.09, C.white, 0); for (const [q, w] of [[-0.42, 0.16], [-0.1, 0.12], [0.2, 0.17], [0.5, 0.1]] as V2[]) lump(t, F, 2.5 + q, 5.78, w, 0.13, 0.05, C.red, 0.09);
     longBand(t, F, 0, F.len, 3.74, 3.86, 0.2, C.white); longBand(t, F, 0, F.len, 3.86, 3.98, 0.3, C.hard); s(3.3, 0.84, 2.8, 0.12, 0.14, C.hard); s(3.3, 0.36, 1.4, 0.08, 0.36, C.iron); for (const q of [1.9, 4.7]) s(q, 0.96, 0.1, 1.6, 0.07, C.white);
     // the front stands above the roof as a screen
@@ -71,7 +71,7 @@ export function buildVijzelgracht3749(_w: number, _d: number, b: BuildingTools) 
 
   // ---- 45
   const w45 = grid([[1.24, 1.22], [3.12, 1.22]], [[4.0, 5.94], [6.96, 8.92], [9.74, 11.66]], () => SASHD(1, 2));
-  const f45 = front('s300e', L(4), [[3.78, C.white], [99, C.h45]], [...w45, shopBay(0.3, 2.3, [0.68, 2.36], [3.24, 3.58], 0.2), at(2.86, 0.62, [0.12, 2.36], DOORD()), at(3.74, 0.66, [0.12, 2.36], DOORD())], (t, F) => {
+  const f45 = front('s300e', L(4), [[3.78, C.white], [99, C.h45]], [...w45, shopBay(0.3, 2.3, [0.54, 2.36], [3.24, 3.58], 0.2), at(2.86, 0.62, [0.12, 2.36], DOORD()), at(3.74, 0.66, [0.12, 2.36], DOORD())], (t, F) => {
     const s = S(t, F); trim(t, F, w45, C.h41); s(F.len / 2, 3.14, F.len - 0.1, 0.56, 0.17, C.shop); for (const y of [3.14, 3.66]) s(F.len / 2, y, F.len - 0.06, 0.05, 0.2, C.gilt); longBand(t, F, 0, F.len, 3.72, 3.86, 0.28, C.hard); lightRow(t, F, 0.3, 2.34, 2.5, 3.04, 4, {frame: C.white, light: C.dark}, 0.02); lightRow(t, F, 2.52, 4.1, 2.5, 3.04, 2, {frame: C.white, light: C.dark}, 0.02); for (const q of [0.12, 2.42, 3.3, F.len - 0.14]) s(q, 0.03, 0.16, 3.1, 0.08, C.white); s(1.3, 0.03, 2.1, 0.62, 0.07, C.white); s(1.3, 0.62, 2.16, 0.08, 0.13, C.hard); for (const d of [2.86, 3.74]) doorLeaf(t, F, at(d, 0.64, [0.12, 2.36], DOORD()), C.shop);
     for (let k = 0; k < 7; k++) s(3.3, 0.9 + k * 0.12, 0.09, 0.1, 0.09, k % 3 ? (k % 3 > 1 ? C.red : C.white) : C.iron, 0.08);
     entablature(t, F, [12.36, 13.0, 13.48], C.white, {proj: 0.5}); dormer(t, F, 2.18, 13.4, 1.36, 1.12, TRIM, {out: 0, deep: 2.2, flat: true, lights: 2}); drawHoistBeam(t, F, 2.22, 14.4, {c: C.iron, reach: 0.9, out: 0.06});
@@ -79,7 +79,7 @@ export function buildVijzelgracht3749(_w: number, _d: number, b: BuildingTools) 
 
   // ---- 47
   const w47 = [...grid([[1.28, 1.22], [3.18, 1.22]], [[5.46, 7.3]], () => SASHD(3, 2))], a7 = 2.24;
-  const f47 = front('s300f', L(5), [[5.06, C.shop], [99, C.h47]], [...w47, at(0.74, 0.8, [2.92, 4.84], SASHD(2, 3)), at(1.74, 0.8, [2.92, 4.84], SASHD(2, 3)), at(0.74, 0.8, [0.2, 2.66], DOORD()), at(1.74, 0.8, [0.2, 2.66], SASHD(1, 1)), shopBay(2.62, 3.94, [1.0, 2.9], [0.64, 0.9], 0.08), at(3.28, 1.3, [3.04, 4.62], SASHD(1, 1))], (t, F) => {
+  const f47 = front('s300f', L(5), [[5.06, C.shop], [99, C.h47]], [...w47, at(0.74, 0.8, [2.92, 4.84], SASHD(2, 3)), at(1.74, 0.8, [2.92, 4.84], SASHD(2, 3)), at(0.74, 0.8, [0.2, 2.66], DOORD()), at(1.74, 0.8, [0.2, 2.66], SASHD(1, 1)), shopBay(2.62, 3.94, [1.0, 2.9]), at(3.28, 1.3, [3.04, 4.62], SASHD(1, 1))], (t, F) => {
     const s = S(t, F); trim(t, F, w47, C.h37); for (const q of [0.24, 1.24, 2.24]) s(q, 0.05, 0.15, 4.95, 0.09, C.white); for (const y of [2.72, 4.9]) s(1.24, y, 2.14, 0.15, 0.1, C.white); s(1.24, 5.05, 2.3, 0.1, 0.2, C.white); for (const q of [2.54, 4.02]) s(q, 0.95, 0.12, 3.75, 0.09, C.white); s(3.28, 4.66, 1.6, 0.13, 0.12, C.white); s(3.28, 0.05, 1.5, 0.5, 0.08, C.hard); for (const g of [-1, 1]) poly(t, F.f, 0.74 + (g > 0 ? 1 : 0), 3.34, [[-0.2, 0], [0, -0.26], [0.2, 0], [0, 0.26]], 0.04, C.white, -0.1); doorLeaf(t, F, at(0.74, 0.8, [0.2, 2.66], DOORD()), C.shop); s(1.24, 0.03, 2.1, 0.16, 0.5, C.hard);
     const out: V2[] = [[2.13, 8.0], [2.13, 9.1], [1.98, 9.3], [1.92, 9.8], [1.72, 10.4], [1.36, 10.9], [0.9, 11.34], [0.56, 11.8], [0.36, 12.3], [0.3, 12.7]];
     gableFace(t, F.f, [...out.map(([x, y]): V2 => [a7 + x, y]), ...out.slice().reverse().map(([x, y]): V2 => [a7 - x, y])], 0.45, C.h47, 0.05, [{s: a7, w: 0.94, y: [8.06, 9.62], cols: 3, rows: 4, frame: C.frame, depth: 0.08, ring: {w: 0.1, c: C.white}}, ...[-1, 1].map(g => ({s: a7 + g * 0.84, w: 0.42, y: [8.06, 8.94] as V2, cols: 1, rows: 1, frame: C.frame, depth: 0.08, ring: {w: 0.08, c: C.white}})), {s: a7, w: 0.72, y: [10.14, 10.78], cols: 2, frame: C.frame, depth: 0.08, ring: {w: 0.08, c: C.white}}]);

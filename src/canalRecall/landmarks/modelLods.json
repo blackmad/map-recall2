@@ -13478,27 +13478,27 @@
   }
  },
  "nieuwe-herengracht-14": {
-  "sourceHash": "79139ad52592fb26",
+  "sourceHash": "6d8d5d33f314226f",
   "buildVersion": 2,
-  "bytes": 74372,
-  "triangles": 2829,
+  "bytes": 80728,
+  "triangles": 3252,
   "lod2": {
-   "sourceHash": "79139ad52592fb26",
+   "sourceHash": "6d8d5d33f314226f",
    "buildVersion": 6,
-   "bytes": 35492,
-   "triangles": 772
+   "bytes": 37068,
+   "triangles": 862
   }
  },
  "nieuwe-herengracht-18": {
-  "sourceHash": "ee1f748d4b19b215",
+  "sourceHash": "5ad3932ad42fa719",
   "buildVersion": 2,
-  "bytes": 73604,
-  "triangles": 3712,
+  "bytes": 74384,
+  "triangles": 3776,
   "lod2": {
-   "sourceHash": "ee1f748d4b19b215",
+   "sourceHash": "5ad3932ad42fa719",
    "buildVersion": 6,
-   "bytes": 27080,
-   "triangles": 1178
+   "bytes": 27284,
+   "triangles": 1185
   }
  },
  "nieuwe-herengracht-20": {
@@ -13575,15 +13575,15 @@
   }
  },
  "vijzelgracht-13-19": {
-  "sourceHash": "40d8b4fa1201e4dc",
+  "sourceHash": "8ceda475f790ef62",
   "buildVersion": 2,
-  "bytes": 61792,
-  "triangles": 2433,
+  "bytes": 61824,
+  "triangles": 2435,
   "lod2": {
-   "sourceHash": "40d8b4fa1201e4dc",
+   "sourceHash": "8ceda475f790ef62",
    "buildVersion": 6,
-   "bytes": 18336,
-   "triangles": 609
+   "bytes": 18424,
+   "triangles": 618
   }
  },
  "vijzelgracht-21-25": {
@@ -13612,29 +13612,29 @@
   }
  },
  "vijzelgracht-37-49": {
-  "sourceHash": "940b015ab92a6969",
+  "sourceHash": "a2ab8b9796921b97",
   "buildVersion": 3,
-  "bytes": 128180,
-  "triangles": 5775,
+  "bytes": 128044,
+  "triangles": 5772,
   "far": true,
   "lod2": {
-   "sourceHash": "940b015ab92a6969",
+   "sourceHash": "a2ab8b9796921b97",
    "buildVersion": 6,
-   "bytes": 18264,
+   "bytes": 18304,
    "triangles": 600,
    "cap": 600
   }
  },
  "vijzelgracht-51-63": {
-  "sourceHash": "3b780b9055c9f471",
+  "sourceHash": "865a6e520725e16f",
   "buildVersion": 2,
-  "bytes": 94376,
-  "triangles": 4497,
+  "bytes": 94592,
+  "triangles": 4514,
   "lod2": {
-   "sourceHash": "3b780b9055c9f471",
+   "sourceHash": "865a6e520725e16f",
    "buildVersion": 6,
-   "bytes": 28380,
-   "triangles": 1110
+   "bytes": 28604,
+   "triangles": 1124
   }
  },
  "vijzelgracht-20-26": {

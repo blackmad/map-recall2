@@ -61,7 +61,7 @@ export function buildNieuweHerengracht18(_w: number, _d: number, b: BuildingTool
   const fe = front('nh18e', east, [[2.55, C.base], [99, C.brick]], [...wide.flatMap(s => ROWS.map((_, k) => small(s, 1.62, k))), ...ROWS.map((_, k) => small(11.1, 1.08, k)), small(8.2, 1.62, 2), at(5.2, 1.9, [11.2, 11.9], SASH(4, 1)), at(8.0, 0.9, [7.9, 8.3], SASH(2, 1)), at(8.0, 0.9, [4.4, 4.8], SASH(2, 1))], (t, F) => {
     plainCols(t, F); for (const s of wide) for (const y of ROWS) dress(t, F, s, 1.62, y); dress(t, F, 8.2, 1.62, ROWS[2]); for (const y of ROWS) { slab(t, F.f, 11.1, y[0] - 0.12, 1.24, 0.12, 0.13, C.hard, 0); fan(t, F, 11.1, y[1], 1.08, C.brick, 0.3); } for (const s of [11.3, 21.6]) dormer(t, F, s, 13.9, 1.5, 1.42, {trim: C.white, frame: C.frame, dark: C.dark}, {flat: true, out: 0, deep: 1.6}); for (const s of [11.3, 21.6]) dormerBars(t, F, s, 13.9, 1.5, 1.42, 0, 4, 3, C.white);
   });
-  const inferred = [6.6, 10.6, 14.6, 18.6];
+  const inferred = [6.6, 10.6, 14.6, 18.6, 21.9];
   const fw = front('nh18w', west, [[2.55, C.base], [99, C.brick]], inferred.flatMap(s => ROWS.map((_, k) => small(s, 1.62, k))), (t, F) => { plainCols(t, F); for (const s of inferred) for (const y of ROWS) dress(t, F, s, 1.62, y); slab(t, F.f, 2.1, 10.3, 1.7, 2.1, 0.07, C.hard, 0); for (const x of [-0.4, 0.4]) slab(t, F.f, 2.1 + x, 10.38, 0.74, 1.94, 0.06, C.white, 0.07); });
   const wins = (L: number, n: number): Win[] => Array.from({length: n}, (_, k) => at((k + 0.5) * L / n, L / n - 0.3, [1.35, 2.25], SASH(2, 1)));
   const an = front('nh18a', A0, [[1.4, C.brick], [99, C.base]], [], (t, F) => { longBand(t, F, 0, F.len, 2.36, 2.54, 0.14, C.white); });

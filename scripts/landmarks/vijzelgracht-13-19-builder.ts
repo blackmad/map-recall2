@@ -49,7 +49,7 @@ export function buildVijzelgracht1319(_w: number, _d: number, b: BuildingTools) 
 
   // ---- 15
   const w15 = grid([1.42, 3.4], 1.08, [[3.98, 5.72], [6.46, 8.24]], SASHD(1, 2));
-  const f15 = front('s300b', L(1), [[3.5, C.wood], [99, C.h15]], [...w15, shopBay(0.4, 2.5, [0.5, 2.2], [2.98, 3.3], 0.18), at(3.5, 1.0, [0.12, 2.2], DOORD()), at(2.68, 0.2, [0.5, 2.2], SASHD(1, 1))], (t, F) => {
+  const f15 = front('s300b', L(1), [[3.5, C.wood], [99, C.h15]], [...w15, shopBay(0.4, 2.5, [0.4, 2.24], [2.98, 3.3], 0.18), at(3.5, 1.0, [0.12, 2.2], DOORD()), at(2.68, 0.2, [0.5, 2.2], SASHD(1, 1))], (t, F) => {
     const s = S(t, F); for (const w of w15) { surround(t, F, w.s, w.w, w.y, C.white); const y = w.y[1]; for (const [q, r] of [[-0.62, -0.25], [0, 0], [0.62, 0.25]]) poly(t, F.f, w.s + q, y + 0.12, [[-0.1, 0], [0.1, 0], [0.13 + r * 0.2, 0.3], [-0.13 + r * 0.2, 0.3]], 0.07, C.white, 0); fan(t, F, w.s, y + 0.12, 1.2, C.h15, 0.26); }
     for (const y of [5.9, 8.45]) for (const q of [0.3, 2.4, 4.5]) { s(q, y - 0.16, 0.05, 0.36, 0.06, C.iron); lump(t, F, q, y, 0.13, 0.05, 0.05, C.iron); }
     // the gable stone
