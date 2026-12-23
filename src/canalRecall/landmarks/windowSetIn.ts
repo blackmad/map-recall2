@@ -23,6 +23,8 @@
  *
  * Coordinates: landmark frame (x east, y up, z south), metres.
  */
+import earcut from 'earcut';
+import polygonClipping from 'polygon-clipping';
 import type {MaterialSoup} from './facadeCompare';
 import {isCoverMaterial, isOpeningMaterial, isRoofMaterial} from './geometryAudit';
 import {BLOCK_SAMPLES} from './wallRunOpenings';
@@ -43,6 +45,8 @@ export interface SetInOptions {
   mergeGap: number;
   /** A frame component backing the glass may reach this far (m) past it and still move with it. */
   frameSpill: number;
+  /** With `raised`: how much of the glass a sill or lintel standing before it may hide (m); the hole ends at it. */
+  sillLap: number;
   /** Share of a ring `ringOut` (m) outside the hole that must be this run's wall. */
   ringCover: number;
   ringOut: number;
@@ -71,6 +75,13 @@ export interface SetInOptions {
   leaveAbove?: number;
   /** Drop the glass faces nobody can see: the back, turned to the wall, and once the glass stands in the wall the sides lying on the reveal. For a model at its triangle limit. */
   dropHidden?: boolean;
+  /** Lay a cut wall out again as one sheet with its holes, instead of clipping triangle by triangle: then no corner of one
+   * piece lies on the slanted edge of another, which shows as a dotted line of pinholes once positions are rounded. */
+  relay?: boolean;
+  /** Raised stone and brick at a window: an arch or head stone the glass was put in front of is cut with the wall; a post or cross
+   * bar in the opening goes in with the glass (left standing it stuck out: De Ateliers), or stays when it stands well before it; a
+   * border round the glass goes in with it. */
+  raised?: boolean;
   /**
    * The reveal strips run this far (m) past what closes them (the glass or frame front), out of sight beside it. Ending exactly on it
    * they share corners with the frame plate, which then welds to the wall: the audits read the frame as wall in front of its glass.
@@ -81,7 +92,7 @@ export interface SetInOptions {
 }
 
 export const SET_IN_OPTIONS: SetInOptions = {
-  depth: 0.15, minDepth: 0.06, style: 'wall', insetBelow: WINDOW_GRID_OPTIONS.insetBelow, mergeGap: 0.2, frameSpill: 0.4,
+  depth: 0.15, minDepth: 0.06, style: 'wall', insetBelow: WINDOW_GRID_OPTIONS.insetBelow, mergeGap: 0.2, frameSpill: 0.4, sillLap: 0.2,
   excludeGrow: 0.6, lap: 0.012, ringCover: 0.9, ringOut: 0.15, ringNarrow: 0.06, holeCover: 0.8, edgeBand: 0.15, blockFront: BLOCK_SAMPLES.depths[1], maxWidth: WINDOW_GRID_OPTIONS.paneMaxWidth,
   maxHeight: WINDOW_GRID_OPTIONS.paneMaxHeight,
 };
@@ -101,6 +112,8 @@ export interface SetInReport {
   movedVertices: number;
   removedTriangles: number;
   addedTriangles: number;
+  /** Per wall: how many openings it has (curtain glass and door lights left out) and the centres of those set in. */
+  fronts: {openings: number; set: V3[]}[];
   /** What blocked openings: material name and where the first blocking hit lay (`front` of the wall face, `behind` it). */
   blockedBy: Record<string, number>;
 }
@@ -205,10 +218,116 @@ export function overlapArea(poly: P2[], r: Rect): number {
 }
 
 /** What an opening removes from a triangle: everything inside its outline (half-planes a*u + b*y <= c in the frame of its run), between `back` and `front` along the normal when those are given. */
-interface Cut { f: Frame; sides: [number, number, number][]; back?: number; front?: number }
+interface Cut { f: Frame; sides: [number, number, number][]; hole?: P2[]; back?: number; front?: number }
 const rectSides = (r: Rect): Cut['sides'] => [[-1, 0, -r.u0], [1, 0, r.u1], [0, -1, -r.y0], [0, 1, r.y1]];
 const outlineSides = (h: P2[]): Cut['sides'] => h.map((p, i) => { const q = h[(i + 1) % h.length], a = q[1] - p[1], b = p[0] - q[0]; return [a, b, a * p[0] + b * p[1]]; });
 const area3 = (p: V3[]) => { let x = 0, y = 0, z = 0; for (let i = 1; i + 1 < p.length; i++) { const u = [0, 1, 2].map(k => p[i][k] - p[0][k]), v = [0, 1, 2].map(k => p[i + 1][k] - p[0][k]); x += u[1] * v[2] - u[2] * v[1]; y += u[2] * v[0] - u[0] * v[2]; z += u[0] * v[1] - u[1] * v[0]; } return Math.hypot(x, y, z) / 2; };
+const cross2 = (a: P2, b: P2, c: P2) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+const area2 = (p: P2[]) => p.reduce((t, a, i) => { const b = p[(i + 1) % p.length]; return t + a[0] * b[1] - b[0] * a[1]; }, 0) / 2;
+const inside2 = (p: P2, loop: P2[]) => { let odd = false; loop.forEach((a, i) => { const b = loop[(i + 1) % loop.length]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < a[0] + (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1])) odd = !odd; }); return odd; };
+const distToEdge = (p: P2, a: P2, b: P2) => { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(p[0] - a[0] - dx * t, p[1] - a[1] - dy * t); };
+/** Two loops whose edges cross, or come closer than `gap`. */
+const loopsMeet = (p: P2[], q: P2[], gap: number) => p.some((a, i) => {
+  const b = p[(i + 1) % p.length];
+  return q.some((c, j) => {
+    const d = q[(j + 1) % q.length];
+    if (cross2(a, b, c) * cross2(a, b, d) < 0 && cross2(c, d, a) * cross2(c, d, b) < 0) return true;
+    return Math.min(distToEdge(a, c, d), distToEdge(b, c, d), distToEdge(c, a, b), distToEdge(d, a, b)) < gap;
+  });
+});
+/**
+ * `relay`: the cut triangles of one flat wall as one sheet. Triangles in one plane and material that share edges give an outline; the
+ * holes go into it whole. A wall it cannot say that way (an outline that is not a clean set of loops, or an area that does not add up) is left for the clipping, triangle by triangle.
+ */
+function relayWalls(drillHoles: ReadonlyMap<number, Cut[]>, triV: (t: number) => V3[], material: (t: number) => number) {
+  const done = new Set<number>(), sheets: {material: number; corners: V3[]}[] = [], GAP = 1e-3;
+  const at = (p: V3) => p.map(c => Math.round(c * 1e5)).join(','), planes = new Map<string, {n: V3; tris: number[]}>();
+  for (const [t, cuts] of drillHoles) {
+    if (cuts.some(c => !c.hole || c.back !== undefined || c.front !== undefined)) continue;
+    const [a, b, c] = triV(t), p = [0, 1, 2].map(k => b[k] - a[k]), q = [0, 1, 2].map(k => c[k] - a[k]);
+    const n: V3 = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]], l = Math.hypot(...n);
+    if (l < 1e-9) continue;
+    for (let k = 0; k < 3; k++) n[k] /= l;
+    const key = [material(t), ...n.map(v => Math.round(v * 1e3) + 0), Math.round((n[0] * a[0] + n[1] * a[1] + n[2] * a[2]) * 1e3)].join('|');
+    const g = planes.get(key) ?? {n, tris: []};
+    g.tris.push(t); planes.set(key, g);
+  }
+  for (const {n, tris} of planes.values()) {
+    // connected by whole shared edges
+    const byEdge = new Map<string, number[]>(), left = new Set(tris);
+    for (const t of tris) triV(t).forEach((p, i, v) => { const k = [at(p), at(v[(i + 1) % 3])].sort().join('/'); byEdge.set(k, [...byEdge.get(k) ?? [], t]); });
+    for (const first of tris) {
+      if (!left.delete(first)) continue;
+      const group = [first];
+      for (let i = 0; i < group.length; i++) triV(group[i]).forEach((p, j, v) => { for (const t of byEdge.get([at(p), at(v[(j + 1) % 3])].sort().join('/')) ?? []) if (left.delete(t)) group.push(t); });
+      const sheet = relaySheet(group.map(triV), n, [...new Set(group.flatMap(t => drillHoles.get(t)!))]);
+      if (!sheet) continue;
+      sheets.push({material: material(first), corners: sheet});
+      for (const t of group) done.add(t);
+    }
+  }
+  return {done, sheets};
+
+  function relaySheet(group: V3[][], n: V3, cuts: Cut[]): V3[] | undefined {
+    const next = new Map<string, {p: V3; q: V3}>(), open = new Map<string, {p: V3; q: V3}>();
+    for (const v of group) for (let i = 0; i < 3; i++) {
+      const p = v[i], q = v[(i + 1) % 3], back = `${at(q)}/${at(p)}`, key = `${at(p)}/${at(q)}`;
+      if (open.delete(back)) continue;
+      if (open.has(key)) return undefined; // the same edge twice the same way: triangles lie over each other
+      open.set(key, {p, q});
+    }
+    for (const e of open.values()) { if (next.has(at(e.p))) return undefined; next.set(at(e.p), e); }
+    const loops: V3[][] = [];
+    while (next.size) {
+      const [start] = next.keys(), loop: V3[] = [];
+      for (let k = start; ;) { const e = next.get(k); if (!e) return undefined; next.delete(k); loop.push(e.p); k = at(e.q); if (k === start) break; }
+      loops.push(loop);
+    }
+    // the sheet's own axes: e1 level, e2 up along it; the loops run counter-clockwise round it
+    const h = Math.hypot(n[0], n[2]), e1: V3 = [n[2] / h, 0, -n[0] / h], e2: V3 = [n[1] * e1[2] - n[2] * e1[1], n[2] * e1[0] - n[0] * e1[2], n[0] * e1[1] - n[1] * e1[0]];
+    if (h < 0.1) return undefined;
+    const flat = (p: V3): P2 => [p[0] * e1[0] + p[2] * e1[2], p[0] * e2[0] + p[1] * e2[1] + p[2] * e2[2]];
+    const d0 = n[0] * group[0][0][0] + n[1] * group[0][0][1] + n[2] * group[0][0][2];
+    const outer = loops.filter(l => area2(l.map(flat)) > 0), voids = loops.filter(l => area2(l.map(flat)) <= 0);
+    if (outer.length !== 1) return undefined;
+    const holes = cuts.map(({f, hole}) => hole!.map(([uu, yy]): V3 => {
+      const sv = (d0 - n[0] * f.tx * uu - n[1] * yy - n[2] * f.tz * uu) / (n[0] * f.nx + n[2] * f.nz);
+      return [f.tx * uu + f.nx * sv, yy, f.tz * uu + f.nz * sv];
+    }));
+    const outer2 = outer[0].map(flat), voids2 = voids.map(l => l.map(flat)), holes2 = holes.map(l => l.map(flat));
+    const clean = holes2.every((l, i) => l.every(p => inside2(p, outer2)) && !loopsMeet(l, outer2, GAP)
+      && [...voids2, ...holes2.slice(0, i)].every(v => !loopsMeet(l, v, GAP) && !inside2(l[0], v) && !inside2(v[0], l)));
+    if (clean) return lay([outer[0], ...voids, ...holes]);
+    // a hole over the edge of the wall, or two that touch: what is left, by polygon difference, corners put back where they came from
+    const known = new Map([outer[0], ...voids, ...holes].flat().map(p => [flat(p).map(c => Math.round(c * 1e4)).join(','), p]));
+    const lift = ([x, y]: P2): V3 => known.get([x, y].map(c => Math.round(c * 1e4)).join(',')) ?? [e1[0] * x + e2[0] * y + n[0] * d0, e2[1] * y + n[1] * d0, e1[2] * x + e2[2] * y + n[2] * d0];
+    let rest: P2[][][];
+    try { rest = polygonClipping.difference([outer2, ...voids2], ...holes2.map(l => [l])) as P2[][][]; } catch { return undefined; }
+    const out: V3[] = [];
+    for (const rings of rest) {
+      const laid = lay(rings.map(r => r.slice(0, -1).map(lift)));
+      if (!laid) return undefined;
+      out.push(...laid);
+    }
+    return out;
+
+    /** One outline with its holes as triangles. */
+    function lay(loops: V3[][]): V3[] | undefined {
+      const corners = loops.flat(), pts = loops.map(l => l.map(flat)), starts: number[] = [];
+      pts.slice(0, -1).reduce((at0, l) => { starts.push(at0 + l.length); return at0 + l.length; }, 0);
+      const idx = earcut(pts.flat(2), starts), flatAll = pts.flat(), out: V3[] = [];
+      let got = 0;
+      for (let i = 0; i < idx.length; i += 3) {
+        const [a, b, c] = [idx[i], idx[i + 1], idx[i + 2]], ar = cross2(flatAll[a], flatAll[b], flatAll[c]) / 2;
+        got += Math.abs(ar);
+        if (Math.abs(ar) < 1e-8) continue;
+        out.push(corners[a], ...(ar > 0 ? [corners[b], corners[c]] : [corners[c], corners[b]]));
+      }
+      const want = Math.abs(area2(pts[0])) - pts.slice(1).reduce((t, l) => t + Math.abs(area2(l)), 0);
+      return Math.abs(got - want) < 1e-4 * Math.max(1, want) ? out : undefined;
+    }
+  }
+}
 /** A planar convex polygon minus a cut: convex pieces in the polygon's own plane and winding. Clear of the cut it comes back whole. */
 function subtractCut(poly: V3[], cut: Cut, minArea = 1e-6): V3[][] {
   const {f} = cut, out: V3[][] = [];
@@ -240,7 +359,7 @@ interface Comp { tris: number[]; verts: number[]; min: V3; max: V3; mat: number 
 export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> = {}): SetInResult {
   const o = {...SET_IN_OPTIONS, ...options};
   const P = soup.positions, I = soup.indices, nTri = I.length / 3;
-  const report: SetInReport = {stickerPanes: 0, openings: 0, setIn: 0, openingsAt: [], skipped: {curtain: 0, edge: 0, noWall: 0, blocked: 0, thin: 0, shape: 0, gate: 0}, shallow: 0, movedVertices: 0, removedTriangles: 0, addedTriangles: 0, blockedBy: {}};
+  const report: SetInReport = {stickerPanes: 0, openings: 0, setIn: 0, openingsAt: [], skipped: {curtain: 0, edge: 0, noWall: 0, blocked: 0, thin: 0, shape: 0, gate: 0}, shallow: 0, movedVertices: 0, removedTriangles: 0, addedTriangles: 0, fronts: [], blockedBy: {}};
   const removed = new Set<number>(), added = new Map<number, number[]>();
   const vtx = (i: number): V3 => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]];
   const triV = (t: number): [V3, V3, V3] => [vtx(I[t * 3]), vtx(I[t * 3 + 1]), vtx(I[t * 3 + 2])];
@@ -258,10 +377,11 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
   // non-glass components (welded), with their 3D boxes: bars, frames, surrounds, sills, walls
   const parent = new Map<string, string>();
   const find = (a: string): string => { let r = a; while (parent.get(r) !== r) r = parent.get(r)!; let x = a; while (parent.get(x) !== r) { const n = parent.get(x)!; parent.set(x, r); x = n; } return r; };
-  const key = (v: number) => `${Math.round(P[v * 3] * 500)},${Math.round(P[v * 3 + 1] * 500)},${Math.round(P[v * 3 + 2] * 500)}`;
+  // `raised`: pieces of one material; a white frame and the stone round it share corners but one goes in and the other is drilled (Herengracht 475)
+  const key = (v: number, t: number) => `${o.raised ? soup.triMaterial[t] : ''}|${Math.round(P[v * 3] * 500)},${Math.round(P[v * 3 + 1] * 500)},${Math.round(P[v * 3 + 2] * 500)}`;
   for (let t = 0; t < nTri; t++) {
     if (glassMat[soup.triMaterial[t]]) continue;
-    const ks = [key(I[t * 3]), key(I[t * 3 + 1]), key(I[t * 3 + 2])];
+    const ks = [key(I[t * 3], t), key(I[t * 3 + 1], t), key(I[t * 3 + 2], t)];
     for (const k of ks) if (!parent.has(k)) parent.set(k, k);
     const r = find(ks[0]);
     parent.set(find(ks[1]), r); parent.set(find(ks[2]), find(r));
@@ -270,7 +390,7 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
   const compMap = new Map<string, Comp>(), comps: Comp[] = [];
   for (let t = 0; t < nTri; t++) {
     if (glassMat[soup.triMaterial[t]]) continue;
-    const r = find(key(I[t * 3]));
+    const r = find(key(I[t * 3], t));
     let c = compMap.get(r);
     if (!c) { c = {tris: [], verts: [], min: [Infinity, Infinity, Infinity], max: [-Infinity, -Infinity, -Infinity], mat: soup.triMaterial[t]}; compMap.set(r, c); comps.push(c); }
     c.tris.push(t);
@@ -325,10 +445,11 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
   const claimedComp = new Set<number>();
   const drillHoles = new Map<number, Cut[]>();
   const moves: {verts: number[]; nx: number; nz: number; shift: number}[] = [];
-  const strips: {f: Frame; rect: Rect; top: number; ends: [number, number, number, number]; material: number; outline?: P2[]; ring?: {glass: Rect | P2[]; s: number; material: number}}[] = [];
+  const strips: {f: Frame; rect: Rect; top: number; ends: [number, number, number, number]; material: number; /** Where a sill's top, a lintel's underside or a post's side already lines the hole: that strip starts behind it. */ from?: [number, number, number, number]; outline?: P2[]; steps: {s: number; material: number; shape: P2[]}[]; ring?: {glass: Rect | P2[]; s: number; material: number}}[] = [];
   const movedV = new Set<number>();
 
   for (const [run, list] of byRun) {
+    const already = report.setIn, curtains = report.skipped.curtain, doors = report.blockedBy.door ?? 0;
     const f = frameOf(run);
     const s = (p: V3) => f.nx * p[0] + f.nz * p[2], u = (p: V3) => f.tx * p[0] + f.tz * p[2];
     // merge lights into openings
@@ -378,19 +499,25 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       const mine: number[] = [], backs: number[] = [];
       // how deep a bar may be: from the glass out at most 0.35 m, or let into the wall as far as it likes with its face at the glass
       const barDepth = (e: {f0: number; f1: number}, mat: number) => (e.f0 >= Math.min(gBack, wallFront) - 0.1 && e.f0 <= gFront + 0.06 && e.f1 - e.f0 <= 0.35)
-        || (frameMat[mat] && e.f1 >= gBack && e.f1 <= gFront + 0.12);
+        || ((frameMat[mat] || (o.raised && wallMat[mat])) && e.f1 >= gBack && e.f1 <= gFront + 0.12);
       let conflict = false;
       for (const ci of nearComps) {
         const c = comps[ci];
         if (c.max[1] <= rect.y0 - o.frameSpill || c.min[1] >= rect.y1 + o.frameSpill) continue;
         const e = extOf(ci);
         const overU = Math.min(e.a1, rect.u1) - Math.max(e.a0, rect.u0), overY = Math.min(e.b1, rect.y1) - Math.max(e.b0, rect.y0);
-        if (overU <= 0.02 || overY <= 0.02 || e.f1 < wallFront - 1) continue;
-        const tol = frameMat[c.mat] ? 0.06 : 0.03;
+        // the head board of a frame may stand just above the glass, touching it (Fire station Dirk)
+        const least = o.raised && frameMat[c.mat] ? -0.01 : 0.02;
+        if (overU <= least || overY <= least || e.f1 < wallFront - 1) continue;
+        // a thin stone bar laid on the face of the glass is its frame in the wall's colour; its ends may run into the reveal (NIOD)
+        const stoneBar = o.raised && wallMat[c.mat] && e.f0 >= gFront - 0.02 && e.f0 > wallFront + 0.05 && Math.min(e.a1 - e.a0, e.b1 - e.b0) < 0.16;
+        const tol = stoneBar ? 0.15 : frameMat[c.mat] ? 0.06 : 0.03;
         // a bar reaches the glass and is under 0.35 m deep (a railing or balconette across the window stands clear of it, a bay's box
         // frame is deeper; both stay)
         const inside = e.a0 >= rect.u0 - tol && e.a1 <= rect.u1 + tol && e.b0 >= rect.y0 - tol && e.b1 <= rect.y1 + tol && barDepth(e, c.mat);
-        const backing = frameMat[c.mat] && e.a0 >= rect.u0 - o.frameSpill && e.a1 <= rect.u1 + o.frameSpill && e.b0 >= rect.y0 - o.frameSpill && e.b1 <= rect.y1 + o.frameSpill && e.f1 <= gFront + 0.005 && e.f0 >= wallFront - 0.6;
+        const backing = frameMat[c.mat] && e.a0 >= rect.u0 - o.frameSpill && e.a1 <= rect.u1 + o.frameSpill && e.b0 >= rect.y0 - o.frameSpill && e.b1 <= rect.y1 + o.frameSpill && e.f0 >= wallFront - 0.6
+          // behind the glass, or a border round it standing up to 12 cm before it
+          && (e.f1 <= gFront + 0.005 || (o.raised && e.f1 <= gFront + 0.12 && e.a0 <= rect.u0 + 0.01 && e.a1 >= rect.u1 - 0.01 && e.b0 <= rect.y0 + 0.01 && e.b1 >= rect.y1 - 0.01));
         if (!inside && !backing) continue;
         if (claimedComp.has(ci)) { conflict = true; break; }
         mine.push(ci);
@@ -400,11 +527,40 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       const hole: Rect = {...rect};
       // a backing frame widens the hole to its own outline (it shows as the frame at the back of the reveal); bars do not
       for (const ci of backs) { const e = extOf(ci); hole.u0 = Math.min(hole.u0, e.a0); hole.u1 = Math.max(hole.u1, e.a1); hole.y0 = Math.min(hole.y0, e.b0); hole.y1 = Math.max(hole.y1, e.b1); }
+      // so do the four boards of a frame laid round the glass, each along a whole side of it: the hole cut to the glass hid them behind the wall (Andaz)
+      if (o.raised) {
+        const g = {...hole}, w = 0.9 * (g.u1 - g.u0), h = 0.9 * (g.y1 - g.y0);
+        for (const ci of mine) {
+          if (!frameMat[comps[ci].mat]) continue;
+          const e = extOf(ci);
+          if (e.b1 - e.b0 >= h) { hole.u0 = Math.min(hole.u0, e.a0); hole.u1 = Math.max(hole.u1, e.a1); }
+          if (e.a1 - e.a0 >= w) { hole.y0 = Math.min(hole.y0, e.b0); hole.y1 = Math.max(hole.y1, e.b1); }
+        }
+      }
       // trim standing on that frame (a head or sill board beside the glass) goes in with it: left behind it would hang before the hole
       if (backs.length) for (const ci of nearComps) {
         if (mine.includes(ci) || claimedComp.has(ci) || !frameMat[comps[ci].mat]) continue;
         const e = extOf(ci);
         if (e.a0 >= hole.u0 - 0.03 && e.a1 <= hole.u1 + 0.03 && e.b0 >= hole.y0 - 0.03 && e.b1 <= hole.y1 + 0.03 && barDepth(e, comps[ci].mat)) mine.push(ci);
+      }
+      // a sill standing before the foot of the glass (or a lintel before its head) already hides that strip: the hole ends at the sill, which stays
+      // whole (De Dolphijn, Koningskerk)
+      if (o.raised) for (const ci of new Set([...near].map(t => compOf[t]))) {
+        if (ci < 0 || mine.includes(ci) || claimedComp.has(ci) || glassMat[comps[ci].mat]) continue;
+        const e = extOf(ci);
+        if (e.a0 > hole.u0 + 0.02 || e.a1 < hole.u1 - 0.02 || e.a1 - e.a0 > hole.u1 - hole.u0 + 1 || e.f0 > wallFront + 0.005 || e.f1 < wallFront + 0.02 || e.b1 - e.b0 > 0.5) continue;
+        const sill = e.b1 - hole.y0, lintel = hole.y1 - e.b0;
+        if (sill > 0.003 && sill <= o.sillLap && e.b0 < hole.y0 + 0.02) hole.y0 = e.b1;
+        else if (lintel > 0.003 && lintel <= o.sillLap && e.b1 > hole.y1 - 0.02) hole.y1 = e.b0;
+      }
+      // and a pilaster or jamb stone running past the window from foot to head, over the edge of the glass (Odeon)
+      if (o.raised) for (const ci of new Set([...near].map(t => compOf[t]))) {
+        if (ci < 0 || mine.includes(ci) || claimedComp.has(ci) || glassMat[comps[ci].mat]) continue;
+        const e = extOf(ci);
+        if (e.b0 > hole.y0 + 0.02 || e.b1 < hole.y1 - 0.02 || e.f0 > wallFront + 0.005 || e.f1 < wallFront + 0.02 || e.a1 - e.a0 > 0.5) continue;
+        const left = e.a1 - hole.u0, right = hole.u1 - e.a0;
+        if (left > 0.003 && left <= o.sillLap && e.a0 < hole.u0 + 0.02) hole.u0 = e.a1;
+        else if (right > 0.003 && right <= o.sillLap && e.a1 > hole.u1 - 0.02) hole.u1 = e.a0;
       }
       const W = hole.u1 - hole.u0, H = hole.y1 - hole.y0;
       if (W > o.maxWidth || H > o.maxHeight) { report.skipped.curtain++; continue; }
@@ -427,21 +583,28 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       if (inHit / inN < o.holeCover) { report.skipped.noWall++; continue; }
       const movedTris = new Set<number>([...glassTris, ...mine.flatMap(ci => comps[ci].tris)]);
       const movedComps = new Set(mine);
+      // a brick or stone post (or cross bar) in the opening that runs back past the face of the glass where it will stand: it stays, glass on either side
+      const stays = (ci: number) => { if (!o.raised || ci < 0 || movedComps.has(ci) || !wallMat[comps[ci].mat]) return false; const e = extOf(ci);
+        return e.f0 <= wallFront - o.depth - 0.01 && e.f1 > gFront + 0.005 && e.a0 >= hole.u0 - 0.02 && e.a1 <= hole.u1 + 0.02 && e.b0 >= hole.y0 - 0.02 && e.b1 <= hole.y1 + 0.02; };
       const glassThick = gFront - gBack;
       // what the hole goes through: every triangle parallel to the wall in the hole's prism, from in front of the wall to the new
       // glass back. At or behind the wall face it is drilled (what lies behind the facade never blocks: openingBlocked); in front
       // only a surround (a component on the wall, no larger than the hole plus `frameSpill`) is drilled, a wall in front is a neighbour.
       let depth = o.depth, verdict: 'ok' | 'thin' | string = 'ok', enclosed: boolean | undefined;
-      let drill: number[] = [], top = wallFront, topMat = -1;
+      // where stone in front would block: the glass itself less a band along its edge; under a round head the box has corners the arch stones stand in (Momo)
+      const glassHull = o.raised ? convexHull(glassVerts.map((v): P2 => { const p = vtx(v); return [u(p), p[1]]; })) : [];
+      const glassCore = glassHull.length > 2 ? outlineSides(glassHull).map(([a, b, c]) => [a, b, c - o.edgeBand * Math.hypot(a, b)] as const) : [];
+      const overGlass = (poly: P2[]) => { let p = poly; for (const [a, b, c] of glassCore) p = clipHalf(p, a, b, c); return p.length > 2 && Math.abs(polyArea(p)) > 1e-5; };
+      let drill: number[] = [], top = wallFront, topMat = -1, steps: {t: number; s: number}[] = [];
       for (let pass = 0; pass < 3; pass++) {
         const newBack = wallFront - depth - glassThick, sFront = Math.max(wallFront, gFront) + o.blockFront, sBack = newBack - 0.01;
         const inner: Rect = {u0: hole.u0 + 0.005, u1: hole.u1 - 0.005, y0: hole.y0 + 0.005, y1: hole.y1 - 0.005};
         const core: Rect = {u0: hole.u0 + o.edgeBand, u1: hole.u1 - o.edgeBand, y0: hole.y0 + o.edgeBand, y1: hole.y1 - o.edgeBand};
-        drill = []; top = wallFront; topMat = -1; verdict = 'ok';
+        drill = []; steps = []; top = wallFront; topMat = -1; verdict = 'ok';
         let backAt = -Infinity, frontBehind = -Infinity;
         const layers = new Map<number, {tris: number[]; cover: number; front: number; frontMat: number}>();
         for (const t of trisIn(box3(hole, sBack, sFront))) {
-          if (movedTris.has(t)) continue;
+          if (movedTris.has(t) || stays(compOf[t])) continue;
           const vs = triV(t), ss = vs.map(s);
           if (Math.max(...ss) < sBack || Math.min(...ss) > sFront) continue;
           const n = triNormal(t), facing = n[0] * f.nx + n[2] * f.nz;
@@ -471,8 +634,17 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
             const surround = e && e.f0 <= wallFront + 0.02 && e.a0 >= hole.u0 - o.frameSpill && e.a1 <= hole.u1 + o.frameSpill && e.b0 >= hole.y0 - o.frameSpill && e.b1 <= hole.y1 + o.frameSpill
               && e.a0 <= hole.u0 + 0.02 && e.a1 >= hole.u1 - 0.02 && e.b0 <= hole.y0 + 0.02 && e.b1 >= hole.y1 - 0.02;
             if (surround && !movedComps.has(ci)) { drill.push(t); if (facing > 0 && sv > top) { top = sv; topMat = soup.triMaterial[t]; } continue; }
+            // a flat stone plate hung before the wall, the glass laid on it (NIOD): cut as a surround, and lined from the plate back to the wall
+            if (o.raised && e && !movedComps.has(ci) && e.f1 - e.f0 < 0.01 && e.f1 <= gFront + 0.005 && e.f0 <= wallFront + 0.2 && e.a0 <= hole.u0 + 0.02 && e.a1 >= hole.u1 - 0.02 && e.b0 <= hole.y0 + 0.02 && e.b1 >= hole.y1 - 0.02) {
+              drill.push(t); if (facing > 0 && sv > top) { top = sv; topMat = soup.triMaterial[t]; } continue;
+            }
+            // an arch or head stone the glass was put in front of: the glass hid what the hole takes out of it
+            if (o.raised && e && !movedComps.has(ci) && sv <= gFront + 0.005 && e.f1 <= gFront + 0.005 && e.f0 <= wallFront + 0.02) { drill.push(t); if (facing > 0) steps.push({t, s: sv}); continue; }
             // a sill or lintel lapping the hole's edge band stays in front of it, whole; a wall across the hole's core is a neighbour
             if (overlapArea(vs.map(v => [u(v), v[1]] as P2), core) < 1e-5) continue;
+            if (o.raised && !overGlass(vs.map(v => [u(v), v[1]] as P2))) continue;
+            // letters on an awning hang clear of the glass, within its width: they stay where they are
+            if (o.raised && e && e.f0 > gFront + 0.15 && e.a0 >= hole.u0 && e.a1 <= hole.u1 && e.b0 >= hole.y0 && e.b1 <= hole.y1) continue;
             verdict = `${soup.materials[soup.triMaterial[t]].name}/front`; break;
           }
           // not parallel: ray samples through the hole (openingBlocked's grid)
@@ -487,15 +659,20 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
           if (hit === undefined) continue;
           if (hit < wallFront - depth - 0.005) continue; // behind the glass: hidden
           if (hit > Math.max(wallFront, gFront) + 0.02 && !wallMat[soup.triMaterial[t]]) continue; // in front, not a wall
+          if (o.raised && !wallMat[soup.triMaterial[t]] && compOf[t] >= 0 && extOf(compOf[t]).f1 > gFront + 0.3) continue; // the slope of an awning
           // a cross wall or slab ending on the back of this wall: cut away as deep as the light goes in
           if (hit <= wallFront + 0.005 && !glassMat[soup.triMaterial[t]] && Math.max(...ss) <= wallFront + 0.01) continue; // the sweep below does it
           verdict = `${soup.materials[soup.triMaterial[t]].name}/${hit > wallFront + 0.005 ? 'front' : 'behind'}`; break;
         }
         if (verdict !== 'ok') break;
-        for (const l of layers.values()) {
+        for (const [ci, l] of layers) {
           if (l.cover < 0.5 * (inner.u1 - inner.u0) * (inner.y1 - inner.y0)) continue;
+          // an awning box over the upper half: it stays, and the glass below it goes in
+          if (o.raised && l.front > gFront + 0.3) continue;
           // a plate in front of the glass hides it already (a sash board drawn over its pane): setting in shows nothing
           if (l.front > gFront + 0.005) { verdict = `${soup.materials[l.frontMat].name}/covers`; break; }
+          // the lights of a door: set into the wall behind its leaf they would show brick round the glass inside the door (Pianola Museum)
+          if (o.raised) { const e = extOf(ci); if (e.a1 - e.a0 < 3 && e.b1 - e.b0 < 4) { verdict = 'door'; break; } }
           drill.push(...l.tris);
           if (l.front > top) { top = l.front; topMat = l.frontMat; }
         }
@@ -515,7 +692,7 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       { const newBack = wallFront - depth - glassThick; drill = drill.filter(t => { const ss = triV(t).map(s); return (ss[0] + ss[1] + ss[2]) / 3 > newBack - 0.001; }); }
       if (verdict === 'thin') { report.skipped.thin++; continue; }
       if (verdict !== 'ok') { block(verdict); continue; }
-      let outline: P2[] | undefined, glassOutline: P2[] | undefined;
+      let outline: P2[] | undefined, glassOutline: P2[] | undefined, lining = -1;
       // the hole must be closed by what moves into it: an arched or round light leaves its bounding box's corners open, lights
       // of one opening may stand apart with no bar between them; looking in there would show the empty mass
       {
@@ -538,22 +715,54 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
         }
         if (open) { report.skipped.shape++; continue; }
       }
+      // The hole may only take away what the window hid: where a wall or panel is what one sees now, cutting it opens a hole beside
+      // or in front of the window (Hotel Jakarta's glass lies behind its wooden panels).
+      if (o.raised) {
+        const s0 = Math.max(gFront, wallFront) + 1, s1 = wallFront - 0.3, cutTris = new Set(drill), region = outline ? outlineSides(outline) : rectSides(hole);
+        const before = [...trisIn(box3(hole, s1, s0))].map(t => ({t, v: triV(t)}));
+        let shown = 0, n = 0;
+        for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) {
+          const uu = hole.u0 + W * (i + 0.5) / 9, yy = hole.y0 + H * (j + 0.5) / 9;
+          if (region.some(([a, b, c]) => a * uu + b * yy > c)) continue;
+          const p0: V3 = [f.tx * uu + f.nx * s0, yy, f.tz * uu + f.nz * s0], dir: V3 = [f.nx * (s1 - s0), 0, f.nz * (s1 - s0)];
+          let first = Infinity, hit = -1;
+          for (const {t, v} of before) { const h = segTri(p0, dir, v[0], v[1], v[2]); if (h !== undefined && (h < first - 1e-6 || (h < first + 1e-6 && movedTris.has(t)))) { first = h; hit = t; } }
+          n++;
+          if (hit >= 0 && cutTris.has(hit) && !movedTris.has(hit)) shown++;
+        }
+        if (shown > 0.05 * n) { block('shown wall'); continue; }
+        // what stands beside the hole, 5 and 25 cm off at two heights: a front clad in trim (Huis De Pinto's white stone over brick) would
+        // show the wall behind it as a red lining; clad in another wall material, the lining takes that
+        const wide = [...trisIn(box3({...hole, u0: hole.u0 - 0.3, u1: hole.u1 + 0.3}, s1, s0))].map(t => ({t, v: triV(t)}));
+        const beside = ([[hole.u0, -1], [hole.u1, 1]] as P2[]).flatMap(([edge, dir]) => [0.05, 0.25].flatMap(off => [0.35, 0.65].map(k => {
+          const uu = edge + dir * off, yy = hole.y0 + H * k, p0: V3 = [f.tx * uu + f.nx * s0, yy, f.tz * uu + f.nz * s0], d: V3 = [f.nx * (s1 - s0), 0, f.nz * (s1 - s0)];
+          let first = Infinity, hit = -1;
+          for (const {t, v} of wide) { const h = segTri(p0, d, v[0], v[1], v[2]); if (h !== undefined && h < first) { first = h; hit = t; } }
+          return hit < 0 ? -1 : soup.triMaterial[hit];
+        })));
+        if (beside.filter(m => m >= 0 && lit[m] && !wallMat[m] && !glassMat[m]).length > 6) { block('clad'); continue; }
+        if (beside.every(m => m === beside[0]) && wallMat[beside[0]]) lining = beside[0];
+      }
       // Sweep the hole: what still crosses it between the glass and the wall face would hang there as a line (the top and end faces
       // of a stone band, a floor or a cross wall let into this wall, which no ray along the hole meets). Wall is cut out; a piece
       // of trim that does not move with the window keeps the whole opening as it was.
-      const cut: Cut = {f, sides: outline ? outlineSides(outline) : rectSides(hole)}, inner: Cut = {...cut, back: wallFront - depth - glassThick, front: top + 0.01};
+      const holeShape: P2[] = outline ?? [[hole.u0, hole.y0], [hole.u1, hole.y0], [hole.u1, hole.y1], [hole.u0, hole.y1]];
+      const cut: Cut = {f, sides: outline ? outlineSides(outline) : rectSides(hole), hole: holeShape}, inner: Cut = {...cut, back: wallFront - depth - glassThick, front: Math.max(top, ...steps.map(q => q.s)) + 0.01};
       const seen: Cut = {f, sides: cut.sides.map(([a, b, c]) => [a, b, c - 0.004 * Math.hypot(a, b)]), back: wallFront - depth + 0.005, front: wallFront - 0.005};
       const crossing: number[] = [], drilled = new Set(drill);
+      // a stone course whose face the hole goes through is cut out whole: its top and underside would cross the hole as two lines
+      const coursed = new Set(steps.map(q => compOf[q.t])), seenCourse: Cut = {...seen, front: inner.front};
       let trim = false;
-      for (const t of trisIn(box3(hole, wallFront - depth - glassThick, top + 0.01))) {
+      for (const t of trisIn(box3(hole, wallFront - depth - glassThick, inner.front!))) {
         if (movedTris.has(t) || drilled.has(t) || glassMat[soup.triMaterial[t]]) continue;
         const ci = compOf[t];
-        if (ci >= 0 && claimedComp.has(ci)) continue;
+        if (ci >= 0 && (claimedComp.has(ci) || stays(ci))) continue;
         const v = triV(t), whole = area3(v);
         if (whole < 1e-6) continue;
-        const left = subtractCut(v, seen, 1e-7);
+        const left = subtractCut(v, coursed.has(ci) ? seenCourse : seen, 1e-7);
         if (left.length === 1 && left[0] === v) continue;
         if (wallMat[soup.triMaterial[t]]) { crossing.push(t); continue; }
+        if (o.raised && ci >= 0 && extOf(ci).f1 > gFront + 0.3) continue; // the back of an awning box
         if (lit[soup.triMaterial[t]]) { trim = true; break; }
       }
       if (trim) { block('trim'); continue; }
@@ -584,18 +793,32 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
         if (e.b0 <= hole.y0 + 0.01 && fullW) ends[2] = Math.max(ends[2], fa);
         if (e.b1 >= hole.y1 - 0.01 && fullW) ends[3] = Math.max(ends[3], fa);
       }
+      // a sill that runs back into the wall with its top at the hole's edge (a lintel with its underside there, a post beside the window) lines
+      // the hole itself: a strip in the same plane would flicker against it. Left, right, sill, head as in `ends`
+      const from: [number, number, number, number] = [top, top, top, top];
+      if (o.raised) {
+        const still = [...near].filter(t => !movedTris.has(t) && !glassMat[soup.triMaterial[t]] && lit[soup.triMaterial[t]]).map(t => triV(t));
+        const flush: [boolean, number, number, number][] = [[true, hole.u0, hole.y0, hole.y1], [true, hole.u1, hole.y0, hole.y1], [false, hole.y0, hole.u0, hole.u1], [false, hole.y1, hole.u0, hole.u1]];
+        flush.forEach(([upright, plane, w0, w1], k) => {
+          const faces = still.filter(v => v.every(p => Math.abs((upright ? u(p) : p[1]) - plane) < 0.006)).map(v => v.map((p): P2 => [upright ? p[1] : u(p), s(p)]));
+          if (!faces.length) return;
+          const covered = (sv: number) => { let n = 0; for (let i = 0; i < 20; i++) if (faces.some(p => inside2([w0 + (w1 - w0) * (i + 0.5) / 20, sv], p))) n++; return n >= 19; };
+          for (let sv = top - 0.002; sv > ends[k] && covered(sv); sv -= 0.004) from[k] = sv;
+          if (from[k] < top) for (const p of faces) for (const c of p) if (Math.abs(c[1] - from[k]) < 0.0045) from[k] = c[1];
+        });
+      }
       const mats = new Map<number, number>();
       for (const t of drill) if (wallMat[soup.triMaterial[t]]) { const m = soup.triMaterial[t]; mats.set(m, (mats.get(m) ?? 0) + 1); }
       // the reveal is lined in the outermost face's material when that is wall (a surround's), else in the wall's own: a lining in
       // a trim material ('white' render, 'dark') is opening material to the audits, and the set-in glass would float off its wall
-      const wallMatIdx = topMat >= 0 && wallMat[topMat] ? topMat : [...mats].sort((a, b) => b[1] - a[1])[0]?.[0] ?? soup.triMaterial[run.tris[0]];
+      const wallMatIdx = lining >= 0 ? lining : topMat >= 0 && wallMat[topMat] ? topMat : [...mats].sort((a, b) => b[1] - a[1])[0]?.[0] ?? soup.triMaterial[run.tris[0]];
       // A backing frame wider than the glass leaves the glass standing inside the hole's outline, clear of the strips; the frame's
       // border is repeated at the glass front as a ring in its own material, so glass and frame stay one assembly on the wall (on
       // the wall face, the sill or a bar bridged them; builders stand glass 3-4 cm in front of the backing, past the audits' join).
       const wider = hole.u0 < rect.u0 - 0.01 || hole.u1 > rect.u1 + 0.01 || hole.y0 < rect.y0 - 0.01 || hole.y1 > rect.y1 + 0.01;
       const ringMat = backs.length ? soup.triMaterial[comps[backs.reduce((a, b) => (extOf(b).a1 - extOf(b).a0) * (extOf(b).b1 - extOf(b).b0) > (extOf(a).a1 - extOf(a).a0) * (extOf(a).b1 - extOf(a).b0) ? b : a)].tris[0]] : -1;
-      strips.push({f, rect: hole, top, ends, material: o.style === 'dark' && o.darkMaterial !== undefined ? o.darkMaterial : wallMatIdx,
-        ...(outline ? {outline} : {}), ...(wider && ringMat >= 0 ? {ring: {glass: glassOutline ?? rect, s: glassAfter, material: ringMat}} : {})});
+      strips.push({f, rect: hole, top, ends, steps: steps.map(q => ({s: q.s, material: soup.triMaterial[q.t], shape: triV(q.t).map(v => [u(v), v[1]] as P2)})), material: o.style === 'dark' && o.darkMaterial !== undefined ? o.darkMaterial : wallMatIdx,
+        ...(from.some(v => v < top) ? {from} : {}), ...(outline ? {outline} : {}), ...(wider && ringMat >= 0 ? {ring: {glass: glassOutline ?? rect, s: glassAfter, material: ringMat}} : {})});
       if (o.dropHidden) {
         for (const t of glassTris) {
           const n = triNormal(t), vs = triV(t);
@@ -604,6 +827,7 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       }
       report.setIn++; report.openingsAt.push(centre);
     }
+    report.fronts.push({openings: ops.length - (report.skipped.curtain - curtains) - ((report.blockedBy.door ?? 0) - doors), set: report.openingsAt.slice(already)});
   }
 
   // move glass, bars and frames
@@ -612,7 +836,10 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
 
   const push = (mat: number, ...vs: V3[]) => { const l = added.get(mat) ?? []; for (const v of vs) l.push(v[0], v[1], v[2]); added.set(mat, l); report.addedTriangles += vs.length / 3; };
   // drill: each cut triangle minus its holes, each in the frame of its own run (clipping keeps the triangle's plane and winding)
+  const laid = o.relay ? relayWalls(drillHoles, triV, t => soup.triMaterial[t]) : undefined;
+  for (const l of laid?.sheets ?? []) push(l.material, ...l.corners);
   for (const [t, cuts] of drillHoles) {
+    if (laid?.done.has(t)) continue;
     let pieces: V3[][] = [triV(t)];
     for (const c of cuts) pieces = pieces.flatMap(p => subtractCut(p, c));
     for (const p of pieces) for (let k = 1; k + 1 < p.length; k++) push(soup.triMaterial[t], p[0], p[k], p[k + 1]);
@@ -621,11 +848,11 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
   for (const st of strips) {
     const {f} = st, {u0, u1, y0, y1} = st.rect, sf = st.top;
     const at = (uu: number, yy: number, sv: number): V3 => [f.tx * uu + f.nx * sv, yy, f.tz * uu + f.nz * sv];
-    const quad = (p0: V3, p1: V3, p2: V3, p3: V3, out: V3) => {
+    const quad = (p0: V3, p1: V3, p2: V3, p3: V3, out: V3, mat = st.material) => {
       const e1 = [p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]], e2 = [p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]];
       const c = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
       const q = c[0] * out[0] + c[1] * out[1] + c[2] * out[2] < 0 ? [p0, p3, p2, p1] : [p0, p1, p2, p3];
-      push(st.material, q[0], q[1], q[2], q[0], q[2], q[3]);
+      push(mat, q[0], q[1], q[2], q[0], q[2], q[3]);
     };
     const T: V3 = [f.tx, 0, f.tz], [eL, eR, eS, eH] = st.ends.map(e => e - o.lap);
     if (st.outline) {
@@ -633,13 +860,39 @@ export function setInWindows(soup: MaterialSoup, options: Partial<SetInOptions> 
       const e = Math.min(eL, eR, eS, eH);
       if (sf - e > o.lap + 0.005) st.outline.forEach((p, i) => {
         const q = st.outline![(i + 1) % st.outline!.length];
-        quad(at(p[0], p[1], sf), at(q[0], q[1], sf), at(q[0], q[1], e), at(p[0], p[1], e), [T[0] * (p[1] - q[1]), q[0] - p[0], T[2] * (p[1] - q[1])]);
+        // a side lying along the box of the hole starts where that side of the box does
+        const flat = (v: number, w: number, edge: number) => Math.abs(v - edge) < 0.004 && Math.abs(w - edge) < 0.004;
+        const k = [flat(p[0], q[0], u0), flat(p[0], q[0], u1), flat(p[1], q[1], y0), flat(p[1], q[1], y1)].indexOf(true), sf2 = k < 0 || !st.from ? sf : st.from[k];
+        if (sf2 - e <= o.lap + 0.005) return;
+        quad(at(p[0], p[1], sf2), at(q[0], q[1], sf2), at(q[0], q[1], e), at(p[0], p[1], e), [T[0] * (p[1] - q[1]), q[0] - p[0], T[2] * (p[1] - q[1])]);
       });
     } else {
-      if (sf - eL > o.lap + 0.005) quad(at(u0, y0, sf), at(u0, y1, sf), at(u0, y1, eL), at(u0, y0, eL), T); // left jamb faces +u
-      if (sf - eR > o.lap + 0.005) quad(at(u1, y0, sf), at(u1, y1, sf), at(u1, y1, eR), at(u1, y0, eR), [-T[0], 0, -T[2]]);
-      if (sf - eS > o.lap + 0.005) quad(at(u0, y0, sf), at(u1, y0, sf), at(u1, y0, eS), at(u0, y0, eS), [0, 1, 0]); // sill faces up
-      if (sf - eH > o.lap + 0.005) quad(at(u0, y1, sf), at(u1, y1, sf), at(u1, y1, eH), at(u0, y1, eH), [0, -1, 0]); // head soffit faces down
+      const [sL, sR, sS, sH] = st.from ?? [sf, sf, sf, sf];
+      if (sL - eL > o.lap + 0.005) quad(at(u0, y0, sL), at(u0, y1, sL), at(u0, y1, eL), at(u0, y0, eL), T); // left jamb faces +u
+      if (sR - eR > o.lap + 0.005) quad(at(u1, y0, sR), at(u1, y1, sR), at(u1, y1, eR), at(u1, y0, eR), [-T[0], 0, -T[2]]);
+      if (sS - eS > o.lap + 0.005) quad(at(u0, y0, sS), at(u1, y0, sS), at(u1, y0, eS), at(u0, y0, eS), [0, 1, 0]); // sill faces up
+      if (sH - eH > o.lap + 0.005) quad(at(u0, y1, sH), at(u1, y1, sH), at(u1, y1, eH), at(u0, y1, eH), [0, -1, 0]); // head soffit faces down
+    }
+    // where the hole cuts through a raised stone, its own thickness on top of the wall's
+    if (st.steps.length) {
+      const loop: P2[] = st.outline ?? [[u0, y0], [u1, y0], [u1, y1], [u0, y1]];
+      loop.forEach((p, i) => {
+        const q = loop[(i + 1) % loop.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]);
+        if (l < 1e-4) return;
+        const nu = (q[1] - p[1]) / l * 0.003, ny = (p[0] - q[0]) / l * 0.003;
+        for (const step of st.steps) {
+          // the part of this edge that runs along the stone
+          let t0 = 0, t1 = 1;
+          const turn = Math.sign(cross2(step.shape[0], step.shape[1], step.shape[2]));
+          step.shape.forEach((a, k) => {
+            const b = step.shape[(k + 1) % 3], g0 = turn * cross2(a, b, [p[0] + nu, p[1] + ny]), g1 = turn * cross2(a, b, [q[0] + nu, q[1] + ny]);
+            if (g0 < 0 && g1 < 0) t1 = -1; else if (g0 < 0) t0 = Math.max(t0, g0 / (g0 - g1)); else if (g1 < 0) t1 = Math.min(t1, g0 / (g0 - g1));
+          });
+          if (t1 - t0 < 1e-3 || step.s <= sf + 0.005) continue;
+          const a: P2 = [p[0] + (q[0] - p[0]) * t0, p[1] + (q[1] - p[1]) * t0], b: P2 = [p[0] + (q[0] - p[0]) * t1, p[1] + (q[1] - p[1]) * t1];
+          quad(at(a[0], a[1], step.s), at(b[0], b[1], step.s), at(b[0], b[1], sf), at(a[0], a[1], sf), [T[0] * -nu, -ny, T[2] * -nu], step.material);
+        }
+      });
     }
     if (st.ring) {
       const N: V3 = [f.nx, 0, f.nz], g = st.ring.glass;
