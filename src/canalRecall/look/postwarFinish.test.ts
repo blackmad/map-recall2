@@ -99,7 +99,10 @@ test('contemporary: a painted run is no run; a brick run moves a painted draw to
     assert.equal(paint!.painted, none.painted); assert.equal(paint!.style, none.style);
     if (off.style === 'tall' || off.style === 'band') continue;
     assert.equal(brick!.painted, false);
-    if (off.painted) { moved++; assert.equal(brick!.wall, postwarRunWall(brickSeed)!.hex); } else assert.deepEqual(brick, off);
+    if (off.painted) { moved++; assert.equal(brick!.wall, postwarRunWall(brickSeed)!.hex); } else {
+      // Away from the measured districts a brick front draws its run's brick too (a row shares one wall); all else stays.
+      assert.deepEqual({ ...brick, wall: off.wall }, off); assert.equal(brick!.wall, postwarRunWall(brickSeed)!.hex);
+    }
   }
   assert.ok(moved > 10, `${moved}`);
 });

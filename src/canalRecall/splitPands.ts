@@ -8,12 +8,14 @@
  * buildings had no year and drew one colour left of the road, another right of it and a third over it (2026-12-22,
  * Ten Katestraat 73-99 around De Hallen's entrance).
  */
+import { pieceOwnerId } from './buildingFacts.js';
+
 const PIECE = /^(?:passage|tower|part):/;
 
 /** The id of the building a feature belongs to: `pand` for a piece, its own id for every other feature. */
 export function wholePandId(p: Record<string, unknown> | null | undefined): string {
   const id = String(p?.id ?? '');
-  return PIECE.test(id) && typeof p?.pand === 'string' && p.pand ? p.pand : id;
+  return PIECE.test(id) && typeof p?.pand === 'string' && p.pand ? p.pand : pieceOwnerId(id);
 }
 /** Is the feature a piece of a building? */
 export const isPandPiece = (p: Record<string, unknown> | null | undefined): boolean => wholePandId(p) !== String(p?.id ?? '');

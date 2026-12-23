@@ -129,7 +129,7 @@ const W01: Front = {
 const partyWith180 = (g: {n: P2; cx: number; cz: number}) => g.n[0] * U[0] + g.n[1] * U[1] < -0.8 && (g.cx - A[0]) * U[0] + (g.cz - A[1]) * U[1] < 1;
 
 export function buildKinkerstraat142_178(_w: number, _d: number, b: BuildingTools) {
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 15.2,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
     // the party wall with 180 shows in the open walk: 178's brick, no windows

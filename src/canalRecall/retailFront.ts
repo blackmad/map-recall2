@@ -24,17 +24,19 @@ import { archetypeFor, interiorTris, roomThemeFor } from './shopProps/archetypes
 import { intoRoom, ROOM, roomTris } from './shopProps/interiors.js';
 import { cellPaneGoodsOn, ROOM_MIN_DEPTH_M, roomGlassOn } from './shopCellRooms.js';
 import { SPEC_GLASS_TINT, tintToward } from './specRooms.js';
-import { boardWord, CHAIN_TEMPLATES, CONNECTOR, signCutsOn, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
+import { DANGLING } from './boardNames.js';
+import { boardWord, CHAIN_TEMPLATES, signCutsOn, TEMPLATE_LOOKS, type RetailTemplate, type TemplateLook } from './retailTemplates.js';
 import { archRiseM, type GfFinish, type GfHead, type GfOpeningKind, type GfPier, type GroundFloorDraw } from './groundFloor/types.js';
 import { BLADE_CLEAR, TPL_BLADE } from './retailR3.js';
 import { frontPieces } from './spanDoors.js';
 import { HOME_DOOR, homeDoorHex, piecesBeside, type HomeBay } from './homeDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
-import { logoTint, wordColours } from './signFlush.js';
+import { GLASS_CUT_HEX, logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
 import { bestsellerPaletteFor } from './bestsellerPalette.js';
+import { tradeScheme } from './tradeSchemes.js';
 import { separateCoplanar } from './shopProps/coplanar.js';
 import { chainFrontKey, chainFrontStyle, VINYL_WORD, vinylWordsOn } from './retailChainFront.js';
 import { frontToneOn, measuredDefaultFrame } from './frontTone.js';
@@ -323,14 +325,15 @@ export function fitWord(text: string, availM: number, maxH: number, face?: TypeF
   }
   const cuts = signCutsOn();
   for (let k = words.length; k >= 1; k--) {
-    // A shortened name never ends on a joining word (BOEKHANDEL VAN): drop it with the cut (`?signCuts=0` off).
-    if (cuts && k < words.length && k > 1 && CONNECTOR.test(words[k - 1])) continue;
+    // A shortened name never ends on a joining word (BOEKHANDEL VAN; boardNames.ts): drop it with the cut (`?signCuts=0` off).
+    if (cuts && k < words.length && DANGLING.test(words[k - 1])) continue;
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
     const heightM = Math.min(maxH, availM / width);
     if (heightM >= minH - 1e-9) return { text: t, heightM, widthM: width * heightM };
   }
-  return null;
+  // On a front too narrow for THE DUCHESS, the name goes on without its article.
+  return words.length > 1 && /^(THE|DE|HET|'T)$/i.test(words[0]) ? fitWord(words.slice(1).join(' '), availM, maxH, face, opts) : null;
 }
 
 const PRODUCT = ['#d8452f', '#f2b92e', '#3f8f4a', '#2f6fb0', '#e8e2d2', '#c0392b', '#7cb342', '#ee7f2c'];
@@ -603,6 +606,8 @@ export type RetailFrontInput = {
   /** Lane bay-tenants: the model bay this piece fills; a store over several bays keeps one room theme and shows a
    *  different display in each (shopRoom3d props variant), not the same counter and shelves six times (HEMA Kinkerstraat). */
   bayAt?: number;
+  /** Whose window an unlettered bay is (retailBays/mesh.ts quietFront): never drawn, it only gives the bay its shop's own goods, props and room. */
+  shopWord?: string;
   /** Lane r25-h (spanDoors.ts, `?spanDoors=0` off): a span member's own street door, the bay [a0, a1] along the wall
    *  between its posts: the fascia and glass stop for it and the house's door stands set back in it (houseDoorOpening),
    *  its leaf `hex`; over the door's transom the wall (`wallHex`) shows. Absent: the front as before. */
@@ -1068,7 +1073,7 @@ export function roomShell(segs: ReadonlyArray<readonly [number, number]>, roomed
 }
 function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number, base: number, head: number, bay: number, shell?: { r0: number; r1: number; sides: [boolean, boolean] }, depthM?: number): void {
   // The chain's word, else the shop's own (an independent's name keys its room: Hong Kong -> the toko room, note 171d2e91).
-  const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const id = (input.shopWord ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const v = Math.floor(hash01(`${input.seed}:room3d`) * 4), arch = archetypeFor(input.template, id), theme = roomThemeFor(arch, v);
   const look = { wall: hexOf(theme.wall), floor: hexOf(theme.floor), ceiling: hexOf(theme.wall), lamp: hexOf(theme.light), accent: hexOf(theme.wainscot) };
   // Lane shop-glass-20261212 (`?roomClip`): a room the footprint makes shallower is drawn to that depth, its props pressed
@@ -1142,7 +1147,7 @@ export function roomBackstopOn(): boolean {
  *  opening and painted in the shop's own room theme (an empty shop, not a black hole: David, "lots of black"); a side the
  *  shell joins to its neighbour's room (roomShell) is left open, as the room leaves it. */
 function roomBackstop(b: Builder, input: RetailFrontInput, r0: number, r1: number, sides: readonly [boolean, boolean], z0: number, z1: number, depthM: number): void {
-  const id = (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const id = (input.shopWord ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const theme = roomThemeFor(archetypeFor(input.template, id), Math.floor(hash01(`${input.seed}:room3d`) * 4));
   const pull = roomGlassOn() ? ROOM_3D_PULL : ROOM_PULL, wall = glassTone(hexOf(theme.wall), pull), floor = glassTone(hexOf(theme.floor), pull);
   const g = ROOM_BACKSTOP_GAP_M, A0 = r0 - g, A1 = r1 + g, Z0 = z0 - g, Z1 = z1 + g, O = -(depthM + g), P = b.P.bind(b), N = b.N.bind(b);
@@ -1196,7 +1201,7 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
   if (!skipBacking && look.content !== 'redGlow') {
     b.panel(c0, c1, FRONT.contentOutM - 0.004, zr, head, ROOM_BACKING_HEX, false, 0.9);
   }
-  const passProps = shopPassOn() && !!shopPropsFor(input.template, input.chain?.word ?? input.word)?.inside;
+  const passProps = shopPassOn() && !!shopPropsFor(input.template, input.shopWord ?? input.chain?.word ?? input.word)?.inside;
   if (look.window === 'plate' && !(cellPaneGoodsOn() && input.shopRoom !== undefined)) {
     if (cellPaneGoodsOn()) {
       glass(b, { ...look, lit: false }, c0, c1, zr, head, seed);
@@ -1232,7 +1237,8 @@ function fillPanes(b: Builder, look: TemplateLook, input: RetailFrontInput, c0: 
  *  minimum) not lettered. */
 export const GLASS_LETTER_H = 0.5;
 function glassName(b: Builder, look: TemplateLook, input: RetailFrontInput, word: string, segs: ReadonlyArray<readonly [number, number]>, zr: number, head: number): void {
-  const g = look.glassWord!;
+  // Over a furnished room the letters stand on the glass itself, without their plate.
+  const g = kitFront(input) ? { ...look.glassWord!, ground: GLASS_CUT_HEX } : look.glassWord!;
   // The widest bay: fit the name cleanly inside one window pane if possible, or split multi-word names across two
   // adjacent panes so mullions never cut through letters (note 1c43a774, Mr Meat / Bank Hotel).
   let best: [number, number] | null = null;
@@ -1530,7 +1536,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // Close narrow header strip above the door so raw host brick never shows under the fascia bead.
     b.slab(door.a0, door.a1, 0, FRONT.frameOutM - 0.03, head, puiTop, frame, 'bottom');
   }
-  const props = shopPropsFor(input.template, input.chain?.word ?? input.word);
+  const props = shopPropsFor(input.template, input.shopWord ?? input.chain?.word ?? input.word);
   const recs: GoodsTileRec[] | undefined = look.goods && input.variety !== undefined && shopVarietyOn() ? [] : undefined;
   let paneAt = 0;
   for (const [bay, [c0, c1]] of segs.entries()) {
@@ -1759,7 +1765,7 @@ export const GF_DEPTH = { pierOutStone: 0.08, pierOutPui: 0.04, recessMasonry: 0
 
 /** The template's look under a chain's board and letter colours (lane retail-real), and (lane shopfront-feedback-
  *  20261123) the chain's own goods kind where the template shows goods: Bever's sports gear, Samsonite's cases. */
-export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & Partial<Pick<RetailFrontInput, 'seed' | 'neutral'>>): TemplateLook {
+export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & Partial<Pick<RetailFrontInput, 'seed' | 'neutral' | 'word' | 'shopWord' | 'brand' | 'logo' | 'paint' | 'board' | 'frameHex'>>): TemplateLook {
   const t = TEMPLATE_LOOKS[input.template];
   if (input.chain) {
     return { ...t, fascia: input.chain.fascia, letters: input.chain.letters, cap: undefined, word: undefined, face: undefined, ...(input.chain.goods && t.goods ? { goods: input.chain.goods } : {}) };
@@ -1769,6 +1775,10 @@ export function chainLook(input: Pick<RetailFrontInput, 'template' | 'chain'> & 
   if (input.template === 'bestseller' && !input.neutral && input.seed && frontToneOn()) {
     const p = bestsellerPaletteFor(input.seed);
     return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.awning ? { awning: p.awning } : {}) };
+  }
+  if (!input.neutral && !input.brand && !input.logo && !input.paint && !input.board && !input.frameHex && input.seed) {
+    const p = tradeScheme(input.template, input.seed, input.shopWord ?? input.word);
+    if (p) return { ...t, fascia: p.fascia, letters: p.letters, frame: p.frame, ...(p.face ? { face: p.face } : {}) };
   }
   return t;
 }
@@ -1947,7 +1957,7 @@ function groundFloorTris(input: RetailFrontInput, gf: GroundFloorDraw, e: WallFr
     for (const p of gf.piers) b.slab(s0 + p.a0 * W - 0.01, s0 + p.a1 * W + 0.01, 0, GF_DEPTH.pierOutStone + 0.03, base, base + h, hex, 'top', true);
   }
   // What fills each opening, set back in it.
-  const back = shifted(e, -recess), bb = new Builder(back), props = shopPropsFor(input.template, input.chain?.word ?? input.word);
+  const back = shifted(e, -recess), bb = new Builder(back), props = shopPropsFor(input.template, input.shopWord ?? input.chain?.word ?? input.word);
   const shops = ops.map((o, i) => ({ o, i })).filter(x => x.o.kind === 'shop');
   const signIdx = gf.sign.opening !== undefined && ops[gf.sign.opening] ? gf.sign.opening : shops.slice().sort((p, q) => (q.o.a1 - q.o.a0) - (p.o.a1 - p.o.a0))[0]?.i;
   const word = input.chain ? input.chain.word : boardWord(look, input.word, input.ownWord);
