@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
@@ -155,9 +155,6 @@
   "de-bijenkorf": {
    "poke": 7,
    "outside": 41
-  },
-  "de-gooyer": {
-   "float": 6
   },
   "de-krakeling": {
    "outside": 1
@@ -686,10 +683,6 @@
    "poke": 8,
    "outside": 5
   },
-  "singelkerk": {
-   "float": 6,
-   "outside": 11
-  },
   "sint-jorishof": {
    "poke": 220,
    "outside": 55
@@ -700,8 +693,7 @@
    "outside": 8
   },
   "sint-olofskapel": {
-   "poke": 1,
-   "outside": 1
+   "poke": 1
   },
   "social-history": {
    "float": 25,
@@ -758,9 +750,6 @@
   },
   "van-gendt-hallen": {
    "outside": 1
-  },
-  "van-gogh-museum": {
-   "float": 7
   },
   "victoria-hotel": {
    "poke": 8,
