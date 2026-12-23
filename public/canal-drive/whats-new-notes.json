@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The stone edge of the quay runs on",
+      "text": "Along the canals the stone edge of the quay used to stop where the pavement lies a little higher than the wall. It now lies on the pavement and runs on, everywhere in the city.",
+      "where": [
+        4.898319,
+        52.358106
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-quay-edge-singel-before.jpg",
+          "alt": "The stone edge of the quay stops halfway and bare pavement meets the water",
+          "caption": "Nicolaas Witsenkade — Before",
+          "guard": {
+            "target": [
+              0.72,
+              0.8,
+              0.14,
+              0.19
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-quay-edge-singel-after.jpg",
+          "alt": "The stone edge of the quay runs on along the water",
+          "caption": "Nicolaas Witsenkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Bridges climb smoothly out of the street",
       "text": "The road, the bike lane and the pavement now run on over a bridge without a sill, a crease or a steel bar across them, on every bridge in the city. The thin lines of sky under the kerbs are closed too.",
       "where": [
