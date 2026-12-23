@@ -383792,7 +383792,8 @@
         "buildVersion": 6,
         "bytes": 18028,
         "triangles": 734
-      }
+      },
+      "category": "ordinary"
     },
     "haarlemmerstraat-165": {
       "id": "haarlemmerstraat-165",
@@ -384059,7 +384060,8 @@
         "bytes": 12416,
         "triangles": 450,
         "cap": 450
-      }
+      },
+      "category": "ordinary"
     },
     "sarphatistraat-141": {
       "id": "sarphatistraat-141",
@@ -384193,7 +384195,8 @@
         "buildVersion": 6,
         "bytes": 15664,
         "triangles": 572
-      }
+      },
+      "category": "ordinary"
     },
     "waterlooplein-131": {
       "id": "waterlooplein-131",
@@ -384567,7 +384570,8 @@
         "bytes": 15596,
         "triangles": 699,
         "cap": 700
-      }
+      },
+      "category": "ordinary"
     },
     "hugo-de-groot-68": {
       "id": "hugo-de-groot-68",
@@ -385009,7 +385013,8 @@
         "bytes": 14068,
         "triangles": 430,
         "cap": 450
-      }
+      },
+      "category": "ordinary"
     },
     "zeeburgerpad-94": {
       "id": "zeeburgerpad-94",
@@ -385152,7 +385157,8 @@
         "bytes": 9904,
         "triangles": 299,
         "cap": 300
-      }
+      },
+      "category": "ordinary"
     },
     "spaarndammerdijk-3": {
       "id": "spaarndammerdijk-3",
@@ -385373,7 +385379,8 @@
         "bytes": 13808,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "overtoom-2": {
       "id": "overtoom-2",
@@ -385619,7 +385626,8 @@
         "bytes": 13804,
         "triangles": 499,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "tweede-nassaustraat-23": {
       "id": "tweede-nassaustraat-23",
@@ -385816,7 +385824,8 @@
         "bytes": 13212,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "overtoom-120": {
       "id": "overtoom-120",
@@ -386051,7 +386060,8 @@
         "bytes": 15432,
         "triangles": 497,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "bilderdijkstraat-37": {
       "id": "bilderdijkstraat-37",
@@ -386280,7 +386290,8 @@
         "bytes": 14432,
         "triangles": 593,
         "cap": 600
-      }
+      },
+      "category": "ordinary"
     },
     "willem-de-zwijgerlaan-17": {
       "id": "willem-de-zwijgerlaan-17",
@@ -386490,7 +386501,8 @@
         "bytes": 14884,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "bos-en-lommerplein-1": {
       "id": "bos-en-lommerplein-1",
@@ -386722,7 +386734,8 @@
         "bytes": 14840,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "gerrit-van-der-veenstraat-57": {
       "id": "gerrit-van-der-veenstraat-57",
@@ -386965,7 +386978,8 @@
         "bytes": 14308,
         "triangles": 499,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "wolvenstraat-32": {
       "id": "wolvenstraat-32",
@@ -387255,7 +387269,8 @@
         "bytes": 16708,
         "triangles": 592,
         "cap": 600
-      }
+      },
+      "category": "ordinary"
     },
     "weteringschans-113": {
       "id": "weteringschans-113",
@@ -387400,7 +387415,8 @@
         "bytes": 16100,
         "triangles": 600,
         "cap": 600
-      }
+      },
+      "category": "ordinary"
     },
     "haarlemmerdijk-1": {
       "id": "haarlemmerdijk-1",
@@ -387580,7 +387596,8 @@
         "bytes": 14856,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "bilderdijkstraat-91": {
       "id": "bilderdijkstraat-91",
@@ -387833,7 +387850,8 @@
         "bytes": 14168,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "funenpark-427": {
       "id": "funenpark-427",
@@ -388359,7 +388377,8 @@
         "bytes": 23244,
         "triangles": 806,
         "cap": 350
-      }
+      },
+      "category": "ordinary"
     },
     "van-bleiswijkstraat-10": {
       "id": "van-bleiswijkstraat-10",
@@ -388696,7 +388715,8 @@
         "bytes": 13232,
         "triangles": 442,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "molukkenstraat-190": {
       "id": "molukkenstraat-190",
@@ -388854,11 +388874,13 @@
         "bytes": 6476,
         "triangles": 144,
         "cap": 400
-      }
+      },
+      "category": "ordinary"
     },
     "draaierweg-9": {
       "id": "draaierweg-9",
       "name": "Praxis, Draaierweg 9",
+      "category": "ordinary",
       "modelUrl": "./models/draaierweg-9.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012124847"
@@ -388997,7 +389019,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -51.46044921875,
@@ -389026,20 +389048,20 @@
         "depthMetres": 64.05687713623047,
         "depthCoverage": 1.000888705253601
       },
-      "triangles": 7821,
-      "bytes": 123520,
+      "triangles": 7857,
+      "bytes": 124016,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b72dd63281fd9c96",
+        "sourceHash": "762e80ec5c3379e2",
         "buildVersion": 2,
-        "bytes": 40140,
-        "triangles": 1245
+        "bytes": 40596,
+        "triangles": 1281
       },
       "lod2": {
-        "sourceHash": "b72dd63281fd9c96",
+        "sourceHash": "762e80ec5c3379e2",
         "buildVersion": 6,
-        "bytes": 8416,
-        "triangles": 155,
+        "bytes": 8456,
+        "triangles": 157,
         "cap": 400
       }
     },
@@ -389258,7 +389280,8 @@
         "bytes": 13356,
         "triangles": 391,
         "cap": 400
-      }
+      },
+      "category": "ordinary"
     },
     "nobelweg-27": {
       "id": "nobelweg-27",
@@ -389549,7 +389572,8 @@
         "bytes": 13824,
         "triangles": 384,
         "cap": 400
-      }
+      },
+      "category": "ordinary"
     }
   }
 }
