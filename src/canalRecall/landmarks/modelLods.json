@@ -1526,15 +1526,15 @@
   }
  },
  "willet-holthuysen": {
-  "sourceHash": "2e19a69484db9613",
+  "sourceHash": "f4b52d8a305ffb81",
   "buildVersion": 2,
-  "bytes": 53332,
-  "triangles": 2265,
+  "bytes": 53220,
+  "triangles": 2261,
   "lod2": {
-   "sourceHash": "2e19a69484db9613",
+   "sourceHash": "f4b52d8a305ffb81",
    "buildVersion": 6,
-   "bytes": 9564,
-   "triangles": 299,
+   "bytes": 10056,
+   "triangles": 300,
    "cap": 300
   }
  },

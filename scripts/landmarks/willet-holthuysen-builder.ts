@@ -39,8 +39,10 @@ function front(f: Front) {
   const low = sides.map(t => win(t, 2.4, 6.2)), mid = sides.map(t => win(t, 7.42, 10.57)), top = AXES.map(t => win(t, 11.55, 13.38));
   const balcony: Hole = {t: MID, w: 1.62, y0: 7.3, y1: 10.6, rise: 0.7}, entry: Hole = {t: MID, w: 1.42, y0: 1.72, y1: 6.12, rise: 0.4};
   const coach = win(1.6, 0.0, 1.5, 1.75), grates = [4.48, 10.34, 13.24].map(t => win(t, 0.55, 1.5, 1.6));
-  slabWall(f, rect(0, L, BASE, TOP), [...low, ...mid, ...top, balcony, {...entry, y0: BASE}], BRICK, 0.28);
-  slabWall(f, rect(0, L, FOOT, BASE), [coach, ...grates, {t: MID, w: 1.42, y0: 1.72, y1: BASE}], STONE, 0.28);
+  // the doorway is a notch in both walls, so no sill runs across it where they meet
+  const [lb, rb, ...arch] = outline({...entry, y0: BASE});
+  slabWall(f, [[0, BASE], lb, ...arch.reverse(), rb, [L, BASE], [L, TOP], [0, TOP]], [...low, ...mid, ...top, balcony], BRICK, 0.28);
+  slabWall(f, [[0, FOOT], [L, FOOT], [L, BASE], rb, [rb[0], entry.y0], [lb[0], entry.y0], lb, [0, BASE]], [coach, ...grates], STONE, 0.28);
   for (const h of low) sash(f, h, [5, 4]); for (const h of mid) sash(f, h, [4, 4]); for (const h of top) sash(f, h, [2, 2]);
   for (const t of sides) { garland(f, t, 7.42); garland(f, t, 11.55); }
   // plinth moulding and the stone strips up both edges
@@ -49,7 +51,7 @@ function front(f: Front) {
   // basement: the coach door, barred windows, notice boards
   f.face(rect(coach.t - 0.875, coach.t + 0.875, 0, 1.5), [], -0.24, DOOR); f.box(coach.t - 0.015, coach.t + 0.015, 0, 1.5, -0.24, -0.2, IRON); for (const s of [-1, 1]) f.box(coach.t + s * 0.44 - 0.2, coach.t + s * 0.44 + 0.2, 0.75, 1.35, -0.24, -0.2, DOOR);
   for (const h of grates) { f.glaze(h, {frame: 'dark', depth: 0.26, lights: 2, bar: 0.06, rail: true}); for (let k = 0; k < 8; k++) { const t = h.t - 0.7 + k * 0.2; f.box(t - 0.02, t + 0.02, h.y0, h.y1, -0.06, -0.02, IRON); } }
-  for (const t of [3.05, 11.75]) { f.box(t - 0.28, t + 0.28, 0.62, 1.5, 0, 0.08, IRON); f.box(t - 0.22, t + 0.22, 0.68, 0.98, 0.08, 0.095, FRAME); f.box(t - 0.22, t + 0.22, 1.0, 1.44, 0.08, 0.095, RED); }
+  for (const t of [3.05, 11.75]) { f.box(t - 0.28, t + 0.28, 0.62, 1.5, 0, 0.08, IRON); f.box(t - 0.22, t + 0.22, 0.68, 0.98, 0.08, 0.13, FRAME); f.box(t - 0.22, t + 0.22, 1.0, 1.44, 0.08, 0.13, RED); }
   // entablature: architrave in three steps, frieze, modillions, and a cornice that breaks forward at the corners
   const E = L + 0.02;
   f.run([[0, 13.5], [0.08, 13.5], [0.08, 13.62], [0.12, 13.64], [0.12, 13.78], [0.2, 13.84], [0.08, 13.88], [0.08, 14.12], [0, 14.12]], -0.02, E, TRIM);
