@@ -444,9 +444,10 @@
       7,
       14
      ],
-     "plan": "simplified",
+     "plan": "skipped",
      "seenIn": "recording_2025-06-30_05-16-46_01394",
-     "how": "pink-slot (pale grey paint) face with two axes per storey and a white cornice"
+     "skip": {"reason": "not-visible",
+      "note": "the white boarded house is the next pand (0363100012171168, 8.9 m) and stands in front of this pand's wall here; drawn as a loose 13.9 m slab until 2026-12-23"}
     }
    ]
   },
