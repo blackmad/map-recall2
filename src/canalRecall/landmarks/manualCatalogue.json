@@ -269204,15 +269204,16 @@
       "pink": "#866e66",
       "ochre": "#977c68",
       "red": "#7d2a24",
-      "frame": "#ece3c4",
-      "white": "#e6dcbc",
-      "stone": "#d8cfb5",
+      "frame": "#ecdfb2",
+      "white": "#e8d9a6",
+      "stone": "#e2d2a0",
       "slate": "#a5533a",
       "dark": "#2c2a28",
       "concrete": "#4a4140",
       "green": "#8b3d30",
-      "gold": "#e6dcbc",
-      "glass": "#4e5f68"
+      "gold": "#e8d9a6",
+      "glass": "#4e5f68",
+      "blue": "#2f3f55"
     },
     "attribution": {
       "title": "Zeeburgerdijk 59-109",
