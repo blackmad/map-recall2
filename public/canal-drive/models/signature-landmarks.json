@@ -28838,6 +28838,7 @@
     },
     "haparandaweg-746-786": {
       "id": "haparandaweg-746-786",
+      "category": "ordinary",
       "name": "Haparandaweg 746-786",
       "modelUrl": "./models/haparandaweg-746-786.glb",
       "suppressOsmIds": [
@@ -28846,143 +28847,182 @@
       "spatialSuppression": false,
       "footprint": {
         "centre": [
-          4.8775,
-          52.3947
+          4.87748492,
+          52.39472979
         ],
         "headingDegrees": 0,
-        "lengthMetres": 38.8,
-        "widthMetres": 41.5
+        "lengthMetres": 41.9,
+        "widthMetres": 38.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.87748492,
+          52.39472979
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012242477 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_20_07_00699 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
-      "surveyed": {
-        "anchor": [
-          4.8775,
-          52.3947
-        ],
-        "northOffsetDegrees": 0,
-        "source": "3DBAG LoD2.2 NL.IMBAG.Pand.0363100012242477 (ground 0.67 m NAP)"
+      "heightMetres": 31,
+      "galleryView": {
+        "yawDeg": 320,
+        "pitchDeg": 14
       },
+      "bagYear": 2015,
       "materialOverrides": {
-        "wall": "#cdcbc3",
-        "roof": "#8a8e90",
-        "frame": "#e7e8e4",
-        "glass": "#7b949b",
-        "slab": "#d7d5cd",
-        "rail": "#a9b9bb",
-        "glassRail": "#a8d0d1",
-        "dark": "#2f3436",
-        "door": "#50585a",
-        "stone": "#c2c0b8",
-        "sign": "#e7e8e4",
-        "column": "#e1e0d9"
+        "frame": "#8d8a80",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a5c4c4",
+        "stone": "#d9d3c7",
+        "iron": "#8f9290",
+        "white": "#e9e9e4",
+        "green": "#6f7c55"
       },
-      "preservePositionPrecision": true,
       "attribution": {
-        "title": "Haparandaweg 746-786 original architecture",
-        "author": "Map Recall",
-        "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012242477",
-        "licence": "CC BY 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free native metre geometry: exact 3DBAG LoD2.2 walls and roofs with facade systems laid out from Gemeente Amsterdam panoramas (CC BY 4.0) by the block kit (src/canalRecall/blockBuilding). 5055 triangles. Rear and party walls are unmeasured. No invented POI."
+        "title": "Haparandaweg 746-786",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00699/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "Polygon",
         "coordinates": [
           [
             [
-              4.8774018099905545,
-              52.39466696011498
+              4.8777125,
+              52.3946679
             ],
             [
-              4.877391151884582,
-              52.39467464965864
+              4.8777116,
+              52.3946685
             ],
             [
-              4.877236462136567,
-              52.394785941430115
+              4.8775861,
+              52.3947589
             ],
             [
-              4.877325186452449,
-              52.39483187208049
+              4.8775866,
+              52.3947592
             ],
             [
-              4.8773289845067875,
-              52.39483399209486
+              4.8775807,
+              52.3947634
             ],
             [
-              4.877418106293471,
-              52.39487990477902
+              4.877418,
+              52.3948805
             ],
             [
-              4.877577639296825,
-              52.394765621631336
+              4.8774176,
+              52.3948803
             ],
             [
-              4.877586560308178,
-              52.39475919870643
+              4.8774181,
+              52.3948799
             ],
             [
-              4.877587487740051,
-              52.39475788717212
+              4.8774178,
+              52.3948797
             ],
             [
-              4.877645076843042,
-              52.39471640316206
+              4.877329,
+              52.394834
             ],
             [
-              4.87770886354633,
-              52.394670454545455
+              4.8773252,
+              52.3948318
             ],
             [
-              4.877727942144867,
-              52.394656710384474
+              4.8772661,
+              52.3948013
             ],
             [
-              4.877807495190001,
-              52.394599407114626
+              4.8772613,
+              52.3947988
             ],
             [
-              4.877671869319383,
-              52.39452909629896
+              4.8772398,
+              52.3947877
             ],
             [
-              4.87767076523382,
-              52.394528521379804
+              4.8772365,
+              52.3947859
             ],
             [
-              4.877666790525791,
-              52.39452643729788
+              4.877399,
+              52.3946689
             ],
             [
-              4.877623510371702,
-              52.39450680919871
+              4.8774018,
+              52.3946669
             ],
             [
-              4.877530104733031,
-              52.39457391304348
+              4.8774046,
+              52.3946649
             ],
             [
-              4.877405284179794,
-              52.39466446280992
+              4.8775301,
+              52.3945739
             ],
             [
-              4.8774018099905545,
-              52.39466696011498
+              4.877626,
+              52.394505
+            ],
+            [
+              4.8776708,
+              52.3945285
+            ],
+            [
+              4.8778075,
+              52.3945994
+            ],
+            [
+              4.8778067,
+              52.3945999
+            ],
+            [
+              4.8777125,
+              52.3946679
             ]
           ]
         ]
       },
-      "heightMetres": 31.72,
-      "triangles": 1671,
-      "placement": {
-        "anchor": [
-          4.8775,
-          52.3947
+      "buildingCategory": "ordinary",
+      "bounds": {
+        "min": [
+          -16.997941970825195,
+          0,
+          -16.872150421142578
+        ],
+        "max": [
+          21.900062561035156,
+          31,
+          24.989137649536133
         ]
       },
-      "category": "ordinary",
-      "bytes": 36840,
+      "placement": {
+        "anchor": [
+          4.87748492,
+          52.39472979
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 41.86128807067871,
+        "heightMetres": 31,
+        "depthMetres": 38.89800453186035,
+        "depthCoverage": 1.0051163961721021
+      },
+      "triangles": 3302,
+      "bytes": 55716,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
         "sourceHash": "0a203537f621bc8f",
         "buildVersion": 6,

@@ -248,6 +248,11 @@ export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
   flushFaces(b);
 }
 
+/** Points on a plot: t along the front A -> B (viewer's left to right), v metres behind it. */
+export const plot = (A: P2, B: P2) => { const L = Math.hypot(B[0] - A[0], B[1] - A[1]), u: P2 = [(B[0] - A[0]) / L, (B[1] - A[1]) / L]; return (t: number, v: number): P2 => [A[0] + u[0] * t - u[1] * v, A[1] + u[1] * t + u[0] * v]; };
+/** A box standing on the plot: its ring, front first, then the viewer's right side, the rear and the left side. */
+export const slab = (p: (t: number, v: number) => P2, t0: number, t1: number, v0: number, v1: number): P2[] => [p(t0, v0), p(t1, v0), p(t1, v1), p(t0, v1)];
+
 export type MassWall = Design | 'plain' | 'none' | {d: Design | 'plain'; from: number};
 export type Mass = {
   /** the outline, walls read left to right from outside (counter-clockwise seen from above) */ ring: P2[]; y0?: number; top: number; c: Col;
