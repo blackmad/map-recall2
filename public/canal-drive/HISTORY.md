@@ -18,6 +18,10 @@
   Guard: `npm run check:stack-ends` (24 known steps over 0.4 m, at most 1.24 m).
 - **`check:undecked-bridges`:** 741 -> 432 ways, 18.6 -> 7.6 km. One way was added to the list by hand: 1175182752 (Geerdinkhofpad, 16 m) rode by accident on
   a low automatic Gaasperdammerweg deck that is gone; a deck of its own would end in the air.
+- **Paths beside an arch (`stage-stack-decks.ts` `pathLevel`, 2026-12-23):** a path's level was a high quantile of the row of samples across it, and on the two
+  Zuiderzeeweg bridges that was the arch: 1 m of hump that is not there. It is now the highest level four samples agree on. Staged again for those 15 ways only.
+- **Three street floors without a deck are gone:** left from decks taken out again, 1.7 km from any measured one, they let the Prins Hendrikkade down 2.5 m at the
+  end of a canal bridge (52.3711,4.9147). `stackDecks.test.ts` holds every floor to a deck, but for w27381000, kept on purpose.
 - **Undersides (`bridgeKit.ts` `keepSoffit`, 2026-12-23):** ragged deck edges gave railings of up to 1,750 triangles, the 600 a bridge may use were gone, and the
   builder cut the underside first: 12 of 56 decks in four cells had sky under the road (25,536 of 84,192 sampled m2; now 109 of 86,103). A measured deck keeps
   its underside at every level of detail, two triangles a station.

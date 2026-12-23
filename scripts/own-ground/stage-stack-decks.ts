@@ -192,6 +192,16 @@ export function runOut(z: readonly number[], land: readonly number[], s: readonl
   }
   return null;
 }
+/**
+ * The paving's level in one row of samples across a cycle or foot way, sorted. Its line may run beside a narrow bridge (the low samples
+ * are water) or beside the steel of an arch (the high ones, up to 20 m on the Zuiderzeeweg's bridges: their cycle paths stood 1 m
+ * over the road): the highest level that at least PAVED_N samples agree on within PAVED_M, else a high quantile.
+ */
+const PAVED_N = 4, PAVED_M = 0.15;
+export function pathLevel(z: readonly number[]): number {
+  for (let j = z.length - 1; j >= PAVED_N - 1; j--) if (z[j] - z[j - PAVED_N + 1] <= PAVED_M) return z[j - (PAVED_N >> 1)];
+  return z[Math.floor(z.length * 0.7)];
+}
 /** Over a stretch no road could follow (a gantry, another bridge's rail): straight between what stands either side, as wide as it takes to stay under `grade`. Null: nothing firm on one side. */
 export function overCliffs(z: readonly number[], s: readonly number[], bad: readonly boolean[], grade: number): number[] | null {
   const out = [...z];
@@ -229,7 +239,7 @@ async function stage(ids: readonly number[], gone: ReadonlySet<string> = new Set
         if (under[i + j]) return;
         const z: number[] = [];
         for (let t = -SIDE_M; t <= SIDE_M; t += 0.5) { const v = dsm.at(fromLocal(q.p[0] + q.n[0] * t, q.p[1] + q.n[1] * t) as LngLat); if (v === v) z.push(v); }
-        z.sort((a, b) => a - b); if (z.length >= 4) raw.push([q.s, z[Math.floor(z.length * (w.light ? 0.7 : 0.55))]]);
+        z.sort((a, b) => a - b); if (z.length >= 4) raw.push([q.s, w.light ? pathLevel(z) : z[Math.floor(z.length * 0.55)]]);
       });
     }
     if (raw.length < 3) { done('no surface model'); continue; }

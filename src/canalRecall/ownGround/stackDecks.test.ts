@@ -1,9 +1,9 @@
 // Decks at their measured levels for bridge ways that crossed a street without one (stackDecks.ts, stage-stack-decks.ts).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { STACK_DECKS, placeStackDecks, stackDeckProfile, HELD_END_M } from './stackDecks.js';
+import { STACK_DECKS, STACK_FLOORS, placeStackDecks, stackDeckProfile, HELD_END_M } from './stackDecks.js';
 import type { Vec2 } from './surface.js';
-import { robustAt, runsOf, simplify } from '../../../scripts/own-ground/stage-stack-decks.js';
+import { pathLevel, robustAt, runsOf, simplify } from '../../../scripts/own-ground/stage-stack-decks.js';
 
 const place = (p: number[][], datum = 0) => placeStackDecks({ decks: [{ id: '1-0', p }] }, q => q as unknown as Vec2, datum)[0];
 
@@ -57,4 +57,18 @@ test('at a slanted end the road stays on the deck until the surveyed deck begins
   const left = new Float64Array(n).fill(5), right = new Float64Array(n).fill(5); for (let i = 0; i < 6; i++) left[i] = right[i] = 1.5;
   const e = squareEnds(p, { left, right }, onDeck);
   assert.equal(e.left[0], 5); assert.equal(e.right[0], 5);
+});
+
+test('a cycle path beside the steel of an arch keeps its paving level; beside a narrow bridge the water does not count', () => {
+  const sorted = (z: number[]) => z.sort((a, b) => a - b);
+  // The Zuiderzeeweg's arch bridge at 52.37819, AHN4 across the path (2 m either side): paving 10.5, arch 24.5.
+  assert.ok(Math.abs(pathLevel(sorted([10.9, 10.4, 10.5, 10.5, 10.5, 10.5, 11.9, 11.6, 24.5])) - 10.5) < 0.06);
+  assert.ok(Math.abs(pathLevel(sorted([-0.4, -0.4, -0.4, -0.4, -0.4, 3.1, 3.1, 3.2, 3.1])) - 3.1) < 0.06);
+});
+
+test('every street floor lies by a measured deck', () => {
+  // Kept on purpose: the Ringweg-Oost's street, or an older deck takes over there (HISTORY 2026-12-22).
+  const kept = new Set(['w27381000@4.9363,52.3349']), m = (a: readonly number[], b: readonly number[]) => Math.hypot((a[0] - b[0]) * 68000, (a[1] - b[1]) * 111200);
+  const stray = STACK_FLOORS.filter(f => !kept.has(f.id) && !STACK_DECKS.decks.some(d => d.p.some(p => f.pts.some(q => m(p, q) < 150))));
+  assert.deepEqual(stray.map(f => f.id), []);
 });
