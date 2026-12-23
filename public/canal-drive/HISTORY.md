@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Eight more weak landmarks rebuilt, round 8 (2026-12-23)
+
+- `jewish-museum`, `fire-station-hendrik`, `sportstraat-gratama-noord`, `stuyt-hilligaert-zuid`, `amsterdam-in-motion`, `zuiveringshal-west`,
+  `holland-casino-amsterdam` and `pathe-city`, from 2018-2025 panoramas.
+- **Gasworks halls** share `scripts/landmarks/gasworks-kit.ts` with De Krakeling, whose model did not change. The old Zuiveringshallen builder is gone.
+  `check-zuiveringshallen-geometry.ts` asserted the old shape: it now finds the wing's surveyed 10.55 m ridge itself, allows the shared end gable's
+  finials (20.28 m) and the landmark budget of 40,000 triangles.
+- **Pathé City** stands on its surveyed BAG footprint now, a few metres from where the old model stood; `cinema-palace-builders.ts` had no users left and is gone.
+- **Holland Casino:** the old model gave it houses and a glass front that belong to its neighbours. The Lido canopy is open underneath (`standoffDecks`).
+- **Sportstraat north:** ten live shopfronts moved to the photographed piers; world cells and `retail-bays.json` need their rebuild.
+- **Far forms:** caps for all eight; `pulitzer-amsterdam`, `valkenburgerstraat-69`, `roodenburgh-surinamestraat` and `nieuwe-achtergracht-129` got lower ones
+  to keep the set average under 14.1 KB.
+
 ## Eight more weak landmarks rebuilt, round 7 (2026-12-23)
 
 - `harmoniehof-coenen`, `valkenburgerstraat-69`, `nieuwe-achtergracht-129`, `sportstraat-gratama-oost`, `pulitzer-amsterdam`, `roodenburgh-surinamestraat`,

@@ -3,6 +3,132 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The Jewish Museum has its synagogues back",
+      "text": "The Jewish Museum, the Holland Casino, the City Theater on the Kleine-Gartmanplantsoen and the housing corner on the Vincent van Goghstraat are drawn again from street photos.",
+      "where": [
+        4.904,
+        52.3673
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-jewish-museum-before.jpg",
+          "alt": "A plain brick box with round windows and a flat front",
+          "caption": "Jewish Museum, Mr. Visserplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-jewish-museum-after.jpg",
+          "alt": "The Great Synagogue with its white pediment and the low house with the columned gate",
+          "caption": "Jewish Museum, Mr. Visserplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-holland-casino-amsterdam-before.jpg",
+          "alt": "A jagged white block with a red pavilion",
+          "caption": "Holland Casino, Max Euweplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-holland-casino-amsterdam-after.jpg",
+          "alt": "A smooth round white building with tall dark windows and the timber canopy of the Lido",
+          "caption": "Holland Casino, Max Euweplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-pathe-city-before.jpg",
+          "alt": "A pale box with heavy CITY letters",
+          "caption": "City Theater, Kleine-Gartmanplantsoen — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-pathe-city-after.jpg",
+          "alt": "A yellow brick front with thin tube letters, glass stairs and five light pipes",
+          "caption": "City Theater, Kleine-Gartmanplantsoen — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-stuyt-hilligaert-zuid-before.jpg",
+          "alt": "A brick tower with thick white edges",
+          "caption": "Hilligaertstraat corner — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.05,
+              0.26,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-stuyt-hilligaert-zuid-after.jpg",
+          "alt": "The corner tower with its yellow brick zigzag, small spires and paired windows",
+          "caption": "Hilligaertstraat corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Striped brick gables at the Westergas",
+      "text": "Two gasworks halls at the Westergas have their gables, brick stripes and roof patterns. The Hendrik fire station shows its red engine doors to the canal, and the shops of the north block on the Sportstraat have awnings and red doors.",
+      "where": [
+        4.8722,
+        52.3861
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-amsterdam-in-motion-before.jpg",
+          "alt": "A smooth red wedge beside the terrace",
+          "caption": "Amsterdam in Motion, Westergas — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0.0,
+              0.42,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-amsterdam-in-motion-after.jpg",
+          "alt": "A tall striped gable with narrow windows and a chimney",
+          "caption": "Amsterdam in Motion, Westergas — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-zuiveringshal-west-before.jpg",
+          "alt": "A long hall with a row of round windows",
+          "caption": "Fabrique des Lumières, Westergas — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-zuiveringshal-west-after.jpg",
+          "alt": "The black entrance under a stepped gable, striped walls and a patterned roof",
+          "caption": "Fabrique des Lumières, Westergas — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-fire-station-hendrik-before.jpg",
+          "alt": "A bare brick wall",
+          "caption": "Hendrik fire station, from the canal — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-fire-station-hendrik-after.jpg",
+          "alt": "Rows of paired windows, a white hoist bay and red engine doors",
+          "caption": "Hendrik fire station, from the canal — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-sportstraat-gratama-noord-before.jpg",
+          "alt": "Black panels along the ground floor",
+          "caption": "Sportstraat, north block — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.28,
+              0.65,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-sportstraat-gratama-noord-after.jpg",
+          "alt": "Shopfronts with green awnings, white frames and red doors",
+          "caption": "Sportstraat, north block — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Pulitzer's canal houses each get their own front",
       "text": "The Pulitzer hotel's row on the Keizersgracht, the shopping arcade on the Raadhuisstraat, the old laboratory on the Nieuwe Achtergracht and the homes on the Surinamestraat are drawn again from street photos.",
       "where": [

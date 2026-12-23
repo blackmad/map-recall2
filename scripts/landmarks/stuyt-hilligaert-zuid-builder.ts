@@ -2,6 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addShell, planarPolygon, type Surface} from './worship-shell';
 import {Front, rect, roof, type Col, type Hole, type P2} from './masonry-front-kit';
+import {courtSkin} from './gratama-haga-parts';
 import source from './stuyt-hilligaert-zuid-footprints.json';
 
 /**
@@ -365,8 +366,9 @@ function court(b: BuildingTools, surfaces: Surface[], skip: (s: Surface, i: numb
     columns(new Front(b, a, e), foot, y1);
   });
 }
-/** Window columns 2.7 m apart on a court wall. */
+/** Window columns 2.7 m apart on a court wall, set into a 16 cm skin. */
 function columns(f: Front, foot: number, y1: number) {
   const k = Math.max(1, Math.floor((f.len - 0.8) / 2.7));
-  for (let j = 0; j < k; j++) for (const y0 of [1.2, 4.0, 6.8, 9.7]) if (y0 + 1.5 < y1 - 0.5 && y0 > foot + 0.3) { const t = f.len / 2 + (j - (k - 1) / 2) * 2.7; f.box(t - 0.75, t + 0.75, y0, y0 + 1.4, 0, 0.08, C.frame); for (const u of [-1, 1]) f.box(t + u * 0.34 - 0.29, t + u * 0.34 + 0.29, y0 + 0.1, y0 + 1.3, 0.08, 0.13, 'glass'); }
+  const holes = Array.from({length: k}, (_, j) => f.len / 2 + (j - (k - 1) / 2) * 2.7).flatMap(t => [1.2, 4.0, 6.8, 9.7].filter(y => y + 1.5 < y1 - 0.5 && y > foot + 0.3).map((y0): Hole => ({t, w: 1.5, y0, y1: y0 + 1.4})));
+  courtSkin(f, holes, foot, y1, C.frame, C.brick);
 }

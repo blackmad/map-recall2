@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
-import {Front, openShop, rect, roof, type Hole, type P2} from './masonry-front-kit';
-import {C, cantedBay, courtWindows, deck, door, entrance, flutes, hatch, mitre, moulding, off, pipe, portal, sash, stairLight, teeth, yellow, type P3} from './gratama-haga-parts';
+import {Front, openShop, outline, rect, roof, type Hole, type P2} from './masonry-front-kit';
+import {C, LitFront, cantedBay, courtWindows, deck, door, entrance, flutes, hatch, mitre, moulding, off, pipe, portal, sash, stairLight, teeth, yellow, type P3} from './gratama-haga-parts';
 import source from './sportstraat-gratama-noord-footprints.json';
 
 /**
@@ -43,8 +43,10 @@ export function buildSportstraatGratamaNoord(_w: number, _d: number, b: Building
   // roofs over the two cut corners are laid by hand
   const skip = (s: Surface, i: number) => (s.type === 'WallSurface' && onLine(s)) || [57, 58, 193, 198].includes(i);
   addShell(b, {...src, surfaces}, {wall: C.brick, roof: C.flat, skip, roofFor: s => slope(s) > 0.75 && Math.max(...s.rings[0].map(p => p[1])) > 6 ? C.tile : C.flat});
-  marathonweg(b);
-  corners(b);
+  const front = new LitFront(b, MA, ME);
+  marathonweg(b, front);
+  corners(b, front);
+  front.flush();
   pier(b);
   kade(b);
   olympiaweg(b);
@@ -58,8 +60,8 @@ const MAIN: [number, number][] = [[4.75, 6.3], [7.7, 9.25]], UP: [number, number
 /** Terrace corner points: the front runs between these, the cut corners beyond. */
 const M0 = 3.5, M1 = 77.25;
 
-function marathonweg(b: BuildingTools) {
-  const f = new Front(b, MA, ME), holes: Hole[] = [], mains: Hole[] = [], tops: Hole[] = [], doors: Hole[] = [], shops: Hole[] = [], shopDoors: Hole[] = [], ladders: Hole[] = [];
+function marathonweg(b: BuildingTools, f: LitFront) {
+  const holes: Hole[] = [], mains: Hole[] = [], tops: Hole[] = [], doors: Hole[] = [], shops: Hole[] = [], shopDoors: Hole[] = [], ladders: Hole[] = [];
   for (const t of [9.65, ...TOWERS.flatMap(c => [c - 4.45, c + 4.45]).slice(1, -1), 72.6]) for (const r of MAIN) mains.push(h(t, 2.15, r));
   for (const t of [6.15, 8.45, 10.75, ...GAPS.flatMap(g => [g - 3.35, g - 1.12, g + 1.12, g + 3.35]), 71.6, 73.9, 76.1]) tops.push(h(t, 1.4, UP));
   for (const c of TOWERS) doors.push(h(c, 1.1, [0.08, 2.5]));
@@ -84,7 +86,10 @@ function marathonweg(b: BuildingTools) {
     f.box(a, e, 3.3, 3.52, 0, 0.24, C.white); f.box(a, e, 2.72, 2.84, 0, 0.16, C.white);
     const p = i === 0 ? 7.75 : i === 5 ? 74.75 : GAPS[i - 1];
     f.box(a, e, 2.84, 3.3, 0, 0.05, C.white);
-    for (const [u, v] of [[a + 0.45, p - 0.65], [p + 0.65, e - 0.45]]) if (v - u > 1) for (let n = Math.round((v - u) / 0.92), w = (v - u) / n, k = 0; k < n; k++) f.box(u + k * w + 0.05, u + (k + 1) * w - 0.05, 2.92, 3.2, 0.05, 0.09, 'glass');
+    for (const [u, v] of [[a + 0.45, p - 0.65], [p + 0.65, e - 0.45]]) if (v - u > 1) {
+      const n = Math.round((v - u) / 0.92), w = (v - u) / n, panes = Array.from({length: n}, (_, k): Hole => ({t: u + (k + 0.5) * w, w: w - 0.1, y0: 2.92, y1: 3.2}));
+      f.opening({t: (u + v) / 2, w: v - u, y0: 2.86, y1: 3.24}, 0.05); f.raw.face(rect(u, v, 2.86, 3.24), panes.map(q => outline(q)), 0.05, C.white); panes.forEach(q => f.raw.rim(outline(q), -0.09, 0.05, C.white, true)); panes.forEach(q => f.raw.patch(q.t - q.w / 2, q.t + q.w / 2, q.y0, q.y1, -0.09, 'glass'));
+    }
     for (const [w, y0, y1, o] of [[0.5, 2.6, 2.85, 0.14], [0.56, 2.85, 3.08, 0.22], [0.62, 3.08, 3.56, 0.32]]) f.box(p - w, p + w, y0, y1, 0, o, C.white);
   }
   // awnings reach over the unit's door; two units keep their upper lights in sight, as on the photos
@@ -129,8 +134,7 @@ function rightTurn(b: BuildingTools): P2[] { const s = new Front(b, ...RS), m = 
 /** The same at the Olympiakade end, from the front to the corner block. */
 function leftTurn(b: BuildingTools): P2[] { const s = new Front(b, ...LS), m = new Front(b, MA, ME); return [m.at(M1), s.at(1.05), LS[1]]; }
 
-function corners(b: BuildingTools) {
-  const m = new Front(b, MA, ME);
+function corners(b: BuildingTools, m: LitFront) {
   for (const [k, turn] of [rightTurn(b), leftTurn(b)].entries()) {
     // three faces with windows wrapped round both edges: side, cut, and (as a post on the front) the long front's end
     for (let i = 1; i < 3; i++) {
@@ -148,7 +152,7 @@ function corners(b: BuildingTools) {
   const r = rightTurn(b), l = leftTurn(b);
   deck(b, [r[0], r[1], r[2], [69.99, -44.42], [69.2, -41.66]], TOP, C.flat); deck(b, [l[0], l[1], l[2], [12.13, -78.4], [14.13, -81.42]], TOP, C.flat);
   // the front's windows at the two ends
-  for (const [t, y] of [M0 + 0.78, M1 - 0.78].flatMap(t => [...MAIN, UP].map(y => [t, y] as const))) { const q = h(t, 0.95, y); m.slab(rect(t - 0.5, t + 0.5, y[0], y[1]), 0, 0.07, C.frame, [rect(t - 0.38, t + 0.38, y[0] + 0.12, y[1] - 0.12)]); m.patch(t - 0.38, t + 0.38, y[0] + 0.12, y[1] - 0.12, 0.035, 'glass'); m.box(t - 0.38, t + 0.38, q.y1 - 0.45, q.y1 - 0.38, 0.035, 0.06, C.frame); m.box(t - 0.55, t + 0.55, q.y0 - 0.1, q.y0, 0, 0.1, C.black); }
+  for (const [t, y] of [M0 + 0.78, M1 - 0.78].flatMap(t => [...MAIN, UP].map(y => [t, y] as const))) { const q = h(t, 0.95, y); m.slab(rect(t - 0.5, t + 0.5, y[0], y[1]), 0, 0.07, C.frame, [rect(t - 0.38, t + 0.38, y[0] + 0.12, y[1] - 0.12)]); m.light({t, w: 0.76, y0: y[0] + 0.12, y1: y[1] - 0.12}, 0, C.frame, -0.06); m.raw.patch(t - 0.38, t + 0.38, q.y1 - 0.45, q.y1 - 0.38, -0.02, C.frame); m.box(t - 0.55, t + 0.55, q.y0 - 0.1, q.y0, 0, 0.1, C.black); }
   shop(b, RSHOP, [...RSHOP, m.at(6.7)], [...RSHOP, m.at(M0 - 0.1)], r); shop(b, LSHOP, [m.at(m.len - 5.6), ...LSHOP], [m.at(M1 + 0.1), ...LSHOP], l, true);
 
   // end walls of the corner blocks
@@ -181,7 +185,7 @@ function shop(b: BuildingTools, ring: P2[], rim: P2[], zinc: P2[], turn: P2[], l
 // ---- the two five-storey ends --------------------------------------------------------------------------------------------------------
 const OUT: [number, number][] = [[4.0, 5.45], [7.0, 8.5], [9.95, 11.45]], KROWS: [number, number][] = [[4.25, 5.85], [7.25, 8.8], [10.25, 11.8]];
 interface End {top: number; tower: [number, number]; towerTop: number; rows: [number, number][]; stairs: number[]; windows: number[]; slim: number[]; bay: number; slit: number; corner: number; door: number; ground: [number, number][]; hatches: number[]; towerHatch: number; lintel: [number, number]; louvred: boolean}
-function five(b: BuildingTools, f: Front, o: End) {
+function five(b: BuildingTools, f: LitFront, o: End) {
   const ups = o.rows.flatMap(r => [...o.windows, o.corner].map(t => h(t, 1.38, r))), slim = o.rows.flatMap(r => o.slim.map(t => h(t, 0.5, r))), slits = o.rows.map(r => h(o.slit, 0.68, [r[0] + 0.05, r[1] - 0.2]));
   const low = o.ground.map(([t, w]) => h(t, w, [1.0, 2.45])), doors = [...o.stairs, o.door].map(t => h(t, 1.1, [0.08, 2.42])), L = f.len, [y0, y1] = o.lintel;
   f.wall(rect(0, L, 0, y0), [...low, ...doors], C.black, 0, 0.22); f.wall(rect(0, L, y0, o.top), [...ups, ...slim, ...slits], C.brick, 0, 0.2);
@@ -195,9 +199,9 @@ function five(b: BuildingTools, f: Front, o: End) {
     f.box(c - 1.9, c + 1.9, y1 - drop, pt, 0, 0.12, C.brick); f.box(c - 1.95, c + 1.95, y0 - drop, y1 - drop, 0, 0.26, C.white); for (const s of [-1, 1]) f.box(c + s * 0.95 - 0.1, c + s * 0.95 + 0.1, y0 - drop - 0.12, y0 - drop, 0, 0.26, C.white);
     for (const r of o.rows) { const y = r[0] - 0.3; for (const s of [-1, 1]) f.box(c + s * 1.72 - 0.18, c + s * 1.72 + 0.18, y - 0.2, y + 0.16, 0, 0.42, C.white); f.patch(c - 1.5, c + 1.5, y + 0.02, y + 0.1, 0.17, C.purple); }
     // the shield, two double stair lights, the lying light on top
-    const y = o.rows[0][0] - 0.35; f.slab([[c - 0.34, y - 0.22], [c, y - 0.45], [c + 0.34, y - 0.22], [c + 0.34, y + 0.25], [c - 0.34, y + 0.25]], 0.12, 0.2, C.red); f.slab([[c - 0.23, y - 0.14], [c, y - 0.3], [c + 0.23, y - 0.14], [c + 0.23, y + 0.14], [c - 0.23, y + 0.14]], 0.2, 0.25, 'glass'); f.patch(c - 0.03, c + 0.03, y - 0.25, y + 0.14, 0.29, C.frame);
+    const y = o.rows[0][0] - 0.35, shield = h(c, 0.42, [y - 0.17, y + 0.15]), lying = h(c, 1.52, [pt + 0.2, pt + 0.48]); f.slab([[c - 0.34, y - 0.22], [c, y - 0.45], [c + 0.34, y - 0.22], [c + 0.34, y + 0.25], [c - 0.34, y + 0.25]], 0.12, 0.2, C.red, [outline(shield)]); f.light(shield, 0.2, C.red); f.raw.patch(c - 0.03, c + 0.03, shield.y0, shield.y1, -0.04, C.frame);
     for (const r of [o.rows[1], o.rows[2]]) { const z = r[0] - 0.3; stairLight(f, c, z - 0.75, z + (o.louvred ? 0.02 : 0.45), 0.12, 0.6); if (o.louvred) { f.box(c - 0.3, c + 0.3, z + 0.1, z + 0.72, 0.12, 0.2, C.red); for (let k = 0; k < 4; k++) f.patch(c - 0.22, c + 0.22, z + 0.17 + k * 0.13, z + 0.24 + k * 0.13, 0.225, C.frame); } }
-    f.box(c - 0.85, c + 0.85, pt + 0.12, pt + 0.6, 0, 0.1, C.red); f.box(c - 0.76, c + 0.76, pt + 0.2, pt + 0.48, 0.1, 0.145, 'glass'); for (let k = 0; k <= 8; k++) f.patch(c - 0.76 + k * 0.19 - 0.025, c - 0.76 + k * 0.19 + 0.025, pt + 0.2, pt + 0.48, 0.185, C.frame);
+    f.slab(rect(c - 0.85, c + 0.85, pt + 0.12, pt + 0.6), 0, 0.1, C.red, [outline(lying)]); f.light(lying, 0.1, C.red); for (let k = 1; k < 8; k++) f.raw.patch(c - 0.76 + k * 0.19 - 0.025, c - 0.76 + k * 0.19 + 0.025, pt + 0.2, pt + 0.48, -0.04, C.frame);
   }
   // dark courses over and under the windows, clear of the stairs and the bay
   const clear = [[0.05, 0], ...o.stairs.map(c => [c - 1.95, c + 1.95]), [o.bay - 1.35, o.bay + 1.35], [L, L]].sort((p, q) => p[0] - q[0]);
@@ -209,13 +213,14 @@ function five(b: BuildingTools, f: Front, o: End) {
   const [ta, te] = o.tower, [a, e] = ta === 0 ? [te, L] : [0, ta];
   f.patch(ta, te, o.top, o.towerTop, 0, C.brick); f.prism(rect(ta, te, o.towerTop, o.towerTop + 0.16), -0.3, 0.12, C.grey); f.prism(rect(a, e, o.top, o.top + 0.16), -0.3, 0.12, C.grey);
   for (let t = a + 0.5; t < e - 0.2; t += 1.0) f.box(t - 0.09, t + 0.09, o.top + 0.16, o.top + 0.34, -0.1, 0.1, C.grey);
+  f.flush();
 }
-const kade = (b: BuildingTools) => five(b, new Front(b, KA, KE), {top: 15.55, tower: [34.1, 38.0], towerTop: 18.4, rows: KROWS, stairs: [18.15, 32.2], windows: [12.5, 14.45, 21.95, 23.9, 25.85, 27.8, 29.65, 34.85, 36.75], slim: [15.85, 20.45], bay: 8.6, slit: 6.35, corner: 1.2, door: 5.6, ground: [[1.2, 1.2], [8.7, 2.3], [13.5, 2.35], [23.0, 2.35], [26.8, 2.35], [29.6, 1.1], [35.9, 2.3]], hatches: [9.0, 12.2, 23.8, 25.8], towerHatch: 35.4, lintel: [2.72, 2.98], louvred: true});
-const olympiaweg = (b: BuildingTools) => five(b, new Front(b, OA, OE), {top: 14.62, tower: [0, 5.28], towerTop: 18.3, rows: OUT, stairs: [7.0, 21.1], windows: [2.85, 4.65, 9.75, 11.7, 13.6, 15.5, 17.4, 24.9, 26.8], slim: [18.85, 23.4], bay: 29.75, slit: 32.3, corner: 36.95, door: 32.65, ground: [[3.7, 2.2], [9.4, 1.0], [12.5, 2.2], [16.2, 2.25], [25.4, 2.2], [29.75, 2.2], [36.7, 1.3]], hatches: [13.2, 15.3, 26.6, 29.75], towerHatch: 4.3, lintel: LINTEL, louvred: false});
+const kade = (b: BuildingTools) => five(b, new LitFront(b, KA, KE), {top: 15.55, tower: [34.1, 38.0], towerTop: 18.4, rows: KROWS, stairs: [18.15, 32.2], windows: [12.5, 14.45, 21.95, 23.9, 25.85, 27.8, 29.65, 34.85, 36.75], slim: [15.85, 20.45], bay: 8.6, slit: 6.35, corner: 1.2, door: 5.6, ground: [[1.2, 1.2], [8.7, 2.3], [13.5, 2.35], [23.0, 2.35], [26.8, 2.35], [29.6, 1.1], [35.9, 2.3]], hatches: [9.0, 12.2, 23.8, 25.8], towerHatch: 35.4, lintel: [2.72, 2.98], louvred: true});
+const olympiaweg = (b: BuildingTools) => five(b, new LitFront(b, OA, OE), {top: 14.62, tower: [0, 5.28], towerTop: 18.3, rows: OUT, stairs: [7.0, 21.1], windows: [2.85, 4.65, 9.75, 11.7, 13.6, 15.5, 17.4, 24.9, 26.8], slim: [18.85, 23.4], bay: 29.75, slit: 32.3, corner: 36.95, door: 32.65, ground: [[3.7, 2.2], [9.4, 1.0], [12.5, 2.2], [16.2, 2.25], [25.4, 2.2], [29.75, 2.2], [36.7, 1.3]], hatches: [13.2, 15.3, 26.6, 29.75], towerHatch: 4.3, lintel: LINTEL, louvred: false});
 
 // ---- Simsonstraat --------------------------------------------------------------------------------------------------------------------
 const GROUND: [number, number] = [1.12, 2.65], FIRST: [number, number] = [3.95, 5.55], THIRD: [number, number] = [7.1, 8.5];
-function terrace(f: Front, t0: number, t1: number, stairs: number[], mains: number[], tops: number[], pipes: number[]) {
+function terrace(f: LitFront, t0: number, t1: number, stairs: number[], mains: number[], tops: number[], pipes: number[]) {
   const big = mains.flatMap(t => [h(t, 2.15, GROUND), h(t, 2.15, FIRST)]), up = tops.map(t => h(t, 1.45, THIRD)), doors = stairs.map(c => h(c, 1.1, [0.12, 2.42]));
   f.wall(rect(t0, t1, 0, PURPLE), [...big, ...doors], C.brick, 0, 0.22); f.wall(rect(t0, t1, PURPLE, EAVE + 0.45), up, C.purple, 0, 0.2);
   big.forEach(q => { sash(f, q, 'main'); teeth(f, q.t, q.y1); }); up.forEach(q => sash(f, q, 'slats', false)); doors.forEach(q => door(f, q)); stairs.forEach(c => entrance(f, c, PURPLE, EAVE));
@@ -226,7 +231,7 @@ function terrace(f: Front, t0: number, t1: number, stairs: number[], mains: numb
   pipes.forEach(t => pipe(f, t, EAVE));
 }
 function simsonstraat(b: BuildingTools) {
-  const f = new Front(b, SA, SE), L = f.len, A = 28.2, Z = 45.0, MID = 11.15, HI = 12.35, towers = [29.7, 43.5], W = 1.5;
+  const f = new LitFront(b, SA, SE), L = f.len, A = 28.2, Z = 45.0, MID = 11.15, HI = 12.35, towers = [29.7, 43.5], W = 1.5;
   const pair = (c: number, side: number[]) => side.flatMap(d => [c + d]);
   terrace(f, 0, A, [2.7, 16.25], [...pair(2.7, [4.6]), ...pair(16.25, [-4.6, 4.6]), 25.3], [6.15, 8.3, 10.75, 12.9, 19.6, 21.75, 24.2, 26.35], [9.5, 23.0]);
   terrace(f, Z, L, [56.8, 70.55], [47.9, 52.3, 61.3, 65.95], [46.75, 48.9, 51.3, 53.45, 60.15, 62.3, 64.8, 66.95], [50.0, 63.5]);
@@ -246,4 +251,5 @@ function simsonstraat(b: BuildingTools) {
   // sides of the block over the terrace roofs
   for (const [t, s] of [[A, -1], [Z, 1]] as const) f.tris(s < 0 ? [[t, EAVE, -2.4], [t, EAVE, 0], [t, MID, 0], [t, EAVE, -2.4], [t, MID, 0], [t, MID, -2.4]] : [[t, EAVE, 0], [t, EAVE, -2.4], [t, MID, -2.4], [t, EAVE, 0], [t, MID, -2.4], [t, MID, 0]], C.brick);
   deck(b, [f.at(A), f.at(Z), f.at(Z, -2.4), f.at(A, -2.4)], MID, C.flat);
+  f.flush();
 }

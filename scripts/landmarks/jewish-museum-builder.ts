@@ -67,8 +67,8 @@ export function buildJewishMuseum(b: BuildingTools) {
     if (h.rise) f.hood(h, head, 0.26, 0.05); else f.box(h.t - h.w / 2 - 0.1, h.t + h.w / 2 + 0.1, h.y1, h.y1 + 0.28, 0, 0.05, head);
   };
   /** A white sash in a cream box frame. */
-  const sash = (f: Front, h: Hole, lights = 3, rows = 2, o = 0) => {
-    f.glaze(h, {lights, transoms: Array.from({length: rows - 1}, (_, k) => h.y0 + (h.y1 - h.y0) * (k + 1) / rows), bar: 0.07, frame: 'white', depth: 0.14}, o);
+  const sash = (f: Front, h: Hole, lights = 3, rows = 2, o = 0, depth = 0.14) => {
+    f.glaze(h, {lights, transoms: Array.from({length: rows - 1}, (_, k) => h.y0 + (h.y1 - h.y0) * (k + 1) / rows), bar: 0.07, frame: 'white', depth}, o);
     f.box(h.t - h.w / 2 - 0.08, h.t + h.w / 2 + 0.08, h.y0 - 0.14, h.y0, o, o + 0.1, 'concrete');
   };
   const doorIn = (f: Front, h: Hole, o = 0) => { f.blind(h, 'bronze', 0.2, o); f.surround(h, 'stone', 0.13, 0.05, o); f.box(h.t - 0.03, h.t + 0.03, h.y0, h.y1, o - 0.2, o - 0.15, 'dark'); };
@@ -76,8 +76,8 @@ export function buildJewishMuseum(b: BuildingTools) {
   /** Glass in a grid of black steel: a steel border with the glass set into it, `z` the face of the steel. */
   const curtain = (g: Front, t0: number, t1: number, y0: number, y1: number, z: number, nx: number, ny: number) => {
     const e = 0.07, h: Hole = {t: (t0 + t1) / 2, w: t1 - t0 - 2 * e, y0: y0 + e, y1: y1 - e};
-    g.wall(rect(t0, t1, y0, y1), [h], 'paintBlack', z, 0.1); g.patch(t0, t1, y0, y1, z - 0.2, 'concrete');
-    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) g.patch(Math.max(t0 + e, t0 + (t1 - t0) * i / nx + 0.02), Math.min(t1 - e, t0 + (t1 - t0) * (i + 1) / nx - 0.02), Math.max(y0 + e, y0 + (y1 - y0) * j / ny + 0.02), Math.min(y1 - e, y0 + (y1 - y0) * (j + 1) / ny - 0.02), z - 0.1, 'glass');
+    g.wall(rect(t0, t1, y0, y1), [h], 'paintBlack', z, 0.1);
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) g.patch(Math.max(t0 + e, t0 + (t1 - t0) * i / nx), Math.min(t1 - e, t0 + (t1 - t0) * (i + 1) / nx), Math.max(y0 + e, y0 + (y1 - y0) * j / ny), Math.min(y1 - e, y0 + (y1 - y0) * (j + 1) / ny), z - 0.1, 'glass');
     for (let i = 1; i < nx; i++) { const t = t0 + (t1 - t0) * i / nx; g.box(t - 0.035, t + 0.035, y0 + e, y1 - e, z - 0.1, z - 0.02, 'paintBlack'); }
     for (let i = 1; i < ny; i++) { const y = y0 + (y1 - y0) * i / ny, k = i % 5 === 0 ? 0.08 : 0.035; g.box(t0 + e, t1 - e, y - k, y + k, z - 0.1, z, 'paintBlack'); }
   };
@@ -101,11 +101,11 @@ export function buildJewishMuseum(b: BuildingTools) {
     f.box(c - 0.03, c + 0.03, 0.5, 3.9, P - 0.28, P - 0.2, 'dark'); for (const s of [-1, 1]) for (const [y0, y1] of [[0.8, 1.9], [2.15, 3.6]]) f.box(c + s * 0.54 - 0.36, c + s * 0.54 + 0.36, y0, y1, P - 0.28, P - 0.22, 'dark');
     for (const s of [-1, 1]) {
       const t = c + s * 1.68;
-      f.box(t - 0.55, t + 0.55, 0, 5.2, P, P + 0.2, 'concrete'); f.box(t - 0.36, t + 0.36, 0, 0.95, P + 0.2, P + 0.92, 'stone');
+      f.box(t - 0.55, t + 0.55, 0, 5.2, 0, P + 0.2, 'concrete'); f.box(t - 0.36, t + 0.36, 0, 0.95, P + 0.2, P + 0.92, 'stone');
       f.column(t, P + 0.56, 0.95, 4.75, 0.27, 'stone', 12); f.box(t - 0.36, t + 0.36, 0.95, 1.1, P + 0.2, P + 0.9, 'stone');
       f.box(t - 0.36, t + 0.36, 4.95, 5.2, P + 0.2, P + 0.92, 'stone'); for (const k of [-0.32, 0.32]) f.put(new T.CylinderGeometry(0.17, 0.17, 0.66, 8).rotateX(Math.PI / 2).translate(t + k, 4.88, P + 0.57), 'stone');
     }
-    f.box(c - 2.25, c + 2.25, 5.2, 5.72, P, P + 0.95, 'stone'); f.dentils(c - 2.25, c + 2.25, 5.72, 5.92, 0.34, 0.55, 1.05, 'stone', P); f.box(c - 2.45, c + 2.45, 5.92, 6.18, P, P + 1.28, 'stone');
+    f.box(c - 2.25, c + 2.25, 5.2, 5.72, 0, P + 0.95, 'stone'); f.dentils(c - 2.25, c + 2.25, 5.72, 5.92, 0.34, 0.55, 1.05, 'stone', P); f.box(c - 2.45, c + 2.45, 5.92, 6.18, 0, P + 1.28, 'stone');
     f.slab([[c - 2.1, 6.18], [c + 2.1, 6.18], [c + 1.75, 6.75], [c + 1.72, 7.15], [c - 1.72, 7.15], [c - 1.75, 6.75]], P, P + 0.42, 'stone');
     for (let k = 0; k < 3; k++) f.box(c - 2.5 + k * 0.1, c + 2.5 - k * 0.1, k * 0.165, (k + 1) * 0.165, P - 0.28, P + 1.9 - k * 0.32, 'concrete');
     // parapet: balusters between piers, a solid middle and the carved crest
@@ -134,7 +134,7 @@ export function buildJewishMuseum(b: BuildingTools) {
   }
   {
     const f = F(N[1], N[2]), L = f.len; f.face(rect(0, L, 0, NE), [], 0, 'brick');
-    const r = F(N[2], N[3]), up = [2.6, 7.2, 11.8, 16.6].map(t => arch(r.len - t, 2.1, 7.0, 11.1)); r.wall(rect(0, r.len, 0, NE), up, 'brick'); up.forEach(h => leaded(r, h, 'red'));
+    const r = F(N[2], N[3]), up = [2.6, 7.2, 11.8].map(t => arch(r.len - t, 2.1, 7.0, 11.1)); r.wall(rect(0, r.len, 0, NE), up, 'brick'); up.forEach(h => leaded(r, h, 'red'));
     moulding(N, [[0, NE - 1.1], [0.21, NE - 1.1], [0.23, NE - 0.72], [0.3, NE - 0.55], [0.48, NE - 0.2], [0.55, NE - 0.18], [0.55, NE], [0, NE]], 'stone');
     const lo = offset(N, -0.05, true), hi: P2[] = [[-21.4, 12.4], [-7.5, 14.1], [-5.7, 0.1], [-19.5, -1.6]];
     flat(offset(N, 0.02, true), NE - 0.02, 'stone'); slopes(lo, NE - 0.02, hi, 16.9, 'slate'); flat(hi, 16.9, 'gold');
@@ -251,7 +251,7 @@ export function buildJewishMuseum(b: BuildingTools) {
   }
   {
     // recessed link between the two synagogues, and the visitors' entrance under its blue name board
-    const f = F(G[2], O[0]), L = f.len; f.face(rect(0, L, 0, 12.3), [], -0.12, 'brick'); curtain(f, 0.35, L - 0.35, 5.7, 8.6, 0.05, 2, 4); flat([G[2], O[0], [12, 0], [12, 1.7]], 12.3, 'gold');
+    const f = F(G[2], O[0]), L = f.len; f.face(rect(0, L, 0, 12.3), [rect(0.38, L - 0.38, 5.73, 8.57)], -0.12, 'brick'); curtain(f, 0.35, L - 0.35, 5.7, 8.6, -0.07, 2, 4); flat([G[2], O[0], [12, 0], [12, 1.7]], 12.3, 'gold');
     const a: P2 = [21.95, 2.5], c: P2 = [21.7, -0.9], p = F(a, c), W = p.len, q = F(c, [20.09, -0.9]);
     for (const [w, n] of [[p, 4], [q, 2]] as const) { curtain(w, 0, w.len, 0, 2.6, 0, n, 1); w.box(0.07, w.len - 0.07, 2.1, 2.2, -0.1, 0.0, 'paintBlack'); w.box(-0.1, w.len + 0.1, 2.55, 3.25, -0.05, 0.14, 'blue'); }
     strokeLetters(p, 'Joods', 0.85, 2.9, 0.2, 0.36, 'white', 1.25, 0.12); strokeLetters(p, 'Museum', 2.45, 2.9, 0.2, 0.36, 'white', 1.6, 0.12);
@@ -263,7 +263,7 @@ export function buildJewishMuseum(b: BuildingTools) {
   {
     const DE = 13.5, D: P2[] = [[-7.9, -3.8], [7.4, -1.9], [8.2, -8.2], [-7.2, -10.8]], s = F(D[2], D[3]), w = F(D[3], D[0]);
     const hs = [2.3, 5.9, 9.6, 13.2].flatMap(t => [{t, w: 1.3, y0: 7.0, y1: 9.2}, {t, w: 1.3, y0: 10.2, y1: 12.1}] as Hole[]);
-    s.wall(rect(0, s.len, 0, DE), hs, 'brick', 0, 0.2); hs.forEach(h => sash(s, h, 2, 3)); const hw = [2.0, 5.0].map(t => ({t, w: 1.2, y0: 10.2, y1: 12.1} as Hole)); w.wall(rect(0, w.len, 0, DE), hw, 'brick', 0, 0.2); hw.forEach(h => sash(w, h, 2, 3));
+    s.wall(rect(0, s.len, 0, DE), hs, 'brick', 0, 0.24); hs.forEach(h => sash(s, h, 2, 3, 0, 0.22)); const hw = [2.0, 5.0].map(t => ({t, w: 1.2, y0: 10.2, y1: 12.1} as Hole)); w.wall(rect(0, w.len, 0, DE), hw, 'brick', 0, 0.2); hw.forEach(h => sash(w, h, 2, 3));
     for (const [a, c] of [[D[0], D[1]], [D[1], D[2]]] as const) { const q = F(a, c); q.face(rect(0, q.len, 0, DE), [], 0, 'brick'); }
     moulding(D, [[0, DE - 0.5], [0.08, DE - 0.5], [0.3, DE - 0.15], [0.3, DE], [0, DE]], 'stone');
     const lo = offset(D, 0.26, true), a: P2 = [-4.3, -6.8], c: P2 = [4.2, -5.4]; flat(lo, DE - 0.02, 'stone'); slopes(lo, DE + 0.02, [a, c, c, a], 17.4, 'slate'); F(a, c).prism(rect(0, 8.6, 17.25, 17.5), -0.14, 0.14, 'slate');
@@ -286,7 +286,7 @@ export function buildJewishMuseum(b: BuildingTools) {
     f.box(t4, t5, 0, H2, -dp - 0.05, 0, 'greyBrick'); f.prism(rect(t4 - 0.06, t5 + 0.02, H2, H2 + 0.15), -dp, 0.06, 'concrete'); curtain(f, t5, L, 0, 11.7, -0.3, 2, 12); f.box(t5, L, 11.7, 11.95, -0.3, 0.02, 'paintBlack');
     const e = f.at(L, 0), e2 = f.at(L, -0.3); { const w = F(e, e2); w.face(rect(0, w.len, 0, 11.9), [], 0, 'greyBrick'); }
     // lean-to glass over the entrance to the cafe
-    f.box(t3 + 0.1, t4 - 0.05, 0, 0.7, -dp, 0.0, 'greyBrick'); f.patch(t3 + 0.1, t4 - 0.05, 0.7, 2.1, 0, 'glass'); for (let i = 0; i <= 6; i++) { const t = t3 + 0.12 + i * (t4 - t3 - 0.25) / 6; f.box(t, t + 0.07, 0.7, 2.1, 0, 0.07, 'paintBlack'); f.quad([t, 2.19, 0.05], [t + 0.07, 2.19, 0.05], [t + 0.07, 3.45, -dp + 0.05], [t, 3.45, -dp + 0.05], 'paintBlack'); }
+    f.box(t3 + 0.1, t4 - 0.05, 0, 0.7, -dp, 0.0, 'greyBrick'); f.patch(t3 + 0.1, t4 - 0.05, 0.7, 2.1, -0.1, 'glass'); for (let i = 0; i <= 6; i++) { const t = t3 + 0.12 + i * (t4 - t3 - 0.25) / 6; f.box(t, t + 0.07, 0.7, 2.1, 0, 0.07, 'paintBlack'); f.quad([t, 2.19, 0.05], [t + 0.07, 2.19, 0.05], [t + 0.07, 3.45, -dp + 0.05], [t, 3.45, -dp + 0.05], 'paintBlack'); }
     f.quad([t3 + 0.1, 2.1, 0.02], [t4 - 0.05, 2.1, 0.02], [t4 - 0.05, 3.4, -dp], [t3 + 0.1, 3.4, -dp], 'glass'); f.box(t3 + 0.1, t4 - 0.05, 2.02, 2.14, 0, 0.09, 'paintBlack');
     // terrace with its railing, glass studio set back
     const q = (t: number, o: number) => f.at(t, o), back: P2[] = [[11.0, -8.3], [11.6, -13.5]];

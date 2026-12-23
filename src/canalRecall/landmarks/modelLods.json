@@ -1040,11 +1040,15 @@
   }
  },
  "pathe-city": {
+  "sourceHash": "3104fea5339413d4",
+  "buildVersion": 2,
+  "bytes": 54360,
+  "triangles": 2130,
   "lod2": {
-   "sourceHash": "5c6c400e40213ff7",
+   "sourceHash": "3104fea5339413d4",
    "buildVersion": 6,
-   "bytes": 23416,
-   "triangles": 78
+   "bytes": 12496,
+   "triangles": 406
   }
  },
  "nieuwe-kerk": {
@@ -1173,15 +1177,16 @@
   }
  },
  "jewish-museum": {
-  "sourceHash": "47be68bce8e3c237",
+  "sourceHash": "1f70c38f7530809b",
   "buildVersion": 2,
-  "bytes": 60428,
-  "triangles": 2033,
+  "bytes": 95052,
+  "triangles": 4492,
   "lod2": {
-   "sourceHash": "47be68bce8e3c237",
+   "sourceHash": "1f70c38f7530809b",
    "buildVersion": 6,
-   "bytes": 9108,
-   "triangles": 300
+   "bytes": 15020,
+   "triangles": 351,
+   "cap": 420
   }
  },
  "portuguese-synagogue": {
@@ -2029,29 +2034,31 @@
   }
  },
  "zuiveringshal-west": {
-  "sourceHash": "0c0b7a3ff1f3840f",
-  "buildVersion": 2,
-  "bytes": 30568,
-  "triangles": 1668,
+  "sourceHash": "55c7e7c50ff6c745",
+  "buildVersion": 3,
+  "bytes": 183780,
+  "triangles": 14699,
+  "far": true,
   "lod2": {
-   "sourceHash": "0c0b7a3ff1f3840f",
+   "sourceHash": "55c7e7c50ff6c745",
    "buildVersion": 6,
-   "bytes": 7828,
-   "triangles": 249,
-   "cap": 600
+   "bytes": 14292,
+   "triangles": 428,
+   "cap": 430
   }
  },
  "amsterdam-in-motion": {
-  "sourceHash": "5dc6daa86b9b3de7",
-  "buildVersion": 2,
-  "bytes": 19820,
-  "triangles": 782,
+  "sourceHash": "fa6311140cabacd1",
+  "buildVersion": 3,
+  "bytes": 109388,
+  "triangles": 8362,
+  "far": true,
   "lod2": {
-   "sourceHash": "5dc6daa86b9b3de7",
+   "sourceHash": "fa6311140cabacd1",
    "buildVersion": 6,
-   "bytes": 5760,
-   "triangles": 129,
-   "cap": 600
+   "bytes": 12248,
+   "triangles": 381,
+   "cap": 400
   }
  },
  "de-krakeling": {
@@ -2562,9 +2569,9 @@
   "lod2": {
    "sourceHash": "ab831a08661cf865",
    "buildVersion": 6,
-   "bytes": 29392,
-   "triangles": 1002,
-   "cap": 1100
+   "bytes": 28500,
+   "triangles": 955,
+   "cap": 700
   }
  },
  "de-gooyer": {
@@ -2870,15 +2877,16 @@
   }
  },
  "fire-station-hendrik": {
-  "sourceHash": "66f924264e0d79a6",
+  "sourceHash": "9a1d49a313df57b0",
   "buildVersion": 2,
-  "bytes": 44432,
-  "triangles": 2002,
+  "bytes": 65024,
+  "triangles": 2805,
   "lod2": {
-   "sourceHash": "66f924264e0d79a6",
+   "sourceHash": "9a1d49a313df57b0",
    "buildVersion": 6,
-   "bytes": 8656,
-   "triangles": 253
+   "bytes": 12072,
+   "triangles": 377,
+   "cap": 380
   }
  },
  "fire-station-dirk": {
@@ -6395,15 +6403,17 @@
   }
  },
  "holland-casino-amsterdam": {
-  "sourceHash": "f446c3bcfa5243b5",
-  "buildVersion": 2,
-  "bytes": 73952,
-  "triangles": 2123,
+  "sourceHash": "08aeea44be43f62f",
+  "buildVersion": 3,
+  "bytes": 129456,
+  "triangles": 7294,
+  "far": true,
   "lod2": {
-   "sourceHash": "f446c3bcfa5243b5",
+   "sourceHash": "08aeea44be43f62f",
    "buildVersion": 6,
-   "bytes": 25912,
-   "triangles": 1011
+   "bytes": 15400,
+   "triangles": 445,
+   "cap": 450
   }
  },
  "port-van-cleve": {
@@ -6733,9 +6743,9 @@
   "lod2": {
    "sourceHash": "3319020fe8168d3e",
    "buildVersion": 6,
-   "bytes": 18040,
-   "triangles": 732,
-   "cap": 800
+   "bytes": 15984,
+   "triangles": 592,
+   "cap": 600
   }
  },
  "kramatplantsoen-203": {
@@ -6772,9 +6782,9 @@
   "lod2": {
    "sourceHash": "7f9b8c1a3f5dc2e5",
    "buildVersion": 6,
-   "bytes": 25124,
-   "triangles": 997,
-   "cap": 1000
+   "bytes": 21148,
+   "triangles": 747,
+   "cap": 750
   }
  },
  "casa-rosso": {
@@ -8462,17 +8472,17 @@
   }
  },
  "sportstraat-gratama-noord": {
-  "sourceHash": "1d610b9d7e7decf0",
+  "sourceHash": "04d4fb8afa45e162",
   "buildVersion": 3,
-  "bytes": 173244,
-  "triangles": 11527,
+  "bytes": 225180,
+  "triangles": 13996,
   "far": true,
   "lod2": {
-   "sourceHash": "1d610b9d7e7decf0",
+   "sourceHash": "04d4fb8afa45e162",
    "buildVersion": 6,
-   "bytes": 19572,
-   "triangles": 687,
-   "cap": 700
+   "bytes": 32600,
+   "triangles": 1234,
+   "cap": 550
   }
  },
  "sportstraat-gratama-west": {
@@ -8574,17 +8584,17 @@
   }
  },
  "stuyt-hilligaert-zuid": {
-  "sourceHash": "9cd015deecd5fda1",
+  "sourceHash": "99730d2f0fc89c08",
   "buildVersion": 3,
-  "bytes": 160156,
-  "triangles": 11387,
+  "bytes": 167976,
+  "triangles": 11478,
   "far": true,
   "lod2": {
-   "sourceHash": "9cd015deecd5fda1",
+   "sourceHash": "99730d2f0fc89c08",
    "buildVersion": 6,
-   "bytes": 16144,
-   "triangles": 699,
-   "cap": 700
+   "bytes": 16496,
+   "triangles": 527,
+   "cap": 450
   }
  },
  "gulden-helst-noord": {
@@ -10264,9 +10274,9 @@
   "lod2": {
    "sourceHash": "46871578fec4a404",
    "buildVersion": 6,
-   "bytes": 23464,
-   "triangles": 1098,
-   "cap": 1100
+   "bytes": 16756,
+   "triangles": 698,
+   "cap": 700
   }
  },
  "dejong-lairessestraat-oost": {

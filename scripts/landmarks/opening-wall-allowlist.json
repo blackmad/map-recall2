@@ -33,9 +33,6 @@
    "poke": 4,
    "outside": 1
   },
-  "amsterdam-in-motion": {
-   "poke": 2
-  },
   "amsterdam-museum": {
    "float": 6,
    "poke": 1,
@@ -197,7 +194,7 @@
    "outside": 3
   },
   "fire-station-hendrik": {
-   "outside": 39
+   "outside": 22
   },
   "fire-station-ijsbrand": {
    "float": 3,
@@ -362,8 +359,7 @@
    "outside": 3
   },
   "jewish-museum": {
-   "poke": 8,
-   "outside": 10
+   "outside": 4
   },
   "kattenkabinet": {
    "outside": 14
@@ -556,9 +552,6 @@
   },
   "palace-on-the-dam": {
    "poke": 12
-  },
-  "pathe-city": {
-   "float": 5
   },
   "pathe-de-munt": {
    "poke": 5
@@ -787,9 +780,6 @@
   "zuiderkerk": {
    "poke": 4,
    "outside": 6
-  },
-  "zuiveringshal-west": {
-   "poke": 2
   }
  }
 }

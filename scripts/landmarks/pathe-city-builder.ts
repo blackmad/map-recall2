@@ -86,12 +86,25 @@ function logo(F: Front, t: number, y: number, o: number, s: number) {
   }
 }
 
-/** Glass doors in steel frames: `n` leaves between t0 and t1 on a wall at depth z. */
-function doors(F: Front, t0: number, t1: number, n: number, z: number, h = 2.55) {
-  const w = (t1 - t0) / n;
-  for (let k = 0; k < n; k++) {
-    const a = t0 + k * w; F.box(a + 0.02, a + w - 0.02, 0, h, z, z + 0.06, GREY); F.patch(a + 0.14, a + w - 0.14, 0.45, h - 0.14, z + 0.115, 'glass');
-    F.box(a + (k % 2 ? 0.05 : w - 0.1), a + (k % 2 ? 0.1 : w - 0.05), 0.7, 2.1, z + 0.06, z + 0.16, METAL);
+/** An opening in the ground-floor wall: `panes` cut out of its sheet, glass 9 cm behind them. */
+interface Bay {a: number; c: number; y0: number; y1: number; panes: P2[][]; col: Col; leaf?: number}
+/** `n` glass doors in steel frames between t0 and t1. */
+const doors = (t0: number, t1: number, n: number, y1 = 2.55): Bay => {
+  const w = (t1 - t0) / n; return {a: t0, c: t1, y0: 0, y1, col: GREY, leaf: w, panes: Array.from({length: n}, (_, k) => rect(t0 + k * w + 0.14, t0 + (k + 1) * w - 0.14, 0.45, y1 - 0.14))};
+};
+/** `n` flush doors `w` wide with a round light of radius r. */
+const portholes = (t0: number, n: number, w: number, y1: number, y: number, r: number): Bay => ({a: t0, c: t0 + n * w, y0: 0, y1, col: GREY, leaf: w,
+  panes: Array.from({length: n}, (_, k) => Array.from({length: 14}, (_, i) => [t0 + (k + 0.5) * w + r * Math.cos(i * Math.PI / 7), y + r * Math.sin(i * Math.PI / 7)] as P2))});
+/** A wall from t0 to t1 at depth z with its bays set in. */
+function openWall(F: Front, t0: number, t1: number, top: number, z: number, c: Col, bays: Bay[]) {
+  let t = t0; const list = [...bays].sort((p, q) => p.a - q.a);
+  for (const q of list) { if (q.a - t > 0.01) F.patch(t, q.a, 0, top, z, c); if (q.y0 > 0) F.patch(q.a, q.c, 0, q.y0, z, c); F.patch(q.a, q.c, q.y1, top, z, c); t = q.c; }
+  if (t1 - t > 0.01) F.patch(t, t1, 0, top, z, c);
+  for (const q of list) {
+    F.face(rect(q.a, q.c, q.y0, q.y1), q.panes, z, q.col); for (const p of q.panes) { F.rim(p, z - 0.09, z, q.col, true); F.face(p, [], z - 0.09, 'glass'); }
+    if (!q.leaf) continue; const n = Math.round((q.c - q.a) / q.leaf);
+    for (let k = 0; k <= n; k++) F.patch(q.a + k * q.leaf - 0.012, q.a + k * q.leaf + 0.012, 0, q.y1, z + 0.05, METAL);
+    for (let k = 0; k < n; k++) { const a = q.a + k * q.leaf; F.box(a + (k % 2 ? 0.05 : q.leaf - 0.1), a + (k % 2 ? 0.1 : q.leaf - 0.05), 0.7, 2.1, z, z + 0.1, METAL); }
   }
 }
 
@@ -155,11 +168,10 @@ function square(b: BuildingTools) {
   logo(F, 8.35, 4.05, 1.45, 0.95); F.box(6.5, 10.3, 4.42, 4.5, 1.36, 1.45, METAL); for (const t of [6.9, 8.4, 9.9]) F.box(t, t + 0.08, 3.9, 4.5, 1.3, 1.38, METAL);
 
   // ---- ground floor a metre back behind dark mosaic columns
-  const z = -1; F.patch(0.9, 33, 0, HEAD, z, GRANITE); F.quad([0.9, HEAD, z], [33, HEAD, z], [33, HEAD, 0], [0.9, HEAD, 0], GREY); F.patch(0, 0.9, 0, HEAD, 0, GRANITE); F.quad([0.9, 0, 0], [0.9, 0, z], [0.9, HEAD, z], [0.9, HEAD, 0], GRANITE); F.quad([33, 0, 0], [33, 0, z], [33, HEAD, z], [33, HEAD, 0], GRANITE);
+  const z = -1, shut = ([a, c]: number[]): Bay => ({a, c, y0: 0.5, y1: 2.55, col: 'frame', panes: [rect(a + 0.08, c - 0.08, 0.58, 2.47)]});
+  openWall(F, 0.9, 33, HEAD, z, GRANITE, [portholes(1.05, 4, 0.72, 2.6, 1.75, 0.13), portholes(4.35, 2, 0.72, 2.6, 1.75, 0.13), doors(6.1, 9.1, 4), doors(10.2, 13.1, 4), doors(14.5, 16.2, 2), doors(23.7, 26.5, 4), doors(27.2, 30.7, 5), ...[[17.1, 18.9], [19.1, 20.3], [21, 23]].map(shut)]);
+  F.quad([0.9, HEAD, z], [33, HEAD, z], [33, HEAD, 0], [0.9, HEAD, 0], GREY); F.patch(0, 0.9, 0, HEAD, 0, GRANITE); F.quad([0.9, 0, 0], [0.9, 0, z], [0.9, HEAD, z], [0.9, HEAD, 0], GRANITE); F.quad([33, 0, 0], [33, 0, z], [33, HEAD, z], [33, HEAD, 0], GRANITE);
   F.box(0, 33, HEAD - 0.12, HEAD, 0, 0.05, GREY);
-  for (const [t0, n] of [[1.05, 4], [4.35, 2]] as const) for (let k = 0; k < n; k++) { const a = t0 + k * 0.72; F.box(a + 0.015, a + 0.7, 0, 2.6, z, z + 0.07, GREY); F.disc(a + 0.36, 1.75, 0.13, z + 0.125, 'glass', 12); }
-  doors(F, 6.1, 9.1, 4, z); doors(F, 10.2, 13.1, 4, z); doors(F, 14.5, 16.2, 2, z); doors(F, 23.7, 26.5, 4, z); doors(F, 27.2, 30.7, 5, z);
-  for (const [a, c] of [[17.1, 18.9], [19.1, 20.3], [21, 23]]) { F.box(a, c, 0.5, 2.55, z, z + 0.06, 'frame'); F.patch(a + 0.08, c - 0.08, 0.58, 2.47, z + 0.115, 'glass'); }
   for (const t of [5.7, 9.75, 13.7, 16.65, 20.65, 26.85, 31.05]) F.column(t, -0.32, 0, HEAD, 0.3, COLUMN, 16);
 
   // ---- the lower step at the right-hand end
@@ -187,9 +199,7 @@ function rear(b: BuildingTools, F: Front) {
   const gaps: P2[] = [[1.5, 4], [9, 13], [18.7, 23.4], [L - 4, L - 1.5]], x = [0, ...gaps.flat(), L];
   for (let i = 0; i < x.length; i += 2) { F.patch(x[i], x[i + 1], 0, BASE, 0, GRANITE); for (let y = 0.4; y < 2.4; y += 0.4) F.box(x[i] + 0.02, x[i + 1] - 0.02, y, y + 0.03, 0, 0.055, COLUMN); }
   for (const [a, c] of gaps) {
-    const z = -0.7; F.patch(a, c, 0, BASE, z, GRANITE); F.quad([a, 0, z], [a, 0, 0], [a, BASE, 0], [a, BASE, z], GRANITE); F.quad([c, 0, 0], [c, 0, z], [c, BASE, z], [c, BASE, 0], GRANITE); F.quad([a, BASE, z], [c, BASE, z], [c, BASE, 0], [a, BASE, 0], GREY);
-    if (c - a > 3) doors(F, a + 0.05, c - 0.05, Math.round((c - a) / 0.8), z, 2.4);
-    else for (let k = 0; k < 2; k++) { const m = a + 0.05 + k * 1.2; F.box(m, m + 1.17, 0, 2.4, z, z + 0.07, GREY); F.disc(m + 0.58, 1.6, 0.2, z + 0.125, 'glass', 14); }
+    const z = -0.7; openWall(F, a, c, BASE, z, GRANITE, [c - a > 3 ? doors(a + 0.05, c - 0.05, Math.round((c - a) / 0.8), 2.4) : portholes(a + 0.05, 2, 1.2, 2.4, 1.6, 0.2)]); F.quad([a, 0, z], [a, 0, 0], [a, BASE, 0], [a, BASE, z], GRANITE); F.quad([c, 0, 0], [c, 0, z], [c, BASE, z], [c, BASE, 0], GRANITE); F.quad([a, BASE, z], [c, BASE, z], [c, BASE, 0], [a, BASE, 0], GREY);
   }
   F.box(18.3, 23.8, 2.62, 4.5, 0, 0.16, GRANITE); logo(F, 21.05, 2.8, 0.16, 0.95);
   F.box(8.6, 13.4, 2.62, 4.25, 0, 0.16, GRANITE); strokeLetters(F, 'JACK', 9.55, 3.4, 0.215, 0.55, LIGHT, 1.4, 0.1); strokeLetters(F, 'S', 10.46, 3.4, 0.215, 0.55, LIGHT, 1, 0.1); F.face(rect(10.17, 10.23, 3.52, 3.68), [], 0.215, LIGHT); strokeLetters(F, 'CASINO', 12.1, 3.4, 0.215, 0.55, LIGHT, 2.2, 0.1);

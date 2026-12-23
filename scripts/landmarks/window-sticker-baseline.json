@@ -22,7 +22,7 @@
   "amstelkerk": 0,
   "amstelstation": 1,
   "amsterdam-dungeon": 0.919,
-  "amsterdam-in-motion": 0.9,
+  "amsterdam-in-motion": 0,
   "amsterdam-museum": 1,
   "amsterdam-pipe-museum": 0.984,
   "amsterdam-tulip-museum": 1,
@@ -243,7 +243,7 @@
   "fire-station-anton": 1,
   "fire-station-dirk": 1,
   "fire-station-driemond": 1,
-  "fire-station-hendrik": 0.989,
+  "fire-station-hendrik": 0.44,
   "fire-station-ijsbrand": 1,
   "fire-station-nico": 1,
   "fire-station-osdorp": 1,
@@ -349,7 +349,7 @@
   "hirschgebouw": 0.978,
   "hnk-sloterdijk": 0,
   "hofkerk": 0.027,
-  "holland-casino-amsterdam": 0.99,
+  "holland-casino-amsterdam": 0.029,
   "hollandsche-manege": 0.917,
   "hollandsche-schouwburg": 1,
   "holocaust-namenmonument": 0,
@@ -986,7 +986,7 @@
   "zuidelijk-ventilatiegebouw-ij-tunnel": 0,
   "zuiderbad": 0.951,
   "zuiderkerk": 0.862,
-  "zuiveringshal-west": 1,
+  "zuiveringshal-west": 0,
   "zwembad-bijlmer": 1
  }
 }

@@ -292,18 +292,18 @@
       "dateSource": "asset-update"
     },
     "amsterdam-in-motion": {
-      "updatedAt": "2026-10-20T10:13:08.854Z",
-      "version": "5dc6daa86b9b3de7",
+      "updatedAt": "2026-12-23T02:52:59.700Z",
+      "version": "fa6311140cabacd1",
       "dateSource": "asset-update"
     },
     "amsterdam-in-motion.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.307Z",
-      "version": "10fc6611803f0425",
+      "updatedAt": "2026-12-23T03:00:22.320Z",
+      "version": "07875eb4d0ec08e6",
       "dateSource": "asset-update"
     },
     "amsterdam-in-motion.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.130Z",
-      "version": "4b6abdef56b05aba",
+      "updatedAt": "2026-12-23T03:57:47.128Z",
+      "version": "fa772266218f4881",
       "dateSource": "asset-update"
     },
     "amsterdam-museum": {
@@ -3492,18 +3492,18 @@
       "dateSource": "asset-update"
     },
     "fire-station-hendrik": {
-      "updatedAt": "2026-11-14T07:10:33.166Z",
-      "version": "66f924264e0d79a6",
+      "updatedAt": "2026-12-23T03:35:52.516Z",
+      "version": "9a1d49a313df57b0",
       "dateSource": "asset-update"
     },
     "fire-station-hendrik.lod1": {
-      "updatedAt": "2026-11-14T08:14:42.898Z",
-      "version": "b5afb5bad655b3b4",
+      "updatedAt": "2026-12-23T03:35:58.032Z",
+      "version": "115ae01f51f1fd9b",
       "dateSource": "asset-update"
     },
     "fire-station-hendrik.lod2": {
-      "updatedAt": "2026-11-14T08:14:42.899Z",
-      "version": "a133494373bb9210",
+      "updatedAt": "2026-12-23T03:57:29.480Z",
+      "version": "c21da439d7754aca",
       "dateSource": "asset-update"
     },
     "fire-station-ijsbrand": {
@@ -5027,18 +5027,18 @@
       "dateSource": "asset-update"
     },
     "holland-casino-amsterdam": {
-      "updatedAt": "2026-12-13T21:53:05.623Z",
-      "version": "f446c3bcfa5243b5",
+      "updatedAt": "2026-12-23T02:53:02.244Z",
+      "version": "08aeea44be43f62f",
       "dateSource": "asset-update"
     },
     "holland-casino-amsterdam.lod1": {
-      "updatedAt": "2026-12-13T22:08:48.356Z",
-      "version": "1d74d7079a0d1e49",
+      "updatedAt": "2026-12-23T03:00:22.596Z",
+      "version": "27ecfa523807cebf",
       "dateSource": "asset-update"
     },
     "holland-casino-amsterdam.lod2": {
-      "updatedAt": "2026-12-13T22:09:27.572Z",
-      "version": "e6ad8c48502eb07f",
+      "updatedAt": "2026-12-23T04:08:11.732Z",
+      "version": "c2fb66a40654c42c",
       "dateSource": "asset-update"
     },
     "hollandsche-manege": {
@@ -6077,18 +6077,18 @@
       "dateSource": "asset-update"
     },
     "jewish-museum": {
-      "updatedAt": "2026-12-13T21:28:24.913Z",
-      "version": "47be68bce8e3c237",
+      "updatedAt": "2026-12-23T03:10:24.836Z",
+      "version": "1f70c38f7530809b",
       "dateSource": "asset-update"
     },
     "jewish-museum.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.038Z",
-      "version": "6df68f48dace9604",
+      "updatedAt": "2026-12-23T03:11:10.900Z",
+      "version": "27101f7cd71e26cc",
       "dateSource": "asset-update"
     },
     "jewish-museum.lod2": {
-      "updatedAt": "2026-12-13T22:08:56.489Z",
-      "version": "a5f526b22bebb694",
+      "updatedAt": "2026-12-23T04:08:10.672Z",
+      "version": "c85721e92b192685",
       "dateSource": "asset-update"
     },
     "jodenbreestraat-11": {
@@ -8812,8 +8812,8 @@
       "dateSource": "asset-update"
     },
     "nieuwe-achtergracht-129.lod2": {
-      "updatedAt": "2026-12-23T01:32:10.808Z",
-      "version": "ac3a8423afe856a8",
+      "updatedAt": "2026-12-23T04:08:42.640Z",
+      "version": "0eafb3c5caf76e07",
       "dateSource": "asset-update"
     },
     "nieuwe-doelenstraat-12": {
@@ -9942,13 +9942,18 @@
       "dateSource": "asset-update"
     },
     "pathe-city": {
-      "updatedAt": "2026-12-13T21:27:54.920Z",
-      "version": "5c6c400e40213ff7",
+      "updatedAt": "2026-12-23T03:08:42.728Z",
+      "version": "3104fea5339413d4",
+      "dateSource": "asset-update"
+    },
+    "pathe-city.lod1": {
+      "updatedAt": "2026-12-23T03:11:10.800Z",
+      "version": "c00dec65cfddc1ea",
       "dateSource": "asset-update"
     },
     "pathe-city.lod2": {
-      "updatedAt": "2026-12-13T22:08:55.516Z",
-      "version": "c7788a66df57448b",
+      "updatedAt": "2026-12-23T03:11:11.748Z",
+      "version": "59d2a258fa2ca208",
       "dateSource": "asset-update"
     },
     "pathe-de-munt": {
@@ -10442,8 +10447,8 @@
       "dateSource": "asset-update"
     },
     "pulitzer-amsterdam.lod2": {
-      "updatedAt": "2026-12-23T01:32:09.332Z",
-      "version": "5f02c987a0d06a85",
+      "updatedAt": "2026-12-23T04:08:41.304Z",
+      "version": "515c61b380c94219",
       "dateSource": "asset-update"
     },
     "q-factory": {
@@ -11042,8 +11047,8 @@
       "dateSource": "asset-update"
     },
     "roodenburgh-surinamestraat.lod2": {
-      "updatedAt": "2026-12-23T02:41:00.532Z",
-      "version": "2fdde5d3e6279692",
+      "updatedAt": "2026-12-23T04:08:45.464Z",
+      "version": "131a507ab59b3456",
       "dateSource": "asset-update"
     },
     "roodenburgh-vespuccistraat-noord": {
@@ -11787,18 +11792,18 @@
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-noord": {
-      "updatedAt": "2026-12-18T00:31:06.641Z",
-      "version": "1d610b9d7e7decf0",
+      "updatedAt": "2026-12-23T04:24:53.344Z",
+      "version": "04d4fb8afa45e162",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-noord.lod1": {
-      "updatedAt": "2026-12-18T00:41:59.397Z",
-      "version": "8f5a2a8a57d66f33",
+      "updatedAt": "2026-12-23T04:23:53.152Z",
+      "version": "9dce099fc4f013e9",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-noord.lod2": {
-      "updatedAt": "2026-12-18T00:42:01.477Z",
-      "version": "589cf55604e489de",
+      "updatedAt": "2026-12-23T04:23:58.044Z",
+      "version": "9b7f3807c9c7c6d0",
       "dateSource": "asset-update"
     },
     "sportstraat-gratama-oost": {
@@ -12157,18 +12162,18 @@
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-zuid": {
-      "updatedAt": "2026-12-07T00:03:33.042Z",
-      "version": "9cd015deecd5fda1",
+      "updatedAt": "2026-12-23T03:08:51.476Z",
+      "version": "99730d2f0fc89c08",
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-zuid.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.454Z",
-      "version": "e3295f08c2dcc859",
+      "updatedAt": "2026-12-23T03:11:11.124Z",
+      "version": "dac113842b0a1261",
       "dateSource": "asset-update"
     },
     "stuyt-hilligaert-zuid.lod2": {
-      "updatedAt": "2026-12-07T00:00:54.243Z",
-      "version": "43e49433bb455c79",
+      "updatedAt": "2026-12-23T04:08:19.656Z",
+      "version": "39d27b8e4b6ae1d5",
       "dateSource": "asset-update"
     },
     "stuyt-israelskade-noord": {
@@ -12777,8 +12782,8 @@
       "dateSource": "asset-update"
     },
     "valkenburgerstraat-69.lod2": {
-      "updatedAt": "2026-12-23T02:40:50.448Z",
-      "version": "e20e4028d4c6e62d",
+      "updatedAt": "2026-12-23T04:08:44.512Z",
+      "version": "73b034a12a01977b",
       "dateSource": "asset-update"
     },
     "valley": {
@@ -14272,18 +14277,18 @@
       "dateSource": "asset-update"
     },
     "zuiveringshal-west": {
-      "updatedAt": "2026-10-20T09:59:56.135Z",
-      "version": "0c0b7a3ff1f3840f",
+      "updatedAt": "2026-12-23T02:53:00.908Z",
+      "version": "55c7e7c50ff6c745",
       "dateSource": "asset-update"
     },
     "zuiveringshal-west.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.758Z",
-      "version": "2908515415d99dc3",
+      "updatedAt": "2026-12-23T03:00:22.168Z",
+      "version": "0871783fdd4933cd",
       "dateSource": "asset-update"
     },
     "zuiveringshal-west.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.202Z",
-      "version": "17151b7ba9f6413a",
+      "updatedAt": "2026-12-23T03:57:45.684Z",
+      "version": "d5bad9e60f77921e",
       "dateSource": "asset-update"
     },
     "zwembad-bijlmer": {
