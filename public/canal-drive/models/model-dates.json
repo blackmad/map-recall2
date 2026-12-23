@@ -1107,18 +1107,18 @@
       "dateSource": "asset-update"
     },
     "bloemgracht-121-129": {
-      "updatedAt": "2026-12-23T04:38:26.051Z",
-      "version": "85bd690bc2bbe2db",
+      "updatedAt": "2026-12-23T04:49:15.979Z",
+      "version": "28267705e677e220",
       "dateSource": "asset-update"
     },
     "bloemgracht-121-129.lod1": {
-      "updatedAt": "2026-12-23T04:36:39.859Z",
-      "version": "9bb50a535d4ad76d",
+      "updatedAt": "2026-12-23T04:39:43.403Z",
+      "version": "fb6c71506fc9244c",
       "dateSource": "asset-update"
     },
     "bloemgracht-121-129.lod2": {
-      "updatedAt": "2026-12-23T04:36:41.187Z",
-      "version": "4ab6e97834ae92c5",
+      "updatedAt": "2026-12-23T04:39:43.403Z",
+      "version": "6b80f3429bc59275",
       "dateSource": "asset-update"
     },
     "bloemgracht-20-36": {
@@ -2787,8 +2787,8 @@
       "dateSource": "asset-update"
     },
     "dominicus-savius-school": {
-      "updatedAt": "2026-12-13T21:53:03.018Z",
-      "version": "1d2f41534c35c5c0",
+      "updatedAt": "2026-12-23T04:45:56.131Z",
+      "version": "7666557079ae4768",
       "dateSource": "asset-update"
     },
     "dominicus-savius-school.lod1": {
@@ -3552,8 +3552,8 @@
       "dateSource": "asset-update"
     },
     "fire-station-pieter": {
-      "updatedAt": "2026-12-23T00:55:09.278Z",
-      "version": "3e200e3ecb645fbe",
+      "updatedAt": "2026-12-23T04:52:11.735Z",
+      "version": "e64a42d07a91a519",
       "dateSource": "asset-update"
     },
     "fire-station-pieter.lod1": {
@@ -7977,8 +7977,8 @@
       "dateSource": "asset-update"
     },
     "luther-museum": {
-      "updatedAt": "2026-12-23T00:55:25.446Z",
-      "version": "dd221320752ae18a",
+      "updatedAt": "2026-12-23T04:46:47.427Z",
+      "version": "e694fefc961ba124",
       "dateSource": "asset-update"
     },
     "luther-museum.lod1": {
@@ -12827,8 +12827,8 @@
       "dateSource": "asset-update"
     },
     "tobacco-theater": {
-      "updatedAt": "2026-12-22T20:35:09.374Z",
-      "version": "03d7cd48b0459306",
+      "updatedAt": "2026-12-23T04:45:15.395Z",
+      "version": "b59344d3a8c073bd",
       "dateSource": "asset-update"
     },
     "tobacco-theater.lod1": {
@@ -14572,8 +14572,8 @@
       "dateSource": "asset-update"
     },
     "zuiderbad": {
-      "updatedAt": "2026-11-01T21:08:47.407Z",
-      "version": "a7c82c954243af02",
+      "updatedAt": "2026-12-23T04:45:26.855Z",
+      "version": "65351d96e5707fb8",
       "dateSource": "asset-update"
     },
     "zuiderbad.lod1": {

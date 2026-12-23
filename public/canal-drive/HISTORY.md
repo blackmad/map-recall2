@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Pieces hanging in open air: Frascati, Bloemgracht 121-129 and six more (2026-12-23)
+
+The floating-parts count (`check:floating-parts`, PR 601) lists 34 models. Bloemgracht 121-129 had its canal front drawn on a wall of the inner
+court, because the first model read its fronts off crops without checking which walls meet a street. `bloemgracht-121-129-builder.ts` now lays
+out the four that do: a black neck-gable house, Garage Bakker, Bloemstraat 146-150 and the workshop beside it. `frascati-builder.ts` does the
+same for the theatre's brick front on the Nes and its cream house on the canal. The court walls of both are inferred.
+
+The other four causes were small. Three models drew windows along a straight line between two corners while the outline steps back in between
+(fire station Pieter, the Luther Museum, the Tobacco Theater); the Zuiderbad's flagpoles and the sign of the Dominicus Savio school ended above
+what carries them. The glass listed at Rinus Michelslaan 1 and the white floor at Podium Mozaiek are inside the buildings, where nobody sees them.
+
+In the game Frascati's creepers and posters came out as brick: the slot `accent`, meant for coloured brick courses, always took the brick layer.
+On about sixty models it holds gilded letters, flags, awnings, plants or enamel. `drawnSlot` (`materialSlots.ts`) keeps the layer for an accent
+whose name and colour are those of a brick and draws the others as paint. No model had to be rebuilt.
+
 ## The Vondelpark pavilion from flattened photos (2026-12-23)
 
 `idfa-pavilion-builder.ts` replaces a sand-coloured box with invented arches. The park front, both sides and the towers are laid out on panoramas

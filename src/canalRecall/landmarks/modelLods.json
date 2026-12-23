@@ -1804,14 +1804,14 @@
   }
  },
  "tobacco-theater": {
-  "sourceHash": "03d7cd48b0459306",
+  "sourceHash": "b59344d3a8c073bd",
   "buildVersion": 2,
-  "bytes": 39972,
-  "triangles": 685,
+  "bytes": 39356,
+  "triangles": 683,
   "lod2": {
-   "sourceHash": "03d7cd48b0459306",
+   "sourceHash": "b59344d3a8c073bd",
    "buildVersion": 6,
-   "bytes": 6264,
+   "bytes": 6632,
    "triangles": 170
   }
  },
@@ -3044,17 +3044,17 @@
   }
  },
  "fire-station-pieter": {
-  "sourceHash": "3e200e3ecb645fbe",
+  "sourceHash": "e64a42d07a91a519",
   "buildVersion": 2,
-  "bytes": 39608,
-  "triangles": 1969,
-  "lod1SourceHash": "7ec66eaba3f87960",
+  "bytes": 39652,
+  "triangles": 1963,
+  "lod1SourceHash": "bd0bb8b401424467",
   "lod2": {
-   "sourceHash": "3e200e3ecb645fbe",
+   "sourceHash": "e64a42d07a91a519",
    "buildVersion": 6,
-   "bytes": 5520,
-   "triangles": 145,
-   "lod1SourceHash": "7ec66eaba3f87960"
+   "bytes": 5452,
+   "triangles": 144,
+   "lod1SourceHash": "bd0bb8b401424467"
   }
  },
  "fire-station-zebra": {
@@ -3117,17 +3117,17 @@
   }
  },
  "luther-museum": {
-  "sourceHash": "dd221320752ae18a",
+  "sourceHash": "e694fefc961ba124",
   "buildVersion": 2,
-  "bytes": 65580,
-  "triangles": 3523,
-  "lod1SourceHash": "8dcd939aeba5ee46",
+  "bytes": 65216,
+  "triangles": 3501,
+  "lod1SourceHash": "92f2b25780f75475",
   "lod2": {
-   "sourceHash": "dd221320752ae18a",
+   "sourceHash": "e694fefc961ba124",
    "buildVersion": 6,
-   "bytes": 21884,
+   "bytes": 21876,
    "triangles": 1063,
-   "lod1SourceHash": "8dcd939aeba5ee46"
+   "lod1SourceHash": "92f2b25780f75475"
   }
  },
  "huize-frankendael": {
@@ -4947,13 +4947,13 @@
   }
  },
  "zuiderbad": {
-  "sourceHash": "a7c82c954243af02",
+  "sourceHash": "65351d96e5707fb8",
   "buildVersion": 3,
   "bytes": 155360,
   "triangles": 8986,
   "far": true,
   "lod2": {
-   "sourceHash": "a7c82c954243af02",
+   "sourceHash": "65351d96e5707fb8",
    "buildVersion": 6,
    "bytes": 14900,
    "triangles": 523
@@ -5957,12 +5957,12 @@
   }
  },
  "dominicus-savius-school": {
-  "sourceHash": "1d2f41534c35c5c0",
+  "sourceHash": "7666557079ae4768",
   "buildVersion": 2,
-  "bytes": 62896,
-  "triangles": 2364,
+  "bytes": 62352,
+  "triangles": 2368,
   "lod2": {
-   "sourceHash": "1d2f41534c35c5c0",
+   "sourceHash": "7666557079ae4768",
    "buildVersion": 6,
    "bytes": 14924,
    "triangles": 664
@@ -9881,15 +9881,15 @@
   }
  },
  "bloemgracht-121-129": {
-  "sourceHash": "85bd690bc2bbe2db",
+  "sourceHash": "28267705e677e220",
   "buildVersion": 2,
-  "bytes": 70732,
-  "triangles": 2924,
+  "bytes": 70584,
+  "triangles": 2884,
   "lod2": {
-   "sourceHash": "85bd690bc2bbe2db",
+   "sourceHash": "28267705e677e220",
    "buildVersion": 6,
-   "bytes": 17964,
-   "triangles": 564,
+   "bytes": 18192,
+   "triangles": 580,
    "cap": 600
   }
  },

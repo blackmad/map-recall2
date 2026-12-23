@@ -142,9 +142,14 @@ export function buildBloemgracht121129(b: BuildingTools) {
     C.wall(rect(0, CW, 0, 3.4), [door, gate], WORKS, 0, 0.2); C.wall(rect(0, CW, 3.4, EAVE), up, BROWN, 0, 0.2);
     for (const h of up) { C.glaze(h, {frame: TRIM, depth: 0.16, lights: 2, bar: 0.08, transoms: [h.y0 + 1.0]}); C.box(h.t - 0.62, h.t + 0.62, h.y0 - 0.12, h.y0, 0, 0.12, 'stone'); C.hood(h, WARM, 0.22, 0.04); }
     { const p = opening(0.62, 1.15, 2.4, 2.98); C.face(outline(door), [outline(p)], -0.2, WORKS); C.rim(outline(p), -0.28, -0.2, WORKS, true); C.face(outline(p), [], -0.28, 'glass'); } C.box(0.62, 1.15, 0.25, 2.2, -0.2, -0.16, WORKS);
-    // folding doors hung with the gilded cushions of the workshop
+    // folding doors hung with the pale green cushions of the workshop
     C.face(outline(gate), [], -0.2, WORKS); for (const t of [2.4, 3.37, 4.2]) C.box(t - 0.03, t + 0.03, 0.1, 3.05, -0.2, -0.16, 'dark');
-    for (const [t, y, w, h] of [[2.65, 1.6, 0.62, 0.58], [2.65, 2.7, 0.58, 0.28], [4.2, 2.65, 0.48, 0.36]]) C.put(new T.SphereGeometry(1, 8, 6).scale(w, h, 0.16).translate(t, y, -0.12), 'gold');
+    for (const [t, y, w, h] of [[2.65, 1.6, 0.64, 0.58], [2.65, 2.68, 0.6, 0.3], [4.2, 2.64, 0.52, 0.36]]) {
+      // a sphere squared off to a stuffed cushion
+      const g = new T.SphereGeometry(1, 16, 10), p = g.getAttribute('position'), sq = (v: number, k: number) => Math.sign(v) * Math.abs(v) ** k;
+      for (let k = 0; k < p.count; k++) p.setXYZ(k, sq(p.getX(k), 0.4) * w * 0.86, sq(p.getY(k), 0.4) * h * 0.86, sq(p.getZ(k), 0.7) * 0.13);
+      g.computeVertexNormals(); C.put(g.translate(t, y, -0.12), 'gold');
+    }
     C.run([[0, 3.3], [0.12, 3.3], [0.22, 3.42], [0.22, 3.52], [0, 3.56]], 0, CW, TRIM); C.box(0.1, CW - 0.1, 3.62, 3.86, 0, 0.04, WARM);
     for (const y of [6.62, 9.72]) for (const t of [0.18, 1.96, 3.54, CW - 0.18]) { C.box(t - 0.03, t + 0.03, y - 0.2, y + 0.2, 0, 0.07, 'dark'); C.box(t - 0.12, t + 0.12, y - 0.03, y + 0.03, 0.0, 0.07, 'dark'); }
     C.run([[0, 10.0], [0.1, 10.0], [0.14, 10.3], [0.22, 10.4], [0.22, 10.8], [0.62, 11.0], [0.7, 11.3], [0, 11.36]], -0.08, CW + 0.08, TRIM);

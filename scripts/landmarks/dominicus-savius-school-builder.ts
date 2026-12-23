@@ -188,6 +188,7 @@ function entry(acc: Acc, b: BuildingTools, f: Face) {
     for (const t of [152 / PX, 495 / PX]) b.add(tube(pl(f, t, 1.6), 0, pl(f, t, 1.6), cy, 0.09, 6), 'bronze');
     // the sign: 'deHuygens' white on a pink panel, 'Vliegbasis' in red letters beside it (simplified to their panels and caps)
     bar(acc, 'red', f, 356 / PX, 530 / PX, (G0 - 703) / PX, (G0 - 666) / PX, 1.95, 2.05);
+    for (const t of [390 / PX, 496 / PX]) bar(acc, 'bronze', f, t - 0.04, t + 0.04, ct - 0.02, (G0 - 703) / PX + 0.05, 1.97, 2.03);
     b.sign('VLIEGBASIS', ...signAt(f, 228 / PX, (G0 - 706) / PX, 2.06), 0.075, 'red', 190 / PX, signAngle(f));
     b.sign('DEHUYGENS', ...signAt(f, 443 / PX, (G0 - 698) / PX, 2.1), 0.045, 'white', 160 / PX, signAngle(f));
   }
