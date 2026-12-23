@@ -597,6 +597,7 @@ test('overview footprints: MapLibre\'s zoom range and fade, one tile built per f
   assert.equal(fp.update(14.5), false);
   assert.deepEqual([fp.stats().built, fp.stats().triangles], [2, 6]);
   fp.setFeatures([a, b]);
+  assert.equal(fp.update(17.98), false);
   assert.equal(fp.stats().tiles, 1, 'a tile that left the resident set is dropped');
   assert.equal(fp.stats().triangles, 4);
 });
@@ -607,9 +608,13 @@ test('overview footprints: the per-feature tile memo follows a replaced geometry
   const a = square(4.8840, 52.3746, 'a'), b = square(4.8842, 52.3747, 'b');
   const fp = new OverviewFootprints(-3, {}, 5);
   fp.setFeatures([a, b]);
+  fp.update(17.98);
+  assert.equal(fp.stats().tiles, 0, 'nothing is sorted at the play zoom, where no footprint shows');
+  fp.update(14.5);
   assert.equal(fp.stats().tiles, 1);
   a.geometry = square(4.95, 52.36, 'a').geometry; // the same object, moved to another tile
   fp.setFeatures([a, b]);
+  fp.update(14.5);
   assert.equal(fp.stats().tiles, 2, 'the moved footprint is filed under its new tile');
 });
 

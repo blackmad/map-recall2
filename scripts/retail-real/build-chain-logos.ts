@@ -156,7 +156,9 @@ const P = 512, PAD = 3, AREA = 14000;
 // Lane chain-logos-20261116: a wordmark (provenance `wordmark`, build-chain-wordmarks.ts) is lettering, at least
 // WORD_H px tall where its width allows, so a long name keeps legible strokes.
 const WORD_H = 48, isWordmark = (k: string) => !!prov[k]?.wordmark;
-const sized = logos.map(l => { const a = l.w / l.h; let h = Math.sqrt(AREA / a); if (isWordmark(l.key)) h = Math.max(h, WORD_H); let w = h * a; if (w > P - 2 * PAD - 4) { w = P - 2 * PAD - 4; h = w / a; } if (h > 140) { h = 140; w = h * a; } return { ...l, dw: Math.round(w), dh: Math.round(h) }; })
+// The pages are layers of one texture array that ends at 255 (retailGround.test.ts): the own-site logos of 2026-12-22 ask for less.
+const areaOf = (k: string): number => Number(prov[k]?.area ?? AREA);
+const sized = logos.map(l => { const a = l.w / l.h; let h = Math.sqrt(areaOf(l.key) / a); if (isWordmark(l.key)) h = Math.max(h, WORD_H); let w = h * a; if (w > P - 2 * PAD - 4) { w = P - 2 * PAD - 4; h = w / a; } if (h > 140) { h = 140; w = h * a; } return { ...l, dw: Math.round(w), dh: Math.round(h) }; })
   .sort((a, b) => b.dh - a.dh);
 const pages: Array<{ comps: sharp.OverlayOptions[]; rects: string[] }> = [];
 const pack: Record<string, [number, number, number, number, number]> = {};
@@ -185,17 +187,19 @@ if (incremental) {
   }
   console.log(`incremental: ${sized.length - fresh.length} logos kept on pages 1-${kept}, ${fresh.length} packed after them (${fresh.map(l => l.key).join(', ')})`);
 }
-let page = kept - 1, x = 0, y = 0, rowH = 0;
-const newPage = () => { pages.push({ comps: [], rects: [] }); page++; x = 0; y = 0; rowH = 0; };
-if (fresh.length) newPage();
+// Tallest first, each on the first shelf of any page it still fits.
+const shelves: Array<{ page: number; x: number; y: number; h: number }> = [], foot: number[] = [];
 for (const l of fresh) {
   const cw = l.dw + 2 * PAD, ch = l.dh + 2 * PAD;
-  if (x + cw > P) { x = 0; y += rowH; rowH = 0; }
-  if (y + ch > P) newPage();
-  pages[page - kept].rects.push(`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${l.board}"/>`);
-  pages[page - kept].comps.push({ input: await sharp(l.buf).resize(l.dw, l.dh, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer(), left: x + PAD, top: y + PAD });
-  pack[l.key] = [page, x + PAD, y + PAD, l.dw, l.dh];
-  x += cw; rowH = Math.max(rowH, ch);
+  let shelf = shelves.find(s => s.x + cw <= P && ch <= s.h);
+  if (!shelf) {
+    let k = foot.findIndex(y => y + ch <= P); if (k < 0) { k = foot.length; foot.push(0); pages.push({ comps: [], rects: [] }); }
+    shelf = { page: k, x: 0, y: foot[k], h: ch }; foot[k] += ch; shelves.push(shelf);
+  }
+  const { page, x, y } = shelf;
+  pages[page].rects.push(`<rect x="${x}" y="${y}" width="${cw}" height="${ch}" fill="${l.board}"/>`);
+  pages[page].comps.push({ input: await sharp(l.buf).resize(l.dw, l.dh, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer(), left: x + PAD, top: y + PAD });
+  pack[l.key] = [page + kept, x + PAD, y + PAD, l.dw, l.dh]; shelf.x += cw;
 }
 for (const [k0, pg] of pages.entries()) {
   const k = k0 + kept;

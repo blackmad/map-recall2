@@ -8,8 +8,8 @@ import type { IconArrays } from '../streetIcons/soup';
 
 const W = () => globalThis as any;
 export const MOVE_M = 6, /** How often rows still waiting for their ground are asked again, ms. */ RETRY_MS = 500, MIN_ZOOM = 15, CELL_M = 100;
-/** Metres round the rider: round bikes, flat bikes, hoops; and the most bikes drawn, the far ring shrinking at a station's racks. */
-export const RINGS = { desk: { near: 28, far: 170, hoops: 70, most: 900 }, touch: { near: 16, far: 100, hoops: 40, most: 350 } } as const;
+/** Metres round the rider: round bikes (at most `round`, a station's racks hold hundreds), flat bikes, hoops; and the most bikes drawn, the far ring shrinking at a station's racks. */
+export const RINGS = { desk: { near: 14, round: 150, far: 170, hoops: 70, most: 900 }, touch: { near: 9, round: 60, far: 100, hoops: 40, most: 350 } } as const;
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> }; matchMedia?: (q: string) => { matches: boolean } };
 export function parkedBikesOn(): boolean {
   const g = globalThis as G;
@@ -90,7 +90,7 @@ export class ParkedBikeLayer {
     return r.z = [(r.deck ? low : a!) + RIDE_BASE_LIFT_M, (r.deck ? low : b!) + RIDE_BASE_LIFT_M];
   }
   private rebuild(x: number, y: number): void {
-    const t0 = performance.now(), { near, far, hoops, most } = this.ring, found: number[][] = [], lists: Record<Kind, number[]> = { near: [], nearCrate: [], far: [], farCrate: [], hoop: [], deck: [] }, n = Math.ceil((far + 20) / CELL_M);
+    const t0 = performance.now(), { near, round, far, hoops, most } = this.ring, found: number[][] = [], lists: Record<Kind, number[]> = { near: [], nearCrate: [], far: [], farCrate: [], hoop: [], deck: [] }, n = Math.ceil((far + 20) / CELL_M);
     this.at = [x, y]; this.waiting = false; this.triedAt = t0;
     const cx = Math.floor(x / CELL_M), cy = Math.floor(y / CELL_M);
     for (let i = cx - n; i <= cx + n; i++) for (let j = cy - n; j <= cy + n; j++) for (const r of this.cells.get(`${i},${j}`) ?? []) {
@@ -109,8 +109,9 @@ export class ParkedBikeLayer {
         if (Math.hypot(px - x, py - y) <= hoops) lists.hoop.push(px, py, zAt(s), across, 0, 0);
       }
     }
-    if (found.length > most) { found.sort((a, b) => a[0] - b[0]); found.length = most; }
-    for (const [d, crate, ...bike] of found) lists[d <= near ? (crate ? 'nearCrate' : 'near') : crate ? 'farCrate' : 'far'].push(...bike);
+    found.sort((a, b) => a[0] - b[0]);
+    if (found.length > most) found.length = most;
+    for (const [i, [d, crate, ...bike]] of found.entries()) lists[d <= near && i < round ? (crate ? 'nearCrate' : 'near') : crate ? 'farCrate' : 'far'].push(...bike);
     this.fill(lists);
     this.debug.rebuilds++; this.debug.lastMs = performance.now() - t0;
   }

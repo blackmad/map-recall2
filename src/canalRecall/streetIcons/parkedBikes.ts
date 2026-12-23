@@ -1,6 +1,7 @@
 // The city's bike racks and the bikes in them. Pure: OpenStreetMap's bicycle parkings become rows (the builder,
-// scripts/parked-bikes/build-parked-bikes.ts), rows become bikes, and two small models: a Dutch city bike and one rack hoop.
-// Bike frame: x along it, front wheel towards +x, z up, origin on the ground between the wheels.
+// scripts/parked-bikes/build-parked-bikes.ts), rows become bikes, and the models: the city bike everywhere
+// a bike is parked (bikes/cityBike.ts, front wheel towards +x) and one rack hoop.
+import { cityBike, type BikePart } from '../bikes/cityBike';
 import { IconSoup, type IconArrays, type V } from './soup';
 
 export const PARKED_BIKES_EXTRACT = 'parked-bikes-v1.json';
@@ -89,31 +90,12 @@ export function bikesIn(places: number, pitch: number, seed: number): ParkedBike
   return out;
 }
 
-const TYRE = '#17181a', RACK = '#33363a', METAL = '#b9bec2', PAINT = '#ffffff';
-/** `near` has round tubes; the far one is the same bike in flat strips. Faces painted white take the bike's own colour. */
+/** Faces painted white take the bike's own colour. */
+const PART_HEX: Record<BikePart, string> = { frame: '#ffffff', dark: '#26282b', saddle: '#3a2a20', tyre: '#17181a', chrome: '#b9bec2', crate: '#8a6a44' };
+/** The parked bike (bikes/cityBike.ts): `near` with round tubes, the far one the same bike in flat strips on the same tyres. */
 export function bikeModel(near: boolean, crate: boolean): IconArrays {
-  const s = new IconSoup(), R = 0.34, B = 0.55, n = near ? 12 : 7;
-  for (const x of [-B, B]) for (let k = 0; k < n; k++) {
-    const p = (a: number, r: number): V => [x + Math.cos(a) * r, 0, R + Math.sin(a) * r], a = k / n * Math.PI * 2, b = (k + 1) / n * Math.PI * 2;
-    s.sheet(p(a, R), p(b, R), p(b, R - 0.05), p(a, R - 0.05), TYRE);
-    if (near && k % 2 === 0) s.tri([x - 0.006, 0.004, R], p(a, R - 0.05), [x + 0.006, 0.004, R], METAL);
-  }
-  const flat = (a: V, b: V, w: number, hex: string) => { const l = Math.hypot(b[0] - a[0], b[2] - a[2]), u = -(b[2] - a[2]) / l * w / 2, v = (b[0] - a[0]) / l * w / 2; s.sheet([a[0] - u, 0, a[2] - v], [b[0] - u, 0, b[2] - v], [b[0] + u, 0, b[2] + v], [a[0] + u, 0, a[2] + v], hex); };
-  const tube = (a: V, b: V, w: number, hex: string) => near ? s.bar(a, b, w * 0.62, hex, 3) : flat(a, b, w, hex);
-  const crank: V = [-0.08, 0, 0.3], seat: V = [-0.24, 0, 0.82], head: V = [0.36, 0, 0.86], neck: V = [0.4, 0, 0.64];
-  tube(crank, seat, 0.045, PAINT); tube(crank, neck, 0.05, PAINT); tube([-0.17, 0, 0.6], [0.385, 0, 0.74], 0.04, PAINT); tube(neck, head, 0.05, PAINT);
-  tube([-B, 0, R], crank, 0.04, TYRE); tube([-B, 0, R], [-0.2, 0, 0.7], 0.035, PAINT); tube(neck, [B, 0, R], 0.045, PAINT);
-  // Mudguard and carrier over the back wheel, saddle, upright handlebar, lamp.
-  tube([-0.92, 0, 0.5], [-0.66, 0, 0.74], 0.05, PAINT); if (near) s.box(-0.9, -0.06, 0.755, -0.34, 0.06, 0.775, RACK); else s.sheet([-0.9, -0.06, 0.765], [-0.34, -0.06, 0.765], [-0.34, 0.06, 0.765], [-0.9, 0.06, 0.765], TYRE);
-  if (near) s.box(-0.38, -0.08, 0.86, -0.12, 0.08, 0.93, '#3a2a20'); else s.sheet([-0.38, -0.08, 0.92], [-0.12, -0.08, 0.92], [-0.12, 0.08, 0.92], [-0.38, 0.08, 0.92], '#3a2a20');
-  tube([0.35, 0, 0.86], [0.32, 0, 1.06], 0.035, METAL); s.box(0.27, -0.28, 1.04, 0.31, 0.28, 1.075, RACK);
-  for (const y of [-1, 1]) if (near) s.bar([0.29, y * 0.28, 1.055], [0.12, y * 0.3, 1.02], 0.03, TYRE, 3);
-  if (crate) {
-    const [x0, x1, y, z0, z1] = [0.42, 0.78, 0.2, 0.78, 1.02], c = '#8a6a44';
-    s.box(x0, -y, z0, x1, y, z0 + 0.03, c);
-    s.sheet([x0, -y, z0], [x1, -y, z0], [x1, -y, z1], [x0, -y, z1], c); s.sheet([x1, y, z0], [x0, y, z0], [x0, y, z1], [x1, y, z1], c);
-    s.sheet([x1, -y, z0], [x1, y, z0], [x1, y, z1], [x1, -y, z1], c); s.sheet([x0, y, z0], [x0, -y, z0], [x0, -y, z1], [x0, y, z1], c);
-  }
+  const s = new IconSoup();
+  for (const t of cityBike(near ? 'near' : 'far', crate)) s.tri(...t.p, PART_HEX[t.part]);
   return s.done();
 }
 /** One steel "nietje", standing along the bikes. */

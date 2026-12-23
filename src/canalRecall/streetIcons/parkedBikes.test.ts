@@ -36,7 +36,7 @@ test('about three places in four hold a bike, the same ones every time', () => {
 });
 
 test('the models stay light', () => {
-  assert.ok(bikeModel(true, true).triangles < 250, `${bikeModel(true, true).triangles}`); assert.ok(bikeModel(false, false).triangles < 120, `${bikeModel(false, false).triangles}`); assert.ok(rackHoop().triangles <= 40);
+  assert.ok(bikeModel(true, true).triangles < 540, `${bikeModel(true, true).triangles}`); assert.ok(bikeModel(false, false).triangles < 210, `${bikeModel(false, false).triangles}`); assert.ok(rackHoop().triangles <= 40);
 });
 
 test('the layer: near bikes round, the rest flat, nothing without ground, nothing far away', async () => {

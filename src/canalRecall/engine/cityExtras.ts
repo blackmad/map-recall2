@@ -16,6 +16,7 @@
 //  - detailed buildings, when on, replace the landmarks (vector-map.js
 //    _syncDetailedBuildingLayers); off by default as in vector-map.js.
 
+import { DeliveryLayer, type DeliveryScene } from './deliveryLayer';
 import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
@@ -72,6 +73,17 @@ export class CityExtras {
   bikes: ParkedBikeLayer | null = null;
   /** Cars in the real parking bays, plants and benches along the fronts (streetLifeLayer.ts); the cars only with `?parkedCars=1`, the rest unless `?frontGreens=0`. */
   streetLife: StreetLifeLayer[] = [];
+  /** The delivery shift's stall and customer (deliveryLayer.ts), made the first time a shift places one. */
+  delivery: DeliveryLayer | null = null;
+  setDeliveryScene(scene: DeliveryScene | null): void {
+    if (!this.delivery) {
+      if (!scene || !W().CanalRecallThree?.THREE) return;
+      this.delivery = new DeliveryLayer(this.host.cameraMap, this.host.mercator, { sharedFrame: this.host.sharedFrame });
+      const ground: any = this.hookedGround ?? this.hookingGround;
+      if (ground) this.delivery.setGroundBase((lngLat) => ground.pointBase(lngLat));
+    }
+    this.delivery.set(scene);
+  }
   private roofFeatures: any[] = [];
   /** KIT_HIDE_IDS as strings, built once per list (it was rebuilt on every tile flush). */
   private kitIds: { of: readonly unknown[]; ids: Set<string> } | null = null;
@@ -252,6 +264,7 @@ export class CityExtras {
       // Terraces only when the flag built them: off, the staging is exactly as before (four steps).
       ...(this.terraces ? [() => this.terraces!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.flags ? [() => this.flags!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
+      ...(this.delivery ? [() => this.delivery!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       ...(this.turbines ? [() => this.turbines!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       ...(this.bikes ? [() => this.bikes!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
       ...(this.icons ? [() => this.icons!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat), (lngLat) => ground.waterLevelAt?.(lngLat))] : []),
@@ -279,6 +292,7 @@ export class CityExtras {
     this.icons?.refreshGroundBases();
     this.bikes?.refreshGroundBases();
     for (const layer of this.streetLife) layer.refreshGroundBases();
+    this.delivery?.refreshGroundBases();
     this.landmarkRebaseDue = true;
     this.tick(now);
   }

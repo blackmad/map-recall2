@@ -39,6 +39,7 @@ class Game {
     this.sound = new SoundManager();
     this.state = GameState.MENU;
     this.raceTime = 0;
+    this._heldTime = 0;
     this.showMiniMap = true;
     this.cars = [];
     this.player = null;
@@ -117,7 +118,6 @@ class Game {
     this._raceKey = null;
     this._shareUrl = null;
     this._copiedTimer = 0;
-    this._menuQuote = BANDIT_QUOTES[Math.floor(Math.random() * BANDIT_QUOTES.length)];
 
     this.landmarks = [];
     this.neighborhoods = [];
@@ -167,8 +167,6 @@ class Game {
     this._transitFinalFinish = null;
     this._corridorStreetIndex = null;
 
-    this._alanLinkBounds = null;
-    this._githubLinkBounds = null;
     this._prompt = document.getElementById('canal-prompt');
     this._promptForm = document.getElementById('canal-card');
     this._promptInput = document.getElementById('canal-answer');
@@ -218,20 +216,6 @@ class Game {
         const link = this._debugLinkBounds.find(b => x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h);
         if (link) { window.open(link.href, '_blank'); return; }
       }
-      if (this.state === GameState.MENU) {
-        if (this._alanLinkBounds) {
-          const b = this._alanLinkBounds;
-          if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) {
-            window.open('https://alan.is', '_blank');
-          }
-        }
-        if (this._githubLinkBounds) {
-          const b = this._githubLinkBounds;
-          if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) {
-            window.open('https://github.com/a1anw2/smokeysandthebandit', '_blank');
-          }
-        }
-      }
     });
     this.canvas.addEventListener('mousemove', (e) => {
       const rect = this.canvas.getBoundingClientRect();
@@ -240,7 +224,6 @@ class Game {
       const hit = (b) => !!b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
       let hovering = false;
       if (this._debugMode && (this._debugLinkBounds || []).some(hit)) hovering = true;
-      else if (this.state === GameState.MENU) hovering = hit(this._alanLinkBounds) || hit(this._githubLinkBounds);
       else if (this._landmarkCardBounds && hit(this._landmarkCardBounds)) hovering = true;
       else if (this.freeRide) hovering = !!this._freeRideMarkerAt(x, y);
       this.canvas.style.cursor = hovering ? 'pointer' : 'default';
@@ -397,6 +380,12 @@ class Game {
       this._reportFrameError(error);
     } finally {
       if (savedPose && this.player) Object.assign(this.player, savedPose);
+      // A delivery turned the bike to face its way while drawing: the pose just put back must not undo it.
+      if (this._faceTo != null && this.player) {
+        this.player.angle = this._faceTo;
+        if (this._prevPose) this._prevPose.angle = this._faceTo;
+        this._faceTo = null;
+      }
       this._fixedStepped = false;
       this._inFixedLoop = false;
       this._deferCameraUpdate = false;
@@ -470,8 +459,7 @@ class Game {
 
     switch (this.state) {
       case GameState.MENU:
-        // Route setup is a DOM form layered above the canvas. A delivery round's ticket takes Enter and 1–4.
-        if (this._delivery && this._delivery.phase === 'ticket') this._deliveryCardKeys();
+        // Route setup is a DOM form layered above the canvas.
         break;
 
       case GameState.LOADING:
@@ -512,7 +500,7 @@ class Game {
           this._closeUtilityPanels();
           this._reclaimKeyboardFocus();
         }
-        // A delivery round's card has its own keys: Enter, 1–4 and E (deliveryRuntime.ts).
+        // A delivery shift's card has its own keys: Enter and E (deliveryRuntime.ts).
         if (this._delivery && this._deliveryCardKeys()) break;
         if (this.input.wasPressed('Enter') || this.input.wasPressed('Space')) {
           this._runFinishAction('again');
@@ -538,6 +526,8 @@ class Game {
     if (this.showMiniMap) this._assistUsage.minimap = true;
 
     if (this._quizFreezesRide()) {
+      // The bike stands still for the question, so the ride's own time does too (_rideSeconds).
+      this._heldTime = (this._heldTime || 0) + dt;
       // The bike waits for the answer, so the question must be on screen. If
       // anything hid its card, show it again rather than freeze the bike
       // behind an invisible question (user reports 2026-10-01).
@@ -577,6 +567,11 @@ class Game {
     this.sound.update(this.player.speed, this.player.throttle, this.player.maxSpeed);
 
     if (!this.freeRide && !this.player.ferryOrigin && this.track.getDistanceToFinish(this.player.x, this.player.y) < FINISH_RADIUS) {
+      // A delivery shift hands the bag over and rides on to the next door (deliveryRuntime.ts).
+      if (this._delivery && this._deliveryDoor()) {
+        this.player.finished = false;
+        return;
+      }
       if (typeof this._tryAdvanceTransitLeg === 'function' && this._tryAdvanceTransitLeg()) {
         this.player.finished = false;
         return;

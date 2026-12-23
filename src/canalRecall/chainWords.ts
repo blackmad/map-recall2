@@ -9,17 +9,22 @@ import type { RetailTemplate } from './retailTemplates.js';
 import { TEMPLATE_FAMILY } from './shopCategoryTable.js';
 
 const letters = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+/** Names the shops' rows have that the chain's own list does not. */
+const ALSO: Readonly<Record<string, readonly string[]>> = { 'joe-and-the-juice': ['Joe Juice'], burgerbar: ['Burger Bar', 'Burger Bar Express'], 'we-are-labels': ['We Are Labels Women'], shurgard: ['Shurgard Self Storage'], bouwmaat: ['Bouwmaat XL'], 'de-japanner': ['De Japanner West'], 'abn-amro': ['ABN AMRO MeesPierson'] };
 const byLetters = new Map<string, string>();
 /** Chains whose name is also an ordinary one: a florist called Bloem, an eatery called Coco. */
 const COMMON_NAMES: ReadonlySet<string> = new Set(['bloem', 'coco']);
+/** Two words or a coined one: long enough that no other shop has it by chance. */
+const LONG_NAME = /^.{8,}$/;
 // The builder drops an ampersand ('BAGELS BEANS'), so a name is known with and without it.
-for (const [key, c] of Object.entries(RETAIL_CHAINS)) if (!COMMON_NAMES.has(key)) for (const n of [key, c.word, ...c.names]) for (const v of [n, n.replace(/&/g, '')]) { const l = letters(v); if (l.length > 1 && !byLetters.has(l)) byLetters.set(l, key); }
+for (const [key, c] of Object.entries(RETAIL_CHAINS)) if (!COMMON_NAMES.has(key)) for (const n of [key, c.word, ...c.names, ...(ALSO[key] ?? [])]) for (const v of [n, n.replace(/&/g, '')]) { const l = letters(v); if (l.length > 1 && !byLetters.has(l)) byLetters.set(l, key); }
 
 /** The chain a shop's lettered name is, or null: a bar called Hermes is not the fashion house. */
 export function chainOfName(name: string, template: string): string | null {
   const key = name.startsWith('@') ? undefined : byLetters.get(letters(name)); if (!key) return null;
   const own = TEMPLATE_FAMILY[RETAIL_CHAINS[key].template], here = TEMPLATE_FAMILY[template as RetailTemplate];
-  return own === here ? key : null;
+  // A front of no known trade, or a name nobody else has: Geldmaat is Geldmaat whatever its row was filed under.
+  return own === here || here === 'generic' || LONG_NAME.test(letters(name)) ? key : null;
 }
 
 type Extract = { templates: string[]; buildings: Record<string, unknown[]>; units?: Record<string, unknown[][]>; names?: Record<string, string> };
