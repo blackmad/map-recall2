@@ -162,6 +162,9 @@ test('oversize arks draw a bare pontoon', async () => {
 import crypto from 'node:crypto';
 import { houseboatReceipt, MUSEUMHAVEN } from './houseboats.ts';
 import { PART_COLOURS } from './houseboatParts.ts';
+import { drawnWall, houseboatDress, luma, PANE_TONES, withLooks } from './houseboatLook.ts';
+import { BOARDS_ACCENT } from './look/boards.ts';
+import { buildKitChunk } from './threeBuildingMesh.ts';
 import './houseboatParts.test.ts';
 
 const byId = new Map(boats.map((b) => [b.id, b]));
@@ -222,7 +225,7 @@ test('G8: solar and sedum only where the photo reads them, and the receipt says 
 test('G6: an ark opens to the water side only (sliding door, picture windows)', () => {
   const boat = byId.get('w266659815')!, f = houseboatFrame(boat, at0)!;
   const g = houseboatGeometry(boat, at0, { parts: true })!;
-  const tall = g.tris.filter((t) => t.hex === '#4d687d' && Math.max(...t.p.map((p) => p[2])) - Math.min(...t.p.map((p) => p[2])) > 1.5);
+  const tall = g.tris.filter((t) => (PANE_TONES as readonly string[]).includes(t.hex) && Math.max(...t.p.map((p) => p[2])) - Math.min(...t.p.map((p) => p[2])) > 1.5);
   assert.ok(tall.length >= 2, 'tall glass: a sliding door or picture windows');
   const sides = new Set(tall.map((t) => Math.sign((t.p[0][0] - f.cx) * f.vx + (t.p[0][1] - f.cy) * f.vy)));
   assert.equal(sides.size, 1, 'all on one side, the water side');
@@ -253,4 +256,48 @@ test('G5 and G7: berth fittings on the near tier only, storeys receipted', () =>
   assert.equal(houseboatGeometry({ ...ark, quay: undefined }, at0, { parts: true })!.tris.length, far, 'far tier carries no fittings');
   assert.equal(houseboatReceipt(byId.get('w276997922')!).levels, 'ahn');
   assert.equal(houseboatReceipt({ ...ark, levels: undefined, levelsFrom: undefined }).levels, 'default');
+});
+
+// Note 57ac4371 (Singelgracht, 52.358025, 4.892945): "boats look a bit ... flat? heavy? not sure".
+const looks = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/houseboat-looks.json', 'utf8'));
+
+test('note 57ac4371: the row takes its photographed colours, boards and a deep roof edge', () => {
+  const row = ['w268458951', 'w268458957', 'w268458989', 'w268458997'].map((id) => withLooks([byId.get(id)!], looks)[0]);
+  const sat = (hex: string) => { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return (Math.max(...c) - Math.min(...c)) / Math.max(...c); };
+  for (const boat of row) {
+    assert.ok(boat.colours?.wall, `${boat.id}: its wall was read from the water`);
+    const now = houseboatGeometry(boat, at0, { parts: true, look: true })!, was = houseboatGeometry(boat, at0, { parts: true, look: false })!;
+    assert.ok(now.tris.some((t) => t.hex === drawnWall(boat.colours!.wall!)), `${boat.id}: drawn in it`);
+    assert.ok(sat(drawnWall(boat.colours!.wall!)) < 0.45, `${boat.id}: no candy colour (${drawnWall(boat.colours!.wall!)})`);
+    // The roof edge: upright faces standing out over the wall, 36 cm deep where it was 20.
+    const f = houseboatFrame(boat, at0)!, side = (g: typeof now) => { const e = g.tris.filter((t) => Math.abs(t.n[2]) < 0.01 && Math.min(...t.p.map((p) => p[2])) > 2.4 && Math.abs(t.n[0] * f.vx + t.n[1] * f.vy) > 0.9 && Math.hypot(t.p[1][0] - t.p[0][0], t.p[1][1] - t.p[0][1]) > f.length * 0.5); return Math.max(...e.map((t) => Math.max(...t.p.map((p) => p[2])) - Math.min(...t.p.map((p) => p[2])))); };
+    assert.ok(side(now) > 0.35 && side(was) < 0.25, `${boat.id}: roof edge ${side(now).toFixed(2)} m, was ${side(was).toFixed(2)}`);
+  }
+  assert.ok(row.filter((b) => houseboatGeometry(b, at0, { look: true })!.tris.some((t) => t.boards)).length >= 3, 'boarded walls');
+});
+
+test('boarded walls carry metres and their accent; every other kit wall keeps the plain one', () => {
+  const g = ['w268458989', 'w268458957', 'w268458997'].map((id) => houseboatGeometry(byId.get(id)!, at0, { look: true })!).find((x) => x.tris.some((t) => t.boards))!;
+  const chunk = buildKitChunk([g], { plain: 0, flat: 3, slope: 1 });
+  let boarded = 0;
+  g.tris.forEach((t, i) => {
+    const a = [...chunk.accents.slice(i * 12, i * 12 + 3)];
+    assert.deepEqual(a, t.boards ? [...BOARDS_ACCENT] : [255, 255, 255]);
+    if (!t.boards) return;
+    boarded++;
+    const zs = t.p.map((p) => p[2]), top = Math.max(...zs);
+    t.p.forEach((p, k) => assert.ok(Math.abs(t.uv[k][1] - (top - p[2])) < 1e-6, 'v is metres down from the top'));
+    assert.ok(Math.abs(Math.abs(t.uv[1][0] - t.uv[0][0]) - Math.hypot(t.p[1][0] - t.p[0][0], t.p[1][1] - t.p[0][1])) < 1e-6 || t.uv[1][0] === t.uv[0][0], 'u is metres along');
+  });
+  assert.ok(boarded >= 8);
+});
+
+test('look off is the mesh of before; an unread boat takes a colour that was read elsewhere', () => {
+  const boat = byId.get('w266659815')!, bare = JSON.stringify(houseboatGeometry(boat, at0, { look: false }));
+  assert.ok(!bare.includes('boards'));
+  assert.equal(JSON.stringify(houseboatGeometry(withLooks([boat], looks)[0], at0, { look: false })), bare, 'colours change nothing with the look off');
+  const lights = Array.from({ length: 400 }, (_, k) => houseboatDress({}, 'ark', (s) => { let h = 2166136261; for (const c of `${k}:${s}`) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }));
+  assert.ok(lights.every((d) => d.from === 'shares'));
+  const pale = lights.filter((d) => luma(d.wall) > 0.6).length / lights.length;
+  assert.ok(pale > 0.25 && pale < 0.55, `${(pale * 100).toFixed(0)} % pale, as photographed`);
 });

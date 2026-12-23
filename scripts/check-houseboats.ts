@@ -15,8 +15,8 @@ for (const boat of boats) {
   if (boat.stale) { assert.equal(g, null, `${boat.id}: stale outline draws nothing`); stale++; continue; }
   if (!g || !near || !off) { failed++; continue; }
   tris += g.tris.length; nearTris += near.tris.length; nearMax = Math.max(nearMax, near.tris.length); offTris += off.tris.length;
-  // Near tier (G3): about 1,500 triangles at most, hard cap 2,000.
-  assert.ok(near.tris.length <= 2000, `${boat.id}: near tier ${near.tris.length} triangles`);
+  // Near tier (G3): about 1,500 triangles at most, hard cap 2,200 (a 40 m boat with 20 set-back windows a side; 2,000 until 2026-12-23).
+  assert.ok(near.tris.length <= 2200, `${boat.id}: near tier ${near.tris.length} triangles`);
   // A sailing barge's mast (G4, Museumhaven) stands up to 16 m over its deck; nothing else over 12 m.
   const top = houseboatReceipt(boat).rig === 'location' ? 19 : 12;
   for (const t of [...g.tris, ...near.tris]) {
@@ -29,9 +29,10 @@ for (const boat of boats) {
 }
 assert.ok(failed / boats.length < 0.01, `almost every footprint builds (${failed} failed)`);
 const perBoat = tris / (boats.length - failed - stale), perBoatOff = offTris / (boats.length - failed - stale);
-assert.ok(perBoat < 200, `triangle budget per boat (${perBoat.toFixed(0)})`);
-// The far tier with the parts on stays within 1 % of the pre-G3 mesh (533,196 triangles on 2026-12-18).
-assert.ok(tris <= offTris * 1.01, `far tier with parts ${tris} vs ${offTris} without`);
+assert.ok(perBoat < 210, `triangle budget per boat (${perBoat.toFixed(0)})`);
+// The far tier with the parts on stays within 12 % of the pre-G3 mesh (533,196 triangles on 2026-12-18): within 1 % until
+// 2026-12-23, when posts, roof lights and the underside of the deep roof edge came (houseboatLook.ts).
+assert.ok(tris <= offTris * 1.12, `far tier with parts ${tris} vs ${offTris} without`);
 assert.equal([...houseboatsByTile(boats).values()].reduce((n, list) => n + list.length, 0), boats.length, 'every boat lands in one tile');
 console.log(`houseboats: ok (${boats.length} boats, ${failed} without geometry, ${stale} empty berths hidden, far ${perBoat.toFixed(0)} triangles each (${tris} in all; ${perBoatOff.toFixed(0)} / ${offTris} with the parts off), near ${(nearTris / (boats.length - failed - stale)).toFixed(0)} each, max ${nearMax})`);
 

@@ -16,15 +16,23 @@ export type Tier = 'far' | 'near';
 /** Triangle sink that orients each face by a hint and drops degenerate ones. */
 export class TriSink {
   readonly tris: KitTri[] = [];
-  tri(a: V3, b: V3, c: V3, hex: string, hint: V3) {
+  /** `boards`: metres (along the wall, down from its top) of each corner, for the shader's boarding (look/boards.ts). */
+  tri(a: V3, b: V3, c: V3, hex: string, hint: V3, boards?: readonly [Pt2, Pt2, Pt2]) {
+    let uv: [Pt2, Pt2, Pt2] = boards ? [...boards] : [[0, 0], [1, 0], [1, 1]];
     const e1 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], e2 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     let n: V3 = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
-    if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) { [b, c] = [c, b]; n = [-n[0], -n[1], -n[2]]; }
+    if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) { [b, c] = [c, b]; if (boards) uv = [uv[0], uv[2], uv[1]]; n = [-n[0], -n[1], -n[2]]; }
     const l = Math.hypot(...n);
     if (l < 1e-9) return;
-    this.tris.push({ p: [a, b, c], uv: [[0, 0], [1, 0], [1, 1]], layer: 'flat', hex, n: [n[0] / l, n[1] / l, n[2] / l] });
+    this.tris.push({ p: [a, b, c], uv, layer: 'flat', hex, n: [n[0] / l, n[1] / l, n[2] / l], ...(boards ? { boards: true as const } : {}) });
   }
   quad(a: V3, b: V3, c: V3, d: V3, hex: string, hint: V3) { this.tri(a, b, c, hex, hint); this.tri(a, c, d, hex, hint); }
+  /** An upright boarded wall from p to q (its foot), z0 to z1; `along` is where p lies along the run, m. */
+  boarded(p: V3, q: V3, z0: number, z1: number, hex: string, hint: V3, along = 0) {
+    const l = Math.hypot(q[0] - p[0], q[1] - p[1]), h = z1 - z0, u0 = along, u1 = along + l;
+    const a: V3 = [p[0], p[1], z0], b: V3 = [q[0], q[1], z0], c: V3 = [q[0], q[1], z1], d: V3 = [p[0], p[1], z1];
+    this.tri(a, b, c, hex, hint, [[u0, h], [u1, h], [u1, 0]]); this.tri(a, c, d, hex, hint, [[u0, h], [u1, 0], [u0, 0]]);
+  }
 }
 
 /** A boat frame: boat (a, b, z) to world, and a boat direction to a world direction. */
@@ -186,7 +194,7 @@ export function planOpenings(start: number, end: number, vocab: WallVocab, rnd: 
  * Far: a frame and a pane (4 triangles; a slider 6, a porthole 2). Near: adds a sill, a
  * mullion on wide windows, and a hexagonal porthole with a brass rim.
  */
-export function drawOpening(s: TriSink, f: BoatXY, o: Opening, wallB: number, floor: number, tier: Tier, frameHex: string = PART_COLOURS.frame) {
+export function drawOpening(s: TriSink, f: BoatXY, o: Opening, wallB: number, floor: number, tier: Tier, frameHex: string = PART_COLOURS.frame, dress?: { pane: string; curtains: boolean }) {
   if (o.kind === 'blank') return;
   const { at, dir } = f, sg = Math.sign(wallB) || 1, n = dir(0, sg, 0), out = sg * 0.04;
   const [zs, zh] = OPENING_Z[o.kind];
@@ -201,14 +209,28 @@ export function drawOpening(s: TriSink, f: BoatXY, o: Opening, wallB: number, fl
     for (let k = 0; k < 6; k++) s.quad(rimIn[k], rimOut[k], rimOut[(k + 1) % 6], rimIn[(k + 1) % 6], PART_COLOURS.brass, n);
     return;
   }
+  const glass = dress?.pane ?? PART_COLOURS.glass;
   const fr = o.kind === 'picture' ? 0.07 : 0.1;
   s.quad(at(a0 - fr, wallB + out * 0.5, z0 - fr), at(a1 + fr, wallB + out * 0.5, z0 - fr), at(a1 + fr, wallB + out * 0.5, z1 + fr), at(a0 - fr, wallB + out * 0.5, z1 + fr), frameHex, n);
   if (o.kind === 'slider') {
     const m = o.a;
-    s.quad(at(a0, wallB + out, z0), at(m - 0.04, wallB + out, z0), at(m - 0.04, wallB + out, z1), at(a0, wallB + out, z1), PART_COLOURS.glass, n);
-    s.quad(at(m + 0.04, wallB + out, z0), at(a1, wallB + out, z0), at(a1, wallB + out, z1), at(m + 0.04, wallB + out, z1), PART_COLOURS.glass, n);
-  } else s.quad(at(a0, wallB + out, z0), at(a1, wallB + out, z0), at(a1, wallB + out, z1), at(a0, wallB + out, z1), PART_COLOURS.glass, n);
+    s.quad(at(a0, wallB + out, z0), at(m - 0.04, wallB + out, z0), at(m - 0.04, wallB + out, z1), at(a0, wallB + out, z1), glass, n);
+    s.quad(at(m + 0.04, wallB + out, z0), at(a1, wallB + out, z0), at(a1, wallB + out, z1), at(m + 0.04, wallB + out, z1), glass, n);
+  } else s.quad(at(a0, wallB + out, z0), at(a1, wallB + out, z0), at(a1, wallB + out, z1), at(a0, wallB + out, z1), glass, n);
   if (tier === 'far') return;
+  if (dress) {
+    // A frame that stands off the wall, so the pane lies back in it, and curtains drawn to its sides.
+    const bf = wallB + sg * 0.13, bi = wallB + out, zl = z0 - (o.kind === 'slider' ? 0 : fr), zt = z1 + fr;
+    // The faces seen from the front only: head, jambs, and what they show towards the pane.
+    s.quad(at(a0 - fr, bf, z1), at(a1 + fr, bf, z1), at(a1 + fr, bf, zt), at(a0 - fr, bf, zt), frameHex, n);
+    s.quad(at(a0, bi, z1), at(a1, bi, z1), at(a1, bf, z1), at(a0, bf, z1), frameHex, [0, 0, -1]);
+    for (const [p, q, e] of [[a0 - fr, a0, 1], [a1, a1 + fr, -1]] as const) {
+      s.quad(at(p, bf, zl), at(q, bf, zl), at(q, bf, z1), at(p, bf, z1), frameHex, n);
+      const inner = e > 0 ? q : p;
+      s.quad(at(inner, bi, zl), at(inner, bf, zl), at(inner, bf, z1), at(inner, bi, z1), frameHex, dir(e, 0, 0));
+    }
+    if (dress.curtains) for (const [p, q] of [[a0, a0 + o.w * 0.17], [a1 - o.w * 0.17, a1]]) s.quad(at(p, wallB + out * 1.2, z0), at(q, wallB + out * 1.2, z0), at(q, wallB + out * 1.2, z1), at(p, wallB + out * 1.2, z1), '#ddd6c6', n);
+  }
   // Near: a sill under the pane, and a mullion on a wide ordinary window.
   if (o.kind !== 'slider') box(s, f, a0 - fr - 0.04, a1 + fr + 0.04, sg > 0 ? wallB : wallB - 0.1, sg > 0 ? wallB + 0.1 : wallB, z0 - fr - 0.06, z0 - fr, frameHex, frameHex);
   if (o.kind === 'window' && o.w > 1.1) s.quad(at(o.a - 0.035, wallB + out * 1.5, z0), at(o.a + 0.035, wallB + out * 1.5, z0), at(o.a + 0.035, wallB + out * 1.5, z1), at(o.a - 0.035, wallB + out * 1.5, z1), frameHex, n);

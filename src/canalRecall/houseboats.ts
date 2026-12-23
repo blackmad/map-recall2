@@ -22,8 +22,9 @@ import earcut from 'earcut';
 import { fitRect } from './roofMesh.js';
 import { ringArea, syntheticShipPlan } from './houseboatShipPlan.js';
 import type { KitPartGeometry } from './landmarkKits.js';
+import { houseboatDress, houseboatLookOn, paneTone, type HouseboatColours } from './houseboatLook.js';
 import { bowEndFromBerth, quayFittings, quayPlan, type HouseboatQuay } from './houseboatQuay.js';
-import { TriSink, bike, bollard, box as partBox, camberedRoof, dinghy, drawOpening, loftedHull, planOpenings, prism, railing, rudder, sailingRig, sedum, solarPanels, windlass, PART_COLOURS, type BoatXY, type Opening, type Tier, type WallVocab } from './houseboatParts.js';
+import { TriSink, bike, bollard, box as partBox, camberedRoof, dinghy, drawOpening, loftedHull, planOpenings, prism, railing, rudder, sailingRig, sedum, solarPanels, strut, windlass, PART_COLOURS, type BoatXY, type Opening, type Tier, type WallVocab } from './houseboatParts.js';
 
 export type HouseboatKind = 'ark' | 'barge' | 'hullbox';
 export type Houseboat = {
@@ -38,6 +39,8 @@ export type Houseboat = {
   levelsFrom?: 'ahn';
   /** The berth read ahead of time from the own ground (scripts/houseboat-kinds/quays.ts, houseboatQuay.ts). */
   quay?: HouseboatQuay;
+  /** Wall and hull colour read off the photos from the water (houseboat-looks.json, houseboatLook.ts withLooks). */
+  colours?: HouseboatColours;
 };
 type V3 = [number, number, number];
 
@@ -65,6 +68,10 @@ const FLAG = ['#ae1c28', '#ffffff', '#21468b'];
 const SOLAR_BED = '#55595d', HATCH_COVER = '#4a3b2c';
 /** Water level is the map's ground plane; the hull's waterline sits just below it. */
 const WATERLINE = -0.1;
+/** The board round a cabin roof (houseboatLook.ts), m: out over the wall, down over it, up past the roof. */
+const ROOF_EDGE = { out: 0.3, down: 0.12, up: 0.24, under: '#4a4640', trim: '#c3c6c4' } as const;
+/** Share of arks whose roof runs on over the open deck. */
+const VERANDA_SHARE = 0.35;
 
 function hash(text: string): number {
   let h = 2166136261;
@@ -237,6 +244,8 @@ export type HouseboatGeometryOptions = {
   /** The G3-G8 parts (hold roofs, window vocabulary, roof cover, rig). Off: the pre-G3 mesh, byte-identical.
    *  Default: `houseboatPartsOn()`. */
   parts?: boolean;
+  /** Photographed colours, boarded walls, deep roof edges (houseboatLook.ts); needs `parts`. Default: `houseboatLookOn()`. */
+  look?: boolean;
 };
 
 let partsCached: boolean | undefined;
@@ -321,10 +330,13 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
   const waterSide: 1 | -1 = (quayP && quayP.axis === 'v' ? (-quayP.sign as 1 | -1) : null) ?? (hash(`${id}:water`) < 0.5 ? -1 : 1);
   /** G5 (near tier): gangway, mooring lines and fenders to the quay, added to the boat's own triangles. */
   const moor = (deckZ: number, gangwayAt?: number) => { if (near && quayP) sink.tris.push(...quayFittings(frame, quayP, { deckZ, gangwayAt })); };
+  /** The wall, frame and roof-edge colours of houseboatLook.ts; null draws the boats of before. */
+  const dress = P && (options.look ?? houseboatLookOn()) && receipt.draw !== 'pontoon' && receipt.draw !== 'hidden' ? houseboatDress(boat, receipt.draw, rnd) : null;
+  const frameHex = dress?.frame ?? FRAME;
   /** Openings planned along a side wall (G6) and drawn. */
   const wall = (start: number, end: number, wallB: number, floor: number, vocab: WallVocab, salt: string): Opening[] => {
     const plan = planOpenings(start, end, vocab, k => rnd(`${salt}:${k}`));
-    for (const o of plan) drawOpening(sink, fr, o, wallB, floor, tier);
+    for (const [k, o] of plan.entries()) drawOpening(sink, fr, o, wallB, floor, tier, frameHex, dress ? { pane: paneTone(rnd(`${salt}:pane${k}`)), curtains: plan.length < 14 && rnd(`${salt}:curtain${k}`) < 0.55 } : undefined);
     return plan;
   };
   /** An axis-aligned box in the boat frame; `hex` colours the lid (none when null), `side` the walls. */
@@ -335,6 +347,17 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     sink.quad(at(a0, b0, z0), at(a0, b1, z0), at(a0, b1, z1), at(a0, b0, z1), side, dir(-1, 0, 0));
     sink.quad(at(a1, b0, z0), at(a1, b1, z0), at(a1, b1, z1), at(a1, b0, z1), side, dir(1, 0, 0));
     if (bottom) sink.quad(at(a0, b0, z0), at(a1, b0, z0), at(a1, b1, z0), at(a0, b1, z0), side, [0, 0, -1]);
+  };
+  /** The cabin's side walls round a closed plan (world x, y), boarded where the boat is. */
+  const cabinWalls = (ring: readonly (readonly [number, number])[], base: number, top: number, hex: string) => {
+    const area = ring.reduce((a, p, i) => { const q = ring[(i + 1) % ring.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0);
+    let run = rnd('boards-run') * 3;
+    ring.forEach((p, i) => {
+      const q = ring[(i + 1) % ring.length], hint: V3 = area > 0 ? [q[1] - p[1], p[0] - q[0], 0] : [p[1] - q[1], q[0] - p[0], 0];
+      if (dress?.boards) sink.boarded([p[0], p[1], base], [q[0], q[1], base], base, top, hex, hint, run);
+      else sink.quad([p[0], p[1], base], [q[0], q[1], base], [q[0], q[1], top], [p[0], p[1], top], hex, hint);
+      run += Math.hypot(q[0] - p[0], q[1] - p[1]);
+    });
   };
   /** Windows as panes just proud of a side wall (b < 0 or b > 0 picks the side). */
   const sideWindows = (a0: number, a1: number, b: number, z0: number, z1: number, every: number, width: number) => {
@@ -364,6 +387,20 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     const area=ring.reduce((a,p,i)=>{const q=ring[(i+1)%ring.length];return a+p[0]*q[1]-q[0]*p[1];},0);
     for(let i=0;i<ring.length;i++){const p=ring[i],q=ring[(i+1)%ring.length];sink.quad([p[0],p[1],base],[q[0],q[1],base],[q[0],q[1],top],[p[0],p[1],top],side,area>0?[q[1]-p[1],p[0]-q[0],0]:[p[1]-q[1],q[0]-p[0],0]);}
   };
+  /** The roof plate with a deep board round it, standing out over the wall: `plan` in the boat frame, `top` the wall's top. */
+  const roofUp = dress ? ROOF_EDGE.up : 0.2;
+  const roofEdge = (plan: [number, number][], top: number, lid: string) => {
+    const zu = top - ROOF_EDGE.down, zt = top + ROOF_EDGE.up;
+    prism(sink, fr, plan, zu, zt, lid, dress!.fascia);
+    const index = earcut(plan.flat());
+    // The underside, seen from the water and the deck.
+    for (let i = 0; i < index.length; i += 3) sink.tri(...index.slice(i, i + 3).map(k => at(plan[k][0], plan[k][1], zu)) as [V3, V3, V3], ROOF_EDGE.under, [0, 0, -1]);
+    if (near) for (let i = 0; i < plan.length; i++) {
+      // A zinc trim along the top edge.
+      const p = plan[i], q = plan[(i + 1) % plan.length];
+      strut(sink, at(p[0], p[1], zt), at(q[0], q[1], zt), 0.07, ROOF_EDGE.trim);
+    }
+  };
   const roofHex = boat.roofHex ?? pick(ROOFS, id, 'roof'), doorHex = pick(DOORS, id, 'door');
   const form = receipt.draw;
   const share = boat.cabinShare;
@@ -376,7 +413,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
   }
   if (form === 'ark') {
     // An ark: pontoon, cabin over most of it, an open deck at one end.
-    const cabinHex = pick(ARK_CABINS, id, 'cabin'), hullHex = pick(ARK_HULLS, id, 'hull');
+    const cabinHex = dress?.wall ?? pick(ARK_CABINS, id, 'cabin'), hullHex = dress?.hull ?? pick(ARK_HULLS, id, 'hull');
     const hullTop = 0.5;
     pontoon(pts,WATERLINE,hullTop,hullHex);
     const deckLen = Math.min(3.5, Math.max(1.4, L * 0.14)), deckAtStart = hash(`${id}:deck`) < 0.5;
@@ -388,7 +425,8 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     let deck=pts.map(([x,y])=>[(x-cx)*ux+(y-cy)*uy,(x-cx)*vx+(y-cy)*vy] as [number,number]);
     deck=clipPlan(clipPlan(clipPlan(clipPlan(deck,0,deckAtStart?-L/2:a1,true),0,deckAtStart?a0:L/2,false),1,-W/2+.05,true),1,W/2-.05,false);
     if(deck.length>=3)pontoon(deck.map(([a,b])=>{const p=at(a,b,0);return [p[0],p[1]];}),hullTop,hullTop+.08,DECK);
-    box(a0, a1, -half, half, hullTop, top, cabinHex);
+    if (dress) cabinWalls(([[a0, -half], [a1, -half], [a1, half], [a0, half]] as const).map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as const; }), hullTop, top, cabinHex);
+    else box(a0, a1, -half, half, hullTop, top, cabinHex);
     for (let level = 0; level < levels; level++) {
       if (P) {
         // G6: the water side opens up (a sliding door by the deck, picture windows); the quay side keeps
@@ -437,12 +475,26 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     } else {
       // Flat roof: a thin slab with a white fascia, often green.
       // G8: a roof the photo reads as solar is bitumen under its panels.
-      box(a0 - 0.15, a1 + 0.15, -half - 0.15, half + 0.15, top, top + 0.2, P && receipt.roofCover === 'solar' ? SOLAR_BED : roofHex, true, FRAME);
-      pipe(pipeA, pipeB, top + 0.2);
+      const lid = P && receipt.roofCover === 'solar' ? SOLAR_BED : roofHex;
+      // Many arks carry the roof on over the open deck, on two posts.
+      const veranda = !!dress && deckLen >= 1.6 && W > 3 && rnd('veranda') < VERANDA_SHARE, edge = deckLen - 0.35;
+      if (dress) {
+        const r0 = a0 - ROOF_EDGE.out - (veranda && deckAtStart ? edge : 0), r1 = a1 + ROOF_EDGE.out + (veranda && !deckAtStart ? edge : 0), rb = half + ROOF_EDGE.out;
+        roofEdge([[r0, -rb], [r1, -rb], [r1, rb], [r0, rb]], top, lid);
+        const postA = deckAtStart ? r0 + 0.2 : r1 - 0.2;
+        if (veranda) for (const sg of [-1, 1]) partBox(sink, fr, postA - 0.06, postA + 0.06, sg * (rb - 0.25) - 0.06, sg * (rb - 0.25) + 0.06, hullTop, top, null, frameHex);
+        if (veranda && near) railing(sink, fr, postA, -rb + 0.25, postA, rb - 0.25, hullTop + 0.08, frameHex, 0.9);
+        // Roof lights, where the photo reads no panels or plants.
+        const lights = receipt.roofCover === 'none' && rnd('roof-lights') < 0.6 ? Math.min(3, Math.floor((a1 - a0) / 5)) : 0;
+        for (let k = 0; k < lights; k++) { const m = a0 + (a1 - a0) * (k + 0.5) / lights, z = top + ROOF_EDGE.up; if (Math.abs(m - pipeA) > 1) partBox(sink, fr, m - 0.5, m + 0.5, -half * 0.35 - 0.4, -half * 0.35 + 0.4, z, z + 0.2, SKYLIGHT, frameHex); }
+        // Rainwater pipes down the corners.
+        if (near) for (const sg of [-1, 1]) { const pa = deckAtStart ? a1 - 0.35 : a0 + 0.35; partBox(sink, fr, pa - 0.045, pa + 0.045, sg * (half + 0.06) - 0.045, sg * (half + 0.06) + 0.045, hullTop, top, null, '#a9aca9'); }
+      } else box(a0 - 0.15, a1 + 0.15, -half - 0.15, half + 0.15, top, top + 0.2, lid, true, FRAME);
+      pipe(pipeA, pipeB, top + roofUp);
       if (P) {
         // A roof terrace (near, by hash) at the deck end: a railing round the last few metres, a pot or two.
         const terrace = near && receipt.roofCover !== 'solar' && L > 8 && rnd('terrace') < DECK_LIFE.terrace;
-        const tLen = Math.min(4, (a1 - a0) * 0.4), t0 = deckAtStart ? a0 - 0.1 : a1 + 0.1 - tLen, t1 = t0 + tLen, zr = top + 0.2;
+        const tLen = Math.min(4, (a1 - a0) * 0.4), t0 = deckAtStart ? a0 - 0.1 : a1 + 0.1 - tLen, t1 = t0 + tLen, zr = top + roofUp;
         const free0 = terrace && deckAtStart ? t1 + 0.2 : a0 + 0.2, free1 = terrace && !deckAtStart ? t0 - 0.2 : a1 - 0.2;
         // Keep the cover clear of the stove pipe's end.
         const c0 = deckAtStart ? free0 : Math.max(free0, a0 + 1.6), c1 = deckAtStart ? Math.min(free1, a1 - 1.6) : free1;
@@ -458,7 +510,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     }
     if (near) {
       // Cabin trim: white corner boards, a window in the far end wall; fenders along the quay side.
-      for (const ea of [a0, a1]) for (const sg of [-1, 1]) partBox(sink, fr, ea - 0.07, ea + 0.07, sg * half - 0.07, sg * half + 0.07, hullTop, top, null, FRAME);
+      for (const ea of [a0, a1]) for (const sg of [-1, 1]) partBox(sink, fr, ea - 0.07, ea + 0.07, sg * half - 0.07, sg * half + 0.07, hullTop, top, null, frameHex);
       const farEnd = deckAtStart ? a1 + 0.04 : a0 - 0.04, farDir = dir(deckAtStart ? 1 : -1, 0, 0);
       if (half > 1.3) for (let level = 0; level < levels; level++) {
         const z0 = hullTop + level * 2.5 + 1.0, z1 = z0 + 1.0, bw = Math.min(0.7, half - 0.5);
@@ -484,7 +536,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
     // hullbox carries one box cabin over most of its length (see `houseboatKind`).
     const barge = form === 'barge';
     // A hullbox whose roof reads white on the photo is a white-painted superstructure.
-    const cabinHex = !barge && boat.roofHex === WHITE_ROOF ? pick(WHITE_CABINS, id, 'cabin') : pick(barge ? BARGE_CABINS : HULLBOX_CABINS, id, 'cabin'), hullHex = pick(barge ? BARGE_HULLS : HULLBOX_HULLS, id, 'hull');
+    const cabinHex = dress ? dress.wall : !barge && boat.roofHex === WHITE_ROOF ? pick(WHITE_CABINS, id, 'cabin') : pick(barge ? BARGE_CABINS : HULLBOX_CABINS, id, 'cabin'), hullHex = dress?.hull ?? pick(barge ? BARGE_HULLS : HULLBOX_HULLS, id, 'hull');
     const hullTop = barge ? 0.9 : 0.7, stripe = 0.16, rise = barge ? 0.55 : 0.25;
     const widthAt = (a: number) => {
       let w = 0;
@@ -538,9 +590,13 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
       if (plan.length >= 3) {
         const height = 2.1 + hash(`${id}:height`) * 0.35, top = hullTop + height;
         const world = plan.map(([a, b]) => { const p = at(a, b, 0); return [p[0], p[1]] as [number, number]; });
-        pontoon(world, hullTop, top, null, cabinHex); // walls only: the roof slab caps it
+        if (dress) cabinWalls(world, hullTop, top, cabinHex); else pontoon(world, hullTop, top, null, cabinHex); // walls only: the roof slab caps it
         const cover = P ? receipt.roofCover : 'none';
-        pontoon(world, top, top + 0.14, cover === 'solar' ? SOLAR_BED : roofHex, FRAME);
+        const capUp = dress ? ROOF_EDGE.up : 0.14;
+        if (dress) {
+          const ca = (c0 + c1) / 2, ka = 1 + 2 * ROOF_EDGE.out / (c1 - c0), kb = 1 + ROOF_EDGE.out / half;
+          roofEdge(plan.map(([a, b]) => [ca + (a - ca) * ka, b * kb]), top, cover === 'solar' ? SOLAR_BED : roofHex);
+        } else pontoon(world, top, top + 0.14, cover === 'solar' ? SOLAR_BED : roofHex, FRAME);
         // Windows only where the cabin side runs straight (full width).
         let w0 = c0 + 0.6, w1 = c1 - 0.6;
         while (w0 < w1 && crossSection(plan, w0).width < 2 * half * 0.97) w0 += 0.25;
@@ -557,7 +613,7 @@ export function houseboatGeometry(boat: Houseboat, origin: { lng: number; lat: n
         // A door onto the foredeck in the cabin's bow end, skylights and a stove pipe on the roof.
         const bowEnd = stern > 0 ? c0 - 0.03 : c1 + 0.03, bowDir = dir(-stern, 0, 0);
         sink.quad(at(bowEnd, -0.45, hullTop + 0.05), at(bowEnd, 0.45, hullTop + 0.05), at(bowEnd, 0.45, hullTop + 1.95), at(bowEnd, -0.45, hullTop + 1.95), doorHex, bowDir);
-        const roofZ = top + 0.14, lights = Math.min(4, Math.floor((c1 - c0) / 4));
+        const roofZ = top + capUp, lights = Math.min(4, Math.floor((c1 - c0) / 4));
         if (cover !== 'none') {
           // G8: the photo's roof class over the cabin roof, clear of the stove pipe's end.
           const r0 = stern > 0 ? w0 : w0 + 1.3, r1 = stern > 0 ? w1 - 1.3 : w1;

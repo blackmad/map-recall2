@@ -659,7 +659,8 @@ export function decorateKitRoof<T extends GeoFeature>(feature: T): T {
 type Vec3 = [number, number, number];
 type Vec2 = [number, number];
 export type KitMat = 'plain' | 'flat' | 'slope';
-export type KitTri = { p: [Vec3, Vec3, Vec3]; uv: [Vec2, Vec2, Vec2]; layer: KitMat; hex: string; n: Vec3 };
+/** `boards`: horizontal boarding drawn by the city shader (look/boards.ts); `uv` is then metres along the wall and metres down from its top. */
+export type KitTri = { p: [Vec3, Vec3, Vec3]; uv: [Vec2, Vec2, Vec2]; layer: KitMat; hex: string; n: Vec3; boards?: true };
 export type KitPartGeometry = { id: string; tris: KitTri[] };
 export type PartInput = { id: string; ring: Vec2[]; minHeightM: number; heightM: number };
 

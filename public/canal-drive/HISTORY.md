@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## Houseboats of stained boards, canal water and brick quays (2026-12-23)
+
+- **Why:** David on a row on the Singelgracht (note 57ac4371, 52.358025, 4.892945): "boats look a bit ... flat? heavy? not sure". Beside
+  photos of that row: walls were one smooth candy colour picked by a hash (pink, sky blue, ochre) where real ones are dark stained, grey or
+  white-painted boards; the roof was a 20 cm slip of white where the real one is a deep board standing out over the wall; every pane lay in
+  the wall's own plane.
+- **Colours (`houseboatLook.ts`, `houseboat-looks.json`, `scripts/houseboat-kinds/looks/`):** read per boat from the city's panoramas taken
+  from the water (tag surface-water). 2,020 of the 2,864 drawn boats have such a photo and 1,834 gave a colour that two views agree on, or
+  that one view shows clearly. The rest take a colour from the read boats, in the shares they have. White walls read grey under a January
+  sky, so each view is brought to the brightest trim in it. The game's sun lifts a middle tone by about a third, so those are drawn deeper.
+- **Shape:** the roof edge is 36 cm deep and stands 30 cm out; frames stand 13 cm proud, some with curtains; decks at an ark's end are covered,
+  on posts; roof lights and drainpipes. Boards are lines in the city shader (`look/boards.ts`), no triangles and no texture: a boarded
+  triangle carries metres in its uv and an accent colour no other kit surface uses. They fade out before they can crawl.
+- **Reach:** every ark, hullbox and barge, 2,857 boats. Cost: 203 triangles a boat far off (189 before), 919 near. `?boatLook=0` draws the
+  boats of before.
+- **Water and quays (`ownGround/canalSurfaces.ts`, `?canalLook=0`):** water was one flat blue and a quay three flat bands. Water is dark olive
+  with small ripples that take the tone of the houses, and of the sky only far off; no mirror and no sun disc (David, 2026-10-13). A quay
+  is weathered brick (the scanned wall brick) with a wet foot, moss and stone blocks on top. All canals, one shader edit each on the
+  ground's own materials: no extra draw, no new download.
+
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's

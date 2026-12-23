@@ -8728,6 +8728,34 @@
     return out;
   }
 
+  // src/canalRecall/look/boards.ts
+  var BOARDS_ACCENT = [255, 0, 255];
+  var BOARD_M = 0.19;
+  var EAVES_SHADE = { reach: 0.42, dark: 0.42 };
+  var BOARDS_VERTEX = (
+    /* glsl */
+    `
+vGrid = step(distance(accent.rgb, vec3(1.0, 0.0, 1.0)), 0.004);`
+  );
+  var BOARDS_FRAGMENT = (
+    /* glsl */
+    `
+if (vGrid > 0.5) {
+  float boardPx = max(fwidth(vFacUv.y), 1e-5), boardAt = vFacUv.y / ${BOARD_M.toFixed(2)};
+  float boardI = floor(boardAt), boardF = boardAt - boardI;
+  float boardSeen = 1.0 - smoothstep(0.16, 0.42, boardPx / ${BOARD_M.toFixed(2)});
+  float boardLen = 3.1, boardU = vFacUv.x / boardLen + fract(sin(boardI * 12.9898) * 43758.547);
+  float boardTone = fract(sin(dot(vec2(boardI, floor(boardU)), vec2(127.1, 311.7))) * 43758.547) - 0.5;
+  float boardW = max(0.09, 1.3 * boardPx / ${BOARD_M.toFixed(2)});
+  // The dark gap under each board, and the board's face leaning out to catch a little more light at its foot.
+  float boardGap = smoothstep(1.0 - boardW, 1.0 - 0.45 * boardW, boardF);
+  float boardButt = 1.0 - smoothstep(0.004, 0.004 + max(0.006, fwidth(vFacUv.x)), min(fract(boardU), 1.0 - fract(boardU)) * boardLen);
+  float boardK = 1.0 + 0.07 * boardTone + 0.07 * (boardF - 0.5) - 0.42 * boardGap - 0.09 * boardButt;
+  cityC *= mix(1.0 - 0.42 * 0.07, boardK, boardSeen);
+  cityC *= 1.0 - ${EAVES_SHADE.dark.toFixed(2)} * (1.0 - smoothstep(0.06, ${EAVES_SHADE.reach.toFixed(2)}, vFacUv.y));
+}`
+  );
+
   // src/canalRecall/buildingRecipe/ironRailing.ts
   var BALUSTER = { shaftM: 0.045, bulbM: 0.08, bulbHM: 0.26, bulbAtK: 0.42, railHM: 0.06, railDM: 0.08, baseHM: 0.07, insetM: 0.04, ironBarM: 0.018, ironPitchM: 0.14, turnedPitchM: 0.16 };
   function guardRun(box2, r, y, top, kind, guardM) {
@@ -19114,7 +19142,7 @@ vGrid = 0.0;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
-  vFacPos = position;
+  vFacPos = position;${BOARDS_VERTEX}
 #endif
 ${SHOP_INTERIOR_VERTEX_BODY}`
   );
@@ -19243,6 +19271,8 @@ scanWall(cityC, cityM.r, texelFetch(windowTable, ivec2(0, int(vLayer + 0.5)), 0)
 cityG = cityGrain(cityC);
 ${glassCutGlsl("cityM")}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
+#ifndef CITY_SLOT${BOARDS_FRAGMENT}
+#endif
 }`
   );
   var UNLIT_VERTEX = (
@@ -21641,6 +21671,11 @@ ${HIGHLIGHT_GLSL}`
           tints[v * 4 + 1] = g3;
           tints[v * 4 + 2] = b;
           tints[v * 4 + 3] = shade4 * 255;
+          if (t.boards) {
+            accents[v * 4] = BOARDS_ACCENT[0];
+            accents[v * 4 + 1] = BOARDS_ACCENT[1];
+            accents[v * 4 + 2] = BOARDS_ACCENT[2];
+          }
           indices[v] = v;
           v++;
         }

@@ -92,6 +92,7 @@ import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
 import { activeViewPriority, publishViewPriority, viewPriorityMode, viewRank, viewSamples, wantsViewPriority, type ViewPriority } from './viewPriority';
 import { LANDMARK_BASE_HALF_M } from '../retailBays/types';
+import { withLooks } from '../houseboatLook';
 
 declare const CANVAS_W: number;
 declare const CANVAS_H: number;
@@ -944,8 +945,8 @@ export class OwnWorldView implements WorldViewOracles {
         for (const list of Object.values<string[]>(data.buildings || {})) for (const id of list) this.decoration.landmarks.add(String(id));
         this.decorateCity();
       }),
-      json('houseboats.json').then(data => {
-        if (data?.boats && this._threeBuildings?.setHouseboats) this._threeBuildings.setHouseboats(data.boats);
+      Promise.all([json('houseboats.json'), json('houseboat-looks.json')]).then(([data, looks]) => {
+        if (data?.boats && this._threeBuildings?.setHouseboats) this._threeBuildings.setHouseboats(withLooks(data.boats, looks));
       }),
     ]);
   }

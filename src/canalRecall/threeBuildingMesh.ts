@@ -1,3 +1,4 @@
+import { BOARDS_ACCENT } from './look/boards.js';
 import { balconyStoreys } from './houseLine/readFronts.js';
 import { CURVE_EXTRAS, curvedRunEdges } from './postwarKit/curve.js';
 import { lipRoomBonus, lipStyle } from './roofs/roofEdge.js';
@@ -3144,6 +3145,7 @@ export function buildKitChunk(input: readonly KitPartGeometry[], layers: { plain
         uvs[v * 2] = t.uv[k][0]; uvs[v * 2 + 1] = t.uv[k][1];
         layerArr[v] = part.id === 'NL.IMBAG.Pand.0363100012167944' && t.layer === 'plain' && layers.fatihMasonry !== undefined ? layers.fatihMasonry : layers[t.layer];
         tints[v * 4] = r; tints[v * 4 + 1] = g; tints[v * 4 + 2] = b; tints[v * 4 + 3] = shade * 255;
+        if (t.boards) { accents[v * 4] = BOARDS_ACCENT[0]; accents[v * 4 + 1] = BOARDS_ACCENT[1]; accents[v * 4 + 2] = BOARDS_ACCENT[2]; }
         indices[v] = v; v++;
       }
     }
