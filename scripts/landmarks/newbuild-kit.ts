@@ -49,7 +49,7 @@ export type Design = Glaze & {
   /** the colour of the wall up to a height, or between two */ base?: [number, Col]; zones?: [number, number, Col][];
   /** bands and piers: from, to (along), from, to (up), how far out, colour */ boxes?: [number, number, number, number, number, Col][];
   /** panes across, from an opening's width */ colsPerWindow?: (w: number) => number;
-  railC?: Col; rail?: RailKind; slab?: Col; panel?: Col; door?: Col; gate?: Col; soffit?: Col;
+  railC?: Col; rail?: RailKind; /** metres between the bars of a rail (0.2) */ railStep?: number; slab?: Col; panel?: Col; door?: Col; gate?: Col; soffit?: Col;
   /** the coping along the top: height, how far out, colour */ coping?: [number, number, Col];
   /** anything the letters cannot say (a frame of loggias, balcony posts, a wavy parapet), drawn on the finished wall */ extra?: (b: BuildingTools, F: FR) => void;
 };
@@ -90,7 +90,7 @@ export function pane(b: BuildingTools, F: Face, t0: number, t1: number, y0: numb
   for (let k = 1; k < n; k++) { const t = t0 + (t1 - t0) * k / n; q.push(rect(t - m / 2, t + m / 2, y0 + e, y1 - e, o)); }
   for (const u of g.bars ?? []) { const y = y0 + (y1 - y0) * u; q.push(rect(t0 + e, t1 - e, y - m / 2, y + m / 2, o + 0.004)); }
   addPolys(b, F.f, q, fr);
-  if (g.surround) { const [w, p, c] = g.surround; box(b, F, t0 - w, t0, y0 - w, y1 + w, 0, p, c); box(b, F, t1, t1 + w, y0 - w, y1 + w, 0, p, c); box(b, F, t0, t1, y1, y1 + w, 0, p, c); box(b, F, t0, t1, y0 - w, y0, 0, p, c); }
+  if (g.surround) { const [w, p, c] = g.surround; box(b, F, t0 - w, t0, y0 - w, y1 + w, 0, p, c); box(b, F, t1, t1 + w, y0 - w, y1 + w, 0, p, c); box(b, F, t0, t1, y1, y1 + w, 0, p, c, false); box(b, F, t0, t1, y0 - w, y0, 0, p, c, false); }
   if (g.head) box(b, F, t0 - 0.08, t1 + 0.08, y1, y1 + g.head[0], 0, g.head[1], g.head[2]);
   if (g.sill) box(b, F, t0 - 0.05, t1 + 0.05, y0 - g.sill[0], y0, 0, g.sill[1], g.sill[2]);
 }
@@ -173,11 +173,11 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
     if (h.kind === 'bay') { bayBox(b, F, t0, t1, h.y[0], h.y[1], h.deep ?? 0.6, h.c ?? d.panel ?? 'concrete', {...g, cols: g.cols ?? 2}); continue; }
     if (h.kind === 'balcony') {
       const D = h.deep ?? 1.5, B = h.bw ?? h.w + 0.5, m = Math.max(0.02, h.t + (h.shift ?? 0) - B / 2), e = Math.min(F.len - 0.02, m + B), y = h.y[0], rc = h.railC ?? d.railC ?? 'bronze';
-      later.push(() => { box(b, F, m, e, y - 0.26, y - 0.05, 0, D, h.slab ?? d.slab ?? 'concrete'); rail(b, F, m + 0.04, e - 0.04, y - 0.05, D - 0.05, h.rail ?? d.rail ?? 'bars', rc, true, h.railH ?? 1.05); });
+      later.push(() => { box(b, F, m, e, y - 0.26, y - 0.05, 0, D, h.slab ?? d.slab ?? 'concrete'); rail(b, F, m + 0.04, e - 0.04, y - 0.05, D - 0.05, h.rail ?? d.rail ?? 'bars', rc, true, h.railH ?? 1.05, d.railStep); });
     }
     if (h.kind === 'hollow') { main.holes.push({t0, t1, y0: h.y[0], y1: h.y[1], depth: h.deep ?? 0.5, back: h.c ?? d.wall}); continue; }
     if (h.kind === 'void' || h.kind === 'loggia') {
-      if (h.kind === 'loggia') later.push(() => rail(b, F, t0 + 0.02, t1 - 0.02, h.y[0], -0.06, h.rail ?? d.rail ?? 'bars', h.railC ?? d.railC ?? 'bronze', false, h.railH ?? 1.05));
+      if (h.kind === 'loggia') later.push(() => rail(b, F, t0 + 0.02, t1 - 0.02, h.y[0], -0.06, h.rail ?? d.rail ?? 'bars', h.railC ?? d.railC ?? 'bronze', false, h.railH ?? 1.05, d.railStep));
       const D = h.deep === -1 ? (o.depth ?? 10) : h.deep ?? 1.5;
       for (const f of on) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: h.deep === -1 && !o.depth ? 0 : D, back: null, ...(d.soffit ? {reveal: d.soffit} : {})});
       if (h.deep === -1) continue;
@@ -185,7 +185,7 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
       pane(b, B, m, S.len - m, h.y[0] + 0.08, h.y[1] - 0.2, {frame: g.frame, glass: g.glass, depth: 0.08, edge: 0.07, cols: g.cols && g.cols > 1 ? g.cols : Math.max(2, Math.round(S.len / 1.15))});
       continue;
     }
-    if (on.length > 1) for (const f of on) if (f !== main) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: g.depth ?? 0.18, back: g.glass ?? 'glass'});
+    if (on.length > 1) for (const f of on) if (f !== main) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: g.depth ?? 0.18, back: h.kind === 'gate' ? 'dark' : h.kind === 'door' ? h.c ?? d.door ?? 'bronze' : g.glass ?? 'glass'});
     if (h.kind === 'panel') { main.holes.push({t0, t1, y0: h.y[0], y1: h.y[1], depth: 0.08, back: h.c ?? d.panel ?? 'concrete'}); continue; }
     if (h.kind === 'door') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: g.frame, edge: 0.07, depth: 0.22, cols: h.w > 1.5 ? 2 : 1, bars: [0.86], surround: g.surround}, h.c ?? d.door ?? 'bronze'); continue; }
     if (h.kind === 'gate') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: d.gate ?? 'bronze', edge: 0.08, depth: 0.25, cols: Math.max(2, Math.round(h.w / 0.6))}, 'dark'); continue; }
