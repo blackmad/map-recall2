@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Shopfront fit check sees columns, 24 store buildings are ordinary buildings (2026-12-23)
+
+- `check:bay-fit` could not measure 21 bays: a column before the glass counted as wall across the middle, and a 5 cm corner post was thrown away because
+  a rectangle is cut as two triangles. Pieces are joined first and a column free of both ends is skipped: 10 left, none slipped.
+- The 24 store buildings of PR 668 are category `ordinary`: drawn as before, never a landmark, card or destination.
+
 ## Brick colours read from the street panoramas (2026-12-23)
 
 - **Why.** Brick redness came from the aerial photo, which hardly knows: rank agreement 0.26 with 22 roads read by eye. A street could be half red, half

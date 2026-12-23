@@ -14323,15 +14323,15 @@
   }
  },
  "draaierweg-9": {
-  "sourceHash": "b72dd63281fd9c96",
+  "sourceHash": "762e80ec5c3379e2",
   "buildVersion": 2,
-  "bytes": 40140,
-  "triangles": 1245,
+  "bytes": 40596,
+  "triangles": 1281,
   "lod2": {
-   "sourceHash": "b72dd63281fd9c96",
+   "sourceHash": "762e80ec5c3379e2",
    "buildVersion": 6,
-   "bytes": 8416,
-   "triangles": 155,
+   "bytes": 8456,
+   "triangles": 157,
    "cap": 400
   }
  },

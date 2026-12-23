@@ -7,11 +7,28 @@ export type WallSpan = readonly [number, number];
  *  means wall inside the bay's left end, positive on `right` an opening that runs past its right end. */
 export interface BayFit { left: number; right: number }
 
+/** Thinner than this is the edge of a sheet, not a wall, m. */
+const SLIVER_M = 0.03;
+/** A strip up to this wide with glass on both sides of it, at least END_M to either end, is a post or column standing before
+ *  the glass, not the opening's wall, m. A bay beside its opening stood up to half a metre off, so nearer strips count as wall. */
+const POST_MAX_M = 0.6, END_M = 0.8;
+
+/** The wall as it stands: a rectangle is cut as two triangles, so its pieces are joined before they are judged. */
+function joined(spans: readonly WallSpan[]): [number, number][] {
+  const out: [number, number][] = [];
+  for (const [a, b] of [...spans].sort((p, q) => p[0] - q[0])) {
+    const last = out[out.length - 1];
+    if (last && a <= last[1] + 0.005) last[1] = Math.max(last[1], b); else out.push([a, b]);
+  }
+  return out;
+}
+
 /** null when no wall stands on one side, or when wall crosses the bay's middle (nothing to measure against). */
 export function bayFit(spans: readonly WallSpan[], lengthM: number): BayFit | null {
   const mid = lengthM / 2;
   let lo = -Infinity, hi = Infinity;
-  for (const [a, b] of spans) {
+  for (const [a, b] of joined(spans)) {
+    if (b - a < SLIVER_M || (b - a <= POST_MAX_M && a > END_M && b < lengthM - END_M)) continue;
     if (a < mid && b > mid) return null;
     if (b <= mid) lo = Math.max(lo, b); else hi = Math.min(hi, a);
   }
