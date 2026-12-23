@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Halls and offices drawn from OpenStreetMap outlines (2026-12-23)
+
+A ride past the RAI's south side (52.33924, 4.88977) showed a red-brown brick block with sash windows where white exhibition halls stand. Three causes,
+each citywide:
+
+- **No year, no use.** `extend-from-bag.ts` knows a building by its register number, and an outline that came from OpenStreetMap (`w123`, `r9`) has
+  none, so 1,321 of 200 m² or more fell through to the house grammar. `match-osm-shapes.ts` now looks up which registered building lies under at least
+  half of the outline (`scripts/data/osm-shape-register.json`, 2,423 of 2,565 found); `extend-from-osm-shapes.ts` writes its year and, where the
+  register or the size says so, `office` or `shed` into `industrial-buildings.json`.
+- **A default 9 m.** 205 of those outlines stood at the 9 m the tiles use when nobody measured. `measure-guessed-heights.ts --register` reads the city
+  height model for the ones the register dates before the flight: 200 measured, the RAI deck is 3.8 m.
+- **Thin roofs in the air.** 234 canopies and covered platforms (a base of 3 m or more, up to 1.6 m thick, no stated colour) were a brick storey.
+  `roofSlab.ts` paints them as pale metal.
+
+`hallLook.ts` is new in the shed kit: a wall colour plus bands (glass, concrete, railing, with uprights) read off a street photo, listed by outline in
+`scripts/data/hall-looks.json`. The RAI's southern halls, their deck, the entrance building and the car park's three round ramps use it. It says bands
+that run round a whole building, nothing that differs per wall.
+
 ## Delivery: one continuous shift (2026-12-22)
 
 David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found
