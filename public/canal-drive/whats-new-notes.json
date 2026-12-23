@@ -3,13 +3,23 @@
   "notes": [
     {
       "date": "2026-12-23",
-      "title": "Sheds and workshops in their own colour",
-      "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have.",
+      "title": "Old rows, sheds and workshops as they really look",
+      "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have. The smaller rows of homes from before the war were read the same way: their own brick, with bay windows and balconies where the photo has them.",
       "where": [
         4.945777,
         52.385505
       ],
       "images": [
+        {
+          "src": "whats-new/2026-12-23-prewar-row-before.jpg",
+          "alt": "A row of homes in red brick with flat fronts",
+          "caption": "Zuid — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-prewar-row-after.jpg",
+          "alt": "The same row in yellow-brown brick with bay windows",
+          "caption": "Zuid — After"
+        },
         {
           "src": "whats-new/2026-12-23-red-works-before.jpg",
           "alt": "A tall grey metal hall with painted-on office bands",
