@@ -1,0 +1,18 @@
+{
+ "pair": "wn-brick-hues-mred",
+ "sheet": "/tmp/blind9-key",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the reddish brick road is closer to the photo's red-mauve brick than 2's grey-brown, but it is more orange and coarser in pattern than the photo's, and the pavement is paler than the photo's grey tiles",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "00db1fa7e5b0bee2dc7935eabb383b7422ed24d7",
+   "after": "387663e5e0ab2985bc68304360800a2f0e415098"
+  }
+ ],
+ "answer": "/tmp/blind9-key/answer.txt"
+}

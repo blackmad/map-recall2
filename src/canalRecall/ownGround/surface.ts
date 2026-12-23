@@ -85,10 +85,16 @@ const bucketKey = (bx: number, by: number) => (bx + 1_048_576) * 2_097_152 + (by
  * full scan returns (the first segment at the minimum distance). Keyed on the profile's `x` array; a profile whose
  * stations move in place (wayDecks.ts setDeckSides) must call forgetLocateIndex.
  */
-const LOCATE_BLOCK = 32, LOCATE_GROUP = 16, LOCATE_INDEX_MIN_STATIONS = 4 * LOCATE_BLOCK;
+const LOCATE_BLOCK = 8, LOCATE_GROUP = 8, LOCATE_INDEX_MIN_STATIONS = 4 * LOCATE_BLOCK;
 interface LocateIndex { y: Float64Array; n: number; /** Block boxes x0, y0, x1, y1. */ boxes: Float64Array; /** Boxes of LOCATE_GROUP consecutive blocks. */ groups: Float64Array }
 const locateIndexes = new WeakMap<Float64Array, LocateIndex>();
-export function forgetLocateIndex(p: DeckProfile): void { locateIndexes.delete(p.x); }
+export function forgetLocateIndex(p: DeckProfile): void { locateIndexes.delete(p.x); foundX.fill(NaN); }
+/**
+ * The last few nearest-segment answers: one vertex asks for its deck weight, its height and its street height in a row,
+ * each through `locate` for the same decks. Keyed on the stations' arrays, which only setDeckSides changes in place.
+ */
+const FOUND = 8, foundX = new Float64Array(FOUND).fill(NaN), foundY = new Float64Array(FOUND), foundD2 = new Float64Array(FOUND), foundT = new Float64Array(FOUND), foundI = new Int32Array(FOUND), foundIn: (Float64Array | null)[] = new Array(FOUND).fill(null);
+let foundNext = 0;
 function locateIndex(p: DeckProfile): LocateIndex {
   const n = p.x.length, hit = locateIndexes.get(p.x);
   if (hit && hit.y === p.y && hit.n === n) return hit;
@@ -616,11 +622,12 @@ export class GroundSurface {
   /** Where (x, y) sits relative to a deck: station index/fraction, lateral distance, deck z there. */
   static locate(deck: DeckSurface, x: number, y: number): { d: number; z: number; halfWidth: number; s: number; lateral: number; own: number } {
     const p = deck.profile, n = p.x.length;
-    let best = Infinity, bi = 0, bt = 0;
-    if (n < LOCATE_INDEX_MIN_STATIONS) {
+    let best = Infinity, bi = 0, bt = 0, known = -1;
+    for (let k = 0; k < FOUND; k++) if (foundX[k] === x && foundY[k] === y && foundIn[k] === p.x) { known = k; break; }
+    if (known >= 0) { best = foundD2[known]; bi = foundI[known]; bt = foundT[known]; } else if (n < LOCATE_INDEX_MIN_STATIONS) {
       for (let i = 0; i + 1 < n; i++) {
         const ax = p.x[i], ay = p.y[i], dx = p.x[i + 1] - ax, dy = p.y[i + 1] - ay, len2 = dx * dx + dy * dy || 1e-9;
-        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2));
+        const tu = ((x - ax) * dx + (y - ay) * dy) / len2, t = tu < 0 ? 0 : tu > 1 ? 1 : tu;
         const ex = ax + dx * t - x, ey = ay + dy * t - y, d2 = ex * ex + ey * ey;
         if (d2 < best) { best = d2; bi = i; bt = t; }
       }
@@ -635,7 +642,7 @@ export class GroundSurface {
       for (let b = first, end = Math.min(first + LOCATE_GROUP, nb); b < end; b++) { const d2 = boxDist2(boxes, b, x, y); if (d2 < firstD2) { firstD2 = d2; first = b; } }
       for (let i = first * LOCATE_BLOCK, end = Math.min((first + 1) * LOCATE_BLOCK, n - 1); i < end; i++) {
         const ax = p.x[i], ay = p.y[i], dx = p.x[i + 1] - ax, dy = p.y[i + 1] - ay, len2 = dx * dx + dy * dy || 1e-9;
-        const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2));
+        const tu = ((x - ax) * dx + (y - ay) * dy) / len2, t = tu < 0 ? 0 : tu > 1 ? 1 : tu;
         const ex = ax + dx * t - x, ey = ay + dy * t - y, d2 = ex * ex + ey * ey;
         if (d2 < bound) bound = d2;
       }
@@ -646,13 +653,14 @@ export class GroundSurface {
           if (boxDist2(boxes, b, x, y) > bound) continue;
           for (let i = b * LOCATE_BLOCK, end = Math.min((b + 1) * LOCATE_BLOCK, n - 1); i < end; i++) {
             const ax = p.x[i], ay = p.y[i], dx = p.x[i + 1] - ax, dy = p.y[i + 1] - ay, len2 = dx * dx + dy * dy || 1e-9;
-            const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2));
+            const tu = ((x - ax) * dx + (y - ay) * dy) / len2, t = tu < 0 ? 0 : tu > 1 ? 1 : tu;
             const ex = ax + dx * t - x, ey = ay + dy * t - y, d2 = ex * ex + ey * ey;
             if (d2 < best) { best = d2; bi = i; bt = t; }
           }
         }
       }
     }
+    if (known < 0) { const k = foundNext; foundNext = (k + 1) % FOUND; foundX[k] = x; foundY[k] = y; foundIn[k] = p.x; foundD2[k] = best; foundI[k] = bi; foundT[k] = bt; }
     if (deck.bisect) [bi, bt] = bisectAt(p, x, y, bi, bt);
     const lerp = (arr: Float64Array) => arr[bi] + (arr[Math.min(n - 1, bi + 1)] - arr[bi]) * bt;
     const s = lerp(p.s);

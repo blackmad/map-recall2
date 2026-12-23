@@ -80,9 +80,13 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
   // each claiming the buckets within B/4.
   const bucketSeg = (grid: Map<number, number[]>, ax: number, ay: number, bx: number, by: number, i: number) => {
     const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / (B / 4))), pad = B / 4;
+    let px0 = NaN, px1 = NaN, py0 = NaN, py1 = NaN;
     for (let s = 0; s <= n; s++) {
       const x = ax + ((bx - ax) * s) / n, y = ay + ((by - ay) * s) / n;
-      for (let gx = Math.floor((x - pad) / B); gx <= Math.floor((x + pad) / B); gx++) for (let gy = Math.floor((y - pad) / B); gy <= Math.floor((y + pad) / B); gy++) {
+      const x0 = Math.floor((x - pad) / B), x1 = Math.floor((x + pad) / B), y0 = Math.floor((y - pad) / B), y1 = Math.floor((y + pad) / B);
+      if (x0 === px0 && x1 === px1 && y0 === py0 && y1 === py1) continue; // the sample before claimed these
+      px0 = x0; px1 = x1; py0 = y0; py1 = y1;
+      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
         const k = gkey(gx, gy), list = grid.get(k) ?? grid.set(k, []).get(k)!;
         if (list[list.length - 1] !== i) list.push(i);
       }
@@ -200,7 +204,8 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
       // Within reach of E's line at all.
       if (!again && segDist(F.ax, F.ay, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(F.bx, F.by, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(E.ax, E.ay, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M && segDist(E.bx, E.by, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M) continue;
       opp.push(j);
-      for (const [x, y] of [[F.ax, F.ay], [F.bx, F.by]]) {
+      for (let end = 0; end < 2; end++) {
+        const x = end ? F.bx : F.ax, y = end ? F.by : F.ay;
         const t = ((x - E.ax) * E.dx + (y - E.ay) * E.dy) / (E.len * E.len);
         if (t <= 0 || t >= 1) continue;
         if (Math.abs((x - E.ax) * E.dy - (y - E.ay) * E.dx) / E.len > SEAM_ON_EDGE_M) continue;

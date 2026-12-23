@@ -1,0 +1,253 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-431-453",
+ "pand": "0363100012176455",
+ "brief": "scripts/landmarks/keizersgracht-431-453-brief.md",
+ "signature": [
+  "k453-gable",
+  "k441-gable",
+  "k449-gable",
+  "k431-gable",
+  "k447-oriel"
+ ],
+ "walls": [
+  {
+   "tag": "w01-313",
+   "bearing": 313,
+   "lengthM": 28.6,
+   "centre": [
+    4.886457,
+    52.3664345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 17.9,
+   "centre": [
+    4.8866945,
+    52.3664735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 15,
+   "centre": [
+    4.886396,
+    52.366294
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00446",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k431-gable",
+     "kind": "crest",
+     "where": "431: stepped and swept gable of the 1880s with white copings, two lights",
+     "approxSizeM": [
+      7.4,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000075",
+     "how": "stepGable, swept, polys"
+    },
+    {
+     "id": "k431-bands",
+     "kind": "other",
+     "where": "431: white archivolts, band and entablature on black brick",
+     "approxSizeM": [
+      7.4,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000075",
+     "how": "polys, longBand"
+    },
+    {
+     "id": "k431-stoop",
+     "kind": "other",
+     "where": "431: hardstone stoop with iron rail",
+     "approxSizeM": [
+      4.5,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000136",
+     "how": "stoop"
+    },
+    {
+     "id": "k431-awnings",
+     "kind": "canopy",
+     "where": "431: striped awnings of 2021 and 2023, absent in 2019",
+     "approxSizeM": [
+      1.5,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002958_pano_0003_000075",
+     "skip": {
+      "reason": "temporary",
+      "note": "blinds change with the season"
+     }
+    },
+    {
+     "id": "k435-lijst",
+     "kind": "other",
+     "where": "435: high white cornice on paired consoles, two hoist beams",
+     "approxSizeM": [
+      9.5,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000134",
+     "how": "lijst, drawHoistBeam"
+    },
+    {
+     "id": "k437-gable",
+     "kind": "crest",
+     "where": "437: brown neck gable edged with carved garlands, segment head",
+     "approxSizeM": [
+      4.9,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000079",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k439-front",
+     "kind": "other",
+     "where": "439: cream front between white pilasters, tapered boarded top",
+     "approxSizeM": [
+      5,
+      17.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000080",
+     "how": "slabs, longBand, stepGable"
+    },
+    {
+     "id": "k441-gable",
+     "kind": "crest",
+     "where": "441: white neck gable between carved wings, garlands under the windows",
+     "approxSizeM": [
+      4.9,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000081",
+     "how": "scrollNeckGable, garland"
+    },
+    {
+     "id": "k441-door",
+     "kind": "other",
+     "where": "441: iron arch and coat of arms in the door light",
+     "approxSizeM": [
+      1,
+      2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000133",
+     "how": "arch bar and plain shield"
+    },
+    {
+     "id": "k445-gable",
+     "kind": "crest",
+     "where": "445: plain swept brick gable with a round head",
+     "approxSizeM": [
+      5.6,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000083",
+     "how": "stepGable, swept"
+    },
+    {
+     "id": "k447-oriel",
+     "kind": "other",
+     "where": "447: white oriel with rounded corners over the shop",
+     "approxSizeM": [
+      3.3,
+      4.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000131",
+     "how": "oriel with square corners"
+    },
+    {
+     "id": "k449-gable",
+     "kind": "crest",
+     "where": "449: bell gable with carved feet and a large crest",
+     "approxSizeM": [
+      5.6,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000086",
+     "how": "bellGable"
+    },
+    {
+     "id": "k449-sign",
+     "kind": "sign",
+     "where": "449: gold shop name on the grey fascia",
+     "approxSizeM": [
+      3.7,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000131",
+     "skip": {
+      "reason": "temporary",
+      "note": "shop names change, not drawn in models"
+     }
+    },
+    {
+     "id": "k451-attic",
+     "kind": "other",
+     "where": "451: white attic with three lights on consoles",
+     "approxSizeM": [
+      7.3,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002958_pano_0003_000087",
+     "how": "lijst, faceWindow"
+    },
+    {
+     "id": "k453-gable",
+     "kind": "crest",
+     "where": "453: broad neck gable in white carving with shell head",
+     "approxSizeM": [
+      7.4,
+      5.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001047_pano_0000_001049",
+     "how": "scrollNeckGable"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{"street": "Roemer Visscherstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-31_08-46-40_00508", "at": [4.8785955, 52.3620825], "items": [
+  [254,"pot-tree",{"scale":1.2}],
+  [263,"pot-tree",{"scale":1.2}],
+  [273,"pot-conifer"]
+ ]},
+ {"id": "recording_2025-07-31_08-46-40_00538", "at": [4.8783143, 52.3617627], "items": [
+  [119,"shrub-big"],
+  [142,"shrub-big",{"scale":1.6}],
+  [157,"shrub-big",{"scale":1.2}]
+ ]},
+ {"id": "recording_2025-07-31_08-46-40_00541", "at": [4.8781354, 52.3616818], "items": [
+  [315,"shrub-tall"],
+  [334,"pot-bamboo",{"scale":1.4}]
+ ]},
+ {"id": "recording_2025-07-31_08-46-40_00549", "at": [4.8776004, 52.3615319], "items": [
+  [143,"shrub-wall"],
+  [149,"shrub-wall"],
+  [168,"shrub-wall",{"scale":0.9}],
+  [183,"climber-rose",{"scale":1.2}],
+  [343,"shrub-tall",{"scale":1.7}]
+ ]},
+ {"id": "recording_2025-07-31_08-46-40_00557", "at": [4.8770651, 52.3613838], "items": [
+  [130,"shrub-tall",{"scale":1.2}],
+  [138,"shrub-tall",{"scale":1.2}],
+  [145,"pot-tree",{"scale":1.4}],
+  [322,"climber-up",{"scale":1.1}],
+  [322,"shrub-wall",{"scale":0.5}],
+  [353,"shrub-tall",{"scale":1.2}]
+ ]},
+ {"id": "recording_2025-07-31_08-46-40_00559", "at": [4.8769309, 52.361348], "items": [
+  [322,"pot-bamboo",{"scale":1.2}],
+  [338,"shrub-big",{"scale":1.2}]
+ ]},
+ {"id": "recording_2025-07-31_08-46-40_00562", "at": [4.8767312, 52.3612913], "items": [
+  [169,"climber-up"],
+  [184,"climber-up"]
+ ]},
+ {"id": "recording_2025-07-31_08-46-40_00564", "at": [4.8765954, 52.3612577], "items": [
+  [8,"shrub-big",{"scale":1.2}],
+  [131,"climber-up",{"scale":0.7}],
+  [143,"climber-up",{"scale":1.8}]
+ ]},
+ {"id": "recording_2025-07-14_06-43-08_00608", "at": [4.8759576, 52.3610234], "items": [
+  [308,"climber-up"]
+ ]}
+]}

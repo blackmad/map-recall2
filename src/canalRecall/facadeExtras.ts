@@ -107,7 +107,9 @@ export function openBalconyStack(c: ExtraContext, s: ExtraSink, depth = .85): vo
 
 // --- Palettes -------------------------------------------------------------------
 const STONE = '#cfc6b4', IRON = '#26282b', WOOD = '#5a4030', WHITE = '#efece4', GREEN = '#3f7a3a', DARKGREEN = '#2c4f33', CONCRETE = '#b9b5ac', GLASS = '#5d6f7c';
-const FLOWERS = ['#e84a7f', '#f2b92e', '#ffffff', '#c04fd0', '#ff7a45', '#e8573d'];
+/** A box's blossoms and the one between them. No magenta: as one flat slab it read as a missing texture (Eggertstraat and
+ *  Weteringschans, 2026-12-22). */
+const FLOWERS = [['#e05a86', '#f7d3de'], ['#f0bd3c', '#fff1c4'], ['#f7f4ec', '#e8b04a'], ['#8f74c2', '#ddd2ee'], ['#f0804f', '#fbe0b8'], ['#d9503c', '#f6c9c0']] as const;
 const SHUTTERS = ['#2c4f33', '#1f3550', '#7a1f2b', '#2a2a2a', '#3f6f5a'];
 const pickOf = <T>(list: readonly T[], r: number) => list[Math.floor(r * list.length) % list.length];
 
@@ -178,7 +180,7 @@ export function upperFlowerBoxes(c: ExtraContext, s: ExtraSink, r: number): void
   for (const [i, w] of windowSpans(c, 0).slice(0, 4).entries()) {
     if (w.z0 < floor + 0.35 || w.hw < 0.25) continue;
     const z = w.z0, hw = w.hw + 0.04;
-    s.box(c.f, w.x - hw, w.x + hw, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17));
+    s.box(c.f, w.x - hw, w.x + hw, 0, 0.3, z - 0.25, z, WOOD, true); s.flowers(c.f, w.x - hw + 0.02, w.x + hw - 0.02, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17));
   }
 }
 /** [a0, a1] with every door (plus `margin`) and every recessed warehouse ground doorway/low opening cut out. */
@@ -221,7 +223,7 @@ function groundFlowerBoxesFit(c: ExtraContext, s: ExtraSink, r: number, z: numbe
   for (const [i, w] of windowSpans(c, -1).slice(0, 3).entries()) {
     const x = w.x;
     if (w.z0 < z - 0.05 || doors.some(d => Math.abs(x - d.x) < d.hw + 0.55)) continue;
-    s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29));
+    s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.flowers(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29));
   }
 }
 
@@ -300,17 +302,17 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- Flowers and green --------------------------------------------------------
   { id: 'flower-boxes', styles: ALL, p: 0.25, build: (c, s, r) => {
     const z = c.base + c.layout.groundM + 0.85; if (!c.layout.storeys) return;
-    if (c.windowFit) { for (const [i, q] of windowPartPlan('flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.25; s.box(c.f, q.a0, q.a1, 0, 0.3, t - 0.25, t, WOOD, true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.05, 0.32, t, t + 0.2, pickOf(FLOWERS, r + i * 0.17)); } return; }
+    if (c.windowFit) { for (const [i, q] of windowPartPlan('flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.25; s.box(c.f, q.a0, q.a1, 0, 0.3, t - 0.25, t, WOOD, true); s.flowers(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.05, 0.32, t, t + 0.2, pickOf(FLOWERS, r + i * 0.17)); } return; }
     // flowerFit (default on, `?flowerFit=0` off): no box in front of glass that comes down past it (a post-war glass wall, note 8d7fa6e3).
     if (extrasGridOn()) { upperFlowerBoxes(c, s, r); return; }
     const fit = flowerFitOn() ? windowSpans(c, 0) : null;
-    for (const [i, x] of windowXs(c).slice(0, 4).entries()) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.box(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
+    for (const [i, x] of windowXs(c).slice(0, 4).entries()) { if (fit && fit.some(w => Math.abs(w.x - x) < 0.01 && w.z0 < z - 0.5)) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.3, z - 0.25, z, WOOD, true); s.flowers(c.f, x - 0.48, x + 0.48, 0.05, 0.32, z, z + 0.2, pickOf(FLOWERS, r + i * 0.17)); } } },
   { id: 'ground-flower-boxes', styles: ['canal', 'c19'], p: 0.2, build: (c, s, r) => {
     if (c.shopfront && c.groundLevel) return;
     const z = c.base + 0.95;
-    if (c.windowFit) { for (const [i, q] of windowPartPlan('ground-flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.22; s.box(c.f, q.a0, q.a1, 0, 0.28, t - 0.22, t, '#3a3f45', true); s.box(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } return; }
+    if (c.windowFit) { for (const [i, q] of windowPartPlan('ground-flower-boxes', c, 0)!.parts.entries()) { const t = q.z0 + 0.22; s.box(c.f, q.a0, q.a1, 0, 0.28, t - 0.22, t, '#3a3f45', true); s.flowers(c.f, q.a0 + 0.02, q.a1 - 0.02, 0.04, 0.3, t, t + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } return; }
     if (flowerFitOn()) { groundFlowerBoxesFit(c, s, r, z); return; }
-    for (const [i, x] of windowXs(c).slice(0, 3).entries()) { if (doorX(c) != null && Math.abs(x - (doorX(c) as number)) < 0.8) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.box(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } } },
+    for (const [i, x] of windowXs(c).slice(0, 3).entries()) { if (doorX(c) != null && Math.abs(x - (doorX(c) as number)) < 0.8) continue; s.box(c.f, x - 0.5, x + 0.5, 0, 0.28, z - 0.22, z, '#3a3f45', true); s.flowers(c.f, x - 0.48, x + 0.48, 0.04, 0.3, z, z + 0.22, pickOf(FLOWERS, r * 3 + i * 0.29)); } } },
   // Never dice (p 0, feedback dbb22e75 2026-12-18 on Tweede Van der Helststraat: "these boxes look kinda dumb against the
   // fidelity of the buildings"): the green cuboids with pink lids beside a front door read as placeholder bins. Register-stated only.
   { id: 'geveltuin', styles: ['canal', 'c19', 'school'], p: 0, build: (c, s, r) => {

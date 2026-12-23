@@ -122,7 +122,7 @@ for (const [name, { overrides, earned }] of Object.entries(SEEDS)) {
 }
 
 // The review's English on the Dutch cards (#280 defect 6).
-const ENGLISH = ['End run', 'Route setup', 'RUN', 'NEW STAMP', 'Points', 'Time', 'Distance', 'Best streak', 'RUN COMPLETE', 'New run', 'Names', 'CITY KNOWLEDGE'];
+const ENGLISH = ['End run', 'Route setup', 'RUN', 'Run', 'NEW STAMP', 'Points', 'Time', 'Distance', 'Best streak', 'RUN COMPLETE', 'Run complete', 'New run', 'Names', 'CITY KNOWLEDGE', 'City knowledge'];
 
 test('Dutch: the arrival card and the run card are Dutch; a landmark choice reads Anne Frank Huis', async ({ page }) => {
   test.setTimeout(300_000);

@@ -37,6 +37,7 @@
  *
  * Flag off, nothing here runs: every adapter keeps its previous code path.
  */
+import { glassCutGlsl } from '../signFlush.js';
 import { modelWallFloorOn, modelWallTint } from './modelWallFloor.ts';
 import { contactShadeDefines, injectContactShade } from './contactShadeGlsl.ts';
 import { injectRoofDepth, roofDepthDefines } from './roofDepth.ts';
@@ -52,6 +53,7 @@ import { HIGH_ANISOTROPY, pageTextureParams } from './texturePolicy.ts';
 import { crispLettersOn } from './crispLetters.ts';
 import { FACADE_TIER_GLSL, FACADE_TIER_OFF, ROOF_LAYERS_OFF, ROOF_TIER_GLSL, cellTapsUniform, facadeTierAnisoUniform, roofTierUniform } from '../roofTier.ts';
 import { SCAN_RELIEF, SCAN_WALL_DECLS, scanTexture, scanOn } from './scannedSurfaces.ts';
+import { FOOT_FADE_M, FOOT_M, FOOT_PER_M, FOOT_ZERO_M, softEdgesOn } from './brickFoot.ts';
 import { BAKED_SHADE_GLSL } from '../rendererShared/lightRig.ts';
 import { sceneLookFrom, sceneSlotHex, type SceneLook } from './sunny.ts';
 import { ruledSlotSource } from './wallRule.ts';
@@ -66,6 +68,7 @@ import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
+import { oneShopOn } from '../retailBays/flag.ts';
 
 // ---------------------------------------------------------------------------
 // Flag
@@ -353,19 +356,22 @@ function slotCanvas(doc: Document, cell: SlotLayer['cell'], brick: CanvasImageSo
   }
 }
 
+/** The slot layers' cells, drawn at their own sizes. */
+export const slotCanvases = (doc: Document, brick: CanvasImageSource | null): HTMLCanvasElement[] => SLOT_LAYERS.map(layer => slotCanvas(doc, layer.cell, brick));
+
 /**
  * The slot layers as texture-array pixels (`size` square, rows bottom-up like
  * `buildLookTextures`): colour RGBA and mask RG (r = 255: the whole cell takes
  * the tint; g = 0: no accent).
  */
-export function paintSlotLayers(doc: Document, brick: CanvasImageSource | null, size: number): { colour: Uint8Array; mask: Uint8Array } {
+export function paintSlotLayers(doc: Document, brick: CanvasImageSource | null, size: number, cells: readonly CanvasImageSource[] = slotCanvases(doc, brick)): { colour: Uint8Array; mask: Uint8Array } {
   const px = size * size, colour = new Uint8Array(px * 4 * SLOT_LAYER_COUNT), mask = new Uint8Array(px * 2 * SLOT_LAYER_COUNT);
   const scratch = doc.createElement('canvas'); scratch.width = scratch.height = size;
   const ctx = scratch.getContext('2d', { willReadFrequently: true })!;
   ctx.imageSmoothingQuality = 'high';
-  SLOT_LAYERS.forEach((layer, i) => {
+  SLOT_LAYERS.forEach((_layer, i) => {
     ctx.clearRect(0, 0, size, size);
-    ctx.drawImage(slotCanvas(doc, layer.cell, brick), 0, 0, size, size);
+    ctx.drawImage(cells[i], 0, 0, size, size);
     const pixels = ctx.getImageData(0, 0, size, size).data;
     for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
       const from = ((size - 1 - y) * size + x) * 4, at = i * px + y * size + x;
@@ -376,10 +382,13 @@ export function paintSlotLayers(doc: Document, brick: CanvasImageSource | null, 
   return { colour, mask };
 }
 
+/** The city's brick photo, from the page's folder. */
+export const CITY_BRICK_PATH = 'materials/ambientcg/Bricks057/colour.jpg';
+
 /** Decode the city's brick photo (Bricks057); null keeps the drawn bond. */
 export async function loadCityBrick(doc: Document = document): Promise<HTMLImageElement | null> {
   const image = new Image();
-  image.src = new URL('materials/ambientcg/Bricks057/colour.jpg', doc.baseURI).href;
+  image.src = new URL(CITY_BRICK_PATH, doc.baseURI).href;
   try { await image.decode(); return image; } catch { return null; }
 }
 
@@ -401,6 +410,12 @@ export type CityVariant = {
   dim?: boolean;
   /** three.js side (FrontSide 0, BackSide 1, DoubleSide 2). */
   side?: number;
+  /**
+   * The dark lining of an open shop bay (`canalhouseSurface: 'void'`): a backdrop. Near the camera its depth is pushed
+   * back along the view ray, so the live shop's room, which runs on behind the piers from bay to bay, draws over the
+   * lining's side walls; where no room stands the lining still closes the building.
+   */
+  lining?: boolean;
   /** Drawn without the depth fade (look/depthFade.ts): catalogue landmarks stay crisp at any distance. */
   noFade?: boolean;
   /** Facade chunks under the complementary dissolve (SWAP_SLOTS): `swapSlot` attribute, `citySwapUnder` / `cityUnder` uniforms. */
@@ -450,7 +465,7 @@ export type CityVariant = {
   grid?: WindowGridLook;
 };
 
-export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${variantDefines(v).CITY_SCAN === '' ? '|scan' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
+export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${variantDefines(v).CITY_SCAN === '' ? '|scan' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
 /** The reflective-glass variant applies to lit slot meshes only (the unlit path is the legacy layers' baked shade). */
 export const reflectOn = (v: CityVariant): boolean => !!v.reflect && v.lit && v.kind === 'slot';
 /** The record variant applies to lit facade chunks only (the unlit path has no derivative shade yet). */
@@ -470,6 +485,7 @@ const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gvie
 export function variantDefines(v: CityVariant): Record<string, string> {
   const d: Record<string, string> = { CITY_SLOT_COUNT: String(SLOT_LAYER_COUNT) };
   if (v.kind === 'slot') d.CITY_SLOT = '';
+  if (v.lining) d.CITY_LINING = '';
   if (v.swap) d.CITY_SWAP = '';
   if (v.cellDebug && v.kind === 'chunk') { d.CELL_TIER_PROBE = ''; d.CELL_DEBUG_RHO = ''; if (v.cellDebug === 'under') d.CELL_DEBUG_UNDER = ''; }
   if (v.windows && v.kind === 'chunk') { d.CELL_TIER_PROBE = ''; d.CITY_WINDOW_SDF = ''; }
@@ -489,6 +505,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     d.CITY_VARIANT_UNIFORMS = '';
     // `?scans=` (scannedSurfaces.ts): brick with relief on lit walls; a chunk needs the window table to know its brick.
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
+    // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
+    if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
     return { ...d, ...highlightDefines() };
   }
   if (v.kind === 'slot' && v.uv === 'box') d.CITY_BOX_UV = '';
@@ -509,7 +527,7 @@ export function cityGridUniforms(grid?: WindowGridLook): CityGridUniforms {
 }
 
 /** The program key of a variant: lit variants differ only in uniforms beyond their kind; side is a material parameter. */
-export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
+export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
@@ -667,6 +685,10 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifdef CITY_FOOT
+attribute float foot;
+varying float vFoot;
+#endif
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
 #endif
@@ -697,6 +719,9 @@ vHighlight = 1.0;
 vHighlight = 2.0;
 #endif
 vGrid = 0.0;
+#ifdef CITY_FOOT
+vFoot = foot;
+#endif
 #ifdef CITY_SLOT
   if (layer >= 128.0) {
     // Storefronts 2.0: direct atlas layer (ShopRoomAtlas / lettering) inside the shared slot program (0 extra programs).
@@ -739,8 +764,23 @@ vGrid = 0.0;
 ${SHOP_INTERIOR_VERTEX_BODY}`;
 
 /** Suppressed vertex (hidden = 1: a landmark replaces this facade) leaves the clip volume. */
+/** How far a bay's lining is pushed back near the camera (m): past the far end of a joined room. */
+const LINING_PUSH_M = 14;
+/** Between these distances (m) the push fades out: far off, the lining is the bay's own dark mouth again. */
+const LINING_NEAR_M = 60, LINING_FAR_M = 90;
+/** Only the depth moves: the point keeps its place on the screen. */
+const LINING_PUSH = /* glsl */ `
+#ifdef CITY_LINING
+{
+  vec3 lining = (modelViewMatrix * vec4(position, 1.0)).xyz;
+  float liningD = max(length(lining), 0.1);
+  vec4 liningClip = projectionMatrix * vec4(lining * (1.0 + ${glslFloat(LINING_PUSH_M)} * (1.0 - smoothstep(${glslFloat(LINING_NEAR_M)}, ${glslFloat(LINING_FAR_M)}, liningD)) / liningD), 1.0);
+  if (gl_Position.w > 0.0 && liningClip.w > 0.0) gl_Position.z = liningClip.z / liningClip.w * gl_Position.w;
+}
+#endif`;
 const VERTEX_HIDE = /* glsl */ `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
+${LINING_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`;
 
 const fragmentDecls = (windowSdf: string) => /* glsl */ `
@@ -763,6 +803,10 @@ varying vec3 vTint;
 varying vec3 vAccent;
 flat varying float vHighlight;
 varying float vFacDist;
+#ifdef CITY_FOOT
+varying float vFoot;
+float footK = 0.0;
+#endif
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
 #endif
@@ -838,7 +882,11 @@ scanWall(cityC, cityM.r * (1.0 - vGrid), abs(scanSlot - ${CELL_ORDINAL.brick.toF
 scanWall(cityC, cityM.r, texelFetch(windowTable, ivec2(0, int(vLayer + 0.5)), 0).z, ${glslFloat(PHOTO_WALL_CELL_MEAN / 255)});
 #endif
 #endif
+#ifdef CITY_FOOT
+if (vFoot > 0.5) footK = cityM.r * (1.0 - vGrid) * (1.0 - smoothstep(-0.006, 0.006, vFoot / ${glslFloat(FOOT_PER_M)} - ${glslFloat(FOOT_ZERO_M + FOOT_M)})) * (1.0 - smoothstep(${FOOT_FADE_M.map(glslFloat).join(', ')}, vFacDist));
+#endif
 cityG = cityGrain(cityC);
+${glassCutGlsl('cityM')}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
 }`;
 
@@ -1025,7 +1073,10 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
 }
 
 /** Attribute values used when a mesh does not carry the attribute (GLB meshes: no accent, never hidden). */
-const DEFAULT_ATTRIBUTES = { accent: [1, 1, 1, 1], hidden: [0], color: [1, 1, 1], uv: [0, 0], uv1: [0, 0], swapSlot: [0] };
+const DEFAULT_ATTRIBUTES = { accent: [1, 1, 1, 1], hidden: [0], color: [1, 1, 1], uv: [0, 0], uv1: [0, 0], swapSlot: [0], foot: [0] };
+
+/** What the foot multiplies brick by (linear): a good deal darker, a touch cooler. */
+const FOOT_TINT_GLSL = 'vec3(0.58, 0.55, 0.56)';
 
 /** Mark shared by every city-look material (and the recipe look's, so landmark disposal leaves them). */
 export const CITY_LOOK_SHARED = 'recipeLookShared';
@@ -1088,6 +1139,9 @@ diffuseColor.rgb *= HL_PAINT(vHighlight) ? ${HIGHLIGHT_LINEAR} * ${glslFloat(HIG
 diffuseColor.rgb *= 1.0 - cityGlassK;` : ''}
 #ifdef CITY_SCAN
 diffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, scanK);
+#endif
+#ifdef CITY_FOOT
+if (!(HL_PAINT(vHighlight))) diffuseColor.rgb *= mix(vec3(1.0), ${FOOT_TINT_GLSL}, footK);
 #endif`)
         // After three's own declarations: it reads vViewPosition.
         .replace('#include <lights_lambert_pars_fragment>', `#include <lights_lambert_pars_fragment>\n${SCAN_WALL_DECLS}`)
@@ -1319,7 +1373,7 @@ export function createCityLook(THREE: any, options: CityLookOptions = {}): CityL
         }
         if (found.inferred && found.slot === 'slate' && !found.source) levelFacesAsFlatRoof(THREE, root, o, geometry, found.tint, hints);
         const previous = o.material;
-        o.material = material({ lit, kind: 'slot', uv: hasUv ? 'uv' : 'box', side: previous.side, ...(found.glassFinish === 'reflective' && lit ? { reflect: true } : {}), ...(found.grid && found.windowGrid && WINDOW_GRID_CELLS.has(SLOT_CELL[found.slot]) ? { grid: found.grid } : {}) });
+        o.material = material({ lit, kind: 'slot', uv: hasUv ? 'uv' : 'box', side: previous.side, ...(previous.userData?.canalhouseSurface === 'void' && oneShopOn() ? { lining: true } : {}), ...(found.glassFinish === 'reflective' && lit ? { reflect: true } : {}), ...(found.grid && found.windowGrid && WINDOW_GRID_CELLS.has(SLOT_CELL[found.slot]) ? { grid: found.grid } : {}) });
         o.userData.citySlot = { slot: found.slot, tint: found.tint, ...(found.source ? { source: found.source } : {}), ...(found.glassFinish ? { glassFinish: found.glassFinish } : {}), inferred: found.inferred, from: previous.name, layer: slotLayerOf(found.slot, hints) };
         if (!previous.userData?.[CITY_LOOK_SHARED]) previous.dispose();
         changed++;

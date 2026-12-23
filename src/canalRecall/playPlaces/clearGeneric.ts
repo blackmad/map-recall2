@@ -20,10 +20,30 @@ const edgeDistance = (p: P, ring: readonly P[]): number => Math.min(...ring.map(
 /** A ring of a place in the ground's own metres. */
 const local = (place: (typeof PLAY_PLACES)[number], ring: readonly P[]): P[] => ring.map(q => toLocal(...offsetFrom(place.origin[0], place.origin[1], ...q)) as P);
 
+/** The wall lines of an extract cell without the stretches inside a place's `noWall` ring. */
+export function clearWalls<L extends { k: string; g: number[] }>(all: L[]): { lines: L[]; removed: number } {
+  const bare = PLAY_PLACES.flatMap(p => p.noWall ? [local(p, p.noWall)] : []);
+  let removed = 0;
+  const lines = all.flatMap(l => {
+    if (l.k !== 'wall') return [l];
+    const g = decodeLine(l.g), out = g.map(q => !bare.some(b => inside(q as unknown as P, b)));
+    if (out.every(Boolean)) return [l];
+    removed++;
+    // what is left of an open wall is the longest stretch outside; a closed outline just loses its corners inside
+    const closed = Math.hypot(g[0][0] - g[g.length - 1][0], g[0][1] - g[g.length - 1][1]) < 0.15;
+    let kept = g.filter((_, i) => out[i]);
+    if (closed) { if (kept.length < 3) return []; kept = [...kept.filter((q, i) => !i || q !== kept[0]), kept[0]]; }
+    else { let best: typeof g = [], run: typeof g = []; g.forEach((q, i) => { run = out[i] ? [...run, q] : []; if (run.length > best.length) best = run; }); if (best.length < 2) return []; kept = best; }
+    return [{ ...l, g: encodeLine(kept) }];
+  });
+  return { lines, removed };
+}
+
 export function clearGeneric(cell: ParksCell): { cell: ParksCell; points: number; lines: number; hedge: number } {
   const rings = PLAY_PLACES.map(p => local(p, p.outline));
-  const points = cell.points.filter(q => !PLAY.has(q.k) || !rings.some(r => inside([q.p[0] / 10, q.p[1] / 10], r)));
-  const lines = cell.lines.filter(l => l.k !== 'fence' || !rings.some(r => { const g = decodeLine(l.g); return g.length > 0 && g.every(q => edgeDistance(q as unknown as P, r) < 0.8); }));
+  const seats = PLAY_PLACES.flatMap(p => p.noBench ? [local(p, p.noBench)] : []);
+  const points = cell.points.filter(q => !(PLAY.has(q.k) ? rings : q.k === 'bench' ? seats : []).some(r => inside([q.p[0] / 10, q.p[1] / 10], r)));
+  const walls = clearWalls(cell.lines), lines = walls.lines.filter(l => l.k !== 'fence' || !rings.some(r => { const g = decodeLine(l.g); return g.length > 0 && g.every(q => edgeDistance(q as unknown as P, r) < 0.8); }));
   const bare = PLAY_PLACES.flatMap(p => p.noHedge ? [local(p, p.noHedge)] : []);
   let hedge = 0;
   const hedges = cell.hedges.map(h => h.map(r => {
@@ -31,5 +51,5 @@ export function clearGeneric(cell: ParksCell): { cell: ParksCell; points: number
     if (kept.length === g.length || kept.length < 4) return r;
     hedge += g.length - kept.length; return encodeLine(kept);
   }));
-  return { cell: !hedge && points.length === cell.points.length && lines.length === cell.lines.length ? cell : { ...cell, points, lines, hedges }, points: cell.points.length - points.length, lines: cell.lines.length - lines.length, hedge };
+  return { cell: !hedge && !walls.removed && points.length === cell.points.length && lines.length === cell.lines.length ? cell : { ...cell, points, lines, hedges }, points: cell.points.length - points.length, lines: walls.removed + walls.lines.length - lines.length, hedge };
 }

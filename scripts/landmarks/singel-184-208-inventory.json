@@ -56,9 +56,9 @@
       5.2,
       4.2
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001530_pano_0003_000412",
-     "how": "neck-gable kit: white claws, brick neck, triangle crown, hoist window and beam"
+     "how": "canal-gables.ts scrollNeckGable: brick neck between tall carved wings that roll up at the party lines, a window cut through it, hooded hoist beam, arched crown narrower than its cornice filled with a shell"
     },
     {
      "id": "s188-gable-stone",
@@ -107,9 +107,9 @@
       4.9,
       3.4
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001530_pano_0003_000412",
-     "how": "neck-gable kit with segment crown and a white block for the cartouche; chimney behind"
+     "how": "canal-gables.ts scrollNeckGable: scrolled wings, a window cut through the neck, hooded hoist beam, arched crown with a shell and a small palmette; chimney behind"
     },
     {
      "id": "s192-stoop",
@@ -181,7 +181,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002947_pano_0000_000234",
-     "how": "proud brick pilaster strips, stone console band with blocks at the axes, two-band cornice, hipped roof as a deep saddle via houseShells (the kit has no hip; the saddle shows a gable end on the Driekoningenstraat the photo does not have), two chimneys"
+     "how": "proud brick pilaster strips, stone console band with blocks at the axes, two-band cornice, roof hipped at the Driekoningenstraat end (HouseShell.hip), two chimneys"
     },
     {
      "id": "s-gang-plaque",

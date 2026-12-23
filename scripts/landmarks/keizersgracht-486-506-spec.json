@@ -1,0 +1,39 @@
+{
+ "id": "keizersgracht-486-506",
+ "name": "Keizersgracht 486-506",
+ "heightMetres": 17.8,
+ "galleryView": {
+  "yawDeg": 20,
+  "pitchDeg": 10
+ },
+ "bagYear": 1690,
+ "surveyedSource": "BAG pand 0363100012176403 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 10 panden",
+ "identity": {
+  "addresses": "panden 0363100012176403 Keizersgracht 506; 0363100012249716 Keizersgracht 504; 0363100012169295 Keizersgracht 502; 0363100012169240 Keizersgracht 500; 0363100012172152 Keizersgracht 498; 0363100012172151 Keizersgracht 494-496; 0363100012248229 Keizersgracht 492; 0363100012172154 Keizersgracht 490; 0363100012172153 Keizersgracht 488; 0363100012172155 Keizersgracht 486",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#75665b",
+  "pink": "#6d5049",
+  "bronze": "#3f3b3d",
+  "greyBrick": "#dcdedd",
+  "green": "#4d534d",
+  "ochre": "#b9b2a5",
+  "red": "#7a2f27",
+  "concrete": "#8d8a84",
+  "stone": "#e9e5da",
+  "frame": "#eeebe2",
+  "dark": "#24272a",
+  "slate": "#4a4c52",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Keizersgracht 486-506",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  134,
+  314
+ ]
+}

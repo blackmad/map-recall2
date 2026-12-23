@@ -30,7 +30,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_01650",
-     "how": "WHITE_BALCONIES: two boxBand tiers per storey instead of dark balconies"
+     "how": "whiteBalcony(): three solid steps and a glass balustrade strip, on every upper storey of the towers and between the double-height glazing of this one (kind tall)"
     },
     {
      "id": "roller-blinds",
@@ -68,19 +68,19 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00941",
-     "how": "front(): piers as the face between openings on a 7.05 m unit; loggia bays 0.7 m deep with mezzanine rail, slots 0.35 m deep"
+     "how": "piers(), groundFill(): real piers from the pavement to the roof; under the band a dark front with windows and glazed doors, an open loggia with a bar rail over it"
     },
     {
      "id": "white-band",
      "kind": "other",
-     "where": "continuous white concrete band over the base at 6.65-7.55 m",
+     "where": "continuous white concrete band over the base at 6.4-7.3 m",
      "approxSizeM": [
       27,
       0.9
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00941",
-     "how": "longBand 15 cm proud in stone"
+     "how": "bandRun(): two steps 12 and 22 cm proud at 6.4-7.3 m, stepping back with the low parts, mitred at the corners"
     },
     {
      "id": "first-floor-slabs",
@@ -92,7 +92,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00941",
-     "how": "two boxBand tiers, 1.45 and 1.25 m out"
+     "how": "whiteBalcony() at the band under every wide bay"
     },
     {
      "id": "balcony-stacks",
@@ -104,7 +104,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00941",
-     "how": "balcony() dark slab, bars every 0.3 m, sides railed"
+     "how": "towers: white stepped balconies; low parts: darkBalcony(), steel slab and bar rail; both before open loggias"
     },
     {
      "id": "narrow-windows",
@@ -114,9 +114,9 @@
       1,
       2.4
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00941",
-     "how": "one set-in opening per storey with a glazing bar at 0.6 m in place of the separate dark panel"
+     "how": "windowStrip(): pairs of windows joined by a dark panel between proud piers, brick between the pairs, a guard bar low in each window"
     },
     {
      "id": "zinc-mansard",
@@ -126,9 +126,9 @@
       27,
       4
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00941",
-     "how": "the 3DBAG LoD2.2 mansard planes in zinc grey; dormers and terraces not cut"
+     "how": "mansard(): standing-seam zinc over the low parts with roof windows and cut-in terraces"
     }
    ]
   },
@@ -151,7 +151,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_00954",
-     "how": "front() as w02-30"
+     "how": "F3, sections 4 and 5"
     }
    ]
   },
@@ -174,7 +174,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002933_pano_0009_000180",
-     "how": "WHITE_BALCONIES as w01-210"
+     "how": "F4, the white balconies of its towers"
     }
    ]
   },
@@ -219,7 +219,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_04-38-42_01717",
-     "how": "the corners take the regular unit: straight white first-floor slabs and dark balcony stacks; the curve is not drawn"
+     "how": "the panoramas show square corner piers with straight balconies either side; the first survey read them as rounded"
     }
    ]
   },
@@ -394,9 +394,9 @@
       8,
       6.6
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-06-19_04-38-42_01278",
-     "how": "the gateway is cut 4 m deep and 6.25 m high, dark inside; the notch walls take the inferred window grid"
+     "how": "F3 base openings COLONNADE and colonnade(): five openings between free piers, steps and ramp up to the court, glazed flanks, inner columns, the stone portal of the old home behind"
     }
    ]
   },

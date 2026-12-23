@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aspect, auditCell } from './groundAudit.ts';
+import { aspect, auditCell, STREET_OVER_TOP_M } from './groundAudit.ts';
+import { COVERED_DEEP_M } from './decks.ts';
+import { SIDEWALK_TOP } from './roadSurfaces.ts';
 import { buildCell, type BuiltCell, type PackedMesh } from './groundCell.ts';
 import { encodeLine } from './parks.ts';
 
@@ -48,6 +50,11 @@ test('a street just over a deck top hides it, with the land under that street; o
   assert.ok(run({ land: quad(0, 0, 20, 20, 0.1), deckTop: quad(0, 0, 20, 20, 0) }).pokeM2 > 390);
 });
 
+test('a pavement on a deck is over the hidden top, not torn (Hoogoorddreef 3_-7: 320 m2 counted at 0.26 m)', () => {
+  const over = SIDEWALK_TOP + COVERED_DEEP_M;
+  assert.ok(over < STREET_OVER_TOP_M && STREET_OVER_TOP_M - over < 0.02, `${over} m drawn, ${STREET_OVER_TOP_M} m allowed`);
+  assert.equal(run({ paving: quad(0, 0, 20, 20, over), deckTop: quad(0, 0, 20, 20, 0) }).pokeM2, 0);
+});
 test('open ground on a curved bank culls land across adjacent polygons and stays clear of z-fighting', () => {
   const relief = (x: number, y: number) => 2 * Math.exp(-((y - 15) ** 2) / 30) + 0.02 * Math.sin(x / 5);
   const built = buildCell({

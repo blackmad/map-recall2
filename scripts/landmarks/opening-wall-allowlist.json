@@ -1,20 +1,17 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
-   "outside": 19
+   "outside": 17
   },
   "afrikahuis": {
    "poke": 17,
-   "outside": 13
+   "outside": 12
   },
   "agnietenkapel": {
    "poke": 1,
    "outside": 2
-  },
-  "allard-pierson": {
-   "outside": 1
   },
   "american-hotel": {
    "poke": 3,
@@ -27,7 +24,7 @@
   },
   "amstel-hotel": {
    "poke": 14,
-   "outside": 59
+   "outside": 58
   },
   "amstelkerk": {
    "float": 2
@@ -57,7 +54,7 @@
   },
   "aron-schuster-synagoge": {
    "poke": 5,
-   "outside": 36
+   "outside": 34
   },
   "artis-aquarium": {
    "outside": 2
@@ -65,11 +62,7 @@
   "artis-entrance": {
    "poke": 3
   },
-  "artis-library": {
-   "poke": 13
-  },
   "athenaeum": {
-   "float": 9,
    "poke": 1,
    "outside": 17
   },
@@ -86,10 +79,10 @@
    "outside": 1
   },
   "beta-boulders": {
-   "outside": 3
+   "outside": 1
   },
   "booking-hq": {
-   "poke": 3
+   "poke": 1
   },
   "boomkerk": {
    "poke": 1,
@@ -114,17 +107,17 @@
   },
   "chassekerk": {
    "poke": 5,
-   "outside": 4
+   "outside": 2
   },
   "christ-church-groenburgwal": {
    "outside": 1
   },
   "cinecenter": {
    "poke": 4,
-   "outside": 10
+   "outside": 8
   },
   "club-panama": {
-   "poke": 2
+   "poke": 1
   },
   "collectie-six": {
    "poke": 21,
@@ -135,8 +128,8 @@
    "outside": 19
   },
   "concertgebouw": {
-   "poke": 11,
-   "outside": 4
+   "poke": 10,
+   "outside": 3
   },
   "conservatorium": {
    "poke": 6,
@@ -144,14 +137,11 @@
   },
   "coymanshuis": {
    "poke": 1,
-   "outside": 3
+   "outside": 1
   },
   "dageraad": {
    "float": 2,
    "outside": 27
-  },
-  "de-bazel": {
-   "poke": 55
   },
   "de-bijenkorf": {
    "poke": 7,
@@ -163,15 +153,11 @@
   "de-hallen": {
    "poke": 1
   },
-  "de-krakeling": {
-   "outside": 1
-  },
   "de-nederlandsche-bank": {
    "outside": 2
   },
   "de-piramides": {
-   "poke": 8,
-   "outside": 15
+   "poke": 6
   },
   "de-wester": {
    "float": 9,
@@ -179,10 +165,7 @@
    "outside": 2
   },
   "delamar": {
-   "outside": 55
-  },
-  "dutch-resistance-museum": {
-   "outside": 3
+   "outside": 51
   },
   "electric-ladyland": {
    "float": 4,
@@ -195,24 +178,24 @@
   },
   "faralda-crane-hotel": {
    "poke": 5,
-   "outside": 44
+   "outside": 20
   },
   "fatih-moskee": {
-   "outside": 8
+   "outside": 7
   },
   "fire-station-anton": {
    "poke": 1,
-   "outside": 13
+   "outside": 8
   },
   "fire-station-dirk": {
    "poke": 5,
-   "outside": 16
+   "outside": 13
   },
   "fire-station-driemond": {
    "outside": 3
   },
   "fire-station-hendrik": {
-   "outside": 39
+   "outside": 35
   },
   "fire-station-ijsbrand": {
    "float": 3,
@@ -225,7 +208,7 @@
    "outside": 32
   },
   "fire-station-osdorp": {
-   "outside": 45
+   "outside": 19
   },
   "fire-station-pieter": {
    "float": 9,
@@ -244,11 +227,10 @@
    "outside": 1
   },
   "fire-station-willem": {
-   "outside": 15
+   "outside": 11
   },
   "fire-station-zebra": {
    "float": 1,
-   "poke": 1,
    "outside": 3
   },
   "foam": {
@@ -260,7 +242,6 @@
    "outside": 9
   },
   "gashouder": {
-   "float": 9,
    "poke": 2,
    "outside": 3
   },
@@ -277,8 +258,7 @@
    "outside": 10
   },
   "groote-museum": {
-   "float": 5,
-   "poke": 2
+   "float": 5
   },
   "haarlemmermeerstation": {
    "float": 4,
@@ -288,25 +268,22 @@
   "haarlemmerpoort": {
    "outside": 1
   },
-  "haarlemmerweg-333": {
-   "poke": 3
-  },
   "hannekes-boom": {
    "poke": 6,
-   "outside": 7
+   "outside": 3
   },
   "haparandaweg-2-4": {
-   "poke": 35,
+   "poke": 17,
    "outside": 16
   },
   "haparandaweg-57": {
    "poke": 1
   },
   "haparandaweg-788-868": {
-   "outside": 2
+   "outside": 1
   },
   "haparandaweg-8-338": {
-   "outside": 81
+   "outside": 71
   },
   "haparandaweg-870-900": {
    "poke": 13,
@@ -329,10 +306,9 @@
   },
   "het-schip": {
    "poke": 3,
-   "outside": 43
+   "outside": 40
   },
   "het-veem": {
-   "float": 1,
    "poke": 20
   },
   "hilton-amsterdam": {
@@ -350,18 +326,15 @@
   },
   "hortus-greenhouses": {
    "poke": 1,
-   "outside": 10
+   "outside": 8
   },
   "hotel-de-l-europe": {
    "poke": 2,
-   "outside": 57
+   "outside": 56
   },
   "hotel-jakarta": {
-   "poke": 14,
+   "poke": 1,
    "outside": 15
-  },
-  "huis-bartolotti": {
-   "outside": 2
   },
   "huis-de-pinto": {
    "poke": 3,
@@ -374,11 +347,8 @@
    "outside": 4
   },
   "huize-lydia": {
-   "poke": 20,
+   "poke": 17,
    "outside": 5
-  },
-  "hva-rhijnspoorplein-2": {
-   "poke": 11
   },
   "idfa-pavilion": {
    "outside": 12
@@ -388,7 +358,7 @@
    "outside": 18
   },
   "ing-house": {
-   "outside": 14
+   "outside": 12
   },
   "jeruzalemkerk": {
    "poke": 1,
@@ -397,9 +367,6 @@
   "jewish-museum": {
    "poke": 8,
    "outside": 10
-  },
-  "jodenbreestraat-11": {
-   "poke": 27
   },
   "kattenkabinet": {
    "outside": 14
@@ -439,11 +406,8 @@
    "poke": 6,
    "outside": 2
   },
-  "machinegebouw": {
-   "outside": 8
-  },
   "madame-tussauds": {
-   "outside": 4
+   "outside": 3
   },
   "max-euwe-centrum": {
    "outside": 20
@@ -451,13 +415,9 @@
   "mediamatic": {
    "float": 2,
    "poke": 16,
-   "outside": 11
+   "outside": 9
   },
   "meerpadkerk": {
-   "outside": 1
-  },
-  "melkweg": {
-   "float": 2,
    "outside": 1
   },
   "mercatorplein-noordtoren": {
@@ -467,17 +427,11 @@
    "outside": 2
   },
   "micropia-ledenlokalen": {
-   "float": 2,
    "poke": 12
   },
   "midwest": {
    "float": 12,
    "poke": 2
-  },
-  "moco-museum": {
-   "float": 6,
-   "poke": 14,
-   "outside": 9
   },
   "mondriaan-tower": {
    "poke": 6
@@ -488,9 +442,6 @@
   "montelbaanstoren-amsterdam": {
    "poke": 7,
    "outside": 3
-  },
-  "motorkade-1": {
-   "outside": 1
   },
   "mountain-network": {
    "outside": 32
@@ -516,35 +467,27 @@
    "poke": 1
   },
   "naco-house": {
-   "outside": 33
+   "outside": 32
   },
   "nassaukerk": {
    "poke": 1
   },
   "national-holocaust-museum": {
-   "float": 20,
-   "poke": 1
+   "float": 20
   },
   "national-monument-on-the-dam": {
    "poke": 1
   },
   "ndsm-container-arch": {
    "poke": 1,
-   "outside": 102
+   "outside": 8
   },
   "ndsm-warehouse-complex": {
-   "outside": 3
+   "outside": 1
   },
   "nemo": {
    "float": 8,
-   "poke": 10,
-   "outside": 1
-  },
-  "nieuw-dakota": {
-   "outside": 1
-  },
-  "nieuwe-kerk": {
-   "poke": 3
+   "poke": 10
   },
   "nieuwendammerkerk": {
    "poke": 3
@@ -559,7 +502,7 @@
   },
   "oba-oosterdok": {
    "poke": 4,
-   "outside": 17
+   "outside": 13
   },
   "obrechtkerk": {
    "outside": 10
@@ -573,7 +516,7 @@
   },
   "ons-lieve-heer-op-solder": {
    "poke": 1,
-   "outside": 3
+   "outside": 1
   },
   "oost-indisch-huis": {
    "outside": 3
@@ -585,8 +528,7 @@
    "poke": 5
   },
   "oosterparkkerk": {
-   "poke": 1,
-   "outside": 1
+   "poke": 1
   },
   "orgelpark": {
    "float": 2,
@@ -600,10 +542,6 @@
    "poke": 3,
    "outside": 9
   },
-  "oude-lutherse-kerk": {
-   "float": 2,
-   "outside": 4
-  },
   "oudemanhuispoort": {
    "outside": 1
   },
@@ -615,7 +553,7 @@
    "poke": 12
   },
   "pathe-city": {
-   "float": 5
+   "float": 3
   },
   "pathe-de-munt": {
    "poke": 5
@@ -624,7 +562,7 @@
    "outside": 4
   },
   "petruskerk": {
-   "poke": 2
+   "poke": 1
   },
   "pianola-museum": {
    "outside": 2
@@ -638,15 +576,15 @@
   },
   "portuguese-synagogue": {
    "poke": 1,
-   "outside": 3
+   "outside": 1
   },
   "posthoornkerk": {
    "poke": 1,
    "outside": 14
   },
   "pulitzer-amsterdam": {
-   "poke": 6,
-   "outside": 28
+   "poke": 5,
+   "outside": 23
   },
   "rem-eiland": {
    "float": 1,
@@ -666,9 +604,6 @@
   "rode-hoed": {
    "outside": 1
   },
-  "roeterseiland-rec-a": {
-   "outside": 2
-  },
   "ronde-lutherse-kerk": {
    "poke": 4,
    "outside": 2
@@ -676,10 +611,10 @@
   "royal-theater-carre": {
    "float": 7,
    "poke": 1,
-   "outside": 8
+   "outside": 1
   },
   "scheepvaarthuis": {
-   "outside": 87
+   "outside": 85
   },
   "scheepvaartmuseum": {
    "outside": 11
@@ -691,13 +626,10 @@
   "schreierstoren": {
    "float": 12,
    "poke": 2,
-   "outside": 7
+   "outside": 6
   },
   "sea-palace": {
    "outside": 16
-  },
-  "sexmuseum-venustempel": {
-   "outside": 1
   },
   "shell-technology-centre": {
    "poke": 8,
@@ -705,7 +637,7 @@
   },
   "singelkerk": {
    "float": 6,
-   "outside": 11
+   "outside": 8
   },
   "sint-jorishof": {
    "poke": 220,
@@ -721,7 +653,7 @@
    "outside": 1
   },
   "social-history": {
-   "float": 25,
+   "float": 20,
    "poke": 3,
    "outside": 9
   },
@@ -733,9 +665,9 @@
    "outside": 1
   },
   "studiok": {
-   "float": 5,
+   "float": 3,
    "poke": 5,
-   "outside": 4
+   "outside": 2
   },
   "symphony": {
    "poke": 31,
@@ -747,7 +679,7 @@
   },
   "this-is-holland": {
    "poke": 1,
-   "outside": 42
+   "outside": 40
   },
   "thomaskerk": {
    "poke": 1,
@@ -770,21 +702,15 @@
    "float": 1
   },
   "valley": {
-   "poke": 23,
+   "poke": 22,
    "outside": 54
-  },
-  "van-gendt-hallen": {
-   "outside": 1
-  },
-  "van-gogh-museum": {
-   "float": 7
   },
   "victoria-hotel": {
    "poke": 8,
    "outside": 9
   },
   "vinoly": {
-   "outside": 46
+   "outside": 45
   },
   "voc-kade-600": {
    "poke": 21
@@ -820,7 +746,7 @@
   },
   "wereldmuseum-amsterdam": {
    "poke": 15,
-   "outside": 129
+   "outside": 127
   },
   "west-india-house": {
    "outside": 1
@@ -843,15 +769,11 @@
    "outside": 2
   },
   "wtc-amsterdam": {
-   "poke": 36,
-   "outside": 2
-  },
-  "zeeburgerdijk-59-109": {
-   "outside": 3
+   "poke": 36
   },
   "zevenlandenhuizen": {
-   "poke": 12,
-   "outside": 23
+   "poke": 11,
+   "outside": 22
   },
   "zuiderkerk": {
    "poke": 4,

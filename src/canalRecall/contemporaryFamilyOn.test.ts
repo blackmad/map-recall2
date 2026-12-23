@@ -9,7 +9,8 @@ const { PROCEDURAL_RECIPE_LAYER_OFFSET } = await import('./streetFacadeRendering
 const { lookAtlasLayers } = await import('./look/paintLookAtlas.js');
 const { createCanvas } = await import('@napi-rs/canvas');
 const { createHash } = await import('node:crypto');
-const { BAND_PRESET_INDEX, TALL_PRESET_INDEX, contemporaryLookFor, ownContemporaryWall } = await import('./contemporaryFamily.js');
+const { BAND_PRESET_INDEX, TALL_PRESET_INDEX, contemporaryLookFor, greenBrick, ownContemporaryWall } = await import('./contemporaryFamily.js');
+const { BRICK_MIN_CHROMA, chromaOf } = await import('./modernFacades.js');
 const { buildFeatureChunk, meshBuildingFor, withSetbackCrown } = await import('./threeBuildingFeatures.js');
 const { lightnessOfHex } = { lightnessOfHex: (hex: string) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); const y = 0.2126 * r + 0.7152 * g + 0.0722 * b; return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y; } };
 
@@ -123,4 +124,14 @@ test('on: a pand with its own measured front draws it, not the area draw (round 
   assert.ok(lightnessOfHex(z.wall) < 40);
   // Unmeasured ids still draw from their area.
   assert.equal(contemporaryLookFor({ id: ids[0], year: 2018, heightM: 20, use: 'housing', at: HOUTHAVEN })!.wallSource, 'area');
+});
+
+test('no unmeasured building draws a green brick; away from the new districts it draws a brick of the period', () => {
+  const at = { pooled: [4.8048, 52.3639], IJburg: [4.99, 52.356] } as const;
+  for (const [where, point] of Object.entries(at)) for (let i = 0; i < 400; i++) {
+    const look = contemporaryLookFor({ id: `NL.IMBAG.Pand.99999999${String(i).padStart(8, '0')}`, year: 2009, heightM: 20, use: 'housing', at: point })!;
+    if (look.painted) continue;
+    assert.equal(greenBrick(`b${look.wall.slice(1)}`), false, `${where} ${look.wall}`);
+    if (where === 'pooled') assert.ok(chromaOf(look.wall) >= BRICK_MIN_CHROMA, `${look.wall} is grey`);
+  }
 });
