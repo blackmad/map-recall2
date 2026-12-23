@@ -1,7 +1,7 @@
 {
-  "toolchain": "29fbe01d2c2f9d75901e2f3070a21374134a4ed70c432fcdd6f95b3d48c4a1c3",
+  "toolchain": "5f3f229d07d13e72438d48d7dbe75033c50c7650fe0cbcc25a9e2b19665e723e",
   "models": {
-    "abn-amro-hoofdkantoor": "7e413f6946ef2eee6650d39889e5b994d052a3b4076096db1103dfaad599f592",
+    "abn-amro-hoofdkantoor": "1df82060bdf4c81606940acab1a3298511ae610092ca17c4ba9d2e83a0232848",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
     "academie-van-bouwkunst": "64c47223da2e4cd39d54affdde33bcb9bbd8976371dd57f01a66471915b0916a",
     "adam-tower": "cf5cbace1bcc83d8463ea83b0f3479ebd4bbdf2825873d5b915c34fa24a9bb0d",
@@ -93,7 +93,7 @@
     "brand-bij-ca": "1d3c7715964da9a3e7ba1021f3b7b556a87329ca9e1ebaee1001751c06a955e7",
     "brede-school-kinkerbuurt": "42d9a21a9c1a3a9fe49b41caa0b39aa64a28f2a8ca116f3ace890c56bd67e49d",
     "brediusbad": "3a6ddabee8ba98dab99e040838f69b28562cf3b43f180706b4d347108cec20b7",
-    "breitner-tower": "df3aa07aaffe773aab9d5ed428f90591053e06b1f713a35293abd5ce4e04da0a",
+    "breitner-tower": "bbcbb95f67e8cd9748f653bbab60cc8e0aa2c3613e231d58f0590dc165d68b38",
     "broekmans-koningsplein": "514a9e0189261d34c9adcdfa99cfcc04d0f6b2e5f42f9ce91fde4f4cf981f100",
     "brouwerij-het-ij": "35c2395035b6bc81d1abbb6526218bd187882ab8584d0b0d483a9209e7e40f49",
     "brouwersgracht-122-134": "6cd03fd1bf243e36519d3accb1cf04c453d0eac011d5becd902cff681b99ab37",
@@ -902,7 +902,7 @@
     "transvaal-kraaipan-noord": "8690dbd752a2dfef0bf8c8402d05495b193c85b414791934e1729ed373b39792",
     "treehouse-ndsm": "feac7b21723ad47d6d24d411ad994e0ecc88bce39ef0f6486a5f19507f97dc17",
     "trippenhuis": "d6f1cad7a42812946d4813c0e1896f87d8d9640976fe189d012594ffb5da870a",
-    "tropenmuseum": "3886647470b9eb6ddea41290257eed43bbb1277f8bcff419d18aeb43b176da29",
+    "tropenmuseum": "d1dba3dfc4e4b1b618b31ac958cf9c80588daf54f406f4b0e3283137eb2e55af",
     "tugelahuis-tugelaweg": "e1967fcb8d53beb4e01995e673169f18d555cf0aede9fc3c4c569991a0e25932",
     "tuschinski": "b97c40c78a7859da4912f992b329629ccb583985256c490622d713494f7d5a43",
     "tweede-atjehstraat-2": "8d2c33b44cd12b7fb94da26297e0ab6f85ce8d94474e8170566d29f12b9070fa",

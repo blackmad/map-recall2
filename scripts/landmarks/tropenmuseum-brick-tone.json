@@ -703,8 +703,8 @@
   }
  ],
  "inUse": {
-  "brick": "#9c8072",
+  "brick": "#8c6f56",
   "since": "2026-12-23",
-  "why": "Halfway between the pooled measurement above (#a28382, which looked pink beside the street photos) and the earlier #a2856c. The Oosterpark side in TMX7316010203-002468_pano_0001_000381 to _000389 (23 March 2022) reads yellow-brown: about rgb(178,144,103) in sun and rgb(86,82,72) in shade. Chosen by eye, not measured."
+  "why": "The pooled measurement above (#a28382) came out pink in the game (rgb 193,153,143 on a sunlit wall). The street photos TMX7316010203-002468_pano_0001_000381 to _000389 (23 March 2022) show yellow-brown brick: about rgb(178,144,103) in low sun and rgb(86,82,72) in shade. This value is set so that a sunlit wall in the game lands near the first. Chosen by eye beside those photos."
  }
 }

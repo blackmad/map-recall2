@@ -2021,15 +2021,15 @@
   }
  },
  "breitner-tower": {
-  "sourceHash": "ea3559a9f8713034",
+  "sourceHash": "0714d8cf75cf7f37",
   "buildVersion": 2,
-  "bytes": 31292,
-  "triangles": 1356,
+  "bytes": 35512,
+  "triangles": 1538,
   "lod2": {
-   "sourceHash": "ea3559a9f8713034",
+   "sourceHash": "0714d8cf75cf7f37",
    "buildVersion": 6,
-   "bytes": 21608,
-   "triangles": 1044
+   "bytes": 24484,
+   "triangles": 1182
   }
  },
  "mondriaan-tower": {
@@ -4443,17 +4443,17 @@
   }
  },
  "tropenmuseum": {
-  "sourceHash": "cf3b479236b4cdc8",
+  "sourceHash": "edb5bfda50f56a70",
   "buildVersion": 2,
-  "bytes": 223016,
-  "triangles": 14407,
-  "lod1SourceHash": "cf3b479236b4cdc8",
+  "bytes": 222992,
+  "triangles": 14406,
+  "lod1SourceHash": "1deacea18e3c9763",
   "lod2": {
-   "sourceHash": "cf3b479236b4cdc8",
+   "sourceHash": "edb5bfda50f56a70",
    "buildVersion": 6,
-   "bytes": 34740,
+   "bytes": 34744,
    "triangles": 1498,
-   "lod1SourceHash": "cf3b479236b4cdc8"
+   "lod1SourceHash": "1deacea18e3c9763"
   }
  },
  "roeterseiland-rec-a": {
@@ -4836,17 +4836,17 @@
   }
  },
  "abn-amro-hoofdkantoor": {
-  "sourceHash": "01635baa2d5a7aff",
+  "sourceHash": "03a49389bf1b583c",
   "buildVersion": 2,
-  "bytes": 97652,
-  "triangles": 5912,
-  "lod1SourceHash": "7b6acc763b830ad7",
+  "bytes": 99396,
+  "triangles": 6026,
+  "lod1SourceHash": "0669ad9b3797d5e9",
   "lod2": {
-   "sourceHash": "01635baa2d5a7aff",
+   "sourceHash": "03a49389bf1b583c",
    "buildVersion": 6,
-   "bytes": 29512,
-   "triangles": 1498,
-   "lod1SourceHash": "7b6acc763b830ad7"
+   "bytes": 29704,
+   "triangles": 1496,
+   "lod1SourceHash": "0669ad9b3797d5e9"
   }
  },
  "wolkenkrabber": {

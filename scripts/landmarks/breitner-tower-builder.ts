@@ -9,12 +9,12 @@ import type {Pt} from './monument-front-kit';
  * ends in a curve. White floor edges run round dark glass; the east slab stands on round columns and has a loggia cut out of its top.
  *
  * Plan from the BAG outline and the national height survey (AHN). Floors, loggia, frames and columns read off flat pictures made from Gemeente
- * Amsterdam panoramas recording_2025-06-20_12-01-53_01682 (east), _01828 (west) and views _01670, _01701 (20 June 2025, CC BY 4.0). Guessed: the
- * north side, of which only the foot could be seen, and the depth of the loggia.
+ * Amsterdam panoramas recording_2025-06-20_12-01-53_01682 (east), _01828 (west) and views _01670, _01701 (20 June 2025, CC BY 4.0). The north side
+ * is read off _01750 to _01756 (same day). Guessed: the depth of the loggia.
  *
  * Model axes: +x is compass 69.7 degrees, +z compass 159.7. Heights are above the pavement.
  */
-const EDGE: Col = 'white', GLASS: Col = 'glass', PANEL: Col = 'stone', BAR: Col = 'bronze', DARK: Col = 'dark', ROOF: Col = 'slate';
+const EDGE: Col = 'white', GLASS: Col = 'glass', PANEL: Col = 'stone', BAR: Col = 'bronze', DARK: Col = 'dark', WALL: Col = 'concrete', ROOF: Col = 'slate';
 const STEP = 3.56, BAND = 0.55;
 
 const storeys = (b: BuildingTools, ring: Pt[], y0: number, y1: number, bands: number[], skip?: StoreyOptions['skip'], band = BAND) => kitStoreys(b, ring, y0, y1, bands, {skip, band, glass: GLASS, edge: EDGE, bar: BAR});
@@ -53,7 +53,8 @@ function middle(b: BuildingTools) {
   // west side: a long window bay and rows of small windows above the lower slab
   slabOf(b, round(x0 - 1.4, x0 + 1, 20.9, 45, 1.1), 85.4, 86.3, EDGE); slabOf(b, round(x0 - 1.3, x0 + 1, 21, 44.9, 1.0), 86.3, 88.2, GLASS); slabOf(b, round(x0 - 1.4, x0 + 1, 20.9, 45, 1.1), 88.2, 89.0, EDGE);
   for (const y of [79.3, 75.7, 72.2, 68.6, 65.1]) for (const [z, w, h] of [[23.4, 4.2, 1.5], [33.7, 0.6, 2.3], [49.9, 1.4, 1.5]]) b.box(x0, y, z, 0.12, h, w, GLASS);
-  slabOf(b, rect(-6, -1.8, 8.4, 20.5), 0, 62.6, PANEL); for (const y of seen.filter(v => v > 14 && v < 60)) b.box(-3.9, y + 0.9, 8.4, 2.4, 1.6, 0.12, GLASS);
+  // the stair core on the north side: banded glass round a curved nose, standing on the link
+  storeys(b, round(-6, -1.7, 8.4, 21, 1.6), 13.6, 62, levels(13.6, 62), (_x, z) => z > 20.3); slabOf(b, round(-6.1, -1.6, 8.3, 20.9, 1.7), 62, 62.6, EDGE);
 }
 
 /** The west slab with its round corners, an open floor at the top and a frame over the terrace. */
@@ -69,10 +70,17 @@ function west(b: BuildingTools) {
 function wing(b: BuildingTools) {
   const ring: Pt[] = [[9.2, 9], [9.2, -29.6], [8.2, -31.4], [5.9, -31.5], [5.8, -34], [1.7, -34.2], [1.1, -40.7], [-0.4, -45.7], [-3.4, -51.2], [-6.5, -55.1], [-9, -57.4], [-10.6, -57.1], [-11.5, -55.5], [-11.5, -50.5], [-13.1, -50.4], [-13.1, -25.5], [-11.2, -25.4], [-11.2, -15.8], [-13.1, -15.7], [-13, 9.6], [-6, 9.6]];
   slabOf(b, offset(ring, -0.9), 0, 4.5, DARK); storeys(b, ring, 4.5, 13.8, [4.5, 8.05, 11.6], undefined, 0.75); slabOf(b, offset(ring, 0.18), 13.8, 14.8, EDGE); slabOf(b, offset(ring, -0.4), 14.8, 14.9, ROOF);
-  for (const [x, z] of [[8.7, 6], [8.7, -1], [8.7, -8], [8.7, -15], [8.7, -22], [8.5, -28.6], [1.2, -36.4], [-0.4, -43.6], [-3.9, -50.2], [-8.6, -56.1], [-12.5, -48], [-12.5, -41], [-12.5, -34], [-12.5, -27], [-12.5, -13], [-12.5, -6], [-12.5, 1], [-12.5, 8]]) b.add(new T.CylinderGeometry(0.33, 0.33, 4.5, 10), EDGE, x, 2.25, z);
-  // porch on the square and the link to the tower
-  b.box(10.7, 4.6, -3.2, 2.7, 0.6, 24.4, EDGE); for (const z of [-15, -9, -3, 3, 8.6]) b.add(new T.CylinderGeometry(0.2, 0.2, 4.6, 8), BAR, 11.7, 2.3, z);
-  storeys(b, rect(-1.8, 8.6, 9.1, 20.5), 4.6, 12.3, [4.6, 8.15, 11.6], (x, z) => x < 8.5 && z > 9.2, 0.75); b.box(3.4, 0, 14.8, 9.4, 4.6, 11.3, DARK);
+  for (const [x, z] of [[1.2, -36.4], [-0.4, -43.6], [-3.9, -50.2], [-8.6, -56.1], [-12.5, -48], [-12.5, -41], [-12.5, -34], [-12.5, -27], [-12.5, -13], [-12.5, -6], [-12.5, 1], [-12.5, 8]]) b.add(new T.CylinderGeometry(0.33, 0.33, 4.5, 10), EDGE, x, 2.25, z);
+  // foot of the east side: pale stone with two dark doorways
+  b.box(8.2, 0, -10, 0.6, 4.5, 38, WALL);
+  for (const [z0, z1] of [[-11.2, -3], [-19.4, -15.8]]) b.box(8.5, 0, (z0 + z1) / 2, 0.12, z1 - z0 > 5 ? 3.9 : 2.9, z1 - z0, DARK);
+  // the tall glass hall hung on the front, one pane from floor to roof with a rail halfway
+  slabOf(b, rect(8.6, 12, -15.3, 8.9), 5.4, 13.5, GLASS); slabOf(b, rect(8.6, 12.14, -15.44, 9.04), 4.5, 5.4, EDGE); slabOf(b, rect(8.6, 12.14, -15.44, 9.04), 13.5, 13.95, EDGE);
+  for (const y of [8.9, 9.9]) slabOf(b, rect(8.6, 12.06, -15.36, 8.96), y, y + 0.08, BAR); for (let z = -13.3; z < 8.5; z += 2.02) b.box(12, 5.4, z, 0.14, 8.1, 0.08, BAR);
+  // the link to the tower: a stone front with one window over a glass strip, and a banded glass bay
+  b.box(2.3, 0, 14.8, 7.4, 4.9, 11.3, DARK); b.box(2.3, 4.9, 16.7, 8.2, 11.8, 7.6, WALL); b.box(2.3, 4.9, 16.7, 8.34, 0.8, 7.6, EDGE); b.box(6.4, 5.7, 16.7, 0.16, 2.5, 7.4, GLASS);
+  b.box(6.4, 10, 15.9, 0.16, 1.8, 6, EDGE); b.box(6.46, 10.2, 14.5, 0.16, 1.4, 2.7, GLASS);
+  storeys(b, rect(-1.8, 6.4, 9.1, 12.9), 4.9, 16, [4.9, 10.2, 15.4], (x, z) => x < 6.3 && z > 9.2, 0.6); for (const y of [7.3, 8.6, 9.6, 12.1, 13.4, 14.6]) b.box(6.42, y, 11, 0.16, 0.1, 3.7, BAR); slabOf(b, rect(-1.8, 6.5, 9, 12.9), 16, 16.7, EDGE);
   for (const [x, z] of [[-6, -38], [-7, -8], [2, -4], [2, -26]]) b.box(x, 14.8, z, 2.2, 1.5, 2.2, PANEL);
 }
 

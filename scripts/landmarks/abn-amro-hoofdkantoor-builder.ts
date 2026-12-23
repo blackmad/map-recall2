@@ -63,9 +63,9 @@ function mainTower(b: BuildingTools) {
   grid(b, east, 0, 15.7, 0, cut, [...FOOT, ...rows(1, 21)], cols(5, 3.7, 3), 2.8, stone); panel(b, east, 0, 6.2, cut, top, R, GRANITE);
   grid(b, north, 0, 17.4, 0, cut, [...FOOT, ...rows(1, 21)], cols(3.6, 3.7, 4), 2.8, {...stone, trimLeft: T0}); panel(b, north, 13.4, x1 - x0 - T0, cut, top, R, GRANITE);
   block(b, x0 + 1, -28, z0 + 1, z1 - 1, top, top + 0.06, ROOF);
-  const curve = new T.CatmullRomCurve3([[-30.5, -42.6], [-38.1, -48.7], [-46.6, -53.3], [-55.9, -56.1], [-66.4, -57]].map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal').getPoints(14).map((v): Pt => [v.x, v.z]);
+  const curve = new T.CatmullRomCurve3([[-30.5, -42.6], [-38.1, -48.7], [-46.6, -54.2], [-55.9, -58.3], [-66.4, -60.6]].map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal').getPoints(14).map((v): Pt => [v.x, v.z]);
   const bands = [0, ...cols(head(0), 3.78, 23)];
-  storeys(b, [[-69.9, -56.4], [-68, -56], [-68, -51.2], [-60.4, -51], [-60.4, -42], [-30.5, -42], ...curve.slice(1)], 0, 92.6, bands, {band: 1.9, edge: PALE, bar: BAR, skip: (_x, z) => z > -42.2, pitch: 1.6});
+  storeys(b, [[-69.9, -59.9], [-68, -59.5], [-68, -51.2], [-60.4, -51], [-60.4, -42], [-30.5, -42], ...curve.slice(1)], 0, 92.6, bands, {band: 1.9, edge: PALE, bar: BAR, skip: (_x, z) => z > -42.2, pitch: 1.6});
   storeys(b, [[-32.5, -27.3], [-14.6, -27.3], [-15, -24.1], [-16, -19.6], [-29.3, -20]], 0, 92.6, bands, {band: 1.9, edge: PALE, bar: BAR, skip: (_x, z) => z < -27.2, pitch: 1.6});
   setSink(0.05);
   const e = frameFromBearing([x1, z1], 90), n = frameFromBearing([x1, z0], 0), w = frameFromBearing([x0, z0], 270);
@@ -78,21 +78,21 @@ function cornerTower(b: BuildingTools) {
   block(b, x0 + R, x1 - R, z0 + R, z1 - R, 0, top - 0.4, GRANITE); block(b, x0 + 1, x1 - 1, z0 + 1, z1 - 1, top - 0.4, top - 0.34, ROOF);
   const west = side([x0, z0], [x0, z1]), south = side([x0, z1], [x1, z1]), east = side([x1, z1], [x1, z0]), north = side([x1, z0], [x0, z0]);
   grid(b, west, 0, 15.5, 0, 62, all, cols(4, 3.75, 3), 2.7, stone); grid(b, west, 0, 15.5, 62, top, cap, [7.75], 11, {...stone, panes: 6});
-  grid(b, south, 0, 18.6, 0, 62, all, [3.7, 7.2, 11.2], 2.6, {...stone, trimLeft: T0}); grid(b, south, 0, 18.6, 62, top, cap, [7.9], 10, {...stone, trimLeft: T0, panes: 5});
+  grid(b, south, 0, 13.7, 0, 62, all, [4.7, 8.35, 12.1], 2.6, {...stone, trimLeft: T0}); grid(b, south, 0, 13.7, 62, top, cap, [8.5], 9.8, {...stone, trimLeft: T0, panes: 5});
   grid(b, east, 0, 15.5, 8, 62, rows(1, 14), cols(4.3, 3.75, 3), 2.7, stone); grid(b, east, 0, 15.5, 62, top, cap, [8.05], 10.4, {...stone, panes: 6});
   grid(b, east, 0, 15.5, 4, 8, [{sill: 4.7, head: 7.3}], [8.05], 10.2, {...stone, panes: 6}); grid(b, east, 0, 15.5, 0, 4, [FOOT[0]], cols(4.3, 3.75, 3), 2.7, stone);
   grid(b, north, 0, 32.5, 0, 62, all, cols(3, 3.75, 8), 2.7, {...stone, trimLeft: T0}); grid(b, north, 0, 32.5, 62, top, cap, [16.1], 29, {...stone, trimLeft: T0, panes: 16});
-  panel(b, south, 18.6, x1 - x0 - T0, 0, top, R, GRANITE); panel(b, north, 32.5, x1 - x0 - T0, 0, top, R, GRANITE);
-  // curved front
-  const bow = new T.CatmullRomCurve3([[63.4, 44.4], [69.2, 49.6], [76, 53.8], [83.5, 56.7], [91.3, 58.3]].map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal').getPoints(12).map((v): Pt => [v.x, v.z]);
-  const ring: Pt[] = [...bow, [91.3, 45], [63.2, 44]];
-  storeys(b, ring, 8.7, 69.9, [8.7, ...cols(head(1), 3.78, 16)], {band: 1.88, edge: PALE, bar: LIGHT, skip: (_x, z) => z < 45.2}); slabOf(b, offset(ring, -0.5), 69.9, 70, ROOF);
-  slabOf(b, [[64, 44], [67, 46.4], [74, 48.9], [82, 50.6], [86.2, 51.2], [86.2, 45]], 0, 8.7, CLEAR); block(b, 86.2, 91.1, 47, 54.2, 0, 8.7, PALE);
-  for (const i of [1, 4, 7, 10, 12]) { const [x, z] = bow[i], [px, pz] = bow[Math.max(0, i - 1)], l = Math.hypot(x - px, z - pz); post(b, x + (z - pz) / l * 1.1 - (i === 12 ? 1 : 0), z - (x - px) / l * 1.1, 0.62, 0, 8.7); }
-  const rim = [...offset(ring, 1).slice(0, 13), [91.2, 54.4], [84, 52], [74, 49.6], [66, 46]] as Pt[]; slabOf(b, rim, 4.5, 4.8, PALE);
+  panel(b, south, 13.7, x1 - x0 - T0, 0, top, R, GRANITE); panel(b, north, 32.5, x1 - x0 - T0, 0, top, R, GRANITE);
+  // curved front: it leaves the granite wall 13.7 m from the west corner and runs 5 m past the east one (AHN, panorama recording_2025-07-29_09-51-01_00437)
+  const bow = new T.CatmullRomCurve3([[58.8, 48.2], [61, 51], [64.4, 54.2], [68.5, 57.2], [73.5, 59.6], [79.2, 62], [85.5, 64], [92, 65.1], [98.7, 65.4]].map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal').getPoints(16).map((v): Pt => [v.x, v.z]);
+  const ring: Pt[] = [...bow, [98.7, 50.5], [93.4, 50.5], [93.4, 44], [58.8, 44]];
+  storeys(b, ring, 8.7, 69.9, [8.7, ...cols(head(1), 3.78, 16)], {band: 1.88, edge: PALE, bar: LIGHT, skip: (x, z) => z < 48.3 || (x < 93.5 && z < 50.4)}); slabOf(b, offset(ring, -0.5), 69.9, 70, ROOF);
+  slabOf(b, [[58.9, 45], [62, 50], [68, 53.4], [76, 56.8], [86, 59.4], [92.6, 60], [92.6, 45]], 0, 8.7, CLEAR); block(b, 92.6, 98.4, 50.6, 57.4, 0, 8.7, PALE);
+  for (const i of [2, 5, 8, 11, 13, 16]) { const [x, z] = bow[i], [px, pz] = bow[Math.max(0, i - 1)], l = Math.hypot(x - px, z - pz); post(b, x + (z - pz) / l * 1.1 - (i === 16 ? 1 : 0), z - (x - px) / l * 1.1, 0.62, 0, 8.7); }
+  const rim = [...offset(ring, 1).slice(1, 17), [98.6, 58], [92, 58.5], [85, 57.4], [74, 54.2], [65, 49.6]] as Pt[]; slabOf(b, rim, 4.5, 4.8, PALE);
   // glass volume over the wing in the north-west corner
   storeys(b, [[46.6, 26], [56.8, 26], [58.4, 29], [62.4, 33.4], [62.4, 34], [46.6, 34]], 26.9, 69.9, [26.9, ...cols(head(5) + 1.2, 3.78, 11)], {band: 0.7, glass: CLEAR, edge: PALE, bar: BAR, skip: (_x, z) => z > 33.3});
-  setSink(0.05); const f = frameFromBearing([91.44, 58.3], 90); shield(b, f, 1.6, 67.6, 1.5); lettering(b, f, 'ABN AMRO', 7.2, 67.6, 6.4, 1.08, 0.1, 'green', 0.18);
+  setSink(0.05); const f = frameFromBearing([98.84, 65.4], 90); shield(b, f, 1.6, 67.6, 1.5); lettering(b, f, 'ABN AMRO', 7.2, 67.6, 6.4, 1.08, 0.1, 'green', 0.18);
 }
 
 /** The upper part every wing shares: a glass strip set back behind columns, three pale floors with ribbon windows, a thin roof over a set-back floor. */
@@ -144,7 +144,7 @@ function bend(b: BuildingTools) {
   const wall: Pt[] = [[66.9, -8.8], [70.4, -12.6], [74.3, -16], [78.1, -18.4], [75, -18.9], [75, -27.6], [64, -27.6], [64, -11]]; slabOf(b, wall, 0, 24.6, PALE);
   const A = side([74.3, -16], [66.9, -8.8]); for (const y of [12.8, 16.5, 20.1]) { panel(b, A, 4.25, A.len - 0.3, y, y + 2, 0.5, GLASS, 0.35); for (let u = 4.45; u < A.len - 1; u += 1.65) panel(b, A, u - 0.04, u + 0.04, y, y + 2, 0.5, LIGHT, 0.42); }
   const W = side([75, -18.9], [75, -27.6]);
-  for (const [y0, y1] of [[1.2, 3.3], [4.6, 12.2]]) { panel(b, W, 0.6, 7.9, y0, y1, 0.2, CLEAR, 0.1); for (const u of [0.6, 2.4, 5, 7.9]) panel(b, W, u - 0.05, u + 0.05, y0, y1, 0.2, BAR, 0.16); } panel(b, W, 0.6, 7.9, 7.6, 7.75, 0.2, BAR, 0.16);
+  for (const [y0, y1] of [[1.2, 3.3], [4.6, 23.6]]) { panel(b, W, 0.6, 7.9, y0, y1, 0.2, CLEAR, 0.1); for (const u of [0.6, 2.4, 5, 7.9]) panel(b, W, u - 0.05, u + 0.05, y0, y1, 0.2, BAR, 0.16); } for (const y of [7.6, 11.4, 15.2, 19]) panel(b, W, 0.6, 7.9, y, y + 0.15, 0.2, BAR, 0.16);
 }
 
 /** The square on the west: a glass lobby, the dark entrance pavilion and the granite portal in front of the garden. */

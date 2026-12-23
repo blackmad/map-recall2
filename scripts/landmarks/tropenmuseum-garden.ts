@@ -32,6 +32,7 @@ export function pressShell(x: number, y: number, z: number): [number, number, nu
   const u = (x - MU.o[0]) * MU.t[0] + (z - MU.o[1]) * MU.t[1], d = (x - MU.o[0]) * MU.n[0] + (z - MU.o[1]) * MU.n[1];
   const wall = u > 10.5 && u < 33.2 ? -1.7 : -0.5;
   if (u > 0 && u < 45.6 && y > (d < 1 ? 2.1 : 3.1) && y < 21.8 && d > wall && d < 3.5) return [x - MU.n[0] * (d - wall), y, z - MU.n[1] * (d - wall)];
+  if (u > 33.5 && u < 45.7 && y <= 3.1 && d > -0.5 && d < (u > 37.9 ? 1.2 : 0.6)) return [x - MU.n[0] * (d + 0.5), y, z - MU.n[1] * (d + 0.5)]; // foot of the south tower
   // one stray survey point drew a 45 m brick needle beside the south-east pavilion
   if (y > 20 && Math.hypot(x - 98, z - 0.6) < 0.8) return [x, 15.7, z];
   if (y > 18.8 && Math.hypot(x - TURRET[0], z - TURRET[1]) < 3) return [x, 18.8, z];
@@ -72,7 +73,7 @@ function museum(b: BuildingTools) {
   for (const [u0, u1, single, mid, wide] of [[0, 10.35, [1.55, 8.1], 4.85, 2.5], [33.3, 45.6, [35.75, 42.65], 39.2, 2.8]] as [number, number, number[], number, number][]) {
     if (u0 > 30) { const c = on((u0 + u1) / 2 + 0.05, -0.75); b.box(c[0], 3, c[1], u1 - u0 - 0.3, 18.9, 1.4, BRICK, -Math.atan2(MU.t[1], MU.t[0])); }
     const F = skin(on(u0, 0), on(u1, 0)), wins: GothicWindow[] = [], rest: Bars[] = [];
-    for (const [y, top, bar] of [[3.95, 7.05, 6], [8.85, 12.35, 11.05], [14.1, 17.3, 16.05]]) {
+    for (const [y, top, bar] of [[4.1, 7.05, 6], [8.85, 12.35, 11.05], [14.1, 17.3, 16.05]]) {
       for (const u of single) { wins.push(hole(u - u0, y, 0.95, top - y)); rest.push({v: 1, h: [bar]}); }
       wins.push(hole(mid - u0, y, wide, top - y)); rest.push({...THIRDS, h: [bar]});
     }
@@ -80,7 +81,7 @@ function museum(b: BuildingTools) {
     const low = u0 > 30 ? [39.9, 42.65].map(u => arched(u - u0, 0.1, 1.15, 2.2)) : [], y0 = u0 > 30 ? 0 : 3.2;
     cutWall(b, F, [[0, y0], [F.len, y0], [F.len, 21.85], [0, 21.85]], [...wins, ...low], BRICK); wins.forEach((w, i) => sash(b, F, w, rest[i])); low.forEach(w => sash(b, F, w, {v: 1, sill: false}));
     slab(b, F.f, F.len / 2, 18.95, F.len, 0.2, 0.1, PALE); slab(b, F.f, F.len / 2, 21.6, F.len + 0.5, 0.32, 0.5, SLATE); for (let t = 0.5; t < F.len; t += 0.92) slab(b, F.f, t, 21.25, 0.2, 0.3, 0.2, PALE);
-    for (const y of [7.7, 12.95, 17.95]) for (const s of [-1, 1]) anchor(b, F, mid - u0 + s * 2.15, y); dormer(b, mid, -0.55, 23.15);
+    for (const y of [7.7, 12.95, 17.95]) for (const s of [-1, 1]) anchor(b, F, mid - u0 + s * 2.15, y); dormer(b, mid, -0.2, 23.2);
   }
   // six bays of round-headed windows between them
   const M = skin(on(10.35, -1.2), on(33.3, -1.2)), wins: GothicWindow[] = [];
@@ -140,7 +141,7 @@ function entrance(b: BuildingTools) {
   const edge: Pt[] = [[3.5, 9.2], [3.25, 9.8], [2.8, 10.15], [2.35, 10.2], [2.35, 11.2], [1.8, 11.6], [1.45, 12.3], [1.2, 12.7], [0.95, 12.75], [0.95, 13.6], [1.05, 13.65], [0, 14.2]];
   cutWall(b, F, [[0, 0], [F.len, 0], ...both(m, edge)], [fan, ...sides, ...group], BRICK); coping(b, F, edge.map(([h, y]): Pt => [m + h, y]), 0.18); coping(b, F, edge.map(([h, y]): Pt => [m - h, y]), 0.18);
   for (const w of group) sash(b, F, w, {v: 1, h: [w.y + (w.top - w.y) / 2], accents: false, sill: false}); for (const y of [6.6, 8.2, 9.48]) slab(b, F.f, m, y, y > 9 ? 1.9 : 3.9, 0.18, 0.1, PALE);
-  for (const w of [fan, ...sides]) { slab(b, F.f, w.t, 1.2, w.w - 0.1, w === fan ? 2.55 : 1.75, 0.1, DOOR, -0.24); sash(b, F, w, {v: w === fan ? 3 : 1, h: [w === fan ? 3.85 : 3], sill: false}); }
+  for (const w of [fan, ...sides]) { slab(b, F.f, w.t, 1.2, w.w - 0.1, w === fan ? 2.55 : 1.75, 0.1, DOOR, -0.24); const y = w === fan ? 3.8 : 3; sash(b, F, {...w, y}, {v: w === fan ? 3 : 1, h: [y], sill: false}); }
   for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) slab(b, F.f, m + s * 0.98, 1.3 + i * 0.68, 0.36, 0.32, 0.08, PALE); disc(b, F.f, m + s * 2.4, 4.7, 0.36, 0.05, 'glass'); ringSlab(b, F.f, m + s * 2.4, 4.7, 0.34, 0.48, 0.1, PALE); anchor(b, F, m + s * 1.4, 5.3); anchor(b, F, m + s * 1.95, 9.9); slab(b, F.f, m + s * 2.6, 10.2, 0.22, 1.7, 0.22, PALE, -0.1); }
   for (let i = 0; i < 6; i++) slab(b, F.f, m, 0.2 * i, 7.6 - 0.35 * i, 0.2, 2.6 - 0.36 * i, PALE, 0);
   for (const p of ENTRANCE_TURRETS) turret(b, p, F.f.n, 2.55, 0, 10.85, 15.3, [0, 1, 7], l => [hole(l / 2, 2, 0.72, 1), hole(l / 2, 4.8, 0.72, 1.8), hole(l / 2, 7.1, 0.72, 1.3), arched(l / 2, 9.55, 0.6, 0.75)]);

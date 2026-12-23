@@ -14191,13 +14191,14 @@
         "stone": "#dcdfe0",
         "bronze": "#8b979d",
         "dark": "#2d3a42",
-        "slate": "#6b7277"
+        "slate": "#6b7277",
+        "concrete": "#a9aaa4"
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
           -13.350000381469727,
-          0,
+          -4.7683716530855236e-8,
           -57.59354019165039
         ],
         "max": [
@@ -14211,31 +14212,31 @@
           4.916345037374623,
           52.34470057536986
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -4.7683716530855236e-8,
         "modelRotationDegrees": 69.69999999999999,
         "facadeBearingDegrees": 159.70000000000005,
         "scale": 1
       },
       "extent": {
         "widthMetres": 112.14353942871094,
-        "heightMetres": 95,
+        "heightMetres": 95.00000004768371,
         "depthMetres": 29.5,
         "depthCoverage": 1.0287616933618349
       },
-      "triangles": 8840,
-      "bytes": 105268,
+      "triangles": 9796,
+      "bytes": 117652,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "ea3559a9f8713034",
+        "sourceHash": "0714d8cf75cf7f37",
         "buildVersion": 2,
-        "bytes": 31292,
-        "triangles": 1356
+        "bytes": 35512,
+        "triangles": 1538
       },
       "lod2": {
-        "sourceHash": "ea3559a9f8713034",
+        "sourceHash": "0714d8cf75cf7f37",
         "buildVersion": 6,
-        "bytes": 21608,
-        "triangles": 1044
+        "bytes": 24484,
+        "triangles": 1182
       }
     },
     "mondriaan-tower": {
@@ -55452,7 +55453,7 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#9c8072",
+        "brick": "#8c6f56",
         "stone": "#e2d6bc",
         "frame": "#efece3",
         "glass": "#4f6270",
@@ -56798,22 +56799,22 @@
         "depthMetres": 94.3525276184082,
         "depthCoverage": 0.7417651542327689
       },
-      "triangles": 47749,
-      "bytes": 574704,
+      "triangles": 48956,
+      "bytes": 589420,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "cf3b479236b4cdc8",
+        "sourceHash": "edb5bfda50f56a70",
         "buildVersion": 2,
-        "bytes": 223016,
-        "triangles": 14407,
-        "lod1SourceHash": "cf3b479236b4cdc8"
+        "bytes": 222992,
+        "triangles": 14406,
+        "lod1SourceHash": "1deacea18e3c9763"
       },
       "lod2": {
-        "sourceHash": "cf3b479236b4cdc8",
+        "sourceHash": "edb5bfda50f56a70",
         "buildVersion": 6,
-        "bytes": 34740,
+        "bytes": 34744,
         "triangles": 1498,
-        "lod1SourceHash": "cf3b479236b4cdc8"
+        "lod1SourceHash": "1deacea18e3c9763"
       }
     },
     "roeterseiland-rec-a": {
@@ -66272,12 +66273,12 @@
         "min": [
           -93.09600067138672,
           -0.0000015258789289873675,
-          -59.900001525878906
+          -60.74274826049805
         ],
         "max": [
-          93.5,
+          99.69999694824219,
           104.16000366210938,
-          59.50311279296875
+          66.42996215820312
         ]
       },
       "placement": {
@@ -66291,27 +66292,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 186.59600067138672,
+        "widthMetres": 192.7959976196289,
         "heightMetres": 104.1600051879883,
-        "depthMetres": 119.40311431884766,
-        "depthCoverage": 1.010178632139151
+        "depthMetres": 127.17271041870117,
+        "depthCoverage": 1.0759112556573702
       },
-      "triangles": 23234,
-      "bytes": 239576,
+      "triangles": 23876,
+      "bytes": 245684,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "01635baa2d5a7aff",
+        "sourceHash": "03a49389bf1b583c",
         "buildVersion": 2,
-        "bytes": 97652,
-        "triangles": 5912,
-        "lod1SourceHash": "7b6acc763b830ad7"
+        "bytes": 99396,
+        "triangles": 6026,
+        "lod1SourceHash": "0669ad9b3797d5e9"
       },
       "lod2": {
-        "sourceHash": "01635baa2d5a7aff",
+        "sourceHash": "03a49389bf1b583c",
         "buildVersion": 6,
-        "bytes": 29512,
-        "triangles": 1498,
-        "lod1SourceHash": "7b6acc763b830ad7"
+        "bytes": 29704,
+        "triangles": 1496,
+        "lod1SourceHash": "0669ad9b3797d5e9"
       }
     },
     "wolkenkrabber": {

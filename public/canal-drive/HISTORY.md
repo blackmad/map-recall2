@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Famous buildings, second batch: towers, metro entrances, Tropenmuseum (2026-12-23)
+
+Four metro entrances (Waterlooplein, Mauritskade, Wibautstraat east and west), Pakhuis Wilhelmina with Mezrab, the Rembrandt, Mondriaan and Breitner
+towers, the ABN AMRO head office and the Oosterpark side of the Tropenmuseum. Same method as the first batch below.
+
+- **Metro entrances were drawn as houses.** Their outlines are ordinary buildings in the register, so the generator gave them a front door.
+  `metro-entrance-builder.ts` draws the glass, the concrete and the pole with the M.
+- **Shared parts:** `pier-grid-kit.ts` (a stone grid with panes set back), `glass-storey-kit.ts` (glass storeys with pale floor edges on any outline).
+- **Heights and outlines from the height survey, not from 3DBAG alone.** ABN AMRO stood 3.4 m too tall, because 3DBAG measures from a sunken court, and the
+  curved tower on its corner was 5 m too shallow: the survey and the photos show it that much further out. Breitner's stair core on the north side had been guessed as a blank slab;
+  the photo pairs of the blank-wall check showed banded glass with a round nose.
+- **Tropenmuseum:** 3DBAG had drawn tree crowns as wedges against the garden front and one stray point as a 45 m needle; `pressShell` in
+  `tropenmuseum-garden.ts` moves those points back. The pooled brick measurement (#a28382) came out pink in the game; the value in use and the reason are in
+  `tropenmuseum-brick-tone.json` under `inUse`. Its build takes minutes, because the window set-in pass tries each group of older windows separately.
+
 ## Famous buildings measured and rebuilt (2026-12-23)
 
 The triage of 22 December judged these hand-made models poor or silly although riders pass them daily (`routes: 0` in triage.json only meant the ride

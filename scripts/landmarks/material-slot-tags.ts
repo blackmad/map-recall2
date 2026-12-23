@@ -726,6 +726,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     stone: {slot: 'stone', measured: '#dcdfe0', why: 'white panels of the middle slab (recording_2025-06-20_12-01-53_01828)'},
     bronze: {slot: 'paint', measured: '#8b979d', why: 'thin aluminium bars'},
     dark: {slot: 'glass', measured: '#2d3a42', why: 'shaded glass of the ground floor'},
+    concrete: {slot: 'stone', measured: '#a9aaa4', why: 'pale grey stone of the foot and the link (recording_2025-06-20_12-01-53_01750)'},
   },
   'mondriaan-tower': {
     stone: {slot: 'stone', measured: '#b9ac96', why: 'sand-coloured stone slabs (recording_2024-10-08_12-29-10_00236)'},

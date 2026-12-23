@@ -2,18 +2,18 @@
   "description": "Model asset update dates, not historical building construction dates.",
   "models": {
     "abn-amro-hoofdkantoor": {
-      "updatedAt": "2026-12-23T04:48:19.252Z",
-      "version": "01635baa2d5a7aff",
+      "updatedAt": "2026-12-23T05:21:40.764Z",
+      "version": "03a49389bf1b583c",
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod1": {
-      "updatedAt": "2026-12-23T04:48:55.352Z",
-      "version": "537444bd48d000ce",
+      "updatedAt": "2026-12-23T05:23:58.796Z",
+      "version": "bb1460917892d8af",
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod2": {
-      "updatedAt": "2026-12-23T04:48:56.596Z",
-      "version": "9a035ec34e9af684",
+      "updatedAt": "2026-12-23T05:24:06.008Z",
+      "version": "c23e27f290991819",
       "dateSource": "asset-update"
     },
     "academie-theater-dans": {
@@ -1332,18 +1332,18 @@
       "dateSource": "asset-update"
     },
     "breitner-tower": {
-      "updatedAt": "2026-12-23T04:32:50.064Z",
-      "version": "ea3559a9f8713034",
+      "updatedAt": "2026-12-23T05:17:47.532Z",
+      "version": "0714d8cf75cf7f37",
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
-      "updatedAt": "2026-12-23T04:33:43.464Z",
-      "version": "10d376c1fa48370b",
+      "updatedAt": "2026-12-23T05:23:58.504Z",
+      "version": "c453d8926189f00b",
       "dateSource": "asset-update"
     },
     "breitner-tower.lod2": {
-      "updatedAt": "2026-12-23T04:33:44.156Z",
-      "version": "8c91c96a34d16d2b",
+      "updatedAt": "2026-12-23T05:23:59.592Z",
+      "version": "f38facf7532ed575",
       "dateSource": "asset-update"
     },
     "broekmans-koningsplein": {
@@ -13112,18 +13112,18 @@
       "dateSource": "asset-update"
     },
     "tropenmuseum": {
-      "updatedAt": "2026-12-23T05:01:26.180Z",
-      "version": "cf3b479236b4cdc8",
+      "updatedAt": "2026-12-23T05:45:25.264Z",
+      "version": "edb5bfda50f56a70",
       "dateSource": "asset-update"
     },
     "tropenmuseum.lod1": {
-      "updatedAt": "2026-12-22T22:22:50.979Z",
-      "version": "f971d07ae2fa2204",
+      "updatedAt": "2026-12-23T05:26:36.388Z",
+      "version": "170b2108ff57db29",
       "dateSource": "asset-update"
     },
     "tropenmuseum.lod2": {
-      "updatedAt": "2026-12-22T12:55:01.788Z",
-      "version": "86341daa6f2d3c7d",
+      "updatedAt": "2026-12-23T05:26:41.260Z",
+      "version": "1430411422f6beb3",
       "dateSource": "asset-update"
     },
     "tugelahuis-tugelaweg": {
