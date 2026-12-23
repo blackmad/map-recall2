@@ -1,5 +1,62 @@
 # Canal Recall — what is built
 
+## A room behind a bent shop front (2026-12-22)
+
+- **"Why black?" (0e03d1c8, Our Closet, Haarlemmerdijk):** `roomDepthIn` took the second piece of the shop's own front, turned 10 degrees, for the back wall,
+  so the room had no depth. The furniture was still drawn 0.45 m deep, but the backstop stood at depth 0, before it. A piece may now lean up to 0.3 (sine),
+  and the backstop never stands nearer than the furniture. City-wide 197 of 42,474 rooms were under 0.45 m; 21 are deeper now.
+- **Corner shops in custom rows (1965242d, Jan Pieter Heijestraat):** still open. The live bays draw the front only and switch off `cornerShop.ts` on the side
+  street: 68 of 452 such shops stand on a corner.
+
+## Buildings stand on the pavement at their own door (2026-12-22)
+
+- **"Why floating bench" (28579dad), "why raised house?" (8a237b91), "lots of raised houses" (3a27386d), Hazenstraat:** `frontBase` stands a building on the
+  highest ground outside its walls, so no street wall is buried. Between two streets, or before a higher yard, that is not its own street: the wall is
+  drawn down to the pavement, and the doors, benches and plants stay up in the air. `ownGround/shopBase.ts` now sets a building down at the wall its
+  front is on: a shop at its shop point, a house at its street walls (`house-fronts.json`, by `scripts/own-ground/build-house-fronts.ts`).
+  1,637 of 11,004 shops and 8,871 houses come down by more than 15 cm.
+- **What it may bury:** no wall with a front on it (a pand with shops on two streets keeps the higher one: La Vie, Papenbrugsteeg), and no other wall by
+  more than 0.5 m, under the 0.6 m panel of a shop window. So some shops stay a little high. Pieces of a building (`part:`, `passage:`) are left alone.
+- `?shopBase=0` turns it off. The front points of houses are stamped by the world compiler: they show on the default world after a recompile.
+
+## Ride notes, third round: hotels, bike shops, workshops (2026-12-22)
+
+- **Hotels as dark, empty shop windows (fb253929 SWEETS, d4c6f05d):** the fix for ecaaec22 painted every pand with a shop row as a ground-floor shop, and
+  undid `hotelFront.ts` for the 245 hotels whose only row is the hotel. They are quiet house fronts again; a hotel that shares its floor keeps its shop.
+- **Bike piles (596f6b58):** bikes parked side-on were 0.65 m apart, less than half a bike. Now 1.3 m apart and at most four.
+- **"Weird building" on the Prinseneiland (365ab938):** three workshops drawn as brick boxes, now one model, `prinseneiland-workshops` (2,500 triangles):
+  orange lapped boards (2006), a board-and-batten hall under a barrel roof, and brick with a green roller door. Boarded walls are tagged `stucco`
+  (`material-slot-tags.ts`): as `paint` the audits take them for things hung in front of a wall. The kit has no timber-wall slot. `covers.json` needs its rows.
+- **Shops:** Helal Lokma (79b34597, Jan van Galenstraat) from the 2025 street photo; Bar Hout (d9f1a280) at the south corner, where its terrace is.
+- **Flicker trial timed (`?thinFade=smooth`):** on a quiet M4 Pro 3 to 4.5 ms a frame more than today (7.0 to 9.8 ms and 7.7 to 12.2 ms), and one of its
+  two runs far slower (41 ms) for a reason not found. It stays off. `CRAWL_TIME=1` on `scripts/frame/crawl.ts` does the timing.
+- **Tools:** `scripts/frame/point.ts` names the building and surfaces at the spot a note was tapped.
+
+## Ride notes, second round: flicker, shops never published, terrace strips (2026-12-22)
+
+The older open notes: 13 on flicker, and six shop corrections made on 17 December that never went live.
+
+- **What flickers, measured:** `scripts/frame/flicker.ts` holds a note's view still and moves only the near plane (a pixel that changes is two surfaces
+  the depth buffer cannot order) and then only the picture by a fraction of a pixel (detail smaller than a pixel), and names the surfaces. Offline,
+  `scripts/feedback/front-overlap-audit.ts` lists surfaces in one plane on the finished chunk.
+- **Red-light fronts (9a61e03a, c75f2445):** `drawRedLightFront` stood at 0 cm from the wall, so kick panels, transoms and dark rooms shared its plane
+  on every such house. 146 m2 of overlap within 120 m of Oudezijds Voorburgwal, 2 m2 within 150 m now; 1,641 fighting pixels at the note's view, now 48.
+- **Two shops in one plane (3d969bc6, Gravenstraat):** where two BAG outlines overlap, one wall is cut, but its shop front and glazed cells were drawn
+  all the same. Fronts and cells now stop where the neighbour's wall is drawn (`clearOfOtherWalls`; `?shopRunWall=0` off). 3,921 pixels, now 71.
+- **"Business crashing into window" (0560d7e1, Hazenstraat):** not a front fault. The kit chunk of the tile a ride starts in could install before the
+  ground heights were known, and `setGroundBase` left kit chunks out of its one-time rebuild: those houses stood at z 0 all ride long (14 of 16
+  compared were off, by up to 0.9 m). They are rebuilt like the rest. It shows only when riding in from elsewhere, so a frame at the note misses it.
+- **Far flicker, a trial (aabfa8b4; `?thinFade=smooth`, off by default):** `scripts/frame/crawl.ts` rides 13 frames of 7 cm and compares them with the same
+  ride at four times the pixels. On Frederik Hendrikstraat the strongest flicker beyond 40 m was the thin fade itself: it drops pixels in a pattern fixed to
+  the screen from two pixels wide down, so shop window bars and door posts turn into dots. The trial fades only below one pixel, through the sample mask:
+  jumps of over 60 shades 2,219 to 902 pixels, strong flicker 4,134 to 2,655, and the picture is nearer the reference. Buiten Oranjestraat
+  (7f9ec75c) stays about the same (1.90 % and 2.01 %). What is left is ordinary edges at four samples a pixel.
+- **Shop corrections:** Nortvi and Freitag (bags), Balanzs (yoga), Simit Paleis (Turkish bakery) as `NOTE_FIXES`; 91bd835d changed tenant since, from
+  Jantje to Meneer van Galen (licence 2026-08-26). `boutique-refine.json`, staged 2026-12-20, had never been merged: 0 of its 305 shops were
+  live. `build-boutique-refine.ts --publish-staged` merges it. They show once the world is compiled (seen with `?world=live`).
+- **Terrace strips (82b42b7d, Orontes West):** a permit of several polygons gets a grid per polygon since 17 December, but the extract was older.
+  `scripts/terraces/relay-multi.ts` lays only those permits again: 1,474 more tables on 577 permits, none closer than 0.9 m to another. A full
+  rebuild also brings in changed permits and still needs its own review.
 ## A new homepage, seen from the saddle (2026-12-23)
 
 - **What changed:** the pictures showed the city from high above with plain walls, while the game is now ridden at eye level. The first screen is a

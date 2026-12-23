@@ -1,0 +1,18 @@
+{
+ "pair": "wn-own-door-hazenstraat",
+ "sheet": "blind-own-door-20261222",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "In 1 the bench and planters float above the pavement over a tall black void under the shop front; in 2 the front, bench and planters sit on the pavement",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "bd45e9e9d3612edd1412cad599cfc792b3110d3b",
+   "after": "36a97a90c381d00b7de547eae7ddd121f1f56909"
+  }
+ ],
+ "answer": "01 2 broken: 1"
+}

@@ -26,9 +26,9 @@
     mod
   ));
 
-  // node_modules/polygon-clipping/dist/polygon-clipping.umd.js
+  // ../../../node_modules/polygon-clipping/dist/polygon-clipping.umd.js
   var require_polygon_clipping_umd = __commonJS({
-    "node_modules/polygon-clipping/dist/polygon-clipping.umd.js"(exports, module) {
+    "../../../node_modules/polygon-clipping/dist/polygon-clipping.umd.js"(exports, module) {
       (function(global, factory) {
         typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define(factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, global.polygonClipping = factory());
       })(exports, (function() {
@@ -2765,6 +2765,8 @@
     postM: 0.13,
     barM: 0.08,
     frameOutM: 0.06,
+    /** A shop front stands this far off the bare wall it covers (the kit's sink brings its own plate). */
+    offWallM: 0.02,
     tubeM: 0.07,
     tubeGapM: 0.1,
     tubeOutM: 0.08,
@@ -17598,6 +17600,8 @@ float cityContactShade() {
   ];
   var THIN_FADE_FROM_PX = 1;
   var THIN_FADE_TO_PX = 2;
+  var THIN_SMOOTH_FROM_PX = 0.375;
+  var THIN_SMOOTH_TO_PX = 1;
   var THIN_TRIM_DEPTH_BIAS = 4e-6;
   var f4 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
   var v32 = (rgb2) => `vec3(${rgb2.map((c2) => (c2 / 255).toFixed(4)).join(", ")})`;
@@ -17625,11 +17629,20 @@ ${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f4(k.id + 0.5)}) return ${v32(k.rgb
   var FRAGMENT_FADE = (
     /* glsl */
     `
+float thinAlpha = 1.0;
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
   float thinCover = clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+#if defined(CITY_THIN_SMOOTH) || defined(CITY_THIN_PIXEL)
+  thinCover = clamp((thinPx - ${f4(THIN_SMOOTH_FROM_PX)}) / ${f4(THIN_SMOOTH_TO_PX - THIN_SMOOTH_FROM_PX)}, 0.0, 1.0);
+#endif
+#ifdef CITY_THIN_SMOOTH
+  if (thinCover <= 0.0) discard;
+  thinAlpha = thinCover;
+#else
   if (thinCover < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= thinCover) discard;
+#endif
 }
 #endif
 `

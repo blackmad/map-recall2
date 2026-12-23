@@ -9,7 +9,7 @@ import { goodsCell, goodsTiles, isGoods2, type GoodsKind } from './retailGoods.j
 import { fillerCell } from './retailPaneFillers.js';
 import { ROOM_FAMILY_OF } from './retailRoomTone.js';
 import { planPanes, shopVarietyOn } from './shopVariety.js';
-import { drawRedLightFront, type RedLightFront } from './groundParts/redLightFront.js';
+import { drawRedLightFront, RED_LIGHT_LOOK, type RedLightFront } from './groundParts/redLightFront.js';
 import { retailBrandOn } from './retailPages.js';
 import { brandAccepted, brandLook } from './retailBrandStyles.js';
 import { capShare, titleCase, typeLayout, type TypeFace } from './retailTypeFaces.js';
@@ -1095,7 +1095,8 @@ function shopRoom3d(b: Builder, input: RetailFrontInput, c0: number, c1: number,
 
 /** A room's depth over [r0, r1] under `input.roomDepthM` (`?roomClip`), or undefined (ROOM.depthM). */
 function roomDepthOf(input: RetailFrontInput, r0: number, r1: number): number | undefined {
-  return input.roomDepthM ? Math.min(ROOM.depthM, input.roomDepthM(r0, r1)) : undefined;
+  // Never under ROOM_MIN_DEPTH_M, as shopRoom3d draws it: the backstop stood before the furniture (note 0e03d1c8).
+  return input.roomDepthM ? Math.min(ROOM.depthM, Math.max(ROOM_MIN_DEPTH_M, input.roomDepthM(r0, r1))) : undefined;
 }
 
 /**
@@ -1403,7 +1404,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
     // Unaudited (no usable view): the audit's majority, no tube (21 of 27) and drawn curtains (17 of 27); one pand in
     // four gathered, so a run of windows is not uniform.
     const spec: RedLightFront = input.redLight ?? { ...(input.bays ? { doors: input.bays } : {}), tube: 'none', curtains: n % 4 === 1 ? 'gathered' : 'drawn' };
-    drawRedLightFront(b, s0, s1, base, 0, spec);
+    // Not at 0: the kick panels, transom lights and dark rooms then lay in the wall's own plane and flickered with it on
+    // every red-light house (notes 9a61e03a, c75f2445; 146 m2 within 120 m of Oudezijds Voorburgwal).
+    drawRedLightFront(b, s0, s1, base, RED_LIGHT_LOOK.offWallM, spec);
     return b.out;
   }
   // Lane retail-bays-e (retailChainFront.ts, `?chainFronts=0` off): a chain read off its own fronts draws its frame, a

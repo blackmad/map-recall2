@@ -139,7 +139,7 @@ Free for Antigravity:
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
-12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts).
+12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts). **Not drawn in the game (checked 2026-12-22, ride note 5ffc029b):** the two rows were staged (`staged-prinseneiland-20261219`) but their specs never reached `house-specs/14/8414/5383.json.gz`, so the warehouses are still plain orange brick. Publish them with the next world compile.
 15. **Next landmark models from the queue**: `public/canal-drive/landmark-backlog.json` (how to pick and build:
     `docs/START-HERE-buildings.md`), pending entries first, ordered by ride visibility
     (`scripts/building-recipes/ride-visibility.ts`). Includes the 49 Wikipedia buildings from PR 453; 8 of them are
@@ -333,13 +333,15 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   57 baked past tenants stripped to live slots (Heijestraat 108, Nieuwendijk 15/161). Left: schuyt-8-16 (base intent
   does not compile: "Dormer front wall leaves no window"); the rooms behind P.C. Hooftstraat glass are sparse (grey back
   wall, lamps, a rail). Kept on purpose: same-brand aliases (`aliasMatches`), Celine 71, Omoda Van Baerlestraat, hoardings.
+- **Corner shops in custom rows (feedback 1965242d)**: a pand with a `retailSlot` gets no shop on its side street (`blockFace/compile.ts` `cornerShops`), and
+  the live bays draw the front only. 68 of 452 (e.g. 0363100012156137 Gebrouwen, Jan Pieter Heijestraat 119D; BAR BAARSCH, Jan Evertsenstraat).
 - **Storefront notes left (feedback 2026-12-18)**: notes and screenshots now in `/mnt/project-files/reported-issues/feedback-20261218a/`
-  (notes.json; frames at each note's pose via `note-pose-shots.mjs --queue`). Rechecked 2026-12-22: Hazenstraat bench (28579dad) is
+  (notes.json; frames at each note's pose via `note-pose-shots.mjs --queue`). Rechecked 2026-12-22: Hazenstraat bench (28579dad) stood too high (HISTORY 2026-12-22); what else was
   fixed on main. AH Karel du Jardinstraat (536f9c62), Carletto planters (ca3b5a57) and the cut windows beside fronts
   (615d5496, ab7186f3, db34cca0) fixed 2026-12-22 (HISTORY). Still open:
   **f80c544f** Happy Bodies: the template fronts are right per unit (dental clinic 7-16 m, gym 29-38 m of the 43 m edge) and
   the windows between them now take their unit's room (cellUnits.ts), but the note may be about the gym's unit length
-  (20 m); check the real shop width. Also open: bike shop out-front bikes, cut windows 0560d7e1/f65f4e97 (not yet checked against the cutColumns fix),
+  (20 m); check the real shop width. Also open: bike shop out-front bikes,
   Kinkerstraat models e958c711, 8e888d83, ca5ce614, 09fec58d, cebbb5b2. Gall & Gall posters: only 3 are lettered (lettering
   every chain poster pushes Jumbo and Kruidvat past the triangle budget). Gallery thumbnails of stripped fronts are dark.
 - **Dead glass in ~440 more custom models** (608 pands under 484 models; ~50 models done). Skipped on purpose: monumental
@@ -720,8 +722,15 @@ All 191 open notes are triaged by screenshot (lane per note, what is visible, la
   tile (famGoods, brownBar, famServices, coffeeBar, beautySalon, supermarket); interior fade is time-based, not by
   distance; per-pand frame tone from panorama reads (ddb99b55 & co. use the measured mix only). Model-drawn fronts
   (029bcfd1, 0f9921f7, dbe03a9d, 3c966152, 26ad24b2, 340ca81f, 56d184b2, 886ea946, 7c6d4726) need their owners. Not
-  started: 596f6b58 bikes, 9749f3b9 / c75f2445 / 06bc9b79 z-fight, ebb742c7 Foam door. No in-game frames were taken for
+  started: ebb742c7 Foam door. No in-game frames were taken for
   this lane (memory pressure): ride the reported poses before closing those notes.
+- **Building faces.** Flicker, measured 2026-12-22 (`scripts/frame/flicker.ts`): 7f9ec75c, aabfa8b4, 244c11dc,
+  9749f3b9, 06bc9b79, f65f4e97, 5be13f74 and 4d29f506 show under 100 fighting pixels standing still. On the move the strongest part is the
+  thin fade's own dots. The trial `?thinFade=smooth` fixes the look and costs 3 to 4.5 ms a frame (M4 Pro, 2026-12-22), so it stays off. Next: keep its
+  below-a-pixel limit, drop the sample mask (blending on every wall is the likely cost), and time that. 4f960194 is
+  real: two pilasters of `rijksmuseum.glb` left of the passage share a plane (2,074 pixels; `facade()` meets `passageFront`). Party walls and
+  cornices at roof level still overlap in places (15 m2 at 4.894216,52.365198). Party-wall audit: 5,800 gaps over 5 cm left city-wide (4,025 in
+  the data, 1,775 drawn, mostly 2 m porch openings). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,
 - **Building faces.** Distant flicker class (7f9ec75c, aabfa8b4, 9a61e03a, 244c11dc, 4f960194) not reproduced: no faces
   within 5 mm, so likely window aliasing or the far swap. Gaps between neighbours: 92 left that show from outside
   (`scripts/feedback/house-slits.known.json`; most are 10 cm, or upper floors of towers mapped in pieces). Blank-wall census over 40366714, a31904f5, 652f792d, e98014f0,

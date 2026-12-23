@@ -152,3 +152,10 @@ test('A3 the "half window" (60832119, cdcf78a1): paneFill shallows the shader ro
   assert.ok(on?.startsWith('abc123') && !on.includes('paneFill'));
   withFlags({ paneFill: false }, () => assert.equal(lookAtlasStamp(src, ''), `${on}~paneFill0`));
 });
+test('roomDepthIn: a front that bends 10 degrees is no back wall (Our Closet, Haarlemmerdijk, note 0e03d1c8 "why black?")', () => {
+  // The glass runs over 5 m; from 3 m on, the pand's own wall turns 10 degrees into the building.
+  const k = Math.tan(10 * Math.PI / 180), seg = (x0: number, y0: number, x1: number, y1: number) => ({ x0, y0, x1, y1 });
+  const ring = [seg(0, 0, 3, 0), seg(3, 0, 5, 2 * k), seg(5, 2 * k, 5, 12), seg(5, 12, 0, 12), seg(0, 12, 0, 0)];
+  const edge = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  assert.equal(roomDepthIn(edge, 1, 4.6, ring, 2.4, ring[0]), 2.4);
+});
