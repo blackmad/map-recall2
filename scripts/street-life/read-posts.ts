@@ -18,10 +18,11 @@ import { wallsAt } from './walls.ts';
 type P2 = readonly [number, number];
 const argOf = (n: string) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const CELL = 1000, BLOCK = 50, STEP = 0.12, ROADS = 'public/data/extracts/amsterdam/roads-v1/cells-v3', OUT = 'artifacts/street-life/posts';
-const SPACING_M = 4.5, OFF_WALL_M = 0.6, LIKELY = 0.64, APART_M = 0.8, JOBS = 14;
+const SPACING_M = 3.5, OFF_WALL_M = 0.6, LIKELY = 0.64, APART_M = 0.8, JOBS = 14;
 export const PATCH_W = 36, PATCH_H = 64, PATCH_PER_M = 36, PATCH_FOOT_M = 0.4, COLUMNS = 20;
 
-interface Pano extends GreyPano { rgb: Buffer }
+/** Kept in grey, with the picture as it came for the cut-outs. */
+interface Pano extends GreyPano { file: Buffer }
 let busy = 0; const waiting: (() => void)[] = [];
 /** At most JOBS photos are fetched at a time, first come first served. */
 async function load(url: string, rd: P2): Promise<Pano | null> {
@@ -33,9 +34,9 @@ async function fetchPano(url: string, rd: P2): Promise<Pano | null> {
   for (let t = 0; t < 4; t++) {
     const r = await fetch(url).catch(() => null);
     if (r?.ok) {
-      const { data, info } = await sharp(Buffer.from(await r.arrayBuffer())).removeAlpha().raw().toBuffer({ resolveWithObject: true }), grey = new Uint8Array(info.width * info.height);
+      const file = Buffer.from(await r.arrayBuffer()), { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true }), grey = new Uint8Array(info.width * info.height);
       for (let i = 0; i < grey.length; i++) grey[i] = (data[i * 3] * 3 + data[i * 3 + 1] * 6 + data[i * 3 + 2]) / 10;
-      return { data: grey, rgb: data, w: info.width, h: info.height, rd };
+      return { data: grey, file, w: info.width, h: info.height, rd };
     }
     await new Promise(f => setTimeout(f, 1500 * 2 ** t));
   }
@@ -73,10 +74,10 @@ function blocker(x0: number, y0: number): (x: number, y: number) => boolean {
   const kerb = kerbs(x0, y0, n); for (let i = 0; i < bad.length; i++) if (!kerb[i]) bad[i] = 1;
   return (x, y) => bad[Math.floor((y - y0) / STEP) * n + Math.floor((x - x0) / STEP)] === 1;
 }
-function patch(p: Pano, s: Sight, out: Buffer, width: number, left: number, top: number): void {
+function patch(p: Pano, rgb: Buffer, s: Sight, out: Buffer, width: number, left: number, top: number): void {
   for (let x = 0; x < PATCH_W; x++) {
     const side = (x + 0.5 - PATCH_W / 2) / PATCH_PER_M, a = s.angle + Math.atan2(side, s.d), d = Math.hypot(s.d, side), X = ((Math.floor((a / (2 * Math.PI) + 0.5) * p.w) % p.w) + p.w) % p.w;
-    for (let y = 0; y < PATCH_H; y++) { const z = (PATCH_H - y - 0.5) / PATCH_PER_M - PATCH_FOOT_M, from = (Math.floor((0.5 - Math.atan2(z - EYE_M, d) / Math.PI) * p.h) * p.w + X) * 3; p.rgb.copy(out, ((top + y) * width + left + x) * 3, from, from + 3); }
+    for (let y = 0; y < PATCH_H; y++) { const z = (PATCH_H - y - 0.5) / PATCH_PER_M - PATCH_FOOT_M, from = (Math.floor((0.5 - Math.atan2(z - EYE_M, d) / Math.PI) * p.h) * p.w + X) * 3; rgb.copy(out, ((top + y) * width + left + x) * 3, from, from + 3); }
   }
 }
 async function readCell(key: string): Promise<void> {
@@ -114,7 +115,12 @@ async function readCell(key: string): Promise<void> {
       }
       likely.sort((a, b) => b.s - a.s); const kept: typeof likely = [];
       for (const l of likely) if (kept.every(k => Math.hypot(k.x - l.x, k.y - l.y) >= APART_M)) kept.push(l);
-      for (const l of kept) { const cut = Buffer.alloc(PATCH_W * 2 * PATCH_H * 3); l.sights.forEach((s, i) => patch(l.near[s.pano], s, cut, PATCH_W * 2, i * PATCH_W, 0)); found.push({ x: l.x, y: l.y, s: l.s, cut }); }
+      const byPano = new Map<Pano, { s: Sight; cut: Buffer; i: number }[]>();
+      for (const l of kept) {
+        const cut = Buffer.alloc(PATCH_W * 2 * PATCH_H * 3); found.push({ x: l.x, y: l.y, s: l.s, cut });
+        l.sights.forEach((s, i) => { const p = l.near[s.pano], q = byPano.get(p); if (q) q.push({ s, cut, i }); else byPano.set(p, [{ s, cut, i }]); });
+      }
+      for (const [p, cuts] of byPano) { const rgb = await sharp(p.file).removeAlpha().raw().toBuffer(); for (const { s, cut, i } of cuts) patch(p, rgb, s, cut, PATCH_W * 2, i * PATCH_W, 0); }
     }
   }
   const rows = Math.max(1, Math.ceil(found.length / COLUMNS)), width = COLUMNS * PATCH_W * 2, sheet = Buffer.alloc(width * rows * PATCH_H * 3);
