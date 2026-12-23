@@ -111,6 +111,8 @@ import {buildHaparanda} from './haparanda-builder';
 import {buildMemel153} from './memel-153-builder';
 import {buildMemelWest} from './memel-west-builder';
 import {buildLibauPark} from './libau-park-builder';
+import {buildLibauNoordWest} from './libau-noord-builder';
+import {buildLibauNoordOost} from './libau-noord-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2039,6 +2041,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='memel-153')buildMemel153(w,d,helpers);
     else if(id==='memel-west')buildMemelWest(w,d,helpers);
     else if(id==='libau-park')buildLibauPark(w,d,helpers);
+    else if(id==='libau-noord-west')buildLibauNoordWest(w,d,helpers);
+    else if(id==='libau-noord-oost')buildLibauNoordOost(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);

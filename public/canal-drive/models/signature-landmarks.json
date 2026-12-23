@@ -361000,6 +361000,435 @@
       "triangles": 19508,
       "bytes": 247660,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "libau-noord-west": {
+      "id": "libau-noord-west",
+      "name": "Libau-eiland, U-block west with the pavilion",
+      "modelUrl": "./models/libau-noord-west.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012570379",
+        "NL.IMBAG.Pand.0363100012570384"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88307305,
+          52.39284055
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 49.5,
+        "widthMetres": 53.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.88307305,
+          52.39284055
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012570379 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00034 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.5,
+      "galleryView": {
+        "yawDeg": 320,
+        "pitchDeg": 14
+      },
+      "bagYear": 2024,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#8d5248",
+        "red": "#955146",
+        "greyBrick": "#5a5a64",
+        "ochre": "#b0654a",
+        "stone": "#ebe6da",
+        "white": "#efece4",
+        "pink": "#8b8468",
+        "concrete": "#b9b6ad"
+      },
+      "attribution": {
+        "title": "Libau-eiland, U-block west with the pavilion",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00034/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8826572,
+                52.3927367
+              ],
+              [
+                4.88283,
+                52.3926121
+              ],
+              [
+                4.8828473,
+                52.3925996
+              ],
+              [
+                4.8829405,
+                52.3926479
+              ],
+              [
+                4.8829334,
+                52.3926531
+              ],
+              [
+                4.8829262,
+                52.3926494
+              ],
+              [
+                4.8828254,
+                52.3927211
+              ],
+              [
+                4.8828913,
+                52.3927554
+              ],
+              [
+                4.8828714,
+                52.3927698
+              ],
+              [
+                4.8828928,
+                52.392781
+              ],
+              [
+                4.8829128,
+                52.3927666
+              ],
+              [
+                4.8831633,
+                52.3928962
+              ],
+              [
+                4.8831444,
+                52.3929099
+              ],
+              [
+                4.8831662,
+                52.3929212
+              ],
+              [
+                4.8831852,
+                52.3929075
+              ],
+              [
+                4.8832519,
+                52.3929421
+              ],
+              [
+                4.8833582,
+                52.3928653
+              ],
+              [
+                4.883359,
+                52.3928647
+              ],
+              [
+                4.8834448,
+                52.3929097
+              ],
+              [
+                4.88344,
+                52.3929131
+              ],
+              [
+                4.8834015,
+                52.3929409
+              ],
+              [
+                4.8833685,
+                52.3929648
+              ],
+              [
+                4.8833307,
+                52.3929921
+              ],
+              [
+                4.8832928,
+                52.3930195
+              ],
+              [
+                4.8832552,
+                52.3930466
+              ],
+              [
+                4.8829801,
+                52.3929042
+              ],
+              [
+                4.8829735,
+                52.392901
+              ],
+              [
+                4.8829727,
+                52.3929017
+              ],
+              [
+                4.8829533,
+                52.3928919
+              ],
+              [
+                4.8829541,
+                52.3928912
+              ],
+              [
+                4.8827409,
+                52.3927805
+              ],
+              [
+                4.8826572,
+                52.3927367
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8830081,
+                52.392798
+              ],
+              [
+                4.8831002,
+                52.3927316
+              ],
+              [
+                4.8831011,
+                52.3927309
+              ],
+              [
+                4.8832021,
+                52.3927832
+              ],
+              [
+                4.8832012,
+                52.3927838
+              ],
+              [
+                4.8831127,
+                52.3928476
+              ],
+              [
+                4.8830873,
+                52.3928344
+              ],
+              [
+                4.8830836,
+                52.3928371
+              ],
+              [
+                4.8830081,
+                52.392798
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -28.473125457763672,
+          -0.10999999940395355,
+          -23.106555938720703
+        ],
+        "max": [
+          25.42714500427246,
+          16.559999465942383,
+          26.951871871948242
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88307305,
+          52.39284055
+        ],
+        "altitudeMetres": -0.10999999940395355,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 53.90027046203613,
+        "heightMetres": 16.669999465346336,
+        "depthMetres": 50.058427810668945,
+        "depthCoverage": 0.9321867376288444
+      },
+      "triangles": 14724,
+      "bytes": 190968,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "libau-noord-oost": {
+      "id": "libau-noord-oost",
+      "name": "Libau-eiland, U-block east",
+      "modelUrl": "./models/libau-noord-oost.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012570386"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88385182,
+          52.39317602
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 44.2,
+        "widthMetres": 46.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.88385182,
+          52.39317602
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012570386 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00034 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.5,
+      "galleryView": {
+        "yawDeg": 320,
+        "pitchDeg": 14
+      },
+      "bagYear": 2024,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#8d5248",
+        "red": "#955146",
+        "greyBrick": "#5a5a64",
+        "ochre": "#b0654a",
+        "stone": "#ebe6da",
+        "white": "#efece4",
+        "pink": "#8b8468",
+        "concrete": "#b9b6ad"
+      },
+      "attribution": {
+        "title": "Libau-eiland, U-block east",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00034/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8833889,
+              52.3931198
+            ],
+            [
+              4.8835795,
+              52.3929836
+            ],
+            [
+              4.8837297,
+              52.3930624
+            ],
+            [
+              4.8836803,
+              52.3930975
+            ],
+            [
+              4.8836153,
+              52.3930632
+            ],
+            [
+              4.8835567,
+              52.3931049
+            ],
+            [
+              4.8838844,
+              52.3932777
+            ],
+            [
+              4.8839916,
+              52.3932006
+            ],
+            [
+              4.8840161,
+              52.3932136
+            ],
+            [
+              4.8840175,
+              52.3932126
+            ],
+            [
+              4.8840194,
+              52.3932137
+            ],
+            [
+              4.884009,
+              52.3932213
+            ],
+            [
+              4.884041,
+              52.3932378
+            ],
+            [
+              4.8840501,
+              52.3932317
+            ],
+            [
+              4.8840771,
+              52.393246
+            ],
+            [
+              4.883886,
+              52.3933819
+            ],
+            [
+              4.8833889,
+              52.3931198
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -31.358888626098633,
+          -0.10999999940395355,
+          -22.695411682128906
+        ],
+        "max": [
+          15.966115951538086,
+          16.559999465942383,
+          21.80766487121582
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88385182,
+          52.39317602
+        ],
+        "altitudeMetres": -0.10999999940395355,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 47.32500457763672,
+        "heightMetres": 16.669999465346336,
+        "depthMetres": 44.50307655334473,
+        "depthCoverage": 0.9488928902632138
+      },
+      "triangles": 11990,
+      "bytes": 157940,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

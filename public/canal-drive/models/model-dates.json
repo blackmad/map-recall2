@@ -7916,6 +7916,16 @@
       "version": "a6f98135d3bd8452",
       "dateSource": "asset-update"
     },
+    "libau-noord-oost": {
+      "updatedAt": "2026-12-23T06:09:52.978Z",
+      "version": "94b5d33a0ce46cd3",
+      "dateSource": "asset-update"
+    },
+    "libau-noord-west": {
+      "updatedAt": "2026-12-23T06:09:35.586Z",
+      "version": "a630633f3e0f39cd",
+      "dateSource": "asset-update"
+    },
     "libau-park": {
       "updatedAt": "2026-12-23T06:02:02.586Z",
       "version": "347193a19de40e70",
