@@ -13302,5 +13302,70 @@
    "triangles": 319,
    "cap": 320
   }
+ },
+ "singel-421": {
+  "sourceHash": "ec6c4c6959983cd8",
+  "buildVersion": 2,
+  "bytes": 32164,
+  "triangles": 1230,
+  "lod2": {
+   "sourceHash": "ec6c4c6959983cd8",
+   "buildVersion": 6,
+   "bytes": 7796,
+   "triangles": 196,
+   "cap": 320
+  }
+ },
+ "herengracht-480": {
+  "sourceHash": "d015632f80461a14",
+  "buildVersion": 2,
+  "bytes": 32528,
+  "triangles": 1305,
+  "lod2": {
+   "sourceHash": "d015632f80461a14",
+   "buildVersion": 6,
+   "bytes": 9600,
+   "triangles": 283,
+   "cap": 320
+  }
+ },
+ "herengracht-527": {
+  "sourceHash": "0ca71ee822f4faa4",
+  "buildVersion": 2,
+  "bytes": 27948,
+  "triangles": 971,
+  "lod2": {
+   "sourceHash": "0ca71ee822f4faa4",
+   "buildVersion": 6,
+   "bytes": 6480,
+   "triangles": 144,
+   "cap": 320
+  }
+ },
+ "herengracht-539-541": {
+  "sourceHash": "86ea1ef55f30f301",
+  "buildVersion": 2,
+  "bytes": 41188,
+  "triangles": 1791,
+  "lod2": {
+   "sourceHash": "86ea1ef55f30f301",
+   "buildVersion": 6,
+   "bytes": 10232,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "keizersgracht-662-668": {
+  "sourceHash": "dfc2862a5497e6d1",
+  "buildVersion": 2,
+  "bytes": 53636,
+  "triangles": 2503,
+  "lod2": {
+   "sourceHash": "dfc2862a5497e6d1",
+   "buildVersion": 6,
+   "bytes": 10680,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }

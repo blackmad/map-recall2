@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-421",
+ "pand": "0363100012175032",
+ "brief": "scripts/landmarks/singel-421-brief.md",
+ "signature": [
+  "arms",
+  "shields",
+  "dormers",
+  "door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-61",
+   "bearing": 61,
+   "lengthM": 32.6,
+   "centre": [
+    4.889463,
+    52.3681175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-232",
+   "bearing": 232,
+   "lengthM": 18.7,
+   "centre": [
+    4.8892995,
+    52.367971
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00617",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "arms",
+     "kind": "crest",
+     "where": "the city's arms with two lions in a round pediment through the lijst",
+     "approxSizeM": [
+      3.4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002947_pano_0001_000141",
+     "how": "cityArms, poly"
+    },
+    {
+     "id": "shields",
+     "kind": "relief",
+     "where": "three small shields under the middle window",
+     "approxSizeM": [
+      1.9,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002947_pano_0001_000141",
+     "how": "cartouche"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "two hoisting dormers with dark hatches",
+     "approxSizeM": [
+      1.8,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002947_pano_0001_000141",
+     "how": "lidDormer"
+    },
+    {
+     "id": "door",
+     "kind": "other",
+     "where": "white door case under a moulded lid",
+     "approxSizeM": [
+      3.0,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002947_pano_0001_000141",
+     "how": "puiPosts, slab"
+    }
+   ]
+  },
+  {
+   "tag": "w03-330",
+   "bearing": 330,
+   "lengthM": 7.5,
+   "centre": [
+    4.8892975,
+    52.368228
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

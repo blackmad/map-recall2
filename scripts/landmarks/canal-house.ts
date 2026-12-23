@@ -5,7 +5,7 @@ import {buildHandBlock, drawHoistBeam, longBand, type Front, type Win} from './h
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {along, faceWindow, front, gableEndsOn, nearestRing, onFront, type Line} from './canal-monument-row-kit';
 import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
-import {stoop} from './canal-front-kit';
+import {clipRing, lumps, stoop} from './canal-front-kit';
 import type {NeckGableSpec} from './neck-gable';
 
 /**
@@ -185,3 +185,42 @@ export function onOnePlane(src: RowSource, fronts: {k: number; at: Line; tol?: n
   return {...src, nativeRings: src.nativeRings.map((r, k) => r.map(([x, z]) => fix(k, x, z))),
     surfaces: src.surfaces.map((q, i) => ({...q, rings: q.rings.map(r => r.map(([x, y, z]) => { const [a, c] = fix(src.surfacePand[i], x, z); return [a, y, c]; }))}))};
 }
+
+/** White casings round openings whose sashes are painted dark: two posts and a lintel on the wall's face, 6 cm proud. */
+export function casings(b: BuildingTools, F: FR, wins: Win[], col: Col, w = 0.12, d = 0.06) {
+  for (const o of wins) {
+    for (const e of [-1, 1]) slab(b, F.f, o.s + e * (o.w + w) / 2, o.y[0], w, o.y[1] - o.y[0], d, col, 0);
+    slab(b, F.f, o.s, o.y[1], o.w + 2 * w, w, d, col, 0);
+  }
+}
+/** A dormer standing on the lijst under a round lid, its hatch or window on the front, a hoist beam in the lid; `foot` its curled sides. */
+export function lidDormer(b: BuildingTools, F: FR, s: number, y: number, w: number, h: number, c: {stone: Col; fill: Col; dark: Col}, o: {out?: number; back?: number; rise?: number; foot?: number; bars?: [number, number]; beam?: number} = {}) {
+  const out = o.out ?? -0.05, back = o.back ?? 2, r = w / 2 + 0.16, rise = o.rise ?? 0.42, foot = o.foot ?? 0.3, iw = w - 0.36, ih = h - 0.3;
+  slab(b, F.f, s, y, w, h, back, c.stone, out - back);
+  poly(b, F.f, s, y + h, [[r, 0], [r, 0.12], ...Array.from({length: 9}, (_, i): [number, number] => [r * Math.cos(Math.PI * (i + 0.5) / 9), 0.12 + rise * Math.sin(Math.PI * (i + 0.5) / 9)]), [-r, 0.12], [-r, 0]], back + 0.14, c.stone, out - back - 0.02);
+  slab(b, F.f, s, y + 0.14, iw, ih, 0.04, c.fill, out);
+  const [nx, ny] = o.bars ?? [2, 1];
+  for (let k = 1; k < nx; k++) slab(b, F.f, s - iw / 2 + iw * k / nx, y + 0.14, 0.045, ih, 0.035, c.stone, out + 0.04);
+  for (let k = 1; k < ny; k++) slab(b, F.f, s, y + 0.14 + ih * k / ny, iw, 0.045, 0.045, c.stone, out + 0.04);
+  for (const e of [-1, 1]) poly(b, F.f, s + e * (w / 2 - 0.01), y, ([[0, 0], [foot, 0], [foot * 0.95, 0.2], [foot * 0.45, h * 0.35], [foot * 0.25, h * 0.7], [0, h * 0.85]] as [number, number][]).map(([x, v]): [number, number] => [e * x, v]), 0.14, c.stone, out - 0.16);
+  if (o.beam) drawHoistBeam(b, F, s, y + h + rise * 0.55, {c: c.stone, hookC: c.dark, reach: o.beam, out: out + 0.1, hook: {}});
+}
+/** Amsterdam's arms: the red shield with its black pale and three white crosses between two lions, under the crown. `h` over all. */
+export function cityArms(b: BuildingTools, F: FR, s: number, y: number, h: number, out: number, c: {red: Col; pale: Col; white: Col; gold: Col}) {
+  const sw = h * 0.3, sh = h * 0.6;
+  poly(b, F.f, s, y + h * 0.1, [[-sw / 2, sh], [-sw / 2, sh * 0.25], [0, 0], [sw / 2, sh * 0.25], [sw / 2, sh]], 0.1, c.red, out);
+  slab(b, F.f, s, y + h * 0.16, sw * 0.46, sh * 0.89, 0.05, c.pale, out + 0.1);
+  for (let k = 0; k < 3; k++) for (const e of [-1, 1]) { const a = sw * 0.16, t = sw * 0.045; poly(b, F.f, s, y + h * (0.28 + 0.155 * k), ([[-a - t, -a + t], [-a + t, -a - t], [a + t, a - t], [a - t, a + t]] as [number, number][]).map(([x, v]): [number, number] => [e * x, v]).sort(() => 0), 0.04, c.white, out + 0.15); }
+  slab(b, F.f, s, y + h * 0.71, sw * 0.95, h * 0.06, 0.16, c.gold, out);
+  for (const x of [-0.36, 0, 0.36]) poly(b, F.f, s + x * sw, y + h * 0.77, [[-sw * 0.15, 0], [sw * 0.15, 0], [0, h * 0.13]], 0.12, c.gold, out);
+  // the lions stand on their hind legs, a paw on the shield, tails out
+  for (const e of [-1, 1]) lumps(b, F.f, s + e * h * 0.3, y, out, [[0, h * 0.36, h * 0.12, 0.8, 1.7, 0.6], [-e * h * 0.03, h * 0.62, h * 0.09, 1, 1, 0.8], [-e * h * 0.1, h * 0.46, h * 0.045, 1.9, 0.8, 0.8], [e * h * 0.03, h * 0.12, h * 0.07, 0.9, 1.7, 0.7], [-e * h * 0.06, h * 0.08, h * 0.05, 1, 1.7, 0.7], [e * h * 0.13, h * 0.3, h * 0.035, 0.8, 3.2, 0.8]], c.gold);
+}
+/** One outline the map draws round several houses, cut at these places along its front (square to it): a ring per house, every ring with all the outline's surfaces. */
+export function cutOutline(src: RowSource, k: number, F: Line, cuts: number[]): RowSource {
+  const s = (p: number[]) => (p[0] - F.A[0]) * F.U[0] + (p[1] - F.A[1]) * F.U[1], ends = [-1e3, ...cuts, 1e3], own = src.surfaces.filter((_, i) => src.surfacePand[i] === k);
+  const rings = ends.slice(1).map((z, i) => { const left = i ? clipRing(src.nativeRings[k], p => s(p) - ends[i]) : src.nativeRings[k]; return z < 1e3 ? clipRing(left, p => z - s(p)) : left; });
+  return {nativeRings: rings, surfaces: rings.flatMap(() => own), surfacePand: rings.flatMap((_, r) => own.map(() => r))};
+}
+/** The stretch `s0..s1` of a front as a front of its own. */
+export const stretch = (F: Line, s0: number, s1: number): Line => ({...F, A: along(F, s0), L: s1 - s0});

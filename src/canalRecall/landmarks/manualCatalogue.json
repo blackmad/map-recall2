@@ -320538,5 +320538,624 @@
     ]
    ]
   }
+ },
+ {
+  "id": "singel-421",
+  "name": "Singel 421",
+  "modelUrl": "./models/singel-421.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012175032"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88935715,
+    52.36807062
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 37.8,
+   "widthMetres": 26.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.88935715,
+    52.36807062
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012175032 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.6,
+  "galleryView": {
+   "yawDeg": -128,
+   "pitchDeg": 10
+  },
+  "bagYear": 1609,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#a8823c",
+   "glass": "#4e5f68",
+   "brick": "#3f3b40",
+   "red": "#8a2f2c"
+  },
+  "attribution": {
+   "title": "Singel 421",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8892477,
+      52.3682089
+     ],
+     [
+      4.8892847,
+      52.3681689
+     ],
+     [
+      4.8893554,
+      52.3680926
+     ],
+     [
+      4.8892115,
+      52.3680347
+     ],
+     [
+      4.8892147,
+      52.3680322
+     ],
+     [
+      4.8893826,
+      52.367903
+     ],
+     [
+      4.8895965,
+      52.3679653
+     ],
+     [
+      4.8895785,
+      52.3679876
+     ],
+     [
+      4.8893427,
+      52.3682425
+     ],
+     [
+      4.8892477,
+      52.3682089
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "herengracht-480",
+  "name": "Herengracht 480",
+  "modelUrl": "./models/herengracht-480.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012167958"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89197805,
+    52.36493749
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 30.6,
+   "widthMetres": 20.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.89197805,
+    52.36493749
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012167958 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.6,
+  "galleryView": {
+   "yawDeg": -13,
+   "pitchDeg": 10
+  },
+  "bagYear": 1665,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#454147",
+   "sandstone": "#b5a893"
+  },
+  "attribution": {
+   "title": "Herengracht 480",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8921311,
+      52.3650608
+     ],
+     [
+      4.8920866,
+      52.3650667
+     ],
+     [
+      4.8920479,
+      52.3650718
+     ],
+     [
+      4.8919991,
+      52.3650783
+     ],
+     [
+      4.8919604,
+      52.3650835
+     ],
+     [
+      4.8919168,
+      52.3650892
+     ],
+     [
+      4.8918529,
+      52.3649127
+     ],
+     [
+      4.8918279,
+      52.3648434
+     ],
+     [
+      4.8918494,
+      52.3648405
+     ],
+     [
+      4.8918808,
+      52.3649273
+     ],
+     [
+      4.8919332,
+      52.3649203
+     ],
+     [
+      4.8919284,
+      52.3649071
+     ],
+     [
+      4.891934,
+      52.3649017
+     ],
+     [
+      4.8919789,
+      52.3648957
+     ],
+     [
+      4.8919877,
+      52.3648991
+     ],
+     [
+      4.8919924,
+      52.3649123
+     ],
+     [
+      4.8920448,
+      52.3649052
+     ],
+     [
+      4.8920337,
+      52.3648745
+     ],
+     [
+      4.8920143,
+      52.3648771
+     ],
+     [
+      4.891994,
+      52.364821
+     ],
+     [
+      4.892042,
+      52.3648145
+     ],
+     [
+      4.8920809,
+      52.3649221
+     ],
+     [
+      4.8921311,
+      52.3650608
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "herengracht-527",
+  "name": "Herengracht 527",
+  "modelUrl": "./models/herengracht-527.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012179345"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89348089,
+    52.3653751
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 28.5,
+   "widthMetres": 18.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.89348089,
+    52.3653751
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012179345 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.6,
+  "galleryView": {
+   "yawDeg": 167,
+   "pitchDeg": 10
+  },
+  "bagYear": 1770,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#d8cdb4",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#8a5f4c",
+   "sandstone": "#cbb893",
+   "red": "#7c3d2a"
+  },
+  "attribution": {
+   "title": "Herengracht 527",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8936347,
+      52.3654383
+     ],
+     [
+      4.8934509,
+      52.3654627
+     ],
+     [
+      4.8934761,
+      52.365533
+     ],
+     [
+      4.893443,
+      52.3655374
+     ],
+     [
+      4.8933619,
+      52.3653106
+     ],
+     [
+      4.8933777,
+      52.3653085
+     ],
+     [
+      4.893448,
+      52.3652992
+     ],
+     [
+      4.8934939,
+      52.3652931
+     ],
+     [
+      4.8935442,
+      52.3652864
+     ],
+     [
+      4.8935786,
+      52.3652818
+     ],
+     [
+      4.8936347,
+      52.3654383
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "herengracht-539-541",
+  "name": "Herengracht 539-541",
+  "modelUrl": "./models/herengracht-539-541.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012169154"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89446479,
+    52.36521853
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 34.5,
+   "widthMetres": 35.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89446479,
+    52.36521853
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012169154 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18,
+  "galleryView": {
+   "yawDeg": 167,
+   "pitchDeg": 10
+  },
+  "bagYear": 1720,
+  "materialOverrides": {
+   "concrete": "#8f8678",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#83604f",
+   "sandstone": "#a59b8a"
+  },
+  "attribution": {
+   "title": "Herengracht 539-541",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8947271,
+      52.3653859
+     ],
+     [
+      4.8947287,
+      52.3653903
+     ],
+     [
+      4.8943036,
+      52.3654478
+     ],
+     [
+      4.8942134,
+      52.3651961
+     ],
+     [
+      4.8942593,
+      52.3651899
+     ],
+     [
+      4.8942894,
+      52.3651858
+     ],
+     [
+      4.8943468,
+      52.3651781
+     ],
+     [
+      4.8943776,
+      52.3651739
+     ],
+     [
+      4.8944248,
+      52.3651675
+     ],
+     [
+      4.8944952,
+      52.3651583
+     ],
+     [
+      4.8945254,
+      52.3651543
+     ],
+     [
+      4.8945727,
+      52.3651481
+     ],
+     [
+      4.8946043,
+      52.365144
+     ],
+     [
+      4.8946387,
+      52.3651395
+     ],
+     [
+      4.8947271,
+      52.3653859
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "keizersgracht-662-668",
+  "name": "Keizersgracht 662-668",
+  "modelUrl": "./models/keizersgracht-662-668.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012175159"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89274402,
+    52.36349929
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 34.7,
+   "widthMetres": 34.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.89274402,
+    52.36349929
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012175159 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 18.6,
+  "galleryView": {
+   "yawDeg": -13,
+   "pitchDeg": 10
+  },
+  "bagYear": 1740,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#47424a",
+   "ochre": "#5c4d4f",
+   "bronze": "#a9824f",
+   "sandstone": "#a39987"
+  },
+  "attribution": {
+   "title": "Keizersgracht 662-668",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.893063,
+      52.3635322
+     ],
+     [
+      4.8930618,
+      52.3635321
+     ],
+     [
+      4.8929654,
+      52.3635455
+     ],
+     [
+      4.8929296,
+      52.3635504
+     ],
+     [
+      4.8928773,
+      52.3635576
+     ],
+     [
+      4.8928415,
+      52.3635626
+     ],
+     [
+      4.8927473,
+      52.3635756
+     ],
+     [
+      4.8927436,
+      52.3635765
+     ],
+     [
+      4.8927098,
+      52.3635809
+     ],
+     [
+      4.892689,
+      52.3635836
+     ],
+     [
+      4.8926662,
+      52.3635869
+     ],
+     [
+      4.8926152,
+      52.3635935
+     ],
+     [
+      4.89259,
+      52.3635968
+     ],
+     [
+      4.8925708,
+      52.363543
+     ],
+     [
+      4.8925616,
+      52.3635172
+     ],
+     [
+      4.8925563,
+      52.3635022
+     ],
+     [
+      4.8926335,
+      52.3634919
+     ],
+     [
+      4.892619,
+      52.363451
+     ],
+     [
+      4.8926065,
+      52.3634158
+     ],
+     [
+      4.8925966,
+      52.3633881
+     ],
+     [
+      4.8926376,
+      52.3633826
+     ],
+     [
+      4.8926203,
+      52.3633342
+     ],
+     [
+      4.8929756,
+      52.3632867
+     ],
+     [
+      4.8929788,
+      52.3632959
+     ],
+     [
+      4.893063,
+      52.3635322
+     ]
+    ]
+   ]
+  }
  }
 ]
