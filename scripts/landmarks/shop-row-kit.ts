@@ -57,6 +57,15 @@ export function mansard(street: P2[], rest: P2[], eave: number, deck: number, ru
 }
 
 const segGap = (p: P2, a: P2, b: P2) => { const L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, k = Math.max(0, Math.min(1, ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / L2)); return dist(p, lerp(a, b, k)); };
+/** A roof plane through its first three corners, given with their heights. */
+export function slope(pts: [P2, number][], roofCol: Col, wall: Col): Cell {
+  const [[a, p], [c, q], [d, r]] = pts, ux = c[0] - a[0], uz = c[1] - a[1], vx = d[0] - a[0], vz = d[1] - a[1], D = ux * vz - uz * vx;
+  return {ring: pts.map(x => x[0]), h: v => { const x = v[0] - a[0], z = v[1] - a[1], k = (x * vz - z * vx) / D, m = (ux * z - uz * x) / D; return p + k * (q - p) + m * (r - p); }, roof: roofCol, wall};
+}
+/** Roof of one house of a row: its ridge runs back from `k` behind the street front (left `a`, right `e`), hipped to the street, to the back corners. */
+export const hipped = (a: P2, e: P2, k: P2, [backA, backE, backM]: [P2, P2, P2], eave: number, ridge: number, roofCol: Col, wall: Col): Cell[] =>
+  ([[[a, eave], [e, eave], [k, ridge]], [[a, eave], [k, ridge], [backM, ridge], [backA, eave]], [[e, eave], [backE, eave], [backM, ridge], [k, ridge]]] as [P2, number][][]).map(r => slope(r, roofCol, wall));
+
 /**
  * Draws the cells: their roofs, and every wall that follows from them: down to the ground where nothing stands next door, down to the
  * neighbour's roof where that is lower, none where it is as high. Walls on a `street` line are left to the builder's Fronts. Free walls
