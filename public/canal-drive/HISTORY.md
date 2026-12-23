@@ -22,11 +22,11 @@
 ## Plants on eight more streets, off the doors, with finer leaves (2026-12-23)
 
 - **Read by eye** from the 2025 panoramas: Tichelstraat, Palestrinastraat, Kwakersstraat, Bloemstraat, Eerste and Tweede Leliedwarsstraat, Tweede
-  Egelantiersdwarsstraat, Tweede Looiersdwarsstraat. 247 readings; 24 streets and 1,137 things in all.
+  Egelantiersdwarsstraat, Tweede Looiersdwarsstraat. 247 readings; 24 streets and 1,140 things in all.
 - **Doors.** A plant read beside a door in the photo stood in front of the door the game draws, because a generated front puts its door where its own
   bays say. `front-doors.ts` lists the drawn doors near the readings (1,577; not those of custom models, block faces and shop fronts) by running the
-  mesher's own extras pass, and `build-front-greens.ts` moves a thing at most 1.6 m to the side (`offDoors.ts`): 320 moved, 47 plants drawn smaller to
-  fit between two doors, 35 left out. Run `front-doors.ts` first when a street is added or fronts change.
+  mesher's own extras pass, and `build-front-greens.ts` moves a thing at most 1.6 m to the side (`offDoors.ts`): 308 moved, 43 plants drawn smaller to
+  fit between two doors, 32 left out. Run `front-doors.ts` first when a street is added or fronts change.
 - **Leaves** within 26 m (14 m on a phone) are smaller and nearly four times as many, seen from outside only. Fewer small leaves were tried first and
   showed the dark mass behind them. A hedge piece is 2,010 triangles close by, was 1,090; far shapes are unchanged. Frame time is not measured.
 
