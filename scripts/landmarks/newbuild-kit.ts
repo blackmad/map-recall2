@@ -14,6 +14,8 @@
  * from outside. No Node imports: the kit can run in the browser.
  */
 import type {BuildingTools} from './cultural-builders';
+import {raisedLettering} from './ornament-kit';
+import {put} from './nearbar-kit';
 import {addPolys, face, flushFaces, planFrame, resetFaces, sub, wall, type Col, type Face, type FR, type P2} from './modern-front-kit';
 
 export const ORIGIN = {lng: 4.885, lat: 52.394, mx: 111320 * Math.cos(52.394 * Math.PI / 180), my: 111250};
@@ -278,6 +280,40 @@ export function buildMass(b: BuildingTools, at: (p: P2) => P2, m: Mass) {
     const a = e(p.i, p.t[0]), c = e(p.i, p.t[1]), d = e(p.j, p.s[0]), f = e(p.j, p.s[1]);
     wall(b, G.fr(f, a), y0, p.h, p.side); wall(b, G.fr(c, d), y0, p.h, p.side); G.capDown(b, [a, c, d, f], p.h, p.ceiling);
   }
+}
+export type PointWindow = Glaze & {a: number; z: number; /** sill, foot of the slopes and tip */ y0: number; sh: number; tip: number; /** a heavy rail across at this height */ rail?: [number, number, Col]};
+/** A gabled piece of wall t0..t1 from y0 up to eaves and a ridge in its middle, with (when asked) a window that follows the gable. */
+export function gableWall(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, eave: number, ridge: number, c: Col, w?: PointWindow) {
+  const m = (t0 + t1) / 2, put = (pts: Q3[], col: Col) => addPolys(b, F.f, [{pts}], col);
+  if (!w) { put([[t0, y0, 0], [t1, y0, 0], [t1, eave, 0], [m, ridge, 0], [t0, eave, 0]], c); return; }
+  const {a, z} = w, mw = (a + z) / 2, d = w.depth ?? 0.18, e = w.edge ?? 0.09, fr = w.frame ?? 'frame';
+  if (w.y0 > y0 + 0.01) put([[t0, y0, 0], [t1, y0, 0], [t1, w.y0, 0], [t0, w.y0, 0]], c);
+  put([[t0, w.y0, 0], [a, w.y0, 0], [a, w.sh, 0], [t0, eave, 0]], c); put([[t0, eave, 0], [a, w.sh, 0], [mw, w.tip, 0], [m, ridge, 0]], c);
+  put([[z, w.y0, 0], [t1, w.y0, 0], [t1, eave, 0], [z, w.sh, 0]], c); put([[z, w.sh, 0], [t1, eave, 0], [m, ridge, 0], [mw, w.tip, 0]], c);
+  const ring: [number, number][] = [[a, w.y0], [z, w.y0], [z, w.sh], [mw, w.tip], [a, w.sh]];
+  put(ring.map(([t, y]) => [t, y, -d] as Q3), w.glass ?? 'glass');
+  ring.forEach(([t, y], i) => { const [s, u] = ring[(i + 1) % 5]; put([[t, y, 0], [t, y, -d], [s, u, -d], [s, u, 0]], c); });
+  const o = -d + 0.05, at = (t: number) => w.sh + (w.tip - w.sh) * (1 - Math.abs(t - mw) / (mw - a)), bar = (s: number, u: number, y: number, h: number, oo: number, col: Col) => put([[s, y, oo], [u, y, oo], [u, y + h, oo], [s, y + h, oo]], col);
+  bar(a, z, w.y0, e, o, fr); bar(a, a + e, w.y0 + e, w.sh - w.y0 - e, o, fr); bar(z - e, z, w.y0 + e, w.sh - w.y0 - e, o, fr);
+  const k = e * 1.4; put([[a, w.sh - k, o], [mw, w.tip - k, o], [mw, w.tip, o], [a, w.sh, o]], fr); put([[mw, w.tip - k, o], [z, w.sh - k, o], [z, w.sh, o], [mw, w.tip, o]], fr);
+  const n = w.cols ?? 3; for (let i = 1; i < n; i++) { const t = a + (z - a) * i / n; bar(t - e / 2, t + e / 2, w.y0 + e, at(t) - w.y0 - e - k * 0.6, o - 0.004, fr); }
+  for (const u of w.bars ?? []) { const y = w.y0 + (w.tip - w.y0) * u, h = y > w.sh ? (mw - a) * (1 - (w.tip - y) / (w.tip - w.sh)) : 0; bar(a + h, z - h, y - e / 2, e, o + 0.004, fr); }
+  if (w.rail) bar(a, z, w.rail[0], w.rail[1], o + 0.03, w.rail[2]);
+}
+/** The two slopes of a ridge roof between a front frame and a rear one that looks the other way, both cut t0..t1 from the front's left. */
+export function saddle(b: BuildingTools, F: FR, t0: number, t1: number, deep: number, eave: number, ridge: number, c: Col) {
+  const m = (t0 + t1) / 2;
+  addPolys(b, F.f, [{pts: [[t0, eave, 0], [m, ridge, 0], [m, ridge, -deep], [t0, eave, -deep]]}, {pts: [[m, ridge, 0], [t1, eave, 0], [t1, eave, -deep], [m, ridge, -deep]]}], c);
+}
+/** The wall frame of a front line, for the pieces a builder hangs on it itself. */
+export const frontOf = (at: (p: P2) => P2, A: P2, B: P2): FR => G.fr(at(A), at(B));
+/** Raised letters one by one, their middles `step` apart from t, each drawn `wide` times its natural width. */
+export function spacedLetters(b: BuildingTools, F: FR, text: string, t: number, y: number, h: number, step: number, wide: number, c: Col, out = 0) {
+  [...text].forEach((ch, i) => {
+    if (ch === ' ') return;
+    const g = raisedLettering({text: ch, heightM: h, maxWidthM: 9, depthM: 0.06}).geometry; g.computeBoundingBox(); const q = g.boundingBox!;
+    g.translate(-(q.min.x + q.max.x) / 2, -q.min.y, 0); g.scale(wide, 1, 1); put(b, F.f, g, t + step * i, y, out, c);
+  });
 }
 /** Ends a build: cuts every opening of the parts drawn since `beginParts`. */
 export const beginParts = resetFaces, endParts = flushFaces;

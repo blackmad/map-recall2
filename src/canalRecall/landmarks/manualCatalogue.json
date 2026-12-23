@@ -16015,159 +16015,76 @@
     "spatialSuppression": false,
     "footprint": {
       "centre": [
-        4.878,
-        52.3951
+        4.87800001,
+        52.39507565
       ],
       "headingDegrees": 0,
-      "lengthMetres": 26.9,
-      "widthMetres": 26.8
+      "lengthMetres": 26.7,
+      "widthMetres": 27
+    },
+    "surveyed": {
+      "anchor": [
+        4.87800001,
+        52.39507565
+      ],
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012244558 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_20_07_00710 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "surveyed": {
-      "anchor": [
-        4.878,
-        52.3951
-      ],
-      "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 NL.IMBAG.Pand.0363100012244558 (ground 0.78 m NAP)"
+    "heightMetres": 30.5,
+    "galleryView": {
+      "yawDeg": 320,
+      "pitchDeg": 14
     },
+    "bagYear": 2015,
     "materialOverrides": {
-      "wall": "#43302c",
-      "roof": "#58534f",
-      "frame": "#5f5a54",
-      "glass": "#5f6f78",
-      "slab": "#a9a398",
-      "rail": "#6b655d",
-      "glassRail": "#8a9aa0",
-      "dark": "#2b2a2b",
-      "door": "#6b645c",
-      "stone": "#d9d0bd",
-      "sign": "#d7d3c8",
-      "louvre": "#6e5a45"
+      "frame": "#8d8a80",
+      "glass": "#4f626c",
+      "dark": "#2b2e31",
+      "slate": "#4a4b4d",
+      "bronze": "#4b4742",
+      "canopyGlass": "#a9b9bd",
+      "brick": "#75564f",
+      "white": "#ece7d6",
+      "copper": "#8a8071",
+      "concrete": "#a9a397",
+      "sandstone": "#dcd5c6",
+      "ochre": "#b9a98b"
     },
-    "preservePositionPrecision": true,
     "attribution": {
-      "title": "Het Pakhuis, Haparandaweg 902-950 original architecture",
-      "author": "Map Recall",
-      "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012244558",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free native metre geometry: exact 3DBAG LoD2.2 walls and roofs with facade systems laid out from Gemeente Amsterdam panoramas (CC BY 4.0) by the block kit (src/canalRecall/blockBuilding). 2817 triangles. Rear and party walls are unmeasured. No invented POI."
+      "title": "Het Pakhuis, Haparandaweg 902-950",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00710/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
       "coordinates": [
         [
           [
-            4.878164421912388,
-            52.39509666726554
+            4.8780272,
+            52.3951958
           ],
           [
-            4.878198015860285,
-            52.39507239489759
+            4.877802,
+            52.3950789
           ],
           [
-            4.878164628010228,
-            52.3950550485088
+            4.8779729,
+            52.3949555
           ],
           [
-            4.878149685916838,
-            52.39504729608336
+            4.878198,
+            52.3950724
           ],
           [
-            4.878147624938439,
-            52.395048778296804
-          ],
-          [
-            4.878145181206909,
-            52.395044951491194
-          ],
-          [
-            4.878110350671972,
-            52.39502686848724
-          ],
-          [
-            4.87806200600725,
-            52.3950017606899
-          ],
-          [
-            4.8780590764736695,
-            52.39500388070427
-          ],
-          [
-            4.87804158759983,
-            52.39499511318721
-          ],
-          [
-            4.878043089169806,
-            52.39499195113187
-          ],
-          [
-            4.877972883412784,
-            52.39495549766439
-          ],
-          [
-            4.877941895130434,
-            52.39497787459576
-          ],
-          [
-            4.877801984139715,
-            52.39507895256917
-          ],
-          [
-            4.8778251701467,
-            52.39509099892203
-          ],
-          [
-            4.877847708417616,
-            52.39510269493353
-          ],
-          [
-            4.877868789282379,
-            52.39511363636363
-          ],
-          [
-            4.877890974242713,
-            52.3951251527129
-          ],
-          [
-            4.877912393696785,
-            52.39513628278836
-          ],
-          [
-            4.877934666984764,
-            52.39514783507007
-          ],
-          [
-            4.8779564103068696,
-            52.39515913582465
-          ],
-          [
-            4.87797844805446,
-            52.395170571325906
-          ],
-          [
-            4.8780011335381195,
-            52.39518234818541
-          ],
-          [
-            4.878027146029765,
-            52.39519584980237
-          ],
-          [
-            4.878125763846139,
-            52.395124595759974
-          ],
-          [
-            4.878164421912388,
-            52.39509666726554
+            4.8780272,
+            52.3951958
           ]
         ]
       ]
-    },
-    "heightMetres": 30.25,
-    "bagYear": 2015
+    }
   },
   {
     "id": "haparandaweg-650-706",
