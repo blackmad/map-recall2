@@ -158,3 +158,9 @@ test('a tram set into a street meets its bridge at one height, or both keep thei
   assert.ok(Math.min(...apart) < -15 && Math.min(...apart) > -40, `the bed runs some 20 m before the bridge: ${Math.min(...apart)}`);
   assert.ok(Math.max(...apart) > 29, 'and over the bridge');
 });
+
+test('a tram in the street under a road bridge keeps its rails under it (52.33656, 4.89007)', () => {
+  const m = railMeshes({ ways: [way([[-30, 0], [30, 0]], false, 'tram')], inCell: () => true, height: () => 0, paved: () => true, pavedDeck: x => (Math.abs(x) < 8 ? 6 : 0) });
+  const top = Math.max(...m.track.positions.filter((_, i) => i % 3 === 2));
+  assert.ok(m.track.indices.length && top < 0.2, `highest rail ${top}`);
+});
