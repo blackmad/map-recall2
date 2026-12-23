@@ -825,7 +825,6 @@
       "shopfront": {
        "colour": "#8a8a86",
        "fascia": true,
-       "display": "#8a8a86",
        "entrance": "left",
        "glazing": "single",
        "residentialDoor": {
@@ -833,7 +832,7 @@
         "colour": "#9a5a30"
        },
        "shopShare": 0.6,
-       "evidence": "strip 2022-03-21 x 1290-1490: a closed grey roller shutter at the left and a varnished timber house door at the right",
+       "evidence": "strip 2022-03-21 x 1290-1490: a shop window at the left (roller shutter down that day; the panorama of 2025-07-30 shows the glass) and a varnished timber house door at the right",
        "stallriser": "low",
        "stallriserColour": "#8a8a86"
       },
@@ -857,7 +856,7 @@
     "use": "shop",
     "photoDate": "2022-03-21",
     "agreement": "bag-only",
-    "note": "BAG winkelfunctie at 29; no OSM business; the shop is shuttered on 2022-03-21.",
+    "note": "BAG winkelfunctie at 29; no OSM business; shuttered on 2022-03-21, open as a clothes shop on 2025-07-30.",
     "bag": [
      "winkelfunctie"
     ],

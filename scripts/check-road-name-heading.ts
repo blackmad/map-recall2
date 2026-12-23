@@ -86,6 +86,8 @@ const host = {
 (host as Record<string, unknown>)._tickFeedbackTimeout ??= () => {};
 // A second chance (secondChance.ts) re-arms a missed street; this fixture has missed none.
 (host as Record<string, unknown>)._armSecondChance ??= () => {};
+// No junction call is open here (junctionCallRuntime.ts): the street under the wheels is the question.
+(host as Record<string, unknown>)._updateJunctionCall ??= () => false;
 // The route question's name (bridge decks answer with the street they carry,
 // bridgeStreetName.ts) is a runtime method; it must use the heading too.
 (host as Record<string, unknown>)._routeQuestionRoadName ??= GameRecallRuntime.prototype._routeQuestionRoadName;

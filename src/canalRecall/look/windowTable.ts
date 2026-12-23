@@ -9,7 +9,7 @@
 //
 // Packed as a small RGBA float DataTexture, WINDOW_TABLE_WIDTH texels per layer row, read with texelFetch by layer
 // (not a uniform array: iOS fragment-uniform limits). Layout of a row:
-//   texel 0                 header: (window count, cell canvas height px, 0, 0)
+//   texel 0                 header: (window count, cell canvas height px, 1 where the wall is painted as brick, 0)
 //   texels 1 + 4 i .. 4 + 4 i, window i (at most WINDOW_TABLE_MAX):
 //     t0  opening rect in cell uv: x0, x1, y0 (bottom), y1 (top); uv y runs up (the atlas rows are bottom-up)
 //     t1  shape (0 rect, 1 segmental, 2 arch), muntin pattern (MUNTIN codes), frame inset x, frame inset y (uv)
@@ -17,7 +17,7 @@
 //     t3  head rise (uv y; segmental), glass lift (look's calm), 0, 0
 // All lengths are fractions of the cell (u of BAY_PX, v of the cell's canvas height).
 
-import { BALCONY_BAND_TOP_PX, BAY_PX, GROUND_PX, STOREY_PX, SHOP_KINDS, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, pairLayout, RIBBON_GROUND, type BayVariant, type Look } from '../bayTextures.js';
+import { BALCONY_BAND_TOP_PX, BAY_PX, GROUND_PX, STOREY_PX, SHOP_KINDS, bayDoorWindowGeometry, bayWindowGeometry, canalGroundGeometry, groundWideOf, isSmoothCell, pairLayout, RIBBON_GROUND, type BayVariant, type Look } from '../bayTextures.js';
 import { BAY_ENTRIES, bayVariant } from '../bayLook.js';
 import { LOOK_VARIANTS } from './palette.js';
 import { PROCEDURAL_RECIPE_LAYER_OFFSET } from '../streetFacadeRendering.js';
@@ -32,7 +32,7 @@ export const SHAPE = { rect: 0, segmental: 1, arch: 2 } as const;
 
 /** One window in canvas pixels (y down from the cell's top), as `windowAt(p, x, y, w, h, v)` receives it. */
 export type CanvasWindow = { x: number; y: number; w: number; h: number; shape: keyof typeof SHAPE; muntin: number; inset: number; /** Vertical inset when it differs (the ribbon band). */ insetY?: number; frame: string; accent: boolean; rise: number };
-export type LayerWindows = { layer: number; cellH: number; windows: CanvasWindow[]; reason?: string };
+export type LayerWindows = { layer: number; cellH: number; windows: CanvasWindow[]; reason?: string; /** The cell's wall is brick (not the smooth plaster and render cells). */ brick?: boolean };
 
 const isShop = (kind: string) => (SHOP_KINDS as readonly string[]).includes(kind);
 
@@ -124,8 +124,8 @@ export function lookWindowLayers(look: Look): LayerWindows[] {
   for (const entry of BAY_ENTRIES) {
     const layer = entry.layer;
     if (entry.originalMasonry) { out[layer] = { layer, cellH: STOREY_PX, windows: [], reason: 'masonry cell' }; continue; }
-    const got = canvasWindows(bayVariant(entry), bayLook);
-    out[layer] = { layer, ...got, windows: got.windows.slice(0, WINDOW_TABLE_MAX) };
+    const variant = bayVariant(entry), got = canvasWindows(variant, bayLook);
+    out[layer] = { layer, ...got, brick: !isSmoothCell(variant), windows: got.windows.slice(0, WINDOW_TABLE_MAX) };
     if (got.windows.length > WINDOW_TABLE_MAX) out[layer].reason = `${got.windows.length} windows, table holds ${WINDOW_TABLE_MAX}`;
   }
   return out;
@@ -149,9 +149,11 @@ export function windowTableData(look: Look, layerCount?: number): { data: Float3
   const data = new Float32Array(WINDOW_TABLE_WIDTH * height * 4);
   let layersWithWindows = 0, windows = 0;
   for (const row of rows) {
-    if (row.layer >= height || !row.windows.length) continue;
-    layersWithWindows++;
+    if (row.layer >= height) continue;
     const base = row.layer * WINDOW_TABLE_WIDTH * 4, H = row.cellH;
+    if (row.brick) data[base + 2] = 1;
+    if (!row.windows.length) continue;
+    layersWithWindows++;
     data[base] = row.windows.length; data[base + 1] = H;
     row.windows.forEach((win, i) => {
       const o = base + (1 + 4 * i) * 4;

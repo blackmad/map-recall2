@@ -175,6 +175,20 @@ function cornerHouse() {
   polyFace(fS(0, MF.gDepth, CH.n1), [[(MF.top - CH.top) / k, MF.top], [MF.gDepth, MF.top], [MF.gDepth, CH.roof], [CH.mans, CH.roof]], 'red');
 }
 
+/**
+ * A door in a glass front (note 33667bc3: whole slabs read as black boards): timber stiles, rails and a kick panel round panes
+ * that show the glass behind. The panoramas (2025-07-31) show brown leaves glazed from knee height up, the wide one double.
+ */
+function glazedDoor(f: Parameters<typeof slab>[1], t: number, y: number, w: number, h: number, out: number, leaves: 1 | 2) {
+  const leaf = w / leaves, stile = 0.1;
+  for (let k = 0; k < leaves; k++) {
+    const a = t - w / 2 + k * leaf, mid = a + leaf / 2;
+    slab(B, f, a + stile / 2, y, stile, h, 0.05, 'dark', out);
+    slab(B, f, a + leaf - stile / 2, y, stile, h, 0.05, 'dark', out);
+    for (const [y0, hh] of [[0, 0.55], [1.55, 0.09], [h - 0.12, 0.12]]) slab(B, f, mid, y + y0, leaf - 2 * stile, hh, 0.05, 'dark', out);
+  }
+}
+
 // ---- the dairy (melkfabriek Holland, 1898), Bilderdijkstraat 157a-161 (w01-248, n 11.7-32.9) -----------------------------
 const MF = {n0: 11.7, n1: 32.9, e1: 15.9, top: 15.2, roof: 18.1, gN0: 11.7, gN1: 18.6, apex: 20.8, gDepth: 4.5, slope: 2.4};
 function dairy() {
@@ -188,7 +202,7 @@ function dairy() {
     opening(base, t, 0.12, w, 4.4, {depth: 0.55, rise: 1.15, cols: 4, frame: 'white', bars: [2.6]});
     segBand(B, base, t, 3.5, w + 0.9, 1.45, 0.4, 0.08, 'stone');
     // a door at the arch's outer end (w01: doors at n 19.0-19.9 and 30.3-31.1)
-    if (i > 0) slab(B, base, t + (i === 1 ? -1 : 1) * (w / 2 - 0.75), 0.12, 1.0, 2.4, 0.05, 'dark', -0.43);
+    if (i > 0) glazedDoor(base, t + (i === 1 ? -1 : 1) * (w / 2 - 0.75), 0.12, 1.0, 2.4, -0.43, 1);
   });
   // the frieze LETTERGIETERIJ AMSTERDAM VOORHEEN N. TETTERODE (w01: 4.9-5.4 m, n 13.5-31)
   slab(B, base, L / 2, 4.95, L - 0.6, 0.5, 0.08, 'stone');
@@ -256,7 +270,7 @@ function factory() {
   // middle part: four bays of a high segmental ground window (1.1-6.4 m, rise 0.9) and two storeys of straight four-light windows
   BAYS.forEach((t, i) => {
     opening(F, t, 0.35, 3.9, 6.05, {depth: 0.3, rise: 0.9, cols: 3, bars: [2.9, 3.9], frame: 'frame'});
-    if (i === 1 || i === 2) slab(B, F, t + (i === 1 ? 0.2 : -0.1), 0.35, 1.15, 2.4, 0.05, 'dark', -0.18);   // the shop doors (w01 n 48.6-49.7, 52.3-54.2)
+    if (i === 1 || i === 2) glazedDoor(F, t + (i === 1 ? 0.2 : -0.1), 0.35, i === 1 ? 1.15 : 1.75, 2.4, -0.18, i === 1 ? 1 : 2);   // the shop doors (w01 n 48.6-49.7, 52.3-54.2)
     segBand(B, F, t, 5.75, 4.5, 1.05, 0.42, 0.06, 'brick');
     opening(F, t, 7.9, 4.0, 3.8, {cols: 4, rows: 1, bars: [2.55], frame: 'frame'});
     opening(F, t, 13.1, 4.0, 3.3, {cols: 4, bars: [2.2], frame: 'frame'});

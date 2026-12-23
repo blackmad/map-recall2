@@ -141,6 +141,127 @@ drew two rows of small portholes where the photo shows four rows of 0.9 m.
   12 buildings have them, Funenpark 427 is installed from its newer recipe, and 7 holds left `held-installs.json`. `reexport-large.ts` accepts a mesh
   change only when the house without its photo windows is still the reviewed one, and runs every large gate. 14 more walls are confirmed plain.
 
+## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
+
+- **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's
+  richness, slightly simpler, brighter and more playful, never its darker mood.
+- **Light, default `bright` since David picked it (`?light=today|soft` for the others; `rendererShared/livelyLight.ts`, `contactAo.ts`):** the sky light leans toward the
+  sun, a tone curve warms and lifts, and a soft shade sits where walls, kerbs and ground meet. Constraint kept: a sunlit wall receives exactly what it
+  did. The shade is drawn between the main and the overlay pass, so labels and route keep their exact colours. It costs 17 MB at 2560 x 1600, and touch
+  devices go without it (`?contactAo=0|1` overrides). Node renders and `look=legacy` keep the old light.
+- **Textures, `?texCompress=0` turns it off (`look/blockCompress.ts`, `atlasCompress.ts`):** the facade cells are painted in the browser, so no
+  offline tool can compress them. A worker encodes them (BC7 colour, BC4 mask, 5.5 s in the background) after the plain ones are up, then swaps. The
+  facade atlas went from 104.6 to 31.4 MB decoded at De Clercqstraat (167.3 to 31.4 by the four-byte estimate the budget uses). Phones have no BC7
+  and keep the plain arrays. `glCounters` now counts block-compressed formats at their own size.
+- **Scanned brick, on (`?scans=0` turns it off; `look/scannedSurfaces.ts`):** one wall brick from Poly Haven (CC0), packed by
+  `scripts/look/build-scanned-surfaces.ts` into 155 KB. The scan gives tone, relief and warmth per brick; the palette keeps the hue and brightness.
+  The painted coursing is drawn at twice life size (14 cm a course), so the scan replaces it up close and cross-fades back to it where a course
+  falls under 2.5 to 5 pixels. David: "brick is way better".
+- **Scanned street clinker, on (407 KB; `?scans=brick` leaves it out):** the first version was "a little heavy" (David). A clean new pavement was scanned, with
+  wide dark joints and bricks all alike; Van Houweningenstraat in the 2024 city panorama has hardly a joint and no two bricks the same. The second
+  version lifts the joints to 94 % of the brick, halves the relief and gives each of the 286 bricks its own tone and warmth; David turned that one on.
+- The old look (`look=legacy`) keeps its own light however it is asked for: `lightLookFrom` read only the address, so a page
+  that set `window.__canalRecallLook` got the old colours under the Bright light. The parity harness (`lookParity.ts`) now gives
+  its generated wall the brick fit the game gives it, as models already had: 3.8 % apart became 0.2 % (`test:look-e2e`).
+- Found by the full gate on PR 594: the board along a cut roof's edge (`roofMesh.ts trimCutRoof`) was a front and a top only and is now a closed
+  box; shutters a source states hang folded in two where the measured, wider windows leave no pier for an open leaf (`wallDressFit.ts`), while dice
+  shutters are left off there (note 1122f31d). Het Veem's canal side had a 5 m stretch without its windows, hidden from
+  `check:blank-walls` while the wall was painted gold: it has its door and four windows from the photo now. `<id>-wall-windows.json` can state a brick
+  `surround` that stands out round the glass, for a projecting stair bay.
+## Delivery: one continuous shift (2026-12-22)
+
+David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found
+the door for you. Item 1 of the gameplay plan of 22 Dec (chosen on a card) replaces it, still behind `?delivery=1`; `&deliverySeed=N` repeats a shift.
+
+- **No screens between doors.** `deliveryRuntime.ts` loads into first person beside a stall (`deliveryScene/kit.ts`, `engine/deliveryLayer.ts`) with four
+  bags in the crate (`bikeHud.ts` `bikeCargoGeometry`). Each next bag is dealt and routed where the rider stands (10 to 90 ms), without a reload. One
+  arrival card after the fourth door.
+- **Directions are the game, and they must work.** `routeWay` (`delivery.ts`) names every turn with its side, from the way the bike faces, and never
+  drops one; a street that only changes its name is no turn: "Right along Herengracht, then left onto Nieuwe Spiegelstraat. It is off Spiegelgracht."
+  The first version named big streets without their turns, and on the first whole ride nobody could have followed it.
+- **A door is only handed out when the words lead there.** `wordRider.ts` sends a rider ahead who knows just the ticket and the corner signs; the
+  next door is picked from up to 40 while the customer talks (about 1 ms each). Before it 18 of 42 doors were reached, after it 59 of 60, at most
+  three turns each. Then four whole shifts with the bike's own physics, signed out, no jumping: 16 of 16 doors, 0.97 to 1.07 times the shortest
+  way, 19 to 57 s a door. That check reads the signs by the same rule as the game does, so it says nothing about a person missing one.
+- **Found by riding instead of jumping to doors:** a "Which waterway are you crossing?" card froze the bike on every bridge (`_openQuizPrompt` now
+  opens nothing on a delivery); routes began at the junction behind the rider, so the ticket opened with a false "turn round" (`pathFromRider`); the
+  bike was turned to face its way while drawing and turned back after it (`_faceTo` in game.js); and at 64 m/s a corner sign was gone in a second,
+  so a shift rides at 15 m/s (`?deliverySpeed=`).
+- **Help in steps, never spent:** the next turns in words, a 170 m circle on the minimap (off centre, so its middle is not the answer), the needle.
+  Only the needle costs the sign: the street is then filed as seen, not known. After it, H gives the words again.
+- **The door is a person.** They step out at 110 m, once the buildings there are loaded, and stand in view of where the bag changes hands (12 m): on the
+  pavement, else the edge of the carriageway, else the side of a lane. 16 of 16 doors placed in two test shifts; with pavement only, 5 of 8 Jordaan
+  doors had nobody. Without a place the finish marks the door as before.
+- **Corner signs:** the corner file has one entry per pair of streets, so where three meet the plates were drawn on top of each other and the address
+  itself could be hidden (Tweede Boomdwarsstraat at Lindenstraat). `signPosts` makes one post with all names.
+- The ticket is the riding screen's goal card (`_deliveryGoal`); the bag's heat, warmer/colder and the help strip with its costs are gone.
+
+## The riding screen: one sign, one card (2026-12-22)
+
+David on a delivery round: "look at this fuckin' UI", and on the destination card "what is the mystery street?". About ten plates in as many
+styles: the address twice, the compass beside a minimap with its own N, "0 / 0 named · 0 pts" and "0.00 km" before anything had happened.
+
+- **What a rider needs:** where am I, where am I going, and the map. `overlay/RideHud.tsx` draws the first two in the React overlay: the street
+  sign (blue enamel, the neighbourhood small on it as on the real ones) and one goal card (label, the place on a sign, needle and distance, one
+  sentence, one help button). `game/rideHud.ts` builds the model; the canvas keeps the minimap and what lives in the world.
+- **Said only when there is something to say:** the score after the first answer; the odometer is on the pause and arrival cards; the compass only
+  when no radar shows; keys in the help panel; boat docks within 40 m on a ride with a destination and never on an order; the neighbourhood's
+  photo card on riding into one, not at the start.
+- **Delivery:** the address is on the card once, help answers in place. "Bag hot" and "No closer" are gone from the screen (the warmth still
+  grades the order). The radar's rim arrow was a needle to a door the round hides, so it shows only when the needle does.
+- **The mystery street** was a review stop with its name withheld. The card now says "Ride to a street you have met" and that its name will be
+  asked there.
+- `hudLayout` takes the cards' measured heights (`rideCards`), so the phone's minimap and notices sit under them. `?rideHud=canvas` draws the old
+  plaque, destination card, compass and key strip.
+- **Faults found while playing, same change:** the old canvas title page (rules, a film quote) showed behind the delivery ticket: behind a start card
+  the canvas is now plain paper and the page is gone. Ferry stops, dock markers, the aboard notice and the neighbourhood on the street sign drop
+  a name that gives the open question away (the stop "Buiksloterweg" stood on screen while the Buiksloterweg was asked; `_placeNameNow`). Route
+  setup says which camera a ride opens in (first person, close, chase) instead of always "behind the vehicle". Ride times leave out the seconds
+  a question holds the bike still (`_rideSeconds`); `raceTime` itself still runs, the question budget and pacing count on it.
+- States in Storybook: Canal Drive / Riding screen.
+
+## Junction calls: a street you have met is asked with the handlebars (2026-12-22, behind `?teach=1&calls=1`)
+
+Part two of the same plan. Medium only, off by default. Rules in `game/junctionCall.ts`, the ride's side in `junctionCallRuntime.ts`.
+
+- **The call.** 30 to 140 m before the route turns onto a street met on an earlier ride, the plaque holds "Next: Prinsengracht",
+  every side street on the way to the corner has its own sign, and the route line stops at the first of them. The rider answers by riding into
+  one. The bike never stops.
+- **Only a real choice.** At least two other streets are signed, the next corner is a bend of 35 degrees or more, and it is over 150 m from the
+  destination, whose pin and arrow would answer it. Each street once a ride. 24 random routes of 0.9 to 2.7 km in the centre gave 36 calls.
+- **A wrong turn costs nothing.** The right sign lights for 8 s and the route is planned again from where the rider is. No attempt is counted.
+- **A right turn earns the sign** on the arrival card, and is filed as exposure rather than a name recalled: the signs were up.
+- **No street cards at all with it on.** A street entered without a call shows its sign. The asked name is withheld from map labels, the
+  destination and place names while the call is open; landmark and bridge questions wait.
+- The line is drawn on these rides even where the difficulty hides it, since where it stops is the question.
+- **Following the route is never wrong.** Within 12 m of it no turn is judged: Westeinde to the Weteringschans crosses a piece of the Frederiksplein.
+- **Bridge names are not streets.** The route names a deck after its bridge ("Brug 69"); a first version called that a turn, and following the
+  route was then judged wrong. Route names now give the street the deck carries.
+- `tests/e2e/junction-calls.spec.ts`: Weteringstraat to the Prinsengracht, one right and one wrong turn, and ten random rides that follow
+  the route exactly and may never be told they turned wrong.
+
+## Teach first, and a ride that starts at once (2026-12-22, behind `?teach=1` and `?ride=go`)
+
+Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; David picked it on a card), with change 7 of the
+17 December rethink. Off by default until David has played `/ride?teach=1&ride=go`. Rules in `game/teachFirst.ts`.
+
+- **Why.** Most streets read "???" on the plaque while the rider was on them, and the name came only after they had left. Cards asked
+  about streets the game had never shown, and the arrival card closed with a ribbon and percentages.
+- **A first ride asks nothing.** "First" is a recall store that holds nothing for the city when the ride is set up (`hasMetAny`). No street,
+  crossing or landmark question opens; the plaque counts streets met in place of "0 / 0 named, 0 pts".
+- **Only what was met is asked.** A street never met shows its name from the first frame on it, and its sign goes up where the question would
+  have opened. Bridges and the water under them are named the same way. A landmark counts as met once asked, noticed, or on a card on an
+  earlier ride.
+- **At most one street card a minute** (`TEACH_ASKS_PER_MINUTE`), or fewer if the rider set fewer: a first ride meets about ten streets, and the
+  ordinary five a minute would ask them all on the second. A met street that is not asked shows its sign at once, never "???" and the name later.
+- **A named place, always.** With it on, a review ride may not end on a due street with its name hidden ("the mystery street"); such a street
+  waits for a ride that passes it. The start line says how many streets on the way the rider has met.
+- **Arrival.** Signs earned, streets met and distance; no ribbon, percentages, fraction, points, time or personal best.
+- **`?ride=go`** starts without route setup or the flight over the city: saved settings, or the bike from behind on a surprise route for a new rider. Settings and route
+  setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
+  clears the address.
+- `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.
+
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.
@@ -573,6 +694,157 @@ successor on its pand (`shopNoteFixesApply.ts`), so a tenant read at the door ca
 Nos. 79-109 followed the same day (`clercq-79-109`, read by the block thread and checked by date): Jinja Asian over 79-81,
 a greengrocer, Lyca Mobile, a tobacconist, Pazzi over 91-93, 97 vacant, Golden Nails, WAXination, Personality, Fabus.
 Then `clercq-111-129`: Artizara (111, furnishing) and Hiddenbody (121, trade unread, family front kept); the rest of 113-129 was already right.
+## 587 houses in the hand-made blocks take the brick of their photo (2026-12-22)
+
+The walls of the 254 installed street blocks came from a pixel reader, which open shade and low sun fool: brown brick measured pink or olive. All 1,273
+brick houses were laid beside their street photo and the colour the game draws, 70 to a sheet, and read by eye. 589 were wrong, whole streets
+at a time (Jan Evertsenstraat olive, Hasebroekstraat pink). Nearly every house has a wall hex of its own (1,023 for 1,273 houses), so no block is
+rebuilt: `look/face-walls.json` names the tone per built hex, and `stockBrickRead.ts readFaceWalls` moves the house to it while it keeps a
+part of its own lightness and hue, so a row is not one flat colour. A reading outranks a measurement, so its source, white point and exposure are dropped.
+Two houses share a hex with a neighbour of another colour and wait for a reinstall. Raw readings: project files, `street-colour/face-walls-read.txt`.
+
+## House blocks no longer orange: the brick cap comes last (2026-12-22)
+
+Seen while checking Nassaukade 145: brown rows drew bright orange. The cap on brick colour (`wallFit.ts capModelBrick`) ran before the gain that
+matches a block to the brightness of its street photo, and the gain pushed bricks past it again; walls marked as measured had no cap at all.
+
+- **Fix:** `cityLook.ts slotTintBytes` caps after the gain, measured walls too, and takes back half the lightness above 58 on a red or orange brick
+  that needed it. 241 wall colours on 140 block and house models change, 85 of them clearly (Nassaukade 145-146, Cornelis Schuytstraat 18-34,
+  Jacob van Lennepkade 1-17, Eerste Helmersstraat 79-97). Each was over what any photographed brick shows; five were compared with their photo.
+- **Kept:** paint. Geldersekade 114 is painted dark red and an orange brick front on Bilderdijkstraat (`face-bilder-166802-235892`) is that orange in its photo.
+
+## Thicker brackets under the balconies of Nassaukade 145 (2026-12-22)
+
+- **Note bf9e3654** ("balcony supports too narrow"): the timber brackets of `buildingRecipe/oudWest.ts` were 8 cm thick and are 16 cm on the panorama.
+  Of the five block faces that state this bracket only `nassau-145-152` is in the game, and only number 145 in it; the rest take it when installed.
+- **The block was blocked on triangles:** 147A had 3,034 of 3,000. Every bar of an iron guard drew a top and a bottom inside its two rails
+  (`amsterdamSchool.ts balconyRunGeometry`); without them no visible part had to go.
+
+## Small-paned windows at the share the photos show (2026-12-22)
+
+- **Measured** (`scripts/look/small-panes.ts`, 432 photo reads with a year and a place): a grid of small panes upstairs on 45 of
+  154 old-town fronts before 1860 (29 %) and 13 of 230 of 1860-1914 (6 %). Drawn, by the census over four tiles: 64 % and 0 %.
+- **Before 1860:** the canal presets with pale blocks and with dark frames take large panes under a toplight, in place, which
+  leaves 30 % (`look/smallPanes.ts`, `?smallPanes=0`).
+- **1860-1914:** there is now a small-paned window cell, drawn only where the house's own photo was read as small-paned. A
+  random 6 % was built and dropped: four of the houses it picked were looked up and all four have large panes. So the blind
+  judge's `canal-front-row` pose stays as it is unless its houses are read.
+- The array is full: canal presets 3 and 4 painted the same door twice, and the freed slot holds the new cell. Every other
+  layer keeps its index.
+
+## Bay windows, balconies and brick of 1870-1944 rows, read off photographs (2026-12-22)
+
+These parts were diced: a bay window on one house in five, wherever it stood. One photograph per row (`scripts/look/prewar-fronts.ts --list`,
+biggest rows first) is read by eye for its brick, bay windows and balconies, and the reading is spread over the row's homes.
+
+- **Fronts:** `rows` in `read-fronts.json` (`houseLine/readFronts.ts`, `?readFronts=0`). A house's own reading beats its row's. A row seen without
+  bays or balconies gets none, which is most of them. The bay itself is new (`read-bay` in `facadeOrnaments.ts`): canted, first floor to eaves, brick
+  with white frames between the wars, white timber before 1906, one per nine metres of front and only over whole windows.
+  1,849 photographs, one per row and the biggest rows first, are read now: 3,533 homes with bays, 4,951 with balconies, 225 with both and 19,747 with neither, of 45,020.
+- **Brick:** `look/prewarWalls.ts` (`?prewarWalls=0`). The drawn mix was hardly better than chance: brown fronts drew brown 39 % of the time (38 % of
+  all fronts did), yellow ones never yellow. A row of 1906-1944 is one builder's brick and draws one swatch; older rows vary house by house.
+- **Why some streets stayed near-black:** 6,568 of the 6,578 generated row records state a front colour with no source, 2,430 of them the same `#604c41`.
+  A photo reading now beats such a guess (`houseLine/rowFront.ts`, `look/readWall.ts`), and `unifyComplexWalls` no longer repaints a read house in its
+  neighbour's colour.
+- **Windows before 1860** were too narrow: 0.55 of the front, against 0.66 on 31 random fronts under a ruler (`scripts/look/front-rulers.ts`). The first
+  figure came from hand-made fronts, and 97 of the 180 widths stated there are the kit's own fallback. The figures for 1860-1944 held.
+- **The window beside a front door** took the width of the whole pair and lay over the door; it is now one window wide, under the windows above
+  (`bayDoorWindowGeometry`, `look/doorCells.test.ts` checks every door cell). Open shutters stay on the one design whose piers have room.
+- **Offices with window bands** drew blank wall on every piece shorter than one bay. A band can be cut anywhere (`windowlessFacet`): walls with an
+  empty column fell from 33 to 23 and from 119 to 58 on the two counted tiles.
+- **Het Veem in the sticker baseline, 0 to 0.863:** the model did not change shape. Its walls were tagged as paint, so the audit matched 28 of 231
+  panes to a wall; as brick it matches 205 and sees that they stand proud. For the window set-in lane.
+- **Diced out on the way:** orange window bars, navy and green tile feet and blue bay glass. None shows on the photographs.
+- Iron balconies now also draw on 1906-1944 houses that were read with them; the style table kept them to the 19th century.
+
+## Wall colours read off photographs: offices, post-war housing and hand-made models (2026-12-22)
+
+David: "surprising how much we're missing the vibe, textures, colors". Three causes, each fixed for its whole group.
+
+- **Offices (3,575):** an unread office draws its style and colour by chance. `scripts/industrial/front-photos.ts` photographs them twenty
+  to a sheet; 1,227 are read by eye into `industrial/office-fronts.json` (a wall and a window code, `officeFronts.ts`; `?officeFronts=0`).
+  A pixel reader was tried and dropped: concrete in open shade is as blue as glass.
+- **Housing of 1945-84 (25,500 buildings):** the measured post-war walls come from a pixel reader that takes brown brick in shade for grey or
+  paint: of 51 buildings it calls painted, the photos show 7. On 118 photographed fronts the game drew 43 grey, the photos show 5. An estate is
+  one brick, so one reading serves a complex: 960 photographed, 800 readable, spread over 17,400 buildings; 6,600 more take the nearest read complex
+  (right for 47 % when tested on the readings, chance is 23 %). `scripts/look/postwar-walls.ts`, `look/postwarWalls.ts`, `?postwarWalls=0`.
+- **Hand-made models:** (1) 106 carry the builders' stock red brick; 67 have a photo that shows another brick and take it (`look/stockBrickRead.ts`,
+  `?stockBrickRead=0`). (2) An unmeasured brick is never drawn with more chroma than a photographed one (`wallFit.ts capModelBrick`, 253 models).
+  (3) Fifteen drew walls in a palette name nobody looked at: Het Veem (707193ab, "too yellow") had 65 % of its walls in the paint called
+  `gold`, the Centrale Markthal was ochre and is dark red-brown. Read into `material-slot-tags.ts`, which now keeps the manifest's sizes in step.
+  (4) 126 more stated an orange or red from memory. Each was read beside its photo: 47 show another wall and take it (`READ_STATED`, keyed on
+  the stated hex, so a rebuilt model falls out), the others are red brick, have a useless photo or show another fault. This closes the
+  board's "orange sweep" of about 194 landmarks, which waited for a white reference to measure against; reading by eye needs none.
+- **Triage sheets show a model's base colour, not the measured one the game draws:** 172 of the 563 "wrong colour" flags are false alarms.
+- **Hoofdweg 458-576 (6fac7be6, "weird seam"):** the seam is real; the south end of the east wing is grey-green panels with storey-high glass
+  beside a blank brick end. Budget 31,000 triangles. Not drawn: the three dark rails per window.
+
+## Offices without a year, corner houses in two bricks, and six of David's older notes (2026-12-22)
+
+- **Buildings with no building year (David Ricardostraat, "sand-coloured office drawn as a white house"):** the facts tiles take
+  the year from OSM's `start_date`; 7,846 drawn pieces had none, and the pieces the tile build cuts off (`passage:`, `tower:`,
+  `part:`) were never looked up. No year means no period, and the office rule passes the building by. `scripts/fill-bag-years.ts`
+  asks the building register and fills 6,286 (the other 1,560 are gone from the register or unknown there; `--check` holds that
+  number). `extend-from-bag.ts` then finds 195 more offices. Rows go last in the tile: `rows` counts positions. Run it after
+  every `build:building-facts -- --publish`.
+- **Corner houses in two bricks (f047e3ca, "really two diff colors?"):** a hand-made block has one `wall` colour for every wall
+  without a measured front, so a brown corner house got the row's red round the corner. 19 corner houses in 15 of the 141 blocks;
+  photos show one brick on all sixteen that have one. `BlockOpts.sidesFollowFront` (hand-block-kit.ts `sideColours`) gives side
+  walls the building's own front colour; rear walls keep the block's.
+- **Stock brick:** 153 of 1,738 models draw the builders' default `#9a5240` or `#ac624e`, which nobody read off a photo. They now take
+  the approved brick correction at draw time (`wallFit.ts` `fitStockBrick`); stated colours stay.
+- **Blank brown boxes over shops (886a199c):** three in ten Amsterdam School walls got a 2.4 m brick parapet in the middle, window or
+  not. `brickBalconySpots` hangs it at a window, as wide as that window, never on a wall too narrow for it or straight over a shop. Tile
+  8412/5384: 487 walls, now 348.
+- **Black slabs in the arched windows of Bilderdijkstraat 157-167 (33667bc3)** were four doors drawn as whole boards; they are glazed now.
+- **Stoops beside Foam (e7e3e669)** ended at a window, with posts and no rail: now solid steps, a landing, a front door and handrails.
+- **`check:bare-fronts` measures boards against the slope that is left:** the new years gave four more houses a mansard whose fitted box
+  is far larger than the house, and losing half of that box's boards is right. With the roof fix off it still counts 907 of 1,407.
+- Looked right already at the note's pose: 14dc637f (Danzigerkade), 5236dc41, 50b2a137, 4e6f7a9b (the crossed door is gone; the
+  real stoop is still missing), 487614c2 and e52afef2.
+
+## Brick in the photos' colours, cornices back on cut roofs, no empty window columns (2026-12-22)
+
+- **Colours (David picked them for the whole city, 2026-12-22):** three faults, none in the palette. Described houses (1 in 5 in the
+  canal belt) skipped the brick correction and drew scarlet. A house in no wall run hashed its id unmixed, so neighbours all drew
+  the palest buff: whole rows of peach. Some measured runs had their colour strength doubled. `look/wallFit.ts` (`?wallFit=0` off)
+  corrects every generated brick wall towards the photographed ones under the Bright light and the scanned brick; paint, render,
+  measured walls and house specs keep theirs. Five streets: seen distance 10.6 to 5.4, paint distance 7.8 to 6.2. Shells further
+  away hold their colour, so this needs a world recompile, and it should land together with the Bright light.
+- **Bare roof edges (note 3b59f783, "these tops look way too flat"):** a fitted roof that hangs over a skewed outline is cut at the
+  walls, and the cut also dropped everything standing proud of them: cornice, barge boards, eaves boards. `roofs/cutEdges.ts` and
+  `trimCutRoof` build a street gable's crown again on the wall it stands on and give other bare edges a thin board. One city-centre
+  tile: 1,014 roofs without most of their edge, now 95. `?cutTrim=0` off.
+- **Empty window columns (note 2ff4eeb2):** a flat front traced in two pieces was judged piece by piece, and the short one drew
+  blank or half a window. `straightPieces` (bentFrontFacets.ts) judges the whole stretch. Two tiles: 535 blank pieces, now 152. The
+  two houses David named had another cause, fixed in PR 605.
+- **`check:bare-fronts`** counts both on two tiles; the counts may only fall.
+- **Closed roller shutters ("what's with the grey windows here?"):** four hand-made fronts drew the shutter of the photo's evening.
+  Oudezijds Achterburgwal 47 and 49 and Cornelis Schuytstraat 29 now have the windows behind it, and
+  `noRollerShutters.test.ts` keeps new ones out. P.C. Hooftstraat 121 has one dark pane left, behind its live shop front.
+  Reinstalling a face drops its `kitRetail` and `lod2` files without a word: run `kit-retail.ts --stage`, `install-variant.ts` and
+  `build:landmark-lods -- --chunks --only=` after it, or a side window or live shop disappears.
+- `DEV_NO_WATCH=1 npm run dev` serves without file watching, so a long shoot survives edits.
+
+## Windows the size they are, and the balconies the photos show (2026-12-22)
+
+- **Fault (David, 2026-12-22: "how much we're missing the vibe, textures, colors, window shapes"):** the generator's windows were
+  sized by eye. Against 1,789 hand-made fronts, 1860-1914 windows filled 66 % of their pitch (real: 58 %) and pre-1860 ones 43 %
+  (real: 55 %). Shapes hardly differ by district, so there is one table per period and none per district.
+- **Fix, sizes (`look/eraWindows.ts`, `?eraWindows=0` off):** the period's presets are corrected in place, so no house changes preset
+  and the full atlas keeps its layer count. Measured by `npm run look:window-shapes`.
+- **Fix, counts (`eraColumns`):** a front copied its column count from a similar house without checking the width. The Bestseller
+  corner (pand 0363100012159268) took four columns on 16.25 m, hence windows wider than tall; it now has eight, as in the photo.
+  A copied count stays when its pitch is one real fronts have; otherwise the period's pitch decides.
+- **Balconies and dormers from photos (`houseLine/readFronts.ts`, `read-fronts.json`, `?readFronts=0` off):** these readings were held
+  because their first test had 1-13 examples. On 186 houses that also have a hand-made front, balconies are right 25 of 28 times and
+  dormers 85 of 97. They now draw on 1,173 houses in place of the dice. Door surrounds (0 of 13) and bay windows (1 example) stay
+  held. One stack per three windows, on the middle one, ironwork 9 and 7 cm thick: at 6 and 4 cm it faded out across a street
+  (`look/thinFade.ts`). No diced erker beside a read balcony. These come with the baked cells, so they need `world:compile -- --changed`; the window sizes do not.
+- **Colour, measured but not changed (`docs/street-colour.md`, `npm run look:street-colour`):** 40 ordinary houses shot from panorama spots give a paint
+  distance of 9.0 (walls against the white woodwork in their own picture), colour about 1.5 times as strong as in the photos,
+  slightly darker, hue 6 degrees redder, and the same colour family in 30 % of houses (a first reading said 2.6 times: it took
+  brown brick in blue shade for grey). The refit waits for the new light.
 
 ## Leafy trees, one model per kind (2026-12-22)
 

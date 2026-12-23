@@ -318,7 +318,7 @@
   },
   "het-schip": {
    "poke": 3,
-   "outside": 40
+   "outside": 34
   },
   "het-veem": {
    "poke": 20
@@ -682,7 +682,6 @@
    "outside": 2
   },
   "straat-museum": {
-   "poke": 2,
    "outside": 1
   },
   "symphony": {

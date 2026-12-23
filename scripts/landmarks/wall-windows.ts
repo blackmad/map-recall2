@@ -41,9 +41,12 @@ function outlineOf(row: WallRow, pitch: number): [number, number][] {
   return [[-hw, -foot], [hw, -foot], [hw, top], [-hw, top]];
 }
 
+/** How far a stated brick surround stands out of the wall (m): past the glass (0.09) and its bars (0.13). */
+const SURROUND_OUT_M = 0.16;
+
 /** One opening in its own frame: x along the wall, y up from the sill, z out of the wall; 0 is the wall surface. */
-function openingParts<C extends string>(row: WallRow, pitch: number, frame: C, pane: C, door: C): {g: T.BufferGeometry; c: C}[] {
-  const {w, h} = row, kind = row.kind ?? 'window', out: {g: T.BufferGeometry; c: C}[] = [], {b, foot} = frameOf(row, pitch); // a door's frame stops at the pavement
+export function openingParts<C extends string>(row: WallRow, frame: C, pane: C, door: C, pitch = Infinity, cut = false): {g: T.BufferGeometry; c: C; /** Stays on the wall when the opening is set in. */ onWall?: true}[] {
+  const {w, h} = row, kind = row.kind ?? 'window', out: {g: T.BufferGeometry; c: C; onWall?: true}[] = [], {b, foot} = frameOf(row, pitch); // a door's frame stops at the pavement
   const box = (x: number, y: number, bw: number, bh: number, z0: number, z1: number, c: C) => out.push({g: new T.BoxGeometry(bw, bh, z1 - z0).translate(x, y + bh / 2, (z0 + z1) / 2).toNonIndexed(), c});
   const head = (hw: number, hh: number, y: number, z0: number, z1: number, c: C) => {
     const s = new T.Shape(); s.moveTo(-hw, 0); s.lineTo(hw, 0); s.lineTo(hw, hh - hw); s.absarc(0, hh - hw, hw, 0, Math.PI, false); s.lineTo(-hw, 0);
@@ -57,6 +60,14 @@ function openingParts<C extends string>(row: WallRow, pitch: number, frame: C, p
     const n = Math.max(1, Math.round(w / (kind === 'shop' ? 2.2 : 1.3))) , top = kind === 'arch' ? h - w / 2 : h;
     for (let i = 1; i < n; i++) box(-w / 2 + w * i / n, 0, 0.09, top, 0.06, 0.13, frame);
     if (kind !== 'band' && h > 1.3) box(0, Math.min(top, h * (kind === 'shop' ? 0.78 : 0.66)), w, 0.09, 0.06, 0.13, frame);
+  }
+  if (row.surround && kind !== 'arch' && kind !== 'round') {
+    // round the glass, or round the hole the frame stands in
+    const q = row.surround.w, c = row.surround.c as C, e = cut ? b : 0, low = kind === 'door' || row.sill < 0.2, foot = low ? 0 : e, below = low ? 0 : q, from = out.length;
+    for (const side of [-1, 1]) box(side * (w / 2 + e + q / 2), -foot - below, q, h + foot + below + e + q, -0.05, SURROUND_OUT_M, c);
+    box(0, h + e, w + 2 * e, q, -0.05, SURROUND_OUT_M, c);
+    if (below) box(0, -foot - below, w + 2 * e, below, -0.05, SURROUND_OUT_M, c);
+    for (const p of out.slice(from)) p.onWall = true;
   }
   return out;
 }
@@ -83,8 +94,8 @@ export function addWallWindows<C extends string>(root: string, spec: SignatureMo
     if (setInOnly && !inWall && !['board', 'far stand-in', 'stated proud'].includes(why)) { skipped[why] = (skipped[why] ?? 0) + 1; continue; }
     stands.push(s);
     if (!inWall) onWall[why] = (onWall[why] ?? 0) + 1;
-    for (const p of openingParts(row, pitch, (wall.frame ?? 'white') as C, (row.fill ?? wall.pane ?? 'glass') as C, (row.fill ?? 'dark') as C)) {
-      if (inWall) p.g.translate(0, 0, -SET_BACK_M);
+    for (const p of openingParts(row, (wall.frame ?? 'white') as C, (row.fill ?? wall.pane ?? 'glass') as C, (row.fill ?? 'dark') as C, pitch, inWall)) {
+      if (inWall && !p.onWall) p.g.translate(0, 0, -SET_BACK_M);
       p.g.applyMatrix4(s.matrix);
       if (s.flip) flipWinding(p.g);
       p.g.computeVertexNormals(); p.g.deleteAttribute('uv');

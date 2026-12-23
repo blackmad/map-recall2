@@ -24,6 +24,8 @@ export type WallRow = {
   at?: number[];
   /** Metres further out than the wall at its middle: past a plinth, or clear of a panel a few centimetres in front. */
   proud?: number;
+  /** Brick jambs, head and sill of this width (m) in the wall's palette colour `surround.c`, standing 16 cm out so the glass lies back in them. */
+  surround?: {w: number; c: string};
 };
 export type WindowWall = {at: [number, number]; bearing: number; width: number; photo: string; date?: string; note?: string; frame?: string; pane?: string;
   /** Palette name of the wall when the builder painted it in a glazing colour (De Bazel's dark stone foot is `dark`). */

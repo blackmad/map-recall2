@@ -59,7 +59,6 @@ declare const GameState: {
 };
 /** Seconds the zoom percentage lingers after a change. */
 declare const ZOOM_BADGE_DURATION: number;
-declare const BANDIT_QUOTES: Array<{ text: string; character: string }>;
 
 /** Wraps `text` to `maxWidth` using the context's current font, at most
  *  `maxLines` lines. From `utils.js`. */

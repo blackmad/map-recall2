@@ -137,7 +137,7 @@ test('city-look landmark materials move to their noFade variant, which the highl
   assert.equal(mesh.material, noFade);
   assert.deepEqual(seen, [{ lit: true, kind: 'slot', uv: 'box', noFade: true }]);
   const v = { lit: true, kind: 'slot', uv: 'box' } as const;
-  assert.equal(variantKey(v), 'lit|slot|box|-|0', 'keys without noFade are unchanged');
+  assert.equal(variantKey(v), 'lit|slot|box|-|0|scan', 'keys without noFade are unchanged');
   const uniforms = createCityUniforms(THREE);
   assert.equal(createCityLookMaterial(THREE, v, uniforms).fog, true);
   const crisp = createCityLookMaterial(THREE, { ...v, noFade: true }, uniforms);
