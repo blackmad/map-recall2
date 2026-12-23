@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## Eight more weak landmarks rebuilt, round 6 (2026-12-23)
+
+- `prinsengracht-318-332`, `artis-library`, `huize-lydia`, `micropia-ledenlokalen`, `de-krakeling`, `vondelstraat-39`, `weesperstraat-284` and
+  `hva-rhijnspoorplein-2`, from 2020-2025 panoramas.
+- **Huize Lydia** is 31.6 m with its spire, not 25.2. The windows #619 made for the old version are gone (`huize-lydia-wall-windows.json`).
+- **De Krakeling** has its own builder. `check-zuiveringshallen-geometry.ts` still tested the old one; it now runs the new builder and lets only this
+  model reach 20.4 m, because the chimney stacks end near 19 m and the finials at 20.3 m. The old Krakeling branches in `zuiveringshallen-builders.ts` are gone.
+- **ARTIS Library, garden side: inferred.** No municipal panorama shows it, so it repeats the street side's bays (the outline mirrors);
+  `artis-library-elevations.json` says so. `audit:glb` passes with or without that entry. Its west end wall stands behind yews, no photo shows it, and
+  `check:blank-walls` fails on those 73 m2. The two bays with reliefs and name boards are confirmed blind.
+- **Westerkerk:** the nave ridge is 33.5 m (3DBAG), it was drawn 1.2 m low.
+- `strokeLetters` takes a stroke width; the default is unchanged.
+- **Far forms:** caps for all, and the silhouette guard is skipped for Krakeling, Lydia, Vondelstraat 39 and the Prinsengracht row.
+
 ## Eight more weak landmarks rebuilt (2026-12-22)
 
 - `westerkerk`, `oude-lutherse-kerk`, `handelsbank-singel-250`, `schreierstoren`, `allard-pierson`, `rapenburgerstraat-220`, `melkweg` and `de-jaren`, from

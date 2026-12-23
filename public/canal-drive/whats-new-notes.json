@@ -2,6 +2,108 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "The Artis library shows its animals",
+      "text": "The Artis library has its relief panels, name boards and brick stripes. Micropia's neighbour, Huize Lydia and a row of canal houses on the Prinsengracht are drawn again from street photos too.",
+      "where": [
+        4.91493,
+        52.36554
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-artis-library-before.jpg",
+          "alt": "A bright red front with yellow panels",
+          "caption": "ARTIS Library, Plantage Middenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-artis-library-after.jpg",
+          "alt": "Brown and yellow brick with animal reliefs, naturalists' names and a round window over the door",
+          "caption": "ARTIS Library, Plantage Middenlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-prinsengracht-318-332-before.jpg",
+          "alt": "Dark red corner house with black shop windows",
+          "caption": "Prinsengracht 318-332 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-prinsengracht-318-332-after.jpg",
+          "alt": "Yellow brick corner house with arched windows, a white neighbour with a red awning and brown gabled houses",
+          "caption": "Prinsengracht 318-332 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-huize-lydia-before.jpg",
+          "alt": "A plain red wall with a pointed window",
+          "caption": "Huize Lydia, Roelof Hartplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-huize-lydia-after.jpg",
+          "alt": "Grey-brown brick with white windows, a long bay on brackets and a blue door",
+          "caption": "Huize Lydia, Roelof Hartplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-micropia-ledenlokalen-before.jpg",
+          "alt": "A red block with thin yellow window bars",
+          "caption": "Ledenlokalen, Plantage Middenlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-micropia-ledenlokalen-after.jpg",
+          "alt": "A stone building with rustic arches, corner blocks and brown window frames",
+          "caption": "Ledenlokalen, Plantage Middenlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "De Krakeling gets its stepped gables",
+      "text": "Theatre De Krakeling, a corner house on the Vondelstraat, the tower flats on the Weesperstraat and the university building at the Rhijnspoorplein are drawn again from street photos.",
+      "where": [
+        4.87374,
+        52.386
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-de-krakeling-before.jpg",
+          "alt": "A plain red shed with a grey roof across the water",
+          "caption": "De Krakeling, Haarlemmerweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-de-krakeling-after.jpg",
+          "alt": "Striped brick with a patterned roof and stepped gables across the water",
+          "caption": "De Krakeling, Haarlemmerweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-vondelstraat-39-before.jpg",
+          "alt": "A blank red box beside a tree",
+          "caption": "Vondelstraat 39 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-vondelstraat-39-after.jpg",
+          "alt": "Pale brick with a sandstone front, arched windows and the OSK sign",
+          "caption": "Vondelstraat 39 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-weesperstraat-284-before.jpg",
+          "alt": "A white tower with equal dark windows",
+          "caption": "Weesperstraat 284-386 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-weesperstraat-284-after.jpg",
+          "alt": "A white tower with uneven bays, balconies and a purple side",
+          "caption": "Weesperstraat 284-386 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-hva-rhijnspoorplein-2-before.jpg",
+          "alt": "A beige wall with rows of equal windows",
+          "caption": "University of Applied Sciences, Rhijnspoorplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hva-rhijnspoorplein-2-after.jpg",
+          "alt": "A white concrete grid with narrow slats, sea-green panels and a tall glass stair",
+          "caption": "University of Applied Sciences, Rhijnspoorplein — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "The Westertoren gets its neighbours back",
       "text": "The Westerkerk is drawn again from street photos, with the two small brick houses beside its tower. The Schreierstoren, the Melkweg and the hospital wing on the Grimburgwal have their real fronts too.",
