@@ -129,7 +129,7 @@ export function buildValkenburgerstraat69(_w: number, _d: number, b: BuildingToo
     proud(N, t0, t1, 5.5, 15.2, 0.38, MAUVE, col(c - t0, 3.8, 'four', panelRows), {soffit: 'frame'}); N.box(t0 - 0.03, t1 + 0.03, 5.42, 5.52, 0, 0.44, 'frame');
     for (const y of panelRows) { const z = 0.38; N.box(c - 1.9, c + 1.9, y[0] + 0.42, y[0] + 0.47, z - 0.05, z + 0.02, METAL); N.box(c - 0.07, c + 0.07, y[0], y[1], z - 0.06, z + 0.01, 'frame'); }
   }
-  N.box(21.24, 26.94, 3.08, 4.12, 0, 0.08, BLACK); sign(24.6, 26.94, 3.12, 3.56); N.box(31.0, 36.6, 3.1, 3.5, 0, 0.06, CONC); sign(36.6, 38.3);
+  N.box(21.24, 26.94, 3.08, 4.12, 0, 0.08, BLACK); /* the live shop brings its own name */ N.box(31.0, 36.6, 3.1, 3.5, 0, 0.06, CONC); sign(36.6, 38.3);
   for (const t of [28.25, 30.15]) N.box(t - 0.14, t + 0.14, 1.0, 2.0, 0, 0.06, BLACK);
 
   // red brick again: bay stack, balcony stack

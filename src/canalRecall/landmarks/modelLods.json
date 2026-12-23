@@ -6764,13 +6764,13 @@
   }
  },
  "valkenburgerstraat-69": {
-  "sourceHash": "4a750355d5c09ccc",
+  "sourceHash": "ff27a9a3aea29c46",
   "buildVersion": 3,
-  "bytes": 215720,
-  "triangles": 12515,
+  "bytes": 215628,
+  "triangles": 12509,
   "far": true,
   "lod2": {
-   "sourceHash": "4a750355d5c09ccc",
+   "sourceHash": "ff27a9a3aea29c46",
    "buildVersion": 6,
    "bytes": 24620,
    "triangles": 996,

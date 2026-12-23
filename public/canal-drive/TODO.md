@@ -437,7 +437,7 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   used) and keeps four ~115 m2 blank-wall warnings on corner facets (an audit clustering artefact, would fail as a new
   export); OLV-kerk front aisle bays still blind panels and its great window the old proud glass; AVL curved w29 wall drawn straight. *(Landed in #539, Wave 9: `huis-met-de-kabouters` pointed-arch doors and street-facing `galleryView`, plus `danzigerkade-165` white blade undersides and wavy south balcony bands. Landed in #548, Wave 10: `koivistokade-24` curved pavilion roof edge, `stadsloket-nieuw-west` curved stone wall `w05`, `oba-bijlmerplein` recessed plinth, and `astoria` verified pale stone on upper side walls.)*
 - **Window stickers on four upgraded models** (P3): **landed** — `museum-of-bags-and-purses` ratcheted `0.305 → 0.033` in #503, and `danzigerkade-165` (`0.961 → 0.000`), `moermanskkade-241` (`1 → 0.000`), and `spinoza20first` (`1 → 0.000`) were eliminated in #539 (Wave 9).
-- **Weak-model pass, rounds 1 to 6** (P2, 2026-12-23): forty-one models are done (HISTORY); the rest of the ranking is not. Known gaps: `de-bazel` has 7
+- **Weak-model pass, rounds 1 to 7** (P2, 2026-12-23): forty-nine models are done (HISTORY); the rest of the ranking is not. Known gaps: `de-bazel` has 7
   plain patches nobody has checked on a photo; `pentagon` has close-lying faces (2-8 cm) in its frame; `arcam` lod2 is crude round its window; Melkweg's gable has a wall anchor across its name;
   the west end wall and garden side of `artis-library` need a photo; `huize-lydia` and `vondelstraat-39` keep about a quarter of their panes flush with the wall.
   `industrieele-groote-club` has a blank side wall on its Dam 21 house; the synagogue's south-east front, H'ART's courtyard and both court fronts are inferred.
@@ -445,6 +445,8 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   Harmoniehof and Holocaust Museum school are inferred; greenhouse glass is opaque; the catalogue name of `kloveniersburgwal-29-39` ("29-67") does not fit its house numbers.
   Round 5: `rapenburgerstraat-220` counts 1.4 % stickers for real glazed bays that stand out from the wall (baseline 0); the clinic `allard-pierson` carries the museum's
   name; its open passage (74 m2) and the Schreierstoren terrace (48 m2) are new in `check:hidden-houses`; the Raadhuisstraat stone of the Handelsbank is fitted on one frame.
+  Round 6: one house between Prinsengracht 328 and 332 is not drawn in the game (a gap, on main too). It is in the building tiles and in no suppress list, and recompiling the cells does not bring it back.
+  Round 7: `sportstraat-gratama-oost` counts 12.8 % stickers (was 3.1 %), `roodenburgh-surinamestraat` 12 % (was 10.7 %), `valkenburgerstraat-69` 0.8 % (was 0): bays that stand out from the wall.
 - **Houseboats** (P3): `houseboat-kit.ts` `addBowWindlassAndAnchors` **landed** in #548 (Wave 10) — anchors now follow curved hulls across all 12 iconic houseboats.
   Nessy's skylight triangulates ~6 m ENE of OSM w268452907's centre: check whether that way is the neighbour boat.
 - **Pre-existing gate failures seen on origin/main** (not from this work): check:manual-landmarks stops on

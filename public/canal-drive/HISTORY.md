@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Eight more weak landmarks rebuilt, round 7 (2026-12-23)
+
+- `harmoniehof-coenen`, `valkenburgerstraat-69`, `nieuwe-achtergracht-129`, `sportstraat-gratama-oost`, `pulitzer-amsterdam`, `roodenburgh-surinamestraat`,
+  `haarlemmerweg-333` and `raadhuisstraat-galerij`, from 2018-2025 panoramas.
+- **Harmoniehof and Sportstraat east** have their own builders now; the shared Harmoniehof flats and Gratama builders keep the other blocks.
+- **Nieuwe Achtergracht 129:** the red roller blinds of one 2021 photo are left out; the windows are open in the 2019 view.
+- **Sportstraat court side: inferred.** Its windows sit in a 13 cm brick skin over the surveyed wall, so they have a real reveal.
+- **Pulitzer:** `check-pulitzer-amsterdam-geometry.ts` asserted the old flush panes. It now asserts the photographed front: panes 11-28 cm back, a dark green door at
+  Keizersgracht 234, brick between the bays. The court ground that `check:hidden-houses` counts (111 m2, was 97) has no surveyed roof: it is open.
+- **Far forms:** caps for all, `raadhuisstraat-galerij` gets its first one, and the silhouette guard is skipped for the Pulitzer.
+
 ## Eight more weak landmarks rebuilt, round 6 (2026-12-23)
 
 - `prinsengracht-318-332`, `artis-library`, `huize-lydia`, `micropia-ledenlokalen`, `de-krakeling`, `vondelstraat-39`, `weesperstraat-284` and
