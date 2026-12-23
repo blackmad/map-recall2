@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "Window boxes with real-looking flowers",
+      "text": "The flowers under upstairs windows were one flat block of a single colour, now and then bright magenta. They are leaves with blossoms now, on about 44,000 houses.",
+      "where": [
+        4.888476,
+        52.360363
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0.85,
+              0.08,
+              0.15,
+              0.14
+            ]
+          },
+          "src": "whats-new/2026-12-23-window-box-flowers-before.jpg",
+          "alt": "A window box on the Weteringschans filled with one flat magenta block",
+          "caption": "Weteringschans, Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-window-box-flowers-after.jpg",
+          "alt": "The same window box with green leaves and lilac and white blossoms",
+          "caption": "Weteringschans, After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
