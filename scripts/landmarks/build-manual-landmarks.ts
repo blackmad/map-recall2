@@ -475,6 +475,7 @@ import {buildDeKrakeling} from './de-krakeling-builder';
 import {buildAmsterdamInMotion} from './amsterdam-in-motion-builder';
 import {buildZuiveringshalWest} from './zuiveringshal-west-builder';
 import {buildParadiso} from './paradiso-builder';
+import {buildDeBalie} from './de-balie-builder';
 import {buildAllardPierson} from './allard-pierson-builder';
 import {buildMelkweg} from './melkweg-builder';
 import {buildHuizeLydia} from './huize-lydia-builder';
@@ -1107,7 +1108,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
 const manifest=JSON.parse(fs.readFileSync(path.join(out,'signature-landmarks.json'),'utf8'));
 const helpers={add,box,prism,gableRoof,hip,window,clock,sign};
 const venueIds=new Set(['embassy-free-mind','the-movies']);
-const theaterIds=new Set(['felix-meritis','kleine-komedie','de-balie']);
+const theaterIds=new Set(['felix-meritis','kleine-komedie']);
 const houseMuseumIds=new Set(['anne-frank-house','rembrandt-house','moco-museum','museum-van-loon']);
 const civicIds=new Set(['amstelkerk','he-hua-temple','haarlemmerpoort']);
 const amsterdamSchoolIds=new Set(['het-schip']);
@@ -1720,6 +1721,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='carrousel-casino')buildCarrouselCasino(helpers);
     else if(id==='de-papegaai')buildDePapegaai(helpers);
     else if(id==='paradiso')buildParadiso(helpers);
+    else if(id==='de-balie')buildDeBalie(helpers);
     else if(id==='allard-pierson')buildAllardPierson(helpers);
     else if(id==='melkweg')buildMelkweg(helpers);
     else if(id==='huize-lydia')buildHuizeLydia(helpers);
