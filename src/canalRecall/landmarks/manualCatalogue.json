@@ -270281,11 +270281,11 @@
     },
     "bagYear": 1883,
     "materialOverrides": {
-      "brick": "#6c4f42",
-      "bronze": "#64493d",
-      "greyBrick": "#85776a",
-      "copper": "#8a7366",
-      "pink": "#9a5a44",
+      "brick": "#75675b",
+      "bronze": "#6f5b4e",
+      "greyBrick": "#8a7b6e",
+      "copper": "#857567",
+      "pink": "#8f6250",
       "stone": "#e6e0cf",
       "gold": "#e5e0d1",
       "concrete": "#5d6266",
@@ -270294,9 +270294,9 @@
       "dark": "#2a2b29",
       "blue": "#2e3a33",
       "red": "#7a2a2a",
-      "slate": "#8a4a36",
+      "slate": "#6b463c",
       "ochre": "#b0623f",
-      "glass": "#4e5f68"
+      "glass": "#46565f"
     },
     "attribution": {
       "title": "Brouwerij De Parel and the Kattenburgergracht Hulpwacht",
