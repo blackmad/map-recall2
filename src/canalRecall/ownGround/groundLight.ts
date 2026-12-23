@@ -31,7 +31,9 @@ const Y = (c: readonly number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2
  * reaches it (1 in sun, `SHADOW_FILL` in cast shadow).
  */
 export function flatGroundLight(rig: Required<LightRigOptions> = activeLightRig(), sunShare = 1): [number, number, number] {
-  const sun = hexLinear(rig.sunColour), sky = hexLinear(rig.skyColour);
+  const sun = hexLinear(rig.sunColour), up = hexLinear(rig.skyColour), down = hexLinear(rig.groundColour);
+  // A leaned sky (livelyLight.ts) shows level ground a little of its lower half; straight up, w is 1.
+  const w = 0.5 + 0.5 / Math.hypot(1, rig.skyLean), sky = up.map((v, i) => v * w + down[i] * (1 - w));
   const cosZ = Math.sin((rig.sunElevationDeg * Math.PI) / 180);
   return [0, 1, 2].map(i => (sun[i] * rig.sunIntensity * cosZ * sunShare + sky[i] * rig.skyIntensity) / Math.PI) as [number, number, number];
 }

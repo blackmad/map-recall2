@@ -4,6 +4,7 @@
  *   npm run film -- start question shops boat rijksmuseum mill munt centraal phone again westerkerk
  *   npm run teaser:ride -- [--in artifacts/film] [--out artifacts/teaser/out/ride.mp4] [--size 1920x1080] [--fps 30]
  *
+ * Upright: film with --size 1080x1920 --out artifacts/film-upright, then --in artifacts/film-upright --size 1080x1920.
  * No music (David, October 2026). The sounds are made in sounds.ts, so nothing needs a licence.
  */
 import { execFileSync } from 'node:child_process';
@@ -43,14 +44,17 @@ const SCENES: Scene[] = [
   { shot: 'westerkerk', seconds: 5, end: true, at: 1.2, sound: 'street', clock: 1.3 },
 ];
 
+/** Upright, the whole film is a phone's shape: the phone scene says nothing there. */
+const CUT = H > W ? SCENES.filter(s => s.shot !== 'phone') : SCENES;
+
 const esc = (s: string): string => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const css = fs.readFileSync(path.join(ROOT, 'public/canal-drive/css/enamel.css'), 'utf8');
 /** The phone stands right of its caption; its screen is a hole in the blue. */
 const tall = Math.round(H * 0.88 / 2) * 2, wide = Math.round(tall * 390 / 844 / 2) * 2, phone = { w: wide, h: tall, x: Math.round(W * 0.56), y: Math.round((H - tall) / 2) };
 
 function words(s: Scene): string {
-  const u = H / 100;
-  const card = s.caption ? `<p class="card" style="${s.shot === 'phone' ? `left:${W * 0.3}px;top:50%;transform:translate(-50%,-50%)` : 'left:50%;bottom:9%;transform:translateX(-50%)'}">${esc(s.caption)}</p>` : '';
+  const u = Math.min(H / 100, W / 150);
+  const card = s.caption ? `<p class="card" style="${s.shot === 'phone' ? `left:${W * 0.3}px;top:50%;transform:translate(-50%,-50%)` : `left:50%;${H > W ? 'top:12%' : 'bottom:9%'};transform:translateX(-50%)`}">${esc(s.caption)}</p>` : '';
   const sign = s.sign ? `<div class="mid" style="bottom:9%"><b class="enamel-plaque enamel-framed" style="font-size:${7 * u}px">${esc(s.sign)}</b></div>` : '';
   const end = s.end ? `<div class="mid" style="top:30%"><b class="enamel-plaque enamel-framed" style="font-size:${13 * u}px">Ride Amsterdam</b><p class="card" style="position:static;margin-top:${4 * u}px">Learn the city by name, free at rideamsterdam.nl</p></div>` : '';
   const screen = s.shot === 'phone' ? `<i style="position:absolute;left:${phone.x}px;top:${phone.y}px;width:${phone.w}px;height:${phone.h}px;border-radius:${4 * u}px;box-shadow:0 0 0 ${1.1 * u}px #1f1c17,0 0 0 ${W}px #0b3a8c"></i>` : '';
@@ -68,7 +72,7 @@ fs.mkdirSync(path.dirname(out), { recursive: true });
 const browser = await launchBrowser(), page = await browser.newPage({ viewport: { width: W, height: H } });
 const sounds: Sound[] = [];
 let t = 0;
-for (const [i, s] of SCENES.entries()) {
+for (const [i, s] of CUT.entries()) {
   const log = JSON.parse(fs.readFileSync(path.join(source, `${s.shot}.json`), 'utf8')) as { fps: number; frames: number };
   if (log.frames / log.fps < s.seconds) throw new Error(`${s.shot} was filmed for ${log.frames / log.fps} s, the scene needs ${s.seconds} s`);
   const png = path.join(work, `${i}.png`), hasWords = !!(s.caption || s.sign || s.end);
@@ -89,6 +93,6 @@ for (const [i, s] of SCENES.entries()) {
 await browser.close();
 
 fs.writeFileSync(path.join(work, 'sound.wav'), soundtrack(sounds, t));
-fs.writeFileSync(path.join(work, 'list.txt'), SCENES.map((_, i) => `file '${i}.mp4'`).join('\n'));
+fs.writeFileSync(path.join(work, 'list.txt'), CUT.map((_, i) => `file '${i}.mp4'`).join('\n'));
 ff(['-f', 'concat', '-safe', '0', '-i', path.join(work, 'list.txt'), '-i', path.join(work, 'sound.wav'), '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out]);
 console.log(`${path.relative(ROOT, out)}: ${t} s, ${(fs.statSync(out).size / 1e6).toFixed(1)} MB`);

@@ -5,6 +5,7 @@
  *
  *   npm run film -- --list
  *   npm run film -- boat question --size 1920x1080 --fps 30
+ *   npm run film -- question --size 992x1580           upright: drawn as a narrow window, so the cards stay readable
  *   npm run film -- boat --seconds 1 --size 960x540      a quick look
  *
  * Writes artifacts/film/<shot>/f00000.jpg ... and artifacts/film/<shot>.mp4, with a .json of what happened when.
@@ -70,7 +71,7 @@ async function film(name: string, shot: Shot): Promise<void> {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   try {
-    const context = await browser.newContext(shot.phone ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : { viewport: { width, height } });
+    const context = await browser.newContext(shot.phone ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true } : height > width ? { viewport: { width: width / 2, height: height / 2 }, deviceScaleFactor: 2 } : { viewport: { width, height } });
     await context.route(u => u.origin !== new URL(site.url).origin && /^https?:$/.test(u.protocol) && !/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname), r => r.abort());
     await context.addInitScript('globalThis.__name = f => f');
     await context.addInitScript(sameEveryTime, CLOCK_MS);
@@ -89,15 +90,15 @@ async function film(name: string, shot: Shot): Promise<void> {
     let left = await drawn(page, () => site.traffic().idleMs, 420_000, async () => {});
     if (left.length) console.log(`${name}: still waiting for ${left.join(', ')} at the start`);
     await page.evaluate(() => { const w = window as any; w.__film.hold(); w.__rider.go(); });
-    // The ride up to where the film starts is stepped, not filmed.
-    const limit = Math.round((shot.untilQuestion ? 90 : shot.runUpSeconds ?? 0) * fps);
+    // The ride up to where the film starts is stepped, not filmed; the game slows down in steps longer than 1/12 s.
+    const runUp = Math.max(12, Math.min(fps, 15)), limit = Math.round((shot.untilQuestion ? 90 : shot.runUpSeconds ?? 0) * runUp);
     let ran = 0;
     for (; ran < limit; ran++) {
-      const at = await page.evaluate(ms => { const w = window as any; w.__film.step(ms); return w.__rider.state(); }, 1000 / fps);
-      if (ran % (fps * 5) === 0) console.log(`${name}: ${ran / fps} s ridden, ${at.kmh.toFixed(0)} km/h`);
+      const at = await page.evaluate(ms => { const w = window as any; w.__film.step(ms); return w.__rider.state(); }, 1000 / runUp);
+      if (ran % (runUp * 5) === 0) console.log(`${name}: ${ran / runUp} s ridden, ${at.kmh.toFixed(0)} km/h`);
       if (shot.untilQuestion && at.question) break;
     }
-    if (limit) console.log(`${name}: rode ${(ran / fps).toFixed(1)} s before filming`);
+    if (limit) console.log(`${name}: rode ${(ran / runUp).toFixed(1)} s before filming`);
     await page.evaluate(() => { const w = window as any; w.canalRecallGame.vectorMap.host.setPixelRatio(w.__ratio); });
     const cdp: CDPSession = await context.newCDPSession(page), marks: { t: number; what: string }[] = [{ t: 0, what: 'start' }];
     const total = Math.round((secondsOverride || shot.seconds) * fps), late: number[] = [];
