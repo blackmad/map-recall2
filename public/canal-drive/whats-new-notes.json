@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Garage Bakker on the Bloemgracht",
+      "text": "Two black canal houses stood here as a plain brick wall with crooked windows. They now have their white window frames, neck gable, tiled roof and the green doors of Garage Bakker. The houses behind them on the Bloemstraat were built again too.",
+      "where": [
+        4.878615,
+        52.374325
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-bloemgracht-bakker-before.jpg",
+          "alt": "A red brick front and a black front with windows at odd heights",
+          "caption": "Bloemgracht — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.62,
+              0.97
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bloemgracht-bakker-after.jpg",
+          "alt": "Two black canal houses with white window frames and a green shop front that says Garage Bakker",
+          "caption": "Bloemgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Theatre Frascati gets its real front",
+      "text": "The theatre on the Nes was a row of flat grey panes. You now ride past its brick arches, white pillars, play bills, creepers and red signs, and its cream house on the canal is there as well. Letters, flags and plants on about sixty other buildings lost the brick pattern that was drawn over them.",
+      "where": [
+        4.893524,
+        52.370525
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-frascati-nes-before.jpg",
+          "alt": "A red brick wall with large blank grey panes",
+          "caption": "Nes — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.8,
+              1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-frascati-nes-after.jpg",
+          "alt": "A brick theatre with arches, colourful play bills, green creepers and red signs",
+          "caption": "Nes — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Vondelpark pavilion looks like itself",
       "text": "The pavilion in the Vondelpark was a plain sand-coloured block. It now has its white fronts with open arches, dark brick upper floor, slate roof, corner towers with little domes, stairs and lamps, all measured from street photos.",
       "where": [
