@@ -7,14 +7,16 @@ import {bellCrestOutline} from './shell-gable-fit';
 import source from './prinsengracht-318-332-footprints.json';
 
 /**
- * Prinsengracht 318-332 and Looiersgracht 2-4 and 10: eight BAG panden round the Looiersgracht corner. 326 and 330 lie between them and are
- * not part of this model (the building tiles draw them). Outlines BAG, roof heights 3DBAG; fronts read from Gemeente Amsterdam
+ * Prinsengracht 318-332 and Looiersgracht 2-4 and 10: nine BAG panden round the Looiersgracht corner. 326 lies between them and is
+ * not part of this model (the building tiles draw it). Outlines BAG, roof heights 3DBAG; fronts read from Gemeente Amsterdam
  * panoramas (CC BY 4.0): recording_2025-06-16_04-42-37_03412/_03413/_03415 (corner and row), _02342/_02339/_02336/_02333/_02331 (close by),
  * TMX7316010203-001974_pano_0000_000765/_000767/_000768 (January 2021 from the water, leaf-off),
  * b_20241121_1354_Track03_Sphere_00247 and TMX7316010203-001900_pano_0004_000784 (Looiersgracht).
  *
  *  - 332 (H.J. Zwaans 1912): light brown brick with yellow courses, a rounded corner over a wrap-round shop front, arched windows with
  *    small-paned cream top lights, two balconies, the blind panel under the 1912 stone, red-tiled mansard, brick gable dormer.
+ *  - 330 (the hotel's middle house; recording_2025-06-16_04-42-37_03412/_02336/_02337): white painted brick under a bracketed cornice, three
+ *    windows a floor with segment heads, slate front slope with a white scrolled dormer between two roof lights, dark green shop front.
  *  - 328 (B.H. and H. Koolhaas 1910): white painted brick, a two-storey bow with a balcony on it, the attic front with its curved top,
  *    the shop with its timber transom, the red awning of the hotel door.
  *  - 324 neck gable, 322 and 320 bell gables, 318 straight cornice: brown brick, white window frames with dark sashes, white ground fronts.
@@ -55,10 +57,10 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
   // Prinsengracht fronts from the south end north, Looiersgracht fronts from the west end east (left to right for the viewer)
   const F = {
     f318: new Front(b, [6.76, 4.3], [7.25, -1.48]), f320: new Front(b, [6.34, 9.9], [6.76, 4.3]), f322: new Front(b, [5.96, 15.58], [6.34, 9.9]),
-    f324: new Front(b, [5.47, 21.51], [5.96, 15.58]), f328: new Front(b, [4.85, 33.21], [5.23, 27.02]), f332e: new Front(b, [4.1, 44.34], [4.43, 38.91]),
+    f324: new Front(b, [5.47, 21.51], [5.96, 15.58]), f328: new Front(b, [4.85, 33.21], [5.23, 27.02]), f330: new Front(b, [4.43, 38.91], [4.85, 33.21]), f332e: new Front(b, [4.1, 44.34], [4.43, 38.91]),
     f10: new Front(b, [-13.11, 54.26], [-8.08, 51.56]), f24: new Front(b, [-8.13, 51.48], [-4.3, 49.29]), f332s: new Front(b, [-4.26, 49.36], [3.44, 45.36]),
   };
-  const {f318, f320, f322, f324, f328, f332e, f332s, f10, f24} = F;
+  const {f318, f320, f322, f324, f328, f330, f332e, f332s, f10, f24} = F;
   const normal = (f: Front): P2 => { const o = f.at(0, 1); return [o[0] - f.a[0], o[1] - f.a[1]]; };
   const frame = (f: Front) => ({origin: f.a, tangent: [(f.e[0] - f.a[0]) / f.len, (f.e[1] - f.a[1]) / f.len] as P2, n: normal(f)});
 
@@ -74,9 +76,10 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
     4: {depth: 14, eaves: 14.4, ridge: 16.25, run: 1.3, backEaves: 16.25, rear: 12},
     6: {street: looier, depth: 10, eaves: 12.2, ridge: 14.0, run: 2.5, rear: 9},
     7: {street: looier, depth: 10, eaves: 12.2, ridge: 14.4, run: 2.5, rear: 7.9},
+    8: {depth: 11, eaves: 10.1, ridge: 13.2, run: 1.5, backEaves: 13.2, rear: 9},
   });
   const hips = mansardPerPand(shells.surfaces, shells.pands, {5: {eaves: 12, top: 14.4, depth: 1.5}});
-  const walls: Col[] = ['greyBrick', 'brick', 'brick', 'greyBrick', 'stone', 'red', 'brick', 'brick'], tops: Col[] = ['slate', 'ochre', 'ochre', 'slate', 'slate', 'ochre', 'slate', 'slate'];
+  const walls: Col[] = ['greyBrick', 'brick', 'brick', 'greyBrick', 'stone', 'red', 'brick', 'brick', 'stone'], tops: Col[] = ['slate', 'ochre', 'ochre', 'slate', 'slate', 'ochre', 'slate', 'slate', 'slate'];
   const fronts = Object.values(F), corner = rings[5].filter(p => p[0] > 3.4 && p[1] > 44.3).map(p => [p[0], p[1]] as P2).sort((p, q) => q[1] - p[1]);
   const flat = (r: number[][], n: P2) => { const o = r.map(p => p[0] * n[0] + p[2] * n[1]); return Math.max(...o) - Math.min(...o) < 0.25 && Math.max(...r.flatMap(p => r.map(q => Math.hypot(p[0] - q[0], p[2] - q[2])))) > 0.4; };
   const onFront = (r: number[][]) => fronts.some(f => { const n = normal(f), g = frame(f); return r.every(p => { const x = p[0] - f.a[0], z = p[2] - f.a[1], s = x * g.tangent[0] + z * g.tangent[1]; return Math.abs(x * n[0] + z * n[1]) < 0.3 && s > -0.35 && s < f.len + 0.35; }) && flat(r, n); })
@@ -96,7 +99,7 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
   });
 
   // returns from each straight-topped front to the side walls behind it
-  for (const [f, y, c] of [[f318, 14.4, 'greyBrick'], [f328, 14.4, 'stone'], [f24, 12.2, 'brick'], [f10, 12.2, 'brick']] as [Front, number, Col][]) f.rim(rect(0, f.len, 0, y), -0.45, 0, c, false, (p, q) => p[1] === q[1]);
+  for (const [f, y, c] of [[f318, 14.4, 'greyBrick'], [f328, 14.4, 'stone'], [f330, 10.1, 'stone'], [f24, 12.2, 'brick'], [f10, 12.2, 'brick']] as [Front, number, Col][]) f.rim(rect(0, f.len, 0, y), -0.45, 0, c, false, (p, q) => p[1] === q[1]);
 
   // --- shared pieces ---------------------------------------------------------------------------------------------------------------------
   const D = REVEAL;
@@ -225,6 +228,31 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
     const lite = [rect(5.05, 5.7, 1.05, 2.15), rect(4.2, 4.75, 0.6, 2.2)]; f.face(rect(4.05, 5.95, 0.05, 3.0), lite, -D, 'stone'); f.face(rect(4.95, 5.8, 0.05, 2.3), [lite[0]], -D + 0.03, 'bronze'); f.rim(rect(4.95, 5.8, 0.05, 2.3), -D, -D + 0.03, 'bronze');
     lite.forEach((r, i) => { f.rim(r, -D - 0.06, i ? -D : -D + 0.03, i ? 'stone' : 'bronze', true); f.face(r, [], -D - 0.06, 'glass'); });
     f.run([[0, 3.62], [0, 3.55], [1.0, 2.5], [1.05, 2.5], [1.05, 2.95], [0.75, 3.35]], 3.98, 6.02, 'copper'); strokeLetters(f, 'WIECHMANN', 5.0, 2.72, 1.08, 0.24, 'white', 1.6);
+  }
+  // --- 330: the low white house between the two hotel fronts ------------------------------------------------------------------------------------
+  {
+    const f = f330, L = f.len, m = L / 2, ts = [1.08, m, L - 1.08], FL: P2[] = [[3.85, 5.85], [6.95, 8.9]];
+    const w: Hole[] = FL.flatMap(([y0, y1]) => ts.map(t => ({t, w: 1.18, y0, y1, rise: 0.16})));
+    const shop: Hole = {t: m, w: 2.55, y0: 0.72, y1: 3.02}, doors: Hole[] = [0.98, L - 0.98].map(t => ({t, w: 0.86, y0: 0.32, y1: 3.02}));
+    f.wall(rect(0, L, 0, 10.1), [...w, shop, ...doors], 'stone', 0, D);
+    w.forEach(h => { f.glaze(h, {frame: 'gold', lights: 1, bar: 0.1, depth: D, transoms: [h.y1 - 0.68]}); f.hood(h, 'stone', 0.17, 0.05); f.box(h.t - 0.7, h.t + 0.7, h.y0 - 0.13, h.y0, 0, 0.1, 'stone'); });
+    ties(f, [0.2, 1.97, L - 1.97, L - 0.2], [6.2, 9.15]);
+    // shop window over its green sill, the doors at its sides, black tiled piers, the white fascia
+    f.glaze(shop, {frame: 'white', lights: 1, bar: 0.09, depth: D}); f.box(shop.t - 1.3, shop.t + 1.3, 0.3, 0.72, 0, 0.08, 'green'); f.box(shop.t - 1.34, shop.t + 1.34, 0.66, 0.74, 0, 0.14, 'green');
+    doors.forEach(h => door(f, h, 2.4, 'green')); for (const t of [0.27, L - 0.27]) f.box(t - 0.24, t + 0.24, 0.3, 2.25, 0, 0.05, 'dark');
+    f.box(0, L, 3.02, 3.3, 0, 0.09, 'stone'); f.run(corniceProfile(3.25, 3.55, 0.34, 0), 0, L, 'stone');
+    // two stone steps along the whole front, the cellar hatch before the shop
+    f.box(0, L, 0, 0.16, 0, 0.95, 'concrete'); f.box(0, L, 0.16, 0.32, 0, 0.5, 'concrete');
+    // cornice on four scrolled brackets
+    for (const t of [0.18, 1.97, L - 1.97, L - 0.18]) f.slab([[t - 0.1, 9.2], [t + 0.1, 9.2], [t + 0.13, 9.95], [t - 0.13, 9.95]], 0, 0.3, 'stone');
+    f.box(0, L, 9.5, 9.62, 0, 0.08, 'stone'); f.run(corniceProfile(9.92, 10.32, 0.5), 0, L, 'white');
+    // the scrolled dormer, and a roof light in the slates on either side
+    const H: Hole = {t: m, w: 0.95, y0: 10.75, y1: 12.05, rise: 0.12}, half: P2[] = [[1.12, 10.32], [1.12, 10.55], [0.98, 10.85], [0.8, 11.1], [0.78, 12.0], [0.98, 12.08], [0.98, 12.28], [0.72, 12.36], [0.5, 12.62], [0.24, 12.8], [0.2, 13.05]];
+    const top: P2[] = [...half.map(([t, y]) => [m + t, y] as P2), ...[...half].reverse().map(([t, y]) => [m - t, y] as P2)], o = 0.02;
+    f.face(top, [outline(H)], o, 'stone'); f.rim(outline(H), o - 0.12, o, 'stone', true); f.glaze(H, {frame: 'gold', lights: 2, bar: 0.07, depth: 0.12, transoms: [11.65]}, o); f.rim(top, -1.3, o, 'stone', false, (p, q) => p[1] === 10.32 && q[1] === 10.32);
+    f.box(m - 1.02, m + 1.02, 12.06, 12.2, o, 0.16, 'stone'); f.slab([[m - 0.12, 13.05], [m + 0.12, 13.05], [m + 0.17, 13.25], [m, 13.42], [m - 0.17, 13.25]], -0.2, 0.1, 'stone');
+    const on = (t: number, y: number, k: number): Pt3 => [t, y, -(y - 10.1) * 1.5 / 3.1 + k], quad = (t0: number, t1: number, y0: number, y1: number, k: number, c: Col) => f.tris([on(t0, y0, k), on(t1, y0, k), on(t1, y1, k), on(t0, y0, k), on(t1, y1, k), on(t0, y1, k)], c);
+    for (const t of [0.95, L - 0.95]) { quad(t - 0.4, t + 0.4, 11.2, 12.2, 0.06, 'dark'); quad(t - 0.32, t + 0.32, 11.29, 12.11, 0.1, 'blue'); }
   }
   function i3(w: number) { return [-w / 6 + 0.01, w / 6 - 0.01]; }
   /** A dormer standing on the wall top: front face `o`, running 1.6 m back into the roof. */

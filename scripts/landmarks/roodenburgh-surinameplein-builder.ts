@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {ledgeStrip, poly, slab, type Frame} from './nearbar-kit';
-import {addPolys, flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
+import {addPolys, band, flushFaces, type Col, type FR, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, retailBay, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import type {Shell} from './harmoniehof-builder';
@@ -300,9 +300,9 @@ function straatTrim(b: BuildingTools, F: FR, G: (s: number) => FR) {
   // brick piers on stone feet, under rounded stone caps, between the columns; the box balconies
   for (let i = 0; i + 1 < STR_COLS.length; i++) {
     const p = (STR_COLS[i] + STR_COLS[i + 1]) / 2, H = G(p);
-    slab(b, H.f, p, 0, 0.72, 0.7, 0.36, C.stone, 0);
-    slab(b, H.f, p, 0.7, 0.6, 6.5, 0.28, C.brick, 0);
-    slab(b, H.f, p, 7.2, 0.74, 0.25, 0.36, C.stone, 0);
+    band(b, H, p - 0.36, p + 0.36, 0, 0.7, 0.36, C.stone);
+    band(b, H, p - 0.3, p + 0.3, 0.7, 7.2, 0.28, C.brick);
+    band(b, H, p - 0.37, p + 0.37, 7.2, 7.45, 0.36, C.stone);
     slab(b, H.f, p, 7.45, 0.56, 0.18, 0.28, C.stone, 0);
     slab(b, H.f, p, 7.63, 0.36, 0.14, 0.2, C.stone, 0);
   }
@@ -376,7 +376,7 @@ function baarsTrim(b: BuildingTools, F: FR) {
   for (const s of B_ORIEL) {
     const plan = {t: 0, base: 2.1, front: 1.0, out: 0.75};
     cantedBayOn(b, at(s), {plan, body: [5.3, 14.1],
-      windows: R3.map(([y0, y1]) => ({y0, y1, cols: 2, rows: 1, margin: 0.06, sideCols: 1, fw: 0.1, out: 0.02})),
+      windows: R3.map(([y0, y1]) => ({y0, y1, cols: 2, rows: 1, margin: 0.06, sideCols: 1, fw: 0.1, inset: 0.08})),
       bands: [{y: 5.12, h: 0.2, d: 0.08, colour: C.stone}, {y: 14.1, h: 0.3, d: -0.12, colour: red}, {y: 14.4, h: 0.1, d: -0.06, colour: C.stone}],
       corbel: {y0: 4.75, foot: 0.45, colour: C.stone},
       colours: {wall: red, trim: C.stone, glass: C.glass, frame: C.sash}});
@@ -439,7 +439,14 @@ const STRAAT_LINES: Line[] = [
 
 function build(b: BuildingTools, raw: Src, lines: Line[]) {
   const dd = dropDoubledWalls(raw.surfaces as Surf[], raw.surfacePand);
-  const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
+  // the register draws the Surinamestraat row's front up to 17 cm askew under uneven eaves; the windows are laid out on one line, so is the wall
+  const st = lines.find(l => l.tag === 'straat'), sn = st && normalOf(st.a, st.b), su = st && unitOf(st);
+  const straight = (p: number[]): number[] => {
+    if (!st || !sn || !su) return p;
+    const x = p[0] - st.a[0], z = p[2] - st.a[1], off = x * sn[0] + z * sn[1], s = x * su[0] + z * su[1];
+    return Math.abs(off) < 0.36 && s > -0.1 && s < 31 ? [p[0] - sn[0] * (off + 0.165), p[1] > 13 && p[1] < 13.8 ? 13.35 : p[1], p[2] - sn[1] * (off + 0.165)] : p;
+  };
+  const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)).map(straight))}));
   const split = feet.map(f => splitSteppedWalls([f as never])), pandOf = split.flatMap((l, i) => l.map(() => dd.pands[i]));
   const merged = mergeTowerWest(split.flat() as Surf[], pandOf);
   const src: Shell = {...raw, surfacePand: merged.pands, surfaces: weldTJunctions(snapAcrossPands(merged.surfaces as never, merged.pands) as never) as never};

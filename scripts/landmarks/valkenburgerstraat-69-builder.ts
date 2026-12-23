@@ -91,11 +91,11 @@ export function buildValkenburgerstraat69(_w: number, _d: number, b: BuildingToo
   const dDoor = hole(5.55, 1.05, [0.1, 2.35]), grid = {t0: 0.3, t1: 10.85, y0: 3.55, y1: 8.75};
   wall(N, 0, 11.9, 0, 3.55, DARK, [{h: span(0.35, 3.7, SHOP), k: 'shop', c: 'dark'}, {h: span(6.95, 10.8, [0.55, 3.1]), k: 'shop', c: 'dark'}, {h: dDoor, k: 'one', c: 'dark'}]);
   const bays5 = Array.from({length: 5}, (_, k) => grid.t0 + 0.1 + k * 2.09);
-  wall(N, 0, 11.9, 3.55, 9.0, DARK, bays5.flatMap(a => ([[4.75, 5.85], [7.35, 8.55]] as P2[]).map((y): Win => ({h: span(a + 0.12, a + 1.98, y), k: 'two', c: TIMBER}))));
+  for (const [y0, y1] of [[3.55, 4.68], [4.68, 6.1], [6.1, 7.28], [7.28, 9.0]]) wall(N, 0, 11.9, y0, y1, DARK, bays5.flatMap(a => ([[4.75, 5.85], [7.35, 8.55]] as P2[]).map((y): Win => ({h: span(a + 0.12, a + 1.98, y), k: 'two', c: TIMBER}))), bays5.flatMap(a => [3.62, 6.22].map((y): Deep => ({h: span(a + 0.1, a + 2.0, [y, y + 1.0]), depth: 0.08}))));
   for (const a of bays5) for (const y of [3.62, 6.22]) {
-    N.box(a + 0.1, a + 2.0, y, y + 1.0, 0, 0.06, BLOCKS);
-    for (let k = 1; k < 7; k++) N.patch(a + 0.1 + k * 0.271 - 0.02, a + 0.1 + k * 0.271 + 0.02, y, y + 1.0, 0.09, CONC);
-    for (let k = 1; k < 4; k++) N.patch(a + 0.1, a + 2.0, y + k * 0.25 - 0.02, y + k * 0.25 + 0.02, 0.092, CONC);
+    N.patch(a + 0.1, a + 2.0, y, y + 1.0, -0.08, BLOCKS);
+    for (let k = 1; k < 7; k++) N.patch(a + 0.1 + k * 0.271 - 0.02, a + 0.1 + k * 0.271 + 0.02, y, y + 1.0, -0.035, CONC);
+    for (let k = 1; k < 4; k++) N.patch(a + 0.1, a + 2.0, y + k * 0.25 - 0.02, y + k * 0.25 + 0.02, -0.033, CONC);
   }
   [...bays5, bays5[4] + 2.09].forEach((a, i) => N.box(a - 0.06, a + 0.06, i === 2 || i === 3 ? 3.55 : 0, grid.y1, 0, 0.16, CONC));
   for (const y of [3.42, 6.02, 8.75]) N.box(grid.t0, grid.t1, y, y + 0.13, 0, 0.14, CONC);
@@ -113,7 +113,7 @@ export function buildValkenburgerstraat69(_w: number, _d: number, b: BuildingToo
     }
     meshBalcony(N, t0 - 0.05, t0 + 3.15, 14.25, 0.95); N.prism(rect(t0 - 0.3, t0 + 3.7, 16.75, 16.95), 0, 1.1, BLACK); under([N.at(t0 - 0.3), N.at(t0 + 3.7), N.at(t0 + 3.7, 1.1), N.at(t0 - 0.3, 1.1)], 16.7, CONC);
   };
-  const topDoor = (t0: number): Win => ({h: span(t0 + 0.4, t0 + 2.7, [14.35, 16.45]), k: 'two'});
+  const topDoor = (t0: number): Win => ({h: span(t0 + 0.4, t0 + 2.7, [14.28, 16.45]), k: 'two'});
   wall(N, 11.9, 18.5, 0, TOP, RED, [...col(17.05, 1.7, 'two', R), topDoor(12.1), {h: span(13.2, 17.75, SHOP), k: 'shop', c: 'dark'}]); bayStack(12.1, 0); sign(16.2, 17.85);
 
   // the symmetric mauve-grey pair with the stair light between them
@@ -156,7 +156,7 @@ export function buildValkenburgerstraat69(_w: number, _d: number, b: BuildingToo
   for (const y of floors) {
     const ring = [N.at(gF, 0.12), N.at(len, 0.12), P.w1, P.w2, N.at(cb, dg), N.at(gF, dg)]; cap(ring, y, CONC); under(ring, y - 0.24, CONC);
     const A = fr(ring[0], ring[1]), B2 = fr(ring[1], ring[2]), C = fr(ring[2], ring[3]); for (const F of [A, B2, C]) F.patch(0, F.len, y - 0.24, y, 0, CONC);
-    for (const F of [A, B2, C]) { for (const g of [0.18, 0.36, 0.54, 0.72]) F.prism(rect(0.02, F.len - 0.02, y + g, y + g + 0.05), -0.08, -0.04, METAL); F.prism(rect(0, F.len, y + 0.96, y + 1.04), -0.1, -0.03, TIMBER); const n = Math.ceil(F.len / 1.3); for (let k = 0; k <= n; k++) { const t = 0.03 + (F.len - 0.1) * k / n; F.prism(rect(t, t + 0.05, y, y + 0.96), -0.1, -0.05, METAL); } }
+    for (const F of [A, B2, C]) { for (const g of [0.18, 0.36, 0.54, 0.72]) F.prism(rect(0.02, F.len - 0.02, y + g, y + g + 0.05), -0.08, -0.04, METAL); F.prism(rect(0, F.len, y + 0.96, y + 1.04), -0.1, -0.03, TIMBER); const n = Math.ceil(F.len / 1.3); for (let k = 0; k <= n; k++) { const t = 0.03 + (F.len - 0.1) * k / n; F.prism(rect(t, t + 0.05, y, y + 0.96), -0.1, -0.035, METAL); } }
   }
   const FLY = 21.1; N.column(64.6, 0.42, 0, FLY, 0.2, WHITE, 12); N.column(58.4, -0.35, TOP, FLY, 0.17, WHITE, 10);
 
@@ -168,9 +168,9 @@ export function buildValkenburgerstraat69(_w: number, _d: number, b: BuildingToo
   bow.slice(1).forEach((q, i) => {
     const F = fr(bow[i], q), glass = i === 1 || i === 2; wall(F, 0, F.len, 0, 0.35, CONC);
     if (glass) {
-      wall(F, 0, F.len, 0.35, bowTop, MAUVE); F.patch(0.12, F.len - 0.12, 0.45, bowTop - 0.12, 0.052, BLOCKS); const n = Math.round(F.len / 0.38);
-      for (let k = 0; k <= n; k++) { const t = F.len * k / n; F.patch(Math.max(0.01, t - 0.035), Math.min(F.len - 0.01, t + 0.035), 0.35, bowTop, 0.11, METAL); }
-      for (let y = 0.35; y < bowTop; y += 0.44) F.patch(0, F.len, y, y + 0.07, 0.112, METAL);
+      wall(F, 0, F.len, 0.35, bowTop, MAUVE, [], [{h: span(0.12, F.len - 0.12, [0.45, bowTop - 0.12]), depth: 0.08}]); F.patch(0.12, F.len - 0.12, 0.45, bowTop - 0.12, -0.08, BLOCKS); const n = Math.round(F.len / 0.38);
+      for (let k = 0; k <= n; k++) { const t = F.len * k / n; if (t > 0.16 && t < F.len - 0.16) F.patch(t - 0.035, t + 0.035, 0.45, bowTop - 0.12, -0.035, METAL); }
+      for (let y = 0.79; y < bowTop - 0.2; y += 0.44) F.patch(0.12, F.len - 0.12, y, y + 0.07, -0.033, METAL);
     } else wall(F, 0, F.len, 0.35, bowTop, MAUVE);
     F.box(0, F.len, bowTop, bowTop + 0.16, -0.2, 0.08, METAL);
   });
@@ -288,7 +288,7 @@ export function buildValkenburgerstraat69(_w: number, _d: number, b: BuildingToo
   /** Set-back roof volume on the Valkenburgerstraat wing: `glass` its glazed front. */
   const loft = (t0: number, t1: number, o0: number, o1: number, y1: number, c: Col, glass: boolean, over = 0.5) => {
     const y0 = TOP - 0.4, A = fr(N.at(t0, o0), N.at(t1, o0)), n = Math.max(2, Math.round((t1 - t0) / 2)), p = (t1 - t0) / n;
-    const ws: Win[] = glass ? Array.from({length: n}, (_, k) => ({h: span(k * p + 0.03, (k + 1) * p - 0.03, [TOP + 0.2, y1 - 0.15] as P2), k: 'one' as Kind})) : Array.from({length: Math.max(1, Math.floor((t1 - t0) / 3.4))}, (_, k, L = Math.max(1, Math.floor((t1 - t0) / 3.4))) => ({h: hole((k + 0.5) * (t1 - t0) / L, 1.6, [TOP + 0.35, y1 - 0.5] as P2), k: 'two' as Kind}));
+    const ws: Win[] = glass ? Array.from({length: n}, (_, k) => ({h: span(k * p + 0.07, (k + 1) * p - 0.07, [TOP + 0.2, y1 - 0.15] as P2), k: 'one' as Kind})) : Array.from({length: Math.max(1, Math.floor((t1 - t0) / 3.4))}, (_, k, L = Math.max(1, Math.floor((t1 - t0) / 3.4))) => ({h: hole((k + 0.5) * (t1 - t0) / L, 1.6, [TOP + 0.35, y1 - 0.5] as P2), k: 'two' as Kind}));
     wall(A, 0, A.len, y0, y1, glass ? CONC : c, ws);
     const sideW = (p2: P2, q2: P2) => { const F = fr(p2, q2); wall(F, 0, F.len, y0, y1, c, glass ? [{h: span(o0 > -2 && p2 === N.at(t1, o0) ? 0.1 : 0.1, 2.0, [TOP + 0.2, y1 - 0.15]), k: 'one'}] : []); };
     sideW(N.at(t1, o0), N.at(t1, o1)); sideW(N.at(t1, o1), N.at(t0, o1)); sideW(N.at(t0, o1), N.at(t0, o0));

@@ -6764,16 +6764,16 @@
   }
  },
  "valkenburgerstraat-69": {
-  "sourceHash": "ff27a9a3aea29c46",
+  "sourceHash": "7f9b8c1a3f5dc2e5",
   "buildVersion": 3,
-  "bytes": 215628,
-  "triangles": 12509,
+  "bytes": 217572,
+  "triangles": 12619,
   "far": true,
   "lod2": {
-   "sourceHash": "ff27a9a3aea29c46",
+   "sourceHash": "7f9b8c1a3f5dc2e5",
    "buildVersion": 6,
-   "bytes": 24620,
-   "triangles": 996,
+   "bytes": 25124,
+   "triangles": 997,
    "cap": 1000
   }
  },
@@ -8490,16 +8490,16 @@
   }
  },
  "sportstraat-gratama-oost": {
-  "sourceHash": "c66f67a509994934",
+  "sourceHash": "32cf5489f74bc3cd",
   "buildVersion": 3,
-  "bytes": 202612,
-  "triangles": 12699,
+  "bytes": 219416,
+  "triangles": 13900,
   "far": true,
   "lod2": {
-   "sourceHash": "c66f67a509994934",
+   "sourceHash": "32cf5489f74bc3cd",
    "buildVersion": 6,
-   "bytes": 27980,
-   "triangles": 1088,
+   "bytes": 29956,
+   "triangles": 1184,
    "cap": 600
   }
  },
@@ -10244,12 +10244,12 @@
   }
  },
  "roodenburgh-surinameplein": {
-  "sourceHash": "95474bebfb9b03f6",
+  "sourceHash": "5ceea0f6649bbab2",
   "buildVersion": 2,
   "bytes": 81408,
   "triangles": 5171,
   "lod2": {
-   "sourceHash": "95474bebfb9b03f6",
+   "sourceHash": "5ceea0f6649bbab2",
    "buildVersion": 6,
    "bytes": 14452,
    "triangles": 599,
@@ -10257,14 +10257,14 @@
   }
  },
  "roodenburgh-surinamestraat": {
-  "sourceHash": "bfe08e3f99d22f54",
+  "sourceHash": "46871578fec4a404",
   "buildVersion": 2,
-  "bytes": 77904,
-  "triangles": 4535,
+  "bytes": 81052,
+  "triangles": 4733,
   "lod2": {
-   "sourceHash": "bfe08e3f99d22f54",
+   "sourceHash": "46871578fec4a404",
    "buildVersion": 6,
-   "bytes": 23996,
+   "bytes": 23464,
    "triangles": 1098,
    "cap": 1100
   }
@@ -10701,15 +10701,15 @@
   }
  },
  "prinsengracht-318-332": {
-  "sourceHash": "aba0b4372bd1bf53",
+  "sourceHash": "ded2fac97d736042",
   "buildVersion": 2,
-  "bytes": 86556,
-  "triangles": 4075,
+  "bytes": 94780,
+  "triangles": 4613,
   "lod2": {
-   "sourceHash": "aba0b4372bd1bf53",
+   "sourceHash": "ded2fac97d736042",
    "buildVersion": 6,
-   "bytes": 15056,
-   "triangles": 385,
+   "bytes": 15236,
+   "triangles": 365,
    "cap": 400
   }
  },

@@ -67,15 +67,19 @@ function door(f: Front, h: Hole) {
   for (const s of [-1, 0, 1]) f.box(h.t + s * h.w * 0.27 - 0.1, h.t + s * h.w * 0.27 + 0.1, h.y1 - 0.75, h.y1 - 0.2, -d, -d + 0.05, 'glass');
   for (const s of [-1, 1]) f.box(h.t + s * h.w * 0.17 - 0.03, h.t + s * h.w * 0.17 + 0.03, h.y0 + 0.2, h.y1 - 0.85, -d, -d + 0.06, C.red);
 }
-/** Glass in a red frame standing on a wall or strip at depth `o`. */
+/** The hole a stair light needs in the wall and in every strip on it: 5 cm wider than its opening, so that only the red reveal shows. */
+const lightHole = (t: number, y0: number, y1: number, w = 0.62): Hole => ({t, w: w - 0.08, y0: y0 + 0.04, y1: y1 - 0.04});
+/** Glass 9 cm behind the wall in its `lightHole`, in a red frame standing on a wall or strip at depth `o`. */
 function stairLight(f: Front, t: number, y0: number, y1: number, o: number, w = 0.62) {
-  const r = rect(t - w / 2, t + w / 2, y0, y1), n = rect(t - w / 2 + 0.09, t + w / 2 - 0.09, y0 + 0.09, y1 - 0.09);
-  f.slab(r, o, o + 0.13, C.red, [n]); f.patch(n[0][0], n[1][0], n[0][1], n[2][1], o + 0.08, 'glass');
-  f.box(t - 0.03, t + 0.03, y0 + 0.09, y1 - 0.09, o + 0.08, o + 0.12, C.frame); for (let k = 1; k < 3; k++) { const y = y0 + (y1 - y0) * k / 3; f.box(n[0][0], n[1][0], y - 0.025, y + 0.025, o + 0.08, o + 0.125, C.frame); }
+  const h: Hole = {t, w: w - 0.18, y0: y0 + 0.09, y1: y1 - 0.09}, n = outline(h), a = h.t - h.w / 2, c = h.t + h.w / 2, z = -0.09;
+  f.slab(rect(t - w / 2, t + w / 2, y0, y1), o, o + 0.13, C.red, [n]); f.rim(n, z, o, C.red, true); f.patch(a, c, h.y0, h.y1, z, 'glass');
+  f.patch(t - 0.03, t + 0.03, h.y0, h.y1, z + 0.05, C.frame); for (let k = 1; k < 3; k++) { const y = y0 + (y1 - y0) * k / 3; f.patch(a, c, y - 0.025, y + 0.025, z + 0.055, C.frame); }
 }
-/** The red fluted timber strip that ties the stair lights together. */
-function flutes(f: Front, t: number, y0: number, y1: number, o: number, w = 0.62) {
-  f.box(t - w / 2, t + w / 2, y0, y1, o, o + 0.06, C.red); for (const s of [-1, 0, 1]) f.patch(t + s * w * 0.27 - 0.03, t + s * w * 0.27 + 0.03, y0, y1, o + 0.1, C.yellow);
+/** The red fluted timber strip that ties the stair lights together, open at the `lights`. */
+function flutes(f: Front, t: number, y0: number, y1: number, o: number, w = 0.62, lights: Hole[] = []) {
+  f.slab(rect(t - w / 2, t + w / 2, y0, y1), o, o + 0.06, C.red, lights.map(h => outline(h)));
+  const e = [y0, ...lights.flatMap(h => [h.y0 - 0.04, h.y1 + 0.04]), y1];
+  for (let i = 0; i < e.length; i += 2) if (e[i + 1] - e[i] > 0.02) for (const s of [-1, 0, 1]) f.patch(t + s * w * 0.27 - 0.03, t + s * w * 0.27 + 0.03, e[i], e[i + 1], o + 0.1, C.yellow);
 }
 /** White attic hatch with its dark diamond. */
 function hatch(f: Front, t: number, y0: number, w = 0.82) {
@@ -147,7 +151,8 @@ function olympiaweg(b: BuildingTools) {
   wide.push({t: L - 1.7, w: 1.9, y0: 0.75, y1: 2.42}, {t: 10.3, w: 2.2, y0: 0.75, y1: 2.42});
   // the corner house: two columns of small lights, its own door, a shop window under the balcony
   const flat = OUT.map((r): Hole => ({t: 4.9, w: 0.95, y0: r[0] + 0.45, y1: r[0] + 1.15})), tall = OUT.map((r): Hole => ({t: 7.75, w: 0.8, y0: r[0] + 0.05, y1: r[1] - 0.05})), shop: Hole = {t: 3.4, w: 2.1, y0: 0.6, y1: 2.45}, own: Hole = {t: 6.95, w: 1.15, y0: 0.08, y1: 2.42};
-  const all = [...ups, ...wide, ...thin, ...doors, ...slits, ...flat, ...tall, shop, own];
+  const shields = stairs.map((t): Hole => ({t, w: 0.36, y0: 3.59, y1: 3.89})), dark = shields.map((h): Hole => ({...h, w: h.w + 0.1, y0: h.y0 - 0.05, y1: h.y1 + 0.05})), lights = stairs.flatMap(t => [5.35, 8.35].map(y => lightHole(t, y, y + 1.3))), back: Hole[] = [{t: 10.225, w: 1.5, y0: 3.6, y1: 11.6}];
+  const all = [...dark, ...lights, ...back, ...ups, ...wide, ...thin, ...doors, ...slits, ...flat, ...tall, shop, own];
   twoTone(f, T0, L, LINTEL[0], 14.62, all, C.black, C.brick);
   f.patch(HI, L, 14.62, 18.3, 0, C.brick);
   ups.forEach(h => { sash(f, h, 'two'); }); wide.forEach(h => sash(f, h, 'four')); thin.forEach(h => sash(f, h, 'panes')); tall.forEach(h => sash(f, h, 'small')); flat.forEach(h => f.glaze(h, {frame: C.frame, depth: 0.15, lights: 1, bar: 0.1})); [...doors, own].forEach(h => door(f, h));
@@ -157,7 +162,7 @@ function olympiaweg(b: BuildingTools) {
   for (const c of stairs) {
     for (const r of OUT) for (const s of [-1, 1]) f.box(c + s * 1.55 - 0.16, c + s * 1.55 + 0.16, r[0] - 0.38, r[0] - 0.06, 0, 0.3, C.white);
     // the shield over the door, two stair lights
-    f.slab([[c - 0.34, 3.55], [c, 3.3], [c + 0.34, 3.55], [c + 0.34, 4.05], [c - 0.34, 4.05]], 0, 0.1, C.red); f.slab([[c - 0.23, 3.62], [c, 3.45], [c + 0.23, 3.62], [c + 0.23, 3.94], [c - 0.23, 3.94]], 0.1, 0.15, 'glass'); f.patch(c - 0.03, c + 0.03, 3.5, 3.94, 0.2, C.frame);
+    f.slab([[c - 0.34, 3.55], [c, 3.3], [c + 0.34, 3.55], [c + 0.34, 4.05], [c - 0.34, 4.05]], 0, 0.1, C.red, [outline(shields[stairs.indexOf(c)])]); f.rim(outline(shields[stairs.indexOf(c)]), -0.09, 0.1, C.red, true); f.patch(c - 0.18, c + 0.18, 3.59, 3.89, -0.09, 'glass'); f.patch(c - 0.03, c + 0.03, 3.59, 3.89, -0.04, C.frame);
     for (const y of [5.35, 8.35]) { stairLight(f, c, y, y + 1.3, 0, 0.62); f.box(c - 0.4, c + 0.4, y + 1.3, y + 1.4, 0, 0.18, C.black); }
     for (const s of [-1, 1]) f.box(c + s * 0.75 - 0.12, c + s * 0.75 + 0.12, 2.42, 2.6, 0, 0.24, C.white);
   }
@@ -173,12 +178,13 @@ function olympiaweg(b: BuildingTools) {
 function turnerCorner(b: BuildingTools) {
   const f = new Front(b, TA, TE), c = 7.7, L = f.len, top = 12.45;
   const mains = [c - 4.35, c + 4.25, c + 8.45].flatMap(t => TURN.map(([y0, y1]): Hole => ({t, w: 2.05, y0, y1}))), tops = [-5.4, -3.3, 3.25, 5.35, 7.5, 9.6].map((d): Hole => ({t: c + d, w: 1.5, y0: 9.5, y1: 10.95})), low = [-5.4, -3.3, 3.25, 5.35, 7.5, 9.6].map((d): Hole => ({t: c + d, w: 1.55, y0: 0.75, y1: 2.42})), d0: Hole = {t: c, w: 1.2, y0: 0.08, y1: 2.42};
-  f.wall(rect(0, L, 0, LINTEL[0]), [...low, d0], C.black, 0, 0.25); f.wall(rect(0, L, LINTEL[0], 9.05), mains, C.brick, 0, 0.2); f.wall(rect(0, L, 9.05, top), tops, C.purple, 0, 0.2);
+  const LS: [number, number][] = [[3.25, 4.4], [5.65, 6.8], [7.75, 8.9]], lights = LS.map(([y0, y1]) => lightHole(c, y0, y1, 0.66));
+  f.wall(rect(0, L, 0, LINTEL[0]), [...low, d0], C.black, 0, 0.25); f.wall(rect(0, L, LINTEL[0], 9.05), [...mains, ...lights], C.brick, 0, 0.2); f.wall(rect(0, L, 9.05, top), tops, C.purple, 0, 0.2);
   mains.forEach(h => { sash(f, h, 'three'); teeth(f, h.t, h.y1); }); tops.forEach(h => sash(f, h, 'slats', false)); low.forEach(h => sash(f, h, 'two')); door(f, d0);
   f.box(0, L, LINTEL[0], LINTEL[1], 0, 0.14, C.white);
   for (const [a, e] of [[0, c - 1.5], [c + 1.5, L]]) f.box(a, e, 9.0, 9.2, 0, 0.12, C.white);
   yellow(f, 0, c - 1.4, tops, [9.6, 10.0, 10.4, 10.8, 11.2]); yellow(f, c + 1.4, L, tops, [9.6, 10.0, 10.4, 10.8, 11.2]);
-  f.box(c - 1.4, c + 1.4, LINTEL[1], 11.85, 0, 0.14, C.brick); flutes(f, c, LINTEL[1], 11.6, 0.14); for (const [y0, y1] of [[3.25, 4.4], [5.65, 6.8], [8.1, 9.25]]) stairLight(f, c, y0, y1, 0.2, 0.66);
+  f.slab(rect(c - 1.4, c + 1.4, LINTEL[1], 11.85), 0, 0.14, C.brick, lights.map(h => outline(h))); flutes(f, c, LINTEL[1], 11.6, 0.14, 0.62, lights); for (const [y0, y1] of LS) stairLight(f, c, y0, y1, 0.2, 0.66);
   for (const s of [-1, 1]) { f.box(c + s * 1.45 - 0.2, c + s * 1.45 + 0.2, 8.95, 9.3, 0, 0.34, C.white); f.box(c + s * 1.0 - 0.3, c + s * 1.0 + 0.3, 2.3, 2.6, 0, 0.34, C.white); }
   f.prism(rect(0, L, 11.85, top + 0.02), -0.05, 0.5, C.white); f.box(c - 0.9, c + 0.9, 11.7, 12.9, 0, 0.62, C.white);
   for (const t of [1.0, 14.15]) pipe(f, t, 11.85);
@@ -216,7 +222,8 @@ function gate(b: BuildingTools) {
   const [px, pz] = f.at(ac), dep = (px - IA[0]) * 0.8362 + (pz - IA[1]) * 0.5484, gc = -(px - 0.8362 * dep - IA[0]) * 0.5485 + (pz - 0.5484 * dep - IA[1]) * 0.8362;
   const arch: Hole = {t: ac, w: W, y0: 0, y1: T1, rise: 2.05}, back: Hole = {...arch, t: gc};
   const eyes = GATE.flatMap(([y0, y1]) => [1.0, 4.65, 10.95, 14.45].map((t): Hole => ({t, w: 0.72, y0, y1}))), low: Hole[] = [1.55, 13.9].map(t => ({t, w: 1.05, y0: 0.9, y1: 2.45}));
-  f.wall(rect(0, f.len, 0, TOP), [arch, ...eyes, ...low], C.brick, 0, 0.18);
+  const behind: Hole[] = [-1, 1].map(s => ({t: ac + s * 1.28, w: 1.6, y0: 5.3, y1: 12.7}));
+  f.wall(rect(0, f.len, 0, TOP), [arch, ...eyes, ...low, ...behind], C.brick, 0, 0.18);
   eyes.forEach(h => sash(f, h, 'small')); low.forEach(h => sash(f, h, 'panes'));
   coping(f, 0, f.len, TOP, false);
   // toothed brick ring, sculpted keystone, the pier between the two stacks of white bays
@@ -232,10 +239,11 @@ function gate(b: BuildingTools) {
   // stair bays either side, standing forward
   for (const [k, [a, e]] of ([[OE, [47.818, 11.25]], [[56.28, -1.618], [57.417, -3.345]]] as [P2, P2][]).entries()) {
     const s = new Front(b, a, e), c = s.len / 2, d: Hole = {t: c, w: 1.15, y0: 0.08, y1: 2.42};
-    twoTone(s, 0, s.len, LINTEL[0], 18.3, [d], C.black, C.brick); door(s, d); s.box(-0.02, s.len + 0.02, LINTEL[0], LINTEL[1], 0, 0.14, C.white);
-    flutes(s, c, LINTEL[1], 12.0, 0, 0.72); for (const [y0, y1] of [[3.3, 4.4], [5.5, 7.7], [8.8, 10.9]]) stairLight(s, c, y0, y1, 0.06, 0.76);
-    s.box(0.05, s.len - 0.05, 12.0, 12.2, 0, 0.35, C.white); s.box(0.22, s.len - 0.22, 12.2, 13.25, 0, 0.18, C.red); s.box(0, s.len, 13.25, 13.75, 0, 0.42, C.white);
-    for (const u of [-0.5, 0, 0.5]) { const m = c + u, y = 12.72, r = 0.27; s.box(m - 0.25, m + 0.25, 12.3, 13.15, 0.18, 0.23, 'glass'); s.face([[m, y - r - 0.12], [m + 0.24, y], [m, y + r + 0.12], [m - 0.24, y]], [[[m, y - r], [m + 0.17, y], [m, y + r], [m - 0.17, y]]], 0.28, C.frame); }
+    const LS: [number, number][] = [[3.3, 4.4], [5.5, 7.7], [8.8, 10.9]], lights = LS.map(([y0, y1]) => lightHole(c, y0, y1, 0.76)), caps = [-0.5, 0, 0.5].map((u): Hole => ({t: c + u, w: 0.4, y0: 12.35, y1: 13.1})), wells = caps.map((h): Hole => ({...h, w: 0.48, y0: 12.3, y1: 13.15}));
+    twoTone(s, 0, s.len, LINTEL[0], 18.3, [d, ...lights, ...wells], C.black, C.brick); door(s, d); s.box(-0.02, s.len + 0.02, LINTEL[0], LINTEL[1], 0, 0.14, C.white);
+    flutes(s, c, LINTEL[1], 12.0, 0, 0.72, lights); for (const [y0, y1] of LS) stairLight(s, c, y0, y1, 0.06, 0.76);
+    s.box(0.05, s.len - 0.05, 12.0, 12.2, 0, 0.35, C.white); s.slab(rect(0.22, s.len - 0.22, 12.2, 13.25), 0, 0.18, C.red, caps.map(h => outline(h))); caps.forEach(h => { s.rim(outline(h), -0.09, 0, C.red, true); s.patch(h.t - 0.2, h.t + 0.2, h.y0, h.y1, -0.09, 'glass'); }); s.box(0, s.len, 13.25, 13.75, 0, 0.42, C.white);
+    for (const u of [-0.5, 0, 0.5]) { const m = c + u, y = 12.72, r = 0.27; s.slab([[m, y - r - 0.12], [m + 0.24, y], [m, y + r + 0.12], [m - 0.24, y]], 0.18, 0.23, C.frame, [[[m, y - r], [m + 0.17, y], [m, y + r], [m - 0.17, y]]]); }
     coping(s, 0, s.len, 18.3, false);
     const r = k === 0 ? new Front(b, e, GA) : new Front(b, GE, a); r.patch(0, r.len, 0, 18.3, 0, C.brick);
   }
@@ -260,16 +268,20 @@ function gate(b: BuildingTools) {
   deck(b, [OE, [47.818, 11.25], GA, GE, [56.28, -1.618], [57.417, -3.345], [53.768, -5.746], [53.494, -5.329], [51.5, -6.7], IA, IE, [41.3, 8.95], [43.2, 10.2], [43, 10.6]], TOP, C.flat);
 }
 
+/** The two stair lights over a house entrance and the small lights at its door, as holes in the wall. */
+const ENTRY: [number, number][] = [[3.5, 4.75], [5.6, 6.85]];
+const entranceLights = (c: number): Hole[] => [...ENTRY.map(([y0, y1]) => lightHole(c, y0, y1, 0.76)), ...[-1, 1].map(s => lightHole(c + s * 2.05, 1.85, 2.66, 0.44))];
 /** One house entrance of the inner streets, from the pavement to the white box over the eaves. */
 function entrance(f: Front, c: number) {
   const P = 0.2;
-  f.box(c - 1.75, c + 1.75, 3.05, PURPLE + 0.25, 0, P, C.brick); f.box(c - 1.75, c + 1.75, PURPLE + 0.25, EAVE, 0, P, C.purple); f.box(c - 1.8, c + 1.8, PURPLE + 0.14, PURPLE + 0.25, 0, P + 0.1, C.purple);
-  flutes(f, c, 3.05, EAVE, P, 0.74); stairLight(f, c, 3.5, 4.75, P + 0.06, 0.76); stairLight(f, c, 5.75, 7.0, P + 0.06, 0.76);
+  const hs = entranceLights(c);
+  f.slab(rect(c - 1.75, c + 1.75, 3.05, PURPLE + 0.25), 0, P, C.brick, hs.slice(0, 2).map(h => outline(h))); f.box(c - 1.75, c + 1.75, PURPLE + 0.25, EAVE, 0, P, C.purple);  f.box(c - 1.8, c + 1.8, PURPLE + 0.14, PURPLE + 0.25, 0, P + 0.1, C.purple);
+  flutes(f, c, 3.05, EAVE, P, 0.74, hs.slice(0, 2)); for (const [y0, y1] of ENTRY) stairLight(f, c, y0, y1, P + 0.06, 0.76);
   // stepped canopy, white blocks under it, black flared surround
   f.prism(rect(c - 2.35, c + 2.35, 2.74, 2.92), 0, 0.72, C.white); f.prism(rect(c - 1.75, c + 1.75, 2.92, 3.08), 0, 0.95, C.white);
   const fl = (s: number): P2[] => [[0.68, 0], [1.75, 0], [1.75, 0.35], [1.45, 0.5], [1.2, 0.85], [1.08, 1.35], [1.05, 2.45], [0.68, 2.45]].map(([x, y]) => [c + s * x, y] as P2);
   f.slab(fl(1), 0, 0.12, C.black); f.slab(fl(-1).reverse(), 0, 0.12, C.black);
-  for (const s of [-1, 1]) { f.box(c + s * 0.95 - 0.3, c + s * 0.95 + 0.3, 2.45, 2.74, 0, 0.5, C.white); stairLight(f, c + s * 2.05, 1.85, 2.66, 0, 0.32); }
+  for (const s of [-1, 1]) { f.box(c + s * 0.95 - 0.3, c + s * 0.95 + 0.3, 2.45, 2.74, 0, 0.5, C.white); stairLight(f, c + s * 2.05, 1.85, 2.66, 0, 0.44); }
   // the box over the eaves with its diamond
   f.prism(rect(c - 0.75, c + 0.75, EAVE - 0.35, 10.05), -0.9, 0.62, C.white); f.prism(rect(c - 0.95, c + 0.95, 10.05, 10.17), -1.0, 0.75, C.white);
   const y = 9.45, r = 0.27; f.slab([[c, y - r], [c + r, y], [c, y + r], [c - r, y]], 0.62, 0.67, C.dark); f.patch(c - 0.02, c + 0.02, y - r, y + r, 0.72, C.white);
@@ -280,7 +292,7 @@ interface Row {t0: number; t1: number; stairs: number[]; singles: number[]; pipe
 function terrace(f: Front, o: Row) {
   const mains = o.stairs.flatMap(c => [c - 4.45, c + 4.45]), tops = [...o.stairs.flatMap(c => [-5.55, -3.45, 3.45, 5.55].map(d => c + d)), ...o.singles];
   const h = (t: number, w: number, [y0, y1]: readonly [number, number]): Hole => ({t, w, y0, y1}), big = mains.flatMap(t => [h(t, 2.1, INNER.ground), h(t, 2.1, INNER.first)]), one = o.singles.flatMap(t => [h(t, 1.6, INNER.ground), h(t, 1.6, INNER.first)]), up = tops.map(t => h(t, 1.55, INNER.top)), doors = o.stairs.map(c => h(c, 1.15, [0.12, 2.42]));
-  f.wall(rect(o.t0, o.t1, 0, PURPLE), [...big, ...one, ...doors], C.brick, 0, 0.22); f.wall(rect(o.t0, o.t1, PURPLE, EAVE + 0.45), up, C.purple, 0, 0.2);
+  f.wall(rect(o.t0, o.t1, 0, PURPLE), [...big, ...one, ...doors, ...o.stairs.flatMap(entranceLights)], C.brick, 0, 0.22); f.wall(rect(o.t0, o.t1, PURPLE, EAVE + 0.45), up, C.purple, 0, 0.2);
   big.forEach(w => { sash(f, w, 'three'); teeth(f, w.t, w.y1); }); one.forEach(w => { sash(f, w, 'two'); teeth(f, w.t, w.y1); }); up.forEach(w => sash(f, w, 'slats', false)); doors.forEach(d => door(f, d)); o.stairs.forEach(c => entrance(f, c));
   const cuts = [o.t0, ...o.stairs.flatMap(c => [c - 1.8, c + 1.8]), o.t1];
   for (let i = 0; i < cuts.length; i += 2) { const [a, e] = [cuts[i], cuts[i + 1]]; f.box(a, e, PURPLE - 0.02, PURPLE + 0.14, 0, 0.08, C.purple); yellow(f, a, e, up, [7.25, 7.6, 7.95, 8.3, 8.65]); }
@@ -293,9 +305,10 @@ function terrace(f: Front, o: Row) {
 /** The taller house beside the corner: two storeys of windows, red stair lights over the door, a low attic light. */
 function tallHouse(f: Front, t0: number, t1: number, pier: [number, number], win: number[], grounds: number[], doorAt: number) {
   const up = [[3.95, 5.55], [6.95, 8.75]].map(([y0, y1]): Hole => ({t: win[0], w: 1.55, y0, y1})), low = grounds.map((t): Hole => ({t, w: 1.35, y0: 1.05, y1: 2.65})), d: Hole = {t: doorAt, w: 1.15, y0: 0.12, y1: 2.42}, slit: Hole = {t: win[0], w: 1.0, y0: 11.7, y1: 12.25};
-  f.wall(rect(t0, t1, 0, 13.3), [...up, ...low, d, slit], C.brick, 0, 0.22);
+  const LS: [number, number][] = [[3.4, 4.45], [5.95, 7.05], [8.7, 9.6]];
+  f.wall(rect(t0, t1, 0, 13.3), [...up, ...low, d, slit, ...LS.map(([y0, y1]) => lightHole(doorAt, y0, y1, 0.72))], C.brick, 0, 0.22);
   up.forEach(h => { sash(f, h, 'two'); teeth(f, h.t, h.y1); }); low.forEach(h => { sash(f, h, 'two'); teeth(f, h.t, h.y1); }); door(f, d); f.glaze(slit, {frame: C.frame, depth: 0.12, lights: 3, bar: 0.08});
-  for (const [y0, y1] of [[3.4, 4.45], [5.95, 7.05], [8.7, 9.6]]) { stairLight(f, doorAt, y0, y1, 0, 0.72); f.box(doorAt - 0.45, doorAt + 0.45, y0 - 0.1, y0, 0, 0.16, C.black); }
+  for (const [y0, y1] of LS) { stairLight(f, doorAt, y0, y1, 0, 0.72); f.box(doorAt - 0.45, doorAt + 0.45, y0 - 0.1, y0, 0, 0.16, C.black); }
   f.box(t0, t1, 0, 0.42, 0, 0.07, C.black); hatch(f, (pier[0] + pier[1]) / 2, 12.1, 0.75);
   f.prism(rect(pier[0], pier[1], 13.3, 13.9), -0.5, 0, C.brick); coping(f, t0, t1, 13.3, false); coping(f, pier[0], pier[1], 13.9, false);
 }

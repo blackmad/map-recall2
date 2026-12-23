@@ -9,6 +9,12 @@
 - **Sportstraat court side: inferred.** Its windows sit in a 13 cm brick skin over the surveyed wall, so they have a real reveal.
 - **Pulitzer:** `check-pulitzer-amsterdam-geometry.ts` asserted the old flush panes. It now asserts the photographed front: panes 11-28 cm back, a dark green door at
   Keizersgracht 234, brick between the bays. The court ground that `check:hidden-houses` counts (111 m2, was 97) has no surveyed roof: it is open.
+- **Prinsengracht 330** stood open between 332 and 328. `building-tiles` still gives 328, 330 and 332 one merged outline (`check:shared-outlines`: the split
+  tiles were held back), so the compiled cells drop 330. The house (0363100012253892) is now part of `prinsengracht-318-332`: white brick, bracketed cornice,
+  scrolled dormer. 326 is still the tiles' own house and draws. The next
+  `build-covers.ts` adds 330 to the model's covered pands by its mesh.
+- **Flush panes:** the stair lights and gate bays of `sportstraat-gratama-oost`, the oriels of `roodenburgh-surinamestraat` (`cantedBayOn` rows take an `inset`)
+  and the glass blocks of `valkenburgerstraat-69` stand in real holes. The Surinamestraat row's front was surveyed 17 cm askew; it is one straight wall now.
 - **Far forms:** caps for all, `raadhuisstraat-galerij` gets its first one, and the silhouette guard is skipped for the Pulitzer.
 
 ## Eight more weak landmarks rebuilt, round 6 (2026-12-23)
@@ -19,7 +25,8 @@
 - **De Krakeling** has its own builder. `check-zuiveringshallen-geometry.ts` still tested the old one; it now runs the new builder and lets only this
   model reach 20.4 m, because the chimney stacks end near 19 m and the finials at 20.3 m. The old Krakeling branches in `zuiveringshallen-builders.ts` are gone.
 - **ARTIS Library, garden side: inferred.** No municipal panorama shows it, so it repeats the street side's bays (the outline mirrors);
-  `artis-library-elevations.json` says so. `audit:glb` passes with or without that entry. Its west end wall stands behind yews, no photo shows it, and
+  `artis-library-elevations.json` says so. `audit:glb` passes with or without that entry. Its west end wall stands behind yews in every year
+  from 2016 to 2025, no photo shows it, and
   `check:blank-walls` fails on those 73 m2. The two bays with reliefs and name boards are confirmed blind.
 - **Westerkerk:** the nave ridge is 33.5 m (3DBAG), it was drawn 1.2 m low.
 - `strokeLetters` takes a stroke width; the default is unchanged.
