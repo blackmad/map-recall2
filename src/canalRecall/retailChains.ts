@@ -96,6 +96,12 @@ export const CHAINS_OWN_FRONT: ReadonlySet<string> = new Set(['benu',
   'het-zwarte-fietsenplan',
   // Lane fb-shop-extent-20261213 (note 00147b04): ensure Ekoplaza & Ekoplaza Foodmarqt always draw their own chain front.
   'ekoplaza', 'ekoplaza-foodmarqt',
+  // Logos from the chains' own sites (import-own-site-logos.ts, 2026-12-22): local chains that were lettered in plain type.
+  'abn-amro', 'asn-bank', 'autotaalglas', 'bagelboy', 'basic-fit', 'bershka', 'burgerbar', 'burgermeester', 'calzedonia', 'cannibale-royale', 'carglass', 'chatime', 'coolblue', 'cos',
+  'd-reizen', 'de-japanner', 'diesel', 'ecco', 'gauchos', 'geldmaat', 'gollem', 'goudwisselkantoor', 'hizi-hair', 'kinki', 'kwik-fit', 'livera', 'maoz', 'menspire', 'mr-sushi', 'ms-mode',
+  'plts', 'poke-perfect', 'printerette', 'pull-and-bear', 'rabobank', 'saint-jean', 'screaming-beans', 'shurgard', 'sportcity', 'stradivarius', 'sundays', 'sushito', 'swapfiets', 'takumi',
+  'the-color', 'the-lebanese-sajeria', 'the-seafood-bar', 'tommy-hilfiger', 'tours-and-tickets', 'tui', 'urban-outfitters', 'warmteservice', 'we-are-labels',
+  'holland-and-barrett', 'joe-and-the-juice',
   // Round 4 rides (2026-12-22): colours known, but the hairdresser's, bike shop's and pharmacy's own look was drawn.
-  'de-stadsfiets', 'hizi-hair', 'menspire', 'pieter-bas', 'brainwash', 'service-apotheek']);
+  'de-stadsfiets', 'pieter-bas', 'brainwash', 'service-apotheek']);
 export const chainOwnFront = (key: string): boolean => CHAINS_OWN_FRONT.has(key);

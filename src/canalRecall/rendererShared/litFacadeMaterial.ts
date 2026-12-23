@@ -37,6 +37,7 @@ export type FacadeUniforms = {
 
 import { HIGHLIGHT_GLSL, highlightDefines } from '../look/highlight.js';
 import { WINDOW_SDF_GLSL, windowSdfBandUniforms } from '../look/windowSdf.js';
+import { glassCutGlsl } from '../signFlush.js';
 import { PHOTO_WALL_CELL_MEAN } from '../look/palette.js';
 import { installThinFade } from '../look/thinFade.js';
 
@@ -141,6 +142,7 @@ cellTierSample(fp, vFacDist, fc, fm);
 #ifdef CITY_WINDOW_SDF
 windowSdf(vFacUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${(PHOTO_WALL_CELL_MEAN / 255).toFixed(5)})), fc, fm);
 #endif
+${glassCutGlsl('fm')}
 fc = roofTierColour(fc, vFacUv, vLayer, vFacDist);
 fc *= mix(vec3(1.0), vTint, fm.r) * mix(vec3(1.0), vAccent, fm.g);
 fc *= mix(1.0, wallGain, fm.r);

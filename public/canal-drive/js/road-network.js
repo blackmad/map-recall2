@@ -96,13 +96,28 @@ class RoadNetwork {
   }
 
   /**
+   * The graph and surface index built in a worker (roadWorldClient.ts), with the packed `record` storeWorld wants, or
+   * null when the page has to build them: `?roadWorker=0`, an older bundle, a failed worker, a cancelled build.
+   */
+  static async buildWorldInWorker(segments, cache, cancelled) {
+    if (!GRAPH.buildRoadWorldInWorker) return null;
+    const fingerprint = cache ? cache.fingerprint : '';
+    const record = await GRAPH.buildRoadWorldInWorker(segments,
+      { mergeSize: 18, junctionStitchRadius: JUNCTION_STITCH_RADIUS, cellSize: ROAD_GRID_CELL }, fingerprint, cancelled);
+    if (!record || cancelled()) return null;
+    const built = GRAPH.unpackRoadWorld(record, fingerprint, routingSegmentsOf(segments).map(s => s.metadata), landOnly(segments));
+    if (!built) { console.warn(`Road worker's build refused (${GRAPH.lastRoadWorldRefusal()}); building on the page.`); return null; }
+    return { routingGraph: built.graph, surfaceIndex: built.surface, record };
+  }
+
+  /**
    * Store a fresh build for the next visit. Packed now, as built: the ride adds to what it is handed (a record packed
    * mid-ride failed its checks on restore). Written once the ride is under way (the structured clone is ~17 MB).
    */
-  static storeWorld(cache, segments, routingGraph, surfaceIndex) {
+  static storeWorld(cache, segments, routingGraph, surfaceIndex, packed = null) {
     if (!cache || !GRAPH.writeRoadWorld) return;
     let record;
-    try { record = GRAPH.packRoadWorld(routingGraph, surfaceIndex, cache.fingerprint, landOnly(segments)); } catch (error) {
+    try { record = packed || GRAPH.packRoadWorld(routingGraph, surfaceIndex, cache.fingerprint, landOnly(segments)); } catch (error) {
       console.warn('Road world not cached.', error);
       return;
     }
