@@ -1,2096 +1,5 @@
 "use strict";
 (() => {
-  var __create = Object.create;
-  var __defProp = Object.defineProperty;
-  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
-  var __getOwnPropNames = Object.getOwnPropertyNames;
-  var __getProtoOf = Object.getPrototypeOf;
-  var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __commonJS = (cb, mod) => function __require() {
-    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-  };
-  var __copyProps = (to, from, except, desc) => {
-    if (from && typeof from === "object" || typeof from === "function") {
-      for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
-    }
-    return to;
-  };
-  var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(
-    // If the importer is in node compatibility mode or this is not an ESM
-    // file that has been converted to a CommonJS file using a Babel-
-    // compatible transform (i.e. "__esModule" has not been set), then set
-    // "default" to the CommonJS "module.exports" for node compatibility.
-    isNodeMode || !mod || !mod.__esModule ? __defProp(target, "default", { value: mod, enumerable: true }) : target,
-    mod
-  ));
-
-  // ../map-recall2/node_modules/polygon-clipping/dist/polygon-clipping.umd.js
-  var require_polygon_clipping_umd = __commonJS({
-    "../map-recall2/node_modules/polygon-clipping/dist/polygon-clipping.umd.js"(exports, module) {
-      (function(global, factory) {
-        typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define(factory) : (global = typeof globalThis !== "undefined" ? globalThis : global || self, global.polygonClipping = factory());
-      })(exports, (function() {
-        "use strict";
-        function __generator(thisArg, body) {
-          var _ = {
-            label: 0,
-            sent: function() {
-              if (t[0] & 1) throw t[1];
-              return t[1];
-            },
-            trys: [],
-            ops: []
-          }, f7, y, t, g3;
-          return g3 = {
-            next: verb(0),
-            "throw": verb(1),
-            "return": verb(2)
-          }, typeof Symbol === "function" && (g3[Symbol.iterator] = function() {
-            return this;
-          }), g3;
-          function verb(n) {
-            return function(v) {
-              return step([n, v]);
-            };
-          }
-          function step(op) {
-            if (f7) throw new TypeError("Generator is already executing.");
-            while (_) try {
-              if (f7 = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-              if (y = 0, t) op = [op[0] & 2, t.value];
-              switch (op[0]) {
-                case 0:
-                case 1:
-                  t = op;
-                  break;
-                case 4:
-                  _.label++;
-                  return {
-                    value: op[1],
-                    done: false
-                  };
-                case 5:
-                  _.label++;
-                  y = op[1];
-                  op = [0];
-                  continue;
-                case 7:
-                  op = _.ops.pop();
-                  _.trys.pop();
-                  continue;
-                default:
-                  if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) {
-                    _ = 0;
-                    continue;
-                  }
-                  if (op[0] === 3 && (!t || op[1] > t[0] && op[1] < t[3])) {
-                    _.label = op[1];
-                    break;
-                  }
-                  if (op[0] === 6 && _.label < t[1]) {
-                    _.label = t[1];
-                    t = op;
-                    break;
-                  }
-                  if (t && _.label < t[2]) {
-                    _.label = t[2];
-                    _.ops.push(op);
-                    break;
-                  }
-                  if (t[2]) _.ops.pop();
-                  _.trys.pop();
-                  continue;
-              }
-              op = body.call(thisArg, _);
-            } catch (e) {
-              op = [6, e];
-              y = 0;
-            } finally {
-              f7 = t = 0;
-            }
-            if (op[0] & 5) throw op[1];
-            return {
-              value: op[0] ? op[1] : void 0,
-              done: true
-            };
-          }
-        }
-        var Node = (
-          /** @class */
-          /* @__PURE__ */ (function() {
-            function Node2(key, data) {
-              this.next = null;
-              this.key = key;
-              this.data = data;
-              this.left = null;
-              this.right = null;
-            }
-            return Node2;
-          })()
-        );
-        function DEFAULT_COMPARE(a, b) {
-          return a > b ? 1 : a < b ? -1 : 0;
-        }
-        function splay(i, t, comparator) {
-          var N2 = new Node(null, null);
-          var l = N2;
-          var r = N2;
-          while (true) {
-            var cmp2 = comparator(i, t.key);
-            if (cmp2 < 0) {
-              if (t.left === null) break;
-              if (comparator(i, t.left.key) < 0) {
-                var y = t.left;
-                t.left = y.right;
-                y.right = t;
-                t = y;
-                if (t.left === null) break;
-              }
-              r.left = t;
-              r = t;
-              t = t.left;
-            } else if (cmp2 > 0) {
-              if (t.right === null) break;
-              if (comparator(i, t.right.key) > 0) {
-                var y = t.right;
-                t.right = y.left;
-                y.left = t;
-                t = y;
-                if (t.right === null) break;
-              }
-              l.right = t;
-              l = t;
-              t = t.right;
-            } else break;
-          }
-          l.right = t.left;
-          r.left = t.right;
-          t.left = N2.right;
-          t.right = N2.left;
-          return t;
-        }
-        function insert(i, data, t, comparator) {
-          var node = new Node(i, data);
-          if (t === null) {
-            node.left = node.right = null;
-            return node;
-          }
-          t = splay(i, t, comparator);
-          var cmp2 = comparator(i, t.key);
-          if (cmp2 < 0) {
-            node.left = t.left;
-            node.right = t;
-            t.left = null;
-          } else if (cmp2 >= 0) {
-            node.right = t.right;
-            node.left = t;
-            t.right = null;
-          }
-          return node;
-        }
-        function split(key, v, comparator) {
-          var left = null;
-          var right = null;
-          if (v) {
-            v = splay(key, v, comparator);
-            var cmp2 = comparator(v.key, key);
-            if (cmp2 === 0) {
-              left = v.left;
-              right = v.right;
-            } else if (cmp2 < 0) {
-              right = v.right;
-              v.right = null;
-              left = v;
-            } else {
-              left = v.left;
-              v.left = null;
-              right = v;
-            }
-          }
-          return {
-            left,
-            right
-          };
-        }
-        function merge(left, right, comparator) {
-          if (right === null) return left;
-          if (left === null) return right;
-          right = splay(left.key, right, comparator);
-          right.left = left;
-          return right;
-        }
-        function printRow(root, prefix, isTail, out, printNode) {
-          if (root) {
-            out("" + prefix + (isTail ? "\u2514\u2500\u2500 " : "\u251C\u2500\u2500 ") + printNode(root) + "\n");
-            var indent = prefix + (isTail ? "    " : "\u2502   ");
-            if (root.left) printRow(root.left, indent, false, out, printNode);
-            if (root.right) printRow(root.right, indent, true, out, printNode);
-          }
-        }
-        var Tree = (
-          /** @class */
-          (function() {
-            function Tree2(comparator) {
-              if (comparator === void 0) {
-                comparator = DEFAULT_COMPARE;
-              }
-              this._root = null;
-              this._size = 0;
-              this._comparator = comparator;
-            }
-            Tree2.prototype.insert = function(key, data) {
-              this._size++;
-              return this._root = insert(key, data, this._root, this._comparator);
-            };
-            Tree2.prototype.add = function(key, data) {
-              var node = new Node(key, data);
-              if (this._root === null) {
-                node.left = node.right = null;
-                this._size++;
-                this._root = node;
-              }
-              var comparator = this._comparator;
-              var t = splay(key, this._root, comparator);
-              var cmp2 = comparator(key, t.key);
-              if (cmp2 === 0) this._root = t;
-              else {
-                if (cmp2 < 0) {
-                  node.left = t.left;
-                  node.right = t;
-                  t.left = null;
-                } else if (cmp2 > 0) {
-                  node.right = t.right;
-                  node.left = t;
-                  t.right = null;
-                }
-                this._size++;
-                this._root = node;
-              }
-              return this._root;
-            };
-            Tree2.prototype.remove = function(key) {
-              this._root = this._remove(key, this._root, this._comparator);
-            };
-            Tree2.prototype._remove = function(i, t, comparator) {
-              var x;
-              if (t === null) return null;
-              t = splay(i, t, comparator);
-              var cmp2 = comparator(i, t.key);
-              if (cmp2 === 0) {
-                if (t.left === null) {
-                  x = t.right;
-                } else {
-                  x = splay(i, t.left, comparator);
-                  x.right = t.right;
-                }
-                this._size--;
-                return x;
-              }
-              return t;
-            };
-            Tree2.prototype.pop = function() {
-              var node = this._root;
-              if (node) {
-                while (node.left) node = node.left;
-                this._root = splay(node.key, this._root, this._comparator);
-                this._root = this._remove(node.key, this._root, this._comparator);
-                return {
-                  key: node.key,
-                  data: node.data
-                };
-              }
-              return null;
-            };
-            Tree2.prototype.findStatic = function(key) {
-              var current = this._root;
-              var compare = this._comparator;
-              while (current) {
-                var cmp2 = compare(key, current.key);
-                if (cmp2 === 0) return current;
-                else if (cmp2 < 0) current = current.left;
-                else current = current.right;
-              }
-              return null;
-            };
-            Tree2.prototype.find = function(key) {
-              if (this._root) {
-                this._root = splay(key, this._root, this._comparator);
-                if (this._comparator(key, this._root.key) !== 0) return null;
-              }
-              return this._root;
-            };
-            Tree2.prototype.contains = function(key) {
-              var current = this._root;
-              var compare = this._comparator;
-              while (current) {
-                var cmp2 = compare(key, current.key);
-                if (cmp2 === 0) return true;
-                else if (cmp2 < 0) current = current.left;
-                else current = current.right;
-              }
-              return false;
-            };
-            Tree2.prototype.forEach = function(visitor, ctx) {
-              var current = this._root;
-              var Q = [];
-              var done = false;
-              while (!done) {
-                if (current !== null) {
-                  Q.push(current);
-                  current = current.left;
-                } else {
-                  if (Q.length !== 0) {
-                    current = Q.pop();
-                    visitor.call(ctx, current);
-                    current = current.right;
-                  } else done = true;
-                }
-              }
-              return this;
-            };
-            Tree2.prototype.range = function(low, high, fn, ctx) {
-              var Q = [];
-              var compare = this._comparator;
-              var node = this._root;
-              var cmp2;
-              while (Q.length !== 0 || node) {
-                if (node) {
-                  Q.push(node);
-                  node = node.left;
-                } else {
-                  node = Q.pop();
-                  cmp2 = compare(node.key, high);
-                  if (cmp2 > 0) {
-                    break;
-                  } else if (compare(node.key, low) >= 0) {
-                    if (fn.call(ctx, node)) return this;
-                  }
-                  node = node.right;
-                }
-              }
-              return this;
-            };
-            Tree2.prototype.keys = function() {
-              var keys = [];
-              this.forEach(function(_a) {
-                var key = _a.key;
-                return keys.push(key);
-              });
-              return keys;
-            };
-            Tree2.prototype.values = function() {
-              var values = [];
-              this.forEach(function(_a) {
-                var data = _a.data;
-                return values.push(data);
-              });
-              return values;
-            };
-            Tree2.prototype.min = function() {
-              if (this._root) return this.minNode(this._root).key;
-              return null;
-            };
-            Tree2.prototype.max = function() {
-              if (this._root) return this.maxNode(this._root).key;
-              return null;
-            };
-            Tree2.prototype.minNode = function(t) {
-              if (t === void 0) {
-                t = this._root;
-              }
-              if (t) while (t.left) t = t.left;
-              return t;
-            };
-            Tree2.prototype.maxNode = function(t) {
-              if (t === void 0) {
-                t = this._root;
-              }
-              if (t) while (t.right) t = t.right;
-              return t;
-            };
-            Tree2.prototype.at = function(index2) {
-              var current = this._root;
-              var done = false;
-              var i = 0;
-              var Q = [];
-              while (!done) {
-                if (current) {
-                  Q.push(current);
-                  current = current.left;
-                } else {
-                  if (Q.length > 0) {
-                    current = Q.pop();
-                    if (i === index2) return current;
-                    i++;
-                    current = current.right;
-                  } else done = true;
-                }
-              }
-              return null;
-            };
-            Tree2.prototype.next = function(d) {
-              var root = this._root;
-              var successor = null;
-              if (d.right) {
-                successor = d.right;
-                while (successor.left) successor = successor.left;
-                return successor;
-              }
-              var comparator = this._comparator;
-              while (root) {
-                var cmp2 = comparator(d.key, root.key);
-                if (cmp2 === 0) break;
-                else if (cmp2 < 0) {
-                  successor = root;
-                  root = root.left;
-                } else root = root.right;
-              }
-              return successor;
-            };
-            Tree2.prototype.prev = function(d) {
-              var root = this._root;
-              var predecessor = null;
-              if (d.left !== null) {
-                predecessor = d.left;
-                while (predecessor.right) predecessor = predecessor.right;
-                return predecessor;
-              }
-              var comparator = this._comparator;
-              while (root) {
-                var cmp2 = comparator(d.key, root.key);
-                if (cmp2 === 0) break;
-                else if (cmp2 < 0) root = root.left;
-                else {
-                  predecessor = root;
-                  root = root.right;
-                }
-              }
-              return predecessor;
-            };
-            Tree2.prototype.clear = function() {
-              this._root = null;
-              this._size = 0;
-              return this;
-            };
-            Tree2.prototype.toList = function() {
-              return toList(this._root);
-            };
-            Tree2.prototype.load = function(keys, values, presort) {
-              if (values === void 0) {
-                values = [];
-              }
-              if (presort === void 0) {
-                presort = false;
-              }
-              var size = keys.length;
-              var comparator = this._comparator;
-              if (presort) sort(keys, values, 0, size - 1, comparator);
-              if (this._root === null) {
-                this._root = loadRecursive(keys, values, 0, size);
-                this._size = size;
-              } else {
-                var mergedList = mergeLists(this.toList(), createList(keys, values), comparator);
-                size = this._size + size;
-                this._root = sortedListToBST({
-                  head: mergedList
-                }, 0, size);
-              }
-              return this;
-            };
-            Tree2.prototype.isEmpty = function() {
-              return this._root === null;
-            };
-            Object.defineProperty(Tree2.prototype, "size", {
-              get: function() {
-                return this._size;
-              },
-              enumerable: true,
-              configurable: true
-            });
-            Object.defineProperty(Tree2.prototype, "root", {
-              get: function() {
-                return this._root;
-              },
-              enumerable: true,
-              configurable: true
-            });
-            Tree2.prototype.toString = function(printNode) {
-              if (printNode === void 0) {
-                printNode = function(n) {
-                  return String(n.key);
-                };
-              }
-              var out = [];
-              printRow(this._root, "", true, function(v) {
-                return out.push(v);
-              }, printNode);
-              return out.join("");
-            };
-            Tree2.prototype.update = function(key, newKey, newData) {
-              var comparator = this._comparator;
-              var _a = split(key, this._root, comparator), left = _a.left, right = _a.right;
-              if (comparator(key, newKey) < 0) {
-                right = insert(newKey, newData, right, comparator);
-              } else {
-                left = insert(newKey, newData, left, comparator);
-              }
-              this._root = merge(left, right, comparator);
-            };
-            Tree2.prototype.split = function(key) {
-              return split(key, this._root, this._comparator);
-            };
-            Tree2.prototype[Symbol.iterator] = function() {
-              var current, Q, done;
-              return __generator(this, function(_a) {
-                switch (_a.label) {
-                  case 0:
-                    current = this._root;
-                    Q = [];
-                    done = false;
-                    _a.label = 1;
-                  case 1:
-                    if (!!done) return [3, 6];
-                    if (!(current !== null)) return [3, 2];
-                    Q.push(current);
-                    current = current.left;
-                    return [3, 5];
-                  case 2:
-                    if (!(Q.length !== 0)) return [3, 4];
-                    current = Q.pop();
-                    return [4, current];
-                  case 3:
-                    _a.sent();
-                    current = current.right;
-                    return [3, 5];
-                  case 4:
-                    done = true;
-                    _a.label = 5;
-                  case 5:
-                    return [3, 1];
-                  case 6:
-                    return [
-                      2
-                      /*return*/
-                    ];
-                }
-              });
-            };
-            return Tree2;
-          })()
-        );
-        function loadRecursive(keys, values, start, end) {
-          var size = end - start;
-          if (size > 0) {
-            var middle = start + Math.floor(size / 2);
-            var key = keys[middle];
-            var data = values[middle];
-            var node = new Node(key, data);
-            node.left = loadRecursive(keys, values, start, middle);
-            node.right = loadRecursive(keys, values, middle + 1, end);
-            return node;
-          }
-          return null;
-        }
-        function createList(keys, values) {
-          var head = new Node(null, null);
-          var p = head;
-          for (var i = 0; i < keys.length; i++) {
-            p = p.next = new Node(keys[i], values[i]);
-          }
-          p.next = null;
-          return head.next;
-        }
-        function toList(root) {
-          var current = root;
-          var Q = [];
-          var done = false;
-          var head = new Node(null, null);
-          var p = head;
-          while (!done) {
-            if (current) {
-              Q.push(current);
-              current = current.left;
-            } else {
-              if (Q.length > 0) {
-                current = p = p.next = Q.pop();
-                current = current.right;
-              } else done = true;
-            }
-          }
-          p.next = null;
-          return head.next;
-        }
-        function sortedListToBST(list, start, end) {
-          var size = end - start;
-          if (size > 0) {
-            var middle = start + Math.floor(size / 2);
-            var left = sortedListToBST(list, start, middle);
-            var root = list.head;
-            root.left = left;
-            list.head = list.head.next;
-            root.right = sortedListToBST(list, middle + 1, end);
-            return root;
-          }
-          return null;
-        }
-        function mergeLists(l1, l2, compare) {
-          var head = new Node(null, null);
-          var p = head;
-          var p1 = l1;
-          var p2 = l2;
-          while (p1 !== null && p2 !== null) {
-            if (compare(p1.key, p2.key) < 0) {
-              p.next = p1;
-              p1 = p1.next;
-            } else {
-              p.next = p2;
-              p2 = p2.next;
-            }
-            p = p.next;
-          }
-          if (p1 !== null) {
-            p.next = p1;
-          } else if (p2 !== null) {
-            p.next = p2;
-          }
-          return head.next;
-        }
-        function sort(keys, values, left, right, compare) {
-          if (left >= right) return;
-          var pivot = keys[left + right >> 1];
-          var i = left - 1;
-          var j = right + 1;
-          while (true) {
-            do
-              i++;
-            while (compare(keys[i], pivot) < 0);
-            do
-              j--;
-            while (compare(keys[j], pivot) > 0);
-            if (i >= j) break;
-            var tmp = keys[i];
-            keys[i] = keys[j];
-            keys[j] = tmp;
-            tmp = values[i];
-            values[i] = values[j];
-            values[j] = tmp;
-          }
-          sort(keys, values, left, j, compare);
-          sort(keys, values, j + 1, right, compare);
-        }
-        const isInBbox = (bbox, point) => {
-          return bbox.ll.x <= point.x && point.x <= bbox.ur.x && bbox.ll.y <= point.y && point.y <= bbox.ur.y;
-        };
-        const getBboxOverlap = (b1, b2) => {
-          if (b2.ur.x < b1.ll.x || b1.ur.x < b2.ll.x || b2.ur.y < b1.ll.y || b1.ur.y < b2.ll.y) return null;
-          const lowerX = b1.ll.x < b2.ll.x ? b2.ll.x : b1.ll.x;
-          const upperX = b1.ur.x < b2.ur.x ? b1.ur.x : b2.ur.x;
-          const lowerY = b1.ll.y < b2.ll.y ? b2.ll.y : b1.ll.y;
-          const upperY = b1.ur.y < b2.ur.y ? b1.ur.y : b2.ur.y;
-          return {
-            ll: {
-              x: lowerX,
-              y: lowerY
-            },
-            ur: {
-              x: upperX,
-              y: upperY
-            }
-          };
-        };
-        let epsilon$1 = Number.EPSILON;
-        if (epsilon$1 === void 0) epsilon$1 = Math.pow(2, -52);
-        const EPSILON_SQ = epsilon$1 * epsilon$1;
-        const cmp = (a, b) => {
-          if (-epsilon$1 < a && a < epsilon$1) {
-            if (-epsilon$1 < b && b < epsilon$1) {
-              return 0;
-            }
-          }
-          const ab = a - b;
-          if (ab * ab < EPSILON_SQ * a * b) {
-            return 0;
-          }
-          return a < b ? -1 : 1;
-        };
-        class PtRounder {
-          constructor() {
-            this.reset();
-          }
-          reset() {
-            this.xRounder = new CoordRounder();
-            this.yRounder = new CoordRounder();
-          }
-          round(x, y) {
-            return {
-              x: this.xRounder.round(x),
-              y: this.yRounder.round(y)
-            };
-          }
-        }
-        class CoordRounder {
-          constructor() {
-            this.tree = new Tree();
-            this.round(0);
-          }
-          // Note: this can rounds input values backwards or forwards.
-          //       You might ask, why not restrict this to just rounding
-          //       forwards? Wouldn't that allow left endpoints to always
-          //       remain left endpoints during splitting (never change to
-          //       right). No - it wouldn't, because we snap intersections
-          //       to endpoints (to establish independence from the segment
-          //       angle for t-intersections).
-          round(coord) {
-            const node = this.tree.add(coord);
-            const prevNode = this.tree.prev(node);
-            if (prevNode !== null && cmp(node.key, prevNode.key) === 0) {
-              this.tree.remove(coord);
-              return prevNode.key;
-            }
-            const nextNode = this.tree.next(node);
-            if (nextNode !== null && cmp(node.key, nextNode.key) === 0) {
-              this.tree.remove(coord);
-              return nextNode.key;
-            }
-            return coord;
-          }
-        }
-        const rounder = new PtRounder();
-        const epsilon = 11102230246251565e-32;
-        const splitter = 134217729;
-        const resulterrbound = (3 + 8 * epsilon) * epsilon;
-        function sum(elen, e, flen, f7, h) {
-          let Q, Qnew, hh, bvirt;
-          let enow = e[0];
-          let fnow = f7[0];
-          let eindex = 0;
-          let findex = 0;
-          if (fnow > enow === fnow > -enow) {
-            Q = enow;
-            enow = e[++eindex];
-          } else {
-            Q = fnow;
-            fnow = f7[++findex];
-          }
-          let hindex = 0;
-          if (eindex < elen && findex < flen) {
-            if (fnow > enow === fnow > -enow) {
-              Qnew = enow + Q;
-              hh = Q - (Qnew - enow);
-              enow = e[++eindex];
-            } else {
-              Qnew = fnow + Q;
-              hh = Q - (Qnew - fnow);
-              fnow = f7[++findex];
-            }
-            Q = Qnew;
-            if (hh !== 0) {
-              h[hindex++] = hh;
-            }
-            while (eindex < elen && findex < flen) {
-              if (fnow > enow === fnow > -enow) {
-                Qnew = Q + enow;
-                bvirt = Qnew - Q;
-                hh = Q - (Qnew - bvirt) + (enow - bvirt);
-                enow = e[++eindex];
-              } else {
-                Qnew = Q + fnow;
-                bvirt = Qnew - Q;
-                hh = Q - (Qnew - bvirt) + (fnow - bvirt);
-                fnow = f7[++findex];
-              }
-              Q = Qnew;
-              if (hh !== 0) {
-                h[hindex++] = hh;
-              }
-            }
-          }
-          while (eindex < elen) {
-            Qnew = Q + enow;
-            bvirt = Qnew - Q;
-            hh = Q - (Qnew - bvirt) + (enow - bvirt);
-            enow = e[++eindex];
-            Q = Qnew;
-            if (hh !== 0) {
-              h[hindex++] = hh;
-            }
-          }
-          while (findex < flen) {
-            Qnew = Q + fnow;
-            bvirt = Qnew - Q;
-            hh = Q - (Qnew - bvirt) + (fnow - bvirt);
-            fnow = f7[++findex];
-            Q = Qnew;
-            if (hh !== 0) {
-              h[hindex++] = hh;
-            }
-          }
-          if (Q !== 0 || hindex === 0) {
-            h[hindex++] = Q;
-          }
-          return hindex;
-        }
-        function estimate(elen, e) {
-          let Q = e[0];
-          for (let i = 1; i < elen; i++) Q += e[i];
-          return Q;
-        }
-        function vec(n) {
-          return new Float64Array(n);
-        }
-        const ccwerrboundA = (3 + 16 * epsilon) * epsilon;
-        const ccwerrboundB = (2 + 12 * epsilon) * epsilon;
-        const ccwerrboundC = (9 + 64 * epsilon) * epsilon * epsilon;
-        const B = vec(4);
-        const C1 = vec(8);
-        const C2 = vec(12);
-        const D2 = vec(16);
-        const u = vec(4);
-        function orient2dadapt(ax, ay, bx, by, cx, cy, detsum) {
-          let acxtail, acytail, bcxtail, bcytail;
-          let bvirt, c2, ahi, alo, bhi, blo, _i, _j, _0, s1, s0, t1, t0, u3;
-          const acx = ax - cx;
-          const bcx = bx - cx;
-          const acy = ay - cy;
-          const bcy = by - cy;
-          s1 = acx * bcy;
-          c2 = splitter * acx;
-          ahi = c2 - (c2 - acx);
-          alo = acx - ahi;
-          c2 = splitter * bcy;
-          bhi = c2 - (c2 - bcy);
-          blo = bcy - bhi;
-          s0 = alo * blo - (s1 - ahi * bhi - alo * bhi - ahi * blo);
-          t1 = acy * bcx;
-          c2 = splitter * acy;
-          ahi = c2 - (c2 - acy);
-          alo = acy - ahi;
-          c2 = splitter * bcx;
-          bhi = c2 - (c2 - bcx);
-          blo = bcx - bhi;
-          t0 = alo * blo - (t1 - ahi * bhi - alo * bhi - ahi * blo);
-          _i = s0 - t0;
-          bvirt = s0 - _i;
-          B[0] = s0 - (_i + bvirt) + (bvirt - t0);
-          _j = s1 + _i;
-          bvirt = _j - s1;
-          _0 = s1 - (_j - bvirt) + (_i - bvirt);
-          _i = _0 - t1;
-          bvirt = _0 - _i;
-          B[1] = _0 - (_i + bvirt) + (bvirt - t1);
-          u3 = _j + _i;
-          bvirt = u3 - _j;
-          B[2] = _j - (u3 - bvirt) + (_i - bvirt);
-          B[3] = u3;
-          let det = estimate(4, B);
-          let errbound = ccwerrboundB * detsum;
-          if (det >= errbound || -det >= errbound) {
-            return det;
-          }
-          bvirt = ax - acx;
-          acxtail = ax - (acx + bvirt) + (bvirt - cx);
-          bvirt = bx - bcx;
-          bcxtail = bx - (bcx + bvirt) + (bvirt - cx);
-          bvirt = ay - acy;
-          acytail = ay - (acy + bvirt) + (bvirt - cy);
-          bvirt = by - bcy;
-          bcytail = by - (bcy + bvirt) + (bvirt - cy);
-          if (acxtail === 0 && acytail === 0 && bcxtail === 0 && bcytail === 0) {
-            return det;
-          }
-          errbound = ccwerrboundC * detsum + resulterrbound * Math.abs(det);
-          det += acx * bcytail + bcy * acxtail - (acy * bcxtail + bcx * acytail);
-          if (det >= errbound || -det >= errbound) return det;
-          s1 = acxtail * bcy;
-          c2 = splitter * acxtail;
-          ahi = c2 - (c2 - acxtail);
-          alo = acxtail - ahi;
-          c2 = splitter * bcy;
-          bhi = c2 - (c2 - bcy);
-          blo = bcy - bhi;
-          s0 = alo * blo - (s1 - ahi * bhi - alo * bhi - ahi * blo);
-          t1 = acytail * bcx;
-          c2 = splitter * acytail;
-          ahi = c2 - (c2 - acytail);
-          alo = acytail - ahi;
-          c2 = splitter * bcx;
-          bhi = c2 - (c2 - bcx);
-          blo = bcx - bhi;
-          t0 = alo * blo - (t1 - ahi * bhi - alo * bhi - ahi * blo);
-          _i = s0 - t0;
-          bvirt = s0 - _i;
-          u[0] = s0 - (_i + bvirt) + (bvirt - t0);
-          _j = s1 + _i;
-          bvirt = _j - s1;
-          _0 = s1 - (_j - bvirt) + (_i - bvirt);
-          _i = _0 - t1;
-          bvirt = _0 - _i;
-          u[1] = _0 - (_i + bvirt) + (bvirt - t1);
-          u3 = _j + _i;
-          bvirt = u3 - _j;
-          u[2] = _j - (u3 - bvirt) + (_i - bvirt);
-          u[3] = u3;
-          const C1len = sum(4, B, 4, u, C1);
-          s1 = acx * bcytail;
-          c2 = splitter * acx;
-          ahi = c2 - (c2 - acx);
-          alo = acx - ahi;
-          c2 = splitter * bcytail;
-          bhi = c2 - (c2 - bcytail);
-          blo = bcytail - bhi;
-          s0 = alo * blo - (s1 - ahi * bhi - alo * bhi - ahi * blo);
-          t1 = acy * bcxtail;
-          c2 = splitter * acy;
-          ahi = c2 - (c2 - acy);
-          alo = acy - ahi;
-          c2 = splitter * bcxtail;
-          bhi = c2 - (c2 - bcxtail);
-          blo = bcxtail - bhi;
-          t0 = alo * blo - (t1 - ahi * bhi - alo * bhi - ahi * blo);
-          _i = s0 - t0;
-          bvirt = s0 - _i;
-          u[0] = s0 - (_i + bvirt) + (bvirt - t0);
-          _j = s1 + _i;
-          bvirt = _j - s1;
-          _0 = s1 - (_j - bvirt) + (_i - bvirt);
-          _i = _0 - t1;
-          bvirt = _0 - _i;
-          u[1] = _0 - (_i + bvirt) + (bvirt - t1);
-          u3 = _j + _i;
-          bvirt = u3 - _j;
-          u[2] = _j - (u3 - bvirt) + (_i - bvirt);
-          u[3] = u3;
-          const C2len = sum(C1len, C1, 4, u, C2);
-          s1 = acxtail * bcytail;
-          c2 = splitter * acxtail;
-          ahi = c2 - (c2 - acxtail);
-          alo = acxtail - ahi;
-          c2 = splitter * bcytail;
-          bhi = c2 - (c2 - bcytail);
-          blo = bcytail - bhi;
-          s0 = alo * blo - (s1 - ahi * bhi - alo * bhi - ahi * blo);
-          t1 = acytail * bcxtail;
-          c2 = splitter * acytail;
-          ahi = c2 - (c2 - acytail);
-          alo = acytail - ahi;
-          c2 = splitter * bcxtail;
-          bhi = c2 - (c2 - bcxtail);
-          blo = bcxtail - bhi;
-          t0 = alo * blo - (t1 - ahi * bhi - alo * bhi - ahi * blo);
-          _i = s0 - t0;
-          bvirt = s0 - _i;
-          u[0] = s0 - (_i + bvirt) + (bvirt - t0);
-          _j = s1 + _i;
-          bvirt = _j - s1;
-          _0 = s1 - (_j - bvirt) + (_i - bvirt);
-          _i = _0 - t1;
-          bvirt = _0 - _i;
-          u[1] = _0 - (_i + bvirt) + (bvirt - t1);
-          u3 = _j + _i;
-          bvirt = u3 - _j;
-          u[2] = _j - (u3 - bvirt) + (_i - bvirt);
-          u[3] = u3;
-          const Dlen = sum(C2len, C2, 4, u, D2);
-          return D2[Dlen - 1];
-        }
-        function orient2d(ax, ay, bx, by, cx, cy) {
-          const detleft = (ay - cy) * (bx - cx);
-          const detright = (ax - cx) * (by - cy);
-          const det = detleft - detright;
-          const detsum = Math.abs(detleft + detright);
-          if (Math.abs(det) >= ccwerrboundA * detsum) return det;
-          return -orient2dadapt(ax, ay, bx, by, cx, cy, detsum);
-        }
-        const crossProduct = (a, b) => a.x * b.y - a.y * b.x;
-        const dotProduct = (a, b) => a.x * b.x + a.y * b.y;
-        const compareVectorAngles = (basePt, endPt1, endPt2) => {
-          const res = orient2d(basePt.x, basePt.y, endPt1.x, endPt1.y, endPt2.x, endPt2.y);
-          if (res > 0) return -1;
-          if (res < 0) return 1;
-          return 0;
-        };
-        const length = (v) => Math.sqrt(dotProduct(v, v));
-        const sineOfAngle = (pShared, pBase, pAngle) => {
-          const vBase = {
-            x: pBase.x - pShared.x,
-            y: pBase.y - pShared.y
-          };
-          const vAngle = {
-            x: pAngle.x - pShared.x,
-            y: pAngle.y - pShared.y
-          };
-          return crossProduct(vAngle, vBase) / length(vAngle) / length(vBase);
-        };
-        const cosineOfAngle = (pShared, pBase, pAngle) => {
-          const vBase = {
-            x: pBase.x - pShared.x,
-            y: pBase.y - pShared.y
-          };
-          const vAngle = {
-            x: pAngle.x - pShared.x,
-            y: pAngle.y - pShared.y
-          };
-          return dotProduct(vAngle, vBase) / length(vAngle) / length(vBase);
-        };
-        const horizontalIntersection = (pt2, v, y) => {
-          if (v.y === 0) return null;
-          return {
-            x: pt2.x + v.x / v.y * (y - pt2.y),
-            y
-          };
-        };
-        const verticalIntersection = (pt2, v, x) => {
-          if (v.x === 0) return null;
-          return {
-            x,
-            y: pt2.y + v.y / v.x * (x - pt2.x)
-          };
-        };
-        const intersection$1 = (pt1, v1, pt2, v2) => {
-          if (v1.x === 0) return verticalIntersection(pt2, v2, pt1.x);
-          if (v2.x === 0) return verticalIntersection(pt1, v1, pt2.x);
-          if (v1.y === 0) return horizontalIntersection(pt2, v2, pt1.y);
-          if (v2.y === 0) return horizontalIntersection(pt1, v1, pt2.y);
-          const kross = crossProduct(v1, v2);
-          if (kross == 0) return null;
-          const ve = {
-            x: pt2.x - pt1.x,
-            y: pt2.y - pt1.y
-          };
-          const d1 = crossProduct(ve, v1) / kross;
-          const d2 = crossProduct(ve, v2) / kross;
-          const x1 = pt1.x + d2 * v1.x, x2 = pt2.x + d1 * v2.x;
-          const y1 = pt1.y + d2 * v1.y, y2 = pt2.y + d1 * v2.y;
-          const x = (x1 + x2) / 2;
-          const y = (y1 + y2) / 2;
-          return {
-            x,
-            y
-          };
-        };
-        class SweepEvent {
-          // for ordering sweep events in the sweep event queue
-          static compare(a, b) {
-            const ptCmp = SweepEvent.comparePoints(a.point, b.point);
-            if (ptCmp !== 0) return ptCmp;
-            if (a.point !== b.point) a.link(b);
-            if (a.isLeft !== b.isLeft) return a.isLeft ? 1 : -1;
-            return Segment.compare(a.segment, b.segment);
-          }
-          // for ordering points in sweep line order
-          static comparePoints(aPt, bPt) {
-            if (aPt.x < bPt.x) return -1;
-            if (aPt.x > bPt.x) return 1;
-            if (aPt.y < bPt.y) return -1;
-            if (aPt.y > bPt.y) return 1;
-            return 0;
-          }
-          // Warning: 'point' input will be modified and re-used (for performance)
-          constructor(point, isLeft) {
-            if (point.events === void 0) point.events = [this];
-            else point.events.push(this);
-            this.point = point;
-            this.isLeft = isLeft;
-          }
-          link(other) {
-            if (other.point === this.point) {
-              throw new Error("Tried to link already linked events");
-            }
-            const otherEvents = other.point.events;
-            for (let i = 0, iMax = otherEvents.length; i < iMax; i++) {
-              const evt = otherEvents[i];
-              this.point.events.push(evt);
-              evt.point = this.point;
-            }
-            this.checkForConsuming();
-          }
-          /* Do a pass over our linked events and check to see if any pair
-           * of segments match, and should be consumed. */
-          checkForConsuming() {
-            const numEvents = this.point.events.length;
-            for (let i = 0; i < numEvents; i++) {
-              const evt1 = this.point.events[i];
-              if (evt1.segment.consumedBy !== void 0) continue;
-              for (let j = i + 1; j < numEvents; j++) {
-                const evt2 = this.point.events[j];
-                if (evt2.consumedBy !== void 0) continue;
-                if (evt1.otherSE.point.events !== evt2.otherSE.point.events) continue;
-                evt1.segment.consume(evt2.segment);
-              }
-            }
-          }
-          getAvailableLinkedEvents() {
-            const events = [];
-            for (let i = 0, iMax = this.point.events.length; i < iMax; i++) {
-              const evt = this.point.events[i];
-              if (evt !== this && !evt.segment.ringOut && evt.segment.isInResult()) {
-                events.push(evt);
-              }
-            }
-            return events;
-          }
-          /**
-           * Returns a comparator function for sorting linked events that will
-           * favor the event that will give us the smallest left-side angle.
-           * All ring construction starts as low as possible heading to the right,
-           * so by always turning left as sharp as possible we'll get polygons
-           * without uncessary loops & holes.
-           *
-           * The comparator function has a compute cache such that it avoids
-           * re-computing already-computed values.
-           */
-          getLeftmostComparator(baseEvent) {
-            const cache = /* @__PURE__ */ new Map();
-            const fillCache = (linkedEvent) => {
-              const nextEvent = linkedEvent.otherSE;
-              cache.set(linkedEvent, {
-                sine: sineOfAngle(this.point, baseEvent.point, nextEvent.point),
-                cosine: cosineOfAngle(this.point, baseEvent.point, nextEvent.point)
-              });
-            };
-            return (a, b) => {
-              if (!cache.has(a)) fillCache(a);
-              if (!cache.has(b)) fillCache(b);
-              const {
-                sine: asine,
-                cosine: acosine
-              } = cache.get(a);
-              const {
-                sine: bsine,
-                cosine: bcosine
-              } = cache.get(b);
-              if (asine >= 0 && bsine >= 0) {
-                if (acosine < bcosine) return 1;
-                if (acosine > bcosine) return -1;
-                return 0;
-              }
-              if (asine < 0 && bsine < 0) {
-                if (acosine < bcosine) return -1;
-                if (acosine > bcosine) return 1;
-                return 0;
-              }
-              if (bsine < asine) return -1;
-              if (bsine > asine) return 1;
-              return 0;
-            };
-          }
-        }
-        let segmentId = 0;
-        class Segment {
-          /* This compare() function is for ordering segments in the sweep
-           * line tree, and does so according to the following criteria:
-           *
-           * Consider the vertical line that lies an infinestimal step to the
-           * right of the right-more of the two left endpoints of the input
-           * segments. Imagine slowly moving a point up from negative infinity
-           * in the increasing y direction. Which of the two segments will that
-           * point intersect first? That segment comes 'before' the other one.
-           *
-           * If neither segment would be intersected by such a line, (if one
-           * or more of the segments are vertical) then the line to be considered
-           * is directly on the right-more of the two left inputs.
-           */
-          static compare(a, b) {
-            const alx = a.leftSE.point.x;
-            const blx = b.leftSE.point.x;
-            const arx = a.rightSE.point.x;
-            const brx = b.rightSE.point.x;
-            if (brx < alx) return 1;
-            if (arx < blx) return -1;
-            const aly = a.leftSE.point.y;
-            const bly = b.leftSE.point.y;
-            const ary = a.rightSE.point.y;
-            const bry = b.rightSE.point.y;
-            if (alx < blx) {
-              if (bly < aly && bly < ary) return 1;
-              if (bly > aly && bly > ary) return -1;
-              const aCmpBLeft = a.comparePoint(b.leftSE.point);
-              if (aCmpBLeft < 0) return 1;
-              if (aCmpBLeft > 0) return -1;
-              const bCmpARight = b.comparePoint(a.rightSE.point);
-              if (bCmpARight !== 0) return bCmpARight;
-              return -1;
-            }
-            if (alx > blx) {
-              if (aly < bly && aly < bry) return -1;
-              if (aly > bly && aly > bry) return 1;
-              const bCmpALeft = b.comparePoint(a.leftSE.point);
-              if (bCmpALeft !== 0) return bCmpALeft;
-              const aCmpBRight = a.comparePoint(b.rightSE.point);
-              if (aCmpBRight < 0) return 1;
-              if (aCmpBRight > 0) return -1;
-              return 1;
-            }
-            if (aly < bly) return -1;
-            if (aly > bly) return 1;
-            if (arx < brx) {
-              const bCmpARight = b.comparePoint(a.rightSE.point);
-              if (bCmpARight !== 0) return bCmpARight;
-            }
-            if (arx > brx) {
-              const aCmpBRight = a.comparePoint(b.rightSE.point);
-              if (aCmpBRight < 0) return 1;
-              if (aCmpBRight > 0) return -1;
-            }
-            if (arx !== brx) {
-              const ay = ary - aly;
-              const ax = arx - alx;
-              const by = bry - bly;
-              const bx = brx - blx;
-              if (ay > ax && by < bx) return 1;
-              if (ay < ax && by > bx) return -1;
-            }
-            if (arx > brx) return 1;
-            if (arx < brx) return -1;
-            if (ary < bry) return -1;
-            if (ary > bry) return 1;
-            if (a.id < b.id) return -1;
-            if (a.id > b.id) return 1;
-            return 0;
-          }
-          /* Warning: a reference to ringWindings input will be stored,
-           *  and possibly will be later modified */
-          constructor(leftSE, rightSE, rings, windings) {
-            this.id = ++segmentId;
-            this.leftSE = leftSE;
-            leftSE.segment = this;
-            leftSE.otherSE = rightSE;
-            this.rightSE = rightSE;
-            rightSE.segment = this;
-            rightSE.otherSE = leftSE;
-            this.rings = rings;
-            this.windings = windings;
-          }
-          static fromRing(pt1, pt2, ring) {
-            let leftPt, rightPt, winding;
-            const cmpPts = SweepEvent.comparePoints(pt1, pt2);
-            if (cmpPts < 0) {
-              leftPt = pt1;
-              rightPt = pt2;
-              winding = 1;
-            } else if (cmpPts > 0) {
-              leftPt = pt2;
-              rightPt = pt1;
-              winding = -1;
-            } else throw new Error(`Tried to create degenerate segment at [${pt1.x}, ${pt1.y}]`);
-            const leftSE = new SweepEvent(leftPt, true);
-            const rightSE = new SweepEvent(rightPt, false);
-            return new Segment(leftSE, rightSE, [ring], [winding]);
-          }
-          /* When a segment is split, the rightSE is replaced with a new sweep event */
-          replaceRightSE(newRightSE) {
-            this.rightSE = newRightSE;
-            this.rightSE.segment = this;
-            this.rightSE.otherSE = this.leftSE;
-            this.leftSE.otherSE = this.rightSE;
-          }
-          bbox() {
-            const y1 = this.leftSE.point.y;
-            const y2 = this.rightSE.point.y;
-            return {
-              ll: {
-                x: this.leftSE.point.x,
-                y: y1 < y2 ? y1 : y2
-              },
-              ur: {
-                x: this.rightSE.point.x,
-                y: y1 > y2 ? y1 : y2
-              }
-            };
-          }
-          /* A vector from the left point to the right */
-          vector() {
-            return {
-              x: this.rightSE.point.x - this.leftSE.point.x,
-              y: this.rightSE.point.y - this.leftSE.point.y
-            };
-          }
-          isAnEndpoint(pt2) {
-            return pt2.x === this.leftSE.point.x && pt2.y === this.leftSE.point.y || pt2.x === this.rightSE.point.x && pt2.y === this.rightSE.point.y;
-          }
-          /* Compare this segment with a point.
-           *
-           * A point P is considered to be colinear to a segment if there
-           * exists a distance D such that if we travel along the segment
-           * from one * endpoint towards the other a distance D, we find
-           * ourselves at point P.
-           *
-           * Return value indicates:
-           *
-           *   1: point lies above the segment (to the left of vertical)
-           *   0: point is colinear to segment
-           *  -1: point lies below the segment (to the right of vertical)
-           */
-          comparePoint(point) {
-            if (this.isAnEndpoint(point)) return 0;
-            const lPt = this.leftSE.point;
-            const rPt = this.rightSE.point;
-            const v = this.vector();
-            if (lPt.x === rPt.x) {
-              if (point.x === lPt.x) return 0;
-              return point.x < lPt.x ? 1 : -1;
-            }
-            const yDist = (point.y - lPt.y) / v.y;
-            const xFromYDist = lPt.x + yDist * v.x;
-            if (point.x === xFromYDist) return 0;
-            const xDist = (point.x - lPt.x) / v.x;
-            const yFromXDist = lPt.y + xDist * v.y;
-            if (point.y === yFromXDist) return 0;
-            return point.y < yFromXDist ? -1 : 1;
-          }
-          /**
-           * Given another segment, returns the first non-trivial intersection
-           * between the two segments (in terms of sweep line ordering), if it exists.
-           *
-           * A 'non-trivial' intersection is one that will cause one or both of the
-           * segments to be split(). As such, 'trivial' vs. 'non-trivial' intersection:
-           *
-           *   * endpoint of segA with endpoint of segB --> trivial
-           *   * endpoint of segA with point along segB --> non-trivial
-           *   * endpoint of segB with point along segA --> non-trivial
-           *   * point along segA with point along segB --> non-trivial
-           *
-           * If no non-trivial intersection exists, return null
-           * Else, return null.
-           */
-          getIntersection(other) {
-            const tBbox = this.bbox();
-            const oBbox = other.bbox();
-            const bboxOverlap = getBboxOverlap(tBbox, oBbox);
-            if (bboxOverlap === null) return null;
-            const tlp = this.leftSE.point;
-            const trp = this.rightSE.point;
-            const olp = other.leftSE.point;
-            const orp = other.rightSE.point;
-            const touchesOtherLSE = isInBbox(tBbox, olp) && this.comparePoint(olp) === 0;
-            const touchesThisLSE = isInBbox(oBbox, tlp) && other.comparePoint(tlp) === 0;
-            const touchesOtherRSE = isInBbox(tBbox, orp) && this.comparePoint(orp) === 0;
-            const touchesThisRSE = isInBbox(oBbox, trp) && other.comparePoint(trp) === 0;
-            if (touchesThisLSE && touchesOtherLSE) {
-              if (touchesThisRSE && !touchesOtherRSE) return trp;
-              if (!touchesThisRSE && touchesOtherRSE) return orp;
-              return null;
-            }
-            if (touchesThisLSE) {
-              if (touchesOtherRSE) {
-                if (tlp.x === orp.x && tlp.y === orp.y) return null;
-              }
-              return tlp;
-            }
-            if (touchesOtherLSE) {
-              if (touchesThisRSE) {
-                if (trp.x === olp.x && trp.y === olp.y) return null;
-              }
-              return olp;
-            }
-            if (touchesThisRSE && touchesOtherRSE) return null;
-            if (touchesThisRSE) return trp;
-            if (touchesOtherRSE) return orp;
-            const pt2 = intersection$1(tlp, this.vector(), olp, other.vector());
-            if (pt2 === null) return null;
-            if (!isInBbox(bboxOverlap, pt2)) return null;
-            return rounder.round(pt2.x, pt2.y);
-          }
-          /**
-           * Split the given segment into multiple segments on the given points.
-           *  * Each existing segment will retain its leftSE and a new rightSE will be
-           *    generated for it.
-           *  * A new segment will be generated which will adopt the original segment's
-           *    rightSE, and a new leftSE will be generated for it.
-           *  * If there are more than two points given to split on, new segments
-           *    in the middle will be generated with new leftSE and rightSE's.
-           *  * An array of the newly generated SweepEvents will be returned.
-           *
-           * Warning: input array of points is modified
-           */
-          split(point) {
-            const newEvents = [];
-            const alreadyLinked = point.events !== void 0;
-            const newLeftSE = new SweepEvent(point, true);
-            const newRightSE = new SweepEvent(point, false);
-            const oldRightSE = this.rightSE;
-            this.replaceRightSE(newRightSE);
-            newEvents.push(newRightSE);
-            newEvents.push(newLeftSE);
-            const newSeg = new Segment(newLeftSE, oldRightSE, this.rings.slice(), this.windings.slice());
-            if (SweepEvent.comparePoints(newSeg.leftSE.point, newSeg.rightSE.point) > 0) {
-              newSeg.swapEvents();
-            }
-            if (SweepEvent.comparePoints(this.leftSE.point, this.rightSE.point) > 0) {
-              this.swapEvents();
-            }
-            if (alreadyLinked) {
-              newLeftSE.checkForConsuming();
-              newRightSE.checkForConsuming();
-            }
-            return newEvents;
-          }
-          /* Swap which event is left and right */
-          swapEvents() {
-            const tmpEvt = this.rightSE;
-            this.rightSE = this.leftSE;
-            this.leftSE = tmpEvt;
-            this.leftSE.isLeft = true;
-            this.rightSE.isLeft = false;
-            for (let i = 0, iMax = this.windings.length; i < iMax; i++) {
-              this.windings[i] *= -1;
-            }
-          }
-          /* Consume another segment. We take their rings under our wing
-           * and mark them as consumed. Use for perfectly overlapping segments */
-          consume(other) {
-            let consumer = this;
-            let consumee = other;
-            while (consumer.consumedBy) consumer = consumer.consumedBy;
-            while (consumee.consumedBy) consumee = consumee.consumedBy;
-            const cmp2 = Segment.compare(consumer, consumee);
-            if (cmp2 === 0) return;
-            if (cmp2 > 0) {
-              const tmp = consumer;
-              consumer = consumee;
-              consumee = tmp;
-            }
-            if (consumer.prev === consumee) {
-              const tmp = consumer;
-              consumer = consumee;
-              consumee = tmp;
-            }
-            for (let i = 0, iMax = consumee.rings.length; i < iMax; i++) {
-              const ring = consumee.rings[i];
-              const winding = consumee.windings[i];
-              const index2 = consumer.rings.indexOf(ring);
-              if (index2 === -1) {
-                consumer.rings.push(ring);
-                consumer.windings.push(winding);
-              } else consumer.windings[index2] += winding;
-            }
-            consumee.rings = null;
-            consumee.windings = null;
-            consumee.consumedBy = consumer;
-            consumee.leftSE.consumedBy = consumer.leftSE;
-            consumee.rightSE.consumedBy = consumer.rightSE;
-          }
-          /* The first segment previous segment chain that is in the result */
-          prevInResult() {
-            if (this._prevInResult !== void 0) return this._prevInResult;
-            if (!this.prev) this._prevInResult = null;
-            else if (this.prev.isInResult()) this._prevInResult = this.prev;
-            else this._prevInResult = this.prev.prevInResult();
-            return this._prevInResult;
-          }
-          beforeState() {
-            if (this._beforeState !== void 0) return this._beforeState;
-            if (!this.prev) this._beforeState = {
-              rings: [],
-              windings: [],
-              multiPolys: []
-            };
-            else {
-              const seg = this.prev.consumedBy || this.prev;
-              this._beforeState = seg.afterState();
-            }
-            return this._beforeState;
-          }
-          afterState() {
-            if (this._afterState !== void 0) return this._afterState;
-            const beforeState = this.beforeState();
-            this._afterState = {
-              rings: beforeState.rings.slice(0),
-              windings: beforeState.windings.slice(0),
-              multiPolys: []
-            };
-            const ringsAfter = this._afterState.rings;
-            const windingsAfter = this._afterState.windings;
-            const mpsAfter = this._afterState.multiPolys;
-            for (let i = 0, iMax = this.rings.length; i < iMax; i++) {
-              const ring = this.rings[i];
-              const winding = this.windings[i];
-              const index2 = ringsAfter.indexOf(ring);
-              if (index2 === -1) {
-                ringsAfter.push(ring);
-                windingsAfter.push(winding);
-              } else windingsAfter[index2] += winding;
-            }
-            const polysAfter = [];
-            const polysExclude = [];
-            for (let i = 0, iMax = ringsAfter.length; i < iMax; i++) {
-              if (windingsAfter[i] === 0) continue;
-              const ring = ringsAfter[i];
-              const poly3 = ring.poly;
-              if (polysExclude.indexOf(poly3) !== -1) continue;
-              if (ring.isExterior) polysAfter.push(poly3);
-              else {
-                if (polysExclude.indexOf(poly3) === -1) polysExclude.push(poly3);
-                const index2 = polysAfter.indexOf(ring.poly);
-                if (index2 !== -1) polysAfter.splice(index2, 1);
-              }
-            }
-            for (let i = 0, iMax = polysAfter.length; i < iMax; i++) {
-              const mp = polysAfter[i].multiPoly;
-              if (mpsAfter.indexOf(mp) === -1) mpsAfter.push(mp);
-            }
-            return this._afterState;
-          }
-          /* Is this segment part of the final result? */
-          isInResult() {
-            if (this.consumedBy) return false;
-            if (this._isInResult !== void 0) return this._isInResult;
-            const mpsBefore = this.beforeState().multiPolys;
-            const mpsAfter = this.afterState().multiPolys;
-            switch (operation.type) {
-              case "union": {
-                const noBefores = mpsBefore.length === 0;
-                const noAfters = mpsAfter.length === 0;
-                this._isInResult = noBefores !== noAfters;
-                break;
-              }
-              case "intersection": {
-                let least;
-                let most;
-                if (mpsBefore.length < mpsAfter.length) {
-                  least = mpsBefore.length;
-                  most = mpsAfter.length;
-                } else {
-                  least = mpsAfter.length;
-                  most = mpsBefore.length;
-                }
-                this._isInResult = most === operation.numMultiPolys && least < most;
-                break;
-              }
-              case "xor": {
-                const diff = Math.abs(mpsBefore.length - mpsAfter.length);
-                this._isInResult = diff % 2 === 1;
-                break;
-              }
-              case "difference": {
-                const isJustSubject = (mps) => mps.length === 1 && mps[0].isSubject;
-                this._isInResult = isJustSubject(mpsBefore) !== isJustSubject(mpsAfter);
-                break;
-              }
-              default:
-                throw new Error(`Unrecognized operation type found ${operation.type}`);
-            }
-            return this._isInResult;
-          }
-        }
-        class RingIn {
-          constructor(geomRing, poly3, isExterior) {
-            if (!Array.isArray(geomRing) || geomRing.length === 0) {
-              throw new Error("Input geometry is not a valid Polygon or MultiPolygon");
-            }
-            this.poly = poly3;
-            this.isExterior = isExterior;
-            this.segments = [];
-            if (typeof geomRing[0][0] !== "number" || typeof geomRing[0][1] !== "number") {
-              throw new Error("Input geometry is not a valid Polygon or MultiPolygon");
-            }
-            const firstPoint = rounder.round(geomRing[0][0], geomRing[0][1]);
-            this.bbox = {
-              ll: {
-                x: firstPoint.x,
-                y: firstPoint.y
-              },
-              ur: {
-                x: firstPoint.x,
-                y: firstPoint.y
-              }
-            };
-            let prevPoint = firstPoint;
-            for (let i = 1, iMax = geomRing.length; i < iMax; i++) {
-              if (typeof geomRing[i][0] !== "number" || typeof geomRing[i][1] !== "number") {
-                throw new Error("Input geometry is not a valid Polygon or MultiPolygon");
-              }
-              let point = rounder.round(geomRing[i][0], geomRing[i][1]);
-              if (point.x === prevPoint.x && point.y === prevPoint.y) continue;
-              this.segments.push(Segment.fromRing(prevPoint, point, this));
-              if (point.x < this.bbox.ll.x) this.bbox.ll.x = point.x;
-              if (point.y < this.bbox.ll.y) this.bbox.ll.y = point.y;
-              if (point.x > this.bbox.ur.x) this.bbox.ur.x = point.x;
-              if (point.y > this.bbox.ur.y) this.bbox.ur.y = point.y;
-              prevPoint = point;
-            }
-            if (firstPoint.x !== prevPoint.x || firstPoint.y !== prevPoint.y) {
-              this.segments.push(Segment.fromRing(prevPoint, firstPoint, this));
-            }
-          }
-          getSweepEvents() {
-            const sweepEvents = [];
-            for (let i = 0, iMax = this.segments.length; i < iMax; i++) {
-              const segment = this.segments[i];
-              sweepEvents.push(segment.leftSE);
-              sweepEvents.push(segment.rightSE);
-            }
-            return sweepEvents;
-          }
-        }
-        class PolyIn {
-          constructor(geomPoly, multiPoly) {
-            if (!Array.isArray(geomPoly)) {
-              throw new Error("Input geometry is not a valid Polygon or MultiPolygon");
-            }
-            this.exteriorRing = new RingIn(geomPoly[0], this, true);
-            this.bbox = {
-              ll: {
-                x: this.exteriorRing.bbox.ll.x,
-                y: this.exteriorRing.bbox.ll.y
-              },
-              ur: {
-                x: this.exteriorRing.bbox.ur.x,
-                y: this.exteriorRing.bbox.ur.y
-              }
-            };
-            this.interiorRings = [];
-            for (let i = 1, iMax = geomPoly.length; i < iMax; i++) {
-              const ring = new RingIn(geomPoly[i], this, false);
-              if (ring.bbox.ll.x < this.bbox.ll.x) this.bbox.ll.x = ring.bbox.ll.x;
-              if (ring.bbox.ll.y < this.bbox.ll.y) this.bbox.ll.y = ring.bbox.ll.y;
-              if (ring.bbox.ur.x > this.bbox.ur.x) this.bbox.ur.x = ring.bbox.ur.x;
-              if (ring.bbox.ur.y > this.bbox.ur.y) this.bbox.ur.y = ring.bbox.ur.y;
-              this.interiorRings.push(ring);
-            }
-            this.multiPoly = multiPoly;
-          }
-          getSweepEvents() {
-            const sweepEvents = this.exteriorRing.getSweepEvents();
-            for (let i = 0, iMax = this.interiorRings.length; i < iMax; i++) {
-              const ringSweepEvents = this.interiorRings[i].getSweepEvents();
-              for (let j = 0, jMax = ringSweepEvents.length; j < jMax; j++) {
-                sweepEvents.push(ringSweepEvents[j]);
-              }
-            }
-            return sweepEvents;
-          }
-        }
-        class MultiPolyIn {
-          constructor(geom, isSubject) {
-            if (!Array.isArray(geom)) {
-              throw new Error("Input geometry is not a valid Polygon or MultiPolygon");
-            }
-            try {
-              if (typeof geom[0][0][0] === "number") geom = [geom];
-            } catch (ex) {
-            }
-            this.polys = [];
-            this.bbox = {
-              ll: {
-                x: Number.POSITIVE_INFINITY,
-                y: Number.POSITIVE_INFINITY
-              },
-              ur: {
-                x: Number.NEGATIVE_INFINITY,
-                y: Number.NEGATIVE_INFINITY
-              }
-            };
-            for (let i = 0, iMax = geom.length; i < iMax; i++) {
-              const poly3 = new PolyIn(geom[i], this);
-              if (poly3.bbox.ll.x < this.bbox.ll.x) this.bbox.ll.x = poly3.bbox.ll.x;
-              if (poly3.bbox.ll.y < this.bbox.ll.y) this.bbox.ll.y = poly3.bbox.ll.y;
-              if (poly3.bbox.ur.x > this.bbox.ur.x) this.bbox.ur.x = poly3.bbox.ur.x;
-              if (poly3.bbox.ur.y > this.bbox.ur.y) this.bbox.ur.y = poly3.bbox.ur.y;
-              this.polys.push(poly3);
-            }
-            this.isSubject = isSubject;
-          }
-          getSweepEvents() {
-            const sweepEvents = [];
-            for (let i = 0, iMax = this.polys.length; i < iMax; i++) {
-              const polySweepEvents = this.polys[i].getSweepEvents();
-              for (let j = 0, jMax = polySweepEvents.length; j < jMax; j++) {
-                sweepEvents.push(polySweepEvents[j]);
-              }
-            }
-            return sweepEvents;
-          }
-        }
-        class RingOut {
-          /* Given the segments from the sweep line pass, compute & return a series
-           * of closed rings from all the segments marked to be part of the result */
-          static factory(allSegments) {
-            const ringsOut = [];
-            for (let i = 0, iMax = allSegments.length; i < iMax; i++) {
-              const segment = allSegments[i];
-              if (!segment.isInResult() || segment.ringOut) continue;
-              let prevEvent = null;
-              let event = segment.leftSE;
-              let nextEvent = segment.rightSE;
-              const events = [event];
-              const startingPoint = event.point;
-              const intersectionLEs = [];
-              while (true) {
-                prevEvent = event;
-                event = nextEvent;
-                events.push(event);
-                if (event.point === startingPoint) break;
-                while (true) {
-                  const availableLEs = event.getAvailableLinkedEvents();
-                  if (availableLEs.length === 0) {
-                    const firstPt = events[0].point;
-                    const lastPt = events[events.length - 1].point;
-                    throw new Error(`Unable to complete output ring starting at [${firstPt.x}, ${firstPt.y}]. Last matching segment found ends at [${lastPt.x}, ${lastPt.y}].`);
-                  }
-                  if (availableLEs.length === 1) {
-                    nextEvent = availableLEs[0].otherSE;
-                    break;
-                  }
-                  let indexLE = null;
-                  for (let j = 0, jMax = intersectionLEs.length; j < jMax; j++) {
-                    if (intersectionLEs[j].point === event.point) {
-                      indexLE = j;
-                      break;
-                    }
-                  }
-                  if (indexLE !== null) {
-                    const intersectionLE = intersectionLEs.splice(indexLE)[0];
-                    const ringEvents = events.splice(intersectionLE.index);
-                    ringEvents.unshift(ringEvents[0].otherSE);
-                    ringsOut.push(new RingOut(ringEvents.reverse()));
-                    continue;
-                  }
-                  intersectionLEs.push({
-                    index: events.length,
-                    point: event.point
-                  });
-                  const comparator = event.getLeftmostComparator(prevEvent);
-                  nextEvent = availableLEs.sort(comparator)[0].otherSE;
-                  break;
-                }
-              }
-              ringsOut.push(new RingOut(events));
-            }
-            return ringsOut;
-          }
-          constructor(events) {
-            this.events = events;
-            for (let i = 0, iMax = events.length; i < iMax; i++) {
-              events[i].segment.ringOut = this;
-            }
-            this.poly = null;
-          }
-          getGeom() {
-            let prevPt = this.events[0].point;
-            const points = [prevPt];
-            for (let i = 1, iMax = this.events.length - 1; i < iMax; i++) {
-              const pt3 = this.events[i].point;
-              const nextPt2 = this.events[i + 1].point;
-              if (compareVectorAngles(pt3, prevPt, nextPt2) === 0) continue;
-              points.push(pt3);
-              prevPt = pt3;
-            }
-            if (points.length === 1) return null;
-            const pt2 = points[0];
-            const nextPt = points[1];
-            if (compareVectorAngles(pt2, prevPt, nextPt) === 0) points.shift();
-            points.push(points[0]);
-            const step = this.isExteriorRing() ? 1 : -1;
-            const iStart = this.isExteriorRing() ? 0 : points.length - 1;
-            const iEnd = this.isExteriorRing() ? points.length : -1;
-            const orderedPoints = [];
-            for (let i = iStart; i != iEnd; i += step) orderedPoints.push([points[i].x, points[i].y]);
-            return orderedPoints;
-          }
-          isExteriorRing() {
-            if (this._isExteriorRing === void 0) {
-              const enclosing = this.enclosingRing();
-              this._isExteriorRing = enclosing ? !enclosing.isExteriorRing() : true;
-            }
-            return this._isExteriorRing;
-          }
-          enclosingRing() {
-            if (this._enclosingRing === void 0) {
-              this._enclosingRing = this._calcEnclosingRing();
-            }
-            return this._enclosingRing;
-          }
-          /* Returns the ring that encloses this one, if any */
-          _calcEnclosingRing() {
-            let leftMostEvt = this.events[0];
-            for (let i = 1, iMax = this.events.length; i < iMax; i++) {
-              const evt = this.events[i];
-              if (SweepEvent.compare(leftMostEvt, evt) > 0) leftMostEvt = evt;
-            }
-            let prevSeg = leftMostEvt.segment.prevInResult();
-            let prevPrevSeg = prevSeg ? prevSeg.prevInResult() : null;
-            while (true) {
-              if (!prevSeg) return null;
-              if (!prevPrevSeg) return prevSeg.ringOut;
-              if (prevPrevSeg.ringOut !== prevSeg.ringOut) {
-                if (prevPrevSeg.ringOut.enclosingRing() !== prevSeg.ringOut) {
-                  return prevSeg.ringOut;
-                } else return prevSeg.ringOut.enclosingRing();
-              }
-              prevSeg = prevPrevSeg.prevInResult();
-              prevPrevSeg = prevSeg ? prevSeg.prevInResult() : null;
-            }
-          }
-        }
-        class PolyOut {
-          constructor(exteriorRing) {
-            this.exteriorRing = exteriorRing;
-            exteriorRing.poly = this;
-            this.interiorRings = [];
-          }
-          addInterior(ring) {
-            this.interiorRings.push(ring);
-            ring.poly = this;
-          }
-          getGeom() {
-            const geom = [this.exteriorRing.getGeom()];
-            if (geom[0] === null) return null;
-            for (let i = 0, iMax = this.interiorRings.length; i < iMax; i++) {
-              const ringGeom = this.interiorRings[i].getGeom();
-              if (ringGeom === null) continue;
-              geom.push(ringGeom);
-            }
-            return geom;
-          }
-        }
-        class MultiPolyOut {
-          constructor(rings) {
-            this.rings = rings;
-            this.polys = this._composePolys(rings);
-          }
-          getGeom() {
-            const geom = [];
-            for (let i = 0, iMax = this.polys.length; i < iMax; i++) {
-              const polyGeom = this.polys[i].getGeom();
-              if (polyGeom === null) continue;
-              geom.push(polyGeom);
-            }
-            return geom;
-          }
-          _composePolys(rings) {
-            const polys = [];
-            for (let i = 0, iMax = rings.length; i < iMax; i++) {
-              const ring = rings[i];
-              if (ring.poly) continue;
-              if (ring.isExteriorRing()) polys.push(new PolyOut(ring));
-              else {
-                const enclosingRing = ring.enclosingRing();
-                if (!enclosingRing.poly) polys.push(new PolyOut(enclosingRing));
-                enclosingRing.poly.addInterior(ring);
-              }
-            }
-            return polys;
-          }
-        }
-        class SweepLine {
-          constructor(queue) {
-            let comparator = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : Segment.compare;
-            this.queue = queue;
-            this.tree = new Tree(comparator);
-            this.segments = [];
-          }
-          process(event) {
-            const segment = event.segment;
-            const newEvents = [];
-            if (event.consumedBy) {
-              if (event.isLeft) this.queue.remove(event.otherSE);
-              else this.tree.remove(segment);
-              return newEvents;
-            }
-            const node = event.isLeft ? this.tree.add(segment) : this.tree.find(segment);
-            if (!node) throw new Error(`Unable to find segment #${segment.id} [${segment.leftSE.point.x}, ${segment.leftSE.point.y}] -> [${segment.rightSE.point.x}, ${segment.rightSE.point.y}] in SweepLine tree.`);
-            let prevNode = node;
-            let nextNode = node;
-            let prevSeg = void 0;
-            let nextSeg = void 0;
-            while (prevSeg === void 0) {
-              prevNode = this.tree.prev(prevNode);
-              if (prevNode === null) prevSeg = null;
-              else if (prevNode.key.consumedBy === void 0) prevSeg = prevNode.key;
-            }
-            while (nextSeg === void 0) {
-              nextNode = this.tree.next(nextNode);
-              if (nextNode === null) nextSeg = null;
-              else if (nextNode.key.consumedBy === void 0) nextSeg = nextNode.key;
-            }
-            if (event.isLeft) {
-              let prevMySplitter = null;
-              if (prevSeg) {
-                const prevInter = prevSeg.getIntersection(segment);
-                if (prevInter !== null) {
-                  if (!segment.isAnEndpoint(prevInter)) prevMySplitter = prevInter;
-                  if (!prevSeg.isAnEndpoint(prevInter)) {
-                    const newEventsFromSplit = this._splitSafely(prevSeg, prevInter);
-                    for (let i = 0, iMax = newEventsFromSplit.length; i < iMax; i++) {
-                      newEvents.push(newEventsFromSplit[i]);
-                    }
-                  }
-                }
-              }
-              let nextMySplitter = null;
-              if (nextSeg) {
-                const nextInter = nextSeg.getIntersection(segment);
-                if (nextInter !== null) {
-                  if (!segment.isAnEndpoint(nextInter)) nextMySplitter = nextInter;
-                  if (!nextSeg.isAnEndpoint(nextInter)) {
-                    const newEventsFromSplit = this._splitSafely(nextSeg, nextInter);
-                    for (let i = 0, iMax = newEventsFromSplit.length; i < iMax; i++) {
-                      newEvents.push(newEventsFromSplit[i]);
-                    }
-                  }
-                }
-              }
-              if (prevMySplitter !== null || nextMySplitter !== null) {
-                let mySplitter = null;
-                if (prevMySplitter === null) mySplitter = nextMySplitter;
-                else if (nextMySplitter === null) mySplitter = prevMySplitter;
-                else {
-                  const cmpSplitters = SweepEvent.comparePoints(prevMySplitter, nextMySplitter);
-                  mySplitter = cmpSplitters <= 0 ? prevMySplitter : nextMySplitter;
-                }
-                this.queue.remove(segment.rightSE);
-                newEvents.push(segment.rightSE);
-                const newEventsFromSplit = segment.split(mySplitter);
-                for (let i = 0, iMax = newEventsFromSplit.length; i < iMax; i++) {
-                  newEvents.push(newEventsFromSplit[i]);
-                }
-              }
-              if (newEvents.length > 0) {
-                this.tree.remove(segment);
-                newEvents.push(event);
-              } else {
-                this.segments.push(segment);
-                segment.prev = prevSeg;
-              }
-            } else {
-              if (prevSeg && nextSeg) {
-                const inter = prevSeg.getIntersection(nextSeg);
-                if (inter !== null) {
-                  if (!prevSeg.isAnEndpoint(inter)) {
-                    const newEventsFromSplit = this._splitSafely(prevSeg, inter);
-                    for (let i = 0, iMax = newEventsFromSplit.length; i < iMax; i++) {
-                      newEvents.push(newEventsFromSplit[i]);
-                    }
-                  }
-                  if (!nextSeg.isAnEndpoint(inter)) {
-                    const newEventsFromSplit = this._splitSafely(nextSeg, inter);
-                    for (let i = 0, iMax = newEventsFromSplit.length; i < iMax; i++) {
-                      newEvents.push(newEventsFromSplit[i]);
-                    }
-                  }
-                }
-              }
-              this.tree.remove(segment);
-            }
-            return newEvents;
-          }
-          /* Safely split a segment that is currently in the datastructures
-           * IE - a segment other than the one that is currently being processed. */
-          _splitSafely(seg, pt2) {
-            this.tree.remove(seg);
-            const rightSE = seg.rightSE;
-            this.queue.remove(rightSE);
-            const newEvents = seg.split(pt2);
-            newEvents.push(rightSE);
-            if (seg.consumedBy === void 0) this.tree.add(seg);
-            return newEvents;
-          }
-        }
-        const POLYGON_CLIPPING_MAX_QUEUE_SIZE = typeof process !== "undefined" && process.env.POLYGON_CLIPPING_MAX_QUEUE_SIZE || 1e6;
-        const POLYGON_CLIPPING_MAX_SWEEPLINE_SEGMENTS = typeof process !== "undefined" && process.env.POLYGON_CLIPPING_MAX_SWEEPLINE_SEGMENTS || 1e6;
-        class Operation {
-          run(type, geom, moreGeoms) {
-            operation.type = type;
-            rounder.reset();
-            const multipolys = [new MultiPolyIn(geom, true)];
-            for (let i = 0, iMax = moreGeoms.length; i < iMax; i++) {
-              multipolys.push(new MultiPolyIn(moreGeoms[i], false));
-            }
-            operation.numMultiPolys = multipolys.length;
-            if (operation.type === "difference") {
-              const subject = multipolys[0];
-              let i = 1;
-              while (i < multipolys.length) {
-                if (getBboxOverlap(multipolys[i].bbox, subject.bbox) !== null) i++;
-                else multipolys.splice(i, 1);
-              }
-            }
-            if (operation.type === "intersection") {
-              for (let i = 0, iMax = multipolys.length; i < iMax; i++) {
-                const mpA = multipolys[i];
-                for (let j = i + 1, jMax = multipolys.length; j < jMax; j++) {
-                  if (getBboxOverlap(mpA.bbox, multipolys[j].bbox) === null) return [];
-                }
-              }
-            }
-            const queue = new Tree(SweepEvent.compare);
-            for (let i = 0, iMax = multipolys.length; i < iMax; i++) {
-              const sweepEvents = multipolys[i].getSweepEvents();
-              for (let j = 0, jMax = sweepEvents.length; j < jMax; j++) {
-                queue.insert(sweepEvents[j]);
-                if (queue.size > POLYGON_CLIPPING_MAX_QUEUE_SIZE) {
-                  throw new Error("Infinite loop when putting segment endpoints in a priority queue (queue size too big).");
-                }
-              }
-            }
-            const sweepLine = new SweepLine(queue);
-            let prevQueueSize = queue.size;
-            let node = queue.pop();
-            while (node) {
-              const evt = node.key;
-              if (queue.size === prevQueueSize) {
-                const seg = evt.segment;
-                throw new Error(`Unable to pop() ${evt.isLeft ? "left" : "right"} SweepEvent [${evt.point.x}, ${evt.point.y}] from segment #${seg.id} [${seg.leftSE.point.x}, ${seg.leftSE.point.y}] -> [${seg.rightSE.point.x}, ${seg.rightSE.point.y}] from queue.`);
-              }
-              if (queue.size > POLYGON_CLIPPING_MAX_QUEUE_SIZE) {
-                throw new Error("Infinite loop when passing sweep line over endpoints (queue size too big).");
-              }
-              if (sweepLine.segments.length > POLYGON_CLIPPING_MAX_SWEEPLINE_SEGMENTS) {
-                throw new Error("Infinite loop when passing sweep line over endpoints (too many sweep line segments).");
-              }
-              const newEvents = sweepLine.process(evt);
-              for (let i = 0, iMax = newEvents.length; i < iMax; i++) {
-                const evt2 = newEvents[i];
-                if (evt2.consumedBy === void 0) queue.insert(evt2);
-              }
-              prevQueueSize = queue.size;
-              node = queue.pop();
-            }
-            rounder.reset();
-            const ringsOut = RingOut.factory(sweepLine.segments);
-            const result = new MultiPolyOut(ringsOut);
-            return result.getGeom();
-          }
-        }
-        const operation = new Operation();
-        const union = function(geom) {
-          for (var _len = arguments.length, moreGeoms = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
-            moreGeoms[_key - 1] = arguments[_key];
-          }
-          return operation.run("union", geom, moreGeoms);
-        };
-        const intersection = function(geom) {
-          for (var _len2 = arguments.length, moreGeoms = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
-            moreGeoms[_key2 - 1] = arguments[_key2];
-          }
-          return operation.run("intersection", geom, moreGeoms);
-        };
-        const xor = function(geom) {
-          for (var _len3 = arguments.length, moreGeoms = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) {
-            moreGeoms[_key3 - 1] = arguments[_key3];
-          }
-          return operation.run("xor", geom, moreGeoms);
-        };
-        const difference = function(subjectGeom) {
-          for (var _len4 = arguments.length, clippingGeoms = new Array(_len4 > 1 ? _len4 - 1 : 0), _key4 = 1; _key4 < _len4; _key4++) {
-            clippingGeoms[_key4 - 1] = arguments[_key4];
-          }
-          return operation.run("difference", subjectGeom, clippingGeoms);
-        };
-        var index = {
-          union,
-          intersection,
-          xor,
-          difference
-        };
-        return index;
-      }));
-    }
-  });
-
   // src/canalRecall/buildingFacts.ts
   var NOTHING_KNOWN = {
     anonymous: "This building has no name or date in the map data.",
@@ -2153,68 +62,15 @@
     return [r, g3, bb].map((v) => Math.round(Math.max(0, Math.min(255, unlin(Math.max(0, v))))));
   }
 
-  // src/canalRecall/look/calmTones.ts
-  var ROOF_FAMILY_PULL = 0.7;
-  var ROOF_FAMILY_REACH = 46;
-  var families = null;
-  var roofFamilies = () => families ??= [
-    ROOF_SLOT_TONES["pantile-red"].hex,
-    ROOF_SLOT_TONES["pantile-dark"].hex,
-    MEASURED_SLATE[0],
-    MEASURED_SLATE[1],
-    ROOF_SLOT_TONES.gravel.hex,
-    ROOF_SLOT_TONES["bitumen-dark"].hex,
-    ROOF_SLOT_TONES["white-membrane"].hex
-  ];
-  function flagOf(name, global) {
-    const g3 = globalThis;
-    const asked = g3[global] ?? (typeof URLSearchParams === "function" ? new URLSearchParams(g3.location?.search ?? "").get(name) : null);
-    return asked === true || asked === "1" || asked === "true" || asked === "on";
-  }
-  var roofFlag = null;
-  var roofFamilyFlag = () => roofFlag ??= flagOf("roofFamily", "__canalRecallRoofFamily");
-  var dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-  function nearestRoofFamily(hex3, pool = roofFamilies(), reach = ROOF_FAMILY_REACH) {
-    const rgb2 = hexToRgb(hex3);
-    let best = null, bestD = reach;
-    for (const f7 of pool) {
-      const d = dist(rgb2, hexToRgb(f7));
-      if (d <= bestD) {
-        bestD = d;
-        best = f7;
-      }
-    }
-    return best;
-  }
-  function snapRoofFamily(hex3, pull = ROOF_FAMILY_PULL) {
-    const family = nearestRoofFamily(hex3);
-    if (!family) return hex3;
-    const a = hexToRgb(hex3), b = hexToRgb(family);
-    return rgbToHex([0, 1, 2].map((i) => a[i] + (b[i] - a[i]) * pull));
-  }
-
-  // src/canalRecall/look/measuredSingleGain.ts
-  var MEASURED_SINGLE_GAIN_DEFAULT_ON = false;
-  function measuredSingleGainEnabled(search, env) {
-    const v = (search ? /[?&]measuredSingleGain=([01])\b/.exec(search)?.[1] : void 0) ?? env ?? void 0;
-    return v === "1" ? true : v === "0" ? false : MEASURED_SINGLE_GAIN_DEFAULT_ON;
-  }
-  var cached;
-  function measuredSingleGainOn() {
-    if (cached !== void 0) return cached;
-    const g3 = globalThis;
-    return cached = measuredSingleGainEnabled(g3.location?.search ?? null, g3.process?.env?.MEASURED_SINGLE_GAIN ?? null);
-  }
-
   // src/canalRecall/look/palette.ts
   var PHOTO_WALL_CELL_MEAN = 225;
   var LOOK_VARIANTS = {
     photo: { wallPull: 0.7, glassLift: 0.5, liftBrick: true, litWallGain: 255 / PHOTO_WALL_CELL_MEAN }
   };
   var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  function hexToRgb(hex3) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(hex3.trim());
-    if (!m) throw Error(`Bad colour ${hex3}`);
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+    if (!m) throw Error(`Bad colour ${hex}`);
     const v = parseInt(m[1], 16);
     return [v >> 16 & 255, v >> 8 & 255, v & 255];
   }
@@ -2231,7 +87,6 @@
     const [r, g3, b] = h < 60 ? [c2, x, 0] : h < 120 ? [x, c2, 0] : h < 180 ? [0, c2, x] : h < 240 ? [0, x, c2] : h < 300 ? [x, 0, c2] : [c2, 0, x];
     return [(r + m) * 255, (g3 + m) * 255, (b + m) * 255];
   }
-  var mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
   var PERIOD_FROM = { canal: -Infinity, c19: 1860, school: 1915, modern: 1945 };
   function periodForYear(year) {
     return year < PERIOD_FROM.c19 ? "canal" : year < PERIOD_FROM.school ? "c19" : year < PERIOD_FROM.modern ? "school" : "modern";
@@ -2273,49 +128,17 @@
   };
   var SLOT_TILE_M = { brick: 3.36, stucco: 2.4, accent: 3.36, stone: 1.28, frame: 1, door: 1, glass: 1, roofTile: 1.2, slate: 1.2, bitumen: 1.2, paint: 1 };
   var CITY_BRICK_LIGHTNESS = [0.3, 0.6];
-  var CITY_FRAME = "#f1ede2";
   var CITY_STONE = "#cfc8b8";
-  function cityWallTint(hex3) {
-    const [h, s2, l] = rgbToHsl(hexToRgb(hex3));
+  function cityWallTint(hex) {
+    const [h, s2, l] = rgbToHsl(hexToRgb(hex));
     const lifted = clamp(0.12 + l * 0.9, CITY_BRICK_LIGHTNESS[0], CITY_BRICK_LIGHTNESS[1]);
     return rgbToHex(hslToRgb([h, clamp(s2, 0.12, 0.5), lifted]));
   }
-  function cityStuccoTint(hex3) {
-    const [h, s2, l] = rgbToHsl(hexToRgb(hex3));
+  function cityStuccoTint(hex) {
+    const [h, s2, l] = rgbToHsl(hexToRgb(hex));
     return rgbToHex(hslToRgb([h, clamp(s2, 0, 0.55), clamp(l * 1.06 + 0.03, 0.4, 0.97)]));
   }
-  function cityFrameTint(hex3) {
-    const rgb2 = hexToRgb(hex3), [h, s2, l] = rgbToHsl(rgb2);
-    if (l >= 0.5) return rgbToHex(mix(rgb2, hexToRgb(CITY_FRAME), 0.75));
-    return rgbToHex(hslToRgb([h, s2, Math.max(l, 0.16)]));
-  }
-  function cityStoneTint(hex3) {
-    const [h, s2, l] = rgbToHsl(hexToRgb(hex3));
-    return rgbToHex(mix(hslToRgb([h, s2, Math.max(l, 0.62)]), hexToRgb(CITY_STONE), 0.45));
-  }
-  function cityDoorTint(hex3) {
-    const [h, s2, l] = rgbToHsl(hexToRgb(hex3));
-    if (l >= 0.17) return hex3.startsWith("#") ? hex3.toLowerCase() : "#" + hex3.toLowerCase();
-    return rgbToHex(hslToRgb([h, s2 < 0.15 ? 0 : s2, 0.17]));
-  }
-  function cityRoofTint(slot, hex3) {
-    const l = rgbToHsl(hexToRgb(hex3))[2];
-    if (slot === "roofTile") {
-      const [h, s2] = rgbToHsl(hexToRgb(hex3));
-      if (s2 < 0.2) return CITY_ROOF.slate[1];
-      return rgbToHex(hslToRgb([h, clamp(s2 * 1.1, 0.35, 0.6), clamp(0.2 + l * 0.85, 0.38, 0.5)]));
-    }
-    if (slot === "slate") return l < 0.27 ? CITY_ROOF.slate[1] : l < 0.31 ? CITY_ROOF.slate[0] : CITY_ROOF.slate[2];
-    return l < 0.4 ? CITY_ROOF.flat[2] : CITY_ROOF.flat[0];
-  }
-  var MEASURED_TINT_SOURCE = "measured";
-  var MEASURED_WALL_MIN_L = 0.18;
   var BRICK_CELL_MEAN = PHOTO_WALL_CELL_MEAN / 255;
-  function cityMeasuredWallTint(hex3) {
-    const [h, s2, l] = rgbToHsl(hexToRgb(hex3)), [r, g3, b] = hexToRgb(rgbToHex(hslToRgb([h, s2, Math.max(l, MEASURED_WALL_MIN_L)])));
-    const k = measuredSingleGainOn() ? 1 : BRICK_CELL_MEAN;
-    return rgbToHex([r, g3, b].map((v) => Math.min(255, Math.round(v / k))));
-  }
   var GLASS_TINT_CELL_W = 32;
   var GLASS_TINT_CELL_H = 64;
   var PANE_LUMA = [157.19, 92.83, 69.17];
@@ -2333,48 +156,7 @@
     for (let y = 0; y < GLASS_TINT_CELL_H; y++) for (let x = 0; x < GLASS_TINT_CELL_W; x++) sum += glassTintCellValue(x, y);
     return sum / (GLASS_TINT_CELL_W * GLASS_TINT_CELL_H);
   })();
-  function cityMeasuredGlassTint(hex3) {
-    const raw = hexToRgb(hex3).map((v) => v / (GLASS_TINT_CELL_MEAN / 255)), over = Math.max(1, ...raw.map((v) => v / 255));
-    return rgbToHex(raw.map((v) => Math.min(255, Math.round(v / over))));
-  }
   var STONE_CELL_MEAN = 228 / 255;
-  function cityMeasuredStoneTint(hex3) {
-    const k = measuredSingleGainOn() ? 1 : STONE_CELL_MEAN;
-    return rgbToHex(hexToRgb(hex3).map((v) => Math.min(255, Math.round(v / k))));
-  }
-  function cityMeasuredFlatRoofTint(hex3) {
-    return rgbToHex(hexToRgb(hex3));
-  }
-  function cityMeasuredPitchedRoofTint(hex3) {
-    return rgbToHex(hexToRgb(hex3));
-  }
-  function cityTint(slot, hex3, source) {
-    if (source === MEASURED_TINT_SOURCE && (slot === "brick" || slot === "accent")) return cityMeasuredWallTint(hex3);
-    if (source === MEASURED_TINT_SOURCE && slot === "glass") return cityMeasuredGlassTint(hex3);
-    if (source === MEASURED_TINT_SOURCE && slot === "stone") return cityMeasuredStoneTint(hex3);
-    if (source === MEASURED_TINT_SOURCE && slot === "bitumen") return roofFamilyFlag() ? snapRoofFamily(cityMeasuredFlatRoofTint(hex3)) : cityMeasuredFlatRoofTint(hex3);
-    if (source === MEASURED_TINT_SOURCE && (slot === "slate" || slot === "roofTile")) return roofFamilyFlag() ? snapRoofFamily(cityMeasuredPitchedRoofTint(hex3)) : cityMeasuredPitchedRoofTint(hex3);
-    switch (slot) {
-      case "brick":
-      case "accent":
-        return cityWallTint(hex3);
-      case "stucco":
-        return cityStuccoTint(hex3);
-      case "stone":
-        return cityStoneTint(hex3);
-      case "frame":
-        return cityFrameTint(hex3);
-      case "door":
-        return cityDoorTint(hex3);
-      case "glass":
-        return "#ffffff";
-      // Metals, signage and coloured paint keep the authored colour (it is the identity of the thing).
-      case "paint":
-        return hex3.startsWith("#") ? hex3.toLowerCase() : "#" + hex3.toLowerCase();
-      default:
-        return cityRoofTint(slot, hex3);
-    }
-  }
   var STREET_GROUND = {
     // Was [72, 74, 78]: under the rig it drew at luma 67 in sun and 59 in shade, "near-black" (user live play
     // 2026-10-14). Lifted to a sunlit-grey 88 (just under the klinker carriageway's 91, still cooler than it); with
@@ -2595,13 +377,13 @@
     return s2 <= 0.04045 ? s2 / 12.92 : ((s2 + 0.055) / 1.055) ** 2.4;
   };
   var linearToSrgb = (c2) => 255 * (c2 <= 31308e-7 ? c2 * 12.92 : 1.055 * c2 ** (1 / 2.4) - 0.055);
-  var hexRgb = (hex3) => {
-    const n = parseInt(hex3.replace("#", ""), 16);
+  var hexRgb = (hex) => {
+    const n = parseInt(hex.replace("#", ""), 16);
     return [n >> 16 & 255, n >> 8 & 255, n & 255];
   };
   var rgbHex = (c2) => "#" + c2.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
   var Y = (c2) => 0.2126 * c2[0] + 0.7152 * c2[1] + 0.0722 * c2[2];
-  var linY = (hex3) => Y(hexRgb(hex3).map(srgbToLinear));
+  var linY = (hex) => Y(hexRgb(hex).map(srgbToLinear));
   var SKY = { zenith: "#9ec3ed", horizon: "#a1c6e5", haze: "#d8e5f0" };
   function hazeV2Flag() {
     const g3 = globalThis;
@@ -2647,8 +429,8 @@
     groundColour: SUNNY_BASE.groundColour,
     skyIntensity: +(SUNNY_BASE.skyIntensity * SUNNY_EXPOSURE).toFixed(4)
   };
-  function scaleLinear(hex3, k) {
-    const lin3 = hexRgb(hex3).map((v) => srgbToLinear(v) * k), over = Math.max(1, ...lin3);
+  function scaleLinear(hex, k) {
+    const lin3 = hexRgb(hex).map((v) => srgbToLinear(v) * k), over = Math.max(1, ...lin3);
     return rgbHex(lin3.map((c2) => linearToSrgb(c2 / over)));
   }
   var MEDIAN_MEASURED_WALL = (() => {
@@ -2659,13 +441,13 @@
   // src/canalRecall/look/measuredWalls.ts
   var PERIOD_WALL_GAIN = 2;
   var PALE_L = 0.62;
-  function sunlitPeriodWall(hex3, gain = PERIOD_WALL_GAIN) {
-    const lit = scaleLinear(hex3, gain);
-    if (rgbToHsl(hexToRgb(hex3))[2] >= PALE_L) return lit;
+  function sunlitPeriodWall(hex, gain = PERIOD_WALL_GAIN) {
+    const lit = scaleLinear(hex, gain);
+    if (rgbToHsl(hexToRgb(hex))[2] >= PALE_L) return lit;
     const [h, s2, l] = rgbToHsl(hexToRgb(lit));
     return l <= CITY_BRICK_LIGHTNESS[1] ? lit : rgbToHex(hslToRgb([h, s2, CITY_BRICK_LIGHTNESS[1]]));
   }
-  var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex3) => sunlitPeriodWall(hex3)) : null]));
+  var sunlitLists = (lists) => Object.fromEntries(Object.entries(lists).map(([p, l]) => [p, l ? l.map((hex) => sunlitPeriodWall(hex)) : null]));
   var SUNLIT_PERIOD_WALL_LISTS = sunlitLists(MEASURED_PERIOD_WALL_LISTS);
 
   // src/canalRecall/genericFacades.ts
@@ -2693,7 +475,7 @@
       return [p[0] * ux - p[1] * uy, p[0] * uy + p[1] * ux, p[2]];
     }
     /** One triangle from local points, wound so its normal agrees with `hint` (local). Degenerate ones are dropped. */
-    tri(a, b, c2, ua, ub, uc, part, hint, hex3) {
+    tri(a, b, c2, ua, ub, uc, part, hint, hex) {
       let n = cross2(sub2(b, a), sub2(c2, a));
       const l = Math.hypot(n[0], n[1], n[2]);
       if (l < 1e-7) return;
@@ -2707,12 +489,12 @@
       }
       const w = this.dir([n[0] / l, n[1] / l, n[2] / l]);
       const t = { p: [this.world(a), this.world(B), this.world(C)], uv: [ua, UB, UC], part, n: w };
-      if (hex3) t.hex = hex3;
+      if (hex) t.hex = hex;
       this.out.push(t);
     }
-    quad(a, b, c2, d, ua, ub, uc, ud, part, hint, hex3) {
-      this.tri(a, b, c2, ua, ub, uc, part, hint, hex3);
-      this.tri(a, c2, d, ua, uc, ud, part, hint, hex3);
+    quad(a, b, c2, d, ua, ub, uc, ud, part, hint, hex) {
+      this.tri(a, b, c2, ua, ub, uc, part, hint, hex);
+      this.tri(a, c2, d, ua, uc, ud, part, hint, hex);
     }
     /** Texture coordinates for a roof face: courses run level, one cell per `cellM` up the slope. */
     slopeUv(p, n) {
@@ -2722,30 +504,30 @@
       return [(p[0] * ax + p[1] * ay) / cell, p[2] / h / cell];
     }
     /** A roof face triangle (tiles, slates) with automatic coordinates. */
-    slopeTri(a, b, c2, hint, part = "slope", hex3) {
+    slopeTri(a, b, c2, hint, part = "slope", hex) {
       let n = cross2(sub2(b, a), sub2(c2, a));
       if (dot2(n, hint) < 0) n = [-n[0], -n[1], -n[2]];
       const l = Math.hypot(n[0], n[1], n[2]) || 1;
       n = [n[0] / l, n[1] / l, n[2] / l];
-      this.tri(a, b, c2, this.slopeUv(a, n), this.slopeUv(b, n), this.slopeUv(c2, n), part, hint, hex3);
+      this.tri(a, b, c2, this.slopeUv(a, n), this.slopeUv(b, n), this.slopeUv(c2, n), part, hint, hex);
     }
     /** A convex planar polygon as a fan of slope triangles. */
-    slopePoly(pts, hint, part = "slope", hex3) {
-      for (let i = 1; i < pts.length - 1; i++) this.slopeTri(pts[0], pts[i], pts[i + 1], hint, part, hex3);
+    slopePoly(pts, hint, part = "slope", hex) {
+      for (let i = 1; i < pts.length - 1; i++) this.slopeTri(pts[0], pts[i], pts[i + 1], hint, part, hex);
     }
     /** A wall-coloured face (plain layer): coordinates in bays along `along` and storeys up. */
     wallUv(along, z) {
       return [along / this.dims.bayM, z / this.dims.storeyM];
     }
     /** A flat-colour polygon fan (trim, decal): no texture. */
-    flatPoly(pts, part, hint, hex3) {
-      for (let i = 1; i < pts.length - 1; i++) this.tri(pts[0], pts[i], pts[i + 1], [0, 0], [0, 0], [0, 0], part, hint, hex3);
+    flatPoly(pts, part, hint, hex) {
+      for (let i = 1; i < pts.length - 1; i++) this.tri(pts[0], pts[i], pts[i + 1], [0, 0], [0, 0], [0, 0], part, hint, hex);
     }
     /** An axis-aligned box in local coordinates, all six faces unless `open` names some (e.g. 'bottom'). */
-    box(u0, u1, v0, v1, z0, z1, part, hex3, open = []) {
+    box(u0, u1, v0, v1, z0, z1, part, hex, open = []) {
       const P2 = (u, v, z) => [u, v, z];
       const f7 = (name, a, b, c2, d, hint) => {
-        if (!open.includes(name)) this.quad(a, b, c2, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex3);
+        if (!open.includes(name)) this.quad(a, b, c2, d, [0, 0], [1, 0], [1, 1], [0, 1], part, hint, hex);
       };
       f7("bottom", P2(u0, v0, z0), P2(u1, v0, z0), P2(u1, v1, z0), P2(u0, v1, z0), [0, 0, -1]);
       f7("top", P2(u0, v0, z1), P2(u1, v0, z1), P2(u1, v1, z1), P2(u0, v1, z1), [0, 0, 1]);
@@ -2813,8 +595,8 @@
     if (f7.tube === "doors") for (const [d0, d1] of doors) b.box(d0 + L.tubeInsetM, d1 - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
     else b.box(a0 + L.tubeInsetM, end - L.tubeInsetM, o, to, tz0, tz1, L.tubeHex, true);
   }
-  function curtainPanel(b, c0, c1, o, z0, z1, hex3) {
-    b.panel(c0, c1, o, z0, z1, hex3);
+  function curtainPanel(b, c0, c1, o, z0, z1, hex) {
+    b.panel(c0, c1, o, z0, z1, hex);
     for (let a = c0 + 0.1; a < c1 - 0.06; a += 0.16) b.panel(a, a + 0.04, o + 3e-3, z0, z1, RED_LIGHT_LOOK.foldHex);
   }
 
@@ -3022,8 +804,8 @@
   function drawWindowFronts(s2, kit, L, W3, e) {
     const q2 = frontQuad(s2, L, e), z0 = kit.footZ ?? kit.z0 - 3, o = PLATE_O + WINDOW_FRONT_O;
     const sink = {
-      panel: (a0, a1, oo, z1, z2, hex3) => q2(a0, a1, z1, z2, oo, "trim", hex3),
-      box: (a0, a1, o0, o1, z1, z2, hex3) => frontBox(s2, L, e, a0, a1, o0, o1, z1, z2, "trim", hex3)
+      panel: (a0, a1, oo, z1, z2, hex) => q2(a0, a1, z1, z2, oo, "trim", hex),
+      box: (a0, a1, o0, o1, z1, z2, hex) => frontBox(s2, L, e, a0, a1, o0, o1, z1, z2, "trim", hex)
     };
     for (const w of kit.windowFronts ?? []) {
       const c0 = (w.a0 - 0.5) * W3, c1 = (w.a1 - 0.5) * W3;
@@ -3036,20 +818,20 @@
     const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z], z0 = kit.footZ ?? kit.z0 - 3, z1 = -0.02;
     for (const k of kit.cants ?? []) {
       const c0 = (k.a0 - 0.5) * W3, cp = (k.ap - 0.5) * W3, c1 = (k.a1 - 0.5) * W3, o = k.outM, b = PLATE_O - 0.02;
-      const face2 = (ca, oa, cb, ob) => {
+      const face = (ca, oa, cb, ob) => {
         const l = Math.hypot(cb - ca, ob - oa);
         if (l < 0.02) return;
         const nc = -(ob - oa) / l, no = (cb - ca) / l;
         s2.quad(P2(ca, oa, z0), P2(cb, ob, z0), P2(cb, ob, z1), P2(ca, oa, z1), s2.wallUv(0, z0), s2.wallUv(l, z0), s2.wallUv(l, z1), s2.wallUv(0, z1), "plate", [e * no, e * nc, 0]);
       };
-      face2(c0, b, cp, o);
-      face2(cp, o, c1, b);
+      face(c0, b, cp, o);
+      face(cp, o, c1, b);
       if (k.plates) {
         const q2 = frontQuad(s2, L, e);
         for (const [p0, p1] of k.plates) if (p1 - p0 > 2e-3) q2((p0 - 0.5) * W3, (p1 - 0.5) * W3, z0, z1, PLATE_O, "plate");
       }
       const atL = k.ap <= 1e-4, atR = k.ap >= 0.9999;
-      if (atL && !kit.joins?.left || atR && !kit.joins?.right) face2(atR ? cp : cp, atR ? o : b, atR ? cp : cp, atR ? b : o);
+      if (atL && !kit.joins?.left || atR && !kit.joins?.right) face(atR ? cp : cp, atR ? o : b, atR ? cp : cp, atR ? b : o);
       s2.tri(P2(c0, b, z1), P2(cp, o, z1), P2(c1, b, z1), [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], kit.roofHex ?? "#6b6560");
     }
   }
@@ -3076,20 +858,20 @@
   function drawRoundRaised(s2, kit, L, e, r, c0, c1, out, foot) {
     const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     const cc = (c0 + c1) / 2, rad = (c1 - c0) / 2, n = ROUND_RAISED_LOOK.segments, R = RAISED_LOOK, C = RAISED_CAP_LOOK;
-    const ring = (rr, z0, z1, part, hex3) => {
+    const ring = (rr, z0, z1, part, hex) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n, m = (a + b) / 2;
         const ca = cc + rr * Math.cos(a), oa = out + rr * Math.sin(a), cb = cc + rr * Math.cos(b), ob = out + rr * Math.sin(b);
         const ua = rr * a, ub = rr * b, uv = (u, z) => part === "plate" ? s2.wallUv(u, z) : [0, 0];
-        s2.quad(P2(cb, ob, z0), P2(ca, oa, z0), P2(ca, oa, z1), P2(cb, ob, z1), uv(ub, z0), uv(ua, z0), uv(ua, z1), uv(ub, z1), part, [e * Math.sin(m), e * Math.cos(m), 0], hex3);
+        s2.quad(P2(cb, ob, z0), P2(ca, oa, z0), P2(ca, oa, z1), P2(cb, ob, z1), uv(ub, z0), uv(ua, z0), uv(ua, z1), uv(ub, z1), part, [e * Math.sin(m), e * Math.cos(m), 0], hex);
       }
     };
-    const disc2 = (rr, z, part, up, hex3) => {
+    const disc2 = (rr, z, part, up, hex) => {
       for (let i = 0; i < n; i++) {
         const a = 2 * Math.PI * i / n, b = 2 * Math.PI * (i + 1) / n;
         const A = P2(cc + rr * Math.cos(a), out + rr * Math.sin(a), z), B = P2(cc + rr * Math.cos(b), out + rr * Math.sin(b), z), O = P2(cc, out, z);
-        if (up) s2.tri(O, A, B, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex3);
-        else s2.tri(O, B, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex3);
+        if (up) s2.tri(O, A, B, [0, 0], [0, 0], [0, 0], part, [0, 0, 1], hex);
+        else s2.tri(O, B, A, [0, 0], [0, 0], [0, 0], part, [0, 0, -1], hex);
       }
     };
     ring(rad, foot, r.riseM, "plate");
@@ -3113,13 +895,13 @@
       }
     }
   }
-  function frontBox(s2, L, e, c0, c1, o0, o1, z0, z1, part, hex3) {
+  function frontBox(s2, L, e, c0, c1, o0, o1, z0, z1, part, hex) {
     const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     const uv = (a, z) => part === "plate" ? s2.wallUv(a, z) : [0, 0];
-    s2.quad(P2(c0, o1, z0), P2(c1, o1, z0), P2(c1, o1, z1), P2(c0, o1, z1), uv(c0, z0), uv(c1, z0), uv(c1, z1), uv(c0, z1), part, [e, 0, 0], hex3);
-    s2.quad(P2(c0, o0, z1), P2(c0, o1, z1), P2(c1, o1, z1), P2(c1, o0, z1), uv(c0, o0), uv(c0, o1), uv(c1, o1), uv(c1, o0), part, [0, 0, 1], hex3);
-    s2.quad(P2(c0, o0, z0), P2(c1, o0, z0), P2(c1, o1, z0), P2(c0, o1, z0), uv(c0, o0), uv(c1, o0), uv(c1, o1), uv(c0, o1), part, [0, 0, -1], hex3);
-    for (const [c2, sg] of [[c0, -1], [c1, 1]]) s2.quad(P2(c2, o0, z0), P2(c2, o1, z0), P2(c2, o1, z1), P2(c2, o0, z1), uv(o0, z0), uv(o1, z0), uv(o1, z1), uv(o0, z1), part, [0, e * sg, 0], hex3);
+    s2.quad(P2(c0, o1, z0), P2(c1, o1, z0), P2(c1, o1, z1), P2(c0, o1, z1), uv(c0, z0), uv(c1, z0), uv(c1, z1), uv(c0, z1), part, [e, 0, 0], hex);
+    s2.quad(P2(c0, o0, z1), P2(c0, o1, z1), P2(c1, o1, z1), P2(c1, o0, z1), uv(c0, o0), uv(c0, o1), uv(c1, o1), uv(c1, o0), part, [0, 0, 1], hex);
+    s2.quad(P2(c0, o0, z0), P2(c1, o0, z0), P2(c1, o1, z0), P2(c0, o1, z0), uv(c0, o0), uv(c1, o0), uv(c1, o1), uv(c0, o1), part, [0, 0, -1], hex);
+    for (const [c2, sg] of [[c0, -1], [c1, 1]]) s2.quad(P2(c2, o0, z0), P2(c2, o1, z0), P2(c2, o1, z1), P2(c2, o0, z1), uv(o0, z0), uv(o1, z0), uv(o1, z1), uv(o0, z1), part, [0, e * sg, 0], hex);
   }
   function drawEntries(s2, kit, L, W3, e) {
     const E = ENTRY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), gz = kit.groundZ ?? kit.z0 - 3;
@@ -3254,7 +1036,7 @@
     const B = BALCONY_LOOK, wh = ERKER_LOOK.white, q2 = frontQuad(s2, L, e), top = kit.rows - (kit.attic || kit.ribbon ? 1 : 0);
     const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
     for (const b of kit.balconies ?? []) {
-      const c0 = (b.a0 - 0.5) * W3, c1 = (b.a1 - 0.5) * W3, d = PLATE_O + (b.depthM ?? B.depthM), hex3 = b.rail === "white" || b.rail === "solid" ? wh : B.dark;
+      const c0 = (b.a0 - 0.5) * W3, c1 = (b.a1 - 0.5) * W3, d = PLATE_O + (b.depthM ?? B.depthM), hex = b.rail === "white" || b.rail === "solid" ? wh : B.dark;
       const r0 = (b.from ?? 1) - 1, r1 = Math.min(kit.rows, b.storeys ? r0 + b.storeys : top);
       for (let r = r0; r < r1; r++) {
         const zf = kit.z0 + r * kit.storeyM, zr = zf + B.railM;
@@ -3263,20 +1045,20 @@
           frontBox(s2, L, e, c0, c1, d - 0.12, d, zf, zr, "trim", wh);
           continue;
         }
-        frontBox(s2, L, e, c0, c1, d - B.railBarM, d, zr - B.railBarM, zr, "trim", hex3);
-        q2(c0, c1, zf + 0.08, zf + 0.08 + B.railBarM, d - B.railBarM / 2, "trim", hex3);
+        frontBox(s2, L, e, c0, c1, d - B.railBarM, d, zr - B.railBarM, zr, "trim", hex);
+        q2(c0, c1, zf + 0.08, zf + 0.08 + B.railBarM, d - B.railBarM / 2, "trim", hex);
         const n = Math.max(2, Math.round((c1 - c0) / B.barGapM));
         for (let i = 0; i <= n; i++) {
           const x = c0 + (c1 - c0) * i / n, h = B.barM / 2;
-          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B.railBarM / 2, "trim", hex3);
+          q2(Math.max(c0, x - h), Math.min(c1, x + h), zf, zr, d - B.railBarM / 2, "trim", hex);
         }
         const m = Math.max(2, Math.round((d - PLATE_O) / B.barGapM));
         for (const [c2, sg] of [[c0, -1], [c1, 1]]) {
           const hint = [0, e * sg, 0];
-          s2.quad(P2(c2, PLATE_O, zr - B.railBarM), P2(c2, d, zr - B.railBarM), P2(c2, d, zr), P2(c2, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex3);
+          s2.quad(P2(c2, PLATE_O, zr - B.railBarM), P2(c2, d, zr - B.railBarM), P2(c2, d, zr), P2(c2, PLATE_O, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           for (let i = 0; i < m; i++) {
             const o = PLATE_O + (d - PLATE_O) * i / m, h = B.barM / 2;
-            s2.quad(P2(c2, o - h, zf), P2(c2, o + h, zf), P2(c2, o + h, zr), P2(c2, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex3);
+            s2.quad(P2(c2, o - h, zf), P2(c2, o + h, zf), P2(c2, o + h, zr), P2(c2, o - h, zr), [0, 0], [0, 0], [0, 0], [0, 0], "trim", hint, hex);
           }
         }
       }
@@ -3316,11 +1098,11 @@
   }
   function frontQuadAt(s2, L, e, o) {
     const q2 = frontQuad(s2, L, e);
-    return (c0, c1, z0, z1, oo, part, hex3) => q2(c0, c1, z0, z1, oo + o, part, hex3);
+    return (c0, c1, z0, z1, oo, part, hex) => q2(c0, c1, z0, z1, oo + o, part, hex);
   }
   function frontQuad(s2, L, e) {
     const P2 = (c2, o, z) => [e * (L / 2 + o), e * c2, z];
-    return (c0, c1, z0, z1, o, part, hex3, hint = [e, 0, 0]) => s2.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s2.wallUv(c0, z0) : [0, 0], part === "plate" ? s2.wallUv(c1, z0) : [0, 0], part === "plate" ? s2.wallUv(c1, z1) : [0, 0], part === "plate" ? s2.wallUv(c0, z1) : [0, 0], part, hint, hex3);
+    return (c0, c1, z0, z1, o, part, hex, hint = [e, 0, 0]) => s2.quad(P2(c0, o, z0), P2(c1, o, z0), P2(c1, o, z1), P2(c0, o, z1), part === "plate" ? s2.wallUv(c0, z0) : [0, 0], part === "plate" ? s2.wallUv(c1, z0) : [0, 0], part === "plate" ? s2.wallUv(c1, z1) : [0, 0], part === "plate" ? s2.wallUv(c0, z1) : [0, 0], part, hint, hex);
   }
   function light(q2, c0, c1, za, zb, bar) {
     const f7 = ERKER_LOOK.frameM, wh = ERKER_LOOK.white, zt = zb - (zb - za) * RHYTHM_LOOK.transom;
@@ -3483,11 +1265,11 @@
     } else if (C.pattern === "chequer") {
       const rows = Math.min(C.rows ?? Infinity, Math.floor(h / cm + 1e-6)), cols = Math.floor(W3 / cm + 1e-6);
       for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
-        const hex3 = (i + r) % 2 === 0 ? C.lightHex : C.darkHex;
-        if (!hex3) continue;
+        const hex = (i + r) % 2 === 0 ? C.lightHex : C.darkHex;
+        if (!hex) continue;
         const c0 = -W3 / 2 + i * cm, c1 = c0 + cm;
         if (spans.some(([x0, x1]) => c1 > x0 + 1e-6 && c0 < x1 - 1e-6)) continue;
-        q2(c0, c1, h - (r + 1) * cm, h - r * cm, o, "trim", hex3);
+        q2(c0, c1, h - (r + 1) * cm, h - r * cm, o, "trim", hex);
       }
     }
     if (!kit.eaves) frontBox(s2, L, e, -W3 / 2, W3 / 2, 0, PLATE_O + 0.04, h, h + K2.capM, "trim", wh);
@@ -3518,7 +1300,7 @@
     const hint = [e, 0, 0];
     const endOf = (side) => kit.sides?.[side] === "pier" ? PIER_LOOK.ribbonInsetM : kit.joins?.[side] ? 0 : Rl.endM;
     const cL = -W3 / 2 + endOf("left"), cR = W3 / 2 - endOf("right"), openL = endOf("left") === 0, openR = endOf("right") === 0;
-    const q2 = (c0, c1, z0q, z1q, o, part, hex3) => s2.quad(P2(c0, o, z0q), P2(c1, o, z0q), P2(c1, o, z1q), P2(c0, o, z1q), part === "plate" ? s2.wallUv(c0, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z1q) : [0, 0], part === "plate" ? s2.wallUv(c0, z1q) : [0, 0], part, hint, hex3);
+    const q2 = (c0, c1, z0q, z1q, o, part, hex) => s2.quad(P2(c0, o, z0q), P2(c1, o, z0q), P2(c1, o, z1q), P2(c0, o, z1q), part === "plate" ? s2.wallUv(c0, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z0q) : [0, 0], part === "plate" ? s2.wallUv(c1, z1q) : [0, 0], part === "plate" ? s2.wallUv(c0, z1q) : [0, 0], part, hint, hex);
     q2(-W3 / 2, W3 / 2, z0 + 0.05, -0.02, 0.09, "plate");
     if (cR - cL < 0.8) return;
     q2(cL, cR, za, zb, 0.1, "trim", ERKER_LOOK.glass);
@@ -3590,11 +1372,11 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function rectDecal(s2, f7, e, v0, v1, z0, z1, hex3, proud = PROUD) {
+  function rectDecal(s2, f7, e, v0, v1, z0, z1, hex, proud = PROUD) {
     const u = f7 + e * proud;
-    s2.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
+    s2.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function outlineBand(s2, prof, f7, e, bw, hex3, from = 0, to = Infinity) {
+  function outlineBand(s2, prof, f7, e, bw, hex, from = 0, to = Infinity) {
     const u = f7 + e * PROUD;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
@@ -3604,12 +1386,12 @@
       if (l < 1e-4) continue;
       const nx = dy / l, ny = -dx / l;
       const a = [u, x0, y0], b = [u, x1, y1], c2 = [u, x1 + nx * bw, Math.max(0, y1 + ny * bw)], d = [u, x0 + nx * bw, Math.max(0, y0 + ny * bw)];
-      s2.quad(a, b, c2, d, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
+      s2.quad(a, b, c2, d, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
-  function fanDecal(s2, f7, e, centre, rim, hex3, proud = PROUD_HI) {
+  function fanDecal(s2, f7, e, centre, rim, hex, proud = PROUD_HI) {
     const u = f7 + e * proud;
-    for (let i = 0; i < rim.length - 1; i++) s2.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
+    for (let i = 0; i < rim.length - 1; i++) s2.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
   function gableAccents(s2, g3) {
     const { shape, prof, f: f7, e, W: W3, trimHex } = g3, half = W3 / 2;
@@ -3654,17 +1436,17 @@
     }
     if (shape === "spout" && g3.shutters) spoutShutters(s2, prof, f7, e, half, top, trimHex, g3.shutterHex);
   }
-  function crown(s2, prof, f7, e, top, hex3, base) {
+  function crown(s2, prof, f7, e, top, hex, base) {
     const rim = prof.filter((p) => p[1] >= base - 1e-6);
     if (rim.length < 3 || top - base < 0.15) return;
-    fanDecal(s2, f7, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex3);
+    fanDecal(s2, f7, e, [(rim[0][0] + rim[rim.length - 1][0]) / 2, base], rim, hex);
   }
-  function speklagen(s2, prof, f7, e, top, hex3, at) {
+  function speklagen(s2, prof, f7, e, top, hex, at) {
     for (const t of at) {
       const y = top * t, a = profileSpan(prof, y), b = profileSpan(prof, y + 0.15);
       if (!a || !b) continue;
       const v0 = Math.max(a[0], b[0]) + 0.02, v1 = Math.min(a[1], b[1]) - 0.02;
-      if (v1 - v0 > 0.5) rectDecal(s2, f7, e, v0, v1, y, y + 0.15, hex3);
+      if (v1 - v0 > 0.5) rectDecal(s2, f7, e, v0, v1, y, y + 0.15, hex);
     }
   }
   function spoutShutters(s2, prof, f7, e, half, top, trimHex, shutterHex) {
@@ -3683,8 +1465,8 @@
     rectDecal(s2, f7, e, -W3 / 2, W3 / 2, top - h - 0.34, top - h - 0.06, trimHex);
     for (const side of [-1, 1]) rectDecal(s2, f7, e, side < 0 ? -W3 / 2 : W3 / 2 - 0.3, side < 0 ? -W3 / 2 + 0.3 : W3 / 2, -1.6, top - h - 0.06, trimHex);
   }
-  function vergeBoards(s2, f7, e, edges, hex3, bw = 0.22) {
-    for (const [a, b] of edges) outlineBand(s2, [a, b], f7, e, bw, hex3);
+  function vergeBoards(s2, f7, e, edges, hex, bw = 0.22) {
+    for (const [a, b] of edges) outlineBand(s2, [a, b], f7, e, bw, hex);
   }
 
   // src/canalRecall/terraceRows.ts
@@ -3898,16 +1680,16 @@
   var CHIMNEY_CAP_HEX = "#d9d3c7";
   function chimneyStack(s2, ch, f7, e, T, cap) {
     const hw = Math.max(0.2, ch.widthM / 2), uf = f7 - e * 0.12, ub = f7 - e * (0.12 + Math.max(0.45, ch.widthM * 0.8)), z0 = Math.max(0, T - cap - 0.4), z1 = ch.topM;
-    const box2 = (zb, zt, grow, hex3) => {
+    const box = (zb, zt, grow, hex) => {
       const a = uf + e * grow, b = ub - e * grow, w = hw + grow;
-      s2.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex3);
-      s2.quad([b, w, zb], [b, -w, zb], [b, -w, zt], [b, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex3);
-      s2.quad([b, -w, zb], [a, -w, zb], [a, -w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, -1, 0], hex3);
-      s2.quad([a, w, zb], [b, w, zb], [b, w, zt], [a, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 1, 0], hex3);
-      s2.quad([a, -w, zt], [a, w, zt], [b, w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex3);
+      s2.quad([a, -w, zb], [a, w, zb], [a, w, zt], [a, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [e, 0, 0], hex);
+      s2.quad([b, w, zb], [b, -w, zb], [b, -w, zt], [b, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [-e, 0, 0], hex);
+      s2.quad([b, -w, zb], [a, -w, zb], [a, -w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, -1, 0], hex);
+      s2.quad([a, w, zb], [b, w, zb], [b, w, zt], [a, w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 1, 0], hex);
+      s2.quad([a, -w, zt], [a, w, zt], [b, w, zt], [b, -w, zt], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
     };
-    box2(z0, z1 - 0.12, 0, CHIMNEY_HEX);
-    box2(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
+    box(z0, z1 - 0.12, 0, CHIMNEY_HEX);
+    box(z1 - 0.12, z1, 0.06, CHIMNEY_CAP_HEX);
   }
   function tracedLights(s2, lights, prof, f7, e, trimHex) {
     const fr = 0.07;
@@ -4006,15 +1788,15 @@
   var PROUD2 = 0.014;
   var PROUD_HI2 = 0.026;
   var GLASS = "#272c33";
-  function rect(s2, f7, e, v0, v1, z0, z1, hex3, proud = PROUD2) {
+  function rect(s2, f7, e, v0, v1, z0, z1, hex, proud = PROUD2) {
     const u = f7 + e * proud;
-    s2.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
+    s2.quad([u, v0, z0], [u, v1, z0], [u, v1, z1], [u, v0, z1], [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function fan(s2, f7, e, centre, rim, hex3) {
+  function fan(s2, f7, e, centre, rim, hex) {
     const u = f7 + e * PROUD_HI2;
-    for (let i = 0; i < rim.length - 1; i++) s2.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
+    for (let i = 0; i < rim.length - 1; i++) s2.tri([u, centre[0], centre[1]], [u, rim[i][0], rim[i][1]], [u, rim[i + 1][0], rim[i + 1][1]], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
   }
-  function edgeBand(s2, prof, f7, e, bw, foot, hex3) {
+  function edgeBand(s2, prof, f7, e, bw, foot, hex) {
     const u = f7 + e * PROUD2;
     for (let i = 0; i < prof.length - 1; i++) {
       const [x0, y0] = prof[i], [x1, y1] = prof[i + 1];
@@ -4023,7 +1805,7 @@
       if (l < 1e-4) continue;
       const nx = dy / l, ny = -dx / l;
       const a = [u, x0, y0], b = [u, x1, y1], c2 = [u, x1 + nx * bw, Math.max(0, y1 + ny * bw)], dd = [u, x0 + nx * bw, Math.max(0, y0 + ny * bw)];
-      s2.quad(a, b, c2, dd, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
+      s2.quad(a, b, c2, dd, [0, 0], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
   function spanAt(prof, y) {
@@ -4043,11 +1825,11 @@
     }
     return hi > lo ? [lo, hi] : null;
   }
-  function arch(s2, f7, e, hw, rise, z, hex3, proud, cx = 0) {
+  function arch(s2, f7, e, hw, rise, z, hex, proud, cx = 0) {
     const u = f7 + e * proud, n = 12;
     for (let i = 0; i < n; i++) {
       const a0 = Math.PI * i / n, a1 = Math.PI * (i + 1) / n;
-      s2.tri([u, cx, z], [u, cx + hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, cx + hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex3);
+      s2.tri([u, cx, z], [u, cx + hw * Math.cos(a0), z + rise * Math.sin(a0)], [u, cx + hw * Math.cos(a1), z + rise * Math.sin(a1)], [0, 0], [0, 0], [0, 0], "decal", [e, 0, 0], hex);
     }
   }
   var ROW_FINIAL = { w: 0.16, h: 0.38, capW: 0.26, capH: 0.16 };
@@ -4110,13 +1892,13 @@
     if (x.some((v) => !Number.isFinite(v)) || y.some((v) => !Number.isFinite(v))) return a;
     return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("");
   }
-  function shade(hex3, k) {
-    const n = parseInt(hex3.replace("#", "").slice(0, 6), 16);
-    if (!Number.isFinite(n)) return hex3;
+  function shade(hex, k) {
+    const n = parseInt(hex.replace("#", "").slice(0, 6), 16);
+    if (!Number.isFinite(n)) return hex;
     const ch = (sh) => Math.min(255, Math.round((n >> sh & 255) * k)).toString(16).padStart(2, "0");
     return `#${ch(16)}${ch(8)}${ch(0)}`;
   }
-  function prism(s2, pts, f7, e, proud, back, hex3) {
+  function prism(s2, pts, f7, e, proud, back, hex) {
     if (pts.length < 3) return;
     const uF = f7 + e * proud, uB = f7 - e * back;
     let cx = 0, cy = 0;
@@ -4126,7 +1908,7 @@
     }
     cx /= pts.length;
     cy /= pts.length;
-    s2.flatPoly(pts.map(([x, y]) => [uF, x, y]), "trim", [e, 0, 0], hex3);
+    s2.flatPoly(pts.map(([x, y]) => [uF, x, y]), "trim", [e, 0, 0], hex);
     for (let i = 0; i < pts.length; i++) {
       const [x0, y0] = pts[i], [x1, y1] = pts[(i + 1) % pts.length];
       const l = Math.hypot(x1 - x0, y1 - y0);
@@ -4136,16 +1918,16 @@
         nx = -nx;
         ny = -ny;
       }
-      s2.quad([uF, x0, y0], [uF, x1, y1], [uB, x1, y1], [uB, x0, y0], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, nx, ny], hex3);
+      s2.quad([uF, x0, y0], [uF, x1, y1], [uB, x1, y1], [uB, x0, y0], [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, nx, ny], hex);
     }
   }
   var ROW_STONE_HOOD = "#3f4a44";
   var STONE_SEG = 16;
   var disc = (cx, cy, r, n = STONE_SEG) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i / n * 2 * Math.PI), cy + r * Math.sin(i / n * 2 * Math.PI)]);
-  function volute(s2, f7, e, cx, cy, r, hex3, proud = ROW_STONE.volute) {
-    prism(s2, disc(cx, cy, r), f7, e, proud, 0.02, hex3);
-    prism(s2, disc(cx + r * 0.12, cy + r * 0.08, r * 0.58), f7, e, proud + 0.012, 0, shade(hex3, 0.8));
-    prism(s2, disc(cx + r * 0.2, cy + r * 0.12, r * 0.24, 10), f7, e, proud + 0.024, 0, hex3);
+  function volute(s2, f7, e, cx, cy, r, hex, proud = ROW_STONE.volute) {
+    prism(s2, disc(cx, cy, r), f7, e, proud, 0.02, hex);
+    prism(s2, disc(cx + r * 0.12, cy + r * 0.08, r * 0.58), f7, e, proud + 0.012, 0, shade(hex, 0.8));
+    prism(s2, disc(cx + r * 0.2, cy + r * 0.12, r * 0.24, 10), f7, e, proud + 0.024, 0, hex);
   }
   function copingRuns(prof, foot) {
     const runs = [];
@@ -4164,7 +1946,7 @@
     if (cur.length >= 2) runs.push(cur);
     return runs;
   }
-  function offsetRun(run, dist2) {
+  function offsetRun(run, dist) {
     const nrm = (a, b) => {
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
       return [(b[1] - a[1]) / l, -(b[0] - a[0]) / l];
@@ -4175,13 +1957,13 @@
       const ml = Math.hypot(m[0], m[1]);
       if (ml < 1e-6) m = n1 ?? n0;
       else m = [m[0] / ml, m[1] / ml];
-      const cos = n1 ? m[0] * n1[0] + m[1] * n1[1] : 1, k = dist2 / Math.max(1 / 3, cos);
+      const cos = n1 ? m[0] * n1[0] + m[1] * n1[1] : 1, k = dist / Math.max(1 / 3, cos);
       return [p[0] + m[0] * k, Math.max(0, p[1] + m[1] * k)];
     });
   }
-  function stoneBand(s2, run, f7, e, out, bw, proud, back, hex3) {
+  function stoneBand(s2, run, f7, e, out, bw, proud, back, hex) {
     const a = offsetRun(run, -out), b = offsetRun(run, bw);
-    for (let i = 0; i < run.length - 1; i++) prism(s2, [a[i], a[i + 1], b[i + 1], b[i]], f7, e, proud, back, hex3);
+    for (let i = 0; i < run.length - 1; i++) prism(s2, [a[i], a[i + 1], b[i + 1], b[i]], f7, e, proud, back, hex);
   }
   function edgeAt(prof, x) {
     let best = -Infinity;
@@ -4239,9 +2021,9 @@
       const capRim = prof.filter(([x, y]) => y >= tN - 1e-3 && Math.abs(x) <= neck + 1e-6);
       const lw = neck + S.capOver;
       if (st.hood) {
-        const hex3 = st.hood === "dark" ? ROW_STONE_HOOD : st.hood;
+        const hex = st.hood === "dark" ? ROW_STONE_HOOD : st.hood;
         const rim = offsetRun(capRim, -(S.overhang + 0.02));
-        if (rim.length >= 2) prism(s2, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f7, e, S.ledge + 0.02, S.back, hex3);
+        if (rim.length >= 2) prism(s2, [[0, tN], [rim[0][0], tN], ...rim, [rim[rim.length - 1][0], tN]], f7, e, S.ledge + 0.02, S.back, hex);
         prism(s2, [[-lw, tN - S.ledgeH], [lw, tN - S.ledgeH], [lw, tN], [-lw, tN]], f7, e, S.ledge + 0.04, S.back, tone2());
         prism(s2, [[-lw + 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH - 0.18], [lw - 0.05, tN - S.ledgeH], [-lw + 0.05, tN - S.ledgeH]], f7, e, S.ledge - 0.03, 0.02, tone2());
       } else {
@@ -4756,38 +2538,38 @@
   var ORNATE_STONE = "#e6e0d2";
   var HOIST_HEX = "#3b2f27";
   function rowDormerDress(s2, d, P2, n, b0, b1, zb, zt, ph, trim) {
-    const f7 = d.pf + 0.02, o = 0.1, box2 = (a0, a1, c0, c1, z0, z1, hex3 = trim) => {
-      s2.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex3);
-      s2.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex3);
-      for (const [c3, sg] of [[c0, -1], [c1, 1]]) s2.quad(P2(a0, c3, z0), P2(a1, c3, z0), P2(a1, c3, z1), P2(a0, c3, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex3);
+    const f7 = d.pf + 0.02, o = 0.1, box = (a0, a1, c0, c1, z0, z1, hex = trim) => {
+      s2.quad(P2(a1, c0, z0), P2(a1, c1, z0), P2(a1, c1, z1), P2(a1, c0, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", n, hex);
+      s2.quad(P2(a0, c0, z1), P2(a1, c0, z1), P2(a1, c1, z1), P2(a0, c1, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", [0, 0, 1], hex);
+      for (const [c3, sg] of [[c0, -1], [c1, 1]]) s2.quad(P2(a0, c3, z0), P2(a1, c3, z0), P2(a1, c3, z1), P2(a0, c3, z1), [0, 0], [0, 0], [0, 0], [0, 0], "trim", d.axis === "v" ? [sg, 0, 0] : [0, sg, 0], hex);
     };
     if (d.kind === "plain") {
-      box2(d.pf - 0.1, f7 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
+      box(d.pf - 0.1, f7 + o, b0 - 0.06, b1 + 0.06, zt - 0.06, zt + 0.12);
       if (d.hoist && d.kitHoist) {
-        box2(d.pf - 0.2, f7 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
-        box2(f7 + 0.72, f7 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
+        box(d.pf - 0.2, f7 + 0.9, d.c - 0.11, d.c + 0.11, zt - 0.3, zt - 0.08, HOIST_HEX);
+        box(f7 + 0.72, f7 + 0.86, d.c - 0.05, d.c + 0.05, zt - 0.65, zt - 0.3, HOIST_HEX);
       }
       return;
     }
     if (d.kind !== "pediment" && d.kind !== "ornate-pinnacle") return;
     if (d.kind === "ornate-pinnacle") {
       const S = ORNATE_STONE, c3 = d.c, half = (b1 - b0) / 2 + 0.16;
-      box2(d.pf - 0.1, f7 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
-      box2(d.pf - 0.1, f7 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
-      box2(d.pf - 0.1, f7 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
+      box(d.pf - 0.1, f7 + 0.07, b0 - 0.16, b0 + 0.04, zb, zt, S);
+      box(d.pf - 0.1, f7 + 0.07, b1 - 0.04, b1 + 0.16, zb, zt, S);
+      box(d.pf - 0.1, f7 + o, b0 - 0.2, b1 + 0.2, zt - 0.02, zt + 0.12, S);
       let z = zt + 0.12;
       for (const [k, hh] of [[1, 0.24], [0.72, 0.22], [0.46, 0.2]]) {
-        box2(d.pf - 0.1, f7 + 0.08, c3 - half * k, c3 + half * k, z, z + hh, S);
+        box(d.pf - 0.1, f7 + 0.08, c3 - half * k, c3 + half * k, z, z + hh, S);
         z += hh;
       }
-      box2(d.pf - 0.1, f7 + o, c3 - half * 0.56, c3 + half * 0.56, z, z + 0.08, S);
-      box2(d.pf - 0.06, f7 + 0.06, c3 - 0.08, c3 + 0.08, z + 0.08, z + 0.32, S);
-      box2(d.pf - 0.06, f7 + 0.07, c3 - 0.12, c3 + 0.12, z + 0.32, z + 0.38, S);
+      box(d.pf - 0.1, f7 + o, c3 - half * 0.56, c3 + half * 0.56, z, z + 0.08, S);
+      box(d.pf - 0.06, f7 + 0.06, c3 - 0.08, c3 + 0.08, z + 0.08, z + 0.32, S);
+      box(d.pf - 0.06, f7 + 0.07, c3 - 0.12, c3 + 0.12, z + 0.32, z + 0.38, S);
       return;
     }
-    box2(d.pf - 0.1, f7 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
-    box2(d.pf - 0.1, f7 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
-    box2(d.pf - 0.1, f7 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
+    box(d.pf - 0.1, f7 + 0.06, b0 - 0.1, b0 + 0.06, zb, zt);
+    box(d.pf - 0.1, f7 + 0.06, b1 - 0.06, b1 + 0.1, zb, zt);
+    box(d.pf - 0.1, f7 + o, b0 - 0.14, b1 + 0.14, zt - 0.02, zt + 0.1);
     const apex = zt + 0.1 + ph + 0.08, c2 = d.c;
     for (const [c0, c1] of [[b0 - 0.14, c2], [c2, b1 + 0.14]]) {
       const z0 = c0 < c2 ? zt + 0.1 : apex, z1 = c0 < c2 ? apex : zt + 0.1;
@@ -4803,7 +2585,7 @@
       beam(d.pf - 0.2, f7 + 0.9, c2 - 0.11, c2 + 0.11, apex - 0.5, apex - 0.28);
       beam(f7 + 0.72, f7 + 0.86, c2 - 0.05, c2 + 0.05, apex - 0.85, apex - 0.5);
     }
-    box2(d.pf - 0.05, f7 + o, c2 - 0.05, c2 + 0.05, apex + 0.08, apex + 0.38);
+    box(d.pf - 0.05, f7 + o, c2 - 0.05, c2 + 0.05, apex + 0.08, apex + 0.38);
   }
   function chimney(s2, plan, L, W3, R, surf) {
     if (plan.chimney === false || hash01(`${plan.seed}:chim`) >= 0.62) return;
@@ -4817,8 +2599,8 @@
     }
     s2.quad([c2[0][0], c2[0][1], top], [c2[1][0], c2[1][1], top], [c2[2][0], c2[2][1], top], [c2[3][0], c2[3][1], top], [0, 0], [1, 0], [1, 1], [0, 1], "slope", [0, 0, 1]);
   }
-  function fascia(s2, a, b, out, hex3, h = 0.16) {
-    s2.quad(a, b, [b[0], b[1], b[2] - h], [a[0], a[1], a[2] - h], [0, 0], [0, 0], [0, 0], [0, 0], "decal", out, hex3);
+  function fascia(s2, a, b, out, hex, h = 0.16) {
+    s2.quad(a, b, [b[0], b[1], b[2] - h], [a[0], a[1], a[2] - h], [0, 0], [0, 0], [0, 0], [0, 0], "decal", out, hex);
   }
   function buildMansard(s2, plan, L, W3, R) {
     const k = Math.min(1, W3 * 0.16), h1 = R * 0.88, trim = plan.trimHex ?? TRIM_WHITE;
@@ -4863,8 +2645,8 @@
     for (let i = 0; i < 4; i++) {
       if (sideOf(i) && open(sideOf(i))) continue;
       const j = (i + 1) % 4, out = [(ex[i][0] + ex[j][0]) / 2, (ex[i][1] + ex[j][1]) / 2, 0];
-      const part = plan.accents ? "trim" : "slope", hex3 = plan.accents ? trim : void 0;
-      s2.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex3);
+      const part = plan.accents ? "trim" : "slope", hex = plan.accents ? trim : void 0;
+      s2.quad([o[i][0], o[i][1], 0], [o[j][0], o[j][1], 0], [ex[j][0], ex[j][1], lip], [ex[i][0], ex[i][1], lip], [0, 0], [1, 0], [1, 0.25], [0, 0.25], part, [out[0] * 0.05, out[1] * 0.05, 1], hex);
       if (plan.accents) fascia(s2, [ex[i][0], ex[i][1], lip], [ex[j][0], ex[j][1], lip], [out[0], out[1], 0], trim, 0.26);
     }
     if (plan.buurtKit && kitDrawsFront(plan.buurtKit)) {
@@ -5152,7 +2934,7 @@
   }
   var sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
   var crossV = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-  function tri(out, a, b, c2, ua, ub, uc, layer, hex3, hint) {
+  function tri(out, a, b, c2, ua, ub, uc, layer, hex, hint) {
     let n = crossV(sub3(b, a), sub3(c2, a)), B = b, C = c2, UB = ub, UC = uc;
     if (n[0] * hint[0] + n[1] * hint[1] + n[2] * hint[2] < 0) {
       B = c2;
@@ -5163,7 +2945,7 @@
     }
     const l = Math.hypot(n[0], n[1], n[2]);
     if (l < 1e-9) return;
-    out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex: hex3, n: [n[0] / l, n[1] / l, n[2] / l] });
+    out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
   }
   function formTriangles(form, ring, toLocal2) {
     let pts = cleanRing(ring);
@@ -6733,9 +4515,9 @@
   });
   var KIT_FACTS = new Map(PUBLIC_FACTS.map((e) => [e[0], schoolFacts(e)]));
   var PANORAMA_BRICK = { from: 50, keep: 0.4, maxL: 55, minC: 6 };
-  function panoramaBrickHue(hex3) {
-    const [L, a, b] = rgbToLab(hexToRgb(hex3)), C = Math.hypot(a, b), h = Math.atan2(b, a) * 180 / Math.PI;
-    if (L >= PANORAMA_BRICK.maxL || C < PANORAMA_BRICK.minC || h <= PANORAMA_BRICK.from || h > 120) return hex3;
+  function panoramaBrickHue(hex) {
+    const [L, a, b] = rgbToLab(hexToRgb(hex)), C = Math.hypot(a, b), h = Math.atan2(b, a) * 180 / Math.PI;
+    if (L >= PANORAMA_BRICK.maxL || C < PANORAMA_BRICK.minC || h <= PANORAMA_BRICK.from || h > 120) return hex;
     const h2 = (PANORAMA_BRICK.from + (h - PANORAMA_BRICK.from) * PANORAMA_BRICK.keep) * Math.PI / 180;
     return rgbToHex(labToRgb([L, C * Math.cos(h2), C * Math.sin(h2)]));
   }
@@ -6804,17 +4586,17 @@
   }
   var WORSHIP_PITCHED_MIN_EAVES_M = 3;
   function worshipKit([id, kind, mode, eavesM, riseM, era], facts = KIT_FACTS.get(id)) {
-    const name = `Generic ${KIND_NAME[kind]} ${id}`, hex3 = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : WORSHIP_WALL[era];
+    const name = `Generic ${KIND_NAME[kind]} ${id}`, hex = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : WORSHIP_WALL[era];
     const hip = mode !== "h" && facts?.roofFits !== false ? pitchedHip(facts, eavesM, WORSHIP_PITCHED_MIN_EAVES_M) : null;
     const eaves = hip?.eavesM ?? eavesM, rise = hip?.riseM ?? riseM;
     const rows = mode === "b" ? [] : worshipWindows(eaves);
     const measured2 = rows.length ? null : measuredOpenings(eaves, era, facts, "#3a434c");
     const windows = rows.length ? { rows, glassHex: "#3a434c" } : measured2 ?? void 0;
     const roofHex = facts?.roofHex && (hip || mode === "h") ? facts.roofHex : void 0;
-    if (!hip && (mode === "b" || mode === "w" && !rows.length) && !measured2) return { name, wall: { plain: true, hex: hex3 }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
+    if (!hip && (mode === "b" || mode === "w" && !rows.length) && !measured2) return { name, wall: { plain: true, hex }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
     return {
       name,
-      wall: { plain: true, hex: hex3 },
+      wall: { plain: true, hex },
       tiers: [],
       stacks: [],
       roofs: [],
@@ -7531,14 +5313,14 @@
   }
   var SCHOOL_PITCHED_MIN_EAVES_M = 3;
   function cinemaKit(name, id, eavesM, era, facts) {
-    const hex3 = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : PUBLIC_WALL.c[era];
+    const hex = facts?.wallHex ? measuredWallDisplay(facts.wallHex) : PUBLIC_WALL.c[era];
     const hip = era !== "m" && facts?.roofFits !== false ? pitchedHip(facts, eavesM, 4) : null;
     const eaves = hip?.eavesM ?? eavesM, windows = measuredOpenings(eaves, era, facts, "#3a434c");
-    if (!hip && !windows) return { name, wall: { plain: true, hex: hex3 }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
+    if (!hip && !windows) return { name, wall: { plain: true, hex }, tiers: [], stacks: [], roofs: [], body: [id], trim: plainBodyTrim(era) };
     if (windows && era !== "m") windows.plinth = { z1: 0.6, hex: "#8c877d" };
     return {
       name,
-      wall: { plain: true, hex: hex3 },
+      wall: { plain: true, hex },
       tiers: [],
       stacks: [],
       roofs: [],
@@ -8143,7 +5925,7 @@
   var layerFor = (mat) => mat === "brick" ? "plain" : "flat";
   var TriSink = class {
     out = [];
-    tri(a, b, c2, ua, ub, uc, layer, hex3, hint) {
+    tri(a, b, c2, ua, ub, uc, layer, hex, hint) {
       let n = cross3(sub4(b, a), sub4(c2, a)), B = b, C = c2, UB = ub, UC = uc;
       if (dot3(n, hint) < 0) {
         B = c2;
@@ -8154,7 +5936,7 @@
       }
       const l = Math.hypot(n[0], n[1], n[2]);
       if (l < 1e-9) return;
-      this.out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex: hex3, n: [n[0] / l, n[1] / l, n[2] / l] });
+      this.out.push({ p: [a, B, C], uv: [ua, UB, UC], layer, hex, n: [n[0] / l, n[1] / l, n[2] / l] });
     }
   };
   function stage(sink, cx, cy, ang, shape, w0, w1, z0, z1, mat, hexOverride) {
@@ -8166,7 +5948,7 @@
       return [cx + Math.cos(a) * radius(w), cy + Math.sin(a) * radius(w), z];
     });
     const bottom = ring(w0, z0), top = w1 > 0 ? ring(w1, z1) : null, apex = [cx, cy, z1];
-    const layer = layerFor(mat), hex3 = hexOverride ?? MAT_HEX[mat];
+    const layer = layerFor(mat), hex = hexOverride ?? MAT_HEX[mat];
     let run = 0;
     for (let k = 0; k < n; k++) {
       const b0 = bottom[k], b1 = bottom[(k + 1) % n];
@@ -8176,11 +5958,11 @@
       const midA = ang + off + (k + 0.5) * 2 * Math.PI / n, hint = [Math.cos(midA), Math.sin(midA), 0.2];
       if (top) {
         const t0 = top[k], t1 = top[(k + 1) % n];
-        sink.tri(b0, b1, t1, [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, z1 / 3.1], layer, hex3, hint);
-        sink.tri(b0, t1, t0, [u0, z0 / 3.1], [u1, z1 / 3.1], [u0, z1 / 3.1], layer, hex3, hint);
-      } else sink.tri(b0, b1, apex, [u0, z0 / 3.1], [u1, z0 / 3.1], [(u0 + u1) / 2, z1 / 3.1], layer, hex3, hint);
+        sink.tri(b0, b1, t1, [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, z1 / 3.1], layer, hex, hint);
+        sink.tri(b0, t1, t0, [u0, z0 / 3.1], [u1, z1 / 3.1], [u0, z1 / 3.1], layer, hex, hint);
+      } else sink.tri(b0, b1, apex, [u0, z0 / 3.1], [u1, z0 / 3.1], [(u0 + u1) / 2, z1 / 3.1], layer, hex, hint);
     }
-    if (top) for (let k = 1; k < n - 1; k++) sink.tri(top[0], top[k], top[k + 1], [0, 0], [1, 0], [1, 1], "flat", hex3, [0, 0, 1]);
+    if (top) for (let k = 1; k < n - 1; k++) sink.tri(top[0], top[k], top[k + 1], [0, 0], [1, 0], [1, 1], "flat", hex, [0, 0, 1]);
   }
   function clocks(sink, cx, cy, ang, width, zc) {
     const r = Math.min(width * 0.3, 2.3);
@@ -8204,7 +5986,7 @@
   }
   function slab(sink, cx, cy, ang, w, l, z0, zLow, zHigh, high, mat, hexOverride) {
     const ax = Math.cos(ang), ay = Math.sin(ang), bx = -ay, by = ax, hx = Math.cos(high), hy = Math.sin(high);
-    const layer = layerFor(mat), hex3 = hexOverride ?? MAT_HEX[mat];
+    const layer = layerFor(mat), hex = hexOverride ?? MAT_HEX[mat];
     const pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx + ax * (i * w) / 2 + bx * (j * l) / 2, cy + ay * (i * w) / 2 + by * (j * l) / 2]);
     const reach = Math.abs(hx * ax + hy * ay) * (w / 2) + Math.abs(hx * bx + hy * by) * (l / 2);
     const zAt = (p) => zLow + (zHigh - zLow) * (((p[0] - cx) * hx + (p[1] - cy) * hy) / reach + 1) / 2;
@@ -8215,11 +5997,11 @@
       const u0 = run / 5, u1 = (run + side) / 5;
       run += side;
       const mx = (pts[k][0] + pts[k1][0]) / 2 - cx, my = (pts[k][1] + pts[k1][1]) / 2 - cy, hint = [mx, my, 0];
-      sink.tri(feet[k], feet[k1], tops[k1], [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, tops[k1][2] / 3.1], layer, hex3, hint);
-      sink.tri(feet[k], tops[k1], tops[k], [u0, z0 / 3.1], [u1, tops[k1][2] / 3.1], [u0, tops[k][2] / 3.1], layer, hex3, hint);
+      sink.tri(feet[k], feet[k1], tops[k1], [u0, z0 / 3.1], [u1, z0 / 3.1], [u1, tops[k1][2] / 3.1], layer, hex, hint);
+      sink.tri(feet[k], tops[k1], tops[k], [u0, z0 / 3.1], [u1, tops[k1][2] / 3.1], [u0, tops[k][2] / 3.1], layer, hex, hint);
     }
-    sink.tri(tops[0], tops[1], tops[2], [0, 0], [1, 0], [1, 1], "flat", hex3, [0, 0, 1]);
-    sink.tri(tops[0], tops[2], tops[3], [0, 0], [1, 0], [1, 1], "flat", hex3, [0, 0, 1]);
+    sink.tri(tops[0], tops[1], tops[2], [0, 0], [1, 0], [1, 1], "flat", hex, [0, 0, 1]);
+    sink.tri(tops[0], tops[2], tops[3], [0, 0], [1, 0], [1, 1], "flat", hex, [0, 0, 1]);
   }
   var CAP_PROFILES = {
     // A hemisphere in four steps: radius cos and height sin of 0, 30, 55, 75, 90 degrees.
@@ -8229,12 +6011,12 @@
   };
   function towerParts(sink, t, [cx, cy], ang, baseZ, gable) {
     const w = t.widthM, z0 = t.z0 ?? baseZ, shape = t.shape ?? "square", body = t.mat ?? "brick";
-    const hex3 = t.wallHex ?? (body === "brick" ? gable : void 0), capShape = t.capShape ?? "pyramid";
+    const hex = t.wallHex ?? (body === "brick" ? gable : void 0), capShape = t.capShape ?? "pyramid";
     if (capShape === "slant") {
-      slab(sink, cx, cy, ang, w, t.lenM ?? w, z0, t.z1, t.z1 + t.capM, (t.highBearingDeg ?? 0) * Math.PI / 180, body, hex3);
+      slab(sink, cx, cy, ang, w, t.lenM ?? w, z0, t.z1, t.z1 + t.capM, (t.highBearingDeg ?? 0) * Math.PI / 180, body, hex);
       return;
     }
-    stage(sink, cx, cy, ang, shape, w, w, z0, t.z1, body, hex3);
+    stage(sink, cx, cy, ang, shape, w, w, z0, t.z1, body, hex);
     if (shape === "square") stage(sink, cx, cy, ang, "square", w + 0.8, w + 0.8, t.z1 - 0.6, t.z1, "stone");
     if (capShape === "pyramid") stage(sink, cx, cy, ang, shape, t.capWidthM ?? w + 1.2, 0, t.z1, t.z1 + t.capM, t.cap, t.capHex);
     else {
@@ -8247,7 +6029,7 @@
     }
     if (t.finial !== false) stage(sink, cx, cy, ang, "octagon", 0.35, 0, t.z1 + t.capM, t.z1 + t.capM + 1.6, "gold");
   }
-  function cloisterDome(sink, rect4, z0, rise, inset, hex3) {
+  function cloisterDome(sink, rect4, z0, rise, inset, hex) {
     const { cx, cy, ux, uy } = rect4, vx = -uy, vy = ux;
     const ring = (d, z) => [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [cx + ux * i * (rect4.len / 2 - d) + vx * j * (rect4.wid / 2 - d), cy + uy * i * (rect4.len / 2 - d) + vy * j * (rect4.wid / 2 - d), z]);
     const steps = [0, 22, 45, 67, 90].map((deg) => deg * Math.PI / 180);
@@ -8259,13 +6041,13 @@
         const hint = [mx, my, Math.hypot(mx, my) * 0.3];
         const side = Math.hypot(lower[k1][0] - lower[k][0], lower[k1][1] - lower[k][1]);
         const v0 = (s2 - 1) * 1.6, v1 = s2 * 1.6;
-        sink.tri(lower[k], lower[k1], upper[k1], [0, v0], [side / 5, v0], [side / 5, v1], "slope", hex3, hint);
-        sink.tri(lower[k], upper[k1], upper[k], [0, v0], [side / 5, v1], [0, v1], "slope", hex3, hint);
+        sink.tri(lower[k], lower[k1], upper[k1], [0, v0], [side / 5, v0], [side / 5, v1], "slope", hex, hint);
+        sink.tri(lower[k], upper[k1], upper[k], [0, v0], [side / 5, v1], [0, v1], "slope", hex, hint);
       }
       lower = upper;
     }
-    sink.tri(lower[0], lower[1], lower[2], [0, 0], [1, 0], [1, 1], "slope", hex3, [0, 0, 1]);
-    sink.tri(lower[0], lower[2], lower[3], [0, 0], [1, 1], [0, 1], "slope", hex3, [0, 0, 1]);
+    sink.tri(lower[0], lower[1], lower[2], [0, 0], [1, 0], [1, 1], "slope", hex, [0, 0, 1]);
+    sink.tri(lower[0], lower[2], lower[3], [0, 0], [1, 1], [0, 1], "slope", hex, [0, 0, 1]);
   }
   var GLASS_HEX = "#2c333b";
   var OFF = { plinth: 0.04, frame: 0.07, glass: 0.1, tracery: 0.13 };
@@ -8283,10 +6065,10 @@
     const zb = z1 - 0.8 * w, shoulder = zb + 0.5 * (z1 - zb);
     return [[s0, z0], [s1, z0], [s1, zb], [s1 - 0.12 * w, shoulder], [mid, z1], [s0 + 0.12 * w, shoulder], [s0, zb]];
   }
-  function wallPolygon(sink, o, t, n, off, pts, hex3) {
+  function wallPolygon(sink, o, t, n, off, pts, hex) {
     const at = ([s2, z]) => [o[0] + t[0] * s2 + n[0] * off, o[1] + t[1] * s2 + n[1] * off, z];
     const hint = [n[0], n[1], 0];
-    for (let k = 1; k + 1 < pts.length; k++) sink.tri(at(pts[0]), at(pts[k]), at(pts[k + 1]), [0, 0], [1, 0], [1, 1], "flat", hex3, hint);
+    for (let k = 1; k + 1 < pts.length; k++) sink.tri(at(pts[0]), at(pts[k]), at(pts[k + 1]), [0, 0], [1, 0], [1, 1], "flat", hex, hint);
   }
   function opening(sink, o, t, n, s2, row, glass, frame, sash) {
     const head = row.head ?? "round", w = row.widthM;
@@ -8336,8 +6118,8 @@
   var CLADDING_ROW_M = { panels: 0.9, curtain: 3.3 };
   var CLADDING_LINE = { ribs: 0.08, boards: 0.06, louvres: 0.15, panels: 0.04, curtain: 0.1 };
   var CURTAIN_FRAME_HEX = "#c9cdd0";
-  function shadeHex(hex3, k) {
-    const v = parseInt(hex3.slice(1), 16), c2 = (x) => Math.max(0, Math.min(255, Math.round(x * k))).toString(16).padStart(2, "0");
+  function shadeHex(hex, k) {
+    const v = parseInt(hex.slice(1), 16), c2 = (x) => Math.max(0, Math.min(255, Math.round(x * k))).toString(16).padStart(2, "0");
     return `#${c2(v >> 16 & 255)}${c2(v >> 8 & 255)}${c2(v & 255)}`;
   }
   function claddingZones(z0, z1, gaps, pad = 0.15, min = 0.3) {
@@ -8350,7 +6132,7 @@
   }
   function claddingOnEdge(sink, e, z0, z1, c2) {
     if (e.len < 1 || z1 - z0 < 0.3) return;
-    const rect4 = (s02, s12, a, b, off, hex3) => wallPolygon(sink, e.o, e.t, e.n, off, [[s02, a], [s12, a], [s12, b], [s02, b]], hex3);
+    const rect4 = (s02, s12, a, b, off, hex) => wallPolygon(sink, e.o, e.t, e.n, off, [[s02, a], [s12, a], [s12, b], [s02, b]], hex);
     const pitch = c2.pitchM ?? CLADDING_PITCH[c2.kind], w = CLADDING_LINE[c2.kind], inset = 0.1, s0 = inset, s1 = e.len - inset;
     const line = c2.lineHex ?? (c2.kind === "curtain" ? CURTAIN_FRAME_HEX : c2.kind === "louvres" ? shadeHex(c2.hex, 0.45) : shadeHex(c2.hex, 0.78));
     rect4(0, e.len, z0, z1, OFF.plinth, c2.kind === "louvres" ? line : c2.hex);
@@ -8361,8 +6143,8 @@
         rect4(s2 - w / 2, s2 + w / 2, z0, z1, OFF.frame, line);
       }
     };
-    const horizontal = (step, hex3, wd, from = z0) => {
-      for (let z = from + step; z < z1 - wd / 2; z += step) rect4(s0, s1, z - wd / 2, z + wd / 2, OFF.frame, hex3);
+    const horizontal = (step, hex, wd, from = z0) => {
+      for (let z = from + step; z < z1 - wd / 2; z += step) rect4(s0, s1, z - wd / 2, z + wd / 2, OFF.frame, hex);
     };
     switch (c2.kind) {
       case "ribs":
@@ -8382,7 +6164,7 @@
         const row = c2.rowM ?? CLADDING_ROW_M.curtain, band = Math.max(w, c2.spandrelM ?? 0), bands = [[z0, z0 + w, line], [z1 - w, z1, line]];
         for (let z = z0 + row; z < z1 - band / 2 - w; z += row) bands.push([z - band / 2, z + band / 2, c2.spandrelHex ?? line]);
         bands.sort((a, b) => a[0] - b[0]);
-        for (const [a, b, hex3] of bands) rect4(0, e.len, a, b, OFF.frame, hex3);
+        for (const [a, b, hex] of bands) rect4(0, e.len, a, b, OFF.frame, hex);
         const n = Math.max(1, Math.round((s1 - s0) / pitch));
         for (let i = 0; i + 1 < bands.length; i++) {
           const a = bands[i][1], b = bands[i + 1][0];
@@ -8534,35 +6316,35 @@
       if (eaves < 4) continue;
       const plan = { kind: "pitched", gable: "plain", riseM: roof.riseM, dormers: false, material: "slate", tone: 0, seed: roof.id, chimney: false };
       const sink = sinkFor(roof.id);
-      const hex3 = MAT_HEX[roof.mat === "tile" ? "tile" : roof.mat === "lead" ? "lead" : "slate"];
+      const hex = MAT_HEX[roof.mat === "tile" ? "tile" : roof.mat === "lead" ? "lead" : "slate"];
       for (const t of roofTriangles(rect4, plan, eaves, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
         const slope = t.part === "slope";
-        sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex3 : MAT_HEX.stone, n: t.n });
+        sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : MAT_HEX.stone, n: t.n });
       }
     }
     for (const spec of kit.halls ?? []) {
       const part = parts.get(spec.id);
       if (!part) continue;
-      const sink = sinkFor(spec.id), hex3 = spec.roofHex ?? MAT_HEX[spec.mat === "tile" ? "tile" : spec.mat === "lead" ? "lead" : "slate"], gable = kit.wall?.hex ?? MAT_HEX.brick;
+      const sink = sinkFor(spec.id), hex = spec.roofHex ?? MAT_HEX[spec.mat === "tile" ? "tile" : spec.mat === "lead" ? "lead" : "slate"], gable = kit.wall?.hex ?? MAT_HEX.brick;
       const plan = { kind: "pitched", gable: "plain", riseM: spec.riseM, dormers: false, material: "slate", tone: 0, seed: spec.id, chimney: false };
       for (const rect4 of hallRects(part.ring, spec.widthM, toLocal(spec.anchor))) {
         for (const t of roofTriangles(rect4, plan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
           const slope = t.part === "slope";
-          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex3 : gable, n: t.n });
+          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : gable, n: t.n });
         }
       }
       if (spec.hip && spec.riseM > 0) {
         const tris = hipAround(part.ring, spec.eavesM, spec.riseM, spec.pitchDeg) ?? hipOverRect(part.ring, plan, spec.eavesM);
         for (const t of tris) {
           const slope = t.part === "slope";
-          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex3 : gable, n: t.n });
+          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : gable, n: t.n });
         }
       } else if (spec.fit) {
         const rect4 = fitRect(part.ring, 200);
         if (rect4 && rect4.coverage >= FIT_COVERAGE && rect4.maxDev <= FIT_MAX_DEV_M && spec.riseM > 0) {
           for (const t of roofTriangles(rect4, plan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
             const slope = t.part === "slope";
-            sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex3 : gable, n: t.n });
+            sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : gable, n: t.n });
           }
         }
       }
@@ -8570,13 +6352,13 @@
         const [cx, cy] = toLocal(wing.at), b = wing.bearingDeg * Math.PI / 180;
         const rect4 = { cx, cy, ux: Math.cos(b), uy: Math.sin(b), len: wing.lenM, wid: wing.widM, coverage: 1, maxDev: 0 };
         if (wing.roof === "dome") {
-          cloisterDome(sink, rect4, spec.eavesM, wing.riseM, wing.insetM ?? Math.min(wing.lenM, wing.widM) * 0.35, hex3);
+          cloisterDome(sink, rect4, spec.eavesM, wing.riseM, wing.insetM ?? Math.min(wing.lenM, wing.widM) * 0.35, hex);
           continue;
         }
         const wingPlan = { ...plan, kind: wing.roof === "hipped" ? "hipped" : "pitched", riseM: wing.riseM };
         for (const t of roofTriangles(rect4, wingPlan, spec.eavesM, { bayM: 5, storeyM: 3.1, cellM: 1.2 })) {
           const slope = t.part === "slope";
-          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex3 : gable, n: t.n });
+          sink.out.push({ p: t.p, uv: t.uv, layer: slope ? "slope" : "plain", hex: slope ? hex : gable, n: t.n });
         }
       }
       const axis = hallRects(part.ring, spec.widthM, toLocal(spec.anchor))[0], ang = axis ? Math.atan2(axis.uy, axis.ux) : 0;
@@ -8708,15 +6490,15 @@
       }
     }
     const vx = -uy, vy = ux;
-    const local2 = pts.map(([x, y]) => [(x - anchor[0]) * ux + (y - anchor[1]) * uy, (x - anchor[0]) * vx + (y - anchor[1]) * vy]);
-    const vMin = Math.min(...local2.map((p) => p[1])), vMax = Math.max(...local2.map((p) => p[1]));
+    const local = pts.map(([x, y]) => [(x - anchor[0]) * ux + (y - anchor[1]) * uy, (x - anchor[0]) * vx + (y - anchor[1]) * vy]);
+    const vMin = Math.min(...local.map((p) => p[1])), vMax = Math.max(...local.map((p) => p[1]));
     const out = [];
     for (let k = Math.floor(vMin / widthM); k * widthM < vMax; k++) {
       const v0 = Math.max(vMin, k * widthM), v1 = Math.min(vMax, (k + 1) * widthM), vc = (v0 + v1) / 2;
       if (v1 - v0 < widthM * 0.4) continue;
       const xs = [];
-      for (let i = 0; i < local2.length; i++) {
-        const [a, b] = [local2[i], local2[(i + 1) % local2.length]];
+      for (let i = 0; i < local.length; i++) {
+        const [a, b] = [local[i], local[(i + 1) % local.length]];
         if (a[1] > vc !== b[1] > vc) xs.push(a[0] + (vc - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
       }
       xs.sort((p, q2) => p - q2);
@@ -8732,16 +6514,16 @@
 
   // src/canalRecall/buildingRecipe/ironRailing.ts
   var BALUSTER = { shaftM: 0.045, bulbM: 0.08, bulbHM: 0.26, bulbAtK: 0.42, railHM: 0.06, railDM: 0.08, baseHM: 0.07, insetM: 0.04, ironBarM: 0.018, ironPitchM: 0.14, turnedPitchM: 0.16 };
-  function guardRun(box2, r, y, top, kind, guardM) {
+  function guardRun(box, r, y, top, kind, guardM) {
     const B = BALUSTER;
-    const rail3 = (ya, yb, w) => r.along === "x" ? box2(r.a - w / 2, r.c + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, ["back"]) : box2(r.at - w / 2, r.at + w / 2, ya, yb, r.a, r.c, ["back"]);
+    const rail3 = (ya, yb, w) => r.along === "x" ? box(r.a - w / 2, r.c + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, ["back"]) : box(r.at - w / 2, r.at + w / 2, ya, yb, r.a, r.c, ["back"]);
     rail3(top - B.railHM, top, B.railDM);
     rail3(y, y + B.baseHM, B.railDM * 0.8);
     const pitch = kind === "iron" ? B.ironPitchM : B.turnedPitchM, count = Math.max(1, Math.floor((r.c - r.a) / pitch));
     let balusters = 0;
     for (let k = 1; k < count; k++) {
       const t = r.a + (r.c - r.a) * k / count;
-      const post = (w, ya, yb, skip) => r.along === "x" ? box2(t - w / 2, t + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, skip) : box2(r.at - w / 2, r.at + w / 2, ya, yb, t - w / 2, t + w / 2, skip);
+      const post = (w, ya, yb, skip) => r.along === "x" ? box(t - w / 2, t + w / 2, ya, yb, r.at - w / 2, r.at + w / 2, skip) : box(r.at - w / 2, r.at + w / 2, ya, yb, t - w / 2, t + w / 2, skip);
       if (kind === "iron") post(B.ironBarM, y + B.baseHM, top - B.railHM, ["top", "bottom", "back"]);
       else {
         const span = guardM - B.railHM - B.baseHM, mid = y + B.baseHM + span * B.bulbAtK;
@@ -9360,11 +7142,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? STOOP_DOOR_DEFAULT : v === "1";
   }
-  var cached2;
+  var cached;
   function stoopDoorOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallStoopDoor === "boolean") return g3.__canalRecallStoopDoor;
-    return cached2 ??= stoopDoorEnabled(g3.location?.search ?? null, g3.process?.env?.STOOP_DOOR ?? null);
+    return cached ??= stoopDoorEnabled(g3.location?.search ?? null, g3.process?.env?.STOOP_DOOR ?? null);
   }
   var DOOR_STEP = {
     /** One riser at most this tall; a painted sill under it draws no step (the paint already has one). */
@@ -9535,11 +7317,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? SHUTTER_DOOR_CLEAR_DEFAULT : v === "1";
   }
-  var cached3;
+  var cached2;
   function shutterDoorClearOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallShutterDoorClear === "boolean") return g3.__canalRecallShutterDoorClear;
-    return cached3 ??= shutterDoorClearEnabled(g3.location?.search ?? null, g3.process?.env?.SHUTTER_DOOR_CLEAR ?? null);
+    return cached2 ??= shutterDoorClearEnabled(g3.location?.search ?? null, g3.process?.env?.SHUTTER_DOOR_CLEAR ?? null);
   }
 
   // src/canalRecall/wallBays.ts
@@ -9564,19 +7346,19 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
 
   // src/canalRecall/shopProps/flags.ts
   function flag(global, query, env) {
-    let cached11;
+    let cached10;
     return () => {
       const g3 = globalThis;
       if (typeof g3[global] === "boolean") return g3[global];
-      return cached11 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
+      return cached10 ??= query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "1";
     };
   }
   function flagDefaultOn(global, off, env) {
-    let cached11;
+    let cached10;
     return () => {
       const g3 = globalThis;
       if (typeof g3[global] === "boolean") return g3[global];
-      return cached11 ??= !off.test(g3.location?.search ?? "") && g3.process?.env?.[env] !== "0";
+      return cached10 ??= !off.test(g3.location?.search ?? "") && g3.process?.env?.[env] !== "0";
     };
   }
   var shopPassOn = flag("__canalRecallShopPass", /[?&]shopPass=1\b/, "SHOP_PASS");
@@ -9595,7 +7377,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   // src/canalRecall/retailR3.ts
   function flag2(param2, envName, global) {
     const re = new RegExp(`[?&]${param2}=([01])\\b`);
-    let cached11;
+    let cached10;
     const enabled = (search, env) => {
       const q2 = search ? re.exec(search)?.[1] : void 0;
       const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
@@ -9606,7 +7388,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
       on() {
         const g3 = globalThis;
         if (typeof g3[global] === "boolean") return g3[global];
-        return cached11 ??= enabled(g3.location?.search ?? null, g3.process?.env?.[envName] ?? null);
+        return cached10 ??= enabled(g3.location?.search ?? null, g3.process?.env?.[envName] ?? null);
       }
     };
   }
@@ -9623,11 +7405,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE3_DEFAULT : v === "1";
   }
-  var cached4;
+  var cached3;
   function retailIndie3On() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailIndie3 === "boolean") return g3.__canalRecallRetailIndie3;
-    return cached4 ??= retailIndie3Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE3 ?? null);
+    return cached3 ??= retailIndie3Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE3 ?? null);
   }
 
   // src/canalRecall/retailIndie2.ts
@@ -9637,11 +7419,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE2_DEFAULT : v === "1";
   }
-  var cached5;
+  var cached4;
   function retailIndie2On() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailIndie2 === "boolean") return g3.__canalRecallRetailIndie2;
-    return cached5 ??= retailIndie2Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE2 ?? null);
+    return cached4 ??= retailIndie2Enabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE2 ?? null);
   }
 
   // src/canalRecall/retailIndependents.ts
@@ -9732,11 +7514,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_INDIE_DEFAULT : v === "1";
   }
-  var cached6;
+  var cached5;
   function retailIndieOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailIndie === "boolean") return g3.__canalRecallRetailIndie;
-    return cached6 ??= retailIndieEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE ?? null);
+    return cached5 ??= retailIndieEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_INDIE ?? null);
   }
   var INDIE_ACCEPTED = /* @__PURE__ */ new Set(["takeaway", "boutique", "minimarket", "coffeeBar"]);
   var INDIE_R2 = /* @__PURE__ */ new Set(["eatery", "jeweller", "furnishing", "laundry", "fishmonger"]);
@@ -10110,8 +7892,8 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   }
   var PRODUCT = ["#d8452f", "#f2b92e", "#3f8f4a", "#2f6fb0", "#e8e2d2", "#c0392b", "#7cb342", "#ee7f2c", "#6a3d8f", "#f4f1ea"];
   var PASTEL = ["#f4c6d6", "#bcd8f0", "#f6f0e4", "#d6eccf", "#f2b5c4", "#ffffff", "#c9b8e8", "#4a8fd6", "#e8457a"];
-  function shade2(hex3, k) {
-    const n = parseInt(hex3.slice(1), 16);
+  function shade2(hex, k) {
+    const n = parseInt(hex.slice(1), 16);
     return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)))).map((v) => v.toString(16).padStart(2, "0")).join("");
   }
   function glassOver(p, lit) {
@@ -10165,11 +7947,11 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? RETAIL_REAL_DEFAULT : v === "1";
   }
-  var cached7;
+  var cached6;
   function retailRealOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallRetailReal === "boolean") return g3.__canalRecallRetailReal;
-    return cached7 ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
+    return cached6 ??= retailRealEnabled(g3.location?.search ?? null, g3.process?.env?.RETAIL_REAL ?? null);
   }
   var GOODS_BASE = 2;
   var TYPE_BASE = GOODS_BASE + GOODS_LAYERS;
@@ -10427,7 +8209,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   ]);
   var realAccepted = (t) => REAL_ACCEPTED.has(t) || indieDrawn(t);
   var LOOKS_REAL = Object.fromEntries(Object.entries(LOOKS_N).map(([k, v]) => [k, { ...v, ...TEMPLATE_REAL[k] }]));
-  var r2 = (looks, real, over = INDIE_R2_LOOKS) => ({ ...looks, ...Object.fromEntries(Object.entries(over).map(([k, { goods, face: face2, ...v }]) => [k, { ...looks[k], ...v, ...real ? { goods, face: face2 } : {} }])) });
+  var r2 = (looks, real, over = INDIE_R2_LOOKS) => ({ ...looks, ...Object.fromEntries(Object.entries(over).map(([k, { goods, face, ...v }]) => [k, { ...looks[k], ...v, ...real ? { goods, face } : {} }])) });
   var LOOKS_N_R2 = r2(LOOKS_N, false);
   var LOOKS_REAL_R2 = r2(LOOKS_REAL, true);
   var LOOKS_N_R3 = r2(LOOKS_N_R2, false, INDIE_R3_LOOKS);
@@ -10459,7 +8241,7 @@ void cityWindowGridBox(vec2 m, inout vec3 c, inout vec2 mk) {
   function glassStops(on = cityGlassEnabled()) {
     return on ? CITY_GLASS_STOPS : DARK_GLASS_STOPS;
   }
-  var rgb = (hex3) => [1, 3, 5].map((i) => parseInt(hex3.slice(i, i + 2), 16));
+  var rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
   var luma = (c2) => 0.2126 * c2[0] + 0.7152 * c2[1] + 0.0722 * c2[2];
   function glassAt(stops, t, lift) {
     const [a, b, c2] = stops.map(rgb);
@@ -10561,7 +8343,7 @@ vec3 cellDebugColour(float layer) {
   var WINDOW_SDF_FOOTPRINT = 1.25;
   var WINDOW_SDF_FADE_PX = [2.5, 5];
   var GLASS_STOPS = glassStops();
-  var hexV3 = (hex3) => v3([parseInt(hex3.slice(1, 3), 16), parseInt(hex3.slice(3, 5), 16), parseInt(hex3.slice(5, 7), 16)]);
+  var hexV3 = (hex) => v3([parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
   var WINDOW_RECESS = windowRecessOn();
   var WINDOW_SDF_GLSL = windowSdfGlsl(false);
   function windowSdfGlsl(glassView, recess = WINDOW_RECESS) {
@@ -10900,7 +8682,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     ["#1f2b45", 1],
     ["#d4b04a", 1]
   ];
-  var REAL_DOOR_SWATCHES = DOOR_BINS.flatMap(([hex3, n]) => Array.from({ length: n }, () => hex3));
+  var REAL_DOOR_SWATCHES = DOOR_BINS.flatMap(([hex, n]) => Array.from({ length: n }, () => hex));
 
   // src/canalRecall/industrial/office-fronts.json
   var office_fronts_default = { licence: "read by eye from Gemeente Amsterdam panoramas, CC BY 4.0", fronts: { "0305100000000382": "Op", "0305100000002126": "Ob", "0305100000003800": "Op", "0358100003281587": "Gb", "0358100003297098": "Op", "0358100003301986": "Gb", "0358100004046754": "Ab", "0358100004046756": "Ab", "0358100004046757": "Ab", "0358100004967967": "Mb", "0358100005008182": "Gr", "0358100005008184": "Nr", "0358100005273929": "Mp", "0358100005275482": "Mp", "0358100011548825": "Op", "0358100017745006": "Ab", "0358100019048747": "Ab", "0358100019048750": "Dp", "0358100019050859": "Ap", "0358100019093508": "Mb", "0358100019101883": "Bb", "0358100019107402": "Gb", "0358100019107582": "Ab", "0358100019107792": "Mb", "0358100019116657": "Bp", "0358100019116669": "Yp", "0358100019521645": "Mb", "0358100019521654": "Rc", "0358100019521667": "Dp", "0358100019698658": "Gc", "0358100019714844": "Ap", "0358100019819394": "Qb", "0358100019820486": "Bb", "0358100019820489": "Gc", "0358100019820492": "Mb", "0358100020181248": "Gp", "0358100020606334": "Gb", "0358100020606526": "Wb", "0358100020608956": "Br", "0358100020609297": "Gb", "0358100020609502": "Wb", "0358100020867782": "Gb", "0358100020868097": "Wc", "0358100020868124": "Gb", "0358100020868263": "Gc", "0358100020880265": "Qb", "0358100020881268": "Ab", "0358100020881322": "Gb", "0358100020881331": "Mb", "0358100020982630": "Ob", "0358100021083703": "Nb", "0358100021084962": "Sb", "0358100021086127": "Yb", "0358100021086322": "Wb", "0358100021086592": "Wb", "0358100021109355": "Ab", "0358100021110949": "Ob", "0358100021111149": "Gb", "0358100021111162": "Gb", "0358100021162693": "Mb", "0358100021162744": "Gb", "0358100021163302": "Gb", "0358100021163938": "Gb", "0358100021166235": "Ac", "0358100021166553": "Br", "0358100021166998": "Wc", "0358100021167703": "Sb", "0358100021167725": "Gb", "0358100021168105": "Nb", "0358100021168460": "Rc", "0358100021168993": "Gb", "0358100021174002": "Gc", "0358100021174011": "Cp", "0358100021174090": "Ap", "0358100021176502": "Gc", "0358100021177005": "Gc", "0358100021235200": "Nb", "0358100021236066": "Gc", "0358100021236100": "Mb", "0358100021237129": "Ob", "0358100021470696": "Bc", "0358100021470829": "Mb", "0358100021470975": "Wb", "0358100021474895": "Nb", "0358100021500700": "Gb", "0358100021539242": "Gb", "0358100021539704": "Kr", "0358100021542413": "Bb", "0358100021546514": "Mp", "0358100021546835": "Op", "0358100021547306": "Gb", "0358100021547330": "Gb", "0358100021548257": "Mb", "0358100021552481": "Bb", "0358100021552733": "Nb", "0358100021553117": "Mb", "0358100021555986": "Wb", "0358100021555995": "Gc", "0358100021557888": "Mb", "0358100021558101": "Mb", "0358100021558155": "Mb", "0358100021558575": "Wb", "0358100021558623": "Wb", "0358100021560351": "Gc", "0358100021560846": "Sb", "0358100021562571": "Mb", "0358100021568815": "Gb", "0358100021569103": "Wc", "0358100021569739": "Wb", "0358100021570669": "Mb", "0358100021571005": "Mc", "0358100021571023": "Ab", "0358100021571197": "Gc", "0358100021571611": "Mb", "0358100021571650": "Ab", "0358100021571731": "Oc", "0358100021607772": "Yp", "0358100021616677": "Gc", "0358100021616680": "Gc", "0358100021701918": "Gb", "0358100021802104": "Wb", "0358100022019632": "Gb", "0358100022206862": "Sb", "0358100022226102": "Wb", "0358100022238879": "Gc", "0358100022251379": "Ab", "0358100022265610": "Mb", "0358100022265735": "Wr", "0358100022278286": "Wc", "0358100022279853": "Ab", "0358100025679875": "Gb", "0358100025680309": "Gb", "0358100027370805": "Gb", "0358100027370810": "Gb", "0358100028203261": "Gc", "0358100028203291": "Np", "0358100028203624": "Ub", "0358100028203854": "Mb", "0358100028203864": "Mb", "0358100028203944": "Op", "0358100028204011": "Sb", "0358100028204233": "Mb", "0358100028206056": "Cb", "0358100028206125": "Cb", "0362100000000721": "Gb", "0362100000000724": "Gc", "0362100000006202": "Nb", "0362100000007785": "Wb", "0362100000008144": "Bb", "0362100000054296": "Wb", "0362100000061985": "Ab", "0362100000373815": "Gr", "0362100000377577": "Dp", "0362100000639064": "Cb", "0362100000663908": "Cb", "0362100000759792": "Gb", "0362100000804893": "Gc", "0362100000804993": "Gr", "0362100000850952": "Ob", "0362100001053894": "Kp", "0362100001053895": "Gc", "0362100001053898": "Cb", "0362100001053917": "Or", "0362100001053950": "Gc", "0362100001053956": "Cr", "0362100001053973": "Gp", "0362100001053991": "Op", "0362100001053992": "Cr", "0362100001053993": "Gc", "0362100001053994": "Or", "0362100001053995": "Op", "0362100001054016": "Mb", "0362100001054031": "Wb", "0362100001054053": "Gr", "0362100001054078": "Yp", "0362100001054105": "Br", "0362100001054109": "Cb", "0362100001054133": "Sb", "0362100001054135": "Cp", "0362100001054137": "Dr", "0362100001054139": "Wr", "0362100001054142": "Yr", "0362100001054143": "Ar", "0362100001054146": "Gb", "0362100001054147": "Dr", "0362100001054148": "Mp", "0362100001054150": "Ab", "0362100001054164": "Ac", "0362100001054181": "Wc", "0362100001054221": "Cr", "0362100001054251": "Wr", "0362100001054266": "Ac", "0362100001054278": "Bb", "0362100001054279": "Gc", "0362100001054326": "Kp", "0362100001054417": "Wp", "0362100001054418": "Rp", "0362100001054421": "Or", "0362100001054422": "Op", "0362100001054457": "Op", "0362100001054458": "Gp", "0362100001054473": "Yb", "0362100001054480": "Cb", "0362100001054495": "Qr", "0362100001054513": "Ab", "0362100001054517": "Wr", "0362100001054632": "Mb", "0362100001054685": "Nb", "0362100001054931": "Or", "0362100001054932": "Ap", "0362100001054935": "Gb", "0362100001055118": "Ap", "0362100001055564": "Gb", "0362100001055698": "Gc", "0362100001055699": "Bb", "0362100001055700": "Bp", "0362100001055701": "Bp", "0362100001055704": "Gb", "0362100001055705": "Op", "0362100001055706": "Wb", "0362100001055710": "Bp", "0362100001055711": "Bp", "0362100001055713": "Wb", "0362100001055714": "Gb", "0362100001055848": "Mr", "0362100001055852": "Yp", "0362100001055854": "Ab", "0362100001055855": "Mb", "0362100001055856": "Wr", "0362100001055857": "Ar", "0362100001055858": "Bb", "0362100001055861": "Mb", "0362100001055863": "Gb", "0362100001055865": "Ac", "0362100001055867": "Ab", "0362100001055868": "Dc", "0362100001055869": "Mr", "0362100001055870": "Sb", "0362100001055872": "Or", "0362100001055873": "Gb", "0362100001055874": "Cb", "0362100001055875": "Qb", "0362100001055954": "Or", "0362100001055955": "Cb", "0362100001055956": "Mb", "0362100001055958": "Ab", "0362100001055959": "Ab", "0362100001055960": "Ab", "0362100001055961": "Ur", "0362100001055963": "Wr", "0362100001055965": "Gr", "0362100001055968": "Gr", "0362100001055969": "Kr", "0362100001055974": "Gb", "0362100001055977": "Br", "0362100001056038": "Wp", "0362100001056042": "Bp", "0362100001056044": "Wp", "0362100001056045": "Wr", "0362100001056051": "Mb", "0362100001056339": "Cr", "0362100001056730": "Dp", "0362100001057160": "Wr", "0362100001057248": "Kp", "0362100001057631": "Op", "0362100001058589": "Bb", "0362100001058981": "Ab", "0362100001058998": "Dp", "0362100001058999": "Cb", "0362100001059015": "Bp", "0362100001059379": "Bp", "0362100001059681": "Bp", "0362100001059765": "Dp", "0362100001060030": "Gr", "0362100001060230": "Cr", "0362100001060231": "Mr", "0362100001060235": "Mr", "0362100001060256": "Cb", "0362100001060416": "Mp", "0362100001060535": "Cr", "0362100001060548": "Kr", "0362100001060573": "Ac", "0362100001060643": "Bp", "0362100001060831": "Mb", "0362100001061151": "Wb", "0362100001061697": "Gc", "0362100001062490": "Ap", "0362100001062500": "Gb", "0362100001062912": "Gb", "0362100001062913": "Ab", "0362100001062914": "Gp", "0362100001063449": "Ap", "0362100001066994": "Yb", "0362100001066995": "Bp", "0362100001066996": "Bp", "0362100001066997": "Bp", "0362100001066998": "Bp", "0362100001066999": "Bp", "0362100001067000": "Bp", "0362100001067001": "Ab", "0362100001067002": "Bp", "0362100001067005": "Bp", "0362100001067006": "Bc", "0362100001067010": "Bb", "0362100001067011": "Bp", "0362100001067013": "Bb", "0362100001067557": "Mp", "0362100001067883": "Rb", "0362100001068167": "Mp", "0362100001068170": "Ab", "0362100001068173": "Ab", "0362100001068179": "Sb", "0362100001068180": "Wb", "0362100001068357": "Cb", "0362100001068358": "Cb", "0362100001068365": "Ac", "0362100001068445": "Ab", "0362100001068447": "Ar", "0362100001074478": "Cb", "0362100001077850": "Gc", "0362100001085134": "Or", "0362100001086554": "Dp", "0362100001090054": "Or", "0362100001091037": "Cp", "0362100001091148": "Mr", "0362100001091599": "Kr", "0362100001091608": "Gb", "0362100001092178": "Ob", "0362100001093672": "Cb", "0362100001093673": "Mr", "0362100001094789": "Br", "0362100001094987": "Bp", "0362100001096188": "Op", "0362100001096575": "Nb", "0362100001096595": "Wc", "0362100001096599": "Wp", "0362100001097723": "Mb", "0362100001097766": "Wb", "0362100001097909": "Ab", "0362100001104659": "Gr", "0362100001105700": "Mr", "0362100001107766": "Or", "0362100001108617": "Bb", "0362100001108685": "Op", "0362100001108790": "Ap", "0362100001109063": "Cb", "0362100001109074": "Wr", "0362100001109206": "Gr", "0362100001109415": "Wr", "0362100001109419": "Yb", "0362100001109767": "Rr", "0362100001110222": "Mb", "0362100001110448": "Or", "0362100001111444": "Cp", "0362100001111447": "Ab", "0362100001111641": "Gb", "0362100001111642": "Gc", "0362100001112163": "Gb", "0362100001112242": "Sb", "0362100003301163": "Dp", "0362100004968527": "Dp", "0362100005440618": "Wc", "0362100011521330": "Br", "0362100100084377": "Mb", "0362100100085410": "Dp", "0362100100085417": "Gr", "0362100100085427": "Mb", "0362100100085532": "Op", "0362100100086935": "Gb", "0362100100089621": "Gr", "0362100100089649": "Yp", "0362100100091476": "Mp", "0362100100091987": "Ar", "0362100100092120": "Wc", "0362100100092189": "Wb", "0362100100092212": "Wr", "0363100012061255": "Yr", "0363100012061378": "Mp", "0363100012061388": "Mr", "0363100012061502": "Ub", "0363100012061527": "Mr", "0363100012061552": "Sb", "0363100012061649": "Ab", "0363100012061663": "Bp", "0363100012061826": "Sr", "0363100012061883": "Wb", "0363100012061888": "Gb", "0363100012061935": "Ar", "0363100012061982": "Gb", "0363100012061995": "Mb", "0363100012062051": "Wp", "0363100012062089": "Gc", "0363100012062163": "Ab", "0363100012062226": "Gb", "0363100012062282": "Gr", "0363100012062322": "Ab", "0363100012062335": "Gp", "0363100012062351": "Bb", "0363100012062368": "Wr", "0363100012062420": "Wr", "0363100012062436": "Ub", "0363100012062472": "Gb", "0363100012062545": "Ab", "0363100012062637": "Mr", "0363100012062651": "Cp", "0363100012062701": "Mp", "0363100012062709": "Gr", "0363100012062731": "Db", "0363100012062850": "Sb", "0363100012062859": "Ab", "0363100012062885": "Wr", "0363100012062940": "Yp", "0363100012062975": "Mb", "0363100012063002": "Wp", "0363100012063048": "Wr", "0363100012063071": "Gr", "0363100012063141": "Wr", "0363100012063142": "Gb", "0363100012063171": "Gc", "0363100012063365": "Bb", "0363100012063575": "Bp", "0363100012063596": "Wb", "0363100012063819": "Mp", "0363100012063821": "Ar", "0363100012063912": "Gc", "0363100012063936": "Mb", "0363100012064103": "Ac", "0363100012064106": "Yb", "0363100012064117": "Ub", "0363100012064144": "Qb", "0363100012064351": "Gb", "0363100012064374": "Op", "0363100012064533": "Ar", "0363100012064694": "Ac", "0363100012064728": "Wb", "0363100012065053": "Gr", "0363100012065155": "Sc", "0363100012065310": "Gb", "0363100012065396": "Ab", "0363100012065438": "Wp", "0363100012065461": "Wb", "0363100012065606": "Wc", "0363100012065609": "Dr", "0363100012065615": "Db", "0363100012065644": "Cr", "0363100012065737": "Gc", "0363100012065832": "Mr", "0363100012065903": "Op", "0363100012066023": "Gr", "0363100012066028": "Mr", "0363100012066208": "Ab", "0363100012066324": "Gr", "0363100012066336": "Mb", "0363100012066405": "Gb", "0363100012066417": "Or", "0363100012066418": "Gr", "0363100012066435": "Gb", "0363100012066438": "Wb", "0363100012066498": "Yp", "0363100012066516": "Ab", "0363100012066550": "Br", "0363100012066618": "Cr", "0363100012066653": "Or", "0363100012066654": "Gb", "0363100012066661": "Wb", "0363100012066691": "Cp", "0363100012066792": "Op", "0363100012066793": "Mb", "0363100012066848": "Rr", "0363100012066850": "Cc", "0363100012066885": "Bp", "0363100012066929": "Mr", "0363100012067060": "Gc", "0363100012067065": "Gb", "0363100012067071": "Gc", "0363100012067107": "Gr", "0363100012067118": "Ac", "0363100012067120": "Mb", "0363100012067126": "Gb", "0363100012067229": "Gr", "0363100012067338": "Wp", "0363100012067480": "Gp", "0363100012067553": "Sp", "0363100012067618": "Ab", "0363100012067741": "Wc", "0363100012067781": "Bp", "0363100012067827": "Ab", "0363100012067917": "Wr", "0363100012067922": "Ob", "0363100012067931": "Nb", "0363100012068078": "Ar", "0363100012068092": "Gr", "0363100012068127": "Wr", "0363100012068139": "Mr", "0363100012068167": "Gb", "0363100012068277": "Sb", "0363100012068345": "Bp", "0363100012068388": "Sp", "0363100012068390": "Mb", "0363100012068503": "Gb", "0363100012068587": "Gb", "0363100012068604": "Gb", "0363100012068606": "Wp", "0363100012068778": "Wr", "0363100012068830": "Dp", "0363100012068882": "Nb", "0363100012068892": "Mr", "0363100012068941": "Wb", "0363100012069001": "Gr", "0363100012069047": "Mb", "0363100012069077": "Mp", "0363100012069120": "Ab", "0363100012069153": "Mp", "0363100012069266": "Gr", "0363100012069493": "Sr", "0363100012069524": "Ap", "0363100012069525": "Gb", "0363100012069538": "Dp", "0363100012069545": "Wb", "0363100012069575": "Gb", "0363100012069797": "Mb", "0363100012069868": "Ac", "0363100012069881": "Mb", "0363100012069899": "Ar", "0363100012069908": "Mb", "0363100012069949": "Ab", "0363100012069973": "Ab", "0363100012069982": "Ab", "0363100012069994": "Bp", "0363100012070082": "Mb", "0363100012070234": "Wr", "0363100012070306": "Wp", "0363100012070311": "Gr", "0363100012070336": "Kc", "0363100012070339": "Wb", "0363100012070373": "Gb", "0363100012070534": "Gb", "0363100012070617": "Wp", "0363100012070628": "Mb", "0363100012070824": "Ar", "0363100012070832": "Bp", "0363100012071041": "Mr", "0363100012071046": "Wp", "0363100012071094": "Ub", "0363100012071115": "Nb", "0363100012071226": "Gb", "0363100012071227": "Gb", "0363100012071274": "Gb", "0363100012071396": "Mr", "0363100012071407": "Mr", "0363100012071467": "Gb", "0363100012071488": "Bp", "0363100012071534": "Gb", "0363100012071645": "Nr", "0363100012071663": "Gp", "0363100012071891": "Wr", "0363100012072045": "Wb", "0363100012072049": "Wb", "0363100012072066": "Mr", "0363100012072084": "Op", "0363100012072222": "Gb", "0363100012072226": "Gb", "0363100012072308": "Wb", "0363100012072326": "Rp", "0363100012072422": "Wp", "0363100012072518": "Yp", "0363100012072597": "Gp", "0363100012072639": "Wb", "0363100012072683": "Sr", "0363100012072709": "Gb", "0363100012072775": "Gb", "0363100012072823": "Mr", "0363100012072828": "Gc", "0363100012072873": "Mr", "0363100012072889": "Nb", "0363100012073014": "Ab", "0363100012073016": "Gb", "0363100012073130": "Wb", "0363100012073137": "Mb", "0363100012073199": "Yp", "0363100012073212": "Wr", "0363100012073268": "Ob", "0363100012073337": "Yb", "0363100012073552": "Gb", "0363100012073653": "Wb", "0363100012073732": "Gb", "0363100012073817": "Wb", "0363100012073884": "Mp", "0363100012074056": "Gc", "0363100012074057": "Ac", "0363100012074104": "Mb", "0363100012074223": "Sb", "0363100012074248": "Ar", "0363100012074317": "Gc", "0363100012074396": "Kb", "0363100012074456": "Wr", "0363100012074535": "Yp", "0363100012074571": "Ub", "0363100012074689": "Mp", "0363100012074724": "Wb", "0363100012074745": "Dr", "0363100012074757": "Dr", "0363100012074774": "Gp", "0363100012074914": "Or", "0363100012074942": "Cr", "0363100012075004": "Or", "0363100012075020": "Ab", "0363100012075036": "Ac", "0363100012075154": "Gb", "0363100012075163": "Mr", "0363100012075346": "Wr", "0363100012075401": "Mb", "0363100012075436": "Gp", "0363100012075449": "Cb", "0363100012075463": "Cr", "0363100012075466": "Ap", "0363100012075582": "Ar", "0363100012075627": "Dp", "0363100012075711": "Mb", "0363100012075712": "Gp", "0363100012075735": "Yb", "0363100012075749": "Gb", "0363100012075767": "Mr", "0363100012075789": "Db", "0363100012075902": "Wb", "0363100012075970": "Gr", "0363100012076045": "Gb", "0363100012076070": "Br", "0363100012076173": "Wp", "0363100012076179": "Ab", "0363100012076199": "Op", "0363100012076261": "Uc", "0363100012076295": "Ab", "0363100012076316": "Yp", "0363100012076347": "Or", "0363100012076402": "Ar", "0363100012076426": "Gb", "0363100012076447": "Mp", "0363100012076481": "Ab", "0363100012076600": "Wb", "0363100012076634": "Mb", "0363100012076643": "Gb", "0363100012076661": "Kb", "0363100012076781": "Ar", "0363100012076849": "Bp", "0363100012076886": "Gc", "0363100012076903": "Gr", "0363100012076979": "Sb", "0363100012077007": "Gb", "0363100012077017": "Gr", "0363100012077019": "Mb", "0363100012077033": "Wb", "0363100012077104": "Bp", "0363100012077128": "Gb", "0363100012077247": "Gb", "0363100012077254": "Gb", "0363100012077261": "Gb", "0363100012077383": "Dr", "0363100012077397": "Wb", "0363100012077412": "Dp", "0363100012077581": "Bb", "0363100012077825": "Wr", "0363100012078061": "Gb", "0363100012078065": "Wr", "0363100012078094": "Br", "0363100012078122": "Gr", "0363100012078254": "Mb", "0363100012078289": "Wb", "0363100012078356": "Mr", "0363100012078375": "Ob", "0363100012078487": "Wb", "0363100012078546": "Qr", "0363100012078628": "Gb", "0363100012078772": "Op", "0363100012078841": "Wr", "0363100012078922": "Mp", "0363100012079148": "Ar", "0363100012079183": "Cr", "0363100012079187": "Gb", "0363100012079210": "Br", "0363100012079212": "Wb", "0363100012079254": "Gb", "0363100012079260": "Wr", "0363100012079271": "Yr", "0363100012079326": "Mb", "0363100012079328": "Nb", "0363100012079375": "Gr", "0363100012079391": "Gp", "0363100012079455": "Gr", "0363100012079569": "Gc", "0363100012079571": "Yb", "0363100012079580": "Db", "0363100012079581": "Mb", "0363100012079593": "Dp", "0363100012079594": "Gb", "0363100012079729": "Gb", "0363100012079749": "Gr", "0363100012079824": "Cr", "0363100012079952": "Gr", "0363100012079968": "Mr", "0363100012080098": "Br", "0363100012080152": "Gb", "0363100012080188": "Gb", "0363100012080201": "Wr", "0363100012080287": "Wp", "0363100012080324": "Gp", "0363100012080328": "Wb", "0363100012080379": "Kb", "0363100012080381": "Gb", "0363100012080399": "Gr", "0363100012080549": "Mr", "0363100012080581": "Wr", "0363100012080620": "Wr", "0363100012080636": "Bb", "0363100012080656": "Ab", "0363100012080668": "Wb", "0363100012080729": "Np", "0363100012080966": "Gc", "0363100012081031": "Bp", "0363100012081033": "Gb", "0363100012081133": "Wb", "0363100012081144": "Wp", "0363100012081184": "Gc", "0363100012081271": "Mb", "0363100012081302": "Wp", "0363100012081551": "Wp", "0363100012081556": "Wb", "0363100012081600": "Wb", "0363100012081602": "Gb", "0363100012081613": "Wp", "0363100012081801": "Kb", "0363100012081830": "Ar", "0363100012081834": "Wr", "0363100012081890": "Gb", "0363100012081959": "Mb", "0363100012082157": "Wb", "0363100012082295": "Ac", "0363100012082307": "Yr", "0363100012082327": "Gb", "0363100012082363": "Gb", "0363100012082433": "Gr", "0363100012082489": "Mr", "0363100012082579": "Gp", "0363100012082656": "Wb", "0363100012082705": "Bb", "0363100012082797": "Wb", "0363100012082909": "Br", "0363100012082940": "Mb", "0363100012082942": "Sb", "0363100012082994": "Mp", "0363100012083100": "Ac", "0363100012083180": "Wr", "0363100012083204": "Gp", "0363100012083298": "Wp", "0363100012083333": "Sc", "0363100012083360": "Mr", "0363100012083377": "Ab", "0363100012083398": "Ac", "0363100012083416": "Gr", "0363100012083428": "Bb", "0363100012083466": "Ac", "0363100012083566": "Gc", "0363100012083772": "Ap", "0363100012083832": "Yr", "0363100012083931": "Wp", "0363100012083945": "Gc", "0363100012083950": "Gr", "0363100012083989": "Gb", "0363100012084065": "Wr", "0363100012084290": "Ar", "0363100012084316": "Bb", "0363100012084342": "Wr", "0363100012084387": "Db", "0363100012084394": "Gc", "0363100012084504": "Ab", "0363100012084650": "Wc", "0363100012084672": "Yp", "0363100012084756": "Gc", "0363100012084764": "Gc", "0363100012084829": "Mr", "0363100012084887": "Dp", "0363100012084988": "Gr", "0363100012084999": "Cp", "0363100012085005": "Yp", "0363100012085050": "Br", "0363100012085053": "Bp", "0363100012085123": "Yr", "0363100012085145": "Bb", "0363100012085151": "Gb", "0363100012085178": "Bp", "0363100012085252": "Yp", "0363100012085297": "Yr", "0363100012085366": "Dp", "0363100012085430": "Cp", "0363100012085466": "Bp", "0363100012085487": "Gr", "0363100012085506": "Dr", "0363100012085655": "Bp", "0363100012085691": "Gr", "0363100012085789": "Rb", "0363100012085857": "Dp", "0363100012085908": "Ab", "0363100012085911": "Ob", "0363100012086066": "Gb", "0363100012086082": "Gc", "0363100012086087": "Wp", "0363100012086117": "Wr", "0363100012086151": "Wb", "0363100012086233": "Kp", "0363100012086277": "Wp", "0363100012086334": "Gb", "0363100012086347": "Wr", "0363100012086351": "Gb", "0363100012086357": "Gb", "0363100012086358": "Gp", "0363100012086377": "Mb", "0363100012086558": "Wc", "0363100012086629": "Bp", "0363100012086841": "Gb", "0363100012086968": "Gr", "0363100012086991": "Gb", "0363100012087005": "Gb", "0363100012087058": "Sb", "0363100012087072": "Gb", "0363100012087090": "Wp", "0363100012087140": "Br", "0363100012087166": "Dp", "0363100012087282": "Ob", "0363100012087354": "Ab", "0363100012087469": "Gb", "0363100012087487": "Gb", "0363100012087519": "Gb", "0363100012087614": "Ab", "0363100012087756": "Gb", "0363100012087909": "Ur", "0363100012087958": "Mr", "0363100012088006": "Mp", "0363100012088027": "Or", "0363100012088044": "Dr", "0363100012088058": "Mr", "0363100012088070": "Ab", "0363100012088119": "Mb", "0363100012088336": "Gb", "0363100012088435": "Ab", "0363100012088497": "Bp", "0363100012088516": "Gb", "0363100012088589": "Wr", "0363100012088595": "Gb", "0363100012088678": "Gr", "0363100012088788": "Gr", "0363100012088851": "Ab", "0363100012088907": "Mp", "0363100012088932": "Gb", "0363100012088955": "Ab", "0363100012088984": "Gb", "0363100012089014": "Gc", "0363100012089098": "Mc", "0363100012089104": "Ub", "0363100012089168": "Dp", "0363100012089220": "Ab", "0363100012089257": "Gc", "0363100012089344": "Gr", "0363100012089418": "Gb", "0363100012089466": "Gb", "0363100012089516": "Sb", "0363100012089799": "Gb", "0363100012089972": "Wp", "0363100012089978": "Gb", "0363100012090000": "Dr", "0363100012090044": "Wp", "0363100012090080": "Mr", "0363100012090139": "Ob", "0363100012090202": "Ab", "0363100012090220": "Bp", "0363100012090278": "Wr", "0363100012090375": "Wr", "0363100012090411": "Wr", "0363100012090413": "Gc", "0363100012090566": "Gb", "0363100012090568": "Bb", "0363100012090626": "Ar", "0363100012090765": "Bp", "0363100012091008": "Wp", "0363100012091129": "Gp", "0363100012091161": "Gc", "0363100012091226": "Wr", "0363100012091320": "Gp", "0363100012091321": "Wc", "0363100012091340": "Gr", "0363100012091347": "Dp", "0363100012091385": "Wb", "0363100012091388": "Gb", "0363100012091391": "Gr", "0363100012091398": "Wr", "0363100012091412": "Gb", "0363100012091460": "Wr", "0363100012091476": "Wb", "0363100012091596": "Gr", "0363100012091615": "Mb", "0363100012091618": "Yr", "0363100012091648": "Gb", "0363100012091704": "Rp", "0363100012091707": "Ab", "0363100012091856": "Op", "0363100012091969": "Ar", "0363100012092058": "Rb", "0363100012092113": "Mb", "0363100012092204": "Ar", "0363100012092290": "Gr", "0363100012092352": "Cr", "0363100012092471": "Mp", "0363100012092479": "Wb", "0363100012092492": "Op", "0363100012092514": "Wb", "0363100012092727": "Gr", "0363100012092735": "Mb", "0363100012092810": "Rp", "0363100012092817": "Kr", "0363100012092829": "Dp", "0363100012092883": "Wb", "0363100012092904": "Gb", "0363100012093072": "Mr", "0363100012093093": "Mb", "0363100012093107": "Kb", "0363100012093197": "Mb", "0363100012093255": "Wp", "0363100012093259": "Yp", "0363100012093342": "Gc", "0363100012093406": "Ar", "0363100012093415": "Bb", "0363100012093534": "Op", "0363100012093629": "Yp", "0363100012093653": "Mr", "0363100012093716": "Ac", "0363100012093918": "Bp", "0363100012094001": "Bb", "0363100012094094": "Cb", "0363100012094167": "Gc", "0363100012094169": "Gb", "0363100012094180": "Ab", "0363100012094306": "Yp", "0363100012094312": "Gb", "0363100012094360": "Wr", "0363100012094381": "Dp", "0363100012094436": "Gb", "0363100012094493": "Wb", "0363100012094731": "Gr", "0363100012094764": "Nb", "0363100012094911": "Gb", "0363100012094916": "Mr", "0363100012094927": "Gb", "0363100012094936": "Ar", "0363100012094939": "Gb", "0363100012095199": "Wb", "0363100012095274": "Mr", "0363100012095278": "Wb", "0363100012095382": "Gb", "0363100012095384": "Mb", "0363100012095405": "Ac", "0363100012095474": "Wr", "0363100012095518": "Ob", "0363100012095557": "Gb", "0363100012095679": "Db", "0363100012095698": "Wb", "0363100012095745": "Sb", "0363100012095956": "Op", "0363100012096061": "Kp", "0363100012096118": "Gr", "0363100012096179": "Or", "0363100012096223": "Bc", "0363100012096329": "Br", "0363100012096334": "Mb", "0363100012096401": "Wb", "0363100012096431": "Op", "0363100012096440": "Bp", "0363100012096490": "Gb", "0363100012096494": "Yp", "0363100012096569": "Gb", "0363100012096571": "Gb", "0363100012096613": "Gc", "0363100012096621": "Op", "0363100012096623": "Bb", "0363100012096880": "Wb", "0363100012096899": "Mp", "0363100012097075": "Bp", "0363100012097110": "Br", "0363100012097226": "Ab", "0363100012097229": "Sb", "0363100012097240": "Wb", "0363100012097247": "Op", "0363100012097279": "Bb", "0363100012097285": "Wb", "0363100012097363": "Gr", "0363100012097390": "Wb", "0363100012097440": "Gb", "0363100012097458": "Ar", "0363100012097528": "Kc", "0363100012097538": "Mb", "0363100012097608": "Gp", "0363100012097715": "Sb", "0363100012097865": "Op", "0363100012097922": "Rr", "0363100012097934": "Qr", "0363100012097954": "Sc", "0363100012098045": "Wr", "0363100012098078": "Mr", "0363100012098094": "Mb", "0363100012098096": "Gc", "0363100012098103": "Mb", "0363100012098106": "Bb", "0363100012098484": "Wr", "0363100012098601": "Sb", "0363100012098602": "Mr", "0363100012098805": "Bp", "0363100012098858": "Gr", "0363100012098864": "Op", "0363100012099001": "Wr", "0363100012099012": "Wp", "0363100012099076": "Gr", "0363100012099081": "Cr", "0363100012099102": "Gc", "0363100012099155": "Ab", "0363100012099159": "Op", "0363100012099217": "Ab", "0363100012099326": "Mb", "0363100012099348": "Gb", "0363100012099368": "Gc", "0363100012099389": "Cp", "0363100012099449": "Gb", "0363100012099463": "Gc", "0363100012099476": "Gc", "0363100012099538": "Mp", "0363100012099549": "Bb", "0363100012099587": "Ab", "0363100012099595": "Ac", "0363100012099608": "Mr", "0363100012099609": "Ab", "0363100012099627": "Wb", "0363100012099644": "Br", "0363100012099730": "Gb", "0363100012099833": "Mb", "0363100012099886": "Sr", "0363100012099896": "Dc", "0363100012099990": "Mr", "0363100012100067": "Ac", "0363100012100079": "Dp", "0363100012100091": "Wb", "0363100012100202": "Gr", "0363100012100220": "Br", "0363100012100236": "Ab", "0363100012100267": "Gp", "0363100012100327": "Gb", "0363100012100334": "Db", "0363100012100427": "Wb", "0363100012100515": "Dr", "0363100012100539": "Gc", "0363100012100556": "Gb", "0363100012100599": "Mb", "0363100012100640": "Ac", "0363100012100679": "Ac", "0363100012100683": "Gc", "0363100012100874": "Br", "0363100012100877": "Ub", "0363100012100941": "Mr", "0363100012101006": "Gb", "0363100012101105": "Gr", "0363100012101108": "Ar", "0363100012101119": "Bp", "0363100012101121": "Op", "0363100012101122": "Gb", "0363100012101509": "Gp", "0363100012101673": "Op", "0363100012101721": "Yp", "0363100012101753": "Sb", "0363100012101819": "Dp", "0363100012101859": "Mb", "0363100012101942": "Ab", "0363100012101965": "Ar", "0363100012101986": "Mr", "0363100012102036": "Op", "0363100012102122": "Ab", "0363100012102317": "Dp", "0363100012102416": "Gb", "0363100012102428": "Gb", "0363100012102442": "Bc", "0363100012102558": "Mr", "0363100012102563": "Gb", "0363100012102565": "Wr", "0363100012102610": "Ab", "0363100012102633": "Dp", "0363100012102678": "Wc", "0363100012102711": "Gb", "0363100012102753": "Mb", "0363100012102773": "Mc", "0363100012102779": "Wp", "0363100012102814": "Wr", "0363100012102888": "Wp", "0363100012102895": "Rb", "0363100012102977": "Cp", "0363100012103003": "Gc", "0363100012103004": "Mb", "0363100012103159": "Br", "0363100012103221": "Ab", "0363100012103297": "Cp", "0363100012103333": "Ab", "0363100012103346": "Yb", "0363100012103404": "Gc", "0363100012103608": "Gb", "0363100012103649": "Mr", "0363100012103706": "Db", "0363100012103794": "Bp", "0363100012103807": "Cp", "0363100012103916": "Gr", "0363100012104019": "Ab", "0363100012104065": "Gc", "0363100012104110": "Br", "0363100012104121": "Gb", "0363100012104179": "Mr", "0363100012104244": "Gb", "0363100012104378": "Ap", "0363100012104394": "Kp", "0363100012104671": "Op", "0363100012104705": "Ab", "0363100012104900": "Ab", "0363100012104943": "Ab", "0363100012104983": "Gc", "0363100012105071": "Yc", "0363100012105094": "Ar", "0363100012105167": "Mr", "0363100012105190": "Ar", "0363100012105261": "Bb", "0363100012105290": "Wp", "0363100012105339": "Br", "0363100012105385": "Gb", "0363100012105630": "Gr", "0363100012105705": "Gc", "0363100012105757": "Gb", "0363100012105787": "Mb", "0363100012105810": "Wb", "0363100012105822": "Gr", "0363100012105949": "Yp", "0363100012106047": "Nr", "0363100012106059": "Ac", "0363100012106128": "Ab", "0363100012106138": "Bp", "0363100012106162": "Op", "0363100012106213": "Wb", "0363100012106273": "Ab", "0363100012106332": "Mp", "0363100012106380": "Wr", "0363100012106455": "Gb", "0363100012106532": "Mr", "0363100012106578": "Ar", "0363100012106843": "Ab", "0363100012106903": "Ab", "0363100012107092": "Gb", "0363100012107208": "Ab", "0363100012107240": "Wr", "0363100012107330": "Sb", "0363100012107353": "Gb", "0363100012107360": "Wp", "0363100012107370": "Ab", "0363100012107467": "Yp", "0363100012107488": "Gb", "0363100012107537": "Ab", "0363100012107548": "Sc", "0363100012107551": "Ab", "0363100012107787": "Ab", "0363100012107803": "Sb", "0363100012107865": "Gc", "0363100012107897": "Wr", "0363100012107990": "Or", "0363100012108092": "Gb", "0363100012108150": "Gb", "0363100012108166": "Gb", "0363100012108170": "Yp", "0363100012108191": "Or", "0363100012108194": "Wr", "0363100012108198": "Wb", "0363100012108278": "Gb", "0363100012108386": "Wb", "0363100012108397": "Ab", "0363100012108498": "Gp", "0363100012108505": "Gb", "0363100012108533": "Wb", "0363100012108610": "Db", "0363100012108695": "Gb", "0363100012108740": "Qc", "0363100012108837": "Wp", "0363100012108889": "Gb", "0363100012108985": "Gr", "0363100012108986": "Gb", "0363100012109017": "Bp", "0363100012109124": "Bb", "0363100012109156": "Ab", "0363100012109158": "Ac", "0363100012109182": "Cr", "0363100012109184": "Op", "0363100012109228": "Rr", "0363100012109239": "Ar", "0363100012109409": "Ar", "0363100012109419": "Wb", "0363100012109465": "Gr", "0363100012109517": "Wr", "0363100012109598": "Wr", "0363100012109628": "Gr", "0363100012109655": "Sb", "0363100012109657": "Gb", "0363100012109758": "Sb", "0363100012109998": "Wp", "0363100012110055": "Gb", "0363100012110070": "Ac", "0363100012110118": "Mb", "0363100012110177": "Wr", "0363100012110196": "Cb", "0363100012110208": "Gc", "0363100012110275": "Wp", "0363100012110290": "Mb", "0363100012110351": "Mb", "0363100012110432": "Ab", "0363100012110661": "Gb", "0363100012110713": "Yr", "0363100012111104": "Bb", "0363100012111316": "Op", "0363100012111376": "Ob", "0363100012111474": "Ac", "0363100012111520": "Ab", "0363100012111765": "Gr", "0363100012111775": "Ac", "0363100012111806": "Gr", "0363100012111881": "Cr", "0363100012111966": "Wp", "0363100012112088": "Ab", "0363100012112128": "Br", "0363100012112174": "Wb", "0363100012112226": "Wr", "0363100012112280": "Mb", "0363100012112357": "Or", "0363100012112391": "Dp", "0363100012112433": "Gb", "0363100012112456": "Wp", "0363100012112532": "Gr", "0363100012112538": "Or", "0363100012112572": "Wp", "0363100012112686": "Gc", "0363100012112703": "Gp", "0363100012112830": "Gb", "0363100012112861": "Ar", "0363100012112957": "Gb", "0363100012113077": "Ab", "0363100012113110": "Ub", "0363100012113136": "Gc", "0363100012113148": "Mb", "0363100012113331": "Mr", "0363100012113565": "Qb", "0363100012113582": "Mb", "0363100012113694": "Br", "0363100012113809": "Oc", "0363100012113829": "Gc", "0363100012113870": "Gb", "0363100012114020": "Db", "0363100012114031": "Gb", "0363100012114057": "Gp", "0363100012114072": "Gr", "0363100012114135": "Gc", "0363100012114154": "Gb", "0363100012114160": "Gr", "0363100012114213": "Gb", "0363100012114327": "Sc", "0363100012114371": "Ab", "0363100012114487": "Wb", "0363100012114502": "Wr", "0363100012114503": "Gb", "0363100012114507": "Gb", "0363100012114605": "Gb", "0363100012114685": "Gc", "0363100012114789": "Op", "0363100012114798": "Wp", "0363100012114814": "Gb", "0363100012114925": "Bp", "0363100012115054": "Mr", "0363100012115069": "Wb", "0363100012115099": "Wb", "0363100012115100": "Wp", "0363100012115117": "Dr", "0363100012115127": "Wr", "0363100012115181": "Ar", "0363100012115202": "Gb", "0363100012115242": "Wr", "0363100012115250": "Gp", "0363100012115271": "Mb", "0363100012115303": "Ac", "0363100012115314": "Mb", "0363100012115361": "Bp", "0363100012115399": "Mb", "0363100012115571": "Gr", "0363100012115614": "Wb", "0363100012115642": "Wb", "0363100012115657": "Gc", "0363100012115712": "Gb", "0363100012115726": "Gb", "0363100012115752": "Dp", "0363100012115756": "Rr", "0363100012115847": "Rr", "0363100012115898": "Ac", "0363100012116051": "Wb", "0363100012116055": "Sb", "0363100012116063": "Wr", "0363100012116067": "Oc", "0363100012116141": "Ab", "0363100012116154": "Wc", "0363100012116175": "Db", "0363100012116184": "Gr", "0363100012116253": "Gb", "0363100012116301": "Ab", "0363100012116361": "Np", "0363100012116434": "Gr", "0363100012116443": "Mb", "0363100012116573": "Wb", "0363100012116632": "Ob", "0363100012116721": "Bb", "0363100012116742": "Gc", "0363100012116760": "Gb", "0363100012116853": "Mr", "0363100012116854": "Ac", "0363100012116856": "Mb", "0363100012116896": "Ar", "0363100012116902": "Gb", "0363100012116985": "Mb", "0363100012117043": "Mr", "0363100012117068": "Wr", "0363100012117071": "Gb", "0363100012117105": "Gr", "0363100012117130": "Cb", "0363100012117132": "Yp", "0363100012117137": "Cb", "0363100012117223": "Gb", "0363100012117287": "Op", "0363100012117298": "Gb", "0363100012117369": "Wp", "0363100012117401": "Ac", "0363100012117623": "Ob", "0363100012117629": "Ac", "0363100012117634": "Gb", "0363100012117661": "Gb", "0363100012117746": "Dp", "0363100012117753": "Br", "0363100012117779": "Br", "0363100012117784": "Gb", "0363100012117806": "Wb", "0363100012117953": "Gr", "0363100012117974": "Yr", "0363100012118004": "Wc", "0363100012118296": "Wb", "0363100012118315": "Gc", "0363100012118359": "Ar", "0363100012118461": "Gb", "0363100012118654": "Gb", "0363100012118730": "Sb", "0363100012118803": "Dr", "0363100012118817": "Bb", "0363100012118831": "Gb", "0363100012118898": "Ob", "0363100012119037": "Gb", "0363100012119068": "Bb", "0363100012119128": "Gb", "0363100012119260": "Dp", "0363100012119268": "Ab", "0363100012119347": "Gb", "0363100012119400": "Cr", "0363100012119649": "Gr", "0363100012119674": "Wb", "0363100012119684": "Mb", "0363100012119782": "Ab", "0363100012119974": "Gb", "0363100012120044": "Ab", "0363100012120065": "Gb", "0363100012120068": "Gb", "0363100012120085": "Mb", "0363100012120201": "Gr", "0363100012120202": "Gb", "0363100012120209": "Wr", "0363100012120241": "Sb", "0363100012120284": "Ab", "0363100012120333": "Wc", "0363100012120379": "Gb", "0363100012120421": "Ac", "0363100012120523": "Cr", "0363100012120663": "Bc", "0363100012120711": "Wb", "0363100012120720": "Gp", "0363100012120788": "Ob", "0363100012120789": "Ab", "0363100012120959": "Yp", "0363100012120962": "Wr", "0363100012121014": "Gc", "0363100012121097": "Yb", "0363100012121144": "Cp", "0363100012121227": "Gb", "0363100012121271": "Kp", "0363100012121322": "Wb", "0363100012121327": "Db", "0363100012121335": "Gb", "0363100012121481": "Wb", "0363100012121598": "Ar", "0363100012121680": "Gb", "0363100012121706": "Gb", "0363100012121715": "Ac", "0363100012121820": "Mb", "0363100012121825": "Op", "0363100012121918": "Gr", "0363100012121956": "Or", "0363100012122002": "Gb", "0363100012122069": "Or", "0363100012122110": "Yb", "0363100012122241": "Ac", "0363100012122250": "Gb", "0363100012122268": "Dr", "0363100012122281": "Ub", "0363100012122294": "Sb", "0363100012122298": "Wb", "0363100012122340": "Gr", "0363100012122358": "Wp", "0363100012122425": "Wb", "0363100012122507": "Gb", "0363100012122546": "Mb", "0363100012122622": "Mp", "0363100012122675": "Mb", "0363100012122776": "Br", "0363100012122846": "Yp", "0363100012122858": "Gc", "0363100012122859": "Bp", "0363100012122876": "Gr", "0363100012122879": "Mc", "0363100012122966": "Wb", "0363100012122973": "Mb", "0363100012123051": "Gc", "0363100012123085": "Wb", "0363100012123111": "Gb", "0363100012123198": "Mb", "0363100012123231": "Ab", "0363100012123313": "Op", "0363100012123420": "Gb", "0363100012123518": "Gb", "0363100012123534": "Bb", "0363100012123538": "Nb", "0363100012123567": "Ap", "0363100012123575": "Bp", "0363100012123674": "Gc", "0363100012123694": "Gb", "0363100012123762": "Cp", "0363100012123948": "Ab", "0363100012123958": "Wr", "0363100012123987": "Ab", "0363100012124005": "Mb", "0363100012124130": "Ac", "0363100012124164": "Gb", "0363100012124178": "Gr", "0363100012124265": "Gb", "0363100012124394": "Gb", "0363100012124411": "Gb", "0363100012124458": "Bp", "0363100012124464": "Dp", "0363100012124475": "Gc", "0363100012124485": "Op", "0363100012124489": "Wb", "0363100012124577": "Wp", "0363100012124594": "Wp", "0363100012124626": "Wr", "0363100012124646": "Wp", "0363100012124664": "Gc", "0363100012124708": "Bp", "0363100012124750": "Ab", "0363100012124757": "Mr", "0363100012124847": "Gb", "0363100012124912": "Ab", "0363100012124924": "Wb", "0363100012124952": "Ob", "0363100012125051": "Wb", "0363100012125078": "Wr", "0363100012125106": "Gb", "0363100012125157": "Gb", "0363100012125503": "Gb", "0363100012125518": "Mb", "0363100012125580": "Mr", "0363100012125721": "Ac", "0363100012125727": "Mb", "0363100012125730": "Gb", "0363100012125742": "Mb", "0363100012125751": "Gb", "0363100012125846": "Dr", "0363100012125878": "Gc", "0363100012125913": "Wr", "0363100012126079": "Db", "0363100012126098": "Qb", "0363100012126116": "Wr", "0363100012126215": "Gb", "0363100012126384": "Br", "0363100012126563": "Mb", "0363100012126669": "Gb", "0363100012126675": "Db", "0363100012126691": "Ar", "0363100012126758": "Gb", "0363100012126767": "Cp", "0363100012126842": "Gb", "0363100012126878": "Rr", "0363100012126961": "Sb", "0363100012127042": "Mp", "0363100012127055": "Yp", "0363100012127353": "Gc", "0363100012127360": "Mp", "0363100012127437": "Ab", "0363100012127455": "Ar", "0363100012127508": "Mb", "0363100012127516": "Mb", "0363100012127566": "Ab", "0363100012127643": "Yb", "0363100012127648": "Gb", "0363100012127675": "Cb", "0363100012127757": "Gb", "0363100012127884": "Bb", "0363100012127968": "Gc", "0363100012127993": "Wb", "0363100012128070": "Wb", "0363100012128218": "Op", "0363100012128271": "Wb", "0363100012128310": "Gr", "0363100012128444": "Wp", "0363100012128569": "Ab", "0363100012128589": "Mb", "0363100012128671": "Bb", "0363100012128727": "Yp", "0363100012128733": "Gr", "0363100012128745": "Cp", "0363100012128766": "Yp", "0363100012128901": "Mb", "0363100012128918": "Gb", "0363100012128979": "Bb", "0363100012129005": "Mr", "0363100012129058": "Gb", "0363100012129107": "Gb", "0363100012129117": "Gb", "0363100012129121": "Gb", "0363100012129144": "Ac", "0363100012129148": "Br", "0363100012129163": "Wp", "0363100012129229": "Mr", "0363100012129245": "Gb", "0363100012129297": "Wb", "0363100012129387": "Gb", "0363100012129398": "Or", "0363100012129573": "Gr", "0363100012129664": "Gb", "0363100012129679": "Ob", "0363100012129727": "Gr", "0363100012129758": "Ar", "0363100012129793": "Wr", "0363100012129809": "Wp", "0363100012129852": "Gr", "0363100012129976": "Gc", "0363100012129990": "Mp", "0363100012129997": "Gb", "0363100012130039": "Ar", "0363100012130195": "Gb", "0363100012130248": "Wr", "0363100012130342": "Ab", "0363100012130411": "Gr", "0363100012130539": "Gr", "0363100012130580": "Yp", "0363100012130583": "Br", "0363100012130599": "Db", "0363100012130624": "Mb", "0363100012130641": "Mb", "0363100012130768": "Mb", "0363100012130843": "Gp", "0363100012130962": "Mb", "0363100012130985": "Wr", "0363100012130987": "Mb", "0363100012131004": "Gp", "0363100012131039": "Wp", "0363100012131046": "Op", "0363100012131064": "Ab", "0363100012131175": "Ac", "0363100012131205": "Gb", "0363100012131210": "Gb", "0363100012131261": "Ab", "0363100012131275": "Bp", "0363100012131281": "Wr", "0363100012131356": "Gr", "0363100012131421": "Mr", "0363100012131452": "Kb", "0363100012131469": "Bp", "0363100012131475": "Gr", "0363100012131539": "Mb", "0363100012131542": "Gb", "0363100012131545": "Gc", "0363100012131582": "Wr", "0363100012131591": "Gb", "0363100012131786": "Gb", "0363100012131822": "Gb", "0363100012131842": "Gb", "0363100012132043": "Wr", "0363100012132259": "Wb", "0363100012132383": "Wr", "0363100012132481": "Gc", "0363100012132539": "Ab", "0363100012132553": "Gp", "0363100012132554": "Gp", "0363100012132628": "Bp", "0363100012132675": "Yb", "0363100012132800": "Gb", "0363100012132897": "Wr", "0363100012132971": "Gr", "0363100012132986": "Gp", "0363100012133001": "Rc", "0363100012133077": "Yr", "0363100012133219": "Br", "0363100012133258": "Gb", "0363100012133265": "Wr", "0363100012133308": "Gr", "0363100012133403": "Db", "0363100012133419": "Br", "0363100012133472": "Rb", "0363100012133549": "Op", "0363100012133614": "Gr", "0363100012133623": "Gr", "0363100012133631": "Gc", "0363100012133659": "Ar", "0363100012133671": "Or", "0363100012133694": "Wb", "0363100012133750": "Or", "0363100012133795": "Ab", "0363100012133835": "Wp", "0363100012133914": "Db", "0363100012133950": "Wb", "0363100012133972": "Gr", "0363100012133996": "Op", "0363100012134015": "Wb", "0363100012134023": "Ub", "0363100012134024": "Dr", "0363100012134038": "Gr", "0363100012134051": "Mb", "0363100012134193": "Ap", "0363100012134243": "Wb", "0363100012134271": "Gr", "0363100012134428": "Ab", "0363100012134506": "Wp", "0363100012134620": "Cb", "0363100012134632": "Ob", "0363100012134667": "Gr", "0363100012134672": "Mb", "0363100012134695": "Sp", "0363100012134770": "Qr", "0363100012134799": "Ab", "0363100012134820": "Ab", "0363100012134888": "Ur", "0363100012134937": "Ac", "0363100012135057": "Gb", "0363100012135188": "Br", "0363100012135252": "Rc", "0363100012135276": "Gr", "0363100012135298": "Ob", "0363100012135450": "Kp", "0363100012135579": "Cr", "0363100012135636": "Op", "0363100012135706": "Mp", "0363100012135719": "Wr", "0363100012135809": "Gb", "0363100012135832": "Gb", "0363100012135838": "Gb", "0363100012135862": "Ap", "0363100012135868": "Wc", "0363100012135911": "Gb", "0363100012136254": "Bb", "0363100012136375": "Wr", "0363100012136392": "Mr", "0363100012136423": "Gb", "0363100012136450": "Gr", "0363100012136477": "Db", "0363100012136567": "Gb", "0363100012136576": "Gc", "0363100012136586": "Gp", "0363100012136674": "Gr", "0363100012136736": "Ab", "0363100012136819": "Yp", "0363100012136875": "Yp", "0363100012137018": "Gb", "0363100012137039": "Rp", "0363100012137151": "Dp", "0363100012137158": "Yp", "0363100012137189": "Br", "0363100012137257": "Gr", "0363100012137307": "Gb", "0363100012137314": "Bp", "0363100012137446": "Op", "0363100012137447": "Yp", "0363100012137509": "Rr", "0363100012137526": "Wp", "0363100012137531": "Mp", "0363100012137706": "Db", "0363100012137793": "Op", "0363100012137833": "Mr", "0363100012137857": "Gr", "0363100012137894": "Db", "0363100012138020": "Gb", "0363100012138035": "Ar", "0363100012138057": "Ar", "0363100012138060": "Wr", "0363100012138066": "Cr", "0363100012138223": "Mb", "0363100012138269": "Gr", "0363100012138274": "Ob", "0363100012138370": "Ab", "0363100012138484": "Mp", "0363100012138493": "Gc", "0363100012138505": "Bp", "0363100012138524": "Wb", "0363100012138620": "Mr", "0363100012138658": "Gr", "0363100012138852": "Gb", "0363100012138967": "Gp", "0363100012138984": "Wb", "0363100012139003": "Gc", "0363100012139038": "Op", "0363100012139139": "Wb", "0363100012139202": "Op", "0363100012139250": "Cp", "0363100012139262": "Gc", "0363100012139268": "Bp", "0363100012139325": "Gp", "0363100012139354": "Bp", "0363100012139388": "Rp", "0363100012139408": "Gp", "0363100012139418": "Gr", "0363100012139463": "Wr", "0363100012139563": "Ab", "0363100012139578": "Gr", "0363100012139614": "Ab", "0363100012139643": "Nb", "0363100012139992": "Wb", "0363100012140058": "Gb", "0363100012140159": "Mp", "0363100012140253": "Nr", "0363100012140286": "Bb", "0363100012140382": "Yp", "0363100012140407": "Wb", "0363100012140505": "Gr", "0363100012140526": "Ac", "0363100012140647": "Wr", "0363100012140649": "Ub", "0363100012140686": "Gb", "0363100012140854": "Sb", "0363100012140944": "Gb", "0363100012140969": "Gb", "0363100012141037": "Wp", "0363100012141133": "Ar", "0363100012141134": "Ac", "0363100012141181": "Wr", "0363100012141230": "Wr", "0363100012141236": "Mb", "0363100012141255": "Ab", "0363100012141315": "Gb", "0363100012141396": "Gb", "0363100012141436": "Bp", "0363100012141513": "Yp", "0363100012141575": "Sc", "0363100012141652": "Gr", "0363100012141784": "Gb", "0363100012141824": "Wb", "0363100012141863": "Mb", "0363100012141871": "Rb", "0363100012141938": "Wb", "0363100012141987": "Wr", "0363100012142035": "Ar", "0363100012142062": "Ar", "0363100012142077": "Gr", "0363100012142283": "Kr", "0363100012142393": "Gc", "0363100012142440": "Mb", "0363100012142511": "Ac", "0363100012142773": "Br", "0363100012142873": "Kr", "0363100012142901": "Gc", "0363100012142993": "Db", "0363100012143096": "Ub", "0363100012143163": "Gr", "0363100012143167": "Wr", "0363100012143192": "Wr", "0363100012143232": "Dp", "0363100012143384": "Gp", "0363100012143407": "Wp", "0363100012143501": "Br", "0363100012143561": "Bp", "0363100012143572": "Yp", "0363100012143620": "Gb", "0363100012143712": "Ab", "0363100012143776": "Mr", "0363100012143787": "Gb", "0363100012143865": "Ab", "0363100012143903": "Gb", "0363100012144028": "Gr", "0363100012144081": "Gr", "0363100012144167": "Ac", "0363100012144180": "Sb", "0363100012144250": "Bp", "0363100012144255": "Gb", "0363100012144374": "Db", "0363100012144466": "Mp", "0363100012144586": "Gb", "0363100012144791": "Gr", "0363100012144805": "Mp", "0363100012144832": "Sb", "0363100012144879": "Gr", "0363100012144960": "Wb", "0363100012144991": "Cr", "0363100012145036": "Wp", "0363100012145071": "Wb", "0363100012145090": "Gb", "0363100012145112": "Wb", "0363100012145219": "Wr", "0363100012145224": "Gr", "0363100012145238": "Ap", "0363100012145281": "Mb", "0363100012145297": "Ab", "0363100012145348": "Mr", "0363100012145433": "Wr", "0363100012145530": "Ar", "0363100012145543": "Ab", "0363100012145659": "Db", "0363100012145734": "Mr", "0363100012145737": "Mp", "0363100012145742": "Ab", "0363100012146164": "Wb", "0363100012146169": "Mb", "0363100012146248": "Ab", "0363100012146276": "Br", "0363100012146404": "Bp", "0363100012146482": "Dp", "0363100012146508": "Mb", "0363100012146510": "Wb", "0363100012146517": "Br", "0363100012146528": "Wp", "0363100012146644": "Bb", "0363100012146688": "Gr", "0363100012146758": "Gr", "0363100012146939": "Gb", "0363100012146958": "Yp", "0363100012146973": "Gb", "0363100012147208": "Gr", "0363100012147265": "Gb", "0363100012147286": "Gb", "0363100012147443": "Gb", "0363100012147454": "Mr", "0363100012147507": "Wp", "0363100012147528": "Bp", "0363100012147549": "Wc", "0363100012147553": "Wp", "0363100012147627": "Rb", "0363100012147759": "Gp", "0363100012147975": "Gb", "0363100012147982": "Rp", "0363100012148066": "Gb", "0363100012148116": "Wr", "0363100012148130": "Gr", "0363100012148232": "Gr", "0363100012148357": "Ap", "0363100012148390": "Gb", "0363100012148468": "Wr", "0363100012148558": "Wb", "0363100012148603": "Cp", "0363100012148678": "Mb", "0363100012148693": "Wp", "0363100012148715": "Yp", "0363100012148719": "Sp", "0363100012148810": "Wr", "0363100012148823": "Mb", "0363100012148856": "Gr", "0363100012149053": "Gb", "0363100012149094": "Dr", "0363100012149096": "Gc", "0363100012149120": "Ab", "0363100012149175": "Wb", "0363100012149216": "Ab", "0363100012149300": "Mp", "0363100012149506": "Gb", "0363100012149507": "Mr", "0363100012149564": "Gb", "0363100012149601": "Sb", "0363100012149675": "Or", "0363100012149719": "Mp", "0363100012149766": "Mb", "0363100012149879": "Ab", "0363100012149955": "Ac", "0363100012150041": "Op", "0363100012150075": "Bp", "0363100012150238": "Gr", "0363100012150239": "Gb", "0363100012150279": "Bb", "0363100012150338": "Gr", "0363100012150404": "Bb", "0363100012150466": "Db", "0363100012150528": "Ab", "0363100012150568": "Wr", "0363100012150677": "Dr", "0363100012150689": "Dp", "0363100012150765": "Gc", "0363100012150818": "Gb", "0363100012150838": "Wc", "0363100012151003": "Ac", "0363100012151017": "Op", "0363100012151018": "Op", "0363100012151022": "Gp", "0363100012151118": "Db", "0363100012151149": "Br", "0363100012151425": "Op", "0363100012151496": "Bb", "0363100012151588": "Wb", "0363100012151592": "Wr", "0363100012151619": "Br", "0363100012151652": "Wp", "0363100012151671": "Mb", "0363100012151700": "Kr", "0363100012151745": "Ar", "0363100012151763": "Gr", "0363100012151902": "Gr", "0363100012151993": "Ar", "0363100012152002": "Yr", "0363100012152031": "Gb", "0363100012152061": "Ac", "0363100012152074": "Ab", "0363100012152113": "Wr", "0363100012152186": "Gb", "0363100012152246": "Wb", "0363100012152309": "Op", "0363100012152372": "Mb", "0363100012152793": "Mb", "0363100012152972": "Gb", "0363100012152973": "Gb", "0363100012153102": "Op", "0363100012153141": "Wp", "0363100012153334": "Ab", "0363100012153433": "Mb", "0363100012153667": "Op", "0363100012153679": "Ab", "0363100012153902": "Gb", "0363100012153968": "Or", "0363100012154012": "Wb", "0363100012154013": "Gr", "0363100012154411": "Kb", "0363100012154425": "Mb", "0363100012154445": "Mb", "0363100012154481": "Yb", "0363100012154492": "Ab", "0363100012154586": "Gb", "0363100012154630": "Ab", "0363100012154678": "Wb", "0363100012154685": "Ac", "0363100012154858": "Or", "0363100012154868": "Gr", "0363100012154924": "Gr", "0363100012154936": "Gb", "0363100012154982": "Gc", "0363100012155136": "Gr", "0363100012155148": "Gp", "0363100012155215": "Wb", "0363100012155572": "Bp", "0363100012155633": "Mb", "0363100012155881": "Ar", "0363100012156590": "Mb", "0363100012156745": "Gb", "0363100012157143": "Gc", "0363100012157153": "Wp", "0363100012157372": "Op", "0363100012157435": "Wr", "0363100012157549": "Br", "0363100012157728": "Ab", "0363100012157802": "Wc", "0363100012157889": "Gb", "0363100012158167": "Gc", "0363100012158292": "Ab", "0363100012158453": "Ab", "0363100012158547": "Gb", "0363100012158558": "Cr", "0363100012158993": "Bp", "0363100012159057": "Gc", "0363100012159128": "Gc", "0363100012159160": "Yp", "0363100012159262": "Or", "0363100012159280": "Op", "0363100012159282": "Gb", "0363100012159420": "Wp", "0363100012159428": "Ab", "0363100012159467": "Mr", "0363100012159484": "Gr", "0363100012159610": "Wb", "0363100012159860": "Mb", "0363100012160010": "Gc", "0363100012160240": "Gb", "0363100012160484": "Wc", "0363100012160691": "Gb", "0363100012160831": "Ar", "0363100012160847": "Wp", "0363100012161189": "Ab", "0363100012161270": "Mb", "0363100012161570": "Ap", "0363100012161789": "Mr", "0363100012161825": "Wb", "0363100012162384": "Ab", "0363100012162392": "Gb", "0363100012162553": "Gp", "0363100012162685": "Mr", "0363100012162686": "Gr", "0363100012162972": "Gc", "0363100012163232": "Yr", "0363100012163460": "Wb", "0363100012163733": "Mp", "0363100012163760": "Op", "0363100012164036": "Gb", "0363100012164169": "Gp", "0363100012164191": "Dp", "0363100012164215": "Wp", "0363100012164302": "Ab", "0363100012164485": "Ob", "0363100012164621": "Gr", "0363100012164718": "Mb", "0363100012164933": "Bp", "0363100012164944": "Mp", "0363100012164948": "Cp", "0363100012164955": "Mp", "0363100012165119": "Wc", "0363100012165120": "Mr", "0363100012165126": "Gc", "0363100012165158": "Ac", "0363100012165362": "Yp", "0363100012165431": "Ar", "0363100012165486": "Bp", "0363100012165552": "Dp", "0363100012165617": "Rp", "0363100012165618": "Dr", "0363100012165650": "Bc", "0363100012165687": "Ob", "0363100012165761": "Op", "0363100012165818": "Br", "0363100012165819": "Gc", "0363100012166102": "Op", "0363100012166260": "Ab", "0363100012166296": "Dp", "0363100012166322": "Gp", "0363100012166329": "Gr", "0363100012166446": "Ab", "0363100012166533": "Wb", "0363100012166709": "Mb", "0363100012167496": "Op", "0363100012167587": "Ar", "0363100012167975": "Ar", "0363100012168028": "Cp", "0363100012168139": "Wp", "0363100012168201": "Ac", "0363100012168275": "Wp", "0363100012168285": "Gp", "0363100012168482": "Gp", "0363100012169167": "Op", "0363100012169169": "Bp", "0363100012169215": "Bp", "0363100012169286": "Bp", "0363100012169393": "Ob", "0363100012169858": "Bp", "0363100012170272": "Bp", "0363100012170472": "Mp", "0363100012170473": "Bp", "0363100012170734": "Bp", "0363100012170826": "Wc", "0363100012170850": "Wr", "0363100012171031": "Op", "0363100012171032": "Wp", "0363100012171259": "Dp", "0363100012171370": "Bp", "0363100012171540": "Gr", "0363100012171658": "Ap", "0363100012171779": "Wp", "0363100012171802": "Gp", "0363100012173128": "Gc", "0363100012173447": "Op", "0363100012173975": "Bp", "0363100012175054": "Bp", "0363100012175165": "Bp", "0363100012175216": "Gr", "0363100012176303": "Bp", "0363100012178268": "Bp", "0363100012178348": "Wp", "0363100012178491": "Bp", "0363100012178625": "Bp", "0363100012179346": "Bp", "0363100012179689": "Bp", "0363100012179691": "Wr", "0363100012180236": "Op", "0363100012180327": "Gc", "0363100012180704": "Wr", "0363100012180813": "Bp", "0363100012180828": "Wr", "0363100012181646": "Mr", "0363100012181883": "Ac", "0363100012181957": "Gc", "0363100012182486": "Bp", "0363100012183449": "Ab", "0363100012183900": "Qr", "0363100012184741": "Op", "0363100012185408": "Or", "0363100012185418": "Bp", "0363100012185421": "Wr", "0363100012185486": "Wp", "0363100012185802": "Bb", "0363100012185834": "Op", "0363100012185836": "Wr", "0363100012186863": "Mb", "0363100012186864": "Gb", "0363100012187100": "Mp", "0363100012188760": "Mb", "0363100012188992": "Mb", "0363100012189438": "Wr", "0363100012189602": "Wb", "0363100012191033": "Ap", "0363100012191215": "Mb", "0363100012191746": "Gb", "0363100012192433": "Gb", "0363100012192477": "Bp", "0363100012192724": "Bb", "0363100012192882": "Wp", "0363100012193498": "Ac", "0363100012193775": "Ab", "0363100012193794": "Mb", "0363100012194247": "Sb", "0363100012195030": "Cr", "0363100012195130": "Op", "0363100012195637": "Nb", "0363100012196401": "Gb", "0363100012196579": "Sb", "0363100012197501": "Bb", "0363100012198146": "Gb", "0363100012198298": "Ab", "0363100012199071": "Mb", "0363100012199966": "Sb", "0363100012200208": "Mr", "0363100012200253": "Gb", "0363100012200262": "Db", "0363100012200480": "Gc", "0363100012200559": "Wr", "0363100012201583": "Mb", "0363100012201586": "Db", "0363100012201588": "Wr", "0363100012201618": "Gr", "0363100012201621": "Bb", "0363100012201625": "Wp", "0363100012201628": "Cb", "0363100012201638": "Yb", "0363100012201664": "Gp", "0363100012201672": "Gb", "0363100012201695": "Gr", "0363100012201905": "Ob", "0363100012202175": "Dp", "0363100012202272": "Sb", "0363100012202274": "Mb", "0363100012202382": "Gr", "0363100012202386": "Wb", "0363100012202485": "Nr", "0363100012202487": "Gb", "0363100012202488": "Gb", "0363100012202493": "Sb", "0363100012202498": "Mb", "0363100012202597": "Ob", "0363100012202598": "Ur", "0363100012202599": "Sb", "0363100012202600": "Ab", "0363100012202641": "Wb", "0363100012202771": "Bp", "0363100012202808": "Bb", "0363100012202811": "Gb", "0363100012202965": "Gb", "0363100012203154": "Ab", "0363100012203786": "Wb", "0363100012204065": "Gb", "0363100012205349": "Gb", "0363100012205436": "Gb", "0363100012206041": "Ob", "0363100012206115": "Cb", "0363100012207503": "Gc", "0363100012207508": "Gb", "0363100012207608": "Bb", "0363100012207762": "Kr", "0363100012207830": "Ab", "0363100012207953": "Ub", "0363100012208069": "Gr", "0363100012208464": "Bp", "0363100012208845": "Kb", "0363100012208951": "Gr", "0363100012210032": "Mp", "0363100012210115": "Gb", "0363100012210116": "Gb", "0363100012210212": "Db", "0363100012211402": "Gb", "0363100012211481": "Sb", "0363100012211543": "Ab", "0363100012211545": "Ub", "0363100012212632": "Ab", "0363100012212825": "Mb", "0363100012213528": "Gb", "0363100012213741": "Ob", "0363100012213765": "Gb", "0363100012213766": "Ab", "0363100012215185": "Br", "0363100012216927": "Gb", "0363100012217961": "Mb", "0363100012218783": "Ab", "0363100012218846": "Mb", "0363100012218847": "Mb", "0363100012220005": "Gb", "0363100012220006": "Gb", "0363100012221209": "Yb", "0363100012221322": "Gb", "0363100012221949": "Wb", "0363100012223003": "Gb", "0363100012223044": "Mb", "0363100012223909": "Ab", "0363100012224667": "Wb", "0363100012224668": "Mb", "0363100012224669": "Ab", "0363100012225307": "Gb", "0363100012225463": "Ab", "0363100012225812": "Mb", "0363100012226062": "Ab", "0363100012226231": "Gb", "0363100012227537": "Mb", "0363100012227558": "Ap", "0363100012228592": "Mb", "0363100012228593": "Ar", "0363100012228806": "Gb", "0363100012229443": "Mb", "0363100012229559": "Gb", "0363100012229587": "Mb", "0363100012231148": "Bb", "0363100012231203": "Bp", "0363100012231285": "Mb", "0363100012233506": "Mp", "0363100012233556": "Gr", "0363100012233887": "Kb", "0363100012233888": "Gb", "0363100012235368": "Gb", "0363100012235369": "Gb", "0363100012235746": "Nb", "0363100012236811": "Gc", "0363100012237001": "Wp", "0363100012237064": "Gr", "0363100012237263": "Wc", "0363100012237427": "Yp", "0363100012237728": "Ac", "0363100012237787": "Kb", "0363100012237788": "Gc", "0363100012237930": "Br", "0363100012237932": "Gb", "0363100012237935": "Gp", "0363100012238057": "Dp", "0363100012238394": "Ur", "0363100012238475": "Rp", "0363100012238479": "Rr", "0363100012238487": "Op", "0363100012238496": "Dp", "0363100012238498": "Wr", "0363100012238666": "Bb", "0363100012238683": "Ap", "0363100012238696": "Dr", "0363100012238907": "Yp", "0363100012238909": "Ar", "0363100012238937": "Gb", "0363100012238939": "Cc", "0363100012238940": "Gc", "0363100012238945": "Wr", "0363100012238995": "Wb", "0363100012239030": "Nb", "0363100012239031": "Ab", "0363100012239039": "Ab", "0363100012239040": "Ab", "0363100012239051": "Ab", "0363100012239052": "Ab", "0363100012239061": "Ab", "0363100012239062": "Ab", "0363100012239100": "Wb", "0363100012239101": "Gb", "0363100012239102": "Wb", "0363100012239107": "Gp", "0363100012239269": "Bp", "0363100012239294": "Ab", "0363100012239295": "Gb", "0363100012239303": "Ab", "0363100012239306": "Cr", "0363100012239391": "Ab", "0363100012239396": "Mb", "0363100012239461": "Gr", "0363100012239462": "Dr", "0363100012239477": "Wp", "0363100012239494": "Op", "0363100012239495": "Wb", "0363100012239500": "Mb", "0363100012239503": "Wp", "0363100012239579": "Rr", "0363100012239601": "Dp", "0363100012239604": "Wb", "0363100012239607": "Gr", "0363100012239615": "Op", "0363100012239616": "Gb", "0363100012239617": "Ab", "0363100012239618": "Cb", "0363100012239632": "Gb", "0363100012239633": "Wr", "0363100012239706": "Dp", "0363100012239844": "Bp", "0363100012239853": "Gr", "0363100012239973": "Yp", "0363100012239990": "Mr", "0363100012239994": "Qb", "0363100012239996": "Qb", "0363100012239997": "Qb", "0363100012240000": "Qb", "0363100012240001": "Mc", "0363100012240002": "Gc", "0363100012240009": "Kb", "0363100012240013": "Ar", "0363100012240014": "Wr", "0363100012240016": "Gb", "0363100012240124": "Bp", "0363100012240148": "Wp", "0363100012240149": "Wc", "0363100012240249": "Kb", "0363100012240262": "Ar", "0363100012240265": "Ap", "0363100012240270": "Ab", "0363100012240348": "Ab", "0363100012240366": "Ac", "0363100012240383": "Mp", "0363100012240389": "Ab", "0363100012240403": "Mb", "0363100012240417": "Gc", "0363100012240418": "Dp", "0363100012240419": "Dp", "0363100012240420": "Dp", "0363100012240421": "Dp", "0363100012240422": "Dp", "0363100012240423": "Dr", "0363100012240425": "Dp", "0363100012240427": "Mr", "0363100012240428": "Gr", "0363100012240445": "Gp", "0363100012240446": "Gr", "0363100012240469": "Gb", "0363100012240482": "Yp", "0363100012240529": "Wr", "0363100012240537": "Bb", "0363100012240538": "Or", "0363100012240688": "Op", "0363100012240880": "Wp", "0363100012240889": "Yp", "0363100012240912": "Gr", "0363100012240988": "Ar", "0363100012241010": "Wr", "0363100012241011": "Op", "0363100012241048": "Mb", "0363100012241057": "Gb", "0363100012241059": "Ar", "0363100012241219": "Ab", "0363100012241365": "Ap", "0363100012241369": "Wr", "0363100012241372": "Mb", "0363100012241374": "Gc", "0363100012241380": "Ac", "0363100012241381": "Wb", "0363100012241597": "Db", "0363100012241624": "Gp", "0363100012241631": "Cb", "0363100012241633": "Wb", "0363100012241635": "Nc", "0363100012241637": "Mb", "0363100012241638": "Mb", "0363100012241665": "Mr", "0363100012241747": "Dr", "0363100012241752": "Dp", "0363100012241772": "Op", "0363100012241779": "Gb", "0363100012241809": "Ab", "0363100012241810": "Bp", "0363100012241842": "Or", "0363100012241843": "Or", "0363100012241860": "Or", "0363100012241991": "Bp", "0363100012242031": "Mb", "0363100012242038": "Ab", "0363100012242074": "Br", "0363100012242103": "Kc", "0363100012242104": "Gc", "0363100012242114": "Bp", "0363100012242125": "Gb", "0363100012242126": "Mb", "0363100012242134": "Ar", "0363100012242143": "Ac", "0363100012242144": "Ar", "0363100012242145": "Ar", "0363100012242146": "Bc", "0363100012242457": "Gb", "0363100012242458": "Gb", "0363100012242465": "Wr", "0363100012242496": "Wp", "0363100012242758": "Wp", "0363100012242760": "Bp", "0363100012242866": "Wr", "0363100012242880": "Ac", "0363100012242926": "Db", "0363100012242927": "Gc", "0363100012242928": "Cc", "0363100012242955": "Ab", "0363100012242987": "Gr", "0363100012242992": "Gb", "0363100012242993": "Wc", "0363100012243116": "Db", "0363100012243143": "Op", "0363100012243275": "Gb", "0363100012243295": "Ab", "0363100012243303": "Ab", "0363100012243306": "Wp", "0363100012243487": "Yp", "0363100012243508": "Mr", "0363100012243514": "Ac", "0363100012243632": "Wr", "0363100012243737": "Gc", "0363100012243741": "Or", "0363100012243754": "Ab", "0363100012243780": "Wb", "0363100012243786": "Ar", "0363100012243787": "Ab", "0363100012243828": "Ab", "0363100012243831": "Gb", "0363100012243832": "Mb", "0363100012243847": "Ab", "0363100012243858": "Ab", "0363100012243869": "Ab", "0363100012243870": "Ab", "0363100012243881": "Ab", "0363100012243882": "Ab", "0363100012243893": "Ab", "0363100012243894": "Ab", "0363100012244095": "Gb", "0363100012244157": "Op", "0363100012244325": "Ab", "0363100012244373": "Wp", "0363100012244376": "Mb", "0363100012244404": "Mp", "0363100012244418": "Nb", "0363100012244419": "Gb", "0363100012244420": "Op", "0363100012244423": "Bb", "0363100012244514": "Mr", "0363100012244651": "Ab", "0363100012244652": "Gb", "0363100012244668": "Yp", "0363100012244734": "Gp", "0363100012244830": "Wr", "0363100012244865": "Gc", "0363100012244956": "Qp", "0363100012244958": "Mb", "0363100012245310": "Wr", "0363100012245338": "Wp", "0363100012245506": "Wr", "0363100012245507": "Wc", "0363100012245513": "Wp", "0363100012246035": "Wp", "0363100012246060": "Gb", "0363100012246105": "Wr", "0363100012246179": "Ab", "0363100012246219": "Yp", "0363100012246220": "Wp", "0363100012246234": "Op", "0363100012246240": "Wr", "0363100012246281": "Gr", "0363100012246284": "Ac", "0363100012246287": "Qr", "0363100012246308": "Gb", "0363100012246331": "Gr", "0363100012246418": "Gb", "0363100012246426": "Cr", "0363100012246484": "Nr", "0363100012246547": "Op", "0363100012246549": "Ar", "0363100012246627": "Gb", "0363100012246720": "Op", "0363100012246878": "Gp", "0363100012246904": "Ab", "0363100012247023": "Gb", "0363100012247029": "Gc", "0363100012247034": "Gp", "0363100012247049": "Ab", "0363100012247050": "Mp", "0363100012247056": "Ap", "0363100012247112": "Cp", "0363100012247113": "Wb", "0363100012247157": "Bp", "0363100012247168": "Gc", "0363100012247354": "Gb", "0363100012247444": "Wr", "0363100012247487": "Ac", "0363100012247537": "Ab", "0363100012247549": "Wr", "0363100012247675": "Ab", "0363100012247851": "Op", "0363100012247853": "Gb", "0363100012247879": "Cr", "0363100012247883": "Ab", "0363100012247946": "Gb", "0363100012247963": "Gb", "0363100012248039": "Yp", "0363100012248051": "Gb", "0363100012248609": "Gb", "0363100012248610": "Mb", "0363100012248611": "Mb", "0363100012248612": "Mb", "0363100012248622": "Rb", "0363100012248781": "Yp", "0363100012248789": "Wb", "0363100012248853": "Ab", "0363100012249004": "Mb", "0363100012249015": "Ab", "0363100012249047": "Mb", "0363100012249048": "Wb", "0363100012249124": "Nr", "0363100012249125": "Wb", "0363100012249130": "Gr", "0363100012249221": "Ab", "0363100012249287": "Ob", "0363100012249361": "Gb", "0363100012249362": "Ac", "0363100012249414": "Gc", "0363100012249426": "Wr", "0363100012249437": "Ac", "0363100012249439": "Ab", "0363100012249463": "Mb", "0363100012249481": "Gr", "0363100012249482": "Mb", "0363100012249483": "Gb", "0363100012249484": "Mb", "0363100012249485": "Gb", "0363100012249487": "Gb", "0363100012249489": "Wb", "0363100012249490": "Gb", "0363100012249491": "Gb", "0363100012249492": "Gr", "0363100012249493": "Gr", "0363100012249494": "Gb", "0363100012249495": "Gr", "0363100012249496": "Gb", "0363100012249497": "Gr", "0363100012249498": "Gr", "0363100012249499": "Gr", "0363100012249500": "Gr", "0363100012249501": "Gr", "0363100012249502": "Gr", "0363100012249503": "Gr", "0363100012249506": "Gr", "0363100012249507": "Gb", "0363100012249508": "Gr", "0363100012249509": "Gr", "0363100012249520": "Ab", "0363100012249639": "Ac", "0363100012249652": "Ap", "0363100012249681": "Kb", "0363100012249682": "Ar", "0363100012249711": "Gr", "0363100012249737": "Mb", "0363100012249741": "Mr", "0363100012249774": "Bp", "0363100012249794": "Mr", "0363100012250043": "Ac", "0363100012250196": "Dp", "0363100012250217": "Nb", "0363100012250231": "Ab", "0363100012250251": "Gp", "0363100012250506": "Ab", "0363100012250508": "Ar", "0363100012250551": "Mb", "0363100012250552": "Ub", "0363100012250553": "Wb", "0363100012250554": "Wb", "0363100012250555": "Mb", "0363100012250574": "Ub", "0363100012250585": "Wb", "0363100012250586": "Gb", "0363100012250602": "Ab", "0363100012250761": "Wb", "0363100012250764": "Ab", "0363100012250776": "Wp", "0363100012250780": "Ab", "0363100012250781": "Kb", "0363100012250803": "Ab", "0363100012250810": "Ac", "0363100012250897": "Ac", "0363100012250912": "Db", "0363100012250919": "Gb", "0363100012250965": "Mb", "0363100012250973": "Wb", "0363100012251223": "Ab", "0363100012251224": "Gb", "0363100012251288": "Kp", "0363100012251296": "Mb", "0363100012251299": "Gc", "0363100012251311": "Ac", "0363100012251331": "Gr", "0363100012251487": "Op", "0363100012251599": "Ab", "0363100012251605": "Gb", "0363100012251610": "Gb", "0363100012251620": "Gb", "0363100012251626": "Ab", "0363100012251630": "Gb", "0363100012251638": "Mb", "0363100012251641": "Ab", "0363100012251787": "Ab", "0363100012251790": "Gb", "0363100012252122": "Yp", "0363100012252135": "Dr", "0363100012252136": "Gb", "0363100012252154": "Ab", "0363100012252161": "Dp", "0363100012252171": "Yp", "0363100012252207": "Gc", "0363100012252227": "Mr", "0363100012252355": "Gb", "0363100012252388": "Ap", "0363100012252425": "Ab", "0363100012252426": "Ap", "0363100012252427": "Gr", "0363100012252433": "Wb", "0363100012252434": "Gb", "0363100012252437": "Gb", "0363100012252438": "Mb", "0363100012252449": "Ab", "0363100012252452": "Yp", "0363100012252455": "Wb", "0363100012252460": "Ab", "0363100012252491": "Ab", "0363100012252507": "Op", "0363100012252518": "Cp", "0363100012252526": "Np", "0363100012252532": "Gp", "0363100012252534": "Ac", "0363100012252550": "Uc", "0363100012252557": "Ac", "0363100012252692": "Ac", "0363100012252709": "Ac", "0363100012252713": "Ac", "0363100012252714": "Dc", "0363100012252721": "Ab", "0363100012252732": "Mb", "0363100012252733": "Gc", "0363100012252739": "Db", "0363100012252875": "Gr", "0363100012253072": "Mb", "0363100012253084": "Wc", "0363100012253306": "Bp", "0363100012253401": "Mb", "0363100012253506": "Ab", "0363100012253535": "Mp", "0363100012253536": "Mp", "0363100012253546": "Mc", "0363100012253549": "Gc", "0363100012253597": "Wr", "0363100012253599": "Ab", "0363100012253624": "Wb", "0363100012253629": "Kb", "0363100012253634": "Gb", "0363100012253646": "Mp", "0363100012253651": "Mb", "0363100012253655": "Op", "0363100012253661": "Mb", "0363100012253676": "Ab", "0363100012253680": "Gb", "0363100012253697": "Wp", "0363100012253721": "Wp", "0363100012253725": "Ab", "0363100012253728": "Gp", "0363100012253762": "Wp", "0363100012253788": "Kp", "0363100012253895": "Wr", "0363100012253957": "Dp", "0363100012254041": "Kp", "0363100012254079": "Ac", "0363100012254172": "Ap", "0363100012254199": "Ap", "0363100012254200": "Ap", "0363100012254288": "Ob", "0363100012254330": "Wp", "0363100012254336": "Ab", "0363100012254339": "Mb", "0363100012254398": "Mb", "0363100012254415": "Ac", "0363100012254419": "Br", "0363100012254471": "Gp", "0363100012254473": "Bb", "0363100012254477": "Dp", "0363100012254520": "Cr", "0363100012254530": "Sb", "0363100012254540": "Kc", "0363100012254541": "Kp", "0363100012254542": "Uc", "0363100012254553": "Ac", "0363100012254594": "Ac", "0363100012254595": "Ab", "0363100012254669": "Ab", "0363100012254778": "Ab", "0363100012254783": "Wc", "0363100012255015": "Wp", "0363100012255026": "Mb", "0363100012255059": "Rc", "0363100012255074": "Nb", "0363100012255075": "Wp", "0363100012255076": "Wb", "0363100012255088": "Mb", "0363100012570002": "Ab", "0363100012570025": "Ab", "0363100012570033": "Ab", "0363100012570099": "Bp", "0363100012570100": "Gr", "0363100012570101": "Gb", "0363100012570102": "Wb", "0363100012570133": "Wp", "0363100012570343": "Op", "0363100012570428": "Nb", "0363100012570585": "Gc", "0363100012570811": "Mb", "0363100012571248": "Ar", "0363100012571254": "Ac", "0363100012571325": "Ar", "0363100012571556": "Gc", "0363100012571586": "Mb", "0363100012571593": "Mp", "0363100012571596": "Kr", "0363100012571651": "Wr", "0363100012571975": "Mb", "0363100012572200": "Gb", "0363100012572230": "Mr", "0363100100091245": "Ab", "0363100100091567": "Bb", "0363100100091750": "Ab", "0363100100091814": "Gc", "0363100100092242": "Ab", "0363100100092320": "Yb", "0384100000000073": "Uc", "0384100000000090": "Gr", "0384100000000119": "Op", "0384100000000141": "Dp", "0384100000000160": "Bp", "0384100000000588": "Mb", "0384100000000636": "Gb", "0384100000000676": "Ob", "0384100000000682": "Mp", "0384100000000697": "Gb", "0384100000001005": "Mb", "0384100000001044": "Ar", "0384100000001045": "Sb", "0384100000001187": "Dr", "0384100000001188": "Ab", "0384100000001656": "Ar", "0384100000001657": "Dr", "0384100000001734": "Wp", "0384100000001965": "Wb", "0384100000003304": "Gr", "0384100000003679": "Gc", "0384100000003680": "Ar", "0384100000011574": "Mb", "0394100000207859": "Op", "0394100000208426": "Bb", "0394100000208753": "Ab", "0394100000209725": "Wr", "0394100000209780": "Qb", "0394100000210002": "Cp", "0394100000210388": "Ab", "0394100000210476": "Gr", "0394100000210998": "Wb", "0394100000216963": "Cr", "0394100000218924": "Wb", "0394100000220935": "Mb", "0394100000223273": "Gb", "0394100000224502": "Ab", "0394100000238623": "Mb", "0394100001002412": "Dp", "0394100001010320": "Dr", "0394100001010330": "Gr", "0394100001010332": "Wr", "0394100001010349": "Mb", "0394100001021405": "Mr", "0394100001021957": "Cb", "0394100001021964": "Ab", "0394100001022026": "Ab", "0394100001022028": "Ab", "0394100001022346": "Gb", "0394100001022468": "Gb", "0394100001022612": "Ar", "0394100001026571": "Mb", "0394100003056824": "Gb", "0415100000000091": "Nb", "0415100000000125": "Wp", "0415100000000252": "Db", "0415100000000253": "Mb", "0415100000000254": "Ap", "0415100000000611": "Ac", "0415100000000746": "Bb", "0415100000002272": "Wr", "0415100000003031": "Ab", "0415100000004020": "Wb", "0415100000004368": "Mb", "0415100000006816": "Wp", "0431100000003209": "Ab", "0431100000003909": "Wr", "0431100000003910": "Ab", "0431100000003916": "Gb", "0431100000003917": "Ab", "0431100000003920": "Gb", "0431100000003941": "Ab", "0431100000004457": "Ab", "0431100000005184": "Gb", "0431100000005950": "Wp", "0431100000005973": "Ab", "0431100000006308": "Ab", "0431100000006309": "Gc", "0431100000006310": "Gb", "0437100000000056": "Sb", "0437100000000097": "Wr", "0437100000000104": "Mb", "0437100000000121": "Br", "0437100000000175": "Gb", "0437100000000176": "Wr", "0437100000000177": "Sb", "0437100000000204": "Ab", "0437100000000206": "Mb", "0437100000000225": "Ap", "0437100000000229": "Wr", "0437100000000230": "Ap", "0437100000000242": "Rr", "0437100000000243": "Wb", "0437100000000244": "Op", "0437100000000273": "Gr", "0437100000000274": "Wb", "0437100000000275": "Ab", "0437100000000276": "Mp", "0437100000000277": "Br", "0437100000000375": "Mr", "0437100000001372": "Cb", "0437100000002059": "Gr", "0437100000002257": "Gb", "0437100000002668": "Op", "0437100000003801": "Kc", "0437100000003802": "Ar", "0437100000003907": "Op", "0437100000003909": "Yr", "0437100000003920": "Ac", "0437100000004035": "Wr", "0437100000004056": "Op", "0437100000004130": "Wr", "0437100000004217": "Yr", "0437100000004219": "Mp", "0437100000004275": "Bb", "0437100000004276": "Mb", "0437100000004528": "Ab", "0437100000004612": "Wb", "0437100000004614": "Bp", "0437100000004756": "Ar", "0437100000004757": "Gc", "0437100000004778": "Ac", "0437100000004781": "Cp", "0437100000004806": "Gb", "0437100000004857": "Mr", "0437100000004941": "Gr", "0437100000004992": "Bb", "0437100000005151": "Ab", "0437100000005220": "Gb", "0437100000005235": "Wc", "0437100000005238": "Gc", "0437100000005292": "Mp", "0437100000005473": "Rr", "0437100000005599": "Gb", "0437100000005704": "Ar", "0437100000005705": "Mb", "0437100000005827": "Ab", "0437100000005866": "Mb", "0437100000005933": "Gb", "0437100000006036": "Gb", "0437100000006230": "Gb", "0437100000006592": "Op", "0437100000007101": "Wp", "0437100000007107": "Op", "0437100000007237": "Gb", "0437100000007238": "Qp", "0437100000007379": "Gb", "0437100000007467": "Gb", "0437100000007497": "Bb", "0437100000007554": "Gc", "0437100000007618": "Yr", "0437100000007621": "Ar", "0437100000007632": "Op", "0437100000007755": "Ar", "0437100000007780": "Gb", "0437100000007781": "Kp", "0437100000008116": "Gb", "0437100000008132": "Yp", "0437100000008133": "Yp", "0437100000008185": "Wp", "0437100000008207": "Gb", "0437100000008225": "Mb", "0437100012226512": "Ac", "0437100012226513": "Dr", "0437100012226548": "Gc", "0437100012226637": "Bb", "0437100012226773": "Gb", "0437100012226775": "Ar", "0437100012226776": "Gc", "0437100012226783": "Kr", "0437100012226797": "Ar", "0437100012226866": "Ar", "0437100012226884": "Kc", "0437100012226919": "Gc", "0437100012226981": "Ab", "0437100012227525": "Ab", "0437100012227561": "Ab", "0457100000007041": "Gr", "0457100000007063": "Ac", "0457100000027523": "Wp", "0457100000055091": "Yr", "0457100000055270": "Or", "0457100000055496": "Dp", "0457100000055507": "Ar", "0457100000055546": "Wr", "0457100000055551": "Wb", "0457100000055597": "Yb", "0457100000055632": "Mr", "0457100000055633": "Ab", "0457100000055645": "Ob", "0457100000055654": "Gb", "0457100000055655": "Gb", "0457100000055656": "Gb", "0457100000055660": "Yb", "0457100000055661": "Ob", "0457100000055662": "Bp", "0457100000056230": "Gb", "0457100000056248": "Ab", "0457100000056264": "Gb", "0457100000056266": "Gr", "0457100000056527": "Wp", "0457100000056528": "Wb", "0457100000056529": "Wr", "0457100000056531": "Ab", "0457100000056532": "Mb", "0457100000056533": "Gb", "0457100000056534": "Gr", "0457100000056536": "Gp", "0457100000056537": "Kb", "0457100000056538": "Ab", "0457100000056543": "Mr", "0457100000056544": "Mr", "0457100000056566": "Op", "0457100000056573": "Ab", "0457100000056574": "Gr", "0457100000056585": "Ar", "0457100000056586": "Ap", "0457100000056587": "Wr", "0457100000056588": "Mb", "0457100000056589": "Gb", "0457100000056591": "Gp", "0457100000056592": "Gp", "0457100000056594": "Yp", "0457100000056595": "Bb", "0457100000056596": "Gp", "0457100000056597": "Mr", "0457100000056598": "Mp", "0457100000056599": "Gp", "0457100000056600": "Bp", "0457100000056601": "Gp", "0457100000056602": "Gb", "0457100000056603": "Gb", "0457100000056604": "Gb", "0457100000056605": "Sc", "0457100000056607": "Wp", "0457100000056608": "Gb", "0457100000056609": "Bb", "0457100000056613": "Ab", "0457100000056614": "Gb", "0457100000056615": "Bb", "0457100000056617": "Mb", "0457100000056618": "Ac", "0457100000056619": "Ab", "0457100000056620": "Gb", "0457100000056621": "Gr", "0457100000056622": "Ur", "0457100000056623": "Ab", "0457100000056624": "Ac", "0457100000056625": "Ab", "0457100000056626": "Bb", "0457100000056627": "Ab", "0457100000056628": "Mb", "0457100000056629": "Ar", "0457100000056630": "Db", "0457100000056631": "Mb", "0457100000056633": "Ab", "0457100000056634": "Bb", "0457100000056635": "Gb", "0457100000056636": "Gb", "0457100000056638": "Wb", "0457100000056639": "Ur", "0457100000056640": "Nb", "0457100000056641": "Ar", "0457100000056642": "Gb", "0457100000056643": "Ap", "0457100000056644": "Mb", "0457100000056645": "Wr", "0457100000056647": "Mr", "0457100000056649": "Gb", "0457100000056650": "Gb", "0457100000056654": "Wb", "0457100000056656": "Mb", "0457100000056928": "Wp", "0457100000056952": "Gr", "0457100000057008": "Wp", "0457100000057048": "Wp", "0457100000057181": "Yb", "0457100000057182": "Bb", "0457100000057183": "Mb", "0457100000057474": "Bb", "0457100000057476": "Ar", "0457100000057478": "Wb", "0457100000057479": "Wb", "0457100000057482": "Ab", "0457100000057487": "Ab", "0457100000057489": "Or", "0457100000057492": "Gb", "0457100000057497": "Yr", "0457100000057522": "Wp", "0457100000057527": "Yr", "0457100000057563": "Gc", "0457100000058739": "Ab", "0457100000058760": "Gb", "0457100000060131": "Dp", "0457100000060551": "Wr", "0457100000061795": "Ab", "0457100000062579": "Op", "0457100000062717": "Yp", "0457100000062818": "Db", "0457100000063046": "Ab", "0457100000063053": "Gb", "0457100000063278": "Ob", "0457100000063776": "Yp", "0457100000063843": "Ap", "0457100000063852": "Dp", "0457100000065049": "Gb", "0457100000066521": "Wb", "0457100000066554": "Yp", "0457100000066793": "Rr", "0457100000067829": "Mr", "0479100000000022": "Cb", "0479100000000031": "Cb", "0479100000000044": "Wb", "0479100000000055": "Mb", "0479100000000063": "Gb", "0479100000000068": "Ab", "0479100000000070": "Wr", "0479100000000071": "Ab", "0479100000000074": "Mb", "0479100000000082": "Ab", "0479100000000086": "Gb", "0479100000000088": "Ap", "0479100000000089": "Gb", "0479100000000145": "Ub", "0479100000000166": "Br", "0479100000000187": "Bb", "0479100000000195": "Mb", "0479100000000218": "Mr", "0479100000000257": "Mb", "0479100000000269": "Ub", "0479100000000326": "Mb", "0479100000000347": "Yr", "0479100000000354": "Cb", "0479100000000361": "Cb", "0479100000000369": "Mb", "0479100000000385": "Cb", "0479100000000387": "Br", "0479100000000420": "Mb", "0479100000000483": "Gb", "0479100000000495": "Wb", "0479100000000528": "Ab", "0479100000000610": "Wb", "0479100000000614": "Ab", "0479100000000633": "Wb", "0479100000000670": "Bb", "0479100000000678": "Bb", "0479100000000684": "Wb", "0479100000000747": "Ap", "0479100000000752": "Mb", "0479100000000767": "Gb", "0479100000000782": "Mb", "0479100000000839": "Op", "0479100000000950": "Br", "0479100000001038": "Sb", "0479100000001045": "Gc", "0479100000001080": "Gb", "0479100000001094": "Wb", "0479100000001189": "Mp", "0479100000001326": "Gp", "0479100000002094": "Dr", "0479100000002416": "Bb", "0479100000002603": "Mb", "0479100000002612": "Gr", "0479100000003907": "Ar", "0479100000080681": "Gb", "0479100000080903": "Mr", "0479100000082259": "Mb", "0479100000082261": "Mb", "0479100000083185": "Wc", "0479100000087084": "Mb", "0479100000088954": "Kp", "0479100000089627": "Mb", "0479100000126100": "Sb", "0852100000012366": "Ab" } };
@@ -15689,8 +13471,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const sash = recipe.sash ?? (recipe.family === "punched" ? "plain" : "transom"), trim = recipe.trimDensity ?? "restrained";
     const material = recipe.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick");
     const key = `${recipe.openingGroup ?? "none"}|${recipe.groundAssembly ?? "none"}|${recipe.windowHead ?? "flat"}|${archetype}|${recipe.facadeAssembly ?? "none"}|${recipe.entranceAssembly ?? "none"}|${material}|${recipe.family}|${proportion}|${dark}|${pale}|${lintel}|${sash}|${trim}`;
-    const cached11 = recipeStyles.get(key);
-    if (cached11) return cached11[(h >>> 4) % cached11.length];
+    const cached10 = recipeStyles.get(key);
+    if (cached10) return cached10[(h >>> 4) % cached10.length];
     const scored = styles.map((v, i) => ({ i, score: (v.shape === "segmental" === (recipe.windowHead === "segmental") ? 8e3 : 0) + ((v.openingGroup ?? "none") === (recipe.openingGroup ?? "none") ? 4e3 : 0) + ((v.groundAssembly ?? "none") === (recipe.groundAssembly ?? "none") ? 2e3 : 0) + ((v.entranceAssembly ?? "none") === (recipe.entranceAssembly ?? "none") ? 1e3 : 0) + ((v.facadeAssembly ?? "none") === (recipe.facadeAssembly ?? "none") ? 1e3 : 0) + ((v.wallMaterial ?? (archetype === "modern" ? "smooth" : "brick")) === material ? 25 : 0) + ((v.sash ?? "six-over-six") === sash ? 50 : 0) + (v.trimDensity === trim ? 40 : 0) + ((v.family ?? "masonry") === recipe.family ? 100 : 0) + ((v.proportions ?? "tall") === proportion ? 8 : 0) + (!!v.paleAccents === pale ? 12 : 0) + (v.frameTone === "dark" === dark ? 10 : 0) + ((v.lintel ?? "flat") === lintel ? 6 : 0) }));
     const max = Math.max(...scored.map((v) => v.score)), ties = scored.filter((v) => v.score === max);
     const indices = ties.map((v) => v.i);
@@ -15813,19 +13595,19 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const q2 = search ? /[?&]pilasterTone=(\w+)/.exec(search)?.[1] : void 0, v = q2 ?? env;
     return v === "0" || v === "off" || v === "false" ? false : v === "1" || v === "on" || v === "true" ? true : PILASTER_TONE_DEFAULT_ON;
   }
-  var cached8;
+  var cached7;
   function pilasterToneOn() {
-    if (cached8 !== void 0) return cached8;
+    if (cached7 !== void 0) return cached7;
     const g3 = globalThis;
-    return cached8 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
+    return cached7 = pilasterToneEnabled(g3.location?.search ?? null, g3.process?.env?.PILASTER_TONE ?? null);
   }
   var PILASTER_ID = "corner-pilasters";
   function pilasterStated(c2) {
     return !!(c2.registerForce?.includes(PILASTER_ID) || c2.statedFirst?.includes(PILASTER_ID) || c2.recipe?.paleAccents === true);
   }
-  function darker(hex3, k) {
-    const v = [1, 3, 5].map((i) => parseInt(hex3.slice(i, i + 2), 16));
-    if (!/^#[0-9a-fA-F]{6}$/.test(hex3) || v.some((n) => !Number.isFinite(n))) return hex3;
+  function darker(hex, k) {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    if (!/^#[0-9a-fA-F]{6}$/.test(hex) || v.some((n) => !Number.isFinite(n))) return hex;
     return "#" + v.map((n) => Math.max(0, Math.min(255, Math.round(n * k))).toString(16).padStart(2, "0")).join("");
   }
   function pilasterHex(c2, pale, on = pilasterToneOn()) {
@@ -16084,11 +13866,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   // src/canalRecall/feedbackLateFlags.ts
   function flag3(global, name, env) {
     const off = new RegExp(`[?&]${name}=(0|false|off)\\b`);
-    let cached11;
+    let cached10;
     return () => {
       const g3 = globalThis;
       if (typeof g3[global] === "boolean") return g3[global];
-      return cached11 ??= !(off.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "0");
+      return cached10 ??= !(off.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "0");
     };
   }
   var flowerFitOn = flag3("__canalRecallFlowerFit", "flowerFit", "FLOWER_FIT");
@@ -16254,8 +14036,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   var IRON = "#1f2124";
   var LUIKEN = ["#2c4f33", "#7a1f2b", "#1f2a2a", "#2c4f33"];
   var pickOf = (list, r) => list[Math.floor(r * list.length) % list.length];
-  function shadeHex2(hex3, k) {
-    const v = [1, 3, 5].map((i) => parseInt(hex3.slice(i, i + 2), 16));
+  function shadeHex2(hex, k) {
+    const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
     const out = v.map((c2) => Math.max(0, Math.min(255, Math.round(k <= 1 ? c2 * k : c2 + (255 - c2) * (k - 1)))));
     return `#${out.map((c2) => c2.toString(16).padStart(2, "0")).join("")}`;
   }
@@ -16468,7 +14250,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const w = x1 - x0, h = z1 - z0, F = Math.min(g3.frameM, w * 0.2, h * 0.12), B = g3.barM;
     if (w < 0.3 || h < 0.4) return [];
     const gx0 = x0 + F, gx1 = x1 - F, gz0 = z0 + F, gz1 = z1 - F, out = [];
-    const glass = (a, b, hex3) => out.push({ x0: gx0, x1: gx1, z0: a, z1: b, out: ROW_SASH_OUT.glass, hex: hex3 });
+    const glass = (a, b, hex) => out.push({ x0: gx0, x1: gx1, z0: a, z1: b, out: ROW_SASH_OUT.glass, hex });
     const piece = (a0, a1, b0, b1) => out.push({ x0: a0, x1: a1, z0: b0, z1: b1, out: ROW_SASH_OUT.frame, hex: WHITE });
     const vbar = (x, b0, b1) => piece(x - B / 2, x + B / 2, b0, b1);
     const hbar = (z, wide = 1) => piece(gx0, gx1, z - B * wide / 2, z + B * wide / 2);
@@ -16517,8 +14299,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     const z = headLine(c2, w, headRise(g3, w.x1 - w.x0));
     if (z === null) return;
-    const hex3 = { white: WHITE, brick: shadeHex2(c2.wallHex, 0.78), stone: shadeHex2(c2.wallHex, 0.6), glass: ARCH_GLASS };
-    for (const p of headPieces(g3, w.x0, w.x1, z, w.z0)) s2.wallQuad(c2.f, p.pts, p.out, hex3[p.tone]);
+    const hex = { white: WHITE, brick: shadeHex2(c2.wallHex, 0.78), stone: shadeHex2(c2.wallHex, 0.6), glass: ARCH_GLASS };
+    for (const p of headPieces(g3, w.x0, w.x1, z, w.z0)) s2.wallQuad(c2.f, p.pts, p.out, hex[p.tone]);
   }
   var ROW_BASEMENT = { under: 0.05, out: 0.03, course: 0.32, joint: 0.025, ledge: 0.12, ledgeOut: 0.08, doorW: 1, doorH: 2.3, ring: 0.2, recess: "#202326" };
   var ROW_ERKER = {
@@ -16569,12 +14351,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const E = ROW_ERKER, f7 = c2.f, { xa, xb, fa, fb, d, zb, zt } = p;
     const P2 = (x, o, z) => [f7.x0 + f7.ux * x + f7.nx * o, f7.y0 + f7.uy * x + f7.ny * o, z];
     const faces = [[[xa, 0], [fa, d]], [[fa, d], [fb, d]], [[fb, d], [xb, 0]]];
-    const quadOn = (q2, u0, u1, out, z0, z1, hex3) => {
+    const quadOn = (q2, u0, u1, out, z0, z1, hex) => {
       const [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
       const nx = -dy / l, no = dx / l;
       const X = (u) => a[0] + dx * u + nx * out, O = (u) => a[1] + dy * u + no * out;
       const n = [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0];
-      s2.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex3);
+      s2.quad(P2(X(u0), O(u0), z0), P2(X(u1), O(u1), z0), P2(X(u1), O(u1), z1), P2(X(u0), O(u0), z1), n, hex);
     };
     for (const q2 of faces) if (Math.hypot(q2[1][0] - q2[0][0], q2[1][1] - q2[0][1]) > 0.05) quadOn(q2, 0, 1, 0, zb, zt, WHITE);
     s2.box(f7, xa - E.slabOut, xb + E.slabOut, 0, d + E.slabOut, zb - E.slab, zb, WHITE, true);
@@ -16636,6 +14418,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var RUSTIC = { course: 0.34, joint: 0.06, block: 0.95, stone: "#a3a199", jointHex: "#4f4d48", out: 0.07 };
   var ROW_BANDS = { spek: 0.1, spekLines: [0.04, 0.5, 0.96], spekOut: 0.03, course: 0.2, courseOut: 0.08, margin: 0.06, floor: 0.1, floorOut: 0.05, floorHex: "#a9a193" };
+  var SHUTTER_AJAR = 0.24;
+  var SHUTTER_ZINC = "#5d6163";
   var STOOP2 = { rise: 0.19, tread: 0.3, landing: 0.85, reach: 1.75, cheek: 0.22, side: 0.12, rail: 0.75, hex: "#a3a199", door: "#3b2f27", shutters: 0.4, maxRise: 3, lowRise: 0.95 };
   function stoopHiddenWindows(c2, x0, x1) {
     const floor = storeyZ(c2, 0);
@@ -16708,12 +14492,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     plinthTop: 0.5
   };
   function rowGroundSurround(c2, s2, d, dc, z0) {
-    const K2 = ROW_DOORCASE, hex3 = dc.material === "stone" ? K2.stone : WHITE, L = c2.f.len;
+    const K2 = ROW_DOORCASE, hex = dc.material === "stone" ? K2.stone : WHITE, L = c2.f.len;
     const wins = windowSpans(c2, -1);
     const opens = [[d.x - d.hw, d.x + d.hw, d.z1], ...wins.map((w) => [w.x - w.hw, w.x + w.hw, w.z1])].sort((p, q2) => p[0] - q2[0]);
     const zt = Math.max(...opens.map((o) => o[2])) + 0.08, P2 = K2.pilaster + 0.06, zf = zt + K2.frieze + 0.08, zc = zf + K2.cornice;
     const xs = [0, L - P2, ...[d.x - d.hw - 0.06 - P2, d.x + d.hw + 0.06].filter((a) => a > P2 + 0.1 && a + P2 < L - P2 - 0.1)];
-    const shadow = shadeHex2(hex3, 0.5);
+    const shadow = shadeHex2(hex, 0.5);
     for (const a of xs) for (const [p, q2] of [[a - 0.07, a], [a + P2, a + P2 + 0.07]]) if (p >= 0 && q2 <= L) s2.strip(c2.f, p, q2, 0.045, z0, zt, shadow);
     s2.strip(c2.f, 0, L, 0.045, zt - 0.09, zt, shadow);
     if (wins.length) {
@@ -16722,59 +14506,59 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         if (b - a < 0.9) continue;
         const g0 = z0 + 0.45, g1 = zt - 0.1, F = 0.07, bar = 0.06, tz = g0 + (g1 - g0) * 0.74;
         s2.strip(c2.f, a, b, 0.05, g0, g1, K2.glass);
-        for (const [p, q2, r, u] of [[a, b, g0 - F, g0], [a, b, g1, g1 + F], [a - F, a, g0 - F, g1 + F], [b, b + F, g0 - F, g1 + F]]) s2.strip(c2.f, p, q2, 0.06, r, u, hex3);
+        for (const [p, q2, r, u] of [[a, b, g0 - F, g0], [a, b, g1, g1 + F], [a - F, a, g0 - F, g1 + F], [b, b + F, g0 - F, g1 + F]]) s2.strip(c2.f, p, q2, 0.06, r, u, hex);
         for (const k of [1, 2]) {
           const x = a + (b - a) * k / 3;
-          s2.strip(c2.f, x - bar / 2, x + bar / 2, 0.062, g0, g1, hex3);
+          s2.strip(c2.f, x - bar / 2, x + bar / 2, 0.062, g0, g1, hex);
         }
-        s2.strip(c2.f, a, b, 0.062, tz - bar / 2, tz + bar / 2, hex3);
-        s2.strip(c2.f, a, b, 0.055, z0, g0 - F, shadeHex2(hex3, 0.92));
+        s2.strip(c2.f, a, b, 0.062, tz - bar / 2, tz + bar / 2, hex);
+        s2.strip(c2.f, a, b, 0.055, z0, g0 - F, shadeHex2(hex, 0.92));
       }
     }
     for (const a of xs) {
-      s2.box(c2.f, a, a + P2, 0, K2.out, z0, zt, hex3);
-      s2.box(c2.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex3);
-      s2.box(c2.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, zt - 0.12, zt, hex3);
+      s2.box(c2.f, a, a + P2, 0, K2.out, z0, zt, hex);
+      s2.box(c2.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex);
+      s2.box(c2.f, a - 0.03, a + P2 + 0.03, 0, K2.out + 0.03, zt - 0.12, zt, hex);
     }
-    s2.box(c2.f, 0, L, 0, K2.out, zt, zf, hex3);
+    s2.box(c2.f, 0, L, 0, K2.out, zt, zf, hex);
     s2.strip(c2.f, 0, L, K2.out + 5e-3, zf - 0.05, zf, shadow);
-    s2.box(c2.f, 0, L, 0, K2.corniceOut, zf, zc, hex3);
+    s2.box(c2.f, 0, L, 0, K2.corniceOut, zf, zc, hex);
   }
   var ROW_GROUND_FRAME = { post: 0.15, rail: 0.12, beam: 0.18, out: 0.09, corniceOut: 0.16, cornice: 0.08, sill: 0.3, bar: 0.05, entresol: 0.58, tiers: 0.5, under: 0.3 };
   function rowGroundFrame(c2, s2, d, dc, z0) {
-    const K2 = ROW_GROUND_FRAME, hex3 = dc.material === "stone" ? ROW_DOORCASE.stone : WHITE, L = c2.f.len, P2 = K2.post;
+    const K2 = ROW_GROUND_FRAME, hex = dc.material === "stone" ? ROW_DOORCASE.stone : WHITE, L = c2.f.len, P2 = K2.post;
     const wins = windowSpans(c2, -1);
     const opens = [{ a: d.x - d.hw, b: d.x + d.hw, z1: d.z1, door: true }, ...wins.map((w) => ({ a: w.x - w.hw, b: w.x + w.hw, z1: w.z1, door: false }))].sort((p, q2) => p.a - q2.a);
     const next = Array.from({ length: c2.layout.storeys + 1 }, (_, k) => storeyZ(c2, k)).find((z) => z > z0 + 1.5);
     const two = dc.tiers === 2 && next !== void 0, top = Math.max(...opens.map((o) => o.z1)) + 0.08;
     const zt = two ? Math.max(top, next - K2.under - K2.beam - K2.cornice) : top, ze = z0 + (zt - z0) * Math.min(0.8, Math.max(0.4, dc.entresol ?? (two ? K2.tiers : K2.entresol)));
     const cuts = [0, ...opens.slice(1).map((o, i) => (opens[i].b + o.a) / 2), L];
-    const shadow = shadeHex2(hex3, 0.5), leaf = dc.door === "black" ? ROW_DOORCASE.black : dc.door ?? STOOP2.door;
+    const shadow = shadeHex2(hex, 0.5), leaf = dc.door === "black" ? ROW_DOORCASE.black : dc.door ?? STOOP2.door;
     for (let i = 0; i < opens.length; i++) {
       const a = cuts[i] + (i ? P2 / 2 : P2), b = cuts[i + 1] - (i + 1 < opens.length ? P2 / 2 : P2);
       if (b - a < 0.3) continue;
       const mid = (a + b) / 2, g0 = opens[i].door ? d.z0 : z0 + K2.sill;
       s2.strip(c2.f, a, b, 0.05, ze + K2.rail / 2, zt, ROW_DOORCASE.glass);
-      s2.strip(c2.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, ze, zt, hex3);
+      s2.strip(c2.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, ze, zt, hex);
       if (opens[i].door) {
         s2.strip(c2.f, a, b, 0.05, g0, ze, leaf);
         for (const [p, q2] of [[g0 + 0.15, g0 + (ze - g0) * 0.42], [g0 + (ze - g0) * 0.5, ze - 0.15]]) s2.strip(c2.f, a + 0.1, b - 0.1, 0.06, p, q2, shadeHex2(leaf, dc.door === "black" ? 1.1 : 1.12));
       } else {
         s2.strip(c2.f, a, b, 0.05, g0, ze - K2.rail / 2, ROW_DOORCASE.glass);
-        s2.strip(c2.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, g0, ze, hex3);
-        s2.strip(c2.f, a, b, 0.06, g0 + (ze - g0) * 0.72 - K2.bar / 2, g0 + (ze - g0) * 0.72 + K2.bar / 2, hex3);
-        s2.strip(c2.f, a, b, 0.055, z0, g0, shadeHex2(hex3, 0.92));
+        s2.strip(c2.f, mid - K2.bar / 2, mid + K2.bar / 2, 0.06, g0, ze, hex);
+        s2.strip(c2.f, a, b, 0.06, g0 + (ze - g0) * 0.72 - K2.bar / 2, g0 + (ze - g0) * 0.72 + K2.bar / 2, hex);
+        s2.strip(c2.f, a, b, 0.055, z0, g0, shadeHex2(hex, 0.92));
       }
     }
     for (let i = 0; i < cuts.length; i++) {
       const a = i === 0 ? 0 : i === cuts.length - 1 ? L - P2 : cuts[i] - P2 / 2;
       for (const [p, q2] of [[a - 0.06, a], [a + P2, a + P2 + 0.06]]) if (p >= 0 && q2 <= L) s2.strip(c2.f, p, q2, 0.045, z0, zt, shadow);
-      s2.box(c2.f, a, a + P2, 0, K2.out, z0, zt, hex3);
+      s2.box(c2.f, a, a + P2, 0, K2.out, z0, zt, hex);
     }
-    s2.box(c2.f, 0, L, 0, K2.out - 0.02, ze - K2.rail / 2, ze + K2.rail / 2, hex3);
+    s2.box(c2.f, 0, L, 0, K2.out - 0.02, ze - K2.rail / 2, ze + K2.rail / 2, hex);
     s2.strip(c2.f, 0, L, 0.045, zt - 0.06, zt, shadow);
-    s2.box(c2.f, 0, L, 0, K2.out, zt, zt + K2.beam, hex3);
-    s2.box(c2.f, 0, L, 0, K2.corniceOut, zt + K2.beam, zt + K2.beam + K2.cornice, hex3);
+    s2.box(c2.f, 0, L, 0, K2.out, zt, zt + K2.beam, hex);
+    s2.box(c2.f, 0, L, 0, K2.corniceOut, zt + K2.beam, zt + K2.beam + K2.cornice, hex);
   }
   var ROW_TIMBER_CORNICE = {
     corona: 0.2,
@@ -16894,70 +14678,70 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       s2.box(c2.f, a, b, 0.02, out, t + Bq.h - 0.12, t + Bq.h, P2);
     }
   }
-  function wallDisc(c2, s2, x, z, r, out, hex3, n = 12) {
+  function wallDisc(c2, s2, x, z, r, out, hex, n = 12) {
     for (let i = 0; i < n; i++) {
       const a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n;
-      s2.wallQuad(c2.f, [[x, z], [x + r * Math.cos(a0), z + r * Math.sin(a0)], [x + r * Math.cos(a1), z + r * Math.sin(a1)], [x, z]], out, hex3);
+      s2.wallQuad(c2.f, [[x, z], [x + r * Math.cos(a0), z + r * Math.sin(a0)], [x + r * Math.cos(a1), z + r * Math.sin(a1)], [x, z]], out, hex);
     }
   }
-  function wallBar(c2, s2, p, q2, w, out, hex3) {
+  function wallBar(c2, s2, p, q2, w, out, hex) {
     const dx = q2[0] - p[0], dz = q2[1] - p[1], L = Math.hypot(dx, dz) || 1, nx = -dz / L * w / 2, nz = dx / L * w / 2;
-    s2.wallQuad(c2.f, [[p[0] + nx, p[1] + nz], [q2[0] + nx, q2[1] + nz], [q2[0] - nx, q2[1] - nz], [p[0] - nx, p[1] - nz]], out, hex3);
+    s2.wallQuad(c2.f, [[p[0] + nx, p[1] + nz], [q2[0] + nx, q2[1] + nz], [q2[0] - nx, q2[1] - nz], [p[0] - nx, p[1] - nz]], out, hex);
   }
   function rowDoorcase(c2, s2, d, dc, z0 = d.z0, own = true) {
-    const K2 = ROW_DOORCASE, hex3 = dc.material === "stone" ? K2.stone : WHITE, x0 = d.x - d.hw, x1 = d.x + d.hw;
+    const K2 = ROW_DOORCASE, hex = dc.material === "stone" ? K2.stone : WHITE, x0 = d.x - d.hw, x1 = d.x + d.hw;
     const leaf = dc.door === "black" ? K2.black : dc.door ?? STOOP2.door;
     const fan2 = dc.fanlight === false ? 0 : Math.min(K2.fan, (d.z1 - d.z0) * 0.25), zf = d.z1 - fan2;
     s2.strip(c2.f, x0, x1, 0.03, d.z0, zf, leaf);
     for (const [a2, b2] of [[d.z0 + 0.15, d.z0 + (zf - d.z0) * 0.42], [d.z0 + (zf - d.z0) * 0.5, zf - 0.15]]) s2.strip(c2.f, x0 + 0.1, x1 - 0.1, 0.045, a2, b2, shadeHex2(leaf, 1.1));
     if (fan2 > 0) {
       s2.strip(c2.f, x0, x1, 0.03, zf, d.z1, K2.glass);
-      s2.strip(c2.f, x0, x1, 0.05, zf, zf + K2.bar * 1.5, hex3);
+      s2.strip(c2.f, x0, x1, 0.05, zf, zf + K2.bar * 1.5, hex);
       if (dc.fanlight === "oval" || dc.fanlight === "oval-spoked") {
         const xm = (x0 + x1) / 2, zm = (zf + d.z1) / 2, hx = (x1 - x0) / 2 - 0.03, hz = (d.z1 - zf) / 2 - 0.03, n = 18;
         for (let i = 0; i < n; i++) {
           const a0 = 2 * Math.PI * i / n, a1 = 2 * Math.PI * (i + 1) / n;
-          wallBar(c2, s2, [xm + hx * Math.cos(a0), zm + hz * Math.sin(a0)], [xm + hx * Math.cos(a1), zm + hz * Math.sin(a1)], K2.bar, 0.05, hex3);
+          wallBar(c2, s2, [xm + hx * Math.cos(a0), zm + hz * Math.sin(a0)], [xm + hx * Math.cos(a1), zm + hz * Math.sin(a1)], K2.bar, 0.05, hex);
         }
         if (dc.fanlight === "oval-spoked") {
-          for (const [p, q2] of [[[xm - hx, zm], [x0, zm]], [[xm + hx, zm], [x1, zm]], [[xm, zm + hz], [xm, d.z1]], [[xm, zm - hz], [xm, zf]]]) wallBar(c2, s2, p, q2, K2.bar, 0.05, hex3);
+          for (const [p, q2] of [[[xm - hx, zm], [x0, zm]], [[xm + hx, zm], [x1, zm]], [[xm, zm + hz], [xm, d.z1]], [[xm, zm - hz], [xm, zf]]]) wallBar(c2, s2, p, q2, K2.bar, 0.05, hex);
         } else {
           const pts = [[xm - hx * 0.4, zm], [xm, zm + hz * 0.45], [xm + hx * 0.4, zm], [xm, zm - hz * 0.45]];
-          for (let i = 0; i < 4; i++) wallBar(c2, s2, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex3);
+          for (let i = 0; i < 4; i++) wallBar(c2, s2, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex);
         }
       } else if (dc.fanlight === "diamond") {
         const xm = (x0 + x1) / 2, zm = (zf + d.z1) / 2, hx = (x1 - x0) / 2, hz = (d.z1 - zf) / 2;
         for (const k of [1, 0.5]) {
           const pts = [[xm - hx * k, zm], [xm, zm + hz * k], [xm + hx * k, zm], [xm, zm - hz * k]];
-          for (let i = 0; i < 4; i++) wallBar(c2, s2, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex3);
+          for (let i = 0; i < 4; i++) wallBar(c2, s2, pts[i], pts[(i + 1) % 4], K2.bar, 0.05, hex);
         }
       } else for (let i = 1; i < 4; i++) {
         const x = x0 + (x1 - x0) * i / 4;
-        s2.strip(c2.f, x - K2.bar / 2, x + K2.bar / 2, 0.05, zf, d.z1, hex3);
+        s2.strip(c2.f, x - K2.bar / 2, x + K2.bar / 2, 0.05, zf, d.z1, hex);
       }
     }
-    s2.strip(c2.f, x0 - 0.06, x0, 0.06, z0, d.z1, hex3);
-    s2.strip(c2.f, x1, x1 + 0.06, 0.06, z0, d.z1, hex3);
+    s2.strip(c2.f, x0 - 0.06, x0, 0.06, z0, d.z1, hex);
+    s2.strip(c2.f, x1, x1 + 0.06, 0.06, z0, d.z1, hex);
     if (!own) return;
     const pl0 = x0 - K2.gap - K2.pilaster, pr1 = x1 + K2.gap + K2.pilaster;
     for (const [a2, b2] of [[pl0, x0 - K2.gap], [x1 + K2.gap, pr1]]) {
-      s2.box(c2.f, a2, b2, 0, K2.out, z0, d.z1 + 0.05, hex3);
-      s2.box(c2.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex3);
-      s2.box(c2.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, d.z1 - 0.12, d.z1 + 0.05, hex3);
+      s2.box(c2.f, a2, b2, 0, K2.out, z0, d.z1 + 0.05, hex);
+      s2.box(c2.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, z0, z0 + 0.3, hex);
+      s2.box(c2.f, a2 - 0.03, b2 + 0.03, 0, K2.out + 0.03, d.z1 - 0.12, d.z1 + 0.05, hex);
     }
     const zt = d.z1 + 0.05, zc = zt + K2.frieze;
-    s2.box(c2.f, pl0, pr1, 0, K2.out, zt, zc, hex3);
-    s2.box(c2.f, pl0 - K2.over, pr1 + K2.over, 0, K2.corniceOut, zc, zc + K2.cornice, hex3);
+    s2.box(c2.f, pl0, pr1, 0, K2.out, zt, zc, hex);
+    s2.box(c2.f, pl0 - K2.over, pr1 + K2.over, 0, K2.corniceOut, zc, zc + K2.cornice, hex);
     const top = zc + K2.cornice, a = pl0 - K2.over, b = pr1 + K2.over, mid = (a + b) / 2, rise = Math.min(K2.rise, (b - a) * 0.22);
     if (dc.top === "pediment") {
-      s2.wallQuad(c2.f, [[a, top], [b, top], [mid, top + rise], [mid, top + rise]], K2.corniceOut - 0.04, hex3);
-      s2.wallQuad(c2.f, [[a - 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [a + 0.12, top]], K2.corniceOut, shadeHex2(hex3, 1.04));
-      s2.wallQuad(c2.f, [[b + 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [b - 0.12, top]], K2.corniceOut, shadeHex2(hex3, 1.04));
+      s2.wallQuad(c2.f, [[a, top], [b, top], [mid, top + rise], [mid, top + rise]], K2.corniceOut - 0.04, hex);
+      s2.wallQuad(c2.f, [[a - 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [a + 0.12, top]], K2.corniceOut, shadeHex2(hex, 1.04));
+      s2.wallQuad(c2.f, [[b + 0.04, top], [mid, top + rise + 0.06], [mid, top + rise - 0.04], [b - 0.12, top]], K2.corniceOut, shadeHex2(hex, 1.04));
     } else if (dc.top === "segmental") {
       const n = 10;
       for (let i = 0; i < n; i++) {
         const t0 = i / n, t1 = (i + 1) / n, h = (t) => rise * Math.sin(Math.PI * t);
-        s2.wallQuad(c2.f, [[a + (b - a) * t0, top], [a + (b - a) * t1, top], [a + (b - a) * t1, top + h(t1)], [a + (b - a) * t0, top + h(t0)]], K2.corniceOut - 0.04, hex3);
+        s2.wallQuad(c2.f, [[a + (b - a) * t0, top], [a + (b - a) * t1, top], [a + (b - a) * t1, top + h(t1)], [a + (b - a) * t0, top + h(t0)]], K2.corniceOut - 0.04, hex);
       }
     }
   }
@@ -17020,14 +14804,14 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return [a0, a0 + h];
   }
   var runFloorZ = (c2, k) => c2.base + c2.bandRun.groundM + k * c2.bandRun.storeyM;
-  function runBand(c2, s2, z0, z1, out, hex3) {
+  function runBand(c2, s2, z0, z1, out, hex) {
     if (z1 > c2.top - 0.3 || z0 < c2.base + c2.layout.groundM - 0.5) return;
     const m = 0.02, holes = [];
     for (const o of wallOpeningRects(c2)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
-    if (!holes.length) s2.strip(c2.f, 0, c2.f.len, out, z0, z1, hex3);
-    else rowBand(c2, s2, holes, z0, z1, out, hex3);
+    if (!holes.length) s2.strip(c2.f, 0, c2.f.len, out, z0, z1, hex);
+    else rowBand(c2, s2, holes, z0, z1, out, hex);
   }
-  function drawClearBand(c2, s2, k, z0, z1, out, hex3, minH = 0.035) {
+  function drawClearBand(c2, s2, k, z0, z1, out, hex, minH = 0.035) {
     const openings = wallOpeningRects(c2);
     const fit = fitBandToSpandrel(c2, k, z0, z1, minH, openings);
     if (!fit) return;
@@ -17036,18 +14820,18 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     for (const o of openings) {
       if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
     }
-    if (!cutHoles.length) s2.strip(c2.f, 0, c2.f.len, out, bz0, bz1, hex3);
-    else rowBand(c2, s2, cutHoles, bz0, bz1, out, hex3);
+    if (!cutHoles.length) s2.strip(c2.f, 0, c2.f.len, out, bz0, bz1, hex);
+    else rowBand(c2, s2, cutHoles, bz0, bz1, out, hex);
   }
-  function rowBand(c2, s2, holes, z0, z1, out, hex3) {
+  function rowBand(c2, s2, holes, z0, z1, out, hex) {
     const cut = holes.filter((h) => h[2] < z1 && h[3] > z0).sort((a, b) => a[0] - b[0]);
     let x = 0;
     for (const h of [...cut, [c2.f.len, c2.f.len, 0, 0]]) {
-      if (Math.min(c2.f.len, h[0]) - x > 0.12) s2.strip(c2.f, x, Math.min(c2.f.len, h[0]), out, z0, z1, hex3);
+      if (Math.min(c2.f.len, h[0]) - x > 0.12) s2.strip(c2.f, x, Math.min(c2.f.len, h[0]), out, z0, z1, hex);
       x = Math.max(x, h[1]);
     }
   }
-  function rowBands(c2, s2, kind, hex3) {
+  function rowBands(c2, s2, kind, hex) {
     if (!c2.rowDress) return false;
     const holes = rowBandHoles(c2), l = c2.layout, o = openingsOf(c2), top = c2.top - (c2.rowDress.cornice ? 0.95 : 0.3);
     if (kind === "speklagen") {
@@ -17072,8 +14856,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       if (rawZ + bandH > top) continue;
       const fit = fitBandToSpandrel(c2, k, rawZ, rawZ + bandH, 0.04, openings);
       if (!fit || fit[1] > top) continue;
-      if (kind === "floor-cornices") rowBand(c2, s2, holes, fit[0], fit[1], ROW_BANDS.floorOut, hex3);
-      else rowBand(c2, s2, holes, fit[0], fit[1], ROW_BANDS.courseOut, hex3);
+      if (kind === "floor-cornices") rowBand(c2, s2, holes, fit[0], fit[1], ROW_BANDS.floorOut, hex);
+      else rowBand(c2, s2, holes, fit[0], fit[1], ROW_BANDS.courseOut, hex);
     }
     return true;
   }
@@ -17344,11 +15128,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     ...ROW_COMPONENTS,
     { id: "kroonlijst", styles: CANAL, p: { canal: 0.6, c19: 0.15 }, wide: true, street: true, group: "crown", build: (c2, s2, r) => {
       if (c2.roofKind === "gable") return;
-      const t = c2.top, hex3 = r < 0.75 ? WHITE : CREAM;
-      s2.box(c2.f, 0, c2.f.len, 0, 0.16, t - 0.4, t - 0.28, hex3, true);
-      s2.box(c2.f, 0, c2.f.len, 0, 0.3, t - 0.28, t - 0.1, hex3, true);
-      s2.box(c2.f, 0, c2.f.len, 0, 0.4, t - 0.1, t, hex3, true);
-      for (const x of pierXs(c2).slice(0, 6)) s2.box(c2.f, Math.max(0, x - 0.09), Math.min(c2.f.len, x + 0.09), 0.04, 0.26, t - 0.7, t - 0.4, hex3);
+      const t = c2.top, hex = r < 0.75 ? WHITE : CREAM;
+      s2.box(c2.f, 0, c2.f.len, 0, 0.16, t - 0.4, t - 0.28, hex, true);
+      s2.box(c2.f, 0, c2.f.len, 0, 0.3, t - 0.28, t - 0.1, hex, true);
+      s2.box(c2.f, 0, c2.f.len, 0, 0.4, t - 0.1, t, hex, true);
+      for (const x of pierXs(c2).slice(0, 6)) s2.box(c2.f, Math.max(0, x - 0.09), Math.min(c2.f.len, x + 0.09), 0.04, 0.26, t - 0.7, t - 0.4, hex);
     } },
     { id: "console-cornice", styles: ["c19", "canal"], p: { c19: 0.4, canal: 0.12 }, wide: true, street: true, group: "crown", build: (c2, s2) => {
       if (c2.roofKind === "gable") return;
@@ -17453,8 +15237,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     // --- Windows ---------------------------------------------------------------------------------
     { id: "window-sills", styles: ["canal", "c19", "school"], p: { canal: 0.6, c19: 0.5, school: 0.35 }, wide: true, build: (c2, s2, r) => {
-      const hex3 = c2.style === "school" || r < 0.25 ? STONE : WHITE, n = storeysThatFit(c2, s2, 4, 6);
-      for (let k = c2.shopfront && c2.groundLevel ? 0 : -1; k < n; k++) for (const w of windowSpans(c2, k)) s2.strip(c2.f, w.x - w.hw - 0.07, w.x + w.hw + 0.07, 0.11, w.z0 - 0.08, w.z0, hex3);
+      const hex = c2.style === "school" || r < 0.25 ? STONE : WHITE, n = storeysThatFit(c2, s2, 4, 6);
+      for (let k = c2.shopfront && c2.groundLevel ? 0 : -1; k < n; k++) for (const w of windowSpans(c2, k)) s2.strip(c2.f, w.x - w.hw - 0.07, w.x + w.hw + 0.07, 0.11, w.z0 - 0.08, w.z0, hex);
     } },
     { id: "white-lintels", styles: CANAL, p: { canal: 0.4, c19: 0.12 }, wide: true, group: "window-head", build: (c2, s2, r) => {
       const o = openingsOf(c2);
@@ -17482,11 +15266,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { id: "stucco-hoods", styles: CANAL, p: { c19: 0.5, canal: 0.12 }, wide: true, group: "window-head", build: (c2, s2, r) => {
       if (openingsOf(c2).ribbon || c2.recipe?.windowHead === "segmental") return;
       const restrained = !!c2.recipe && c2.recipe.trimDensity !== "ornate";
-      const hex3 = r < 0.6 ? WHITE : CREAM, n = storeysThatFit(c2, s2, 6, 5);
+      const hex = r < 0.6 ? WHITE : CREAM, n = storeysThatFit(c2, s2, 6, 5);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c2, k)) {
         const a0 = w.x - w.hw - (restrained ? 0.04 : 0.14), a1 = w.x + w.hw + (restrained ? 0.04 : 0.14);
-        s2.strip(c2.f, a0, a1, restrained ? 0.04 : 0.14, w.z1 + 0.03, w.z1 + (restrained ? 0.09 : 0.2), hex3);
-        s2.slope(c2.f, a0, a1, 0, restrained ? 0.04 : 0.14, w.z1 + (restrained ? 0.12 : 0.3), w.z1 + (restrained ? 0.09 : 0.2), hex3);
+        s2.strip(c2.f, a0, a1, restrained ? 0.04 : 0.14, w.z1 + 0.03, w.z1 + (restrained ? 0.09 : 0.2), hex);
+        s2.slope(c2.f, a0, a1, 0, restrained ? 0.04 : 0.14, w.z1 + (restrained ? 0.12 : 0.3), w.z1 + (restrained ? 0.09 : 0.2), hex);
       }
     } },
     { id: "white-window-frames", styles: CANAL, p: { canal: 0.3, c19: 0.35 }, wide: true, build: (c2, s2) => {
@@ -17517,27 +15301,27 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     } },
     { id: "school-window-bars", styles: ["school"], p: 0.4, wide: true, build: (c2, s2, r) => {
-      const hex3 = pickOf(SCHOOL_FRAMES, r), n = storeysThatFit(c2, s2, 12, 4);
+      const hex = pickOf(SCHOOL_FRAMES, r), n = storeysThatFit(c2, s2, 12, 4);
       for (let k = 0; k < n; k++) for (const w of windowSpans(c2, k)) {
         const zt = w.z1 - (w.z1 - w.z0) * 0.3;
-        s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 0.04, zt - 0.03, zt + 0.03, hex3);
-        for (const f7 of [-1 / 3, 1 / 3]) s2.strip(c2.f, w.x + f7 * w.hw * 2 - 0.025, w.x + f7 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex3);
+        s2.strip(c2.f, w.x - w.hw, w.x + w.hw, 0.04, zt - 0.03, zt + 0.03, hex);
+        for (const f7 of [-1 / 3, 1 / 3]) s2.strip(c2.f, w.x + f7 * w.hw * 2 - 0.025, w.x + f7 * w.hw * 2 + 0.025, 0.04, w.z0, w.z1, hex);
       }
     } },
     // --- Bands and courses ---------------------------------------------------------------------
     { id: "floor-cornices", styles: CANAL, p: { canal: 0.3, c19: 0.2 }, wide: true, build: (c2, s2, r) => {
-      const hex3 = r < 0.7 ? WHITE : STONE;
+      const hex = r < 0.7 ? WHITE : STONE;
       if (rowBands(c2, s2, "floor-cornices", ROW_BANDS.floorHex)) return;
       if (c2.bandRun && !c2.bandM) {
         for (let k = 0; k < 6; k++) {
           const z = runFloorZ(c2, k);
-          runBand(c2, s2, z - 0.03, z + 0.04, 0.08, hex3);
+          runBand(c2, s2, z - 0.03, z + 0.04, 0.08, hex);
         }
         return;
       }
       for (let k = 0; k < Math.min(6, c2.layout.storeys); k++) {
         const z = storeyZ(c2, k);
-        drawClearBand(c2, s2, k, c2.bandM ? z - c2.bandM / 2 : z - 0.03, c2.bandM ? z + c2.bandM / 2 : z + 0.04, 0.08, hex3);
+        drawClearBand(c2, s2, k, c2.bandM ? z - c2.bandM / 2 : z - 0.03, c2.bandM ? z + c2.bandM / 2 : z + 0.04, 0.08, hex);
       }
     } },
     { id: "speklagen", styles: CANAL, p: 0, wide: true, build: (c2, s2) => {
@@ -17571,21 +15355,21 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     } },
     { id: "ribbon-bands", styles: ["school"], p: 0.35, wide: true, build: (c2, s2, r) => {
-      const hex3 = r < 0.6 ? CREAM : WHITE;
+      const hex = r < 0.6 ? CREAM : WHITE;
       if (c2.bandRun) {
         const o = openingsOf(c2).upper, m = c2.bandRun.storeyM;
         for (let k = 0; k < 5; k++) {
           const z = runFloorZ(c2, k);
-          runBand(c2, s2, z + o.sill * m - 0.14, z + o.sill * m - 0.02, 0.06, hex3);
-          runBand(c2, s2, z + o.head * m + 0.04, z + o.head * m + 0.14, 0.06, hex3);
+          runBand(c2, s2, z + o.sill * m - 0.14, z + o.sill * m - 0.02, 0.06, hex);
+          runBand(c2, s2, z + o.head * m + 0.04, z + o.head * m + 0.14, 0.06, hex);
         }
         return;
       }
       for (let k = 0; k < Math.min(5, c2.layout.storeys); k++) {
         const w = windowSpans(c2, k)[0];
         if (!w) continue;
-        drawClearBand(c2, s2, k, w.z0 - 0.14, w.z0 - 0.02, 0.06, hex3);
-        drawClearBand(c2, s2, k + 1, w.z1 + 0.04, w.z1 + 0.14, 0.06, hex3);
+        drawClearBand(c2, s2, k, w.z0 - 0.14, w.z0 - 0.02, 0.06, hex);
+        drawClearBand(c2, s2, k + 1, w.z1 + 0.04, w.z1 + 0.14, 0.06, hex);
       }
     } },
     { id: "floor-slab-edges", styles: ["postwar", "modern", "tower"], p: { postwar: 0.4, modern: 0.25, tower: 0.3 }, wide: true, build: (c2, s2) => {
@@ -17604,12 +15388,12 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     // --- Piers, pilasters, fins ------------------------------------------------------------------
     { id: "corner-pilasters", styles: CANAL, p: { canal: 0.22, c19: 0.3 }, wide: true, street: true, build: (c2, s2, r) => {
       if (c2.layout.storeys < 1) return;
-      const hex3 = pilasterHex(c2, r < 0.6 ? WHITE : STONE), z0 = storeyZ(c2, 0) - 0.15, z1 = c2.top - 0.45;
+      const hex = pilasterHex(c2, r < 0.6 ? WHITE : STONE), z0 = storeyZ(c2, 0) - 0.15, z1 = c2.top - 0.45;
       const xs = pilasterRunXs(c2.f.len >= 9 && r < 0.3 ? pierXs(c2) : [0, c2.f.len], c2.runStart, c2.runEnd);
       for (const x of xs.slice(0, 6)) {
         const a0 = Math.max(0, Math.min(c2.f.len - 0.42, x - 0.21)), a1 = a0 + 0.42;
-        s2.box(c2.f, a0, a1, 0, 0.1, z0, z1, hex3, true);
-        s2.box(c2.f, a0 - 0.05, a1 + 0.05, 0, 0.16, z1, z1 + 0.18, hex3, true);
+        s2.box(c2.f, a0, a1, 0, 0.1, z0, z1, hex, true);
+        s2.box(c2.f, a0 - 0.05, a1 + 0.05, 0, 0.16, z1, z1 + 0.18, hex, true);
       }
     } },
     { id: "brick-fins", styles: ["school"], p: 0.35, wide: true, street: true, build: (c2, s2) => {
@@ -17621,25 +15405,25 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     { id: "read-bay", styles: ["school", "c19", "canal"], p: 0, street: true, group: "oriel", build: (c2, s2) => {
       const brick = (c2.period ?? c2.style) === "school", B = READ_BAY;
       for (const p of readBays(c2)) {
-        const face2 = (a, b, u0, u1, out, z0, z1, hex3) => {
+        const face = (a, b, u0, u1, out, z0, z1, hex) => {
           const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l, no = dx / l, f7 = c2.f;
           const at2 = (u, z) => {
             const x = a[0] + dx * u + nx * out, o = a[1] + dy * u + no * out;
             return [f7.x0 + f7.ux * x + f7.nx * o, f7.y0 + f7.uy * x + f7.ny * o, z];
           };
-          s2.quad(at2(u0, z0), at2(u1, z0), at2(u1, z1), at2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex3);
+          s2.quad(at2(u0, z0), at2(u1, z0), at2(u1, z1), at2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex);
         };
         const cant = B.cant * p.scale, corners = [[p.x - p.hw, 0], [p.x - p.hw + cant, B.depth], [p.x + p.hw - cant, B.depth], [p.x + p.hw, 0]];
         const sides = [0, 1, 2].map((i) => [corners[i], corners[i + 1]]);
         const at = ([x, o], z) => [c2.f.x0 + c2.f.ux * x + c2.f.nx * o, c2.f.y0 + c2.f.uy * x + c2.f.ny * o, z];
-        for (const [a, b] of sides) face2(a, b, 0, 1, 0.03, p.z0 - 0.14, p.z0, brick ? CREAM : WHITE);
+        for (const [a, b] of sides) face(a, b, 0, 1, 0.03, p.z0 - 0.14, p.z0, brick ? CREAM : WHITE);
         s2.quad(at(corners[0], p.z0 - 0.14), at(corners[3], p.z0 - 0.14), at(corners[2], p.z0 - 0.14), at(corners[1], p.z0 - 0.14), [0, 0, -1], brick ? CREAM : WHITE);
         s2.box(c2.f, p.x - p.hw - 0.06, p.x + p.hw + 0.06, 0, B.depth + 0.08, p.z1, p.z1 + 0.14, WHITE, true);
-        for (const [a, b] of sides) face2(a, b, 0, 1, 0, p.z0, p.z1, brick ? c2.wallHex : WHITE);
+        for (const [a, b] of sides) face(a, b, 0, 1, 0, p.z0, p.z1, brick ? c2.wallHex : WHITE);
         for (const { z0, z1 } of p.rows) for (const [i, [a, b]] of sides.entries()) {
           const edge = B.post / Math.hypot(b[0] - a[0], b[1] - a[1]);
-          face2(a, b, 0.02, 0.98, 0.012, z0 - B.rail, z1 + B.rail, WHITE);
-          for (const [u0, u1] of i === 1 ? [[edge, 0.5 - edge / 2], [0.5 + edge / 2, 1 - edge]] : [[edge, 1 - edge]]) face2(a, b, u0, u1, 0.024, z0, z1, B.glass);
+          face(a, b, 0.02, 0.98, 0.012, z0 - B.rail, z1 + B.rail, WHITE);
+          for (const [u0, u1] of i === 1 ? [[edge, 0.5 - edge / 2], [0.5 + edge / 2, 1 - edge]] : [[edge, 1 - edge]]) face(a, b, u0, u1, 0.024, z0, z1, B.glass);
         }
       }
     } },
@@ -17668,9 +15452,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     { id: "stone-plinth-band", styles: ["school"], p: 0.45, wide: true, group: "plinth", build: (c2, s2, r) => {
       if (!c2.groundLevel || c2.shopfront) return;
-      const hex3 = r < 0.5 ? BLUESTONE : shadeHex2(c2.wallHex, 0.72);
+      const hex = r < 0.5 ? BLUESTONE : shadeHex2(c2.wallHex, 0.72);
       for (const [a0, a1] of aroundDoor(c2, 0, c2.f.len, 0.02)) {
-        s2.strip(c2.f, a0, a1, 0.05, c2.base, c2.base + 0.85, hex3);
+        s2.strip(c2.f, a0, a1, 0.05, c2.base, c2.base + 0.85, hex);
         s2.strip(c2.f, a0, a1, 0.08, c2.base + 0.85, c2.base + 0.95, CREAM);
       }
     } },
@@ -17692,23 +15476,23 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         c2.f.y0 + c2.f.uy * a + c2.f.ny * o,
         z
       ];
-      const cBox = (a0, a1, o0, o1, z0, z1, hex3, bottom = false) => {
+      const cBox = (a0, a1, o0, o1, z0, z1, hex, bottom = false) => {
         const x0 = Math.max(0, a0), x1 = Math.min(c2.f.len, a1);
         if (x1 - x0 < 0.015 || z1 - z0 < 0.015 || o1 - o0 < 4e-3) return;
-        s2.box(c2.f, x0, x1, o0, o1, z0, z1, hex3, bottom);
+        s2.box(c2.f, x0, x1, o0, o1, z0, z1, hex, bottom);
       };
-      const cRect = (a0, a1, z0, z1, out, hex3) => {
+      const cRect = (a0, a1, z0, z1, out, hex) => {
         const x0 = Math.max(0, a0), x1 = Math.min(c2.f.len, a1);
         if (x1 - x0 < 0.015 || z1 - z0 < 0.015) return;
-        s2.wallQuad(c2.f, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], out, hex3);
+        s2.wallQuad(c2.f, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], out, hex);
       };
-      const cTrap = (b0, b1, t0, t1, z0, z1, out, hex3) => {
+      const cTrap = (b0, b1, t0, t1, z0, z1, out, hex) => {
         const xb0 = Math.max(0, b0), xb1 = Math.min(c2.f.len, b1);
         const xt0 = Math.max(0, t0), xt1 = Math.min(c2.f.len, t1);
         if (Math.max(xb1 - xb0, xt1 - xt0) < 0.015 || z1 - z0 < 0.015) return;
-        s2.wallQuad(c2.f, [[xb0, z0], [xb1, z0], [xt1, z1], [xt0, z1]], out, hex3);
+        s2.wallQuad(c2.f, [[xb0, z0], [xb1, z0], [xt1, z1], [xt0, z1]], out, hex);
       };
-      const edgeRibbon = (a0, z0, a1, z1, o0, o1, nxSign, hex3) => {
+      const edgeRibbon = (a0, z0, a1, z1, o0, o1, nxSign, hex) => {
         if (Math.max(a0, a1) <= 0 || Math.min(a0, a1) >= c2.f.len) return;
         const ca0 = Math.max(0, Math.min(c2.f.len, a0)), ca1 = Math.max(0, Math.min(c2.f.len, a1));
         const da = a1 - a0, dz = z1 - z0;
@@ -17718,7 +15502,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         if (Math.hypot(ca1 - ca0, cz1 - cz0) < 0.015) return;
         const segA = ca1 - ca0, segZ = cz1 - cz0;
         const n = [c2.f.ux * (-segZ * nxSign), c2.f.uy * (-segZ * nxSign), segA * nxSign];
-        s2.quad(pt2(ca0, o0, cz0), pt2(ca1, o0, cz1), pt2(ca1, o1, cz1), pt2(ca0, o1, cz0), n, hex3);
+        s2.quad(pt2(ca0, o0, cz0), pt2(ca1, o0, cz1), pt2(ca1, o1, cz1), pt2(ca0, o1, cz0), n, hex);
       };
       const archHead3D = (ax, hw, zArch, rise, depth, ringHex, frameHex) => {
         if (rise < 0.03 || hw < 0.04) return;
@@ -17833,48 +15617,40 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           }
         }
       };
-      const shutterLeaf = (side, sa, sb, z0, zArch, z1, hex3) => {
-        const wLeaf = sb - sa;
-        if (wLeaf < 0.22 || sb <= 0 || sa >= c2.f.len) return;
-        const o0 = 0.015, o1 = 0.075;
-        cBox(sa, sb, o0, o1, z0, zArch, hex3, true);
-        const panelHex = shadeHex2(hex3, 0.84);
-        const inset = Math.min(0.08, wLeaf * 0.16);
-        if (wLeaf > 0.3 && zArch - z0 > 0.55) {
-          cBox(sa + inset, sb - inset, o1, o1 + 8e-3, z0 + 0.1, zArch - 0.1, panelHex);
-          const midZ = (z0 + zArch) / 2;
-          cBox(sa + 0.01, sb - 0.01, o1, o1 + 0.012, midZ - 0.04, midZ + 0.04, hex3, true);
+      const shutterLeaf = (side, sa, sb, z0, zArch, z1, hex) => {
+        const dir = side === "L" ? -1 : 1, hinge = side === "L" ? sb : sa;
+        if (hinge < 0.05 || hinge > c2.f.len - 0.05) return;
+        const wLeaf = Math.min(sb - sa, (side === "L" ? hinge : c2.f.len - hinge) - 0.01);
+        if (wLeaf < 0.22) return;
+        const cos = Math.cos(SHUTTER_AJAR), sin = Math.sin(SHUTTER_AJAR), thick = 0.05, oHinge = 0.02;
+        const at = (u, z, d) => pt2(hinge + dir * (u * wLeaf * cos - d * sin), oHinge + u * wLeaf * sin + d * cos, z);
+        const nAt = (along, out) => [c2.f.ux * along + c2.f.nx * out, c2.f.uy * along + c2.f.ny * out, 0];
+        const front = nAt(-dir * sin, cos), back = nAt(dir * sin, -cos), free = nAt(dir * cos, sin);
+        const rise = Math.max(0, z1 - zArch), zm = zArch + rise * 0.62;
+        const uAt = (z) => rise < 0.03 || z <= zArch ? 0 : z <= zm ? 0.2 * (z - zArch) / (zm - zArch) : 0.2 + 0.44 * (z - zm) / (z1 - zm);
+        const sheet = (za, zb, d, n2, h) => s2.quad(at(uAt(za), za, d), at(1, za, d), at(1, zb, d), at(uAt(zb), zb, d), n2, h);
+        const levels = rise < 0.03 ? [z0, z1] : [z0, zArch, zm, z1], joint = shadeHex2(hex, 0.42), side3 = shadeHex2(hex, 0.78);
+        for (let i = 0; i + 1 < levels.length; i++) {
+          sheet(levels[i], levels[i + 1], thick, front, joint);
+          sheet(levels[i], levels[i + 1], 0, back, joint);
         }
-        const rise = z1 - zArch;
-        if (rise > 0.03) {
-          const zm = zArch + rise * 0.62;
-          const sideHex = shadeHex2(hex3, 0.78);
-          if (side === "L") {
-            const xM = sb - wLeaf * 0.8, xT = sb - wLeaf * 0.36;
-            cTrap(sa, sb, xM, sb, zArch, zm, o1, hex3);
-            cTrap(xM, sb, xT, sb, zm, z1, o1, hex3);
-            edgeRibbon(sa, zArch, xM, zm, o0, o1, 1, sideHex);
-            edgeRibbon(xM, zm, xT, z1, o0, o1, 1, sideHex);
-            edgeRibbon(xT, z1, sb, z1, o0, o1, 1, sideHex);
-            edgeRibbon(sb, zArch, sb, z1, o0, o1, 1, sideHex);
-          } else {
-            const xM = sa + wLeaf * 0.8, xT = sa + wLeaf * 0.36;
-            cTrap(sa, sb, sa, xM, zArch, zm, o1, hex3);
-            cTrap(sa, xM, sa, xT, zm, z1, o1, hex3);
-            edgeRibbon(sb, zArch, xM, zm, o0, o1, -1, sideHex);
-            edgeRibbon(xM, zm, xT, z1, o0, o1, -1, sideHex);
-            edgeRibbon(xT, z1, sa, z1, o0, o1, -1, sideHex);
-            edgeRibbon(sa, zArch, sa, z1, o0, o1, -1, sideHex);
-          }
+        s2.quad(at(1, z0, 0), at(1, z0, thick), at(1, z1, thick), at(1, z1, 0), free, side3);
+        s2.quad(at(0, z0, 0), at(1, z0, 0), at(1, z0, thick), at(0, z0, thick), [0, 0, -1], joint);
+        const n = Math.max(3, Math.round((z1 - z0) / 0.2)), cuts = [...Array.from({ length: n + 1 }, (_, i) => z0 + (z1 - z0) * i / n)];
+        for (let i = 0; i < n; i++) sheet(cuts[i] + (i ? 0.011 : 0), cuts[i + 1] - (i < n - 1 ? 0.011 : 0), thick + 0.012, front, shadeHex2(hex, [1, 0.93, 1.05][(i * 2 + (side === "L" ? 1 : 0)) % 3]));
+        const head = rise < 0.03 ? [[0, z1], [1, z1]] : [[0, zArch], [0.2, zm], [0.64, z1], [1, z1]];
+        for (let i = 0; i + 1 < head.length; i++) {
+          const [u0, a0] = head[i], [u1, a1] = head[i + 1], run = (u1 - u0) * wLeaf, up = a1 - a0;
+          const nn = nAt(-dir * up, 0);
+          s2.quad(at(u0, a0, -0.01), at(u1, a1, -0.01), at(u1, a1, thick + 0.026), at(u0, a0, thick + 0.026), [nn[0], nn[1], run], SHUTTER_ZINC);
         }
-        for (const fz of [0.22, 0.78]) {
-          const hz = z0 + (zArch - z0) * fz;
-          const h0 = side === "L" ? sa + wLeaf * 0.14 : sa + 0.01;
-          const h1 = side === "L" ? sb - 0.01 : sb - wLeaf * 0.14;
-          cBox(h0, h1, o1, o1 + 0.018, hz - 0.03, hz + 0.03, IRON, true);
-          const px0 = side === "L" ? sb - 0.02 : sa - 0.03;
-          const px1 = side === "L" ? sb + 0.03 : sa + 0.02;
-          cBox(px0, px1, 6e-3, o1 + 0.018, hz - 0.035, hz + 0.035, IRON, true);
+        for (const fz of [0.16, 0.84]) {
+          const hz = z0 + (zArch - z0) * fz, d = thick + 0.03;
+          s2.quad(at(0, hz - 0.032, d), at(0.72, hz - 0.024, d), at(0.72, hz + 0.024, d), at(0, hz + 0.032, d), front, IRON);
+          s2.quad(at(0, hz + 0.032, thick), at(0.72, hz + 0.024, thick), at(0.72, hz + 0.024, d), at(0, hz + 0.032, d), [0, 0, 1], IRON);
+          cBox(hinge - 0.03, hinge + 0.03, 6e-3, oHinge + thick + 0.02, hz - 0.05, hz + 0.05, IRON, true);
+          const st = hinge - dir * 0.01;
+          cBox(Math.min(st, st + dir * 0.17), Math.max(st, st + dir * 0.17), 4e-3, 0.03, hz - 0.2, hz - 0.05, WHITE, true);
         }
       };
       const julietRailing3D = (a0, a1, z0, rz) => {
@@ -17956,8 +15732,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           const z0 = baseZ + (isGround ? 0.06 : 0.14);
           const z1 = Math.min(c2.top - 0.14, isGround ? groundTop - 0.1 : baseZ + sh * 0.85);
           if (z1 - z0 < 0.8) continue;
-          const archRise2 = Math.min(0.28, hw * 0.34);
-          const zArch = z1 - archRise2;
+          const archRise = Math.min(0.28, hw * 0.34);
+          const zArch = z1 - archRise;
           if (wb.continuousShaft) {
             if (!isGround) {
               const sHw = hw * 0.92, sx0 = cx - sHw, sx1 = cx + sHw;
@@ -17992,7 +15768,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
             cBox(fx0 + clr, fx0 + ft, -depth + 0.015, -0.095, doorBaseZ + (isGround ? 0 : clr), zArch, doorFrame);
             cBox(fx1 - ft, fx1 - clr, -depth + 0.015, -0.095, doorBaseZ + (isGround ? 0 : clr), zArch, doorFrame);
             if (!isGround) cBox(fx0 + ft, fx1 - ft, -depth + 0.015, -0.095, z0 + clr, z0 + 0.065, doorFrame);
-            archHead3D(cx, hw, zArch, archRise2, depth, ringHex, doorFrame);
+            archHead3D(cx, hw, zArch, archRise, depth, ringHex, doorFrame);
             const ghw = Math.max(0.25, hw - ft), gz0 = isGround ? doorBaseZ : z0 + 0.065;
             const tz = gz0 + (zArch - gz0) * 0.78;
             if (isPaintedGround && !isPaleGround) {
@@ -18058,11 +15834,18 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     } },
     { id: "warehouse-shutters", styles: ["canal"], p: 0, wide: true, street: true, group: "axis", build: (c2, s2, r) => {
       if (c2.layout.storeys < 2 || c2.f.len < 4.5) return;
-      const x = c2.f.len / 2, hex3 = pickOf(LUIKEN, r), hw = Math.min(0.62, c2.layout.bayWidthM * 0.13);
+      const x = c2.f.len / 2, hex = pickOf(LUIKEN, r), hw = Math.min(0.62, c2.layout.bayWidthM * 0.13);
       for (let k = 0; k < Math.min(4, c2.layout.storeys); k++) {
         const z0 = storeyZ(c2, k) + 0.25, z1 = storeyZ(c2, k) + c2.layout.storeyM * 0.82;
         s2.strip(c2.f, x - hw - 0.08, x + hw + 0.08, 0.03, z0 - 0.08, z1 + 0.08, WHITE);
-        s2.box(c2.f, x - hw, x + hw, 0, 0.08, z0, z1, hex3);
+        s2.box(c2.f, x - hw, x + hw, 0, 0.08, z0, z1, hex);
+        const boards = 4, dark = shadeHex2(hex, 0.45);
+        for (let b = 1; b < boards; b++) {
+          const z = z0 + (z1 - z0) * b / boards;
+          s2.strip(c2.f, x - hw, x + hw, 0.085, z - 0.011, z + 0.011, dark);
+        }
+        s2.strip(c2.f, x - 0.013, x + 0.013, 0.09, z0, z1, dark);
+        for (const z of [z0 + 0.3, z1 - 0.3]) s2.strip(c2.f, x - hw, x + hw, 0.095, z - 0.03, z + 0.03, IRON);
       }
     } },
     { id: "cornice-vases", styles: CANAL, p: { canal: 0.25, c19: 0.1 }, wide: true, street: true, atomic: true, rise: 1, build: (c2, s2) => {
@@ -18118,9 +15901,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const v = q2 ?? env ?? null;
     return v === null || v === "" ? STOOPS_DEFAULT : v === "1";
   }
-  var cached9;
+  var cached8;
   function stoopsOn() {
-    if (cached9 !== void 0) return cached9;
+    if (cached8 !== void 0) return cached8;
     const g3 = globalThis;
     const q2 = (() => {
       try {
@@ -18129,8 +15912,8 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         return null;
       }
     })();
-    if (q2 === null && typeof g3.__canalRecallStoops === "boolean") return cached9 = g3.__canalRecallStoops;
-    return cached9 = stoopsEnabled(g3.location?.search ?? null, g3.process?.env?.STOOPS ?? null);
+    if (q2 === null && typeof g3.__canalRecallStoops === "boolean") return cached8 = g3.__canalRecallStoops;
+    return cached8 = stoopsEnabled(g3.location?.search ?? null, g3.process?.env?.STOOPS ?? null);
   }
 
   // src/canalRecall/stoopExtra.ts
@@ -18206,17 +15989,17 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     return { ...plan, rails: [...rails, ...posts.map((at) => ({ kind: "post", at }))] };
   }
-  function wallSink(c2, s2, hex3) {
+  function wallSink(c2, s2, hex) {
     const f7 = c2.f, base = c2.base;
     const P2 = (p) => [f7.x0 + f7.ux * p[0] + f7.nx * p[2], f7.y0 + f7.uy * p[0] + f7.ny * p[2], base + p[1]];
     const N2 = (n) => [f7.ux * n[0] + f7.nx * n[2], f7.uy * n[0] + f7.ny * n[2], n[1]];
     return {
       // ExtraSink boxes leave out the back (against the wall) and the bottom unless asked: a stoop never needs either.
       box: (x0, x1, y0, y1, z0, z1) => {
-        s2.box(f7, x0, x1, z0, z1, base + y0, base + y1, hex3);
+        s2.box(f7, x0, x1, z0, z1, base + y0, base + y1, hex);
       },
       quad: (a, b, cc, d, n) => {
-        s2.quad(P2(a), P2(b), P2(cc), P2(d), N2(n), hex3);
+        s2.quad(P2(a), P2(b), P2(cc), P2(d), N2(n), hex);
       }
     };
   }
@@ -18312,11 +16095,11 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   // src/canalRecall/shopFixFlags.ts
   function flagDefaultOn2(global, name, env) {
     const query = new RegExp(`[?&]${name}=0\\b`);
-    let cached11;
+    let cached10;
     return () => {
       const g3 = globalThis;
       if (typeof g3[global] === "boolean") return g3[global];
-      return cached11 ??= !(query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "0");
+      return cached10 ??= !(query.test(g3.location?.search ?? "") || g3.process?.env?.[env] === "0");
     };
   }
   var extrasGridOn = flagDefaultOn2("__canalRecallExtrasGrid", "extrasGrid", "EXTRAS_GRID");
@@ -18531,9 +16314,9 @@ if (vThinM > 0.0) {
 #endif
 `
   );
-  var DEPTH_FADE_DETAIL_GLSL = (dist2, strength = depthFadeStrength(), limit = drawLimitFlag()) => {
+  var DEPTH_FADE_DETAIL_GLSL = (dist, strength = depthFadeStrength(), limit = drawLimitFlag()) => {
     const far = limit ? DRAW_LIMIT_GENTLE_FAR_GLSL : "fogFar";
-    return `${g2(Math.min(1, strength))} * smoothstep(max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear), max(max(${g2(DEPTH_FADE_DETAIL_FULL_M)}, fogNear + (${far} - fogNear) * ${g2(DEPTH_FADE_DETAIL_SPAN)}), max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear) + 1.0), ${dist2})`;
+    return `${g2(Math.min(1, strength))} * smoothstep(max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear), max(max(${g2(DEPTH_FADE_DETAIL_FULL_M)}, fogNear + (${far} - fogNear) * ${g2(DEPTH_FADE_DETAIL_SPAN)}), max(${g2(DEPTH_FADE_DETAIL_FROM_M)}, fogNear) + 1.0), ${dist})`;
   };
 
   // src/canalRecall/roofTier.ts
@@ -19005,7 +16788,7 @@ void scanWall(inout vec3 c, float wall, float brick, float flatTone) {
 
   // src/canalRecall/look/facadeShader.ts
   var f1 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
-  var hexV32 = (hex3) => `vec3(${[1, 3, 5].map((i) => (parseInt(hex3.slice(i, i + 2), 16) / 255).toFixed(5)).join(", ")})`;
+  var hexV32 = (hex) => `vec3(${[1, 3, 5].map((i) => (parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(5)).join(", ")})`;
   function fieldAccessors() {
     const byte = (b) => `((frT${b >> 4}[${b >> 2 & 3}] >> ${(b & 3) * 8}u) & 255u)`;
     return FACADE_FIELDS.map((x) => {
@@ -19329,7 +17112,7 @@ vec3 facadeRecordColour(out vec2 m) {
     const s2 = v / 255;
     return s2 <= 0.04045 ? s2 / 12.92 : ((s2 + 0.055) / 1.055) ** 2.4;
   };
-  var linHex = (hex3) => [1, 3, 5].map((i) => lin2(parseInt(hex3.slice(i, i + 2), 16)));
+  var linHex = (hex) => [1, 3, 5].map((i) => lin2(parseInt(hex.slice(i, i + 2), 16)));
   var GLASS_ENV_LINEAR = {
     zenith: linHex(GLASS_ENV_COLOURS.zenith),
     horizon: linHex(GLASS_ENV_COLOURS.horizon),
@@ -20026,6 +17809,34 @@ vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 ${LINING_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`
   );
+  var COPLANAR_RANK = {
+    brick: 0,
+    brick20: 0,
+    stucco: 0,
+    whiteStucco: 0,
+    tile: 0.2,
+    slate: 0.2,
+    flat: 0.2,
+    stone: 1,
+    glass: 1.5,
+    glassTint: 1.5,
+    door: 2,
+    white: 2.5,
+    frame: 2.5
+  };
+  var COPLANAR_SHARE = 2e-4;
+  var COPLANAR_MAX_M = 0.018;
+  var VERTEX_COPLANAR = (
+    /* glsl */
+    `
+#ifdef CITY_SLOT
+if (layer < 128.0 && projectionMatrix[3][2] < 0.0 && dot(abs(projectionMatrix[3].xyw), vec3(1.0)) < 1e-3) {
+  const float cityRank[CITY_SLOT_COUNT] = float[CITY_SLOT_COUNT](${SLOT_LAYERS.map((l) => glslFloat2(COPLANAR_RANK[l.cell])).join(", ")});
+  float cityNudge = cityRank[int(vLayer - slotBase + 0.5)] + 0.4 * fract(dot(tint.rgb, vec3(3.7, 5.3, 7.9)));
+  gl_Position.z += projectionMatrix[3][2] * cityNudge * min(${COPLANAR_SHARE.toFixed(6)}, ${(COPLANAR_MAX_M / 2.9).toFixed(6)} / max(vFacDist, 0.001));
+}
+#endif`
+  );
   var fragmentDecls = (windowSdf) => (
     /* glsl */
     `
@@ -20362,7 +18173,7 @@ ${HIGHLIGHT_GLSL}`
   var namelessFrontsOn = flagDefaultOn2("__canalRecallNamelessFronts", "namelessFronts", "NAMELESS_FRONTS");
 
   // src/canalRecall/tradeSchemes.ts
-  var s = (fascia2, letters, frame, face2) => ({ fascia: fascia2, letters, frame, ...face2 ? { face: face2 } : {} });
+  var s = (fascia2, letters, frame, face) => ({ fascia: fascia2, letters, frame, ...face ? { face } : {} });
   var TRADE_SCHEMES = {
     boutique: [s("#e9e6e0", "#262626", "#33302d"), s("#2a2a2c", "#f2eee6", "#2a2a2c", "condensed"), s("#d9c3b0", "#3a2a24", "#6b4a3a"), s("#33473f", "#f0e8d8", "#2b3c35"), s("#f1efe9", "#7a3a34", "#e6e2d9", "script"), s("#38465a", "#f3efe6", "#2f3b4c"), s("#c9d2cc", "#26332f", "#5d6d66", "condensed"), s("#8e4a3c", "#f7eee2", "#4a2c26")],
     secondHand: [s("#d8923a", "#2c1f16", "#5a3a24", "script"), s("#2f6a64", "#f4ead2", "#27544f"), s("#efe2c4", "#8a3a2c", "#7a5236", "condensed"), s("#6a3f58", "#f4e3cc", "#4a2e40", "script"), s("#3f5f86", "#f6ecd6", "#33496a", "condensed")],
@@ -21322,224 +19133,6 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/archRoomSpots.ts
   var SEGS = Object.values(archUnits_default);
 
-  // src/canalRecall/ownGround/levels/chunks.ts
-  var SIDE = 64;
-  var AREA = SIDE * SIDE;
-
-  // src/canalRecall/ownGround/bridgeKit.ts
-  var hex = (h) => {
-    const v = parseInt(h.slice(1), 16);
-    return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255];
-  };
-  var slotTint = (slot, h) => hex(cityTint(slot, h));
-  var FAMILY_PALETTE = {
-    "brick-red": { spandrel: slotTint("brick", "#8a4c3b"), pier: slotTint("brick", "#7e4636"), ring: slotTint("stone", "#b5ad9e"), key: slotTint("stone", "#d2cab8"), vault: hex("#5c3a2f"), coping: slotTint("stone", "#b5ad9e") },
-    "brick-dark": { spandrel: hex("#5f3e33"), pier: hex("#56382e"), ring: slotTint("stone", "#a49c8d"), key: slotTint("stone", "#c7bfad"), vault: hex("#3e2a23"), coping: slotTint("stone", "#a49c8d") },
-    stone: { spandrel: slotTint("stone", "#bdb6a6"), pier: slotTint("stone", "#aea796"), ring: slotTint("stone", "#d0c9b8"), key: slotTint("stone", "#e0d9c8"), vault: hex("#5d5850"), coping: slotTint("stone", "#cfc8b8") },
-    "render-white": { spandrel: slotTint("stucco", "#e9e6dd"), pier: slotTint("stucco", "#e1ded4"), ring: slotTint("stucco", "#f1eee6"), key: slotTint("stucco", "#f6f3ec"), vault: hex("#6b6862"), coping: slotTint("stucco", "#f1eee6") },
-    concrete: { spandrel: hex("#a9a49b"), pier: hex("#9d988f"), ring: hex("#b4afa6"), key: hex("#b4afa6"), vault: hex("#56534e"), coping: hex("#b4afa6") },
-    // A riveted girder (the Prinsengracht radials): the fascia steel, the piers brick with stone caps.
-    // The coping is the girder's own top flange: the iron rail stands on the steel fascia, one dark band from quay to quay
-    // (the Berensluis BRU0065 panorama, 2021; a stone coping drew a pale band over a thin dark line, and the bridge read
-    // as two pale strips with the road between, user 2026-10-16).
-    steel: { spandrel: hex("#3f4d47"), pier: slotTint("brick", "#7e4636"), ring: hex("#3f4d47"), key: hex("#3f4d47"), vault: hex("#2e3532"), coping: hex("#3f4d47") }
-  };
-  var KIT_COLOURS = {
-    brick: hex("#8a4c3b"),
-    brickShade: hex("#5c3a2f"),
-    stone: hex("#b5ad9e"),
-    keystone: hex("#d2cab8"),
-    iron: hex("#26392e"),
-    lampPole: hex("#1f2a25"),
-    lantern: hex("#efe1b0"),
-    steel: hex("#3f4d47"),
-    concrete: hex("#a9a49b"),
-    wood: hex("#6f5338"),
-    woodRail: hex("#5c432d"),
-    soffit: hex("#4d4843"),
-    abutment: hex("#7b5a4a"),
-    pier: hex("#8f877b"),
-    joint: hex("#262624"),
-    white: hex("#ecebe4"),
-    green: hex("#2c4136"),
-    pierLight: hex("#b9b6ae"),
-    // Movable-bridge paints read from the aimed panoramas (lane bridge-kit swing/lattice, 2026-10-30): the Commandantsbrug's
-    // dark blue-grey, the Ezelsbrug's light blue-grey frame and red deck and cables, the Buiksloterdraaibrug's grey-green.
-    slate: hex("#3b4652"),
-    blueGrey: hex("#6a7c88"),
-    red: hex("#a8322b"),
-    greyGreen: hex("#434d48")
-  };
-  var FLUSH_PARAPET = { kerb: 0.22, width: 0.5, rail: 0.07, colour: hex("#55524c") };
-  var TRUSS_FAR_SEGS = 8;
-  var TRUSS_FAR_TRIS = 2 * (TRUSS_FAR_SEGS * 6 + 2 * 4);
-
-  // src/canalRecall/ownGround/bridgeBelt.ts
-  var KX5 = 111320 * Math.cos(52.37 * Math.PI / 180);
-  var KY = 110540;
-  var local = (lng, lat) => [(lng - 4.9) * KX5, (lat - 52.37) * KY];
-  var BELT_RING_LNGLAT = [
-    [4.8805, 52.387],
-    [4.877, 52.382],
-    [4.8752, 52.3765],
-    [4.8742, 52.372],
-    [4.8738, 52.367],
-    [4.8768, 52.3628],
-    [4.882, 52.3598],
-    [4.89, 52.3565],
-    [4.899, 52.356],
-    [4.9045, 52.3575],
-    [4.912, 52.3592],
-    [4.92, 52.3612],
-    [4.9275, 52.365],
-    [4.931, 52.37],
-    [4.929, 52.376],
-    [4.915, 52.38],
-    [4.9, 52.382]
-  ];
-  var BELT_RING = BELT_RING_LNGLAT.map(([lng, lat]) => local(lng, lat));
-
-  // src/canalRecall/elevation/meshBuilder.ts
-  var SUN = [SUN_DIRECTION[0], SUN_DIRECTION[1], SUN_DIRECTION[2]];
-  function hexToRgb2(hex3) {
-    const value = parseInt(hex3.replace("#", ""), 16);
-    return [(value >> 16 & 255) / 255, (value >> 8 & 255) / 255, (value & 255) / 255];
-  }
-
-  // src/canalRecall/elevation/bridgeDeck.ts
-  var FAMILY = {
-    "masonry-arch": { thickness: 0.6, fascia: "#8a5541", parapet: "#97614b" },
-    "concrete-deck": { thickness: 0.45, fascia: "#a7a29a", parapet: "#b4afa6" },
-    "steel-deck": { thickness: 0.35, fascia: "#4f5d57", parapet: "#3e4a45" },
-    "wooden-deck": { thickness: 0.3, fascia: "#7a5a3c", parapet: "#6a4c32" }
-  };
-  var DEFAULT_FAMILY = FAMILY["concrete-deck"];
-  var DECK_TOP = hexToRgb2("#ece8de");
-  var SOFFIT = hexToRgb2("#5d5650");
-  var ABUTMENT = hexToRgb2("#7b5a4a");
-
-  // src/canalRecall/ownGround/dryOverpasses.ts
-  var VONDEL_LEN = Math.hypot(-9.7, 23.2);
-  var DRY_OVERPASSES = [
-    {
-      id: "BRU0200",
-      name: "Vondelbrug",
-      evidence: "Gemeente Amsterdam Brug 200 (Piet Kramer, 1947), carrying Eerste Constantijn Huygensstraat / Van Baerlestraat (OSM 58301764, 58301783, 742226136; bridge=viaduct, layer=1) over Vondelpark (OSM 10637532, relief -3.3 m). BGT deck polygons (h >= 1) span s = 0..25 m, width [-11, +11] m (22 m); north abutment at s = 30..35 m measures +0.20 m scene z; north approach over Vondelbunker (s = 36..88 m, width [-9.5, +10] m) climbs smoothly from Eerste Constantijn Huygensstraat (-0.95 m at s = 90 m) to +0.20 m while AHN DTM filters out the hollow bunker (-2.82 m). South approach climbs smoothly from Van Baerlestraat (-0.50 m at s = -24 m, -0.21 m at -15 m).",
-      origin: [-1567.4, -1060.1],
-      axis: [-9.7 / VONDEL_LEN, 23.2 / VONDEL_LEN],
-      range: [-24, 92],
-      deckSpan: [-18, 88],
-      underSpans: [[0.5, 25]],
-      underFloorZ: -3.3,
-      zKnots: [
-        [-24, -0.5],
-        [-15, -0.2],
-        [-1, 0.12],
-        [14, 0.2],
-        [35, 0.2],
-        [92, -0.95]
-      ],
-      widthKnots: [
-        [-24, 10.5],
-        [-4, 10.5],
-        [-2, 11.2],
-        [27, 11.2],
-        [29, 10],
-        [92, 10]
-      ],
-      facts: {
-        arches: 1,
-        shapes: ["flat"],
-        family: "brick-red",
-        parapet: "brick-rail",
-        named: true
-      }
-    },
-    {
-      id: "BRU0095",
-      name: "Haarlemmer Houttuinen viaduct",
-      evidence: "Gemeente Amsterdam Brug 95 (Haarlemmer Houttuinen viaduct over Korte Prinsengracht / Jacob Oliepad, OSM 7376117/7376114/445997919/526583459/616189699, layer 1-2). BGT h>=1 deck polygons span s=100..195 m (half-width 10.5 m around shifted centreline (-813.59, 1450.93) dir (0.817401, -0.57607)); NW ramp s=50..100 m climbs from +1.50 m to +3.60 m, viaduct span s=100..195 m rises to +4.15 m over water/quays (relief -0.43..+0.60 m), SE ramp descends from +4.15 m (s=210 m) to +3.48 m (s=230 m). Replacing the 92x78 m flat fallback avoids draping its outer corners to -0.15 m and adds clean retaining walls along the ramp flanks.",
-      origin: [-813.59, 1450.93],
-      axis: [0.817401, -0.57607],
-      range: [50, 230],
-      deckSpan: [65, 215],
-      underSpans: [[100, 195]],
-      underFloorZ: 0.25,
-      zKnots: [
-        [50, 1.5],
-        [98, 3.6],
-        [195, 4.15],
-        [210, 4.15],
-        [230, 3.48]
-      ],
-      widthKnots: [
-        [50, 8],
-        [95, 8.5],
-        [105, 10.5],
-        [195, 11],
-        [205, 9],
-        [230, 8.5]
-      ],
-      facts: {
-        arches: 1,
-        shapes: ["flat"],
-        family: "concrete",
-        parapet: "iron-rail",
-        named: true
-      },
-      replacesIds: ["OSM7376117", "OSM7376114", "OSM445997919", "OSM526583459", "OSM616189699"]
-    }
-  ];
-  var BY_ID2 = new Map(DRY_OVERPASSES.map((o) => [o.id, o]));
-  var REPLACED_IDS = new Set(DRY_OVERPASSES.flatMap((o) => o.replacesIds ?? []));
-
-  // src/canalRecall/ownGround/osmGround.ts
-  var CARRIAGEWAY = {
-    motorway: { width: 11, oneway: 7.5, laneM: 3.5, surface: "asphalt", sidewalks: false, centre: true },
-    trunk: { width: 10, oneway: 7, laneM: 3.3, surface: "asphalt", sidewalks: false, centre: true },
-    primary: { width: 7, oneway: 6.5, laneM: 3.2, surface: "asphalt", sidewalks: false, centre: true },
-    secondary: { width: 6.5, oneway: 6, laneM: 3.1, surface: "asphalt", sidewalks: false, centre: true },
-    tertiary: { width: 6, oneway: 3.6, laneM: 3, surface: "asphalt", sidewalks: true, centre: true },
-    unclassified: { width: 5.5, oneway: 3.6, laneM: 2.8, surface: "klinker", sidewalks: true, centre: false },
-    residential: { width: 5.2, oneway: 4, laneM: 2.75, surface: "klinker", sidewalks: true, centre: false },
-    living_street: { width: 4.6, oneway: 4, laneM: 2.6, surface: "klinker", sidewalks: false, centre: false },
-    service: { width: 3.6, oneway: 3.2, laneM: 3, surface: "klinker", sidewalks: false, centre: false },
-    busway: { width: 6, oneway: 3.5, laneM: 3.2, surface: "asphalt", sidewalks: false, centre: false },
-    road: { width: 5, oneway: 3.6, laneM: 3, surface: "asphalt", sidewalks: false, centre: false }
-  };
-  for (const k of ["motorway", "trunk", "primary", "secondary", "tertiary"]) CARRIAGEWAY[`${k}_link`] = CARRIAGEWAY[k];
-
-  // src/canalRecall/ownGround/tunnels.ts
-  var import_polygon_clipping = __toESM(require_polygon_clipping_umd(), 1);
-
-  // src/canalRecall/ownGround/surface.ts
-  var LOCATE_BLOCK = 8;
-  var LOCATE_INDEX_MIN_STATIONS = 4 * LOCATE_BLOCK;
-  var FOUND = 8;
-  var foundX = new Float64Array(FOUND).fill(NaN);
-  var foundY = new Float64Array(FOUND);
-  var foundD2 = new Float64Array(FOUND);
-  var foundT = new Float64Array(FOUND);
-  var foundI = new Int32Array(FOUND);
-  var foundIn = new Array(FOUND).fill(null);
-
-  // src/canalRecall/ownGround/wayDecks.ts
-  var CHAIN_TURN = Math.cos(Math.PI / 6);
-
-  // src/canalRecall/ownGround/decks.ts
-  var hex2 = (h) => {
-    const v = parseInt(h.slice(1), 16);
-    return [(v >> 16 & 255) / 255, (v >> 8 & 255) / 255, (v & 255) / 255];
-  };
-  var DECK_TOP2 = hex2("#8e8a84");
-  var RAILING_GREEN = KIT_COLOURS.iron;
-
-  // src/canalRecall/ownGround/roadCells.ts
-  var ROAD_CELL_BUDGET_GZ = 350 * 1024;
-  var ROADS_TOTAL_BUDGET_GZ = 30 * 1024 * 1024;
-  var ANCILLARY_CLASSES = ["island", "berm", "verge", "square"];
-  var KERB_HIGH_CLASSES = ["foot", "pedestrian", "driveway", ...ANCILLARY_CLASSES];
-
   // src/canalRecall/wallDressFit.ts
   var DRESS_FIT_DEFAULT = true;
   function dressFitEnabled(search, env) {
@@ -21547,11 +19140,11 @@ ${HIGHLIGHT_GLSL}`
     const v = q2 ?? (env === "0" || env === "1" ? env : void 0);
     return v === void 0 ? DRESS_FIT_DEFAULT : v === "1";
   }
-  var cached10;
+  var cached9;
   function dressFitOn() {
     const g3 = globalThis;
     if (typeof g3.__canalRecallDressFit === "boolean") return g3.__canalRecallDressFit;
-    return cached10 ??= dressFitEnabled(g3.location?.search ?? null, g3.process?.env?.DRESS_FIT ?? null);
+    return cached9 ??= dressFitEnabled(g3.location?.search ?? null, g3.process?.env?.DRESS_FIT ?? null);
   }
   function anchorXs(c2) {
     return [c2.runStart !== false ? 0.5 : null, c2.runEnd !== false ? c2.f.len - 0.5 : null].filter((x) => x !== null);
@@ -21567,7 +19160,7 @@ ${HIGHLIGHT_GLSL}`
     /** Windows dressed per facet, as before. */
     perWall: 3
   };
-  function groundShutters(c2, s2, hex3) {
+  function groundShutters(c2, s2, hex) {
     if (!c2.groundLevel || c2.shopfront) return false;
     const doors = doorSpans(c2);
     const spans = windowSpans(c2, -1).filter((w) => !doors.some((d) => Math.abs(w.x - d.x) <= 1e-6 && Math.abs(w.hw - d.hw) <= 1e-6));
@@ -21584,7 +19177,7 @@ ${HIGHLIGHT_GLSL}`
       const pier = Math.min(...spans.filter((o) => o !== w).map((o) => Math.abs(o.x - w.x) - o.hw - w.hw).filter((v) => v > 0));
       const leaf = fits(full) || !c2.registerForce?.includes("shutters-3d") ? full : Math.min(full / 2, pier / 2 - SHUTTER.gapM);
       if (leaf < SHUTTER.foldedMinM || !fits(leaf)) continue;
-      for (const [a, b] of sides(leaf)) s2.box(c2.f, a, b, 0, leaf < full ? SHUTTER.out * 2 : SHUTTER.out, w.z0, w.z1, hex3);
+      for (const [a, b] of sides(leaf)) s2.box(c2.f, a, b, 0, leaf < full ? SHUTTER.out * 2 : SHUTTER.out, w.z0, w.z1, hex);
       drawn++;
     }
     return drawn > 0;
@@ -21610,33 +19203,33 @@ ${HIGHLIGHT_GLSL}`
   var axes = (c2) => windowSpans(c2, 0).map((w) => w.x).sort((a, b) => Math.abs(a - c2.f.len / 2) - Math.abs(b - c2.f.len / 2) || a - b);
   function balconyBand(c2, s2) {
     if (!onReadFace(c2)) return;
-    const hex3 = c2.postwarKit?.balconyHex;
-    if (!hex3 || c2.f.len < 3 && !c2.postwarKit?.curved) return;
+    const hex = c2.postwarKit?.balconyHex;
+    if (!hex || c2.f.len < 3 && !c2.postwarKit?.curved) return;
     const a0 = c2.postwarKit?.joinStart ? 0 : BAND.inset, a1 = c2.f.len - (c2.postwarKit?.joinEnd ? 0 : BAND.inset);
     for (let k = 0; k < upperStoreys(c2, BAND.maxStoreys); k++) {
       const z = storeyZ(c2, k);
       if (z + BAND.rail > c2.top - 0.2) break;
       s2.box(c2.f, a0, a1, 0, BAND.depth, z - BAND.slab, z, "#d8d5ce", true);
-      s2.strip(c2.f, a0, a1, BAND.depth, z, z + BAND.rail, hex3, 0.06);
+      s2.strip(c2.f, a0, a1, BAND.depth, z, z + BAND.rail, hex, 0.06);
     }
   }
   function roundBalconies(c2, s2) {
     if (!onReadFace(c2)) return;
-    const hex3 = c2.postwarKit?.balconyHex;
-    if (!hex3 || c2.f.len < 4) return;
+    const hex = c2.postwarKit?.balconyHex;
+    if (!hex || c2.f.len < 4) return;
     const xs = axes(c2).filter((x) => x - ROUND.steps[0][0] > 0.1 && x + ROUND.steps[0][0] < c2.f.len - 0.1);
     if (!xs.length) return;
     const picks = c2.f.len < 14 ? [xs[0]] : [xs.reduce((a, b) => b < a ? b : a), xs.reduce((a, b) => b > a ? b : a)];
     for (let k = 0; k < upperStoreys(c2, ROUND.maxStoreys); k++) {
       const z = storeyZ(c2, k);
       if (z + ROUND.rail > c2.top - 0.2) break;
-      for (const x of picks) for (const [hw, d] of ROUND.steps) s2.box(c2.f, x - hw, x + hw, 0, d, z - ROUND.slab, z + ROUND.rail, hex3, true);
+      for (const x of picks) for (const [hw, d] of ROUND.steps) s2.box(c2.f, x - hw, x + hw, 0, d, z - ROUND.slab, z + ROUND.rail, hex, true);
     }
   }
   function projectingBalconies(c2, s2) {
     if (!onReadFace(c2)) return;
-    const hex3 = c2.postwarKit?.balconyHex;
-    if (!hex3) return;
+    const hex = c2.postwarKit?.balconyHex;
+    if (!hex) return;
     const xs = axes(c2).filter((x) => x - PROJECT.halfW > 0.05 && x + PROJECT.halfW < c2.f.len - 0.05).sort((a, b) => a - b);
     const every = xs.filter((_, i) => i % 2 === 0).slice(0, PROJECT.perStorey);
     for (let k = 0; k < upperStoreys(c2, PROJECT.maxStoreys); k++) {
@@ -21644,7 +19237,7 @@ ${HIGHLIGHT_GLSL}`
       if (z + PROJECT.rail > c2.top - 0.2) break;
       for (const x of every) {
         s2.box(c2.f, x - PROJECT.halfW, x + PROJECT.halfW, 0, PROJECT.depth, z - PROJECT.slab, z, "#d8d5ce", true);
-        s2.strip(c2.f, x - PROJECT.halfW, x + PROJECT.halfW, PROJECT.depth, z, z + PROJECT.rail, hex3, 0.06);
+        s2.strip(c2.f, x - PROJECT.halfW, x + PROJECT.halfW, PROJECT.depth, z, z + PROJECT.rail, hex, 0.06);
       }
     }
   }
@@ -21699,13 +19292,13 @@ ${HIGHLIGHT_GLSL}`
     const xa = x - halfW, xb = x + halfW, inset = plan === "box" ? 0 : depth * BAY.cant / 0.7;
     return [[[xa, 0], [xa + inset, depth]], [[xa + inset, depth], [xb - inset, depth]], [[xb - inset, depth], [xb, 0]]];
   }
-  function bayQuad(c2, s2, q2, u0, u1, out, z0, z1, hex3) {
+  function bayQuad(c2, s2, q2, u0, u1, out, z0, z1, hex) {
     const f7 = c2.f, [a, b] = q2, dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, no = dx / l;
     const P2 = (u, z) => {
       const X = a[0] + dx * u + nx * out, O = a[1] + dy * u + no * out;
       return [f7.x0 + f7.ux * X + f7.nx * O, f7.y0 + f7.uy * X + f7.ny * O, z];
     };
-    s2.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex3);
+    s2.quad(P2(u0, z0), P2(u1, z0), P2(u1, z1), P2(u0, z1), [f7.ux * nx + f7.nx * no, f7.uy * nx + f7.ny * no, 0], hex);
   }
   function bayStack(c2, s2, x, body, frame, glass) {
     const n = upperStoreys(c2, ERKER.maxStoreys), z0 = storeyZ(c2, 0) - 0.1, z1 = Math.min(c2.top - 0.3, storeyZ(c2, n));
@@ -21954,9 +19547,9 @@ ${HIGHLIGHT_GLSL}`
     }
   }
   var ALL = ["canal", "c19", "school", "postwar", "modern", "tower"];
-  function roofBox(c2, s2, u0, u1, v0, v1, z0, z1, hex3) {
+  function roofBox(c2, s2, u0, u1, v0, v1, z0, z1, hex) {
     const { cx, cy, ux, uy } = c2.rect, vx = -uy, vy = ux;
-    return s2.box({ x0: cx + vx * v0, y0: cy + vy * v0, ux, uy, nx: vx, ny: vy, len: 0 }, u0, u1, 0, v1 - v0, z0, z1, hex3, false);
+    return s2.box({ x0: cx + vx * v0, y0: cy + vy * v0, ux, uy, nx: vx, ny: vy, len: 0 }, u0, u1, 0, v1 - v0, z0, z1, hex, false);
   }
   var STREET_FURNITURE = [
     // --- Canal houses --------------------------------------------------------------
@@ -22049,13 +19642,13 @@ ${HIGHLIGHT_GLSL}`
     } },
     { id: "shutters-3d", styles: ["canal"], p: 0.3, build: (c2, s2, r) => {
       if (c2.shopfront && c2.groundLevel) return;
-      const hex3 = pickOf2(SHUTTERS, r);
+      const hex = pickOf2(SHUTTERS, r);
       if (dressFitOn()) {
-        groundShutters(c2, s2, hex3);
+        groundShutters(c2, s2, hex);
         return;
       }
       const z0 = c2.base + 0.9, z1 = z0 + 1.5;
-      for (const x of windowXs(c2).slice(0, 3)) for (const side of [-1, 1]) s2.box(c2.f, x + side * 0.62 - 0.22, x + side * 0.62 + 0.22, 0, 0.06, z0, z1, hex3);
+      for (const x of windowXs(c2).slice(0, 3)) for (const side of [-1, 1]) s2.box(c2.f, x + side * 0.62 - 0.22, x + side * 0.62 + 0.22, 0, 0.06, z0, z1, hex);
     } },
     // --- Flowers and green --------------------------------------------------------
     { id: "flower-boxes", styles: ALL, p: 0.25, build: (c2, s2, r) => {
@@ -22282,7 +19875,7 @@ ${HIGHLIGHT_GLSL}`
       const z = storeyZ2(c2, 0) + 0.5;
       s2.box(c2.f, 0.5, 0.54, 0, 1.6, z, z + 0.04, "#d9d4c7");
       const colours = r < 0.4 ? ["#ae1c28", "#ffffff", "#21468b"] : r < 0.7 ? ["#ec0000", "#000000", "#ec0000"] : ["#e40303", "#ff8c00", "#008026"];
-      colours.forEach((hex3, i) => s2.box(c2.f, 0.52, 0.55, 0.6, 1.55, z - 0.15 - i * 0.2, z - i * 0.2, hex3));
+      colours.forEach((hex, i) => s2.box(c2.f, 0.52, 0.55, 0.6, 1.55, z - 0.15 - i * 0.2, z - i * 0.2, hex));
     } },
     // Never dice (p 0, feedback cdf3ec11 2026-11-29, Sumatrakade: the tan 5 cm planks every 2 m on a random 1-in-40 wall
     // of any style read as "random yellow lines" across the ground storeys; nothing says the building is under repair).
@@ -22505,8 +20098,8 @@ ${HIGHLIGHT_GLSL}`
   var COS = Math.cos(SLIVER_DEG * Math.PI / 180);
 
   // src/canalRecall/threeBuildingMesh.ts
-  var parseHex = (hex3) => {
-    const m = /^#?([0-9a-f]{6})$/i.exec(hex3);
+  var parseHex = (hex) => {
+    const m = /^#?([0-9a-f]{6})$/i.exec(hex);
     if (!m) return [200, 190, 175];
     const v = parseInt(m[1], 16);
     return [v >> 16 & 255, v >> 8 & 255, v & 255];
@@ -22589,13 +20182,13 @@ ${HIGHLIGHT_GLSL}`
     const THREE = window.CanalRecallThree.THREE;
     const [tx, ty] = tileOf(clng, clat);
     const features = (await Promise.all([-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy) => loadTile(tx + dx, ty + dy))))).flat();
-    const local2 = (ring) => ring.map(([lng, lat]) => [(lng - clng) * kx, (lat - clat) * ky]);
+    const local = (ring) => ring.map(([lng, lat]) => [(lng - clng) * kx, (lat - clat) * ky]);
     const kit = KITS.find((k) => k.name === kitName);
     const mine = /* @__PURE__ */ new Set([...kit.tiers.map((t) => t.id), ...kit.stacks.map((s2) => s2.onId), ...kit.roofs.map((r) => r.id)]);
     const parts = /* @__PURE__ */ new Map(), context = [];
     for (const f7 of features) {
       const g3 = f7.geometry, ring = g3.type === "Polygon" ? g3.coordinates[0] : g3.coordinates[0][0], id = String(f7.properties.id);
-      const pts = local2(ring);
+      const pts = local(ring);
       if (mine.has(id)) parts.set(id, { id, ring: pts, minHeightM: Number(f7.properties.minHeight) || 0, heightM: Number(f7.properties.height) });
       else if (Math.hypot(pts[0][0], pts[0][1]) < 70) context.push({ pts, h: Number(f7.properties.height) || 8, min: Number(f7.properties.minHeight) || 0 });
     }
@@ -22646,38 +20239,12 @@ ${HIGHLIGHT_GLSL}`
     document.body.appendChild(renderer.domElement);
     const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 1, 2e3);
     const [cx, cz] = [...parts.values()].reduce((a2, p) => [a2[0] + p.ring[0][0] / parts.size, a2[1] - p.ring[0][1] / parts.size], [0, 0]);
-    const dist2 = (Number(q.get("r") ?? 0) || Math.max(60, top * 1.7)) / zoom, a = az * Math.PI / 180, e = el * Math.PI / 180;
+    const dist = (Number(q.get("r") ?? 0) || Math.max(60, top * 1.7)) / zoom, a = az * Math.PI / 180, e = el * Math.PI / 180;
     const focusY = Number(q.get("y") ?? top * 0.45);
-    camera.position.set(cx + Math.sin(a) * Math.cos(e) * dist2, focusY + Math.sin(e) * dist2, cz - Math.cos(a) * Math.cos(e) * dist2);
+    camera.position.set(cx + Math.sin(a) * Math.cos(e) * dist, focusY + Math.sin(e) * dist, cz - Math.cos(a) * Math.cos(e) * dist);
     camera.lookAt(cx, focusY, cz);
     renderer.render(scene, camera);
     window.__kitInfo = { parts: parts.size, tris: chunk.vertexCount / 3, top };
     document.title = "ready";
   })();
 })();
-/*! Bundled license information:
-
-polygon-clipping/dist/polygon-clipping.umd.js:
-  (**
-   * splaytree v3.1.2
-   * Fast Splay tree for Node and browser
-   *
-   * @author Alexander Milevski <info@w8r.name>
-   * @license MIT
-   * @preserve
-   *)
-  (*! *****************************************************************************
-      Copyright (c) Microsoft Corporation. All rights reserved.
-      Licensed under the Apache License, Version 2.0 (the "License"); you may not use
-      this file except in compliance with the License. You may obtain a copy of the
-      License at http://www.apache.org/licenses/LICENSE-2.0
-  
-      THIS CODE IS PROVIDED ON AN *AS IS* BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-      KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY IMPLIED
-      WARRANTIES OR CONDITIONS OF TITLE, FITNESS FOR A PARTICULAR PURPOSE,
-      MERCHANTABLITY OR NON-INFRINGEMENT.
-  
-      See the Apache Version 2.0 License for specific language governing permissions
-      and limitations under the License.
-      ***************************************************************************** *)
-*/
