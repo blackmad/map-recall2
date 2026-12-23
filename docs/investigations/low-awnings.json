@@ -1,0 +1,22 @@
+{
+ "rule": "scripts/investigations/low-awnings.ts",
+ "date": "2026-12-23",
+ "awningTemplates": [
+  "greengrocer",
+  "florist"
+ ],
+ "bestsellerPaletteAwning": false,
+ "templateAwningFronts": 149,
+ "byTemplate": {
+  "florist": 108,
+  "greengrocer": 41
+ },
+ "measuredAwningPands": 7,
+ "under23m": "all template-path awning fronts except walls with effGroundM >= 3.75 m (per-wall groundM not staged; nominal style grounds put the valance at 1.45-2.15 m)",
+ "specsWithAwning": 104,
+ "pollux": {
+  "address": "Prins Hendrikkade 121",
+  "pand": "0363100012170453",
+  "measuredAwning": false
+ }
+}

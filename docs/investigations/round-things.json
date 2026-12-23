@@ -1,0 +1,176 @@
+{
+ "rule": "scripts/investigations/round-things.ts",
+ "date": "2026-12-23",
+ "bikeFronts": 336,
+ "streetFurnitureCounts": {
+  "container": {
+   "rest": 9033,
+   "papier": 2825,
+   "glas": 1569,
+   "textiel": 328,
+   "gft": 40,
+   "unknown": 354
+  },
+  "lamp": {
+   "pole": 113617,
+   "lantern": 6322
+  },
+  "ad-column": {
+   "reclamezuil": 241
+  },
+  "abri": {
+   "abri": 1135
+  },
+  "bike-rack": {
+   "fietsenrek": 107
+  },
+  "urinal": {
+   "krul": 37
+  }
+ },
+ "parkedCars": null,
+ "rows": [
+  {
+   "object": "shop-bike wheel (perp/shop)",
+   "sides": 12,
+   "where": "scripts/shop-props/bake-shop-bikes.ts:32-36",
+   "freq": "~336 bike-shop fronts x 1-8 bikes (shopProps/layout.ts:48-55, retailBikes.ts:89-99)"
+  },
+  {
+   "object": "shop-bike wheel (window)",
+   "sides": 10,
+   "where": "scripts/shop-props/bake-shop-bikes.ts:32-36",
+   "freq": "1-2 per front (layout.ts:48-55)"
+  },
+  {
+   "object": "HUD bike tyre arc / tube",
+   "sides": "10 arc, 5 tube",
+   "where": "src/canalRecall/engine/bikeHud.ts:344-345",
+   "freq": "1 (player bike)"
+  },
+  {
+   "object": "houseboat deck-bike wheel",
+   "sides": 6,
+   "where": "src/canalRecall/houseboatParts.ts:306-310",
+   "freq": "~30% of eligible houseboats, 1-2 each (houseboats.ts:474-476)"
+  },
+  {
+   "object": "lamp post shaft/base/bowl",
+   "sides": 6,
+   "where": "src/canalRecall/streetFurniture/models.ts:369-370,377",
+   "freq": 113617
+  },
+  {
+   "object": "canal lantern base/shaft",
+   "sides": 6,
+   "where": "src/canalRecall/streetFurniture/models.ts:353-354",
+   "freq": 6322
+  },
+  {
+   "object": "canal lantern glass/roof/finial",
+   "sides": 4,
+   "where": "src/canalRecall/streetFurniture/models.ts:355,359-362",
+   "freq": 6322
+  },
+  {
+   "object": "reclamezuil body",
+   "sides": 10,
+   "where": "src/canalRecall/streetFurniture/models.ts:450-455",
+   "freq": 241
+  },
+  {
+   "object": "reclamezuil finial",
+   "sides": 4,
+   "where": "src/canalRecall/streetFurniture/models.ts:456",
+   "freq": 241
+  },
+  {
+   "object": "container lift post / discs",
+   "sides": "6 / 8",
+   "where": "src/canalRecall/streetFurniture/models.ts:290-291,345-346",
+   "freq": 14149
+  },
+  {
+   "object": "container rest drum",
+   "sides": 6,
+   "where": "src/canalRecall/streetFurniture/models.ts:234",
+   "freq": "30% of rest clusters (CONTAINER_DRUM_SHARE=0.3)"
+  },
+  {
+   "object": "container glas throw-in hole",
+   "sides": 10,
+   "where": "src/canalRecall/streetFurniture/models.ts (hole ring)",
+   "freq": 1569
+  },
+  {
+   "object": "bike-rack hoop (nietje)",
+   "sides": 4,
+   "where": "src/canalRecall/streetFurniture/models.ts hoopModel (b.tube)",
+   "freq": "535 hoops (5 per rack)"
+  },
+  {
+   "object": "krul urinal posts/finial",
+   "sides": 8,
+   "where": "src/canalRecall/streetFurniture/models.ts:531,535,545",
+   "freq": 37
+  },
+  {
+   "object": "abri posts",
+   "sides": 4,
+   "where": "src/canalRecall/streetFurniture/models.ts abriModel",
+   "freq": 1135
+  },
+  {
+   "object": "Amsterdammertje bollard",
+   "sides": 4,
+   "where": "src/canalRecall/ownGround/streets.ts:889-906",
+   "freq": "every 1.6 m along canal-side kerbs (streets.ts:514) — not counted"
+  },
+  {
+   "object": "parked-car wheel (far LOD)",
+   "sides": "8 (near 16)",
+   "where": "src/canalRecall/parkedCars/carModels.ts:155",
+   "freq": "null cars, OFF by default (?parkedCars=1)"
+  },
+  {
+   "object": "wind turbine tower",
+   "sides": 14,
+   "where": "src/canalRecall/turbines/windTurbines.ts:60"
+  },
+  {
+   "object": "turbine nacelle/spinner/blades",
+   "sides": "10 / 9 / 6",
+   "where": "src/canalRecall/turbines/windTurbines.ts:64,69,75"
+  },
+  {
+   "object": "tree trunk/limb (far LOD)",
+   "sides": "4 / 3",
+   "where": "src/canalRecall/trees/treeModels.ts:262",
+   "freq": "~80k objects (rendererShared/treeInstances.ts:6) — not counted exactly"
+  },
+  {
+   "object": "kiosk trailer wheel",
+   "sides": 12,
+   "where": "src/canalRecall/kiosks/kioskKit.ts:447",
+   "freq": "per placed kiosk — not counted"
+  },
+  {
+   "object": "market cheese wheel / van wheel",
+   "sides": "6 / 4",
+   "where": "src/canalRecall/markets/stallKit.ts:316-325,355",
+   "freq": "market days only — not counted"
+  },
+  {
+   "object": "landmark round window",
+   "sides": "8 (16 if octagon)",
+   "where": "src/canalRecall/landmarks/roundLight.ts:49",
+   "freq": "per recipe usage — not counted"
+  },
+  {
+   "object": "boat HUD helm spokes/hub",
+   "sides": "4 / 8",
+   "where": "src/canalRecall/engine/boatHud.ts:173,175-176",
+   "freq": "1 when on a boat"
+  }
+ ]
+}
