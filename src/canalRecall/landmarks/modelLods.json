@@ -1046,16 +1046,17 @@
   }
  },
  "tuschinski": {
-  "sourceHash": "d13f2d9facd54834",
-  "buildVersion": 2,
-  "bytes": 51832,
-  "triangles": 2329,
+  "sourceHash": "75e513aac172d93a",
+  "buildVersion": 3,
+  "bytes": 100764,
+  "triangles": 5180,
   "lod2": {
-   "sourceHash": "d13f2d9facd54834",
+   "sourceHash": "75e513aac172d93a",
    "buildVersion": 6,
-   "bytes": 9408,
-   "triangles": 300
-  }
+   "bytes": 24164,
+   "triangles": 1045
+  },
+  "far": true
  },
  "pathe-city": {
   "lod2": {

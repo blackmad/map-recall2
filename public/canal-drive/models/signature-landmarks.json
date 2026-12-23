@@ -6659,7 +6659,7 @@
         "sourceUrl": "https://pers.pathe.nl/koninklijk-theater-tuschinski/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry. The Reguliersbreestraat front is measured from Gemeente Amsterdam panoramas (CC BY 4.0) on the BAG front line (CC0): two towers with stacked canted oriels, ribbed corner pilasters, wave shelves, crowns of pointed fins and set-back fluted drums under copper helmet domes with open lanterns and gilt spires; the recessed centre with canopy and PATHE, the THEATER TUSCHINSKI lettering, five tusk corbels under a four-light bow oriel, the arched balcony recess with its mask, the corbelled frieze of hanging scales and the openwork copper fan railing with gilt drops; bronze lamp standards on poster pedestals. The auditorium body behind is approximate, on the OpenStreetMap footprint. No pixels or meshes imported."
+        "modifications": "Original texture-free flat-colour geometry. The Reguliersbreestraat front and the Reguliersdwarsstraat back are read from Gemeente Amsterdam panoramas (CC BY 4.0) on the BAG lines (CC0): towers with pointed oriels, carved shelves, lamp standards, domes; the canopy and lettering, scaled consoles under the stained-glass bay, arched balcony with its mask, frieze of scales and fan railing; the brick back with two lettered tile diamonds, orange doors and the stair turret. The halls between follow 3DBAG heights (CC BY 4.0), simplified. No pixels or meshes imported."
       },
       "surveyed": {
         "anchor": [
@@ -6678,14 +6678,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -26.988590240478516,
-          -3.5762786065873797e-09,
-          -32.63932800292969
+          -26.799999237060547,
+          -0.30000001192092896,
+          -34.123085021972656
         ],
         "max": [
-          21.387990951538086,
-          30.899999618530273,
-          33.3746223449707
+          21.604000091552734,
+          31,
+          33.781246185302734
         ]
       },
       "placement": {
@@ -6693,31 +6693,51 @@
           4.89452384707487,
           52.366265889625566
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.30000001192092896,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 26,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 66.01395034790039,
-        "heightMetres": 30.899999622106552,
-        "depthMetres": 48.3765811920166,
-        "depthCoverage": 1.3220687942778944
+        "widthMetres": 67.90433120727539,
+        "heightMetres": 31.30000001192093,
+        "depthMetres": 48.40399932861328,
+        "depthCoverage": 1.3228180961487281
       },
-      "triangles": 15072,
-      "bytes": 194344,
+      "triangles": 21658,
+      "bytes": 268824,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d13f2d9facd54834",
-        "buildVersion": 2,
-        "bytes": 51832,
-        "triangles": 2329
+        "sourceHash": "75e513aac172d93a",
+        "buildVersion": 3,
+        "bytes": 100764,
+        "triangles": 5180,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "d13f2d9facd54834",
+        "sourceHash": "75e513aac172d93a",
         "buildVersion": 6,
-        "bytes": 9408,
-        "triangles": 300
+        "bytes": 24164,
+        "triangles": 1045
+      },
+      "materialOverrides": {
+        "stone": "#766560",
+        "sandstone": "#8b8781",
+        "ochre": "#66544a",
+        "green": "#4f9a94",
+        "white": "#d9cf9f",
+        "bronze": "#22282a",
+        "blue": "#4b5d6b",
+        "gold": "#d9a93a",
+        "copper": "#4f9183",
+        "concrete": "#e4e2da",
+        "pink": "#c9dcd6",
+        "brick": "#978775",
+        "greyBrick": "#83735f",
+        "red": "#c0662c",
+        "slate": "#4d5054",
+        "glass": "#3a4650",
+        "frame": "#4f9a94"
       }
     },
     "pathe-city": {

@@ -1402,12 +1402,19 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // white). Measured only where a rectified front gave an agreeing reading in at least two crops (artifacts/landmark-tone/r2/,
   // tools/lref.cjs: per-channel sample / white member x #ece8dc).
   tuschinski: {
-    stone: {slot: 'stone', measured: '#766560', why: 'the brown-grey glazed stone and tile front of the 1921 theatre (91 % of the model). White reference: the white window frames of the neighbour west of it on Reguliersbreestraat in the same rectified crop (BAG 0363100012168188 north front). Towers 0.41-0.53 and the upper wall 0.38-0.51 of that white in three crops (2022-04-22 TMX7316010203-002537_pano_0000_000577, 2022-12-15 TMX…002858_pano_0000_000014, 2022-12-15 TMX…002865_pano_0002_000017; the 2025 crop is clipped and left out); per-channel mean #776560. Was the palette #cfc2a6, drawn #cfc5ae, a cream theatre where the photo is dark brown-grey. The model also uses this colour for the Reguliersdwarsstraat rear, which is a lighter grey-buff brick: the front wins'},
-    // Lane tuschinski-20261201: the rebuilt model's rear (Reguliersdwarsstraat) parts, from the brief crop of
-    // recording_2025-06-19_03-28-47_01697 (artifacts/landmark-briefs/tuschinski/w02-193.jpg), which has a blue evening cast:
-    // the grey-buff brick reads #6e8395 there, so the samples are corrected per channel by brick / neutral (x1.25 r, x0.8 b).
-    green: {slot: 'accent', measured: '#6e9f95', why: 'palette name only: the turquoise glazed tile of the two lettered diamond panels on the rear wall (median #62a3bd and #588a99 in two samples, corrected #7aa398 and #6e8a7b)'},
-    red: {slot: 'door', measured: '#935236', why: 'palette name only: the four orange-brown doors at the foot of the rear wall (median #765243, corrected #935236); the poster panels on the front pedestals share the name'},
+    stone: {slot: 'stone', measured: '#766560', why: 'the brown-grey glazed tile of the 1921 front (91 % of the old model). White reference: the white window frames of the neighbour west of it on Reguliersbreestraat in the same rectified crop. Towers 0.41-0.53 and the upper wall 0.38-0.51 of that white in three crops (2022-04-22 TMX7316010203-002537_pano_0000_000577, 2022-12-15 TMX…002858_pano_0000_000014, 2022-12-15 TMX…002865_pano_0002_000017); per-channel mean #776560'},
+    sandstone: {slot: 'stone', why: 'grey granite foot and steps of the front, the posts between the rear doors (recording_2025-06-19_03-28-47_01611)'},
+    ochre: {slot: 'stone', why: 'the darker brown terracotta of the carved shelves, scales and beads, about 0.8 of the tile beside it (TMX…002858_pano_0000_000014)'},
+    green: {slot: 'paint', measured: '#6e9f95', why: 'blue-green painted window frames, railing and lamp cones; on the rear the turquoise glazed strips of the two diamonds (median #62a3bd and #588a99 in recording_2025-06-19_03-28-47_01697, corrected for its evening cast)'},
+    blue: {slot: 'paint', why: 'slate-blue sheet metal of the entrance canopy'},
+    gold: {slot: 'paint', why: 'gilded letters, drops and spires, amber glass of the lanterns'},
+    bronze: {slot: 'paint', why: 'black iron lamps, gates and letters'},
+    concrete: {slot: 'paint', why: 'white lamp globes, the turret coping and brackets'},
+    pink: {slot: 'paint', why: 'pale glazed strips and lettering boards of the rear diamonds'},
+    copper: {slot: 'paint', why: 'green copper of the two domes'},
+    greyBrick: {slot: 'brick', why: 'the darker ribbed brick field, bands and frames on the rear'},
+    red: {slot: 'door', why: 'orange doors and window frames of the rear (Sphere_00324), the posters of the front'},
+    slate: {slot: 'bitumen', why: 'flat roofs over the halls'},
   },
   'pathe-city': {
     stone: {slot: 'stone', measured: '#b8a88e', why: 'the tan brick front on Kleine-Gartmanplantsoen (75 % of the model). White reference: the white frames of the neighbour north of it in the same crop (BAG 0363100012174390). Wall 0.71-0.80 of that white in the two crops clear of the trees (2024-12-11 b_20241211_0954_Track09_Sphere_00073, 2025-07-14 recording_2025-07-14_06-43-08_00192), per-channel #b4a48a-#c5be78. Was the palette #cfc2a6, drawn #cfc5ae (~0.85)'},
