@@ -141,6 +141,8 @@ type Root = { traverse(fn: (o: any) => void): void };
 const meshesOf = (root: Root): MeshLike[] => { const out: MeshLike[] = []; root.traverse(o => { if (o.isMesh && o.material) out.push(o); }); return out; };
 const materialsOf = (mesh: MeshLike): Mat[] => (Array.isArray(mesh.material) ? mesh.material : [mesh.material]);
 
+const later = (): Promise<void> => new Promise(resolve => setTimeout(resolve, 0));
+
 /** Which dissolve program variants are compiled. */
 export class DissolveWarmth {
   readonly warm = new Set<string>();
@@ -171,8 +173,10 @@ export class DissolveWarmth {
       items.push({ geometry: mesh.geometry, material: clone, receiveShadow: !!mesh.receiveShadow });
     }
     if (!items.length) return Promise.resolve();
-    const done = () => { for (const key of keys) { this.pending.delete(key); this.warm.add(key); } };
-    return compile(makeGroup(items)).then(done, done);
+    // One program per task, none in the caller's: linking a new model's programs together held the frame it arrived in
+    // for up to 55 ms (4-core cloud, 2026-12-22).
+    return items.reduce((before, item, i) => before.then(later).then(() => compile(makeGroup([item]))).then(() => {}, () => {})
+      .then(() => { this.pending.delete(keys[i]); this.warm.add(keys[i]); }), Promise.resolve());
   }
 }
 

@@ -16,6 +16,7 @@
  * and are staged in scripts/data/passages/passage-ways.geojson, so --write and
  * --check run without it. Streets OSM does not tag but that run under a building
  * (reviewed against the orthophoto) are listed in scripts/data/passages/passage-overrides.json.
+ * Streets the city's camera car drove through a building count too: scripts/data/passages/passage-seen.json.
  * Buildings a placed model hides (covers.json) are left
  * whole: the model draws them. Re-run --write after a full tile rebuild.
  */
@@ -132,6 +133,11 @@ const overrideWays = (id: string, mp: MultiPolygon): Feature[] => {
   }).map(({ highway, line }) => ({ type: 'Feature', properties: { id: `override:${id}`, highway, name: o.street, covered: 'override' }, geometry: { type: 'LineString', coordinates: line } }));
 };
 
+// ---- passages the camera car drove ------------------------------------------------------------------------------
+// Streets without a tag that a street panorama proves (scripts/find-street-passages.ts --fetch).
+const seenRows = JSON.parse(fs.readFileSync(path.join(STAGE, 'passage-seen.json'), 'utf8')) as Record<string, { street: string; highway: string; line: LngLat[] }[]>;
+const seenWays = (id: string): Feature[] => (seenRows[id] ?? []).map(({ street, highway, line }) => ({ type: 'Feature', properties: { id: `seen:${id}`, highway, ...(street ? { name: street } : {}), covered: 'seen' }, geometry: { type: 'LineString', coordinates: line } }));
+
 // ---- what models hide ------------------------------------------------------------------------------------------
 const covers = JSON.parse(fs.readFileSync(path.join('public', 'canal-drive', 'models', 'covers.json'), 'utf8')) as { models: Record<string, { p: string[]; o?: string[] }> };
 const hidden = new Set<string>();
@@ -163,7 +169,7 @@ for (const key of index.tileList) {
     if (seen.has(id) || id.startsWith('passage:') || id.startsWith('part:') || id.startsWith('landmark-part:') || Number(f.properties.minHeight ?? 0) >= RIDE_UNDER_M) continue;
     const mp = polygonsOf(f.geometry);
     if (!mp.length) continue;
-    const through = [...waysThrough(mp), ...overrideWays(id, mp)];
+    const through = [...waysThrough(mp), ...overrideWays(id, mp), ...seenWays(id)];
     if (!through.length) continue;
     seen.add(id);
     if (hidden.has(id)) { skippedHidden++; continue; }
@@ -173,7 +179,7 @@ for (const key of index.tileList) {
 }
 for (const [id, f] of originals) {
   if (seen.has(id)) continue;
-  const mp = polygonsOf(f.geometry), through = [...waysThrough(mp), ...overrideWays(id, mp)];
+  const mp = polygonsOf(f.geometry), through = [...waysThrough(mp), ...overrideWays(id, mp), ...seenWays(id)];
   seen.add(id);
   if (!through.length || hidden.has(id)) continue;
   cut(f, mp, through);

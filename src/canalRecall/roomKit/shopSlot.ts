@@ -2,6 +2,7 @@
 import type { RetailFrontInput } from '../retailFront.js';
 import { archetypeFor } from '../shopProps/archetypes/index.js';
 import { ROOM } from '../shopProps/interiors.js';
+import { CHAIN_ROOMS } from './chainRooms.js';
 import { MIN_DEPTH_M, STEP_M, fitRoom, type DepthSpan } from './fit.js';
 import type { Kind } from './plans.js';
 import { KIT_DEPTH_M, bayScope, collecting, recordSlot, roomKitAll, roomKitOn, tradeOfArchetype } from './slots.js';
@@ -9,8 +10,8 @@ import { KIT_DEPTH_M, bayScope, collecting, recordSlot, roomKitAll, roomKitOn, t
 type Frame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
 const STAND_INS = ['shoes', 'sports', 'candy', 'cafe'] as const;
 
-const keyOf = (input: RetailFrontInput): string => (input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const tradeOf = (input: RetailFrontInput, key: string): Kind | null => tradeOfArchetype(archetypeFor(input.template, key)) ?? (roomKitAll() ? STAND_INS[input.seed.charCodeAt(input.seed.length - 1) % 4] : null);
+const keyOf = (input: RetailFrontInput): string => (input.shopWord ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const tradeOf = (input: RetailFrontInput, key: string): Kind | null => CHAIN_ROOMS[key || input.template]?.kind ?? tradeOfArchetype(archetypeFor(input.template, key)) ?? (roomKitAll() ? STAND_INS[input.seed.charCodeAt(input.seed.length - 1) % 4] : null);
 /** An aisle shorter than this shows its back wall right behind the door. */
 const MIN_AISLE_M = 1.2;
 

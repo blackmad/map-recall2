@@ -357,6 +357,15 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
 
+test("an open bay's dark lining keeps its place on screen and gives way to the shop's room", () => {
+  const uniforms = createCityUniforms(THREE), slot: CityVariant = { lit: true, kind: 'slot', uv: 'box' };
+  const plain = createCityLookMaterial(THREE, slot, uniforms), lining = createCityLookMaterial(THREE, { ...slot, lining: true }, uniforms);
+  assert.ok('CITY_LINING' in lining.defines); assert.ok(!('CITY_LINING' in plain.defines));
+  assert.notEqual(lining.customProgramCacheKey(), plain.customProgramCacheKey());
+  const lib = THREE.ShaderLib.lambert, shader = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: THREE.UniformsUtils.clone(lib.uniforms) };
+  lining.onBeforeCompile(shader, null);
+  assert.match(shader.vertexShader, /#ifdef CITY_LINING[\s\S]*gl_Position\.z = /); assert.doesNotMatch(shader.vertexShader, /gl_Position\.[xyw]+ =/);
+});
 test('sign letters keep the font texture they are cut from, whatever slot their colour was given', () => {
   const material = Object.assign(new THREE.MeshStandardMaterial({ map: new THREE.Texture() }), { userData: { signLabel: true, materialSlot: 'stucco', tint: '#ebe7e2' } });
   assert.equal(slotForMaterial(material, true), null);

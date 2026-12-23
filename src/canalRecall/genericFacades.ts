@@ -37,7 +37,7 @@ import { measuredWallForYear, measuredWallsEnabled } from './look/measuredWalls.
 import { decodeWallRows, decodeWallRunHexes } from './look/wallRows.js';
 import { wallRunsOn } from './look/wallFamilies.js';
 import { CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PERIOD_FROM, materialWallDisplayPrior, type ContextualBuildingColour } from './look/palette.js';
-import { BUILDING_FACT_ZOOM, BUILDING_TYPES, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
+import { BUILDING_FACT_ZOOM, BUILDING_TYPES, pieceOwnerId, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
 
 export const FACADE_STYLES = ['canal', 'c19', 'school', 'postwar', 'modern', 'tower'] as const;
 export type FacadeStyle = (typeof FACADE_STYLES)[number];
@@ -227,16 +227,20 @@ export function constructionYearEnricher(baseUrl: string, fetchImpl: typeof fetc
     return (features: Feature[]) => {
       if (!rows) return;
       for (const feature of features) {
-        const id = String(feature.properties?.id ?? '');
-        const row = rows[shortBuildingId(id)];
+        const drawnId = String(feature.properties?.id ?? ''), id = pieceOwnerId(drawnId);
+        const row = rows[shortBuildingId(drawnId)] ?? rows[shortBuildingId(id)];
         if (row && plausibleYear(row[0])) {
           feature.properties.constructionYear = row[0];
           // The OSM building type (office, retail, ...) is the modern vocabulary's use signal (modernFacades.ts).
           if (row[1] >= 0 && BUILDING_TYPES[row[1]]) feature.properties.buildingType = BUILDING_TYPES[row[1]];
           if (wallRows && measuredWalls) feature.properties.periodWallHex = measuredWallForYear(id, row[0], wallRows.get(shortBuildingId(id)));
         }
+        // New buildings stored in pieces can miss a facts row, but their pieces state the register's year.
+        else if (id !== drawnId && plausibleYear(Number(feature.properties?.year))) feature.properties.constructionYear = Number(feature.properties.year);
         const run = runs && wallRows ? wallRows.get(shortBuildingId(id)) : undefined;
         if (run) { feature.properties.wallRun = run; const hex = runWalls?.get(run); if (hex) feature.properties.wallRunHex = hex; }
+        // The pieces of one building draw one wall, as the houses of a run do.
+        else if (runs && id !== drawnId) feature.properties.wallRun = id;
       }
     };
   };

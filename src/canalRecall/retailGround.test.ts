@@ -5,6 +5,7 @@
 (globalThis as { __canalRecallRetailIndie3?: boolean }).__canalRecallRetailIndie3 = false;
 // signFlush is default on since 2026-12-11; these pin the pre-flush lettering and atlas paths (signFlush*.test.ts pin the flush).
 (globalThis as { __canalRecallSignFlush?: boolean }).__canalRecallSignFlush = false;
+(globalThis as { __canalRecallTradeSchemes?: boolean }).__canalRecallTradeSchemes = false; // tradeSchemes.ts: these pin the template's own colours
 (globalThis as { __canalRecallGlassName?: boolean }).__canalRecallGlassName = false; // glassName.ts: these pin the fascia lettering
 import { chainFrontKey, chainFrontStyle } from './retailChainFront.js';
 import assert from 'node:assert/strict';
@@ -95,7 +96,8 @@ test('round 3c lettering: one textured bold-sans quad per letter, never wider th
   const names = ['VERHAGEN', 'POUW', 'KOEKEMANNETJE', 'CUCKOO S NEST', 'VAN DER LINDE', 'A', 'J J WESSELMAN', '420', 'TASHI DELEG'];
   for (const name of names) for (let avail = 0.2; avail <= 14; avail += 0.15) {
     const fit = fitWord(name, avail, MAX_LETTER_H);
-    if (!fit) { assert.ok(glyphLayout(name.split(' ')[0]).width * MIN_LETTER_H > avail - 1e-6, `${name} @${avail}: a board though the first word fits`); continue; }
+    // A name is never cut to end on VAN or DER (boardNames.ts), so VAN DER LINDE is whole or not there.
+    if (!fit) { assert.ok(glyphLayout(name.startsWith('VAN') ? name : name.split(' ')[0]).width * MIN_LETTER_H > avail - 1e-6, `${name} @${avail}: a board though the first word fits`); continue; }
     assert.ok(name.startsWith(fit.text), `${name}: ${fit.text} is a leading run of whole words`);
     assert.ok(fit.heightM >= MIN_LETTER_H - 1e-9 && fit.heightM <= MAX_LETTER_H + 1e-9, `${name} @${avail}: ${fit.heightM} m letters`);
     assert.ok(fit.widthM <= avail + 1e-9, `${name} @${avail}: ${fit.widthM} m of letters on ${avail} m`);
