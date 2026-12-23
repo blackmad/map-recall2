@@ -1081,6 +1081,142 @@ Main was last fully green at 528aa2992 (19 Dec). Each red was a real fault or a 
 - **`check:landmark-inventory` "shallow git clone" on every pull request:** in Actions, Playwright fetches a pull request's base commit with `--depth=1` for
   its report, which makes the full clone shallow for whatever runs after it. `captureGitInfo: { diff: false }` in `playwright.config.ts`.
 
+## Rows of old shop and canal houses: Haarlemmerstraat to Nieuwe Hoogstraat (2026-12-22)
+
+- **28 models, about 165 houses,** each front measured on straightened panoramas and checked against 3DBAG eaves: Haarlemmerstraat 4–148 (even) and
+  81–119, Haarlemmerdijk 6–14, 21–29 and 22–30, Damstraat 1–44, Oude Doelenstraat 2–20 and 3–11, Nieuwe Hoogstraat 1–29, Prins Hendrikkade 130–141,
+  Binnenkant 18–42. All on `scripts/landmarks/quay-row-kit.ts`, 2,000 to 2,500 triangles a house; one model per unbroken row, one roof per house.
+- **Live shops** on the five shop streets (David's yes, 2026-12-22): `shopBay()` in the kit writes the model's retail bay with a sign slot at the real
+  fascia, so names, goods and rooms stay drawn in the game and follow the tenant data. The canal rows have plain shop fronts.
+- **One-word names were dropped on low sign places.** A slot under 0.53 m kept WOK TO WALK (several words may be small) and refused ARGENTINOS. One word may
+  now be as small there; the board's margins shrink on a low slot and, before a long name is given up, at the shop's ends (`signBay.ts`,
+  `retailFront.ts`). A first word of three letters is never lettered alone ("TER" of a longer name).
+- **Neighbouring shop signs** were compared pair by pair on one panorama each (35 stepped by more than 5 cm). Where the photo shows no step they now share
+  a level (15 pairs, mostly under 20 cm, my reading errors); the real ones are listed with their panorama in `scripts/row-levels/steps.json`.
+- **Gotchas:** a pand with two roofs goes in as two rings; a gable's loft light needs a `gableSeat` step in the roof behind it; a retail bay must be more
+  than 1.8 m high, so draw it from the plinth and let the game draw the sill.
+
+## Prins Hendrikkade 120–129 and readable sign letters (2026-12-22)
+
+- **Prins Hendrikkade 120–129** (52.37427, 4.90530): ten fronts from rectified panoramas (April 2022, January 2025), one bespoke model with one roof per
+  house, 18,622 triangles. New shared parts in `scripts/landmarks/quay-row-kit.ts`: a classical entablature, lights in a frieze, corner blocks beside
+  windows, and the street stoop with side or front steps and its rail. Rear walls are inferred. Shopfronts are plain: live rooms need David's own yes.
+- **Sign letters drew as blank plates.** `letters()` makes a cut-out texture per word, but the game picks a surface by the material's slot, and a letter
+  colour that maps to a slot (stone, white, frame, gold, dark) lost its texture. About 40 materials over the hand-made models. `slotForMaterial`
+  (`src/canalRecall/look/cityLook.ts`) now leaves a material marked `signLabel` alone; pinned in `cityLook.test.ts`.
+- **Gotchas:** an opening whose foot is exactly a band's edge is dropped (keep 5 cm); rounded front corners more than 0.1 mm apart give a stray vertex
+  that doubles window bars; `partyWallBearings` in the spec for tall party walls over a low neighbour; no alley inside one model (split it).
+
+## Zeeburgerdijk: 22 buildings from their street photos (2026-12-22)
+
+The most-seen uncovered street of the coverage list (`npm run check:building-coverage -- --rides`): 22 buildings, 1.7 % of all ride view, were kit houses with a
+guessed front. The sports hall stood there as a three-storey office. Count 18,672 → 18,694.
+
+- **Models (13):** `zeeburgerdijk-rijen-west`/`-oost` (six timber rows), `-glasblok-oost`/`-west`, `-toren`, `-werkplaatsen` (213 and the murals), `-hoekblok` (420-524),
+  `-woningen`, `-blauwehuis`, `-topgevel`, `-dakwoningen`, `flevoparkweg-hout`, `sporthal-zeeburg`.
+- **Shared parts, for the next streets:** `plain-front-kit.ts` (a plain twentieth-century building as one table: windows in rows, doors, bands, balconies, dormers, flat,
+  gabled or hipped roof; `sunk` lets the table keep the photo's own heights while the model starts at the pavement), `timber-front-kit.ts` (boarded walls with
+  planks standing proud, casings), `gallery-block-kit.ts` (storeys of glass, panels and balustrades round an outline). Eight buildings on the first took under an hour.
+- **Colour:** brick measured on a photo in the shade comes out orange in the game's light. Greyer hexes (`#8d8172` for a buff brick, `#7a6a60` for brown) read right.
+- **Far versions:** long rows of one height get a lod2 cap of 500 or 600 triangles (`LOD2_MAX_TRIANGLES_BY_ID`), else the set's 14.1 KB average is passed.
+- **Not seen, so plain:** courtyard sides, party walls, and the lower floors of Flevoparkweg 74-114 behind the dyke, which repeat the visible storey.
+
+## How much of the city is real: a count that may only rise (2026-12-22)
+
+David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage` counts the buildings drawn from evidence about
+that real building: a model, a repeated design surveyed on its estate, or a front whose storeys and window bays were read from a photo. Register text and kit
+parts on a plain box do not count. Per area the number may only rise (`scripts/coverage/evidence.known.json`, `--update` records gains).
+
+- **Start:** 18,672 of 133,952 buildings (13.9 %). `--rides` weighs them by what riders see on 600 planned routes: 22.1 %.
+- **Where to work:** 617 buildings hold a quarter of the missing view, 2,514 half, 14,023 nine tenths. `--rides` writes them, most seen first, to
+  `artifacts/coverage/ride-buildings.json`. The repeated designs (13,282) stand in outer districts and add 0.2 points, so a plain count misleads.
+- **What it does not say:** a covered building can still look poor. On 22 December about half of the covered view was models the picture triage called poor or silly.
+
+## Decathlon and MediaMarkt, Buikslotermeerplein (2026-12-22)
+
+- **De Opgang** (Buikslotermeerplein 226 and on, BAG 0363100012094404, 2009; 100 x 62 m) was a generated grey block. `de-opgang-builder.ts` draws it
+  from Amsterdam's panoramas (2018 to 2025): the car park's woven brick screens, the entrance on the square under its sign box, the white blades, the
+  flats' window and board ribbons, the car park's way in, twelve open bays for live shops. Inferred and labelled so: the third screen and slot floors on
+  the north-west end, the goods yard's depth. 39,513 triangles, 465 KB.
+- **Tenants** (`shopNoteFixes.ts` big-stores-20261222): nine units in place of the extract's. MediaMarkt and Decathlon from their own store pages of
+  22 December 2026; the two KFC doors and Shabu to go from the 2024 and 2025 panoramas; Amazing Oriental on the square from 2022.
+- **Two kits to reuse:** `store-sign-kit.ts` sets a chain's logo drawing as solid letters on a wall (`chain-logo-outlines.ts` traces it, and plain names
+  too, because the shared `helpers.sign` lettering came out as a blank light rectangle here in the game; cause not traced); `woven-screen-kit.ts` is the brick lattice.
+- **Chains in a shared building:** only a pand's own row drew its chain's board and logo; a chain in another unit drew its name in plain letters.
+  `unitChainLook` gives the unit its chain. Outside this building it changes three fronts (Hulleman, Bbrood, Simon Meijssen).
+- **One store, one shop behind the glass** (David on MediaMarkt's street fronts: "the bays don't look continuous"). A bay with its own sign (`signs.main.each`)
+  also got its own door, and the glass in the recesses was the building's plain window. Now a store has one door on each street it stands on, a model can say
+  a bay has none (`door: false`, from the photos), and MediaMarkt's three recess windows are bays too: seven panes of one shop, as on the 2024 panoramas.
+  Outside this building it takes one of the two doors off HEMA's side street front (Kinkerstraat). Joining the rooms behind the piers is in the room kit (PR 616).
+
+## Shops in single-house models open up (2026-12-22)
+
+- David's notes afa819d5 (Haarlemmerdijk, "weird imposing windows"), e7d76eca (Nieuwe Spiegelstraat) and c10dbaf2 (Queer Market):
+  shops drawn as tall dark panes with no sign or room. Cause: per-house recipe models (catalogue `ordinary-<pand>`,
+  scripts/building-recipes/houses/) baked their own `shopfront`, and unlike block faces had no retail bays, so the live shop
+  layer never drew there. 168 shop pands stood under per-house models (186 of 409 models carry a shop row).
+- Fix: scripts/building-recipes/retail-slot-migrate.ts turns `shopfront` into `retailSlot` for houses with a live shop row
+  (94 converted; 4 Bilderdijkstraat houses keep theirs because the slot fails the open-edges gate); install.ts writes the
+  house's bays as houses/<id>/retail-bays.json (computed before shareMeshes, which moves the groups into frontage frames);
+  scripts/retail-bays/build.ts reads them; the houses are on allow.json as `shop-row`. 44 reinstalled here; the other 50
+  are on "Fix weak large-building models"' list and get reinstalled there with its wall and roof changes. The 56 kind
+  "large" models with shops use a different kit (asked of that thread). Ceiling test in retailBays/extracts.test.ts.
+- The default world shows the change after the world compile.
+
+## Large ordinary buildings: walls nobody described, roof scraps, brick by eye (2026-12-22)
+
+Part C of the building triage (all 1,562 custom models beside street photos). 124 of the 178 installed large models were poor or silly, mostly for
+the same three reasons, so those were fixed on all of them first.
+
+- **Walls no photo described** drew a painted grid of small square windows, the same on every building. `otherWalls: 'like-fronts'`
+  (`buildingRecipe/likeFronts.ts`) gives such a wall the storeys, bays, windows and colour of the nearest described front with a like bearing,
+  without its one-off parts (entrance, signs, shops, hoists). Lift boxes, party walls, walls under 1.8 m wide and fronts stated windowless stay
+  plain. Walls no street can see (`scripts/building-recipes/courtyard-walls.ts`, sight lines from the streets through the 3DBAG outlines) keep a
+  painted window of the same size, at no triangles; so do the few whose outline cannot hold a cut window.
+- **Ragged roof scraps** from the height scan: `roof.tidy` on, except on two buildings where it opened a wall edge (Piri Reisplein, Laing's Nekstraat).
+- **Too red brick:** colours nobody measured snapped to the city palette, which is vivid orange. They are now read by eye from municipal
+  panoramas and marked as measured (`measured.otherWalls` covers the copied walls).
+- Then the 124 one by one beside two street photos each: storeys, bays, window shapes, balconies, bands, roof edge. The other 54 looked at too.
+- **Last blank walls:** the citywide check left 18 models. Twelve got the windows of their photo: large recipes as `photoWindows` in facts.json
+  (cut into the wall, `landmarks/cutOpening.ts`, the same code as PR 619), hand-made ones as `<id>-wall-windows.json`; Zeeburgerdijk's west block had
+  a glazed return marked as hidden. Fifteen walls are closed on the photo and stand in blank-walls-confirmed.json with the panorama. The rear of
+  Damstraat 22-34 is on no city panorama: it has plain period windows, and its file says so. Bilderdijkstraat 092395 (BENU) now has a live shop.
+- 176 of 178 reinstalled. `pand-094874` and `pand-137174` have no recipe in the repository. `install-large.ts --reviewed=<note>` reinstalls a model
+  compared by eye instead of by the likeness gate; the geometry gates still have to pass. All are meshopt-compressed: 106 MB became 56 MB, though
+  they hold more triangles (63 have a higher budget of their own).
+- `likeFronts.test.ts` fails when more than the two known models show the generic grid. Kit tests that borrowed these buildings now read kept copies
+  (`kit-fixtures/`, `kitIntent`), so improving a building no longer breaks them.
+- Still wrong: Haarlemmerweg 325 (screens are one sheet), the Louise Wentstraat towers (no glass balconies), Windroosplein (roof slabs),
+  Akbarstraat (yellow brick in the courtyard), ground-floor shops (live retail thread).
+
+Same day, after the merge with the plain-wall check: a copied front placed no window on a facet narrower than the window, so
+round corners cut into 0.7-1.6 m slices came out as plain drums (Celebesstraat / Valentijnkade 0363100012104501). The windows now
+run round the bend in slim lights (`runLights`, blockBuilding/curve.ts); `likeFronts: {minWidth, plainBends}` in an intent lets
+narrow bays take windows or keeps a concrete stair drum plain. 69 buildings reinstalled; walls that are blank on the photo are in
+blank-walls-confirmed.json. Still plain where the photo shows windows: the check's open list (Kattenburgerstraat ground floor,
+Veemkade 366-556 low wing, De Opgang's shop side, Vossius bow among them).
+
+## Buildings with more than one height (2026-12-22)
+
+David rejected a picture of Daguerrestraat: its corner is 25 m tall and drew at 16.6 m. The cause was citywide. A pand was published with one height, 3DBAG's
+70th roof percentile, so a tall corner was cut off and a low wing was drawn up to the long roof.
+
+- **Count.** Of 10,500 buildings over 250 m2 whose 3DBAG LoD1.3 roof has two or more levels, 6,778 differ by 3 m or more over at least 30 m2 of roof;
+  6,203 of them are drawn by the generator (the rest have a model). Left at one height: 104 whose tower is already a feature of its own (`towerPodium.ts`),
+  23 with a height from another source, 787 that are not in the tiles.
+- **Data.** `scripts/roof-parts/read-3dbag.ts` reads the roof faces, `build-roof-parts.ts --faces=` cuts them (`src/canalRecall/roofParts.ts`) into pieces that tile
+  the published outline, kept in `scripts/data/roof-parts/parts.json.gz`; `--write` stamps them as one packed `roofParts` property on `building-tiles`
+  and `bag-tiles`. The feature stays whole, so covers, shops, addresses and picking by id do not notice. Seams are straightened (3DBAG's follow
+  its height raster) and leftovers under 30 m2 join the piece they lean on, else they stand as pillars.
+- **Drawing.** `roofPartsMesh.ts` `withRoofParts` gives the mesher one building per piece, under the pand's id. The piece with the most volume keeps the
+  roof; a shop stays on the piece it stands at. A pitched roof read off the whole block is dropped where the main piece is another height or under 60 %
+  of the ground. Landmark kits, house rows and walk-in shop walls keep one height. Far prisms get one per piece (`shellBake.ts` `bakeFar`).
+  `?roofParts=0` (`ROOF_PARTS=0`) restores.
+- **Found on the way:** `wholeColumnPieces` took the end of a wall for a cut and drew the storeys over a shop that runs to the corner without windows
+  (BBROOD, Rozengracht). Not tied to roof parts, so it is fixed everywhere.
+- **Kept in place** by `check:roof-parts` in the gate: a tile rebuild that drops the parts fails, `build-roof-parts.ts --write` puts them back.
+- **Size.** Whole city, compiled: cells +6 % (10.7 to 11.4 MB), far prisms +4 %, near shells +3 % (91.0 to 93.9 MB). A near shell grows by 0.7 KB in the median, 60 KB at most. `building-tiles` +5 % (15.4 to 16.1 MB).
+
 ## Random rides, round 3: trees on time, terraces on their feet, wind turbines (2026-12-22)
 
 30 random streets beside their panoramas (seed 771). Ground and shop faults went to their lanes; these three were fixed.

@@ -42,7 +42,6 @@
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
- "otherWalls": "window-grid",
  "palette": {
   "brick": "#a8a095",
   "frame": "#e8e6e0",
@@ -50,7 +49,10 @@
   "door": "#2e3436"
  },
  "roof": {
-  "material": "bitumen"
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "shellRepair": true,
  "closedBands": true,
@@ -128,7 +130,7 @@
       ],
       "w": 0.82,
       "h": 0.86,
-      "sill": 0.0,
+      "sill": 0,
       "deep": 0.45,
       "rail": "solid",
       "colour": "#6e7274",
@@ -198,7 +200,7 @@
       ],
       "w": 0.82,
       "h": 0.86,
-      "sill": 0.0,
+      "sill": 0,
       "deep": 0.45,
       "rail": "solid",
       "colour": "#6e7274",
@@ -231,7 +233,7 @@
       ],
       "w": 0.82,
       "h": 0.86,
-      "sill": 0.0,
+      "sill": 0,
       "deep": 0.45,
       "rail": "solid",
       "colour": "#6e7274",
@@ -247,7 +249,7 @@
          "w": 0.45,
          "at": -0.25,
          "h": 0.8,
-         "sill": 0.0,
+         "sill": 0,
          "door": true
         }
        ]
@@ -511,7 +513,7 @@
         4,
         5
        ],
-       "sill": 0.0,
+       "sill": 0,
        "h": 0.96,
        "lights": 4,
        "spandrel": {
@@ -585,7 +587,7 @@
       ],
       "w": 0.85,
       "h": 0.86,
-      "sill": 0.0,
+      "sill": 0,
       "deep": 0.45,
       "rail": "solid",
       "colour": "#6e7274",
@@ -733,9 +735,73 @@
    ]
   }
  ],
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  10,
+  20,
+  21,
+  24,
+  27,
+  28,
+  32,
+  36,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  64,
+  66,
+  67,
+  68,
+  69,
+  70,
+  72,
+  73,
+  74,
+  75,
+  76,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87
+ ],
  "notes": [
   "Groups: 0 the canal front on the Lijnbaansgracht (shell 3 surface 9, w03-246 2021-01-22): five fronts in a row, glazed white-framed bay stacks (bays 0 and 2: a two-storey glazed stack on storeys 1-2, three-light windows above) and loggias with grey perforated-metal rails (bays 1, 3, 4) over a raised ground with a red brick plinth; 1 the SW end (surface 28, w05-220 2022-04-29), two stacks over six storeys; 2 its lower SW wing (surface 27, same crop), one stack over the gateway; 3 the NW end (surface 2, w06-332L 2023-01-30), a stack and a punched column in brick and a glazed corner; 4 the second block's NW front on the Lijnbaansgracht (shell 2 surface 20, w07-332L 2023-01-30), a loggia, two three-storey glazed stacks and a punched column.",
   "Colours: the crops are winter or overcast; brick sampled on the lit storeys of w05-220 (#a99f98) and lifted slightly; plinth red from w05-220 (#523a36 shaded).",
   "Other walls (window grid): the set-back top storeys (no crop reaches them), the red-brick Looiersgracht wing (w01-152 2020-08-31 is 5 m away and oblique), the NE block's NE and SE walls (w02-62 at 34-44 deg; w04-153 misregistered) and the courtyard."
- ]
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "otherWalls": true
+ }
 }

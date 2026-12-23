@@ -157,3 +157,15 @@ export function slitAt(run: SharedRun, end: 0 | 1, walls: readonly Segment[], ri
   }
   return best;
 }
+
+/**
+ * How high a building stands at a corner (m above its ground): the lowest of its parts (roofParts.ts) whose outline passes
+ * within `reach` of the point, or null when none does. Above a low wing there is open air in life too, not a slit.
+ */
+export function heightAtCorner(parts: readonly { heightM: number; rings: readonly (readonly XY[])[] }[], at: XY, reach = 0.6): number | null {
+  const touching = parts.filter(part => part.rings.some(ring => ring.some((p, i) => {
+    const q = ring[(i + 1) % ring.length];
+    return segPoint([p[0], p[1], q[0], q[1]], at[0], at[1]) <= reach;
+  })));
+  return touching.length ? Math.min(...touching.map(part => part.heightM)) : null;
+}

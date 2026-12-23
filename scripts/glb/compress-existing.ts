@@ -4,6 +4,8 @@
  *   node --import tsx scripts/glb/compress-existing.ts --dir=public/canal-drive/models/ordinary-buildings/chunks           (dry run)
  *   node --import tsx scripts/glb/compress-existing.ts --dir=public/canal-drive/models/ordinary-buildings --write
  *
+ * `--prefix=recipe-large-` limits a run to the files whose name starts so.
+ *
  * Per file: triangles must be unchanged and every vertex's world position must move by at most 1 cm.
  * A file that fails either check is left as it is and listed. Files already meshopt-compressed are skipped.
  * Prints a table: file, bytes before, bytes after, triangles, max position delta (m), verdict.
@@ -48,7 +50,7 @@ const usesMeshopt = (doc: Document) => doc.getRoot().listExtensionsUsed().some(e
 
 async function main() {
   const io = await glbIO();
-  const files = fs.readdirSync(dir!).filter(f => f.endsWith('.glb')).sort();
+  const files = fs.readdirSync(dir!).filter(f => f.endsWith('.glb') && f.startsWith(arg('prefix') ?? '')).sort();
   const rows: string[] = [];
   const totals = {before: 0, after: 0, passed: 0, skipped: 0, failed: [] as string[]};
   const beforeSizes: number[] = [], afterSizes: number[] = [];

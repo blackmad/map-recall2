@@ -1,0 +1,327 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-toren",
+ "pand": "0363100012061476",
+ "brief": "scripts/landmarks/zeeburgerdijk-toren-brief.md",
+ "signature": [
+  "conservatory-stacks",
+  "round-columns",
+  "window-pairs",
+  "stair-tower"
+ ],
+ "walls": [
+  {
+   "tag": "w01-352",
+   "bearing": 352,
+   "lengthM": 16.2,
+   "centre": [
+    4.948161,
+    52.366275
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00224",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w01-352",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      16.2,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00224",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w02-7",
+   "bearing": 7,
+   "lengthM": 16.1,
+   "centre": [
+    4.9485025,
+    52.366276
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00229",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w02-7",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      16.1,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00229",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w03-173",
+   "bearing": 173,
+   "lengthM": 8.9,
+   "centre": [
+    4.9485425,
+    52.366161
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00156",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "conservatory-stacks",
+     "kind": "other",
+     "where": "four stacks of white panelled conservatories towards the dyke",
+     "approxSizeM": [
+      2.9,
+      27.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00156",
+     "how": "closed boxes with openings, green panels on the outer pair"
+    },
+    {
+     "id": "round-columns",
+     "kind": "other",
+     "where": "round columns under the stacks and the porch",
+     "approxSizeM": [
+      0.34,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00156",
+     "how": "eight-sided columns"
+    },
+    {
+     "id": "window-pairs",
+     "kind": "window-shape",
+     "where": "ten rows of tall blue-framed pairs and wider white-framed windows",
+     "approxSizeM": [
+      36,
+      28
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00156",
+     "how": "openings cut in the wall"
+    },
+    {
+     "id": "stair-tower",
+     "kind": "other",
+     "where": "concrete stair tower with a strip of glass on the water side",
+     "approxSizeM": [
+      4,
+      32.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00156",
+     "how": "closed box with eleven openings"
+    }
+   ]
+  },
+  {
+   "tag": "w04-173",
+   "bearing": 173,
+   "lengthM": 7,
+   "centre": [
+    4.948194,
+    52.366145
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00161",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w04-173",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00161",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-263",
+   "bearing": 263,
+   "lengthM": 6.2,
+   "centre": [
+    4.9480485,
+    52.3662375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00169",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w05-263",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      6.2,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00169",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w06-96",
+   "bearing": 96,
+   "lengthM": 6.2,
+   "centre": [
+    4.9486155,
+    52.3662395
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00235",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w06-96",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      6.2,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00235",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w07-185",
+   "bearing": 185,
+   "lengthM": 5.6,
+   "centre": [
+    4.9481,
+    52.366161
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00163",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w07-185",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      5.6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00163",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w08-83",
+   "bearing": 83,
+   "lengthM": 5.3,
+   "centre": [
+    4.948602,
+    52.3661895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00234",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w08-83",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      5.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00234",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w09-276",
+   "bearing": 276,
+   "lengthM": 5.3,
+   "centre": [
+    4.948063,
+    52.3661865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00169",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w09-276",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      5.3,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00169",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w10-0",
+   "bearing": 0,
+   "lengthM": 4,
+   "centre": [
+    4.9483315,
+    52.366299
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00227",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w10-0",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      4,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00227",
+     "how": "openings cut in the wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as T from 'three';
 import { lngLatToRd, NSGI_ALIGNMENT_M } from '../facade/rdNew.ts';
-import { addPhotoOpenings, BAR_M, openingTriangles, PANE_M } from './photoOpenings.ts';
+import { windowWallProblems } from '../landmarks/wallOpenings.ts';
+import { addPhotoOpenings, BAR_M, openingTriangles, PANE_M, SET_BACK_M } from './photoOpenings.ts';
 
 const at: [number, number] = [4.8545, 52.3709], rd = lngLatToRd(at), anchorRD = [rd.x - NSGI_ALIGNMENT_M.east, rd.y - NSGI_ALIGNMENT_M.north];
 /** A pand 10 m wide and 12 m high whose south wall runs through the anchor (z = 0, facing +z). */
@@ -38,4 +39,32 @@ test('no opening has parallel faces within 3 cm (z-fight bands), whatever its ki
     for (let i = 2; i < pane.length; i += 3) assert.equal(pane[i], PANE_M);
     for (let i = 2; i < frame.length; i += 3) assert.ok([0, PANE_M, BAR_M].includes(frame[i]));
   }
+});
+
+test('each part carries the material slot the large-recipe exporter needs', () => {
+  const g = pand(); addPhotoOpenings(g, 'x', anchorRD, [wall], colours);
+  assert.deepEqual((g.children.slice(1) as T.Mesh[]).map(m => m.userData.materialSlot).sort(), ['door', 'frame', 'glass']);
+});
+
+test('a wall without its photo, or a row without a size, is named', () => {
+  assert.deepEqual(windowWallProblems([wall]), []);
+  assert.match(windowWallProblems([{ ...wall, photo: '' }])[0], /^\[0\]\.photo/);
+  assert.match(windowWallProblems([{ ...wall, rows: [{ sill: 1, h: 0, w: 1, n: 1 }] }])[0], /^\[0\]\.rows\[0\]/);
+  assert.match(windowWallProblems([])[0], /non-empty/);
+});
+
+test('with `cut` the openings stand in holes in the wall, a door above its step', () => {
+  const g = pand(), r = addPhotoOpenings(g, 'x', anchorRD, [wall], colours, { cut: true });
+  assert.equal(r.placed, 7); assert.equal(r.onWall, undefined);
+  const box = new T.Box3(), brick = g.children[0] as T.Mesh, ray = new T.Raycaster();
+  for (const m of g.children.slice(1)) { box.setFromObject(m); assert.ok(box.max.z < -0.07 && box.min.z > -SET_BACK_M - 1e-6, `${m.name} ${box.min.z}..${box.max.z}`); }
+  g.updateMatrixWorld(true);
+  const hit = (x: number, y: number) => { ray.set(new T.Vector3(x, y, 5), new T.Vector3(0, 0, -1)); return ray.intersectObject(brick).length; };
+  assert.equal(hit(0, 5), 0, 'the wall is open behind the middle window'); assert.ok(hit(1.7, 5) > 0, 'and closed beside it');
+  assert.ok(hit(0, 0.03) > 0, 'a step under the door');
+});
+
+test('a board stays on the wall and is counted', () => {
+  const r = addPhotoOpenings(pand(), 'x', anchorRD, [{ ...wall, rows: [{ sill: 3, h: 1, w: 4, n: 1, kind: 'board' as const }] }], colours, { cut: true });
+  assert.deepEqual(r.onWall, { board: 1 });
 });

@@ -26,10 +26,6 @@
    "bays": 3,
    "dormers": 1,
    "doorBay": 0,
-   "shopfront": {
-    "colour": "black",
-    "fascia": false
-   },
    "balconies": {
     "storeys": [
      1,
@@ -40,7 +36,10 @@
      1
     ]
    },
-   "bands": "lintel"
+   "bands": "lintel",
+   "retailSlot": {
+    "paint": "black"
+   }
   }
  ],
  "roof": {

@@ -47,10 +47,11 @@
    "windows": "two-light",
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ],
    "palette": {
-    "brick": "#736352"
+    "brick": "#8a7c6e"
    }
   },
   {
@@ -77,8 +78,12 @@
    "windows": "two-light",
    "hand": [
     "system",
-    "baysPerStorey"
-   ]
+    "baysPerStorey",
+    "palette"
+   ],
+   "palette": {
+    "brick": "#8a7c6e"
+   }
   },
   {
    "wallSurfaces": [
@@ -103,10 +108,6 @@
    "windows": "plain",
    "deepBars": false,
    "sills": false,
-   "wallFamily": {
-    "kind": "paint",
-    "colour": "#c4c5c0"
-   },
    "balconyBands": {
     "storeys": [
      1,
@@ -121,18 +122,124 @@
     "system",
     "baysPerStorey",
     "wallFamily",
-    "balconyBands"
-   ]
+    "balconyBands",
+    "palette",
+    "wallMaterial"
+   ],
+   "palette": {
+    "brick": "#d0d3d2"
+   },
+   "wallMaterial": "render"
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  2,
+  3,
+  5,
+  8,
+  10,
+  12,
+  13,
+  14,
+  15,
+  17,
+  26,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  37,
+  38,
+  46,
+  48,
+  59,
+  60,
+  61,
+  62,
+  63,
+  66,
+  67,
+  68,
+  71,
+  73,
+  78,
+  79,
+  81,
+  84,
+  85,
+  86,
+  87,
+  90,
+  93,
+  96,
+  101,
+  102,
+  108,
+  110,
+  111,
+  112,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  129,
+  131,
+  132,
+  134,
+  138,
+  140,
+  142,
+  143,
+  144,
+  146,
+  150,
+  152,
+  153,
+  155,
+  156,
+  158,
+  162,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  174,
+  175,
+  177,
+  179,
+  180,
+  182,
+  183,
+  184,
+  186
+ ],
  "roof": {
   "material": "bitumen",
   "flatHex": "#878b90",
-  "pitchedHex": "#878b90"
+  "pitchedHex": "#878b90",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#c8a878",
+  "brick": "#c8ae86",
   "frame": "#f0eee6",
   "door": "#f0eee6",
   "stone": "#d8d0c0"
@@ -144,13 +251,18 @@
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #646a6f not used (not darker than the wall #736352 by 10 L*, or tinted): kit glass kept.",
   "roof.flatHex #878b90: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5383: slot slate, rgb 189/189/189, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
   "roof.pitchedHex #878b90: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5383: slot slate, rgb 189/189/189, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
-  "Lane blank-walls-20261114 (feedback 21dc1e32 \"why this wall so washed out?\": the spine's north wall along Het Dok drew as one windowless plane in the buff house brick). The 2022-05-11 panorama w15-339 (and w13/w17/w22-339) shows that wall: an open undercroft of blue steel columns and a blue beam with glazed entrance halls, two storeys of access galleries (white slab edges, grey bar railings) in front of light grey panel walls with a door and window per flat, a glazed canopy on top. walls[2] = the spine's north panels (surfaces 7, 36, 39, 42, 45, 47, 50, 51, 58, 75, 136, 176, 185; 42 is an 8.6 m stretch of the same front): 3 storeys, a glazed ground, 4 windows per 22 m panel (the flats' door-and-window pairs at the kit's 12k-triangle budget), gallery bands with solid parapets standing for the bar railings (the triangle budget) on storeys 1-2, the wall painted #c4c5c0 (the crop reads #8d8e89 in the gallery's shade; lifted to the slab-lit panel grey). The other unphotographed walls take the window grid (otherWalls.ts)."
+  "Lane blank-walls-20261114 (feedback 21dc1e32 \"why this wall so washed out?\": the spine's north wall along Het Dok drew as one windowless plane in the buff house brick). The 2022-05-11 panorama w15-339 (and w13/w17/w22-339) shows that wall: an open undercroft of blue steel columns and a blue beam with glazed entrance halls, two storeys of access galleries (white slab edges, grey bar railings) in front of light grey panel walls with a door and window per flat, a glazed canopy on top. walls[2] = the spine's north panels (surfaces 7, 36, 39, 42, 45, 47, 50, 51, 58, 75, 136, 176, 185; 42 is an 8.6 m stretch of the same front): 3 storeys, a glazed ground, 4 windows per 22 m panel (the flats' door-and-window pairs at the kit's 12k-triangle budget), gallery bands with solid parapets standing for the bar railings (the triangle budget) on storeys 1-2, the wall painted #c4c5c0 (the crop reads #8d8e89 in the gallery's shade; lifted to the slab-lit panel grey). The other unphotographed walls take the window grid (otherWalls.ts).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): white glazed front, brown brick houses."
  ],
  "closedBands": true,
  "measured": {
   "date": "2026-10-14",
   "groups": [
-   0
-  ]
- }
+   0,
+   1,
+   2
+  ],
+  "otherWalls": true
+ },
+ "budgetTriangles": 17000
 }
