@@ -126,4 +126,15 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'clercq-rest', place: 'De Clercqstraat 13 (wasserette)', pand: P('012164219'), why: 'panorama mid-2025 (read by the block thread): a wasserette; TER BEEN & VAN came from an estate agent listed at 23', row: { template: 'laundry', word: '' } },
   { note: 'clercq-rest', place: 'De Clercqstraat 15 (Michel de Letter)', pand: P('012165505'), why: 'panorama mid-2025 (read by the block thread): Michel de Letter', row: { template: 'famGoods', word: 'MICHEL DE LETTER' } },
   { note: 'clercq-rest', place: 'De Clercqstraat 17 (closed)', pand: P('012152830'), why: 'panorama mid-2025 (read by the block thread): closed', row: { template: 'vacant', word: '' } },
+  { note: 'big-stores-20261222', place: "Buikslotermeerplein 226 (De Opgang, Boven 't Y)", pand: P('012094404'), why: "MediaMarkt (226) and Decathlon (226A) are on both chains' own store pages (22 December 2026); street front as lettered on the panoramas of 2024-09-10 and 2025-09-24 (KFC twice, Shabu to go, MediaMarkt three times, its glass running on between them, Decathlon), the square on that of 2022-05-12 (MediaMarkt left of the entrance, Amazing Oriental right). Toki Sushi stood where the car park's way in is",
+    row: { template: 'telecom', word: '@mediamarkt' },
+    layout: [
+      { template: 'telecom', word: '@mediamarkt', s: [4.938942, 52.397915, 4.938738, 52.397996] },
+      { template: 'supermarket', word: '@amazing-oriental', s: [4.938549, 52.398072, 4.938346, 52.398153] },
+      { template: 'fastFood', word: '@kfc', s: [4.937727, 52.397734, 4.937812, 52.3977] },
+      { template: 'fastFood', word: '@kfc', s: [4.937842, 52.397688, 4.937941, 52.397648] },
+      { template: 'takeaway', word: 'SHABU TO GO', s: [4.938085, 52.397591, 4.938165, 52.397559] },
+      { template: 'telecom', word: '@mediamarkt', s: [4.938242, 52.397528, 4.938573, 52.397394] },
+      { template: 'clothes', word: '@decathlon', s: [4.938574, 52.397395, 4.938674, 52.397355] },
+    ] },
 ];

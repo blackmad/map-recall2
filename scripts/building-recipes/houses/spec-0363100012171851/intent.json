@@ -24,17 +24,6 @@
    "gable": "step",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#3a3a3a",
-    "fascia": false,
-    "entrance": "centre",
-    "stallriser": "low",
-    "awning": {
-     "style": "fabric-straight",
-     "colour": "#b8312f"
-    },
-    "evidence": "red fabric awning (dammie) over the shop, 2025-01-08"
-   },
    "storeys": 2,
    "street": "Nieuwmarkt",
    "tallGround": true,
@@ -48,7 +37,11 @@
    },
    "windowHeights": "diminishing",
    "windowShare": 0.62,
-   "windows": "sash"
+   "windows": "sash",
+   "retailSlot": {
+    "paint": "#3a3a3a",
+    "evidence": "red fabric awning (dammie) over the shop, 2025-01-08"
+   }
   }
  ],
  "roof": {

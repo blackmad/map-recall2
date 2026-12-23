@@ -38,16 +38,13 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e8e4da",
-    "fascia": false,
-    "displayWindows": 4,
-    "stallriser": "low"
-   },
    "storeys": 4,
    "street": "Oudezijds Achterburgwal",
    "windowSurround": "full-frame",
-   "windows": "sash"
+   "windows": "sash",
+   "retailSlot": {
+    "paint": "#e8e4da"
+   }
   }
  ],
  "roof": {

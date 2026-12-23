@@ -29,19 +29,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#272424",
-    "fascia": true,
-    "name": "gimme gimme vintage",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "residentialDoor": {
-     "side": "right",
-     "colour": "#2a2a2a"
-    },
-    "evidence": "auto-place: osm-only (woonfunctie, shop=clothes); fascia colour measured on the strip 2022-12-15 span 1887-2117"
-   },
    "storeyHeights": [
     4.4,
     2.8,
@@ -58,7 +45,15 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "sash-6-over-6"
+   "windows": "sash-6-over-6",
+   "retailSlot": {
+    "paint": "#272424",
+    "residentialDoor": {
+     "side": "right",
+     "colour": "#2a2a2a"
+    },
+    "evidence": "auto-place: osm-only (woonfunctie, shop=clothes); fascia colour measured on the strip 2022-12-15 span 1887-2117"
+   }
   }
  ],
  "roof": {

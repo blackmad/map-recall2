@@ -1,0 +1,32 @@
+{
+ "id": "flevoparkweg-hout",
+ "name": "Flevoparkweg 74-114",
+ "heightMetres": 13.5,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 12
+ },
+ "bagYear": 2002,
+ "surveyedSource": "BAG pand 0363100012090775 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "Flevoparkweg 74-114; pand 0363100012090775 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "greyBrick": "#746b61",
+  "bronze": "#675e55",
+  "ochre": "#877d71",
+  "brick": "#7d5a50",
+  "frame": "#ddd9c6",
+  "blue": "#3c4a66",
+  "stone": "#d3d2c8",
+  "concrete": "#7f8887",
+  "gold": "#e3b92e",
+  "slate": "#7d8184",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Flevoparkweg 74-114",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

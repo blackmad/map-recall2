@@ -1,5 +1,7 @@
 /** Roof tidy (`roof.tidy`, roofTidy.ts): level merge, sliver fold, spike clamp, front protection, byte-identical when absent. */
+import path from 'node:path';
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {roofMetrics, tidyRoof} from './roofTidy.ts';
@@ -52,7 +54,7 @@ test('an already tidy roof is returned as is', () => {
 
 test('absent roof.tidy: largeShellFacts returns the input facts untouched', () => {
   const dir = 'scripts/building-recipes/houses/warmoesstraat-garage-165687';
-  const intent = validateLargeIntent(JSON.parse(fs.readFileSync(`${dir}/intent.json`, 'utf8')));
+  const intent = validateLargeIntent(kitIntent(path.basename(dir)));
   const f = JSON.parse(fs.readFileSync(`${dir}/facts.json`, 'utf8')) as BuildingFacts;
   assert.equal(largeShellFacts(intent, f).facts, f);
   const on = largeShellFacts({...intent, roof: {...(intent.roof ?? {material: 'bitumen'}), tidy: {evidence: 'user note #87'}}} as typeof intent, f);
@@ -61,6 +63,6 @@ test('absent roof.tidy: largeShellFacts returns the input facts untouched', () =
 
 test('roof.tidy needs evidence', () => {
   const dir = 'scripts/building-recipes/houses/warmoesstraat-garage-165687';
-  const raw = JSON.parse(fs.readFileSync(`${dir}/intent.json`, 'utf8'));
+  const raw = kitIntent(path.basename(dir));
   assert.throws(() => validateLargeIntent({...raw, roof: {...(raw.roof ?? {material: 'bitumen'}), tidy: {}}}), /roof.tidy.evidence/);
 });

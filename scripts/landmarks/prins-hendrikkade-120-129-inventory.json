@@ -1,0 +1,410 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-120-129",
+ "pand": "0363100012182190",
+ "brief": "scripts/landmarks/prins-hendrikkade-120-129-brief.md",
+ "signature": [
+  "p121-neck",
+  "p124-neck",
+  "p126-oriel",
+  "p122-frieze",
+  "p127-hoists",
+  "p129-crest"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 34,
+   "centre": [
+    4.9048945,
+    52.3739725
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "129's side stands against Prins Hendrikkade 130; no street sees it"
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 30.1,
+   "centre": [
+    4.904899,
+    52.374176
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03896",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p129-crest",
+     "kind": "crest",
+     "where": "129: round-headed crest over the cornice with a white stone",
+     "approxSizeM": [
+      2.1,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "gableWall outline"
+    },
+    {
+     "id": "p129-hood",
+     "kind": "relief",
+     "where": "129: carved hood on consoles over the middle light of the first floor",
+     "approxSizeM": [
+      2.3,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "ledge, two consoles and a plain curved panel; the leaf carving is left off"
+    },
+    {
+     "id": "p129-panes",
+     "kind": "window-shape",
+     "where": "129: many-paned sashes",
+     "approxSizeM": [
+      1.25,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "4 x 5 and 4 x 7 panes"
+    },
+    {
+     "id": "p128-tiles",
+     "kind": "other",
+     "where": "128: tiled porch beside the door",
+     "approxSizeM": [
+      1,
+      2.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-17_08-04-10_04054",
+     "skip": {
+      "reason": "not-visible",
+      "note": "inside the porch, seen only from the step"
+     }
+    },
+    {
+     "id": "p127-hoists",
+     "kind": "window-shape",
+     "where": "127: four stacked hoist doors under white lintels",
+     "approxSizeM": [
+      1.4,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "cells and lintel slabs"
+    },
+    {
+     "id": "p127-beam",
+     "kind": "other",
+     "where": "127: hooded hoist beam through the cornice",
+     "approxSizeM": [
+      0.6,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "drawHoistBeam"
+    },
+    {
+     "id": "p126-oriel",
+     "kind": "other",
+     "where": "126: three-sided oriel over two storeys",
+     "approxSizeM": [
+      2.5,
+      7.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "p126-spout",
+     "kind": "relief",
+     "where": "126: outline of the old spout gable with a disc over the cornice",
+     "approxSizeM": [
+      3.4,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "raised strips and disc"
+    },
+    {
+     "id": "p126-lettering",
+     "kind": "lettering",
+     "where": "126: painted house name on the stone band over the doors",
+     "approxSizeM": [
+      2,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "skip": {
+      "reason": "too-small",
+      "note": "faded letters 0.15 m high"
+     }
+    },
+    {
+     "id": "p125-dormer",
+     "kind": "other",
+     "where": "125: round-headed white hoist dormer",
+     "approxSizeM": [
+      1.15,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "slab, disc, faceWindow"
+    },
+    {
+     "id": "p125-fanlight",
+     "kind": "window-shape",
+     "where": "125: ironwork in the fanlight",
+     "approxSizeM": [
+      1,
+      1.4
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "skip": {
+      "reason": "too-small",
+      "note": "1 cm ironwork"
+     }
+    },
+    {
+     "id": "p124-neck",
+     "kind": "crest",
+     "where": "124: neck gable with white rim, scrolls and crest",
+     "approxSizeM": [
+      5,
+      3.3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "neckGable, rim, scroll discs; the shell carving of the crest is a disc on a block"
+    },
+    {
+     "id": "p124-stone",
+     "kind": "gable-stone",
+     "where": "124: gable stone between the storeys",
+     "approxSizeM": [
+      0.55,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "plain white tablet"
+    },
+    {
+     "id": "p123-cornice",
+     "kind": "other",
+     "where": "123: white entablature with dentils, hooded hoist beam",
+     "approxSizeM": [
+      6.2,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "entablature, drawHoistBeam"
+    },
+    {
+     "id": "p123-letters",
+     "kind": "lettering",
+     "where": "123: HOTEL MANSION over the door",
+     "approxSizeM": [
+      1.2,
+      0.3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "MANSION in the kit's figures"
+    },
+    {
+     "id": "p122-frieze",
+     "kind": "window-shape",
+     "where": "122: three oeils-de-boeuf in the frieze",
+     "approxSizeM": [
+      6.2,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "friezeLight"
+    },
+    {
+     "id": "p122-pui",
+     "kind": "other",
+     "where": "122: grey hardstone pui with piers",
+     "approxSizeM": [
+      6.2,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "concrete slot, piers"
+    },
+    {
+     "id": "p121-neck",
+     "kind": "crest",
+     "where": "121: neck gable under a white pediment",
+     "approxSizeM": [
+      6.3,
+      5.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "neckGable"
+    },
+    {
+     "id": "p121-festoons",
+     "kind": "relief",
+     "where": "121: white festoons down the neck and under the pediment",
+     "approxSizeM": [
+      0.3,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "staggered blocks"
+    },
+    {
+     "id": "p121-date",
+     "kind": "gable-stone",
+     "where": "121: date stone 1675",
+     "approxSizeM": [
+      1.15,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "dateStone"
+    },
+    {
+     "id": "p121-awning",
+     "kind": "canopy",
+     "where": "121: burgundy awning of Cafe Pollux",
+     "approxSizeM": [
+      6,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "awning"
+    },
+    {
+     "id": "p120-blocks",
+     "kind": "other",
+     "where": "120: white blocks at the window heads and sill bands",
+     "approxSizeM": [
+      6.3,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "jambBlocks"
+    },
+    {
+     "id": "p120-letters",
+     "kind": "lettering",
+     "where": "120: FINE HARMONY HOTEL on the fascia",
+     "approxSizeM": [
+      4.2,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "how": "letters"
+    },
+    {
+     "id": "p120-logo",
+     "kind": "sign",
+     "where": "120: round two-colour logo left of the name",
+     "approxSizeM": [
+      0.9,
+      0.7
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00148",
+     "skip": {
+      "reason": "temporary",
+      "note": "hotel logo, scaffolded in June 2025"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-312",
+   "bearing": 312,
+   "lengthM": 15.7,
+   "centre": [
+    4.904659,
+    52.374214
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_04040",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p120-side",
+     "kind": "other",
+     "where": "120's side on the Buiten Bantammerstraat: six bays, white blocks at the heads, sill bands, fascia, cornice",
+     "approxSizeM": [
+      15.7,
+      18
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00140",
+     "how": "cells, jambBlocks, longBand, entablature"
+    },
+    {
+     "id": "p120-lamp",
+     "kind": "lamp",
+     "where": "wall lantern over the side door",
+     "approxSizeM": [
+      0.5,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00140",
+     "skip": {
+      "reason": "too-small",
+      "note": "one lantern 4.5 m up"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w04-313",
+   "bearing": 313,
+   "lengthM": 12.5,
+   "centre": [
+    4.90469,
+    52.3740685
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side behind 121 and 122"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

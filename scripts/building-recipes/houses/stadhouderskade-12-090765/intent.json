@@ -42,17 +42,17 @@
    "storeys": 10,
    "baysPerStorey": 7,
    "ground": "system",
-   "windows": "plain",
+   "windows": "two-light",
    "stringCourses": true,
    "sills": false,
    "windowShape": {
-    "w": 0.55,
-    "h": 0.55,
-    "sill": 0.25
+    "w": 0.5,
+    "h": 0.72,
+    "sill": 0.12
    },
    "palette": {
-    "brick": "#8c6e56",
-    "frame": "#ece9e0",
+    "brick": "#8d8171",
+    "frame": "#4b4540",
     "stone": "#8e8979"
    },
    "hand": [
@@ -60,9 +60,35 @@
     "storeys",
     "baysPerStorey",
     "windowShape",
-    "palette"
+    "palette",
+    "windowGroup",
+    "floorBands",
+    "julietRails",
+    "dressings",
+    "windows"
    ],
-   "street": "Stadhouderskade"
+   "street": "Stadhouderskade",
+   "dressings": {
+    "colour": "#9a9a96",
+    "bands": {
+     "at": [
+      "floor"
+     ]
+    }
+   },
+   "julietRails": {
+    "colour": "#3c3835",
+    "storeys": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
   },
   {
    "wallSurfaces": [
@@ -71,17 +97,17 @@
    "system": "brick-bay-grid",
    "baysPerStorey": 1,
    "ground": "system",
-   "windows": "plain",
+   "windows": "two-light",
    "stringCourses": true,
    "sills": false,
    "windowShape": {
-    "w": 0.55,
-    "h": 0.55,
-    "sill": 0.25
+    "w": 0.5,
+    "h": 0.72,
+    "sill": 0.12
    },
    "palette": {
-    "brick": "#8c6e56",
-    "frame": "#ece9e0",
+    "brick": "#8d8171",
+    "frame": "#4b4540",
     "stone": "#8e8979"
    },
    "hand": [
@@ -89,9 +115,22 @@
     "storeys",
     "baysPerStorey",
     "windowShape",
-    "palette"
+    "palette",
+    "windowGroup",
+    "floorBands",
+    "julietRails",
+    "dressings",
+    "windows"
    ],
-   "alignWith": 0
+   "alignWith": 0,
+   "dressings": {
+    "colour": "#9a9a96",
+    "bands": {
+     "at": [
+      "floor"
+     ]
+    }
+   }
   },
   {
    "wallSurfaces": [
@@ -101,17 +140,17 @@
    "storeys": 10,
    "baysPerStorey": 7,
    "ground": "system",
-   "windows": "plain",
+   "windows": "two-light",
    "stringCourses": true,
    "sills": false,
    "windowShape": {
-    "w": 0.55,
-    "h": 0.55,
-    "sill": 0.25
+    "w": 0.5,
+    "h": 0.72,
+    "sill": 0.12
    },
    "palette": {
-    "brick": "#8c6e56",
-    "frame": "#ece9e0",
+    "brick": "#8d8171",
+    "frame": "#4b4540",
     "stone": "#8e8979"
    },
    "hand": [
@@ -119,8 +158,21 @@
     "storeys",
     "baysPerStorey",
     "windowShape",
-    "palette"
-   ]
+    "palette",
+    "windowGroup",
+    "floorBands",
+    "julietRails",
+    "dressings",
+    "windows"
+   ],
+   "dressings": {
+    "colour": "#9a9a96",
+    "bands": {
+     "at": [
+      "floor"
+     ]
+    }
+   }
   },
   {
    "wallSurfaces": [
@@ -129,17 +181,17 @@
    "system": "brick-bay-grid",
    "baysPerStorey": 6,
    "ground": "system",
-   "windows": "plain",
+   "windows": "two-light",
    "stringCourses": true,
    "sills": false,
    "windowShape": {
-    "w": 0.55,
-    "h": 0.55,
-    "sill": 0.25
+    "w": 0.5,
+    "h": 0.72,
+    "sill": 0.12
    },
    "palette": {
-    "brick": "#8c6e56",
-    "frame": "#ece9e0",
+    "brick": "#8d8171",
+    "frame": "#4b4540",
     "stone": "#8e8979"
    },
    "hand": [
@@ -147,9 +199,22 @@
     "storeys",
     "baysPerStorey",
     "windowShape",
-    "palette"
+    "palette",
+    "windowGroup",
+    "floorBands",
+    "julietRails",
+    "dressings",
+    "windows"
    ],
-   "alignWith": 2
+   "alignWith": 2,
+   "dressings": {
+    "colour": "#9a9a96",
+    "bands": {
+     "at": [
+      "floor"
+     ]
+    }
+   }
   },
   {
    "wallSurfaces": [
@@ -160,17 +225,17 @@
    "storeys": 6,
    "baysPerStorey": 7,
    "ground": "system",
-   "windows": "plain",
+   "windows": "two-light",
    "stringCourses": true,
    "sills": false,
    "windowShape": {
-    "w": 0.55,
-    "h": 0.55,
-    "sill": 0.25
+    "w": 0.5,
+    "h": 0.72,
+    "sill": 0.12
    },
    "palette": {
-    "brick": "#8c6e56",
-    "frame": "#ece9e0",
+    "brick": "#8d8171",
+    "frame": "#4b4540",
     "stone": "#8e8979"
    },
    "hand": [
@@ -178,8 +243,21 @@
     "storeys",
     "baysPerStorey",
     "windowShape",
-    "palette"
-   ]
+    "palette",
+    "windowGroup",
+    "floorBands",
+    "dressings",
+    "julietRails",
+    "windows"
+   ],
+   "dressings": {
+    "colour": "#9a9a96",
+    "bands": {
+     "at": [
+      "floor"
+     ]
+    }
+   }
   },
   {
    "wallSurfaces": [
@@ -191,17 +269,17 @@
    "storeys": 6,
    "baysPerStorey": 5,
    "ground": "system",
-   "windows": "plain",
+   "windows": "two-light",
    "stringCourses": true,
    "sills": false,
    "windowShape": {
-    "w": 0.55,
-    "h": 0.55,
-    "sill": 0.25
+    "w": 0.5,
+    "h": 0.72,
+    "sill": 0.12
    },
    "palette": {
-    "brick": "#8c6e56",
-    "frame": "#ece9e0",
+    "brick": "#8d8171",
+    "frame": "#4b4540",
     "stone": "#8e8979"
    },
    "hand": [
@@ -209,20 +287,286 @@
     "storeys",
     "baysPerStorey",
     "windowShape",
-    "palette"
-   ]
+    "palette",
+    "windowGroup",
+    "floorBands",
+    "dressings",
+    "julietRails",
+    "windows"
+   ],
+   "dressings": {
+    "colour": "#9a9a96",
+    "bands": {
+     "at": [
+      "floor"
+     ]
+    }
+   }
   }
  ],
- "otherWalls": "window-grid",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  6,
+  9,
+  10,
+  14,
+  15,
+  16,
+  21,
+  24,
+  25,
+  28,
+  29,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  91,
+  92,
+  94,
+  96,
+  97,
+  98,
+  99,
+  100,
+  103,
+  105,
+  106,
+  107,
+  110,
+  111,
+  112,
+  113,
+  114,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  123,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  136,
+  138,
+  143,
+  145,
+  146,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  159,
+  161,
+  163,
+  164,
+  165,
+  167,
+  168,
+  169,
+  174,
+  175,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181,
+  182,
+  183,
+  184,
+  185,
+  186,
+  187,
+  188,
+  189,
+  190,
+  191,
+  192,
+  193,
+  194,
+  195,
+  196,
+  197,
+  198,
+  199,
+  201,
+  207,
+  208,
+  209,
+  210,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  224,
+  225,
+  226,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232,
+  233,
+  235,
+  236,
+  237,
+  239,
+  240,
+  241,
+  242,
+  243,
+  245,
+  248,
+  249,
+  250,
+  251,
+  252,
+  253,
+  254,
+  255,
+  256,
+  257,
+  258,
+  260,
+  261,
+  262,
+  263,
+  264,
+  265,
+  266,
+  267,
+  268,
+  269,
+  270,
+  271,
+  272,
+  275,
+  276,
+  277,
+  278,
+  279,
+  280,
+  281,
+  282,
+  283,
+  284,
+  285,
+  286,
+  287,
+  288,
+  289,
+  290,
+  291,
+  292,
+  293,
+  294,
+  295,
+  296,
+  297,
+  298,
+  300,
+  301,
+  305,
+  306,
+  307,
+  308,
+  309,
+  310,
+  311,
+  312,
+  313,
+  314,
+  315,
+  316,
+  317,
+  318,
+  321,
+  322,
+  323,
+  324,
+  325
+ ],
  "palette": {
-  "brick": "#8c6e56",
+  "brick": "#8d8171",
   "frame": "#ece9e0",
   "stone": "#8e8979",
   "door": "#3a3a3a",
   "glass": "#3e4a50"
  },
  "roof": {
-  "material": "bitumen"
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "shellRepair": true,
  "closedBands": true,
@@ -240,6 +584,8 @@
  },
  "notes": [
   "Stadhouderskade 12 (BAG pand 0363100012090765, built 1974; ordinary-backlog-20261120 row 6, generic today). Lane large-buildings-20261120 round 3. Photographed: the NW front (w03-337L 2021-03-24, straight: tower left, the base with French balconies and red awnings), the SE front (w01-157 2024-12-11, 47 degrees: the six-storey base and the tower over it) and the SW side (w02-247 2021-03-24, 47 degrees).",
-  "walls[0] = surface 101 (NW, 22.9 m, to 32.5 m: tower and base flush) and walls[2] = surface 139 (SE, 22.9 m, to 32.5 m) as 10 storeys x 7 bays with grey floor bands; walls[1] = surface 66 and walls[3] = surface 202 the six-storey base beside them (aligned); walls[4] = S surfaces 206/23 and walls[5] = SW surfaces 115/122/166, six storeys. Brick #8c6e56 and bands #8e8979 sampled from w01-157. Simplified: the French balconies (flush bar rails; the kit's balconies stand proud as cream slabs, tried and dropped), the red-capped dormer bays, the awnings, the set-back top of the tower (3DBAG roof). Not drawn: the low SW range (surfaces 63/36, 7.6 m) and the tower's set-back upper faces (shader grid)."
- ]
+  "walls[0] = surface 101 (NW, 22.9 m, to 32.5 m: tower and base flush) and walls[2] = surface 139 (SE, 22.9 m, to 32.5 m) as 10 storeys x 7 bays with grey floor bands; walls[1] = surface 66 and walls[3] = surface 202 the six-storey base beside them (aligned); walls[4] = S surfaces 206/23 and walls[5] = SW surfaces 115/122/166, six storeys. Brick #8c6e56 and bands #8e8979 sampled from w01-157. Simplified: the French balconies (flush bar rails; the kit's balconies stand proud as cream slabs, tried and dropped), the red-capped dormer bays, the awnings, the set-back top of the tower (3DBAG roof). Not drawn: the low SW range (surfaces 63/36, 7.6 m) and the tower's set-back upper faces (shader grid).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): grey-brown brick, tall windows with rails, grey bands."
+ ],
+ "budgetTriangles": 27000
 }

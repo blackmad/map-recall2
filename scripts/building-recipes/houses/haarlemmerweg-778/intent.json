@@ -43,7 +43,7 @@
    "windows": "plain",
    "entrance": true,
    "palette": {
-    "brick": "#8d8580",
+    "brick": "#5b5a59",
     "frame": "#23272b",
     "stone": "#d8d5cf"
    },
@@ -90,7 +90,10 @@
     "deep": 0.55,
     "wide": 0.85,
     "rail": 0.38
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -103,7 +106,7 @@
    "ground": "glazed",
    "windows": "plain",
    "palette": {
-    "brick": "#8d8580",
+    "brick": "#5b5a59",
     "frame": "#23272b",
     "stone": "#d8d5cf"
    },
@@ -156,7 +159,10 @@
     "deep": 0.55,
     "wide": 0.85,
     "rail": 0.38
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -170,7 +176,7 @@
    "ground": "glazed",
    "windows": "plain",
    "palette": {
-    "brick": "#8d8580",
+    "brick": "#5b5a59",
     "frame": "#23272b",
     "stone": "#d8d5cf"
    },
@@ -221,7 +227,10 @@
     "deep": 0.55,
     "wide": 0.85,
     "rail": 0.38
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -233,7 +242,7 @@
    "ground": "glazed",
    "windows": "plain",
    "palette": {
-    "brick": "#8d8580",
+    "brick": "#5b5a59",
     "frame": "#23272b",
     "stone": "#d8d5cf"
    },
@@ -283,16 +292,22 @@
     "deep": 0.55,
     "wide": 0.85,
     "rail": 0.38
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
  "roof": {
   "material": "bitumen",
-  "flatHex": "#9d9a95"
+  "flatHex": "#9d9a95",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#8d8580",
+  "brick": "#5b5a59",
   "frame": "#23272b",
   "door": "#1e2124",
   "stone": "#d8d5cf"
@@ -304,7 +319,18 @@
   "walls[0] north (surface 10), walls[1] west (1, 5) and walls[2] east (3, 4, 7): no usable photo. They carry the south front's brick, window shape and box balconies; that each face has boxes in a scattered pattern is seen in the 2025-07-01 panoramas (north crop, top storeys) and the Commons photo's east return, but their cells are INFERRED (a scattered pattern of the same density, 1-2 per storey). Installed with --allow-inferred=0 for the north front.",
   "Kit addition: `boxBalconies` (src/canalRecall/blockBuilding/boxBalcony.ts, tested in buildingRecipe/boxBalcony.test.ts): a closed tray per listed (storey, bay) cell, a 0.24 m slab with a solid parapet on its front and both sides in the group's frame colour (deep 0.55 of the storey = 1.76 m, wide 0.85 of the bay, parapet 0.38 of the storey). Replaces the earlier glass-rail balconies, which the photo does not show. Still not expressible: the window columns shift from storey to storey on the photo (the kit keeps one bay grid per group); the thin metal rail on top of each parapet; boxes that wrap a corner. Facts: the OSM outline w1529423741 (a 9 m 'building' 5 m deep along the south front, a shop entry) was dropped from neighboursRD because it made the lower 9 m of the south wall a blank party wall, where the photo shows windows down to the glazed ground floor.",
   "Palette: brick #8d8580 sits between the sunlit Commons reading (raw #b2a8a0, strong direct sun) and the overcast reading of the same brick, which the user describes as a dark tower; frame #23272b also colours the trays.",
-  "roof.flatHex #9d9a95: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5383: slot gravel, rgb 156/156/156, confidence 1; roof-flat.ts), the colour the city drew it in before the install."
+  "roof.flatHex #9d9a95: the PDOK orthophoto's reading of this pand (roof-facts 14/8412/5383: slot gravel, rgb 156/156/156, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark grey-brown brick."
  ],
- "budgetTriangles": 18000
+ "budgetTriangles": 18000,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "otherWalls": true
+ }
 }

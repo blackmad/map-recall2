@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-woningen",
+ "pand": "0363100012092612",
+ "brief": "scripts/landmarks/zeeburgerdijk-woningen-brief.md",
+ "signature": [
+  "stair-strips",
+  "canopies",
+  "balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 22.5,
+   "centre": [
+    4.9409545,
+    52.3659065
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 19.5,
+   "centre": [
+    4.940975,
+    52.366017
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01032",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-strips",
+     "kind": "other",
+     "where": "brick stair strips standing proud with small lights",
+     "approxSizeM": [
+      2.7,
+      10.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01032",
+     "how": "closed boxes"
+    },
+    {
+     "id": "canopies",
+     "kind": "other",
+     "where": "white concrete canopies round the entrances",
+     "approxSizeM": [
+      2.9,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01032",
+     "how": "slabs"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "paired balconies with dark red rails at the house of 1982",
+     "approxSizeM": [
+      2.25,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01032",
+     "how": "balcony()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

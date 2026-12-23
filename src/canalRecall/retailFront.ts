@@ -246,9 +246,9 @@ export class Builder {
   }
   /** The word centred on [a0, a1] at height zMid, letters at most `maxH` m tall, from the logo layer's lettering cell
    *  (retailLogos.ts glyphLayout); the shortest form that fits at legible size (fitWord), else nothing: a plain board. Returns the lettering's extent along the wall (null: none drawn). */
-  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }, keepFullMultiWord = false): [number, number] | null {
+  word(text: string, a0: number, a1: number, zMid: number, o: number, maxH: number, hex: string, board: string, lit: boolean, layer: number | undefined, face?: { face: TypeFace; layer: number }, keepFullMultiWord: boolean | 'oneWordToo' = false): [number, number] | null {
     if (this.far || (layer === undefined && !face)) return null;
-    const fit = fitWord(text, a1 - a0, maxH, face?.face, keepFullMultiWord ? { keepFullMultiWord: true } : undefined);
+    const fit = fitWord(text, a1 - a0, maxH, face?.face, keepFullMultiWord ? { keepFullMultiWord } : undefined);
     if (!fit) return null;
     const { quads, width } = face ? typeLayout(face.face, fit.text) : glyphLayout(fit.text), h = fit.heightM, w0 = (a0 + a1) / 2 - (width * h) / 2;
     if (face) layer = face.layer;
@@ -308,13 +308,13 @@ export const strokePx = (m: number, distM = 12, vfovDeg = 72, heightPx = 900) =>
  */
 /** The smallest letter quad a face draws (its caps as tall as the bold sans's at `baseH`). */
 export const minLetterH = (face?: TypeFace, baseH = MIN_LETTER_H) => (face ? baseH * 0.725 / capShare(face) : baseH);
-export function fitWord(text: string, availM: number, maxH: number, face?: TypeFace, opts?: { keepFullMultiWord?: boolean }): { text: string; heightM: number; widthM: number } | null {
+export function fitWord(text: string, availM: number, maxH: number, face?: TypeFace, opts?: { keepFullMultiWord?: boolean | 'oneWordToo' }): { text: string; heightM: number; widthM: number } | null {
   const words = text.trim().split(/\s+/).filter(Boolean);
   if (!words.length) return null;
   // Lane retail-real: a face's quad is its whole row (ascender to descender), so its minimum keeps the same cap height
   // as the bold sans at MIN_LETTER_H (caps 0.725 of that quad).
   const minH = minLetterH(face);
-  if (opts?.keepFullMultiWord && words.length > 1) {
+  if (opts?.keepFullMultiWord && (words.length > 1 || opts.keepFullMultiWord === 'oneWordToo')) {
     // Allow full multi-word names (e.g. "LUNCHROOM WILHELMINA", "CHECKPOINT CHARLIE") down to MIN_MULTIWORD_LETTER_H
     // on narrow 4-5 m Dutch shopfronts before dropping trailing words.
     const full = words.join(' '), fullLayout = face ? typeLayout(face, full) : glyphLayout(full);
@@ -329,6 +329,8 @@ export function fitWord(text: string, availM: number, maxH: number, face?: TypeF
     if (cuts && k < words.length && DANGLING.test(words[k - 1])) continue;
     const t = words.slice(0, k).join(' '), { quads, width } = face ? typeLayout(face, t) : glyphLayout(t);
     if (!quads.length || width <= 0) continue;
+    // A first word of three letters ("TER" of TER MARSCH & CO) names nobody: a real sign place stays plain before it reads that.
+    if (opts?.keepFullMultiWord === 'oneWordToo' && k < words.length && t.replace(/[^\p{L}\p{N}]/gu, '').length <= 3) break;
     const heightM = Math.min(maxH, availM / width);
     if (heightM >= minH - 1e-9) return { text: t, heightM, widthM: width * heightM };
   }
@@ -1345,16 +1347,18 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   const text = word && face?.face === 'script' && (look.word === 'name' || (input.ownWord && input.word)) ? titleCase(word) : word;
   // Loose letters on a beam carry no card: a chain's name in its letter colour goes before its logo picture there.
   const letters = slot.main?.mount === 'letters', logo = letters && text ? undefined : input.logo, aspect = logo ? Math.max(0.05, logo.aspect) : 1;
+  // The slot is as high as the real building's own sign place: one word may be as small there as several (0.24 m). On a
+  // slot of 0.45 m the board kept WOK TO WALK and stayed away for ARGENTINOS (Damstraat, 2026-12-22).
   // A face's smallest legible size is taller than some slots: the bold sans, which reads smaller, takes over there.
-  const setIn = (avail: number, maxH: number) => { const h = Math.min(MAX_LETTER_H, maxH), o = { keepFullMultiWord: true }; return face && (fitWord(text!, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
+  const setIn = (avail: number, maxH: number) => { const h = Math.min(MAX_LETTER_H, maxH), o = { keepFullMultiWord: 'oneWordToo' as const }; return face && (fitWord(text!, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
   const content: SignContent | null = logo ? {
     boardHex: hex.board, lit: look.lit,
     fit: (avail, maxH) => { const w = Math.min(avail, maxH * aspect); return { widthM: w, heightM: w / aspect }; },
     draw: (a0, a1, zMid, o, maxH) => { const w = Math.min(a1 - a0, maxH * aspect), h = w / aspect, mid = (a0 + a1) / 2; b.textured(mid - w / 2, mid + w / 2, o, zMid - h / 2, zMid + h / 2, logo.layer, logo.rect, logoTint(hex.board), look.lit); },
   } : text && (face || input.letters !== undefined) ? {
     boardHex: hex.board, lit: look.lit,
-    fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: true }),
-    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), hex.ink, letters ? (slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), true); },
+    fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: 'oneWordToo' as const }),
+    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), hex.ink, letters ? (slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), 'oneWordToo'); },
   } : null;
   const drawn = slot.main && content && !b.far ? drawMainSign(b, slot.main, content, s0, s1, base) : null;
   // The small sign under the canopy's edge: the name again, on a plate in the board's colours.

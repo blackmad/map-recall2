@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-hoogstraat-27-29",
+ "pand": "0363100012182243",
+ "brief": "scripts/landmarks/nieuwe-hoogstraat-27-29-brief.md",
+ "signature": [
+  "h27-arches",
+  "h27-shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-289",
+   "bearing": 289,
+   "lengthM": 18.4,
+   "centre": [
+    4.9000685,
+    52.3707845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-204",
+   "bearing": 204,
+   "lengthM": 5,
+   "centre": [
+    4.9000585,
+    52.370697
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "h27-arches",
+     "kind": "other",
+     "where": "two round arched windows under white hoods over a triple window between slender columns, white bands and quoins",
+     "approxSizeM": [
+      5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47",
+     "how": "ribbon, jambBlocks"
+    },
+    {
+     "id": "h27-shop",
+     "kind": "other",
+     "where": "white shop front of two storeys of glass between thin columns",
+     "approxSizeM": [
+      5,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47",
+     "how": "shopFrame"
+    },
+    {
+     "id": "h27-dormer",
+     "kind": "other",
+     "where": "loft dormer with its own cornice and a hoist beam",
+     "approxSizeM": [
+      2.2,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47",
+     "how": "dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w03-20",
+   "bearing": 20,
+   "lengthM": 4.9,
+   "centre": [
+    4.9001455,
+    52.3708555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
