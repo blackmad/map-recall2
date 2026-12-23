@@ -7084,9 +7084,27 @@
       "sourceUrl": "https://www.idfa.nl/en/vondelpark/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free plaster/brick pavilion with exposed arched loggias, balustrades, corner domes, central classical facade and native surveyed roof contours. No imported mesh or photo pixels."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: raised terrace with stairs and balustrades, open arcades of round arches, middle block with sculpted crest, two domed towers, read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2021 and 2025. No imported mesh or photo pixels."
     },
-    "bagYear": 1881
+    "bagYear": 1881,
+    "materialOverrides": {
+      "copper": "#c4bca8",
+      "paintBlack": "#1f2427",
+      "stone": "#e9e4d5",
+      "brick": "#6f4c42",
+      "ochre": "#94664c",
+      "concrete": "#8f8f88",
+      "slate": "#59616b",
+      "bronze": "#4a2c26",
+      "frame": "#ece3c8",
+      "dark": "#23282b",
+      "glass": "#5f8597",
+      "canopyGlass": "#7fa9c4",
+      "red": "#b83a3c",
+      "gold": "#c9a24a",
+      "green": "#707d78",
+      "greyBrick": "#6d7680"
+    }
   },
   {
     "id": "social-history",

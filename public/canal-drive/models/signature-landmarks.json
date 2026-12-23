@@ -15028,20 +15028,38 @@
         "sourceUrl": "https://www.idfa.nl/en/vondelpark/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free plaster/brick pavilion with exposed arched loggias, balustrades, corner domes, central classical facade and native surveyed roof contours. No imported mesh or photo pixels."
+        "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: raised terrace with stairs and balustrades, open arcades of round arches, middle block with sculpted crest, two domed towers, read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2021 and 2025. No imported mesh or photo pixels."
       },
       "bagYear": 1881,
+      "materialOverrides": {
+        "copper": "#c4bca8",
+        "paintBlack": "#1f2427",
+        "stone": "#e9e4d5",
+        "brick": "#6f4c42",
+        "ochre": "#94664c",
+        "concrete": "#8f8f88",
+        "slate": "#59616b",
+        "bronze": "#4a2c26",
+        "frame": "#ece3c8",
+        "dark": "#23282b",
+        "glass": "#5f8597",
+        "canopyGlass": "#7fa9c4",
+        "red": "#b83a3c",
+        "gold": "#c9a24a",
+        "green": "#707d78",
+        "greyBrick": "#6d7680"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -22.32420539855957,
+          -22.239999771118164,
           0,
-          -17.3799991607666
+          -17.5
         ],
         "max": [
-          21.915000915527344,
-          21.719999313354492,
-          16.625
+          21.940000534057617,
+          21.479999542236328,
+          16.329999923706055
         ]
       },
       "placement": {
@@ -15055,25 +15073,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 44.239206314086914,
-        "heightMetres": 21.719999313354492,
-        "depthMetres": 34.0049991607666,
-        "depthCoverage": 1.141107354388141
+        "widthMetres": 44.18000030517578,
+        "heightMetres": 21.479999542236328,
+        "depthMetres": 33.829999923706055,
+        "depthCoverage": 1.1352348967686596
       },
-      "triangles": 17407,
-      "bytes": 177476,
+      "triangles": 39988,
+      "bytes": 442896,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a90e67ed8e6483ba",
-        "buildVersion": 2,
-        "bytes": 47232,
-        "triangles": 2552
+        "sourceHash": "f81bd04bc6074d14",
+        "buildVersion": 3,
+        "bytes": 170268,
+        "triangles": 11753,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "a90e67ed8e6483ba",
+        "sourceHash": "f81bd04bc6074d14",
         "buildVersion": 6,
-        "bytes": 8324,
-        "triangles": 347
+        "bytes": 46052,
+        "triangles": 3143
       }
     },
     "social-history": {

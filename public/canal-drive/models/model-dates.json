@@ -4937,8 +4937,8 @@
       "dateSource": "asset-update"
     },
     "het-veem.lod1": {
-      "updatedAt": "2026-12-23T02:49:55.767Z",
-      "version": "e58aacf45222878e",
+      "updatedAt": "2026-12-23T02:51:47.299Z",
+      "version": "7ca2dcdfa12eaf51",
       "dateSource": "asset-update"
     },
     "het-veem.lod2": {
@@ -5912,8 +5912,8 @@
       "dateSource": "asset-update"
     },
     "idfa-pavilion": {
-      "updatedAt": "2026-10-20T10:13:42.434Z",
-      "version": "a90e67ed8e6483ba",
+      "updatedAt": "2026-12-23T03:17:15.303Z",
+      "version": "f81bd04bc6074d14",
       "dateSource": "asset-update"
     },
     "idfa-pavilion.lod1": {
@@ -6462,13 +6462,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod1": {
-      "updatedAt": "2026-12-22T21:32:56.202Z",
-      "version": "a14339feb686b33b",
+      "updatedAt": "2026-12-23T02:51:47.747Z",
+      "version": "a720a5dbca34c773",
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod2": {
-      "updatedAt": "2026-12-22T21:32:56.202Z",
-      "version": "50d930573c9b5533",
+      "updatedAt": "2026-12-23T02:51:52.603Z",
+      "version": "df36b0067afa3c26",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173": {
@@ -6757,13 +6757,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-65-87.lod1": {
-      "updatedAt": "2026-12-22T15:04:05.365Z",
-      "version": "e27465f28cf7f93d",
+      "updatedAt": "2026-12-23T02:51:47.651Z",
+      "version": "56d781613d44c825",
       "dateSource": "asset-update"
     },
     "kinkerstraat-65-87.lod2": {
-      "updatedAt": "2026-12-22T15:04:10.545Z",
-      "version": "e46bcf9c8ebb2d39",
+      "updatedAt": "2026-12-23T02:51:51.723Z",
+      "version": "6863768026cf5333",
       "dateSource": "asset-update"
     },
     "kinkerstraat-86-110": {
@@ -8457,8 +8457,8 @@
       "dateSource": "asset-update"
     },
     "muiderkerk.lod1": {
-      "updatedAt": "2026-12-22T20:35:09.270Z",
-      "version": "7492aaa6a2d39db4",
+      "updatedAt": "2026-12-23T02:51:47.531Z",
+      "version": "512a3a182566931e",
       "dateSource": "asset-update"
     },
     "muiderkerk.lod2": {
@@ -8712,13 +8712,13 @@
       "dateSource": "asset-update"
     },
     "ndsm-warehouse-complex.lod1": {
-      "updatedAt": "2026-12-22T20:35:09.274Z",
-      "version": "4d86351fc432e025",
+      "updatedAt": "2026-12-23T02:51:47.403Z",
+      "version": "7948bb410f3da383",
       "dateSource": "asset-update"
     },
     "ndsm-warehouse-complex.lod2": {
-      "updatedAt": "2026-12-22T20:35:09.274Z",
-      "version": "fb16b60dc613f63d",
+      "updatedAt": "2026-12-23T02:51:50.771Z",
+      "version": "a4557da766094823",
       "dateSource": "asset-update"
     },
     "nemo": {

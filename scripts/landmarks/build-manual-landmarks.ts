@@ -1308,7 +1308,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='canals-museum')buildCanalsMuseum(w,d,helpers);
     else if(id==='ing-house')buildIngHouse(w,d,helpers);
     else if(id==='muiderpoort')buildMuiderpoort(w,d,helpers);
-    else if(id==='idfa-pavilion')buildIdfaPavilion(w,d,helpers);
+    else if(id==='idfa-pavilion')buildIdfaPavilion(helpers);
     else if(id==='social-history')buildSocialHistory(w,d,helpers);
     else if(id==='dageraad')buildDageraad(id,w,d,helpers);
     else if(id==='ons-lieve-heer-op-solder')buildOurLordAttic(w,d,helpers);

@@ -2180,15 +2180,16 @@
   }
  },
  "idfa-pavilion": {
-  "sourceHash": "a90e67ed8e6483ba",
-  "buildVersion": 2,
-  "bytes": 47232,
-  "triangles": 2552,
+  "sourceHash": "f81bd04bc6074d14",
+  "buildVersion": 3,
+  "bytes": 170268,
+  "triangles": 11753,
+  "far": true,
   "lod2": {
-   "sourceHash": "a90e67ed8e6483ba",
+   "sourceHash": "f81bd04bc6074d14",
    "buildVersion": 6,
-   "bytes": 8324,
-   "triangles": 347
+   "bytes": 46052,
+   "triangles": 3143
   }
  },
  "social-history": {
