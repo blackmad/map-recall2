@@ -1,17 +1,5 @@
 # Canal Recall — what is built
 
-## Corner houses in their own colour on the Kinkerstraat (2026-12-23)
-
-- **Seen beside 17b8da22:** Sun City (Kinkerstraat 242) is black-painted on both streets, but its side stood bright orange and its front in roof slate.
-  The hand-block kit draws every wall without a measured front in the block's one standard brick.
-- **New in the kit:** `cornerWalls: 'start' | 'end' | true` carries the front's walling round the corner, chamfer included, one house deep
-  (`cornerColours`); `blindCorner` (kinkerstraat-row-kit) draws the white blind windows nearest the corner. Black paint is brick now, not slate.
-- **Not a default, on purpose:** 59 models would change. Of 14 Kinkerstraat blocks compared with their street photos, five are better for it (31-49,
-  56-84, 186-202, 206-242, 315-359). At 1-29, 2-30, 86-110, 120-138 and the far end of 31-49 the side is brown or red brick and it is the front's own
-  colour that is off; the rest showed no visible change.
-- **The other blocks:** a trial on 33 more, mostly canal rows, changed only five walls that face a street. One got worse (Vorkink, Burenstraat), three have
-  no photo that shows the wall and one looked slightly better (Rapenburgerstraat 4). None was switched on.
-
 ## Café tables clear of doors and steps (2026-12-23)
 
 - **"floating tables, blocked doors" (3fee40d1, Beursplein):** the permits do not say where the doors are. `npm run terraces:doors` now lists every

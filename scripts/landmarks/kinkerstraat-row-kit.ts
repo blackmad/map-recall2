@@ -78,19 +78,3 @@ export function defaultRowZone(wall: Col, frame: Col, upperYs: [number, number][
     return {bands: [[99, wall]], rows: [], wins};
   };
 }
-
-/**
- * A black-painted corner house's side as its photographs show it (Kinkerstraat 31 and 242): white blind panels in the axes
- * nearest the street corner, real windows behind them, a blocked white head over each. `corner` is the front's own end in
- * plan; only the wall piece starting there changes, the pieces further back keep their row.
- */
-export function blindCorner(zone: Zone, g: {n: P2; cx: number; cz: number; len: number}, o: {corner: P2; axes: number; blind: number; upperYs: [number, number][]; panel?: Col; white?: Col}): Zone {
-  const t: P2 = [g.n[1], -g.n[0]], ends = [-1, 1].map(e => Math.hypot(g.cx + e * t[0] * g.len / 2 - o.corner[0], g.cz + e * t[1] * g.len / 2 - o.corner[1]));
-  if (g.len < 4 || Math.min(...ends) > 3.2) return zone;
-  const p = (g.len - 0.7) / o.axes, w = Math.min(1.25, p - 0.45), at = (k: number) => { const d = 0.35 + (k + 0.5) * p; return ends[0] < ends[1] ? d : g.len - d; };
-  const wins = Array.from({length: o.axes}, (_, k) => o.upperYs.map((y): Win => ({s: at(k), w, y, o: k < o.blind ? {depth: 0.07, back: o.panel ?? 'stone', edge: 0} : {depth: 0.18, edge: 0.07, bar: 0.05, frame: 'frame', cols: 2, bars: [1.3]}}))).flat();
-  return {...zone, wins: [...(zone.wins ?? []).filter(x => x.y[0] < 3), ...wins], extra: (b, F, wg) => {
-    zone.extra?.(b, F, wg);
-    for (let k = 0; k < o.axes; k++) for (const y of o.upperYs) blockedHead(b, F, at(k), w, y[1], o.white ?? 'stone');
-  }};
-}

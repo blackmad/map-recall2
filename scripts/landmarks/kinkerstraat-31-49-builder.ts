@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, type Col, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, retailBay, shop, type Front, type P2, type Src, type Win} from './hand-block-kit';
-import {blindCorner, blockedHead, boxDormer, defaultRowZone, groundSnapSrc, pedimentDormer} from './kinkerstraat-row-kit';
+import {blockedHead, boxDormer, defaultRowZone, groundSnapSrc, pedimentDormer} from './kinkerstraat-row-kit';
 import source from './kinkerstraat-31-49-footprints.json';
 
 /**
@@ -12,7 +12,6 @@ import source from './kinkerstraat-31-49-footprints.json';
  */
 const src = groundSnapSrc(source as unknown as Src);
 const C = {
-  black: 'blue', // black-painted brick (material-slot-tags.ts)
   brick: 'brick', lightBrick: 'ochre', darkBrick: 'greyBrick',
   white: 'stone', frame: 'frame', dark: 'dark', roof: 'slate',
 } as const satisfies Record<string, Col>;
@@ -53,7 +52,7 @@ PANDS.forEach(([s0, s1], i) => {
 const W01: Front = {
   tag: 'w01-337', a: A, b: B, n: N,
   segs: [
-    {s: [0, 5.15], bands: [[3.6, C.roof], [13.0, C.black], [99, C.white]], wins: W01_WINS},
+    {s: [0, 5.15], bands: [[3.6, C.roof], [13.0, C.roof], [99, C.white]], wins: W01_WINS},
     {s: [5.15, 16.65], bands: [[3.6, C.roof], [12.9, C.darkBrick], [99, C.white]], wins: W01_WINS},
     {s: [16.65, 40.35], bands: [[3.6, C.roof], [12.9, C.brick], [99, C.white]], wins: W01_WINS},
     {s: [40.35, LEN], bands: [[3.6, C.roof], [12.9, C.lightBrick], [99, C.white]], wins: W01_WINS},
@@ -84,8 +83,8 @@ const isParty31_33 = (g: {cx: number; cz: number; len: number}) => Math.hypot(g.
 export function buildKinkerstraat31_49(_w: number, _d: number, b: BuildingTools) {
   const rowZone = defaultRowZone(C.brick, C.frame, UPPER);
   buildHandBlock(b, {
-    src, fronts: [W01], wall: C.brick, cornerWalls: 'start', roof: C.roof, ledge: C.white, setbackAbove: 14.6,
+    src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 14.6,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
-    zoned: g => (isParty31_33(g) ? {bands: [[99, C.brick]], rows: []} : blindCorner(rowZone(g)!, g, {corner: A, axes: 4, blind: 2, upperYs: UPPER})),
+    zoned: g => (isParty31_33(g) ? {bands: [[99, C.brick]], rows: []} : rowZone(g)),
   });
 }
