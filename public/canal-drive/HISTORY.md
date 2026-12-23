@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Ten streets of repeated houses, front by front (2026-12-23)
+
+136 models, about 610 houses: Admiraal de Ruijterweg 26 models, Overtoom 23 (nos. 200-576), Marnixstraat 18, Ferdinand Bolstraat 17,
+Spaarndammerstraat 14, Beethovenstraat 13, Weteringschans 11, Sarphatistraat 6, Zeeburgerdijk 4, Da Costakade 4.
+
+- **Method:** the De Clercqstraat one. A row is measured on its rectified panorama and written one line per house. `amsterdam-1910-row.ts` holds the
+  words for 1890-1915, `amsterdam-1930-row.ts` adds the Amsterdam School's (bays, loggias, corner bodies, awnings). No generated description.
+- **Live shops:** approved by David on 2026-12-23 for these ten streets only. The business of all 243 shop buildings was compared with its newest
+  street photo; 52 notes in `shopNoteFixes.ts` correct it. A newer listing beats an older photo. Mar 218-222 and 236-242 have no live shops: those
+  openings are stable and garage doors.
+- **Side and rear walls:** `check:blank-walls` found 82 plain ones. 37 models have openings read from the street photo (`<id>-wall-windows.json`);
+  the rest is confirmed plain, or hidden behind the house next door, with the panorama it was seen on. Yard sides that no photo shows take the storeys
+  of the sides that are seen, and their file says so.
+- **Corner houses:** a row's last house got a side wall square to its front. No. 81 Da Costakade really turns 24 degrees more: give a corner its own
+  fronts and one `cornerBody`.
+
 ## De Clercqstraat 1-136, the rest of the street (2026-12-22)
 
 Fifteen more rows, about 90 houses, from the pieces of nos. 24-40. After the first ten houses (an hour) these took about 80 minutes to model and
