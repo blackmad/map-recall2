@@ -11656,9 +11656,29 @@
       "version": "f14525fd7b19e588",
       "dateSource": "asset-update"
     },
+    "prinsengracht-652-670.lod1": {
+      "updatedAt": "2026-12-23T04:53:58.888Z",
+      "version": "cca13a3485bd4a81",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-652-670.lod2": {
+      "updatedAt": "2026-12-23T04:54:00.088Z",
+      "version": "fd2c03308b425fd3",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-672-686": {
       "updatedAt": "2026-12-23T04:53:42.152Z",
       "version": "40c29d09d195f8c7",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-672-686.lod1": {
+      "updatedAt": "2026-12-23T04:53:58.752Z",
+      "version": "82535e601fdc2625",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-672-686.lod2": {
+      "updatedAt": "2026-12-23T04:53:59.408Z",
+      "version": "4e4390ba07579ae3",
       "dateSource": "asset-update"
     },
     "prinsengracht-677-693": {
@@ -12634,6 +12654,16 @@
     "silodam.lod2": {
       "updatedAt": "2026-11-10T04:58:53.718Z",
       "version": "f19dbdfc8c9f3f3c",
+      "dateSource": "asset-update"
+    },
+    "singel-129-131": {
+      "updatedAt": "2026-12-23T04:59:31.304Z",
+      "version": "3ce8592618549586",
+      "dateSource": "asset-update"
+    },
+    "singel-133-149": {
+      "updatedAt": "2026-12-23T05:00:02.508Z",
+      "version": "dbdc1c8cac59ba4c",
       "dateSource": "asset-update"
     },
     "singel-162-182": {
