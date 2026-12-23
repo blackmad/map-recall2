@@ -16,9 +16,13 @@ The next stretches of block D on the four canals, from the most-seen list down, 
   photo. An outline between two streets is cut at mid depth, one ring per front.
 - Four older models whose gables were flat cut-outs (Cromhouthuizen, Odeon, Waldorf Astoria, Barbizon Palace) have carved claws now: `carvedClaws` in
   `canal-gables.ts`. The Waldorf's two hoist dormers got their round tops. Letters of the sign font no longer count as an untagged wall in `audit:glb`.
-- Ground floors with a shop or cafe show plain glass until David says yes to live fronts here: Wolvenstraat 32, Prinsengracht 122, 124, 166, 168, 204, 220,
-  287, 572, 574 and 811, Singel 422, 424 and 514, Herengracht 561, Keizersgracht 349, 465, 521, 542, 548 and 600, Prinsengracht 261, Prinsengracht 366, 382, 390 and 392, Herengracht 304 and 306, Vork's greengrocery on the Keizersgracht, restaurant Bonjour on the Keizersgracht, shops. Rows that are mostly shops wait for that answer:
-  Prinsengracht 176-178, 266-270 and 290-294, Keizersgracht 467-471, Singel 426-428 and the burger restaurant on the Singel (pands 12175920, 12175922).
+- Shops in these rows are live: David said yes to live shop fronts in rebuilt rows on the four main canals (card, 2026-12-23). The window is a
+  `retailBay` in the house's `wins`, the model writes `<id>-retail-bays.json` and stands in `scripts/retail-bays/allow.json`. First seven rows:
+  Prinsengracht 176-182, 260-270, 284-288 and 290-294, Keizersgracht 467-471, Singel 413-419 and 426-428. A shop or cafe whose window stands more than
+  1.6 m over the pavement keeps plain glass.
+- The street before a house can stand a metre over the ground 3DBAG gives it (Singel 426, beside a bridge). Heights then come from the street car, whose
+  camera is 2.44 m over the pavement; the boat and the car across the water count from the map's ground.
+- 3DBAG has no Prinsengracht 180. Its body is the BAG outline as a flat block and the row's own shell in front (`sources` in the footprints file says so).
 
 ## A cornice on the second street of a house between two streets (2026-12-23)
 
