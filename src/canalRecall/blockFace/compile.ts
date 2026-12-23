@@ -24,7 +24,7 @@ import {compileChunk, chunkFrame} from '../streetChunks/compileChunk.ts';
 import {findContacts} from '../streetChunks/party.ts';
 import {fitEaves, shiftFactsHeights} from '../streetChunks/ground.ts';
 import type {ChunkResult} from '../streetChunks/types.ts';
-import {hasRigidCanopy, houseIntents, rigidCanopyFront, type BlockFaceIntent} from './intent.ts';
+import {hasRigidCanopy, houseIntents, rigidCanopyFront, type BlockFaceIntent, ownModelBetween} from './intent.ts';
 import type {CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import {addInferredRear, type RearReport} from './rear.ts';
 import {flankOptions, kitFlanksOn, outsideRings} from './flankNeighbours.ts';
@@ -965,7 +965,7 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     const gap = cm(Math.min(...frontBrick(R, i + 1)) - Math.max(...frontBrick(L, i)));
     const item: Interference = {left: face.houses[i].pandId, right: face.houses[i + 1].pandId, frontGapM: gap, frontDepthStepM: joint.depthStepM,
       penetrationM2: {leftIntoRight: cm(leftIntoRight), rightIntoLeft: cm(rightIntoLeft)}, detailOverhangM: {left: cm(overL), right: cm(overR)}, zFightM2: cm(zf), roofZFightM2: cm(zfRoof), eavesStepM: step, sameCorniceGroup: same, corniceVerdict: verdict,
-      pass: Math.abs(gap) <= 0.05 && leftIntoRight + rightIntoLeft <= 0.05 && overL <= 0.03 && overR <= 0.03 && zf <= 0.01 && zfRoof <= 0.05 && verdict !== 'step-not-supported'};
+      pass: (Math.abs(gap) <= 0.05 || gap > 0 && ownModelBetween(face, face.houses[i].pandId, face.houses[i + 1].pandId)) && leftIntoRight + rightIntoLeft <= 0.05 && overL <= 0.03 && overR <= 0.03 && zf <= 0.01 && zfRoof <= 0.05 && verdict !== 'step-not-supported'};
     interference.push(item);
   }
   const instancing = planInstancing(intents, sizes, perPand.map(p => p.triangles));

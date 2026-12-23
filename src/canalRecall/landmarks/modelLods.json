@@ -13152,5 +13152,19 @@
    "triangles": 419,
    "cap": 450
   }
+ },
+ "mercatorplein-10": {
+  "sourceHash": "66fbc2698607d727",
+  "buildVersion": 3,
+  "bytes": 153632,
+  "triangles": 10444,
+  "far": true,
+  "lod2": {
+   "sourceHash": "66fbc2698607d727",
+   "buildVersion": 6,
+   "bytes": 15828,
+   "triangles": 497,
+   "cap": 500
+  }
  }
 }

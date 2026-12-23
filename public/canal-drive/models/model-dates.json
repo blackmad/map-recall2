@@ -1342,13 +1342,13 @@
       "dateSource": "asset-update"
     },
     "bos-en-lommerweg-357.lod1": {
-      "updatedAt": "2026-12-23T06:48:11.211Z",
-      "version": "403947f0bc79c63f",
+      "updatedAt": "2026-12-23T06:59:15.067Z",
+      "version": "338a734f492dd558",
       "dateSource": "asset-update"
     },
     "bos-en-lommerweg-357.lod2": {
-      "updatedAt": "2026-12-23T06:48:12.427Z",
-      "version": "1d88024607489f60",
+      "updatedAt": "2026-12-23T06:59:16.223Z",
+      "version": "8acb54f96d264819",
       "dateSource": "asset-update"
     },
     "bos-en-lommerweg-369": {
@@ -8609,6 +8609,11 @@
     "melkweg.lod1": {
       "updatedAt": "2026-12-14T08:41:12.744Z",
       "version": "79ec5f3733f4920f",
+      "dateSource": "asset-update"
+    },
+    "mercatorplein-10": {
+      "updatedAt": "2026-12-23T07:08:35.135Z",
+      "version": "66fbc2698607d727",
       "dateSource": "asset-update"
     },
     "mercatorplein-noordtoren": {

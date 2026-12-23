@@ -1086,6 +1086,11 @@
       "kind": "mixed-block",
       "why": "Bos en Lommerweg 369 (2026-12-23): all ten shopfronts are open bays and draw as live shops; one is empty."
     },
+    "mercatorplein-10": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Mercatorplein 10 (2026-12-23): the windows of Dirk van den Broek on the square, under the arches and in the street behind, noi, Primera and one empty front are open and draw as live shops; canopies, glass blocks, letters and doors are the building's own."
+    },
     "ferdinand-bolstraat-93": {
       "mode": "open",
       "kind": "mixed-block",

@@ -1,5 +1,5 @@
 {
-  "toolchain": "8c85a09dcb9e3f2594539fd978cdd7756c39d25298a018303986a4f724c0dae0",
+  "toolchain": "5fc9e14b1c3e61bff78bd0fb75ca4324b5d3abd2ec488bfecb0e3f87fe1f8037",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -600,6 +600,7 @@
     "meerpadkerk": "dd473d8699d96bf09ab0f7a78140f1b74071aa76071dbe3af4585570bbfea479",
     "meervaart": "8ea4fd1e6605ca6618f04a70f2a81859e088e09aa9930b6aaae6afe7923f80c8",
     "melkweg": "61fd5230636c3ff478c1d73c03e1cba3d2cc342c9d4d210da85705f1ee5c9647",
+    "mercatorplein-10": "93e2b85e50ff22053967e8293a1a823a5768243ea69b935947dbb48687699aca",
     "mercatorplein-noordtoren": "60a98422229a3c8dda92cd74b63545976424c58e0ff6eea55d163449d3781bce",
     "mercatorplein-zuidtoren": "2e92f74768c29464ac777a0949b557e03a2352dd0640f4c2c5de6894e6760d5b",
     "merkelbach-coligny": "a12d0ba1300fb98328b57532484261c0d6269076c06f11d208e9c6f67dc80e10",

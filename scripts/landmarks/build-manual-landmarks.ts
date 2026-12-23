@@ -923,6 +923,7 @@ import {buildSoerabajastraat4} from './soerabajastraat-4-builder';
 import {buildNobelweg27} from './nobelweg-27-builder';
 import {buildBosEnLommerweg357} from './bos-en-lommerweg-357-builder';
 import {buildBosEnLommerweg369} from './bos-en-lommerweg-369-builder';
+import {buildMercatorplein10} from './mercatorplein-10-builder';
 import {buildFerdinandBolstraat93} from './ferdinand-bolstraat-93-builder';
 import {buildTweedeNassaustraat23} from './tweede-nassaustraat-23-builder';
 import {buildWaterlooplein131} from './waterlooplein-131-builder';
@@ -2153,6 +2154,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='nobelweg-27')buildNobelweg27(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='bos-en-lommerweg-357')buildBosEnLommerweg357(helpers);
     else if(id==='bos-en-lommerweg-369')buildBosEnLommerweg369(helpers);
+    else if(id==='mercatorplein-10')buildMercatorplein10(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='ferdinand-bolstraat-93')buildFerdinandBolstraat93(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='tweede-nassaustraat-23')buildTweedeNassaustraat23(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='waterlooplein-131')buildWaterlooplein131(helpers,(g,hex)=>addDecal(g,hex,false));
