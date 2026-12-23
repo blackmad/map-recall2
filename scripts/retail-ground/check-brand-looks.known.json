@@ -1,0 +1,30 @@
+{
+ "note": "Chains drawn in colours nobody stated, shops per chain (check-brand-looks.ts, 2026-12-22). Shrinks only. exceptions: chain -> why no colour is right.",
+ "exceptions": {},
+ "fronts": {
+  "@pizza-beppe": 8,
+  "@jamin": 6,
+  "@cafe-bonjour": 4,
+  "@henri-willig": 4,
+  "@pontmeyer": 4,
+  "@q-and-q": 4,
+  "@kadinsky": 3,
+  "@kinki-kappers": 3,
+  "@shell-select": 3,
+  "@bloem": 2,
+  "@cheese-and-more": 2,
+  "@cut-throat": 2,
+  "@keurslager": 2,
+  "@la-panetteria": 2,
+  "@makker": 2,
+  "@bake-my-day": 1,
+  "@coco": 1,
+  "@coco-and-sebas": 1,
+  "@dolce-and-gelato": 1,
+  "@fiets-and-service": 1,
+  "@kvik": 1,
+  "@leonidas": 1,
+  "@sanistunter": 1,
+  "@thephonelab": 1
+ }
+}

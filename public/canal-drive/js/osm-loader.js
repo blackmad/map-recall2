@@ -96,6 +96,12 @@ class OSMLoader {
         ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.PARK_PATHS_EXTRACT}`, window.location.href))
           .then(response => (response.ok ? response.json() : null)))
         : null;
+      // Named public alleys (alleys.ts, note 9f736f75): on unless `?alleys=0`. Missing data or a stale bundle only loses the alleys.
+      const alleysLoad = travelMode === 'car' && city.id === 'amsterdam' && SURFACE
+        && typeof SURFACE.alleysEnabled === 'function' && SURFACE.alleysEnabled(window.location.search)
+        ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.ALLEYS_EXTRACT}`, window.location.href))
+          .then(response => (response.ok ? response.json() : null)))
+        : null;
       const ferryLoad = travelMode === 'car' && city.id === 'amsterdam'
         ? settle(fetch(new URL(`${city.extractPath}/transit-network.json`, window.location.href))
           .then(response => {
@@ -193,6 +199,12 @@ class OSMLoader {
         const parkPaths = await parkPathsLoad;
         if (parkPaths.error) console.warn('Park paths unavailable; park footways stay closed.', parkPaths.error);
         else if (parkPaths.value) ways.push(...SURFACE.parkPathWays(parkPaths.value));
+      }
+      // Alleys last, so every way before them keeps its index.
+      if (alleysLoad) {
+        const alleys = await alleysLoad;
+        if (alleys.error) console.warn('Alleys unavailable; alleys mapped as footways stay closed.', alleys.error);
+        else if (alleys.value) ways.push(...SURFACE.alleyWays(alleys.value));
       }
       // Open squares are rideable paving (pedestrianAreas.ts); the guard
       // reads them after projection. Missing data only loses the squares.

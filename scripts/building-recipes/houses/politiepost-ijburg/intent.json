@@ -41,10 +41,11 @@
    },
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ],
    "palette": {
-    "brick": "#41322a"
+    "brick": "#7c675e"
    },
    "windowShape": {
     "w": 0.45,
@@ -71,10 +72,11 @@
    },
    "hand": [
     "system",
-    "baysPerStorey"
+    "baysPerStorey",
+    "palette"
    ],
    "palette": {
-    "brick": "#3d2d25"
+    "brick": "#7c675e"
    },
    "windowShape": {
     "w": 0.584,
@@ -94,10 +96,11 @@
    "hand": [
     "system",
     "baysPerStorey",
-    "windowShape"
+    "windowShape",
+    "palette"
    ],
    "palette": {
-    "brick": "#5e3f35"
+    "brick": "#7c675e"
    },
    "windowShape": {
     "w": 0.35,
@@ -106,13 +109,63 @@
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  3,
+  4,
+  18,
+  22,
+  23,
+  24,
+  27,
+  36,
+  37,
+  40,
+  41,
+  42,
+  43,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  56,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  73,
+  74,
+  76,
+  78,
+  80,
+  81,
+  82,
+  83,
+  86,
+  88,
+  92,
+  93,
+  97,
+  98,
+  99,
+  100,
+  102,
+  103
+ ],
  "roof": {
   "material": "bitumen",
-  "flatHex": "#818387"
+  "flatHex": "#818387",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#8a3e30",
+  "brick": "#7c675e",
   "frame": "#d8d6d0",
   "door": "#d98a1a",
   "stone": "#c6c3bb",
@@ -123,7 +176,8 @@
   "Ornaments from the panorama: blue diamond police blade sign by the post doors (SIMPLIFIED as the kit blue lamp beside the post entrance: same colour and position, a box not a diamond); orange entrance boxes at the post (door colour orange MODELLED as the entrance door, the projecting orange box is SIMPLIFIED: recessed door); P-politie parking signs (SKIPPED: street furniture on poles); open gate portal under a concrete slab (MODELLED as a two-storey entrance hall with a canopy); no POLITIE lettering on the building (the sign is the blade), no striped band or crest; steel and louvre loggia at the left upper levels (SKIPPED: a 4 m deep open frame structure with slatted shutters, not in the 3DBAG volume above the plinth line, which the loggia surfaces 44/39/75 already take as flat walls left blank).",
   "Surface 35 (7.7 m of the tower front, 33.5 to 41.2 m along the panel) is left blank: grouping it with surface 72 gives 0.4 m2 coplanar sill/reveal overlap at audit:glb (zfight-m2 above the zero baseline). The entrance hall is bay 2 of 6 of the tower group; the gate portal in the photo is at the right of the tower, so it sits about 6 m left of its real position. North-east, north-west and courtyard walls have no panorama (candidates 0) and stay blank.",
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 2 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #353432 not used (not darker than the wall #41322a by 10 L*, or tinted): kit glass kept; walls[1] glass #2c2929 not used (not darker than the wall #3d2d25 by 10 L*, or tinted): kit glass kept; walls[2] glass #494844 not used (not darker than the wall #5e3f35 by 10 L*, or tinted): kit glass kept.",
-  "roof.flatHex #818387: the PDOK orthophoto's reading of this pand (roof-facts 14/8419/5385: slot slate, rgb 132/132/132, confidence 1; roof-flat.ts), the colour the city drew it in before the install."
+  "roof.flatHex #818387: the PDOK orthophoto's reading of this pand (roof-facts 14/8419/5385: slot slate, rgb 132/132/132, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): red-brown brick."
  ],
  "measured": {
   "date": "2026-10-14",
@@ -131,6 +185,7 @@
    0,
    1,
    2
-  ]
+  ],
+  "otherWalls": true
  }
 }

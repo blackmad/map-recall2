@@ -53,6 +53,8 @@ import type {WallSignIntent, WallLightIntent, TerraceIntent} from '../blockBuild
  */
 /** `otherWalls` value: blank walls painted with the city look's shader window grid (look/cityLook.ts WINDOW_GRID_LAYER). */
 export const OTHER_WINDOW_GRID = 'window-grid' as const;
+/** `otherWalls` value: the unlisted walls repeat the described front they belong with (likeFronts.ts). */
+export const OTHER_LIKE_FRONTS = 'like-fronts' as const;
 export const GABLES = ['spout', 'neck', 'raised-neck', 'bell', 'step', 'point', 'cornice', 'flat', 'shouldered'] as const;
 export type GableIntent = typeof GABLES[number];
 /** `frieze`: a tall (1.6 m) plain attic frieze with its cornice, in the cornice colour (18th-c. fronts; oculi in it are not drawn). */
@@ -1954,8 +1956,20 @@ export interface LargeBuildingIntent {
    * System for wall surfaces no group lists (default and `blank`: the window grid unless `blankWalls` cites a photo). `window-grid`: blank geometry (no added triangles) whose
    * wall material carries `windowGrid`, so the city look paints a window grid on it in the shader (rear and courtyard
    * walls no photo shows: lane newbuild-kit-20261110, feedback 75242f30 "why no windows").
+   * `like-fronts`: every free unlisted wall repeats the windows, storeys and colours of the described front it belongs with (likeFronts.ts).
    */
-  otherWalls?: LargeSystemName | typeof OTHER_WINDOW_GRID;
+  otherWalls?: LargeSystemName | typeof OTHER_WINDOW_GRID | typeof OTHER_LIKE_FRONTS;
+  /**
+   * With `otherWalls: 'like-fronts'`: the 3DBAG wall surfaces no street sees (scripts/building-recipes/courtyard-walls.ts)
+   * and the copied walls too bent to hold cut windows. They keep the painted window grid, in the colours and window size of the front they belong with, and cost no triangles.
+   */
+  courtyardWalls?: number[];
+  /**
+   * With `otherWalls: 'like-fronts'`. `minWidth`: walls from this width (m) take their front's windows too, for a building whose
+   * bays and corners stand in narrow slices (default LIKE_MIN_WIDTH_M, 1.8). `plainBends`: a bend whose facets are narrower
+   * than a window stays plain, for a concrete stair drum (default: its windows run round it in slim lights).
+   */
+  likeFronts?: {minWidth?: number; plainBends?: true};
   /**
    * The photo that shows the unlisted walls really blank (`source`: an id in `sources`). Without it an unlisted wall
    * left `blank` (or with no `otherWalls`) takes the shader window grid (otherWalls.ts `resolveOtherWalls`, lane

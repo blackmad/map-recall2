@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-138-141",
+ "pand": "0363100012181951",
+ "brief": "scripts/landmarks/prins-hendrikkade-138-141-brief.md",
+ "signature": [
+  "p139-neck",
+  "p138-bell"
+ ],
+ "walls": [
+  {
+   "tag": "w01-312",
+   "bearing": 312,
+   "lengthM": 20.1,
+   "centre": [
+    4.905864,
+    52.373516
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-42",
+   "bearing": 42,
+   "lengthM": 12.8,
+   "centre": [
+    4.9060315,
+    52.373546
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03917",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p141-letters",
+     "kind": "lettering",
+     "where": "141: ANDRE HERTZBERGER cut in the stone band over the ground floor",
+     "approxSizeM": [
+      4.6,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "letters"
+    },
+    {
+     "id": "p141-cornice",
+     "kind": "other",
+     "where": "141: bracketed white cornice",
+     "approxSizeM": [
+      6.2,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "entablature with dentils"
+    },
+    {
+     "id": "p140-frieze",
+     "kind": "window-shape",
+     "where": "140: round light in the deep white frieze, tilted hoist beam above",
+     "approxSizeM": [
+      0.5,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "friezeLight, drawHoistBeam"
+    },
+    {
+     "id": "p139-neck",
+     "kind": "crest",
+     "where": "139 left: neck gable with white carved claws, two vases and an arched crown",
+     "approxSizeM": [
+      6.4,
+      4.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "neckGable with white claws, discs and turned vases; the leaf carving is left off"
+    },
+    {
+     "id": "p139-letters",
+     "kind": "lettering",
+     "where": "139 left: THE HENDRICK'S HOTEL over the ground floor",
+     "approxSizeM": [
+      4,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "letters"
+    },
+    {
+     "id": "p139-shutters",
+     "kind": "other",
+     "where": "139 left: white shutters folded open beside the hoist doors",
+     "approxSizeM": [
+      2.4,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "slabs"
+    },
+    {
+     "id": "p139-lamps",
+     "kind": "lamp",
+     "where": "139 left: two lanterns beside the door",
+     "approxSizeM": [
+      0.4,
+      0.7
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "skip": {
+      "reason": "too-small",
+      "note": "lanterns 40 cm wide"
+     }
+    },
+    {
+     "id": "p138-bell",
+     "kind": "crest",
+     "where": "139 right: red-brown bell gable with cap stones, shoulder blocks and a small crest",
+     "approxSizeM": [
+      6.2,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "scrollGable, urn"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

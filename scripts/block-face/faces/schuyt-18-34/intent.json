@@ -968,11 +968,7 @@
       "doorBay": 0,
       "retailSlot": {
        "paint": "#1c1c1a",
-       "awning": {
-        "style": "rigid",
-        "colour": "#1c1c1a"
-       },
-       "evidence": "dark shopfront under a canopy with red sign"
+       "evidence": "dark shopfront under a tall black board (2025-07-30: a board on the wall, no canopy)"
       }
      }
     ],

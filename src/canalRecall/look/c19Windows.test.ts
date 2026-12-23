@@ -103,6 +103,9 @@ test('brickToneHex: identity at 0; at 1 each family lands on its own hue and chr
 });
 
 test('brickTone in bayLookFor: drawn brick only, never a spec, off by default', () => {
+  // Before the brick refit (look/wallFit.ts, which corrects described houses too).
+  const w = globalThis as { __canalRecallWallFit?: boolean };
+  w.__canalRecallWallFit = false;
   const at = [4.8664, 52.3618] as const;
   const draw = (id: string, spec?: { pale?: boolean }) => off.bayLookFor(id, 1900, 15, 'photo', 'quiet', undefined, undefined, null, undefined, spec, at, id).wallHex;
   let changed = 0;
@@ -117,6 +120,7 @@ test('brickTone in bayLookFor: drawn brick only, never a spec, off by default', 
     const l = (h: string) => labHueChroma([1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16))).L;
     assert.ok(Math.abs(l(toned) - l(base)) / l(base) < 0.02, `${id} ${base} -> ${toned}`);
   }
+  delete w.__canalRecallWallFit;
   assert.ok(changed > 20, `changed ${changed} of 60`);
 });
 

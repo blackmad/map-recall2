@@ -37,15 +37,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#21171a",
-    "fascia": true,
-    "name": "La Brasa",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "evidence": "auto-place: osm-only (bijeenkomstfunctie,woonfunctie, amenity=restaurant); fascia colour measured on the strip 2022-12-15 span 3743-3899"
-   },
    "storeyHeights": [
     4.5,
     2.9,
@@ -60,7 +51,11 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#21171a",
+    "evidence": "auto-place: osm-only (bijeenkomstfunctie,woonfunctie, amenity=restaurant); fascia colour measured on the strip 2022-12-15 span 3743-3899"
+   }
   }
  ],
  "roof": {

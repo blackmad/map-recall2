@@ -141,7 +141,7 @@
     "sill": 0.32
    },
    "palette": {
-    "brick": "#ae9f82",
+    "brick": "#8f8a83",
     "frame": "#e6e6e0",
     "stone": "#a3a49c"
    },
@@ -218,7 +218,7 @@
     "sill": 0.3
    },
    "palette": {
-    "brick": "#8a7766",
+    "brick": "#8f8a83",
     "frame": "#e6e6e0",
     "stone": "#a3a49c",
     "glass": "#a9b8bb"
@@ -283,7 +283,7 @@
     "sill": 0.3
    },
    "palette": {
-    "brick": "#8a7766",
+    "brick": "#8f8a83",
     "frame": "#e6e6e0",
     "stone": "#a3a49c",
     "glass": "#a9b8bb"
@@ -347,7 +347,7 @@
     "sill": 0.32
    },
    "palette": {
-    "brick": "#ae9f82",
+    "brick": "#8f8a83",
     "frame": "#e6e6e0",
     "stone": "#a3a49c"
    },
@@ -408,7 +408,7 @@
     "sill": 0.32
    },
    "palette": {
-    "brick": "#ae9f82",
+    "brick": "#8f8a83",
     "frame": "#e6e6e0",
     "stone": "#a3a49c"
    },
@@ -461,7 +461,7 @@
    "system": "curtain-wall",
    "storeys": 11,
    "palette": {
-    "brick": "#c9cdcb",
+    "brick": "#8f8a83",
     "frame": "#d8dcdc",
     "glass": "#6f8a98"
    },
@@ -495,7 +495,7 @@
     "sill": 0.32
    },
    "palette": {
-    "brick": "#ae9f82",
+    "brick": "#8f8a83",
     "frame": "#e6e6e0",
     "stone": "#a3a49c"
    },
@@ -542,12 +542,84 @@
    ]
   }
  ],
- "otherWalls": "window-grid",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  13,
+  21,
+  27,
+  29,
+  38,
+  39,
+  40,
+  42,
+  43,
+  44,
+  45,
+  50,
+  52,
+  54,
+  57,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  74,
+  75,
+  77,
+  78,
+  79,
+  80,
+  81,
+  86,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  101,
+  102,
+  105,
+  106,
+  107,
+  108,
+  110,
+  114,
+  118,
+  119,
+  120,
+  121,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135,
+  137,
+  142,
+  143
+ ],
  "roof": {
-  "material": "bitumen"
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#ae9f82",
+  "brick": "#8f8a83",
   "frame": "#e6e6e0",
   "door": "#3a3d3c",
   "stone": "#a3a49c"
@@ -563,6 +635,20 @@
   "walls[5] the glazed curved stair tower facets (9, 10, 138), curtain wall, read from the left edge of w09-354.",
   "walls[6] the south side (4, 7, 3, 111, 35, 115, 33, 72; w19-174, w20-216, w08-231): a three-light window column beside a column of projecting balconies with glass rails on every storey (balconies every second bay); striped awnings not modelled.",
   "Colours by eye from the sunlit 2025-06-30 crops (the north faces are in shade and read dark grey-green raw): buff brick #ae9f82, gallery back wall #8a7766, stone ground #a3a49c. Not in measured.groups.",
-  "No photo: the west end, the lower south-west wing and the short return walls: otherWalls window-grid."
- ]
+  "No photo: the west end, the lower south-west wing and the short return walls: otherWalls window-grid.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): grey concrete and glass."
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "otherWalls": true
+ }
 }

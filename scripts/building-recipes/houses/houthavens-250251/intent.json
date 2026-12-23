@@ -178,7 +178,39 @@
    }
   }
  ],
- "otherWalls": "brick-bay-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  16,
+  19,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39
+ ],
  "palette": {
   "brick": "#9a968e",
   "frame": "#3a3a3c",
@@ -191,5 +223,15 @@
  "notes": [
   "Rows 2026-11-20 (lane houthavens-memel-wiborg-20261120, round 5): the E front (surfaces 4, 5) from w04-68 (2025): a pale concrete grid of five bays by six storeys (cladding panel joints at the bay pitch and storey height), a large mullioned square window in each bay, the first bay blank concrete on floors 1-3 (openBays) and lettered S A / L T on the first floor (signs). The N and S fronts from w03-338s1 (2021) and w02-158s2 (2025) in the same grid; the W front from w01-248s1 (2021): dark boards with ribbon glazing.",
   "Not drawn: the blank concrete bays on the N and S fronts, the mullion grids inside the windows, the external stair on the S."
- ]
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "otherWalls": true
+ }
 }

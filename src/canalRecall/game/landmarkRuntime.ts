@@ -9,6 +9,7 @@
 // Methods are copied onto `Game.prototype` by `game.js`, so `this` is the Game
 // instance. The interface merged into the class below is what types it.
 
+import { rideHudOn } from './rideHud';
 import { noteCardShown, sharedLedger } from './labelDrawLedger';
 import { cardTitleSpoils, cardWithheldNames, screenCardText } from './cardSpoilers';
 import {
@@ -670,6 +671,8 @@ export class GameLandmarkRuntime {
     // trivia. A worthwhile postcard waits for the band to be free rather than
     // being lost to a quiz that happened to be open at the boundary.
     if (this.currentNeighborhood && this.currentNeighborhood !== this._previousNeighborhood) {
+      // Where the ride starts is on the street sign already; the photo card is for riding into somewhere.
+      const startedHere = rideHudOn() && !this.freeRide && !this._previousNeighborhood;
       this._previousNeighborhood = this.currentNeighborhood;
       this._neighborhoodEnteredAt = this.raceTime;
       const cityId = this.cityId || 'amsterdam';
@@ -680,7 +683,7 @@ export class GameLandmarkRuntime {
         cityId, this._neighborhoodEntries.counts, this.currentNeighborhood);
       // Free Ride's collection: every entry to a neighbourhood with a checklist says how far along it is.
       const checklistEntry = !!this.freeRide && !!this._freeRideChecklistCaption?.(this.currentNeighborhood);
-      this._postcardPending = checklistEntry || postcardOnEntry({
+      this._postcardPending = checklistEntry || !startedHere && postcardOnEntry({
         now: this.raceTime, priorEntries, lastTriviaAt: this._lastTriviaAt ?? null, lastPostcardAt: this._lastPostcardAt ?? null,
       }) ? this.currentNeighborhood : null;
     } else if (this.currentNeighborhood && !this._postcardPending && postcardForLull({
@@ -689,6 +692,8 @@ export class GameLandmarkRuntime {
     })) {
       this._postcardPending = this.currentNeighborhood;
     }
+    // An oliebollen order is found by looking at the street: no card over it.
+    if ((this as { _delivery?: unknown })._delivery && rideHudOn()) this._postcardPending = null;
     // One bottom card at a time, in every mode (G4's rule, #284): a landmark
     // card closes a postcard that is up (`_showLandmarkNotice`); a postcard
     // waits while a landmark card is open (and is dropped if the rider

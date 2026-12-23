@@ -3,6 +3,7 @@
  * false front that hides a sawtooth roof's gable ends (blockBuilding/signBoards.ts).
  */
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {validateLargeIntent} from './largeIntent.ts';
@@ -13,7 +14,7 @@ import {signBoardsProblems} from '../blockBuilding/signBoards.ts';
 import {meshHashOf} from '../../../scripts/building-recipes/mesh-hash.ts';
 
 const HOUSES = 'scripts/building-recipes/houses', ID = 'haarlemmerweg-337-118325';
-const raw = () => JSON.parse(fs.readFileSync(`${HOUSES}/${ID}/intent.json`, 'utf8'));
+const raw = () => kitIntent(ID);
 const facts = (): BuildingFacts => JSON.parse(fs.readFileSync(`${HOUSES}/${ID}/facts.json`, 'utf8'));
 
 test('signBoards schema: fractions only, 1..12 boards, known fields, not on a curtain wall', () => {
@@ -44,7 +45,7 @@ test('Haarlemmerweg 337: boards and the false front are drawn; absent = byte-ide
 });
 
 test('signage.along (wall mount): lettering over a span of the panel, between the ground heads and first-storey sills; wall mount only', () => {
-  const id = 'nieuwpoortkade-2-090791', base = JSON.parse(fs.readFileSync(`${HOUSES}/${id}/intent.json`, 'utf8'));
+  const id = 'nieuwpoortkade-2-090791', base = kitIntent(id);
   const f: BuildingFacts = JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8')), w0 = base.walls[0];
   const withSign = (s: object) => ({...base, walls: [{...w0, signage: s}, ...base.walls.slice(1)]});
   assert.throws(() => validateLargeIntent(withSign({text: 'da vinci', mount: 'fascia', along: [0.1, 0.5]})), /only with mount "wall"/);

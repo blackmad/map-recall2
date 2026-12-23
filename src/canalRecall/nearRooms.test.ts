@@ -87,7 +87,9 @@ test('shop3dInteriors off: no rooms chunk content and no pane range (byte-identi
   } finally { delete g.__canalRecallShop3dInteriors; }
 });
 
-test('the layer groups the shops of detailed tiles near the rider into rooms chunks, and none without the flag', async () => {
+// With the shared kit on, only a building whose installed walls show a waiting pane builds a rooms chunk: none here.
+test('the layer groups the shops of detailed tiles near the rider into rooms chunks (`?roomKit=0`), and none without the flag', async t => {
+  const kit = globalThis as { __canalRecallRoomKit?: boolean }; kit.__canalRecallRoomKit = false; t.after(() => { delete kit.__canalRecallRoomKit; });
   const { ORIGIN } = await import('./threeBuildingFeatures.js');
   const { ThreeBuildings } = await import('./threeBuildingsBrowser.js');
   const kx = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180), ll = (x: number, y: number): [number, number] => [ORIGIN.lng + x / kx, ORIGIN.lat + y / 110540];
@@ -115,6 +117,7 @@ test('the layer groups the shops of detailed tiles near the rider into rooms chu
     assert.ok(roomTileDistM(ll(0, 0), k.slice('rooms:'.length)) <= ROOM_NEAR_M);
   }
   assert.equal(run(false).length, 0);
+  kit.__canalRecallRoomKit = true; assert.equal(run(true).length, 0, 'the kit: no shop waits for a room');
 });
 
 test('a ground-floor front (the cut storey) tiers its shop openings the same way; off it is unchanged', () => {

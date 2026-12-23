@@ -403,16 +403,46 @@ export const signText = (word: string): string => ownWords(word.split(/\s+/).fil
 export function boardWord(look: TemplateLook, word: string | undefined, ownWord?: boolean): string | undefined {
   return look.word === 'name' || ((ownWord || look.ownName) && word?.trim()) ? (word ? signText(word) : word) : look.word;
 }
-/** The lettering for a POI's name on a fascia: the block-letter alphabet's characters only (A-Z, 0-9, space), accents
- *  folded, generic words ("Coffeeshop", "Café") dropped, at most 14 characters; '' when nothing is left. */
+/** The lettering for a POI's name on a fascia: the sign alphabet's characters only (A-Z, 0-9, '&', the apostrophe and
+ *  space; retailLogos.ts GLYPH_CHARS), accents folded, generic words ("Coffeeshop", "Café") dropped, at most 14
+ *  characters; '' when nothing is left. `?signPunct=0` drops '&' and the apostrophe as before (MAMAS TAPAS, FRODA S). */
 export function signWord(name: string): string {
-  const folded = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ');
+  const keep = signPunctOn() ? /[^A-Z0-9 &']+/g : /[^A-Z0-9 ]+/g;
+  const folded = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019\u02bc`´]/g, "'").toUpperCase().replace(keep, ' ')
+    .replace(/(^|\s)'+|'+(?=\s|$)/g, '$1');
   const all = folded.split(/\s+/).filter(w => w && !/^(COFFEESHOP|COFFEE|SHOP|CAFE|EETCAFE|AMSTERDAM|BV|THE|DE|HET)$/.test(w));
   // Round 3b: a trade word (Bakkerij Verhagen, Keurslagerij Pouw) gives way to the business's own name when there is one;
   // a name that is only the trade keeps it.
   const words = ownWords(all);
+  while (words[0] === '&') words.shift();
   let out = '';
-  for (const w of words) { const next = out ? `${out} ${w}` : w; if (next.length > 14) break; out = next; }
-  return out || (words[0] ?? '').slice(0, 14);
+  let used = 0;
+  for (const w of words) { const next = out ? `${out} ${w}` : w; if (next.length > 14) break; out = next; used++; }
+  if (signCutsOn()) {
+    // A name cut after a joining word (BOEKHANDEL VAN, KINGDOM OF, GUSTO WORLD OF) takes the next word when the whole
+    // stays within SIGN_STRETCH letters (the fascia fits its word at draw time), else loses the joining word.
+    const cutAt = () => CONNECTOR.test(out.split(' ').pop() ?? '') && out.includes(' ');
+    if (cutAt() && used < words.length && `${out} ${words[used]}`.length <= SIGN_STRETCH) out = `${out} ${words[used]}`;
+    while (cutAt()) out = out.replace(/\s+\S+$/, '');
+  }
+  // A name cut after its '&' (or one that is only '&') never ends on it: HOLLAND & BARRETT is never HOLLAND &.
+  out = out.replace(/(^|\s)&$/, '').trim();
+  return out || (words.find(w => w !== '&') ?? '').slice(0, 14);
+}
+/** Joining words a sign never ends on (lane sign-cuts-20261222; 187 staged signs did). */
+export const CONNECTOR = /^(VAN|VON|OF|DE|DER|DEN|DES|EN|&|THE|LA|LE|LES|DI|DEL|DELLA|DA|DU|AND|IN|OP|AAN|BY|TO|HET|VOOR|ET|Y|E|A|AL|EL|AT|ON|FOR|TER|TEN|UIT|BIJ|MET|N)$/;
+/** The longest a sign word may grow to finish a name cut after a joining word. */
+export const SIGN_STRETCH = 22;
+/** `?signCuts=0` / SIGN_CUTS=0: sign words stop at 14 letters even after a joining word (before 2026-12-22). */
+export function signCutsOn(): boolean {
+  const g = globalThis as { __canalRecallSignCuts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallSignCuts === 'boolean') return g.__canalRecallSignCuts;
+  return !/[?&]signCuts=0\b/.test(g.location?.search ?? '') && g.process?.env?.SIGN_CUTS !== '0';
+}
+/** `?signPunct=0` / SIGN_PUNCT=0: sign words drop '&' and the apostrophe, as before 2026-12-22. */
+export function signPunctOn(): boolean {
+  const g = globalThis as { __canalRecallSignPunct?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallSignPunct === 'boolean') return g.__canalRecallSignPunct;
+  return !/[?&]signPunct=0\b/.test(g.location?.search ?? '') && g.process?.env?.SIGN_PUNCT !== '0';
 }
 

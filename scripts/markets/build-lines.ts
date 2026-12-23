@@ -134,7 +134,9 @@ export const MARKETS: MarketConfig[] = [
     maxDepthM: 3.2,
     // With the routed-way breaks the south run's slack moved its last stall to 3.5 m from the Kinkerstraat crossing node
     // (2026-11-14 passed on slack alone: that run ended 2.7 m from the node).
-    keepClear: [{ at: [4.867508, 52.366011], m: 4.5, why: 'Kinkerstraat crossing node (named regression, 4 m)' }],
+    keepClear: [{ at: [4.867508, 52.366011], m: 4.5, why: 'Kinkerstraat crossing node (named regression, 4 m)' },
+      // Applied to the published lines by hand on 2026-12-22 (the runs either side of the passage, 4.0 to 6.6 m apart).
+      { at: [4.867301, 52.36634], m: 2.6, why: 'De Hallen entrance: its 3.5 m opening and the board over it stay in view and reachable' }],
     vans: { left: [], right: [] },
     hours: SIX_DAYS(9, 18),
     evidence: 'measured: 2024-12-11 and 2025-07-31 panoramas',

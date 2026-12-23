@@ -134,7 +134,6 @@ src/canalRecall/ownGround/railSpans.test.ts
 src/canalRecall/ownGround/railingRuns.test.ts
 src/canalRecall/ownGround/zebraEvidence.test.ts
 src/canalRecall/ownMap/labelCalm.test.ts
-src/canalRecall/partyWallStoreys.test.ts
 src/canalRecall/postwarKit/kit.test.ts
 src/canalRecall/postwarKit/round2.test.ts
 src/canalRecall/railInfraBuildings.test.ts

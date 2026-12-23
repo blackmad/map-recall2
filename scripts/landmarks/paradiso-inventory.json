@@ -1,0 +1,241 @@
+{
+ "schemaVersion": 1,
+ "id": "paradiso",
+ "pand": "0363100012169473",
+ "brief": "scripts/landmarks/paradiso-brief.md",
+ "signature": [
+  "clock-gable",
+  "stone-portal",
+  "nave-arches",
+  "front-arches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-308",
+   "bearing": 308,
+   "lengthM": 34,
+   "centre": [
+    4.8837035,
+    52.362242
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_02164",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nave-arches",
+     "kind": "window-shape",
+     "where": "round-arched nave windows with paired lights below",
+     "approxSizeM": [
+      1.2,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02164"
+    },
+    {
+     "id": "nave-corbels",
+     "kind": "other",
+     "where": "corbelled brick cornice",
+     "approxSizeM": [
+      26,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02164"
+    },
+    {
+     "id": "posters",
+     "kind": "other",
+     "where": "programme posters beside the entrance",
+     "approxSizeM": [
+      1.5,
+      2
+     ],
+     "plan": "simplified",
+     "how": "plain coloured panels",
+     "seenIn": "recording_2025-07-14_05-25-22_02164"
+    }
+   ]
+  },
+  {
+   "tag": "w02-128",
+   "bearing": 128,
+   "lengthM": 26.2,
+   "centre": [
+    4.8839035,
+    52.362102
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002363_pano_0005_000554",
+   "capturedAt": "2021-12-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "veranda",
+     "kind": "canopy",
+     "where": "steel veranda along the garden side",
+     "approxSizeM": [
+      24.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002363_pano_0005_000554"
+    },
+    {
+     "id": "stage-entrance",
+     "kind": "other",
+     "where": "clad gabled stage entrance",
+     "approxSizeM": [
+      9,
+      7.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002363_pano_0005_000554"
+    },
+    {
+     "id": "veranda-planting",
+     "kind": "other",
+     "where": "plants on the veranda posts",
+     "approxSizeM": [
+      10,
+      2
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "temporary",
+      "note": "seasonal planting, not part of the building"
+     },
+     "seenIn": "TMX7316010203-002363_pano_0005_000554"
+    }
+   ]
+  },
+  {
+   "tag": "w03-38",
+   "bearing": 38,
+   "lengthM": 20.6,
+   "centre": [
+    4.8839755,
+    52.3623065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_02120",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "clock-gable",
+     "kind": "other",
+     "where": "low gable with the round clock",
+     "approxSizeM": [
+      20.6,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02120"
+    },
+    {
+     "id": "stone-portal",
+     "kind": "relief",
+     "where": "gabled stone portal with twin colonnettes",
+     "approxSizeM": [
+      5.4,
+      7.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02120"
+    },
+    {
+     "id": "front-arches",
+     "kind": "window-shape",
+     "where": "round-arched windows in brick, yellow hoods",
+     "approxSizeM": [
+      1.6,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02120"
+    },
+    {
+     "id": "chimneys",
+     "kind": "other",
+     "where": "two chimneys and two louvred ventilators on the ridge",
+     "approxSizeM": [
+      2.1,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02120"
+    },
+    {
+     "id": "flagpole",
+     "kind": "other",
+     "where": "leaning flagpole over the portal",
+     "approxSizeM": [
+      0.1,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02120"
+    }
+   ]
+  },
+  {
+   "tag": "w04-128",
+   "bearing": 128,
+   "lengthM": 8,
+   "centre": [
+    4.8840595,
+    52.3622215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_02128",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "nave-arches-2",
+     "kind": "window-shape",
+     "where": "round-arched nave windows with paired lights below",
+     "approxSizeM": [
+      1.2,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02128"
+    },
+    {
+     "id": "nave-corbels-2",
+     "kind": "other",
+     "where": "corbelled brick cornice",
+     "approxSizeM": [
+      26,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02128"
+    },
+    {
+     "id": "posters-2",
+     "kind": "other",
+     "where": "programme posters beside the entrance",
+     "approxSizeM": [
+      1.5,
+      2
+     ],
+     "plan": "simplified",
+     "how": "plain coloured panels",
+     "seenIn": "recording_2025-07-14_05-25-22_02128"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,6 +1,9 @@
-import {treeTypology,setTreeShaper} from '../da-costa-block/tree-typology.js';
+import {treeTypology,setTreeShaper,normalizedTreeName} from '../da-costa-block/tree-typology.js';
 // `?treeShape=1` (lane T-shape #371): measured crown silhouettes with per-tree jitter; off, the typology is unchanged.
-import {treeShaper} from '../../../src/canalRecall/trees/treeShape.ts';
+import {treeShaper,heightClassRange,measuredWidthRatio} from '../../../src/canalRecall/trees/treeShape.ts';
+// `?treeStyle=clean|leafy|lush` (trees/treeModels.ts, default lush, `0` the old crowns): authored trees, a crown of leaf clumps on limbs, one model per kind of tree.
+import {treeStyle,modelOf,modelMesh,modelScale,variantsOf,treeNearM} from '../../../src/canalRecall/trees/treeModels.ts';
+import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
 import {ViewResidency,GridResidency} from '../../../src/canalRecall/viewResidency.ts';
@@ -70,6 +73,17 @@ function roseBushMaterial() {
   return material;
 }
 
+// The darkest greens (some limes, oaks) go black under their own shade on a leafy crown: lifted part way. Purple leaves stay.
+function freshGreen(c) {
+  const o=c.getHSL({},THREE.SRGBColorSpace);
+  return o.h>.15&&o.h<.5&&o.l<.42?c.setHSL(o.h,o.s,o.l+(.42-o.l)*.6,THREE.SRGBColorSpace):c;
+}
+// Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only.
+function barkColours(material) {
+  material.onBeforeCompile=shader=>{shader.vertexShader='attribute float bark;\n'+shader.vertexShader.replace('#include <color_vertex>','#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');};
+  material.customProgramCacheKey=()=>'canal-tree-bark';
+}
+
 /** Stream real municipal tree positions; at most seven instanced draws for the visible canopy. */
 export class InventoryTrees {
   constructor(map, maplibregl, onReady = () => {}, options = {}) {
@@ -82,6 +96,7 @@ export class InventoryTrees {
     // At street level the build area is a box round the rider snapped to a 128 m grid with one cell of hysteresis
     // (viewResidency.ts GridResidency): one rebuild per grid crossing, none for a turn; the per-frame cull (this.culls)
     // still draws only what is on screen. From the air the padded view box above. Opt in with `?treesGrid=1` (off by default, measured worse).
+    this.style=treeStyle();this.nearM=treeNearM();this.lodEye=new THREE.Vector3();
     this.gridOn=treesGridFlag();this.grid=new GridResidency();
     // Tile arrivals, the ground hook and relief re-bases share one rebuild, in its own task after a frame (lane E6
     // #219, rendererShared/rebuildCoalescer.ts; `?extrasRebuild=sync` rebuilds at once). rebuild() itself stays synchronous.
@@ -141,8 +156,8 @@ export class InventoryTrees {
           const y0=performance.now();
           if(cells){this.cullFrustum.setFromProjectionMatrix(this.clipFromLocal);this.syncCells(this.cullFrustum.planes);}
           // Only the instances on screen are drawn (rendererShared/instanceCull.ts); the shadow twins keep every one.
-          let c0=performance.now();const k0=c0;this.debugHookSync.push(y0,c0-y0);
-          for(const c of this.culls){c.update(this.clipFromLocal,this.cullFrustum);const c1=performance.now();if(c1-c0>4)hookMark(`hook-cull:${c.mesh?.userData?.groupKey??'?'}`,c0,c1);c0=c1;}
+          const eye=this.style?this.lodEyeAt():null;let c0=performance.now();const k0=c0;this.debugHookSync.push(y0,c0-y0);
+          for(const c of this.culls){c.update(this.clipFromLocal,this.cullFrustum,undefined,eye);const c1=performance.now();if(c1-c0>4)hookMark(`hook-cull:${c.mesh?.userData?.groupKey??'?'}`,c0,c1);c0=c1;}
           this.debugHookCull.push(k0,c0-k0);
         }
         this.debugHook.push(h0,performance.now()-h0);
@@ -159,7 +174,7 @@ export class InventoryTrees {
     this.clear();this.flushFades();this.map.off('moveend',this.move);
     for(const geometry of this.geometries.values())geometry.dispose();
     for(const material of this.materials.values())material.dispose();
-    this.geometries.clear();this.materials.clear();
+    this.geometries.clear();this.materials.clear();this.leafMap?.dispose();this.leafMap=null;
   }
   async load(root) {
     const generation=++this.generation;
@@ -302,7 +317,18 @@ export class InventoryTrees {
     const native=treeTypology({...tree,position:[x,south]});const t=variant?scopeAllotmentCrown(tree,native):native;
     const crownHex=t?(realLookOn('trees')?realFoliageHex(t.foliage,tree.id??`${tree.lng},${tree.lat}`):foliageDisplayHex(t.foliage)):null;
     const lobeColours=t?t.lobes.map(l=>new THREE.Color().set(treeCalmFlag()?calmFoliage(crownHex):crownHex).multiplyScalar([1,1.10,.86][l.tone])):null;
-    return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null};
+    return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null,model:t&&this.style?this.modelShape(tree,t,crownHex):null};
+  }
+  // `?treeStyle`: the tree's authored model, its size (height inside the inventory class, the species' measured crown
+  // width) and its crown colour, or null for the old crown.
+  modelShape(tree,t,crownHex) {
+    const species=normalizedTreeName(tree.species),kind=tree.source==='allotment-prior'?null:modelOf(species,t.archetype);if(!kind)return null;
+    let h=2166136261;for(const c of String(tree.id??`${tree.lng},${tree.lat}`))h=Math.imul(h^c.charCodeAt(0),16777619);
+    h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;h>>>=0;
+    const u=s=>((h>>>s)&255)/255,range=tree.height>0?heightClassRange(tree.heightClass):null;
+    const height=range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
+    const ratio=measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio);
+    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(.92+.16*u(8)),up,yaw:-u(16)*Math.PI*2,colour:freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23))};
   }
   rebuild() {
     // In cell mode the coalescer still carries setting / thin requests: their inputs are in buildKey, so syncCells resets.
@@ -365,7 +391,9 @@ export class InventoryTrees {
   }
   aerial() {try{const c=this.camera.center();return isAerialView(this.camera.zoom(),this.camera.pitch(),c.lat);}catch(_){return false;}}
   // One tree's instances (trunk, crown lobes, forks) at ground lift z0, as the rebuild appends them.
-  appendTree({x,south,t,lobeColours,bark},z0,append) {
+  appendTree({x,south,t,lobeColours,bark,model},z0,append) {
+    if(model){const p=[x,-south,z0],s=[model.side,model.side,model.up];
+      append(`tree-${model.kind}`,{p,s,rotation:model.yaw,color:model.colour});return;}
     append('wood',{p:[x,-south,z0+t.trunkHeight/2],s:[t.trunkWidth*2,t.trunkWidth*2,t.trunkHeight],color:bark});
     const co=Math.cos(t.rotation),si=Math.sin(t.rotation);
     for(let li=0;li<t.lobes.length;li++){const l=t.lobes[li];
@@ -468,8 +496,8 @@ export class InventoryTrees {
     this.cellQueue.push({trees,kind,key,variant:v});this.scheduleCellIdle();
   }
   // Each placed group's draw: a mesh at the batch's capacity, its fade attribute when dissolving is on.
-  cellMesh(key,cap,fades) {
-    const {wood,geometryKey,geometry,material}=this.groupDrawing(key);
+  cellMesh(key,cap,fades,lod) {
+    const {wood,geometryKey,geometry,material}=this.groupDrawing(key,lod);
     const m=new THREE.InstancedMesh(fades?fadeGeometry(THREE,geometry,fades):geometry,material,cap);
     m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(3*cap),3);
     m.userData.wood=wood;m.userData.groupKey=key;m.userData.geometryKey=geometryKey;
@@ -484,7 +512,7 @@ export class InventoryTrees {
   syncCellMeshes() {
     for(const [key,b] of this.cellSet.batches){
       let c=this.cellCulls.get(key);
-      if(!c){c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades),true,this.groupDrawing(key).geometry);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
+      if(!c){const model=/^tree-/.test(key);c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades,model?'near':undefined),true,model?this.modelGeometry(key,'shadow'):this.groupDrawing(key).geometry,model?{shadowMaterial:this.groupDrawing(key,'shadow').material,lodM:this.nearM,makeFar:(cap,fades)=>this.cellMesh(key,cap,fades,'far'),releaseFar:m=>{if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}}:null);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
       const r=c.regrown();if(!r)continue;
       for(const m of r.old){this.scene.remove(m);m.dispose?.();if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}
       this.meshes=this.meshes.filter(m=>!r.old.includes(m));this.meshes.push(c.mesh);for(const m of r.now)this.scene.add(m);
@@ -519,7 +547,7 @@ export class InventoryTrees {
     // uploaded). `?treesRedetailSwap=0`: every batch's meshes re-made, as before.
     if(this.redetailSwap){
       for(const [key,c] of this.cellCulls){
-        const d=this.groupDrawing(key);if(c.mesh.userData.geometryKey===d.geometryKey)continue;
+        if(c.far)continue;const d=this.groupDrawing(key);if(c.mesh.userData.geometryKey===d.geometryKey)continue;
         const fade=c.mesh.geometry.attributes.treeFade;
         const old=c.swapGeometry(fade?fadeGeometry(THREE,d.geometry,fade):d.geometry,d.geometry);
         c.mesh.userData.geometryKey=d.geometryKey;
@@ -631,7 +659,29 @@ export class InventoryTrees {
   }
   // One instanced draw for group `key` of `count` instances; `fill(mesh)` writes its matrices and colours.
   // Group `key`'s shared geometry and material (created once), and the geometry's key.
-  groupDrawing(key) {
+  // The eye in the batches' frame, from this frame's clip matrix.
+  lodEyeAt() {const v=this.reachEye.set(0,0,1,0).applyMatrix4(this.reachInv.copy(this.clipFromLocal).invert());return v.w?this.lodEye.set(v.x/v.w,v.y/v.w,v.z/v.w):null;}
+  leafTexture() {
+    if(this.leafMap)return this.leafMap;
+    const levels=leafAtlas(),t=new THREE.DataTexture(levels[0].data,levels[0].width,levels[0].height,THREE.RGBAFormat);
+    t.mipmaps=levels;t.generateMipmaps=false;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;
+    return this.leafMap=t;
+  }
+  modelGeometry(key,lod) {
+    const id=`${key}/${lod}`;let g=this.geometries.get(id);
+    if(!g){const d=modelMesh(key,this.style??'clean',lod);g=new THREE.BufferGeometry();
+      for(const [name,a] of [['position',d.positions],['normal',d.normals],['color',d.colours]])g.setAttribute(name,new THREE.BufferAttribute(a,3));
+      g.setAttribute('bark',new THREE.BufferAttribute(d.bark,1));
+      if(d.uvs)g.setAttribute('uv',new THREE.BufferAttribute(d.uvs,2));
+      this.geometries.set(id,g);}
+    return g;
+  }
+  groupDrawing(key,lod='far') {
+    if(/^tree-/.test(key)){
+const name=this.style==='lush'&&lod!=='shadow'?'leaves':'model';
+      if(!this.materials.has(name)){const mat=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(name==='leaves'?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});barkColours(mat);this.materials.set(name,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);}
+      return {wood:false,geometryKey:`${key}/${lod}`,geometry:this.modelGeometry(key,lod),material:this.materials.get(name)};
+    }
     const wood=key==='wood',cone=key.startsWith('cone-'),rose=key.startsWith('rose-');
     const geometryKey=wood?'wood':cone?'cone':rose?key:this.camera.zoom()>=18?'faceted-detail':'faceted';
     if(!this.geometries.has(geometryKey))this.geometries.set(geometryKey,

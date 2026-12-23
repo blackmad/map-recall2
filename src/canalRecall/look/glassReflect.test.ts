@@ -33,7 +33,7 @@ test('flag off: every variant, define, program key and shader text is what it wa
   const uniforms = createCityUniforms(THREE);
   // Pins of the shipped keys: the reflect field is absent from every key without it.
   assert.equal(cityProgramKey({ lit: true, kind: 'slot' }), 'city-look-v4|lit|slot');
-  assert.equal(variantKey({ lit: true, kind: 'slot', uv: 'box' }), 'lit|slot|box|-|0');
+  assert.equal(variantKey({ lit: true, kind: 'slot', uv: 'box' }), 'lit|slot|box|-|0|scan');
   for (const kind of ['slot', 'chunk'] as const) {
     const plain = createCityLookMaterial(THREE, { lit: true, kind, uv: 'box' }, uniforms);
     const src = compiled(plain);
