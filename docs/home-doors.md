@@ -20,13 +20,23 @@ Code: `src/canalRecall/homeDoors.ts` (`?homeDoors=0` off). Data: `scripts/retail
   left of the glass, 57's pair of doors in an arched porch between its two shops.
 - The shop's board or painted front usually runs on over the door. A minority have brick or stone round it.
 - Leaves: about 0.75-1.25 m with the frame; near-black on about half, then wood, white or grey, red, green. A fanlight above most.
+- Then 4,362 shops, 2025 panoramas (2026-12-22): 3,438 show a home door, 924 (21 %) show none. Two touching
+  shops mirror each other twice as often as not (156 to 82, first nine streets). The shop's own door is as often beside
+  the home's as away from it.
 - SISSY-BOY (Ceintuurbaan 105-109): the shopfront fills all 16.8 m, with home doors in it at 5 % and 39 %.
 
 ## The register
 
 7,660 of 11,469 shop buildings have homes with an address on the shop's street. The register says that there is a door
-(23 of 29), not where. The rule for the end matches 8 of 12 read fronts with one door at an end, so a photo read always
-wins (`data/retail-ground/home-door-reads.json`).
+(79 % of 4,362 read shops), not where. Which end is a coin flip: over the reads, the side the homes' address points lean to
+is right 65 % where they differ from the shop's by a tenth of the front (103 shops), and house numbers, their direction
+and even or odd say nothing (51-52 %). An early count of 8 in 12 was luck; on the 2,157 newest reads with a door the
+rule's door stood within 1.2 m of the real one on 1,144 (53 %). A front over the full width with no door would be wrong on
+79 %, so without a photo the guessed door stays. A photo read always wins
+(`data/retail-ground/home-door-reads.json`), and reading is the only way to the right end.
+
+A read holds `run`, the wall in the photo, and `t` along it. Without it a corner shop's door went on its side street
+(152 of 802 fronts did not match the wall the game's longest front stands on).
 
 ## The rule
 
@@ -34,9 +44,28 @@ wins (`data/retail-ground/home-door-reads.json`).
 2. Several numbers: the first and last at the building's own ends. One number: the end its address points lean to, else away
    from the shop's own point.
 3. A leftover of 2.4 m or less beside the front goes to the shop. A wider one keeps its house windows.
-4. A door past the front stands in the wall in a pale surround. Every front keeps 1.6 m of glass.
+4. A door past the front stands in the wall in a pale surround. Every front keeps 1.4 m of glass.
+5. A door that does not fit where it is read moves by at most 1.8 m: past the door before it, to the front's end, or into
+   the wall beside the front. Where that wall is too narrow the front gives way by what is missing. A front and a door, or
+   two doors, never share a strip of wall.
+6. Round a corner the second wall takes the doors that stand on it. On a wall over 30 m only a door within 4 m of the front
+   is drawn.
+
+## Porches
+
+`porch` on a read, drawn by `homePorch` in `retailFront.ts` (`porchForm`): `ps` the open stairs up to the first floor
+(Overtoom, Rijnstraat, Ceintuurbaan), `s` a raised door behind four steps, `p` a door at the back of a porch, `a` an
+arched head on any of them. The wall is cut to the porch's own depth. Only from a photo, never by rule.
 
 Span members keep `spanDoors.ts`; custom models keep their own doors.
+
+## The check
+
+`npm run check:home-doors` (in the gate) builds one tile of De Pijp and counts doors the data holds that are missing, covered
+or under 0.7 m wide (`scripts/home-doors/max.json`: may only fall). The whole city: run the census over every tile, then
+`npm run check:home-doors -- --from=a.json,b.json`. On 2026-12-22 the city went from 373 missing of 6,663 to 198 of 6,580, then to 143 of 5,924 (two
+doors in a front of 4 to 5 m, doors beside red-light windows); none was covered. Hand-made blocks draw their own doors (`retail-bays`) and are not in this count: the covered doors David
+marked on Ceintuurbaan 117 and 137 were theirs.
 
 ## Run it
 

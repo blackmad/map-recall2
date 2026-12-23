@@ -174,9 +174,15 @@ function pavilion(b: BuildingTools) {
   f.box(-0.06, 0.03, 0, D - 0.04, red, redTop, 'red');
   // Street side, Esso part: grey panels with their poster frames and the staff door.
   f.box(0.32, shopEnd, 0.06, 0.4, -0.3, 2.86, 'copper');
-  for (const s of [0.5, 1.4]) { f.box(s, s + 0.72, 0.01, 0.1, 0.95, 2.05, 'stone'); f.box(s + 0.05, s + 0.67, -0.04, 0.05, 1.0, 2.0, s < 1 ? 'ochre' : 'dark'); }
-  for (const s of [3.0, 4.35, 5.7]) { f.box(s, s + 0.9, 0.01, 0.1, 0.75, 2.05, 'stone'); f.box(s + 0.06, s + 0.84, -0.04, 0.05, 0.81, 1.99, 'pink'); }
-  f.box(7.5, 8.5, 0, 0.1, -0.1, 2.35, 'slate');
+  // (photo recording_2025-07-03_10-31-52_00222: no windows here, only posters, a blank panel, the door and a grille)
+  const poster = (s: number, w: number, y0: number, y1: number, col: Col) => { f.box(s - w / 2, s + w / 2, 0.01, 0.08, y0, y1, 'stone'); f.box(s - w / 2 + 0.05, s + w / 2 - 0.05, -0.04, 0.05, y0 + 0.05, y1 - 0.05, col); };
+  poster(0.5, 0.66, 1.2, 2.2, 'dark'); poster(1.24, 0.66, 1.2, 2.2, 'ochre');
+  for (const s of [1.95, 3.25, 4.72, 6.15, 10.4]) poster(s, s < 2 ? 0.6 : 0.88, 0.98, 2.2, 'pink');
+  f.box(8.4, 9.35, 0.01, 0.1, 0.98, 2.2, 'concrete');
+  f.box(7.14, 8.1, 0, 0.1, -0.1, 2.35, 'slate');
+  f.box(7.35, 7.85, -0.04, 0.05, 1.08, 1.76, 'ochre'); f.box(7.35, 7.85, -0.04, 0.05, 0.4, 1.04, 'pink');
+  f.box(3.0, 3.5, 0.0, 0.1, 2.38, 2.74, 'concrete');
+  f.box(7.92, 8.2, -0.16, -0.02, 3.18, 3.56, 'bronze');                             // the lamp on the red band
   // Showroom glazing: street side, round the south end, and one bay up the garage side.
   f.box(shopEnd, L - 0.12, 0.14, 0.35, 0.12, 2.92, 'glassShop');
   f.box(L - 0.35, L - 0.14, 0.14, D - 0.14, 0.12, 2.92, 'glassShop');
@@ -257,6 +263,9 @@ function pavilion(b: BuildingTools) {
   const t0 = 3.35, t1 = 7.75, i0 = 4.4, i1 = 8.2, base = roof - 0.2, top = 24.75;
   f.box(t0, t1, i0, i0 + 0.32, base, top, 'stone');
   f.box(t0, t1, i1 - 0.6, i1, base, top, 'stone');
+  // The street wall is blind (same photo): only the joints of its concrete panels show.
+  for (const [, y] of DECK_BANDS.slice(1)) f.box(t0 + 0.02, t1 - 0.02, i0 - 0.03, i0 + 0.05, y - 0.025, y + 0.025, 'concrete');
+  f.box(5.08, 5.13, i0 - 0.03, i0 + 0.05, roof + 0.02, top - 0.02, 'concrete');
   f.box(t0 + 0.22, t1 - 0.22, i0 + 0.2, i1 - 0.4, base, top - 0.35, 'glass');
   f.box(t0 + 0.05, t1 - 0.05, i0 + 0.2, i1 - 0.4, top - 0.4, top - 0.1, 'stone');
   const g0 = i0 + 0.32, g1 = i1 - 0.6;

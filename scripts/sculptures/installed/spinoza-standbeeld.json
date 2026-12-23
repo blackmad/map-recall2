@@ -26,7 +26,7 @@
     "bronze"
    ],
    "material": "bronze",
-   "route": "TRELLIS.2 int8 (ComfyUI native), seed 42, trellis-s42, round 2 2026-11-22"
+   "route": "TRELLIS.2 int8 (ComfyUI native), seed 42, trellis-s42, round 2 2026-11-22; sealed to one closed skin (seal-figures.ts)"
   }
  ]
 }

@@ -1,0 +1,18 @@
+{
+ "pair": "wn-bike-lane-haarlemmerstraat",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "one plain dark carriageway from kerb to kerb like the photo; the other paints a wide red cycle lane down the left side that the photo does not have",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "991336f0984224d10ccc518dfef1c09b5e10b913",
+   "after": "438639ba3349e955c12675167bb07182aca08223"
+  }
+ ],
+ "answer": "sheet 1: 1 - one plain dark carriageway from kerb to kerb like the photo; the other paints a wide red cycle lane down the left side that the photo does not have"
+}

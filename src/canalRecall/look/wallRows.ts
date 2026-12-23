@@ -164,6 +164,8 @@ export interface ComplexPart {
   wallRun?: string;
   /** True when the wall colour is measured or explicitly authored (never overwritten; preferred donor). */
   authored: boolean;
+  /** True when a person read this wall off a photo: never overwritten, but no better a donor than any other part. */
+  fixed?: boolean;
   /** True when the part is eligible to participate (not bare/shed/industrial). */
   eligible: boolean;
 }
@@ -222,7 +224,7 @@ export function unifyComplexWalls(parts: readonly ComplexPart[], refLat = 52.37)
     }
     const { wallHex, wallRun } = parts[donor];
     for (const idx of idxs) {
-      if (idx === donor || parts[idx].authored) continue;
+      if (idx === donor || parts[idx].authored || parts[idx].fixed) continue;
       if (parts[idx].wallHex !== wallHex || (wallRun && parts[idx].wallRun !== wallRun)) {
         out.set(parts[idx].id, wallRun ? { wallHex, wallRun } : { wallHex });
       }

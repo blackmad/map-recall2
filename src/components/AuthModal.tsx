@@ -76,7 +76,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
         >
           Continue with Google
         </button>
-        <div className="my-3 text-center text-xs uppercase tracking-wider text-white/50">or</div>
+        <div className="my-3 text-center text-xs text-white/50">or</div>
         <form onSubmit={submit} className="space-y-3">
           <input
             required

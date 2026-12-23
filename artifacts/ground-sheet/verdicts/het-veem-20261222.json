@@ -1,0 +1,18 @@
+{
+ "pair": "het-veem-20261222",
+ "sheet": "artifacts/ground-sheet/landmarks-20261222/blind",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2 has the raised landing with double stairs, railings, door and cellar windows of the photo; 1 has no stairs and its plinth and cellar windows are partly buried by uneven pavement",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop-under",
+   "before": "e4537585b9bbb9e1cfebdc4d16125930cc13df4b",
+   "after": "f6028b9d5f593545d965e762737e9326c8b00f35"
+  }
+ ],
+ "answer": "artifacts/ground-sheet/landmarks-20261222/answer.txt"
+}

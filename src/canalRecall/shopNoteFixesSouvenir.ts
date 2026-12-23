@@ -35,7 +35,6 @@ export const SOUVENIR_FIXES: readonly NoteFix[] = [
   { note: 'souvenir', place: 'SJAAN IN JORDAAN', pand: 'NL.IMBAG.Pand.0363100012173170', row: { template: 'homeShop', word: 'SJAAN IN JORDAAN' }, why: 'FSQ \'Sjaan In De Jordaan\' gifts and wine, 2024-11' },
   { note: 'souvenir', place: 'COLLECT', pand: 'NL.IMBAG.Pand.0363100012175046', row: { template: 'boutique', word: 'COLLECT' }, why: 'FSQ \'Collect The Label\' clothing, 6 m, 2025-04' },
   { note: 'souvenir', place: 'SIGARENMAGAZIJN', pand: 'NL.IMBAG.Pand.0363100012175259', row: { template: 'tobacco', word: 'SIGARENMAGAZIJN' }, why: 'FSQ \'Sigarenmagazijn\' smoke shop' },
-  { note: 'souvenir', place: 'MINI SO', pand: 'NL.IMBAG.Pand.0363100012175463', row: { template: 'homeShop', word: 'MINI SO' }, why: 'Miniso: household and lifestyle goods' },
   { note: 'souvenir', place: 'RACING STORE', pand: 'NL.IMBAG.Pand.0363100012175465', row: { template: 'sportsShop', word: 'RACING STORE' }, why: 'Racing store (F1 merchandise)' },
   { note: 'souvenir', place: 'SCENERY', pand: 'NL.IMBAG.Pand.0363100012175695', row: { template: 'homeShop', word: 'SCENERY' }, why: 'FSQ \'Scenery Shop\' gift store, 2026-08' },
   { note: 'souvenir', place: 'BADJASSENWINKEL', pand: 'NL.IMBAG.Pand.0363100012175720', row: { template: 'boutique', word: 'BADJASSENWINKEL' }, why: 'FSQ \'Badjassenwinkel\' bathrobes, clothing store' },

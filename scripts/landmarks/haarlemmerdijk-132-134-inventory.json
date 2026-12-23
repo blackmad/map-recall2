@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-132-134",
+ "pand": "0363100012176633",
+ "brief": "scripts/landmarks/haarlemmerdijk-132-134-brief.md",
+ "signature": [
+  "h134-strips",
+  "h132-cornice",
+  "awnings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-132",
+   "bearing": 132,
+   "lengthM": 22.4,
+   "centre": [
+    4.885967,
+    52.3835645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 8.7,
+   "centre": [
+    4.885811,
+    52.3835155
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00602",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h134-strips",
+     "kind": "other",
+     "where": "134: two window strips the width of the house in cream tile panels, under a deep white eave",
+     "approxSizeM": [
+      4.3,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00608",
+     "how": "at, longBand"
+    },
+    {
+     "id": "h132-cornice",
+     "kind": "other",
+     "where": "132: tall cream cornice with a loft light over tall windows with cream blinds boxes",
+     "approxSizeM": [
+      4.4,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00608",
+     "how": "entablature"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "blue and white striped awnings over one blue-grey shop front",
+     "approxSizeM": [
+      8.7,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00608",
+     "how": "stripedAwningOn"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,320 @@
+{
+ "schemaVersion": 1,
+ "id": "overtoom-120",
+ "pand": "0363100012089314",
+ "brief": "scripts/landmarks/overtoom-120-brief.md",
+ "signature": [
+  "towers",
+  "terrace",
+  "hotel-name",
+  "coloured-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-159",
+   "bearing": 159,
+   "lengthM": 29,
+   "centre": [
+    4.8746,
+    52.36273
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00020",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "towers",
+     "kind": "other",
+     "where": "two brick towers over the roof line, white framed windows",
+     "approxSizeM": [
+      2.8,
+      20
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_06-59-14_01686",
+     "how": "hotel()"
+    },
+    {
+     "id": "sashes",
+     "kind": "window-shape",
+     "where": "sash windows in twos and threes on two floors",
+     "approxSizeM": [
+      3.05,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "sashes()"
+    },
+    {
+     "id": "small-row",
+     "kind": "window-shape",
+     "where": "ten small square windows under the roof",
+     "approxSizeM": [
+      0.98,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "hotel()"
+    },
+    {
+     "id": "step",
+     "kind": "other",
+     "where": "brick wall steps out above the third floor",
+     "approxSizeM": [
+      21.7,
+      0.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "hotel()"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "grey eave over the terrace, lower between the towers",
+     "approxSizeM": [
+      28,
+      0.33
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "hotel()"
+    },
+    {
+     "id": "terrace",
+     "kind": "other",
+     "where": "terrace over the whole width, brick parapet on a white edge",
+     "approxSizeM": [
+      28,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "hotel()"
+    },
+    {
+     "id": "hotel-name",
+     "kind": "lettering",
+     "where": "HOTEL ABBA in blue on the parapet",
+     "approxSizeM": [
+      4.9,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "storeSign()"
+    },
+    {
+     "id": "ah-name",
+     "kind": "lettering",
+     "where": "Albert Heijn in blue on the shop window",
+     "approxSizeM": [
+      4.2,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "storeSign()"
+    },
+    {
+     "id": "shopfronts",
+     "kind": "other",
+     "where": "oak shopfronts between pale stone piers",
+     "approxSizeM": [
+      24,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "live bays; the bent one at the right drawn straight"
+    },
+    {
+     "id": "coloured-glass",
+     "kind": "other",
+     "where": "two rows of coloured panes over the shop windows",
+     "approxSizeM": [
+      17,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "colouredGlass()"
+    },
+    {
+     "id": "stairs",
+     "kind": "other",
+     "where": "two open stairs under round black awnings",
+     "approxSizeM": [
+      1.2,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "how": "stairs(); depth inferred"
+    },
+    {
+     "id": "gate",
+     "kind": "other",
+     "where": "oak double gate",
+     "approxSizeM": [
+      2.75,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001039_pano_0002_002298",
+     "how": "ground()"
+    },
+    {
+     "id": "hoists",
+     "kind": "other",
+     "where": "four hoisting beams at the roof edge",
+     "approxSizeM": [
+      0.12,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001039_pano_0002_002298",
+     "how": "hotel()"
+    },
+    {
+     "id": "planters",
+     "kind": "other",
+     "where": "flower boxes, trellis, hanging sign, bicycles, tram pole",
+     "approxSizeM": [
+      3,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_07-49-05_00020",
+     "skip": {
+      "reason": "temporary",
+      "note": "plants and loose things"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-159",
+   "bearing": 159,
+   "lengthM": 6.1,
+   "centre": [
+    4.87436,
+    52.36267
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00023",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "old-house",
+     "kind": "other",
+     "where": "house of three bays, white bands, cornice on brackets, dormer with a curved head",
+     "approxSizeM": [
+      6.1,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00023",
+     "how": "oldHouse()"
+    },
+    {
+     "id": "old-balconies",
+     "kind": "other",
+     "where": "two iron balconies on brackets",
+     "approxSizeM": [
+      1.9,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_07-49-05_00023",
+     "how": "ironBalcony()"
+    },
+    {
+     "id": "ornament",
+     "kind": "other",
+     "where": "leaf patterns in the balcony rails, carved keystones",
+     "approxSizeM": [
+      0.4,
+      0.4
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_07-49-05_00023",
+     "skip": {
+      "reason": "too-small",
+      "note": "carving"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-338",
+   "bearing": 338,
+   "lengthM": 5.3,
+   "centre": [
+    4.87443,
+    52.36323
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_08-46-40_00147",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "curved gable with a white edge round a hoisting dormer",
+     "approxSizeM": [
+      4.6,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_00147",
+     "how": "backHouse()"
+    },
+    {
+     "id": "white-foot",
+     "kind": "other",
+     "where": "white ground floor with a roller shutter and a green door",
+     "approxSizeM": [
+      5.3,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_00147",
+     "how": "backHouse()"
+    },
+    {
+     "id": "back-balconies",
+     "kind": "other",
+     "where": "two iron balconies",
+     "approxSizeM": [
+      2,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_08-46-40_00147",
+     "how": "ironBalcony()"
+    },
+    {
+     "id": "board",
+     "kind": "other",
+     "where": "yellow notice, wall lamp, hoisting beam",
+     "approxSizeM": [
+      1,
+      0.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_08-46-40_00147",
+     "skip": {
+      "reason": "too-small",
+      "note": "notice"
+     }
+    }
+   ]
+  }
+ ]
+}

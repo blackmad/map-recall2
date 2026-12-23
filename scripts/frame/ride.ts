@@ -78,14 +78,14 @@ export function changedShare(a: Uint8Array, b: Uint8Array, tolerance = 14): numb
 }
 
 export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null; /** Sky showing below the horizon (holes.ts); null when the view has no sky to mark. */ holes: Holes | null }
-export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; boat: boolean; timeoutMs: number }
+export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; boat: boolean; timeoutMs: number; /** Screen pixels per CSS pixel, when not the device's own here. */ dpr?: number }
 
 export class Ride {
   private readonly errors: string[] = [];
   private constructor(private readonly context: BrowserContext, private readonly page: Page, private readonly o: RideOptions) {}
 
   static async open(browser: Browser, o: RideOptions, first: Pose): Promise<Ride> {
-    const context = await browser.newContext(SCREENS[o.device]);
+    const context = await browser.newContext({ ...SCREENS[o.device], ...(o.dpr ? { deviceScaleFactor: o.dpr } : {}) });
     // Nothing outside the local site: no analytics from test rides, and no wait on a host the network refuses.
     await context.route(u => u.origin !== new URL(o.site.url).origin && /^https?:$/.test(u.protocol), r => r.abort());
     // tsx (esbuild keepNames) wraps the functions sent to the page in a helper the page does not have.
@@ -143,7 +143,7 @@ export class Ride {
       const vm = (window as any).canalRecallGame.vectorMap, w = vm.worldSettled(), tb = vm._threeBuildings, t = vm._inventoryTrees;
       const trees = !!t && (t.busy ? t.busy() : !!(t.enabled && (!t.ready || t.pending?.size || t.queue?.length || t.cellJob || t.cellQueue?.length || t.handoff || t.rebuilds?.pending)));
       vm.host?.triggerRepaint?.();
-      return { pending: [...['ground', 'city', 'buildings', 'far', 'baked'].filter(k => !w[k]), ...vm.pendingWork(), ...(tb?.loadingCount ? [`${tb.loadingCount} building chunks`] : []), ...(trees ? ['trees'] : [])], buildings: tb?.stats?.().buildings ?? null };
+      return { pending: [...['ground', 'city', 'buildings', 'far', 'baked'].filter(k => !w[k]), ...vm.pendingWork(), ...(tb?.loadingCount ? [`${tb.loadingCount} building chunks`] : []), ...(trees ? ['trees'] : []), ...((window as any).__canalPlanting?.busy ? ['planting'] : [])], buildings: tb?.stats?.().buildings ?? null };
     });
     if (this.o.site.traffic().idleMs < 1500) now.pending.push('downloads');
     return now as { pending: string[]; buildings: number | null };

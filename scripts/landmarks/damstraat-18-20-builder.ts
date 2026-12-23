@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
-import {cells, faceWindow, front, pair, windowKinds} from './canal-monument-row-kit';
+import {cells, faceWindow, front, line, pair, windowKinds} from './canal-monument-row-kit';
 import {gableFace, type V2} from './canal-gables';
 import {cantedBayOn} from './canted-bay-kit';
 import {archBand, at, fan, ironRail, joinRow, lightRow, quayRow, raiseRow, ribbon, shopBay, shopFrame, type RowSource} from './quay-row-kit';
@@ -15,13 +15,19 @@ import source from './damstraat-18-20-footprints.json';
  *  - 20: red brick, a white timber oriel under an iron balcony, tall curved windows at the corner of the alley (drawn flat), clipped gable with a
  *    round window, yellow stained glass over a red-brown shop front;
  *  - 18: purple-red brick with white blocks, wide windows under hanging brick arches, a gable with stepped shoulders.
+ *  - 20's side on the alley (Pieter Jacobszdwarsstraat; recording_2025-06-16_06-42-40_02264 and b_20250108_1349_Track25_Sphere_00021): red brick at the
+ *    corner, dark brown brick behind it, one column of windows every 3.8 m, and the shop front running 4 m round the corner. The last column
+ *    towards the court is out of sight and repeats the others.
  * Rear walls are inferred (no panorama reaches the courts).
  */
-const C = {b20: 'red', b18: 'pink', sand: 'sandstone', oak: 'gold', stained: 'ochre', doors: 'green', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
+const C = {b20: 'red', b18: 'pink', sand: 'sandstone', oak: 'gold', stained: 'ochre', doors: 'green', white: 'stone', hard: 'concrete', frame: 'frame', dark: 'dark', brown: 'greyBrick', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
 const {SASH, DOOR} = windowKinds(C.frame, C.dark), {SASH: SASHD} = windowKinds(C.dark, C.dark);
 
 export function buildDamstraat1820(_w: number, _d: number, b: BuildingTools) {
   const raw = source as unknown as RowSource, q = quayRow(raw, [7.503, -6.755], [-0.046, -10.775]), {L0, rings} = q; joinRow(q, rings, [0, 1]);
+  // the alley wall bends 7 cm at a third of its length: one straight wall here, the brown brick 6 cm behind the red of the corner
+  const corner = rings[0].find(p => Math.hypot(p[0] - 7.503, p[1] + 6.755) < 0.05)! as [number, number], back: [number, number] = [-1.85, 11.22], alley = line(back, corner), cut = [0, 1].map(k => Math.round((back[k] + alley.U[k] * 15.9) * 1000) / 1000) as [number, number], cutIn = [0, 1].map(k => Math.round((cut[k] - alley.N[k] * 0.06) * 1000) / 1000) as [number, number];
+  rings[0] = rings[0].flatMap(p => p === corner ? [cutIn, cut, p] : Math.hypot(p[0] - 1.29, p[1] - 5.23) < 0.05 || Math.hypot(p[0] - 5.43, p[1] + 2.88) < 0.1 ? [] : [p]);
 
   // ---- 20: the oriel
   const H20 = q.house(rings[0], 0, 4.45), a20 = 2.78;
@@ -38,6 +44,15 @@ export function buildDamstraat1820(_w: number, _d: number, b: BuildingTools) {
     for (const pts of [[[1.38, 14.95], [2.26, 16.07]], [[2.26, 16.07], [3.32, 16.07]], [[3.32, 16.07], [4.22, 14.95]]] as V2[][]) ribbon(t, F, pts, 0.12, 0.5, C.white, -0.36); for (const s of [1.78, 3.8]) { slab(t, F.f, s, 14.3, 0.26, 0.6, 0.05, C.dark, 0.05); archBand(t, F, s, 14.9, 0.32, 0.14, C.sand, 0.09, 0.1, 0.05); }
   });
 
+  // ---- 20's side on the alley
+  const LA = line(back, cutIn), LC = line(cut, corner), up: [number, number][] = [[8.46, 10.4], [11.42, 13.2]], cols = [2.75, 6.5, 10.3, 14.15];
+  const trim = (t: BuildingTools, F: Parameters<typeof shopFrame>[1], ss: number[], brick: Col) => { for (const s of ss) { for (const [y0, y1] of up) { slab(t, F.f, s, y0 - 0.12, 1.2, 0.12, 0.13, C.iron, 0); archBand(t, F, s, y1 + 0.02, 1.1, 0.16, brick, 0.24, 0.05); } slab(t, F.f, s, 5.36, 2.5, 0.12, 0.13, C.iron, 0); slab(t, F.f, s, 7.56, 2.5, 0.12, 0.09, C.white, 0); } longBand(t, F, 0, F.len, 13.56, 13.86, 0.14, C.white); };
+  const wide = (s: number) => [at(s - 0.87, 0.5, [5.5, 7.54], SASH(1, 2)), at(s, 1.12, [5.5, 7.54], SASH(2, 2)), at(s + 0.87, 0.5, [5.5, 7.54], SASH(1, 2))];
+  const sideWall = front('n118', LA, [[99, C.brown]], [...cols.flatMap(s => [...wide(s), ...up.map(y => at(s, 1.0, y, SASH(1, 2)))]), at(14.15, 2.2, [3.35, 4.5], SASH(3, 1)), at(10.4, 2.1, [0.12, 4.4], DOOR(2.9)), at(6.5, 1.1, [0.12, 2.9], DOOR(2.2)), at(2.75, 1.6, [1.3, 3.2], SASH(2, 2))], (t, F) => trim(t, F, cols, C.brown));
+  const sideShop = front('n118', LC, [[4.75, C.oak], [99, C.b20]], [...wide(1.9), ...up.map(y => at(1.9, 1.0, y, SASH(1, 2))), at(1.35, 2.0, [0.5, 2.6], SASH(2, 1)), at(3.3, 1.2, [0.5, 2.6], SASH(1, 1))], (t, F) => {
+    trim(t, F, [1.9], C.b20); shopFrame(t, F, [2.64, 3.0, 3.12], [[0.14, 0.26], [2.53, 0.2]], {pier: C.oak, fascia: C.oak, cornice: C.oak}, {proj: 0.4, x1: F.len - 0.02}); lightRow(t, F, 0.35, 2.45, 3.3, 4.2, 3, {frame: C.oak, light: C.stained}); lightRow(t, F, 2.75, 4.05, 3.3, 4.2, 1, {frame: C.oak, light: C.stained}); longBand(t, F, 0, F.len - 0.02, 4.35, 4.75, 0.06, C.hard);
+  });
+
   // ---- 18: hanging arches
   const H18 = q.house(rings[1], 4.45, 8.55), a18 = 2.02, b18 = [0.7, 2.02, 3.34];
   const f18 = front('n28', H18.L, [[4.78, C.iron], [99, C.b18]], [at(0.92, 0.62, [4.95, 6.95], SASHD(1, 2)), at(2.02, 1.4, [4.95, 6.95], SASH(2, 2)), at(3.12, 0.62, [4.95, 6.95], SASHD(1, 2)), at(0.96, 0.62, [7.92, 9.85], SASH(1, 2)), at(2.05, 1.38, [7.92, 9.85], SASH(2, 2)), at(3.14, 0.62, [7.92, 9.85], SASH(1, 2)), ...[0.66, 0.84, 0.66].map((w, i) => at(b18[i], w, [11.12, i === 1 ? 13.0 : 12.8], SASH(1, 2), {head: {spring: (i === 1 ? 13.0 : 12.8) - 0.32, segmental: true}})), shopBay(0.35, 3.75, [0.12, 3.35], [3.95, 4.55])], (t, F) => {
@@ -51,6 +66,6 @@ export function buildDamstraat1820(_w: number, _d: number, b: BuildingTools) {
     drawHoistBeam(t, F, a18 + 0.12, 16.02, {c: C.iron, reach: 1.7, out: 0.06});
   });
 
-  raiseRow(b, raw, q, rings, {0: {depth: 9, eaves: 13.9, ridge: 15.6, run: 3.5}, 1: {depth: 9, eaves: 14.3, ridge: 15.9, run: 3.5}},
-    {walls: [C.b20, C.b18], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.oak]}, [f20, f18], [L0]);
+  raiseRow(b, raw, q, rings, {0: {depth: 8.1, eaves: 13.9, ridge: 15.6, run: 3.5}, 1: {depth: 9, eaves: 14.3, ridge: 15.9, run: 3.5}},
+    {walls: [C.b20, C.b18], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.oak]}, [f20, sideWall, sideShop, f18], [L0, LA, LC]);
 }

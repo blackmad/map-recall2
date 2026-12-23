@@ -3,7 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell} from './worship-shell';
 import {wallsOf} from './worship-walls';
 import type {Wall} from './worship-walls';
-import {archBand, archSlab, frameOf, poly, put, setSink, slab} from './nearbar-kit';
+import {archBand, archSlab, frameOf, letters, poly, put, setSink, slab} from './nearbar-kit';
 import type {Frame} from './nearbar-kit';
 import source from './artis-aquarium-footprints.json';
 
@@ -19,17 +19,6 @@ import source from './artis-aquarium-footprints.json';
  * Axes: u runs along the front to the viewer's right, symmetry axis at u = -5.3 m. The rounded east (dome) and west ends and the garden
  * side have no street photograph and stay plain shell (inferred).
  */
-const GL: Record<string, string[]> = {
-  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
-  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
-  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
-  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
-  M: ['10001', '11011', '10101', '10101', '10001', '10001', '10001'],
-  G: ['01110', '10001', '10000', '10111', '10001', '10001', '01111'],
-};
 
 export function buildArtisAquarium(_w: number, _d: number, bld: BuildingTools & {mark?: (n: string) => void}) {
   const b = bld;
@@ -160,21 +149,7 @@ export function buildArtisAquarium(_w: number, _d: number, bld: BuildingTools & 
     slab(b, f, cc, eY + 1.1, 16.8, 0.5, DEP + 1.05, 'white');               // cornice, 0.8 m beyond the platform front (DEP + 0.25) as in the photos
     slab(b, f, cc, eY + 1.6, 17.0, 0.18, DEP + 1.15, 'stone');
     // gilded lettering on the frieze
-    const text = 'NATURA ARTIS MAGISTRA', px = 0.055, pitch = 6 * px;
-    let u = cc - (text.length * pitch) / 2;
-    for (const ch of text) {
-      const rows = GL[ch];
-      if (rows) for (let j = 0; j < 7; j++) {
-        let k = 0; const row = rows[j];
-        while (k < 5) {
-          if (row[k] !== '1') { k++; continue; }
-          let e = k; while (e < 5 && row[e] === '1') e++;
-          slab(b, f, u + (k + e) / 2 * px, eY + 0.4 + (6 - j) * px, (e - k) * px, px, 0.05, 'gold', DEP + 0.28);
-          k = e;
-        }
-      }
-      u += pitch;
-    }
+    letters(b, f, 'NATURA ARTIS MAGISTRA', cc, eY + 0.4, DEP + 0.3, 0.055, 0.05, 'gold');
     // pediment: roof prism with the three-quarter tympanum, raking cornices
     const PY = eY + 1.78, rise = 16.8 - PY - 0.1, hb = 8.1;
     poly(b, f, cc, PY, [[-hb, 0], [hb, 0], [0, rise]], DEP + 0.4, 'slate');

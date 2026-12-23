@@ -1,0 +1,480 @@
+{
+ "id": "haarlemmerstraat-165",
+ "countedBy": "builder, 2026-12-22, from Gemeente Amsterdam panoramas recording_2025-06-16_03-46-32_02142, recording_2025-06-16_03-46-32_00331 and recording_2025-06-16_03-46-32_00325 (2025-06-16); not a blind count",
+ "facades": [
+  {
+   "name": "Haarlemmerstraat (flats)",
+   "bearing": 44,
+   "photo": "recording_2025-06-16_03-46-32_02142, rectified (w01-44)",
+   "heightM": [
+    4.4,
+    14.0
+   ],
+   "alongM": [
+    0,
+    27.3
+   ],
+   "rows": [
+    12,
+    12,
+    12
+   ],
+   "columns": 12,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-16_03-46-32_02142: in each of the four houses a wide corner window, then a pair of sashes",
+     "openings": [
+      {
+       "kind": "corner window",
+       "w": 2.4
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "sash",
+       "w": 1.04
+      },
+      {
+       "kind": "corner window",
+       "w": 2.62
+      },
+      {
+       "kind": "sash",
+       "w": 1.08
+      },
+      {
+       "kind": "sash",
+       "w": 1.04
+      },
+      {
+       "kind": "corner window",
+       "w": 2.55
+      },
+      {
+       "kind": "sash",
+       "w": 1.0
+      },
+      {
+       "kind": "sash",
+       "w": 0.98
+      },
+      {
+       "kind": "corner window",
+       "w": 2.95
+      },
+      {
+       "kind": "sash",
+       "w": 0.8
+      },
+      {
+       "kind": "sash",
+       "w": 0.94
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-16_03-46-32_02142: in each of the four houses a wide corner window, then a pair of sashes",
+     "openings": [
+      {
+       "kind": "corner window",
+       "w": 2.4
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "sash",
+       "w": 1.04
+      },
+      {
+       "kind": "corner window",
+       "w": 2.62
+      },
+      {
+       "kind": "sash",
+       "w": 1.08
+      },
+      {
+       "kind": "sash",
+       "w": 1.04
+      },
+      {
+       "kind": "corner window",
+       "w": 2.55
+      },
+      {
+       "kind": "sash",
+       "w": 1.0
+      },
+      {
+       "kind": "sash",
+       "w": 0.98
+      },
+      {
+       "kind": "corner window",
+       "w": 2.95
+      },
+      {
+       "kind": "sash",
+       "w": 0.8
+      },
+      {
+       "kind": "sash",
+       "w": 0.94
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-16_03-46-32_02142: in each of the four houses a wide corner window, then a pair of sashes",
+     "openings": [
+      {
+       "kind": "corner window",
+       "w": 2.4
+      },
+      {
+       "kind": "sash",
+       "w": 1.1
+      },
+      {
+       "kind": "sash",
+       "w": 1.04
+      },
+      {
+       "kind": "corner window",
+       "w": 2.62
+      },
+      {
+       "kind": "sash",
+       "w": 1.08
+      },
+      {
+       "kind": "sash",
+       "w": 1.04
+      },
+      {
+       "kind": "corner window",
+       "w": 2.55
+      },
+      {
+       "kind": "sash",
+       "w": 1.0
+      },
+      {
+       "kind": "sash",
+       "w": 0.98
+      },
+      {
+       "kind": "corner window",
+       "w": 2.95
+      },
+      {
+       "kind": "sash",
+       "w": 0.8
+      },
+      {
+       "kind": "sash",
+       "w": 0.94
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "Four houses under one flat eave. The row of small attic lights (eleven) over it is left out of the count, and so are the glazed stairs and the end wall round the corner."
+  },
+  {
+   "name": "Korte Prinsengracht (gables)",
+   "bearing": 300,
+   "photo": "recording_2025-06-16_03-46-32_00331, rectified (w02-300)",
+   "heightM": [
+    5.0,
+    13.6
+   ],
+   "rows": [
+    20,
+    20,
+    20
+   ],
+   "columns": 20,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-16_03-46-32_00331 and recording_2025-06-16_03-46-32_00325: two windows on each of five gables, the glass doors behind each balcony between them, then the bell gable's two sashes and the neck gable's narrow, wide, narrow",
+     "openings": [
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.12
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.06
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "narrow sash",
+       "w": 0.66
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "narrow sash",
+       "w": 0.66
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-16_03-46-32_00331 and recording_2025-06-16_03-46-32_00325: two windows on each of five gables, the glass doors behind each balcony between them, then the bell gable's two sashes and the neck gable's narrow, wide, narrow",
+     "openings": [
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.12
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.06
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "narrow sash",
+       "w": 0.66
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "narrow sash",
+       "w": 0.66
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-16_03-46-32_00331 and recording_2025-06-16_03-46-32_00325: two windows on each of five gables, the glass doors behind each balcony between them, then the bell gable's two sashes and the neck gable's narrow, wide, narrow",
+     "openings": [
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.08
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.12
+      },
+      {
+       "kind": "window",
+       "w": 1.62
+      },
+      {
+       "kind": "window",
+       "w": 1.64
+      },
+      {
+       "kind": "balcony doors",
+       "w": 2.06
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "narrow sash",
+       "w": 0.66
+      },
+      {
+       "kind": "sash",
+       "w": 1.42
+      },
+      {
+       "kind": "narrow sash",
+       "w": 0.66
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "The five gable tops and the two old-style ones stand above this window of the wall."
+  }
+ ]
+}
