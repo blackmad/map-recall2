@@ -8,6 +8,8 @@
   health centre and an open passage under a glazed link that stands a metre back.
 - **A shop's room stopped floating in its porch.** One shared room behind all windows also spanned entrances that stand more than a metre back, so
   its goods hung in the porch. `roomsOfSlots` leaves such entrances out of the span, for every shop in the city.
+- **An empty shop took its neighbour's goods.** A unit without a word counted as the building's own business, so an empty front beside a bakery drew the
+  bakery again. A unit of type `vacant` never does now: it shows an empty room and TE HUUR.
 - **Blank wall count.** The lining behind a live shopfront counted as a blank wall. `findBlankWalls` skips a wall that is mostly such lining.
 - Inferred: the court side of the HEMA; windows behind trees on the car park side of the Bos en Lommerweg, the inside of the passage. Shops as lettered in
   June 2025.
