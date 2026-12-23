@@ -1,0 +1,18 @@
+{
+ "pair": "wn-loading-ground-centraal",
+ "sheet": "/tmp/vh/lg-key",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "water covers the waterfront road and land is torn at upper left in panel 1",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "c82381d76ec6262d7760c0c4927506b62ecbcda5",
+   "after": "e353230fa3f9d8054fbcf33e59f5f1dfff9dabbf"
+  }
+ ],
+ "answer": "/tmp/vh/lg-key/answer.txt"
+}

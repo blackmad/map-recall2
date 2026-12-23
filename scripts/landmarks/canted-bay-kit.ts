@@ -10,7 +10,8 @@ import {cantedBayFacets, cantedBayOutline, facetOpening, offsetOutline, type Bay
  * and bands follow the facets, so a side facet's glazing is cut to its real width and turned with it.
  */
 export interface BayWindowRow {y0: number; y1: number; cols: number; rows: number; rowWeights?: number[]; margin?: number; sideCols?: number; /** Frame width (timberWindow `fw`). */ fw?: number;
-  /** How far the window stands proud of its facet (timberWindow `out`, default 0): 0.02 keeps the frame front 6 cm clear of the facet, out of audit:glb's 2-3 cm z-fight band. */ out?: number}
+  /** How far the window stands proud of its facet (timberWindow `out`, default 0): 0.02 keeps the frame front 6 cm clear of the facet, out of audit:glb's 2-3 cm z-fight band. */ out?: number;
+  /** Set the window in a hole through its facet, the glass this far behind it (m). Give it to every row of a bay or to none. */ inset?: number}
 export interface CantedBayDraw {
   plan: CantedBayPlan;
   /** Body (bay wall) from y0 to y1. */
@@ -68,7 +69,24 @@ export function planCorbel(b: BuildingTools, F: Frame, outline: TO[], y0: number
 export function cantedBayOn(b: BuildingTools, F: Frame, o: CantedBayDraw) {
   const C = o.colours, P = o.plan, [y0, y1] = o.body;
   const facets = cantedBayFacets(P);
-  planPrism(b, F, cantedBayOutline(P), y0, y1 - y0, C.wall);
+  const cut = (o.windows ?? []).filter(r => r.inset !== undefined), tail = 0.08; // timberWindow's glass front stands 8 cm out
+  if (!cut.length) planPrism(b, F, cantedBayOutline(P), y0, y1 - y0, C.wall);
+  else {
+    const ring = cantedBayOutline(P), cap = (y: number, up: boolean) => { const g = new T.ShapeGeometry(new T.Shape(ring.map(([t, q]) => new T.Vector2(t, q)))).rotateX(up ? -Math.PI / 2 : Math.PI / 2); if (up) g.scale(1, 1, -1); const k = g.index!; if (up) for (let i = 0; i < k.count; i += 3) { const v = k.getX(i + 1); k.setX(i + 1, k.getX(i + 2)); k.setX(i + 2, v); } g.computeVertexNormals(); put(b, F, g, 0, y, 0, C.wall); };
+    cap(y1, true); cap(y0, false);
+    for (const f of facets) {
+      const ff = facetFrame(F, f), holes = cut.map(r => ({w: facetOpening(f, r.margin ?? 0.12), r})).filter(h => h.w >= 0.2);
+      const corners = (w: number, r: BayWindowRow) => [[f.width / 2 - w / 2, r.y0], [f.width / 2 + w / 2, r.y0], [f.width / 2 + w / 2, r.y1], [f.width / 2 - w / 2, r.y1]] as TO[];
+      const face = new T.Shape([[0, y0], [f.width, y0], [f.width, y1], [0, y1]].map(p => new T.Vector2(p[0], p[1])));
+      face.holes = holes.map(h => new T.Path(corners(h.w, h.r).map(p => new T.Vector2(p[0], p[1]))));
+      put(b, ff, new T.ShapeGeometry(face), 0, 0, 0, C.wall);
+      for (const h of holes) {
+        const c = corners(h.w, h.r), z = -(h.r.inset! + tail), v: number[] = [];
+        c.forEach((p, i) => { const q = c[(i + 1) % 4]; v.push(q[0], q[1], 0, q[0], q[1], z, p[0], p[1], z, q[0], q[1], 0, p[0], p[1], z, p[0], p[1], 0); });
+        const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); put(b, ff, g, 0, 0, 0, C.wall);
+      }
+    }
+  }
   for (const band of o.bands ?? []) planPrism(b, F, offsetOutline(P, band.d), band.y, band.h, band.colour ?? C.trim);
   if (o.corbel) planCorbel(b, F, offsetOutline(P, 0.04), o.corbel.y0, y0, o.corbel.foot ?? 0.3, o.corbel.colour ?? C.trim);
   for (const f of facets) {
@@ -77,7 +95,7 @@ export function cantedBayOn(b: BuildingTools, F: Frame, o: CantedBayDraw) {
       const w = facetOpening(f, r.margin ?? 0.12);
       if (w < 0.2) continue;
       const cols = f.index === 1 ? r.cols : (r.sideCols ?? Math.max(1, r.cols - 1));
-      timberWindow(b, ff, f.width / 2, r.y0, w, r.y1 - r.y0, {cols, rows: r.rows, frame: C.frame, glass: C.glass, sill: null, ...(r.rowWeights ? {rowWeights: r.rowWeights} : {}), ...(r.fw !== undefined ? {fw: r.fw} : {}), ...(r.out !== undefined ? {out: r.out} : {})});
+      timberWindow(b, ff, f.width / 2, r.y0, w, r.y1 - r.y0, {cols, rows: r.rows, frame: C.frame, glass: C.glass, sill: null, ...(r.rowWeights ? {rowWeights: r.rowWeights} : {}), ...(r.fw !== undefined ? {fw: r.fw} : {}), ...(r.inset !== undefined ? {out: -(r.inset + tail)} : r.out !== undefined ? {out: r.out} : {})});
     }
   }
   // colonnettes: round shafts on the outline's corners

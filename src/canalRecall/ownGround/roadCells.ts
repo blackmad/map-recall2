@@ -71,6 +71,8 @@ export interface RoadSurface {
   h: number;
   /** Rings, outer first, then holes. */
   r: EncodedLine[];
+  /** Drawn at road level with no kerb though its class is a pavement-level one: a grass verge without a footway, a driveway through it (roadVerges.ts). */
+  f?: 1;
 }
 
 export interface RoadCell {

@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {openTopPrism} from './house-geometry';
 import {facePoly} from './worship-kit';
-import {poly, slab, disc, type Frame} from './nearbar-kit';
+import {disc, letters, poly, slab, type Frame} from './nearbar-kit';
 
 /**
  * Lloyd Hotel, Oostelijke Handelskade 34 (Evert Breman, 1918-21, for the Koninklijke Hollandsche Lloyd): five-storey brick block
@@ -29,16 +29,6 @@ const EAVE = 15.2, TOP = 22.5, PL = 2.2;
 const BN = -6.6, BS = 11.6, BT = -1.5, BU = 6.5;          // core north/south walls and the edges of the flat top
 const A0 = -25.1, A1 = 30.7;
 
-const GLY: Record<string, string[]> = {
-  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
-  Y: ['10001', '10001', '01010', '00100', '00100', '00100', '00100'],
-  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  ':': ['00000', '00100', '00100', '00000', '00100', '00100', '00000'],
-};
 
 export function buildLloydHotel(_w: number, _d: number, b: BuildingTools & {mark?: (n: string) => void}) {
   const lput = (g: T.BufferGeometry, colour: string, a: number, y: number, bb: number, rot = 0) => {
@@ -137,22 +127,7 @@ export function buildLloydHotel(_w: number, _d: number, b: BuildingTools & {mark
     slab(b, f, t, y + h * 0.62, w - 0.24, 0.07, 0.06, 'white', 0.12);
     if (panel) slab(b, f, t, y - 0.95, w + 0.2, 0.85, 0.06, 'greyBrick', 0);
   };
-  const word = (f: Frame, text: string, t: number, y: number, px: number, out: number, colour: string) => {
-    const total = ([...text].length * 6 - 1) * px; let u = t - total / 2;
-    for (const ch of text) {
-      const rows = GLY[ch];
-      if (rows) for (let j = 0; j < 7; j++) {
-        const row = rows[j]; let k = 0;
-        while (k < 5) {
-          if (row[k] !== '1') { k++; continue; }
-          let e = k; while (e < 5 && row[e] === '1') e++;
-          slab(b, f, u + (k + e) / 2 * px, y + (6 - j) * px, (e - k) * px, px, 0.05, colour, out);
-          k = e;
-        }
-      }
-      u += 6 * px;
-    }
-  };
+  const word = (f: Frame, text: string, t: number, y: number, px: number, out: number, colour: string) => letters(b, f, text, t, y, out, px, 0.05, colour);
   const ROWS = [2.6, 5.4, 8.2, 11.0, 13.3];     // sills of the five storeys
   const RH = [2.0, 2.0, 2.0, 2.0, 1.6];
   const basement = (f: Frame, ts: number[]) => { for (const t of ts) { slab(b, f, t, 0.35, 1.0, 1.1, 0.08, 'white', 0); slab(b, f, t, 0.5, 0.78, 0.8, 0.04, 'dark', 0.08); } };

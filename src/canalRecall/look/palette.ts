@@ -695,7 +695,7 @@ export const STREET_GROUND = {
   // (user 2026-10-14, Houtmankade). Brick-brown, less saturated; herringbone in mixed tones (ownGround/streetTextures.ts).
   klinker: { base: [122, 90, 80] as RGB, joint: '#4b3d38' },
   pavement: { base: [174, 162, 152] as RGB, joint: '#7f756b' },
-  kerb: '#cfcac0',
+  kerb: '#b3b1aa',
   paint: '#f2f0ea',
   rail: '#6c6e72',
   bollard: '#5a2a26',

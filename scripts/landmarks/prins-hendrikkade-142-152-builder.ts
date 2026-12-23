@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import {frontFlightSteps, stoop, stoopFront} from './canal-front-kit';
 import type {Frame} from './nearbar-kit';
 import source from './prins-hendrikkade-142-152-footprints.json';
@@ -73,14 +73,6 @@ const DOOR = (back: Col = C.dark, transom?: number, cols = 1): OpenOpts =>
 const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => cols.map(s => ({s, w, y, o})));
 /** A round-ish head: a segmental arch springing `rise` under the opening's top (kept under half the width). */
 const arched = (w: Win, rise: number): Win => ({...w, head: {spring: w.y[1] - Math.min(rise, w.w / 2 - 0.05), segmental: true}});
-/**
- * #144's first column stands on the cut houseShells makes in its front at s 51.50 (the wall pieces are not one plane for
- * the openings gate there): the window as its two lights either side of the cut, the cut reading as the middle post.
- */
-const pair = (w: Win, at = 51.5): Win[] => [
-  {...w, s: (w.s - w.w / 2 + at - 0.08) / 2, w: at - 0.08 - (w.s - w.w / 2), no: true},
-  {...w, s: (at + 0.08 + w.s + w.w / 2) / 2, w: w.s + w.w / 2 - at - 0.08, no: true},
-] as Win[];
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
 
 /** A light on a gable, dormer or entablature solid: frame bars round a dark pane, `mull` mullions. */
@@ -136,6 +128,8 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
   const N: P2 = [-U[1], U[0]];
   const street = {a: A, n: N};
   const rings = raw0.nativeRings.map(r => onStreet(r, A, N));
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat = (s0: number, s1: number, y: number) => ({across: true, acrossOnFront: true, steps: [gableSeat([A[0] + U[0] * (s0 - 0.3), A[1] + U[1] * (s0 - 0.3)], [A[0] + U[0] * (s1 + 0.3), A[1] + U[1] * (s1 + 0.3)], y)]});
   const roofs = houseShells(feet, raw0.surfacePand, rings, street, {
     0: {depth: 15, eaves: 13.85, ridge: 16.6, rear: 8.0},
     1: {depth: 15, eaves: 14.45, ridge: 15.3, run: 1.2, rear: 7.7},
@@ -143,9 +137,9 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
     3: {depth: 21, eaves: 13.3, ridge: 13.6, run: 0.4, rear: 9.0},
     4: {depth: 15, eaves: 15.0, ridge: 16.7, rear: 11.0},
     5: {depth: 21, eaves: 13.9, ridge: 15.3, rear: 12.5},
-    6: {depth: 20, eaves: 14.0, ridge: 18.4, across: true, rear: 5.0},
+    6: {depth: 20, eaves: 14.25, ridge: 17.9, rear: 5.0, ...seat(37.69, 43.99, 14.2)},
     7: {depth: 21, eaves: 16.6, ridge: 18.5, rear: 12.0},
-    8: {depth: 21, eaves: 14.95, ridge: 18.9, run: 2.5, rear: 14.0},
+    8: {depth: 21, eaves: 14.95, ridge: 18.4, rear: 14.0, ...seat(50.27, 56.52, 14.8)},
     9: {depth: 27, eaves: 18.1, ridge: 20.4, rear: 6.0},
     10: {depth: 24, eaves: 22.2, ridge: 22.4, run: 0.4, rear: 16.5},
   });
@@ -169,7 +163,7 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
     a: A,
     b: B,
     n: N,
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // #152: white stucco pui with three round-arched openings, brown brick above, three bays on three storeys
         s: [6.89, 12.57],
@@ -267,16 +261,14 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
         s: [50.27, 56.52],
         bands: [[99, C.black]],
         wins: [
-          ...pair({s: 51.32, w: 1.36, y: [2.1, 5.9], o: {...SASH(1, 2), bars: [2.55]}}), // top 0.3 m short: the openings gate reads the full height past the cut's silhouette
+          {s: 51.32, w: 1.36, y: [2.1, 6.2], o: {...SASH(2, 2), bars: [2.55]}},
           {s: 53.28, w: 1.36, y: [2.1, 6.2], o: {...SASH(2, 2), bars: [2.55]}},
-          ...pair({s: 51.32, w: 1.1, y: [0.1, 0.95], o: SASH(1, 1)}),
+          {s: 51.32, w: 1.1, y: [0.1, 0.95], o: SASH(2, 1)},
           {s: 53.28, w: 1.1, y: [0.1, 0.95], o: SASH(2, 1)},
           {s: 55.23, w: 1.13, y: [1.25, 4.05], o: DOOR(C.dark)},
           {s: 55.23, w: 1.13, y: [4.25, 6.2], o: SASH(2, 2)},
-          ...[[7.2, 9.45], [10.1, 12.2]].flatMap(y => pair({s: 51.32, w: 1.36, y: y as [number, number], o: SASH(1, 3)})),
-          ...cells([53.28, 55.23], 1.36, [[7.2, 9.45], [10.1, 12.2]], SASH(2, 3)),
-          ...pair({s: 51.32, w: 1.36, y: [12.95, 14.3], o: SASH(1, 2)}),
-          ...cells([53.28, 55.23], 1.36, [[12.95, 14.3]], SASH(2, 2)),
+          ...cells([51.32, 53.28, 55.23], 1.36, [[7.2, 9.45], [10.1, 12.2]], SASH(2, 3)),
+          ...cells([51.32, 53.28, 55.23], 1.36, [[12.95, 14.3]], SASH(2, 2)),
         ],
       },
       { // #143: sandstone front over a grey basement, the empire door up the stoop, three bays on four storeys, attic lights
@@ -345,17 +337,15 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
       }
       // the stone landing with its steps straight out, no railing (04079)
       plainSteps(t, F.f, 36.66, 1.5, 1.15, 0.4, 3, C.plinth);
-      // #146: the lintels of the middle column, the octagonal windows, the bell gable (neck gable stand-in, brick-coped
-      // segmental top), its light and the hoist beam; the stoop
+      // #146: the lintels of the middle column, the octagonal windows, the brick-coped bell gable, its light and the hoist beam; the stoop
       for (const y of [8.95, 11.65]) slab(t, F.f, 40.75, y, 1.55, 0.35, 0.06, C.stone, 0);
       for (const s of [38.71, 42.75]) {
         poly(t, F.f, s, 13.1, octagon(0.6), 0.06, C.frame, 0);
         poly(t, F.f, s, 13.1, octagon(0.5), 0.12, C.dark, 0);
       }
-      neckGable(t, F.f, {x0: 37.72, x1: 43.96, axis: 40.75, neckHalf: 1.0, shoulderY: 14.0, clawTopY: 17.1, corniceY: 18.0, corniceH: 0.12,
-        corniceHalf: 1.12, apexY: 18.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.black, trim: C.black});
-      gableLight(t, F, 40.75, 0.85, 14.95, 16.1, 0, 1);
-      slab(t, F.f, 40.75, 17.2, 0.18, 0.18, 0.7, C.dark, 0);
+      bellGable(t, F.f, {x0: 37.71, x1: 43.97, axis: 40.85, neckHalf: 0.94, shoulderY: 14.25, clawTopY: 17.6, corniceY: 17.95, corniceH: 0.14, corniceHalf: 1.08, apexY: 18.65, thick: 0.45},
+        {flush: true, brick: C.black, stone: C.black, frame: C.frame, footY: 14.2, band: 0.15, headIn: 0.14, feet: {kind: 'scroll', r: 0.16}, lights: [{s: 40.85, w: 0.85, y: [14.95, 16.1], cols: 2, sill: C.frame}]});
+      drawHoistBeam(t, F, 40.85, 17.2, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // the railed landing, its flight down east along the front over the basement light well (04079)
       stoop(t, F.f, {t0: 38.1, t1: 39.45, top: 0.95, depth: 1.0, flights: [{t: 39.45, dir: 1, n: 3}], stone: C.plinth, rail: C.roof});
       // #145: the empire door case, the string course, the white entablature
@@ -366,15 +356,14 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
       longBand(t, F, 43.99, 50.27, 15.95, 16.6, 0.4, C.stone);
       // the railed landing, its flight down west along the front (04076)
       stoop(t, F.f, {t0: 48.45, t1: 49.85, top: 1.2, depth: 1.1, flights: [{t: 48.45, dir: -1, n: 4}], stone: C.plinth, rail: C.roof});
-      // #144: the white door case, the stoop, the carved neck gable with white wing pieces, the neck light, the vases
+      // #144: the white door case, the stoop, the scrolled neck gable with its light
       for (const s of [54.3, 56.15]) slab(t, F.f, s, 1.2, 0.3, 5.4, 0.15, C.stone, 0);
       slab(t, F.f, 55.23, 6.55, 2.2, 0.2, 0.25, C.stone, 0);
       // the hotel's landing, its red-carpeted flight down west along the front, rails (04076)
       stoop(t, F.f, {t0: 54.55, t1: 55.75, top: 1.2, depth: 1.1, flights: [{t: 54.55, dir: -1, n: 4}], stone: C.plinth, rail: C.roof});
-      neckGable(t, F.f, {x0: 50.3, x1: 56.49, axis: 53.28, neckHalf: 1.55, shoulderY: 14.95, clawTopY: 16.9, corniceY: 19.05, corniceH: 0.15,
-        corniceHalf: 1.75, apexY: 19.95, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.stone, trim: C.stone, neck: C.black});
-      gableLight(t, F, 53.28, 1.27, 15.05, 16.3, 0, 1);
-      for (const s of [50.75, 55.8]) slab(t, F.f, s, 15.5, 0.3, 0.9, 0.3, C.stone, 0);
+      scrollNeckGable(t, F.f, {x0: 50.29, x1: 56.5, axis: 53.4, neckHalf: 1.2, shoulderY: 14.95, clawTopY: 18.1, corniceY: 18.75, corniceH: 0.28, corniceHalf: 1.5, apexY: 19.85, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.black, stone: C.stone, frame: C.frame, footY: 14.8, scroll: 0.36, wingTop: 0.26, crownHalf: 1.1, shell: true, lights: [{s: 53.4, w: 1.27, y: [15.0, 16.3], cols: 2, sill: C.stone}]});
+      drawHoistBeam(t, F, 53.4, 18.0, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // #143: the stoop, the four carved consoles, the attic sill and the straight cornice
       // the landing before the empire door, its flight down west along the front, rails (04073, under scaffolding)
       stoop(t, F.f, {t0: 57.1, t1: 58.45, top: 1.45, depth: 1.2, flights: [{t: 57.1, dir: -1, n: 4}], stone: C.plinth, rail: C.roof});
@@ -398,7 +387,6 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
     },
   };
 
-  for (const seg of front.segs) seg.wins = seg.wins.map(w => ('no' in w ? (({no: _n, ...r}) => r)(w as Win & {no: boolean}) : {...w, across: true}));
 
   // the row's end walls (against #153 at the SE, #141 at the NW) and the walls against the next house: plain
   const tOf = (w: {cx: number; cz: number}) => (w.cx - A[0]) * U[0] + (w.cz - A[1]) * U[1];
@@ -418,6 +406,8 @@ export function buildPrinsHendrikkade142152(_w: number, _d: number, b: BuildingT
     return {bands: [[99, houseColour(tOf(w))]], rows: rows.map(y => ({y, pitch: 2.4, w: 1.05, o: {...SASH(2), depth: 0.15}}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [front]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [front],

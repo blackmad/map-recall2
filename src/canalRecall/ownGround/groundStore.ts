@@ -24,6 +24,7 @@ import { applyLocalToRdInto, extendTile, fitLocalToRd, GroundField, readGroundTi
 import { GroundSurface, type DeckSurface, type Vec2 } from './surface.js';
 import type { OsmGroundExtract } from './osmGround.js';
 import type { ParksCell, ParksManifest } from './parks.js';
+import { decodeLine } from './parks.js';
 import { decodePhotoEvidence, EMPTY_EVIDENCE, isPhotoEvidence, PHOTO_EVIDENCE_FILE, type PhotoEvidence } from './photoEvidence.js';
 import { wetGroundRings } from './wetGround.js';
 import { decodeRoadLine, roadCellDir, ROAD_CELL_VERSIONS, type RoadCell, type RoadsManifest } from './roadCells.js';
@@ -1910,11 +1911,14 @@ export class GroundStore {
 
   /**
    * One streamed cell as a far block of its own (roadsFirst.ts, lane roads-first 2026-11-30): the input of a stand-in
-   * drawn while the cell's full build is on its way. It reads only the cell's own OSM, water, rails and relief, which
+   * drawn while the cell's full build is on its way. It reads only the cell's own OSM, water, rails, parks and relief, which
    * that build (or a neighbour's) loads anyway.
    */
   async standInInput(key: string): Promise<FarBlockInput | null> {
-    return this.farCellsInput(key, [key]);
+    // The lawns and shrubs of a park are in the park survey only: OSM has a park as one relation over several cells.
+    const [input, park] = await Promise.all([this.farCellsInput(key, [key]), this.parkCell(key).catch(() => null)]);
+    const greens = (park?.surfaces ?? []).filter(s => s.k === 'lawn' || s.k === 'shrub').map(s => ({ ring: decodeLine(s.r[0]), wood: s.k === 'shrub' }));
+    return input && greens.length ? { ...input, cells: input.cells.map(c => ({ ...c, greens })) } : input;
   }
 
   private async farCellsInput(blockKey: string, cells: readonly string[]): Promise<FarBlockInput | null> {

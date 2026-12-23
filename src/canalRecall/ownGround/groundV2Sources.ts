@@ -7,12 +7,12 @@
 // deck bodies stay worker-built overlays; no constraint providers yet (G2c).
 
 import type { CellInput, GroundLayer } from './groundCell.js';
-import { GROUND_LAYERS, COURTYARD_ROAD_M } from './groundCell.js';
+import { greyCycleArea, GROUND_LAYERS, COURTYARD_ROAD_M } from './groundCell.js';
 import type { GroundSource } from './sourceTrace.js';
 import type { PartitionFeature, PartitionGroup, Vec2 } from './groundPartition.js';
 import { decodeRoadLine, type RoadClass } from './roadCells.js';
-import { PAVEMENT_LEVEL, RoadIndex, ROAD_LIFT, SIDEWALK_TOP, surfaceLayer, KERB_LINE_M } from './roadSurfaces.js';
-import { decodeLine, SURFACE_LAYER } from './parks.js';
+import { PAVEMENT_LEVEL, RoadIndex, surfaceLift, SIDEWALK_TOP, surfaceLayer, KERB_LINE_M } from './roadSurfaces.js';
+import { decodeLine, isGreyCycle, SURFACE_LAYER } from './parks.js';
 import { COURTYARD_SURFACES } from './courtyards.js';
 import { OPEN_GROUND_COVERS, OPEN_GROUND_LAYER } from './groundSurface.js';
 import { pavedAreaSurface } from './osmGround.js';
@@ -86,7 +86,7 @@ export function partitionSources(input: CellInput, o: SourceOptions = {}): Parti
       const rings = index.ringsOf(k) as Vec2[][];
       if (!near(rings)) continue;
       const cls = index.drawClass(k), mesh = index.mesh(k), layer = surfaceLayer(cls, mesh) as GroundLayer;
-      const level = ROAD_LIFT[cls] >= SIDEWALK_TOP ? 1 : 0;
+      const level = surfaceLift(cls, r.f === 1) >= SIDEWALK_TOP ? 1 : 0;
       const rank = layer === 'lawn' ? RANK.park : cls === 'carriage' ? (layer === 'cycle' ? RANK.carriage : RANK.carriage) : cls === 'cycle' ? RANK.cycle : cls === 'parking' ? RANK.parking : PAVEMENT_LEVEL.has(cls) ? RANK.foot : RANK.foot;
       push(rank, layer, level, BGT_SOURCE[cls], `r${k}`, rings);
     }
@@ -126,7 +126,7 @@ export function partitionSources(input: CellInput, o: SourceOptions = {}): Parti
   for (const c of parkCells) for (const s of c!.surfaces) {
     const rings = s.r.map(decodeLine); const id = `p${pi++}`;
     if (!near(rings)) continue;
-    const layer = SURFACE_LAYER[s.k] as GroundLayer;
+    const layer = (index && isGreyCycle(s.k, rings, (x, y) => index.greyCycleAt(x, y)) ? 'asphalt' : SURFACE_LAYER[s.k]) as GroundLayer;
     const rank = s.k === 'cycle' ? RANK.cycle : s.k === 'path' || s.k === 'paving' ? RANK.parkFoot : RANK.park;
     push(rank, layer, 0, 'park', id, rings);
   }
@@ -168,6 +168,7 @@ export function partitionSources(input: CellInput, o: SourceOptions = {}): Parti
     if (!layer) continue;
     const rings = a.rings.map(r => r.map(p => input.project(p) as Vec2));
     if (!near(rings)) continue;
+    if (layer === 'cycle' && index && greyCycleArea(index, rings)) layer = 'asphalt';
     if ((layer === 'park' || layer === 'wood') && isCourtyard(rings)) layer = 'garden';
     push(layer === 'parking' ? RANK.parking : RANK.osm, layer, 0, 'osmArea', `a${a.id}`, rings);
   }

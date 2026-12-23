@@ -41,3 +41,9 @@ test('on a portrait phone the minimap sits under the cards, however tall they ar
     assert.ok(layout.minimap.y >= layout.recall.y + rideCards.here + rideCards.goal, JSON.stringify(rideCards));
   }
 });
+
+test('the turn to find is said above the sign, and never over a withheld name', () => {
+  assert.equal(rideHudModel({ ...input, neighborhood: '', lead: 'Your next turn' }).lead, 'Your next turn');
+  assert.equal(rideHudModel({ ...input, hidden: true, lead: 'Your next turn' }).lead, undefined);
+  assert.equal('lead' in rideHudModel(input), false);
+});

@@ -1,0 +1,15 @@
+{"street": "Eerste Anjeliersdwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_07-31-54_00644", "at": [4.8835651, 52.3778802], "items": [
+  [45,"shrub-wall",{"scale":0.8}],
+  [58,"shrub-wall",{"scale":0.7}],
+  [78,"shrub-wall",{"scale":0.8}],
+  [88,"shrub-wall",{"scale":0.8}],
+  [99,"shrub-wall",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00642", "at": [4.8835156, 52.3779602], "items": [
+  [66,"shrub-wall",{"scale":0.6}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00639", "at": [4.8834446, 52.3780871], "items": [
+  [73,"pot-bamboo"]
+ ]}
+]}

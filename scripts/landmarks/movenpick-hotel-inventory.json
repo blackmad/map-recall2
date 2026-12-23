@@ -1,0 +1,751 @@
+{
+ "schemaVersion": 1,
+ "id": "movenpick-hotel",
+ "pand": "0363100012118833",
+ "brief": "scripts/landmarks/movenpick-hotel-brief.md",
+ "signature": [
+  "striped-tower",
+  "glass-box",
+  "base-letters",
+  "tile-base",
+  "roof-letters"
+ ],
+ "walls": [
+  {
+   "tag": "w01-16",
+   "bearing": 16,
+   "lengthM": 107.8,
+   "centre": [
+    4.9135695,
+    52.3784693
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002532_pano_0000_002541",
+   "capturedAt": "2022-04-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "roof-letters",
+     "kind": "lettering",
+     "where": "MÖVENPICK HOTEL under the roof edge on the IJ side",
+     "approxSizeM": [
+      14.5,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002532_pano_0000_002541"
+    },
+    {
+     "id": "panel-plinth",
+     "kind": "other",
+     "where": "dark plinth and white panels with windows along the quay",
+     "approxSizeM": [
+      53,
+      3.2
+     ],
+     "plan": "simplified",
+     "how": "even window rhythm",
+     "seenIn": "TMX7316010203-002532_pano_0000_002541"
+    },
+    {
+     "id": "quay-tower",
+     "kind": "other",
+     "where": "the striped tower seen from the quay",
+     "approxSizeM": [
+      17.2,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002532_pano_0000_002541"
+    }
+   ]
+  },
+  {
+   "tag": "w02-196",
+   "bearing": 196,
+   "lengthM": 64.4,
+   "centre": [
+    4.9135449,
+    52.3779745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_09-52-43_02257",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "striped-tower",
+     "kind": "other",
+     "where": "slab of pale and dark stone bands with ribbons of windows, overhanging its base",
+     "approxSizeM": [
+      17.2,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02257"
+    },
+    {
+     "id": "dark-underside",
+     "kind": "other",
+     "where": "dark stepped underside of the tower",
+     "approxSizeM": [
+      17,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02257"
+    },
+    {
+     "id": "glass-box",
+     "kind": "window-shape",
+     "where": "pale green glass box between base and tower",
+     "approxSizeM": [
+      25,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02257"
+    },
+    {
+     "id": "tile-base",
+     "kind": "other",
+     "where": "base of red-brown tiles, dropping a little towards the concert hall",
+     "approxSizeM": [
+      54,
+      11.3
+     ],
+     "plan": "simplified",
+     "how": "plain brick texture for the tiles",
+     "seenIn": "recording_2025-06-16_09-52-43_02257"
+    },
+    {
+     "id": "base-letters",
+     "kind": "lettering",
+     "where": "MÖVENPICK HOTEL in raised capitals on the base",
+     "approxSizeM": [
+      13.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02257"
+    },
+    {
+     "id": "restaurant-window",
+     "kind": "window-shape",
+     "where": "wide window on the first floor of the base",
+     "approxSizeM": [
+      14.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02257"
+    },
+    {
+     "id": "hotel-canopy",
+     "kind": "canopy",
+     "where": "white box canopy over the entrance",
+     "approxSizeM": [
+      10.6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02257"
+    },
+    {
+     "id": "hotel-flags",
+     "kind": "other",
+     "where": "three flags before the entrance",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02257"
+    }
+   ]
+  },
+  {
+   "tag": "w03-16",
+   "bearing": 16,
+   "lengthM": 36.2,
+   "centre": [
+    4.9146051,
+    52.3783309
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002532_pano_0000_002568",
+   "capturedAt": "2022-04-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "roof-letters-2",
+     "kind": "lettering",
+     "where": "MÖVENPICK HOTEL under the roof edge on the IJ side",
+     "approxSizeM": [
+      14.5,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002532_pano_0000_002568"
+    },
+    {
+     "id": "panel-plinth-2",
+     "kind": "other",
+     "where": "dark plinth and white panels with windows along the quay",
+     "approxSizeM": [
+      53,
+      3.2
+     ],
+     "plan": "simplified",
+     "how": "even window rhythm",
+     "seenIn": "TMX7316010203-002532_pano_0000_002568"
+    },
+    {
+     "id": "quay-tower-2",
+     "kind": "other",
+     "where": "the striped tower seen from the quay",
+     "approxSizeM": [
+      17.2,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002532_pano_0000_002568"
+    }
+   ]
+  },
+  {
+   "tag": "w04-106",
+   "bearing": 106,
+   "lengthM": 25,
+   "centre": [
+    4.9130399,
+    52.3779456
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_09-52-43_02233",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower-side",
+     "kind": "other",
+     "where": "long side of the tower, sixteen bays of window ribbons",
+     "approxSizeM": [
+      61,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02233"
+    },
+    {
+     "id": "top-storey",
+     "kind": "other",
+     "where": "set-back glass top storey",
+     "approxSizeM": [
+      53,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02233"
+    }
+   ]
+  },
+  {
+   "tag": "w05-286",
+   "bearing": 286,
+   "lengthM": 25,
+   "centre": [
+    4.9127269,
+    52.3780001
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_09-52-43_02244",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower-side-2",
+     "kind": "other",
+     "where": "long side of the tower, sixteen bays of window ribbons",
+     "approxSizeM": [
+      61,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02244"
+    },
+    {
+     "id": "top-storey-2",
+     "kind": "other",
+     "where": "set-back glass top storey",
+     "approxSizeM": [
+      53,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02244"
+    }
+   ]
+  },
+  {
+   "tag": "w06-196",
+   "bearing": 196,
+   "lengthM": 22.2,
+   "centre": [
+    4.9128331,
+    52.3778649
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001587_pano_0000_000360",
+   "capturedAt": "2020-01-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "striped-tower-2",
+     "kind": "other",
+     "where": "slab of pale and dark stone bands with ribbons of windows, overhanging its base",
+     "approxSizeM": [
+      17.2,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000360"
+    },
+    {
+     "id": "dark-underside-2",
+     "kind": "other",
+     "where": "dark stepped underside of the tower",
+     "approxSizeM": [
+      17,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000360"
+    },
+    {
+     "id": "glass-box-2",
+     "kind": "window-shape",
+     "where": "pale green glass box between base and tower",
+     "approxSizeM": [
+      25,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000360"
+    },
+    {
+     "id": "tile-base-2",
+     "kind": "other",
+     "where": "base of red-brown tiles, dropping a little towards the concert hall",
+     "approxSizeM": [
+      54,
+      11.3
+     ],
+     "plan": "simplified",
+     "how": "plain brick texture for the tiles",
+     "seenIn": "TMX7316010203-001587_pano_0000_000360"
+    },
+    {
+     "id": "base-letters-2",
+     "kind": "lettering",
+     "where": "MÖVENPICK HOTEL in raised capitals on the base",
+     "approxSizeM": [
+      13.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000360"
+    },
+    {
+     "id": "restaurant-window-2",
+     "kind": "window-shape",
+     "where": "wide window on the first floor of the base",
+     "approxSizeM": [
+      14.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000360"
+    },
+    {
+     "id": "hotel-canopy-2",
+     "kind": "canopy",
+     "where": "white box canopy over the entrance",
+     "approxSizeM": [
+      10.6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000360"
+    },
+    {
+     "id": "hotel-flags-2",
+     "kind": "other",
+     "where": "three flags before the entrance",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001587_pano_0000_000360"
+    }
+   ]
+  },
+  {
+   "tag": "w07-196",
+   "bearing": 196,
+   "lengthM": 17.8,
+   "centre": [
+    4.9142118,
+    52.3778125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_09-52-43_02267",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "striped-tower-3",
+     "kind": "other",
+     "where": "slab of pale and dark stone bands with ribbons of windows, overhanging its base",
+     "approxSizeM": [
+      17.2,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02267"
+    },
+    {
+     "id": "dark-underside-3",
+     "kind": "other",
+     "where": "dark stepped underside of the tower",
+     "approxSizeM": [
+      17,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02267"
+    },
+    {
+     "id": "glass-box-3",
+     "kind": "window-shape",
+     "where": "pale green glass box between base and tower",
+     "approxSizeM": [
+      25,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02267"
+    },
+    {
+     "id": "tile-base-3",
+     "kind": "other",
+     "where": "base of red-brown tiles, dropping a little towards the concert hall",
+     "approxSizeM": [
+      54,
+      11.3
+     ],
+     "plan": "simplified",
+     "how": "plain brick texture for the tiles",
+     "seenIn": "recording_2025-06-16_09-52-43_02267"
+    },
+    {
+     "id": "base-letters-3",
+     "kind": "lettering",
+     "where": "MÖVENPICK HOTEL in raised capitals on the base",
+     "approxSizeM": [
+      13.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02267"
+    },
+    {
+     "id": "restaurant-window-3",
+     "kind": "window-shape",
+     "where": "wide window on the first floor of the base",
+     "approxSizeM": [
+      14.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02267"
+    },
+    {
+     "id": "hotel-canopy-3",
+     "kind": "canopy",
+     "where": "white box canopy over the entrance",
+     "approxSizeM": [
+      10.6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02267"
+    },
+    {
+     "id": "hotel-flags-3",
+     "kind": "other",
+     "where": "three flags before the entrance",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02267"
+    }
+   ]
+  },
+  {
+   "tag": "w08-196",
+   "bearing": 196,
+   "lengthM": 13,
+   "centre": [
+    4.9126858,
+    52.378124
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_09-52-43_02245",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "striped-tower-4",
+     "kind": "other",
+     "where": "slab of pale and dark stone bands with ribbons of windows, overhanging its base",
+     "approxSizeM": [
+      17.2,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02245"
+    },
+    {
+     "id": "dark-underside-4",
+     "kind": "other",
+     "where": "dark stepped underside of the tower",
+     "approxSizeM": [
+      17,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02245"
+    },
+    {
+     "id": "glass-box-4",
+     "kind": "window-shape",
+     "where": "pale green glass box between base and tower",
+     "approxSizeM": [
+      25,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02245"
+    },
+    {
+     "id": "tile-base-4",
+     "kind": "other",
+     "where": "base of red-brown tiles, dropping a little towards the concert hall",
+     "approxSizeM": [
+      54,
+      11.3
+     ],
+     "plan": "simplified",
+     "how": "plain brick texture for the tiles",
+     "seenIn": "recording_2025-06-16_09-52-43_02245"
+    },
+    {
+     "id": "base-letters-4",
+     "kind": "lettering",
+     "where": "MÖVENPICK HOTEL in raised capitals on the base",
+     "approxSizeM": [
+      13.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02245"
+    },
+    {
+     "id": "restaurant-window-4",
+     "kind": "window-shape",
+     "where": "wide window on the first floor of the base",
+     "approxSizeM": [
+      14.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02245"
+    },
+    {
+     "id": "hotel-canopy-4",
+     "kind": "canopy",
+     "where": "white box canopy over the entrance",
+     "approxSizeM": [
+      10.6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02245"
+    },
+    {
+     "id": "hotel-flags-4",
+     "kind": "other",
+     "where": "three flags before the entrance",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02245"
+    }
+   ]
+  },
+  {
+   "tag": "w09-196",
+   "bearing": 196,
+   "lengthM": 11.8,
+   "centre": [
+    4.9144406,
+    52.3778186
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_09-52-43_02270",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "striped-tower-5",
+     "kind": "other",
+     "where": "slab of pale and dark stone bands with ribbons of windows, overhanging its base",
+     "approxSizeM": [
+      17.2,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02270"
+    },
+    {
+     "id": "dark-underside-5",
+     "kind": "other",
+     "where": "dark stepped underside of the tower",
+     "approxSizeM": [
+      17,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02270"
+    },
+    {
+     "id": "glass-box-5",
+     "kind": "window-shape",
+     "where": "pale green glass box between base and tower",
+     "approxSizeM": [
+      25,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02270"
+    },
+    {
+     "id": "tile-base-5",
+     "kind": "other",
+     "where": "base of red-brown tiles, dropping a little towards the concert hall",
+     "approxSizeM": [
+      54,
+      11.3
+     ],
+     "plan": "simplified",
+     "how": "plain brick texture for the tiles",
+     "seenIn": "recording_2025-06-16_09-52-43_02270"
+    },
+    {
+     "id": "base-letters-5",
+     "kind": "lettering",
+     "where": "MÖVENPICK HOTEL in raised capitals on the base",
+     "approxSizeM": [
+      13.4,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02270"
+    },
+    {
+     "id": "restaurant-window-5",
+     "kind": "window-shape",
+     "where": "wide window on the first floor of the base",
+     "approxSizeM": [
+      14.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02270"
+    },
+    {
+     "id": "hotel-canopy-5",
+     "kind": "canopy",
+     "where": "white box canopy over the entrance",
+     "approxSizeM": [
+      10.6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02270"
+    },
+    {
+     "id": "hotel-flags-5",
+     "kind": "other",
+     "where": "three flags before the entrance",
+     "approxSizeM": [
+      2.3,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02270"
+    }
+   ]
+  },
+  {
+   "tag": "w10-286",
+   "bearing": 286,
+   "lengthM": 4.9,
+   "centre": [
+    4.9140959,
+    52.3778557
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_09-52-43_02228",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower-side-3",
+     "kind": "other",
+     "where": "long side of the tower, sixteen bays of window ribbons",
+     "approxSizeM": [
+      61,
+      45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02228"
+    },
+    {
+     "id": "top-storey-3",
+     "kind": "other",
+     "where": "set-back glass top storey",
+     "approxSizeM": [
+      53,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_09-52-43_02228"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

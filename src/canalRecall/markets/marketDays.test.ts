@@ -66,7 +66,7 @@ test('schedule in placeAll: no schedule = every market open (Cuyp and Ten Kate u
   for (const id of ['albert-cuyp', 'ten-kate']) assert.deepEqual(placeMarket(byId(id)).instances, placed.instances.filter(i => i.stall.startsWith(`${id}/`)));
   assert.equal(placeAll(file, { day: 'Su' }).instances.length, 0);
   const sat = placeAll(file, { day: 'Sa' }), satMarkets = new Set(sat.stalls.map(s => s.market));
-  assert.deepEqual([...satMarkets].sort(), ['albert-cuyp', 'dapper', 'lindengracht', 'noordermarkt', 'ten-kate']);
+  assert.deepEqual([...satMarkets].sort(), ['albert-cuyp', 'buikslotermeerplein', 'dapper', 'lindengracht', 'nieuwmarkt', 'noordermarkt', 'plein-40-45', 'ten-kate', 'van-der-pek', 'waterlooplein']);
   const early = placeAll(file, { day: 'Mo', hour: 8.5 });
   assert.ok(early.instances.length > 0);
   for (const i of early.instances) assert.ok(i.part === 'stall-bare' || i.part === 'van', i.part);
@@ -91,7 +91,7 @@ test('triangle budget: every market under MARKET_TRI_BUDGET (all instances, befo
  * slack; the register gives standplaatsen only for the Cuyp.
  */
 const COUNTS: Record<string, [number, number]> = {
-  dapper: [150, 260], westerstraat: [70, 170], noordermarkt: [8, 30], lindengracht: [40, 120],
+  dapper: [150, 260], westerstraat: [70, 170], noordermarkt: [30, 50], lindengracht: [40, 120],
 };
 for (const [id, [lo, hi]] of Object.entries(COUNTS)) test(`measured lines: ${id} places ${lo}-${hi} stalls`, () => {
   const n = frames(id).length;

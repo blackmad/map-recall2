@@ -12,14 +12,60 @@
    "https://nl.wikipedia.org/wiki/Vijzelgracht_(Amsterdam)"
   ]
  },
- "frame": "native metres of weteringschans-corner-office-footprints.json (x east, z south, y up from the 0.77 m NAP street); fronts are generated per exposed wall band of each 3DBAG roof piece (ring-height-runs.ts pieceFacadeBands); the counted Vijzelgracht band runs (54.8, 21.5) -> (60.1, -2.5)",
+ "frame": "native metres of weteringschans-corner-office-footprints.json (x east, z south, y up from the 0.77 m NAP street); the builder's plan axes run e metres north along the Vijzelgracht front from its canal corner and w metres into the block",
  "partyWallBearings": [],
- "partyWallEvidence": "Free-standing: the footprints file lists no BAG neighbours; the north side (w01-11, 90 m) has no panorama within 35 m and carries the same inferred window grid.",
+ "partyWallEvidence": "Free-standing: the footprints file lists no BAG neighbours; the Nieuwe Weteringstraat side is seen in recording_2025-07-14_05-25-22_00582..00606.",
  "fronts": {
-  "grid": "every exposed brick band: windows 1.42 x 2.1 m at a 2.0 m pitch, sills from 5.3 m every 3.34 m, grey lintel over each; measured on w04-102 and scaled by 1.13 to the 3DBAG 22.3 m eaves",
-  "ground": "street-level bands: glazed bays between grey piers on a 7.5 m bay, concrete band to 4.9 m",
-  "hall": "one-storey bands under 7.5 m (the Lijnbaansgracht hall): glazing to 1.5 m under the top, concrete parapet above",
-  "stair": "copper-clad stair strip 1.4 m wide, 0.6 m proud, at the step from the tall Vijzelgracht block to the lower north wing, up to 25.4 m"
+  "grid": "windows 1.38 x 2.1 m at a 1.96 m pitch, five storeys of 3.4 m from a 4.2 m soffit, dark lintel over each (measured on TMX7316010203-001552_pano_0001_000049/53)",
+  "ground": "glazing between grey piers 1.8 m (Vijzelgracht) to 3.5 m (Nieuwe Weteringstraat) behind the upper fronts, round-the-block soffit at 4.2 m on square columns",
+  "entrance": "three bays wide, two storeys high, 5 m deep",
+  "hall": "glazed hall on the Lijnbaansgracht under a concrete parapet to 5.35 m",
+  "copper": "sloped roofs over the canal corner and the north wing, two stair strips in slots of the Vijzelgracht front"
  },
- "heightsFrom": "3DBAG LoD2.2 roof pieces (CC BY 4.0); storey grid from the w04-102 rectified crop"
+ "heightsFrom": "3DBAG LoD2.2 roof pieces (CC BY 4.0); storey grid from the w04-102 rectified crop",
+ "materialOverrides": {
+  "brick": "#75675f",
+  "copper": "#7fa595",
+  "concrete": "#b3b1a9",
+  "stone": "#dedbd1",
+  "bronze": "#5b595c",
+  "frame": "#ebe8de",
+  "dark": "#3a3d3d",
+  "glass": "#7d929b",
+  "slate": "#77777a"
+ },
+ "standoffDecks": [
+  {
+   "bearing": 191.4,
+   "span": [
+    [
+     62.42,
+     -8.53
+    ],
+    [
+     -42.55,
+     -29.29
+    ]
+   ],
+   "reach": 4.6,
+   "lateral": true,
+   "evidence": "The upper floors oversail the glazed ground floor along the Nieuwe Weteringstraat by about 3.5 m on square grey columns (recording_2025-07-14_05-25-22_00588, _00594, _00600, _00606, 2025-07-14)."
+  },
+  {
+   "bearing": 282.4,
+   "span": [
+    [
+     49.26,
+     38.4
+    ],
+    [
+     60.34,
+     -12.1
+    ]
+   ],
+   "reach": 4.2,
+   "lateral": true,
+   "evidence": "The upper floors oversail the glazed ground floor along the Vijzelgracht by about 1.8 m on square grey columns (TMX7316010203-001552_pano_0001_000046, _000049, _000053, 2020-01-10)."
+  }
+ ]
 }

@@ -24,7 +24,7 @@ export type BayFrontIn = { template: string; at: [number, number]; word?: string
 /** Fields that place a front on the pand's own footprint; on a bay the piece is the whole wall. Every piece then takes
  *  `meet: 'both'`, so it fills the bay end to end (the model's piers frame it) instead of keeping 0.3 m off each end,
  *  and a bay under 2.5 m still gets its front (Ceintuurbaan 99: TOVERSCHAAR lost its board in a 3.4 m bay). */
-const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'homeDoors', 'homeWhole', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
+const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'homeDoors', 'homeShopDoor', 'homeWhole', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
 const strip = (f: BayFrontIn): BayFrontIn => { const o: BayFrontIn = { ...f }; for (const k of FOOTPRINT_KEYS) delete o[k]; return o; };
 
 /**
@@ -59,7 +59,7 @@ const along = (bay: RetailBay, p: LngLat) => { const L = bayLengthM(bay); const 
  *  a fixed-word look lettered its trade word on every window (PHONE x19); now nothing is lettered (`span.word` null)
  *  and the window has no door of its own (`bayWindow`: threeBuildingMesh sets span.word null and windowOnly); `bayAt` varies its display. */
 function quietFront(f: BayFrontIn, tenants: boolean, k: number): Partial<BayFrontIn> {
-  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, ...(f.chain ? { chain: blankChain(f.chain as { word: string }, f.template) } : {}) };
+  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, quietSign: true, ...(f.chain ? { chain: blankChain(f.chain as { word: string }, f.template) } : {}) };
   // The business is still known to the bay's room: without it a named shop's second window was another, nameless shop.
   const word = (f.chain as { word?: string } | undefined)?.word ?? f.word;
   return tenants ? { ...q, bayWindow: `w${k}`, ...(word && oneShopOn() ? { shopWord: word } : {}) } : q;

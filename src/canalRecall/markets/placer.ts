@@ -9,7 +9,7 @@
  * Every stall's front posts stand FRONT_SETBACK_M behind the kerb, so the roof's overhang (STALL.overhang) still ends
  * ROOF_CLEAR_M short of it: the carriageway, bike lane and aisle stay clear and the rider passes.
  */
-import { GOODS_KINDS, STALL, VAN, goodsPart, type GoodsKind, type MarketPartId } from './stallKit.js';
+import { GOODS_KINDS, STALL, VAN, WAGON, goodsPart, type GoodsKind, type MarketPartId } from './stallKit.js';
 import { POFFERTJES_CELL, SIGN_OF_GOODS } from './stallSigns.js';
 
 export type LngLat = [number, number];
@@ -29,7 +29,11 @@ export type MarketSide = {
   runs: [number, number][];
   /** Vans / food trucks at the start of the first run and/or the end of the last. */
   vans?: ('start' | 'end')[];
+  /** Absent: canvas stalls. */
+  fill?: RowFill;
 };
+/** What a row holds besides stalls: sales wagons end to end, or a flea market's bare tables and clothes rails. */
+export type RowFill = 'wagon' | 'flea';
 
 export type MarketLine = {
   id: string;
@@ -64,14 +68,18 @@ const ROOF_PART: Readonly<Record<RoofKind, MarketPartId>> = { plain: 'roof-plain
  * the share with a feather flag at the aisle end, and the flags' tones. Absent: none (every other market unchanged).
  */
 export type MarketExtras = { crates: number; flags: number; flagTones: readonly string[] };
-export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden';
+export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noorder' | 'linden' | 'plein' | 'komplein' | 'buiksloot' | 'waterloo' | 'nieuwmarkt' | 'pek' | 'spui' | 'haarlem' | 'eesteren' | 'kraai' | 'amstel' | 'zijl' | 'reiger' | 'osdorp' | 'weesp';
+/** A sales wagon's paint and what it sells. */
+export type WagonLook = { hex: string; goods: GoodsKind };
+/** The wagons on any square whose own were never read off a photo: fish in blue, cheese in yellow, the grill in red. */
+const WAGONS: readonly WagonLook[] = [{ hex: '#e9ebe8', goods: 'fish' }, { hex: '#efc33a', goods: 'cheese' }, { hex: '#c8322b', goods: 'snacks' }, { hex: '#2f5e9e', goods: 'fish' }];
 /**
  * Canvas tones and goods mix per market. Cuyp (2020-01-06, 2021-04-23, 2022-03-21 captures): mostly white and off-white
  * canvas (some 85 % in the 2020 and 2022 rows), the odd red or red-and-white, blue, yellow (the "kleinvakman" stall) or
  * green-striped awning. Ten Kate (2024-12-11, 2025-07-31): mostly lime- and dark-green market parasols over
  * produce tables, some white parasols and white canvas frames, the odd green- or red-striped awning.
  */
-export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly RoofSwatch[]; goods: Readonly<Record<GoodsKind, number>>; vans: readonly string[]; extras?: MarketExtras }>> = {
+export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly RoofSwatch[]; goods: Readonly<Partial<Record<GoodsKind, number>>>; vans: readonly string[]; extras?: MarketExtras; wagons?: readonly WagonLook[] }>> = {
   cuyp: {
     roofs: [
       // Open-backed since 2026-12-22: the 2020-2022 rows show the shop fronts through the frames, and closed back sheets
@@ -132,6 +140,86 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
     roofs: [{ hex: '#f4f1e8', kind: 'open', weight: 60 }, { hex: '#e6dfcd', kind: 'open', weight: 18 }, { hex: '#c0392f', kind: 'open-striped', weight: 9 }, { hex: '#3d8a4a', kind: 'open-striped', weight: 7 }, { hex: '#efede6', kind: 'plain', weight: 6 }],
     goods: { produce: 30, fabric: 22, general: 18, fish: 8, cheese: 12, flowers: 10, rack: 0, bolts: 0 },
     vans: ['#e8e8e4'],
+  },
+  // The markets on the squares (lane square-markets-20261222), rows traced on the aerials (tracedRows.ts), looks from the
+  // market-day panoramas named in traced-rows.json. All of them mostly white canvas on standard frames.
+  // Plein '40-'45 (2024-09-20): produce first, then clothes, cloth and household goods.
+  plein: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 62 }, { hex: '#e2ded2', kind: 'open', weight: 20 }, { hex: '#efede6', kind: 'plain', weight: 8 }, { hex: '#c0392f', kind: 'open-striped', weight: 5 }, { hex: '#3d6b9e', kind: 'open', weight: 5 }],
+    goods: { produce: 30, rack: 22, fabric: 12, bolts: 7, general: 16, fish: 4, cheese: 5, flowers: 4 },
+    vans: ['#e8e8e4'], wagons: WAGONS, extras: { crates: 0.35, flags: 0, flagTones: [] },
+  },
+  // Anton de Komplein (the 2022 and 2025 flights).
+  komplein: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 66 }, { hex: '#dcd9d0', kind: 'open', weight: 20 }, { hex: '#efede6', kind: 'plain', weight: 8 }, { hex: '#3d6b9e', kind: 'open', weight: 6 }],
+    goods: { produce: 26, rack: 24, fabric: 14, bolts: 8, general: 18, fish: 4, snacks: 4, flowers: 2 },
+    vans: ['#e8e8e4'], wagons: WAGONS, extras: { crates: 0.3, flags: 0, flagTones: [] },
+  },
+  // Buikslotermeerplein: white canvas over clothes, and a yellow and red wagon with chickens on the spit.
+  buiksloot: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 72 }, { hex: '#dcd9d0', kind: 'open', weight: 20 }, { hex: '#c0392f', kind: 'open-striped', weight: 8 }],
+    goods: { rack: 32, fabric: 16, general: 18, produce: 16, flowers: 7, cheese: 5, fish: 4, bolts: 2 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#f0c22c', goods: 'snacks' }],
+  },
+  // Waterlooplein: second-hand clothes on standing rails, tables of boxes and bric-a-brac, no canvas on most rows.
+  waterloo: {
+    roofs: [{ hex: '#e9e5da', kind: 'open', weight: 60 }, { hex: '#c9c4b6', kind: 'open', weight: 25 }, { hex: '#4d6b5a', kind: 'open', weight: 15 }],
+    goods: { flea: 44, rails: 36, books: 8, general: 12 },
+    vans: ['#e8e8e4'],
+  },
+  // Nieuwmarkt: the long fruit wagon with its red trim, white tents beside it.
+  nieuwmarkt: {
+    roofs: [{ hex: '#f4f1e8', kind: 'open', weight: 80 }, { hex: '#e6dfcd', kind: 'open', weight: 20 }],
+    goods: { produce: 30, cheese: 16, flowers: 16, general: 20, fabric: 12, fish: 6 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#b8322a', goods: 'produce' }, { hex: '#b8322a', goods: 'produce' }, { hex: '#e9ebe8', goods: 'fish' }],
+  },
+  // Van der Pekstraat (2023 flight): two rows of white canvas on the central strip.
+  pek: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 70 }, { hex: '#e2ded2', kind: 'open', weight: 22 }, { hex: '#3d8a4a', kind: 'open-striped', weight: 8 }],
+    goods: { produce: 28, rack: 20, general: 18, fabric: 14, flowers: 8, cheese: 6, fish: 4, snacks: 2 },
+    vans: ['#e8e8e4'], wagons: WAGONS,
+  },
+  // Spui on Friday (2023 flight): four unbroken white rows, books and nothing else.
+  spui: { roofs: [{ hex: '#f1efe8', kind: 'open', weight: 85 }, { hex: '#e2ded2', kind: 'open', weight: 15 }], goods: { books: 1 }, vans: ['#e8e8e4'] },
+  // Haarlemmerplein (2024 and 2026 flights): white canvas round the fountain, food wagons, a yellow awning.
+  haarlem: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 85 }, { hex: '#ecc22e', kind: 'open', weight: 15 }],
+    goods: { produce: 34, cheese: 16, flowers: 16, plants: 6, general: 12, fabric: 10, fish: 6 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#e3b93c', goods: 'cheese' }, { hex: '#e9ebe8', goods: 'fish' }, { hex: '#d9dcd6', goods: 'snacks' }],
+  },
+  // Van Eesterenlaan: one long white row, a blue fish wagon and purple parasols (market-day panoramas, 2026 flight).
+  eesteren: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 84 }, { hex: '#7a5f9e', kind: 'open', weight: 8 }, { hex: '#e2ded2', kind: 'open', weight: 8 }],
+    goods: { produce: 32, cheese: 14, flowers: 14, general: 12, fabric: 14, rack: 10, fish: 4 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#2f5e9e', goods: 'fish' }, { hex: '#e9ebe8', goods: 'cheese' }, { hex: '#5d4a7e', goods: 'snacks' }],
+  },
+  // Amstelveld on Monday (2022 flight): the plant market, white canvas with pots set out before it.
+  amstel: { roofs: [{ hex: '#f1efe8', kind: 'open', weight: 90 }, { hex: '#efe0a8', kind: 'open', weight: 10 }], goods: { plants: 72, flowers: 28 }, vans: ['#e8e8e4'] },
+  // Lambertus Zijlplein on Monday (2022 flight): two long white rows back to back with the vans between them.
+  zijl: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 88 }, { hex: '#e2ded2', kind: 'open', weight: 12 }],
+    goods: { produce: 28, rack: 24, fabric: 14, bolts: 6, general: 18, fish: 4, cheese: 3, flowers: 3 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#e6d3cf', goods: 'snacks' }],
+  },
+  // Reigersbos on Wednesday (2024 and 2026 flights): white canvas all through the shopping street, a little sand and blue.
+  reiger: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 86 }, { hex: '#e4d9b4', kind: 'open', weight: 9 }, { hex: '#2f62b0', kind: 'open', weight: 5 }],
+    goods: { rack: 28, fabric: 14, bolts: 5, general: 24, produce: 18, fish: 4, cheese: 2, flowers: 3 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#f1efe8', goods: 'fish' }, { hex: '#efe9dc', goods: 'snacks' }],
+  },
+  // Tussen Meer on Tuesday (2025-09-09 panoramas): one long white row along the arcade, blue and maroon cloths at its back.
+  osdorp: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 94 }, { hex: '#2f62b0', kind: 'open', weight: 6 }],
+    goods: { rack: 26, fabric: 16, bolts: 6, general: 22, produce: 16, cheese: 6, fish: 4, flowers: 4 },
+    vans: ['#e8e8e4'],
+  },
+  // Weesp, Nieuwstad on Tuesday (2018-08-14 panoramas): white clothes stalls, a white fish wagon before the church.
+  weesp: { roofs: [{ hex: '#f1efe8', kind: 'open', weight: 100 }], goods: { rack: 80, general: 20 }, vans: ['#e8e8e4'], wagons: [{ hex: '#f1efe8', goods: 'fish' }] },
+  // Kraaiennest beside the metro (2023 flight): white canvas, blue and grey tarps.
+  kraai: {
+    roofs: [{ hex: '#f1efe8', kind: 'open', weight: 74 }, { hex: '#2f62b0', kind: 'open', weight: 12 }, { hex: '#c4c7c6', kind: 'open', weight: 14 }],
+    goods: { produce: 28, rack: 24, fabric: 14, general: 18, bolts: 6, fish: 5, snacks: 5 },
+    vans: ['#e8e8e4'], wagons: [{ hex: '#9aa3a8', goods: 'fish' }, { hex: '#2f5e9e', goods: 'snacks' }],
   },
 };
 
@@ -213,6 +301,13 @@ export function stallSlots(s0: number, s1: number, reserveStart = 0, reserveEnd 
   return out;
 }
 
+/** Wagon centres along a run: as many as fit, WAGON_GAP_M apart, the slack shared at the ends. */
+export const WAGON_GAP_M = 0.5;
+export function wagonSlots(s0: number, s1: number): number[] {
+  const pitch = WAGON.length + WAGON_GAP_M, n = Math.floor((s1 - s0 + WAGON_GAP_M) / pitch), first = s0 + (s1 - s0 - (n * pitch - WAGON_GAP_M)) / 2 + WAGON.length / 2;
+  return Array.from({ length: Math.max(0, n) }, (_, k) => first + k * pitch);
+}
+
 /** Room a van takes at a run end (its length plus a gap to the first stall). */
 export const VAN_SLOT_M = VAN.length + 0.8;
 
@@ -237,7 +332,19 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
     const special = LANDMARK_STANDS.find(x => x.market === m.id && x.side === side.side);
     const specialS = special ? nearestS(line, special.at) : NaN;
     let prev: { roof: RoofSwatch; goods: GoodsKind } | null = null;
+    const placeWagon = (s: number): void => {
+      const id = `${m.id}/${side.side}/wagon@${s.toFixed(1)}`, look = (P.wagons ?? WAGONS)[Math.floor(hash01(id) * (P.wagons ?? WAGONS).length)], f = frameAt(s, FRONT_SETBACK_M), words = SIGN_OF_GOODS[look.goods];
+      instances.push({ ...f, part: 'wagon', colour: look.hex, stall: id }, { ...f, part: 'sign-top', colour: null, sign: words[Math.floor(hash01(`${id}:words`) * words.length)], stall: id });
+      // The counter is nearly two stalls long.
+      for (const d of [-1, 1]) instances.push({ ...frameAt(s + d * WAGON.length / 4, FRONT_SETBACK_M), part: goodsPart(look.goods), colour: null, stall: id });
+      stalls.push({ id, market: m.id, side: side.side, s, goods: look.goods, roof: null, colour: look.hex });
+    };
     side.runs.forEach(([s0, s1], ri) => {
+      if (side.fill === 'wagon') {
+        // Wagons are towed in on the day: nothing of them stands before trading.
+        if (state === 'open') for (const s of wagonSlots(s0, s1)) placeWagon(s);
+        return;
+      }
       const vanStart = ri === 0 && side.vans?.includes('start'), vanEnd = ri === side.runs.length - 1 && side.vans?.includes('end');
       for (const [want, at] of [[vanStart, s0 + VAN.length / 2], [vanEnd, s1 - VAN.length / 2]] as const) {
         if (!want || s1 - s0 < VAN_SLOT_M) continue;
@@ -253,10 +360,12 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
         // One trader often runs two frames side by side: a quarter of stalls repeat their neighbour's canvas and goods.
         const pick = prev && hash01(`${id}:pair`) < 0.25 ? prev : {
           roof: weighted(P.roofs, r => r.weight, u),
-          goods: weighted(GOODS_KINDS, g => P.goods[g], hash01(`${id}:goods`)),
+          goods: weighted(GOODS_KINDS, g => P.goods[g] ?? 0, hash01(`${id}:goods`)),
         };
         prev = pick;
         const f = frameAt(s, FRONT_SETBACK_M);
+        // The flea market has no frames to stand empty: its traders bring their own tables.
+        if (state === 'setup' && side.fill === 'flea') continue;
         if (state === 'setup') {
           // Before trading the frames stand bare (stallKit.ts bareModel); the trader's choices are picked all the same so
           // a stall keeps its id and its later canvas.
@@ -271,22 +380,31 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
           prev = null;
           continue;
         }
-        const parasol = pick.roof.kind === 'parasol';
+        if (side.fill === 'flea') {
+          // Bare tables under the open sky; clothes hang on rails of their own.
+          if (pick.goods !== 'rails') instances.push({ ...on, part: 'stall-table', colour: COUNTER_CLOTHS[Math.floor(hash01(`${id}:cloth`) * COUNTER_CLOTHS.length)] });
+          instances.push({ ...on, part: goodsPart(pick.goods), colour: pick.goods === 'general' ? '#8a7a5c' : null });
+          stalls.push({ id, market: m.id, side: side.side, s, goods: pick.goods, roof: null, colour: '' });
+          continue;
+        }
+        // Under canvas the second-hand clothes hang on the stall's own rails.
+        if (pick.goods === 'rails') prev = { ...pick, goods: 'rack' };
+        const goods = prev.goods, parasol = pick.roof.kind === 'parasol';
         instances.push({ ...on, part: parasol ? 'stall-table' : 'stall-frame', colour: COUNTER_CLOTHS[Math.floor(hash01(`${id}:cloth`) * COUNTER_CLOTHS.length)] });
         instances.push({ ...on, part: 'stall-dress', colour: null });
-        const words = SIGN_OF_GOODS[pick.goods];
+        const words = SIGN_OF_GOODS[goods];
         // Flower stalls keep their front for the buckets: no board on a parasol's counter there.
-        if (hash01(`${id}:sign`) < SIGN_SHARE && !(parasol && pick.goods === 'flowers')) instances.push({ ...on, part: parasol ? 'sign-skirt' : 'sign-top', colour: null, sign: words[Math.floor(hash01(`${id}:words`) * words.length)] });
+        if (hash01(`${id}:sign`) < SIGN_SHARE && !(parasol && goods === 'flowers')) instances.push({ ...on, part: parasol ? 'sign-skirt' : 'sign-top', colour: null, sign: words[Math.floor(hash01(`${id}:words`) * words.length)] });
         instances.push({ part: ROOF_PART[pick.roof.kind], lng: f.lng, lat: f.lat, yaw: f.yaw, colour: pick.roof.hex, stall: id });
-        const goodsTone = pick.goods === 'general' ? ['#8a7a5c', '#2f4a6e', '#8c3a34', '#5a5560', '#3d5b4a'][Math.floor(hash01(`${id}:tone`) * 5)]
+        const goodsTone = goods === 'general' ? ['#8a7a5c', '#2f4a6e', '#8c3a34', '#5a5560', '#3d5b4a'][Math.floor(hash01(`${id}:tone`) * 5)]
           // The table skirt under racks and fabric piles (2022-06-13: red; 2019-05-13: dark blue, black, red).
-          : pick.goods === 'rack' || pick.goods === 'bolts' ? SKIRTS[Math.floor(hash01(`${id}:skirt`) * SKIRTS.length)] : null;
-        instances.push({ part: goodsPart(pick.goods), lng: f.lng, lat: f.lat, yaw: f.yaw, colour: goodsTone, stall: id });
+          : goods === 'rack' || goods === 'bolts' ? SKIRTS[Math.floor(hash01(`${id}:skirt`) * SKIRTS.length)] : null;
+        instances.push({ part: goodsPart(goods), lng: f.lng, lat: f.lat, yaw: f.yaw, colour: goodsTone, stall: id });
         if (P.extras) {
           if (hash01(`${id}:crates`) < P.extras.crates) instances.push({ part: 'stall-crates', lng: f.lng, lat: f.lat, yaw: f.yaw, colour: null, stall: id });
           if (hash01(`${id}:flag`) < P.extras.flags) instances.push({ part: 'flag-feather', lng: f.lng, lat: f.lat, yaw: f.yaw, colour: P.extras.flagTones[Math.floor(hash01(`${id}:flagTone`) * P.extras.flagTones.length)], stall: id });
         }
-        stalls.push({ id, market: m.id, side: side.side, s, goods: pick.goods, roof: pick.roof.kind, colour: pick.roof.hex });
+        stalls.push({ id, market: m.id, side: side.side, s, goods: goods, roof: pick.roof.kind, colour: pick.roof.hex });
       }
     });
   }
