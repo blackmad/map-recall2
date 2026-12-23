@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixes review — mistral/fixes-a-b</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sign: #123f63; --sign-deep: #0c2f4c; --panel: #1a4d77;
+    --ink: #eef3f8; --muted: #a9c2d6; --faint: #7ea3bf;
+    --amber: #f0b354; --teal: #6fc7b4; --brick: #c96f4a;
+    --line: rgba(238,243,248,.16); --line-strong: rgba(238,243,248,.32);
+    --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--sign); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; padding-bottom: 96px; }
+  ::selection { background: var(--amber); color: var(--sign-deep); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 2px; }
+  .mono { font-family: var(--mono); font-size: .82em; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 26px; }
+  header { padding: 56px 0 26px; border-bottom: 1px solid var(--line-strong); }
+  h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.03em; line-height: 1.05; }
+  h1 .slash { color: var(--amber); font-weight: 500; }
+  .lede { max-width: 72ch; color: var(--muted); margin: 0 0 14px; }
+  .lede strong { color: var(--ink); }
+  .howto { max-width: 72ch; background: rgba(111,199,180,.08); border: 1px solid rgba(111,199,180,.4); border-radius: 12px; padding: 12px 16px; font-size: .93rem; }
+  section { padding: 44px 0 6px; border-bottom: 1px solid var(--line); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 6px; }
+  h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.02em; }
+  .badge { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 6px; }
+  .badge.applied { background: var(--teal); color: var(--sign-deep); }
+  .badge.flagged { background: transparent; color: var(--amber); border: 1px solid var(--amber); }
+  .sub { color: var(--muted); max-width: 75ch; margin: 0 0 22px; font-size: .95rem; }
+  .sub strong { color: var(--ink); }
+  code { font-family: var(--mono); font-size: .85em; background: var(--sign-deep); color: var(--teal); padding: 1px 6px; border-radius: 5px; word-break: break-all; }
+
+  /* comparison slider */
+  .cmp { position: relative; margin: 18px 0 10px; border: 1px solid var(--line-strong); border-radius: 12px; overflow: hidden; background: var(--sign-deep); user-select: none; }
+  .cmp img { display: block; width: 100%; height: auto; }
+  .cmp .after-wrap { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; overflow: hidden; border-left: 2px solid var(--amber); }
+  .cmp .after-wrap img { max-width: none; position: absolute; top: 0; right: 0; height: 100%; object-fit: cover; object-position: right top; }
+  .cmp .tag { position: absolute; top: 10px; font-family: var(--mono); font-size: .7rem; letter-spacing: .06em; padding: 3px 9px; border-radius: 5px; background: rgba(12,47,76,.85); }
+  .cmp .tag.b { left: 10px; color: var(--amber); }
+  .cmp .tag.a { right: 10px; color: var(--teal); }
+  .cmp input[type=range] { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; margin: 0; height: 28px; opacity: .85; cursor: ew-resize; accent-color: var(--amber); }
+  .cmp-note { color: var(--faint); font-size: .85rem; margin: 0 0 8px; }
+
+  figure.solo { margin: 16px 0; }
+  figure.solo img { display: block; width: 100%; max-width: 760px; border: 1px solid var(--line-strong); border-radius: 12px; }
+  figure.solo figcaption { color: var(--faint); font-size: .85rem; margin-top: 8px; max-width: 75ch; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
+  .fact { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: .9rem; color: var(--muted); }
+  .fact b { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 2px; }
+  .fact.warn b { color: var(--amber); }
+
+  /* decision buttons */
+  .decide { display: flex; gap: 10px; align-items: center; margin: 14px 0 4px; flex-wrap: wrap; }
+  .decide .q { color: var(--faint); font-size: .88rem; margin-right: 4px; }
+  button.v { font-family: var(--sans); font-size: .88rem; font-weight: 600; padding: 7px 16px; border-radius: 8px; cursor: pointer; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); transition: all .15s ease; }
+  button.v:hover { border-color: var(--ink); color: var(--ink); }
+  button.v.yes[aria-pressed=true] { background: var(--teal); border-color: var(--teal); color: var(--sign-deep); }
+  button.v.no[aria-pressed=true] { background: var(--brick); border-color: var(--brick); color: #fff; }
+  .state { font-family: var(--mono); font-size: .78rem; color: var(--faint); }
+
+  /* name table */
+  .table-scroll { overflow-x: auto; border: 1px solid var(--line-strong); border-radius: 12px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; background: var(--panel); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-family: var(--mono); font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); background: var(--sign-deep); white-space: nowrap; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(238,243,248,.04); }
+  td .old { color: var(--faint); text-decoration: line-through; text-decoration-color: rgba(240,179,84,.7); }
+  td .arrow { color: var(--amber); padding: 0 6px; }
+  td .new { font-weight: 500; }
+  .reason { font-family: var(--mono); font-size: .68rem; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+  .reason.applied { background: var(--teal); color: var(--sign-deep); }
+  .reason.rejected-david { background: var(--brick); color: #fff; }
+  .reason.flagged, .reason.layout-review, .reason.already-present, .reason.no-row, .reason.multi-pand, .reason.shared-pand { border: 1px solid var(--amber); color: var(--amber); }
+  .note { color: var(--faint); font-size: .8rem; max-width: 46ch; }
+  .rowbtns { display: flex; gap: 6px; }
+  .rowbtns button.v { padding: 3px 10px; font-size: .78rem; }
+
+  /* sticky decisions bar */
+  #bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--sign-deep); border-top: 1px solid var(--line-strong); z-index: 30; }
+  #bar .wrap { display: flex; align-items: center; gap: 18px; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+  #counts { font-family: var(--mono); font-size: .85rem; color: var(--muted); margin-right: auto; }
+  #counts b { color: var(--ink); }
+  #download { font-family: var(--sans); font-weight: 600; font-size: .9rem; padding: 9px 18px; border-radius: 8px; border: none; background: var(--amber); color: var(--sign-deep); cursor: pointer; }
+  #download:hover { filter: brightness(1.1); }
+  #reset { background: transparent; border: 1px solid var(--line-strong); color: var(--muted); font-size: .82rem; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+  footer { padding: 30px 0 40px; color: var(--faint); font-size: .85rem; max-width: 75ch; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Fixes review <span class="slash">/</span> mistral/fixes-a-b</h1>
+    <p class="lede">Two fixes are <strong>applied on the branch</strong> with real before/after frames of the game;
+    three items are <strong>flagged, not applied</strong>, with the evidence and the blocker for each.
+    Branch state: 39/39 targeted tests green, lint green, no compiled cells or bundles committed.</p>
+    <p class="howto"><strong>How to review:</strong> drag the slider on each before/after pair. Use the
+    <em>Approve</em> / <em>Reject</em> buttons on every item — your choices save in this browser and the
+    bar at the bottom downloads them as a JSON file you can send back to me. Nothing here changes the game; it only records your decisions.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="awning">
+    <div class="sec-head"><h2>1. Low awnings — clearance clamp</h2><span class="badge applied">Applied</span></div>
+    <p class="sub">The ride template path drew awning valances as low as <strong>0.75 m over the pavement</strong>, covering door tops
+    (job B: 149 template fronts, effectively all under 2.3 m). The fix keeps the wall attachment and clamps the nose so the
+    valance bottom never drops below <strong>base + 2.3 m</strong> — a shallower awning — and skips the awning when even the
+    attachment cannot clear. Fronts that already cleared keep their exact old geometry. Code: <code>src/canalRecall/retailFront.ts</code> awning block.
+    Honest note: Café Pollux itself is covered by a bespoke GLB (<code>prins-hendrikkade-120-129</code>), so its baked awning is
+    untouched by this fix — the pair below is a real template-path florist front (SEVGI).</p>
+    <div class="cmp" data-cmp>
+      <img src="img/awning-before.jpg" alt="Before: the green awning hangs low over the SEVGI florist windows">
+      <div class="after-wrap"><img src="img/awning-after.jpg" alt="After: the awning is shallower, valance raised clear of the window"></div>
+      <span class="tag b">BEFORE · origin/main</span><span class="tag a">AFTER · this branch</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Before after slider">
+    </div>
+    <p class="cmp-note mono">Pose 52.374930, 4.873075, heading 90° · shot with npm run frame -- --before (cells rebaked locally for the pictures only, not committed)</p>
+    <div class="facts">
+      <div class="fact"><b>valance ≥ base + 2.3 m</b>was base + effGroundM − 1.45 (0.75–2.15 m)</div>
+      <div class="fact"><b>149 template fronts</b>florist + greengrocer rows this path draws</div>
+      <div class="fact"><b>39/39 tests, lint green</b>shopNoteFixes, shopfront, shopProps suites</div>
+    </div>
+    <div class="decide" data-item="awning">
+      <span class="q">Keep this fix on the branch?</span>
+      <button class="v yes" data-v="approve" aria-pressed="false">Approve</button>
+      <button class="v no" data-v="reject" aria-pressed="false">Reject</button>
+      <span class="state"></span>
+    </div>
+  </section>
+
+  <section id="name209">
+    <div class="sec-head"><h2>2. Kinkerstraat 209 — Pearle → Specsavers</h2><span class="badge applied">Applied</span></div>
+    <p class="sub">Job A's one mechanically clean correction: a chain-word swap on the same optician row
+    (<code>@pearle</code> → <code>@specsavers</code>), applied as a note fix in <code>src/canalRecall/shopNoteFixes.ts</code>
+    and rebuilt into <code>shop-templates.json</code> (9/9 note-fix tests pass). Job A evidence: two independent sources agree.</p>
+    <div class="cmp" data-cmp>
+      <img src="img/name-before.jpg" alt="Before: the fascia board reads Pearle opticiens">
+      <div class="after-wrap"><img src="img/name-after.jpg" alt="After: the fascia board reads Specsavers"></div>
+      <span class="tag b">BEFORE · origin/main</span><span class="tag a">AFTER · this branch</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Before after slider">
+    </div>
+    <p class="cmp-note mono">Pose 52.365618, 4.866246, heading 158° · the chain front redrew with the Specsavers board and logo</p>
+    <div class="decide" data-item="name-209">
+      <span class="q">Keep this correction?</span>
+      <button class="v yes" data-v="approve" aria-pressed="false">Approve</button>
+      <button class="v no" data-v="reject" aria-pressed="false">Reject</button>
+      <span class="state"></span>
+    </div>
+  </section>
+
+  <section id="wheels">
+    <div class="sec-head"><h2>3. Shop-bike wheels 12 → 32 sides</h2><span class="badge flagged">Flagged · not applied</span></div>
+    <p class="sub">I built and baked the 32-side wheels, but the repo's checks cap the bike's triangles and
+    <strong>no side increase fits</strong>: the side-on LOD must stay 150–300 tris (32 sides costs 404) and the perpendicular
+    LOD ≤ 340 (32 sides costs 693; even 13 sides breaks it). One test also hardcodes the 12-side tyre count.
+    Per the project rules I did not loosen those checks, so this is <strong>your call</strong>: a deliberate budget raise
+    by the coordinator, or drop it. The bake itself works — counts below are measured, not estimated.</p>
+    <figure class="solo">
+      <img src="img/wheels-before.jpg" alt="Before: shop-window bike wheels drawn as twelve-sided polygons">
+      <figcaption class="mono">BEFORE · the 12-side wheels on the shop window wall (pose 52.361907, 4.940009, heading 270°; the after-frame pose crashed the headless page twice, so no after picture — the change is not applied anyway)</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact warn"><b>325 → 693 tris</b>perpendicular LOD vs cap ≤ 340</div>
+      <div class="fact warn"><b>220 → 404 tris</b>side-on LOD vs cap 150–300</div>
+      <div class="fact"><b>window LOD unchanged</b>87 tris, stays 10 sides behind glass</div>
+    </div>
+    <div class="decide" data-item="wheels">
+      <span class="q">Pursue a budget review for 32-side wheels?</span>
+      <button class="v yes" data-v="approve" aria-pressed="false">Yes, pursue</button>
+      <button class="v no" data-v="reject" aria-pressed="false">Drop it</button>
+      <span class="state"></span>
+    </div>
+  </section>
+
+  <section id="takumi">
+    <div class="sec-head"><h2>4. The TAKUMI RAMEN spray</h2><span class="badge flagged">Flagged · not applied</span></div>
+    <p class="sub">Your correction exposed a real regression: the game draws <strong>TAKUMI RAMEN on four pands across the city</strong>,
+    but Takumi has one location — Kinkerstraat 140A, whose pand (<code>0363100012237340</code>, shared with 142) the game already
+    draws correctly. Job A's "Dr. Pieper at 142H" was a misread of that shared pand; no rename was made there.
+    The other spellings below need street checks before any edit — I did not touch them.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Pand</th><th>Where the game draws TAKUMI RAMEN</th><th>Coordinates</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">0363100012237340</td><td>Kinkerstraat 140A/142 — <strong>correct</strong>, Takumi is really here</td><td class="mono">4.869240, 52.366524</td></tr>
+          <tr><td class="mono">0363100012107876</td><td>row, eatery template</td><td class="mono">4.891530, 52.347899</td></tr>
+          <tr><td class="mono">0363100012165314</td><td>row, eatery template</td><td class="mono">4.890444, 52.356361</td></tr>
+          <tr><td class="mono">0363100012171063</td><td>row + unit</td><td class="mono">4.895081, 52.377356</td></tr>
+          <tr><td class="mono">0363100012168736</td><td>unit</td><td class="mono">4.882600, 52.364795</td></tr>
+          <tr><td class="mono">0363100012236388</td><td>unit</td><td class="mono">4.890696, 52.356375</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="decide" data-item="takumi-spray">
+      <span class="q">Street-check the five wrong spellings?</span>
+      <button class="v yes" data-v="approve" aria-pressed="false">Yes, check them</button>
+      <button class="v no" data-v="reject" aria-pressed="false">Leave as is</button>
+      <span class="state"></span>
+    </div>
+  </section>
+
+  <section id="names">
+    <div class="sec-head"><h2>5. The other 37 name corrections</h2><span class="badge flagged">Flagged · not applied</span></div>
+    <p class="sub">Job A found 39 high-confidence tenant changes. Inspecting the published extract before editing showed why the other
+    37 are <strong>not safe as bulk row swaps</strong>: many new names already appear in the extract while the stale word lingers on
+    another unit or the row; some tenants span several pands or share one; some pands have no row at all. Bulk-applying would add
+    conflicts, not remove them. Each row below says what the game draws now and what blocks the fix. Approve rows you want done as a
+    follow-up <strong>per-unit layout pass with street photos</strong> — that is a bigger job than this branch.</p>
+    <div class="table-scroll">
+      <table id="nametable">
+        <thead><tr><th>Address</th><th>Game draws now</th><th>Current tenant (job A)</th><th>Status</th><th>Why not applied / note</th><th>Follow-up</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>Branch <strong>mistral/fixes-a-b</strong> (from origin/main db942f0c03). Applied: retailFront.ts awning clamp,
+    shopNoteFixes.ts + shop-templates.json (Kinkerstraat 209). Reverted after measurement: the 32-side wheel bake.
+    Never committed per the rules: world cells, bundles, covers.json, retail-bays.json. Frames shot with
+    <code>npm run frame -- --before</code>; spot cells rebaked locally with <code>npm run world:compile -- --shell --at=… --install</code> and restored afterwards.</p>
+  </footer>
+</main>
+
+<div id="bar">
+  <div class="wrap">
+    <span id="counts">0 of 0 decided</span>
+    <button id="reset">Reset</button>
+    <button id="download">Download decisions JSON</button>
+  </div>
+</div>
+
+<script>
+const NAME_ROWS = [{"address": "Haarlemmerdijk 48H", "pand": "0363100012176278", "game": "", "current": "Kitsch Kitchen Amsterdam", "trade": "", "rowNow": "souvenir / (no word)", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Haarlemmerdijk 63", "pand": "0363100012176283", "game": "", "current": "Speciaalzaak en slagerij Buzhu", "trade": "butcher", "rowNow": "butcher / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Haarlemmerdijk 145", "pand": "0363100012169540", "game": "", "current": "Snackbar De Dijk 145", "trade": "fast_food", "rowNow": "frites / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Haarlemmerdijk 149", "pand": "0363100012171352", "game": "", "current": "Medicijnman Apotheek Mouw & Kruysse", "trade": "pharmacy", "rowNow": "apotheek / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Haarlemmerdijk 161", "pand": "0363100012171348", "game": "THRIVE", "current": "The Movies Amsterdam B.V.", "trade": "indie movie theater", "rowNow": "famHealth / THRIVE", "reason": "multi-pand", "note": "5 pands share this tenant; needs a per-pand layout decision."}, {"address": "Haarlemmerstraat 60H", "pand": "0363100012175206", "game": "", "current": "Fratellini", "trade": "sandwich spot", "rowNow": "no row", "reason": "no-row", "note": "No row in the extract; a new row needs an anchor and a template choice — street photo first."}, {"address": "Haarlemmerstraat 124D", "pand": "0363100012167529", "game": "", "current": "Amsterdam Catacombs", "trade": "escape room", "rowNow": "no row", "reason": "no-row", "note": "No row in the extract; a new row needs an anchor and a template choice — street photo first."}, {"address": "Haarlemmerstraat 142", "pand": "0363100012176105", "game": "KOFFIEHUIS", "current": "Hairstyling Manous", "trade": "hair salon", "rowNow": "coffeeBar / KOFFIEHUIS", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Kinkerstraat 21H", "pand": "0363100012165338", "game": "SILKTHAI", "current": "Salumeria Italiana", "trade": "food and beverage retail", "rowNow": "beautySalon / SILKTHAI", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Kinkerstraat 58A", "pand": "0363100012236441", "game": "TEAHOUSE", "current": "Tea's Delight", "trade": "tea room", "rowNow": "eatery / OTEMBA RAMEN", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Kinkerstraat 67H", "pand": "0363100012156997", "game": "", "current": "Mount Everest Shop", "trade": "newsagent", "rowNow": "tobacco / ", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Kinkerstraat 71A", "pand": "0363100012236453", "game": "Vitaminstore", "current": "Poké Perfect", "trade": "hawaiian restaurant", "rowNow": "chemist / @vitaminstore", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Kinkerstraat 99", "pand": "0363100012092013", "game": "LOWIE KOPIE", "current": "\"alles\" Ongeregelde Goederen", "trade": "market", "rowNow": "ah / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Kinkerstraat 142H", "pand": "0363100012237340", "game": "TAKUMI RAMEN", "current": "Dr. Pieper", "trade": "", "rowNow": "eatery / TAKUMI RAMEN", "reason": "rejected-david", "note": "David 2026-12-23: Takumi still at 140A — 140A and 142 share this pand; the game already draws TAKUMI RAMEN there. Job A misread; no rename."}, {"address": "Kinkerstraat 161", "pand": "0363100012079593", "game": "BEST STYLES", "current": "VILA Clothes", "trade": "", "rowNow": "boutique / VERA MODE", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Kinkerstraat 182", "pand": "0363100012233470", "game": "", "current": "Kema Vlees", "trade": "butcher", "rowNow": "butcher / (no word)", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Kinkerstraat 209", "pand": "0363100012130890", "game": "Pearle", "current": "Specsavers", "trade": "", "rowNow": "optician / @specsavers", "reason": "applied", "note": "Applied on this branch: row @pearle -> @specsavers (optician), shop-templates.json rebuilt, 9/9 note-fix tests pass."}, {"address": "Kinkerstraat 232H", "pand": "0363100012163768", "game": "", "current": "West. Union Benelux Mt Limited", "trade": "bank", "rowNow": "famGoods / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Kinkerstraat 237", "pand": "0363100012078005", "game": "ZEEMAN", "current": "Ferganza", "trade": "clothes", "rowNow": "phone / (no word)", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Kinkerstraat 256H", "pand": "0363100012156816", "game": "MAPFOUR", "current": "Intertoys", "trade": "toy store", "rowNow": "bike / MAPFOUR", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Kinkerstraat 317", "pand": "0363100012080487", "game": "UNIVERSAL NAILS", "current": "Beijing massage", "trade": "massage", "rowNow": "bestseller / (no word)", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Kinkerstraat 390H", "pand": "0363100012071767", "game": "", "current": "Café Loyalty", "trade": "bar", "rowNow": "no row", "reason": "no-row", "note": "No row in the extract; a new row needs an anchor and a template choice — street photo first."}, {"address": "Jan Evertsenstraat 7H", "pand": "0363100012159654", "game": "", "current": "Beautysalon Tetuan", "trade": "hair salon", "rowNow": "vacant / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Jan Evertsenstraat 20", "pand": "0363100012062355", "game": "", "current": "Snackbar Marja", "trade": "snack place", "rowNow": "no row", "reason": "no-row", "note": "No row in the extract; a new row needs an anchor and a template choice — street photo first."}, {"address": "Jan Evertsenstraat 29H", "pand": "0363100012125072", "game": "", "current": "Caseus Amsterdam", "trade": "cheese", "rowNow": "cheese / (no word)", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Jan Evertsenstraat 43", "pand": "0363100012091079", "game": "", "current": "Lechkar Rijwielen en Bromfietsen A", "trade": "bicycle store", "rowNow": "no row", "reason": "no-row", "note": "No row in the extract; a new row needs an anchor and a template choice — street photo first."}, {"address": "Jan Evertsenstraat 94H", "pand": "0363100012107849", "game": "", "current": "Escapium Escape Room Utrecht", "trade": "recreation center", "rowNow": "no row", "reason": "no-row", "note": "No row in the extract; a new row needs an anchor and a template choice — street photo first."}, {"address": "Jan Evertsenstraat 134H", "pand": "0363100012133377", "game": "", "current": "Sil's Natuurvlees", "trade": "butcher", "rowNow": "butcher / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Ferdinand Bolstraat 1", "pand": "0363100012237337", "game": "PHOTOQBOOKSHOP", "current": "SALSA SHOP Ferdinand Bolstraat", "trade": "fast_food", "rowNow": "fastFood / @salsa-shop", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Ferdinand Bolstraat 75", "pand": "0363100012244385", "game": "Rituals", "current": "Vodafone en Ziggo Amsterdam Ferdinand Bolstraat", "trade": "telecommunication", "rowNow": "cosmetics / @rituals", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Ferdinand Bolstraat 93A", "pand": "0363100012233666", "game": "RIPS VINTAGE", "current": "HEMA", "trade": "department_store", "rowNow": "hema / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Ferdinand Bolstraat 131", "pand": "0363100012101987", "game": "KELLYS EXPAT SHOPPING", "current": "Sessions Hairdressing", "trade": "hairdresser", "rowNow": "hairdresser / SESSIONS", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Ferdinand Bolstraat 323", "pand": "0363100012096133", "game": "", "current": "Poundwise Holding B.V.", "trade": "financial service", "rowNow": "no row", "reason": "no-row", "note": "No row in the extract; a new row needs an anchor and a template choice — street photo first."}, {"address": "Utrechtsestraat 9", "pand": "0363100012169214", "game": "", "current": "Starbucks", "trade": "cafe", "rowNow": "no row", "reason": "shared-pand", "note": "Two addresses share this pand (Utrechtsestraat 9 + 11); needs a units layout, not a row swap."}, {"address": "Utrechtsestraat 11", "pand": "0363100012169214", "game": "", "current": "Bar Restaurant Oche", "trade": "restaurant", "rowNow": "no row", "reason": "shared-pand", "note": "Two addresses share this pand (Utrechtsestraat 9 + 11); needs a units layout, not a row swap."}, {"address": "Utrechtsestraat 77H", "pand": "0363100012178867", "game": "", "current": "Choose Happiness", "trade": "gift", "rowNow": "souvenir / (no word)", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Utrechtsestraat 82", "pand": "0363100012178785", "game": "RITUALS", "current": "Holland & Barrett", "trade": "supplement store", "rowNow": "chemist / @holland-and-barrett", "reason": "already-present", "note": "The new name already appears in the extract (names/units/row) — the stale word lingers elsewhere; needs unit-level cleanup, not a row swap."}, {"address": "Utrechtsestraat 86H", "pand": "0363100012178688", "game": "", "current": "MedicijnMan Apotheek", "trade": "pharmacy", "rowNow": "apotheek / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}, {"address": "Utrechtsestraat 104", "pand": "0363100012178524", "game": "", "current": "Cigars & More (verheijen)", "trade": "smoke shop", "rowNow": "tobacco / (no word)", "reason": "layout-review", "note": "Row/units carry competing words; needs a per-unit layout decision with a street photo."}];
+
+// render the name table
+const tbody = document.querySelector('#nametable tbody');
+for (const r of NAME_ROWS) {
+  const tr = document.createElement('tr');
+  const reasonLabel = { 'applied':'applied', 'rejected-david':'rejected by you', 'layout-review':'layout review', 'already-present':'already in extract', 'no-row':'no row', 'multi-pand':'multi-pand', 'shared-pand':'shared pand' }[r.reason] || r.reason;
+  tr.innerHTML = `<td><strong>${r.address}</strong><br><span class="mono" style="color:var(--faint)">${r.pand}</span></td>
+    <td>${r.game ? `<span class="old">${r.game}</span>` : '<span style="color:var(--faint)">no name drawn</span>'}<br><span class="mono" style="color:var(--faint);font-size:.75rem">${r.rowNow}</span></td>
+    <td><span class="new">${r.current}</span>${r.trade ? `<br><span style="color:var(--faint);font-size:.78rem">${r.trade}</span>` : ''}</td>
+    <td><span class="reason ${r.reason}">${reasonLabel}</span></td>
+    <td class="note">${r.note}</td>
+    <td><div class="rowbtns" data-item="name-${r.pand}-${r.address}">
+      <button class="v yes" data-v="approve" aria-pressed="false" title="Do this in a follow-up layout pass">Do</button>
+      <button class="v no" data-v="reject" aria-pressed="false" title="Skip">Skip</button>
+    </div></td>`;
+  tbody.appendChild(tr);
+}
+
+// decisions state
+const KEY = 'fixes-review-decisions-v1';
+let decisions = {};
+try { decisions = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+const items = [...document.querySelectorAll('[data-item]')];
+const total = items.length;
+
+function paint() {
+  let done = 0, yes = 0;
+  for (const el of items) {
+    const id = el.dataset.item, v = decisions[id];
+    if (v) done++;
+    if (v === 'approve') yes++;
+    for (const b of el.querySelectorAll('button.v')) b.setAttribute('aria-pressed', String(decisions[id] === b.dataset.v));
+    const st = el.querySelector('.state');
+    if (st) st.textContent = v ? (v === 'approve' ? '✓ approved' : '✗ rejected') : '';
+  }
+  document.getElementById('counts').innerHTML = `<b>${done}</b> of ${total} decided · <b>${yes}</b> approved · <b>${done - yes}</b> rejected`;
+  localStorage.setItem(KEY, JSON.stringify(decisions));
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('button.v');
+  if (!b) return;
+  const box = b.closest('[data-item]');
+  const id = box.dataset.item, v = b.dataset.v;
+  decisions[id] = decisions[id] === v ? undefined : v;
+  if (!decisions[id]) delete decisions[id];
+  paint();
+});
+document.getElementById('reset').addEventListener('click', () => { decisions = {}; paint(); });
+document.getElementById('download').addEventListener('click', () => {
+  const payload = { branch: 'mistral/fixes-a-b', date: new Date().toISOString(), decisions,
+    items: items.map(el => ({ id: el.dataset.item, decision: decisions[el.dataset.item] ?? 'undecided' })) };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' }));
+  a.download = 'fixes-review-decisions.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+// comparison sliders
+for (const cmp of document.querySelectorAll('[data-cmp]')) {
+  const wrap = cmp.querySelector('.after-wrap'), range = cmp.querySelector('input[type=range]');
+  const img = wrap.querySelector('img');
+  const set = () => {
+    const v = Number(range.value);
+    wrap.style.width = (100 - v) + '%';
+    img.style.width = cmp.clientWidth + 'px';
+  };
+  range.addEventListener('input', set);
+  new ResizeObserver(set).observe(cmp);
+  set();
+}
+paint();
+</script>
+</body>
+</html>

@@ -137,4 +137,11 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'telecom', word: '@mediamarkt', s: [4.938242, 52.397528, 4.938573, 52.397394] },
       { template: 'clothes', word: '@decathlon', s: [4.938574, 52.397395, 4.938674, 52.397355] },
     ] },
+  // Job A (mistral/shop-tenants, 2026-12-23): of the 39 high-confidence tenant changes only this one is a
+  // mechanically clean row swap (same template, chain word, no competing unit words); the rest need per-unit
+  // layout review first — see docs/handoff/fixes-a-b.md. Job A's Dr. Pieper at Kinkerstraat 142H was a
+  // misread: 140A and 142 share pand 0363100012237340, where the game already draws TAKUMI RAMEN at 140A
+  // (David, 2026-12-23: "takumi is still there"), so no rename there.
+  { note: 'jobA-20261223', place: 'Kinkerstraat 209 (Specsavers)', pand: P('012130890'), why: 'job A high-confidence (two independent sources agree): Specsavers at Kinkerstraat 209, not Pearle; chain word swap on the same optician row',
+    row: { template: 'optician', word: '@specsavers' } },
 ];

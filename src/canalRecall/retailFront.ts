@@ -1631,9 +1631,19 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const awning = slot ? undefined : input.awning ?? look.awning;
   if (awning) {
     const useMarkies = MARKIES_TEMPLATES.has(input.template);
-    for (const [p0, p1] of pieces) {
-      if (useMarkies) b.markies(p0, p1, 1.05, bottom - 0.04, bottom - 0.58, awning, frame);
-      else b.slope(p0, p1, 1.1, bottom - 0.05, bottom - 0.55, awning);
+    // Job B low-awnings (docs/investigations/low-awnings.md): the valance hung at base + effGroundM - 1.45, as
+    // low as 0.75 m over the pavement, covering the door top (Café Pollux). Keep the wall attachment, clamp the
+    // nose so the valance bottom (nose - 0.18 slope / - 0.16 markies) never drops below base + 2.3 m — a
+    // shallower awning — and skip the awning when even the wall attachment cannot clear. Fronts that already
+    // cleared keep their exact old geometry.
+    const wallY = bottom - (useMarkies ? 0.04 : 0.05), valanceM = useMarkies ? 0.16 : 0.18, dropM = useMarkies ? 0.58 : 0.55;
+    const clearY = base + 2.3;
+    if (wallY - 0.02 - valanceM >= clearY) {
+      const noseY = Math.min(wallY - 0.02, Math.max(bottom - dropM, clearY + valanceM));
+      for (const [p0, p1] of pieces) {
+        if (useMarkies) b.markies(p0, p1, 1.05, wallY, noseY, awning, frame);
+        else b.slope(p0, p1, 1.1, wallY, noseY, awning);
+      }
     }
   }
   const bladeAt = look.blade && !slot ? templateBladeAt(door && door.a0 < (s0 + s1) / 2 ? 'start' : 'end', s0, s1, input.span, drawnWord) : null;
