@@ -6950,6 +6950,23 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     gold: {slot: 'paint', measured: '#c69d4d', why: 'the brass revolving door, poster frames and crown'},
     red: {slot: 'paint', measured: '#bd332c', why: 'the red coat of arms, posters and the roof letters'},
   },
+  'begijnhofkapel': {
+    brick: {slot: 'brick', measured: '#b08468', why: 'the warm brown brick of the chapel\'s long street wall (January 2025 sunlit, June 2025 shaded)'},
+    greyBrick: {slot: 'brick', measured: '#8a7265', why: 'palette name only: the darker brown brick of the service wing and the gable house'},
+    red: {slot: 'brick', measured: '#a8644e', why: 'palette name only: the red brick of the two neo-renaissance houses and the arches over the windows'},
+    ochre: {slot: 'brick', measured: '#a87a5f', why: 'palette name only: the light red-brown brick of the oriel house'},
+    stone: {slot: 'stone', measured: '#cdb98f', why: 'the sandstone bands, cross windows and gable copings'},
+    concrete: {slot: 'stucco', measured: '#eeebe0', why: 'palette name only: white painted cornices, window casings, piers and the white oriel'},
+    white: {slot: 'frame', measured: '#f2f0e8', why: 'the white sash windows'},
+    glass: {slot: 'glass', measured: '#5f7482', why: 'window glass'},
+    bronze: {slot: 'paint', measured: '#5a3b2e', why: 'palette name only: the dark varnished oriel, doors and shop frames'},
+    pink: {slot: 'door', measured: '#9b2f27', why: 'palette name only: the red door of the oriel house'},
+    green: {slot: 'paint', measured: '#2b302e', why: 'palette name only: iron window bars, wall anchors and the balcony railing'},
+    copper: {slot: 'roofTile', measured: '#94604c', why: 'palette name only: the red pantiles of the low house'},
+    slate: {slot: 'roofTile', measured: '#5b6975', why: 'the blue-grey glazed pantiles'},
+    gold: {slot: 'paint', measured: '#9fb0b4', why: 'palette name only: the pale blue-grey zinc drainpipes'},
+    frame: {slot: 'frame', measured: '#cdb98f', why: 'the sandstone mullions and transoms of the cross windows'},
+  },
 };
 
 // Painted things that the palette names made brick (painted-not-brick.ts); a model's own entry wins.

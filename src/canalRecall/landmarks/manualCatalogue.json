@@ -4717,7 +4717,24 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free reconstruction. Exact sharedBAG plan, two bent three-bay fronts, Empire windows and projecting stone portal. Authored simplified rear roof/wall divisions within current3DBAG height; church has no spire. EnglishReformedChurch and neighboring houses retained."
     },
-    "bagYear": 1671
+    "bagYear": 1671,
+    "materialOverrides": {
+      "brick": "#b08468",
+      "greyBrick": "#8a7265",
+      "red": "#a8644e",
+      "ochre": "#a87a5f",
+      "stone": "#cdb98f",
+      "concrete": "#eeebe0",
+      "white": "#f2f0e8",
+      "glass": "#5f7482",
+      "bronze": "#5a3b2e",
+      "pink": "#9b2f27",
+      "green": "#2b302e",
+      "copper": "#94604c",
+      "slate": "#5b6975",
+      "gold": "#9fb0b4",
+      "frame": "#cdb98f"
+    }
   },
   {
     "id": "huis-de-pinto",
