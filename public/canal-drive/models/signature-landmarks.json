@@ -360161,6 +360161,1461 @@
       "triangles": 36456,
       "bytes": 450004,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "narva-250155": {
+      "id": "narva-250155",
+      "name": "Narva-eiland 250155",
+      "modelUrl": "./models/narva-250155.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012250155",
+        "NL.IMBAG.Pand.0363100012250162"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88098361,
+          52.39307149
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 122,
+        "widthMetres": 141.3
+      },
+      "surveyed": {
+        "anchor": [
+          4.88098361,
+          52.39307149
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012250155 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00059 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.1,
+      "galleryView": {
+        "yawDeg": 320,
+        "pitchDeg": 14
+      },
+      "bagYear": 2019,
+      "materialOverrides": {
+        "frame": "#3f4649",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#54585a",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#86705f",
+        "red": "#b2604a",
+        "pink": "#87534d",
+        "greyBrick": "#9b9289",
+        "blue": "#84898f",
+        "ochre": "#c9a970",
+        "stone": "#e6e3da",
+        "white": "#efede6",
+        "concrete": "#b9b3aa",
+        "green": "#6f6468"
+      },
+      "attribution": {
+        "title": "Narva-eiland 250155",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00059/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8812854,
+                52.3931629
+              ],
+              [
+                4.8812865,
+                52.3931634
+              ],
+              [
+                4.8812901,
+                52.3931653
+              ],
+              [
+                4.881287,
+                52.3931676
+              ],
+              [
+                4.8813154,
+                52.3931823
+              ],
+              [
+                4.8813185,
+                52.3931801
+              ],
+              [
+                4.881331,
+                52.3931866
+              ],
+              [
+                4.8813279,
+                52.3931889
+              ],
+              [
+                4.8813561,
+                52.3932035
+              ],
+              [
+                4.8813593,
+                52.3932013
+              ],
+              [
+                4.881484,
+                52.393266
+              ],
+              [
+                4.881511,
+                52.39328
+              ],
+              [
+                4.8814898,
+                52.3932952
+              ],
+              [
+                4.8815499,
+                52.3933261
+              ],
+              [
+                4.8814304,
+                52.3934121
+              ],
+              [
+                4.8814257,
+                52.3934154
+              ],
+              [
+                4.8814134,
+                52.3934242
+              ],
+              [
+                4.8812882,
+                52.3933592
+              ],
+              [
+                4.881312,
+                52.3933421
+              ],
+              [
+                4.8812508,
+                52.3933103
+              ],
+              [
+                4.881227,
+                52.3933275
+              ],
+              [
+                4.8810463,
+                52.3932336
+              ],
+              [
+                4.8810701,
+                52.3932165
+              ],
+              [
+                4.8809487,
+                52.3931535
+              ],
+              [
+                4.880925,
+                52.3931707
+              ],
+              [
+                4.8806874,
+                52.3930473
+              ],
+              [
+                4.8807111,
+                52.3930301
+              ],
+              [
+                4.8804042,
+                52.3928708
+              ],
+              [
+                4.8803804,
+                52.3928879
+              ],
+              [
+                4.880281,
+                52.3928363
+              ],
+              [
+                4.8802814,
+                52.3928354
+              ],
+              [
+                4.8802921,
+                52.3928131
+              ],
+              [
+                4.8802942,
+                52.3928086
+              ],
+              [
+                4.8803435,
+                52.3927054
+              ],
+              [
+                4.8803443,
+                52.3927058
+              ],
+              [
+                4.8804463,
+                52.3927585
+              ],
+              [
+                4.8804715,
+                52.3927406
+              ],
+              [
+                4.880536,
+                52.3927741
+              ],
+              [
+                4.8805377,
+                52.392775
+              ],
+              [
+                4.880593,
+                52.3928037
+              ],
+              [
+                4.8805945,
+                52.3928045
+              ],
+              [
+                4.8806927,
+                52.3928555
+              ],
+              [
+                4.8807438,
+                52.392882
+              ],
+              [
+                4.8808136,
+                52.3929182
+              ],
+              [
+                4.8808395,
+                52.3929316
+              ],
+              [
+                4.8808437,
+                52.3929338
+              ],
+              [
+                4.8808178,
+                52.3929528
+              ],
+              [
+                4.881052,
+                52.3930743
+              ],
+              [
+                4.8810782,
+                52.3930556
+              ],
+              [
+                4.8810823,
+                52.3930577
+              ],
+              [
+                4.8811082,
+                52.3930712
+              ],
+              [
+                4.8811781,
+                52.3931074
+              ],
+              [
+                4.8812039,
+                52.3931208
+              ],
+              [
+                4.8812083,
+                52.3931231
+              ],
+              [
+                4.8811824,
+                52.3931418
+              ],
+              [
+                4.8812337,
+                52.3931683
+              ],
+              [
+                4.8812596,
+                52.3931496
+              ],
+              [
+                4.8812854,
+                52.3931629
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8814134,
+                52.3934242
+              ],
+              [
+                4.880281,
+                52.3928363
+              ],
+              [
+                4.8795049,
+                52.392434
+              ],
+              [
+                4.8796623,
+                52.3923205
+              ],
+              [
+                4.8802148,
+                52.3926074
+              ],
+              [
+                4.8804715,
+                52.3927406
+              ],
+              [
+                4.8808437,
+                52.3929338
+              ],
+              [
+                4.8810782,
+                52.3930556
+              ],
+              [
+                4.8812596,
+                52.3931496
+              ],
+              [
+                4.881484,
+                52.393266
+              ],
+              [
+                4.881511,
+                52.39328
+              ],
+              [
+                4.8815707,
+                52.3933109
+              ],
+              [
+                4.8814134,
+                52.3934242
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -47.884315490722656,
+          -2.0999999046325684,
+          -39.31007766723633
+        ],
+        "max": [
+          38.45930480957031,
+          16.15999984741211,
+          40.80765914916992
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88098361,
+          52.39307149
+        ],
+        "altitudeMetres": -2.0999999046325684,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 86.34362030029297,
+        "heightMetres": 18.259999752044678,
+        "depthMetres": 80.11773681640625,
+        "depthCoverage": 0.5670045068393931
+      },
+      "triangles": 18576,
+      "bytes": 247884,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "narva-247037": {
+      "id": "narva-247037",
+      "name": "Narva-eiland 247037",
+      "modelUrl": "./models/narva-247037.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012247037",
+        "NL.IMBAG.Pand.0363100012247047"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88086874,
+          52.39268491
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 115.5,
+        "widthMetres": 133.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.88086874,
+          52.39268491
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012247037 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2022-06-22_03-002621_pano_0006_000148 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.1,
+      "galleryView": {
+        "yawDeg": 140,
+        "pitchDeg": 14
+      },
+      "bagYear": 2018,
+      "materialOverrides": {
+        "frame": "#3f4649",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#54585a",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#86705f",
+        "red": "#b2604a",
+        "pink": "#87534d",
+        "greyBrick": "#9b9289",
+        "blue": "#84898f",
+        "ochre": "#c9a970",
+        "stone": "#e6e3da",
+        "white": "#efede6",
+        "concrete": "#b9b3aa",
+        "green": "#6f6468"
+      },
+      "attribution": {
+        "title": "Narva-eiland 247037",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2022-06-22_03-002621_pano_0006_000148/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8810481,
+                52.3927079
+              ],
+              [
+                4.8810515,
+                52.3927055
+              ],
+              [
+                4.8811196,
+                52.3927409
+              ],
+              [
+                4.8811253,
+                52.3927367
+              ],
+              [
+                4.8811487,
+                52.3927488
+              ],
+              [
+                4.8811429,
+                52.392753
+              ],
+              [
+                4.8811808,
+                52.3927727
+              ],
+              [
+                4.8811759,
+                52.3927763
+              ],
+              [
+                4.8811476,
+                52.3927968
+              ],
+              [
+                4.8811541,
+                52.3928002
+              ],
+              [
+                4.8811338,
+                52.3928151
+              ],
+              [
+                4.8811271,
+                52.3928117
+              ],
+              [
+                4.8811208,
+                52.3928163
+              ],
+              [
+                4.8810243,
+                52.3928858
+              ],
+              [
+                4.8810238,
+                52.3928855
+              ],
+              [
+                4.8810171,
+                52.392882
+              ],
+              [
+                4.8810116,
+                52.392886
+              ],
+              [
+                4.8809884,
+                52.392874
+              ],
+              [
+                4.880994,
+                52.39287
+              ],
+              [
+                4.8809588,
+                52.3928518
+              ],
+              [
+                4.8808988,
+                52.3928206
+              ],
+              [
+                4.8808947,
+                52.3928185
+              ],
+              [
+                4.8809231,
+                52.3927977
+              ],
+              [
+                4.8806904,
+                52.3926769
+              ],
+              [
+                4.8806884,
+                52.3926783
+              ],
+              [
+                4.8805578,
+                52.3926105
+              ],
+              [
+                4.8805598,
+                52.3926091
+              ],
+              [
+                4.8804244,
+                52.3925388
+              ],
+              [
+                4.8804237,
+                52.3925384
+              ],
+              [
+                4.8804701,
+                52.3924409
+              ],
+              [
+                4.8804844,
+                52.3924108
+              ],
+              [
+                4.8805765,
+                52.3924588
+              ],
+              [
+                4.8805732,
+                52.3924613
+              ],
+              [
+                4.8805654,
+                52.392467
+              ],
+              [
+                4.8806759,
+                52.392524
+              ],
+              [
+                4.8806773,
+                52.3925247
+              ],
+              [
+                4.8806794,
+                52.3925232
+              ],
+              [
+                4.8807166,
+                52.3925426
+              ],
+              [
+                4.8807223,
+                52.3925386
+              ],
+              [
+                4.8807781,
+                52.3925675
+              ],
+              [
+                4.8807725,
+                52.3925717
+              ],
+              [
+                4.8808095,
+                52.392591
+              ],
+              [
+                4.880808,
+                52.392593
+              ],
+              [
+                4.8809887,
+                52.3926866
+              ],
+              [
+                4.8810404,
+                52.3927135
+              ],
+              [
+                4.8810481,
+                52.3927079
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8798884,
+                52.3922963
+              ],
+              [
+                4.8800454,
+                52.3921832
+              ],
+              [
+                4.8804111,
+                52.3923727
+              ],
+              [
+                4.8804,
+                52.3923956
+              ],
+              [
+                4.8804844,
+                52.3924108
+              ],
+              [
+                4.8818413,
+                52.3931153
+              ],
+              [
+                4.8816839,
+                52.3932281
+              ],
+              [
+                4.8798884,
+                52.3922963
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -30.403085708618164,
+          -2.0999999046325684,
+          -22.33633041381836
+        ],
+        "max": [
+          21.173934936523438,
+          16.049999237060547,
+          29.41570281982422
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88086874,
+          52.39268491
+        ],
+        "altitudeMetres": -2.0999999046325684,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 51.75203323364258,
+        "heightMetres": 18.149999141693115,
+        "depthMetres": 51.5770206451416,
+        "depthCoverage": 0.3860555437510599
+      },
+      "triangles": 9056,
+      "bytes": 129176,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "narva-250156": {
+      "id": "narva-250156",
+      "name": "Narva-eiland 250156",
+      "modelUrl": "./models/narva-250156.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012250156"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87991537,
+          52.39253363
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 51.2,
+        "widthMetres": 50.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87991537,
+          52.39253363
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012250156 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00081 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.1,
+      "galleryView": {
+        "yawDeg": 320,
+        "pitchDeg": 14
+      },
+      "bagYear": 2019,
+      "materialOverrides": {
+        "frame": "#3f4649",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#54585a",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#86705f",
+        "red": "#b2604a",
+        "pink": "#87534d",
+        "greyBrick": "#9b9289",
+        "blue": "#84898f",
+        "ochre": "#c9a970",
+        "stone": "#e6e3da",
+        "white": "#efede6",
+        "concrete": "#b9b3aa",
+        "green": "#6f6468"
+      },
+      "attribution": {
+        "title": "Narva-eiland 250156",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00081/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8802696,
+              52.3926678
+            ],
+            [
+              4.8802189,
+              52.3927748
+            ],
+            [
+              4.8802076,
+              52.3927983
+            ],
+            [
+              4.880114,
+              52.3927498
+            ],
+            [
+              4.8800554,
+              52.3927194
+            ],
+            [
+              4.8800791,
+              52.3927023
+            ],
+            [
+              4.8798365,
+              52.3925765
+            ],
+            [
+              4.8798128,
+              52.3925936
+            ],
+            [
+              4.8795713,
+              52.3924683
+            ],
+            [
+              4.879595,
+              52.3924512
+            ],
+            [
+              4.8795287,
+              52.3924168
+            ],
+            [
+              4.879641,
+              52.3923358
+            ],
+            [
+              4.8796446,
+              52.3923377
+            ],
+            [
+              4.8797007,
+              52.3923667
+            ],
+            [
+              4.8797221,
+              52.3923515
+            ],
+            [
+              4.8798447,
+              52.3924153
+            ],
+            [
+              4.8798519,
+              52.3924191
+            ],
+            [
+              4.879826,
+              52.3924379
+            ],
+            [
+              4.8798812,
+              52.3924664
+            ],
+            [
+              4.8799377,
+              52.3924959
+            ],
+            [
+              4.8799634,
+              52.3924772
+            ],
+            [
+              4.8800638,
+              52.3925292
+            ],
+            [
+              4.8801148,
+              52.3925556
+            ],
+            [
+              4.8802148,
+              52.3926074
+            ],
+            [
+              4.8801887,
+              52.3926263
+            ],
+            [
+              4.8802696,
+              52.3926678
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -27.959115982055664,
+          -2.0999999046325684,
+          -29.525981903076172
+        ],
+        "max": [
+          24.06557273864746,
+          16.15999984741211,
+          22.007471084594727
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87991537,
+          52.39253363
+        ],
+        "altitudeMetres": -2.0999999046325684,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 52.024688720703125,
+        "heightMetres": 18.259999752044678,
+        "depthMetres": 51.5334529876709,
+        "depthCoverage": 1.0184476875033774
+      },
+      "triangles": 11484,
+      "bytes": 164964,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "narva-247036": {
+      "id": "narva-247036",
+      "name": "Narva-eiland 247036",
+      "modelUrl": "./models/narva-247036.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012247036"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88014022,
+          52.39232905
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 35.1,
+        "widthMetres": 35.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.88014022,
+          52.39232905
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012247036 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2022-06-22_03-002621_pano_0006_000148 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.1,
+      "galleryView": {
+        "yawDeg": 140,
+        "pitchDeg": 14
+      },
+      "bagYear": 2018,
+      "materialOverrides": {
+        "frame": "#3f4649",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#54585a",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#86705f",
+        "red": "#b2604a",
+        "pink": "#87534d",
+        "greyBrick": "#9b9289",
+        "blue": "#84898f",
+        "ochre": "#c9a970",
+        "stone": "#e6e3da",
+        "white": "#efede6",
+        "concrete": "#b9b3aa",
+        "green": "#6f6468"
+      },
+      "attribution": {
+        "title": "Narva-eiland 247036",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2022-06-22_03-002621_pano_0006_000148/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8803435,
+              52.3923423
+            ],
+            [
+              4.8803472,
+              52.3923396
+            ],
+            [
+              4.8804111,
+              52.3923727
+            ],
+            [
+              4.880386,
+              52.3924248
+            ],
+            [
+              4.8803742,
+              52.3924492
+            ],
+            [
+              4.8803495,
+              52.3925004
+            ],
+            [
+              4.8803488,
+              52.3925
+            ],
+            [
+              4.880228,
+              52.3924372
+            ],
+            [
+              4.880226,
+              52.3924386
+            ],
+            [
+              4.8801565,
+              52.3924025
+            ],
+            [
+              4.8801585,
+              52.3924011
+            ],
+            [
+              4.8800466,
+              52.3923429
+            ],
+            [
+              4.8800182,
+              52.3923636
+            ],
+            [
+              4.8800135,
+              52.3923611
+            ],
+            [
+              4.8799557,
+              52.3923312
+            ],
+            [
+              4.8799186,
+              52.3923119
+            ],
+            [
+              4.8799131,
+              52.3923159
+            ],
+            [
+              4.8798904,
+              52.392304
+            ],
+            [
+              4.8798958,
+              52.3923001
+            ],
+            [
+              4.8798891,
+              52.3922966
+            ],
+            [
+              4.8798884,
+              52.3922963
+            ],
+            [
+              4.8800454,
+              52.3921832
+            ],
+            [
+              4.8800832,
+              52.3922028
+            ],
+            [
+              4.8800889,
+              52.3921988
+            ],
+            [
+              4.8801119,
+              52.3922107
+            ],
+            [
+              4.8801063,
+              52.3922148
+            ],
+            [
+              4.8801749,
+              52.3922503
+            ],
+            [
+              4.8801711,
+              52.3922531
+            ],
+            [
+              4.8801642,
+              52.3922582
+            ],
+            [
+              4.8801664,
+              52.3922596
+            ],
+            [
+              4.8802796,
+              52.3923183
+            ],
+            [
+              4.8803361,
+              52.3923476
+            ],
+            [
+              4.8803435,
+              52.3923423
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -17.209054946899414,
+          -2.0999999046325684,
+          -19.481388092041016
+        ],
+        "max": [
+          18.453603744506836,
+          16.049999237060547,
+          16.263036727905273
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88014022,
+          52.39232905
+        ],
+        "altitudeMetres": -2.0999999046325684,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 35.74442481994629,
+        "heightMetres": 18.149999141693115,
+        "depthMetres": 35.66265869140625,
+        "depthCoverage": 1.0017600756012992
+      },
+      "triangles": 6818,
+      "bytes": 101896,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "narva-247038": {
+      "id": "narva-247038",
+      "name": "Narva-eiland 247038",
+      "modelUrl": "./models/narva-247038.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012247038"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88156404,
+          52.39307114
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 40.9,
+        "widthMetres": 42.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.88156404,
+          52.39307114
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012247038 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-16_06-25-31_02619 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16.1,
+      "galleryView": {
+        "yawDeg": 320,
+        "pitchDeg": 14
+      },
+      "bagYear": 2018,
+      "materialOverrides": {
+        "frame": "#3f4649",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#54585a",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#86705f",
+        "red": "#b2604a",
+        "pink": "#87534d",
+        "greyBrick": "#9b9289",
+        "blue": "#84898f",
+        "ochre": "#c9a970",
+        "stone": "#e6e3da",
+        "white": "#efede6",
+        "concrete": "#b9b3aa",
+        "green": "#6f6468"
+      },
+      "attribution": {
+        "title": "Narva-eiland 247038",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-16_06-25-31_02619/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8818216,
+              52.3931294
+            ],
+            [
+              4.8817871,
+              52.3931541
+            ],
+            [
+              4.8817936,
+              52.3931575
+            ],
+            [
+              4.8817731,
+              52.3931724
+            ],
+            [
+              4.8817664,
+              52.393169
+            ],
+            [
+              4.8816839,
+              52.3932281
+            ],
+            [
+              4.8816772,
+              52.3932246
+            ],
+            [
+              4.8816715,
+              52.3932287
+            ],
+            [
+              4.8816485,
+              52.3932168
+            ],
+            [
+              4.8816542,
+              52.3932127
+            ],
+            [
+              4.8816177,
+              52.3931937
+            ],
+            [
+              4.8816161,
+              52.3931929
+            ],
+            [
+              4.8815612,
+              52.3931644
+            ],
+            [
+              4.8815549,
+              52.3931612
+            ],
+            [
+              4.8815545,
+              52.3931614
+            ],
+            [
+              4.8815514,
+              52.3931598
+            ],
+            [
+              4.8815541,
+              52.393158
+            ],
+            [
+              4.8815396,
+              52.3931508
+            ],
+            [
+              4.8815057,
+              52.3931335
+            ],
+            [
+              4.8814676,
+              52.3931141
+            ],
+            [
+              4.8814659,
+              52.3931154
+            ],
+            [
+              4.8814637,
+              52.3931142
+            ],
+            [
+              4.881464,
+              52.393114
+            ],
+            [
+              4.8814624,
+              52.3931131
+            ],
+            [
+              4.8814612,
+              52.3931125
+            ],
+            [
+              4.8814339,
+              52.3930983
+            ],
+            [
+              4.8814603,
+              52.3930794
+            ],
+            [
+              4.8813393,
+              52.3930165
+            ],
+            [
+              4.8813416,
+              52.393015
+            ],
+            [
+              4.8812211,
+              52.3929527
+            ],
+            [
+              4.8812209,
+              52.3929526
+            ],
+            [
+              4.8813446,
+              52.3928635
+            ],
+            [
+              4.8813493,
+              52.3928601
+            ],
+            [
+              4.8814185,
+              52.392896
+            ],
+            [
+              4.8814151,
+              52.3928985
+            ],
+            [
+              4.8814074,
+              52.392904
+            ],
+            [
+              4.8814551,
+              52.3929284
+            ],
+            [
+              4.881459,
+              52.3929304
+            ],
+            [
+              4.881461,
+              52.3929289
+            ],
+            [
+              4.8814979,
+              52.392948
+            ],
+            [
+              4.8815037,
+              52.3929439
+            ],
+            [
+              4.8815598,
+              52.3929729
+            ],
+            [
+              4.881554,
+              52.3929771
+            ],
+            [
+              4.8815914,
+              52.3929965
+            ],
+            [
+              4.8815846,
+              52.3930011
+            ],
+            [
+              4.8815856,
+              52.3930017
+            ],
+            [
+              4.8816963,
+              52.3930591
+            ],
+            [
+              4.8817083,
+              52.3930504
+            ],
+            [
+              4.8817116,
+              52.393048
+            ],
+            [
+              4.8817802,
+              52.3930836
+            ],
+            [
+              4.881786,
+              52.3930796
+            ],
+            [
+              4.8818095,
+              52.3930916
+            ],
+            [
+              4.8818037,
+              52.3930958
+            ],
+            [
+              4.8818413,
+              52.3931153
+            ],
+            [
+              4.8818216,
+              52.3931294
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -15.27684497833252,
+          -2.0999999046325684,
+          -17.51377296447754
+        ],
+        "max": [
+          18.82083511352539,
+          16.049999237060547,
+          22.236116409301758
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88156404,
+          52.39307114
+        ],
+        "altitudeMetres": -2.0999999046325684,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 39.7498893737793,
+        "heightMetres": 18.149999141693115,
+        "depthMetres": 34.09768009185791,
+        "depthCoverage": 0.804190568204196
+      },
+      "triangles": 6584,
+      "bytes": 99596,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }
