@@ -1370,7 +1370,12 @@
         "w747868994",
         "w749242499",
         "w749242500",
-        "w749242501"
+        "w749242501",
+        "w57857592",
+        "w749242498",
+        "w749242497",
+        "w747868956",
+        "w749242502"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -1397,7 +1402,7 @@
         "sourceUrl": "https://www.oudekerk.nl/nu-te-zien/evenementen/bezoek-oudekerkstoren/39591",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free Gothic reconstruction using museum photographic references and actual OpenStreetMap church/chapel/tower polygons. Surveyed placement in metres; decorative tracery and roof details are approximate."
+        "modifications": "Rebuilt 22 December 2026: plan from the BAG outline, roofs and ridges from 3DBAG (CC BY 4.0), fronts, windows, porches, church houses and tower crown read from the city's street panoramas. Statues and the finest tracery are simplified."
       },
       "bagYear": 1646,
       "buildingCategory": "landmark",
@@ -1666,8 +1671,8 @@
       "lod2": {
         "sourceHash": "e69de3f0be3fce22",
         "buildVersion": 6,
-        "bytes": 132020,
-        "triangles": 7613
+        "bytes": 80716,
+        "triangles": 4150
       }
     },
     "spinoza-standbeeld": {
@@ -7700,7 +7705,10 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "pink": "#cdcbb0"
+        "pink": "#c4b0a2",
+        "ochre": "#8b8474",
+        "concrete": "#c9c8bf",
+        "bronze": "#6f6253"
       },
       "attribution": {
         "title": "Homomonument",
@@ -7708,17 +7716,17 @@
         "sourceUrl": "https://www.cultureelerfgoed.nl/onderwerpen/p/post-65-erfgoed/verhalen-en-tijdlijnen/beschrijvingen-post-65-objecten/homomonument-amsterdam",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original geometric interpretation of the mapped whole-monument outline and the RCE overhead photograph: three 10 m granite stones, flush / 0.60 m podium / four risers from the quay to a platform 0.30 m above the canal with granite side walls to the water, thin granite lines between them. Granite tint #cdcbb0 measured on the podium riser in municipal panorama recording_2025-06-16_04-42-37_02924 (sunlit #ede7c5 and shaded #adae9b averaged; the Rosa Porrino reads grey-beige with a faint pink). The eastern tip's projection into the Keizersgracht is the mapped one (8 m past the BGT quay line). Step treads 0.5 m and the 36 cm risers are the game's canal depth, not measured. No surrounding ground or host buildings replaced."
+        "modifications": "Original geometric interpretation of the mapped whole-monument outline and the RCE overhead photograph: three 10 m granite stones, flush / 0.60 m podium / four risers from the quay to a platform 0.30 m above the canal with granite side walls to the water, thin granite lines between them. Granite tint #c4b0a2 between the low winter sun and the shade on the risers in municipal boat panorama TMX7316010203-001975_pano_0000_000226 (22 January 2021), where the Rosa Porrino reads pinkish grey-brown. Four timber posts and their chain in the canal from the same two boat panoramas. The eastern tip's projection into the Keizersgracht is the mapped one (8 m past the BGT quay line). Step treads 0.5 m and the 36 cm risers are the game's canal depth, not measured. No surrounding ground or host buildings replaced."
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
           -14.733881950378418,
-          -2.1000001430511475,
+          -2.1500000953674316,
           -20.111812591552734
         ],
         "max": [
-          19.994041442871094,
+          21.336397171020508,
           0.6000000238418579,
           15.54398250579834
         ]
@@ -7728,25 +7736,25 @@
           4.8846925,
           52.37443243333333
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -2.1500000953674316,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 90,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 35.655795097351074,
-        "heightMetres": 2.7000001668930054,
-        "depthMetres": 34.72792339324951,
-        "depthCoverage": 0.9739769487522448
+        "widthMetres": 36.070279121398926,
+        "heightMetres": 2.7500001192092896,
+        "depthMetres": 35.655795097351074,
+        "depthCoverage": 0.9999999746890635
       },
-      "triangles": 108,
-      "bytes": 3856,
+      "triangles": 420,
+      "bytes": 11568,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "22389b882ba0f541",
+        "sourceHash": "ad18e487c4f6de33",
         "buildVersion": 6,
-        "bytes": 2148,
-        "triangles": 6
+        "bytes": 2448,
+        "triangles": 20
       }
     },
     "micropia-ledenlokalen": {
@@ -12786,7 +12794,7 @@
           52.3710305
         ],
         "northOffsetDegrees": 113.22999999999999,
-        "source": "Current BAG/OSM exact parent footprint at native surveyed scale 1; original simplified volumes reconciled with 3DBAG LoD2.2 roof sections, heritage description and primary exterior photographs."
+        "source": "Plan: registered outline (BAG 0363100012171206). Roof heights: national height survey (AHN). Front: municipal street panoramas of 2018, 2019 and 2025 (CC BY 4.0), laid on the wall."
       },
       "attribution": {
         "title": "Walloon Church",
@@ -12794,19 +12802,29 @@
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/50",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly facade, roof and ornament geometry; no imported mesh or image. Exact parent suppression retains neighboring buildings and public open space."
+        "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The garden side, the courtyard side and the choir are guessed."
+      },
+      "materialOverrides": {
+        "brick": "#6a564c",
+        "sandstone": "#e0d8bc",
+        "stone": "#ddd6bf",
+        "ochre": "#e9e4d3",
+        "bronze": "#85898b",
+        "slate": "#5b5a58",
+        "glass": "#6f7f88",
+        "concrete": "#8d8b86"
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -30.180463790893555,
-          -1.9073486612342094e-7,
-          -24.071866989135742
+          -30.299999237060547,
+          -2.3841858265427618e-8,
+          -24.297420501708984
         ],
         "max": [
-          12.706196784973145,
-          21.850000381469727,
-          22.94499969482422
+          12.710000038146973,
+          21.579999923706055,
+          23.649999618530273
         ]
       },
       "placement": {
@@ -12814,25 +12832,31 @@
           4.8973534999999995,
           52.3710305
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -2.3841858265427618e-8,
         "modelRotationDegrees": 203.23000000000002,
         "facadeBearingDegrees": 293.23,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 47.01686668395996,
-        "heightMetres": 21.850000572204593,
-        "depthMetres": 42.8866605758667,
-        "depthCoverage": 1.053734808110012
+        "widthMetres": 47.94742012023926,
+        "heightMetres": 21.57999994754791,
+        "depthMetres": 43.00999927520752,
+        "depthCoverage": 1.0567652674401928
       },
-      "triangles": 2187,
-      "bytes": 31028,
+      "triangles": 7572,
+      "bytes": 92788,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "990963ba8d8f3d92",
+        "sourceHash": "4bb2fadd4ea6ab87",
         "buildVersion": 6,
-        "bytes": 6792,
-        "triangles": 228
+        "bytes": 8728,
+        "triangles": 229
+      },
+      "lod1": {
+        "sourceHash": "4bb2fadd4ea6ab87",
+        "buildVersion": 2,
+        "bytes": 37216,
+        "triangles": 1544
       }
     },
     "schreierstoren": {

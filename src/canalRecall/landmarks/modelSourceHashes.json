@@ -1,5 +1,5 @@
 {
-  "toolchain": "19c4db78689a0b3b4877e366a5cf05a5ad985c93a10d72a1181d88e2b185753a",
+  "toolchain": "bb5a0cbf0f61542beb0cd71b655c1987f6713af4bc5603f84650dc49a63894bc",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -356,7 +356,7 @@
     "hollandsche-schouwburg": "d6263a7a3ccd424fec8d0c360fe5f22f27001bb466ed2989419e6a5953979860",
     "holocaust-namenmonument": "26a9b94960dd2ab598fa99cdf3f64ad819b38db1fec79de59ca505c8954397e7",
     "homo-sapiens-colonnade": "be20d2845149a479c98252fc60c1bdb3c2b83b131742d02e97f1bac196ae10e9",
-    "homomonument": "0c8d2c3804c0c9d8ed02bb4d085a4c030547580f444149c7648459ac774cf8d4",
+    "homomonument": "786dac6aea35ea2dfd9e6475a95a14ab94f3fa48b5cb367c4df43d9373516518",
     "hoofdbureau-elandsgracht": "3abf4f0cf8df9e55b7116e19734c4d3dac0f4a3b917b07e87c1dd0269bc1938b",
     "hoofdweg-kramer": "41a4b2ee583f01040134076cc5e53a664d96767ce927736c4c39e29e76235377",
     "hoofdweg-wijdeveld-oost": "1cb3b525b02eb798b7b9d28425a49837a17c1c403174fb43185f0ce19ac37ac3",
@@ -670,7 +670,7 @@
     "oranjekerk-pijp": "f5b6048bc2ab65355d8b58606c480ef860894508154eb4a3af5b99770b580f03",
     "orgelpark": "fb41b25dd789bfe038e54a79ebf9b306b27f81deb06f57beca61b07c101a7288",
     "ot301": "f63fc99cb471cc1f66099d9c4f767eaf29330ab22166b4b037cb3ed765e18c0d",
-    "oude-kerk": "adfe3181fd5e607f472443513b30b05cd80d50a3821ae218f0b774a5a6371eb8",
+    "oude-kerk": "7dc2dcdbdfca9f4055d95fb9b20e0c1d2a2fedbd3a67db44f4a8280bef13991b",
     "oude-lutherse-kerk": "9d8fb99cf5e316b8699f9d5c905a443be0665f90fd432e691aad5ae066ece943",
     "oude-turfmarkt-139": "7b153342350afc1260ab6f0eba321231c112f92437e1fe64ff5b1c2f3174878f",
     "oudemanhuispoort": "84c99a2f8d214177c63c6d743608785c8e158afa747a3d94670dcc8d8d1793ce",
@@ -932,7 +932,7 @@
     "walenkamp-mezenstraat": "9f0373feaa94888226373ef0eda0f1f6b889a6b5f5d78b94c43261afb492da07",
     "walenkamp-nova-zemblastraat": "6b59d714d7d064a08443791cc9cc0481d0cc58c666a06001d5c1f33fbf54639f",
     "walenkamp-tasmanstraat": "2fc889f4daf2c3988743b194978ff87a6876cc77d07ba5711eb0a619afcf0f62",
-    "walloon-church": "7c921930169b6772de96a9597b174e52eb67e1026149fda9830d2c12fe187369",
+    "walloon-church": "2a235c8a4c0ab2962bcdf94cf35788338fbaf8d73578585541dcf6a2c77db71d",
     "walraven-van-hall": "9e7888be7a0caa96b7e2a5473d734f47fc77d4d48f8d9764162ad074564b21c4",
     "waterdraagster-bellamyplein": "e31d35480e660994f984485dc3148fb5cc852a7c55a53aa2cf37b87254c025ae",
     "watertoren-amstelveenseweg": "b536200360439deb445e5f9dc927afe71a8febbc6518389d72c86f5cd7e507b5",

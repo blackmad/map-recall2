@@ -252,7 +252,9 @@ export const LOD2_CAP_ERROR_M = 3;
  * lanterns, and Centraal's storey bands (see LOD1_MAX_ERROR_BY_ID).
  */
 export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
-  'centraal-station': 0.5, westerkerk: 0.5, rijksmuseum: 0.5,
+  'centraal-station': 0.5, westerkerk: 0.5,
+  // Rijksmuseum (rebuilt 2026-12-23 with cut windows): 0.5 m kept 132 KB; the towers and window rows still read at 0.8 m.
+  rijksmuseum: 0.8,
   // The open lantern is thin columns: at 0.75 m (the guard's bound) the shaft squares off and the lantern goes.
   'munttoren-amsterdam': 0.25,
   // The Waag's four corner spires, and the pylon on the Dam, go at the default bound (2026-12-22).

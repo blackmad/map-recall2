@@ -544,8 +544,8 @@
   "lod2": {
    "sourceHash": "e69de3f0be3fce22",
    "buildVersion": 6,
-   "bytes": 132020,
-   "triangles": 7613
+   "bytes": 80716,
+   "triangles": 4150
   }
  },
  "spinoza-standbeeld": {
@@ -1207,10 +1207,10 @@
  },
  "homomonument": {
   "lod2": {
-   "sourceHash": "22389b882ba0f541",
+   "sourceHash": "ad18e487c4f6de33",
    "buildVersion": 6,
-   "bytes": 2148,
-   "triangles": 6
+   "bytes": 2448,
+   "triangles": 20
   }
  },
  "micropia-ledenlokalen": {
@@ -1853,11 +1853,15 @@
   }
  },
  "walloon-church": {
+  "sourceHash": "4bb2fadd4ea6ab87",
+  "buildVersion": 2,
+  "bytes": 37216,
+  "triangles": 1544,
   "lod2": {
-   "sourceHash": "990963ba8d8f3d92",
+   "sourceHash": "4bb2fadd4ea6ab87",
    "buildVersion": 6,
-   "bytes": 6792,
-   "triangles": 228
+   "bytes": 8728,
+   "triangles": 229
   }
  },
  "schreierstoren": {

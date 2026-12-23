@@ -2649,7 +2649,10 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "pink": "#cdcbb0"
+      "pink": "#c4b0a2",
+      "ochre": "#8b8474",
+      "concrete": "#c9c8bf",
+      "bronze": "#6f6253"
     },
     "attribution": {
       "title": "Homomonument",
@@ -2657,7 +2660,7 @@
       "sourceUrl": "https://www.cultureelerfgoed.nl/onderwerpen/p/post-65-erfgoed/verhalen-en-tijdlijnen/beschrijvingen-post-65-objecten/homomonument-amsterdam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original geometric interpretation of the mapped whole-monument outline and the RCE overhead photograph: three 10 m granite stones, flush / 0.60 m podium / four risers from the quay to a platform 0.30 m above the canal with granite side walls to the water, thin granite lines between them. Granite tint #cdcbb0 measured on the podium riser in municipal panorama recording_2025-06-16_04-42-37_02924 (sunlit #ede7c5 and shaded #adae9b averaged; the Rosa Porrino reads grey-beige with a faint pink). The eastern tip's projection into the Keizersgracht is the mapped one (8 m past the BGT quay line). Step treads 0.5 m and the 36 cm risers are the game's canal depth, not measured. No surrounding ground or host buildings replaced."
+      "modifications": "Original geometric interpretation of the mapped whole-monument outline and the RCE overhead photograph: three 10 m granite stones, flush / 0.60 m podium / four risers from the quay to a platform 0.30 m above the canal with granite side walls to the water, thin granite lines between them. Granite tint #c4b0a2 between the low winter sun and the shade on the risers in municipal boat panorama TMX7316010203-001975_pano_0000_000226 (22 January 2021), where the Rosa Porrino reads pinkish grey-brown. Four timber posts and their chain in the canal from the same two boat panoramas. The eastern tip's projection into the Keizersgracht is the mapped one (8 m past the BGT quay line). Step treads 0.5 m and the 36 cm risers are the game's canal depth, not measured. No surrounding ground or host buildings replaced."
     }
   },
   {
@@ -5013,7 +5016,7 @@
         52.3710305
       ],
       "northOffsetDegrees": 113.22999999999999,
-      "source": "Current BAG/OSM exact parent footprint at native surveyed scale 1; original simplified volumes reconciled with 3DBAG LoD2.2 roof sections, heritage description and primary exterior photographs."
+      "source": "Plan: registered outline (BAG 0363100012171206). Roof heights: national height survey (AHN). Front: municipal street panoramas of 2018, 2019 and 2025 (CC BY 4.0), laid on the wall."
     },
     "attribution": {
       "title": "Walloon Church",
@@ -5021,7 +5024,17 @@
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/50",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly facade, roof and ornament geometry; no imported mesh or image. Exact parent suppression retains neighboring buildings and public open space."
+      "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The garden side, the courtyard side and the choir are guessed."
+    },
+    "materialOverrides": {
+      "brick": "#6a564c",
+      "sandstone": "#e0d8bc",
+      "stone": "#ddd6bf",
+      "ochre": "#e9e4d3",
+      "bronze": "#85898b",
+      "slate": "#5b5a58",
+      "glass": "#6f7f88",
+      "concrete": "#8d8b86"
     }
   },
   {

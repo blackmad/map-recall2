@@ -2852,8 +2852,13 @@
       "dateSource": "asset-update"
     },
     "dominicuskerk.lod1": {
-      "updatedAt": "2026-12-18T07:40:33.051Z",
-      "version": "9418ff51bfed73c8",
+      "updatedAt": "2026-12-23T01:39:03.690Z",
+      "version": "f0ff24810fa550f5",
+      "dateSource": "asset-update"
+    },
+    "dominicuskerk.lod2": {
+      "updatedAt": "2026-12-23T01:39:05.770Z",
+      "version": "f20677e1e0c3a7b7",
       "dateSource": "asset-update"
     },
     "dorus-theus-brug": {
@@ -5147,13 +5152,13 @@
       "dateSource": "asset-update"
     },
     "homomonument": {
-      "updatedAt": "2026-10-16T08:00:41.867Z",
-      "version": "22389b882ba0f541",
+      "updatedAt": "2026-12-23T01:47:13.806Z",
+      "version": "ad18e487c4f6de33",
       "dateSource": "asset-update"
     },
     "homomonument.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.158Z",
-      "version": "ffa6ec6dc6fd7ade",
+      "updatedAt": "2026-12-23T01:47:19.258Z",
+      "version": "3e7dddf17d69c1b1",
       "dateSource": "asset-update"
     },
     "hoofdbureau-elandsgracht": {
@@ -13557,13 +13562,18 @@
       "dateSource": "asset-update"
     },
     "walloon-church": {
-      "updatedAt": "2026-10-20T10:13:04.908Z",
-      "version": "990963ba8d8f3d92",
+      "updatedAt": "2026-12-23T01:44:27.766Z",
+      "version": "4bb2fadd4ea6ab87",
+      "dateSource": "asset-update"
+    },
+    "walloon-church.lod1": {
+      "updatedAt": "2026-12-23T01:44:53.610Z",
+      "version": "21257de52190448c",
       "dateSource": "asset-update"
     },
     "walloon-church.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.198Z",
-      "version": "bcf1f0d716bce53b",
+      "updatedAt": "2026-12-23T01:44:54.178Z",
+      "version": "32b5df2084074b3e",
       "dateSource": "asset-update"
     },
     "walraven-van-hall": {
