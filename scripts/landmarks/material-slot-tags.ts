@@ -4244,6 +4244,21 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     concrete: {slot: 'bitumen', measured: '#8d9296', why: 'palette name only: lead and flat roofs'},
     gold: {slot: 'paint', measured: '#d8b45c', why: 'palette name only: the gilt letters'},
   },
+  'haarlemmerweg-333': {
+    red: {slot: 'brick', measured: '#cd6a43', why: 'the orange-red terracotta planks, laid in courses'},
+    brick: {slot: 'brick', measured: '#a07a66', why: 'the brown brick of the blank ends and the low court wings'},
+    concrete: {slot: 'brick', measured: '#b3b2ad', why: 'palette name only: the light grey brick base'},
+    greyBrick: {slot: 'brick', measured: '#76787a', why: 'palette name only: the dark grey brick feet and panels of the base'},
+    stone: {slot: 'paint', measured: '#d9d9d3', why: 'palette name only: the pale metal roof edge and the sign letters'},
+    slate: {slot: 'bitumen', measured: '#5d5e60', why: 'palette name only: the flat roofs'},
+    frame: {slot: 'frame', measured: '#eceae2', why: 'the white window frames'},
+    glass: {slot: 'glass', measured: '#91aebd', why: 'window glass'},
+    dark: {slot: 'paint', measured: '#3a3f44', why: 'the near-black fascia and stair frames'},
+    bronze: {slot: 'paint', measured: '#77746c', why: 'palette name only: the grey-brown metal of shop frames, fascias, doors and louvres'},
+    blue: {slot: 'glass', measured: '#38699b', why: 'the dark blue glass of the stair'},
+    copper: {slot: 'paint', measured: '#a3a8aa', why: 'palette name only: the light grey metal plant rooms'},
+    ochre: {slot: 'paint', measured: '#e09a78', why: 'palette name only: the terracotta soffit under the overhang'},
+  },
 };
 
 /**
