@@ -12426,5 +12426,113 @@
    "triangles": 499,
    "cap": 500
   }
+ },
+ "wolvenstraat-32": {
+  "sourceHash": "44cc1e0ef37606c8",
+  "buildVersion": 2,
+  "bytes": 87580,
+  "triangles": 5044,
+  "lod2": {
+   "sourceHash": "44cc1e0ef37606c8",
+   "buildVersion": 6,
+   "bytes": 16708,
+   "triangles": 592,
+   "cap": 600
+  }
+ },
+ "weteringschans-113": {
+  "sourceHash": "c8ad9824b9249660",
+  "buildVersion": 2,
+  "bytes": 45640,
+  "triangles": 1906,
+  "lod2": {
+   "sourceHash": "c8ad9824b9249660",
+   "buildVersion": 6,
+   "bytes": 14984,
+   "triangles": 537,
+   "cap": 600
+  }
+ },
+ "haarlemmerdijk-1": {
+  "sourceHash": "61c46c622dc3b7c1",
+  "buildVersion": 3,
+  "bytes": 108676,
+  "triangles": 5652,
+  "far": true,
+  "lod2": {
+   "sourceHash": "61c46c622dc3b7c1",
+   "buildVersion": 6,
+   "bytes": 14856,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "bilderdijkstraat-91": {
+  "sourceHash": "833a86eaa464c197",
+  "buildVersion": 3,
+  "bytes": 109292,
+  "triangles": 5569,
+  "far": true,
+  "lod2": {
+   "sourceHash": "833a86eaa464c197",
+   "buildVersion": 6,
+   "bytes": 14168,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "funenpark-427": {
+  "sourceHash": "369728d3f3437630",
+  "buildVersion": 3,
+  "bytes": 234240,
+  "triangles": 17480,
+  "far": true,
+  "lod2": {
+   "sourceHash": "369728d3f3437630",
+   "buildVersion": 6,
+   "bytes": 19652,
+   "triangles": 632,
+   "cap": 350
+  }
+ },
+ "van-bleiswijkstraat-10": {
+  "sourceHash": "28d026f8b18502e9",
+  "buildVersion": 3,
+  "bytes": 96732,
+  "triangles": 5293,
+  "far": true,
+  "lod2": {
+   "sourceHash": "28d026f8b18502e9",
+   "buildVersion": 6,
+   "bytes": 13200,
+   "triangles": 440,
+   "cap": 500
+  }
+ },
+ "molukkenstraat-190": {
+  "sourceHash": "8808a378935ead14",
+  "buildVersion": 2,
+  "bytes": 29168,
+  "triangles": 1039,
+  "lod2": {
+   "sourceHash": "8808a378935ead14",
+   "buildVersion": 6,
+   "bytes": 6476,
+   "triangles": 144,
+   "cap": 400
+  }
+ },
+ "draaierweg-9": {
+  "sourceHash": "b72dd63281fd9c96",
+  "buildVersion": 2,
+  "bytes": 40140,
+  "triangles": 1245,
+  "lod2": {
+   "sourceHash": "b72dd63281fd9c96",
+   "buildVersion": 6,
+   "bytes": 8416,
+   "triangles": 155,
+   "cap": 400
+  }
  }
 }

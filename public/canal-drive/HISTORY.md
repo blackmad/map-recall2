@@ -1,5 +1,31 @@
 # Canal Recall — what is built
 
+## Three big boxes: JYSK and Sanidirect, and two Praxis stores (2026-12-23)
+
+- **Van Bleiswijkstraat 10** (0363100012110408, `van-bleiswijkstraat-10-builder.ts`): JYSK took the shop over from Leen Bakker after the last street
+  photo, so its boards are inferred and hang where the old ones hung. `screens()` draws open parking decks behind printed glass. The register's year,
+  1913, does not fit this car park.
+- **Molukkenstraat 190** (0363100012148668, 1992): `fins()`. 3DBAG's ground there is the bank behind the hall, 1.3 m under the path; y = 0 is the path.
+- **Draaierweg 9** (0363100012124847, 1986): `ribs()` draws upright or lying profiled steel and cuts it round the openings. The photos of September
+  2025 still show the old red name on yellow there; the Molukkenstraat has the new yellow one on grey.
+- Ordinary models of Van Bleiswijkstraat 10 and Het Funen are off through `SHADOWED_BY_LANDMARK`.
+- Inferred: the sides no street shows, the windows behind the pallets on the Draaierweg.
+
+## Five more shop buildings: Het Funen, the brewery depot, Haarlemmerdijk 1, Carl Denig, Jumbo (2026-12-23)
+
+- **Het Funen** (0363100012184743, 2002, 350 addresses, `funenpark-427-builder.ts`, about 42,000 triangles): the building that riders pass most of all
+  without a model of its own. 240 m of shutters over shopfronts on the Cruquiuskade, 305 m of glass teeth in a bend along the railway: `teeth()` walks the
+  bend by distance and shares its corner points, so no tooth leaves a slit. The shutters slide; their places are only typical.
+- **Bilderdijkstraat 87-97 / Da Costakade 106-110** (0363100012233514, 1900, `bilderdijkstraat-91-builder.ts`): Coolblue and Cane & Grain in the depot of
+  the Zuidhollandsche Bierbrouwerij, its name lettered over the gate. A 2.8 m strip of the cream neighbour belongs to the pand in the register, so it is
+  drawn. Coolblue sells appliances: its fix names the template `appliance`, because `refine` only changes the main window.
+- **Haarlemmerdijk 1** (0363100012165204, 1967): Albert Heijn and Kaasland. An older ordinary model stood in the same place and both were drawn.
+  `SHADOWED_BY_LANDMARK` now switches it off, and that of Het Funen; look there first when a new landmark shows blurred windows over its own.
+- **Weteringschans 113** (0363100012177023, 1867): Carl Denig. The scaffold of July 2025 is left out.
+- **Wolvenstraat 32** (0363100012169023, 1956): Jumbo.
+- Known from the panoramas only, not from a current listing: The Nail Spot, Cane & Grain, Kaasland.
+- Inferred: every court and garden side, both ends and the park side of Het Funen, the roofs behind the first slope.
+
 ## Gerrit van der Veenstraat 57: the shop block of the Beethovenstraat (2026-12-23)
 
 - **One BAG pand on three streets**: 0363100012098993 (1996), 48 by 44 m: Albert Heijn on the Gerrit van der Veenstraat and five shops on the

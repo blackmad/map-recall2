@@ -1069,6 +1069,46 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "draaierweg-9": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Draaierweg 9 (2026-12-23): the two glazed bays of the Praxis entrance are open and draw as a live shop."
+    },
+    "molukkenstraat-190": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Molukkenstraat 190 (2026-12-23): the two glazed bays of the Praxis entrance are open and draw as a live shop."
+    },
+    "van-bleiswijkstraat-10": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Van Bleiswijkstraat 10 (2026-12-23): the ten measured windows of JYSK and Sanidirect are open and draw as live shops; the covered windows and the car park's front stay the building's own."
+    },
+    "funenpark-427": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Het Funen, Cruquiuskade (2026-12-23): the four windows of Warmteservice and the window of The Nail Spot are open and draw as live shops; the other fronts are filmed or curtained offices and stay the building's own glass."
+    },
+    "bilderdijkstraat-91": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Bilderdijkstraat 87-97 (2026-12-23): the entrance and the two windows of Coolblue and the front of Cane & Grain are open and draw as live shops; the signs, tiles, doors and arched lights are the building's own."
+    },
+    "haarlemmerdijk-1": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Haarlemmerdijk 1 (2026-12-23): the windows of Albert Heijn on the dike and of Kaasland on the dike and round the corner are open and draw as live shops; the awnings, boards, letters, doors and the glazed floor of the side street are the building's own."
+    },
+    "weteringschans-113": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Weteringschans 113 (2026-12-23): the three shop windows of Carl Denig on the Weteringschans are open and draw as one live outdoor shop; its door, frames, letters and the garden side are the building's own."
+    },
+    "wolvenstraat-32": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Wolvenstraat 32 (2026-12-23): the two glass fronts of the Jumbo on the Wolvenstraat are open and draw as one live supermarket; its frames, letters and the yellow box are the building's own."
+    },
     "gerrit-van-der-veenstraat-57": {
       "mode": "open",
       "kind": "mixed-block",

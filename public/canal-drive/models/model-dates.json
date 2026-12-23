@@ -1016,6 +1016,21 @@
       "version": "bb1a2cfdcfd9b265",
       "dateSource": "asset-update"
     },
+    "bilderdijkstraat-91": {
+      "updatedAt": "2026-12-23T02:31:58.126Z",
+      "version": "833a86eaa464c197",
+      "dateSource": "asset-update"
+    },
+    "bilderdijkstraat-91.lod1": {
+      "updatedAt": "2026-12-23T02:32:25.522Z",
+      "version": "fca746baf1da923b",
+      "dateSource": "asset-update"
+    },
+    "bilderdijkstraat-91.lod2": {
+      "updatedAt": "2026-12-23T03:01:46.346Z",
+      "version": "b705d103e0271de5",
+      "dateSource": "asset-update"
+    },
     "binnen-bantammerstraat-3-27": {
       "updatedAt": "2026-12-18T00:00:22.625Z",
       "version": "532a556ebbff7aa0",
@@ -2851,6 +2866,21 @@
       "version": "216998375dcfb5c8",
       "dateSource": "asset-update"
     },
+    "draaierweg-9": {
+      "updatedAt": "2026-12-23T03:09:34.754Z",
+      "version": "b72dd63281fd9c96",
+      "dateSource": "asset-update"
+    },
+    "draaierweg-9.lod1": {
+      "updatedAt": "2026-12-23T03:01:44.318Z",
+      "version": "e5d4952eec2c9ad8",
+      "dateSource": "asset-update"
+    },
+    "draaierweg-9.lod2": {
+      "updatedAt": "2026-12-23T03:01:50.578Z",
+      "version": "d0e9361801d0259e",
+      "dateSource": "asset-update"
+    },
     "driekoningenstraat-1-17": {
       "updatedAt": "2026-12-12T12:25:10.292Z",
       "version": "7dd71b50b9a71ee7",
@@ -3716,6 +3746,21 @@
       "version": "5ff33936d36b033a",
       "dateSource": "asset-update"
     },
+    "funenpark-427": {
+      "updatedAt": "2026-12-23T02:52:40.318Z",
+      "version": "369728d3f3437630",
+      "dateSource": "asset-update"
+    },
+    "funenpark-427.lod1": {
+      "updatedAt": "2026-12-23T02:52:45.774Z",
+      "version": "568e8ef4f1619fab",
+      "dateSource": "asset-update"
+    },
+    "funenpark-427.lod2": {
+      "updatedAt": "2026-12-23T03:01:49.926Z",
+      "version": "695b1fb0dc1ea144",
+      "dateSource": "asset-update"
+    },
     "gandhi-churchill-laan": {
       "updatedAt": "2026-10-17T12:49:20.958Z",
       "version": "339181a31e96abad",
@@ -3884,6 +3929,16 @@
     "gerrit-van-der-veenstraat-57": {
       "updatedAt": "2026-12-23T01:10:12.812Z",
       "version": "4d149be3f531667c",
+      "dateSource": "asset-update"
+    },
+    "gerrit-van-der-veenstraat-57.lod1": {
+      "updatedAt": "2026-12-23T01:10:38.500Z",
+      "version": "e873d3149a29d61c",
+      "dateSource": "asset-update"
+    },
+    "gerrit-van-der-veenstraat-57.lod2": {
+      "updatedAt": "2026-12-23T01:10:39.440Z",
+      "version": "cae60dde4e7be516",
       "dateSource": "asset-update"
     },
     "graansilo-korthals-altes": {
@@ -4119,6 +4174,21 @@
     "gulden-nigellestraat.lod2": {
       "updatedAt": "2026-12-11T10:41:53.612Z",
       "version": "f60c194047fa6362",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerdijk-1": {
+      "updatedAt": "2026-12-23T01:59:06.786Z",
+      "version": "61c46c622dc3b7c1",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerdijk-1.lod1": {
+      "updatedAt": "2026-12-23T01:59:33.410Z",
+      "version": "866d488daf143028",
+      "dateSource": "asset-update"
+    },
+    "haarlemmerdijk-1.lod2": {
+      "updatedAt": "2026-12-23T03:01:44.978Z",
+      "version": "3c4b13fa078332c0",
       "dateSource": "asset-update"
     },
     "haarlemmerhof-molenwerf": {
@@ -8319,6 +8389,21 @@
     "molenwerf-2-10.lod2": {
       "updatedAt": "2026-12-07T00:39:15.846Z",
       "version": "469152275cc9330d",
+      "dateSource": "asset-update"
+    },
+    "molukkenstraat-190": {
+      "updatedAt": "2026-12-23T03:00:49.514Z",
+      "version": "8808a378935ead14",
+      "dateSource": "asset-update"
+    },
+    "molukkenstraat-190.lod1": {
+      "updatedAt": "2026-12-23T03:01:44.230Z",
+      "version": "710f0a778b3cf377",
+      "dateSource": "asset-update"
+    },
+    "molukkenstraat-190.lod2": {
+      "updatedAt": "2026-12-23T03:01:50.210Z",
+      "version": "57ed7e484baf6e4d",
       "dateSource": "asset-update"
     },
     "mondriaan-tower": {
@@ -12866,6 +12951,21 @@
       "version": "d27d3c2ed7cac239",
       "dateSource": "asset-update"
     },
+    "van-bleiswijkstraat-10": {
+      "updatedAt": "2026-12-23T02:51:43.002Z",
+      "version": "28d026f8b18502e9",
+      "dateSource": "asset-update"
+    },
+    "van-bleiswijkstraat-10.lod1": {
+      "updatedAt": "2026-12-23T02:51:48.630Z",
+      "version": "dae721584a441816",
+      "dateSource": "asset-update"
+    },
+    "van-bleiswijkstraat-10.lod2": {
+      "updatedAt": "2026-12-23T02:52:49.918Z",
+      "version": "f1d8c08132a87fcf",
+      "dateSource": "asset-update"
+    },
     "van-gendt-hallen": {
       "updatedAt": "2026-10-20T10:16:34.136Z",
       "version": "cc0ce3528ad1d92d",
@@ -13841,6 +13941,21 @@
       "version": "9f17e38d9bcd4c47",
       "dateSource": "asset-update"
     },
+    "weteringschans-113": {
+      "updatedAt": "2026-12-23T01:56:21.678Z",
+      "version": "c8ad9824b9249660",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-113.lod1": {
+      "updatedAt": "2026-12-23T01:59:39.042Z",
+      "version": "2896be14080bd13d",
+      "dateSource": "asset-update"
+    },
+    "weteringschans-113.lod2": {
+      "updatedAt": "2026-12-23T01:59:39.542Z",
+      "version": "5790c5b2a297925b",
+      "dateSource": "asset-update"
+    },
     "weteringschans-165": {
       "updatedAt": "2026-12-22T22:20:53.544Z",
       "version": "1e457f72ad7ca978",
@@ -14109,6 +14224,21 @@
     "wolkenkrabber.lod2": {
       "updatedAt": "2026-11-07T14:08:58.201Z",
       "version": "5505000721c1909d",
+      "dateSource": "asset-update"
+    },
+    "wolvenstraat-32": {
+      "updatedAt": "2026-12-23T01:46:14.302Z",
+      "version": "44cc1e0ef37606c8",
+      "dateSource": "asset-update"
+    },
+    "wolvenstraat-32.lod1": {
+      "updatedAt": "2026-12-23T01:46:26.730Z",
+      "version": "f8c7470fbd04e9ac",
+      "dateSource": "asset-update"
+    },
+    "wolvenstraat-32.lod2": {
+      "updatedAt": "2026-12-23T01:46:27.330Z",
+      "version": "8aa8fc24305b8344",
       "dateSource": "asset-update"
     },
     "wonderkamer-kanaalstraat": {
