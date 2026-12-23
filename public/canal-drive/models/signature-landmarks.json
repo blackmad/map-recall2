@@ -360022,6 +360022,175 @@
       "triangles": 14354,
       "bytes": 182024,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "haparandaweg-930-942": {
+      "id": "haparandaweg-930-942",
+      "name": "Haparandaweg 930-942 and Houthavenkade 61-67",
+      "modelUrl": "./models/haparandaweg-930-942.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012243479"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87832487,
+          52.39512398
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 46.9,
+        "widthMetres": 44.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.87832487,
+          52.39512398
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012243479 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_20_07_00715 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 30,
+      "galleryView": {
+        "yawDeg": 320,
+        "pitchDeg": 14
+      },
+      "bagYear": 2016,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#64625f",
+        "bronze": "#3f3d3b",
+        "canopyGlass": "#a9b9bd",
+        "greyBrick": "#77716c",
+        "iron": "#363433",
+        "concrete": "#c3c4c0",
+        "red": "#b32b3a",
+        "copper": "#cf2338",
+        "green": "#6f7c55"
+      },
+      "attribution": {
+        "title": "Haparandaweg 930-942 and Houthavenkade 61-67",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00715/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8785898,
+              52.3951228
+            ],
+            [
+              4.8785908,
+              52.3951234
+            ],
+            [
+              4.8784596,
+              52.3952169
+            ],
+            [
+              4.8782955,
+              52.3953357
+            ],
+            [
+              4.8781559,
+              52.3952632
+            ],
+            [
+              4.8781582,
+              52.3952616
+            ],
+            [
+              4.8781308,
+              52.3952475
+            ],
+            [
+              4.8781286,
+              52.3952491
+            ],
+            [
+              4.8780266,
+              52.3951962
+            ],
+            [
+              4.8780271,
+              52.3951958
+            ],
+            [
+              4.878198,
+              52.3950724
+            ],
+            [
+              4.8782717,
+              52.3950191
+            ],
+            [
+              4.8782908,
+              52.3950054
+            ],
+            [
+              4.8783211,
+              52.3949834
+            ],
+            [
+              4.8784161,
+              52.3949148
+            ],
+            [
+              4.8785187,
+              52.394968
+            ],
+            [
+              4.8785837,
+              52.3950021
+            ],
+            [
+              4.8786846,
+              52.3950542
+            ],
+            [
+              4.8785898,
+              52.3951228
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -20.565387725830078,
+          0,
+          -23.887248992919922
+        ],
+        "max": [
+          24.352949142456055,
+          30,
+          23.298484802246094
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87832487,
+          52.39512398
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 47.185733795166016,
+        "heightMetres": 30,
+        "depthMetres": 44.91833686828613,
+        "depthCoverage": 1.0048844936976762
+      },
+      "triangles": 5116,
+      "bytes": 74808,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

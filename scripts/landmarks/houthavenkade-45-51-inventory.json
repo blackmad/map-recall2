@@ -1,0 +1,15 @@
+{
+ "schemaVersion": 1,
+ "id": "houthavenkade-45-51",
+ "pand": "0363100012243793",
+ "brief": "scripts/landmarks/houthavenkade-45-51-brief.md",
+ "signature": [],
+ "walls": [],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
