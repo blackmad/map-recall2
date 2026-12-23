@@ -169,7 +169,8 @@ test('chain units (batch 2, note 1fcd668d): the HEMA beside the AH row on Haarle
       const row = templates.buildings[id];
       if (row && us.some(u => (CHAIN_TEMPLATES as readonly string[]).includes(templates.templates[u[0]]) && !(u[0] === row[0] && (u[5] ?? '') === (row[3] ?? '')))) n++;
     }
-    assert.equal(n, 30, `chain-unit pands ${n}`);
+    // 30 -> 31 (2026-12-23): the Kruidvat beside Ekoplaza at Waterlooplein 131.
+    assert.equal(n, 31, `chain-unit pands ${n}`);
   } finally { setShopfronts(null); setShopTemplates(null); delete g.__canalRecallChainUnits; }
 });
 

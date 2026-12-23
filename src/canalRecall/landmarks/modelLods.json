@@ -711,12 +711,12 @@
   }
  },
  "adam-tower": {
-  "sourceHash": "0e77da7e3af53a3a",
+  "sourceHash": "fefecb273b40499b",
   "buildVersion": 2,
-  "bytes": 42992,
+  "bytes": 43020,
   "triangles": 2207,
   "lod2": {
-   "sourceHash": "0e77da7e3af53a3a",
+   "sourceHash": "fefecb273b40499b",
    "buildVersion": 6,
    "bytes": 17608,
    "triangles": 896
@@ -3478,13 +3478,13 @@
   }
  },
  "zuiderkerk": {
-  "sourceHash": "37e8ba8770a448cc",
+  "sourceHash": "5b5ce246b856805e",
   "buildVersion": 3,
-  "bytes": 147884,
+  "bytes": 147912,
   "triangles": 8659,
   "far": true,
   "lod2": {
-   "sourceHash": "37e8ba8770a448cc",
+   "sourceHash": "5b5ce246b856805e",
    "buildVersion": 6,
    "bytes": 18048,
    "triangles": 695

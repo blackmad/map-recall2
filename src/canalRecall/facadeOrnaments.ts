@@ -980,11 +980,14 @@ export function fitBandToSpandrel(c: ExtraContext, k: number, z0: number, z1: nu
 /** Draw a horizontal band across the wall in storey `k`'s spandrel, breaking around any opening it would still intersect. */
 /** A run's floor line k (ExtraContext.bandRun): the run's nominal ground and storey pitch, the same on every member. */
 const runFloorZ = (c: ExtraContext, k: number) => c.base + c.bandRun!.groundM + k * c.bandRun!.storeyM;
+/** Whether a band up to z1 lies under the drawn wall, inside the lower building against it (Moychay, pand 12174079: a sill
+ *  course at 4.0 m on walls that start at 4.3 m). */
+const underWall = (c: ExtraContext, z1: number) => c.wallFootZ !== undefined && z1 <= c.wallFootZ;
 /** A run band at [z0, z1]: across the wall at the run's height, broken around this house's own openings, never refitted to
  *  its spandrel (that refit is what stepped the stripes at every party wall). Above the wall top or in the ground floor:
  *  none, so callers count floors on the run, never this house's own storeys (one fewer dropped the top band). */
 function runBand(c: ExtraContext, s: ExtraSink, z0: number, z1: number, out: number, hex: string): void {
-  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5) return;
+  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5 || underWall(c, z1)) return;
   const m = 0.02, holes: Array<readonly [number, number, number, number]> = [];
   for (const o of wallOpeningRects(c)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
   if (!holes.length) s.strip(c.f, 0, c.f.len, out, z0, z1, hex);
@@ -995,6 +998,7 @@ function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1:
   const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
   if (!fit) return;
   const [bz0, bz1] = fit, m = 0.02;
+  if (underWall(c, bz1)) return;
   const cutHoles: Array<readonly [number, number, number, number]> = [];
   for (const o of openings) {
     if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
