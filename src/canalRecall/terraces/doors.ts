@@ -52,3 +52,12 @@ export function doorLeaves(doc: Document): { x: number; z: number; nx: number; n
     return [{ x: nx * o - nz * mid, z: nz * o + nx * mid, nx, nz, widthM: hi - lo }];
   });
 }
+
+/** What the city-wide count says against its pins, which may only fall: a line per number that rose or could be lowered. */
+export function judgeInTheWay(found: { door: number; step: number }, pins: { door: number; step: number }): string[] {
+  return (['door', 'step'] as const).flatMap(k => {
+    const what = k === 'door' ? 'before a street door' : "in a model's steps";
+    if (found[k] > pins[k]) return [`${found[k]} terrace pieces stand ${what}, ${pins[k]} allowed. A door or a model near a terrace moved: npm run terraces:doors && npm run terraces:clear`];
+    return found[k] < pins[k] ? [`${found[k]} terrace pieces stand ${what}, fewer than the pin of ${pins[k]}: set "${k}" to ${found[k]} in scripts/terraces/in-the-way.json`] : [];
+  });
+}

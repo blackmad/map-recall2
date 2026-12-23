@@ -36,3 +36,10 @@ test('a set moves to the nearest clear place, or has none', () => {
   assert.deepEqual(movedClear([0, 0, 0, 0], [1, 0], r => r[1] <= -6), [0, -6, 0, 0]);
   assert.equal(movedClear([0, 0, 0, 0], [1, 0], () => false), null);
 });
+
+test('the count of pieces in the way may only fall', async () => {
+  const { judgeInTheWay } = await import('./doors.ts');
+  assert.deepEqual(judgeInTheWay({ door: 3, step: 0 }, { door: 3, step: 0 }), []);
+  assert.match(judgeInTheWay({ door: 4, step: 0 }, { door: 3, step: 0 })[0], /4 terrace pieces stand before a street door, 3 allowed/);
+  assert.match(judgeInTheWay({ door: 3, step: 1 }, { door: 3, step: 2 })[0], /set "step" to 1/);
+});

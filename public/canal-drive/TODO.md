@@ -411,7 +411,6 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - The shop fix (`shopRunWall`) reaches the compiled world only with the next world compile; live chunks have it at once.
 - 17 more fronts in three centre tiles stand over 20 cm past their own building (worst 0.76 m, pand 0363100012168500): short walls that bend.
 - The ground by the Beurs wall on Beursplein humps 0.6 m over 5 m; the four terrace sets there stand on the hump.
-- Terraces: run `npm run terraces:doors && npm run terraces:clear` after `terraces:build`, or when fronts near a terrace change; no gate runs it yet.
   A model whose doors lack the `door` material is not seen. 16 terraces lost their only table; a smaller set beside the door would suit them.
 - Street furniture, flags and markets use the same 15 cm lift as the terraces did; not counted yet.
 ## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"

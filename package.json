@@ -675,6 +675,7 @@
     "terraces:fetch": "tsx scripts/terraces/fetch.ts",
     "terraces:doors": "node --max-old-space-size=8192 --import tsx scripts/terraces/doors.ts",
     "terraces:clear": "node --max-old-space-size=8192 --import tsx scripts/terraces/clear.ts",
+    "check:terrace-doors": "node --max-old-space-size=8192 --import tsx scripts/terraces/check-doors.ts",
     "terraces:build": "tsx scripts/terraces/build.ts",
     "house:head-sheet": "node --import tsx scripts/house-line/row-front/head-sheet.ts",
     "ordinary:backlog": "node --max-old-space-size=12288 --import tsx scripts/ordinary-backlog/build.ts",

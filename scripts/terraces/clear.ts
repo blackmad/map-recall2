@@ -1,11 +1,11 @@
 // Takes the terrace units out of the way of doors (doors.ts) and off the steps, landings and decks of the placed models
 // (src/canalRecall/terraces/clearModels.ts). A set slides to the nearest clear place inside its own permit; it goes only when
 // there is none. Run after build.ts / build-fallback.ts, and again when models or fronts near a terrace change:
-//   npm run terraces:doors && npm run terraces:clear        # -- [--check] [--list]; --check writes nothing and fails on a hit
+//   npm run terraces:doors && npm run terraces:clear        # -- [--check] [--list]; --check writes nothing and holds the counts of in-the-way.json
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { distToPolygonEdge, inPolygon, toLocal, type Polygon, type TerracesExtract, type UnitRow, type Vec2 } from '../../src/canalRecall/terraces/extract.ts';
 import { movedClear, onTriangles, standsOnModel, unitPoints } from '../../src/canalRecall/terraces/clearModels.ts';
-import { blocksDoor, type Door } from '../../src/canalRecall/terraces/doors.ts';
+import { blocksDoor, judgeInTheWay, type Door } from '../../src/canalRecall/terraces/doors.ts';
 import { UNIT_SIZE } from '../../src/canalRecall/terraces/kit.ts';
 import { PUBLISHED, STAGING, SurveyProbe } from './build.ts';
 import { DOORS_FILE } from './doorsFile.ts';
@@ -24,7 +24,7 @@ const files = [PUBLISHED, STAGING].flatMap(d => ['index.json', 'fallback.json'].
 const anchors = files.filter(f => f.startsWith(PUBLISHED)).flatMap(f => (JSON.parse(readFileSync(f, 'utf8')) as TerracesExtract).terraces.filter(t => t.units.length).map(t => toLocal(t.lng, t.lat)));
 for (const s of placedNear(anchors)) { const doc = await readPlaced(s); if (doc) for (const t of lowParts(s, doc)) low.add(Math.min(t[0], t[2], t[4]), Math.min(t[1], t[3], t[5]), Math.max(t[0], t[2], t[4]), Math.max(t[1], t[3], t[5]), t); }
 
-let hits = 0;
+const found = { door: 0, step: 0 };
 for (const path of files) {
   const before = readFileSync(path, 'utf8'), extract = JSON.parse(before) as TerracesExtract, lines: string[] = [], n = { units: 0, door: 0, step: 0, moved: 0, gone: 0, terraces: 0, emptied: 0 };
   for (const t of extract.terraces) {
@@ -60,9 +60,15 @@ for (const path of files) {
     lines.push(`  ${t.units.length} -> ${units.length}, ${bad.size} in the way: ${t.name} ${t.lat},${t.lng}`);
     t.units = units;
   }
-  hits += n.door + n.step;
+  if (path.startsWith(PUBLISHED)) { found.door += n.door; found.step += n.step; }
   console.log(`${path}: ${JSON.stringify(n)}`);
   if (list) console.log(lines.join('\n'));
   if (!check && n.terraces) writeFileSync(path, JSON.stringify(extract) + (before.endsWith('\n') ? '\n' : ''));
 }
-if (check && hits) { console.error(`${hits} terrace units stand before a door or in a model's steps: npm run terraces:doors && npm run terraces:clear`); process.exitCode = 1; }
+if (check) {
+  // Judged on what the game loads; the pins may only fall (check-doors.ts is the gate's entry).
+  const pins = JSON.parse(readFileSync('scripts/terraces/in-the-way.json', 'utf8')) as typeof found, verdict = judgeInTheWay(found, pins);
+  console.log(`${found.door} terrace pieces before a door (at most ${pins.door}), ${found.step} in a model's steps (at most ${pins.step})`);
+  for (const line of verdict) console.error(line);
+  if (verdict.length) process.exitCode = 1;
+}

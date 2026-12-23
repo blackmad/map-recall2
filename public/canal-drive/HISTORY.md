@@ -25,6 +25,8 @@
 - **Citywide:** 280 of 18,983 pieces stood before a door and 56 sets inside a model's steps or deck, on 221 terraces. 143 slid aside within their own
   permit, 193 had no room and are gone; 21 small terraces (most of them one table before the door) are left without furniture. Run again on the
   shop doors of 23 December: those had moved, and 154 pieces cleared for the old doors stood before a new one.
+- **It cannot come back unseen:** `npm run check:terrace-doors` (gate, part rest, about 4 minutes) lists the doors afresh and counts the pieces in
+  the way. The counts are pinned in `scripts/terraces/in-the-way.json`, both at 0, and may only fall.
 - **What went wrong on the way:** the first step rule used a half-metre grid and any low surface, so it took good tables from under flower boxes
   (Hans en Grietje) and from a wall's foot (Apollo hotel). Only level parts that rest on the ground count now.
 - The six tables on the Beurs landing are part of the model; the landmarks lane moved those (PR 655).
