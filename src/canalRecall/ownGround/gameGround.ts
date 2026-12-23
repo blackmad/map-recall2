@@ -70,6 +70,7 @@ import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surfa
 import { poseHeight, type PoseIndex } from './groundV2Pose.js';
 import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
+import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT } from './roadsFirst.js';
@@ -1426,6 +1427,14 @@ export class OwnGround {
       turf: std({ map: this.canvasTexture(256, 6, (g, s) => noise(g, s, [...EXTRA_TONES.turf], 10, 2)), roughness: 1 }),
       clay: std({ map: this.canvasTexture(256, 4, (g, s) => noise(g, s, [...EXTRA_TONES.clay], 12, 2)), roughness: 1 }),
     };
+    // `?scans=` (look/scannedSurfaces.ts): the brick streets and bays take one scanned herringbone with relief, in their
+    // own colours. Set after the table, so every painted texture keeps its random stream; the two painted ones are never uploaded.
+    const scanned = scanOn('klinker') ? ['klinker', 'brick'] : [];
+    if (scanned.length) {
+      const map = scanTexture(THREE, 'klinker', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
+      map.repeat.setScalar(1 / SCANNED_SURFACES.klinker.metres);
+      for (const layer of scanned) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${(layer === 'klinker' ? lookTones.klinker : STREET_GROUND.brick.base).map(Math.round).join(',')})`); }
+    }
     for (const [layer, k] of Object.entries({ ...(redDedupeFlag() ? RED_OFFSET : OFFSET), ...(railOffsetFlag() ? RAIL_OFFSET : {}) })) Object.assign(M[layer], { polygonOffset: true, polygonOffsetFactor: -k!, polygonOffsetUnits: -2 * k! });
     // Level sunlit ground draws its palette luminance (groundLight.ts); objects standing on it keep the rig's light as the buildings do.
     for (const [layer, m] of Object.entries(M)) if (!UNGAINED.has(layer)) m.color.multiplyScalar(FLAT_GROUND_GAIN);
@@ -1438,7 +1447,7 @@ export class OwnGround {
     // asphalt's albedo (its texture averages to the base tone; the material colour carries the ground gain).
     const asphaltAlbedo = new THREE.Color(`rgb(${asphaltBase.map(Math.round).join(',')})`).multiplyScalar(UNGAINED.has('asphalt') ? 1 : FLAT_GROUND_GAIN).toArray();
     const marking = (layer: string) => (layer in MARKING_FADE_STRENGTH ? { tone: asphaltAlbedo, strength: MARKING_FADE_STRENGTH[layer as keyof typeof MARKING_FADE_STRENGTH] } : null);
-    for (const [layer, m] of Object.entries(M)) this.blendMaterial(m, flat[layer] ?? 'vertex', marking(layer));
+    for (const [layer, m] of Object.entries(M)) this.blendMaterial(m, flat[layer] ?? 'vertex', marking(layer), scanned.includes(layer));
     // Rails as their own layer on the bed (railStripes.ts, lane R1-B #224); off: the baked tile above, nothing installed.
     installRailStripes(M.ballast, this.railStripes);
     // Overlays: the game's own route / active-street colours (vector-map.js), draped.
@@ -1533,10 +1542,10 @@ export class OwnGround {
    * (`presenceOf(b)`, blended only while `setGroundTransparent`), and its output colour mixes from `flat` (the palette tone the basemap draws, sRGB; 'vertex' =
    * its own vertex colour) to the lit, textured ground by `b`.
    */
-  private blendMaterial(m: any, flat: readonly number[] | string | 'vertex', marking: GroundMarking | null = null): void {
-    if (!this.opts.transition) { groundProgram(m, null, marking); return; }
+  private blendMaterial(m: any, flat: readonly number[] | string | 'vertex', marking: GroundMarking | null = null, scan = false): void {
+    if (!this.opts.transition) { groundProgram(m, null, marking, scan); return; }
     const rgb = flat === 'vertex' ? 'vertex' : typeof flat === 'string' ? new this.THREE.Color(flat).convertLinearToSRGB().toArray() : (flat as number[]).map(v => v / 255);
-    groundProgram(m, { blend: this.blendUniform, presence: this.presenceUniform, flat: rgb }, marking);
+    groundProgram(m, { blend: this.blendUniform, presence: this.presenceUniform, flat: rgb }, marking, scan);
   }
 
   /**
