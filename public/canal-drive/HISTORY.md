@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## A new homepage, seen from the saddle (2026-12-23)
+
+- **What changed:** the pictures showed the city from high above with plain walls, while the game is now ridden at eye level. The first screen is a
+  full-width view of the Reguliersgracht with a question to try and one button; free ride and the map quiz moved to "Three ways to play". David said
+  yes to the draft on 2026-12-22. It uses the sentence case and flat copper button of the rest of the site.
+- **Retaking the pictures:** `npm run homepage:shots -- hero-desktop hero-phone shops landmark` takes four; the question and the boat are cut from
+  `npm run film` (command in `scripts/landing/homepage-shots.ts`), and `npm run homepage:share` then makes the two cards for shared links.
+- The hero needs `fpsEye=2.6`: at normal eye height the hump of the bridge hides the canal.
+- The old moving pictures are off (`LOOPS` in `landing.html` is empty): they showed the old look. New ones come from `npm run teaser:loops`.
+
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's

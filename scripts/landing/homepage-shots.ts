@@ -4,7 +4,7 @@
  * hand. Each picture waits until the city is fully drawn (scripts/frame/ride.ts) and is refused when it is not.
  *
  * The picture of a question comes from the film, which rides until the game asks one: `npm run film -- question
- * --until-question --seconds 2 --size 1440x900` first, and `npm run film -- boat --seconds 1 --size 1440x900`,
+ * --seconds 2 --size 1440x900` first, and `npm run film -- boat --seconds 1 --size 1440x900`,
  * then `npm run homepage:shots -- question boat`.
  */
 import fs from 'node:fs';

@@ -15,6 +15,7 @@
     "frame": "node --import tsx scripts/frame/frame.ts",
     "film": "node --import tsx scripts/film/film.ts",
     "homepage:shots": "node --import tsx scripts/landing/homepage-shots.ts",
+    "homepage:share": "node --import tsx scripts/landing/render-share-images.mjs",
     "ride:random": "node --import tsx scripts/frame/frame.ts --no-photo --random 20",
     "check:see-through": "node --import tsx scripts/frame/frame.ts --no-photo --device desktop --known scripts/frame/see-through.known.json",
     "test:frame": "node --import tsx --test scripts/frame/frame.test.ts",

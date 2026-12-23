@@ -410,10 +410,11 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## New homepage and teaser video: what is left (P2, 2026-12-22) — HISTORY "Film a ride frame by frame"
 
-- **Homepage:** David said yes (2026-12-22) to the draft (https://claude.ai/artifact/3hWTnC8tAkmytQ8sdec7Bv) with final pictures. Once the new light, brick
-  and trees are live: retake the pictures, remake `share-landing.jpg` and `share-ride.jpg`, and delete the aerial pictures README and the 90s pages no longer use.
-- **Teasers:** rough cuts of both exist. Left: David's remarks, the final film at full size on the new look, upright versions, and four silent loops for
+- **Homepage:** retake the shop picture after PR 648 (shops by trade); put four new silent loops on the media server and name them in `LOOPS` in
+  `landing.html`; use the shared classes of `css/ui.css` once that file is on main; retake "My progress" (`knowledge.webp`) in its new look.
+- **Teasers:** rough cuts of both exist. Left: David's remarks, the final film at full size, wide and upright, and four silent loops for
   the homepage from the same shots.
+
 ## Real playgrounds and children's farms (P2, 2026-12-22) — HISTORY "A real playground and a real children's farm"
 
 - David wants more of them (2026-12-22), other Aldo van Eyck playgrounds first. Built: Vondelpark, De Dierencapel, Westerpark climbing frame and stones. Next: Frederik Hendrikplantsoen, the Westerpark sandpit.
