@@ -228,11 +228,29 @@ export const stretch = (F: Line, s0: number, s1: number): Line => ({...F, A: alo
 /** Half a disc on the front, `r` its half width and `h` its rise, for `poly`. */
 export const dome = (r: number, h: number, n = 12): [number, number][] => Array.from({length: n + 1}, (_, i): [number, number] => [r * Math.cos(Math.PI * i / n), h * Math.sin(Math.PI * i / n)]);
 /** A panelled door leaf in its opening: the leaf and two raised panels. */
-export const leafDoor = (b: BuildingTools, F: FR, s: number, w: number, y: [number, number], col: Col) => {
-  slab(b, F.f, s, y[0] + 0.05, w - 0.14, y[1] - y[0] - 0.14, 0.04, col, -0.15); for (const [u, v] of [[0.08, 0.34], [0.5, 0.42]]) slab(b, F.f, s, y[0] + (y[1] - y[0]) * u, w * 0.55, (y[1] - y[0]) * v, 0.035, col, -0.115);
+export const leafDoor = (b: BuildingTools, F: FR, s: number, w: number, y: [number, number], col: Col, /** how much narrower the leaf is than its opening */ inset = 0.14) => {
+  slab(b, F.f, s, y[0] + 0.05, w - inset, y[1] - y[0] - 0.14, 0.04, col, -0.15); for (const [u, v] of [[0.08, 0.34], [0.5, 0.42]]) slab(b, F.f, s, y[0] + (y[1] - y[0]) * u, w * 0.55, (y[1] - y[0]) * v, 0.035, col, -0.115);
 };
 /** The stoop of one door, its flight to the `side`, kept inside the front. */
 export const doorSteps = (b: BuildingTools, F: FR, s: number, w: number, top: number, side: -1 | 1, c: {hard: Col; iron: Col}) => {
   const t0 = Math.max(0.05, s - w / 2 - 0.3), t1 = Math.min(F.len - 0.05, s + w / 2 + 0.3);
   stoop(b, F.f, {t0, t1, top, depth: 1.15, flights: [{t: side > 0 ? t1 : t0, dir: side, n: 5}], stone: c.hard, rail: c.iron});
 };
+
+/** The small parts every front of a row wears, in the row's own colours; `Y` turns a height read off the photo into metres above the pavement. */
+export function rowParts(Y: (y: number) => number, C: {stone: Col; hard: Col; iron: Col; door: Col}) {
+  /** a sill under each window */
+  const sill = (t: BuildingTools, f: FR, c: number[], w: number, ys: number[], col: Col = C.stone) => { for (const y of ys) for (const s of c) slab(t, f.f, s, Y(y) - 0.13, w + 0.14, 0.12, 0.12, col, 0); };
+  /** the hardstone band over the foot of the wall */
+  const cap = (t: BuildingTools, f: FR, a: number, z: number, y: number) => longBand(t, f, a, z, y, y + 0.18, 0.12, C.hard);
+  /** white casings round dark sashes */
+  const cased = (t: BuildingTools, f: FR, c: number[], w: number, ys: [number, number][]) => { for (const [a, z] of ys) for (const s of c) for (const e of [-1, 1]) slab(t, f.f, s + e * (w / 2 + 0.06), a, 0.12, z - a, 0.06, C.stone, 0); };
+  /** a door in its white case: posts, frieze and lid from `foot` to `top`, the leaf up to `leaf`, and its stoop */
+  const doorcase = (t: BuildingTools, f: FR, s: number, w: number, foot: number, leaf: number, top: number, /** the side the stairs go down; 0: straight to the street */ side: -1 | 0 | 1) => {
+    puiPosts(t, f, [[s - w / 2 - 0.26, 0.42], [s + w / 2 + 0.26, 0.42]], foot - 0.05, top, C.stone, 0.2); slab(t, f.f, s, top, w + 1.0, 0.32, 0.24, C.stone, 0); slab(t, f.f, s, top + 0.32, w + 1.3, 0.16, 0.46, C.stone, 0);
+    slab(t, f.f, s, leaf, w + 0.1, 0.18, 0.08, C.stone, 0); leafDoor(t, f, s, w, [foot, leaf], C.door, 0.22);
+    if (side) doorSteps(t, f, s, w + 0.5, foot - 0.05, side, C);
+    else { const n = Math.max(2, Math.round(foot / 0.19)), h = (foot - 0.05) / n; for (let k = 0; k < n; k++) slab(t, f.f, s, h * k, w + 0.6, h, 0.45 + (n - 1 - k) * 0.22, C.hard, 0); }
+  };
+  return {sill, cap, cased, doorcase};
+}

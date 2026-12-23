@@ -1830,8 +1830,10 @@ export function materialSlotCoverage(s: MaterialSoup): MaterialSlotCoverage {
   let area = 0, tagged = 0;
   const untagged: {material: string; area: number}[] = [];
   for (const [m, a] of byMat) {
-    area += a;
     const mat = s.materials[m];
+    // Letters cut out of the sign font's atlas are lettering, not wall: no slot fits them (the same exemption as glbQuality.ts).
+    if (mat?.name.startsWith('sign-label-')) continue;
+    area += a;
     if (mat?.slot && mat.tint) tagged += a; else untagged.push({material: mat?.name ?? 'unnamed', area: +a.toFixed(1)});
   }
   untagged.sort((p, q) => q.area - p.area);

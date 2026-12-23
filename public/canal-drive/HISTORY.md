@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## 208 more canal buildings, 67 models (2026-12-23)
+## 228 more canal buildings, 71 models (2026-12-23)
 
 The next stretches of block D on the four canals, from the most-seen list down, in the way of the entry of 22 December.
 
@@ -10,12 +10,14 @@ The next stretches of block D on the four canals, from the most-seen list down, 
   (Prinsengracht 580 stood 1.1 m forward on the map because of its stoop).
 - Bays come from the shared `cantedBayOn` (Keizersgracht 355, Herengracht 357); wall ornaments the photos show are drawn: the red deer of
   Prinsengracht 357, the gilt crown of Keizersgracht 353, ANNO 1683 on Herengracht 219.
+- Prinsengracht 681-693, De Zeven Provincien, is one gable design drawn seven times from a table (`SIX` in the builder): only the wall, panes, door side and
+  province name differ. The small parts all rows share (sills, casings, door cases, straight steps) are `rowParts` in `canal-house.ts`.
 - Beursstraat 3 and 5 stand between two streets: low halves on the Beursstraat, tall halves on the Warmoesstraat (68 and 70), each front from its own
   photo. An outline between two streets is cut at mid depth, one ring per front.
 - Four older models whose gables were flat cut-outs (Cromhouthuizen, Odeon, Waldorf Astoria, Barbizon Palace) have carved claws now: `carvedClaws` in
   `canal-gables.ts`. The Waldorf's two hoist dormers got their round tops. Letters of the sign font no longer count as an untagged wall in `audit:glb`.
 - Ground floors with a shop or cafe show plain glass until David says yes to live fronts here: Wolvenstraat 32, Prinsengracht 122, 124, 166, 168, 204, 220,
-  287, 572, 574 and 811, Singel 422, 424 and 514, Herengracht 561, Keizersgracht 349, 465, 521, 542, 548 and 600, Prinsengracht 261, Prinsengracht 366, 382, 390 and 392, Herengracht 304 and 306. Rows that are mostly shops wait for that answer:
+  287, 572, 574 and 811, Singel 422, 424 and 514, Herengracht 561, Keizersgracht 349, 465, 521, 542, 548 and 600, Prinsengracht 261, Prinsengracht 366, 382, 390 and 392, Herengracht 304 and 306, Vork's greengrocery on the Keizersgracht. Rows that are mostly shops wait for that answer:
   Prinsengracht 176-178, 266-270 and 290-294, Keizersgracht 467-471, Singel 426-428 and the burger restaurant on the Singel (pands 12175920, 12175922).
 
 ## A cornice on the second street of a house between two streets (2026-12-23)

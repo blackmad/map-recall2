@@ -4,7 +4,7 @@ import type {Col, FR} from './modern-front-kit';
 import {longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, windowKinds} from './canal-monument-row-kit';
 import {clipRing, lumps, stoop, urn} from './canal-front-kit';
-import {canalRow, dome, doorSteps, leafDoor, onOnePlane, photoGrid, puiPosts, windowRail, type CanalHouse, type RowSource} from './canal-house';
+import {canalRow, dome, doorSteps, leafDoor, onOnePlane, photoGrid, rowParts, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import source from './keizersgracht-247-263-footprints.json';
 
 /**
@@ -28,16 +28,7 @@ const rows: RowSource = {nativeRings: [...flat.nativeRings.slice(0, 7), clipRing
 const mid: P2 = [both.A[0] + both.U[0] * CUT, both.A[1] + both.U[1] * CUT];
 
 export function buildKeizersgracht247263(_w: number, _d: number, b: BuildingTools) {
-  const houses: CanalHouse[] = [];
-  const sill = (t: BuildingTools, f: FR, c: number[], w: number, ys: number[], col: Col = C.stone) => { for (const y of ys) for (const s of c) slab(t, f.f, s, g.y(y) - 0.13, w + 0.14, 0.12, 0.12, col, 0); };
-  const cap = (t: BuildingTools, f: FR, a: number, z: number, y: number) => longBand(t, f, a, z, y, y + 0.18, 0.12, C.hard);
-  /** white casings round dark sashes, as on 255 to 261 */
-  const cased = (t: BuildingTools, f: FR, c: number[], w: number, ys: P2[]) => { for (const [a, z] of ys) for (const s of c) for (const e of [-1, 1]) slab(t, f.f, s + e * (w / 2 + 0.06), a, 0.12, z - a, 0.06, C.stone, 0); };
-  /** a door in its white case: posts, frieze and lid from `foot` to `top`, the leaf and its light */
-  const doorcase = (t: BuildingTools, f: FR, s: number, w: number, foot: number, leaf: number, top: number, side: -1 | 1) => {
-    puiPosts(t, f, [[s - w / 2 - 0.26, 0.42], [s + w / 2 + 0.26, 0.42]], foot - 0.05, top, C.stone, 0.2); slab(t, f.f, s, top, w + 1.0, 0.32, 0.24, C.stone, 0); slab(t, f.f, s, top + 0.32, w + 1.3, 0.16, 0.46, C.stone, 0);
-    slab(t, f.f, s, leaf, w + 0.1, 0.18, 0.08, C.stone, 0); leafDoor(t, f, s, w, [foot, leaf], C.door); doorSteps(t, f, s, w + 0.5, foot - 0.05, side, C);
-  };
+  const houses: CanalHouse[] = [], {sill, cap, cased, doorcase} = rowParts(g.y, C);
   { // ---- 247: the neck gable
     const F = line(P[0], mid), c = [1.05, 2.6, 4.15], w = 1.14, m = 2.6;
     houses.push({k: 7, tag, at: F, wall: C.black, pui: [1.75, C.hard],
