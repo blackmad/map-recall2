@@ -19,28 +19,35 @@ export const wingY = (z: number) => WR - (WR - EAVE) * Math.abs(Math.abs(z) - WI
 /** A bay of a street wing: windows and doors (w, d), a grey-framed entrance (`portal`, `low` under blind arches), or a deep gate. */
 export type Bay = 'ww' | 'dw' | 'wd' | 'portal' | 'low' | 'gate';
 
-/** The street door of a corner block. `door`: grey steel leaves, glass, or steel under a stone lintel with three little lights; `sides`: what stands beside it. */
-export interface CornerLook {portal?: boolean; door?: 'steel' | 'glass' | 'lunette'; sides?: 'niche' | 'window'}
+/** The street door of a corner block. `door`: grey steel leaves in a grey frame or without one (`plain`), glass, or steel under a stone lintel with three little lights; `sides`: what stands beside it. */
+export interface CornerLook {portal?: boolean; door?: 'steel' | 'plain' | 'glass' | 'lunette'; sides?: 'niche' | 'window'}
 
-export function gasworks(b: BuildingTools) {
+/** `lean` draws the many small arches in fewer steps, for the long western hall. */
+export function gasworks(b: BuildingTools, lean = false) {
+  const arc = (h: Hole, n: number): Hole => lean ? {...h, seg: n} : h;
+  /** A course, springer or sill: a box, in a lean model without its two small end faces. */
+  const strip = (f: Front, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) => {
+    if (!lean) { f.box(t0, t1, y0, y1, o0, o1, c); return; }
+    f.patch(t0, t1, y0, y1, o1, c); f.quad([t0, y1, o1], [t1, y1, o1], [t1, y1, o0], [t0, y1, o0], c); f.quad([t0, y0, o0], [t1, y0, o0], [t1, y0, o1], [t0, y0, o1], c);
+  };
   /** Buff courses across a wall, broken where an opening or its arch stands. */
   const stripes = (f: Front, t0: number, t1: number, ys: number[], holes: Hole[], o = 0, h = 0.17) => {
     for (const y of ys) {
       const cut = holes.filter(q => q.y0 - 0.1 < y + h && q.y1 + (q.rise ? 0.36 : 0.05) > y).map(q => { const m = q.rise && y + h > q.y1 - q.rise - 0.2 ? 0.34 : 0.03; return [q.t - q.w / 2 - m, q.t + q.w / 2 + m]; }).sort((p, q) => p[0] - q[0]);
       let t = t0;
-      for (const [p, q] of [...cut, [t1, t1]]) { if (Math.min(p, t1) - t > 0.12) f.band(t, Math.min(p, t1), y, y + h, 0.05, 'ochre', o); t = Math.max(t, q); }
+      for (const [p, q] of [...cut, [t1, t1]]) { if (Math.min(p, t1) - t > 0.12) strip(f, t, Math.min(p, t1), y, y + h, o, o + 0.05, 'ochre'); t = Math.max(t, q); }
     }
   };
   /** Brick arch over an opening with buff springers and keystone. */
   const arch = (f: Front, h: Hole, w = 0.26, o = 0) => {
-    if (h.w > 0.8) f.hood(h, 'red', w, 0.06, 0, o); else { const ring = [...outline(h, 0, 5).slice(2), ...outline(h, w, 5).slice(2).reverse()]; f.face(ring, [], o + 0.06, 'red'); f.rim(ring, o, o + 0.06, 'red'); }
-    f.keystone(h, 'ochre', 0.2, 0.01, w + 0.02, 0.1, o);
+    if (h.w > 0.8 && !lean) f.hood(h, 'red', w, 0.06, 0, o); else { const n = h.seg ?? 5, ring = [...outline(h, 0, n).slice(2), ...outline(h, w, n).slice(2).reverse()]; const inner = (p: P2) => ring.slice(0, n + 1).includes(p); f.face(ring, [], o + 0.06, 'red'); f.rim(ring, o, o + 0.06, 'red', false, (p, q) => lean && inner(p) && inner(q)); }
+    if (!lean || h.w > 0.6) f.keystone(h, 'ochre', 0.2, 0.01, w + 0.02, 0.1, o);
     const y = h.y1 - (h.rise ?? 0);
-    for (const s of [-1, 1]) f.box(h.t + s * (h.w / 2 + 0.13) - 0.13, h.t + s * (h.w / 2 + 0.13) + 0.13, y - 0.2, y, o, o + 0.055, 'ochre');
+    for (const s of [-1, 1]) strip(f, h.t + s * (h.w / 2 + 0.13) - 0.13, h.t + s * (h.w / 2 + 0.13) + 0.13, y - 0.2, y, o, o + 0.055, 'ochre');
   };
   const niche = (f: Front, h: Hole, o = 0) => { f.blind(h, 'brick', 0.14, o); arch(f, h, 0.2, o); };
   const sash = (f: Front, h: Hole, lights: number, transoms: number[], o = 0, frame: Col = 'dark') => { f.glaze(h, {frame, lights, transoms, depth: 0.2, bar: 0.07}, o); };
-  const sill = (f: Front, h: Hole, c: Col = 'red', o = 0) => f.box(h.t - h.w / 2 - 0.08, h.t + h.w / 2 + 0.08, h.y0 - 0.12, h.y0, o, o + 0.12, c);
+  const sill = (f: Front, h: Hole, c: Col = 'red', o = 0) => strip(f, h.t - h.w / 2 - 0.08, h.t + h.w / 2 + 0.08, h.y0 - 0.12, h.y0, o, o + 0.12, c);
   const eye = (f: Front, t: number, y: number, r: number, o: number) => {
     const ring = (q: number) => Array.from({length: 18}, (_, k) => [t + q * Math.cos(k * Math.PI / 9), y + q * Math.sin(k * Math.PI / 9)] as P2);
     f.slab(ring(r + 0.24), o, o + 0.06, 'red', [ring(r)]); f.face(ring(r), [], o - 0.18, 'glass'); f.face(ring(r), [ring(r - 0.07)], o - 0.12, 'dark');
@@ -97,7 +104,7 @@ export function gasworks(b: BuildingTools) {
   const doors = (f: Front, h: Hole, n: number, o: number, transom = h.y1 - 0.75) => { f.glaze(h, {lights: n, transoms: [transom, 0.32], depth: 0.2, bar: 0.1}, o); };
 
   /** Red panel that fills the head of an arched window above y, over its flat top rail. */
-  const headPanel = (f: Front, h: Hole, y: number, o = 0) => { f.face(outline({...h, y0: y}), [], o - 0.1, 'red'); f.box(h.t - h.w / 2, h.t + h.w / 2, y - 0.08, y, o - 0.2, o - 0.08, 'dark'); };
+  const headPanel = (f: Front, h: Hole, y: number, o = 0) => { f.face(outline({...h, y0: y}), [], o - 0.1, 'red'); strip(f, h.t - h.w / 2, h.t + h.w / 2, y - 0.08, y, o - 0.2, o - (lean ? 0.05 : 0.08), 'dark'); };
 
   // --- street wings ------------------------------------------------------------------------------------------------------------------------
   /** A run of wing between two gables: bays about 4.7 m wide between flat piers. `detail` adds the red window heads and the pale stone blocks. */
@@ -115,13 +122,13 @@ export function gasworks(b: BuildingTools) {
         });
         continue;
       }
-      for (const d of [-1.42, -0.52, 0.42, 1.36]) { const h = seg(c + d, 0.56, 3.62, 4.42, 0.14); add(h, () => { sash(f, h, 2, [4.05]); arch(f, h, 0.18); sill(f, h); }); }
+      for (const d of [-1.42, -0.52, 0.42, 1.36]) { const h = arc(seg(c + d, 0.56, 3.62, 4.42, 0.14), 3); add(h, () => { sash(f, h, 2, [4.05]); arch(f, h, 0.18); sill(f, h); }); }
       if (kind === 'portal' || kind === 'low') {
         const top = kind === 'low' ? 2.42 : 3.08, th = 0.34, h: Hole = {t: c, w: 3.76 - 2 * th, y0: 0.06, y1: top - th * 0.8};
         add(h, () => { portalFrame(f, c - 1.88, c + 1.88, top, th, 0); doors(f, h, 4, 0, top - 0.78); });
         if (kind === 'low') for (const d of [-0.94, 0.94]) { const a = seg(c + d, 1.4, 2.5, 3.0, 0.36); add(a, () => niche(f, a)); }
       } else for (const [k, d] of [-0.96, 0.96].entries()) {
-        const door = kind[k] === 'd', h = seg(c + d, 1.38, door ? 0.06 : 0.42, 3.0, 0.32);
+        const door = kind[k] === 'd', h = arc(seg(c + d, 1.38, door ? 0.06 : 0.42, 3.0, 0.32), 6);
         add(h, () => {
           f.glaze(h, {lights: 2, transoms: door ? [2.62, 0.3] : [2.62], depth: 0.2, bar: 0.07}); arch(f, h);
           if (detail) headPanel(f, h, 2.74);
@@ -136,9 +143,9 @@ export function gasworks(b: BuildingTools) {
     free(t0, t1);
     for (const p of piers) if (p > t0 && p < t1) {
       f.box(p - 0.44, p + 0.44, 0, 5.04, 0, 0.12, 'brick'); stripes(f, p - 0.45, p + 0.45, ys, [], 0.12);
-      for (const y of [2.42, 3.42]) f.box(p - 0.14, p + 0.14, y, y + 0.28, 0.12, 0.18, 'concrete');
+      for (const y of [2.42, 3.42]) strip(f, p - 0.14, p + 0.14, y, y + 0.28, 0.12, 0.18, 'concrete');
     }
-    if (detail) for (const [c, kind] of bays) if (kind.length === 2) for (const y of [2.34, 3.4]) f.box(c - 0.12, c + 0.12, y, y + 0.24, 0, 0.06, 'concrete');
+    if (detail) for (const [c, kind] of bays) if (kind.length === 2) for (const y of [2.34, 3.4]) strip(f, c - 0.12, c + 0.12, y, y + 0.24, 0, 0.06, 'concrete');
     eaves(f, t0, t1);
   };
 
@@ -170,14 +177,14 @@ export function gasworks(b: BuildingTools) {
     }
     stripes(f, c - H + 0.92, c + H - 0.92, [0.75, 1.35, 1.95, 3.15, 5.4], [...all, {t: c, w: 7.0, y0: 0, y1: 4.0}, {t: c, w: 2.0, y0: 5, y1: 7.4}], F);
     stripes(f, c - 3.6, c + 3.6, [6.55], [...all, {t: c, w: 2.9, y0: 5, y1: 7.4}], F);
-    if (shoulders) { fan(f, c, 1.1, 8.05, 0.85, F, 0.5); stack(f, c, 0.98, 8.9, 13.0, F - 0.7, F + 0.42); } else { fan(f, c, 1.05, 7.5, 0.85, F, 0.42); stack(f, c, 0.95, 8.35, 13.0, F - 0.75, F + 0.36); }
+    if (shoulders) { fan(f, c, 1.1, 8.05, 0.85, F, 0.5); stack(f, c, 0.98, 8.9, 13.0, F - 0.85, F + 0.42); } else { fan(f, c, 1.05, 7.5, 0.85, F, 0.42); stack(f, c, 0.95, 8.35, 13.0, F - 0.75, F + 0.36); }
     portalFrame(f, c - 3.45, c + 3.45, 3.92, 0.42, F);
     return door;
   };
   // --- corner blocks at the ends ---------------------------------------------------------------------------------------------------------------
   const LEDGE = 3.86, ys = [0.75, 1.35, 1.95, 2.95, 4.75, 5.55, 6.35, 7.1];
   /** Ledge with its toothed frieze; it runs round the corner. */
-  const ledge = (f: Front, t0: number, t1: number, teeth: boolean) => { f.run([[0, LEDGE - 0.06], [0.1, LEDGE - 0.06], [0.22, LEDGE + 0.06], [0.22, LEDGE + 0.16], [0, LEDGE + 0.24]], t0, t1, 'stone'); if (teeth) { f.dentils(t0, t1, LEDGE - 0.28, LEDGE - 0.08, 0.3, 0.55, 0.09, 'red'); f.band(t0, t1, LEDGE - 0.42, LEDGE - 0.32, 0.07, 'ochre'); f.dentils(t0, t1, LEDGE - 0.62, LEDGE - 0.45, 0.24, 0.5, 0.06, 'red'); } };
+  const ledge = (f: Front, t0: number, t1: number, teeth: boolean) => { f.run([[0, LEDGE - 0.06], [0.1, LEDGE - 0.06], [0.22, LEDGE + 0.06], [0.22, LEDGE + 0.16], [0, LEDGE + 0.24]], t0, t1, 'stone'); if (teeth) { f.dentils(t0, t1, LEDGE - 0.28, LEDGE - 0.08, 0.3, 0.55, 0.09, 'red'); f.band(t0, t1, LEDGE - 0.42, LEDGE - 0.32, 0.07, 'ochre'); f.dentils(t0, t1, LEDGE - 0.62, LEDGE - 0.45, lean ? 0.33 : 0.24, 0.5, 0.06, 'red'); } };
   /** Narrow gable of a corner block on the street. */
   const corner = (f: Front, t0: number, t1: number, portal: boolean, look: CornerLook = {}) => {
     const c = (t0 + t1) / 2, top: P2[] = [[t0, 7.75], [c - 1.72, 7.75], [c - 0.42, 9.35], [c + 0.42, 9.35], [c + 1.72, 7.75], [t1, 7.75]];
@@ -187,6 +194,7 @@ export function gasworks(b: BuildingTools) {
     if (portal) { portalFrame(f, c - 1.98, c + 1.98, 3.1, 0.33, 0); doors(f, door, 4, 0, 2.3); }
     else if (lunette) { f.box(c - 1.3, c + 1.3, 1.88, 2.1, 0, 0.12, 'stone'); f.patch(c - 1.05, c + 1.05, 0.06, 1.88, -0.2, 'bronze'); f.patch(c - 0.02, c + 0.02, 0.06, 1.88, -0.15, 'dark'); small.forEach(h => sash(f, h, 1, [])); f.hood(seg(c, 2.5, 2.4, 3.1, 0.42), 'red', 0.26, 0.06); }
     else if (look.door === 'glass') { portalFrame(f, c - 1.25, c + 1.25, 2.58, 0.2, 0); doors(f, door, 2, 0, 2.05); lining(f, door, 0.2); f.hood(seg(c, 2.5, 2.4, 3.0, 0.42), 'red', 0.26, 0.06); }
+    else if (look.door === 'plain') { f.patch(c - 1.05, c + 1.05, 0.06, 2.42, -0.2, 'bronze'); f.patch(c - 0.02, c + 0.02, 0.06, 2.42, -0.15, 'dark'); f.slab(outline(seg(c, 2.1, 2.42, 2.86, 0.4)), 0, 0.05, 'red'); f.hood(seg(c, 2.5, 2.4, 3.0, 0.42), 'red', 0.26, 0.09); }
     else { portalFrame(f, c - 1.25, c + 1.25, 2.58, 0.2, 0); f.patch(c - 1.05, c + 1.05, 0.06, 2.42, -0.2, 'bronze'); f.patch(c - 0.02, c + 0.02, 0, 2.42, -0.15, 'dark'); f.patch(c - 1.05, c + 1.05, 1.5, 1.54, -0.15, 'dark'); f.hood(seg(c, 2.5, 2.4, 3.0, 0.42), 'red', 0.26, 0.06); }
     for (const s of [-1, 1]) { f.box(c + s * 0.86 - 0.08, c + s * 0.86 + 0.08, 4.1, 7.2, 0, 0.09, 'brick'); steps(f, c + s * 1.95, 7.05, c + s * 0.75, 8.35, 4); }
     f.hood(round(c, 1.56, 6.4, 7.63), 'red', 0.2, 0.09);
@@ -198,7 +206,7 @@ export function gasworks(b: BuildingTools) {
   const square = (f: Front, c: number, base = true, detail = false) => {
     const L = f.len, top: P2[] = [[0, 7.75], [c - 4.55, 7.75], [c - 1.22, 11.0], [c + 1.22, 11.0], [c + 4.55, 7.75], [L, 7.75]];
     const low = (base ? [-3.35, -1.32, 1.32, 3.35] : []).map(d => seg(c + d, 1.35, 0.55, 3.35, 0.32));
-    const up = [-1, 1].flatMap(s => [[1.28, 7.25, 0.52], [2.38, 6.5, 0.68], [3.45, 5.6, 0.52]].map(([d, y, w]) => round(c + s * d, w, 4.25, y))), blind = [-0.44, 0.44].map(d => round(c + d, 0.5, 9.45, 11.3));
+    const up = [-1, 1].flatMap(s => [[1.28, 7.25, 0.52], [2.38, 6.5, 0.68], [3.45, 5.6, 0.52]].map(([d, y, w]) => arc(round(c + s * d, w, 4.25, y), 6))).filter(() => base || !lean), blind = [-0.44, 0.44].map(d => round(c + d, 0.5, 9.45, 11.3));
     const box: P2[] = [[0, 0], [L, 0], [L, 7.75], [c + 4.55, 7.75], [c + 1.22, 11.0], [c + 1.22, 12.35], [c - 1.22, 12.35], [c - 1.22, 11.0], [c - 4.55, 7.75], [0, 7.75]];
     sheet(f, box, [...low, ...up, ...blind], []); crown(f, top, 5.0, 0, 0.35, detail);
     low.forEach(h => { f.glaze(h, {lights: 2, transoms: [2.95], depth: 0.2, bar: 0.065}); arch(f, h); sill(f, h, 'stone'); if (detail) headPanel(f, h, 3.06); });
@@ -233,7 +241,7 @@ export function gasworks(b: BuildingTools) {
 
   /** Long wall of the hall above a wing roof: wide windows between flat piers, white eaves. */
   const longWall = (f: Front) => {
-    const n = Math.round(f.len / 4.7), p = f.len / n, w = Array.from({length: n}, (_, i) => seg((i + 0.5) * p, 1.35, 6.7, 8.75, 0.25));
+    const n = Math.round(f.len / 4.7), p = f.len / n, w = Array.from({length: n}, (_, i) => arc(seg((i + 0.5) * p, 1.35, 6.7, 8.75, 0.25), 4));
     f.wall(rect(0, f.len, 4.6, HE), w, 'brick'); w.forEach(h => { f.glaze(h, {lights: 2, transoms: [7.75], depth: 0.2}); arch(f, h, 0.2); }); for (let i = 1; i < n; i++) f.box(i * p - 0.25, i * p + 0.25, 5.4, 9.0, 0, 0.12, 'brick');
     f.run([[0, 9.0], [0.3, 9.0], [0.42, 9.12], [0.42, HE + 0.02], [0, HE + 0.02]], 0, f.len - 0.36, 'greyBrick');
   };
