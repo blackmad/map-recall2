@@ -348,8 +348,10 @@ function courts(b: BuildingTools, surfaces: Surface[]) {
     if (best < 6.5) return;
     if (-(e[1] - a[1]) * n.x + (e[0] - a[0]) * n.z < 0) [a, e] = [e, a];
     const f = new Front(b, a, e), k = Math.floor((f.len - 1.6) / 3.1);
-    for (let j = 0; j < k; j++) for (const [y0, h] of [[1.2, 1.4], [4.2, 1.4], [7.1, 1.4], [10.0, 1.4]]) if (y0 + h < y1 - 0.6) {
-      const t = f.len / 2 + (j - (k - 1) / 2) * 3.1; f.box(t - 0.75, t + 0.75, y0, y0 + h, 0, 0.08, C.frame); for (const s2 of [-1, 1]) f.patch(t + s2 * 0.34 - 0.29, t + s2 * 0.34 + 0.29, y0 + 0.1, y0 + h - 0.1, 0.13, 'glass');
-    }
+    // a 13 cm brick skin over the shell wall, so that the windows sit in a real reveal
+    const holes = Array.from({length: Math.max(0, k)}, (_, j) => f.len / 2 + (j - (k - 1) / 2) * 3.1).flatMap(t => [1.2, 4.2, 7.1, 10.0].filter(y0 => y0 + 1.4 < y1 - 0.6).map((y0): Hole => ({t, w: 1.5, y0, y1: y0 + 1.4})));
+    if (!holes.length) return;
+    f.slab(rect(0, f.len, Math.min(...ys), y1 - 0.03), 0, 0.13, C.brick, holes.map(h => rect(h.t - h.w / 2, h.t + h.w / 2, h.y0, h.y1)));
+    holes.forEach(h => f.glaze(h, {frame: C.frame, depth: 0.09, lights: 2, bar: 0.1}, 0.13));
   });
 }

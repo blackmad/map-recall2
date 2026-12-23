@@ -2132,7 +2132,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     dark: {slot: 'bitumen', why: 'flat roofs of the towers, the small-window block and the stair; also the doors'},
     concrete: {slot: 'paint', why: 'light painted overhanging eaves board, canopies and dormer cheeks (w02-163, w03-30), not concrete'},
     greyBrick: {slot: 'stone', why: 'grey sills and the water table over the souterrain (w02-163)'},
-    red: {slot: 'paint', why: 'the red canvas sun blinds of the Nieuwe Achtergracht front (TMX7316010203-001975_pano_0000_000885), not roof tiles'},
   },
   // The bOTEL rooftop sign (botel-sign.ts, 2026-12-17, David: "botel could do a better job capturing the look of the sign"),
   // colours read off the reference photos (hb-shots/botel/david-reference.png): orange-red faces, darker red sides, and each

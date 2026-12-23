@@ -2554,16 +2554,17 @@
   }
  },
  "pulitzer-amsterdam": {
-  "sourceHash": "a4cfccd473d8830d",
+  "sourceHash": "ab831a08661cf865",
   "buildVersion": 3,
-  "bytes": 150652,
-  "triangles": 10161,
+  "bytes": 257312,
+  "triangles": 15906,
   "far": true,
   "lod2": {
-   "sourceHash": "a4cfccd473d8830d",
+   "sourceHash": "ab831a08661cf865",
    "buildVersion": 6,
-   "bytes": 32176,
-   "triangles": 1499
+   "bytes": 29392,
+   "triangles": 1002,
+   "cap": 1100
   }
  },
  "de-gooyer": {
@@ -3904,15 +3905,16 @@
   }
  },
  "haarlemmerweg-333": {
-  "sourceHash": "ac531291edbfd934",
+  "sourceHash": "3372b2efef3a8a44",
   "buildVersion": 2,
-  "bytes": 64044,
-  "triangles": 2058,
+  "bytes": 91936,
+  "triangles": 5865,
   "lod2": {
-   "sourceHash": "ac531291edbfd934",
+   "sourceHash": "3372b2efef3a8a44",
    "buildVersion": 6,
-   "bytes": 10148,
-   "triangles": 316
+   "bytes": 13480,
+   "triangles": 450,
+   "cap": 450
   }
  },
  "bogortuin-101": {
@@ -5892,11 +5894,18 @@
   }
  },
  "raadhuisstraat-galerij": {
-  "sourceHash": "7b7ab39b8fbd84c2",
+  "sourceHash": "cda89872c794d591",
   "buildVersion": 3,
-  "bytes": 227928,
-  "triangles": 13661,
-  "far": true
+  "bytes": 243084,
+  "triangles": 14583,
+  "far": true,
+  "lod2": {
+   "sourceHash": "cda89872c794d591",
+   "buildVersion": 6,
+   "bytes": 15824,
+   "triangles": 600,
+   "cap": 600
+  }
  },
  "nieuw-engeland": {
   "sourceHash": "99f4007b7bd0d0f5",
@@ -6716,16 +6725,17 @@
   }
  },
  "nieuwe-achtergracht-129": {
-  "sourceHash": "52b31c7c8d50836c",
+  "sourceHash": "3319020fe8168d3e",
   "buildVersion": 3,
-  "bytes": 185076,
-  "triangles": 12637,
+  "bytes": 203088,
+  "triangles": 13882,
   "far": true,
   "lod2": {
-   "sourceHash": "52b31c7c8d50836c",
+   "sourceHash": "3319020fe8168d3e",
    "buildVersion": 6,
-   "bytes": 17404,
-   "triangles": 653
+   "bytes": 18040,
+   "triangles": 732,
+   "cap": 800
   }
  },
  "kramatplantsoen-203": {
@@ -6754,15 +6764,17 @@
   }
  },
  "valkenburgerstraat-69": {
-  "sourceHash": "eda858f584fc7335",
-  "buildVersion": 2,
-  "bytes": 136320,
-  "triangles": 8453,
+  "sourceHash": "4a750355d5c09ccc",
+  "buildVersion": 3,
+  "bytes": 215720,
+  "triangles": 12515,
+  "far": true,
   "lod2": {
-   "sourceHash": "eda858f584fc7335",
+   "sourceHash": "4a750355d5c09ccc",
    "buildVersion": 6,
-   "bytes": 31496,
-   "triangles": 1499
+   "bytes": 24620,
+   "triangles": 996,
+   "cap": 1000
   }
  },
  "casa-rosso": {
@@ -8315,16 +8327,17 @@
   }
  },
  "harmoniehof-coenen": {
-  "sourceHash": "3343e0ab1aadd38d",
-  "buildVersion": 2,
-  "bytes": 100824,
-  "triangles": 6744,
+  "sourceHash": "4e9d11f23501b215",
+  "buildVersion": 3,
+  "bytes": 235204,
+  "triangles": 14869,
+  "far": true,
   "lod2": {
-   "sourceHash": "3343e0ab1aadd38d",
+   "sourceHash": "4e9d11f23501b215",
    "buildVersion": 6,
-   "bytes": 14344,
-   "triangles": 600,
-   "cap": 600
+   "bytes": 14156,
+   "triangles": 464,
+   "cap": 500
   }
  },
  "harmoniehof-staal": {
@@ -8477,17 +8490,17 @@
   }
  },
  "sportstraat-gratama-oost": {
-  "sourceHash": "e01a15385cf0b55e",
+  "sourceHash": "c66f67a509994934",
   "buildVersion": 3,
-  "bytes": 195572,
-  "triangles": 13248,
+  "bytes": 202612,
+  "triangles": 12699,
   "far": true,
   "lod2": {
-   "sourceHash": "e01a15385cf0b55e",
+   "sourceHash": "c66f67a509994934",
    "buildVersion": 6,
-   "bytes": 18328,
-   "triangles": 685,
-   "cap": 700
+   "bytes": 27980,
+   "triangles": 1088,
+   "cap": 600
   }
  },
  "theseusstraat-gratama-noord": {
@@ -10244,15 +10257,16 @@
   }
  },
  "roodenburgh-surinamestraat": {
-  "sourceHash": "1ef774fe57e94e0d",
+  "sourceHash": "bfe08e3f99d22f54",
   "buildVersion": 2,
-  "bytes": 65812,
-  "triangles": 3896,
+  "bytes": 77904,
+  "triangles": 4535,
   "lod2": {
-   "sourceHash": "1ef774fe57e94e0d",
+   "sourceHash": "bfe08e3f99d22f54",
    "buildVersion": 6,
-   "bytes": 31512,
-   "triangles": 1500
+   "bytes": 23996,
+   "triangles": 1098,
+   "cap": 1100
   }
  },
  "dejong-lairessestraat-oost": {

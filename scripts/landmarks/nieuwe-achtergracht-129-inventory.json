@@ -144,9 +144,9 @@
       2,
       2.3
      ],
-     "plan": "modelled",
+     "plan": "skipped",
      "seenIn": "TMX7316010203-001975_pano_0000_000883",
-     "how": "a few windows with the red sun blind half or fully down (TMX7316010203-001975_pano_0000_000885)"
+     "skip": {"reason": "temporary", "note": "roller blinds let down on the day of the 2021 photo; the same windows are open in the 2019 view"}
     }
    ]
   },

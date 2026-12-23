@@ -97170,8 +97170,7 @@
       "glass": "#8299a8",
       "concrete": "#f0ede4",
       "stone": "#cbc2ab",
-      "greyBrick": "#857f77",
-      "red": "#b4524c"
+      "greyBrick": "#857f77"
     },
     "attribution": {
       "title": "Nieuwe Achtergracht 129 / Nieuwe Prinsengracht 130, Amsterdam (1930-1932)",
@@ -97957,8 +97956,8 @@
     },
     "bagYear": 1998,
     "materialOverrides": {
-      "brick": "#8d5b4e",
-      "red": "#b57a63",
+      "brick": "#80593f",
+      "red": "#a67b5c",
       "greyBrick": "#656268",
       "green": "#a0958c",
       "ochre": "#6f625d",

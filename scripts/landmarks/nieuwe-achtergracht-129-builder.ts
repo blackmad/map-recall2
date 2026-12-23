@@ -77,26 +77,24 @@ function ringFace(f: Front, t0: number, t1: number, y0: number, y1: number, w: n
 }
 
 /** One white oriel window: the box, the pane set back in its frame, small panes along head and foot. */
-function light(f: Front, t: number, [y0, y1]: [number, number], w: number, blind = 0) {
+function light(f: Front, t: number, [y0, y1]: [number, number], w: number) {
   const a = t - w / 2, c = t + w / 2, fr = 0.1, z = OUT - 0.1, foot = y0 + 0.42, head = y1 - 0.4, iw = w - 2 * fr;
   ringFace(f, a, c, y0, y1, fr, OUT, 'frame');
   f.rim(rect(a + fr, c - fr, y0 + fr, y1 - fr), z, OUT, 'frame', true);
   f.patch(a + fr, c - fr, y0 + fr, y1 - fr, z, 'glass');
   // white cheeks
   f.quad([a, y0, 0], [a, y0, OUT], [a, y1, OUT], [a, y1, 0], 'frame'); f.quad([c, y0, OUT], [c, y0, 0], [c, y1, 0], [c, y1, OUT], 'frame');
-  const cover = blind ? y1 - fr - (y1 - y0 - 2 * fr) * blind : y1;
-  for (const y of [foot, head]) if (y < cover) f.patch(a + fr, c - fr, y - 0.045, y + 0.045, z + 0.055, 'frame');
-  if (blind < 1) for (let k = 1; k < 5; k++) f.patch(a + fr + iw * k / 5 - 0.03, a + fr + iw * k / 5 + 0.03, y0 + fr, foot, z + 0.05, 'frame');
-  if (!blind) for (let k = 1; k < 4; k++) f.patch(a + fr + iw * k / 4 - 0.03, a + fr + iw * k / 4 + 0.03, head, y1 - fr, z + 0.05, 'frame');
-  if (blind) f.patch(a + fr, c - fr, cover, y1 - fr, z + 0.075, 'red');
+  for (const y of [foot, head]) f.patch(a + fr, c - fr, y - 0.045, y + 0.045, z + 0.055, 'frame');
+  for (let k = 1; k < 5; k++) f.patch(a + fr + iw * k / 5 - 0.03, a + fr + iw * k / 5 + 0.03, y0 + fr, foot, z + 0.05, 'frame');
+  for (let k = 1; k < 4; k++) f.patch(a + fr + iw * k / 4 - 0.03, a + fr + iw * k / 4 + 0.03, head, y1 - fr, z + 0.05, 'frame');
 }
 
 /** An oriel strip: three window boxes, the brick between them, the dark ledge it stands on. `from` leaves the lowest storeys out. */
-function strip(f: Front, t: number, w: number, from = 0, blinds: number[] = []) {
+function strip(f: Front, t: number, w: number, from = 0) {
   const a = t - w / 2, c = t + w / 2;
   ROWS.forEach((r, i) => {
     if (i < from) return;
-    light(f, t, r, w, blinds[i] ?? 0);
+    light(f, t, r, w);
     f.box(a, c, r[1], i < 2 ? ROWS[i + 1][0] : EAVE, 0, OUT - 0.02, 'brick');
     f.box(a - 0.02, c + 0.02, r[0] - 0.09, r[0], 0, OUT + 0.06, 'greyBrick');
   });
@@ -107,7 +105,7 @@ function strip(f: Front, t: number, w: number, from = 0, blinds: number[] = []) 
 /** A plain window in a cut opening. */
 const pane = (f: Front, h: Hole, lights = 1) => f.glaze(h, {frame: 'frame', depth: 0.18, lights, bar: 0.07});
 
-interface Run {t0: number; t1: number; ts: number[]; w: number; holes?: Hole[]; cellar?: (t: number) => boolean; top?: number; pipes?: number[]; blinds?: Record<number, number[]>; from?: (t: number) => number; belt?: boolean}
+interface Run {t0: number; t1: number; ts: number[]; w: number; holes?: Hole[]; cellar?: (t: number) => boolean; top?: number; pipes?: number[]; from?: (t: number) => number; belt?: boolean}
 /** A front of oriel strips over its souterrain. */
 function run(f: Front, o: Run) {
   const low: Hole[] = o.ts.filter(t => o.cellar?.(t) ?? true).map(t => ({t, w: Math.min(1.65, o.w - 0.25), y0: 0.92, y1: 1.78})), top = o.top ?? TOP;
@@ -119,7 +117,7 @@ function run(f: Front, o: Run) {
     for (const h of low) f.box(h.t - 0.98, h.t + 0.98, 1.84, 1.96, 0, 0.14, 'greyBrick');
   }
   o.ts.forEach((t, i) => {
-    strip(f, t, o.w, o.from?.(t) ?? 0, o.blinds?.[i]);
+    strip(f, t, o.w, o.from?.(t) ?? 0);
     const n = o.ts[i + 1]; if (n === undefined) return;
     const m = (t + n) / 2;
     // stub pier with its cap between the cellar windows, the thin course across the brick pier above
@@ -254,10 +252,10 @@ function achtergracht(b: BuildingTools) {
   const eye: Hole[] = [9.1, 12.9].map(y => ({t: 1.95, w: 0.75, y0: y, y1: y + 0.95})), mouth: Hole = {t: 2.6, w: 3.0, y0: 3.05, y1: 4.3};
   f.wall(rect(0, TW, 0, 22.45), [...eye, mouth], 'brick'); eye.forEach(h => pane(f, h)); f.blind(mouth, 'dark', 0.24);
   f.box(1.0, 4.25, 4.35, 4.5, 0, 0.1, 'greyBrick'); f.prism(rect(-0.06, TW + 0.06, 22.45, 22.6), -4.2, 0.08, 'greyBrick');
-  // strips, with red sun blinds let down here and there
+  // strips
   const doorS: Hole = {t: 43.75, w: 1.25, y0: 0.02, y1: 2.3}, slits: Hole[] = [48.6, 49.7, 50.8, 51.9, 53.0].flatMap(t => [7.3, 11.3].map(y => ({t, w: 0.36, y0: y, y1: y + 1.3}))), rib: Hole[] = [49.0, 51.25, 53.5].map(t => ({t, w: 2.05, y0: 3.3, y1: 4.05})), bx = 45.6;
   const doors: Hole[] = [[8.1, 9.7], [12.5, 13.35]].map(([y0, y1]) => ({t: bx, w: 2.6, y0, y1})), bay: Hole = {t: bx, w: 1.9, y0: 3.65, y1: 5.95};
-  run(f, {t0: TW, t1: L, ts, w: 2.0, holes: [doorS, ...slits, ...rib, ...doors], pipes: [8.56, 17.76, 26.99, 36.33], blinds: {1: [0, 0, 1], 4: [0, 1, 0.45], 6: [1, 0, 0], 7: [0, 0.45, 1], 9: [0.45, 0, 1], 11: [0, 1, 0]}});
+  run(f, {t0: TW, t1: L, ts, w: 2.0, holes: [doorS, ...slits, ...rib, ...doors], pipes: [8.56, 17.76, 26.99, 36.33]});
   slits.forEach(h => pane(f, h)); rib.forEach(h => pane(f, h, 1)); f.blind(doorS, 'dark', 0.24); doors.forEach(h => pane(f, h, 3));
   f.box(47.85, L, 4.12, 4.28, 0, 0.2, 'greyBrick'); f.box(47.85, L, 3.05, 3.2, 0, 0.1, 'greyBrick'); f.box(47.85, L, 13.02, 13.14, 0, 0.06, 'greyBrick'); f.box(44.6, 48.4, 0, 1.05, 0, 0.2, 'concrete');
   f.box(51.3, 51.42, 0, EAVE, 0.08, 0.2, 'greyBrick');

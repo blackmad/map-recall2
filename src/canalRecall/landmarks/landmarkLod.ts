@@ -151,7 +151,7 @@ export const LOD2_MAX_TRIANGLES = 1500;
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
-  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,
+  'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 600,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
@@ -187,6 +187,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'westerkerk': 1100, 'allard-pierson': 700, 'rapenburgerstraat-220': 700, 'melkweg': 600, 'handelsbank-singel-250': 600, 'oude-lutherse-kerk': 450, 'de-jaren': 450, 'schreierstoren': 400,
   // Weak landmarks round 6 (2026-12-23): same rule as round 5
   'artis-library': 600, 'huize-lydia': 500, 'micropia-ledenlokalen': 500, 'de-krakeling': 600, 'vondelstraat-39': 400, 'weesperstraat-284': 450, 'hva-rhijnspoorplein-2': 450,
+  // Weak landmarks round 7 (2026-12-23): same rule as round 5
+  'harmoniehof-coenen': 500, 'valkenburgerstraat-69': 1000, 'nieuwe-achtergracht-129': 800, 'pulitzer-amsterdam': 1100, 'roodenburgh-surinamestraat': 1100,
+  'haarlemmerweg-333': 450,
   'herengracht-155-165': 400,
   // Herengracht 169-177, Singel 162-182, Herengracht 141 and 147 (2026-12-12): ensemble 25's second pass, canal rows
   'herengracht-169-177': 400,
@@ -309,6 +312,8 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   'rapenburgerstraat-220',
   // round 6 (2026-12-23): chimney stacks, finials and the thin spire of the Lydia, a canal row's gables
   'de-krakeling', 'huize-lydia', 'vondelstraat-39', 'prinsengracht-318-332',
+  // round 7 (2026-12-23): the gables of 25 canal houses
+  'pulitzer-amsterdam',
   // a long housing row it re-baked uncapped at 74 KB, and a black tower whose dark window grid it kept for 65 KB (2026-12-22)
   'gulden-nigellestraat', 'bercylaan-801-855']);
 

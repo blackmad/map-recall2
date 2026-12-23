@@ -273,9 +273,6 @@
   "haarlemmerpoort": {
    "outside": 1
   },
-  "haarlemmerweg-333": {
-   "poke": 3
-  },
   "hannekes-boom": {
    "poke": 6,
    "outside": 7
@@ -589,10 +586,6 @@
   "posthoornkerk": {
    "poke": 1,
    "outside": 14
-  },
-  "pulitzer-amsterdam": {
-   "poke": 6,
-   "outside": 28
   },
   "rem-eiland": {
    "float": 1,
