@@ -13845,5 +13845,18 @@
    "triangles": 176,
    "cap": 320
   }
+ },
+ "keizersgracht-307-313": {
+  "sourceHash": "51bf88bd3efe5830",
+  "buildVersion": 2,
+  "bytes": 72912,
+  "triangles": 3671,
+  "lod2": {
+   "sourceHash": "51bf88bd3efe5830",
+   "buildVersion": 6,
+   "bytes": 11828,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }

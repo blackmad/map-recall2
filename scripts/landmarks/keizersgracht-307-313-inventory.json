@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-307-313",
+ "pand": "0363100012168587",
+ "brief": "scripts/landmarks/keizersgracht-307-313-brief.md",
+ "signature": [
+  "corner-307",
+  "bay-311"
+ ],
+ "walls": [
+  {
+   "tag": "w01-184",
+   "bearing": 184,
+   "lengthM": 49.1,
+   "centre": [
+    4.88537,
+    52.369947
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-5",
+   "bearing": 5,
+   "lengthM": 20.1,
+   "centre": [
+    4.885189,
+    52.3703025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-274",
+   "bearing": 274,
+   "lengthM": 18.7,
+   "centre": [
+    4.8850181,
+    52.370046
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00904",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-307",
+     "kind": "crest",
+     "where": "307: pointed gables on both streets, sandstone blocks round every window, a carved frieze",
+     "approxSizeM": [
+      8,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000179",
+     "how": "poly, slab, longBand"
+    },
+    {
+     "id": "bay-311",
+     "kind": "other",
+     "where": "311-313: a wooden bay of five storeys beside windows two storeys high, three arches",
+     "approxSizeM": [
+      36,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002971_pano_0001_000067",
+     "how": "cantedBayOn, SASH"
+    }
+   ]
+  },
+  {
+   "tag": "w04-274",
+   "bearing": 274,
+   "lengthM": 17,
+   "centre": [
+    4.8850344,
+    52.3702325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
