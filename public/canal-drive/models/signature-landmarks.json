@@ -55453,7 +55453,7 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#8c6f56",
+        "brick": "#907562",
         "stone": "#e2d6bc",
         "frame": "#efece3",
         "glass": "#4f6270",
@@ -56800,21 +56800,21 @@
         "depthCoverage": 0.7417651542327689
       },
       "triangles": 48956,
-      "bytes": 589420,
+      "bytes": 589424,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "edb5bfda50f56a70",
+        "sourceHash": "73051a1cc8120ef5",
         "buildVersion": 2,
         "bytes": 222992,
         "triangles": 14406,
-        "lod1SourceHash": "1deacea18e3c9763"
+        "lod1SourceHash": "2452ad4b6e0ebaa9"
       },
       "lod2": {
-        "sourceHash": "edb5bfda50f56a70",
+        "sourceHash": "73051a1cc8120ef5",
         "buildVersion": 6,
         "bytes": 34744,
         "triangles": 1498,
-        "lod1SourceHash": "1deacea18e3c9763"
+        "lod1SourceHash": "2452ad4b6e0ebaa9"
       }
     },
     "roeterseiland-rec-a": {
