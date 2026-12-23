@@ -117206,7 +117206,7 @@
         "glass": "#4d5860",
         "dark": "#2c3033",
         "gold": "#c9a54a",
-        "bronze": "#2c3033"
+        "bronze": "#34433f"
       },
       "attribution": {
         "title": "De Ateliers (former Quellinusschool, 1883), Stadhouderskade 86, Amsterdam",
@@ -117507,8 +117507,8 @@
       "bounds": {
         "min": [
           -33.16672897338867,
-          -2.3841858265427618e-08,
-          -6.473476886749268
+          -1.1920929132713809e-08,
+          -6.758054733276367
         ],
         "max": [
           30.137598037719727,
@@ -117521,31 +117521,31 @@
           4.89466575,
           52.35767395
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.1920929132713809e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 63.3043270111084,
-        "heightMetres": 20.7639999628067,
-        "depthMetres": 41.148476123809814,
-        "depthCoverage": 0.661551063083759
+        "heightMetres": 20.763999950885772,
+        "depthMetres": 41.433053970336914,
+        "depthCoverage": 0.6661262696195646
       },
-      "triangles": 11339,
-      "bytes": 175968,
+      "triangles": 17071,
+      "bytes": 220072,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a2e5cf7d25598fd7",
+        "sourceHash": "31d39f82d1307a62",
         "buildVersion": 2,
-        "bytes": 64200,
-        "triangles": 2097
+        "bytes": 63740,
+        "triangles": 3159
       },
       "lod2": {
-        "sourceHash": "a2e5cf7d25598fd7",
+        "sourceHash": "31d39f82d1307a62",
         "buildVersion": 6,
-        "bytes": 9588,
-        "triangles": 269
+        "bytes": 17448,
+        "triangles": 702
       }
     },
     "roode-leeuw-damrak": {

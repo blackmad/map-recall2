@@ -6682,15 +6682,15 @@
     }
   },
   "de-ateliers": {
-    "sourceHash": "a2e5cf7d25598fd7",
+    "sourceHash": "31d39f82d1307a62",
     "buildVersion": 2,
-    "bytes": 64200,
-    "triangles": 2097,
+    "bytes": 63740,
+    "triangles": 3159,
     "lod2": {
-      "sourceHash": "a2e5cf7d25598fd7",
+      "sourceHash": "31d39f82d1307a62",
       "buildVersion": 6,
-      "bytes": 9588,
-      "triangles": 269
+      "bytes": 17448,
+      "triangles": 702
     }
   },
   "roode-leeuw-damrak": {
