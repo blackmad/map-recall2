@@ -116,4 +116,7 @@ test('a front beside its opening is a slip; a narrow or wide one, or a wall acro
   assert.ok(!slipped(bayFit([[-1, 0], [4.65, 6]], 4.65)!));
   assert.ok(!slipped(bayFit([[-1, -0.2], [4.85, 6]], 4.65)!), 'wider on both sides');
   assert.equal(bayFit([[1, 3], [-1, 0], [4.65, 6]], 4.65), null);
+  assert.deepEqual(bayFit([[-1, 0], [2.28, 2.33], [2.33, 2.42], [4.65, 6]], 4.65), { left: 0, right: 0 }, 'a post in the middle is no wall');
+  assert.deepEqual(bayFit([[-1, 0], [2.1, 2.6], [4.65, 6]], 4.65), { left: 0, right: 0 }, 'nor is a pier between two jambs');
+  assert.ok(slipped(bayFit([[-1, -0.33], [2.28, 2.36], [4.29, 6]], 4.65)!), 'a post does not hide a slip');
 });
