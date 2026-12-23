@@ -1,0 +1,56 @@
+{
+  "id": "scheepvaarthuis",
+  "name": "Scheepvaarthuis",
+  "landmarkId": "scheepvaarthuis",
+  "modelUrl": "./models/scheepvaarthuis.glb",
+  "suppressOsmIds": [
+    "w57863677",
+    "NL.IMBAG.Pand.0363100012244270"
+  ],
+  "footprint": {
+    "centre": [
+      4.903908332712785,
+      52.37432204329201
+    ],
+    "headingDegrees": 132.30446233848764,
+    "lengthMetres": 76.97848116218616,
+    "widthMetres": 66.4167813949489
+  },
+  "surveyed": {
+    "anchor": [
+      4.903908332712785,
+      52.37432204329201
+    ],
+    "northOffsetDegrees": 0
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 90,
+  "attribution": {
+    "title": "Scheepvaarthuis",
+    "author": "Map Recall",
+    "sourceUrl": "https://www.amrathamsterdam.com/en/information/history/the-scheepvaarthuis",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "modifications": "Original texture-free reconstruction. Outline from OpenStreetMap / BAG, heights from 3DBAG, fronts measured on Gemeente Amsterdam street and canal panoramas (CC BY 4.0); sculpture simplified."
+  },
+  "spatialSuppression": false,
+  "bagYear": 1916,
+  "materialOverrides": {
+    "brick": "#867769",
+    "greyBrick": "#90826f",
+    "stone": "#a9a99c",
+    "concrete": "#aeb9bd",
+    "slate": "#8a959a",
+    "ochre": "#c08d58",
+    "copper": "#a8703f",
+    "gold": "#d3bb66",
+    "dark": "#454b4e",
+    "white": "#ecebe4",
+    "red": "#9a6b5d",
+    "pink": "#75615a",
+    "bronze": "#c2ae86",
+    "blue": "#3b5fa3",
+    "green": "#3f8f6a",
+    "glass": "#9ab1bd"
+  }
+}

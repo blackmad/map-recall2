@@ -1,0 +1,34 @@
+{
+ "id": "haarlemmerdijk-135",
+ "name": "Haarlemmerdijk 135",
+ "heightMetres": 14.6,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012173482 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012173482 Haarlemmerdijk 135 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "greyBrick": "#3b3c3e"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 135",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

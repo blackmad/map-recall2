@@ -67,12 +67,11 @@ export interface RunResult { cells: number; sites: { join: number; free: number;
 export async function run(opts: { /** GroundStore options (A/B of a flag). */ store?: Record<string, unknown>; keys?: string[]; shard?: [number, number]; log?: (s: string) => void; /** Print the samples of the joins within 25 m of this point (game frame). */ trace?: Vec2 } = {}): Promise<RunResult> {
   const store = new GroundStore(readExtract, { roads: true, ...opts.store });
   await store.init();
-  let keys = opts.keys ?? [...store.railCells].filter(k => store.covers(k)).sort();
-  // A shard is one run of neighbouring cells: a join reads the cells round it, and with every n-th cell to a shard each
-  // shard built nearly the whole railway again.
-  if (opts.shard) { const [i, n] = opts.shard, at = (part: number) => Math.round(keys.length * part / n); keys = keys.slice(at(i), at(i + 1)); }
+  const all = opts.keys ?? [...store.railCells].filter(k => store.covers(k)).sort();
   // Built cells as tri indexes (bed, roads, land), least recently used dropped past CACHE.
-  const CACHE = 24, cache = new Map<string, TriIndex | null>();
+  // Cells are judged column by column, so a cell is wanted again within a column or not at all: 16 build as few as 24
+  // did, in two thirds of the memory.
+  const CACHE = 16, cache = new Map<string, TriIndex | null>();
   const cell = async (k: string): Promise<TriIndex | null> => {
     if (cache.has(k)) { const v = cache.get(k)!; cache.delete(k); cache.set(k, v); return v; }
     let v: TriIndex | null = null;
@@ -95,24 +94,28 @@ export async function run(opts: { /** GroundStore options (A/B of a flag). */ st
     }
     return [];
   };
-  const failures: JoinFailure[] = [], sites = { join: 0, free: 0, crossing: 0 };
-  let n = 0;
-  for (const k of keys) {
+  // What a cell has to judge, read from the maps alone (~5 s for the city; building the cells is the rest of the run).
+  const sitesOf = async (k: string) => {
     const [x0, y0, x1, y1] = store.cellRect(k), inside = (p: Vec2) => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1;
-    const around = GroundStore.neighbours(k);
-    const rails = uniqueWays((await Promise.all(around.map(c => store.railCell(c).catch(() => [] as RailWay[])))).flat());
-    const own = joinSites(rails, inside);
-    const osm = (await Promise.all([store.osmCell(k)])).flat();
+    const rails = uniqueWays((await Promise.all(GroundStore.neighbours(k).map(c => store.railCell(c).catch(() => [] as RailWay[])))).flat());
+    const own = joinSites(rails, inside), osm = await store.osmCell(k);
     const seen = new Set<number>(), roads: RoadLine[] = [];
-    for (const o of osm) for (const w of o?.ways ?? []) {
+    for (const w of osm?.ways ?? []) {
       const t = w.tags;
       if (!t.highway || seen.has(w.id)) continue;
       seen.add(w.id);
       const bridge = !!t.bridge && t.bridge !== 'no', tunnel = !!t.tunnel && t.tunnel !== 'no';
       roads.push({ id: String(w.id), highway: t.highway, bridge, tunnel, layer: Number((t.layer ?? '0').split(';')[0]) || 0, name: t.name, points: w.g.map(p => toLocal(p[0], p[1])) });
     }
-    const crossings = railRoadCrossings(rails, roads, inside);
-    if (!own.length && !crossings.length) continue;
+    return { own, crossings: railRoadCrossings(rails, roads, inside) };
+  };
+  const work: { key: string; own: ReturnType<typeof joinSites>; crossings: ReturnType<typeof railRoadCrossings> }[] = [];
+  for (const key of all) { const s = await sitesOf(key); if (s.own.length || s.crossings.length) work.push({ key, ...s }); }
+  // A site on a seam needs both cells, so a shard takes a run of neighbours: dealing them out built 122 cells for 94.
+  const mine = contiguous(work, ...(opts.shard ?? [0, 1]));
+  const failures: JoinFailure[] = [], sites = { join: 0, free: 0, crossing: 0 };
+  let n = 0;
+  for (const { own, crossings } of mine) {
     n++;
     for (const s of own) {
       const ixs = await cellsNear(s.path), bed = sampler(ixs, BED);
@@ -139,6 +142,13 @@ export async function run(opts: { /** GroundStore options (A/B of a flag). */ st
   for (const f of failures) (f.detail ??= {}).lngLat = fromLocal(f.at[0], f.at[1]).map(v => v.toFixed(5)).join(',');
   failures.sort((a, b) => b.score - a.score);
   return { cells: n, sites, failures };
+}
+
+/** Shard `i` of `n`: an equal run of the cells ordered column by column, so a shard's cells lie side by side. */
+export function contiguous<T extends { key: string }>(cells: readonly T[], i: number, n: number): T[] {
+  const at = (c: T) => c.key.split('_').map(Number);
+  const sorted = [...cells].sort((a, b) => at(a)[0] - at(b)[0] || at(a)[1] - at(b)[1]);
+  return sorted.slice(Math.floor(i * sorted.length / n), Math.floor((i + 1) * sorted.length / n));
 }
 
 export function loadAllow(): RailJoinAllow[] { return existsSync(ALLOW_FILE) ? (JSON.parse(readFileSync(ALLOW_FILE, 'utf8')) as { allow: RailJoinAllow[] }).allow : []; }

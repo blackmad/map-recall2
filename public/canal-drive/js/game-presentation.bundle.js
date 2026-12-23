@@ -258,6 +258,9 @@
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
     "setup.view.chaseHint": "Low 3D, behind the vehicle",
+    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.saddle": "First person",
+    "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Low 3D, over the bumper",
     "setup.route": "Route",
@@ -409,8 +412,8 @@
     "stamps.new": "New stamp",
     "stamps.stamped": "Stamped",
     "stamps.notYet": "Not yet",
-    "stamps.cardLabel": "NEW PASSPORT STAMP",
-    "stamps.cardLabelAgain": "PASSPORT STAMP",
+    "stamps.cardLabel": "New passport stamp",
+    "stamps.cardLabelAgain": "Passport stamp",
     "stamps.more": "+{count} more",
     "stamps.held.one": "{count} stamp in the passport",
     "stamps.held.other": "{count} stamps in the passport",
@@ -465,15 +468,18 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
+    "hud.rideTo": "Ride to",
+    "hud.rideToDue": "Ride to a street you have met",
+    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
-    "hud.lap": "LAP {current} / {total}",
-    "hud.complete": "{percent}% COMPLETE",
+    "hud.lap": "Lap {current} / {total}",
+    "hud.complete": "{percent}% complete",
     "hud.ordinal.one": "{position}st",
     "hud.ordinal.two": "{position}nd",
     "hud.ordinal.three": "{position}rd",
     "hud.ordinal.other": "{position}th",
-    "hud.recall": "RECALL",
-    "hud.street": "STREET",
+    "hud.recall": "Recall",
+    "hud.street": "Street",
     // --- Quiz card ------------------------------------------------------------
     "card.noIdea": "No idea",
     "card.submit": "Check",
@@ -614,7 +620,7 @@
     "help.nameTitle": "Name it",
     "help.nameBody": "Turn onto a new canal or street and the ride stops to ask its name. Pick it, type it, or choose No idea \u2014 either way the answer is shown, and the right one lights up on the map. Nothing on screen names it before you answer.",
     "help.rememberTitle": "Remember it",
-    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due. \u201C% new\u201D on the destination card is how much of the route you have not ridden before.",
+    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due.",
     // --- Mission briefing -----------------------------------------------------
     "mission.destination": "your destination",
     "mission.city": "the city",
@@ -638,6 +644,23 @@
     "mission.reviewMany": "Review ride: {count} overdue names on the way",
     "mission.reviewFirstMinute": "A review waits in the first minute",
     "mission.warmUp": "Warm up with one overdue name",
+    // --- Teach first (gameplay pass 3, 2026-12-22): where to, and what the way holds ---
+    "mission.teach.first": "Every street shows you its sign",
+    "mission.teach.new": "Every street on the way is new to you",
+    "mission.teach.metOne": "You have met one street on the way",
+    "mission.teach.metMany": "You have met {count} streets on the way",
+    "hud.met.one": "{count} street met",
+    "hud.met.other": "{count} streets met",
+    "hud.namedAndMet": "{named} named  \xB7  {count} new",
+    "ride.call.next": "Which way to {name}?",
+    "ride.call.plaque": "Next: {name}",
+    "ride.call.tally": "Your next turn",
+    "ride.call.right": "Yes, {name}",
+    "ride.call.wrong": "This is {street}. {name} is the lit sign.",
+    "ride.call.passed": "You rode past it. {name} is the lit sign.",
+    "ride.teach.bridge": "This bridge is {name}",
+    "ride.teach.waterCrossed": "You are crossing {name}",
+    "ride.teach.waterUnder": "You are on {name}",
     "mission.arrive": "Arrive knowing more of {city}",
     // --- Map Quest quiz ------------------------------------------------------
     // Answer feedback (R2-2, #303): answerPath.ts composes these.
@@ -869,10 +892,6 @@
     "postcard.saveError": "Could not save, try again",
     "postcard.save": "Save postcard",
     "feedback.reportProblem": "Report a problem",
-    "ride.hint.keys": "Arrow Keys / WASD - Drive    SPACE - Drift    TAB - Map    -/+ Zoom",
-    "ride.hint.touch": "Left side: Steer    Right side: Gas/Brake    Double-tap: Drift",
-    "ride.introStreets": "Navigate the real street network and name each street after you turn",
-    "ride.introCanals": "Navigate the real canal network and name each waterway after you turn",
     "ride.introTransit": "Ride real tram corridors and name the lines and stops",
     "ride.nextRoute": "Next route",
     "ride.nextStop": "Next stop",
@@ -883,14 +902,14 @@
     "ride.linkCopied": "Link copied",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} of {total} buurt stamps",
-    "ride.arrival.placeNew": "FIRST VISIT",
-    "ride.arrival.placeAgain": "VISITED AGAIN",
+    "ride.arrival.placeNew": "First visit",
+    "ride.arrival.placeAgain": "Visited again",
     "ride.arrival.placeTally": "{earned} of {total} places",
-    "ride.arrival.tourDone": "TOUR COMPLETE",
-    "ride.arrival.tourAgain": "TOUR AGAIN",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} OF {count}",
-    "ride.arrival.run": "RUN",
-    "ride.arrival.cityKnowledge": "CITY KNOWLEDGE",
+    "ride.arrival.tourDone": "Tour complete",
+    "ride.arrival.tourAgain": "Tour again",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} of {count}",
+    "ride.arrival.run": "Run",
+    "ride.arrival.cityKnowledge": "City knowledge",
     "ride.arrival.firstTime": "+{bits} first-time",
     "ride.endRun": "End run",
     "ride.endRunShort": "End run",
@@ -912,9 +931,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} points",
     "run.chain": "chain +{percent} %",
-    "run.complete": "RUN COMPLETE",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAST {shown} OF {count}",
+    "run.complete": "Run complete",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Last {shown} of {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " from {name}",
     "run.storyTo": " to {name}",
@@ -960,19 +979,6 @@
     "poi.chip.market": "Market",
     "poi.chip.place": "Place",
     "poi.seriesPart": "Part {n} of {m} of {series}.",
-    "ride.rules.title": "HOW TO PLAY",
-    "ride.rules.bike1": "1. Use WASD or the arrow keys to steer the bike",
-    "ride.rules.bike2": "2. Stay on mapped streets; the road guard keeps you on the network",
-    "ride.rules.bike3": "3. After entering a differently named street, name it",
-    "ride.rules.boat1": "1. Use WASD or the arrow keys to steer the boat",
-    "ride.rules.boat2": "2. The boat slows dramatically when it leaves mapped water",
-    "ride.rules.boat3": "3. After entering a differently named waterway, name it",
-    "ride.rules.transit1": "1. Follow the mapped corridor toward the destination",
-    "ride.rules.transit2": "2. Stops and line names are the questions here",
-    "ride.rules.transit3": "3. After entering a differently named line, name it",
-    "ride.rules.labels": "4. Map labels are hidden: navigate from the shape of the city",
-    "ride.rules.map": "5. TAB toggles the overview map; -/+ changes zoom",
-    "ride.rules.prototype": "6. This is an early prototype \u2014 feedback is the point",
     "finish.destination": "your destination",
     "finish.newNames.one": "{count} new name",
     "finish.newNames.other": "{count} new names",
@@ -989,48 +995,66 @@
     "finish.streakFirst": "First new place today",
     "finish.streakDays": "{count}-day place streak",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOLD RIBBON",
-    "ribbon.silver": "SILVER RIBBON",
-    "ribbon.bronze": "BRONZE RIBBON",
-    "ribbon.none": "ROUTE COMPLETE",
+    "ribbon.gold": "Gold ribbon",
+    "ribbon.silver": "Silver ribbon",
+    "ribbon.bronze": "Bronze ribbon",
+    "ribbon.none": "Route complete",
     "ribbon.axis.recall": "Recall",
     "ribbon.axis.aids": "Unaided",
     "ribbon.axis.efficiency": "Efficiency",
-    "ride.arrival.header": "ARRIVED",
+    "ride.arrival.header": "Arrived",
     "ride.personalBest.new": "\u2605  New personal best",
     "ride.personalBest.old": "Personal best  {time}",
-    "ride.arrival.neighborhoodWiki": "NEIGHBOURHOOD  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUSED",
+    "ride.arrival.neighborhoodWiki": "Neighbourhood  \xB7  Wikipedia",
+    "ride.paused": "Paused",
+    "ferry.docked": "Docked",
+    "ferry.boatFrom": "Canal boat from {name}",
+    "ferry.ferryFrom": "Ferry from {name}",
+    "ferry.pier": "the pier",
+    "ferry.boatDock": "dock",
+    "ferry.otherSide": "the other side",
+    "ferry.steerIn": "{name}, {metres} m: steer in to get back on your bike",
+    "ferry.anyDock": "Steer to any canal dock or ferry pier to get back on your bike",
+    "ferry.dockAt": "Dock at {name} or any ferry pier",
+    "ferry.boat": "Boat",
+    "ferry.bike": "Bike",
+    "ride.recenter": "Re-center",
+    "ride.you": "You",
+    "ride.tapToStart": "Tap to start riding",
+    "ride.keyToStart": "Press any key to start",
+    "ride.startTag": "Start",
     "ride.resume": "Resume",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} of {attempts} named",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  settings   \xB7   M  map   \xB7   O  north   \xB7   T  labels   \xB7   P  pause",
-    "hud.destination": "DESTINATION",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  SOURCE",
-    "card.more": "MORE \u203A",
-    "postcard.stamp": "PASSPORT STAMP",
-    "postcard.enteringNeighborhood": "ENTERING NEIGHBOURHOOD",
-    "postcard.entering": "ENTERING {kind}",
+    "hud.destination": "Destination",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Source",
+    "card.more": "Read more",
+    "card.notTranslated": "{lang}, not translated yet",
+    "postcard.stamp": "Passport stamp",
+    "postcard.enteringNeighborhood": "Entering neighbourhood",
+    "postcard.entering": "Entering {kind}",
     "postcard.photo": "Photo: {area} \xB7 {city}",
-    "kind.landmark": "LANDMARK",
-    "kind.museum": "MUSEUM",
-    "kind.library": "LIBRARY",
-    "kind.university": "UNIVERSITY",
-    "kind.cinema": "CINEMA",
-    "kind.musicVenue": "MUSIC VENUE",
-    "kind.bridge": "BRIDGE",
-    "kind.church": "CHURCH",
+    "kind.landmark": "Landmark",
+    "kind.museum": "Museum",
+    "kind.library": "Library",
+    "kind.university": "University",
+    "kind.cinema": "Cinema",
+    "kind.musicVenue": "Music venue",
+    "kind.bridge": "Bridge",
+    "kind.church": "Church",
     // One word per thing (design rethink 2026-12-17): neighbourhood in English, buurt in Dutch, never suburb.
     // OSM's area kinds all read as a neighbourhood except a stadsdeel (suburb), which is a district.
-    "kind.neighborhood": "NEIGHBOURHOOD",
-    "kind.neighbourhood": "NEIGHBOURHOOD",
-    "kind.quarter": "NEIGHBOURHOOD",
-    "kind.cityBlock": "NEIGHBOURHOOD",
-    "kind.locality": "NEIGHBOURHOOD",
-    "kind.suburb": "DISTRICT",
+    "kind.neighborhood": "Neighbourhood",
+    "kind.neighbourhood": "Neighbourhood",
+    "kind.quarter": "Neighbourhood",
+    "kind.cityBlock": "Neighbourhood",
+    "kind.locality": "Neighbourhood",
+    "kind.suburb": "District",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
-    "arrival.signsEarned": "SIGNS YOU EARNED",
+    "arrival.signsEarned": "Signs you earned",
+    "arrival.streetsMet": "Streets you met",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
@@ -1045,54 +1069,50 @@
     "signWall.more": "+{count} more",
     "signWall.all": "Show all {count} neighbourhoods",
     "signWall.fewer": "Show fewer",
-    "delivery.ticket.header": "OLIEBOLLEN ROUND",
-    "delivery.ticket.kicker": "THE TICKET",
-    "delivery.ticket.story": "Four orders from the stand on {stand}. Pick the one to ride first. There is no clock: the bag only cools if you wander.",
-    "delivery.address.corner": "{street}, corner {cross}",
-    "delivery.address.buurt": "{street}, in {buurt}",
-    "delivery.next": "Next: {address}",
-    "delivery.end": "End round",
-    "delivery.again": "Another round",
-    "delivery.delivered.hot": "DELIVERED HOT",
-    "delivery.delivered.warm": "DELIVERED WARM",
-    "delivery.delivered.cold": "DELIVERED COLD",
-    "delivery.warmth.hot": "HOT",
-    "delivery.warmth.warm": "WARM",
-    "delivery.warmth.cold": "COLD",
-    "delivery.numbers.of": "{done} of {total} delivered",
-    "delivery.numbers.detour": "{ratio}\xD7 the shortest way",
-    "delivery.numbers.hot": "{count} hot",
-    "delivery.round.header": "ROUND DONE",
-    "delivery.round.place": "{hot} of {total} delivered hot",
-    "delivery.round.kicker": "THE ROUND",
-    "delivery.round.story": "From {stand}: {streets}.",
-    "delivery.story.kicker": "HOW YOU FOUND IT",
-    "delivery.story.clean": "Straight there from memory.",
-    "delivery.story.helped": "Help used: {steps}.",
-    "delivery.story.apprentice": "A street new to you: the needle showed the way, and now you have ridden it.",
-    "delivery.help.buurt": "Which buurt?",
+    "delivery.loading": "Filling the first bag\u2026",
+    "delivery.bagOf": "Bag {number} of {total}",
+    "delivery.corner": "corner {cross}",
+    "delivery.end": "Stop for today",
+    "delivery.again": "Four more bags",
+    "delivery.way.start.straight": "straight on along {name}",
+    "delivery.way.start.left": "left along {name}",
+    "delivery.way.start.right": "right along {name}",
+    "delivery.way.start.back": "turn round and go along {name}",
+    "delivery.way.turnRound": "turn round",
+    "delivery.way.off": "It is off {name}.",
+    "delivery.way.past": "It is where {name} ends.",
+    "delivery.way.corner": "It is at the corner on your ticket.",
+    "delivery.way.here.ahead": "It is straight ahead, in this same street.",
+    "delivery.way.here.back": "It is behind you, in this same street.",
     "delivery.help.ask": "Ask the way",
-    "delivery.help.show": "Show me",
-    "delivery.help.free": "free",
-    "delivery.help.step": "bag cools a step",
-    "delivery.help.cold": "arrives cold",
-    "delivery.help.inBuurt": "It is in {buurt}.",
-    "delivery.help.passerBy": "A passer-by: \u201C{words}\u201D",
-    "delivery.help.title": "HELP",
-    "delivery.deliverTo": "Deliver to",
-    "delivery.trend.warmer": "Getting warmer",
-    "delivery.trend.colder": "Getting colder",
-    "delivery.trend.steady": "No closer",
-    "delivery.help.spent": "No help left: the route is on the map.",
+    "delivery.help.area": "Show me roughly where",
+    "delivery.help.needle": "Point me there",
+    "delivery.said.area": "Somewhere in the lit part of the map.",
+    "delivery.said.needle": "Follow the needle.",
     "delivery.dir.left": "left onto {name}",
     "delivery.dir.right": "right onto {name}",
     "delivery.dir.straight": "straight on into {name}",
     "delivery.dir.then": ", then ",
+    "delivery.dir.left.unnamed": "left",
+    "delivery.dir.right.unnamed": "right",
+    "delivery.dir.straight.unnamed": "straight on",
     "delivery.dir.arrive": "you are there",
-    "delivery.noSigns": "Deliver a street you have met, without Show me, and its sign goes up here.",
+    "delivery.tip.hot": "Delivered, still hot",
+    "delivery.tip.warm": "Delivered, still warm",
+    "delivery.tip.cold": "Delivered",
+    "delivery.door.1": "\u201CYou found us! Here, keep the change.\u201D",
+    "delivery.door.2": "\u201COliebollen! The kids have been at the window all morning.\u201D",
+    "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
+    "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
+    "delivery.door.sign": "On your sign wall",
+    "delivery.shift.header": "Basket empty",
+    "delivery.shift.place": "Every bag delivered",
+    "delivery.shift.kicker": "Your shift",
+    "delivery.shift.story": "From the stand on {stand} to {streets}.",
+    "delivery.shift.numbers": "{doors} doors  \xB7  {km} km",
+    "delivery.noSigns": "Find a street without the needle and its sign goes up here.",
     "ride.secondChance": "You will meet it again before {place}.",
-    "ride.secondChance.end": "the end of the ride",
-    "delivery.bag": "BAG"
+    "ride.secondChance.end": "the end of the ride"
   };
 
   // src/i18n/messages/nl.ts
@@ -1122,6 +1142,9 @@
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
     "setup.view.chaseHint": "Laag 3D, achter het voertuig",
+    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.saddle": "Eerste persoon",
+    "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Laag 3D, over de motorkap",
     "setup.route": "Route",
@@ -1273,8 +1296,8 @@
     "stamps.new": "Nieuwe stempel",
     "stamps.stamped": "Gestempeld",
     "stamps.notYet": "Nog niet",
-    "stamps.cardLabel": "NIEUWE PASPOORTSTEMPEL",
-    "stamps.cardLabelAgain": "PASPOORTSTEMPEL",
+    "stamps.cardLabel": "Nieuwe paspoortstempel",
+    "stamps.cardLabelAgain": "Paspoortstempel",
     "stamps.more": "+{count} meer",
     "stamps.held.one": "{count} stempel in het paspoort",
     "stamps.held.other": "{count} stempels in het paspoort",
@@ -1329,15 +1352,18 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
+    "hud.rideTo": "Rijd naar",
+    "hud.rideToDue": "Rijd naar een straat die je al kent",
+    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
-    "hud.lap": "RONDE {current} / {total}",
-    "hud.complete": "{percent}% VOLTOOID",
+    "hud.lap": "Ronde {current} / {total}",
+    "hud.complete": "{percent}% voltooid",
     "hud.ordinal.one": "{position}e",
     "hud.ordinal.two": "{position}e",
     "hud.ordinal.three": "{position}e",
     "hud.ordinal.other": "{position}e",
-    "hud.recall": "NOEM",
-    "hud.street": "STRAAT",
+    "hud.recall": "Noem",
+    "hud.street": "Straat",
     // --- Vraagkaart -----------------------------------------------------------
     "card.noIdea": "Geen idee",
     "card.submit": "Controleer",
@@ -1478,7 +1504,7 @@
     "help.nameTitle": "Benoem het",
     "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee \u2014 hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
     "help.rememberTitle": "Onthoud het",
-    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is. \u201C% nieuw\u201D op de bestemmingskaart is hoeveel van de route je nog niet eerder reed.",
+    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is.",
     // --- Opdrachtregel --------------------------------------------------------
     "mission.destination": "je bestemming",
     "mission.city": "de stad",
@@ -1502,6 +1528,23 @@
     "mission.reviewMany": "Herhaalrit: {count} namen te laat onderweg",
     "mission.reviewFirstMinute": "In de eerste minuut wacht een herhaling",
     "mission.warmUp": "Warm op met \xE9\xE9n naam die te laat is",
+    // --- Teach first (gameplay pass 3, 2026-12-22) ---
+    "mission.teach.first": "Elke straat laat je zijn bordje zien",
+    "mission.teach.new": "Elke straat onderweg is nieuw voor je",
+    "mission.teach.metOne": "E\xE9n straat onderweg ken je al",
+    "mission.teach.metMany": "{count} straten onderweg ken je al",
+    "hud.met.one": "{count} straat ontmoet",
+    "hud.met.other": "{count} straten ontmoet",
+    "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
+    "ride.call.next": "Welke kant op naar {name}?",
+    "ride.call.plaque": "Straks: {name}",
+    "ride.call.tally": "Je volgende afslag",
+    "ride.call.right": "Ja, {name}",
+    "ride.call.wrong": "Dit is {street}. {name} is het verlichte bordje.",
+    "ride.call.passed": "Je reed erlangs. {name} is het verlichte bordje.",
+    "ride.teach.bridge": "Deze brug heet {name}",
+    "ride.teach.waterCrossed": "Je steekt {name} over",
+    "ride.teach.waterUnder": "Je vaart op {name}",
     "mission.arrive": "Kom aan met meer kennis van {city}",
     // --- Map Quest-quiz ------------------------------------------------------
     // Antwoordfeedback (R2-2, #303).
@@ -1733,10 +1776,6 @@
     "postcard.saveError": "Opslaan mislukte, probeer opnieuw",
     "postcard.save": "Postkaart opslaan",
     "feedback.reportProblem": "Meld een probleem",
-    "ride.hint.keys": "Pijltjes / WASD - Rijden    SPATIE - Driften    TAB - Kaart    -/+ Zoom",
-    "ride.hint.touch": "Links: Sturen    Rechts: Gas/Rem    Dubbeltik: Driften",
-    "ride.introStreets": "Rijd door het echte stratennetwerk en benoem elke straat na de bocht",
-    "ride.introCanals": "Rijd door het echte grachtennetwerk en benoem elke waterweg na de bocht",
     "ride.introTransit": "Rijd echte tramcorridors en benoem de lijnen en haltes",
     "ride.nextRoute": "Volgende route",
     "ride.nextStop": "Volgende stop",
@@ -1747,14 +1786,14 @@
     "ride.linkCopied": "Link gekopieerd",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} van {total} buurtstempels",
-    "ride.arrival.placeNew": "EERSTE BEZOEK",
-    "ride.arrival.placeAgain": "WEER BEZOCHT",
+    "ride.arrival.placeNew": "Eerste bezoek",
+    "ride.arrival.placeAgain": "Weer bezocht",
     "ride.arrival.placeTally": "{earned} van {total} plekken",
-    "ride.arrival.tourDone": "TOCHT VOLTOOID",
-    "ride.arrival.tourAgain": "TOCHT OPNIEUW",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} VAN {count}",
-    "ride.arrival.run": "REEKS",
-    "ride.arrival.cityKnowledge": "KENNIS VAN DE STAD",
+    "ride.arrival.tourDone": "Tocht voltooid",
+    "ride.arrival.tourAgain": "Tocht opnieuw",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} van {count}",
+    "ride.arrival.run": "Reeks",
+    "ride.arrival.cityKnowledge": "Kennis van de stad",
     "ride.arrival.firstTime": "+{bits} voor het eerst",
     "ride.endRun": "Reeks be\xEBindigen",
     "ride.endRunShort": "Stop reeks",
@@ -1776,9 +1815,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} punten",
     "run.chain": "keten +{percent} %",
-    "run.complete": "REEKS VOLTOOID",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAATSTE {shown} VAN {count}",
+    "run.complete": "Reeks voltooid",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Laatste {shown} van {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " van {name}",
     "run.storyTo": " naar {name}",
@@ -1824,19 +1863,6 @@
     "poi.chip.market": "Markt",
     "poi.chip.place": "Plek",
     "poi.seriesPart": "Deel {n} van {m} van {series}.",
-    "ride.rules.title": "HOE SPEEL JE",
-    "ride.rules.bike1": "1. Stuur de fiets met WASD of de pijltjestoetsen",
-    "ride.rules.bike2": "2. Blijf op gemapte straten; de wegbeveiliging houdt je op het netwerk",
-    "ride.rules.bike3": "3. Sla je een anders genoemde straat in, benoem die dan",
-    "ride.rules.boat1": "1. Stuur de boot met WASD of de pijltjestoetsen",
-    "ride.rules.boat2": "2. De boot vertraagt sterk zodra hij gemapt water verlaat",
-    "ride.rules.boat3": "3. Vaar je een anders genoemde waterweg in, benoem die dan",
-    "ride.rules.transit1": "1. Volg de gemapte corridor richting de bestemming",
-    "ride.rules.transit2": "2. Haltes en lijnnamen zijn hier de vragen",
-    "ride.rules.transit3": "3. Stap je over op een anders genoemde lijn, benoem die dan",
-    "ride.rules.labels": "4. Kaartlabels zijn verborgen: navigeer op de vorm van de stad",
-    "ride.rules.map": "5. TAB wisselt de overzichtskaart; -/+ verandert de zoom",
-    "ride.rules.prototype": "6. Dit is een vroeg prototype \u2014 feedback is het doel",
     "finish.destination": "je bestemming",
     "finish.newNames.one": "{count} nieuwe naam",
     "finish.newNames.other": "{count} nieuwe namen",
@@ -1853,46 +1879,64 @@
     "finish.streakFirst": "Eerste nieuwe plek vandaag",
     "finish.streakDays": "{count} dagen op rij nieuwe plekken",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOUDEN LINT",
-    "ribbon.silver": "ZILVEREN LINT",
-    "ribbon.bronze": "BRONZEN LINT",
-    "ribbon.none": "ROUTE VOLTOOID",
+    "ribbon.gold": "Gouden lint",
+    "ribbon.silver": "Zilveren lint",
+    "ribbon.bronze": "Bronzen lint",
+    "ribbon.none": "Route voltooid",
     "ribbon.axis.recall": "Herinnering",
     "ribbon.axis.aids": "Zonder hulp",
     "ribbon.axis.efficiency": "Effici\xEBntie",
-    "ride.arrival.header": "AANGEKOMEN",
+    "ride.arrival.header": "Aangekomen",
     "ride.personalBest.new": "\u2605  Nieuw persoonlijk record",
     "ride.personalBest.old": "Persoonlijk record  {time}",
-    "ride.arrival.neighborhoodWiki": "BUURT  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUZE",
+    "ride.arrival.neighborhoodWiki": "Buurt  \xB7  Wikipedia",
+    "ride.paused": "Pauze",
+    "ferry.docked": "Aangemeerd",
+    "ferry.boatFrom": "Grachtenboot vanaf {name}",
+    "ferry.ferryFrom": "Pont vanaf {name}",
+    "ferry.pier": "de steiger",
+    "ferry.boatDock": "aanlegplaats",
+    "ferry.otherSide": "de overkant",
+    "ferry.steerIn": "{name}, {metres} m: stuur ernaartoe en je fietst weer",
+    "ferry.anyDock": "Vaar naar een aanlegplaats of pontsteiger om weer te fietsen",
+    "ferry.dockAt": "Meer aan bij {name} of een andere pontsteiger",
+    "ferry.boat": "Boot",
+    "ferry.bike": "Fiets",
+    "ride.recenter": "Centreer",
+    "ride.you": "Jij",
+    "ride.tapToStart": "Tik om te gaan fietsen",
+    "ride.keyToStart": "Druk op een toets om te beginnen",
+    "ride.startTag": "Begin",
     "ride.resume": "Hervatten",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} van {attempts} benoemd",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  instellingen   \xB7   M  kaart   \xB7   O  noord   \xB7   T  labels   \xB7   P  pauze",
-    "hud.destination": "BESTEMMING",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  BRON",
-    "card.more": "MEER \u203A",
-    "postcard.stamp": "PASPOORTSTEMPEL",
-    "postcard.enteringNeighborhood": "JE BETREEDT DE BUURT",
-    "postcard.entering": "JE BETREEDT: {kind}",
+    "hud.destination": "Bestemming",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Bron",
+    "card.more": "Lees meer",
+    "card.notTranslated": "{lang}, nog niet vertaald",
+    "postcard.stamp": "Paspoortstempel",
+    "postcard.enteringNeighborhood": "Je betreedt de buurt",
+    "postcard.entering": "Je betreedt: {kind}",
     "postcard.photo": "Foto: {area} \xB7 {city}",
-    "kind.landmark": "BEZIENSWAARDIGHEID",
-    "kind.museum": "MUSEUM",
-    "kind.library": "BIBLIOTHEEK",
-    "kind.university": "UNIVERSITEIT",
-    "kind.cinema": "BIOSCOOP",
-    "kind.musicVenue": "MUZIEKPODIUM",
-    "kind.bridge": "BRUG",
-    "kind.church": "KERK",
-    "kind.neighborhood": "BUURT",
-    "kind.neighbourhood": "BUURT",
-    "kind.quarter": "BUURT",
-    "kind.cityBlock": "BUURT",
-    "kind.locality": "BUURT",
-    "kind.suburb": "STADSDEEL",
+    "kind.landmark": "Bezienswaardigheid",
+    "kind.museum": "Museum",
+    "kind.library": "Bibliotheek",
+    "kind.university": "Universiteit",
+    "kind.cinema": "Bioscoop",
+    "kind.musicVenue": "Muziekpodium",
+    "kind.bridge": "Brug",
+    "kind.church": "Kerk",
+    "kind.neighborhood": "Buurt",
+    "kind.neighbourhood": "Buurt",
+    "kind.quarter": "Buurt",
+    "kind.cityBlock": "Buurt",
+    "kind.locality": "Buurt",
+    "kind.suburb": "Stadsdeel",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
-    "arrival.signsEarned": "VERDIENDE BORDJES",
+    "arrival.signsEarned": "Verdiende bordjes",
+    "arrival.streetsMet": "Nieuwe straten",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
@@ -1907,54 +1951,50 @@
     "signWall.more": "+{count} meer",
     "signWall.all": "Alle {count} buurten tonen",
     "signWall.fewer": "Minder tonen",
-    "delivery.ticket.header": "OLIEBOLLENRONDE",
-    "delivery.ticket.kicker": "DE BON",
-    "delivery.ticket.story": "Vier bestellingen vanaf de kraam op de {stand}. Kies welke je eerst brengt. Er loopt geen klok: de zak koelt alleen af als je omrijdt.",
-    "delivery.address.corner": "{street}, hoek {cross}",
-    "delivery.address.buurt": "{street}, in {buurt}",
-    "delivery.next": "Volgende: {address}",
-    "delivery.end": "Ronde stoppen",
-    "delivery.again": "Nog een ronde",
-    "delivery.delivered.hot": "HEET BEZORGD",
-    "delivery.delivered.warm": "LAUW BEZORGD",
-    "delivery.delivered.cold": "KOUD BEZORGD",
-    "delivery.warmth.hot": "HEET",
-    "delivery.warmth.warm": "LAUW",
-    "delivery.warmth.cold": "KOUD",
-    "delivery.numbers.of": "{done} van {total} bezorgd",
-    "delivery.numbers.detour": "{ratio}\xD7 de kortste weg",
-    "delivery.numbers.hot": "{count} heet",
-    "delivery.round.header": "RONDE KLAAR",
-    "delivery.round.place": "{hot} van {total} heet bezorgd",
-    "delivery.round.kicker": "DE RONDE",
-    "delivery.round.story": "Vanaf de {stand}: {streets}.",
-    "delivery.story.kicker": "HOE JE HET VOND",
-    "delivery.story.clean": "Uit je hoofd, recht erheen.",
-    "delivery.story.helped": "Hulp gebruikt: {steps}.",
-    "delivery.story.apprentice": "Een straat die nieuw voor je was: de naald wees de weg, en nu ben je er geweest.",
-    "delivery.help.buurt": "Welke buurt?",
+    "delivery.loading": "De eerste zak wordt gevuld\u2026",
+    "delivery.bagOf": "Zak {number} van {total}",
+    "delivery.corner": "hoek {cross}",
+    "delivery.end": "Stoppen voor vandaag",
+    "delivery.again": "Nog vier zakken",
+    "delivery.way.start.straight": "rechtdoor over {name}",
+    "delivery.way.start.left": "linksaf over {name}",
+    "delivery.way.start.right": "rechtsaf over {name}",
+    "delivery.way.start.back": "keer om en ga over {name}",
+    "delivery.way.turnRound": "keer om",
+    "delivery.way.off": "Het is een zijstraat van {name}.",
+    "delivery.way.past": "Het is waar {name} ophoudt.",
+    "delivery.way.corner": "Het is op de hoek die op je bon staat.",
+    "delivery.way.here.ahead": "Het is rechtdoor, in deze zelfde straat.",
+    "delivery.way.here.back": "Het is achter je, in deze zelfde straat.",
     "delivery.help.ask": "Vraag de weg",
-    "delivery.help.show": "Laat zien",
-    "delivery.help.free": "gratis",
-    "delivery.help.step": "zak koelt af",
-    "delivery.help.cold": "komt koud aan",
-    "delivery.help.inBuurt": "Het is in {buurt}.",
-    "delivery.help.passerBy": "Een voorbijganger: \u201E{words}\u201D",
-    "delivery.help.title": "HULP",
-    "delivery.deliverTo": "Bezorgen bij",
-    "delivery.trend.warmer": "Warmer",
-    "delivery.trend.colder": "Kouder",
-    "delivery.trend.steady": "Niet dichterbij",
-    "delivery.help.spent": "Geen hulp meer: de route staat op de kaart.",
+    "delivery.help.area": "Laat zien waar ongeveer",
+    "delivery.help.needle": "Wijs me de weg",
+    "delivery.said.area": "Ergens in het verlichte stuk van de kaart.",
+    "delivery.said.needle": "Volg de naald.",
     "delivery.dir.left": "linksaf de {name} in",
     "delivery.dir.right": "rechtsaf de {name} in",
     "delivery.dir.straight": "rechtdoor de {name} in",
     "delivery.dir.then": ", dan ",
+    "delivery.dir.left.unnamed": "linksaf",
+    "delivery.dir.right.unnamed": "rechtsaf",
+    "delivery.dir.straight.unnamed": "rechtdoor",
     "delivery.dir.arrive": "je bent er",
-    "delivery.noSigns": "Bezorg in een straat die je kent, zonder Laat zien, en het bordje komt hier.",
+    "delivery.tip.hot": "Bezorgd, nog heet",
+    "delivery.tip.warm": "Bezorgd, nog warm",
+    "delivery.tip.cold": "Bezorgd",
+    "delivery.door.1": "\u201CJe hebt ons gevonden! Hou het wisselgeld maar.\u201D",
+    "delivery.door.2": "\u201COliebollen! De kinderen staan al de hele ochtend voor het raam.\u201D",
+    "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
+    "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
+    "delivery.door.sign": "Aan je bordenmuur",
+    "delivery.shift.header": "Mand leeg",
+    "delivery.shift.place": "Alle zakken bezorgd",
+    "delivery.shift.kicker": "Je ronde",
+    "delivery.shift.story": "Van de kraam op de {stand} naar {streets}.",
+    "delivery.shift.numbers": "{doors} deuren  \xB7  {km} kilometer",
+    "delivery.noSigns": "Vind een straat zonder de naald en het bordje komt hier.",
     "ride.secondChance": "Je komt hem weer tegen voor {place}.",
-    "ride.secondChance.end": "het einde van de rit",
-    "delivery.bag": "ZAK"
+    "ride.secondChance.end": "het einde van de rit"
   };
 
   // src/i18n/language.ts
@@ -3623,7 +3663,7 @@
     // (user 2026-10-14, Houtmankade). Brick-brown, less saturated; herringbone in mixed tones (ownGround/streetTextures.ts).
     klinker: { base: [122, 90, 80], joint: "#4b3d38" },
     pavement: { base: [174, 162, 152], joint: "#7f756b" },
-    kerb: "#cfcac0",
+    kerb: "#b3b1aa",
     paint: "#f2f0ea",
     rail: "#6c6e72",
     bollard: "#5a2a26"
@@ -8849,26 +8889,6 @@
     if (hover) ctx.fillRect(captionX, at.top + 21, captionW, 1);
     return { bounds, endX: captionX + captionW };
   }
-  var KEYCAP_CAPTION_FONT = "12px system-ui, sans-serif";
-  var keycapKeyFont = (fontMono) => `700 11px ${fontMono}`;
-  function keycapActionWidth(measure, action, fontMono) {
-    return measure(action.key, keycapKeyFont(fontMono)) + 14 + GAP + measure(action.caption, KEYCAP_CAPTION_FONT);
-  }
-  function wrapKeycapRows(widths, maxW, gap) {
-    const rows = [];
-    let used = 0;
-    widths.forEach((width, index2) => {
-      const row = rows[rows.length - 1];
-      if (row && used + gap + width <= maxW) {
-        row.push(index2);
-        used += gap + width;
-      } else {
-        rows.push([index2]);
-        used = width;
-      }
-    });
-    return rows;
-  }
 
   // src/canalRecall/game/chainedRunRuntime.ts
   var RUN_TOUCH_MS = 15e3;
@@ -9156,19 +9176,19 @@
       ctx.font = "13px system-ui, sans-serif";
       const story = wrapText(ctx, runStory(run), innerW, 2);
       const ROW = 30;
-      const MARGIN = 16;
-      const bottomReserve = compact ? 76 : MARGIN;
+      const MARGIN2 = 16;
+      const bottomReserve = compact ? 76 : MARGIN2;
       const BUTTON_H = 44;
       const canShare = !!this._shareUrl;
       const actionsH = compact ? BUTTON_H * (canShare ? 3 : 2) + 8 * (canShare ? 2 : 1) : 34;
       const fixedH = 30 + 74 + story.length * 18 + 16 + 24 + 64 + 24 + actionsH + 26;
-      const room = H - MARGIN - bottomReserve;
+      const room = H - MARGIN2 - bottomReserve;
       const listRows = Math.max(1, Math.min(run.stops.length, Math.floor((room - fixedH) / ROW)));
       const hidden = run.stopCount - listRows;
       const shown = run.stops.slice(-listRows);
       const cardH = fixedH + listRows * ROW;
       const scale = Math.min(1, room / cardH);
-      const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(Math.round((H - cardH) / 2), H - cardH - bottomReserve));
+      const cardY = scale < 1 ? MARGIN2 : Math.max(MARGIN2, Math.min(Math.round((H - cardH) / 2), H - cardH - bottomReserve));
       ctx.save();
       if (scale < 1) {
         ctx.translate(cx, cardY);
@@ -9339,64 +9359,50 @@
     if (mastery <= 0) return "new";
     return mastery >= KNOWN_MASTERY ? "known" : "half";
   }
-  function assistFor(order) {
-    return order.familiarity === "new" ? "apprentice" : "courier";
-  }
-  function addressLine(order, say2) {
-    return order.form === "buurt" && order.buurt ? say2.inBuurt(order.street, order.buurt) : say2.corner(order.street, order.cross);
-  }
   function metresBetween(a, b) {
     const dy = (a.lat - b.lat) * 111320;
     const dx = (a.lng - b.lng) * 111320 * Math.cos((a.lat + b.lat) / 2 * Math.PI / 180);
     return Math.hypot(dx, dy);
   }
+  var SHIFT_DOORS = 4;
   var WANT = ["due", "half", "half", "new"];
-  function dealTicket(corners, stand, knowledge, rand, options = {}) {
-    const count = options.count ?? 4;
-    const minM = options.minM ?? 250;
-    const maxM = options.maxM ?? 1100;
-    const spacingM = options.spacingM ?? 150;
-    const byKind = /* @__PURE__ */ new Map();
-    for (const corner of corners) {
-      const d = metresBetween(corner, stand);
-      if (d < minM || d > maxM) continue;
-      for (const [street, cross] of [[corner.a, corner.b], [corner.b, corner.a]]) {
-        const fam = familiarity(street, knowledge);
-        const crossFam = familiarity(cross, knowledge);
-        const unfindable = fam === "new" && crossFam === "new" ? 1 : 0;
-        const form = fam === "new" ? "buurt" : "corner";
-        const list2 = byKind.get(fam) ?? [];
-        list2.push({
-          id: `${street}|${cross}`,
-          street,
-          cross,
-          buurt: corner.buurt,
-          lat: corner.lat,
-          lng: corner.lng,
-          familiarity: fam,
-          form,
-          score: rand() + unfindable
-        });
-        byKind.set(fam, list2);
+  var LEG_M = [[220, 420], [250, 550], [300, 700], [300, 800]];
+  function streetWeights(corners) {
+    const out = /* @__PURE__ */ new Map();
+    for (const { a, b } of corners) for (const name of [a, b]) out.set(name, (out.get(name) ?? 0) + 1);
+    return out;
+  }
+  var BIG_STREET_CORNERS = 5;
+  function dealOrder({ corners, weights, at, index: index2, knowledge, used, passed, rand }) {
+    const [minM, maxM] = LEG_M[Math.min(index2, LEG_M.length - 1)];
+    for (const reach of [maxM, maxM * 2]) {
+      const best = /* @__PURE__ */ new Map();
+      for (const corner of corners) {
+        const d = metresBetween(corner, at);
+        if (d < minM || d > reach) continue;
+        for (const [street, cross] of [[corner.a, corner.b], [corner.b, corner.a]]) {
+          if (used.has(street) || used.has(cross) || passed?.has(`${street}|${cross}`)) continue;
+          const fam = familiarity(street, knowledge);
+          const findable = familiarity(cross, knowledge) !== "new" || (weights.get(cross) ?? 0) >= BIG_STREET_CORNERS;
+          const score = rand() + (findable ? 0 : 1);
+          if (score >= (best.get(fam)?.score ?? Infinity)) continue;
+          best.set(fam, { score, order: {
+            id: `${street}|${cross}`,
+            street,
+            cross,
+            buurt: corner.buurt,
+            lat: corner.lat,
+            lng: corner.lng,
+            familiarity: fam
+          } });
+        }
+      }
+      for (const kind of [WANT[index2 % WANT.length], "half", "known", "due", "new"]) {
+        const found = best.get(kind);
+        if (found) return found.order;
       }
     }
-    for (const list2 of byKind.values()) list2.sort((x, y) => x.score - y.score);
-    const picked = [];
-    const usedStreets = /* @__PURE__ */ new Set();
-    const fits = (c) => !usedStreets.has(c.street) && !usedStreets.has(c.cross) && picked.every((order) => metresBetween(order, c) >= spacingM);
-    const take = (kind) => {
-      const found = (byKind.get(kind) ?? []).find(fits);
-      if (!found) return false;
-      const { score: _score, ...order } = found;
-      picked.push(order);
-      usedStreets.add(order.street);
-      return true;
-    };
-    for (const kind of WANT.slice(0, count)) {
-      if (take(kind)) continue;
-      for (const fallback of ["half", "known", "due", "new"]) if (take(fallback)) break;
-    }
-    return picked.slice(0, count);
+    return null;
   }
   var HOT_RATIO = 1.3;
   var WARM_RATIO = 2;
@@ -9406,89 +9412,119 @@
     return Math.max(1, riddenM / shortestM);
   }
   function warmthOf(input2) {
-    if (input2.shownRoute) return "cold";
+    if (input2.help?.includes("needle")) return "cold";
     const ratio = detourRatio(input2.riddenM, input2.shortestM);
     let step = ratio <= HOT_RATIO ? 0 : ratio <= WARM_RATIO ? 1 : 2;
-    if (input2.askedWay) step += 1;
+    if (input2.help?.includes("area")) step += 1;
     return STEPS[Math.min(2, step)];
   }
-  function coolness(input2) {
-    if (input2.shownRoute) return 1;
-    const ratio = detourRatio(input2.riddenM, input2.shortestM);
-    const base = ratio <= HOT_RATIO ? (ratio - 1) / (HOT_RATIO - 1) / 3 : ratio <= WARM_RATIO ? 1 / 3 + (ratio - HOT_RATIO) / (WARM_RATIO - HOT_RATIO) / 3 : 2 / 3 + Math.min(1, (ratio - WARM_RATIO) / WARM_RATIO) / 3;
-    return Math.min(1, base + (input2.askedWay ? 1 / 3 : 0));
+  function gradeFor(warmth, help, fam) {
+    if (help.includes("needle")) return "exposure";
+    return warmth === "hot" && !help.length && fam !== "new" ? "clean" : "hard";
   }
-  function gradeFor(warmth, help, assist) {
-    if (help.shownRoute || assist === "apprentice") return "exposure";
-    if (warmth === "hot" && !help.askedWay) return "clean";
-    return warmth === "cold" ? "exposure" : "hard";
-  }
-  var HELP_STEPS = ["buurt", "ask", "show"];
+  var HELP_STEPS = ["ask", "area", "needle"];
   function nextHelp(used) {
     return HELP_STEPS.find((step) => !used.includes(step)) ?? null;
   }
-  var TURN_DEG = 32;
-  function directions(samples, stepM, { max = 3, minRunM = 25 } = {}) {
-    if (samples.length < 3) return [];
+  var TURN_DEG = 38;
+  var LINK_M = 25;
+  var DOWN_STREET_M = 40;
+  var LOOK_M = 20;
+  function pathFromRider(path, at, reach) {
+    let best = null, ridden = 0;
+    for (let i = 0; i + 1 < path.length && ridden < reach * 12; i++) {
+      const a = path[i], b = path[i + 1], dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+      const t2 = len2 ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len2)) : 0;
+      const x = a.x + dx * t2, y = a.y + dy * t2, d = Math.hypot(at.x - x, at.y - y);
+      if (d < reach && (!best || d < best.d)) best = { i, x, y, d };
+      ridden += Math.sqrt(len2);
+    }
+    return best ? [{ x: best.x, y: best.y }, ...path.slice(best.i + 1)] : path.length ? [{ x: at.x, y: at.y }, ...path] : [];
+  }
+  function streetRuns(samples, stepM) {
     const runs = [];
     for (let i = 0; i < samples.length; i++) {
-      const name = samples[i].name;
       const last = runs[runs.length - 1];
-      if (last && (last.name === name || !name)) last.to = i;
-      else runs.push({ name, from: i, to: i });
+      if (last && last.name === samples[i].name) last.to = last.end = i;
+      else runs.push({ name: samples[i].name, from: i, to: i, end: i });
     }
     const kept = [];
-    for (const run of runs) {
+    runs.forEach((run, i) => {
       const prev = kept[kept.length - 1];
-      if (prev && (run.to - run.from) * stepM < minRunM && run !== runs[runs.length - 1]) {
+      const link = (run.to - run.from + 1) * stepM < LINK_M && (i < runs.length - 1 || !run.name);
+      if (prev && link) {
         prev.to = run.to;
-        continue;
+        return;
       }
       if (prev && prev.name === run.name) {
-        prev.to = run.to;
-        continue;
+        prev.to = prev.end = run.to;
+        return;
       }
       kept.push({ ...run });
-    }
+    });
+    return kept;
+  }
+  function turnBetween(before, after) {
+    let deg = (after - before) * 180 / Math.PI;
+    while (deg > 180) deg -= 360;
+    while (deg < -180) deg += 360;
+    return { deg, turn: Math.abs(deg) < TURN_DEG ? "straight" : deg > 0 ? "right" : "left" };
+  }
+  function routeWay(samples, stepM, facing, dest, signed = () => true) {
+    const runs = streetRuns(samples, stepM);
+    const look = Math.max(1, Math.round(LOOK_M / stepM));
     const heading = (from, to) => {
-      const a = samples[Math.max(0, Math.min(samples.length - 1, from))];
-      const b = samples[Math.max(0, Math.min(samples.length - 1, to))];
+      const a = samples[Math.max(0, from)], b = samples[Math.min(samples.length - 1, to)];
       return Math.atan2(b.y - a.y, b.x - a.x);
     };
-    const look = Math.max(1, Math.round(20 / stepM));
-    const out = [];
-    for (let k = 1; k < kept.length && out.length < max; k++) {
-      const at = kept[k].from;
-      const before = heading(at - look, at);
-      const after = heading(at, at + look);
-      let delta = (after - before) * 180 / Math.PI;
-      while (delta > 180) delta -= 360;
-      while (delta < -180) delta += 360;
-      const turn = Math.abs(delta) < TURN_DEG ? "straight" : delta > 0 ? "right" : "left";
-      out.push({ turn, name: kept[k].name, afterM: Math.round(at * stepM) });
+    const way = { start: "straight", first: "", steps: [], off: "", last: null, clear: true };
+    if (samples.length < 2) return way;
+    const skip = runs.length > 1 && (runs[0].to - runs[0].from + 1) * stepM < LINK_M ? 1 : 0;
+    const set = turnBetween(facing, heading(runs[skip].from, runs[skip].from + look));
+    way.start = Math.abs(set.deg) > 120 ? "back" : set.turn;
+    way.first = runs[skip].name;
+    let on = way.first;
+    for (let k = skip + 1; k < runs.length; k++) {
+      const prev = runs[k - 1], run = runs[k];
+      const { turn } = turnBetween(heading(prev.end - look, prev.end), heading(run.from, run.from + look));
+      if (run.name === dest && k === runs.length - 1 && (turn === "straight" || (run.to - run.from) * stepM < DOWN_STREET_M)) {
+        way.off = on;
+        way.last = turn;
+        return way;
+      }
+      if (turn !== "straight") {
+        way.steps.push({ turn, name: run.name });
+        if (!run.name || !signed(samples[run.from], run.name)) way.clear = false;
+      }
+      if (run.name) on = run.name;
     }
-    return out;
+    way.off = on === dest ? "" : on;
+    return way;
   }
-  function sayDirections(steps, say2) {
-    if (!steps.length) return say2.arrive;
-    const words2 = steps.slice(0, 2).map((step) => say2[step.turn](step.name));
-    return words2.join(say2.then) + (steps.length <= 2 ? say2.then + say2.arrive : "");
+  var MAX_TURNS = 3;
+  function wayTrouble(way) {
+    return Math.max(0, way.steps.length - MAX_TURNS) + (way.clear ? 0 : 2);
   }
-  function roundSummary(results2) {
-    let ridden = 0, shortest = 0;
-    const signs = [];
-    for (const result of results2) {
-      ridden += result.riddenM;
-      shortest += result.shortestM;
-      if (result.grade === "clean" || result.grade === "hard") signs.push(result.order.street);
-    }
+  var sentence = (parts, then) => {
+    const words2 = (parts.length > 1 ? [parts.slice(0, -1).join(", "), parts[parts.length - 1]] : [...parts]).join(then);
+    return words2 && `${words2[0].toUpperCase()}${words2.slice(1)}.`;
+  };
+  function sayWay(way, say) {
+    if (!way.off && !way.steps.length) return say.here(way.start);
+    const parts = [say.start(way.start, way.first), ...way.steps.map((step) => say.turn(step.turn, step.name))].filter(Boolean);
+    return [sentence(parts, say.then), way.off ? (way.last === "straight" ? say.past : say.off)(way.off) : say.corner].filter(Boolean).join(" ");
+  }
+  function sayFromHere(way, dest, say) {
+    const steps = [...way.steps, ...way.off && way.last ? [{ turn: way.last, name: dest }] : []];
+    const parts = [say.start(way.start, way.first), ...steps.slice(0, 2).map((step) => say.turn(step.turn, step.name))].filter(Boolean);
+    if (steps.length < 2) parts.push(say.arrive);
+    return sentence(parts, say.then);
+  }
+  function shiftSummary(results2) {
     return {
-      delivered: results2.length,
-      hot: results2.filter((r) => r.warmth === "hot").length,
-      warm: results2.filter((r) => r.warmth === "warm").length,
-      cold: results2.filter((r) => r.warmth === "cold").length,
-      signs,
-      detour: shortest > 0 ? Math.max(1, Math.round(ridden / shortest * 100) / 100) : 1
+      doors: results2.length,
+      signs: results2.filter((r) => r.grade !== "exposure").map((r) => r.order.street),
+      riddenM: results2.reduce((sum, r) => sum + r.riddenM, 0)
     };
   }
   function deliveryEnabled(search) {
@@ -9510,12 +9546,16 @@
     }
     return STANDS[Math.floor(rand() * STANDS.length) % STANDS.length];
   }
-  function nextTrend(prev, distM, riddenM, { stepM = 30, deadM = 6 } = {}) {
-    if (!prev) return { refM: distM, refRiddenM: riddenM, trend: "steady" };
-    if (riddenM - prev.refRiddenM < stepM) return prev;
-    const delta = distM - prev.refM;
-    const trend = delta < -deadM ? "warmer" : delta > deadM ? "colder" : "steady";
-    return { refM: distM, refRiddenM: riddenM, trend };
+  function signPosts(corners, here, reachM) {
+    const posts = /* @__PURE__ */ new Map();
+    for (const corner of corners) {
+      if (metresBetween(corner, here) > reachM) continue;
+      const key = `${corner.lat},${corner.lng}`;
+      const post = posts.get(key);
+      if (!post) posts.set(key, { lat: corner.lat, lng: corner.lng, names: [corner.a, corner.b] });
+      else for (const name of [corner.a, corner.b]) if (!post.names.includes(name)) post.names.push(name);
+    }
+    return [...posts.values()].sort((x, y) => metresBetween(x, here) - metresBetween(y, here));
   }
 
   // src/canalRecall/game/arrivalCard.ts
@@ -9616,7 +9656,7 @@
     const inset = Math.max(2, Math.round(height * 0.09));
     const maxFont = Math.round(height * 0.66);
     const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "").toUpperCase();
+    let text = String(opts.text || "");
     const room = Math.max(10, opts.maxWidth - padX * 2);
     let size = maxFont;
     while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
@@ -9703,239 +9743,570 @@
     ctx.restore();
   }
 
+  // src/canalRecall/game/wordRider.ts
+  var SEEN_M = 20;
+  var EYE_M = 20;
+  var START_M = 25;
+  var CROSSING_M = 30;
+  var SIDE_MIN = 30;
+  var SIDE_MAX = 165;
+  var LOST_FACTOR = 1.3;
+  var LOST_SLACK_M = 50;
+  function between(a, b) {
+    const deg = (b - a) * 180 / Math.PI % 360;
+    return deg > 180 ? deg - 360 : deg <= -180 ? deg + 360 : deg;
+  }
+  function onLine(at, a, b) {
+    const dx = b.x - a.x, dy = b.y - a.y, len2 = dx * dx + dy * dy;
+    const t2 = len2 ? Math.max(0, Math.min(1, ((at.x - a.x) * dx + (at.y - a.y) * dy) / len2)) : 0;
+    return { x: a.x + dx * t2, y: a.y + dy * t2 };
+  }
+  function rideWords(net, way, at, facing, door, shortestM, perM, signed) {
+    const node = (i) => ({ x: net.x[i], y: net.y[i] });
+    const metres = (a, b) => Math.hypot(a.x - b.x, a.y - b.y) / perM;
+    const heading = (a, b) => Math.atan2(b.y - a.y, b.x - a.x);
+    const edgesOf = (i) => Array.from({ length: net.offsets[i + 1] - net.offsets[i] }, (_, k) => net.offsets[i] + k);
+    const nameOf = (edge2) => {
+      const link = net.edgeLink[edge2];
+      for (let i = net.linkSegOffsets[link]; i < net.linkSegOffsets[link + 1]; i++) {
+        const name = net.metadata[net.linkSegIndexes[i]]?.name;
+        if (name) return name;
+      }
+      return "";
+    };
+    const eye = (from2, edge2) => {
+      const name = nameOf(edge2);
+      let a = from2, b = net.targets[edge2], len = metres(node(a), node(b));
+      while (len < EYE_M) {
+        const h = heading(node(a), node(b));
+        let next = -1, least = 50;
+        for (const e of edgesOf(b)) {
+          if (net.targets[e] === a) continue;
+          const bend = Math.abs(between(h, heading(node(b), node(net.targets[e])))) + (nameOf(e) === name ? 0 : 20);
+          if (bend < least) {
+            least = bend;
+            next = net.targets[e];
+          }
+        }
+        if (next < 0) break;
+        len += metres(node(b), node(next));
+        a = b;
+        b = next;
+      }
+      return heading(node(from2), node(b));
+    };
+    const wanted = { straight: 0, left: -90, right: 90, back: 180 }[way.start];
+    let first = null;
+    for (let i = 0; i < net.nodeCount; i++) {
+      if (Math.abs(net.x[i] - at.x) > 200 * perM || Math.abs(net.y[i] - at.y) > 200 * perM) continue;
+      for (const edge2 of edgesOf(i)) {
+        const on = onLine(at, node(i), node(net.targets[edge2])), off = metres(at, on);
+        if (off > START_M || way.first && nameOf(edge2) !== way.first) continue;
+        const wrong = Math.abs((between(facing, eye(i, edge2)) - wanted + 540) % 360 - 180);
+        const cost = wrong + off * 2;
+        if (wrong < 75 && (!first || cost < first.cost)) first = { cost, from: i, edge: edge2, at: on };
+      }
+    }
+    if (!first) return { reached: false, riddenM: 0 };
+    const steps = [...way.steps], limit = shortestM * LOST_FACTOR + LOST_SLACK_M;
+    let { from, edge } = first, here = first.at, ridden = metres(at, here), sinceTurn = 0, facingNow = eye(from, edge);
+    let through = [];
+    while (ridden < limit) {
+      const to = net.targets[edge], corner = node(to), pass = onLine(door, here, corner);
+      if (metres(pass, door) < SEEN_M) return { reached: true, riddenM: ridden + metres(here, pass) };
+      const len = metres(here, corner), name = nameOf(edge);
+      ridden += len;
+      sinceTurn += len;
+      if (len > 2) facingNow += between(facingNow, heading(here, corner)) * Math.PI / 180 * Math.min(1, len / 10);
+      const came = from;
+      from = to;
+      here = corner;
+      if (through.length) {
+        edge = through[0];
+        through = through.slice(1);
+        if (!through.length) {
+          sinceTurn = 0;
+          facingNow = eye(from, edge);
+        }
+        continue;
+      }
+      const step = steps[0];
+      const turn = step && sinceTurn > 4 ? turnHere(step.turn === "left" ? -1 : 1, step.name, came) : null;
+      if (turn) {
+        steps.shift();
+        edge = turn[0];
+        through = turn.slice(1);
+        if (!through.length) {
+          sinceTurn = 0;
+          facingNow = eye(from, edge);
+        }
+        continue;
+      }
+      let next = -1, least = Infinity;
+      for (const e of edgesOf(from)) {
+        if (net.targets[e] === came) continue;
+        const other = nameOf(e), cost = Math.abs(between(facingNow, eye(from, e))) + (other === name ? 0 : other ? 25 : 45);
+        if (cost < least) {
+          least = cost;
+          next = e;
+        }
+      }
+      if (next < 0) break;
+      edge = next;
+    }
+    return { reached: false, riddenM: ridden };
+    function turnHere(side, name, came) {
+      const seen = /* @__PURE__ */ new Set([came, from]);
+      const queue = [{ at: from, len: 0, edges: [] }];
+      while (queue.length) {
+        queue.sort((a, b) => a.len - b.len);
+        const spot = queue.shift();
+        for (const e of edgesOf(spot.at)) {
+          const to = net.targets[e];
+          if (to === came) continue;
+          if (nameOf(e) === name) {
+            const bend = between(facingNow, eye(spot.at, e)) * side;
+            if (bend > SIDE_MIN && bend < SIDE_MAX && signed(node(spot.at), name)) return [...spot.edges, e];
+          }
+          const len = spot.len + metres(node(spot.at), node(to));
+          if (len < CROSSING_M && !seen.has(to)) {
+            seen.add(to);
+            queue.push({ at: to, len, edges: [...spot.edges, e] });
+          }
+        }
+      }
+      return null;
+    }
+  }
+
   // src/canalRecall/game/deliveryRuntime.ts
   var CUSTOMER_VISIBLE_M = 40;
   var CORNER_SIGN_M = 70;
   var MAX_CORNER_SIGNS = 3;
-  var say = {
-    corner: (street, cross) => t("delivery.address.corner", { street, cross }),
-    inBuurt: (street, buurt) => t("delivery.address.buurt", { street, buurt })
-  };
+  var ON_ROUTE_M = 15;
+  var TOP_SPEED = 15;
+  var SIGN_AT_TURN_M = 30;
+  var PLAN_TRIES = 40;
+  var ASTRAY = 10;
+  var waySay = () => ({
+    start: (how, name) => name ? t(`delivery.way.start.${how}`, { name }) : how === "back" ? t("delivery.way.turnRound") : "",
+    turn: (turn, name) => name ? t(`delivery.dir.${turn}`, { name }) : t(`delivery.dir.${turn}.unnamed`),
+    off: (name) => t("delivery.way.off", { name }),
+    past: (name) => t("delivery.way.past", { name }),
+    here: (how) => t(`delivery.way.here.${how === "back" ? "back" : "ahead"}`),
+    corner: t("delivery.way.corner"),
+    arrive: t("delivery.dir.arrive"),
+    then: t("delivery.dir.then")
+  });
+  var CUSTOMER_OUT_M = 110;
+  var STALL_AHEAD_M = [13, 17, 22, 28];
+  var CUSTOMER_AHEAD_M = [13, 15, 17, 11, 20, 23];
+  var IN_VIEW = 0.3;
+  var HAND_OVER_M = 12;
+  var DOOR_SECONDS = 5;
+  var AREA_RADIUS_M = 170;
+  var AREA_OFFSET_M = 90;
+  var SAMPLE_M = 8;
   var GameDeliveryRuntime = class {
-    /** `?delivery=1` is on and a round may start. */
+    /** `?delivery=1` is on and a shift may start. */
     _deliveryOn() {
       return deliveryEnabled(globalThis.location?.search ?? "");
-    }
-    /** A round is being played (ticket, riding, or a card). */
-    _deliveryActive() {
-      return !!this._delivery;
     }
     async _deliveryLoadCorners() {
       if (this._deliveryCorners) return this._deliveryCorners;
       const base = this._activeCity().extractPath || "/data/extracts/amsterdam";
-      this._deliveryLoading ??= fetch(`${base}/${DELIVERY_CORNERS_FILE}`).then((response) => response.ok ? response.json() : null).then((file) => decodeCorners(file)).catch(() => []);
+      this._deliveryLoading ??= fetch(`${base}/${DELIVERY_CORNERS_FILE}`).then((response) => response.ok ? response.json() : null).then((file) => decodeCorners(file)).catch(() => []).then((corners) => ({ corners, weights: streetWeights(corners) }));
       this._deliveryCorners = await this._deliveryLoading;
       return this._deliveryCorners;
     }
-    /** Deal a ticket at a stand and show it. `near` picks the stand closest to the last door. */
+    /** Start a shift at a stand: straight into the loading screen, then the street. */
     async _deliveryStart(near = null) {
-      const corners = await this._deliveryLoadCorners();
-      const seedParam = new URLSearchParams(globalThis.location?.search ?? "").get("deliverySeed");
-      const rand = seededRandom(seedParam ? Number(seedParam) || 1 : Date.now() & 2147483647);
+      this._overlay?.store.setSetupOpen(false);
+      this._overlay?.store.setArrival?.(null);
+      this._arrivalKey = null;
+      this.state = GameState.LOADING;
+      this.loadingMessage = t("delivery.loading");
+      await this._deliveryLoadCorners();
+      const seed = new URLSearchParams(globalThis.location?.search ?? "").get("deliverySeed");
+      const rand = seededRandom(seed ? Number(seed) || 1 : Date.now() & 2147483647);
       const stand = pickStand(near, rand);
-      const city = this.cityId || "amsterdam";
-      const knowledge = {
-        mastery: this.recall?.routeMastery?.(city) ?? {},
-        due: this.recall?.routeReviewDue?.(city) ?? {}
-      };
-      const ticket = dealTicket(corners, stand, knowledge, rand);
+      const order = this._deliveryDeal(stand, 0, [], rand);
+      if (!order) {
+        this._runFinishAction("route");
+        return;
+      }
       this._delivery = {
         stand,
-        ticket,
+        rand,
         results: [],
-        current: null,
-        phase: "ticket",
-        from: { id: stand.id, name: stand.name, lat: stand.lat, lng: stand.lng },
+        current: order,
+        phase: "loading",
         help: [],
-        said: "",
+        way: "",
+        answer: "",
         shortestM: 0,
         startPx: 0,
-        trail: [],
-        last: null
+        plan: null,
+        tries: 0,
+        passed: /* @__PURE__ */ new Set(),
+        waiting: false,
+        atDoor: false,
+        stall: null,
+        doorUntil: 0,
+        camera: null
       };
-      this._overlay?.store.setSetupOpen(false);
-      this._deliveryShowCard();
+      this._skipNextIntro = true;
+      this._launchPoiRoute(stand, deliveryPlace(order), { explicitDestination: true });
     }
-    /** Leave the round (End round, or a ride started some other way). */
+    _deliveryDeal(at, index2, results2, rand, passed) {
+      const set = this._deliveryCorners;
+      if (!set) return null;
+      const city = this.cityId || "amsterdam";
+      return dealOrder({
+        ...set,
+        at,
+        index: index2,
+        rand,
+        passed,
+        knowledge: { mastery: this.recall?.routeMastery?.(city) ?? {}, due: this.recall?.routeReviewDue?.(city) ?? {} },
+        used: new Set(results2.flatMap((r) => [r.order.street, r.order.cross]))
+      });
+    }
+    /** Leave the shift (End, or a ride started some other way). */
     _deliveryStop() {
+      if (this._delivery?.camera) this.vectorMap.setCamView?.(this._delivery.camera, false);
+      this.vectorMap.setDeliveryScene?.(null);
+      this.vectorMap.setDeliveryCargo?.(null);
+      this.track.hideStartTag = false;
+      if (this.player) this.player.speedLimit = null;
       this._delivery = null;
       this._deliveryHudKey = "";
-      this._overlay?.store.setDelivery?.(null);
     }
-    /** The orders not yet delivered. */
-    _deliveryLeft() {
-      const round = this._delivery;
-      if (!round) return [];
-      const done = new Set(round.results.map((r) => r.order.id));
-      return round.ticket.filter((order) => !done.has(order.id) && order.id !== round.current?.id);
-    }
-    /** Ride one order from the current spot. */
-    _deliveryRide(orderId) {
-      const round = this._delivery;
-      const order = round?.ticket.find((o) => o.id === orderId);
-      if (!round || !order) return;
-      round.current = order;
-      round.phase = "riding";
-      round.help = [];
-      round.said = "";
-      round.shortestM = 0;
-      round.trend = null;
-      round.startPx = 0;
-      round.last = null;
-      this._arrivalKey = null;
-      this._overlay?.store.setArrival?.(null);
-      this._skipNextIntro = true;
-      const to = { id: `delivery-${order.id}`, name: addressLine(order, say), lat: order.lat, lng: order.lng };
-      this._launchPoiRoute(round.from, to, { explicitDestination: true });
-      this._deliveryApplyAssist();
-    }
-    /** The order's assist level on the ride: the needle at Apprentice, the route line once shown. */
-    _deliveryApplyAssist() {
-      const round = this._delivery;
-      if (!round?.current || !this.routeOptions) return;
-      this.routeOptions = {
-        ...this.routeOptions,
-        arrow: assistFor(round.current) === "apprentice",
-        line: round.help.includes("show")
-      };
-    }
-    /** Every frame while a round is on: the leg's shortest way, help keys, the help strip. */
+    /** Every frame while a shift is on. */
     _deliveryTick() {
       const round = this._delivery;
       if (!round) return;
-      if (round.phase === "riding" && this.state === 4) {
-        const wantLine = round.help.includes("show");
-        const wantArrow = !!round.current && assistFor(round.current) === "apprentice";
-        if (this.routeOptions.line !== wantLine || this.routeOptions.arrow !== wantArrow) this._deliveryApplyAssist();
-        if (!round.shortestM && (this.routePath?.length ?? 0) >= 2) {
-          round.shortestM = pathLengthPx(this.routePath) / PIXELS_PER_METER;
-          round.startPx = this._playerDistancePx();
+      if (this.state === GameState.MENU) {
+        this._deliveryStop();
+        this._overlay?.store.setSetupOpen(true);
+        return;
+      }
+      if (this.state === GameState.RACING) {
+        if (round.phase === "loading") {
+          this.routePath = pathFromRider(this.routePath ?? [], this.player, ON_ROUTE_M * PIXELS_PER_METER);
+          this._deliveryFace(this.routePath);
+          if (this._deliveryTrouble(this.routePath, this.track.finishPoint ?? this.player, round.current.street)) this._deliveryNext();
+          this._deliveryOpen();
+          this._deliverySetOff();
         }
-        if (round.shortestM && this.track.finishPoint && this.player) {
-          const distM = this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER;
-          round.trend = nextTrend(round.trend ?? null, distM, this._deliveryRiddenM());
+        if (round.phase === "door" && round.tries < PLAN_TRIES) this._deliveryPlan();
+        if (round.phase === "riding") this._deliveryCustomer();
+        if (round.phase === "riding" && this.input.wasPressed("KeyH")) this._deliveryHelp();
+        if (round.phase === "door" && this.raceTime >= round.doorUntil) this._deliveryNext();
+        const needle = this._deliveryNeedle();
+        if (this.routeOptions.line || this.routeOptions.arrow !== needle) this.routeOptions = { ...this.routeOptions, line: false, arrow: needle };
+      }
+    }
+    _deliveryNeedle() {
+      return this._delivery?.phase === "riding" && this._delivery.help.includes("needle");
+    }
+    /** Turn the bike to face the way it will go; game.js sets it again after the drawing pose is put back. */
+    _deliveryFace(path) {
+      const player = this.player, ahead = pointAlong(path, 15 * PIXELS_PER_METER);
+      if (player && ahead) player.angle = this._faceTo = Math.atan2(ahead.y - player.y, ahead.x - player.x);
+    }
+    /** The ride has just opened at the stand: through the rider's eyes, where the signs are read and the bags are seen. */
+    _deliveryOpen() {
+      const round = this._delivery;
+      this.track.hideStartTag = true;
+      if (!new URLSearchParams(globalThis.location?.search ?? "").has("cam")) {
+        round.camera = this.vectorMap.camViewNow?.() ?? null;
+        this.vectorMap.setCamView?.("fps", false);
+      }
+      const speed = Number(new URLSearchParams(globalThis.location?.search ?? "").get("deliverySpeed")) || TOP_SPEED;
+      this.player.speedLimit = speed * PIXELS_PER_METER;
+      this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS);
+      round.stall = this._deliveryInView(this.player, this.player.angle, STALL_AHEAD_M, 3, [{ roadM: 1.6, wallM: 2.4 }, { roadM: 0, wallM: 1.2 }, { roadM: -1.5, wallM: 1 }]);
+    }
+    /**
+     * The first place something can stand in view of a rider at `eye` looking along `heading`: at one of these distances
+     * ahead, a little to the right or else the left, never further aside than a portrait phone shows. The first of
+     * `rooms` that fits anywhere wins, so a narrow street gets a tighter place and not none.
+     */
+    _deliveryInView(eye, heading, aheads, fromSideM, rooms) {
+      for (const room of rooms) for (const aheadM of aheads) for (const hand of [1, -1]) {
+        for (let sideM = fromSideM; sideM <= aheadM * IN_VIEW; sideM += 0.5) {
+          const place = this._deliveryStand({
+            x: eye.x + (Math.cos(heading) * aheadM - Math.sin(heading) * hand * sideM) * PIXELS_PER_METER,
+            y: eye.y + (Math.sin(heading) * aheadM + Math.cos(heading) * hand * sideM) * PIXELS_PER_METER
+          }, { ...room, toward: eye });
+          if (place) return place;
         }
-        if (this.input.wasPressed("KeyH")) this._deliveryHelp();
       }
-      this._deliverySyncHud();
+      return null;
     }
-    /** The help strip in the overlay, while an order is being ridden. */
-    _deliverySyncHud() {
+    /** The customer comes out once the rider is near: by then the buildings round the door are loaded. */
+    _deliveryCustomer() {
       const round = this._delivery;
-      const riding = !!round && round.phase === "riding" && this.state === 4;
-      let hud = null;
-      if (riding) {
-        const step = nextHelp(round.help);
-        hud = {
-          title: t("delivery.help.title"),
-          address: round.current ? { label: t("delivery.deliverTo"), line: addressLine(round.current, say) } : void 0,
-          trend: round.trend ? { state: round.trend.trend, label: t(`delivery.trend.${round.trend.trend}`) } : void 0,
-          next: step ? { id: step, label: t(`delivery.help.${step}`), cost: helpCost(step, round.help) } : null,
-          said: round.said || (step ? "" : t("delivery.help.spent")),
-          compact: this.viewport.mode === "compact"
-        };
-      }
-      const key = hud ? JSON.stringify(hud) : "";
-      if (key === this._deliveryHudKey) return;
-      this._deliveryHudKey = key;
-      this._overlay?.store.setDelivery?.(hud);
+      const finish = this.track.finishPoint;
+      if (round.waiting || !finish || !this.player || this.track.getDistanceToFinish(this.player.x, this.player.y) > CUSTOMER_OUT_M * PIXELS_PER_METER) return;
+      round.waiting = true;
+      const path = this.routePath ?? [];
+      const from = pointBefore(path, finish, HAND_OVER_M * PIXELS_PER_METER) ?? this.player;
+      const heading = Math.atan2(finish.y - from.y, finish.x - from.x);
+      const lane = { roadM: -3, wallM: 0.2 };
+      const spot = this._deliveryInView(from, heading, CUSTOMER_AHEAD_M, 1.2, [{ roadM: 0.4, wallM: 0.3 }, { roadM: -0.8, wallM: 0.2 }, lane]) ?? this._deliverySpot(finish, { ...lane, side: heading + Math.PI / 5, toward: from });
+      round.atDoor = !!spot;
+      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: spot && { ...spot, look: round.results.length } });
     }
-    /** The next help step: which buurt (free the first time), ask the way (a warmth step), show me (cold). */
-    _deliveryHelp(want) {
+    /** Whether something can stand at `at`: `roadM` clear of every carriageway, `wallM` of every building, and dry. */
+    _deliveryStand(at, { roadM, wallM, toward }) {
+      const road = this.track.getNearestRoad(at.x, at.y);
+      if (!road || (road.dist - road.width) / PIXELS_PER_METER < roadM) return null;
+      if (this.vectorMap.isWater(at.x, at.y, this.osmLoader)) return null;
+      const ll = this._deliveryLatLng(at);
+      if (!ll || this.vectorMap.insideBuilding?.([ll.lng, ll.lat], wallM)) return null;
+      return { ...ll, yaw: Math.atan2(at.y - toward.y, toward.x - at.x) - Math.PI / 2 };
+    }
+    /**
+     * The nearest pavement to `near`, starting on the wanted `side` (a bearing) and fanning out, its
+     * front turned `toward` the rider. Null when there is none.
+     */
+    _deliverySpot(near, { roadM, wallM, side, toward }) {
+      for (let r = 2; r <= 14; r += 0.5) for (let k = 0; k < 16; k++) {
+        const a = side + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 8;
+        const at = { x: near.x + Math.cos(a) * r * PIXELS_PER_METER, y: near.y + Math.sin(a) * r * PIXELS_PER_METER };
+        const place = this._deliveryStand(at, { roadM, wallM, toward });
+        if (place) return place;
+      }
+      return null;
+    }
+    /** A leg begins: its length, its odometer and the stallholder's directions, from the route as planned. */
+    _deliverySetOff() {
       const round = this._delivery;
-      if (!round?.current || round.phase !== "riding") return;
-      const step = nextHelp(round.help);
-      if (!step || want && want !== step) return;
-      round.help = [...round.help, step];
-      if (step === "buurt") {
-        round.said = t("delivery.help.inBuurt", { buurt: round.current.buurt || "?" });
-      } else if (step === "ask") {
-        round.said = t("delivery.help.passerBy", { words: this._deliveryDirections() });
-      } else {
-        round.said = "";
-        this._deliveryApplyAssist();
-      }
+      const path = this.routePath ?? [];
+      round.phase = "riding";
+      round.help = [];
+      round.answer = "";
+      round.shortestM = pathLengthPx(path) / PIXELS_PER_METER;
+      round.startPx = this._playerDistancePx();
+      round.plan = null;
+      round.tries = 0;
+      round.passed = /* @__PURE__ */ new Set([round.current.id]);
+      round.way = sayWay(this._deliveryWay(path, this.player.angle, round.current.street), waySay());
+      round.waiting = round.atDoor = false;
+      this.vectorMap.setDeliveryScene?.({ stall: round.stall, customer: null });
     }
-    /** "Ask the way": the next turns along the planned route from the rider, in words. */
-    _deliveryDirections() {
-      const path = this._liveRoutePath || this.routePath || [];
+    /**
+     * One more try at the next door: dealt from where the rider stands, routed, and kept when its way in words is the
+     * easiest so far. One try a frame, while the customer talks, so no frame carries them all.
+     */
+    _deliveryPlan() {
+      const round = this._delivery;
+      const player = this.player, world = this._loadedWorld, loader = this.osmLoader;
+      const here = player && this._deliveryLatLng(player);
+      if (!player || !world || !loader || !here || round.results.length >= SHIFT_DOORS) {
+        round.tries = PLAN_TRIES;
+        return;
+      }
+      round.tries += 1;
+      const order = this._deliveryDeal(here, round.results.length, round.results, round.rand, round.passed);
+      if (!order) {
+        round.tries = PLAN_TRIES;
+        return;
+      }
+      round.passed.add(order.id);
+      const finish = loader.latLngToGamePoint(order.lat, order.lng, world.lat, world.lng, world.segments, 60 * PIXELS_PER_METER);
+      const path = finish ? this._deliveryRoute(finish) : [];
+      if (!finish || path.length < 2) return;
+      if (round.phase === "loading") this._deliveryFace(path);
+      const trouble = this._deliveryTrouble(path, finish, order.street);
+      if (!round.plan || trouble < round.plan.trouble) round.plan = { order, finish, trouble };
+      if (!trouble) round.tries = PLAN_TRIES;
+    }
+    /** The next bag, from where the rider stands: new endpoints on the loaded network, nothing is reloaded. */
+    _deliveryNext() {
+      const round = this._delivery;
       const player = this.player;
-      if (!player || path.length < 2) return t("delivery.dir.arrive");
-      let nearest = 0, best = Infinity;
-      for (let i = 0; i < path.length; i++) {
-        const d = Math.hypot(path[i].x - player.x, path[i].y - player.y);
-        if (d < best) {
-          best = d;
-          nearest = i;
-        }
+      if (!round || !player) return;
+      while (round.tries < PLAN_TRIES) this._deliveryPlan();
+      const plan = round.plan;
+      const start = { x: player.x, y: player.y };
+      const path = plan ? this._deliveryRoute(plan.finish) : [];
+      if (!plan || path.length < 2) {
+        if (round.phase !== "loading") this._deliveryFinish();
+        return;
       }
-      const stepPx = 8 * PIXELS_PER_METER;
+      this.track.setEndpoints(start, plan.finish);
+      this.track.clearFrameCache();
+      this.routePath = path;
+      this._liveRoutePath = null;
+      this._liveRouteIndex = -1;
+      this.routeTo = deliveryPlace(plan.order);
+      round.current = plan.order;
+      if (round.phase === "loading") this._deliveryFace(path);
+      this._deliverySetOff();
+    }
+    /** The shift's card, on the ordinary finish state. */
+    _deliveryFinish() {
+      this._delivery.phase = "done";
+      this.state = GameState.FINISHED;
+      this.sound?.silence();
+    }
+    /**
+     * The rider is inside the finish ring (game.js `_updateRacing`): hand the
+     * bag over once, at the door. True always: a shift never ends on the ordinary arrival.
+     */
+    _deliveryDoor() {
+      const round = this._delivery;
+      if (round?.phase !== "riding") return !!round;
+      if (this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > HAND_OVER_M) return true;
+      const riddenM = this._deliveryRiddenM();
+      const warmth = warmthOf({ riddenM, shortestM: round.shortestM, help: round.help });
+      const result = {
+        order: round.current,
+        warmth,
+        grade: gradeFor(warmth, round.help, round.current.familiarity),
+        riddenM,
+        shortestM: round.shortestM,
+        help: round.help
+      };
+      round.results.push(result);
+      round.phase = "door";
+      round.doorUntil = this.raceTime + DOOR_SECONDS;
+      this.vectorMap.setDeliveryCargo?.(SHIFT_DOORS - round.results.length);
+      this._deliveryGrade(result);
+      return true;
+    }
+    /**
+     * The bag's ticket, as the riding screen's goal card (rideHud.ts): the address on its sign, one sentence, one quiet
+     * help button. At the door the same card says what the customer says, and that the sign is yours.
+     */
+    _deliveryGoal(needleDeg) {
+      const round = this._delivery;
+      if (!round || round.phase !== "riding" && round.phase !== "door") return null;
+      const last = round.phase === "door" ? round.results[round.results.length - 1] : null;
+      const number = last ? round.results.length : round.results.length + 1;
+      const earned = !!last && last.grade !== "exposure";
+      const step = nextHelp(round.help);
+      return {
+        kind: "delivery",
+        label: last ? t(`delivery.tip.${last.warmth}`) : t("delivery.bagOf", { number, total: SHIFT_DOORS }),
+        sign: {
+          name: round.current.street,
+          sub: earned ? `\u2713 ${t("delivery.door.sign")}` : t("delivery.corner", { cross: round.current.cross }),
+          reveal: earned || void 0
+        },
+        needleDeg: this._deliveryNeedle() ? needleDeg : null,
+        line: last ? t(`delivery.door.${(number - 1) % 4 + 1}`) : round.answer || round.way,
+        // Once the steps are spent H gives the way from here again, so nobody is ever stuck.
+        help: last ? null : { id: step ?? "again", label: t(`delivery.help.${step ?? "ask"}`) }
+      };
+    }
+    /** The next help step: the way from here in words, the area lit on the minimap, the needle; then the words again. */
+    _deliveryHelp() {
+      const round = this._delivery;
+      if (round?.phase !== "riding") return;
+      const step = nextHelp(round.help);
+      if (step) round.help = [...round.help, step];
+      round.answer = step === "area" ? t("delivery.said.area") : step === "needle" ? t("delivery.said.needle") : this._deliveryDirections();
+    }
+    /** The next turns from where the rider is now, in words. */
+    _deliveryDirections() {
+      const player = this.player, finish = this.track.finishPoint;
+      const path = player && finish ? this._deliveryRoute(finish) : [];
+      const street = this._delivery.current.street;
+      return player ? sayFromHere(this._deliveryWay(path, player.angle, street), street, waySay()) : "";
+    }
+    /** The route from the rider's own place to `finish`; empty when there is none. */
+    _deliveryRoute(finish) {
+      const { x, y } = this.player;
+      return pathFromRider(this.track.findRoute({ x, y }, finish), { x, y }, ON_ROUTE_M * PIXELS_PER_METER);
+    }
+    /** A route in turns and street names, for a rider facing `angle`. */
+    _deliveryWay(path, angle, dest) {
+      return routeWay(this._deliverySamples(path), SAMPLE_M, angle, dest, (at, name) => this._deliverySigned(at, name));
+    }
+    /** Whether a sign with this street stands at the corner `at`. */
+    _deliverySigned(at, name) {
+      const ll = this._deliveryLatLng(at);
+      return !!ll && !!this._deliveryCorners?.corners.some((corner) => (corner.a === name || corner.b === name) && metresBetween(corner, ll) < SIGN_AT_TURN_M);
+    }
+    /** How hard the ticket for this route would be, and whether a rider who follows only its words gets to the door. */
+    _deliveryTrouble(path, finish, street) {
+      const player = this.player, way = this._deliveryWay(path, player.angle, street);
+      const ride = rideWords(
+        this.track._routingGraph().storage,
+        way,
+        player,
+        player.angle,
+        finish,
+        pathLengthPx(path) / PIXELS_PER_METER,
+        PIXELS_PER_METER,
+        (at, name) => this._deliverySigned(at, name)
+      );
+      return wayTrouble(way) + (ride.reached ? 0 : ASTRAY);
+    }
+    /** A route as evenly spaced points with the street each is on. */
+    _deliverySamples(path) {
+      const stepPx = SAMPLE_M * PIXELS_PER_METER;
       const samples = [];
-      for (let i = nearest; i < path.length - 1; i++) {
+      let carry = 0;
+      for (let i = 0; i < path.length - 1; i++) {
         const a = path[i], b = path[i + 1];
         const len = Math.hypot(b.x - a.x, b.y - a.y);
-        for (let s = 0; s < len; s += stepPx) {
+        let s = carry;
+        for (; s < len; s += stepPx) {
           const x = a.x + (b.x - a.x) * (s / len), y = a.y + (b.y - a.y) * (s / len);
           const road = this.track.getNearestRoad(x, y, Math.atan2(b.y - a.y, b.x - a.x));
           samples.push({ x, y, name: road && this.track.segments?.[road.segIdx]?.name || "" });
         }
-        if (samples.length > 400) break;
+        carry = s - len;
       }
-      return sayDirections(directions(samples, 8), {
-        left: (name) => t("delivery.dir.left", { name }),
-        right: (name) => t("delivery.dir.right", { name }),
-        straight: (name) => t("delivery.dir.straight", { name }),
-        then: t("delivery.dir.then"),
-        arrive: t("delivery.dir.arrive")
-      });
+      return samples;
     }
     /** Metres ridden on this order so far. */
     _deliveryRiddenM() {
-      const round = this._delivery;
-      if (!round) return 0;
-      return Math.max(0, (this._playerDistancePx() - round.startPx) / PIXELS_PER_METER);
+      return Math.max(0, (this._playerDistancePx() - (this._delivery?.startPx ?? 0)) / PIXELS_PER_METER);
     }
-    /** The bag's warmth right now. */
-    _deliveryWarmth() {
-      const round = this._delivery;
-      const input2 = {
-        riddenM: this._deliveryRiddenM(),
-        shortestM: round?.shortestM || 0,
-        askedWay: !!round?.help.includes("ask"),
-        shownRoute: !!round?.help.includes("show")
-      };
-      return { warmth: warmthOf(input2), cool: coolness(input2) };
-    }
-    /** The destination readout's right-hand text: the bag, not the distance. */
-    _deliveryDistanceText() {
-      if (!this._delivery || this._delivery.phase !== "riding") return null;
-      return `${t("delivery.bag")} ${t(`delivery.warmth.${this._deliveryWarmth().warmth}`)}`;
-    }
-    /** The door is drawn only from 40 m: no beacon across the city. */
+    /** The customer marks the door. Where nobody could be placed the finish does, from 40 m or once the needle is on. */
     _deliveryHidesDoor() {
       const round = this._delivery;
-      if (!round || round.phase !== "riding" || !this.player || !this.track.finishPoint) return false;
-      return this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > CUSTOMER_VISIBLE_M;
+      if (!round || !this.player || !this.track.finishPoint) return false;
+      if (round.phase !== "riding" || round.atDoor) return true;
+      return !this._deliveryNeedle() && this.track.getDistanceToFinish(this.player.x, this.player.y) / PIXELS_PER_METER > CUSTOMER_VISIBLE_M;
+    }
+    /** The lit area for the minimap once that help step is used: a circle the door is somewhere in. */
+    _deliveryArea() {
+      const round = this._delivery;
+      if (round?.phase !== "riding" || !round.help.includes("area")) return null;
+      const { lat, lng, id } = round.current;
+      const bearing = [...id].reduce((sum, ch) => (sum * 31 + ch.charCodeAt(0)) % 360, 7) * Math.PI / 180;
+      return {
+        lat: lat + Math.cos(bearing) * AREA_OFFSET_M / 111320,
+        lng: lng + Math.sin(bearing) * AREA_OFFSET_M / (111320 * Math.cos(lat * Math.PI / 180)),
+        radiusM: AREA_RADIUS_M
+      };
     }
     /** On-screen enamel signs on the corners near the rider: the cross street, pinned to the junction. */
     _renderDeliveryCornerSigns() {
       const round = this._delivery;
-      const corners = this._deliveryCorners;
+      const corners = this._deliveryCorners?.corners;
       const loader = this.osmLoader;
       const player = this.player;
-      if (!round || round.phase !== "riding" || !corners?.length || !loader?.latLngToWorld || !player) return;
+      if (!round || round.phase === "loading" || !corners?.length || !loader?.latLngToWorld || !player) return;
       const here = this._deliveryLatLng(player);
       if (!here) return;
       const road = this.track.getNearestRoad(player.x, player.y, player.angle);
       const current2 = road && this.track.segments?.[road.segIdx]?.name || "";
-      const near = corners.map((corner) => ({ corner, d: metresBetween(corner, here) })).filter((entry) => entry.d <= CORNER_SIGN_M).sort((x, y) => x.d - y.d).slice(0, MAX_CORNER_SIGNS);
+      const near = signPosts(corners, here, CORNER_SIGN_M).slice(0, MAX_CORNER_SIGNS);
       const ctx = this.ctx;
       const height = this.viewport.mode === "compact" ? 18 : 22;
-      for (const { corner } of near) {
-        const world = loader.latLngToWorld(corner.lat, corner.lng);
+      for (const post of near) {
+        const world = loader.latLngToWorld(post.lat, post.lng);
         const at = this.camera.worldToScreen(world.x, world.y);
         if (!at || at.offView || at.x < -40 || at.y < -40 || at.x > CANVAS_W + 40 || at.y > CANVAS_H + 40) continue;
-        const names = corner.a === current2 ? [corner.b] : corner.b === current2 ? [corner.a] : [corner.a, corner.b];
+        const names = post.names.filter((name) => name !== current2);
         let top = at.y - height * names.length - 14;
         for (const name of names) {
           const layout = enamelSignLayout(
@@ -9959,199 +10330,107 @@
         }
       }
     }
-    _deliveryLatLng(p) {
-      const loader = this.osmLoader;
-      if (!loader || !Number.isFinite(loader._lastCenterLat) || !Number.isFinite(loader._lastCenterLng)) return null;
-      const ll = worldToLatLng(p, { centerLat: loader._lastCenterLat, centerLng: loader._lastCenterLng, offsetX: loader._lastOffsetX ?? 0, offsetY: loader._lastOffsetY ?? 0 });
-      return ll ? { lat: ll[0], lng: ll[1] } : null;
-    }
-    /** The ride's trail as [lat, lng] (the share trail, else the plan). */
-    _deliveryLegTrail() {
-      const trail = this._shareTrail && this._shareTrail.owner === this.player ? this._shareTrail.points : [];
-      const world = trail.length >= 2 ? [...trail] : [...this.routePath ?? []];
-      return world.map((p) => this._deliveryLatLng(p)).filter((p) => !!p).map((p) => [p.lat, p.lng]);
-    }
-    /** Arrival at a door: grade the order once, then the delivered or round card. */
-    _deliveryArrive() {
-      const round = this._delivery;
-      if (!round?.current || round.phase !== "riding") return;
-      const order = round.current;
-      const riddenM = this._deliveryRiddenM();
-      const help = { askedWay: round.help.includes("ask"), shownRoute: round.help.includes("show") };
-      const warmth = warmthOf({ riddenM, shortestM: round.shortestM, ...help });
-      const grade = gradeFor(warmth, help, assistFor(order));
-      const result = { order, warmth, grade, riddenM, shortestM: round.shortestM, help: [...round.help] };
-      round.results.push(result);
-      round.last = result;
-      round.trail.push(...this._deliveryLegTrail());
-      round.from = { id: `delivery-door-${order.id}`, name: addressLine(order, say), lat: order.lat, lng: order.lng };
-      round.current = null;
-      round.phase = this._deliveryLeft().length ? "delivered" : "done";
-      this._deliveryGrade(result);
-      this._deliverySyncHud();
-    }
     /** The order's street into the review store; the cross street that marked the door is seen. */
     _deliveryGrade(result) {
       const recall = this.recall;
       const at = this.player;
       if (!recall || !at) return;
-      const street = this._recallFeatureAt(result.order.street, at.x, at.y) ?? { name: result.order.street, type: "street", cityId: this.cityId || "amsterdam", center: [result.order.lat, result.order.lng] };
+      const { street: name, cross: crossName, lat, lng } = result.order;
+      const street = this._recallFeatureAt(name, at.x, at.y) ?? { name, type: "street", cityId: this.cityId || "amsterdam", center: [lat, lng] };
       if (result.grade === "clean") recall.record?.(street, true, 8e3);
       else if (result.grade === "hard") recall.record?.(street, true, 8e3, { helped: true });
       else recall.expose?.(street);
-      const cross = this._recallFeatureAt(result.order.cross, at.x, at.y);
+      const cross = this._recallFeatureAt(crossName, at.x, at.y);
       if (cross) recall.expose?.(cross);
     }
-    /** The finish screen in a round: the card for the order just delivered, or the round's. */
+    /** The finish screen in a shift: its card. */
     _renderDeliveryFinish() {
-      const round = this._delivery;
-      if (!round) return;
-      if (round.phase === "riding") this._deliveryArrive();
-      this._deliveryShowCard();
-    }
-    /** Push the card for the round's phase to the overlay. */
-    _deliveryShowCard() {
-      const round = this._delivery;
       const store = this._overlay?.store;
-      if (!round || !store?.setArrival) return;
+      if (!this._delivery || !store?.setArrival) return;
       const compact = this.viewport.mode === "compact";
-      const model = this._deliveryCardModel(compact);
-      const key = `delivery|${JSON.stringify(model)}|${compact ? "c" : ""}`;
+      const key = `delivery|${this._delivery.results.length}|${compact ? "c" : ""}`;
       if (key !== this._arrivalKey) {
         this._arrivalKey = key;
-        store.setArrival(model, compact);
+        store.setArrival(this._deliveryCardModel(compact), compact);
       }
       this._syncArrivalBounds?.();
     }
     _deliveryCardModel(compact) {
       const round = this._delivery;
-      const left = this._deliveryLeft().sort((x, y) => metresBetween(x, round.from) - metresBetween(y, round.from));
-      const orderActions = (prefix) => left.map((order, index2) => ({
-        id: `delivery:ride:${order.id}`,
-        key: compact ? "" : String(index2 + 1),
-        caption: prefix === "next" ? t("delivery.next", { address: addressLine(order, say) }) : addressLine(order, say),
-        primary: index2 === 0
-      }));
-      const endAction = { id: "delivery:end", key: compact ? "" : "E", caption: t("delivery.end"), primary: false };
-      const summary = roundSummary(round.results);
-      const total = round.ticket.length;
-      const emptyDetails = { ribbon: null, run: null, visit: null, knowledge: [], best: null, settings: "" };
-      if (round.phase === "ticket") {
-        return {
-          header: t("delivery.ticket.header"),
-          place: round.stand.name,
-          fromTo: "",
-          story: { kicker: t("delivery.ticket.kicker"), text: t("delivery.ticket.story", { stand: round.stand.name }), photoUrl: null },
-          signs: [],
-          moreSigns: 0,
-          ink: null,
-          numbers: "",
-          actions: [...orderActions("order"), endAction],
-          details: emptyDetails,
-          stamp: null,
-          variant: "delivery"
-        };
-      }
-      const numbers = [
-        t("delivery.numbers.of", { done: summary.delivered, total }),
-        t("delivery.numbers.hot", { count: summary.hot })
-      ];
-      if (round.phase === "done") {
-        const strip = signStrip(summary.signs, compact ? 4 : 6);
-        const streets2 = round.results.map((r) => r.order.street).join(", ");
-        return {
-          header: t("delivery.round.header"),
-          place: t("delivery.round.place", { hot: summary.hot, total }),
-          fromTo: "",
-          story: { kicker: t("delivery.round.kicker"), text: t("delivery.round.story", { stand: round.stand.name, streets: streets2 }), photoUrl: null },
-          signs: strip.signs,
-          moreSigns: strip.more,
-          ink: inkMap(round.trail.map(([lat, lng]) => ({ x: lng * Math.cos(lat * Math.PI / 180), y: -lat }))),
-          numbers: [...numbers, t("delivery.numbers.detour", { ratio: summary.detour.toFixed(1) })].join("  \xB7  "),
-          actions: [
-            { id: "delivery:again", key: compact ? "" : "Enter", caption: t("delivery.again"), primary: true },
-            { ...endAction }
-          ],
-          details: emptyDetails,
-          stamp: null,
-          variant: "delivery"
-        };
-      }
-      const last = round.last;
-      const helped = last.help.map((step) => t(`delivery.help.${step}`)).join(", ");
-      const story = assistFor(last.order) === "apprentice" ? t("delivery.story.apprentice") : helped ? t("delivery.story.helped", { steps: helped }) : t("delivery.story.clean");
-      const earned = last.grade === "clean" || last.grade === "hard" ? [last.order.street] : [];
-      const legTrail = round.trail.slice(-400);
+      const summary = shiftSummary(round.results);
+      const strip = signStrip(summary.signs, compact ? 4 : 6);
+      const trail = this._shareTrail && this._shareTrail.owner === this.player ? this._shareTrail.points : [];
       return {
-        header: t(`delivery.delivered.${last.warmth}`),
-        place: last.order.street,
-        fromTo: addressLine(last.order, say),
-        story: { kicker: t("delivery.story.kicker"), text: story, photoUrl: null },
-        signs: earned,
-        moreSigns: 0,
-        ink: inkMap(legTrail.map(([lat, lng]) => ({ x: lng * Math.cos(lat * Math.PI / 180), y: -lat }))),
-        numbers: [...numbers, t("delivery.numbers.detour", { ratio: (last.shortestM > 0 ? Math.max(1, last.riddenM / last.shortestM) : 1).toFixed(1) })].join("  \xB7  "),
-        actions: [...orderActions("next"), endAction],
-        details: emptyDetails,
+        header: t("delivery.shift.header"),
+        place: t("delivery.shift.place"),
+        fromTo: "",
+        story: { kicker: t("delivery.shift.kicker"), text: t("delivery.shift.story", { stand: round.stand.name, streets: round.results.map((r) => r.order.street).join(", ") }), photoUrl: null },
+        signs: strip.signs,
+        moreSigns: strip.more,
+        ink: inkMap(trail),
+        numbers: t("delivery.shift.numbers", { doors: summary.doors, km: (summary.riddenM / 1e3).toFixed(1) }),
+        actions: [
+          { id: "delivery:again", key: compact ? "" : "Enter", caption: t("delivery.again"), primary: true },
+          { id: "delivery:end", key: compact ? "" : "E", caption: t("delivery.end"), primary: false }
+        ],
+        details: { ribbon: null, run: null, visit: null, knowledge: [], best: null, settings: "" },
         stamp: null,
         variant: "delivery"
       };
     }
-    /** A card button or key in a round. Returns false for ids that are not the round's. */
+    /** A button on the shift's card. Returns false for ids that are not the shift's. */
     _deliveryAction(id) {
       const round = this._delivery;
       if (!round || !id.startsWith("delivery:")) return false;
       if (id === "delivery:end") {
         this._deliveryStop();
         this._runFinishAction("route");
-        return true;
-      }
-      if (id === "delivery:again") {
-        const near = round.from;
-        void this._deliveryStart({ lat: near.lat, lng: near.lng });
-        return true;
-      }
-      if (id.startsWith("delivery:ride:")) {
-        this._deliveryRide(id.slice("delivery:ride:".length));
-        return true;
-      }
-      if (id.startsWith("delivery:help:")) {
-        this._deliveryHelp(id.slice("delivery:help:".length));
-        return true;
-      }
-      return false;
-    }
-    /** Keys on a round's card: Enter is the copper button, 1–4 pick an order, E ends the round. */
-    _deliveryCardKeys() {
-      const round = this._delivery;
-      if (!round || round.phase === "riding") return false;
-      const left = this._deliveryLeft().sort((x, y) => metresBetween(x, round.from) - metresBetween(y, round.from));
-      if (this.input.wasPressed("Enter") || this.input.wasPressed("Space")) {
-        if (round.phase === "done") this._deliveryAction("delivery:again");
-        else if (left[0]) this._deliveryRide(left[0].id);
-        return true;
-      }
-      for (let i = 0; i < left.length; i++) {
-        if (this.input.wasPressed(`Digit${i + 1}`)) {
-          this._deliveryRide(left[i].id);
-          return true;
-        }
-      }
-      if (this.input.wasPressed("KeyE")) {
-        this._deliveryAction("delivery:end");
-        return true;
+      } else if (id === "delivery:again") {
+        void this._deliveryStart(round.current);
       }
       return true;
     }
+    /** Keys on the shift's card: Enter is the copper button, E ends the shift. */
+    _deliveryCardKeys() {
+      if (this._delivery?.phase !== "done") return false;
+      if (this.input.wasPressed("Enter") || this.input.wasPressed("Space")) this._deliveryAction("delivery:again");
+      else if (this.input.wasPressed("KeyE")) this._deliveryAction("delivery:end");
+      return true;
+    }
+    _deliveryLatLng(p) {
+      const loader = this.osmLoader;
+      if (!loader || !Number.isFinite(loader._lastCenterLat) || !Number.isFinite(loader._lastCenterLng)) return null;
+      const ll = worldToLatLng(p, { centerLat: loader._lastCenterLat, centerLng: loader._lastCenterLng, offsetX: loader._lastOffsetX ?? 0, offsetY: loader._lastOffsetY ?? 0 });
+      return ll ? { lat: ll[0], lng: ll[1] } : null;
+    }
   };
+  function deliveryPlace(order) {
+    return { id: `delivery-${order.id}`, name: order.street, lat: order.lat, lng: order.lng };
+  }
+  function pointBefore(path, end, gapPx) {
+    for (let i = path.length - 1; i > 0; i--) {
+      const near = path[i], far = path[i - 1];
+      const a = Math.hypot(near.x - end.x, near.y - end.y), b = Math.hypot(far.x - end.x, far.y - end.y);
+      if (a < gapPx && b >= gapPx) {
+        const t2 = (gapPx - a) / (b - a);
+        return { x: near.x + (far.x - near.x) * t2, y: near.y + (far.y - near.y) * t2 };
+      }
+    }
+    return null;
+  }
+  function pointAlong(path, px) {
+    let left = px;
+    for (let i = 1; i < path.length; i++) {
+      const a = path[i - 1], b = path[i], len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len >= left && len > 0) return { x: a.x + (b.x - a.x) * left / len, y: a.y + (b.y - a.y) * left / len };
+      left -= len;
+    }
+    return path.length > 1 ? path[path.length - 1] : null;
+  }
   function pathLengthPx(path) {
     let total = 0;
     for (let i = 1; i < path.length; i++) total += Math.hypot(path[i].x - path[i - 1].x, path[i].y - path[i - 1].y);
     return total;
-  }
-  function helpCost(step, used) {
-    if (step === "buurt") return used.length ? t("delivery.help.step") : t("delivery.help.free");
-    return step === "ask" ? t("delivery.help.step") : t("delivery.help.cold");
   }
   function installDelivery(target) {
     for (const name of Object.getOwnPropertyNames(GameDeliveryRuntime.prototype)) {
@@ -10391,7 +10670,7 @@
   }
 
   // src/canalRecall/retailChains.gen.ts
-  var RETAIL_CHAINS_GEN = { "primera": { "name": "Primera", "word": "Primera", "wikidata": "Q2176149", "names": ["Primera"], "template": "tobacco", "fascia": "#1e3c96", "letters": "#ffffff", "pois": 31 }, "new-york-pizza": { "name": "New York Pizza", "word": "New York Pizza", "wikidata": "Q2639128", "names": ["New York Pizza"], "template": "fastFood", "fascia": "#1c2533", "letters": "#ffffff", "pois": 26 }, "starbucks": { "name": "Starbucks", "word": "Starbucks", "wikidata": "Q37158", "names": ["Starbucks"], "template": "cafe", "fascia": "#1e3932", "letters": "#ffffff", "pois": 21 }, "lidl": { "name": "Lidl", "word": "Lidl", "wikidata": "Q151954", "names": ["Lidl"], "template": "supermarket", "fascia": "#0050aa", "letters": "#fff000", "pois": 19 }, "holland-and-barrett": { "name": "Holland & Barrett", "word": "Holland & Barrett", "wikidata": "Q5880870", "names": ["Holland & Barrett"], "template": "chemist", "fascia": "#ffffff", "letters": "#005040", "pois": 19 }, "vomar": { "name": "Vomar", "word": "Vomar", "wikidata": "Q3202837", "names": ["Vomar"], "template": "supermarket", "fascia": "#d9262e", "letters": "#ffffff", "pois": 18 }, "pearle": { "name": "Pearle", "word": "Pearle", "wikidata": "Q2231148", "names": ["Pearle"], "template": "optician", "fascia": "#00957f", "letters": "#ffffff", "pois": 18 }, "coffee-company": { "name": "Coffee Company", "word": "Coffee Company", "wikidata": "Q108927063", "names": ["Coffee Company"], "template": "cafe", "fascia": "#3b2e29", "letters": "#ffffff", "pois": 18 }, "bagels-and-beans": { "name": "Bagels & Beans", "word": "Bagels & Beans", "wikidata": "Q13433690", "names": ["Bagels & Beans"], "template": "cafe", "fascia": "#3a3836", "letters": "#efe6cf", "pois": 18 }, "ijscuypje": { "name": "IJscuypje", "word": "IJscuypje", "wikidata": "Q121742244", "names": ["IJscuypje"], "template": "gelato", "fascia": "#ffffff", "letters": "#002060", "pois": 18 }, "zeeman": { "name": "Zeeman", "word": "Zeeman", "wikidata": "Q184399", "names": ["Zeeman"], "template": "clothes", "fascia": "#f4c818", "letters": "#1246a8", "pois": 17 }, "domino-s": { "name": "Domino's", "word": "Domino's", "wikidata": "Q839466", "names": ["Domino's"], "template": "fastFood", "fascia": "#25282b", "letters": "#ffffff", "pois": 17 }, "benu": { "name": "Benu", "word": "Benu", "wikidata": "Q62562792", "names": ["Benu", "BENU"], "template": "apotheek", "fascia": "#ffffff", "letters": "#103070", "pois": 15 }, "subway": { "name": "Subway", "word": "Subway", "wikidata": "Q244457", "names": ["Subway"], "template": "fastFood", "fascia": "#1d4d2e", "letters": "#ffffff", "pois": 14 }, "rituals": { "name": "Rituals", "word": "Rituals", "wikidata": "Q62874140", "names": ["Rituals"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#000000", "pois": 12 }, "het-zwarte-fietsenplan": { "name": "Het Zwarte Fietsenplan", "word": "Het Zwarte Fietsenplan", "names": ["Het Zwarte Fietsenplan", "Het zwarte fietsenplan"], "template": "bike", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 12 }, "douglas": { "name": "Douglas", "word": "Douglas", "wikidata": "Q2052213", "names": ["Douglas"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 11 }, "cigo": { "name": "Cigo", "word": "Cigo", "wikidata": "Q62391977", "names": ["Cigo"], "template": "tobacco", "fascia": "#1d1d1b", "letters": "#e2001a", "pois": 11 }, "odido": { "name": "Odido", "word": "Odido", "wikidata": "Q28406140", "names": ["Odido"], "template": "telecom", "fascia": "#45484c", "letters": "#ffffff", "pois": 11 }, "de-pizzabakkers": { "name": "De Pizzabakkers", "word": "De Pizzabakkers", "wikidata": "Q124218622", "names": ["De Pizzabakkers", "De Pizzabakkers To Go"], "template": "restaurant", "fascia": "#5d5a55", "letters": "#ffffff", "pois": 11 }, "bbrood": { "name": "BBrood", "word": "BBrood", "names": ["BBrood", "BBrood!", "Bbrood"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#cc5a39", "pois": 11 }, "alexanderhoeve": { "name": "Alexanderhoeve", "word": "Alexanderhoeve", "wikidata": "Q136252218", "names": ["Alexanderhoeve"], "template": "cheese", "fascia": "#2f4f38", "letters": "#ffffff", "pois": 11 }, "burger-king": { "name": "Burger King", "word": "Burger King", "wikidata": "Q177054", "names": ["Burger King"], "template": "fastFood", "fascia": "#4a4e54", "letters": "#ffffff", "pois": 10 }, "hans-anders": { "name": "Hans Anders", "word": "Hans Anders", "wikidata": "Q1884976", "names": ["Hans Anders"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 10 }, "ekoplaza": { "name": "Ekoplaza", "word": "Ekoplaza", "wikidata": "Q47017915", "names": ["Ekoplaza"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 10 }, "jamin": { "name": "Jamin", "word": "Jamin", "wikidata": "Q2291848", "names": ["Jamin"], "template": "nuts", "fascia": "#ffffff", "letters": "#f02080", "pois": 10 }, "hunkemoller": { "name": "Hunkem\xF6ller", "word": "Hunkem\xF6ller", "wikidata": "Q2604175", "names": ["Hunkem\xF6ller"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#000000", "goods": "lingerie", "pois": 10 }, "praxis": { "name": "Praxis", "word": "Praxis", "wikidata": "Q2741995", "names": ["Praxis"], "template": "variety", "fascia": "#3a3e42", "letters": "#f4c818", "pois": 9 }, "spar-city": { "name": "SPAR city", "word": "SPAR city", "wikidata": "Q124630664", "names": ["SPAR city"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e00030", "pois": 9 }, "kfc": { "name": "KFC", "word": "KFC", "wikidata": "Q524757", "names": ["KFC"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#201020", "pois": 9 }, "specsavers": { "name": "Specsavers", "word": "Specsavers", "wikidata": "Q2000610", "names": ["Specsavers"], "template": "optician", "fascia": "#18995d", "letters": "#ffffff", "pois": 9 }, "pizza-beppe": { "name": "Pizza Beppe", "word": "Pizza Beppe", "wikidata": "Q138975625", "names": ["Pizza Beppe"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 9 }, "nelson-schoenen": { "name": "Nelson Schoenen", "word": "Nelson Schoenen", "wikidata": "Q114905305", "names": ["Nelson Schoenen", "Nelson"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 9 }, "aldi": { "name": "ALDI", "word": "ALDI", "wikidata": "Q41171373", "names": ["ALDI"], "template": "supermarket", "fascia": "#00005f", "letters": "#1d6fb8", "pois": 8 }, "joe-and-the-juice": { "name": "Joe & The Juice", "word": "Joe & The Juice", "wikidata": "Q26221514", "names": ["Joe & The Juice"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "vanharen": { "name": "vanHaren", "word": "vanHaren", "wikidata": "Q62390668", "names": ["vanHaren"], "template": "shoes", "fascia": "#ffffff", "letters": "#ffa915", "pois": 8 }, "gwk-travelex": { "name": "GWK Travelex", "word": "GWK Travelex", "wikidata": "Q2337964", "names": ["GWK Travelex", "GWK travelex"], "template": "exchange", "fascia": "#ffffff", "letters": "#103090", "pois": 8 }, "h-and-m": { "name": "H&M", "word": "H&M", "wikidata": "Q188326", "names": ["H&M"], "template": "clothes", "fascia": "#ffffff", "letters": "#c00010", "pois": 8 }, "eye-wish": { "name": "Eye Wish", "word": "Eye Wish", "wikidata": "Q62391641", "names": ["Eye Wish"], "template": "optician", "fascia": "#1d1d1b", "letters": "#f0d000", "pois": 8 }, "grapedistrict": { "name": "Grapedistrict", "word": "Grapedistrict", "wikidata": "Q140023063", "names": ["Grapedistrict"], "template": "liquor", "fascia": "#56636b", "letters": "#f4d428", "frame": "#46525a", "pois": 8 }, "wakuli": { "name": "Wakuli", "word": "Wakuli", "names": ["Wakuli"], "template": "cafe", "fascia": "#f5e938", "letters": "#0062ff", "pois": 8 }, "sissy-boy": { "name": "Sissy-Boy", "word": "Sissy-Boy", "wikidata": "Q17125357", "names": ["Sissy-Boy"], "template": "clothes", "fascia": "#ffffff", "letters": "#201020", "pois": 8 }, "kpn": { "name": "KPN", "word": "KPN", "wikidata": "Q338633", "names": ["KPN"], "template": "telecom", "fascia": "#ffffff", "letters": "#00b140", "pois": 8 }, "service-apotheek": { "name": "Service Apotheek", "word": "Service Apotheek", "wikidata": "Q124129179", "names": ["Service Apotheek"], "template": "apotheek", "fascia": "#fcfeff", "letters": "#002050", "pois": 8 }, "pauw": { "name": "Pauw", "word": "Pauw", "wikidata": "Q140812029", "names": ["Pauw"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "de-lekkere-dingen-bakker": { "name": "De Lekkere Dingen Bakker", "word": "De Lekkere Dingen Bakker", "wikidata": "Q136440521", "names": ["De Lekkere Dingen Bakker"], "template": "bakery", "fascia": "#ffffff", "letters": "#b00030", "pois": 8 }, "the-breakfast-club": { "name": "The Breakfast Club", "word": "The Breakfast Club", "wikidata": "Q138774027", "names": ["The Breakfast Club"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 7 }, "gamma": { "name": "Gamma", "word": "Gamma", "wikidata": "Q2294120", "names": ["Gamma"], "template": "variety", "fascia": "#003878", "letters": "#ffffff", "pois": 7 }, "pets-place": { "name": "Pets Place", "word": "Pets Place", "wikidata": "Q116951772", "names": ["Pets Place"], "template": "variety", "fascia": "#e2001a", "letters": "#ffffff", "pois": 7 }, "loetje": { "name": "Loetje", "word": "Loetje", "wikidata": "Q60729740", "names": ["Loetje"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "frame": "#80564a", "awning": "#6a605a", "pois": 7 }, "jysk": { "name": "JYSK", "word": "JYSK", "wikidata": "Q138913", "names": ["JYSK"], "template": "variety", "fascia": "#034694", "letters": "#ffffff", "pois": 7 }, "bloem": { "name": "Bloem", "word": "Bloem", "wikidata": "Q130461714", "names": ["Bloem", "BLOEM!"], "template": "florist", "fascia": "#ffffff", "letters": "#000000", "pois": 7 }, "vitaminstore": { "name": "Vitaminstore", "word": "Vitaminstore", "wikidata": "Q123535847", "names": ["Vitaminstore"], "template": "chemist", "fascia": "#ffffff", "letters": "#204050", "pois": 7 }, "salsa-shop": { "name": "Salsa Shop", "word": "Salsa Shop", "names": ["Salsa Shop", "Salsa shop"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e03020", "pois": 7 }, "cafecito": { "name": "Cafecito", "word": "Cafecito", "names": ["Cafecito"], "template": "cafe", "fascia": "#5a645a", "letters": "#ffffff", "pois": 7 }, "the-bulldog": { "name": "The Bulldog", "word": "The Bulldog", "wikidata": "Q2466162", "names": ["The Bulldog"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#f4ab37", "pois": 7 }, "vodafone": { "name": "Vodafone", "word": "Vodafone", "wikidata": "Q122141", "names": ["Vodafone"], "template": "telecom", "fascia": "#ffffff", "letters": "#e01020", "pois": 7 }, "xenos": { "name": "Xenos", "word": "Xenos", "wikidata": "Q16547960", "names": ["Xenos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00060", "pois": 7 }, "simon-levelt": { "name": "Simon L\xE9velt", "word": "Simon L\xE9velt", "wikidata": "Q2220070", "names": ["Simon L\xE9velt"], "template": "cafe", "fascia": "#ffffff", "letters": "#203030", "pois": 7 }, "ici-paris-xl": { "name": "ICI PARIS XL", "word": "ICI PARIS XL", "wikidata": "Q769749", "names": ["ICI PARIS XL"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#e00080", "pois": 7 }, "trekpleister": { "name": "Trekpleister", "word": "Trekpleister", "wikidata": "Q2551576", "names": ["Trekpleister"], "template": "chemist", "fascia": "#ffffff", "letters": "#3070b0", "pois": 7 }, "dunkin": { "name": "Dunkin'", "word": "Dunkin'", "wikidata": "Q847743", "names": ["Dunkin'"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#ff671f", "pois": 6 }, "c-and-a": { "name": "C&A", "word": "C&A", "wikidata": "Q701338", "names": ["C&A"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "beter-bed": { "name": "Beter Bed", "word": "Beter Bed", "wikidata": "Q831076", "names": ["Beter Bed"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "leen-bakker": { "name": "Leen Bakker", "word": "Leen Bakker", "wikidata": "Q3333662", "names": ["Leen Bakker"], "template": "variety", "fascia": "#d0007e", "letters": "#ffffff", "pois": 6 }, "america-today": { "name": "America Today", "word": "America Today", "wikidata": "Q97011125", "names": ["America Today"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "ekoplaza-foodmarqt": { "name": "Ekoplaza Foodmarqt", "word": "Ekoplaza Foodmarqt", "wikidata": "Q140024015", "names": ["Ekoplaza Foodmarqt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 6 }, "beter-horen": { "name": "Beter Horen", "word": "Beter Horen", "wikidata": "Q98282942", "names": ["Beter Horen"], "template": "optician", "fascia": "#ffffff", "letters": "#c00030", "pois": 6 }, "ace-and-tate": { "name": "Ace & Tate", "word": "Ace & Tate", "wikidata": "Q110516413", "names": ["Ace & Tate", "Ace & tate"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "hizi-hair": { "name": "Hizi Hair", "word": "Hizi Hair", "wikidata": "Q122903761", "names": ["Hizi Hair"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "taco-mundo": { "name": "Taco Mundo", "word": "Taco Mundo", "wikidata": "Q108923671", "names": ["Taco Mundo"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e01020", "pois": 6 }, "kwalitaria": { "name": "Kwalitaria", "word": "Kwalitaria", "wikidata": "Q108923597", "names": ["Kwalitaria"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d01000", "pois": 6 }, "manfield": { "name": "Manfield", "word": "Manfield", "wikidata": "Q58328872", "names": ["Manfield"], "template": "shoes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "intertoys": { "name": "Intertoys", "word": "Intertoys", "wikidata": "Q1891407", "names": ["Intertoys"], "template": "variety", "fascia": "#4a5553", "letters": "#000000", "pois": 6 }, "henri-willig": { "name": "Henri Willig", "word": "Henri Willig", "names": ["Henri Willig"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "da": { "name": "DA", "word": "DA", "wikidata": "Q4899756", "names": ["DA"], "template": "chemist", "fascia": "#ffffff", "letters": "#e00070", "pois": 6 }, "grandoptical": { "name": "GrandOptical", "word": "GrandOptical", "wikidata": "Q3113677", "names": ["GrandOptical"], "template": "optician", "fascia": "#ffffff", "letters": "#100010", "pois": 6 }, "wibra": { "name": "Wibra", "word": "Wibra", "wikidata": "Q943405", "names": ["Wibra"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#f0e000", "pois": 6 }, "spar-express": { "name": "SPAR express", "word": "SPAR express", "wikidata": "Q12321004", "names": ["SPAR express"], "template": "supermarket", "fascia": "#fbf4f4", "letters": "#e00010", "pois": 6 }, "odin": { "name": "Odin", "word": "Odin", "wikidata": "Q114839627", "names": ["Odin"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "wok-to-walk": { "name": "Wok to Walk", "word": "Wok to Walk", "wikidata": "Q4020634", "names": ["Wok to Walk"], "template": "fastFood", "fascia": "#ffffff", "letters": "#f04010", "pois": 5 }, "dekamarkt": { "name": "DekaMarkt", "word": "DekaMarkt", "wikidata": "Q2489350", "names": ["DekaMarkt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e01010", "pois": 5 }, "blokker": { "name": "Blokker", "word": "Blokker", "wikidata": "Q33903645", "names": ["Blokker"], "template": "variety", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 5 }, "plus": { "name": "PLUS", "word": "PLUS", "wikidata": "Q1978981", "names": ["PLUS"], "template": "supermarket", "fascia": "#ffffff", "letters": "#70b010", "pois": 5 }, "keurslager": { "name": "Keurslager", "word": "Keurslager", "wikidata": "Q114637402", "names": ["Keurslager"], "template": "butcher", "fascia": "#0d0759", "letters": "#000050", "pois": 5 }, "leonidas": { "name": "Leonidas", "word": "Leonidas", "wikidata": "Q80335", "names": ["Leonidas"], "template": "nuts", "fascia": "#6a4625", "letters": "#000000", "pois": 5 }, "kwantum": { "name": "Kwantum", "word": "Kwantum", "wikidata": "Q2262591", "names": ["Kwantum"], "template": "variety", "fascia": "#e86418", "letters": "#ffffff", "pois": 5 }, "coco": { "name": "COCO", "word": "COCO", "wikidata": "Q65084369", "names": ["COCO", "CoCo", "Coco"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "mediamarkt": { "name": "MediaMarkt", "word": "MediaMarkt", "wikidata": "Q2381223", "names": ["MediaMarkt"], "template": "telecom", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "smullers": { "name": "Smullers", "word": "Smullers", "wikidata": "Q92552501", "names": ["Smullers"], "template": "fastFood", "fascia": "#ffffff", "letters": "#a0c0e0", "pois": 5 }, "normal": { "name": "Normal", "word": "Normal", "wikidata": "Q19562429", "names": ["Normal"], "template": "chemist", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "simon-meijssen": { "name": "Simon Meijssen", "word": "Simon Meijssen", "names": ["Simon Meijssen"], "template": "bakery", "fascia": "#1f4b31", "letters": "#d2ab55", "frame": "#b5792c", "awning": "#6b4636", "pois": 5 }, "used-products": { "name": "Used Products", "word": "Used Products", "wikidata": "Q110806922", "names": ["Used Products"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "dille-and-kamille": { "name": "Dille & Kamille", "word": "Dille & Kamille", "wikidata": "Q65154379", "names": ["Dille & Kamille"], "template": "variety", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "episode": { "name": "Episode", "word": "Episode", "names": ["Episode"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "swarovski": { "name": "Swarovski", "word": "Swarovski", "wikidata": "Q611115", "names": ["Swarovski"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "le-pain-quotidien": { "name": "Le Pain Quotidien", "word": "Le Pain Quotidien", "wikidata": "Q2046903", "names": ["Le Pain Quotidien"], "template": "cafe", "fascia": "#fdfcf9", "letters": "#000000", "pois": 5 }, "jd-sports": { "name": "JD Sports", "word": "JD Sports", "wikidata": "Q6108019", "names": ["JD Sports"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "dolce-and-gelato": { "name": "Dolce & Gelato", "word": "Dolce & Gelato", "names": ["Dolce & Gelato"], "template": "gelato", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "toolstation": { "name": "Toolstation", "word": "Toolstation", "wikidata": "Q7824103", "names": ["Toolstation"], "template": "variety", "fascia": "#6ea2ce", "letters": "#2060a0", "pois": 5 }, "kik": { "name": "KiK", "word": "KiK", "wikidata": "Q883965", "names": ["KiK"], "template": "clothes", "fascia": "#f5a3a8", "letters": "#e00010", "pois": 5 }, "keuken-kampioen": { "name": "Keuken Kampioen", "word": "Keuken Kampioen", "wikidata": "Q122903882", "names": ["Keuken Kampioen"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "rataplan": { "name": "RataPlan", "word": "RataPlan", "wikidata": "Q100890251", "names": ["RataPlan"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "amazing-oriental": { "name": "Amazing Oriental", "word": "Amazing Oriental", "wikidata": "Q56683003", "names": ["Amazing Oriental"], "template": "supermarket", "fascia": "#5eb52b", "letters": "#ffffff", "pois": 4 }, "uniqlo": { "name": "Uniqlo", "word": "Uniqlo", "wikidata": "Q26070", "names": ["Uniqlo"], "template": "clothes", "fascia": "#ffffff", "letters": "#e00010", "pois": 4 }, "wagamama": { "name": "Wagamama", "word": "Wagamama", "wikidata": "Q503715", "names": ["Wagamama"], "template": "restaurant", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "dirck-iii": { "name": "Dirck III", "word": "Dirck III", "wikidata": "Q109188079", "names": ["Dirck III"], "template": "liquor", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "zara": { "name": "Zara", "word": "Zara", "wikidata": "Q147662", "names": ["Zara"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-sting": { "name": "The Sting", "word": "The Sting", "wikidata": "Q2518794", "names": ["The Sting"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "timberland": { "name": "Timberland", "word": "Timberland", "wikidata": "Q1539185", "names": ["Timberland"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "goods": "outdoor", "pois": 4 }, "mango": { "name": "Mango", "word": "Mango", "wikidata": "Q136503", "names": ["Mango"], "template": "clothes", "fascia": "#ececec", "letters": "#101010", "pois": 4 }, "guess": { "name": "Guess", "word": "Guess", "wikidata": "Q2470307", "names": ["Guess"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "kinki": { "name": "Kinki", "word": "Kinki", "names": ["Kinki"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "vlaamsch-broodhuys": { "name": "Vlaamsch Broodhuys", "word": "Vlaamsch Broodhuys", "names": ["Vlaamsch Broodhuys"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "multivlaai": { "name": "MultiVlaai", "word": "MultiVlaai", "wikidata": "Q5439846", "names": ["MultiVlaai"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "vlaamsch-broodhuis": { "name": "Vlaamsch Broodhuis", "word": "Vlaamsch Broodhuis", "names": ["Vlaamsch Broodhuis"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "hugo-boss": { "name": "Hugo Boss", "word": "Hugo Boss", "wikidata": "Q491627", "names": ["Hugo Boss"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "foot-locker": { "name": "Foot Locker", "word": "Foot Locker", "wikidata": "Q63335", "names": ["Foot Locker"], "template": "shoes", "fascia": "#ffffff", "letters": "#e02030", "pois": 4 }, "cheese-and-more": { "name": "Cheese & More", "word": "Cheese & More", "names": ["Cheese & More"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "tk-maxx": { "name": "TK Maxx", "word": "TK Maxx", "wikidata": "Q23823668", "names": ["TK Maxx"], "template": "variety", "fascia": "#ffffff", "letters": "#e01020", "pois": 4 }, "q-and-q": { "name": "Q&Q", "word": "Q&Q", "names": ["Q&Q"], "template": "souvenir", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "wok-to-go": { "name": "Wok To Go", "word": "Wok To Go", "wikidata": "Q125169083", "names": ["Wok To Go"], "template": "fastFood", "fascia": "#ffffff", "letters": "#202020", "pois": 4 }, "zuivelhoeve": { "name": "Zuivelhoeve", "word": "Zuivelhoeve", "wikidata": "Q106581549", "names": ["Zuivelhoeve", "Zuivelhoeve by Kaashuis Tromp"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "birkenstock": { "name": "Birkenstock", "word": "Birkenstock", "wikidata": "Q648458", "names": ["Birkenstock"], "template": "shoes", "fascia": "#ffffff", "letters": "#003080", "pois": 4 }, "siebel": { "name": "Siebel", "word": "Siebel", "wikidata": "Q15910342", "names": ["Siebel"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "amsterdam-cheese-company": { "name": "Amsterdam Cheese Company", "word": "Amsterdam Cheese Company", "names": ["Amsterdam Cheese Company", "Amsterdam cheese company"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#d8cfa0", "pois": 4 }, "kiko-milano": { "name": "KIKO Milano", "word": "KIKO Milano", "wikidata": "Q3812045", "names": ["KIKO Milano", "KIKO MILANO", "Kiko Milano"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "yoyo": { "name": "YOYO!", "word": "YOYO!", "wikidata": "Q136231871", "names": ["YOYO!"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "we": { "name": "WE", "word": "WE", "wikidata": "Q1987861", "names": ["WE"], "template": "clothes", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "30ml": { "name": "30ML", "word": "30ML", "wikidata": "Q140987197", "names": ["30ML"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "samsonite": { "name": "Samsonite", "word": "Samsonite", "wikidata": "Q1203426", "names": ["Samsonite"], "template": "clothes", "fascia": "#ffffff", "letters": "#303080", "goods": "luggage", "pois": 4 }, "the-color": { "name": "The Color", "word": "The Color", "names": ["The Color"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "keukenconcurrent": { "name": "KeukenConcurrent", "word": "KeukenConcurrent", "wikidata": "Q130608048", "names": ["KeukenConcurrent"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "pontmeyer": { "name": "PontMeyer", "word": "PontMeyer", "wikidata": "Q96291283", "names": ["PontMeyer"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "anne-and-max": { "name": "Anne&Max", "word": "Anne&Max", "wikidata": "Q123420280", "names": ["Anne&Max"], "template": "cafe", "fascia": "#2b2724", "letters": "#1d1d1b", "pois": 4 }, "bouwmaat": { "name": "Bouwmaat", "word": "Bouwmaat", "wikidata": "Q126917506", "names": ["Bouwmaat"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "papa-john-s": { "name": "Papa John's", "word": "Papa John's", "wikidata": "Q2759586", "names": ["Papa John's"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d02020", "pois": 4 }, "lucardi": { "name": "Lucardi", "word": "Lucardi", "wikidata": "Q13774940", "names": ["Lucardi"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#500070", "pois": 4 }, "intertoys-xl": { "name": "Intertoys XL", "word": "Intertoys XL", "wikidata": "Q136805683", "names": ["Intertoys XL"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "technische-unie": { "name": "Technische Unie", "word": "Technische Unie", "wikidata": "Q27768229", "names": ["Technische Unie"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "brainwash": { "name": "BrainWash", "word": "BrainWash", "wikidata": "Q114905133", "names": ["BrainWash"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f05000", "pois": 4 }, "de-stadsfiets": { "name": "De Stadsfiets", "word": "De Stadsfiets", "names": ["De Stadsfiets"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "massimo-gelato": { "name": "Massimo Gelato", "word": "Massimo Gelato", "names": ["Massimo Gelato"], "template": "gelato", "fascia": "#faf9ef", "letters": "#507040", "pois": 4 }, "cafe-bonjour": { "name": "Caf\xE9 Bonjour", "word": "Caf\xE9 Bonjour", "wikidata": "Q110278299", "names": ["Caf\xE9 Bonjour"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "decathlon": { "name": "Decathlon", "word": "Decathlon", "wikidata": "Q509349", "names": ["Decathlon"], "template": "clothes", "fascia": "#ffffff", "letters": "#202020", "goods": "sports", "pois": 4 }, "hermes": { "name": "Herm\xE8s", "word": "Herm\xE8s", "wikidata": "Q843887", "names": ["Herm\xE8s"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-doner-company": { "name": "The D\xF6ner Company", "word": "The D\xF6ner Company", "wikidata": "Q108923682", "names": ["The D\xF6ner Company"], "template": "doner", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "kinki-kappers": { "name": "Kinki Kappers", "word": "Kinki Kappers", "wikidata": "Q124152910", "names": ["Kinki Kappers"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "cotton-club": { "name": "Cotton Club", "word": "Cotton Club", "wikidata": "Q124460958", "names": ["Cotton Club"], "template": "clothes", "fascia": "#fcfcfc", "letters": "#706060", "pois": 3 }, "kwekkeboom": { "name": "Kwekkeboom", "word": "Kwekkeboom", "names": ["Kwekkeboom"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "gollem": { "name": "Gollem", "word": "Gollem", "names": ["Gollem"], "template": "brownBar", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "hulleman": { "name": "Hulleman", "word": "Hulleman", "names": ["Hulleman"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "g-star-raw": { "name": "G-Star Raw", "word": "G-Star Raw", "wikidata": "Q1484081", "names": ["G-Star Raw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "the-body-shop": { "name": "The Body Shop", "word": "The Body Shop", "wikidata": "Q837851", "names": ["The Body Shop"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#005040", "pois": 3 }, "julia-s": { "name": "Julia's", "word": "Julia's", "wikidata": "Q123421877", "names": ["Julia's"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bake-my-day": { "name": "Bake my Day", "word": "Bake my Day", "names": ["Bake my Day"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "menspire": { "name": "Menspire", "word": "Menspire", "names": ["Menspire"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "levi-s": { "name": "Levi's", "word": "Levi's", "wikidata": "Q127962", "names": ["Levi's"], "template": "clothes", "fascia": "#ffffff", "letters": "#c01030", "pois": 3 }, "nespresso": { "name": "Nespresso", "word": "Nespresso", "wikidata": "Q301301", "names": ["Nespresso"], "template": "cafe", "fascia": "#111111", "letters": "#ffffff", "pois": 3 }, "bever": { "name": "Bever", "word": "Bever", "wikidata": "Q123596881", "names": ["Bever"], "template": "clothes", "fascia": "#ffffff", "letters": "#204040", "goods": "sports", "pois": 3 }, "flying-tiger-copenhagen": { "name": "Flying Tiger Copenhagen", "word": "Flying Tiger Copenhagen", "wikidata": "Q2786319", "names": ["Flying Tiger Copenhagen"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kadinsky": { "name": "Kadinsky", "word": "Kadinsky", "names": ["Kadinsky"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "old-amsterdam-cheese-store": { "name": "Old Amsterdam Cheese Store", "word": "Old Amsterdam Cheese Store", "names": ["Old Amsterdam Cheese Store"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "kaldi": { "name": "Kaldi", "word": "Kaldi", "wikidata": "Q136352595", "names": ["Kaldi"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "lush": { "name": "Lush", "word": "Lush", "wikidata": "Q1585448", "names": ["Lush"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#00a040", "pois": 3 }, "la-panetteria": { "name": "La Panetteria", "word": "La Panetteria", "names": ["La Panetteria"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "mac-cosmetics": { "name": "MAC Cosmetics", "word": "MAC Cosmetics", "wikidata": "Q2624442", "names": ["MAC Cosmetics"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#100000", "pois": 3 }, "kiehl-s": { "name": "Kiehl's", "word": "Kiehl's", "wikidata": "Q3196447", "names": ["Kiehl's"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pandora": { "name": "Pandora", "word": "Pandora", "wikidata": "Q2241604", "names": ["Pandora"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kvik": { "name": "Kvik", "word": "Kvik", "wikidata": "Q12323219", "names": ["Kvik"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "coco-and-sebas": { "name": "Coco & Sebas", "word": "Coco & Sebas", "wikidata": "Q137915921", "names": ["Coco & Sebas"], "template": "nuts", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-bakkerszonen": { "name": "De Bakkerszonen", "word": "De Bakkerszonen", "names": ["De Bakkerszonen"], "template": "bakery", "fascia": "#111111", "letters": "#a06020", "pois": 3 }, "johnny-s-burger-company": { "name": "Johnny's Burger Company", "word": "Johnny's Burger Company", "wikidata": "Q108920805", "names": ["Johnny's Burger Company"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "maxi-zoo": { "name": "Maxi Zoo", "word": "Maxi Zoo", "wikidata": "Q108403242", "names": ["Maxi Zoo"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pieter-bas": { "name": "Pieter Bas", "word": "Pieter Bas", "names": ["Pieter Bas"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "eazie": { "name": "Eazie", "word": "Eazie", "wikidata": "Q123412939", "names": ["Eazie"], "template": "fastFood", "fascia": "#ffffff", "letters": "#301020", "pois": 3 }, "norah": { "name": "Norah", "word": "Norah", "wikidata": "Q136475857", "names": ["Norah"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "makker": { "name": "Makker", "word": "Makker", "wikidata": "Q137169736", "names": ["Makker"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "shell-select": { "name": "Shell Select", "word": "Shell Select", "wikidata": "Q124359752", "names": ["Shell Select"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "schoonenberg": { "name": "Schoonenberg", "word": "Schoonenberg", "wikidata": "Q109186345", "names": ["Schoonenberg"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "praxis-city": { "name": "Praxis City", "word": "Praxis City", "wikidata": "Q124871026", "names": ["Praxis City"], "template": "variety", "fascia": "#363437", "letters": "#ffd500", "pois": 3 }, "claudia-strater": { "name": "Claudia Str\xE4ter", "word": "Claudia Str\xE4ter", "wikidata": "Q52903369", "names": ["Claudia Str\xE4ter"], "template": "clothes", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 3 }, "thephonelab": { "name": "ThePhoneLab", "word": "ThePhoneLab", "names": ["ThePhoneLab"], "template": "phone", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "cut-throat": { "name": "Cut Throat", "word": "Cut Throat", "names": ["Cut Throat", "Cut throat"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pipoos": { "name": "pipoos", "word": "pipoos", "wikidata": "Q106581278", "names": ["pipoos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00000", "pois": 3 }, "karwei": { "name": "Karwei", "word": "Karwei", "wikidata": "Q2097480", "names": ["Karwei"], "template": "variety", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "halal-fried-chicken": { "name": "Halal Fried Chicken", "word": "Halal Fried Chicken", "wikidata": "Q108133913", "names": ["Halal Fried Chicken"], "template": "fastFood", "fascia": "#6b2330", "letters": "#ffffff", "pois": 3 }, "victoria-s-secret": { "name": "Victoria's Secret", "word": "Victoria's Secret", "wikidata": "Q332477", "names": ["Victoria's Secret"], "template": "clothes", "fascia": "#ffffff", "letters": "#303030", "pois": 3 }, "burberry": { "name": "Burberry", "word": "Burberry", "wikidata": "Q390107", "names": ["Burberry"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "doppio-espresso": { "name": "Doppio Espresso", "word": "Doppio Espresso", "wikidata": "Q108927102", "names": ["Doppio Espresso"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bakkerij-kara-firin": { "name": "Bakkerij Kara Firin", "word": "Bakkerij Kara Firin", "names": ["Bakkerij Kara Firin"], "template": "turkishBakery", "fascia": "#2b1c14", "letters": "#ffffff", "pois": 3 }, "fiets-and-service": { "name": "Fiets & Service", "word": "Fiets & Service", "wikidata": "Q134972535", "names": ["Fiets & Service"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "sanistunter": { "name": "Sanistunter", "word": "Sanistunter", "wikidata": "Q131799590", "names": ["Sanistunter"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 } };
+  var RETAIL_CHAINS_GEN = { "primera": { "name": "Primera", "word": "Primera", "wikidata": "Q2176149", "names": ["Primera"], "template": "tobacco", "fascia": "#1e3c96", "letters": "#ffffff", "pois": 31 }, "new-york-pizza": { "name": "New York Pizza", "word": "New York Pizza", "wikidata": "Q2639128", "names": ["New York Pizza"], "template": "fastFood", "fascia": "#1c2533", "letters": "#ffffff", "pois": 26 }, "starbucks": { "name": "Starbucks", "word": "Starbucks", "wikidata": "Q37158", "names": ["Starbucks"], "template": "cafe", "fascia": "#1e3932", "letters": "#ffffff", "pois": 21 }, "lidl": { "name": "Lidl", "word": "Lidl", "wikidata": "Q151954", "names": ["Lidl"], "template": "supermarket", "fascia": "#0050aa", "letters": "#fff000", "pois": 19 }, "holland-and-barrett": { "name": "Holland & Barrett", "word": "Holland & Barrett", "wikidata": "Q5880870", "names": ["Holland & Barrett"], "template": "chemist", "fascia": "#ffffff", "letters": "#005040", "pois": 19 }, "vomar": { "name": "Vomar", "word": "Vomar", "wikidata": "Q3202837", "names": ["Vomar"], "template": "supermarket", "fascia": "#d9262e", "letters": "#ffffff", "pois": 18 }, "pearle": { "name": "Pearle", "word": "Pearle", "wikidata": "Q2231148", "names": ["Pearle"], "template": "optician", "fascia": "#00957f", "letters": "#ffffff", "pois": 18 }, "coffee-company": { "name": "Coffee Company", "word": "Coffee Company", "wikidata": "Q108927063", "names": ["Coffee Company"], "template": "cafe", "fascia": "#3b2e29", "letters": "#ffffff", "pois": 18 }, "bagels-and-beans": { "name": "Bagels & Beans", "word": "Bagels & Beans", "wikidata": "Q13433690", "names": ["Bagels & Beans"], "template": "cafe", "fascia": "#3a3836", "letters": "#efe6cf", "pois": 18 }, "ijscuypje": { "name": "IJscuypje", "word": "IJscuypje", "wikidata": "Q121742244", "names": ["IJscuypje"], "template": "gelato", "fascia": "#ffffff", "letters": "#002060", "pois": 18 }, "zeeman": { "name": "Zeeman", "word": "Zeeman", "wikidata": "Q184399", "names": ["Zeeman"], "template": "clothes", "fascia": "#f4c818", "letters": "#1246a8", "pois": 17 }, "domino-s": { "name": "Domino's", "word": "Domino's", "wikidata": "Q839466", "names": ["Domino's"], "template": "fastFood", "fascia": "#25282b", "letters": "#ffffff", "pois": 17 }, "benu": { "name": "Benu", "word": "Benu", "wikidata": "Q62562792", "names": ["Benu", "BENU"], "template": "apotheek", "fascia": "#ffffff", "letters": "#103070", "pois": 15 }, "subway": { "name": "Subway", "word": "Subway", "wikidata": "Q244457", "names": ["Subway"], "template": "fastFood", "fascia": "#1d4d2e", "letters": "#ffffff", "pois": 14 }, "rituals": { "name": "Rituals", "word": "Rituals", "wikidata": "Q62874140", "names": ["Rituals"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#000000", "pois": 12 }, "het-zwarte-fietsenplan": { "name": "Het Zwarte Fietsenplan", "word": "Het Zwarte Fietsenplan", "names": ["Het Zwarte Fietsenplan", "Het zwarte fietsenplan"], "template": "bike", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 12 }, "douglas": { "name": "Douglas", "word": "Douglas", "wikidata": "Q2052213", "names": ["Douglas"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 11 }, "cigo": { "name": "Cigo", "word": "Cigo", "wikidata": "Q62391977", "names": ["Cigo"], "template": "tobacco", "fascia": "#1d1d1b", "letters": "#e2001a", "pois": 11 }, "odido": { "name": "Odido", "word": "Odido", "wikidata": "Q28406140", "names": ["Odido"], "template": "telecom", "fascia": "#45484c", "letters": "#ffffff", "pois": 11 }, "de-pizzabakkers": { "name": "De Pizzabakkers", "word": "De Pizzabakkers", "wikidata": "Q124218622", "names": ["De Pizzabakkers", "De Pizzabakkers To Go"], "template": "restaurant", "fascia": "#5d5a55", "letters": "#ffffff", "pois": 11 }, "bbrood": { "name": "BBrood", "word": "BBrood", "names": ["BBrood", "BBrood!", "Bbrood"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#cc5a39", "pois": 11 }, "alexanderhoeve": { "name": "Alexanderhoeve", "word": "Alexanderhoeve", "wikidata": "Q136252218", "names": ["Alexanderhoeve"], "template": "cheese", "fascia": "#2f4f38", "letters": "#ffffff", "pois": 11 }, "burger-king": { "name": "Burger King", "word": "Burger King", "wikidata": "Q177054", "names": ["Burger King"], "template": "fastFood", "fascia": "#4a4e54", "letters": "#ffffff", "pois": 10 }, "geldmaat": { "name": "Geldmaat", "word": "Geldmaat", "wikidata": "Q74051230", "names": ["Geldmaat"], "template": "exchange", "fascia": "#ffd200", "letters": "#f0c020", "pois": 10 }, "hans-anders": { "name": "Hans Anders", "word": "Hans Anders", "wikidata": "Q1884976", "names": ["Hans Anders"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 10 }, "ekoplaza": { "name": "Ekoplaza", "word": "Ekoplaza", "wikidata": "Q47017915", "names": ["Ekoplaza"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 10 }, "jamin": { "name": "Jamin", "word": "Jamin", "wikidata": "Q2291848", "names": ["Jamin"], "template": "nuts", "fascia": "#ffffff", "letters": "#f02080", "pois": 10 }, "hunkemoller": { "name": "Hunkem\xF6ller", "word": "Hunkem\xF6ller", "wikidata": "Q2604175", "names": ["Hunkem\xF6ller"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#000000", "goods": "lingerie", "pois": 10 }, "praxis": { "name": "Praxis", "word": "Praxis", "wikidata": "Q2741995", "names": ["Praxis"], "template": "variety", "fascia": "#3a3e42", "letters": "#f4c818", "pois": 9 }, "spar-city": { "name": "SPAR city", "word": "SPAR city", "wikidata": "Q124630664", "names": ["SPAR city"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e00030", "pois": 9 }, "kfc": { "name": "KFC", "word": "KFC", "wikidata": "Q524757", "names": ["KFC"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#201020", "pois": 9 }, "specsavers": { "name": "Specsavers", "word": "Specsavers", "wikidata": "Q2000610", "names": ["Specsavers"], "template": "optician", "fascia": "#18995d", "letters": "#ffffff", "pois": 9 }, "pizza-beppe": { "name": "Pizza Beppe", "word": "Pizza Beppe", "wikidata": "Q138975625", "names": ["Pizza Beppe"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 9 }, "nelson-schoenen": { "name": "Nelson Schoenen", "word": "Nelson Schoenen", "wikidata": "Q114905305", "names": ["Nelson Schoenen", "Nelson"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 9 }, "aldi": { "name": "ALDI", "word": "ALDI", "wikidata": "Q41171373", "names": ["ALDI"], "template": "supermarket", "fascia": "#00005f", "letters": "#1d6fb8", "pois": 8 }, "joe-and-the-juice": { "name": "Joe & The Juice", "word": "Joe & The Juice", "wikidata": "Q26221514", "names": ["Joe & The Juice"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "vanharen": { "name": "vanHaren", "word": "vanHaren", "wikidata": "Q62390668", "names": ["vanHaren"], "template": "shoes", "fascia": "#ffffff", "letters": "#ffa915", "pois": 8 }, "gwk-travelex": { "name": "GWK Travelex", "word": "GWK Travelex", "wikidata": "Q2337964", "names": ["GWK Travelex", "GWK travelex"], "template": "exchange", "fascia": "#ffffff", "letters": "#103090", "pois": 8 }, "h-and-m": { "name": "H&M", "word": "H&M", "wikidata": "Q188326", "names": ["H&M"], "template": "clothes", "fascia": "#ffffff", "letters": "#c00010", "pois": 8 }, "eye-wish": { "name": "Eye Wish", "word": "Eye Wish", "wikidata": "Q62391641", "names": ["Eye Wish"], "template": "optician", "fascia": "#1d1d1b", "letters": "#f0d000", "pois": 8 }, "grapedistrict": { "name": "Grapedistrict", "word": "Grapedistrict", "wikidata": "Q140023063", "names": ["Grapedistrict"], "template": "liquor", "fascia": "#56636b", "letters": "#f4d428", "frame": "#46525a", "pois": 8 }, "wakuli": { "name": "Wakuli", "word": "Wakuli", "names": ["Wakuli"], "template": "cafe", "fascia": "#f5e938", "letters": "#0062ff", "pois": 8 }, "sissy-boy": { "name": "Sissy-Boy", "word": "Sissy-Boy", "wikidata": "Q17125357", "names": ["Sissy-Boy"], "template": "clothes", "fascia": "#ffffff", "letters": "#201020", "pois": 8 }, "kpn": { "name": "KPN", "word": "KPN", "wikidata": "Q338633", "names": ["KPN"], "template": "telecom", "fascia": "#ffffff", "letters": "#00b140", "pois": 8 }, "service-apotheek": { "name": "Service Apotheek", "word": "Service Apotheek", "wikidata": "Q124129179", "names": ["Service Apotheek"], "template": "apotheek", "fascia": "#fcfeff", "letters": "#002050", "pois": 8 }, "pauw": { "name": "Pauw", "word": "Pauw", "wikidata": "Q140812029", "names": ["Pauw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 8 }, "de-lekkere-dingen-bakker": { "name": "De Lekkere Dingen Bakker", "word": "De Lekkere Dingen Bakker", "wikidata": "Q136440521", "names": ["De Lekkere Dingen Bakker"], "template": "bakery", "fascia": "#ffffff", "letters": "#b00030", "pois": 8 }, "the-breakfast-club": { "name": "The Breakfast Club", "word": "The Breakfast Club", "wikidata": "Q138774027", "names": ["The Breakfast Club"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 7 }, "gamma": { "name": "Gamma", "word": "Gamma", "wikidata": "Q2294120", "names": ["Gamma"], "template": "variety", "fascia": "#003878", "letters": "#ffffff", "pois": 7 }, "pets-place": { "name": "Pets Place", "word": "Pets Place", "wikidata": "Q116951772", "names": ["Pets Place"], "template": "variety", "fascia": "#e2001a", "letters": "#ffffff", "pois": 7 }, "loetje": { "name": "Loetje", "word": "Loetje", "wikidata": "Q60729740", "names": ["Loetje"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "frame": "#80564a", "awning": "#6a605a", "pois": 7 }, "jysk": { "name": "JYSK", "word": "JYSK", "wikidata": "Q138913", "names": ["JYSK"], "template": "variety", "fascia": "#034694", "letters": "#ffffff", "pois": 7 }, "bloem": { "name": "Bloem", "word": "Bloem", "wikidata": "Q130461714", "names": ["Bloem", "BLOEM!"], "template": "florist", "fascia": "#ffffff", "letters": "#000000", "pois": 7 }, "vitaminstore": { "name": "Vitaminstore", "word": "Vitaminstore", "wikidata": "Q123535847", "names": ["Vitaminstore"], "template": "chemist", "fascia": "#ffffff", "letters": "#204050", "pois": 7 }, "salsa-shop": { "name": "Salsa Shop", "word": "Salsa Shop", "names": ["Salsa Shop", "Salsa shop"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e03020", "pois": 7 }, "cafecito": { "name": "Cafecito", "word": "Cafecito", "names": ["Cafecito"], "template": "cafe", "fascia": "#5a645a", "letters": "#ffffff", "pois": 7 }, "the-bulldog": { "name": "The Bulldog", "word": "The Bulldog", "wikidata": "Q2466162", "names": ["The Bulldog"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#f4ab37", "pois": 7 }, "vodafone": { "name": "Vodafone", "word": "Vodafone", "wikidata": "Q122141", "names": ["Vodafone"], "template": "telecom", "fascia": "#ffffff", "letters": "#e01020", "pois": 7 }, "xenos": { "name": "Xenos", "word": "Xenos", "wikidata": "Q16547960", "names": ["Xenos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00060", "pois": 7 }, "simon-levelt": { "name": "Simon L\xE9velt", "word": "Simon L\xE9velt", "wikidata": "Q2220070", "names": ["Simon L\xE9velt"], "template": "cafe", "fascia": "#ffffff", "letters": "#203030", "pois": 7 }, "ici-paris-xl": { "name": "ICI PARIS XL", "word": "ICI PARIS XL", "wikidata": "Q769749", "names": ["ICI PARIS XL"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#e00080", "pois": 7 }, "trekpleister": { "name": "Trekpleister", "word": "Trekpleister", "wikidata": "Q2551576", "names": ["Trekpleister"], "template": "chemist", "fascia": "#ffffff", "letters": "#3070b0", "pois": 7 }, "dunkin": { "name": "Dunkin'", "word": "Dunkin'", "wikidata": "Q847743", "names": ["Dunkin'"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#ff671f", "pois": 6 }, "c-and-a": { "name": "C&A", "word": "C&A", "wikidata": "Q701338", "names": ["C&A"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "beter-bed": { "name": "Beter Bed", "word": "Beter Bed", "wikidata": "Q831076", "names": ["Beter Bed"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "leen-bakker": { "name": "Leen Bakker", "word": "Leen Bakker", "wikidata": "Q3333662", "names": ["Leen Bakker"], "template": "variety", "fascia": "#d0007e", "letters": "#ffffff", "pois": 6 }, "america-today": { "name": "America Today", "word": "America Today", "wikidata": "Q97011125", "names": ["America Today"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "ekoplaza-foodmarqt": { "name": "Ekoplaza Foodmarqt", "word": "Ekoplaza Foodmarqt", "wikidata": "Q140024015", "names": ["Ekoplaza Foodmarqt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 6 }, "beter-horen": { "name": "Beter Horen", "word": "Beter Horen", "wikidata": "Q98282942", "names": ["Beter Horen"], "template": "optician", "fascia": "#ffffff", "letters": "#c00030", "pois": 6 }, "ace-and-tate": { "name": "Ace & Tate", "word": "Ace & Tate", "wikidata": "Q110516413", "names": ["Ace & Tate", "Ace & tate"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "hizi-hair": { "name": "Hizi Hair", "word": "Hizi Hair", "wikidata": "Q122903761", "names": ["Hizi Hair"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "taco-mundo": { "name": "Taco Mundo", "word": "Taco Mundo", "wikidata": "Q108923671", "names": ["Taco Mundo"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e01020", "pois": 6 }, "kwalitaria": { "name": "Kwalitaria", "word": "Kwalitaria", "wikidata": "Q108923597", "names": ["Kwalitaria"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d01000", "pois": 6 }, "we-are-labels": { "name": "We Are Labels", "word": "We Are Labels", "names": ["We Are Labels"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "manfield": { "name": "Manfield", "word": "Manfield", "wikidata": "Q58328872", "names": ["Manfield"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "intertoys": { "name": "Intertoys", "word": "Intertoys", "wikidata": "Q1891407", "names": ["Intertoys"], "template": "variety", "fascia": "#4a5553", "letters": "#000000", "pois": 6 }, "henri-willig": { "name": "Henri Willig", "word": "Henri Willig", "names": ["Henri Willig"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "da": { "name": "DA", "word": "DA", "wikidata": "Q4899756", "names": ["DA"], "template": "chemist", "fascia": "#ffffff", "letters": "#e00070", "pois": 6 }, "grandoptical": { "name": "GrandOptical", "word": "GrandOptical", "wikidata": "Q3113677", "names": ["GrandOptical"], "template": "optician", "fascia": "#ffffff", "letters": "#100010", "pois": 6 }, "wibra": { "name": "Wibra", "word": "Wibra", "wikidata": "Q943405", "names": ["Wibra"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#f0e000", "pois": 6 }, "spar-express": { "name": "SPAR express", "word": "SPAR express", "wikidata": "Q12321004", "names": ["SPAR express"], "template": "supermarket", "fascia": "#fbf4f4", "letters": "#e00010", "pois": 6 }, "odin": { "name": "Odin", "word": "Odin", "wikidata": "Q114839627", "names": ["Odin"], "template": "supermarket", "fascia": "#ffffff", "letters": "#c00040", "pois": 6 }, "wok-to-walk": { "name": "Wok to Walk", "word": "Wok to Walk", "wikidata": "Q4020634", "names": ["Wok to Walk"], "template": "fastFood", "fascia": "#ffffff", "letters": "#f04010", "pois": 5 }, "dekamarkt": { "name": "DekaMarkt", "word": "DekaMarkt", "wikidata": "Q2489350", "names": ["DekaMarkt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e01010", "pois": 5 }, "blokker": { "name": "Blokker", "word": "Blokker", "wikidata": "Q33903645", "names": ["Blokker"], "template": "variety", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 5 }, "plus": { "name": "PLUS", "word": "PLUS", "wikidata": "Q1978981", "names": ["PLUS"], "template": "supermarket", "fascia": "#ffffff", "letters": "#70b010", "pois": 5 }, "keurslager": { "name": "Keurslager", "word": "Keurslager", "wikidata": "Q114637402", "names": ["Keurslager"], "template": "butcher", "fascia": "#0d0759", "letters": "#000050", "pois": 5 }, "leonidas": { "name": "Leonidas", "word": "Leonidas", "wikidata": "Q80335", "names": ["Leonidas"], "template": "nuts", "fascia": "#6a4625", "letters": "#000000", "pois": 5 }, "burgerbar": { "name": "Burgerbar", "word": "Burgerbar", "names": ["Burgerbar"], "template": "steakhouse", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "kwantum": { "name": "Kwantum", "word": "Kwantum", "wikidata": "Q2262591", "names": ["Kwantum"], "template": "variety", "fascia": "#e86418", "letters": "#ffffff", "pois": 5 }, "coco": { "name": "COCO", "word": "COCO", "wikidata": "Q65084369", "names": ["COCO", "CoCo", "Coco"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "mediamarkt": { "name": "MediaMarkt", "word": "MediaMarkt", "wikidata": "Q2381223", "names": ["MediaMarkt"], "template": "telecom", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "smullers": { "name": "Smullers", "word": "Smullers", "wikidata": "Q92552501", "names": ["Smullers"], "template": "fastFood", "fascia": "#ffffff", "letters": "#a0c0e0", "pois": 5 }, "poke-perfect": { "name": "Pok\xE9 Perfect", "word": "Pok\xE9 Perfect", "names": ["Pok\xE9 Perfect"], "template": "eatery", "fascia": "#ffffff", "letters": "#80c0a0", "pois": 5 }, "normal": { "name": "Normal", "word": "Normal", "wikidata": "Q19562429", "names": ["Normal"], "template": "chemist", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "simon-meijssen": { "name": "Simon Meijssen", "word": "Simon Meijssen", "names": ["Simon Meijssen"], "template": "bakery", "fascia": "#1f4b31", "letters": "#d2ab55", "frame": "#b5792c", "awning": "#6b4636", "pois": 5 }, "the-seafood-bar": { "name": "The Seafood Bar", "word": "The Seafood Bar", "names": ["The Seafood Bar"], "template": "eatery", "fascia": "#ffffff", "letters": "#605040", "pois": 5 }, "used-products": { "name": "Used Products", "word": "Used Products", "wikidata": "Q110806922", "names": ["Used Products"], "template": "variety", "fascia": "#ffffff", "letters": "#f06030", "pois": 5 }, "sushito": { "name": "Sushito", "word": "Sushito", "names": ["Sushito"], "template": "japanese", "fascia": "#ffffff", "letters": "#305020", "pois": 5 }, "dille-and-kamille": { "name": "Dille & Kamille", "word": "Dille & Kamille", "wikidata": "Q65154379", "names": ["Dille & Kamille"], "template": "variety", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "episode": { "name": "Episode", "word": "Episode", "names": ["Episode"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "swarovski": { "name": "Swarovski", "word": "Swarovski", "wikidata": "Q611115", "names": ["Swarovski"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "le-pain-quotidien": { "name": "Le Pain Quotidien", "word": "Le Pain Quotidien", "wikidata": "Q2046903", "names": ["Le Pain Quotidien"], "template": "cafe", "fascia": "#fdfcf9", "letters": "#000000", "pois": 5 }, "jd-sports": { "name": "JD Sports", "word": "JD Sports", "wikidata": "Q6108019", "names": ["JD Sports"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "dolce-and-gelato": { "name": "Dolce & Gelato", "word": "Dolce & Gelato", "names": ["Dolce & Gelato"], "template": "gelato", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "toolstation": { "name": "Toolstation", "word": "Toolstation", "wikidata": "Q7824103", "names": ["Toolstation"], "template": "variety", "fascia": "#6ea2ce", "letters": "#2060a0", "pois": 5 }, "kik": { "name": "KiK", "word": "KiK", "wikidata": "Q883965", "names": ["KiK"], "template": "clothes", "fascia": "#f5a3a8", "letters": "#e00010", "pois": 5 }, "keuken-kampioen": { "name": "Keuken Kampioen", "word": "Keuken Kampioen", "wikidata": "Q122903882", "names": ["Keuken Kampioen"], "template": "variety", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "rataplan": { "name": "RataPlan", "word": "RataPlan", "wikidata": "Q100890251", "names": ["RataPlan"], "template": "variety", "fascia": "#ffffff", "letters": "#104020", "pois": 5 }, "amazing-oriental": { "name": "Amazing Oriental", "word": "Amazing Oriental", "wikidata": "Q56683003", "names": ["Amazing Oriental"], "template": "supermarket", "fascia": "#5eb52b", "letters": "#ffffff", "pois": 4 }, "uniqlo": { "name": "Uniqlo", "word": "Uniqlo", "wikidata": "Q26070", "names": ["Uniqlo"], "template": "clothes", "fascia": "#ffffff", "letters": "#e00010", "pois": 4 }, "maoz": { "name": "Maoz", "word": "Maoz", "names": ["Maoz"], "template": "takeaway", "fascia": "#ffffff", "letters": "#308040", "pois": 4 }, "wagamama": { "name": "Wagamama", "word": "Wagamama", "wikidata": "Q503715", "names": ["Wagamama"], "template": "restaurant", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "dirck-iii": { "name": "Dirck III", "word": "Dirck III", "wikidata": "Q109188079", "names": ["Dirck III"], "template": "liquor", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "zara": { "name": "Zara", "word": "Zara", "wikidata": "Q147662", "names": ["Zara"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-sting": { "name": "The Sting", "word": "The Sting", "wikidata": "Q2518794", "names": ["The Sting"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "timberland": { "name": "Timberland", "word": "Timberland", "wikidata": "Q1539185", "names": ["Timberland"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "goods": "outdoor", "pois": 4 }, "mango": { "name": "Mango", "word": "Mango", "wikidata": "Q136503", "names": ["Mango"], "template": "clothes", "fascia": "#ececec", "letters": "#101010", "pois": 4 }, "guess": { "name": "Guess", "word": "Guess", "wikidata": "Q2470307", "names": ["Guess"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "goudwisselkantoor": { "name": "Goudwisselkantoor", "word": "Goudwisselkantoor", "wikidata": "Q123943113", "names": ["Goudwisselkantoor"], "template": "exchange", "fascia": "#ffffff", "letters": "#a09060", "pois": 4 }, "kinki": { "name": "Kinki", "word": "Kinki", "names": ["Kinki"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f00000", "pois": 4 }, "vlaamsch-broodhuys": { "name": "Vlaamsch Broodhuys", "word": "Vlaamsch Broodhuys", "names": ["Vlaamsch Broodhuys"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "multivlaai": { "name": "MultiVlaai", "word": "MultiVlaai", "wikidata": "Q5439846", "names": ["MultiVlaai"], "template": "bakery", "fascia": "#ffffff", "letters": "#f08000", "pois": 4 }, "vlaamsch-broodhuis": { "name": "Vlaamsch Broodhuis", "word": "Vlaamsch Broodhuis", "names": ["Vlaamsch Broodhuis"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "hugo-boss": { "name": "Hugo Boss", "word": "Hugo Boss", "wikidata": "Q491627", "names": ["Hugo Boss"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "printerette": { "name": "Printerette", "word": "Printerette", "names": ["Printerette"], "template": "copyShop", "fascia": "#ffffff", "letters": "#002050", "pois": 4 }, "foot-locker": { "name": "Foot Locker", "word": "Foot Locker", "wikidata": "Q63335", "names": ["Foot Locker"], "template": "shoes", "fascia": "#ffffff", "letters": "#e02030", "pois": 4 }, "cheese-and-more": { "name": "Cheese & More", "word": "Cheese & More", "names": ["Cheese & More"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "tk-maxx": { "name": "TK Maxx", "word": "TK Maxx", "wikidata": "Q23823668", "names": ["TK Maxx"], "template": "variety", "fascia": "#ffffff", "letters": "#e01020", "pois": 4 }, "q-and-q": { "name": "Q&Q", "word": "Q&Q", "names": ["Q&Q"], "template": "souvenir", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "wok-to-go": { "name": "Wok To Go", "word": "Wok To Go", "wikidata": "Q125169083", "names": ["Wok To Go"], "template": "fastFood", "fascia": "#ffffff", "letters": "#202020", "pois": 4 }, "zuivelhoeve": { "name": "Zuivelhoeve", "word": "Zuivelhoeve", "wikidata": "Q106581549", "names": ["Zuivelhoeve", "Zuivelhoeve by Kaashuis Tromp"], "template": "cheese", "fascia": "#ffffff", "letters": "#001050", "pois": 4 }, "birkenstock": { "name": "Birkenstock", "word": "Birkenstock", "wikidata": "Q648458", "names": ["Birkenstock"], "template": "shoes", "fascia": "#ffffff", "letters": "#003080", "pois": 4 }, "siebel": { "name": "Siebel", "word": "Siebel", "wikidata": "Q15910342", "names": ["Siebel"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "amsterdam-cheese-company": { "name": "Amsterdam Cheese Company", "word": "Amsterdam Cheese Company", "names": ["Amsterdam Cheese Company", "Amsterdam cheese company"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#d8cfa0", "pois": 4 }, "kiko-milano": { "name": "KIKO Milano", "word": "KIKO Milano", "wikidata": "Q3812045", "names": ["KIKO Milano", "KIKO MILANO", "Kiko Milano"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "yoyo": { "name": "YOYO!", "word": "YOYO!", "wikidata": "Q136231871", "names": ["YOYO!"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "we": { "name": "WE", "word": "WE", "wikidata": "Q1987861", "names": ["WE"], "template": "clothes", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "30ml": { "name": "30ML", "word": "30ML", "wikidata": "Q140987197", "names": ["30ML"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "samsonite": { "name": "Samsonite", "word": "Samsonite", "wikidata": "Q1203426", "names": ["Samsonite"], "template": "clothes", "fascia": "#ffffff", "letters": "#303080", "goods": "luggage", "pois": 4 }, "the-color": { "name": "The Color", "word": "The Color", "names": ["The Color"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#100000", "pois": 4 }, "keukenconcurrent": { "name": "KeukenConcurrent", "word": "KeukenConcurrent", "wikidata": "Q130608048", "names": ["KeukenConcurrent"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "pontmeyer": { "name": "PontMeyer", "word": "PontMeyer", "wikidata": "Q96291283", "names": ["PontMeyer"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "anne-and-max": { "name": "Anne&Max", "word": "Anne&Max", "wikidata": "Q123420280", "names": ["Anne&Max"], "template": "cafe", "fascia": "#2b2724", "letters": "#1d1d1b", "pois": 4 }, "bouwmaat": { "name": "Bouwmaat", "word": "Bouwmaat", "wikidata": "Q126917506", "names": ["Bouwmaat"], "template": "variety", "fascia": "#ffffff", "letters": "#0050d0", "pois": 4 }, "papa-john-s": { "name": "Papa John's", "word": "Papa John's", "wikidata": "Q2759586", "names": ["Papa John's"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d02020", "pois": 4 }, "lucardi": { "name": "Lucardi", "word": "Lucardi", "wikidata": "Q13774940", "names": ["Lucardi"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#500070", "pois": 4 }, "intertoys-xl": { "name": "Intertoys XL", "word": "Intertoys XL", "wikidata": "Q136805683", "names": ["Intertoys XL"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "technische-unie": { "name": "Technische Unie", "word": "Technische Unie", "wikidata": "Q27768229", "names": ["Technische Unie"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "brainwash": { "name": "BrainWash", "word": "BrainWash", "wikidata": "Q114905133", "names": ["BrainWash"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f05000", "pois": 4 }, "de-stadsfiets": { "name": "De Stadsfiets", "word": "De Stadsfiets", "names": ["De Stadsfiets"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "massimo-gelato": { "name": "Massimo Gelato", "word": "Massimo Gelato", "names": ["Massimo Gelato"], "template": "gelato", "fascia": "#faf9ef", "letters": "#507040", "pois": 4 }, "cafe-bonjour": { "name": "Caf\xE9 Bonjour", "word": "Caf\xE9 Bonjour", "wikidata": "Q110278299", "names": ["Caf\xE9 Bonjour"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "decathlon": { "name": "Decathlon", "word": "Decathlon", "wikidata": "Q509349", "names": ["Decathlon"], "template": "clothes", "fascia": "#ffffff", "letters": "#202020", "goods": "sports", "pois": 4 }, "hermes": { "name": "Herm\xE8s", "word": "Herm\xE8s", "wikidata": "Q843887", "names": ["Herm\xE8s"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-doner-company": { "name": "The D\xF6ner Company", "word": "The D\xF6ner Company", "wikidata": "Q108923682", "names": ["The D\xF6ner Company"], "template": "doner", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "kinki-kappers": { "name": "Kinki Kappers", "word": "Kinki Kappers", "wikidata": "Q124152910", "names": ["Kinki Kappers"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "cotton-club": { "name": "Cotton Club", "word": "Cotton Club", "wikidata": "Q124460958", "names": ["Cotton Club"], "template": "clothes", "fascia": "#fcfcfc", "letters": "#706060", "pois": 3 }, "kwekkeboom": { "name": "Kwekkeboom", "word": "Kwekkeboom", "names": ["Kwekkeboom"], "template": "bakery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "screaming-beans": { "name": "Screaming Beans", "word": "Screaming Beans", "names": ["Screaming Beans", "Screaming beans"], "template": "coffeeBar", "fascia": "#ffffff", "letters": "#202020", "pois": 3 }, "gollem": { "name": "Gollem", "word": "Gollem", "names": ["Gollem"], "template": "brownBar", "fascia": "#ffffff", "letters": "#101010", "pois": 3 }, "hulleman": { "name": "Hulleman", "word": "Hulleman", "names": ["Hulleman"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "burgermeester": { "name": "Burgermeester", "word": "Burgermeester", "names": ["Burgermeester"], "template": "steakhouse", "fascia": "#ffffff", "letters": "#b00000", "pois": 3 }, "g-star-raw": { "name": "G-Star Raw", "word": "G-Star Raw", "wikidata": "Q1484081", "names": ["G-Star Raw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "the-body-shop": { "name": "The Body Shop", "word": "The Body Shop", "wikidata": "Q837851", "names": ["The Body Shop"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#005040", "pois": 3 }, "julia-s": { "name": "Julia's", "word": "Julia's", "wikidata": "Q123421877", "names": ["Julia's"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bake-my-day": { "name": "Bake my Day", "word": "Bake my Day", "names": ["Bake my Day"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "menspire": { "name": "Menspire", "word": "Menspire", "names": ["Menspire"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "levi-s": { "name": "Levi's", "word": "Levi's", "wikidata": "Q127962", "names": ["Levi's"], "template": "clothes", "fascia": "#ffffff", "letters": "#c01030", "pois": 3 }, "nespresso": { "name": "Nespresso", "word": "Nespresso", "wikidata": "Q301301", "names": ["Nespresso"], "template": "cafe", "fascia": "#111111", "letters": "#ffffff", "pois": 3 }, "bever": { "name": "Bever", "word": "Bever", "wikidata": "Q123596881", "names": ["Bever"], "template": "clothes", "fascia": "#ffffff", "letters": "#204040", "goods": "sports", "pois": 3 }, "flying-tiger-copenhagen": { "name": "Flying Tiger Copenhagen", "word": "Flying Tiger Copenhagen", "wikidata": "Q2786319", "names": ["Flying Tiger Copenhagen"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "bagelboy": { "name": "Bagelboy", "word": "Bagelboy", "names": ["Bagelboy", "BagelBoy"], "template": "takeaway", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kadinsky": { "name": "Kadinsky", "word": "Kadinsky", "names": ["Kadinsky"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "old-amsterdam-cheese-store": { "name": "Old Amsterdam Cheese Store", "word": "Old Amsterdam Cheese Store", "names": ["Old Amsterdam Cheese Store"], "template": "cheese", "fascia": "#1f1c1a", "letters": "#ffffff", "pois": 3 }, "kaldi": { "name": "Kaldi", "word": "Kaldi", "wikidata": "Q136352595", "names": ["Kaldi"], "template": "cafe", "fascia": "#ffffff", "letters": "#705030", "pois": 3 }, "the-lebanese-sajeria": { "name": "The Lebanese Sajeria", "word": "The Lebanese Sajeria", "names": ["The Lebanese Sajeria"], "template": "eatery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "lush": { "name": "Lush", "word": "Lush", "wikidata": "Q1585448", "names": ["Lush"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#00a040", "pois": 3 }, "la-panetteria": { "name": "La Panetteria", "word": "La Panetteria", "names": ["La Panetteria"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "mac-cosmetics": { "name": "MAC Cosmetics", "word": "MAC Cosmetics", "wikidata": "Q2624442", "names": ["MAC Cosmetics"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#100000", "pois": 3 }, "kiehl-s": { "name": "Kiehl's", "word": "Kiehl's", "wikidata": "Q3196447", "names": ["Kiehl's"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pandora": { "name": "Pandora", "word": "Pandora", "wikidata": "Q2241604", "names": ["Pandora"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kvik": { "name": "Kvik", "word": "Kvik", "wikidata": "Q12323219", "names": ["Kvik"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "coco-and-sebas": { "name": "Coco & Sebas", "word": "Coco & Sebas", "wikidata": "Q137915921", "names": ["Coco & Sebas"], "template": "nuts", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-bakkerszonen": { "name": "De Bakkerszonen", "word": "De Bakkerszonen", "names": ["De Bakkerszonen"], "template": "bakery", "fascia": "#111111", "letters": "#a06020", "pois": 3 }, "mr-sushi": { "name": "Mr. Sushi", "word": "Mr. Sushi", "names": ["Mr. Sushi"], "template": "japanese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "johnny-s-burger-company": { "name": "Johnny's Burger Company", "word": "Johnny's Burger Company", "wikidata": "Q108920805", "names": ["Johnny's Burger Company"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e02020", "pois": 3 }, "maxi-zoo": { "name": "Maxi Zoo", "word": "Maxi Zoo", "wikidata": "Q108403242", "names": ["Maxi Zoo"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pieter-bas": { "name": "Pieter Bas", "word": "Pieter Bas", "names": ["Pieter Bas"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "eazie": { "name": "Eazie", "word": "Eazie", "wikidata": "Q123412939", "names": ["Eazie"], "template": "fastFood", "fascia": "#ffffff", "letters": "#301020", "pois": 3 }, "norah": { "name": "Norah", "word": "Norah", "wikidata": "Q136475857", "names": ["Norah"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "makker": { "name": "Makker", "word": "Makker", "wikidata": "Q137169736", "names": ["Makker"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "shell-select": { "name": "Shell Select", "word": "Shell Select", "wikidata": "Q124359752", "names": ["Shell Select"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "schoonenberg": { "name": "Schoonenberg", "word": "Schoonenberg", "wikidata": "Q109186345", "names": ["Schoonenberg"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "praxis-city": { "name": "Praxis City", "word": "Praxis City", "wikidata": "Q124871026", "names": ["Praxis City"], "template": "variety", "fascia": "#363437", "letters": "#ffd500", "pois": 3 }, "claudia-strater": { "name": "Claudia Str\xE4ter", "word": "Claudia Str\xE4ter", "wikidata": "Q52903369", "names": ["Claudia Str\xE4ter"], "template": "clothes", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 3 }, "thephonelab": { "name": "ThePhoneLab", "word": "ThePhoneLab", "names": ["ThePhoneLab"], "template": "phone", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "cut-throat": { "name": "Cut Throat", "word": "Cut Throat", "names": ["Cut Throat", "Cut throat"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-japanner": { "name": "De Japanner", "word": "De Japanner", "names": ["De Japanner"], "template": "eatery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pipoos": { "name": "pipoos", "word": "pipoos", "wikidata": "Q106581278", "names": ["pipoos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00000", "pois": 3 }, "karwei": { "name": "Karwei", "word": "Karwei", "wikidata": "Q2097480", "names": ["Karwei"], "template": "variety", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "halal-fried-chicken": { "name": "Halal Fried Chicken", "word": "Halal Fried Chicken", "wikidata": "Q108133913", "names": ["Halal Fried Chicken"], "template": "fastFood", "fascia": "#6b2330", "letters": "#ffffff", "pois": 3 }, "victoria-s-secret": { "name": "Victoria's Secret", "word": "Victoria's Secret", "wikidata": "Q332477", "names": ["Victoria's Secret"], "template": "clothes", "fascia": "#ffffff", "letters": "#303030", "pois": 3 }, "burberry": { "name": "Burberry", "word": "Burberry", "wikidata": "Q390107", "names": ["Burberry"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "doppio-espresso": { "name": "Doppio Espresso", "word": "Doppio Espresso", "wikidata": "Q108927102", "names": ["Doppio Espresso"], "template": "cafe", "fascia": "#3a2a22", "letters": "#ffffff", "pois": 3 }, "bakkerij-kara-firin": { "name": "Bakkerij Kara Firin", "word": "Bakkerij Kara Firin", "names": ["Bakkerij Kara Firin"], "template": "turkishBakery", "fascia": "#2b1c14", "letters": "#ffffff", "pois": 3 }, "fiets-and-service": { "name": "Fiets & Service", "word": "Fiets & Service", "wikidata": "Q134972535", "names": ["Fiets & Service"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "sanistunter": { "name": "Sanistunter", "word": "Sanistunter", "wikidata": "Q131799590", "names": ["Sanistunter"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "abn-amro": { "name": "ABN AMRO", "word": "ABN AMRO", "names": ["ABN AMRO"], "template": "office", "fascia": "#ffffff", "letters": "#004040", "pois": 3 }, "asn-bank": { "name": "ASN Bank", "word": "ASN Bank", "names": ["ASN Bank"], "template": "office", "fascia": "#ffffff", "letters": "#505050", "pois": 3 }, "autotaalglas": { "name": "Autotaalglas", "word": "Autotaalglas", "names": ["Autotaalglas"], "template": "garage", "fascia": "#123a6b", "letters": "#ffffff", "pois": 3 }, "basic-fit": { "name": "Basic-Fit", "word": "Basic-Fit", "names": ["Basic-Fit", "Basic Fit"], "template": "fitness", "fascia": "#ffffff", "letters": "#e06000", "pois": 3 }, "bershka": { "name": "Bershka", "word": "Bershka", "names": ["Bershka"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "calzedonia": { "name": "Calzedonia", "word": "Calzedonia", "names": ["Calzedonia"], "template": "lingerie", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "cannibale-royale": { "name": "Cannibale Royale", "word": "Cannibale Royale", "names": ["Cannibale Royale", "Cannibale Royale du Nord", "Cannibale Royale Lange Niezel"], "template": "eatery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "carglass": { "name": "Carglass", "word": "Carglass", "names": ["Carglass"], "template": "garage", "fascia": "#ffffff", "letters": "#d02010", "pois": 3 }, "chatime": { "name": "Chatime", "word": "Chatime", "names": ["Chatime"], "template": "coffeeBar", "fascia": "#4a2f7a", "letters": "#ffffff", "pois": 3 }, "coolblue": { "name": "Coolblue", "word": "Coolblue", "names": ["Coolblue"], "template": "appliance", "fascia": "#ffffff", "letters": "#f06000", "pois": 3 }, "cos": { "name": "COS", "word": "COS", "names": ["COS"], "template": "boutique", "fascia": "#ffffff", "letters": "#101010", "pois": 3 }, "d-reizen": { "name": "D-reizen", "word": "D-reizen", "names": ["D-reizen", "D Reizen"], "template": "travelAgency", "fascia": "#ff7a00", "letters": "#ffffff", "pois": 3 }, "diesel": { "name": "Diesel", "word": "Diesel", "names": ["Diesel"], "template": "boutique", "fascia": "#d5001c", "letters": "#ffffff", "pois": 3 }, "ecco": { "name": "ECCO", "word": "ECCO", "names": ["ECCO"], "template": "shoeShop", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "gauchos": { "name": "Gauchos", "word": "Gauchos", "names": ["Gauchos"], "template": "steakhouse", "fascia": "#ffffff", "letters": "#909090", "pois": 3 }, "kwik-fit": { "name": "Kwik Fit", "word": "Kwik Fit", "names": ["Kwik Fit", "KwikFit"], "template": "garage", "fascia": "#ffffff", "letters": "#004080", "pois": 3 }, "livera": { "name": "Livera", "word": "Livera", "names": ["Livera"], "template": "lingerie", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "ms-mode": { "name": "MS Mode", "word": "MS Mode", "names": ["MS Mode"], "template": "boutique", "fascia": "#ffffff", "letters": "#202010", "pois": 3 }, "plts": { "name": "PLTS", "word": "PLTS", "names": ["PLTS"], "template": "fitness", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pull-and-bear": { "name": "Pull & Bear", "word": "Pull & Bear", "names": ["Pull & Bear"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "rabobank": { "name": "Rabobank", "word": "Rabobank", "names": ["Rabobank"], "template": "office", "fascia": "#ffffff", "letters": "#203090", "pois": 3 }, "saint-jean": { "name": "Saint-Jean", "word": "Saint-Jean", "names": ["Saint-Jean", "Saint Jean"], "template": "bakery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "shurgard": { "name": "Shurgard", "word": "Shurgard", "names": ["Shurgard", "Shurgard Self Storage"], "template": "office", "fascia": "#cf0a2c", "letters": "#ffffff", "pois": 3 }, "sportcity": { "name": "SportCity", "word": "SportCity", "names": ["SportCity"], "template": "fitness", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "stradivarius": { "name": "Stradivarius", "word": "Stradivarius", "names": ["Stradivarius"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "sundays": { "name": "Sunday's", "word": "Sunday's", "names": ["Sunday's"], "template": "beautySalon", "fascia": "#ffffff", "letters": "#0050a0", "pois": 3 }, "swapfiets": { "name": "Swapfiets", "word": "Swapfiets", "names": ["Swapfiets"], "template": "bike", "fascia": "#ffffff", "letters": "#00a0e0", "pois": 3 }, "takumi": { "name": "Takumi", "word": "Takumi", "names": ["Takumi", "Takumi Ramen"], "template": "japanese", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "tommy-hilfiger": { "name": "Tommy Hilfiger", "word": "Tommy Hilfiger", "names": ["Tommy Hilfiger"], "template": "boutique", "fascia": "#ffffff", "letters": "#001040", "pois": 3 }, "tours-and-tickets": { "name": "Tours & Tickets", "word": "Tours & Tickets", "names": ["Tours & Tickets"], "template": "travelAgency", "fascia": "#ffffff", "letters": "#f03030", "pois": 3 }, "tui": { "name": "TUI", "word": "TUI", "names": ["TUI"], "template": "travelAgency", "fascia": "#ffffff", "letters": "#d00010", "pois": 3 }, "urban-outfitters": { "name": "Urban Outfitters", "word": "Urban Outfitters", "names": ["Urban Outfitters"], "template": "boutique", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "warmteservice": { "name": "Warmteservice", "word": "Warmteservice", "names": ["Warmteservice"], "template": "hardware", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 } };
 
   // src/canalRecall/retailChains.ts
   var RETAIL_CHAINS = RETAIL_CHAINS_GEN;
@@ -10861,6 +11140,7 @@
   var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
   function hudWithholdsRouteName(input2) {
     if (input2.promptName) return true;
+    if (input2.teaches) return false;
     if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
     if (!input2.roadName || input2.roadName === input2.currentName) return false;
     return !input2.revealed && !input2.learned;
@@ -10886,6 +11166,25 @@
     if (a.length !== b.length) return false;
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return false;
     return true;
+  }
+
+  // src/canalRecall/game/cardSpoilers.ts
+  function cardWithheldNames(game2) {
+    const names = [
+      game2.quizPromptName || "",
+      game2.quizCandidateName || "",
+      silentPassName(game2._silentPass),
+      ...withheldNames(game2)
+    ].filter(Boolean);
+    return [...new Set(names)];
+  }
+  function silentPassName(state) {
+    const name = state?.name;
+    return typeof name === "string" ? name : "";
+  }
+  function textSpoils(text, names) {
+    if (!text) return false;
+    return names.some((name) => mapLabelSpoils(text, text, name));
   }
 
   // src/canalRecall/hudCopy.ts
@@ -11297,9 +11596,9 @@
         break;
       }
     }
-    const sentence = (end > 0 ? trimmed.slice(0, end) : trimmed).trim();
-    if (sentence.length <= maxChars) return sentence;
-    const window2 = sentence.slice(0, maxChars);
+    const sentence2 = (end > 0 ? trimmed.slice(0, end) : trimmed).trim();
+    if (sentence2.length <= maxChars) return sentence2;
+    const window2 = sentence2.slice(0, maxChars);
     let boundary = -1;
     for (const match of window2.matchAll(/[.!?](?=\s|$)/g)) {
       if (isSentenceEnd(match.index)) boundary = match.index + 1;
@@ -12080,7 +12379,9 @@
     rimLine: "rgba(31,28,23,0.28)",
     rider: "#1f1c17",
     /** Free Ride's unopened places: the HUD copper (hudTheme daylight accent). */
-    place: "#b4682c"
+    place: "#b4682c",
+    /** Over everything outside a lit area. */
+    areaShade: "rgba(31,28,23,0.45)"
   };
   var CLASS_WIDTH = [3.4, 3, 2.5, 1.9, 1.1, 1.1];
   var CLASS_ORDER2 = [5, 4, 3, 2, 1, 0];
@@ -12424,6 +12725,21 @@
         ctx.lineWidth = 4;
         ctx.stroke();
       }
+      if (view.area) {
+        const o = radarOffset([view.area.at[0] - view.at[0], view.area.at[1] - view.at[1]], view.rotation, scale);
+        const ringPx = view.area.radiusM * scale;
+        ctx.beginPath();
+        ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+        ctx.moveTo(cx + o[0] + ringPx, cy + o[1]);
+        ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
+        ctx.fillStyle = RADAR_COLORS.areaShade;
+        ctx.fill("evenodd");
+        ctx.beginPath();
+        ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
+        ctx.strokeStyle = RADAR_COLORS.place;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
       if (view.places?.length) {
         const ringR = diameter < 120 ? 3 : 3.5;
         for (const place of view.places) {
@@ -12538,7 +12854,7 @@
     const text = String(raw || "").trim();
     if (!text) return "";
     const key = `kind.${camel(text)}`;
-    return key in CATALOGS.en ? t(key) : text.toUpperCase();
+    return key in CATALOGS.en ? t(key) : text.charAt(0).toUpperCase() + text.slice(1);
   }
 
   // src/canalRecall/game/footerFit.ts
@@ -12662,131 +12978,104 @@
     }
   }
 
+  // src/canalRecall/game/mapMarker.ts
+  var TAG_HEIGHT = 30;
+  var PAD = 11;
+  var GAP2 = 6;
+  var MARGIN = 12;
+  function tagBox(tag, textWidth) {
+    const w = Math.min(tag.maxWidth, Math.ceil(textWidth) + PAD * 2);
+    return { x: Math.max(MARGIN, Math.min(tag.within - w - MARGIN, tag.x - w / 2)), y: tag.y - TAG_HEIGHT / 2, w, h: TAG_HEIGHT };
+  }
+  function drawMapTag(ctx, tag) {
+    const lead = tag.lead ? `500 13px ${hudSurface.fontUi}` : "", main = `600 14px ${hudSurface.fontUi}`;
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = lead || main;
+    const leadWidth = tag.lead ? ctx.measureText(tag.lead).width + GAP2 : 0;
+    ctx.font = main;
+    const box = tagBox(tag, leadWidth + ctx.measureText(tag.text).width);
+    if (tag.anchor) {
+      ctx.strokeStyle = hudSurface.cardSolid;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(tag.anchor.x, box.y + box.h);
+      ctx.lineTo(tag.anchor.x, tag.anchor.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(tag.anchor.x, tag.anchor.y, tag.strong ? 6 : 4, 0, Math.PI * 2);
+      ctx.fillStyle = tag.strong ? hudSurface.accent : hudSurface.ink;
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.shadowColor = hudSurface.shadow;
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = hudSurface.cardSolid;
+    ctx.beginPath();
+    ctx.roundRect(box.x, box.y, box.w, box.h, 6);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    if (tag.strong) {
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = hudSurface.accent;
+      ctx.stroke();
+    }
+    const middle = box.y + box.h / 2 + 0.5;
+    if (tag.lead) {
+      ctx.font = lead;
+      ctx.fillStyle = hudSurface.inkMuted;
+      ctx.fillText(tag.lead, box.x + PAD, middle);
+    }
+    ctx.font = main;
+    ctx.fillStyle = hudSurface.ink;
+    ctx.fillText(tag.text, box.x + PAD + leadWidth, middle, box.w - PAD * 2 - leadWidth);
+    ctx.restore();
+    return box;
+  }
+
+  // src/canalRecall/game/rideHud.ts
+  var NEEDLE_STEP = 4;
+  function needleDegrees(screenAngle) {
+    if (screenAngle == null || !Number.isFinite(screenAngle)) return null;
+    const deg = Math.round((screenAngle * 180 / Math.PI + 90) / NEEDLE_STEP) * NEEDLE_STEP;
+    return (deg % 360 + 360) % 360;
+  }
+  function rideHudModel(input2) {
+    const notes = [];
+    if (input2.rule) notes.push({ id: "rule", text: input2.rule });
+    if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
+    if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
+    const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: input2.neighborhood || void 0, reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
+    return { compact: input2.compact, stacked: input2.stacked, ...input2.lead && here && !here.hidden ? { lead: input2.lead } : {}, here, notes, goal: input2.goal };
+  }
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
+  function measureRideCards(canvas, canvasW, canvasH) {
+    const root = typeof document === "undefined" ? null : document.querySelector(".ride-hud");
+    const box = canvas?.getBoundingClientRect();
+    if (!root || !box?.width || !box.height) return null;
+    const sx = canvasW / box.width, sy = canvasH / box.height;
+    const rectOf = (selector) => {
+      const r = root.querySelector(selector)?.getBoundingClientRect();
+      return r?.width && r.height ? { x: (r.left - box.left) * sx, y: (r.top - box.top) * sy, width: r.width * sx, height: r.height * sy } : null;
+    };
+    const here = rectOf(".ride-here");
+    const goal = rectOf(".ride-goal");
+    return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r) => !!r) };
+  }
+
   // src/canalRecall/game/pauseCard.ts
-  var PAUSE_DESKTOP = {
-    padX: 32,
-    padTop: 22,
-    padBottom: 20,
-    maxCardW: 520,
-    minInnerW: 240,
-    titleSize: 30,
-    subtitleSize: 13,
-    statsSize: 12,
-    keyGap: 22,
-    rowGap: 6
-  };
-  var PAUSE_PHONE = {
-    padX: 18,
-    padTop: 18,
-    padBottom: 16,
-    maxCardW: 360,
-    minInnerW: 260,
-    titleSize: 26,
-    subtitleSize: 13,
-    statsSize: 12,
-    buttonH: 44,
-    rowGap: 8,
-    buttonPadX: 24
-  };
-  var EDGE = 12;
-  var ELLIPSIS2 = "\u2026";
-  function pauseFonts(fonts, compact) {
-    const spec = compact ? PAUSE_PHONE : PAUSE_DESKTOP;
-    return {
-      title: `800 ${spec.titleSize}px ${fonts.plaque}`,
-      subtitle: `500 ${spec.subtitleSize}px ${fonts.ui}`,
-      stats: `500 ${spec.statsSize}px ${fonts.ui}`,
-      button: "700 14px system-ui, sans-serif"
-    };
-  }
-  function fitLine(measure, text, font, maxW) {
-    if (!text || measure(text, font) <= maxW) return text;
-    let cut = text;
-    while (cut.length > 1) {
-      const space = cut.lastIndexOf(" ", cut.length - 2);
-      cut = space > 0 && measure(cut.slice(0, space) + ELLIPSIS2, font) <= maxW ? cut.slice(0, space) : cut.slice(0, -1);
-      if (measure(cut.trimEnd() + ELLIPSIS2, font) <= maxW) return cut.trimEnd() + ELLIPSIS2;
-    }
-    return ELLIPSIS2;
-  }
-  function pauseCardLayout(measure, strings, viewport, fonts) {
-    const compact = viewport.compact;
-    const spec = compact ? PAUSE_PHONE : PAUSE_DESKTOP;
-    const font = pauseFonts(fonts, compact);
-    const maxCardW = Math.max(160, Math.min(spec.maxCardW, viewport.width - EDGE * 2));
-    const maxInner = maxCardW - spec.padX * 2;
-    let actionRows;
-    let rowH;
-    if (compact) {
-      rowH = PAUSE_PHONE.buttonH;
-      actionRows = strings.actions.map((action, index2) => ({
-        indices: [index2],
-        w: Math.min(maxInner, measure(action.caption, font.button) + PAUSE_PHONE.buttonPadX * 2)
-      }));
-    } else {
-      rowH = KEYCAP_ROW_H;
-      const widths = strings.actions.map((action) => keycapActionWidth(measure, action, fonts.mono));
-      actionRows = wrapKeycapRows(widths, maxInner, PAUSE_DESKTOP.keyGap).map((indices) => ({
-        indices,
-        w: indices.reduce((sum, i) => sum + widths[i], 0) + (indices.length - 1) * PAUSE_DESKTOP.keyGap
-      }));
-    }
-    const titleText = fitLine(measure, strings.title, font.title, maxInner);
-    const statsText = fitLine(measure, strings.stats, font.stats, maxInner);
-    const subtitleText = fitLine(measure, strings.subtitle, font.subtitle, maxInner);
-    const titleW = measure(titleText, font.title);
-    const statsW = statsText ? measure(statsText, font.stats) : 0;
-    const subtitleW = subtitleText ? measure(subtitleText, font.subtitle) : 0;
-    const innerW = Math.min(maxInner, Math.max(spec.minInnerW, titleW, statsW, subtitleW, ...actionRows.map((row) => row.w)));
-    const cardW = Math.ceil(innerW + spec.padX * 2);
-    let y = spec.padTop;
-    const titleBaseline = y + Math.round(spec.titleSize * 0.8);
-    y += spec.titleSize;
-    let subtitleBaseline = 0;
-    if (subtitleText) {
-      y += 6;
-      subtitleBaseline = y + Math.round(spec.subtitleSize * 0.85);
-      y += spec.subtitleSize + 3;
-    }
-    y += compact ? 14 : 16;
-    const actionsTop = y;
-    y += actionRows.length * rowH + Math.max(0, actionRows.length - 1) * spec.rowGap;
-    let statsBaseline = 0;
-    if (statsText) {
-      y += compact ? 12 : 14;
-      statsBaseline = y + Math.round(spec.statsSize * 0.85);
-      y += spec.statsSize + 3;
-    }
-    y += spec.padBottom;
-    const cardH = Math.round(y);
-    const cardX = Math.round((viewport.width - cardW) / 2);
-    const cardY = Math.round((viewport.height - cardH) / 2);
-    const cx = cardX + cardW / 2;
-    const line = (text, f, width, baseline) => ({ text, font: f, x: cx, baseline: cardY + baseline, width });
-    const rows = actionRows.map((row, r) => {
-      const w = compact ? innerW : row.w;
-      const x = cx - w / 2;
-      const top = cardY + actionsTop + r * (rowH + spec.rowGap);
-      let ax = x;
-      const items = row.indices.map((index2) => {
-        const iw = compact ? w : keycapActionWidth(measure, strings.actions[index2], fonts.mono);
-        const item = { index: index2, x: ax, w: iw };
-        ax += iw + (compact ? 0 : PAUSE_DESKTOP.keyGap);
-        return item;
-      });
-      return { x, top, w, h: rowH, items };
-    });
-    return {
-      compact,
-      card: { x: cardX, y: cardY, w: cardW, h: cardH },
-      inner: { left: cardX + spec.padX, right: cardX + cardW - spec.padX },
-      cx,
-      title: line(titleText, font.title, titleW, titleBaseline),
-      subtitle: subtitleText ? line(subtitleText, font.subtitle, subtitleW, subtitleBaseline) : null,
-      rows,
-      stats: statsText ? line(statsText, font.stats, statsW, statsBaseline) : null
-    };
-  }
   function formatPauseTime(seconds) {
     const s = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
     const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
@@ -12796,58 +13085,6 @@
   function pauseStatsText(t2, ride) {
     const vars = { time: formatPauseTime(ride.timeS), km: formatRideDistance(ride.km, { routed: true }).replace(/ km$/, "") };
     return !ride.freeRide && ride.attempts > 0 ? t2("ride.pauseSummary", { ...vars, correct: ride.correct, attempts: ride.attempts }) : t2("ride.pauseStats", vars);
-  }
-  function drawPauseCard(ctx, layout, actions, paint) {
-    paint.paper(layout.card);
-    ctx.textAlign = "center";
-    ctx.fillStyle = paint.ink;
-    ctx.font = layout.title.font;
-    ctx.fillText(layout.title.text, layout.cx, layout.title.baseline);
-    if (layout.subtitle) {
-      ctx.fillStyle = paint.muted;
-      ctx.font = layout.subtitle.font;
-      ctx.fillText(layout.subtitle.text, layout.cx, layout.subtitle.baseline);
-    }
-    const bounds = [];
-    for (const row of layout.rows) {
-      for (const item of row.items) {
-        const action = actions[item.index];
-        const done = paint.doneId === action.id;
-        if (layout.compact) {
-          const primary = action.id === "resume";
-          const box = { x: item.x, y: row.top, w: item.w, h: row.h };
-          ctx.fillStyle = primary ? paint.copper : "rgba(31,28,23,.05)";
-          paint.roundRect(ctx, box.x, box.y, box.w, box.h, 12);
-          ctx.fill();
-          if (!primary) {
-            ctx.strokeStyle = paint.rule;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-          ctx.textAlign = "center";
-          ctx.fillStyle = primary ? "#1f1c17" : done ? paint.good : paint.ink;
-          ctx.font = "700 14px system-ui, sans-serif";
-          ctx.fillText(action.caption, box.x + box.w / 2, box.y + 28);
-          bounds.push({ ...box, id: action.id });
-        } else {
-          ctx.textAlign = "left";
-          const drawn = drawKeycapAction(ctx, paint.roundRect, { x: item.x, top: row.top }, action, {
-            ink: paint.ink,
-            muted: paint.muted,
-            fontMono: paint.fontMono,
-            captionColour: done ? paint.good : void 0
-          }, paint.mouse);
-          bounds.push({ ...drawn.bounds, id: action.id });
-        }
-      }
-    }
-    if (layout.stats) {
-      ctx.textAlign = "center";
-      ctx.fillStyle = paint.muted;
-      ctx.font = layout.stats.font;
-      ctx.fillText(layout.stats.text, layout.cx, layout.stats.baseline);
-    }
-    return bounds;
   }
 
   // src/canalRecall/game/presentationRuntime.ts
@@ -12859,6 +13096,7 @@
       return steepLineCapFromQuery("");
     }
   })() }).cap;
+  var RIDE_DOCK_M = 40;
   var INK2 = "#1f1c17";
   var MUTED2 = "#5f584d";
   var BODY2 = "#2e2a23";
@@ -13176,21 +13414,15 @@
       ctx.arc(here.x, here.y, 7, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      const tag = "YOU";
-      ctx.font = `800 12px ${surface.fontPlaque}`;
-      const tagWidth = ctx.measureText(tag).width + 16;
-      const tagRect = { x: Math.round(here.x - tagWidth / 2), y: Math.round(here.y - 38), width: tagWidth, height: 20 };
-      this.hud.paperCard(ctx, tagRect, { solid: true, radius: 6 });
-      ctx.fillStyle = surface.ink;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(tag, here.x, tagRect.y + 11);
+      drawMapTag(ctx, { x: here.x, y: here.y - 32, text: t("ride.you"), maxWidth: 120, within: CANVAS_W });
       const layout = this._hudRects();
       const hintY = layout.dpad ? layout.dpad.cy : CANVAS_H - 28;
-      const hint2 = layout.mode === "compact" ? "tap to start riding" : "press any key to start";
-      ctx.font = `600 12px ${surface.fontUi}`;
+      const hint2 = t(layout.mode === "compact" ? "ride.tapToStart" : "ride.keyToStart");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `500 14px ${surface.fontUi}`;
       const hintWidth = ctx.measureText(hint2).width + 24;
-      this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 12, width: hintWidth, height: 24 }, { radius: 9 });
+      this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 16, width: hintWidth, height: 32 }, { radius: 6 });
       ctx.fillStyle = surface.inkMuted;
       ctx.fillText(hint2, CANVAS_W / 2, hintY + 1);
       ctx.restore();
@@ -13364,9 +13596,7 @@
           const { x, y } = this._eventPoint(event);
           const hit = (bounds) => x >= bounds.x && x <= bounds.x + bounds.w && y >= bounds.y && y <= bounds.y + bounds.h;
           const finish = this.state === GameState.FINISHED && this._finishButtonBounds?.find(hit);
-          const pause = this.state === GameState.PAUSED && this._pauseButtonBounds?.find(hit);
           if (finish) this._runFinishTap(finish.id);
-          else if (pause && this._runPauseAction) this._runPauseAction(pause.id);
           else if (this._recenterBtnBounds && hit(this._recenterBtnBounds)) this._recenterCamera();
           else if (this._landmarkCloseBounds && hit(this._landmarkCloseBounds)) this._clearLandmarkNotice();
           else if (this._landmarkActionBounds && hit(this._landmarkActionBounds)) this._noticeLandmark();
@@ -13377,10 +13607,10 @@
         dragging = false;
       });
     }
-    /** The arrival or pause card action under a canvas point (logical units, as `_eventPoint` returns), or null. */
+    /** The canvas arrival card's action under a canvas point (logical units, as `_eventPoint` returns), or null. */
     _overCardAction(point) {
       if (!point) return null;
-      const bounds = this.state === GameState.FINISHED ? this._finishButtonBounds : this.state === GameState.PAUSED ? this._pauseButtonBounds : null;
+      const bounds = this.state === GameState.FINISHED ? this._finishButtonBounds : null;
       const hit = bounds?.find((b) => point.x >= b.x && point.x <= b.x + b.w && point.y >= b.y && point.y <= b.y + b.h);
       return hit ? hit.id : null;
     }
@@ -13399,8 +13629,8 @@
       const panel = document.getElementById("landmark-panel");
       const landmarkPanelOpen = !!panel && getComputedStyle(panel).display !== "none";
       return {
-        // A silent pass has no card; only its name is withheld.
-        quizOpen: !!this.quizPromptName && !this._silentPass,
+        // A silent pass has no card; only its name is withheld. A junction call has no card either, but it is a question.
+        quizOpen: !!this.quizPromptName && !this._silentPass || !!this._junctionAsked(),
         feedbackVisible: !!this.quizFeedback,
         promptVisible,
         utilityOpen: !!this._utilityOpen || landmarkPanelOpen
@@ -13447,7 +13677,7 @@
     _destinationLabel() {
       if (isReviewStop(this.routeTo) && !this.routeTo.name) return REVIEW_STOP_LABEL;
       const name = placeName(this.routeTo?.name || "");
-      const asking = this.quizPromptName || "";
+      const asking = this.quizPromptName || this._junctionAsked();
       const key = `${name}|${asking}`;
       if (this._destinationLabelKey !== key) {
         this._destinationLabelKey = key;
@@ -13465,44 +13695,69 @@
       this._viewportKey = key;
       if (typeof this._resize === "function") this._resize();
     }
+    _placeNameCache;
+    /** A pier, dock or neighbourhood as the ride may say it now: named, unless the name gives a question away (the stop
+     *  "Buiksloterweg" while the Buiksloterweg is asked, 2026-12-22). `fallback` is the plain word for it. */
+    _placeNameNow(name, fallback) {
+      const names = cardWithheldNames(this);
+      if (!name || !names.length) return name;
+      const key = names.join("\0");
+      if (this._placeNameCache?.key !== key) this._placeNameCache = { key, spoils: /* @__PURE__ */ new Map() };
+      const known = this._placeNameCache.spoils;
+      if (!known.has(name)) known.set(name, textSpoils(name, names));
+      return known.get(name) ? fallback : name;
+    }
     /**
      * The aboard notice: departure pier and allowed destination(s). On a phone it
      * sits below the plaque and minimap; on desktop between the top cards.
      */
     _renderFerryNotice(player, showMiniMap) {
+      this._ferryNoticeBottom = 0;
       if (this.freeRide) return;
       const handoverNotice = !player.ferryOrigin ? handoverNoticeState(player.ferryHandover) : null;
       if (!player.ferryOrigin && !handoverNotice) return;
       const ctx = this.ctx;
       const layout = this._hudRects();
-      const top = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : 72;
+      const top = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : this.camera.detached ? 118 : rideHudOn() ? 16 : 72;
       let title;
-      let destination;
+      let line;
       let alpha = 1;
       if (handoverNotice) {
-        title = handoverNotice.title;
-        destination = handoverNotice.subtitle;
+        title = this._placeNameNow(handoverNotice.title, t("ferry.docked"));
+        line = handoverNotice.subtitle;
         alpha = handoverNotice.alpha;
       } else {
         const origin = player.ferryOrigin;
         const isCanalBoat = player.ferryVessel === "boat";
-        title = isCanalBoat ? `Canalboat from ${origin.name}` : `Ferry from ${origin.name}`;
+        title = t(isCanalBoat ? "ferry.boatFrom" : "ferry.ferryFrom", { name: this._placeNameNow(origin.name, t("ferry.pier")) });
         const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-        destination = near ? `${near.name} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike` : isCanalBoat ? "Steer to any canal dock or ferry pier to return to your bike" : `Dock at ${player.ferryDestinations || "the connected terminal"} or any ferry pier`;
+        line = near ? t("ferry.steerIn", { name: this._placeNameNow(near.name, t("ferry.pier")), metres: Math.max(1, Math.round(near.distance / PIXELS_PER_METER)) }) : isCanalBoat ? t("ferry.anyDock") : t("ferry.dockAt", { name: this._placeNameNow(player.ferryDestinations || t("ferry.otherSide"), t("ferry.otherSide")) });
       }
+      const surface = window.CanalRecallUi.hudSurface;
+      const titleFont = `700 18px ${surface.fontPlaque}`, lineFont = `500 14px ${surface.fontUi}`;
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.font = "600 15px sans-serif";
-      const width = Math.min(CANVAS_W - 24, Math.max(ctx.measureText(title).width, ctx.measureText(destination).width) + 28);
-      ctx.fillStyle = "#f3ecdd";
-      ctx.fillRect((CANVAS_W - width) / 2, top, width, 50);
-      ctx.fillStyle = "#243a47";
-      ctx.textAlign = "center";
-      ctx.fillText(title, CANVAS_W / 2, top + 20, width - 16);
-      ctx.font = "13px sans-serif";
-      ctx.fillText(destination, CANVAS_W / 2, top + 39, width - 16);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = titleFont;
+      const titleWidth = ctx.measureText(title).width;
+      ctx.font = lineFont;
+      const room = CANVAS_W - 24 - 28;
+      const lines = wrapText(ctx, line, Math.min(room, 420), 2);
+      const width = Math.min(room, Math.max(titleWidth, ...lines.map((text) => ctx.measureText(text).width))) + 28;
+      const height = 38 + lines.length * 19;
+      const x = Math.round((CANVAS_W - width) / 2);
+      this.hud.paperCard(ctx, { x, y: top, width, height }, { solid: true, radius: 10 });
+      this._ferryNoticeBottom = top + height;
+      ctx.fillStyle = surface.ink;
+      ctx.font = titleFont;
+      ctx.fillText(title, x + 14, top + 25, width - 28);
+      ctx.font = lineFont;
+      ctx.fillStyle = surface.inkMuted;
+      lines.forEach((text, i) => ctx.fillText(text, x + 14, top + 45 + i * 19, width - 28));
       ctx.restore();
     }
+    _ferryNoticeBottom;
     /**
      * Horizon & shoreline docking beacons:
      * - Aboard a ferry or canalboat (both routed and Free Ride): clear shoreline
@@ -13518,7 +13773,7 @@
       if (!piers.length) return;
       const layout = this._hudRects();
       const hudBottom = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 14 : 78;
-      const topMargin = player.ferryOrigin && !this.freeRide ? hudBottom + 60 : hudBottom + 12;
+      const topMargin = Math.max(hudBottom, this._ferryNoticeBottom || 0) + 12;
       const viewport = {
         width: CANVAS_W,
         height: CANVAS_H,
@@ -13537,86 +13792,37 @@
         return;
       } else if (isCar(this.travelMode)) {
         beacons = bikeDockBeacons(player, piers, project, viewport);
+        if (rideHudOn() && !this.freeRide) beacons = this._delivery ? [] : beacons.filter((b) => b.distanceM <= RIDE_DOCK_M);
       } else {
         return;
       }
       if (!beacons.length && !edgeHint) return;
       const formatDist = (m) => m >= 1e3 ? `${(m / 1e3).toFixed(1)} km` : `${m} m`;
-      const drawPill = (x, y, w, h, r) => {
-        const ctx2 = this.ctx;
-        ctx2.beginPath();
-        ctx2.roundRect(x, y, w, h, r);
-      };
-      const ctx = this.ctx;
-      ctx.save();
       for (const b of beacons) {
-        const strong = b.primary || b.close;
         const isBoard = b.action === "board-boat";
-        const icon = isBoard ? "\u26F5" : "\u{1F6B2}";
-        const label = `${icon} ${b.name} \xB7 ${formatDist(b.distanceM)}`;
-        ctx.font = strong ? "700 13px sans-serif" : "600 12px sans-serif";
-        const textW = ctx.measureText(label).width;
-        const padX = 11;
-        const pillW = Math.min(240, textW + padX * 2);
-        const pillH = strong ? 26 : 24;
-        const pillX = Math.max(12, Math.min(CANVAS_W - pillW - 12, b.anchorX - pillW / 2));
-        const pillY = b.badgeY - pillH / 2;
-        const fill2 = isBoard ? b.close ? "#185b73" : "rgba(24, 72, 92, 0.90)" : strong ? "#1d4f60" : "rgba(243, 236, 221, 0.94)";
-        const border = isBoard ? "#f3ecdd" : strong ? "#f3ecdd" : "#243a47";
-        const textColor = isBoard || strong ? "#fffaf0" : "#1d3240";
-        ctx.strokeStyle = strong || isBoard ? "rgba(255, 250, 240, 0.92)" : "rgba(36, 58, 71, 0.72)";
-        ctx.lineWidth = strong ? 2.5 : 1.75;
-        ctx.beginPath();
-        ctx.moveTo(b.anchorX, pillY + pillH);
-        ctx.lineTo(b.anchorX, b.anchorY);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(b.anchorX, b.anchorY, b.close ? 6 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = fill2;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = border;
-        ctx.stroke();
-        ctx.shadowColor = "rgba(12, 24, 34, 0.28)";
-        ctx.shadowBlur = 6;
-        ctx.shadowOffsetY = 2;
-        drawPill(pillX, pillY, pillW, pillH, pillH / 2);
-        ctx.fillStyle = fill2;
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.lineWidth = strong ? 2 : 1.25;
-        ctx.strokeStyle = border;
-        ctx.stroke();
-        ctx.fillStyle = textColor;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+        drawMapTag(this.ctx, {
+          x: b.anchorX,
+          y: b.badgeY,
+          anchor: { x: b.anchorX, y: b.anchorY },
+          strong: b.primary || b.close,
+          lead: isBoard ? t("ferry.boat") : t("ferry.bike"),
+          text: `${this._placeNameNow(b.name, isBoard ? t("ferry.boatDock") : t("ferry.pier"))}  \xB7  ${formatDist(b.distanceM)}`,
+          maxWidth: 260,
+          within: CANVAS_W
+        });
       }
       if (edgeHint) {
-        const arrow = edgeHint.side === "left" ? "\u25C0 " : " \u25B6";
-        const core = `\u{1F6B2} ${edgeHint.name} \xB7 ${formatDist(edgeHint.distanceM)}`;
-        const label = edgeHint.side === "left" ? `${arrow}${core}` : `${core}${arrow}`;
-        ctx.font = "700 13px sans-serif";
-        const pillW = Math.min(250, ctx.measureText(label).width + 22);
-        const pillH = 28;
-        const pillX = edgeHint.side === "left" ? 14 : CANVAS_W - pillW - 14;
-        const pillY = Math.max(topMargin + 12, Math.min(CANVAS_H * 0.42, CANVAS_H - 120));
-        ctx.shadowColor = "rgba(12, 24, 34, 0.32)";
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 2;
-        drawPill(pillX, pillY, pillW, pillH, pillH / 2);
-        ctx.fillStyle = "#1d4f60";
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#f3ecdd";
-        ctx.stroke();
-        ctx.fillStyle = "#fffaf0";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+        const left = edgeHint.side === "left";
+        const name = `${this._placeNameNow(edgeHint.name, t("ferry.pier"))}  \xB7  ${formatDist(edgeHint.distanceM)}`;
+        drawMapTag(this.ctx, {
+          x: left ? 0 : CANVAS_W,
+          y: Math.max(topMargin + 26, Math.min(CANVAS_H * 0.42, CANVAS_H - 120)),
+          text: left ? `\u2190  ${name}` : `${name}  \u2192`,
+          strong: true,
+          maxWidth: 260,
+          within: CANVAS_W
+        });
       }
-      ctx.restore();
     }
     /**
      * Chase view: look up at a tall highlighted landmark ahead (game/landmarkSightline.ts, ride review J3). Desktop
@@ -13655,8 +13861,10 @@
       if (this._revealDissolve) this._drawRevealDissolve(this.ctx);
     }
     _renderFrame() {
-      if (this.state !== GameState.FINISHED && this._arrivalKey && this._delivery?.phase !== "ticket") this._clearArrivalCard();
+      if (this.state !== GameState.FINISHED && this._arrivalKey) this._clearArrivalCard();
       if (this._delivery) this._deliveryTick();
+      if (this.state !== GameState.RACING && this.state !== GameState.PAUSED || this._intro) this._clearRideHud();
+      if (this.state !== GameState.PAUSED) this._clearPauseCard();
       this._syncViewportSize();
       const ctx = this.ctx;
       const backingScale = this.viewport?.backingScale || 1;
@@ -13753,7 +13961,7 @@
         this.vectorMap.setPlayerTransit(player, this.osmLoader, pitched && byTransit, underground, transitZoomScale(this.camera.zoom));
       }
       const free = !!this.freeRide;
-      this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this.routeOptions.line);
+      this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
       const reveal = this.quizPromptName ? null : this._answerReveal;
       const litName = this.quizPromptName || reveal?.name || "";
       const litSegment = this.quizPromptName ? this.quizPromptSegmentIndex : reveal?.segmentIndex ?? -1;
@@ -13767,7 +13975,7 @@
           this.learnedNames,
           litName,
           litSegment,
-          this.routeOptions.line ? this._liveRoutePath || this.routePath : null,
+          this._routeLineShown() ? this._liveRoutePath || this.routePath : null,
           !doorHidden
         );
       }
@@ -13777,6 +13985,7 @@
       }
       if (!free && !doorHidden) this.renderer.drawTrack(this.camera, this.track);
       if (this._delivery) this._renderDeliveryCornerSigns();
+      this._renderJunctionSigns();
       if (boatMode && !draped) {
         this.renderer.drawQuestionFeature(
           this.camera,
@@ -13812,7 +14021,7 @@
         vehicleBox = glyphBox(at.x, at.y, (Math.max(p.length || 30, p.width || 12) / 2 * 1.35 + 3) * (this.camera.zoom || 1));
       }
       this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
-      this.track.startTagGone = !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
+      this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
       const asked = this.quizPromptName || this.quizCandidateName || "";
       const withheld = withheldNames(this);
       const shownText = (text) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), text);
@@ -13896,7 +14105,8 @@
           revealed: !!roadName && this.revealedNames.has(roadName),
           learned: !!roadName && this.learnedNames.has(roadName),
           // A bridge deck prints under its official spelling once it may show.
-          shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : ""
+          shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : "",
+          teaches: !!roadName && !!this._showsNameUnasked?.(roadName)
         });
         visibleRouteName = plaque.routeName;
         routeAnswerHidden = plaque.answerHidden;
@@ -13912,12 +14122,32 @@
       ) : null;
       const destinationLabel = this._destinationLabel();
       const distanceToFinish = this._hudDistanceToFinishPx();
-      const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
       const merged = this._hudRects().destinationInRecall;
-      this.hud.drawPlaque(ctx, {
-        routeName: visibleRouteName,
-        neighborhood: this.currentNeighborhood,
-        answerHidden: routeAnswerHidden,
+      const called = this._junctionAsked();
+      const calledName = called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : "";
+      const signName = !called ? visibleRouteName : rideHudOn() ? calledName : t("ride.call.plaque", { name: calledName });
+      const signHidden = !called && routeAnswerHidden;
+      const signRevealed = !!this._signReveal && !routeAnswerHidden && (this._signReveal.name === (called || roadName) || !called && this._signReveal.name === visibleRouteName);
+      const neighborhood = called ? "" : this.currentNeighborhood;
+      const teachTally = free ? null : this._teachTally?.() ?? null;
+      if (rideHudOn() || this._delivery) {
+        this._syncRideHud({
+          routeName: signName,
+          answerHidden: signHidden,
+          signRevealed,
+          neighborhood,
+          tally: called ? "" : teachTally,
+          lead: called ? t("ride.call.tally") : "",
+          feedback: free ? "" : feedback,
+          restrictionNote,
+          finishAngle,
+          destinationLabel,
+          distanceToFinish
+        });
+      } else this.hud.drawPlaque(ctx, {
+        routeName: signName,
+        neighborhood,
+        answerHidden: signHidden,
         correct: this.quizCorrect,
         attempts: this.quizAttempts,
         points: this.quizPoints,
@@ -13926,28 +14156,26 @@
         trip: this.hud.tripText(player.speed, this._playerDistancePx()),
         feedback: free ? "" : feedback,
         restrictionNote,
-        tally: free ? this._freeRideTally() : null,
+        tally: free ? this._freeRideTally() : teachTally,
         // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
-        signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName) ? performance.now() - this._signReveal.at : null,
+        signRevealMs: signRevealed ? performance.now() - this._signReveal.at : null,
         destination: merged && !free ? {
           // "to your destination" says nothing; only a real name earns room.
           name: destinationLabel && destinationLabel !== "your destination" ? destinationLabel : "",
           distancePx: distanceToFinish,
-          distanceText: deliveryText,
           arrowAngle: finishAngle
         } : null
       });
-      if (!merged && !free) {
+      if (!merged && !free && !this._delivery && !rideHudOn()) {
         this.hud.drawDestination(
           ctx,
           destinationLabel,
           distanceToFinish,
-          deliveryText ? null : this._routeLearningPlan?.expectedNovelty ?? null,
-          finishAngle,
-          deliveryText
+          this._routeLearningPlan?.expectedNovelty ?? null,
+          finishAngle
         );
       }
-      this.hud.drawCompass(ctx, this.camera);
+      if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
       if (showMiniMap) this._renderMinimap();
       this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
       if (free) {
@@ -13978,6 +14206,62 @@
       }
       if (this.state === GameState.PAUSED) this._renderPaused();
       if (this.state === GameState.FINISHED) this._renderFinish();
+    }
+    _rideCards;
+    _rideHudKey;
+    _rideMeasureAt;
+    /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
+    _syncRideHud(view) {
+      const store = this._overlay?.store;
+      if (!store?.setRide) return;
+      const compact = this.viewport.mode === "compact";
+      const free = !!this.freeRide;
+      const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
+      const goal = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
+        kind: "ride",
+        label: stop ? t("hud.rideToDue") : t("hud.rideTo"),
+        sign: stop ? { name: "", hidden: true } : { name: view.destinationLabel },
+        distance: this.hud._destinationDistance?.(view.distanceToFinish) ?? "",
+        needleDeg: needleDegrees(view.finishAngle),
+        line: stop ? t("hud.rideToDueLine") : void 0
+      };
+      const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  \xB7  ${t("hud.streakCompact", { streak: this.quizStreak })}` : "";
+      const model = rideHudModel({
+        compact,
+        stacked: this._hudRects().destinationInRecall,
+        street: view.routeName,
+        hidden: view.answerHidden,
+        neighborhood: this._placeNameNow(view.neighborhood || "", ""),
+        lead: view.lead,
+        reveal: view.signRevealed,
+        // On a ride that teaches, the streets met; it has nothing to say before the first one.
+        score: free || this._delivery ? null : view.tally !== null ? view.tally : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
+        attempts: view.tally !== null ? 1 : this.quizAttempts,
+        rule: view.restrictionNote,
+        // The start's "Ride toward X" repeats the goal card beside it; a delivery says it all on its ticket.
+        // While the question card is up it says the result itself.
+        feedback: this._delivery || this._prompt?.style.display === "flex" ? "" : this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? "" : view.feedback,
+        goal
+      });
+      const key = JSON.stringify(model);
+      if (key !== this._rideHudKey) {
+        this._rideHudKey = key;
+        store.setRide(model);
+        this._rideMeasureAt = 0;
+      }
+      const now = performance.now();
+      if (now >= (this._rideMeasureAt ?? 0)) {
+        this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
+        this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+      }
+      for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
+    }
+    _clearRideHud() {
+      this._syncNotice(null);
+      if (!this._rideHudKey) return;
+      this._rideHudKey = "";
+      this._rideCards = null;
+      this._overlay?.store.setRide?.(null);
     }
     /** Whether the touch hint strip is drawn over the d-pad. Parked at the
      *  start of a street-follow ride it stays up: it is the only thing saying a
@@ -14031,7 +14315,8 @@
         minimapVisible,
         minimapShape: this._radarAvailable() ? "radar" : "city",
         zoomVisible: this._zoomBadgeTimer > 0,
-        controlsVisible: !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION
+        controlsVisible: !rideHudOn() && !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION,
+        rideCards: this._rideCards ? { here: this._rideCards.here, goal: this._rideCards.goal } : void 0
       });
       this.hud.setLayout(this._hudLayoutCache);
     }
@@ -14066,17 +14351,17 @@
       const ctx = this.ctx;
       const layout = this._hudRects();
       const compact = layout.mode === "compact";
-      const width = compact ? 132 : 110, height = compact ? 44 : 28;
+      const width = compact ? 132 : 116, height = compact ? 44 : 36;
       const x = Math.round(CANVAS_W / 2 - width / 2);
       const y = Math.round(compact ? layout.destination.y + layout.destination.height + 10 : 70);
       const surface = window.CanalRecallUi.hudSurface;
-      this.hud.paperCard(ctx, { x, y, width, height }, { solid: true, radius: compact ? 14 : 8 });
+      this.hud.paperCard(ctx, { x, y, width, height }, { solid: true, radius: 6 });
       ctx.save();
-      ctx.fillStyle = surface.accent;
-      ctx.font = `700 12px ${surface.fontPlaque}`;
+      ctx.fillStyle = surface.ink;
+      ctx.font = `600 14px ${surface.fontUi}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      const label = "RE-CENTER";
+      const label = t("ride.recenter");
       const metrics = ctx.measureText(label);
       const textY = y + height / 2 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
       ctx.fillText(label, CANVAS_W / 2, textY);
@@ -14122,7 +14407,13 @@
       const range = RADAR_RADIUS_M[layout.mode === "compact" ? "compact" : "desktop"];
       const maxSpeed = player.maxSpeed;
       const speedRatio = maxSpeed ? Math.abs(player.speed) / maxSpeed : 0;
-      const target = radarRadiusForSpeed(speedRatio, range);
+      const at = local(player.x, player.y);
+      const lit = this._delivery ? this._deliveryArea() : null;
+      const area = lit ? { at: radarLocal(lit.lng, lit.lat), radiusM: lit.radiusM } : null;
+      const target = Math.max(
+        radarRadiusForSpeed(speedRatio, range),
+        area ? Math.hypot(area.at[0] - at[0], area.at[1] - at[1]) + area.radiusM * 1.1 : 0
+      );
       const now = performance.now();
       const dt = Math.min(0.1, Math.max(0, (now - (this._radarAt ?? now)) / 1e3));
       this._radarAt = now;
@@ -14139,7 +14430,6 @@
         cached3 = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
         this._radarRouteIndex = 0;
       }
-      const at = local(player.x, player.y);
       const route = this.routeOptions?.line !== false && source && cached3 ? cached3.local : null;
       if (route) this._radarRouteIndex = nearestRouteIndex(route, at, this._radarRouteIndex ?? 0);
       const finish = this.track.finishPoint;
@@ -14148,9 +14438,10 @@
         rotation: this.camera.rotation || 0,
         angle: player.angle,
         radiusM: this._radarRadiusM,
-        destination: finish && !this.freeRide ? local(finish.x, finish.y) : null,
+        destination: finish && !this.freeRide && (!this._delivery || this._deliveryNeedle()) ? local(finish.x, finish.y) : null,
         route,
         routeIndex: this._radarRouteIndex ?? 0,
+        area,
         places: this.freeRide ? this._freeRideRadarPlaces().map((p) => local(p.x, p.y)) : null
       }, range[0]);
     }
@@ -14160,7 +14451,7 @@
     /** Only while the player is settling in. It used to sit permanently on top
      *  of the recall panel. */
     _renderControlsHint() {
-      if (this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
+      if (rideHudOn() || this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
       const ctx = this.ctx;
       const rect = this._hudRects().controlsHint;
       const surface = window.CanalRecallUi.hudSurface;
@@ -14180,266 +14471,51 @@
       ctx.fillText(text, plate.x + plate.width / 2, plate.y + plate.height / 2 + (ascent - descent) / 2);
       ctx.restore();
     }
+    /** Seconds spent riding: a question stops the bike, so reading it does not count against the ride (2026-12-22). */
+    _rideSeconds() {
+      return Math.max(0, this.raceTime - (this._heldTime || 0));
+    }
     // ---- Menu ----
+    /** What is behind the start screen, the delivery ticket and the loader's first frame: plain paper. The overlay owns the words. */
     _renderMenu() {
-      const ctx = this.ctx;
-      const setup = document.getElementById("route-setup");
-      const setupOpen = !!setup && setup.style.display !== "none";
-      if (setupOpen) {
-        ctx.fillStyle = "#f4efe5";
-        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-        return;
-      }
-      const cx = CANVAS_W / 2;
-      ctx.fillStyle = "#071430";
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      const t2 = Date.now() / 1e3;
-      ctx.strokeStyle = "rgba(33,150,243,0.06)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < CANVAS_W; x += 60) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, CANVAS_H);
-        ctx.stroke();
-      }
-      for (let y = 0; y < CANVAS_H; y += 60) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(CANVAS_W, y);
-        ctx.stroke();
-      }
-      const flash = Math.floor(t2 * 3) % 2;
-      for (let i = 0; i < 6; i++) {
-        const px = (i * 220 + t2 * 40) % (CANVAS_W + 200) - 100;
-        const py = 180 + Math.sin(i * 1.7 + t2 * 0.5) * 120;
-        ctx.beginPath();
-        ctx.arc(px, py + 200, 50, 0, Math.PI * 2);
-        ctx.fillStyle = (i + flash) % 2 === 0 ? "rgba(33,100,243,0.08)" : "rgba(244,67,54,0.06)";
-        ctx.fill();
-      }
-      const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
-      grad.addColorStop(0, "rgba(7,20,48,0.9)");
-      grad.addColorStop(0.4, "rgba(7,20,48,0.7)");
-      grad.addColorStop(0.7, "rgba(7,20,48,0.8)");
-      grad.addColorStop(1, "rgba(7,20,48,0.95)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      ctx.save();
-      ctx.textAlign = "center";
-      ctx.font = 'bold 48px "Barlow Condensed", sans-serif';
-      ctx.fillStyle = "#ffffff";
-      ctx.fillText("AMSTERDAM CANAL RECALL", cx, 70);
-      ctx.restore();
-      ctx.textAlign = "center";
-      ctx.fillStyle = "rgba(255,255,255,0.72)";
-      ctx.font = "14px system-ui, sans-serif";
-      const tagline = isTransit(this.travelMode) ? "Ride real tram corridors and name the lines and stops" : isCar(this.travelMode) ? t("ride.introStreets") : t("ride.introCanals");
-      ctx.fillText(tagline, cx, 100);
-      ctx.fillStyle = "rgba(11,58,140,0.88)";
-      roundRect(ctx, cx - 320, 120, 640, 160, 10);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.lineWidth = 1;
-      roundRect(ctx, cx - 320, 120, 640, 160, 10);
-      ctx.stroke();
-      ctx.textAlign = "left";
-      const rulesX = cx - 290;
-      ctx.fillStyle = "#c4a35a";
-      ctx.font = 'bold 13px "Barlow Condensed", sans-serif';
-      ctx.fillText(t("ride.rules.title"), rulesX, 145);
-      ctx.fillStyle = "rgba(255,255,255,0.88)";
-      ctx.font = "12px system-ui, sans-serif";
-      const rules = isTransit(this.travelMode) ? [
-        "1. Use WASD or the arrow keys to ride the tram corridor",
-        "2. Stay on the mapped line \u2014 the guard keeps you on the shape",
-        "3. Name the line while moving, and stops as you approach them",
-        "4. Line colour and labels stay hidden until you answer",
-        "5. TAB toggles the overview map; -/+ changes zoom",
-        "6. Transit: tram + metro; change lines at hubs"
-      ] : isCar(this.travelMode) ? [
-        t("ride.rules.bike1"),
-        t("ride.rules.bike2"),
-        t("ride.rules.bike3"),
-        t("ride.rules.labels"),
-        t("ride.rules.map"),
-        t("ride.rules.prototype")
-      ] : [
-        t("ride.rules.boat1"),
-        t("ride.rules.boat2"),
-        t("ride.rules.boat3"),
-        t("ride.rules.labels"),
-        t("ride.rules.map"),
-        t("ride.rules.prototype")
-      ];
-      rules.forEach((line, index2) => ctx.fillText(line, rulesX, 165 + index2 * 18));
-      ctx.fillStyle = "rgba(255,255,255,0.45)";
-      ctx.font = "11px system-ui, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText(this.input.isMobile ? t("ride.hint.touch") : t("ride.hint.keys"), cx, 298);
-      ctx.fillStyle = "rgba(255,255,255,0.9)";
-      ctx.font = 'bold 22px "Barlow Condensed", sans-serif';
-      ctx.fillText(this.input.isMobile ? "TAP TO START" : "PRESS ENTER TO START", cx, CANVAS_H / 2 + 55);
-      if (!this._menuQuote) {
-        this._menuQuote = BANDIT_QUOTES[Math.floor(Math.random() * BANDIT_QUOTES.length)];
-      }
-      ctx.fillStyle = "rgba(196,163,90,0.75)";
-      ctx.font = "italic 13px system-ui, sans-serif";
-      ctx.fillText(`"${this._menuQuote.text}"`, cx, CANVAS_H / 2 + 90);
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.font = "11px system-ui, sans-serif";
-      ctx.fillText(`\u2014 ${this._menuQuote.character}`, cx, CANVAS_H / 2 + 107);
-      this._renderExplorationBadge(cx);
-      this._renderMenuChase(t2);
-      this._renderMenuFooter(cx);
-    }
-    /** For a returning player: what they have collected so far. This used to be
-     *  wrapped in a `try/catch` around an undefined `cx`, so it silently never
-     *  drew at all. */
-    _renderExplorationBadge(cx) {
-      const exploration = this._loadExploration();
-      if (exploration.totalRoutes <= 0) return;
-      const ctx = this.ctx;
-      const known = exploration.learnedWaterways.length + exploration.learnedStreets.length + exploration.learnedTransitLines.length + exploration.learnedTransitStops.length;
-      const parts = [];
-      if (known > 0) parts.push(`${known} names`);
-      if (exploration.visitedNeighborhoods.length > 0) parts.push(`${exploration.visitedNeighborhoods.length} hoods`);
-      if (exploration.seenLandmarks.length > 0) parts.push(`${exploration.seenLandmarks.length} landmarks`);
-      ctx.fillStyle = "rgba(11,58,140,.55)";
-      roundRect(ctx, cx - 200, CANVAS_H / 2 + 120, 400, 28, 6);
-      ctx.fill();
-      ctx.fillStyle = "rgba(255,255,255,0.85)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      ctx.fillText(
-        `${this._cityDisplayName()}: ${parts.join(" \xB7 ")} \xB7 ${exploration.totalRoutes} routes`,
-        cx,
-        CANVAS_H / 2 + 138
-      );
-    }
-    _renderMenuChase(t2) {
-      const ctx = this.ctx;
-      const chaseY = CANVAS_H - 130;
-      ctx.fillStyle = "rgba(60,60,60,0.5)";
-      ctx.fillRect(0, chaseY - 15, CANVAS_W, 30);
-      ctx.strokeStyle = "rgba(255,255,255,0.15)";
-      ctx.lineWidth = 1;
-      ctx.setLineDash([20, 20]);
-      ctx.beginPath();
-      ctx.moveTo(0, chaseY);
-      ctx.lineTo(CANVAS_W, chaseY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      const carX = t2 * 80 % (CANVAS_W + 300) - 100;
-      ctx.save();
-      ctx.translate(carX, chaseY);
-      ctx.fillStyle = "#FFD700";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.restore();
-      const copFlash = Math.floor(t2 * 8) % 2;
-      ctx.save();
-      ctx.translate(carX - 120, chaseY);
-      ctx.fillStyle = "#1A1A2E";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.fillStyle = copFlash === 0 ? "#2196F3" : "#F44336";
-      ctx.beginPath();
-      ctx.arc(0, 0, 4, 0, Math.PI * 2);
-      ctx.fill();
-      const radarPulse = 0.5 + 0.5 * Math.sin(t2 * 3);
-      ctx.beginPath();
-      ctx.arc(0, 0, 25 + radarPulse * 10, 0, Math.PI * 2);
-      ctx.strokeStyle = copFlash === 0 ? "rgba(33,150,243,0.3)" : "rgba(244,67,54,0.3)";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.restore();
-      ctx.save();
-      ctx.translate(carX - 260, chaseY);
-      ctx.fillStyle = "#1A1A2E";
-      roundRect(ctx, -15, -8, 30, 16, 3);
-      ctx.fill();
-      ctx.fillStyle = copFlash === 1 ? "#2196F3" : "#F44336";
-      ctx.beginPath();
-      ctx.arc(0, 0, 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-      ctx.fillStyle = "rgba(255,255,255,0.15)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      ["RICHMOND", "CHICAGO", "NEW YORK", "LONDON", "PARIS"].forEach((name, index2) => ctx.fillText(name, 130 + index2 * 230, CANVAS_H - 50));
-    }
-    _renderMenuFooter(cx) {
-      const ctx = this.ctx;
-      ctx.fillStyle = "rgba(255,255,255,0.35)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "center";
-      const creditText = "Vibe coded by Alan and Claude \u2014 ";
-      const linkText = "alan.is";
-      const creditWidth = ctx.measureText(creditText).width;
-      const linkWidth = ctx.measureText(linkText).width;
-      const startX = cx - (creditWidth + linkWidth) / 2;
-      ctx.textAlign = "left";
-      ctx.fillText(creditText, startX, CANVAS_H - 15);
-      ctx.fillStyle = "rgba(100,180,255,0.6)";
-      ctx.fillText(linkText, startX + creditWidth, CANVAS_H - 15);
-      ctx.fillRect(startX + creditWidth, CANVAS_H - 13, linkWidth, 1);
-      this._alanLinkBounds = { x: startX + creditWidth, y: CANVAS_H - 26, w: linkWidth, h: 16 };
-      ctx.fillStyle = "rgba(255,255,255,0.25)";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      ctx.textAlign = "right";
-      ctx.fillText(`v${GAME_VERSION}`, CANVAS_W - 10, 15);
-      const ghText = "GitHub";
-      ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-      const ghWidth = ctx.measureText(ghText).width;
-      const ghX = cx - ghWidth / 2;
-      ctx.fillStyle = "rgba(100,180,255,0.6)";
-      ctx.textAlign = "left";
-      ctx.fillText(ghText, ghX, CANVAS_H - 2);
-      ctx.fillRect(ghX, CANVAS_H, ghWidth, 1);
-      this._githubLinkBounds = { x: ghX, y: CANVAS_H - 13, w: ghWidth, h: 16 };
+      this.ctx.fillStyle = "#f4efe5";
+      this.ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
     // ---- Pause ----
+    _pauseKey;
     _renderPaused() {
-      const ctx = this.ctx;
-      const compact = this.viewport.mode === "compact";
-      ctx.fillStyle = "rgba(28,24,18,0.34)";
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
       const actions = [
-        { id: "resume", key: "P / ESC", caption: t("ride.resume") },
+        { id: "resume", key: "P", caption: t("ride.resume"), primary: true },
         { id: "route", key: "M", caption: t("ride.routeSetup") }
       ];
       const copied = this._copiedTimer > 0;
       if (this._shareUrl) actions.push({ id: "copy", key: "C", caption: copied ? t("ride.linkCopied") : t("ride.shareRoute") });
       const free = !!this.freeRide;
-      const destination = free ? "" : this._destinationLabel();
-      const subtitle = free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : destination ? t("hud.toDestination", { name: destination }) : "";
-      const stats = pauseStatsText((key, vars) => t(key, vars), {
-        timeS: this.raceTime,
-        km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
-        correct: this.quizCorrect,
-        attempts: this.quizAttempts,
-        freeRide: free
-      });
-      const surface = window.CanalRecallUi.hudSurface;
-      const fonts = { plaque: surface.fontPlaque, ui: surface.fontUi, mono: surface.fontMono };
-      const measure = (text, font) => {
-        ctx.font = font;
-        return ctx.measureText(text).width;
+      const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
+      const name = free || stop ? "" : this._destinationLabel();
+      const model = {
+        title: t("ride.paused"),
+        destination: name ? { label: t("hud.rideTo"), name } : null,
+        subtitle: free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : stop ? t("hud.rideToDue") : "",
+        stats: pauseStatsText((key2, vars) => t(key2, vars), {
+          timeS: this._rideSeconds(),
+          km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
+          correct: this.quizCorrect,
+          attempts: this.quizAttempts,
+          freeRide: free || !!this._delivery
+        }),
+        actions,
+        compact: this.viewport.mode === "compact"
       };
-      const layout = pauseCardLayout(measure, { title: t("ride.paused"), subtitle, stats, actions }, { width: CANVAS_W, height: CANVAS_H, compact }, fonts);
-      this._pauseCardLayout = layout;
-      this._pauseButtonBounds = drawPauseCard(ctx, layout, actions, {
-        ink: INK2,
-        muted: MUTED2,
-        copper: COPPER2,
-        rule: RULE2,
-        good: GOOD,
-        fontMono: surface.fontMono,
-        paper: (rect) => this.hud.paperCard(ctx, { x: rect.x, y: rect.y, width: rect.w, height: rect.h }, { solid: true, radius: 12 }),
-        roundRect,
-        doneId: copied ? "copy" : null,
-        mouse: compact ? null : this.hud.hoverPoint
-      });
+      const key = JSON.stringify(model);
+      if (key === this._pauseKey) return;
+      this._pauseKey = key;
+      this._overlay?.store.setPause?.(model);
+    }
+    _clearPauseCard() {
+      if (!this._pauseKey) return;
+      this._pauseKey = "";
+      this._overlay?.store.setPause?.(null);
     }
     // ---- The arrival card ----
     /**
@@ -14523,7 +14599,7 @@
       const photoUrl = image && image.complete && image.naturalWidth > 0 ? image.src : null;
       let story = null;
       if (tour) {
-        const where = t("ride.arrival.tourStop", { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+        const where = t("ride.arrival.tourStop", { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
         story = { kicker: where, text: tour.why, photoUrl: null };
       } else if (buurt?.text) {
         story = { kicker: t("ride.arrival.neighborhoodWiki"), text: buurt.text, photoUrl: null };
@@ -14533,11 +14609,13 @@
       }
       const shown = (name) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), name) || name;
       const strip = signStrip((this._rideNamedNames || []).map(shown), compact ? 4 : 6);
+      const taught = this._teachRide || null;
+      const metStrip = taught ? signStrip(taught.metNames.map(shown), compact ? 4 : 6) : null;
       const profile = travelProfile(this.travelMode);
       const stats = [];
-      if (this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
-      if (gamey && this.quizAttempts > 0) stats.push({ label: t("ride.stat.points").toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
-      stats.push({ label: "", value: this.hud.formatTime(this.raceTime).slice(0, -2) });
+      if (!taught && this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
+      if (!taught && gamey && this.quizAttempts > 0) stats.push({ label: t("ride.stat.points").toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
+      if (!taught) stats.push({ label: "", value: this.hud.formatTime(this._rideSeconds()).slice(0, -2) });
       stats.push({ label: "", value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1e3).toFixed(2)} km` });
       const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
       const runText = this._runArrivalLine();
@@ -14556,7 +14634,7 @@
           endRun: t("ride.endRun")
         }
       });
-      const ribbon = gamey && this._ribbon ? {
+      const ribbon = !taught && gamey && this._ribbon ? {
         label: t(`ribbon.${this._ribbon.id}`),
         score: this._ribbon.score,
         color: this._ribbon.color,
@@ -14583,9 +14661,9 @@
         if (this._finishPlaceStreakLabel) knowledge.push(this._finishPlaceStreakLabel);
       }
       let best = null;
-      if (this._raceKey) {
+      if (!taught && this._raceKey) {
         const stored = getBestTime(localStorage, this._raceKey);
-        if (stored && (this._bestJustSet || this.raceTime <= stored.time)) best = t("ride.personalBest.new");
+        if (stored && (this._bestJustSet || this._rideSeconds() <= stored.time)) best = t("ride.personalBest.new");
         else if (stored) best = t("ride.personalBest.old", { time: this.hud.formatTime(stored.time) });
       }
       const difficultyKey = `setup.difficulty.${this.routeDifficulty}`;
@@ -14595,7 +14673,7 @@
         known(difficultyKey) ? t(difficultyKey) : String(this.routeDifficulty || ""),
         profile.label,
         known(viewKey) ? t(viewKey) : String(this.viewMode || ""),
-        gamey && this.quizBestStreak >= 2 ? t("ride.bestStreak", { count: this.quizBestStreak }) : ""
+        !taught && gamey && this.quizBestStreak >= 2 ? t("ride.bestStreak", { count: this.quizBestStreak }) : ""
       ].filter(Boolean).join("  \xB7  ");
       const passportFresh = this._finishPassportFresh || [];
       return {
@@ -14605,10 +14683,11 @@
         story,
         signs: strip.signs,
         moreSigns: strip.more,
+        met: metStrip?.signs.length ? { signs: metStrip.signs, more: metStrip.more } : null,
         ink: inkMap(trail),
         numbers: numbersLine(stats),
         actions,
-        details: { ribbon, run: runText, visit, knowledge, best, settings },
+        details: { ribbon, run: taught ? null : runText, visit, knowledge, best, settings },
         stamp: passportFresh.length ? { name: passportFresh[0], more: passportFresh.length - 1 } : null
       };
     }
@@ -14644,7 +14723,7 @@
       let bestText = "";
       if (this._raceKey) {
         const stored = getBestTime(localStorage, this._raceKey);
-        if (stored && (this._bestJustSet || this.raceTime <= stored.time)) bestText = t("ride.personalBest.new");
+        if (stored && (this._bestJustSet || this._rideSeconds() <= stored.time)) bestText = t("ride.personalBest.new");
         else if (stored) bestText = t("ride.personalBest.old", { time: this.hud.formatTime(stored.time) });
       }
       let touchButtonH = 44;
@@ -14701,9 +14780,9 @@
             ctx.fillStyle = MUTED2;
             ctx.font = `700 11px ${window.CanalRecallUi.hudSurface.fontMono}`;
             if (tour) {
-              const where = t("ride.arrival.tourStop", { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+              const where = t("ride.arrival.tourStop", { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
               const credit = [tour.sourceHost, tour.checked].filter(Boolean).join("  \xB7  ");
-              ctx.fillText(wrapText(ctx, credit ? `${where}  \xB7  ${credit.toUpperCase()}` : where, textW, 1)[0], textX, top + 10);
+              ctx.fillText(wrapText(ctx, credit ? `${where}  \xB7  ${credit}` : where, textW, 1)[0], textX, top + 10);
             } else if (buurt) {
               ctx.fillText(t("ride.arrival.neighborhoodWiki"), textX, top + 10);
             } else {
@@ -14721,7 +14800,7 @@
           { label: recallNoun, value: `${this.quizCorrect}/${this.quizAttempts}` }
         ] : [];
         stats.push(
-          { label: t("ride.stat.time"), value: this.hud.formatTime(this.raceTime).slice(0, -2) },
+          { label: t("ride.stat.time"), value: this.hud.formatTime(this._rideSeconds()).slice(0, -2) },
           { label: t("ride.stat.distance"), value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1e3).toFixed(2)} km` }
         );
         if (gamey && this.quizAttempts > 0) stats.splice(1, 0, { label: t("ride.stat.points"), value: String(this._runArrivalPoints() ?? this.quizPoints) });
@@ -14791,16 +14870,16 @@
           const storyLines = [];
           const passportFresh = this._finishPassportFresh || [];
           const stampCard = passportFresh.length > 0;
-          for (const sentence of [story.headline, story.detail, stampCard ? null : story.passport, story.streak, story.guestTease]) {
-            if (!sentence) continue;
+          for (const sentence2 of [story.headline, story.detail, stampCard ? null : story.passport, story.streak, story.guestTease]) {
+            if (!sentence2) continue;
             const room2 = lineBudget - storyLines.length;
-            if (!storyLines.length && wrapText(ctx, sentence, innerW, 2).length > room2 && sentence.includes(" \xB7 ")) {
-              storyLines.push(...wrapText(ctx, sentence.split(" \xB7 ")[0], innerW, room2));
+            if (!storyLines.length && wrapText(ctx, sentence2, innerW, 2).length > room2 && sentence2.includes(" \xB7 ")) {
+              storyLines.push(...wrapText(ctx, sentence2.split(" \xB7 ")[0], innerW, room2));
               if (storyLines.length >= lineBudget) break;
               continue;
             }
-            const wrapped = wrapText(ctx, sentence, innerW, Math.min(2, room2));
-            if (!storyLines.length || wrapText(ctx, sentence, innerW, 2).length <= room2) storyLines.push(...wrapped);
+            const wrapped = wrapText(ctx, sentence2, innerW, Math.min(2, room2));
+            if (!storyLines.length || wrapText(ctx, sentence2, innerW, 2).length <= room2) storyLines.push(...wrapped);
             if (storyLines.length >= lineBudget) break;
           }
           const knowledgeH = (knowledgeStacked ? 34 : 18) + (fresh.length ? 18 : 0) + storyLines.length * 16 + 10;
@@ -14983,9 +15062,9 @@
         });
         return blocks2;
       };
-      const MARGIN = 16;
-      const bottomReserve = compact ? 76 : MARGIN;
-      const room = CANVAS_H - MARGIN - bottomReserve;
+      const MARGIN2 = 16;
+      const bottomReserve = compact ? 76 : MARGIN2;
+      const room = CANVAS_H - MARGIN2 - bottomReserve;
       const spacing = (level2) => ({
         GAP: [16, 12, 10, 8][level2],
         PAD_TOP: [30, 24, 20, 18][level2],
@@ -14994,10 +15073,10 @@
       let level = 0;
       let blocks = buildBlocks(0);
       const measureCard = (lv, list2) => {
-        const { GAP: GAP3, PAD_TOP: PAD_TOP2, PAD_BOTTOM } = spacing(lv);
+        const { GAP: GAP4, PAD_TOP: PAD_TOP2, PAD_BOTTOM } = spacing(lv);
         let height = PAD_TOP2 + PAD_BOTTOM;
         list2.forEach((block, index2) => {
-          height += (index2 === 0 ? 0 : block.rule ? GAP3 * 2 : GAP3) + block.height;
+          height += (index2 === 0 ? 0 : block.rule ? GAP4 * 2 : GAP4) + block.height;
         });
         return height;
       };
@@ -15007,8 +15086,8 @@
         blocks = buildBlocks(level);
         cardH = measureCard(level, blocks);
       }
-      const { GAP: GAP2, PAD_TOP } = spacing(level);
-      const leadFor = (block, index2) => index2 === 0 ? 0 : block.rule ? GAP2 * 2 : GAP2;
+      const { GAP: GAP3, PAD_TOP } = spacing(level);
+      const leadFor = (block, index2) => index2 === 0 ? 0 : block.rule ? GAP3 * 2 : GAP3;
       let scale = Math.min(1, room / cardH);
       for (let pass = 0; compact && scale < 1 && touchButtonH * scale < 44 && pass < 4; pass++) {
         touchButtonH = Math.ceil(44 / scale * 4) / 4;
@@ -15016,7 +15095,7 @@
         cardH = measureCard(level, blocks);
         scale = Math.min(1, room / cardH);
       }
-      const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(
+      const cardY = scale < 1 ? MARGIN2 : Math.max(MARGIN2, Math.min(
         Math.round((CANVAS_H - cardH) / 2),
         CANVAS_H - cardH - bottomReserve
       ));
@@ -15187,7 +15266,7 @@
     _saveBestTime() {
       try {
         this._bestJustSet = recordBestTime(localStorage, this._raceKey, {
-          time: this.raceTime,
+          time: this._rideSeconds(),
           date: (/* @__PURE__ */ new Date()).toISOString(),
           distance: pixelsToMiles(this._playerDistancePx(), PIXELS_PER_METER)
         });

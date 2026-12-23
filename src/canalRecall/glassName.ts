@@ -18,8 +18,9 @@ export const GLASS_NAME_RATE: Readonly<Record<string, number>> = {
 export const DEFAULT_RATE = 0.1;
 /** A letter's width on the glass (m) and the front taken by the door and posts, for the fits test. */
 export const GLASS_LETTER_W = 0.32, GLASS_DOOR_M = 2.4;
-/** Templates that never letter the glass: a fixed-look chain front, the red-light windows, an empty unit, a trade-less shop. */
-const NEVER = /^(vacant|redLight|famGoods|famServices|famFood|famHealth|famHoreca|coffeeshop|smartshop)$/;
+/** Templates that never letter the glass: a fixed-look chain front, the red-light windows, an empty unit, a trade-less shop,
+ *  a sports shop (big solid letters over the door, Gymshark on the Kalverstraat). */
+const NEVER = /^(vacant|sportsShop|redLight|famGoods|famServices|famFood|famHealth|famHoreca|coffeeshop|smartshop)$/;
 
 /** Gilt on dark glass, or white film; picked with the same hash. */
 const STYLES = [

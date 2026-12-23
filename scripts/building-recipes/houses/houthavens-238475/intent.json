@@ -59,7 +59,7 @@
    "storeys": 5,
    "ground": "blank",
    "palette": {
-    "brick": "#6c5a54",
+    "brick": "#8c5f56",
     "frame": "#d8d8d4"
    },
    "windowShape": {
@@ -80,19 +80,6 @@
     1,
     1
    ],
-   "signage": {
-    "text": "57",
-    "colour": "#ecece8",
-    "mount": "wall",
-    "along": [
-     0.01,
-     0.12
-    ],
-    "up": [
-     0.03,
-     0.24
-    ]
-   },
    "wallLights": [
     {
      "along": [
@@ -184,53 +171,53 @@
     "windowGroup",
     "balconyBands",
     "glazedStoreys",
-    "wallSplit"
-   ]
+    "wallSplit",
+    "palette",
+    "wallMaterial",
+    "signage"
+   ],
+   "wallMaterial": "render"
   },
   {
    "wallSurfaces": [
     3
    ],
-   "system": "brick-bay-grid",
+   "system": "blank",
    "storeys": 4,
    "palette": {
-    "brick": "#b0a088",
+    "brick": "#aaa294",
     "frame": "#d8d8d4"
    },
-   "windowShape": {
-    "w": 0.3,
-    "h": 0.5,
-    "sill": 0.3
-   },
    "ground": "blank",
-   "blankStoreys": [
-    1,
-    2,
-    3
-   ]
+   "hand": [
+    "palette",
+    "wallMaterial",
+    "system",
+    "windowShape",
+    "blankStoreys"
+   ],
+   "wallMaterial": "render"
   },
   {
    "wallSurfaces": [
     13,
     30
    ],
-   "system": "brick-bay-grid",
+   "system": "blank",
    "storeys": 4,
    "palette": {
-    "brick": "#b0a088",
+    "brick": "#aaa294",
     "frame": "#d8d8d4"
    },
-   "windowShape": {
-    "w": 0.3,
-    "h": 0.5,
-    "sill": 0.3
-   },
    "ground": "blank",
-   "blankStoreys": [
-    1,
-    2,
-    3
-   ]
+   "hand": [
+    "palette",
+    "wallMaterial",
+    "system",
+    "windowShape",
+    "blankStoreys"
+   ],
+   "wallMaterial": "render"
   },
   {
    "wallSurfaces": [
@@ -243,7 +230,7 @@
    "system": "brick-bay-grid",
    "storeys": 5,
    "palette": {
-    "brick": "#a4a6a0",
+    "brick": "#8c5f56",
     "frame": "#d8d8d4"
    },
    "windowShape": {
@@ -251,12 +238,74 @@
     "h": 0.5,
     "sill": 0.3
    },
-   "ground": "blank"
+   "ground": "blank",
+   "hand": [
+    "palette",
+    "wallMaterial"
+   ],
+   "wallMaterial": "render"
   }
  ],
- "otherWalls": "brick-bay-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  7,
+  9,
+  19,
+  20,
+  23,
+  24,
+  26,
+  27,
+  28,
+  29,
+  33,
+  34,
+  35,
+  36,
+  39,
+  40,
+  41,
+  42,
+  43,
+  46,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  74,
+  75,
+  76,
+  77
+ ],
  "palette": {
-  "brick": "#6a3a34",
+  "brick": "#8c5f56",
   "frame": "#d8d8d4",
   "door": "#3a3a3a"
  },
@@ -270,12 +319,17 @@
   "Round 6: the ground storey reads recessed: a dark grey plinth under a 1.2 m cantilever edge in the tile colour at the first-floor line (terraces, no rail), the white 57 at the left corner; the tile colour moved to mauve-brown #6a3a34 (the photo #453734 reads mauve; the darker red split from the adjoining wing, which is not this pand: an OSM-only building left of surface 25).",
   "Round 6: the grey five-storey wing at the SW end: its SE front (surfaces 10, 15, 16, 22, 18) was an unlisted wall the city look painted in two colours; it is listed now in the wing grey #a4a6a0 (w02-140s1, cooler than the flanks' beige), and the SW flank holds its corner sliver 30. The judge's two-tone split was mostly the manual haparandaweg-65 model drawn through this one: see the hand-back.",
   "Measured 2026-11-20 (measure.ts, evidence in measured.json): groups 0 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] wall split #6c5a54 | #3b2b25 at 52 % (dE 18.5); walls[0] bays 25 from the likeness grid (padded measurement 7).",
-  "Round 7: palette.brick measured by measure.ts --write (w02-140s1, 2024-10-09: wall #6c5a54 light-normalised, raw #453734) and drawn as measured, the mauve-brown tile; its proposed wallSplit at 0.515 (#3b2b25) is refused by hand: the darker right half is shade under the trees, the photo shows one tile colour."
+  "Round 7: palette.brick measured by measure.ts --write (w02-140s1, 2024-10-09: wall #6c5a54 light-normalised, raw #453734) and drawn as measured, the mauve-brown tile; its proposed wallSplit at 0.515 (#3b2b25) is refused by hand: the darker right half is shade under the trees, the photo shows one tile colour.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): smooth red skin, grey blind end walls."
  ],
  "measured": {
   "date": "2026-11-20",
   "groups": [
-   0
-  ]
+   0,
+   1,
+   2,
+   3
+  ],
+  "otherWalls": true
  }
 }

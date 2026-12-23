@@ -17,13 +17,19 @@ export interface SignBayIn extends SignSlots { quiet?: true }
 export const SIGN_BAY = {
   /** The shop front's head under the soffit in place of a lettered fascia: the gap over it and the timber's height. */
   headGapM: 0.02, headM: 0.08,
-  /** Board: depth, margin round the lettering, narrowest, room kept to the shop's ends, legs. */
-  depthM: 0.14, padM: 0.28, padZM: 0.09, minWidthM: 1.6, endM: 0.25, legM: 0.05, legInM: 0.35, legBackM: 0.45,
+  /** Board: depth, margin round the lettering, narrowest, room kept to the shop's ends (margin and room when the name fits no other way), legs. */
+  depthM: 0.14, padM: 0.28, padZM: 0.09, minWidthM: 1.6, endM: 0.25, tightPadM: 0.1, tightEndM: 0.08, legM: 0.05, legInM: 0.35, legBackM: 0.45,
   /** Narrower than this and the piece takes no board. */
   minSpanM: 1.2,
   under: {maxWidthM: 1.5, padM: 0.1, letterMinM: 0.09, depthM: 0.05},
 } as const;
 const LEG_HEX = '#4b4f4e';
+
+/** The room over and under a board's lettering: less on a low slot, where 9 cm twice would leave no legible letter. */
+export const boardPadZ = (h: number) => (h < 0.55 ? Math.min(SIGN_BAY.padZM, h * 0.12) : SIGN_BAY.padZM);
+
+/** The lowest board that still holds a legible name: its lettering fills it, the letters' own lead is the margin. */
+export const LOW_BOARD_M = 0.25;
 
 export interface SignPen {
   box(a0: number, a1: number, o0: number, o1: number, z0: number, z1: number, hex: string, lit?: boolean, bottom?: boolean): void;
@@ -35,17 +41,28 @@ export interface SignContent {
   draw(a0: number, a1: number, zMid: number, o: number, maxH: number): void;
   boardHex: string; lit?: boolean;
 }
-export interface SignBoard {a0: number; a1: number; z0: number; z1: number; o0: number; o1: number; legs: number[]}
+export interface SignBoard {a0: number; a1: number; /** margin beside the lettering */ padM: number; /** height left to the lettering */ letterM: number; z0: number; z1: number; o0: number; o1: number; legs: number[]}
 
 /** The main board over the piece [s0, s1], its heights over `base`: no wider than the sign needs, centred on the shop. */
 export function signBoard(slot: SignSlot, s0: number, s1: number, base: number, fit: SignContent['fit']): SignBoard | null {
   const S = SIGN_BAY, span = s1 - s0;
   if (span < S.minSpanM) return null;
-  const maxW = span - S.endM * 2, h = slot.y1 - slot.y0, size = fit(maxW - S.padM * 2, h - S.padZM * 2);
+  const h = slot.y1 - slot.y0;
+  let z0 = slot.y0, z1 = slot.y1, letterM = h - boardPadZ(h) * 2;
+  // a long name on a narrow old house (2.5 m of shop) gets the board to the shop's ends before it gets none
+  let maxW = span - S.endM * 2, padM: number = S.padM, size = fit(maxW - padM * 2, letterM);
+  if (!size) { maxW = span - S.tightEndM * 2; padM = S.tightPadM; size = fit(maxW - padM * 2, letterM); }
+  // the narrow fascias of old shop fronts (16 to 31 cm on the Haarlemmerdijk) lost every name: the lettering takes the whole
+  // board there, and a board under LOW_BOARD_M grows a few centimetres round its middle
+  if (!size && h < 0.35) {
+    letterM = Math.max(h, LOW_BOARD_M); const mid = (z0 + z1) / 2; z0 = mid - letterM / 2; z1 = mid + letterM / 2;
+    maxW = span - S.endM * 2; padM = S.padM; size = fit(maxW - padM * 2, letterM);
+    if (!size) { maxW = span - S.tightEndM * 2; padM = S.tightPadM; size = fit(maxW - padM * 2, letterM); }
+  }
   if (!size) return null;
-  const w = Math.min(maxW, Math.max(S.minWidthM, size.widthM + S.padM * 2)), mid = (s0 + s1) / 2, a0 = mid - w / 2, a1 = mid + w / 2;
+  const w = Math.min(maxW, Math.max(S.minWidthM, size.widthM + padM * 2)), mid = (s0 + s1) / 2, a0 = mid - w / 2, a1 = mid + w / 2;
   const inM = Math.min(S.legInM, w / 4);
-  return {a0, a1, z0: base + slot.y0, z1: base + slot.y1, o0: slot.outM, o1: slot.outM + S.depthM, legs: slot.footM !== undefined && slot.footM < slot.y0 - 0.02 ? [a0 + inM, a1 - inM] : []};
+  return {a0, a1, padM, letterM, z0: base + z0, z1: base + z1, o0: slot.outM, o1: slot.outM + S.depthM, legs: slot.footM !== undefined && slot.footM < slot.y0 - 0.02 ? [a0 + inM, a1 - inM] : []};
 }
 
 /** Where loose letters stand on the piece [s0, s1]: its widest clear stretch, the nearest to its middle among equals. */
@@ -75,7 +92,7 @@ export function drawMainSign(pen: SignPen, slot: SignSlot, content: SignContent,
     // The stay behind it on the slab, so the board reads as standing there and not as floating.
     pen.box(x - w, x + w, b.o0 - S.legBackM, b.o0 + 0.02, foot, foot + S.legM, LEG_HEX);
   }
-  content.draw(b.a0 + S.padM, b.a1 - S.padM, (b.z0 + b.z1) / 2, b.o1 + 0.012, slot.y1 - slot.y0 - S.padZM * 2);
+  content.draw(b.a0 + b.padM, b.a1 - b.padM, (b.z0 + b.z1) / 2, b.o1 + 0.012, b.letterM);
   return [b.a0, b.a1];
 }
 

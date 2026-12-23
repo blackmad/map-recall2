@@ -42,16 +42,18 @@
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
- "otherWalls": "window-grid",
  "palette": {
-  "brick": "#6b6461",
+  "brick": "#9a9c9e",
   "frame": "#d8dad6",
   "stone": "#8a8580",
   "door": "#3a3a3a",
   "glass": "#3e4a50"
  },
  "roof": {
-  "material": "bitumen"
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "shellRepair": true,
  "closedBands": true,
@@ -64,19 +66,19 @@
    ],
    "system": "brick-bay-grid",
    "storeys": 8,
-   "baysPerStorey": 20,
+   "baysPerStorey": 8,
    "ground": "glazed",
    "windows": "plain",
    "stringCourses": false,
    "sills": false,
    "windowShape": {
-    "w": 0.5,
+    "w": 0.82,
     "h": 0.5,
     "sill": 0.28
    },
    "palette": {
-    "brick": "#6b6461",
-    "frame": "#d8dad6",
+    "brick": "#9a9c9e",
+    "frame": "#e6e9ea",
     "stone": "#8a8580"
    },
    "hand": [
@@ -84,9 +86,26 @@
     "storeys",
     "baysPerStorey",
     "windowShape",
-    "palette"
+    "palette",
+    "windowGroup",
+    "floorBands",
+    "dressings",
+    "wallMaterial"
    ],
-   "street": "Weesperstraat"
+   "street": "Weesperstraat",
+   "windowGroup": {
+    "count": 3,
+    "gap": 0.05
+   },
+   "dressings": {
+    "colour": "#a9c3cf",
+    "bands": {
+     "at": [
+      "floor"
+     ]
+    }
+   },
+   "wallMaterial": "stone"
   },
   {
    "wallSurfaces": [
@@ -97,19 +116,19 @@
    ],
    "system": "brick-bay-grid",
    "storeys": 8,
-   "baysPerStorey": 18,
+   "baysPerStorey": 8,
    "ground": "glazed",
    "windows": "plain",
    "stringCourses": false,
    "sills": false,
    "windowShape": {
-    "w": 0.45,
-    "h": 0.45,
-    "sill": 0.3
+    "w": 0.82,
+    "h": 0.5,
+    "sill": 0.28
    },
    "palette": {
-    "brick": "#6b6461",
-    "frame": "#d8dad6",
+    "brick": "#9a9c9e",
+    "frame": "#e6e9ea",
     "stone": "#8a8580"
    },
    "hand": [
@@ -117,8 +136,16 @@
     "storeys",
     "baysPerStorey",
     "windowShape",
-    "palette"
-   ]
+    "palette",
+    "windowGroup",
+    "floorBands",
+    "wallMaterial"
+   ],
+   "windowGroup": {
+    "count": 3,
+    "gap": 0.05
+   },
+   "wallMaterial": "stone"
   },
   {
    "wallSurfaces": [
@@ -156,13 +183,13 @@
    "stringCourses": false,
    "sills": false,
    "windowShape": {
-    "w": 0.5,
+    "w": 0.82,
     "h": 0.5,
     "sill": 0.28
    },
    "palette": {
-    "brick": "#6b6461",
-    "frame": "#d8dad6",
+    "brick": "#9a9c9e",
+    "frame": "#e6e9ea",
     "stone": "#8a8580"
    },
    "hand": [
@@ -171,8 +198,12 @@
     "baysPerStorey",
     "windowShape",
     "palette",
-    "columns"
-   ]
+    "columns",
+    "windowGroup",
+    "floorBands",
+    "wallMaterial"
+   ],
+   "wallMaterial": "stone"
   },
   {
    "wallSurfaces": [
@@ -207,6 +238,71 @@
    ]
   }
  ],
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  16,
+  18,
+  23,
+  24,
+  25,
+  26,
+  28,
+  29,
+  31,
+  34,
+  35,
+  37,
+  38,
+  41,
+  43,
+  47,
+  48,
+  50,
+  52,
+  53,
+  54,
+  58,
+  61,
+  62,
+  64,
+  66,
+  67,
+  69,
+  70,
+  71,
+  72,
+  75,
+  76,
+  78,
+  79,
+  82,
+  83,
+  84,
+  85,
+  86,
+  88,
+  89,
+  90,
+  91,
+  93,
+  101,
+  102,
+  103,
+  104,
+  105,
+  109,
+  110,
+  111,
+  112,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121
+ ],
  "measured": {
   "date": "2022-04-25",
   "groups": [
@@ -220,7 +316,8 @@
  "notes": [
   "Lane large-buildings-20261120 (2026-11-20). BAG says 1891/1964; the fronts are a 1990s office (backlog row 8). Panel brown #6b6461 sampled from w02-70 (2022-04-25, overcast) between window rows; pavilion glass from the same crop.",
   "Groups: 0 the Weesperstraat (W) front, w01-251L 2019-01-14: eight storeys over a glazed plinth, about 20 punched windows per storey per half; 1 the E front above the pavilion, w02-70; 2 the low glazed pavilion on the E (0-10.5 m) as a curtain wall; 3 the N front, w04-344; 4 the four-storey brick wing N/S (15 m), w06-164L 2024-12-10 (washed out; brick #9c8c7c inferred).",
-  "Not modelled: the glazed stair bays with round-headed slots on the W front and the curtain-glazed stair bay on the E (the kit's brick-bay-grid cannot carry a full-height glazed bay inside one group; splitting by surface is not possible because the bays share 3DBAG surfaces), the stepped roof penthouse (window grid)."
+  "Not modelled: the glazed stair bays with round-headed slots on the W front and the curtain-glazed stair bay on the E (the kit's brick-bay-grid cannot carry a full-height glazed bay inside one group; splitting by surface is not possible because the bays share 3DBAG surfaces), the stepped roof penthouse (window grid).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): grey stone slabs."
  ],
- "budgetTriangles": 14000
+ "budgetTriangles": 23000
 }

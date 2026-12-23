@@ -32,19 +32,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#353436",
-    "fascia": true,
-    "name": "Typique",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "residentialDoor": {
-     "side": "right",
-     "colour": "#2a2a2a"
-    },
-    "evidence": "auto-place: osm-only (winkelfunctie, shop=copyshop); fascia colour measured on the strip 2022-12-15 span 520-740"
-   },
    "storeyHeights": [
     4,
     2.8,
@@ -61,7 +48,15 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#353436",
+    "residentialDoor": {
+     "side": "right",
+     "colour": "#2a2a2a"
+    },
+    "evidence": "auto-place: osm-only (winkelfunctie, shop=copyshop); fascia colour measured on the strip 2022-12-15 span 520-740"
+   }
   }
  ],
  "roof": {

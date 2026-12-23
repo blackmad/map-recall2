@@ -2,8 +2,8 @@
  "note": "Floor bands that stop or step at a party wall inside a terrace, per z14 tile (check-band-steps.ts, 2026-12-22). May only fall.",
  "steps": {
   "8418/5385": 2,
-  "8413/5384": 242,
+  "8413/5384": 212,
   "8411/5383": 36,
-  "8413/5387": 13
+  "8413/5387": 12
  }
 }

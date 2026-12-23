@@ -1,0 +1,176 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-646-652-vijzelgracht-1-7",
+ "pand": "0363100012179991",
+ "brief": "scripts/landmarks/prinsengracht-646-652-vijzelgracht-1-7-brief.md",
+ "signature": [
+  "p646-gable",
+  "v7-gable",
+  "v3-gable",
+  "v1-gable",
+  "p648-dormer",
+  "p652-bar"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 25.2,
+   "centre": [
+    4.8920285,
+    52.361929
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_1333_Track15_Sphere_00169",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "p646-gable",
+     "kind": "crest",
+     "where": "646: dark neck gable with carved wings and crest",
+     "approxSizeM": [
+      5.2,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001179",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "p648-dormer",
+     "kind": "crest",
+     "where": "648 and 650: white swept dormers with pointed heads",
+     "approxSizeM": [
+      2.6,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001179",
+     "how": "sweptDormer"
+    },
+    {
+     "id": "p650-door",
+     "kind": "other",
+     "where": "650: door in a white frame, arched light, stoop",
+     "approxSizeM": [
+      1.7,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001178",
+     "how": "puiPosts, stoop"
+    },
+    {
+     "id": "p652-stair",
+     "kind": "other",
+     "where": "652: white boxed stair to the raised door",
+     "approxSizeM": [
+      3.2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001178",
+     "how": "polys"
+    },
+    {
+     "id": "p652-bar",
+     "kind": "other",
+     "where": "652: brown wooden bar front round the corner",
+     "approxSizeM": [
+      9,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_001178",
+     "how": "slabs, longBand"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 19.7,
+   "centre": [
+    4.891817,
+    52.3618675
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001552_pano_0001_000014",
+   "capturedAt": "2020-01-10",
+   "checked": true,
+   "items": [
+    {
+     "id": "v7-gable",
+     "kind": "crest",
+     "where": "7: tall swept gable edged in white, segment head",
+     "approxSizeM": [
+      5.3,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001552_pano_0001_000014",
+     "how": "stepGable swept, sweptEdge"
+    },
+    {
+     "id": "v5-dormer",
+     "kind": "crest",
+     "where": "5: high white cornice, dormer between white parapets",
+     "approxSizeM": [
+      4,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001552_pano_0001_000014",
+     "how": "lijst, slabs, polys"
+    },
+    {
+     "id": "v3-gable",
+     "kind": "crest",
+     "where": "3: neck gable under a pediment",
+     "approxSizeM": [
+      4,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001552_pano_0001_000014",
+     "how": "stepGable swept"
+    },
+    {
+     "id": "v1-gable",
+     "kind": "crest",
+     "where": "1: stepped gable with three round-headed lights under one hood mould",
+     "approxSizeM": [
+      6.3,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002330_pano_0000_000808",
+     "how": "stepGable, polys"
+    },
+    {
+     "id": "v7-awnings",
+     "kind": "canopy",
+     "where": "shop awnings of 2019 and 2020, changed since",
+     "approxSizeM": [
+      8,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001552_pano_0001_000014",
+     "skip": {
+      "reason": "temporary",
+      "note": "blinds change with the season"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

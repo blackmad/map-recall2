@@ -20,6 +20,10 @@ export interface PlayPlace {
   outline: [number, number][];
   /** Where the city's map has hedge and the photos have none: hedge corners inside this ring are dropped. */
   noHedge?: [number, number][];
+  /** Where the city's map has a wall that the place's own models replace, or that the photos have not: wall corners inside this ring are dropped. */
+  noWall?: [number, number][];
+  /** Where the city's map has a bench that the photos have not, or that the place models itself. */
+  noBench?: [number, number][];
   parts: PlayPart[];
   /** Register buildings the place's own models replace. */
   pands: string[];

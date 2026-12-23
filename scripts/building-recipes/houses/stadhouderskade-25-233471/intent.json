@@ -41,7 +41,7 @@
    "ground": "glazed",
    "deepBars": true,
    "palette": {
-    "brick": "#4c4e54",
+    "brick": "#7a665c",
     "frame": "#9aa8b0",
     "stone": "#6a6c72"
    },
@@ -60,7 +60,10 @@
     ],
     "kind": "glass"
    },
-   "piers": true
+   "piers": true,
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -81,7 +84,7 @@
     "band": "stone"
    },
    "palette": {
-    "brick": "#4a4650",
+    "brick": "#7a665c",
     "frame": "#efe8d6",
     "stone": "#e8e0cc"
    },
@@ -129,7 +132,7 @@
      "storeys": [
       0
      ],
-     "brick": "#8a4a3a"
+     "brick": "#8a6055"
     }
    ],
    "balconies": {
@@ -142,7 +145,10 @@
     "w": 0.5,
     "h": 0.62,
     "sill": 0.22
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -170,10 +176,13 @@
     ]
    },
    "palette": {
-    "brick": "#45434a",
+    "brick": "#7a665c",
     "frame": "#efece4",
     "stone": "#8a8a8c"
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -195,7 +204,7 @@
     "band": "stone"
    },
    "palette": {
-    "brick": "#4a4650",
+    "brick": "#7a665c",
     "frame": "#efe8d6",
     "stone": "#e8e0cc"
    },
@@ -243,7 +252,7 @@
      "storeys": [
       0
      ],
-     "brick": "#8a4a3a"
+     "brick": "#8a6055"
     }
    ],
    "balconies": {
@@ -256,16 +265,209 @@
     "w": 0.5,
     "h": 0.62,
     "sill": 0.22
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  2,
+  3,
+  4,
+  10,
+  13,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  92,
+  93,
+  94,
+  95,
+  96,
+  99,
+  102,
+  104,
+  105,
+  106,
+  107,
+  108,
+  112,
+  113,
+  114,
+  116,
+  119,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  149,
+  150,
+  151,
+  152,
+  153,
+  154,
+  155,
+  156,
+  157,
+  158,
+  159,
+  160,
+  161,
+  164,
+  168,
+  169,
+  170,
+  172,
+  173,
+  174,
+  175,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181,
+  182,
+  183,
+  185,
+  186,
+  187,
+  188,
+  189,
+  190,
+  192,
+  193,
+  194,
+  195,
+  196,
+  197,
+  198,
+  199,
+  200,
+  201,
+  202,
+  205,
+  206,
+  207,
+  208,
+  209,
+  210,
+  211,
+  216,
+  220,
+  222,
+  223,
+  224,
+  225,
+  226,
+  227,
+  228,
+  229,
+  230,
+  231,
+  232,
+  233,
+  234,
+  236,
+  237,
+  238,
+  240
+ ],
  "roof": {
   "material": "slate",
   "flatHex": "#817c80"
  },
  "palette": {
-  "brick": "#55565c",
+  "brick": "#7a665c",
   "frame": "#efece4",
   "door": "#2a2a2a",
   "stone": "#e8e0cc"
@@ -279,7 +481,8 @@
   "Not drawn: the cream corner house (w05-68, NE), the courtyard and the south front.",
   "Uninstalled 2026-10-14 (likeness triage, plan Part 1 lane D): the 1930 stone-and-brick block's arched, richly dressed corner range (MOMO) and balconied hotel front were drawn as grey grids (every street group FAIL, dL up to 0.30), ride-visible (73 of 2,000 sampled routes). Ornamented front: uninstalled; bespoke if it returns.",
   "roof.flatHex #817c80: the PDOK orthophoto's reading of this pand (roof-facts 14/8414/5385: slot slate, rgb 132/123/123, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
-  "Restaged 2026-11-20 (lane large-buildings-20261120 round 2): walls[0] hotel as a dark frame grid with glass balcony bands on storeys 2-6 (w02-1L); walls[1] MOMO range as 4 storeys x 6 bays, red-brick ground (brickStoreys), arched storey with bar balconies, sill bands, keystoned surrounds, quoin chains, mansard storey (w04-1); walls[2] SW range with bar balconies on storeys 1-3 in bays 1,3,5,7 of 9 (w01-246); walls[3] the MOMO range's SW return, surfaces 15 and 97 (w06-246). The old openings-within-walls fault was walls[2]'s end-bay balcony hanging past the panel's stepped outline (bay 7 of 8, about 29.6 m along the 31.4 m panel), present before the redraw. budgetTriangles 18000 (17,238). Still not said: the corner tower east of the MOMO range (stepped shell, shader window grid), the bar balconies read as cream slabs (the stone slot is lifted), the arched heads under the bar balconies read faintly, the dormers."
+  "Restaged 2026-11-20 (lane large-buildings-20261120 round 2): walls[0] hotel as a dark frame grid with glass balcony bands on storeys 2-6 (w02-1L); walls[1] MOMO range as 4 storeys x 6 bays, red-brick ground (brickStoreys), arched storey with bar balconies, sill bands, keystoned surrounds, quoin chains, mansard storey (w04-1); walls[2] SW range with bar balconies on storeys 1-3 in bays 1,3,5,7 of 9 (w01-246); walls[3] the MOMO range's SW return, surfaces 15 and 97 (w06-246). The old openings-within-walls fault was walls[2]'s end-bay balcony hanging past the panel's stepped outline (bay 7 of 8, about 29.6 m along the 31.4 m panel), present before the redraw. budgetTriangles 18000 (17,238). Still not said: the corner tower east of the MOMO range (stepped shell, shader window grid), the bar balconies read as cream slabs (the stone slot is lifted), the arched heads under the bar balconies read faintly, the dormers.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): red-brown brick."
  ],
  "measured": {
   "date": "2023-01-10",
@@ -288,7 +491,8 @@
    1,
    2,
    3
-  ]
+  ],
+  "otherWalls": true
  },
- "budgetTriangles": 18000
+ "budgetTriangles": 20000
 }

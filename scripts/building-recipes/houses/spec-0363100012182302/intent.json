@@ -20,15 +20,6 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e6e2d8",
-    "fascia": false,
-    "glazing": "transom",
-    "entrance": "left",
-    "stallriser": "low",
-    "displayWindows": 2,
-    "evidence": "white timber pui with an entresol of five lights, 2020-04-21"
-   },
    "storeyHeights": [
     1.7,
     1,
@@ -46,7 +37,11 @@
    },
    "windowHeights": "diminishing",
    "windowShare": 0.62,
-   "windows": "casement-toplight"
+   "windows": "casement-toplight",
+   "retailSlot": {
+    "paint": "#e6e2d8",
+    "evidence": "white timber pui with an entresol of five lights, 2020-04-21"
+   }
   }
  ],
  "roof": {

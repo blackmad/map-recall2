@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import * as T from 'three';
 import {isConfirmed, overDebt, type ConfirmedBlank} from './blank-walls';
 import {rowOpenings} from '../../src/canalRecall/landmarks/wallOpenings';
-import {addWallWindows, wallWindowsFile, type WallWindowsFile} from './wall-windows';
+import {addWallWindows, openingParts, wallWindowsFile, type WallWindowsFile} from './wall-windows';
 import {allSpecs, ROOT} from '../lib/placedFootprints';
 
 const wall: ConfirmedBlank = {id: 'a', at: [4.89, 52.37], bearing: 90, width: 20, bottom: 0, height: 10, what: 'brick', photo: 'p', date: '2025-01-01'};
@@ -42,4 +42,14 @@ test('openings stand on the wall in front of the street, and a wall with a hole 
   const parts = [{g: new T.BoxGeometry(0.01, 0.01, 0.01), c: 'brick'}, {g: new T.BoxGeometry(0.01, 0.01, 0.01), c: 'brick'}, {g: new T.BoxGeometry(0.01, 0.01, 0.01), c: 'brick'}];
   const r = addWallWindows(ROOT, spec, parts);
   assert.ok(r); assert.equal(r.placed, 0); assert.equal(parts.length, before); assert.ok(r.skipped['over an edge'] > 0);
+});
+
+test('a stated brick surround stands in front of the glass all round and never over it; without one nothing is added', () => {
+  const row = {sill: 4.6, h: 3.5, w: 1.15, n: 1}, plain = openingParts<string>(row, 'dark', 'glass', 'door'), dressed = openingParts<string>({...row, surround: {w: 0.42, c: 'gold'}}, 'dark', 'glass', 'door');
+  assert.ok(!plain.some(p => p.c === 'gold')); assert.equal(dressed.length, plain.length + 4);
+  const box = (p: {g: T.BufferGeometry}) => { p.g.computeBoundingBox(); return p.g.boundingBox!; }, glass = box(dressed.find(p => p.c === 'glass')!);
+  for (const b of dressed.filter(p => p.c === 'gold').map(box)) {
+    assert.ok(b.max.z >= glass.max.z + 0.05);
+    assert.ok(b.max.x <= glass.min.x + 1e-6 || b.min.x >= glass.max.x - 1e-6 || b.max.y <= glass.min.y + 1e-6 || b.min.y >= glass.max.y - 1e-6);
+  }
 });

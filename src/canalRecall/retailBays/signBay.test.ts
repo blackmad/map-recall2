@@ -33,6 +33,14 @@ test('a front with a sign slot letters the slot and not its own fascia; a quiet 
   assert.equal(lettered(quiet).length, 0);
 });
 
+test('a narrow fascia of an old shop front keeps its name (Haarlemmerdijk 136-142, 22 cm): the lettering takes the whole board', () => {
+  for (const h of [0.16, 0.22, 0.26, 0.3]) {
+    const main: SignSlot = { ...board, y0: 3, y1: 3 + h, outM: 0.12 }, ts = front({ word: 'DEKSELS', signBay: { main } }).filter(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 2.8));
+    assert.ok(ts.length > 0, `${h} m`);
+    assert.ok(ts.every(t => t.p.every(p => p[2] > 3 + h / 2 - 0.16 && p[2] < 3 + h / 2 + 0.16)), 'on its own fascia');
+  }
+});
+
 test('Volendam and Hoogstins (Kinkerstraat): a name the template\'s face cannot set in the slot falls back to the bold sans', () => {
   for (const [template, word] of [['fishmonger', 'VOLENDAM'], ['books', 'HOOGSTINS']] as const)
     assert.ok(front({ template, word, signBay: { main: board } }).some(t => t.layer !== undefined && out(t) > 2), word);
@@ -51,6 +59,14 @@ test('letters on a beam keep off the piers that run through it: the widest clear
   assert.deepEqual(clearStretch(main, 0, 16.7), [2.4, 9]);
   assert.deepEqual(clearStretch({ ...board, mount: 'letters' }, 0, 8), [0, 8]);
   assert.deepEqual(mapSignSlots({ main }, y => y, s => s - 9.5).main!.clearM![2], [0.5, 16.7 - 9.5], 'a second unit\'s piece counts from its own start');
+});
+
+test('the low sign places of old houses (Damstraat, 2.5 m of shop, 0.47 m high) letter a one-word name too', () => {
+  const low: SignSlot = { y0: 3.65, y1: 4.12, outM: 0.12 };
+  const at = (len: number, word: string) => retailFrontTris({ template: 'boutique', at: [4.87, 52.36], seed: 's', word, letters: 3, faces: 5, signBay: { main: low } } as unknown as RetailFrontInput, { ...wall, x1: len, len } as never, 0, len, 0, 3.4);
+  for (const [len, word] of [[2.5, 'FRITES'], [2.5, 'ARGENTINOS'], [3, 'BAVARIA'], [3.4, 'WOK TO WALK']] as const)
+    assert.ok(at(len, word).some(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 3.5)), `${word} on ${len} m`);
+  assert.ok(!at(1.9, 'TER MARSCH & COMPANY').some(t => t.layer !== undefined && t.layer >= 3 && t.p.every(p => p[2] > 3.5)), 'no sign that only says TER');
 });
 
 const origin = { lng: 4.87, lat: 52.365 }, kx = 111320 * Math.cos(origin.lat * Math.PI / 180);
@@ -79,4 +95,21 @@ test('slots a sign can stand in: the canopy\'s own are, a sliver or one at head 
   assert.equal(signSlotProblems({ main: { ...board, y1: 3.55 } }, 'x').length, 1);
   assert.equal(signSlotProblems({ main: { ...board, y0: 1.2, y1: 1.7 } }, 'x').length, 1);
   assert.equal(signSlotProblems({ main: { ...board, outM: 7 } }, 'x').length, 1);
+});
+
+test('one store behind several signed bays has one door on each street, and none where the photos show only glass (De Opgang, David 2026-12-22)', () => {
+  const each = { signs: { main: { ...board, each: true as const } } };
+  const run = (bays: RetailBay[]) => withBays(() => bayFronts(bays, { template: 'telecom', at: ll(4, 0), word: 'MEDIAMARKT', units: [{ template: 'telecom', word: 'MEDIAMARKT', s: [...ll(0, 0), ...ll(26, 0)] }] }, origin)).map(p => [p.front.word, !!p.front.noDoor]);
+  assert.deepEqual(run([bay(0, 8, 0, each), bay(9, 17, 0, each), bay(18, 26, 0, each)]), [['MEDIAMARKT', false], ['MEDIAMARKT', true], ['MEDIAMARKT', true]]);
+  assert.deepEqual(run([bay(0, 8, 0, { ...each, door: false }), bay(9, 17, 0, each)]), [['MEDIAMARKT', true], ['MEDIAMARKT', false]]);
+  // round the corner (HEMA): the window nearest the shop's point cannot take the door, the signed bays there share one
+  const side = (y0: number, y1: number, o: Partial<RetailBay> = {}): RetailBay => ({ ...bay(0, 8, 0, o), a: ll(0, y0), b: ll(0, y1) });
+  const store = withBays(() => bayFronts([bay(1, 8, 0), side(1, 5), side(6, 10, each), side(11, 15, each)], { template: 'hema', at: ll(4, 0), word: 'HEMA' }, origin));
+  assert.deepEqual(store.map(p => [p.front.word, !!p.front.noDoor || !!p.front.bayWindow]), [['HEMA', false], [undefined, true], ['HEMA', false], ['HEMA', true]]);
+});
+
+test('a unit\'s word and door go on the bay that may have a door, not on a wider window (Decathlon, Bilderdijkstraat 49)', () => {
+  const f = { template: 'etos', at: ll(40, 0), word: 'ETOS', units: [{ template: 'clothes', word: 'DECATHLON', chain: { fascia: '#fff', letters: '#000', word: 'Decathlon' }, s: [...ll(0, 0), ...ll(20, 0)] }] };
+  const p = withBays(() => bayFronts([bay(0, 5, 0, { door: false }), bay(6, 10, 0), bay(11, 16.5, 0, { door: false })], f as never, origin)).map(q => [q.front.word, !!q.front.noDoor, (q.front.chain as { shop?: string }).shop]);
+  assert.deepEqual(p, [[undefined, true, 'Decathlon'], ['DECATHLON', false, undefined], [undefined, true, 'Decathlon']]);
 });

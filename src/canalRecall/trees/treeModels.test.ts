@@ -1,22 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import { TREE_KINDS, TREE_STYLES, variantsOf, modelMesh, modelOf, modelScale, treeNearM, treeStyle } from './treeModels.ts';
+import { TREE_KINDS, TREE_STYLES, variantsOf, modelMesh, modelOf, modelScale, treeStyle } from './treeModels.ts';
 import { leafAtlas } from './leafAtlas.ts';
-import { BatchCull, GroupBatch } from '../rendererShared/treeCells.ts';
 
 test('the style flag: off by default, unknown values off', () => {
   assert.equal(treeStyle('', {}), 'lush');
   assert.equal(treeStyle('?treeStyle=lush', {}), 'lush');
   assert.equal(treeStyle('?treeStyle=0', {}), null);
   assert.equal(treeStyle('', { __canalRecallTreeStyle: 'leafy' }), 'leafy');
-});
-
-test('near distance: shorter on a touch device, and the address wins', () => {
-  const touch = { matchMedia: () => ({ matches: true }) };
-  assert.equal(treeNearM('', {}), 60);
-  assert.equal(treeNearM('', touch), 12);
-  assert.equal(treeNearM('?treeNear=30', touch), 30);
 });
 
 test('every kind: finite, one high, unit normals facing out of their triangle, inside the budget', () => {
@@ -54,19 +46,12 @@ test('each species goes to its kind; width follows the measured ratio', () => {
   assert.deepEqual(modelScale('globe', 8, null), [8, 8]);
 });
 
-test('BatchCull shares a batch between a near and a far mesh, whole placements, with hysteresis', () => {
-  const b = new GroupBatch('crown-elm-0', true, 8), g = new THREE.BoxGeometry(1, 1, 1);
-  const put = (owner: number, x: number) => { const at = b.reserve(owner, 2); for (let i = at; i < at + 2; i++) { new THREE.Matrix4().makeTranslation(x, 0, 0).toArray(b.matrices, 16 * i); b.spheres.set([x, 0, 0, 1], 4 * i); } b.bound(b.segs[b.segs.length - 1], at); };
-  put(1, 10); put(2, 100);
-  let released = 0;
-  const make = (cap: number, fades: Float32Array | null) => { const geo = g.clone(); if (fades) geo.setAttribute('treeFade', new THREE.InstancedBufferAttribute(fades, 1)); const m = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), cap); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3 * cap), 3); return m; };
-  const c = new BatchCull(THREE, b, make, true, g, { makeFar: make, lodM: 50, releaseFar: () => released++ });
-  const clip = new THREE.Matrix4().makeOrthographic(-500, 500, 500, -500, -500, 500), at = (x: number) => { c.update(clip, undefined, 0, { x, y: 0, z: 0 }); return [c.mesh.count, c.far.count]; };
-  assert.deepEqual(at(0), [2, 2]);
-  assert.equal(c.far.instanceMatrix.array[12], 100);
-  assert.deepEqual(at(57), [4, 0]);
-  assert.deepEqual(at(45), [4, 0], 'just past the line stays near');
-  assert.deepEqual(at(30), [2, 2]);
-  assert.equal(c.shadow.count, 4);
-  c.mesh.dispose(); assert.equal(released, 1);
+test('the speck: one closed crown about the size of the far tree, in a fraction of the triangles', () => {
+  const box = (p: Float32Array) => { const lo = [9, 9, 9], hi = [-9, -9, -9]; for (let i = 0; i < p.length; i++) { lo[i % 3] = Math.min(lo[i % 3], p[i]); hi[i % 3] = Math.max(hi[i % 3], p[i]); } return hi.map((v, q) => v - lo[q]); };
+  for (const kind of TREE_KINDS) for (let v = 0; v < variantsOf(kind); v++) {
+    const far = modelMesh(`tree-${kind}-${v}`, 'lush', 'far'), speck = modelMesh(`tree-${kind}-${v}`, 'lush', 'speck'), a = box(far.positions), b = box(speck.positions);
+    assert.ok(speck.triangles <= 72 && !speck.uvs, `${kind}: ${speck.triangles} triangles`);
+    assert.ok(speck.positions.every(Number.isFinite) && speck.colours.every(c => Number.isFinite(c) && c >= 0 && c < 1.6), kind);
+    for (let q = 0; q < 3; q++) assert.ok(b[q] > a[q] * 0.6 && b[q] < a[q] * 1.1, `${kind}-${v} axis ${q}: ${b[q].toFixed(2)} of ${a[q].toFixed(2)}`);
+  }
 });

@@ -121,16 +121,15 @@ test('buildRoadSurfaces bridgeCarry: the deck shows over the quay footway, its k
   assert.ok(!centroids(on.layers.kerb).some(([x, y]) => x > 2.3 && x < 5.7 && y > 0.3 && y < 7.7), 'no kerb under the deck');
 });
 
-test('buildRoadSurfaces redDedupe: the fietspad never floats over the zebra plane; off: as before', () => {
+test('buildRoadSurfaces redDedupe: the fietspad never floats over the zebra plane, with it or without', () => {
   const cell = cellOf(BRIDGE.slice(0, 2));
-  // A 15 cm hollow along the fietspad (smooth, 20 m): free float left its plane high over the land in the middle.
+  // A 15 cm hollow along the fietspad (smooth, 20 m): free float (every fietspad until 2026-12-23) left its plane high over the land in the middle.
   const hollow = (x: number, _y: number) => (x > -20 && x < 0 ? -0.15 * Math.sin(Math.PI * (x + 20) / 20) : 0);
   const at = (extra: Record<string, unknown>) => buildRoadSurfaces(cell, new RoadIndex([cell]), deckInput({ height: hollow, ...extra }));
   const off = at({}), on = at({ redDedupe: true });
   assert.deepEqual(at({ redDedupe: false }).layers, off.layers);
   const over = (m: MeshArrays | undefined) => Math.max(...[[-10, 7], [-9, 6.5], [-11, 7.5]].map(([x, y]) => zAt(m, x, y)! - hollow(x, y)));
-  assert.ok(over(off.layers.cycle) > ROAD_MARK_LIFT.paint, `before: the red over the paint plane (${over(off.layers.cycle)})`);
-  assert.ok(over(on.layers.cycle) <= ROAD_MARK_LIFT.paint, `after: within the bounded float (${over(on.layers.cycle)})`);
+  for (const m of [off, on]) assert.ok(over(m.layers.cycle) <= ROAD_MARK_LIFT.paint, `within the bounded float (${over(m.layers.cycle)})`);
 });
 
 // A two-way fietspad (x < 0 and x > 10, 3.2 m wide at y 0..3.2) crossing a side street's mouth (x 0..10, carriageway),

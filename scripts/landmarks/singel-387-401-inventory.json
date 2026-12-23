@@ -1,0 +1,285 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-387-401",
+ "pand": "0363100012171814",
+ "brief": "scripts/landmarks/singel-387-401-brief.md",
+ "signature": [
+  "h387-front",
+  "h391-gable",
+  "h393-neck",
+  "h397-doorcase"
+ ],
+ "walls": [
+  {
+   "tag": "w01-329",
+   "bearing": 329,
+   "lengthM": 18,
+   "centre": [
+    4.8885079,
+    52.3686318
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; 387's alley side is drawn from TMX7316010203-002966_pano_0006_000011"
+  },
+  {
+   "tag": "w02-149",
+   "bearing": 149,
+   "lengthM": 17.8,
+   "centre": [
+    4.8885089,
+    52.3686329
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; 387's alley side is drawn from TMX7316010203-002966_pano_0006_000011"
+  },
+  {
+   "tag": "w03-149",
+   "bearing": 149,
+   "lengthM": 16.7,
+   "centre": [
+    4.888628,
+    52.3685415
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; 387's alley side is drawn from TMX7316010203-002966_pano_0006_000011"
+  },
+  {
+   "tag": "w04-334",
+   "bearing": 334,
+   "lengthM": 13.1,
+   "centre": [
+    4.888427,
+    52.368662
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; 387's alley side is drawn from TMX7316010203-002966_pano_0006_000011"
+  },
+  {
+   "tag": "w05-228",
+   "bearing": 228,
+   "lengthM": 12.9,
+   "centre": [
+    4.8884593,
+    52.368546
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01368",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h387-front",
+     "kind": "window-shape",
+     "where": "387: red brick laced with white, arched pairs with keystones",
+     "approxSizeM": [
+      3.6,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0013_000014",
+     "how": "segmental openings, stripesBetween, keystones"
+    },
+    {
+     "id": "h387-lijst",
+     "kind": "other",
+     "where": "387: deep bracketed lijst round the corner",
+     "approxSizeM": [
+      14,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0013_000014",
+     "how": "lijst with consoles on three fronts"
+    },
+    {
+     "id": "h387-awning",
+     "kind": "canopy",
+     "where": "387: grey awnings of the corner shop",
+     "approxSizeM": [
+      2.2,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0013_000014",
+     "how": "awning without its lettering"
+    },
+    {
+     "id": "h389-gable",
+     "kind": "crest",
+     "where": "389: small swept white gable",
+     "approxSizeM": [
+      3.3,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002996_pano_0008_000041",
+     "how": "swept outline in canal-house.ts"
+    },
+    {
+     "id": "h391-gable",
+     "kind": "crest",
+     "where": "391: small swept white gable",
+     "approxSizeM": [
+      3.4,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001530_pano_0003_000705",
+     "how": "swept outline in canal-house.ts"
+    },
+    {
+     "id": "h391-doors",
+     "kind": "window-shape",
+     "where": "391: two doors with lozenge lights",
+     "approxSizeM": [
+      1.5,
+      3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001530_pano_0003_000705",
+     "how": "two rings in each light"
+    },
+    {
+     "id": "h393-neck",
+     "kind": "crest",
+     "where": "393: neck gable with scrolled wings and a vase",
+     "approxSizeM": [
+      5.1,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001386",
+     "how": "scrollNeckGable, vase"
+    },
+    {
+     "id": "h395-top",
+     "kind": "other",
+     "where": "395: toothed lijst, mansard, wide dormer",
+     "approxSizeM": [
+      6.3,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001385",
+     "how": "lijst with dentils, slab dormer"
+    },
+    {
+     "id": "h397-doorcase",
+     "kind": "relief",
+     "where": "397: carved doorcase with a swept pediment",
+     "approxSizeM": [
+      2.6,
+      6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-003007_pano_0017_000009",
+     "how": "pilasters, swept pediment, palmette for the carving"
+    },
+    {
+     "id": "h397-awnings",
+     "kind": "canopy",
+     "where": "397: cream awnings on the ground floor",
+     "approxSizeM": [
+      1.7,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001385",
+     "how": "awning"
+    },
+    {
+     "id": "h399-top",
+     "kind": "other",
+     "where": "399: lijst with a dark attic band and a second cornice",
+     "approxSizeM": [
+      5.8,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001384",
+     "how": "lijst, bands"
+    },
+    {
+     "id": "h401-pui",
+     "kind": "other",
+     "where": "401: white pui with its own cornice, wall lamp",
+     "approxSizeM": [
+      5.3,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001383",
+     "how": "puiPosts, bands, slab"
+    }
+   ]
+  },
+  {
+   "tag": "w06-334",
+   "bearing": 334,
+   "lengthM": 12.1,
+   "centre": [
+    4.8886136,
+    52.3687193
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; 387's alley side is drawn from TMX7316010203-002966_pano_0006_000011"
+  },
+  {
+   "tag": "w07-61",
+   "bearing": 61,
+   "lengthM": 11.4,
+   "centre": [
+    4.8887336,
+    52.3686988
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; 387's alley side is drawn from TMX7316010203-002966_pano_0006_000011"
+  },
+  {
+   "tag": "w08-233",
+   "bearing": 233,
+   "lengthM": 6.3,
+   "centre": [
+    4.8883695,
+    52.3686135
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; 387's alley side is drawn from TMX7316010203-002966_pano_0006_000011"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

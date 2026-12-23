@@ -1,0 +1,374 @@
+{"street": "Schellingwouderdijk", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-10-01_13-07-46_00057", "at": [4.9659395, 52.381999], "items": [
+  [1.4,"hedge",{"dist":3.33,"scale":1.08,"face":223}],
+  [36.9,"hedge",{"dist":2.51,"scale":1.08,"face":223}],
+  [343.8,"hedge",{"dist":4.85,"scale":1.08,"face":223}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00059", "at": [4.965829, 52.3820581], "items": [
+  [15,"hedge",{"dist":2.88,"scale":1,"face":220}],
+  [22,"shrub-big",{"scale":0.8}],
+  [57.6,"hedge",{"dist":2.72,"scale":1,"face":220}],
+  [60,"shrub-tall",{"scale":0.9}],
+  [348.9,"hedge",{"dist":4.19,"scale":1,"face":220}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00061", "at": [4.9657167, 52.382116], "items": [
+  [9,"hedge",{"dist":3.04,"scale":1,"face":220}],
+  [55.8,"hedge",{"dist":2.7,"scale":1,"face":220}],
+  [84.7,"hedge",{"dist":3.65,"scale":1,"face":220}],
+  [99.5,"hedge",{"dist":5.11,"scale":1,"face":220}],
+  [330.2,"hedge",{"dist":7.54,"scale":1,"face":220}],
+  [336.4,"hedge",{"dist":5.85,"scale":1,"face":220}],
+  [347.4,"hedge",{"dist":4.28,"scale":1,"face":220}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00069", "at": [4.9653244, 52.3823805], "items": [
+  [23,"bench"],
+  [27,"pot-flowers",{"scale":0.8}],
+  [43,"pot-tree"],
+  [51,"pot-flowers"],
+  [78,"bench"],
+  [95,"pot-flowers",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00071", "at": [4.9652403, 52.3824541], "items": [
+  [75,"shrub-tall",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00074", "at": [4.9651186, 52.3825665], "items": [
+  [12,"shrub-wall",{"scale":0.8}],
+  [25,"bench"],
+  [52.5,"hedge",{"dist":2.41,"scale":0.83,"face":236}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00077", "at": [4.9649972, 52.3826791], "items": [
+  [42,"shrub-wall",{"dist":4}],
+  [64,"shrub-wall",{"dist":4}],
+  [84,"shrub-wall",{"scale":0.8,"dist":4}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00080", "at": [4.9648741, 52.3827908], "items": [
+  [88,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00082", "at": [4.9647916, 52.3828652], "items": [
+  [47.7,"hedge",{"dist":2.32,"scale":0.88,"face":235}],
+  [78,"shrub-big",{"scale":1.2,"dist":5}],
+  [82.1,"hedge",{"dist":2.59,"scale":0.88,"face":235}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00084", "at": [4.9647051, 52.3829378], "items": [
+  [13.9,"hedge",{"dist":3.25,"scale":1.08,"face":231}],
+  [35,"bed",{"dist":4}],
+  [55,"bed",{"dist":4}],
+  [62,"shrub-tall",{"scale":0.8}],
+  [68.3,"hedge",{"dist":2.73,"scale":1.08,"face":231}],
+  [345.7,"hedge",{"dist":6.15,"scale":1.08,"face":231}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00088", "at": [4.9645135, 52.3830741], "items": [
+  [11,"bench"],
+  [18,"pot-flowers",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00090", "at": [4.9644124, 52.3831392], "items": [
+  [58,"shrub-big",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00069", "at": [4.9631863, 52.3838431], "items": [
+  [12,"shrub-wall",{"scale":0.9}],
+  [20,"shrub-wall",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00066", "at": [4.9630449, 52.383943], "items": [
+  [15,"shrub-wall",{"scale":0.8}],
+  [34,"shrub-big",{"dist":6}],
+  [40,"shrub-big",{"scale":0.8}],
+  [56,"shrub-tall",{"scale":0.8}],
+  [75,"shrub-wall"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00064", "at": [4.962926, 52.3839957], "items": [
+  [12,"shrub-tall",{"scale":0.9}],
+  [28,"shrub-big",{"scale":0.9}],
+  [50,"shrub-wall",{"scale":1.1}],
+  [60,"shrub-wall"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00051", "at": [4.962104, 52.3842914], "items": [
+  [12,"shrub-wall",{"scale":0.5}],
+  [50,"shrub-big",{"dist":5}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00047", "at": [4.9618493, 52.3843813], "items": [
+  [10,"climber-up",{"scale":1.4}],
+  [38,"shrub-wall"],
+  [47,"shrub-wall",{"scale":0.8}],
+  [58,"shrub-wall"],
+  [68,"shrub-wall"],
+  [352.8,"hedge",{"dist":3.39,"scale":1.08,"face":210}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00045", "at": [4.9617227, 52.3844274], "items": [
+  [28,"shrub-wall",{"scale":0.8}],
+  [36.5,"hedge",{"dist":2.61,"scale":1,"face":211}],
+  [48,"shrub-tall",{"scale":1.1}],
+  [58,"shrub-big",{"scale":0.8}],
+  [70.1,"hedge",{"dist":3.49,"scale":1.08,"face":211}],
+  [319.5,"hedge",{"dist":8.41,"scale":1.42,"face":211}],
+  [330.2,"hedge",{"dist":5.51,"scale":1.42,"face":211}],
+  [358.4,"hedge",{"dist":3.08,"scale":1,"face":211}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00042", "at": [4.9615342, 52.3844968], "items": [
+  [47.2,"hedge",{"dist":2.8,"scale":1.42,"face":212}],
+  [85.1,"hedge",{"dist":4.53,"scale":1.42,"face":212}],
+  [353.3,"hedge",{"dist":3.44,"scale":1.42,"face":212}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00040", "at": [4.9614113, 52.3845456], "items": [
+  [352,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00038", "at": [4.9612906, 52.3845965], "items": [
+  [37.9,"hedge",{"dist":2.75,"scale":1.33,"face":215}],
+  [331.9,"hedge",{"dist":6.08,"scale":1.33,"face":215}],
+  [351.2,"hedge",{"dist":3.81,"scale":1.33,"face":215}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00036", "at": [4.9611712, 52.3846491], "items": [
+  [72.7,"hedge",{"dist":3.45,"scale":1.33,"face":216}],
+  [98.9,"hedge",{"dist":6.12,"scale":1.33,"face":216}],
+  [341.1,"hedge",{"dist":4.65,"scale":1.08,"face":216}],
+  [359.2,"hedge",{"dist":3.35,"scale":1.08,"face":216}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00033", "at": [4.9609922, 52.3847276], "items": [
+  [44,"shrub-wall",{"scale":1.1}],
+  [52,"shrub-wall",{"scale":1.1}],
+  [62,"shrub-wall"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00031", "at": [4.9608705, 52.3847779], "items": [
+  [22,"shrub-big",{"scale":1.2}],
+  [38,"shrub-wall"],
+  [40,"pot-flowers",{"scale":0.8}],
+  [52,"shrub-wall"],
+  [60,"shrub-wall"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00029", "at": [4.9607474, 52.3848267], "items": [
+  [24,"shrub-big",{"scale":1.2}],
+  [355,"shrub-wall"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00115", "at": [4.9605177, 52.3849408], "items": [
+  [5.5,"hedge",{"dist":3.09,"scale":0.83,"face":218}],
+  [8,"shrub-wall",{"scale":0.6}],
+  [18,"shrub-wall",{"scale":0.6}],
+  [36,"bench"],
+  [43,"hedge",{"dist":2.61,"scale":0.83,"face":218}],
+  [50,"climber-up",{"scale":0.9}],
+  [344.4,"hedge",{"dist":4.41,"scale":0.83,"face":218}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00117", "at": [4.9604004, 52.3849948], "items": [
+  [6,"shrub-big"],
+  [14,"shrub-big",{"scale":0.9}],
+  [41,"hedge",{"dist":2.51,"scale":0.75,"face":216}],
+  [52,"shrub-tall"],
+  [72.4,"hedge",{"dist":3.13,"scale":0.75,"face":216}],
+  [90.1,"hedge",{"dist":4.31,"scale":0.75,"face":216}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00119", "at": [4.9602792, 52.3850455], "items": [
+  [62.4,"hedge",{"dist":3.08,"scale":1.13,"face":214}],
+  [85.1,"hedge",{"dist":4.32,"scale":1.13,"face":214}],
+  [358.4,"hedge",{"dist":3.31,"scale":1.08,"face":214}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00123", "at": [4.960035, 52.3851452], "items": [
+  [5,"shrub-wall",{"scale":1.1}],
+  [56,"shrub-big"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00125", "at": [4.9599132, 52.3851955], "items": [
+  [60,"shrub-big",{"scale":0.8}],
+  [350,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00128", "at": [4.959729, 52.3852696], "items": [
+  [14,"pot-flowers"],
+  [40,"shrub-wall",{"scale":0.7}],
+  [50,"shrub-wall",{"scale":0.7}],
+  [62,"bench"],
+  [358,"shrub-tall",{"scale":1.3}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00131", "at": [4.9595475, 52.3853457], "items": [
+  [35,"bench"],
+  [64,"shrub-big",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00133", "at": [4.9594223, 52.3853926], "items": [
+  [350,"climber-up",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00136", "at": [4.9592416, 52.3854699], "items": [
+  [3,"bench"],
+  [17,"bench"],
+  [55,"climber-up",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00138", "at": [4.9591186, 52.385519], "items": [
+  [353,"shrub-wall",{"scale":0.6}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00140", "at": [4.9589948, 52.3855674], "items": [
+  [4,"shrub-wall",{"scale":0.5}],
+  [9,"pot-flowers",{"scale":0.8}],
+  [14,"pot-flowers",{"scale":0.6}],
+  [35,"climber-up"],
+  [61,"shrub-wall",{"scale":0.6}],
+  [70,"shrub-wall",{"scale":0.6}],
+  [351,"climber-up",{"scale":0.8}],
+  [356,"shrub-wall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00142", "at": [4.9588701, 52.3856151], "items": [
+  [8,"climber-up",{"scale":0.8}],
+  [13,"shrub-wall",{"scale":0.6}],
+  [37,"shrub-wall",{"scale":0.9}],
+  [46,"shrub-wall",{"scale":0.8}],
+  [72,"shrub-tall",{"scale":0.8}],
+  [352,"shrub-wall",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00149", "at": [4.958419, 52.3857652], "items": [
+  [35,"shrub-wall",{"scale":0.5}],
+  [57,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00152", "at": [4.9582106, 52.3858129], "items": [
+  [11,"pot-flowers",{"scale":0.7}],
+  [14,"bench"],
+  [43,"bench"],
+  [353,"climber-up",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00154", "at": [4.9580826, 52.3858553], "items": [
+  [5,"bench"],
+  [20,"pot-bamboo",{"scale":0.6}],
+  [63,"bench"],
+  [350,"pot-bamboo",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00157", "at": [4.9578909, 52.3859205], "items": [
+  [4,"shrub-wall",{"scale":0.5}],
+  [11,"climber-up",{"scale":0.6}],
+  [45,"bench"],
+  [59,"shrub-wall",{"scale":0.7}],
+  [351,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00160", "at": [4.9576922, 52.385979], "items": [
+  [18,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00163", "at": [4.957493, 52.3860364], "items": [
+  [34,"climber-up",{"scale":1.1}],
+  [70,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00165", "at": [4.9573604, 52.3860755], "items": [
+  [19,"bench"],
+  [62,"pot-flowers",{"scale":1.2}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00168", "at": [4.957161, 52.3861322], "items": [
+  [0,"shrub-wall",{"scale":0.9}],
+  [32,"shrub-wall",{"scale":0.5}],
+  [66,"pot-flowers",{"scale":0.7}],
+  [350,"shrub-wall"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00170", "at": [4.9570257, 52.3861681], "items": [
+  [28,"shrub-tall",{"scale":0.8}],
+  [38,"shrub-wall",{"scale":0.8}],
+  [42,"bench"],
+  [52,"pot-flowers",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00175", "at": [4.9566762, 52.3862344], "items": [
+  [6,"bench"],
+  [14,"pot-flowers"],
+  [23,"bench"],
+  [34,"pot-tree",{"scale":0.6}],
+  [46,"bench"],
+  [54,"pot-flowers",{"scale":0.8}],
+  [329,"pot-flowers",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00178", "at": [4.9564582, 52.3862544], "items": [
+  [51,"climber-up",{"scale":0.9}],
+  [334,"bench"],
+  [355,"climber-up",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00182", "at": [4.9561672, 52.3862803], "items": [
+  [46,"bench"],
+  [335,"climber-up"],
+  [341,"climber-up",{"scale":1.2}],
+  [349,"climber-up",{"scale":1.2}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00184", "at": [4.9560221, 52.386293], "items": [
+  [13,"pot-flowers",{"scale":0.9}],
+  [333,"climber-up",{"scale":0.9}],
+  [355,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00187", "at": [4.9558036, 52.3863096], "items": [
+  [13,"bench"],
+  [28,"pot-tree",{"scale":0.6}],
+  [34,"pot-tree",{"scale":0.6}]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00189", "at": [4.9556575, 52.3863155], "items": [
+  [21,"pot-flowers",{"scale":0.8}],
+  [42,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00193", "at": [4.9553811, 52.386339], "items": [
+  [45,"climber-up",{"scale":0.8}],
+  [326,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00195", "at": [4.955234, 52.3863455], "items": [
+  [4,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00197", "at": [4.9550868, 52.3863532], "items": [
+  [18,"shrub-tall",{"scale":0.8}],
+  [27,"shrub-tall",{"scale":1.2}],
+  [42,"bench"],
+  [338,"pot-flowers"],
+  [358,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00199", "at": [4.9549412, 52.3863588], "items": [
+  [16,"bench"],
+  [32,"pot-flowers"],
+  [322,"pot-flowers"],
+  [334,"bench"],
+  [356,"pot-bamboo"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00202", "at": [4.954722, 52.3863646], "items": [
+  [5,"climber-up",{"scale":0.9}],
+  [35,"pot-tree",{"scale":0.8}],
+  [45,"bench"],
+  [321,"pot-flowers"],
+  [327,"shrub-wall"],
+  [335,"shrub-big",{"scale":1.2}],
+  [348,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00206", "at": [4.954429, 52.3863723], "items": [
+  [16,"shrub-wall",{"scale":0.8}],
+  [38,"shrub-wall",{"scale":0.9}],
+  [47,"bench"],
+  [333,"climber-up",{"scale":1.2}],
+  [354,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-17-59_00208", "at": [4.9542977, 52.3863346], "items": [
+  [10,"bench"],
+  [18,"pot-tree"],
+  [338,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00094", "at": [4.9642045, 52.3832662], "items": [
+  [1,"shrub-wall",{"scale":0.8}],
+  [9,"shrub-wall"],
+  [11,"bench"],
+  [21,"bench"],
+  [30,"shrub-wall",{"scale":0.9}],
+  [80,"shrub-big",{"scale":0.8,"dist":6}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00096", "at": [4.9641005, 52.3833296], "items": [
+  [2,"pot-flowers",{"scale":0.8}],
+  [14,"pot-flowers"],
+  [80,"pot-tree",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00099", "at": [4.9639456, 52.3834255], "items": [
+  [14,"shrub-big"]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00101", "at": [4.9638433, 52.3834899], "items": [
+  [8,"bench"],
+  [38,"shrub-big",{"scale":1.4}],
+  [70,"bench"],
+  [88,"pot-tree",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00104", "at": [4.9636878, 52.3835856], "items": [
+  [83,"pot-flowers"],
+  [91,"bench"]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00106", "at": [4.9635841, 52.3836492], "items": [
+  [14,"shrub-wall",{"scale":1.2,"dist":3.5}],
+  [39,"shrub-big",{"dist":3.5}],
+  [47,"climber-up"],
+  [57,"shrub-wall",{"scale":1.1,"dist":3.5}],
+  [66,"shrub-wall",{"scale":1.1,"dist":3.5}],
+  [78,"climber-up"]
+ ]},
+ {"id": "recording_2025-10-01_13-07-46_00108", "at": [4.9634813, 52.3837134], "items": [
+  [29,"climber-up",{"scale":1.1}],
+  [32,"bistro"],
+  [55,"shrub-big",{"scale":0.9}],
+  [77,"pot-bamboo",{"scale":0.7}],
+  [87,"pot-tree",{"scale":0.7}]
+ ]}
+]}

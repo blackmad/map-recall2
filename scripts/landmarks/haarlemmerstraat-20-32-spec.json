@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerstraat-20-32",
+ "name": "Haarlemmerstraat 20-32",
+ "heightMetres": 14.7,
+ "galleryView": {
+  "yawDeg": 204,
+  "pitchDeg": 10
+ },
+ "bagYear": 1790,
+ "surveyedSource": "BAG pand 0363100012179556 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012179556 Haarlemmerstraat 20; 0363100012179555 Haarlemmerstraat 22; 0363100012179493 Haarlemmerstraat 24; 0363100012179553 Haarlemmerstraat 28; 0363100012179552 Haarlemmerstraat 30; 0363100012179551 Haarlemmerstraat 32 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "bronze": "#5d4b45",
+  "red": "#7c564e",
+  "greyBrick": "#4c464a",
+  "brick": "#b57f58",
+  "blue": "#4a4650",
+  "pink": "#75615f",
+  "ochre": "#dfcfab",
+  "green": "#8f2434",
+  "sandstone": "#8a9470",
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#5a4a45",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353",
+  "gold": "#a99bbd"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 20-32",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

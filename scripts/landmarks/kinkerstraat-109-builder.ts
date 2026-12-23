@@ -203,7 +203,7 @@ function zone(g: {n: P2; cx: number; cz: number; len: number; yb: number; yt: nu
 }
 
 export function buildKinkerstraat109(_w: number, _d: number, b: BuildingTools) {
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src, fronts: [W01, W03, W02], wall: C.brick, roof: C.roof, ledge: C.conc, setbackAbove: 15.5,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
     zoned: g => zone(g),

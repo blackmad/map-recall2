@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-93",
+ "pand": "0363100012165105",
+ "brief": "scripts/landmarks/haarlemmerdijk-93-brief.md",
+ "signature": [
+  "cornice",
+  "shop",
+  "side"
+ ],
+ "walls": [
+  {
+   "tag": "w01-132",
+   "bearing": 132,
+   "lengthM": 15.6,
+   "centre": [
+    4.8865055,
+    52.382891
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-42",
+   "bearing": 42,
+   "lengthM": 3.2,
+   "centre": [
+    4.8865285,
+    52.3829705
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00181",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "deep cream cornice over black-painted brick",
+     "approxSizeM": [
+      6.4,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "entablature"
+    },
+    {
+     "id": "shop",
+     "kind": "other",
+     "where": "cream shop front with two house doors and top lights",
+     "approxSizeM": [
+      6.4,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "lightRow, shopBay"
+    },
+    {
+     "id": "side",
+     "kind": "other",
+     "where": "grey side: a narrow tall gable of 2 m deep and a lower part with old windows",
+     "approxSizeM": [
+      15.6,
+      13.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere",
+     "how": "surround"
+    }
+   ]
+  },
+  {
+   "tag": "w03-43",
+   "bearing": 43,
+   "lengthM": 3.1,
+   "centre": [
+    4.886565,
+    52.3829525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -278,14 +278,11 @@
  "geldmaat": {
   "name": "Geldmaat",
   "pois": 10,
-  "wikidata": "Q74051230",
-  "file": "File:Geldmaat logo.png",
   "source": "https://commons.wikimedia.org/wiki/File:Geldmaat_logo.png",
-  "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Geldmaat_logo.png/960px-Geldmaat_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "sha1": "87fe4389de3b2dec773f01df2691727580f0f59b",
-  "licence": "Public domain",
-  "artist": "Geldmaat",
-  "fetched": "2026-11-15"
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Geldmaat%20logo.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
  },
  "hans-anders": {
   "name": "Hans Anders",
@@ -842,14 +839,11 @@
  "goudwisselkantoor": {
   "name": "Goudwisselkantoor",
   "pois": 4,
-  "wikidata": "Q123943113",
-  "file": "File:Goudwisselkantoor Logo.svg",
-  "source": "https://commons.wikimedia.org/wiki/File:Goudwisselkantoor_Logo.svg",
-  "renderUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Goudwisselkantoor_Logo.svg/960px-Goudwisselkantoor_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-  "sha1": "409c216015923e9a1cebc34234521e0aca759790",
-  "licence": "Public domain",
-  "artist": "Goudwisselkantoor",
-  "fetched": "2026-11-15"
+  "source": "https://www.goudwisselkantoor.nl/",
+  "renderUrl": "https://www.goudwisselkantoor.nl/wp-content/themes/goudwisselkantoor/ferrari/gwk-styleguide/img/nl/logo-1984.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
  },
  "hugo-boss": {
   "name": "Hugo Boss",
@@ -1578,5 +1572,680 @@
   "licence": "drawn after the city panorama (CC BY 4.0): lettering set in Arial Black",
   "wordmark": "round 3: white heavy capitals on dark brown",
   "fetched": "2026-11-23"
+ },
+ "30ml": {
+  "name": "30ML",
+  "pois": 4,
+  "source": "https://30ml.nl/",
+  "renderUrl": "https://30ml.nl/wp-content/themes/roaldcraenen_v2.1/images/logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "abn-amro": {
+  "name": "ABN AMRO",
+  "pois": 3,
+  "source": "https://www.abnamro.nl/nl/prive/index.html",
+  "renderUrl": "inline data: SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "asn-bank": {
+  "name": "ASN Bank",
+  "pois": 3,
+  "source": "https://www.asnbank.nl/home.html",
+  "renderUrl": "https://static.asn.nl/illustration/logo-asn.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "autotaalglas": {
+  "name": "Autotaalglas",
+  "pois": 3,
+  "source": "https://www.autotaalglas.nl/",
+  "renderUrl": "https://www.autotaalglas.nl/images/svgs/autotaalglas-logo-white.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "bagelboy": {
+  "name": "Bagelboy",
+  "pois": 3,
+  "source": "https://www.bagelboyshop.com/",
+  "renderUrl": "inline SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "basic-fit": {
+  "name": "Basic-Fit",
+  "pois": 3,
+  "source": "https://www.basic-fit.com/nl-nl/home",
+  "renderUrl": "https://www.basic-fit.com/on/demandware.static/Sites-BFE-Site/-/default/dw1445332f/img/svg/logo-bf-orange.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "bershka": {
+  "name": "Bershka",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Bershka_logo_2023.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Bershka%20logo%202023.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "bouwmaat": {
+  "name": "Bouwmaat",
+  "pois": 4,
+  "source": "https://www.bouwmaat.nl/",
+  "renderUrl": "https://www.bouwmaat.nl/cdn/shop/files/Bouwmaat_BlauwDonkerBlauw_RGB.svg?v=1783008129",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "burgerbar": {
+  "name": "Burgerbar",
+  "pois": 5,
+  "source": "https://www.burgerbar.nl/",
+  "renderUrl": "https://www.burgerbar.nl/wp-content/uploads/BURGERBAR-LOGO-WORDMARK_06.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "burgermeester": {
+  "name": "Burgermeester",
+  "pois": 3,
+  "source": "https://burgermeester.eu/",
+  "renderUrl": "https://burgermeester.eu/img/logonew@2x.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "calzedonia": {
+  "name": "Calzedonia",
+  "pois": 3,
+  "source": "https://www.calzedonia.com/nl/",
+  "renderUrl": "https://www.calzedonia.com/on/demandware.static/-/Library-Sites-CalzedoniaContentLibrary/nl_NL/Calzedonia_logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "cannibale-royale": {
+  "name": "Cannibale Royale",
+  "pois": 3,
+  "source": "https://cannibaleroyale.nl/nl/home/",
+  "renderUrl": "https://cannibaleroyale.nl/wp-content/themes/cannibale-royale/public/images/branding/logo.0903be.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "carglass": {
+  "name": "Carglass",
+  "pois": 3,
+  "source": "https://www.carglass.nl/",
+  "renderUrl": "https://www.carglass.nl/drupal/drupal-next/assets/dependencies/6c4693eb546fdd5f37580cfd81ed7d41d6d1418385ae56ce9fcee07c2533cd41/logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "chatime": {
+  "name": "Chatime",
+  "pois": 3,
+  "source": "https://chatime.com/",
+  "renderUrl": "https://cdn.chatime.com/2026/08/chatime-stacked-white-YLD3ICQX.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "coolblue": {
+  "name": "Coolblue",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Coolblue_Logo.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Coolblue%20Logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "cos": {
+  "name": "COS",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:COS_Logo.png",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/COS%20Logo.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "d-reizen": {
+  "name": "D-reizen",
+  "pois": 3,
+  "source": "https://www.d-reizen.nl/",
+  "renderUrl": "https://cdn.d-reizen.nl/themes/D-reizen/img/d-reizen.nl/Base/logo/d-reizen_logo_left.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "de-japanner": {
+  "name": "De Japanner",
+  "pois": 3,
+  "source": "https://www.dejapanner.com/",
+  "renderUrl": "https://images.squarespace-cdn.com/content/v1/64142077649ae446b84580f3/1de0b78e-f4f5-4c58-bc62-0fe39f0f3a00/japanner_logo_wit.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "diesel": {
+  "name": "Diesel",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Diesel.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Diesel.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "dirck-iii": {
+  "name": "Dirck III",
+  "pois": 4,
+  "source": "https://www.dirckiii.nl/",
+  "renderUrl": "https://www.dirckiii.nl/media/logo/websites/1/Group_3_2x.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "doppio-espresso": {
+  "name": "Doppio Espresso",
+  "pois": 3,
+  "source": "https://www.doppio-espresso.nl/",
+  "renderUrl": "https://www.doppio-espresso.nl/wp-content/uploads/2025/06/doppio-logo-caffe-cucina_licht_2023.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "ecco": {
+  "name": "ECCO",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Ecco_shoes_logo.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Ecco%20shoes%20logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "gauchos": {
+  "name": "Gauchos",
+  "pois": 3,
+  "source": "https://www.gauchosgrill.nl/",
+  "renderUrl": "https://static.wixstatic.com/media/17f7b0_cf53734054b641eca07092a25bf868ee~mv2.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "gollem": {
+  "name": "Gollem",
+  "pois": 3,
+  "source": "https://cafegollem.nl/",
+  "renderUrl": "https://cafegollem.nl/wp-content/uploads/2026/06/cropped-Tekengebied_500px-removebg-preview.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "hizi-hair": {
+  "name": "Hizi Hair",
+  "pois": 6,
+  "source": "https://www.hizihair.nl/",
+  "renderUrl": "https://www.hizihair.nl/wp-content/uploads/2026/07/HiziHair_gevellogo_noPadding-scaled.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "johnny-s-burger-company": {
+  "name": "Johnny's Burger Company",
+  "pois": 3,
+  "source": "https://www.johnnys.nl/",
+  "renderUrl": "https://cdn.prod.website-files.com/6a33d378c50e1ae494eb052b/6a3d13a9ae18f6c77ec6aab2_JBC%20logo.avif",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "kaldi": {
+  "name": "Kaldi",
+  "pois": 3,
+  "source": "https://www.kaldi.nl/",
+  "renderUrl": "https://www.kaldi.nl/cdn/shop/files/Kaldi_Logo_-_Koper.jpg?v=1754303457",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "keuken-kampioen": {
+  "name": "Keuken Kampioen",
+  "pois": 5,
+  "source": "https://www.keukenkampioen.nl/",
+  "renderUrl": "https://app-dmgd01saaso3ga7p001.cms.optimizely.com/Content/2.-keukenkampioen/_assets/favicons--logo/logo/keukenkampioen-190.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "keukenconcurrent": {
+  "name": "KeukenConcurrent",
+  "pois": 4,
+  "source": "https://www.keukenconcurrent.nl/",
+  "renderUrl": "https://app-dmgd01saaso3ga7p001.cms.optimizely.com/Content/4.-keukenconcurrent/_assets/favicons--logo/logo/keukenconcurrent-170.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "kinki": {
+  "name": "Kinki",
+  "pois": 4,
+  "source": "https://www.kinki.nl/",
+  "renderUrl": "https://www.kinki.nl/wp-content/uploads/2026/09/kinki_logo_nopad.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "kwekkeboom": {
+  "name": "Kwekkeboom",
+  "pois": 3,
+  "source": "https://kwekkeboom.amsterdam/",
+  "renderUrl": "https://kwekkeboom.amsterdam/wp-content/uploads/2022/04/Kwekkeboomlogo.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "kwik-fit": {
+  "name": "Kwik Fit",
+  "pois": 3,
+  "source": "https://www.kwik-fit.nl/",
+  "renderUrl": "https://www.kwik-fit.nl/media/logo2.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "livera": {
+  "name": "Livera",
+  "pois": 3,
+  "source": "https://www.livera.nl/",
+  "renderUrl": "https://www.livera.nl/_next/static/media/logo-livera.ffcd2302.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "manfield": {
+  "name": "Manfield",
+  "pois": 6,
+  "source": "https://www.manfield.com/",
+  "renderUrl": "inline SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "maoz": {
+  "name": "Maoz",
+  "pois": 4,
+  "source": "https://maozfalafel.eu/",
+  "renderUrl": "https://maozfalafel.eu/wp-content/uploads/2024/02/MaozFalafel.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "maxi-zoo": {
+  "name": "Maxi Zoo",
+  "pois": 3,
+  "source": "https://www.maxizoo.nl/",
+  "renderUrl": "https://cdn.prod.website-files.com/63172f5ac8e9d5bdce585af3/669a1378ecf0b0084c6809d9_MZ-logo_horizontal_white_sRGB.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "menspire": {
+  "name": "Menspire",
+  "pois": 3,
+  "source": "https://menspire.nl/",
+  "renderUrl": "https://menspire.nl/wp-content/uploads/2024/09/menspire.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "mr-sushi": {
+  "name": "Mr. Sushi",
+  "pois": 3,
+  "source": "https://mrsushi.nl/",
+  "renderUrl": "https://mrsushi.nl/wp-content/uploads/2023/02/logo_mrsushi-1.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "ms-mode": {
+  "name": "MS Mode",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:MS_Mode_logo.png",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/MS%20Mode%20logo.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "multivlaai": {
+  "name": "MultiVlaai",
+  "pois": 4,
+  "source": "https://www.multivlaai.nl/",
+  "renderUrl": "https://www.multivlaai.nl/static/version1797869161/frontend/Multivlaai/Multivlaai/nl_NL/images/logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "odin": {
+  "name": "Odin",
+  "pois": 6,
+  "source": "https://www.odin.nl/",
+  "renderUrl": "inline SVG in page",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "old-amsterdam-cheese-store": {
+  "name": "Old Amsterdam Cheese Store",
+  "pois": 3,
+  "source": "https://oldamsterdam.com/",
+  "renderUrl": "https://oldamsterdam.com/wp-content/uploads/2025/08/LogoOldAmsterdam-1.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "pauw": {
+  "name": "Pauw",
+  "pois": 8,
+  "source": "https://pauw.com/",
+  "renderUrl": "inline SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "plts": {
+  "name": "PLTS",
+  "pois": 3,
+  "source": "https://www.plts.nl/en",
+  "renderUrl": "inline SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "poke-perfect": {
+  "name": "Poké Perfect",
+  "pois": 5,
+  "source": "https://pokeperfect.nl/",
+  "renderUrl": "https://pokeperfect.nl/assets/logo/poke-perfect-logo.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "printerette": {
+  "name": "Printerette",
+  "pois": 4,
+  "source": "https://printerette.nl/",
+  "renderUrl": "https://printerette.nl/files/public/company/1-logo.jpg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "pull-and-bear": {
+  "name": "Pull & Bear",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Pull%26Bear_logo_2023.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Pull%26Bear%20logo%202023.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "rabobank": {
+  "name": "Rabobank",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Rabobank_text_logo.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Rabobank%20text%20logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "rataplan": {
+  "name": "RataPlan",
+  "pois": 5,
+  "source": "https://rataplan.nl/",
+  "renderUrl": "https://rataplan.nl/wp-content/uploads/2024/02/RataPlan-logo-kleur.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "saint-jean": {
+  "name": "Saint-Jean",
+  "pois": 3,
+  "source": "https://www.saintjean.nl/",
+  "renderUrl": "https://www.saintjean.nl/cdn/shop/files/Saint-Jean_Logo_Straight_black.png?v=1631622831",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "screaming-beans": {
+  "name": "Screaming Beans",
+  "pois": 3,
+  "source": "https://www.screamingbeans.nl/",
+  "renderUrl": "https://www.screamingbeans.nl/cdn/shop/files/Screaming-Beans-Logotype_212121.svg?v=1768395367",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "shurgard": {
+  "name": "Shurgard",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Shurgard_Logo_2012.jpg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Shurgard%20Logo%202012.jpg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "siebel": {
+  "name": "Siebel",
+  "pois": 4,
+  "source": "https://www.siebeljuweliers.nl/",
+  "renderUrl": "https://www.siebeljuweliers.nl/media/25/ae/8d/1690553726/Siebel_lang_zwart_1912_nieuw%20%281%29.svg?ts=1690553726",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "sportcity": {
+  "name": "SportCity",
+  "pois": 3,
+  "source": "https://www.sportcity.nl/",
+  "renderUrl": "https://www.sportcity.nl/static/images/sportcity/logos/logo-light.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "stradivarius": {
+  "name": "Stradivarius",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Stradivarius_logo.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Stradivarius%20logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "sundays": {
+  "name": "Sunday's",
+  "pois": 3,
+  "source": "https://sundays.nl/",
+  "renderUrl": "https://sundays.nl/wp-content/uploads/logo.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "sushito": {
+  "name": "Sushito",
+  "pois": 5,
+  "source": "https://sushito.nl/",
+  "renderUrl": "https://sushito.nl/wp-content/uploads/2021/04/Logo-wit-simpel.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "swapfiets": {
+  "name": "Swapfiets",
+  "pois": 3,
+  "source": "https://swapfiets.nl/",
+  "renderUrl": "inline data: SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "takumi": {
+  "name": "Takumi",
+  "pois": 3,
+  "source": "https://www.takumiramennoodles.com/",
+  "renderUrl": "https://www.takumiramennoodles.com/wp-content/uploads/2021/11/Logo2-black.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "technische-unie": {
+  "name": "Technische Unie",
+  "pois": 4,
+  "source": "https://www.technischeunie.nl/nl-nl",
+  "renderUrl": "https://nld-tecunie.mo.cloudinary.net/scontent/images/themes/nld-tecunie/logo-white.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "the-breakfast-club": {
+  "name": "The Breakfast Club",
+  "pois": 7,
+  "source": "https://www.thebreakfastclub.nl/",
+  "renderUrl": "https://www.thebreakfastclub.nl/_next/static/immutable/media/logo-wide.0x1mm_47aqvz1.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "the-color": {
+  "name": "The Color",
+  "pois": 4,
+  "source": "https://www.thecolor.nl/",
+  "renderUrl": "https://www.thecolor.nl/wp-content/uploads/2018/07/The-Color-Logo-ZW.jpeg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "the-lebanese-sajeria": {
+  "name": "The Lebanese Sajeria",
+  "pois": 3,
+  "source": "https://thesajeria.com/",
+  "renderUrl": "https://thesajeria.com/wp-content/uploads/2023/10/Sajeria-Logo.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "the-seafood-bar": {
+  "name": "The Seafood Bar",
+  "pois": 5,
+  "source": "https://theseafoodbar.com/",
+  "renderUrl": "https://theseafoodbar.com/wp-content/uploads/2023/05/SFB-Logo.jpg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "the-sting": {
+  "name": "The Sting",
+  "pois": 4,
+  "source": "https://www.thesting.com:443/nl-nl/home",
+  "renderUrl": "inline SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "tommy-hilfiger": {
+  "name": "Tommy Hilfiger",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Tommy_hilfig_vectorlogo.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Tommy%20hilfig%20vectorlogo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "tours-and-tickets": {
+  "name": "Tours & Tickets",
+  "pois": 3,
+  "source": "https://www.tours-tickets.com/",
+  "renderUrl": "inline SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "tui": {
+  "name": "TUI",
+  "pois": 3,
+  "source": "https://www.tui.nl/",
+  "renderUrl": "https://mwa.tui.com/shared/mwa/assets/v2/logos/tui/tui-logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "urban-outfitters": {
+  "name": "Urban Outfitters",
+  "pois": 3,
+  "source": "https://commons.wikimedia.org/wiki/File:Urban_Outfitters_logo.svg",
+  "renderUrl": "https://commons.wikimedia.org/wiki/Special:FilePath/Urban%20Outfitters%20logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "used-products": {
+  "name": "Used Products",
+  "pois": 5,
+  "source": "https://usedproducts.nl/",
+  "renderUrl": "https://usedproducts.nl/images/used-products-logo.png",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "vanharen": {
+  "name": "vanHaren",
+  "pois": 8,
+  "source": "https://www.vanharen.nl/nl-nl/",
+  "renderUrl": "https://asset.vanharen.nl/f_auto,q_100,d_fallback-vha.png/g_west,c_fill,w_245,h_30/dpr_2.0/vanharen-px",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "warmteservice": {
+  "name": "Warmteservice",
+  "pois": 3,
+  "source": "https://www.warmteservice.nl/",
+  "renderUrl": "https://www.warmteservice.nl/images/logo.desktop.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "we-are-labels": {
+  "name": "We Are Labels",
+  "pois": 6,
+  "source": "https://wearelabels.com/",
+  "renderUrl": "https://wearelabels.com/cdn/shop/files/We_Are_Labels_Logo.png?v=1768813900",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "yoyo": {
+  "name": "YOYO!",
+  "pois": 4,
+  "source": "https://www.yoyofreshtea.com/",
+  "renderUrl": "inline SVG in page header",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
+ },
+ "zuivelhoeve": {
+  "name": "Zuivelhoeve",
+  "pois": 4,
+  "source": "https://www.zuivelhoeve.nl/",
+  "renderUrl": "https://www.zuivelhoeve.nl/uploads/brand/logo.svg",
+  "licence": "Trademark of the chain",
+  "fetched": "2026-12-22",
+  "area": 9500
  }
 }

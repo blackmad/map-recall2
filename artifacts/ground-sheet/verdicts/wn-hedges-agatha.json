@@ -1,0 +1,18 @@
+{
+ "pair": "wn-hedges-agatha",
+ "sheet": "/tmp/blind4-key",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "The photo has a climber on the corner and shrubs against the facades, which 1 shows and 2 lacks entirely, though the right-hand bush in 1 is oversized, coarse and bulges over the pavement; the ground is identical.",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "390dafe8b279746e339ff6e126df2146540c4148",
+   "after": "465ab66eee475e65e8b5b59edae897ced5955b47"
+  }
+ ],
+ "answer": "/tmp/blind4-key/answer.txt"
+}

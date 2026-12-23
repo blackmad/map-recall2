@@ -97,14 +97,15 @@ test('runMeasuredWall: plain hex, hex with family index, malformed', () => {
   assert.equal(runMeasuredWall('red'), null);
 });
 
-test('wallFamilyFor: off is the old draw; on, run wall > own brick > run draw; no run = today', async () => {
+test('wallFamilyFor: off is the old draw; on, run wall > own brick > run draw; no run = a run of one', async () => {
   const at = [4.8655, 52.3615] as const, id = 'NL.IMBAG.Pand.0363100012000001';
   resetWallRunsFlag(false);
   const off = wallFamilyFor(id, id, 1890, 'c19', at, 'abc', '#884433');
   assert.deepEqual(off, familyDraw(id, 1890, 'c19', at), 'off: run arguments ignored');
   resetWallRunsFlag(true);
   try {
-    assert.deepEqual(wallFamilyFor(id, id, 1890, 'c19', at, null, null), familyDraw(id, 1890, 'c19', at), 'no run: today, dice included');
+    // A house in no run draws like a run of one since the brick refit (look/wallFit.ts; `?wallFit=0`: familyDraw).
+    assert.deepEqual(wallFamilyFor(id, id, 1890, 'c19', at, null, null), runFamilyDraw(id, 1890, 'c19', at), 'no run: a run of one');
     assert.equal(wallFamilyFor('a', null, 1890, 'c19', at, 'abc', '#884433')!.hex, '#884433');
     assert.equal(wallFamilyFor('a', null, 1890, 'c19', at, 'abc', null)!.source, 'run-family');
     assert.deepEqual(wallFamilyFor('a', null, 1890, 'c19', at, 'abc', null), wallFamilyFor('b', null, 1890, 'c19', at, 'abc', null), 'one run, one wall');

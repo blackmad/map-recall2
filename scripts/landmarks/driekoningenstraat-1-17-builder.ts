@@ -4,6 +4,7 @@ import {flushFaces, type Col, type OpenOpts} from './modern-front-kit';
 import {buildHandBlock, longBand, stripDormer, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './driekoningenstraat-1-17-footprints.json';
 
@@ -99,9 +100,12 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   const LH = 11.8;
   const rings = raw0.nativeRings.map(r => cutStoops(cutStoops(r, A, N), AS, NS));
   const singel = {a: AS, n: NS};
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const at = (s: number): P2 => [AS[0] + US[0] * s + NS[0] * 0.3, AS[1] + US[1] * s + NS[1] * 0.3];
+  const seat = (s0: number, s1: number, y: number) => ({across: true, acrossOnFront: true, steps: [gableSeat(at(s0 - 0.3), at(s1 + 0.3), y, 0.75)]});
   const shells = houseShells(feet, raw0.surfacePand, rings, {a: A, n: N}, {
     0: {depth: 30, eaves: 17.2, ridge: 17.2},
-    1: {depth: 12, eaves: 13.6, ridge: 17.0, run: 1.6, rear: 11.5, street: singel},
+    1: {depth: 12, eaves: 13.6, ridge: 16.4, rear: 11.5, street: singel, ...seat(5.54, 11.34, 13.55)},
     2: {depth: 17, eaves: 14.3, ridge: 17.2, run: 2.0, rear: 11.3, street: singel},
     3: {depth: 30, eaves: 12.1, ridge: 15.9, across: true},
     4: {depth: 30, eaves: 12.2, ridge: 14.4, across: true},
@@ -127,11 +131,9 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   for (let y = 0.5; y < 4.0; y += 0.55) rustica.push([y, C.grey], [y + 0.05, C.dark]);
   rustica.push([4.0, C.grey]);
   const ax201 = [58.2, 60.65, 63.1, 65.5, 67.95, 70.4];
-  // bandCut false: the openings through the rustica courses (here a door and ten barred windows, four more on the other fronts)
-  // were dropped until lane model-fixes-20261212; cut, a door frame fails the openings gate (poke) and the lod2 silhouette
-  // guard re-bakes the model to 38-39 KB, so they stay dropped and wait for a photo check
+  // the door in its porch and the barred windows are cut through the rustica courses: they are there (TMX7316010203-002936_pano_0004_000002,
+  // January 2023, and for the Herengracht front -002950_pano_0000_000013)
   const fDK: Front = {
-    bandCut: false,
     tag: 'w-dk',
     a: A,
     b: [A[0] + U[0] * L, A[1] + U[1] * L],
@@ -243,7 +245,7 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
         wins: [
           {s: 57.8, w: 0.4, y: [1.4, 2.8], o: BARRED(1)},
           {s: 58.8, w: 0.4, y: [1.4, 2.8], o: BARRED(1)},
-          {s: 60.95, w: 0.9, y: [0.6, 2.9], o: DOOR(2.3)},
+          {s: 61.1, w: 1.1, y: [0.6, 3.0], o: DOOR(2.3)},
           {s: 63.2, w: 0.8, y: [1.4, 2.8], o: BARRED(2)},
           {s: 65.5, w: 1.0, y: [1.4, 2.8], o: BARRED(3)},
           ...cells([67.9, 70.4], 0.8, [[1.4, 2.8]], BARRED(2)),
@@ -334,7 +336,6 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   const c212 = [6.72, 8.57, 10.47];
   const side210 = [12.42, 16.28];
   const fS: Front = {
-    bandCut: false, // as w-dk: its rustica openings wait for a photo check (lane model-fixes-20261212)
     tag: 'w-singel',
     a: AS,
     b: [AS[0] + US[0] * LS, AS[1] + US[1] * LS],
@@ -389,11 +390,8 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
       for (const k of [-1, 1]) slab(tools, F.f, c212[0] + k * 0.56, 0.3, 0.26, 3.4, 0.1, C.stone, 0);
       slab(tools, F.f, c212[0], 3.45, 1.4, 1.15, 0.12, C.stone, 0);
       longBand(tools, F, 5.54, 11.34, 13.0, 13.6, 0.3, C.stone);
-      neckGable(tools, F.f, {x0: 5.62, x1: 11.26, axis: 8.57, neckHalf: 1.3, shoulderY: 13.6, clawTopY: 14.8,
-        corniceY: 16.3, corniceH: 0.2, corniceHalf: 1.45, apexY: 17.2, crown: 'triangle', thick: 0.4, footScroll: false},
-      {wall: C.stone, trim: C.stone, neck: C.stone});
-      slab(tools, F.f, 8.57, 14.3, 1.0, 1.35, 0.06, C.frame, 0);
-      slab(tools, F.f, 8.57, 14.4, 0.8, 1.15, 0.04, C.dark, 0.06);
+      scrollNeckGable(tools, F.f, {x0: 5.6, x1: 11.28, axis: 8.57, neckHalf: 1.2, shoulderY: 13.6, clawTopY: 15.6, corniceY: 16.1, corniceH: 0.24, corniceHalf: 1.45, apexY: 17.05, crown: 'triangle', thick: 0.45},
+        {flush: true, brick: C.stone, stone: C.stone, frame: C.frame, footY: 13.55, scroll: 0.34, wingTop: 0.24, crest: {kind: 'palmette', h: 0.35}, lights: [{s: 8.57, w: 1.0, y: [14.2, 15.45], cols: 2, rows: 2, sill: C.stone}]});
       // ---- 210: the canopy over the doorways, lintels of the loading column, the triglyph frieze and cornice
       awning(tools, F.f, 14.1, 3.55, 5.9, 0.25, 1.0, C.frame);
       for (const y of [6.3, 9.3, 12.2, 15.0]) slab(tools, F.f, 14.35, y, 1.6, 0.25, 0.1, C.stone, 0);
@@ -407,7 +405,6 @@ export function buildDriekoningenstraat117(_w: number, _d: number, b: BuildingTo
   // ---- the Herengracht front of 201 (s from the Driekoningenstraat corner, south) -------------------------------------------
   const cH = [1.88, 3.88, 5.83, 7.88, 9.88];
   const fH: Front = {
-    bandCut: false, // as w-dk: its rustica openings wait for a photo check (lane model-fixes-20261212)
     tag: 'w-heren',
     a: AH,
     b: [AH[0] + UH[0] * LH, AH[1] + UH[1] * LH],

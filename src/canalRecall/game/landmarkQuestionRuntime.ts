@@ -33,6 +33,8 @@ import { pickAskable, readLandmarkReviews, recordLandmarkOutcome, reviewKind, se
 import { approachKept, bumpSkipCounter, LANDMARK_APPROACH_RADIUS_M, landmarkSkipReason, sharedLedger } from './labelDrawLedger';
 import { decideQuestion, EMPTY_BUDGET, recordAsk } from './questionBudget';
 import { answerHoldMayHide } from './silentPass';
+import { readExploration } from './progressStore';
+import { landmarkMet } from './teachFirst';
 import { MANUAL_LANDMARKS } from '../landmarks/manualModels';
 import { language, t } from '../../i18n/index.ts';
 import { landmarkDisplayName } from './landmarkNamesNl.ts';
@@ -70,6 +72,9 @@ type QuestionHost = LandmarkHost & Pick<RecallHost,
   /** Per-landmark review schedule (landmarkReview.ts), persisted across rides. */
   _landmarkReviewsCache?: LandmarkReviews;
   _modelledLandmarkIds?: Set<string>;
+  _landmarkSeenMemo?: { ride: object; names: string[] };
+  /** Teach first (teachFirst.ts), when this ride follows it. */
+  _teachRide?: { firstRide: boolean; metNames: string[] } | null;
   /** The landmark being approached, its choices dealt and withheld (#281). */
   _landmarkApproach?: LandmarkApproach | null;
   landmarkApproachWithheld?: string[];
@@ -107,6 +112,10 @@ export interface GameLandmarkQuestionRuntime extends QuestionHost {}
 export class GameLandmarkQuestionRuntime {
   /** Whether this ride asks landmark questions (flag, Free Ride opt-in). */
   _landmarkQuestionsOn(): boolean {
+    // A rider's first ride asks nothing (teachFirst.ts).
+    if (this._teachRide?.firstRide) return false;
+    // Nor does anything open over a junction call (junctionCallRuntime.ts).
+    if ((this as unknown as { _junctionLineEnd?(): unknown })._junctionLineEnd?.()) return false;
     const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs as { landmarkQuiz?: boolean } | undefined;
     return landmarkQuestionsEnabled(search(), { freeRide: !!this.freeRide, freeRideQuiz: !!prefs?.landmarkQuiz });
   }
@@ -214,6 +223,17 @@ export class GameLandmarkQuestionRuntime {
     return true;
   }
 
+  /** Landmark names shown on earlier rides, read once per ride (this ride's own are saved on arrival). */
+  _landmarkNamesSeenBefore(): string[] {
+    const ride = this._teachRide;
+    if (!ride) return [];
+    if (this._landmarkSeenMemo?.ride !== ride) {
+      const store = storage();
+      this._landmarkSeenMemo = { ride, names: store ? readExploration(store).seenLandmarks : [] };
+    }
+    return this._landmarkSeenMemo.names;
+  }
+
   /** Drop the approached candidate; its labels fade back in (#281). */
   _releaseLandmarkApproach(): void {
     if (!this._landmarkApproach && !this.landmarkApproachWithheld?.length) return;
@@ -242,6 +262,8 @@ export class GameLandmarkQuestionRuntime {
     if (destination) skip.add(destination);
     const ledger = sharedLedger(window as never);
     const now = performance.now();
+    // Teach first: a building is asked only once a card or an answer has named it on an earlier ride.
+    const met = this._teachRide ? { reviews, sightings: this._landmarkSightings(), seenNames: this._landmarkNamesSeenBefore() } : null;
     const session = window as unknown as { __canalRecallSession?: Record<string, unknown> };
     const skipped = (this._landmarkSkipsSeen ||= new Set());
     const candidates = this.landmarks.filter(landmark => {
@@ -250,6 +272,7 @@ export class GameLandmarkQuestionRuntime {
       if (Math.abs(landmark.x - player.x) > bandPx || Math.abs(landmark.y - player.y) > bandPx) return false;
       // "Which building is this?": statues and memorials keep their drive-by card (R2-7).
       if (!isWorthACard(landmark) || !isBuildingLandmark(landmark) || !this._landmarkIsModelled(landmark.id)) return false;
+      if (met && !landmarkMet(landmark, met)) return false;
       // The destination card names the destination; a landmark sharing its
       // name would be answered by the HUD.
       if (landmark.name === this.routeTo?.name) return false;

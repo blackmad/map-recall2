@@ -4,6 +4,9 @@ import '../testing/glassViewOff.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sunlitMeasuredWall } from './sunny.ts';
+import { DRAWN_BRICK_CAP, fitStockBrick } from './wallFit.ts';
+import { rgbToLab } from './brickTone.js';
+import { chunkWallExposure } from './chunkWallExposure.ts';
 import * as THREE from 'three';
 import { MATERIAL_SLOTS, CITY_ROOF, cityMeasuredGlassTint, cityTint, hexToRgb, rgbToHsl, PHOTO_WALL_CELL_MEAN, BRICK_CELL_MEAN, rgbToHex } from './palette.ts';
 import { BOX_PANE_UV, cityProgramKey, createCityLookMaterial, createCityUniforms, BRICK20_FROM, CITY_LIT_LEVEL, CITY_LIT_LEVELS, cityLitLevel, cityLookTint, SLOT_LAYERS, SLOT_LAYER_COUNT, cityLookEnabled, createCityLook, slotLayerOf, slotLayerBytes, slotParams, slotForMaterial, slotTintBytes, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
@@ -46,9 +49,9 @@ test('slot tints are the city palette mapping (one rule for recipe houses and la
   // Since the re-level (2026-10-30) the city look's chunks take the sunny wall exposure (litFacadeWallGain), so brick
   // without an exposure record takes the default look's generic sunlit gain (#73) too, and the slots still match the
   // chunks (building-look.spec "share one brick", #76). The legacy look keeps the plain tint.
-  assert.deepEqual(slotTintBytes('brick', '#9a5240'), [...hexToRgb(photoMatchedWallTint('brick', cityTint('brick', '#9a5240'), null, null, 'sunny')), 255]);
-  assert.notDeepEqual(slotTintBytes('brick', '#9a5240'), [...hexToRgb(cityTint('brick', '#9a5240')), 255]);
-  assert.deepEqual(slotTintBytes('brick', '#9a5240', null, 'legacy'), [...hexToRgb(cityTint('brick', '#9a5240')), 255]);
+  assert.deepEqual(slotTintBytes('brick', '#9a5240'), [...hexToRgb(photoMatchedWallTint('brick', cityTint('brick', fitStockBrick('#9a5240')), null, null, 'sunny')), 255]);
+  assert.notDeepEqual(slotTintBytes('brick', '#9a5240'), [...hexToRgb(cityTint('brick', fitStockBrick('#9a5240'))), 255]);
+  assert.deepEqual(slotTintBytes('brick', '#9a5240', null, 'legacy'), [...hexToRgb(cityTint('brick', fitStockBrick('#9a5240'))), 255]);
   assert.deepEqual(slotTintBytes('brick', '#808080', null, 'legacy'), [...hexToRgb(cityLookTint('brick', '#808080')), 255], 'the city look mapping (grey brick stays grey)');
   assert.deepEqual(slotTintBytes('stone', '#cfc2a6'), [...hexToRgb(cityLookTint('stone', '#cfc2a6')), 255], 'stone takes no gain');
   assert.deepEqual(slotTintBytes('glass', '#123456'), [255, 255, 255, 255]);
@@ -66,7 +69,7 @@ test('variants: one program per (lit, kind, uv, highlight); side does not split 
   const own = (v: CityVariant) => Object.keys(variantDefines(v)).filter(k => !k.startsWith('HL_')).sort();
   assert.deepEqual(own({ lit: false, kind: 'slot', uv: 'box', highlight: true }), ['CITY_BOX_UV', 'CITY_HIGHLIGHT', 'CITY_SLOT', 'CITY_SLOT_COUNT']);
   // Lit: box UVs and the highlight state are uniforms (cityVariantUniforms), not defines.
-  assert.deepEqual(own({ lit: true, kind: 'slot', uv: 'box', highlight: true }), ['CITY_SLOT', 'CITY_SLOT_COUNT', 'CITY_VARIANT_UNIFORMS']);
+  assert.deepEqual(own({ lit: true, kind: 'slot', uv: 'box', highlight: true }), ['CITY_SCAN', 'CITY_SLOT', 'CITY_SLOT_COUNT', 'CITY_VARIANT_UNIFORMS']);
   assert.deepEqual(own({ lit: false, kind: 'chunk' }), ['CITY_SLOT_COUNT']);
 });
 
@@ -264,7 +267,7 @@ test('review corrections: light slate keeps its lightness, mid-grey joinery and 
   // Grey brick stays neutral (no hue cast from the saturation floor); brick-coloured brick is the palette mapping.
   assert.ok(rgbToHsl(hexToRgb(cityLookTint('brick', '#696a65')))[1] < 0.12);
   assert.ok(rgbToHsl(hexToRgb(cityTint('brick', '#696a65')))[1] >= 0.119);
-  assert.equal(cityLookTint('brick', '#9a5240'), cityTint('brick', '#9a5240'));
+  assert.equal(cityLookTint('brick', '#9a5240'), cityTint('brick', fitStockBrick('#9a5240')));
   // A red-brown roof named slate takes the pantile tint.
   assert.equal(cityLookTint('slate', '#7d5144'), cityTint('roofTile', '#7d5144'));
   // Every other slot is the palette mapping.
@@ -351,11 +354,44 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   for (const slot of ['glass', 'door', 'frame', 'roofTile', 'slate', 'bitumen', 'paint'] as const) assert.equal(slotLayerOf(slot, { windowGrid: true }), slotLayerOf(slot), slot);
   // The GLB extra reaches the hints; a material without it is read as before.
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433', windowGrid: true } }, false), { slot: 'brick', tint: '#884433', inferred: false, windowGrid: true });
+  assert.equal(slotForMaterial({ userData: { signLabel: true, materialSlot: 'brick', tint: '#884433' } }, true), null, 'letters keep their own texture');
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
 });
 
+test('coplanar parts: a trim always wins from the wall in its plane, by less than a real step (note 4f960194, Rijksmuseum)', async () => {
+  const { COPLANAR_MAX_M, coplanarShare } = await import('./cityLook.ts');
+  for (const wall of ['brick', 'brick20', 'stucco', 'whiteStucco'] as const) for (const trim of ['stone', 'glass', 'door', 'white'] as const) for (const d of [5, 30, 90, 400]) {
+    // The worst tints: the wall's pushes it forward most, the trim's not at all.
+    const gap = (coplanarShare(trim, d, 0) - coplanarShare(wall, d, 1)) * d;
+    assert.ok(gap > 0, `${trim} in front of ${wall} at ${d} m`);
+    // A 24-bit depth buffer with the near plane at 0.3 m steps d^2 / (0.3 * 2^24) metres.
+    if (d <= 90) assert.ok(gap > 2 * d * d / (0.3 * 2 ** 24), `${trim}/${wall} at ${d} m: ${(gap * 1000).toFixed(2)} mm is more than two depth steps`);
+    assert.ok(coplanarShare(trim, d, 1) * d <= COPLANAR_MAX_M + 1e-9 && COPLANAR_MAX_M < 0.025, `${trim} at ${d} m moves less than the audit's least step`);
+  }
+});
+
+test("an open bay's dark lining keeps its place on screen and gives way to the shop's room", () => {
+  const uniforms = createCityUniforms(THREE), slot: CityVariant = { lit: true, kind: 'slot', uv: 'box' };
+  const plain = createCityLookMaterial(THREE, slot, uniforms), lining = createCityLookMaterial(THREE, { ...slot, lining: true }, uniforms);
+  assert.ok('CITY_LINING' in lining.defines); assert.ok(!('CITY_LINING' in plain.defines));
+  assert.notEqual(lining.customProgramCacheKey(), plain.customProgramCacheKey());
+  const lib = THREE.ShaderLib.lambert, shader = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: THREE.UniformsUtils.clone(lib.uniforms) };
+  lining.onBeforeCompile(shader, null);
+  assert.match(shader.vertexShader, /#ifdef CITY_LINING[\s\S]*gl_Position\.z = /); assert.doesNotMatch(shader.vertexShader, /gl_Position\.[xyw]+ =/);
+});
 test('sign letters keep the font texture they are cut from, whatever slot their colour was given', () => {
   const material = Object.assign(new THREE.MeshStandardMaterial({ map: new THREE.Texture() }), { userData: { signLabel: true, materialSlot: 'stucco', tint: '#ebe7e2' } });
   assert.equal(slotForMaterial(material, true), null);
   assert.equal(slotForMaterial(Object.assign(material, { userData: { materialSlot: 'stucco', tint: '#ebe7e2' } }), true)?.slot, 'stucco');
+});
+
+test('a chunk wall stays under the brick cap after its photo gain, measured or not', () => {
+  const chroma = ([r, g, b]: readonly number[]) => { const [, a, c] = rgbToLab([r, g, b]); return Math.hypot(a, c); };
+  const nassau = chunkWallExposure('face-nassau-145-152');
+  for (const [hex, source] of [['#9c674a', 'measured'], ['#a77457', 'measured'], ['#9c674a', null]] as const) {
+    const free = slotTintBytes('brick', hex, source, 'sunny', '#b8b897', nassau), held = slotTintBytes('brick', hex, source, 'sunny', '#b8b897', nassau, false, true);
+    assert.ok(chroma(held) <= DRAWN_BRICK_CAP + 0.7, `${hex} draws chroma ${chroma(held).toFixed(1)}`);
+    if (source) assert.ok(chroma(free) > 35, 'the fault: the gain alone draws orange');
+  }
+  assert.deepEqual(slotTintBytes('brick', '#745243', 'measured', 'sunny', '#bbb99a', nassau, false, true), slotTintBytes('brick', '#745243', 'measured', 'sunny', '#bbb99a', nassau), 'a brown wall is untouched');
 });

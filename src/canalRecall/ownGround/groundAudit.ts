@@ -56,7 +56,9 @@ export const railOnDeck = (lo: GroundLayer, hi: GroundLayer): boolean => hi === 
  * land under that street pokes through it. Only within STREET_OVER_TOP_M: a street higher up is on another level or off its
  * deck. The reverse, the grey top over the paving, is what riders saw as torn ground: check:deck-tops counts that.
  */
-export const STREET_OVER_TOP_M = 0.25;
+/** A pavement (SIDEWALK_TOP, 0.14 m) over a top with paving on every side (decks.ts COVERED_DEEP_M, 0.18 m), and 1 cm for the chords. It was
+ *  0.25, so every pavement on such a bridge counted as torn (Hoogoorddreef, 320 m2 at 0.26 m). */
+export const STREET_OVER_TOP_M = 0.33;
 const STREET_ON_TOP: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'square', 'parking']);
 
 /** A circle; `test`: and only where it holds (a band along a deck's cap ring: check-viaducts.ts edge faults). */
@@ -105,6 +107,8 @@ export interface AuditInput {
   dtm: (x: number, y: number) => number;
   windows?: readonly Window[];
   openRings?: readonly OpenRing[];
+  /** Does a surface of another cell cover (x, y)? That cell draws it whole, so nothing of this one there is no crack. */
+  neighbour?(x: number, y: number): boolean;
   resM?: number;
   /** Skip the T-junction pass (it is the slowest). */
   noTJunctions?: boolean;
@@ -257,6 +261,7 @@ export function auditCell(input: AuditInput): CellAudit {
         for (let li = 0; li < rasterLayers.length; li++) {
           if (buf_ok(bufs[li][o])) { covered = true; if (li < nSurface) present.push(li); if (RAISED.has(rasterLayers[li].layer)) raised = true; }
         }
+        if (!covered && input.neighbour?.(px, py)) continue;
         if (!covered) { record(narrow[o] ? 'crack' : 'void', 'none', px, py, sample); continue; }
         // Poke and z-fight: every pair of surface layers at the sample.
         let flagged = false, top = NaN, street = -Infinity;

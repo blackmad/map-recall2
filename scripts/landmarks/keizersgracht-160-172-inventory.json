@@ -1,0 +1,316 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-160-172",
+ "pand": "0363100012169069",
+ "brief": "scripts/landmarks/keizersgracht-160-172-brief.md",
+ "signature": [
+  "k170-step",
+  "k162-pediment",
+  "k162-front",
+  "k170-bands",
+  "l36-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 29.2,
+   "centre": [
+    4.8857725,
+    52.375894
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001543_pano_0000_002629",
+   "capturedAt": "2020-01-08",
+   "checked": true,
+   "items": [
+    {
+     "id": "l36-gable",
+     "kind": "crest",
+     "where": "swept gable with white claws and a shell on its round head",
+     "approxSizeM": [
+      5.2,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002629",
+     "how": "swept gable, sweptEdge, crest"
+    },
+    {
+     "id": "l36-pui",
+     "kind": "other",
+     "where": "white pui with an oval in the door light",
+     "approxSizeM": [
+      5.4,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002629",
+     "how": "puiPosts, ringSlab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-119",
+   "bearing": 119,
+   "lengthM": 24.5,
+   "centre": [
+    4.8860465,
+    52.3759265
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002972_pano_0002_000225",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-side",
+     "kind": "other",
+     "where": "Leliegracht 36: long side with its corner pui, white door frame and two dormers",
+     "approxSizeM": [
+      8.5,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002629",
+     "how": "front, framedDoor, dormer"
+    },
+    {
+     "id": "corner-side-sign",
+     "kind": "sign",
+     "where": "Leliegracht 36: small white notice board",
+     "approxSizeM": [
+      0.8,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "slab without text"
+    },
+    {
+     "id": "k172-dormer",
+     "kind": "crest",
+     "where": "172: dormer with scrolled cheeks",
+     "approxSizeM": [
+      2.2,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002629",
+     "how": "dormer, polys"
+    },
+    {
+     "id": "k170-step",
+     "kind": "crest",
+     "where": "170: step gable with chimney finial and red shutter",
+     "approxSizeM": [
+      4.2,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "step gable, slabs"
+    },
+    {
+     "id": "k170-bands",
+     "kind": "other",
+     "where": "170: white bands and wedges over the triple window",
+     "approxSizeM": [
+      5,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "longBand, polys"
+    },
+    {
+     "id": "k170-front",
+     "kind": "other",
+     "where": "170: black shop front with a small-paned light over it",
+     "approxSizeM": [
+      5,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "puiPosts, small-paned windows"
+    },
+    {
+     "id": "k168-mansard",
+     "kind": "crest",
+     "where": "168: slate mansard between white edges, pedimented dormer",
+     "approxSizeM": [
+      4.5,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "dormer, polys"
+    },
+    {
+     "id": "k166-door",
+     "kind": "other",
+     "where": "166: oak door in a white frame with a deep cornice",
+     "approxSizeM": [
+      1.8,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "framedDoor"
+    },
+    {
+     "id": "k164-door",
+     "kind": "other",
+     "where": "164: carved door frame under a bracketed cornice, star in its light",
+     "approxSizeM": [
+      2.6,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002629",
+     "how": "puiPosts, slabs, poly"
+    },
+    {
+     "id": "k164-awnings",
+     "kind": "canopy",
+     "where": "164: black awnings",
+     "approxSizeM": [
+      1.75,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002629",
+     "how": "slabs"
+    },
+    {
+     "id": "k164-attic",
+     "kind": "crest",
+     "where": "164: low white attic with lying lights above the lijst",
+     "approxSizeM": [
+      9.7,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "longBand"
+    },
+    {
+     "id": "k162-front",
+     "kind": "other",
+     "where": "162: stone cornices, brick piers with white blocks, round-headed windows",
+     "approxSizeM": [
+      9.2,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "slabs, polys, longBand"
+    },
+    {
+     "id": "k162-pediment",
+     "kind": "crest",
+     "where": "162: pediment with ball and weather vane",
+     "approxSizeM": [
+      5.5,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "polys, crest"
+    },
+    {
+     "id": "k162-lions",
+     "kind": "relief",
+     "where": "162: lion heads on the keystones",
+     "approxSizeM": [
+      0.3,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002629",
+     "how": "plain blocks"
+    },
+    {
+     "id": "k160-lijst",
+     "kind": "crest",
+     "where": "160: dentilled lijst with a hoist block",
+     "approxSizeM": [
+      5.6,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000241",
+     "how": "lijst, drawHoistBeam"
+    }
+   ]
+  },
+  {
+   "tag": "w03-300",
+   "bearing": 300,
+   "lengthM": 8.1,
+   "centre": [
+    4.885614,
+    52.3759895
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w04-299",
+   "bearing": 299,
+   "lengthM": 5,
+   "centre": [
+    4.8857475,
+    52.3761345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w05-299",
+   "bearing": 299,
+   "lengthM": 4.8,
+   "centre": [
+    4.885644,
+    52.376106
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w06-209",
+   "bearing": 209,
+   "lengthM": 4.6,
+   "centre": [
+    4.8856565,
+    52.376077
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
