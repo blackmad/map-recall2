@@ -322,7 +322,7 @@ Free for Antigravity:
 
 ## Shop card leftovers (P3, 2026-12-22)
 
-- 162 of 11,983 shops are matched on a looser name; `npm run shops:directory -- --report=<file>` lists them for a read-through.
+- 294 of 12,002 shops are matched on a looser name; `npm run shops:directory -- --report=<file>` lists them for a read-through.
 - Refresh `data/shops/listings.json.gz` (`shops:listings`) with the monthly `retail:refresh`: hours and websites age.
 - Building stories on the card are English in the Dutch game (`buildingFacts.ts` has no Dutch).
 
