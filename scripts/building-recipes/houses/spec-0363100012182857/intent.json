@@ -33,15 +33,6 @@
    "gable": "step",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e6e2d8",
-    "fascia": false,
-    "glazing": "transom",
-    "entrance": "left",
-    "stallriser": "medium",
-    "displayWindows": 4,
-    "evidence": "tall white pui with small-paned transom lights and two doors, 2025-01-08"
-   },
    "speklagen": {
     "spacing": 12,
     "courses": 2
@@ -59,7 +50,11 @@
    },
    "windowHeights": "diminishing",
    "windowShare": 0.6,
-   "windows": "sash-small-panes"
+   "windows": "sash-small-panes",
+   "retailSlot": {
+    "paint": "#e6e2d8",
+    "evidence": "tall white pui with small-paned transom lights and two doors, 2025-01-08"
+   }
   }
  ],
  "roof": {

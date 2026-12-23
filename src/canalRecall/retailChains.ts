@@ -61,6 +61,14 @@ export function chainForTags(tags: Record<string, string>): string | null {
 }
 /** The chain key a staged template word names ('@lidl'), or null. */
 export const chainOfWord = (word: string | undefined): string | null => (word && word.startsWith('@') ? word.slice(1) : null);
+/** A pand unit's chain: its '@<key>', else the chain of the unit's own template whose name is exactly the unit's. */
+export function unitChainKey(template: string, word: string | undefined): string | null {
+  if (!word) return null;
+  const key = chainOfWord(word);
+  if (key) return RETAIL_CHAINS[key] ? key : null;
+  const name = word.trim().toUpperCase();
+  return Object.keys(RETAIL_CHAINS).find(k => RETAIL_CHAINS[k].template === template && RETAIL_CHAINS[k].word.toUpperCase() === name) ?? null;
+}
 /** Lane chain-logos-20261116 (David 2026-11-16, "BENU has specific branding we are missing"): chains that draw their own
  *  board, letters and logo under their type's template even where that template's real look has not won its blind
  *  (Benu's pands are apotheek fronts, which otherwise letter APOTHEEK), and even where that template is real-only

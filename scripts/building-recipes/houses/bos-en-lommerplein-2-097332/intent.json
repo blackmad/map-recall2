@@ -33,15 +33,17 @@
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
- "otherWalls": "window-grid",
  "palette": {
-  "brick": "#5e4a44",
+  "brick": "#79726e",
   "frame": "#e6e6e2",
   "stone": "#9a9488",
   "door": "#2e2e30"
  },
  "roof": {
-  "material": "bitumen"
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "shellRepair": true,
  "closedBands": true,
@@ -63,7 +65,7 @@
     "sill": 0.15
    },
    "palette": {
-    "brick": "#5e4a44",
+    "brick": "#79726e",
     "frame": "#e6e6e2",
     "stone": "#9a9488"
    },
@@ -72,7 +74,7 @@
      0
     ],
     "lights": 3,
-    "sill": 0.0,
+    "sill": 0,
     "h": 0.72,
     "pier": 0.12,
     "transom": 0.7,
@@ -231,7 +233,7 @@
     "sill": 0.02
    },
    "palette": {
-    "brick": "#5e4a44",
+    "brick": "#79726e",
     "frame": "#e6e6e2",
     "stone": "#9a9488"
    },
@@ -240,7 +242,7 @@
      0
     ],
     "lights": 3,
-    "sill": 0.0,
+    "sill": 0,
     "h": 0.72,
     "pier": 0.12,
     "transom": 0.7,
@@ -320,7 +322,7 @@
     "sill": 0.02
    },
    "palette": {
-    "brick": "#5e4a44",
+    "brick": "#79726e",
     "frame": "#e6e6e2",
     "stone": "#9a9488"
    },
@@ -329,7 +331,7 @@
      0
     ],
     "lights": 3,
-    "sill": 0.0,
+    "sill": 0,
     "h": 0.72,
     "pier": 0.12,
     "transom": 0.7
@@ -404,7 +406,7 @@
     "sill": 0.02
    },
    "palette": {
-    "brick": "#5e4a44",
+    "brick": "#79726e",
     "frame": "#e6e6e2",
     "stone": "#9a9488"
    },
@@ -432,7 +434,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#5e4a44",
+    "brick": "#79726e",
     "frame": "#e6e6e2",
     "stone": "#9a9488"
    },
@@ -441,7 +443,7 @@
      0
     ],
     "lights": 3,
-    "sill": 0.0,
+    "sill": 0,
     "h": 0.72,
     "pier": 0.12,
     "transom": 0.7,
@@ -516,9 +518,106 @@
    ]
   }
  ],
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  3,
+  6,
+  7,
+  8,
+  9,
+  10,
+  12,
+  16,
+  18,
+  19,
+  20,
+  21,
+  25,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  40,
+  41,
+  42,
+  43,
+  44,
+  46,
+  48,
+  49,
+  50,
+  51,
+  52,
+  55,
+  56,
+  60,
+  61,
+  62,
+  63,
+  68,
+  69,
+  70,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  116,
+  117
+ ],
  "notes": [
   "Groups: 0 the square front's west 16 m (surface 58, w04-163 2024-09-18): the corner tower (a column of white-framed three-light windows to the top) beside the first balcony bays, the tower's top storeys over them; 1 the rest of the square front (surfaces 27, 57; w04-163 and w05-163 2024-09-18; groups 2 and 3 are its middle stretch, which 3DBAG cuts at 13.9 m (surfaces 1, 66, 82, 83) with the upper face set back behind the balconies (115, 64, 26), aligned to group 1's storey lines): four storeys of continuous balcony slabs with bar rails over a tall shop ground with a brick band, French windows between brick piers in a wide/two-light/one-light cadence; 4 the east front (surface 11, w01-73L 2024-11-21, behind autumn trees): punched windows whose cadence changes by storey (three-light pairs, singles), thin concrete ledges at the floor lines, tall shop ground.",
   "Colours: brick sampled sunlit on w04-163 and w05-163 (#85725a..#9a8067 in warm morning light) and set darker and cooler towards the overcast 2022 triage crop's purple-brown; slab edges and rails grey.",
-  "Other walls (window grid): the west and north fronts (no panorama within 35 m; walls w02-253, w03-343, w06-343 have no crop at any date) and the courtyard."
- ]
+  "Other walls (window grid): the west and north fronts (no panorama within 35 m; walls w02-253, w03-343, w06-343 have no crop at any date) and the courtyard.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): grey brick."
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "otherWalls": true
+ },
+ "budgetTriangles": 18000
 }

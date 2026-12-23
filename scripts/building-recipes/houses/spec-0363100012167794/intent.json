@@ -32,14 +32,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#312d2c",
-    "fascia": true,
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "evidence": "auto-place: bag-only (winkelfunctie); fascia colour measured on the strip 2022-12-15 span 1600-1766"
-   },
    "storeyHeights": [
     4,
     2.8,
@@ -56,7 +48,11 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#312d2c",
+    "evidence": "auto-place: bag-only (winkelfunctie); fascia colour measured on the strip 2022-12-15 span 1600-1766"
+   }
   }
  ],
  "roof": {

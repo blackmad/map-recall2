@@ -47,8 +47,8 @@
    "windows": "narrow",
    "deepBars": true,
    "palette": {
-    "brick": "#d4784c",
-    "frame": "#3a4448",
+    "brick": "#a5694c",
+    "frame": "#5a5450",
     "stone": "#c8b8a0"
    },
    "hand": [
@@ -84,28 +84,39 @@
    "wallSurfaces": [
     36
    ],
-   "system": "blank",
+   "system": "ribbon-windows",
    "storeys": 8,
    "baysPerStorey": 6,
    "ground": "glazed",
    "wallMaterial": "stone",
    "palette": {
-    "brick": "#8e9296",
-    "frame": "#5a6a74",
-    "stone": "#8e9296"
+    "brick": "#8f9698",
+    "frame": "#4e6a78",
+    "stone": "#8e9296",
+    "glass": "#4f7390"
    },
    "hand": [
     "palette",
     "system",
-    "cladding"
+    "cladding",
+    "windowShape",
+    "wallMaterial",
+    "ground",
+    "floorBands",
+    "dressings"
    ],
-   "cladding": {
-    "kind": "louvres",
-    "colour": "#a4a9ad",
-    "lines": "#34404a",
-    "pitch": 0.35,
-    "from": 0.13,
-    "to": 1
+   "windowShape": {
+    "w": 0.97,
+    "h": 0.42,
+    "sill": 0.3
+   },
+   "dressings": {
+    "colour": "#b4b9ba",
+    "bands": {
+     "at": [
+      "floor"
+     ]
+    }
    }
   },
   {
@@ -124,7 +135,7 @@
    "windows": "narrow",
    "deepBars": true,
    "palette": {
-    "brick": "#3f2e26",
+    "brick": "#6b4a3b",
     "frame": "#d8d4c8",
     "stone": "#9a9890"
    },
@@ -132,7 +143,8 @@
     "system",
     "baysPerStorey",
     "windowGroup",
-    "windowShape"
+    "windowShape",
+    "palette"
    ],
    "windowShape": {
     "w": 0.7,
@@ -145,11 +157,111 @@
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  3,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  28,
+  29,
+  32,
+  33,
+  34,
+  37,
+  38,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  116,
+  117
+ ],
  "roof": {
   "material": "slate",
   "flatHex": "#74767a",
-  "pitchedHex": "#74767a"
+  "pitchedHex": "#74767a",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
   "brick": "#a0502e",
@@ -166,7 +278,8 @@
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 2 take the photo's wall and glass colour, window shape, bay count and front class; walls[2] glass #2a2a27 not used (not darker than the wall #3f2e26 by 10 L*, or tinted): kit glass kept.",
   "Refit 2026-10-25 (issue #59): walls[0] (w01-160L) the bays hold groups of three narrow windows (windowGroup 3: 54 windows against the photo 45 columns), smaller in the two stepped top storeys, in the sunlit orange brick #d4784c (was #a0502e; the crop reads #efa169 in low sun). walls[1] (w02-250L) the tower front is grey aluminium louvre blades over dark glass: cladding louvres #a4a9ad at 0.35 m over #34404a from 0.13 of the height, on a glazed ground (was ribbon windows in a grey skin). walls[2] (w03-340) pairs of narrow windows per bay (windowGroup 2). budgetTriangles 14000 for the 270 grouped openings. Gate misreads, allowed as inferred: walls[0] the crop is blown out in low sun and its left third is the louvre tower, which the gate reads as a 17 m ribbon on storey 3; walls[1] the gate reads the model wall as the dark ground behind the louvres and the photo gaps between blades as glazing; walls[2] the mask merges each pair into one wide opening (columns 6, wide) where the model counts 18 narrow windows.",
   "roof.flatHex #74767a: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5385: slot slate, rgb 115/115/115, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
-  "roof.pitchedHex #74767a: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5385: slot slate, rgb 115/115/115, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+  "roof.pitchedHex #74767a: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5385: slot slate, rgb 115/115/115, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): grey bands and blue window strips on the tower."
  ],
  "measured": {
   "date": "2026-10-14",
@@ -174,7 +287,8 @@
    0,
    1,
    2
-  ]
+  ],
+  "otherWalls": true
  },
- "budgetTriangles": 14000
+ "budgetTriangles": 15000
 }

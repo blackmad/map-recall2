@@ -1,0 +1,219 @@
+{
+ "schemaVersion": 1,
+ "id": "flevoparkweg-hout",
+ "pand": "0363100012090775",
+ "brief": "scripts/landmarks/flevoparkweg-hout-brief.md",
+ "signature": [
+  "weathered-boards",
+  "window-band",
+  "rain-pipes",
+  "stair"
+ ],
+ "walls": [
+  {
+   "tag": "w01-184",
+   "bearing": 184,
+   "lengthM": 34,
+   "centre": [
+    4.9522365,
+    52.365809
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_14-09-48_00103",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w01-184",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w02-357",
+   "bearing": 357,
+   "lengthM": 32.4,
+   "centre": [
+    4.952714,
+    52.3659005
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00044",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "weathered-boards",
+     "kind": "other",
+     "where": "dark boards over two storeys",
+     "approxSizeM": [
+      32,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "timber-front-kit boardedWall"
+    },
+    {
+     "id": "window-band",
+     "kind": "window-shape",
+     "where": "row of tall windows under the roof edge",
+     "approxSizeM": [
+      31,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "openings with posts every 0.95 m"
+    },
+    {
+     "id": "rain-pipes",
+     "kind": "other",
+     "where": "white rain pipe at every house",
+     "approxSizeM": [
+      0.12,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "pipe"
+    },
+    {
+     "id": "stair",
+     "kind": "other",
+     "where": "open glazed stair between the wings with a yellow roof edge",
+     "approxSizeM": [
+      4.5,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "closed box with openings and a gold slab"
+    }
+   ]
+  },
+  {
+   "tag": "w03-177",
+   "bearing": 177,
+   "lengthM": 31.9,
+   "centre": [
+    4.952721,
+    52.3658035
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-53-26_00028",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w03-177",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w04-4",
+   "bearing": 4,
+   "lengthM": 29.6,
+   "centre": [
+    4.952207,
+    52.3659055
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00037",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w04-4",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w05-274",
+   "bearing": 274,
+   "lengthM": 7.5,
+   "centre": [
+    4.9519865,
+    52.3658805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_11-00-38_02123",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w05-274",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "openings cut in the wall"
+    }
+   ]
+  },
+  {
+   "tag": "w06-87",
+   "bearing": 87,
+   "lengthM": 7.5,
+   "centre": [
+    4.9529545,
+    52.3658765
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00053",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w06-87",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00044",
+     "how": "openings cut in the wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

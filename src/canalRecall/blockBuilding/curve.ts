@@ -83,3 +83,36 @@ export function runBayAxes(panels: Panel[], run: PanelRun, bays: number, halfWin
   for (let i = 1; i < 20; i++) for (const phase of [i * pitch / 40, -i * pitch / 40]) { const l = layout(phase); if (l.cost < best.cost - 1e-6) best = l; }
   return best.out;
 }
+
+/** Narrowest strip of a window on a bent wall (m): less reads as a slit. */
+export const MIN_LIGHT_M = 0.3;
+
+/**
+ * Windows that run round a bend whose facets are narrower than a window (opt-in, the copied walls of `like-fronts`): the
+ * same rhythm as `runBayAxes`, but every facet takes the part of the window that falls on it, `margin` in from its
+ * joints, so a round corner reads as one window in slim lights instead of a plain drum. At most one light per facet;
+ * a facet between two windows, or with less than MIN_LIGHT_M of one, stays wall. `narrow` picks the facets to fill: the
+ * ones that hold whole windows keep their own axes. Panel index -> light (u from `uMin`).
+ */
+export function runLights(panels: Panel[], run: PanelRun, bays: number, halfWin: number, narrow: (panel: number) => boolean = () => true, margin = 0.08): Map<number, {centre: number; widthM: number}> {
+  const pitch = run.lengthM / Math.max(1, bays), layout = (phase: number) => {
+    const out = new Map<number, {centre: number; widthM: number}>();
+    let glass = 0;
+    run.panels.forEach((pi, i) => {
+      if (!narrow(pi)) return;
+      const lo = run.offsets[i] + margin, hi = run.offsets[i] + panels[pi].uMax - panels[pi].uMin - margin;
+      let a = 0, b = 0;
+      for (let k = -1; k <= bays; k++) {
+        const s = (k + 0.5) * pitch + phase, x = Math.max(lo, s - halfWin), y = Math.min(hi, s + halfWin);
+        if (y - x > b - a) { a = x; b = y; }
+      }
+      if (b - a < MIN_LIGHT_M) return;
+      glass += b - a;
+      out.set(pi, {centre: Math.round(((a + b) / 2 - run.offsets[i]) * 1000) / 1000, widthM: Math.round((b - a) * 1000) / 1000});
+    });
+    return {out, glass};
+  };
+  let best = layout(0);
+  for (let i = 1; i < 10; i++) for (const phase of [i * pitch / 20, -i * pitch / 20]) { const l = layout(phase); if (l.glass > best.glass + 1e-6) best = l; }
+  return best.out;
+}
