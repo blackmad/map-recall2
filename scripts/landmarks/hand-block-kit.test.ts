@@ -15,7 +15,7 @@ test('a stepped wall rises at both ends; a 3DBAG triangle rising from one end do
 
 // ---- zoned walls (lane hand-blocks-d-20261123) ----------------------------------------------------------------------
 import type {BuildingTools} from './cultural-builders';
-import {buildHandBlock, type BlockOpts, type Src} from './hand-block-kit';
+import {buildHandBlock, sideColours, wallInfo, type BlockOpts, type Front, type Src} from './hand-block-kit';
 
 /** One 12 m x 8 m box on the shell: four rectangular walls, a flat roof. */
 function boxSrc(): Src {
@@ -1479,4 +1479,15 @@ test('clearOfFoot: an opening standing on a band line is lifted clear of it, not
   assert.equal(clearOfFoot(door, 2.5), door, 'crossing the line is another matter');
   assert.ok(!isEntrance(door) && isStoopDoor(door), 'the door of singel-20-34, w05-123, stands on its stoop');
   assert.ok(!isStoopDoor({...door, o: {}}), 'a tall window beside it is no door');
+});
+test('sidesFollowFront: the sides of a corner house take its front, the rear and the next house keep the block wall', () => {
+  // two houses in a row (x 0..6 and 6..12), fronts on z = 0; the first is ochre, the block's wall brick
+  const wall = (a: number[], c: number[]) => ({type: 'WallSurface', rings: [[[a[0], 0, a[1]], [c[0], 0, c[1]], [c[0], 8, c[1]], [a[0], 8, a[1]]]]});
+  const house = (x0: number, x1: number) => [wall([x1, 0], [x0, 0]), wall([x0, 0], [x0, 6]), wall([x0, 6], [x1, 6]), wall([x1, 6], [x1, 0])];
+  const src = {nativeRing: [[0, 0], [12, 0], [12, 6], [0, 6]], surfaces: [...house(0, 6), ...house(6, 12)], surfacePand: [0, 0, 0, 0, 1, 1, 1, 1]} as unknown as Src;
+  const infos = src.surfaces.map((s, i) => wallInfo(src, s, i));
+  const n = infos[0]!.f.n as P2;
+  const F = {tag: 'f', a: [0, 0], b: [12, 0], n, segs: [{s: [0, 6], bands: [[99, 'ochre']], wins: []}, {s: [6, 12], bands: [[99, 'brick']], wins: []}]} as unknown as Front;
+  const owner = new Map(infos.map((w, i) => [i, i === 0 || i === 4 ? {F, s0: i === 0 ? 0 : 6} : null]));
+  assert.deepEqual([...sideColours(infos, owner, src.surfacePand!)].sort((a, c) => a[0] - c[0]), [[1, 'ochre'], [3, 'ochre'], [5, 'brick'], [7, 'brick']]);
 });

@@ -114,7 +114,10 @@ const TEXEL_BYTES: Record<number, number> = {
   0x881B: 8, 0x881A: 8, 0x8230: 8, 0x8D88: 8, 0x8D76: 8, 0x8CAD: 8, // RGB16F (padded), RGBA16F, RG32F, RGBA16I/UI, DEPTH32F_STENCIL8
   0x8815: 16, 0x8814: 16, 0x8D82: 16, 0x8D70: 16, // RGB32F (padded), RGBA32F, RGBA32I/UI
   0x1909: 1, 0x1906: 1, 0x190A: 2, // unsized LUMINANCE, ALPHA, LUMINANCE_ALPHA
+  0x8DBB: 0.5, 0x8DBC: 0.5, 0x8DBD: 1, 0x8DBE: 1, 0x8E8C: 1, 0x8E8D: 1, 0x8E8E: 1, 0x8E8F: 1, // BC4, BC5, BC7, BC6H (block-compressed)
 };
+/** The block-compressed formats: their 4-byte estimate would be up to eight times what the GPU holds, so they count their own size in both figures. */
+const isBlockCompressed = (internalformat: unknown) => typeof internalformat === 'number' && ((internalformat >= 0x8DBB && internalformat <= 0x8DBE) || (internalformat >= 0x8E8C && internalformat <= 0x8E8F));
 /** Bytes per texel of `internalformat` at its decoded size (4 for RGBA8 and anything unknown). */
 export function texelBytes(internalformat: unknown): number {
   return typeof internalformat === 'number' ? TEXEL_BYTES[internalformat] ?? 4 : 4;
@@ -228,8 +231,8 @@ export class GlResident {
     // texImage3D(target, level, internalformat, width, height, depth, border, format, type, source)
     wrap('texImage3D', a => { const b = ArrayBuffer.isView(a[9]) ? a[9].byteLength : a[3] * a[4] * a[5] * BYTES_PER_TEXEL; this.textureLevel(a[0], a[1], b, ArrayBuffer.isView(a[9]) ? b : decodedOf(b, a[2])); });
     // texStorage2D(target, levels, internalformat, width, height): the whole mip chain at once.
-    wrap('texStorage2D', a => { const b = chainBytes(a[3], a[4], 1, a[1]); this.textureLevel(a[0], 'storage', b, decodedOf(b, a[2])); });
-    wrap('texStorage3D', a => { const b = chainBytes(a[3], a[4], a[5], a[1]); this.textureLevel(a[0], 'storage', b, decodedOf(b, a[2])); });
+    wrap('texStorage2D', a => { const b = chainBytes(a[3], a[4], 1, a[1]), d = decodedOf(b, a[2]); this.textureLevel(a[0], 'storage', isBlockCompressed(a[2]) ? d : b, d); });
+    wrap('texStorage3D', a => { const b = chainBytes(a[3], a[4], a[5], a[1]), d = decodedOf(b, a[2]); this.textureLevel(a[0], 'storage', isBlockCompressed(a[2]) ? d : b, d); });
     wrap('renderbufferStorage', a => { const b = a[2] * a[3] * BYTES_PER_TEXEL; this.renderbufferStorage(b, decodedOf(b, a[1])); });
     wrap('renderbufferStorageMultisample', a => { const b = a[3] * a[4] * BYTES_PER_TEXEL * Math.max(1, a[1]); this.renderbufferStorage(b, decodedOf(b, a[2])); });
     wrap('deleteBuffer', a => this.delete('buffer', a[0]));

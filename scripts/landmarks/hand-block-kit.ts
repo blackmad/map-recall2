@@ -94,7 +94,7 @@ export type Front = {tag: string; a: P2; b: P2; n: P2; segs: Seg[]; extra?: (b: 
    * model-fixes-20261212; before, they were dropped without a word). `false` keeps the old drop for a front whose newly cut
    * openings still fail the openings gate and wait for a photo check (named in the lane's hand-back). Absent: cut. */
   bandCut?: boolean};
-export type Src = {surfaces: Surface[]; nativeRing: number[][]};
+export type Src = {surfaces: Surface[]; nativeRing: number[][]; /** building index of every surface, in a block of several */ surfacePand?: number[]};
 
 export const rows = (s: number, w: number, ys: [number, number][], o?: OpenOpts): Win[] => ys.map(y => ({s, w, y, o}));
 /** Openings at each of `ss` (centres), one per row in `ys`. */
@@ -256,6 +256,10 @@ export type BlockOpts = {
    * buildings whose unmeasured walls (courtyard, party lines) each take their building's brick. Rebuilt front walls keep their
    * segments' bands; set-back walls keep `setbackColour`. Absent: as before. */
   wallFor?: (w: WallGeom) => Col;
+  /** A building's side walls take the colour of its own measured front, not the block's `wall` (sideColours below): the
+   * corner house of a row has one brick round the corner (note f047e3ca, the Kruidvat block on the Kinkerstraat). Needs
+   * `src.surfacePand`. Rear walls keep `wall`. Absent: as before. */
+  sidesFollowFront?: boolean;
   /** Shell colour by roof surface, in place of `roof` (lane blocks-gratama-olympia-20261206: the red pantiles of a broken
    * saddle roof beside the grey flat roofs of one block; `roofSlope` gives a roof polygon's pitch). Absent: as before. */
   roofFor?: (s: Surface) => Col;
@@ -687,6 +691,15 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
   if (!F.ownEdge) coping(b, w, o.ledge);
 }
 
+/** The block's options with another colour for the walls that would take `wall`, in the grid and in a zone's bands. */
+function withWall(o: BlockOpts, colour: Col): BlockOpts {
+  const zoned = o.zoned && ((g: WallGeom): Zone | null => {
+    const z = o.zoned!(g);
+    return z && {...z, bands: z.bands.map(([top, c]): [number, Col] => [top, c === o.wall ? colour : c])};
+  });
+  return {...o, wall: colour, wallFor: undefined, ...(zoned ? {zoned} : {})};
+}
+
 function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts, runCols?: RunCols) {
   const setback = w.yb > o.setbackAbove, storey = o.storey ?? 2.9, first = o.firstSill ?? 3.9;
   if (o.zoned && !o.plain?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt})) {
@@ -778,6 +791,38 @@ export function turnedFront(F: Front): Front {
   // a wall's own direction is (n.z, -n.x): wallInfo
   return (F.b[0] - F.a[0]) * F.n[1] - (F.b[1] - F.a[1]) * F.n[0] < 0 ? {...F, a: F.b, b: F.a} : F;
 }
+/**
+ * The colour of a building's own front for each of its side walls (`BlockOpts.sidesFollowFront`), by surface index. Starts at
+ * the building's measured front walls and walks along its walls from corner to corner; a wall that looks away from the front
+ * (a rear wall) is left out and ends the walk. The front's colour is the one its bands have at 6 m, by length.
+ */
+export function sideColours(infos: (WallInfo | null)[], owner: Map<number, {F: Front; s0: number} | null>, pandOf: number[]): Map<number, Col> {
+  const byPand = new Map<number, WallInfo[]>(), out = new Map<number, Col>();
+  for (const w of infos) if (w) { const l = byPand.get(pandOf[w.i]) ?? []; l.push(w); byPand.set(pandOf[w.i], l); }
+  const ends = (w: WallInfo): P2[] => { const {origin: o, tangent: t} = w.f; return [[o[0], o[1]], [o[0] + t[0] * w.len, o[1] + t[1] * w.len]]; };
+  const touch = (a: WallInfo, c: WallInfo) => a.yb < c.yt && c.yb < a.yt && ends(a).some(p => ends(c).some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.25));
+  for (const walls of byPand.values()) {
+    const lengths = new Map<Col, number>(), fronts = walls.filter(w => owner.get(w.i));
+    for (const w of fronts) {
+      const {F, s0} = owner.get(w.i)!;
+      for (const seg of F.segs) {
+        const l = Math.min(w.len, seg.s[1] - s0) - Math.max(0, seg.s[0] - s0);
+        if (l < 0.5) continue;
+        const y = Math.min(6, w.yt - 1), c = (seg.bands.find(q => y < q[0]) ?? seg.bands[seg.bands.length - 1])[1];
+        lengths.set(c, (lengths.get(c) ?? 0) + l);
+      }
+    }
+    const colour = [...lengths].sort((a, c) => c[1] - a[1])[0]?.[0];
+    if (!colour) continue;
+    const seen = new Set(fronts.map(w => w.i)), queue = fronts.map(w => ({w, n: owner.get(w.i)!.F.n}));
+    for (let q = queue.shift(); q; q = queue.shift()) for (const w of walls) {
+      if (seen.has(w.i) || owner.get(w.i) || !touch(q.w, w)) continue;
+      if (w.f.n[0] * q.n[0] + w.f.n[1] * q.n[1] < -0.5) continue;
+      seen.add(w.i); out.set(w.i, colour); queue.push({w, n: q.n});
+    }
+  }
+  return out;
+}
 
 export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   const fronts = o.fronts.map(turnedFront);
@@ -800,6 +845,7 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   const rebuilt = new Set(infos.filter((w): w is WallInfo => !!w && w.rect && w.len > 0.3).map(w => w.i));
   const drawnInShell = (i: number) => rebuilt.has(i) && infos[i]?.stepped !== true;
   const owner = new Map<number, {F: Front; s0: number} | null>(infos.filter((w): w is WallInfo => !!w).map(w => [w.i, frontOf(fronts, w)]));
+  const sides = o.sidesFollowFront && o.src.surfacePand ? sideColours(infos, owner, o.src.surfacePand) : undefined;
   addShell(b, src as never, {
     wall: o.wall as string, roof: o.roof as string,
     skip: (_s, i) => drawnInShell(i),
@@ -807,7 +853,8 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
     wallFor: (s, i) => {
       const own = o.shellWallFor?.(s);
       if (own !== undefined) return own as string;
-      const w = infos[i];
+      const w = infos[i], side = sides?.get(i);
+      if (side !== undefined) return side as string;
       if (o.wallFor && w) return o.wallFor({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) as string;
       const ow = owner.get(i);
       return (ow ? ow.F.segs[0].bands[ow.F.segs[0].bands.length - 1][1] : o.wall) as string;
@@ -831,7 +878,10 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
       frontWall(b, w, ow.F, ow.s0, o);
       const d = (w.cx - ow.F.a[0]) * ow.F.n[0] + (w.cz - ow.F.a[1]) * ow.F.n[1], area = w.len * (w.yt - w.yb), p = planes.get(ow.F) ?? {sum: 0, area: 0};
       planes.set(ow.F, {sum: p.sum + d * area, area: p.area + area});
-    } else gridWall(b, w, o, runColsOf?.(w));
+    } else {
+      const side = sides?.get(w.i);
+      gridWall(b, w, side === undefined || side === o.wall ? o : withWall(o, side), runColsOf?.(w));
+    }
   }
   flushFaces(b);
   for (const F of fronts) {

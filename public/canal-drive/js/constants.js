@@ -4,25 +4,6 @@
 
 const GAME_VERSION = 'canal-prototype-0.1';
 
-// --- Movie Quotes (Smokey and the Bandit, 1977) ---
-const BANDIT_QUOTES = [
-  { text: "What we're dealing with here is a complete lack of respect for the law.", character: 'Sheriff Buford T. Justice' },
-  { text: "For the money, for the glory, and for the fun. Mostly for the money.", character: 'Bandit' },
-  { text: "Give me a diablo sandwich, a Dr. Pepper, and make it quick, I'm in a hurry.", character: 'Sheriff Buford T. Justice' },
-  { text: "There is no way, no way, that you could come from my loins.", character: 'Sheriff Buford T. Justice' },
-  { text: "You must be part coon dog, 'cause you make 'em all look like slow motion.", character: 'Bandit' },
-  { text: "Nobody makes Sheriff Buford T. Justice look like a possum's pecker!", character: 'Sheriff Buford T. Justice' },
-  { text: "I'm not givin' up! I'm never gonna give up!", character: 'Sheriff Buford T. Justice' },
-  { text: "When you tell somebody somethin', it depends on what part of the country you're standin' in.", character: 'Bandit' },
-  { text: "You can think about it... but don't do it.", character: 'Bandit' },
-  { text: "The goddamn Germans got nothin' to do with it.", character: 'Sheriff Buford T. Justice' },
-  { text: "My hat blew off, daddy.", character: 'Junior' },
-  { text: "I hope your goddamn head was in it.", character: 'Sheriff Buford T. Justice' },
-  { text: "You sumbitches couldn't close an umbrella!", character: 'Sheriff Buford T. Justice' },
-  { text: "Hold my hat.", character: 'Sheriff Buford T. Justice' },
-  { text: "What do you think they do for excitement in this town? Sit around and watch the cars rust.", character: 'Bandit' },
-];
-
 // --- Display ---
 // The logical drawing space. Fixed 16:9 on desktop; on a phone it becomes the
 // CSS viewport so the canvas fills the screen and type keeps its intended size.

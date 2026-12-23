@@ -558,6 +558,8 @@ export interface HudNameInput {
    *  ("Katten brug" prints as Kattenbrug; bridgeDisplayNames.ts). Withholding
    *  is still decided on the raw `roadName`. */
   shownName?: string;
+  /** Teach first (teachFirst.ts): a street never met, which shows its sign instead of being asked. */
+  teaches?: boolean;
 }
 
 /**
@@ -574,6 +576,7 @@ export interface HudNameInput {
  */
 export function hudWithholdsRouteName(input: HudNameInput): boolean {
   if (input.promptName) return true;
+  if (input.teaches) return false;
   if (input.candidateName && input.candidateName !== input.currentName) return true;
   if (!input.roadName || input.roadName === input.currentName) return false;
   return !input.revealed && !input.learned;
