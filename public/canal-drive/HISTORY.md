@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Water over the quays while the city loads (2026-12-23)
+
+David: "lots of broken ground here - look at all that blue water poking through the ground" (Prins Hendrikkade, half a minute after opening). Fully loaded the place is whole.
+
+- **The cause:** a cell's roads-first stand-in had streets only, at street level. The land and water under it were the overview's, which lies 12 m below z = 0 at street zoom
+  (`OVERVIEW_STREET_Z`, for the polders). Seen at a slant its shoreline slid over the quays.
+- **The fix:** `standInLand.ts` gives a stand-in its own ground: land cut on the full cell's shoreline, lawns and shrubs, water at its level, a wall between. Ditches under 4 m wide wait for the full cell.
+- **At the seam:** a full cell leaves its land out under streets that a neighbour's file holds. Its stand-in now stays, 1.5 m lower, until the neighbours are in (`standInFate` `sink`).
+- **Counted** (`check:loading-ground`, 291 cells in 20 s, may only fall): land where water shows went from 5,171,290 m2 in all 291 cells to 225 m2 in 5. A stand-in builds in 65 ms (median, one
+  process; 95 % under 190 ms), was 8 ms; a full cell takes 1 to 4 s.
+
 ## Cycle paths wrongly made grey (2026-12-22)
 
 - The register calls some red cycle paths grey, and the photo test looked at one 20 m spot, under trees at the Cornelis Lelylaan. All 2,079 grey pieces over 60 m² were measured

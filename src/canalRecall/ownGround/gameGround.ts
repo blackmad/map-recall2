@@ -76,7 +76,7 @@ import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { SETT_SCAN, settScan } from '../look/settScan.js';
 import { SLAB_SCAN, slabScan, TILE_SCAN, tileScan } from '../look/tileScan.js';
 import { bayLinesFlag, pavingLooksFlag } from '../paving/load.js';
-import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT } from './roadsFirst.js';
+import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT, STAND_IN_SINK_M } from './roadsFirst.js';
 import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTracks.js';
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
 import { groundPrefetchFlag, prefetchStep, PREFETCH_MAX_MS, PREFETCH_POLL_MS, type StartView } from './groundPrefetch.js';
@@ -1131,7 +1131,9 @@ export class OwnGround {
     // Roads first: a stand-in goes once its cell has dissolved in over it (the far part of that cell stays hidden under it).
     if (this.standIns.size) for (const key of [...this.standIns.keys()]) {
       const r = this.resident.get(key);
-      if (standInFate(true, !!r, !!r?.fade) === 'drop') { this.dropStandIn(key); this.standInStats.replaced++; }
+      const waits = GroundStore.neighbours(key).some(k => this.wantedKeys.has(k) && this.store.covers(k) && !this.resident.has(k));
+      const fate = standInFate(true, !!r, !!r?.fade, waits), mesh = this.standIns.get(key)!.mesh;
+      if (fate === 'drop') { this.dropStandIn(key); this.standInStats.replaced++; } else if (fate === 'sink' && mesh.position.z === 0) { mesh.position.z = -STAND_IN_SINK_M; mesh.updateMatrix(); mesh.updateMatrixWorld(true); }
     }
     for (const f of this.far.values()) for (const [key, mesh] of f.parts) {
       const r = this.resident.get(key);
