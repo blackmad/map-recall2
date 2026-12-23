@@ -57,12 +57,12 @@ test('a 1.0 m facet stays plain; a squeeze under 0.7 stays plain', () => {
   assert.ok(narrowFacetFit(1.4, BAY, 7, one(1.5)), '(1.4 - 0.3) / 1.5 = 0.73');
 });
 
-// The mesh: a c19 block whose 18 m street front bends 10 deg out and back over a 1.8 m facet (one wall run: under
+// The mesh: a c19 block whose 18 m street front bends 10 deg out and back over a 1.25 m facet (one wall run: under
 // RUN_TURN_DEG), the facet across a window of the run's grid.
 const kx = 111320 * Math.cos(ORIGIN.lat * Math.PI / 180);
 const ll = (x: number, y: number) => [ORIGIN.lng + x / kx, ORIGIN.lat + y / 110540];
 const block = (props: Record<string, unknown> = {}) => {
-  const a = 10 * Math.PI / 180, p: Array<[number, number]> = [[0, 0], [8.4, 0], [8.4 + 1.8 * Math.cos(a), 1.8 * Math.sin(a)]];
+  const a = 10 * Math.PI / 180, p: Array<[number, number]> = [[0, 0], [8.4, 0], [8.4 + 1.25 * Math.cos(a), 1.25 * Math.sin(a)]];
   p.push([p[2][0] + 8, p[2][1]], [p[2][0] + 8, -12], [0, -12]);
   return { type: 'Feature' as const, properties: { id: 'NL.IMBAG.Pand.narrow-facet', height: 15, minHeight: 0, facade: 'c19-priorBrickRed', facadeStyle: 'c19', constructionYear: 1905, ...props },
     geometry: { type: 'Polygon', coordinates: [[...p, p[0]].reverse().map(([x, y]) => ll(x, y))] } };
@@ -80,7 +80,7 @@ const draw = (f: ReturnType<typeof block>, on: boolean) => {
 test('mesh: on, the bent facet draws a window and adds no triangle; off draws plain wall as before', () => {
   const off = draw(block(), false), on = draw(block(), true);
   assert.equal(off.fits.length, 0);
-  assert.ok(off.plain.some(l => Math.abs(l - 1.8) < 0.02), `the fixture blanks the 1.8 m facet: ${off.plain}`);
+  assert.ok(off.plain.some(l => Math.abs(l - 1.25) < 0.02), `the fixture blanks the 1.25 m facet: ${off.plain}`);
   assert.ok(on.fits.length >= 1, `fits on: ${on.fits}`);
   assert.notDeepEqual(on.arrays, off.arrays, 'the fixture bites');
   assert.equal(on.arrays[0].length, off.arrays[0].length, 'same vertices');
