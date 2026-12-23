@@ -26,6 +26,7 @@
 // OSM stays for routing, paint and the fallback: covered ways (roadCells
 // coverWays) emit no bands; cells without the extract and the far ring keep bands.
 
+import { flipThin } from './flipThin.js';
 import { densify, densifyOnRelief, withoutJumps, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
 import { interiorPoint, SurfaceIndex, type SurfaceRaster } from './parks.js';
 import { bollards, LIFT, ROAD_MARK_LIFT } from './streets.js';
@@ -693,6 +694,8 @@ export interface RoadBuildInput {
    * So does a cell with a dry way deck streets pass under (wayDecks.ts passesUnder; the Europaboulevard under the A10 was cut away).
    */
   carryLand?: HeightFn;
+  /** Boxes of the canal bridges with a surveyed street under them: the ground there gets rounder triangles than ear clipping's fans (flipThin.ts). */
+  rounderNear?: readonly (readonly number[])[];
   /** The same for cutting ground polygons that are no street (verges, berms); absent: as `carryLand`. */
   carryGreen?: HeightFn;
   /** The riding surface with the decks (GroundSurface.height), for h ≥ 1 polygons; see `deckLevelHeight`. */
@@ -823,6 +826,10 @@ export function deckShare(flat: readonly number[], tris: readonly number[], onDe
   return total > 0 && on >= DECK_SHARE_MIN * total && kept.length ? kept : null;
 }
 
+/** How near a `rounderNear` box a ground polygon's own box comes, metres. */
+const AT_BRIDGE_M = 10;
+const boxOfFlat = (f: ArrayLike<number>): [number, number, number, number] => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = 0; i < f.length; i += 2) { x0 = Math.min(x0, f[i]); y0 = Math.min(y0, f[i + 1]); x1 = Math.max(x1, f[i]); y1 = Math.max(y1, f[i + 1]); } return [x0, y0, x1, y1]; };
+
 export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadBuildInput): { layers: Partial<Record<RoadLayer, MeshArrays>>; stats: RoadBuildStats; skipped: Set<number>; /** bridgeCarry: a deck polygon of any cell of the index that is drawn low over the ground (the land under it may go). */ lowDeck?: (k: number) => boolean } {
   const t0 = Date.now();
   const layers: Partial<Record<RoadLayer, MeshArrays>> = {};
@@ -923,6 +930,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const groundHeight: HeightFn = covers ? (x, y) => { const f = covers.floor(x, y); return f === f ? f : streetHeight(x, y); } : streetHeight;
   /** The pieces in a strip: its floor up to its edges (a vertex on the wall line takes the floor, not the street). */
   const floorHeight: HeightFn = covers ? (x, y) => { const f = covers.floor(x, y, COVER_EDGE_REACH_M); return f === f ? f : streetHeight(x, y); } : streetHeight;
+  const atBridge = (flat: ArrayLike<number>): boolean => { if (!input.rounderNear?.length) return false; const b = boxOfFlat(flat); return input.rounderNear.some(o => o[0] - AT_BRIDGE_M < b[2] && o[2] + AT_BRIDGE_M > b[0] && o[1] - AT_BRIDGE_M < b[3] && o[3] + AT_BRIDGE_M > b[1]); };
   // drapeSeal.ts (GROUND_TRIALS, buildCell passes it): the ground polygons' T-junctions sealed across the whole build.
   const sealCtx: DrapeSealCtx | undefined = input.drapeSeal ? { splitAt: new Map(), jobs: [] } : undefined;
   for (let k = 0; k < index.own; k++) {
@@ -1008,6 +1016,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const lift = ROAD_LIFT[cls];
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
+    // The street under a canal bridge and the ground beside it (rounderNear).
+    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && atBridge(flat) ? flipThin(c, q, height) : q);
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).
     let fine: DeckSideFine | undefined;
     if (rec.h === 0 && !far && input.decksNear) {
@@ -1023,7 +1033,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         const f = flatten(piece);
         if (f.flat.length < 6) continue;
         const step = input.dataStep?.(f.flat[0], f.flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
-        drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
+        drapeAdaptive(layer, f.flat, shape(f.flat, earcut(f.flat, f.holes)), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
       }
     } else {
       const tol = redPlane ? RED_CYCLE_TOL : DRAPE_TOL[cls], low = isLow(cls);
@@ -1032,7 +1042,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const step = input.dataStep?.(flat[0], flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale;
       const floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
-      drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
+      drapeAdaptive(layer, flat, shape(flat, tris), height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
     }
     // covers: the parts in a roof's strip on the passage floor (the drape is measured there: no coarse gates).
     for (const piece of floorPieces) {

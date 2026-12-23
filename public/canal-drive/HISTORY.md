@@ -54,6 +54,11 @@ under a canal bridge (`surveyedUnder`). The street is right: main had left about
   kerb line now breaks where it would rise over 1 m at more than 60 % (`withoutJumps`), everywhere in the city.
 
 What is left of the count, 256 m², is main's own 224 plus 32 m² of thin triangles in the flat road that was missing.
+- **Rounder triangles under such a bridge (`flipThin.ts`, 2026-12-23):** the street put back was ear-clipped into fans up to 20 m long and 0.3 m high along its bends.
+  At a canal bridge with a surveyed street under it (`rounderNear`) the ground polygons get their inner diagonals turned (constrained Delaunay); corners, outline
+  and area stay. Here 256.4 -> 168.4 m² of edge faults (thin 124.4 -> 47.1, poke 111.8 -> 106.5, float 19.3 -> 13.3), under the 226.4 + 5 % it had to meet.
+  Two things tried and dropped: turning uneven quads too stood a 4 m fin of asphalt against the abutment while the count called it better; and at every bridge
+  in the city it took a quarter off the edge faults, but slopes crossed the land more (2_-4 +86 m², 4_0 +71 m²).
 
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
