@@ -28,6 +28,21 @@ export function tuftsOf(cells: readonly { u: number; z: number; tone: number }[]
     return { u: mid(l.map(c => c.u)), z: mid(l.map(c => c.z)), size: SIZES[Math.min(2, l.length - 1)], tone: l.map(c => c.tone).sort((a, b) => a - b)[l.length >> 1], out: (top + 1) * 2 * CELL_M > SHRUB_M ? 0 : Math.min(3, 1 + Math.min(steps(u, z, -1, 0), steps(u, z, 1, 0)), 1 + steps(u, z, 0, 1)) };
   });
 }
+/** The highest a plant's lowest leaves may be read and still grow from the ground: a pot, a bicycle or a parked car hid the rest. */
+const GROWS_CELLS = 6, SCRAP_CELLS = 6;
+/** A plant's cells, each part of it that hangs together brought down to the ground where its lowest leaves are; a scrap high on a wall goes. `shut(u)`: a door is there. */
+export function grounded<T extends { u: number; z: number }>(cells: readonly T[], shut: (u: number) => boolean = () => false): T[] {
+  const at = new Map(cells.map(c => [`${c.u},${c.z}`, c])), out: T[] = [];
+  for (const first of cells) {
+    if (!at.delete(`${first.u},${first.z}`)) continue;
+    const part = [first]; for (const c of part) for (const u of [-1, 0, 1]) for (const z of [-1, 0, 1]) { const k = `${c.u + u},${c.z + z}`, next = at.get(k); if (next) { at.delete(k); part.push(next); } }
+    const foot = Math.min(...part.map(c => c.z)); if (foot > GROWS_CELLS && part.length < SCRAP_CELLS) continue;
+    out.push(...part); if (!foot || foot > GROWS_CELLS) continue;
+    const lowest = new Map<number, T>(); for (const c of part) if (c.z < (lowest.get(c.u)?.z ?? 99)) lowest.set(c.u, c);
+    for (const c of lowest.values()) if (c.z <= foot + 2 && !shut(c.u)) for (let z = 0; z < c.z; z++) out.push({ ...c, z });
+  }
+  return out;
+}
 export function encodeFronts(fronts: readonly { a: P2; b: P2; tufts: readonly Tuft[] }[]): Map<string, LeafTile> {
   const out = new Map<string, LeafTile>();
   for (const { a, b, tufts } of fronts) {

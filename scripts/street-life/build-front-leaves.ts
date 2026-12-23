@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { gunzipSync } from 'node:zlib';
 import { decodeGreens, type GreenTile } from '../../src/canalRecall/frontGreens/extract.ts';
 import { CELL_M } from '../../src/canalRecall/frontGreens/frontMask.ts';
-import { encodeFronts, leafTone, tuftsOf, type Tuft } from '../../src/canalRecall/frontGreens/leaves.ts';
+import { encodeFronts, grounded, leafTone, tuftsOf, type Tuft } from '../../src/canalRecall/frontGreens/leaves.ts';
 import { GREEN_SHADE } from '../../src/canalRecall/frontGreens/models.ts';
 import { toLocal } from '../../src/canalRecall/terraces/extract.ts';
 import type { FrontMasks } from './read-fronts.ts';
@@ -61,7 +61,7 @@ for (const f of readdirSync(READ).filter(n => n.endsWith('.json') && existsSync(
       let shift = 0, least = covers(0).length;
       for (let s = 1; s * CELL_M <= SHIFT_M && least; s++) for (const m of [s, -s]) if (u0 + m >= 0 && u1 + m < columns) { const n = covers(m * CELL_M).length; if (n < least) { least = n; shift = m; } }
       if (shift) count.moved++;
-      const gone = new Set(covers(shift * CELL_M)); cells = cells.filter(c => !gone.has(c));
+      const gone = new Set(covers(shift * CELL_M)); cells = grounded(cells.filter(c => !gone.has(c)), u => mine.some(([p, q]) => (u + 0.5 + shift) * CELL_M > p && (u + 0.5 + shift) * CELL_M < q));
       if (cells.length < 2) { count.atDoor++; continue; }
       count.kept++;
       if (LIST) list.push({ a, b, p: cells.map(c => [c.u, c.z, c.r, c.g, c.bl, c.sure]) });

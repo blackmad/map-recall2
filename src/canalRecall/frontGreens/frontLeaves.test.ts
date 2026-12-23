@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toLocal } from '../terraces/extract.js';
 import { agreed, CELL_M, isLeaf, PER, plantsOf, ROWS } from './frontMask.js';
-import { decodeLeaves, encodeFronts, leafTone, tuftsOf } from './leaves.js';
+import { decodeLeaves, encodeFronts, leafTone, grounded, tuftsOf } from './leaves.js';
 import { TUFTS, TUFT_R, tuftModel } from './tuft.js';
 
 const N = 200;
@@ -32,3 +32,9 @@ test('a tuft is off the wall, half a metre, and light from afar', () => {
   for (const id of TUFTS) { const m = tuftModel(id), lo = tuftModel(id, true); assert.ok(m.triangles < 140 && lo.triangles <= 40, `${m.triangles} ${lo.triangles}`); for (let i = 0; i < m.positions.length; i += 3) { assert.ok(m.positions[i + 1] > -0.12); assert.ok(Math.hypot(m.positions[i], m.positions[i + 2]) < TUFT_R * 1.7); } }
 });
 test('a cell is a whole number of steps', () => assert.equal(ROWS % PER, 0));
+test('a shrub read from its middle up reaches the ground, not in front of a door; a climber stays high and a scrap goes', () => {
+  const block = (u0: number, u1: number, z0: number, z1: number) => Array.from({ length: (u1 - u0) * (z1 - z0) }, (_, i) => ({ u: u0 + i % (u1 - u0), z: z0 + Math.floor(i / (u1 - u0)) }));
+  const has = (l: readonly { u: number; z: number }[], u: number, z: number) => l.filter(c => c.u === u && c.z === z).length;
+  const shrub = grounded(block(0, 4, 3, 6), u => u === 3); assert.deepEqual([0, 1, 2, 3].map(u => has(shrub, u, 0)), [1, 1, 1, 0]); assert.equal(shrub.length, 12 + 9);
+  assert.equal(grounded(block(0, 4, 9, 13)).length, 16); assert.equal(grounded(block(0, 2, 9, 11)).length, 0);
+});
