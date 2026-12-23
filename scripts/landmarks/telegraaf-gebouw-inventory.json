@@ -194,7 +194,7 @@
    "capturedAt": "2021-03-08",
    "checked": true,
    "items": [],
-   "note": "the 2021 view of the north side shows the neighbours (red-finned glass building, older houses), not this pand's walls"
+   "note": "the 2021 view shows the older houses next door; the red-finned glass bay and the brick house over it belong to this pand's BAG ring and are drawn on the front (n-glass-bay, n-gable)"
   },
   {
    "tag": "w07-270",
@@ -315,7 +315,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002033_pano_0000_000786",
-     "how": "telegraaf-gebouw-builder.ts annex(): glass-block slabs on its faces"
+     "how": "telegraaf-gebouw-builder.ts annex(): three bands cut into the corner, running round it"
     },
     {
      "id": "n-lettering",
@@ -399,7 +399,7 @@
      ],
      "plan": "modelled",
      "seenIn": "b_20250109_1300_Track10_Sphere_00124",
-     "how": "telegraaf-gebouw-builder.ts creamBay(): cream cladding slab, slatted openings"
+     "how": "telegraaf-gebouw-builder.ts stairBay(): pale stone blocks folded to an edge, white corner windows with broad slats round the edge on four storeys"
     },
     {
      "id": "n-grey-corner",
@@ -409,9 +409,33 @@
       3.5,
       24
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "b_20250109_1300_Track10_Sphere_00124",
-     "how": "telegraaf-gebouw-builder.ts greyCorner(): cladding on the 3DBAG faces, slit windows; the rounding is the 3DBAG chamfer"
+     "how": "telegraaf-gebouw-builder.ts stairBay(): the straight stone part with four slit windows, over a recessed foot with poster cases"
+    },
+    {
+     "id": "n-glass-bay",
+     "kind": "other",
+     "where": "north corner: glass bay of five storeys behind pairs of red-brown steel fins, dark lattice bands at the floors, canted corner",
+     "approxSizeM": [
+      5.8,
+      23.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00861",
+     "how": "telegraaf-gebouw-builder.ts glassBay()"
+    },
+    {
+     "id": "n-gable",
+     "kind": "window-shape",
+     "where": "brick gable set back over the glass bay, one great window under its slopes and a small one below",
+     "approxSizeM": [
+      6.5,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-30_05-16-46_00861",
+     "how": "telegraaf-gebouw-builder.ts northHouse()"
     }
    ]
   },

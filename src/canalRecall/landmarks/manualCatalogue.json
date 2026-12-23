@@ -54692,7 +54692,9 @@
       "canopyGlass": "#9aa7a4",
       "concrete": "#c4c6c0",
       "sandstone": "#e2dccb",
-      "greyBrick": "#8e8c84",
+      "greyBrick": "#d2cdbf",
+      "red": "#6d3a37",
+      "paintBlack": "#26272a",
       "white": "#e4e0d6"
     },
     "attribution": {

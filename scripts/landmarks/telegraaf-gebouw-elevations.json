@@ -10,7 +10,7 @@
    "columns": 6,
    "symmetric": false,
    "gables": 0,
-   "note": "Six groups of three white-framed windows on four storeys (w07 thumb shows three groups, w11 thumb two more, w10 alt and w12 the pier rhythm). Each group is three windows divided by white frames only, so by the ribbon convention a group is one opening: six per row, six axes. The glass-block panels under the groups are glazing of blocks, not windows, and the ground storey is shopfront and doors divided by mullions (rows not counted: null). The tower at the south end is not symmetric with the north end. alongM keeps the 1930 front only (the slim brick bay, cream bay and grey corner to the north are later and carry their own windows); heightM stops at the coping (the set-back top storey and the tower are not in the street view).",
+   "note": "Six groups of three white-framed windows on four storeys (w07 thumb shows three groups, w11 thumb two more, w10 alt and w12 the pier rhythm). Each group is three windows divided by white frames only, so by the ribbon convention a group is one opening: six per row, six axes. The glass-block panels under the groups are glazing of blocks, not windows, and the ground storey is shopfront and doors divided by mullions (rows not counted: null). The tower at the south end is not symmetric with the north end. alongM keeps the 1930 front only (the slim brick bay, stone stair bay and glass bay to the north are later and carry their own windows); heightM stops at the coping (the set-back top storey and the tower are not in the street view).",
    "depthBand": 3,
    "rows": [
     null,
@@ -19,10 +19,7 @@
     6,
     6
    ],
-   "alongM": [
-    11.6,
-    43.05
-   ],
+   "alongM": [16.6, 49.0],
    "heightM": [
     0,
     28.6

@@ -4353,6 +4353,11 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     white: {slot: 'paint', measured: '#efebe0', why: 'white museum shop frames'},
     glass: {slot: 'glass', why: 'window glass'},
   },
+  'telegraaf-gebouw': {
+    greyBrick: {slot: 'stone', measured: '#d2cdbf', why: 'palette name only: the pale stone blocks of the stair bay'},
+    red: {slot: 'paint', measured: '#6d3a37', why: 'palette name only: the red-brown steel fins of the glass bay'},
+    paintBlack: {slot: 'paint', measured: '#26272a', why: 'the dark gate and the hoist arms'},
+  },
   paradiso: {
     brick: {slot: 'brick', measured: '#8c6653', why: 'warm brown brick of all fronts (2025 sunlit and 2024 overcast crops)'},
     ochre: {slot: 'brick', measured: '#c9925c', why: 'palette name only: the orange-yellow brick dressings round every opening'},
