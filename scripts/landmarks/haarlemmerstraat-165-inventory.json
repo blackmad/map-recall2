@@ -1,0 +1,405 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-165",
+ "pand": "0363100012169278",
+ "brief": "scripts/landmarks/haarlemmerstraat-165-brief.md",
+ "signature": [
+  "corner-windows",
+  "white-cornices",
+  "balconies",
+  "arcade",
+  "old-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-44",
+   "bearing": 44,
+   "lengthM": 26.5,
+   "centre": [
+    4.889825,
+    52.381117
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02142",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-windows",
+     "kind": "window-shape",
+     "where": "a white three-storey corner window on each of the four houses, turned out towards the corner of the canal",
+     "approxSizeM": [
+      2.85,
+      9.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02142",
+     "how": "shoppingStreet(): wedge 0.1 to 0.78 m out, glazed front and side"
+    },
+    {
+     "id": "sash-pairs",
+     "kind": "window-shape",
+     "where": "pairs of white windows with a low transom on three storeys, small attic lights in threes",
+     "approxSizeM": [
+      1.1,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02142",
+     "how": "PAIRS, HROWS, ATTIC"
+    },
+    {
+     "id": "hoist-beams",
+     "kind": "other",
+     "where": "a black hoist beam and hook over each corner window",
+     "approxSizeM": [
+      0.14,
+      1.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02142",
+     "how": "slab with hook"
+    },
+    {
+     "id": "chimneys",
+     "kind": "other",
+     "where": "brick chimneys on the party walls",
+     "approxSizeM": [
+      0.7,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02142",
+     "how": "prisms over the party walls"
+    },
+    {
+     "id": "shop-windows",
+     "kind": "other",
+     "where": "six windows of Ekoplaza between white piers on a dark tiled foot; three stand at an angle in their bay",
+     "approxSizeM": [
+      2.8,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02142",
+     "how": "open live bays without a door; the angled panes are drawn flat"
+    },
+    {
+     "id": "porch",
+     "kind": "other",
+     "where": "open porch of the flats with a display case, brown timber door",
+     "approxSizeM": [
+      2.7,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02144",
+     "how": "hole 2.2 m deep with door and glass case"
+    },
+    {
+     "id": "goods-door",
+     "kind": "other",
+     "where": "white double door with grey kick plates between two dark side lights",
+     "approxSizeM": [
+      2.25,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02144",
+     "how": "cut 0.22 m back"
+    },
+    {
+     "id": "skip",
+     "kind": "other",
+     "where": "a skip with building waste",
+     "approxSizeM": [
+      8,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_03-46-32_02142",
+     "skip": {
+      "reason": "temporary",
+      "note": "rubbish of the day"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "entrance",
+   "bearing": 30,
+   "lengthM": 3.2,
+   "centre": [
+    4.889636,
+    52.381186
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00676",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-glass",
+     "kind": "window-shape",
+     "where": "four storeys of white framed glass over a cream band",
+     "approxSizeM": [
+      2.9,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00676",
+     "how": "shoppingStreet(): J, five panes a storey"
+    },
+    {
+     "id": "ekoplaza-sign",
+     "kind": "sign",
+     "where": "EKOPLAZA in white over the doors",
+     "approxSizeM": [
+      2.4,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00676",
+     "how": "the live shop's own sign in the entrance bay"
+    }
+   ]
+  },
+  {
+   "tag": "w07-30",
+   "bearing": 30,
+   "lengthM": 7.4,
+   "centre": [
+    4.889566,
+    52.381242
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02137",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner-snackbar",
+     "kind": "other",
+     "where": "snack bar under blue-grey panels, tiled counter with yellow stripes, one post before it, open corner of the arcade beside it",
+     "approxSizeM": [
+      5,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02137",
+     "how": "arcade(): live bay C"
+    },
+    {
+     "id": "blank-gable",
+     "kind": "other",
+     "where": "brick end wall over a white painted ground storey, one column of windows at its east end",
+     "approxSizeM": [
+      7.4,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_02137",
+     "how": "rest(): plain wall, E with windows"
+    },
+    {
+     "id": "street-signs",
+     "kind": "other",
+     "where": "street name plates and traffic signs",
+     "approxSizeM": [
+      0.8,
+      0.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_03-46-32_02137",
+     "skip": {
+      "reason": "too-small",
+      "note": "too small"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-300",
+   "bearing": 300,
+   "lengthM": 24.4,
+   "centre": [
+    4.889436,
+    52.381095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00331",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "white cornice with a row of slots on every gable, hoist beam from a white stone",
+     "approxSizeM": [
+      4.7,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00331",
+     "how": "gable(): cornice, lid, 14 slots, beam"
+    },
+    {
+     "id": "gable-windows",
+     "kind": "window-shape",
+     "where": "two wide windows a storey, slightly arched; a tapering window at the top",
+     "approxSizeM": [
+      1.62,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00331",
+     "how": "gable()"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "three balconies with white slats and green rails between the gables, pierced white parapet above",
+     "approxSizeM": [
+      3.36,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00331",
+     "how": "loggia()"
+    },
+    {
+     "id": "arcade",
+     "kind": "other",
+     "where": "white beams on slim square posts (0.44 m) under the gables, the balconies' higher underside between them, on a brick step; shops along the back",
+     "approxSizeM": [
+      23.85,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241121_1354_Track01_Sphere_00508",
+     "how": "arcade(); depth 2.6 m inferred from the oblique views"
+    },
+    {
+     "id": "murals",
+     "kind": "other",
+     "where": "painted faces and graffiti on the back wall and shutters",
+     "approxSizeM": [
+      2.3,
+      3.9
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_03-46-32_00331",
+     "skip": {
+      "reason": "temporary",
+      "note": "not the building's"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w06-296",
+   "bearing": 296,
+   "lengthM": 7.6,
+   "centre": [
+    4.889295,
+    52.380975
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00327",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "box-windows",
+     "kind": "window-shape",
+     "where": "white box window over the pavement, twice",
+     "approxSizeM": [
+      3.7,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00327",
+     "how": "boxWindow()"
+    },
+    {
+     "id": "drive",
+     "kind": "other",
+     "where": "open drive to the yard under the second box window",
+     "approxSizeM": [
+      3.8,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00327",
+     "how": "hole 5 m deep (depth inferred)"
+    }
+   ]
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 12.5,
+   "centre": [
+    4.889184,
+    52.380861
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_00325",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "old-gables",
+     "kind": "other",
+     "where": "the last two fronts as old canal houses: a bell gable and a neck gable with claw pieces, paned sashes",
+     "approxSizeM": [
+      8.6,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00325",
+     "how": "oldFronts()"
+    },
+    {
+     "id": "flats-entrance",
+     "kind": "other",
+     "where": "brown timber entrance with letter boxes",
+     "approxSizeM": [
+      3.1,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00325",
+     "how": "southFoot(): E"
+    },
+    {
+     "id": "practice-windows",
+     "kind": "window-shape",
+     "where": "white paned windows of the two studios below",
+     "approxSizeM": [
+      3.4,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_00325",
+     "how": "oldFronts(): GA, GB"
+    },
+    {
+     "id": "practice-sign",
+     "kind": "sign",
+     "where": "metal letters amsterdamfysio",
+     "approxSizeM": [
+      2.6,
+      0.3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-16_03-46-32_00325",
+     "skip": {
+      "reason": "temporary",
+      "note": "tenant's sign, not confirmed for today; plain band drawn"
+     }
+    }
+   ]
+  }
+ ]
+}

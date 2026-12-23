@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-57-59",
+ "pand": "0363100012179578",
+ "brief": "scripts/landmarks/haarlemmerstraat-57-59-brief.md",
+ "signature": [
+  "gable",
+  "shell",
+  "shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 15.1,
+   "centre": [
+    4.8929215,
+    52.3798095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 5.5,
+   "centre": [
+    4.8929465,
+    52.379886
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02193",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "broad neck gable between carved stone wings, with a shell in its round crown",
+     "approxSizeM": [
+      5.4,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0002",
+     "how": "scrollNeckGable, shellArch"
+    },
+    {
+     "id": "shell",
+     "kind": "other",
+     "where": "small carved shell between the two floors",
+     "approxSizeM": [
+      0.8,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0002",
+     "how": "shellArch"
+    },
+    {
+     "id": "shop",
+     "kind": "other",
+     "where": "cream shop front, a dark door between two show windows",
+     "approxSizeM": [
+      5.5,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002361_pano_0002",
+     "how": "shopBay"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "sarphatistraat-141",
+  "pand": "0363100012170471",
+  "replaces": "the generated office block the city data drew",
+  "identity": {
+    "addresses": "Sarphatistraat 131-A (StudiJob, with Career Pilots), 131-B (UvA and HvA Job Service), 141K (Albert Heijn) and the flats above; the BAG lists 37 verblijfsobjecten",
+    "bouwjaar": 2001,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "22 December 2026: Albert Heijn 141K has its own page on the chain's site (store 1009); StudiJob, Career Pilots and UvA / HvA Job Service lettered on the panoramas of 2025-06-19"
+  },
+  "streetNAP": 1.257,
+  "partyWallBearings": [
+    72,
+    252,
+    342
+  ],
+  "partyWallNote": "Only the street front is free: both ends and the back adjoin other pands (BAG tiles), the west neighbour rises higher.",
+  "zeroAt": [
+    4.91209,
+    52.36215
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "id": "oude-waal-24-33",
+ "name": "Oude Waal 24-33",
+ "heightMetres": 21,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012182143 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "panden 0363100012182143 Oude Waal 33; 0363100012182121 Oude Waal 32; 0363100012182122 Oude Waal 31; 0363100012182120 Oude Waal 30; 0363100012182113 Oude Waal 29; 0363100012182112 Oude Waal 28; 0363100012182111 Oude Waal 27; 0363100012182158 Oude Waal 26; 0363100012182115 Oude Waal 24-25 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#5a3c31",
+  "bronze": "#50423a",
+  "pink": "#5b352c",
+  "sandstone": "#5f493d",
+  "brick": "#2a2827",
+  "greyBrick": "#474d5a",
+  "blue": "#6d7376",
+  "ochre": "#e2dccb",
+  "green": "#1c2623"
+ },
+ "attribution": {
+  "title": "Oude Waal 24-33",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  133,
+  313
+ ]
+}

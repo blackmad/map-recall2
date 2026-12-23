@@ -5,7 +5,7 @@ import {buildHandBlock, drawHoistBeam, longBand, retailBay, squareFrontTops, typ
 import {houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import type {BellCrestSpec} from './shell-gable-fit';
 import {rollaagBand} from './shell-gable-fit';
-import {neckGable, type NeckGableSpec} from './neck-gable';
+import {bellGable, scrollNeckGable} from './canal-gables';
 import {steppedGable} from '../../src/canalRecall/landmarks/steppedGable';
 import {bell, cells, cornice, dateStone, dormer, faceWindow, footScroll, front, gableEndsOn, line, nearestRing, onFront, pair, proud,
   stripesBetween, windowKinds, type Line} from './canal-monument-row-kit';
@@ -111,7 +111,7 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
     shells.surfaces[w.i] = {...w.sf, rings: w.sf.rings.map(q => q.map(p => [p[0] + n[0] * 0.04 * side, p[1], p[2] + n[1] * 0.04 * side]))};
   }
   // every bell, neck and stepped top stands on a level wall: the fronts squared to its foot
-  const tops: [string, number][] = [['k9', 12.8], ['k15', 12.1], ['k16', 12.9], ['k17', 10.8], ['k18', 10.0], ['k19', 12.2], ['k27', 12.0],
+  const tops: [string, number][] = [['k9', 12.8], ['k15', 12.1], ['k16', 12.9], ['k17', 9.95], ['k18', 9.6], ['k19', 11.95], ['k27', 12.0],
     ['k31', 9.4], ['k38', 9.1]];
   let surfaces = shells.surfaces;
   for (const [k, top] of tops) {
@@ -123,8 +123,6 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
   const src = {...raw0, surfaces, surfacePand: surfPand};
 
   const hoist = (t: BuildingTools, F: FR, s: number, y: number) => drawHoistBeam(t, F, s, y, {c: C.white, reach: 0.8, out: 0.05, hood: {pitch: 40, half: 0.26}});
-  const neck = (t: BuildingTools, F: FR, g: Omit<NeckGableSpec, 'x0' | 'x1' | 'thick'>, wall: Col) =>
-    neckGable(t, proud(F.f), {x0: 0.05, x1: F.len - 0.05, thick: 0.35, ...g}, {wall: C.white, trim: C.white, neck: wall});
   const crest = (t: BuildingTools, F: FR, g: BellCrestSpec, wall: Col, openings?: {s: number; w: number; y: [number, number]}[]) =>
     bell(t, F, g, wall, {openings, rollaag: {width: 0.14, colour: C.white}});
   // a spout gable's white coping over the shell's pointed front, from the eaves at both ends to the apex
@@ -233,32 +231,31 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
     at(0.55, 0.7, [0.1, 3.4], DOOR(2.6)), at(1.6, 0.8, [1.2, 3.6], SHOP(1)), at(2.7, 0.8, [0.1, 3.4], DOOR(2.6)), at(3.5, 0.55, [1.2, 3.6], SHOP(1)),
   ], (t, F) => {
     cornice(t, F, 4.2, 4.5, 0.15, 0.25, C.white);
-    neck(t, F, {axis: 2.0, neckHalf: 1.18, shoulderY: 10.8, clawTopY: 11.6, corniceY: 14.4, corniceH: 0.2, corniceHalf: 1.35, apexY: 15.3, crown: 'segment'}, C.brick);
-    faceWindow(t, F, 2.0, 11.0, 0.7, 0.9, 0.05, FD);
-    for (const s of [0.6, 3.4]) { ringSlab(t, F.f, s, 10.4, 0.24, 0.36, 0.06, C.white, 0); disc(t, F.f, s, 10.4, 0.24, 0.04, C.dark, 0); }
-    slab(t, F.f, 1.97, 9.55, 0.75, 0.45, 0.05, C.white, 0);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.0, neckHalf: 1.15, shoulderY: 10.8, clawTopY: 13.6, corniceY: 14.1, corniceH: 0.22, corniceHalf: 1.33, apexY: 15.0, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.brick, stone: C.white, frame: C.frame, footY: 9.95, scroll: 0.32, wingTop: 0.18, crownHalf: 1.1, ledge: true, tympanum: C.white, lights: [{s: 2.0, w: 0.8, y: [10.2, 11.35], cols: 1, sill: C.white}, ...[0.6, 3.4].map(s => ({s, w: 0.42, y: [10.1, 10.52] as [number, number], head: 'oval' as const, cols: 2, rows: 2, ring: {w: 0.1, c: C.white}}))]});
+    slab(t, F.f, 1.97, 9.45, 0.75, 0.45, 0.05, C.white, 0);
     slab(t, F.f, 1.94, 7.0, 0.9, 0.5, 0.04, C.white, 0);
     hoist(t, F, 2.0, 13.4);
   });
 
   // ---- 18 and 19: neck gables with segmental crowns -------------------------------------------------------------------------------
-  const f18 = front('w01-104', L.k18, [[3.9, C.white], [99, C.brick]], [
+  const f18 = front('w01-104', L.k18, [[3.9, C.white], [99, C.black]], [
     at(0.65, 0.8, [4.4, 6.6], SASH(1, 3)), at(2.0, 0.9, [4.4, 6.6], SASH(2, 3)), at(3.4, 0.75, [4.4, 6.6], SASH(1, 3)),
     at(0.65, 0.8, [7.3, 9.0], SASH(1, 3)), at(2.0, 0.9, [7.3, 9.0], SASH(2, 3)), at(3.4, 0.75, [7.3, 9.0], SASH(1, 3)),
     at(1.2, 1.8, [1.0, 3.5], SHOP(2)), at(3.2, 0.9, [0.2, 3.5], DOOR(2.7)),
   ], (t, F) => {
     cornice(t, F, 3.65, 3.9, 0.15, 0.2, C.white);
-    neck(t, F, {axis: 2.0, neckHalf: 1.0, shoulderY: 10.0, clawTopY: 10.8, corniceY: 11.9, corniceH: 0.15, corniceHalf: 1.15, apexY: 12.6, crown: 'segment'}, C.brick);
-    faceWindow(t, F, 2.0, 10.3, 0.8, 0.95, 0.05, FD);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.0, neckHalf: 0.95, shoulderY: 9.75, clawTopY: 11.2, corniceY: 11.85, corniceH: 0.18, corniceHalf: 1.08, apexY: 12.75, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.black, stone: C.white, frame: C.frame, footY: 9.6, scroll: 0.32, wingTop: 0.18, crownHalf: 0.95, shell: true, ledge: true, lights: [{s: 2.0, w: 0.95, y: [9.75, 10.85], cols: 2, rows: 2, sill: C.white}]});
   });
-  const f19 = front('w01-104', L.k19, [[4.3, C.white], [99, C.light]], [
+  const f19 = front('w01-104', L.k19, [[4.3, C.white], [99, C.black]], [
     ...cells([1.0, 2.83, 4.66], 1.0, [pair(4.6, 6.5), pair(7.3, 9.0), pair(9.7, 11.2)], SASH(2, 3)),
     at(1.1, 0.9, [1.5, 3.4], SHOP(1)), at(3.1, 2.2, [1.4, 3.5], SHOP(3)), at(5.0, 0.9, [0.2, 3.5], DOOR(2.7)),
   ], (t, F) => {
     cornice(t, F, 4.0, 4.3, 0.15, 0.2, C.white);
-    neck(t, F, {axis: 2.83, neckHalf: 1.15, shoulderY: 12.2, clawTopY: 13.0, corniceY: 15.0, corniceH: 0.2, corniceHalf: 1.35, apexY: 15.9, crown: 'segment'}, C.light);
-    faceWindow(t, F, 2.83, 12.35, 0.85, 1.05, 0.05, FD);
-    hoist(t, F, 2.83, 14.2);
+    bellGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.83, neckHalf: 1.2, shoulderY: 12.2, clawTopY: 14.2, corniceY: 14.7, corniceH: 0.2, corniceHalf: 1.38, apexY: 15.35, thick: 0.45},
+      {flush: true, brick: C.black, stone: C.white, frame: C.frame, footY: 11.95, band: 0.26, feet: {kind: 'scroll', r: 0.36}, crest: {kind: 'palmette', h: 0.65}, lights: [{s: 2.83, w: 1.05, y: [12.05, 13.4], cols: 2, sill: C.white}]});
+    hoist(t, F, 2.83, 14.55);
   });
 
   // ---- 20: the spout gable of 1682 over its loading-door column ----------------------------------------------------------------
@@ -345,9 +342,9 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
     at(1.05, 1.0, [0.2, 3.9], DOOR(3.0)), ...cells([2.73, 4.4], 1.2, [pair(1.3, 3.8)], SHOP(2)),
   ], (t, F) => {
     cornice(t, F, 4.1, 4.4, 0.15, 0.25, C.white);
-    neck(t, F, {axis: 2.73, neckHalf: 1.15, shoulderY: 12.0, clawTopY: 13.2, corniceY: 14.9, corniceH: 0.2, corniceHalf: 1.35, apexY: 15.8, crown: 'segment'}, C.brick);
-    faceWindow(t, F, 2.73, 12.3, 0.9, 1.1, 0.05, FD);
-    hoist(t, F, 2.73, 14.2);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 2.73, neckHalf: 1.2, shoulderY: 12.35, clawTopY: 15.0, corniceY: 15.45, corniceH: 0.24, corniceHalf: 1.4, apexY: 16.25, crown: 'segment', thick: 0.45},
+      {flush: true, brick: C.brick, stone: C.white, frame: C.frame, footY: 12.0, scroll: 0.32, wingTop: 0.18, crownHalf: 0.75, shell: true, ledge: true, lights: [{s: 2.73, w: 1.1, y: [12.45, 13.7], cols: 2, rows: 2, sill: C.white}]});
+    hoist(t, F, 2.73, 14.9);
   });
 
   // ---- 28: the spout gable with its white cap ------------------------------------------------------------------------------------------
@@ -450,7 +447,7 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
   });
 
   // pand order: 21 9 10 11 12 13 14 15 16 17 18 19 20 22 23 24 25 26 27 28 29 30 31 32 33 34 38
-  const wallCol: Col[] = [C.brick, C.orange, C.orange, C.orange, C.dark2, C.dark2, C.light, C.light, C.brick, C.brick, C.brick, C.light,
+  const wallCol: Col[] = [C.brick, C.orange, C.orange, C.orange, C.dark2, C.dark2, C.light, C.light, C.brick, C.brick, C.black, C.black,
     C.brick, C.black, C.light, C.black, C.black, C.brick, C.brick, C.dark2, C.dark2, C.dark2, C.black, C.red2, C.dark2, C.d34, C.orange];
   const fronts = [f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f21b, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f38];
   const lines = Object.values(L);
@@ -461,7 +458,8 @@ export function buildKrommeWaal938(_w: number, _d: number, b: BuildingTools) {
     return Math.abs(dx * F.N[0] + dz * F.N[1]) < 0.3 && u > -0.3 && u < F.L + 0.3;
   }));
   const exposed = onFront(lines);
-  for (const F of fronts) for (const sg of F.segs) sg.wins = sg.wins.map(w => ({...w, across: true}));
+  // a window split at a neighbour's roof corner is one window, its bars whole
+  for (const F of fronts) { F.joinSplit = true; for (const sg of F.segs) sg.wins = sg.wins.map(w => ({...w, across: true})); }
   buildHandBlock(b, {
     src: src as never,
     fronts,

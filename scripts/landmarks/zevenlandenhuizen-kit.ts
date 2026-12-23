@@ -1,6 +1,6 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import {put, slab} from './nearbar-kit';
+import {letters, put, slab} from './nearbar-kit';
 import type {Frame} from './nearbar-kit';
 
 /**
@@ -115,42 +115,7 @@ export function oriel(b: BuildingTools, f: Frame, t: number, out: number, y0: nu
   cyl(b, f, t, yb + o.body + o.domeH, out, 0.04, 0.55, o.finial, 0.015, 6);
 }
 
-/** 5x7 capitals for the carved country names (DUITSCHLAND, FRANKRIJK, SPANJE, ITALIE, RUSLAND, NEDERLAND, ENGELAND). */
-const GL: Record<string, string[]> = {
-  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
-  C: ['01110', '10001', '10000', '10000', '10000', '10001', '01110'],
-  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
-  G: ['01110', '10001', '10000', '10111', '10001', '10001', '01111'],
-  H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
-  I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
-  J: ['00111', '00010', '00010', '00010', '00010', '10010', '01100'],
-  K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
-  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
-  P: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
-  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
-};
-/** Carved lettering as merged pixel runs on a wall frame; back face at `out`. Returns the width used. */
+/** A name on a wall frame, in the crisp label face (it was a pixel font); `out` is the wall's face. Returns the width used. */
 export function carve(b: BuildingTools, f: Frame, text: string, t: number, y: number, px: number, d: number, colour: Col, out = 0) {
-  const total = ([...text].length * 6 - 1) * px; let u = t - total / 2;
-  for (const ch of text) {
-    const rows = GL[ch];
-    if (!rows) throw new Error(`carve: no glyph for ${ch}`);
-    for (let j = 0; j < 7; j++) {
-      const row = rows[j]; let k = 0;
-      while (k < 5) {
-        if (row[k] !== '1') { k++; continue; }
-        let e = k; while (e < 5 && row[e] === '1') e++;
-        slab(b, f, u + (k + e) / 2 * px, y + (6 - j) * px, (e - k) * px, px, d, colour, out);
-        k = e;
-      }
-    }
-    u += 6 * px;
-  }
-  return total;
+  return letters(b, f, text, t, y, out, px, d, colour);
 }

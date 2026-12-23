@@ -18,10 +18,10 @@
     4.8899575,
     52.3606635
    ],
-   "evidence": "inferred",
-   "panoId": null,
-   "capturedAt": null,
-   "checked": false,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00594",
+   "capturedAt": "2025-07-14",
+   "checked": true,
    "items": []
   },
   {
@@ -57,8 +57,8 @@
       1.5
      ],
      "plan": "simplified",
-     "how": "straight concrete band per footprint edge, not cantilevered or curved",
-     "seenIn": "TMX7316010203-000355_pano_0000_000303"
+     "seenIn": "TMX7316010203-000355_pano_0000_000303",
+     "how": "straight concrete parapet per footprint edge in panels, not curved"
     }
    ]
   },
@@ -94,8 +94,7 @@
       10,
       3
      ],
-     "plan": "simplified",
-     "how": "3DBAG sloped roof pieces drawn in copper",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-000355_pano_0000_000308"
     }
    ]
@@ -132,9 +131,8 @@
       1.6,
       22
      ],
-     "plan": "simplified",
-     "seenIn": "TMX7316010203-001681_pano_0000_004518",
-     "how": "copper-clad prism 1.4 m wide standing 0.6 m proud at the step between the tall Vijzelgracht block and the lower north wing, from the ground band to the 3DBAG cap at 25.4 m"
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001681_pano_0000_004518"
     },
     {
      "id": "ground-band",
@@ -144,8 +142,7 @@
       32,
       0.7
      ],
-     "plan": "simplified",
-     "how": "solid concrete storey face above the glazed bays",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001681_pano_0000_004518"
     }
    ]
@@ -254,8 +251,7 @@
       8,
       22
      ],
-     "plan": "simplified",
-     "how": "3DBAG piece with copper cap; the gold fascia and balcony rail are not drawn",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002857_pano_0004_000022"
     }
    ]
@@ -334,12 +330,13 @@
       6,
       0.4
      ],
-     "plan": "skipped",
+     "plan": "simplified",
      "seenIn": "TMX7316010203-001552_pano_0001_000054",
      "skip": {
       "reason": "too-small",
       "note": "0.4 m letters over the entrance; the map label names the building"
-     }
+     },
+     "how": "thin stroke capitals over the entrance"
     },
     {
      "id": "entrance-canopy",
@@ -349,8 +346,7 @@
       6,
       4
      ],
-     "plan": "simplified",
-     "how": "glazed ground bay",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001552_pano_0001_000054"
     }
    ]

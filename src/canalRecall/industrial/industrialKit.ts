@@ -83,13 +83,13 @@ export interface IndustrialMeshSpec {
   trim: Record<keyof typeof INDUSTRIAL_TRIM, string>;
 }
 
-export function industrialMeshSpec(id: string, kind: KitKind, heightM: number, areaM2: number, tone: (hex: string) => string = h => h): IndustrialMeshSpec {
+export function industrialMeshSpec(id: string, kind: KitKind, heightM: number, areaM2: number, tone: (hex: string) => string = h => h, brick = false): IndustrialMeshSpec {
   const trim = Object.fromEntries(Object.entries(INDUSTRIAL_TRIM).map(([k, v]) => [k, tone(v)])) as IndustrialMeshSpec['trim'];
   if (kind === 'tank') return { kind, wallCellM: TANK_CELL_M, trim };
   if (kind === 'silo') return { kind, wallCellM: 5, trim };
   // Distribution halls (large footprints) have dock doors; smaller workshops roller doors at grade.
   const doors = areaM2 >= 2500 ? (hash01(`${id}:doors`) < 0.75 ? 'dock' : 'roller') : hash01(`${id}:doors`) < 0.2 ? 'dock' : 'roller';
-  return { kind: 'shed', wallCellM: SHED_SEAM_M * 2, doors, ribbon: heightM >= 6 && hash01(`${id}:ribbon`) < 0.3, ...(kind === 'works' ? { officeFront: true } : {}), trim };
+  return { kind: 'shed', wallCellM: brick ? 5 : SHED_SEAM_M * 2, doors, ribbon: heightM >= 6 && hash01(`${id}:ribbon`) < 0.3, ...(kind === 'works' ? { officeFront: true } : {}), trim };
 }
 
 // ---------------------------------------------------------------------------------------------- geometry

@@ -1,0 +1,114 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-499",
+ "pand": "0363100012173559",
+ "brief": "scripts/landmarks/prinsengracht-499-brief.md",
+ "signature": [
+  "k499-gable",
+  "k499-horse",
+  "k499-door",
+  "k499-gate"
+ ],
+ "walls": [
+  {
+   "tag": "w01-3",
+   "bearing": 3,
+   "lengthM": 10.6,
+   "centre": [
+    4.883051,
+    52.3693455
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w02-93",
+   "bearing": 93,
+   "lengthM": 5.5,
+   "centre": [
+    4.883127,
+    52.3693185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w03-273",
+   "bearing": 273,
+   "lengthM": 5.3,
+   "centre": [
+    4.882971,
+    52.369324
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02273",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k499-gable",
+     "kind": "crest",
+     "where": "499: black neck gable with white claws",
+     "approxSizeM": [
+      4.2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000119",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k499-horse",
+     "kind": "relief",
+     "where": "499: horse in the round head",
+     "approxSizeM": [
+      0.6,
+      0.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002978_pano_0004_000119",
+     "how": "flat horse shape"
+    },
+    {
+     "id": "k499-door",
+     "kind": "other",
+     "where": "499: door between white posts under a white hood, stoop",
+     "approxSizeM": [
+      1.4,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000119",
+     "how": "puiPosts, stoop"
+    },
+    {
+     "id": "k499-gate",
+     "kind": "other",
+     "where": "499: iron gate of the alley on the left",
+     "approxSizeM": [
+      1.1,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002978_pano_0004_000119",
+     "how": "slabs"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

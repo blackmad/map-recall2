@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "rapenburg-1-19",
+ "pand": "0363100012182736",
+ "brief": "scripts/landmarks/rapenburg-1-19-brief.md",
+ "signature": [
+  "bells",
+  "steps",
+  "boxes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-222",
+   "bearing": 222,
+   "lengthM": 7.4,
+   "centre": [
+    4.9074205,
+    52.371951
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002541_pano_0001_000478",
+   "capturedAt": "2022-04-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "bells",
+     "kind": "other",
+     "where": "5 and 7: two brown bell gables with a white rim and carved shoulders over black workshop doors",
+     "approxSizeM": [
+      12,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13",
+     "how": "bellGable"
+    },
+    {
+     "id": "steps",
+     "kind": "other",
+     "where": "13: step gable of 1614 with stone bands, an arched hoist door with shutters and a carved ship",
+     "approxSizeM": [
+      19.3,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13",
+     "how": "gableFace, archBand"
+    },
+    {
+     "id": "boxes",
+     "kind": "other",
+     "where": "15-19: brown brick of 1981 with cream window boxes",
+     "approxSizeM": [
+      30,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track13",
+     "how": "strip"
+    }
+   ]
+  },
+  {
+   "tag": "w02-130",
+   "bearing": 130,
+   "lengthM": 5.8,
+   "centre": [
+    4.9075805,
+    52.372045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

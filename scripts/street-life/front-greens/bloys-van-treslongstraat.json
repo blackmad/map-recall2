@@ -1,0 +1,18 @@
+{"street": "Bloys van Treslongstraat", "read": "2026-12-22, by eye, from the city panoramas of _07_41_39_", "panos": [
+ {"id": "2025_09_26_07_41_39_00834", "at": [4.8616451, 52.3757205], "items": [
+  [126,"shrub-tall",{"scale":1.1}],
+  [170,"bench"]
+ ]},
+ {"id": "2025_09_26_07_41_39_00832", "at": [4.8618447, 52.3757403], "items": [
+  [183,"shrub-wall",{"scale":0.8}],
+  [197,"shrub-tall",{"scale":0.8}]
+ ]},
+ {"id": "2025_09_26_07_41_39_00827", "at": [4.8621459, 52.3757833], "items": [
+  [133,"shrub-big",{"scale":0.9}]
+ ]},
+ {"id": "2025_09_26_07_41_39_00825", "at": [4.8623077, 52.3757923], "items": [
+  [172,"shrub-wall",{"scale":0.6}],
+  [179,"shrub-wall",{"scale":0.7}],
+  [206,"climber-up",{"scale":0.8}]
+ ]}
+]}

@@ -160,3 +160,10 @@ test('the skyline: on a narrow street the row opposite fills the glass; the sky 
   assert.ok(blue(0.9) > 1.6, `sky high up ${blue(0.9)}`);
   for (let s = 0.3; s < 0.9; s += 0.05) assert.ok(blue(s + 0.05) - blue(s) < 0.3, `soft skyline at ${s}: ${blue(s)} -> ${blue(s + 0.05)}`);
 });
+
+test('the reflected street row reads only the varying it declares (vViewPosition and vFacDist come later: a compile error hid every custom model)', () => {
+  const fs = withGlobals(true, true, () => compiled(createCityLookMaterial(THREE, { lit: true, kind: 'slot', uv: 'uv' }, createCityUniforms(THREE)))).fragmentShader as string;
+  const start = fs.indexOf('vec3 cityGlassRow('), end = fs.indexOf('void main()'), at = fs.indexOf('varying vec4 vSlotPos;');
+  assert.ok(at >= 0 && start > at && end > start);
+  assert.doesNotMatch(fs.slice(start, fs.indexOf('varying vec2 vFacUv;')), /vViewPosition|vFacDist/);
+});

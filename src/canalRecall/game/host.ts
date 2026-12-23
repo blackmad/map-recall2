@@ -117,9 +117,6 @@ export interface GameCoreHost {
   /** Where the arrival card was last drawn, in canvas units; e2e checks it fits. */
   _finishCardBounds?: { x: number; y: number; w: number; h: number };
   /** Tap targets for the pause card (resume / new route / copy). */
-  _pauseButtonBounds?: Array<{ x: number; y: number; w: number; h: number; id: 'resume' | 'route' | 'copy' }>;
-  /** The last drawn pause card's layout (#319), read by the pause-card spec. */
-  _pauseCardLayout?: import('./pauseCard').PauseCardLayout;
   _runPauseAction?(id: 'resume' | 'route' | 'copy'): void;
   _openRouteSetup?(): void;
 
@@ -148,6 +145,8 @@ export interface LandmarkHost extends GameCoreHost {
   /** Construction year, type and listing for clicked buildings, loaded
    *  around the rider (`buildingFacts.ts`). */
   _buildingFacts?: import('../buildingFacts').BuildingFactStore;
+  /** The businesses near the player, fetched on the first click on a shopfront (shopRuntime.ts). */
+  _shopTiles?: import('../shopDirectory/tiles').ShopTiles | null;
   /** Card ids whose fact tile is being asked for (landmarkRuntime `_requestBuildingFacts`): one request per card, never a chain. */
   _factsInFlight?: Set<string>;
   _clickPoiInfo?: import('../clickPoiInfo').ClickPoiIndex | null;
@@ -606,6 +605,7 @@ export interface PresentationHost extends GameCoreHost {
   _renderBridgeLabels(): void;
   _renderLandmarkNotice(): void;
   _renderNeighborhoodNotice(): void;
+  _syncNotice(model: import('./noticeCard').NoticeCardModel | null): void;
   _renderDebug(): void;
   _isPlaceKnown(name: string, x: number, y: number): boolean;
 }

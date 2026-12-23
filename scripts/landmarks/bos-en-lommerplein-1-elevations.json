@@ -1,0 +1,28 @@
+{
+ "id": "bos-en-lommerplein-1",
+ "countedBy": "builder, 2026-12-23, from Gemeente Amsterdam panoramas 2025_10_02_06_52_49_00425 to 435; not a blind count",
+ "facades": [
+  {
+   "name": "Bos en Lommerweg, small windows under the eave (east half)",
+   "bearing": 342,
+   "photo": "2025_10_02_06_52_49_00428 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    13.95,
+    15.1
+   ],
+   "rows": [
+    14
+   ],
+   "columns": 14,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "The row of small top windows from the east end to the lamp post; a tree hides some of the others.",
+   "alongM": [
+    0,
+    27.3
+   ]
+  }
+ ]
+}

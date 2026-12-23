@@ -1,0 +1,293 @@
+{
+ "schemaVersion": 1,
+ "id": "bilderdijkstraat-37",
+ "pand": "0363100012236605",
+ "brief": "scripts/landmarks/bilderdijkstraat-37-brief.md",
+ "signature": [
+  "gables",
+  "balconies",
+  "fascia",
+  "corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-270",
+   "bearing": 270,
+   "lengthM": 60,
+   "centre": [
+    4.87062,
+    52.37062
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00563",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "tall windows with a top light and a low rail",
+     "approxSizeM": [
+      1.2,
+      1.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00563",
+     "how": "tall()"
+    },
+    {
+     "id": "heads",
+     "kind": "other",
+     "where": "brick arches over windows; white stones by the corner",
+     "approxSizeM": [
+      1.2,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00567",
+     "how": "tall() heads"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "iron balconies before white doors on the second and third floor",
+     "approxSizeM": [
+      1.85,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00563",
+     "how": "ironBalcony()"
+    },
+    {
+     "id": "gables",
+     "kind": "other",
+     "where": "hoisting gables with round windows; one square window",
+     "approxSizeM": [
+      2.35,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00563",
+     "how": "house() top"
+    },
+    {
+     "id": "wide-gable",
+     "kind": "other",
+     "where": "the widest gable, with two brick slots",
+     "approxSizeM": [
+      3.4,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00563",
+     "how": "house() plain"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "white hoisting dormers",
+     "approxSizeM": [
+      1.6,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00559",
+     "how": "house() top"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "white cornice, slate mansard and white gutter",
+     "approxSizeM": [
+      60,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00563",
+     "how": "house()"
+    },
+    {
+     "id": "panels",
+     "kind": "other",
+     "where": "yellow brick panels and a line of small blocks under the cornice",
+     "approxSizeM": [
+      1,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00559",
+     "how": "house() panels"
+    },
+    {
+     "id": "fascia",
+     "kind": "other",
+     "where": "one grey metal fascia over all shops",
+     "approxSizeM": [
+      73,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00563",
+     "how": "ground()"
+    },
+    {
+     "id": "ah",
+     "kind": "lettering",
+     "where": "Albert Heijn in blue letters",
+     "approxSizeM": [
+      4.1,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00567",
+     "how": "storeSign()"
+    },
+    {
+     "id": "etos",
+     "kind": "lettering",
+     "where": "Etos in white script over its doors",
+     "approxSizeM": [
+      0.85,
+      0.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00559",
+     "how": "storeSign()"
+    },
+    {
+     "id": "decathlon",
+     "kind": "lettering",
+     "where": "the sign of number 49; the photo still shows Casa",
+     "approxSizeM": [
+      3.5,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00559",
+     "how": "storeSign(); Decathlon inferred from its own store page"
+    },
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "grey front doors of the flats with letterboxes",
+     "approxSizeM": [
+      0.9,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00563",
+     "how": "door()"
+    },
+    {
+     "id": "closed",
+     "kind": "other",
+     "where": "blue wall with cash machine, wooden slats, frosted glass",
+     "approxSizeM": [
+      10,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00563",
+     "how": "ground()"
+    },
+    {
+     "id": "mural",
+     "kind": "other",
+     "where": "portrait plaque, street name plates, wall anchors",
+     "approxSizeM": [
+      0.9,
+      1.2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-53-44_00567",
+     "skip": {
+      "reason": "too-small",
+      "note": "plaque"
+     }
+    },
+    {
+     "id": "loose",
+     "kind": "other",
+     "where": "posters, to-let boards, flower baskets, bicycles, flag",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-53-44_00559",
+     "skip": {
+      "reason": "temporary",
+      "note": "not the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-311",
+   "bearing": 311,
+   "lengthM": 2.3,
+   "centre": [
+    4.87066,
+    52.37089
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00448",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "cut corner with balconies and a gable over its whole width",
+     "approxSizeM": [
+      2.3,
+      16.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00448",
+     "how": "upper()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-340",
+   "bearing": 340,
+   "lengthM": 11.4,
+   "centre": [
+    4.87075,
+    52.37091
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00451",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "clercq",
+     "kind": "other",
+     "where": "two houses on De Clercqstraat, the left one lower with a round window in its gable",
+     "approxSizeM": [
+      11.4,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00451",
+     "how": "upper()"
+    },
+    {
+     "id": "point-dormer",
+     "kind": "other",
+     "where": "small pointed dormer",
+     "approxSizeM": [
+      1.5,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_08-35-58_00451",
+     "how": "upper()"
+    }
+   ]
+  }
+ ]
+}

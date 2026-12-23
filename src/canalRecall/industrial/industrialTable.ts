@@ -6,6 +6,7 @@
  */
 import { osmShapeId } from './osmShapeRegister.js';
 import type { HallLook } from './hallLook.js';
+import { isPandPiece, wholePandId } from '../splitPands.js';
 import { INDUSTRIAL_KINDS, type IndustrialKind } from './industrialClass.js';
 
 export const INDUSTRIAL_FILE = 'industrial-buildings.json';
@@ -29,8 +30,15 @@ interface Feature { properties: Record<string, unknown> }
 /** Stamp the table's kinds on one tile's features in place; returns how many were stamped. */
 export function applyIndustrial(features: Feature[], table: IndustrialTable): number {
   let n = 0;
+  // A building in pieces (splitPands.ts): the table names pieces, not always all of them. A piece it leaves out is what
+  // its named pieces agree on, so the deck over a passage is the shed's roof and not a strip of house front.
+  const agreed = new Map<string, IndustrialKind | null>();
+  for (const f of features) if (isPandPiece(f.properties)) {
+    const kind = table.ids[String(f.properties.id)], pand = wholePandId(f.properties);
+    if (kind) agreed.set(pand, agreed.has(pand) && agreed.get(pand) !== kind ? null : kind);
+  }
   for (const f of features) {
-    const kind = table.ids[String(f.properties?.id ?? '')];
+    const kind = table.ids[String(f.properties?.id ?? '')] ?? (isPandPiece(f.properties) ? agreed.get(wholePandId(f.properties)) : undefined);
     const year = table.years?.[osmShapeId(f.properties?.id) ?? ''];
     if (year && f.properties.constructionYear === undefined) f.properties.constructionYear = year;
     if (kind && (INDUSTRIAL_KINDS as readonly string[]).includes(kind)) { f.properties.industrial = kind; n++; }

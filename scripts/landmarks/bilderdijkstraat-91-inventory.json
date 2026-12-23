@@ -1,0 +1,421 @@
+{
+ "schemaVersion": 1,
+ "id": "bilderdijkstraat-91",
+ "pand": "0363100012233514",
+ "brief": "scripts/landmarks/bilderdijkstraat-91-brief.md",
+ "signature": [
+  "name",
+  "round-arches",
+  "gables",
+  "oriel",
+  "tiles",
+  "tile-picture"
+ ],
+ "walls": [
+  {
+   "tag": "w01-250",
+   "bearing": 250,
+   "lengthM": 32.86,
+   "centre": [
+    4.87096,
+    52.36934
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00534",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "name",
+     "kind": "lettering",
+     "where": "DEPOT DER ZUIDHOLLANDSCHE BIERBROUWERIJ DEN HAAG. in white on the brick frieze",
+     "approxSizeM": [
+      22.7,
+      0.65
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "storeSign(), a stock sans"
+    },
+    {
+     "id": "round-arches",
+     "kind": "other",
+     "where": "round red brick arches over the first floor windows, on cream plaster",
+     "approxSizeM": [
+      1.7,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "floors()"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "two panes under a row of three small ones, thirteen a floor",
+     "approxSizeM": [
+      1.1,
+      2.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "sash()"
+    },
+    {
+     "id": "bands",
+     "kind": "other",
+     "where": "red brick bands and low arches in the cream wall",
+     "approxSizeM": [
+      24,
+      0.12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "floors()"
+    },
+    {
+     "id": "lilies",
+     "kind": "other",
+     "where": "iron wall anchors shaped as lilies",
+     "approxSizeM": [
+      0.4,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "lily()"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "white cornice on small brackets",
+     "approxSizeM": [
+      24,
+      0.65
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241129_0829_Track32_Sphere_00138",
+     "how": "cornice()"
+    },
+    {
+     "id": "gables",
+     "kind": "other",
+     "where": "two brick gables with stone knobs and a brick parapet between two piers",
+     "approxSizeM": [
+      2.3,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241129_0829_Track32_Sphere_00138",
+     "how": "gable()"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "white wooden dormers in the tiled slope",
+     "approxSizeM": [
+      1.25,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "dormer()"
+    },
+    {
+     "id": "oriel",
+     "kind": "other",
+     "where": "bay window of three floors over the south window, angled at the top, a gable above",
+     "approxSizeM": [
+      3.1,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "oriel()"
+    },
+    {
+     "id": "tiles",
+     "kind": "other",
+     "where": "white, grey and black tiled ground floor with red lines",
+     "approxSizeM": [
+      30,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "west()"
+    },
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "five dark doors under round lights",
+     "approxSizeM": [
+      0.78,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "door()"
+    },
+    {
+     "id": "coolblue",
+     "kind": "lettering",
+     "where": "blue sign with an orange disc over the entrance",
+     "approxSizeM": [
+      4.6,
+      1.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "west()"
+    },
+    {
+     "id": "line",
+     "kind": "other",
+     "where": "blue strip with an orange line",
+     "approxSizeM": [
+      17,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "west()"
+    },
+    {
+     "id": "cane",
+     "kind": "lettering",
+     "where": "Cane & Grain on a dark green arched board",
+     "approxSizeM": [
+      3,
+      0.92
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "storeSign(), a stock serif"
+    },
+    {
+     "id": "arched-window",
+     "kind": "window-shape",
+     "where": "wide shop window under a flat arch",
+     "approxSizeM": [
+      3,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "arched()"
+    },
+    {
+     "id": "next-door",
+     "kind": "other",
+     "where": "strip of the cream building next door that the register counts to this pand",
+     "approxSizeM": [
+      2.8,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "how": "neighbour()"
+    },
+    {
+     "id": "flags",
+     "kind": "other",
+     "where": "two white flags of the liquor shop",
+     "approxSizeM": [
+      0.3,
+      1.7
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "skip": {
+      "reason": "temporary",
+      "note": "hung out in shop hours"
+     }
+    },
+    {
+     "id": "graffiti",
+     "kind": "other",
+     "where": "graffiti on the grey tiles",
+     "approxSizeM": [
+      1.2,
+      0.8
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-53-44_00534",
+     "skip": {
+      "reason": "temporary",
+      "note": "not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-68",
+   "bearing": 68,
+   "lengthM": 18.25,
+   "centre": [
+    4.87175,
+    52.36957
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_10-53-44_00624",
+   "capturedAt": "2025-07-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "tile-picture",
+     "kind": "other",
+     "where": "green tile picture with the name of the brewery in gold and golden flowers",
+     "approxSizeM": [
+      11,
+      1.45
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "how": "east(); three words, the flowers simplified"
+    },
+    {
+     "id": "cart-arch",
+     "kind": "other",
+     "where": "wide flat arch closed with a grey shutter",
+     "approxSizeM": [
+      4.6,
+      3.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "how": "east()"
+    },
+    {
+     "id": "gate",
+     "kind": "other",
+     "where": "black double doors under the bay window",
+     "approxSizeM": [
+      2.4,
+      2.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "how": "east()"
+    },
+    {
+     "id": "east-oriel",
+     "kind": "other",
+     "where": "bay window with an iron balcony rail at the top floor, a small tiled roof",
+     "approxSizeM": [
+      3.1,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "how": "oriel()"
+    },
+    {
+     "id": "east-floors",
+     "kind": "window-shape",
+     "where": "seven windows a floor, round arches over the first",
+     "approxSizeM": [
+      1.1,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "how": "floors()"
+    },
+    {
+     "id": "east-gable",
+     "kind": "other",
+     "where": "brick gable with a stone knob, a parapet between two piers",
+     "approxSizeM": [
+      2.6,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002921_pano_0015_000145",
+     "how": "gable()"
+    },
+    {
+     "id": "east-lilies",
+     "kind": "other",
+     "where": "iron wall anchors shaped as lilies",
+     "approxSizeM": [
+      0.4,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "how": "lily()"
+    },
+    {
+     "id": "grilles",
+     "kind": "other",
+     "where": "two small windows behind iron bars",
+     "approxSizeM": [
+      0.64,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "how": "east()"
+    },
+    {
+     "id": "chimneys",
+     "kind": "other",
+     "where": "two brick chimneys",
+     "approxSizeM": [
+      0.7,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002921_pano_0015_000145",
+     "how": "east()"
+    },
+    {
+     "id": "hoist",
+     "kind": "other",
+     "where": "wooden hoisting beams over the dormers",
+     "approxSizeM": [
+      0.2,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "skip": {
+      "reason": "too-small",
+      "note": "a thin beam that is not on the photos of 2023"
+     }
+    },
+    {
+     "id": "creeper",
+     "kind": "other",
+     "where": "climbing plant at the south end",
+     "approxSizeM": [
+      1,
+      12
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "skip": {
+      "reason": "temporary",
+      "note": "plants"
+     }
+    },
+    {
+     "id": "rubbish",
+     "kind": "other",
+     "where": "boxes and rubbish on the pavement",
+     "approxSizeM": [
+      3,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-07-31_10-53-44_00624",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every day"
+     }
+    }
+   ]
+  }
+ ]
+}

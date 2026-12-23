@@ -34,7 +34,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-003007_pano_0007_000189",
-     "how": "bell outline solid (concave shoulders, half-round head) with two framed lights; the rollagen not drawn"
+     "how": "bell outline with thickness, three-part sashes cut in, hoist beam; the rollagen not drawn"
     },
     {
      "id": "p322-bell",
@@ -46,7 +46,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-003007_pano_0007_000189",
-     "how": "bell outline solid with a framed light and the oculus block, foot knobs"
+     "how": "bell outline with thickness, centre light between two small ones, top light, hoist beam, white foot caps"
     },
     {
      "id": "p324-neck",
@@ -58,7 +58,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-003007_pano_0007_000189",
-     "how": "neck-gable kit with a segmental cap, the framed light, knobs on the feet"
+     "how": "neck outline with concave claws, white flared cap, shuttered hatch, hoist beam, plain white scroll stones"
     },
     {
      "id": "p322-pui",
@@ -70,7 +70,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-003007_pano_0007_000189",
-     "how": "pilasters, fascia bands, shop and transom openings"
+     "how": "white ground fronts with door pairs, transom rows, souterrain lights and stoop"
     },
     {
      "id": "p318-cornice",
@@ -82,7 +82,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-003007_pano_0007_000189",
-     "how": "frieze and cornice bands, door pilasters and hood, stoop block"
+     "how": "dentilled white cornice, grey pilasters, two doors either side of the small-paned window"
     },
     {
      "id": "p328-front",
@@ -94,19 +94,19 @@
      ],
      "plan": "simplified",
      "seenIn": "b_20250109_1300_Track07_Sphere_00008",
-     "how": "triple sashes and an arched head, balcony slab and bars, the parapet outline, a white dormer"
+     "how": "two-storey bow with cut windows and a railed balcony, arched triple window, attic front with its curved top, dormer, timber shop transom, red awning"
     },
     {
      "id": "p332-tower",
      "kind": "other",
-     "where": "Prinsengracht 332 (Zwaans 1912): the corner tower over the cornice with its window and pointed roof",
+     "where": "Prinsengracht 332 (Zwaans 1912): the brick gable dormer over the triple windows",
      "approxSizeM": [
       2.3,
       3.1
      ],
      "plan": "simplified",
-     "seenIn": "b_20250109_1300_Track07_Sphere_00008",
-     "how": "a brick tower box behind the cornice, a framed light, a four-sided pointed roof"
+     "seenIn": "recording_2025-06-16_04-42-37_03412",
+     "how": "brick gable dormer flush with the front, arched window, yellow coping, hoist beam, tiled saddle into the mansard"
     },
     {
      "id": "p332-shop",
@@ -118,7 +118,7 @@
      ],
      "plan": "modelled",
      "seenIn": "b_20250109_1300_Track07_Sphere_00008",
-     "how": "shop openings, fascia, arched sashes, string courses and cornice"
+     "how": "glazed shop front round the curved corner, leaded top lights, green base and doors, fascia; arched windows with cream small-paned top lights"
     },
     {
      "id": "p-carving",
@@ -136,7 +136,7 @@
      }
     }
    ],
-   "note": "the Prinsengracht fronts of 318, 320, 322, 324, 328 and 332 (326 and 330 are not part of the model), each house on its own BAG front line, laid out from crops across the canal"
+   "note": "the Prinsengracht fronts of 318, 320, 322, 324, 328 and 332 (326 is not part of the model; 330, the low white hotel house of BAG pand 0363100012253892, was added on 2026-12-23 from recording_2025-06-16_04-42-37_03412, _02336 and _02337), each house on its own BAG front line, laid out from crops across the canal"
   },
   {
    "tag": "w02-151",
@@ -161,7 +161,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002951_pano_0017_000571",
-     "how": "cornice bands, console blocks at the ends, a half-round raised piece with a framed light"
+     "how": "moulded cornice broken by the half-round raised piece with its light, consoles"
     },
     {
      "id": "l10-frieze",
@@ -173,7 +173,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002951_pano_0017_000571",
-     "how": "frieze band, plain triglyph blocks, dark attic lights, cornice band"
+     "how": "frieze with three cut attic lights, plain blocks between, moulded cornice"
     },
     {
      "id": "l332-dormer",
@@ -185,7 +185,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002951_pano_0017_000571",
-     "how": "white dormer bodies, a triangular head, framed lights"
+     "how": "three gabled white dormers, the middle one with a hoist beam"
     },
     {
      "id": "l332-plaque",
@@ -195,9 +195,9 @@
       1,
       6.5
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-002951_pano_0017_000571",
-     "how": "a stone strip and plaque block; balconette slab and bars; the lettering not drawn"
+     "how": "rendered blind panel in a yellow brick border, the 1912 stone with its digits, two balconies on brackets"
     },
     {
      "id": "l-shops",
@@ -209,7 +209,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002951_pano_0017_000571",
-     "how": "shop and door openings, fascia bands"
+     "how": "white garage front of 10 with panelled doors; double window and two doors on a stoop at 2-4"
     }
    ],
    "note": "the Looiersgracht fronts of 10, 2-4 and 332 laid out from one crop across the Looiersgracht"
