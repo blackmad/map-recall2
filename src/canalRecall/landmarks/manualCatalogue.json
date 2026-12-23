@@ -195431,15 +195431,17 @@
     },
     "bagYear": 1915,
     "materialOverrides": {
-      "brick": "#584b46",
-      "greyBrick": "#3f3532",
+      "brick": "#72665e",
+      "greyBrick": "#564c47",
       "stone": "#ece9df",
       "frame": "#ebe6d6",
       "green": "#33463f",
-      "red": "#9c6a50",
+      "red": "#8a6252",
       "slate": "#4f4d4b",
-      "glass": "#3b4448",
-      "blue": "#6f9aa0"
+      "glass": "#46535a",
+      "blue": "#7fa79f",
+      "pink": "#8d979b",
+      "sandstone": "#a08f70"
     },
     "attribution": {
       "title": "Kinkerbuurt housing (W. Noorlander, 1915): the Hasebroekstraat row from the Tweede Kostverlorenkade corner to the square, and Hasebroekstraat 90",

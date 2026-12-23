@@ -48,7 +48,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01393",
-     "how": "per wall piece under the gable height: a white box 0.36 m tall from 0.3 m inside the wall to 0.65 m out, white brackets 0.34 m tall every 0.9 m under it, carried 0.6 m past the line ends"
+     "how": "white box 12.72-13.13 m from 0.3 m inside the wall to 0.7 m out on white brackets, broken at the gables; 0.75 m higher on the middle part"
     },
     {
      "id": "nh-sashes",
@@ -58,9 +58,9 @@
       1.1,
       1.9
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01393",
-     "how": "set in 0.22 m with white frames; the meeting rail and one upper glazing bar drawn, the upper sash's vertical bars left out (too fine at riding distance)"
+     "how": "set in 0.2-0.3 m, six small panes over one, dark sill and header course"
     },
     {
      "id": "nh-stair",
@@ -72,7 +72,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01393",
-     "how": "0.9 x 0.95 m lights set in, heads on the storey head line"
+     "how": "0.98 x 1.05 m lights with small panes, heads on the storey head line"
     },
     {
      "id": "nh-tiles",
@@ -84,7 +84,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01393",
-     "how": "five glazed slabs 3 cm proud, 1.95 m under each small light's head"
+     "how": "five glazed slabs 5 cm proud under each stair light"
     },
     {
      "id": "nh-doors",
@@ -94,9 +94,9 @@
       1.85,
       3.0
      ],
-     "plan": "simplified",
+     "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01393",
-     "how": "door pairs set in 0.25 m, a white mullion and a transom at 2.55 m; panels and top-light bars not drawn"
+     "how": "green panelled pairs with a glazed upper panel under a barred top light in a cream frame"
     },
     {
      "id": "nh-course",
@@ -106,9 +106,9 @@
       30,
       0.14
      ],
-     "plan": "modelled",
+     "plan": "simplified",
      "seenIn": "recording_2025-07-31_10-03-10_01393",
-     "how": "a darker brick band 3.78-3.92 m, 5 cm proud"
+     "how": "the upper bays stand back 14 cm over a brick edge at 3.35 m"
     },
     {
      "id": "nh-dormers",
@@ -120,7 +120,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01393",
-     "how": "stripDormer: white front and cheeks, a sash light; placed where the roof slope fits"
+     "how": "white front, cheeks and flat cap on the street slope, wider ones with a hoisting beam"
     },
     {
      "id": "nh-guards",
@@ -162,7 +162,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-03-10_01393",
-     "how": "the 3DBAG wall and hipped roof of the raised bay, the column of sash windows and the fifth-storey window set in"
+     "how": "tall bay 0.2 m proud with five windows over an arched passage and a stone panel, own hip with a finial, big hipped roof with a chimney behind"
     }
    ]
   },

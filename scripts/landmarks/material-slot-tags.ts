@@ -384,6 +384,7 @@ const NOORLANDER_TAGS: Readonly<Record<string, SlotTag>> = {
   slate: {slot: 'bitumen', measured: '#4f4d4b', why: 'palette name only: the flat roof decks behind the slopes'},
   blue: {slot: 'accent', measured: '#6f9aa0', why: 'the green glazed tiles under the stair lights (w05-336 #84a1a6)'},
   pink: {slot: 'paint', measured: '#8d979b', why: 'palette name only: the zinc downpipes and steel hoisting beams'},
+  sandstone: {slot: 'stucco', measured: '#a08f70', why: 'the stone panel over the arched passage on the Hasebroekstraat square'},
   glass: {slot: 'glass', why: 'window glass'},
 };
 /** Lane blocks-leliman-tugela-20261207: J.H.W. Leliman's Transvaalbuurt block (ordekaart 12971, 1919-21), one palette for the
