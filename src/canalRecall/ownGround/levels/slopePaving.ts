@@ -125,7 +125,7 @@ export const MOTOR_EDGE_M = 9, OTHER_WAY_M = 9, MOTOR_LANE_M = 3.5, ON_DECK_M = 
  * the survey has the point as such a strip, not as a footway or a square. On the ground a strip near any other way keeps its paving; one on a deck (ON_DECK_M over the ground) has the motorway only.
  */
 export function motorEdges(layers: Partial<Record<string, MeshArrays>>, ground: (x: number, y: number) => number, ways: readonly { tags: Record<string, string>; points: readonly Vec2[] }[], edge: (x: number, y: number, onDeck: boolean) => boolean): number {
-  const motor = ways.filter(w => /^(motorway|trunk)(_link)?$/.test(w.tags.highway ?? ''));
+  const motor = ways.filter(w => /^motorway(_link)?$/.test(w.tags.highway ?? ''));
   if (!motor.length) return 0;
   const by = new Near(1), other = new Near(1);
   const line = (pts: readonly Vec2[], to: Near, reach: number) => { for (let i = 1; i < pts.length; i++) { const [ax, ay] = pts[i - 1], [bx, by_] = pts[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by_ - ay))); for (let k = 0; k <= n; k++) to.add(ax + (bx - ax) * k / n, ay + (by_ - ay) * k / n, reach); } };

@@ -35,7 +35,7 @@ export const COUNTERS = ['mismatch', 'deckless', 'steep', 'cut', 'blocked'] as c
 export type Counters = Record<(typeof COUNTERS)[number], number>;
 export const SLACK_M2 = 2;
 
-export interface CellReport { key: string; counters: Counters; surveyed: Record<string, number>; pairs: Record<string, number>; byRule: Record<string, number>; disputed: Record<string, number>; roofs: number; /** m² drawn paved where the photo shows grass, and the part of it on a slope. */ grass?: { paved: number; steep: number }; spots: { fault: string; m2: number; at: [number, number]; what: string; cell: string }[]; ms: number }
+export interface CellReport { key: string; counters: Counters; surveyed: Record<string, number>; pairs: Record<string, number>; byRule: Record<string, number>; disputed: Record<string, number>; roofs: number; motorEdge?: number; /** m² drawn paved where the photo shows grass, and the part of it on a slope. */ grass?: { paved: number; steep: number }; spots: { fault: string; m2: number; at: [number, number]; what: string; cell: string }[]; ms: number }
 export interface Known { note?: string; panel: string[]; cells: Record<string, Counters> }
 
 /** The measured cells against their ceilings: the failures, what has fallen, and the ceilings as they could now be. */
@@ -83,8 +83,9 @@ async function writeMap(file: string, r: Raster, panels: readonly Uint8Array[]):
 
 async function measure(store: GroundStore, key: string, pieces: readonly Piece[], job: Job): Promise<CellReport> {
   const t0 = Date.now(), input = await store.cellInput(key, 0), cell = buildCell(input), r = rasterOf(store.cellRect(key));
-  const s = surveyRaster(input, r), d = drawnRaster(cell, r);
-  const steps = nearLines(r, [input.osm, ...input.osmAround].flatMap(o => o?.ways ?? []).filter(w => w.tags.highway === 'steps').map(w => w.g.map(p => toLocal(p[0], p[1]) as [number, number])), STEPS_HALF_M);
+  const lines = [input.osm, ...input.osmAround].flatMap(o => o?.ways ?? []).map(w => ({ tags: w.tags, points: w.g.map(p => toLocal(p[0], p[1]) as [number, number]) }));
+  const s = surveyRaster(input, r, lines), d = drawnRaster(cell, r);
+  const steps = nearLines(r, lines.filter(w => w.tags.highway === 'steps').map(w => w.points), STEPS_HALF_M);
   const q = judge(r, s, d, (x, y) => store.surface.relief(x, y), steps), round = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v)]));
   const photo = job.aerial ? await photoOf(r, key) : null, grass = photo ? pavedOnGrass(r, photo, q.drawn) : null;
   const area = (m: Uint8Array, and?: Uint8Array) => { let n = 0; for (let k = 0; k < m.length; k++) if (m[k] && (!and || and[k])) n++; return n * r.res * r.res; };
@@ -96,7 +97,7 @@ async function measure(store: GroundStore, key: string, pieces: readonly Piece[]
   const spots: CellReport['spots'] = worstSpots(r, s, d, { ...q.fault, ...(grass ? { grass } : {}) }, job.worst).map(w => ({ fault: w.fault, m2: Math.round(w.m2), at: at(w.x, w.y), what: w.what, cell: key }));
   for (const { row } of blocked) spots.push({ fault: 'blocked', m2: +Math.max(...Object.values(row.across).map(a => a.m)).toFixed(1), at: [+row.at[1].toFixed(6), +row.at[0].toFixed(6)], what: `${row.highway} ${row.name} w${row.way} under ${row.deck}: ${Object.keys(row.across).join(', ')}`, cell: key });
   if (job.maps) await writeMap(join(job.out, `${key}.jpg`), r, [picture(r, s.cls), picture(r, q.drawn), picture(r, q.drawn, q.fault), ...(photo ? [photo] : [])]);
-  return { key, counters: { ...round(q.m2), blocked: blocked.length } as Counters, surveyed: round(q.surveyed), pairs: round(q.pairs), byRule: round(q.byRule), disputed: round(q.disputed), roofs: Math.round(q.roofs), ...(photo ? { grass: { paved: Math.round(area(grass!)), steep: Math.round(area(grass!, q.fault.steep)) } } : {}), spots, ms: Date.now() - t0 };
+  return { key, counters: { ...round(q.m2), blocked: blocked.length } as Counters, surveyed: round(q.surveyed), pairs: round(q.pairs), byRule: round(q.byRule), disputed: round(q.disputed), roofs: Math.round(q.roofs), motorEdge: Math.round(q.motorEdge), ...(photo ? { grass: { paved: Math.round(area(grass!)), steep: Math.round(area(grass!, q.fault.steep)) } } : {}), spots, ms: Date.now() - t0 };
 }
 
 /** A child process: one cell at a time as the parent hands them out. */
@@ -137,6 +138,8 @@ function print(cells: readonly CellReport[], worst: number): void {
   console.log(`drawn in another material by rule: ${Object.entries(total(cells, c => c.byRule)).sort((a, b) => b[1] - a[1]).map(([p, m]) => `${p} ${m} m²`).join(', ')}`);
   console.log(`two extracts overlap, not counted: ${Object.entries(total(cells, c => c.disputed)).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([p, m]) => `${p} ${m} m²`).join(', ')}`);
   console.log(`raised squares and car parks left to the buildings: ${total(cells, c => ({ m2: c.roofs })).m2 ?? 0} m²`);
+  const motor = cells.filter(c => c.motorEdge);
+  console.log(`a motorway's paved verges and islands drawn as its asphalt, by rule: ${motor.reduce((a, c) => a + c.motorEdge!, 0)} m²${motor.length ? ` (${motor.map(c => `${c.key} ${c.motorEdge}`).join(', ')})` : ''}`);
   if (cells.some(c => c.grass)) { const g = total(cells, c => c.grass); console.log(`drawn paved where the photo shows grass: ${g.paved} m², ${g.steep} m² of it on a slope`); }
   const spots = cells.flatMap(c => c.spots);
   for (const f of [...COUNTERS, 'grass']) { const l = spots.filter(p => p.fault === f).sort((a, b) => b.m2 - a.m2).slice(0, worst); if (l.length) console.log(`\nworst ${f} (${f === 'blocked' ? 'm' : 'm² in 25 m'})`); for (const p of l) console.log(`  ${String(p.m2).padStart(5)}  ${p.at.join(',')}  ${p.cell}  ${p.what}`); }

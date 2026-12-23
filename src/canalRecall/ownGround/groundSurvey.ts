@@ -79,21 +79,47 @@ export interface SurveyRaster {
   raw: Uint8Array;
   /** From the ground extracts (open ground, courtyards, parks), which overlap the roads and the water here and there: 1. */
   soft: Uint8Array;
+  /** A paved verge or traffic island of the survey that borders a motorway or its slip road (motorBorders): 1. */
+  motorEdge: Uint8Array;
+}
+/** The survey's own classes that may be a motorway's shoulder or median. A surveyed footway, cycle path or square never is, wherever it lies. */
+const MOTOR_EDGE_CLASSES: ReadonlySet<string> = new Set(['berm', 'verge', 'island']);
+/** A motorway's centreline runs through its carriageway for at least this far, and a verge shares at least this much border with one, metres. */
+const MOTOR_RUN_M = 5;
+/** The road polygons that border a motorway: verges and islands beside a carriageway, on its own level, that a motorway or slip road way runs through. */
+function motorBorders(r: Raster, roads: readonly { c: string; h: number; rings: readonly (readonly Vec2[])[] }[], ways: readonly { tags: Record<string, string>; points: readonly Vec2[] }[]): Set<number> {
+  const out = new Set<number>(), motor = ways.filter(w => w.tags.highway === 'motorway' || w.tags.highway === 'motorway_link');
+  if (!motor.length) return out;
+  const up = (w: { tags: Record<string, string> }) => !!w.tags.bridge && w.tags.bridge !== 'no', need = MOTOR_RUN_M / r.res;
+  // Per level: samples of the motorway's carriageways.
+  for (const raised of [false, true]) {
+    const line = nearLines(r, motor.filter(w => up(w) === raised).map(w => w.points), 0.5), road = new Uint8Array(r.w * r.h);
+    for (const s of roads) if (s.c === 'carriage' && s.h >= 1 === raised) { let n = 0; fillRings(r, s.rings, k => { n += line[k]; }); if (n * r.res >= MOTOR_RUN_M) fillRings(r, s.rings, k => { road[k] = 1; }); }
+    roads.forEach((s, i) => {
+      if (!MOTOR_EDGE_CLASSES.has(s.c) || s.h >= 1 !== raised) return;
+      let n = 0;
+      fillRings(r, s.rings, k => { const x = k % r.w; if (!road[k] && ((x > 1 && road[k - 2]) || (x < r.w - 2 && road[k + 2]) || road[k - 2 * r.w] || road[k + 2 * r.w])) n++; });
+      // Two samples deep along the border.
+      if (n / 2 >= need) out.add(i);
+    });
+  }
+  return out;
 }
 /** What the survey says lies on top at every sample. A polygon is drawn whole by the cell of its interior point (roadCells.ts). */
-export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'parksAround' | 'courtyardsAround' | 'openGroundAround' | 'roadsAround'>, r: Raster): SurveyRaster {
-  const cls = new Uint8Array(r.w * r.h), low = new Uint8Array(r.w * r.h), stack = new Uint8Array(r.w * r.h), other = new Uint8Array(r.w * r.h), raw = new Uint8Array(r.w * r.h), soft = new Uint8Array(r.w * r.h);
+export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'parksAround' | 'courtyardsAround' | 'openGroundAround' | 'roadsAround'>, r: Raster, ways: readonly { tags: Record<string, string>; points: readonly Vec2[] }[] = []): SurveyRaster {
+  const cls = new Uint8Array(r.w * r.h), low = new Uint8Array(r.w * r.h), stack = new Uint8Array(r.w * r.h), other = new Uint8Array(r.w * r.h), raw = new Uint8Array(r.w * r.h), soft = new Uint8Array(r.w * r.h), motorEdge = new Uint8Array(r.w * r.h);
   const paint = (rings: readonly (readonly Vec2[])[], c: SurveyClass, key = input.key) => { const o = key === input.key ? 0 : 1; fillRings(r, rings, k => { cls[k] = C[c]; other[k] = o; raw[k] = 0; soft[k] = c === 'water' ? 0 : 1; }); };
   for (const g of input.waterAround) for (const rings of g.polygons) paint(rings, 'water');
   for (const c of input.openGroundAround ?? []) for (const a of c?.areas ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[OPEN_GROUND_LAYER[a.k]]!, c!.key);
   for (const c of input.courtyardsAround ?? []) for (const a of c?.areas ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[SURFACE_LAYER[a.k]]!, c!.key);
   for (const c of input.parksAround ?? []) for (const a of c?.surfaces ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[SURFACE_LAYER[a.k]]!, c!.key);
   const roads = (input.roadsAround ?? []).flatMap(c => (c ? decodeRoadCell(c).surfaces.map(q => ({ ...q, o: c.key === input.key ? 0 : 1 })) : [])).sort((a, b) => a.h - b.h);
-  for (const s of roads) {
+  const beside = motorBorders(r, roads, ways);
+  for (const [i, s] of roads.entries()) {
     const own = C[s.k === 'grass' ? 'grass' : LAYER_CLASS[s.k]!], layer = s.c === 'square' && s.k === 'asphalt' && ringAreaM2(s.rings[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(s.c, s.k), c = C[LAYER_CLASS[layer as GroundLayer]!];
-    fillRings(r, s.rings, k => { cls[k] = c; other[k] = s.o || (s.h >= 1 && (s.c === 'square' || s.c === 'parking') ? 2 : 0); raw[k] = own === c ? 0 : own; soft[k] = 0; if (s.h >= 1) { if (low[k]) stack[k] = 1; } else low[k] = 1; });
+    fillRings(r, s.rings, k => { cls[k] = c; other[k] = s.o || (s.h >= 1 && (s.c === 'square' || s.c === 'parking') ? 2 : 0); raw[k] = own === c ? 0 : own; soft[k] = 0; motorEdge[k] = beside.has(i) ? 1 : 0; if (s.h >= 1) { if (low[k]) stack[k] = 1; } else low[k] = 1; });
   }
-  return { cls, stack, other, raw, soft };
+  return { cls, stack, other, raw, soft, motorEdge };
 }
 
 export interface DrawnRaster {
@@ -175,7 +201,7 @@ export interface Judged {
    */
   disputed: Record<string, number>;
   /** m² of raised squares and car parks the ground leaves to the buildings. */
-  roofs: number;
+  /** m² of a motorway's paved verges and islands drawn in the road's asphalt (slopePaving.ts motorEdges): by rule, no mismatch. */ motorEdge: number; roofs: number;
   /** m² per fault. */
   m2: Record<Fault, number>;
 }
@@ -184,7 +210,7 @@ export interface Judged {
 export function judge(r: Raster, s: SurveyRaster, d: DrawnRaster, relief: (x: number, y: number) => number, steps?: Uint8Array): Judged {
   const n = r.w * r.h, a = r.res * r.res, fault: Judged['fault'] = { mismatch: new Uint8Array(n), deckless: new Uint8Array(n), steep: new Uint8Array(n), cut: new Uint8Array(n) }, drawn = new Uint8Array(n);
   const surveyed: Record<string, number> = {}, pairs: Record<string, number> = {}, byRule: Record<string, number> = {}, disputed: Record<string, number> = {}, m2: Judged['m2'] = { mismatch: 0, deckless: 0, steep: 0, cut: 0 };
-  let roofs = 0;
+  let roofs = 0, motorEdge = 0;
   const flag = (f: Fault, k: number) => { fault[f][k] = 1; m2[f] += a; };
   const reach = Math.max(1, Math.round(1 / r.res)), span = reach * r.res, steep = Math.tan(STEEP_DEG * Math.PI / 180);
   /** The slope along one axis where it goes on past a step: the smaller of the two sides' when both go the same way. */
@@ -204,13 +230,13 @@ export function judge(r: Raster, s: SurveyRaster, d: DrawnRaster, relief: (x: nu
       if (has !== want && !(overLow && !s.stack[k]) && !(want === C.water && (has === C.deck || has === C.rail)) && !(want === C.loose && has === C.rail)) {
         let edge = false;
         for (let y = Math.max(0, j - 1); y <= Math.min(r.h - 1, j + 1) && !edge; y++) for (let x = Math.max(0, i - 1); x <= Math.min(r.w - 1, i + 1); x++) if (s.cls[y * r.w + x] === has || drawn[y * r.w + x] === want) { edge = true; break; }
-        if (!edge) { const p = `${name}>${SURVEY_CLASSES[has]}`; if (s.soft[k] && has !== C.none && has !== C.rail && has !== C.deck) disputed[p] = (disputed[p] ?? 0) + a; else { flag('mismatch', k); pairs[p] = (pairs[p] ?? 0) + a; } }
+        if (!edge && s.motorEdge[k] && want === C.footway && has === C.road) motorEdge += a; else if (!edge) { const p = `${name}>${SURVEY_CLASSES[has]}`; if (s.soft[k] && has !== C.none && has !== C.rail && has !== C.deck) disputed[p] = (disputed[p] ?? 0) + a; else { flag('mismatch', k); pairs[p] = (pairs[p] ?? 0) + a; } }
       }
     }
     if (seen && PAVED.has(seen) && !steps?.[k] && i >= reach && j >= reach && i < r.w - reach && j < r.h - reach && Math.hypot(along(k, 1 * reach), along(k, r.w * reach)) >= steep) flag('steep', k);
     if (d.under[k] !== 255) flag('cut', k);
   }
-  return { fault, drawn, surveyed, pairs, byRule, disputed, roofs, m2 };
+  return { fault, drawn, surveyed, pairs, byRule, disputed, roofs, motorEdge, m2 };
 }
 
 export interface Spot { fault: string; m2: number; x: number; y: number; what: string }
