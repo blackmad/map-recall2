@@ -155,8 +155,9 @@ function cinema(f: Front) {
   const IN = -3.4; solid(f, a + 0.02, e - 0.02, FOOT, P, IN, -0.36, BLACK); solid(f, lob[0], lob[1], FOOT, P, -0.35, 0.02, BLACK);
   solid(f, a + 0.02, 8.6, P, 3.33, IN, -0.36, CREAM); solid(f, 11.84, e - 0.02, P, 3.33, IN, -0.36, CREAM);
   for (const o of [-1.5, -2.6]) { solid(f, 8.61, 8.66, 1.8, 2.9, o - 0.4, o + 0.4, POSTER); solid(f, 11.78, 11.83, 1.8, 2.9, o - 0.4, o + 0.4, SIGN); }
-  f.box(8.61, 11.83, P, 3.33, IN, IN + 0.04, BLACK); for (const t of [9.0, 10.45]) { f.box(t, t + 1.0, P + 0.1, 3.0, IN + 0.04, IN + 0.08, 'glass'); f.box(t + 0.47, t + 0.53, P + 0.1, 3.0, IN + 0.08, IN + 0.12, BLACK); }
-  f.box(10.08, 10.38, P + 0.2, 3.1, IN + 0.04, IN + 0.1, LIGHT); f.box(8.7, 11.7, 3.22, 3.3, IN + 0.1, IN + 0.2, LIGHT);
+  const way = wins([[8.95, 10.0, P + 0.1, 3.0], [10.46, 11.5, P + 0.1, 3.0]]), WALL = IN + 0.26; f.wall(rect(8.61, 11.83, P, 3.33), way, BLACK, WALL, 0.2);
+  for (const h of way) f.glaze(h, {frame: 'dark', depth: 0.2, lights: 2, bar: 0.07, rail: true}, WALL);
+  f.box(10.08, 10.38, P + 0.2, 3.1, WALL, WALL + 0.06, LIGHT); f.box(8.7, 11.7, 3.22, 3.3, WALL + 0.06, WALL + 0.16, LIGHT);
 }
 
 function number163(f: Front) {
@@ -199,10 +200,10 @@ function roofs(b: BuildingTools, f: Front) {
   };
   house(b, f, 0, B - 0.02, G, 11.2, FOOT, [9.2, 9.1], 2.2, 12.4, BRICK, 2.2);
   house(b, f, B + 0.02, C - 0.02, G, 11.3, FOOT, [9.0, 9.2], 6.2, 12.15, DARK_BRICK);
-  house(b, f, C + 0.02, D - 0.02, G, 11.0, 3.34, [9.2, 8.8], 10.0, 12.7, WARM_BRICK); block(C + 0.02, D - 0.02, 3.41, 11.0, FOOT, 3.33);
+  house(b, f, C + 0.02, D - 0.02, G, 11.0, 3.34, [9.2, 8.8], 10.0, 12.7, WARM_BRICK); block(C + 0.02, D - 0.02, 4.0, 11.0, FOOT, 3.33);
   house(b, f, D + 0.02, f.len - 0.02, G, 11.0, FOOT, [8.8, 8.0], 14.8, 12.1, WARM_BRICK, 1.2);
   // chimneys on the party walls, dormers on the tiles
-  for (const [t, d, y] of [[B, 5.2, 11.3], [C, 7.4, 11.4], [D, 3.8, 11.6]]) { solid(f, t - 0.28, t + 0.28, 8.7, y, -d - 0.4, -d + 0.4, BRICK); solid(f, t - 0.34, t + 0.34, y, y + 0.1, -d - 0.46, -d + 0.46, FLAT); }
+  for (const [t, d, y] of [[B, 5.2, 11.3], [C, 7.4, 11.4], [D, 5.6, 11.6]]) { solid(f, t - 0.28, t + 0.28, 8.7, y, -d - 0.4, -d + 0.4, BRICK); solid(f, t - 0.34, t + 0.34, y, y + 0.1, -d - 0.46, -d + 0.46, FLAT); }
   // low wings and the screening rooms behind
   block(0.05, 3.9, 11.22, 15.0, BACK, 4.1); block(4.0, 7.7, 11.32, 17.1, BACK, 4.0); block(8.05, 12.3, 11.02, 22.5, BACK, 4.4); block(12.32, 17.35, 11.02, 22.25, BACK, 5.0); block(11.4, 15.25, 22.22, 26.5, BACK, 4.9);
   block(0.55, 8.1, 20.0, 22.5, BACK, 4.15); block(3.0, 7.55, 20.6, 22.5, 4.1, 7.5);

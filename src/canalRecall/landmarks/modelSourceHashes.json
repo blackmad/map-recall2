@@ -1,5 +1,5 @@
 {
-  "toolchain": "77dcc0d875bdec7d0db97bca9427e06076cc0bc479e2a66bfb74048b8b142373",
+  "toolchain": "3b5da028c1b1fbc061fda3e34dd638c389aee53c0b653bb79f56dcd0c411090d",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -856,7 +856,7 @@
     "teun-de-jager": "a16c054e43066a2d4ca3a752c2462829d40b91198d1fcfe38da81df59ce9c3b9",
     "the-curve": "d02e782d47b4758eda697210bc3ceb7a640f258d877c9f20ccb45cffe122f620",
     "the-edge": "6e79392b3642934ac7bf9eca1093599993e7be81727e81d4946a1455ac5c29b0",
-    "the-movies": "d847536a0da2038a48f783433be9f61052231f1d178d15739d49eea70d1229ad",
+    "the-movies": "22f6889ab2950aae8bb5e3748da8ddbf0243d4e8192ea9809b611836d8e83329",
     "the-other-side": "15fa984e60b959685cfb83cd4b1fc393f4c8124df7d738eaa0fcedb1a1b20a9d",
     "the-rock": "cc80640486c51f1e58a4382da409fc5bb778df4b1790e2340994d5a9e8c161ab",
     "theater-amsterdam": "59ca5ec8a5b769b284ea927c47dd1e97f86995d728a22bd640c8c7aa70158a4a",
