@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-353-355",
+ "pand": "0363100012171893",
+ "brief": "scripts/landmarks/herengracht-353-355-brief.md",
+ "signature": [
+  "h353-dormer",
+  "h355-ground"
+ ],
+ "walls": [
+  {
+   "tag": "w01-274",
+   "bearing": 274,
+   "lengthM": 10.6,
+   "centre": [
+    4.8871125,
+    52.3691465
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_01939",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h353-dormer",
+     "kind": "other",
+     "where": "353: scrolled dormer in a slate roof",
+     "approxSizeM": [
+      2.0,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0026_000127",
+     "how": "slab, poly"
+    },
+    {
+     "id": "h355-ground",
+     "kind": "other",
+     "where": "355: white ground floor with grey shutters",
+     "approxSizeM": [
+      5.3,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0026_000127",
+     "how": "longBand"
+    }
+   ]
+  },
+  {
+   "tag": "w02-6",
+   "bearing": 6,
+   "lengthM": 6.6,
+   "centre": [
+    4.8871665,
+    52.369191
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-97",
+   "bearing": 97,
+   "lengthM": 4.4,
+   "centre": [
+    4.8872705,
+    52.3691545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-6",
+   "bearing": 6,
+   "lengthM": 4.2,
+   "centre": [
+    4.8872435,
+    52.369176
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

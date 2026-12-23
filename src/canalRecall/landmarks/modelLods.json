@@ -13176,5 +13176,27 @@
    "triangles": 152,
    "cap": 320
   }
+ },
+ "herengracht-339-351": {
+  "sourceHash": "4d5d1e6f70891bd0",
+  "buildVersion": 2,
+  "bytes": 53928,
+  "triangles": 2364,
+  "lod2": {
+   "sourceHash": "4d5d1e6f70891bd0",
+   "buildVersion": 6,
+   "bytes": 11912,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "herengracht-353-355": {
+  "lod2": {
+   "sourceHash": "167ad4c5af2ec7cf",
+   "buildVersion": 6,
+   "bytes": 9544,
+   "triangles": 223,
+   "cap": 320
+  }
  }
 }
