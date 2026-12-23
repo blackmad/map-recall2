@@ -1,0 +1,1071 @@
+[
+ {
+  "id": "0363100012062705",
+  "address": "Jacob van Lennepkade 76-88 (+1 street)",
+  "year": 1985,
+  "heightM": 16.8,
+  "set": "selftest",
+  "cluster": "C1"
+ },
+ {
+  "id": "0363100012170678",
+  "address": "Sarphatistraat 340-368",
+  "year": 1988,
+  "heightM": 18.6,
+  "set": "selftest",
+  "cluster": "C1"
+ },
+ {
+  "id": "0363100012130876",
+  "address": "Ferdinand Bolstraat 148-156 (+1 street)",
+  "year": 1993,
+  "heightM": 15,
+  "set": "selftest",
+  "cluster": "C1"
+ },
+ {
+  "id": "0363100012183036",
+  "address": "Sarphatistraat 14",
+  "year": 1997,
+  "heightM": 18.2,
+  "set": "selftest",
+  "cluster": "C1"
+ },
+ {
+  "id": "0363100012097332",
+  "address": "Bos en Lommerplein 2-136 (+1 street)",
+  "year": 2003,
+  "heightM": 20.5,
+  "set": "selftest",
+  "cluster": "C1"
+ },
+ {
+  "id": "0363100012082955",
+  "address": "Van Limburg Stirumstraat 22 (+2 streets)",
+  "year": 1992,
+  "heightM": 15,
+  "set": "selftest",
+  "cluster": "C1"
+ },
+ {
+  "id": "0363100012170502",
+  "address": "Plantage Middenlaan 4",
+  "year": 1996,
+  "heightM": 15.2,
+  "set": "selftest",
+  "cluster": "C1"
+ },
+ {
+  "id": "0363100012181831",
+  "address": "Nieuwe Prinsengracht 55-71 (+1 street)",
+  "year": 1993,
+  "heightM": 17.4,
+  "set": "selftest",
+  "cluster": "C1"
+ },
+ {
+  "id": "0363100012244667",
+  "address": "Mary van der Sluisstraat 364-426",
+  "year": 2016,
+  "heightM": 22.2,
+  "set": "selftest",
+  "cluster": "C2"
+ },
+ {
+  "id": "0363100012240312",
+  "address": "Zeeburgerpad 54 (+1 street)",
+  "year": 2021,
+  "heightM": 21.5,
+  "set": "selftest",
+  "cluster": "C2"
+ },
+ {
+  "id": "0363100012237434",
+  "address": "Haarlemmerplein 10-36 (+1 street)",
+  "year": 2012,
+  "heightM": 21,
+  "set": "selftest",
+  "cluster": "C2"
+ },
+ {
+  "id": "0363100012105724",
+  "address": "Hoofdweg 458-576 (+2 streets)",
+  "year": 2008,
+  "heightM": 22.4,
+  "set": "selftest",
+  "cluster": "C2"
+ },
+ {
+  "id": "0363100012111896",
+  "address": "Marcusstraat 54-86 (+1 street)",
+  "year": 2006,
+  "heightM": 19,
+  "set": "selftest",
+  "cluster": "C2"
+ },
+ {
+  "id": "0363100012143012",
+  "address": "Wijttenbachstraat 277-341 (+2 streets)",
+  "year": 1983,
+  "heightM": 15.1,
+  "set": "selftest",
+  "cluster": "C4"
+ },
+ {
+  "id": "0363100012171626",
+  "address": "Sint Antoniesbreestraat 39-67",
+  "year": 1982,
+  "heightM": 15.4,
+  "set": "selftest",
+  "cluster": "C4"
+ },
+ {
+  "id": "0363100012171628",
+  "address": "Pentagon 1-80 (+4 streets)",
+  "year": 1983,
+  "heightM": 17.7,
+  "set": "selftest",
+  "cluster": "C4"
+ },
+ {
+  "id": "0363100012101512",
+  "address": "Dapperstraat 271-287 (+2 streets)",
+  "year": 1983,
+  "heightM": 13.9,
+  "set": "selftest",
+  "cluster": "C4"
+ },
+ {
+  "id": "0363100012174823",
+  "address": "Bloemgracht 210-286",
+  "year": 1978,
+  "heightM": 15,
+  "set": "selftest",
+  "cluster": "C4"
+ },
+ {
+  "id": "0363100012108699",
+  "address": "Jollemanhof 22-152",
+  "year": 2004,
+  "heightM": 34.2,
+  "set": "selftest",
+  "cluster": "C5"
+ },
+ {
+  "id": "0363100012098925",
+  "address": "Kramatplantsoen 1-201 (+1 street)",
+  "year": 1998,
+  "heightM": 36.3,
+  "set": "selftest",
+  "cluster": "C5"
+ },
+ {
+  "id": "0363100012164930",
+  "address": "Kattenburgerstraat 32-390 (+1 street)",
+  "year": 1975,
+  "heightM": 13.8,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 large-blank-side",
+  "payoffRaw": 9.76
+ },
+ {
+  "id": "0363100012165560",
+  "address": "Sint Antoniesbreestraat 68-120 (+1 street)",
+  "year": 1983,
+  "heightM": 16.2,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 7.57
+ },
+ {
+  "id": "0363100012164943",
+  "address": "Nieuwe Herengracht 73-89 (+1 street)",
+  "year": 1961,
+  "heightM": 16.5,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 5.11
+ },
+ {
+  "id": "0363100012129127",
+  "address": "Wibautstraat 62-84 (+1 street)",
+  "year": 1966,
+  "heightM": 30.2,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 tower \u00b7 high \u00b7 large-blank-side",
+  "payoffRaw": 4.14
+ },
+ {
+  "id": "0363100012093853",
+  "address": "Van Limburg Stirumstraat 119-237 (+1 street)",
+  "year": 1978,
+  "heightM": 15.8,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 large-blank-side",
+  "payoffRaw": 3.04
+ },
+ {
+  "id": "0363100012120182",
+  "address": "Zeeburgerdijk 209-211",
+  "year": 1963,
+  "heightM": 8.7,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 hall \u00b7 low \u00b7 generic",
+  "payoffRaw": 2.86
+ },
+ {
+  "id": "0363100012165554",
+  "address": "Waterlooplein 31-123 (+2 streets)",
+  "year": 1984,
+  "heightM": 25.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 high \u00b7 generic",
+  "payoffRaw": 2.63
+ },
+ {
+  "id": "0363100012166943",
+  "address": "Nieuwendammerdijk 343-345 (+1 street)",
+  "year": 1958,
+  "heightM": 12,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 2.47
+ },
+ {
+  "id": "0363100012067912",
+  "address": "Roomtuintjes 91-147",
+  "year": 1974,
+  "heightM": 17.8,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 2.43
+ },
+ {
+  "id": "0363100100092333",
+  "address": "James Wattstraat 77",
+  "year": 1963,
+  "heightM": 49.9,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 tower \u00b7 high \u00b7 generic",
+  "payoffRaw": 2.16
+ },
+ {
+  "id": "0363100012145366",
+  "address": "Spanderswoudstraat 2-192",
+  "year": 1968,
+  "heightM": 12.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.91
+ },
+ {
+  "id": "0363100012110980",
+  "address": "Beethovenstraat 195-265",
+  "year": 1960,
+  "heightM": 31.1,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 tower \u00b7 high \u00b7 generic",
+  "payoffRaw": 1.86
+ },
+ {
+  "id": "0363100012175220",
+  "address": "Singel 465-467 (+1 street)",
+  "year": 1977,
+  "heightM": 20.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.54
+ },
+ {
+  "id": "0363100012098335",
+  "address": "Beethovenstraat 186-196",
+  "year": 1960,
+  "heightM": 15.1,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.52
+ },
+ {
+  "id": "0363100012186293",
+  "address": "Zeeburgerstraat 50-130 (+1 street)",
+  "year": 1977,
+  "heightM": 15.9,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.43
+ },
+ {
+  "id": "0363100012092162",
+  "address": "Catharina van Rennesstraat 2-22 (+2 streets)",
+  "year": 1954,
+  "heightM": 14.8,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.41
+ },
+ {
+  "id": "0363100012109769",
+  "address": "Prins Bernhardplein 1-171 (+2 streets)",
+  "year": 1964,
+  "heightM": 23,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.39
+ },
+ {
+  "id": "0363100012119910",
+  "address": "Spaarndammerstraat 410-454",
+  "year": 1975,
+  "heightM": 13.6,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.24
+ },
+ {
+  "id": "0363100012132645",
+  "address": "Willem Kesstraat 1-7 (+1 street)",
+  "year": 1956,
+  "heightM": 14.9,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.21
+ },
+ {
+  "id": "0363100012168836",
+  "address": "Looiersgracht 15-19",
+  "year": 1980,
+  "heightM": 14,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.14
+ },
+ {
+  "id": "0363100012116511",
+  "address": "Haarlemmerweg 290-488",
+  "year": 1970,
+  "heightM": 45.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 tower \u00b7 high \u00b7 generic",
+  "payoffRaw": 1.05
+ },
+ {
+  "id": "0363100012168171",
+  "address": "Binnengasthuisstraat 122-176 (+1 street)",
+  "year": 1983,
+  "heightM": 15.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 1.05
+ },
+ {
+  "id": "0363100012168443",
+  "address": "Bloemstraat 208-224 (+1 street)",
+  "year": 1984,
+  "heightM": 14,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.98
+ },
+ {
+  "id": "0363100012173885",
+  "address": "Prinsengracht 284-286",
+  "year": 1964,
+  "heightM": 20.4,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.96
+ },
+ {
+  "id": "0363100012181495",
+  "address": "Kattenburgerstraat 324-410",
+  "year": 1975,
+  "heightM": 16.6,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.95
+ },
+ {
+  "id": "0363100012079539",
+  "address": "Zeeburgerpad 26-27",
+  "year": 1951,
+  "heightM": 10.7,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.95
+ },
+ {
+  "id": "0363100012171833",
+  "address": "Waterlooplein 369-403",
+  "year": 1959,
+  "heightM": 15.8,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.93
+ },
+ {
+  "id": "0363100012098028",
+  "address": "Zeeburgerpad 46",
+  "year": 1957,
+  "heightM": 4,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 low \u00b7 bare",
+  "payoffRaw": 0.92
+ },
+ {
+  "id": "0363100012119219",
+  "address": "Sloterkade 22-29",
+  "year": 1971,
+  "heightM": 24.2,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 high \u00b7 generic",
+  "payoffRaw": 0.87
+ },
+ {
+  "id": "0363100012083756",
+  "address": "Statenjachtstraat 180-356",
+  "year": 1969,
+  "heightM": 25.7,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 high \u00b7 generic",
+  "payoffRaw": 0.81
+ },
+ {
+  "id": "0363100012078174",
+  "address": "Woutertje Pietersestraat 1-21 (+1 street)",
+  "year": 1956,
+  "heightM": 13.8,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.79
+ },
+ {
+  "id": "0363100012076754",
+  "address": "Beethovenstraat 139-147",
+  "year": 1957,
+  "heightM": 14.9,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.78
+ },
+ {
+  "id": "0363100012167813",
+  "address": "Haarlemmer Houttuinen 395-489",
+  "year": 1982,
+  "heightM": 28.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 high \u00b7 generic",
+  "payoffRaw": 0.77
+ },
+ {
+  "id": "0363100012128966",
+  "address": "Jan Evertsenstraat 203-267",
+  "year": 1960,
+  "heightM": 23.4,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.77
+ },
+ {
+  "id": "0363100012124383",
+  "address": "Jan Evertsenstraat 271-335",
+  "year": 1960,
+  "heightM": 23.4,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.76
+ },
+ {
+  "id": "0363100012116286",
+  "address": "Jan Evertsenstraat 339-403",
+  "year": 1960,
+  "heightM": 23.4,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.75
+ },
+ {
+  "id": "0363100012143336",
+  "address": "Ottho Heldringstraat 2-198",
+  "year": 1960,
+  "heightM": 23.3,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.73
+ },
+ {
+  "id": "0363100012074581",
+  "address": "Statenjachtstraat 380-556",
+  "year": 1969,
+  "heightM": 25.6,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 high \u00b7 generic",
+  "payoffRaw": 0.72
+ },
+ {
+  "id": "0363100012095085",
+  "address": "Jan Evertsenstraat 407-471",
+  "year": 1960,
+  "heightM": 23.4,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.71
+ },
+ {
+  "id": "0363100012093565",
+  "address": "Statenjachtstraat 598-824",
+  "year": 1973,
+  "heightM": 42.5,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 tower \u00b7 high \u00b7 generic",
+  "payoffRaw": 0.7
+ },
+ {
+  "id": "0363100012100086",
+  "address": "Zeeburgerpad 43",
+  "year": 1963,
+  "heightM": 5,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.69
+ },
+ {
+  "id": "0363100012067155",
+  "address": "Van Hallstraat 198-220 (+1 street)",
+  "year": 1984,
+  "heightM": 14.9,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 courtyard-block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.64
+ },
+ {
+  "id": "0363100012064933",
+  "address": "Waterlandplein 3-217",
+  "year": 1971,
+  "heightM": 29.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 high \u00b7 generic",
+  "payoffRaw": 0.62
+ },
+ {
+  "id": "0363100012181607",
+  "address": "Rapenburg 53-73",
+  "year": 1981,
+  "heightM": 14.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.6
+ },
+ {
+  "id": "0363100012125352",
+  "address": "Zeeburgerpad 51-52",
+  "year": 1955,
+  "heightM": 6.7,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.58
+ },
+ {
+  "id": "0363100012082069",
+  "address": "Wijttenbachstraat 300-390 (+1 street)",
+  "year": 1981,
+  "heightM": 15.8,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.5
+ },
+ {
+  "id": "0363100012174403",
+  "address": "Prinsengracht 443-447",
+  "year": 1954,
+  "heightM": 14,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.46
+ },
+ {
+  "id": "0363100012079078",
+  "address": "Zeeburgerpad 77-79",
+  "year": 1950,
+  "heightM": 4.4,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.43
+ },
+ {
+  "id": "0363100012174294",
+  "address": "Lijnbaansgracht 150-152",
+  "year": 1977,
+  "heightM": 14.6,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.41
+ },
+ {
+  "id": "0363100012122004",
+  "address": "Wagenaarstraat 293-463 (+2 streets)",
+  "year": 1978,
+  "heightM": 14.5,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.39
+ },
+ {
+  "id": "0363100012237007",
+  "address": "Blasiusstraat 13-19",
+  "year": 1954,
+  "heightM": 16,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.35
+ },
+ {
+  "id": "0363100012171521",
+  "address": "Planciusstraat 19-21",
+  "year": 1970,
+  "heightM": 22.7,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.33
+ },
+ {
+  "id": "0363100012168226",
+  "address": "Lijnbaansgracht 72-74",
+  "year": 1984,
+  "heightM": 14.5,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.31
+ },
+ {
+  "id": "0363100012174603",
+  "address": "Prinsengracht 437",
+  "year": 1950,
+  "heightM": 14.9,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.3
+ },
+ {
+  "id": "0363100012165763",
+  "address": "Nieuwe Keizersgracht 464-498",
+  "year": 1982,
+  "heightM": 14.7,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 courtyard-block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.29
+ },
+ {
+  "id": "0363100012170465",
+  "address": "Hoogte Kadijk 401",
+  "year": 1982,
+  "heightM": 16.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.28
+ },
+ {
+  "id": "0363100012177440",
+  "address": "Keizersgracht 489",
+  "year": 1974,
+  "heightM": 19.2,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.26
+ },
+ {
+  "id": "0363100012127979",
+  "address": "Eerste Helmersstraat 4-32",
+  "year": 1965,
+  "heightM": 17.8,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.23
+ },
+ {
+  "id": "0363100012079019",
+  "address": "Barentszstraat 182-214",
+  "year": 1977,
+  "heightM": 14.5,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.22
+ },
+ {
+  "id": "0363100012081240",
+  "address": "Borgerstraat 2-50 (+1 street)",
+  "year": 1984,
+  "heightM": 14.9,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.2
+ },
+ {
+  "id": "0363100012172782",
+  "address": "Goudsbloemstraat 140-144",
+  "year": 1984,
+  "heightM": 11.7,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.2
+ },
+ {
+  "id": "0363100012170366",
+  "address": "Nieuwe Keizersgracht 428-462",
+  "year": 1982,
+  "heightM": 14.6,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 courtyard-block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.19
+ },
+ {
+  "id": "0363100012170422",
+  "address": "Nieuwe Kerkstraat 445-477",
+  "year": 1980,
+  "heightM": 14.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 courtyard-block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.18
+ },
+ {
+  "id": "0363100012170555",
+  "address": "Rapenburgerstraat 93-101",
+  "year": 1951,
+  "heightM": 18,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.18
+ },
+ {
+  "id": "0363100012067300",
+  "address": "Oetgensstraat 1-85",
+  "year": 1980,
+  "heightM": 15.8,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.18
+ },
+ {
+  "id": "0363100012170079",
+  "address": "Laurierhof 1-75 (+3 streets)",
+  "year": 1977,
+  "heightM": 12.5,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 courtyard-block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.17
+ },
+ {
+  "id": "0363100012181123",
+  "address": "Rapenburgerstraat 73-75",
+  "year": 1964,
+  "heightM": 16.6,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.16
+ },
+ {
+  "id": "0363100012178235",
+  "address": "Beursstraat 33 (+1 street)",
+  "year": 1970,
+  "heightM": 17.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.14
+ },
+ {
+  "id": "0363100012183010",
+  "address": "Nieuwe Keizersgracht 392-426",
+  "year": 1982,
+  "heightM": 14.7,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 courtyard-block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.14
+ },
+ {
+  "id": "0363100012091135",
+  "address": "Eerste Jan Steenstraat 14-36 (+1 street)",
+  "year": 1982,
+  "heightM": 15.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.13
+ },
+ {
+  "id": "0363100012085543",
+  "address": "Jacob van Lennepstraat 123-145 (+2 streets)",
+  "year": 1977,
+  "heightM": 8.9,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.12
+ },
+ {
+  "id": "0363100012168859",
+  "address": "Passeerdersstraat 18-24",
+  "year": 1981,
+  "heightM": 10.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.12
+ },
+ {
+  "id": "0363100012170273",
+  "address": "Grote Wittenburgerstraat 7-25 (+1 street)",
+  "year": 1982,
+  "heightM": 14,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.12
+ },
+ {
+  "id": "0363100012090063",
+  "address": "Borgerstraat 52-102 (+1 street)",
+  "year": 1976,
+  "heightM": 12,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.11
+ },
+ {
+  "id": "0363100012178154",
+  "address": "Zuiderkerkhof 23-47 (+2 streets)",
+  "year": 1978,
+  "heightM": 13.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.11
+ },
+ {
+  "id": "0363100012178153",
+  "address": "Pentagon 35-87 (+2 streets)",
+  "year": 1983,
+  "heightM": 18.2,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.09
+ },
+ {
+  "id": "0363100012169343",
+  "address": "Leeuwenwerf 1-47",
+  "year": 1976,
+  "heightM": 14.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.09
+ },
+ {
+  "id": "0363100012102575",
+  "address": "Rustenburgerdwarsstraat 3-89",
+  "year": 1968,
+  "heightM": 16.9,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.09
+ },
+ {
+  "id": "0363100012169216",
+  "address": "Keizersgracht 55-61",
+  "year": 1978,
+  "heightM": 16.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.08
+ },
+ {
+  "id": "0363100012168160",
+  "address": "Egelantiersgracht 151-159",
+  "year": 1962,
+  "heightM": 14.8,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.08
+ },
+ {
+  "id": "0363100012168103",
+  "address": "Fokke Simonszstraat 44-70 (+1 street)",
+  "year": 1960,
+  "heightM": 12.6,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.08
+ },
+ {
+  "id": "0363100012174633",
+  "address": "Egelantiersgracht 504-540",
+  "year": 1977,
+  "heightM": 14.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.06
+ },
+ {
+  "id": "0363100012181829",
+  "address": "Lepelstraat 2-10 (+1 street)",
+  "year": 1952,
+  "heightM": 14,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.06
+ },
+ {
+  "id": "0363100012123212",
+  "address": "Derde Oosterparkstraat 83-101 (+1 street)",
+  "year": 1982,
+  "heightM": 14.7,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.06
+ },
+ {
+  "id": "0363100012084787",
+  "address": "Da Costakade 200",
+  "year": 1969,
+  "heightM": 21.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.05
+ },
+ {
+  "id": "0363100012141247",
+  "address": "Borgerstraat 21-29 (+1 street)",
+  "year": 1984,
+  "heightM": 13.8,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.05
+ },
+ {
+  "id": "0363100012171434",
+  "address": "Kerkstraat 99-105",
+  "year": 1961,
+  "heightM": 15.8,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.05
+ },
+ {
+  "id": "0363100012092305",
+  "address": "Eerste Jan Steenstraat 53-83",
+  "year": 1965,
+  "heightM": 15.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.05
+ },
+ {
+  "id": "0363100012174144",
+  "address": "Madelievenstraat 21-43 (+1 street)",
+  "year": 1981,
+  "heightM": 11.6,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.04
+ },
+ {
+  "id": "0363100012180640",
+  "address": "Wittenburgerkade 1-45",
+  "year": 1982,
+  "heightM": 14.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.04
+ },
+ {
+  "id": "0363100012165620",
+  "address": "Koningsstraat 6-42",
+  "year": 1983,
+  "heightM": 15.5,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.03
+ },
+ {
+  "id": "0363100012170333",
+  "address": "Wittenburgerkade 58-77",
+  "year": 1982,
+  "heightM": 14.5,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.03
+ },
+ {
+  "id": "0363100012134757",
+  "address": "Reinwardtstraat 41-51",
+  "year": 1982,
+  "heightM": 10.1,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.03
+ },
+ {
+  "id": "0363100012172694",
+  "address": "Egelantiersstraat 87-95",
+  "year": 1980,
+  "heightM": 11.7,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.02
+ },
+ {
+  "id": "0363100012172939",
+  "address": "Lindenstraat 33-39",
+  "year": 1983,
+  "heightM": 11.7,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 low \u00b7 generic",
+  "payoffRaw": 0.02
+ },
+ {
+  "id": "0363100012168149",
+  "address": "Egelantiersgracht 161-163",
+  "year": 1964,
+  "heightM": 12.4,
+  "set": "batch",
+  "cluster": "1945-1964 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.02
+ },
+ {
+  "id": "0363100012096264",
+  "address": "Sparrenweg 26-78",
+  "year": 1983,
+  "heightM": 15.3,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.02
+ },
+ {
+  "id": "0363100012169751",
+  "address": "Derde Wittenburgerdwarsstraat 4-62",
+  "year": 1984,
+  "heightM": 13.9,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 slab \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.02
+ },
+ {
+  "id": "0363100012181508",
+  "address": "Boulevardpad 41-67",
+  "year": 1984,
+  "heightM": 13,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.02
+ },
+ {
+  "id": "0363100012128935",
+  "address": "Commelinstraat 221-239 (+1 street)",
+  "year": 1983,
+  "heightM": 14.4,
+  "set": "batch",
+  "cluster": "1965-1984 \u00b7 housing \u00b7 block \u00b7 mid \u00b7 generic",
+  "payoffRaw": 0.02
+ },
+ {
+  "id": "0363100012180955",
+  "address": "Sarphatistraat 204-248",
+  "year": 1988,
+  "heightM": 15.3,
+  "set": "selftest",
+  "cluster": "C1",
+  "replaces": "0363100012170502"
+ }
+]
