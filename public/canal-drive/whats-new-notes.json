@@ -2,6 +2,47 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "Sheds and workshops in their own colour",
+      "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have.",
+      "where": [
+        4.945777,
+        52.385505
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-red-works-before.jpg",
+          "alt": "A tall grey metal hall with painted-on office bands",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-red-works-after.jpg",
+          "alt": "The same building in red brick with four floors of windows",
+          "caption": "Noord — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-blue-hall-before.jpg",
+          "alt": "A long hall in grey metal",
+          "caption": "Westpoort — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-blue-hall-after.jpg",
+          "alt": "The same hall in blue metal",
+          "caption": "Westpoort — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-yellow-hall-before.jpg",
+          "alt": "A low hall in white metal",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-yellow-hall-after.jpg",
+          "alt": "The same hall in yellow-brown brick",
+          "caption": "Noord — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
