@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Nine more weak landmarks rebuilt, round 10 (2026-12-23)
+
+- `flevoparkbad`, `krakeling-passeerdersstraat`, `atrium-zuidas`, `noorlander-bellamystraat`, `jan-swammerdam-complex`, `oude-turfmarkt-139`,
+  `prins-hendrikkade-96-107`, `wittenburgergracht-5-71` and `binnengasthuis-kloveniersburgwal`, from municipal panoramas.
+- **Kloveniersburgwal:** the loose white slab was the front of pand 0363100012171168, a house of its own that the game already draws. It is gone from the model.
+- **Old gymnasium:** the De Krakeling letters are gone since the theatre left; the row widths in its elevations file come from the panorama of 2024-12-16.
+- **Bellamystraat** has its own builder now; `noorlander-hasebroek-builder.ts` only draws the Hasebroekstraat.
+- **Hotel Mosaic:** the roof ladder makes the model 29.9 m high. The silhouette guard would keep 7,900 far triangles for it, so it is skipped.
+- **Blank walls:** seven patches are confirmed, each with the panorama that shows it.
+- **Prins Hendrikkade:** two adjoining shop bays of number 97 are one bay now: world cells and `retail-bays.json` need their rebuild.
+
 ## Twelve more weak landmarks rebuilt, round 9 (2026-12-23)
 
 - `madame-tussauds`, `nfta-markenplein`, `roeterseiland-rec-a`, `fire-station-willem`, `zeeburgerdijk-59-109`, `republica`, `ketelhuis`, `muiderkerk`,

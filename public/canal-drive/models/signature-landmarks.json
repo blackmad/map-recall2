@@ -88291,20 +88291,19 @@
       "heightMetres": 27.1,
       "bagYear": 1757,
       "materialOverrides": {
-        "brick": "#6c594c",
-        "greyBrick": "#635550",
-        "red": "#5f4a3f",
-        "ochre": "#82705e",
-        "concrete": "#9c9078",
-        "stone": "#8f897f",
-        "white": "#dcd8c6",
-        "gold": "#e0dccd",
-        "pink": "#c9cfd0",
+        "brick": "#80695a",
+        "greyBrick": "#6f625d",
+        "red": "#77594c",
+        "ochre": "#8d7864",
+        "concrete": "#b7a88b",
+        "stone": "#a19b90",
+        "white": "#e6e2d2",
+        "gold": "#e8e4d6",
         "slate": "#575d5f",
         "copper": "#9fb3ad",
-        "frame": "#e2ded0",
-        "bronze": "#3a2f2a",
-        "glass": "#56707e",
+        "frame": "#ece8db",
+        "bronze": "#4a332b",
+        "glass": "#4c5f6a",
         "dark": "#2c2e31"
       },
       "attribution": {
@@ -89143,7 +89142,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -45.20977783203125,
+          -45.10060501098633,
           -1.9073486612342094e-7,
           -57.707000732421875
         ],
@@ -89158,31 +89157,32 @@
           4.89614488,
           52.36945454
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.9073486612342094e-7,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 113.03077697753906,
+        "widthMetres": 112.92160415649414,
         "heightMetres": 27.10199947357178,
         "depthMetres": 81.86100006103516,
         "depthCoverage": 1.0056633914132083
       },
-      "triangles": 13340,
-      "bytes": 194708,
+      "triangles": 13126,
+      "bytes": 189284,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "bc577777558233c0",
+        "sourceHash": "3b91239bb871b31b",
         "buildVersion": 2,
-        "bytes": 87120,
-        "triangles": 4631
+        "bytes": 86668,
+        "triangles": 4537
       },
       "lod2": {
-        "sourceHash": "bc577777558233c0",
+        "sourceHash": "3b91239bb871b31b",
         "buildVersion": 6,
-        "bytes": 32700,
-        "triangles": 1500
+        "bytes": 19516,
+        "triangles": 746,
+        "cap": 750
       }
     },
     "kinkerstraat-32": {
@@ -91982,7 +91982,7 @@
           4.89341787,
           52.36856306
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -4.7683716530855236e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -91993,21 +91993,22 @@
         "depthMetres": 101.03506469726562,
         "depthCoverage": 1.0093413056669893
       },
-      "triangles": 27859,
-      "bytes": 388712,
+      "triangles": 29483,
+      "bytes": 409832,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "19007b54b0636c4b",
+        "sourceHash": "3cb754a717f74aea",
         "buildVersion": 3,
-        "bytes": 172996,
-        "triangles": 10887,
+        "bytes": 177208,
+        "triangles": 11119,
         "far": true
       },
       "lod2": {
-        "sourceHash": "19007b54b0636c4b",
+        "sourceHash": "3cb754a717f74aea",
         "buildVersion": 6,
-        "bytes": 33560,
-        "triangles": 1481
+        "bytes": 24028,
+        "triangles": 820,
+        "cap": 800
       }
     },
     "weteringschans-corner-office": {
@@ -94072,15 +94073,15 @@
       "materialOverrides": {
         "bronze": "#9a9189",
         "glass": "#5c6f84",
-        "blue": "#6684a2",
+        "blue": "#33383e",
         "white": "#b8bfbf",
-        "canopyGlass": "#6f8396",
-        "frame": "#c4cbd0",
+        "canopyGlass": "#7f9db8",
+        "frame": "#e9eef0",
         "stone": "#9c8d80",
         "dark": "#3a4048",
         "concrete": "#a7a6a1",
         "slate": "#7b7e80",
-        "greyBrick": "#5f7182"
+        "greyBrick": "#87929b"
       },
       "attribution": {
         "title": "Atrium, Strawinskylaan (former NMB hoofdkantoor 1974, Zuidtoren 2018 and the 2018-2019 towers)",
@@ -94740,7 +94741,7 @@
         "min": [
           -52.692962646484375,
           -7.629394644936838e-7,
-          -32.64400100708008
+          -32.93552780151367
         ],
         "max": [
           80.02300262451172,
@@ -94753,7 +94754,7 @@
           4.8696355,
           52.34029341
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -7.629394644936838e-7,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -94761,24 +94762,25 @@
       "extent": {
         "widthMetres": 132.7159652709961,
         "heightMetres": 68.09999923706056,
-        "depthMetres": 107.62321853637695,
-        "depthCoverage": 1.0011462189430413
+        "depthMetres": 107.91474533081055,
+        "depthCoverage": 1.0038580961005632
       },
-      "triangles": 29605,
-      "bytes": 373048,
+      "triangles": 36337,
+      "bytes": 463756,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7fc3bc7fd7679a8d",
+        "sourceHash": "7b1bfa84ee31f1b8",
         "buildVersion": 3,
-        "bytes": 166852,
-        "triangles": 11479,
+        "bytes": 190044,
+        "triangles": 13025,
         "far": true
       },
       "lod2": {
-        "sourceHash": "7fc3bc7fd7679a8d",
+        "sourceHash": "7b1bfa84ee31f1b8",
         "buildVersion": 6,
-        "bytes": 29788,
-        "triangles": 1488
+        "bytes": 19020,
+        "triangles": 794,
+        "cap": 800
       }
     },
     "xavier-zuidas": {
@@ -112110,14 +112112,18 @@
       },
       "bagYear": 1967,
       "materialOverrides": {
-        "brick": "#7a5a48",
-        "slate": "#4a4d50",
+        "brick": "#c0ab84",
+        "slate": "#6e6a64",
         "blue": "#3cb4e0",
         "white": "#f1f1ec",
         "concrete": "#d2cdc2",
         "dark": "#3a3d40",
-        "copper": "#7cc3e6",
-        "frame": "#e8e8e4"
+        "copper": "#72ccd2",
+        "frame": "#f0f0ec",
+        "stone": "#edece4",
+        "bronze": "#2f5c98",
+        "red": "#d9474c",
+        "glass": "#4f6d7a"
       },
       "measuredOverrides": true,
       "attribution": {
@@ -112172,11 +112178,11 @@
         "min": [
           -115.30677032470703,
           -4.7683716530855236e-8,
-          -5.448999881744385
+          -5.614507675170898
         ],
         "max": [
           30.406024932861328,
-          4.935999870300293,
+          4.525965690612793,
           113.40818786621094
         ]
       },
@@ -112185,26 +112191,32 @@
           4.95288326,
           52.36512841
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -4.7683716530855236e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 145.71279525756836,
-        "heightMetres": 4.9359999179840095,
-        "depthMetres": 118.85718774795532,
-        "depthCoverage": 0.8863324962561918
+        "heightMetres": 4.5259657382965095,
+        "depthMetres": 119.02269554138184,
+        "depthCoverage": 0.8875667079894246
       },
-      "triangles": 1097,
-      "bytes": 22696,
+      "triangles": 5881,
+      "bytes": 89204,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "67b2b1f5ac4a8453",
+        "sourceHash": "80220c555073ffc4",
         "buildVersion": 6,
-        "bytes": 8792,
-        "triangles": 328,
+        "bytes": 15420,
+        "triangles": 569,
         "cap": 600
+      },
+      "lod1": {
+        "sourceHash": "80220c555073ffc4",
+        "buildVersion": 2,
+        "bytes": 32280,
+        "triangles": 1062
       }
     },
     "brediusbad": {
@@ -134091,17 +134103,20 @@
       },
       "bagYear": 1887,
       "materialOverrides": {
-        "brick": "#9a6656",
-        "slate": "#55524f",
-        "frame": "#ebe9e2",
-        "glass": "#3f474b",
-        "stone": "#c4beb0",
+        "brick": "#a56c56",
+        "pink": "#8c5140",
+        "slate": "#5a5c5e",
+        "frame": "#eceae2",
+        "glass": "#4a555b",
+        "stone": "#aaa595",
         "sandstone": "#b8a684",
-        "red": "#b3262b",
+        "red": "#b5242c",
         "dark": "#2e2c2b",
-        "bronze": "#2e2c2b",
-        "concrete": "#e8e6de",
-        "greyBrick": "#6e4a40"
+        "bronze": "#3a3d3e",
+        "concrete": "#e6e4da",
+        "greyBrick": "#6d767c",
+        "ochre": "#7a4a35",
+        "blue": "#2f5597"
       },
       "attribution": {
         "title": "Former Turnzaal, Nieuwe Passeerdersstraat 1, Amsterdam (J. Ingenohl and K. Muller, 1886-87; De Krakeling theatre 1978-2020)",
@@ -134245,12 +134260,12 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -28.030635833740234,
-          -4.7683716530855236e-8,
-          -22.561182022094727
+          -28.03842544555664,
+          0,
+          -22.47129249572754
         ],
         "max": [
-          27.941701889038086,
+          27.89734649658203,
           18.183000564575195,
           16.402999877929688
         ]
@@ -134266,20 +134281,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 55.97233772277832,
-        "heightMetres": 18.183000612258912,
-        "depthMetres": 38.964181900024414,
-        "depthCoverage": 0.7020573315319715
+        "widthMetres": 55.93577194213867,
+        "heightMetres": 18.183000564575195,
+        "depthMetres": 38.87429237365723,
+        "depthCoverage": 0.7004377004262563
       },
-      "triangles": 23611,
-      "bytes": 337068,
+      "triangles": 27472,
+      "bytes": 363160,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "53f76865d2432e43",
+        "sourceHash": "e860485eb4c2324b",
         "buildVersion": 3,
-        "bytes": 153960,
-        "triangles": 7889,
+        "bytes": 176256,
+        "triangles": 9972,
         "far": true
+      },
+      "lod2": {
+        "sourceHash": "e860485eb4c2324b",
+        "buildVersion": 6,
+        "bytes": 17376,
+        "triangles": 636,
+        "cap": 700
       }
     },
     "hans-en-grietje-spiegelgracht": {
@@ -229205,15 +229227,16 @@
       },
       "bagYear": 1915,
       "materialOverrides": {
-        "brick": "#584b46",
-        "greyBrick": "#3f3532",
+        "brick": "#72665e",
+        "greyBrick": "#564c47",
         "stone": "#ece9df",
         "frame": "#ebe6d6",
         "green": "#33463f",
-        "red": "#9c6a50",
+        "red": "#8a6252",
         "slate": "#4f4d4b",
-        "glass": "#3b4448",
-        "blue": "#6f9aa0"
+        "glass": "#46535a",
+        "blue": "#7fa79f",
+        "pink": "#8d979b"
       },
       "attribution": {
         "title": "Kinkerbuurt housing (W. Noorlander, 1915): the Bellamystraat row, the Tweede Kostverlorenkade leg and the Van Effenstraat corner",
@@ -229615,14 +229638,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -42.37076950073242,
+          -42.397361755371094,
           0,
-          -41.273738861083984
+          -41.37303161621094
         ],
         "max": [
-          47.79218673706055,
-          16.52199935913086,
-          20.808000564575195
+          47.82204818725586,
+          15.859999656677246,
+          20.29129409790039
         ]
       },
       "placement": {
@@ -229636,25 +229659,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 90.16295623779297,
-        "heightMetres": 16.52199935913086,
-        "depthMetres": 62.08173942565918,
-        "depthCoverage": 0.7014885810808947
+        "widthMetres": 90.21940994262695,
+        "heightMetres": 15.859999656677246,
+        "depthMetres": 61.66432571411133,
+        "depthCoverage": 0.6967720419673596
       },
-      "triangles": 19624,
-      "bytes": 265360,
+      "triangles": 27062,
+      "bytes": 315104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a42a83736069ed67",
-        "buildVersion": 2,
-        "bytes": 91944,
-        "triangles": 5898
+        "sourceHash": "fefa7ea3c8201d88",
+        "buildVersion": 3,
+        "bytes": 179160,
+        "triangles": 12174,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "a42a83736069ed67",
+        "sourceHash": "fefa7ea3c8201d88",
         "buildVersion": 6,
-        "bytes": 14140,
-        "triangles": 599,
+        "bytes": 17160,
+        "triangles": 585,
         "cap": 600
       }
     },
@@ -305130,20 +305154,20 @@
       },
       "bagYear": 2011,
       "materialOverrides": {
-        "brick": "#8f776c",
-        "greyBrick": "#6e6462",
-        "ochre": "#8b7d80",
-        "stone": "#d2d0cb",
-        "concrete": "#a9b0b2",
-        "canopyGlass": "#9fb7bb",
+        "brick": "#977669",
+        "greyBrick": "#887c75",
+        "ochre": "#8f7c80",
+        "stone": "#dcdad3",
+        "concrete": "#aeb4b3",
+        "canopyGlass": "#a8c8d4",
         "frame": "#eeeeea",
-        "dark": "#4e5354",
-        "bronze": "#9a5f2e",
+        "dark": "#5d6468",
+        "bronze": "#a87345",
         "red": "#3a302a",
-        "green": "#c4df62",
+        "green": "#c9e06a",
         "blue": "#6f93d2",
         "pink": "#9a86c8",
-        "gold": "#e39350",
+        "gold": "#e5963f",
         "copper": "#b9e3a0",
         "slate": "#55585a"
       },
@@ -305253,14 +305277,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -39.74281311035156,
+          -40.70358657836914,
           0,
-          -49.713890075683594
+          -49.69533920288086
         ],
         "max": [
-          41.235076904296875,
-          26.917999267578125,
-          64.47171783447266
+          41.27381134033203,
+          29.899999618530273,
+          64.46752166748047
         ]
       },
       "placement": {
@@ -305274,26 +305298,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 114.18560791015625,
-        "heightMetres": 26.917999267578125,
-        "depthMetres": 80.97789001464844,
-        "depthCoverage": 0.9340010382312391
+        "widthMetres": 114.16286087036133,
+        "heightMetres": 29.899999618530273,
+        "depthMetres": 81.97739791870117,
+        "depthCoverage": 0.9455293877589523
       },
-      "triangles": 26648,
-      "bytes": 374620,
+      "triangles": 29877,
+      "bytes": 347580,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "22d5eaeacce28d4b",
+        "sourceHash": "070df42c18cdce1a",
         "buildVersion": 3,
-        "bytes": 208424,
-        "triangles": 12942,
+        "bytes": 292684,
+        "triangles": 19163,
         "far": true
       },
       "lod2": {
-        "sourceHash": "22d5eaeacce28d4b",
+        "sourceHash": "070df42c18cdce1a",
         "buildVersion": 6,
-        "bytes": 16272,
-        "triangles": 558,
+        "bytes": 14056,
+        "triangles": 382,
         "cap": 400
       }
     },
@@ -308796,11 +308820,11 @@
       },
       "bagYear": 1883,
       "materialOverrides": {
-        "brick": "#6c4f42",
-        "bronze": "#64493d",
-        "greyBrick": "#85776a",
-        "copper": "#8a7366",
-        "pink": "#9a5a44",
+        "brick": "#75675b",
+        "bronze": "#6f5b4e",
+        "greyBrick": "#8a7b6e",
+        "copper": "#857567",
+        "pink": "#8f6250",
         "stone": "#e6e0cf",
         "gold": "#e5e0d1",
         "concrete": "#5d6266",
@@ -308809,9 +308833,9 @@
         "dark": "#2a2b29",
         "blue": "#2e3a33",
         "red": "#7a2a2a",
-        "slate": "#8a4a36",
+        "slate": "#6b463c",
         "ochre": "#b0623f",
-        "glass": "#4e5f68"
+        "glass": "#46565f"
       },
       "attribution": {
         "title": "Brouwerij De Parel and the Kattenburgergracht Hulpwacht",
@@ -308998,7 +309022,7 @@
       "bounds": {
         "min": [
           -57.08424758911133,
-          -2.3841858265427618e-8,
+          -9.536743306171047e-8,
           -42.134307861328125
         ],
         "max": [
@@ -309012,32 +309036,32 @@
           4.91789906,
           52.3703782
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -9.536743306171047e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 77.3085765838623,
-        "heightMetres": 19.89999964237213,
+        "heightMetres": 19.899999713897706,
         "depthMetres": 58.49761199951172,
         "depthCoverage": 0.7587238910442506
       },
-      "triangles": 23396,
-      "bytes": 345468,
+      "triangles": 23179,
+      "bytes": 343104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e4c8c4c548133fd5",
+        "sourceHash": "48ddd7dec5fd63f9",
         "buildVersion": 3,
-        "bytes": 118224,
-        "triangles": 7163,
+        "bytes": 120116,
+        "triangles": 7171,
         "far": true
       },
       "lod2": {
-        "sourceHash": "e4c8c4c548133fd5",
+        "sourceHash": "48ddd7dec5fd63f9",
         "buildVersion": 6,
-        "bytes": 13556,
-        "triangles": 379,
+        "bytes": 15072,
+        "triangles": 397,
         "cap": 400
       }
     },
@@ -309085,23 +309109,23 @@
       },
       "bagYear": 1770,
       "materialOverrides": {
-        "copper": "#6b4f43",
-        "greyBrick": "#6e5348",
-        "bronze": "#76614f",
-        "brick": "#7d5f52",
-        "pink": "#7a5345",
-        "ochre": "#5e463d",
-        "sandstone": "#4a3d38",
-        "gold": "#6a4a3e",
-        "blue": "#3f4244",
-        "green": "#5f4237",
+        "copper": "#7a6456",
+        "greyBrick": "#735e53",
+        "bronze": "#7f6e5e",
+        "brick": "#8a6a5a",
+        "pink": "#835649",
+        "ochre": "#7f6b5f",
+        "sandstone": "#5d4c45",
+        "gold": "#7c5648",
+        "blue": "#45474a",
+        "green": "#7e6a5d",
         "stone": "#e8e5db",
         "frame": "#ece9e0",
         "dark": "#2a2b29",
         "slate": "#575d5d",
         "red": "#b0664a",
         "concrete": "#3c3a37",
-        "glass": "#4e5f68"
+        "glass": "#46565f"
       },
       "attribution": {
         "title": "Prins Hendrikkade 96-107",
@@ -309545,20 +309569,20 @@
         "depthMetres": 30.967519760131836,
         "depthCoverage": 1.0120104496775109
       },
-      "triangles": 14456,
-      "bytes": 210952,
+      "triangles": 14411,
+      "bytes": 207456,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "6610b9333496cf8d",
+        "sourceHash": "6b7d4bee0eacdb5e",
         "buildVersion": 2,
-        "bytes": 78716,
-        "triangles": 3922
+        "bytes": 80740,
+        "triangles": 3928
       },
       "lod2": {
-        "sourceHash": "6610b9333496cf8d",
+        "sourceHash": "6b7d4bee0eacdb5e",
         "buildVersion": 6,
-        "bytes": 19272,
-        "triangles": 597,
+        "bytes": 19120,
+        "triangles": 598,
         "cap": 600
       }
     },

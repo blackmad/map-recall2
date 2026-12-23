@@ -5607,15 +5607,16 @@
   }
  },
  "binnengasthuis-kloveniersburgwal": {
-  "sourceHash": "bc577777558233c0",
+  "sourceHash": "3b91239bb871b31b",
   "buildVersion": 2,
-  "bytes": 87120,
-  "triangles": 4631,
+  "bytes": 86668,
+  "triangles": 4537,
   "lod2": {
-   "sourceHash": "bc577777558233c0",
+   "sourceHash": "3b91239bb871b31b",
    "buildVersion": 6,
-   "bytes": 32700,
-   "triangles": 1500
+   "bytes": 19516,
+   "triangles": 746,
+   "cap": 750
   }
  },
  "kinkerstraat-32": {
@@ -5745,16 +5746,17 @@
   "far": true
  },
  "oude-turfmarkt-139": {
-  "sourceHash": "19007b54b0636c4b",
+  "sourceHash": "3cb754a717f74aea",
   "buildVersion": 3,
-  "bytes": 172996,
-  "triangles": 10887,
+  "bytes": 177208,
+  "triangles": 11119,
   "far": true,
   "lod2": {
-   "sourceHash": "19007b54b0636c4b",
+   "sourceHash": "3cb754a717f74aea",
    "buildVersion": 6,
-   "bytes": 33560,
-   "triangles": 1481
+   "bytes": 24028,
+   "triangles": 820,
+   "cap": 800
   }
  },
  "weteringschans-corner-office": {
@@ -5871,16 +5873,17 @@
   }
  },
  "atrium-zuidas": {
-  "sourceHash": "7fc3bc7fd7679a8d",
+  "sourceHash": "7b1bfa84ee31f1b8",
   "buildVersion": 3,
-  "bytes": 166852,
-  "triangles": 11479,
+  "bytes": 190044,
+  "triangles": 13025,
   "far": true,
   "lod2": {
-   "sourceHash": "7fc3bc7fd7679a8d",
+   "sourceHash": "7b1bfa84ee31f1b8",
    "buildVersion": 6,
-   "bytes": 29788,
-   "triangles": 1488
+   "bytes": 19020,
+   "triangles": 794,
+   "cap": 800
   }
  },
  "xavier-zuidas": {
@@ -6470,11 +6473,15 @@
   }
  },
  "flevoparkbad": {
+  "sourceHash": "80220c555073ffc4",
+  "buildVersion": 2,
+  "bytes": 32280,
+  "triangles": 1062,
   "lod2": {
-   "sourceHash": "67b2b1f5ac4a8453",
+   "sourceHash": "80220c555073ffc4",
    "buildVersion": 6,
-   "bytes": 8792,
-   "triangles": 328,
+   "bytes": 15420,
+   "triangles": 569,
    "cap": 600
   }
  },
@@ -7258,11 +7265,18 @@
   }
  },
  "krakeling-passeerdersstraat": {
-  "sourceHash": "53f76865d2432e43",
+  "sourceHash": "e860485eb4c2324b",
   "buildVersion": 3,
-  "bytes": 153960,
-  "triangles": 7889,
-  "far": true
+  "bytes": 176256,
+  "triangles": 9972,
+  "far": true,
+  "lod2": {
+   "sourceHash": "e860485eb4c2324b",
+   "buildVersion": 6,
+   "bytes": 17376,
+   "triangles": 636,
+   "cap": 700
+  }
  },
  "hans-en-grietje-spiegelgracht": {
   "sourceHash": "b00085d0e37cca7d",
@@ -9120,15 +9134,16 @@
   }
  },
  "noorlander-bellamystraat": {
-  "sourceHash": "a42a83736069ed67",
-  "buildVersion": 2,
-  "bytes": 91944,
-  "triangles": 5898,
+  "sourceHash": "fefa7ea3c8201d88",
+  "buildVersion": 3,
+  "bytes": 179160,
+  "triangles": 12174,
+  "far": true,
   "lod2": {
-   "sourceHash": "a42a83736069ed67",
+   "sourceHash": "fefa7ea3c8201d88",
    "buildVersion": 6,
-   "bytes": 14140,
-   "triangles": 599,
+   "bytes": 17160,
+   "triangles": 585,
    "cap": 600
   }
  },
@@ -10786,16 +10801,16 @@
   }
  },
  "jan-swammerdam-complex": {
-  "sourceHash": "22d5eaeacce28d4b",
+  "sourceHash": "070df42c18cdce1a",
   "buildVersion": 3,
-  "bytes": 208424,
-  "triangles": 12942,
+  "bytes": 292684,
+  "triangles": 19163,
   "far": true,
   "lod2": {
-   "sourceHash": "22d5eaeacce28d4b",
+   "sourceHash": "070df42c18cdce1a",
    "buildVersion": 6,
-   "bytes": 16272,
-   "triangles": 558,
+   "bytes": 14056,
+   "triangles": 382,
    "cap": 400
   }
  },
@@ -10867,29 +10882,29 @@
   }
  },
  "wittenburgergracht-5-71": {
-  "sourceHash": "e4c8c4c548133fd5",
+  "sourceHash": "48ddd7dec5fd63f9",
   "buildVersion": 3,
-  "bytes": 118224,
-  "triangles": 7163,
+  "bytes": 120116,
+  "triangles": 7171,
   "far": true,
   "lod2": {
-   "sourceHash": "e4c8c4c548133fd5",
+   "sourceHash": "48ddd7dec5fd63f9",
    "buildVersion": 6,
-   "bytes": 13556,
-   "triangles": 379,
+   "bytes": 15072,
+   "triangles": 397,
    "cap": 400
   }
  },
  "prins-hendrikkade-96-107": {
-  "sourceHash": "6610b9333496cf8d",
+  "sourceHash": "6b7d4bee0eacdb5e",
   "buildVersion": 2,
-  "bytes": 78716,
-  "triangles": 3922,
+  "bytes": 80740,
+  "triangles": 3928,
   "lod2": {
-   "sourceHash": "6610b9333496cf8d",
+   "sourceHash": "6b7d4bee0eacdb5e",
    "buildVersion": 6,
-   "bytes": 19272,
-   "triangles": 597,
+   "bytes": 19120,
+   "triangles": 598,
    "cap": 600
   }
  },

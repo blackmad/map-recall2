@@ -3,6 +3,169 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The Flevoparkbad opens its gate",
+      "text": "The Flevoparkbad has its white walls, turquoise band, open entrance and big roof letters. The old gymnasium on the Nieuwe Passeerdersstraat and the Atrium on the Zuidas are drawn again from street photos too.",
+      "where": [
+        4.95288,
+        52.36513
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-flevoparkbad-before.jpg",
+          "alt": "A long blank brown wall",
+          "caption": "Flevoparkbad, Zeeburgerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-flevoparkbad-after.jpg",
+          "alt": "White walls, a turquoise band, an open gate and roof letters",
+          "caption": "Flevoparkbad, Zeeburgerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-krakeling-passeerdersstraat-before.jpg",
+          "alt": "A bright red band and wide barred windows",
+          "caption": "Old gymnasium, Nieuwe Passeerdersstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-krakeling-passeerdersstraat-after.jpg",
+          "alt": "Lattice windows over a zinc roof and a row of low arched windows behind a fence",
+          "caption": "Old gymnasium, Nieuwe Passeerdersstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-atrium-zuidas-before.jpg",
+          "alt": "A plain grey slab under the glass block",
+          "caption": "Atrium, Strawinskylaan — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.13,
+              0.5,
+              0.29
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-atrium-zuidas-after.jpg",
+          "alt": "A flat canopy on dark columns with doors and windows behind it",
+          "caption": "Atrium, Strawinskylaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Balconies and a rooftop ladder at Hotel Mosaic",
+      "text": "Hotel Mosaic has its glass balconies and the building beside it its mural and rooftop ladder. The Bellamystraat has its real doors and sash windows, and the old bank on the Turfmarkt has a door.",
+      "where": [
+        4.8733,
+        52.36485
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-jan-swammerdam-complex-before.jpg",
+          "alt": "A smooth brick block with small windows",
+          "caption": "Hotel Mosaic and Mentrum — Before",
+          "guard": {
+            "target": [
+              0.8,
+              0,
+              0.2,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-jan-swammerdam-complex-after.jpg",
+          "alt": "Rows of glass balconies, a mural and a tall ladder",
+          "caption": "Hotel Mosaic and Mentrum — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-noorlander-bellamystraat-before.jpg",
+          "alt": "Narrow windows and plain green doors",
+          "caption": "Bellamystraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-noorlander-bellamystraat-after.jpg",
+          "alt": "Wide sash windows with small upper panes and paired green doors",
+          "caption": "Bellamystraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-oude-turfmarkt-139-before.jpg",
+          "alt": "A white corner with three windows and no door",
+          "caption": "Allard Pierson, Oude Turfmarkt — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.05,
+              0.18,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-oude-turfmarkt-139-after.jpg",
+          "alt": "A white stone portal with a tall dark entrance",
+          "caption": "Allard Pierson, Oude Turfmarkt — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Clearer windows on three old quays",
+      "text": "Houses on the Prins Hendrikkade, the Wittenburgergracht and the Kloveniersburgwal have windows, doors and brick colours that match their photos.",
+      "where": [
+        4.9026,
+        52.3757
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-prins-hendrikkade-96-107-before.jpg",
+          "alt": "Grey windows in dark brick",
+          "caption": "Prins Hendrikkade 96-107 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.8,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-prins-hendrikkade-96-107-after.jpg",
+          "alt": "Dark sashes in broad white frames and lighter brick",
+          "caption": "Prins Hendrikkade 96-107 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-wittenburgergracht-5-71-before.jpg",
+          "alt": "A side wall with a grid of equal holes",
+          "caption": "Wittenburgergracht, the school — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-wittenburgergracht-5-71-after.jpg",
+          "alt": "A brick front block, a balcony recess and a lower rear block",
+          "caption": "Wittenburgergracht, the school — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-binnengasthuis-kloveniersburgwal-before.jpg",
+          "alt": "Narrow double windows",
+          "caption": "Kloveniersburgwal, Oudemanhuispoort — Before",
+          "guard": {
+            "target": [
+              0.29,
+              0.05,
+              0.36,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-binnengasthuis-kloveniersburgwal-after.jpg",
+          "alt": "Large single panes in red-brown frames",
+          "caption": "Kloveniersburgwal, Oudemanhuispoort — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Madame Tussauds has its corner figure",
       "text": "Madame Tussauds on the Dam, De Balie, the Muiderkerk and the Ketelhuis are drawn again from street photos, with their own windows, doors and signs.",
       "where": [

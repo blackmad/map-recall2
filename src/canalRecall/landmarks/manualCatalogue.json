@@ -89709,7 +89709,7 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 6,
+    "heightMetres": 4.5,
     "galleryView": {
       "theta": 0.6,
       "phi": 0.75
@@ -264966,7 +264966,7 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 25,
+    "heightMetres": 29.9,
     "galleryView": {
       "yawDeg": 247,
       "pitchDeg": 12
