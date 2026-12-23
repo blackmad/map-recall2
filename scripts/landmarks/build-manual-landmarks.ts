@@ -659,6 +659,7 @@ import {buildDejongLairesse, DEJONG_LAIRESSE_IDS} from './dejong-lairesse-builde
 import {buildVdMey, VDMEY_IDS} from './vdmey-hoofdweg-builder';
 import {buildStaalK, STAALK_IDS} from './staalk-ortelius-builder';
 import {buildGratamaApollo, GRATAMA_APOLLO_IDS} from './gratama-apollo-builder';
+import {buildGratamaMozartkade} from './gratama-mozartkade-builder';
 import {buildKuipersZaanhof, KUIPERS_ZAANHOF_IDS} from './kuipers-zaanhof-builder';
 import {buildWalenkampMeeuwen, WALENKAMP_MEEUWEN_IDS} from './walenkamp-meeuwen-builder';
 import {buildPeters, PETERS_IDS} from './peters-hestia-builder';
@@ -1945,6 +1946,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if((DEJONG_LAIRESSE_IDS as readonly string[]).includes(id))buildDejongLairesse(id)(w,d,helpers);
     else if((VDMEY_IDS as readonly string[]).includes(id))buildVdMey(id)(w,d,helpers);
     else if((STAALK_IDS as readonly string[]).includes(id))buildStaalK(id)(w,d,helpers);
+    else if(id==='gratama-mozartkade')buildGratamaMozartkade(w,d,helpers);
     else if((GRATAMA_APOLLO_IDS as readonly string[]).includes(id))buildGratamaApollo(id)(w,d,helpers);
     else if((KUIPERS_ZAANHOF_IDS as readonly string[]).includes(id))buildKuipersZaanhof(id)(w,d,helpers);
     else if((WALENKAMP_MEEUWEN_IDS as readonly string[]).includes(id))buildWalenkampMeeuwen(id)(w,d,helpers);

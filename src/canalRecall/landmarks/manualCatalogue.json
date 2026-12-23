@@ -230708,15 +230708,18 @@
     },
     "bagYear": 1926,
     "materialOverrides": {
-      "brick": "#534240",
-      "frame": "#ebe9e0",
-      "concrete": "#e6e4dc",
-      "ochre": "#9c5a3e",
-      "slate": "#4a4846",
-      "green": "#2c3430",
-      "glass": "#3b4448",
-      "dark": "#2a2826"
-    },
+      "brick": "#927c70",
+      "bronze": "#75605d",
+      "pink": "#b59c6c",
+      "ochre": "#a8a08f",
+      "stone": "#f1efe6",
+      "frame": "#f4f2ea",
+      "red": "#8a6354",
+      "slate": "#a58273",
+      "concrete": "#8a8c8c",
+      "copper": "#262b2e",
+      "glass": "#728998"
+     },
     "attribution": {
       "title": "Villa park by J. Gratama (1926, ordekaart object 10365, Apollobuurt): Mozartkade 1-17 with the garage rows by Mozartkade 12 and 15 (23 BAG panden)",
       "author": "Map Recall",
