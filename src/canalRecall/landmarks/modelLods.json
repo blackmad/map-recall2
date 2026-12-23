@@ -952,9 +952,9 @@
   "lod2": {
    "sourceHash": "b1d8eef292614b7c",
    "buildVersion": 6,
-   "bytes": 12452,
-   "triangles": 478,
-   "cap": 480
+   "bytes": 8072,
+   "triangles": 252,
+   "cap": 300
   }
  },
  "scheepvaarthuis": {

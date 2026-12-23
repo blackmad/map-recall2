@@ -274,9 +274,6 @@
    "poke": 1,
    "outside": 17
   },
-  "haarlemmerpoort": {
-   "outside": 1
-  },
   "haarlemmerweg-333": {
    "poke": 3
   },
@@ -632,10 +629,6 @@
    "float": 1,
    "poke": 2,
    "outside": 1
-  },
-  "rembrandt-house": {
-   "poke": 2,
-   "outside": 4
   },
   "rembrandt-tower": {
    "float": 2
