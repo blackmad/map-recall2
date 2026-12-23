@@ -29,6 +29,65 @@
 - **Counted** on the 171,805 doors near a cafe table: more than 15 cm up 14,567 to 13,526, more than half a metre 3,833 to 3,173; those stand on their step.
   What is left lies between two streets at different levels, which one storey line cannot both meet.
 
+## Balcony brackets, corner sign boards, a panelled block and black corners (2026-12-23)
+
+- **"supports too narrow" (bf9e3654, Nassaukade 145):** an earlier pass made the brackets 16 cm wide and the picture did not change. Every face across
+  that width was wound inside out (`buildingRecipe/oudWest.ts`), so the game drew only the thin sides, for timber, stone and iron brackets alike.
+  Twelve installed blocks have such balconies and are exported again; a test now checks that every bracket face points outward.
+  Damrak 31-32, Helmersstraat 79-97, Ten Katestraat 25-31, Ruyschstraat, Ruysdaelkade and Schuytstraat also took small kit changes made since
+  their last export. In Schuytstraat a flat canopy over Gall & Gall is gone and the balcony shows, as on the photo.
+- **"blank brown boxes" (886a199c, Jan van Galenstraat 173):** two rules worked against each other. The corner rule gives the wall between a shop's two
+  faces the shop's board without letters; the rule against empty boards then painted that board out in flat wall colour. A shop with a name keeps
+  its board there now (`cornerBoardOf`). Counted over
+  every shop tile: 258 corner shops had such a painted-out board.
+- **Kinkerstraat 31 and 242 (Sun City):** main already took the front's colour round the corner (`sidesFollowFront`), so an own version of that was
+  dropped. Added on top: the measured black instead of the roof's blue-grey, and the white blind windows (`blindCorner`).
+
+## Café tables clear of doors and steps (2026-12-23)
+
+- **"floating tables, blocked doors" (3fee40d1, Beursplein):** the permits do not say where the doors are. `npm run terraces:doors` now lists every
+  street door the game draws near a terrace (`doorProbe` in `threeBuildingMesh.ts` for drawn houses and live shops, the `door` material of a placed
+  model) and `npm run terraces:clear` keeps the way out free: 1.6 m deep, measured from the end of a model's steps.
+- **Citywide:** 280 of 18,983 pieces stood before a door and 56 sets inside a model's steps or deck, on 221 terraces. 143 slid aside within their own
+  permit, 193 had no room and are gone; 21 small terraces (most of them one table before the door) are left without furniture. Run again on the
+  shop doors of 23 December: those had moved, and 154 pieces cleared for the old doors stood before a new one.
+- **It cannot come back unseen:** `npm run check:terrace-doors` (gate, part rest, about 4 minutes) lists the doors afresh and counts the pieces in
+  the way. The counts are pinned in `scripts/terraces/in-the-way.json`, both at 0, and may only fall.
+- **What went wrong on the way:** the first step rule used a half-metre grid and any low surface, so it took good tables from under flower boxes
+  (Hans en Grietje) and from a wall's foot (Apollo hotel). Only level parts that rest on the ground count now.
+- The six tables on the Beurs landing are part of the model; the landmarks lane moved those (PR 655).
+
+## The empty column on the Nieuwezijds Voorburgwal (2026-12-23)
+
+- **"looks stretched also why empty column?" (f46f3753):** PR 605 fixed a neighbour, not the house David marked; checking the live game against
+  the mark in his note showed it. The red house (0363100012171028) has a 9.2 m front that BAG traces as 0.9 + 1.1 + 7.2 m, the middle piece 13 cm
+  back. Pieces that short hold no window, so 2 m stood bare.
+- **Now** a short piece up to 25 cm behind a front that is level at both its ends is drawn flush, as one wall (`flattenRecesses`). On the
+  footprints alone that is 160 buildings. Joining every stepped front (`?steppedFronts=1`) lost its blind earlier and stays off.
+- **What went wrong on the way:** a wall cut by a neighbour must stay as traced, because the cut is measured from the wall's own start
+  (0363100012237728 opened by 0.9 m). The seam check now also counts a piece as closed when a wall of up to 25 cm before it covers it.
+  Open seams on eight tiles, 45,063 buildings: 254 before, the same 254 after.
+- **Live look at PR 604 and 605:** 474a38e2, 7bc94695, 1e6caf10 and 9f736f75 closed. 3fee40d1 stays open: the tables stand on the ground, but before the doors.
+
+## Paint on the herring stall, and what does not help flicker (2026-12-22)
+
+- **Stubbe's Haring needed detail (2203c245):** its bare back wall has the red word and tags of the 2025 photo, the seam at counter height and a darker
+  roof. An earlier pass left the paint out because it changes between photos; the stall is painted over in every one, so blank was the wrong pick.
+- **New in the kiosk kit:** decal shape `outline` (any closed line with holes), for painted walls on any stall.
+- **`?thinFade=pixel` does not help** (aabfa8b4, 7f9ec75c; `scripts/frame/crawl.ts`): 4.26 to 4.18 % and 2.23 to 2.25 % of the pixels beyond 40 m
+  flicker, so it stays off and is not worth timing.
+
+## Eendrachtstraat 10-24: a whole block, not a gym (2026-12-22)
+
+- **"Does Happy Bodies really take up the entire street?" (f80c544f):** no, about 28 m of a 95 m building from 1993. It is a large recipe now
+  (`eendrachtstraat-gym`), read off leaf-off 2017 crops, with the tenants from 2025. The two street walls and the towers' street sides pass the
+  likeness check. Three groups are installed as inferred, each with its reason in the catalogue entry: a 2.4 m bay of loggias, the east tower's side
+  and the west wing (a tree trunk stands in front of it).
+- **New in the large kit, for any building (absent = the same bytes):** `bowBalconies` (a stack of round balconies with canopy, column and brick
+  skirt, `blockBuilding/bowBalcony.ts`); `hallDoors.w / at / frame` (a glazed arch wider than its bay); a ground `ribbonStoreys` band beside
+  hall doors; `bayWindows` on storeys that also hold loggias or balconies in other bays (their pattern entry is `w: 0`); `groundPiers.h`.
+- Not drawn: the dark entrance recess under the round balconies, the concrete corner columns and the bow windows on the towers' top storeys.
+
 ## Brick colours read from the street panoramas (2026-12-23)
 
 - **Why.** Brick redness came from the aerial photo, which hardly knows: rank agreement 0.26 with 22 roads read by eye. A street could be half red, half

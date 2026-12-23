@@ -69990,9 +69990,12 @@
       "heightMetres": 3.45,
       "assetKind": "building",
       "materialOverrides": {
+        "pink": "#d05a5c",
+        "copper": "#6f7a80",
+        "dark": "#33363b",
         "stone": "#e8e6df",
         "bronze": "#6b5137",
-        "slate": "#8e9396",
+        "slate": "#6f7a80",
         "gold": "#2a2a2a",
         "blue": "#3c6fa8",
         "glass": "#3d4549"
@@ -70034,14 +70037,14 @@
         "depthMetres": 6.2828240394592285,
         "depthCoverage": 2.109746151598129
       },
-      "triangles": 1572,
-      "bytes": 29744,
+      "triangles": 1726,
+      "bytes": 33772,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "f7641ba65c951e28",
+        "sourceHash": "0f7af4d506517bbc",
         "buildVersion": 6,
-        "bytes": 3292,
-        "triangles": 30
+        "bytes": 4116,
+        "triangles": 34
       }
     },
     "kiosk-haringhandel-jonk": {
@@ -324957,20 +324960,20 @@
         "depthMetres": 33.8142032623291,
         "depthCoverage": 0.5683059371820017
       },
-      "triangles": 9674,
-      "bytes": 140448,
+      "triangles": 10178,
+      "bytes": 148564,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b750ef638337337b",
+        "sourceHash": "42b42e86a4a0b20a",
         "buildVersion": 2,
-        "bytes": 65276,
-        "triangles": 3731
+        "bytes": 68092,
+        "triangles": 3855
       },
       "lod2": {
-        "sourceHash": "b750ef638337337b",
+        "sourceHash": "42b42e86a4a0b20a",
         "buildVersion": 6,
-        "bytes": 11964,
-        "triangles": 400,
+        "bytes": 12380,
+        "triangles": 399,
         "cap": 400
       }
     },
@@ -333720,20 +333723,20 @@
         "depthMetres": 52.78698921203613,
         "depthCoverage": 0.663153130804474
       },
-      "triangles": 15202,
-      "bytes": 214048,
+      "triangles": 15502,
+      "bytes": 220656,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7e89941e2d81740c",
+        "sourceHash": "a56a48fb89b6bbb5",
         "buildVersion": 2,
-        "bytes": 81856,
-        "triangles": 5170
+        "bytes": 85476,
+        "triangles": 5236
       },
       "lod2": {
-        "sourceHash": "7e89941e2d81740c",
+        "sourceHash": "a56a48fb89b6bbb5",
         "buildVersion": 6,
-        "bytes": 12424,
-        "triangles": 399,
+        "bytes": 12840,
+        "triangles": 400,
         "cap": 400
       }
     },

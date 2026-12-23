@@ -78802,6 +78802,8 @@
           "storey-height/walls[3]:pass",
           "eaves-vs-3dbag/walls[4]:pass",
           "storey-height/walls[4]:pass",
+          "eaves-vs-3dbag/walls[5]:pass",
+          "storey-height/walls[5]:pass",
           "no-floating-parts:pass",
           "open-edges:pass",
           "shell-repair:pass",
@@ -78827,7 +78829,7 @@
         "windows run round bent corners, compared with street photos 2026-12-22",
         "Group 2: panel 0 surface 1 (Erasmusgracht S end of the W wing, 11.5 m) from w04-162 2020-05-11: brick frame round a pale-panelled glazed grid of four axes, fins at the top left, a ribbon window at the ground. Group 3: surface 25 (the 4.4 m link) from w04-162: brick with a ribbon window and the car-park entrance. Group 4: panel 28 (S end of the E wing, 11.7 m), reworked 2026-12-22 for feedback 6fac7be6 from panorama 2025_10_02_06_52_49_00106 (headings 330 and 20): grey-green panels with storey-high windows behind low glass, one narrow and two wide axes over the west 8.35 m, then a blank brick end of 3.3 m. The photo's three dark rails per window are not drawn. The N end (panel 30) has no crop and the courtyard (pale panel fronts seen obliquely in w04-162) takes otherWalls window-grid."
       ],
-      "reviewState": "large-recipe-likeness-inferred",
+      "reviewState": "large-recipe-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012105724",
         "https://api.data.amsterdam.nl/panorama/"
@@ -88680,6 +88682,228 @@
         "https://data.amsterdam.nl/"
       ],
       "updatedAt": "2026-12-22T23:09:44.578Z"
+    },
+    {
+      "id": "ordinary-0363100012064613",
+      "category": "ordinary",
+      "buildingId": "NL.IMBAG.Pand.0363100012064613",
+      "name": "Eendrachtstraat 10-24, Rivierenbuurt: 1993 mirrored housing block in tan brick, two corner towers with round-arched ground doors, stacked loggias, a dark shop band with Happy Bodies (west half) and Vidvast (east half)",
+      "hash": "95fe4b6dda5d4b3dd9c27e65aabcc9462212e06666f3df11ae71c9140d0a4ce9",
+      "sha256": "95fe4b6dda5d4b3dd9c27e65aabcc9462212e06666f3df11ae71c9140d0a4ce9",
+      "meshHash": "ec97378922875249",
+      "bytes": 1402324,
+      "triangles": 19130,
+      "materials": 28,
+      "textures": 0,
+      "scale": 1,
+      "bounds": {
+        "min": [
+          -48.609,
+          -0.001,
+          -35.418
+        ],
+        "max": [
+          51.679,
+          21.864,
+          14.89
+        ]
+      },
+      "anchor": [
+        4.8881648,
+        52.3446167
+      ],
+      "footprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8886756,
+              52.3446242
+            ],
+            [
+              4.8876589,
+              52.3446762
+            ],
+            [
+              4.8876604,
+              52.3446872
+            ],
+            [
+              4.8875857,
+              52.344691
+            ],
+            [
+              4.8876176,
+              52.3449265
+            ],
+            [
+              4.8875005,
+              52.3449324
+            ],
+            [
+              4.8874519,
+              52.3445725
+            ],
+            [
+              4.8874763,
+              52.3445548
+            ],
+            [
+              4.8881155,
+              52.3445221
+            ],
+            [
+              4.8881173,
+              52.3445354
+            ],
+            [
+              4.888143,
+              52.3445341
+            ],
+            [
+              4.8881421,
+              52.3445221
+            ],
+            [
+              4.8881457,
+              52.3445189
+            ],
+            [
+              4.8881518,
+              52.3445174
+            ],
+            [
+              4.8881582,
+              52.3445183
+            ],
+            [
+              4.8881623,
+              52.3445209
+            ],
+            [
+              4.8881649,
+              52.3445329
+            ],
+            [
+              4.8881906,
+              52.3445316
+            ],
+            [
+              4.8881888,
+              52.3445184
+            ],
+            [
+              4.8888277,
+              52.3444857
+            ],
+            [
+              4.8888565,
+              52.3445006
+            ],
+            [
+              4.8889053,
+              52.3448607
+            ],
+            [
+              4.8887884,
+              52.3448667
+            ],
+            [
+              4.8887565,
+              52.3446316
+            ],
+            [
+              4.8886771,
+              52.3446356
+            ]
+          ]
+        ]
+      },
+      "nativeHeight": 21.86,
+      "height": 21.86,
+      "modelUrl": "./models/ordinary-buildings/recipe-large-eendrachtstraat-gym.glb",
+      "suppress": [
+        "NL.IMBAG.Pand.0363100012064613"
+      ],
+      "source": "building-recipes-large",
+      "recipe": {
+        "id": "eendrachtstraat-gym",
+        "kind": "large",
+        "intentSources": [
+          "source-data://pand-reference-walls/0363100012064613/w02-185l16.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w03-185l16.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w04-95l16.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w05-275l16.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w02-185.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w03-185.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w08-5.jpg",
+          "source-data://pand-reference-walls/0363100012064613/w09-5.jpg"
+        ],
+        "gates": [
+          "triangle-budget:pass",
+          "finite:pass",
+          "non-metallic:pass",
+          "footprint-vs-bag:pass",
+          "ridge-vs-3dbag:pass",
+          "eaves-vs-3dbag/walls[0]:pass",
+          "storey-height/walls[0]:pass",
+          "eaves-vs-3dbag/walls[1]:pass",
+          "storey-height/walls[1]:pass",
+          "eaves-vs-3dbag/walls[2]:pass",
+          "storey-height/walls[2]:pass",
+          "eaves-vs-3dbag/walls[3]:pass",
+          "storey-height/walls[3]:pass",
+          "eaves-vs-3dbag/walls[4]:pass",
+          "storey-height/walls[4]:pass",
+          "eaves-vs-3dbag/walls[5]:pass",
+          "storey-height/walls[5]:pass",
+          "eaves-vs-3dbag/walls[6]:pass",
+          "storey-height/walls[6]:pass",
+          "eaves-vs-3dbag/walls[7]:pass",
+          "storey-height/walls[7]:pass",
+          "eaves-vs-3dbag/walls[8]:pass",
+          "storey-height/walls[8]:pass",
+          "eaves-vs-3dbag/walls[9]:pass",
+          "storey-height/walls[9]:pass",
+          "eaves-vs-3dbag/walls[10]:pass",
+          "storey-height/walls[10]:pass",
+          "eaves-vs-3dbag/walls[11]:pass",
+          "storey-height/walls[11]:pass",
+          "no-floating-parts:pass",
+          "open-edges:pass",
+          "shell-repair:pass",
+          "parts-attached:pass",
+          "openings-within-walls:pass"
+        ],
+        "wallGroups": [
+          "brick-bay-grid 4st 12b",
+          "brick-bay-grid 4st 11b",
+          "brick-bay-grid 6st 4b",
+          "brick-bay-grid 6st 4b",
+          "brick-bay-grid 4st 1b",
+          "brick-bay-grid 6st 7b",
+          "brick-bay-grid 4st 13b",
+          "brick-bay-grid 6st 7b",
+          "brick-bay-grid 4st 13b",
+          "brick-bay-grid 4st 4b",
+          "brick-bay-grid 4st 4b",
+          "brick-bay-grid 1st 8b"
+        ]
+      },
+      "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
+      "limitations": [
+        "walls[4] not confirmed by the photo (FAIL (wall dL +0.53; glazing storey band off by 0.28 mean 0.65 vs photo 1.00; wall family unresolved (#000000 is dark and neutral, brick courses not resolved): lightness and hue judged only)); inferred: one 2.4 m bay of stacked loggias with no brick in the crop to compare, bays read from w02-185l16",
+        "walls[5] not confirmed by the photo (FAIL (wall dL +0.15; glazing storey band off by 0.23 mean 0.39 vs photo 0.57)); inferred: tower side matches window for window in the overlay, the photo's shaded recesses read as glass",
+        "walls[6] likeness WARN (columns 12 vs photo 9; mask IoU 0.354 < 0.45).",
+        "walls[7] likeness WARN (mask IoU 0.34 < 0.45).",
+        "walls[8] not confirmed by the photo (FAIL (glazing  mean 0.38 vs photo 0.50; window shape wide vs photo square; wall judged on chromaticity: the photo's exposure is not normalised and the wall reads +0.17 darker than the model's in shade or overcast light; columns 4 vs photo 8)); inferred: mirror of the east wing (group 6), a tree trunk stands in front of the crop"
+      ],
+      "reviewState": "large-recipe-likeness-inferred",
+      "sourceUrls": [
+        "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012064613",
+        "https://api.data.amsterdam.nl/panorama/"
+      ],
+      "updatedAt": "2026-12-22T22:06:37.785Z"
     }
   ]
 }

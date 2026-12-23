@@ -128,6 +128,48 @@ export function steppedFrontsOn(): boolean {
 export const resetSteppedFronts = () => { steppedNow = undefined; };
 
 /**
+ * Shallow recesses in a front (note f46f3753 "why empty column?", Nieuwezijds Voorburgwal, pand 0363100012171028): a
+ * 9.2 m front traced as 0.9 + 1.1 + 7.2 m, the middle piece 13 cm back, drew a bare 2 m strip beside its windows,
+ * because pieces that short hold none. Where such a piece lies up to RECESS_MAX_M behind a front that is level at both
+ * its ends, the front is drawn as the one flat wall it reads as: its longest edge is carried over the whole stretch and
+ * the short pieces behind it are left out. A piece that stands out and a step at the end of a front stay as traced. So
+ * does a wall `keep` names (a neighbour cuts it, at places measured from the wall's own start), and so do fronts whose
+ * pieces each hold windows (joining those lost its blind, above). `?flatRecess=0` / FLAT_RECESS=0 turns it off.
+ */
+export const RECESS_MAX_M = 0.25, RECESS_SHORT_M = 1.5, RECESS_LEVEL_M = 0.025;
+export function flattenRecesses<E extends RunEdge & { nx: number; ny: number }>(runs: ReadonlyArray<ReadonlyArray<{ e: E }>>, cosTurn: number, keep: (e: E) => boolean = () => false): Array<Array<{ e: E }>> {
+  const { runs: chains } = mergeSteppedRuns(runs, cosTurn), out: Array<Array<{ e: E }>> = [];
+  let at = 0;
+  for (const chain of chains) {
+    // the original runs this chain joined
+    const parts: Array<ReadonlyArray<{ e: E }>> = [];
+    for (let n = 0; n < chain.length; at++) { parts.push(runs[at]); n += runs[at].length; }
+    const pieces = parts.filter((_, k) => k % 2 === 0), long = chain.reduce((a, b) => b.e.len > a.e.len ? b : a).e;
+    const first = chain[0].e, last = chain[chain.length - 1].e;
+    // how far a point stands behind the long wall (the normal points out)
+    const behind = (x: number, y: number) => -((x - long.x0) * long.nx + (y - long.y0) * long.ny);
+    const pieceM = (p: ReadonlyArray<{ e: E }>) => p.reduce((m, q) => m + q.e.len, 0);
+    const depths = chain.flatMap(({ e }) => [behind(e.x0, e.y0), behind(e.x1, e.y1)]);
+    const flat = pieces.length > 1 && !chain.some(({ e }) => keep(e)) && long.len >= 2 * RECESS_SHORT_M
+      && pieces.every(p => p.some(q => q.e === long) || pieceM(p) < RECESS_SHORT_M)
+      && depths.every(d => d <= RECESS_MAX_M && d >= -RECESS_LEVEL_M)
+      && Math.abs(behind(first.x0, first.y0)) <= RECESS_LEVEL_M && Math.abs(behind(last.x1, last.y1)) <= RECESS_LEVEL_M;
+    if (!flat) { out.push(...parts.map(p => [...p])); continue; }
+    const x0 = first.x0, y0 = first.y0, x1 = last.x1, y1 = last.y1;
+    out.push([{ e: Object.assign(long, { x0, y0, x1, y1, len: Math.hypot(x1 - x0, y1 - y0) }) }]);
+  }
+  return out;
+}
+let recessNow: boolean | undefined;
+export function flatRecessOn(): boolean {
+  if (recessNow !== undefined) return recessNow;
+  const g = globalThis as { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  try { recessNow = new URLSearchParams(g.location?.search ?? '').get('flatRecess') !== '0' && g.process?.env?.FLAT_RECESS !== '0'; } catch { recessNow = true; }
+  return recessNow;
+}
+export const resetFlatRecess = (v?: boolean) => { recessNow = v; };
+
+/**
  * A wall too narrow to hold one window of `row` (the widest window, `bayM` the run's bay width, plus a FACET_PIER_M
  * pier either side) whose stretch of the run's repeating cell, from `startM` along the run, takes in part of a window:
  * drawn, that window is squeezed onto the facet or folded round its corners (lane F, pose c19-lennep-note: a 0.7 m

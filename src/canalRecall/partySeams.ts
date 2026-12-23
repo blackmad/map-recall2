@@ -8,6 +8,8 @@
  * (scripts/look/open-seam-census.ts) and the regression check (scripts/check-wall-mesh-defects.ts).
  */
 
+import { RECESS_MAX_M } from './bentFrontFacets.js';
+
 type ChunkArrays = { positions: Float32Array; indices: Uint32Array };
 /** A building's outline in chunk metres (outer ring first, holes after; closed or not) and its wall's vertical extent. */
 export type SeamFootprint = { id: string; rings: ReadonlyArray<ReadonlyArray<readonly [number, number]>>; minM: number; topM: number };
@@ -57,14 +59,18 @@ export function openSeams(ch: ChunkArrays, footprints: readonly SeamFootprint[],
         const k = `${x},${y}`; let list = cells.get(k); if (!list) cells.set(k, list = []); list.push(t);
       }
   }
-  const covered = (x: number, y: number, z: number): boolean => {
-    for (const t of cells.get(`${Math.floor(x)},${Math.floor(y)}`) ?? []) {
+  // `behindM`: also a wall the point stands behind (its outer side away from the point) by up to that much, across the
+  // wall's own span: a shallow recess drawn flush (bentFrontFacets.ts flattenRecesses) is closed by the wall before it.
+  const covered = (x: number, y: number, z: number, behindM = 0): boolean => {
+    const near = new Set<number>();
+    for (const dx of behindM ? [-behindM, 0, behindM] : [0]) for (const dy of behindM ? [-behindM, 0, behindM] : [0]) for (const t of cells.get(`${Math.floor(x + dx)},${Math.floor(y + dy)}`) ?? []) near.add(t);
+    for (const t of near) {
       const ia = ch.indices[t], ib = ch.indices[t + 1], ic = ch.indices[t + 2];
       const ax = P[ia * 3], ay = P[ia * 3 + 1], az = P[ia * 3 + 2];
       const e1 = [P[ib * 3] - ax, P[ib * 3 + 1] - ay, P[ib * 3 + 2] - az], e2 = [P[ic * 3] - ax, P[ic * 3 + 1] - ay, P[ic * 3 + 2] - az];
       const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], nl = Math.hypot(n[0], n[1], n[2]);
       const w = [x - ax, y - ay, z - az], off = (w[0] * n[0] + w[1] * n[1] + w[2] * n[2]) / nl;
-      if (Math.abs(off) > SEAM_SURFACE_M) continue;
+      if (off > SEAM_SURFACE_M || off < -Math.max(SEAM_SURFACE_M, behindM)) continue;
       // Barycentric on the plane, with a centimetre of slack at the triangle's edges.
       const q = [w[0] - n[0] / nl * off, w[1] - n[1] / nl * off, w[2] - n[2] / nl * off];
       const d00 = e1[0] * e1[0] + e1[1] * e1[1] + e1[2] * e1[2], d01 = e1[0] * e2[0] + e1[1] * e2[1] + e1[2] * e2[2], d11 = e2[0] * e2[0] + e2[1] * e2[1] + e2[2] * e2[2];
@@ -99,7 +105,7 @@ export function openSeams(ch: ChunkArrays, footprints: readonly SeamFootprint[],
         if (len < 0.005) continue;
         const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, nx = (y1 - y0) / len * outward, ny = -(x1 - x0) / len * outward;
         if (solidAt(mx + nx * SEAM_PROBE_M, my + ny * SEAM_PROBE_M, z)) continue;
-        if (!covered(mx, my, z)) out.push({ id: f.id, ring: ri, edge: i, lenM: len, at: [mx, my, z] });
+        if (!covered(mx, my, z) && !covered(mx + nx * SEAM_PROBE_M, my + ny * SEAM_PROBE_M, z, RECESS_MAX_M)) out.push({ id: f.id, ring: ri, edge: i, lenM: len, at: [mx, my, z] });
       }
     });
   }
