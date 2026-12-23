@@ -21,6 +21,7 @@ import { MarketLayer, marketsFlag } from './marketLayer';
 import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
+import { MooredBoatLayer, mooredBoatsOn } from './mooredBoatLayer';
 import { StreetIconLayer, fishStallsOn, harbourCranesOn, playPlacesOn } from './streetIconLayer';
 import { FRONT_GREENS, PARKED_CARS, StreetLifeLayer, frontGreensOn, parkedCarsOn } from './streetLifeLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
@@ -68,6 +69,8 @@ export class CityExtras {
   turbines: TurbineLayer | null = null;
   /** The harbour cranes, the herring stalls and the real playgrounds and farms (streetIconLayer.ts); `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`. */
   icons: StreetIconLayer | null = null;
+  /** The small private boats along the canals (mooredBoatLayer.ts); `?mooredBoats=0` never builds it. */
+  boats: MooredBoatLayer | null = null;
   /** Cars in the real parking bays, plants and benches along the fronts (streetLifeLayer.ts); the cars only with `?parkedCars=1`, the rest unless `?frontGreens=0`. */
   streetLife: StreetLifeLayer[] = [];
   /** The delivery shift's stall and customer (deliveryLayer.ts), made the first time a shift places one. */
@@ -190,6 +193,13 @@ export class CityExtras {
         void this.turbines.load(h.extractPath());
       } catch (error) { h.fail('wind turbines', error); }
     }
+    if (mooredBoatsOn() && three) {
+      try {
+        this.boats = new MooredBoatLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
+        W().__canalMooredBoats = this.boats;
+        void this.boats.load(h.extractPath());
+      } catch (error) { h.fail('moored boats', error); }
+    }
     if ((harbourCranesOn() || fishStallsOn() || playPlacesOn()) && three) {
       try {
         this.icons = new StreetIconLayer(h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, rider: h.rider ? () => h.rider!() : undefined });
@@ -238,7 +248,7 @@ export class CityExtras {
 
   /** The start flight holds what the driving view loaded; landing resumes (vector-map.js sync). */
   setSuspended(suspended: boolean): void {
-    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines, this.icons, ...this.streetLife]) s?.setSuspended?.(suspended);
+    for (const s of [this.signature, this.trees, this.furniture, this.markets, this.terraces, this.flags, this.turbines, this.icons, this.boats, ...this.streetLife]) s?.setSuspended?.(suspended);
   }
 
   /** Own ground: models and trees stand on the relief / decks (vector-map.js _syncOwnGroundConsumers). */
@@ -257,6 +267,7 @@ export class CityExtras {
       ...(this.delivery ? [() => this.delivery!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       ...(this.turbines ? [() => this.turbines!.setGroundBase((lngLat) => ground.pointBase(lngLat))] : []),
       ...(this.icons ? [() => this.icons!.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))] : []),
+      ...(this.boats ? [() => this.boats!.setWaterBase((lngLat) => ground.waterLevelAt?.(lngLat))] : []),
       ...this.streetLife.map(layer => () => layer.setGroundBase((lngLat) => ground.surfaceBase?.(lngLat) ?? ground.pointBase(lngLat))),
       () => this.signature?.setGroundBase?.((anchor: [number, number], halfM: number, id?: string) => (id && ground.modelBase ? ground.modelBase(id, anchor, halfM) : ground.pointBase(anchor, halfM)), (id: string) => ground.modelSlope?.(id) ?? null,
         // Street chunks stand on the street side's level, as the buildings and their live shops do (ownGround/chunkBases.ts).
@@ -279,6 +290,7 @@ export class CityExtras {
     this.flags?.refreshGroundBases();
     this.turbines?.refreshGroundBases();
     this.icons?.refreshGroundBases();
+    this.boats?.refreshGroundBases();
     for (const layer of this.streetLife) layer.refreshGroundBases();
     this.delivery?.refreshGroundBases();
     this.landmarkRebaseDue = true;
