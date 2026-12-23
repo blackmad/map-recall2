@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Trams set into the street meet their bridges (2026-12-23)
+
+- **Seen by:** check:rail-joins on group 7: 54 new failures on tram track, 8 of them at the pin `lelylaan-tram-decks`. Rails set into a paved street have no gravel bed any more (PR 601), and the check only knew gravel.
+- **Mostly false, partly real:** the check now follows a tram's own rails where there is no bed (`railJoins.ts` `bedOrSetInRails`: both rails, one gauge apart; a gap, a step or a slope still fails;
+  trains still need their bed). What was left were real steps of 0.3 to 0.9 m by the Cornelis Lelylaan viaduct, where the street is drawn lower than the tram's deck.
+- **The fix:** `railTracks.ts` `SET_IN_JOIN`: where the rails of a street and of a tram bridge would meet more than 12 cm apart, both keep their bed there, the street's for 20 m, and the bed ramps between them as before.
+
 ## Shopfront fit check sees columns, 24 store buildings are ordinary buildings (2026-12-23)
 
 - `check:bay-fit` could not measure 21 bays: a column before the glass counted as wall across the middle, and a 5 cm corner post was thrown away because

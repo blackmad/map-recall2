@@ -2,9 +2,9 @@
 // drove (railProfile.ts islands and abutments, railTracks.ts UNDER_STREET_M).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { joinSites, judgeCrossing, judgeFree, judgeJoin, measureJoin, railRoadCrossings, ratchet, resample, SAMPLE_M, JOIN_REACH_M, STEP_MAX_M, type RoadLine } from './railJoins.ts';
+import { bedOrSetInRails, SET_IN_TOP_LIFT_M, trackAt, joinSites, judgeCrossing, judgeFree, judgeJoin, measureJoin, railRoadCrossings, ratchet, resample, SAMPLE_M, JOIN_REACH_M, STEP_MAX_M, type RoadLine } from './railJoins.ts';
 import { railLevels, levelAt, ISLAND_M } from './railProfile.ts';
-import { crossingTest, onStreetTest, UNDER_STREET_M, type RailWay } from './railTracks.ts';
+import { crossingTest, onStreetTest, railMeshes, PAVED_RAIL, RAIL_SECTION, UNDER_STREET_M, type RailWay } from './railTracks.ts';
 import type { Vec2 } from './surface.ts';
 
 const way = (points: Vec2[], bridge = false, kind: RailWay['kind'] = 'rail'): RailWay => ({ kind, bridge, service: false, points });
@@ -123,4 +123,38 @@ test('UNDER_STREET_M: a street far under the bed passes under it; one at its lev
   assert.equal(along([40, 0], [60, 0], 0.3, 0.3), 0);
   // Without a street height the tests stay boolean (the builds before the lane).
   assert.equal(crossingTest(street)([40, 0], [60, 0]), true);
+});
+
+test('bedOrSetInRails: a tram without a bed is followed by its own rails; one that stops, steps or is a train still fails', () => {
+  const g = RAIL_SECTION.gauge / 2, none = () => [] as number[];
+  const site = joinSites([way([[-50, 0], [0, 0]], false, 'tram'), way([[0, 0], [30, 0]], true, 'tram')]).find(s => s.cls === 'join')!;
+  const rails = (z: (x: number) => number | null, both = true) => (x: number, y: number) => (z(x) !== null && (Math.abs(y - g) < 0.07 || (both && Math.abs(y + g) < 0.07)) ? [z(x)!] : []);
+  const judge = (r: (x: number, y: number) => number[], s = site) => judgeJoin(s, measureJoin(s.path, s.join, bedOrSetInRails(s, none, r)));
+  assert.equal(judge(rails(() => 1)), null);
+  assert.match(judge(rails(x => (x > 0 ? 1.4 : 1)))!.reasons.join(), /step 0.40/);
+  assert.match(judge(rails(x => (x > 3 ? null : 1)))!.reasons.join(), /without ballast/);
+  assert.match(judge(rails(() => 1, false))!.reasons.join(), /without ballast/, 'one rail is no track');
+  assert.match(judge(rails(() => 1), { ...site, kind: 'rail' })!.reasons.join(), /without ballast/, 'a train keeps its bed');
+  // A split of the map's line: bridged, but not over a step or a longer hole.
+  const split = { ...site, gap: 2.4 }, hole = (z: number, to = 1) => rails(x => (x > 0 && x < to ? null : x >= to ? z : 1));
+  assert.equal(judge(hole(1), split), null);
+  assert.ok(judge(hole(1)), 'no split: a hole');
+  assert.ok(judge(hole(1.4), split), 'a step across the split');
+  assert.ok(judge(hole(1, 5), split), 'a longer hole');
+  // A crossing has only a point: the way gives the direction.
+  const at = trackAt(way([[0, -9], [0, 9]], false, 'tram'), [0, 1]);
+  assert.ok(Math.abs(bedOrSetInRails(at, none, (x) => (Math.abs(Math.abs(x) - g) < 0.07 ? [2] : []))(0, 1)[0] - (2 - RAIL_SECTION.railHeight)) < 1e-9);
+  assert.ok(Math.abs(SET_IN_TOP_LIFT_M - (PAVED_RAIL.head - RAIL_SECTION.railHeight)) < 1e-9);
+});
+
+test('a tram set into a street meets its bridge at one height, or both keep their bed there (Cornelis Lelylaan, 52.35815, 4.84286)', () => {
+  const ways = [way([[-60, 0], [0, 0]], false, 'tram'), way([[0, 0], [30, 0]], true, 'tram')];
+  // The street lies at 0 and carries no deck over the bridge; the bridge and the profile stand at `deck`.
+  const build = (deck: number) => railMeshes({ ways, inCell: () => true, height: () => 0, bridgeEnd: p => Math.hypot(p[0], p[1]) < 0.1, paved: () => true, pavedDeck: x => (x <= 0 || !deck ? 0 : null),
+    levels: new Map([[ways[0], { s: [0, 40, 60], z: [0, 0, deck] }], [ways[1], { s: [0, 30], z: [deck, deck] }]]) });
+  const xs = (m: ReturnType<typeof build>) => { const out: number[] = []; for (const i of m.ballast.indices) out.push(m.ballast.positions[i * 3]); return out; };
+  assert.equal(xs(build(0)).length, 0, 'level: rails only, on both sides');
+  const apart = xs(build(0.8));
+  assert.ok(Math.min(...apart) < -15 && Math.min(...apart) > -40, `the bed runs some 20 m before the bridge: ${Math.min(...apart)}`);
+  assert.ok(Math.max(...apart) > 29, 'and over the bridge');
 });
