@@ -6,8 +6,8 @@ David: "when I click a business, I want the info card to be info about the busin
 "BUILT 1635".
 
 - **Data** (`npm run shops:directory`, 12 s, no network; sources `data/shops/listings.json.gz`, refreshed by `npm run shops:listings`): every front the
-  ride letters, matched to OpenStreetMap or Overture. 13,229 fronts, 11,983 with a business: website 8,773 (37 of them the chain's), Wikipedia 919 (66
-  about the shop itself, the rest the chain), OpenStreetMap 10,550, Google Maps search link all, readable hours about 4,900. The 1,246 others (register
+  ride letters, matched to OpenStreetMap or Overture. 13,229 fronts, 12,002 with a business: website 8,777 (52 of them the chain's), Wikipedia 940 (66
+  about the shop itself, the rest the chain), OpenStreetMap 10,394, Google Maps search link all, readable hours about 4,900. The 1,227 others (register
   guesses, vacant, red light) get no business card. Tiles of about 8 KB load on the first click, nothing at the start.
   **After a change to shop-templates.json run `npm run shops:directory`**; `check:shops-directory` fails otherwise. `shops/index.json` is for search.
 - **Which shop** (`shopDirectory/pick.ts`): the pick's real surface point (`surface`), up to 4.2 m above the street, against each shop's own span of wall.
