@@ -78804,137 +78804,135 @@
         52.39456037
       ],
       "headingDegrees": 0,
-      "lengthMetres": 36.2,
-      "widthMetres": 37.5
+      "lengthMetres": 37.5,
+      "widthMetres": 36.2
     },
     "surveyed": {
       "anchor": [
         4.877387,
         52.39456037
       ],
-      "northOffsetDegrees": 0,
-      "source": "Vertex average of the BAG 0363100012243292 outline (RD, PDOK BAG WFS, CC0); massing is the 3DBAG LoD2.2 shell of that pand (CC BY 4.0, ground 0.68 m NAP): a shallow street gable to 30.8 m (shoulders 28.7) and two gabled quay houses to 17.5 m. Storeys, glazing runs, louvres, boxes, rails and gables measured on rectified Gemeente Amsterdam panoramas (CC BY 4.0) w01-320 (2024), w02-140 (2017) and w03-230 (scripts/landmarks/de-rede-inventory.json)."
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012243292 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_20_07_00697 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "heightMetres": 30.8,
+    "galleryView": {
+      "yawDeg": 320,
+      "pitchDeg": 14
+    },
     "bagYear": 2015,
-    "category": "ordinary",
     "materialOverrides": {
-      "white": "#e9e8e3",
-      "stone": "#d9d5ca",
-      "frame": "#f3f2ee",
-      "glass": "#4d5d66",
-      "dark": "#2b2e31",
-      "concrete": "#7d7f80",
-      "green": "#7c8457",
-      "blue": "#55666e",
-      "pink": "#e2e5e3",
-      "slate": "#2f3235",
-      "copper": "#1f2224",
-      "ochre": "#8a6a4f",
-      "bronze": "#5e4733",
-      "sandstone": "#f4f4f0"
+      "frame": "#8d8a80",
+      "glass": "#4f626c",
+      "dark": "#33363a",
+      "slate": "#4a4b4d",
+      "bronze": "#55555a",
+      "canopyGlass": "#a9b9bd",
+      "white": "#efeee9",
+      "green": "#7b8448",
+      "concrete": "#c5c1b8",
+      "copper": "#7d5f49",
+      "ochre": "#80875c"
     },
     "attribution": {
-      "title": "De Rede, Haparandaweg 708-744 (Houthaven Blok 0, 2015)",
-      "author": "Map Recall",
-      "sourceUrl": "https://3dbag.nl/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the white street gable with its irregular full-height glazing, black sliding louvres, four olive glazed boxes, the 'de Rede 710-744' entrance lettering and garage grille, and the two gabled quay houses with French windows, Juliet rails, timber louvres, boarded gables and white bargeboards; read for proportion from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "title": "De Rede",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00697/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
       "coordinates": [
         [
           [
-            4.87740458,
-            52.39466495
+            4.8774046,
+            52.3946649
           ],
           [
-            4.87740182,
-            52.39466694
+            4.8774018,
+            52.3946669
           ],
           [
-            4.87739904,
-            52.39466893
+            4.877399,
+            52.3946689
           ],
           [
-            4.87723647,
-            52.39478592
+            4.8772365,
+            52.3947859
           ],
           [
-            4.87710024,
-            52.39471497
+            4.8771002,
+            52.394715
           ],
           [
             4.8770921,
-            52.39471074
+            52.3947107
           ],
           [
-            4.87725271,
+            4.8772527,
             52.3945949
           ],
           [
-            4.87725706,
-            52.39459175
+            4.8772571,
+            52.3945917
           ],
           [
-            4.87725892,
-            52.39459271
+            4.8772589,
+            52.3945927
           ],
           [
-            4.87743994,
-            52.39446199
+            4.8774399,
+            52.394462
           ],
           [
             4.8774418,
-            52.39446293
+            52.3944629
           ],
           [
-            4.87743357,
-            52.39446884
+            4.8774336,
+            52.3944688
           ],
           [
-            4.87743702,
-            52.39447057
+            4.877437,
+            52.3944706
           ],
           [
-            4.87744938,
-            52.39447705
+            4.8774494,
+            52.394477
           ],
           [
-            4.87745148,
-            52.39447809
+            4.8774515,
+            52.3944781
           ],
           [
-            4.87745225,
-            52.39447848
+            4.8774523,
+            52.3944785
           ],
           [
-            4.87746339,
-            52.39447046
+            4.8774634,
+            52.3944705
           ],
           [
-            4.87747946,
-            52.39447879
+            4.8774795,
+            52.3944788
           ],
           [
-            4.87751964,
-            52.39444981
+            4.8775196,
+            52.3944498
           ],
           [
-            4.87762596,
-            52.39450504
+            4.877626,
+            52.394505
           ],
           [
-            4.87753011,
-            52.39457389
+            4.8775301,
+            52.3945739
           ],
           [
-            4.87740458,
-            52.39466495
+            4.8774046,
+            52.3946649
           ]
         ]
       ]
