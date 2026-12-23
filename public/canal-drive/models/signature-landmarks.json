@@ -15666,14 +15666,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -27.618064880371094,
-          -4.677772551531234e-07,
-          -25.40965461730957
+          -29.131669998168945,
+          -8.430191655861563e-07,
+          -25.396854400634766
         ],
         "max": [
-          26.780168533325195,
-          20.147544860839844,
-          30.31340789794922
+          26.406169891357422,
+          20.147541046142578,
+          37.97372817993164
         ]
       },
       "placement": {
@@ -15681,32 +15681,49 @@
           4.8883,
           52.367535
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -8.430191655861563e-07,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 49,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 55.72306251525879,
-        "heightMetres": 20.1475453286171,
-        "depthMetres": 54.39823341369629,
-        "depthCoverage": 1.8758011521964237
+        "widthMetres": 63.370582580566406,
+        "heightMetres": 20.147541889161744,
+        "depthMetres": 55.53783988952637,
+        "depthCoverage": 1.9150979272250472
       },
-      "triangles": 6832,
-      "bytes": 97484,
+      "triangles": 7030,
+      "bytes": 100480,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1568b8adef2c5d3f",
+        "sourceHash": "3da9d2951506d316",
         "buildVersion": 2,
-        "bytes": 35268,
-        "triangles": 1434
+        "bytes": 38512,
+        "triangles": 1581
       },
       "lod2": {
-        "sourceHash": "1568b8adef2c5d3f",
+        "sourceHash": "3da9d2951506d316",
         "buildVersion": 6,
-        "bytes": 14968,
-        "triangles": 597
-      }
+        "bytes": 15908,
+        "triangles": 626
+      },
+      "materialOverrides": {
+        "brick": "#66554a",
+        "stone": "#d6cdb8",
+        "greyBrick": "#8b8880",
+        "dark": "#23282a"
+      },
+      "detachedStructures": [
+        {
+          "box": [
+            -29.9,
+            27.2,
+            -17.8,
+            38.7
+          ],
+          "evidence": "The forecourt's iron fence with its lantern piers on the building line of the Herengracht, between numbers 429 and 433: Gemeente Amsterdam panorama b_20241203_0939_Track01_Sphere_00218 (CC BY 4.0), ends on the neighbours' BAG corners."
+        }
+      ]
     },
     "sint-agneskerk": {
       "id": "sint-agneskerk",

@@ -7500,6 +7500,23 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free hidden church and domestic Singel 452 frontage, sourced straight cornices, round-head tracery, open forecourt, iron rail and surveyed intersecting hipped roofs. No imported render meshes or photo pixels. Tiny reliefs and roof details simplified; source pack archived privately."
     },
+    "materialOverrides": {
+      "brick": "#66554a",
+      "stone": "#d6cdb8",
+      "greyBrick": "#8b8880",
+      "dark": "#23282a"
+    },
+    "detachedStructures": [
+      {
+        "box": [
+          -29.9,
+          27.2,
+          -17.8,
+          38.7
+        ],
+        "evidence": "The forecourt's iron fence with its lantern piers on the building line of the Herengracht, between numbers 429 and 433: Gemeente Amsterdam panorama b_20241203_0939_Track01_Sphere_00218 (CC BY 4.0), ends on the neighbours' BAG corners."
+      }
+    ],
     "bagYear": 1639
   },
   {

@@ -2230,15 +2230,15 @@
     }
   },
   "singelkerk": {
-    "sourceHash": "1568b8adef2c5d3f",
+    "sourceHash": "3da9d2951506d316",
     "buildVersion": 2,
-    "bytes": 35268,
-    "triangles": 1434,
+    "bytes": 38512,
+    "triangles": 1581,
     "lod2": {
-      "sourceHash": "1568b8adef2c5d3f",
+      "sourceHash": "3da9d2951506d316",
       "buildVersion": 6,
-      "bytes": 14968,
-      "triangles": 597
+      "bytes": 15908,
+      "triangles": 626
     }
   },
   "sint-agneskerk": {
