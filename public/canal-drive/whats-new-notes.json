@@ -3,6 +3,320 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Brouwersgracht 82 to 120, house by house",
+      "text": "The bend of the Brouwersgracht by the Binnen Brouwersstraat now follows the real houses: the old warehouse De Kroon with its shutters and its crown, the white front of number 120, bell gables, high stoops, and the blue-black house on the corner with its white porch.",
+      "where": [
+        4.8901,
+        52.3799
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-brouwersgracht-104-before.jpg",
+          "alt": "Plain brown and grey houses with green doors",
+          "caption": "Brouwersgracht 104-120 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-brouwersgracht-104-after.jpg",
+          "alt": "A white house with a high stoop beside a brown warehouse with blue shutters and a golden crown",
+          "caption": "Brouwersgracht 104-120 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-brouwersgracht-86-before.jpg",
+          "alt": "A grey corner house with a green door",
+          "caption": "Brouwersgracht 86, on the corner — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-brouwersgracht-86-after.jpg",
+          "alt": "A blue-black corner house with a tall cream wooden front, a white porch and a white shed",
+          "caption": "Brouwersgracht 86, on the corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-brouwersgracht-82-before.jpg",
+          "alt": "Orange brick houses with small windows",
+          "caption": "Brouwersgracht 82-90 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-brouwersgracht-82-after.jpg",
+          "alt": "A white house, a dark house with light blue window sills, and bell gables across the side street",
+          "caption": "Brouwersgracht 82-90 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Rapenburg, the odd side",
+      "text": "Rapenburg 1 to 39 now has its own houses: wide workshop doors, the old corner shop at the Peperstraat, and the high stone stoop and arched door of number 29.",
+      "where": [
+        4.9078,
+        52.3718
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rapenburg-5-before.jpg",
+          "alt": "Generic brown houses with bright flower boxes",
+          "caption": "Rapenburg 3-13 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rapenburg-5-after.jpg",
+          "alt": "Brown houses with wide dark workshop doors between cream posts",
+          "caption": "Rapenburg 3-13 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-rapenburg-21-before.jpg",
+          "alt": "Two plain brown corner blocks",
+          "caption": "Rapenburg 21, corner of the Peperstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rapenburg-21-after.jpg",
+          "alt": "An old corner shop with cream pillars and a dark blue foot",
+          "caption": "Rapenburg 21, corner of the Peperstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-rapenburg-29-before.jpg",
+          "alt": "A brown house with red shutters and a small stoop",
+          "caption": "Rapenburg 29 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.82
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rapenburg-29-after.jpg",
+          "alt": "A stone foot with a high stoop and an arched door under a white surround",
+          "caption": "Rapenburg 29 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The quays round the Montelbaanstoren",
+      "text": "The canal houses on the Oude Waal, the Binnenkant and the Kalkmarkt now follow the real ones: about 65 fronts, from the yellow workshop doors and white glazed bricks at Oude Waal 19 to the bell gables, high stoops and blue-black fronts further along the water. The corner with the Prins Hendrikkade has its tall cream windows back, and the white house by the bridge has its high stoop with ivy.",
+      "where": [
+        4.9043,
+        52.3727
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-oude-waal-19-before.jpg",
+          "alt": "Generic brown and beige houses",
+          "caption": "Oude Waal 17-21 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-oude-waal-19-after.jpg",
+          "alt": "Yellow workshop doors, a white glazed brick front and a bay window beside the canal",
+          "caption": "Oude Waal 17-21 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-oude-waal-8-before.jpg",
+          "alt": "Brown houses with the same windows",
+          "caption": "Oude Waal 8-12 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-oude-waal-8-after.jpg",
+          "alt": "An orange brick house with tall doors, a brown pointed gable and a red-brown block",
+          "caption": "Oude Waal 8-12 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-kalkmarkt-1-before.jpg",
+          "alt": "A row of generic houses ending in a corner shop",
+          "caption": "Kalkmarkt 1-6 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-kalkmarkt-1-after.jpg",
+          "alt": "A tall corner house with cream window frames, a bell gable and high stoops",
+          "caption": "Kalkmarkt 1-6 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-kalkmarkt-13-before.jpg",
+          "alt": "A brown brick corner house with small windows",
+          "caption": "Kalkmarkt 13 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-kalkmarkt-13-after.jpg",
+          "alt": "A white corner house by the bridge with a high stoop grown over with ivy",
+          "caption": "Kalkmarkt 13 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-binnenkant-46-before.jpg",
+          "alt": "Generic brick houses on the quay",
+          "caption": "Binnenkant 43-50 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-binnenkant-46-after.jpg",
+          "alt": "A black house with fan-shaped cellar lights beside high stoops and white cornices",
+          "caption": "Binnenkant 43-50 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Haarlemmerdijk, house by house",
+      "text": "Nearly every old house on the Haarlemmerdijk now follows the real one, and so do the last ones on the Haarlemmerstraat and the Nieuwe Hoogstraat: about 130 fronts with their own gables, shop windows and colours. The Movies has its red letters and its neighbours back, and small shop fronts show their names again.",
+      "where": [
+        4.8855,
+        52.3835
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-the-movies-before.jpg",
+          "alt": "A plain white cinema front with an empty gap beside it",
+          "caption": "The Movies — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-the-movies-after.jpg",
+          "alt": "The cinema between brown brick houses, with red letters, a programme board and a gabled neighbour",
+          "caption": "The Movies — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerdijk-136-before.jpg",
+          "alt": "Brown generic houses with the same windows",
+          "caption": "Haarlemmerdijk 136-150 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerdijk-136-after.jpg",
+          "alt": "A pink shop front, dark houses with white window frames and an orange bay window",
+          "caption": "Haarlemmerdijk 136-150 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerdijk-43-before.jpg",
+          "alt": "A grey house over a white shop front",
+          "caption": "Haarlemmerdijk 43 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerdijk-43-after.jpg",
+          "alt": "A yellow brick Art Nouveau house with an orange arched shop front",
+          "caption": "Haarlemmerdijk 43 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-nieuwe-hoogstraat-22-before.jpg",
+          "alt": "Brown and grey generic houses over shops",
+          "caption": "Nieuwe Hoogstraat 22-26 — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-nieuwe-hoogstraat-22-after.jpg",
+          "alt": "Dark, brick and white fronts of different heights with hoist beams",
+          "caption": "Nieuwe Hoogstraat 22-26 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Rijksmuseum, brick by brick",
       "text": "The Rijksmuseum has its real fronts: pale bands in the brick, gilt tile pictures, the big window over the gate and the towers with their steep roofs. The passage you cycle through is an arcade again, with columns, arches and glass walls into the museum.",
       "where": [

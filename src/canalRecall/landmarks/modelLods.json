@@ -800,15 +800,16 @@
     }
   },
   "the-movies": {
-    "sourceHash": "f52bd9b6c9b05a2b",
+    "sourceHash": "ee810a378c060265",
     "buildVersion": 2,
-    "bytes": 26004,
-    "triangles": 1028,
+    "bytes": 47376,
+    "triangles": 1853,
     "lod2": {
-      "sourceHash": "f52bd9b6c9b05a2b",
+      "sourceHash": "ee810a378c060265",
       "buildVersion": 6,
-      "bytes": 5420,
-      "triangles": 90
+      "bytes": 14800,
+      "triangles": 420,
+      "cap": 420
     }
   },
   "delamar": {
@@ -13196,32 +13197,32 @@
     }
   },
   "damstraat-22-34": {
-    "sourceHash": "868d0d630c52bac7",
+    "sourceHash": "f5582fa646aa5542",
     "buildVersion": 2,
-    "bytes": 90080,
-    "triangles": 4173,
-    "lod1SourceHash": "794f9bf718c0e580",
+    "bytes": 95128,
+    "triangles": 4546,
+    "lod1SourceHash": "b14711602cb8affe",
     "lod2": {
-      "sourceHash": "868d0d630c52bac7",
+      "sourceHash": "f5582fa646aa5542",
       "buildVersion": 6,
-      "bytes": 16228,
-      "triangles": 420,
-      "lod1SourceHash": "794f9bf718c0e580",
+      "bytes": 16064,
+      "triangles": 418,
+      "lod1SourceHash": "b14711602cb8affe",
       "cap": 420
     }
   },
   "damstraat-18-20": {
-    "sourceHash": "f65df29550887706",
+    "sourceHash": "e02e592122285ff9",
     "buildVersion": 2,
-    "bytes": 41452,
-    "triangles": 1434,
-    "lod1SourceHash": "41a221312c8c8068",
+    "bytes": 49496,
+    "triangles": 1857,
+    "lod1SourceHash": "7006475776bffec9",
     "lod2": {
-      "sourceHash": "f65df29550887706",
+      "sourceHash": "e02e592122285ff9",
       "buildVersion": 6,
-      "bytes": 10368,
-      "triangles": 242,
-      "lod1SourceHash": "41a221312c8c8068"
+      "bytes": 14624,
+      "triangles": 457,
+      "lod1SourceHash": "7006475776bffec9"
     }
   },
   "damstraat-1-7": {
@@ -13264,17 +13265,17 @@
     }
   },
   "nieuwe-hoogstraat-1-13": {
-    "sourceHash": "03bde9771b035bdb",
+    "sourceHash": "937f191bec414289",
     "buildVersion": 2,
-    "bytes": 76012,
-    "triangles": 3800,
-    "lod1SourceHash": "27cd2115b7c48d83",
+    "bytes": 80924,
+    "triangles": 4187,
+    "lod1SourceHash": "7f096379223a6c2b",
     "lod2": {
-      "sourceHash": "03bde9771b035bdb",
+      "sourceHash": "937f191bec414289",
       "buildVersion": 6,
-      "bytes": 14328,
-      "triangles": 419,
-      "lod1SourceHash": "27cd2115b7c48d83",
+      "bytes": 14088,
+      "triangles": 420,
+      "lod1SourceHash": "7f096379223a6c2b",
       "cap": 420
     }
   },
@@ -13383,6 +13384,664 @@
       "buildVersion": 6,
       "bytes": 11216,
       "triangles": 318
+    }
+  },
+  "haarlemmerdijk-35-39": {
+    "sourceHash": "b270a4b687a49800",
+    "buildVersion": 2,
+    "bytes": 57772,
+    "triangles": 1404,
+    "lod2": {
+      "sourceHash": "b270a4b687a49800",
+      "buildVersion": 6,
+      "bytes": 12572,
+      "triangles": 323,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-52-58": {
+    "sourceHash": "ea0ac719a1f63519",
+    "buildVersion": 2,
+    "bytes": 65472,
+    "triangles": 2830,
+    "lod2": {
+      "sourceHash": "ea0ac719a1f63519",
+      "buildVersion": 6,
+      "bytes": 14228,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-40-48": {
+    "sourceHash": "6bde62744d433623",
+    "buildVersion": 2,
+    "bytes": 58464,
+    "triangles": 2412,
+    "lod2": {
+      "sourceHash": "6bde62744d433623",
+      "buildVersion": 6,
+      "bytes": 14612,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-55-61": {
+    "sourceHash": "03723d9f9a6fcbc8",
+    "buildVersion": 2,
+    "bytes": 64524,
+    "triangles": 1871,
+    "lod2": {
+      "sourceHash": "03723d9f9a6fcbc8",
+      "buildVersion": 6,
+      "bytes": 14708,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-63-65": {
+    "sourceHash": "9d8b3e74c90b694c",
+    "buildVersion": 2,
+    "bytes": 42636,
+    "triangles": 1391,
+    "lod2": {
+      "sourceHash": "9d8b3e74c90b694c",
+      "buildVersion": 6,
+      "bytes": 12740,
+      "triangles": 337,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-64-78": {
+    "sourceHash": "91e8912be59fa294",
+    "buildVersion": 2,
+    "bytes": 53292,
+    "triangles": 2157,
+    "lod2": {
+      "sourceHash": "91e8912be59fa294",
+      "buildVersion": 6,
+      "bytes": 15344,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-13-19": {
+    "sourceHash": "679df8d812321339",
+    "buildVersion": 2,
+    "bytes": 60020,
+    "triangles": 1674,
+    "lod2": {
+      "sourceHash": "679df8d812321339",
+      "buildVersion": 6,
+      "bytes": 12932,
+      "triangles": 381,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-90-102": {
+    "sourceHash": "a82045a4215918d1",
+    "buildVersion": 2,
+    "bytes": 57956,
+    "triangles": 2372,
+    "lod2": {
+      "sourceHash": "a82045a4215918d1",
+      "buildVersion": 6,
+      "bytes": 15232,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-32-36": {
+    "sourceHash": "6f5047878bcaef57",
+    "buildVersion": 2,
+    "bytes": 37516,
+    "triangles": 1253,
+    "lod2": {
+      "sourceHash": "6f5047878bcaef57",
+      "buildVersion": 6,
+      "bytes": 11484,
+      "triangles": 326,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-80-86": {
+    "lod2": {
+      "sourceHash": "85f09181d373e8c8",
+      "buildVersion": 6,
+      "bytes": 10700,
+      "triangles": 299,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-115-121": {
+    "sourceHash": "3925c5f0ee834b44",
+    "buildVersion": 2,
+    "bytes": 55796,
+    "triangles": 2295,
+    "lod2": {
+      "sourceHash": "3925c5f0ee834b44",
+      "buildVersion": 6,
+      "bytes": 14604,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-104-118": {
+    "sourceHash": "734fe59fe487ca62",
+    "buildVersion": 2,
+    "bytes": 61232,
+    "triangles": 2692,
+    "lod2": {
+      "sourceHash": "734fe59fe487ca62",
+      "buildVersion": 6,
+      "bytes": 14596,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-125-131": {
+    "sourceHash": "8d8b6dd681973a69",
+    "buildVersion": 2,
+    "bytes": 53988,
+    "triangles": 2139,
+    "lod2": {
+      "sourceHash": "8d8b6dd681973a69",
+      "buildVersion": 6,
+      "bytes": 15632,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-124-128": {
+    "sourceHash": "b1b9f82c61a5ce78",
+    "buildVersion": 2,
+    "bytes": 44076,
+    "triangles": 1586,
+    "lod2": {
+      "sourceHash": "b1b9f82c61a5ce78",
+      "buildVersion": 6,
+      "bytes": 14404,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-120-122": {
+    "sourceHash": "489993f060532f4a",
+    "buildVersion": 2,
+    "bytes": 39672,
+    "triangles": 1415,
+    "lod2": {
+      "sourceHash": "489993f060532f4a",
+      "buildVersion": 6,
+      "bytes": 12212,
+      "triangles": 385,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-132-134": {
+    "lod2": {
+      "sourceHash": "0d029783854eabfd",
+      "buildVersion": 6,
+      "bytes": 8608,
+      "triangles": 167,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-135": {
+    "sourceHash": "0247acef7d3276bd",
+    "buildVersion": 2,
+    "bytes": 23992,
+    "triangles": 732,
+    "lod2": {
+      "sourceHash": "0247acef7d3276bd",
+      "buildVersion": 6,
+      "bytes": 8316,
+      "triangles": 169,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-136-142": {
+    "sourceHash": "2fe72391eec614bb",
+    "buildVersion": 2,
+    "bytes": 64868,
+    "triangles": 2610,
+    "lod2": {
+      "sourceHash": "2fe72391eec614bb",
+      "buildVersion": 6,
+      "bytes": 15380,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-144-150": {
+    "sourceHash": "e63a7ee69a288aa0",
+    "buildVersion": 2,
+    "bytes": 38448,
+    "triangles": 1253,
+    "lod2": {
+      "sourceHash": "e63a7ee69a288aa0",
+      "buildVersion": 6,
+      "bytes": 13532,
+      "triangles": 370,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-152-162": {
+    "sourceHash": "b0cc2b6a9ace4713",
+    "buildVersion": 2,
+    "bytes": 49960,
+    "triangles": 2094,
+    "lod2": {
+      "sourceHash": "b0cc2b6a9ace4713",
+      "buildVersion": 6,
+      "bytes": 14152,
+      "triangles": 393,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-172-180": {
+    "sourceHash": "470f97432b0f39d4",
+    "buildVersion": 2,
+    "bytes": 52860,
+    "triangles": 2016,
+    "lod2": {
+      "sourceHash": "470f97432b0f39d4",
+      "buildVersion": 6,
+      "bytes": 15364,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-186-188": {
+    "sourceHash": "26235c0609fe9862",
+    "buildVersion": 2,
+    "bytes": 33084,
+    "triangles": 1092,
+    "lod2": {
+      "sourceHash": "26235c0609fe9862",
+      "buildVersion": 6,
+      "bytes": 9720,
+      "triangles": 202,
+      "cap": 420
+    }
+  },
+  "haarlemmerplein-2": {
+    "lod2": {
+      "sourceHash": "b4a4515902f84dd2",
+      "buildVersion": 6,
+      "bytes": 11568,
+      "triangles": 373,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-164-168": {
+    "sourceHash": "c40410e76d31a6f8",
+    "buildVersion": 2,
+    "bytes": 35652,
+    "triangles": 1142,
+    "lod2": {
+      "sourceHash": "c40410e76d31a6f8",
+      "buildVersion": 6,
+      "bytes": 12060,
+      "triangles": 349,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-147-155": {
+    "sourceHash": "e64ddfd7dabbd240",
+    "buildVersion": 2,
+    "bytes": 55956,
+    "triangles": 2352,
+    "lod2": {
+      "sourceHash": "e64ddfd7dabbd240",
+      "buildVersion": 6,
+      "bytes": 15348,
+      "triangles": 420,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-163-175": {
+    "sourceHash": "533d177c8c864912",
+    "buildVersion": 2,
+    "bytes": 52184,
+    "triangles": 2072,
+    "lod2": {
+      "sourceHash": "533d177c8c864912",
+      "buildVersion": 6,
+      "bytes": 15064,
+      "triangles": 419,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-139": {
+    "lod2": {
+      "sourceHash": "876e398d21723874",
+      "buildVersion": 6,
+      "bytes": 7148,
+      "triangles": 132,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-145": {
+    "lod2": {
+      "sourceHash": "edb82d67c45b4adb",
+      "buildVersion": 6,
+      "bytes": 9900,
+      "triangles": 261,
+      "cap": 420
+    }
+  },
+  "nieuwe-hoogstraat-4-8": {
+    "sourceHash": "a805474838684761",
+    "buildVersion": 2,
+    "bytes": 45096,
+    "triangles": 1568,
+    "lod2": {
+      "sourceHash": "a805474838684761",
+      "buildVersion": 6,
+      "bytes": 13088,
+      "triangles": 369,
+      "cap": 420
+    }
+  },
+  "nieuwe-hoogstraat-22-26": {
+    "sourceHash": "6c46d3e0267d2d5f",
+    "buildVersion": 2,
+    "bytes": 44764,
+    "triangles": 1553,
+    "lod2": {
+      "sourceHash": "6c46d3e0267d2d5f",
+      "buildVersion": 6,
+      "bytes": 12500,
+      "triangles": 344,
+      "cap": 420
+    }
+  },
+  "haarlemmerstraat-57-59": {
+    "sourceHash": "c2507f95f6542036",
+    "buildVersion": 2,
+    "bytes": 30436,
+    "triangles": 939,
+    "lod2": {
+      "sourceHash": "c2507f95f6542036",
+      "buildVersion": 6,
+      "bytes": 6816,
+      "triangles": 98,
+      "cap": 420
+    }
+  },
+  "haarlemmerstraat-69-71": {
+    "sourceHash": "a6e5459792585362",
+    "buildVersion": 2,
+    "bytes": 30292,
+    "triangles": 918,
+    "lod2": {
+      "sourceHash": "a6e5459792585362",
+      "buildVersion": 6,
+      "bytes": 11064,
+      "triangles": 256,
+      "cap": 420
+    }
+  },
+  "haarlemmerstraat-131-139": {
+    "lod2": {
+      "sourceHash": "af20635d7bce4afa",
+      "buildVersion": 6,
+      "bytes": 7292,
+      "triangles": 139,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-18": {
+    "lod2": {
+      "sourceHash": "055b31d6df720eb9",
+      "buildVersion": 6,
+      "bytes": 6716,
+      "triangles": 94,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-43": {
+    "sourceHash": "634f327ee14f1ee8",
+    "buildVersion": 2,
+    "bytes": 30128,
+    "triangles": 769,
+    "lod2": {
+      "sourceHash": "634f327ee14f1ee8",
+      "buildVersion": 6,
+      "bytes": 6664,
+      "triangles": 112,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-93": {
+    "lod2": {
+      "sourceHash": "c5fd29effec024c8",
+      "buildVersion": 6,
+      "bytes": 9552,
+      "triangles": 199,
+      "cap": 420
+    }
+  },
+  "oudezijds-voorburgwal-181": {
+    "sourceHash": "b8febe65a59e7df3",
+    "buildVersion": 2,
+    "bytes": 47648,
+    "triangles": 2012,
+    "lod2": {
+      "sourceHash": "b8febe65a59e7df3",
+      "buildVersion": 6,
+      "bytes": 10344,
+      "triangles": 239,
+      "cap": 420
+    }
+  },
+  "dam-15": {
+    "sourceHash": "b758f2278b62b95d",
+    "buildVersion": 2,
+    "bytes": 45160,
+    "triangles": 1971,
+    "lod2": {
+      "sourceHash": "b758f2278b62b95d",
+      "buildVersion": 6,
+      "bytes": 11440,
+      "triangles": 328,
+      "cap": 420
+    }
+  },
+  "haarlemmerdijk-49-53": {
+    "sourceHash": "60a065201e389f8b",
+    "buildVersion": 2,
+    "bytes": 35524,
+    "triangles": 934,
+    "lod2": {
+      "sourceHash": "60a065201e389f8b",
+      "buildVersion": 6,
+      "bytes": 11808,
+      "triangles": 271,
+      "cap": 420
+    }
+  },
+  "binnenkant-43-50": {
+    "sourceHash": "830afdebd8d43986",
+    "buildVersion": 3,
+    "bytes": 106728,
+    "triangles": 5795,
+    "far": true,
+    "lod2": {
+      "sourceHash": "830afdebd8d43986",
+      "buildVersion": 6,
+      "bytes": 18172,
+      "triangles": 599,
+      "cap": 600
+    }
+  },
+  "kalkmarkt-7-13": {
+    "sourceHash": "de995a41968b5508",
+    "buildVersion": 3,
+    "bytes": 114368,
+    "triangles": 6009,
+    "far": true,
+    "lod2": {
+      "sourceHash": "de995a41968b5508",
+      "buildVersion": 6,
+      "bytes": 19076,
+      "triangles": 599,
+      "cap": 600
+    }
+  },
+  "kalkmarkt-1-6": {
+    "sourceHash": "71cbc4b83144a406",
+    "buildVersion": 2,
+    "bytes": 81812,
+    "triangles": 4071,
+    "lod2": {
+      "sourceHash": "71cbc4b83144a406",
+      "buildVersion": 6,
+      "bytes": 18268,
+      "triangles": 599,
+      "cap": 600
+    }
+  },
+  "prins-hendrikkade-153-156": {
+    "sourceHash": "e510d60022f81462",
+    "buildVersion": 2,
+    "bytes": 47280,
+    "triangles": 1852,
+    "lod2": {
+      "sourceHash": "e510d60022f81462",
+      "buildVersion": 6,
+      "bytes": 17868,
+      "triangles": 593
+    }
+  },
+  "oude-waal-17-21": {
+    "sourceHash": "5587ff3b5137caab",
+    "buildVersion": 2,
+    "bytes": 100524,
+    "triangles": 4099,
+    "lod2": {
+      "sourceHash": "5587ff3b5137caab",
+      "buildVersion": 6,
+      "bytes": 26476,
+      "triangles": 1037
+    }
+  },
+  "oude-waal-13-16": {
+    "sourceHash": "8618179f5e63b84f",
+    "buildVersion": 2,
+    "bytes": 59368,
+    "triangles": 2627,
+    "lod2": {
+      "sourceHash": "8618179f5e63b84f",
+      "buildVersion": 6,
+      "bytes": 17448,
+      "triangles": 588
+    }
+  },
+  "oude-waal-2-12": {
+    "sourceHash": "60e75bc02a3a199c",
+    "buildVersion": 3,
+    "bytes": 109912,
+    "triangles": 6190,
+    "far": true,
+    "lod2": {
+      "sourceHash": "60e75bc02a3a199c",
+      "buildVersion": 6,
+      "bytes": 17776,
+      "triangles": 599,
+      "cap": 600
+    }
+  },
+  "oude-waal-34-43": {
+    "sourceHash": "837008ab10bc7415",
+    "buildVersion": 3,
+    "bytes": 121972,
+    "triangles": 7216,
+    "far": true,
+    "lod2": {
+      "sourceHash": "837008ab10bc7415",
+      "buildVersion": 6,
+      "bytes": 15388,
+      "triangles": 598,
+      "cap": 600
+    }
+  },
+  "oude-waal-24-33": {
+    "sourceHash": "45141a738c9ac45c",
+    "buildVersion": 3,
+    "bytes": 131152,
+    "triangles": 7528,
+    "far": true,
+    "lod2": {
+      "sourceHash": "45141a738c9ac45c",
+      "buildVersion": 6,
+      "bytes": 17492,
+      "triangles": 600,
+      "cap": 600
+    }
+  },
+  "rapenburg-1-19": {
+    "sourceHash": "d4d46e730acc4b36",
+    "buildVersion": 2,
+    "bytes": 76124,
+    "triangles": 3782,
+    "lod2": {
+      "sourceHash": "d4d46e730acc4b36",
+      "buildVersion": 6,
+      "bytes": 27332,
+      "triangles": 1184
+    }
+  },
+  "rapenburg-21-39": {
+    "sourceHash": "18d3102dfc2998b8",
+    "buildVersion": 3,
+    "bytes": 123076,
+    "triangles": 5759,
+    "far": true,
+    "lod2": {
+      "sourceHash": "18d3102dfc2998b8",
+      "buildVersion": 6,
+      "bytes": 17328,
+      "triangles": 599,
+      "cap": 600
+    }
+  },
+  "brouwersgracht-104-120": {
+    "sourceHash": "b90488edb06d36f0",
+    "buildVersion": 2,
+    "bytes": 77300,
+    "triangles": 2806,
+    "lod2": {
+      "sourceHash": "b90488edb06d36f0",
+      "buildVersion": 6,
+      "bytes": 18308,
+      "triangles": 636
+    }
+  },
+  "brouwersgracht-88-98": {
+    "sourceHash": "5d006e3bc3563372",
+    "buildVersion": 3,
+    "bytes": 94916,
+    "triangles": 4825,
+    "far": true,
+    "lod2": {
+      "sourceHash": "5d006e3bc3563372",
+      "buildVersion": 6,
+      "bytes": 19244,
+      "triangles": 600,
+      "cap": 600
+    }
+  },
+  "brouwersgracht-82-86": {
+    "sourceHash": "7d48105cd08908d8",
+    "buildVersion": 2,
+    "bytes": 62344,
+    "triangles": 2775,
+    "lod2": {
+      "sourceHash": "7d48105cd08908d8",
+      "buildVersion": 6,
+      "bytes": 15844,
+      "triangles": 537
     }
   }
 }

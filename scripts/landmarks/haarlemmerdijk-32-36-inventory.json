@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-32-36",
+ "pand": "0363100012167801",
+ "brief": "scripts/landmarks/haarlemmerdijk-32-36-brief.md",
+ "signature": [
+  "towers",
+  "strips"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 11.3,
+   "centre": [
+    4.888344,
+    52.3820965
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00649",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "towers",
+     "kind": "other",
+     "where": "two pale blue towers with sloping walls beside roof terraces",
+     "approxSizeM": [
+      4,
+      13.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00643",
+     "how": "slab, poly"
+    },
+    {
+     "id": "strips",
+     "kind": "other",
+     "where": "navy window strips with white panels, balconies between them, a passage below",
+     "approxSizeM": [
+      7.1,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00643",
+     "how": "at, ironRail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-133",
+   "bearing": 133,
+   "lengthM": 9.9,
+   "centre": [
+    4.888494,
+    52.38222
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-42",
+   "bearing": 42,
+   "lengthM": 4.2,
+   "centre": [
+    4.88852,
+    52.3822655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-43",
+   "bearing": 43,
+   "lengthM": 4.1,
+   "centre": [
+    4.8886125,
+    52.3821765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

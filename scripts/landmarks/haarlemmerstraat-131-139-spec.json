@@ -1,0 +1,36 @@
+{
+ "id": "haarlemmerstraat-131-139",
+ "name": "Haarlemmerstraat 131-139",
+ "heightMetres": 15.6,
+ "galleryView": {
+  "yawDeg": 42,
+  "pitchDeg": 10
+ },
+ "bagYear": 1880,
+ "surveyedSource": "BAG pand 0363100012176125 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012176125 Haarlemmerstraat 131-139 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#6d574c",
+  "bronze": "#6a2f22",
+  "blue": "#26282a"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 131-139",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  312,
+  132
+ ]
+}
