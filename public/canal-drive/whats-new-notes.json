@@ -3,6 +3,106 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Balconies on real brackets",
+      "text": "The brackets under many old balconies showed only as thin spikes, because their fronts were missing. They are solid again on twelve blocks, like this one on the Nassaukade.",
+      "where": [
+        4.873695,
+        52.372343
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0.11,
+              0.52,
+              0.43,
+              0.13
+            ]
+          },
+          "src": "whats-new/2026-12-23-balcony-brackets-before.jpg",
+          "alt": "A white balcony resting on thin spikes",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-balcony-brackets-after.jpg",
+          "alt": "The same balcony on four solid white brackets",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Shop signs that go round the corner",
+      "text": "About 260 shops on a cut-off corner had a blank strip of wall colour between their two signs. The board now runs on in one colour, like here on the Jan van Galenstraat.",
+      "where": [
+        4.848133,
+        52.372764
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0.37,
+              0.29,
+              0.31,
+              0.16
+            ]
+          },
+          "src": "whats-new/2026-12-23-corner-board-before.jpg",
+          "alt": "A corner shop with a brown box between two black sign boards",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-corner-board-after.jpg",
+          "alt": "The same shop with one black board round the corner",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "One building by the Erasmusgracht",
+      "text": "The garden side of this block was plain brick and met the pale end in a hard line. Both sides now have the grey-green panels they have in the street.",
+      "where": [
+        4.848085,
+        52.376078
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-erasmusgracht-panels-before.jpg",
+          "alt": "A brick wall meeting a pale wall at a corner",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-erasmusgracht-panels-after.jpg",
+          "alt": "Pale grey-green panels on both sides of the corner",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Sun City is black again",
+      "text": "The corner houses at Kinkerstraat 31 and 242 are painted black. They now have that black all round, with the white blind windows on the side.",
+      "where": [
+        4.868885,
+        52.367385
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-sun-city-before.jpg",
+          "alt": "A blue-grey corner house",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-sun-city-after.jpg",
+          "alt": "The same house in black, with white blind windows",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Café tables out of the doorway",
       "text": "About 260 café tables, screens and planters stood right in front of a door, and nearly 40 sets were sunk into a building's steps, like these in Noord. They now stand beside it wherever there is room.",
       "where": [
