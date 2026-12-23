@@ -36,7 +36,7 @@ test('defines and program keys: only the windows / debug variants carry the prob
   assert.equal(cityProgramKey({ ...plain, cellDebug: 'rho' }), 'city-look-v4|lit|chunk|swap|dbg-rho');
   const d = (v: CityVariant) => Object.keys(variantDefines(v)).filter(k => !k.startsWith('HL_')).sort();
   assert.deepEqual(d(plain), ['CITY_SLOT_COUNT', 'CITY_SWAP', 'CITY_VARIANT_UNIFORMS']);
-  assert.deepEqual(d({ ...plain, windows: true }), ['CELL_TIER_PROBE', 'CITY_SLOT_COUNT', 'CITY_SWAP', 'CITY_VARIANT_UNIFORMS', 'CITY_WINDOW_SDF']);
+  assert.deepEqual(d({ ...plain, windows: true }), ['CELL_TIER_PROBE', 'CITY_SCAN', 'CITY_SLOT_COUNT', 'CITY_SWAP', 'CITY_VARIANT_UNIFORMS', 'CITY_WINDOW_SDF']);
   // Slot meshes never take the facade windows (they have no window table rows).
   assert.ok(!('CITY_WINDOW_SDF' in variantDefines({ lit: true, kind: 'slot', windows: true })));
 });

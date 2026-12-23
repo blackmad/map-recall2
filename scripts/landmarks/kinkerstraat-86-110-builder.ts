@@ -69,7 +69,7 @@ const W01: Front = {
 
 export function buildKinkerstraat86_110(_w: number, _d: number, b: BuildingTools) {
   const baseZone = defaultRowZone(C.brick, C.frame, UPPER);
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 17.0,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
     zoned: w => (Math.hypot(w.cx - 3.1, w.cz + 4.0) < 2.5 ? {bands: [[99, C.brick]], rows: []} : baseZone(w)),
