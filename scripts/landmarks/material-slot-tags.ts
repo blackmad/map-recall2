@@ -4442,6 +4442,23 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     copper: {slot: 'paint', measured: '#a3a8aa', why: 'palette name only: the light grey metal plant rooms'},
     ochre: {slot: 'paint', measured: '#e09a78', why: 'palette name only: the terracotta soffit under the overhang'},
   },
+  // Kazerne Willem and The Cloud: read from the 2022 overcast and 2025 sunlit panoramas named in the builder.
+  'fire-station-willem': {
+    brick: {slot: 'brick', measured: '#d7d3ca', why: 'the pale cream-grey brick of all fronts (sunlit side #e4ded0, overcast #a89f90)'},
+    concrete: {slot: 'stone', measured: '#ebe7dd', why: 'palette name only: the smooth stone bands over the ground floor, sills and copings'},
+    stone: {slot: 'paint', measured: '#a9aeab', why: 'palette name only: grey metal plant rooms on the roof and doors in the yard'},
+    slate: {slot: 'bitumen', measured: '#8b8c89', why: 'palette name only: the flat roofs'},
+    bronze: {slot: 'paint', measured: '#a9b7be', why: 'palette name only: the closed blue-grey floor panels in the curtain walls'},
+    greyBrick: {slot: 'paint', measured: '#35373a', why: 'palette name only: the black boarding and engine doors'},
+    copper: {slot: 'paint', measured: '#a63430', why: 'palette name only: the red engines seen behind the glass doors'},
+    red: {slot: 'paint', measured: '#b83832', why: 'palette name only: the red lobby, loggia, window band and letters'},
+    pink: {slot: 'paint', measured: '#dcdbd5', why: 'palette name only: the pale round columns, soffit and floor edge of the entrance hall'},
+    white: {slot: 'paint', measured: '#e6e5dd', why: 'palette name only: rooflight bars and lamps'},
+    canopyGlass: {slot: 'glass', measured: '#a5bcc2', why: 'palette name only: the glass balustrade in the entrance hall'},
+    blue: {slot: 'paint', measured: '#354957', why: 'palette name only: solar panels'},
+    frame: {slot: 'frame', measured: '#40474b', why: 'the dark grey window frames'},
+    glass: {slot: 'glass', measured: '#5f8096', why: 'window glass, blue with sky'},
+  },
 };
 
 /**
