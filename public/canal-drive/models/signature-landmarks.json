@@ -361098,6 +361098,274 @@
       "triangles": 7950,
       "bytes": 110112,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "houthavenweg-gables": {
+      "id": "houthavenweg-gables",
+      "name": "Houthavenweg, the gabled block round the raised court",
+      "modelUrl": "./models/houthavenweg-gables.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012247551"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87708709,
+          52.39358526
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 63.2,
+        "widthMetres": 72.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.87708709,
+          52.39358526
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012247551 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama recording_2024-10-16_06-25-31_02699 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 19.1,
+      "galleryView": {
+        "yawDeg": 50,
+        "pitchDeg": 14
+      },
+      "bagYear": 2018,
+      "materialOverrides": {
+        "frame": "#454d54",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4a4e",
+        "bronze": "#4c545b",
+        "canopyGlass": "#b7c8cb",
+        "brick": "#8a7060",
+        "greyBrick": "#5f4d49",
+        "pink": "#7d6a5c",
+        "red": "#a04c3d",
+        "ochre": "#d9683a",
+        "sandstone": "#ece9e0",
+        "stone": "#e6e1d5",
+        "concrete": "#c3c6c2",
+        "green": "#66724f"
+      },
+      "attribution": {
+        "title": "Houthavenweg, the gabled block round the raised court",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-16_06-25-31_02699/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8776645,
+              52.3936082
+            ],
+            [
+              4.877608,
+              52.3936491
+            ],
+            [
+              4.8776021,
+              52.3936534
+            ],
+            [
+              4.8775565,
+              52.3936861
+            ],
+            [
+              4.8775318,
+              52.3937038
+            ],
+            [
+              4.8775035,
+              52.393724
+            ],
+            [
+              4.8774964,
+              52.3937204
+            ],
+            [
+              4.8774733,
+              52.3937085
+            ],
+            [
+              4.8774447,
+              52.3936936
+            ],
+            [
+              4.8774188,
+              52.3936801
+            ],
+            [
+              4.8773661,
+              52.3936527
+            ],
+            [
+              4.877364,
+              52.3936542
+            ],
+            [
+              4.8773398,
+              52.3936716
+            ],
+            [
+              4.8773384,
+              52.3936709
+            ],
+            [
+              4.8773363,
+              52.3936725
+            ],
+            [
+              4.8772361,
+              52.3937446
+            ],
+            [
+              4.8772522,
+              52.3937531
+            ],
+            [
+              4.8771495,
+              52.3938271
+            ],
+            [
+              4.8769931,
+              52.393746
+            ],
+            [
+              4.8768498,
+              52.3936717
+            ],
+            [
+              4.8767905,
+              52.3936409
+            ],
+            [
+              4.8767166,
+              52.3936025
+            ],
+            [
+              4.8766369,
+              52.3935611
+            ],
+            [
+              4.8766338,
+              52.3935594
+            ],
+            [
+              4.8766327,
+              52.3935602
+            ],
+            [
+              4.8766203,
+              52.3935539
+            ],
+            [
+              4.8766294,
+              52.3935472
+            ],
+            [
+              4.8766308,
+              52.3935479
+            ],
+            [
+              4.8766315,
+              52.3935474
+            ],
+            [
+              4.8767024,
+              52.3934964
+            ],
+            [
+              4.8767011,
+              52.3934957
+            ],
+            [
+              4.8767095,
+              52.3934896
+            ],
+            [
+              4.8767106,
+              52.3934902
+            ],
+            [
+              4.8767819,
+              52.393439
+            ],
+            [
+              4.8767807,
+              52.3934383
+            ],
+            [
+              4.8767912,
+              52.3934307
+            ],
+            [
+              4.8767924,
+              52.3934314
+            ],
+            [
+              4.8770313,
+              52.393259
+            ],
+            [
+              4.8771253,
+              52.3933077
+            ],
+            [
+              4.8771992,
+              52.3933461
+            ],
+            [
+              4.8772042,
+              52.3933486
+            ],
+            [
+              4.8776811,
+              52.3935961
+            ],
+            [
+              4.8776645,
+              52.3936082
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -31.641063690185547,
+          0,
+          -27.066524505615234
+        ],
+        "max": [
+          40.42018508911133,
+          19.100000381469727,
+          36.38307571411133
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87708709,
+          52.39358526
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 72.06124877929688,
+        "heightMetres": 19.100000381469727,
+        "depthMetres": 63.44960021972656,
+        "depthCoverage": 0.8788033271430271
+      },
+      "triangles": 18788,
+      "bytes": 245424,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

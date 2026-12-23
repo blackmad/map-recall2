@@ -32,6 +32,8 @@ export const ordinarySpecFor = (m: Entry): SignatureModelSpec => ({
 /** Catalogue installs whose pand a bespoke landmark model already draws: the landmark wins and the install is not drawn
  * (both drew on the same ground). Keyed by ordinary id, valued by the landmark id; modelOverlap.test.ts pins each pair. */
 export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
+  // Houthavenweg, the gabled block round the raised court: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247551': 'houthavenweg-gables',
   // Revaleiland, the red block with the twin shafts: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
   'ordinary-0363100012250186': 'revaleiland-186',
   // De Nieuwe Houthaven, Revaleiland: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
