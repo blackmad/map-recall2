@@ -8,6 +8,10 @@
  * shaped gable but `plain`: step, neck, bell, spout, clock, raised neck, cornice front) stands on an end that is not a
  * street front, before (no street test, the old rule) and after.
  *
+ * Also counts bare street fronts: ends that should carry a crown (the front, and a through-lot's second street front)
+ * where the drawn roof, after it is fitted to and cut at the walls, has no crown trim left (David 2026-12-22, Beursstraat 3
+ * and 5, ride note 3b59f783). `--json` lists them as `bare` (0: the -u end, 1: the +u end).
+ *
  * Usage: tsx scripts/audit-rear-crowns.ts [--json=out.json] [--areas-only]
  * Not covered here: admitted source frontages (sourceVisualRoof: their crown is drawn on the surveyed front only) and
  * the recipe / block-face path (crowns live on intent fronts, audited by `--faces`).
@@ -15,7 +19,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gameDecorator, loadGameData, loadTile, tileKeyAt } from '../src/canalRecall/galleryPipeline.ts';
 import { ORIGIN, asPolygons, meshBuildingFor } from '../src/canalRecall/threeBuildingFeatures.ts';
-import { gablePiecesForOutline } from '../src/canalRecall/roofMesh.ts';
+import { gablePiecesForOutline, roofTrianglesForOutline } from '../src/canalRecall/roofMesh.ts';
 import { FALLBACK_REACH_M, SegmentGrid, streetDistance, streetSegments } from '../src/canalRecall/streetFronts.ts';
 import { gableEndWalls, streetGableEnds, type StreetFacing } from '../src/canalRecall/streetGableEnds.ts';
 
@@ -50,7 +54,7 @@ if (areasOnly) {
   tiles.push(...set);
 } else for (const x of readdirSync(`${BASE}/building-tiles/14`)) for (const f of readdirSync(`${BASE}/building-tiles/14/${x}`)) tiles.push(`${x}/${f.replace('.geojson.gz', '')}`);
 
-type Row = { id: string; tile: string; gable: string; style: string; area: string | null; centre: [number, number]; before: number; after: number; street: [boolean, boolean] | null; ends: number; throughLot: boolean; /** Outward normal of the plain (rear) end, metres frame: a camera standing behind the house looks along its reverse. */ rearNormal: [number, number] | null };
+type Row = { id: string; tile: string; gable: string; style: string; area: string | null; centre: [number, number]; before: number; after: number; street: [boolean, boolean] | null; ends: number; throughLot: boolean; /** Outward normal of the plain (rear) end, metres frame: a camera standing behind the house looks along its reverse. */ rearNormal: [number, number] | null; /** Street ends of the first piece drawn without any crown trim. */ bare: number[]; second: boolean[] };
 const rows: Row[] = [];
 let pands = 0, gableRoofs = 0;
 for (const key of tiles) {
@@ -74,9 +78,21 @@ for (const key of tiles) {
     // Ends crowned that are NOT a street end (null: no street known, both ends kept).
     const streetOf = after.map(p => streetGableEnds(p.rect, facing) ?? null);
     const offStreet = (list: typeof before) => crowned(list).filter(({ p, e }) => { const s = streetOf[list.indexOf(p)]; return s ? !s[e] : false; }).length;
+    const drawn = after.length ? roofTrianglesForOutline(outer, ORIGIN, b.roof.plan, b.heightM, b.roof.dims, kx, facing) : [];
+    const should = after.filter(p => ornamental(p) && p.plan.accents).flatMap(p => [0, 1].filter(e => p.plan.gableEnds?.[e] !== false && (p.plan.streetEnds?.[e] || p.plan.secondFront?.[e])).map(e => ({ p, e })));
+    // A level crown (a cornice, and any second front) must reach both corners of the wall above the eaves: the edge boards of
+    // a bare brick point reach them only at the eaves line.
+    const missing = should.filter(({ p, e }) => {
+      const at = drawn.filter(t => t.part === 'trim' && t.p.some(q => q[2] > b.heightM + 0.4)).flatMap(t => t.p.filter(q => q[2] > b.heightM + 0.4)).flatMap(q => {
+        const du = q[0] - p.rect.cx, dv = q[1] - p.rect.cy, u = (du * p.rect.ux + dv * p.rect.uy) * (e ? 1 : -1), v = -du * p.rect.uy + dv * p.rect.ux;
+        return u > p.rect.len / 2 - Math.max(3, p.rect.wid * 0.6) ? [v] : [];
+      });
+      const level = p.plan.gable === 'cornice' || p.plan.secondFront?.[e], reach = level ? p.rect.wid * 0.3 : 0;
+      return !at.length || (level && (Math.min(...at) > -reach || Math.max(...at) < reach));
+    });
     const centre = local(outer.reduce((s, q) => s + q[0], 0) / outer.length, outer.reduce((s, q) => s + q[1], 0) / outer.length);
     const area = AREAS.find(([, lat, lng]) => { const c = local(lng, lat); return Math.hypot(c[0] - centre[0], c[1] - centre[1]) <= RADIUS_M; })?.[0] ?? null;
-    rows.push({ id: String(d.properties.id), tile: key, gable: b.roof.plan.gable, style: String(d.properties.facadeStyle ?? ''), area, centre, before: offStreet(before), after: offStreet(after), street: streetOf[0] ?? null, ends: crowned(before).length, throughLot: !!after[0] && gableEndWalls(after[0].rect).every(w => facing(w) < Infinity), rearNormal: after[0] && streetOf[0] ? (w => [+w.nx.toFixed(3), +w.ny.toFixed(3)] as [number, number])(gableEndWalls(after[0].rect)[streetOf[0][0] ? 1 : 0]) : null });
+    rows.push({ id: String(d.properties.id), tile: key, gable: b.roof.plan.gable, style: String(d.properties.facadeStyle ?? ''), area, centre, before: offStreet(before), after: offStreet(after), street: streetOf[0] ?? null, ends: crowned(before).length, throughLot: !!after[0] && gableEndWalls(after[0].rect).every(w => facing(w) < Infinity), bare: missing.map(m => m.e), second: missing.map(m => !!m.p.plan.secondFront?.[m.e]), rearNormal: after[0] && streetOf[0] ? (w => [+w.nx.toFixed(3), +w.ny.toFixed(3)] as [number, number])(gableEndWalls(after[0].rect)[streetOf[0][0] ? 1 : 0]) : null });
   });
 }
 
@@ -85,7 +101,7 @@ const lines: string[] = [`tiles ${tiles.length}  pands ${pands}  city-tier gable
 const report = (name: string, list: Row[]) => {
   const orn = list.filter(r => r.gable !== 'plain');
   const both = orn.filter(r => r.ends >= 2), throughLots = orn.filter(r => r.throughLot), unknown = orn.filter(r => r.ends >= 2 && !r.street);
-  lines.push(`${name.padEnd(30)} ornamental ${String(orn.length).padStart(5)}  crowned both ends (old) ${String(both.length).padStart(5)}  rear crown before ${String(sum(orn, 'before')).padStart(5)} after ${String(sum(orn, 'after')).padStart(4)}  through-lots (crown on nearer street) ${throughLots.length}, no street known (unchanged) ${unknown.length}`);
+  lines.push(`${name.padEnd(30)} ornamental ${String(orn.length).padStart(5)}  crowned both ends (old) ${String(both.length).padStart(5)}  rear crown before ${String(sum(orn, 'before')).padStart(5)} after ${String(sum(orn, 'after')).padStart(4)}  through-lots (crown on nearer street) ${throughLots.length}, no street known (unchanged) ${unknown.length}, street fronts without a full crown ${orn.filter(r => r.bare.length).length} (second fronts ${orn.filter(r => r.second.some(Boolean)).length})`);
 };
 for (const [name] of AREAS) report(name, rows.filter(r => r.area === name));
 report('sample total', rows.filter(r => r.area));

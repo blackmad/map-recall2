@@ -36,7 +36,7 @@ export type ExtraContext = {
   groundFrontageActive?: boolean;
   canopyFrames?: readonly WallFrame[];
   id: string; style: FacadeStyle; wallKey: string; f: WallFrame; base: number; top: number;
-  layout: WallLayout; wallHex: string; accentHex: string; roofKind?: string; groundLevel: boolean;
+  layout: WallLayout; wallHex: string; accentHex: string; roofKind?: string; /** The planned roof draws a gable or cornice crown on this wall. */ crownOnWall?: true; groundLevel: boolean;
   /**
    * The building's period when it differs from the layout style: the bay looks lay every pre-1915
    * house out as `canal`, but a known 19th-century house should still get 19th-century stucco.
@@ -68,6 +68,10 @@ export type ExtraContext = {
   stoop?: StoopIntent;
   /** `?stoops=1` (canalStoops.ts): a panorama read says this house has no stoop; the dice stoops draw nothing. */
   noStoop?: true;
+  /** Upper storeys a street photo shows balconies on (houseLine/readFronts.ts; [] = seen, none). Absent: the dice. */
+  readBalconies?: readonly number[];
+  /** Whether a street photo of the row shows bay windows (houseLine/readFronts.ts). Absent: the dice. */
+  readBay?: boolean;
   /** `?stoops=1` (canalStoops.ts, round 3): the raised door over a stated stoop's landing (absolute z); the stoop wall's
    *  door-frame parts (door-surround, door-pediment, portiek...) frame it instead of the painted door. */
   liftDoorFrame?: { z0: number; z1: number; hw?: number };

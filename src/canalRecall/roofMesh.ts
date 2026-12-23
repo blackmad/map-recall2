@@ -29,8 +29,9 @@ import { RoofSink, type V2, type V3 } from './roofSink.js';
 import { buurtRoofKitOf, drawKitFront, kitDrawsFront, pitchBandM, type BuurtRoofKit } from './buurtGenerator/kit/roofKit.js';
 import { findChamfer, inscribedRects, insetRing, openRing, parapetRingOk, perimeterRoofInset, rectHangM, ringAreaM2, signedArea, uncoveredShare } from './roofFootprint.js';
 import { gableAccents, outlineBand, vergeBoards } from './gableTrim.js';
+import { cutTrimOn, frontChord, onChord, wallTopSegments, type FrontChord } from './roofs/cutEdges.js';
 import { repeatedTerraceRoofTriangles, type RepeatedTerraceRoof } from './repeatedTerraceRoof.js';
-import { streetGableEnds, type StreetFacing } from './streetGableEnds.js';
+import { secondStreetFront, streetGableEnds, type StreetFacing } from './streetGableEnds.js';
 import { turnRect, turnRidgeToAxis, turnRidgeToStreet, TURN_MAX_FRONT_M } from './streetRidge.js';
 import { gableEndWalls } from './streetGableEnds.js';
 import { axisGapDeg } from './roofs/ridgeAxis.js';
@@ -59,6 +60,9 @@ export type RoofPlan = {
   /** Ends that face a street (streetGableEnds.ts): an ornamental crown stands only there, the other end is a plain
    *  gable under the saddle. Absent = unknown, both ends crowned as before. */
   streetEnds?: [boolean, boolean];
+  /** The end that is a second street front (streetGableEnds.ts secondStreetFront): a through-lot's other street gets a
+   *  plain cornice front, not the crown and not the rear's bare triangle. Absent = none. */
+  secondFront?: [boolean, boolean];
   /** A pre-1940 saddle (canal, c19) whose ridge turns across its street front when a long side is the front
    *  (streetRidge.ts); `gables` are the crowns of the second and later split saddles. Absent = never turned. */
   streetRidge?: { gables: GableShape[] };
@@ -460,6 +464,12 @@ function finishFlat(id: string, style: string, heightM: number, pts: readonly Ve
 
 /** Height of the flat top of a cornice front (lijstgevel) above the eaves. */
 export const corniceHeight = (roofRiseM: number) => roofRiseM * 0.5 + 0.3;
+/** A second street front's cornice under a crown of another shape: the same line, but at most this high above the eaves
+ *  (nothing is stated about that front, so it gets no tall blank wall). */
+const SECOND_FRONT_CORNICE_M = 1.2;
+const secondFrontHeight = (roofRiseM: number) => Math.min(corniceHeight(roofRiseM), SECOND_FRONT_CORNICE_M);
+/** The rise whose `corniceHeight` is that line (gableProfile and gableAccents take a rise). */
+const secondFrontRise = (roofRiseM: number) => 2 * (secondFrontHeight(roofRiseM) - 0.3);
 
 /** The raised neck gable's claw arcs (left, then right), for the white claw pieces. */
 function raisedNeckDims(widthM: number, R: number) {
@@ -870,6 +880,13 @@ function halfHipSlopes(s: RoofSink, L: number, W: number, R: number, zc: number,
   for (const su of [-1, 1]) s.slopeTri([su * L / 2, -vc, zc], [su * L / 2, vc, zc], [su * (L / 2 - d), 0, R], [su, 0, 1]);
 }
 
+/** A saddle hipped at one end only (`e`), its other end a full gable. */
+function oneHipSlopes(s: RoofSink, L: number, W: number, R: number, zc: number, ov: number, e: -1 | 1): void {
+  const drop = ov * (R / (W / 2)), E = W / 2 + ov, vc = (W / 2) * (1 - zc / R), f = e * L / 2, tip = f - e * Math.min(vc, L / 2);
+  for (const sv of [-1, 1]) s.slopePoly([[-f, sv * E, -drop], [f, sv * E, -drop], [f, sv * vc, zc], [tip, 0, R], [-f, 0, R]], [0, sv * R, W / 2]);
+  s.slopeTri([f, -vc, zc], [f, vc, zc], [tip, 0, R], [e, 0, 1]);
+}
+
 function buildSawtooth(s: RoofSink, plan: RoofPlan, L: number, W: number, R: number): void {
   const n = Math.max(2, Math.round(L / 7)), p = L / n;
   for (let k = 0; k < n; k++) {
@@ -898,6 +915,57 @@ function buildTurret(s: RoofSink, tu: number, tv: number, r: number, R: number, 
   void st;
 }
 
+/** How deep a cut roof's edge board hangs and how far it stands off the wall (m). */
+const CUT_BOARD_M = 0.18, CUT_BOARD_PROUD_M = 0.06;
+const triAreaM2 = (p: RoofTri['p']) => { const a = p[1].map((v, i) => v - p[0][i]), b = p[2].map((v, i) => v - p[0][i]); return Math.hypot(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]) / 2; };
+const trimAreaM2 = (tris: readonly RoofTri[]) => tris.reduce((sum, t) => sum + (t.part === 'trim' || t.part === 'decal' ? triAreaM2(t.p) : 0), 0);
+/**
+ * Puts back what the cut at the walls took off (roofs/cutEdges.ts): a street gable whose crown was cut is built again on the
+ * wall it stands on, and every other bare roof edge gets the thin board an uncut roof has. A roof that kept its trim is
+ * returned as it was.
+ */
+function trimCutRoof(before: readonly RoofTri[], cut: RoofTri[], ring: Vec2[], pieces: readonly { rect: Rect; plan: RoofPlan }[], h0: number, dims: RoofDims): RoofTri[] {
+  const trimmed = pieces.find(p => p.plan.accents);
+  if (!trimmed || trimAreaM2(cut) >= 0.6 * trimAreaM2(before)) return cut;
+  let out = [...cut]; const crowned: FrontChord[] = [];
+  for (const { rect, plan } of pieces) {
+    if (plan.kind !== 'gable' || !plan.accents) continue;
+    for (const e of [-1, 1]) {
+      const i = e < 0 ? 0 : 1, second = !!plan.secondFront?.[i];
+      if (plan.gableEnds?.[i] === false || (!second && (plan.streetEnds?.[i] === false || plan.rowCrown || plan.gable === 'plain'))) continue;
+      const shape = second ? 'cornice' : plan.gable, riseM = second && plan.gable !== 'cornice' ? secondFrontRise(plan.riseM) : plan.riseM;
+      const c = frontChord(ring, rect, e);
+      if (!c || crowned.some(k => k.a === c.a && k.b === c.b)) continue;
+      const atEnd = (t: RoofTri) => (t.part === 'plate' || t.part === 'trim' || t.part === 'decal') && onChord(t.p, c, 0.6, 0.6);
+      const s = new RoofSink({ cx: (c.a[0] + c.b[0]) / 2 - c.n[0] * 0.16, cy: (c.a[1] + c.b[1]) / 2 - c.n[1] * 0.16, ux: c.n[0], uy: c.n[1], len: 0.32, wid: c.len, coverage: 1, maxDev: 0 }, h0, dims);
+      const prof = gableProfile(shape, c.len, riseM), trim = plan.trimHex ?? TRIM_WHITE;
+      gableSlab(s, prof, 1, 0.32, 'trim', trim);
+      gableAccents(s, { shape, prof, f: 0.16, e: 1, W: c.len, R: riseM, trimHex: trim, shutterHex: plan.shutterHex ?? '#2f4a3a', shutters: !second && !!plan.shutters, claws: shape === 'raisedNeck' ? clawArcs(c.len, riseM) : undefined, crownBase: crownBaseOf(shape, c.len, riseM) });
+      out = [...out.filter(t => !atEnd(t)), ...s.out];
+      crowned.push(c);
+    }
+  }
+  const hex = trimmed.plan.trimHex ?? TRIM_WHITE, has = out.filter(t => t.part === 'trim' || t.part === 'decal');
+  for (const g of wallTopSegments(ring, cut.filter(t => t.part === 'slope').map(t => t.p), h0)) {
+    const len = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]), edge: FrontChord = { a: [g.a[0], g.a[1]], b: [g.b[0], g.b[1]], n: g.n, len };
+    if (len < 0.3 || crowned.some(c => onChord([g.a, g.b], c, 0.3, 0.3)) || has.some(t => triAreaM2(t.p) > 0.05 && onChord(t.p, edge, 0.35, 0.35, 0.5))) continue;
+    const [nx, ny] = g.n, off = (p: V3, z: number): V3 => [p[0] + nx * CUT_BOARD_PROUD_M, p[1] + ny * CUT_BOARD_PROUD_M, p[2] + z], n: V3 = [nx, ny, 0], zero: V2 = [0, 0];
+    const a = off(g.a, 0.02), b = off(g.b, 0.02), c = off(g.b, -CUT_BOARD_M), d = off(g.a, -CUT_BOARD_M), ia: V3 = [g.a[0], g.a[1], g.a[2] + 0.02], ib: V3 = [g.b[0], g.b[1], g.b[2] + 0.02];
+    // A closed box: from the street below, along the wall or over the slope behind it, an open board shows its hollow inside.
+    const ic: V3 = [g.b[0], g.b[1], c[2]], id: V3 = [g.a[0], g.a[1], d[2]], t: V3 = [(g.b[0] - g.a[0]) / len, (g.b[1] - g.a[1]) / len, 0], back: V3 = [-t[0], -t[1], 0], inward: V3 = [-nx, -ny, 0], up: V3 = [0, 0, 1], down: V3 = [0, 0, -1];
+    for (const [p, q, r, m] of [[a, d, c, n], [a, c, b, n], [ia, a, b, up], [ia, b, ib, up], [ia, id, d, back], [ia, d, a, back], [ib, b, c, t], [ib, c, ic, t], [id, ic, c, down], [id, c, d, down], [ia, ib, ic, inward], [ia, ic, id, inward]] as const) out.push({ p: windTo(p, q, r, m as V3), uv: [zero, zero, zero], part: 'trim', n: m as V3, hex });
+  }
+  return out;
+}
+/** The triangle wound so its face looks along `n`. */
+const windTo = (p: V3, q: V3, r: V3, n: V3): RoofTri['p'] => {
+  const a = q.map((v, i) => v - p[i]), b = r.map((v, i) => v - p[i]), d = (a[1] * b[2] - a[2] * b[1]) * n[0] + (a[2] * b[0] - a[0] * b[2]) * n[1] + (a[0] * b[1] - a[1] * b[0]) * n[2];
+  return d >= 0 ? [p, q, r] : [p, r, q];
+};
+
+/** Census hook (scripts/look/gable-trim-census.ts): a roof cut at its walls, before and after. */
+export const roofCutProbe: { sink?: (plan: RoofPlan, before: readonly RoofTri[], after: readonly RoofTri[]) => void } = {};
+
 /** Roof geometry for one rectangle, in the same metre frame as the rect. `h0` is the eaves height. */
 function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDims): RoofTri[] {
   const s = new RoofSink(rect, h0, dims);
@@ -918,7 +986,7 @@ function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDi
     halfHipSlopes(s, L, W, R, zc, ov);
     for (const e of [-1, 1]) {
       const f = e * L / 2;
-      if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && plan.streetEnds?.[e < 0 ? 0 : 1] !== false) {
+      if (cornice && plan.gableEnds?.[e < 0 ? 0 : 1] !== false && (plan.streetEnds?.[e < 0 ? 0 : 1] !== false || plan.secondFront?.[e < 0 ? 0 : 1])) {
         const prof = gableProfile('cornice', W, R);
         gableSlab(s, prof, e, L, accents ? 'trim' : 'plate', trim);
         if (accents) gableAccents(s, { shape: 'cornice', prof, f, e, W, R, trimHex: trim, shutterHex: '', shutters: false });
@@ -938,11 +1006,22 @@ function buildRoofTriangles(rect: Rect, plan: RoofPlan, h0: number, dims: RoofDi
 
   // gable and pitched: two slopes about a ridge along u.
   // The slope runs on past the wall: a 0.3 m eave overhang that casts the shadow line a roof needs.
-  for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W / 2]);
+  const second = plan.kind === 'gable' && plan.secondFront ? ([-1, 1] as const).find((e, i) => plan.secondFront![i] && plan.gableEnds?.[i] !== false) : undefined;
+  const zs = secondFrontHeight(R);
+  const hipped = second !== undefined && zs < R;
+  if (hipped) oneHipSlopes(s, L, W, R, zs, ov, second);
+  else for (const sv of [-1, 1]) s.slopePoly([[-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [L / 2, 0, R], [-L / 2, 0, R]], [0, sv * R, W / 2]);
   if (accents) for (const sv of [-1, 1]) fascia(s, [-L / 2, sv * (W / 2 + ov), -drop], [L / 2, sv * (W / 2 + ov), -drop], [0, sv, 0], trim);
-  chimney(s, plan, L, W, R, (_u, v) => surfV(v));
+  chimney(s, plan, L, W, R, (u, v) => hipped ? Math.min(surfV(v), zs + (L / 2 - u * second) * R / (W / 2)) : surfV(v));
   for (const e of [-1, 1]) {
     const f = e * L / 2;
+    if (e === second) {
+      // A through-lot's other street: a plain cornice front, the saddle hipped behind it.
+      const rise = secondFrontRise(R), prof = gableProfile('cornice', W, rise);
+      gableSlab(s, prof, e, L, accents ? 'trim' : 'plate', trim);
+      if (accents) gableAccents(s, { shape: 'cornice', prof, f, e, W, R: rise, trimHex: trim, shutterHex: '', shutters: false });
+      continue;
+    }
     const exterior = plan.gableEnds?.[e < 0 ? 0 : 1] !== false;
     // A gable roof's rear end (not on a street) is a plain brick triangle under the saddle: no crown, no trim.
     const rear = plan.kind === 'gable' && plan.streetEnds?.[e < 0 ? 0 : 1] === false;
@@ -1238,6 +1317,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
   const out: RoofTri[] = [];
   // The admitted exact frontage owns its street crown. Inscribed roof ends
   // behind it are plain closures, never a second shaped crown in the sky.
+  const ends: { rect: Rect; plan: RoofPlan }[] = [];
   for (const piece of meshPieces(plan, plan.pieces, mapRect, facing)) {
     const rect=piece.rect;
     // House rows: the row roof's box is drawn inside the walls (a box skewed to a front stood past it and the cut closed it
@@ -1260,6 +1340,7 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
     if (kitTurn) { out.push(...roofTriangles(kitTurn, { ...piece.plan, streetEnds: [false, true] }, h0, dims)); continue; }
     const innerPlan = plan.sourceCrownFront ? {...piece.plan, kind: piece.plan.kind === 'gable' ? 'pitched' as const : piece.plan.kind, accents:false, sourceCrownFront:undefined} : withStreetEnds(piece.plan, rect, facing);
     const triangles=roofTriangles(rect,innerPlan,h0,dims);
+    ends.push({rect,plan:innerPlan});
     out.push(...(!plan.sourceCrownFront&&['gable','pitched','halfHipped','mansard'].includes(piece.plan.kind)?gablePieceOnNativeWalls(triangles,rect,mesh,piece.plan):triangles));
   }
   if(plan.sourceCrownFront) {
@@ -1301,7 +1382,9 @@ function outlineRoof(outer: readonly number[][], origin: { lng: number; lat: num
     // end plates that stood on the old box edge outside the walls are dropped; those on the walls stay (0.05 m of slack).
     const wallRing = openRing(mesh), keepRing = insetRing(wallRing, -0.05) ?? wallRing;
     const clipped = sourceRoofWithinOutline(out, wallRing, h0, dims, keepRing);
-    out.length = 0; out.push(...clipped);
+    const finished = cutTrimOn() && ends.length ? trimCutRoof(out, clipped, wallRing, ends, h0, dims) : clipped;
+    roofCutProbe.sink?.(plan, out, finished);
+    out.length = 0; out.push(...finished);
   }
   out.push(...erkers);
   if (plan.turret) {
@@ -1474,7 +1557,9 @@ function rowRoofFacing(rect: Rect, facing: StreetFacing | undefined): Rect {
 function withStreetEnds(plan: RoofPlan, rect: Rect, facing: StreetFacing | undefined): RoofPlan {
   if (!facing || (plan.kind !== 'gable' && !plan.rowDormers) || plan.streetEnds) return plan;
   const streetEnds = streetGableEnds(rect, facing);
-  return streetEnds ? { ...plan, streetEnds } : plan;
+  if (!streetEnds) return plan;
+  const secondFront = plan.kind === 'gable' && !plan.rowDormers && !plan.buurtKit ? secondStreetFront(rect, facing) : undefined;
+  return secondFront ? { ...plan, streetEnds, secondFront } : { ...plan, streetEnds };
 }
 
 type GeoFeature = { type: 'Feature'; properties: Record<string, unknown>; geometry: unknown };
