@@ -2069,25 +2069,54 @@
     ],
     "footprint": {
       "centre": [
-        4.88399306215679,
-        52.36346037602056
+        4.88398308,
+        52.36336988
       ],
-      "headingDegrees": 139.45829105802886,
-      "lengthMetres": 37.33397539170063,
-      "widthMetres": 36.529338631103656
+      "headingDegrees": 0,
+      "lengthMetres": 51.2,
+      "widthMetres": 47.9
+    },
+    "surveyed": {
+      "anchor": [
+        4.88398308,
+        52.36336988
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Vertex average of the BAG 0363100012174390 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/pathe-city-footprints.json, written by bag-shell-prepare.ts). Roof heights from 3DBAG LoD2.2 (CC BY 4.0); the fronts from Gemeente Amsterdam panoramas (CC BY 4.0: recording_2025-07-14_06-43-08_00192, recording_2025-07-14_05-25-22_02010, _02046, _02060, _01570, _01574, _01575, _01577, TMX7316010203-001681_pano_0000_006734, _006736, _006738)."
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Pathé City",
       "author": "Map Recall",
       "sourceUrl": "https://www.pathe.nl/en/cinemas/pathe-city",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with roof heights from 3DBAG (CC BY 4.0), fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
     "spatialSuppression": false,
-    "bagYear": 1935
+    "bagYear": 1935,
+    "heightMetres": 31.5,
+    "materialOverrides": {
+      "brick": "#d3c199",
+      "greyBrick": "#a99e88",
+      "stone": "#3d4249",
+      "bronze": "#6c615b",
+      "concrete": "#aeb4b6",
+      "pink": "#dbe5e8",
+      "slate": "#7f8386",
+      "green": "#434e60",
+      "blue": "#8fb1bb",
+      "copper": "#39444f",
+      "glass": "#526b78",
+      "frame": "#b7c0c4",
+      "dark": "#2c3034",
+      "gold": "#f2ac1e"
+    },
+    "galleryView": {
+      "theta": -0.75,
+      "phi": 1.25
+    }
   },
   {
     "id": "oude-kerk",
