@@ -4149,6 +4149,13 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'window glass'},
     blue: {slot: 'paint', measured: '#34489a', why: 'the museum name and its board'},
   },
+  'fire-station-hendrik': {
+    pink: {slot: 'paint', measured: '#a5202a', why: 'palette name only: the darker red doors at the rear'},
+    copper: {slot: 'paint', measured: '#8f979a', why: 'palette name only: grey sheet metal of the canal shed and the hoist dormer'},
+    bronze: {slot: 'door', measured: '#7d4a3e', why: 'palette name only: red-brown wooden doors at the rear'},
+    ochre: {slot: 'stone', measured: '#a9a499', why: 'palette name only: grey sills, downpipes and the hoist beam'},
+    gold: {slot: 'stucco', measured: '#eee8d6', why: 'palette name only: the white concrete frame, copings and eaves boards at the rear'},
+  },
   paradiso: {
     brick: {slot: 'brick', measured: '#8c6653', why: 'warm brown brick of all fronts (2025 sunlit and 2024 overcast crops)'},
     ochre: {slot: 'brick', measured: '#c9925c', why: 'palette name only: the orange-yellow brick dressings round every opening'},
