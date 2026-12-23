@@ -6751,6 +6751,16 @@
       "version": "51bf88bd3efe5830",
       "dateSource": "asset-update"
     },
+    "keizersgracht-307-313.lod1": {
+      "updatedAt": "2026-12-23T07:36:03.233Z",
+      "version": "f11064726552e90c",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-307-313.lod2": {
+      "updatedAt": "2026-12-23T07:36:03.777Z",
+      "version": "da0dadceb22e0ff8",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-328-332": {
       "updatedAt": "2026-12-23T07:04:10.889Z",
       "version": "4b5be89b66759f64",
@@ -11964,6 +11974,11 @@
     "prinsengracht-809-813.lod2": {
       "updatedAt": "2026-12-23T00:16:53.064Z",
       "version": "d288994ab79f7df3",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-955-957": {
+      "updatedAt": "2026-12-23T07:39:43.129Z",
+      "version": "0b99a0951bcb6c7e",
       "dateSource": "asset-update"
     },
     "pulitzer-amsterdam": {
