@@ -1,5 +1,470 @@
 [
  {
+  "id": "NL.IMBAG.Pand.0363100012133313",
+  "height": 29.27,
+  "ways": [
+   "Kasterleepark"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012080623",
+  "height": 9.12,
+  "ways": [
+   "Tervurenpad"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012142272",
+  "height": 9.06,
+  "ways": [
+   "Zonnebeke"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012134888",
+  "height": 12.48,
+  "ways": [
+   "cycleway"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012149043",
+  "height": 20.08,
+  "ways": [
+   "Cornelis van Vollenhovenstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012066862",
+  "height": 11.24,
+  "ways": [
+   "A.J. Krophollerstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012108247",
+  "height": 12.39,
+  "ways": [
+   "Slotermeerlaan"
+  ],
+  "ground": 1,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012118244",
+  "height": 11.24,
+  "ways": [
+   "J.J.M. Vegterstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012240383",
+  "height": 38.01,
+  "ways": [
+   "Joseph Schumpeterstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012099514",
+  "height": 8.59,
+  "ways": [
+   "Ruisbeekhof"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012133219",
+  "height": 7.35,
+  "ways": [
+   "service",
+   "service"
+  ],
+  "ground": 3,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012134861",
+  "height": 8.56,
+  "ways": [
+   "residential"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012079079",
+  "height": 16.56,
+  "ways": [
+   "Hageland"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "w1427247825",
+  "height": 3.7,
+  "ways": [
+   "Van Hallbrug"
+  ],
+  "ground": 2,
+  "decks": 0
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012098300",
+  "height": 15.6,
+  "ways": [
+   "Discusstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "w985562281",
+  "height": 9,
+  "ways": [
+   "service"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "w1001115827",
+  "height": 83,
+  "ways": [
+   "service"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "w1001115828",
+  "height": 80,
+  "ways": [
+   "service"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012131622",
+  "height": 26.8,
+  "ways": [
+   "service",
+   "service"
+  ],
+  "ground": 3,
+  "decks": 2
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012145169",
+  "height": 26.68,
+  "ways": [
+   "service",
+   "service"
+  ],
+  "ground": 3,
+  "decks": 2
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012145157",
+  "height": 10.46,
+  "ways": [
+   "Dwergvinvisstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012095189",
+  "height": 11.19,
+  "ways": [
+   "Bruinvisstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012144674",
+  "height": 10.48,
+  "ways": [
+   "Potvisstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012072743",
+  "height": 7.03,
+  "ways": [
+   "Betelgeuzestraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012149828",
+  "height": 7.04,
+  "ways": [
+   "Rigelstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012105155",
+  "height": 11.55,
+  "ways": [
+   "Klinkerweg"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012175540",
+  "height": 11.67,
+  "ways": [
+   "Taanstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012117461",
+  "height": 8.33,
+  "ways": [
+   "Ogentrooststraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012251261",
+  "height": 6.48,
+  "ways": [
+   "cycleway",
+   "Johan van Hasseltweg",
+   "Johan van Hasseltweg",
+   "service",
+   "Johan van Hasseltweg",
+   "Johan van Hasseltweg"
+  ],
+  "ground": 6,
+  "decks": 6
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012246234",
+  "height": 17.97,
+  "ways": [
+   "Cullinanplein",
+   "Cullinanplein"
+  ],
+  "ground": 6,
+  "decks": 5
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012091237",
+  "height": 14.96,
+  "ways": [
+   "Meerhuizenstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012239949",
+  "height": 26.66,
+  "ways": [
+   "Nieuwe Leeuwarderweg"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012244547",
+  "height": 22.22,
+  "ways": [
+   "Nieuwe Leeuwarderweg",
+   "Nieuwe Leeuwarderweg"
+  ],
+  "ground": 3,
+  "decks": 2
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012249709",
+  "height": 73.18,
+  "ways": [
+   "busway"
+  ],
+  "ground": 1,
+  "decks": 1
+ },
+ {
+  "id": "w1137861528",
+  "height": 9,
+  "ways": [
+   "Olof Palmeplein"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012133782",
+  "height": 16.92,
+  "ways": [
+   "Teslastraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012075730",
+  "height": 58.32,
+  "ways": [
+   "Burgemeester Stramanweg",
+   "Burgemeester Stramanweg"
+  ],
+  "ground": 4,
+  "decks": 4
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012146576",
+  "height": 7.7,
+  "ways": [
+   "Oudorperstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "w280766529",
+  "height": 9,
+  "ways": [
+   "Dijkmanshuizenstraat"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012247029",
+  "height": 18.85,
+  "ways": [
+   "Zeeburgerkade"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "w1082655794",
+  "height": 12,
+  "ways": [
+   "Science Park",
+   "Science Park",
+   "Science Park"
+  ],
+  "ground": 3,
+  "decks": 3
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012143509",
+  "height": 8.2,
+  "ways": [
+   "Bijlmerplein"
+  ],
+  "ground": 1,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012237788",
+  "height": 15.28,
+  "ways": [
+   "pedestrian"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "w158534999",
+  "height": 21.5,
+  "ways": [
+   "Abcouderpad"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012255115",
+  "height": 8.8,
+  "ways": [
+   "Bijlmerdreef"
+  ],
+  "ground": 1,
+  "decks": 1
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012092771",
+  "height": 4.04,
+  "ways": [
+   "Holendrechtdreef"
+  ],
+  "ground": 2,
+  "decks": 0
+ },
+ {
+  "id": "w641241311",
+  "height": 11,
+  "ways": [
+   "Meibergdreef"
+  ],
+  "ground": 2,
+  "decks": 1
+ },
+ {
+  "id": "w1039611536",
+  "height": 9,
+  "ways": [
+   "Meibergdreef",
+   "Meibergdreef"
+  ],
+  "ground": 3,
+  "decks": 2
+ },
+ {
+  "id": "w1039611537",
+  "height": 9,
+  "ways": [
+   "Meibergdreef",
+   "service"
+  ],
+  "ground": 3,
+  "decks": 2
+ },
+ {
+  "id": "NL.IMBAG.Pand.0363100012126171",
+  "height": 4.9,
+  "ways": [
+   "Westbroekstraat"
+  ],
+  "ground": 2,
+  "decks": 0
+ },
+ {
   "id": "NL.IMBAG.Pand.0393100000003741",
   "height": 11.4,
   "ways": [
@@ -1208,16 +1673,6 @@
   "decks": 1
  },
  {
-  "id": "NL.IMBAG.Pand.0363100012084286",
-  "height": 41.39,
-  "ways": [
-   "motorway_link",
-   "motorway_link"
-  ],
-  "ground": 3,
-  "decks": 2
- },
- {
   "id": "NL.IMBAG.Pand.0363100012227645",
   "height": 14.26,
   "ways": [
@@ -1382,24 +1837,6 @@
   "decks": 1
  },
  {
-  "id": "NL.IMBAG.Pand.0363100012066120",
-  "height": 16.81,
-  "ways": [
-   "residential"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012101802",
-  "height": 16.88,
-  "ways": [
-   "residential"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
   "id": "NL.IMBAG.Pand.0363100012103590",
   "height": 13.82,
   "ways": [
@@ -1481,64 +1918,10 @@
   "decks": 1
  },
  {
-  "id": "NL.IMBAG.Pand.0363100012076198",
-  "height": 14.08,
-  "ways": [
-   "Anna van Burenstraat"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012076322",
-  "height": 14.01,
-  "ways": [
-   "Anna van Burenstraat"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
   "id": "NL.IMBAG.Pand.0363100012077195",
   "height": 5.17,
   "ways": [
    "service"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012094325",
-  "height": 14.12,
-  "ways": [
-   "Anna van Burenstraat"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012095508",
-  "height": 14.18,
-  "ways": [
-   "Anna van Burenstraat"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012112601",
-  "height": 14.01,
-  "ways": [
-   "Anna van Burenstraat"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012134030",
-  "height": 13.98,
-  "ways": [
-   "Anna van Burenstraat"
   ],
   "ground": 2,
   "decks": 1
@@ -1663,16 +2046,6 @@
   "decks": 1
  },
  {
-  "id": "NL.IMBAG.Pand.0363100012149878",
-  "height": 17.68,
-  "ways": [
-   "cycleway",
-   "cycleway"
-  ],
-  "ground": 1,
-  "decks": 2
- },
- {
   "id": "NL.IMBAG.Pand.0363100012136390",
   "height": 14.97,
   "ways": [
@@ -1697,15 +2070,6 @@
    "Overtoom"
   ],
   "ground": 1,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012077932",
-  "height": 17.45,
-  "ways": [
-   "Simsonstraat"
-  ],
-  "ground": 2,
   "decks": 1
  },
  {
@@ -1736,28 +2100,10 @@
   "decks": 1
  },
  {
-  "id": "NL.IMBAG.Pand.0363100012119156",
-  "height": 17.34,
-  "ways": [
-   "Simsonstraat"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
   "id": "NL.IMBAG.Pand.0363100012120883",
   "height": 15.87,
   "ways": [
    "Achillesstraat"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012123308",
-  "height": 16.35,
-  "ways": [
-   "Sportstraat"
   ],
   "ground": 2,
   "decks": 1
@@ -2233,15 +2579,6 @@
   "decks": 1
  },
  {
-  "id": "NL.IMBAG.Pand.0363100012082824",
-  "height": 3.48,
-  "ways": [
-   "service"
-  ],
-  "ground": 2,
-  "decks": 0
- },
- {
   "id": "NL.IMBAG.Pand.0363100012100762",
   "height": 14.37,
   "ways": [
@@ -2282,24 +2619,6 @@
   "height": 12.3,
   "ways": [
    "Hilmanhofje"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012098746",
-  "height": 16.01,
-  "ways": [
-   "Coöperatiehof"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012141945",
-  "height": 15.99,
-  "ways": [
-   "Coöperatiehof"
   ],
   "ground": 2,
   "decks": 1
@@ -2571,15 +2890,6 @@
   "height": 14.7,
   "ways": [
    "Olifantswerf"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "NL.IMBAG.Pand.0363100012132692",
-  "height": 14.07,
-  "ways": [
-   "Topaasstraat"
   ],
   "ground": 2,
   "decks": 1
@@ -2902,24 +3212,6 @@
   "height": 18.4,
   "ways": [
    "Tweede Wittenburgerdwarsstraat"
-  ],
-  "ground": 2,
-  "decks": 1
- },
- {
-  "id": "r3694002",
-  "height": 38,
-  "ways": [
-   "service"
-  ],
-  "ground": 1,
-  "decks": 1
- },
- {
-  "id": "w1080816722",
-  "height": 39,
-  "ways": [
-   "service"
   ],
   "ground": 2,
   "decks": 1

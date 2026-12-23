@@ -448,8 +448,8 @@ export function footprintAxis(ring: readonly Vec2[], ways: readonly (readonly Ve
 export function pointInRing(ring: readonly Vec2[], x: number, y: number): boolean {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i], [xj, yj] = ring[j];
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+    const a = ring[i], b = ring[j], yi = a[1], yj = b[1];
+    if ((yi > y) !== (yj > y)) { const xi = a[0]; if (x < ((b[0] - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside; }
   }
   return inside;
 }

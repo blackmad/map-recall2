@@ -1,0 +1,38 @@
+{
+ "id": "haarlemmerstraat-95-119",
+ "name": "Haarlemmerstraat 95-119",
+ "heightMetres": 18.2,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1775,
+ "surveyedSource": "BAG pand 0363100012179661 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 11 panden",
+ "identity": {
+  "addresses": "panden 0363100012179661 Haarlemmerstraat 95-97; 0363100012180104 Haarlemmerstraat 99; 0363100012180028 Haarlemmerstraat 101; 0363100012180027 Haarlemmerstraat 103; 0363100012180023 Haarlemmerstraat 105; 0363100012180022 Haarlemmerstraat 107-109; 0363100012180019 Haarlemmerstraat 111; 0363100012180021 Haarlemmerstraat 113; 0363100012180020 Haarlemmerstraat 115; 0363100012180018 Haarlemmerstraat 117; 0363100012168429 Haarlemmerstraat 119 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#8a6a5b",
+  "greyBrick": "#79604f",
+  "red": "#8f6b59",
+  "bronze": "#a3614a",
+  "blue": "#35343a",
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "ochre": "#dccfae",
+  "pink": "#b98f86",
+  "copper": "#8a5227",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#5a4a45",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 95-119",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

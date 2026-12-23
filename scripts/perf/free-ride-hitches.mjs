@@ -120,9 +120,10 @@ const AERIAL = has('aerial') ? Number(opt('aerial-zoom', '0.12')) : null;
 const TILTS = optR('tilt', '15', null)?.split(',').map(Number) ?? null, TILT_PERIOD_S = Number(opt('tilt-period', '4'));
 const log = { at: new Date().toISOString(), aerialZoom: AERIAL, tilt: TILTS, tiltPeriodS: TILTS && TILTS.length > 1 ? TILT_PERIOD_S : null, origin, gamePath: process.env.GAME_PATH ?? '/canal-drive/', route: routeName, real: REAL, fromSpawn: FROM_SPAWN, stops: STOPS, camZoom: CAM_ZOOM, dpr: DPR, viewport: [W, H], hz: HZ, hitchMs: HITCH, gl: GL, trace: TRACE, calls: CALLS, qs: qsExtra, bundles: process.env.BUNDLES_DIR ?? null, loadAtStart: la() };
 
-const args = ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu', '--enable-precise-memory-info'];
+// PW_CHROME=<path> PW_ANGLE=null: a machine without a graphics card (drawing costs nothing; only the main thread's own work is real).
+const args = [`--use-angle=${process.env.PW_ANGLE || 'metal'}`, ...(process.env.PW_ANGLE ? ['--use-gl=angle', '--no-sandbox', '--ignore-certificate-errors'] : []), '--ignore-gpu-blocklist', '--enable-gpu', '--enable-precise-memory-info'];
 if (HZ > 0) args.push('--disable-gpu-vsync', '--disable-frame-rate-limit');
-const browser = await chromium.launch({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args });
+const browser = await chromium.launch({ headless: true, executablePath: process.env.PW_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args });
 const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR });
 await context.route(/ingest\.(us\.)?sentry\.io|google-analytics|googletagmanager/, r => r.fulfill({ status: 200, body: '{}' }));
 if (process.env.BUNDLES_DIR) await context.route(/\/canal-drive\/js\/([\w-]+\.bundle\.js)(\?.*)?$/, route => {

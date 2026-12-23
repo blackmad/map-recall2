@@ -1,0 +1,33 @@
+{
+ "id": "zeeburgerdijk-toren",
+ "name": "Zeeburgerdijk 290, flats",
+ "heightMetres": 32.6,
+ "galleryView": {
+  "yawDeg": 170,
+  "pitchDeg": 8
+ },
+ "bagYear": 2002,
+ "surveyedSource": "BAG pand 0363100012061476 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts",
+ "identity": {
+  "addresses": "Zeeburgerdijk 290; pand 0363100012061476 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#856a60",
+  "greyBrick": "#76726e",
+  "white": "#dcdfd8",
+  "stone": "#d9d6ca",
+  "concrete": "#6f7675",
+  "sandstone": "#b3afa2",
+  "green": "#8fa9a5",
+  "frame": "#ebe7da",
+  "blue": "#62a3c9",
+  "dark": "#3b3f42",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk 290, flats",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

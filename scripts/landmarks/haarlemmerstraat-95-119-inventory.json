@@ -1,0 +1,232 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-95-119",
+ "pand": "0363100012179661",
+ "brief": "scripts/landmarks/haarlemmerstraat-95-119-brief.md",
+ "signature": [
+  "b105-gable",
+  "b97-gable",
+  "b107-gable",
+  "b113-top",
+  "b105-cartouche"
+ ],
+ "walls": [
+  {
+   "tag": "w01-42",
+   "bearing": 42,
+   "lengthM": 11.3,
+   "centre": [
+    4.8907895,
+    52.3805805
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02539",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b95-top",
+     "kind": "other",
+     "where": "95: set-back white top floor",
+     "approxSizeM": [
+      4.7,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "dormer"
+    },
+    {
+     "id": "b97-gable",
+     "kind": "crest",
+     "where": "97: bell gable with carved crest and scrolls",
+     "approxSizeM": [
+      5.4,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "bellGable, crest"
+    },
+    {
+     "id": "b99-gable",
+     "kind": "crest",
+     "where": "99: white bell gable with carved crest",
+     "approxSizeM": [
+      3.9,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "bellGable"
+    },
+    {
+     "id": "b101-bands",
+     "kind": "relief",
+     "where": "101: red brick bands and a stepped top",
+     "approxSizeM": [
+      3.7,
+      7.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "stripesBetween; the arch heads are plain"
+    },
+    {
+     "id": "b103-light",
+     "kind": "other",
+     "where": "103: white light in the half-hipped roof",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "dormer, poly"
+    },
+    {
+     "id": "b105-gable",
+     "kind": "crest",
+     "where": "105: neck gable with carved wings and round crown",
+     "approxSizeM": [
+      5.6,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "b105-cartouche",
+     "kind": "relief",
+     "where": "105: carved cartouche round the first-floor window",
+     "approxSizeM": [
+      2.6,
+      2.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "slabs, volute, crest; the lettering is left off"
+    },
+    {
+     "id": "b107-gable",
+     "kind": "crest",
+     "where": "107: bell gable with carved crest and vases",
+     "approxSizeM": [
+      4.3,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "bellGable, crest"
+    },
+    {
+     "id": "b109-gable",
+     "kind": "crest",
+     "where": "109: small bell gable",
+     "approxSizeM": [
+      4.2,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "bellGable"
+    },
+    {
+     "id": "b109-rails",
+     "kind": "other",
+     "where": "109: iron French balconies",
+     "approxSizeM": [
+      0.86,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "slabs"
+    },
+    {
+     "id": "b111-cornice",
+     "kind": "other",
+     "where": "111: wide wooden cornice on brackets",
+     "approxSizeM": [
+      4.3,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "longBand, slabs"
+    },
+    {
+     "id": "b113-top",
+     "kind": "crest",
+     "where": "113: white entablature with consoles and a stone round the hoist beam",
+     "approxSizeM": [
+      4.2,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "entablature, poly"
+    },
+    {
+     "id": "b115-gable",
+     "kind": "crest",
+     "where": "115: black spout gable",
+     "approxSizeM": [
+      4.3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "gableWall"
+    },
+    {
+     "id": "b117-gable",
+     "kind": "crest",
+     "where": "117: spout gable",
+     "approxSizeM": [
+      4.2,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "gableWall"
+    },
+    {
+     "id": "b119-gable",
+     "kind": "crest",
+     "where": "119: neck gable with carved wings",
+     "approxSizeM": [
+      4.1,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000010",
+     "how": "scrollNeckGable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-222",
+   "bearing": 222,
+   "lengthM": 8,
+   "centre": [
+    4.890565,
+    52.3804535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

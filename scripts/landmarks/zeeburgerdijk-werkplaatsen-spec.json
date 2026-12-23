@@ -1,0 +1,40 @@
+{
+ "id": "zeeburgerdijk-werkplaatsen",
+ "name": "Zeeburgerdijk 213 and workshops",
+ "heightMetres": 10.6,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1962,
+ "surveyedSource": "BAG pand 0363100012163232 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "Zeeburgerdijk 213; panden 0363100012163232, 0363100012120182 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a6a60",
+  "greyBrick": "#8d8172",
+  "stone": "#d6d1c0",
+  "frame": "#e4e2d6",
+  "white": "#e9e8e2",
+  "bronze": "#33373b",
+  "concrete": "#5a5c5c",
+  "sandstone": "#9fb0ae",
+  "blue": "#5aa9c4",
+  "pink": "#e58fa8",
+  "ochre": "#e8863c",
+  "gold": "#f0c43c",
+  "green": "#5f8f6a",
+  "red": "#c8323a",
+  "slate": "#6f6c67",
+  "glass": "#5f7178"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk 213 and workshops",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90
+ ]
+}

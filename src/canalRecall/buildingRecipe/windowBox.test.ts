@@ -3,6 +3,7 @@
  * of bays on one storey (blockBuilding/windowBox.ts).
  */
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {validateLargeIntent} from './largeIntent.ts';
@@ -16,7 +17,7 @@ import {decodeTriangles} from '../../../scripts/building-recipes/compile.ts';
 import {meshHashOf} from '../../../scripts/building-recipes/mesh-hash.ts';
 
 const HOUSES = 'scripts/building-recipes/houses', ID = 'stadsloket-zuidoost';
-const raw = () => JSON.parse(fs.readFileSync(`${HOUSES}/${ID}/intent.json`, 'utf8'));
+const raw = () => kitIntent(ID);
 const facts = (): BuildingFacts => JSON.parse(fs.readFileSync(`${HOUSES}/${ID}/facts.json`, 'utf8'));
 
 test('windowBox schema: fractions only, an upper storey under the storey count, a bay span within baysPerStorey', () => {

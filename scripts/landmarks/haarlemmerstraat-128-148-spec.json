@@ -1,0 +1,43 @@
+{
+ "id": "haarlemmerstraat-128-148",
+ "name": "Haarlemmerstraat 128-148",
+ "heightMetres": 17.5,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1895,
+ "surveyedSource": "BAG pand 0363100012180345 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012180345 Haarlemmerstraat 128-130; 0363100012167530 Haarlemmerstraat 132-136, St. Antonia school; 0363100012168274 Haarlemmerstraat 138-140; 0363100012176105 Haarlemmerstraat 142-144; 0363100012176176 Haarlemmerstraat 146-148 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "greyBrick": "#8d7360",
+  "brick": "#8f7264",
+  "bronze": "#7d675c",
+  "red": "#8a7164",
+  "sandstone": "#94604f",
+  "ochre": "#c4925e",
+  "pink": "#84594b",
+  "green": "#e8dcb8",
+  "blue": "#6e2a28",
+  "stone": "#ece8dc",
+  "concrete": "#a5a199",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#5a4a45",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 128-148",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  133,
+  299
+ ]
+}

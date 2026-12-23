@@ -20,20 +20,16 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#7a1c1c",
-    "fascia": true,
-    "entrance": "right",
-    "stallriser": "low",
-    "displayWindows": 3,
-    "evidence": "restaurant with a red awning, 2022-04-26"
-   },
    "storeys": 4,
    "street": "Geldersekade",
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.62,
-   "windows": "casement-toplight"
+   "windows": "casement-toplight",
+   "retailSlot": {
+    "paint": "#7a1c1c",
+    "evidence": "restaurant with a red awning, 2022-04-26"
+   }
   }
  ],
  "roof": {
