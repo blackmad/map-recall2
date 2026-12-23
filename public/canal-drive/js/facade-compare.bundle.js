@@ -17598,6 +17598,8 @@ float cityContactShade() {
   ];
   var THIN_FADE_FROM_PX = 1;
   var THIN_FADE_TO_PX = 2;
+  var THIN_FADE_EXTRAS_FROM_PX = 0.5;
+  var THIN_FADE_EXTRAS_TO_PX = 1;
   var THIN_TRIM_DEPTH_BIAS = 4e-6;
   var f4 = (v) => Number.isInteger(v) ? v.toFixed(1) : String(v);
   var v32 = (rgb2) => `vec3(${rgb2.map((c2) => (c2 / 255).toFixed(4)).join(", ")})`;
@@ -17628,7 +17630,10 @@ ${THIN_OWNER_CLASSES.map((k) => `  if (c < ${f4(k.id + 0.5)}) return ${v32(k.rgb
 #ifdef CITY_THIN_FADE
 if (vThinM > 0.0) {
   float thinPx = vThinM * thinFocalPx / max(vFacDist, 0.01);
-  float thinCover = clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
+  bool thinExtra = vThinClass > ${f4(THIN_CLASS.frontage - 0.5)} && vThinClass < ${f4(THIN_CLASS.extrasOther + 0.5)};
+  float thinCover = thinExtra
+    ? clamp((thinPx - ${f4(THIN_FADE_EXTRAS_FROM_PX)}) / ${f4(THIN_FADE_EXTRAS_TO_PX - THIN_FADE_EXTRAS_FROM_PX)}, 0.0, 1.0)
+    : clamp((thinPx - ${f4(THIN_FADE_FROM_PX)}) / ${f4(THIN_FADE_TO_PX - THIN_FADE_FROM_PX)}, 0.0, 1.0);
   if (thinCover < 1.0 && fract(dot(floor(gl_FragCoord.xy), vec2(0.754877666, 0.569840296))) >= thinCover) discard;
 }
 #endif
@@ -20993,6 +20998,7 @@ ${HIGHLIGHT_GLSL}`
   var POSTWAR_COMPONENT_IDS = new Set(POSTWAR_COMPONENTS.map((c2) => c2.id));
 
   // src/canalRecall/facadeExtras.ts
+  var BAR = 0.04;
   function openBalconyStack(c2, s2, depth = 0.85) {
     if (!c2.layout.storeys || c2.recipe?.facadeAssembly && c2.assemblyOwner === false) return;
     const joint = c2.recipe?.facadeAssembly === "stacked-open-balcony";
@@ -21041,19 +21047,21 @@ ${HIGHLIGHT_GLSL}`
       const glass = Math.min(opening2.z0 + 8e-3, opening2.z1 - 0.04);
       if (glass > deck + 0.05) {
         const l = opening2.x - opening2.hw, right = opening2.x + opening2.hw, frame = c2.recipe?.frameHex ?? WHITE2;
-        s2.strip(c2.f, l + 0.015, right - 0.015, 0.012, deck + 0.035, glass, GLASS3, 6e-3);
-        s2.strip(c2.f, l - 0.015, l + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
-        s2.strip(c2.f, right - 0.015, right + 0.015, 0.018, deck + 0.025, glass, frame, 0.01);
-        if (divided) s2.strip(c2.f, opening2.x - 0.015, opening2.x + 0.015, 0.02, deck + 0.035, glass, frame, 0.01);
+        const flat = (from, to, out, z0, hex3) => s2.slope(c2.f, from, to, out, out, glass, z0, hex3);
+        const sides = c2.recipe?.frameHex ? BAR / 2 : 0;
+        flat(l + sides, right - sides, 0.012, deck + 0.035, GLASS3);
+        if (sides) for (const x of [l, right]) flat(x - sides, x + sides, 0.018, deck + 0.025, frame);
+        if (divided) flat(opening2.x - BAR / 2, opening2.x + BAR / 2, 0.02, deck + 0.035, frame);
       }
-      s2.strip(c2.f, a0, a1, depth - 0.02, rail3, rail3 + 0.04, railHex, 0.025);
+      s2.strip(c2.f, a0, a1, depth - 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
       for (let i = 0; i < 8; i++) {
-        const x = a0 + 0.035 + (a1 - a0 - 0.07) * i / 7;
-        s2.slope(c2.f, x - 0.01, x + 0.01, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
+        const x = a0 + BAR / 2 + (a1 - a0 - BAR) * i / 7;
+        s2.slope(c2.f, x - BAR / 2, x + BAR / 2, depth - 0.02, depth - 0.02, rail3 + 0.02, deck, railHex);
       }
       for (const [x, sign] of [[a0, -1], [a1, 1]]) {
         const side = { x0: c2.f.x0 + c2.f.ux * x, y0: c2.f.y0 + c2.f.uy * x, ux: c2.f.nx, uy: c2.f.ny, nx: c2.f.ux * sign, ny: c2.f.uy * sign, len: depth };
-        s2.strip(side, 0.02, depth - 0.02, 0.015, rail3, rail3 + 0.04, railHex, 0.025);
+        s2.strip(side, 0.02, depth - 0.02, 0.02, rail3 - 0.02, rail3 + 0.04, railHex, 0.04);
+        for (const t of [1 / 3, 2 / 3]) s2.slope(side, depth * t - BAR / 2, depth * t + BAR / 2, 0.02, 0.02, rail3 + 0.02, deck, railHex);
       }
       s2.commit();
     }
@@ -21503,6 +21511,7 @@ ${HIGHLIGHT_GLSL}`
       for (let z = 2; z < h; z += 2) s2.box(c2.f, 0, L, 0.3, 1, c2.base + z, c2.base + z + 0.05, "#c9a76a", true);
     } }
   ];
+  var LIFT_FROM_M = 14;
   var ROOF_COMPONENTS = [
     { id: "roof-terrace", styles: ["canal", "c19", "school", "postwar"], p: 0.18, build: (c2, s2, r) => {
       const { len, wid } = c2.rect, u = len * 0.25, v = wid * 0.25;
@@ -21517,6 +21526,7 @@ ${HIGHLIGHT_GLSL}`
       roofBox(c2, s2, -len * 0.3, len * 0.3, -wid * 0.12, -wid * 0.1, c2.z + 0.3, c2.z + 2.2, GLASS3);
     } },
     { id: "ac-units", styles: ["postwar", "modern", "tower", "school"], p: 0.35, build: (c2, s2) => {
+      if (c2.z < LIFT_FROM_M && !c2.notHome) return;
       for (let k = 0; k < 3; k++) {
         const u = (hash012(`${c2.id}:ac${k}`) - 0.5) * c2.rect.len * 0.7, v = (hash012(`${c2.id}:av${k}`) - 0.5) * c2.rect.wid * 0.7;
         roofBox(c2, s2, u - 0.5, u + 0.5, v - 0.4, v + 0.4, c2.z, c2.z + 0.9, "#c9cbcd");
@@ -21529,9 +21539,9 @@ ${HIGHLIGHT_GLSL}`
       }
     } },
     { id: "solar-panels", styles: ["c19", "school", "postwar", "modern"], p: 0.25, build: (c2, s2) => {
-      const { len, wid } = c2.rect;
-      for (let k = 0; k < Math.min(5, Math.floor(len / 2.2)); k++) {
-        const u = -len * 0.35 + k * 2.2;
+      const { len, wid } = c2.rect, n = Math.min(5, Math.floor((len - 0.5) / 2.2));
+      for (let k = 0; k < n; k++) {
+        const u = -(n * 2.2 - 0.5) / 2 + k * 2.2;
         roofBox(c2, s2, u, u + 1.7, -wid * 0.3, -wid * 0.3 + 1, c2.z + 0.2, c2.z + 0.45, "#2b3a55");
       }
     } },
@@ -21542,9 +21552,9 @@ ${HIGHLIGHT_GLSL}`
     { id: "roof-garden", styles: ["postwar", "modern", "school"], p: 0.15, build: (c2, s2) => {
       const { len, wid } = c2.rect;
       roofBox(c2, s2, -len * 0.35, len * 0.35, -wid * 0.35, wid * 0.35, c2.z, c2.z + 0.08, "#5f8a4a");
-      roofBox(c2, s2, -0.6, 0.6, -0.6, 0.6, c2.z + 0.08, c2.z + 1.4, GREEN);
     } },
     { id: "lift-housing", styles: ["postwar", "modern", "tower"], p: 0.4, build: (c2, s2) => {
+      if (c2.z < LIFT_FROM_M) return;
       const u = c2.rect.len * 0.2;
       roofBox(c2, s2, u - 1.2, u + 1.2, -1.2, 1.2, c2.z, c2.z + 2.4, "#a7a49c");
     } },
@@ -21554,7 +21564,8 @@ ${HIGHLIGHT_GLSL}`
         roofBox(c2, s2, u - 0.1, u + 0.1, -0.1 + k * 0.4, 0.1 + k * 0.4, c2.z, c2.z + 0.9, "#6a6d70");
       }
     } },
-    { id: "water-tank", styles: ["school", "postwar"], p: 0.06, build: (c2, s2) => {
+    // Never dice (p 0): a tank on legs is a New York roof. Register-stated only.
+    { id: "water-tank", styles: ["school", "postwar"], p: 0, build: (c2, s2) => {
       roofBox(c2, s2, -1.2, 1.2, -1.2, 1.2, c2.z + 1.6, c2.z + 3.6, "#7c6a58");
       for (const [u, v] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) roofBox(c2, s2, u - 0.06, u + 0.06, v - 0.06, v + 0.06, c2.z, c2.z + 1.6, IRON2);
     } }

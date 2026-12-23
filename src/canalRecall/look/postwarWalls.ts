@@ -1,8 +1,9 @@
 /**
- * The wall colour of housing built 1945-84, read by eye off street photos: one reading per complex (the neighbours built
+ * The wall colour of housing built since 1945, read by eye off street photos: one reading per complex (the neighbours built
  * in the same year to the same height), because an estate is one brick from end to end. 2026-12-22: on 118 photographed
  * fronts the game drew 43 grey ones where the photos show 5, and 8 yellow ones where they show 21; the pixel reader
- * behind modern-pand-walls.json takes brown brick in open shade for grey.
+ * behind modern-pand-walls.json takes brown brick in open shade for grey. 2026-12-23: the same for 1985 and later, where
+ * 13,579 homes drew a neutral grey out of that reader's samples; 71 of 847 read complexes are anthracite.
  *
  * `postwar-walls.json` is written by scripts/look/postwar-walls.ts: per colour code the register numbers of its
  * buildings (the digits after `0363`), sorted, each written as its distance from the one before, in base 36.
@@ -27,6 +28,8 @@ export const POSTWAR_WALLS = {
   g: { hex: '#857a6c', painted: false, what: 'grey-brown brick' },
   P: { hex: '#e4e2dc', painted: true, what: 'painted, rendered or white panel' },
   C: { hex: '#cfc6b2', painted: true, what: 'concrete or cream' },
+  K: { hex: '#54585c', painted: false, what: 'anthracite brick or cladding' },
+  T: { hex: '#94714f', painted: true, what: 'timber boards' },
 } as const;
 export type PostwarCode = keyof typeof POSTWAR_WALLS;
 export const isPostwarCode = (code: string): code is PostwarCode => Object.prototype.hasOwnProperty.call(POSTWAR_WALLS, code);

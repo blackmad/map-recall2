@@ -1,7 +1,8 @@
 /**
- * Wall colours of the 1945-84 housing complexes, from eye readings to src/canalRecall/look/postwar-walls.json.
+ * Wall colours of the housing complexes built since 1945, from eye readings to src/canalRecall/look/postwar-walls.json.
  *
- *   node --import tsx scripts/look/postwar-walls.ts --list=1000            the complexes to photograph, biggest first (one building each)
+ *   node --import tsx scripts/look/postwar-walls.ts --list=1000            the complexes to photograph, biggest first (one building each);
+ *                                                                          --from= and --to= keep to those building years
  *   node --import tsx scripts/look/postwar-walls.ts --readings=r.txt --sheets=artifacts/industrial-fronts/postwar-
  *                                                                          add readings of the photo sheets
  *   node --import tsx scripts/look/postwar-walls.ts --publish              spread the readings over their complexes
@@ -11,7 +12,7 @@
  * kept per photographed building in scripts/look/postwar-wall-readings.json, so a new building tile set only needs --publish.
  *
  * A complex nobody could read takes the wall of the nearest read complex within NEAR_M built within NEAR_YEARS: checked
- * against the readings themselves (2026-12-22) that is the right colour for 47 %, where a draw from the city's mix is for 23 %.
+ * against the readings themselves (2026-12-22, 1945-84) that is the right colour for 47 %, where a draw from the city's mix is for 23 %.
  */
 import fs from 'node:fs';
 import { packIds } from '../../src/canalRecall/look/packedIds.ts';
@@ -20,7 +21,8 @@ import { complexes, homes, middle, middleHome, type Home } from './complexes.ts'
 
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const READINGS = 'scripts/look/postwar-wall-readings.json', OUT = 'src/canalRecall/look/postwar-walls.json';
-const FIRST = 1945, LAST = 1984;
+/** The years to list; --publish always spreads the readings of all of them. */
+const FIRST = Number(arg('from') ?? 1945), LAST = Number(arg('to') ?? 2030);
 /** Same year, this close and this alike in height: one complex. */
 const SAME = { m: 45, heightM: 2.5 };
 const NEAR_M = 300, NEAR_YEARS = 8;
@@ -45,7 +47,7 @@ if (arg('readings')) {
   console.log(`${Object.values(readings).filter(c => c !== '-').length} complexes read, ${Object.values(readings).filter(c => c === '-').length} without a visible wall`);
 }
 if (arg('list') || process.argv.includes('--publish')) {
-  const groups = complexes(homes(FIRST, LAST), SAME);
+  const groups = complexes(homes(arg('list') ? FIRST : 1945, arg('list') ? LAST : 2030), SAME);
   if (arg('list')) {
     const mass = (c: Home[]) => c.reduce((s, h) => s + h.height, 0);
     const unread = groups.filter(c => !c.some(h => readings[h.id])).sort((a, b) => mass(b) - mass(a)).slice(0, Number(arg('list')));

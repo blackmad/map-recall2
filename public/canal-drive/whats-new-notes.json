@@ -2,6 +2,82 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "Red cycle paths, grey squares, green grass",
+      "text": "The brighter light turned cycle paths salmon pink, squares almost white and grass lime green. They have their own colours back, everywhere in the city. Roads and houses keep the brighter light.",
+      "where": [
+        5.00378,
+        52.38159
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-path-colours-before.jpg",
+          "alt": "A cycle path along the dike in salmon pink between lime green grass",
+          "caption": "Uitdammerdijk — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.62,
+              0.15,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-path-colours-after.jpg",
+          "alt": "The same path in brick red between green grass",
+          "caption": "Uitdammerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-square-colours-before.jpg",
+          "alt": "A square paved in near white",
+          "caption": "’s-Gravesandeplein — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.62,
+              0.2,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-square-colours-after.jpg",
+          "alt": "The same square in light grey stone",
+          "caption": "’s-Gravesandeplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "New homes in their real colour",
+      "text": "More than 13,000 homes built since 2005 had a random grey wall, many almost black. We looked at street photos of 847 housing blocks built since 1985 and gave them the colour in the photo. Homes near them take the same colour, and only homes that really are dark grey still are.",
+      "where": [
+        4.93499,
+        52.34614
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-new-homes-brick-before.jpg",
+          "alt": "A block of flats with a nearly black wall",
+          "caption": "Saltetstraat — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.1,
+              0.25,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-new-homes-brick-after.jpg",
+          "alt": "The same block in grey-brown brick",
+          "caption": "Saltetstraat — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Buildings at their real height",
       "text": "Almost 600 buildings and parts of buildings had no known height and were all drawn three floors high, and 123 offices and labs were too low. They now have a measured height: the Parnassustoren is 57 metres tall again, and the odd coloured towers beside low houses are gone. Bay windows also have the brick of their own house.",

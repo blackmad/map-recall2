@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Ground tones and new homes under the Bright light (2026-12-23, random ride 11)
+
+- **Why:** riding the city on the new light showed salmon cycle paths (Uitdammerdijk), a nearly white square ('s-Gravesandeplein), lime grass, and a
+  brown block drawn nearly black (Saltetstraat).
+- **Ground:** `FLAT_GROUND_GAIN` undoes the light rig so that level ground draws its palette colour, but the Bright tone curve (exposure 1.35) came after
+  it and nothing undid that. `groundLight.ts litTone` / `litGain` solve for the tone that draws the palette colour, for every pale or coloured layer, near
+  and far. Asphalt, clinker, paint, rails and water keep the lift: on the aerial photo sunlit asphalt has luma 156 to 175 and clinker about 150, and the road look
+  David picked is under both. `scripts/own-ground/measure-surface-tones.ts` measures those numbers at random places in a minute.
+- **New homes:** a home from 2005 on without a reading drew one of the measured walls of its area at random, and the pixel reader behind them takes brown
+  brick in shade for grey: 13,579 homes drew a neutral grey, 7,918 of them dark. 847 complexes from 1985 on were read by eye (71 are anthracite, 9 timber), in the
+  table of the 1945-84 ones (`look/postwarWalls.ts`, new codes K and T). A blind second look at 80 gave the same code for 50 and nearly always a neighbouring
+  brick tone for the rest. An unread complex takes the nearest read one within 300 m: right for 33 %, where a draw from the mix is for 15 %.
+  A home still without a colour no longer draws a neutral grey (`contemporaryFamily.ts`).
+- **Checks:** `ownGround/groundTone.test.ts` (every layer draws its own colour under every light) and a test in `look/postwarFinish.test.ts` (no grey draw).
+- **Needs a world recompile** for the houses; the ground is right at once.
+
 ## Buildings that were all 9 m high (random ride 10, 2026-12-22)
 
 `ride:random -- --seed 743`, 12 pictures looked at.
