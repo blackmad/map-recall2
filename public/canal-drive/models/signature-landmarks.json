@@ -142087,9 +142087,8 @@
       "bagYear": 1550,
       "materialOverrides": {
         "brick": "#5e4536",
-        "copper": "#9db3bf",
-        "green": "#73868f",
-        "greyBrick": "#5d6c75",
+        "green": "#79858a",
+        "greyBrick": "#3b4144",
         "sandstone": "#f3ecd6",
         "frame": "#1d201f",
         "glass": "#1d1f20",
@@ -142098,7 +142097,9 @@
         "red": "#c8312b",
         "gold": "#f1ead2",
         "slate": "#4a4846",
-        "dark": "#26292c"
+        "dark": "#26292c",
+        "pink": "#98a3a6",
+        "ochre": "#a8854a"
       },
       "attribution": {
         "title": "In 't Aepjen, Zeedijk 1, Amsterdam",
@@ -142170,14 +142171,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -5.350444316864014,
-          -9.536743306171047e-08,
+          -5.131565570831299,
+          -0.30000001192092896,
           -6.2829999923706055
         ],
         "max": [
           5.295000076293945,
           15.947999954223633,
-          3.9341063499450684
+          3.7198970317840576
         ]
       },
       "placement": {
@@ -142185,31 +142186,31 @@
           4.90013807,
           52.37629298
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.30000001192092896,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 10.645444393157959,
-        "heightMetres": 15.948000049591066,
-        "depthMetres": 10.217106342315674,
-        "depthCoverage": 1.1105550372082256
+        "widthMetres": 10.426565647125244,
+        "heightMetres": 16.24799996614456,
+        "depthMetres": 10.002897024154663,
+        "depthCoverage": 1.087271415668985
       },
-      "triangles": 6060,
-      "bytes": 83468,
+      "triangles": 10926,
+      "bytes": 139608,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "40ec7263a0004ec3",
+        "sourceHash": "4ee7b7c9a282efed",
         "buildVersion": 2,
-        "bytes": 45972,
-        "triangles": 1800
+        "bytes": 65144,
+        "triangles": 2885
       },
       "lod2": {
-        "sourceHash": "40ec7263a0004ec3",
+        "sourceHash": "4ee7b7c9a282efed",
         "buildVersion": 6,
-        "bytes": 6800,
-        "triangles": 119
+        "bytes": 10064,
+        "triangles": 239
       }
     },
     "sluyswacht": {

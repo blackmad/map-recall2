@@ -7682,15 +7682,15 @@
   }
  },
  "in-t-aepjen": {
-  "sourceHash": "40ec7263a0004ec3",
+  "sourceHash": "4ee7b7c9a282efed",
   "buildVersion": 2,
-  "bytes": 45972,
-  "triangles": 1800,
+  "bytes": 65144,
+  "triangles": 2885,
   "lod2": {
-   "sourceHash": "40ec7263a0004ec3",
+   "sourceHash": "4ee7b7c9a282efed",
    "buildVersion": 6,
-   "bytes": 6800,
-   "triangles": 119
+   "bytes": 10064,
+   "triangles": 239
   }
  },
  "sluyswacht": {

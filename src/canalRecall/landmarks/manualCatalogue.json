@@ -98864,9 +98864,10 @@
     "bagYear": 1550,
     "materialOverrides": {
       "brick": "#5e4536",
-      "copper": "#9db3bf",
-      "green": "#73868f",
-      "greyBrick": "#5d6c75",
+      "pink": "#98a3a6",
+      "ochre": "#a8854a",
+      "green": "#79858a",
+      "greyBrick": "#3b4144",
       "sandstone": "#f3ecd6",
       "frame": "#1d201f",
       "glass": "#1d1f20",
