@@ -1,0 +1,30 @@
+{
+ "id": "haarlemmerdijk-1",
+ "countedBy": "builder, 2026-12-23, from Gemeente Amsterdam panoramas b_20241211_1256_Track12_Sphere_00661 and neighbours; not a blind count",
+ "facades": [
+  {
+   "name": "Haarlemmerdijk, three windows right of the middle, three floors",
+   "bearing": 43,
+   "photo": "b_20241211_1256_Track12_Sphere_00661 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    5.1,
+    14
+   ],
+   "rows": [
+    3,
+    3,
+    3
+   ],
+   "columns": 3,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "Three two-light windows a floor between the second and third stack of window doors.",
+   "alongM": [
+    17,
+    23
+   ]
+  }
+ ]
+}

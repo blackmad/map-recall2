@@ -1,0 +1,93 @@
+{
+ "id": "overtoom-120",
+ "countedBy": "builder, 2026-12-22, from Gemeente Amsterdam panoramas recording_2025-07-31_07-49-05_00018 to 23 (2025-07-31) and TMX7316010203-001039_pano_0002_002298 (2019-01-07); not a blind count",
+ "facades": [
+  {
+   "name": "Overtoom, second and third floor between the towers",
+   "bearing": 159,
+   "photo": "recording_2025-07-31_07-49-05_00020 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    7.5,
+    12.85
+   ],
+   "rows": [
+    6,
+    6
+   ],
+   "columns": 6,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-07-31_07-49-05_00018 to 23 and TMX7316010203-001039_pano_0002_002298",
+     "openings": [
+      {
+       "kind": "sash window",
+       "w": 2.04
+      },
+      {
+       "kind": "sash window",
+       "w": 2.04
+      },
+      {
+       "kind": "sash window",
+       "w": 3.06
+      },
+      {
+       "kind": "sash window",
+       "w": 3.06
+      },
+      {
+       "kind": "sash window",
+       "w": 2.04
+      },
+      {
+       "kind": "sash window",
+       "w": 2.04
+      }
+     ]
+    },
+    {
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-07-31_07-49-05_00018 to 23 and TMX7316010203-001039_pano_0002_002298",
+     "openings": [
+      {
+       "kind": "sash window",
+       "w": 2.04
+      },
+      {
+       "kind": "sash window",
+       "w": 2.04
+      },
+      {
+       "kind": "sash window",
+       "w": 3.06
+      },
+      {
+       "kind": "sash window",
+       "w": 3.06
+      },
+      {
+       "kind": "sash window",
+       "w": 2.04
+      },
+      {
+       "kind": "sash window",
+       "w": 2.04
+      }
+     ]
+    }
+   ],
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "Between the towers only.",
+   "alongM": [
+    10,
+    31.5
+   ]
+  }
+ ]
+}

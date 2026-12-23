@@ -10,7 +10,7 @@ import { KIT_DEPTH_M, bayScope, collecting, recordSlot, roomKitAll, roomKitOn, t
 type Frame = { x0: number; y0: number; ux: number; uy: number; nx: number; ny: number };
 const STAND_INS = ['shoes', 'sports', 'candy', 'cafe'] as const;
 
-const keyOf = (input: RetailFrontInput): string => (input.shopWord ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const keyOf = (input: RetailFrontInput): string => (input.shopWord ?? input.chain?.shop ?? input.chain?.word ?? input.word ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const tradeOf = (input: RetailFrontInput, key: string): Kind | null => CHAIN_ROOMS[key || input.template]?.kind ?? tradeOfArchetype(archetypeFor(input.template, key)) ?? (roomKitAll() ? STAND_INS[input.seed.charCodeAt(input.seed.length - 1) % 4] : null);
 /** An aisle shorter than this shows its back wall right behind the door. */
 const MIN_AISLE_M = 1.2;

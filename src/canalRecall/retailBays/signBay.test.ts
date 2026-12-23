@@ -100,3 +100,9 @@ test('one store behind several signed bays has one door on each street, and none
   const store = withBays(() => bayFronts([bay(1, 8, 0), side(1, 5), side(6, 10, each), side(11, 15, each)], { template: 'hema', at: ll(4, 0), word: 'HEMA' }, origin));
   assert.deepEqual(store.map(p => [p.front.word, !!p.front.noDoor || !!p.front.bayWindow]), [['HEMA', false], [undefined, true], ['HEMA', false], ['HEMA', true]]);
 });
+
+test('a unit\'s word and door go on the bay that may have a door, not on a wider window (Decathlon, Bilderdijkstraat 49)', () => {
+  const f = { template: 'etos', at: ll(40, 0), word: 'ETOS', units: [{ template: 'clothes', word: 'DECATHLON', chain: { fascia: '#fff', letters: '#000', word: 'Decathlon' }, s: [...ll(0, 0), ...ll(20, 0)] }] };
+  const p = withBays(() => bayFronts([bay(0, 5, 0, { door: false }), bay(6, 10, 0), bay(11, 16.5, 0, { door: false })], f as never, origin)).map(q => [q.front.word, !!q.front.noDoor, (q.front.chain as { shop?: string }).shop]);
+  assert.deepEqual(p, [[undefined, true, 'Decathlon'], ['DECATHLON', false, undefined], [undefined, true, 'Decathlon']]);
+});

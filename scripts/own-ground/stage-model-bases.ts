@@ -2,10 +2,11 @@
 // box set on the lowest ground within 3 m of its centre, often a courtyard; along a street that climbs 1.3 m its doors drown.
 // Per model inside the A10 ring this samples the ground 0.75 m outside its walls every 2 m. Where over BURIED_SHARE of them
 // stand over 0.3 m above its floor, it fits a lift, and for a row of houses a slope along the street, and keeps it only where
-// that clears the walls without leaving others hanging. Every other model stays where it is.
+// that clears the walls without leaving others hanging. A model whose spec names the pavement it was measured from (`zeroAt`)
+// stands exactly there. Every other model stays where it is.
 //   npm run stage:model-bases            writes src/canalRecall/ownGround/modelBases.json, prints the distribution before and after
 //   npm run check:model-bases            exits 1 when the file is stale or a named model stands in the ground
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { modelFootprint, outsidePoints, type Placed } from './modelOutline.ts';
@@ -25,6 +26,8 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'rembrandtmonument': { lift: -0.12, gx: 0, gy: 0 }, 'slavernijmonument': { lift: -0.15, gx: 0, gy: 0 }, 'spanjemonument': { lift: -0.18, gx: 0, gy: 0 }, 'walraven-van-hall': { lift: -0.2, gx: 0, gy: 0 },
   'rijksmuseum': { lift: -1.3, gx: 0, gy: 0 }, 'de-schreeuw-oosterpark': { lift: 0.12, gx: 0, gy: 0 },
 };
+/** A hand-built model on a slope says where its y = 0 is (`zeroAt` in its spec: a point on the pavement it was measured from). */
+const zeroAt = (id: string): V | undefined => { const p = `scripts/landmarks/${id}-spec.json`; return existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as { zeroAt?: V }).zeroAt : undefined; };
 const NAMED = [
   { id: 'vdmey-hoofdweg-noord', note: 'e383d4e5 Hoofdweg 449-493: doors and windows half under the pavement' },
   { id: 'roodenburgh-surinamestraat', note: 'anchor 58 m from centroid; 100 % of walls under ground without wall-rise check' },
@@ -41,7 +44,7 @@ await store.init();
 const ring = a10Ring(), specs = (JSON.parse(readFileSync('src/canalRecall/landmarks/manualCatalogue.json', 'utf8')) as Spec[]).filter(s => !s.chunkPands);
 /** Bridges stand on their banks over the water, not on the ground beside them. */
 const NOT_GROUNDED = new Set(['blauwbrug', 'magere-brug', 'dorus-theus-brug']);
-interface Group { anchor: V; pands: number; len: number; b0: number; pts: [number, number, number][] }
+interface Group { anchor: V; pands: number; len: number; b0: number; pts: [number, number, number][]; stated?: number }
 const groups = new Map<string, Group>(); let bare = 0, traced = 0;
 /** Statues and other small monuments: a model without a building outline, at most this long, has a foot instead of walls. */
 const MONUMENT_MAX_M = 6, monuments = new Map<string, number>();
@@ -82,7 +85,8 @@ for (const s of specs) {
   if (fp) traced++;
   // By id: the two halves of the Hoofdweg block share one anchor. Use the longer footprint axis so east-west rows qualify.
   // One traced on its own outline is a landmark, not a row: it is lifted level, its cornice never follows the street.
-  groups.set(s.id, { anchor, pands: fp ? 1 : s.suppressOsmIds?.length ?? 1, len: Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0), b0, pts });
+  const zero = zeroAt(s.id), stated = zero && +(store.surface.ground(...toLocal(...zero)) - b0).toFixed(2);
+  groups.set(s.id, { stated, anchor, pands: fp ? 1 : s.suppressOsmIds?.length ?? 1, len: Math.max(s.footprint.lengthMetres, s.footprint.widthMetres ?? 0), b0, pts });
 }
 /** Share of the walls the ground stands over DEEP_M above the floor (buried), and as far under it (hanging). */
 const shares = (over: number[]): [number, number] => [over.filter(v => v > DEEP_M).length / over.length, over.filter(v => v < -DEEP_M).length / over.length];
@@ -119,7 +123,10 @@ const out: Record<string, { lift: number; gx: number; gy: number }> = {}, rest: 
 for (const [key, g] of [...groups].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
   const now = g.pts.map(p => p[2] - g.b0), [b, h] = shares(now); before.push(...now);
   let use = now;
-  if (b > BURIED_SHARE) {
+  if (g.stated !== undefined) {
+    out[key] = { lift: g.stated, gx: 0, gy: 0 };
+    use = g.pts.map(p => p[2] - g.b0 - g.stated!);
+  } else if (b > BURIED_SHARE) {
     sunk++;
     const hang = Math.max(HANG_SHARE, h), f = fit(g, hang);
     // Check rise across the walls, not only at the anchor: a multi-pand row's anchor can sit 50+ m from its centroid.

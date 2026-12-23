@@ -1,5 +1,5 @@
 {
-  "toolchain": "231eaae6dcbcb6a9f9fde3fd65161eebd71f50b21e5d1212c0936527f186e0c7",
+  "toolchain": "d342715c3b6e5f2d3fa09800c2713a944c53f0bf5971e63e9bc9375286f760c3",
   "models": {
     "abn-amro-hoofdkantoor": "45b3feae1ea8ef02e29c0fc98f379d434b5cde34b0cc79c09324d0ed4701eab5",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -1109,6 +1109,30 @@
     "oudezijds-voorburgwal-181": "644bbbd4fcf927e8ba169c18e4c71714825dc0c1b978a83aa4ed0c4973e290de",
     "prins-hendrikkade-153-156": "8d8bf9560e16d0ac4d12409a25740c6c75b4c6c1f26b32fbc20b87f37577cee2",
     "rapenburg-1-19": "8cb32742c69d7d3c1c1c792bfd3263c1cd9bc89621474d140afc7693723d4ff9",
-    "rapenburg-21-39": "7e9ce921a0c5f6aabc2107bcc783de693a4033618c66badd7a421cbefb0deca0"
+    "rapenburg-21-39": "7e9ce921a0c5f6aabc2107bcc783de693a4033618c66badd7a421cbefb0deca0",
+    "bilderdijkstraat-37": "e7959ea946e043a760f743e4774e8e366cfd515ca9fe805bf8ce280a54fd4e15",
+    "bilderdijkstraat-91": "d8d860c4426b327d43dc070dd2cc0879addb37c08e53f769472a5cab3ecc259d",
+    "bos-en-lommerplein-1": "8d0756f30f2ba960d8a9fd84db0baf22e16c010e7abf6e20fee5f0021765f89e",
+    "draaierweg-9": "a1b8eb7e7780a8de8c89e2c6a58c1b22d1a2b5f624a1dcb40652af9f04d09f78",
+    "funenpark-427": "069920caa70b1d79dda46ee3d10178e40ce257d130a052ece8a998a37e4ce863",
+    "gerrit-van-der-veenstraat-57": "4c2f56bd9b6e4ca17291e879a69e3d776898b2bbafc6ef515db5948f23c7a81f",
+    "haarlemmerdijk-1": "f768685a7886c1e857dcd87e8015f7084be8ffb6fd2ba3b297a580e84f3d0193",
+    "haarlemmerstraat-165": "04f21febd484d0794b909647b6f3713870d66955398289f679ce970b7c7dec3f",
+    "hugo-de-groot-68": "693cb09b962c4101fd5ca94f6655b9484c975dadfa3ddc9f53adb55a73ac2143",
+    "molukkenstraat-190": "d41f393e820c249b83d9c8f11ec4d7b07a50ed968e02b59d8adcf9b69c4149a5",
+    "nobelweg-27": "0d96d40eafd299cd3ea9226624bc066bdb0db1b6a986f0aff4fcf0b3733ba09f",
+    "overtoom-120": "e05aa404566921c74d1df6e365d9a40672206bf53459dce063f6e1c383b2517e",
+    "overtoom-2": "f84f5a53189c8280a212e994161edc76b13f8d6d4aab71b1b1d4c4cd26469623",
+    "sarphatistraat-141": "eb1ceadc7f3064926d85ec9e1ea2587d579edd31cef9f88f005761ae8c432b6a",
+    "soerabajastraat-4": "1196a10d74c6b7dc0e266d0455e823da412ec9969e05defe566490587d6ad316",
+    "spaarndammerdijk-3": "0b4088525b534f167ef36f238e546279a71c761b98d54e5372b261d219416ef5",
+    "tweede-nassaustraat-23": "9e5a528a9ed59364873113e5e1668a05be99057ca849ae5a77979742c65e85be",
+    "van-bleiswijkstraat-10": "6f1d602ce64975d71dd6b3207e9335e512dcd7b65443a041b2fb389735e5fa0f",
+    "waterlooplein-131": "52f818b6da61efe8e0b143de67468896267759a5e0bf035146ef5b05a9baca8d",
+    "weteringschans-113": "f98cd452a8f4d2ffc302f982ab8882ccf067abe3aea9edfb286023072979feb2",
+    "weteringschans-165": "32a71fafe2b1f39945f85cc74b16751f84143f69e51fbb8c44fc82904bf26482",
+    "willem-de-zwijgerlaan-17": "57d58650b162d00cd0596dbc8da31ea77222dd89e29865e7eb97cd89e9e5833d",
+    "wolvenstraat-32": "980be5b2eb3feb9a2d4aaafa69475a0ac484f8ffb6abfc185648f260d2f09584",
+    "zeeburgerpad-94": "ae3549aefec598adc2da7cf91554d5e51c0afd790c4350f88e5532b003ac6655"
   }
 }

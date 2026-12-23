@@ -1,5 +1,185 @@
 # Canal Recall — what is built
 
+## Two Lidl blocks: Soerabajastraat 4 and Nobelweg 27 (2026-12-23)
+
+- **Soerabajastraat 4** (0363100012108575, 1984, `soerabajastraat-4-builder.ts`): `sweep()` carries a closed section along a path with mitred corners, so
+  the white gallery turns the street corners in a curve; `stretch()` cuts its parapet at the gaps. The gallery stands 1.45 m before the BAG outline,
+  measured from two rows of panoramas at 7.7 and 14 m.
+- **Nobelweg 27** (0363100012075250, 1961, `nobelweg-27-builder.ts`): one drawing (`end()`) for both glazed stairs, mirrored. A glass porch that fills its
+  wall fails the openings gate, so it is two windows with a brick pier between them.
+- `lidl-signs.ts` holds the mark and the prints of fruit for both. A logo's `ink` in `chain-logo-outlines.ts` now also gets the place in the picture,
+  because the blue letters and the blue board are one colour.
+- Inferred: windows behind the plane trees on the Insulindeweg, the court of the Soerabajastraat, the place of doors on the galleries of the Nobelweg.
+- **One room behind 17 m of brick.** On Nobelweg 27 the two groups of windows stand 17.4 m apart, more than the 8 m within
+  which bays of one shop shared a room. `BAY_MERGE_GAP_M` is 18 now; no other shop in the city has such a gap (census).
+
+## Three big boxes: JYSK and Sanidirect, and two Praxis stores (2026-12-23)
+
+- **Van Bleiswijkstraat 10** (0363100012110408, `van-bleiswijkstraat-10-builder.ts`): JYSK took the shop over from Leen Bakker after the last street
+  photo, so its boards are inferred and hang where the old ones hung. `screens()` draws open parking decks behind printed glass. The register's year,
+  1913, does not fit this car park.
+- **Molukkenstraat 190** (0363100012148668, 1992): `fins()`. 3DBAG's ground there is the bank behind the hall, 1.3 m under the path; y = 0 is the path.
+- **Draaierweg 9** (0363100012124847, 1986): `ribs()` draws upright or lying profiled steel and cuts it round the openings. The photos of September
+  2025 still show the old red name on yellow there; the Molukkenstraat has the new yellow one on grey.
+- Ordinary models of Van Bleiswijkstraat 10 and Het Funen are off through `SHADOWED_BY_LANDMARK`.
+- Inferred: the sides no street shows, the windows behind the pallets on the Draaierweg.
+
+## Five more shop buildings: Het Funen, the brewery depot, Haarlemmerdijk 1, Carl Denig, Jumbo (2026-12-23)
+
+- **Het Funen** (0363100012184743, 2002, 350 addresses, `funenpark-427-builder.ts`, just under 40,000 triangles): the building that riders pass most of all
+  without a model of its own. 240 m of shutters over shopfronts on the Cruquiuskade, 305 m of glass teeth in a bend along the railway: `teeth()` walks the
+  bend by distance and shares its corner points, so no tooth leaves a slit. The shutters slide; their places are only typical.
+  The park side was first drawn plain and `check:blank-walls` caught it: panoramas from inside the Funenpark (7 September 2020) show brick with dark
+  bands, tall windows, open galleries and a glazed bridge over the way through, all drawn now. Its brick override is greyer than the photo reading, because
+  the Bright sun warms it.
+- **Bilderdijkstraat 87-97 / Da Costakade 106-110** (0363100012233514, 1900, `bilderdijkstraat-91-builder.ts`): Coolblue and Cane & Grain in the depot of
+  the Zuidhollandsche Bierbrouwerij, its name lettered over the gate. A 2.8 m strip of the cream neighbour belongs to the pand in the register, so it is
+  drawn. Coolblue sells appliances: its fix names the template `appliance`, because `refine` only changes the main window.
+- **Haarlemmerdijk 1** (0363100012165204, 1967): Albert Heijn and Kaasland. An older ordinary model stood in the same place and both were drawn.
+  `SHADOWED_BY_LANDMARK` now switches it off, and that of Het Funen; look there first when a new landmark shows blurred windows over its own.
+- **Weteringschans 113** (0363100012177023, 1867): Carl Denig. The scaffold of July 2025 is left out. The water side (white arched
+  boarding, five-window annex, glazed veranda) follows older photos.
+- **Wolvenstraat 32** (0363100012169023, 1956): Jumbo.
+- Known from the panoramas only, not from a current listing: The Nail Spot, Cane & Grain, Kaasland.
+- Plain walls of 40 m2 and more on these 24 models: 29 are really blank, each with its panorama id in `blank-walls-confirmed.json`.
+- Inferred: the court sides no panorama shows; on Het Funen the exact place of each park window (the rhythm is right) and windows over lower roofs;
+  the depth of Carl Denig's veranda; the roofs behind the first slope.
+
+## Gerrit van der Veenstraat 57: the shop block of the Beethovenstraat (2026-12-23)
+
+- **One BAG pand on three streets**: 0363100012098993 (1996), 48 by 44 m: Albert Heijn on the Gerrit van der Veenstraat and five shops on the
+  Beethovenstraat. `gerrit-van-der-veenstraat-57-builder.ts`, about 25,000 triangles.
+- **A bay is a stack of layers**: `layers()` draws brick strips and yellow window floors as faces that meet edge to edge, so nothing lies on top of
+  anything else; the same stack makes the flat bays, their sides and the round oriel.
+- **Etos' windows on the south side are filmed over** on the photos, so they are the building's own, not a second live room.
+- Inferred: the courtyard side, the middle of the roof floors behind their terraces. Pearle's eye mark is left out.
+
+## Bos en Lommerplein 1: Dirk van den Broek with the round corner (2026-12-23)
+
+- **One BAG pand**: 0363100012095582 (1940): four floors of flats on the Bos en Lommerweg with sunk balconies, and a low hall behind them that turns
+  the south-west corner in a curve. `bos-en-lommerplein-1-builder.ts`, about 18,000 triangles.
+- **The street falls 0.6 m** along the front: y = 0 is the pavement at the shop's doors and the walls go on to -0.95 (`belowGroundMetres` in the spec).
+- **One tenant**: the shop list had "Blaauwe Hoofd" here as well; no photo of this building shows it, so it went.
+- Its many narrow windows are filmed over from inside, as on the photos; only the glass doors on the square are a live shop.
+- Inferred: a few top windows behind a tree.
+
+## Willem de Zwijgerlaan 17: café Treffers and the Himalaya supermarket (2026-12-23)
+
+- **One BAG pand, three fronts**: 0363100012104696 (1926): a purple front with a round oriel, the yellow corner house, and 30 m on the Admiraal de
+  Ruijterweg. `willem-de-zwijgerlaan-17-builder.ts`, about 11,000 triangles.
+- **How far a wall stands behind the outline** can be solved from two rows of panoramas at different distances (here 9.4 and 16 m): the same edge
+  measured on both gives the setback and the true height. The purple front is 1.1 m back; 3DBAG draws a slanted line there.
+- `eave-kit.ts`: a deep eave along a line of walls, one closed body.
+- A window that fills nearly all of its wall is not seen as standing in a wall by the openings gate; the corner bay is brick with windows, as built.
+- Inferred: the courtyard, two small top windows behind a tree.
+
+## Bilderdijkstraat 37: twelve old houses over three chains (2026-12-23)
+
+- **One BAG pand, twelve houses of 1902**: 0363100012236605, corner of De Clercqstraat. `bilderdijkstraat-37-builder.ts` lists each house as data
+  (windows, balcony axis, gable or dormer, how far its floors lie below the others) over one grey fascia. About 21,000 triangles.
+- **Decathlon instead of Casa** at number 49, by Decathlon's own store page; the photos of July 2025 still show Casa, closed. Its sign is inferred.
+- **A chain's other windows lost its trade**: the bays without the sign had the chain's word blanked, and the room is chosen by that word, so a sports
+  shop showed dresses. `blankChain` keeps the word as `shop` for the room only. 82 chains depend on their word; 17 hand-made buildings had it.
+- **The sign and door go to a bay that may have a door** (`door: false` bays come last), not simply to the widest window.
+- `old-row-kit.ts` holds the boxes, iron balconies and arched windows shared with Overtoom 120.
+- Inferred: the courtyard side.
+
+## Overtoom 120: Hotel Abba over a supermarket, and two old houses (2026-12-23)
+
+- **One BAG pand, three buildings**: 0363100012089314 (BAG year 1927) holds the hotel, the old house on its left and a house on the street behind,
+  joined by the low supermarket hall. `overtoom-120-builder.ts` gives each its own front. About 10,000 triangles.
+- **How far a parapet stands before the wall** shows on flat photos too: at the seam between two panoramas a strip is lost (here one B of ABBA).
+  `lost = spacing * depth / (distance - depth)`, so 1.15 m.
+- Inferred: the courtyard sides. The bent shopfront at the right is drawn straight.
+
+## Tweede Nassaustraat 23: flats over an arcade, with a supermarket behind it (2026-12-22)
+
+- **The corner of the Tweede Nassaustraat and De Wittenstraat** (BAG 0363100012140258, 1987): `tweede-nassaustraat-23-builder.ts` has the arched stair
+  windows (green steel, yellow panels), the blue balconies on green posts, the white bay beside each side of the corner and the shared corner loggias.
+  About 14,000 triangles. Inferred: the courtyard and the set-back wall behind the roof terrace.
+- **An arcade's depth can be read from flat photos**: at the seam between two neighbouring panoramas everything on the back wall jumps by
+  `spacing * depth / (distance + depth)`. Here 1.05 m, so 2.6 m deep. Positions on the back wall are then enlarged about each camera's foot point.
+- One Dirk van den Broek draws behind six openings (the seventh, at the corner, is plain glass: two rooms would cross there); the front doors of the flats and the glued-over panels stay the building's own.
+
+## Overtoom 2: a round corner with three long balconies (2026-12-22)
+
+- **The corner of the Overtoom and the Nassaukade** (BAG 0363100012072136, 1940) drew as a plain block. `overtoom-2-builder.ts` follows the BAG's own arc:
+  four flat walls for the French doors, eight steps for the canopy, the balconies and the eave, so the ledges read round. Square bays in pairs, the
+  meander grilles of the stairs, a grey hipped roof. About 15,000 triangles. Inferred: the courtyard side.
+- **Tenants had changed**: the shop list still had Plantage and a restaurant; the panoramas of July 2025 letter Urban E-bikes and Sports World.
+- Parts before the wall look too big on a flattened photo (5 % at 0.6 m, 9 % at the eave); the sizes are corrected for that.
+
+## Spaarndammerdijk 3: flats behind brick fins over an Albert Heijn (2026-12-22)
+
+- **The corner block of 2005** (BAG 0363100012095236) drew as one red brick block over dark shopfronts. `spaarndammerdijk-3-builder.ts` stands each of
+  the 26 fins at its measured place (they close up towards the bend), with real galleries behind them, the open top row, the white bands, the round
+  ribbed walls of the ground floor and the two older houses that share the pand. About 14,000 triangles. Inferred: the courtyard side, the doors in
+  the galleries, how far the round walls stand back.
+- **A fin front has no wall to cut windows in**: fins are closed boxes before a wall 2.4 m back, so the galleries read at an angle too.
+- **Tenant**: Albert Heijn (store 1338, own page on the chain's site) in three openings; the shop list had the pand without a name.
+
+## Zeeburgerpad 94: a gym in a corrugated steel box (2026-12-22)
+
+- **The hall at the bridge** (BAG 0363100012145763, 1998) drew as a white block with 60 small windows. `zeeburgerpad-94-builder.ts` draws the silver
+  corrugated steel (`corrugate()`, ridges of 20 cm where the real sheet has about 8), two window strips over each other, the garage door, the hood
+  over the entrance and the water side as seen from a boat. About 8,000 triangles. Inferred: the west wall over the neighbour's roof.
+- **A flat roof as the measure on a sloping street.** The street climbs 1.4 m along the front, so every flattened stretch was hung from the roof;
+  the strips then agree on three sides within 10 cm.
+- **Tenant**: Amafitness Studios, new in the shop list (`shopNoteFixes.ts` big-stores-20261222e). Short words in `chain-logo-outlines.ts` lost the end of
+  their last letter; the canvas is wider now, which also completed the k of wework.
+
+## Tweede Hugo de Grootstraat 58-80: a curved block of 1933 (2026-12-22)
+
+- **The block with Kringloop West** (BAG 0363100012236745, 41 homes) drew as a flat brick block with small windows. `hugo-de-groot-68-builder.ts` draws
+  its slow curve in four sections that step down to the corner: brick bays, a chess-board frieze under a metre-deep white eave, stairs behind iron
+  grilles, the balcony over the west wing. About 17,000 triangles. Inferred: the courtyard side and the depth of the stairs.
+- **A curved front read flat.** Trees hide it in every summer panorama, so it was read from 7 January 2019, each nine metres of the BAG outline laid
+  flat on its own camera. The street falls 1.6 m; the storeys of neighbouring sections then agree with the roof steps in 3DBAG.
+- **Tenants** (`shopNoteFixes.ts` 9b7ffa89): Kringloop West in three windows, Koffie Bar Prut, Marktzicht on both sides of the corner. The round-the-corner
+  front lettered Kringloop West was the cafe's side window.
+
+## Waterlooplein 131: the flats over Ekoplaza and Kruidvat (2026-12-22)
+
+- **The 1966 block between the Waterlooplein and the Jodenbreestraat** (BAG 0363100012171991, 32 x 43 m) drew as a flat brick block.
+  `waterlooplein-131-builder.ts` draws its three street fronts from panoramas of 2020 to 2025: grey concrete frames full of white panels and glass, tall,
+  square, boxed and six-sided windows, the A-shaped hoists, the zigzag top floor, the studio over the Jodenbreestraat and the shops. About 21,000
+  triangles. Inferred: the yard, the top floor's windows, the depth of the porch and the loading bay.
+- **Two streets, two heights.** The Jodenbreestraat lies 1.5 m above the square, and a shop bay counted its sill from the model's zero, so Kruidvat would
+  have stood on a 1.5 m wall without a door. A bay can now say `pavementM`, the height of the pavement before it.
+- **Tenants** (`shopNoteFixes.ts` big-stores-20261222d): Ekoplaza, Screaming Beans on both sides of the corner, Kruidvat along the whole Jodenbreestraat.
+  A unit without a word is taken for the pand's own row, so Kruidvat first drew as a second Ekoplaza: write `@kruidvat`.
+
+## Sarphatistraat 131-141: long rounded windows over Albert Heijn (2026-12-22)
+
+- **The 2001 flats on the Sarphatistraat** (BAG 0363100012170471, 54.7 m) drew as a dark brick office block. `sarphatistraat-141-builder.ts` draws the
+  street front from panoramas of 2021 to 2025: seven panels of grey concrete, thirty-five long windows with half-round ends in dark rings, balconies
+  behind them, and the glass ground floor with StudiJob, the UvA and HvA job service, the bicycle store and Albert Heijn. 7,514 triangles.
+- **Tenants** (`shopNoteFixes.ts` big-stores-20261222c): the two job shops as lettered in June 2025, Albert Heijn from its own store page.
+- **Chain letters on a building:** a bay sign with loose letters draws a chain in plain capitals. `albert-heijn` in `chain-logo-outlines.ts` is its name as
+  solid letters, here and on Weteringschans 165.
+
+## Haarlemmerstraat 165: Ekoplaza on the corner (2026-12-22)
+
+- **The 1956 block on the corner of the Korte Prinsengracht** (BAG 0363100012169278) drew as a flat red brick block. `haarlemmerstraat-165-builder.ts`
+  draws it from panoramas of 2024 and 2025: white corner windows over the shopping street, the glazed stairs, five gables with balconies between them,
+  the arcade, the drive to the yard and the two old-style fronts at the south end. About 13,000 triangles. Inferred: depth of the arcade and drive, the yard side.
+- **The canal street falls 1.6 m.** A model on such a slope can now say where its zero is: `zeroAt` in its spec, a point on the pavement it was measured
+  from. `stage:model-bases` sets it on exactly that ground. The re-run also lifts two models added since it last ran: the Hugo de Vries laboratory (0.67 m)
+  and the Hamer en Bouwershofje (0.17 m), which stood in the ground.
+- **The arcade's posts** were first 0.66 m wide and unevenly spaced, and covered the shop names (David: "columns look weird"). Measured again on the flat
+  crops they are 0.44 m, under both ends of each gable's beam, with the balconies' higher underside between the beams. The names went where the photos have
+  them: Become Yoga on an upright sign on the last post (`stacked` words in `chain-logo-outlines.ts`), Snack Corner between two posts.
+- **Tenants:** Ekoplaza has six windows, its door under the stairs and two bays in the arcade; Become Yoga and Snack Corner follow. The part lettered
+  SHOP 30 is the flats' porch, so that name stays at no. 30 only.
+
+## Weteringschans 165: Albert Heijn and WeWork (2026-12-22)
+
+- **The white building on the Weteringcircuit** (BAG 0363100012168275, 1982, 51.7 x 18.6 m) drew as a generic glass office. `weteringschans-165-builder.ts`
+  draws it from panoramas of 2020 to 2025: white panels, twelve window bays with rounded corners on each bay's top row, the taller middle, the set-back
+  dark ground floor and the canal side with its curved glass bay. 7,310 triangles, 116 KB. Inferred: how far that bay stands out, and the closed east
+  end of the ground floor. Winter panoramas (bare trees) showed the top floor's back windows that the summer one hid.
+- **Tenants:** Albert Heijn and Printerette are live bays; WeWork is an office, so its letters belong to the building. "Nederlandse" was no shop.
+- `shopNoteFixesApply.ts` takes a chain template's row with an empty word, so a fix can move a supermarket's own point.
 ## Brouwersgracht 82–120, house by house (2026-12-23)
 
 - **Three models, 12 fronts and both sides of the Binnen Brouwersstraat** on `scripts/landmarks/quay-row-kit.ts`: `brouwersgracht-104-120` (the warehouse De
