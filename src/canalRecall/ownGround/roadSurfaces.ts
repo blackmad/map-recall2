@@ -37,7 +37,7 @@ import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_P
 import { clipToRings, cutUnderDecks, deckDecision, runsOutside, type CarryInput, type DeckDecision } from './deckCarry.js';
 import earcut from 'earcut';
 import { flatten } from './parks.js';
-import { ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
+import { litCycle, ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
 
 /** The trace source of a polygon by class (sourceTrace.ts; a red rijbaan section is 'fietsstraat'). */
 const BGT_SOURCE: Record<RoadClass, GroundSource> = { carriage: 'bgtCarriage', parking: 'bgtParking', foot: 'bgtFoot', pedestrian: 'bgtPedestrian', cycle: 'bgtCycle', driveway: 'bgtDriveway', island: 'bgtIsland', berm: 'bgtBerm', verge: 'bgtVerge', square: 'bgtSquare' };
@@ -142,9 +142,11 @@ export function kerbShadowEnds(palette: GroundPalette = groundPalette(GROUND_LOO
   const rgb = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   const kerb = rgb(palette.street.kerb), over = (c: readonly number[]): Tint => [0, 1, 2].map(i => Math.min(1, c[i] / Math.max(1, kerb[i]))) as Tint;
   const t = roadLookTones(palette.street, look);
-  return { asphalt: over(t.asphalt), klinker: over(t.klinker), cycle: over(palette.street.cycle.base), gravel: over(palette.tones.gravel), paving: over(t.pavement) };
+  return { asphalt: over(t.asphalt), klinker: over(t.klinker), cycle: over(litCycle(palette.street.cycle.base)), gravel: over(palette.tones.gravel), paving: over(t.pavement) };
 }
 let KERB_SHADOW_ENDS = kerbShadowEnds();
+/** The ends in use and the kerb's own tone, for the paving looks (paving/applyLooks.ts KerbEnds). */
+export const kerbEndTones = () => ({ ends: KERB_SHADOW_ENDS as Partial<Record<string, readonly number[]>>, kerb: [1, 3, 5].map(i => parseInt(groundPalette(GROUND_LOOK_DEFAULT).street.kerb.slice(i, i + 2), 16)) });
 /** The worker's road look option (groundWorker init `roadLook`): the shadow ramps end in that option's tones. */
 export function setKerbShadowRoadLook(look: RoadLookId | null): void {
   KERB_SHADOW_ENDS = kerbShadowEnds(groundPalette(GROUND_LOOK_DEFAULT), look); KERB_SHADOW_TINT = kerbShadowTint(groundPalette(GROUND_LOOK_DEFAULT), look);

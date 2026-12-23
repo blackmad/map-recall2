@@ -1,5 +1,74 @@
 # Canal Recall — what is built
 
+## Cobbles, slabs and mixed paving (2026-12-22)
+
+- **What the register says.** `typePlus` says "stone" and `typePlus2` which, but the name says little about the look: "Natuursteenkei" was cobbles on 44 of 50
+  streets, "Hardsteen" on 28 of 47 (17 had tiles), "Betonplaten" are slabs of 2 m, "Gemengde bestrating" is brick of any colour. So 190 streets were read by
+  eye from the panoramas (`scripts/street-life/stone-streets.json`: register type, kind, streets); the rest takes the commonest kind, or for mixed paving the
+  photo's tone. `build-paving.ts --stone` samples the register, `--merge` lays 782 cobbled, 1,009 slab, 474 tiled and 2,279 mixed surfaces; unread
+  surfaces within 15 m of the same use borrow them.
+- **Two bonds more**, `sett` and `slab` (`settScan.ts`, `tileScan.ts` with a `Layout`), both computed at start, nothing to download. Cobbles are 12 cm
+  courses: a first version of 15 cm read as too big in the blind check, and slabs with strong joints as too light.
+- Blind review: 4 of 4 closer to the photo (Dam, Westermarkt, IJburg, Johan Cruijff Boulevard). It names what is left: IJburg's parking bays are redder
+  than on the photo, the Westermarkt's carriageway is pinker than its brick.
+- **Brick hue** (`brickTone` in `looks.ts`). The aerial's redness tells the ends apart (36 surfaces beside street photos: below 0.03 grey-brown, above 0.1 red)
+  and little in between. Two versions that coloured every surface by it lost blind checks on the Van Houweningenstraat and the Poeldijkstraat; with a dead band
+  round each use's median it is 3 closer, 1 equal, 0 worse. Parked cars grey the reading of a bay, so bays have their own scale. A surface in shade takes the
+  nearest of its kind within 60 m.
+- Checked and left alone: red cycle paths the aerial shows as grey. On 36 street photos the register's "Rood" was right; shade fools the aerial.
+
+## Cycle paths in their own paving, garden hedges, and plants on eight more streets (2026-12-22)
+
+- **Paving that never arrived.** 45 of 285 cells were read before surfaces had keys, so 23,675 of 170,316 looks were saved under no surface and those streets
+  (part of IJburg among them) kept the default brick. Read again; `--merge` now refuses such cells and `looks.test.ts` checks every installed look.
+- **Cycle paths.** `roadMesh` puts every cycle path in the red `cycle` layer whatever it is made of. `build-paving.ts --cycle` reads the register's material and
+  the aerial's redness ((r-g)/luma: the register's "Rood" has a median of 0.078, its "Grijs" 0.013) and `applyLooks.ts` moves a surface out of the red layer when
+  it is known to be something else. 1,529 surfaces are grey by the register, 819 by the photo alone (the register does not list them; only below 0.02), 2,331
+  are tiles, a few brick or concrete. Unknown stays red. The register's colour is right for asphalt cycle paths, not for tiles: a tile's shade is the photo's.
+- **The red itself** came out salmon pink under the Bright light. Only the lit ground is corrected (`litCycle` in `groundLook.ts`); the token stays, because the
+  unlit overview tiles are baked with it. Kerb shadows end in the tone of the surface below them, so they follow the look too (`kerbLooks`).
+- **Hedges** are read as stretches (`r-60~r24 hedge h=1.2 d=2.6`) from 180 degree pictures (`front-wide.ts`). The survey's pavement can be wider than it
+  looks on a photo, so the builder sets a hedge back until its whole depth is off the paving (`paved.ts`): 44 hedge pieces stood on it.
+- **Plants and benches** on the Schellingwouderdijk, Jan Haringstraat, Agatha Dekenstraat, Eerste Looiersdwarsstraat, Tweede Laurierdwarsstraat, Bloys van
+  Treslongstraat, Eerste Anjeliersdwarsstraat and Zanddwarsstraat; `front-greens-v1` now holds 925 things.
+- Blind review: 4 of 4 closer to the photo. It finds the leaves of hedges and big shrubs too coarse close by.
+
+## Park paths, painted parking lines, and plants on seven streets (2026-12-22)
+
+- **Park paths.** `roadMesh` (roadCells.ts) draws every footpath as tiles whatever the survey says. The paving extract now carries asphalt and gravel too
+  (`BONDS` 3 and 4), from the city's register, and from BGT where the register has nothing (Park Frankendael; `build-paving.ts --survey`). 8,341 surfaces
+  (118 ha) go to asphalt and 2,638 (69 ha) to gravel; inside named parks that is 68 ha in 101 of 144 parks. BGT also names the brick or tile of 4,510
+  pavements that used to borrow their neighbour's. And 550 road and bay surfaces drawn as brick are asphalt by the register: of eight looked up on
+  panoramas six show asphalt, one shows both, one does not show the road. The asphalt is still darker than the photo in Park Frankendael.
+- **Parking lines** (`bay-lines-v1`, 188 cells, 326 KB, `?bayLines=0` is the before). `scripts/street-life/build-bay-lines.ts` lays filters for four styles
+  (dashed, solid, dots, single marks) along every bay edge on the 8 cm aerial. They are strips in the paint layer; the shader leaves the gaps out, so there
+  is no extra draw call. 8,427 edges and 12,539 dividers are read; 2,900 and 8,960 more come from their neighbours within 60 m. Held out one by one, that
+  rule is right 98 % (edges) and 93 % (dividers). The first version copied a whole street's usual style and was right only 82 % on dividers; a blind
+  reviewer rejected it on the Bilderdijkkade, which lies in shade on the photo. 28,665 edges and 158,667 dividers cannot be told and stay without paint.
+- **Plants and benches:** 518 on the Nieuwendammerdijk, Haarlemmerdijk, Eerste Bloemdwarsstraat, Hazenstraat, Tweede Boomdwarsstraat, Eerste
+  Egelantiersdwarsstraat and Roemer Visscherstraat, read by eye from the panoramas. `front-sheet.ts` ranks streets by how often routes pass and makes photo
+  sheets with a bearing ruler (the panorama thumbnails are equal-angle, so bearings are linear across them); `front-notes.ts` turns the notes into readings.
+  New models: a climber that goes straight up the wall, the same in flower (only where roses were seen) and a hedge (not placed yet).
+
+## Paving by the city's register: every road, bay and pavement in its own brick or tile (2026-12-22)
+
+David: "the clinkers have different colors/textures at each point". The game drew one dark herringbone for every brick road and one pale brick for every
+pavement; six square metres in ten of the city's pavements are grey 30 cm tiles.
+
+- **Data.** Gemeente Amsterdam's paving register (`objectenopenbareruimte/verhardingen`, 210,000 polygons) says what lies where; its colour field is a default
+  and is not used. `scripts/street-life/build-paving.ts` gives each roads-v1 surface the material most of it lies in (134,255 surfaces) and reads its shade from
+  the sunlit points on the PDOK aerial at 25 cm (82,134 of them), at most 12 % off its kind. Concrete clinkers are made grey and red and the register does not
+  say which: the photo places each between the grey tiles and the baked brick of its own kilometre. **Guessed:** 18,436 surfaces the register leaves out (mostly
+  the private strip before the houses) take the nearest known surface of their use within 15 m. Extract `paving-v1`, 217 cells, 1.3 MB, one ~6 KB file a cell.
+- **Keyed by the surface, not its index** (`surfaceKey`, the bounding box to the metre): a rebuild of the road cells costs only the surfaces that changed.
+- **Drawing.** The ground worker writes the looks after a cell is built (`paving/applyLooks.ts`), so the ground's own passes and audits see the layers they
+  always saw. Vertex attribute `surfaceLook`: colour, how mixed the bricks are, and which way the pattern lies. Paving is laid to the street, not to the map:
+  courses run from kerb to wall. New layers `klinkerRun` (running bond, Poly Haven `brick_pavement_04`, 47 KB) and `pavingTile` (drawn, `look/tileScan.ts`).
+  Where the register says brick and the road cells still say asphalt, the brick is drawn (Van Houweningenstraat's carriageway).
+- **Kerbs.** The kerb stone lies in the pavement's plane and had no depth rank, so the pavement drew over it from some metres off in a saw-toothed end; nobody
+  saw it while both were pale. Now ranked over the pavement, in the weathered grey of the photos (`#b3b1aa`, was `#cfcac0`).
+- **Cost** in the Negen Straatjes: 262 draw calls against 249 on desktop, 348 against 320 on a phone, the same triangles and shader programs.
+- `?paving=0` is the before. Stone paving, mixed ornamental paving and gravel keep the plain look.
 ## A room behind a bent shop front (2026-12-22)
 
 - **"Why black?" (0e03d1c8, Our Closet, Haarlemmerdijk):** `roomDepthIn` took the second piece of the shop's own front, turned 10 degrees, for the back wall,

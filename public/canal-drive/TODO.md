@@ -17,8 +17,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Street life: one street first (Claude, lane street-realism)
 
-The pilot (Van Houweningenstraat, HISTORY 2026-12-22) has plants, benches and scooters. Left: clinkers that differ by road, bay and pavement (paving register by
-BGT id; the texture is the lively-light lane's), stone gutters and bay lines, and a panorama reader for what stands in front of the houses elsewhere.
+Eight streets have plants and benches read from photos (HISTORY 2026-12-22; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).
+Left: brick on IJburg and in the centre that is redder than on the photo, red cycle asphalt more worn, stone gutters, parking lines in streets the aerial shows in shade (two thirds of the edges, 85 % of the dividers), roads the register leaves out (the Polsbroekstraat may be asphalt), coarse leaves on hedges and big shrubs close by, and a panorama reader for what stands in front of the houses elsewhere.
 Parked cars are built but off: David said "don't put cars in the city yet" (2026-12-22). Before any later yes is carried out, time a frame with them on a real phone.
 
 ## Antigravity pickup, night of 2026-12-19 (read this first)
@@ -42,7 +42,6 @@ Rules for every packet:
 - Next scans: the pavement, then a second wall brick.
 - Frame time of the Bright light and the scans has not been measured on a real GPU.
 - Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
-- Van Houweningenstraat's carriageway is clinker in the 2024 panorama and asphalt in the game.
 
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
 State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,

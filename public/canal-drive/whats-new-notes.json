@@ -197,6 +197,321 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Cobbles where the city has cobbles",
+      "text": "The Dam, the Spui, the Westermarkt and nearly all of IJburg's streets are cobbled now, and squares like the Johan Cruijff Boulevard have their big concrete slabs. They were all drawn as plain brick or tiles. The city's register says where the stone lies; 190 of the streets were checked by eye on photos. Brick streets that are clearly red or clearly grey-brown on the aerial photo lean that way too.",
+      "where": [
+        4.892333,
+        52.373127
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cobbles-dam-before.jpg",
+          "alt": "The Dam before: smooth cream paving",
+          "caption": "Dam — Before",
+          "guard": {
+            "target": [
+              0,
+              0.47,
+              1,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-dam-after.jpg",
+          "alt": "The Dam paved with small grey cobbles",
+          "caption": "Dam — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-ijburg-before.jpg",
+          "alt": "A street on IJburg before: dark brown brick",
+          "caption": "Erich Salomonstraat, IJburg — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-ijburg-after.jpg",
+          "alt": "The same street with a cobbled roadway",
+          "caption": "Erich Salomonstraat, IJburg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-cruijff-boulevard-before.jpg",
+          "alt": "The Johan Cruijff Boulevard before: small cream bricks",
+          "caption": "Johan Cruijff Boulevard — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cobbles-cruijff-boulevard-after.jpg",
+          "alt": "The same square in large grey concrete slabs",
+          "caption": "Johan Cruijff Boulevard — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Cycle paths in their real paving",
+      "text": "Every cycle path was painted the same pink. Now some 2,300 stretches are grey asphalt and as many are laid in red tiles or brick, as they are on the street. Red asphalt is a deeper brick red. Where the city's register is silent, the colour comes from the aerial photo.",
+      "where": [
+        4.989335,
+        52.34815
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cycle-paths-diemerzeedijk-before.jpg",
+          "alt": "Diemerzeedijk before: a bright pink cycle path along the water",
+          "caption": "Diemerzeedijk — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.46,
+              0.65,
+              0.54
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cycle-paths-diemerzeedijk-after.jpg",
+          "alt": "The same path in grey asphalt",
+          "caption": "Diemerzeedijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-cycle-paths-vlugtlaan-before.jpg",
+          "alt": "Burgemeester De Vlugtlaan before: a smooth pink cycle path",
+          "caption": "Burgemeester De Vlugtlaan — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.45,
+              0.36,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cycle-paths-vlugtlaan-after.jpg",
+          "alt": "The same path laid in soft red tiles",
+          "caption": "Burgemeester De Vlugtlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Hedges and plants on eight more streets",
+      "text": "The Schellingwouderdijk has its garden hedges, and the Agatha Dekenstraat, the Jan Haringstraat, the Zanddwarsstraat and four more streets have the climbers, shrubs, pots and benches seen on the street photos. That is about 400 things more.",
+      "where": [
+        4.96172271,
+        52.38442743
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hedges-schellingwouderdijk-before.jpg",
+          "alt": "Schellingwouderdijk before: bare grass between the pavement and the houses",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.4,
+              0.64,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-hedges-schellingwouderdijk-after.jpg",
+          "alt": "The same gardens behind long green hedges",
+          "caption": "Schellingwouderdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-hedges-agatha-before.jpg",
+          "alt": "Agatha Dekenstraat before: a bare corner",
+          "caption": "Agatha Dekenstraat — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.32,
+              0.56,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-hedges-agatha-after.jpg",
+          "alt": "The same corner with a climbing plant and shrubs against the front",
+          "caption": "Agatha Dekenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Park paths in asphalt and gravel",
+      "text": "Paths in the parks were drawn as pale tiles. They now show what lies there: grey asphalt, with sandy gravel beside it where the city laid that. It changes paths in 101 parks. Some 550 stretches of road drawn as brick are asphalt now too.",
+      "where": [
+        4.8591,
+        52.3552
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-park-asphalt-vondelpark-before.jpg",
+          "alt": "Vondelpark before: a wide path of pale tiles under the trees",
+          "caption": "Vondelpark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-asphalt-vondelpark-after.jpg",
+          "alt": "The same path in dark asphalt with sandy strips along the trees",
+          "caption": "Vondelpark — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-frankendael-before.jpg",
+          "alt": "Park Frankendael before: a path of cream tiles",
+          "caption": "Park Frankendael — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-park-paths-frankendael-after.jpg",
+          "alt": "The same path in smooth grey asphalt",
+          "caption": "Park Frankendael — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Painted parking lines",
+      "text": "Parking bays now have their painted lines, dashed, dotted or solid as on the street, read from the aerial photo. Where cars or shade hide a street's lines and its neighbours do not tell, none are drawn.",
+      "where": [
+        4.98768,
+        52.299468
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bay-lines-wamelplein-before.jpg",
+          "alt": "Wamelplein before: a car park of bare brick",
+          "caption": "Wamelplein — Before",
+          "guard": {
+            "target": [
+              0.755,
+              0.775,
+              0.12,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bay-lines-wamelplein-after.jpg",
+          "alt": "The same car park with short white marks between the bays and a dashed line along the lane",
+          "caption": "Wamelplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bay-lines-polsbroekstraat-before.jpg",
+          "alt": "Polsbroekstraat before: parking bays without lines",
+          "caption": "Polsbroekstraat — Before",
+          "guard": {
+            "target": [
+              0.02,
+              0.81,
+              0.24,
+              0.06
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bay-lines-polsbroekstraat-after.jpg",
+          "alt": "The same bays with dashed white lines between them",
+          "caption": "Polsbroekstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Plants and benches on seven more streets",
+      "text": "The Nieuwendammerdijk, the Haarlemmerdijk, four streets in the Jordaan and the Roemer Visscherstraat now have the climbing plants, shrubs, pots and benches that stand there on the street photos, more than 500 of them.",
+      "where": [
+        4.883022,
+        52.378894
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-plants-boomdwarsstraat-before.jpg",
+          "alt": "Tweede Boomdwarsstraat before: a bare front",
+          "caption": "Tweede Boomdwarsstraat — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.1,
+              0.55,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-plants-boomdwarsstraat-after.jpg",
+          "alt": "The same front with a shrub and a climbing rose beside the door",
+          "caption": "Tweede Boomdwarsstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-plants-haarlemmerdijk-before.jpg",
+          "alt": "Haarlemmerdijk before: shop fronts without plants",
+          "caption": "Haarlemmerdijk — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.07,
+              0.57,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-plants-haarlemmerdijk-after.jpg",
+          "alt": "The same fronts with a climbing plant beside the shop window",
+          "caption": "Haarlemmerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Every street in its own bricks and tiles",
+      "text": "Roads, parking bays and pavements across the city now show the material that really lies there: brown brick, redder brick in the bays, brick or grey tiles on the pavement, laid along the street. It comes from the city's own paving register, and the shade from aerial photos.",
+      "where": [
+        4.884089,
+        52.368873
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-clinkers-negen-straatjes-before.jpg",
+          "alt": "Shopping street in the Negen Straatjes before: white paving beside a black brick road",
+          "caption": "Negen Straatjes — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-clinkers-negen-straatjes-after.jpg",
+          "alt": "The same street with brown brick from front to front and a grey kerb stone",
+          "caption": "Negen Straatjes — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-clinkers-sarphatipark-before.jpg",
+          "alt": "Street by the Sarphatipark before: road and parking bays in one dark brick",
+          "caption": "Sarphatipark — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-clinkers-sarphatipark-after.jpg",
+          "alt": "The same street with a brown road, red-brown bays and grey tiled pavements",
+          "caption": "Sarphatipark — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
       "where": [
