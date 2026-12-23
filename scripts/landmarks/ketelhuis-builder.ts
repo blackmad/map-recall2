@@ -76,13 +76,13 @@ export function buildKetelhuis(b: BuildingTools) {
     f.box(0.9, 1.55, 2.82, 3.06, -d, -d + 0.06, 'blue');
     for (const i of [1, 4, 5]) {
       const w = pair(f, mid[i], 0.6, 0.78, 2.76, 5.28, -d, [3.36, 3.94, 4.52]); field(f, ...F[i], FT, d, w.map(q => q.h), [], COURSES); w.forEach(q => q.draw());
-      const [p, q] = [['green', 'ochre'], [], [], ['bronze', 'green'], ['pink', 'ochre']][i - 1] as [Col, Col];
+      const [p, q] = [['green', 'blue'], [], [], ['bronze', 'green'], ['pink', 'blue']][i - 1] as [Col, Col];
       poster(f, mid[i] - 0.8, 1.02, 0.76, 1.06, -d, p, 'white'); poster(f, mid[i] + 0.85, 1.02, 0.76, 1.06, -d, q, 'white');
     }
     // bay with the film banner over a blind arch
     const low = seg(mid[2], 2.5, 0, 2.02, 0.42); field(f, ...F[2], FT, d, [low], [], COURSES, [{t: mid[2], w: 2.6, y0: 2.4, y1: 5.8}]); f.blind(low, 'brick', 0.12, -d); f.hood(low, 'red', 0.3, 0.06, 0, -d);
     f.prism(rect(mid[2] - 1.15, mid[2] + 1.15, 2.5, 5.74), -d + 0.02, -d + 0.14, 'concrete'); f.patch(mid[2] - 1.08, mid[2] + 1.08, 2.57, 5.67, -d + 0.19, 'sandstone');
-    f.patch(mid[2] - 1.08, mid[2] + 1.08, 2.57, 3.1, -d + 0.24, 'pink'); f.disc(mid[2] + 0.1, 3.95, 0.62, -d + 0.24, 'ochre', 20); strokeLetters(f, 'FILM', mid[2], 5.08, -d + 0.25, 0.55, 'pink', 1.75, 0.1);
+    f.patch(mid[2] - 1.08, mid[2] + 1.08, 2.57, 3.1, -d + 0.24, 'pink'); f.disc(mid[2] + 0.1, 3.95, 0.62, -d + 0.24, 'pink', 20); strokeLetters(f, 'FILM', mid[2], 5.08, -d + 0.25, 0.55, 'pink', 1.75, 0.1);
     // wide steel-framed entrance
     const gates = [-0.66, 0.66].map(q => ({t: mid[3] + q, w: 1.24, y0: 0.1, y1: 2.76}) as Hole); field(f, ...F[3], FT, d, gates, [], COURSES);
     f.box(mid[3] - 1.34, mid[3] + 1.34, 2.76, 3.08, -d, -d + 0.07, 'copper'); gates.forEach(h => glazed(f, h, {lights: 2, transoms: [0.62, 1.16, 1.7, 2.24], depth: 0.2, bar: 0.05}, -d)); for (const s of [-1, 0, 1]) f.box(mid[3] + s * 1.32 - 0.05, mid[3] + s * 1.26 + 0.05, 0.1, 2.76, -d, -d + 0.07, 'copper');
@@ -106,7 +106,7 @@ export function buildKetelhuis(b: BuildingTools) {
       for (const h of holes) {
         const up = {...h, y0: 2.72}; sash(f, up, 2, [3.3, 3.88, 4.46], -d); arch(f, h, 0.26, -d); f.patch(h.t - 0.38, h.t + 0.38, 2.2, 2.72, -d - 0.1, 'stone'); f.quad([h.t - 0.38, 2.72, -d - 0.1], [h.t + 0.38, 2.72, -d - 0.1], [h.t + 0.38, 2.72, -d - 0.24], [h.t - 0.38, 2.72, -d - 0.24], 'stone');
         if (lower) { f.quad([h.t - 0.38, 2.2, -d - 0.24], [h.t + 0.38, 2.2, -d - 0.24], [h.t + 0.38, 2.2, -d - 0.1], [h.t - 0.38, 2.2, -d - 0.1], 'stone'); sash(f, {t: h.t, w: h.w, y0: 0.92, y1: 2.2}, 3, [1.35, 1.78], -d); sill(f, h, 'stone', -d); }
-        else poster(f, h.t, 1.1, 0.74, 1.02, -d, h.t < mid[i] ? 'green' : 'ochre', 'white');
+        else poster(f, h.t, 1.1, 0.74, 1.02, -d, h.t < mid[i] ? 'green' : 'blue', 'white');
       }
     }
     // grey arched portal: small-paned window over two steel doors with portholes

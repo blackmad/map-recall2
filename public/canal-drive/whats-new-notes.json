@@ -3,6 +3,199 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Madame Tussauds has its corner figure",
+      "text": "Madame Tussauds on the Dam, De Balie, the Muiderkerk and the Ketelhuis are drawn again from street photos, with their own windows, doors and signs.",
+      "where": [
+        4.8925,
+        52.3726
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-madame-tussauds-before.jpg",
+          "alt": "A plain cream block with a grid of windows",
+          "caption": "Madame Tussauds, Dam — Before",
+          "guard": {
+            "target": [
+              0.23,
+              0,
+              0.5,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-madame-tussauds-after.jpg",
+          "alt": "Black and gold signs, a figure on the corner and arched shop windows",
+          "caption": "Madame Tussauds, Dam — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-de-balie-before.jpg",
+          "alt": "Arched windows in a smooth brick front",
+          "caption": "De Balie, Kleine-Gartmanplantsoen — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-de-balie-after.jpg",
+          "alt": "Stone-barred windows under brick arches, curved gables and banners",
+          "caption": "De Balie, Kleine-Gartmanplantsoen — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-muiderkerk-before.jpg",
+          "alt": "A red tower beside a yellow block",
+          "caption": "Muiderkerk, Linnaeusstraat — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.51,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-muiderkerk-after.jpg",
+          "alt": "A brown brick tower with its rose window and the salmon block with the green roof",
+          "caption": "Muiderkerk, Linnaeusstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-ketelhuis-before.jpg",
+          "alt": "A row of tall arched windows",
+          "caption": "Het Ketelhuis, Westergas — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-ketelhuis-after.jpg",
+          "alt": "Striped brick, film posters, wall anchors and glazed doors",
+          "caption": "Het Ketelhuis, Westergas — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Floating boxes on the Westerdok",
+      "text": "The Westerdok block has its three raised white boxes. Republica in Noord has all six of its buildings, and the Willem fire station and the shared factory of Monk have their real fronts.",
+      "where": [
+        4.8925,
+        52.3839
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-westerdok-4-before.jpg",
+          "alt": "Dark towers with small windows",
+          "caption": "Westerdok, from the bridge — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-westerdok-4-after.jpg",
+          "alt": "A dark brick block with white boxes floating above it",
+          "caption": "Westerdok, from the bridge — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-republica-before.jpg",
+          "alt": "Plain blocks around a yard",
+          "caption": "Republica, Papaverweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-republica-after.jpg",
+          "alt": "Striped brick, balconies and a building standing on slanted columns",
+          "caption": "Republica, Papaverweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-fire-station-willem-before.jpg",
+          "alt": "A grey front with seven dark doors",
+          "caption": "Willem fire station — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-fire-station-willem-after.jpg",
+          "alt": "A light brick front with blue glass and red engine doors",
+          "caption": "Willem fire station — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-monk-amsterdam-before.jpg",
+          "alt": "A black wall without windows",
+          "caption": "The factory of Monk, Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-monk-amsterdam-after.jpg",
+          "alt": "Shop windows, a white roller door and a yellow sign",
+          "caption": "The factory of Monk, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Diamond windows on the canal corner",
+      "text": "The Roeterseiland campus shows its round corner with diamond windows. The Sint-Nicolaaslyceum, the Filmacademie and the twin gables of the Zeeburgerdijk have better windows and doors.",
+      "where": [
+        4.9111,
+        52.3632
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-roeterseiland-rec-a-before.jpg",
+          "alt": "A dark round wall without windows",
+          "caption": "Roeterseiland campus, from the canal — Before",
+          "guard": {
+            "target": [
+              0.27,
+              0.03,
+              0.45,
+              0.43
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-roeterseiland-rec-a-after.jpg",
+          "alt": "A light round wall with diamond windows",
+          "caption": "Roeterseiland campus, from the canal — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-nicolaaslyceum-before.jpg",
+          "alt": "Grey bands of glass",
+          "caption": "Sint-Nicolaaslyceum — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-nicolaaslyceum-after.jpg",
+          "alt": "A tall glass hall with white trusses and brown bars",
+          "caption": "Sint-Nicolaaslyceum — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-nfta-markenplein-before.jpg",
+          "alt": "A dull green wall with a few windows",
+          "caption": "Filmacademie, Markenplein — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.98,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-nfta-markenplein-after.jpg",
+          "alt": "A mint green wall with more window strips",
+          "caption": "Filmacademie, Markenplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-zeeburgerdijk-59-109-before.jpg",
+          "alt": "Plain windows and red doors",
+          "caption": "Zeeburgerdijk 59-109 — Before",
+          "guard": {
+            "target": [
+              0,
+              0.2,
+              1,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-zeeburgerdijk-59-109-after.jpg",
+          "alt": "Windows with small upper panes, glazed doors and slatted balconies",
+          "caption": "Zeeburgerdijk 59-109 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Jewish Museum has its synagogues back",
       "text": "The Jewish Museum, the Holland Casino, the City Theater on the Kleine-Gartmanplantsoen and the housing corner on the Vincent van Goghstraat are drawn again from street photos.",
       "where": [

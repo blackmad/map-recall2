@@ -10,14 +10,16 @@ const unused=()=>{throw Error('unexpected primitive')};buildMonkAmsterdam(0,0,{a
 let triangles=0;const bounds=new T.Box3();const meshes=geometry.map(g=>{triangles+=(g.index?.count??g.getAttribute('position').count)/3;g.computeBoundingBox();bounds.union(g.boundingBox!);for(const v of g.getAttribute('position').array)assert(Number.isFinite(v));return new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide}))});
 const hit=(x:number,y:number,z:number,d:T.Vector3)=>new T.Raycaster(new T.Vector3(x,y,z),d).intersectObjects(meshes)[0];
 // Rays include the complete shared mass: panes must be in front of survey walls.
-function facadeHit(ia:number,ib:number,dist:number,height:number){const a=new T.Vector2(...data.outline[0][ia] as [number,number]),b=new T.Vector2(...data.outline[0][ib] as [number,number]),t=b.sub(a).normalize(),n=new T.Vector2(-t.y,t.x),p=a.addScaledVector(t,dist).addScaledVector(n,10);return hit(p.x,height,p.y,new T.Vector3(-n.x,0,-n.y));}
-for(const [ia,ib,bay]of[[19,20,2.5],[19,20,19.5],[19,20,31.5],[12,13,7.5],[12,13,17.5]]){const a=data.outline[0][ia],b=data.outline[0][ib],len=Math.hypot(b[0]-a[0],b[1]-a[1]);assert.equal(facadeHit(ia,ib,bay*len/Math.ceil(len/2.1),6.3)?.object.geometry.userData.palette,'glass','upper ribbon exposed before actual host walls');}
-for(const d of[29.9,31.1])assert.equal(facadeHit(19,20,d,1.6)?.object.geometry.userData.palette,'glass','Monk double doorway exposed');
-assert.equal(facadeHit(19,20,26,1.5)?.object.geometry.userData.palette,'frame','short roller shutter distinct from door');
+const palette=(edge:number,dist:number,height:number)=>{const ring=data.outline[0],a=new T.Vector2(...ring[edge] as [number,number]),t=new T.Vector2(...ring[(edge+1)%ring.length] as [number,number]).sub(a).normalize(),n=new T.Vector2(-t.y,t.x),p=a.addScaledVector(t,dist).addScaledVector(n,10);return hit(p.x,height,p.y,new T.Vector3(-n.x,0,-n.y))?.object.geometry.userData.palette;};
+// The fronts as photographed (panorama ids in the builder): the old model put its glass at the roof edge and had no doors.
+const facade:[number,number,number,string,string][]=[
+ [19,5,6,'glass','window band of the waterfront, 5.05-7.75 m, west end'],[19,40.3,6,'glass','window band of the waterfront, middle'],[19,75.6,6,'glass','window band of the waterfront, east end'],
+ [19,30.3,4.4,'greyBrick','dark cladding between the band and the ground-floor openings'],[19,11.2,1.5,'glass','double door of Monk'],[19,5.9,1.65,'white','short roller shutter beside it'],[19,37.4,1,'white','wide sectional door'],
+ [12,3.7,5.8,'glass','upper ribbon of the quay block'],[12,2.7,1.7,'glass','lower ribbon of the quay block'],[12,24,4.5,'copper','blue-grey cladding between its ribbons'],
+ [17,2,1.6,'glass','window band of FC Hyena'],[23,10.5,2.9,'white','white roller door of the east front'],[23,2,1,'brick','brick base of the east front'],[11,5,2,'dark','PLAAT gate']];
+for(const [edge,dist,height,want,why] of facade)assert.equal(palette(edge,dist,height),want,why);
 // Newly observed flush rooflights must win first-hit rays over the complete body.
 for(const light of data.currentRooflights.strips){const x=(light.a[0]+light.b[0])/2,z=(light.a[1]+light.b[1])/2,first=hit(x,30,z,new T.Vector3(0,-1,0));assert.equal(first?.object.geometry.userData.sourceLightId,light.id,'aerial-derived rooflight exposed on actual source roof');}
-assert.equal(facadeHit(19,20,20,5.8)?.object.geometry.userData.palette,'dark','loading portal has raised opaque sill');
-assert.equal(facadeHit(19,20,20,6.5)?.object.geometry.userData.palette,'glass','glazing above raised loading portal sill remains visible');
 // Roof/wall source vertices share exact native coordinates after the seam repair.
 const wallVertices=data.surveyWalls.flatMap(w=>w.rings.flat());let maxSourceSeam=0;
 for(const roof of data.roofs)for(const p of roof.rings[0]){const nearest=Math.min(...wallVertices.map(q=>Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2])));maxSourceSeam=Math.max(maxSourceSeam,nearest);assert(nearest<.002,'roof boundary must match surveyed wall edges in one coordinate convention');}

@@ -225,9 +225,6 @@
    "poke": 2,
    "outside": 1
   },
-  "fire-station-willem": {
-   "outside": 15
-  },
   "fire-station-zebra": {
    "float": 1,
    "poke": 1,
@@ -371,9 +368,6 @@
   "kesbeke-shop": {
    "poke": 4
   },
-  "ketelhuis": {
-   "float": 4
-  },
   "kinderkookkafe": {
    "float": 2
   },
@@ -401,9 +395,6 @@
   },
   "machinegebouw": {
    "outside": 8
-  },
-  "madame-tussauds": {
-   "outside": 4
   },
   "max-euwe-centrum": {
    "outside": 20
@@ -438,9 +429,6 @@
   },
   "mountain-network": {
    "outside": 32
-  },
-  "muiderkerk": {
-   "poke": 5
   },
   "muiderpoort": {
    "poke": 7
@@ -766,9 +754,6 @@
   "wtc-amsterdam": {
    "poke": 36,
    "outside": 2
-  },
-  "zeeburgerdijk-59-109": {
-   "outside": 3
   },
   "zevenlandenhuizen": {
    "poke": 12,

@@ -192,6 +192,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'haarlemmerweg-333': 450,
   // round 8 (2026-12-23): the Jewish Museum's four synagogues and wings, the casino's round front
   'jewish-museum': 420, 'holland-casino-amsterdam': 450, 'fire-station-hendrik': 380, 'amsterdam-in-motion': 400, 'zuiveringshal-west': 430,
+  // round 9 (2026-12-23)
+  'de-balie': 600, ketelhuis: 450, 'madame-tussauds': 750, 'monk-amsterdam': 550, 'fire-station-willem': 600, muiderkerk: 1200, 'roeterseiland-rec-a': 700,
+  'nfta-markenplein': 550, 'sint-nicolaaslyceum': 600, 'westerdok-4': 700,
   'herengracht-155-165': 400,
   // Herengracht 169-177, Singel 162-182, Herengracht 141 and 147 (2026-12-12): ensemble 25's second pass, canal rows
   'herengracht-169-177': 400,
@@ -318,6 +321,8 @@ export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10
   'pulitzer-amsterdam',
   // Round 8 (2026-12-23): the thin finials and glass links it misses cost 70 to 100 KB each at its 0.75 m bound.
   'jewish-museum', 'amsterdam-in-motion', 'zuiveringshal-west', 'sportstraat-gratama-noord',
+  // round 9 (2026-12-23): the tower keeps its stages at the 1,200 cap; the guard only misses the open lantern's posts
+  'muiderkerk',
   // a long housing row it re-baked uncapped at 74 KB, and a black tower whose dark window grid it kept for 65 KB (2026-12-22)
   'gulden-nigellestraat', 'bercylaan-801-855']);
 

@@ -852,15 +852,16 @@
   }
  },
  "de-balie": {
-  "sourceHash": "f7eb7c6559566ef9",
+  "sourceHash": "c439a0ef19af383d",
   "buildVersion": 2,
-  "bytes": 29072,
-  "triangles": 1290,
+  "bytes": 89316,
+  "triangles": 4350,
   "lod2": {
-   "sourceHash": "f7eb7c6559566ef9",
+   "sourceHash": "c439a0ef19af383d",
    "buildVersion": 6,
-   "bytes": 6544,
-   "triangles": 164
+   "bytes": 16852,
+   "triangles": 558,
+   "cap": 600
   }
  },
  "anne-frank-house": {
@@ -1364,15 +1365,16 @@
   }
  },
  "ketelhuis": {
-  "sourceHash": "5dcecead4b9568d5",
+  "sourceHash": "091b44a19c0dfe5f",
   "buildVersion": 2,
-  "bytes": 35772,
-  "triangles": 678,
+  "bytes": 73476,
+  "triangles": 3651,
   "lod2": {
-   "sourceHash": "5dcecead4b9568d5",
+   "sourceHash": "091b44a19c0dfe5f",
    "buildVersion": 6,
-   "bytes": 23544,
-   "triangles": 79
+   "bytes": 12484,
+   "triangles": 369,
+   "cap": 450
   }
  },
  "wereldmuseum-amsterdam": {
@@ -1821,17 +1823,18 @@
   }
  },
  "madame-tussauds": {
-  "sourceHash": "8d16f23d246dd220",
+  "sourceHash": "3914984692450ddb",
   "buildVersion": 2,
-  "bytes": 59128,
-  "triangles": 2472,
-  "lod1SourceHash": "8c043f2e8edd34f7",
+  "bytes": 115296,
+  "triangles": 7721,
+  "lod1SourceHash": "3914984692450ddb",
   "lod2": {
-   "sourceHash": "8d16f23d246dd220",
+   "sourceHash": "3914984692450ddb",
    "buildVersion": 6,
-   "bytes": 12724,
-   "triangles": 707,
-   "lod1SourceHash": "8c043f2e8edd34f7"
+   "bytes": 18164,
+   "triangles": 740,
+   "lod1SourceHash": "3914984692450ddb",
+   "cap": 750
   }
  },
  "amsterdam-dungeon": {
@@ -2646,15 +2649,16 @@
   }
  },
  "monk-amsterdam": {
-  "sourceHash": "d9da83391c4cdbb3",
+  "sourceHash": "e72a0e7ce28346f5",
   "buildVersion": 2,
-  "bytes": 19472,
-  "triangles": 732,
+  "bytes": 74680,
+  "triangles": 3412,
   "lod2": {
-   "sourceHash": "d9da83391c4cdbb3",
+   "sourceHash": "e72a0e7ce28346f5",
    "buildVersion": 6,
-   "bytes": 12388,
-   "triangles": 496
+   "bytes": 16756,
+   "triangles": 512,
+   "cap": 550
   }
  },
  "straat-museum": {
@@ -2953,16 +2957,16 @@
   }
  },
  "fire-station-willem": {
-  "sourceHash": "1a9f6587be889f28",
-  "buildVersion": 3,
-  "bytes": 125296,
-  "triangles": 7718,
-  "far": true,
+  "sourceHash": "ea548b4bf36abee7",
+  "buildVersion": 2,
+  "bytes": 114480,
+  "triangles": 6164,
   "lod2": {
-   "sourceHash": "1a9f6587be889f28",
+   "sourceHash": "ea548b4bf36abee7",
    "buildVersion": 6,
-   "bytes": 23864,
-   "triangles": 1409
+   "bytes": 17384,
+   "triangles": 586,
+   "cap": 600
   }
  },
  "fire-station-ijsbrand": {
@@ -3463,16 +3467,17 @@
   }
  },
  "muiderkerk": {
-  "sourceHash": "32b352a0a8114954",
+  "sourceHash": "8c965bc0fb00cf89",
   "buildVersion": 3,
-  "bytes": 138000,
-  "triangles": 7730,
+  "bytes": 190128,
+  "triangles": 10770,
   "far": true,
   "lod2": {
-   "sourceHash": "32b352a0a8114954",
+   "sourceHash": "8c965bc0fb00cf89",
    "buildVersion": 6,
-   "bytes": 11716,
-   "triangles": 408
+   "bytes": 28268,
+   "triangles": 1194,
+   "cap": 1200
   }
  },
  "aron-schuster-synagoge": {
@@ -4431,16 +4436,17 @@
   }
  },
  "roeterseiland-rec-a": {
-  "sourceHash": "1165b3419b281bcf",
+  "sourceHash": "b494bab90e6bddec",
   "buildVersion": 3,
-  "bytes": 179324,
-  "triangles": 13687,
+  "bytes": 328464,
+  "triangles": 23765,
   "far": true,
   "lod2": {
-   "sourceHash": "1165b3419b281bcf",
+   "sourceHash": "b494bab90e6bddec",
    "buildVersion": 6,
-   "bytes": 30228,
-   "triangles": 1500
+   "bytes": 19060,
+   "triangles": 696,
+   "cap": 700
   }
  },
  "johnny-jordaan-groep": {
@@ -5480,15 +5486,16 @@
   }
  },
  "nfta-markenplein": {
-  "sourceHash": "34f882696606038c",
+  "sourceHash": "52e812cd81235b41",
   "buildVersion": 2,
-  "bytes": 50112,
-  "triangles": 2361,
+  "bytes": 57240,
+  "triangles": 2912,
   "lod2": {
-   "sourceHash": "34f882696606038c",
+   "sourceHash": "52e812cd81235b41",
    "buildVersion": 6,
-   "bytes": 21732,
-   "triangles": 1133
+   "bytes": 13240,
+   "triangles": 550,
+   "cap": 550
   }
  },
  "tramremise-lekstraat": {
@@ -5890,15 +5897,16 @@
   }
  },
  "sint-nicolaaslyceum": {
-  "sourceHash": "aa0f42f6838e1b25",
+  "sourceHash": "76ba707b482b53d0",
   "buildVersion": 2,
-  "bytes": 38724,
-  "triangles": 1852,
+  "bytes": 83768,
+  "triangles": 4833,
   "lod2": {
-   "sourceHash": "aa0f42f6838e1b25",
+   "sourceHash": "76ba707b482b53d0",
    "buildVersion": 6,
-   "bytes": 10848,
-   "triangles": 398
+   "bytes": 15120,
+   "triangles": 591,
+   "cap": 600
   }
  },
  "raadhuisstraat-galerij": {
@@ -7330,16 +7338,17 @@
   }
  },
  "westerdok-4": {
-  "sourceHash": "9139ea37296967b5",
+  "sourceHash": "20ef067d832483ba",
   "buildVersion": 3,
-  "bytes": 401168,
-  "triangles": 31416,
+  "bytes": 329660,
+  "triangles": 23806,
   "far": true,
   "lod2": {
-   "sourceHash": "9139ea37296967b5",
+   "sourceHash": "20ef067d832483ba",
    "buildVersion": 6,
-   "bytes": 24740,
-   "triangles": 1500
+   "bytes": 36656,
+   "triangles": 1530,
+   "cap": 700
   }
  },
  "koetshuis-keizersgracht-607": {
@@ -8044,15 +8053,16 @@
   }
  },
  "republica": {
-  "sourceHash": "051827c27bc2a2ff",
-  "buildVersion": 2,
-  "bytes": 190560,
-  "triangles": 12662,
+  "sourceHash": "30dc90760ae95d5e",
+  "buildVersion": 3,
+  "bytes": 233940,
+  "triangles": 14579,
+  "far": true,
   "lod2": {
-   "sourceHash": "051827c27bc2a2ff",
+   "sourceHash": "30dc90760ae95d5e",
    "buildVersion": 6,
-   "bytes": 61200,
-   "triangles": 3173,
+   "bytes": 19384,
+   "triangles": 591,
    "cap": 600
   }
  },
@@ -10843,15 +10853,16 @@
   }
  },
  "zeeburgerdijk-59-109": {
-  "sourceHash": "1821ba0ae43f62e7",
-  "buildVersion": 2,
-  "bytes": 80984,
-  "triangles": 4829,
+  "sourceHash": "1f6c0ce98e5a1683",
+  "buildVersion": 3,
+  "bytes": 136644,
+  "triangles": 9215,
+  "far": true,
   "lod2": {
-   "sourceHash": "1821ba0ae43f62e7",
+   "sourceHash": "1f6c0ce98e5a1683",
    "buildVersion": 6,
-   "bytes": 15848,
-   "triangles": 512,
+   "bytes": 15940,
+   "triangles": 513,
    "cap": 300
   }
  },

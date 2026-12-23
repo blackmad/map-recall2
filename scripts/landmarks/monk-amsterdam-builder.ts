@@ -51,7 +51,7 @@ export function buildMonkAmsterdam(_w:number,_d:number,b:BuildingTools&{mark?:(n
 
  }
 
- // ---- walls standing on the roofs, from the survey; the long sides of the high hall are dark red ----
+ // ---- walls standing on the roofs, from the survey; the long sides and the east end (TMX7316010203-001512_pano_0001_000716) of the high hall are dark red ----
  const REDRAWN=[15,17,20,47];
  for(const [i,w] of data.surveyWalls.entries()){
   if(w.onFootprintEdge||REDRAWN.includes(i))continue;
@@ -59,7 +59,7 @@ export function buildMonkAmsterdam(_w:number,_d:number,b:BuildingTools&{mark?:(n
   for(const v of pts)if(Math.hypot(v[0]-p[0],v[1]-p[1])>Math.hypot(q[0]-p[0],q[1]-p[1]))q=v;
   const len=Math.hypot(q[0]-p[0],q[1]-p[1]);if(len<.01)continue;
   const t=new T.Vector2((q[0]-p[0])/len,(q[1]-p[1])/len),g=new T.ShapeGeometry(shape(rings,v=>new T.Vector2((v[0]-p[0])*t.x+(v[1]-p[1])*t.y,v[2]))),pos=g.getAttribute('position');
-  for(let k=0;k<pos.count;k++){const d=pos.getX(k),y=pos.getY(k);pos.setXYZ(k,p[0]+t.x*d,y,p[1]+t.y*d);}g.computeVertexNormals();add(g,Math.max(...pts.map(v=>v[2]))>14&&Math.abs(t.x*.888-t.y*.46)>.8?'red':'greyBrick');
+  for(let k=0;k<pos.count;k++){const d=pos.getX(k),y=pos.getY(k);pos.setXYZ(k,p[0]+t.x*d,y,p[1]+t.y*d);}g.computeVertexNormals();const high=Math.max(...pts.map(v=>v[2]))>14,along=Math.abs(t.x*.888-t.y*.46)>.8,east=(p[0]+q[0])/2>30;add(g,high&&(along||east)?'red':'greyBrick');
  }
 
  // ---- facade kit ----

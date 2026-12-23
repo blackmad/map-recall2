@@ -219,7 +219,8 @@ export function roeterseilandHooks(stats: RoeterseilandStats): LargeCompileHooks
         // Ribbon storeys on the panel's own floor grid (the group's lines start at the ground; the tower starts on the podium).
         const nf = Math.max(1, Math.round((eaves - 0.3 - c.p.vMin) / 4.45)), fh = (eaves - 0.3 - c.p.vMin) / nf;
         const nb = Math.max(1, Math.round((W - 0.5) / 3.45)), pitch = (W - 0.5) / nb;
-        const w = win(g.slots.frame, g.slots.glass, {mull: 2, frameW: 0.035, barD: 0.045});
+        // two bars per light on the long sides, one on the short returns (they pay for the round wall's diamonds)
+        const w = win(g.slots.frame, g.slots.glass, {mull: W < 24 ? 1 : 2, frameW: 0.035, barD: 0.045});
         for (let f = 0; f < nf; f++) {
           const base = c.p.vMin + 0.15 + f * fh;
           for (let b = 0; b < nb; b++) {
@@ -302,10 +303,44 @@ export function buildRoeterseiland(_w: number, _d: number, b: BuildingTools) {
     }
     void a;
     if (!keep.length) return;
-    const out = new T.BufferGeometry(); out.setAttribute('position', new T.Float32BufferAttribute(keep, 3)); out.computeVertexNormals();
-    b.add(out, name as never);
+    // the round canal corner is grey metal and the brick runs up to it: neither has the dark cladding of its group
+    const metal: number[] = [], brick: number[] = [], rest: number[] = [];
+    const west = (x: number, z: number) => x > -35.4 && x < -31.7 && z > 23.4 && z < 25.7;
+    for (let i = 0; i < keep.length; i += 9) (name === 'greyBrick' && [0, 3, 6].every(k => keep[i + k + 1] < 11.7 && onRound(keep[i + k], keep[i + k + 2])) ? metal : name === 'greyBrick' && [0, 3, 6].every(k => west(keep[i + k], keep[i + k + 2])) ? brick : rest).push(...keep.slice(i, i + 9));
+    for (const [list, colour] of [[rest, name], [metal, 'concrete'], [brick, 'ochre']] as [number[], string][]) {
+      if (!list.length) continue;
+      const out = new T.BufferGeometry(); out.setAttribute('position', new T.Float32BufferAttribute(list, 3)); out.computeVertexNormals();
+      b.add(out, colour as never);
+    }
   });
   addSignatureItems(b, built.panels);
+  roundWall(b);
+}
+
+/** Foot of the round grey-metal wall at the Roetersstraat block's canal corner, west to east (3DBAG, 11.5 m high). */
+const ROUND: [number, number][] = [[-31.8, 25.5], [-30.9, 25.7], [-30, 25.8], [-28.9, 25.8], [-27.8, 25.7], [-26.8, 25.5], [-25.7, 25.2], [-24.7, 24.8], [-23.9, 24.4], [-23.1, 23.9], [-22.4, 23.4], [-21.8, 22.8], [-21.2, 22.2], [-20.5, 21.3], [-20, 20.4]];
+const onRound = (x: number, z: number) => ROUND.some(([a, c], i) => { const e = ROUND[i + 1]; if (!e) return false; const l = Math.hypot(e[0] - a, e[1] - c), t = ((x - a) * (e[0] - a) + (z - c) * (e[1] - c)) / l; return t > -0.1 && t < l + 0.1 && Math.abs((x - a) * (e[1] - c) - (z - c) * (e[0] - a)) / l < 0.12; });
+/**
+ * Its diamond windows, 1.8 x 2.6 m in staggered rows with half ones at the pavement (TMX7316010203-002047_pano_0000_001417, 2021-03-18, 35 m
+ * away and square on): local x of the middles per row, from the picture's edges of the wall. They stand on the wall, in a closed metal rim.
+ */
+function roundWall(b: BuildingTools) {
+  const rows: [number, number[]][] = [[8.5, [-30.6, -27.3, -23.6, -21.1]], [5.85, [-29.2, -25.4, -22.3]], [3.05, [-30.6, -27.5, -23.5, -21.1]], [0.05, [-29.2, -25.5, -22.3]]];
+  for (const [y, xs] of rows) for (const x of xs) {
+    const i = Math.max(0, ROUND.findIndex((p, k) => k > 0 && p[0] >= x) - 1), [a, c] = [ROUND[i], ROUND[i + 1]], z = a[1] + (c[1] - a[1]) * (x - a[0]) / (c[0] - a[0]);
+    const u = ROUND[Math.max(0, i - 1)], v = ROUND[Math.min(ROUND.length - 1, i + 2)], l = Math.hypot(v[0] - u[0], v[1] - u[1]), t = [(v[0] - u[0]) / l, (v[1] - u[1]) / l], half = y < 1;
+    const ring = (w: number, h: number): [number, number][] => half ? [[-w, 0], [w, 0], [0, h]] : [[-w, 0], [0, -h], [w, 0], [0, h]];
+    const at = (p: number, q: number, d: number): number[] => [x + t[0] * p - t[1] * d, y + q, z + t[1] * p + t[0] * d];
+    const inner = ring(0.86, 1.24), outer = ring(1.0, 1.44), glass: number[] = [], rim: number[] = [], back = -0.1, front = 0.13;
+    for (let k = 1; k + 1 < inner.length; k++) for (const p of [inner[0], inner[k], inner[k + 1]]) glass.push(...at(p[0], p[1], 0.07));
+    const quad = (m: number[], n: number[], o: number[], p: number[]) => rim.push(...m, ...n, ...o, ...m, ...o, ...p);
+    outer.forEach((p, k) => {
+      const q = outer[(k + 1) % outer.length], m = inner[k], n = inner[(k + 1) % inner.length];
+      quad(at(...p, front), at(...q, front), at(...n, front), at(...m, front)); quad(at(...m, front), at(...n, front), at(...n, back), at(...m, back));
+      quad(at(...q, front), at(...p, front), at(...p, back), at(...q, back)); quad(at(...m, back), at(...n, back), at(...q, back), at(...p, back));
+    });
+    for (const [list, colour] of [[glass, 'glass'], [rim, 'concrete']] as [number[], string][]) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(list, 3)); g.computeVertexNormals(); b.add(g, colour as never); }
+  }
 }
 
 /** Local frame point on a wall panel: u along the wall, v height, d out of it. */
