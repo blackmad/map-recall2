@@ -114,7 +114,7 @@ const W01: Front = {
 
 export function buildKinkerstraat315_359(_w: number, _d: number, b: BuildingTools) {
   buildHandBlock(b, {
-    src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 15.6,
+    src, fronts: [W01], wall: C.brick, cornerWalls: true, roof: C.roof, ledge: C.white, setbackAbove: 15.6,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
     zoned: defaultRowZone(C.brick, C.frame, UPPER_HIST),
   });

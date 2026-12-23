@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {chevronOutline, hexOutline, risesAtBothEnds, type P2} from './hand-block-kit';
+import {chevronOutline, cornerColours, hexOutline, risesAtBothEnds, type P2, type WallInfo} from './hand-block-kit';
 
 test('a stepped wall rises at both ends; a 3DBAG triangle rising from one end does not', () => {
   // Valkenburgerstraat-style step: flat foot 0..10 m, tops at 6 m (left) and 9 m (right)
@@ -1462,4 +1462,14 @@ test('declareRetailBay registers a bay a bespoke builder cut itself; a bespoke f
   assert.deepEqual(pandOrder(fp), ['a', 'b']);
   assert.deepEqual(footprintRings(fp), [A, B]);
   assert.equal(pandOfBay(fp, {a: [2.2, 0], b: [3.8, 0], n: [0, 1]}).pandId, 'b');
+});
+
+test('a side wall takes the walling of the front whose corner it turns, one house deep, at the ends asked for', () => {
+  // a front along x from 0 to 20 facing +z; both sides run back in two pieces of 10 m, then a rear wall
+  const wall = (i: number, origin: P2, tangent: P2, len: number): WallInfo => ({i, f: {origin, tangent, n: [-tangent[1], tangent[0]]}, len, yb: 0, yt: 12, cx: origin[0] + tangent[0] * len / 2, cz: origin[1] + tangent[1] * len / 2, rect: true});
+  const front = {tag: 'f', a: [0, 0] as P2, b: [20, 0] as P2, n: [0, 1] as P2, segs: [{s: [0, 5] as P2, bands: [[4, 'slate'], [11, 'blue'], [99, 'white']] as [number, 'slate' | 'blue' | 'white'][], wins: []}, {s: [5, 20] as P2, bands: [[99, 'ochre']] as [number, 'ochre'][], wins: []}]};
+  const walls = [wall(0, [0, 0], [0, -1], 10), wall(1, [0, -10], [0, -1], 10), wall(2, [0, -20], [0, -1], 10), wall(3, [20, -10], [0, 1], 10), {...wall(4, [0, -20], [1, 0], 20), f: {origin: [0, -20] as P2, tangent: [1, 0] as P2, n: [0, -1] as P2}}];
+  assert.deepEqual([...cornerColours([front], walls, () => false)], [[0, 'blue'], [1, 'blue'], [3, 'ochre']]);
+  assert.deepEqual([...cornerColours([front], walls, () => false, 'start')], [[0, 'blue'], [1, 'blue']]);
+  assert.deepEqual([...cornerColours([front], walls, i => i === 0, 'end')], [[3, 'ochre']]);
 });

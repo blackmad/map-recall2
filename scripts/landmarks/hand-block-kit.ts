@@ -256,6 +256,11 @@ export type BlockOpts = {
    * buildings whose unmeasured walls (courtyard, party lines) each take their building's brick. Rebuilt front walls keep their
    * segments' bands; set-back walls keep `setbackColour`. Absent: as before. */
   wallFor?: (w: WallGeom) => Col;
+  /** Side walls take the walling of the front they turn the corner from (`cornerColours`), where the photographs show one brick
+   * or paint round the corner: at the start of the fronts, at their end, or both. Compare each corner with its photograph first
+   * (Kinkerstraat, 2026-12-23: right at 6 of 14 blocks; elsewhere the front's own reading was the poorer one). Absent: every
+   * wall without a front stands in `wall`, as before. */
+  cornerWalls?: 'start' | 'end' | true;
   /** Shell colour by roof surface, in place of `roof` (lane blocks-gratama-olympia-20261206: the red pantiles of a broken
    * saddle roof beside the grey flat roofs of one block; `roofSlope` gives a roof polygon's pitch). Absent: as before. */
   roofFor?: (s: Surface) => Col;
@@ -670,13 +675,13 @@ function frontWall(b: BuildingTools, w: WallInfo, F: Front, s0: number, o: Block
   if (!F.ownEdge) coping(b, w, o.ledge);
 }
 
-function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts, runCols?: RunCols) {
+function gridWall(b: BuildingTools, w: WallInfo, o: BlockOpts, runCols?: RunCols, corner?: Col) {
   const setback = w.yb > o.setbackAbove, storey = o.storey ?? 2.9, first = o.firstSill ?? 3.9;
   if (o.zoned && !o.plain?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt})) {
     const zone = o.zoned({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt});
-    if (zone) { zonedWall(b, w, zone, o, runCols); return; }
+    if (zone) { zonedWall(b, w, corner ? {...zone, bands: zone.bands.map(([y, c]) => [y, c === o.wall ? corner : c])} : zone, o, runCols); return; }
   }
-  const faceAt = bandFaces(w, 0, w.len, [[99, setback ? (o.setbackColour ?? o.wall) : (o.wallFor?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) ?? o.wall)]]);
+  const faceAt = bandFaces(w, 0, w.len, [[99, setback ? (o.setbackColour ?? o.wall) : (o.wallFor?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) ?? corner ?? o.wall)]]);
   if (w.len < 2.2) return;
   if (o.plain?.({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt})) { coping(b, w, o.ledge); return; }
   const n = Math.max(1, Math.floor(w.len / 2.7)), pitch = w.len / n;
@@ -712,6 +717,33 @@ function zonedWall(b: BuildingTools, w: WallInfo, z: Zone, o: BlockOpts, runCols
   }
   z.extra?.(b, frOf(w), {n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt});
   coping(b, w, o.ledge);
+}
+
+/** How a side wall is followed from a front's corner: how near its end the wall starts, how far back it runs (one house deep). */
+export const CORNER_REACH_M = 0.9, CORNER_DEPTH_M = 18;
+/** The wall colour of a front's segment at mid storey height (its ground band is the pui, its top band the attic). */
+function wallingOf(seg: Front['segs'][number], yt: number): Col { const y = Math.min(8, yt * 0.6); return (seg.bands.find(([top]) => y <= top) ?? seg.bands[seg.bands.length - 1])[1]; }
+/**
+ * The colour a corner house's side wall takes from its front (note 17b8da22's street, Kinkerstraat 242: a black-painted corner
+ * house whose side stood in the block's standard brick). From each end of a front the walls no front owns are followed round
+ * the corner, chamfer included, one house deep; they take that end's walling. Only the standard wall colour gives way: what a
+ * builder states itself (`wallFor`, a zone's own bands) stays.
+ */
+export function cornerColours(fronts: Front[], walls: WallInfo[], owned: (i: number) => boolean, at: 'start' | 'end' | true = true): Map<number, Col> {
+  const out = new Map<number, Col>(), free = walls.filter(w => !owned(w.i));
+  const ends = (w: WallInfo): [P2, P2] => [w.f.origin, [w.f.origin[0] + w.f.tangent[0] * w.len, w.f.origin[1] + w.f.tangent[1] * w.len]];
+  const gap = (p: P2, q: P2) => Math.hypot(p[0] - q[0], p[1] - q[1]);
+  for (const F of fronts) for (const [from, seg] of [[F.a, F.segs[0]], [F.b, F.segs[F.segs.length - 1]]] as const) {
+    if (!seg || at === (from === F.a ? 'end' : 'start')) continue;
+    const back = (p: P2) => -((p[0] - F.a[0]) * F.n[0] + (p[1] - F.a[1]) * F.n[1]), tips: [P2, number][] = [[from, CORNER_REACH_M]];
+    for (let k = 0; k < tips.length && k < 40; k++) for (const w of free) {
+      if (out.has(w.i) || w.f.n[0] * F.n[0] + w.f.n[1] * F.n[1] < -0.6) continue;
+      const [p, q] = ends(w), [at, reach] = tips[k], near = gap(p, at) <= gap(q, at) ? p : q, far = near === p ? q : p;
+      if (gap(near, at) > reach || back(far) < back(near) + 0.05 || back(near) > CORNER_DEPTH_M) continue;
+      out.set(w.i, wallingOf(seg, w.yt)); tips.push([far, 0.3]);
+    }
+  }
+  return out;
 }
 
 /** The part of a vertical ring at or above height y (Sutherland-Hodgman against one horizontal plane). */
@@ -769,6 +801,8 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
   const rebuilt = new Set(infos.filter((w): w is WallInfo => !!w && w.rect && w.len > 0.3).map(w => w.i));
   const drawnInShell = (i: number) => rebuilt.has(i) && infos[i]?.stepped !== true;
   const owner = new Map<number, {F: Front; s0: number} | null>(infos.filter((w): w is WallInfo => !!w).map(w => [w.i, frontOf(fronts, w)]));
+  const corners = o.wallFor || !o.cornerWalls ? new Map<number, Col>() : cornerColours(fronts, infos.filter((w): w is WallInfo => !!w && w.yb < o.setbackAbove), i => !!owner.get(i), o.cornerWalls);
+if (process.env.HAND_BLOCK_CORNER_LOG) for (const w of infos) if (w && corners.has(w.i) && corners.get(w.i) !== o.wall && w.len > 2) console.log(`hand-block corner ${JSON.stringify([o.wall, corners.get(w.i), +w.cx.toFixed(1), +w.cz.toFixed(1), +w.f.n[0].toFixed(2), +w.f.n[1].toFixed(2), +w.len.toFixed(1), +w.yt.toFixed(1)])}`);
   addShell(b, src as never, {
     wall: o.wall as string, roof: o.roof as string,
     skip: (_s, i) => drawnInShell(i),
@@ -779,7 +813,7 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
       const w = infos[i];
       if (o.wallFor && w) return o.wallFor({n: w.f.n, cx: w.cx, cz: w.cz, len: w.len, yb: w.yb, yt: w.yt}) as string;
       const ow = owner.get(i);
-      return (ow ? ow.F.segs[0].bands[ow.F.segs[0].bands.length - 1][1] : o.wall) as string;
+      return (ow ? ow.F.segs[0].bands[ow.F.segs[0].bands.length - 1][1] : corners.get(i) ?? o.wall) as string;
     },
   });
   resetFaces();
@@ -800,7 +834,7 @@ export function buildHandBlock(b: BuildingTools, o: BlockOpts) {
       frontWall(b, w, ow.F, ow.s0, o);
       const d = (w.cx - ow.F.a[0]) * ow.F.n[0] + (w.cz - ow.F.a[1]) * ow.F.n[1], area = w.len * (w.yt - w.yb), p = planes.get(ow.F) ?? {sum: 0, area: 0};
       planes.set(ow.F, {sum: p.sum + d * area, area: p.area + area});
-    } else gridWall(b, w, o, runColsOf?.(w));
+    } else gridWall(b, w, o, runColsOf?.(w), corners.get(w.i));
   }
   flushFaces(b);
   for (const F of fronts) {

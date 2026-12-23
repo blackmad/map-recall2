@@ -11412,29 +11412,29 @@
   }
  },
  "kinkerstraat-31-49": {
-  "sourceHash": "8b08679f81e7127f",
+  "sourceHash": "99ac2d6ca38651ba",
   "buildVersion": 2,
-  "bytes": 65308,
-  "triangles": 3735,
+  "bytes": 68120,
+  "triangles": 3856,
   "lod2": {
-   "sourceHash": "8b08679f81e7127f",
+   "sourceHash": "99ac2d6ca38651ba",
    "buildVersion": 6,
-   "bytes": 11948,
+   "bytes": 12356,
    "triangles": 400,
    "cap": 400
   }
  },
  "kinkerstraat-315-359": {
-  "sourceHash": "06276ecc171f32f5",
+  "sourceHash": "1fe09885c6998458",
   "buildVersion": 3,
-  "bytes": 144072,
-  "triangles": 9720,
+  "bytes": 144096,
+  "triangles": 9717,
   "far": true,
   "lod2": {
-   "sourceHash": "06276ecc171f32f5",
+   "sourceHash": "1fe09885c6998458",
    "buildVersion": 6,
-   "bytes": 12288,
-   "triangles": 393,
+   "bytes": 12064,
+   "triangles": 390,
    "cap": 400
   }
  },
@@ -11537,14 +11537,14 @@
   }
  },
  "kinkerstraat-186-202": {
-  "sourceHash": "4091e227a4337053",
+  "sourceHash": "ce4b7649a29bb0af",
   "buildVersion": 2,
-  "bytes": 53772,
-  "triangles": 3025,
+  "bytes": 53856,
+  "triangles": 3062,
   "lod2": {
-   "sourceHash": "4091e227a4337053",
+   "sourceHash": "ce4b7649a29bb0af",
    "buildVersion": 6,
-   "bytes": 11260,
+   "bytes": 11264,
    "triangles": 396,
    "cap": 400
   }
@@ -11597,14 +11597,14 @@
   }
  },
  "kinkerstraat-56-84": {
-  "sourceHash": "bb86811d9f188115",
+  "sourceHash": "731e00710563b868",
   "buildVersion": 2,
-  "bytes": 72220,
-  "triangles": 4209,
+  "bytes": 71836,
+  "triangles": 4174,
   "lod2": {
-   "sourceHash": "bb86811d9f188115",
+   "sourceHash": "731e00710563b868",
    "buildVersion": 6,
-   "bytes": 12240,
+   "bytes": 12232,
    "triangles": 398,
    "cap": 400
   }
@@ -11632,15 +11632,15 @@
   }
  },
  "kinkerstraat-206-242": {
-  "sourceHash": "9dc99401468ad031",
+  "sourceHash": "ab353285fd966366",
   "buildVersion": 2,
-  "bytes": 81452,
-  "triangles": 5142,
+  "bytes": 85084,
+  "triangles": 5214,
   "lod2": {
-   "sourceHash": "9dc99401468ad031",
+   "sourceHash": "ab353285fd966366",
    "buildVersion": 6,
-   "bytes": 12416,
-   "triangles": 399,
+   "bytes": 12832,
+   "triangles": 400,
    "cap": 400
   }
  },
