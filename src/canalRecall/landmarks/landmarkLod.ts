@@ -149,6 +149,14 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  // Houthavens (2026-12-23): whole blocks with every wall drawn; from the air the masses and roofs read at 600
+  'afzelia-houthavens': 600, 'blok0-ij4you': 600, 'de-rede': 600, 'haparanda': 600, 'haparandadam-2': 600, 'haparandaweg-247357': 600,
+  'haparandaweg-746-786': 600, 'haparandaweg-788-868': 600, 'haparandaweg-870-900': 600, 'haparandaweg-902-950': 600, 'haparandaweg-930-942': 600, 'haparandaweg-952-1002': 600,
+  'haparandaweg-dok': 600, 'houthavenkade-26': 600, 'houthavenkade-45-51': 600, 'houthavenweg-gables': 600, 'karlskrona-hof': 600, 'libau-loodsen': 600,
+  'libau-noord-oost': 600, 'libau-noord-west': 600, 'libau-park': 600, 'libau-zuid': 600, 'memel-153': 600, 'memel-west': 600,
+  'narva-247036': 600, 'narva-247037': 600, 'narva-247038': 600, 'narva-250155': 600, 'narva-250156': 600, 'narva-252366': 600,
+  'revaleiland-121': 600, 'revaleiland-186': 600, 'revaleiland-187': 600, 'revaleiland-school': 600, 'stettineiland-north': 600, 'stettineiland-south': 600,
+  'wiborgeiland-76': 600, 'wiborgeiland-solar': 600,
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 700,

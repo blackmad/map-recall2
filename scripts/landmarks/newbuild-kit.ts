@@ -43,7 +43,7 @@ export type Item = {t: number; w: number; y: [number, number]; /** `loggia`: a r
    * box standing `deep` out of the wall; `hollow`: a recess with a bare back */
   kind?: 'window' | 'panel' | 'door' | 'gate' | 'void' | 'loggia' | 'balcony' | 'bay' | 'hollow'} & Glaze & {c?: Col; deep?: number; rail?: RailKind; railC?: Col; railH?: number; slab?: Col; bw?: number; shift?: number; /** an arched head: its rise in metres */ arch?: number;
   /** a French-window rail across the opening's foot, just before the wall: its kind, colour and height */ guard?: [RailKind, Col, number]};
-export type Design = Glaze & {
+export type Design = Omit<Glaze, 'cols'> & {
   wall: Col;
   /** finished floors, ground first; the last entry is the underside of the parapet zone */ floors: number[];
   /** sill and head per storey as heights over that storey's floor (one pair for all, or one per storey) */ win?: [number, number] | [number, number][];
@@ -52,7 +52,7 @@ export type Design = Glaze & {
   /** the colour of the wall up to a height, or between two */ base?: [number, Col]; zones?: [number, number, Col][];
   /** bands and piers: from, to (along), from, to (up), how far out, colour */ boxes?: [number, number, number, number, number, Col][];
   /** panes across, from an opening's width */ colsPerWindow?: (w: number) => number;
-  railC?: Col; rail?: RailKind; /** metres between the bars of a rail (0.2) */ railStep?: number; slab?: Col; panel?: Col; door?: Col; gate?: Col; soffit?: Col;
+  railC?: Col; rail?: RailKind; /** metres between the bars of a rail (0.2) */ railStep?: number; /** paint-thin boxes (5 cm or less) lose their hidden end faces */ thin?: boolean; slab?: Col; panel?: Col; door?: Col; gate?: Col; soffit?: Col;
   /** the coping along the top: height, how far out, colour */ coping?: [number, number, Col]; /** close the coping's back, for long walls that turn a corner */ copingBack?: boolean;
   /** anything the letters cannot say (a frame of loggias, balcony posts, a wavy parapet), drawn on the finished wall */ extra?: (b: BuildingTools, F: FR) => void;
 };
@@ -276,7 +276,7 @@ export const slice = (d: Design, t0: number, t1: number, over: Partial<Design> =
 export const even = (W: number, n: number, w: number, s: string, more: Partial<Column> = {}): Column[] => Array.from({length: n}, (_, k) => ({t: W * (k + 0.5) / n, w, s, ...more}));
 
 /** A gable wall with windows in it: upright strips between the window edges, each under the gable's outline. */
-function gableWall(b: BuildingTools, F: FR, d: Design, y: number, ye: number, Y: number, a: number, z: number, win: Item[]) {
+function gableStrips(b: BuildingTools, F: FR, d: Design, y: number, ye: number, Y: number, a: number, z: number, win: Item[]) {
   const g = (t: number) => t < a ? ye + (Y - ye) * t / a : t > z ? ye + (Y - ye) * (F.len - t) / (F.len - z) : Y;
   const ts = [...new Set([0, a, z, F.len, ...win.flatMap(i => [i.t - i.w / 2, i.t + i.w / 2])])].sort((p, q) => p - q), q: {pts: Q3[]}[] = [];
   for (let k = 0; k + 1 < ts.length; k++) {
@@ -296,7 +296,7 @@ function gableWall(b: BuildingTools, F: FR, d: Design, y: number, ye: number, Y:
   }
 }
 export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
-  resetFaces();
+  flushFaces(b); // parts drawn before the row keep their openings
   const [A, B] = r.front.map(at) as [P2, P2], [C, D] = r.rear.map(at) as [P2, P2], roof = r.roof ?? 'slate', foot = r.foot ?? 0;
   const W = r.houses.reduce((m, h) => m + h.w, 0), RW = r.houses.reduce((m, h) => m + (h.rw ?? h.w), 0);
   let s = 0, q = 0;
@@ -318,7 +318,7 @@ export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
     if (h.gable) {
       const g = h.gable, mid = F.len / 2, half = g.tip / 2, y = h.top;
       for (const [Q, on] of [[F, true], [R, g.rear ?? true]] as [FR, boolean][]) if (on) {
-        if (g.eave || g.win) gableWall(b, Q, h.front, y, y + (g.eave ?? 0), y + g.h, mid - half, mid + half, Q === F ? g.win ?? [] : []);
+        if (g.eave || g.win) gableStrips(b, Q, h.front, y, y + (g.eave ?? 0), y + g.h, mid - half, mid + half, Q === F ? g.win ?? [] : []);
         else addPolys(b, Q.f, [{pts: [[0, y, 0], [Q.len, y, 0], [mid + half, y + g.h, 0], [mid - half, y + g.h, 0]]}], h.front.wall);
         const ye = y + (g.eave ?? 0); const e = 0.16, k = g.coping ?? h.front.wall;
         addPolys(b, Q.f, [{pts: [[0, ye, 0.05], [e * 1.3, ye, 0.05], [mid - half + e, y + g.h - e, 0.05], [mid - half, y + g.h, 0.05]]}, {pts: [[Q.len, ye, 0.05], [mid + half, y + g.h, 0.05], [mid + half - e, y + g.h - e, 0.05], [Q.len - e * 1.3, ye, 0.05]]}, {pts: [[mid - half, y + g.h - e, 0.05], [mid + half, y + g.h - e, 0.05], [mid + half, y + g.h, 0.05], [mid - half, y + g.h, 0.05]]}], k);

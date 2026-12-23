@@ -32,6 +32,26 @@ export const ordinarySpecFor = (m: Entry): SignatureModelSpec => ({
 /** Catalogue installs whose pand a bespoke landmark model already draws: the landmark wins and the install is not drawn
  * (both drew on the same ground). Keyed by ordinary id, valued by the landmark id; modelOverlap.test.ts pins each pair. */
 export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
+  // Houthavenkade 26 block, Houthavens: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247232': 'houthavenkade-26',
+  // Wiborgeiland, the solar house at the head of the island: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247676': 'wiborgeiland-solar',
+  // De Nieuwe Houthaven, Revaleiland: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250187': 'revaleiland-187',
+  // Revaleiland, the red block with the twin shafts: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250186': 'revaleiland-186',
+  // Narva-eiland, north-eastern rows: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012252366': 'narva-252366',
+  // Narva-eiland 250155: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250155': 'narva-250155',
+  // Narva-eiland 247037: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247037': 'narva-247037',
+  // Libau-eiland, park side: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012251849': 'libau-park',
+  // Houthavenweg, the gabled block round the raised court: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012247551': 'houthavenweg-gables',
+  // Afzelia, five gables between two brick blocks: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012253602': 'afzelia-houthavens',
   // Apollohal, Apollolaan 2 (large recipe): the bespoke landmark draws Albert Boeken's 1934 barrel-vaulted steel-and-glass hall,
   // cantilevered SE entrance canopy, APOLLOHAL lettering, arched porches and brick director's house with porthole window.
   'ordinary-0363100012134507': 'apollohal',

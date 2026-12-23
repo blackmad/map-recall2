@@ -16006,7 +16006,6 @@
   },
   {
     "id": "haparandaweg-902-950",
-    "category": "ordinary",
     "name": "Het Pakhuis, Haparandaweg 902-950",
     "modelUrl": "./models/haparandaweg-902-950.glb",
     "suppressOsmIds": [
@@ -16523,7 +16522,6 @@
   },
   {
     "id": "haparandaweg-746-786",
-    "category": "ordinary",
     "name": "Haparandaweg 746-786",
     "modelUrl": "./models/haparandaweg-746-786.glb",
     "suppressOsmIds": [
@@ -16679,7 +16677,6 @@
   },
   {
     "id": "haparandaweg-870-900",
-    "category": "ordinary",
     "name": "Haparandaweg 870-900",
     "modelUrl": "./models/haparandaweg-870-900.glb",
     "suppressOsmIds": [
@@ -16798,7 +16795,6 @@
   },
   {
     "id": "haparandaweg-952-1002",
-    "category": "ordinary",
     "name": "Haparandaweg 952-1002",
     "modelUrl": "./models/haparandaweg-952-1002.glb",
     "suppressOsmIds": [
@@ -16988,7 +16984,6 @@
   },
   {
     "id": "haparandaweg-788-868",
-    "category": "ordinary",
     "name": "Haparandaweg 788-868",
     "modelUrl": "./models/haparandaweg-788-868.glb",
     "suppressOsmIds": [
@@ -93072,8 +93067,6 @@
   },
   {
     "id": "houthavenkade-26",
-    "status": "held",
-    "heldReason": "Blind photo-pair review 2026-11-20 (lane landmarks-r6): FAIL. The gate building (the block signature) reads as a narrow black door between glazed bays: the 3DBAG/BAG ring gives it a sawtooth plan, so the floor bands break into staggered ledges, where the photo (w06-320, w07-140) shows a flat face with continuous white bands over a full-width two-storey passage on slender columns; the shell would have to be cut for the passage. Also: the Houthavenkade townhouse roof frames are flat-topped portals with a brace, not sawtooth triangles; the Haparandaweg erker stacks read as unbroken glass strips; a stray grey fascia band on the west red block. Colour families sit in the right places.",
     "name": "Houthavenkade 26 block, Houthavens",
     "modelUrl": "./models/houthavenkade-26.glb",
     "suppressOsmIds": [
@@ -93094,38 +93087,40 @@
         4.87636067,
         52.39432846
       ],
-      "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012247232 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/houthavenkade-26-footprints.json, bag-shell-prepare.ts); fronts read from rectified Gemeente Amsterdam panoramas 2025_09_29_07_54_42_00183 (2025, Haparandaweg), recording_2024-10-22_07-40-29_00769 (2024, west front), TMX7316010203-001596_pano_0001_000109 (2020, Houthavenkade), recording_2024-10-09_07-28-34_00531 (2024) and TMX7316010203-001875_pano_0003_001677 (2020, the gate building), CC BY 4.0. Per wall in scripts/landmarks/houthavenkade-26-inventory.json."
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012247232 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00183 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 28.8,
+    "heightMetres": 29.1,
     "galleryView": {
-      "theta": 0.6,
-      "phi": 1.1
+      "yawDeg": 140,
+      "pitchDeg": 14
     },
     "bagYear": 2018,
     "materialOverrides": {
-      "ochre": "#b07a45",
-      "brick": "#4e3633",
-      "red": "#7a4639",
-      "greyBrick": "#5d5c60",
-      "stone": "#4a4645",
-      "concrete": "#8d8f91",
-      "sandstone": "#e6e6e2",
-      "white": "#eeeeea",
-      "frame": "#8a8c8a",
-      "glass": "#3f4a52",
-      "canopyGlass": "#9fb0b6",
-      "dark": "#26292c"
+      "frame": "#8d8a80",
+      "glass": "#4f626c",
+      "dark": "#2b2e31",
+      "slate": "#4a4b4d",
+      "bronze": "#4b4742",
+      "canopyGlass": "#a9b9bd",
+      "ochre": "#b98149",
+      "red": "#7d4a40",
+      "brick": "#57484a",
+      "greyBrick": "#85807d",
+      "pink": "#8a5f49",
+      "concrete": "#94979a",
+      "stone": "#e4e3de",
+      "white": "#e9e8e3",
+      "gold": "#b5a58c",
+      "green": "#66724f"
     },
     "attribution": {
-      "title": "Houthavenkade 26 block, Houthavens, Amsterdam (2018)",
-      "author": "Map Recall",
+      "title": "Houthavenkade 26 block, Houthavens",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
       "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00183/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012247232 (CC0): the orange and dark brick Haparandaweg blocks with their glazed erker stacks, the west tower, the blue-grey erker range and the red brick corner block, the Houthavenkade balcony block, the grey townhouses with open sawtooth roof frames and the dark townhouses, and the gate building over its passage, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -101001,7 +100996,7 @@
   },
   {
     "id": "wiborgeiland-76",
-    "name": "Wiborgeiland 76-171 housing row",
+    "name": "Wiborgeiland, the long row of gables",
     "modelUrl": "./models/wiborgeiland-76.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012249707"
@@ -101021,40 +101016,40 @@
         4.87833156,
         52.3940991
       ],
-      "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012249707 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/wiborgeiland-76-footprints.json, bag-shell-prepare.ts); the north-west row of fronts read from the rectified Gemeente Amsterdam panoramas TMX7316010203-002854_pano_0023_000056 (2022) and TMX7316010203-002057_pano_0000_000536 (2021), the south-west corner from TMX7316010203-002026_pano_0000_002874 (2021), CC BY 4.0. The south-east side has only a 2019 building-site capture and is inferred. Per wall in scripts/landmarks/wiborgeiland-76-inventory.json."
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012249707 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002854_pano_0023_000056 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 21,
+    "heightMetres": 18.9,
     "galleryView": {
-      "theta": 3.8,
-      "phi": 1.05
+      "yawDeg": 320,
+      "pitchDeg": 14
     },
-    "bagYear": 2021,
+    "bagYear": 2020,
     "materialOverrides": {
-      "ochre": "#664e42",
-      "red": "#7a4232",
-      "copper": "#6c463a",
-      "greyBrick": "#3a3232",
-      "sandstone": "#b29a7c",
-      "gold": "#a68a6a",
-      "brick": "#7a6454",
-      "stone": "#e4e2dc",
-      "slate": "#4c4e52",
-      "concrete": "#9a9894",
-      "dark": "#2e2c2c",
-      "pink": "#8e3a4a",
-      "frame": "#33312f",
-      "glass": "#4a555c"
+      "frame": "#4b5653",
+      "glass": "#4f626c",
+      "dark": "#2b2e31",
+      "slate": "#4b4a4c",
+      "bronze": "#46494a",
+      "canopyGlass": "#a9bcc0",
+      "brick": "#96594b",
+      "pink": "#b3573f",
+      "greyBrick": "#5f4c46",
+      "ochre": "#ae8862",
+      "sandstone": "#d3b283",
+      "concrete": "#bfae93",
+      "stone": "#efeae0",
+      "red": "#a83250",
+      "white": "#efece4",
+      "green": "#66724f"
     },
     "attribution": {
-      "title": "Wiborgeiland 76-171, Amsterdam (housing row, 2020)",
-      "author": "Map Recall",
+      "title": "Wiborgeiland, the long row of gables",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
       "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002854_pano_0023_000056/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012249707 (CC0): the row of gabled, warehouse and white-bay fronts with their windows, gables, loggias, balconies, shutters and gateway, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -101569,7 +101564,7 @@
   },
   {
     "id": "revaleiland-121",
-    "name": "Revaleiland 121-286 housing block",
+    "name": "Revaleiland, the block with the rounded corners",
     "modelUrl": "./models/revaleiland-121.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012253889"
@@ -101589,38 +101584,35 @@
         4.88035597,
         52.3936686
       ],
-      "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012253889 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/revaleiland-121-footprints.json, bag-shell-prepare.ts); the fronts read from the rectified Gemeente Amsterdam panoramas 2025_09_29_07_54_42_00066, _00060, _00064, _00068, _00074 (2025, SE quay) and recording_2024-10-16_06-25-31_02863, _02868, _02872 (2024, NE), CC BY 4.0; the W and NW walls only have pre-completion captures and are inferred. Per wall in scripts/landmarks/revaleiland-121-inventory.json."
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012253889 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00077 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 17,
+    "heightMetres": 16.8,
     "galleryView": {
-      "theta": 0.9,
-      "phi": 1.05
+      "yawDeg": 160,
+      "pitchDeg": 14
     },
     "bagYear": 2023,
     "materialOverrides": {
-      "brick": "#bf9a72",
-      "sandstone": "#b38e6a",
-      "red": "#b5a08a",
-      "greyBrick": "#5e5953",
-      "stone": "#cdc6b6",
-      "concrete": "#bdb6a4",
-      "dark": "#33322f",
-      "ochre": "#6e5242",
-      "bronze": "#5a4a40",
-      "frame": "#4a3e35",
-      "glass": "#3e4a52",
-      "slate": "#4a4a48"
+      "frame": "#c9bda3",
+      "glass": "#4f626c",
+      "dark": "#2b2e31",
+      "slate": "#4a4b4d",
+      "bronze": "#4a443f",
+      "canopyGlass": "#a9b9bd",
+      "brick": "#c0a38b",
+      "stone": "#cdb49d",
+      "concrete": "#ddd0b2",
+      "green": "#4c5a4c",
+      "white": "#e2ded3"
     },
     "attribution": {
-      "title": "Revaleiland 121-286, Amsterdam (housing block, 2023)",
-      "author": "Map Recall",
-      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00066/",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012253889 (CC0): the banded west block, the proud bays with recessed brick-parapet balconies over a stone colonnade, the paler east block, and the grey gallery block with concrete fins, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "title": "Revaleiland, the block with the rounded corners",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00077/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -314511,6 +314503,5739 @@
      [
       4.8746263,
       52.3944224
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "afzelia-houthavens",
+  "name": "Afzelia, five gables between two brick blocks",
+  "modelUrl": "./models/afzelia-houthavens.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012253602"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88021051,
+    52.3950666
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 57.5,
+   "widthMetres": 63.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.88021051,
+    52.3950666
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012253602 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002057_pano_0000_000507 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 20.2,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2021,
+  "materialOverrides": {
+   "frame": "#4a5058",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4a4e",
+   "bronze": "#3b3d40",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#9a5848",
+   "pink": "#86574c",
+   "greyBrick": "#564b49",
+   "ochre": "#6b5249",
+   "stone": "#d8cfbf",
+   "concrete": "#c8a79a",
+   "white": "#ebe4d3",
+   "green": "#8b9a8a"
+  },
+  "attribution": {
+   "title": "Afzelia, five gables between two brick blocks",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002057_pano_0000_000507/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8804737,
+      52.3950527
+     ],
+     [
+      4.8804768,
+      52.3950504
+     ],
+     [
+      4.8804804,
+      52.3950478
+     ],
+     [
+      4.8806148,
+      52.3951174
+     ],
+     [
+      4.8805991,
+      52.3951287
+     ],
+     [
+      4.880598,
+      52.3951281
+     ],
+     [
+      4.8805929,
+      52.3951316
+     ],
+     [
+      4.8805912,
+      52.3951308
+     ],
+     [
+      4.8805688,
+      52.3951469
+     ],
+     [
+      4.8805705,
+      52.3951478
+     ],
+     [
+      4.8805653,
+      52.3951515
+     ],
+     [
+      4.8805666,
+      52.3951522
+     ],
+     [
+      4.8805662,
+      52.3951524
+     ],
+     [
+      4.8805563,
+      52.3951596
+     ],
+     [
+      4.8805551,
+      52.395159
+     ],
+     [
+      4.8805499,
+      52.3951627
+     ],
+     [
+      4.8805482,
+      52.3951618
+     ],
+     [
+      4.8805262,
+      52.3951777
+     ],
+     [
+      4.8805279,
+      52.3951786
+     ],
+     [
+      4.8805227,
+      52.3951823
+     ],
+     [
+      4.880524,
+      52.395183
+     ],
+     [
+      4.8805136,
+      52.3951904
+     ],
+     [
+      4.8805124,
+      52.3951898
+     ],
+     [
+      4.880507,
+      52.3951936
+     ],
+     [
+      4.8805055,
+      52.3951927
+     ],
+     [
+      4.8804833,
+      52.3952087
+     ],
+     [
+      4.8804849,
+      52.3952095
+     ],
+     [
+      4.8804798,
+      52.3952133
+     ],
+     [
+      4.880481,
+      52.3952139
+     ],
+     [
+      4.8804707,
+      52.3952214
+     ],
+     [
+      4.8804694,
+      52.3952207
+     ],
+     [
+      4.8804641,
+      52.3952246
+     ],
+     [
+      4.8804625,
+      52.3952238
+     ],
+     [
+      4.8804403,
+      52.3952398
+     ],
+     [
+      4.880442,
+      52.3952406
+     ],
+     [
+      4.8804368,
+      52.3952444
+     ],
+     [
+      4.880438,
+      52.395245
+     ],
+     [
+      4.8804227,
+      52.3952562
+     ],
+     [
+      4.8804129,
+      52.3952511
+     ],
+     [
+      4.880414,
+      52.3952503
+     ],
+     [
+      4.8804102,
+      52.3952484
+     ],
+     [
+      4.880412,
+      52.3952472
+     ],
+     [
+      4.8803885,
+      52.3952349
+     ],
+     [
+      4.8803867,
+      52.3952362
+     ],
+     [
+      4.880383,
+      52.3952343
+     ],
+     [
+      4.8803818,
+      52.395235
+     ],
+     [
+      4.8803734,
+      52.3952306
+     ],
+     [
+      4.8803744,
+      52.3952298
+     ],
+     [
+      4.8803434,
+      52.3952138
+     ],
+     [
+      4.8803424,
+      52.3952145
+     ],
+     [
+      4.8803339,
+      52.3952101
+     ],
+     [
+      4.8803349,
+      52.3952094
+     ],
+     [
+      4.8803313,
+      52.3952075
+     ],
+     [
+      4.8803331,
+      52.3952063
+     ],
+     [
+      4.8803094,
+      52.395194
+     ],
+     [
+      4.8803076,
+      52.3951953
+     ],
+     [
+      4.880304,
+      52.3951934
+     ],
+     [
+      4.8803029,
+      52.3951941
+     ],
+     [
+      4.8802932,
+      52.395189
+     ],
+     [
+      4.8802946,
+      52.3951879
+     ],
+     [
+      4.880293,
+      52.395187
+     ],
+     [
+      4.8802925,
+      52.3951874
+     ],
+     [
+      4.8802001,
+      52.3951395
+     ],
+     [
+      4.8802006,
+      52.3951391
+     ],
+     [
+      4.8801989,
+      52.3951382
+     ],
+     [
+      4.8801984,
+      52.3951386
+     ],
+     [
+      4.880105,
+      52.39509
+     ],
+     [
+      4.8801055,
+      52.3950896
+     ],
+     [
+      4.880104,
+      52.3950888
+     ],
+     [
+      4.8801035,
+      52.3950891
+     ],
+     [
+      4.88001,
+      52.3950407
+     ],
+     [
+      4.8800104,
+      52.3950403
+     ],
+     [
+      4.8800087,
+      52.3950394
+     ],
+     [
+      4.8800082,
+      52.3950397
+     ],
+     [
+      4.879916,
+      52.3949919
+     ],
+     [
+      4.8799165,
+      52.3949916
+     ],
+     [
+      4.8799147,
+      52.3949906
+     ],
+     [
+      4.8799142,
+      52.394991
+     ],
+     [
+      4.8798217,
+      52.3949431
+     ],
+     [
+      4.8798222,
+      52.3949427
+     ],
+     [
+      4.8798204,
+      52.3949417
+     ],
+     [
+      4.8798199,
+      52.3949421
+     ],
+     [
+      4.8797879,
+      52.3949255
+     ],
+     [
+      4.8797461,
+      52.3949037
+     ],
+     [
+      4.879745,
+      52.3949045
+     ],
+     [
+      4.8797379,
+      52.3949008
+     ],
+     [
+      4.8797406,
+      52.3948989
+     ],
+     [
+      4.8797007,
+      52.3948783
+     ],
+     [
+      4.8796981,
+      52.3948802
+     ],
+     [
+      4.8796908,
+      52.3948765
+     ],
+     [
+      4.8796971,
+      52.3948719
+     ],
+     [
+      4.8797236,
+      52.3948527
+     ],
+     [
+      4.8797273,
+      52.39485
+     ],
+     [
+      4.8797261,
+      52.3948496
+     ],
+     [
+      4.8797877,
+      52.394805
+     ],
+     [
+      4.879789,
+      52.3948057
+     ],
+     [
+      4.8797975,
+      52.3947995
+     ],
+     [
+      4.8797997,
+      52.3948007
+     ],
+     [
+      4.8798438,
+      52.3947689
+     ],
+     [
+      4.8798416,
+      52.3947677
+     ],
+     [
+      4.8798499,
+      52.3947618
+     ],
+     [
+      4.8798486,
+      52.3947612
+     ],
+     [
+      4.8798642,
+      52.3947499
+     ],
+     [
+      4.8798692,
+      52.3947463
+     ],
+     [
+      4.8798819,
+      52.3947372
+     ],
+     [
+      4.8799347,
+      52.3947644
+     ],
+     [
+      4.8799337,
+      52.3947652
+     ],
+     [
+      4.8799357,
+      52.3947663
+     ],
+     [
+      4.880015,
+      52.3948074
+     ],
+     [
+      4.8800114,
+      52.39481
+     ],
+     [
+      4.8800069,
+      52.3948132
+     ],
+     [
+      4.879933,
+      52.3948666
+     ],
+     [
+      4.8803959,
+      52.395107
+     ],
+     [
+      4.8803965,
+      52.3951067
+     ],
+     [
+      4.8803978,
+      52.3951075
+     ],
+     [
+      4.8804242,
+      52.3950885
+     ],
+     [
+      4.8804737,
+      52.3950527
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "houthavenweg-gables",
+  "name": "Houthavenweg, the gabled block round the raised court",
+  "modelUrl": "./models/houthavenweg-gables.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247551"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87708709,
+    52.39358526
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 63.2,
+   "widthMetres": 72.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.87708709,
+    52.39358526
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012247551 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama recording_2024-10-16_06-25-31_02699 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.1,
+  "galleryView": {
+   "yawDeg": 50,
+   "pitchDeg": 14
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "frame": "#454d54",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4a4e",
+   "bronze": "#4c545b",
+   "canopyGlass": "#b7c8cb",
+   "brick": "#8a7060",
+   "greyBrick": "#5f4d49",
+   "pink": "#7d6a5c",
+   "red": "#a04c3d",
+   "ochre": "#d9683a",
+   "sandstone": "#ece9e0",
+   "stone": "#e6e1d5",
+   "concrete": "#c3c6c2",
+   "green": "#66724f"
+  },
+  "attribution": {
+   "title": "Houthavenweg, the gabled block round the raised court",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-16_06-25-31_02699/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8776645,
+      52.3936082
+     ],
+     [
+      4.877608,
+      52.3936491
+     ],
+     [
+      4.8776021,
+      52.3936534
+     ],
+     [
+      4.8775565,
+      52.3936861
+     ],
+     [
+      4.8775318,
+      52.3937038
+     ],
+     [
+      4.8775035,
+      52.393724
+     ],
+     [
+      4.8774964,
+      52.3937204
+     ],
+     [
+      4.8774733,
+      52.3937085
+     ],
+     [
+      4.8774447,
+      52.3936936
+     ],
+     [
+      4.8774188,
+      52.3936801
+     ],
+     [
+      4.8773661,
+      52.3936527
+     ],
+     [
+      4.877364,
+      52.3936542
+     ],
+     [
+      4.8773398,
+      52.3936716
+     ],
+     [
+      4.8773384,
+      52.3936709
+     ],
+     [
+      4.8773363,
+      52.3936725
+     ],
+     [
+      4.8772361,
+      52.3937446
+     ],
+     [
+      4.8772522,
+      52.3937531
+     ],
+     [
+      4.8771495,
+      52.3938271
+     ],
+     [
+      4.8769931,
+      52.393746
+     ],
+     [
+      4.8768498,
+      52.3936717
+     ],
+     [
+      4.8767905,
+      52.3936409
+     ],
+     [
+      4.8767166,
+      52.3936025
+     ],
+     [
+      4.8766369,
+      52.3935611
+     ],
+     [
+      4.8766338,
+      52.3935594
+     ],
+     [
+      4.8766327,
+      52.3935602
+     ],
+     [
+      4.8766203,
+      52.3935539
+     ],
+     [
+      4.8766294,
+      52.3935472
+     ],
+     [
+      4.8766308,
+      52.3935479
+     ],
+     [
+      4.8766315,
+      52.3935474
+     ],
+     [
+      4.8767024,
+      52.3934964
+     ],
+     [
+      4.8767011,
+      52.3934957
+     ],
+     [
+      4.8767095,
+      52.3934896
+     ],
+     [
+      4.8767106,
+      52.3934902
+     ],
+     [
+      4.8767819,
+      52.393439
+     ],
+     [
+      4.8767807,
+      52.3934383
+     ],
+     [
+      4.8767912,
+      52.3934307
+     ],
+     [
+      4.8767924,
+      52.3934314
+     ],
+     [
+      4.8770313,
+      52.393259
+     ],
+     [
+      4.8771253,
+      52.3933077
+     ],
+     [
+      4.8771992,
+      52.3933461
+     ],
+     [
+      4.8772042,
+      52.3933486
+     ],
+     [
+      4.8776811,
+      52.3935961
+     ],
+     [
+      4.8776645,
+      52.3936082
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "karlskrona-hof",
+  "name": "Court at the Karlskrona side of Libau-eiland, round corners and waves",
+  "modelUrl": "./models/karlskrona-hof.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100100091337"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.8834089,
+    52.391746
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 47.7,
+   "widthMetres": 66.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.8834089,
+    52.391746
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100100091337 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama recording_2025-06-17_10-48-55_00043 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 13.75,
+  "galleryView": {
+   "yawDeg": 340,
+   "pitchDeg": 14
+  },
+  "bagYear": 2025,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#a4503f",
+   "greyBrick": "#aaa39b",
+   "gold": "#d9c49a",
+   "stone": "#e6e2d8",
+   "concrete": "#9f978c",
+   "green": "#b3bda0",
+   "pink": "#8d7466"
+  },
+  "attribution": {
+   "title": "Court at the Karlskrona side of Libau-eiland, round corners and waves",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-17_10-48-55_00043/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8831068,
+      52.3918253
+     ],
+     [
+      4.8830889,
+      52.391816
+     ],
+     [
+      4.8830743,
+      52.3918265
+     ],
+     [
+      4.8831153,
+      52.3918479
+     ],
+     [
+      4.8831438,
+      52.3918275
+     ],
+     [
+      4.8832268,
+      52.3918708
+     ],
+     [
+      4.8836715,
+      52.3917961
+     ],
+     [
+      4.8833896,
+      52.3916478
+     ],
+     [
+      4.8834183,
+      52.3916274
+     ],
+     [
+      4.883376,
+      52.3916051
+     ],
+     [
+      4.8833617,
+      52.3916153
+     ],
+     [
+      4.8833846,
+      52.3916274
+     ],
+     [
+      4.883323,
+      52.3916707
+     ],
+     [
+      4.8833173,
+      52.3916722
+     ],
+     [
+      4.8833111,
+      52.3916725
+     ],
+     [
+      4.883305,
+      52.3916716
+     ],
+     [
+      4.8832998,
+      52.3916695
+     ],
+     [
+      4.8832292,
+      52.3916319
+     ],
+     [
+      4.8833685,
+      52.3915292
+     ],
+     [
+      4.8834819,
+      52.3915816
+     ],
+     [
+      4.8834819,
+      52.3915872
+     ],
+     [
+      4.8835668,
+      52.3916259
+     ],
+     [
+      4.8835673,
+      52.3916321
+     ],
+     [
+      4.8836509,
+      52.3916704
+     ],
+     [
+      4.8836512,
+      52.3916762
+     ],
+     [
+      4.8837355,
+      52.3917154
+     ],
+     [
+      4.8837358,
+      52.3917211
+     ],
+     [
+      4.8838199,
+      52.3917596
+     ],
+     [
+      4.8838207,
+      52.3917658
+     ],
+     [
+      4.8839275,
+      52.3918184
+     ],
+     [
+      4.8839208,
+      52.391816
+     ],
+     [
+      4.883899,
+      52.3918398
+     ],
+     [
+      4.8839057,
+      52.3918422
+     ],
+     [
+      4.8838924,
+      52.3918449
+     ],
+     [
+      4.8832553,
+      52.3919518
+     ],
+     [
+      4.8832513,
+      52.3919572
+     ],
+     [
+      4.8831243,
+      52.3919255
+     ],
+     [
+      4.8830565,
+      52.39189
+     ],
+     [
+      4.8830479,
+      52.3918905
+     ],
+     [
+      4.882987,
+      52.3918533
+     ],
+     [
+      4.8829552,
+      52.3918363
+     ],
+     [
+      4.8831068,
+      52.3918253
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "libau-loodsen",
+  "name": "Libau-eiland, the timber warehouses",
+  "modelUrl": "./models/libau-loodsen.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012254563"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88364437,
+    52.39262141
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 122.7,
+   "widthMetres": 130.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88364437,
+    52.39262141
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012254563 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00049 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.1,
+  "galleryView": {
+   "yawDeg": 230,
+   "pitchDeg": 14
+  },
+  "bagYear": 2023,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#787c80",
+   "bronze": "#3f3f40",
+   "canopyGlass": "#a9b9bd",
+   "blue": "#3b4146",
+   "brick": "#8f6053",
+   "ochre": "#a89c90",
+   "concrete": "#b4b4b0",
+   "gold": "#c2b9aa",
+   "green": "#7b8380",
+   "greyBrick": "#5c6063",
+   "pink": "#7c7067",
+   "stone": "#eeeae0",
+   "white": "#efece4",
+   "copper": "#c4c8ca"
+  },
+  "attribution": {
+   "title": "Libau-eiland, the timber warehouses",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00049/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.883017,
+      52.3924758
+     ],
+     [
+      4.8830281,
+      52.3924679
+     ],
+     [
+      4.883033,
+      52.3924644
+     ],
+     [
+      4.8831044,
+      52.3924135
+     ],
+     [
+      4.8831085,
+      52.3924155
+     ],
+     [
+      4.88311,
+      52.3924162
+     ],
+     [
+      4.8831335,
+      52.392428
+     ],
+     [
+      4.8831477,
+      52.3924177
+     ],
+     [
+      4.8831728,
+      52.3924307
+     ],
+     [
+      4.8831917,
+      52.3924405
+     ],
+     [
+      4.8832029,
+      52.3924463
+     ],
+     [
+      4.8832268,
+      52.3924587
+     ],
+     [
+      4.8833403,
+      52.3923777
+     ],
+     [
+      4.8833365,
+      52.3923757
+     ],
+     [
+      4.8833319,
+      52.3923733
+     ],
+     [
+      4.8832871,
+      52.3923502
+     ],
+     [
+      4.8832588,
+      52.3923356
+     ],
+     [
+      4.8832733,
+      52.3923246
+     ],
+     [
+      4.88325,
+      52.3923131
+     ],
+     [
+      4.8832464,
+      52.3923113
+     ],
+     [
+      4.8833191,
+      52.3922592
+     ],
+     [
+      4.883333,
+      52.3922492
+     ],
+     [
+      4.8839302,
+      52.3925593
+     ],
+     [
+      4.8840658,
+      52.3926296
+     ],
+     [
+      4.8849241,
+      52.3930749
+     ],
+     [
+      4.8849194,
+      52.3930782
+     ],
+     [
+      4.8848241,
+      52.393147
+     ],
+     [
+      4.88471,
+      52.3932297
+     ],
+     [
+      4.8848167,
+      52.3932851
+     ],
+     [
+      4.8847214,
+      52.3933538
+     ],
+     [
+      4.884717,
+      52.393357
+     ],
+     [
+      4.8847157,
+      52.3933579
+     ],
+     [
+      4.8836154,
+      52.3927858
+     ],
+     [
+      4.8834962,
+      52.3927246
+     ],
+     [
+      4.883017,
+      52.3924758
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "libau-noord-oost",
+  "name": "Libau-eiland, U-block east",
+  "modelUrl": "./models/libau-noord-oost.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012570386"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88385182,
+    52.39317602
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 44.2,
+   "widthMetres": 46.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.88385182,
+    52.39317602
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012570386 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00034 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.5,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2024,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#8d5248",
+   "red": "#955146",
+   "greyBrick": "#5a5a64",
+   "ochre": "#b0654a",
+   "stone": "#ebe6da",
+   "white": "#efece4",
+   "pink": "#8b8468",
+   "concrete": "#b9b6ad"
+  },
+  "attribution": {
+   "title": "Libau-eiland, U-block east",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00034/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8833889,
+      52.3931198
+     ],
+     [
+      4.8835795,
+      52.3929836
+     ],
+     [
+      4.8837297,
+      52.3930624
+     ],
+     [
+      4.8836803,
+      52.3930975
+     ],
+     [
+      4.8836153,
+      52.3930632
+     ],
+     [
+      4.8835567,
+      52.3931049
+     ],
+     [
+      4.8838844,
+      52.3932777
+     ],
+     [
+      4.8839916,
+      52.3932006
+     ],
+     [
+      4.8840161,
+      52.3932136
+     ],
+     [
+      4.8840175,
+      52.3932126
+     ],
+     [
+      4.8840194,
+      52.3932137
+     ],
+     [
+      4.884009,
+      52.3932213
+     ],
+     [
+      4.884041,
+      52.3932378
+     ],
+     [
+      4.8840501,
+      52.3932317
+     ],
+     [
+      4.8840771,
+      52.393246
+     ],
+     [
+      4.883886,
+      52.3933819
+     ],
+     [
+      4.8833889,
+      52.3931198
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "libau-noord-west",
+  "name": "Libau-eiland, U-block west with the pavilion",
+  "modelUrl": "./models/libau-noord-west.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012570379",
+   "NL.IMBAG.Pand.0363100012570384"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88307305,
+    52.39284055
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 49.5,
+   "widthMetres": 53.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.88307305,
+    52.39284055
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012570379 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00034 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.5,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2024,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#8d5248",
+   "red": "#955146",
+   "greyBrick": "#5a5a64",
+   "ochre": "#b0654a",
+   "stone": "#ebe6da",
+   "white": "#efece4",
+   "pink": "#8b8468",
+   "concrete": "#b9b6ad"
+  },
+  "attribution": {
+   "title": "Libau-eiland, U-block west with the pavilion",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00034/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8826572,
+       52.3927367
+      ],
+      [
+       4.88283,
+       52.3926121
+      ],
+      [
+       4.8828473,
+       52.3925996
+      ],
+      [
+       4.8829405,
+       52.3926479
+      ],
+      [
+       4.8829334,
+       52.3926531
+      ],
+      [
+       4.8829262,
+       52.3926494
+      ],
+      [
+       4.8828254,
+       52.3927211
+      ],
+      [
+       4.8828913,
+       52.3927554
+      ],
+      [
+       4.8828714,
+       52.3927698
+      ],
+      [
+       4.8828928,
+       52.392781
+      ],
+      [
+       4.8829128,
+       52.3927666
+      ],
+      [
+       4.8831633,
+       52.3928962
+      ],
+      [
+       4.8831444,
+       52.3929099
+      ],
+      [
+       4.8831662,
+       52.3929212
+      ],
+      [
+       4.8831852,
+       52.3929075
+      ],
+      [
+       4.8832519,
+       52.3929421
+      ],
+      [
+       4.8833582,
+       52.3928653
+      ],
+      [
+       4.883359,
+       52.3928647
+      ],
+      [
+       4.8834448,
+       52.3929097
+      ],
+      [
+       4.88344,
+       52.3929131
+      ],
+      [
+       4.8834015,
+       52.3929409
+      ],
+      [
+       4.8833685,
+       52.3929648
+      ],
+      [
+       4.8833307,
+       52.3929921
+      ],
+      [
+       4.8832928,
+       52.3930195
+      ],
+      [
+       4.8832552,
+       52.3930466
+      ],
+      [
+       4.8829801,
+       52.3929042
+      ],
+      [
+       4.8829735,
+       52.392901
+      ],
+      [
+       4.8829727,
+       52.3929017
+      ],
+      [
+       4.8829533,
+       52.3928919
+      ],
+      [
+       4.8829541,
+       52.3928912
+      ],
+      [
+       4.8827409,
+       52.3927805
+      ],
+      [
+       4.8826572,
+       52.3927367
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8830081,
+       52.392798
+      ],
+      [
+       4.8831002,
+       52.3927316
+      ],
+      [
+       4.8831011,
+       52.3927309
+      ],
+      [
+       4.8832021,
+       52.3927832
+      ],
+      [
+       4.8832012,
+       52.3927838
+      ],
+      [
+       4.8831127,
+       52.3928476
+      ],
+      [
+       4.8830873,
+       52.3928344
+      ],
+      [
+       4.8830836,
+       52.3928371
+      ],
+      [
+       4.8830081,
+       52.392798
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "libau-park",
+  "name": "Libau-eiland, park side",
+  "modelUrl": "./models/libau-park.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012251849"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88187358,
+    52.39227604
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 94.4,
+   "widthMetres": 107.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88187358,
+    52.39227604
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012251849 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00042 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.2,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2020,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "greyBrick": "#6b696e",
+   "brick": "#b0533f",
+   "blue": "#4d4e58",
+   "ochre": "#c4ae94",
+   "pink": "#844c47",
+   "green": "#97806f",
+   "gold": "#d0b98f",
+   "stone": "#e2dccd",
+   "concrete": "#c0bdb3"
+  },
+  "attribution": {
+   "title": "Libau-eiland, park side",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00042/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8812972,
+      52.3917965
+     ],
+     [
+      4.8813914,
+      52.391845
+     ],
+     [
+      4.8814754,
+      52.3918887
+     ],
+     [
+      4.8825,
+      52.3924207
+     ],
+     [
+      4.8826774,
+      52.3925133
+     ],
+     [
+      4.8826665,
+      52.3925212
+     ],
+     [
+      4.8826618,
+      52.3925246
+     ],
+     [
+      4.8826154,
+      52.3925582
+     ],
+     [
+      4.8825731,
+      52.392588
+     ],
+     [
+      4.8824872,
+      52.3926502
+     ],
+     [
+      4.8824737,
+      52.3926432
+     ],
+     [
+      4.8824316,
+      52.3926213
+     ],
+     [
+      4.8824244,
+      52.3926175
+     ],
+     [
+      4.8824068,
+      52.3926084
+     ],
+     [
+      4.8823984,
+      52.392604
+     ],
+     [
+      4.8821464,
+      52.3924732
+     ],
+     [
+      4.8821378,
+      52.3924687
+     ],
+     [
+      4.8820707,
+      52.3924338
+     ],
+     [
+      4.8820541,
+      52.3924252
+     ],
+     [
+      4.8818732,
+      52.3923312
+     ],
+     [
+      4.8818596,
+      52.3923242
+     ],
+     [
+      4.8817838,
+      52.3922848
+     ],
+     [
+      4.8817754,
+      52.3922804
+     ],
+     [
+      4.8814567,
+      52.3921149
+     ],
+     [
+      4.8814495,
+      52.3921111
+     ],
+     [
+      4.88128,
+      52.3920231
+     ],
+     [
+      4.8812716,
+      52.3920187
+     ],
+     [
+      4.8812046,
+      52.3919839
+     ],
+     [
+      4.8811876,
+      52.3919751
+     ],
+     [
+      4.8811701,
+      52.391966
+     ],
+     [
+      4.8811629,
+      52.3919623
+     ],
+     [
+      4.8811207,
+      52.3919404
+     ],
+     [
+      4.8811092,
+      52.3919344
+     ],
+     [
+      4.8811075,
+      52.3919335
+     ],
+     [
+      4.8812972,
+      52.3917965
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "libau-zuid",
+  "name": "Libau-eiland, timber sheds south of the bridge",
+  "modelUrl": "./models/libau-zuid.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100100091376",
+   "NL.IMBAG.Pand.0363100100091377"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88291043,
+    52.39210866
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 61.5,
+   "widthMetres": 71.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.88291043,
+    52.39210866
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100100091376 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama recording_2025-06-17_10-48-55_00045 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.1,
+  "galleryView": {
+   "yawDeg": 50,
+   "pitchDeg": 14
+  },
+  "bagYear": 2023,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#787c80",
+   "bronze": "#3f3f40",
+   "canopyGlass": "#a9b9bd",
+   "blue": "#3b4146",
+   "brick": "#8f6053",
+   "ochre": "#a89c90",
+   "concrete": "#b4b4b0",
+   "gold": "#c2b9aa",
+   "green": "#7b8380",
+   "greyBrick": "#5c6063",
+   "pink": "#7c7067",
+   "stone": "#eeeae0",
+   "white": "#efece4",
+   "copper": "#c4c8ca"
+  },
+  "attribution": {
+   "title": "Libau-eiland, timber sheds south of the bridge",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-17_10-48-55_00045/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8826607,
+       52.3920004
+      ],
+      [
+       4.8827464,
+       52.3919384
+      ],
+      [
+       4.883171,
+       52.3921626
+      ],
+      [
+       4.8831496,
+       52.3921763
+      ],
+      [
+       4.883083,
+       52.3922239
+      ],
+      [
+       4.8830548,
+       52.3922096
+      ],
+      [
+       4.8830405,
+       52.3922197
+      ],
+      [
+       4.882676,
+       52.3920261
+      ],
+      [
+       4.8826901,
+       52.3920159
+      ],
+      [
+       4.8826607,
+       52.3920004
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8821313,
+       52.3917386
+      ],
+      [
+       4.8822314,
+       52.3916671
+      ],
+      [
+       4.8826225,
+       52.3918734
+      ],
+      [
+       4.8825356,
+       52.3919342
+      ],
+      [
+       4.8825062,
+       52.3919189
+      ],
+      [
+       4.882492,
+       52.3919291
+      ],
+      [
+       4.8821313,
+       52.3917386
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "memel-153",
+  "name": "Memeleiland, park side",
+  "modelUrl": "./models/memel-153.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012253898"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88262554,
+    52.39321959
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 84.4,
+   "widthMetres": 97.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88262554,
+    52.39321959
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012253898 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama recording_2024-10-16_06-25-31_02611 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.95,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2023,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#b3583f",
+   "red": "#994a3e",
+   "greyBrick": "#6c6660",
+   "blue": "#66717c",
+   "stone": "#eee8da",
+   "white": "#eceae2",
+   "concrete": "#a5a5a0",
+   "ochre": "#a85a2c"
+  },
+  "attribution": {
+   "title": "Memeleiland, park side",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-16_06-25-31_02611/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8836077,
+      52.3935854
+     ],
+     [
+      4.8835567,
+      52.3936223
+     ],
+     [
+      4.8834417,
+      52.3937052
+     ],
+     [
+      4.8834134,
+      52.3936913
+     ],
+     [
+      4.8833916,
+      52.3937079
+     ],
+     [
+      4.8832854,
+      52.3936531
+     ],
+     [
+      4.88329,
+      52.3936498
+     ],
+     [
+      4.8833136,
+      52.3936326
+     ],
+     [
+      4.8833352,
+      52.393617
+     ],
+     [
+      4.8823679,
+      52.3931147
+     ],
+     [
+      4.8823427,
+      52.3931329
+     ],
+     [
+      4.8823222,
+      52.3931476
+     ],
+     [
+      4.8823176,
+      52.3931509
+     ],
+     [
+      4.8822288,
+      52.3931047
+     ],
+     [
+      4.8821943,
+      52.3930869
+     ],
+     [
+      4.8821872,
+      52.3930833
+     ],
+     [
+      4.8821803,
+      52.3930797
+     ],
+     [
+      4.8821857,
+      52.3930759
+     ],
+     [
+      4.8821956,
+      52.3930686
+     ],
+     [
+      4.8821971,
+      52.3930675
+     ],
+     [
+      4.8822655,
+      52.3930176
+     ],
+     [
+      4.8822677,
+      52.3930187
+     ],
+     [
+      4.8822867,
+      52.3930052
+     ],
+     [
+      4.8822844,
+      52.393004
+     ],
+     [
+      4.8823177,
+      52.3929805
+     ],
+     [
+      4.8823362,
+      52.3929674
+     ],
+     [
+      4.8823379,
+      52.3929684
+     ],
+     [
+      4.8823711,
+      52.3929451
+     ],
+     [
+      4.8823828,
+      52.3929511
+     ],
+     [
+      4.8823845,
+      52.3929499
+     ],
+     [
+      4.8825086,
+      52.3930147
+     ],
+     [
+      4.8829194,
+      52.393227
+     ],
+     [
+      4.8836077,
+      52.3935854
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "memel-west",
+  "name": "Memeleiland west, two blocks and the bridge over the passage",
+  "modelUrl": "./models/memel-west.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247159",
+   "NL.IMBAG.Pand.0363100012247158",
+   "NL.IMBAG.Pand.0363100012247250"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88167899,
+    52.39265388
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 93.7,
+   "widthMetres": 106.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88167899,
+    52.39265388
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012247159 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00034 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.05,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#a94c3c",
+   "ochre": "#98806a",
+   "pink": "#7d5f54",
+   "red": "#9a5247",
+   "gold": "#d6c5a0",
+   "blue": "#6b727c",
+   "stone": "#f0ece2",
+   "white": "#eeece5",
+   "concrete": "#b1b2ad"
+  },
+  "attribution": {
+   "title": "Memeleiland west, two blocks and the bridge over the passage",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00034/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8818423,
+       52.3926681
+      ],
+      [
+       4.8818799,
+       52.3926876
+      ],
+      [
+       4.8820061,
+       52.3927531
+      ],
+      [
+       4.8820434,
+       52.3927725
+      ],
+      [
+       4.8821202,
+       52.3928124
+      ],
+      [
+       4.8821578,
+       52.3928319
+      ],
+      [
+       4.882191,
+       52.3928492
+      ],
+      [
+       4.8821925,
+       52.3928624
+      ],
+      [
+       4.8821205,
+       52.3929145
+      ],
+      [
+       4.8820883,
+       52.3929377
+      ],
+      [
+       4.882099,
+       52.392943
+      ],
+      [
+       4.8820684,
+       52.392965
+      ],
+      [
+       4.8820578,
+       52.3929598
+      ],
+      [
+       4.882013,
+       52.3929922
+      ],
+      [
+       4.881947,
+       52.392958
+      ],
+      [
+       4.8819753,
+       52.3929372
+      ],
+      [
+       4.8813118,
+       52.3925932
+      ],
+      [
+       4.8812832,
+       52.3926136
+      ],
+      [
+       4.8812173,
+       52.3925792
+      ],
+      [
+       4.8812189,
+       52.3925781
+      ],
+      [
+       4.8812296,
+       52.3925704
+      ],
+      [
+       4.8812535,
+       52.3925532
+      ],
+      [
+       4.8813124,
+       52.3925109
+      ],
+      [
+       4.8812798,
+       52.3924941
+      ],
+      [
+       4.8813472,
+       52.3924454
+      ],
+      [
+       4.8813798,
+       52.3924622
+      ],
+      [
+       4.8814059,
+       52.3924436
+      ],
+      [
+       4.8814077,
+       52.3924423
+      ],
+      [
+       4.8814256,
+       52.3924516
+      ],
+      [
+       4.8814314,
+       52.3924475
+      ],
+      [
+       4.8814454,
+       52.3924549
+      ],
+      [
+       4.8814397,
+       52.3924589
+      ],
+      [
+       4.8814455,
+       52.3924619
+      ],
+      [
+       4.8814525,
+       52.3924656
+      ],
+      [
+       4.8814903,
+       52.3924852
+      ],
+      [
+       4.8815669,
+       52.392525
+      ],
+      [
+       4.8816046,
+       52.3925446
+      ],
+      [
+       4.8816676,
+       52.3925774
+      ],
+      [
+       4.881668,
+       52.3925771
+      ],
+      [
+       4.8817312,
+       52.3926099
+      ],
+      [
+       4.8817679,
+       52.392629
+      ],
+      [
+       4.8818053,
+       52.3926484
+      ],
+      [
+       4.881805,
+       52.3926487
+      ],
+      [
+       4.8818423,
+       52.3926681
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.88126,
+       52.3923656
+      ],
+      [
+       4.881298,
+       52.3923853
+      ],
+      [
+       4.8813107,
+       52.3923919
+      ],
+      [
+       4.8813164,
+       52.3923879
+      ],
+      [
+       4.8813305,
+       52.3923952
+      ],
+      [
+       4.8813248,
+       52.3923993
+      ],
+      [
+       4.8813425,
+       52.3924084
+      ],
+      [
+       4.8813408,
+       52.3924096
+      ],
+      [
+       4.8813147,
+       52.3924286
+      ],
+      [
+       4.8813472,
+       52.3924454
+      ],
+      [
+       4.8812798,
+       52.3924941
+      ],
+      [
+       4.8812473,
+       52.3924773
+      ],
+      [
+       4.8811885,
+       52.3925195
+      ],
+      [
+       4.8811646,
+       52.3925368
+      ],
+      [
+       4.8811541,
+       52.3925443
+      ],
+      [
+       4.8811524,
+       52.3925456
+      ],
+      [
+       4.8810864,
+       52.3925114
+      ],
+      [
+       4.8811147,
+       52.3924909
+      ],
+      [
+       4.8810588,
+       52.3924619
+      ],
+      [
+       4.8807833,
+       52.3923186
+      ],
+      [
+       4.8807484,
+       52.3923005
+      ],
+      [
+       4.8807273,
+       52.3922895
+      ],
+      [
+       4.8806987,
+       52.3923101
+      ],
+      [
+       4.8806527,
+       52.3922864
+      ],
+      [
+       4.8806329,
+       52.3922757
+      ],
+      [
+       4.8806725,
+       52.3922471
+      ],
+      [
+       4.8806625,
+       52.392242
+      ],
+      [
+       4.8806726,
+       52.3922212
+      ],
+      [
+       4.8807049,
+       52.3922113
+      ],
+      [
+       4.880715,
+       52.3922165
+      ],
+      [
+       4.8808131,
+       52.3921457
+      ],
+      [
+       4.880834,
+       52.3921447
+      ],
+      [
+       4.8808677,
+       52.3921621
+      ],
+      [
+       4.8809056,
+       52.3921817
+      ],
+      [
+       4.880945,
+       52.3922021
+      ],
+      [
+       4.8809452,
+       52.392202
+      ],
+      [
+       4.8809822,
+       52.3922212
+      ],
+      [
+       4.8810197,
+       52.3922407
+      ],
+      [
+       4.8810826,
+       52.3922733
+      ],
+      [
+       4.8810822,
+       52.3922736
+      ],
+      [
+       4.8811454,
+       52.3923065
+      ],
+      [
+       4.8811831,
+       52.3923261
+      ],
+      [
+       4.8812202,
+       52.3923454
+      ],
+      [
+       4.8812206,
+       52.3923451
+      ],
+      [
+       4.88126,
+       52.3923656
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8806329,
+       52.3922757
+      ],
+      [
+       4.8808131,
+       52.3921457
+      ],
+      [
+       4.880834,
+       52.3921447
+      ],
+      [
+       4.880945,
+       52.3922021
+      ],
+      [
+       4.8809452,
+       52.392202
+      ],
+      [
+       4.8810826,
+       52.3922733
+      ],
+      [
+       4.8810822,
+       52.3922736
+      ],
+      [
+       4.8812202,
+       52.3923454
+      ],
+      [
+       4.8812206,
+       52.3923451
+      ],
+      [
+       4.8816676,
+       52.3925774
+      ],
+      [
+       4.881668,
+       52.3925771
+      ],
+      [
+       4.8818053,
+       52.3926484
+      ],
+      [
+       4.881805,
+       52.3926487
+      ],
+      [
+       4.882191,
+       52.3928492
+      ],
+      [
+       4.8821925,
+       52.3928624
+      ],
+      [
+       4.882013,
+       52.3929922
+      ],
+      [
+       4.8812173,
+       52.3925792
+      ],
+      [
+       4.8811524,
+       52.3925456
+      ],
+      [
+       4.8806329,
+       52.3922757
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "narva-247036",
+  "name": "Narva-eiland 247036",
+  "modelUrl": "./models/narva-247036.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247036"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88014022,
+    52.39232905
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 35.1,
+   "widthMetres": 35.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88014022,
+    52.39232905
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012247036 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2022-06-22_03-002621_pano_0006_000148 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.1,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "frame": "#3f4649",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#54585a",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#86705f",
+   "red": "#b2604a",
+   "pink": "#87534d",
+   "greyBrick": "#9b9289",
+   "blue": "#84898f",
+   "ochre": "#c9a970",
+   "stone": "#e6e3da",
+   "white": "#efede6",
+   "concrete": "#b9b3aa",
+   "green": "#6f6468"
+  },
+  "attribution": {
+   "title": "Narva-eiland 247036",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2022-06-22_03-002621_pano_0006_000148/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8803435,
+      52.3923423
+     ],
+     [
+      4.8803472,
+      52.3923396
+     ],
+     [
+      4.8804111,
+      52.3923727
+     ],
+     [
+      4.880386,
+      52.3924248
+     ],
+     [
+      4.8803742,
+      52.3924492
+     ],
+     [
+      4.8803495,
+      52.3925004
+     ],
+     [
+      4.8803488,
+      52.3925
+     ],
+     [
+      4.880228,
+      52.3924372
+     ],
+     [
+      4.880226,
+      52.3924386
+     ],
+     [
+      4.8801565,
+      52.3924025
+     ],
+     [
+      4.8801585,
+      52.3924011
+     ],
+     [
+      4.8800466,
+      52.3923429
+     ],
+     [
+      4.8800182,
+      52.3923636
+     ],
+     [
+      4.8800135,
+      52.3923611
+     ],
+     [
+      4.8799557,
+      52.3923312
+     ],
+     [
+      4.8799186,
+      52.3923119
+     ],
+     [
+      4.8799131,
+      52.3923159
+     ],
+     [
+      4.8798904,
+      52.392304
+     ],
+     [
+      4.8798958,
+      52.3923001
+     ],
+     [
+      4.8798891,
+      52.3922966
+     ],
+     [
+      4.8798884,
+      52.3922963
+     ],
+     [
+      4.8800454,
+      52.3921832
+     ],
+     [
+      4.8800832,
+      52.3922028
+     ],
+     [
+      4.8800889,
+      52.3921988
+     ],
+     [
+      4.8801119,
+      52.3922107
+     ],
+     [
+      4.8801063,
+      52.3922148
+     ],
+     [
+      4.8801749,
+      52.3922503
+     ],
+     [
+      4.8801711,
+      52.3922531
+     ],
+     [
+      4.8801642,
+      52.3922582
+     ],
+     [
+      4.8801664,
+      52.3922596
+     ],
+     [
+      4.8802796,
+      52.3923183
+     ],
+     [
+      4.8803361,
+      52.3923476
+     ],
+     [
+      4.8803435,
+      52.3923423
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "narva-247037",
+  "name": "Narva-eiland 247037",
+  "modelUrl": "./models/narva-247037.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247037",
+   "NL.IMBAG.Pand.0363100012247047"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88086874,
+    52.39268491
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 115.5,
+   "widthMetres": 133.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88086874,
+    52.39268491
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012247037 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2022-06-22_03-002621_pano_0006_000148 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.1,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "frame": "#3f4649",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#54585a",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#86705f",
+   "red": "#b2604a",
+   "pink": "#87534d",
+   "greyBrick": "#9b9289",
+   "blue": "#84898f",
+   "ochre": "#c9a970",
+   "stone": "#e6e3da",
+   "white": "#efede6",
+   "concrete": "#b9b3aa",
+   "green": "#6f6468"
+  },
+  "attribution": {
+   "title": "Narva-eiland 247037",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2022-06-22_03-002621_pano_0006_000148/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8810481,
+       52.3927079
+      ],
+      [
+       4.8810515,
+       52.3927055
+      ],
+      [
+       4.8811196,
+       52.3927409
+      ],
+      [
+       4.8811253,
+       52.3927367
+      ],
+      [
+       4.8811487,
+       52.3927488
+      ],
+      [
+       4.8811429,
+       52.392753
+      ],
+      [
+       4.8811808,
+       52.3927727
+      ],
+      [
+       4.8811759,
+       52.3927763
+      ],
+      [
+       4.8811476,
+       52.3927968
+      ],
+      [
+       4.8811541,
+       52.3928002
+      ],
+      [
+       4.8811338,
+       52.3928151
+      ],
+      [
+       4.8811271,
+       52.3928117
+      ],
+      [
+       4.8811208,
+       52.3928163
+      ],
+      [
+       4.8810243,
+       52.3928858
+      ],
+      [
+       4.8810238,
+       52.3928855
+      ],
+      [
+       4.8810171,
+       52.392882
+      ],
+      [
+       4.8810116,
+       52.392886
+      ],
+      [
+       4.8809884,
+       52.392874
+      ],
+      [
+       4.880994,
+       52.39287
+      ],
+      [
+       4.8809588,
+       52.3928518
+      ],
+      [
+       4.8808988,
+       52.3928206
+      ],
+      [
+       4.8808947,
+       52.3928185
+      ],
+      [
+       4.8809231,
+       52.3927977
+      ],
+      [
+       4.8806904,
+       52.3926769
+      ],
+      [
+       4.8806884,
+       52.3926783
+      ],
+      [
+       4.8805578,
+       52.3926105
+      ],
+      [
+       4.8805598,
+       52.3926091
+      ],
+      [
+       4.8804244,
+       52.3925388
+      ],
+      [
+       4.8804237,
+       52.3925384
+      ],
+      [
+       4.8804701,
+       52.3924409
+      ],
+      [
+       4.8804844,
+       52.3924108
+      ],
+      [
+       4.8805765,
+       52.3924588
+      ],
+      [
+       4.8805732,
+       52.3924613
+      ],
+      [
+       4.8805654,
+       52.392467
+      ],
+      [
+       4.8806759,
+       52.392524
+      ],
+      [
+       4.8806773,
+       52.3925247
+      ],
+      [
+       4.8806794,
+       52.3925232
+      ],
+      [
+       4.8807166,
+       52.3925426
+      ],
+      [
+       4.8807223,
+       52.3925386
+      ],
+      [
+       4.8807781,
+       52.3925675
+      ],
+      [
+       4.8807725,
+       52.3925717
+      ],
+      [
+       4.8808095,
+       52.392591
+      ],
+      [
+       4.880808,
+       52.392593
+      ],
+      [
+       4.8809887,
+       52.3926866
+      ],
+      [
+       4.8810404,
+       52.3927135
+      ],
+      [
+       4.8810481,
+       52.3927079
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8798884,
+       52.3922963
+      ],
+      [
+       4.8800454,
+       52.3921832
+      ],
+      [
+       4.8804111,
+       52.3923727
+      ],
+      [
+       4.8804,
+       52.3923956
+      ],
+      [
+       4.8804844,
+       52.3924108
+      ],
+      [
+       4.8818413,
+       52.3931153
+      ],
+      [
+       4.8816839,
+       52.3932281
+      ],
+      [
+       4.8798884,
+       52.3922963
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "narva-247038",
+  "name": "Narva-eiland 247038",
+  "modelUrl": "./models/narva-247038.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247038"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88156404,
+    52.39307114
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 40.9,
+   "widthMetres": 42.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.88156404,
+    52.39307114
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012247038 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-16_06-25-31_02619 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.1,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "frame": "#3f4649",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#54585a",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#86705f",
+   "red": "#b2604a",
+   "pink": "#87534d",
+   "greyBrick": "#9b9289",
+   "blue": "#84898f",
+   "ochre": "#c9a970",
+   "stone": "#e6e3da",
+   "white": "#efede6",
+   "concrete": "#b9b3aa",
+   "green": "#6f6468"
+  },
+  "attribution": {
+   "title": "Narva-eiland 247038",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-16_06-25-31_02619/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8818216,
+      52.3931294
+     ],
+     [
+      4.8817871,
+      52.3931541
+     ],
+     [
+      4.8817936,
+      52.3931575
+     ],
+     [
+      4.8817731,
+      52.3931724
+     ],
+     [
+      4.8817664,
+      52.393169
+     ],
+     [
+      4.8816839,
+      52.3932281
+     ],
+     [
+      4.8816772,
+      52.3932246
+     ],
+     [
+      4.8816715,
+      52.3932287
+     ],
+     [
+      4.8816485,
+      52.3932168
+     ],
+     [
+      4.8816542,
+      52.3932127
+     ],
+     [
+      4.8816177,
+      52.3931937
+     ],
+     [
+      4.8816161,
+      52.3931929
+     ],
+     [
+      4.8815612,
+      52.3931644
+     ],
+     [
+      4.8815549,
+      52.3931612
+     ],
+     [
+      4.8815545,
+      52.3931614
+     ],
+     [
+      4.8815514,
+      52.3931598
+     ],
+     [
+      4.8815541,
+      52.393158
+     ],
+     [
+      4.8815396,
+      52.3931508
+     ],
+     [
+      4.8815057,
+      52.3931335
+     ],
+     [
+      4.8814676,
+      52.3931141
+     ],
+     [
+      4.8814659,
+      52.3931154
+     ],
+     [
+      4.8814637,
+      52.3931142
+     ],
+     [
+      4.881464,
+      52.393114
+     ],
+     [
+      4.8814624,
+      52.3931131
+     ],
+     [
+      4.8814612,
+      52.3931125
+     ],
+     [
+      4.8814339,
+      52.3930983
+     ],
+     [
+      4.8814603,
+      52.3930794
+     ],
+     [
+      4.8813393,
+      52.3930165
+     ],
+     [
+      4.8813416,
+      52.393015
+     ],
+     [
+      4.8812211,
+      52.3929527
+     ],
+     [
+      4.8812209,
+      52.3929526
+     ],
+     [
+      4.8813446,
+      52.3928635
+     ],
+     [
+      4.8813493,
+      52.3928601
+     ],
+     [
+      4.8814185,
+      52.392896
+     ],
+     [
+      4.8814151,
+      52.3928985
+     ],
+     [
+      4.8814074,
+      52.392904
+     ],
+     [
+      4.8814551,
+      52.3929284
+     ],
+     [
+      4.881459,
+      52.3929304
+     ],
+     [
+      4.881461,
+      52.3929289
+     ],
+     [
+      4.8814979,
+      52.392948
+     ],
+     [
+      4.8815037,
+      52.3929439
+     ],
+     [
+      4.8815598,
+      52.3929729
+     ],
+     [
+      4.881554,
+      52.3929771
+     ],
+     [
+      4.8815914,
+      52.3929965
+     ],
+     [
+      4.8815846,
+      52.3930011
+     ],
+     [
+      4.8815856,
+      52.3930017
+     ],
+     [
+      4.8816963,
+      52.3930591
+     ],
+     [
+      4.8817083,
+      52.3930504
+     ],
+     [
+      4.8817116,
+      52.393048
+     ],
+     [
+      4.8817802,
+      52.3930836
+     ],
+     [
+      4.881786,
+      52.3930796
+     ],
+     [
+      4.8818095,
+      52.3930916
+     ],
+     [
+      4.8818037,
+      52.3930958
+     ],
+     [
+      4.8818413,
+      52.3931153
+     ],
+     [
+      4.8818216,
+      52.3931294
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "narva-250155",
+  "name": "Narva-eiland 250155",
+  "modelUrl": "./models/narva-250155.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012250155",
+   "NL.IMBAG.Pand.0363100012250162"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88098361,
+    52.39307149
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 122,
+   "widthMetres": 141.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88098361,
+    52.39307149
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012250155 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00059 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.1,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2019,
+  "materialOverrides": {
+   "frame": "#3f4649",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#54585a",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#86705f",
+   "red": "#b2604a",
+   "pink": "#87534d",
+   "greyBrick": "#9b9289",
+   "blue": "#84898f",
+   "ochre": "#c9a970",
+   "stone": "#e6e3da",
+   "white": "#efede6",
+   "concrete": "#b9b3aa",
+   "green": "#6f6468"
+  },
+  "attribution": {
+   "title": "Narva-eiland 250155",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00059/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8812854,
+       52.3931629
+      ],
+      [
+       4.8812865,
+       52.3931634
+      ],
+      [
+       4.8812901,
+       52.3931653
+      ],
+      [
+       4.881287,
+       52.3931676
+      ],
+      [
+       4.8813154,
+       52.3931823
+      ],
+      [
+       4.8813185,
+       52.3931801
+      ],
+      [
+       4.881331,
+       52.3931866
+      ],
+      [
+       4.8813279,
+       52.3931889
+      ],
+      [
+       4.8813561,
+       52.3932035
+      ],
+      [
+       4.8813593,
+       52.3932013
+      ],
+      [
+       4.881484,
+       52.393266
+      ],
+      [
+       4.881511,
+       52.39328
+      ],
+      [
+       4.8814898,
+       52.3932952
+      ],
+      [
+       4.8815499,
+       52.3933261
+      ],
+      [
+       4.8814304,
+       52.3934121
+      ],
+      [
+       4.8814257,
+       52.3934154
+      ],
+      [
+       4.8814134,
+       52.3934242
+      ],
+      [
+       4.8812882,
+       52.3933592
+      ],
+      [
+       4.881312,
+       52.3933421
+      ],
+      [
+       4.8812508,
+       52.3933103
+      ],
+      [
+       4.881227,
+       52.3933275
+      ],
+      [
+       4.8810463,
+       52.3932336
+      ],
+      [
+       4.8810701,
+       52.3932165
+      ],
+      [
+       4.8809487,
+       52.3931535
+      ],
+      [
+       4.880925,
+       52.3931707
+      ],
+      [
+       4.8806874,
+       52.3930473
+      ],
+      [
+       4.8807111,
+       52.3930301
+      ],
+      [
+       4.8804042,
+       52.3928708
+      ],
+      [
+       4.8803804,
+       52.3928879
+      ],
+      [
+       4.880281,
+       52.3928363
+      ],
+      [
+       4.8802814,
+       52.3928354
+      ],
+      [
+       4.8802921,
+       52.3928131
+      ],
+      [
+       4.8802942,
+       52.3928086
+      ],
+      [
+       4.8803435,
+       52.3927054
+      ],
+      [
+       4.8803443,
+       52.3927058
+      ],
+      [
+       4.8804463,
+       52.3927585
+      ],
+      [
+       4.8804715,
+       52.3927406
+      ],
+      [
+       4.880536,
+       52.3927741
+      ],
+      [
+       4.8805377,
+       52.392775
+      ],
+      [
+       4.880593,
+       52.3928037
+      ],
+      [
+       4.8805945,
+       52.3928045
+      ],
+      [
+       4.8806927,
+       52.3928555
+      ],
+      [
+       4.8807438,
+       52.392882
+      ],
+      [
+       4.8808136,
+       52.3929182
+      ],
+      [
+       4.8808395,
+       52.3929316
+      ],
+      [
+       4.8808437,
+       52.3929338
+      ],
+      [
+       4.8808178,
+       52.3929528
+      ],
+      [
+       4.881052,
+       52.3930743
+      ],
+      [
+       4.8810782,
+       52.3930556
+      ],
+      [
+       4.8810823,
+       52.3930577
+      ],
+      [
+       4.8811082,
+       52.3930712
+      ],
+      [
+       4.8811781,
+       52.3931074
+      ],
+      [
+       4.8812039,
+       52.3931208
+      ],
+      [
+       4.8812083,
+       52.3931231
+      ],
+      [
+       4.8811824,
+       52.3931418
+      ],
+      [
+       4.8812337,
+       52.3931683
+      ],
+      [
+       4.8812596,
+       52.3931496
+      ],
+      [
+       4.8812854,
+       52.3931629
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8814134,
+       52.3934242
+      ],
+      [
+       4.880281,
+       52.3928363
+      ],
+      [
+       4.8795049,
+       52.392434
+      ],
+      [
+       4.8796623,
+       52.3923205
+      ],
+      [
+       4.8802148,
+       52.3926074
+      ],
+      [
+       4.8804715,
+       52.3927406
+      ],
+      [
+       4.8808437,
+       52.3929338
+      ],
+      [
+       4.8810782,
+       52.3930556
+      ],
+      [
+       4.8812596,
+       52.3931496
+      ],
+      [
+       4.881484,
+       52.393266
+      ],
+      [
+       4.881511,
+       52.39328
+      ],
+      [
+       4.8815707,
+       52.3933109
+      ],
+      [
+       4.8814134,
+       52.3934242
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "narva-250156",
+  "name": "Narva-eiland 250156",
+  "modelUrl": "./models/narva-250156.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012250156"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87991537,
+    52.39253363
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 51.2,
+   "widthMetres": 50.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.87991537,
+    52.39253363
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012250156 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00081 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.1,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2019,
+  "materialOverrides": {
+   "frame": "#3f4649",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#54585a",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#86705f",
+   "red": "#b2604a",
+   "pink": "#87534d",
+   "greyBrick": "#9b9289",
+   "blue": "#84898f",
+   "ochre": "#c9a970",
+   "stone": "#e6e3da",
+   "white": "#efede6",
+   "concrete": "#b9b3aa",
+   "green": "#6f6468"
+  },
+  "attribution": {
+   "title": "Narva-eiland 250156",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00081/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8802696,
+      52.3926678
+     ],
+     [
+      4.8802189,
+      52.3927748
+     ],
+     [
+      4.8802076,
+      52.3927983
+     ],
+     [
+      4.880114,
+      52.3927498
+     ],
+     [
+      4.8800554,
+      52.3927194
+     ],
+     [
+      4.8800791,
+      52.3927023
+     ],
+     [
+      4.8798365,
+      52.3925765
+     ],
+     [
+      4.8798128,
+      52.3925936
+     ],
+     [
+      4.8795713,
+      52.3924683
+     ],
+     [
+      4.879595,
+      52.3924512
+     ],
+     [
+      4.8795287,
+      52.3924168
+     ],
+     [
+      4.879641,
+      52.3923358
+     ],
+     [
+      4.8796446,
+      52.3923377
+     ],
+     [
+      4.8797007,
+      52.3923667
+     ],
+     [
+      4.8797221,
+      52.3923515
+     ],
+     [
+      4.8798447,
+      52.3924153
+     ],
+     [
+      4.8798519,
+      52.3924191
+     ],
+     [
+      4.879826,
+      52.3924379
+     ],
+     [
+      4.8798812,
+      52.3924664
+     ],
+     [
+      4.8799377,
+      52.3924959
+     ],
+     [
+      4.8799634,
+      52.3924772
+     ],
+     [
+      4.8800638,
+      52.3925292
+     ],
+     [
+      4.8801148,
+      52.3925556
+     ],
+     [
+      4.8802148,
+      52.3926074
+     ],
+     [
+      4.8801887,
+      52.3926263
+     ],
+     [
+      4.8802696,
+      52.3926678
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "narva-252366",
+  "name": "Narva-eiland, north-eastern rows",
+  "modelUrl": "./models/narva-252366.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012252366"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88226411,
+    52.3935784
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 103.4,
+   "widthMetres": 111.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88226411,
+    52.3935784
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012252366 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00020 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 16.1,
+  "galleryView": {
+   "yawDeg": 235,
+   "pitchDeg": 14
+  },
+  "bagYear": 2021,
+  "materialOverrides": {
+   "frame": "#3f4649",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#54585a",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#77665c",
+   "red": "#b46c53",
+   "pink": "#80534e",
+   "greyBrick": "#9b9289",
+   "blue": "#828a90",
+   "ochre": "#c4aa72",
+   "stone": "#e6e3da",
+   "white": "#efede6",
+   "concrete": "#b9b3aa"
+  },
+  "attribution": {
+   "title": "Narva-eiland, north-eastern rows",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00020/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8832128,
+      52.3938269
+     ],
+     [
+      4.8832082,
+      52.3938302
+     ],
+     [
+      4.8830725,
+      52.3939273
+     ],
+     [
+      4.8829239,
+      52.3940345
+     ],
+     [
+      4.8827891,
+      52.3941319
+     ],
+     [
+      4.8827844,
+      52.3941352
+     ],
+     [
+      4.8815819,
+      52.3935111
+     ],
+     [
+      4.8815934,
+      52.3935028
+     ],
+     [
+      4.8815985,
+      52.3934991
+     ],
+     [
+      4.8817193,
+      52.3934117
+     ],
+     [
+      4.8818717,
+      52.393302
+     ],
+     [
+      4.8818718,
+      52.3933019
+     ],
+     [
+      4.8819931,
+      52.3932147
+     ],
+     [
+      4.8819976,
+      52.3932114
+     ],
+     [
+      4.8819979,
+      52.3932112
+     ],
+     [
+      4.8820097,
+      52.3932027
+     ],
+     [
+      4.8832128,
+      52.3938269
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "revaleiland-186",
+  "name": "Revaleiland, the red block with the twin shafts",
+  "modelUrl": "./models/revaleiland-186.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012250186"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88135681,
+    52.39408658
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 86.4,
+   "widthMetres": 87.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.88135681,
+    52.39408658
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012250186 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00005 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.6,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2020,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#46403f",
+   "bronze": "#4b4742",
+   "canopyGlass": "#b7c8cb",
+   "brick": "#c0644b",
+   "greyBrick": "#6b605c",
+   "white": "#efece3",
+   "stone": "#e9e5da",
+   "pink": "#8e3035",
+   "red": "#b5303c",
+   "ochre": "#dd6a35",
+   "green": "#66724f",
+   "sandstone": "#efece3"
+  },
+  "attribution": {
+   "title": "Revaleiland, the red block with the twin shafts",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00005/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8819701,
+      52.3941253
+     ],
+     [
+      4.8818888,
+      52.394184
+     ],
+     [
+      4.8818956,
+      52.3941876
+     ],
+     [
+      4.881873,
+      52.394204
+     ],
+     [
+      4.8818661,
+      52.3942004
+     ],
+     [
+      4.8817164,
+      52.3943084
+     ],
+     [
+      4.8817232,
+      52.394312
+     ],
+     [
+      4.8817005,
+      52.3943284
+     ],
+     [
+      4.8816936,
+      52.3943248
+     ],
+     [
+      4.8816863,
+      52.3943301
+     ],
+     [
+      4.8816931,
+      52.3943337
+     ],
+     [
+      4.8816702,
+      52.39435
+     ],
+     [
+      4.8816635,
+      52.3943465
+     ],
+     [
+      4.8815136,
+      52.3944547
+     ],
+     [
+      4.8815204,
+      52.3944582
+     ],
+     [
+      4.8814976,
+      52.3944745
+     ],
+     [
+      4.8814909,
+      52.3944711
+     ],
+     [
+      4.8814329,
+      52.3945129
+     ],
+     [
+      4.8814397,
+      52.3945164
+     ],
+     [
+      4.8814151,
+      52.3945341
+     ],
+     [
+      4.8813481,
+      52.394499
+     ],
+     [
+      4.881349,
+      52.3944984
+     ],
+     [
+      4.8810801,
+      52.3943589
+     ],
+     [
+      4.8810745,
+      52.3943629
+     ],
+     [
+      4.8810476,
+      52.3943493
+     ],
+     [
+      4.8810534,
+      52.3943451
+     ],
+     [
+      4.8810444,
+      52.3943404
+     ],
+     [
+      4.8810387,
+      52.3943445
+     ],
+     [
+      4.881012,
+      52.3943307
+     ],
+     [
+      4.8810178,
+      52.3943266
+     ],
+     [
+      4.8806885,
+      52.3941557
+     ],
+     [
+      4.8809423,
+      52.3939726
+     ],
+     [
+      4.8809357,
+      52.3939691
+     ],
+     [
+      4.8809585,
+      52.3939526
+     ],
+     [
+      4.8809652,
+      52.3939561
+     ],
+     [
+      4.8809725,
+      52.3939508
+     ],
+     [
+      4.8809659,
+      52.3939474
+     ],
+     [
+      4.8809887,
+      52.3939308
+     ],
+     [
+      4.8809954,
+      52.3939343
+     ],
+     [
+      4.8812347,
+      52.3937618
+     ],
+     [
+      4.8812353,
+      52.3937613
+     ],
+     [
+      4.881236,
+      52.3937608
+     ],
+     [
+      4.8812367,
+      52.3937603
+     ],
+     [
+      4.8812375,
+      52.3937599
+     ],
+     [
+      4.8812383,
+      52.3937595
+     ],
+     [
+      4.8812404,
+      52.3937586
+     ],
+     [
+      4.8812426,
+      52.3937579
+     ],
+     [
+      4.8812449,
+      52.3937573
+     ],
+     [
+      4.8812474,
+      52.3937569
+     ],
+     [
+      4.8812499,
+      52.3937566
+     ],
+     [
+      4.8812525,
+      52.3937566
+     ],
+     [
+      4.881255,
+      52.3937567
+     ],
+     [
+      4.8812575,
+      52.393757
+     ],
+     [
+      4.8812599,
+      52.3937575
+     ],
+     [
+      4.8812622,
+      52.3937581
+     ],
+     [
+      4.8812644,
+      52.3937589
+     ],
+     [
+      4.8812664,
+      52.3937599
+     ],
+     [
+      4.8815787,
+      52.3939221
+     ],
+     [
+      4.8815844,
+      52.3939179
+     ],
+     [
+      4.8816111,
+      52.3939318
+     ],
+     [
+      4.8816054,
+      52.3939359
+     ],
+     [
+      4.8816144,
+      52.3939406
+     ],
+     [
+      4.88162,
+      52.3939365
+     ],
+     [
+      4.8816468,
+      52.3939504
+     ],
+     [
+      4.8816411,
+      52.3939545
+     ],
+     [
+      4.8819701,
+      52.3941253
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "revaleiland-187",
+  "name": "De Nieuwe Houthaven, Revaleiland",
+  "modelUrl": "./models/revaleiland-187.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012250187"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87904038,
+    52.39297392
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 78.7,
+   "widthMetres": 93.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.87904038,
+    52.39297392
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012250187 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00081 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.5,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2019,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#b7c8cb",
+   "brick": "#cda27e",
+   "ochre": "#c6a681",
+   "greyBrick": "#75605a",
+   "white": "#efede7",
+   "red": "#a02c42",
+   "concrete": "#e4e3dd"
+  },
+  "attribution": {
+   "title": "De Nieuwe Houthaven, Revaleiland",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00081/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.879568,
+      52.3933786
+     ],
+     [
+      4.8795331,
+      52.3933791
+     ],
+     [
+      4.8792378,
+      52.3933838
+     ],
+     [
+      4.8791788,
+      52.3933712
+     ],
+     [
+      4.8788267,
+      52.3931886
+     ],
+     [
+      4.8788217,
+      52.3931922
+     ],
+     [
+      4.8787937,
+      52.3931867
+     ],
+     [
+      4.8787803,
+      52.393171
+     ],
+     [
+      4.8787857,
+      52.3931672
+     ],
+     [
+      4.8787758,
+      52.3931621
+     ],
+     [
+      4.8787781,
+      52.3931603
+     ],
+     [
+      4.8786962,
+      52.393118
+     ],
+     [
+      4.8786938,
+      52.3931197
+     ],
+     [
+      4.878648,
+      52.393096
+     ],
+     [
+      4.8786392,
+      52.3930915
+     ],
+     [
+      4.8786368,
+      52.39309
+     ],
+     [
+      4.8786347,
+      52.3930884
+     ],
+     [
+      4.8786329,
+      52.3930867
+     ],
+     [
+      4.8786313,
+      52.3930849
+     ],
+     [
+      4.8786299,
+      52.393083
+     ],
+     [
+      4.8786289,
+      52.393081
+     ],
+     [
+      4.8786282,
+      52.393079
+     ],
+     [
+      4.8786278,
+      52.393077
+     ],
+     [
+      4.8786277,
+      52.3930749
+     ],
+     [
+      4.8786279,
+      52.3930729
+     ],
+     [
+      4.8786284,
+      52.3930709
+     ],
+     [
+      4.8786292,
+      52.3930689
+     ],
+     [
+      4.8786303,
+      52.3930669
+     ],
+     [
+      4.8786317,
+      52.3930651
+     ],
+     [
+      4.8786334,
+      52.3930633
+     ],
+     [
+      4.8786353,
+      52.3930616
+     ],
+     [
+      4.878752,
+      52.3929775
+     ],
+     [
+      4.8787471,
+      52.392975
+     ],
+     [
+      4.8787555,
+      52.3929648
+     ],
+     [
+      4.8787709,
+      52.3929579
+     ],
+     [
+      4.8787757,
+      52.3929604
+     ],
+     [
+      4.8787801,
+      52.3929573
+     ],
+     [
+      4.8787752,
+      52.3929547
+     ],
+     [
+      4.8787837,
+      52.3929444
+     ],
+     [
+      4.878799,
+      52.3929376
+     ],
+     [
+      4.8788039,
+      52.3929401
+     ],
+     [
+      4.8788959,
+      52.3928738
+     ],
+     [
+      4.8789827,
+      52.392811
+     ],
+     [
+      4.8789776,
+      52.3928084
+     ],
+     [
+      4.8789861,
+      52.3927982
+     ],
+     [
+      4.8790012,
+      52.3927913
+     ],
+     [
+      4.8790063,
+      52.392794
+     ],
+     [
+      4.8790109,
+      52.3927907
+     ],
+     [
+      4.8790059,
+      52.3927881
+     ],
+     [
+      4.8790144,
+      52.3927778
+     ],
+     [
+      4.8790297,
+      52.3927709
+     ],
+     [
+      4.8790347,
+      52.3927735
+     ],
+     [
+      4.8791503,
+      52.3926898
+     ],
+     [
+      4.8791525,
+      52.3926884
+     ],
+     [
+      4.8791549,
+      52.3926871
+     ],
+     [
+      4.8791575,
+      52.3926859
+     ],
+     [
+      4.8791603,
+      52.3926849
+     ],
+     [
+      4.8791631,
+      52.392684
+     ],
+     [
+      4.8791735,
+      52.3926765
+     ],
+     [
+      4.8791857,
+      52.3926829
+     ],
+     [
+      4.8791889,
+      52.3926834
+     ],
+     [
+      4.8791919,
+      52.3926842
+     ],
+     [
+      4.8791949,
+      52.3926851
+     ],
+     [
+      4.8791977,
+      52.3926862
+     ],
+     [
+      4.8792002,
+      52.3926874
+     ],
+     [
+      4.8793459,
+      52.3927628
+     ],
+     [
+      4.879351,
+      52.3927591
+     ],
+     [
+      4.8793787,
+      52.3927646
+     ],
+     [
+      4.879392,
+      52.3927803
+     ],
+     [
+      4.8793868,
+      52.392784
+     ],
+     [
+      4.8795948,
+      52.3928917
+     ],
+     [
+      4.8795975,
+      52.3928931
+     ],
+     [
+      4.8796276,
+      52.3929089
+     ],
+     [
+      4.8796309,
+      52.3929106
+     ],
+     [
+      4.8799856,
+      52.3930944
+     ],
+     [
+      4.8800008,
+      52.3931023
+     ],
+     [
+      4.8799952,
+      52.3931143
+     ],
+     [
+      4.8798777,
+      52.3933606
+     ],
+     [
+      4.8798712,
+      52.3933743
+     ],
+     [
+      4.8798478,
+      52.3933745
+     ],
+     [
+      4.8795759,
+      52.3933785
+     ],
+     [
+      4.879568,
+      52.3933786
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "revaleiland-school",
+  "name": "The school on Revaleiland",
+  "modelUrl": "./models/revaleiland-school.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012246062"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87853548,
+    52.39267672
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 65.5,
+   "widthMetres": 62
+  },
+  "surveyed": {
+   "anchor": [
+    4.87853548,
+    52.39267672
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012246062 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama recording_2024-10-16_06-25-31_02667 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 20.2,
+  "galleryView": {
+   "yawDeg": 230,
+   "pitchDeg": 14
+  },
+  "bagYear": 2014,
+  "materialOverrides": {
+   "frame": "#6e5a4b",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#b7c8cb",
+   "brick": "#836459",
+   "concrete": "#99908b",
+   "stone": "#e8e4da",
+   "sandstone": "#e2e0da"
+  },
+  "attribution": {
+   "title": "The school on Revaleiland",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2024-10-16_06-25-31_02667/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8786981,
+      52.3928616
+     ],
+     [
+      4.8786958,
+      52.3928604
+     ],
+     [
+      4.8786259,
+      52.3929109
+     ],
+     [
+      4.8786067,
+      52.3929011
+     ],
+     [
+      4.8785997,
+      52.3929062
+     ],
+     [
+      4.8785961,
+      52.3929043
+     ],
+     [
+      4.8785748,
+      52.3929195
+     ],
+     [
+      4.8785786,
+      52.3929215
+     ],
+     [
+      4.8785647,
+      52.3929315
+     ],
+     [
+      4.8785609,
+      52.3929295
+     ],
+     [
+      4.8785397,
+      52.3929447
+     ],
+     [
+      4.8785436,
+      52.3929467
+     ],
+     [
+      4.8784665,
+      52.3930025
+     ],
+     [
+      4.8784644,
+      52.3930015
+     ],
+     [
+      4.8781194,
+      52.3928221
+     ],
+     [
+      4.8781144,
+      52.3928195
+     ],
+     [
+      4.8782538,
+      52.3927191
+     ],
+     [
+      4.8782617,
+      52.3927133
+     ],
+     [
+      4.8782659,
+      52.3927156
+     ],
+     [
+      4.8782871,
+      52.3927003
+     ],
+     [
+      4.8782828,
+      52.3926981
+     ],
+     [
+      4.8782966,
+      52.3926881
+     ],
+     [
+      4.878301,
+      52.3926904
+     ],
+     [
+      4.8783221,
+      52.392675
+     ],
+     [
+      4.8783179,
+      52.3926728
+     ],
+     [
+      4.8783318,
+      52.3926628
+     ],
+     [
+      4.878336,
+      52.392665
+     ],
+     [
+      4.8783572,
+      52.3926497
+     ],
+     [
+      4.8783529,
+      52.3926475
+     ],
+     [
+      4.8784368,
+      52.392587
+     ],
+     [
+      4.8784411,
+      52.3925892
+     ],
+     [
+      4.8784622,
+      52.3925739
+     ],
+     [
+      4.8784579,
+      52.3925717
+     ],
+     [
+      4.878507,
+      52.3925364
+     ],
+     [
+      4.8785113,
+      52.3925386
+     ],
+     [
+      4.8785325,
+      52.3925233
+     ],
+     [
+      4.8785282,
+      52.3925211
+     ],
+     [
+      4.8785353,
+      52.392516
+     ],
+     [
+      4.8785421,
+      52.3925111
+     ],
+     [
+      4.8785463,
+      52.3925133
+     ],
+     [
+      4.8785674,
+      52.3924981
+     ],
+     [
+      4.8785632,
+      52.3924959
+     ],
+     [
+      4.8786122,
+      52.3924606
+     ],
+     [
+      4.8786164,
+      52.3924627
+     ],
+     [
+      4.8786376,
+      52.3924475
+     ],
+     [
+      4.8786334,
+      52.3924453
+     ],
+     [
+      4.8786754,
+      52.3924151
+     ],
+     [
+      4.8787288,
+      52.3924428
+     ],
+     [
+      4.8787252,
+      52.3924454
+     ],
+     [
+      4.8787503,
+      52.3924584
+     ],
+     [
+      4.8787539,
+      52.3924558
+     ],
+     [
+      4.8789488,
+      52.3925572
+     ],
+     [
+      4.8790271,
+      52.3925979
+     ],
+     [
+      4.8788865,
+      52.3926989
+     ],
+     [
+      4.8789057,
+      52.3927089
+     ],
+     [
+      4.8788354,
+      52.3927592
+     ],
+     [
+      4.8788382,
+      52.3927606
+     ],
+     [
+      4.8786981,
+      52.3928616
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "stettineiland-north",
+  "name": "Stettineiland, the northern row of water houses",
+  "modelUrl": "./models/stettineiland-north.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012252867",
+   "NL.IMBAG.Pand.0363100012252863",
+   "NL.IMBAG.Pand.0363100012252864",
+   "NL.IMBAG.Pand.0363100012252866"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87772594,
+    52.39331703
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 22.5,
+   "widthMetres": 24
+  },
+  "surveyed": {
+   "anchor": [
+    4.87772594,
+    52.39331703
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012252867 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002057_pano_0001_000077 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.1,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2021,
+  "materialOverrides": {
+   "frame": "#7d8482",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#45454a",
+   "bronze": "#7b858a",
+   "canopyGlass": "#b7c8cb",
+   "brick": "#b0503a",
+   "concrete": "#dfdbcf",
+   "white": "#ece8dd",
+   "red": "#a83029",
+   "blue": "#2b3850",
+   "stone": "#a9a59b"
+  },
+  "attribution": {
+   "title": "Stettineiland, the northern row of water houses",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002057_pano_0001_000077/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8776863,
+       52.3933869
+      ],
+      [
+       4.8776826,
+       52.3933895
+      ],
+      [
+       4.8775928,
+       52.393343
+      ],
+      [
+       4.8776767,
+       52.3932826
+      ],
+      [
+       4.8776923,
+       52.3932912
+      ],
+      [
+       4.8777217,
+       52.3932699
+      ],
+      [
+       4.8777799,
+       52.3933001
+      ],
+      [
+       4.8777773,
+       52.393302
+      ],
+      [
+       4.8777888,
+       52.3933079
+      ],
+      [
+       4.8777914,
+       52.393306
+      ],
+      [
+       4.8777954,
+       52.3933081
+      ],
+      [
+       4.8776863,
+       52.3933869
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8779449,
+       52.3934062
+      ],
+      [
+       4.8778685,
+       52.3934611
+      ],
+      [
+       4.8778641,
+       52.3934642
+      ],
+      [
+       4.877852,
+       52.3934729
+      ],
+      [
+       4.877794,
+       52.3934428
+      ],
+      [
+       4.8779031,
+       52.3933639
+      ],
+      [
+       4.8779072,
+       52.393366
+      ],
+      [
+       4.8779415,
+       52.3933839
+      ],
+      [
+       4.8779377,
+       52.3933868
+      ],
+      [
+       4.8779399,
+       52.3934037
+      ],
+      [
+       4.8779449,
+       52.3934062
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.877794,
+       52.3934428
+      ],
+      [
+       4.8777401,
+       52.3934148
+      ],
+      [
+       4.8778494,
+       52.393336
+      ],
+      [
+       4.8778535,
+       52.3933382
+      ],
+      [
+       4.8778953,
+       52.3933599
+      ],
+      [
+       4.8779031,
+       52.3933639
+      ],
+      [
+       4.877794,
+       52.3934428
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8777401,
+       52.3934148
+      ],
+      [
+       4.8777236,
+       52.3934062
+      ],
+      [
+       4.8777199,
+       52.3934088
+      ],
+      [
+       4.8776826,
+       52.3933895
+      ],
+      [
+       4.8776863,
+       52.3933869
+      ],
+      [
+       4.8777954,
+       52.3933081
+      ],
+      [
+       4.8777995,
+       52.3933102
+      ],
+      [
+       4.8778414,
+       52.3933319
+      ],
+      [
+       4.8778494,
+       52.393336
+      ],
+      [
+       4.8777401,
+       52.3934148
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "stettineiland-south",
+  "name": "Stettineiland, the southern row of water houses",
+  "modelUrl": "./models/stettineiland-south.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012252872",
+   "NL.IMBAG.Pand.0363100012252868",
+   "NL.IMBAG.Pand.0363100012252869",
+   "NL.IMBAG.Pand.0363100012252870",
+   "NL.IMBAG.Pand.0363100012252871",
+   "NL.IMBAG.Pand.0363100012252865"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87778115,
+    52.39313947
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 28.8,
+   "widthMetres": 31.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.87778115,
+    52.39313947
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012252872 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002057_pano_0001_000077 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.1,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2021,
+  "materialOverrides": {
+   "frame": "#7d8482",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#45454a",
+   "bronze": "#7b858a",
+   "canopyGlass": "#b7c8cb",
+   "brick": "#b0503a",
+   "concrete": "#dfdbcf",
+   "white": "#ece8dd",
+   "red": "#a83029",
+   "blue": "#2b3850",
+   "stone": "#a9a59b"
+  },
+  "attribution": {
+   "title": "Stettineiland, the southern row of water houses",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002057_pano_0001_000077/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8777831,
+       52.3931837
+      ],
+      [
+       4.8777789,
+       52.3931817
+      ],
+      [
+       4.8777815,
+       52.3931799
+      ],
+      [
+       4.8777699,
+       52.3931738
+      ],
+      [
+       4.8777672,
+       52.3931757
+      ],
+      [
+       4.877709,
+       52.3931456
+      ],
+      [
+       4.8777293,
+       52.3931307
+      ],
+      [
+       4.8777383,
+       52.3931242
+      ],
+      [
+       4.8777224,
+       52.393116
+      ],
+      [
+       4.8778063,
+       52.3930554
+      ],
+      [
+       4.8778959,
+       52.3931021
+      ],
+      [
+       4.877892,
+       52.3931049
+      ],
+      [
+       4.8777831,
+       52.3931837
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8780731,
+       52.3933136
+      ],
+      [
+       4.8780681,
+       52.3933111
+      ],
+      [
+       4.8780406,
+       52.3933125
+      ],
+      [
+       4.8780366,
+       52.3933155
+      ],
+      [
+       4.878002,
+       52.3932976
+      ],
+      [
+       4.8779981,
+       52.3932955
+      ],
+      [
+       4.8781076,
+       52.3932168
+      ],
+      [
+       4.8781655,
+       52.3932469
+      ],
+      [
+       4.8781543,
+       52.393255
+      ],
+      [
+       4.8781538,
+       52.3932554
+      ],
+      [
+       4.8781492,
+       52.3932587
+      ],
+      [
+       4.8780731,
+       52.3933136
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8779981,
+       52.3932955
+      ],
+      [
+       4.8779901,
+       52.3932914
+      ],
+      [
+       4.8779752,
+       52.3932836
+      ],
+      [
+       4.8779486,
+       52.3932698
+      ],
+      [
+       4.8779443,
+       52.3932676
+      ],
+      [
+       4.8780536,
+       52.3931888
+      ],
+      [
+       4.8781076,
+       52.3932168
+      ],
+      [
+       4.8779981,
+       52.3932955
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8779443,
+       52.3932676
+      ],
+      [
+       4.8779365,
+       52.3932635
+      ],
+      [
+       4.877895,
+       52.393242
+      ],
+      [
+       4.8778907,
+       52.3932398
+      ],
+      [
+       4.8779999,
+       52.3931609
+      ],
+      [
+       4.8780536,
+       52.3931888
+      ],
+      [
+       4.8779443,
+       52.3932676
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8778907,
+       52.3932398
+      ],
+      [
+       4.8778827,
+       52.3932357
+      ],
+      [
+       4.877841,
+       52.393214
+      ],
+      [
+       4.8778366,
+       52.3932117
+      ],
+      [
+       4.8779461,
+       52.393133
+      ],
+      [
+       4.8779999,
+       52.3931609
+      ],
+      [
+       4.8778907,
+       52.3932398
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8778366,
+       52.3932117
+      ],
+      [
+       4.8778289,
+       52.3932077
+      ],
+      [
+       4.8777871,
+       52.3931858
+      ],
+      [
+       4.8777831,
+       52.3931837
+      ],
+      [
+       4.877892,
+       52.3931049
+      ],
+      [
+       4.8778959,
+       52.3931021
+      ],
+      [
+       4.8779334,
+       52.3931216
+      ],
+      [
+       4.8779295,
+       52.3931244
+      ],
+      [
+       4.8779461,
+       52.393133
+      ],
+      [
+       4.8778366,
+       52.3932117
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "wiborgeiland-solar",
+  "name": "Wiborgeiland, the solar house at the head of the island",
+  "modelUrl": "./models/wiborgeiland-solar.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247676"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87954814,
+    52.39466732
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 29.1,
+   "widthMetres": 22.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.87954814,
+    52.39466732
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012247676 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002051_pano_0000_000544 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.5,
+  "galleryView": {
+   "yawDeg": 20,
+   "pitchDeg": 14
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#3f4552",
+   "bronze": "#4b4742",
+   "canopyGlass": "#b7c8cb",
+   "sandstone": "#dcc39c",
+   "ochre": "#b89a62",
+   "blue": "#232b45",
+   "white": "#efece3",
+   "concrete": "#d5cebd",
+   "pink": "#c78d42",
+   "green": "#a3d3b8",
+   "copper": "#b4dcc4",
+   "stone": "#cfc8b8"
+  },
+  "attribution": {
+   "title": "Wiborgeiland, the solar house at the head of the island",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002051_pano_0000_000544/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8795228,
+      52.3947874
+     ],
+     [
+      4.8793833,
+      52.3947151
+     ],
+     [
+      4.8794253,
+      52.3946276
+     ],
+     [
+      4.8794316,
+      52.394614
+     ],
+     [
+      4.8794715,
+      52.3945307
+     ],
+     [
+      4.8794735,
+      52.3945266
+     ],
+     [
+      4.8794737,
+      52.394526
+     ],
+     [
+      4.8797132,
+      52.3946505
+     ],
+     [
+      4.8797013,
+      52.394659
+     ],
+     [
+      4.8796959,
+      52.3946629
+     ],
+     [
+      4.8796947,
+      52.3946638
+     ],
+     [
+      4.8795701,
+      52.3947533
+     ],
+     [
+      4.8795701,
+      52.3947534
+     ],
+     [
+      4.8795476,
+      52.3947697
+     ],
+     [
+      4.8795475,
+      52.3947698
+     ],
+     [
+      4.8795228,
+      52.3947874
      ]
     ]
    ]

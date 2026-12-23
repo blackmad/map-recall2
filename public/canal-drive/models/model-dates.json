@@ -106,6 +106,11 @@
       "version": "163c8321f1370dc4",
       "dateSource": "asset-update"
     },
+    "afzelia-houthavens": {
+      "updatedAt": "2026-12-23T06:43:15.230Z",
+      "version": "d025a96a86849ca0",
+      "dateSource": "asset-update"
+    },
     "agnietenkapel": {
       "updatedAt": "2026-12-02T01:19:12.399Z",
       "version": "b91414b0737ad21a",
@@ -4837,8 +4842,8 @@
       "dateSource": "asset-update"
     },
     "haparandaweg-dok": {
-      "updatedAt": "2026-12-23T06:22:52.106Z",
-      "version": "a4f8187906b4046f",
+      "updatedAt": "2026-12-23T06:45:10.566Z",
+      "version": "91e6bf8c6ed86971",
       "dateSource": "asset-update"
     },
     "harmoniehof-coenen": {
@@ -5982,8 +5987,8 @@
       "dateSource": "asset-update"
     },
     "houthavenkade-26": {
-      "updatedAt": "2026-12-06T10:45:08.983Z",
-      "version": "d24603ae880fedc5",
+      "updatedAt": "2026-12-23T06:54:01.170Z",
+      "version": "3adc218e47997f23",
       "dateSource": "asset-update"
     },
     "houthavenkade-26.lod1": {
@@ -5999,6 +6004,11 @@
     "houthavenkade-45-51": {
       "updatedAt": "2026-12-23T05:55:59.486Z",
       "version": "d0db5284c938e933",
+      "dateSource": "asset-update"
+    },
+    "houthavenweg-gables": {
+      "updatedAt": "2026-12-23T06:42:24.646Z",
+      "version": "7516457a603a8c66",
       "dateSource": "asset-update"
     },
     "houtveemloods": {
@@ -7942,18 +7952,18 @@
       "dateSource": "asset-update"
     },
     "libau-loodsen": {
-      "updatedAt": "2026-12-23T06:13:50.694Z",
-      "version": "df937c766d2f97da",
+      "updatedAt": "2026-12-23T06:45:48.774Z",
+      "version": "d31ddf2be68a48d7",
       "dateSource": "asset-update"
     },
     "libau-noord-oost": {
-      "updatedAt": "2026-12-23T06:09:52.978Z",
-      "version": "94b5d33a0ce46cd3",
+      "updatedAt": "2026-12-23T06:45:58.502Z",
+      "version": "1310917834449893",
       "dateSource": "asset-update"
     },
     "libau-noord-west": {
-      "updatedAt": "2026-12-23T06:09:35.586Z",
-      "version": "a630633f3e0f39cd",
+      "updatedAt": "2026-12-23T06:46:07.522Z",
+      "version": "f71d2be6cc9f1921",
       "dateSource": "asset-update"
     },
     "libau-park": {
@@ -8487,13 +8497,13 @@
       "dateSource": "asset-update"
     },
     "memel-153": {
-      "updatedAt": "2026-12-23T05:58:01.158Z",
-      "version": "78df6d8c68a21df1",
+      "updatedAt": "2026-12-23T06:46:36.746Z",
+      "version": "0ddc50188244b78b",
       "dateSource": "asset-update"
     },
     "memel-west": {
-      "updatedAt": "2026-12-23T06:02:36.278Z",
-      "version": "cc9cc14e195cd3ca",
+      "updatedAt": "2026-12-23T06:46:50.354Z",
+      "version": "fb150c3e78ca401e",
       "dateSource": "asset-update"
     },
     "mercatorplein-noordtoren": {
@@ -9014,6 +9024,36 @@
     "naco-house.lod2": {
       "updatedAt": "2026-11-07T14:08:58.172Z",
       "version": "18fafdf34eead156",
+      "dateSource": "asset-update"
+    },
+    "narva-247036": {
+      "updatedAt": "2026-12-23T06:47:01.334Z",
+      "version": "bb58c0434a66e3fa",
+      "dateSource": "asset-update"
+    },
+    "narva-247037": {
+      "updatedAt": "2026-12-23T06:47:10.178Z",
+      "version": "28ea1190df3deabc",
+      "dateSource": "asset-update"
+    },
+    "narva-247038": {
+      "updatedAt": "2026-12-23T06:47:20.494Z",
+      "version": "1c389ba3b466f0e5",
+      "dateSource": "asset-update"
+    },
+    "narva-250155": {
+      "updatedAt": "2026-12-23T06:47:29.358Z",
+      "version": "20684a12f2e9c609",
+      "dateSource": "asset-update"
+    },
+    "narva-250156": {
+      "updatedAt": "2026-12-23T06:47:39.518Z",
+      "version": "921661d36d629d50",
+      "dateSource": "asset-update"
+    },
+    "narva-252366": {
+      "updatedAt": "2026-12-23T06:47:49.254Z",
+      "version": "9d97e692b379ceab",
       "dateSource": "asset-update"
     },
     "nassaubioscoop": {
@@ -11262,8 +11302,8 @@
       "dateSource": "asset-update"
     },
     "revaleiland-121": {
-      "updatedAt": "2026-11-21T15:37:03.075Z",
-      "version": "b67eae9faa5ccc15",
+      "updatedAt": "2026-12-23T06:42:24.650Z",
+      "version": "f5e9f6c578403385",
       "dateSource": "asset-update"
     },
     "revaleiland-121.lod1": {
@@ -11274,6 +11314,21 @@
     "revaleiland-121.lod2": {
       "updatedAt": "2026-11-22T15:06:27.878Z",
       "version": "7553035989b34c12",
+      "dateSource": "asset-update"
+    },
+    "revaleiland-186": {
+      "updatedAt": "2026-12-23T06:42:24.650Z",
+      "version": "d3d5f7a98de83512",
+      "dateSource": "asset-update"
+    },
+    "revaleiland-187": {
+      "updatedAt": "2026-12-23T06:42:24.650Z",
+      "version": "bf9b37891d7ae0ea",
+      "dateSource": "asset-update"
+    },
+    "revaleiland-school": {
+      "updatedAt": "2026-12-23T06:42:24.650Z",
+      "version": "912dea941d8573e8",
       "dateSource": "asset-update"
     },
     "rialto": {
@@ -12564,6 +12619,16 @@
     "stedelijk-museum.lod2": {
       "updatedAt": "2026-11-07T14:08:58.190Z",
       "version": "0f2910e7a6c0567e",
+      "dateSource": "asset-update"
+    },
+    "stettineiland-north": {
+      "updatedAt": "2026-12-23T06:42:24.678Z",
+      "version": "fa34fc142bf1367d",
+      "dateSource": "asset-update"
+    },
+    "stettineiland-south": {
+      "updatedAt": "2026-12-23T06:42:24.678Z",
+      "version": "47a4c8efd142663c",
       "dateSource": "asset-update"
     },
     "straat-museum": {
@@ -14302,8 +14367,8 @@
       "dateSource": "asset-update"
     },
     "wiborgeiland-76": {
-      "updatedAt": "2026-12-06T10:36:49.433Z",
-      "version": "f70eb5bfc81d2e12",
+      "updatedAt": "2026-12-23T06:49:06.746Z",
+      "version": "d3d58a5da5a77568",
       "dateSource": "asset-update"
     },
     "wiborgeiland-76.lod1": {
@@ -14314,6 +14379,11 @@
     "wiborgeiland-76.lod2": {
       "updatedAt": "2026-12-06T10:36:57.194Z",
       "version": "6be6b34472d2ece1",
+      "dateSource": "asset-update"
+    },
+    "wiborgeiland-solar": {
+      "updatedAt": "2026-12-23T06:42:24.678Z",
+      "version": "58b57be27713cbd4",
       "dateSource": "asset-update"
     },
     "wilhelmina-ruiterstandbeeld": {
