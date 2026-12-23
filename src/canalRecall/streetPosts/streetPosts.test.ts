@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { toLocal } from '../terraces/extract.js';
-import { decodePosts, encodePosts, postMesh } from './extract.js';
+import { decodePosts, encodePosts, POST_KINDS, postMesh } from './extract.js';
 import { EYE_M, scorePlace, type GreyPano } from './postScan.js';
 import { stepOut } from './stepOut.js';
 
@@ -29,4 +29,9 @@ test('posts keep their place through the file, and the far one is light', () => 
   for (const p of at) assert.ok(back.some(b => Math.hypot(b[0] - p[0], b[1] - p[1]) < 0.02));
   assert.ok(postMesh(true).triangles < 60 && postMesh().triangles < 200);
   const z = postMesh().positions.filter((_, i) => i % 3 === 2); assert.ok(Math.max(...z) > 0.95 && Math.max(...z) < 1.1);
+});
+test('each kind of post comes back as itself, about as tall as it is in the street', () => {
+  const back = [...encodePosts(POST_KINDS.map((k, i) => [10 + i * 3, 20, k] as const))].flatMap(([k, t]) => decodePosts(k, t));
+  assert.deepEqual(back.map(b => b.model), [...POST_KINDS]);
+  for (const k of POST_KINDS) for (const lo of [false, true]) { const p = postMesh(lo, k).positions; let top = 0; for (let i = 2; i < p.length; i += 3) top = Math.max(top, p[i]); assert.ok(top > 0.75 && top < 1.05, `${k} ${top}`); }
 });

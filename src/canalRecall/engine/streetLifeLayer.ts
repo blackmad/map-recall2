@@ -16,7 +16,7 @@ import { CAR_PAINTS, CAR_TILE_M, PARKED_CARS_DEFAULT, PARKED_CARS_EXTRACT, decod
 import { FRONT_GREENS_DEFAULT, FRONT_GREENS_EXTRACT, decodeGreens } from '../frontGreens/extract';
 import { FRONT_LEAVES_EXTRACT, decodeLeaves } from '../frontGreens/leaves';
 import { tuftModel, type Tuft } from '../frontGreens/tuft';
-import { POST_SHADE, STREET_POSTS_EXTRACT, decodePosts, postMesh } from '../streetPosts/extract';
+import { POST_SHADE, STREET_POSTS_EXTRACT, decodePosts, postMesh, type PostKind } from '../streetPosts/extract';
 import { STREET_BINS_EXTRACT, decodeBins } from '../streetBins/extract';
 import { binMesh, binShade, type BinId } from '../streetBins/binModels';
 import { HANGING_LIGHTS_EXTRACT, decodeLights } from '../hangingLights/extract';
@@ -75,7 +75,7 @@ export const FRONT_LEAVES: StreetSet = {
 export const STREET_POSTS: StreetSet = {
   name: 'street-posts', extract: STREET_POSTS_EXTRACT, order: 34, roughness: 0.6, lift: SIDEWALK_TOP,
   range: { desktop: { radius: 130, fade: 100, near: 18 }, touch: { radius: 80, fade: 60, near: 10 } },
-  decode: decodePosts, mesh: (_m, lo) => postMesh(lo), shade: () => POST_SHADE,
+  decode: decodePosts, mesh: (m, lo) => postMesh(lo, m as PostKind), shade: () => POST_SHADE,
 };
 export const STREET_BINS: StreetSet = {
   name: 'street-bins', extract: STREET_BINS_EXTRACT, order: 34, roughness: 0.55, lift: SIDEWALK_TOP,

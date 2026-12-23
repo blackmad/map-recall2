@@ -5,9 +5,12 @@ by eye, over what a ready-made picture network (MobileNet v2, trained on ImageNe
     venv/bin/python -I scripts/street-life/post-model.py --test <labels dir>
     venv/bin/python -I scripts/street-life/post-model.py --teach <labels dir>   # writes scripts/street-life/post-rule.json
     venv/bin/python -I scripts/street-life/post-model.py [--again] [--watch]    # writes posts/<cell>.sure.json, percent per find
+    venv/bin/python -I scripts/street-life/post-model.py --teach-kinds <labels dir>   # writes scripts/street-life/post-kinds.json
+    venv/bin/python -I scripts/street-life/post-model.py --kinds [--again]      # writes posts/<cell>.kinds.json, [percent, kind] per find
 
 The labels dir holds readings and labels.json: {"<cell>": {"yes": [find, ...], "no": [find, ...]}}. Every find comes with two cut-outs, each looked at alone;
-its score is their mean, 50 the middle. --test holds one in five finds back, five times over, and prints how often it is right.
+its score is their mean, 50 the middle. The later city has other posts than the Amsterdammertje: --kinds asks a rule "is it a post at all" and one rule a
+kind (streetPosts/extract.ts POST_KINDS), taught on kinds.json, {"<cell>": {"<kind>" or "no": [find, ...]}}, whose cells are read from the readings. --test holds one in five finds back, five times over, and prints how often it is right.
 """
 import json, os, subprocess, sys, time, zlib
 
@@ -16,6 +19,7 @@ import numpy as np
 import tensorflow as tf
 from PIL import Image
 
+KINDS, KIND_RULES = ('amsterdammertje', 'tube', 'capped', 'stout', 'pillar', 'steel', 'dark'), 'scripts/street-life/post-kinds.json'
 RULE, BASE = 'scripts/street-life/post-rule.json', 'artifacts/street-life/posts'
 W, H, COLUMNS, UP, LAYER, SOFT = 36, 64, 20, 3, 'block_13_expand_relu', 0.3  # the first three as in read-posts.ts
 seen = tf.keras.applications.MobileNetV2(input_shape=(H * UP, W * UP + 4, 3), include_top=False, weights='imagenet')
@@ -61,6 +65,30 @@ def sure(q, rule):
     return (q @ rule[0] + rule[1]).reshape(-1, 2).mean(1)
 
 
+if '--teach-kinds' in sys.argv:
+    xs, ys = [], []
+    for cell, l in json.load(open(f'{sys.argv[-1]}/kinds.json')).items():
+        for word, finds in l.items():
+            xs.append(features(cell, finds))
+            ys += [word] * len(finds)
+    x, y = np.concatenate(xs), np.array(ys)
+    rules = {k: taught(x, (y == k) if k != 'post' else (y != 'no')) for k in ('post', *KINDS)}
+    json.dump({k: {'base': round(b, 5), 'flat': [float(f'{v:.3g}') for v in f]} for k, (f, b) in rules.items()}, open(KIND_RULES, 'w'), separators=(',', ':'))
+    sys.exit()
+if '--kinds' in sys.argv:
+    rules = {k: (np.array(r['flat']), r['base']) for k, r in json.load(open(KIND_RULES)).items()}
+    for cell in sorted(n[:-5] for n in os.listdir(BASE) if n.endswith('.json') and n.count('.') == 1):
+        if '--again' not in sys.argv and os.path.exists(f'{BASE}/{cell}.kinds.json'):
+            continue
+        q = features(cell)
+        out = []
+        if len(q):
+            post, by = sure(q, rules['post']), np.stack([sure(q, rules[k]) for k in KINDS], 1)
+            out = [[int(min(100, max(0, round(100 * float(p))))), KINDS[int(b.argmax())]] for p, b in zip(post, by)]
+        with open(f'{BASE}/{cell}.kinds.json', 'w') as f:
+            json.dump(out, f, separators=(',', ':'))
+        print(cell, len(out), 'finds,', sum(p > 60 for p, _ in out), 'posts', flush=True)
+    sys.exit()
 if '--test' in sys.argv or '--teach' in sys.argv:
     where, xs, ys, names = sys.argv[-1], [], [], []
     for cell, l in json.load(open(f'{where}/labels.json')).items():
