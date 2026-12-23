@@ -44,10 +44,8 @@ test('a corner on another level keeps the triangles it had: no fin of road again
   assert.deepEqual(flipThin(bend, before, (x, y) => 0.08 * x - 0.05 * y), flipThin(bend, before));
 });
 
-test('only diagonals between corners that lie near are turned', () => {
-  const before = earcut(bend), n = bend.length / 2, tri = (t: ArrayLike<number>) => new Set(Array.from({ length: t.length / 3 }, (_, i) => [t[i * 3], t[i * 3 + 1], t[i * 3 + 2]].sort((a, b) => a - b).join()));
-  assert.deepEqual(tri(flipThin(bend, before, undefined, () => false)), tri(before));
-  const near = (x: number) => x > 20, after = tri(flipThin(bend, before, undefined, near)), was = tri(before);
-  assert.notDeepEqual(after, was);
-  for (const t of after) if (!was.has(t)) assert.ok(t.split(',').every(q => near(bend[Number(q) * 2])), `${t} of ${n}`);
+test('no turn makes a triangle steeper than LEVEL', () => {
+  // The bend as a bank: 1 in 3 across it. Nothing may turn.
+  const before = earcut(bend), bank = (x: number, y: number) => (Math.hypot(x, y) - 33) / 3, tri = (t: ArrayLike<number>) => Array.from({ length: t.length / 3 }, (_, i) => [t[i * 3], t[i * 3 + 1], t[i * 3 + 2]].sort((a, b) => a - b).join()).sort();
+  assert.deepEqual(tri(flipThin(bend, before, bank)), tri(before));
 });

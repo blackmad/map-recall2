@@ -826,7 +826,7 @@ export function deckShare(flat: readonly number[], tris: readonly number[], onDe
   return total > 0 && on >= DECK_SHARE_MIN * total && kept.length ? kept : null;
 }
 
-/** How near a `rounderNear` box the four corners must be for a diagonal to turn, metres. */
+/** How near a `rounderNear` box a ground polygon's own box comes, metres. */
 const AT_BRIDGE_M = 10;
 const boxOfFlat = (f: ArrayLike<number>): [number, number, number, number] => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = 0; i < f.length; i += 2) { x0 = Math.min(x0, f[i]); y0 = Math.min(y0, f[i + 1]); x1 = Math.max(x1, f[i]); y1 = Math.max(y1, f[i + 1]); } return [x0, y0, x1, y1]; };
 
@@ -1017,7 +1017,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
     // The street under a canal bridge and the ground beside it (rounderNear).
-    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && atBridge(flat) ? flipThin(c, q, height, (x, y) => atBridge([x, y])) : q);
+    const shape = (c: ArrayLike<number>, q: ArrayLike<number>): ArrayLike<number> => (rec.h === 0 && atBridge(flat) ? flipThin(c, q, height) : q);
     // deckSideFine: a ground polygon near a measured deck (LOD 0 only).
     let fine: DeckSideFine | undefined;
     if (rec.h === 0 && !far && input.decksNear) {

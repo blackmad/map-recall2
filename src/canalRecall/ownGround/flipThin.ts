@@ -25,11 +25,18 @@ function off(p: ArrayLike<number>, z: ArrayLike<number>, height: (x: number, y: 
 }
 /** The new diagonal follows the ground as well as the old one, give or take this, metres. */
 const FIT_M = 0.005;
+/** Rise over run of a triangle; one with no area to speak of has none. */
+function slope(p: ArrayLike<number>, z: ArrayLike<number>, a: number, b: number, c: number): number {
+  const two = cross(p, a, b, c), u = z[b] - z[a], v = z[c] - z[a];
+  return Math.abs(two) < 1e-3 ? 0 : Math.hypot(u * (p[c * 2 + 1] - p[a * 2 + 1]) - v * (p[b * 2 + 1] - p[a * 2 + 1]), v * (p[b * 2] - p[a * 2]) - u * (p[c * 2] - p[a * 2])) / Math.abs(two);
+}
+/** The steepest triangle a turn may make, rise over run: on a bank's side a rounder one carries the slope on over the paving beside it (three cells, 4 to 5 m2 steeper each). The old two are not asked: one 30 cm high reads as steep from 3 cm of relief. */
+const LEVEL = 0.15;
 /** Flips a triangle at most this often on average: the flips end by themselves, this only bounds a numerical tie. */
 const FLIPS_PER_TRIANGLE = 30;
 
-/** The triangles of `tris` (index triples into the flat 2D `coords`), counter-clockwise, their shared edges flipped; with `height`, only where the ground is flat (FLAT_M) and the new edge follows it as well (FIT_M); with `near`, only between corners it accepts. A new array; `tris` stays. */
-export function flipThin(coords: ArrayLike<number>, tris: ArrayLike<number>, height?: (x: number, y: number) => number, near?: (x: number, y: number) => boolean): number[] {
+/** The triangles of `tris` (index triples into the flat 2D `coords`), counter-clockwise, their shared edges flipped; with `height`, only where the ground is flat (FLAT_M) and stays level (LEVEL), and the new edge follows it as well (FIT_M). A new array; `tris` stays. */
+export function flipThin(coords: ArrayLike<number>, tris: ArrayLike<number>, height?: (x: number, y: number) => number): number[] {
   const out: number[] = [], n = coords.length >> 1;
   for (let t = 0; t < tris.length; t += 3) {
     const c = cross(coords, tris[t], tris[t + 1], tris[t + 2]);
@@ -41,7 +48,6 @@ export function flipThin(coords: ArrayLike<number>, tris: ArrayLike<number>, hei
   const at = new Map<number, number>(), twice = new Set<number>(), key = (a: number, b: number) => a * n + b;
   for (let h = 0; h < out.length; h++) { const k = key(out[h], out[h % 3 === 2 ? h - 2 : h + 1]); if (at.has(k)) twice.add(k); at.set(k, h); }
   const z = height ? Float64Array.from({ length: n }, (_, i) => height(coords[i * 2], coords[i * 2 + 1])) : null;
-  const free = near ? Uint8Array.from({ length: n }, (_, i) => (near(coords[i * 2], coords[i * 2 + 1]) ? 1 : 0)) : null;
   const next = (h: number) => (h % 3 === 2 ? h - 2 : h + 1), stack: number[] = [];
   for (const [k, h] of at) { const a = Math.floor(k / n), b = k % n; if (a < b && at.has(key(b, a))) stack.push(out[h], out[next(h)]); }
   let left = FLIPS_PER_TRIANGLE * out.length / 3;
@@ -52,7 +58,8 @@ export function flipThin(coords: ArrayLike<number>, tris: ArrayLike<number>, hei
     if (h === undefined || g === undefined) continue;
     const c = out[next(next(h))], d = out[next(next(g))];
     // Turned, the quad a d b c must keep two proper triangles: a→d→c and d→b→c.
-    if (c === d || at.has(key(d, c)) || at.has(key(c, d)) || !(cross(coords, a, d, c) > 1e-6) || !(cross(coords, d, b, c) > 1e-6) || !inCircle(coords, a, b, c, d) || (free && !(free[a] && free[b] && free[c] && free[d])) || (z && (twist(coords, z, a, b, c, d) > FLAT_M || off(coords, z, height!, d, c) > off(coords, z, height!, a, b) + FIT_M))) continue;
+    if (c === d || at.has(key(d, c)) || at.has(key(c, d)) || !(cross(coords, a, d, c) > 1e-6) || !(cross(coords, d, b, c) > 1e-6) || !inCircle(coords, a, b, c, d) || (z && (twist(coords, z, a, b, c, d) > FLAT_M || off(coords, z, height!, d, c) > off(coords, z, height!, a, b) + FIT_M
+      || Math.max(slope(coords, z, a, d, c), slope(coords, z, d, b, c)) > LEVEL))) continue;
     const s = h - h % 3, t = g - g % 3;
     at.delete(ab); at.delete(ba);
     out[s] = a; out[s + 1] = d; out[s + 2] = c; out[t] = d; out[t + 1] = b; out[t + 2] = c;
