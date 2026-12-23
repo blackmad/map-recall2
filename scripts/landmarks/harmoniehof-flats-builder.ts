@@ -7,7 +7,6 @@ import {toRing} from './multi-pand-shell-prepare';
 import type {Surface} from './worship-shell';
 import {eaves, healShell, outerRuns, type Run, type Shell} from './harmoniehof-builder';
 import westSource from './harmoniehof-west-footprints.json';
-import coenenSource from './harmoniehof-coenen-footprints.json';
 
 /**
  * The flat-roofed blocks that close the Harmoniehof court on the west and north-west (Amsterdam-Zuid), each a merged 3DBAG
@@ -546,6 +545,5 @@ const STAAL: Style = {
 };
 
 export const buildHarmoniehofWest = (_w: number, _d: number, b: BuildingTools) => build(b, westSource as unknown as Shell, WEST);
-export const buildHarmoniehofCoenen = (_w: number, _d: number, b: BuildingTools) => build(b, coenenSource as unknown as Shell, COENEN);
 /** The three Harmoniehof styles, for the kit tests (lane blocks-epen-lippits-hart-20261207). */
 export const FLATS_STYLES = {west: WEST, coenen: COENEN, staal: STAAL};
