@@ -158,11 +158,11 @@ export const PinpointModeOverlay: React.FC<PinpointModeOverlayProps> = ({
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0 space-y-0.5 sm:space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="enamel-chip px-2 py-0.5 text-xs font-bold uppercase tracking-wider flex items-center gap-1">
+                  <span className="enamel-chip px-2 py-0.5 text-xs font-bold flex items-center gap-1">
                     <span className="text-[#8a4a18]">{badge.icon}</span>
                     <span>{badge.label}</span>
                   </span>
-                  <span className="hidden sm:inline text-xs text-white/70 font-semibold uppercase tracking-wider">
+                  <span className="hidden sm:inline text-xs text-white/70 font-semibold">
                     Locate on map
                   </span>
                   <SeenBeforeChip label={seenBefore} />

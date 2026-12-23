@@ -34,6 +34,8 @@ export function applyNoteFixes(ext: Ext, fixes: readonly NoteFix[]): string[] {
       if (f.row.word.startsWith('@')) delete ext.names?.[p]; else (ext.names ??= {})[p] = f.row.word;
       if (!f.refine) delete ext.refine?.[p];
       delete ext.trade?.[p];
+      // A pand read as an unnamed shop front (`neutral`) keeps that plain front over its row: the tenant is known now.
+      if (ext.neutral) ext.neutral = ext.neutral.filter(n => n !== p);
       // A tenant read at the door (a note fix) outranks any listing: no staleness successor may swap it back (2026-12-22,
       // De Clercqstraat 36: the successor MOAK Pancakes sat on a pand David's ride had just read).
       const ex = ext as { stale?: Record<string, unknown>; staleSure?: string[]; gapSure?: string[] };

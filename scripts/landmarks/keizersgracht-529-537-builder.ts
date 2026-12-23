@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, squareFrontTops, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import source from './keizersgracht-529-537-footprints.json';
 import {stoop} from './canal-front-kit';
 
@@ -63,17 +63,16 @@ export function buildKeizersgracht529537(_w: number, _d: number, b: BuildingTool
   const N: P2 = [-U[1], U[0]];
   const L = 22.34;
   const rings = raw0.nativeRings;
+  const n535 = 16.74, n537 = 20.47, half = 1.0;
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat = (s0: number, s1: number) => ({across: true, acrossOnFront: true, steps: [gableSeat([A[0] + U[0] * (s0 - 0.3), A[1] + U[1] * (s0 - 0.3)], [A[0] + U[0] * (s1 + 0.3), A[1] + U[1] * (s1 + 0.3)], 11.1)]});
   const shells = houseShells(feet, raw0.surfacePand, rings, {a: A, n: N}, {
     0: {depth: 14.5, eaves: 14.0, ridge: 16.7, run: 3, backEaves: 12},
-    1: {depth: 8.5, eaves: 10.9, ridge: 14.0, across: true, rear: 3.0},
-    2: {depth: 8.5, eaves: 10.9, ridge: 14.0, across: true, rear: 3.0},
+    1: {depth: 8.5, eaves: 11.2, ridge: 13.9, rear: 3.0, ...seat(14.88, 18.6)},
+    2: {depth: 8.7, eaves: 11.2, ridge: 13.9, rear: 3.0, ...seat(18.6, L)},
   });
   const partyWall = isParty(shells.party);
-  // the necks: their wall squared to the crown's cornice, the shoulders either side following the roof
-  const n535 = 16.74, n537 = 20.47, half = 1.0;
-  const squared = squareFrontTops(shells.surfaces, {a: A, b: [A[0] + U[0] * L, A[1] + U[1] * L]},
-    [{s0: n535 - half, s1: n535 + half, top: 13.35}, {s0: n537 - half, s1: n537 + half, top: 13.35}]);
-  const src: Src = {...raw0, surfacePand: shells.pands, surfaces: squared};
+  const src: Src = {...raw0, surfacePand: shells.pands, surfaces: shells.surfaces};
   const white = (cols = 2, rows = 3, more: Partial<OpenOpts> = {}) => SASH(C.frame, cols, rows, more);
 
   // ---- 529: three bays, the door in the right one ----------------------------------------------------------------------
@@ -108,7 +107,7 @@ export function buildKeizersgracht529537(_w: number, _d: number, b: BuildingTool
     };
   };
   const front: Front = {
-    tag: 'w01-44', a: A, b: [A[0] + U[0] * L, A[1] + U[1] * L], n: N, ownEdge: true,
+    tag: 'w01-44', a: A, b: [A[0] + U[0] * L, A[1] + U[1] * L], n: N, ownEdge: true, joinSplit: true,
     segs: [seg529, pair(14.88, 18.6, n535, true), pair(18.6, L, n537, false)],
     extra: (t, F) => {
       // 529: door surround with its cornice, stoop, sills, the triglyph frieze and cornice, dormers
@@ -129,15 +128,9 @@ export function buildKeizersgracht529537(_w: number, _d: number, b: BuildingTool
         stoop(t, F.f, {t0, t1, top: 1.95, depth: 1.2, flights: [doorLeft ? {t: t1, dir: 1, n: 5} : {t: t0, dir: -1, n: 5}], stone: C.hard, rail: C.slate});
         for (const s of [dS - 0.53, dS + 0.53]) slab(t, F.f, s, 1.95, 0.16, 2.9, 0.08, C.stone, 0);
         const x0 = doorLeft ? 14.88 : 18.6, x1 = doorLeft ? 18.6 : L;
-        longBand(t, F, x0, x1, 10.75, 10.9, 0.08, C.stone);
-        neckGable(t, F.f, {x0: x0 + 0.05, x1: x1 - 0.05, axis: mid, neckHalf: half, shoulderY: 10.9, clawTopY: 11.9,
-          corniceY: 13.2, corniceH: 0.15, corniceHalf: 1.12, apexY: 14.3, crown: 'segment', thick: 0.35, footScroll: false},
-        {wall: C.b535, trim: C.stone, neck: C.b535});
-        // the hoist window and the oculus on the crown (the neck stands proud of the wall plane, the crown 15 cm further)
-        slab(t, F.f, mid, 11.5, 0.95, 1.35, 0.05, C.frame, 0);
-        slab(t, F.f, mid, 11.6, 0.75, 1.15, 0.1, C.dark, 0);
-        slab(t, F.f, mid, 13.5, 0.36, 0.36, 0.05, C.stone, 0.15);
-        slab(t, F.f, mid, 13.54, 0.28, 0.28, 0.1, C.dark, 0.15);
+        scrollNeckGable(t, F.f, {x0: x0 + 0.02, x1: x1 - 0.02, axis: mid, neckHalf: half, shoulderY: 11.2, clawTopY: 13.6, corniceY: 14.0, corniceH: 0.18, corniceHalf: 1.16, apexY: 14.65, crown: 'segment', thick: 0.45},
+          {flush: true, brick: C.b535, stone: C.stone, frame: C.frame, footY: 11.1, wings: 'garland', wingTop: 0.2, crownHalf: 0.85, ledge: true, tympanum: C.b535, lights: [{s: mid, w: 0.85, y: [11.3, 12.55], cols: 2, rows: 2, sill: C.stone}]});
+        drawHoistBeam(t, F, mid, 13.45, {c: C.stone, hookC: C.dark, hook: {}});
       }
     },
   };

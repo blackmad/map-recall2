@@ -1,6 +1,6 @@
 // The mesher's side of an open bay (`?retailBays=1`): which live front draws into which piece of the bay. Pure: the
 // mesher (threeBuildingMesh.ts) hands each piece to retailFrontOn with the piece as the only wall.
-import { bayTenantsOn, retailBaysOn } from './flag.js';
+import { bayTenantsOn, oneShopOn, retailBaysOn } from './flag.js';
 import { bayEdge, bayLengthM, clipUnitToBay, M_PER_DEG_LAT, mPerDegLng, pointOnBay, type BayEdge } from './frame.js';
 import { mapSignSlots, type RetailBay, type LngLat } from './types.js';
 import type { SignBayIn } from './signBay.js';
@@ -24,7 +24,7 @@ export type BayFrontIn = { template: string; at: [number, number]; word?: string
 /** Fields that place a front on the pand's own footprint; on a bay the piece is the whole wall. Every piece then takes
  *  `meet: 'both'`, so it fills the bay end to end (the model's piers frame it) instead of keeping 0.3 m off each end,
  *  and a bay under 2.5 m still gets its front (Ceintuurbaan 99: TOVERSCHAAR lost its board in a 3.4 m bay). */
-const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'homeDoors', 'homeWhole', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
+const FOOTPRINT_KEYS = ['groundFloor', 'span', 'spanDoor', 'homeDoors', 'homeShopDoor', 'homeWhole', 'spanGround', 'redLight', 'units', 'meet', 'modelFront', 'signOnly', 'nearest', 'besideSpec', 'far'] as const;
 const strip = (f: BayFrontIn): BayFrontIn => { const o: BayFrontIn = { ...f }; for (const k of FOOTPRINT_KEYS) delete o[k]; return o; };
 
 /**
@@ -45,7 +45,7 @@ export const SLIVER_BAY_M = 1.8;
 /** ...and it joins a shop bay whose end lies this close (m). */
 export const SLIVER_REACH_M = 2.5;
 
-export interface BayPiece { edge: BayEdge; front: BayFrontIn; y0: number; groundM: number; pandBay: number }
+export interface BayPiece { edge: BayEdge; front: BayFrontIn; y0: number; groundM: number; pandBay: number; /** Whose piece it is: `own`, a unit `u<i>`, `vacant`, or `legacy`. */ shop: string }
 
 /** A sub-bay from s0 to s1 metres along the bay (a -> b), inset into the void. */
 function piece(bay: RetailBay, s0: number, s1: number, origin: { lng: number; lat: number }): BayEdge {
@@ -60,7 +60,9 @@ const along = (bay: RetailBay, p: LngLat) => { const L = bayLengthM(bay); const 
  *  and the window has no door of its own (`bayWindow`: threeBuildingMesh sets span.word null and windowOnly); `bayAt` varies its display. */
 function quietFront(f: BayFrontIn, tenants: boolean, k: number): Partial<BayFrontIn> {
   const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, ...(f.chain ? { chain: blankChain(f.chain as { word: string }, f.template) } : {}) };
-  return tenants ? { ...q, bayWindow: `w${k}` } : q;
+  // The business is still known to the bay's room: without it a named shop's second window was another, nameless shop.
+  const word = (f.chain as { word?: string } | undefined)?.word ?? f.word;
+  return tenants ? { ...q, bayWindow: `w${k}`, ...(word && oneShopOn() ? { shopWord: word } : {}) } : q;
 }
 
 /**
@@ -146,7 +148,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
         f = quiet ? { ...base, ...quietFront(base, bayTenantsOn(), k) } : base;
         if (bayTenantsOn()) f = { ...f, bayAt: k };
       }
-      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k });
+      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k, shop: p.key });
     });
   }
   return out;

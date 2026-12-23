@@ -7,6 +7,7 @@ import {buildHandBlock, drawShutters, longBand, retailBay, type Front, type P2, 
 const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {bellCrestOutline, gableWall, type BellCrestSpec, type GableOpening} from './shell-gable-fit';
 import {balustradeRun} from './canal-front-kit';
 import source from './herengracht-155-165-footprints.json';
@@ -88,7 +89,7 @@ const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts, h
 const line = (a: P2, b: P2) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]), U = norm2(b[0] - a[0], b[1] - a[1]); return {A: a, U, N: [-U[1], U[0]] as P2, L}; };
 type Line = ReturnType<typeof line>;
 const front = (tag: string, F: Line, bands: [number, Col][], wins: Win[], extra: Front['extra']): Front =>
-  ({tag, a: F.A, b: [F.A[0] + F.U[0] * F.L, F.A[1] + F.U[1] * F.L], n: F.N, ownEdge: true, segs: [{s: [0, F.L], bands, wins}], extra});
+  ({tag, a: F.A, b: [F.A[0] + F.U[0] * F.L, F.A[1] + F.U[1] * F.L], n: F.N, ownEdge: true, joinSplit: true, segs: [{s: [0, F.L], bands, wins}], extra});
 /** Herengracht heights from the far-quay crops' labels (see the header) */
 const H = (label: number) => Math.round(label * 0.96 * 100) / 100;
 const pair = (a: number, b: number): [number, number] => [a, b];
@@ -160,6 +161,8 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
   const gracht = {a: L155.A, n: L155.N}, straat = {a: L14.A, n: L14.N};
   const rings = raw0.nativeRings;
 
+  // #163's gable stands on its cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat163 = {acrossOnFront: true, steps: [gableSeat([L163.A[0] - L163.U[0] * 0.3, L163.A[1] - L163.U[1] * 0.3], [L163.A[0] + L163.U[0] * (L163.L + 0.3), L163.A[1] + L163.U[1] * (L163.L + 0.3)], 9.5)]};
   const shells = houseShells(feet, raw0.surfacePand, rings, gracht, {
     0: {depth: 22.5, eaves: H(17.0), ridge: 19.0, across: true},
     // 155's back pand (0363100012176009) in the block's interior: one flat-roofed body at its 3DBAG roof (8.2 m)
@@ -167,11 +170,11 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
     2: {depth: 17.3, eaves: H(15.6), ridge: 17.9, across: true},
     3: {depth: 12, eaves: H(13.8), ridge: 14.8, across: true, rear: 7.8},
     4: {depth: 12.2, eaves: H(14.25), ridge: 16.5, across: true, rear: 10.9},
-    5: {depth: 10.5, eaves: H(9.95), ridge: 12.4, across: true, rear: 7.3},
+    5: {depth: 10.5, eaves: H(9.95), ridge: 12.4, across: true, rear: 7.3, ...seat163},
     6: {depth: 9, eaves: H(15.2), ridge: 17.6, across: true, rear: 13.8},
     7: {street: straat, depth: 9, eaves: 12.5, ridge: 14.0, across: true, rear: 9.3},
     8: {street: straat, depth: 11.6, eaves: 13.15, ridge: 14.9, across: true, rear: 7.0},
-    9: {street: straat, depth: 10.4, eaves: 12.6, ridge: 15.0, across: true, rear: 8.0},
+    9: {street: straat, depth: 10.6, eaves: 12.6, ridge: 15.0, across: true, rear: 8.0},
     10: {street: straat, depth: 11, eaves: 10.4, ridge: 13.0, across: true, rear: 3.5},
     11: {street: straat, depth: 9, eaves: 9.0, ridge: 10.4, run: 2.5, rear: 3.5},
     12: {street: straat, depth: 8.9, eaves: 8.9, ridge: 10.3, run: 2.5, rear: 3.5},
@@ -283,11 +286,11 @@ export function buildHerengracht155165(_w: number, _d: number, b: BuildingTools)
     for (const s of [4.3, 5.42]) slab(t, F.f, s, H(1.65), 0.28, H(4.9) - H(1.65), 0.14, C.white, 0);
     slab(t, F.f, 4.86, H(4.5), 1.55, H(4.9) - H(4.5), 0.2, C.white, 0);
     slab(t, F.f, 4.86, 0, 1.2, H(1.65), 1.3, C.hard, 0);
-    neckGable(t, proud(F.f), {x0: 0.05, x1: L163.L - 0.05, axis: 3.08, neckHalf: 1.12, shoulderY: H(9.95), clawTopY: H(11.0), corniceY: H(13.0),
-      corniceH: 0.25, corniceHalf: 1.3, apexY: H(14.2), crown: 'segment', thick: 0.35}, {wall: C.white, trim: C.white, neck: C.h163});
-    faceWindow(t, F, 3.08, H(10.5), 0.95, H(11.5) - H(10.5), 0.05, {c: C.white, width: 0.5});
+      scrollNeckGable(t, F.f, {x0: 0.02, x1: L163.L - 0.02, axis: 3.05, neckHalf: 1.06, shoulderY: 9.7, clawTopY: 12.2, corniceY: 12.7, corniceH: 0.24, corniceHalf: 1.36, apexY: 13.6, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.h163, stone: C.white, frame: C.frame, footY: 9.5, scroll: 0.3, wingTop: 0.28, crownHalf: 0.95, shell: true, lights: [{s: 3.05, w: 1.1, y: [9.72, 10.95], cols: 2, rows: 1, sill: C.white}]});
+    for (const s of [2.24, 3.86]) slab(t, F.f, s, 9.75, 0.42, 1.2, 0.05, C.white, 0);
     // the white cartouche over the hatch
-    disc(t, F.f, 3.08, H(12.4), 0.42, 0.1, C.white, 0.05);
+    disc(t, F.f, 3.05, 11.95, 0.4, 0.1, C.white, 0);
   });
 
   // ---- 165: the tall bell, its window across the foot -----------------------------------------------------------------------

@@ -15,7 +15,7 @@ test('a stepped wall rises at both ends; a 3DBAG triangle rising from one end do
 
 // ---- zoned walls (lane hand-blocks-d-20261123) ----------------------------------------------------------------------
 import type {BuildingTools} from './cultural-builders';
-import {buildHandBlock, type BlockOpts, type Src} from './hand-block-kit';
+import {buildHandBlock, sideColours, wallInfo, type BlockOpts, type Front, type Src} from './hand-block-kit';
 
 /** One 12 m x 8 m box on the shell: four rectangular walls, a flat roof. */
 function boxSrc(): Src {
@@ -1462,4 +1462,50 @@ test('declareRetailBay registers a bay a bespoke builder cut itself; a bespoke f
   assert.deepEqual(pandOrder(fp), ['a', 'b']);
   assert.deepEqual(footprintRings(fp), [A, B]);
   assert.equal(pandOfBay(fp, {a: [2.2, 0], b: [3.8, 0], n: [0, 1]}).pandId, 'b');
+});
+
+test('houseShells hip: the ridge stops short of the hipped end, whose wall ends level at the eaves; absent unchanged', async () => {
+  const {houseShells} = await import('./canal-ensemble-kit');
+  const c = [[0, 0], [10, 0], [10, 12], [0, 12]];
+  const walls = c.map((p, k) => { const q = c[(k + 1) % 4]; return {type: 'WallSurface', rings: [[[p[0], 0, p[1]], [q[0], 0, q[1]], [q[0], 12, q[1]], [p[0], 12, p[1]]]]}; });
+  const surfaces = [...walls, {type: 'RoofSurface', rings: [[[0, 12, 0], [10, 12, 0], [10, 12, 12], [0, 12, 12]]]}];
+  const street = {a: [0, 0] as [number, number], n: [0, -1] as [number, number]}, spec = {depth: 12, eaves: 12, ridge: 15, rear: 12};
+  const shells = (hip?: {left?: number; right?: number}) => houseShells(surfaces, surfaces.map(() => 0), [c], street, {0: {...spec, ...(hip ? {hip} : {})}}).surfaces;
+  const ridgeX = (s: typeof surfaces) => s.filter(q => q.type === 'RoofSurface').flatMap(q => q.rings[0]).filter(p => p[1] > 15 - 1e-6).map(p => p[0]);
+  const endTop = (s: typeof surfaces, x: number) => Math.max(...s.filter(q => q.type === 'WallSurface' && q.rings[0].every(p => Math.abs(p[0] - x) < 1e-6)).flatMap(q => q.rings[0].map(p => p[1])));
+  // seen from the street (north of the house, looking south) the left end is x = 10
+  const left = shells({left: 3});
+  assert.ok(Math.abs(Math.max(...ridgeX(left)) - 7) < 1e-6 && Math.min(...ridgeX(left)) < 1e-6, String(ridgeX(left)));
+  assert.ok(Math.abs(endTop(left, 10) - 12) < 1e-6 && Math.abs(endTop(left, 0) - 15) < 1e-6);
+  const both = shells({left: 3, right: 2});
+  assert.ok(Math.abs(Math.min(...ridgeX(both)) - 2) < 1e-6 && Math.abs(endTop(both, 0) - 12) < 1e-6);
+  assert.ok(Math.abs(endTop(shells(), 10) - 15) < 1e-6);
+});
+
+import {ovalHead} from './hand-block-kit';
+test('an oval light: the wall fills the corners of its cut and nothing of the ellipse', () => {
+  let area = 0;
+  const b = {add: (g: {getAttribute: (n: string) => {array: ArrayLike<number>}}, c: string) => {
+    if (c !== 'brick') return;
+    const p = Array.from(g.getAttribute('position').array);
+    for (let i = 0; i < p.length; i += 9) if (Math.max(...[2, 5, 8].map(k => Math.abs(p[i + k] - 0.002))) < 1e-6) area += ((p[i + 3] - p[i]) * (p[i + 7] - p[i + 1]) - (p[i + 4] - p[i + 1]) * (p[i + 6] - p[i])) / 2;
+  }} as unknown as BuildingTools;
+  ovalHead(b, {f: {origin: [0, 0], tangent: [1, 0], n: [0, 1]}, len: 4}, 2, 0.6, [1, 1.8], 0.17, 'brick', 'stone', {frame: 'frame'});
+  assert.ok(Math.abs(area - (0.48 - 10 * Math.sin(Math.PI / 10) * 0.3 * 0.4)) < 1e-3, String(area));
+});
+test('a half-round segmental head rises (its feet level with its centre used to turn the arc over)', () => {
+  const {left} = segmentalArc(1.4, 2, 2.7, 6);
+  assert.ok(left.every(([, y]) => y >= 2 - 1e-9) && Math.abs(left[6][1] - 2.7) < 1e-9);
+});
+
+test('sidesFollowFront: the sides of a corner house take its front, the rear and the next house keep the block wall', () => {
+  // two houses in a row (x 0..6 and 6..12), fronts on z = 0; the first is ochre, the block's wall brick
+  const wall = (a: number[], c: number[]) => ({type: 'WallSurface', rings: [[[a[0], 0, a[1]], [c[0], 0, c[1]], [c[0], 8, c[1]], [a[0], 8, a[1]]]]});
+  const house = (x0: number, x1: number) => [wall([x1, 0], [x0, 0]), wall([x0, 0], [x0, 6]), wall([x0, 6], [x1, 6]), wall([x1, 6], [x1, 0])];
+  const src = {nativeRing: [[0, 0], [12, 0], [12, 6], [0, 6]], surfaces: [...house(0, 6), ...house(6, 12)], surfacePand: [0, 0, 0, 0, 1, 1, 1, 1]} as unknown as Src;
+  const infos = src.surfaces.map((s, i) => wallInfo(src, s, i));
+  const n = infos[0]!.f.n as P2;
+  const F = {tag: 'f', a: [0, 0], b: [12, 0], n, segs: [{s: [0, 6], bands: [[99, 'ochre']], wins: []}, {s: [6, 12], bands: [[99, 'brick']], wins: []}]} as unknown as Front;
+  const owner = new Map(infos.map((w, i) => [i, i === 0 || i === 4 ? {F, s0: i === 0 ? 0 : 6} : null]));
+  assert.deepEqual([...sideColours(infos, owner, src.surfacePand!)].sort((a, c) => a[0] - c[0]), [[1, 'ochre'], [3, 'ochre'], [5, 'brick'], [7, 'brick']]);
 });

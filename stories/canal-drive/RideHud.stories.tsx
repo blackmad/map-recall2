@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import '../../public/canal-drive/css/enamel.css';
 import '../../public/canal-drive/css/ride-hud.css';
+import '../../public/canal-drive/css/ui.css';
 import { RideHud } from '../../src/canalRecall/overlay/RideHud.tsx';
 import type { RideHudGoal, RideHudModel } from '../../src/canalRecall/game/rideHud.ts';
 
@@ -29,6 +30,9 @@ type Story = StoryObj<typeof Screen>;
 export const Ride: Story = {};
 export const AfterAnAnswer: Story = { args: { notes: [{ id: 'feedback', text: 'Correct: Overtoom (+120 pts)' }, { id: 'score', text: '1 / 1 named · 120 pts' }] } };
 export const NameWithheld: Story = { args: { here: { name: '', hidden: true, sub: 'Vondelparkbuurt' } } };
+const turn = { lead: 'Your next turn', here: { name: 'Prinsengracht' }, notes: [{ id: 'feedback' as const, text: 'Which way to Prinsengracht?' }] };
+export const TurnToFind: Story = { args: turn };
+export const PhoneTurnToFind: Story = { args: { ...turn, compact: true, stacked: true }, parameters: phone };
 export const DueStreet: Story = {
   args: { goal: { kind: 'ride', label: 'Ride to a street you have met', sign: { name: '', hidden: true }, distance: '6.8 km', needleDeg: 300, line: 'You will be asked its name when you get there.' } },
 };

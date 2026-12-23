@@ -1,0 +1,18 @@
+{"street": "Eerste Looiersdwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_10-00-02_00511", "at": [4.8810105, 52.3690536], "items": [
+  [102,"pot-flowers",{"scale":0.7}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00505", "at": [4.8812071, 52.3687748], "items": [
+  [36,"shrub-tall"]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00503", "at": [4.8812618, 52.3686921], "items": [
+  [51,"bench"],
+  [104,"shrub-wall",{"scale":0.6}],
+  [110,"shrub-wall",{"scale":0.8}],
+  [228,"pot-tree",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00520", "at": [4.8807765, 52.369391], "items": [
+  [38,"climber-up"],
+  [68,"shrub-big"]
+ ]}
+]}

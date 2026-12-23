@@ -1,0 +1,39 @@
+{
+ "id": "singel-387-401",
+ "name": "Singel 387-401",
+ "heightMetres": 18.3,
+ "galleryView": {
+  "yawDeg": 233,
+  "pitchDeg": 10
+ },
+ "bagYear": 1713,
+ "surveyedSource": "BAG pand 0363100012171814 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012171814 Singel 401; 0363100012171812 Singel 399; 0363100012171813 Singel 397; 0363100012177201 Singel 395; 0363100012177202 Singel 393; 0363100012177203 Singel 391; 0363100012177204 Singel 389; 0363100012177209 Singel 387",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#74665e",
+  "pink": "#74473f",
+  "bronze": "#4d4344",
+  "red": "#96543f",
+  "greyBrick": "#e3e1d9",
+  "green": "#55585a",
+  "concrete": "#8d8a84",
+  "stone": "#e9e5da",
+  "frame": "#eeebe2",
+  "dark": "#24272a",
+  "slate": "#4a4c52",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Singel 387-401",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  142,
+  333,
+  61
+ ]
+}

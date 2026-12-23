@@ -7,24 +7,25 @@
  */
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
+import {declareRetailBay, RETAIL_BAY_DEPTH_M} from './hand-block-kit';
 
 export type Col = Parameters<BuildingTools['add']>[1];
 export type P2 = [number, number];
 type P3 = [number, number, number];
 
-/** An opening: `rise` is the height of its arch (0 flat, w/2 round), `y1` the crown. */
-export interface Hole {t: number; w: number; y0: number; y1: number; rise?: number}
+/** An opening: `rise` is the height of its arch (0 flat, w/2 round), `y1` the crown, `seg` the steps its arch is drawn in (default 10). */
+export interface Hole {t: number; w: number; y0: number; y1: number; rise?: number; seg?: number}
 
 const ARC = 10;
 /** Points of a hole's arch from left spring to right spring, grown outward by `g`. */
-function archLine(h: Hole, g = 0, seg = ARC): P2[] {
+function archLine(h: Hole, g = 0, seg = h.seg ?? ARC): P2[] {
   const rise = h.rise ?? 0, w = h.w / 2;
   if (rise < 1e-3) return [[h.t - w - g, h.y1 + g], [h.t + w + g, h.y1 + g]];
   const r = (w * w + rise * rise) / (2 * rise), cy = h.y1 - r, half = rise >= w - 1e-6 ? Math.PI / 2 : Math.asin(Math.min(1, w / r));
   return Array.from({length: seg + 1}, (_, k) => { const a = -half + 2 * half * k / seg; return [h.t + (r + g) * Math.sin(a), cy + (r + g) * Math.cos(a)] as P2; });
 }
 /** Outline of a hole, counter-clockwise from its lower left, grown by `g` at the sides and top. */
-export const outline = (h: Hole, g = 0, seg = ARC): P2[] => [[h.t - h.w / 2 - g, h.y0], [h.t + h.w / 2 + g, h.y0], ...archLine(h, g, seg).reverse()];
+export const outline = (h: Hole, g = 0, seg = h.seg ?? ARC): P2[] => [[h.t - h.w / 2 - g, h.y0], [h.t + h.w / 2 + g, h.y0], ...archLine(h, g, seg).reverse()];
 export const round = (t: number, w: number, y0: number, y1: number): Hole => ({t, w, y0, y1, rise: w / 2});
 export const rect = (t0: number, t1: number, y0: number, y1: number): P2[] => [[t0, y0], [t1, y0], [t1, y1], [t0, y1]];
 
@@ -65,6 +66,8 @@ export class Front {
     const s = new T.Shape(ring.map(p => new T.Vector2(...p))); s.holes = holes.map(h => new T.Path(h.map(p => new T.Vector2(...p))));
     this.put(new T.ShapeGeometry(s).translate(0, 0, o), c);
   }
+  /** A flat rectangle facing the street at depth `o`. */
+  patch(t0: number, t1: number, y0: number, y1: number, o: number, c: Col) { this.quad([t0, y0, o], [t1, y0, o], [t1, y1, o], [t0, y1, o], c); }
   /** Edges of a ring from depth o0 (back) to o1 (front), facing out of the ring (`inward`: into it, a reveal). */
   rim(ring: P2[], o0: number, o1: number, c: Col, inward = false, skip: (p: P2, q: P2) => boolean = () => false) {
     const f: P3[] = [];
@@ -79,13 +82,15 @@ export class Front {
   slab(ring: P2[], o0: number, o1: number, c: Col, holes: P2[][] = []) {
     this.face(ring, holes, o1, c); this.rim(ring, o0, o1, c); for (const h of holes) this.rim(h, o0, o1, c, true);
   }
+  /** A slab closed at the back too. */
+  prism(ring: P2[], o0: number, o1: number, c: Col) { this.slab(ring, o0, o1, c); const g = T.ShapeUtils.triangulateShape(ring.map(p => new T.Vector2(...p)), []); this.tris(g.flatMap(k => [...k].reverse().map(i => [ring[i][0], ring[i][1], o0] as P3)), c); }
   /** A wall with its openings cut through to `depth`. */
   wall(ring: P2[], holes: Hole[], c: Col, o = 0, depth = 0.24) {
     const rings = holes.map(h => outline(h)); this.face(ring, rings, o, c); for (const r of rings) this.rim(r, o - depth, o, c, true);
   }
   /** Glass at the back of a reveal, its frame, mullions and transoms. */
   glaze(h: Hole, g: Glazing = {}, o = 0) {
-    const {frame = 'dark', glass = 'glass', depth = 0.24, lights = 2, transoms = [], bar = 0.07} = g, z = o - depth, inner: Hole = {t: h.t, w: h.w - 2 * bar, y0: h.y0 + bar, y1: h.y1 - bar, rise: h.rise ? h.rise - (h.rise >= h.w / 2 - 1e-6 ? bar : 0) : 0};
+    const {frame = 'dark', glass = 'glass', depth = 0.24, lights = 2, transoms = [], bar = 0.07} = g, z = o - depth, inner: Hole = {seg: h.seg, t: h.t, w: h.w - 2 * bar, y0: h.y0 + bar, y1: h.y1 - bar, rise: h.rise ? h.rise - (h.rise >= h.w / 2 - 1e-6 ? bar : 0) : 0};
     this.face(outline(h), [], z, glass);
     this.face(outline(h), [outline(inner)], z + 0.06, frame);
     if (g.rail) this.quad([inner.t - inner.w / 2, inner.y0, z + 0.06], [inner.t + inner.w / 2, inner.y0, z + 0.06], [inner.t + inner.w / 2, inner.y0, z], [inner.t - inner.w / 2, inner.y0, z], frame);
@@ -167,4 +172,112 @@ export function roof(b: BuildingTools, pts: P3[], c: Col) {
     f.push(...p, ...(ny >= 0 ? [...q, ...r] : [...r, ...q]));
   }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(f, 3)); g.computeVertexNormals(); b.add(g, c);
+}
+
+/**
+ * A curved bay on a Front: the arc of a circle standing `proj` out of the wall over t0..t1. Along it `s` runs from the viewer's left
+ * (0..len, metres of arc), `y` up, `o` out along the arc's own normal. Openings are cut and glazed on the curve.
+ */
+export class Bow {
+  readonly len: number;
+  readonly r: number;
+  private readonly half: number;
+  private readonly mid: number;
+  constructor(readonly F: Front, readonly t0: number, readonly t1: number, readonly proj: number, readonly base = 0) {
+    const a = (t1 - t0) / 2; this.mid = (t0 + t1) / 2;
+    this.r = (a * a + proj * proj) / (2 * proj); this.half = Math.asin(a / this.r); this.len = 2 * this.half * this.r;
+  }
+  /** Front coordinates of (s, y, o). */
+  p(s: number, y: number, o: number): P3 { const g = -this.half + s / this.r; return [this.mid + (this.r + o) * Math.sin(g), y, this.base + (this.r + o) * Math.cos(g) - (this.r - this.proj)]; }
+  /** The s that stands over t on the wall. */
+  sAt(t: number): number { return (Math.asin((t - this.mid) / this.r) + this.half) * this.r; }
+  private cuts(s0: number, s1: number, step = 0.17): number[] { const n = Math.max(1, Math.ceil((s1 - s0) / this.r / step)); return Array.from({length: n + 1}, (_, k) => s0 + (s1 - s0) * k / n); }
+  private quads(q: [P3, P3, P3, P3][], c: Col) { this.F.tris(q.flatMap(([a, b, d, e]) => [a, b, d, a, d, e]), c); }
+  /** The sheet at depth o between two heights, each a number or a function of s. */
+  sheet(s0: number, s1: number, lo: number | ((s: number) => number), hi: number | ((s: number) => number), o: number, c: Col, step = 0.17) {
+    const L = typeof lo === 'number' ? () => lo : lo, H = typeof hi === 'number' ? () => hi : hi, k = this.cuts(s0, s1, step);
+    this.quads(k.slice(1).map((b, i) => [this.p(k[i], L(k[i]), o), this.p(b, L(b), o), this.p(b, H(b), o), this.p(k[i], H(k[i]), o)]), c);
+  }
+  /** A ledge between two depths at a height (`up`: its upper side). */
+  ledge(s0: number, s1: number, y: number | ((s: number) => number), o0: number, o1: number, up: boolean, c: Col, step = 0.17) {
+    const Y = typeof y === 'number' ? () => y : y, k = this.cuts(s0, s1, step);
+    this.quads(k.slice(1).map((b, i) => { const a = k[i], q: [P3, P3, P3, P3] = [this.p(a, Y(a), o1), this.p(b, Y(b), o1), this.p(b, Y(b), o0), this.p(a, Y(a), o0)]; return up ? q : [q[3], q[2], q[1], q[0]]; }), c);
+  }
+  private end(s: number, y0: number, y1: number, o0: number, o1: number, right: boolean, c: Col) {
+    const q: [P3, P3, P3, P3] = [this.p(s, y0, o1), this.p(s, y0, o0), this.p(s, y1, o0), this.p(s, y1, o1)]; this.quads([right ? q : [q[3], q[2], q[1], q[0]]], c);
+  }
+  /** A curved band or block. */
+  box(s0: number, s1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
+    this.sheet(s0, s1, y0, y1, o1, c); this.ledge(s0, s1, y1, o0, o1, true, c); this.ledge(s0, s1, y0, o0, o1, false, c);
+    this.end(s0, y0, y1, o0, o1, false, c); this.end(s1, y0, y1, o0, o1, true, c);
+  }
+  /** Floor or soffit filling the bay's plan out to depth o. */
+  plate(y: number, o: number, up: boolean, c: Col) {
+    const k = this.cuts(0, this.len), f: P3[] = [];
+    for (let i = 1; i < k.length; i++) {
+      const a = this.p(k[i - 1], y, o), b = this.p(k[i], y, o), d: P3 = [b[0], y, this.base], e: P3 = [a[0], y, this.base];
+      f.push(...(up ? [a, b, d, a, d, e] : [e, d, b, e, b, a]));
+    }
+    this.F.tris(f, c);
+  }
+  /** Height of a hole's head at s (`h.t` is a place along the arc). */
+  head(h: Hole, g = 0): (s: number) => number {
+    const rise = h.rise ?? 0, w = h.w / 2; if (rise < 1e-3) return () => h.y1 + g;
+    const r = (w * w + rise * rise) / (2 * rise), cy = h.y1 - r; return s => cy + Math.sqrt(Math.max(0, (r + g) ** 2 - (s - h.t) ** 2));
+  }
+  /** The bay's wall from y0 to y1 with its openings cut to `depth`; holes may stand above each other on one centre line. */
+  wall(y0: number, y1: number, holes: Hole[], c: Col, depth = 0.18) {
+    const e = [...new Set([0, this.len, ...holes.flatMap(h => [h.t - h.w / 2, h.t + h.w / 2])].map(v => Math.round(v * 1e4) / 1e4))].sort((a, b) => a - b);
+    for (let i = 1; i < e.length; i++) {
+      const m = (e[i] + e[i - 1]) / 2, on = holes.filter(h => Math.abs(h.t - m) < h.w / 2).sort((a, b) => a.y0 - b.y0);
+      let lo: number | ((s: number) => number) = y0;
+      const arched = on.some(h => h.rise);
+      for (const h of on) { if (h.y0 > (typeof lo === 'number' ? lo : -1) + 1e-6) this.sheet(e[i - 1], e[i], lo, h.y0, 0, c, arched ? 0.09 : 0.17); lo = this.head(h); }
+      this.sheet(e[i - 1], e[i], lo, y1, 0, c, arched ? 0.09 : 0.17);
+    }
+    for (const h of holes) {
+      const a = h.t - h.w / 2, b = h.t + h.w / 2, sp = h.y1 - (h.rise ?? 0), st = h.rise ? 0.09 : 0.17;
+      this.ledge(a, b, h.y0, -depth, 0, true, c); this.ledge(a, b, this.head(h), -depth, 0, false, c, st);
+      this.end(a, h.y0, sp, -depth, 0, true, c); this.end(b, h.y0, sp, -depth, 0, false, c);
+    }
+  }
+  /** Flat patch facing out: what a sash is drawn with, the same call as `Front.patch`. */
+  patch(s0: number, s1: number, y0: number, y1: number, o: number, c: Col) { this.sheet(s0, s1, y0, y1, o, c); }
+}
+
+/** Capitals as strokes on a unit cell (x from the left, y from the foot). */
+const STROKES: Record<string, P2[][]> = {
+  A: [[[0, 0], [0.5, 1], [1, 0]], [[0.2, 0.35], [0.8, 0.35]]], B: [[[0, 0], [0, 1], [0.8, 0.95], [0.85, 0.6], [0, 0.52]], [[0.85, 0.5], [1, 0.25], [0.8, 0], [0, 0]]],
+  C: [[[1, 0.85], [0.75, 1], [0.25, 1], [0, 0.75], [0, 0.25], [0.25, 0], [0.75, 0], [1, 0.15]]],
+  D: [[[0, 0], [0, 1], [0.65, 1], [1, 0.7], [1, 0.3], [0.65, 0], [0, 0]]], E: [[[1, 1], [0, 1], [0, 0], [1, 0]], [[0, 0.5], [0.8, 0.5]]], F: [[[1, 1], [0, 1], [0, 0]], [[0, 0.5], [0.8, 0.5]]],
+  G: [[[1, 0.85], [0.7, 1], [0.2, 1], [0, 0.75], [0, 0.25], [0.2, 0], [0.8, 0], [1, 0.2], [1, 0.45], [0.6, 0.45]]], H: [[[0, 0], [0, 1]], [[1, 0], [1, 1]], [[0, 0.5], [1, 0.5]]], I: [[[0.5, 0], [0.5, 1]]],
+  J: [[[0.9, 1], [0.9, 0.2], [0.65, 0], [0.3, 0], [0.1, 0.2]]], K: [[[0, 0], [0, 1]], [[1, 1], [0, 0.42]], [[0.35, 0.6], [1, 0]]], L: [[[0, 1], [0, 0], [1, 0]]], M: [[[0, 0], [0, 1], [0.5, 0.35], [1, 1], [1, 0]]],
+  N: [[[0, 0], [0, 1], [1, 0], [1, 1]]], O: [[[0.25, 0], [0, 0.25], [0, 0.75], [0.25, 1], [0.75, 1], [1, 0.75], [1, 0.25], [0.75, 0], [0.25, 0]]], P: [[[0, 0], [0, 1], [0.8, 1], [1, 0.8], [0.8, 0.48], [0, 0.48]]],
+  R: [[[0, 0], [0, 1], [0.8, 1], [1, 0.8], [0.8, 0.48], [0, 0.48]], [[0.5, 0.48], [1, 0]]], S: [[[1, 0.85], [0.75, 1], [0.2, 1], [0, 0.75], [0.2, 0.52], [0.8, 0.48], [1, 0.25], [0.8, 0], [0.25, 0], [0, 0.15]]],
+  T: [[[0, 1], [1, 1]], [[0.5, 1], [0.5, 0]]], U: [[[0, 1], [0, 0.25], [0.25, 0], [0.75, 0], [1, 0.25], [1, 1]]], V: [[[0, 1], [0.5, 0], [1, 1]]], W: [[[0, 1], [0.25, 0], [0.5, 0.7], [0.75, 0], [1, 1]]], X: [[[0, 0], [1, 1]], [[0, 1], [1, 0]]], Y: [[[0, 1], [0.5, 0.5], [1, 1]], [[0.5, 0.5], [0.5, 0]]], Z: [[[0, 1], [1, 1], [0, 0], [1, 0]]],
+  '&': [[[1, 0], [0.2, 0.75], [0.25, 1], [0.6, 1], [0.65, 0.75], [0, 0.3], [0.2, 0], [0.6, 0], [1, 0.4]]],
+};
+
+/** Cut-out capitals on a front, centred on t: `cap` high, squeezed to `max` metres, `stroke` half a stroke's width in cap heights. Flat faces, so they keep the slot of their colour
+ * (`BuildingTools.sign` letters are a texture and take none). */
+export function strokeLetters(f: Front, text: string, t: number, y: number, o: number, cap: number, c: Col, max: number, stroke = 0.09) {
+  const step = 0.95 * cap, w = Math.min(0.62 * cap, 0.62 * cap * max / (text.length * step)), adv = Math.min(step, max / text.length), th = cap * stroke;
+  [...text].forEach((ch, k) => {
+    const x0 = t + (k - (text.length - 1) / 2) * adv - w / 2;
+    for (const line of STROKES[ch] ?? []) for (let i = 1; i < line.length; i++) {
+      const [p, q] = [line[i - 1], line[i]].map(([u, v]) => [x0 + u * w, y + (v - 0.5) * cap]), L = Math.hypot(q[0] - p[0], q[1] - p[1]), dx = (q[0] - p[0]) / L * th, dy = (q[1] - p[1]) / L * th, e = 0.9;
+      f.face([[p[0] - dx * e + dy, p[1] - dy * e - dx], [q[0] + dx * e + dy, q[1] + dy * e - dx], [q[0] + dx * e - dy, q[1] + dy * e + dx], [p[0] - dx * e - dy, p[1] - dy * e + dx]], [], o, c);
+    }
+  });
+}
+
+/** An open retail bay in a front whose wall already carries the hole: the lined void from t0 to t1 and its sidecar record (hand-block-kit
+ * `faceRetailBay` for a `Front`); the live shop layer draws the tenant's front in it. */
+export function openShop(f: Front, t0: number, t1: number, [y0, y1]: [number, number], wallCol: Col, depth = RETAIL_BAY_DEPTH_M) {
+  const v: Col = 'voidLining', d = -depth;
+  f.patch(t0, t1, y0, y1, d, v);
+  f.quad([t0, y0, d], [t0, y0, 0], [t0, y1, 0], [t0, y1, d], v); f.quad([t1, y0, 0], [t1, y0, d], [t1, y1, d], [t1, y1, 0], v);
+  f.quad([t0, y0, 0], [t0, y0, d], [t1, y0, d], [t1, y0, 0], v); f.quad([t0, y1, d], [t0, y1, 0], [t1, y1, 0], [t1, y1, d], v);
+  const a = f.at(t0), b = f.at(t1), o = f.at(t0, 1);
+  declareRetailBay({front: null, s: [t0, t1], a, b, n: [o[0] - a[0], o[1] - a[1]], y0, y1, depthM: depth, askedDepthM: depth, wallCol});
 }

@@ -1,0 +1,207 @@
+{
+ "read": "2026-12-22, by eye, from the city panoramas of 2021-2025: one picture per street, at its largest surface",
+ "streets": {
+  "Betonplaten": {
+   "slab": [
+    "Boeierspad",
+    "Bos en Lommerplantsoen",
+    "Johan Cruijff Boulevard",
+    "Schielandplein",
+    "Sportpark Sloten",
+    "Sportpark Voorland",
+    "VOC-kade"
+   ],
+   "greybrick": [
+    "NDSM-straat"
+   ]
+  },
+  "Gemengde bestrating": {
+   "slab": [
+    "NDSM-plein"
+   ],
+   "greybrick": [
+    "De Ruijterkade",
+    "Europaboulevard",
+    "Grote Wittenburgerstraat",
+    "Het Dok",
+    "Holendrechtplein",
+    "Johan Cruijff Boulevard",
+    "Johan Huizingalaan",
+    "Max Euweplein",
+    "Nesserhoek",
+    "Nesserton",
+    "Orlyplein",
+    "Overhaalsgang",
+    "Spinozastraat",
+    "Vendelstraat",
+    "Windrooskade",
+    "Windroosplein"
+   ],
+   "redbrick": [
+    "Heiligeweg",
+    "Kleine Wittenburgerstraat",
+    "Marie Heinekenplein",
+    "Nes",
+    "Nieuwendijk"
+   ],
+   "brownbrick": [
+    "Albert Cuypstraat",
+    "Bestevâerstraat",
+    "Conradstraat",
+    "De Rijpgracht",
+    "Entrepotdoksluis",
+    "Hoekenrode",
+    "Ir. Jakoba Mulderplein",
+    "J.W. Siebbeleshof",
+    "Jacob Catskade",
+    "Kalverstraat",
+    "Laagte Kadijk",
+    "Marnixstraat",
+    "Mercatorplein",
+    "Museumplein",
+    "Nieuwmarkt",
+    "Pretoriusstraat",
+    "Prins Hendrikkade",
+    "Ruysdaelkade",
+    "Sarphatistraat",
+    "Weteringschans"
+   ],
+   "sandbrick": [
+    "Tweede Wittenburgerdwarsstraat",
+    "Wilhelmina Blombergplein",
+    "Zaandammerplein"
+   ],
+   "mixbrick": [
+    "Bijlmerplein",
+    "Haardstee",
+    "Recht Boomssloot"
+   ],
+   "tile": [
+    "?Kantershof",
+    "Achtergracht",
+    "Buikslotermeerplein",
+    "Gulden Winckelplantsoen",
+    "Juliana van Stolbergstraat",
+    "Nieuwezijds Voorburgwal",
+    "Pieter Calandlaan",
+    "Roetersstraat",
+    "Zuidplein"
+   ]
+  },
+  "Hardsteen": {
+   "tile": [
+    "Aaron Coplandstraat",
+    "Barentszplein",
+    "Benjamin Brittenstraat",
+    "Carrascoplein",
+    "Christiaan Huygensplein",
+    "Claude Debussylaan",
+    "Ertshaven",
+    "Gosschalklaan",
+    "Gustav Mahlerlaan",
+    "Helmholtzstraat",
+    "Markenplein",
+    "Reguliersbreestraat",
+    "Stationsplein",
+    "Strawinskylaan",
+    "Van Beuningenstraat",
+    "Zaventemweg",
+    "Zeedijk"
+   ],
+   "sett": [
+    "Bickersgracht",
+    "Borneokade",
+    "Buiksloterweg",
+    "C. van Eesterenlaan",
+    "Cruquiusweg",
+    "Dam",
+    "Gustav Mahlerplein",
+    "Hendrik Jonkerplein",
+    "IJdok",
+    "IJpromenade",
+    "Javakade",
+    "Johan van Hasseltkade",
+    "KNSM-laan",
+    "Kleine-Gartmanplantsoen",
+    "Kraanspoor",
+    "Minnemoersstraat",
+    "Mozes en Aäronstraat",
+    "NDSM-straat",
+    "Nieuwezijds Voorburgwal",
+    "Overhoeksplein",
+    "P.E. Tegelbergplein",
+    "Paleisstraat",
+    "Pontplein",
+    "Pontsteiger",
+    "Rietlandpark",
+    "Spui",
+    "Surinamekade",
+    "Venetiëstraat"
+   ],
+   "brownbrick": [
+    "Andreasplein",
+    "Matthijs Vermeulenpad"
+   ]
+  },
+  "Natuursteenkei": {
+   "sett": [
+    "'s-Gravenhekje",
+    "August Allebéplein",
+    "Barkasstraat",
+    "Beatrixpark",
+    "Ben van Meerendonkstraat",
+    "Brigantijnkade",
+    "Cornelis Zillesenlaan",
+    "Daguerrestraat",
+    "Dam",
+    "Diemerparklaan",
+    "Edmond Halleylaan",
+    "Emmy Andriessestraat",
+    "Erich Salomonstraat",
+    "Eva Besnyöstraat",
+    "Franz Zieglerstraat",
+    "Fritz Dietrich Kahlenbergstraat",
+    "IJburglaan",
+    "Jaap Speyerstraat",
+    "Jan Vrijmanstraat",
+    "Jean Desmetstraat",
+    "Johan Huijsenstraat",
+    "Johan van der Keukenstraat",
+    "Kiekstraat",
+    "Krijn Taconiskade",
+    "Langsom",
+    "Lisdoddelaan",
+    "Lumièrestraat",
+    "Maria Austriastraat",
+    "Marius Meijboomstraat",
+    "Mattenbiesstraat",
+    "Nico Jessekade",
+    "Oeverzeggestraat",
+    "Orlyplein",
+    "Oudekerksplein",
+    "Peter Martensstraat",
+    "Postjesweg",
+    "Prins Hendrikkade",
+    "Stadionkade",
+    "Talbotstraat",
+    "Westermarkt",
+    "Wibauthof",
+    "William Barlowlaan",
+    "Wim Noordhoekkade",
+    "Zwanebloemlaan"
+   ],
+   "tile": [
+    "Gustav Mahlerlaan"
+   ],
+   "brownbrick": [
+    "Nieuwezijds Voorburgwal",
+    "Raadhuisstraat",
+    "Spui"
+   ],
+   "greybrick": [
+    "Adam Smithplein",
+    "Maroastraat"
+   ]
+  }
+ }
+}

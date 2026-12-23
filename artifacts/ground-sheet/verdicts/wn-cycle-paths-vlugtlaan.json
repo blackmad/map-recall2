@@ -1,0 +1,18 @@
+{
+ "pair": "wn-cycle-paths-vlugtlaan",
+ "sheet": "/tmp/blind4-key",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "The photo's cycle path is muted reddish paving like the tiles in 2, not the flat bright salmon of 1, though the tiles in 2 are oversized; everything else is equal.",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "dad07e0c1308c5b765bb9325d3b4569469d59802",
+   "after": "6d67297a2b178cb6de1602c651930bd1d29d2364"
+  }
+ ],
+ "answer": "/tmp/blind4-key/answer.txt"
+}

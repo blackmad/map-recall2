@@ -1,13 +1,13 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, roofSlope, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 /** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): one void per shop, the lights (and a shop's own
  *  door between them) gone; fascias, pilasters and house doors stay. */
 const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 2, s1 - s0, [0.1, top]);
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {cantedBayOn} from './canted-bay-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, gableSeat} from './canal-gables';
 import source from './spiegelgracht-6-20-footprints.json';
 
 /**
@@ -58,15 +58,6 @@ const SHOP = (cols = 2, transom = 2.3): OpenOpts => ({depth: 0.24, edge: 0.08, b
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };
 const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => cols.map(s => ({s, w, y, o})));
 
-/** A gable light on a neck solid (it stands before the wall plane): frame bars round a dark pane, `mull` mullions. */
-function neckLight(b: BuildingTools, F: FR, s: number, w: number, y0: number, y1: number, out: number, mull = 0, pane: Col = C.dark) {
-  const e = 0.08;
-  slab(b, F.f, s, y0 + e, w - 2 * e, y1 - y0 - 2 * e, 0.06, pane, out);
-  for (const t of [s - w / 2 + e / 2, s + w / 2 - e / 2]) slab(b, F.f, t, y0, e, y1 - y0, 0.1, C.frame, out);
-  for (const y of [y0, y1 - e]) slab(b, F.f, s, y, w - 2 * e, e, 0.1, C.frame, out);
-  for (let k = 1; k <= mull; k++) slab(b, F.f, s - w / 2 + (w * k) / (mull + 1), y0 + e, 0.06, y1 - y0 - 2 * e, 0.1, C.frame, out);
-}
-
 /** A small brick hoist cap standing on the cornice: a bell outline with a white rim. */
 function hoistCap(b: BuildingTools, F: FR, s: number, y: number, w: number, h: number) {
   const hw = w / 2;
@@ -79,14 +70,17 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
   const feet = raw0.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const street = {a: [-3.42, 18.27] as P2, n: norm2(0.87, 0.50)};
   // each house whole from its BAG footprint: a saddle behind its cornice (flat decks where the photo shows a flat top)
+  const SO: P2 = [-3.42, 18.27], SU = norm2(15.10 + 3.42, -13.99 - 18.27);
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat = (s0: number, s1: number, y: number) => ({across: true, acrossOnFront: true, steps: [gableSeat([SO[0] + SU[0] * (s0 - 0.3), SO[1] + SU[1] * (s0 - 0.3)], [SO[0] + SU[0] * (s1 + 0.3), SO[1] + SU[1] * (s1 + 0.3)], y)]});
   const roofs = houseShells(feet, raw0.surfacePand, raw0.nativeRings, street, {
     6: {depth: 7, eaves: 12.3, ridge: 13.6},
     5: {depth: 7, eaves: 12.3, ridge: 14.4},
     3: {depth: 12, eaves: 15.3, ridge: 16.6, rear: 12.0},
     1: {depth: 99, eaves: 15.0, ridge: 15.0},
-    0: {depth: 11, eaves: 16.2, ridge: 18.4, rear: 15.0},
+    0: {depth: 11, eaves: 16.4, ridge: 18.0, rear: 15.0, ...seat(20.1, 26.6, 15.75)},
     2: {depth: 99, eaves: 15.0, ridge: 15.0},
-    4: {depth: 8, eaves: 9.6, ridge: 11.6, rear: 7.5},
+    4: {depth: 8, eaves: 9.55, ridge: 11.3, rear: 7.5, ...seat(32.9, 37.1, 9.2)},
   });
   const partyWall = isParty(roofs.party);
   const src: Src = {...raw0, surfacePand: roofs.pands, surfaces: roofs.surfaces};
@@ -96,7 +90,7 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
     a: [-3.42, 18.27],
     b: [15.10, -13.99],
     n: norm2(0.87, 0.50),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // pand 6: white timber shopfront (door, two windows), three bays on three storeys
         s: [0, 4.1],
@@ -176,12 +170,12 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
       longBand(tools, F, 7.5, 15.5, 14.3, 15.3, 0.35, C.stone);
       longBand(tools, F, 15.5, 20.1, 14.4, 15.0, 0.3, C.stone);
       longBand(tools, F, 15.5, 20.1, 4.5, 4.9, 0.15, C.stone);
-      // pand 0: white fascia over the shop, white cornice, bell gable with a three-light window
+      // pand 0: white fascia over the shop, the plastered parapet swelling into a bell, its shuttered light
       longBand(tools, F, 20.1, 26.6, 3.6, 4.1, 0.12, C.stone);
-      longBand(tools, F, 20.1, 26.6, 15.6, 16.2, 0.3, C.stone);
-      neckGable(tools, F.f, {x0: 20.5, x1: 26.2, axis: 23.35, neckHalf: 1.65, shoulderY: 16.2, clawTopY: 16.9, corniceY: 17.9, corniceH: 0.2,
-        corniceHalf: 1.85, apexY: 18.6, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.brick, trim: C.stone});
-      neckLight(tools, F, 23.35, 2.1, 16.45, 17.6, 0, 2);
+      longBand(tools, F, 20.1, 26.6, 15.5, 15.75, 0.2, C.stone);
+      bellGable(tools, F.f, {x0: 20.12, x1: 26.58, axis: 23.4, neckHalf: 1.75, shoulderY: 16.95, clawTopY: 17.75, corniceY: 17.95, corniceH: 0.08, corniceHalf: 1.72, apexY: 18.65, thick: 0.45},
+        {flush: true, brick: C.stone, stone: C.stone, frame: C.frame, footY: 15.75, band: 0.18, headIn: 0.18, feet: {kind: 'scroll', r: 0.13}, crest: {kind: 'palmette', h: 0.4}, lights: [{s: 23.4, w: 1.15, y: [16.05, 17.1], cols: 2, rows: 2, sill: C.stone}]});
+      for (const t of [22.52, 24.28]) slab(tools, F.f, t, 16.05, 0.56, 1.05, 0.05, C.charcoal, 0);
       // pand 2: white shopfront cornice and dark fascia, the three-sided bay, its balcony parapet, a dentil cornice
       longBand(tools, F, 26.6, 32.8, 2.95, 3.1, 0.12, C.stone);
       slab(tools, F.f, 29.6, 3.1, 2.6, 0.45, 0.14, C.dark, 0);
@@ -196,9 +190,9 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
       for (let k = 0; k < 15; k++) slab(tools, F.f, 26.9 + k * 0.4, 14.45, 0.16, 0.25, 0.18, C.stone, 0);
       // pand 4: white cornice over the ground floor, bell gable with the red-shuttered light
       longBand(tools, F, 32.9, 37.1, 4.4, 4.6, 0.12, C.stone);
-      neckGable(tools, F.f, {x0: 33.0, x1: 37.0, axis: 35.0, neckHalf: 1.2, shoulderY: 9.6, clawTopY: 10.6, corniceY: 11.6, corniceH: 0.15,
-        corniceHalf: 1.35, apexY: 12.1, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.dark4, trim: C.stone});
-      neckLight(tools, F, 35.2, 0.8, 9.8, 10.6, 0, 0, C.redDoor);
+      bellGable(tools, F.f, {x0: 32.92, x1: 37.08, axis: 35.1, neckHalf: 0.84, shoulderY: 9.55, clawTopY: 11.25, corniceY: 11.5, corniceH: 0.14, corniceHalf: 1.0, apexY: 12.05, thick: 0.45},
+        {flush: true, brick: C.dark4, stone: C.stone, frame: C.frame, footY: 9.2, band: 0.14, headIn: 0.13, feet: {kind: 'scroll', r: 0.16}, crest: {kind: 'vase', h: 0.4}, lights: [{s: 35.1, w: 0.85, y: [9.35, 10.15], cols: 1, glass: C.redDoor, sill: C.stone}]});
+      drawHoistBeam(tools, F, 35.1, 10.85, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
     },
   };
 
@@ -214,6 +208,8 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
     return {bands: [[99, C.brick]], rows: rows.map(y => ({y, pitch: 2.5, w: 1.05, o: {...SASH(2), depth: 0.10}}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [fCanal]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fCanal],
