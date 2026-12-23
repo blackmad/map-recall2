@@ -26,7 +26,7 @@ inventory's `signature`). Each must end up `modelled` or `simplified`; a signatu
 | 3DBAG roof type | slanted | 3DBAG |
 | tile height | 17.03 m | building-tiles extract |
 | roof shape (OSM/aerial) | - | buildings-colored.geojson |
-| exposed walls | 2 (0 >= 6 m in this brief, 2 shorter/extra not shown) | footprint vs neighbours |
+| exposed walls | 2 (2 >= 3 m in this brief) | footprint vs neighbours |
 
 ## Register and encyclopedia text (verbatim, cited)
 
@@ -40,3 +40,24 @@ Contact sheet: ![all walls](../../artifacts/landmark-briefs/houthavenkade-45-51/
 
 | tag | facing | length | panorama | captured | camera | obliquity | second view |
 |---|---|---|---|---|---|---|---|
+| w01-140 | SE 140 | 4.9 m | 2025_09_29_07_20_07_00885 | 2025-09-29 | 8 m | 33 deg | recording_2024-10-09_07-48-40_00104 (2024) |
+| w02-320 | NW 320 | 4.9 m | TMX7316060226-000463_pano_0000_003516 | 2019-11-06 | 35 m | 4 deg | - |
+
+### w01-140: faces SE (140 deg), 4.9 m
+
+![w01-140 rectified](../../artifacts/landmark-briefs/houthavenkade-45-51/w01-140.jpg)
+![w01-140 2024](../../artifacts/landmark-briefs/houthavenkade-45-51/w01-140.alt.jpg)
+![w01-140 aimed](../../artifacts/landmark-briefs/houthavenkade-45-51/w01-140.thumb.jpg)
+
+Panorama 2025_09_29_07_20_07_00885 (2025-09-29), https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_20_07_00885/
+
+Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w01-140]`.
+
+### w02-320: faces NW (320 deg), 4.9 m
+
+![w02-320 rectified](../../artifacts/landmark-briefs/houthavenkade-45-51/w02-320.jpg)
+![w02-320 aimed](../../artifacts/landmark-briefs/houthavenkade-45-51/w02-320.thumb.jpg)
+
+Panorama TMX7316060226-000463_pano_0000_003516 (2019-11-06), https://api.data.amsterdam.nl/panorama/panoramas/TMX7316060226-000463_pano_0000_003516/
+
+Look for (relief, sculpture, crest, gable-stone, lettering, sign, clock, canopy, balcony-ironwork, lamp, tower, dome, colonnade, window-shape, other). Inventory: `walls[tag=w02-320]`.

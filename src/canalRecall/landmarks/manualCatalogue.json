@@ -313764,5 +313764,191 @@
     ]
    ]
   }
+ },
+ {
+  "id": "houthavenkade-45-51",
+  "name": "Houthavenkade 45-51",
+  "modelUrl": "./models/houthavenkade-45-51.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012243793",
+   "NL.IMBAG.Pand.0363100012243795",
+   "NL.IMBAG.Pand.0363100012243797",
+   "NL.IMBAG.Pand.0363100012243799"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87834114,
+    52.39493486
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 19.8,
+   "widthMetres": 24.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.87834114,
+    52.39493486
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012243793 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 pand(en); fronts read from Gemeente Amsterdam panorama 2024-10-09_07-48-40_00106 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.9,
+  "galleryView": {
+   "yawDeg": 140,
+   "pitchDeg": 14
+  },
+  "bagYear": 2015,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#75564f",
+   "greyBrick": "#5d5a5e",
+   "white": "#ece7d6",
+   "copper": "#a09684",
+   "concrete": "#b5aea1",
+   "green": "#6f7c55"
+  },
+  "attribution": {
+   "title": "Houthavenkade 45-51",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2024-10-09_07-48-40_00106/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8783211,
+       52.3949834
+      ],
+      [
+       4.8782662,
+       52.3949549
+      ],
+      [
+       4.8783612,
+       52.3948863
+      ],
+      [
+       4.8784161,
+       52.3949148
+      ],
+      [
+       4.8783211,
+       52.3949834
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8782662,
+       52.3949549
+      ],
+      [
+       4.878213,
+       52.3949273
+      ],
+      [
+       4.878308,
+       52.3948587
+      ],
+      [
+       4.8783612,
+       52.3948863
+      ],
+      [
+       4.8782662,
+       52.3949549
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.878213,
+       52.3949273
+      ],
+      [
+       4.8781598,
+       52.3948997
+      ],
+      [
+       4.8782547,
+       52.394831
+      ],
+      [
+       4.878308,
+       52.3948587
+      ],
+      [
+       4.878213,
+       52.3949273
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8781598,
+       52.3948997
+      ],
+      [
+       4.8781332,
+       52.3948858
+      ],
+      [
+       4.8781274,
+       52.39489
+      ],
+      [
+       4.8781293,
+       52.3948951
+      ],
+      [
+       4.8781198,
+       52.3949019
+      ],
+      [
+       4.8781243,
+       52.3949042
+      ],
+      [
+       4.8780955,
+       52.394925
+      ],
+      [
+       4.8780621,
+       52.3949077
+      ],
+      [
+       4.8782025,
+       52.3948063
+      ],
+      [
+       4.8782044,
+       52.3948049
+      ],
+      [
+       4.8782547,
+       52.394831
+      ],
+      [
+       4.8781598,
+       52.3948997
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

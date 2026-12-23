@@ -1,5 +1,5 @@
 {
-  "toolchain": "028fc61a02cbd613dbe693d9b273f128f7cf5e45fd80b5da44a8da446281cc71",
+  "toolchain": "4efa1ce64c5aeefd1188eb92535ccad10278d719720bd1475c525cbadd1ed351",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -419,6 +419,7 @@
     "houseboat-waternet-office": "94bd759b82e6b740d844ea2f16ad699883a51f8f0e13f531c8eb15d9da60fc33",
     "houten-huys": "880f1a41b584d0c38b54cabf76abda082afb794d1055b442c2fe4b5f9a2f62a5",
     "houthavenkade-26": "0bd13732fa8f63099b9ce287cf668919fd1be5cdc56335e08d80aa68f93a17da",
+    "houthavenkade-45-51": "40fe3e6955792306b824eba9fa817fa9c3929a845f5cc152b6a2ffe557a702c2",
     "houtveemloods": "f72951c29f829336fc1cd5b67b9e423e8a756c9d2184c5e99d692ca617051d46",
     "hugo-de-vries-laboratorium": "961b3681ee67a3dfa4d11becc773428054575a1679f127e7eca447bd8b17c8bd",
     "huis-aan-drie-grachten": "d4f623542a0a91c02df49320f850a47f3c7b347788cab186da853348efc60c0c",

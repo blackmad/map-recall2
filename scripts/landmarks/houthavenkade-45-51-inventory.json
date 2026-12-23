@@ -3,8 +3,66 @@
  "id": "houthavenkade-45-51",
  "pand": "0363100012243793",
  "brief": "scripts/landmarks/houthavenkade-45-51-brief.md",
- "signature": [],
- "walls": [],
+ "signature": [
+  "quay-gables",
+  "portals"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 4.9,
+   "centre": [
+    4.8783915,
+    52.3949025
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00885",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "quay-gables",
+     "kind": "other",
+     "where": "three brick gables with pointed cream windows and balconies",
+     "approxSizeM": [
+      14.3,
+      17.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-09_07-48-40_00106",
+     "how": "gableWall()"
+    },
+    {
+     "id": "portals",
+     "kind": "other",
+     "where": "cream portals two storeys high with French windows",
+     "approxSizeM": [
+      3.4,
+      6.45
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-09_07-48-40_00106",
+     "how": "portal()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 4.9,
+   "centre": [
+    4.8782965,
+    52.3949715
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316060226-000463_pano_0000_003516",
+   "capturedAt": "2019-11-06",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
  "sources": [
   {
    "name": "Gemeente Amsterdam panoramas",
