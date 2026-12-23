@@ -1,5 +1,37 @@
 # Canal Recall — what is built
 
+## Map Quest, My progress, Buildings and What's New in the ride's look (2026-12-22)
+
+Same rules as `css/ui.css`: sentence case, Barlow for titles, one flat copper button, 6 px controls and 10 px cards. What's New had its own palette
+(slate ink, rust, Georgia, a dark mode no other page has); it now reads the tokens of `css/enamel.css`. The landing page belongs to the homepage
+work and is not in this change.
+
+## The start map was inside its own haze (2026-12-22)
+
+The start flight looks straight down from up to 4 km. The draw limit (`engine/drawLimit.ts`) makes the haze opaque at 2.8 km of eye distance unless
+the view is "aerial", and that test asks for a horizon, which a flat view has not. So every desktop ride over about 1 km opened on plain blue (a
+phone, which draws no haze here, did not). `highView` now gives any eye that stands far from its subject the limit of the air, and the ramp always
+starts past the view's corners. Found by playing; tests did not see it because the flight is off under `navigator.webdriver`
+(`window.__canalRecallForceIntro = true` turns it on). The flight's own words are paper tags in the player's language.
+
+## One set of pieces for every card and button (2026-12-22)
+
+David: the UI "still feels inconsistent overall". Photographs of every state of a ride showed three copper buttons (riveted, gradient, flat), four
+kinds of quiet button, labels in capitals, monospace and coloured chips, card corners of 6, 8 and 16 px, and four cards painted on the canvas
+that could never match the page's.
+
+- **`css/ui.css`** holds card, title, label, button, keycap, street sign and numbers. It loads last and also names the older markup (arrival,
+  help, settings, setup, question), so one rule decides what a button looks like; the per-card copies are deleted.
+- **Pause and the place cards are in the overlay** (`overlay/PauseCard.tsx`, `overlay/NoticeCard.tsx`), so their buttons are buttons: focus, hover
+  and screen readers work, and the canvas hit-testing for them is gone. `game/noticeCard.ts` shapes the words. The place card says what it is, its
+  name, three lines and "Read more"; the chips "CURIOSITY" and "W WIKIPEDIA" are gone (the W key still opens the article), and bracketed
+  pronunciations are cut from the text. `?rideHud=canvas` still paints the old landmark and neighbourhood cards.
+- **On the map:** docks, the start and the ferry's edge arrow are one paper tag (`game/mapMarker.ts`) instead of teal pills with emoji and a green
+  START. The ferry notice is the paper card and has Dutch words; it was a bare cream box in English.
+- Capitals went from the word lists (`en.ts`, `nl.ts`) and the styles. The delivery round's own words are left to its rework.
+- **A junction call** (`?teach=1&calls=1`) put "Next: Prinsengracht" on the enamel and "Your next turn" where the score stands. The sign holds the
+  street's name alone, and the words stand above it (`lead` in `game/rideHud.ts`).
+
 ## The next five real playgrounds (2026-12-22)
 
 Same standing choice ("The best photographed, any designer"), the next five after looking at 21 candidates in street photos.
