@@ -724,6 +724,18 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     frame: {slot: 'frame', measured: '#f0f0ec', why: 'white frames, gates, posts and garage doors'},
     red: {slot: 'door', measured: '#d9474c', why: 'the red door in the west wall'},
   },
+  'krakeling-passeerdersstraat': {
+    brick: {slot: 'brick', measured: '#a56c56', why: 'the red-brown brick'},
+    pink: {slot: 'brick', measured: '#8c5140', why: 'palette name only: the darker rubbed brick of arches and strings'},
+    slate: {slot: 'roofTile', measured: '#5a5c5e', why: 'the dark glazed pantiles'},
+    stone: {slot: 'stone', measured: '#aaa595', why: 'the grey-green stone courses and blocks'},
+    red: {slot: 'door', measured: '#b5242c', why: 'the red double doors'},
+    bronze: {slot: 'paint', measured: '#3a3d3e', why: 'palette name only: wall anchors, grilles and the fence'},
+    concrete: {slot: 'paint', measured: '#e6e4da', why: 'palette name only: white cornices, gutters and dormers'},
+    greyBrick: {slot: 'paint', measured: '#6d767c', why: 'palette name only: the standing-seam zinc of the gallery and portal hoods'},
+    ochre: {slot: 'door', measured: '#7a4a35', why: 'palette name only: the brown house door'},
+    blue: {slot: 'paint', measured: '#2f5597', why: 'palette name only: street signs'},
+  },
   // Esso on the Marnixstraat: a sheet-metal building, so nearly every palette name is paint.
   'esso-marnixstraat': {
     stone: {slot: 'paint', measured: '#eceeea', why: 'the white sheet-metal fascia, columns and wall panels'},
