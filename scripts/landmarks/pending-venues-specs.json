@@ -72,7 +72,20 @@
       "sourceUrl": "https://www.luthersamsterdam.nl/orgel",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free architectural reconstruction; no imported mesh or photograph. Exact current parent scope, neighboring narrow houses and mapped courts preserved."
+      "modifications": "Original texture-free reconstruction on the BAG outline with 3DBAG heights. The Spui side, the Singel front with its two gables and the Handboogstraat wing are read from Gemeente Amsterdam panoramas (CC BY 4.0); the wall on the south court is inferred. No imported mesh or photograph."
+    },
+    "materialOverrides": {
+      "brick": "#7d6a5d",
+      "greyBrick": "#7a7268",
+      "stone": "#d8cfbc",
+      "frame": "#faf8f2",
+      "glass": "#627a8c",
+      "slate": "#5e636a",
+      "green": "#29332f",
+      "bronze": "#2f2f2d",
+      "red": "#8c6152",
+      "copper": "#7c4029",
+      "concrete": "#8d8f8c"
     }
   }
 ]

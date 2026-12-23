@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-574-590",
+ "pand": "0363100012171583",
+ "brief": "scripts/landmarks/keizersgracht-574-590-brief.md",
+ "signature": [
+  "k582-gable",
+  "k580-gable",
+  "k574-gable",
+  "k584-dormer",
+  "k590-attic"
+ ],
+ "walls": [
+  {
+   "tag": "w01-133",
+   "bearing": 133,
+   "lengthM": 28,
+   "centre": [
+    4.8885825,
+    52.36426
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w02-43",
+   "bearing": 43,
+   "lengthM": 14.7,
+   "centre": [
+    4.888644,
+    52.364397
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00214",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k590-attic",
+     "kind": "other",
+     "where": "590: white attic storey between two cornices, dark tiles",
+     "approxSizeM": [
+      11.9,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000101",
+     "how": "longBand"
+    },
+    {
+     "id": "k586-heads",
+     "kind": "other",
+     "where": "586: white stucco with window cornices and a straight lijst",
+     "approxSizeM": [
+      6.3,
+      15.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000102",
+     "how": "longBand, slab, lijst"
+    },
+    {
+     "id": "k584-dormer",
+     "kind": "crest",
+     "where": "584: oval stone dormer in red tiles",
+     "approxSizeM": [
+      1.9,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000102",
+     "how": "polys, slab"
+    },
+    {
+     "id": "k584-door",
+     "kind": "other",
+     "where": "584: tall white door frame with an iron rosette and hardstone stoop",
+     "approxSizeM": [
+      2,
+      6.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000102",
+     "how": "framedDoor, ringSlab"
+    },
+    {
+     "id": "k582-gable",
+     "kind": "crest",
+     "where": "582: swept gable with garlands, oval lights in cartouches",
+     "approxSizeM": [
+      6,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000103",
+     "how": "stepGable, twinGable, ovalLight"
+    },
+    {
+     "id": "k580-gable",
+     "kind": "crest",
+     "where": "580: swept gable with garlands, round lights",
+     "approxSizeM": [
+      6,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000103",
+     "how": "stepGable, twinGable, ringSlab"
+    },
+    {
+     "id": "k578-lijst",
+     "kind": "other",
+     "where": "578: high dentilled lijst",
+     "approxSizeM": [
+      4.9,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000104",
+     "how": "lijst"
+    },
+    {
+     "id": "k576-lijst",
+     "kind": "other",
+     "where": "576: high lijst on four brackets",
+     "approxSizeM": [
+      4.9,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000104",
+     "how": "lijst consoles"
+    },
+    {
+     "id": "k574-gable",
+     "kind": "crest",
+     "where": "574: neck gable with garlands under a square lid",
+     "approxSizeM": [
+      4.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000105",
+     "how": "stepGable, garland, slabs"
+    },
+    {
+     "id": "k574-flag",
+     "kind": "sign",
+     "where": "574: red gallery flag",
+     "approxSizeM": [
+      1,
+      0.6
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000105",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's flag, changes"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-314",
+   "bearing": 314,
+   "lengthM": 14.3,
+   "centre": [
+    4.8884609,
+    52.364245
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w04-133",
+   "bearing": 133,
+   "lengthM": 10.8,
+   "centre": [
+    4.888321,
+    52.3642175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w05-134",
+   "bearing": 134,
+   "lengthM": 10.5,
+   "centre": [
+    4.88848,
+    52.3642575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w06-223",
+   "bearing": 223,
+   "lengthM": 4.9,
+   "centre": [
+    4.8884155,
+    52.364183
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w07-224",
+   "bearing": 224,
+   "lengthM": 4.9,
+   "centre": [
+    4.888241,
+    52.364197
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  },
+  {
+   "tag": "w08-224",
+   "bearing": 224,
+   "lengthM": 4.9,
+   "centre": [
+    4.888401,
+    52.364238
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain brick"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

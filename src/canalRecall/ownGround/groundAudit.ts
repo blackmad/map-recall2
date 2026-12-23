@@ -56,7 +56,9 @@ export const railOnDeck = (lo: GroundLayer, hi: GroundLayer): boolean => hi === 
  * land under that street pokes through it. Only within STREET_OVER_TOP_M: a street higher up is on another level or off its
  * deck. The reverse, the grey top over the paving, is what riders saw as torn ground: check:deck-tops counts that.
  */
-export const STREET_OVER_TOP_M = 0.25;
+/** A pavement (SIDEWALK_TOP, 0.14 m) over a top with paving on every side (decks.ts COVERED_DEEP_M, 0.18 m), and 1 cm for the chords. It was
+ *  0.25, so every pavement on such a bridge counted as torn (Hoogoorddreef, 320 m2 at 0.26 m). */
+export const STREET_OVER_TOP_M = 0.33;
 const STREET_ON_TOP: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'square', 'parking']);
 
 /** A circle; `test`: and only where it holds (a band along a deck's cap ring: check-viaducts.ts edge faults). */

@@ -1,0 +1,172 @@
+/*
+ * The shared pieces: card, title, label, button, keycap, street sign, numbers. Every card, sheet and menu of the ride is
+ * made of these (DESIGN.md, "One language"). A new screen uses the .ui-* classes; the older markup is listed beside
+ * them, so one rule still decides what a button looks like. Loaded last.
+ */
+
+/* ---- Card ---- */
+.ui-card,
+.arrival-card,
+#canal-card,
+.utility-card.enamel-panel.enamel-plaque {
+  box-sizing: border-box;
+  border: 0; border-radius: 10px;
+  background: var(--day-paper-raised); color: var(--day-ink);
+  box-shadow: 0 2px 8px rgba(31, 28, 23, .2), 0 14px 40px rgba(31, 28, 23, .2);
+  font: 15px/1.45 var(--font-ui, system-ui, sans-serif);
+}
+
+/* ---- Words ---- */
+.ui-title,
+.utility-card h2,
+#canal-card h2,
+.sign-wall-head h2 {
+  margin: 0 0 10px;
+  color: var(--day-ink); font: 700 26px/1.1 var(--font-plaque); letter-spacing: 0; text-transform: none;
+}
+.ui-label,
+.arrival-kicker, .arrival-label, .sign-wall-group h3,
+.setup-choice-label, .setup-danger-title, .help-keys h4, .help-dev-keys summary,
+#route-card .advanced-options summary,
+#canal-card .prompt-kind {
+  color: var(--day-ink-muted); font: 500 14px/1.3 var(--font-ui, system-ui, sans-serif); letter-spacing: 0; text-transform: none;
+}
+.setup-choice-current { color: var(--day-ink); font: 600 14px/1.3 var(--font-ui, system-ui, sans-serif); letter-spacing: 0; opacity: 1; }
+.ui-numbers,
+.arrival-numbers { font: 600 14px/1.4 var(--font-ui, system-ui, sans-serif); font-variant-numeric: tabular-nums; }
+
+/* ---- Buttons: one copper one for the next step, quiet paper ones for the rest ---- */
+.ui-button,
+.arrival-action.arrival-action,
+.enamel-start.enamel-start.enamel-start,
+.utility-actions .enamel-secondary.enamel-secondary,
+.account-button.enamel-quiet,
+.help-replay,
+.sign-wall-all,
+.setup-scroll-cue,
+#canal-submit,
+#canal-no-idea,
+.canal-choice,
+#free-ride-bar button {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 44px; padding: 8px 16px;
+  border: 1px solid var(--day-line-strong); border-radius: 6px;
+  background: var(--day-paper-raised); color: var(--day-ink); box-shadow: none;
+  font: 600 16px/1.2 var(--font-ui, system-ui, sans-serif); letter-spacing: 0; text-transform: none; text-align: center;
+  cursor: pointer; text-wrap: balance;
+}
+@media (hover: hover) {
+  .ui-button:hover,
+  .arrival-action.quiet:hover,
+  .utility-actions .enamel-secondary.enamel-secondary:hover,
+  .account-button.enamel-quiet:hover,
+  .help-replay:hover, .sign-wall-all:hover, #canal-no-idea:hover, #free-ride-bar button:hover { background: var(--day-paper-sunk); }
+}
+.ui-button.primary,
+.arrival-action.primary.enamel-start,
+.enamel-start.enamel-start.enamel-start,
+#canal-submit {
+  border-color: transparent; background: var(--enamel-copper-mid); color: var(--day-ink); font-weight: 700;
+}
+@media (hover: hover) {
+  .ui-button.primary:hover, .arrival-action.primary.enamel-start:hover, .enamel-start.enamel-start.enamel-start:hover, #canal-submit:hover {
+    background: var(--enamel-copper-hi); filter: none;
+  }
+}
+/* Rivets and a frame belong to a sign on a wall, not to something you press. */
+button.enamel-framed.enamel-framed::before, button.enamel-framed.enamel-framed::after { display: none; }
+.ui-button:focus-visible, .arrival-action:focus-visible, .canal-choice:focus-visible, #canal-no-idea:focus-visible, .enamel-start:focus-visible {
+  outline: 2px solid var(--day-accent-ink); outline-offset: 2px;
+}
+/* A name to pick is a name, so it is set like one. */
+.canal-choice { min-height: 48px; padding: 6px 10px; font: 700 18px/1.1 var(--font-plaque); }
+.account-button.enamel-quiet, .setup-scroll-cue, .help-replay, .sign-wall-all { min-height: 36px; padding: 4px 12px; font-size: 14px; }
+
+/* ---- Keycap ---- */
+.ui-button kbd, .arrival-action kbd, .ride-goal-help kbd, .canal-choice-key {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  min-width: 20px; height: 20px; margin: 0; padding: 0 5px; border-radius: 4px;
+  background: rgba(31, 28, 23, .09); color: var(--day-ink-muted); font: 700 12px/1 "JetBrains Mono", Menlo, Consolas, monospace;
+}
+.ui-button.primary kbd, .arrival-action.primary kbd { background: rgba(31, 28, 23, .16); color: var(--day-ink); }
+@media (hover: none) and (pointer: coarse) { .canal-choice-key { display: none; } }
+
+/* ---- Street sign: blue enamel, for a place name and nothing else ---- */
+.street-sign {
+  position: relative; display: inline-flex; flex-direction: column; max-width: 100%;
+  padding: 9px 16px 8px; border-radius: 6px;
+  background: linear-gradient(180deg, var(--enamel-bright), var(--enamel));
+  color: var(--enamel-ink); font-family: var(--font-plaque);
+  box-shadow: 0 2px 8px rgba(31, 28, 23, .28);
+}
+.street-sign::before { content: ''; position: absolute; inset: 3px; border: 1.5px solid rgba(255, 255, 255, .92); border-radius: 4px; pointer-events: none; }
+.street-sign-name { font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: .01em; overflow-wrap: break-word; }
+.street-sign-sub { font-weight: 500; font-size: 16px; line-height: 1.15; opacity: .9; }
+.street-sign.medium { padding: 8px 13px 7px; }
+.street-sign.medium .street-sign-name { font-size: 22px; }
+.street-sign.medium .street-sign-sub { font-size: 15px; }
+.street-sign.blank { background: var(--day-paper-raised); color: var(--day-ink-muted); }
+.street-sign.blank::before { border-color: var(--day-line-strong); }
+.compact .street-sign-name { font-size: 24px; }
+.compact .street-sign.medium .street-sign-name { font-size: 20px; }
+.street-sign.small { padding: 5px 9px 4px; border-radius: 4px; }
+.street-sign.small::before { inset: 2px; border-width: 1px; border-radius: 3px; }
+.street-sign.small .street-sign-name { font-size: 17px; }
+
+/* ---- Pause ---- */
+.pause-scrim {
+  position: fixed; inset: 0; z-index: 31; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: var(--day-scrim); pointer-events: none;
+}
+.pause-card { pointer-events: auto; width: min(360px, 100%); padding: 22px 24px 18px; }
+.pause-goal { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 16px; }
+.pause-actions { display: grid; gap: 8px; }
+.pause-actions .ui-button { width: 100%; }
+.pause-card .ui-numbers { margin: 14px 0 0; color: var(--day-ink-muted); }
+
+/* ---- A place or a neighbourhood you ride past ---- */
+.notice-card {
+  position: fixed; z-index: 12; display: flex; align-items: flex-start; gap: 14px; width: max-content; min-width: 200px;
+  padding: 12px 14px 14px; pointer-events: auto; transition: opacity .18s linear;
+  box-shadow: 0 2px 8px rgba(31, 28, 23, .2);
+}
+.notice-card.opens { padding-right: 44px; cursor: pointer; }
+.notice-photo { flex: none; width: 128px; height: 104px; border-radius: 6px; object-fit: cover; background: var(--day-paper-sunk); }
+.notice-words { min-width: 0; }
+.notice-words .ui-label { margin: 0 0 3px; }
+.notice-card.neighbourhood .ui-label { margin-bottom: 7px; }
+.notice-name { margin: 0; color: var(--day-ink); font: 700 20px/1.15 var(--font-plaque); }
+.notice-body { display: -webkit-box; margin: 5px 0 0; overflow: hidden; font-size: 14px; line-height: 1.45; -webkit-box-orient: vertical; }
+.notice-foot { display: flex; align-items: center; gap: 14px; margin-top: 9px; }
+.notice-foot .ui-button { min-height: 36px; padding: 4px 14px; font-size: 14px; }
+.notice-foot .ui-button[aria-pressed="true"] { border-color: transparent; background: var(--day-paper-sunk); color: var(--day-ink-muted); }
+.notice-more { padding: 6px 0; border: 0; background: none; color: var(--day-accent-ink); font: 600 14px/1.2 var(--font-ui, system-ui, sans-serif); cursor: pointer; }
+.notice-more:hover { text-decoration: underline; }
+.notice-close {
+  position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 44px; height: 44px;
+  border: 0; background: none; color: var(--day-ink-muted); cursor: pointer;
+}
+.notice-close:hover { color: var(--day-ink); }
+.notice-close svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.notice-more:focus-visible, .notice-close:focus-visible { outline: 2px solid var(--day-accent-ink); outline-offset: -4px; border-radius: 6px; }
+.notice-seal { flex: none; align-self: center; width: 72px; height: 72px; font-family: var(--font-plaque); }
+.notice-card.inline .notice-words { display: flex; align-items: center; gap: 12px; }
+.notice-card.inline .ui-label, .notice-card.inline .notice-body, .notice-card.inline .notice-more { display: none; }
+.notice-card.inline .notice-foot { flex: none; margin: 0; }
+@media (max-width: 760px) {
+  .notice-photo { width: 92px; height: 92px; }
+  .notice-card { padding-top: 10px; padding-bottom: 10px; }
+  /* What it is, after the name on the same line: a phone has no height to spare under the bike. */
+  .notice-card.landmark .notice-words { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 10px; }
+  .notice-card.landmark .notice-name { order: -1; }
+  .notice-card.landmark .notice-body, .notice-card.landmark .notice-foot { flex: 1 0 100%; }
+  .notice-card.landmark .notice-foot { margin-top: 4px; }
+  .notice-card.inline .notice-words { flex-wrap: nowrap; align-items: center; }
+  .notice-card.inline .notice-foot { flex: none; margin: 0; }
+  .notice-foot .ui-button, .notice-more { min-height: 44px; }
+}
+
+/* ---- The corner button that opens a report ---- */
+.cf-launch.cf-launch { white-space: nowrap; }
+@media (max-width: 760px) { .setup-choice-label, .setup-choice-current { font-size: 14px; line-height: 1.1; } }
+.arrival-action.arrival-action.quiet { padding: 8px 6px; font-size: 15px; }

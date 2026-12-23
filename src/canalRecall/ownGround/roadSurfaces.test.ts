@@ -87,7 +87,8 @@ test('road surfaces: the partition drapes without coplanar overlaps, at the clas
   // low side's own surface tone (over the kerb tone) at its outer edge, never the light kerb tone on the road.
   const kc = layers.kerb!.colors!, tint = kerbShadowTint(), ends = Object.values(kerbShadowEnds());
   assert.ok(tint.every(v => v < 0.6), `tint ${tint}`);
-  assert.ok(ends.every(e => e.every(v => v < 1) && e.some((v, c) => v > tint[c])), `ramp ends ${JSON.stringify(ends)}`);
+  // The weathered kerb (2026-12-22) has less red than the red path and the gravel: that channel stops at the kerb's own.
+  assert.ok(ends.every(e => e.some(v => v < 1) && e.every(v => v <= 1) && e.some((v, c) => v > tint[c])), `ramp ends ${JSON.stringify(ends)}`);
   let tinted = 0, faces = 0, outer = 0;
   for (let i = 0; i < kp.length; i += 3) {
     const t = [kc[i], kc[i + 1], kc[i + 2]];

@@ -116,10 +116,16 @@ export function underpassSpans(track: SpanTrack, floor: (s: number) => number, s
     }
     return m;
   };
+  const box = [Infinity, Infinity, -Infinity, -Infinity];
+  for (const [x, y] of pts) { box[0] = Math.min(box[0], x); box[1] = Math.min(box[1], y); box[2] = Math.max(box[2], x); box[3] = Math.max(box[3], y); }
   for (const st of streets) for (let j = 0; st.embedded !== true && j + 1 < st.points.length; j++) {
     const c = st.points[j], d = st.points[j + 1], sl = Math.hypot(d[0] - c[0], d[1] - c[1]);
     if (sl < 1e-6) continue;
+    const sx0 = Math.min(c[0], d[0]) - 1e-3, sy0 = Math.min(c[1], d[1]) - 1e-3, sx1 = Math.max(c[0], d[0]) + 1e-3, sy1 = Math.max(c[1], d[1]) + 1e-3;
+    if (sx1 < box[0] || sx0 > box[2] || sy1 < box[1] || sy0 > box[3]) continue;
     for (let i = 0; i + 1 < pts.length; i++) {
+      const p = pts[i], q = pts[i + 1];
+      if ((p[0] < sx0 && q[0] < sx0) || (p[0] > sx1 && q[0] > sx1) || (p[1] < sy0 && q[1] < sy0) || (p[1] > sy1 && q[1] > sy1)) continue;
       const hit = cross(pts[i], pts[i + 1], c, d);
       if (!hit) continue;
       const a = pts[i], b = pts[i + 1], tl = cum[i + 1] - cum[i] || 1;

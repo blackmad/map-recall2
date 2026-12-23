@@ -1,10 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, retailBay, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, retailBay, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {stoop} from './canal-front-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {bellCrestOutline, gableWall, type GableOpening} from './shell-gable-fit';
 import source from './prinsengracht-791-807-footprints.json';
 
@@ -74,7 +74,7 @@ const line = (a: P2, b: P2) => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]),
 type Line = ReturnType<typeof line>;
 const at = (F: Line, s: number): P2 => [F.A[0] + F.U[0] * s, F.A[1] + F.U[1] * s];
 const front = (tag: string, F: Line, bands: [number, Col][], wins: Win[], extra: Front['extra']): Front =>
-  ({tag, a: F.A, b: [F.A[0] + F.U[0] * F.L, F.A[1] + F.U[1] * F.L], n: F.N, ownEdge: true, segs: [{s: [0, F.L], bands, wins}], extra});
+  ({tag, a: F.A, b: [F.A[0] + F.U[0] * F.L, F.A[1] + F.U[1] * F.L], n: F.N, ownEdge: true, joinSplit: true, segs: [{s: [0, F.L], bands, wins}], extra});
 /** Prinsengracht heights from the boat crop's labels (see the header) */
 const H = (label: number) => Math.round((label - 2.8) * 1.12 * 100) / 100;
 /** Window and door heights of 791-803 from the same boat drive laid flat over the model (pano_0000_001077 to _001080, `y` over its quay line):
@@ -131,6 +131,8 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   const prins = {a: L791.A, n: L791.N}, ns = {a: L68.A, n: L68.N};
   const rings = raw0.nativeRings;
 
+  // #64's gable stands on its cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat64 = {across: true, acrossOnFront: true, steps: [gableSeat([L64.A[0] - L64.U[0] * 0.3, L64.A[1] - L64.U[1] * 0.3], [L64.A[0] + L64.U[0] * (L64.L + 0.3), L64.A[1] + L64.U[1] * (L64.L + 0.3)], 9.85)]};
   const shells = houseShells(feet, raw0.surfacePand, rings, prins, {
     0: {depth: 12, eaves: H(11.6), ridge: 12.6, across: true, rear: 9.5},
     1: {depth: 12, eaves: H(11.9), ridge: 12.0, run: 2.5, rear: 9.5},
@@ -144,7 +146,7 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
     // Nieuwe Spiegelstraat 60, 62, 64, 66, 68 (BAG panden 7..11)
     7: {street: ns, depth: 12, eaves: N(8.2), ridge: 9.9, across: true, rear: 7},
     8: {street: ns, depth: 12, eaves: N(8.7), ridge: N(11.0), across: true, rear: 7},
-    9: {street: ns, depth: 12, eaves: N(10.2), ridge: 11.4, across: true, rear: 8},
+    9: {street: ns, depth: 12, eaves: 9.9, ridge: 11.8, rear: 8, ...seat64},
     10: {street: ns, depth: 12, eaves: N(9.9), ridge: 11.7, across: true, rear: 8},
     11: {street: ns, depth: 12, eaves: N(12.9), ridge: 14.4, across: true, rear: 9},
   });
@@ -312,15 +314,18 @@ export function buildPrinsengracht791807(_w: number, _d: number, b: BuildingTool
   const f64 = front('w02-137', L64, [[99, C.red]], [
     bay(0.3, 2.0, N(4.2)),
     {s: 2.75, w: 0.7, y: [0.05, N(4.0)], o: DOOR(N(3.2))},
-    ...cells([0.95, 2.85], 1.05, [pair(N(5.1), N(7.2))], SASH(2, 2), 0.25),
-    {s: 0.78, w: 0.75, y: [N(8.3), N(9.8)], o: SASH(1, 2)},
-    {s: 2.0, w: 1.15, y: [N(8.3), N(9.8)], o: SASH(2, 2)},
-    {s: 3.6, w: 0.75, y: [N(8.3), N(9.8)], o: SASH(1, 2)},
+    ...cells([1.05, 3.1], 1.15, [[4.75, 6.6]], SASH(2, 2), 0.14),
+    {s: 0.62, w: 0.72, y: [8.0, 9.35], o: SASH(1, 2)},
+    {s: 2.1, w: 1.15, y: [8.15, 9.3], o: SASH(2, 2)},
+    {s: 3.55, w: 0.72, y: [8.0, 9.35], o: SASH(1, 2)},
   ], (t, F) => {
     shopFront(t, F, [[0.12, 0.2], [2.2, 0.3], [3.3, 0.3], [4.07, 0.2]], N(4.6));
-    neckGable(t, F.f, {x0: 0.05, x1: L64.L - 0.05, axis: 2.1, neckHalf: 1.25, shoulderY: N(10.2), clawTopY: N(11.4), corniceY: N(12.6),
-      corniceH: 0.3, corniceHalf: 1.45, apexY: N(14.6), crown: 'triangle', thick: 0.35, footScroll: false}, {wall: C.red, trim: C.white, neck: C.red});
-    faceWindow(t, F, 2.15, N(10.5), 0.65, N(11.9) - N(10.5), 0);
+    scrollNeckGable(t, F.f, {x0: 0.02, x1: L64.L - 0.02, axis: 2.1, neckHalf: 1.16, shoulderY: 9.9, clawTopY: 12.4, corniceY: 13.0, corniceH: 0.34, corniceHalf: 1.42, apexY: 14.6, crown: 'triangle', thick: 0.45},
+        {flush: true, brick: C.red, stone: C.white, frame: C.frame, footY: 9.85, wings: 'garland', wingTop: 0.24, ledge: true, tympanum: C.white, lights: [{s: 2.1, w: 0.85, y: [10.3, 11.7], cols: 1, glass: C.white}]});
+    slab(t, F.f, 2.1, 12.75, 2.5, 0.26, 0.1, C.white, 0);
+    // the hoist door's hourglass
+    for (const d of [0, 1]) poly(t, F.f, 2.1, 11.0, [[0, 0], d ? [-0.3, -0.6] : [0.3, 0.6], d ? [0.3, -0.6] : [-0.3, 0.6]], 0.08, C.wood, -0.2);
+    drawHoistBeam(t, F, 2.1, 12.2, {c: C.wood, hookC: C.dark, hood: {}, hook: {}});
   });
 
   // ---- 62: the pointed gable (the saddle across draws it) -------------------------------------------------------------------

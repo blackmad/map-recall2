@@ -92,6 +92,25 @@ export function densifyOnRelief(pts: readonly Vec2[], height: HeightFn, tol: num
   return out;
 }
 
+/** A line this steep that rises this far between two of its points follows a jump in the ground, not a slope. */
+export const JUMP_GRADE = 0.6, JUMP_M = 1;
+/**
+ * The pieces of a draped line without the segments that jump between two levels: a street that clips the corner of a
+ * bridge's lift had one kerb point 4 m up, drawn as a spike (the canal bridge at the Provincialeweg, 52.33191, 4.97540).
+ */
+export function withoutJumps(line: Vec2[], height: HeightFn): Vec2[][] {
+  const out: Vec2[][] = [];
+  let from = 0, za = line.length ? height(line[0][0], line[0][1]) : 0;
+  for (let i = 1; i < line.length; i++) {
+    const zb = height(line[i][0], line[i][1]), rise = Math.abs(zb - za);
+    if (rise > JUMP_M && rise > JUMP_GRADE * Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1])) { if (i - from > 1) out.push(line.slice(from, i)); from = i; }
+    za = zb;
+  }
+  if (from === 0) return [line];
+  if (line.length - from > 1) out.push(line.slice(from));
+  return out;
+}
+
 /**
  * Left normals per vertex with mitred joins (limited, so a hairpin does not
  * shoot a spike). Returns [nx, ny, miterScale] per vertex.

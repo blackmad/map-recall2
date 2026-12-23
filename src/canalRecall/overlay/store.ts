@@ -11,6 +11,8 @@ import {
 import type { RoutePoi } from '../game/routeSelection';
 import type { ArrivalCardModel } from '../game/arrivalCard.ts';
 import type { RideHudModel } from '../game/rideHud.ts';
+import type { PauseCardModel } from '../game/pauseCard.ts';
+import type { NoticeCardModel } from '../game/noticeCard.ts';
 
 export interface AccountState {
   visible: boolean;
@@ -56,6 +58,10 @@ export interface OverlayState {
   arrivalCompact: boolean;
   /** The riding screen's sign and goal card (game/rideHud.ts); null when no ride is on screen. */
   ride: RideHudModel | null;
+  /** The place or neighbourhood card at the bottom of the riding screen (overlay/NoticeCard.tsx). */
+  notice: NoticeCardModel | null;
+  /** The pause card (overlay/PauseCard.tsx); null while riding. */
+  pause: PauseCardModel | null;
 }
 
 /**
@@ -94,6 +100,8 @@ export function createOverlayStore(initial: CanalPreferences) {
     arrival: null,
     arrivalCompact: false,
     ride: null,
+    notice: null,
+    pause: null,
   };
   const listeners = new Set<() => void>();
   const emit = (): void => {
@@ -158,6 +166,16 @@ export function createOverlayStore(initial: CanalPreferences) {
     setRide(ride: RideHudModel | null): void {
       if (state.ride === ride) return;
       state = { ...state, ride };
+      emit();
+    },
+    setNotice(notice: NoticeCardModel | null): void {
+      if (state.notice === notice) return;
+      state = { ...state, notice };
+      emit();
+    },
+    setPause(pause: PauseCardModel | null): void {
+      if (state.pause === pause) return;
+      state = { ...state, pause };
       emit();
     },
     setAccount(account: Partial<AccountState>): void {

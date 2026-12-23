@@ -49,7 +49,7 @@ test('every car stands on its wheels, keeps its length and has a light twin', ()
 });
 
 test('nothing in front of a house grows into it, and every model has its patch', () => {
-  const free = new Set(['shrub-big', 'bed', 'picnic', 'scooter']);
+  const free = new Set(['shrub-big', 'bed', 'picnic', 'scooter', 'hedge']);
   for (const id of GREEN_MODEL_IDS) for (const lo of [false, true]) {
     const m = greenModel(id, lo), [y0] = bounds(m.positions, 1), [z0] = bounds(m.positions, 2);
     assert.ok(m.positions.every(Number.isFinite) && m.normals.every(Number.isFinite));

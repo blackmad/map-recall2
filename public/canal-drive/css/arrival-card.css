@@ -28,26 +28,8 @@
   font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .compact .arrival-card { padding: 18px 16px 16px; }
-.arrival-kicker,
-.arrival-label {
-  font: 700 11px/1.2 "JetBrains Mono", Menlo, Consolas, monospace;
-  letter-spacing: .06em;
-  color: var(--day-ink-muted, #5f584d);
-  text-transform: uppercase;
-}
 .arrival-label.inline { margin-right: 6px; }
-.arrival-place.enamel-plaque {
-  margin: 8px 0 6px;
-  padding: 12px 22px 11px;
-  font: 700 30px/1.05 var(--font-plaque);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: #fff;
-  display: block;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-.compact .arrival-place.enamel-plaque { font-size: 24px; padding: 10px 16px 9px; }
+.arrival-place { margin: 6px 0 8px; font: inherit; }
 .arrival-from-to { color: var(--day-ink-muted, #5f584d); font-size: 13px; margin-bottom: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .compact .arrival-from-to { margin-bottom: 10px; }
 
@@ -72,40 +54,6 @@
 .arrival-ink-line { fill: none; stroke: var(--day-ink, #1f1c17); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .arrival-ink-start { fill: var(--day-paper-raised, #fbf8f2); stroke: var(--day-ink, #1f1c17); stroke-width: 1.6; }
 .arrival-ink-end { fill: #0b3a8c; stroke: #fff; stroke-width: 1.6; }
-
-/* A street sign: blue enamel, white rim, two screws. */
-.enamel-sign {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  max-width: 100%;
-  padding: 5px 8px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #1450b8, #0b3a8c);
-  color: #fff;
-  box-shadow: 0 1px 2px rgba(7, 20, 48, .3);
-  font: 700 16px/1 var(--font-plaque);
-  letter-spacing: .04em;
-  text-transform: uppercase;
-}
-.enamel-sign::before {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border: 1px solid rgba(255, 255, 255, .9);
-  border-radius: 3px;
-  pointer-events: none;
-}
-.enamel-sign.small { font-size: 14px; padding: 4px 7px; gap: 6px; }
-.enamel-sign-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.enamel-sign-screw {
-  flex: none;
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: #d9dde6;
-  box-shadow: inset 0 0 0 1px rgba(7, 20, 48, .45);
-}
 
 .arrival-story { display: flex; gap: 14px; padding: 14px 0; border-top: 1px solid var(--day-line, rgba(31,28,23,.14)); }
 .arrival-story p { margin: 4px 0 0; font-size: 13px; color: #2e2a23; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -144,16 +92,7 @@
   cursor: pointer;
   font: 700 14px/1 system-ui, sans-serif;
 }
-.arrival-action.primary.enamel-start {
-  flex: 1 1 100%;
-  width: auto;
-  min-height: 48px;
-  color: var(--day-ink, #1f1c17);
-  font: 750 18px/1 var(--font-plaque);
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  border: 0;
-}
+.arrival-action.primary.enamel-start { flex: 1 1 100%; width: auto; }
 .arrival-action.quiet {
   flex: 1 1 0;
   border: 1px solid var(--day-line, rgba(31,28,23,.14));
@@ -161,15 +100,6 @@
   color: var(--day-ink, #1f1c17);
   white-space: nowrap;
 }
-.arrival-action.quiet:hover { background: rgba(31, 28, 23, .085); }
-.arrival-action kbd {
-  font: 700 11px/1 "JetBrains Mono", Menlo, monospace;
-  padding: 4px 6px;
-  border-radius: 5px;
-  background: rgba(31, 28, 23, .08);
-  color: var(--day-ink-muted, #5f584d);
-}
-.arrival-action.primary kbd { background: rgba(31, 28, 23, .14); color: var(--day-ink, #1f1c17); }
 .arrival-numbers .arrival-number { white-space: nowrap; }
 /* A phone: every target 44 px; End run shares the copper row, the rest pair up below. */
 .compact .arrival-action { min-height: 44px; }
@@ -192,52 +122,13 @@
   box-shadow: 0 0 0 1px var(--day-line, rgba(31,28,23,.14));
   color: var(--day-ink, #1f1c17);
 }
-.sign-wall-head h2 { margin: 0; font: 700 20px/1.1 var(--font-plaque); letter-spacing: .05em; text-transform: uppercase; }
 .sign-wall-head p { margin: 4px 0 12px; color: var(--day-ink-muted, #5f584d); font-size: 13px; }
 .sign-wall-groups { display: grid; gap: 14px; }
-.sign-wall-group h3 {
-  margin: 0 0 6px;
-  font: 700 11px/1.2 "JetBrains Mono", Menlo, Consolas, monospace;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--day-ink-muted, #5f584d);
-}
+.sign-wall-group h3 { margin: 0 0 6px; }
 .sign-wall-group h3 span { font-weight: 500; margin-left: 6px; }
 .sign-wall-signs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.enamel-sign.gap {
-  background: var(--day-paper-sunk, #ebe4d6);
-  color: rgba(31, 28, 23, .38);
-  box-shadow: none;
-}
-.enamel-sign.gap::before { border-color: rgba(31, 28, 23, .16); }
-.enamel-sign.gap .enamel-sign-screw { background: rgba(31, 28, 23, .12); box-shadow: none; }
-.sign-wall-more { font: 600 12px/1 system-ui, sans-serif; color: var(--day-ink-muted, #5f584d); }
-.sign-wall-all {
-  margin-top: 12px;
-  border: 1px solid var(--day-line, rgba(31,28,23,.14));
-  background: rgba(31, 28, 23, .045);
-  border-radius: 8px;
-  padding: 8px 12px;
-  cursor: pointer;
-  font: 600 13px/1 system-ui, sans-serif;
-  color: var(--day-ink, #1f1c17);
-}
+/* A street not named yet: the sign's place on the wall. */
+.sign-wall .street-sign.gap { background: var(--day-paper-sunk); color: rgba(31, 28, 23, .45); box-shadow: none; }
+.sign-wall .street-sign.gap::before { border-color: rgba(31, 28, 23, .16); }
 
-/* The delivery round (game/deliveryRuntime.ts): the ticket's orders are a list of addresses, the nearest in copper. */
 .arrival-scrim:has(.arrival-card.delivery) { background: rgba(28, 24, 18, .34); }
-.arrival-card.delivery .arrival-actions { flex-direction: column; align-items: stretch; }
-.arrival-card.delivery .arrival-action {
-  justify-content: flex-start;
-  white-space: normal;
-  text-align: left;
-  min-height: 44px;
-  padding: 8px 14px;
-  font: 650 15px/1.25 system-ui, sans-serif;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.arrival-card.delivery .arrival-action.primary.enamel-start { font: 700 16px/1.25 system-ui, sans-serif; letter-spacing: 0; text-transform: none; }
-.arrival-card.delivery .arrival-action[data-arrival-action="delivery:end"] {
-  align-self: flex-end; justify-content: center; min-height: 36px; padding: 0 12px; font-size: 13px; order: 9;
-}
-.compact .arrival-card.delivery .arrival-action { flex: 0 0 auto; }

@@ -5,7 +5,7 @@
   {
    "name": "Vijzelgracht: the tall block up to the copper stair strip",
    "bearing": 102,
-   "photo": "artifacts/landmark-briefs/weteringschans-corner-office/w04-102.jpg",
+   "photo": "TMX7316010203-001552_pano_0001_000053",
    "span": [
     -9.9,
     15.26
@@ -13,19 +13,67 @@
    "frontDepth": 58.53,
    "depthBand": 0.8,
    "heightM": [
-    5,
+    8,
     21.5
    ],
    "rows": [
     12,
     12,
     12,
-    12,
-    12
+    10
    ],
    "columns": 12,
    "symmetric": false,
-   "note": "Panorama TMX7316010203-001681_pano_0000_004518 (2020-04-29). Twelve axes of narrow white-framed windows with grey lintels, five storeys over the glazed ground storey and its concrete band; the ground storey is outside heightM."
+   "note": "Panoramas TMX7316010203-001681_pano_0000_004518 (2020-04-29) and TMX7316010203-001552_pano_0001_000053 (2020-01-10). Twelve axes of cream-framed windows with dark lintels, second to fifth floor; the first floor is broken by the entrance recess (axes 2-4) and a balcony (axes 11-12) and stays outside heightM.",
+   "mixedRows": [
+    {
+     "row": 3,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-001552_pano_0001_000053 (2020-01-10), heading 305: top storey, six shallow windows on axes 1-6, a terrace over axes 7-8, four full-height windows on axes 9-12; widths measured on the frames",
+     "openings": [
+      {
+       "kind": "shallow",
+       "w": 1.38
+      },
+      {
+       "kind": "shallow",
+       "w": 1.38
+      },
+      {
+       "kind": "shallow",
+       "w": 1.38
+      },
+      {
+       "kind": "shallow",
+       "w": 1.38
+      },
+      {
+       "kind": "shallow",
+       "w": 1.38
+      },
+      {
+       "kind": "shallow",
+       "w": 1.38
+      },
+      {
+       "kind": "full",
+       "w": 1.38
+      },
+      {
+       "kind": "full",
+       "w": 1.38
+      },
+      {
+       "kind": "full",
+       "w": 1.38
+      },
+      {
+       "kind": "full",
+       "w": 1.38
+      }
+     ]
+    }
+   ]
   }
  ]
 }

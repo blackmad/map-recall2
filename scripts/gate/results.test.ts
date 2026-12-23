@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { ABSENT } from './lintKey.ts';
-import { DIRECTORY, MAX_AGE_MS, Results, Tree, baseOf, classify, emptyTrace, locate, manifestOf, readTrace, stale, type Place, type Trace } from './results.ts';
+import { DIRECTORY, MAX_AGE_MS, Results, Tree, baseOf, classify, emptyTrace, envNames, locate, manifestOf, readTrace, stale, type Place, type Trace } from './results.ts';
 
 const root = realpathSync(mkdtempSync(join(tmpdir(), 'gate-results-')));
 after(() => rmSync(root, { recursive: true, force: true }));
@@ -194,4 +194,13 @@ test('baseOf changes with a named environment variable, and only a named one', (
   assert.equal(baseOf(root, { UNNAMED: '1' }, ['CI', 'HOUSE_SPECS']), base);
   assert.notEqual(baseOf(root, { CI: 'true' }, ['CI', 'HOUSE_SPECS']), base);
   assert.notEqual(baseOf(root, { HOUSE_SPECS: '0' }, ['CI', 'HOUSE_SPECS']), base);
+});
+
+test('the proxy a container happens to have is no part of the key', () => {
+  put('proxy.ts', 'export const at = [process.env.HTTPS_PROXY, process.env.http_proxy, process.env.PROXY_LOOK];\n');
+  git('add', 'proxy.ts');
+  const names = envNames(root);
+  assert.ok(names.includes('PROXY_LOOK'));
+  assert.ok(!names.includes('HTTPS_PROXY') && !names.includes('http_proxy'));
+  assert.equal(baseOf(root, { HTTPS_PROXY: 'http://127.0.0.1:39031' }), baseOf(root, { HTTPS_PROXY: 'http://127.0.0.1:40512' }));
 });

@@ -1,0 +1,32 @@
+{"street": "Tweede Boomdwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_07-31-54_00065", "at": [4.8828301, 52.3791924], "items": [
+  [73,"bench"],
+  [95,"shrub-wall",{"scale":0.6}],
+  [114,"climber-up",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00063", "at": [4.8828709, 52.3790983], "items": [
+  [44,"shrub-tall",{"scale":1.2}],
+  [62,"shrub-tall"],
+  [91,"shrub-tall"],
+  [104,"shrub-wall",{"scale":0.6}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00123", "at": [4.8829509, 52.3789713], "items": [
+  [34,"shrub-tall",{"scale":1.4}],
+  [114,"shrub-wall",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00121", "at": [4.8830221, 52.3788939], "items": [
+  [44,"shrub-big"],
+  [52,"shrub-tall",{"scale":1.3}],
+  [240,"shrub-big",{"scale":0.9}],
+  [275,"climber-rose",{"scale":1.2}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00174", "at": [4.8830744, 52.3787446], "items": [
+  [99,"pot-flowers"],
+  [104,"shrub-wall",{"scale":0.6}],
+  [236,"pot-tree",{"scale":1.1}],
+  [283,"shrub-wall",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_07-31-54_00180", "at": [4.8832078, 52.37851], "items": [
+  [283,"shrub-tall",{"scale":0.6}]
+ ]}
+]}
