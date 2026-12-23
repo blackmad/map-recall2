@@ -1,5 +1,35 @@
 # Canal Recall — what is built
 
+## Brick colours read from the street panoramas (2026-12-23)
+
+- **Why.** Brick redness came from the aerial photo, which hardly knows: rank agreement 0.26 with 22 roads read by eye. A street could be half red, half
+  grey, and red brick was drawn about twice as red as it is (IJburg's bays, the Westermarkt).
+- **How.** `read-ground-photos.ts` lays one panorama per 14 m flat on the road (level, north-aligned, camera 2.44 m up) and keeps each surface's median
+  colour. `groundTone.ts` turns that into a tone: redness across the line that shade moves grey ground along, against the asphalt and grey tiles of the same
+  drive (each drive has its own white balance), pooled over the street's 60 m and pulled towards the usual brick where readings are few. Two drives past one
+  street then agree at about 0.6 (0.2 for the raw colour of one surface). Against the eye: 17 of 22, grey never taken for red, rank agreement 0.73.
+- **What it says.** Grey brick has the colour of the asphalt beside it, the usual brick is 0.05 redder, red brick 0.1, all as light as asphalt. The game takes
+  that a third stronger, a little warmer and darker, because its brighter light turned it pink. Brick no panorama shows takes the nearest of its use within
+  60 m, else a small step from the aerial. 384,846 sights; 37,971 brick surfaces have a tone
+  of their own, 24,603 their street's, 26,051 (mostly off the car's route) the aerial's. Blind check beside the photos: 4 of 4 closer (IJburg, Lijnbaansgracht,
+  Rietzangerweg, Gedempt Hamerkanaal).
+- **Brick gutters: dropped.** The same pass reads the cross-section of asphalt edges. Of the 24 likeliest places about two had a strip of brick, the rest
+  leaves, dirt or shade: too rare to draw. The readings stay in the files (`edges`).
+- **After a road rebuild** `carry-paving.ts --from <revision>` gives each redrawn surface the look of the old one it lies on, in a minute and without
+  the register or the photos (288 redrawn cells on 23 December: 5,790 looks carried); then `read-red.ts`. Before, the looks of redrawn surfaces were lost.
+- The readings (`artifacts/street-life/ground-photos`) are not in the repository: about 20 GB of photos, an hour and a half for the city with three readers.
+
+## Plants on eight more streets, off the doors, with finer leaves (2026-12-23)
+
+- **Read by eye** from the 2025 panoramas: Tichelstraat, Palestrinastraat, Kwakersstraat, Bloemstraat, Eerste and Tweede Leliedwarsstraat, Tweede
+  Egelantiersdwarsstraat, Tweede Looiersdwarsstraat. 247 readings; 24 streets and 1,137 things in all.
+- **Doors.** A plant read beside a door in the photo stood in front of the door the game draws, because a generated front puts its door where its own
+  bays say. `front-doors.ts` lists the drawn doors near the readings (1,577; not those of custom models, block faces and shop fronts) by running the
+  mesher's own extras pass, and `build-front-greens.ts` moves a thing at most 1.6 m to the side (`offDoors.ts`): 320 moved, 47 plants drawn smaller to
+  fit between two doors, 35 left out. Run `front-doors.ts` first when a street is added or fronts change.
+- **Leaves** within 26 m (14 m on a phone) are smaller and nearly four times as many, seen from outside only. Fewer small leaves were tried first and
+  showed the dark mass behind them. A hedge piece is 2,010 triangles close by, was 1,090; far shapes are unchanged. Frame time is not measured.
+
 ## A far block left standing in front of the houses (2026-12-23)
 
 - **Seen:** on a phone a house stayed a blank beige wall with only its sign, planters and bench, in about half of the starts at Nieuwezijds Voorburgwal 52.374181, 4.891129.
