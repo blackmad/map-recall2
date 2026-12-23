@@ -64,9 +64,10 @@ function box(values: number[], x0: number, x1: number, y0: number, y1: number, z
 export function timberBalconyGeometry(b: Balcony): {platform: number[]; guard: number[]; balusters: number} {
   const platform: number[] = [], guard: number[] = [], B = BALUSTER, x0 = b.leftM, x1 = b.leftM + b.widthM, y = b.floorM, z1 = b.projectM;
   box(platform, x0, x1, y - b.slabM, y, -0.005, z1);
-  // Carved brackets: one per ~1.1 m (at least two), inset from the ends, 8 cm thick. Stone consoles: two, 14 cm thick,
+  // Carved brackets: one per ~1.1 m (at least two), inset from the ends, 16 cm thick (Nassaukade 145,
+  // panorama 2025-06-18; note bf9e3654: 8 cm read as sticks on the white brick). Stone consoles: two, 14 cm thick,
   // 0.2 m in from the slab ends.
-  const stone = b.kind === 'stone-console', ironB = b.kind === 'iron-bracketed', n = stone ? 2 : Math.max(2, Math.round(b.widthM / 1.1) + 1), under = y - b.slabM, inset = stone ? 0.2 : 0.12, half = stone ? 0.07 : ironB ? 0.02 : 0.04;
+  const stone = b.kind === 'stone-console', ironB = b.kind === 'iron-bracketed', n = stone ? 2 : Math.max(2, Math.round(b.widthM / 1.1) + 1), under = y - b.slabM, inset = stone ? 0.2 : ironB ? 0.12 : 0.14, half = stone ? 0.07 : ironB ? 0.02 : 0.08;
   const profile = stone ? CONSOLE_PROFILE : ironB ? IRON_BRACKET_PROFILE : BRACKET_PROFILE, scale = stone ? 0.6 : ironB ? 0.7 : 0.75;
   for (let k = 0; k < n; k++) {
     const cx = x0 + inset + (b.widthM - 2 * inset) * k / (n - 1), plan = profile.map(([z, dy]) => [z * z1 / scale, under + dy] as [number, number]);
@@ -78,7 +79,7 @@ export function timberBalconyGeometry(b: Balcony): {platform: number[]; guard: n
       if (i === pts.length - 1) continue; // the wall side (z = 0) is hidden
       if (p[1] === q[1] && p[1] === under) continue; // the top lies under the platform
       const nz = q[1] - p[1], ny = -(q[0] - p[0]), out = nz * ((p[0] + q[0]) / 2 - cz) + ny * ((p[1] + q[1]) / 2 - cy) >= 0;
-      const quad = out ? [[xa, p[1], p[0]], [xa, q[1], q[0]], [xb, q[1], q[0]], [xb, p[1], p[0]]] : [[xb, p[1], p[0]], [xb, q[1], q[0]], [xa, q[1], q[0]], [xa, p[1], p[0]]];
+      const quad = out ? [[xb, p[1], p[0]], [xb, q[1], q[0]], [xa, q[1], q[0]], [xa, p[1], p[0]]] : [[xa, p[1], p[0]], [xa, q[1], q[0]], [xb, q[1], q[0]], [xb, p[1], p[0]]];
       platform.push(...quad[0], ...quad[1], ...quad[2], ...quad[0], ...quad[2], ...quad[3]);
     }
     for (const [x, sgn] of [[xa, -1], [xb, 1]] as const) for (let i = 1; i + 1 < pts.length; i++) {

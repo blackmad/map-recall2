@@ -243,3 +243,22 @@ test('measured eaves under the 3DBAG shell lower the shell (nassau 164843: strip
   assert.ok(b.fit.warnings.some(w => w.startsWith(`shell top lowered from`) && !w.includes('mansard')), b.fit.warnings.join(' | '));
   assert.equal(b.fit.fronts[0].eavesM, low);
 });
+
+// Note bf9e3654 (Nassaukade 145): "supports too narrow". The brackets were 16 cm wide, but every face across that width was
+// wound inside out, so the game drew only their thin sides.
+test('every face of a balcony bracket points outward, on all three kinds', () => {
+  for (const kind of [undefined, 'stone-console', 'iron-bracketed'] as const) {
+    const slabM = 0.14, p = timberBalconyGeometry({id: 'w', leftM: 0, widthM: 2.4, floorM: 4, projectM: 0.75, slabM, guardM: 1, rail: 'turned', ...(kind ? {kind} : {})} as Parameters<typeof timberBalconyGeometry>[0]).platform;
+    let across = 0;
+    for (let i = 0; i < p.length; i += 9) {
+      const [a, b, c] = [0, 3, 6].map(k => p.slice(i + k, i + k + 3));
+      if (Math.max(a[1], b[1], c[1]) > 4 - slabM + 1e-6 || Math.min(a[1], b[1], c[1]) > 4 - slabM - 1e-6) continue;
+      const u = b.map((v, k) => v - a[k]), w = c.map((v, k) => v - a[k]);
+      const nx = u[1] * w[2] - u[2] * w[1], ny = u[2] * w[0] - u[0] * w[2], nz = u[0] * w[1] - u[1] * w[0];
+      if (Math.abs(nx) > 1e-9) continue; // a side
+      across++;
+      assert.ok(nz > 1e-9 || (Math.abs(nz) <= 1e-9 && ny < 0), `${kind ?? 'timber'}: a bracket face points into the wall`);
+    }
+    assert.ok(across >= 8, `${kind ?? 'timber'}: ${across} faces`);
+  }
+});

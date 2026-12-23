@@ -3,7 +3,7 @@
 // natural width, or plain wall.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bentFrontFacet, facetSpan, facetU, flattenRecesses, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
+import { bentFrontFacet, straightPieces, windowlessFacet, facetSpan, facetU, flattenRecesses, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
 import { wallRuns } from './threeBuildingMesh.js';
 import { presetOpenings } from './facadeOpenings.js';
 import { STYLE_DIMS } from './facadeCells.js';
@@ -107,4 +107,19 @@ test('flattenRecesses: a short piece a hand behind a level front is one flat wal
   assert.equal(flattenRecesses(front(-0.13), cos).length, 5, 'a piece that stands out stays');
   assert.equal(flattenRecesses(front(0.13, 2.4), cos).length, 5, 'a piece that holds its own window stays');
   assert.equal(flattenRecesses(front(0.13, 1.1, -0.2), cos).length, 5, 'a step at the end of the front stays');
+});
+
+// Ride note 2ff4eeb2 (2026-12-22, Damrak): a flat front traced in pieces drew an empty column on its short piece.
+test('straightPieces: a flat front traced in pieces keeps its windows; a chamfer does not join it', () => {
+  const row = { axes: [0.5], width: 0.5, sill: 0.2, head: 0.9 } as unknown as Parameters<typeof straightPieces>[2];
+  const wall = (pts: [number, number][]) => pts.slice(1).map(([x1, y1], i) => ({ x0: pts[i][0], y0: pts[i][1], x1, y1, len: Math.hypot(x1 - pts[i][0], y1 - pts[i][1]) }));
+  assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [8.1, 0.04]]), 2, row)], [0, 1]);
+  assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [7.8, 0.8]]), 2, row)], []);
+  assert.equal(straightPieces(wall([[0, 0], [7, 0]]), 2, row).size, 0, 'one piece is judged by straightPieces, windowlessFacet');
+});
+
+test('a window band is cut by a narrow facet, never blanked', () => {
+  const band = { axes: [0.5], width: 1, sill: 0.3, head: 0.8 };
+  assert.equal(windowlessFacet(0.5, 1.2, 4.8, band), false);
+  assert.equal(windowlessFacet(0.5, 1.2, 4.8, { ...band, width: 0.6 }), true, 'a separate window still is');
 });

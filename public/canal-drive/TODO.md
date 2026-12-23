@@ -36,6 +36,14 @@ Rules for every packet:
 - Turn every place you fix into a named regression (coordinates or way/pand id) in the matching check; never loosen a check.
 - Report in the PR: what changed, the frames, checks run with results, and what is still wrong.
 
+### Light and surfaces (Claude, lane lively-light-20261222)
+- What's New note for the Bright light, brick and clinker: held back. The ground verdict guard refuses it and David is asked whether it is a ground
+  note; its pictures are in the screenshots repository (`whats-new/2026-12-22-{bright-light,wall-brick,clinkers}-*`).
+- Next scans: the pavement, then a second wall brick.
+- Frame time of the Bright light and the scans has not been measured on a real GPU.
+- Walls of the records variant (`CITY_FACADE_RECORD`) do not take the scan. Under Bright the pale paving gets close to white.
+- Van Houweningenstraat's carriageway is clinker in the 2024 panorama and asphalt in the game.
+
 ### P0 ground (David's top priority; details in "Under rail bridges", "Lane 0" and "Footbridge decks" below)
 State as of 2026-12-20. Claude's ground lane has stopped for the week; nothing in this section is claimed any more. PRs #472, #473, #474,
 #476, #478, #487, #498 and #500 are on main, so branch from main.
@@ -384,6 +392,14 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Terraces: run `npm run terraces:doors && npm run terraces:clear` after `terraces:build`, or when fronts near a terrace change; no gate runs it yet.
   A model whose doors lack the `door` material is not seen. 16 terraces lost their only table; a smaller set beside the door would suit them.
 - Street furniture, flags and markets use the same 15 cm lift as the terraces did; not counted yet.
+## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
+
+- **World recompile for the brick colours and roof edges** (`world:compile -- --changed`): near houses have them, baked shells do not.
+- **`check:bare-fronts` leftovers:** 152 blank wall pieces and 205 roofs without their edge on two tiles (`--list` names them).
+- **Arch rise.** The painted segmental arch rises 0.12 of the window width; De Clercqstraat 38 measures 0.21. One house is no default yet.
+- **Storey height.** Drawn 1860-1914 storeys are about 3.0 m, read ones 3.3-3.6 m; the storey prior was not touched.
+- **More balcony and dormer readings.** 1,173 houses have one; `scripts/look/build-read-fronts.ts` adds new answers to the table.
+- Door surrounds and bay windows stay held until a reader gets them right.
 
 ## Random rides: what is left (P2, 2026-12-22) — HISTORY "Offices, schools and halls stop looking like houses"
 
@@ -658,18 +674,10 @@ open, each checked again on main 32fb98d6e (in-game frames at the note poses, `s
 - **75698eb8** (slot beside L'Origine, house-spec spec-0363100012167804) did not reproduce frontally after the see-through
   fixes; check it at the note's oblique pose.
 - **House-spec fronts on Haarlemmerdijk 13-45:** afa819d5 "weird imposing windows" (tall dark glass on no. 41,
-  spec-0363100012177663). The front records do not
+  spec-0363100012177663; 2026-12-22: still so, next to Following and Stefs-type fronts: closed shop units beside a live one draw
+  storey-high dark panes; same on Nieuwe Spiegelstraat, note e7d76eca, with a heavy white frame round them; the photo has small
+  framed shop windows on a sill). The front records do not
   feed `facadeStyle` yet, so the same houses still take postwar facade extras from a grey wall prior (HISTORY 9d56fb6a).
-- **Da Costabuurt block face (face-nassau-145-152):** bf9e3654 balcony supports too narrow, landing on the white brick:
-  the timber brackets of `buildingRecipe/oudWest.ts` timberBalconyGeometry are 8 cm thick. Widening them needs the face
-  recompiled and installed (`scripts/block-face/compile.ts --face=nassau-145-152 --install`); in the cloud the compile
-  fails gate 160273/triangle-budget, so run it where the gate is settled. (85ec8220 stripes and db81c580 plinth: done,
-  HISTORY 2026-12-19; both were city-chunk extras, not the face.)
-- 6fac7be6 "weird seam between two different building styles" (52.37608, 4.84809, block model
-  hoofdweg-458-576-105724). The seam is real: panorama 2025_10_02_06_52_49_00106 (headings 320-10) shows a blank brick
-  end wall meeting a curved front of grey-green metal panels with full-height glass and railings. The model draws the
-  brick part with windows and the grid in cream with small dark panes, so the join reads as a mistake. Rework the
-  model's grid (grey-green panels, storey-high glass, rails) and leave the brick end blank.
 - Etnastraat (random ride 2026-12-22): thin pale lines in the verges, no ground layer at all in a strip about 2 m wide at 52.35650, 4.76719
   (`probe-transect.ts 4.76640 52.35650 4.76790 52.35650 2`, 54 m). For the ground lane.
 - Baked buildings more than about 1 km off in the polders wait at z 0 until the facade layer lists them (`liftPending`): 5 m too high on the
@@ -990,9 +998,6 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   - Side finding: the close chase camera with the rider parked flips between two framings (pitch 67–69° vs 74° at
     Helmers) from one settle tick to the next; may show as a wobble in play.
 - **Known misses after round 2:**
-  - A generic 1860–1914 front among canal houses draws large panes where its neighbours have small-paned sashes:
-    the one pose of ten the blind judge gave to the old draw (`canal-front-row`, twice). A glazing-bar variant for
-    fronts in the canal belt is the candidate; no rule made on one pose.
   - Corner pilasters (408 on four census tiles), rusticated plinths (204) and door lanterns (13) are dropped where
     the wider windows reach them, instead of the window stopping at the pier.
   - The window flags change the storey height on most walls by a little: the eaves band
@@ -1158,7 +1163,7 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
     - bellamy-127-141's lean.json still records `failed`; its restaged verdict is only in `artifacts/lean-faces/bellamy-127-141/judged/`.
     - Retail-template faces on Van Baerlestraat, Ferdinand Bolstraat and Bellamystraat stay held until David rules.
   - **Landmark tone picks left:**
-    - **Orange sweep:** about 194 landmarks still draw the default or a near-default orange brick (`orange-sweep.tsv` in the landmark-r6 lane). The front pick is fixed (`landmark-front.ts`), but Nassaukerk and De Hallen take named `FRONT_OVERRIDES`, which the test pins; neither has a usable white reference, so both stay untagged. The main blocker is now the white reference: most famous fronts have only cream or weathered stone as their lightest member. A stone-referenced ratio was tested on 2026-12-02 and does not work. On one building, stone-to-white is stable across dates (1–9 %). Across buildings the CV is 11 % (0.59–0.80), in two groups: dark weathered grey stone at about 0.6 and buff sandstone at about 0.75. Choosing the group is a judgement from the same photo, so it can't be the reference. Zuiderkerk, Oude Kerk, Walloon Church, Jewish Museum, Beurs van Berlage, Rijksmuseum, Huis met de Hoofden and others stay blocked until a white member or another reference is found. One clean date only: Frascati, Schreierstoren, Wijnkopersgildehuis, Coymanshuis, West-Indisch Pakhuis, Montelbaanstoren.
+    - **Orange brick:** the sweep is done by eye (HISTORY 2026-12-22, `look/stockBrickRead.ts`). Left: models whose triage photo is useless, which keep the capped brick; begijnhof is one brick mass and should be white houses beside the brown gate.
     - **Hard-coded builder colours:** brand-bij-ca, effectenbeurs, magna-plaza and waag need their own measured tags.
     - **Krasnapolsky:** held; model its brick bays, then tag.
     - **Anne Frank House label:** sits about 26 m west and 22 m south of the house. The label comes from `landmarks.json` `extract_landmarks_614625734` `center`, while the model footprint centre is in `signature-landmarks.json`.
@@ -1652,3 +1657,11 @@ These older sections were moved verbatim to `TODO-archive-20261217.md`. Check an
 - P2 — Weight and reach
 - P3 — Bets worth a spike, on their own branch
 - Ongoing reliability work
+- **Wall colours still by chance:** offices on sheets 25-40 of each shard (small ones), 160 post-war complexes behind trees, 4,806 sheds and 812
+  works. Same way: `scripts/industrial/front-photos.ts --class=works`, then read. Post-1984 buildings still use the pixel reader's "painted" walls.
+- **Hand-made models drawn a shade off:** evertsen-139-143, evertsen-146-150, coppelstock and leijnsen draw olive brown where the photo is red-brown.
+- **Het Veem's windows** are in threes; the photo has small arched ones in pairs, and double stairs with railings at the doors.
+- **Door surrounds** on ordinary houses: 0 of 13 held readings were right, so they need reading by eye (`scripts/look/prewar-fronts.ts` shows how).
+- **Het Veem's windows stand 23 cm proud of the wall** (sticker share 0.863): take it along in the window set-in batch.
+- **1870-1944 rows still diced:** the smaller rows nobody photographed (`prewar-fronts.ts --list=2000`), and which house of a mixed row has the bay.
+- **Read bay windows** are one shape; the photos also show rounded, square and two-storey ones.

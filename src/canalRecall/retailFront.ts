@@ -592,6 +592,8 @@ export type RetailFrontInput = {
   template: RetailTemplate; word?: string; seed: string;
   /** Lane shop-tenant-data (`?shopStale=1`): a successor's own word, lettered on a fixed-word look too (retailTemplates.ts boardWord). */
   ownWord?: boolean;
+  /** A chamfer between a named shop's two faces (cornerMeet.ts cornerBoardOf): the shop's board without letters, not an unnamed shop's. */
+  plainBoard?: boolean;
   /** Lane shop-host-fit (`?shopHost=1`): a ground-floor record synthesised from the host's run (groundFloor/synth.ts),
    *  not read on a photo: the tenant's own measured paint, board and frame, else its template's look, colour the pui. */
   hostLook?: boolean;
@@ -1321,7 +1323,7 @@ export function templateBladeAt(prefer: 'start' | 'end', s0: number, s1: number,
   return pick === null ? null : pick.x;
 }
 export function unnamedBoard(input: RetailFrontInput, look: TemplateLook): boolean {
-  return look.word === 'name' && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
+  return look.word === 'name' && !input.plainBoard && !input.word?.trim() && !input.logo && !input.chain && !input.board && !input.span && look.board !== 'frame' && look.mount !== 'wall';
 }
 
 /** Lane storefront-20261217 (front-fit audit): the top of the face a front must cover on its wall, the fascia's top
