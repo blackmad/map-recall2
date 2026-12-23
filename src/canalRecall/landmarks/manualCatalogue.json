@@ -331750,5 +331750,315 @@
     ]
    ]
   }
+ },
+ {
+  "id": "prinsengracht-299-309",
+  "name": "Prinsengracht 299-309",
+  "modelUrl": "./models/prinsengracht-299-309.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012174217"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88340596,
+    52.37333729
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 39.9,
+   "widthMetres": 33.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88340596,
+    52.37333729
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012174217 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 21,
+  "galleryView": {
+   "yawDeg": -93,
+   "pitchDeg": 10
+  },
+  "bagYear": 1720,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#d9d2bf",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#4a4442",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#6e5a51",
+   "bronze": "#6a5850",
+   "pink": "#745a4e",
+   "greyBrick": "#4a484f",
+   "copper": "#6b4a30",
+   "blue": "#262a30"
+  },
+  "attribution": {
+   "title": "Prinsengracht 299-309",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.883779,
+      52.3732457
+     ],
+     [
+      4.8837923,
+      52.3733988
+     ],
+     [
+      4.8837448,
+      52.3734003
+     ],
+     [
+      4.8836862,
+      52.3734022
+     ],
+     [
+      4.8836908,
+      52.3734557
+     ],
+     [
+      4.8836954,
+      52.3735091
+     ],
+     [
+      4.883349,
+      52.3735204
+     ],
+     [
+      4.8833474,
+      52.3735012
+     ],
+     [
+      4.8833465,
+      52.3734912
+     ],
+     [
+      4.8833441,
+      52.3734625
+     ],
+     [
+      4.8833425,
+      52.3734422
+     ],
+     [
+      4.8833417,
+      52.3734316
+     ],
+     [
+      4.8833402,
+      52.3734135
+     ],
+     [
+      4.8833387,
+      52.3733975
+     ],
+     [
+      4.8833377,
+      52.3733881
+     ],
+     [
+      4.8833368,
+      52.3733784
+     ],
+     [
+      4.8833355,
+      52.3733652
+     ],
+     [
+      4.8833351,
+      52.3733609
+     ],
+     [
+      4.8833335,
+      52.3733428
+     ],
+     [
+      4.8833327,
+      52.3733346
+     ],
+     [
+      4.883332,
+      52.3733263
+     ],
+     [
+      4.8833308,
+      52.3733134
+     ],
+     [
+      4.8833305,
+      52.3733101
+     ],
+     [
+      4.883329,
+      52.3732924
+     ],
+     [
+      4.8833283,
+      52.3732846
+     ],
+     [
+      4.8833277,
+      52.3732776
+     ],
+     [
+      4.8833263,
+      52.3732604
+     ],
+     [
+      4.8833207,
+      52.3731992
+     ],
+     [
+      4.8833196,
+      52.3731868
+     ],
+     [
+      4.883303,
+      52.3731874
+     ],
+     [
+      4.8833015,
+      52.3731706
+     ],
+     [
+      4.8833181,
+      52.3731701
+     ],
+     [
+      4.8833177,
+      52.3731656
+     ],
+     [
+      4.8834325,
+      52.3731619
+     ],
+     [
+      4.8834407,
+      52.3732567
+     ],
+     [
+      4.883779,
+      52.3732457
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "herengracht-478",
+  "name": "Herengracht 478",
+  "modelUrl": "./models/herengracht-478.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012167959"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89171764,
+    52.36498831
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 28,
+   "widthMetres": 20.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.89171764,
+    52.36498831
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012167959 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 19.3,
+  "galleryView": {
+   "yawDeg": 13,
+   "pitchDeg": 10
+  },
+  "bagYear": 1665,
+  "materialOverrides": {
+   "concrete": "#a09c94",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#6e5a51",
+   "bronze": "#74615a",
+   "ochre": "#c3bba9",
+   "blue": "#1f2426"
+  },
+  "attribution": {
+   "title": "Herengracht 478",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8919168,
+      52.3650892
+     ],
+     [
+      4.8917029,
+      52.3651177
+     ],
+     [
+      4.8916813,
+      52.3650585
+     ],
+     [
+      4.8917422,
+      52.3650504
+     ],
+     [
+      4.8917326,
+      52.3650241
+     ],
+     [
+      4.8916716,
+      52.3650322
+     ],
+     [
+      4.8916283,
+      52.3649138
+     ],
+     [
+      4.8916132,
+      52.3648724
+     ],
+     [
+      4.8916634,
+      52.3648657
+     ],
+     [
+      4.8916887,
+      52.3649349
+     ],
+     [
+      4.8918529,
+      52.3649127
+     ],
+     [
+      4.8919168,
+      52.3650892
+     ]
+    ]
+   ]
+  }
  }
 ]
