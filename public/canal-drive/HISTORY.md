@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## The land under flush verges, and grey cycle paths draped like red ones (2026-12-22)
+
+- `check:viaducts` failed at 13 viaducts on PR 601. Two causes, both in the drawing; no limit went up.
+- **Flush pieces on slopes.** A verge or the paving inside it lies 3 cm over the land since the dyke-road fix (`f: 1`, it was 10 cm), and the land is drawn in 5 m squares of its own,
+  so on an embankment the land came through the paving (auto-rail-5501-2163: 21 m2 before, 95 after). `sinkUnderFlush.ts` takes the land and the park fills 25 cm down under a flush
+  piece. Ground nothing else covers should stay within 2 cm of where it was: on slopes over 8 % the squares at the piece's edge are cut into sixteen first. In the squares of the
+  Nieuwe Haagseweg and rail-5501 about 950 m2 of land and park no longer comes through; about 215 m2 of open ground drops more than that (up to 25 cm), not visible in a frame there. A park fill goes no
+  further down than the land did round it (`landDrop`), or the land comes through the park (auto-subway-4240-3419, auto-rail-service-6385-2701). Tried instead: raising the
+  flush pieces 4 cm, draping them tighter, and lowering the land by 6 or 15 cm; none brought the test viaducts back.
+- `check:ground-counters`: in the seven panel cells cuts fall by about 730 m2 and shards by 157 m2. Two `steep` ceilings go up by hand (-5_-3 by 16 m2, 2_-4 by 4): sloping paving the land lay over is
+  counted now that it is seen. In the two cells looked at, 98 % or more of the new steep area was that. The city's other cells still have to be counted.
+- **Grey cycle paths.** The bounded drape and the pavement cut of `redDedupe` looked at the red mesh, so a path that turned grey by the paving register lost both
+  and left twice the thin slivers (auto-rail-2096-734, auto-subway-1136-2455). They go by the class `cycle` now, whatever the colour.
+
 ## Park paths in their own material (2026-12-22)
 
 - Every footpath drew as the one pale paving, whatever it is made of. The city's paving register (`Voetpad` rows) names asphalt, half paving (gravel, shells) and unpaved

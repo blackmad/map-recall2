@@ -891,10 +891,10 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     if (d.draw && d.low) lowDecks.push({ k, box });
   }
   const lowDeckSet = new Set(lowDecks.map(l => l.k));
-  /** redDedupe: the red fietspad polygons' boxes by level (own and neighbours'), shrunk by RED_OVERLAP_MIN_M. */
+  /** redDedupe: the fietspad polygons' boxes, red or grey, by level (own and neighbours'), shrunk by RED_OVERLAP_MIN_M. */
   const redBoxes: { h: number; box: [number, number, number, number] }[] = [];
   if (redOwn) for (let j = 0; j < index.records.length; j++) {
-    if (index.drawClass(j) !== 'cycle' || index.mesh(j) !== 'cycle') continue;
+    if (index.drawClass(j) !== 'cycle') continue;
     const ring = index.ringsOf(j)[0];
     if (!ring || ring.length < 3) continue;
     const b: [number, number, number, number] = [Infinity, Infinity, -Infinity, -Infinity];
@@ -990,7 +990,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         const probes: Vec2[] = [[cx, cy], [(flat[a] + flat[b]) / 2, (flat[a + 1] + flat[b + 1]) / 2], [(flat[b] + flat[c]) / 2, (flat[b + 1] + flat[c + 1]) / 2], [(flat[c] + flat[a]) / 2, (flat[c + 1] + flat[a + 1]) / 2],
           [(cx + flat[a]) / 2, (cy + flat[a + 1]) / 2], [(cx + flat[b]) / 2, (cy + flat[b + 1]) / 2], [(cx + flat[c]) / 2, (cy + flat[c + 1]) / 2]];
         for (const [px, py] of probes) for (const j of index.findAll(px, py)) {
-          if (j === k || seen.has(j) || index.records[j].h !== rec.h || index.drawClass(j) !== 'cycle' || index.mesh(j) !== 'cycle') continue;
+          if (j === k || seen.has(j) || index.records[j].h !== rec.h || index.drawClass(j) !== 'cycle') continue;
           // On the shared edge of two neighbours (no overlap): not a cutter (the polygon difference would change nothing).
           if (ringDistance(index.ringsOf(j), px, py) <= RED_OVERLAP_MIN_M || ringDistance(index.ringsOf(k), px, py) <= RED_OVERLAP_MIN_M) continue;
           seen.add(j); redCutters.push(j);
@@ -1020,8 +1020,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     }
     const cls = index.drawClass(k);
     const layer = get(index.plateauLayerOf(k) ?? (cls === 'square' && index.mesh(k) === 'asphalt' && ringAreaM2(index.ringsOf(k)[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(cls, index.mesh(k))));
-    // redDedupe: the red fietspad's float bounded (RED_CYCLE_TOL).
-    const redPlane = redOwn && cls === 'cycle' && index.mesh(k) === 'cycle';
+    // redDedupe: the fietspad's float bounded (RED_CYCLE_TOL), whatever its colour: a path that turned grey lay loose again.
+    const redPlane = redOwn && cls === 'cycle';
     const flush = rec.f === 1 && !isLow(cls), lift = surfaceLift(cls, flush);
     const src: GroundSource = cls === 'carriage' && index.mesh(k) === 'cycle' ? 'fietsstraat' : BGT_SOURCE[cls];
     if (sealCtx) sealCtx.jobs.push(() => traceMark(layer, src)); else traceMark(layer, src);
