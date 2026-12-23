@@ -4846,14 +4846,39 @@
       "version": "96a12126d9579661",
       "dateSource": "asset-update"
     },
+    "herengracht-325-329": {
+      "updatedAt": "2026-12-23T01:21:28.562Z",
+      "version": "a75b84457065e4ba",
+      "dateSource": "asset-update"
+    },
+    "herengracht-331-335": {
+      "updatedAt": "2026-12-23T01:21:28.466Z",
+      "version": "59cd4813de26c358",
+      "dateSource": "asset-update"
+    },
     "herengracht-339-351": {
       "updatedAt": "2026-12-23T01:13:40.226Z",
       "version": "4d5d1e6f70891bd0",
       "dateSource": "asset-update"
     },
+    "herengracht-339-351.lod1": {
+      "updatedAt": "2026-12-23T01:13:48.430Z",
+      "version": "d90204fd610232d7",
+      "dateSource": "asset-update"
+    },
+    "herengracht-339-351.lod2": {
+      "updatedAt": "2026-12-23T01:13:49.010Z",
+      "version": "dc9bf43d76acf7ba",
+      "dateSource": "asset-update"
+    },
     "herengracht-353-355": {
       "updatedAt": "2026-12-23T01:13:09.630Z",
       "version": "167ad4c5af2ec7cf",
+      "dateSource": "asset-update"
+    },
+    "herengracht-353-355.lod2": {
+      "updatedAt": "2026-12-23T01:13:49.262Z",
+      "version": "e3f6fbd325509e36",
       "dateSource": "asset-update"
     },
     "herengracht-357-361": {
