@@ -1,5 +1,5 @@
 {
-  "toolchain": "58a97bf302547d8dc79fc44963f97c4b628c39183d17718161b0dbea31565751",
+  "toolchain": "40fc906b4ae3dc123f84ee867147468c696e8e1225e5c7942d6b7af9eac684dc",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -658,6 +658,7 @@
     "modern-herengracht-205": "b35130e2ef0d28a85fadd06956789b39f43a3fa84431dcd1b478d78f62e66d1f",
     "modern-herengracht-293": "961b0e4f28587bcf239e19f33e76a5316bab114bacdd02ccda9a1bc1f9f220ef",
     "modern-herengracht-537": "45a593767ea5a3a02012d6b736263c1c7e078d58fece9751119fcfca53732e55",
+    "modern-hobbemakade-122": "1e514627f07b5e9f4d94e94ac59010b1aa01dfde3e45e326a1ddc4832703492d",
     "modern-hogendorp": "6ee72b2a57bff9e396a7aec103b9ec0fbea87e8976b1c6088bcb5c11d32ab154",
     "modern-hoogte-kadijk": "8596b3b127eabcc95b86f05fb120c5e9a8f0323fcca6c7670cbbf1b5dd435e4f",
     "modern-huygensstraat": "f6596fae436307b47eff57cdc980629f9d3fbe53ece605669b84a2fd9749654e",
@@ -666,6 +667,7 @@
     "modern-kadijk-1990": "343f2f05fa17f9eb77a83e365895df83bb425cf7117397a6454f3afb56b5bbf2",
     "modern-kadijksplein": "e6748fc0f4da03e78167ce3a792b0f9a7d208a2a242c569fa76a03fd5fe5bdc7",
     "modern-kattenburgerplein": "6ac90b6ffad2f1151c3b0439c2ca1d716ce9f981bb44476d0a19706b9a121a49",
+    "modern-marcantilaan-57": "6913a451e8c1977051fa48cec72b14fac0573062fcd76874794a57ae9a2e7d69",
     "modern-middenlaan-4": "7a76ef3ad8cfb6088ca5cb0498b7df4d3431615566c4b4c3f9f30e136a57441b",
     "modern-mosplein": "4592511daf21f13581b8ed3719a0adc2216e3a7e88bb48fc42b0e6c31e2a32d2",
     "modern-nassaukade": "af6453cd6cd421e7ba18c645dc41ae021e1fa2a697680596a91a9ec0f462745a",
@@ -682,6 +684,7 @@
     "modern-sarphatistraat-1": "ccf7e74689b66eaeccca8caf7c41a169bdad0444d8d43bc7875e14e72de2f5b4",
     "modern-singel-munt": "8f42af88fde5a8fbcef24b2288d0e54a96aea5852695eac7ad1d728a326a8c37",
     "modern-spaarndammerstraat": "e44d9e3f2c45c38688c0ee142a7d0a5dbb843ed1c9d40f702490145e042797ff",
+    "modern-veemarkt-44": "17a7567d92b9411ecc7de69a0f6e6349ccf9d25c88c73c267c90843bad2adc9d",
     "modern-vermeerstraat": "46515b6d5a7f2c25cbce6f8c0ea0bf9da1e9e3f0b89f9b9a1399a0c644aac585",
     "modern-vijzelgracht-51": "b23d5d4309c8e6f8470c1e9fecf87551b75c225bb137099d547fa1674129feb2",
     "modern-waterlooplein": "2da76ab490701c50e6ea11c57d12ebb4b9992ad4c3d37ac4a912b39392375f43",
@@ -695,6 +698,7 @@
     "modern-wibautstraat-noord": "e990a7374e7fc07bec518c59939c096a4cffd6fa635ff5683e7326d0de4aefa0",
     "modern-witten-1973": "f0319422f4de038273949eee8192c7a81a9b236e5bfd1728bf83c4e13fe71b63",
     "modern-wittenburg-slager": "b1622918004dc3200be6363188bbd82af707f85e874ec19e84c63cf6c5f42165",
+    "modern-zaandijkstraat": "b2c1a0c7a9a90ba7c3f6a81d1bab49537b01d3fc5040ca0e1e2419d940e5eabd",
     "moermanskkade-241": "52547a4b020517d4ae94c42e24215114efa9ab174b0ad96fffb2c26c283a88b5",
     "moermanskkade-241b": "ea67e4cf25e41d92011a7d3683761d680f1674c249a232eb781d50c4eb319315",
     "molenwerf-2-10": "aede9dcf61c0fce24b2050f00c54df51e544073239153af7d5aa4dab0249b595",

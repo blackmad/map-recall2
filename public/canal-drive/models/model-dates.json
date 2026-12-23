@@ -9327,13 +9327,13 @@
       "dateSource": "asset-update"
     },
     "modern-buitenveldertselaan-5.lod1": {
-      "updatedAt": "2026-12-23T07:20:04.283Z",
-      "version": "d000ce58bcecef48",
+      "updatedAt": "2026-12-23T07:22:11.219Z",
+      "version": "00ef3b9a2640fc42",
       "dateSource": "asset-update"
     },
     "modern-buitenveldertselaan-5.lod2": {
-      "updatedAt": "2026-12-23T07:20:06.235Z",
-      "version": "29a1d0f5f3205c50",
+      "updatedAt": "2026-12-23T07:22:12.687Z",
+      "version": "ff5e2be86e050891",
       "dateSource": "asset-update"
     },
     "modern-danzigerkade": {
@@ -9466,6 +9466,21 @@
       "version": "cb55983e11e50bc0",
       "dateSource": "asset-update"
     },
+    "modern-hobbemakade-122": {
+      "updatedAt": "2026-12-23T07:30:08.947Z",
+      "version": "dedb0e73d9dacb62",
+      "dateSource": "asset-update"
+    },
+    "modern-hobbemakade-122.lod1": {
+      "updatedAt": "2026-12-23T07:30:46.503Z",
+      "version": "d1b04f6a7e7f5cab",
+      "dateSource": "asset-update"
+    },
+    "modern-hobbemakade-122.lod2": {
+      "updatedAt": "2026-12-23T07:30:47.583Z",
+      "version": "2f4234699dd01d70",
+      "dateSource": "asset-update"
+    },
     "modern-hogendorp": {
       "updatedAt": "2026-12-23T05:28:08.970Z",
       "version": "2ee8206de4e6947a",
@@ -9574,6 +9589,21 @@
     "modern-kattenburgerplein.lod2": {
       "updatedAt": "2026-12-23T05:46:25.371Z",
       "version": "0d064a8d4898568f",
+      "dateSource": "asset-update"
+    },
+    "modern-marcantilaan-57": {
+      "updatedAt": "2026-12-23T07:30:18.947Z",
+      "version": "e42f16f89b8676c0",
+      "dateSource": "asset-update"
+    },
+    "modern-marcantilaan-57.lod1": {
+      "updatedAt": "2026-12-23T07:30:46.587Z",
+      "version": "aa05498ac142bd64",
+      "dateSource": "asset-update"
+    },
+    "modern-marcantilaan-57.lod2": {
+      "updatedAt": "2026-12-23T07:30:47.951Z",
+      "version": "97331b2215a0bfaa",
       "dateSource": "asset-update"
     },
     "modern-middenlaan-4": {
@@ -9816,6 +9846,16 @@
       "version": "d42664c5c77c2d94",
       "dateSource": "asset-update"
     },
+    "modern-veemarkt-44": {
+      "updatedAt": "2026-12-23T07:33:29.135Z",
+      "version": "9cb8893e65ab0f62",
+      "dateSource": "asset-update"
+    },
+    "modern-veemarkt-44.lod2": {
+      "updatedAt": "2026-12-23T07:33:09.315Z",
+      "version": "9b1b5ed62ca99154",
+      "dateSource": "asset-update"
+    },
     "modern-vermeerstraat": {
       "updatedAt": "2026-12-23T04:38:33.278Z",
       "version": "912ea98a40074dfa",
@@ -10004,6 +10044,21 @@
     "modern-wittenburg-slager.lod2": {
       "updatedAt": "2026-12-23T05:10:53.262Z",
       "version": "87a004db6a77c8fe",
+      "dateSource": "asset-update"
+    },
+    "modern-zaandijkstraat": {
+      "updatedAt": "2026-12-23T07:32:44.843Z",
+      "version": "3bfbf5f9b9dad215",
+      "dateSource": "asset-update"
+    },
+    "modern-zaandijkstraat.lod1": {
+      "updatedAt": "2026-12-23T07:33:08.351Z",
+      "version": "4511bdf052a385f5",
+      "dateSource": "asset-update"
+    },
+    "modern-zaandijkstraat.lod2": {
+      "updatedAt": "2026-12-23T07:33:09.039Z",
+      "version": "4c7e68f6b751c3e7",
       "dateSource": "asset-update"
     },
     "moermanskkade-241": {

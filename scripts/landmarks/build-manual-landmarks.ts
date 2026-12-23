@@ -188,6 +188,10 @@ import {buildModernBuitenveldertselaan5} from './roeskestraat-buitenveldert-buil
 import {buildModernBilderdijkstraat1993} from './roeskestraat-buitenveldert-builder';
 import {buildModernDapperstraat1985} from './roeskestraat-buitenveldert-builder';
 import {buildModernOnneslaan97} from './roeskestraat-buitenveldert-builder';
+import {buildModernZaandijkstraat} from './zaandijkstraat-hobbemakade-builder';
+import {buildModernHobbemakade122} from './zaandijkstraat-hobbemakade-builder';
+import {buildModernMarcantilaan57} from './zaandijkstraat-hobbemakade-builder';
+import {buildModernVeemarkt44} from './zaandijkstraat-hobbemakade-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -2329,6 +2333,10 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='modern-bilderdijkstraat-1993')buildModernBilderdijkstraat1993(helpers);
     else if(id==='modern-dapperstraat-1985')buildModernDapperstraat1985(helpers);
     else if(id==='modern-onneslaan-97')buildModernOnneslaan97(helpers);
+    else if(id==='modern-zaandijkstraat')buildModernZaandijkstraat(helpers);
+    else if(id==='modern-hobbemakade-122')buildModernHobbemakade122(helpers);
+    else if(id==='modern-marcantilaan-57')buildModernMarcantilaan57(helpers);
+    else if(id==='modern-veemarkt-44')buildModernVeemarkt44(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);

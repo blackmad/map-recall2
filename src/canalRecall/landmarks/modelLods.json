@@ -15644,5 +15644,49 @@
    "bytes": 27520,
    "triangles": 1254
   }
+ },
+ "modern-zaandijkstraat": {
+  "sourceHash": "3bfbf5f9b9dad215",
+  "buildVersion": 2,
+  "bytes": 30412,
+  "triangles": 1485,
+  "lod2": {
+   "sourceHash": "3bfbf5f9b9dad215",
+   "buildVersion": 6,
+   "bytes": 16248,
+   "triangles": 660
+  }
+ },
+ "modern-hobbemakade-122": {
+  "sourceHash": "dedb0e73d9dacb62",
+  "buildVersion": 2,
+  "bytes": 24324,
+  "triangles": 1000,
+  "lod2": {
+   "sourceHash": "dedb0e73d9dacb62",
+   "buildVersion": 6,
+   "bytes": 12916,
+   "triangles": 501
+  }
+ },
+ "modern-marcantilaan-57": {
+  "sourceHash": "e42f16f89b8676c0",
+  "buildVersion": 2,
+  "bytes": 29148,
+  "triangles": 1569,
+  "lod2": {
+   "sourceHash": "e42f16f89b8676c0",
+   "buildVersion": 6,
+   "bytes": 15392,
+   "triangles": 645
+  }
+ },
+ "modern-veemarkt-44": {
+  "lod2": {
+   "sourceHash": "9cb8893e65ab0f62",
+   "buildVersion": 6,
+   "bytes": 9916,
+   "triangles": 294
+  }
  }
 }
