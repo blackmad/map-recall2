@@ -27,8 +27,9 @@ export const SEAM_ON_EDGE_M = 0.03;
 export const SEAM_MIN_DZ_M = 0.005;
 /** Steps over this are another class (a deck end, a quay), never skirted. */
 export const SEAM_MAX_DZ_M = 0.3;
-/** A skirt reaches this far under the neighbour's edge. */
-export const SKIRT_OVERLAP_M = 0.02;
+/** A skirt reaches this far under the neighbour's edge. 2 cm until 2026-12-23: a kerb strip's side then ended 1 to 3 cm over a
+ * street that lies a little lower beside its edge, a thin line of sky along 2.5 km of kerb in one kilometre square. */
+export const SKIRT_OVERLAP_M = 0.06;
 /** Layers whose near-vertical triangles close a seam they stand on. */
 export const SEAM_FACE_LAYERS: readonly GroundLayer[] = ['kerb', 'quay', 'deckBody', 'furniture', 'hedge'];
 /** Edges longer than this are not measured (a cell is 1 km). */

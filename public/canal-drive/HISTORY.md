@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Small broken road pieces, fourth round: lines of sky under kerbs, loose bays, lumpy tram stops (2026-12-23)
+
+All found while tracing one sky sliver at the Erasmusgracht (52.37512, 4.84325); each cause is general and fixed in the drawing code, so for the whole city.
+
+- **Thin lines of sky under the kerbs:** a kerb's face ended 1 cm under the carriageway's lift and a seam's side 2 cm under its neighbour, but the street's
+  triangles lie up to 5 cm under the relief. In cell -4_0 the foot stood open along 7.4 of 60 km of kerb, most of it 1 to 3 cm high. A face now goes 10 cm down
+  (`KERB_FACE_BOTTOM`; 1 cm on a bridge, whose deck is thin) and a side 6 cm (`SKIRT_OVERLAP_M`): 0.6 km is left.
+- **Loose parking bays and cycle paths:** both could float freely over the relief (`DRAPE_TOL`), a saving from October. On an embankment (52.375707, 4.843696) an
+  80 m bay tore by 37 cm between two of its own triangles; beside the Wielingenstraat bridge (52.344544, 4.885958) one stood 15 cm over the asphalt. Now 3 cm at
+  most, everywhere, for 0.5 % more triangles.
+- **Triangles too large for a steep bend:** where the relief is coarse (4 m), a road's triangle was not split below 4 m even when it missed the ground by 20 cm. It
+  is now halved, down to 0.75 m, while it misses by more than 5 cm (`DRAPE_MISS_M`): 2.6 % more triangles in the hilliest test cell, about none in flat ones.
+- **Tram stops and refuges** were planes of up to 8 m. Beside a bridge's new ramp (52.375359, 4.847547) they stood 40 to 50 cm over the road. They follow it now.
+- **A bridge's grey top through the bricks:** its corners lay under the street but the straight chord between them did not, on the side of a hump. `sinkUnderChords`
+  lowers such a corner. OSM7039534 (52.351181, 4.999131) 1.5 to 0.7 m2, cell -4_0 31.6 to 11.0 m2.
+- Over the nine cells round -4_0, with the round before: gaps without a kerb face 275 to 162 m, needles 295 to 10, share of wrong surface 0.526 to 0.525 %. Cut
+  road pieces now count in the cell they lie in (32,000 m2 more surveyed ground in these nine), so some cells' own counts rise a little: -4_0 has 3,151 m2 of
+  wrong surface against 3,078.
+
 ## The Linnaeusstraat is back in the street data (2026-12-22)
 
 - **What was wrong:** between 52.3572 and 52.3623 the Linnaeusstraat had pavement and a cycle path but no street: no route, no name, no question, and shops
@@ -54,7 +73,7 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   so there the land stays land (`raised`); `seamTears` took a side hung under one edge for the end of that border and reported its neighbour as torn; and
   `junctionSunk` counted the foot of a pavement's side as sunk road. No limit was raised.
 - Parking bays and cycle paths may float over a hollow in the relief (`DRAPE_TOL`), and a ramp's foot is one: beside the Wielingenstraat bridge (52.344544,
-  4.885958) a bay ran straight on 15 cm over the asphalt. Within a measured deck's reach nothing floats more than 3 cm now (`DECK_FLOAT_M`).
+  4.885958) a bay ran straight on 15 cm over the asphalt. Nothing floats more than 3 cm now (fourth round).
 - **Loose scraps of red beside cycle paths:** the survey count (PR 601) found 958 red pieces of 0.4 to 4 m2 where the survey has no cycle path. In the 24
   cells with most, 118 of 161 were the lane strip (`laneStrips.ts`): laid over the fietspad to carry it across side streets, held off the carriageway only,
   so where the path narrows or bends it lay on the grass. It now stops where the red fietspad stops, and a path drawn grey gets none. Of the 56 such

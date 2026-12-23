@@ -112,16 +112,17 @@ test('road surfaces: the partition drapes without coplanar overlaps, at the clas
 test('road surfaces: beside a measured deck a parking bay follows the ramp as the road does (Wielingenstraat 52.344544, 4.885958)', () => {
   // The ramp: 1.2 m at the deck (y 0), down 10 % to 0.8 m at y 4, level after it. A bay of 30 m beside it.
   const ramp = (_x: number, y: number) => Math.max(0.8, 1.2 - 0.1 * y);
-  const over = (decksNear: boolean): number => {
-    const index = new RoadIndex([cellOf([{ c: 'parking', k: 'klinker', ring: [[0, 0], [2.6, 0], [2.6, 23], [0, 23]] }])]);
-    const m = buildRoadSurfaces(cellOf([{ c: 'parking', k: 'klinker', ring: [[0, 0], [2.6, 0], [2.6, 23], [0, 23]] }]), index, { ...input, height: ramp, deckHeight: ramp, ...(decksNear ? { decksNear: () => true } : {}) }).layers.klinker!;
+  const over = (decksNear: boolean, c: Poly['c'] = 'parking'): number => {
+    const index = new RoadIndex([cellOf([{ c, k: 'klinker', ring: [[0, 0], [2.6, 0], [2.6, 23], [0, 23]] }])]);
+    const m = buildRoadSurfaces(cellOf([{ c, k: 'klinker', ring: [[0, 0], [2.6, 0], [2.6, 23], [0, 23]] }]), index, { ...input, height: ramp, deckHeight: ramp, ...(decksNear ? { decksNear: () => true } : {}) }).layers.klinker!;
     // Along the edges too: a triangle's middle can lie right while its long side floats.
     const p = m.positions; let worst = 0;
     for (let t = 0; t < m.indices.length; t += 3) for (let e = 0; e < 3; e++) { const a = m.indices[t + e] * 3, b = m.indices[t + (e + 1) % 3] * 3; for (const f of [0.25, 0.5, 0.75]) { const y = p[a + 1] + (p[b + 1] - p[a + 1]) * f; worst = Math.max(worst, p[a + 2] + (p[b + 2] - p[a + 2]) * f - ROAD_LIFT.parking - ramp(0, y)); } }
     return worst;
   };
-  assert.ok(over(false) > 0.1, `the fault: ${over(false)}`);
   assert.ok(over(true) < 0.06, `${over(true)} m over the ramp`);
+  // Nor anywhere else: an 80 m bay on an embankment tore by 37 cm between two of its own triangles (Erasmusgracht 52.375707, 4.843696).
+  assert.ok(over(false) < 0.06, `${over(false)} m over the slope`);
 });
 
 test('road surfaces: a deck polygon over no deck and no water is skipped and counted; over water it is drawn on the deck surface', () => {
@@ -248,6 +249,14 @@ test('roads R1 triangles: kerb stations follow the relief, coarse relief caps th
   assert.ok(capped.indices.length < fine.indices.length, `capped ${capped.indices.length / 3} < ${fine.indices.length / 3}`);
   const byLength = emptyMesh(); drapeAdaptive(byLength, coords, tris, flat, 0, 24, 0.05, 4);
   assert.equal(capped.indices.length, byLength.indices.length, 'split by maxEdge alone');
+  // A long triangle over a steep bend on coarse relief: the area floor kept it whole, up to 0.2 m under the strip beside it
+  // (sky over the kerb at the Erasmusgracht, 52.37512, 4.84325). With a miss edge it is halved until it lies on the bend.
+  const bend = (x: number) => Math.max(0, x - 17) * 0.1, gated = emptyMesh(), lying = emptyMesh();
+  drapeAdaptive(gated, coords, tris, bend, 0, 24, 0.05, 4, 0.05, 8);
+  drapeAdaptive(lying, coords, tris, bend, 0, 24, 0.05, 4, 0.05, 8, Infinity, undefined, undefined, 0.75);
+  const worst = (m: MeshArrays) => Math.max(...centroids(m).map(([x, , z]) => Math.abs(z - bend(x))));
+  assert.ok(worst(gated) > 0.1, `gated ${worst(gated)}`);
+  assert.ok(worst(lying) <= 0.05, `lying ${worst(lying)}`);
   // Posts along the pavement's kerb, not along the berm's: a street between a footway (y > 4) and a berm (y < -4).
   const polys: Poly[] = [
     { c: 'carriage', k: 'asphalt', ring: [[0, -4], [40, -4], [40, 4], [0, 4]] },

@@ -53,8 +53,12 @@ export const ROAD_LIFT: Record<RoadClass, number> = {
 };
 /** The lift of a polygon: its class's, or the carriageway's for one drawn flush with the road (roadVerges.ts, RoadSurface.f). */
 export const surfaceLift = (cls: RoadClass, flush: boolean): number => (flush && ROAD_LIFT[cls] > LIFT.carriageway ? LIFT.carriageway : ROAD_LIFT[cls]);
-/** The kerb face runs from the sidewalk top down to just under the carriageway plane. */
-export const KERB_FACE_BOTTOM = LIFT.carriageway - 0.01;
+/**
+ * The kerb face runs from the sidewalk top down into the ground: 10 cm under the carriageway's lift, on a bridge 1 cm (its
+ * deck is thin). It was 1 cm everywhere until 2026-12-23, but the street's triangles lie up to 5 cm under the relief
+ * (DRAPE_MISS_M), so in one kilometre square 3.7 of 60 km of kerb stood over a thin line of sky (Erasmusgracht 52.37534, 4.84756).
+ */
+export const KERB_FACE_BOTTOM = LIFT.carriageway - 0.1, BRIDGE_KERB_BOTTOM = LIFT.carriageway - 0.01;
 /** Granite kerb line width (as streets.ts draws along raised bands). */
 export const KERB_LINE_M = 0.25;
 /** Either side of a kerb line the class is read this far off it. */
@@ -69,23 +73,20 @@ export const FAST_RES_M = 0.5;
  * Ground polygons (h = 0): a triangle is split while the land at an edge midpoint or the centroid lies more than
  * `sag` under its plane (the land would show through: the lift minus a margin) or more than `float` over it (a plane
  * over a hollow would swallow the markings the band model lays on the land surface). Only the carriageway carries
- * paint, lane ribbons and rails, which in roads mode take ROAD_MARK_LIFT above its plane's float; the fietspad and the
- * parkeervlak carry none and float freely; the pavements carry the kerb lines (KERB_TOP), so theirs is bounded.
+ * paint, lane ribbons and rails, which in roads mode take ROAD_MARK_LIFT above its plane's float; the pavements carry the
+ * kerb lines (KERB_TOP). The fietspad and the parkeervlak carry neither and floated freely until 2026-12-23: beside a
+ * ramp a bay stood 15 cm over the asphalt (Wielingenstraat 52.344544, 4.885958) and on an embankment an 80 m bay tore
+ * by 37 cm between two of its own triangles (Erasmusgracht 52.375707, 4.843696). Bounding both costs 0.5 % triangles.
  * DRAPE_MAX_EDGE caps the chord, DRAPE_MIN_EDGE is the finest split. Measured on -3_-1 against the cell without
  * roads (lane roads-runtime 2026-10-16): every class two-sided at 0.012 1.30×; carriageway 0.02, fietspad and
  * parkeervlak free 1.15× (1.10× with the land culled under several polygons and no pockets on the survey); earlier,
  * cutting the polygons along the land grid's facets (exact) 2.2–2.7×, earcut's slivers crossing many facets each.
  */
 export const DRAPE_TOL: Record<RoadClass, { sag: number; float: number }> = {
-  carriage: { sag: ROAD_LIFT.carriage - 0.008, float: 0.02 }, parking: { sag: ROAD_LIFT.parking - 0.008, float: Infinity }, cycle: { sag: ROAD_LIFT.cycle - 0.008, float: Infinity },
+  carriage: { sag: ROAD_LIFT.carriage - 0.008, float: 0.02 }, parking: { sag: ROAD_LIFT.parking - 0.008, float: 0.03 }, cycle: { sag: ROAD_LIFT.cycle - 0.008, float: 0.03 },
   foot: { sag: 0.1, float: 0.03 }, pedestrian: { sag: 0.1, float: 0.03 }, driveway: { sag: 0.1, float: 0.03 },
   island: { sag: 0.1, float: 0.03 }, berm: { sag: 0.1, float: 0.03 }, verge: { sag: 0.1, float: 0.03 }, square: { sag: 0.1, float: 0.03 },
 };
-/**
- * Beside a measured deck no class floats freely: the road's ramp (surface.ts rampEnds) is a bend in the ground, and a
- * parkeervlak ran straight on over it, 15 cm above the asphalt beside it (Wielingenstraat 52.344544, 4.885958).
- */
-export const DECK_FLOAT_M = 0.03;
 /** A flush polygon (surfaceLift) lies as low over the land as the carriageway: its sag tolerance, the pavement's float. */
 const FLUSH_TOL = { sag: ROAD_LIFT.carriage - 0.008, float: 0.03 } as const;
 export const DRAPE_MAX_EDGE_M = 24, DRAPE_MIN_EDGE_M = 3;
@@ -214,6 +215,13 @@ export interface DeckSideFine { minEdge: number; at: (x: number, y: number) => n
 export const DECK_SIDE_MIN_EDGE_M = 0.15;
 
 /**
+ * Under the finest split, or the coarse relief's area gate, a triangle is still halved, down to DRAPE_MISS_EDGE_M, but
+ * only while it misses the surface by more than this (m): on a bend in a steep slope 3 m triangles cut the corner by 11 cm, and the red lane strip over them, one row a
+ * metre, showed the sky under its edge (Erasmusgracht 52.37512, 4.84325).
+ */
+export const DRAPE_MISS_M = 0.05, DRAPE_MISS_EDGE_M = 0.75;
+
+/**
  * Earcut triangles draped where the relief needs it: a triangle is split at its longest edge while that edge is
  * longer than `maxEdge`, or longer than `minEdge` with the surface at any edge's midpoint or the centroid more than
  * `tol` off the triangle's plane (`sagOnly`: only a surface rising over the plane counts, the land showing through;
@@ -223,7 +231,7 @@ export const DECK_SIDE_MIN_EDGE_M = 0.15;
  * left the Kinkerstraat asphalt 2.3 cm under the land at a quay mouth. A triangle under `minArea` m² splits by
  * `maxEdge` alone. Winding CCW from above, as drapeBisect.
  */
-export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: ArrayLike<number>, height: HeightFn, lift: number, maxEdge: number, tol: number, minEdge: number, floatTol = tol, minArea = 0, gateEdge = Infinity, fine?: DeckSideFine, sealCtx?: DrapeSealCtx): void {
+export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: ArrayLike<number>, height: HeightFn, lift: number, maxEdge: number, tol: number, minEdge: number, floatTol = tol, minArea = 0, gateEdge = Infinity, fine?: DeckSideFine, sealCtx?: DrapeSealCtx, missEdge = Infinity): void {
   const max2 = maxEdge * maxEdge, min2 = minEdge * minEdge, area2 = 2 * minArea, gate2 = gateEdge * gateEdge, fine2 = fine ? fine.minEdge * fine.minEdge : Infinity;
   /** deckSideFine: the triangle (its corners or the longest edge's midpoint) touches a deck's lateral blend (0 < w < 1, or a corner on and a corner off). */
   const blend = (x1: number, y1: number, x2: number, y2: number, x3: number, y3: number, mx: number, my: number): boolean => {
@@ -236,7 +244,7 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
   const nv = coords.length >> 1, zs = new Float64Array(nv), ids = new Int32Array(nv).fill(-1);
   for (let v = 0; v < nv; v++) zs[v] = height(coords[v * 2], coords[v * 2 + 1]);
   const stack: number[] = [];
-  const bad = (d: number) => d > tol || -d > floatTol;
+  const miss2 = missEdge * missEdge, off = (d: number, missed: boolean) => (missed ? Math.abs(d) > DRAPE_MISS_M : d > tol || -d > floatTol);
   // drapeSeal.ts (a `sealCtx`): the split points (x,y → z) and the leaves (12 numbers each), sealed after the build.
   const seal = !!sealCtx, splitAt = sealCtx ? sealCtx.splitAt : null, leaves: number[] = [];
   for (let t = 0; t < tris.length; t += 3) {
@@ -255,8 +263,9 @@ export function drapeAdaptive(m: MeshArrays, coords: ArrayLike<number>, tris: Ar
       const longest = Math.max(e1, e2, e3), edge = longest === e1 ? 1 : longest === e2 ? 2 : 3;
       // The longest edge's midpoint first: its height is the split vertex's if the triangle splits.
       const mx = edge === 1 ? (x1 + x2) / 2 : edge === 2 ? (x2 + x3) / 2 : (x3 + x1) / 2, my = edge === 1 ? (y1 + y2) / 2 : edge === 2 ? (y2 + y3) / 2 : (y3 + y1) / 2;
-      let mz = NaN, split = longest > max2;
-      if (!split && (longest > min2 ? (!area2 || longest > gate2 || Math.abs((x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1)) > area2) : longest > fine2 && blend(x1, y1, x2, y2, x3, y3, mx, my))) {
+      let mz = NaN, split = longest > max2, missed = false;
+      if (!split && ((longest > min2 ? (!area2 || longest > gate2 || Math.abs((x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1)) > area2) : longest > fine2 && blend(x1, y1, x2, y2, x3, y3, mx, my)) || (missed = longest > miss2))) {
+        const bad = (d: number) => off(d, missed);
         mz = height(mx, my);
         split = bad(mz - (edge === 1 ? (z1 + z2) : edge === 2 ? (z2 + z3) : (z3 + z1)) / 2)
           || (edge !== 1 && bad(height((x1 + x2) / 2, (y1 + y2) / 2) - (z1 + z2) / 2))
@@ -1054,12 +1063,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     if (rec.h >= 1) drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DECK_DRAPE_MAX_EDGE_M : DECK_DRAPE_MAX_EDGE_M, DECK_DRAPE_TOL_M, 1.5, DECK_DRAPE_TOL_M, 0, Infinity, undefined, sealCtx);
     else if (pieces) {
       const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
-      const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale, floatTol = ((low && input.drapeFloatTol) || (fine ? Math.min(tol.float, DECK_FLOAT_M) : tol.float)) * tolScale;
+      const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale, floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
       for (const piece of pieces) {
         const f = flatten(piece);
         if (f.flat.length < 6) continue;
         const step = input.dataStep?.(f.flat[0], f.flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
-        drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
+        drapeAdaptive(layer, f.flat, earcut(f.flat, f.holes), height, lift, DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far ? Infinity : DRAPE_MISS_EDGE_M);
       }
     } else {
       const tol = redPlane ? RED_CYCLE_TOL : flush ? FLUSH_TOL : DRAPE_TOL[cls], low = isLow(cls);
@@ -1067,8 +1076,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       // than a data sample: not by edge, and not by area, which on a verge strip's slivers is what the edge test misses.
       const step = input.dataStep?.(flat[0], flat[1]) ?? 0, coarse = step > DRAPE_MIN_EDGE_M;
       const sagTol = ((low && input.drapeTol) || tol.sag) * tolScale;
-      const floatTol = ((low && input.drapeFloatTol) || (fine ? Math.min(tol.float, DECK_FLOAT_M) : tol.float)) * tolScale;
-      drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx);
+      const floatTol = ((low && input.drapeFloatTol) || tol.float) * tolScale;
+      drapeAdaptive(layer, flat, tris, height, lift, far ? 2 * DRAPE_MAX_EDGE_M : DRAPE_MAX_EDGE_M, sagTol, coarse ? step : minEdgeM, far ? Infinity : floatTol, coarse ? DRAPE_MIN_AREA_STEPS * step * step : 0, coarse && input.roadStrips ? ROAD_STRIP_GATE_STEPS * step : Infinity, fine, sealCtx, far ? Infinity : DRAPE_MISS_EDGE_M);
     }
     // covers: the parts in a roof's strip on the passage floor (the drape is measured there: no coarse gates).
     for (const piece of floorPieces) {
@@ -1157,7 +1166,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       return;
     }
     const facing: 1 | -1 = lowLeft ? 1 : -1, into = lowLeft ? -1 : 1; // `into`: toward the upper side (way-left is +)
-    edgeWall(kerb, line, 0, height, KERB_TOP, KERB_FACE_BOTTOM, facing, { step: Infinity });
+    edgeWall(kerb, line, 0, height, KERB_TOP, bridge ? BRIDGE_KERB_BOTTOM : KERB_FACE_BOTTOM, facing, { step: Infinity });
     ribbon(kerb, line, into * KERB_LINE_M / 2, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
     // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
     // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the

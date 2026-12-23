@@ -751,6 +751,27 @@ type CrossTest = (x: number, y: number) => boolean;
 const DRAWN_STREET_M = 0.25;
 /** Maximum extra sink when a drawn street lies below the riding surface, keeping total sink under STREET_OVER_TOP_M (0.25 m). */
 const MAX_DEFICIT_M = 0.15;
+/** The deepest a corner of a top goes under the riding surface: over STREET_OVER_TOP_M (0.25 m) the street reads as another level. */
+const MAX_TOP_SINK_M = 0.24;
+/**
+ * Between its corners a top's triangle is a straight chord, and the street on the side of a narrow hump is a hollow under
+ * it: the corners lay under the street, the grey between them up to 20 cm over the bricks (12.5 m² on OSM7039534,
+ * 52.351181, 4.999131). The corners of such a triangle go down by what its middle stands over the street.
+ */
+function sinkUnderChords(top: MeshArrays, height: HeightFn, drawn: HeightFn): void {
+  const P = top.positions, I = top.indices, down = new Map<number, number>();
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3];
+    let over = 0;
+    for (const [u, v] of [[1 / 3, 1 / 3], [0.5, 0], [0, 0.5], [0.5, 0.5]] as const) {
+      const w = 1 - u - v, x = P[a] * w + P[b] * u + P[c] * v, y = P[a + 1] * w + P[b + 1] * u + P[c + 1] * v, street = drawn(x, y);
+      if (street === -Infinity || street < height(x, y) - DRAWN_STREET_M) continue;
+      over = Math.max(over, P[a + 2] * w + P[b + 2] * u + P[c + 2] * v - street + 0.01);
+    }
+    if (over > 0.01) for (const v of [a, b, c]) down.set(v, Math.max(down.get(v) ?? 0, over));
+  }
+  for (const [v, d] of down) P[v + 2] = Math.min(P[v + 2], Math.max(P[v + 2] - d, height(P[v], P[v + 1]) - MAX_TOP_SINK_M));
+}
 /**
  * A bridge's plain top under the surveyed streets on it. The register's outline runs on over the bank, and the top stood
  * 4 to 14 mm over the paving there (a measured deck's side strips, at the deck's own level, up to 16 cm): flat grey
@@ -797,6 +818,7 @@ export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: Heig
       n++;
     }
   }
+  if (drawn) sinkUnderChords(top, height, drawn);
   return n;
 }
 
