@@ -1,0 +1,18 @@
+{"street": "Zanddwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_03-29-47_03207", "at": [4.899291, 52.3701205], "items": [
+  [130,"shrub-wall",{"scale":0.4}],
+  [264,"shrub-wall"],
+  [274,"shrub-wall"],
+  [285,"shrub-wall",{"scale":0.8}],
+  [295,"shrub-big"],
+  [328,"pot-bamboo",{"scale":0.9}],
+  [342,"pot-bamboo",{"scale":0.9}]
+ ]},
+ {"id": "recording_2025-07-03_03-29-47_03209", "at": [4.8992178, 52.3700425], "items": [
+  [104,"shrub-tall",{"scale":1.3}]
+ ]},
+ {"id": "b_20250108_1041_Track21_Sphere_00001", "at": [4.8996141, 52.3704642], "items": [
+  [104,"shrub-big",{"scale":0.9}],
+  [283,"climber-up",{"scale":0.9}]
+ ]}
+]}

@@ -11,6 +11,10 @@
  * objects with an identical shader source and key reuses the program and draws with its own values.
  */
 
+import { SCAN_GLSL, SCAN_RELIEF } from '../look/scannedSurfaces.js';
+import { BAY_LINE_GLSL } from '../paving/bayLines.js';
+import { TURN_STEPS, MIX_STEPS } from '../paving/looks.js';
+import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { MARKING_FADE_FRAGMENT, MARKING_FADE_FRAGMENT_PARS, MARKING_FADE_VERTEX, MARKING_FADE_VERTEX_PARS, markingFadeFlag, markingFadeUniforms } from '../look/markingFade.js';
 
 /** A uniform the shader edits read. */
@@ -76,6 +80,22 @@ vec3 ownFlatTone = ownFlat;
 if (ownBlend < 1.0) gl_FragColor.rgb = mix(ownFlatTone, gl_FragColor.rgb, ownBlend);
 gl_FragColor.a = ownPresence;`;
 
+/**
+ * A surface's own look on a scanned layer (paving/looks.ts lookBytes, attribute `surfaceLook`): its colour, how much its
+ * bricks differ, and the way the pattern lies. All zero, or no attribute at all: the layer's palette colour, laid east.
+ */
+const LOOK_VERTEX_PARS = `
+attribute vec4 surfaceLook;
+varying vec4 vLook;`;
+const LOOK_VERTEX = `
+vLook = vec4(0.0);
+if (surfaceLook.r > 0.0) {
+  float lookByte = floor(surfaceLook.a * 255.0 + 0.5), lookMix = mod(lookByte, ${MIX_STEPS}.0);
+  float lookTurn = (lookByte - lookMix) * ${(Math.PI / (TURN_STEPS * MIX_STEPS)).toFixed(8)}, lookC = cos(lookTurn), lookS = sin(lookTurn);
+  vMapUv = (mapTransform * vec3(lookC * uv.x + lookS * uv.y, lookC * uv.y - lookS * uv.x, 1.0)).xy;
+  vLook = vec4(pow(surfaceLook.rgb, vec3(2.2)) * ${FLAT_GROUND_GAIN.toFixed(5)}, 0.5 + 0.34 * lookMix);
+}`;
+
 /** The overview → city blend a ground material takes (OwnGround.blendMaterial). */
 export interface GroundBlend {
   blend: Uniform<number>;
@@ -89,9 +109,10 @@ export interface GroundMarking { tone: readonly number[]; strength: number }
 /**
  * Install the ground's shader edits on a base material: the water cut (uniforms, off by default), the dissolve
  * (uniform `ownFade`, 1 by default) and, with
- * `blend`, the overview crossfade. Sets `customProgramCacheKey` to one key per kind.
+ * `blend`, the overview crossfade. With `scan`, the material's `map` is a scanned surface (look/scannedSurfaces.ts): tone
+ * and relief over the material's own colour. Sets `customProgramCacheKey` to one key per kind.
  */
-export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null, marking: GroundMarking | null = null): void {
+export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null, marking: GroundMarking | null = null, scan = false, bayLines = false): void {
   const vertex = blend?.flat === 'vertex';
   // `?markingFade=1` (look/markingFade.ts): every ground program takes the edit, so the kinds keep one program each;
   // a layer that is not a marking draws with strength 0.
@@ -122,10 +143,21 @@ export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null
       common += MARKING_FADE_FRAGMENT_PARS;
       fragment = fragment.replace('#include <color_fragment>', `#include <color_fragment>${MARKING_FADE_FRAGMENT}`);
     }
+    if (scan) {
+      common += `${SCAN_GLSL}\nvarying vec4 vLook;`;
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', `#include <common>${LOOK_VERTEX_PARS}`).replace('#include <uv_vertex>', `#include <uv_vertex>${LOOK_VERTEX}`);
+      fragment = fragment.replace('#include <map_fragment>', 'vec4 scanS = texture2D(map, vMapUv);\nif (vLook.a > 0.0) diffuseColor.rgb = vLook.rgb;\ndiffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, vLook.a > 0.0 ? vLook.a : 1.0);')
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nnormal = scanBend(normal, -vViewPosition, vMapUv, scanS, ${SCAN_RELIEF.klinker.toFixed(2)});`);
+    }
+    if (bayLines) {
+      common += '\nvarying highp vec2 vBayLine;';
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying highp vec2 vBayLine;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBayLine = uv;');
+      fragment = fragment.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n${BAY_LINE_GLSL}`);
+    }
     shader.fragmentShader = fragment.replace('#include <common>', common)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n${CUT_GLSL}\n${FADE_GLSL}`);
   };
-  const key = `ownGround-ground4-${m.type}${blend ? '-blend' : ''}`;
+  const key = `ownGround-ground4-${m.type}${blend ? '-blend' : ''}${scan ? '-scan' : ''}${bayLines ? '-bays' : ''}`;
   m.customProgramCacheKey = () => key;
 }
 

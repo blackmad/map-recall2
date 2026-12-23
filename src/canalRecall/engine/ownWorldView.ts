@@ -16,6 +16,9 @@
 // `UNIMPLEMENTED` and answers as a no-op until its step lands (overlays,
 // labels, landmarks, trees: steps 4–5, lane L5).
 
+import { pageLoadsEarly } from '../earlyLoad.js';
+import { DEFAULT_CENTRE, headingCentre, linkedStart } from './startCentre.js';
+import { frontPointsOf } from '../ownGround/shopBase.js';
 import { framePhases } from './framePhases';
 import { hitchBegin, hitchEnd, hitchRecorder, PH } from './hitchRecorder';
 import { chooseTier, retier, TIER_RECHECK_AFTER_MS, TIER_SETTINGS, type QualityTier } from '../renderGovernor';
@@ -517,7 +520,7 @@ export class OwnWorldView implements WorldViewOracles {
     console.info('[canal-recall] quality tier', tier, reasons.join(', ') || '-', probe ? `probe ${probe.frameMs} ms @${probe.fill.width}x${probe.fill.height}` : '');
     const prefs = W().CanalRecallPreferences;
     const maxPitch = prefs && Number.isFinite(prefs.MAP_MAX_PITCH) ? Math.max(60, prefs.MAP_MAX_PITCH) : 60;
-    this.cameraMap = new CameraMap(this.host, { center: [4.9041, 52.3676], zoom: 17, maxPitch });
+    this.cameraMap = new CameraMap(this.host, { center: (pageLoadsEarly() ? linkedStart(W().location?.hash) : null) ?? [...DEFAULT_CENTRE], zoom: 17, maxPitch });
     // Settled (WorldCamera.whenIdle, game-route.js _waitForMapSettle) means every loader has caught up with the view.
     // Once the cold-start hold is armed (holdRidePose), and until the loading screen goes, it owns the ground question: settle.ts's 300 m box, judged at
     // the racing pose, held 5/5 cold desktop starts to the 6 s cap with no ground cell built (R5-B2 #261).
@@ -950,6 +953,7 @@ export class OwnWorldView implements WorldViewOracles {
 
   private async loadOwnGround(): Promise<void> {
     try {
+      this._threeBuildings?.expectGround?.(true); // loadBuildings has made it by now
       const three = W().CanalRecallThree;
       if (!W().CanalRecallOwnGround) {
         await new Promise((resolve, reject) => {
@@ -980,7 +984,7 @@ export class OwnWorldView implements WorldViewOracles {
       if (s.highlight !== undefined) this._ownGround.setHighlight(s.highlight);
       if (s.destination !== undefined) this._ownGround.setDestination(s.destination);
       this.status.ownGround = true;
-    } catch (error) { this.fail('ownGround', error); this._ownGround = null; }
+    } catch (error) { this.fail('ownGround', error); this._ownGround = null; this._threeBuildings?.expectGround?.(false); }
   }
 
   /** Create the far tier once the facades and a compiled world (with far prisms) are up; feed it the far radius. */
@@ -1131,7 +1135,8 @@ export class OwnWorldView implements WorldViewOracles {
         const g = feature?.geometry;
         const ring = g?.type === 'Polygon' ? g.coordinates[0] : g?.type === 'MultiPolygon' ? g.coordinates[0]?.[0] : null;
         if (Array.isArray(anchor)) return ground.modelBase(feature.properties.retailBayModel, anchor as [number, number], LANDMARK_BASE_HALF_M, ring?.length ? [ring.reduce((a: number, p: number[]) => a + p[0], 0) / ring.length, ring.reduce((a: number, p: number[]) => a + p[1], 0) / ring.length] : undefined);
-        return ring && ring.length >= 3 ? ground.footprintBase(ring) : null;
+        // A building stands on the pavement at its own front (ownGround/shopBase.ts).
+        return ring && ring.length >= 3 ? ground.footprintBase(ring, frontPointsOf(feature?.properties)) : null;
       });
     }
     this.extras.hookGround(ground, this.stagedGroundHook);
@@ -1143,7 +1148,7 @@ export class OwnWorldView implements WorldViewOracles {
       return;
     }
     if (this.groundBasesAerialOn && this.syncGroundBasesAerial(ground, tb, aerial, centre, lap)) return;
-    if (ground.surfaceRevision === this.groundRevision) return;
+    if (ground.surfaceRevision === this.groundRevision) { this.liftArrivedRelief(ground, tb, centre); return; }
     const now = performance.now();
     if (this.groundRefreshAt && now - this.groundRefreshAt < 400) return;
     this.groundRefreshAt = now;
@@ -1155,6 +1160,23 @@ export class OwnWorldView implements WorldViewOracles {
     hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras');
     lap?.('ground update: extras bases');
   }
+
+  /**
+   * Buildings installed before their relief was here (ThreeBuildings.expectGround) are lifted as its tiles arrive, in
+   * slices, nearest first: `surfaceRevision` moves only once a whole cell is prepared, which a phone reaches late.
+   */
+  private liftArrivedRelief(ground: any, tb: any, centre: readonly [number, number]): void {
+    const tiles = ground.reliefTiles, now = performance.now();
+    const restart = tiles !== undefined && tiles !== this.reliefSeen && now - this.reliefLiftAt >= 400;
+    if (!tb || !(restart || this.reliefSlicing)) return;
+    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; }
+    const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
+    hitchBegin(); tb.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'relief');
+    this.reliefSlicing = budget.done === false;
+  }
+  private reliefSeen = 0;
+  private reliefLiftAt = 0;
+  private reliefSlicing = false;
 
   /**
    * `?groundBasesAerial` (default on): hold the re-base while aerial, then catch up in slices. True when this frame's
@@ -1600,6 +1622,17 @@ export class OwnWorldView implements WorldViewOracles {
     this.pendingAim = { worldX, worldY, loader, options };
     if (Number.isFinite(options.pitch)) this.solver.pitchSmoothed = options.pitch!;
     this.applyPendingAim();
+  }
+  /**
+   * A ride's start is known, its streets are not (game-route.js _onLocationSelected): the camera goes there now, so
+   * the ground workers build the start's cells while the streets load (groundPrefetch.ts). aimAtWorld sets the real pose
+   * afterwards. The houses still wait for it: planned this early they shared the main thread with the street graph and
+   * the ride started 1-2 s later, with its walls no sooner (load lab, 2026-12-22). Touch devices only (earlyLoad.ts).
+   */
+  headForStart(lat: unknown, lng: unknown): void {
+    const at = pageLoadsEarly() ? headingCentre(lat, lng) : null;
+    if (!at) return;
+    this.cameraMap.jumpTo({ center: at });
   }
   private applyPendingAim(): void {
     const p = this.pendingAim;

@@ -3,6 +3,8 @@
  * the room, y from the back wall (0) to the glass (D), z up from the shop floor. Everything is a function of the slot and
  * the shop's seed, so a shop looks the same on every visit and needs nothing downloaded but its trade's modules.
  */
+import { CHAIN_ROOMS } from './chainRooms.js';
+import { COL } from './common.js';
 import { dice } from './mesh.js';
 import { PLANS, type Kind, type Look } from './plans.js';
 
@@ -15,9 +17,10 @@ export type Recipe = { trade: Kind; palette: string[]; floor: Look['floor']; wal
 const LOOK_OF: Readonly<Record<string, number>> = { timberland: 0, gymshark: 0, 'captain-candy': 0 };
 
 export function recipeFor(kind: Kind, key: string, seed: number): Recipe {
-  const { looks } = PLANS[kind], roll = dice(seed), l = looks[LOOK_OF[key] ?? Math.floor(roll() * looks.length)], palette = [...l.palette];
+  const { looks } = PLANS[kind], roll = dice(seed), own = CHAIN_ROOMS[key], look = LOOK_OF[key] ?? own?.look, any = roll(), l = looks[look !== undefined && look < looks.length ? look : Math.floor(any * looks.length)], palette = [...l.palette];
+  if (own) for (const [i, c] of [[COL.wall, own.wall], [COL.fixture, own.fixture], [COL.accent, own.accent], [COL.accent2, own.accent2]] as const) if (c) palette[i] = c;
   // The goods' colours take another order per shop: the same boot, another coat on every shelf.
-  if (!(key in LOOK_OF)) { const g = palette.slice(6, 14), by = Math.floor(roll() * 8); for (let i = 0; i < 8; i++) palette[6 + i] = g[(i + by) % 8]; }
+  if (!(key in LOOK_OF) && !own?.kind) { const g = palette.slice(6, 14), by = Math.floor(roll() * 8); for (let i = 0; i < 8; i++) palette[6 + i] = g[(i + by) % 8]; }
   return { trade: kind, palette, floor: l.floor, wall: l.wall };
 }
 

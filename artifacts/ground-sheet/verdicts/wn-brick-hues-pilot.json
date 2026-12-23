@@ -1,0 +1,18 @@
+{
+ "pair": "wn-brick-hues-pilot",
+ "sheet": "/tmp/blind9-key",
+ "n": 3,
+ "outcome": "tie",
+ "why": "tie",
+ "reason": "the two grounds are nearly indistinguishable, both with a grey-brown brick road and a redder parking strip as in the photo, but the road is warmer and pinker than the photo's greyer brick",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "3664fed0524c4699b32cc5206915b7e02891caf7",
+   "after": "c4a482ede52fda0fb887f5965ba89c1a8209456d"
+  }
+ ],
+ "answer": "/tmp/blind9-key/answer.txt"
+}

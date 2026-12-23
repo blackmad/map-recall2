@@ -1,0 +1,18 @@
+{
+ "pair": "wn-cobbles-ijburg",
+ "sheet": "/tmp/blind10-key",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the light blue-grey block-paved road in running rows matches the photo's pale grey setts, unlike 2's brown herringbone, but the photo's parking strips are dark grey-brown rather than red brick",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "ab18715e8d6283d7e7e28e23405d794d4aaaf735",
+   "after": "00cea08b4abe55b7a1ff90e5aa17e3c5fcfc3b99"
+  }
+ ],
+ "answer": "/tmp/blind10-key/answer.txt"
+}

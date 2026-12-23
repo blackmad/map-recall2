@@ -1,0 +1,311 @@
+{
+ "schemaVersion": 1,
+ "id": "prinseneiland-workshops",
+ "pand": "0363100012177043",
+ "brief": "scripts/landmarks/prinseneiland-workshops-brief.md",
+ "signature": [
+  "barrel",
+  "orange-boards",
+  "workshop-doors",
+  "roller-door"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 17.3,
+   "centre": [
+    4.88635,
+    52.3853885
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00735",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w02-185",
+   "bearing": 185,
+   "lengthM": 16.7,
+   "centre": [
+    4.886365,
+    52.385286
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00218",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w03-185",
+   "bearing": 185,
+   "lengthM": 16.5,
+   "centre": [
+    4.8863935,
+    52.385239
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00218",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-5",
+   "bearing": 5,
+   "lengthM": 16.4,
+   "centre": [
+    4.886398,
+    52.385284
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00226",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-95",
+   "bearing": 95,
+   "lengthM": 5.9,
+   "centre": [
+    4.8864905,
+    52.3853065
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00224",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "barrel",
+     "kind": "other",
+     "where": "the dark blue board-and-batten hall under its barrel roof, set back over the ground floor",
+     "approxSizeM": [
+      5.2,
+      3.9
+     ],
+     "plan": "modelled",
+     "how": "arched profile with a roof skin and battens",
+     "seenIn": "recording_2025-06-17_11-17-15_00224"
+    },
+    {
+     "id": "hall-window",
+     "kind": "other",
+     "where": "the wood-framed window of four lights in the hall",
+     "approxSizeM": [
+      3.2,
+      1.7
+     ],
+     "plan": "modelled",
+     "how": "framed panes with a transom",
+     "seenIn": "recording_2025-06-17_11-17-15_00224"
+    },
+    {
+     "id": "workshop-doors",
+     "kind": "other",
+     "where": "four wood-framed workshop doors under four lights in the brown lapped timber front",
+     "approxSizeM": [
+      3.3,
+      3.0
+     ],
+     "plan": "modelled",
+     "how": "framed panels and panes",
+     "seenIn": "recording_2025-06-17_11-17-15_00224"
+    },
+    {
+     "id": "green-canopy",
+     "kind": "other",
+     "where": "the planted canopy between the floors",
+     "approxSizeM": [
+      5.9,
+      0.3
+     ],
+     "plan": "simplified",
+     "how": "a flat planted strip; the plants are not drawn",
+     "seenIn": "recording_2025-06-17_11-17-15_00224"
+    }
+   ]
+  },
+  {
+   "tag": "w06-274",
+   "bearing": 274,
+   "lengthM": 5.8,
+   "centre": [
+    4.8862455,
+    52.3853178
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001973_pano_0000_000236",
+   "capturedAt": "2021-01-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "landing",
+     "kind": "other",
+     "where": "the landing with its rail at the water end; the stair beside it",
+     "approxSizeM": [
+      5.5,
+      1.0
+     ],
+     "plan": "simplified",
+     "how": "slab and rail; the stair is not drawn",
+     "seenIn": "TMX7316010203-001973_pano_0000_000236"
+    }
+   ]
+  },
+  {
+   "tag": "w07-275",
+   "bearing": 275,
+   "lengthM": 5.5,
+   "centre": [
+    4.88622,
+    52.3853695
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001973_pano_0000_000237",
+   "capturedAt": "2021-01-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "cream-gable",
+     "kind": "other",
+     "where": "the cream rendered gable with two small windows",
+     "approxSizeM": [
+      5.5,
+      4.6
+     ],
+     "plan": "modelled",
+     "how": "gable profile with two framed windows",
+     "seenIn": "TMX7316010203-001973_pano_0000_000237"
+    }
+   ]
+  },
+  {
+   "tag": "w08-95",
+   "bearing": 95,
+   "lengthM": 5.5,
+   "centre": [
+    4.886474,
+    52.3853585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_11-17-15_00224",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-gable",
+     "kind": "other",
+     "where": "the low brick gable with a flat block on its point",
+     "approxSizeM": [
+      5.5,
+      4.9
+     ],
+     "plan": "modelled",
+     "how": "parapet profile with a coping",
+     "seenIn": "recording_2025-06-17_11-17-15_00224"
+    },
+    {
+     "id": "relief-stone",
+     "kind": "relief",
+     "where": "the pale relief stone over the door",
+     "approxSizeM": [
+      1.15,
+      0.42
+     ],
+     "plan": "simplified",
+     "how": "a plain pale stone; the carving is too small to read",
+     "seenIn": "recording_2025-06-17_11-17-15_00224"
+    },
+    {
+     "id": "roller-door",
+     "kind": "other",
+     "where": "the wide dark green panelled door",
+     "approxSizeM": [
+      3.4,
+      3.05
+     ],
+     "plan": "modelled",
+     "how": "framed panel with four rails",
+     "seenIn": "recording_2025-06-17_11-17-15_00224"
+    }
+   ]
+  },
+  {
+   "tag": "w09-274",
+   "bearing": 274,
+   "lengthM": 5,
+   "centre": [
+    4.8862755,
+    52.3852675
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001973_pano_0000_000235",
+   "capturedAt": "2021-01-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "glazed-gable",
+     "kind": "other",
+     "where": "the glazed gable of the orange house to the water",
+     "approxSizeM": [
+      4.6,
+      4.2
+     ],
+     "plan": "simplified",
+     "how": "two rows of framed panes under the gable; the round-headed bars are not drawn",
+     "seenIn": "TMX7316010203-001973_pano_0000_000235"
+    }
+   ]
+  },
+  {
+   "tag": "w10-94",
+   "bearing": 94,
+   "lengthM": 5,
+   "centre": [
+    4.886516,
+    52.3852555
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002856_pano_0001_000037",
+   "capturedAt": "2022-12-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "orange-boards",
+     "kind": "other",
+     "where": "the orange-brown lapped boards of the 2006 house, front and south side",
+     "approxSizeM": [
+      5,
+      4.5
+     ],
+     "plan": "modelled",
+     "how": "clapboards at 0.3 m",
+     "seenIn": "TMX7316010203-002856_pano_0001_000037"
+    },
+    {
+     "id": "orange-verge",
+     "kind": "other",
+     "where": "the broad grey sheet verge of the low gable",
+     "approxSizeM": [
+      5.2,
+      0.4
+     ],
+     "plan": "modelled",
+     "how": "sheet profile over the front",
+     "seenIn": "TMX7316010203-002856_pano_0001_000037"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

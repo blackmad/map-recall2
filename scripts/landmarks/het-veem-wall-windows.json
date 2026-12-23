@@ -1,0 +1,11 @@
+{"walls": [
+  {"at": [4.886877, 52.390538], "bearing": 11.7, "width": 5, "photo": "TMX7316010203-001584_pano_0000_003324", "date": "2020-01-22", "frame": "dark",
+   "note": "The stair bay beside the turret on the Van Diemenkade. In the photo it bows out up to 9 m; here a brick band standing 16 cm out round its wide window. The window over 14 m stands above the model's eaves.",
+   "rows": [
+    {"kind": "door", "sill": 0, "h": 2.3, "w": 1.3, "n": 1, "from": 0.62, "to": 0.82},
+    {"sill": 0.75, "h": 1.9, "w": 0.35, "n": 1, "from": 0.36, "to": 0.56},
+    {"sill": 4.6, "h": 3.5, "w": 0.35, "n": 1, "from": 0.18, "to": 0.38},
+    {"sill": 4.6, "h": 3.5, "w": 1.15, "n": 1, "surround": {"w": 0.42, "c": "gold"}, "from": 0.46, "to": 0.66},
+    {"sill": 10.5, "h": 1.5, "w": 0.95, "n": 1, "from": 0.52, "to": 0.72}
+   ]}
+]}

@@ -1,0 +1,18 @@
+{
+ "pair": "wn-paving-belt",
+ "sheet": "/tmp/blind-key",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the pavement in 2 is brown-grey brick like the road, set off by a pale kerb band as in the photo; in 1 it is pale grey tile",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "40e18a356c78e94137359d2ad90bf7656b7387af",
+   "after": "c883ff407bc2614c9f247726c627669d845f0dab"
+  }
+ ],
+ "answer": "/tmp/blind-key/answer.txt"
+}

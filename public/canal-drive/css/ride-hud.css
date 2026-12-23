@@ -1,4 +1,5 @@
 /*
+ * The sign and the buttons are in ui.css.
  * The riding screen (overlay/RideHud.tsx): the sign of the street you are on, top left, and one paper card with where
  * you are going, top right (under the sign on a phone). Type: Barlow Condensed for names, system sans for sentences,
  * monospace for the distance, which ticks.
@@ -13,33 +14,17 @@
 .ride-hud.compact { padding: calc(12px + env(safe-area-inset-top, 0px)) 12px 12px; }
 .ride-hud.stacked { flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 8px; }
 
-.street-sign {
-  position: relative; display: inline-flex; flex-direction: column; max-width: 100%;
-  padding: 9px 16px 8px; border-radius: 6px;
-  background: linear-gradient(180deg, var(--enamel-bright), var(--enamel));
-  color: var(--enamel-ink); font-family: var(--font-plaque);
-  box-shadow: 0 2px 8px rgba(31, 28, 23, .28);
-}
-.street-sign::before { content: ''; position: absolute; inset: 3px; border: 1.5px solid rgba(255, 255, 255, .92); border-radius: 4px; pointer-events: none; }
-.street-sign-name { font-weight: 700; font-size: 28px; line-height: 1.05; letter-spacing: .01em; overflow-wrap: break-word; }
-.street-sign-sub { font-weight: 500; font-size: 16px; line-height: 1.15; opacity: .9; }
-.street-sign.medium { padding: 8px 13px 7px; }
-.street-sign.medium .street-sign-name { font-size: 22px; }
-.street-sign.medium .street-sign-sub { font-size: 15px; }
-.street-sign.blank { background: var(--day-paper-raised); color: var(--day-ink-muted); }
-.street-sign.blank::before { border-color: var(--day-line-strong); }
-.compact .street-sign-name { font-size: 24px; }
-.compact .street-sign.medium .street-sign-name { font-size: 20px; }
-
 .ride-here { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; max-width: 380px; }
 .ride-here-sign { max-width: 100%; }
 .ride-here-sign.reveal { animation: ride-sign-up .45s cubic-bezier(.2, 1.3, .4, 1) both; }
 @keyframes ride-sign-up { from { transform: scale(.9) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
 .ride-notes { padding: 7px 12px; border-radius: 10px; background: var(--day-paper-raised); box-shadow: 0 2px 8px rgba(31, 28, 23, .2); }
 .ride-notes p { margin: 0; }
+.ride-here-lead { margin: 0 0 -2px; padding: 5px 10px; border-radius: 6px; background: var(--day-paper-raised); box-shadow: 0 2px 8px rgba(31, 28, 23, .2); }
+.stacked .ride-here-lead + .ride-here-sign { margin-right: auto; }
 
 .ride-goal {
-  flex: none; box-sizing: border-box; width: 320px; padding: 12px 14px 14px; border-radius: 10px;
+  flex: none; box-sizing: border-box; width: 320px; margin-left: auto; padding: 12px 14px 14px; border-radius: 10px;
   background: var(--day-paper-raised); box-shadow: 0 2px 8px rgba(31, 28, 23, .2);
 }
 .ride-goal-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 7px; min-height: 20px; }
@@ -54,10 +39,9 @@
 }
 .ride-goal-help:hover { background: var(--day-fill-hover); }
 .ride-goal-help:focus-visible { outline: 2px solid var(--day-accent-ink); outline-offset: 2px; }
-.ride-goal-help kbd { padding: 3px 6px; border-radius: 4px; background: var(--day-fill-hover); font: 700 12px/1 "JetBrains Mono", Menlo, Consolas, monospace; color: var(--day-ink-muted); }
 .compact .ride-goal { width: 280px; padding: 10px 12px 12px; }
 /* A phone: label, sign and distance on one line where they fit, so the card costs the road as little as it can. */
-.stacked .ride-goal { width: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 12px; }
+.stacked .ride-goal { width: auto; margin-left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 12px; }
 .stacked .ride-goal-top { display: contents; }
 .stacked .ride-goal > .street-sign { order: 1; }
 .stacked .ride-goal-distance { order: 2; margin-left: auto; }

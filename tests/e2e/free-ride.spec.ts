@@ -13,7 +13,6 @@ type FreeRideGame = {
   viewport: { width: number };
   canvas: HTMLCanvasElement;
   _landmarkNotice: { id: string; name: string } | null;
-  _landmarkCloseBounds: { x: number; y: number; w: number; h: number } | null;
   _freeRideNearby?: Array<{ key: string; name: string }>;
   _freeRideMarkers?: Array<{ key: string; box: { x: number; y: number; w: number; h: number } }>;
 };
@@ -37,8 +36,8 @@ async function pagePoint(page: Page, which: 'marker' | 'close'): Promise<{ x: nu
     const rect = g.canvas.getBoundingClientRect();
     const scale = rect.width / g.viewport.width;
     if (target === 'close') {
-      const b = g._landmarkCloseBounds;
-      return b ? { x: rect.left + (b.x + b.w / 2) * scale, y: rect.top + (b.y + b.h / 2) * scale } : null;
+      const b = document.querySelector('#notice-card .notice-close')?.getBoundingClientRect();
+      return b ? { x: b.left + b.width / 2, y: b.top + b.height / 2 } : null;
     }
     const marker = g._freeRideMarkers?.[0];
     if (!marker) return null;

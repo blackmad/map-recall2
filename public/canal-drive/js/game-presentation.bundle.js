@@ -412,8 +412,8 @@
     "stamps.new": "New stamp",
     "stamps.stamped": "Stamped",
     "stamps.notYet": "Not yet",
-    "stamps.cardLabel": "NEW PASSPORT STAMP",
-    "stamps.cardLabelAgain": "PASSPORT STAMP",
+    "stamps.cardLabel": "New passport stamp",
+    "stamps.cardLabelAgain": "Passport stamp",
     "stamps.more": "+{count} more",
     "stamps.held.one": "{count} stamp in the passport",
     "stamps.held.other": "{count} stamps in the passport",
@@ -472,14 +472,14 @@
     "hud.rideToDue": "Ride to a street you have met",
     "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
-    "hud.lap": "LAP {current} / {total}",
-    "hud.complete": "{percent}% COMPLETE",
+    "hud.lap": "Lap {current} / {total}",
+    "hud.complete": "{percent}% complete",
     "hud.ordinal.one": "{position}st",
     "hud.ordinal.two": "{position}nd",
     "hud.ordinal.three": "{position}rd",
     "hud.ordinal.other": "{position}th",
-    "hud.recall": "RECALL",
-    "hud.street": "STREET",
+    "hud.recall": "Recall",
+    "hud.street": "Street",
     // --- Quiz card ------------------------------------------------------------
     "card.noIdea": "No idea",
     "card.submit": "Check",
@@ -902,14 +902,14 @@
     "ride.linkCopied": "Link copied",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} of {total} buurt stamps",
-    "ride.arrival.placeNew": "FIRST VISIT",
-    "ride.arrival.placeAgain": "VISITED AGAIN",
+    "ride.arrival.placeNew": "First visit",
+    "ride.arrival.placeAgain": "Visited again",
     "ride.arrival.placeTally": "{earned} of {total} places",
-    "ride.arrival.tourDone": "TOUR COMPLETE",
-    "ride.arrival.tourAgain": "TOUR AGAIN",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} OF {count}",
-    "ride.arrival.run": "RUN",
-    "ride.arrival.cityKnowledge": "CITY KNOWLEDGE",
+    "ride.arrival.tourDone": "Tour complete",
+    "ride.arrival.tourAgain": "Tour again",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} of {count}",
+    "ride.arrival.run": "Run",
+    "ride.arrival.cityKnowledge": "City knowledge",
     "ride.arrival.firstTime": "+{bits} first-time",
     "ride.endRun": "End run",
     "ride.endRunShort": "End run",
@@ -931,9 +931,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} points",
     "run.chain": "chain +{percent} %",
-    "run.complete": "RUN COMPLETE",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAST {shown} OF {count}",
+    "run.complete": "Run complete",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Last {shown} of {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " from {name}",
     "run.storyTo": " to {name}",
@@ -995,49 +995,66 @@
     "finish.streakFirst": "First new place today",
     "finish.streakDays": "{count}-day place streak",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOLD RIBBON",
-    "ribbon.silver": "SILVER RIBBON",
-    "ribbon.bronze": "BRONZE RIBBON",
-    "ribbon.none": "ROUTE COMPLETE",
+    "ribbon.gold": "Gold ribbon",
+    "ribbon.silver": "Silver ribbon",
+    "ribbon.bronze": "Bronze ribbon",
+    "ribbon.none": "Route complete",
     "ribbon.axis.recall": "Recall",
     "ribbon.axis.aids": "Unaided",
     "ribbon.axis.efficiency": "Efficiency",
-    "ride.arrival.header": "ARRIVED",
+    "ride.arrival.header": "Arrived",
     "ride.personalBest.new": "\u2605  New personal best",
     "ride.personalBest.old": "Personal best  {time}",
-    "ride.arrival.neighborhoodWiki": "NEIGHBOURHOOD  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUSED",
+    "ride.arrival.neighborhoodWiki": "Neighbourhood  \xB7  Wikipedia",
+    "ride.paused": "Paused",
+    "ferry.docked": "Docked",
+    "ferry.boatFrom": "Canal boat from {name}",
+    "ferry.ferryFrom": "Ferry from {name}",
+    "ferry.pier": "the pier",
+    "ferry.boatDock": "dock",
+    "ferry.otherSide": "the other side",
+    "ferry.steerIn": "{name}, {metres} m: steer in to get back on your bike",
+    "ferry.anyDock": "Steer to any canal dock or ferry pier to get back on your bike",
+    "ferry.dockAt": "Dock at {name} or any ferry pier",
+    "ferry.boat": "Boat",
+    "ferry.bike": "Bike",
+    "ride.recenter": "Re-center",
+    "ride.you": "You",
+    "ride.tapToStart": "Tap to start riding",
+    "ride.keyToStart": "Press any key to start",
+    "ride.startTag": "Start",
     "ride.resume": "Resume",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} of {attempts} named",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  settings   \xB7   M  map   \xB7   O  north   \xB7   T  labels   \xB7   P  pause",
-    "hud.destination": "DESTINATION",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  SOURCE",
-    "card.more": "MORE \u203A",
-    "postcard.stamp": "PASSPORT STAMP",
-    "postcard.enteringNeighborhood": "ENTERING NEIGHBOURHOOD",
-    "postcard.entering": "ENTERING {kind}",
+    "hud.destination": "Destination",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Source",
+    "card.more": "Read more",
+    "card.notTranslated": "{lang}, not translated yet",
+    "postcard.stamp": "Passport stamp",
+    "postcard.enteringNeighborhood": "Entering neighbourhood",
+    "postcard.entering": "Entering {kind}",
     "postcard.photo": "Photo: {area} \xB7 {city}",
-    "kind.landmark": "LANDMARK",
-    "kind.museum": "MUSEUM",
-    "kind.library": "LIBRARY",
-    "kind.university": "UNIVERSITY",
-    "kind.cinema": "CINEMA",
-    "kind.musicVenue": "MUSIC VENUE",
-    "kind.bridge": "BRIDGE",
-    "kind.church": "CHURCH",
+    "kind.landmark": "Landmark",
+    "kind.museum": "Museum",
+    "kind.library": "Library",
+    "kind.university": "University",
+    "kind.cinema": "Cinema",
+    "kind.musicVenue": "Music venue",
+    "kind.bridge": "Bridge",
+    "kind.church": "Church",
     // One word per thing (design rethink 2026-12-17): neighbourhood in English, buurt in Dutch, never suburb.
     // OSM's area kinds all read as a neighbourhood except a stadsdeel (suburb), which is a district.
-    "kind.neighborhood": "NEIGHBOURHOOD",
-    "kind.neighbourhood": "NEIGHBOURHOOD",
-    "kind.quarter": "NEIGHBOURHOOD",
-    "kind.cityBlock": "NEIGHBOURHOOD",
-    "kind.locality": "NEIGHBOURHOOD",
-    "kind.suburb": "DISTRICT",
+    "kind.neighborhood": "Neighbourhood",
+    "kind.neighbourhood": "Neighbourhood",
+    "kind.quarter": "Neighbourhood",
+    "kind.cityBlock": "Neighbourhood",
+    "kind.locality": "Neighbourhood",
+    "kind.suburb": "District",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
-    "arrival.signsEarned": "SIGNS YOU EARNED",
-    "arrival.streetsMet": "STREETS YOU MET",
+    "arrival.signsEarned": "Signs you earned",
+    "arrival.streetsMet": "Streets you met",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
@@ -1088,9 +1105,9 @@
     "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
     "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
     "delivery.door.sign": "On your sign wall",
-    "delivery.shift.header": "BASKET EMPTY",
+    "delivery.shift.header": "Basket empty",
     "delivery.shift.place": "Every bag delivered",
-    "delivery.shift.kicker": "YOUR SHIFT",
+    "delivery.shift.kicker": "Your shift",
     "delivery.shift.story": "From the stand on {stand} to {streets}.",
     "delivery.shift.numbers": "{doors} doors  \xB7  {km} km",
     "delivery.noSigns": "Find a street without the needle and its sign goes up here.",
@@ -1279,8 +1296,8 @@
     "stamps.new": "Nieuwe stempel",
     "stamps.stamped": "Gestempeld",
     "stamps.notYet": "Nog niet",
-    "stamps.cardLabel": "NIEUWE PASPOORTSTEMPEL",
-    "stamps.cardLabelAgain": "PASPOORTSTEMPEL",
+    "stamps.cardLabel": "Nieuwe paspoortstempel",
+    "stamps.cardLabelAgain": "Paspoortstempel",
     "stamps.more": "+{count} meer",
     "stamps.held.one": "{count} stempel in het paspoort",
     "stamps.held.other": "{count} stempels in het paspoort",
@@ -1339,14 +1356,14 @@
     "hud.rideToDue": "Rijd naar een straat die je al kent",
     "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
-    "hud.lap": "RONDE {current} / {total}",
-    "hud.complete": "{percent}% VOLTOOID",
+    "hud.lap": "Ronde {current} / {total}",
+    "hud.complete": "{percent}% voltooid",
     "hud.ordinal.one": "{position}e",
     "hud.ordinal.two": "{position}e",
     "hud.ordinal.three": "{position}e",
     "hud.ordinal.other": "{position}e",
-    "hud.recall": "NOEM",
-    "hud.street": "STRAAT",
+    "hud.recall": "Noem",
+    "hud.street": "Straat",
     // --- Vraagkaart -----------------------------------------------------------
     "card.noIdea": "Geen idee",
     "card.submit": "Controleer",
@@ -1769,14 +1786,14 @@
     "ride.linkCopied": "Link gekopieerd",
     // --- Arrival and run cards (#283) ---
     "stamps.heldOf": "{count} van {total} buurtstempels",
-    "ride.arrival.placeNew": "EERSTE BEZOEK",
-    "ride.arrival.placeAgain": "WEER BEZOCHT",
+    "ride.arrival.placeNew": "Eerste bezoek",
+    "ride.arrival.placeAgain": "Weer bezocht",
     "ride.arrival.placeTally": "{earned} van {total} plekken",
-    "ride.arrival.tourDone": "TOCHT VOLTOOID",
-    "ride.arrival.tourAgain": "TOCHT OPNIEUW",
-    "ride.arrival.tourStop": "{title}  \xB7  STOP {stop} VAN {count}",
-    "ride.arrival.run": "REEKS",
-    "ride.arrival.cityKnowledge": "KENNIS VAN DE STAD",
+    "ride.arrival.tourDone": "Tocht voltooid",
+    "ride.arrival.tourAgain": "Tocht opnieuw",
+    "ride.arrival.tourStop": "{title}  \xB7  Stop {stop} van {count}",
+    "ride.arrival.run": "Reeks",
+    "ride.arrival.cityKnowledge": "Kennis van de stad",
     "ride.arrival.firstTime": "+{bits} voor het eerst",
     "ride.endRun": "Reeks be\xEBindigen",
     "ride.endRunShort": "Stop reeks",
@@ -1798,9 +1815,9 @@
     "count.stops.other": "{count} stops",
     "count.points": "{points} punten",
     "run.chain": "keten +{percent} %",
-    "run.complete": "REEKS VOLTOOID",
-    "run.stops": "STOPS",
-    "run.stopsLast": "STOPS  \xB7  LAATSTE {shown} VAN {count}",
+    "run.complete": "Reeks voltooid",
+    "run.stops": "Stops",
+    "run.stopsLast": "Stops  \xB7  Laatste {shown} van {count}",
     "run.story": "{count} {stops}{from}{to}{names}.",
     "run.storyFrom": " van {name}",
     "run.storyTo": " naar {name}",
@@ -1862,47 +1879,64 @@
     "finish.streakFirst": "Eerste nieuwe plek vandaag",
     "finish.streakDays": "{count} dagen op rij nieuwe plekken",
     // --- Arrival ribbon, pause card, pins and cards (#290) ---------------------
-    "ribbon.gold": "GOUDEN LINT",
-    "ribbon.silver": "ZILVEREN LINT",
-    "ribbon.bronze": "BRONZEN LINT",
-    "ribbon.none": "ROUTE VOLTOOID",
+    "ribbon.gold": "Gouden lint",
+    "ribbon.silver": "Zilveren lint",
+    "ribbon.bronze": "Bronzen lint",
+    "ribbon.none": "Route voltooid",
     "ribbon.axis.recall": "Herinnering",
     "ribbon.axis.aids": "Zonder hulp",
     "ribbon.axis.efficiency": "Effici\xEBntie",
-    "ride.arrival.header": "AANGEKOMEN",
+    "ride.arrival.header": "Aangekomen",
     "ride.personalBest.new": "\u2605  Nieuw persoonlijk record",
     "ride.personalBest.old": "Persoonlijk record  {time}",
-    "ride.arrival.neighborhoodWiki": "BUURT  \xB7  W  WIKIPEDIA",
-    "ride.paused": "PAUZE",
+    "ride.arrival.neighborhoodWiki": "Buurt  \xB7  Wikipedia",
+    "ride.paused": "Pauze",
+    "ferry.docked": "Aangemeerd",
+    "ferry.boatFrom": "Grachtenboot vanaf {name}",
+    "ferry.ferryFrom": "Pont vanaf {name}",
+    "ferry.pier": "de steiger",
+    "ferry.boatDock": "aanlegplaats",
+    "ferry.otherSide": "de overkant",
+    "ferry.steerIn": "{name}, {metres} m: stuur ernaartoe en je fietst weer",
+    "ferry.anyDock": "Vaar naar een aanlegplaats of pontsteiger om weer te fietsen",
+    "ferry.dockAt": "Meer aan bij {name} of een andere pontsteiger",
+    "ferry.boat": "Boot",
+    "ferry.bike": "Fiets",
+    "ride.recenter": "Centreer",
+    "ride.you": "Jij",
+    "ride.tapToStart": "Tik om te gaan fietsen",
+    "ride.keyToStart": "Druk op een toets om te beginnen",
+    "ride.startTag": "Begin",
     "ride.resume": "Hervatten",
     "ride.pauseSummary": "{time}  \xB7  {km} km  \xB7  {correct} van {attempts} benoemd",
     "ride.pauseStats": "{time}  \xB7  {km} km",
     "ride.controlsHint": "?  help   \xB7   G  instellingen   \xB7   M  kaart   \xB7   O  noord   \xB7   T  labels   \xB7   P  pauze",
-    "hud.destination": "BESTEMMING",
-    "card.wikipedia": "W  WIKIPEDIA",
-    "card.source": "W  BRON",
-    "card.more": "MEER \u203A",
-    "postcard.stamp": "PASPOORTSTEMPEL",
-    "postcard.enteringNeighborhood": "JE BETREEDT DE BUURT",
-    "postcard.entering": "JE BETREEDT: {kind}",
+    "hud.destination": "Bestemming",
+    "card.wikipedia": "W  Wikipedia",
+    "card.source": "W  Bron",
+    "card.more": "Lees meer",
+    "card.notTranslated": "{lang}, nog niet vertaald",
+    "postcard.stamp": "Paspoortstempel",
+    "postcard.enteringNeighborhood": "Je betreedt de buurt",
+    "postcard.entering": "Je betreedt: {kind}",
     "postcard.photo": "Foto: {area} \xB7 {city}",
-    "kind.landmark": "BEZIENSWAARDIGHEID",
-    "kind.museum": "MUSEUM",
-    "kind.library": "BIBLIOTHEEK",
-    "kind.university": "UNIVERSITEIT",
-    "kind.cinema": "BIOSCOOP",
-    "kind.musicVenue": "MUZIEKPODIUM",
-    "kind.bridge": "BRUG",
-    "kind.church": "KERK",
-    "kind.neighborhood": "BUURT",
-    "kind.neighbourhood": "BUURT",
-    "kind.quarter": "BUURT",
-    "kind.cityBlock": "BUURT",
-    "kind.locality": "BUURT",
-    "kind.suburb": "STADSDEEL",
+    "kind.landmark": "Bezienswaardigheid",
+    "kind.museum": "Museum",
+    "kind.library": "Bibliotheek",
+    "kind.university": "Universiteit",
+    "kind.cinema": "Bioscoop",
+    "kind.musicVenue": "Muziekpodium",
+    "kind.bridge": "Brug",
+    "kind.church": "Kerk",
+    "kind.neighborhood": "Buurt",
+    "kind.neighbourhood": "Buurt",
+    "kind.quarter": "Buurt",
+    "kind.cityBlock": "Buurt",
+    "kind.locality": "Buurt",
+    "kind.suburb": "Stadsdeel",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
-    "arrival.signsEarned": "VERDIENDE BORDJES",
-    "arrival.streetsMet": "NIEUWE STRATEN",
+    "arrival.signsEarned": "Verdiende bordjes",
+    "arrival.streetsMet": "Nieuwe straten",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
@@ -1953,9 +1987,9 @@
     "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
     "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
     "delivery.door.sign": "Aan je bordenmuur",
-    "delivery.shift.header": "MAND LEEG",
+    "delivery.shift.header": "Mand leeg",
     "delivery.shift.place": "Alle zakken bezorgd",
-    "delivery.shift.kicker": "JE RONDE",
+    "delivery.shift.kicker": "Je ronde",
     "delivery.shift.story": "Van de kraam op de {stand} naar {streets}.",
     "delivery.shift.numbers": "{doors} deuren  \xB7  {km} kilometer",
     "delivery.noSigns": "Vind een straat zonder de naald en het bordje komt hier.",
@@ -3629,7 +3663,7 @@
     // (user 2026-10-14, Houtmankade). Brick-brown, less saturated; herringbone in mixed tones (ownGround/streetTextures.ts).
     klinker: { base: [122, 90, 80], joint: "#4b3d38" },
     pavement: { base: [174, 162, 152], joint: "#7f756b" },
-    kerb: "#cfcac0",
+    kerb: "#b3b1aa",
     paint: "#f2f0ea",
     rail: "#6c6e72",
     bollard: "#5a2a26"
@@ -8855,26 +8889,6 @@
     if (hover) ctx.fillRect(captionX, at.top + 21, captionW, 1);
     return { bounds, endX: captionX + captionW };
   }
-  var KEYCAP_CAPTION_FONT = "12px system-ui, sans-serif";
-  var keycapKeyFont = (fontMono) => `700 11px ${fontMono}`;
-  function keycapActionWidth(measure, action, fontMono) {
-    return measure(action.key, keycapKeyFont(fontMono)) + 14 + GAP + measure(action.caption, KEYCAP_CAPTION_FONT);
-  }
-  function wrapKeycapRows(widths, maxW, gap) {
-    const rows = [];
-    let used = 0;
-    widths.forEach((width, index2) => {
-      const row = rows[rows.length - 1];
-      if (row && used + gap + width <= maxW) {
-        row.push(index2);
-        used += gap + width;
-      } else {
-        rows.push([index2]);
-        used = width;
-      }
-    });
-    return rows;
-  }
 
   // src/canalRecall/game/chainedRunRuntime.ts
   var RUN_TOUCH_MS = 15e3;
@@ -9162,19 +9176,19 @@
       ctx.font = "13px system-ui, sans-serif";
       const story = wrapText(ctx, runStory(run), innerW, 2);
       const ROW = 30;
-      const MARGIN = 16;
-      const bottomReserve = compact ? 76 : MARGIN;
+      const MARGIN2 = 16;
+      const bottomReserve = compact ? 76 : MARGIN2;
       const BUTTON_H = 44;
       const canShare = !!this._shareUrl;
       const actionsH = compact ? BUTTON_H * (canShare ? 3 : 2) + 8 * (canShare ? 2 : 1) : 34;
       const fixedH = 30 + 74 + story.length * 18 + 16 + 24 + 64 + 24 + actionsH + 26;
-      const room = H - MARGIN - bottomReserve;
+      const room = H - MARGIN2 - bottomReserve;
       const listRows = Math.max(1, Math.min(run.stops.length, Math.floor((room - fixedH) / ROW)));
       const hidden = run.stopCount - listRows;
       const shown = run.stops.slice(-listRows);
       const cardH = fixedH + listRows * ROW;
       const scale = Math.min(1, room / cardH);
-      const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(Math.round((H - cardH) / 2), H - cardH - bottomReserve));
+      const cardY = scale < 1 ? MARGIN2 : Math.max(MARGIN2, Math.min(Math.round((H - cardH) / 2), H - cardH - bottomReserve));
       ctx.save();
       if (scale < 1) {
         ctx.translate(cx, cardY);
@@ -10656,7 +10670,7 @@
   }
 
   // src/canalRecall/retailChains.gen.ts
-  var RETAIL_CHAINS_GEN = { "primera": { "name": "Primera", "word": "Primera", "wikidata": "Q2176149", "names": ["Primera"], "template": "tobacco", "fascia": "#1e3c96", "letters": "#ffffff", "pois": 31 }, "new-york-pizza": { "name": "New York Pizza", "word": "New York Pizza", "wikidata": "Q2639128", "names": ["New York Pizza"], "template": "fastFood", "fascia": "#1c2533", "letters": "#ffffff", "pois": 26 }, "starbucks": { "name": "Starbucks", "word": "Starbucks", "wikidata": "Q37158", "names": ["Starbucks"], "template": "cafe", "fascia": "#1e3932", "letters": "#ffffff", "pois": 21 }, "lidl": { "name": "Lidl", "word": "Lidl", "wikidata": "Q151954", "names": ["Lidl"], "template": "supermarket", "fascia": "#0050aa", "letters": "#fff000", "pois": 19 }, "holland-and-barrett": { "name": "Holland & Barrett", "word": "Holland & Barrett", "wikidata": "Q5880870", "names": ["Holland & Barrett"], "template": "chemist", "fascia": "#ffffff", "letters": "#005040", "pois": 19 }, "vomar": { "name": "Vomar", "word": "Vomar", "wikidata": "Q3202837", "names": ["Vomar"], "template": "supermarket", "fascia": "#d9262e", "letters": "#ffffff", "pois": 18 }, "pearle": { "name": "Pearle", "word": "Pearle", "wikidata": "Q2231148", "names": ["Pearle"], "template": "optician", "fascia": "#00957f", "letters": "#ffffff", "pois": 18 }, "coffee-company": { "name": "Coffee Company", "word": "Coffee Company", "wikidata": "Q108927063", "names": ["Coffee Company"], "template": "cafe", "fascia": "#3b2e29", "letters": "#ffffff", "pois": 18 }, "bagels-and-beans": { "name": "Bagels & Beans", "word": "Bagels & Beans", "wikidata": "Q13433690", "names": ["Bagels & Beans"], "template": "cafe", "fascia": "#3a3836", "letters": "#efe6cf", "pois": 18 }, "ijscuypje": { "name": "IJscuypje", "word": "IJscuypje", "wikidata": "Q121742244", "names": ["IJscuypje"], "template": "gelato", "fascia": "#ffffff", "letters": "#002060", "pois": 18 }, "zeeman": { "name": "Zeeman", "word": "Zeeman", "wikidata": "Q184399", "names": ["Zeeman"], "template": "clothes", "fascia": "#f4c818", "letters": "#1246a8", "pois": 17 }, "domino-s": { "name": "Domino's", "word": "Domino's", "wikidata": "Q839466", "names": ["Domino's"], "template": "fastFood", "fascia": "#25282b", "letters": "#ffffff", "pois": 17 }, "benu": { "name": "Benu", "word": "Benu", "wikidata": "Q62562792", "names": ["Benu", "BENU"], "template": "apotheek", "fascia": "#ffffff", "letters": "#103070", "pois": 15 }, "subway": { "name": "Subway", "word": "Subway", "wikidata": "Q244457", "names": ["Subway"], "template": "fastFood", "fascia": "#1d4d2e", "letters": "#ffffff", "pois": 14 }, "rituals": { "name": "Rituals", "word": "Rituals", "wikidata": "Q62874140", "names": ["Rituals"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#000000", "pois": 12 }, "het-zwarte-fietsenplan": { "name": "Het Zwarte Fietsenplan", "word": "Het Zwarte Fietsenplan", "names": ["Het Zwarte Fietsenplan", "Het zwarte fietsenplan"], "template": "bike", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 12 }, "douglas": { "name": "Douglas", "word": "Douglas", "wikidata": "Q2052213", "names": ["Douglas"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 11 }, "cigo": { "name": "Cigo", "word": "Cigo", "wikidata": "Q62391977", "names": ["Cigo"], "template": "tobacco", "fascia": "#1d1d1b", "letters": "#e2001a", "pois": 11 }, "odido": { "name": "Odido", "word": "Odido", "wikidata": "Q28406140", "names": ["Odido"], "template": "telecom", "fascia": "#45484c", "letters": "#ffffff", "pois": 11 }, "de-pizzabakkers": { "name": "De Pizzabakkers", "word": "De Pizzabakkers", "wikidata": "Q124218622", "names": ["De Pizzabakkers", "De Pizzabakkers To Go"], "template": "restaurant", "fascia": "#5d5a55", "letters": "#ffffff", "pois": 11 }, "bbrood": { "name": "BBrood", "word": "BBrood", "names": ["BBrood", "BBrood!", "Bbrood"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#cc5a39", "pois": 11 }, "alexanderhoeve": { "name": "Alexanderhoeve", "word": "Alexanderhoeve", "wikidata": "Q136252218", "names": ["Alexanderhoeve"], "template": "cheese", "fascia": "#2f4f38", "letters": "#ffffff", "pois": 11 }, "burger-king": { "name": "Burger King", "word": "Burger King", "wikidata": "Q177054", "names": ["Burger King"], "template": "fastFood", "fascia": "#4a4e54", "letters": "#ffffff", "pois": 10 }, "hans-anders": { "name": "Hans Anders", "word": "Hans Anders", "wikidata": "Q1884976", "names": ["Hans Anders"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 10 }, "ekoplaza": { "name": "Ekoplaza", "word": "Ekoplaza", "wikidata": "Q47017915", "names": ["Ekoplaza"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 10 }, "jamin": { "name": "Jamin", "word": "Jamin", "wikidata": "Q2291848", "names": ["Jamin"], "template": "nuts", "fascia": "#ffffff", "letters": "#f02080", "pois": 10 }, "hunkemoller": { "name": "Hunkem\xF6ller", "word": "Hunkem\xF6ller", "wikidata": "Q2604175", "names": ["Hunkem\xF6ller"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#000000", "goods": "lingerie", "pois": 10 }, "praxis": { "name": "Praxis", "word": "Praxis", "wikidata": "Q2741995", "names": ["Praxis"], "template": "variety", "fascia": "#3a3e42", "letters": "#f4c818", "pois": 9 }, "spar-city": { "name": "SPAR city", "word": "SPAR city", "wikidata": "Q124630664", "names": ["SPAR city"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e00030", "pois": 9 }, "kfc": { "name": "KFC", "word": "KFC", "wikidata": "Q524757", "names": ["KFC"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#201020", "pois": 9 }, "specsavers": { "name": "Specsavers", "word": "Specsavers", "wikidata": "Q2000610", "names": ["Specsavers"], "template": "optician", "fascia": "#18995d", "letters": "#ffffff", "pois": 9 }, "pizza-beppe": { "name": "Pizza Beppe", "word": "Pizza Beppe", "wikidata": "Q138975625", "names": ["Pizza Beppe"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 9 }, "nelson-schoenen": { "name": "Nelson Schoenen", "word": "Nelson Schoenen", "wikidata": "Q114905305", "names": ["Nelson Schoenen", "Nelson"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 9 }, "aldi": { "name": "ALDI", "word": "ALDI", "wikidata": "Q41171373", "names": ["ALDI"], "template": "supermarket", "fascia": "#00005f", "letters": "#1d6fb8", "pois": 8 }, "joe-and-the-juice": { "name": "Joe & The Juice", "word": "Joe & The Juice", "wikidata": "Q26221514", "names": ["Joe & The Juice"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "vanharen": { "name": "vanHaren", "word": "vanHaren", "wikidata": "Q62390668", "names": ["vanHaren"], "template": "shoes", "fascia": "#ffffff", "letters": "#ffa915", "pois": 8 }, "gwk-travelex": { "name": "GWK Travelex", "word": "GWK Travelex", "wikidata": "Q2337964", "names": ["GWK Travelex", "GWK travelex"], "template": "exchange", "fascia": "#ffffff", "letters": "#103090", "pois": 8 }, "h-and-m": { "name": "H&M", "word": "H&M", "wikidata": "Q188326", "names": ["H&M"], "template": "clothes", "fascia": "#ffffff", "letters": "#c00010", "pois": 8 }, "eye-wish": { "name": "Eye Wish", "word": "Eye Wish", "wikidata": "Q62391641", "names": ["Eye Wish"], "template": "optician", "fascia": "#1d1d1b", "letters": "#f0d000", "pois": 8 }, "grapedistrict": { "name": "Grapedistrict", "word": "Grapedistrict", "wikidata": "Q140023063", "names": ["Grapedistrict"], "template": "liquor", "fascia": "#56636b", "letters": "#f4d428", "frame": "#46525a", "pois": 8 }, "wakuli": { "name": "Wakuli", "word": "Wakuli", "names": ["Wakuli"], "template": "cafe", "fascia": "#f5e938", "letters": "#0062ff", "pois": 8 }, "sissy-boy": { "name": "Sissy-Boy", "word": "Sissy-Boy", "wikidata": "Q17125357", "names": ["Sissy-Boy"], "template": "clothes", "fascia": "#ffffff", "letters": "#201020", "pois": 8 }, "kpn": { "name": "KPN", "word": "KPN", "wikidata": "Q338633", "names": ["KPN"], "template": "telecom", "fascia": "#ffffff", "letters": "#00b140", "pois": 8 }, "service-apotheek": { "name": "Service Apotheek", "word": "Service Apotheek", "wikidata": "Q124129179", "names": ["Service Apotheek"], "template": "apotheek", "fascia": "#fcfeff", "letters": "#002050", "pois": 8 }, "pauw": { "name": "Pauw", "word": "Pauw", "wikidata": "Q140812029", "names": ["Pauw"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "de-lekkere-dingen-bakker": { "name": "De Lekkere Dingen Bakker", "word": "De Lekkere Dingen Bakker", "wikidata": "Q136440521", "names": ["De Lekkere Dingen Bakker"], "template": "bakery", "fascia": "#ffffff", "letters": "#b00030", "pois": 8 }, "the-breakfast-club": { "name": "The Breakfast Club", "word": "The Breakfast Club", "wikidata": "Q138774027", "names": ["The Breakfast Club"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 7 }, "gamma": { "name": "Gamma", "word": "Gamma", "wikidata": "Q2294120", "names": ["Gamma"], "template": "variety", "fascia": "#003878", "letters": "#ffffff", "pois": 7 }, "pets-place": { "name": "Pets Place", "word": "Pets Place", "wikidata": "Q116951772", "names": ["Pets Place"], "template": "variety", "fascia": "#e2001a", "letters": "#ffffff", "pois": 7 }, "loetje": { "name": "Loetje", "word": "Loetje", "wikidata": "Q60729740", "names": ["Loetje"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "frame": "#80564a", "awning": "#6a605a", "pois": 7 }, "jysk": { "name": "JYSK", "word": "JYSK", "wikidata": "Q138913", "names": ["JYSK"], "template": "variety", "fascia": "#034694", "letters": "#ffffff", "pois": 7 }, "bloem": { "name": "Bloem", "word": "Bloem", "wikidata": "Q130461714", "names": ["Bloem", "BLOEM!"], "template": "florist", "fascia": "#ffffff", "letters": "#000000", "pois": 7 }, "vitaminstore": { "name": "Vitaminstore", "word": "Vitaminstore", "wikidata": "Q123535847", "names": ["Vitaminstore"], "template": "chemist", "fascia": "#ffffff", "letters": "#204050", "pois": 7 }, "salsa-shop": { "name": "Salsa Shop", "word": "Salsa Shop", "names": ["Salsa Shop", "Salsa shop"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e03020", "pois": 7 }, "cafecito": { "name": "Cafecito", "word": "Cafecito", "names": ["Cafecito"], "template": "cafe", "fascia": "#5a645a", "letters": "#ffffff", "pois": 7 }, "the-bulldog": { "name": "The Bulldog", "word": "The Bulldog", "wikidata": "Q2466162", "names": ["The Bulldog"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#f4ab37", "pois": 7 }, "vodafone": { "name": "Vodafone", "word": "Vodafone", "wikidata": "Q122141", "names": ["Vodafone"], "template": "telecom", "fascia": "#ffffff", "letters": "#e01020", "pois": 7 }, "xenos": { "name": "Xenos", "word": "Xenos", "wikidata": "Q16547960", "names": ["Xenos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00060", "pois": 7 }, "simon-levelt": { "name": "Simon L\xE9velt", "word": "Simon L\xE9velt", "wikidata": "Q2220070", "names": ["Simon L\xE9velt"], "template": "cafe", "fascia": "#ffffff", "letters": "#203030", "pois": 7 }, "ici-paris-xl": { "name": "ICI PARIS XL", "word": "ICI PARIS XL", "wikidata": "Q769749", "names": ["ICI PARIS XL"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#e00080", "pois": 7 }, "trekpleister": { "name": "Trekpleister", "word": "Trekpleister", "wikidata": "Q2551576", "names": ["Trekpleister"], "template": "chemist", "fascia": "#ffffff", "letters": "#3070b0", "pois": 7 }, "dunkin": { "name": "Dunkin'", "word": "Dunkin'", "wikidata": "Q847743", "names": ["Dunkin'"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#ff671f", "pois": 6 }, "c-and-a": { "name": "C&A", "word": "C&A", "wikidata": "Q701338", "names": ["C&A"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "beter-bed": { "name": "Beter Bed", "word": "Beter Bed", "wikidata": "Q831076", "names": ["Beter Bed"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "leen-bakker": { "name": "Leen Bakker", "word": "Leen Bakker", "wikidata": "Q3333662", "names": ["Leen Bakker"], "template": "variety", "fascia": "#d0007e", "letters": "#ffffff", "pois": 6 }, "america-today": { "name": "America Today", "word": "America Today", "wikidata": "Q97011125", "names": ["America Today"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "ekoplaza-foodmarqt": { "name": "Ekoplaza Foodmarqt", "word": "Ekoplaza Foodmarqt", "wikidata": "Q140024015", "names": ["Ekoplaza Foodmarqt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 6 }, "beter-horen": { "name": "Beter Horen", "word": "Beter Horen", "wikidata": "Q98282942", "names": ["Beter Horen"], "template": "optician", "fascia": "#ffffff", "letters": "#c00030", "pois": 6 }, "ace-and-tate": { "name": "Ace & Tate", "word": "Ace & Tate", "wikidata": "Q110516413", "names": ["Ace & Tate", "Ace & tate"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "hizi-hair": { "name": "Hizi Hair", "word": "Hizi Hair", "wikidata": "Q122903761", "names": ["Hizi Hair"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "taco-mundo": { "name": "Taco Mundo", "word": "Taco Mundo", "wikidata": "Q108923671", "names": ["Taco Mundo"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e01020", "pois": 6 }, "kwalitaria": { "name": "Kwalitaria", "word": "Kwalitaria", "wikidata": "Q108923597", "names": ["Kwalitaria"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d01000", "pois": 6 }, "manfield": { "name": "Manfield", "word": "Manfield", "wikidata": "Q58328872", "names": ["Manfield"], "template": "shoes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "intertoys": { "name": "Intertoys", "word": "Intertoys", "wikidata": "Q1891407", "names": ["Intertoys"], "template": "variety", "fascia": "#4a5553", "letters": "#000000", "pois": 6 }, "henri-willig": { "name": "Henri Willig", "word": "Henri Willig", "names": ["Henri Willig"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "da": { "name": "DA", "word": "DA", "wikidata": "Q4899756", "names": ["DA"], "template": "chemist", "fascia": "#ffffff", "letters": "#e00070", "pois": 6 }, "grandoptical": { "name": "GrandOptical", "word": "GrandOptical", "wikidata": "Q3113677", "names": ["GrandOptical"], "template": "optician", "fascia": "#ffffff", "letters": "#100010", "pois": 6 }, "wibra": { "name": "Wibra", "word": "Wibra", "wikidata": "Q943405", "names": ["Wibra"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#f0e000", "pois": 6 }, "spar-express": { "name": "SPAR express", "word": "SPAR express", "wikidata": "Q12321004", "names": ["SPAR express"], "template": "supermarket", "fascia": "#fbf4f4", "letters": "#e00010", "pois": 6 }, "odin": { "name": "Odin", "word": "Odin", "wikidata": "Q114839627", "names": ["Odin"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "wok-to-walk": { "name": "Wok to Walk", "word": "Wok to Walk", "wikidata": "Q4020634", "names": ["Wok to Walk"], "template": "fastFood", "fascia": "#ffffff", "letters": "#f04010", "pois": 5 }, "dekamarkt": { "name": "DekaMarkt", "word": "DekaMarkt", "wikidata": "Q2489350", "names": ["DekaMarkt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e01010", "pois": 5 }, "blokker": { "name": "Blokker", "word": "Blokker", "wikidata": "Q33903645", "names": ["Blokker"], "template": "variety", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 5 }, "plus": { "name": "PLUS", "word": "PLUS", "wikidata": "Q1978981", "names": ["PLUS"], "template": "supermarket", "fascia": "#ffffff", "letters": "#70b010", "pois": 5 }, "keurslager": { "name": "Keurslager", "word": "Keurslager", "wikidata": "Q114637402", "names": ["Keurslager"], "template": "butcher", "fascia": "#0d0759", "letters": "#000050", "pois": 5 }, "leonidas": { "name": "Leonidas", "word": "Leonidas", "wikidata": "Q80335", "names": ["Leonidas"], "template": "nuts", "fascia": "#6a4625", "letters": "#000000", "pois": 5 }, "kwantum": { "name": "Kwantum", "word": "Kwantum", "wikidata": "Q2262591", "names": ["Kwantum"], "template": "variety", "fascia": "#e86418", "letters": "#ffffff", "pois": 5 }, "coco": { "name": "COCO", "word": "COCO", "wikidata": "Q65084369", "names": ["COCO", "CoCo", "Coco"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "mediamarkt": { "name": "MediaMarkt", "word": "MediaMarkt", "wikidata": "Q2381223", "names": ["MediaMarkt"], "template": "telecom", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "smullers": { "name": "Smullers", "word": "Smullers", "wikidata": "Q92552501", "names": ["Smullers"], "template": "fastFood", "fascia": "#ffffff", "letters": "#a0c0e0", "pois": 5 }, "normal": { "name": "Normal", "word": "Normal", "wikidata": "Q19562429", "names": ["Normal"], "template": "chemist", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "simon-meijssen": { "name": "Simon Meijssen", "word": "Simon Meijssen", "names": ["Simon Meijssen"], "template": "bakery", "fascia": "#1f4b31", "letters": "#d2ab55", "frame": "#b5792c", "awning": "#6b4636", "pois": 5 }, "used-products": { "name": "Used Products", "word": "Used Products", "wikidata": "Q110806922", "names": ["Used Products"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "dille-and-kamille": { "name": "Dille & Kamille", "word": "Dille & Kamille", "wikidata": "Q65154379", "names": ["Dille & Kamille"], "template": "variety", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "episode": { "name": "Episode", "word": "Episode", "names": ["Episode"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "swarovski": { "name": "Swarovski", "word": "Swarovski", "wikidata": "Q611115", "names": ["Swarovski"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "le-pain-quotidien": { "name": "Le Pain Quotidien", "word": "Le Pain Quotidien", "wikidata": "Q2046903", "names": ["Le Pain Quotidien"], "template": "cafe", "fascia": "#fdfcf9", "letters": "#000000", "pois": 5 }, "jd-sports": { "name": "JD Sports", "word": "JD Sports", "wikidata": "Q6108019", "names": ["JD Sports"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "dolce-and-gelato": { "name": "Dolce & Gelato", "word": "Dolce & Gelato", "names": ["Dolce & Gelato"], "template": "gelato", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "toolstation": { "name": "Toolstation", "word": "Toolstation", "wikidata": "Q7824103", "names": ["Toolstation"], "template": "variety", "fascia": "#6ea2ce", "letters": "#2060a0", "pois": 5 }, "kik": { "name": "KiK", "word": "KiK", "wikidata": "Q883965", "names": ["KiK"], "template": "clothes", "fascia": "#f5a3a8", "letters": "#e00010", "pois": 5 }, "keuken-kampioen": { "name": "Keuken Kampioen", "word": "Keuken Kampioen", "wikidata": "Q122903882", "names": ["Keuken Kampioen"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "rataplan": { "name": "RataPlan", "word": "RataPlan", "wikidata": "Q100890251", "names": ["RataPlan"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "amazing-oriental": { "name": "Amazing Oriental", "word": "Amazing Oriental", "wikidata": "Q56683003", "names": ["Amazing Oriental"], "template": "supermarket", "fascia": "#5eb52b", "letters": "#ffffff", "pois": 4 }, "uniqlo": { "name": "Uniqlo", "word": "Uniqlo", "wikidata": "Q26070", "names": ["Uniqlo"], "template": "clothes", "fascia": "#ffffff", "letters": "#e00010", "pois": 4 }, "wagamama": { "name": "Wagamama", "word": "Wagamama", "wikidata": "Q503715", "names": ["Wagamama"], "template": "restaurant", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "dirck-iii": { "name": "Dirck III", "word": "Dirck III", "wikidata": "Q109188079", "names": ["Dirck III"], "template": "liquor", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "zara": { "name": "Zara", "word": "Zara", "wikidata": "Q147662", "names": ["Zara"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-sting": { "name": "The Sting", "word": "The Sting", "wikidata": "Q2518794", "names": ["The Sting"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "timberland": { "name": "Timberland", "word": "Timberland", "wikidata": "Q1539185", "names": ["Timberland"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "goods": "outdoor", "pois": 4 }, "mango": { "name": "Mango", "word": "Mango", "wikidata": "Q136503", "names": ["Mango"], "template": "clothes", "fascia": "#ececec", "letters": "#101010", "pois": 4 }, "guess": { "name": "Guess", "word": "Guess", "wikidata": "Q2470307", "names": ["Guess"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "kinki": { "name": "Kinki", "word": "Kinki", "names": ["Kinki"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "vlaamsch-broodhuys": { "name": "Vlaamsch Broodhuys", "word": "Vlaamsch Broodhuys", "names": ["Vlaamsch Broodhuys"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "multivlaai": { "name": "MultiVlaai", "word": "MultiVlaai", "wikidata": "Q5439846", "names": ["MultiVlaai"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "vlaamsch-broodhuis": { "name": "Vlaamsch Broodhuis", "word": "Vlaamsch Broodhuis", "names": ["Vlaamsch Broodhuis"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "hugo-boss": { "name": "Hugo Boss", "word": "Hugo Boss", "wikidata": "Q491627", "names": ["Hugo Boss"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "foot-locker": { "name": "Foot Locker", "word": "Foot Locker", "wikidata": "Q63335", "names": ["Foot Locker"], "template": "shoes", "fascia": "#ffffff", "letters": "#e02030", "pois": 4 }, "cheese-and-more": { "name": "Cheese & More", "word": "Cheese & More", "names": ["Cheese & More"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "tk-maxx": { "name": "TK Maxx", "word": "TK Maxx", "wikidata": "Q23823668", "names": ["TK Maxx"], "template": "variety", "fascia": "#ffffff", "letters": "#e01020", "pois": 4 }, "q-and-q": { "name": "Q&Q", "word": "Q&Q", "names": ["Q&Q"], "template": "souvenir", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "wok-to-go": { "name": "Wok To Go", "word": "Wok To Go", "wikidata": "Q125169083", "names": ["Wok To Go"], "template": "fastFood", "fascia": "#ffffff", "letters": "#202020", "pois": 4 }, "zuivelhoeve": { "name": "Zuivelhoeve", "word": "Zuivelhoeve", "wikidata": "Q106581549", "names": ["Zuivelhoeve", "Zuivelhoeve by Kaashuis Tromp"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "birkenstock": { "name": "Birkenstock", "word": "Birkenstock", "wikidata": "Q648458", "names": ["Birkenstock"], "template": "shoes", "fascia": "#ffffff", "letters": "#003080", "pois": 4 }, "siebel": { "name": "Siebel", "word": "Siebel", "wikidata": "Q15910342", "names": ["Siebel"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "amsterdam-cheese-company": { "name": "Amsterdam Cheese Company", "word": "Amsterdam Cheese Company", "names": ["Amsterdam Cheese Company", "Amsterdam cheese company"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#d8cfa0", "pois": 4 }, "kiko-milano": { "name": "KIKO Milano", "word": "KIKO Milano", "wikidata": "Q3812045", "names": ["KIKO Milano", "KIKO MILANO", "Kiko Milano"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "yoyo": { "name": "YOYO!", "word": "YOYO!", "wikidata": "Q136231871", "names": ["YOYO!"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "we": { "name": "WE", "word": "WE", "wikidata": "Q1987861", "names": ["WE"], "template": "clothes", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "30ml": { "name": "30ML", "word": "30ML", "wikidata": "Q140987197", "names": ["30ML"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "samsonite": { "name": "Samsonite", "word": "Samsonite", "wikidata": "Q1203426", "names": ["Samsonite"], "template": "clothes", "fascia": "#ffffff", "letters": "#303080", "goods": "luggage", "pois": 4 }, "the-color": { "name": "The Color", "word": "The Color", "names": ["The Color"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "keukenconcurrent": { "name": "KeukenConcurrent", "word": "KeukenConcurrent", "wikidata": "Q130608048", "names": ["KeukenConcurrent"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "pontmeyer": { "name": "PontMeyer", "word": "PontMeyer", "wikidata": "Q96291283", "names": ["PontMeyer"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "anne-and-max": { "name": "Anne&Max", "word": "Anne&Max", "wikidata": "Q123420280", "names": ["Anne&Max"], "template": "cafe", "fascia": "#2b2724", "letters": "#1d1d1b", "pois": 4 }, "bouwmaat": { "name": "Bouwmaat", "word": "Bouwmaat", "wikidata": "Q126917506", "names": ["Bouwmaat"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "papa-john-s": { "name": "Papa John's", "word": "Papa John's", "wikidata": "Q2759586", "names": ["Papa John's"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d02020", "pois": 4 }, "lucardi": { "name": "Lucardi", "word": "Lucardi", "wikidata": "Q13774940", "names": ["Lucardi"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#500070", "pois": 4 }, "intertoys-xl": { "name": "Intertoys XL", "word": "Intertoys XL", "wikidata": "Q136805683", "names": ["Intertoys XL"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "technische-unie": { "name": "Technische Unie", "word": "Technische Unie", "wikidata": "Q27768229", "names": ["Technische Unie"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "brainwash": { "name": "BrainWash", "word": "BrainWash", "wikidata": "Q114905133", "names": ["BrainWash"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f05000", "pois": 4 }, "de-stadsfiets": { "name": "De Stadsfiets", "word": "De Stadsfiets", "names": ["De Stadsfiets"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "massimo-gelato": { "name": "Massimo Gelato", "word": "Massimo Gelato", "names": ["Massimo Gelato"], "template": "gelato", "fascia": "#faf9ef", "letters": "#507040", "pois": 4 }, "cafe-bonjour": { "name": "Caf\xE9 Bonjour", "word": "Caf\xE9 Bonjour", "wikidata": "Q110278299", "names": ["Caf\xE9 Bonjour"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "decathlon": { "name": "Decathlon", "word": "Decathlon", "wikidata": "Q509349", "names": ["Decathlon"], "template": "clothes", "fascia": "#ffffff", "letters": "#202020", "goods": "sports", "pois": 4 }, "hermes": { "name": "Herm\xE8s", "word": "Herm\xE8s", "wikidata": "Q843887", "names": ["Herm\xE8s"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-doner-company": { "name": "The D\xF6ner Company", "word": "The D\xF6ner Company", "wikidata": "Q108923682", "names": ["The D\xF6ner Company"], "template": "doner", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "kinki-kappers": { "name": "Kinki Kappers", "word": "Kinki Kappers", "wikidata": "Q124152910", "names": ["Kinki Kappers"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "cotton-club": { "name": "Cotton Club", "word": "Cotton Club", "wikidata": "Q124460958", "names": ["Cotton Club"], "template": "clothes", "fascia": "#fcfcfc", "letters": "#706060", "pois": 3 }, "kwekkeboom": { "name": "Kwekkeboom", "word": "Kwekkeboom", "names": ["Kwekkeboom"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "gollem": { "name": "Gollem", "word": "Gollem", "names": ["Gollem"], "template": "brownBar", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "hulleman": { "name": "Hulleman", "word": "Hulleman", "names": ["Hulleman"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "g-star-raw": { "name": "G-Star Raw", "word": "G-Star Raw", "wikidata": "Q1484081", "names": ["G-Star Raw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "the-body-shop": { "name": "The Body Shop", "word": "The Body Shop", "wikidata": "Q837851", "names": ["The Body Shop"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#005040", "pois": 3 }, "julia-s": { "name": "Julia's", "word": "Julia's", "wikidata": "Q123421877", "names": ["Julia's"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bake-my-day": { "name": "Bake my Day", "word": "Bake my Day", "names": ["Bake my Day"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "menspire": { "name": "Menspire", "word": "Menspire", "names": ["Menspire"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "levi-s": { "name": "Levi's", "word": "Levi's", "wikidata": "Q127962", "names": ["Levi's"], "template": "clothes", "fascia": "#ffffff", "letters": "#c01030", "pois": 3 }, "nespresso": { "name": "Nespresso", "word": "Nespresso", "wikidata": "Q301301", "names": ["Nespresso"], "template": "cafe", "fascia": "#111111", "letters": "#ffffff", "pois": 3 }, "bever": { "name": "Bever", "word": "Bever", "wikidata": "Q123596881", "names": ["Bever"], "template": "clothes", "fascia": "#ffffff", "letters": "#204040", "goods": "sports", "pois": 3 }, "flying-tiger-copenhagen": { "name": "Flying Tiger Copenhagen", "word": "Flying Tiger Copenhagen", "wikidata": "Q2786319", "names": ["Flying Tiger Copenhagen"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kadinsky": { "name": "Kadinsky", "word": "Kadinsky", "names": ["Kadinsky"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "old-amsterdam-cheese-store": { "name": "Old Amsterdam Cheese Store", "word": "Old Amsterdam Cheese Store", "names": ["Old Amsterdam Cheese Store"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "kaldi": { "name": "Kaldi", "word": "Kaldi", "wikidata": "Q136352595", "names": ["Kaldi"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "lush": { "name": "Lush", "word": "Lush", "wikidata": "Q1585448", "names": ["Lush"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#00a040", "pois": 3 }, "la-panetteria": { "name": "La Panetteria", "word": "La Panetteria", "names": ["La Panetteria"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "mac-cosmetics": { "name": "MAC Cosmetics", "word": "MAC Cosmetics", "wikidata": "Q2624442", "names": ["MAC Cosmetics"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#100000", "pois": 3 }, "kiehl-s": { "name": "Kiehl's", "word": "Kiehl's", "wikidata": "Q3196447", "names": ["Kiehl's"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pandora": { "name": "Pandora", "word": "Pandora", "wikidata": "Q2241604", "names": ["Pandora"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kvik": { "name": "Kvik", "word": "Kvik", "wikidata": "Q12323219", "names": ["Kvik"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "coco-and-sebas": { "name": "Coco & Sebas", "word": "Coco & Sebas", "wikidata": "Q137915921", "names": ["Coco & Sebas"], "template": "nuts", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-bakkerszonen": { "name": "De Bakkerszonen", "word": "De Bakkerszonen", "names": ["De Bakkerszonen"], "template": "bakery", "fascia": "#111111", "letters": "#a06020", "pois": 3 }, "johnny-s-burger-company": { "name": "Johnny's Burger Company", "word": "Johnny's Burger Company", "wikidata": "Q108920805", "names": ["Johnny's Burger Company"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "maxi-zoo": { "name": "Maxi Zoo", "word": "Maxi Zoo", "wikidata": "Q108403242", "names": ["Maxi Zoo"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pieter-bas": { "name": "Pieter Bas", "word": "Pieter Bas", "names": ["Pieter Bas"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "eazie": { "name": "Eazie", "word": "Eazie", "wikidata": "Q123412939", "names": ["Eazie"], "template": "fastFood", "fascia": "#ffffff", "letters": "#301020", "pois": 3 }, "norah": { "name": "Norah", "word": "Norah", "wikidata": "Q136475857", "names": ["Norah"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "makker": { "name": "Makker", "word": "Makker", "wikidata": "Q137169736", "names": ["Makker"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "shell-select": { "name": "Shell Select", "word": "Shell Select", "wikidata": "Q124359752", "names": ["Shell Select"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "schoonenberg": { "name": "Schoonenberg", "word": "Schoonenberg", "wikidata": "Q109186345", "names": ["Schoonenberg"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "praxis-city": { "name": "Praxis City", "word": "Praxis City", "wikidata": "Q124871026", "names": ["Praxis City"], "template": "variety", "fascia": "#363437", "letters": "#ffd500", "pois": 3 }, "claudia-strater": { "name": "Claudia Str\xE4ter", "word": "Claudia Str\xE4ter", "wikidata": "Q52903369", "names": ["Claudia Str\xE4ter"], "template": "clothes", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 3 }, "thephonelab": { "name": "ThePhoneLab", "word": "ThePhoneLab", "names": ["ThePhoneLab"], "template": "phone", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "cut-throat": { "name": "Cut Throat", "word": "Cut Throat", "names": ["Cut Throat", "Cut throat"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pipoos": { "name": "pipoos", "word": "pipoos", "wikidata": "Q106581278", "names": ["pipoos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00000", "pois": 3 }, "karwei": { "name": "Karwei", "word": "Karwei", "wikidata": "Q2097480", "names": ["Karwei"], "template": "variety", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "halal-fried-chicken": { "name": "Halal Fried Chicken", "word": "Halal Fried Chicken", "wikidata": "Q108133913", "names": ["Halal Fried Chicken"], "template": "fastFood", "fascia": "#6b2330", "letters": "#ffffff", "pois": 3 }, "victoria-s-secret": { "name": "Victoria's Secret", "word": "Victoria's Secret", "wikidata": "Q332477", "names": ["Victoria's Secret"], "template": "clothes", "fascia": "#ffffff", "letters": "#303030", "pois": 3 }, "burberry": { "name": "Burberry", "word": "Burberry", "wikidata": "Q390107", "names": ["Burberry"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "doppio-espresso": { "name": "Doppio Espresso", "word": "Doppio Espresso", "wikidata": "Q108927102", "names": ["Doppio Espresso"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bakkerij-kara-firin": { "name": "Bakkerij Kara Firin", "word": "Bakkerij Kara Firin", "names": ["Bakkerij Kara Firin"], "template": "turkishBakery", "fascia": "#2b1c14", "letters": "#ffffff", "pois": 3 }, "fiets-and-service": { "name": "Fiets & Service", "word": "Fiets & Service", "wikidata": "Q134972535", "names": ["Fiets & Service"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "sanistunter": { "name": "Sanistunter", "word": "Sanistunter", "wikidata": "Q131799590", "names": ["Sanistunter"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 } };
+  var RETAIL_CHAINS_GEN = { "primera": { "name": "Primera", "word": "Primera", "wikidata": "Q2176149", "names": ["Primera"], "template": "tobacco", "fascia": "#1e3c96", "letters": "#ffffff", "pois": 31 }, "new-york-pizza": { "name": "New York Pizza", "word": "New York Pizza", "wikidata": "Q2639128", "names": ["New York Pizza"], "template": "fastFood", "fascia": "#1c2533", "letters": "#ffffff", "pois": 26 }, "starbucks": { "name": "Starbucks", "word": "Starbucks", "wikidata": "Q37158", "names": ["Starbucks"], "template": "cafe", "fascia": "#1e3932", "letters": "#ffffff", "pois": 21 }, "lidl": { "name": "Lidl", "word": "Lidl", "wikidata": "Q151954", "names": ["Lidl"], "template": "supermarket", "fascia": "#0050aa", "letters": "#fff000", "pois": 19 }, "holland-and-barrett": { "name": "Holland & Barrett", "word": "Holland & Barrett", "wikidata": "Q5880870", "names": ["Holland & Barrett"], "template": "chemist", "fascia": "#ffffff", "letters": "#005040", "pois": 19 }, "vomar": { "name": "Vomar", "word": "Vomar", "wikidata": "Q3202837", "names": ["Vomar"], "template": "supermarket", "fascia": "#d9262e", "letters": "#ffffff", "pois": 18 }, "pearle": { "name": "Pearle", "word": "Pearle", "wikidata": "Q2231148", "names": ["Pearle"], "template": "optician", "fascia": "#00957f", "letters": "#ffffff", "pois": 18 }, "coffee-company": { "name": "Coffee Company", "word": "Coffee Company", "wikidata": "Q108927063", "names": ["Coffee Company"], "template": "cafe", "fascia": "#3b2e29", "letters": "#ffffff", "pois": 18 }, "bagels-and-beans": { "name": "Bagels & Beans", "word": "Bagels & Beans", "wikidata": "Q13433690", "names": ["Bagels & Beans"], "template": "cafe", "fascia": "#3a3836", "letters": "#efe6cf", "pois": 18 }, "ijscuypje": { "name": "IJscuypje", "word": "IJscuypje", "wikidata": "Q121742244", "names": ["IJscuypje"], "template": "gelato", "fascia": "#ffffff", "letters": "#002060", "pois": 18 }, "zeeman": { "name": "Zeeman", "word": "Zeeman", "wikidata": "Q184399", "names": ["Zeeman"], "template": "clothes", "fascia": "#f4c818", "letters": "#1246a8", "pois": 17 }, "domino-s": { "name": "Domino's", "word": "Domino's", "wikidata": "Q839466", "names": ["Domino's"], "template": "fastFood", "fascia": "#25282b", "letters": "#ffffff", "pois": 17 }, "benu": { "name": "Benu", "word": "Benu", "wikidata": "Q62562792", "names": ["Benu", "BENU"], "template": "apotheek", "fascia": "#ffffff", "letters": "#103070", "pois": 15 }, "subway": { "name": "Subway", "word": "Subway", "wikidata": "Q244457", "names": ["Subway"], "template": "fastFood", "fascia": "#1d4d2e", "letters": "#ffffff", "pois": 14 }, "rituals": { "name": "Rituals", "word": "Rituals", "wikidata": "Q62874140", "names": ["Rituals"], "template": "cosmetics", "fascia": "#1d1d1b", "letters": "#000000", "pois": 12 }, "het-zwarte-fietsenplan": { "name": "Het Zwarte Fietsenplan", "word": "Het Zwarte Fietsenplan", "names": ["Het Zwarte Fietsenplan", "Het zwarte fietsenplan"], "template": "bike", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 12 }, "douglas": { "name": "Douglas", "word": "Douglas", "wikidata": "Q2052213", "names": ["Douglas"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 11 }, "cigo": { "name": "Cigo", "word": "Cigo", "wikidata": "Q62391977", "names": ["Cigo"], "template": "tobacco", "fascia": "#1d1d1b", "letters": "#e2001a", "pois": 11 }, "odido": { "name": "Odido", "word": "Odido", "wikidata": "Q28406140", "names": ["Odido"], "template": "telecom", "fascia": "#45484c", "letters": "#ffffff", "pois": 11 }, "de-pizzabakkers": { "name": "De Pizzabakkers", "word": "De Pizzabakkers", "wikidata": "Q124218622", "names": ["De Pizzabakkers", "De Pizzabakkers To Go"], "template": "restaurant", "fascia": "#5d5a55", "letters": "#ffffff", "pois": 11 }, "bbrood": { "name": "BBrood", "word": "BBrood", "names": ["BBrood", "BBrood!", "Bbrood"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#cc5a39", "pois": 11 }, "alexanderhoeve": { "name": "Alexanderhoeve", "word": "Alexanderhoeve", "wikidata": "Q136252218", "names": ["Alexanderhoeve"], "template": "cheese", "fascia": "#2f4f38", "letters": "#ffffff", "pois": 11 }, "burger-king": { "name": "Burger King", "word": "Burger King", "wikidata": "Q177054", "names": ["Burger King"], "template": "fastFood", "fascia": "#4a4e54", "letters": "#ffffff", "pois": 10 }, "geldmaat": { "name": "Geldmaat", "word": "Geldmaat", "wikidata": "Q74051230", "names": ["Geldmaat"], "template": "exchange", "fascia": "#ffd200", "letters": "#f0c020", "pois": 10 }, "hans-anders": { "name": "Hans Anders", "word": "Hans Anders", "wikidata": "Q1884976", "names": ["Hans Anders"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 10 }, "ekoplaza": { "name": "Ekoplaza", "word": "Ekoplaza", "wikidata": "Q47017915", "names": ["Ekoplaza"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 10 }, "jamin": { "name": "Jamin", "word": "Jamin", "wikidata": "Q2291848", "names": ["Jamin"], "template": "nuts", "fascia": "#ffffff", "letters": "#f02080", "pois": 10 }, "hunkemoller": { "name": "Hunkem\xF6ller", "word": "Hunkem\xF6ller", "wikidata": "Q2604175", "names": ["Hunkem\xF6ller"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#000000", "goods": "lingerie", "pois": 10 }, "praxis": { "name": "Praxis", "word": "Praxis", "wikidata": "Q2741995", "names": ["Praxis"], "template": "variety", "fascia": "#3a3e42", "letters": "#f4c818", "pois": 9 }, "spar-city": { "name": "SPAR city", "word": "SPAR city", "wikidata": "Q124630664", "names": ["SPAR city"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e00030", "pois": 9 }, "kfc": { "name": "KFC", "word": "KFC", "wikidata": "Q524757", "names": ["KFC"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#201020", "pois": 9 }, "specsavers": { "name": "Specsavers", "word": "Specsavers", "wikidata": "Q2000610", "names": ["Specsavers"], "template": "optician", "fascia": "#18995d", "letters": "#ffffff", "pois": 9 }, "pizza-beppe": { "name": "Pizza Beppe", "word": "Pizza Beppe", "wikidata": "Q138975625", "names": ["Pizza Beppe"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 9 }, "nelson-schoenen": { "name": "Nelson Schoenen", "word": "Nelson Schoenen", "wikidata": "Q114905305", "names": ["Nelson Schoenen", "Nelson"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 9 }, "aldi": { "name": "ALDI", "word": "ALDI", "wikidata": "Q41171373", "names": ["ALDI"], "template": "supermarket", "fascia": "#00005f", "letters": "#1d6fb8", "pois": 8 }, "joe-and-the-juice": { "name": "Joe & The Juice", "word": "Joe & The Juice", "wikidata": "Q26221514", "names": ["Joe & The Juice"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 8 }, "vanharen": { "name": "vanHaren", "word": "vanHaren", "wikidata": "Q62390668", "names": ["vanHaren"], "template": "shoes", "fascia": "#ffffff", "letters": "#ffa915", "pois": 8 }, "gwk-travelex": { "name": "GWK Travelex", "word": "GWK Travelex", "wikidata": "Q2337964", "names": ["GWK Travelex", "GWK travelex"], "template": "exchange", "fascia": "#ffffff", "letters": "#103090", "pois": 8 }, "h-and-m": { "name": "H&M", "word": "H&M", "wikidata": "Q188326", "names": ["H&M"], "template": "clothes", "fascia": "#ffffff", "letters": "#c00010", "pois": 8 }, "eye-wish": { "name": "Eye Wish", "word": "Eye Wish", "wikidata": "Q62391641", "names": ["Eye Wish"], "template": "optician", "fascia": "#1d1d1b", "letters": "#f0d000", "pois": 8 }, "grapedistrict": { "name": "Grapedistrict", "word": "Grapedistrict", "wikidata": "Q140023063", "names": ["Grapedistrict"], "template": "liquor", "fascia": "#56636b", "letters": "#f4d428", "frame": "#46525a", "pois": 8 }, "wakuli": { "name": "Wakuli", "word": "Wakuli", "names": ["Wakuli"], "template": "cafe", "fascia": "#f5e938", "letters": "#0062ff", "pois": 8 }, "sissy-boy": { "name": "Sissy-Boy", "word": "Sissy-Boy", "wikidata": "Q17125357", "names": ["Sissy-Boy"], "template": "clothes", "fascia": "#ffffff", "letters": "#201020", "pois": 8 }, "kpn": { "name": "KPN", "word": "KPN", "wikidata": "Q338633", "names": ["KPN"], "template": "telecom", "fascia": "#ffffff", "letters": "#00b140", "pois": 8 }, "service-apotheek": { "name": "Service Apotheek", "word": "Service Apotheek", "wikidata": "Q124129179", "names": ["Service Apotheek"], "template": "apotheek", "fascia": "#fcfeff", "letters": "#002050", "pois": 8 }, "pauw": { "name": "Pauw", "word": "Pauw", "wikidata": "Q140812029", "names": ["Pauw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 8 }, "de-lekkere-dingen-bakker": { "name": "De Lekkere Dingen Bakker", "word": "De Lekkere Dingen Bakker", "wikidata": "Q136440521", "names": ["De Lekkere Dingen Bakker"], "template": "bakery", "fascia": "#ffffff", "letters": "#b00030", "pois": 8 }, "the-breakfast-club": { "name": "The Breakfast Club", "word": "The Breakfast Club", "wikidata": "Q138774027", "names": ["The Breakfast Club"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 7 }, "gamma": { "name": "Gamma", "word": "Gamma", "wikidata": "Q2294120", "names": ["Gamma"], "template": "variety", "fascia": "#003878", "letters": "#ffffff", "pois": 7 }, "pets-place": { "name": "Pets Place", "word": "Pets Place", "wikidata": "Q116951772", "names": ["Pets Place"], "template": "variety", "fascia": "#e2001a", "letters": "#ffffff", "pois": 7 }, "loetje": { "name": "Loetje", "word": "Loetje", "wikidata": "Q60729740", "names": ["Loetje"], "template": "restaurant", "fascia": "#1d1d1b", "letters": "#ffffff", "frame": "#80564a", "awning": "#6a605a", "pois": 7 }, "jysk": { "name": "JYSK", "word": "JYSK", "wikidata": "Q138913", "names": ["JYSK"], "template": "variety", "fascia": "#034694", "letters": "#ffffff", "pois": 7 }, "bloem": { "name": "Bloem", "word": "Bloem", "wikidata": "Q130461714", "names": ["Bloem", "BLOEM!"], "template": "florist", "fascia": "#ffffff", "letters": "#000000", "pois": 7 }, "vitaminstore": { "name": "Vitaminstore", "word": "Vitaminstore", "wikidata": "Q123535847", "names": ["Vitaminstore"], "template": "chemist", "fascia": "#ffffff", "letters": "#204050", "pois": 7 }, "salsa-shop": { "name": "Salsa Shop", "word": "Salsa Shop", "names": ["Salsa Shop", "Salsa shop"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e03020", "pois": 7 }, "cafecito": { "name": "Cafecito", "word": "Cafecito", "names": ["Cafecito"], "template": "cafe", "fascia": "#5a645a", "letters": "#ffffff", "pois": 7 }, "the-bulldog": { "name": "The Bulldog", "word": "The Bulldog", "wikidata": "Q2466162", "names": ["The Bulldog"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#f4ab37", "pois": 7 }, "vodafone": { "name": "Vodafone", "word": "Vodafone", "wikidata": "Q122141", "names": ["Vodafone"], "template": "telecom", "fascia": "#ffffff", "letters": "#e01020", "pois": 7 }, "xenos": { "name": "Xenos", "word": "Xenos", "wikidata": "Q16547960", "names": ["Xenos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00060", "pois": 7 }, "simon-levelt": { "name": "Simon L\xE9velt", "word": "Simon L\xE9velt", "wikidata": "Q2220070", "names": ["Simon L\xE9velt"], "template": "cafe", "fascia": "#ffffff", "letters": "#203030", "pois": 7 }, "ici-paris-xl": { "name": "ICI PARIS XL", "word": "ICI PARIS XL", "wikidata": "Q769749", "names": ["ICI PARIS XL"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#e00080", "pois": 7 }, "trekpleister": { "name": "Trekpleister", "word": "Trekpleister", "wikidata": "Q2551576", "names": ["Trekpleister"], "template": "chemist", "fascia": "#ffffff", "letters": "#3070b0", "pois": 7 }, "dunkin": { "name": "Dunkin'", "word": "Dunkin'", "wikidata": "Q847743", "names": ["Dunkin'"], "template": "fastFood", "fascia": "#2b2b2b", "letters": "#ff671f", "pois": 6 }, "c-and-a": { "name": "C&A", "word": "C&A", "wikidata": "Q701338", "names": ["C&A"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "beter-bed": { "name": "Beter Bed", "word": "Beter Bed", "wikidata": "Q831076", "names": ["Beter Bed"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "leen-bakker": { "name": "Leen Bakker", "word": "Leen Bakker", "wikidata": "Q3333662", "names": ["Leen Bakker"], "template": "variety", "fascia": "#d0007e", "letters": "#ffffff", "pois": 6 }, "america-today": { "name": "America Today", "word": "America Today", "wikidata": "Q97011125", "names": ["America Today"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "ekoplaza-foodmarqt": { "name": "Ekoplaza Foodmarqt", "word": "Ekoplaza Foodmarqt", "wikidata": "Q140024015", "names": ["Ekoplaza Foodmarqt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#702080", "pois": 6 }, "beter-horen": { "name": "Beter Horen", "word": "Beter Horen", "wikidata": "Q98282942", "names": ["Beter Horen"], "template": "optician", "fascia": "#ffffff", "letters": "#c00030", "pois": 6 }, "ace-and-tate": { "name": "Ace & Tate", "word": "Ace & Tate", "wikidata": "Q110516413", "names": ["Ace & Tate", "Ace & tate"], "template": "optician", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "hizi-hair": { "name": "Hizi Hair", "word": "Hizi Hair", "wikidata": "Q122903761", "names": ["Hizi Hair"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "taco-mundo": { "name": "Taco Mundo", "word": "Taco Mundo", "wikidata": "Q108923671", "names": ["Taco Mundo"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e01020", "pois": 6 }, "kwalitaria": { "name": "Kwalitaria", "word": "Kwalitaria", "wikidata": "Q108923597", "names": ["Kwalitaria"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d01000", "pois": 6 }, "we-are-labels": { "name": "We Are Labels", "word": "We Are Labels", "names": ["We Are Labels"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "manfield": { "name": "Manfield", "word": "Manfield", "wikidata": "Q58328872", "names": ["Manfield"], "template": "shoes", "fascia": "#ffffff", "letters": "#000000", "pois": 6 }, "intertoys": { "name": "Intertoys", "word": "Intertoys", "wikidata": "Q1891407", "names": ["Intertoys"], "template": "variety", "fascia": "#4a5553", "letters": "#000000", "pois": 6 }, "henri-willig": { "name": "Henri Willig", "word": "Henri Willig", "names": ["Henri Willig"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 6 }, "da": { "name": "DA", "word": "DA", "wikidata": "Q4899756", "names": ["DA"], "template": "chemist", "fascia": "#ffffff", "letters": "#e00070", "pois": 6 }, "grandoptical": { "name": "GrandOptical", "word": "GrandOptical", "wikidata": "Q3113677", "names": ["GrandOptical"], "template": "optician", "fascia": "#ffffff", "letters": "#100010", "pois": 6 }, "wibra": { "name": "Wibra", "word": "Wibra", "wikidata": "Q943405", "names": ["Wibra"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#f0e000", "pois": 6 }, "spar-express": { "name": "SPAR express", "word": "SPAR express", "wikidata": "Q12321004", "names": ["SPAR express"], "template": "supermarket", "fascia": "#fbf4f4", "letters": "#e00010", "pois": 6 }, "odin": { "name": "Odin", "word": "Odin", "wikidata": "Q114839627", "names": ["Odin"], "template": "supermarket", "fascia": "#ffffff", "letters": "#c00040", "pois": 6 }, "wok-to-walk": { "name": "Wok to Walk", "word": "Wok to Walk", "wikidata": "Q4020634", "names": ["Wok to Walk"], "template": "fastFood", "fascia": "#ffffff", "letters": "#f04010", "pois": 5 }, "dekamarkt": { "name": "DekaMarkt", "word": "DekaMarkt", "wikidata": "Q2489350", "names": ["DekaMarkt"], "template": "supermarket", "fascia": "#ffffff", "letters": "#e01010", "pois": 5 }, "blokker": { "name": "Blokker", "word": "Blokker", "wikidata": "Q33903645", "names": ["Blokker"], "template": "variety", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 5 }, "plus": { "name": "PLUS", "word": "PLUS", "wikidata": "Q1978981", "names": ["PLUS"], "template": "supermarket", "fascia": "#ffffff", "letters": "#70b010", "pois": 5 }, "keurslager": { "name": "Keurslager", "word": "Keurslager", "wikidata": "Q114637402", "names": ["Keurslager"], "template": "butcher", "fascia": "#0d0759", "letters": "#000050", "pois": 5 }, "leonidas": { "name": "Leonidas", "word": "Leonidas", "wikidata": "Q80335", "names": ["Leonidas"], "template": "nuts", "fascia": "#6a4625", "letters": "#000000", "pois": 5 }, "burgerbar": { "name": "Burgerbar", "word": "Burgerbar", "names": ["Burgerbar"], "template": "steakhouse", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "kwantum": { "name": "Kwantum", "word": "Kwantum", "wikidata": "Q2262591", "names": ["Kwantum"], "template": "variety", "fascia": "#e86418", "letters": "#ffffff", "pois": 5 }, "coco": { "name": "COCO", "word": "COCO", "wikidata": "Q65084369", "names": ["COCO", "CoCo", "Coco"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "mediamarkt": { "name": "MediaMarkt", "word": "MediaMarkt", "wikidata": "Q2381223", "names": ["MediaMarkt"], "template": "telecom", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "smullers": { "name": "Smullers", "word": "Smullers", "wikidata": "Q92552501", "names": ["Smullers"], "template": "fastFood", "fascia": "#ffffff", "letters": "#a0c0e0", "pois": 5 }, "poke-perfect": { "name": "Pok\xE9 Perfect", "word": "Pok\xE9 Perfect", "names": ["Pok\xE9 Perfect"], "template": "eatery", "fascia": "#ffffff", "letters": "#80c0a0", "pois": 5 }, "normal": { "name": "Normal", "word": "Normal", "wikidata": "Q19562429", "names": ["Normal"], "template": "chemist", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "simon-meijssen": { "name": "Simon Meijssen", "word": "Simon Meijssen", "names": ["Simon Meijssen"], "template": "bakery", "fascia": "#1f4b31", "letters": "#d2ab55", "frame": "#b5792c", "awning": "#6b4636", "pois": 5 }, "the-seafood-bar": { "name": "The Seafood Bar", "word": "The Seafood Bar", "names": ["The Seafood Bar"], "template": "eatery", "fascia": "#ffffff", "letters": "#605040", "pois": 5 }, "used-products": { "name": "Used Products", "word": "Used Products", "wikidata": "Q110806922", "names": ["Used Products"], "template": "variety", "fascia": "#ffffff", "letters": "#f06030", "pois": 5 }, "sushito": { "name": "Sushito", "word": "Sushito", "names": ["Sushito"], "template": "japanese", "fascia": "#ffffff", "letters": "#305020", "pois": 5 }, "dille-and-kamille": { "name": "Dille & Kamille", "word": "Dille & Kamille", "wikidata": "Q65154379", "names": ["Dille & Kamille"], "template": "variety", "fascia": "#ffffff", "letters": "#101010", "pois": 5 }, "episode": { "name": "Episode", "word": "Episode", "names": ["Episode"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "swarovski": { "name": "Swarovski", "word": "Swarovski", "wikidata": "Q611115", "names": ["Swarovski"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "le-pain-quotidien": { "name": "Le Pain Quotidien", "word": "Le Pain Quotidien", "wikidata": "Q2046903", "names": ["Le Pain Quotidien"], "template": "cafe", "fascia": "#fdfcf9", "letters": "#000000", "pois": 5 }, "jd-sports": { "name": "JD Sports", "word": "JD Sports", "wikidata": "Q6108019", "names": ["JD Sports"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 5 }, "dolce-and-gelato": { "name": "Dolce & Gelato", "word": "Dolce & Gelato", "names": ["Dolce & Gelato"], "template": "gelato", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 5 }, "toolstation": { "name": "Toolstation", "word": "Toolstation", "wikidata": "Q7824103", "names": ["Toolstation"], "template": "variety", "fascia": "#6ea2ce", "letters": "#2060a0", "pois": 5 }, "kik": { "name": "KiK", "word": "KiK", "wikidata": "Q883965", "names": ["KiK"], "template": "clothes", "fascia": "#f5a3a8", "letters": "#e00010", "pois": 5 }, "keuken-kampioen": { "name": "Keuken Kampioen", "word": "Keuken Kampioen", "wikidata": "Q122903882", "names": ["Keuken Kampioen"], "template": "variety", "fascia": "#ffffff", "letters": "#d02020", "pois": 5 }, "rataplan": { "name": "RataPlan", "word": "RataPlan", "wikidata": "Q100890251", "names": ["RataPlan"], "template": "variety", "fascia": "#ffffff", "letters": "#104020", "pois": 5 }, "amazing-oriental": { "name": "Amazing Oriental", "word": "Amazing Oriental", "wikidata": "Q56683003", "names": ["Amazing Oriental"], "template": "supermarket", "fascia": "#5eb52b", "letters": "#ffffff", "pois": 4 }, "uniqlo": { "name": "Uniqlo", "word": "Uniqlo", "wikidata": "Q26070", "names": ["Uniqlo"], "template": "clothes", "fascia": "#ffffff", "letters": "#e00010", "pois": 4 }, "maoz": { "name": "Maoz", "word": "Maoz", "names": ["Maoz"], "template": "takeaway", "fascia": "#ffffff", "letters": "#308040", "pois": 4 }, "wagamama": { "name": "Wagamama", "word": "Wagamama", "wikidata": "Q503715", "names": ["Wagamama"], "template": "restaurant", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "dirck-iii": { "name": "Dirck III", "word": "Dirck III", "wikidata": "Q109188079", "names": ["Dirck III"], "template": "liquor", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "zara": { "name": "Zara", "word": "Zara", "wikidata": "Q147662", "names": ["Zara"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-sting": { "name": "The Sting", "word": "The Sting", "wikidata": "Q2518794", "names": ["The Sting"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "timberland": { "name": "Timberland", "word": "Timberland", "wikidata": "Q1539185", "names": ["Timberland"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "goods": "outdoor", "pois": 4 }, "mango": { "name": "Mango", "word": "Mango", "wikidata": "Q136503", "names": ["Mango"], "template": "clothes", "fascia": "#ececec", "letters": "#101010", "pois": 4 }, "guess": { "name": "Guess", "word": "Guess", "wikidata": "Q2470307", "names": ["Guess"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "goudwisselkantoor": { "name": "Goudwisselkantoor", "word": "Goudwisselkantoor", "wikidata": "Q123943113", "names": ["Goudwisselkantoor"], "template": "exchange", "fascia": "#ffffff", "letters": "#a09060", "pois": 4 }, "kinki": { "name": "Kinki", "word": "Kinki", "names": ["Kinki"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f00000", "pois": 4 }, "vlaamsch-broodhuys": { "name": "Vlaamsch Broodhuys", "word": "Vlaamsch Broodhuys", "names": ["Vlaamsch Broodhuys"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "multivlaai": { "name": "MultiVlaai", "word": "MultiVlaai", "wikidata": "Q5439846", "names": ["MultiVlaai"], "template": "bakery", "fascia": "#ffffff", "letters": "#f08000", "pois": 4 }, "vlaamsch-broodhuis": { "name": "Vlaamsch Broodhuis", "word": "Vlaamsch Broodhuis", "names": ["Vlaamsch Broodhuis"], "template": "bakery", "fascia": "#4b392e", "letters": "#ffffff", "pois": 4 }, "hugo-boss": { "name": "Hugo Boss", "word": "Hugo Boss", "wikidata": "Q491627", "names": ["Hugo Boss"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "printerette": { "name": "Printerette", "word": "Printerette", "names": ["Printerette"], "template": "copyShop", "fascia": "#ffffff", "letters": "#002050", "pois": 4 }, "foot-locker": { "name": "Foot Locker", "word": "Foot Locker", "wikidata": "Q63335", "names": ["Foot Locker"], "template": "shoes", "fascia": "#ffffff", "letters": "#e02030", "pois": 4 }, "cheese-and-more": { "name": "Cheese & More", "word": "Cheese & More", "names": ["Cheese & More"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "tk-maxx": { "name": "TK Maxx", "word": "TK Maxx", "wikidata": "Q23823668", "names": ["TK Maxx"], "template": "variety", "fascia": "#ffffff", "letters": "#e01020", "pois": 4 }, "q-and-q": { "name": "Q&Q", "word": "Q&Q", "names": ["Q&Q"], "template": "souvenir", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "wok-to-go": { "name": "Wok To Go", "word": "Wok To Go", "wikidata": "Q125169083", "names": ["Wok To Go"], "template": "fastFood", "fascia": "#ffffff", "letters": "#202020", "pois": 4 }, "zuivelhoeve": { "name": "Zuivelhoeve", "word": "Zuivelhoeve", "wikidata": "Q106581549", "names": ["Zuivelhoeve", "Zuivelhoeve by Kaashuis Tromp"], "template": "cheese", "fascia": "#ffffff", "letters": "#001050", "pois": 4 }, "birkenstock": { "name": "Birkenstock", "word": "Birkenstock", "wikidata": "Q648458", "names": ["Birkenstock"], "template": "shoes", "fascia": "#ffffff", "letters": "#003080", "pois": 4 }, "siebel": { "name": "Siebel", "word": "Siebel", "wikidata": "Q15910342", "names": ["Siebel"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "amsterdam-cheese-company": { "name": "Amsterdam Cheese Company", "word": "Amsterdam Cheese Company", "names": ["Amsterdam Cheese Company", "Amsterdam cheese company"], "template": "cheese", "fascia": "#1d1d1b", "letters": "#d8cfa0", "pois": 4 }, "kiko-milano": { "name": "KIKO Milano", "word": "KIKO Milano", "wikidata": "Q3812045", "names": ["KIKO Milano", "KIKO MILANO", "Kiko Milano"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "yoyo": { "name": "YOYO!", "word": "YOYO!", "wikidata": "Q136231871", "names": ["YOYO!"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "we": { "name": "WE", "word": "WE", "wikidata": "Q1987861", "names": ["WE"], "template": "clothes", "fascia": "#ffffff", "letters": "#101010", "pois": 4 }, "30ml": { "name": "30ML", "word": "30ML", "wikidata": "Q140987197", "names": ["30ML"], "template": "cafe", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "samsonite": { "name": "Samsonite", "word": "Samsonite", "wikidata": "Q1203426", "names": ["Samsonite"], "template": "clothes", "fascia": "#ffffff", "letters": "#303080", "goods": "luggage", "pois": 4 }, "the-color": { "name": "The Color", "word": "The Color", "names": ["The Color"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#100000", "pois": 4 }, "keukenconcurrent": { "name": "KeukenConcurrent", "word": "KeukenConcurrent", "wikidata": "Q130608048", "names": ["KeukenConcurrent"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "pontmeyer": { "name": "PontMeyer", "word": "PontMeyer", "wikidata": "Q96291283", "names": ["PontMeyer"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "anne-and-max": { "name": "Anne&Max", "word": "Anne&Max", "wikidata": "Q123420280", "names": ["Anne&Max"], "template": "cafe", "fascia": "#2b2724", "letters": "#1d1d1b", "pois": 4 }, "bouwmaat": { "name": "Bouwmaat", "word": "Bouwmaat", "wikidata": "Q126917506", "names": ["Bouwmaat"], "template": "variety", "fascia": "#ffffff", "letters": "#0050d0", "pois": 4 }, "papa-john-s": { "name": "Papa John's", "word": "Papa John's", "wikidata": "Q2759586", "names": ["Papa John's"], "template": "fastFood", "fascia": "#ffffff", "letters": "#d02020", "pois": 4 }, "lucardi": { "name": "Lucardi", "word": "Lucardi", "wikidata": "Q13774940", "names": ["Lucardi"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#500070", "pois": 4 }, "intertoys-xl": { "name": "Intertoys XL", "word": "Intertoys XL", "wikidata": "Q136805683", "names": ["Intertoys XL"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "technische-unie": { "name": "Technische Unie", "word": "Technische Unie", "wikidata": "Q27768229", "names": ["Technische Unie"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "brainwash": { "name": "BrainWash", "word": "BrainWash", "wikidata": "Q114905133", "names": ["BrainWash"], "template": "hairdresser", "fascia": "#ffffff", "letters": "#f05000", "pois": 4 }, "de-stadsfiets": { "name": "De Stadsfiets", "word": "De Stadsfiets", "names": ["De Stadsfiets"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "massimo-gelato": { "name": "Massimo Gelato", "word": "Massimo Gelato", "names": ["Massimo Gelato"], "template": "gelato", "fascia": "#faf9ef", "letters": "#507040", "pois": 4 }, "cafe-bonjour": { "name": "Caf\xE9 Bonjour", "word": "Caf\xE9 Bonjour", "wikidata": "Q110278299", "names": ["Caf\xE9 Bonjour"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "decathlon": { "name": "Decathlon", "word": "Decathlon", "wikidata": "Q509349", "names": ["Decathlon"], "template": "clothes", "fascia": "#ffffff", "letters": "#202020", "goods": "sports", "pois": 4 }, "hermes": { "name": "Herm\xE8s", "word": "Herm\xE8s", "wikidata": "Q843887", "names": ["Herm\xE8s"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 4 }, "the-doner-company": { "name": "The D\xF6ner Company", "word": "The D\xF6ner Company", "wikidata": "Q108923682", "names": ["The D\xF6ner Company"], "template": "doner", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "kinki-kappers": { "name": "Kinki Kappers", "word": "Kinki Kappers", "wikidata": "Q124152910", "names": ["Kinki Kappers"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 4 }, "cotton-club": { "name": "Cotton Club", "word": "Cotton Club", "wikidata": "Q124460958", "names": ["Cotton Club"], "template": "clothes", "fascia": "#fcfcfc", "letters": "#706060", "pois": 3 }, "kwekkeboom": { "name": "Kwekkeboom", "word": "Kwekkeboom", "names": ["Kwekkeboom"], "template": "bakery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "screaming-beans": { "name": "Screaming Beans", "word": "Screaming Beans", "names": ["Screaming Beans", "Screaming beans"], "template": "coffeeBar", "fascia": "#ffffff", "letters": "#202020", "pois": 3 }, "gollem": { "name": "Gollem", "word": "Gollem", "names": ["Gollem"], "template": "brownBar", "fascia": "#ffffff", "letters": "#101010", "pois": 3 }, "hulleman": { "name": "Hulleman", "word": "Hulleman", "names": ["Hulleman"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "burgermeester": { "name": "Burgermeester", "word": "Burgermeester", "names": ["Burgermeester"], "template": "steakhouse", "fascia": "#ffffff", "letters": "#b00000", "pois": 3 }, "g-star-raw": { "name": "G-Star Raw", "word": "G-Star Raw", "wikidata": "Q1484081", "names": ["G-Star Raw"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "the-body-shop": { "name": "The Body Shop", "word": "The Body Shop", "wikidata": "Q837851", "names": ["The Body Shop"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#005040", "pois": 3 }, "julia-s": { "name": "Julia's", "word": "Julia's", "wikidata": "Q123421877", "names": ["Julia's"], "template": "fastFood", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "bake-my-day": { "name": "Bake my Day", "word": "Bake my Day", "names": ["Bake my Day"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "menspire": { "name": "Menspire", "word": "Menspire", "names": ["Menspire"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "levi-s": { "name": "Levi's", "word": "Levi's", "wikidata": "Q127962", "names": ["Levi's"], "template": "clothes", "fascia": "#ffffff", "letters": "#c01030", "pois": 3 }, "nespresso": { "name": "Nespresso", "word": "Nespresso", "wikidata": "Q301301", "names": ["Nespresso"], "template": "cafe", "fascia": "#111111", "letters": "#ffffff", "pois": 3 }, "bever": { "name": "Bever", "word": "Bever", "wikidata": "Q123596881", "names": ["Bever"], "template": "clothes", "fascia": "#ffffff", "letters": "#204040", "goods": "sports", "pois": 3 }, "flying-tiger-copenhagen": { "name": "Flying Tiger Copenhagen", "word": "Flying Tiger Copenhagen", "wikidata": "Q2786319", "names": ["Flying Tiger Copenhagen"], "template": "variety", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "bagelboy": { "name": "Bagelboy", "word": "Bagelboy", "names": ["Bagelboy", "BagelBoy"], "template": "takeaway", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kadinsky": { "name": "Kadinsky", "word": "Kadinsky", "names": ["Kadinsky"], "template": "coffeeshop", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "old-amsterdam-cheese-store": { "name": "Old Amsterdam Cheese Store", "word": "Old Amsterdam Cheese Store", "names": ["Old Amsterdam Cheese Store"], "template": "cheese", "fascia": "#1f1c1a", "letters": "#ffffff", "pois": 3 }, "kaldi": { "name": "Kaldi", "word": "Kaldi", "wikidata": "Q136352595", "names": ["Kaldi"], "template": "cafe", "fascia": "#ffffff", "letters": "#705030", "pois": 3 }, "the-lebanese-sajeria": { "name": "The Lebanese Sajeria", "word": "The Lebanese Sajeria", "names": ["The Lebanese Sajeria"], "template": "eatery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "lush": { "name": "Lush", "word": "Lush", "wikidata": "Q1585448", "names": ["Lush"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#00a040", "pois": 3 }, "la-panetteria": { "name": "La Panetteria", "word": "La Panetteria", "names": ["La Panetteria"], "template": "bakery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "mac-cosmetics": { "name": "MAC Cosmetics", "word": "MAC Cosmetics", "wikidata": "Q2624442", "names": ["MAC Cosmetics"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#100000", "pois": 3 }, "kiehl-s": { "name": "Kiehl's", "word": "Kiehl's", "wikidata": "Q3196447", "names": ["Kiehl's"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pandora": { "name": "Pandora", "word": "Pandora", "wikidata": "Q2241604", "names": ["Pandora"], "template": "cosmetics", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "kvik": { "name": "Kvik", "word": "Kvik", "wikidata": "Q12323219", "names": ["Kvik"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "coco-and-sebas": { "name": "Coco & Sebas", "word": "Coco & Sebas", "wikidata": "Q137915921", "names": ["Coco & Sebas"], "template": "nuts", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-bakkerszonen": { "name": "De Bakkerszonen", "word": "De Bakkerszonen", "names": ["De Bakkerszonen"], "template": "bakery", "fascia": "#111111", "letters": "#a06020", "pois": 3 }, "mr-sushi": { "name": "Mr. Sushi", "word": "Mr. Sushi", "names": ["Mr. Sushi"], "template": "japanese", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "johnny-s-burger-company": { "name": "Johnny's Burger Company", "word": "Johnny's Burger Company", "wikidata": "Q108920805", "names": ["Johnny's Burger Company"], "template": "fastFood", "fascia": "#ffffff", "letters": "#e02020", "pois": 3 }, "maxi-zoo": { "name": "Maxi Zoo", "word": "Maxi Zoo", "wikidata": "Q108403242", "names": ["Maxi Zoo"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pieter-bas": { "name": "Pieter Bas", "word": "Pieter Bas", "names": ["Pieter Bas"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "eazie": { "name": "Eazie", "word": "Eazie", "wikidata": "Q123412939", "names": ["Eazie"], "template": "fastFood", "fascia": "#ffffff", "letters": "#301020", "pois": 3 }, "norah": { "name": "Norah", "word": "Norah", "wikidata": "Q136475857", "names": ["Norah"], "template": "clothes", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "makker": { "name": "Makker", "word": "Makker", "wikidata": "Q137169736", "names": ["Makker"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "shell-select": { "name": "Shell Select", "word": "Shell Select", "wikidata": "Q124359752", "names": ["Shell Select"], "template": "supermarket", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "schoonenberg": { "name": "Schoonenberg", "word": "Schoonenberg", "wikidata": "Q109186345", "names": ["Schoonenberg"], "template": "optician", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "praxis-city": { "name": "Praxis City", "word": "Praxis City", "wikidata": "Q124871026", "names": ["Praxis City"], "template": "variety", "fascia": "#363437", "letters": "#ffd500", "pois": 3 }, "claudia-strater": { "name": "Claudia Str\xE4ter", "word": "Claudia Str\xE4ter", "wikidata": "Q52903369", "names": ["Claudia Str\xE4ter"], "template": "clothes", "fascia": "#ffffff", "letters": "#1d1d1b", "pois": 3 }, "thephonelab": { "name": "ThePhoneLab", "word": "ThePhoneLab", "names": ["ThePhoneLab"], "template": "phone", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "cut-throat": { "name": "Cut Throat", "word": "Cut Throat", "names": ["Cut Throat", "Cut throat"], "template": "hairdresser", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "de-japanner": { "name": "De Japanner", "word": "De Japanner", "names": ["De Japanner"], "template": "eatery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "pipoos": { "name": "pipoos", "word": "pipoos", "wikidata": "Q106581278", "names": ["pipoos"], "template": "variety", "fascia": "#ffffff", "letters": "#d00000", "pois": 3 }, "karwei": { "name": "Karwei", "word": "Karwei", "wikidata": "Q2097480", "names": ["Karwei"], "template": "variety", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "halal-fried-chicken": { "name": "Halal Fried Chicken", "word": "Halal Fried Chicken", "wikidata": "Q108133913", "names": ["Halal Fried Chicken"], "template": "fastFood", "fascia": "#6b2330", "letters": "#ffffff", "pois": 3 }, "victoria-s-secret": { "name": "Victoria's Secret", "word": "Victoria's Secret", "wikidata": "Q332477", "names": ["Victoria's Secret"], "template": "clothes", "fascia": "#ffffff", "letters": "#303030", "pois": 3 }, "burberry": { "name": "Burberry", "word": "Burberry", "wikidata": "Q390107", "names": ["Burberry"], "template": "clothes", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "doppio-espresso": { "name": "Doppio Espresso", "word": "Doppio Espresso", "wikidata": "Q108927102", "names": ["Doppio Espresso"], "template": "cafe", "fascia": "#3a2a22", "letters": "#ffffff", "pois": 3 }, "bakkerij-kara-firin": { "name": "Bakkerij Kara Firin", "word": "Bakkerij Kara Firin", "names": ["Bakkerij Kara Firin"], "template": "turkishBakery", "fascia": "#2b1c14", "letters": "#ffffff", "pois": 3 }, "fiets-and-service": { "name": "Fiets & Service", "word": "Fiets & Service", "wikidata": "Q134972535", "names": ["Fiets & Service"], "template": "bike", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "sanistunter": { "name": "Sanistunter", "word": "Sanistunter", "wikidata": "Q131799590", "names": ["Sanistunter"], "template": "variety", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "abn-amro": { "name": "ABN AMRO", "word": "ABN AMRO", "names": ["ABN AMRO"], "template": "office", "fascia": "#ffffff", "letters": "#004040", "pois": 3 }, "asn-bank": { "name": "ASN Bank", "word": "ASN Bank", "names": ["ASN Bank"], "template": "office", "fascia": "#ffffff", "letters": "#505050", "pois": 3 }, "autotaalglas": { "name": "Autotaalglas", "word": "Autotaalglas", "names": ["Autotaalglas"], "template": "garage", "fascia": "#123a6b", "letters": "#ffffff", "pois": 3 }, "basic-fit": { "name": "Basic-Fit", "word": "Basic-Fit", "names": ["Basic-Fit", "Basic Fit"], "template": "fitness", "fascia": "#ffffff", "letters": "#e06000", "pois": 3 }, "bershka": { "name": "Bershka", "word": "Bershka", "names": ["Bershka"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "calzedonia": { "name": "Calzedonia", "word": "Calzedonia", "names": ["Calzedonia"], "template": "lingerie", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "cannibale-royale": { "name": "Cannibale Royale", "word": "Cannibale Royale", "names": ["Cannibale Royale", "Cannibale Royale du Nord", "Cannibale Royale Lange Niezel"], "template": "eatery", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "carglass": { "name": "Carglass", "word": "Carglass", "names": ["Carglass"], "template": "garage", "fascia": "#ffffff", "letters": "#d02010", "pois": 3 }, "chatime": { "name": "Chatime", "word": "Chatime", "names": ["Chatime"], "template": "coffeeBar", "fascia": "#4a2f7a", "letters": "#ffffff", "pois": 3 }, "coolblue": { "name": "Coolblue", "word": "Coolblue", "names": ["Coolblue"], "template": "appliance", "fascia": "#ffffff", "letters": "#f06000", "pois": 3 }, "cos": { "name": "COS", "word": "COS", "names": ["COS"], "template": "boutique", "fascia": "#ffffff", "letters": "#101010", "pois": 3 }, "d-reizen": { "name": "D-reizen", "word": "D-reizen", "names": ["D-reizen", "D Reizen"], "template": "travelAgency", "fascia": "#ff7a00", "letters": "#ffffff", "pois": 3 }, "diesel": { "name": "Diesel", "word": "Diesel", "names": ["Diesel"], "template": "boutique", "fascia": "#d5001c", "letters": "#ffffff", "pois": 3 }, "ecco": { "name": "ECCO", "word": "ECCO", "names": ["ECCO"], "template": "shoeShop", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "gauchos": { "name": "Gauchos", "word": "Gauchos", "names": ["Gauchos"], "template": "steakhouse", "fascia": "#ffffff", "letters": "#909090", "pois": 3 }, "kwik-fit": { "name": "Kwik Fit", "word": "Kwik Fit", "names": ["Kwik Fit", "KwikFit"], "template": "garage", "fascia": "#ffffff", "letters": "#004080", "pois": 3 }, "livera": { "name": "Livera", "word": "Livera", "names": ["Livera"], "template": "lingerie", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "ms-mode": { "name": "MS Mode", "word": "MS Mode", "names": ["MS Mode"], "template": "boutique", "fascia": "#ffffff", "letters": "#202010", "pois": 3 }, "plts": { "name": "PLTS", "word": "PLTS", "names": ["PLTS"], "template": "fitness", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "pull-and-bear": { "name": "Pull & Bear", "word": "Pull & Bear", "names": ["Pull & Bear"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "rabobank": { "name": "Rabobank", "word": "Rabobank", "names": ["Rabobank"], "template": "office", "fascia": "#ffffff", "letters": "#203090", "pois": 3 }, "saint-jean": { "name": "Saint-Jean", "word": "Saint-Jean", "names": ["Saint-Jean", "Saint Jean"], "template": "bakery", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "shurgard": { "name": "Shurgard", "word": "Shurgard", "names": ["Shurgard", "Shurgard Self Storage"], "template": "office", "fascia": "#cf0a2c", "letters": "#ffffff", "pois": 3 }, "sportcity": { "name": "SportCity", "word": "SportCity", "names": ["SportCity"], "template": "fitness", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 }, "stradivarius": { "name": "Stradivarius", "word": "Stradivarius", "names": ["Stradivarius"], "template": "boutique", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "sundays": { "name": "Sunday's", "word": "Sunday's", "names": ["Sunday's"], "template": "beautySalon", "fascia": "#ffffff", "letters": "#0050a0", "pois": 3 }, "swapfiets": { "name": "Swapfiets", "word": "Swapfiets", "names": ["Swapfiets"], "template": "bike", "fascia": "#ffffff", "letters": "#00a0e0", "pois": 3 }, "takumi": { "name": "Takumi", "word": "Takumi", "names": ["Takumi", "Takumi Ramen"], "template": "japanese", "fascia": "#ffffff", "letters": "#000000", "pois": 3 }, "tommy-hilfiger": { "name": "Tommy Hilfiger", "word": "Tommy Hilfiger", "names": ["Tommy Hilfiger"], "template": "boutique", "fascia": "#ffffff", "letters": "#001040", "pois": 3 }, "tours-and-tickets": { "name": "Tours & Tickets", "word": "Tours & Tickets", "names": ["Tours & Tickets"], "template": "travelAgency", "fascia": "#ffffff", "letters": "#f03030", "pois": 3 }, "tui": { "name": "TUI", "word": "TUI", "names": ["TUI"], "template": "travelAgency", "fascia": "#ffffff", "letters": "#d00010", "pois": 3 }, "urban-outfitters": { "name": "Urban Outfitters", "word": "Urban Outfitters", "names": ["Urban Outfitters"], "template": "boutique", "fascia": "#ffffff", "letters": "#201020", "pois": 3 }, "warmteservice": { "name": "Warmteservice", "word": "Warmteservice", "names": ["Warmteservice"], "template": "hardware", "fascia": "#1d1d1b", "letters": "#ffffff", "pois": 3 } };
 
   // src/canalRecall/retailChains.ts
   var RETAIL_CHAINS = RETAIL_CHAINS_GEN;
@@ -12840,7 +12854,7 @@
     const text = String(raw || "").trim();
     if (!text) return "";
     const key = `kind.${camel(text)}`;
-    return key in CATALOGS.en ? t(key) : text.toUpperCase();
+    return key in CATALOGS.en ? t(key) : text.charAt(0).toUpperCase() + text.slice(1);
   }
 
   // src/canalRecall/game/footerFit.ts
@@ -12964,6 +12978,63 @@
     }
   }
 
+  // src/canalRecall/game/mapMarker.ts
+  var TAG_HEIGHT = 30;
+  var PAD = 11;
+  var GAP2 = 6;
+  var MARGIN = 12;
+  function tagBox(tag, textWidth) {
+    const w = Math.min(tag.maxWidth, Math.ceil(textWidth) + PAD * 2);
+    return { x: Math.max(MARGIN, Math.min(tag.within - w - MARGIN, tag.x - w / 2)), y: tag.y - TAG_HEIGHT / 2, w, h: TAG_HEIGHT };
+  }
+  function drawMapTag(ctx, tag) {
+    const lead = tag.lead ? `500 13px ${hudSurface.fontUi}` : "", main = `600 14px ${hudSurface.fontUi}`;
+    ctx.save();
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.font = lead || main;
+    const leadWidth = tag.lead ? ctx.measureText(tag.lead).width + GAP2 : 0;
+    ctx.font = main;
+    const box = tagBox(tag, leadWidth + ctx.measureText(tag.text).width);
+    if (tag.anchor) {
+      ctx.strokeStyle = hudSurface.cardSolid;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(tag.anchor.x, box.y + box.h);
+      ctx.lineTo(tag.anchor.x, tag.anchor.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(tag.anchor.x, tag.anchor.y, tag.strong ? 6 : 4, 0, Math.PI * 2);
+      ctx.fillStyle = tag.strong ? hudSurface.accent : hudSurface.ink;
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.shadowColor = hudSurface.shadow;
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = hudSurface.cardSolid;
+    ctx.beginPath();
+    ctx.roundRect(box.x, box.y, box.w, box.h, 6);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    if (tag.strong) {
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = hudSurface.accent;
+      ctx.stroke();
+    }
+    const middle = box.y + box.h / 2 + 0.5;
+    if (tag.lead) {
+      ctx.font = lead;
+      ctx.fillStyle = hudSurface.inkMuted;
+      ctx.fillText(tag.lead, box.x + PAD, middle);
+    }
+    ctx.font = main;
+    ctx.fillStyle = hudSurface.ink;
+    ctx.fillText(tag.text, box.x + PAD + leadWidth, middle, box.w - PAD * 2 - leadWidth);
+    ctx.restore();
+    return box;
+  }
+
   // src/canalRecall/game/rideHud.ts
   var NEEDLE_STEP = 4;
   function needleDegrees(screenAngle) {
@@ -12977,7 +13048,7 @@
     if (input2.feedback) notes.push({ id: "feedback", text: input2.feedback });
     if (input2.score && input2.attempts > 0) notes.push({ id: "score", text: input2.score });
     const here = input2.hidden ? { name: "", hidden: true, sub: input2.neighborhood || void 0 } : input2.street ? { name: input2.street, sub: input2.neighborhood || void 0, reveal: input2.reveal || void 0 } : input2.neighborhood ? { name: input2.neighborhood } : null;
-    return { compact: input2.compact, stacked: input2.stacked, here, notes, goal: input2.goal };
+    return { compact: input2.compact, stacked: input2.stacked, ...input2.lead && here && !here.hidden ? { lead: input2.lead } : {}, here, notes, goal: input2.goal };
   }
   function rideHudOn() {
     if (cachedOn === null) {
@@ -13005,130 +13076,6 @@
   }
 
   // src/canalRecall/game/pauseCard.ts
-  var PAUSE_DESKTOP = {
-    padX: 32,
-    padTop: 22,
-    padBottom: 20,
-    maxCardW: 520,
-    minInnerW: 240,
-    titleSize: 30,
-    subtitleSize: 13,
-    statsSize: 12,
-    keyGap: 22,
-    rowGap: 6
-  };
-  var PAUSE_PHONE = {
-    padX: 18,
-    padTop: 18,
-    padBottom: 16,
-    maxCardW: 360,
-    minInnerW: 260,
-    titleSize: 26,
-    subtitleSize: 13,
-    statsSize: 12,
-    buttonH: 44,
-    rowGap: 8,
-    buttonPadX: 24
-  };
-  var EDGE = 12;
-  var ELLIPSIS2 = "\u2026";
-  function pauseFonts(fonts, compact) {
-    const spec = compact ? PAUSE_PHONE : PAUSE_DESKTOP;
-    return {
-      title: `800 ${spec.titleSize}px ${fonts.plaque}`,
-      subtitle: `500 ${spec.subtitleSize}px ${fonts.ui}`,
-      stats: `500 ${spec.statsSize}px ${fonts.ui}`,
-      button: "700 14px system-ui, sans-serif"
-    };
-  }
-  function fitLine(measure, text, font, maxW) {
-    if (!text || measure(text, font) <= maxW) return text;
-    let cut = text;
-    while (cut.length > 1) {
-      const space = cut.lastIndexOf(" ", cut.length - 2);
-      cut = space > 0 && measure(cut.slice(0, space) + ELLIPSIS2, font) <= maxW ? cut.slice(0, space) : cut.slice(0, -1);
-      if (measure(cut.trimEnd() + ELLIPSIS2, font) <= maxW) return cut.trimEnd() + ELLIPSIS2;
-    }
-    return ELLIPSIS2;
-  }
-  function pauseCardLayout(measure, strings, viewport, fonts) {
-    const compact = viewport.compact;
-    const spec = compact ? PAUSE_PHONE : PAUSE_DESKTOP;
-    const font = pauseFonts(fonts, compact);
-    const maxCardW = Math.max(160, Math.min(spec.maxCardW, viewport.width - EDGE * 2));
-    const maxInner = maxCardW - spec.padX * 2;
-    let actionRows;
-    let rowH;
-    if (compact) {
-      rowH = PAUSE_PHONE.buttonH;
-      actionRows = strings.actions.map((action, index2) => ({
-        indices: [index2],
-        w: Math.min(maxInner, measure(action.caption, font.button) + PAUSE_PHONE.buttonPadX * 2)
-      }));
-    } else {
-      rowH = KEYCAP_ROW_H;
-      const widths = strings.actions.map((action) => keycapActionWidth(measure, action, fonts.mono));
-      actionRows = wrapKeycapRows(widths, maxInner, PAUSE_DESKTOP.keyGap).map((indices) => ({
-        indices,
-        w: indices.reduce((sum, i) => sum + widths[i], 0) + (indices.length - 1) * PAUSE_DESKTOP.keyGap
-      }));
-    }
-    const titleText = fitLine(measure, strings.title, font.title, maxInner);
-    const statsText = fitLine(measure, strings.stats, font.stats, maxInner);
-    const subtitleText = fitLine(measure, strings.subtitle, font.subtitle, maxInner);
-    const titleW = measure(titleText, font.title);
-    const statsW = statsText ? measure(statsText, font.stats) : 0;
-    const subtitleW = subtitleText ? measure(subtitleText, font.subtitle) : 0;
-    const innerW = Math.min(maxInner, Math.max(spec.minInnerW, titleW, statsW, subtitleW, ...actionRows.map((row) => row.w)));
-    const cardW = Math.ceil(innerW + spec.padX * 2);
-    let y = spec.padTop;
-    const titleBaseline = y + Math.round(spec.titleSize * 0.8);
-    y += spec.titleSize;
-    let subtitleBaseline = 0;
-    if (subtitleText) {
-      y += 6;
-      subtitleBaseline = y + Math.round(spec.subtitleSize * 0.85);
-      y += spec.subtitleSize + 3;
-    }
-    y += compact ? 14 : 16;
-    const actionsTop = y;
-    y += actionRows.length * rowH + Math.max(0, actionRows.length - 1) * spec.rowGap;
-    let statsBaseline = 0;
-    if (statsText) {
-      y += compact ? 12 : 14;
-      statsBaseline = y + Math.round(spec.statsSize * 0.85);
-      y += spec.statsSize + 3;
-    }
-    y += spec.padBottom;
-    const cardH = Math.round(y);
-    const cardX = Math.round((viewport.width - cardW) / 2);
-    const cardY = Math.round((viewport.height - cardH) / 2);
-    const cx = cardX + cardW / 2;
-    const line = (text, f, width, baseline) => ({ text, font: f, x: cx, baseline: cardY + baseline, width });
-    const rows = actionRows.map((row, r) => {
-      const w = compact ? innerW : row.w;
-      const x = cx - w / 2;
-      const top = cardY + actionsTop + r * (rowH + spec.rowGap);
-      let ax = x;
-      const items = row.indices.map((index2) => {
-        const iw = compact ? w : keycapActionWidth(measure, strings.actions[index2], fonts.mono);
-        const item = { index: index2, x: ax, w: iw };
-        ax += iw + (compact ? 0 : PAUSE_DESKTOP.keyGap);
-        return item;
-      });
-      return { x, top, w, h: rowH, items };
-    });
-    return {
-      compact,
-      card: { x: cardX, y: cardY, w: cardW, h: cardH },
-      inner: { left: cardX + spec.padX, right: cardX + cardW - spec.padX },
-      cx,
-      title: line(titleText, font.title, titleW, titleBaseline),
-      subtitle: subtitleText ? line(subtitleText, font.subtitle, subtitleW, subtitleBaseline) : null,
-      rows,
-      stats: statsText ? line(statsText, font.stats, statsW, statsBaseline) : null
-    };
-  }
   function formatPauseTime(seconds) {
     const s = Math.max(0, Math.floor(Number.isFinite(seconds) ? seconds : 0));
     const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
@@ -13138,58 +13085,6 @@
   function pauseStatsText(t2, ride) {
     const vars = { time: formatPauseTime(ride.timeS), km: formatRideDistance(ride.km, { routed: true }).replace(/ km$/, "") };
     return !ride.freeRide && ride.attempts > 0 ? t2("ride.pauseSummary", { ...vars, correct: ride.correct, attempts: ride.attempts }) : t2("ride.pauseStats", vars);
-  }
-  function drawPauseCard(ctx, layout, actions, paint) {
-    paint.paper(layout.card);
-    ctx.textAlign = "center";
-    ctx.fillStyle = paint.ink;
-    ctx.font = layout.title.font;
-    ctx.fillText(layout.title.text, layout.cx, layout.title.baseline);
-    if (layout.subtitle) {
-      ctx.fillStyle = paint.muted;
-      ctx.font = layout.subtitle.font;
-      ctx.fillText(layout.subtitle.text, layout.cx, layout.subtitle.baseline);
-    }
-    const bounds = [];
-    for (const row of layout.rows) {
-      for (const item of row.items) {
-        const action = actions[item.index];
-        const done = paint.doneId === action.id;
-        if (layout.compact) {
-          const primary = action.id === "resume";
-          const box = { x: item.x, y: row.top, w: item.w, h: row.h };
-          ctx.fillStyle = primary ? paint.copper : "rgba(31,28,23,.05)";
-          paint.roundRect(ctx, box.x, box.y, box.w, box.h, 12);
-          ctx.fill();
-          if (!primary) {
-            ctx.strokeStyle = paint.rule;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-          ctx.textAlign = "center";
-          ctx.fillStyle = primary ? "#1f1c17" : done ? paint.good : paint.ink;
-          ctx.font = "700 14px system-ui, sans-serif";
-          ctx.fillText(action.caption, box.x + box.w / 2, box.y + 28);
-          bounds.push({ ...box, id: action.id });
-        } else {
-          ctx.textAlign = "left";
-          const drawn = drawKeycapAction(ctx, paint.roundRect, { x: item.x, top: row.top }, action, {
-            ink: paint.ink,
-            muted: paint.muted,
-            fontMono: paint.fontMono,
-            captionColour: done ? paint.good : void 0
-          }, paint.mouse);
-          bounds.push({ ...drawn.bounds, id: action.id });
-        }
-      }
-    }
-    if (layout.stats) {
-      ctx.textAlign = "center";
-      ctx.fillStyle = paint.muted;
-      ctx.font = layout.stats.font;
-      ctx.fillText(layout.stats.text, layout.cx, layout.stats.baseline);
-    }
-    return bounds;
   }
 
   // src/canalRecall/game/presentationRuntime.ts
@@ -13519,21 +13414,15 @@
       ctx.arc(here.x, here.y, 7, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
-      const tag = "YOU";
-      ctx.font = `800 12px ${surface.fontPlaque}`;
-      const tagWidth = ctx.measureText(tag).width + 16;
-      const tagRect = { x: Math.round(here.x - tagWidth / 2), y: Math.round(here.y - 38), width: tagWidth, height: 20 };
-      this.hud.paperCard(ctx, tagRect, { solid: true, radius: 6 });
-      ctx.fillStyle = surface.ink;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(tag, here.x, tagRect.y + 11);
+      drawMapTag(ctx, { x: here.x, y: here.y - 32, text: t("ride.you"), maxWidth: 120, within: CANVAS_W });
       const layout = this._hudRects();
       const hintY = layout.dpad ? layout.dpad.cy : CANVAS_H - 28;
-      const hint2 = layout.mode === "compact" ? "tap to start riding" : "press any key to start";
-      ctx.font = `600 12px ${surface.fontUi}`;
+      const hint2 = t(layout.mode === "compact" ? "ride.tapToStart" : "ride.keyToStart");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `500 14px ${surface.fontUi}`;
       const hintWidth = ctx.measureText(hint2).width + 24;
-      this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 12, width: hintWidth, height: 24 }, { radius: 9 });
+      this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 16, width: hintWidth, height: 32 }, { radius: 6 });
       ctx.fillStyle = surface.inkMuted;
       ctx.fillText(hint2, CANVAS_W / 2, hintY + 1);
       ctx.restore();
@@ -13707,9 +13596,7 @@
           const { x, y } = this._eventPoint(event);
           const hit = (bounds) => x >= bounds.x && x <= bounds.x + bounds.w && y >= bounds.y && y <= bounds.y + bounds.h;
           const finish = this.state === GameState.FINISHED && this._finishButtonBounds?.find(hit);
-          const pause = this.state === GameState.PAUSED && this._pauseButtonBounds?.find(hit);
           if (finish) this._runFinishTap(finish.id);
-          else if (pause && this._runPauseAction) this._runPauseAction(pause.id);
           else if (this._recenterBtnBounds && hit(this._recenterBtnBounds)) this._recenterCamera();
           else if (this._landmarkCloseBounds && hit(this._landmarkCloseBounds)) this._clearLandmarkNotice();
           else if (this._landmarkActionBounds && hit(this._landmarkActionBounds)) this._noticeLandmark();
@@ -13720,10 +13607,10 @@
         dragging = false;
       });
     }
-    /** The arrival or pause card action under a canvas point (logical units, as `_eventPoint` returns), or null. */
+    /** The canvas arrival card's action under a canvas point (logical units, as `_eventPoint` returns), or null. */
     _overCardAction(point) {
       if (!point) return null;
-      const bounds = this.state === GameState.FINISHED ? this._finishButtonBounds : this.state === GameState.PAUSED ? this._pauseButtonBounds : null;
+      const bounds = this.state === GameState.FINISHED ? this._finishButtonBounds : null;
       const hit = bounds?.find((b) => point.x >= b.x && point.x <= b.x + b.w && point.y >= b.y && point.y <= b.y + b.h);
       return hit ? hit.id : null;
     }
@@ -13825,39 +13712,52 @@
      * sits below the plaque and minimap; on desktop between the top cards.
      */
     _renderFerryNotice(player, showMiniMap) {
+      this._ferryNoticeBottom = 0;
       if (this.freeRide) return;
       const handoverNotice = !player.ferryOrigin ? handoverNoticeState(player.ferryHandover) : null;
       if (!player.ferryOrigin && !handoverNotice) return;
       const ctx = this.ctx;
       const layout = this._hudRects();
-      const top = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : 72;
+      const top = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10 : this.camera.detached ? 118 : rideHudOn() ? 16 : 72;
       let title;
-      let destination;
+      let line;
       let alpha = 1;
       if (handoverNotice) {
-        title = this._placeNameNow(handoverNotice.title, "Docked");
-        destination = handoverNotice.subtitle;
+        title = this._placeNameNow(handoverNotice.title, t("ferry.docked"));
+        line = handoverNotice.subtitle;
         alpha = handoverNotice.alpha;
       } else {
         const origin = player.ferryOrigin;
         const isCanalBoat = player.ferryVessel === "boat";
-        title = isCanalBoat ? `Canalboat from ${this._placeNameNow(origin.name, "the dock")}` : `Ferry from ${this._placeNameNow(origin.name, "the pier")}`;
+        title = t(isCanalBoat ? "ferry.boatFrom" : "ferry.ferryFrom", { name: this._placeNameNow(origin.name, t("ferry.pier")) });
         const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-        destination = near ? `${this._placeNameNow(near.name, "Pier")} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike` : isCanalBoat ? "Steer to any canal dock or ferry pier to return to your bike" : `Dock at ${this._placeNameNow(player.ferryDestinations || "the connected terminal", "the other side")} or any ferry pier`;
+        line = near ? t("ferry.steerIn", { name: this._placeNameNow(near.name, t("ferry.pier")), metres: Math.max(1, Math.round(near.distance / PIXELS_PER_METER)) }) : isCanalBoat ? t("ferry.anyDock") : t("ferry.dockAt", { name: this._placeNameNow(player.ferryDestinations || t("ferry.otherSide"), t("ferry.otherSide")) });
       }
+      const surface = window.CanalRecallUi.hudSurface;
+      const titleFont = `700 18px ${surface.fontPlaque}`, lineFont = `500 14px ${surface.fontUi}`;
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.font = "600 15px sans-serif";
-      const width = Math.min(CANVAS_W - 24, Math.max(ctx.measureText(title).width, ctx.measureText(destination).width) + 28);
-      ctx.fillStyle = "#f3ecdd";
-      ctx.fillRect((CANVAS_W - width) / 2, top, width, 50);
-      ctx.fillStyle = "#243a47";
-      ctx.textAlign = "center";
-      ctx.fillText(title, CANVAS_W / 2, top + 20, width - 16);
-      ctx.font = "13px sans-serif";
-      ctx.fillText(destination, CANVAS_W / 2, top + 39, width - 16);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = titleFont;
+      const titleWidth = ctx.measureText(title).width;
+      ctx.font = lineFont;
+      const room = CANVAS_W - 24 - 28;
+      const lines = wrapText(ctx, line, Math.min(room, 420), 2);
+      const width = Math.min(room, Math.max(titleWidth, ...lines.map((text) => ctx.measureText(text).width))) + 28;
+      const height = 38 + lines.length * 19;
+      const x = Math.round((CANVAS_W - width) / 2);
+      this.hud.paperCard(ctx, { x, y: top, width, height }, { solid: true, radius: 10 });
+      this._ferryNoticeBottom = top + height;
+      ctx.fillStyle = surface.ink;
+      ctx.font = titleFont;
+      ctx.fillText(title, x + 14, top + 25, width - 28);
+      ctx.font = lineFont;
+      ctx.fillStyle = surface.inkMuted;
+      lines.forEach((text, i) => ctx.fillText(text, x + 14, top + 45 + i * 19, width - 28));
       ctx.restore();
     }
+    _ferryNoticeBottom;
     /**
      * Horizon & shoreline docking beacons:
      * - Aboard a ferry or canalboat (both routed and Free Ride): clear shoreline
@@ -13873,7 +13773,7 @@
       if (!piers.length) return;
       const layout = this._hudRects();
       const hudBottom = layout.mode === "compact" ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 14 : 78;
-      const topMargin = player.ferryOrigin && !this.freeRide ? hudBottom + 60 : hudBottom + 12;
+      const topMargin = Math.max(hudBottom, this._ferryNoticeBottom || 0) + 12;
       const viewport = {
         width: CANVAS_W,
         height: CANVAS_H,
@@ -13898,81 +13798,31 @@
       }
       if (!beacons.length && !edgeHint) return;
       const formatDist = (m) => m >= 1e3 ? `${(m / 1e3).toFixed(1)} km` : `${m} m`;
-      const drawPill = (x, y, w, h, r) => {
-        const ctx2 = this.ctx;
-        ctx2.beginPath();
-        ctx2.roundRect(x, y, w, h, r);
-      };
-      const ctx = this.ctx;
-      ctx.save();
       for (const b of beacons) {
-        const strong = b.primary || b.close;
         const isBoard = b.action === "board-boat";
-        const icon = isBoard ? "\u26F5" : "\u{1F6B2}";
-        const label = `${icon} ${this._placeNameNow(b.name, isBoard ? "Boat dock" : "Pier")} \xB7 ${formatDist(b.distanceM)}`;
-        ctx.font = strong ? "700 13px sans-serif" : "600 12px sans-serif";
-        const textW = ctx.measureText(label).width;
-        const padX = 11;
-        const pillW = Math.min(240, textW + padX * 2);
-        const pillH = strong ? 26 : 24;
-        const pillX = Math.max(12, Math.min(CANVAS_W - pillW - 12, b.anchorX - pillW / 2));
-        const pillY = b.badgeY - pillH / 2;
-        const fill2 = isBoard ? b.close ? "#185b73" : "rgba(24, 72, 92, 0.90)" : strong ? "#1d4f60" : "rgba(243, 236, 221, 0.94)";
-        const border = isBoard ? "#f3ecdd" : strong ? "#f3ecdd" : "#243a47";
-        const textColor = isBoard || strong ? "#fffaf0" : "#1d3240";
-        ctx.strokeStyle = strong || isBoard ? "rgba(255, 250, 240, 0.92)" : "rgba(36, 58, 71, 0.72)";
-        ctx.lineWidth = strong ? 2.5 : 1.75;
-        ctx.beginPath();
-        ctx.moveTo(b.anchorX, pillY + pillH);
-        ctx.lineTo(b.anchorX, b.anchorY);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(b.anchorX, b.anchorY, b.close ? 6 : 4, 0, Math.PI * 2);
-        ctx.fillStyle = fill2;
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = border;
-        ctx.stroke();
-        ctx.shadowColor = "rgba(12, 24, 34, 0.28)";
-        ctx.shadowBlur = 6;
-        ctx.shadowOffsetY = 2;
-        drawPill(pillX, pillY, pillW, pillH, pillH / 2);
-        ctx.fillStyle = fill2;
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.lineWidth = strong ? 2 : 1.25;
-        ctx.strokeStyle = border;
-        ctx.stroke();
-        ctx.fillStyle = textColor;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+        drawMapTag(this.ctx, {
+          x: b.anchorX,
+          y: b.badgeY,
+          anchor: { x: b.anchorX, y: b.anchorY },
+          strong: b.primary || b.close,
+          lead: isBoard ? t("ferry.boat") : t("ferry.bike"),
+          text: `${this._placeNameNow(b.name, isBoard ? t("ferry.boatDock") : t("ferry.pier"))}  \xB7  ${formatDist(b.distanceM)}`,
+          maxWidth: 260,
+          within: CANVAS_W
+        });
       }
       if (edgeHint) {
-        const arrow = edgeHint.side === "left" ? "\u25C0 " : " \u25B6";
-        const core = `\u{1F6B2} ${this._placeNameNow(edgeHint.name, "Pier")} \xB7 ${formatDist(edgeHint.distanceM)}`;
-        const label = edgeHint.side === "left" ? `${arrow}${core}` : `${core}${arrow}`;
-        ctx.font = "700 13px sans-serif";
-        const pillW = Math.min(250, ctx.measureText(label).width + 22);
-        const pillH = 28;
-        const pillX = edgeHint.side === "left" ? 14 : CANVAS_W - pillW - 14;
-        const pillY = Math.max(topMargin + 12, Math.min(CANVAS_H * 0.42, CANVAS_H - 120));
-        ctx.shadowColor = "rgba(12, 24, 34, 0.32)";
-        ctx.shadowBlur = 8;
-        ctx.shadowOffsetY = 2;
-        drawPill(pillX, pillY, pillW, pillH, pillH / 2);
-        ctx.fillStyle = "#1d4f60";
-        ctx.fill();
-        ctx.shadowColor = "transparent";
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = "#f3ecdd";
-        ctx.stroke();
-        ctx.fillStyle = "#fffaf0";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+        const left = edgeHint.side === "left";
+        const name = `${this._placeNameNow(edgeHint.name, t("ferry.pier"))}  \xB7  ${formatDist(edgeHint.distanceM)}`;
+        drawMapTag(this.ctx, {
+          x: left ? 0 : CANVAS_W,
+          y: Math.max(topMargin + 26, Math.min(CANVAS_H * 0.42, CANVAS_H - 120)),
+          text: left ? `\u2190  ${name}` : `${name}  \u2192`,
+          strong: true,
+          maxWidth: 260,
+          within: CANVAS_W
+        });
       }
-      ctx.restore();
     }
     /**
      * Chase view: look up at a tall highlighted landmark ahead (game/landmarkSightline.ts, ride review J3). Desktop
@@ -14014,6 +13864,7 @@
       if (this.state !== GameState.FINISHED && this._arrivalKey) this._clearArrivalCard();
       if (this._delivery) this._deliveryTick();
       if (this.state !== GameState.RACING && this.state !== GameState.PAUSED || this._intro) this._clearRideHud();
+      if (this.state !== GameState.PAUSED) this._clearPauseCard();
       this._syncViewportSize();
       const ctx = this.ctx;
       const backingScale = this.viewport?.backingScale || 1;
@@ -14170,7 +14021,7 @@
         vehicleBox = glyphBox(at.x, at.y, (Math.max(p.length || 30, p.width || 12) / 2 * 1.35 + 3) * (this.camera.zoom || 1));
       }
       this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
-      this.track.startTagGone = !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
+      this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
       const asked = this.quizPromptName || this.quizCandidateName || "";
       const withheld = withheldNames(this);
       const shownText = (text) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), text);
@@ -14273,7 +14124,8 @@
       const distanceToFinish = this._hudDistanceToFinishPx();
       const merged = this._hudRects().destinationInRecall;
       const called = this._junctionAsked();
-      const signName = called ? t("ride.call.plaque", { name: displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) }) : visibleRouteName;
+      const calledName = called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : "";
+      const signName = !called ? visibleRouteName : rideHudOn() ? calledName : t("ride.call.plaque", { name: calledName });
       const signHidden = !called && routeAnswerHidden;
       const signRevealed = !!this._signReveal && !routeAnswerHidden && (this._signReveal.name === (called || roadName) || !called && this._signReveal.name === visibleRouteName);
       const neighborhood = called ? "" : this.currentNeighborhood;
@@ -14284,7 +14136,8 @@
           answerHidden: signHidden,
           signRevealed,
           neighborhood,
-          tally: teachTally,
+          tally: called ? "" : teachTally,
+          lead: called ? t("ride.call.tally") : "",
           feedback: free ? "" : feedback,
           restrictionNote,
           finishAngle,
@@ -14379,6 +14232,7 @@
         street: view.routeName,
         hidden: view.answerHidden,
         neighborhood: this._placeNameNow(view.neighborhood || "", ""),
+        lead: view.lead,
         reveal: view.signRevealed,
         // On a ride that teaches, the streets met; it has nothing to say before the first one.
         score: free || this._delivery ? null : view.tally !== null ? view.tally : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
@@ -14403,6 +14257,7 @@
       for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
     }
     _clearRideHud() {
+      this._syncNotice(null);
       if (!this._rideHudKey) return;
       this._rideHudKey = "";
       this._rideCards = null;
@@ -14496,17 +14351,17 @@
       const ctx = this.ctx;
       const layout = this._hudRects();
       const compact = layout.mode === "compact";
-      const width = compact ? 132 : 110, height = compact ? 44 : 28;
+      const width = compact ? 132 : 116, height = compact ? 44 : 36;
       const x = Math.round(CANVAS_W / 2 - width / 2);
       const y = Math.round(compact ? layout.destination.y + layout.destination.height + 10 : 70);
       const surface = window.CanalRecallUi.hudSurface;
-      this.hud.paperCard(ctx, { x, y, width, height }, { solid: true, radius: compact ? 14 : 8 });
+      this.hud.paperCard(ctx, { x, y, width, height }, { solid: true, radius: 6 });
       ctx.save();
-      ctx.fillStyle = surface.accent;
-      ctx.font = `700 12px ${surface.fontPlaque}`;
+      ctx.fillStyle = surface.ink;
+      ctx.font = `600 14px ${surface.fontUi}`;
       ctx.textAlign = "center";
       ctx.textBaseline = "alphabetic";
-      const label = "RE-CENTER";
+      const label = t("ride.recenter");
       const metrics = ctx.measureText(label);
       const textY = y + height / 2 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
       ctx.fillText(label, CANVAS_W / 2, textY);
@@ -14627,47 +14482,40 @@
       this.ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
     }
     // ---- Pause ----
+    _pauseKey;
     _renderPaused() {
-      const ctx = this.ctx;
-      const compact = this.viewport.mode === "compact";
-      ctx.fillStyle = "rgba(28,24,18,0.34)";
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
       const actions = [
-        { id: "resume", key: "P / ESC", caption: t("ride.resume") },
+        { id: "resume", key: "P", caption: t("ride.resume"), primary: true },
         { id: "route", key: "M", caption: t("ride.routeSetup") }
       ];
       const copied = this._copiedTimer > 0;
       if (this._shareUrl) actions.push({ id: "copy", key: "C", caption: copied ? t("ride.linkCopied") : t("ride.shareRoute") });
       const free = !!this.freeRide;
-      const destination = free ? "" : this._destinationLabel();
-      const subtitle = free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : destination ? t("hud.toDestination", { name: destination }) : "";
-      const stats = pauseStatsText((key, vars) => t(key, vars), {
-        timeS: this._rideSeconds(),
-        km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
-        correct: this.quizCorrect,
-        attempts: this.quizAttempts,
-        freeRide: free
-      });
-      const surface = window.CanalRecallUi.hudSurface;
-      const fonts = { plaque: surface.fontPlaque, ui: surface.fontUi, mono: surface.fontMono };
-      const measure = (text, font) => {
-        ctx.font = font;
-        return ctx.measureText(text).width;
+      const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
+      const name = free || stop ? "" : this._destinationLabel();
+      const model = {
+        title: t("ride.paused"),
+        destination: name ? { label: t("hud.rideTo"), name } : null,
+        subtitle: free ? [t("freeRide.badge"), this.currentNeighborhood].filter(Boolean).join("  \xB7  ") : stop ? t("hud.rideToDue") : "",
+        stats: pauseStatsText((key2, vars) => t(key2, vars), {
+          timeS: this._rideSeconds(),
+          km: this._playerDistancePx() / PIXELS_PER_METER / 1e3,
+          correct: this.quizCorrect,
+          attempts: this.quizAttempts,
+          freeRide: free || !!this._delivery
+        }),
+        actions,
+        compact: this.viewport.mode === "compact"
       };
-      const layout = pauseCardLayout(measure, { title: t("ride.paused"), subtitle, stats, actions }, { width: CANVAS_W, height: CANVAS_H, compact }, fonts);
-      this._pauseCardLayout = layout;
-      this._pauseButtonBounds = drawPauseCard(ctx, layout, actions, {
-        ink: INK2,
-        muted: MUTED2,
-        copper: COPPER2,
-        rule: RULE2,
-        good: GOOD,
-        fontMono: surface.fontMono,
-        paper: (rect) => this.hud.paperCard(ctx, { x: rect.x, y: rect.y, width: rect.w, height: rect.h }, { solid: true, radius: 12 }),
-        roundRect,
-        doneId: copied ? "copy" : null,
-        mouse: compact ? null : this.hud.hoverPoint
-      });
+      const key = JSON.stringify(model);
+      if (key === this._pauseKey) return;
+      this._pauseKey = key;
+      this._overlay?.store.setPause?.(model);
+    }
+    _clearPauseCard() {
+      if (!this._pauseKey) return;
+      this._pauseKey = "";
+      this._overlay?.store.setPause?.(null);
     }
     // ---- The arrival card ----
     /**
@@ -14751,7 +14599,7 @@
       const photoUrl = image && image.complete && image.naturalWidth > 0 ? image.src : null;
       let story = null;
       if (tour) {
-        const where = t("ride.arrival.tourStop", { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+        const where = t("ride.arrival.tourStop", { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
         story = { kicker: where, text: tour.why, photoUrl: null };
       } else if (buurt?.text) {
         story = { kicker: t("ride.arrival.neighborhoodWiki"), text: buurt.text, photoUrl: null };
@@ -14932,9 +14780,9 @@
             ctx.fillStyle = MUTED2;
             ctx.font = `700 11px ${window.CanalRecallUi.hudSurface.fontMono}`;
             if (tour) {
-              const where = t("ride.arrival.tourStop", { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+              const where = t("ride.arrival.tourStop", { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
               const credit = [tour.sourceHost, tour.checked].filter(Boolean).join("  \xB7  ");
-              ctx.fillText(wrapText(ctx, credit ? `${where}  \xB7  ${credit.toUpperCase()}` : where, textW, 1)[0], textX, top + 10);
+              ctx.fillText(wrapText(ctx, credit ? `${where}  \xB7  ${credit}` : where, textW, 1)[0], textX, top + 10);
             } else if (buurt) {
               ctx.fillText(t("ride.arrival.neighborhoodWiki"), textX, top + 10);
             } else {
@@ -15214,9 +15062,9 @@
         });
         return blocks2;
       };
-      const MARGIN = 16;
-      const bottomReserve = compact ? 76 : MARGIN;
-      const room = CANVAS_H - MARGIN - bottomReserve;
+      const MARGIN2 = 16;
+      const bottomReserve = compact ? 76 : MARGIN2;
+      const room = CANVAS_H - MARGIN2 - bottomReserve;
       const spacing = (level2) => ({
         GAP: [16, 12, 10, 8][level2],
         PAD_TOP: [30, 24, 20, 18][level2],
@@ -15225,10 +15073,10 @@
       let level = 0;
       let blocks = buildBlocks(0);
       const measureCard = (lv, list2) => {
-        const { GAP: GAP3, PAD_TOP: PAD_TOP2, PAD_BOTTOM } = spacing(lv);
+        const { GAP: GAP4, PAD_TOP: PAD_TOP2, PAD_BOTTOM } = spacing(lv);
         let height = PAD_TOP2 + PAD_BOTTOM;
         list2.forEach((block, index2) => {
-          height += (index2 === 0 ? 0 : block.rule ? GAP3 * 2 : GAP3) + block.height;
+          height += (index2 === 0 ? 0 : block.rule ? GAP4 * 2 : GAP4) + block.height;
         });
         return height;
       };
@@ -15238,8 +15086,8 @@
         blocks = buildBlocks(level);
         cardH = measureCard(level, blocks);
       }
-      const { GAP: GAP2, PAD_TOP } = spacing(level);
-      const leadFor = (block, index2) => index2 === 0 ? 0 : block.rule ? GAP2 * 2 : GAP2;
+      const { GAP: GAP3, PAD_TOP } = spacing(level);
+      const leadFor = (block, index2) => index2 === 0 ? 0 : block.rule ? GAP3 * 2 : GAP3;
       let scale = Math.min(1, room / cardH);
       for (let pass = 0; compact && scale < 1 && touchButtonH * scale < 44 && pass < 4; pass++) {
         touchButtonH = Math.ceil(44 / scale * 4) / 4;
@@ -15247,7 +15095,7 @@
         cardH = measureCard(level, blocks);
         scale = Math.min(1, room / cardH);
       }
-      const cardY = scale < 1 ? MARGIN : Math.max(MARGIN, Math.min(
+      const cardY = scale < 1 ? MARGIN2 : Math.max(MARGIN2, Math.min(
         Math.round((CANVAS_H - cardH) / 2),
         CANVAS_H - cardH - bottomReserve
       ));

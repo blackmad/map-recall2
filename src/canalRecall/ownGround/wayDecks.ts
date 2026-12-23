@@ -850,9 +850,12 @@ export function narrowDryDeck(p: DeckProfile, core = DRY_CORE_HALF_M): void {
  * narrowDryDeck for a registered deck, per station (2026-12-22): its own width is the way's drawn one, which at the
  * Ringweg-Zuid slip (7381715) laid a 1-2 m strip of bare deck past the survey's edge, over the street. Where the survey
  * has the deck under the road line the station keeps the core and surveyDeckEdges sets the sides; an approach (ground-
- * level survey) keeps its width, which is what lifts the road there.
+ * level survey) keeps its width, which is what lifts the road there. The bridge under it is still built for the road's whole
+ * width (roadHalfWidth): from the core it came out as a 3 m footbridge, whose finer
+ * railings used up its triangles and left it without an underside (Hoogoorddreef 457960793).
  */
-export function narrowOnSurvey(p: Pick<DeckProfile, 'x' | 'y' | 'halfWidth'>, onDeckPoly: (x: number, y: number) => boolean, core = DRY_CORE_HALF_M): void {
+export function narrowOnSurvey(p: Pick<DeckProfile, 'x' | 'y' | 'halfWidth' | 'roadHalfWidth'>, onDeckPoly: (x: number, y: number) => boolean, core = DRY_CORE_HALF_M): void {
+  p.roadHalfWidth = Float64Array.from(p.halfWidth);
   for (let i = 0; i < p.x.length; i++) if (p.halfWidth[i] > core && onDeckPoly(p.x[i], p.y[i])) p.halfWidth[i] = core;
 }
 /** A dry way deck's family: no kit body or parapets (the survey draws its surface; the structure under it is not modelled, polish 2026-11-02: the pieces' parapets read as hairlines at the bus station). */

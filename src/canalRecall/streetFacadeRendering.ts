@@ -3,6 +3,7 @@ import { STYLE_DIMS, CELL_LAYER_COUNT } from './facadeCells.js';
 import { recipeForWall, type ArchitecturalRecipe, type StreetAppearanceProfile } from './streetAppearance.js';
 import type { MeshBuilding, Origin } from './threeBuildingMesh.js';
 import { levelWallHex } from './look/paletteLevel.js';
+import { fitWallHex } from './look/wallFit.js';
 import type { Openings, OpeningRow } from './facadeOpenings.js';
 import type { LayoutScale } from './facadeLayout.js';
 
@@ -10,7 +11,7 @@ import type { LayoutScale } from './facadeLayout.js';
  * A recipe's own measured wall stays as measured; a wall the bay look picked from the buurt profile or the period (no
  * `recipe.wallHex`) takes the palette level like every other generic wall (look/paletteLevel.ts, `?paletteLevel=0`).
  */
-const levelGenericWall = (hex: string, recipe: { wallHex?: string }): string => recipe.wallHex ? hex : levelWallHex(hex);
+const levelGenericWall = (hex: string, recipe: { wallHex?: string }): string => recipe.wallHex ? hex : fitWallHex(levelWallHex(hex));
 
 export const PROCEDURAL_RECIPE_LAYER_OFFSET = CELL_LAYER_COUNT + 4;
 export type StreetFacadeContext = {

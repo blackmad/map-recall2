@@ -11,12 +11,15 @@
 import {paintRoofCell} from '../roofCells.ts';
 import {GLASS_TINT_CELL_H, GLASS_TINT_CELL_W, glassTintCellValue} from './palette.ts';
 
+/** The side of one tile of the brick photo on a slot cell, px. */
+export const SLOT_BRICK_PX = 112;
+
 /** Brick cell: the city's bay-texture wall (Bricks057 photo + mortar coursing), neutralised and lifted like calmBayLayers('photo'). */
 export function paintBrickCanvas(doc: Document, brick?: CanvasImageSource | null): HTMLCanvasElement {
   const size = 336, canvas = doc.createElement('canvas');
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d', {willReadFrequently: true})!;
-  if (brick) for (let y = 0; y < size; y += 112) for (let x = 0; x < size; x += 112) ctx.drawImage(brick, x, y, 112, 112);
+  if (brick) for (let y = 0; y < size; y += SLOT_BRICK_PX) for (let x = 0; x < size; x += SLOT_BRICK_PX) ctx.drawImage(brick, x, y, SLOT_BRICK_PX, SLOT_BRICK_PX);
   else {
     // Fallback when the photo cannot load: stretcher bond with per-brick variation.
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -141,7 +144,7 @@ export function paintBrick20Canvas(doc: Document, brick?: CanvasImageSource | nu
   const size = 336, canvas = doc.createElement('canvas');
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext('2d', {willReadFrequently: true})!;
-  if (brick) for (let y = 0; y < size; y += 112) for (let x = 0; x < size; x += 112) ctx.drawImage(brick, x, y, 112, 112);
+  if (brick) for (let y = 0; y < size; y += SLOT_BRICK_PX) for (let x = 0; x < size; x += SLOT_BRICK_PX) ctx.drawImage(brick, x, y, SLOT_BRICK_PX, SLOT_BRICK_PX);
   else {
     let seed = 13; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     for (let row = 0, y = 0; y < size; y += 14, row++) for (let x = -(row % 2) * 24; x < size; x += 48) { const v = 165 + rnd() * 30; ctx.fillStyle = `rgb(${v},${v * 0.93},${v * 0.88})`; ctx.fillRect(x, y, 48, 14); }

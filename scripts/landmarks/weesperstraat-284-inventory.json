@@ -39,38 +39,38 @@
     {
      "id": "ws-grid",
      "kind": "window-shape",
-     "where": "pale grey precast grid: 3.1 m bays, 2.75 m storeys, one wide window per bay",
+     "where": "proud concrete grid of eight 2.5 m bays and eleven storeys: slot window, tall window, four wide windows with side panels, louvred slot, tall window",
      "approxSizeM": [
       21.2,
       35
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_03-28-47_03591",
-     "how": "cut into the shell with reveals, glass set back, framed with a mullion"
+     "how": "ribs, sills and spandrels as relief, windows cut in with frames, coloured side panels where the photos show them"
     },
     {
      "id": "ws-stair-slot",
      "kind": "other",
-     "where": "a vertical slot of narrow louvred openings up the street front, right of centre (the stair)",
+     "where": "a louvred slot window beside a blank panel, second bay from the right, one per storey",
      "approxSizeM": [
       0.6,
       30
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_03-28-47_03591",
-     "how": "a column of 0.6 m openings with dark louvre backs, one per storey"
+     "how": "cut in with a dark frame and louvre bars"
     },
     {
      "id": "ws-colonnade",
      "kind": "colonnade",
-     "where": "the ground floor set back behind a row of square columns",
+     "where": "the open porch on two round tapered columns, right, beside the glazed studio, left",
      "approxSizeM": [
       21.2,
       3.3
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_03-28-47_03591",
-     "how": "one 2.2 m deep glazed recess across the front, 0.45 m square columns at every bay line"
+     "how": "studio glazing 1.8 m back, porch 3.6 m deep with doors and letter boxes, two tapered columns"
     }
    ]
   },
@@ -90,14 +90,14 @@
     {
      "id": "ws-south",
      "kind": "window-shape",
-     "where": "the south front: the same precast grid with wide windows",
+     "where": "the south side, not visible from a street",
      "approxSizeM": [
       20.6,
       35
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_04-38-42_00455",
-     "how": "same grid as the street front"
+     "how": "plain panels with windows on the storey lines, layout assumed"
     }
    ]
   },
@@ -117,14 +117,14 @@
     {
      "id": "ws-wing",
      "kind": "other",
-     "where": "the five-storey red-brown brick wing on the north side with wide windows",
+     "where": "the five-storey wing: concrete head with white windows on the Weesperstraat, red-brown brick with dark windows on the Nieuwe Kerkstraat, cafe on the ground floor",
      "approxSizeM": [
       16.3,
       16
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_03-28-47_02546",
-     "how": "brick walls (all shell walls under 17 m) with 2.8 m windows on a 3 m storey"
+     "how": "openings cut in, glass balustrades, shop front with fascia, yard wall and louvres"
     }
    ]
   },
