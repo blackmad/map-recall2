@@ -367,6 +367,7 @@ import {buildCanalCollectionLandmark} from './canal-collection-builders';
 import {buildDokwerker} from './dokwerker-builder';
 import {buildArcam} from './arcam-builder';
 import {buildAgnietenkapel} from './agnieten-builder';
+import {buildKetelhuis} from './ketelhuis-builder';
 import {buildIndependentCinemaLandmark} from './independent-cinemas-builders';
 import {buildEasternBankMuseumLandmark} from './eastern-bank-museum-builders';
 import {buildArtisHeritageLandmark} from './artis-heritage-builders';
@@ -1391,7 +1392,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='wg-helmersplantsoen-1-11')buildWgHelmersplantsoen111(w,d,helpers);
     else if(id==='wg-bastiaansestraat-2-10')buildWgBastiaansestraat210(w,d,helpers);
     else if(id==='wg-pesthuislaan-2-88')buildWgPesthuislaan288(w,d,helpers);
-    else if(['occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
+    else if(id==='ketelhuis')buildKetelhuis(helpers);
+    else if(id==='occii')buildIndependentCinemaLandmark(id,w,d,helpers);
     else if(['wereldmuseum-amsterdam','dutch-resistance-museum'].includes(id))buildEasternBankMuseumLandmark(id,w,d,helpers);
     else if(['brakke-grond','frascati','boom-chicago'].includes(id))buildNesRozentheaterLandmark(id,w,d,helpers);
     else if(['foam','huis-marseille','ons-lieve-heer-op-solder'].includes(id))buildCanalMuseumLandmark(id,w,d,helpers);

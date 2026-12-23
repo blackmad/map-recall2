@@ -3585,6 +3585,25 @@
       "northOffsetDegrees": -1.597648531080722,
       "source": "Individual current PDOK BAG building polygon and OSM/2025 3DBAG height, native frontage faces named entrance street. No replacement of adjacent complex buildings."
     },
+    "materialOverrides": {
+      "brick": "#8e6050",
+      "ochre": "#c09c72",
+      "red": "#7d4a3c",
+      "stone": "#9a9488",
+      "concrete": "#8b9490",
+      "greyBrick": "#ece9e0",
+      "white": "#ece9e0",
+      "dark": "#363e43",
+      "bronze": "#56616a",
+      "glass": "#4a5a62",
+      "slate": "#5a5854",
+      "gold": "#8a6f5c",
+      "copper": "#4d5a54",
+      "blue": "#34508a",
+      "sandstone": "#e6e2d6",
+      "pink": "#b04a48",
+      "green": "#5d8a55"
+    },
     "attribution": {
       "title": "Het Ketelhuis",
       "author": "Map Recall",
