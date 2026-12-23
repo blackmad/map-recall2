@@ -693,8 +693,9 @@
   "lod2": {
    "sourceHash": "cae6b0ff0ef010ff",
    "buildVersion": 6,
-   "bytes": 19960,
-   "triangles": 732
+   "bytes": 16336,
+   "triangles": 560,
+   "cap": 560
   }
  },
  "stedelijk-museum": {
@@ -2580,7 +2581,8 @@
    "sourceHash": "dea9f4e62f88558d",
    "buildVersion": 6,
    "bytes": 22692,
-   "triangles": 1140
+   "triangles": 1140,
+   "cap": 600
   }
  },
  "nieuw-dakota": {
@@ -3264,8 +3266,9 @@
   "lod2": {
    "sourceHash": "53c12bbf1f77835f",
    "buildVersion": 6,
-   "bytes": 15996,
-   "triangles": 568
+   "bytes": 13860,
+   "triangles": 450,
+   "cap": 450
   }
  },
  "koningskerk": {
