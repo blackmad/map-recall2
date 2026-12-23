@@ -1,5 +1,5 @@
 {
-  "toolchain": "851ed66a11832a56d5ed09eabed281b537be01ba56587cf5f490f76b872beae8",
+  "toolchain": "d099767ac1d67e83fe19e8e0fbb997c95ae3126b119202f65bb1e42d12b142f0",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -329,6 +329,7 @@
     "haparandaweg-11": "76b3a7088c06319d7e6677d801aedeb038e7adda8d68e9ac1b2ed0082e2d3464",
     "haparandaweg-13": "bbf52880687b666c5fa6a57297f7cbf2dbd7254bb87484d95aabc113e15ccf25",
     "haparandaweg-2-4": "ec076d7fc1812a28f4f6a78369673b4ca65985b79486080cdee72f8cac61c0be",
+    "haparandaweg-247357": "1369ec25a2e2405e463037d7c6f5d8d87f713d56670208ea731946faafc1a30b",
     "haparandaweg-57": "5bf1f4d9f58e4adf7a07a76a5cbede79a2991842a118e10ad32188acb098fe6d",
     "haparandaweg-65": "4c825f59680a2919057f2c2084ae4108f45cb9bebc60b500034494c6ae0587f1",
     "haparandaweg-650-706": "dbc796bf9ef7b2286a22515cc1b3d80122eb93b855b4ba8686396aba8ded3304",
