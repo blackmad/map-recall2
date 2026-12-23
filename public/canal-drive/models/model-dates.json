@@ -4636,6 +4636,11 @@
       "version": "7dbded0e4b80ac02",
       "dateSource": "asset-update"
     },
+    "haparanda": {
+      "updatedAt": "2026-12-23T05:36:06.510Z",
+      "version": "eb89de829b73d811",
+      "dateSource": "asset-update"
+    },
     "haparandadam-2": {
       "updatedAt": "2026-12-13T21:35:34.705Z",
       "version": "5fe2b401e5de7fb7",
@@ -5257,13 +5262,13 @@
       "dateSource": "asset-update"
     },
     "het-veem.lod1": {
-      "updatedAt": "2026-12-22T23:05:58.794Z",
-      "version": "e821aab9c8e86479",
+      "updatedAt": "2026-12-23T05:13:39.517Z",
+      "version": "e58aacf45222878e",
       "dateSource": "asset-update"
     },
     "het-veem.lod2": {
-      "updatedAt": "2026-12-22T23:05:59.946Z",
-      "version": "cbc2a248e4b4264e",
+      "updatedAt": "2026-12-23T05:13:39.517Z",
+      "version": "e900bc32e8f47d84",
       "dateSource": "asset-update"
     },
     "hillehuis": {
@@ -6782,13 +6787,13 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod1": {
-      "updatedAt": "2026-12-22T19:37:33.858Z",
-      "version": "91e3a754b5153404",
+      "updatedAt": "2026-12-23T05:13:39.645Z",
+      "version": "a14339feb686b33b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-142-178.lod2": {
-      "updatedAt": "2026-12-22T19:37:33.858Z",
-      "version": "6e79902abbe9903d",
+      "updatedAt": "2026-12-23T05:13:39.645Z",
+      "version": "50d930573c9b5533",
       "dateSource": "asset-update"
     },
     "kinkerstraat-173": {
@@ -9177,13 +9182,13 @@
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13.lod1": {
-      "updatedAt": "2026-12-22T23:31:18.998Z",
-      "version": "1d547aab118b2308",
+      "updatedAt": "2026-12-23T05:20:11.286Z",
+      "version": "bf2054e03dc5f602",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-1-13.lod2": {
-      "updatedAt": "2026-12-22T23:23:07.058Z",
-      "version": "1aebfed51e70304e",
+      "updatedAt": "2026-12-23T05:20:11.286Z",
+      "version": "662f1c4ba492f7f7",
       "dateSource": "asset-update"
     },
     "nieuwe-hoogstraat-15-23": {

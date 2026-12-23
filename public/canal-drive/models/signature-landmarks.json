@@ -359770,6 +359770,233 @@
         "bytes": 14324,
         "triangles": 578
       }
+    },
+    "haparanda": {
+      "id": "haparanda",
+      "name": "Haparanda, Haparandaweg and Houthavenkade",
+      "modelUrl": "./models/haparanda.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012247438"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87914386,
+          52.39562316
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 51.1,
+        "widthMetres": 68.9
+      },
+      "surveyed": {
+        "anchor": [
+          4.87914386,
+          52.39562316
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012247438 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00183 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 28.4,
+      "galleryView": {
+        "yawDeg": 320,
+        "pitchDeg": 14
+      },
+      "bagYear": 2017,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#7f4d41",
+        "concrete": "#96807a",
+        "stone": "#cfc6b6",
+        "green": "#66724f"
+      },
+      "attribution": {
+        "title": "Haparanda, Haparandaweg and Houthavenkade",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00183/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8792495,
+              52.395831
+            ],
+            [
+              4.8792412,
+              52.3958267
+            ],
+            [
+              4.8792107,
+              52.3958108
+            ],
+            [
+              4.8792024,
+              52.3958065
+            ],
+            [
+              4.8791687,
+              52.395789
+            ],
+            [
+              4.8791604,
+              52.3957847
+            ],
+            [
+              4.8791265,
+              52.3957672
+            ],
+            [
+              4.8791183,
+              52.3957629
+            ],
+            [
+              4.8790846,
+              52.3957454
+            ],
+            [
+              4.8790762,
+              52.3957412
+            ],
+            [
+              4.8790426,
+              52.3957236
+            ],
+            [
+              4.8790342,
+              52.3957193
+            ],
+            [
+              4.8790005,
+              52.3957018
+            ],
+            [
+              4.8789923,
+              52.3956975
+            ],
+            [
+              4.8789871,
+              52.3957013
+            ],
+            [
+              4.8789039,
+              52.3956585
+            ],
+            [
+              4.8786313,
+              52.395517
+            ],
+            [
+              4.8786369,
+              52.3955128
+            ],
+            [
+              4.8786342,
+              52.3955115
+            ],
+            [
+              4.8787867,
+              52.3954017
+            ],
+            [
+              4.8787897,
+              52.3954029
+            ],
+            [
+              4.8787949,
+              52.395399
+            ],
+            [
+              4.8790645,
+              52.3955391
+            ],
+            [
+              4.8792968,
+              52.395372
+            ],
+            [
+              4.8793822,
+              52.3954164
+            ],
+            [
+              4.8794544,
+              52.3954538
+            ],
+            [
+              4.8794779,
+              52.3954662
+            ],
+            [
+              4.8795501,
+              52.3955036
+            ],
+            [
+              4.8795738,
+              52.3955159
+            ],
+            [
+              4.8795822,
+              52.3955203
+            ],
+            [
+              4.8796426,
+              52.3955517
+            ],
+            [
+              4.8794265,
+              52.3957072
+            ],
+            [
+              4.8794235,
+              52.3957056
+            ],
+            [
+              4.8792495,
+              52.395831
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -35.21967315673828,
+          0,
+          -23.189464569091797
+        ],
+        "max": [
+          33.831077575683594,
+          28.459999084472656,
+          25.345474243164062
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87914386,
+          52.39562316
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 69.05075073242188,
+        "heightMetres": 28.459999084472656,
+        "depthMetres": 48.53493881225586,
+        "depthCoverage": 0.7044258173041489
+      },
+      "triangles": 14354,
+      "bytes": 182024,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "toolchain": "52a0b1838b1f40d970cccba88e856ecd44a10d86e3b5090729981f8ea0b030b7",
+  "toolchain": "d92992cc05a0ff9aee52cf2cb26b1ed3c4b836530a0dd3b6897a306c97c7de72",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -324,6 +324,7 @@
     "handelsbank-singel-250": "73728226807237b66b063af6cd85e6cb2f7607fe1aedd01f3bd7fab8bd4ce943",
     "hannekes-boom": "037eb8362d045a49658cb83c3a8e7e250cfdb7e50eb443b918e0bdaa98fa0489",
     "hans-en-grietje-spiegelgracht": "2106f60a4b54c739f1dec90cdfd7bb5fc5cba2f1140d1bdad5a23d3c69dd31fa",
+    "haparanda": "f5d0681afa253f89300a1e48fec0cee635a9b450e142d2cafdf99bd0b82f721a",
     "haparandadam-2": "b0940fb269dd67e57728ce6343e1e20d3d1127e1f152aafa68308b0e5785f913",
     "haparandaweg-11": "76b3a7088c06319d7e6677d801aedeb038e7adda8d68e9ac1b2ed0082e2d3464",
     "haparandaweg-13": "bbf52880687b666c5fa6a57297f7cbf2dbd7254bb87484d95aabc113e15ccf25",

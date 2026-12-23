@@ -1,0 +1,278 @@
+/**
+ * New-build blocks (2000 on) written down as rows of designs, one line a house: the Houthavens islands and any later
+ * district like them (David 2026-12-23: "all these houses need quick custom builds").
+ *
+ * A Row is a strip of building between a front line and a rear line, cut into houses from the viewer's left. A house has a
+ * front and a rear Design; a design is a grid read off a straightened street photo: floor heights, window sills and heads,
+ * and one column of letters per window bay, ground floor first. The kit closes the volume (side steps, roof, soffits), cuts
+ * every opening into the wall and hangs the balconies. A design used twice is the same constant used twice.
+ *
+ * Letters: w window, t window to the floor, j the same behind a rail, b the same with a balcony before it, l a loggia with
+ * a rail, g glazing from pavement to ceiling, d a door, p a blind panel, G a slatted gate, o a small high window, . nothing.
+ *
+ * Points are local metres, x east and y north of ORIGIN (4.885 E, 52.394 N), a line's first point on the viewer's left seen
+ * from outside. No Node imports: the kit can run in the browser.
+ */
+import type {BuildingTools} from './cultural-builders';
+import {addPolys, face, flushFaces, planFrame, resetFaces, sub, wall, type Col, type Face, type FR, type P2} from './modern-front-kit';
+
+export const ORIGIN = {lng: 4.885, lat: 52.394, mx: 111320 * Math.cos(52.394 * Math.PI / 180), my: 111250};
+/** Local metres -> the model's native [x east, z south] about its anchor. */
+export const placer = (anchor: readonly number[]) => {
+  const ax = (anchor[0] - ORIGIN.lng) * ORIGIN.mx, ay = (anchor[1] - ORIGIN.lat) * ORIGIN.my;
+  return (p: P2): P2 => [p[0] - ax, ay - p[1]];
+};
+
+export type Glaze = {
+  /** window frame colour, its width, panes across, heights of transoms as shares of the opening */
+  frame?: Col; edge?: number; cols?: number; bars?: number[]; depth?: number; glass?: Col;
+  /** a band round the opening: width, how far it stands out, colour; `head`/`sill` only over or under it */
+  surround?: [number, number, Col]; head?: [number, number, Col]; sill?: [number, number, Col];
+};
+export type RailKind = 'bars' | 'glass' | 'solid' | 'none';
+export type Column = {
+  /** centre and width along the house, in metres from its left */ t: number; w: number;
+  /** one letter per storey, ground first */ s: string;
+} & Glaze & {
+  /** balcony or loggia: depth, width when wider than the opening, rail */ deep?: number; bw?: number; shift?: number; rail?: RailKind; railC?: Col; slab?: Col;
+  /** share of a loggia's back that is glass (default 0.9) */ back?: Col;
+};
+export type Item = {t: number; w: number; y: [number, number]; /** `loggia`: a recess with glazing at its back and a rail; `balcony`: glazing to the floor behind a slab with a rail; `bay`: a glazed
+   * box standing `deep` out of the wall; `hollow`: a recess with a bare back */
+  kind?: 'window' | 'panel' | 'door' | 'gate' | 'void' | 'loggia' | 'balcony' | 'bay' | 'hollow'} & Glaze & {c?: Col; deep?: number; rail?: RailKind; railC?: Col; railH?: number; slab?: Col; bw?: number; shift?: number};
+export type Design = Glaze & {
+  wall: Col;
+  /** finished floors, ground first; the last entry is the underside of the parapet zone */ floors: number[];
+  /** sill and head per storey as heights over that storey's floor (one pair for all, or one per storey) */ win?: [number, number] | [number, number][];
+  cols: Column[];
+  /** openings at stated places, in metres from the left and over the street */ items?: Item[];
+  /** the colour of the wall up to a height, or between two */ base?: [number, Col]; zones?: [number, number, Col][];
+  /** bands and piers: from, to (along), from, to (up), how far out, colour */ boxes?: [number, number, number, number, number, Col][];
+  /** panes across, from an opening's width */ colsPerWindow?: (w: number) => number;
+  railC?: Col; rail?: RailKind; slab?: Col; panel?: Col; door?: Col; gate?: Col; soffit?: Col;
+  /** the coping along the top: height, how far out, colour */ coping?: [number, number, Col];
+};
+export type Penthouse = {
+  /** set back from the front and the rear wall, height over the roof, wall colour */ front: number; rear: number; h: number; wall: Col;
+  /** share glazed (front and rear) and the pane width */ glazed?: number; pane?: number; frame?: Col; /** roof edge standing out */ eave?: number; eaveC?: Col;
+  /** terrace rail on the front or rear parapet */ rail?: RailKind; railC?: Col; left?: number; right?: number;
+};
+export type House = {
+  w: number; top: number; front: Design; rear?: Design; pent?: Penthouse;
+  /** the street runs under it: from, to along the front, clear height */ passage?: [number, number, number];
+  /** a spout gable on the front (and rear): ridge height over `top`, width of its flat tip */ gable?: {h: number; tip: number; coping?: Col; rear?: boolean; roof?: Col};
+  /** width at the rear when the rear line is cut elsewhere */ rw?: number;
+};
+export type Side = Design | 'plain' | 'none';
+export type Row = {front: [P2, P2]; rear: [P2, P2]; houses: House[]; left?: Side; right?: Side; roof?: Col; /** foot of the walls, when a quay wall drops to the water */ foot?: number};
+
+const lerp = (a: P2, c: P2, u: number): P2 => [a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u];
+const G = planFrame([0, 0], [1, 0], [0, 1]);
+type Q3 = [number, number, number];
+const rect = (t0: number, t1: number, y0: number, y1: number, o: number): {pts: Q3[]} => ({pts: [[t0, y0, o], [t1, y0, o], [t1, y1, o], [t0, y1, o]]});
+
+/** A closed box on a wall: along t0..t1, up y0..y1, out o0..o1 (the back is left off when it stands on the wall). */
+export function box(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
+  const q: {pts: Q3[]}[] = [rect(t0, t1, y0, y1, o1),
+    {pts: [[t0, y1, o1], [t1, y1, o1], [t1, y1, o0], [t0, y1, o0]]}, {pts: [[t0, y0, o0], [t1, y0, o0], [t1, y0, o1], [t0, y0, o1]]},
+    {pts: [[t0, y0, o0], [t0, y0, o1], [t0, y1, o1], [t0, y1, o0]]}, {pts: [[t1, y0, o1], [t1, y0, o0], [t1, y1, o0], [t1, y1, o1]]}];
+  if (Math.abs(o0) > 1e-6) q.push({pts: [[t1, y0, o0], [t0, y0, o0], [t0, y1, o0], [t1, y1, o0]]});
+  addPolys(b, F.f, q, c);
+}
+/** A cut window: the pane in its reveal and one flat frame 5 cm before it (about 28 triangles). */
+export function pane(b: BuildingTools, F: Face, t0: number, t1: number, y0: number, y1: number, g: Glaze, back?: Col) {
+  const d = g.depth ?? 0.18, e = g.edge ?? 0.08, o = -d + 0.05, fr = g.frame ?? 'frame';
+  F.holes.push({t0, t1, y0, y1, depth: d, back: back ?? g.glass ?? 'glass'});
+  const q = [rect(t0, t1, y0, y0 + e, o), rect(t0, t1, y1 - e, y1, o), rect(t0, t0 + e, y0 + e, y1 - e, o), rect(t1 - e, t1, y0 + e, y1 - e, o)];
+  const n = g.cols ?? 1, m = e * 0.9;
+  for (let k = 1; k < n; k++) { const t = t0 + (t1 - t0) * k / n; q.push(rect(t - m / 2, t + m / 2, y0 + e, y1 - e, o)); }
+  for (const u of g.bars ?? []) { const y = y0 + (y1 - y0) * u; q.push(rect(t0 + e, t1 - e, y - m / 2, y + m / 2, o + 0.004)); }
+  addPolys(b, F.f, q, fr);
+  if (g.surround) { const [w, p, c] = g.surround; box(b, F, t0 - w, t0, y0 - w, y1 + w, 0, p, c); box(b, F, t1, t1 + w, y0 - w, y1 + w, 0, p, c); box(b, F, t0, t1, y1, y1 + w, 0, p, c); box(b, F, t0, t1, y0 - w, y0, 0, p, c); }
+  if (g.head) box(b, F, t0 - 0.08, t1 + 0.08, y1, y1 + g.head[0], 0, g.head[1], g.head[2]);
+  if (g.sill) box(b, F, t0 - 0.05, t1 + 0.05, y0 - g.sill[0], y0, 0, g.sill[1], g.sill[2]);
+}
+/** A rail along the front (and the ends) of a slab standing `out` m from the wall. */
+export function rail(b: BuildingTools, F: FR, t0: number, t1: number, y: number, out: number, kind: RailKind, c: Col, ends = true, h = 1.05) {
+  if (kind === 'none') return;
+  /* the exporter's materials are double-sided: one sheet is seen from both sides */
+  const two = (pts: Q3[], col: Col) => addPolys(b, F.f, [{pts}], col);
+  const run = (a: [number, number], z: [number, number]) => {
+    const at = (u: number, yy: number): Q3 => [a[0] + (z[0] - a[0]) * u, yy, a[1] + (z[1] - a[1]) * u], L = Math.hypot(z[0] - a[0], z[1] - a[1]);
+    if (kind === 'solid') { two([at(0, y), at(1, y), at(1, y + h), at(0, y + h)], c); return; }
+    two([at(0, y + h - 0.07), at(1, y + h - 0.07), at(1, y + h), at(0, y + h)], c);
+    if (kind === 'glass') { two([at(0, y + 0.08), at(1, y + 0.08), at(1, y + h - 0.07), at(0, y + h - 0.07)], 'canopyGlass'); return; }
+    two([at(0, y + 0.08), at(1, y + 0.08), at(1, y + 0.13), at(0, y + 0.13)], c);
+    const n = Math.max(2, Math.round(L / 0.2)), e = 0.018 / L;
+    for (let k = 0; k <= n; k++) { const u = Math.min(1 - e, Math.max(e, k / n)); two([at(u - e, y + 0.13), at(u + e, y + 0.13), at(u + e, y + h - 0.07), at(u - e, y + h - 0.07)], c); }
+  };
+  run([t0, out], [t1, out]);
+  if (ends && out > 0.15) { run([t0, 0], [t0, out]); run([t1, out], [t1, 0]); }
+}
+
+/** A glazed box hung on the wall: cheeks, top and bottom in `c`, a framed pane at the front. */
+export function bayBox(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, D: number, c: Col, g: Glaze) {
+  addPolys(b, F.f, [{pts: [[t0, y1, D], [t1, y1, D], [t1, y1, 0], [t0, y1, 0]]}, {pts: [[t0, y0, 0], [t1, y0, 0], [t1, y0, D], [t0, y0, D]]},
+    {pts: [[t0, y0, 0], [t0, y0, D], [t0, y1, D], [t0, y1, 0]]}, {pts: [[t1, y0, D], [t1, y0, 0], [t1, y1, 0], [t1, y1, D]]}], c);
+  const S = face(sub(F, t0, t1 - t0, D), y0, y1, c);
+  pane(b, S, 0.08, S.len - 0.08, y0 + 0.12, y1 - 0.12, {...g, depth: 0.08, edge: 0.06});
+}
+/** Openings on a grid: columns as [middle, width], storeys as [foot, head]. */
+export const grid = (cols: [number, number][], rows: [number, number][], more: Partial<Item> = {}): Item[] => rows.flatMap(y => cols.map(([t, w]) => ({t, w, y, ...more})));
+/** `n` storeys `step` apart, the first from y0 to y1. */
+export const storeys = (y0: number, y1: number, step: number, n: number): [number, number][] => Array.from({length: n}, (_, k) => [y0 + k * step, y1 + k * step]);
+
+/** Draws design `d` on the wall F between y0 and y1; `t` of the design is scaled when the wall is a little longer or shorter. */
+export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number, o: {passage?: [number, number, number]; depth?: number} = {}) {
+  const cuts = [...new Set([y0, ...(d.base ? [d.base[0]] : []), ...(d.zones ?? []).flatMap(z => [z[0], z[1]]), y1])].filter(y => y >= y0 && y <= y1).sort((p, q) => p - q);
+  const colourAt = (y: number): Col => (d.zones ?? []).find(z => y > z[0] && y < z[1])?.[2] ?? (d.base && y < d.base[0] ? d.base[1] : d.wall);
+  const faces: Face[] = [];
+  const holes: Item[] = [], fl = d.floors, n = fl.length - 1;
+  const winAt = (k: number): [number, number] => { const w = d.win ?? [0.9, 2.5]; return Array.isArray(w[0]) ? (w as [number, number][])[Math.min(k, w.length - 1)] : w as [number, number]; };
+  const later: (() => void)[] = [];
+  const add = (it: Item) => {
+    if (it.t - it.w / 2 < 0.04 || it.t + it.w / 2 > F.len - 0.04 || it.y[1] > y1 - 0.08) return;
+    if (o.passage && it.t + it.w / 2 > o.passage[0] - 0.05 && it.t - it.w / 2 < o.passage[1] + 0.05 && it.y[0] < o.passage[2] + 0.1) return;
+    if (holes.some(h => it.t - it.w / 2 < h.t + h.w / 2 + 0.02 && it.t + it.w / 2 > h.t - h.w / 2 - 0.02 && it.y[0] < h.y[1] + 0.02 && it.y[1] > h.y[0] - 0.02)) return;
+    holes.push(it);
+  };
+  for (const it of d.items ?? []) add({...it});
+  for (const c of d.cols) for (let k = 0; k < Math.min(n, c.s.length); k++) {
+    const L = c.s[k], f = fl[k], next = fl[k + 1], [sill, head] = winAt(k), {t, w, s, deep, bw, shift, rail: rk0, railC, slab, back, ...own} = c;
+    const g: Glaze = own, rk = rk0 ?? d.rail ?? 'bars', rc = railC ?? d.railC ?? 'bronze', sc = slab ?? d.slab ?? 'concrete';
+    const low = f + (k ? 0.12 : 0.06);
+    if (L === 'w') add({t, w, y: [f + sill, f + head], ...g});
+    else if (L === 'o') add({t, w, y: [f + Math.max(sill, head - 0.8), f + head], ...g});
+    else if (L === 't') add({t, w, y: [low, f + head], ...g});
+    else if (L === 'g') add({t, w, y: [low, Math.min(next - 0.25, f + head + 0.2)], ...g});
+    else if (L === 'd') add({t, w, y: [f + 0.03, f + Math.min(head, 2.5)], kind: 'door', ...g});
+    else if (L === 'p') add({t, w, y: [f + sill, f + head], kind: 'panel', ...g});
+    else if (L === 'G') add({t, w, y: [f + 0.03, f + head], kind: 'gate', ...g});
+    else if (L === 'j') { add({t, w, y: [low, f + head], ...g}); later.push(() => rail(b, F, t - w / 2 - 0.04, t + w / 2 + 0.04, low, 0.08, rk, rc, false, 0.95)); }
+    else if (L === 'b') {
+      add({t, w, y: [low, f + head], ...g});
+      const B = bw ?? w + 0.6, m = Math.min(F.len - 0.05, Math.max(0.05, t + (shift ?? 0) - B / 2)), e = Math.min(F.len - 0.05, m + B), D = deep ?? 1.4;
+      later.push(() => { box(b, F, m, e, f - 0.14, f + 0.06, 0, D, sc); rail(b, F, m + 0.04, e - 0.04, f + 0.06, D - 0.05, rk, rc); });
+    } else if (L === 'l') {
+      const D = deep ?? 1.5, y: [number, number] = [f + 0.06, next - 0.28];
+      if (y[1] > y1 - 0.08) continue;
+      add({t, w, y, kind: 'void', deep: D, c: back ?? d.wall, ...g});
+      later.push(() => rail(b, F, t - w / 2 + 0.02, t + w / 2 - 0.02, f + 0.06, -0.06, rk, rc, false));
+    }
+  }
+  if (o.passage) holes.push({t: (o.passage[0] + o.passage[1]) / 2, w: o.passage[1] - o.passage[0], y: [y0, o.passage[2]], kind: 'void', deep: -1});
+  for (let i = 0; i + 1 < cuts.length; i++) faces.push(face(F, cuts[i], cuts[i + 1], colourAt((cuts[i] + cuts[i + 1]) / 2)));
+  for (const h of holes) {
+    const t0 = h.t - h.w / 2, t1 = h.t + h.w / 2, g: Glaze = {frame: d.frame, edge: d.edge, depth: d.depth, glass: d.glass, surround: d.surround, head: d.head, sill: d.sill, bars: d.bars, ...Object.fromEntries(Object.entries(h).filter(([k, v]) => v !== undefined && !['t', 'w', 'y', 'kind', 'c', 'deep', 'rail', 'railC', 'railH', 'slab', 'bw', 'shift'].includes(k)))};
+    const on = faces.filter(f => h.y[0] < f.y1 - 1e-6 && h.y[1] > f.y0 + 1e-6);
+    // an opening over a colour change is cut in the wall of the zone that holds most of it, and only the hole in the others
+    const main = on.slice().sort((p, q) => Math.min(q.y1, h.y[1]) - Math.max(q.y0, h.y[0]) - (Math.min(p.y1, h.y[1]) - Math.max(p.y0, h.y[0])))[0];
+    if (!main) continue;
+    if (h.kind === 'bay') { bayBox(b, F, t0, t1, h.y[0], h.y[1], h.deep ?? 0.6, h.c ?? d.panel ?? 'concrete', {...g, cols: g.cols ?? 2}); continue; }
+    if (h.kind === 'balcony') {
+      const D = h.deep ?? 1.5, B = h.bw ?? h.w + 0.5, m = Math.max(0.02, h.t + (h.shift ?? 0) - B / 2), e = Math.min(F.len - 0.02, m + B), y = h.y[0], rc = h.railC ?? d.railC ?? 'bronze';
+      later.push(() => { box(b, F, m, e, y - 0.26, y - 0.05, 0, D, h.slab ?? d.slab ?? 'concrete'); rail(b, F, m + 0.04, e - 0.04, y - 0.05, D - 0.05, h.rail ?? d.rail ?? 'bars', rc, true, h.railH ?? 1.05); });
+    }
+    if (h.kind === 'hollow') { main.holes.push({t0, t1, y0: h.y[0], y1: h.y[1], depth: h.deep ?? 0.5, back: h.c ?? d.wall}); continue; }
+    if (h.kind === 'void' || h.kind === 'loggia') {
+      if (h.kind === 'loggia') later.push(() => rail(b, F, t0 + 0.02, t1 - 0.02, h.y[0], -0.06, h.rail ?? d.rail ?? 'bars', h.railC ?? d.railC ?? 'bronze', false, h.railH ?? 1.05));
+      const D = h.deep === -1 ? (o.depth ?? 10) : h.deep ?? 1.5;
+      for (const f of on) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: h.deep === -1 && !o.depth ? 0 : D, back: null, ...(d.soffit ? {reveal: d.soffit} : {})});
+      if (h.deep === -1) continue;
+      const S = sub(F, t0, t1 - t0, -D), B = face(S, h.y[0], h.y[1], h.c ?? d.wall), m = 0.12;
+      pane(b, B, m, S.len - m, h.y[0] + 0.08, h.y[1] - 0.2, {frame: g.frame, glass: g.glass, depth: 0.08, edge: 0.07, cols: g.cols && g.cols > 1 ? g.cols : Math.max(2, Math.round(S.len / 1.15))});
+      continue;
+    }
+    if (on.length > 1) for (const f of on) if (f !== main) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: g.depth ?? 0.18, back: g.glass ?? 'glass'});
+    if (h.kind === 'panel') { main.holes.push({t0, t1, y0: h.y[0], y1: h.y[1], depth: 0.08, back: h.c ?? d.panel ?? 'concrete'}); continue; }
+    if (h.kind === 'door') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: g.frame, edge: 0.07, depth: 0.22, cols: h.w > 1.5 ? 2 : 1, bars: [0.86], surround: g.surround}, h.c ?? d.door ?? 'bronze'); continue; }
+    if (h.kind === 'gate') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: d.gate ?? 'bronze', edge: 0.08, depth: 0.25, cols: Math.max(2, Math.round(h.w / 0.6))}, 'dark'); continue; }
+    pane(b, main, t0, t1, h.y[0], h.y[1], {...g, cols: h.cols ?? d.colsPerWindow?.(h.w) ?? (h.w > 3.3 ? 3 : h.w > 1.45 ? 2 : 1)});
+  }
+  for (const [t0, t1, a, c, p, col] of d.boxes ?? []) if (a < y1) box(b, F, Math.max(0, t0), Math.min(F.len, t1), Math.max(a, y0), Math.min(c, y1 + 0.3), 0, p, col);
+  if (d.coping) box(b, F, 0, F.len, y1 - d.coping[0], y1 + 0.06, 0, d.coping[1], d.coping[2]);
+  for (const f of later) f();
+}
+/** The design read the other way round (a neighbour built in mirror image). */
+export const mirror = (d: Design, w: number): Design => ({...d,
+  cols: d.cols.map(c => ({...c, t: w - c.t, ...(c.shift ? {shift: -c.shift} : {})})), items: d.items?.map(i => ({...i, t: w - i.t})),
+  boxes: d.boxes?.map(([a, c, ...r]) => [w - c, w - a, ...r] as [number, number, number, number, number, Col])});
+/** Even columns: `n` windows `w` wide over a front `W` wide, all with the letters `s`. */
+export const even = (W: number, n: number, w: number, s: string, more: Partial<Column> = {}): Column[] => Array.from({length: n}, (_, k) => ({t: W * (k + 0.5) / n, w, s, ...more}));
+
+export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
+  resetFaces();
+  const [A, B] = r.front.map(at) as [P2, P2], [C, D] = r.rear.map(at) as [P2, P2], roof = r.roof ?? 'slate', foot = r.foot ?? 0;
+  const W = r.houses.reduce((m, h) => m + h.w, 0), RW = r.houses.reduce((m, h) => m + (h.rw ?? h.w), 0);
+  let s = 0, q = 0;
+  const cut = r.houses.map(h => { const c = {f0: lerp(A, B, s / W), f1: lerp(A, B, (s + h.w) / W), r0: lerp(C, D, q / RW), r1: lerp(C, D, (q + (h.rw ?? h.w)) / RW)}; s += h.w; q += h.rw ?? h.w; return c; });
+  r.houses.forEach((h, i) => {
+    const c = cut[i], prev = r.houses[i - 1], next = r.houses[i + 1], F = G.fr(c.f0, c.f1), R = G.fr(c.r1, c.r0);
+    const deep = Math.hypot((c.f0[0] + c.f1[0] - c.r0[0] - c.r1[0]) / 2, (c.f0[1] + c.f1[1] - c.r0[1] - c.r1[1]) / 2);
+    dress(b, F, h.front, foot, h.top, {passage: h.passage, depth: h.passage ? deep : undefined});
+    const back = h.rear ?? {...mirror(h.front, F.len), boxes: undefined};
+    dress(b, R, back, foot, h.top, h.passage ? {passage: [R.len - h.passage[1] * R.len / F.len, R.len - h.passage[0] * R.len / F.len, h.passage[2]]} : {});
+    const side = (Q: FR, what: Side | undefined, other?: House) => {
+      if (other) { if (h.top > other.top + 0.02) wall(b, Q, other.top, h.top, h.front.wall); return; }
+      if (what === 'none') return;
+      if (what === undefined || what === 'plain') { wall(b, Q, foot, h.top, h.front.wall); return; }
+      dress(b, Q, what, foot, h.top);
+    };
+    side(G.fr(c.r0, c.f0), r.left, prev); side(G.fr(c.f1, c.r1), r.right, next);
+    G.capUp(b, [c.f0, c.r0, c.r1, c.f1].map(p => p) as P2[], h.top, roof);
+    if (h.gable) {
+      const g = h.gable, mid = F.len / 2, half = g.tip / 2, y = h.top;
+      for (const [Q, on] of [[F, true], [R, g.rear ?? true]] as [FR, boolean][]) if (on) {
+        addPolys(b, Q.f, [{pts: [[0, y, 0], [Q.len, y, 0], [mid + half, y + g.h, 0], [mid - half, y + g.h, 0]]}], h.front.wall);
+        const e = 0.16, k = g.coping ?? h.front.wall;
+        addPolys(b, Q.f, [{pts: [[0, y, 0.05], [e * 1.3, y, 0.05], [mid - half + e, y + g.h - e, 0.05], [mid - half, y + g.h, 0.05]]}, {pts: [[Q.len, y, 0.05], [mid + half, y + g.h, 0.05], [mid + half - e, y + g.h - e, 0.05], [Q.len - e * 1.3, y, 0.05]]}, {pts: [[mid - half, y + g.h - e, 0.05], [mid + half, y + g.h - e, 0.05], [mid + half, y + g.h, 0.05], [mid - half, y + g.h, 0.05]]}], k);
+      }
+      const l0 = lerp(c.f0, c.f1, 0.5 - half / F.len), l1 = lerp(c.f0, c.f1, 0.5 + half / F.len), m0 = lerp(c.r0, c.r1, 0.5 - half / R.len), m1 = lerp(c.r0, c.r1, 0.5 + half / R.len), Y = y + g.h;
+      const quad = (v: [P2, number][]) => { const f = {origin: [0, 0], tangent: [1, 0], n: [0, 1]} as FR['f']; addPolys(b, f, [{pts: v.map(([p, yy]) => [p[0], yy, p[1]] as Q3)}], g.roof ?? roof); };
+      quad([[c.f0, y], [l0, Y], [m0, Y], [c.r0, y]]); quad([[l0, Y], [l1, Y], [m1, Y], [m0, Y]]); quad([[l1, Y], [c.f1, y], [c.r1, y], [m1, Y]]);
+    }
+    if (h.pent) {
+      const p = h.pent, inset = (a: P2, z: P2, d0: number, d1: number): [P2, P2] => { const L = Math.hypot(z[0] - a[0], z[1] - a[1]); return [lerp(a, z, d0 / L), lerp(a, z, 1 - d1 / L)]; };
+      const [l0, l1] = inset(c.f0, c.r0, p.front, p.rear), [r0, r1] = inset(c.f1, c.r1, p.front, p.rear), gl = p.left ?? 0.05, gr = p.right ?? 0.05;
+      const ff = inset(l0, r0, gl, gr), rr = inset(l1, r1, gl, gr), y = h.top - 0.01, Y = h.top + p.h;
+      for (const Q of [G.fr(ff[0], ff[1]), G.fr(rr[1], rr[0])]) {
+        const f = face(Q, y, Y, p.wall), w = Q.len * (p.glazed ?? 0.7), n = Math.max(1, Math.round(w / 3)), step = Q.len / n, ww = w / n;
+        for (let k = 0; k < n; k++) pane(b, f, step * (k + 0.5) - ww / 2, step * (k + 0.5) + ww / 2, y + 0.15, Y - 0.35, {frame: p.frame, cols: Math.max(1, Math.round(ww / (p.pane ?? 1.1))), depth: 0.12, edge: 0.07});
+      }
+      wall(b, G.fr(rr[0], ff[0]), y, Y, p.wall); wall(b, G.fr(ff[1], rr[1]), y, Y, p.wall);
+      G.capUp(b, [ff[0], rr[0], rr[1], ff[1]], Y, roof);
+      if (p.eave) for (const Q of [G.fr(ff[0], ff[1]), G.fr(rr[1], rr[0])]) box(b, Q, 0, Q.len, Y - 0.22, Y + 0.05, 0, p.eave, p.eaveC ?? p.wall);
+      if (p.rail && p.rail !== 'none') { rail(b, F, 0.1, F.len - 0.1, h.top, -0.25, p.rail, p.railC ?? 'bronze', false); if (p.rear > 1) rail(b, R, 0.1, R.len - 0.1, h.top, -0.25, p.rail, p.railC ?? 'bronze', false); }
+    }
+  });
+  flushFaces(b);
+}
+
+export type MassWall = Design | 'plain' | 'none' | {d: Design | 'plain'; from: number};
+export type Mass = {
+  /** the outline, walls read left to right from outside (counter-clockwise seen from above) */ ring: P2[]; y0?: number; top: number; c: Col;
+  /** one entry a wall: its design, `plain` brick, `none` where another part covers it, or a design from a height up */ walls: MassWall[];
+  roof?: Col; /** the underside when it hangs over open ground */ soffit?: Col;
+  /** an open passage right through: from wall i (metres from its left) to wall j, clear height, colour of its sides and ceiling */
+  passage?: {i: number; t: [number, number]; j: number; s: [number, number]; h: number; side: Col; ceiling: Col};
+};
+/** A closed volume on any outline with a design on each wall. */
+export function buildMass(b: BuildingTools, at: (p: P2) => P2, m: Mass) {
+  const r = m.ring.map(at) as P2[], y0 = m.y0 ?? 0, p = m.passage;
+  if (m.walls.length !== r.length) throw new Error(`buildMass: ${r.length} walls, ${m.walls.length} designs`);
+  m.walls.forEach((w, i) => {
+    if (w === 'none') return;
+    const F = G.fr(r[i], r[(i + 1) % r.length]), from = typeof w === 'object' && 'from' in w ? w.from : y0, d = typeof w === 'object' && 'from' in w ? w.d : w;
+    if (d === 'plain') { wall(b, F, from, m.top, m.c); return; }
+    dress(b, F, d, from, m.top, p && (p.i === i || p.j === i) ? {passage: [...(p.i === i ? p.t : p.s), p.h] as [number, number, number]} : {});
+  });
+  G.capUp(b, r, m.top, m.roof ?? 'slate');
+  if (y0 > 0 && m.soffit) G.capDown(b, r, y0, m.soffit);
+  if (p) {
+    const e = (i: number, t: number): P2 => { const F = G.fr(r[i], r[(i + 1) % r.length]); return [F.f.origin[0] + F.f.tangent[0] * t, F.f.origin[1] + F.f.tangent[1] * t]; };
+    const a = e(p.i, p.t[0]), c = e(p.i, p.t[1]), d = e(p.j, p.s[0]), f = e(p.j, p.s[1]);
+    wall(b, G.fr(f, a), y0, p.h, p.side); wall(b, G.fr(c, d), y0, p.h, p.side); G.capDown(b, [a, c, d, f], p.h, p.ceiling);
+  }
+}
+/** Ends a build: cuts every opening of the parts drawn since `beginParts`. */
+export const beginParts = resetFaces, endParts = flushFaces;
