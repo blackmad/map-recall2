@@ -1,5 +1,5 @@
 {
-  "toolchain": "6e6ba9c88086d67f756e77d6e75a59253a065b44ab27c4e3e5114ae501144a40",
+  "toolchain": "f06cabf0e8daec8966fe14605bfe2387707a0dcad16c13182244a6f0e0e875b8",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -17,7 +17,7 @@
     "amsta-de-poort": "798d74f0e58f713de7a268130327fa368bd4b9d4283625247c4ed142c22d9d33",
     "amstel-127-135": "d0a56bc5fed93aa817ffa0e3836936d40048cf632c55802326c79cb3eecbb551",
     "amstel-179": "655a6646d5e61a6b75e42cacb36963a9e31e98a8afa4e9d0bf50bf2bea1e5385",
-    "amstel-hotel": "d670ba6705984fc2a8ad3b0f5990066cdc3125b97bb2b61abdbbb41c436f66bc",
+    "amstel-hotel": "eb3db4922658cef881f85d589a1188ab3baae107590ba082581b0101b9c5974a",
     "amstelkerk": "7d0006e501242445f708021bd1799c630ed4e47c2e6a99e7bd86353bed7ef21f",
     "amstelstation": "5bce853c442ed4257d2f5f92329a504b5c4dbaa30dcb1ad01af3720192ba8290",
     "amsterdam-dungeon": "61ba0aa92791dcf7e4f8aaedbdfc44b0bcd19ab360398c5f5f835873105b6b44",
@@ -129,7 +129,7 @@
     "compagnietheater": "9c8c02ae5b1bf844d08e73eb914dbe50d3968c213c743c8aef1c5ef0611a9503",
     "concertgebouw": "421de371cd04f14f49891013d4ea2b1b12127aadd537992ca10e84a6c29fb972",
     "condomerie": "d898e62ea39799399e50bb78e49fda414d8810f7048f74029bd02b2781eae739",
-    "conservatorium": "8fa4c83bffb86d44e4e6d21735a0a8143225b554230607b0faf4c2a0b9fa21fb",
+    "conservatorium": "d5a28833d544f08ec0c72a154418726ffcd8c231c95d92ed48a58a743005c923",
     "conservatorium-van-amsterdam": "7362475cdd54901d42740736d332506696910406566dc0fd003a72663e8db1ad",
     "cooperatiehof": "fae7af071fa6ae8fda4bf97c19e57d80e36a32a9f07623186ffa54f3ee00f9f9",
     "cooperatiehof-noord": "b0066160021206f4922839ce02662af37acfd61ebd8f02f63aa5363870ddd6ed",

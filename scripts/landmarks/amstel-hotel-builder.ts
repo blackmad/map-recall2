@@ -13,6 +13,7 @@ import type {BuildingTools} from './cultural-builders';
 import {Front, outline, rect, round, type Col, type Hole, type P2} from './masonry-front-kit';
 import {wordOutlines} from './letter-outlines';
 import {backFace, hull, slabWall, solid} from './shell-front-kit';
+import {archBand, blocks, post, strip} from './street-course-kit';
 
 type P3 = [number, number, number];
 const BRICK: Col = 'brick', YELLOW: Col = 'ochre', STONE: Col = 'stone', GREY: Col = 'concrete', IRON: Col = 'bronze', PORCH: Col = 'green', SASH: Col = 'frame', CREAM: Col = 'pink', LEAD: Col = 'copper', GOLD: Col = 'gold';
@@ -34,24 +35,6 @@ function sash(f: Front, h: Hole, o = 0, transom = 0.66) {
 function framed(f: Front, h: Hole) {
   const a = h.w / 2, g = a + 0.36, top = h.y1 + 0.34, at = (d: number, v: number): P2 => [h.t + d, v], ring = [at(-a, h.y0), at(-a, h.y1), at(a, h.y1), at(a, h.y0), at(g, h.y0), at(g, top), at(-g, top), at(-g, h.y0)].reverse();
   sash(f, h); f.face(ring, [], 0.1, STONE); f.rim(ring, 0, 0.1, STONE, false, ([u], [v]) => u !== v || Math.abs(Math.abs(u - h.t) - a) < 1e-6); strip(f, h.t - g - 0.1, h.t + g + 0.1, top, top + 0.17, 0, 0.19, STONE);
-}
-/** The stone band round an arched opening, in six pieces: its jambs, its curve and the outer edge. */
-function archBand(f: Front, h: Hole, w: number, out: number) {
-  const r = h.w / 2, cy = h.y1 - r, N = 6, p = (q: number, d: number): P2 => [h.t + d * Math.cos(q), cy + d * Math.sin(q)], qs = Array.from({length: N + 1}, (_, k) => Math.PI * k / N);
-  const inner: P2[] = [[h.t + r, h.y0], ...qs.map(q => p(q, r)), [h.t - r, h.y0]], outer: P2[] = [[h.t + r + w, h.y0], ...qs.map(q => p(q, r + w)), [h.t - r - w, h.y0]];
-  for (let i = 0; i + 1 < inner.length; i++) { const [a, b, c, d] = [inner[i], outer[i], outer[i + 1], inner[i + 1]]; f.quad([...a, out], [...b, out], [...c, out], [...d, out], STONE); f.quad([...b, 0], [...c, 0], [...c, out], [...b, out], STONE); }
-}
-/** A course seen from the street: its front and underside, its top where a rider can look down on it, and its ends when asked for. */
-function strip(f: Front, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col, ends = false) {
-  f.quad([t0, y0, o1], [t1, y0, o1], [t1, y1, o1], [t0, y1, o1], c); f.quad([t0, y0, o0], [t1, y0, o0], [t1, y0, o1], [t0, y0, o1], c); if (y1 < 5) f.quad([t0, y1, o1], [t1, y1, o1], [t1, y1, o0], [t0, y1, o0], c);
-  const long = t1 - t0 > 13.5; // a long course is closed at the back as well: the model check wants no wide open sheets
-  if (long) { f.quad([t1, y0, o0], [t0, y0, o0], [t0, y1, o0], [t1, y1, o0], c); if (y1 >= 5) f.quad([t0, y1, o1], [t1, y1, o1], [t1, y1, o0], [t0, y1, o0], c); }
-  if (ends || long) { f.quad([t1, y0, o1], [t1, y0, o0], [t1, y1, o0], [t1, y1, o1], c); f.quad([t0, y0, o0], [t0, y0, o1], [t0, y1, o1], [t0, y1, o0], c); }
-}
-/** Blocks under a cornice: front, underside and sides (their tops are in the moulding). */
-function blocks(f: Front, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, pitch: number, c: Col) {
-  const n = Math.max(1, Math.round((t1 - t0) / pitch)), p = (t1 - t0) / n;
-  for (let k = 0; k < n; k++) { const a = t0 + p * (k + 0.27), e = t0 + p * (k + 0.73); f.quad([a, y0, o1], [e, y0, o1], [e, y1, o1], [a, y1, o1], c); f.quad([a, y0, o0], [e, y0, o0], [e, y0, o1], [a, y0, o1], c); f.quad([e, y0, o1], [e, y0, o0], [e, y1, o0], [e, y1, o1], c); f.quad([a, y0, o0], [a, y0, o1], [a, y1, o1], [a, y1, o0], c); }
 }
 /** An iron balcony: floor, two rails, upright bars and a row of scrolls. */
 function ironRail(f: Front, t0: number, t1: number, y: number, o: number, h = 0.95, c: Col = IRON, scrolls = true) {
@@ -78,10 +61,6 @@ function courses(f: Front, spans: readonly (readonly [number, number, number])[]
   }
 }
 
-/** An upright: its front and two sides. */
-function post(f: Front, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, c: Col) {
-  f.quad([t0, y0, o1], [t1, y0, o1], [t1, y1, o1], [t0, y1, o1], c); f.quad([t1, y0, o1], [t1, y0, o0], [t1, y1, o0], [t1, y1, o1], c); f.quad([t0, y0, o0], [t0, y0, o1], [t0, y1, o1], [t0, y1, o0], c);
-}
 /** A leaf of a capital: a small pyramid curling out at its top. */
 function leaf(f: Front, t: number, y0: number, y1: number, r: number, o: number) {
   const tip = [t, y1 - 0.1, o + 0.12] as P3, a: P3 = [t - r, y1, o], e: P3 = [t + r, y1, o], d: P3 = [t, y0, o]; f.tris([d, e, tip, d, tip, a, a, tip, e], STONE);
@@ -281,7 +260,7 @@ function lounge(b: BuildingTools, y0: number) {
     for (let k = 0; k <= ribs; k++) { const q = k / ribs; bar([a + inset + (c - a - 2 * inset) * q, h, zt], [a + inset + (c - a - 2 * inset) * q, eave, z]); } bar([a, eave, z], hi[3]); bar([c, eave, z], hi[2]); bar(hi[3], hi[2]);
     for (const [x, s] of [[a, 1], [c, -1]]) for (let k = 1; k < 4; k++) { const zz = zt - (zt - zq) * (k - 1) / 3; bar([x, eave, zz], [x + s * inset, h, zz]); }
   };
-  glassRoof(wide, 10.3, 2.3, 13); glassRoof([m0 + 0.05, m1 - 0.05, WEST + 0.25, z2 - 0.02], 11.4, 2.6, 14);
+  glassRoof(wide, 10.3, 2.3, 13); glassRoof([m0 + 0.05, m1 - 0.05, WEST + 0.25, z2 - 0.02], 10.95, 2.6, 14);
 }
 
 /** Low parts at the ends: the terrace with a stone balustrade on the south side, the area walls on the north. */

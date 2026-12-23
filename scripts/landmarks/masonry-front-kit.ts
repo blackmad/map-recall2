@@ -42,6 +42,8 @@ export class Front {
   }
   /** Native ground point at (t, o). */
   at(t: number, o = 0): P2 { const v = new T.Vector3(t, 0, o).applyMatrix4(this.m); return [v.x, v.z]; }
+  /** Another wall between two (t, o) points of this one, seen from the same side: the cant of a bay window. */
+  sub(p: P2, q: P2) { return new Front(this.b, this.at(...p), this.at(...q)); }
   put(g: T.BufferGeometry, c: Col) {
     const n = g.index ? g.toNonIndexed() : g;
     n.deleteAttribute('uv'); n.applyMatrix4(this.m); this.b.add(n, c);
@@ -146,9 +148,9 @@ export class Front {
     if (bracket) for (let i = 0; i <= n; i++) { const t = Math.min(t1 - 0.09, Math.max(t0 + 0.09, t0 + i * p)), y = lift(Math.min(t1 - p / 2, Math.max(t0 + p / 2, t))); this.box(t - 0.09, t + 0.09, y0 + y - 0.42, y0 + y + 0.02, o, o + out + 0.03, bracket); }
   }
   /** A moulding: the profile [o, y] run from t0 to t1, with its ends closed. */
-  run(profile: P2[], t0: number, t1: number, c: Col) {
+  run(profile: P2[], t0: number, t1: number, c: Col, back = false) {
     const f: P3[] = [];
-    profile.forEach((p, i) => { const q = profile[(i + 1) % profile.length]; if (p[0] <= 0 && q[0] <= 0) return; f.push([t0, p[1], p[0]], [t1, p[1], p[0]], [t1, q[1], q[0]], [t0, p[1], p[0]], [t1, q[1], q[0]], [t0, q[1], q[0]]); });
+    profile.forEach((p, i) => { const q = profile[(i + 1) % profile.length]; if (!back && p[0] <= 0 && q[0] <= 0) return; f.push([t0, p[1], p[0]], [t1, p[1], p[0]], [t1, q[1], q[0]], [t0, p[1], p[0]], [t1, q[1], q[0]], [t0, q[1], q[0]]); });
     this.tris(f, c);
     for (const [t, s] of [[t0, -1], [t1, 1]] as const) for (const k of T.ShapeUtils.triangulateShape(profile.map(p => new T.Vector2(...p)), [])) { const v = k.map(i => [t, profile[i][1], profile[i][0]] as P3); this.tris(s < 0 ? v : v.reverse(), c); }
   }

@@ -232,18 +232,18 @@
       "dateSource": "asset-update"
     },
     "amstel-hotel": {
-      "updatedAt": "2026-12-23T03:48:50.438Z",
-      "version": "b2d004f158caa954",
+      "updatedAt": "2026-12-23T04:04:56.930Z",
+      "version": "6c13235e5cab6630",
       "dateSource": "asset-update"
     },
     "amstel-hotel.lod1": {
-      "updatedAt": "2026-12-23T03:47:57.854Z",
-      "version": "fe90ce89539c2274",
+      "updatedAt": "2026-12-23T03:48:56.158Z",
+      "version": "5745e7f610b60487",
       "dateSource": "asset-update"
     },
     "amstel-hotel.lod2": {
-      "updatedAt": "2026-12-23T03:48:00.946Z",
-      "version": "e26e6b7f3dbdee73",
+      "updatedAt": "2026-12-23T03:48:57.854Z",
+      "version": "cd9c6c86437224d9",
       "dateSource": "asset-update"
     },
     "amstelkerk": {
@@ -1862,8 +1862,8 @@
       "dateSource": "asset-update"
     },
     "conservatorium": {
-      "updatedAt": "2026-12-22T12:38:42.972Z",
-      "version": "7bfa24618fe8730b",
+      "updatedAt": "2026-12-23T04:03:54.590Z",
+      "version": "abe0485db1bf86c7",
       "dateSource": "asset-update"
     },
     "conservatorium.lod1": {

@@ -2133,15 +2133,15 @@
   }
  },
  "amstel-hotel": {
-  "sourceHash": "b2d004f158caa954",
+  "sourceHash": "6c13235e5cab6630",
   "buildVersion": 3,
-  "bytes": 258064,
+  "bytes": 258060,
   "triangles": 20002,
   "far": true,
   "lod2": {
-   "sourceHash": "b2d004f158caa954",
+   "sourceHash": "6c13235e5cab6630",
    "buildVersion": 6,
-   "bytes": 19384,
+   "bytes": 19452,
    "triangles": 995,
    "cap": 1000
   }
@@ -2317,16 +2317,17 @@
   }
  },
  "conservatorium": {
-  "sourceHash": "7bfa24618fe8730b",
+  "sourceHash": "abe0485db1bf86c7",
   "buildVersion": 3,
-  "bytes": 190976,
-  "triangles": 11128,
+  "bytes": 238548,
+  "triangles": 15176,
   "far": true,
   "lod2": {
-   "sourceHash": "7bfa24618fe8730b",
+   "sourceHash": "abe0485db1bf86c7",
    "buildVersion": 6,
-   "bytes": 15324,
-   "triangles": 702
+   "bytes": 23352,
+   "triangles": 996,
+   "cap": 1000
   }
  },
  "kinderkookkafe": {

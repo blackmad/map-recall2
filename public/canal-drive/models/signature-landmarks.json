@@ -15305,19 +15305,19 @@
         "depthCoverage": 1.1680710936937657
       },
       "triangles": 39836,
-      "bytes": 420608,
+      "bytes": 420612,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b2d004f158caa954",
+        "sourceHash": "6c13235e5cab6630",
         "buildVersion": 3,
-        "bytes": 258064,
+        "bytes": 258060,
         "triangles": 20002,
         "far": true
       },
       "lod2": {
-        "sourceHash": "b2d004f158caa954",
+        "sourceHash": "6c13235e5cab6630",
         "buildVersion": 6,
-        "bytes": 19384,
+        "bytes": 19452,
         "triangles": 995,
         "cap": 1000
       },
@@ -16560,20 +16560,20 @@
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/287",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-color architecture built at native surveyed BAG scope and scale1 with coherent footprint-clipped gable, hip and flattened-tent roofs calibrated to major AHN5 measurements, exposed arches and dormers, pale stone main gable, open polygonal corner turret and transparent courtyard frame. Thin ornament heights/spacing approximate from source photos. No neighboring rectangular suppression."
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). The three street sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): brown brick with stone bands and hoods, the stone middle with its tall gable, the two corner towers and the open bell turret, the plainer rear wing and the house beside it. The walls round the rear court are plain."
       },
       "bagYear": 1902,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -36.099998474121094,
-          -3.814697322468419e-07,
-          -26.579999923706055
+          -35.65998840332031,
+          -7.629394644936838e-07,
+          -27.553260803222656
         ],
         "max": [
-          31.070175170898438,
-          38.79999923706055,
-          42.6747932434082
+          31.200000762939453,
+          39.5,
+          42.42000961303711
         ]
       },
       "placement": {
@@ -16581,32 +16581,48 @@
           4.87881,
           52.35871
         ],
-        "altitudeMetres": -3.814697322468419e-07,
+        "altitudeMetres": -7.629394644936838e-07,
         "modelRotationDegrees": 335,
         "facadeBearingDegrees": 245,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 69.25479316711426,
-        "heightMetres": 38.79999961853028,
-        "depthMetres": 67.17017364501953,
-        "depthCoverage": 0.9595739092145648
+        "widthMetres": 69.97327041625977,
+        "heightMetres": 39.500000762939464,
+        "depthMetres": 66.85998916625977,
+        "depthCoverage": 0.9551427023751395
       },
-      "triangles": 28655,
-      "bytes": 319340,
+      "triangles": 31214,
+      "bytes": 356928,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7bfa24618fe8730b",
+        "sourceHash": "abe0485db1bf86c7",
         "buildVersion": 3,
-        "bytes": 190976,
-        "triangles": 11128,
+        "bytes": 238548,
+        "triangles": 15176,
         "far": true
       },
       "lod2": {
-        "sourceHash": "7bfa24618fe8730b",
+        "sourceHash": "abe0485db1bf86c7",
         "buildVersion": 6,
-        "bytes": 15324,
-        "triangles": 702
+        "bytes": 23352,
+        "triangles": 996,
+        "cap": 1000
+      },
+      "materialOverrides": {
+        "brick": "#8e6d5c",
+        "stone": "#cdc2a4",
+        "concrete": "#9b998c",
+        "ochre": "#8f7a63",
+        "frame": "#6b3322",
+        "white": "#e4e2d6",
+        "bronze": "#34383a",
+        "red": "#7a3020",
+        "slate": "#555b62",
+        "glass": "#46555c",
+        "dark": "#2b2a28",
+        "canopyGlass": "#9fb4b8",
+        "green": "#e4e2d6"
       }
     },
     "kinderkookkafe": {
