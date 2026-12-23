@@ -5835,7 +5835,27 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly theatre, facade and ornament geometry. No imported mesh or image; exact current parent replacement preserves neighboring Amstel houses and Onbekendegracht."
     },
-    "bagYear": 1887
+    "bagYear": 1887,
+    "materialOverrides": {
+      "stone": "#e6dec9",
+      "pink": "#f3f0e8",
+      "ochre": "#cfc4a8",
+      "bronze": "#767a7a",
+      "concrete": "#c6c4bb",
+      "brick": "#a5695a",
+      "greyBrick": "#aba19a",
+      "slate": "#95a0a6",
+      "copper": "#b7bdbc",
+      "frame": "#8d8879",
+      "glass": "#6f8ea2",
+      "dark": "#25302c",
+      "blue": "#7fb0d3",
+      "canopyGlass": "#a9c0bb",
+      "white": "#dfdeda",
+      "green": "#2d3634",
+      "gold": "#c69d4d",
+      "red": "#bd332c"
+    }
   },
   {
     "id": "sint-nicolaas",
