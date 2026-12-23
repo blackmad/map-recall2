@@ -3741,15 +3741,16 @@
   }
  },
  "fatih-moskee": {
-  "sourceHash": "c4626b9ef776e46b",
+  "sourceHash": "6e80fd275eb522b7",
   "buildVersion": 2,
-  "bytes": 64524,
-  "triangles": 2864,
+  "bytes": 119616,
+  "triangles": 5734,
   "lod2": {
-   "sourceHash": "c4626b9ef776e46b",
+   "sourceHash": "6e80fd275eb522b7",
    "buildVersion": 6,
-   "bytes": 10284,
-   "triangles": 328
+   "bytes": 17892,
+   "triangles": 594,
+   "cap": 800
   }
  },
  "chassekerk": {

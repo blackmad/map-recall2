@@ -39717,15 +39717,25 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#6f4437",
-        "greyBrick": "#5f392f",
-        "stone": "#d3c8ae",
-        "slate": "#4b5159",
+        "brick": "#7a5344",
+        "greyBrick": "#574239",
+        "stone": "#d9d2c0",
+        "slate": "#555c64",
         "glass": "#566672",
-        "frame": "#d9d3c2",
+        "frame": "#e4dfd2",
         "dark": "#22262a",
         "white": "#e8e2d2",
-        "concrete": "#8e8f8c"
+        "concrete": "#6d7376",
+        "bronze": "#3a3532",
+        "ochre": "#a06a35",
+        "red": "#a8322c",
+        "pink": "#e6dcc8",
+        "blue": "#2446a8",
+        "gold": "#e8b53a",
+        "paintBlack": "#1f2022",
+        "copper": "#4c5f55",
+        "green": "#4d6b45",
+        "voidLining": "#17191a"
       },
       "attribution": {
         "title": "Fatih Mosque",
@@ -39733,7 +39743,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Fatih-moskee_(Amsterdam)",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the twin-tower front, pointed door arches, blind arcade, rose window, tower window pairs, belfries and caps measured by eye from the 2024-2025 municipal panoramas, no pixels or meshes imported."
+        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Rozengracht, Bloemstraat and Akoleienstraat walls measured on straightened 2018-2025 municipal panoramas, no pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -39898,14 +39908,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -18.402000427246094,
-          -4.7683716530855236e-08,
-          -33.90299987792969
+          -18.69671058654785,
+          -0.0520666129887104,
+          -33.914794921875
         ],
         "max": [
-          22.030242919921875,
-          39.099998474121094,
-          25.048999786376953
+          21.737817764282227,
+          40.5,
+          25.80982780456543
         ]
       },
       "placement": {
@@ -39913,31 +39923,32 @@
           4.878529449896342,
           52.37319802988356
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.0520666129887104,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 159.2579452957218,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 58.95199966430664,
-        "heightMetres": 39.09999852180481,
-        "depthMetres": 40.43224334716797,
-        "depthCoverage": 1.004028888680605
+        "widthMetres": 59.72462272644043,
+        "heightMetres": 40.55206661298871,
+        "depthMetres": 40.43452835083008,
+        "depthCoverage": 1.004085630763101
       },
-      "triangles": 16417,
-      "bytes": 201872,
+      "triangles": 18889,
+      "bytes": 237816,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c4626b9ef776e46b",
+        "sourceHash": "6e80fd275eb522b7",
         "buildVersion": 2,
-        "bytes": 64524,
-        "triangles": 2864
+        "bytes": 119616,
+        "triangles": 5734
       },
       "lod2": {
-        "sourceHash": "c4626b9ef776e46b",
+        "sourceHash": "6e80fd275eb522b7",
         "buildVersion": 6,
-        "bytes": 10284,
-        "triangles": 328
+        "bytes": 17892,
+        "triangles": 594,
+        "cap": 800
       }
     },
     "chassekerk": {

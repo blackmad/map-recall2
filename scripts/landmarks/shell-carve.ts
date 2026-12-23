@@ -61,3 +61,24 @@ export function carveBox(src: ShellSource, f: Frame, box: {t0: number; t1: numbe
   }
   return {...src, surfaces};
 }
+
+/** Walls that close a shell again where carveBox cut it along the plane at depth `d` of the frame; `d` is the box's own d0. */
+export function capCut(src: ShellSource, f: Frame, d: number): Surface[] {
+  const on = (p: number[]) => Math.abs((p[0] - f.origin[0]) * f.n[0] + (p[2] - f.origin[1]) * f.n[1] - d) < 2e-3, key = (p: number[]) => p.map(v => Math.round(v * 200)).join(',');
+  const next = new Map<string, number[][]>(), at = new Map<string, number[]>();
+  for (const s of src.surfaces) if (s.type !== 'GroundSurface') for (const r of s.rings) r.forEach((a, i) => {
+    const b = r[(i + 1) % r.length], ka = key(a), kb = key(b); if (ka === kb || !on(a) || !on(b)) return;
+    // an edge walked both ways lies inside the shell; the rest runs round the opening, walked backwards by its cap
+    const back = next.get(ka), j = back?.findIndex(q => key(q) === kb) ?? -1; if (j >= 0) { back!.splice(j, 1); return; }
+    at.set(kb, b); next.set(kb, [...(next.get(kb) ?? []), a]);
+  });
+  // the shell has no floor, so a cut through a wall standing on the ground gives a chain with two loose ends: those come first
+  const caps: Surface[] = [], reached = new Set([...next.values()].flat().map(key)), starts = [...at].sort(([a], [b]) => Number(reached.has(a)) - Number(reached.has(b)));
+  for (const [start, first] of starts) while (next.get(start)?.length) {
+    const ring = [first]; let k = start;
+    for (let q = next.get(k)?.shift(); q; q = next.get(k)?.shift()) { k = key(q); if (k === start) break; ring.push(q); }
+    const grounded = first[1] < 0.05 && ring[ring.length - 1][1] < 0.05;
+    if ((k === start || grounded) && ring.length > 2) caps.push({type: 'WallSurface', rings: [ring]});
+  }
+  return caps;
+}
