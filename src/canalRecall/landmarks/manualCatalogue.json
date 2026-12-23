@@ -6678,6 +6678,19 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -180.00518176963328,
+    "materialOverrides": {
+      "brick": "#8e6050",
+      "ochre": "#b89268",
+      "red": "#7d4a3c",
+      "stone": "#8d867b",
+      "concrete": "#a3a8a4",
+      "greyBrick": "#e9e6dc",
+      "dark": "#363e43",
+      "bronze": "#454e54",
+      "glass": "#4a5a62",
+      "slate": "#5f6365",
+      "gold": "#b07256"
+    },
     "attribution": {
       "title": "Amsterdam in Motion · Zuiveringshal Oost",
       "author": "Map Recall",

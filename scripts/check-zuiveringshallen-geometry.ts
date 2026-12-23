@@ -4,6 +4,7 @@ import data from './landmarks/zuiveringshallen-footprints.json';
 import specs from './landmarks/zuiveringshallen-specs.json';
 import { buildZuiveringshallen } from './landmarks/zuiveringshallen-builders.ts';
 import { buildDeKrakeling } from './landmarks/de-krakeling-builder.ts';
+import { buildAmsterdamInMotion } from './landmarks/amsterdam-in-motion-builder.ts';
 const everyId = new Set<string>();
 for (const spec of specs) {
   for (const id of spec.suppressOsmIds) { assert.ok(!everyId.has(id), `${id} belongs to exactly one ensemble`); everyId.add(id); }
@@ -17,7 +18,7 @@ for (const spec of specs) {
   };
   const box = (x: number, y: number, z: number, w: number, h: number, d: number, c: string, a = 0) => add(new T.BoxGeometry(w, h, d), c, x, y + h / 2, z, a);
   const krakeling = spec.id === 'de-krakeling';
-  if (krakeling) buildDeKrakeling({ add, box } as any); else buildZuiveringshallen(spec.id, 1, 1, { add, box } as any);
+  if (krakeling) buildDeKrakeling({ add, box } as any); else if (spec.id === 'amsterdam-in-motion') buildAmsterdamInMotion({ add, box } as any); else buildZuiveringshallen(spec.id, 1, 1, { add, box } as any);
   assert.ok(triangles.length < 38000);
   const roofs = triangles.filter(t => t.c === 'slate');
   for (const t of roofs) {
