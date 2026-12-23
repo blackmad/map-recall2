@@ -1401,6 +1401,14 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Round 2, same lane: landmarks still on the default palette stone #cfc2a6 (city stone rule draws it #cfc5ae, ~0.85 of
   // white). Measured only where a rectified front gave an agreeing reading in at least two crops (artifacts/landmark-tone/r2/,
   // tools/lref.cjs: per-channel sample / white member x #ece8dc).
+  'arti-et-amicitiae': {
+    greyBrick: {slot: 'brick', why: 'the dark brown brick of Kalverstraat 140 (recording_2025-06-30_05-16-46_01298, TMX7316010203-002628_pano_0000_000188)'},
+    ochre: {slot: 'brick', why: 'yellow brick bands of Kalverstraat 138'},
+    bronze: {slot: 'paint', why: 'black awnings, shop frames, sign bands and wall anchors of the houses'},
+    green: {slot: 'brick', why: 'black-painted brick of the warehouse on the Spui (b_20250120_0926_Track03_Sphere_00010)'},
+    pink: {slot: 'stone', why: 'pale stone scrolls, copings and sills of the gables'},
+    red: {slot: 'paint', why: 'red sign letters of the steakhouse, and the shield in the Rokin pediment'},
+  },
   tuschinski: {
     stone: {slot: 'stone', measured: '#766560', why: 'the brown-grey glazed tile of the 1921 front (91 % of the old model). White reference: the white window frames of the neighbour west of it on Reguliersbreestraat in the same rectified crop. Towers 0.41-0.53 and the upper wall 0.38-0.51 of that white in three crops (2022-04-22 TMX7316010203-002537_pano_0000_000577, 2022-12-15 TMX…002858_pano_0000_000014, 2022-12-15 TMX…002865_pano_0002_000017); per-channel mean #776560'},
     sandstone: {slot: 'stone', why: 'grey granite foot and steps of the front, the posts between the rear doors (recording_2025-06-19_03-28-47_01611)'},

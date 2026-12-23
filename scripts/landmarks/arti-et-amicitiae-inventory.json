@@ -46,15 +46,15 @@
   {
    "tag": "spui-west-349", "bearing": 349, "lengthM": 18.3, "centre": [4.89131, 52.36895], "evidence": "photo",
    "panoId": "TMX7316010203-001054_pano_0000_000687", "capturedAt": "2019-01-15", "checked": true,
-   "note": "brief walls w01-349 and w02-354: a modern stucco corner (H&M) and brick houses of the same BAG pand; drawn by the 3DBAG shell (brick).",
+   "note": "brief walls w01-349 and w02-354: a modern stucco corner (H&M) and brick houses of the same BAG pand; drawn by arti-kalverstraat-houses.ts (brick).",
    "items": []
   },
   {
    "tag": "kalverstraat-253", "bearing": 253, "lengthM": 15.0, "centre": [4.89122, 52.36885], "evidence": "photo",
    "panoId": "TMX7316010203-002538_pano_0000_001510", "capturedAt": "2022-04-22", "checked": true,
-   "note": "three houses of the pand on the Kalverstraat side (rijksmonumenten 2128/2129: neck gables): drawn by the 3DBAG shell.",
+   "note": "three houses of the pand on the Kalverstraat side (rijksmonumenten 2128/2129: neck gables): drawn by arti-kalverstraat-houses.ts.",
    "items": [
-    {"id": "k-neck-gable", "kind": "other", "where": "brick neck gable with scrolled claw pieces and a crowning cornice on the southern house", "approxSizeM": [4.0, 4.5], "plan": "skipped", "skip": {"reason": "not-visible", "note": "on the pedestrian Kalverstraat, out of every ride; the 3DBAG shell draws the house"}, "seenIn": "TMX7316010203-002538_pano_0000_001510"}
+    {"id": "k-neck-gable", "kind": "other", "where": "brick neck gable with scrolled claw pieces and a crowning cornice on the southern house", "approxSizeM": [4.0, 4.5], "plan": "modelled", "how": "arti-kalverstraat-houses.ts: three Kalverstraat fronts with their gables and shopfronts, the two steakhouse fronts and the black warehouse on the Spui", "seenIn": "TMX7316010203-002538_pano_0000_001510"}
    ]
   }
  ],

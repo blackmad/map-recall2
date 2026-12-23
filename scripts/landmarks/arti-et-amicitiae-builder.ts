@@ -5,6 +5,7 @@ import {frameAt, makeFrontKit, type Chord, type FrontKit, type Sec} from './stre
 import {placeFigure, POSES} from './figure-kit';
 import {border} from './cut-face';
 import {centroidXZ, clipRingByLine, corniceSection, insidePoly, modillions, pedimentSolid, profileAlong, segDist, TriSink, verticalLettering, type Col, type XZ} from './venue-kit';
+import {kalverstraatHouses, underHouses} from './arti-kalverstraat-houses';
 import source from './arti-et-amicitiae-footprints.json' with {type: 'json'};
 
 /**
@@ -12,7 +13,8 @@ import source from './arti-et-amicitiae-footprints.json' with {type: 'json'};
  * (1839) merged two older buildings behind one white neo-classical front (en.wikipedia "Arti et Amicitiae": "The
  * complex was merged from two separate buildings and given a white neo-classical facade"). The BAG pand is the whole
  * block through to the houses at the Kalverstraat/Spui corner, so the model keeps the 3DBAG LoD2.2 shell (CC BY 4.0)
- * for those houses and for the exhibition hall behind, and draws the Rokin block and the hall's Spui wall by hand.
+ * for the exhibition hall behind, and draws the Rokin block and the hall's Spui wall here and the houses in
+ * arti-kalverstraat-houses.ts.
  *
  * Read from rectified Gemeente Amsterdam panoramas (CC BY 4.0, venue-face-crops.ts at 50 px/m; ids in
  * arti-et-amicitiae-inventory.json):
@@ -119,9 +121,11 @@ function shell(c: Ctx) {
     }
     return s;
   }) as Surface[];
-  const west = (s: Surface) => centroidXZ(s)[0] < R[18][0] + 0.5;      // Spui-west and Kalverstraat houses (brick)
-  addShell(c.b, {surfaces, nativeRing: R}, {wall: 'concrete', roof: 'slate', skip: s => s.type === 'WallSurface' && west(s)});
-  addShell(c.b, {surfaces, nativeRing: R}, {wall: 'brick', roof: 'slate', skip: s => s.type !== 'WallSurface' || !west(s)});
+  // the old houses on the Kalverstraat and the Spui are drawn by arti-kalverstraat-houses.ts
+  // (the walls between the warehouse and the hall stay: they close the hall's side)
+  const corner = (p: readonly number[]) => p.map(v => v.toFixed(2)).join(), stays = new Set(surfaces.filter(q => q.type !== 'GroundSurface' && !underHouses(centroidXZ(q))).flatMap(q => q.rings[0].map(corner)));
+  const between = (q: Surface) => q.type === 'WallSurface' && centroidXZ(q)[0] > -4.7 && q.rings[0].filter(p => stays.has(corner(p))).length > 1;
+  addShell(c.b, {surfaces, nativeRing: R}, {wall: 'concrete', roof: 'slate', skip: s => underHouses(centroidXZ(s)) && !between(s)});
 }
 
 // ---- Rokin block massing -----------------------------------------------------------------------------------------------------
@@ -294,6 +298,7 @@ export function buildArtiEtAmicitiae(_w: number, _d: number, b: BuildingTools) {
     rokin(c);
     spuiEnd(c);
     hallWall(c);
+    kalverstraatHouses(b);
     K.flush();
     M.flush(b);
   } finally {

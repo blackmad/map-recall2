@@ -81803,7 +81803,12 @@
       "blue": "#2d4f8c",
       "red": "#a8342c",
       "gold": "#cfa646",
-      "brick": "#7a4b3c"
+      "brick": "#6f4a39",
+      "greyBrick": "#4c4138",
+      "ochre": "#b08f58",
+      "bronze": "#1f2223",
+      "green": "#383c3d",
+      "pink": "#c9c4b6"
     },
     "attribution": {
       "title": "Arti et Amicitiae, Rokin 112 at the Spui, Amsterdam: the artists' society's building (society founded 1839; white neo-classical front over two merged buildings)",

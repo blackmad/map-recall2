@@ -102847,7 +102847,12 @@
         "blue": "#2d4f8c",
         "red": "#a8342c",
         "gold": "#cfa646",
-        "brick": "#7a4b3c"
+        "brick": "#6f4a39",
+        "greyBrick": "#4c4138",
+        "ochre": "#b08f58",
+        "bronze": "#1f2223",
+        "green": "#383c3d",
+        "pink": "#c9c4b6"
       },
       "attribution": {
         "title": "Arti et Amicitiae, Rokin 112 at the Spui, Amsterdam: the artists' society's building (society founded 1839; white neo-classical front over two merged buildings)",
@@ -103175,7 +103180,7 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -28.233999252319336,
+          -28.885517120361328,
           -0.30000001192092896,
           -10.903940200805664
         ],
@@ -103190,31 +103195,32 @@
           4.89151687,
           52.36889327
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.30000001192092896,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 344.19000000000005,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 52.637704849243164,
+        "widthMetres": 53.289222717285156,
         "heightMetres": 17.699999630451202,
         "depthMetres": 30.534940719604492,
         "depthCoverage": 0.6441970615950315
       },
-      "triangles": 12271,
-      "bytes": 161612,
+      "triangles": 26953,
+      "bytes": 330344,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "fce8f3b50993c78d",
-        "buildVersion": 2,
-        "bytes": 60148,
-        "triangles": 2567
+        "sourceHash": "a0622aedd307e1b0",
+        "buildVersion": 3,
+        "bytes": 129996,
+        "triangles": 6702,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "fce8f3b50993c78d",
+        "sourceHash": "a0622aedd307e1b0",
         "buildVersion": 6,
-        "bytes": 8972,
-        "triangles": 254
+        "bytes": 30680,
+        "triangles": 1460
       }
     },
     "industrieele-groote-club": {

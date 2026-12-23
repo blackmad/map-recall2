@@ -6164,16 +6164,17 @@
   }
  },
  "arti-et-amicitiae": {
-  "sourceHash": "fce8f3b50993c78d",
-  "buildVersion": 2,
-  "bytes": 60148,
-  "triangles": 2567,
+  "sourceHash": "a0622aedd307e1b0",
+  "buildVersion": 3,
+  "bytes": 129996,
+  "triangles": 6702,
   "lod2": {
-   "sourceHash": "fce8f3b50993c78d",
+   "sourceHash": "a0622aedd307e1b0",
    "buildVersion": 6,
-   "bytes": 8972,
-   "triangles": 254
-  }
+   "bytes": 30680,
+   "triangles": 1460
+  },
+  "far": true
  },
  "industrieele-groote-club": {
   "sourceHash": "462f3daf5e712949",
