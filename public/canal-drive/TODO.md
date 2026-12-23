@@ -107,8 +107,9 @@ Free for Antigravity:
    - Artificial-turf pitches are drawn as asphalt or pale paving: most of the 1.23 km2 drawn paved where the spring photo shows green (52.311755,4.964185; 52.318702,4.891356).
    - Park paths have their own material now (3,748 pieces). Left: about 1,450 pieces along streets where the register says asphalt or gravel; they stay grey on purpose
      (`surfaceLayer`, "why isn't the grey continuous?"). Small tile circles where gravel paths meet have no register row (Vondelpark 52.3602,4.8717).
-   **P1, buildings that stand too deep:** 103 models still have over 30 % of their walls more than 30 cm under the street, and one height does not fit them (Het Veem, note 707193ab):
-   the model needs a sloping or stepped foot. `npm run check:model-bases` lists them.
+   **P1, buildings that stand too deep:** a model follows its street now (HISTORY 2026-12-23, `streetBase.ts`). 72 fronts are still wrong at their street
+   (`scripts/own-ground/stage-model-bases.known.json`, may only shrink): most need a stepped floor. Models with under 6 samples at a street (The Curve, Hilton, IJdock housing) are not judged.
+   Ground faults found on the way: Ceramiquelaan 437, Kadijksplein 17-18, Sint Jacob, Wiborgeiland 76, Bercylaan, Mauritskade 61 (ground lane has the list).
    **P2, the bank under a wide deck that runs along it** (Haarlemmer Houttuinen over the Korte Prinsengracht, 52.38243,4.88990): no quay wall is drawn there, `bankUnderDeck` cannot tell it
    from a water polygon that stops at the bridge's face.
    **P1, parts of building models that hang in the air** (`npm run check:floating-parts`, 34 models): Micropia, Social History, Frascati, He Hua temple, Studio K first.
@@ -240,12 +241,6 @@ Free for Antigravity:
 - Remaining in cell `-4_0`: way `168588073` under the A10 viaduct still needs clearance.
 
 
-## Hand-built models in the ground: what is left (updated 2026-12-20)
-
-- 105 models of 908 still have over 30 % of their walls more than 0.3 m under the drawn ground (83 moved; more than the 78 of 2026-12-20 because 234 more are measured; `stage-model-bases.ts` lists why each is left).
-- Models without a catalogue footprint are measured on their own outline since 2026-12-22 (234 of them, 15 lifted). The 22 of those still low are the ones where one lift for
-  the whole building leaves another side hanging (mondriaan-tower, rembrandt-tower, the-movies, koivistokade-24, madame-tussauds): they need a floor per street side, as Het Veem has.
-- Seen in street frames: the 18 most-moved of the initial 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71), plus #530's 17 newly moved bases.
 ## Paving still under a bridge's grey top (updated 2026-12-20)
 
 - 504 m² at 110 spots citywide (`npm run check:deck-tops -- --city`, down from 827 m² / 179 spots after #537; pinned 6-spot `npm run check:deck-tops` down from 10 m² / 5 spots to 1 m² / 0 spots). Previously flagged locations `BRU2373` (4.87032,52.38743), `OSM7039534` (4.99913,52.35117), `BRU0147` (4.89680,52.38136), `BRU0245` (4.94577,52.34431), and `BRU2013` (4.96699,52.35513) are all now 0.0 m².

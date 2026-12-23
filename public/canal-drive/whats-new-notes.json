@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "73 hand-built buildings stand at street height",
+      "text": "Many hand-built buildings stood too deep, with doors and shop windows half under the pavement, because they followed the lower yard behind them. Others stood too high. They now follow the street in front, and their walls run down to the yard.",
+      "where": [
+        4.895225,
+        52.348454
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-gulden-helst-height-before.jpg",
+          "alt": "A brick housing block with its green doors half buried in the pavement",
+          "caption": "Gulden Helst — Before",
+          "guard": {
+            "target": [
+              0,
+              0.05,
+              0.27,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-gulden-helst-height-after.jpg",
+          "alt": "The same block with whole doors, and windows above a dark brick base",
+          "caption": "Gulden Helst — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Shops that sell what they really sell",
       "text": "About 640 shops had the wrong goods inside. A coffee bar now has beans in the window, an art supplier has paint and easels, a tanning studio has a sunbed, and a warung has hot dishes behind glass. Butchers, fishmongers, delis, wine shops and tobacconists no longer share one window of jars. Of the 391 shops with an empty sign, 79 now show their name and 78 turned out to be houses.",
       "where": [

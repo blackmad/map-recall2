@@ -16,8 +16,8 @@ export const FOOT = {
 /** The two kinds of three.js buffer this needs; passed in because the page's three.js is a bundle of its own. */
 export interface FootThree { BufferAttribute: new (array: Float32Array, itemSize: number) => BufferAttribute; Vector3: new () => { x: number; y: number; z: number; set(x: number, y: number, z: number): unknown; applyMatrix4(m: Matrix4): unknown; transformDirection(m: Matrix4): unknown } }
 
-/** Lowers the foot of a freshly loaded model (its root at the model's own zero, y up). Returns the vertices moved. */
-export function sinkFoot(three: FootThree, root: Object3D): number {
+/** Lowers the foot of a freshly loaded model (its root at the model's own zero, y up). `deepM`: this model's own depth (ownGround/modelBases.ts). Returns the vertices moved. */
+export function sinkFoot(three: FootThree, root: Object3D, deepM: number = FOOT.deepM): number {
   let moved = 0;
   root.updateMatrixWorld(true);
   const toRoot = root.matrixWorld.clone().invert(), at = new three.Vector3(), n = new three.Vector3(), done = new Set<unknown>();
@@ -36,7 +36,7 @@ export function sinkFoot(three: FootThree, root: Object3D): number {
       if (e[1] * x + e[5] * y + e[9] * z + e[13] > FOOT.floorM) continue;
       if (normal) { n.set(normal.getX(i), normal.getY(i), normal.getZ(i)); n.transformDirection(m); if (n.y > FOOT.upMin) continue; }
       if (!out) { out = new Float32Array(p.count * 3); for (let k = 0; k < p.count; k++) { out[k * 3] = p.getX(k); out[k * 3 + 1] = p.getY(k); out[k * 3 + 2] = p.getZ(k); } }
-      at.set(x, y, z); at.applyMatrix4(m); at.y -= FOOT.deepM; at.applyMatrix4(back);
+      at.set(x, y, z); at.applyMatrix4(m); at.y -= deepM; at.applyMatrix4(back);
       out[i * 3] = at.x; out[i * 3 + 1] = at.y; out[i * 3 + 2] = at.z; moved++;
     }
     if (!out) return;

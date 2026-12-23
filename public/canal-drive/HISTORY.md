@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Hand-built buildings follow their street (2026-12-23)
+
+- **Cause:** a model stood on the lowest ground within 3 m of its anchor, often the yard. Around the canals and on raised streets the yard lies 1 to 1.5 m under the street, so
+  doors and shop windows stood in the pavement. `stage-model-bases.ts` weighed the ground on all sides alike, and gave up where one lift did not suit street and yard both.
+- **Checked first:** the drawn ground against the national height survey at 103 models. It agrees at about 93; the buildings were wrong, not the street.
+- **Rule** (`ownGround/streetBase.ts`): where the front is wrong, the floor (and for a row its slope) fits the samples beside a road or pavement alone, and the walls run down to the
+  yard (`foot` in `modelBases.json`, `landmarks/modelFoot.ts`). Maasstraat 1-23 stood up to 1.6 m deep; Wladiwostok goes up 1.3 m.
+- **Looked at** before and after beside the street photo: 73 models that stood still move, and 10 move a little more or less. Five came out worse and changed the rule: Zaandammerplein stood on a blank foot of 2.4 m along its low
+  street (`plinthShare`: a building between a high and a low street stays), the Moulin Rouge followed the alleys because the road map leaves over 4 m of its quay out (a street is
+  now looked for up to 10 m out, past no building and level with the wall), and two stay by hand (`KEEP`): Hotel de l'Europe, where a
+  blind reviewer saw a blank white base under its verandas, and Singel 381-385, whose red door sank half into the pavement. The Rijksmuseum has its own height (`SET`), measured for its new model.
+- Het Veem (note 707193ab) is not in it: its rebuilt model (landmarks batch 3) has the raised floor and the steps itself.
+- A model without a footprint is judged by its own outline (`modelOutline.ts`), whose points now also say which way the wall faces.
+- `check:model-bases` runs in the gate and holds the 72 fronts that are still wrong in a list that may only shrink.
+
 ## Kinkerstraat: the signs hang where the photos show them (2026-12-22)
 
 David: "are signs fixed across kinker?" They were not. Every sign the game draws on both sides was listed (name, height, size) and laid over 95 street photos of June to October 2025.

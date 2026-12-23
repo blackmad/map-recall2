@@ -3,7 +3,8 @@
 // The models, the shop fronts inside them and the Node renderer read it here, so they move together.
 import TABLE from './modelBases.json' with { type: 'json' };
 
-export interface ModelBase { lift: number; gx: number; gy: number }
+/** `foot`: how far the walls run on into the ground, metres, where the usual foot (landmarks/modelFoot.ts) would end over a lower yard. */
+export interface ModelBase { lift: number; gx: number; gy: number; foot?: number }
 const BASES = TABLE as unknown as Record<string, ModelBase>;
 /** A model's correction; undefined: it stands on its anchor's base as it is. */
 export const modelBaseOf = (id: string | undefined): ModelBase | undefined => (id ? BASES[id] : undefined);

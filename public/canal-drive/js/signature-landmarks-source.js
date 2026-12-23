@@ -57,6 +57,7 @@ import { isDepthFadeOptOut, optOutFog } from '../../../src/canalRecall/look/dept
 // Lane R4-G (#250): a textured model's images resident at a capped size while they stay finer than the screen.
 import { cappedSize, landmarkTexCapFlag, nearestPixelsPerMetre, texelDensity, wantsCap } from '../../../src/canalRecall/landmarks/landmarkTexCap.ts';
 import { sinkFoot, standingMinY } from '../../../src/canalRecall/landmarks/modelFoot.ts';
+import { modelBaseOf } from '../../../src/canalRecall/ownGround/modelBases.ts';
 import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecorder.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
 const { SIGNATURE_MODELS, placementFor, basemapBuildingFilter } = window.CanalRecallSignatureLandmarks;
@@ -1139,7 +1140,7 @@ export class SignatureLandmarks {
   /** `spec`: a hand-built model of its own (not a street chunk, whose houses are placed one by one): its walls run on into the ground (modelFoot.ts). */
   _shade(gltf, spec) {
     normaliseLandmarkMaterials(THREE, gltf.scene);
-    if (spec && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) sinkFoot(THREE, gltf.scene);
+    if (spec && !spec.chunkPands && !spec.sharedModel && !spec.sceneFactory) sinkFoot(THREE, gltf.scene, modelBaseOf(spec.id)?.foot);
     return gltf;
   }
 
