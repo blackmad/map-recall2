@@ -852,8 +852,9 @@
   "lod2": {
    "sourceHash": "7d70c6f69ccc8eb6",
    "buildVersion": 6,
-   "bytes": 44432,
-   "triangles": 2525
+   "bytes": 19084,
+   "triangles": 850,
+   "cap": 850
   },
   "far": true
  },
