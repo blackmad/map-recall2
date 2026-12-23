@@ -29,16 +29,19 @@
     "system",
     "baysPerStorey",
     "palette.brick",
-    "windowShape"
+    "windowShape",
+    "palette",
+    "wallMaterial"
    ],
    "palette": {
-    "brick": "#776f62"
+    "brick": "#a8a298"
    },
    "windowShape": {
     "w": 0.9,
     "h": 0.42,
     "sill": 0.3
-   }
+   },
+   "wallMaterial": "stone"
   },
   {
    "wallSurfaces": [
@@ -52,16 +55,19 @@
    "hand": [
     "system",
     "baysPerStorey",
-    "windowShape"
+    "windowShape",
+    "palette",
+    "wallMaterial"
    ],
    "palette": {
-    "brick": "#5d5a55"
+    "brick": "#a8a298"
    },
    "windowShape": {
     "w": 0.9,
     "h": 0.42,
     "sill": 0.3
-   }
+   },
+   "wallMaterial": "stone"
   },
   {
    "wallSurfaces": [
@@ -74,8 +80,14 @@
    "windows": "two-light",
    "hand": [
     "system",
-    "baysPerStorey"
-   ]
+    "baysPerStorey",
+    "palette",
+    "wallMaterial"
+   ],
+   "palette": {
+    "brick": "#a8a298"
+   },
+   "wallMaterial": "stone"
   },
   {
    "wallSurfaces": [
@@ -89,17 +101,68 @@
    "windows": "two-light",
    "hand": [
     "system",
-    "baysPerStorey"
-   ]
+    "baysPerStorey",
+    "palette",
+    "wallMaterial"
+   ],
+   "palette": {
+    "brick": "#a8a298"
+   },
+   "wallMaterial": "stone"
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  10,
+  12,
+  18,
+  22,
+  24,
+  25,
+  26,
+  28,
+  29,
+  32,
+  34,
+  35,
+  36,
+  37,
+  38,
+  41,
+  42,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  56,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70
+ ],
  "roof": {
   "material": "bitumen",
-  "flatHex": "#898c89"
+  "flatHex": "#898c89",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#cdc3ae",
+  "brick": "#a8a298",
   "frame": "#eeeeea",
   "door": "#4a4a4a",
   "stone": "#b8b2a4",
@@ -110,13 +173,17 @@
   "Ornaments: none of POLITIE lettering, blue lamp, striped band, canopy or crest is visible on any photographed wall (east and west fronts show no sign at all, the entrance side is not in the cache; the south and north have no usable panorama: candidates 0): none modelled because none is present in the evidence. The concrete cill panels under the first-floor windows are SIMPLIFIED to the kit's sills; the basement lights (0.3 m slots) are SKIPPED: below the grain of the bay system and 0.3 m from the ground.",
   "North, south and west walls are INFERRED from the east front (same window pairs and rendering, bay counts from wall widths); the stair/plant volume at 12.0 m and the courtyard walls stay blank (otherWalls).",
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #505654 not used (not darker than the wall #5d5a55 by 10 L*, or tinted): kit glass kept.",
-  "roof.flatHex #898c89: the PDOK orthophoto's reading of this pand (roof-facts 14/8410/5384: slot slate, rgb 148/148/140, confidence 1; roof-flat.ts), the colour the city drew it in before the install."
+  "roof.flatHex #898c89: the PDOK orthophoto's reading of this pand (roof-facts 14/8410/5384: slot slate, rgb 148/148/140, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): grey concrete."
  ],
  "measured": {
   "date": "2026-10-14",
   "groups": [
    0,
-   1
-  ]
+   1,
+   2,
+   3
+  ],
+  "otherWalls": true
  }
 }

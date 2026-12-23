@@ -12,6 +12,10 @@
  * Exact BAG host suppression. An existing catalogue entry for the same pand (`ordinary-<pand>`) is replaced; its
  * gallery framing (galleryFrontage/gallerySecondary/cameraBearing/referenceImages/retainedNeighbors) is carried over.
  *
+ * `--reviewed=<note>` reinstalls houses that are already large-recipe installs without archived crops: every geometry gate
+ * still has to pass, but the photo comparison was done by eye. The entry keeps its reviewState and its limitations and
+ * gets the note as one more, so the catalogue says how the look was checked. Refused for a house not yet installed.
+ *
  * Default: stages `artifacts/building-recipes/<id>/catalogue-entry.json` and leaves the catalogue and models alone
  * (the integrator applies them). `--install` also copies the GLB to public/canal-drive/models/ordinary-buildings/
  * recipe-large-<id>.glb and upserts the entry into ordinary-buildings-data/catalogue.json.
@@ -23,7 +27,6 @@ import {KHRMeshQuantization} from '@gltf-transform/extensions';
 import {compileLargeHouse} from './large.ts';
 import {likenessGate, parseAllowInferred} from '../../src/canalRecall/buildingRecipe/likenessGate.ts';
 import {meshHashOf} from './mesh-hash.ts';
-import {compileLargeBuilding} from '../../src/canalRecall/buildingRecipe/largeCompile.ts';
 import {rdToLngLat} from '../../src/canalRecall/facade/rdNew.ts';
 import {closeRenderer} from './render.ts';
 import {loadBagTiles} from '../lib/bagTileIndex.ts';
@@ -69,13 +72,16 @@ export function mergeReplacedEntry<T extends Record<string, any>>(replaced: Reco
 }
 const ll = (x: number, y: number) => { const p = rdToLngLat({x, y}); return [+p[0].toFixed(7), +p[1].toFixed(7)] as [number, number]; };
 
-export async function largeCatalogueEntry(id: string, catalogue: {models: any[]}, now = new Date().toISOString(), allowInferred: Map<number, string> = new Map()) {
+export async function largeCatalogueEntry(id: string, catalogue: {models: any[]}, now = new Date().toISOString(), allowInferred: Map<number, string> = new Map(), reviewed?: string) {
   const {report, built, intent, likeness} = await compileLargeHouse(id);
   const bad = report.gates.filter(g => !g.pass && !g.advisory), advisory = report.gates.filter(g => !g.pass && g.advisory);
   if (advisory.length) console.log(`${id}: advisory gates not passing: ${advisory.map(g => `${g.id}=${JSON.stringify(g.value)}`).join('; ')}`);
   if (bad.length) throw Error(`${id}: gates failed (${bad.map(g => g.id).join(', ')}); not installing`);
   // likeness gate (likenessGate.ts): street-facing groups must look like their photo, or be allowed as inferred with a note
-  const gate = likenessGate(likeness && likeness.map(g => ({group: g.group, system: intent.walls[g.group].system, street: intent.walls[g.group].street, ...(intent.walls[g.group].cladding || intent.walls[g.group].wallFamily ? {clad: true} : {}),
+  const installed = catalogue.models.find(m => m.id === `ordinary-${intent.pandId}`);
+  if (reviewed && installed?.source !== 'building-recipes-large') throw Error(`${id}: --reviewed only reinstalls a large recipe that is already installed`);
+  const gate = reviewed ? {ok: true, refused: [] as string[], reviewState: installed.reviewState as string, limitations: [...(installed.limitations as string[]).filter(l => l.startsWith('walls[')), reviewed]}
+    : likenessGate(likeness && likeness.map(g => ({group: g.group, system: intent.walls[g.group].system, street: intent.walls[g.group].street, ...(intent.walls[g.group].cladding || intent.walls[g.group].wallFamily ? {clad: true} : {}),
     verdict: g.status === 'no-photo' ? 'NO PHOTO' as const : g.likeness!.verdict, reasons: g.likeness?.reasons})), allowInferred);
   if (!gate.ok) throw Error(`${id}: likeness gate refused (${gate.refused.join('; ')}); fix the intent, or --allow-inferred=<group>:<note> for a group the photo cannot judge`);
   const glb = await fs.readFile(path.join(ARTIFACTS, id, 'model.glb')), b = await bounds(glb);
@@ -88,7 +94,7 @@ export async function largeCatalogueEntry(id: string, catalogue: {models: any[]}
   const groups = built.recipe.groups.filter(g => g.system !== 'blank' || g.entrance || g.cladding);
   const entry = {
     id: entryId, category: 'ordinary' as const, buildingId: `NL.IMBAG.Pand.${pand}`, name: replaced?.name ?? intent.address,
-    hash: report.sha256, sha256: report.sha256, meshHash: meshHashOf(compileLargeBuilding(intent, built.facts, {budget: 1e9}).group), bytes: report.bytes, triangles: report.triangles, materials: report.materials, textures: 0, scale: 1, bounds: b,
+    hash: report.sha256, sha256: report.sha256, meshHash: meshHashOf(built.group), bytes: report.bytes, triangles: report.triangles, materials: report.materials, textures: 0, scale: 1, bounds: b,
     anchor: ll(ax, ay), footprint: {type: 'Polygon', coordinates: footprintLL},
     nativeHeight: +facts.heights.roofMaxM.toFixed(2), height: +b.max[1].toFixed(2),
     modelUrl: `./models/ordinary-buildings/recipe-large-${id}.glb`, suppress: [`NL.IMBAG.Pand.${pand}`],
@@ -109,6 +115,7 @@ if (process.argv[1]?.endsWith('install-large.ts')) {
   if (!ids.length) throw Error('Use --house=<id>[,<id>...]');
   const install = process.argv.includes('--install'), catalogue = JSON.parse(await fs.readFile(CATALOGUE, 'utf8'));
   const allow = parseAllowInferred(process.argv.find(a => a.startsWith('--allow-inferred='))?.slice(17));
+  const reviewed = process.argv.find(a => a.startsWith('--reviewed='))?.slice(11) || undefined;
   if (allow.size && ids.length !== 1) throw Error('--allow-inferred names groups of one house: use it with a single --house');
   // --queue=<file> charges each installed house's queue row with the lane's model, turns and install time (factoryCost.ts)
   const queueFile = process.argv.find(a => a.startsWith('--queue='))?.slice(8), costs = costFlags(process.argv, process.env);
@@ -116,7 +123,7 @@ if (process.argv[1]?.endsWith('install-large.ts')) {
   try {
     for (const id of ids) {
       const t0 = Date.now();
-      const {entry, replaced, glbPath} = await largeCatalogueEntry(id, catalogue, undefined, allow);
+      const {entry, replaced, glbPath} = await largeCatalogueEntry(id, catalogue, undefined, allow, reviewed);
       await fs.writeFile(path.join(ARTIFACTS, id, 'catalogue-entry.json'), JSON.stringify(entry, null, 2) + '\n');
       if (install) {
         await fs.mkdir(MODELS, {recursive: true});

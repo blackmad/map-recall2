@@ -31,21 +31,16 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e6e2d8",
-    "fascia": false,
-    "glazing": "transom",
-    "entrance": "centre",
-    "stallriser": "low",
-    "displayWindows": 2,
-    "evidence": "white pui, 2021-01-25"
-   },
    "storeys": 3,
    "street": "Geldersekade",
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.62,
-   "windows": "casement-toplight"
+   "windows": "casement-toplight",
+   "retailSlot": {
+    "paint": "#e6e2d8",
+    "evidence": "white pui, 2021-01-25"
+   }
   }
  ],
  "roof": {

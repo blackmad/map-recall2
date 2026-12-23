@@ -193,8 +193,8 @@ export const REST_CHECKS = [
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
   'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
-  'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:building-passages',
-  'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'test:building-types',
+  'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:roof-parts', 'check:building-passages',
+  'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'check:building-coverage', 'test:building-types',
   'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'test:landmark-abutters',
   'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:landmark-lods',
   'check:blank-walls', 'test:blank-walls',
@@ -209,7 +209,7 @@ export const REST_CHECKS = [
   // Added 2026-12-12: npm scripts whose test files no gate step ran (scripts/check-canal/unrunTests.ts). Each ran
   // green through this runner before it was added. What keeps the others out is on their lines in
   // scripts/check-canal/unrun-tests.txt.
-  'test:building-context', 'test:design-units',
+  'test:building-context', 'test:roof-parts', 'test:design-units',
   'test:facade-eval-crop', 'test:machine-load',
   'test:map-recall-units', 'test:ordinary-backlog', 'test:panorama-file-cache', 'test:poi-collection',
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',

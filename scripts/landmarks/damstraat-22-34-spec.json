@@ -1,0 +1,39 @@
+{
+ "id": "damstraat-22-34",
+ "name": "Damstraat 22-34",
+ "heightMetres": 18.2,
+ "galleryView": {
+  "yawDeg": 28,
+  "pitchDeg": 10
+ },
+ "bagYear": 1890,
+ "surveyedSource": "BAG pand 0363100012180315 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012180315 Damstraat 34; 0363100012180221 Damstraat 32; 0363100012180035 Damstraat 30; 0363100012180040 Damstraat 28; 0363100012180034 Damstraat 26; 0363100012167915 Damstraat 22-24 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#e3e5e3",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#5f4e44",
+  "brick": "#a3713f",
+  "red": "#7d5349",
+  "pink": "#7a594b",
+  "greyBrick": "#5d534b",
+  "ochre": "#e8e8e4",
+  "sandstone": "#b9b2a2",
+  "blue": "#2d4a7d",
+  "green": "#93503a",
+  "gold": "#7c2b2c"
+ },
+ "attribution": {
+  "title": "Damstraat 22-34",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

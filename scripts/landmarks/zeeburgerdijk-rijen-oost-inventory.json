@@ -1,0 +1,164 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-rijen-oost",
+ "pand": "0363100012118760",
+ "brief": "scripts/landmarks/zeeburgerdijk-rijen-oost-brief.md",
+ "signature": [
+  "south-boards",
+  "south-recess",
+  "roof-lean"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 37.5,
+   "centre": [
+    4.952965,
+    52.366302
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00047",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "south-boards",
+     "kind": "other",
+     "where": "path front, first floor",
+     "approxSizeM": [
+      63.0,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00284",
+     "how": "timber-front-kit boardedWall: separate lapped boards in three grey tones"
+    },
+    {
+     "id": "south-windows",
+     "kind": "other",
+     "where": "first floor: triples, doubles and small square windows out of step",
+     "approxSizeM": [
+      1.6,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00284",
+     "how": "openings cut in the boards, white casings, blue sash bars"
+    },
+    {
+     "id": "south-recess",
+     "kind": "other",
+     "where": "glazed ground floor set back a metre under the boards, on posts",
+     "approxSizeM": [
+      60.0,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00284",
+     "how": "openings with cream frames, lime doors with a porthole"
+    },
+    {
+     "id": "roof-lean",
+     "kind": "other",
+     "where": "lean-to roof over the terraces, on slanting struts",
+     "approxSizeM": [
+      61.0,
+      6.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00284",
+     "how": "solid sheets from the 3DBAG eave and ridge heights"
+    },
+    {
+     "id": "pipes",
+     "kind": "other",
+     "where": "pale downpipes at the party lines",
+     "approxSizeM": [
+      0.1,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00284",
+     "how": "pipe()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 36.2,
+   "centre": [
+    4.9529685,
+    52.3664105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "behind trees in every panorama; built as the twin row 0363100012117643's water side"
+  },
+  {
+   "tag": "w03-90",
+   "bearing": 90,
+   "lengthM": 4.9,
+   "centre": [
+    4.953234,
+    52.36639
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00299",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-windows-w03-90",
+     "kind": "other",
+     "where": "one wide and one small window on the bulging end",
+     "approxSizeM": [
+      1.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00284",
+     "how": "openings cut in the boards"
+    }
+   ]
+  },
+  {
+   "tag": "w04-270",
+   "bearing": 270,
+   "lengthM": 4.5,
+   "centre": [
+    4.952703,
+    52.366389
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00280",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "end-windows-w04-270",
+     "kind": "other",
+     "where": "one wide and one small window on the bulging end",
+     "approxSizeM": [
+      1.7,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00284",
+     "how": "openings cut in the boards"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

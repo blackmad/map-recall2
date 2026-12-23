@@ -1,0 +1,38 @@
+{
+ "id": "haarlemmerstraat-46-56",
+ "name": "Haarlemmerstraat 46-56",
+ "heightMetres": 18.4,
+ "galleryView": {
+  "yawDeg": 204,
+  "pitchDeg": 10
+ },
+ "bagYear": 1740,
+ "surveyedSource": "BAG pand 0363100012171140 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012171140 Haarlemmerstraat 46; 0363100012171141 Haarlemmerstraat 48; 0363100012171148 Haarlemmerstraat 50; 0363100012171145 Haarlemmerstraat 52; 0363100012171144 Haarlemmerstraat 54; 0363100012175208 Haarlemmerstraat 56 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "ochre": "#e2d7bd",
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#5a4a45",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353",
+  "red": "#7b5147",
+  "bronze": "#5d4b46",
+  "pink": "#64524c",
+  "greyBrick": "#5b4d49",
+  "brick": "#61493f",
+  "blue": "#6b554e",
+  "green": "#9c3a35"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 46-56",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

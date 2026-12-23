@@ -5,6 +5,7 @@
  * compiled Weesperflat (no glass in the void, the lip proud of the face, gates pass in budget).
  */
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import type {Mesh} from 'three';
@@ -18,7 +19,7 @@ import {canalhouseGroupToGlb} from '../../../scripts/canalhouse-recipes/export-g
 import {decodeTriangles} from '../../../scripts/building-recipes/compile.ts';
 
 const HOUSES = 'scripts/building-recipes/houses', WF = 'weesperflat-169740';
-const raw = (id: string) => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/intent.json`, 'utf8'));
+const raw = (id: string) => kitIntent(id);
 const facts = (id: string): BuildingFacts => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8'));
 const slots = {frame: 'frame', stone: 'stone', glass: 'glass', door: 'door', curtain: 'frame'};
 
