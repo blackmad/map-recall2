@@ -5777,18 +5777,18 @@
       "dateSource": "asset-update"
     },
     "huis-de-pinto": {
-      "updatedAt": "2026-12-23T00:50:44.318Z",
-      "version": "54d528da6cf12a34",
+      "updatedAt": "2026-12-23T01:23:21.282Z",
+      "version": "969b64fff50bc520",
       "dateSource": "asset-update"
     },
     "huis-de-pinto.lod1": {
-      "updatedAt": "2026-12-23T00:50:55.558Z",
-      "version": "53609b148f736019",
+      "updatedAt": "2026-12-23T01:24:41.722Z",
+      "version": "417d4b0ec611cb05",
       "dateSource": "asset-update"
     },
     "huis-de-pinto.lod2": {
-      "updatedAt": "2026-12-23T00:50:56.430Z",
-      "version": "2a691242e78d0764",
+      "updatedAt": "2026-12-23T01:24:42.458Z",
+      "version": "f2c4e241b7f97df9",
       "dateSource": "asset-update"
     },
     "huis-fuld": {
@@ -10802,18 +10802,18 @@
       "dateSource": "asset-update"
     },
     "rembrandt-house": {
-      "updatedAt": "2026-12-23T00:37:29.094Z",
-      "version": "087112ae4ed0da9d",
+      "updatedAt": "2026-12-23T01:25:34.194Z",
+      "version": "9de9a149f711f1c1",
       "dateSource": "asset-update"
     },
     "rembrandt-house.lod1": {
-      "updatedAt": "2026-12-23T01:00:48.410Z",
-      "version": "f536b19ad7ad0f16",
+      "updatedAt": "2026-12-23T01:24:39.026Z",
+      "version": "bd258f9d75d99442",
       "dateSource": "asset-update"
     },
     "rembrandt-house.lod2": {
-      "updatedAt": "2026-12-23T01:00:48.786Z",
-      "version": "e97e9bec6c2d46c6",
+      "updatedAt": "2026-12-23T01:24:39.566Z",
+      "version": "4a553d30e78fcffc",
       "dateSource": "asset-update"
     },
     "rembrandt-tower": {
@@ -11322,18 +11322,18 @@
       "dateSource": "asset-update"
     },
     "scheltema": {
-      "updatedAt": "2026-12-23T00:59:05.318Z",
-      "version": "3da93adacec77185",
+      "updatedAt": "2026-12-23T01:23:10.170Z",
+      "version": "5cf0ce46a8ae40cb",
       "dateSource": "asset-update"
     },
     "scheltema.lod1": {
-      "updatedAt": "2026-12-23T01:00:02.354Z",
-      "version": "ad7e558e424bc055",
+      "updatedAt": "2026-12-23T01:24:40.398Z",
+      "version": "c4bbe5d348680837",
       "dateSource": "asset-update"
     },
     "scheltema.lod2": {
-      "updatedAt": "2026-12-23T01:00:02.910Z",
-      "version": "fe93d25608e7a6e0",
+      "updatedAt": "2026-12-23T01:24:40.930Z",
+      "version": "d00c5d5c68ca25a6",
       "dateSource": "asset-update"
     },
     "schiller-rembrandtplein": {
@@ -12477,13 +12477,13 @@
       "dateSource": "asset-update"
     },
     "the-movies.lod1": {
-      "updatedAt": "2026-12-23T01:21:04.530Z",
-      "version": "107eaa07a02ae35e",
+      "updatedAt": "2026-12-23T01:24:44.678Z",
+      "version": "c9ecf958c0296de9",
       "dateSource": "asset-update"
     },
     "the-movies.lod2": {
-      "updatedAt": "2026-12-23T01:21:05.098Z",
-      "version": "edc2136287cf16f6",
+      "updatedAt": "2026-12-23T01:24:45.386Z",
+      "version": "477b2dd2be622a4c",
       "dateSource": "asset-update"
     },
     "the-other-side": {
@@ -14047,18 +14047,18 @@
       "dateSource": "asset-update"
     },
     "willet-holthuysen": {
-      "updatedAt": "2026-12-23T01:05:36.002Z",
-      "version": "f4b52d8a305ffb81",
+      "updatedAt": "2026-12-23T01:23:31.542Z",
+      "version": "dc85ca046c040f8d",
       "dateSource": "asset-update"
     },
     "willet-holthuysen.lod1": {
-      "updatedAt": "2026-12-23T01:04:41.146Z",
-      "version": "379ca7ce0dab1a14",
+      "updatedAt": "2026-12-23T01:24:43.194Z",
+      "version": "827a3e0901e5bf5f",
       "dateSource": "asset-update"
     },
     "willet-holthuysen.lod2": {
-      "updatedAt": "2026-12-23T01:04:42.206Z",
-      "version": "8c845f63947f227d",
+      "updatedAt": "2026-12-23T01:24:44.034Z",
+      "version": "52511c776810ff67",
       "dateSource": "asset-update"
     },
     "wine-guildhall": {
