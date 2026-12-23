@@ -110502,21 +110502,27 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 39,
+    "heightMetres": 38.2,
     "galleryView": {
       "theta": 4.6,
       "phi": 1
     },
     "bagYear": 2007,
     "materialOverrides": {
-      "greyBrick": "#3f4248",
-      "stone": "#dcdad4",
-      "dark": "#26282b",
-      "ochre": "#9a6c44",
-      "slate": "#34363a",
-      "concrete": "#b8bab6",
-      "frame": "#4a4640",
-      "glass": "#47525a"
+      "greyBrick": "#585a5f",
+      "stone": "#e2e0d9",
+      "frame": "#33373b",
+      "glass": "#86a0ad",
+      "copper": "#b3c8cd",
+      "green": "#8cbdb1",
+      "ochre": "#c0ad7e",
+      "gold": "#9c6e47",
+      "slate": "#36393d",
+      "bronze": "#5d6063",
+      "concrete": "#c3c4bf",
+      "sandstone": "#c4d0d7",
+      "blue": "#7d8c96",
+      "pink": "#7f8f66"
     },
     "attribution": {
       "title": "Westerdok 4-318, Amsterdam (housing, 2007)",
