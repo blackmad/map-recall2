@@ -1,25 +1,39 @@
 {
  "id": "de-kroon-rembrandtplein",
  "name": "Café-Restaurant De Kroon, Rembrandtplein",
+ "standoffDecks": [
+  {
+   "bearing": 356.2,
+   "span": [[-7.09, 20.52], [8.89, 19.47]],
+   "reach": 4.1,
+   "lateral": true,
+   "evidence": "Panorama recording_2025-06-19_03-28-47_01639 (CC BY 4.0): the first-floor winter garden stands on six white ribs, and the square runs on under it to the glazed ground floor, 4 m further back. BAG 0363100012171127 counts the winter garden in its outline."
+  }
+ ],
  "heightMetres": 25.2,
  "bagYear": 1898,
  "galleryView": {
   "theta": 0.1,
   "phi": 1.1
  },
- "surveyedSource": "3DBAG LoD2.2 shell of BAG pand 0363100012171127 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/de-kroon-rembrandtplein-footprints.json, bag-shell-prepare.ts); the Rembrandtplein front from the rectified Gemeente Amsterdam panoramas TMX7316010203-001664_pano_0000_001931 (2020) and TMX7316010203-002865_pano_0002_000132 (2022), the corner tower from TMX7316010203-001177_pano_0000_000661 (2019), the Amstel front from TMX7316010203-000717_pano_0000_000150 (2018), CC BY 4.0. Gemeentelijk monument 209036 (api.data.amsterdam.nl). Per wall in scripts/landmarks/de-kroon-rembrandtplein-inventory.json.",
+ "surveyedSource": "Front, tower and veranda from Gemeente Amsterdam panoramas straightened on the BAG lines (b_20241211_0954_Track19_Sphere_00103, recording_2025-06-19_03-28-47_01639), the Amstel front from TMX7316010203-001975_pano_0000_001164 and recording_2025-06-19_03-28-47_01174 (CC BY 4.0); heights and depths from the 3DBAG LoD2.2 shell of BAG pand 0363100012171127 (3DBAG CC BY 4.0, BAG CC0)",
  "materialOverrides": {
-  "sandstone": "#fdfcf8",
-  "stone": "#d4cdbd",
-  "brick": "#b37a52",
+  "sandstone": "#fbf9f2",
+  "stone": "#bdb6a8",
+  "brick": "#96603f",
   "concrete": "#6d6a67",
-  "slate": "#4f555c",
-  "frame": "#f2efe6",
+  "slate": "#5b636b",
+  "white": "#f7f4ec",
   "glass": "#2f363b",
   "dark": "#26292b",
-  "bronze": "#2b2d2d",
-  "ochre": "#8a4f2c",
-  "canopyGlass": "#7c8c93"
+  "bronze": "#232525",
+  "ochre": "#8a5230",
+  "red": "#8c2a2c",
+  "green": "#4c6b3a",
+  "greyBrick": "#6e6a64",
+  "copper": "#6b3f33",
+  "pink": "#ffffff",
+  "gold": "#f3d9a0"
  },
  "attribution": {
   "title": "Café-Restaurant De Kroon, Rembrandtplein 17, Amsterdam (1898, G. van Arkel)",
@@ -27,6 +41,6 @@
   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001664_pano_0000_001931/",
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-  "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012171127 (CC0): the white Rembrandtplein front with its arcade, glazed winter garden, cast-iron balcony rails, hooded second-floor windows, central balcony, dentil cornice and the roof rail with the CAFE DE KROON board; the corner tower with its domed tourelle, balustraded balcony and arched windows; the Amstel front's arched stone base, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  "modifications": "Original texture-free geometry of BAG pand 0363100012171127 (CC0): the white Rembrandtplein front with its round corner turret, domed tower and stepped gable, the first-floor winter garden on six curved ribs over the open square, the black glazed ground floor, the iron balconies, the lettered roof rail, and the brick Amstel front with its pointed gable. Heights and depths from 3DBAG (CC BY 4.0)."
  }
 }

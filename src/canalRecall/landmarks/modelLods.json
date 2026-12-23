@@ -6696,15 +6696,15 @@
   }
  },
  "de-kroon-rembrandtplein": {
-  "sourceHash": "8c01dcec9aaaa2f9",
+  "sourceHash": "37bc83628b0ebd78",
   "buildVersion": 2,
-  "bytes": 49948,
-  "triangles": 2087,
+  "bytes": 89208,
+  "triangles": 4355,
   "lod2": {
-   "sourceHash": "8c01dcec9aaaa2f9",
+   "sourceHash": "37bc83628b0ebd78",
    "buildVersion": 6,
-   "bytes": 9660,
-   "triangles": 243
+   "bytes": 23900,
+   "triangles": 1070
   }
  },
  "school-marnixstraat-2": {

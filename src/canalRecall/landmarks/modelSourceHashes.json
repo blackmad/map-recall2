@@ -1,5 +1,5 @@
 {
-  "toolchain": "105e02ff48cf783c4d69c20a332fb3ca84765582b2ef51e136c9a93b3cc9b19c",
+  "toolchain": "c0f27749e058a6b29a3ff17f8d88dbffd62ba8e0f0e828fe86dba8381372c42d",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -167,7 +167,7 @@
     "de-jaren": "45f9dd67f1f1240590476d6e6db6a7cb14ec218ddc825ccf50d821ad71a2b526",
     "de-kandelaar-vening-meineszlaan": "e54c2c94cfa7c791a9d4ed1fdd3d9049e3e46eeb6bfe6376386253e0f0c24d4e",
     "de-krakeling": "c6830d55f4c130f8fa8bd9dd5004819d3fa806b707d7362b9e5d8f44c5f65680",
-    "de-kroon-rembrandtplein": "61aa75881e3fa01312ecbb526f6f54e4a030256392c18e7095cc282e5dec5125",
+    "de-kroon-rembrandtplein": "0adb393017abef47a14756326c005a25583a5f0dc04b9ad13918d3dbba31f780",
     "de-makroon": "95521602b4329a7b52133be7e1eb611b476df9502f8b923dc360302bc101a973",
     "de-mirandabad": "ddfb72312b4c9bb89d62829c111ffd5acd2f8b6d3203dccab405be8547b25ccf",
     "de-nederlandsche-bank": "27c1391dc2e4fdbbf62e47cb75d854c9aa8ae2fa284c3132111a6fa364671e50",

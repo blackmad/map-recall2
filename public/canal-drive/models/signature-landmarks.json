@@ -117531,17 +117531,22 @@
       },
       "bagYear": 1898,
       "materialOverrides": {
-        "sandstone": "#fdfcf8",
-        "stone": "#d4cdbd",
-        "brick": "#b37a52",
+        "sandstone": "#fbf9f2",
+        "stone": "#bdb6a8",
+        "brick": "#96603f",
         "concrete": "#6d6a67",
-        "slate": "#4f555c",
-        "frame": "#f2efe6",
+        "slate": "#5b636b",
         "glass": "#2f363b",
         "dark": "#26292b",
-        "bronze": "#2b2d2d",
-        "ochre": "#8a4f2c",
-        "canopyGlass": "#7c8c93"
+        "bronze": "#232525",
+        "ochre": "#8a5230",
+        "white": "#f7f4ec",
+        "red": "#8c2a2c",
+        "green": "#4c6b3a",
+        "greyBrick": "#6e6a64",
+        "copper": "#6b3f33",
+        "pink": "#ffffff",
+        "gold": "#f3d9a0"
       },
       "attribution": {
         "title": "Café-Restaurant De Kroon, Rembrandtplein 17, Amsterdam (1898, G. van Arkel)",
@@ -117725,14 +117730,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -19.92099952697754,
-          -9.536743306171047e-08,
-          -48.07011032104492
+          -19.95579719543457,
+          -0.30000001192092896,
+          -47.880958557128906
         ],
         "max": [
-          9.842000007629395,
-          22.700000762939453,
-          21.26511573791504
+          9.89229679107666,
+          23.850000381469727,
+          20.613487243652344
         ]
       },
       "placement": {
@@ -117740,31 +117745,31 @@
           4.89674832,
           52.3665498
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.30000001192092896,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 69.33522605895996,
-        "heightMetres": 22.700000858306886,
-        "depthMetres": 29.762999534606934,
-        "depthCoverage": 0.9987583736445279
+        "widthMetres": 68.49444580078125,
+        "heightMetres": 24.150000393390656,
+        "depthMetres": 29.84809398651123,
+        "depthCoverage": 1.0016138921648063
       },
-      "triangles": 12293,
-      "bytes": 162380,
+      "triangles": 17001,
+      "bytes": 216780,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8c01dcec9aaaa2f9",
+        "sourceHash": "37bc83628b0ebd78",
         "buildVersion": 2,
-        "bytes": 49948,
-        "triangles": 2087
+        "bytes": 89208,
+        "triangles": 4355
       },
       "lod2": {
-        "sourceHash": "8c01dcec9aaaa2f9",
+        "sourceHash": "37bc83628b0ebd78",
         "buildVersion": 6,
-        "bytes": 9660,
-        "triangles": 243
+        "bytes": 23900,
+        "triangles": 1070
       }
     },
     "school-marnixstraat-2": {
