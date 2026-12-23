@@ -26,7 +26,9 @@ export const LOD1_MAX_TEXTURE_SIZE = 256;
  * onto the window edges and the 119 m wall went see-through (integrator review 2026-10-16). 0.001 (0.43 m) keeps every band
  * and pier: 42,807 -> 14,278 triangles, 185 kB. (A locked border also kept it solid but stopped at 31k triangles.)
  */
-export const LOD1_MAX_ERROR_BY_ID: Readonly<Record<string, number>> = {'centraal-station': 0.001};
+export const LOD1_MAX_ERROR_BY_ID: Readonly<Record<string, number>> = {'centraal-station': 0.001,
+  // De Gooyer (2026-12-23): sail lattice, rails and gallery struts are 7-16 cm thick.
+  'de-gooyer': 0.001};
 
 /** meshoptimizer settings for one model's lod1. */
 export function lod1SimplifyOptions(id: string): {ratio: number; error: number} {
@@ -258,6 +260,8 @@ export const LOD2_CAP_ERROR_M = 3;
  */
 export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
   'centraal-station': 0.5, westerkerk: 0.5, rijksmuseum: 0.5,
+  // De Gooyer (2026-12-23): at the default the mill loses its sails.
+  'de-gooyer': 0.2,
   // The open lantern is thin columns: at 0.75 m (the guard's bound) the shaft squares off and the lantern goes.
   'munttoren-amsterdam': 0.2,
   // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window

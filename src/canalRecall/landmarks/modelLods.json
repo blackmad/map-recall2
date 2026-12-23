@@ -2556,15 +2556,15 @@
     }
   },
   "de-gooyer": {
-    "sourceHash": "f3dec5518d716788",
+    "sourceHash": "dea9f4e62f88558d",
     "buildVersion": 2,
-    "bytes": 22488,
-    "triangles": 679,
+    "bytes": 94392,
+    "triangles": 5965,
     "lod2": {
-      "sourceHash": "f3dec5518d716788",
+      "sourceHash": "dea9f4e62f88558d",
       "buildVersion": 6,
-      "bytes": 4444,
-      "triangles": 81
+      "bytes": 22692,
+      "triangles": 1140
     }
   },
   "nieuw-dakota": {

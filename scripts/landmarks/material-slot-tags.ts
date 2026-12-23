@@ -3736,6 +3736,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   // Panoramas recording_2025-06-19_03-28-47_01634 to _01636
   perdu: {pink: {slot: 'paint', measured: '#ebe8df', why: 'palette name only: the white name board'}},
   universiteitstheater: {pink: {slot: 'paint', measured: '#ece7da', why: 'palette name only: the white name boards and the plaster swags'}},
+  'de-gooyer': {
+    brick: {slot: 'brick', measured: '#6a5344', why: 'the brown brick foot (panoramas of 2025-01-30 and 2025-01-31, sunlit south wall #584a31, overcast #4d4a35)'},
+    greyBrick: {slot: 'stucco', measured: '#67635a', why: 'palette name only: the grey-brown thatch (same panoramas, #5c5e4b under a bright sky)'},
+  },
   'heineken-experience-amsterdam': {
     brick: {slot: 'brick', measured: '#b5705a', why: 'the salmon brick of the brew house (panorama 2025-07-14, sun taken out)'},
     ochre: {slot: 'brick', measured: '#b69672', why: 'the buff brick of the silo and the entrance'},

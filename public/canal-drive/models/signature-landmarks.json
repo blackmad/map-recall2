@@ -18014,7 +18014,7 @@
           52.36680769280531
         ],
         "northOffsetDegrees": -5.2,
-        "source": "Current in-use BAG0363100012169758 rectangle, official Funenkade5 VBO0363010000641344. Author +X bearing84.8deg from BAG long edges. Gallery17.8m and sailspan26.6m from owner. Tower/cap heights photo-calibrated approximation; cap and stationary sails are a representative rotational state."
+        "source": "Current in-use BAG0363100012169758 rectangle, official Funenkade5 VBO0363010000641344. Author +X bearing84.8deg from BAG long edges. Gallery17.8m and sailspan26.6m from owner. Smock, gallery and cap measured on winter panoramas of January 2025; cap and sails stand as they did then."
       },
       "attribution": {
         "title": "De Gooyer",
@@ -18028,14 +18028,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -12.882333755493164,
+          -13.124244689941406,
           0,
-          -7.196084499359131
+          -9.552938461303711
         ],
         "max": [
-          12.885191917419434,
-          41.60177993774414,
-          8.409806251525879
+          9.552938461303711,
+          43.9334831237793,
+          13.202366828918457
         ]
       },
       "placement": {
@@ -18049,25 +18049,30 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 25.767525672912598,
-        "heightMetres": 41.60177993774414,
-        "depthMetres": 15.60589075088501,
-        "depthCoverage": 1.4122978055099555
+        "widthMetres": 22.755305290222168,
+        "heightMetres": 43.9334831237793,
+        "depthMetres": 22.677183151245117,
+        "depthCoverage": 2.0522337693434496
       },
-      "triangles": 4088,
-      "bytes": 68180,
+      "triangles": 6858,
+      "bytes": 104712,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f3dec5518d716788",
+        "sourceHash": "dea9f4e62f88558d",
         "buildVersion": 2,
-        "bytes": 22488,
-        "triangles": 679
+        "bytes": 94392,
+        "triangles": 5965
       },
       "lod2": {
-        "sourceHash": "f3dec5518d716788",
+        "sourceHash": "dea9f4e62f88558d",
         "buildVersion": 6,
-        "bytes": 4444,
-        "triangles": 81
+        "bytes": 22692,
+        "triangles": 1140
+      },
+      "heightMetres": 44,
+      "materialOverrides": {
+        "brick": "#6a5344",
+        "greyBrick": "#67635a"
       }
     },
     "nieuw-dakota": {

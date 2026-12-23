@@ -8621,6 +8621,11 @@
     "spatialSuppression": false,
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
+    "heightMetres": 44,
+    "materialOverrides": {
+      "brick": "#6a5344",
+      "greyBrick": "#67635a"
+    },
     "footprint": {
       "centre": [
         4.926172908055607,
@@ -8636,7 +8641,7 @@
         52.36680769280531
       ],
       "northOffsetDegrees": -5.2,
-      "source": "Current in-use BAG0363100012169758 rectangle, official Funenkade5 VBO0363010000641344. Author +X bearing84.8deg from BAG long edges. Gallery17.8m and sailspan26.6m from owner. Tower/cap heights photo-calibrated approximation; cap and stationary sails are a representative rotational state."
+      "source": "Current in-use BAG0363100012169758 rectangle, official Funenkade5 VBO0363010000641344. Author +X bearing84.8deg from BAG long edges. Gallery17.8m and sailspan26.6m from owner. Smock, gallery and cap measured on winter panoramas of January 2025; cap and sails stand as they did then."
     },
     "attribution": {
       "title": "De Gooyer",

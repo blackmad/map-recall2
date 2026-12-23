@@ -1,5 +1,5 @@
 {
-  "toolchain": "b6b326b9637e01d96908c45275e171ad1e85e9af563a3975eb55d2c9c0b80d37",
+  "toolchain": "cb0c8fc5417a5682627c5e39b9443f9ef37ae0d415202bda4779b26ebffb1159",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -162,7 +162,7 @@
     "de-dokwerker": "21f2e1f3d3f3ac773ffeb76e87ded4f329fc13f11ebff62720da21e94e9bb2ab",
     "de-dolphijn": "74c7ad1ac8ac4536060406f31ac38491ba4847289b7381a8f5dfcde717838037",
     "de-duif": "60f296f68abeaccad3f11a89ec622ada4197e4e7aae316a241843e2b8dc36092",
-    "de-gooyer": "31ce56799b4702650a25749237f53221b94cf6ffee96e8c3823ac9cc74fdedf6",
+    "de-gooyer": "e88f9250cceee9c21f4f82361c2f83311b6b09034e7371f2406ffbe218a1fb4b",
     "de-hallen": "93d7643945a757c0979a9a39b81ade2fd7691be72d0564b9ebc10f80a1b54c57",
     "de-jaren": "45f9dd67f1f1240590476d6e6db6a7cb14ec218ddc825ccf50d821ad71a2b526",
     "de-kandelaar-vening-meineszlaan": "e54c2c94cfa7c791a9d4ed1fdd3d9049e3e46eeb6bfe6376386253e0f0c24d4e",
