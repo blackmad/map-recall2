@@ -1000,16 +1000,16 @@
   }
  },
  "de-bijenkorf": {
-  "sourceHash": "be425a43122036ae",
+  "sourceHash": "b7801f5a4ad1545f",
   "buildVersion": 3,
-  "bytes": 158608,
-  "triangles": 9334,
+  "bytes": 224464,
+  "triangles": 16048,
   "far": true,
   "lod2": {
-   "sourceHash": "be425a43122036ae",
+   "sourceHash": "b7801f5a4ad1545f",
    "buildVersion": 6,
-   "bytes": 30952,
-   "triangles": 1487
+   "bytes": 19012,
+   "triangles": 915
   }
  },
  "gashouder": {
@@ -1909,16 +1909,16 @@
   }
  },
  "sint-nicolaas": {
-  "sourceHash": "1d3e4d68af0b7185",
+  "sourceHash": "fb0b9d11c398df1c",
   "buildVersion": 3,
-  "bytes": 166876,
-  "triangles": 9948,
+  "bytes": 150196,
+  "triangles": 9259,
   "far": true,
   "lod2": {
-   "sourceHash": "1d3e4d68af0b7185",
+   "sourceHash": "fb0b9d11c398df1c",
    "buildVersion": 6,
-   "bytes": 18996,
-   "triangles": 948
+   "bytes": 20172,
+   "triangles": 829
   }
  },
  "sexmuseum-venustempel": {

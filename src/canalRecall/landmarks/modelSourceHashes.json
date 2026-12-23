@@ -1,5 +1,5 @@
 {
-  "toolchain": "bb5a0cbf0f61542beb0cd71b655c1987f6713af4bc5603f84650dc49a63894bc",
+  "toolchain": "d62c5518261faba045aa30825b277ef0b22b2442d6fd86c399fd4128a1f19fbb",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -153,7 +153,7 @@
     "de-balie": "5bbaaa1b0ff107d92e589a7dc3fe5407b4754baffd0c7133acfb0186b7c1cc0a",
     "de-bazel": "bc505ee443867b98e1322c0c4bb38c8af8dbb01ca734a2c3d5a621175c41d922",
     "de-beurs-van-berlage": "15758f78dada0da0dd12c2ef707ea0b61bcd1a55e16c1b437e5dae157135178f",
-    "de-bijenkorf": "a6cdd6d6e794ac2ba5086a8bf49cef39ce0c6331135ef603dd89460631a1fabb",
+    "de-bijenkorf": "a5971035474ed760f986440887c6a0e0a5c557e0026179a55ce94d90a1190143",
     "de-bloem": "c9e175137807308111525167e996f0318ea6f819d8a87378b1bccb74f1b59999",
     "de-bonte-zwaan": "6a4ab1371b005ad24931ca08a15eb5e4d9f09c444a0e203af7c9f41b0350bd04",
     "de-burcht": "7fb90d58e338230f679e01f65bbb2d1b3b134a7084c085092009ed2b9b35aac9",
@@ -794,7 +794,7 @@
     "sint-agneskerk": "4eaff19d18d8fe4692dba401176c924de33fcaf3cc4333cd9bc854515818dcf0",
     "sint-jacob-plantage": "494bbfd05e68fad6b44e8a50593c7e4b4636058d55ad3c6e6d8c7a3118df1264",
     "sint-jorishof": "d45346169dc6e395670fae4fc658039a95313e65ce18e198acf3485f0c04ddde",
-    "sint-nicolaas": "c032ac3735b322a853b576023b5b4905476d96cede981d12ab8f65da943554f9",
+    "sint-nicolaas": "3f5ccc56541ba467d441bb9227aa96e4589ef00794ca1647ef906baefd83d849",
     "sint-nicolaaslyceum": "c30f4d1bc0788b56ce4ff6d277cfd3dfb95d141a04b9422643dceb35ceda24b5",
     "sint-olofskapel": "f5987f08419d4fd233db4fb1c80428d8b7a8b863121d49bf1eebc824b2d56fd7",
     "skatecafe": "b31cd9a3cc40d9fef031630204f082b1e0c04a919cb084fd2659c16720bf1a59",

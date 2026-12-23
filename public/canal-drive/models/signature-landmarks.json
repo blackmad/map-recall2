@@ -6222,7 +6222,7 @@
         "sourceUrl": "https://www.cultureelerfgoeddebijenkorf.nl/architectuur/bouwfasesamsterdam",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly reconstruction of full historic Damrak and Dam fronts, curved pediments, mansard dormers, paired-window/pilaster rhythm, surveyed cupola and separate rear extension. Supplied SketchUp preview used as visual reference only; no imported mesh or texture."
+        "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The courtyard side is guessed."
       },
       "spatialSuppression": false,
       "surveyed": {
@@ -6233,17 +6233,29 @@
         "northOffsetDegrees": 129.69686744069807,
         "source": "Current BAG0363100012168052 and OSM original store/roof parts; native scale1, +Z Damrak frontage309.697 degrees, +X Dam end219.697 degrees. Original historic roof/facades reconciled with primary RCE518426 and 3DBAG AHN roof envelope (cupola45.43m above ground)."
       },
+      "materialOverrides": {
+        "sandstone": "#a09380",
+        "ochre": "#ece7da",
+        "red": "#4b3128",
+        "bronze": "#8d9594",
+        "copper": "#62796c",
+        "slate": "#565a5e",
+        "glass": "#6b7a85",
+        "dark": "#24282b",
+        "concrete": "#8b9092",
+        "canopyGlass": "#7f8a86"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -54.318302154541016,
+          -53.77000045776367,
           -3.814697322468419e-7,
-          -22.17583465576172
+          -22.200000762939453
         ],
         "max": [
-          60.25608444213867,
-          45.43000030517578,
-          18.7801570892334
+          59.869998931884766,
+          45.400001525878906,
+          18.420000076293945
         ]
       },
       "placement": {
@@ -6257,26 +6269,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 114.57438659667969,
-        "heightMetres": 45.43000068664551,
-        "depthMetres": 40.95599174499512,
-        "depthCoverage": 1.0470517061344002
+        "widthMetres": 113.63999938964844,
+        "heightMetres": 45.40000190734864,
+        "depthMetres": 40.6200008392334,
+        "depthCoverage": 1.038462002012135
       },
-      "triangles": 23499,
-      "bytes": 306232,
+      "triangles": 37930,
+      "bytes": 449228,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "be425a43122036ae",
+        "sourceHash": "b7801f5a4ad1545f",
         "buildVersion": 3,
-        "bytes": 158608,
-        "triangles": 9334,
+        "bytes": 224464,
+        "triangles": 16048,
         "far": true
       },
       "lod2": {
-        "sourceHash": "be425a43122036ae",
+        "sourceHash": "b7801f5a4ad1545f",
         "buildVersion": 6,
-        "bytes": 30952,
-        "triangles": 1487
+        "bytes": 19012,
+        "triangles": 915
       }
     },
     "gashouder": {
@@ -13231,19 +13243,34 @@
         "sourceUrl": "https://nicolaas-parochie.nl/nicolaas/over-ons/gebouw/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly reconstruction of Bleijs’s1884–1887 SintNicolaas basilica. Native geometry retains the actual52.45×22.87m church plan, thirteen measured in-parent OSM building parts, staggered twin6m west towers,13m octagonal crossing drum and stepped aisle/nave/transept/apse roofs. The parish documents58m dome height; modeled58m cross and56m tower crowns extend above AHN5 bulkroofmax50.889m, which does not capture fine lantern crosses. Ornament/curved metal crowns/rose window/arcaded entrance and clerestory are original simplified geometry from primary parish and architecture photographer references, with no imported source meshes/textures. Five adjacent rectory/side-annex parts outside the exact church parent and ordinary neighbors remain unsuppressed. Same-part proceduralSintNicolaas kit is replaced by this model; currentBAG1875 date is not treated as architectural evidence."
+        "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The long sides and the transept ends, closed in by neighbours, are guessed. The rectory and the side annexes beside the church stay ordinary buildings."
+      },
+      "materialOverrides": {
+        "brick": "#64504a",
+        "stone": "#b3aa98",
+        "sandstone": "#978d7d",
+        "slate": "#5d5f61",
+        "bronze": "#8f9699",
+        "concrete": "#6a6c6b",
+        "red": "#6f4127",
+        "ochre": "#99804f",
+        "glass": "#64798a",
+        "dark": "#2e3133",
+        "gold": "#cfae4c",
+        "greyBrick": "#dcdad0",
+        "white": "#e9e6dd"
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -11.866292953491211,
+          -11.899999618530273,
           -3.814697322468419e-7,
-          -26.056386947631836
+          -25.231149673461914
         ],
         "max": [
-          11.930498123168945,
-          58,
-          26.546947479248047
+          12.100000381469727,
+          58.79999923706055,
+          27.434900283813477
         ]
       },
       "placement": {
@@ -13257,26 +13284,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 52.60333442687988,
-        "heightMetres": 58.00000038146973,
-        "depthMetres": 23.796791076660156,
-        "depthCoverage": 1.040532869096243
+        "widthMetres": 52.66604995727539,
+        "heightMetres": 58.79999961853028,
+        "depthMetres": 24,
+        "depthCoverage": 1.0494183345082646
       },
-      "triangles": 35877,
-      "bytes": 376824,
+      "triangles": 20085,
+      "bytes": 238756,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1d3e4d68af0b7185",
+        "sourceHash": "fb0b9d11c398df1c",
         "buildVersion": 3,
-        "bytes": 166876,
-        "triangles": 9948,
+        "bytes": 150196,
+        "triangles": 9259,
         "far": true
       },
       "lod2": {
-        "sourceHash": "1d3e4d68af0b7185",
+        "sourceHash": "fb0b9d11c398df1c",
         "buildVersion": 6,
-        "bytes": 18996,
-        "triangles": 948
+        "bytes": 20172,
+        "triangles": 829
       }
     },
     "sexmuseum-venustempel": {

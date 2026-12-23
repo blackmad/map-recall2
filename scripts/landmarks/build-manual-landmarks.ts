@@ -321,6 +321,7 @@ import {buildBegijnhofkapel} from './begijnhofkapel-builder';
 import {buildHoutenHuys} from './houten-huys-builder';
 import {buildHerepoort} from './herepoort-builder';
 import {buildCarreLandmark} from './carre-builder';
+import {buildBijenkorf} from './bijenkorf-builder';
 import {buildSintNicolaas} from './sint-nicolaas-builder';
 import {buildEye} from './eye-builder';
 import {buildRijksmuseum} from './rijksmuseum-builder';
@@ -946,7 +947,7 @@ const SNAP_OPTS=new Map<string,{embed?:number;maxBuried?:number;maxFloat?:number
   // default 2 cm they sat 2.1-2.8 cm off it after quantisation, 221 m2 of tight-band z-fight (2026-10-24, audit-regen review; the
   // accepted 2026-10-13 export audits 1.9 m2, this one 1.9).
   ['allard-pierson',{embed:-.055}]]); // per-model snapOpenings overrides
-const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','scheepvaarthuis','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
+const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','scheepvaarthuis','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','allard-pierson','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
 function snapPartOpenings(id:string){
  if(!SNAP_OPENING_IDS.has(id)||process.env.SNAP_SKIP===id)return;
  const positions:number[]=[],indices:number[]=[],triMaterial:number[]=[],names:string[]=[],spans:{g:T.BufferGeometry;from:number}[]=[];
@@ -1109,7 +1110,7 @@ const theaterIds=new Set(['felix-meritis','kleine-komedie','de-balie']);
 const houseMuseumIds=new Set(['anne-frank-house','rembrandt-house','moco-museum','museum-van-loon']);
 const civicIds=new Set(['amstelkerk','he-hua-temple','haarlemmerpoort']);
 const amsterdamSchoolIds=new Set(['het-schip','scheepvaarthuis']);
-const retailCinemaIds=new Set(['rialto','kriterion','de-bijenkorf']);
+const retailCinemaIds=new Set(['rialto','kriterion']);
 const industrialTheaterIds=new Set(['gashouder']);
 const cinemaPalaceIds=new Set(['pathe-city']);
 const historicChurchIds=new Set(['oude-kerk','nieuwe-kerk']);
@@ -1332,6 +1333,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='houten-huys')buildHoutenHuys(w,d,helpers);
     else if(id==='herepoort-bergpoort')buildHerepoort(w,d,helpers);
     else if(id==='royal-theater-carre')buildCarreLandmark(id,w,d,helpers);
+    else if(id==='de-bijenkorf')buildBijenkorf(w,d,helpers);
     else if(id==='sint-nicolaas')buildSintNicolaas(w,d,helpers);
     else if(id==='eye-filmmuseum')buildEye(w,d,helpers);
     else if(id==='rijksmuseum')buildRijksmuseum(w,d,helpers);

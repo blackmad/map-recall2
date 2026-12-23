@@ -1834,7 +1834,7 @@
       "sourceUrl": "https://www.cultureelerfgoeddebijenkorf.nl/architectuur/bouwfasesamsterdam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction of full historic Damrak and Dam fronts, curved pediments, mansard dormers, paired-window/pilaster rhythm, surveyed cupola and separate rear extension. Supplied SketchUp preview used as visual reference only; no imported mesh or texture."
+      "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The courtyard side is guessed."
     },
     "spatialSuppression": false,
     "surveyed": {
@@ -1844,6 +1844,18 @@
       ],
       "northOffsetDegrees": 129.69686744069807,
       "source": "Current BAG0363100012168052 and OSM original store/roof parts; native scale1, +Z Damrak frontage309.697 degrees, +X Dam end219.697 degrees. Original historic roof/facades reconciled with primary RCE518426 and 3DBAG AHN roof envelope (cupola45.43m above ground)."
+    },
+    "materialOverrides": {
+      "sandstone": "#a09380",
+      "ochre": "#ece7da",
+      "red": "#4b3128",
+      "bronze": "#8d9594",
+      "copper": "#62796c",
+      "slate": "#565a5e",
+      "glass": "#6b7a85",
+      "dark": "#24282b",
+      "concrete": "#8b9092",
+      "canopyGlass": "#7f8a86"
     }
   },
   {
@@ -5239,7 +5251,22 @@
       "sourceUrl": "https://nicolaas-parochie.nl/nicolaas/over-ons/gebouw/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction of Bleijs’s1884–1887 SintNicolaas basilica. Native geometry retains the actual52.45×22.87m church plan, thirteen measured in-parent OSM building parts, staggered twin6m west towers,13m octagonal crossing drum and stepped aisle/nave/transept/apse roofs. The parish documents58m dome height; modeled58m cross and56m tower crowns extend above AHN5 bulkroofmax50.889m, which does not capture fine lantern crosses. Ornament/curved metal crowns/rose window/arcaded entrance and clerestory are original simplified geometry from primary parish and architecture photographer references, with no imported source meshes/textures. Five adjacent rectory/side-annex parts outside the exact church parent and ordinary neighbors remain unsuppressed. Same-part proceduralSintNicolaas kit is replaced by this model; currentBAG1875 date is not treated as architectural evidence."
+      "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The long sides and the transept ends, closed in by neighbours, are guessed. The rectory and the side annexes beside the church stay ordinary buildings."
+    },
+    "materialOverrides": {
+      "brick": "#64504a",
+      "stone": "#b3aa98",
+      "sandstone": "#978d7d",
+      "slate": "#5d5f61",
+      "bronze": "#8f9699",
+      "concrete": "#6a6c6b",
+      "red": "#6f4127",
+      "ochre": "#99804f",
+      "glass": "#64798a",
+      "dark": "#2e3133",
+      "gold": "#cfae4c",
+      "greyBrick": "#dcdad0",
+      "white": "#e9e6dd"
     }
   },
   {
