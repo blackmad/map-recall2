@@ -77,12 +77,12 @@ import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { SETT_SCAN, settScan } from '../look/settScan.js';
 import { SLAB_SCAN, slabScan, TILE_SCAN, tileScan } from '../look/tileScan.js';
 import { bayLinesFlag, pavingLooksFlag } from '../paving/load.js';
-import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT, STAND_IN_SINK_M } from './roadsFirst.js';
+import { roadsFirstFlag, standInAsks, standInFate, sinkBoxes, standInWorker, STAND_IN_IN_FLIGHT, STAND_IN_SINK_M } from './roadsFirst.js';
 import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTracks.js';
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
 import { groundPrefetchFlag, prefetchStep, PREFETCH_MAX_MS, PREFETCH_POLL_MS, type StartView } from './groundPrefetch.js';
 import { defaultGroundWorkers, FOCUS_RANK_BASE, AFFINITY_WINDOW, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, PULL_DEPTH, sharedNeighbours } from './groundWorkers.js';
-import { cutClone, fadeClone, groundProgram, type GroundMarking } from './groundMaterial.js';
+import { cutClone, fadeClone, groundProgram, type GroundMarking, sinkInBoxes, SINK_BOXES } from './groundMaterial.js';
 import { MARKING_FADE_STRENGTH } from '../look/markingFade.js';
 import { flatLayerTones } from '../overviewTiles/layerColours.js';
 import { MotionEstimate, aheadRankXY, lookAheadEnabled } from '../streamingLookAhead.js';
@@ -582,7 +582,10 @@ export class OwnGround {
   private readonly patchHalfM = groundPatchFlag();
   /** The patches drawn, each until its whole cell has dissolved in over it; they are not `resident`. */
   private readonly patches = new Map<string, Resident>();
-  private readonly patchQueue: BuiltCell[] = [];
+  private readonly patchQueue: { cell: BuiltCell; rect: Rect }[] = [];
+  /** Where the stand-ins lie lower, under the patches drawn (roadsFirst.ts sinkBoxes). */
+  private readonly patchRects = new Map<string, Rect>();
+  private readonly sunkBoxes = { value: sinkBoxes([], SINK_BOXES) };
   /** The box to build first when `key` is asked for: a full-detail cell beside the rider with nothing drawn yet. */
   private patchFor(key: string, lod: number): Rect | null {
     if (lod !== 0 || !this.patchHalfM || this.resident.has(key) || this.patches.has(key)) return null;
@@ -1206,6 +1209,7 @@ export class OwnGround {
       this.base.standIn = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
       this.base.standIn.color.multiplyScalar(FLAT_GROUND_GAIN);
       this.blendMaterial(this.base.standIn, 'vertex');
+      sinkInBoxes(this.base.standIn, this.sunkBoxes, STAND_IN_SINK_M);
     }
     if (!this.standInGroup) { this.standInGroup = new THREE.Group(); this.standInGroup.name = 'own-ground/roads-first'; this.standInGroup.matrixAutoUpdate = false; this.root.add(this.standInGroup); }
     const part = b.parts[0];
@@ -1265,7 +1269,7 @@ export class OwnGround {
       const cell = msg.cell as BuiltCell;
       if (msg.gen === this.gen && this.pending.has(cell.key) && !this.resident.has(cell.key)) {
         (cell as BuiltCell & { arrival?: unknown }).arrival = { at: performance.now(), patch: true, ...(msg.timing && typeof msg.timing === 'object' ? msg.timing as object : {}) };
-        this.patchQueue.push(cell);
+        this.patchQueue.push({ cell, rect: msg.rect as Rect });
         this.host.repaint();
       }
       return;
@@ -1706,12 +1710,14 @@ export class OwnGround {
   }
 
   /** The patch around the rider (groundPatch.ts): drawn until its whole cell is in, never `resident`. */
-  private installPatch(cell: BuiltCell): void {
+  private installPatch({ cell, rect }: { cell: BuiltCell; rect: Rect }): void {
     if (this.resident.has(cell.key) || !this.wantedKeys.has(cell.key)) return;
     const t0 = performance.now();
     this.dropPatch(cell.key);
     const { resident, bytes } = this.mount(cell, false, true);
     this.patches.set(cell.key, resident);
+    this.patchRects.set(cell.key, rect);
+    this.sunkBoxes.value = sinkBoxes(this.patchRects.values(), SINK_BOXES);
     this.startup.patchAt ??= Math.round(performance.now());
     hitchMark('ground-install', t0, performance.now() - t0, bytes, `patch:${cell.key}`);
     this.noteInstall(cell, t0, this.requestedAt.get(`${cell.key}:${levelOf(cell.lod, cell.detail)}`));
@@ -1723,6 +1729,8 @@ export class OwnGround {
     const p = this.patches.get(key);
     if (!p) return;
     this.patches.delete(key);
+    this.patchRects.delete(key);
+    this.sunkBoxes.value = sinkBoxes(this.patchRects.values(), SINK_BOXES);
     this.release3d(p);
   }
 

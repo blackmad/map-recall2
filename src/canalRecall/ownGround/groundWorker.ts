@@ -187,7 +187,7 @@ async function buildPatch(input: CellInput, rect: [number, number, number, numbe
     const built = await withLooks(buildCell(patchInput(input, rect)), input.roads), cell = compact ? compactCell(built) : built;
     // Small enough to draw whole: no tiles, here or on the main thread.
     cell.tiles = {};
-    ctx.postMessage({ type: 'patch', gen: job.gen, cell, timing: { inputMs: Math.round(inputMs), buildMs: Math.round(performance.now() - t0), worker: index } }, compact ? cellGpuTransferables(cell) : cellTransferables(cell));
+    ctx.postMessage({ type: 'patch', gen: job.gen, cell, rect, timing: { inputMs: Math.round(inputMs), buildMs: Math.round(performance.now() - t0), worker: index } }, compact ? cellGpuTransferables(cell) : cellTransferables(cell));
   } catch { /* the whole cell still builds, and says what is wrong */ }
   phaseEvents.length = phases;
 }

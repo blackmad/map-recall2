@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildFarBlock, FAR_COLOURS } from './farRing.ts';
 import { GroundBuildQueue } from './buildQueue.ts';
-import { buildRoadsStandIn, roadsFirstFlag, standInAsks, standInFate, standInWorker } from './roadsFirst.ts';
+import { buildRoadsStandIn, roadsFirstFlag, sinkBoxes, standInAsks, standInFate, standInWorker } from './roadsFirst.ts';
 import type { OsmGroundExtract, OsmWay } from './osmGround.ts';
 
 const osm = (ways: OsmWay[]): OsmGroundExtract => ({ version: 1, box: '', centre: [0, 0], fetched: '', attribution: '', ways, areas: [] });
@@ -130,4 +130,10 @@ test('a stand-in brings its own land, cut on the shoreline, with the water at it
     if (is(q, FAR_COLOURS.water)) { wet += area; assert.ok(Math.abs(p[q + 2] + 1.82) < 1e-3); }
   }
   assert.ok(Math.abs(land - 970_000) < 1 && Math.abs(wet - 30_000) < 1, `${land} m2 of land, ${wet} m2 of water, facing up`);
+});
+
+test('sinkBoxes: each patch grown by a grid cell, the rest empty', () => {
+  const boxes = sinkBoxes([[100, 200, 300, 400]], 3);
+  assert.deepEqual(boxes, [50, 150, 350, 450, 1, 1, 0, 0, 1, 1, 0, 0]);
+  assert.equal(sinkBoxes([[0, 0, 1, 1], [0, 0, 1, 1], [0, 0, 1, 1]], 2).length, 8);
 });

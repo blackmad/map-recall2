@@ -14,7 +14,7 @@
 // `?roadsFirst=0` turns it off: no stand-in is asked, built or drawn (today's ground exactly).
 
 import { STAND_IN_WATER_Z } from './standInLand.js';
-import { buildFarBlock, FAR_COLOURS, type BuiltFar, type FarBlockInput, type FarColours } from './farRing.js';
+import { buildFarBlock, FAR_COLOURS, FAR_GRID_M, type BuiltFar, type FarBlockInput, type FarColours } from './farRing.js';
 
 /** `?roadsFirst=0` (or `window.__canalRecallRoadsFirst = false`) turns the stand-ins off. */
 export function roadsFirstFlag(search?: string): boolean {
@@ -72,4 +72,15 @@ export const STAND_IN_SINK_M = 1.5;
 export function standInFate(wanted: boolean, resident: boolean, fading: boolean, alone = false): 'keep' | 'sink' | 'drop' {
   if (!wanted) return 'drop';
   return !resident || fading ? 'keep' : alone ? 'sink' : 'drop';
+}
+
+/**
+ * The boxes (groundMaterial.ts sinkInBoxes) in which the stand-ins go down under the patches drawn around the rider:
+ * each patch grown by a cell of the stand-in's land grid, so that a triangle reaching under the patch goes down whole.
+ * One flat list of numbers, as three.js takes a vec4 array.
+ */
+export function sinkBoxes(patches: Iterable<readonly [number, number, number, number]>, most: number): number[] {
+  const out = [...patches].slice(0, most).flatMap(([x0, y0, x1, y1]) => [x0 - FAR_GRID_M, y0 - FAR_GRID_M, x1 + FAR_GRID_M, y1 + FAR_GRID_M]);
+  while (out.length < most * 4) out.push(1, 1, 0, 0);
+  return out;
 }
