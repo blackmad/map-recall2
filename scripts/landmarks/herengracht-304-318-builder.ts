@@ -4,7 +4,7 @@ import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, windowKinds} from './canal-monument-row-kit';
 import {lumps, stoop, urn} from './canal-front-kit';
-import {canalRow, onOnePlane, photoGrid, windowRail, type CanalHouse, type RowSource} from './canal-house';
+import {canalRow, dome, doorSteps, leafDoor, onOnePlane, photoGrid, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import source from './herengracht-304-318-footprints.json';
 
 /**
@@ -22,11 +22,7 @@ const sills = (t: BuildingTools, f: FR, c: number[], w: number, ys: number[], co
 const tag = 'w02-93', g = photoGrid(0, 0.3), raw = source as unknown as RowSource, front = (k: number, a: number, z: number) => line(raw.nativeRings[k][a] as P2, raw.nativeRings[k][z] as P2);
 const AT = [front(0, 5, 0), front(1, 1, 5), front(2, 10, 0), front(3, 6, 1), front(4, 4, 9), front(5, 13, 2), front(6, 8, 0), front(7, 3, 0)];
 const rows = onOnePlane(raw, AT.map((l, k) => ({k, at: l})));
-/** half a disc on the front, `r` across the bottom */
-const dome = (r: number, h: number, n = 12): P2[] => Array.from({length: n + 1}, (_, i): P2 => [r * Math.cos(Math.PI * i / n), h * Math.sin(Math.PI * i / n)]);
-/** A panelled door behind its opening, and its light's turned bars. */
-const leafDoor = (t: BuildingTools, f: FR, s: number, w: number, y: P2, col: Col) => { slab(t, f.f, s, y[0] + 0.05, w - 0.14, y[1] - y[0] - 0.14, 0.04, col, -0.15); for (const [u, v] of [[0.08, 0.34], [0.5, 0.42]]) slab(t, f.f, s, y[0] + (y[1] - y[0]) * u, w * 0.55, (y[1] - y[0]) * v, 0.035, col, -0.115); };
-const steps = (t: BuildingTools, f: FR, s: number, w: number, top: number, side: -1 | 1) => stoop(t, f.f, {t0: Math.max(0.05, s - w / 2 - 0.3), t1: Math.min(f.len - 0.05, s + w / 2 + 0.3), top, depth: 1.15, flights: [{t: side > 0 ? Math.min(f.len - 0.05, s + w / 2 + 0.3) : Math.max(0.05, s - w / 2 - 0.3), dir: side, n: 5}], stone: C.hard, rail: C.iron});
+const steps = (t: BuildingTools, f: FR, s: number, w: number, top: number, side: -1 | 1) => doorSteps(t, f, s, w, top, side, C);
 
 export function buildHerengracht304318(_w: number, _d: number, b: BuildingTools) {
   const houses: CanalHouse[] = [];
@@ -48,11 +44,11 @@ export function buildHerengracht304318(_w: number, _d: number, b: BuildingTools)
   }
   { // ---- 316: dark red, the round dormer through the lijst
     const F = AT[1], L = F.L, c = [0.98, 2.62, 4.27], w = 1.14, y: [number, number, number] = [g.y(14.1), g.y(14.65), g.y(15.1)];
-    houses.push({k: 1, tag, at: F, wall: C.wine,
+    houses.push({k: 1, tag, at: F, wall: C.wine, pui: [1.62, C.stone],
       wins: [...cells(c, w, [g.p(6.45, 8.75)], SASH(1, 1, {...S, bars: [1.5]})), ...cells(c, w, [g.p(9.7, 11.25)], SASH(1, 1, {...S, bars: [1.0]})), ...cells(c, w, [g.p(12.25, 13.6)], SASH(1, 1, {...S, bars: [0.85]})), ...cells(c.slice(0, 2), w, [[1.95, 5.6]], SASH(2, 1, {...DF, bars: [2.5]})), at(c[2], 1.1, [1.3, 3.2], DOOR()), at(c[2], 1.1, [3.35, 5.65], SASH(2, 2, S)), ...cells(c.slice(0, 2), 0.95, [[0.3, 1.1]], SASH(3, 1, DF))],
       shell: {ridge: 16.4, eaves: y[2] - 0.05, run: 3, depth: 11.6}, cornice: {y, proj: 0.42},
       extra: (t, f) => {
-        sills(t, f, c, w, [6.45, 9.7, 12.25], C.stone); longBand(t, f, 0, 3.55, 1.62, 1.82, 0.12, C.stone); longBand(t, f, 0, 3.5, 0.05, 1.62, 0.05, C.stone);
+        sills(t, f, c, w, [6.45, 9.7, 12.25], C.stone); longBand(t, f, 0, 3.55, 1.62, 1.82, 0.12, C.stone);
         slab(t, f.f, c[1], y[0] + 0.1, 1.3, 1.45, 1.7, C.wine, -1.15); poly(t, f.f, c[1], y[0] + 1.55, dome(0.65, 0.6), 1.7, C.wine, -1.15); poly(t, f.f, c[1], y[0] + 1.55, [...dome(0.78, 0.74), ...dome(0.62, 0.58).reverse()], 1.75, C.stone, -1.12);
         for (const e of [-1, 1]) slab(t, f.f, c[1] + e * 0.6, y[0] + 0.1, 0.13, 1.45, 0.05, C.stone, 0.55); slab(t, f.f, c[1], y[0] + 0.25, 0.85, 1.35, 0.05, C.iron, 0.55); slab(t, f.f, c[1], y[0] + 2.2, 0.42, 0.4, 0.5, C.stone, 0.1); drawHoistBeam(t, f, c[1], y[0] + 1.75, {c: C.stone, hookC: C.iron});
         ringSlab(t, f.f, c[2], 3.85, 0.17, 0.24, 0.035, C.stone, -0.1, 14); leafDoor(t, f, c[2], 1.1, [1.3, 3.2], C.oak); steps(t, f, c[2], 1.1, 1.25, 1);
@@ -60,12 +56,12 @@ export function buildHerengracht304318(_w: number, _d: number, b: BuildingTools)
   }
   { // ---- 314: the wide neck under a half-round crown
     const F = AT[2], L = F.L, m = L / 2, c = [m - 1.95, m, m + 1.95], w = 1.3, sh = g.y(12.25), K = g.y(14.2), H = 2.72;
-    houses.push({k: 2, tag, at: F, wall: C.taupe,
+    houses.push({k: 2, tag, at: F, wall: C.taupe, pui: [1.72, C.hard],
       wins: [...cells(c, w, [g.p(6.0, 8.45)], SASH(2, 1, {...S, bars: [1.55]})), ...cells(c, w, [g.p(9.3, 10.8)], SASH(2, 1, {...S, bars: [1.0]})), ...cells(c.slice(0, 2), w, [[2.0, 5.2]], SASH(1, 1, {...DF, bars: [2.05]})), at(c[2], 1.25, [1.2, 3.55], DOOR()), at(c[2], 1.25, [3.75, 5.2], SASH(1, 1, DF)), ...cells(c.slice(0, 2), 1.05, [[0.15, 1.0]], SASH(4, 1, DF))],
       shell: {ridge: g.y(14.6), depth: 11.2},
       gable: {axis: m, neckHalf: H, shoulderY: sh, clawTopY: K, corniceY: K, corniceH: 0.1, corniceHalf: H, apexY: K + 0.5, footY: g.y(11.35), step: {steps: [[H, K]], swept: true, coping: 0.1, lights: [{s: m, w: 1.3, y: g.p(11.6, 12.9)}]}},
       extra: (t, f) => {
-        sills(t, f, c, w, [6.0, 9.3], C.stone); for (const s of c) windowRail(t, f, s, w, g.y(6.05), 0.5, C.iron, {out: 0.1, bars: 10, rings: true}); longBand(t, f, 0, 4.4, 1.72, 1.95, 0.14, C.hard); longBand(t, f, 0, 4.4, 0.05, 1.72, 0.05, C.hard);
+        sills(t, f, c, w, [6.0, 9.3], C.stone); for (const s of c) windowRail(t, f, s, w, g.y(6.05), 0.5, C.iron, {out: 0.1, bars: 10, rings: true}); longBand(t, f, 0, 4.4, 1.72, 1.95, 0.14, C.hard);
         // the lijst on the neck, broken by the round crown with its rim and shell
         for (const [y0, y1, d] of [[0, 0.16, 0.12], [0.16, 0.42, 0.06], [0.42, 0.56, 0.3], [0.56, 0.72, 0.44]]) { longBand(t, f, m - H - 0.05, m - 1.7, K + y0, K + y1, d, C.stone); longBand(t, f, m + 1.7, m + H + 0.05, K + y0, K + y1, d, C.stone); }
         poly(t, f.f, m, K, dome(1.78, 1.9, 18), 0.5, C.stone, -0.42); poly(t, f.f, m, K, [...dome(1.86, 1.98, 18), ...dome(1.55, 1.66, 18).reverse()], 0.34, C.stone, 0); for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8; lumps(t, f.f, m + 0.95 * Math.cos(a), K + 0.35 + 0.8 * Math.sin(a), 0.06, [[0, 0, 0.17, 1, 1, 0.5]], C.stone); }
@@ -89,25 +85,25 @@ export function buildHerengracht304318(_w: number, _d: number, b: BuildingTools)
   }
   { // ---- 310: windows in the frieze
     const F = AT[4], L = F.L, c = [1.13, 3.12, 5.07], w = 1.26, y: [number, number, number] = [g.y(13.9), g.y(14.95), g.y(15.4)];
-    houses.push({k: 4, tag, at: F, wall: C.black,
+    houses.push({k: 4, tag, at: F, wall: C.black, pui: [1.35, C.hard],
       wins: [...cells(c, w, [g.p(5.45, 7.65)], SASH(1, 1, {...S, bars: [1.45]})), ...cells(c, w, [g.p(8.5, 10.45)], SASH(1, 1, {...S, bars: [1.3]})), ...cells(c, w, [g.p(11.15, 12.9)], SASH(1, 1, {...S, bars: [1.15]})), ...cells(c.slice(0, 2), w, [[1.75, 4.6]], SASH(1, 1, {...S, bars: [2.0]})), at(c[2], 1.2, [1.2, 3.35], DOOR()), at(c[2], 1.2, [3.5, 4.75], SASH(1, 1, S))],
       shell: {ridge: 16.4, eaves: y[2] - 0.05, run: 3, depth: 11.2}, cornice: {y, proj: 0.46},
       extra: (t, f) => {
         sills(t, f, c, w, [5.45, 8.5, 11.15], C.stone); for (const s of c) faceWindow(t, f, s, y[0] + 0.24, 1.02, 0.42, 0.06, {frame: C.stone, dark: C.glass});
-        longBand(t, f, 0, 4.2, 1.35, 1.55, 0.12, C.hard); longBand(t, f, 0, 4.2, 0.05, 1.35, 0.05, C.hard); ringSlab(t, f.f, c[2], 4.12, 0.36, 0.42, 0.035, C.stone, -0.1, 14); for (let i = 0; i < 4; i++) { const a = Math.PI * i / 4; poly(t, f.f, c[2], 4.12, [[0.4 * Math.cos(a) - 0.02 * Math.sin(a), 0.4 * Math.sin(a) + 0.02 * Math.cos(a)], [-0.4 * Math.cos(a) - 0.02 * Math.sin(a), -0.4 * Math.sin(a) + 0.02 * Math.cos(a)], [-0.4 * Math.cos(a) + 0.02 * Math.sin(a), -0.4 * Math.sin(a) - 0.02 * Math.cos(a)], [0.4 * Math.cos(a) + 0.02 * Math.sin(a), 0.4 * Math.sin(a) - 0.02 * Math.cos(a)]], 0.03, C.stone, -0.1); }
+        longBand(t, f, 0, 4.2, 1.35, 1.55, 0.12, C.hard); ringSlab(t, f.f, c[2], 4.12, 0.36, 0.42, 0.035, C.stone, -0.1, 14); for (let i = 0; i < 4; i++) { const a = Math.PI * i / 4; poly(t, f.f, c[2], 4.12, [[0.4 * Math.cos(a) - 0.02 * Math.sin(a), 0.4 * Math.sin(a) + 0.02 * Math.cos(a)], [-0.4 * Math.cos(a) - 0.02 * Math.sin(a), -0.4 * Math.sin(a) + 0.02 * Math.cos(a)], [-0.4 * Math.cos(a) + 0.02 * Math.sin(a), -0.4 * Math.sin(a) - 0.02 * Math.cos(a)], [0.4 * Math.cos(a) + 0.02 * Math.sin(a), 0.4 * Math.sin(a) - 0.02 * Math.cos(a)]], 0.03, C.stone, -0.1); }
         slab(t, f.f, 3.1, y[2], 0.32, 0.75, 0.32, C.brown, -0.7); leafDoor(t, f, c[2], 1.2, [1.2, 3.35], C.oak); steps(t, f, c[2], 1.2, 1.15, -1);
       }});
   }
   { // ---- 308: the neck gable, red loading doors
     const F = AT[5], L = F.L, m = L / 2, c = [m - 1.58, m, m + 1.58], w = 1.14, sh = g.y(10.65);
-    houses.push({k: 5, tag, at: F, wall: C.wine,
+    houses.push({k: 5, tag, at: F, wall: C.wine, pui: [1.25, C.hard],
       wins: [...cells(c, w, [g.p(5.5, 7.55)], SASH(2, 1, {...S, bars: [1.4]})), ...cells([c[0], c[2]], w, [g.p(8.55, 10.1)], SASH(1, 1, {...S, bars: [0.85]})), at(m, 1.12, g.p(8.3, 10.1), SASH(2, 1, {...S, bars: [1.1]}), {shutters: {c: C.shutter} as Win['shutters']}), ...cells(c.slice(1), w, [[1.7, 4.75]], SASH(1, 1, {...S, bars: [1.95]})), at(c[0], 1.05, [1.25, 3.05], DOOR()), at(c[0], 1.05, [3.3, 4.75], SASH(1, 1, S)), ...cells(c.slice(1), 0.9, [[0.2, 1.1]], SASH(3, 1, DF))],
       shell: {ridge: g.y(13.2), depth: 11.4},
       gable: {axis: m, neckHalf: 0.98, shoulderY: sh, footY: g.y(10.45), clawTopY: g.y(12.7), corniceY: g.y(12.95), corniceH: 0.18, corniceHalf: 1.15, apexY: g.y(13.8), crown: 'segment', hoist: g.y(12.4), neck: {shell: true, scroll: 0.42, wingTop: 0.2, ledge: true}},
       extra: (t, f) => {
         // the loft doors, painted as an hourglass
         const y0 = g.y(10.8), h = 1.3, q = 0.5; slab(t, f.f, m, y0 - 0.06, 1.14, h + 0.14, 0.05, C.stone, 0); poly(t, f.f, m, y0, [[q, 0], [0, h / 2], [-q, 0]], 0.03, C.shutter, 0.05); poly(t, f.f, m, y0, [[q, h], [-q, h], [0, h / 2]], 0.03, C.shutter, 0.05); slab(t, f.f, m, y0 - 0.16, 1.24, 0.1, 0.12, C.stone, 0);
-        sills(t, f, c, w, [5.5], C.dark); sills(t, f, [c[0], c[2]], w, [8.55], C.stone); longBand(t, f, 1.6, L, 1.25, 1.42, 0.12, C.hard); longBand(t, f, 1.6, L, 0.05, 1.25, 0.05, C.hard); leafDoor(t, f, c[0], 1.05, [1.25, 3.05], C.dark); slab(t, f.f, c[0], 3.05, 1.3, 0.24, 0.14, C.stone, 0); steps(t, f, c[0], 1.05, 1.2, -1);
+        sills(t, f, c, w, [5.5], C.dark); sills(t, f, [c[0], c[2]], w, [8.55], C.stone); longBand(t, f, 1.6, L, 1.25, 1.42, 0.12, C.hard); leafDoor(t, f, c[0], 1.05, [1.25, 3.05], C.iron); slab(t, f.f, c[0], 3.05, 1.3, 0.24, 0.14, C.stone, 0); steps(t, f, c[0], 1.05, 1.2, -1);
       }});
   }
   { // ---- 306: near black over rusticated stone

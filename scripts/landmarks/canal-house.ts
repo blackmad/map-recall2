@@ -224,3 +224,15 @@ export function cutOutline(src: RowSource, k: number, F: Line, cuts: number[]): 
 }
 /** The stretch `s0..s1` of a front as a front of its own. */
 export const stretch = (F: Line, s0: number, s1: number): Line => ({...F, A: along(F, s0), L: s1 - s0});
+
+/** Half a disc on the front, `r` its half width and `h` its rise, for `poly`. */
+export const dome = (r: number, h: number, n = 12): [number, number][] => Array.from({length: n + 1}, (_, i): [number, number] => [r * Math.cos(Math.PI * i / n), h * Math.sin(Math.PI * i / n)]);
+/** A panelled door leaf in its opening: the leaf and two raised panels. */
+export const leafDoor = (b: BuildingTools, F: FR, s: number, w: number, y: [number, number], col: Col) => {
+  slab(b, F.f, s, y[0] + 0.05, w - 0.14, y[1] - y[0] - 0.14, 0.04, col, -0.15); for (const [u, v] of [[0.08, 0.34], [0.5, 0.42]]) slab(b, F.f, s, y[0] + (y[1] - y[0]) * u, w * 0.55, (y[1] - y[0]) * v, 0.035, col, -0.115);
+};
+/** The stoop of one door, its flight to the `side`, kept inside the front. */
+export const doorSteps = (b: BuildingTools, F: FR, s: number, w: number, top: number, side: -1 | 1, c: {hard: Col; iron: Col}) => {
+  const t0 = Math.max(0.05, s - w / 2 - 0.3), t1 = Math.min(F.len - 0.05, s + w / 2 + 0.3);
+  stoop(b, F.f, {t0, t1, top, depth: 1.15, flights: [{t: side > 0 ? t1 : t0, dir: side, n: 5}], stone: c.hard, rail: c.iron});
+};

@@ -13408,14 +13408,40 @@
   }
  },
  "herengracht-304-318": {
-  "sourceHash": "c52ca4fa6dcdb67d",
+  "sourceHash": "64149dd7c290c3f1",
   "buildVersion": 2,
-  "bytes": 99140,
-  "triangles": 4162,
+  "bytes": 98288,
+  "triangles": 4114,
   "lod2": {
-   "sourceHash": "c52ca4fa6dcdb67d",
+   "sourceHash": "64149dd7c290c3f1",
    "buildVersion": 6,
-   "bytes": 12648,
+   "bytes": 12584,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "keizersgracht-133-149": {
+  "sourceHash": "77f8363d11bab460",
+  "buildVersion": 2,
+  "bytes": 81796,
+  "triangles": 4196,
+  "lod2": {
+   "sourceHash": "77f8363d11bab460",
+   "buildVersion": 6,
+   "bytes": 12372,
+   "triangles": 318,
+   "cap": 320
+  }
+ },
+ "keizersgracht-247-263": {
+  "sourceHash": "0b22e45e0e833e48",
+  "buildVersion": 2,
+  "bytes": 89100,
+  "triangles": 4142,
+  "lod2": {
+   "sourceHash": "0b22e45e0e833e48",
+   "buildVersion": 6,
+   "bytes": 12600,
    "triangles": 319,
    "cap": 320
   }
