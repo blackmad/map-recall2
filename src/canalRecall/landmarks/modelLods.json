@@ -13059,5 +13059,31 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "keizersgracht-351-355": {
+  "sourceHash": "ea95622273b17deb",
+  "buildVersion": 2,
+  "bytes": 43888,
+  "triangles": 1738,
+  "lod2": {
+   "sourceHash": "ea95622273b17deb",
+   "buildVersion": 6,
+   "bytes": 11720,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "herengracht-357-361": {
+  "sourceHash": "a55ee5111fc63979",
+  "buildVersion": 2,
+  "bytes": 44456,
+  "triangles": 1855,
+  "lod2": {
+   "sourceHash": "a55ee5111fc63979",
+   "buildVersion": 6,
+   "bytes": 11572,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }
