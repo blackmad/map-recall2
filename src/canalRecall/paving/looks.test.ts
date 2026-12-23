@@ -22,7 +22,10 @@ test('a photo reading moves the brightness a little, and the hue from grey-brown
   const l = (c: RGB) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], usual = [150, 140, 130] as const, base = lookOf('baked', 'road', 0, usual, usual).rgb;
   for (const seen of [[255, 235, 215], [60, 55, 50]] as const) assert.ok(Math.abs(l(lookOf('baked', 'road', 0, seen, usual).rgb) / l(base) - 1) <= NUDGE_MAX + 0.01);
   const reds = [[150, 149, 140], [150, 146, 138], [150, 140, 130], [160, 140, 128]].map(c => redness(lookOf('concrete', 'road', 0, c as unknown as RGB, usual).rgb));
-  assert.deepEqual([...reds].sort((a, b) => a - b), reds); assert.ok(reds[0] < 0.1 && reds[3] > 0.2, String(reds));
+  assert.deepEqual([...reds].sort((a, b) => a - b), reds); assert.ok(reds[0] < 0.065 && reds[3] > 0.115, String(reds));
+  // A street panorama knows better, and reaches from grey to red.
+  const by = [0, 0.05, 0.1].map(t => redness(lookOf('concrete', 'road', 0, [160, 140, 128], usual, t).rgb));
+  assert.ok(by[0] < 0.04 && Math.abs(by[1] - 0.09) < 0.015 && by[2] > 0.14, String(by));
 });
 test('a surface in the shade takes the usual tone of its kind there; a tile keeps its grey', () => {
   const usual = [160, 140, 128] as const;

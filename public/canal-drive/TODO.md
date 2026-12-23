@@ -18,7 +18,7 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 ## Street life: one street first (Claude, lane street-realism)
 
 24 streets have plants and benches read from photos (HISTORY 2026-12-23; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).
-Left: brick on IJburg and in the centre that is redder than on the photo, red cycle asphalt more worn, brick gutters along asphalt (seen beside the Dappermarkt and the Hoofddorpplein, in no register; the aerial may show them), parking lines in streets the aerial shows in shade (two thirds of the edges, 85 % of the dividers), roads the register leaves out (the Polsbroekstraat may be asphalt), and a panorama reader for what stands in front of the houses elsewhere.
+Left: red cycle asphalt is far duller in the city (redness 0.12 beside asphalt on 12,854 sights; the game draws about 0.9, which also tells riders where the path is: a choice for David), parking lines in streets the aerial shows in shade (two thirds of the edges, 85 % of the dividers), roads the register leaves out (the Polsbroekstraat may be asphalt), and a panorama reader for what stands in front of the houses elsewhere.
 Parked cars are built but off: David said "don't put cars in the city yet" (2026-12-22). Before any later yes is carried out, time a frame with them on a real phone.
 
 ## Antigravity pickup, night of 2026-12-19 (read this first)

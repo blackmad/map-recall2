@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Brick colours read from the street panoramas (2026-12-23)
+
+- **Why.** Brick redness came from the aerial photo, which hardly knows: rank agreement 0.26 with 22 roads read by eye. A street could be half red, half
+  grey, and red brick was drawn about twice as red as it is (IJburg's bays, the Westermarkt).
+- **How.** `read-ground-photos.ts` lays one panorama per 14 m flat on the road (level, north-aligned, camera 2.44 m up) and keeps each surface's median
+  colour. `groundTone.ts` turns that into a tone: redness across the line that shade moves grey ground along, against the asphalt and grey tiles of the same
+  drive (each drive has its own white balance), pooled over the street's 60 m and pulled towards the usual brick where readings are few. Two drives past one
+  street then agree at about 0.6 (0.2 for the raw colour of one surface). Against the eye: 17 of 22, grey never taken for red, rank agreement 0.73.
+- **What it says.** Grey brick has the colour of the asphalt beside it, the usual brick is 0.05 redder, red brick 0.1, all as light as asphalt. The game takes
+  that a third stronger, a little warmer and darker, because its brighter light turned it pink. Brick no panorama shows takes the nearest of its use within
+  60 m, else a small step from the aerial. 384,846 sights; 37,971 brick surfaces have a tone
+  of their own, 24,603 their street's, 26,051 (mostly off the car's route) the aerial's. Blind check beside the photos: 4 of 4 closer (IJburg, Lijnbaansgracht,
+  Rietzangerweg, Gedempt Hamerkanaal).
+- **Brick gutters: dropped.** The same pass reads the cross-section of asphalt edges. Of the 24 likeliest places about two had a strip of brick, the rest
+  leaves, dirt or shade: too rare to draw. The readings stay in the files (`edges`).
+- The readings (`artifacts/street-life/ground-photos`) are not in the repository: about 20 GB of photos, an hour and a half for the city with three readers.
+
 ## Plants on eight more streets, off the doors, with finer leaves (2026-12-23)
 
 - **Read by eye** from the 2025 panoramas: Tichelstraat, Palestrinastraat, Kwakersstraat, Bloemstraat, Eerste and Tweede Leliedwarsstraat, Tweede

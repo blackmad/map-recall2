@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Every street's own brick colour",
+      "text": "Brick roads, parking bays and pavements across the city have the colour they have on the street photos: grey, brown or red. The colour came from the aerial photo before, which left some streets half red and half grey and drew the parking bays on IJburg far too red.",
+      "where": [
+        4.91705,
+        52.38712
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-brick-colours-rietzanger-before.jpg",
+          "alt": "A car park, half of it red brick",
+          "caption": "Rietzangerweg, Noord — Before",
+          "guard": {
+            "target": [
+              0,
+              0.555,
+              0.7,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-brick-colours-rietzanger-after.jpg",
+          "alt": "The same car park in one grey-brown brick",
+          "caption": "Rietzangerweg, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Plants and benches on eight more streets",
       "text": "The Tichelstraat, the Palestrinastraat, the Kwakersstraat, the Bloemstraat and four side streets in the Jordaan have the shrubs, climbers, pots and benches seen on the street photos, about 240 in all. Hedges and shrubs have fuller, finer leaves, and plants no longer stand in front of a house's door.",
       "where": [

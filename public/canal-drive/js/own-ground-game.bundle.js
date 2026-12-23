@@ -78,7 +78,7 @@ void scanWall(inout vec3 c, float wall, float brick, float flatTone) {
 	float fadeLuma = dot( gl_FragColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( fadeLuma ), fogFactor * ${U0(ep()*t)} );
 	gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor * ${U0(tp()*t)} );
-#endif`,rE=rp(1),W0=`uniform vec3 fogColor;
+#endif`,sE=rp(1),W0=`uniform vec3 fogColor;
 	varying vec3 vFogEye;
 	#define vFogDepth length( vFogEye )
 	#ifdef FOG_EXP2
@@ -86,9 +86,9 @@ void scanWall(inout vec3 c, float wall, float brick, float flatTone) {
 	#else
 		uniform float fogNear;
 		uniform float fogFar;
-	#endif`,oE=`#if defined( USE_FOG ) && ! defined( DEPTH_FADE_FOG_PARS )
+	#endif`,iE=`#if defined( USE_FOG ) && ! defined( DEPTH_FADE_FOG_PARS )
 	${W0}
-#endif`,aE=`
+#endif`,lE=`
 #if defined( USE_FOG ) && ! defined( DEPTH_FADE_FOG_PARS )
 #define DEPTH_FADE_FOG_PARS
 	${W0}
