@@ -4,6 +4,7 @@
  * composed into gameTileEnricher.ts, so the own engine's live tiles and the world compiler's baked cells agree. A
  * missing or malformed table changes nothing.
  */
+import { osmShapeId } from './osmShapeRegister.js';
 import { INDUSTRIAL_KINDS, type IndustrialKind } from './industrialClass.js';
 
 export const INDUSTRIAL_FILE = 'industrial-buildings.json';
@@ -13,6 +14,8 @@ export interface IndustrialTable {
   source: string;
   /** Building id (tile feature id) -> kind. */
   ids: Record<string, IndustrialKind>;
+  /** Building year of outlines without a register number (`w123`, `r9`), by outline (osmShapeRegister.ts). */
+  years?: Record<string, number>;
 }
 
 export const isIndustrialTable = (t: unknown): t is IndustrialTable =>
@@ -25,6 +28,8 @@ export function applyIndustrial(features: Feature[], table: IndustrialTable): nu
   let n = 0;
   for (const f of features) {
     const kind = table.ids[String(f.properties?.id ?? '')];
+    const year = table.years?.[osmShapeId(f.properties?.id) ?? ''];
+    if (year && f.properties.constructionYear === undefined) f.properties.constructionYear = year;
     if (kind && (INDUSTRIAL_KINDS as readonly string[]).includes(kind)) { f.properties.industrial = kind; n++; }
   }
   return n;
