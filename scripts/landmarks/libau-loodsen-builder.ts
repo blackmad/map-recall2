@@ -11,6 +11,7 @@ import {addPolys, planFrame, type Col, type FR, type P2} from './modern-front-ki
 import {beginParts, box, buildMass, endParts, grid, placer, rail, type Design, type Item, type MassWall} from './newbuild-kit';
 import {wallLetters} from './houthavens-shell';
 import source from './libau-loodsen-footprints.json';
+import zuid from './libau-zuid-footprints.json';
 
 type C = [number, number];
 const A: P2 = [-134.75, -169.55], U: P2 = [0.7617, 0.6479], V: P2 = [U[1], -U[0]];
@@ -53,11 +54,12 @@ const WATER = (s: Shed, W: number): Design => {
   return {...base(s), wall: s.c, floors: [0, 3], cols: [], base: s.c === 'ochre' ? [2.85, 'pink'] : s.c === 'concrete' ? [0.4, 'greyBrick'] : undefined, items: it, boxes: belts(s, W, s.high ? [2.8, 5.85, 8.85] : [2.85, 5.85])} as Design;
 };
 /** the lane side above the terrace of the front building: glazing with hung balconies, slim windows between; `d` counts from the bridge end */
-const LANE_UP = (s: Shed, W: number, m: (d: number) => number, open: boolean): Design => {
+const LANE_UP = (s: Shed, W: number, m: (d: number) => number, open: boolean, shut = false): Design => {
   const top: C = [9.35, 11.25], mid: C = [6.35, 8.5], it: Item[] = [], bal = s.c === 'brick' ? {rail: 'solid' as const, railC: 'bronze' as const, railH: 1.15} : {rail: 'bars' as const, railC: 'bronze' as const};
   if (s.high) { for (const d of [4.9, W - 5.2]) it.push({t: m(d), w: 3, y: top, kind: 'balcony', bw: 3.9, deep: 1.7, cols: 3, ...bal}, {t: m(d), w: 3, y: mid, cols: 3}); it.push(...grid(even(W - 14.5, 1.95, 0).map(d => [m(d + 7.6), 0.75] as C), [[9.6, 11.1], [6.7, 8.2]])); }
   else it.push(...grid(even(W, 4.6, 2.3).map(d => [m(d), 2.7] as C), [[6.4, 8.55]], {cols: 3}), ...grid(even(W, 4.6, 2.3).slice(1).map(d => [m(d) + 2.2 * (m(1) > m(0) ? -1 : 1), 0.7] as C), [[6.8, 8.4]]));
   if (open) it.push(...grid([[m(1.25), 0.95]], [[3.6, 5.3], [6.55, 8.3], [9.45, 11.1]]), {t: m(1.25), w: 1.5, y: [0.05, 2.6], kind: 'door', c: 'bronze', surround: undefined});
+  if (shut) it.push(...grid([[m(W - 1.3), 0.95]], (s.high ? [[0.4, 2.5], [3.6, 5.3]] : [[0.4, 2.5], [3.6, 5.3]]) as C[]));
   return {...base(s), wall: s.c, floors: [0, 3], cols: [], items: it, boxes: s.c === 'brick' ? [] : belts(s, W, s.high ? [9] : [])} as Design;
 };
 /** the two-storey front building on the lane */
@@ -80,17 +82,19 @@ const GABLE = (s: Shed, W: number, kind: 'black' | 'libau' | 'far' | 'cut', flip
     boxes: [...shut, ...(kind === 'libau' ? [[0, 0.3, 0, eave(s), 0.05, 'stone'], [W - 0.3, W, 0, eave(s), 0.05, 'stone']] as NonNullable<Design['boxes']> : belts(s, W, kind === 'black' ? [1.95, 4.8, 7.75] : s.high ? [2.8, 5.85, 8.85] : [2.85, 5.85]))]} as Design;
 };
 
-export function buildLibauLoodsen(_w: number, _d: number, b: BuildingTools) {
-  const at = placer(source.anchor), g = planFrame([0, 0], [1, 0], [0, 1]), fr = (p: P2, q: P2): FR => g.fr(at(p), at(q));
+type End = 'black' | 'libau' | 'far' | 'cut';
+type Opt = {/** the front building stands back from the end: metres at the start and the end of a run of sheds */ notch?: (i: number, end: boolean) => number};
+/** the drawing of rows of sheds in a frame of its own: t along the lane, v across it */
+function yard(b: BuildingTools, at: (p: P2) => P2, T: (t: number, v: number) => P2, opt: Opt = {}) {
+  const g = planFrame([0, 0], [1, 0], [0, 1]), fr = (p: P2, q: P2): FR => g.fr(at(p), at(q));
   const F0 = {origin: [0, 0], tangent: [1, 0], n: [0, 1]} as FR['f'];
   const poly = (v: [P2, number][], c: Col) => addPolys(b, F0, [{pts: v.map(([p, y]) => { const q = at(p); return [q[0], y, q[1]] as [number, number, number]; })}], c);
-  beginParts();
   /** one shed: main volume v0..v1 (the lane at `lane`), gable roof, front building from the lane line to `ext` */
-  const shed = (s: Shed, prev: Shed | undefined, next: Shed | undefined, v0: number, v1: number, laneHigh: boolean, ext: number, ends: [('black' | 'libau' | 'far' | 'cut') | null, ('black' | 'libau' | 'far' | 'cut') | null]) => {
-    const W = s.z - s.a, E = eave(s), R = ridge(s), mid = (v0 + v1) / 2, D = v1 - v0, open = s.a === 0;
-    const lane = LANE_UP(s, W, laneHigh ? d => d : d => W - d, open), water = WATER(s, W), a = s.a, z = s.z;
+  const shed = (s: Shed, prev: Shed | undefined, next: Shed | undefined, v0: number, v1: number, laneHigh: boolean, ext: number, ends: [End | null, End | null], n0: number, n1: number) => {
+    const W = s.z - s.a, E = eave(s), R = ridge(s), mid = (v0 + v1) / 2, D = v1 - v0, open = n0 > 0;
+    const lane = LANE_UP(s, W, laneHigh ? d => d : d => W - d, open, n1 > 0), water = WATER(s, W), a = s.a, z = s.z;
     const step = (o: Shed | undefined): MassWall => o && eave(o) < E ? {d: 'plain', from: eave(o)} : 'none';
-    const lw: MassWall = open ? lane : {d: lane, from: EXT - 0.01};
+    const lw: MassWall = open || n1 ? lane : {d: lane, from: EXT - 0.01};
     buildMass(b, at, {ring: [T(a, v0), T(a, v1), T(z, v1), T(z, v0)], top: E, c: s.c, roof: 'slate', walls: [ends[0] ? GABLE(s, D, ends[0], false) : step(prev), laneHigh ? lw : water, ends[1] ? GABLE(s, D, ends[1], true) : step(next), laneHigh ? water : lw]});
     for (const [t, F] of [[a, fr(T(a, v0), T(a, v1))], [z, fr(T(z, v1), T(z, v0))]] as [number, FR][]) { const o = t === a ? prev : next; if (!o || eave(o) < E) addPolys(b, F.f, [{pts: [[0, E, 0], [D, E, 0], [D / 2, R, 0]]}], s.c); }
     // the roof: two metal slopes with wide eaves, 18 cm thick, standing out over the open gables
@@ -102,13 +106,20 @@ export function buildLibauLoodsen(_w: number, _d: number, b: BuildingTools) {
       for (const [t, on] of [[g0, g0 < a], [g1, g1 > z]] as [number, boolean][]) if (on) { poly([[T(t, v), yE], [T(t, mid), yR], [T(t, mid), yR + k], [T(t, v), yE + k]], s.trim === 'stone' ? 'stone' : 'bronze'); poly([[T(t, v), yE], [T(t, mid), yR], [T(t < a ? a : z, mid), yR], [T(t < a ? a : z, v), yE]], s.trim === 'stone' ? 'concrete' : 'bronze'); }
     }
     // the front building with its terrace
-    const e0 = open ? a + 2.45 : a, x0 = laneHigh ? v1 : ext, x1 = laneHigh ? ext : v0, we = z - e0, low = LANE_LOW(s, we, laneHigh ? d => d : d => we - d, open), side = (on: boolean): MassWall => on ? {...base(s), wall: s.c, floors: [0, 3], cols: [], items: [], coping: [0.28, 0.07, s.c === 'brick' ? 'stone' : s.trim]} as Design : 'none';
-    buildMass(b, at, {ring: [T(e0, x0), T(e0, x1), T(z, x1), T(z, x0)], top: EXT, c: s.c, roof: 'concrete', walls: [side(!!ends[0]), laneHigh ? low : 'none', side(!!ends[1]), laneHigh ? 'none' : low]});
-    const LF = laneHigh ? fr(T(e0, ext), T(z, ext)) : fr(T(z, ext), T(e0, ext));
+    const e0 = a + n0, e1 = z - n1, x0 = laneHigh ? v1 : ext, x1 = laneHigh ? ext : v0, we = e1 - e0, low = LANE_LOW(s, we, laneHigh ? d => d : d => we - d, s.a === 0), side = (on: boolean): MassWall => on ? {...base(s), wall: s.c, floors: [0, 3], cols: [], items: [], coping: [0.28, 0.07, s.c === 'brick' ? 'stone' : s.trim]} as Design : 'none';
+    buildMass(b, at, {ring: [T(e0, x0), T(e0, x1), T(e1, x1), T(e1, x0)], top: EXT, c: s.c, roof: 'concrete', walls: [side(!!ends[0]), laneHigh ? low : 'none', side(!!ends[1]), laneHigh ? 'none' : low]});
+    const LF = laneHigh ? fr(T(e0, ext), T(e1, ext)) : fr(T(e1, ext), T(e0, ext));
     if (s.c !== 'brick') for (let i = 0, n = Math.ceil(LF.len / 8); i < n; i++) rail(b, LF, 0.08 + i * (LF.len - 0.16) / n, (i + 1) * (LF.len - 0.16) / n, EXT + 0.06, -0.12, s.rail, s.railC, false, 0.95, 0.24);
   };
   const row = (r: Shed[], v0: number, v1: number, laneHigh: boolean, ext: number, first: 'black' | 'libau') => r.forEach((s, i) => { const p = r[i - 1], n = r[i + 1], jp = p && Math.abs(p.z - s.a) < 0.1 ? p : undefined, jn = n && Math.abs(n.a - s.z) < 0.1 ? n : undefined;
-    shed(s, jp, jn, v0, v1, laneHigh, ext, [jp ? null : i ? 'cut' : first, jn ? null : i === r.length - 1 ? 'far' : 'cut']); });
+    shed(s, jp, jn, v0, v1, laneHigh, ext, [jp ? null : i ? 'cut' : first, jn ? null : i === r.length - 1 ? 'far' : 'cut'], jp ? 0 : opt.notch?.(i, false) ?? (i ? 0 : 2.45), jn ? 0 : opt.notch?.(i, true) ?? 0); });
+  return {row, fr};
+}
+
+export function buildLibauLoodsen(_w: number, _d: number, b: BuildingTools) {
+  const at = placer(source.anchor);
+  beginParts();
+  const {row, fr} = yard(b, at, T);
   row(NORTH, 0, 9.1, true, 10.7, 'black');
   row(SOUTH, 24, 33.1, false, 22.4, 'libau');
   // the lean-to roof over the garage door of the red shed, on three posts
@@ -117,5 +128,18 @@ export function buildLibauLoodsen(_w: number, _d: number, b: BuildingTools) {
   for (const t of [c0 + 0.15, (c0 + c1) / 2, c1 - 0.35]) box(b, C0, t, t + 0.2, 0, 2.82, 1.7, 1.9, 'bronze');
   // LIBAU on the gable
   wallLetters(b, fr(T(0, 24), T(0, 33.1)).f, 'LIBAU', 4.55, 1.65, 1.25, 4.1, 'stone', 0, 0.05);
+  endParts(b);
+}
+
+/**
+ * The next pair of sheds, south of the road bridge (BAG panden 0363100100091376 and ...091377, 2023): the black corner shed again,
+ * a light grey low one, an open cut of 11 m, then a light grey bay and a red-brown high shed. Read off panoramas of 2025-06-17
+ * (bridge end, water side) and 2025-09-29 (lane side); 3DBAG measured them half built, so the heights are those of the photos.
+ */
+export function buildLibauZuid(_w: number, _d: number, b: BuildingTools) {
+  const B: P2 = [-124.76, -204.47], at = placer(zuid.anchor), T2 = (t: number, v: number): P2 => [B[0] - U[0] * t - V[0] * v, B[1] - U[1] * t - V[1] * v];
+  beginParts();
+  const {row} = yard(b, at, T2, {notch: (i, end) => i === 3 && end ? 0 : 2.5});
+  row([{...NORTH[0], a: 0, z: 22.75}, {...SOUTH[1], a: 22.75, z: 38.15}, {...SOUTH[1], a: 49.2, z: 54}, {...SOUTH[2], a: 54, z: 84.3}], 0, 9, true, 10.5, 'black');
   endParts(b);
 }

@@ -1,0 +1,42 @@
+{
+ "id": "libau-zuid",
+ "name": "Libau-eiland, timber sheds south of the bridge",
+ "heightMetres": 14.1,
+ "galleryView": {
+  "yawDeg": 50,
+  "pitchDeg": 14
+ },
+ "bagYear": 2023,
+ "surveyedSource": "BAG pand 0363100100091376 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama recording_2025-06-17_10-48-55_00045 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100100091376 sheds at the bridge; 0363100100091377 sheds behind the cut (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#787c80",
+  "bronze": "#3f3f40",
+  "canopyGlass": "#a9b9bd",
+  "blue": "#3b4146",
+  "brick": "#8f6053",
+  "ochre": "#a89c90",
+  "concrete": "#b4b4b0",
+  "gold": "#c2b9aa",
+  "green": "#7b8380",
+  "greyBrick": "#5c6063",
+  "pink": "#7c7067",
+  "stone": "#eeeae0",
+  "white": "#efece4",
+  "copper": "#c4c8ca"
+ },
+ "attribution": {
+  "title": "Libau-eiland, timber sheds south of the bridge",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-17_10-48-55_00045/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41,
+ "siteModel": true
+}

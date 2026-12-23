@@ -315159,5 +315159,146 @@
     ]
    ]
   }
+ },
+ {
+  "id": "libau-zuid",
+  "name": "Libau-eiland, timber sheds south of the bridge",
+  "modelUrl": "./models/libau-zuid.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100100091376",
+   "NL.IMBAG.Pand.0363100100091377"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88291043,
+    52.39210866
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 61.5,
+   "widthMetres": 71.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.88291043,
+    52.39210866
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100100091376 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 pand(en); fronts read from Gemeente Amsterdam panorama recording_2025-06-17_10-48-55_00045 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.1,
+  "galleryView": {
+   "yawDeg": 50,
+   "pitchDeg": 14
+  },
+  "bagYear": 2023,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#787c80",
+   "bronze": "#3f3f40",
+   "canopyGlass": "#a9b9bd",
+   "blue": "#3b4146",
+   "brick": "#8f6053",
+   "ochre": "#a89c90",
+   "concrete": "#b4b4b0",
+   "gold": "#c2b9aa",
+   "green": "#7b8380",
+   "greyBrick": "#5c6063",
+   "pink": "#7c7067",
+   "stone": "#eeeae0",
+   "white": "#efece4",
+   "copper": "#c4c8ca"
+  },
+  "attribution": {
+   "title": "Libau-eiland, timber sheds south of the bridge",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-17_10-48-55_00045/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8826607,
+       52.3920004
+      ],
+      [
+       4.8827464,
+       52.3919384
+      ],
+      [
+       4.883171,
+       52.3921626
+      ],
+      [
+       4.8831496,
+       52.3921763
+      ],
+      [
+       4.883083,
+       52.3922239
+      ],
+      [
+       4.8830548,
+       52.3922096
+      ],
+      [
+       4.8830405,
+       52.3922197
+      ],
+      [
+       4.882676,
+       52.3920261
+      ],
+      [
+       4.8826901,
+       52.3920159
+      ],
+      [
+       4.8826607,
+       52.3920004
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8821313,
+       52.3917386
+      ],
+      [
+       4.8822314,
+       52.3916671
+      ],
+      [
+       4.8826225,
+       52.3918734
+      ],
+      [
+       4.8825356,
+       52.3919342
+      ],
+      [
+       4.8825062,
+       52.3919189
+      ],
+      [
+       4.882492,
+       52.3919291
+      ],
+      [
+       4.8821313,
+       52.3917386
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]
