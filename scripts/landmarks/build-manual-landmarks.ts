@@ -113,6 +113,8 @@ import {buildHetPakhuis} from './haparandaweg-902-950-builder';
 import {buildHaparandaweg952} from './haparandaweg-952-1002-builder';
 import {buildHaparandaweg930} from './haparandaweg-930-942-builder';
 import {buildHouthavenkade45} from './houthavenkade-45-51-builder';
+import {buildHaparandaweg788} from './haparandaweg-788-868-builder';
+import {buildHaparandaweg870} from './haparandaweg-870-900-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2043,6 +2045,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='haparandaweg-952-1002')buildHaparandaweg952(w,d,helpers);
     else if(id==='haparandaweg-930-942')buildHaparandaweg930(w,d,helpers);
     else if(id==='houthavenkade-45-51')buildHouthavenkade45(w,d,helpers);
+    else if(id==='haparandaweg-788-868')buildHaparandaweg788(w,d,helpers);
+    else if(id==='haparandaweg-870-900')buildHaparandaweg870(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);
