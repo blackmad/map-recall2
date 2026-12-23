@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## A new homepage, seen from the saddle (2026-12-23)
+
+- **What changed:** the pictures showed the city from high above with plain walls, while the game is now ridden at eye level. The first screen is a
+  full-width view of the Reguliersgracht with a question to try and one button; free ride and the map quiz moved to "Three ways to play". David said
+  yes to the draft on 2026-12-22. It uses the sentence case and flat copper button of the rest of the site.
+- **Retaking the pictures:** `npm run homepage:shots -- hero-desktop hero-phone shops landmark` takes four; the question and the boat are cut from
+  `npm run film` (command in `scripts/landing/homepage-shots.ts`), and `npm run homepage:share` then makes the two cards for shared links.
+- The hero needs `fpsEye=2.6`: at normal eye height the hump of the bridge hides the canal.
+- The old moving pictures are off (`LOOPS` in `landing.html` is empty): they showed the old look. New ones come from `npm run teaser:loops`.
+
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's
@@ -321,6 +331,17 @@ Three open lines of the board, and a fault met on random ride 6 (`ride:random --
   657 ways from OpenStreetMap: 27 are private or for customers only. The Hortus (1.1 km of paths behind its ticket desk) and customers-only grounds at the
   Kruislaan are gone, one link lost 6 paths, 90 links are left.
 
+## Film a ride frame by frame (2026-12-22)
+
+- **`npm run film -- <shot>`** (`scripts/film/`) records video of the game on a machine without a graphics card. The page's clock
+  (`requestAnimationFrame`, `performance.now`, `Date`, CSS animations) only moves when the next frame is asked for, so a frame that takes three
+  seconds to draw still shows 1/30 s of riding. The October teaser was a live capture and dropped frames. Shots are named in `shots.ts`; the
+  rider steers with the game's own physics and answers questions with real key presses. A 1440x900 frame costs 2.5 to 4 s after 2 to 5 min of loading.
+- Boat shots take their path from the game's own route (`ride`), not from typed coordinates: a hand-typed line put the boat on the quay.
+- **Two teasers from the same shots**, both without music: `npm run teaser:edit -- h --no-music` keeps October's 1990s CD-ROM look and now cuts from the
+  filmed shots instead of live captures; `npm run teaser:ride` is "the same corner, twice", with words, street signs and synthesised street sounds.
+  David asked for both (2026-12-22).
+- A shot without cards still gets asked for the street name. The rider answers at once; before, the bike stood still behind the blue question line.
 ## Upstairs windows above shops are back (2026-12-22)
 
 "No half windows beside shopfronts" (this morning, `partyWallStoreys.ts` cutColumns) draws a house window plain where a shopfront ends in the middle of it.

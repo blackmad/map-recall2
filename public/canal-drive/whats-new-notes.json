@@ -2,6 +2,23 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "A new homepage",
+      "text": "The homepage now shows the city from the saddle, with a canal to guess before you start. New pictures and plainer text follow, and shared links show the new look too.",
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-new-homepage-before.jpg",
+          "alt": "The old homepage: the title beside a picture of the Westerkerk seen from above",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-new-homepage-after.jpg",
+          "alt": "The new homepage: the Reguliersgracht from the handlebars, with the question Which canal is this?",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
