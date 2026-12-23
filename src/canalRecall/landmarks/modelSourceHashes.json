@@ -1,5 +1,5 @@
 {
-  "toolchain": "2a288b4b9008f740aa85f71e941c811945b34c5c5b6bc3fbdb1c3b97a06540a7",
+  "toolchain": "9a598fee12af09c7f7baaef546381fbcbe73a96b124d52c64c6ebd9db61676eb",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -473,6 +473,7 @@
     "keizersgracht-529-537": "3fff2842f68ae6b7cd6f503aa989b6047fb4fd37498e15ab2db6c8ae58f60474",
     "keizersgracht-557-565": "9dac07c1e5ec6f1963d78dedd76615d6ba35112a8ea26f9097c7c5c98540c0c1",
     "keizersgracht-574-590": "cfeb0d78cda739fce4a9528885d016614e2cde9ae0872576314a0807f5b0f944",
+    "keizersgracht-596": "02aa6937369fb0378055e07c66114c6b4993256d2891f28cb66ef31c1a6d04ce",
     "keizersgracht-598-602": "58cac17f96795eea8accba86942a079aec005544f3b3fb1f5b4097eff256ce60",
     "keizersgracht-640-646": "2c81838608c36d0b57a96671584d857b31475bd08d703d516ad2d59fa7ec8d97",
     "keizersgrachtkerk": "3a0d0bee38045766edb4936053083600e907ef7191bb0160483c780d486ebaa0",
@@ -766,6 +767,7 @@
     "prinsengracht-218-224": "8a8984cdcb0e50288e019cc14cc6440b029ae5ba72bbc9ae22cd37a9eea686b1",
     "prinsengracht-230-246": "cabcaba355cf703ad21facc2f9d319977bace34e8013a709b976c18095fbf572",
     "prinsengracht-241": "a6c618700aaa3297b71df45ca7a344629a485915430d0d82861678ad5aebc230",
+    "prinsengracht-255-261": "d427234253e4367fce09b939146ab55ec7eaba0cb9f128c9d0bb5c596fbf79c9",
     "prinsengracht-278-280": "693d4f5c6e62672c7272c61590dfdb0458d58469acb006fcb8aeae830bd1ea69",
     "prinsengracht-285-287": "3425c13e1dfeeac7dec5b2b1c45996a51b9aef640a8b954aac2dc71406093436",
     "prinsengracht-289-293": "cb25cda7d7b0a98b1e333a6ec18b30a7bde40ced0f6c1e2759092c0416095f05",
