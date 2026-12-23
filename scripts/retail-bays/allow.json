@@ -1069,6 +1069,16 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "nobelweg-27": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Nobelweg 27 (2026-12-23): the entrance and the measured clear windows of Lidl are open and draw as one live shop; the dark panels and the fruit print stay the building's own."
+    },
+    "soerabajastraat-4": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Soerabajastraat 4 (2026-12-23): the measured clear windows and the entrance of Lidl are open and draw as one live shop; the windows with film or a fruit print stay the building's own."
+    },
     "draaierweg-9": {
       "mode": "open",
       "kind": "mixed-block",

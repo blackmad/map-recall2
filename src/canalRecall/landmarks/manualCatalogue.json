@@ -304189,5 +304189,421 @@
         ]
       ]
     }
+  },
+  {
+    "id": "soerabajastraat-4",
+    "name": "Lidl, Soerabajastraat 4",
+    "modelUrl": "./models/soerabajastraat-4.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012108575"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.94042211,
+        52.36120854
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 60.5,
+      "widthMetres": 56.5
+    },
+    "surveyed": {
+      "anchor": [
+        4.94042211,
+        52.36120854
+      ],
+      "northOffsetDegrees": -0.354,
+      "source": "Vertex average of the BAG 0363100012108575 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.45 m NAP (scripts/landmarks/soerabajastraat-4-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Fronts measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/soerabajastraat-4-inventory.json. North offset -0.35: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 15.6,
+    "bagYear": 1984,
+    "materialOverrides": {
+      "brick": "#7b6d60",
+      "ochre": "#a08d72",
+      "stone": "#dfe3e0",
+      "slate": "#40484d",
+      "copper": "#262b2f",
+      "blue": "#1f3f7c",
+      "greyBrick": "#a5a59f",
+      "bronze": "#4d5560",
+      "pink": "#e4e7e5",
+      "concrete": "#85888a",
+      "glass": "#5d6f7a",
+      "frame": "#dfe3e1"
+    },
+    "attribution": {
+      "title": "Lidl, Soerabajastraat 4 (1984)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012108575",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): a dark steel shop floor under a white concrete gallery and four floors of grey-brown brick with splayed bay windows; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.93998377,
+            52.36149899
+          ],
+          [
+            4.94000076,
+            52.36145316
+          ],
+          [
+            4.9401434,
+            52.36106812
+          ],
+          [
+            4.94019419,
+            52.36104904
+          ],
+          [
+            4.94032455,
+            52.36106758
+          ],
+          [
+            4.94036144,
+            52.36107283
+          ],
+          [
+            4.94035196,
+            52.36109777
+          ],
+          [
+            4.94038327,
+            52.36110222
+          ],
+          [
+            4.94038431,
+            52.36109941
+          ],
+          [
+            4.94041122,
+            52.36110315
+          ],
+          [
+            4.940405,
+            52.36111939
+          ],
+          [
+            4.94041328,
+            52.3611205
+          ],
+          [
+            4.94042941,
+            52.36112271
+          ],
+          [
+            4.94045362,
+            52.36112607
+          ],
+          [
+            4.94049297,
+            52.36113152
+          ],
+          [
+            4.94054235,
+            52.36113837
+          ],
+          [
+            4.94054559,
+            52.36113882
+          ],
+          [
+            4.94055158,
+            52.3611226
+          ],
+          [
+            4.94057411,
+            52.36112573
+          ],
+          [
+            4.94057387,
+            52.36112642
+          ],
+          [
+            4.94081633,
+            52.36116042
+          ],
+          [
+            4.94081255,
+            52.36117059
+          ],
+          [
+            4.94079952,
+            52.36120567
+          ],
+          [
+            4.94065517,
+            52.3615944
+          ],
+          [
+            4.94036119,
+            52.3615552
+          ],
+          [
+            4.94036319,
+            52.36154959
+          ],
+          [
+            4.94006848,
+            52.36151029
+          ],
+          [
+            4.93998377,
+            52.36149899
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "nobelweg-27",
+    "name": "Lidl, Nobelweg 27",
+    "modelUrl": "./models/nobelweg-27.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012075250"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.92461979,
+        52.35063163
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 69,
+      "widthMetres": 69
+    },
+    "surveyed": {
+      "anchor": [
+        4.92461979,
+        52.35063163
+      ],
+      "northOffsetDegrees": -0.366,
+      "source": "Vertex average of the BAG 0363100012075250 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 3.7 m below NAP (scripts/landmarks/nobelweg-27-footprints.json, written by sarphati-plaza-prepare.ts; pavement from AHN DTM). Roof heights from 3DBAG LoD2.2 (CC BY 4.0). Fronts measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/nobelweg-27-inventory.json. North offset -0.37: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 10.3,
+    "bagYear": 1961,
+    "materialOverrides": {
+      "brick": "#a8905f",
+      "ochre": "#7a5146",
+      "greyBrick": "#4b4341",
+      "stone": "#dfe3e0",
+      "sandstone": "#bcc0bd",
+      "slate": "#40484d",
+      "copper": "#262b2f",
+      "bronze": "#a9b3b4",
+      "blue": "#1f3f7c",
+      "pink": "#8f989b",
+      "red": "#7d443c",
+      "concrete": "#85888a",
+      "glass": "#5d6f7a",
+      "frame": "#dfe3e1"
+    },
+    "attribution": {
+      "title": "Lidl, Nobelweg 27 (1961)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012075250",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): a long low shop of red-brown brick, two floors of yellow brick homes with balconies and open galleries, a dark brick stair at each end; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.92499694,
+            52.35036086
+          ],
+          [
+            4.92505972,
+            52.35039907
+          ],
+          [
+            4.92508841,
+            52.35038132
+          ],
+          [
+            4.92508762,
+            52.35038084
+          ],
+          [
+            4.92509093,
+            52.35037868
+          ],
+          [
+            4.92511909,
+            52.35039591
+          ],
+          [
+            4.92513461,
+            52.35038636
+          ],
+          [
+            4.92517288,
+            52.35040962
+          ],
+          [
+            4.92517652,
+            52.35041183
+          ],
+          [
+            4.92428111,
+            52.35096642
+          ],
+          [
+            4.92427747,
+            52.35096421
+          ],
+          [
+            4.92423905,
+            52.35094099
+          ],
+          [
+            4.92425462,
+            52.35093133
+          ],
+          [
+            4.92422621,
+            52.35091434
+          ],
+          [
+            4.9242297,
+            52.35091221
+          ],
+          [
+            4.92423031,
+            52.35091258
+          ],
+          [
+            4.92425053,
+            52.35090004
+          ],
+          [
+            4.92423348,
+            52.35088973
+          ],
+          [
+            4.92424069,
+            52.35088523
+          ],
+          [
+            4.9241951,
+            52.35085769
+          ],
+          [
+            4.92419057,
+            52.35085494
+          ],
+          [
+            4.92420212,
+            52.35084779
+          ],
+          [
+            4.92422481,
+            52.35083373
+          ],
+          [
+            4.9243011,
+            52.35078646
+          ],
+          [
+            4.92432378,
+            52.3507724
+          ],
+          [
+            4.92439028,
+            52.3507312
+          ],
+          [
+            4.92441297,
+            52.35071714
+          ],
+          [
+            4.92447843,
+            52.35067657
+          ],
+          [
+            4.92450111,
+            52.35066252
+          ],
+          [
+            4.92456709,
+            52.35062163
+          ],
+          [
+            4.92458976,
+            52.35060757
+          ],
+          [
+            4.92465576,
+            52.35056669
+          ],
+          [
+            4.92467844,
+            52.35055263
+          ],
+          [
+            4.92473514,
+            52.35051749
+          ],
+          [
+            4.92473563,
+            52.35051779
+          ],
+          [
+            4.92473645,
+            52.35051728
+          ],
+          [
+            4.92475645,
+            52.35050489
+          ],
+          [
+            4.92475823,
+            52.35050379
+          ],
+          [
+            4.92475773,
+            52.35050349
+          ],
+          [
+            4.92476608,
+            52.35049833
+          ],
+          [
+            4.92483206,
+            52.35045744
+          ],
+          [
+            4.92485473,
+            52.35044338
+          ],
+          [
+            4.92492073,
+            52.3504025
+          ],
+          [
+            4.92494341,
+            52.35038844
+          ],
+          [
+            4.92499237,
+            52.3503581
+          ],
+          [
+            4.92499694,
+            52.35036086
+          ]
+        ]
+      ]
+    }
   }
 ]

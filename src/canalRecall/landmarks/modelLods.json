@@ -12534,5 +12534,33 @@
    "triangles": 155,
    "cap": 400
   }
+ },
+ "soerabajastraat-4": {
+  "sourceHash": "8eccefbaf8451e45",
+  "buildVersion": 3,
+  "bytes": 152276,
+  "triangles": 9555,
+  "far": true,
+  "lod2": {
+   "sourceHash": "8eccefbaf8451e45",
+   "buildVersion": 6,
+   "bytes": 13356,
+   "triangles": 391,
+   "cap": 400
+  }
+ },
+ "nobelweg-27": {
+  "sourceHash": "b9965e2656a4a4ae",
+  "buildVersion": 3,
+  "bytes": 103140,
+  "triangles": 5090,
+  "far": true,
+  "lod2": {
+   "sourceHash": "b9965e2656a4a4ae",
+   "buildVersion": 6,
+   "bytes": 13824,
+   "triangles": 384,
+   "cap": 400
+  }
  }
 }

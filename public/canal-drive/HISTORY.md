@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Two Lidl blocks: Soerabajastraat 4 and Nobelweg 27 (2026-12-23)
+
+- **Soerabajastraat 4** (0363100012108575, 1984, `soerabajastraat-4-builder.ts`): `sweep()` carries a closed section along a path with mitred corners, so
+  the white gallery turns the street corners in a curve; `stretch()` cuts its parapet at the gaps. The gallery stands 1.45 m before the BAG outline,
+  measured from two rows of panoramas at 7.7 and 14 m.
+- **Nobelweg 27** (0363100012075250, 1961, `nobelweg-27-builder.ts`): one drawing (`end()`) for both glazed stairs, mirrored. A glass porch that fills its
+  wall fails the openings gate, so it is two windows with a brick pier between them.
+- `lidl-signs.ts` holds the mark and the prints of fruit for both. A logo's `ink` in `chain-logo-outlines.ts` now also gets the place in the picture,
+  because the blue letters and the blue board are one colour.
+- Inferred: windows behind the plane trees on the Insulindeweg, the court of the Soerabajastraat, the place of doors on the galleries of the Nobelweg.
+
 ## Three big boxes: JYSK and Sanidirect, and two Praxis stores (2026-12-23)
 
 - **Van Bleiswijkstraat 10** (0363100012110408, `van-bleiswijkstraat-10-builder.ts`): JYSK took the shop over from Leen Bakker after the last street

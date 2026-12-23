@@ -2872,13 +2872,13 @@
       "dateSource": "asset-update"
     },
     "draaierweg-9.lod1": {
-      "updatedAt": "2026-12-23T03:01:44.318Z",
-      "version": "e5d4952eec2c9ad8",
+      "updatedAt": "2026-12-23T03:09:39.866Z",
+      "version": "bb4409a2830d0111",
       "dateSource": "asset-update"
     },
     "draaierweg-9.lod2": {
-      "updatedAt": "2026-12-23T03:01:50.578Z",
-      "version": "d0e9361801d0259e",
+      "updatedAt": "2026-12-23T03:09:40.314Z",
+      "version": "0ab17c92ca887b15",
       "dateSource": "asset-update"
     },
     "driekoningenstraat-1-17": {
@@ -9106,6 +9106,11 @@
       "version": "bac1f647780546fa",
       "dateSource": "asset-update"
     },
+    "nobelweg-27": {
+      "updatedAt": "2026-12-23T03:41:11.518Z",
+      "version": "b9965e2656a4a4ae",
+      "dateSource": "asset-update"
+    },
     "noma-house": {
       "updatedAt": "2026-12-06T11:10:46.071Z",
       "version": "bc668f1b7b2a46ee",
@@ -11714,6 +11719,21 @@
     "social-history.lod2": {
       "updatedAt": "2026-11-07T14:08:58.188Z",
       "version": "65f2edc4ba536fd6",
+      "dateSource": "asset-update"
+    },
+    "soerabajastraat-4": {
+      "updatedAt": "2026-12-23T03:40:58.990Z",
+      "version": "8eccefbaf8451e45",
+      "dateSource": "asset-update"
+    },
+    "soerabajastraat-4.lod1": {
+      "updatedAt": "2026-12-23T03:28:30.934Z",
+      "version": "dfd05b18e2b8b318",
+      "dateSource": "asset-update"
+    },
+    "soerabajastraat-4.lod2": {
+      "updatedAt": "2026-12-23T03:28:31.850Z",
+      "version": "0d3fb668eba124db",
       "dateSource": "asset-update"
     },
     "sofitel-the-grand-1926": {

@@ -3,6 +3,65 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Two Lidl buildings",
+      "text": "Two Lidl stores and the homes above them now have their real buildings. The one on the Molukkenstraat has a white gallery that curves round every corner and prints of fruit on its windows. The one on the Nobelweg is a long block of yellow brick with a balcony for every home.",
+      "where": [
+        4.940665,
+        52.361568
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-soerabaja-corner-before.jpg",
+          "alt": "A red brick block with white balconies",
+          "caption": "Corner of the Molukkenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-soerabaja-corner-after.jpg",
+          "alt": "Grey-brown brick with bay windows over a curved white gallery",
+          "caption": "Corner of the Molukkenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-soerabaja-entrance-before.jpg",
+          "alt": "A blue shopfront in a red brick block",
+          "caption": "The entrance on the Soerabajastraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-soerabaja-entrance-after.jpg",
+          "alt": "Lidl signs on the white gallery and a print of fruit beside the door",
+          "caption": "The entrance on the Soerabajastraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-nobelweg-street-before.jpg",
+          "alt": "A plain brown brick block",
+          "caption": "Nobelweg — Before",
+          "guard": {
+            "target": [
+              0.14,
+              0.18,
+              0.7,
+              0.34
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-nobelweg-street-after.jpg",
+          "alt": "Yellow brick with balconies over a long low shop",
+          "caption": "Nobelweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-nobelweg-end-before.jpg",
+          "alt": "A brown brick wall with house doors",
+          "caption": "The end by the entrance — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-nobelweg-end-after.jpg",
+          "alt": "A dark brick stair tower, a glass porch and the Lidl sign",
+          "caption": "The end by the entrance — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "JYSK and Sanidirect under the car park",
       "text": "The big shop corner on the Haarlemmerweg near the Westergasfabriek has its real building: two shops in brick, four parking decks behind striped glass, round concrete towers and the car park entrance beside them. JYSK took over from Leen Bakker, so its signs hang where the old ones hung.",
       "where": [

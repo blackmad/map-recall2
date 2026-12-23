@@ -18,7 +18,7 @@ export type LogoOutline = {aspect: number; shapes: LogoShape[]};
 
 const DIR = 'data/retail-ground/chain-logos', OUT = path.resolve(import.meta.dirname, 'chain-logo-outlines.json');
 /** `ink`: which pixels belong to the sign. Decathlon's drawing carries coloured bars the shop signs do not have. */
-const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number) => boolean}> = {
+const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number, x: number, y: number) => boolean}> = {
   decathlon: {file: 'decathlon.png', ink: (r, g, b) => Math.max(r, g, b) < 90},
   mediamarkt: {file: 'mediamarkt.png', ink: () => true},
   'dirk-wordmark': {file: 'dirk-wordmark.png', ink: () => true},
@@ -26,6 +26,7 @@ const LOGOS: Record<string, {file: string; ink: (r: number, g: number, b: number
   kfc: {file: 'kfc.png', ink: () => true},
   jumbo: {file: 'jumbo-wordmark.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
   praxis: {file: 'praxis.png', ink: (r, g) => r > 200 && g > 120}, 'praxis-roof': {file: 'praxis.png', ink: (r, g) => r > 150 && g < 90},
+  lidl: {file: 'lidl.png', ink: (r, g, b, x, y) => r < 60 && x > 0.1 && x < 0.9 && y > 0.4 && y < 0.6}, 'lidl-red': {file: 'lidl.png', ink: (r, g) => r > 180 && g < 90},
   jysk: {file: 'jysk.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
   kruidvat: {file: 'kruidvat.png', ink: (r, g, b) => Math.min(r, g, b) > 150},
   ekoplaza: {file: 'ekoplaza.png', ink: (r, g, b) => g < 80 && b > 90}, 'ekoplaza-leaf': {file: 'ekoplaza.png', ink: (r, g) => g > r},
@@ -82,7 +83,7 @@ async function outline(key: string): Promise<LogoOutline> {
   const entry = WORDS[key], word = typeof entry === 'string' ? entry : entry?.text, font = (typeof entry === 'object' && entry.font) || 'Inter', weight = typeof entry === 'object' ? 700 : 600, stacked = typeof entry === 'object' && entry.stacked, ink = word ? () => true : LOGOS[key].ink;
   const {data, info} = await sharp(word ? Buffer.from(wordSvg(word, font, weight, !!stacked, typeof entry === 'object' && !!entry.italic)) : path.join(DIR, LOGOS[key].file)).ensureAlpha().raw().toBuffer({resolveWithObject: true});
   const {width: w, height: h} = info;
-  const on = (x: number, y: number) => { if (x < 0 || y < 0 || x >= w || y >= h) return false; const i = (y * w + x) * 4; return data[i + 3] > 127 && ink(data[i], data[i + 1], data[i + 2]); };
+  const on = (x: number, y: number) => { if (x < 0 || y < 0 || x >= w || y >= h) return false; const i = (y * w + x) * 4; return data[i + 3] > 127 && ink(data[i], data[i + 1], data[i + 2], x / w, y / h); };
   const rings = traceRings(on, w, h).filter(r => Math.abs(area(r)) > 40).map(r => {
     // start at the point furthest from the first, so the simplification never flattens a corner at the seam
     let far = 0; r.forEach((p, i) => { if (Math.hypot(p[0] - r[0][0], p[1] - r[0][1]) > Math.hypot(r[far][0] - r[0][0], r[far][1] - r[0][1])) far = i; });

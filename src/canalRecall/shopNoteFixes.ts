@@ -70,6 +70,21 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
       { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
     ] },
+  { note: 'big-stores-20261223n', place: 'Nobelweg 27', pand: P('012075250'), why: 'Lidl is lettered on the panoramas of 2024-10-02 and 2025-06-20 and still listed at Nobelweg 27 (openingstijden.nl, December 2026)',
+    row: { template: 'supermarket', word: '@lidl', at: [4.924244, 52.350827] },
+    layout: [
+      { template: 'supermarket', word: '@lidl', s: [4.924201, 52.350854, 4.924464, 52.350689] },
+      { template: 'supermarket', word: '@lidl', s: [4.92464, 52.350579, 4.924712, 52.350534] },
+    ] },
+  { note: 'big-stores-20261223m', place: 'Soerabajastraat 4', pand: P('012108575'), why: 'Lidl is lettered on the panoramas of 2025-09-26 and still listed at Soerabajastraat 4 (openingstijden.nl, December 2026)',
+    row: { template: 'supermarket', word: '@lidl', at: [4.940665, 52.361568] },
+    layout: [
+      { template: 'supermarket', word: '@lidl', s: [4.940743, 52.361357, 4.940658, 52.361588] },
+      { template: 'supermarket', word: '@lidl', s: [4.940602, 52.361587, 4.940363, 52.361555] },
+      { template: 'supermarket', word: '@lidl', s: [4.940342, 52.361547, 4.940274, 52.361538] },
+      { template: 'supermarket', word: '@lidl', s: [4.940038, 52.361506, 4.939995, 52.361468] },
+      { template: 'supermarket', word: '@lidl', s: [4.940002, 52.361449, 4.940055, 52.361307] },
+    ] },
   { note: 'big-stores-20261223l', place: 'Draaierweg 9', pand: P('012124847'), why: 'Praxis Amsterdam Noord is listed at Draaierweg 9 (praxis.nl, December 2026) and lettered on the panoramas of 2025-09-15 and 16',
     row: { template: 'hardware', word: '@praxis', at: [4.9034, 52.400394] },
     layout: [{ template: 'hardware', word: '@praxis', s: [4.903357, 52.400353, 4.903443, 52.400436] }] },
