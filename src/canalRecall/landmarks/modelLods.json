@@ -13406,5 +13406,18 @@
    "triangles": 318,
    "cap": 320
   }
+ },
+ "herengracht-304-318": {
+  "sourceHash": "c52ca4fa6dcdb67d",
+  "buildVersion": 2,
+  "bytes": 99140,
+  "triangles": 4162,
+  "lod2": {
+   "sourceHash": "c52ca4fa6dcdb67d",
+   "buildVersion": 6,
+   "bytes": 12648,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }
