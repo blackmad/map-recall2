@@ -78714,12 +78714,12 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012105724",
       "name": "Hoofdweg 458-576 / Elckerlijcstraat / Erasmusgracht, Bos en Lommer: 2008 courtyard block in dark red-brown brick with narrow French windows on dark vertical strips, staggered projecting glass-box loggias on alternate storeys, a crown frieze of white fins and a ground storey of shops on the Hoofdweg (kit batch 2005+, lane kit-batch-2005-20261121)",
-      "hash": "a55099ca494fad810bf5a4b3c15df68eee3428dd86f8071008d4d465256c4106",
-      "sha256": "a55099ca494fad810bf5a4b3c15df68eee3428dd86f8071008d4d465256c4106",
-      "meshHash": "02be37b685d95a38",
-      "bytes": 703924,
-      "triangles": 33390,
-      "materials": 18,
+      "hash": "ecb36539ebd6e4d0a684c8a931405d1c274e72584bf9afc41d028393d13896bf",
+      "sha256": "ecb36539ebd6e4d0a684c8a931405d1c274e72584bf9afc41d028393d13896bf",
+      "meshHash": "1bdb008d5fcdd6e3",
+      "bytes": 739744,
+      "triangles": 34676,
+      "materials": 23,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -78813,7 +78813,7 @@
           "brick-bay-grid 5st 46b",
           "brick-bay-grid 7st 5b",
           "brick-bay-grid 1st 7b",
-          "brick-bay-grid 5st 4b",
+          "brick-bay-grid 5st 14b",
           "brick-bay-grid 7st 24b"
         ]
       },
@@ -78824,14 +78824,15 @@
         "walls[2] not confirmed by the photo (FAIL (glazing storey band off by 0.39 mean 0.57 vs photo 0.36)); inferred: blind2 new preferred 2/2, Erasmusgracht S end of the W wing read by hand from w04-162 2020-05-11 - a brick frame round a pale-panelled glazed grid of four axes with fins top left and a ground ribbon window - crop is 33 degrees oblique so the judge's columns and glazing bands are unreliable",
         "walls[3] not confirmed by the photo (FAIL (wall hue -21 deg; glazing  mean 0.13 vs photo 0.01)); inferred: blind2 new preferred 2/2, low link on Erasmusgracht read by hand from w04-162 2020-05-11 - brick storey with a ribbon window - the car-park opening and the oblique crop leave the judge nothing to match",
         "walls[4] not confirmed by the photo (FAIL (wall family paint vs photo brick; glazing storey band off by 0.42 mean 0.62 vs photo 0.33; window shape square vs photo tall; columns 4 vs photo 9)); inferred: blind2 new preferred 2/2, S end of the E wing read by hand from w05-162L 2019-12-10 - pale-panelled glazed grid of four axes with the brick return beside it - the judge classes the pale panels as a painted wall and counts each two-part window twice",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate."
+        "windows run round bent corners, compared with street photos 2026-12-22",
+        "Group 2: panel 0 surface 1 (Erasmusgracht S end of the W wing, 11.5 m) from w04-162 2020-05-11: brick frame round a pale-panelled glazed grid of four axes, fins at the top left, a ribbon window at the ground. Group 3: surface 25 (the 4.4 m link) from w04-162: brick with a ribbon window and the car-park entrance. Group 4: panel 28 (S end of the E wing, 11.7 m), reworked 2026-12-22 for feedback 6fac7be6 from panorama 2025_10_02_06_52_49_00106 (headings 330 and 20): grey-green panels with storey-high windows behind low glass, one narrow and two wide axes over the west 8.35 m, then a blank brick end of 3.3 m. The photo's three dark rails per window are not drawn. The N end (panel 30) has no crop and the courtyard (pale panel fronts seen obliquely in w04-162) takes otherWalls window-grid."
       ],
       "reviewState": "large-recipe-likeness-inferred",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012105724",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:48:35.139Z"
+      "updatedAt": "2026-12-23T02:18:11.672Z"
     },
     {
       "id": "ordinary-0363100012111255",

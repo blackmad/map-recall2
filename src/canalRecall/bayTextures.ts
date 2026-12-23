@@ -7,6 +7,7 @@
  * (#405, photo look only). Browser only.
  */
 import { shopPassOn } from './shopProps/flags.js';
+import { ERA_SHAPE, SHUTTERED_OCCUPANCY } from './look/eraWindows.js';
 import { paintedShuttersClear, shutterDoorClearOn } from './shutterDoorClear.js';
 import { hashSeed } from './wallBays.js';
 import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
@@ -421,9 +422,15 @@ export function bayDoorWindowGeometry(v: BayVariant, look: Look = 'photo') {
   if(v.groundAssembly) { const row=canalGroundGeometry(v); return {axis:row.axes[0],width:BAY_PX*row.width,y:GROUND_PX*(1-row.head),height:GROUND_PX*(row.head-row.sill)}; }
   if(v.entranceAssembly === 'raised-plain')return {axis:.335,width:BAY_PX*.205,y:78,height:166};
   if(v.entranceAssembly === 'raised-pilaster')return {axis:.68,width:BAY_PX*.205,y:78,height:166};
+  // The balcony door stands on the middle axis: the window keeps the side axis the storeys above have (layoutWindows).
+  if(v.facadeAssembly === 'stacked-open-balcony')return {axis:.83,width:BAY_PX*.145,y:88,height:166};
   if (quiet || v.head) return { axis: .66, width: v.family === 'punched' ? 160 : 170, y: 88, height: 166 };
-  const g = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
-  return { axis: .64, ...g };
+  // The door takes the place of the cell's other windows: the one beside it is as wide as each of them, not all together.
+  // A door cell paints no shutters, so there the shuttered design's window has the width of every other one.
+  const share = v.shutters && v.openingOccupancy === SHUTTERED_OCCUPANCY ? ERA_SHAPE.canal.occupancy : v.openingOccupancy;
+  const g = bayWindowGeometry({ ...v, windows: 1, ...(share === undefined ? {} : { openingOccupancy: share / v.windows }) }, 76, 150, look);
+  // A measured pair keeps its second axis, under the windows above; an unmeasured cell keeps the older off-centre window.
+  return { axis: v.openingOccupancy !== undefined && v.windows === 2 ? .75 : .64, ...g };
 }
 function quietDoorAt(p: Painter, v: BayVariant, groundY: number): void {
   const { ctx } = p, g = bayDoorGeometry(v), y = GROUND_PX - g.bottom - g.height;
