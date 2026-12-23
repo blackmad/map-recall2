@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Fifty-three modern buildings all over the city, the most ridden past first (2026-12-23)
+
+Count 19,272 → 19,325. The list is now ordered by how often riders pass a building that has no evidence yet, wherever it stands, so these run from the Westerdok to Betondorp. The new builders
+are `amsteldijk-stirumstraat-`, `bolstraat-bernhardplein-`, `dapper-huygens-`, `hogesluis-offices-`, `mosplein-ndsm-`, `noord-irenestraat-`, `panamalaan-roomtuintjes-`, `vijzelgracht-herengracht-205-`, `westerdok-ruijterkade-`
+and `wibautstraat-singel-builder.ts`; ten more models sit in builders of the entries below.
+
+- **Two designs were used twice:** the Ferdinand Bolstraat corners of 1993 (numbers 146 and 131) are one description of bays, `bolLights`/`bolTrim`, and all of them share `streetLine()` and the plain front kit. Every model has its own far version.
+- **A street below the model's zero** (Wibautstraat 31, Prins Bernhardplein) is built with `sunk()` down to that pavement, with `belowGroundMetres` and its reason in the spec.
+- **A model over a building that the game also draws as a tower** needs `tower:<pand>` in `suppressOsmIds`, or both show (Bosrankstraat).
+- **Guessed:** courts and rear walls, and what trees or scaffolding hid; each builder's header says which. **Not live:** shops are plain glass.
+
 ## Sint Antoniesbreestraat, Weesperstraat, Plantage and the hotel on the Nieuwezijds: seventeen modern blocks (2026-12-23)
 
 Count 19,255 → 19,272. Six blocks on the Sint Antoniesbreestraat (`antoniesbreestraat-builder.ts`, `-blokken-`), four round the Weesperplein (`weesperstraat-blokken-`), five in the Plantage, on the Haarlemmerplein, the Herengracht and

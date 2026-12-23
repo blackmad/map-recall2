@@ -1,0 +1,194 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-bosrankstraat",
+ "pand": "0363100012243788",
+ "brief": "scripts/landmarks/modern-bosrankstraat-brief.md",
+ "signature": [
+  "jumping-windows",
+  "end-balconies",
+  "low-block"
+ ],
+ "walls": [
+  {
+   "tag": "w01-123",
+   "bearing": 123,
+   "lengthM": 64.8,
+   "centre": [
+    4.9061115,
+    52.3970845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-303",
+   "bearing": 303,
+   "lengthM": 64.8,
+   "centre": [
+    4.905747,
+    52.3972245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_08-06-38_00490",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "jumping-windows",
+     "kind": "other",
+     "where": "narrow and wide windows that jump from floor to floor",
+     "approxSizeM": [
+      29.3,
+      24
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-06-38_00490",
+     "how": "openings"
+    },
+    {
+     "id": "end-balconies",
+     "kind": "other",
+     "where": "deep balconies on both short ends",
+     "approxSizeM": [
+      14.9,
+      22
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-06-38_00490",
+     "how": "closed bodies"
+    },
+    {
+     "id": "low-block",
+     "kind": "other",
+     "where": "low block of houses round a raised court",
+     "approxSizeM": [
+      50,
+      9.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-06-38_00490",
+     "how": "tier()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-32",
+   "bearing": 32,
+   "lengthM": 32.7,
+   "centre": [
+    4.9062985,
+    52.397514
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-53-44_00080",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-32",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      32.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-06-38_00490",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-213",
+   "bearing": 213,
+   "lengthM": 29.3,
+   "centre": [
+    4.905676,
+    52.396908
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-53-44_00053",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-213",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      29.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-06-38_00490",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-123",
+   "bearing": 123,
+   "lengthM": 14.9,
+   "centre": [
+    4.9064435,
+    52.3973795
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-53-44_00087",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-123",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-06-38_00490",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-303",
+   "bearing": 303,
+   "lengthM": 14.8,
+   "centre": [
+    4.906037,
+    52.3975355
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_08-06-38_00482",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-303",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-06-38_00490",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "modern-middenlaan-4",
+ "name": "Oost and Centre: cream corner house of 1986 with balconies let into the walls and a round window",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1986,
+ "surveyedSource": "BAG pand 0363100012170502 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012170502 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#dcd8cc",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#cbc5b6"
+ },
+ "attribution": {
+  "title": "Oost and Centre: cream corner house of 1986 with balconies let into the walls and a round window",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

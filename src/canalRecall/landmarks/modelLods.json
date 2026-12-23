@@ -14370,5 +14370,675 @@
    "triangles": 800,
    "cap": 800
   }
+ },
+ "modern-waterlooplein": {
+  "sourceHash": "53b4e059ba21055f",
+  "buildVersion": 2,
+  "bytes": 61232,
+  "triangles": 3574,
+  "lod2": {
+   "sourceHash": "53b4e059ba21055f",
+   "buildVersion": 6,
+   "bytes": 15640,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "modern-hoogte-kadijk": {
+  "sourceHash": "8129e776bc885899",
+  "buildVersion": 2,
+  "bytes": 50096,
+  "triangles": 2711,
+  "lod2": {
+   "sourceHash": "8129e776bc885899",
+   "buildVersion": 6,
+   "bytes": 16140,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "modern-weesperstraat-105": {
+  "sourceHash": "6121686fa3b90321",
+  "buildVersion": 2,
+  "bytes": 52076,
+  "triangles": 2790,
+  "lod2": {
+   "sourceHash": "6121686fa3b90321",
+   "buildVersion": 6,
+   "bytes": 15480,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "modern-kadijksplein": {
+  "sourceHash": "1e782dea334499b3",
+  "buildVersion": 2,
+  "bytes": 63552,
+  "triangles": 3807,
+  "lod2": {
+   "sourceHash": "1e782dea334499b3",
+   "buildVersion": 6,
+   "bytes": 16624,
+   "triangles": 697,
+   "cap": 700
+  }
+ },
+ "modern-westerpark": {
+  "sourceHash": "e761e3d27f68af30",
+  "buildVersion": 2,
+  "bytes": 70732,
+  "triangles": 4602,
+  "lod2": {
+   "sourceHash": "e761e3d27f68af30",
+   "buildVersion": 6,
+   "bytes": 16928,
+   "triangles": 799,
+   "cap": 800
+  }
+ },
+ "modern-kadijk-1990": {
+  "lod2": {
+   "sourceHash": "fadee3c611f63db3",
+   "buildVersion": 6,
+   "bytes": 12544,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "modern-dapper-1997": {
+  "sourceHash": "c56060b283b8e0e1",
+  "buildVersion": 2,
+  "bytes": 53880,
+  "triangles": 2755,
+  "lod2": {
+   "sourceHash": "c56060b283b8e0e1",
+   "buildVersion": 6,
+   "bytes": 15104,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "fronts-martelaarsgracht": {
+  "sourceHash": "5260becab00f0218",
+  "buildVersion": 2,
+  "bytes": 43068,
+  "triangles": 2153,
+  "lod2": {
+   "sourceHash": "5260becab00f0218",
+   "buildVersion": 6,
+   "bytes": 15764,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "fronts-vijzelstraat": {
+  "sourceHash": "763804d12f2ea07e",
+  "buildVersion": 2,
+  "bytes": 37000,
+  "triangles": 1703,
+  "lod2": {
+   "sourceHash": "763804d12f2ea07e",
+   "buildVersion": 6,
+   "bytes": 16020,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "fronts-wijttenbachstraat": {
+  "sourceHash": "d60a90de3397020f",
+  "buildVersion": 2,
+  "bytes": 61600,
+  "triangles": 3513,
+  "lod2": {
+   "sourceHash": "d60a90de3397020f",
+   "buildVersion": 6,
+   "bytes": 18060,
+   "triangles": 791,
+   "cap": 800
+  }
+ },
+ "modern-panamalaan": {
+  "sourceHash": "97d60f9e90faf76d",
+  "buildVersion": 3,
+  "bytes": 134384,
+  "triangles": 9980,
+  "far": true,
+  "lod2": {
+   "sourceHash": "97d60f9e90faf76d",
+   "buildVersion": 6,
+   "bytes": 17060,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "modern-roomtuintjes": {
+  "sourceHash": "1f9604dd9ae062d8",
+  "buildVersion": 2,
+  "bytes": 64264,
+  "triangles": 4242,
+  "lod2": {
+   "sourceHash": "1f9604dd9ae062d8",
+   "buildVersion": 6,
+   "bytes": 16604,
+   "triangles": 800,
+   "cap": 800
+  }
+ },
+ "modern-wibautstraat-noord": {
+  "sourceHash": "6b02022d47169c95",
+  "buildVersion": 2,
+  "bytes": 86120,
+  "triangles": 5290,
+  "lod2": {
+   "sourceHash": "6b02022d47169c95",
+   "buildVersion": 6,
+   "bytes": 15956,
+   "triangles": 698,
+   "cap": 700
+  }
+ },
+ "modern-wibautstraat-198": {
+  "sourceHash": "111a550f93819280",
+  "buildVersion": 2,
+  "bytes": 91728,
+  "triangles": 6465,
+  "lod2": {
+   "sourceHash": "111a550f93819280",
+   "buildVersion": 6,
+   "bytes": 14748,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "modern-geuzenkade": {
+  "sourceHash": "1742bdbabe1a0dcc",
+  "buildVersion": 2,
+  "bytes": 58328,
+  "triangles": 3340,
+  "lod2": {
+   "sourceHash": "1742bdbabe1a0dcc",
+   "buildVersion": 6,
+   "bytes": 14600,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "modern-nassauplein": {
+  "sourceHash": "b3fd5dbbdfba526a",
+  "buildVersion": 2,
+  "bytes": 71864,
+  "triangles": 4224,
+  "lod2": {
+   "sourceHash": "b3fd5dbbdfba526a",
+   "buildVersion": 6,
+   "bytes": 16324,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "modern-haarlemmerplein-bank": {
+  "lod2": {
+   "sourceHash": "83b9610bbb27ef65",
+   "buildVersion": 6,
+   "bytes": 8948,
+   "triangles": 224,
+   "cap": 500
+  }
+ },
+ "modern-singel-munt": {
+  "sourceHash": "cee1356711045bcb",
+  "buildVersion": 2,
+  "bytes": 32780,
+  "triangles": 1589,
+  "lod2": {
+   "sourceHash": "cee1356711045bcb",
+   "buildVersion": 6,
+   "bytes": 16056,
+   "triangles": 615,
+   "cap": 700
+  }
+ },
+ "modern-amstel-344": {
+  "sourceHash": "1403f28ec5ff821e",
+  "buildVersion": 2,
+  "bytes": 56052,
+  "triangles": 3313,
+  "lod2": {
+   "sourceHash": "1403f28ec5ff821e",
+   "buildVersion": 6,
+   "bytes": 13068,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "modern-sarphatistraat-1": {
+  "sourceHash": "f56daa91902e88b2",
+  "buildVersion": 2,
+  "bytes": 52808,
+  "triangles": 2718,
+  "lod2": {
+   "sourceHash": "f56daa91902e88b2",
+   "buildVersion": 6,
+   "bytes": 12220,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "modern-bosrankstraat": {
+  "sourceHash": "74d959e21da67424",
+  "buildVersion": 2,
+  "bytes": 67492,
+  "triangles": 4610,
+  "lod2": {
+   "sourceHash": "74d959e21da67424",
+   "buildVersion": 6,
+   "bytes": 14708,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "modern-wittenburg-slager": {
+  "lod2": {
+   "sourceHash": "b47057e385c2cc6f",
+   "buildVersion": 6,
+   "bytes": 10088,
+   "triangles": 265,
+   "cap": 350
+  }
+ },
+ "modern-irenestraat": {
+  "sourceHash": "b2d4a47024892ca5",
+  "buildVersion": 2,
+  "bytes": 50244,
+  "triangles": 2387,
+  "lod2": {
+   "sourceHash": "b2d4a47024892ca5",
+   "buildVersion": 6,
+   "bytes": 16796,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "modern-mosplein": {
+  "sourceHash": "a1baeec657b02b71",
+  "buildVersion": 2,
+  "bytes": 36180,
+  "triangles": 1494,
+  "lod2": {
+   "sourceHash": "a1baeec657b02b71",
+   "buildVersion": 6,
+   "bytes": 14212,
+   "triangles": 544,
+   "cap": 600
+  }
+ },
+ "modern-vermeerstraat": {
+  "sourceHash": "912ea98a40074dfa",
+  "buildVersion": 2,
+  "bytes": 51232,
+  "triangles": 2910,
+  "lod2": {
+   "sourceHash": "912ea98a40074dfa",
+   "buildVersion": 6,
+   "bytes": 13060,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "modern-danzigerkade": {
+  "sourceHash": "d4b2fa3c2c31864e",
+  "buildVersion": 2,
+  "bytes": 63432,
+  "triangles": 4202,
+  "lod2": {
+   "sourceHash": "d4b2fa3c2c31864e",
+   "buildVersion": 6,
+   "bytes": 13172,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "modern-ndsm-smederij": {
+  "sourceHash": "bbde90fa0871a4d7",
+  "buildVersion": 2,
+  "bytes": 38424,
+  "triangles": 1712,
+  "lod2": {
+   "sourceHash": "bbde90fa0871a4d7",
+   "buildVersion": 6,
+   "bytes": 16500,
+   "triangles": 561,
+   "cap": 700
+  }
+ },
+ "modern-rode-kruisstraat": {
+  "sourceHash": "655d0a398222d3cb",
+  "buildVersion": 2,
+  "bytes": 41356,
+  "triangles": 2160,
+  "lod2": {
+   "sourceHash": "655d0a398222d3cb",
+   "buildVersion": 6,
+   "bytes": 17712,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "modern-papaverweg": {
+  "sourceHash": "ca3ef63e1eaaeda3",
+  "buildVersion": 2,
+  "bytes": 78164,
+  "triangles": 4760,
+  "lod2": {
+   "sourceHash": "ca3ef63e1eaaeda3",
+   "buildVersion": 6,
+   "bytes": 13500,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "modern-westerdok": {
+  "sourceHash": "93acf8bd70ef4b64",
+  "buildVersion": 2,
+  "bytes": 106448,
+  "triangles": 7728,
+  "lod2": {
+   "sourceHash": "93acf8bd70ef4b64",
+   "buildVersion": 6,
+   "bytes": 15456,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "modern-ruijterkade-6": {
+  "sourceHash": "941e09ba2f7e7f31",
+  "buildVersion": 2,
+  "bytes": 61916,
+  "triangles": 3293,
+  "lod2": {
+   "sourceHash": "941e09ba2f7e7f31",
+   "buildVersion": 6,
+   "bytes": 13580,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "modern-middenlaan-4": {
+  "sourceHash": "a8a3130c3e62187f",
+  "buildVersion": 2,
+  "bytes": 25432,
+  "triangles": 1264,
+  "lod2": {
+   "sourceHash": "a8a3130c3e62187f",
+   "buildVersion": 6,
+   "bytes": 12192,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "modern-witten-1973": {
+  "sourceHash": "4f766ffebb6d6de1",
+  "buildVersion": 2,
+  "bytes": 58620,
+  "triangles": 3395,
+  "lod2": {
+   "sourceHash": "4f766ffebb6d6de1",
+   "buildVersion": 6,
+   "bytes": 15668,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "modern-wibautstraat-87": {
+  "sourceHash": "2ee58fcfa5b06a76",
+  "buildVersion": 2,
+  "bytes": 49128,
+  "triangles": 2558,
+  "lod2": {
+   "sourceHash": "2ee58fcfa5b06a76",
+   "buildVersion": 6,
+   "bytes": 13428,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "modern-vijzelgracht-51": {
+  "sourceHash": "42a2c1169283116a",
+  "buildVersion": 2,
+  "bytes": 34344,
+  "triangles": 1614,
+  "lod2": {
+   "sourceHash": "42a2c1169283116a",
+   "buildVersion": 6,
+   "bytes": 13024,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "modern-wibautstraat-31": {
+  "sourceHash": "77804f03ff25783f",
+  "buildVersion": 2,
+  "bytes": 74584,
+  "triangles": 5125,
+  "lod2": {
+   "sourceHash": "77804f03ff25783f",
+   "buildVersion": 6,
+   "bytes": 15452,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "modern-nassaukade": {
+  "sourceHash": "45da4ee5d9b7dddf",
+  "buildVersion": 2,
+  "bytes": 44528,
+  "triangles": 2383,
+  "lod2": {
+   "sourceHash": "45da4ee5d9b7dddf",
+   "buildVersion": 6,
+   "bytes": 16072,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "modern-herengracht-205": {
+  "sourceHash": "9dae638bacf7ab76",
+  "buildVersion": 2,
+  "bytes": 48016,
+  "triangles": 2615,
+  "lod2": {
+   "sourceHash": "9dae638bacf7ab76",
+   "buildVersion": 6,
+   "bytes": 14804,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "modern-hogendorp": {
+  "sourceHash": "2ee8206de4e6947a",
+  "buildVersion": 2,
+  "bytes": 51700,
+  "triangles": 3003,
+  "lod2": {
+   "sourceHash": "2ee8206de4e6947a",
+   "buildVersion": 6,
+   "bytes": 15760,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "modern-wibautstraat-12": {
+  "sourceHash": "f99e88d47ae3c4ff",
+  "buildVersion": 2,
+  "bytes": 37984,
+  "triangles": 1877,
+  "lod2": {
+   "sourceHash": "f99e88d47ae3c4ff",
+   "buildVersion": 6,
+   "bytes": 14696,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "modern-jodenbreestraat": {
+  "lod2": {
+   "sourceHash": "7f552485f70697cc",
+   "buildVersion": 6,
+   "bytes": 12664,
+   "triangles": 453,
+   "cap": 700
+  }
+ },
+ "modern-amsteldijk-35": {
+  "sourceHash": "3915364feb5a0968",
+  "buildVersion": 2,
+  "bytes": 82020,
+  "triangles": 5767,
+  "lod2": {
+   "sourceHash": "3915364feb5a0968",
+   "buildVersion": 6,
+   "bytes": 14728,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "modern-kattenburgerplein": {
+  "sourceHash": "7555256cfe85127f",
+  "buildVersion": 2,
+  "bytes": 29072,
+  "triangles": 1170,
+  "lod2": {
+   "sourceHash": "7555256cfe85127f",
+   "buildVersion": 6,
+   "bytes": 14088,
+   "triangles": 480,
+   "cap": 500
+  }
+ },
+ "modern-reesstraat": {
+  "sourceHash": "1002c9a38e947787",
+  "buildVersion": 2,
+  "bytes": 66644,
+  "triangles": 4272,
+  "lod2": {
+   "sourceHash": "1002c9a38e947787",
+   "buildVersion": 6,
+   "bytes": 16152,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "modern-herengracht-293": {
+  "sourceHash": "2f3c56332348c9ff",
+  "buildVersion": 2,
+  "bytes": 56080,
+  "triangles": 3407,
+  "lod2": {
+   "sourceHash": "2f3c56332348c9ff",
+   "buildVersion": 6,
+   "bytes": 17408,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "modern-huygensstraat": {
+  "sourceHash": "df6d69fe7992598f",
+  "buildVersion": 2,
+  "bytes": 55612,
+  "triangles": 3214,
+  "lod2": {
+   "sourceHash": "df6d69fe7992598f",
+   "buildVersion": 6,
+   "bytes": 17216,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "modern-bolstraat-146": {
+  "sourceHash": "4599f34a5e20ff63",
+  "buildVersion": 2,
+  "bytes": 38040,
+  "triangles": 1688,
+  "lod2": {
+   "sourceHash": "4599f34a5e20ff63",
+   "buildVersion": 6,
+   "bytes": 16804,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "modern-bolstraat-131": {
+  "sourceHash": "0db089105ee236aa",
+  "buildVersion": 2,
+  "bytes": 37812,
+  "triangles": 1613,
+  "lod2": {
+   "sourceHash": "0db089105ee236aa",
+   "buildVersion": 6,
+   "bytes": 14824,
+   "triangles": 499,
+   "cap": 500
+  }
+ },
+ "modern-spaarndammerstraat": {
+  "sourceHash": "49387ef2ea4870f5",
+  "buildVersion": 2,
+  "bytes": 47708,
+  "triangles": 2354,
+  "lod2": {
+   "sourceHash": "49387ef2ea4870f5",
+   "buildVersion": 6,
+   "bytes": 16204,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "modern-bloemstraat-3": {
+  "lod2": {
+   "sourceHash": "b2352340634683b3",
+   "buildVersion": 6,
+   "bytes": 11700,
+   "triangles": 434,
+   "cap": 500
+  }
+ },
+ "modern-herengracht-537": {
+  "sourceHash": "4ced752c2c8de4d9",
+  "buildVersion": 2,
+  "bytes": 41600,
+  "triangles": 2139,
+  "lod2": {
+   "sourceHash": "4ced752c2c8de4d9",
+   "buildVersion": 6,
+   "bytes": 14524,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "modern-bernhardplein": {
+  "sourceHash": "0419a24198f39f8b",
+  "buildVersion": 2,
+  "bytes": 99476,
+  "triangles": 7087,
+  "lod2": {
+   "sourceHash": "0419a24198f39f8b",
+   "buildVersion": 6,
+   "bytes": 16260,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "modern-dapperstraat-271": {
+  "sourceHash": "600b41d675a1aa86",
+  "buildVersion": 2,
+  "bytes": 68244,
+  "triangles": 4005,
+  "lod2": {
+   "sourceHash": "600b41d675a1aa86",
+   "buildVersion": 6,
+   "bytes": 16888,
+   "triangles": 700,
+   "cap": 700
+  }
  }
 }

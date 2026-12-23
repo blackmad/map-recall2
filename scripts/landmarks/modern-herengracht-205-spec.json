@@ -1,0 +1,34 @@
+{
+ "id": "modern-herengracht-205",
+ "name": "Centre: grey steel canal front joined to a red stepped gable of about 1890 on the Spuistraat",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1890,
+ "surveyedSource": "BAG pand 0363100012176303 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012176303 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#d5cfbd",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#55585c",
+  "concrete": "#696c70",
+  "red": "#8a4a40",
+  "sandstone": "#a59d8d",
+  "ochre": "#a5715c"
+ },
+ "attribution": {
+  "title": "Centre: grey steel canal front joined to a red stepped gable of about 1890 on the Spuistraat",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

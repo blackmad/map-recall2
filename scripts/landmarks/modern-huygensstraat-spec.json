@@ -1,0 +1,32 @@
+{
+ "id": "modern-huygensstraat",
+ "name": "Oud-West: dark brick towers of 2006 on a shop floor under a pale patterned band",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2006,
+ "surveyedSource": "BAG pand 0363100012080855 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012080855 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6d4d46",
+  "stone": "#dcdad2",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "concrete": "#aba89f",
+  "sandstone": "#b5afa3"
+ },
+ "attribution": {
+  "title": "Oud-West: dark brick towers of 2006 on a shop floor under a pale patterned band",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

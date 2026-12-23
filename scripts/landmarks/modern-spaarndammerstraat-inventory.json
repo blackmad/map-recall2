@@ -1,0 +1,209 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-spaarndammerstraat",
+ "pand": "0363100012095236",
+ "brief": "scripts/landmarks/modern-spaarndammerstraat-brief.md",
+ "signature": [
+  "narrow-piers",
+  "ribbed-shops",
+  "old-house"
+ ],
+ "walls": [
+  {
+   "tag": "w01-266",
+   "bearing": 266,
+   "lengthM": 35.4,
+   "centre": [
+    4.877512,
+    52.3915055
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-71",
+   "bearing": 71,
+   "lengthM": 15.6,
+   "centre": [
+    4.8778595,
+    52.391695
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00989",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "narrow-piers",
+     "kind": "other",
+     "where": "slots from floor to floor between brick piers",
+     "approxSizeM": [
+      0.9,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00989",
+     "how": "openings"
+    },
+    {
+     "id": "ribbed-shops",
+     "kind": "other",
+     "where": "white ribbed shop floor",
+     "approxSizeM": [
+      22,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00989",
+     "how": "slabs"
+    },
+    {
+     "id": "old-house",
+     "kind": "other",
+     "where": "older house with a mansard and lighter arches",
+     "approxSizeM": [
+      7,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00989",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w03-52",
+   "bearing": 52,
+   "lengthM": 13,
+   "centre": [
+    4.877765,
+    52.39183
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00597",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-52",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00989",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-251",
+   "bearing": 251,
+   "lengthM": 12.4,
+   "centre": [
+    4.8775815,
+    52.3917435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-341",
+   "bearing": 341,
+   "lengthM": 8.8,
+   "centre": [
+    4.877551,
+    52.3916775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-16_06-25-31_01063",
+   "capturedAt": "2024-10-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-341",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00989",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-80",
+   "bearing": 80,
+   "lengthM": 7,
+   "centre": [
+    4.8779415,
+    52.391542
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_08_47_34_00993",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-80",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00989",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-72",
+   "bearing": 72,
+   "lengthM": 6.6,
+   "centre": [
+    4.8779135,
+    52.391601
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00593",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-72",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_08_47_34_00989",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

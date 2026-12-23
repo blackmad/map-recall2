@@ -1,0 +1,32 @@
+{
+ "id": "modern-singel-munt",
+ "name": "Centre: shops and offices of 1977 between the Singel and the Kalverstraat in brown brick fronts",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1977,
+ "surveyedSource": "BAG pand 0363100012175221 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012175221 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d6a60",
+  "stone": "#dcdad2",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#9c9084",
+  "concrete": "#b4b0a6"
+ },
+ "attribution": {
+  "title": "Centre: shops and offices of 1977 between the Singel and the Kalverstraat in brown brick fronts",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

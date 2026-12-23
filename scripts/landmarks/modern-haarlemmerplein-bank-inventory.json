@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-haarlemmerplein-bank",
+ "pand": "0363100012173018",
+ "brief": "scripts/landmarks/modern-haarlemmerplein-bank-brief.md",
+ "signature": [
+  "pointed-bays",
+  "concrete-edges",
+  "brick-stacks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-224",
+   "bearing": 224,
+   "lengthM": 17.9,
+   "centre": [
+    4.8844095,
+    52.384307
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_02109",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "pointed-bays",
+     "kind": "other",
+     "where": "three pointed brick bays",
+     "approxSizeM": [
+      2.5,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02109",
+     "how": "closed bodies"
+    },
+    {
+     "id": "concrete-edges",
+     "kind": "other",
+     "where": "pale concrete edges between the floors",
+     "approxSizeM": [
+      14.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02109",
+     "how": "slabs"
+    },
+    {
+     "id": "brick-stacks",
+     "kind": "other",
+     "where": "brick stacks at both ends",
+     "approxSizeM": [
+      2.4,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02109",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-313",
+   "bearing": 313,
+   "lengthM": 8.9,
+   "centre": [
+    4.8843835,
+    52.3844095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_01996",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-313",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_04-36-25_02109",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

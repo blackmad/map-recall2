@@ -343637,5 +343637,9802 @@
     ]
    ]
   }
+ },
+ {
+  "id": "modern-waterlooplein",
+  "name": "Oost and Centre: brown brick towers of 1985 with white window stacks and steel balconies between them",
+  "modelUrl": "./models/modern-waterlooplein.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012182512"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90273912,
+    52.36710992
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 49.7,
+   "widthMetres": 54.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.90273912,
+    52.36710992
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012182512 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1985,
+  "materialOverrides": {
+   "brick": "#6f625a",
+   "stone": "#e0ddd3",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#9da19f",
+   "sandstone": "#c9b8b6",
+   "red": "#a83a35"
+  },
+  "attribution": {
+   "title": "Oost and Centre: brown brick towers of 1985 with white window stacks and steel balconies between them",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9031425,
+      52.3671941
+     ],
+     [
+      4.9031428,
+      52.3671938
+     ],
+     [
+      4.9031798,
+      52.3672109
+     ],
+     [
+      4.9031582,
+      52.367222
+     ],
+     [
+      4.9031875,
+      52.3672352
+     ],
+     [
+      4.9031891,
+      52.3672344
+     ],
+     [
+      4.9031951,
+      52.3672384
+     ],
+     [
+      4.9028572,
+      52.3674126
+     ],
+     [
+      4.9026699,
+      52.3672618
+     ],
+     [
+      4.9026747,
+      52.3672397
+     ],
+     [
+      4.9026894,
+      52.3672332
+     ],
+     [
+      4.9025662,
+      52.3671341
+     ],
+     [
+      4.9025316,
+      52.3671502
+     ],
+     [
+      4.902524,
+      52.3671441
+     ],
+     [
+      4.9025091,
+      52.3671508
+     ],
+     [
+      4.9024325,
+      52.3670888
+     ],
+     [
+      4.9024553,
+      52.3670781
+     ],
+     [
+      4.9024279,
+      52.3670558
+     ],
+     [
+      4.9024196,
+      52.3670599
+     ],
+     [
+      4.902416,
+      52.3670569
+     ],
+     [
+      4.902402,
+      52.3670456
+     ],
+     [
+      4.902403,
+      52.3670452
+     ],
+     [
+      4.9024008,
+      52.3670434
+     ],
+     [
+      4.9023994,
+      52.367044
+     ],
+     [
+      4.9023983,
+      52.3670431
+     ],
+     [
+      4.9024891,
+      52.3670025
+     ],
+     [
+      4.9025367,
+      52.3670425
+     ],
+     [
+      4.9026074,
+      52.3670153
+     ],
+     [
+      4.9025807,
+      52.3669936
+     ],
+     [
+      4.9026389,
+      52.3669667
+     ],
+     [
+      4.9026417,
+      52.3669651
+     ],
+     [
+      4.9027713,
+      52.3670243
+     ],
+     [
+      4.9027752,
+      52.3670224
+     ],
+     [
+      4.90278,
+      52.3670261
+     ],
+     [
+      4.9027784,
+      52.3670269
+     ],
+     [
+      4.902785,
+      52.3670324
+     ],
+     [
+      4.9028333,
+      52.367053
+     ],
+     [
+      4.9028503,
+      52.3670449
+     ],
+     [
+      4.9028824,
+      52.3670705
+     ],
+     [
+      4.9028778,
+      52.3670728
+     ],
+     [
+      4.9030317,
+      52.3671428
+     ],
+     [
+      4.9030315,
+      52.3671431
+     ],
+     [
+      4.9031291,
+      52.3671877
+     ],
+     [
+      4.9031288,
+      52.3671879
+     ],
+     [
+      4.9031425,
+      52.3671941
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-hoogte-kadijk",
+  "name": "Oost and Centre: homes of 2017 over cafes in a grid of brick piers with a white roof edge",
+  "modelUrl": "./models/modern-hoogte-kadijk.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012245785"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92213459,
+    52.36906771
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 47,
+   "widthMetres": 38.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.92213459,
+    52.36906771
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012245785 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2017,
+  "materialOverrides": {
+   "brick": "#958375",
+   "stone": "#e6e4de",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#7d6c60",
+   "red": "#6e4038",
+   "concrete": "#aab2b2"
+  },
+  "attribution": {
+   "title": "Oost and Centre: homes of 2017 over cafes in a grid of brick piers with a white roof edge",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9224149,
+      52.3691425
+     ],
+     [
+      4.9224712,
+      52.3691772
+     ],
+     [
+      4.9224792,
+      52.3691821
+     ],
+     [
+      4.9223537,
+      52.3692582
+     ],
+     [
+      4.9222915,
+      52.3692959
+     ],
+     [
+      4.92228,
+      52.3692888
+     ],
+     [
+      4.9222076,
+      52.3692442
+     ],
+     [
+      4.9221968,
+      52.3692376
+     ],
+     [
+      4.9221239,
+      52.3691927
+     ],
+     [
+      4.9221125,
+      52.3691857
+     ],
+     [
+      4.9220401,
+      52.369141
+     ],
+     [
+      4.9220304,
+      52.369135
+     ],
+     [
+      4.9220016,
+      52.3691173
+     ],
+     [
+      4.9219999,
+      52.3691163
+     ],
+     [
+      4.9219989,
+      52.3691156
+     ],
+     [
+      4.9219964,
+      52.3691141
+     ],
+     [
+      4.921986,
+      52.3691182
+     ],
+     [
+      4.9219199,
+      52.369047
+     ],
+     [
+      4.9220302,
+      52.3690089
+     ],
+     [
+      4.9219228,
+      52.3688923
+     ],
+     [
+      4.9219196,
+      52.3688934
+     ],
+     [
+      4.9219185,
+      52.3688924
+     ],
+     [
+      4.9219764,
+      52.3688721
+     ],
+     [
+      4.921981,
+      52.368875
+     ],
+     [
+      4.9219972,
+      52.368885
+     ],
+     [
+      4.9220594,
+      52.3689234
+     ],
+     [
+      4.9220759,
+      52.3689332
+     ],
+     [
+      4.9221389,
+      52.3689723
+     ],
+     [
+      4.9221406,
+      52.3689734
+     ],
+     [
+      4.9221497,
+      52.368979
+     ],
+     [
+      4.9221902,
+      52.369004
+     ],
+     [
+      4.9221992,
+      52.3690096
+     ],
+     [
+      4.9222396,
+      52.3690344
+     ],
+     [
+      4.9222488,
+      52.36904
+     ],
+     [
+      4.9222892,
+      52.369065
+     ],
+     [
+      4.9222982,
+      52.3690706
+     ],
+     [
+      4.9223,
+      52.3690716
+     ],
+     [
+      4.9224149,
+      52.3691425
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-weesperstraat-105",
+  "name": "Oost and Centre: orange brick office of 1995 with a round window under two glass floors",
+  "modelUrl": "./models/modern-weesperstraat-105.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012165761"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90701951,
+    52.36388489
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 37.8,
+   "widthMetres": 43.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.90701951,
+    52.36388489
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012165761 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1995,
+  "materialOverrides": {
+   "brick": "#96614d",
+   "stone": "#aaa49a",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#66767d",
+   "sandstone": "#83959a",
+   "red": "#5d5350",
+   "blue": "#8fa9ad"
+  },
+  "attribution": {
+   "title": "Oost and Centre: orange brick office of 1995 with a round window under two glass floors",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9067551,
+      52.3638075
+     ],
+     [
+      4.906711,
+      52.3637992
+     ],
+     [
+      4.906736,
+      52.3637504
+     ],
+     [
+      4.9067801,
+      52.3637584
+     ],
+     [
+      4.9067809,
+      52.3637568
+     ],
+     [
+      4.9067777,
+      52.3637562
+     ],
+     [
+      4.9067805,
+      52.3637506
+     ],
+     [
+      4.9070918,
+      52.3638096
+     ],
+     [
+      4.9072477,
+      52.3638392
+     ],
+     [
+      4.9072867,
+      52.3638465
+     ],
+     [
+      4.9073277,
+      52.3638543
+     ],
+     [
+      4.9073271,
+      52.3638554
+     ],
+     [
+      4.9073283,
+      52.3638556
+     ],
+     [
+      4.9072732,
+      52.3639693
+     ],
+     [
+      4.9072355,
+      52.3639624
+     ],
+     [
+      4.9072067,
+      52.3640218
+     ],
+     [
+      4.9072411,
+      52.3640281
+     ],
+     [
+      4.9072319,
+      52.3640472
+     ],
+     [
+      4.9072155,
+      52.3640809
+     ],
+     [
+      4.9072102,
+      52.364092
+     ],
+     [
+      4.9068609,
+      52.3640258
+     ],
+     [
+      4.9069135,
+      52.3639288
+     ],
+     [
+      4.9066924,
+      52.3638838
+     ],
+     [
+      4.906728,
+      52.3638215
+     ],
+     [
+      4.9067483,
+      52.3638209
+     ],
+     [
+      4.9067551,
+      52.3638075
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-kadijksplein",
+  "name": "Oost and Centre: brown brick homes of 1977 whose fronts step in and out over an arcade",
+  "modelUrl": "./models/modern-kadijksplein.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012186293"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92568015,
+    52.36633373
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 65.3,
+   "widthMetres": 49.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.92568015,
+    52.36633373
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012186293 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1977,
+  "materialOverrides": {
+   "brick": "#7a5f55",
+   "stone": "#d9d5cb",
+   "bronze": "#2b2d31",
+   "slate": "#4c4a4b",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "blue": "#4a6f97",
+   "red": "#8f3532"
+  },
+  "attribution": {
+   "title": "Oost and Centre: brown brick homes of 1977 whose fronts step in and out over an arcade",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9258928,
+      52.3662192
+     ],
+     [
+      4.9259971,
+      52.366284
+     ],
+     [
+      4.9260104,
+      52.3662759
+     ],
+     [
+      4.9260365,
+      52.366292
+     ],
+     [
+      4.9258916,
+      52.3663795
+     ],
+     [
+      4.9259053,
+      52.3663878
+     ],
+     [
+      4.9258776,
+      52.3664044
+     ],
+     [
+      4.9258643,
+      52.366396
+     ],
+     [
+      4.9258062,
+      52.3664312
+     ],
+     [
+      4.9258192,
+      52.3664391
+     ],
+     [
+      4.9257715,
+      52.3664685
+     ],
+     [
+      4.9257579,
+      52.3664604
+     ],
+     [
+      4.9256997,
+      52.3664955
+     ],
+     [
+      4.9257131,
+      52.3665038
+     ],
+     [
+      4.9256649,
+      52.3665329
+     ],
+     [
+      4.9256514,
+      52.3665247
+     ],
+     [
+      4.925593,
+      52.3665598
+     ],
+     [
+      4.925607,
+      52.3665684
+     ],
+     [
+      4.9255579,
+      52.3665975
+     ],
+     [
+      4.9255445,
+      52.366589
+     ],
+     [
+      4.9254863,
+      52.3666241
+     ],
+     [
+      4.9254997,
+      52.3666325
+     ],
+     [
+      4.9254707,
+      52.3666499
+     ],
+     [
+      4.9254576,
+      52.3666417
+     ],
+     [
+      4.9254543,
+      52.3666398
+     ],
+     [
+      4.9253563,
+      52.3665791
+     ],
+     [
+      4.9253048,
+      52.3665472
+     ],
+     [
+      4.925724,
+      52.3662989
+     ],
+     [
+      4.9256321,
+      52.3662418
+     ],
+     [
+      4.9257088,
+      52.3661952
+     ],
+     [
+      4.9257326,
+      52.3661808
+     ],
+     [
+      4.9256834,
+      52.3661562
+     ],
+     [
+      4.9255932,
+      52.366224
+     ],
+     [
+      4.9255852,
+      52.36622
+     ],
+     [
+      4.9255614,
+      52.366208
+     ],
+     [
+      4.9255318,
+      52.3661932
+     ],
+     [
+      4.9255077,
+      52.3662114
+     ],
+     [
+      4.925437,
+      52.3661761
+     ],
+     [
+      4.9254161,
+      52.3661657
+     ],
+     [
+      4.9254098,
+      52.3661626
+     ],
+     [
+      4.9255423,
+      52.3660631
+     ],
+     [
+      4.9256084,
+      52.3660962
+     ],
+     [
+      4.9256338,
+      52.3661089
+     ],
+     [
+      4.9257015,
+      52.3661427
+     ],
+     [
+      4.9257273,
+      52.3661556
+     ],
+     [
+      4.9257584,
+      52.3661366
+     ],
+     [
+      4.925782,
+      52.3661508
+     ],
+     [
+      4.9257961,
+      52.3661425
+     ],
+     [
+      4.9258224,
+      52.3661589
+     ],
+     [
+      4.9258088,
+      52.3661671
+     ],
+     [
+      4.9258663,
+      52.3662027
+     ],
+     [
+      4.9258797,
+      52.3661945
+     ],
+     [
+      4.9259064,
+      52.366211
+     ],
+     [
+      4.9258928,
+      52.3662192
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-westerpark",
+  "name": "Oost and Centre: brown brick flats of 1985 stepping back in the park with round-ended balconies",
+  "modelUrl": "./models/modern-westerpark.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012098652"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86796674,
+    52.37535942
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 19.6,
+   "widthMetres": 62.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.86796674,
+    52.37535942
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012098652 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1985,
+  "materialOverrides": {
+   "brick": "#64594f",
+   "stone": "#d3cfc4",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#b9b6ad"
+  },
+  "attribution": {
+   "title": "Oost and Centre: brown brick flats of 1985 stepping back in the park with round-ended balconies",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8675297,
+      52.3753335
+     ],
+     [
+      4.8675341,
+      52.375315
+     ],
+     [
+      4.8675821,
+      52.3753193
+     ],
+     [
+      4.8675865,
+      52.3753018
+     ],
+     [
+      4.8677781,
+      52.3753192
+     ],
+     [
+      4.8677834,
+      52.3752969
+     ],
+     [
+      4.8679756,
+      52.3753146
+     ],
+     [
+      4.8679889,
+      52.3752592
+     ],
+     [
+      4.8680846,
+      52.375268
+     ],
+     [
+      4.8681417,
+      52.3752732
+     ],
+     [
+      4.8681587,
+      52.3752748
+     ],
+     [
+      4.8681612,
+      52.3752647
+     ],
+     [
+      4.868162,
+      52.3752613
+     ],
+     [
+      4.8681978,
+      52.3752646
+     ],
+     [
+      4.8682095,
+      52.3752656
+     ],
+     [
+      4.8682372,
+      52.3752682
+     ],
+     [
+      4.8682632,
+      52.3752705
+     ],
+     [
+      4.8682599,
+      52.375284
+     ],
+     [
+      4.8684236,
+      52.3752991
+     ],
+     [
+      4.8684319,
+      52.3752998
+     ],
+     [
+      4.8684138,
+      52.3753732
+     ],
+     [
+      4.8684056,
+      52.3754067
+     ],
+     [
+      4.8683092,
+      52.3753978
+     ],
+     [
+      4.8682996,
+      52.3754369
+     ],
+     [
+      4.8682547,
+      52.3754328
+     ],
+     [
+      4.8682643,
+      52.3753937
+     ],
+     [
+      4.8681626,
+      52.3753843
+     ],
+     [
+      4.8681544,
+      52.3754177
+     ],
+     [
+      4.8680958,
+      52.3754123
+     ],
+     [
+      4.8680931,
+      52.375423
+     ],
+     [
+      4.8680483,
+      52.3754189
+     ],
+     [
+      4.8680509,
+      52.3754081
+     ],
+     [
+      4.8679631,
+      52.3754
+     ],
+     [
+      4.8679576,
+      52.3754222
+     ],
+     [
+      4.8679149,
+      52.3754182
+     ],
+     [
+      4.8679122,
+      52.375429
+     ],
+     [
+      4.8678511,
+      52.3754234
+     ],
+     [
+      4.8678538,
+      52.3754126
+     ],
+     [
+      4.8677658,
+      52.3754045
+     ],
+     [
+      4.8677603,
+      52.3754267
+     ],
+     [
+      4.8677018,
+      52.3754214
+     ],
+     [
+      4.8676992,
+      52.3754322
+     ],
+     [
+      4.8676543,
+      52.3754281
+     ],
+     [
+      4.8676569,
+      52.3754174
+     ],
+     [
+      4.8675608,
+      52.3754087
+     ],
+     [
+      4.8675126,
+      52.3754044
+     ],
+     [
+      4.8675172,
+      52.3753854
+     ],
+     [
+      4.8675185,
+      52.37538
+     ],
+     [
+      4.8675283,
+      52.375339
+     ],
+     [
+      4.8675297,
+      52.3753335
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-kadijk-1990",
+  "name": "Oost and Centre: brown brick corner of 1990 with a white bay round the corner and red balconies",
+  "modelUrl": "./models/modern-kadijk-1990.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012170526"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92311536,
+    52.36852991
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 23,
+   "widthMetres": 20
+  },
+  "surveyed": {
+   "anchor": [
+    4.92311536,
+    52.36852991
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012170526 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1990,
+  "materialOverrides": {
+   "brick": "#7c6d62",
+   "stone": "#e2dfd6",
+   "bronze": "#2b2d31",
+   "slate": "#5b4a45",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "red": "#a33b3a",
+   "sandstone": "#6e5b53",
+   "ochre": "#d9c48b"
+  },
+  "attribution": {
+   "title": "Oost and Centre: brown brick corner of 1990 with a white bay round the corner and red balconies",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9232267,
+      52.3686083
+     ],
+     [
+      4.9230586,
+      52.3686671
+     ],
+     [
+      4.9229434,
+      52.3685419
+     ],
+     [
+      4.9229992,
+      52.3685222
+     ],
+     [
+      4.9230511,
+      52.3685036
+     ],
+     [
+      4.9231074,
+      52.3684837
+     ],
+     [
+      4.923174,
+      52.3684604
+     ],
+     [
+      4.9232025,
+      52.3684788
+     ],
+     [
+      4.9232372,
+      52.3685013
+     ],
+     [
+      4.9231535,
+      52.3685318
+     ],
+     [
+      4.9232267,
+      52.3686083
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-dapper-1997",
+  "name": "Oost and Centre: dark red brick corner of 1997 with a high gallery and an outside stair",
+  "modelUrl": "./models/modern-dapper-1997.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012118584"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92666472,
+    52.36554343
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 27.9,
+   "widthMetres": 39.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.92666472,
+    52.36554343
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012118584 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1997,
+  "materialOverrides": {
+   "brick": "#74443a",
+   "stone": "#dedcd5",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#b5b1a9",
+   "green": "#8fae7c",
+   "ochre": "#d9b64c",
+   "pink": "#8a5a86"
+  },
+  "attribution": {
+   "title": "Oost and Centre: dark red brick corner of 1997 with a high gallery and an outside stair",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9266539,
+      52.365625
+     ],
+     [
+      4.9266476,
+      52.3656273
+     ],
+     [
+      4.9266432,
+      52.3656289
+     ],
+     [
+      4.9266396,
+      52.3656303
+     ],
+     [
+      4.9266169,
+      52.3656386
+     ],
+     [
+      4.926447,
+      52.3655463
+     ],
+     [
+      4.9264445,
+      52.3655452
+     ],
+     [
+      4.9265612,
+      52.3654643
+     ],
+     [
+      4.9266636,
+      52.3655189
+     ],
+     [
+      4.9266763,
+      52.3655099
+     ],
+     [
+      4.9266799,
+      52.3655074
+     ],
+     [
+      4.9266627,
+      52.3654899
+     ],
+     [
+      4.9269394,
+      52.3653887
+     ],
+     [
+      4.9270304,
+      52.3654873
+     ],
+     [
+      4.9266539,
+      52.365625
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fronts-martelaarsgracht",
+  "name": "Oost and Centre: five old fronts that are one hotel, two of them with white bell gables",
+  "modelUrl": "./models/fronts-martelaarsgracht.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012178491"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89650528,
+    52.37810447
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 20.9,
+   "widthMetres": 33.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89650528,
+    52.37810447
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012178491 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1990,
+  "materialOverrides": {
+   "brick": "#62544d",
+   "stone": "#e4dfd0",
+   "bronze": "#2b2d31",
+   "slate": "#5b4a45",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "red": "#83594c",
+   "green": "#5f7f63"
+  },
+  "attribution": {
+   "title": "Oost and Centre: five old fronts that are one hotel, two of them with white bell gables",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8967395,
+      52.378095
+     ],
+     [
+      4.8966162,
+      52.3782099
+     ],
+     [
+      4.8962515,
+      52.3781727
+     ],
+     [
+      4.8962649,
+      52.3781588
+     ],
+     [
+      4.8964157,
+      52.378021
+     ],
+     [
+      4.8964882,
+      52.3780374
+     ],
+     [
+      4.8965956,
+      52.3780618
+     ],
+     [
+      4.8966706,
+      52.3780792
+     ],
+     [
+      4.8967395,
+      52.378095
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fronts-vijzelstraat",
+  "name": "Oost and Centre: five fronts over one floor of shops, rebuilt in 2006 as one building",
+  "modelUrl": "./models/fronts-vijzelstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012180257"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89213637,
+    52.36254305
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 32,
+   "widthMetres": 26.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.89213637,
+    52.36254305
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012180257 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2006,
+  "materialOverrides": {
+   "brick": "#7a6055",
+   "stone": "#e3ded1",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "red": "#6b463e",
+   "ochre": "#a58d68",
+   "blue": "#5d6e7b"
+  },
+  "attribution": {
+   "title": "Oost and Centre: five fronts over one floor of shops, rebuilt in 2006 as one building",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8920362,
+      52.362497
+     ],
+     [
+      4.8920259,
+      52.3624927
+     ],
+     [
+      4.8920215,
+      52.3624805
+     ],
+     [
+      4.8920279,
+      52.3624742
+     ],
+     [
+      4.8920258,
+      52.3624685
+     ],
+     [
+      4.8920266,
+      52.3624684
+     ],
+     [
+      4.8920263,
+      52.3624675
+     ],
+     [
+      4.8922352,
+      52.3624391
+     ],
+     [
+      4.8923169,
+      52.362428
+     ],
+     [
+      4.8923328,
+      52.3624717
+     ],
+     [
+      4.8924066,
+      52.3626752
+     ],
+     [
+      4.8924009,
+      52.362676
+     ],
+     [
+      4.8921148,
+      52.3627148
+     ],
+     [
+      4.8921,
+      52.3626721
+     ],
+     [
+      4.8920988,
+      52.3626723
+     ],
+     [
+      4.8920683,
+      52.362588
+     ],
+     [
+      4.8920539,
+      52.3625457
+     ],
+     [
+      4.8920362,
+      52.362497
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "fronts-wijttenbachstraat",
+  "name": "Oost and Centre: flats of 1978 with white window strips, half-round balconies and brick stair towers",
+  "modelUrl": "./models/fronts-wijttenbachstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012143012"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92896816,
+    52.36119525
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 41.3,
+   "widthMetres": 84.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.92896816,
+    52.36119525
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012143012 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1978,
+  "materialOverrides": {
+   "brick": "#7d5f54",
+   "stone": "#e2dfd7",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#b9bab6",
+   "red": "#8c3a34"
+  },
+  "attribution": {
+   "title": "Oost and Centre: flats of 1978 with white window strips, half-round balconies and brick stair towers",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9285774,
+      52.3612766
+     ],
+     [
+      4.9285814,
+      52.3612707
+     ],
+     [
+      4.9285803,
+      52.3612704
+     ],
+     [
+      4.9285914,
+      52.3612538
+     ],
+     [
+      4.9285867,
+      52.3612491
+     ],
+     [
+      4.9285922,
+      52.361241
+     ],
+     [
+      4.9286012,
+      52.3612392
+     ],
+     [
+      4.9287353,
+      52.3610388
+     ],
+     [
+      4.9287308,
+      52.3610323
+     ],
+     [
+      4.9287366,
+      52.3610248
+     ],
+     [
+      4.9287461,
+      52.3610225
+     ],
+     [
+      4.9287578,
+      52.3610052
+     ],
+     [
+      4.9287589,
+      52.3610054
+     ],
+     [
+      4.9287628,
+      52.3609995
+     ],
+     [
+      4.9287752,
+      52.3609964
+     ],
+     [
+      4.9287848,
+      52.3609988
+     ],
+     [
+      4.9287853,
+      52.3609982
+     ],
+     [
+      4.9290667,
+      52.3610686
+     ],
+     [
+      4.9291013,
+      52.3610773
+     ],
+     [
+      4.9291054,
+      52.3610783
+     ],
+     [
+      4.9296297,
+      52.3612096
+     ],
+     [
+      4.9298213,
+      52.3612575
+     ],
+     [
+      4.9298222,
+      52.3612578
+     ],
+     [
+      4.9297623,
+      52.3613477
+     ],
+     [
+      4.9297613,
+      52.3613474
+     ],
+     [
+      4.9297576,
+      52.3613529
+     ],
+     [
+      4.929224,
+      52.3612193
+     ],
+     [
+      4.9292107,
+      52.3612393
+     ],
+     [
+      4.9291472,
+      52.3612234
+     ],
+     [
+      4.9291516,
+      52.3612168
+     ],
+     [
+      4.9291712,
+      52.3611875
+     ],
+     [
+      4.9290846,
+      52.3611659
+     ],
+     [
+      4.9290633,
+      52.3611605
+     ],
+     [
+      4.9290595,
+      52.3611661
+     ],
+     [
+      4.9290485,
+      52.3611634
+     ],
+     [
+      4.9290507,
+      52.3611602
+     ],
+     [
+      4.9290119,
+      52.3611506
+     ],
+     [
+      4.9289585,
+      52.3611372
+     ],
+     [
+      4.9288713,
+      52.361262
+     ],
+     [
+      4.9289274,
+      52.3612764
+     ],
+     [
+      4.9289615,
+      52.3612851
+     ],
+     [
+      4.9289681,
+      52.3612868
+     ],
+     [
+      4.928952,
+      52.361311
+     ],
+     [
+      4.9289142,
+      52.3613677
+     ],
+     [
+      4.9288109,
+      52.3613419
+     ],
+     [
+      4.9287915,
+      52.361337
+     ],
+     [
+      4.9287502,
+      52.3613267
+     ],
+     [
+      4.928592,
+      52.3612872
+     ],
+     [
+      4.9285925,
+      52.3612865
+     ],
+     [
+      4.9285829,
+      52.3612841
+     ],
+     [
+      4.9285774,
+      52.3612766
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-panamalaan",
+  "name": "Oost and Centre: tower, wing and corner block of 2024 in grey-brown brick with pale bands",
+  "modelUrl": "./models/modern-panamalaan.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012254926"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.93327609,
+    52.36785039
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 84.3,
+   "widthMetres": 33.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.93327609,
+    52.36785039
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012254926 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2024,
+  "materialOverrides": {
+   "brick": "#6f6259",
+   "stone": "#d5d8d3",
+   "bronze": "#7d6049",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#c3c6c1",
+   "sandstone": "#b9b6ae"
+  },
+  "attribution": {
+   "title": "Oost and Centre: tower, wing and corner block of 2024 in grey-brown brick with pale bands",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.933098,
+      52.3679409
+     ],
+     [
+      4.9331258,
+      52.3678353
+     ],
+     [
+      4.9331276,
+      52.3678287
+     ],
+     [
+      4.9331431,
+      52.3677697
+     ],
+     [
+      4.9331614,
+      52.3677003
+     ],
+     [
+      4.9331845,
+      52.3676124
+     ],
+     [
+      4.9331873,
+      52.3676017
+     ],
+     [
+      4.9331935,
+      52.367604
+     ],
+     [
+      4.9333212,
+      52.3676509
+     ],
+     [
+      4.9334375,
+      52.3676937
+     ],
+     [
+      4.9335916,
+      52.3677504
+     ],
+     [
+      4.9335692,
+      52.3680764
+     ],
+     [
+      4.9334993,
+      52.3683511
+     ],
+     [
+      4.933377,
+      52.36836
+     ],
+     [
+      4.9331243,
+      52.3679803
+     ],
+     [
+      4.933098,
+      52.3679409
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-roomtuintjes",
+  "name": "Oost and Centre: flats of 1974 under a tiled mansard with pale balcony panels",
+  "modelUrl": "./models/modern-roomtuintjes.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012067912"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92994847,
+    52.36566816
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 38.1,
+   "widthMetres": 94.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.92994847,
+    52.36566816
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012067912 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1974,
+  "materialOverrides": {
+   "brick": "#7a594d",
+   "stone": "#e2ddcf",
+   "bronze": "#2b2d31",
+   "slate": "#4e4a4a",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#c9c3b5"
+  },
+  "attribution": {
+   "title": "Oost and Centre: flats of 1974 under a tiled mansard with pale balcony panels",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9303632,
+      52.3655822
+     ],
+     [
+      4.9303619,
+      52.3655709
+     ],
+     [
+      4.9303474,
+      52.3654428
+     ],
+     [
+      4.930538,
+      52.3654347
+     ],
+     [
+      4.9305461,
+      52.3655057
+     ],
+     [
+      4.9305539,
+      52.3655741
+     ],
+     [
+      4.9304568,
+      52.3655782
+     ],
+     [
+      4.9304594,
+      52.3656007
+     ],
+     [
+      4.9304601,
+      52.3656007
+     ],
+     [
+      4.9304733,
+      52.3657174
+     ],
+     [
+      4.9304201,
+      52.3657195
+     ],
+     [
+      4.9304197,
+      52.3657158
+     ],
+     [
+      4.9304213,
+      52.3657157
+     ],
+     [
+      4.9304173,
+      52.3656799
+     ],
+     [
+      4.9303551,
+      52.3656825
+     ],
+     [
+      4.9302453,
+      52.3656872
+     ],
+     [
+      4.9301355,
+      52.3656918
+     ],
+     [
+      4.930026,
+      52.3656965
+     ],
+     [
+      4.9299162,
+      52.3657011
+     ],
+     [
+      4.9298049,
+      52.3657058
+     ],
+     [
+      4.9296934,
+      52.3657106
+     ],
+     [
+      4.9295837,
+      52.3657152
+     ],
+     [
+      4.9294738,
+      52.3657199
+     ],
+     [
+      4.9294793,
+      52.3657673
+     ],
+     [
+      4.929365,
+      52.3657722
+     ],
+     [
+      4.9293636,
+      52.3657601
+     ],
+     [
+      4.9292765,
+      52.3657529
+     ],
+     [
+      4.9292739,
+      52.365757
+     ],
+     [
+      4.92927,
+      52.3657641
+     ],
+     [
+      4.9291624,
+      52.3657409
+     ],
+     [
+      4.9291861,
+      52.3657
+     ],
+     [
+      4.9292926,
+      52.3657231
+     ],
+     [
+      4.929335,
+      52.3656464
+     ],
+     [
+      4.9293539,
+      52.3656479
+     ],
+     [
+      4.9303658,
+      52.3656047
+     ],
+     [
+      4.9303632,
+      52.3655822
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-wibautstraat-noord",
+  "name": "Oost and Centre: long brown block of 1983 with galleries on pale posts and a red sign",
+  "modelUrl": "./models/modern-wibautstraat-noord.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012101665"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91152213,
+    52.35679712
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 55.1,
+   "widthMetres": 111.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.91152213,
+    52.35679712
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012101665 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1983,
+  "materialOverrides": {
+   "brick": "#705f55",
+   "stone": "#dedcd4",
+   "bronze": "#7e6552",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#4a4a4b",
+   "concrete": "#c2c2bb",
+   "red": "#a83a35"
+  },
+  "attribution": {
+   "title": "Oost and Centre: long brown block of 1983 with galleries on pale posts and a red sign",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9122227,
+      52.3568218
+     ],
+     [
+      4.9123078,
+      52.3568431
+     ],
+     [
+      4.9125316,
+      52.3568993
+     ],
+     [
+      4.9126192,
+      52.3569211
+     ],
+     [
+      4.912532,
+      52.3570517
+     ],
+     [
+      4.9124346,
+      52.3570273
+     ],
+     [
+      4.912424,
+      52.3570432
+     ],
+     [
+      4.9122659,
+      52.3570036
+     ],
+     [
+      4.9122765,
+      52.3569877
+     ],
+     [
+      4.911736,
+      52.3568524
+     ],
+     [
+      4.9117255,
+      52.356868
+     ],
+     [
+      4.9113189,
+      52.356766
+     ],
+     [
+      4.9113274,
+      52.3567534
+     ],
+     [
+      4.9112704,
+      52.3567391
+     ],
+     [
+      4.9112161,
+      52.3568203
+     ],
+     [
+      4.9112064,
+      52.3568349
+     ],
+     [
+      4.9111959,
+      52.3568322
+     ],
+     [
+      4.9111661,
+      52.356877
+     ],
+     [
+      4.9111552,
+      52.3568743
+     ],
+     [
+      4.9111547,
+      52.3568751
+     ],
+     [
+      4.9111384,
+      52.3568711
+     ],
+     [
+      4.9109912,
+      52.3568332
+     ],
+     [
+      4.9109896,
+      52.3568329
+     ],
+     [
+      4.9110275,
+      52.3567762
+     ],
+     [
+      4.9110597,
+      52.3567278
+     ],
+     [
+      4.9110515,
+      52.3567257
+     ],
+     [
+      4.9110853,
+      52.3566754
+     ],
+     [
+      4.9110267,
+      52.3566607
+     ],
+     [
+      4.9110919,
+      52.3565503
+     ],
+     [
+      4.9111501,
+      52.3565643
+     ],
+     [
+      4.9111567,
+      52.3565544
+     ],
+     [
+      4.9113372,
+      52.3565997
+     ],
+     [
+      4.9113317,
+      52.3566079
+     ],
+     [
+      4.9113725,
+      52.3566182
+     ],
+     [
+      4.911378,
+      52.3566099
+     ],
+     [
+      4.9122227,
+      52.3568218
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-wibautstraat-198",
+  "name": "Oost and Centre: red-brown flats and shops of 2014 with white lines and deep loggias",
+  "modelUrl": "./models/modern-wibautstraat-198.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012241501"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91277976,
+    52.35205991
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 85.4,
+   "widthMetres": 45
+  },
+  "surveyed": {
+   "anchor": [
+    4.91277976,
+    52.35205991
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012241501 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2014,
+  "materialOverrides": {
+   "brick": "#7a5548",
+   "stone": "#e0ddd4",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#7d746b"
+  },
+  "attribution": {
+   "title": "Oost and Centre: red-brown flats and shops of 2014 with white lines and deep loggias",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9125074,
+      52.3518351
+     ],
+     [
+      4.9125609,
+      52.3517813
+     ],
+     [
+      4.9126519,
+      52.35169
+     ],
+     [
+      4.9126653,
+      52.3516949
+     ],
+     [
+      4.9127287,
+      52.3517184
+     ],
+     [
+      4.9128125,
+      52.3517494
+     ],
+     [
+      4.9128961,
+      52.3517804
+     ],
+     [
+      4.913005,
+      52.3518207
+     ],
+     [
+      4.9130059,
+      52.351821
+     ],
+     [
+      4.9130908,
+      52.3518524
+     ],
+     [
+      4.9130852,
+      52.351862
+     ],
+     [
+      4.9131674,
+      52.3518805
+     ],
+     [
+      4.9128186,
+      52.3524583
+     ],
+     [
+      4.9127709,
+      52.3524476
+     ],
+     [
+      4.9127613,
+      52.3524577
+     ],
+     [
+      4.9126685,
+      52.3524249
+     ],
+     [
+      4.9127351,
+      52.3523555
+     ],
+     [
+      4.9127603,
+      52.3523288
+     ],
+     [
+      4.9127655,
+      52.3523299
+     ],
+     [
+      4.912801,
+      52.3522701
+     ],
+     [
+      4.9127435,
+      52.3522486
+     ],
+     [
+      4.9126753,
+      52.3522231
+     ],
+     [
+      4.9126459,
+      52.3522121
+     ],
+     [
+      4.9126073,
+      52.3521973
+     ],
+     [
+      4.9125917,
+      52.3521913
+     ],
+     [
+      4.9127518,
+      52.3519261
+     ],
+     [
+      4.9125074,
+      52.3518351
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-geuzenkade",
+  "name": "De Baarsjes: dark red-brown tower of 2004 with white balconies over a grey base",
+  "modelUrl": "./models/modern-geuzenkade.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012099815"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.86406383,
+    52.37510091
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 35.5,
+   "widthMetres": 28.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.86406383,
+    52.37510091
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012099815 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2004,
+  "materialOverrides": {
+   "brick": "#69463d",
+   "stone": "#e0ddd5",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#a5a39d",
+   "concrete": "#b7bab8"
+  },
+  "attribution": {
+   "title": "De Baarsjes: dark red-brown tower of 2004 with white balconies over a grey base",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8641651,
+      52.3751584
+     ],
+     [
+      4.8641562,
+      52.3751826
+     ],
+     [
+      4.8641542,
+      52.3751883
+     ],
+     [
+      4.8641444,
+      52.3752148
+     ],
+     [
+      4.8641422,
+      52.3752205
+     ],
+     [
+      4.8641329,
+      52.3752192
+     ],
+     [
+      4.8641046,
+      52.3752154
+     ],
+     [
+      4.8640952,
+      52.375214
+     ],
+     [
+      4.8640476,
+      52.3752074
+     ],
+     [
+      4.8640383,
+      52.3752061
+     ],
+     [
+      4.8639907,
+      52.3751995
+     ],
+     [
+      4.8639812,
+      52.3751981
+     ],
+     [
+      4.8639526,
+      52.3751941
+     ],
+     [
+      4.8639434,
+      52.3751928
+     ],
+     [
+      4.8639455,
+      52.3751871
+     ],
+     [
+      4.8639526,
+      52.3751673
+     ],
+     [
+      4.8638006,
+      52.3751464
+     ],
+     [
+      4.8638041,
+      52.3751368
+     ],
+     [
+      4.8638033,
+      52.3751367
+     ],
+     [
+      4.8638392,
+      52.3750402
+     ],
+     [
+      4.86384,
+      52.3750403
+     ],
+     [
+      4.8638436,
+      52.3750309
+     ],
+     [
+      4.8639073,
+      52.3750396
+     ],
+     [
+      4.863916,
+      52.3750161
+     ],
+     [
+      4.8639172,
+      52.375013
+     ],
+     [
+      4.863927,
+      52.3749864
+     ],
+     [
+      4.8639283,
+      52.3749831
+     ],
+     [
+      4.8639587,
+      52.3749007
+     ],
+     [
+      4.8641588,
+      52.3749286
+     ],
+     [
+      4.8641498,
+      52.374952
+     ],
+     [
+      4.8641848,
+      52.374957
+     ],
+     [
+      4.8641614,
+      52.37502
+     ],
+     [
+      4.8642043,
+      52.3750261
+     ],
+     [
+      4.8642052,
+      52.3750262
+     ],
+     [
+      4.8642165,
+      52.3750277
+     ],
+     [
+      4.8642143,
+      52.3750334
+     ],
+     [
+      4.8642105,
+      52.3750438
+     ],
+     [
+      4.864205,
+      52.3750586
+     ],
+     [
+      4.8642028,
+      52.3750643
+     ],
+     [
+      4.8641977,
+      52.3750786
+     ],
+     [
+      4.8641932,
+      52.3750906
+     ],
+     [
+      4.8641911,
+      52.3750961
+     ],
+     [
+      4.8641814,
+      52.3751225
+     ],
+     [
+      4.8641793,
+      52.375128
+     ],
+     [
+      4.8641738,
+      52.3751421
+     ],
+     [
+      4.86417,
+      52.375153
+     ],
+     [
+      4.8641678,
+      52.3751587
+     ],
+     [
+      4.8641651,
+      52.3751584
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-nassauplein",
+  "name": "Westerpark: pink corner of 1988 with green panels and blue glazed brick below",
+  "modelUrl": "./models/modern-nassauplein.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012129268"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88063235,
+    52.38487589
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 42.5,
+   "widthMetres": 41.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.88063235,
+    52.38487589
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012129268 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1988,
+  "materialOverrides": {
+   "brick": "#d3a698",
+   "stone": "#e6e2d8",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "green": "#6f9484",
+   "red": "#a14640",
+   "blue": "#50709a"
+  },
+  "attribution": {
+   "title": "Westerpark: pink corner of 1988 with green panels and blue glazed brick below",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8808812,
+      52.3846994
+     ],
+     [
+      4.8808939,
+      52.3847073
+     ],
+     [
+      4.8808728,
+      52.3847199
+     ],
+     [
+      4.880931,
+      52.3847551
+     ],
+     [
+      4.8809517,
+      52.3847679
+     ],
+     [
+      4.8809221,
+      52.3848138
+     ],
+     [
+      4.880878,
+      52.3848612
+     ],
+     [
+      4.8808328,
+      52.3848942
+     ],
+     [
+      4.8808123,
+      52.3848839
+     ],
+     [
+      4.8807788,
+      52.3849087
+     ],
+     [
+      4.8807722,
+      52.3849126
+     ],
+     [
+      4.8807318,
+      52.3849329
+     ],
+     [
+      4.8807486,
+      52.3849455
+     ],
+     [
+      4.8806921,
+      52.3849735
+     ],
+     [
+      4.8806176,
+      52.3849992
+     ],
+     [
+      4.8805421,
+      52.3850172
+     ],
+     [
+      4.8805213,
+      52.3850045
+     ],
+     [
+      4.8804634,
+      52.3849692
+     ],
+     [
+      4.8804422,
+      52.3849817
+     ],
+     [
+      4.88043,
+      52.3849738
+     ],
+     [
+      4.8804162,
+      52.3849652
+     ],
+     [
+      4.8804024,
+      52.3849567
+     ],
+     [
+      4.8803886,
+      52.3849482
+     ],
+     [
+      4.8803777,
+      52.3849415
+     ],
+     [
+      4.8803669,
+      52.3849348
+     ],
+     [
+      4.880356,
+      52.3849282
+     ],
+     [
+      4.8803459,
+      52.384922
+     ],
+     [
+      4.8803375,
+      52.3849169
+     ],
+     [
+      4.8803364,
+      52.3849164
+     ],
+     [
+      4.880445,
+      52.384851
+     ],
+     [
+      4.8805377,
+      52.3849085
+     ],
+     [
+      4.8805882,
+      52.3848911
+     ],
+     [
+      4.8806418,
+      52.3848642
+     ],
+     [
+      4.8806264,
+      52.3848548
+     ],
+     [
+      4.8806942,
+      52.3848136
+     ],
+     [
+      4.8807105,
+      52.3848237
+     ],
+     [
+      4.8807637,
+      52.3847841
+     ],
+     [
+      4.8807853,
+      52.3847613
+     ],
+     [
+      4.8806797,
+      52.3846958
+     ],
+     [
+      4.8807779,
+      52.3846359
+     ],
+     [
+      4.8808812,
+      52.3846994
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-haarlemmerplein-bank",
+  "name": "Centre: former bank of 1973 in dark brown brick with concrete floors",
+  "modelUrl": "./models/modern-haarlemmerplein-bank.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012173018"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88448292,
+    52.38436152
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 20.9,
+   "widthMetres": 24.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.88448292,
+    52.38436152
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012173018 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1973,
+  "materialOverrides": {
+   "brick": "#5a4a42",
+   "stone": "#e2dfd6",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#a9a59b",
+   "sandstone": "#9b9c9a",
+   "blue": "#557391"
+  },
+  "attribution": {
+   "title": "Centre: former bank of 1973 in dark brown brick with concrete floors",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8843378,
+      52.3843775
+     ],
+     [
+      4.884311,
+      52.3843594
+     ],
+     [
+      4.8843441,
+      52.3843406
+     ],
+     [
+      4.8843415,
+      52.3843389
+     ],
+     [
+      4.8845025,
+      52.3842494
+     ],
+     [
+      4.8846741,
+      52.3843638
+     ],
+     [
+      4.8846497,
+      52.3843791
+     ],
+     [
+      4.8846349,
+      52.3843883
+     ],
+     [
+      4.8845997,
+      52.384365
+     ],
+     [
+      4.884578,
+      52.3843515
+     ],
+     [
+      4.8845429,
+      52.3843711
+     ],
+     [
+      4.8844253,
+      52.3844371
+     ],
+     [
+      4.8843365,
+      52.3843781
+     ],
+     [
+      4.8843378,
+      52.3843775
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-singel-munt",
+  "name": "Centre: shops and offices of 1977 between the Singel and the Kalverstraat in brown brick fronts",
+  "modelUrl": "./models/modern-singel-munt.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012175221"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89257741,
+    52.36722061
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 26.6,
+   "widthMetres": 50.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.89257741,
+    52.36722061
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012175221 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1977,
+  "materialOverrides": {
+   "brick": "#7d6a60",
+   "stone": "#dcdad2",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#9c9084",
+   "concrete": "#b4b0a6"
+  },
+  "attribution": {
+   "title": "Centre: shops and offices of 1977 between the Singel and the Kalverstraat in brown brick fronts",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8928046,
+      52.3672603
+     ],
+     [
+      4.8928028,
+      52.3672611
+     ],
+     [
+      4.8928032,
+      52.3672614
+     ],
+     [
+      4.892593,
+      52.3673554
+     ],
+     [
+      4.8925826,
+      52.36736
+     ],
+     [
+      4.8920649,
+      52.3671287
+     ],
+     [
+      4.8920682,
+      52.3671285
+     ],
+     [
+      4.8926034,
+      52.3671207
+     ],
+     [
+      4.8926695,
+      52.3671438
+     ],
+     [
+      4.8926306,
+      52.3671812
+     ],
+     [
+      4.8927287,
+      52.3672258
+     ],
+     [
+      4.8928046,
+      52.3672603
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-amstel-344",
+  "name": "Oost and Centre: office of 1973 on white posts by the Amstel under a zigzag roof of small gables",
+  "modelUrl": "./models/modern-amstel-344.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012171540"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90277652,
+    52.36049509
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 35,
+   "widthMetres": 41.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.90277652,
+    52.36049509
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012171540 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1973,
+  "materialOverrides": {
+   "brick": "#7a5f53",
+   "stone": "#d9d5ca",
+   "bronze": "#2b2d31",
+   "slate": "#6d6a68",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#9a9f9e",
+   "sandstone": "#6f5a4e"
+  },
+  "attribution": {
+   "title": "Oost and Centre: office of 1973 on white posts by the Amstel under a zigzag roof of small gables",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9029617,
+      52.3604241
+     ],
+     [
+      4.9029789,
+      52.3603912
+     ],
+     [
+      4.9030333,
+      52.3604078
+     ],
+     [
+      4.9030928,
+      52.3604128
+     ],
+     [
+      4.9029728,
+      52.3606501
+     ],
+     [
+      4.9029178,
+      52.3606346
+     ],
+     [
+      4.902857,
+      52.360628
+     ],
+     [
+      4.9028745,
+      52.3605941
+     ],
+     [
+      4.9028096,
+      52.3605819
+     ],
+     [
+      4.9028019,
+      52.3605972
+     ],
+     [
+      4.9026805,
+      52.360574
+     ],
+     [
+      4.9026094,
+      52.3605605
+     ],
+     [
+      4.9024815,
+      52.360536
+     ],
+     [
+      4.9024819,
+      52.3605352
+     ],
+     [
+      4.9024784,
+      52.3605345
+     ],
+     [
+      4.9025557,
+      52.3603466
+     ],
+     [
+      4.9025619,
+      52.3603476
+     ],
+     [
+      4.9025687,
+      52.3603341
+     ],
+     [
+      4.9029097,
+      52.3603986
+     ],
+     [
+      4.9029025,
+      52.3604128
+     ],
+     [
+      4.9029617,
+      52.3604241
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-sarphatistraat-1",
+  "name": "Oost and Centre: bank office of 1974 with a bronze grid hung before its glass between dark columns",
+  "modelUrl": "./models/modern-sarphatistraat-1.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012165431"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90166117,
+    52.3603069
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 40.3,
+   "widthMetres": 56.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.90166117,
+    52.3603069
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012165431 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1974,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#dcdad2",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#4a4745",
+   "sandstone": "#8a7460",
+   "ochre": "#b8a587",
+   "concrete": "#a3a099"
+  },
+  "attribution": {
+   "title": "Oost and Centre: bank office of 1974 with a bronze grid hung before its glass between dark columns",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.901223,
+      52.3602528
+     ],
+     [
+      4.9012779,
+      52.3601173
+     ],
+     [
+      4.9014202,
+      52.3601402
+     ],
+     [
+      4.9016212,
+      52.3601727
+     ],
+     [
+      4.9016248,
+      52.3601646
+     ],
+     [
+      4.9017172,
+      52.3601795
+     ],
+     [
+      4.9017136,
+      52.3601875
+     ],
+     [
+      4.9019149,
+      52.3602199
+     ],
+     [
+      4.9020567,
+      52.3602428
+     ],
+     [
+      4.9020511,
+      52.3602562
+     ],
+     [
+      4.9020527,
+      52.3602564
+     ],
+     [
+      4.9019824,
+      52.3604251
+     ],
+     [
+      4.9019575,
+      52.3604821
+     ],
+     [
+      4.9019344,
+      52.3604777
+     ],
+     [
+      4.9017987,
+      52.3604519
+     ],
+     [
+      4.9017755,
+      52.3604476
+     ],
+     [
+      4.9017598,
+      52.3604446
+     ],
+     [
+      4.9017384,
+      52.3604405
+     ],
+     [
+      4.9017181,
+      52.3604367
+     ],
+     [
+      4.9016879,
+      52.3604309
+     ],
+     [
+      4.9015138,
+      52.3603979
+     ],
+     [
+      4.9015514,
+      52.3603068
+     ],
+     [
+      4.901425,
+      52.3602868
+     ],
+     [
+      4.9012242,
+      52.360255
+     ],
+     [
+      4.901225,
+      52.3602531
+     ],
+     [
+      4.9012249,
+      52.3602531
+     ],
+     [
+      4.901223,
+      52.3602528
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-rode-kruisstraat",
+  "name": "Noord: college of 2017: three dark brick gables over pale brick, a dark gym and glass halls between",
+  "modelUrl": "./models/modern-rode-kruisstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012247688"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.93077458,
+    52.39527845
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 72.6,
+   "widthMetres": 86.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.93077458,
+    52.39527845
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012247688 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2017,
+  "materialOverrides": {
+   "brick": "#5f5049",
+   "stone": "#dcdad2",
+   "bronze": "#463f3b",
+   "slate": "#5d5a59",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#57504b",
+   "sandstone": "#b3a48c",
+   "concrete": "#aab4b5"
+  },
+  "attribution": {
+   "title": "Noord: college of 2017: three dark brick gables over pale brick, a dark gym and glass halls between",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9314112,
+      52.3952645
+     ],
+     [
+      4.9310634,
+      52.3953948
+     ],
+     [
+      4.9310558,
+      52.3953872
+     ],
+     [
+      4.930955,
+      52.3954248
+     ],
+     [
+      4.9309624,
+      52.3954325
+     ],
+     [
+      4.930725,
+      52.3955212
+     ],
+     [
+      4.9307182,
+      52.3955144
+     ],
+     [
+      4.9306902,
+      52.3955249
+     ],
+     [
+      4.9306967,
+      52.3955318
+     ],
+     [
+      4.9304241,
+      52.3956337
+     ],
+     [
+      4.9303418,
+      52.3955514
+     ],
+     [
+      4.9303831,
+      52.3955359
+     ],
+     [
+      4.9303204,
+      52.3954724
+     ],
+     [
+      4.9302784,
+      52.3954879
+     ],
+     [
+      4.9301352,
+      52.3953441
+     ],
+     [
+      4.9303701,
+      52.3952561
+     ],
+     [
+      4.9303772,
+      52.3952632
+     ],
+     [
+      4.9304427,
+      52.3952387
+     ],
+     [
+      4.930436,
+      52.3952316
+     ],
+     [
+      4.9306732,
+      52.3951428
+     ],
+     [
+      4.9306809,
+      52.3951505
+     ],
+     [
+      4.9307818,
+      52.395113
+     ],
+     [
+      4.9307664,
+      52.3950975
+     ],
+     [
+      4.9310136,
+      52.3950051
+     ],
+     [
+      4.9310151,
+      52.3950067
+     ],
+     [
+      4.9310758,
+      52.3949839
+     ],
+     [
+      4.931097,
+      52.3950049
+     ],
+     [
+      4.9310992,
+      52.3950041
+     ],
+     [
+      4.9311591,
+      52.3950639
+     ],
+     [
+      4.9311494,
+      52.3950674
+     ],
+     [
+      4.9312203,
+      52.3951384
+     ],
+     [
+      4.9312677,
+      52.3951207
+     ],
+     [
+      4.9314112,
+      52.3952645
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-bosrankstraat",
+  "name": "Noord: red brick tower of 2015 with jumping windows and deep end balconies, and a low block behind",
+  "modelUrl": "./models/modern-bosrankstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012243788",
+   "tower:NL.IMBAG.Pand.0363100012243788"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90615992,
+    52.39736643
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 83.9,
+   "widthMetres": 68.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.90615992,
+    52.39736643
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012243788 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2015,
+  "materialOverrides": {
+   "brick": "#6e473e",
+   "stone": "#dcdad2",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e"
+  },
+  "attribution": {
+   "title": "Noord: red brick tower of 2015 with jumping windows and deep end balconies, and a low block behind",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.905491,
+      52.3969756
+     ],
+     [
+      4.9058524,
+      52.3968368
+     ],
+     [
+      4.9058554,
+      52.3968356
+     ],
+     [
+      4.9063621,
+      52.3973291
+     ],
+     [
+      4.9063825,
+      52.3973212
+     ],
+     [
+      4.9064989,
+      52.3974343
+     ],
+     [
+      4.9064783,
+      52.3974423
+     ],
+     [
+      4.9064051,
+      52.3974703
+     ],
+     [
+      4.9063536,
+      52.3974901
+     ],
+     [
+      4.9062886,
+      52.3975151
+     ],
+     [
+      4.9062611,
+      52.3975256
+     ],
+     [
+      4.9061497,
+      52.3975683
+     ],
+     [
+      4.9061137,
+      52.3975822
+     ],
+     [
+      4.9060925,
+      52.3975903
+     ],
+     [
+      4.9059763,
+      52.3974772
+     ],
+     [
+      4.9059976,
+      52.397469
+     ],
+     [
+      4.905491,
+      52.3969756
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-papaverweg",
+  "name": "Noord: flats of 2017 in pale striped brick with loggias that jump from floor to floor",
+  "modelUrl": "./models/modern-papaverweg.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012245809"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90552854,
+    52.39655138
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 42.4,
+   "widthMetres": 48.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.90552854,
+    52.39655138
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012245809 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2017,
+  "materialOverrides": {
+   "brick": "#a08f77",
+   "stone": "#d9d7d0",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#cdc0a4",
+   "ochre": "#b7b4ad",
+   "concrete": "#b0b7b6"
+  },
+  "attribution": {
+   "title": "Noord: flats of 2017 in pale striped brick with loggias that jump from floor to floor",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9050796,
+      52.3965747
+     ],
+     [
+      4.9056227,
+      52.3963667
+     ],
+     [
+      4.9056654,
+      52.3964083
+     ],
+     [
+      4.905759,
+      52.3964995
+     ],
+     [
+      4.9057951,
+      52.3965348
+     ],
+     [
+      4.9057982,
+      52.3965378
+     ],
+     [
+      4.9052558,
+      52.3967462
+     ],
+     [
+      4.9052524,
+      52.3967429
+     ],
+     [
+      4.9050796,
+      52.3965747
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-wittenburg-slager",
+  "name": "Oost and Centre: corner of 1987 with balconies between two brick fronts over a butcher",
+  "modelUrl": "./models/modern-wittenburg-slager.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012170324"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91954053,
+    52.36977526
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 17.6,
+   "widthMetres": 17.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.91954053,
+    52.36977526
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012170324 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1987,
+  "materialOverrides": {
+   "brick": "#8f7c6a",
+   "stone": "#e4e0d4",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#6d5c52",
+   "concrete": "#a5abac"
+  },
+  "attribution": {
+   "title": "Oost and Centre: corner of 1987 with balconies between two brick fronts over a butcher",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.919671,
+      52.3698077
+     ],
+     [
+      4.9195858,
+      52.3698589
+     ],
+     [
+      4.9195848,
+      52.3698595
+     ],
+     [
+      4.9195039,
+      52.3698088
+     ],
+     [
+      4.9195124,
+      52.3698038
+     ],
+     [
+      4.9194816,
+      52.3697845
+     ],
+     [
+      4.9194731,
+      52.3697896
+     ],
+     [
+      4.9194171,
+      52.3697546
+     ],
+     [
+      4.9194746,
+      52.3697339
+     ],
+     [
+      4.9194744,
+      52.3697337
+     ],
+     [
+      4.9195696,
+      52.3697008
+     ],
+     [
+      4.9195699,
+      52.369701
+     ],
+     [
+      4.9196264,
+      52.3697577
+     ],
+     [
+      4.9196226,
+      52.3697591
+     ],
+     [
+      4.919671,
+      52.3698077
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-irenestraat",
+  "name": "Zuid: the charity lotteries' office, rebuilt in 2018 under a roof of metal leaves",
+  "modelUrl": "./models/modern-irenestraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012092384"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87576555,
+    52.34145664
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 53.2,
+   "widthMetres": 80.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.87576555,
+    52.34145664
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012092384 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2018,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#d8d6cd",
+   "bronze": "#6b5545",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#7f8378",
+   "greyBrick": "#454a4e",
+   "concrete": "#b4bbb8",
+   "sandstone": "#8d6f56",
+   "blue": "#8295a3"
+  },
+  "attribution": {
+   "title": "Zuid: the charity lotteries' office, rebuilt in 2018 under a roof of metal leaves",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8762512,
+      52.3416579
+     ],
+     [
+      4.8758219,
+      52.3416416
+     ],
+     [
+      4.8757111,
+      52.3416374
+     ],
+     [
+      4.8757012,
+      52.3416371
+     ],
+     [
+      4.8756659,
+      52.3416357
+     ],
+     [
+      4.8756207,
+      52.3416341
+     ],
+     [
+      4.8756203,
+      52.3416387
+     ],
+     [
+      4.8755788,
+      52.3416372
+     ],
+     [
+      4.8753463,
+      52.3416284
+     ],
+     [
+      4.8753468,
+      52.341624
+     ],
+     [
+      4.8753127,
+      52.3416228
+     ],
+     [
+      4.8750792,
+      52.3416142
+     ],
+     [
+      4.8750777,
+      52.3416141
+     ],
+     [
+      4.8751001,
+      52.3413886
+     ],
+     [
+      4.8751167,
+      52.3412233
+     ],
+     [
+      4.8751208,
+      52.3411819
+     ],
+     [
+      4.8751215,
+      52.3411749
+     ],
+     [
+      4.8759905,
+      52.3412076
+     ],
+     [
+      4.8759904,
+      52.3412083
+     ],
+     [
+      4.8759777,
+      52.3413397
+     ],
+     [
+      4.875977,
+      52.3413505
+     ],
+     [
+      4.8759839,
+      52.3413519
+     ],
+     [
+      4.87599,
+      52.3413541
+     ],
+     [
+      4.8759953,
+      52.3413572
+     ],
+     [
+      4.8759992,
+      52.3413609
+     ],
+     [
+      4.8760017,
+      52.341365
+     ],
+     [
+      4.8760022,
+      52.3413667
+     ],
+     [
+      4.8760024,
+      52.3413684
+     ],
+     [
+      4.8760023,
+      52.3413701
+     ],
+     [
+      4.8760019,
+      52.3413718
+     ],
+     [
+      4.8760013,
+      52.3413734
+     ],
+     [
+      4.876038,
+      52.3413748
+     ],
+     [
+      4.8760272,
+      52.3414841
+     ],
+     [
+      4.8759635,
+      52.3414818
+     ],
+     [
+      4.8759605,
+      52.3415117
+     ],
+     [
+      4.8760876,
+      52.3415166
+     ],
+     [
+      4.8762406,
+      52.3415225
+     ],
+     [
+      4.8762648,
+      52.3415234
+     ],
+     [
+      4.8762512,
+      52.3416579
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-mosplein",
+  "name": "Noord: brick church of 1952, now the Coptic Orthodox church, with a bell gable, a columned porch and its presbytery",
+  "modelUrl": "./models/modern-mosplein.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012127780"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91319752,
+    52.39306655
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 33.6,
+   "widthMetres": 29.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.91319752,
+    52.39306655
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012127780 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1952,
+  "materialOverrides": {
+   "brick": "#93594a",
+   "stone": "#e8e3d6",
+   "bronze": "#2b2d31",
+   "slate": "#6e4a3f",
+   "glass": "#647a84",
+   "copper": "#5b5a4c",
+   "greyBrick": "#454a4e",
+   "red": "#a5503d",
+   "ochre": "#b98a43",
+   "green": "#7f9a63",
+   "blue": "#4c74a3",
+   "sandstone": "#a79f92"
+  },
+  "attribution": {
+   "title": "Noord: brick church of 1952, now the Coptic Orthodox church, with a bell gable, a columned porch and its presbytery",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9132649,
+      52.3931385
+     ],
+     [
+      4.9133985,
+      52.3931355
+     ],
+     [
+      4.9134293,
+      52.3931348
+     ],
+     [
+      4.9134297,
+      52.39314
+     ],
+     [
+      4.9134494,
+      52.3931394
+     ],
+     [
+      4.9134515,
+      52.3931672
+     ],
+     [
+      4.9134318,
+      52.3931677
+     ],
+     [
+      4.9134336,
+      52.3931917
+     ],
+     [
+      4.9133054,
+      52.3931947
+     ],
+     [
+      4.9132834,
+      52.3931953
+     ],
+     [
+      4.9132408,
+      52.3931963
+     ],
+     [
+      4.91324,
+      52.3931972
+     ],
+     [
+      4.9130193,
+      52.3932024
+     ],
+     [
+      4.9130173,
+      52.3931758
+     ],
+     [
+      4.9130161,
+      52.3931594
+     ],
+     [
+      4.9130406,
+      52.3931587
+     ],
+     [
+      4.9130392,
+      52.3931371
+     ],
+     [
+      4.9130293,
+      52.3929867
+     ],
+     [
+      4.9130285,
+      52.3929741
+     ],
+     [
+      4.9130284,
+      52.392974
+     ],
+     [
+      4.9130259,
+      52.3929364
+     ],
+     [
+      4.9130237,
+      52.3929022
+     ],
+     [
+      4.9130915,
+      52.3929004
+     ],
+     [
+      4.9130919,
+      52.3929079
+     ],
+     [
+      4.9130934,
+      52.3929349
+     ],
+     [
+      4.9131235,
+      52.3929341
+     ],
+     [
+      4.9131848,
+      52.3929326
+     ],
+     [
+      4.9132013,
+      52.3929322
+     ],
+     [
+      4.9132226,
+      52.3929317
+     ],
+     [
+      4.9132241,
+      52.3929549
+     ],
+     [
+      4.9132243,
+      52.3929567
+     ],
+     [
+      4.9132364,
+      52.3931391
+     ],
+     [
+      4.9132649,
+      52.3931385
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-vermeerstraat",
+  "name": "Zuid: red brick offices with grey courses under a wide low roof",
+  "modelUrl": "./models/modern-vermeerstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012093534"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88491162,
+    52.3583388
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 21.8,
+   "widthMetres": 28.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88491162,
+    52.3583388
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012093534 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1965,
+  "materialOverrides": {
+   "brick": "#8a5044",
+   "stone": "#e2ded3",
+   "bronze": "#2b2d31",
+   "slate": "#6c6763",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#a6a097"
+  },
+  "attribution": {
+   "title": "Zuid: red brick offices with grey courses under a wide low roof",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.885194,
+      52.3583688
+     ],
+     [
+      4.8851948,
+      52.3583708
+     ],
+     [
+      4.8848291,
+      52.3584207
+     ],
+     [
+      4.8848148,
+      52.3583847
+     ],
+     [
+      4.8848132,
+      52.3583849
+     ],
+     [
+      4.8848066,
+      52.3583623
+     ],
+     [
+      4.8848285,
+      52.3583593
+     ],
+     [
+      4.8848184,
+      52.3583316
+     ],
+     [
+      4.8847966,
+      52.3583346
+     ],
+     [
+      4.8847885,
+      52.3583123
+     ],
+     [
+      4.88479,
+      52.358312
+     ],
+     [
+      4.8847766,
+      52.3582749
+     ],
+     [
+      4.8851423,
+      52.358226
+     ],
+     [
+      4.8851693,
+      52.3583004
+     ],
+     [
+      4.885194,
+      52.3583688
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-danzigerkade",
+  "name": "Houthavens: school for wood and furniture of 2014 in woven brick with a slotted top floor",
+  "modelUrl": "./models/modern-danzigerkade.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012246062"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87853548,
+    52.39267672
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 65.5,
+   "widthMetres": 62
+  },
+  "surveyed": {
+   "anchor": [
+    4.87853548,
+    52.39267672
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012246062 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2014,
+  "materialOverrides": {
+   "brick": "#6d5546",
+   "stone": "#dcdad2",
+   "bronze": "#6e655d",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#8f8378"
+  },
+  "attribution": {
+   "title": "Houthavens: school for wood and furniture of 2014 in woven brick with a slotted top floor",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8786981,
+      52.3928616
+     ],
+     [
+      4.8786958,
+      52.3928604
+     ],
+     [
+      4.8786259,
+      52.3929109
+     ],
+     [
+      4.8786067,
+      52.3929011
+     ],
+     [
+      4.8785997,
+      52.3929062
+     ],
+     [
+      4.8785961,
+      52.3929043
+     ],
+     [
+      4.8785748,
+      52.3929195
+     ],
+     [
+      4.8785786,
+      52.3929215
+     ],
+     [
+      4.8785647,
+      52.3929315
+     ],
+     [
+      4.8785609,
+      52.3929295
+     ],
+     [
+      4.8785397,
+      52.3929447
+     ],
+     [
+      4.8785436,
+      52.3929467
+     ],
+     [
+      4.8784665,
+      52.3930025
+     ],
+     [
+      4.8784644,
+      52.3930015
+     ],
+     [
+      4.8781194,
+      52.3928221
+     ],
+     [
+      4.8781144,
+      52.3928195
+     ],
+     [
+      4.8782538,
+      52.3927191
+     ],
+     [
+      4.8782617,
+      52.3927133
+     ],
+     [
+      4.8782659,
+      52.3927156
+     ],
+     [
+      4.8782871,
+      52.3927003
+     ],
+     [
+      4.8782828,
+      52.3926981
+     ],
+     [
+      4.8782966,
+      52.3926881
+     ],
+     [
+      4.878301,
+      52.3926904
+     ],
+     [
+      4.8783221,
+      52.392675
+     ],
+     [
+      4.8783179,
+      52.3926728
+     ],
+     [
+      4.8783318,
+      52.3926628
+     ],
+     [
+      4.878336,
+      52.392665
+     ],
+     [
+      4.8783572,
+      52.3926497
+     ],
+     [
+      4.8783529,
+      52.3926475
+     ],
+     [
+      4.8784368,
+      52.392587
+     ],
+     [
+      4.8784411,
+      52.3925892
+     ],
+     [
+      4.8784622,
+      52.3925739
+     ],
+     [
+      4.8784579,
+      52.3925717
+     ],
+     [
+      4.878507,
+      52.3925364
+     ],
+     [
+      4.8785113,
+      52.3925386
+     ],
+     [
+      4.8785325,
+      52.3925233
+     ],
+     [
+      4.8785282,
+      52.3925211
+     ],
+     [
+      4.8785353,
+      52.392516
+     ],
+     [
+      4.8785421,
+      52.3925111
+     ],
+     [
+      4.8785463,
+      52.3925133
+     ],
+     [
+      4.8785674,
+      52.3924981
+     ],
+     [
+      4.8785632,
+      52.3924959
+     ],
+     [
+      4.8786122,
+      52.3924606
+     ],
+     [
+      4.8786164,
+      52.3924627
+     ],
+     [
+      4.8786376,
+      52.3924475
+     ],
+     [
+      4.8786334,
+      52.3924453
+     ],
+     [
+      4.8786754,
+      52.3924151
+     ],
+     [
+      4.8787288,
+      52.3924428
+     ],
+     [
+      4.8787252,
+      52.3924454
+     ],
+     [
+      4.8787503,
+      52.3924584
+     ],
+     [
+      4.8787539,
+      52.3924558
+     ],
+     [
+      4.8789488,
+      52.3925572
+     ],
+     [
+      4.8790271,
+      52.3925979
+     ],
+     [
+      4.8788865,
+      52.3926989
+     ],
+     [
+      4.8789057,
+      52.3927089
+     ],
+     [
+      4.8788354,
+      52.3927592
+     ],
+     [
+      4.8788382,
+      52.3927606
+     ],
+     [
+      4.8786981,
+      52.3928616
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-ndsm-smederij",
+  "name": "Noord: old smithy of the shipyard: brick panels in a white steel frame under rows of roof lights",
+  "modelUrl": "./models/modern-ndsm-smederij.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012093139"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89402573,
+    52.4008532
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 57.8,
+   "widthMetres": 56.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.89402573,
+    52.4008532
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012093139 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1989,
+  "materialOverrides": {
+   "brick": "#8f6752",
+   "stone": "#e2dfd6",
+   "bronze": "#4a4644",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "red": "#8a4a3a",
+   "green": "#56665f",
+   "concrete": "#a5a8a6",
+   "blue": "#7f95a5"
+  },
+  "attribution": {
+   "title": "Noord: old smithy of the shipyard: brick panels in a white steel frame under rows of roof lights",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8935986,
+      52.4007987
+     ],
+     [
+      4.8938125,
+      52.4006986
+     ],
+     [
+      4.8940263,
+      52.4005984
+     ],
+     [
+      4.8944282,
+      52.4009194
+     ],
+     [
+      4.8942858,
+      52.4009859
+     ],
+     [
+      4.8940031,
+      52.4011182
+     ],
+     [
+      4.8935986,
+      52.4007987
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-westerdok",
+  "name": "Westerdok: wedge of flats of 2009 in dark red brick with stacked glass balconies and a glazed white storey",
+  "modelUrl": "./models/modern-westerdok.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012186002"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89212448,
+    52.3873692
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 71.6,
+   "widthMetres": 25.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89212448,
+    52.3873692
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012186002 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2009,
+  "materialOverrides": {
+   "brick": "#6b433a",
+   "stone": "#d9d6cc",
+   "bronze": "#5a4a40",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#c9ccca",
+   "blue": "#a9bfc2"
+  },
+  "attribution": {
+   "title": "Westerdok: wedge of flats of 2009 in dark red brick with stacked glass balconies and a glazed white storey",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8920258,
+      52.3877364
+     ],
+     [
+      4.8920131,
+      52.3877344
+     ],
+     [
+      4.8919378,
+      52.38711
+     ],
+     [
+      4.8923085,
+      52.3870938
+     ],
+     [
+      4.8922402,
+      52.3872486
+     ],
+     [
+      4.8922215,
+      52.387292
+     ],
+     [
+      4.8920258,
+      52.3877364
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-ruijterkade-6",
+  "name": "Centre: office of the 1960s in new grey-brown bands with glass rooms that hang out over the quay",
+  "modelUrl": "./models/modern-ruijterkade-6.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012165120"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89512393,
+    52.38182524
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 57.2,
+   "widthMetres": 39
+  },
+  "surveyed": {
+   "anchor": [
+    4.89512393,
+    52.38182524
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012165120 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1965,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#b9b3a8",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#3f454b",
+   "sandstone": "#8d857b",
+   "concrete": "#8f8e8a"
+  },
+  "attribution": {
+   "title": "Centre: office of the 1960s in new grey-brown bands with glass rooms that hang out over the quay",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8953996,
+      52.3818579
+     ],
+     [
+      4.8954343,
+      52.3818939
+     ],
+     [
+      4.8953898,
+      52.3819255
+     ],
+     [
+      4.895036,
+      52.3821768
+     ],
+     [
+      4.895023,
+      52.3821697
+     ],
+     [
+      4.8949977,
+      52.3821868
+     ],
+     [
+      4.8950114,
+      52.3821944
+     ],
+     [
+      4.8950123,
+      52.3821943
+     ],
+     [
+      4.8950083,
+      52.382197
+     ],
+     [
+      4.8948589,
+      52.3821181
+     ],
+     [
+      4.8948621,
+      52.3821156
+     ],
+     [
+      4.8948628,
+      52.3821151
+     ],
+     [
+      4.8948766,
+      52.3821226
+     ],
+     [
+      4.8949013,
+      52.3821049
+     ],
+     [
+      4.8948875,
+      52.3820977
+     ],
+     [
+      4.8951656,
+      52.3819003
+     ],
+     [
+      4.8951571,
+      52.3818962
+     ],
+     [
+      4.8951549,
+      52.3818949
+     ],
+     [
+      4.8951529,
+      52.3818935
+     ],
+     [
+      4.8951511,
+      52.3818921
+     ],
+     [
+      4.8951495,
+      52.3818905
+     ],
+     [
+      4.8951481,
+      52.3818889
+     ],
+     [
+      4.8951469,
+      52.3818872
+     ],
+     [
+      4.895146,
+      52.3818854
+     ],
+     [
+      4.8951454,
+      52.3818837
+     ],
+     [
+      4.895145,
+      52.3818818
+     ],
+     [
+      4.8951449,
+      52.38188
+     ],
+     [
+      4.895145,
+      52.3818782
+     ],
+     [
+      4.8951454,
+      52.3818763
+     ],
+     [
+      4.8951461,
+      52.3818744
+     ],
+     [
+      4.8951471,
+      52.3818724
+     ],
+     [
+      4.8951485,
+      52.3818706
+     ],
+     [
+      4.8951501,
+      52.3818688
+     ],
+     [
+      4.895152,
+      52.3818671
+     ],
+     [
+      4.8951541,
+      52.3818656
+     ],
+     [
+      4.8951565,
+      52.3818642
+     ],
+     [
+      4.8951591,
+      52.3818629
+     ],
+     [
+      4.8951618,
+      52.3818618
+     ],
+     [
+      4.8951648,
+      52.3818608
+     ],
+     [
+      4.8951718,
+      52.3818584
+     ],
+     [
+      4.8950626,
+      52.3817453
+     ],
+     [
+      4.8951349,
+      52.3817191
+     ],
+     [
+      4.8951231,
+      52.3817063
+     ],
+     [
+      4.8951222,
+      52.3817052
+     ],
+     [
+      4.8951214,
+      52.381704
+     ],
+     [
+      4.8951208,
+      52.3817028
+     ],
+     [
+      4.8951204,
+      52.3817015
+     ],
+     [
+      4.8951201,
+      52.3817002
+     ],
+     [
+      4.8951201,
+      52.3816989
+     ],
+     [
+      4.8951202,
+      52.3816977
+     ],
+     [
+      4.8951204,
+      52.3816964
+     ],
+     [
+      4.8951209,
+      52.3816951
+     ],
+     [
+      4.8951216,
+      52.3816939
+     ],
+     [
+      4.8951224,
+      52.3816927
+     ],
+     [
+      4.8951233,
+      52.3816916
+     ],
+     [
+      4.8951245,
+      52.3816905
+     ],
+     [
+      4.8951257,
+      52.3816895
+     ],
+     [
+      4.8951272,
+      52.3816885
+     ],
+     [
+      4.8951287,
+      52.3816876
+     ],
+     [
+      4.8951304,
+      52.3816869
+     ],
+     [
+      4.8951321,
+      52.3816862
+     ],
+     [
+      4.895134,
+      52.3816855
+     ],
+     [
+      4.8951359,
+      52.381685
+     ],
+     [
+      4.8951379,
+      52.3816846
+     ],
+     [
+      4.89514,
+      52.3816844
+     ],
+     [
+      4.8951421,
+      52.3816842
+     ],
+     [
+      4.8951442,
+      52.3816841
+     ],
+     [
+      4.8951463,
+      52.3816841
+     ],
+     [
+      4.8951484,
+      52.3816843
+     ],
+     [
+      4.8951504,
+      52.3816845
+     ],
+     [
+      4.8951525,
+      52.3816849
+     ],
+     [
+      4.8951544,
+      52.3816854
+     ],
+     [
+      4.8951563,
+      52.381686
+     ],
+     [
+      4.8951581,
+      52.3816866
+     ],
+     [
+      4.8951598,
+      52.3816874
+     ],
+     [
+      4.8951614,
+      52.3816882
+     ],
+     [
+      4.8951628,
+      52.3816892
+     ],
+     [
+      4.8951641,
+      52.3816902
+     ],
+     [
+      4.8951653,
+      52.3816912
+     ],
+     [
+      4.8951772,
+      52.3817039
+     ],
+     [
+      4.8952328,
+      52.3816842
+     ],
+     [
+      4.8953996,
+      52.3818579
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-witten-1973",
+  "name": "Westerpark: brown block of 1973 over an arcade, joined to two fronts of about 1880 with cream cornices",
+  "modelUrl": "./models/modern-witten-1973.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012105914"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.876498,
+    52.38335142
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 43.6,
+   "widthMetres": 51.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.876498,
+    52.38335142
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012105914 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1973,
+  "materialOverrides": {
+   "brick": "#7d6557",
+   "stone": "#e3ddcb",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "ochre": "#87594a",
+   "sandstone": "#6d625b",
+   "red": "#9c3a34"
+  },
+  "attribution": {
+   "title": "Westerpark: brown block of 1973 over an arcade, joined to two fronts of about 1880 with cream cornices",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8762321,
+      52.3834781
+     ],
+     [
+      4.8762312,
+      52.3834776
+     ],
+     [
+      4.8762277,
+      52.3834798
+     ],
+     [
+      4.8762032,
+      52.3834646
+     ],
+     [
+      4.8762062,
+      52.3834628
+     ],
+     [
+      4.8761363,
+      52.3834199
+     ],
+     [
+      4.8759615,
+      52.3833125
+     ],
+     [
+      4.8759624,
+      52.383312
+     ],
+     [
+      4.8760616,
+      52.3832532
+     ],
+     [
+      4.8760778,
+      52.3832438
+     ],
+     [
+      4.8761876,
+      52.3833114
+     ],
+     [
+      4.8762774,
+      52.3832568
+     ],
+     [
+      4.8762862,
+      52.3832623
+     ],
+     [
+      4.8763717,
+      52.3833149
+     ],
+     [
+      4.876441,
+      52.3832742
+     ],
+     [
+      4.8764121,
+      52.3832563
+     ],
+     [
+      4.8763559,
+      52.3832209
+     ],
+     [
+      4.8765002,
+      52.3831351
+     ],
+     [
+      4.8767095,
+      52.3832671
+     ],
+     [
+      4.8767099,
+      52.3832668
+     ],
+     [
+      4.876714,
+      52.3832694
+     ],
+     [
+      4.8767129,
+      52.38327
+     ],
+     [
+      4.8767139,
+      52.3832714
+     ],
+     [
+      4.8767146,
+      52.3832727
+     ],
+     [
+      4.8767151,
+      52.3832742
+     ],
+     [
+      4.8767154,
+      52.3832756
+     ],
+     [
+      4.8767155,
+      52.3832771
+     ],
+     [
+      4.8767154,
+      52.3832785
+     ],
+     [
+      4.876715,
+      52.38328
+     ],
+     [
+      4.8767144,
+      52.3832814
+     ],
+     [
+      4.8767142,
+      52.3832819
+     ],
+     [
+      4.8767139,
+      52.3832823
+     ],
+     [
+      4.8767137,
+      52.3832828
+     ],
+     [
+      4.8767133,
+      52.3832832
+     ],
+     [
+      4.876713,
+      52.3832837
+     ],
+     [
+      4.8767127,
+      52.3832841
+     ],
+     [
+      4.8767137,
+      52.3832848
+     ],
+     [
+      4.8767094,
+      52.3832873
+     ],
+     [
+      4.8767082,
+      52.3832866
+     ],
+     [
+      4.8766762,
+      52.3833057
+     ],
+     [
+      4.8766778,
+      52.3833068
+     ],
+     [
+      4.8766736,
+      52.3833093
+     ],
+     [
+      4.876672,
+      52.3833083
+     ],
+     [
+      4.8766399,
+      52.3833275
+     ],
+     [
+      4.8766415,
+      52.3833285
+     ],
+     [
+      4.8766373,
+      52.383331
+     ],
+     [
+      4.8766357,
+      52.38333
+     ],
+     [
+      4.8766036,
+      52.3833492
+     ],
+     [
+      4.8766052,
+      52.3833502
+     ],
+     [
+      4.876601,
+      52.3833527
+     ],
+     [
+      4.8765994,
+      52.3833517
+     ],
+     [
+      4.8765673,
+      52.3833709
+     ],
+     [
+      4.8765689,
+      52.3833719
+     ],
+     [
+      4.8765647,
+      52.3833744
+     ],
+     [
+      4.8765631,
+      52.3833734
+     ],
+     [
+      4.876531,
+      52.3833926
+     ],
+     [
+      4.8765326,
+      52.3833936
+     ],
+     [
+      4.8765284,
+      52.3833962
+     ],
+     [
+      4.8765268,
+      52.3833951
+     ],
+     [
+      4.8765174,
+      52.3834008
+     ],
+     [
+      4.876519,
+      52.3834018
+     ],
+     [
+      4.8765148,
+      52.3834043
+     ],
+     [
+      4.8765133,
+      52.3834035
+     ],
+     [
+      4.8765097,
+      52.3834059
+     ],
+     [
+      4.8764589,
+      52.3834365
+     ],
+     [
+      4.8764542,
+      52.3834393
+     ],
+     [
+      4.8764023,
+      52.3834705
+     ],
+     [
+      4.8763977,
+      52.3834733
+     ],
+     [
+      4.8763463,
+      52.3835042
+     ],
+     [
+      4.8763416,
+      52.383507
+     ],
+     [
+      4.8763142,
+      52.3835235
+     ],
+     [
+      4.8763095,
+      52.3835263
+     ],
+     [
+      4.8763049,
+      52.3835234
+     ],
+     [
+      4.8762783,
+      52.3835069
+     ],
+     [
+      4.8762737,
+      52.383504
+     ],
+     [
+      4.8762367,
+      52.383481
+     ],
+     [
+      4.8762321,
+      52.3834781
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-wibautstraat-87",
+  "name": "Oost and Centre: brown brick shops and flats of 1983 with yellow balcony rails and a blue shop front",
+  "modelUrl": "./models/modern-wibautstraat-87.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012068680"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91153797,
+    52.35629854
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 53.6,
+   "widthMetres": 39.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.91153797,
+    52.35629854
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012068680 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1983,
+  "materialOverrides": {
+   "brick": "#866b5b",
+   "stone": "#d8d7d0",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#6f594d",
+   "sandstone": "#b9b2a4",
+   "ochre": "#c0a63e",
+   "blue": "#2f6793",
+   "red": "#a3322f"
+  },
+  "attribution": {
+   "title": "Oost and Centre: brown brick shops and flats of 1983 with yellow balcony rails and a blue shop front",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.911641,
+      52.356312
+     ],
+     [
+      4.9119039,
+      52.3563781
+     ],
+     [
+      4.9118676,
+      52.3564322
+     ],
+     [
+      4.9117993,
+      52.3565341
+     ],
+     [
+      4.911748,
+      52.3565212
+     ],
+     [
+      4.9116608,
+      52.3564993
+     ],
+     [
+      4.911539,
+      52.3564687
+     ],
+     [
+      4.9115454,
+      52.3564591
+     ],
+     [
+      4.9115091,
+      52.35645
+     ],
+     [
+      4.9114718,
+      52.3564406
+     ],
+     [
+      4.9114658,
+      52.3564504
+     ],
+     [
+      4.9113268,
+      52.3564185
+     ],
+     [
+      4.911347,
+      52.356386
+     ],
+     [
+      4.9113511,
+      52.3563792
+     ],
+     [
+      4.9113841,
+      52.3563258
+     ],
+     [
+      4.9114014,
+      52.356298
+     ],
+     [
+      4.911404,
+      52.3562936
+     ],
+     [
+      4.9114214,
+      52.3562655
+     ],
+     [
+      4.9114232,
+      52.3562626
+     ],
+     [
+      4.911402,
+      52.3562577
+     ],
+     [
+      4.9114358,
+      52.356203
+     ],
+     [
+      4.911457,
+      52.3562079
+     ],
+     [
+      4.9114978,
+      52.3561418
+     ],
+     [
+      4.9114767,
+      52.356137
+     ],
+     [
+      4.9115105,
+      52.3560819
+     ],
+     [
+      4.9115318,
+      52.3560868
+     ],
+     [
+      4.9115537,
+      52.3560513
+     ],
+     [
+      4.9115551,
+      52.3560516
+     ],
+     [
+      4.9116923,
+      52.3560836
+     ],
+     [
+      4.9117355,
+      52.3560937
+     ],
+     [
+      4.9116182,
+      52.3562835
+     ],
+     [
+      4.911641,
+      52.356312
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-middenlaan-4",
+  "name": "Oost and Centre: cream corner house of 1986 with balconies let into the walls and a round window",
+  "modelUrl": "./models/modern-middenlaan-4.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012170502"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90949724,
+    52.36704571
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 21.2,
+   "widthMetres": 25.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.90949724,
+    52.36704571
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012170502 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1986,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#dcd8cc",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#cbc5b6"
+  },
+  "attribution": {
+   "title": "Oost and Centre: cream corner house of 1986 with balconies let into the walls and a round window",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9095214,
+      52.3670569
+     ],
+     [
+      4.9095219,
+      52.367058
+     ],
+     [
+      4.9095222,
+      52.3670591
+     ],
+     [
+      4.9095224,
+      52.3670603
+     ],
+     [
+      4.9095224,
+      52.3670614
+     ],
+     [
+      4.9095223,
+      52.3670626
+     ],
+     [
+      4.909522,
+      52.3670637
+     ],
+     [
+      4.9095216,
+      52.3670648
+     ],
+     [
+      4.909521,
+      52.3670659
+     ],
+     [
+      4.9095202,
+      52.3670669
+     ],
+     [
+      4.9095193,
+      52.367068
+     ],
+     [
+      4.9095183,
+      52.3670689
+     ],
+     [
+      4.9095171,
+      52.3670698
+     ],
+     [
+      4.9095158,
+      52.3670707
+     ],
+     [
+      4.9095144,
+      52.3670714
+     ],
+     [
+      4.9095129,
+      52.3670721
+     ],
+     [
+      4.9095113,
+      52.3670727
+     ],
+     [
+      4.9095096,
+      52.3670733
+     ],
+     [
+      4.9095079,
+      52.3670737
+     ],
+     [
+      4.9095061,
+      52.3670741
+     ],
+     [
+      4.9095042,
+      52.3670743
+     ],
+     [
+      4.9095023,
+      52.3670745
+     ],
+     [
+      4.9095004,
+      52.3670745
+     ],
+     [
+      4.9094985,
+      52.3670745
+     ],
+     [
+      4.9094966,
+      52.3670743
+     ],
+     [
+      4.9094948,
+      52.3670741
+     ],
+     [
+      4.9094929,
+      52.3670737
+     ],
+     [
+      4.9094912,
+      52.3670733
+     ],
+     [
+      4.9094895,
+      52.3670727
+     ],
+     [
+      4.9094879,
+      52.3670721
+     ],
+     [
+      4.9094864,
+      52.3670714
+     ],
+     [
+      4.909485,
+      52.3670706
+     ],
+     [
+      4.9094837,
+      52.3670698
+     ],
+     [
+      4.9093755,
+      52.367107
+     ],
+     [
+      4.9092565,
+      52.3669768
+     ],
+     [
+      4.9093981,
+      52.3669284
+     ],
+     [
+      4.909402,
+      52.3669198
+     ],
+     [
+      4.9094115,
+      52.3669165
+     ],
+     [
+      4.909442,
+      52.3669498
+     ],
+     [
+      4.9095345,
+      52.3669181
+     ],
+     [
+      4.9095415,
+      52.3669257
+     ],
+     [
+      4.9096279,
+      52.3670197
+     ],
+     [
+      4.9096282,
+      52.3670199
+     ],
+     [
+      4.9095214,
+      52.3670569
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-vijzelgracht-51",
+  "name": "Centre: office of 1967 in pale slabs with small deep windows over a tall dark shop floor",
+  "modelUrl": "./models/modern-vijzelgracht-51.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012168285"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89139971,
+    52.36038504
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 19.6,
+   "widthMetres": 14.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.89139971,
+    52.36038504
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012168285 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1967,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#9d9b99",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#b3b0ad",
+   "red": "#b3322f"
+  },
+  "attribution": {
+   "title": "Centre: office of 1967 in pale slabs with small deep windows over a tall dark shop floor",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8914755,
+      52.3603811
+     ],
+     [
+      4.8914448,
+      52.3603839
+     ],
+     [
+      4.8914602,
+      52.3604454
+     ],
+     [
+      4.8914575,
+      52.3604457
+     ],
+     [
+      4.8914573,
+      52.3604448
+     ],
+     [
+      4.8914131,
+      52.360449
+     ],
+     [
+      4.8913317,
+      52.3604566
+     ],
+     [
+      4.8913228,
+      52.3604529
+     ],
+     [
+      4.8912686,
+      52.3602994
+     ],
+     [
+      4.8912677,
+      52.3602983
+     ],
+     [
+      4.8914384,
+      52.3602826
+     ],
+     [
+      4.891459,
+      52.3602807
+     ],
+     [
+      4.8914755,
+      52.3603811
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-wibautstraat-31",
+  "name": "Oost and Centre: red-brown block of 1986 with balconies let into the walls round a court",
+  "modelUrl": "./models/modern-wibautstraat-31.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012064686"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91093492,
+    52.35732005
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 56.3,
+   "widthMetres": 46.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.91093492,
+    52.35732005
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012064686 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1986,
+  "materialOverrides": {
+   "brick": "#74514a",
+   "stone": "#d9d8d0",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e"
+  },
+  "attribution": {
+   "title": "Oost and Centre: red-brown block of 1986 with balconies let into the walls round a court",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9106004,
+      52.3574624
+     ],
+     [
+      4.9106035,
+      52.3574579
+     ],
+     [
+      4.9106255,
+      52.357425
+     ],
+     [
+      4.9106285,
+      52.3574205
+     ],
+     [
+      4.9106505,
+      52.3573876
+     ],
+     [
+      4.9106536,
+      52.3573831
+     ],
+     [
+      4.9106756,
+      52.3573501
+     ],
+     [
+      4.9106786,
+      52.3573456
+     ],
+     [
+      4.9106848,
+      52.3573471
+     ],
+     [
+      4.9107575,
+      52.3572385
+     ],
+     [
+      4.9107513,
+      52.357237
+     ],
+     [
+      4.9107543,
+      52.3572325
+     ],
+     [
+      4.9107763,
+      52.3571996
+     ],
+     [
+      4.9107794,
+      52.357195
+     ],
+     [
+      4.9108014,
+      52.3571621
+     ],
+     [
+      4.9108044,
+      52.3571576
+     ],
+     [
+      4.9108265,
+      52.3571247
+     ],
+     [
+      4.9108294,
+      52.3571202
+     ],
+     [
+      4.9108398,
+      52.3571228
+     ],
+     [
+      4.9108575,
+      52.3571272
+     ],
+     [
+      4.9108611,
+      52.3571217
+     ],
+     [
+      4.910867,
+      52.3571129
+     ],
+     [
+      4.9108711,
+      52.3571139
+     ],
+     [
+      4.9108743,
+      52.3571131
+     ],
+     [
+      4.9108758,
+      52.3571108
+     ],
+     [
+      4.9108898,
+      52.3571143
+     ],
+     [
+      4.910899,
+      52.3571166
+     ],
+     [
+      4.9109062,
+      52.3571059
+     ],
+     [
+      4.9109104,
+      52.3570995
+     ],
+     [
+      4.9109178,
+      52.3571014
+     ],
+     [
+      4.9109716,
+      52.3571149
+     ],
+     [
+      4.9109789,
+      52.3571167
+     ],
+     [
+      4.9110329,
+      52.3571302
+     ],
+     [
+      4.9110401,
+      52.357132
+     ],
+     [
+      4.9110937,
+      52.3571454
+     ],
+     [
+      4.9111008,
+      52.3571472
+     ],
+     [
+      4.9110981,
+      52.3571513
+     ],
+     [
+      4.9111521,
+      52.3571649
+     ],
+     [
+      4.9111549,
+      52.3571608
+     ],
+     [
+      4.9111582,
+      52.3571616
+     ],
+     [
+      4.911284,
+      52.3571932
+     ],
+     [
+      4.9112831,
+      52.3571945
+     ],
+     [
+      4.9112377,
+      52.3572621
+     ],
+     [
+      4.911276,
+      52.3572718
+     ],
+     [
+      4.9112576,
+      52.3572996
+     ],
+     [
+      4.9112613,
+      52.3573005
+     ],
+     [
+      4.9112537,
+      52.3573119
+     ],
+     [
+      4.9112574,
+      52.3573128
+     ],
+     [
+      4.9112537,
+      52.3573182
+     ],
+     [
+      4.9112501,
+      52.3573173
+     ],
+     [
+      4.9112357,
+      52.3573389
+     ],
+     [
+      4.9111887,
+      52.3573271
+     ],
+     [
+      4.9112033,
+      52.3573053
+     ],
+     [
+      4.9112019,
+      52.357305
+     ],
+     [
+      4.9112055,
+      52.3572997
+     ],
+     [
+      4.9112068,
+      52.3573
+     ],
+     [
+      4.9112143,
+      52.3572888
+     ],
+     [
+      4.9109696,
+      52.3572274
+     ],
+     [
+      4.9109362,
+      52.3572367
+     ],
+     [
+      4.9108098,
+      52.3574256
+     ],
+     [
+      4.9108229,
+      52.3574466
+     ],
+     [
+      4.9110676,
+      52.3575078
+     ],
+     [
+      4.9110752,
+      52.3574965
+     ],
+     [
+      4.9110734,
+      52.3574961
+     ],
+     [
+      4.911077,
+      52.3574907
+     ],
+     [
+      4.9110787,
+      52.3574911
+     ],
+     [
+      4.9110932,
+      52.3574694
+     ],
+     [
+      4.9111416,
+      52.3574815
+     ],
+     [
+      4.9111272,
+      52.3575032
+     ],
+     [
+      4.9111223,
+      52.357502
+     ],
+     [
+      4.9110925,
+      52.3575466
+     ],
+     [
+      4.911054,
+      52.357537
+     ],
+     [
+      4.9110086,
+      52.3576051
+     ],
+     [
+      4.911008,
+      52.3576059
+     ],
+     [
+      4.9108174,
+      52.3575582
+     ],
+     [
+      4.9107634,
+      52.3575445
+     ],
+     [
+      4.9107561,
+      52.3575427
+     ],
+     [
+      4.9107024,
+      52.3575291
+     ],
+     [
+      4.9106951,
+      52.3575272
+     ],
+     [
+      4.9106418,
+      52.3575138
+     ],
+     [
+      4.9106344,
+      52.3575119
+     ],
+     [
+      4.9106386,
+      52.3575057
+     ],
+     [
+      4.9106458,
+      52.3574949
+     ],
+     [
+      4.9106368,
+      52.3574927
+     ],
+     [
+      4.9106163,
+      52.3574875
+     ],
+     [
+      4.9106247,
+      52.357475
+     ],
+     [
+      4.9106284,
+      52.3574694
+     ],
+     [
+      4.9106108,
+      52.357465
+     ],
+     [
+      4.9106004,
+      52.3574624
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-nassaukade",
+  "name": "Westerpark: brown block of 1987 over a supermarket with yellow stair windows and pointed blue balconies",
+  "modelUrl": "./models/modern-nassaukade.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012140258"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87793486,
+    52.38245796
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 45.9,
+   "widthMetres": 46.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.87793486,
+    52.38245796
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012140258 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1987,
+  "materialOverrides": {
+   "brick": "#6d564d",
+   "stone": "#d3d0c6",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "ochre": "#c79a45",
+   "blue": "#36495f",
+   "red": "#a92f30"
+  },
+  "attribution": {
+   "title": "Westerpark: brown block of 1987 over a supermarket with yellow stair windows and pointed blue balconies",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8781799,
+      52.3824252
+     ],
+     [
+      4.8781162,
+      52.3824625
+     ],
+     [
+      4.8779466,
+      52.3825628
+     ],
+     [
+      4.8779466,
+      52.3825715
+     ],
+     [
+      4.8779294,
+      52.3825817
+     ],
+     [
+      4.8779144,
+      52.3825817
+     ],
+     [
+      4.8778516,
+      52.3826182
+     ],
+     [
+      4.8777916,
+      52.38258
+     ],
+     [
+      4.8777767,
+      52.3825799
+     ],
+     [
+      4.8777604,
+      52.3825695
+     ],
+     [
+      4.8777607,
+      52.3825604
+     ],
+     [
+      4.8776943,
+      52.3825181
+     ],
+     [
+      4.8776198,
+      52.3824703
+     ],
+     [
+      4.8776184,
+      52.382471
+     ],
+     [
+      4.8776171,
+      52.3824702
+     ],
+     [
+      4.8778841,
+      52.382312
+     ],
+     [
+      4.8780617,
+      52.3822068
+     ],
+     [
+      4.8780821,
+      52.3822197
+     ],
+     [
+      4.8781538,
+      52.3822652
+     ],
+     [
+      4.8782667,
+      52.3823368
+     ],
+     [
+      4.8782978,
+      52.3823558
+     ],
+     [
+      4.8782971,
+      52.3823561
+     ],
+     [
+      4.8781799,
+      52.3824252
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-herengracht-205",
+  "name": "Centre: grey steel canal front joined to a red stepped gable of about 1890 on the Spuistraat",
+  "modelUrl": "./models/modern-herengracht-205.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012176303"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88832608,
+    52.37360467
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 34.4,
+   "widthMetres": 71.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88832608,
+    52.37360467
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012176303 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1890,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#d5cfbd",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#55585c",
+   "concrete": "#696c70",
+   "red": "#8a4a40",
+   "sandstone": "#a59d8d",
+   "ochre": "#a5715c"
+  },
+  "attribution": {
+   "title": "Centre: grey steel canal front joined to a red stepped gable of about 1890 on the Spuistraat",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8875537,
+      52.3736384
+     ],
+     [
+      4.8877339,
+      52.3736205
+     ],
+     [
+      4.8877996,
+      52.373614
+     ],
+     [
+      4.8878343,
+      52.3736105
+     ],
+     [
+      4.8878973,
+      52.3736043
+     ],
+     [
+      4.8879338,
+      52.3736093
+     ],
+     [
+      4.8880068,
+      52.3736021
+     ],
+     [
+      4.888015,
+      52.3735926
+     ],
+     [
+      4.8882784,
+      52.3735664
+     ],
+     [
+      4.8882645,
+      52.3735143
+     ],
+     [
+      4.8885248,
+      52.3734884
+     ],
+     [
+      4.8885256,
+      52.3734887
+     ],
+     [
+      4.8885338,
+      52.373511
+     ],
+     [
+      4.8885316,
+      52.3735113
+     ],
+     [
+      4.8885409,
+      52.3735368
+     ],
+     [
+      4.8885431,
+      52.3735365
+     ],
+     [
+      4.8885439,
+      52.3735389
+     ],
+     [
+      4.8885455,
+      52.3735387
+     ],
+     [
+      4.8885472,
+      52.3735431
+     ],
+     [
+      4.8885404,
+      52.3735441
+     ],
+     [
+      4.8885437,
+      52.3735529
+     ],
+     [
+      4.8885504,
+      52.373552
+     ],
+     [
+      4.888552,
+      52.3735563
+     ],
+     [
+      4.8885504,
+      52.3735565
+     ],
+     [
+      4.8885512,
+      52.3735586
+     ],
+     [
+      4.8885439,
+      52.3735596
+     ],
+     [
+      4.8885498,
+      52.3735759
+     ],
+     [
+      4.8885571,
+      52.3735749
+     ],
+     [
+      4.8885579,
+      52.373577
+     ],
+     [
+      4.8885595,
+      52.3735768
+     ],
+     [
+      4.8885611,
+      52.3735811
+     ],
+     [
+      4.8885543,
+      52.373582
+     ],
+     [
+      4.8885576,
+      52.3735909
+     ],
+     [
+      4.8885643,
+      52.37359
+     ],
+     [
+      4.8885659,
+      52.3735945
+     ],
+     [
+      4.8885644,
+      52.3735947
+     ],
+     [
+      4.8885652,
+      52.373597
+     ],
+     [
+      4.8885631,
+      52.3735973
+     ],
+     [
+      4.8885807,
+      52.3736454
+     ],
+     [
+      4.8885791,
+      52.3736456
+     ],
+     [
+      4.8885879,
+      52.3736698
+     ],
+     [
+      4.8885917,
+      52.3736693
+     ],
+     [
+      4.8885996,
+      52.3736911
+     ],
+     [
+      4.8880219,
+      52.3737542
+     ],
+     [
+      4.8880239,
+      52.3737606
+     ],
+     [
+      4.8879551,
+      52.3737685
+     ],
+     [
+      4.8879495,
+      52.3737503
+     ],
+     [
+      4.8875728,
+      52.3737935
+     ],
+     [
+      4.8875725,
+      52.3737927
+     ],
+     [
+      4.887563,
+      52.3737147
+     ],
+     [
+      4.8875537,
+      52.3736384
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-hogendorp",
+  "name": "Westerpark: dark brick corner of 1992 with a round glass bay and bands of pale brick over the shops",
+  "modelUrl": "./models/modern-hogendorp.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012148089"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87519744,
+    52.38402203
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 40.1,
+   "widthMetres": 41.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.87519744,
+    52.38402203
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012148089 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1992,
+  "materialOverrides": {
+   "brick": "#6a4c44",
+   "stone": "#d8d0b8",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "ochre": "#a08c70",
+   "red": "#8c2f2c"
+  },
+  "attribution": {
+   "title": "Westerpark: dark brick corner of 1992 with a round glass bay and bands of pale brick over the shops",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8755356,
+      52.3839462
+     ],
+     [
+      4.8755653,
+      52.3839647
+     ],
+     [
+      4.8752403,
+      52.3841585
+     ],
+     [
+      4.8752374,
+      52.384159
+     ],
+     [
+      4.8750276,
+      52.3841321
+     ],
+     [
+      4.8750087,
+      52.3841297
+     ],
+     [
+      4.8750068,
+      52.3841291
+     ],
+     [
+      4.8749537,
+      52.3840956
+     ],
+     [
+      4.8750799,
+      52.3840208
+     ],
+     [
+      4.8751652,
+      52.3839704
+     ],
+     [
+      4.8752598,
+      52.3839144
+     ],
+     [
+      4.8751852,
+      52.3838675
+     ],
+     [
+      4.8753012,
+      52.3837986
+     ],
+     [
+      4.8755356,
+      52.3839462
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-wibautstraat-12",
+  "name": "Oost: white office of 1958 with strips of windows, a dark steel walk and a glass box on the second floor",
+  "modelUrl": "./models/modern-wibautstraat-12.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012116088"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90915594,
+    52.35823289
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 49.9,
+   "widthMetres": 29.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.90915594,
+    52.35823289
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012116088 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1958,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#d9d6c8",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "blue": "#4a5a72",
+   "ochre": "#a5673a",
+   "red": "#b03a36"
+  },
+  "attribution": {
+   "title": "Oost: white office of 1958 with strips of windows, a dark steel walk and a glass box on the second floor",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9092188,
+      52.3581719
+     ],
+     [
+      4.9091944,
+      52.3582124
+     ],
+     [
+      4.909192,
+      52.3582163
+     ],
+     [
+      4.9091677,
+      52.3582566
+     ],
+     [
+      4.9091653,
+      52.3582606
+     ],
+     [
+      4.9091407,
+      52.3583012
+     ],
+     [
+      4.9091383,
+      52.3583052
+     ],
+     [
+      4.909114,
+      52.3583456
+     ],
+     [
+      4.9091116,
+      52.3583495
+     ],
+     [
+      4.9090872,
+      52.3583899
+     ],
+     [
+      4.9090848,
+      52.3583939
+     ],
+     [
+      4.9090608,
+      52.3584336
+     ],
+     [
+      4.9090577,
+      52.3584386
+     ],
+     [
+      4.9090488,
+      52.3584366
+     ],
+     [
+      4.9090218,
+      52.3584305
+     ],
+     [
+      4.908868,
+      52.3583953
+     ],
+     [
+      4.908865,
+      52.3583946
+     ],
+     [
+      4.9091095,
+      52.3579904
+     ],
+     [
+      4.9092896,
+      52.3580312
+     ],
+     [
+      4.9092932,
+      52.358032
+     ],
+     [
+      4.9093021,
+      52.358034
+     ],
+     [
+      4.9092991,
+      52.3580391
+     ],
+     [
+      4.9092749,
+      52.3580791
+     ],
+     [
+      4.9092736,
+      52.3580813
+     ],
+     [
+      4.9092725,
+      52.3580831
+     ],
+     [
+      4.9092481,
+      52.3581234
+     ],
+     [
+      4.9092457,
+      52.3581274
+     ],
+     [
+      4.9092212,
+      52.3581679
+     ],
+     [
+      4.9092188,
+      52.3581719
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-jodenbreestraat",
+  "name": "Centre: brown brick shops and flats of 2002 on a grey foot with tall dormers",
+  "modelUrl": "./models/modern-jodenbreestraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012182518"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90279027,
+    52.3687082
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 18.3,
+   "widthMetres": 18.7
+  },
+  "surveyed": {
+   "anchor": [
+    4.90279027,
+    52.3687082
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012182518 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2002,
+  "materialOverrides": {
+   "brick": "#6e4d45",
+   "stone": "#d3d0c6",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "blue": "#33416b"
+  },
+  "attribution": {
+   "title": "Centre: brown brick shops and flats of 2002 on a grey foot with tall dormers",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9029397,
+      52.3686913
+     ],
+     [
+      4.9027667,
+      52.3687628
+     ],
+     [
+      4.9027663,
+      52.3687623
+     ],
+     [
+      4.9027653,
+      52.3687627
+     ],
+     [
+      4.9026654,
+      52.3686712
+     ],
+     [
+      4.9028381,
+      52.3685989
+     ],
+     [
+      4.9029397,
+      52.3686913
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-amsteldijk-35",
+  "name": "De Pijp: brown brick flats of 1988 with a round corner, terraces and a red wing of French windows",
+  "modelUrl": "./models/modern-amsteldijk-35.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012100150"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90497142,
+    52.35560014
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 49.5,
+   "widthMetres": 43.9
+  },
+  "surveyed": {
+   "anchor": [
+    4.90497142,
+    52.35560014
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012100150 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1988,
+  "materialOverrides": {
+   "brick": "#80695c",
+   "stone": "#dcdad1",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "red": "#8d4a3a"
+  },
+  "attribution": {
+   "title": "De Pijp: brown brick flats of 1988 with a round corner, terraces and a red wing of French windows",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9050975,
+      52.3557329
+     ],
+     [
+      4.905062,
+      52.3557793
+     ],
+     [
+      4.9050501,
+      52.355776
+     ],
+     [
+      4.9050471,
+      52.3557801
+     ],
+     [
+      4.9050446,
+      52.3557844
+     ],
+     [
+      4.9050415,
+      52.3557884
+     ],
+     [
+      4.9050379,
+      52.3557923
+     ],
+     [
+      4.9050337,
+      52.3557959
+     ],
+     [
+      4.905029,
+      52.3557994
+     ],
+     [
+      4.9050238,
+      52.3558025
+     ],
+     [
+      4.9050182,
+      52.3558054
+     ],
+     [
+      4.9050122,
+      52.3558079
+     ],
+     [
+      4.9050059,
+      52.3558101
+     ],
+     [
+      4.9049992,
+      52.3558119
+     ],
+     [
+      4.9049921,
+      52.3558135
+     ],
+     [
+      4.9049847,
+      52.3558146
+     ],
+     [
+      4.9049772,
+      52.3558153
+     ],
+     [
+      4.9049696,
+      52.3558156
+     ],
+     [
+      4.904962,
+      52.3558154
+     ],
+     [
+      4.9049544,
+      52.3558148
+     ],
+     [
+      4.904947,
+      52.3558138
+     ],
+     [
+      4.9049398,
+      52.3558124
+     ],
+     [
+      4.9049328,
+      52.3558105
+     ],
+     [
+      4.9049261,
+      52.3558083
+     ],
+     [
+      4.9049194,
+      52.3558065
+     ],
+     [
+      4.904914,
+      52.3558139
+     ],
+     [
+      4.9048371,
+      52.3557938
+     ],
+     [
+      4.9046758,
+      52.3557495
+     ],
+     [
+      4.9046906,
+      52.3557294
+     ],
+     [
+      4.9047111,
+      52.3557016
+     ],
+     [
+      4.9047412,
+      52.3557099
+     ],
+     [
+      4.9047511,
+      52.3556965
+     ],
+     [
+      4.9047074,
+      52.3556846
+     ],
+     [
+      4.9047056,
+      52.355684
+     ],
+     [
+      4.904704,
+      52.3556833
+     ],
+     [
+      4.9047025,
+      52.3556826
+     ],
+     [
+      4.9047011,
+      52.3556817
+     ],
+     [
+      4.9046998,
+      52.3556808
+     ],
+     [
+      4.9046987,
+      52.3556798
+     ],
+     [
+      4.9046977,
+      52.3556788
+     ],
+     [
+      4.9046969,
+      52.3556777
+     ],
+     [
+      4.9046962,
+      52.3556765
+     ],
+     [
+      4.9046957,
+      52.3556754
+     ],
+     [
+      4.9046954,
+      52.3556742
+     ],
+     [
+      4.9046952,
+      52.355673
+     ],
+     [
+      4.9046952,
+      52.3556718
+     ],
+     [
+      4.9046954,
+      52.3556706
+     ],
+     [
+      4.9046958,
+      52.3556694
+     ],
+     [
+      4.9046964,
+      52.3556682
+     ],
+     [
+      4.9046971,
+      52.3556671
+     ],
+     [
+      4.9046979,
+      52.355666
+     ],
+     [
+      4.904699,
+      52.355665
+     ],
+     [
+      4.9047001,
+      52.355664
+     ],
+     [
+      4.9047014,
+      52.3556631
+     ],
+     [
+      4.9047029,
+      52.3556623
+     ],
+     [
+      4.9047044,
+      52.3556615
+     ],
+     [
+      4.9047061,
+      52.3556609
+     ],
+     [
+      4.9047079,
+      52.3556603
+     ],
+     [
+      4.9047097,
+      52.3556599
+     ],
+     [
+      4.9047116,
+      52.3556595
+     ],
+     [
+      4.9047135,
+      52.3556592
+     ],
+     [
+      4.9047154,
+      52.3556591
+     ],
+     [
+      4.9047174,
+      52.355659
+     ],
+     [
+      4.9047194,
+      52.3556591
+     ],
+     [
+      4.9047214,
+      52.3556593
+     ],
+     [
+      4.9047233,
+      52.3556596
+     ],
+     [
+      4.9047252,
+      52.3556599
+     ],
+     [
+      4.9047688,
+      52.3556719
+     ],
+     [
+      4.9047862,
+      52.3556481
+     ],
+     [
+      4.9047885,
+      52.3556449
+     ],
+     [
+      4.9048806,
+      52.3556699
+     ],
+     [
+      4.9048783,
+      52.3556731
+     ],
+     [
+      4.9048872,
+      52.3556756
+     ],
+     [
+      4.9048913,
+      52.35567
+     ],
+     [
+      4.9049228,
+      52.3556633
+     ],
+     [
+      4.9049319,
+      52.3556658
+     ],
+     [
+      4.9049359,
+      52.3556602
+     ],
+     [
+      4.9049227,
+      52.3556567
+     ],
+     [
+      4.9050276,
+      52.3555111
+     ],
+     [
+      4.9050424,
+      52.3555151
+     ],
+     [
+      4.9050751,
+      52.3554702
+     ],
+     [
+      4.9051382,
+      52.3553838
+     ],
+     [
+      4.9051446,
+      52.3553749
+     ],
+     [
+      4.905214,
+      52.3553939
+     ],
+     [
+      4.9052246,
+      52.3553794
+     ],
+     [
+      4.9052255,
+      52.3553783
+     ],
+     [
+      4.9052267,
+      52.3553773
+     ],
+     [
+      4.905228,
+      52.3553764
+     ],
+     [
+      4.9052294,
+      52.3553756
+     ],
+     [
+      4.9052309,
+      52.3553748
+     ],
+     [
+      4.9052325,
+      52.3553742
+     ],
+     [
+      4.9052343,
+      52.3553736
+     ],
+     [
+      4.9052361,
+      52.3553731
+     ],
+     [
+      4.9052379,
+      52.3553727
+     ],
+     [
+      4.9052398,
+      52.3553724
+     ],
+     [
+      4.9052418,
+      52.3553722
+     ],
+     [
+      4.9052438,
+      52.3553722
+     ],
+     [
+      4.9052457,
+      52.3553722
+     ],
+     [
+      4.9052477,
+      52.3553724
+     ],
+     [
+      4.9052496,
+      52.3553726
+     ],
+     [
+      4.9052515,
+      52.355373
+     ],
+     [
+      4.9052533,
+      52.3553734
+     ],
+     [
+      4.905255,
+      52.355374
+     ],
+     [
+      4.9052566,
+      52.3553746
+     ],
+     [
+      4.9052582,
+      52.3553753
+     ],
+     [
+      4.9052596,
+      52.3553761
+     ],
+     [
+      4.9052609,
+      52.355377
+     ],
+     [
+      4.905262,
+      52.3553779
+     ],
+     [
+      4.9052631,
+      52.3553789
+     ],
+     [
+      4.905264,
+      52.35538
+     ],
+     [
+      4.9052647,
+      52.3553811
+     ],
+     [
+      4.9052653,
+      52.3553822
+     ],
+     [
+      4.9052657,
+      52.3553833
+     ],
+     [
+      4.9052659,
+      52.3553845
+     ],
+     [
+      4.905266,
+      52.3553857
+     ],
+     [
+      4.9052659,
+      52.3553869
+     ],
+     [
+      4.9052656,
+      52.355388
+     ],
+     [
+      4.9052652,
+      52.3553892
+     ],
+     [
+      4.9052646,
+      52.3553903
+     ],
+     [
+      4.905254,
+      52.3554048
+     ],
+     [
+      4.9053232,
+      52.3554237
+     ],
+     [
+      4.9050975,
+      52.3557329
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-kattenburgerplein",
+  "name": "Centre: cafe corner of 1970 in brown and red brick with blue French windows beside an old cornice house",
+  "modelUrl": "./models/modern-kattenburgerplein.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012181328"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91636311,
+    52.37095319
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 19,
+   "widthMetres": 19
+  },
+  "surveyed": {
+   "anchor": [
+    4.91636311,
+    52.37095319
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012181328 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1970,
+  "materialOverrides": {
+   "brick": "#6b5549",
+   "stone": "#dad7cc",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "red": "#76473c",
+   "ochre": "#94775a",
+   "blue": "#3f5f93"
+  },
+  "attribution": {
+   "title": "Centre: cafe corner of 1970 in brown and red brick with blue French windows beside an old cornice house",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9164424,
+      52.3709614
+     ],
+     [
+      4.9164065,
+      52.3710052
+     ],
+     [
+      4.9163868,
+      52.3709988
+     ],
+     [
+      4.9163541,
+      52.3710371
+     ],
+     [
+      4.9162217,
+      52.3709949
+     ],
+     [
+      4.916241,
+      52.3709725
+     ],
+     [
+      4.9162556,
+      52.3709559
+     ],
+     [
+      4.9163876,
+      52.3709979
+     ],
+     [
+      4.9162571,
+      52.3709559
+     ],
+     [
+      4.9163337,
+      52.3708666
+     ],
+     [
+      4.9163514,
+      52.3708726
+     ],
+     [
+      4.9163519,
+      52.3708721
+     ],
+     [
+      4.916495,
+      52.3709186
+     ],
+     [
+      4.9165012,
+      52.3709207
+     ],
+     [
+      4.9164609,
+      52.3709673
+     ],
+     [
+      4.9164424,
+      52.3709614
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-dapperstraat-271",
+  "name": "Oost: brick corner of 1983 with portrait panels, dark red balconies and white boxes on a slate roof",
+  "modelUrl": "./models/modern-dapperstraat-271.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012101512"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.928691,
+    52.36168478
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 54.5,
+   "widthMetres": 63.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.928691,
+    52.36168478
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012101512 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1983,
+  "materialOverrides": {
+   "brick": "#7b5a4d",
+   "stone": "#d9d6ca",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#cfcabd",
+   "blue": "#5d94a0",
+   "pink": "#a8545a"
+  },
+  "attribution": {
+   "title": "Oost: brick corner of 1983 with portrait panels, dark red balconies and white boxes on a slate roof",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9288054,
+      52.3617155
+     ],
+     [
+      4.9288798,
+      52.3617333
+     ],
+     [
+      4.9291008,
+      52.3617861
+     ],
+     [
+      4.9291573,
+      52.3617996
+     ],
+     [
+      4.929175,
+      52.3617719
+     ],
+     [
+      4.929179,
+      52.3617728
+     ],
+     [
+      4.929216,
+      52.3617817
+     ],
+     [
+      4.9291857,
+      52.3618292
+     ],
+     [
+      4.9291656,
+      52.3618244
+     ],
+     [
+      4.929119,
+      52.3618978
+     ],
+     [
+      4.9291163,
+      52.3619022
+     ],
+     [
+      4.9290565,
+      52.361888
+     ],
+     [
+      4.92904,
+      52.3618841
+     ],
+     [
+      4.9289088,
+      52.3618528
+     ],
+     [
+      4.9288924,
+      52.3618489
+     ],
+     [
+      4.9287612,
+      52.3618177
+     ],
+     [
+      4.9287448,
+      52.3618138
+     ],
+     [
+      4.9285224,
+      52.3617609
+     ],
+     [
+      4.9285154,
+      52.3617724
+     ],
+     [
+      4.9283635,
+      52.3617342
+     ],
+     [
+      4.9283631,
+      52.3617348
+     ],
+     [
+      4.9282943,
+      52.361717
+     ],
+     [
+      4.9282946,
+      52.3617166
+     ],
+     [
+      4.9282905,
+      52.3617155
+     ],
+     [
+      4.9282937,
+      52.3617107
+     ],
+     [
+      4.9282929,
+      52.3617105
+     ],
+     [
+      4.9283384,
+      52.3616415
+     ],
+     [
+      4.9283378,
+      52.3616413
+     ],
+     [
+      4.9283718,
+      52.3615894
+     ],
+     [
+      4.9283725,
+      52.3615896
+     ],
+     [
+      4.9283861,
+      52.3615688
+     ],
+     [
+      4.9284894,
+      52.361413
+     ],
+     [
+      4.9284899,
+      52.3614125
+     ],
+     [
+      4.9284908,
+      52.3614126
+     ],
+     [
+      4.9284924,
+      52.36141
+     ],
+     [
+      4.9285002,
+      52.3614119
+     ],
+     [
+      4.9285006,
+      52.3614113
+     ],
+     [
+      4.9285815,
+      52.3614309
+     ],
+     [
+      4.9288636,
+      52.361501
+     ],
+     [
+      4.9288128,
+      52.3615777
+     ],
+     [
+      4.9286451,
+      52.3615361
+     ],
+     [
+      4.9285523,
+      52.3616762
+     ],
+     [
+      4.9287163,
+      52.3617169
+     ],
+     [
+      4.9287289,
+      52.3616972
+     ],
+     [
+      4.9288054,
+      52.3617155
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-reesstraat",
+  "name": "Oost: long block of 1994 with slanting concrete balconies under one dark roof",
+  "modelUrl": "./models/modern-reesstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012071291"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.92847828,
+    52.35956824
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 91.6,
+   "widthMetres": 49.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.92847828,
+    52.35956824
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012071291 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1994,
+  "materialOverrides": {
+   "brick": "#7d6a5e",
+   "stone": "#dcdad2",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#aaa79c",
+   "sandstone": "#cfccc2",
+   "red": "#8d4b3b"
+  },
+  "attribution": {
+   "title": "Oost: long block of 1994 with slanting concrete balconies under one dark roof",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9287626,
+      52.3592366
+     ],
+     [
+      4.9288236,
+      52.3592608
+     ],
+     [
+      4.928817,
+      52.3592715
+     ],
+     [
+      4.9288677,
+      52.3593105
+     ],
+     [
+      4.9286487,
+      52.359649
+     ],
+     [
+      4.9285651,
+      52.3597778
+     ],
+     [
+      4.928549,
+      52.3598029
+     ],
+     [
+      4.9285226,
+      52.3597965
+     ],
+     [
+      4.9284388,
+      52.3599264
+     ],
+     [
+      4.928423,
+      52.3599507
+     ],
+     [
+      4.9284074,
+      52.3599747
+     ],
+     [
+      4.9283872,
+      52.3600058
+     ],
+     [
+      4.928385,
+      52.3600091
+     ],
+     [
+      4.9283236,
+      52.3599942
+     ],
+     [
+      4.9283164,
+      52.3600049
+     ],
+     [
+      4.9282136,
+      52.3599797
+     ],
+     [
+      4.9282127,
+      52.3599807
+     ],
+     [
+      4.9281396,
+      52.359963
+     ],
+     [
+      4.9281661,
+      52.3599224
+     ],
+     [
+      4.9281544,
+      52.3599181
+     ],
+     [
+      4.9282183,
+      52.3598199
+     ],
+     [
+      4.9282156,
+      52.3598192
+     ],
+     [
+      4.9282458,
+      52.3597704
+     ],
+     [
+      4.9282426,
+      52.3597696
+     ],
+     [
+      4.9282459,
+      52.3597646
+     ],
+     [
+      4.9283063,
+      52.3596719
+     ],
+     [
+      4.9283137,
+      52.3596604
+     ],
+     [
+      4.928321,
+      52.3596492
+     ],
+     [
+      4.9283242,
+      52.3596442
+     ],
+     [
+      4.9283835,
+      52.3595522
+     ],
+     [
+      4.9283911,
+      52.3595406
+     ],
+     [
+      4.9283981,
+      52.3595296
+     ],
+     [
+      4.9284014,
+      52.3595246
+     ],
+     [
+      4.9284617,
+      52.3594316
+     ],
+     [
+      4.928469,
+      52.3594203
+     ],
+     [
+      4.9284762,
+      52.3594093
+     ],
+     [
+      4.9284794,
+      52.3594042
+     ],
+     [
+      4.9285389,
+      52.3593123
+     ],
+     [
+      4.9285465,
+      52.3593006
+     ],
+     [
+      4.9285636,
+      52.3592742
+     ],
+     [
+      4.9285844,
+      52.3592421
+     ],
+     [
+      4.9286201,
+      52.359187
+     ],
+     [
+      4.9286212,
+      52.3591873
+     ],
+     [
+      4.9286467,
+      52.3591933
+     ],
+     [
+      4.9286624,
+      52.3591974
+     ],
+     [
+      4.9286779,
+      52.3592019
+     ],
+     [
+      4.9286931,
+      52.3592068
+     ],
+     [
+      4.9287106,
+      52.3592131
+     ],
+     [
+      4.9287277,
+      52.3592199
+     ],
+     [
+      4.9287442,
+      52.3592272
+     ],
+     [
+      4.9287535,
+      52.3592319
+     ],
+     [
+      4.9287619,
+      52.3592362
+     ],
+     [
+      4.9287626,
+      52.3592366
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-herengracht-293",
+  "name": "Centre: office of 1959 in a concrete grid with a wavy cornice, joined to a red front of the 1920s on the Singel",
+  "modelUrl": "./models/modern-herengracht-293.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012164994"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88750004,
+    52.37059366
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 43.5,
+   "widthMetres": 42.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.88750004,
+    52.37059366
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012164994 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1959,
+  "materialOverrides": {
+   "brick": "#6f5b50",
+   "stone": "#dcdad2",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#a39d92",
+   "red": "#83483c",
+   "sandstone": "#b9b1a2"
+  },
+  "attribution": {
+   "title": "Centre: office of 1959 in a concrete grid with a wavy cornice, joined to a red front of the 1920s on the Singel",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8878219,
+      52.3706753
+     ],
+     [
+      4.8878237,
+      52.3706843
+     ],
+     [
+      4.8878207,
+      52.3706846
+     ],
+     [
+      4.8876242,
+      52.3706987
+     ],
+     [
+      4.8876169,
+      52.3706612
+     ],
+     [
+      4.8875449,
+      52.3706665
+     ],
+     [
+      4.8875523,
+      52.370704
+     ],
+     [
+      4.8874493,
+      52.3707115
+     ],
+     [
+      4.8874141,
+      52.3707141
+     ],
+     [
+      4.8874162,
+      52.3707248
+     ],
+     [
+      4.8874012,
+      52.3707259
+     ],
+     [
+      4.8874096,
+      52.3707686
+     ],
+     [
+      4.8872389,
+      52.3707809
+     ],
+     [
+      4.8872392,
+      52.3707807
+     ],
+     [
+      4.8872329,
+      52.3707809
+     ],
+     [
+      4.8872189,
+      52.3706029
+     ],
+     [
+      4.8872166,
+      52.3705735
+     ],
+     [
+      4.8872025,
+      52.3703956
+     ],
+     [
+      4.8873308,
+      52.3703918
+     ],
+     [
+      4.8873761,
+      52.3703904
+     ],
+     [
+      4.887384,
+      52.3704909
+     ],
+     [
+      4.8874539,
+      52.3704888
+     ],
+     [
+      4.8874532,
+      52.3704806
+     ],
+     [
+      4.8875845,
+      52.3704767
+     ],
+     [
+      4.8875751,
+      52.3704287
+     ],
+     [
+      4.8877711,
+      52.3704143
+     ],
+     [
+      4.8877729,
+      52.370424
+     ],
+     [
+      4.8877756,
+      52.3704374
+     ],
+     [
+      4.8877796,
+      52.3704584
+     ],
+     [
+      4.8878219,
+      52.3706753
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-huygensstraat",
+  "name": "Oud-West: dark brick towers of 2006 on a shop floor under a pale patterned band",
+  "modelUrl": "./models/modern-huygensstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012080855"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87397271,
+    52.363948
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 49.2,
+   "widthMetres": 57
+  },
+  "surveyed": {
+   "anchor": [
+    4.87397271,
+    52.363948
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012080855 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2006,
+  "materialOverrides": {
+   "brick": "#6d4d46",
+   "stone": "#dcdad2",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#aba89f",
+   "sandstone": "#b5afa3"
+  },
+  "attribution": {
+   "title": "Oud-West: dark brick towers of 2006 on a shop floor under a pale patterned band",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8739929,
+      52.3642725
+     ],
+     [
+      4.873425,
+      52.3641242
+     ],
+     [
+      4.8735624,
+      52.3639271
+     ],
+     [
+      4.8739403,
+      52.3640258
+     ],
+     [
+      4.8740245,
+      52.3639049
+     ],
+     [
+      4.8740289,
+      52.3639061
+     ],
+     [
+      4.8740717,
+      52.3638492
+     ],
+     [
+      4.8740853,
+      52.3638311
+     ],
+     [
+      4.8741531,
+      52.3638507
+     ],
+     [
+      4.874151,
+      52.3638535
+     ],
+     [
+      4.8742647,
+      52.363883
+     ],
+     [
+      4.8739929,
+      52.3642725
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-bolstraat-146",
+  "name": "De Pijp: shops and flats of 1993 with green panels under a curling metal roof",
+  "modelUrl": "./models/modern-bolstraat-146.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012130876"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89105058,
+    52.3521851
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 36.3,
+   "widthMetres": 22.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.89105058,
+    52.3521851
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012130876 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1993,
+  "materialOverrides": {
+   "brick": "#9c8571",
+   "stone": "#dcdad2",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#a9aaa6",
+   "green": "#9fb5a2",
+   "sandstone": "#d6c79a",
+   "red": "#a83330"
+  },
+  "attribution": {
+   "title": "De Pijp: shops and flats of 1993 with green panels under a curling metal roof",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8911098,
+      52.3524519
+     ],
+     [
+      4.8908842,
+      52.3524232
+     ],
+     [
+      4.890897,
+      52.3523882
+     ],
+     [
+      4.8909381,
+      52.3522753
+     ],
+     [
+      4.8909531,
+      52.3522341
+     ],
+     [
+      4.8909291,
+      52.3522308
+     ],
+     [
+      4.8909677,
+      52.3521249
+     ],
+     [
+      4.8909708,
+      52.3521253
+     ],
+     [
+      4.8909705,
+      52.352126
+     ],
+     [
+      4.8909851,
+      52.3521281
+     ],
+     [
+      4.8909853,
+      52.3521274
+     ],
+     [
+      4.8910121,
+      52.3521311
+     ],
+     [
+      4.8910117,
+      52.352132
+     ],
+     [
+      4.8910477,
+      52.3521371
+     ],
+     [
+      4.891048,
+      52.3521362
+     ],
+     [
+      4.891054,
+      52.352137
+     ],
+     [
+      4.8910537,
+      52.3521379
+     ],
+     [
+      4.8910869,
+      52.3521426
+     ],
+     [
+      4.8910872,
+      52.3521417
+     ],
+     [
+      4.8910971,
+      52.3521431
+     ],
+     [
+      4.8910961,
+      52.3521456
+     ],
+     [
+      4.8911814,
+      52.3521576
+     ],
+     [
+      4.8911823,
+      52.3521551
+     ],
+     [
+      4.8911962,
+      52.352157
+     ],
+     [
+      4.8911953,
+      52.3521593
+     ],
+     [
+      4.8912107,
+      52.3521744
+     ],
+     [
+      4.8912145,
+      52.3521749
+     ],
+     [
+      4.8911098,
+      52.3524519
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-bolstraat-131",
+  "name": "De Pijp: the twin corner of 1993 with a cream stair tower and round windows",
+  "modelUrl": "./models/modern-bolstraat-131.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012101987"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89170866,
+    52.35197241
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 29.7,
+   "widthMetres": 26
+  },
+  "surveyed": {
+   "anchor": [
+    4.89170866,
+    52.35197241
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012101987 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1993,
+  "materialOverrides": {
+   "brick": "#94806f",
+   "stone": "#dcdad2",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#a9aaa6",
+   "green": "#9fb5a2",
+   "sandstone": "#cbbf9c",
+   "red": "#a83330",
+   "blue": "#3f5f93"
+  },
+  "attribution": {
+   "title": "De Pijp: the twin corner of 1993 with a cream stair tower and round windows",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8915307,
+      52.3520495
+     ],
+     [
+      4.8915192,
+      52.351831
+     ],
+     [
+      4.8917661,
+      52.3518641
+     ],
+     [
+      4.8919004,
+      52.3518821
+     ],
+     [
+      4.89189,
+      52.3519084
+     ],
+     [
+      4.8918571,
+      52.351992
+     ],
+     [
+      4.8918151,
+      52.3520987
+     ],
+     [
+      4.8915508,
+      52.3520632
+     ],
+     [
+      4.8915485,
+      52.3520628
+     ],
+     [
+      4.8915307,
+      52.3520495
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-spaarndammerstraat",
+  "name": "Westerpark: purple-brown corner of 2005 in narrow brick piers over a white ribbed shop floor, with the old house beside it",
+  "modelUrl": "./models/modern-spaarndammerstraat.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012095236"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87780348,
+    52.39164465
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 58.7,
+   "widthMetres": 31.8
+  },
+  "surveyed": {
+   "anchor": [
+    4.87780348,
+    52.39164465
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012095236 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 2005,
+  "materialOverrides": {
+   "brick": "#65484a",
+   "stone": "#dddad0",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#d3cbb4",
+   "red": "#875746",
+   "ochre": "#b99a63",
+   "blue": "#2f86b8"
+  },
+  "attribution": {
+   "title": "Westerpark: purple-brown corner of 2005 in narrow brick piers over a white ribbed shop floor, with the old house beside it",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8778948,
+      52.3916265
+     ],
+     [
+      4.8778339,
+      52.391731
+     ],
+     [
+      4.8778279,
+      52.3917417
+     ],
+     [
+      4.8778178,
+      52.3917585
+     ],
+     [
+      4.8778217,
+      52.3917819
+     ],
+     [
+      4.8777681,
+      52.3918231
+     ],
+     [
+      4.8777678,
+      52.3918234
+     ],
+     [
+      4.8777674,
+      52.3918237
+     ],
+     [
+      4.8777671,
+      52.3918239
+     ],
+     [
+      4.8777029,
+      52.3918734
+     ],
+     [
+      4.8775568,
+      52.3917987
+     ],
+     [
+      4.8775481,
+      52.3917942
+     ],
+     [
+      4.8776096,
+      52.3916885
+     ],
+     [
+      4.8774872,
+      52.3916618
+     ],
+     [
+      4.8775315,
+      52.3913449
+     ],
+     [
+      4.8776454,
+      52.391381
+     ],
+     [
+      4.8779565,
+      52.3914797
+     ],
+     [
+      4.8779551,
+      52.3914847
+     ],
+     [
+      4.877945,
+      52.3914822
+     ],
+     [
+      4.8779288,
+      52.3915063
+     ],
+     [
+      4.8779483,
+      52.3915085
+     ],
+     [
+      4.8779437,
+      52.3915246
+     ],
+     [
+      4.8779291,
+      52.391571
+     ],
+     [
+      4.877929,
+      52.3915712
+     ],
+     [
+      4.8779267,
+      52.3915707
+     ],
+     [
+      4.8778962,
+      52.3916242
+     ],
+     [
+      4.8778958,
+      52.391625
+     ],
+     [
+      4.8778954,
+      52.3916258
+     ],
+     [
+      4.8778948,
+      52.3916265
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-bloemstraat-3",
+  "name": "Jordaan: cream brick corner of 1993 with an open roof room and ribbed half drums",
+  "modelUrl": "./models/modern-bloemstraat-3.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012164995"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88258833,
+    52.3743561
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 19.7,
+   "widthMetres": 26.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88258833,
+    52.3743561
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012164995 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1993,
+  "materialOverrides": {
+   "brick": "#c2b192",
+   "stone": "#d9d5c9",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#b4b1a8"
+  },
+  "attribution": {
+   "title": "Jordaan: cream brick corner of 1993 with an open roof room and ribbed half drums",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8824007,
+      52.3743576
+     ],
+     [
+      4.8824556,
+      52.3742678
+     ],
+     [
+      4.8825349,
+      52.3742859
+     ],
+     [
+      4.8825277,
+      52.3742998
+     ],
+     [
+      4.8827704,
+      52.3742996
+     ],
+     [
+      4.8827708,
+      52.3743003
+     ],
+     [
+      4.8827866,
+      52.3744463
+     ],
+     [
+      4.8827861,
+      52.3744464
+     ],
+     [
+      4.8825932,
+      52.374402
+     ],
+     [
+      4.8825942,
+      52.3744004
+     ],
+     [
+      4.8825138,
+      52.3743819
+     ],
+     [
+      4.8825128,
+      52.3743835
+     ],
+     [
+      4.8824017,
+      52.3743579
+     ],
+     [
+      4.8824007,
+      52.3743576
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-herengracht-537",
+  "name": "Centre: broad brick and stone office front with a deep cornice and a glass dome behind",
+  "modelUrl": "./models/modern-herengracht-537.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012179346"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89396427,
+    52.36533729
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 36.2,
+   "widthMetres": 42.5
+  },
+  "surveyed": {
+   "anchor": [
+    4.89396427,
+    52.36533729
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012179346 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1920,
+  "materialOverrides": {
+   "brick": "#74473d",
+   "stone": "#c9bfa9",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "sandstone": "#b6ac98",
+   "ochre": "#7a4a2a",
+   "blue": "#7f97a8"
+  },
+  "attribution": {
+   "title": "Centre: broad brick and stone office front with a deep cornice and a glass dome behind",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8943036,
+      52.3654478
+     ],
+     [
+      4.8942217,
+      52.3654589
+     ],
+     [
+      4.8941002,
+      52.3654754
+     ],
+     [
+      4.8941026,
+      52.3654819
+     ],
+     [
+      4.8940749,
+      52.3654857
+     ],
+     [
+      4.8940725,
+      52.3654791
+     ],
+     [
+      4.8937719,
+      52.3655198
+     ],
+     [
+      4.8937433,
+      52.36544
+     ],
+     [
+      4.8936817,
+      52.3652681
+     ],
+     [
+      4.8937146,
+      52.3652637
+     ],
+     [
+      4.8937576,
+      52.3652578
+     ],
+     [
+      4.893792,
+      52.3652532
+     ],
+     [
+      4.8938651,
+      52.3652433
+     ],
+     [
+      4.893878,
+      52.3652415
+     ],
+     [
+      4.8939196,
+      52.3652359
+     ],
+     [
+      4.8939855,
+      52.365227
+     ],
+     [
+      4.89404,
+      52.3652196
+     ],
+     [
+      4.894083,
+      52.3652138
+     ],
+     [
+      4.8942134,
+      52.3651961
+     ],
+     [
+      4.8943036,
+      52.3654478
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-bernhardplein",
+  "name": "Watergraafsmeer: two wings of flats of 1965 with pale floor lines round a glazed stair tower",
+  "modelUrl": "./models/modern-bernhardplein.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012109769"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.91887656,
+    52.34892822
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 73.6,
+   "widthMetres": 78.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.91887656,
+    52.34892822
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012109769 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1965,
+  "materialOverrides": {
+   "brick": "#80685a",
+   "stone": "#dad7cc",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#b7b4ab",
+   "sandstone": "#d9d2b8"
+  },
+  "attribution": {
+   "title": "Watergraafsmeer: two wings of flats of 1965 with pale floor lines round a glazed stair tower",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9189485,
+      52.3490371
+     ],
+     [
+      4.9189437,
+      52.3490425
+     ],
+     [
+      4.9188879,
+      52.349024
+     ],
+     [
+      4.918892,
+      52.3490196
+     ],
+     [
+      4.9188578,
+      52.3490001
+     ],
+     [
+      4.9188135,
+      52.3490318
+     ],
+     [
+      4.9188089,
+      52.3490297
+     ],
+     [
+      4.9184289,
+      52.3493065
+     ],
+     [
+      4.9184243,
+      52.3493042
+     ],
+     [
+      4.9183607,
+      52.3492718
+     ],
+     [
+      4.9182815,
+      52.3492315
+     ],
+     [
+      4.9182352,
+      52.3492079
+     ],
+     [
+      4.9186509,
+      52.3489042
+     ],
+     [
+      4.9186546,
+      52.3488992
+     ],
+     [
+      4.9186614,
+      52.348901
+     ],
+     [
+      4.9187074,
+      52.3489137
+     ],
+     [
+      4.9187137,
+      52.3489155
+     ],
+     [
+      4.9187106,
+      52.3489199
+     ],
+     [
+      4.9187468,
+      52.348938
+     ],
+     [
+      4.9187742,
+      52.3489206
+     ],
+     [
+      4.9187989,
+      52.3489049
+     ],
+     [
+      4.9188037,
+      52.3489076
+     ],
+     [
+      4.9191139,
+      52.3487108
+     ],
+     [
+      4.9192049,
+      52.3486531
+     ],
+     [
+      4.9192099,
+      52.348648
+     ],
+     [
+      4.9192708,
+      52.3486689
+     ],
+     [
+      4.9192675,
+      52.3486733
+     ],
+     [
+      4.9193514,
+      52.3487238
+     ],
+     [
+      4.9193587,
+      52.3487216
+     ],
+     [
+      4.9193897,
+      52.3487533
+     ],
+     [
+      4.9193941,
+      52.3487578
+     ],
+     [
+      4.9193844,
+      52.3487615
+     ],
+     [
+      4.9189485,
+      52.3490371
+     ]
+    ]
+   ]
+  }
  }
 ]
