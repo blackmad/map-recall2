@@ -1224,6 +1224,11 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     concrete: {slot: 'accent', measured: '#7d7a73', why: 'the grey concrete frame of the museum wing, same panorama'},
     greyBrick: {slot: 'accent', measured: '#74767a', why: 'the grey metal window frames and zinc side walls of the museum wing, and the lead of the old panes'},
   },
+  'huis-de-pinto': {
+    ochre: {slot: 'stucco', measured: '#d9d3ca', why: 'the white-painted plaster front of Sint Antoniesbreestraat 69, b_20250108_1349_Track02_Sphere_00042'},
+    copper: {slot: 'accent', measured: '#26272a', why: 'the black iron scrolls, brackets and notice case, same panorama'},
+    red: {slot: 'roofTile', measured: '#a5623f', why: 'the orange tiles on the sunny side of the rear wing, PDOK aerial photo'},
+  },
   kattenkabinet: {
     brick: {slot: 'brick', measured: '#846b58', why: 'the brown brick of Herengracht 497 (fronts/kk-193, BAG 0363100012168340 facing 193°). White: the cream window surrounds, 95th percentile. 2023-01-11 TMX…002925_pano_0002_000400 piers 388,500-405,640 and 740,500-765,640, spandrel 300,455-700,470 #856a58 / #96755f / #8e6e59 (0.47 / 0.53 / 0.50 of 640,480-740,620); 2024-12-03 b_20241203_0939_Track01_Sphere_00925 pier 766,500-785,640 and spandrel 300,463-520,484 #7a6c58 / #715d4e (0.47 / 0.42 of 640,490-760,640). Leaf-off tree in front; the 2025-06-16 frames are behind leaves. Drawn #b5614d (orange) before.'},
   },

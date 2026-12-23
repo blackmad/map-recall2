@@ -4316,26 +4316,40 @@
         4.900947893723509,
         52.37012639422018
       ],
-      "headingDegrees": 72.79839529693228,
-      "lengthMetres": 21.772135341096394,
-      "widthMetres": 12.27648518938112
+      "headingDegrees": 72.8,
+      "lengthMetres": 21.8,
+      "widthMetres": 18.1
     },
     "surveyed": {
       "anchor": [
         4.900947893723509,
         52.37012639422018
       ],
-      "northOffsetDegrees": 78
+      "northOffsetDegrees": 0,
+      "source": "BAG outline (CC0) in native east/south metres above the pavement; front drawn from a straightened Gemeente Amsterdam panorama of 8 January 2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 95.20160470306772,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Huis De Pinto",
       "author": "Map Recall",
       "sourceUrl": "https://stadsherstel.nl/monumenten/huis-de-pinto/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction of the exact mapped museum/cultural-house building, cross-checked against current PDOK BAG. Pinto’s twin historic roofs remain behind the monumental parapet; the Tulip Museum occupies the actual combined 1927 Prinsengracht116–118 apartment/shop block with straight brick cornice. Neighboring buildings and any open rear spaces are retained."
+      "modifications": "Texture-free reconstruction measured on Gemeente Amsterdam panoramas (CC BY 4.0), with BAG outline and roofs simplified after 3DBAG (CC BY 4.0)"
+    },
+    "heightMetres": 15.5,
+    "materialOverrides": {
+      "ochre": "#d9d3ca",
+      "stone": "#e2ddd4",
+      "white": "#ece8e0",
+      "copper": "#26272a",
+      "green": "#1f2623",
+      "gold": "#c2a052",
+      "brick": "#6b5348",
+      "slate": "#474a50",
+      "red": "#a5623f",
+      "glass": "#3a444c"
     },
     "bagYear": 1680
   },

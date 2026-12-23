@@ -1,5 +1,5 @@
 {
-  "toolchain": "4443dad1ccfb6b3135d48703e0a101418feb48d7f1143b383860f2d96698e5de",
+  "toolchain": "5af92a7ede60f96fc14853bab96ebf719d6ebb65b1c7031741bfb5662000ec65",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -398,7 +398,7 @@
     "hugo-de-vries-laboratorium": "961b3681ee67a3dfa4d11becc773428054575a1679f127e7eca447bd8b17c8bd",
     "huis-aan-drie-grachten": "d4f623542a0a91c02df49320f850a47f3c7b347788cab186da853348efc60c0c",
     "huis-bartolotti": "912aa4751995e542b3a1f723064c74e074a8a0a9505cc507fb2585a2d7c224d7",
-    "huis-de-pinto": "4b17fdccf06e94d632da49f543b5928d3521d714307898537548f4909897d494",
+    "huis-de-pinto": "b34672f05878a87cbb50de0a5accbb40c902b2f6bf8721592ef74a22d26161fc",
     "huis-fuld": "4d99f65529aa8fc7c9907be72c115a2c413bb9729c2ea7ed41c7ce91313b716b",
     "huis-marseille": "74f2d30855ac9c9844c734c633403b839838d2db454301a786de4902c8360880",
     "huis-met-de-hoofden": "13dca3152d1d0c082cf1057388c44b45915d786e54739b5bd156a79c483b1eff",

@@ -1595,15 +1595,16 @@
   }
  },
  "huis-de-pinto": {
-  "sourceHash": "0044179e404f2f3c",
+  "sourceHash": "54d528da6cf12a34",
   "buildVersion": 2,
-  "bytes": 46456,
-  "triangles": 1199,
+  "bytes": 54296,
+  "triangles": 2485,
   "lod2": {
-   "sourceHash": "0044179e404f2f3c",
+   "sourceHash": "54d528da6cf12a34",
    "buildVersion": 6,
-   "bytes": 5420,
-   "triangles": 142
+   "bytes": 9552,
+   "triangles": 299,
+   "cap": 300
   }
  },
  "amsterdam-tulip-museum": {
