@@ -5327,35 +5327,36 @@
         "widthMetres": 24.06129202854212
       },
       "groundAltitudeMetres": 0,
-      "facingOffsetDegrees": 90,
+      "facingOffsetDegrees": 0,
       "attribution": {
         "title": "Anne Frank House",
         "author": "Map Recall",
         "sourceUrl": "https://www.annefrank.org/en/anne-frank/front-section/prinsengracht-263/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original flat-colour reconstruction guided by museum photographs and OpenStreetMap building geometry. Historic building only; adjoining museum extensions and neighboring houses retain their own geometry."
+        "modifications": "Texture-free reconstruction of Prinsengracht 263: the canal front measured on Gemeente Amsterdam panoramas (CC BY 4.0), front house, link and annex on the BAG outline with roofs after 3DBAG (CC BY 4.0). The annex walls are plain: no street photo shows them. Neighbouring museum buildings keep their own geometry."
       },
       "surveyed": {
         "anchor": [
           4.884199790545408,
           52.37526883046758
         ],
-        "northOffsetDegrees": 119.51208512104333
+        "northOffsetDegrees": 0,
+        "source": "BAG outline (CC0) in native east/south metres; front drawn from straightened Gemeente Amsterdam panoramas of 2024 and 2025 (CC BY 4.0), roofs after 3DBAG (CC BY 4.0)"
       },
       "spatialSuppression": false,
       "bagYear": 1635,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -2.9514689445495605,
-          -9.536743306171047e-08,
-          -12.230646133422852
+          -13.630037307739258,
+          -0.30000001192092896,
+          -9.077237129211426
         ],
         "max": [
-          2.9514689445495605,
-          17.899999618530273,
-          12.875645637512207
+          12.064000129699707,
+          18.219999313354492,
+          8.253999710083008
         ]
       },
       "placement": {
@@ -5363,25 +5364,37 @@
           4.884199790545408,
           52.37526883046758
         ],
-        "altitudeMetres": 0,
-        "modelRotationDegrees": 209.51208512104336,
-        "facadeBearingDegrees": 299.51208512104336,
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 209.51208512104336,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 25.10629177093506,
-        "heightMetres": 17.899999713897706,
-        "depthMetres": 5.902937889099121,
-        "depthCoverage": 0.2453292151600548
+        "widthMetres": 25.694037437438965,
+        "heightMetres": 18.51999932527542,
+        "depthMetres": 17.331236839294434,
+        "depthCoverage": 0.7202953531645632
       },
-      "triangles": 1684,
-      "bytes": 30144,
+      "triangles": 2065,
+      "bytes": 40068,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "21746e3d0215d3a1",
+        "sourceHash": "04e3eadc31233de8",
         "buildVersion": 6,
-        "bytes": 3616,
-        "triangles": 48
+        "bytes": 9260,
+        "triangles": 268
+      },
+      "heightMetres": 18.2,
+      "materialOverrides": {
+        "brick": "#74625a",
+        "sandstone": "#e9e6da",
+        "white": "#efece2",
+        "copper": "#1c2321",
+        "red": "#a5583c",
+        "greyBrick": "#7c7168",
+        "slate": "#54575a",
+        "gold": "#c9a24a",
+        "glass": "#3d474e"
       }
     },
     "rembrandt-house": {

@@ -1211,6 +1211,12 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'anne-frank-house': {
     brick: {slot: 'brick', measured: '#7d6c62', why: 'the dark brown brick of Prinsengracht 263 (fronts/afh-280, BAG 0363100012169583 facing 280°). White: the painted cornice 170,405-420,425 (60th-percentile pixels, branches excluded). 2023-02-27 TMX…002985_pano_0022_000125 band 175,585-420,610 and pier 240,620-260,760 #7c6c60 / #71655d (0.47 / 0.44); 2023-03-06 TMX…002990_pano_0016_000050 same boxes #8a786e / #786d69 (0.53 / 0.48); 2024-11-21 b_20241121_1354_Track03_Sphere_00094 0.51-0.52 (warm haze, #8d784f). The 2022 and 2025 frames are behind the tree. Drawn #b5614d (orange) before.'},
+    sandstone: {slot: 'paint', measured: '#e9e6da', why: 'the white painted cornice and hoisting beam, recording_2025-06-16_04-42-37_03187'},
+    copper: {slot: 'paint', measured: '#1c2321', why: 'the black-green painted timber ground floor, sashes and wall anchors, same panorama'},
+    red: {slot: 'roofTile', measured: '#a5583c', why: 'the orange-red tiles of both roofs, aerial of 2024'},
+    greyBrick: {slot: 'brick', measured: '#7c7168', why: 'the paler brick of the flat window arches and the grey sills, same panorama'},
+    slate: {slot: 'bitumen', measured: '#54575a', why: 'the lead on the ledge, the beam and the link between the houses'},
+    gold: {slot: 'paint', measured: '#c9a24a', why: 'the brass door knobs, same panorama'},
   },
   'rode-hoed': {
     brick: {slot: 'brick', measured: '#7a6b67', why: 'the dark brown brick of Keizersgracht 102 (fronts/rh-120, BAG 0363100012167695 facing 120°). White: the painted "Rode Hoed" name board, 85th percentile (the letters fall below it). 2023-02-20 TMX…002980_pano_0000_000043 piers 700,760-725,840 and 405,750-430,850, spandrel 560,870-600,920: #736460 / #70645c / #776a64 (0.44 / 0.44 / 0.47 of 560,678-700,702); 2023-03-20 TMX…003006_pano_0000_000605 piers 728,760-752,840 and 432,760-460,840, spandrel 590,870-620,920: #82736e / #7d7068 / #83756e (0.51 / 0.49 / 0.52 of 600,678-740,702). The tree in front is leaf-off in both; the sunny 2023-02-13, flared 2024-11-21 and overexposed 2025-06-16 frames were not used. Drawn #b5614d (orange) before.'},

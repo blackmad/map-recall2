@@ -883,10 +883,10 @@
  },
  "anne-frank-house": {
   "lod2": {
-   "sourceHash": "21746e3d0215d3a1",
+   "sourceHash": "04e3eadc31233de8",
    "buildVersion": 6,
-   "bytes": 3616,
-   "triangles": 48
+   "bytes": 9260,
+   "triangles": 268
   }
  },
  "rembrandt-house": {
