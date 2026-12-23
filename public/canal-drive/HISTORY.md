@@ -1,5 +1,112 @@
 # Canal Recall — what is built
 
+## Small broken road pieces, fourth round: lines of sky under kerbs, loose bays, lumpy tram stops (2026-12-23)
+
+All found while tracing one sky sliver at the Erasmusgracht (52.37512, 4.84325); each cause is general and fixed in the drawing code, so for the whole city.
+
+- **Thin lines of sky under the kerbs:** a kerb's face ended 1 cm under the carriageway's lift and a seam's side 2 cm under its neighbour, but the street's
+  triangles lie up to 5 cm under the relief. In cell -4_0 the foot stood open along 7.4 of 60 km of kerb, most of it 1 to 3 cm high. A face now goes 10 cm down
+  (`KERB_FACE_BOTTOM`; 1 cm on a bridge, whose deck is thin) and a side 6 cm (`SKIRT_OVERLAP_M`), and near the rider the kerb bends every 0.5 m where a ramp starts (`KERB_MISS_STEP_M`): 0.4 km is left.
+- **Loose parking bays and cycle paths:** both could float freely over the relief (`DRAPE_TOL`), a saving from October. On an embankment (52.375707, 4.843696) an
+  80 m bay tore by 37 cm between two of its own triangles; beside the Wielingenstraat bridge (52.344544, 4.885958) one stood 15 cm over the asphalt. Now 3 cm at
+  most, everywhere, for 0.5 % more triangles.
+- **Triangles too large for a steep bend:** where the relief is coarse (4 m), a road's triangle was not split below 4 m even when it missed the ground by 20 cm. It
+  is now halved, down to 0.75 m, while it misses by more than 5 cm (`DRAPE_MISS_M`): 2.6 % more triangles in the hilliest test cell, about none in flat ones.
+- **Tram stops and refuges** were planes of up to 8 m. Beside a bridge's new ramp (52.375359, 4.847547) they stood 40 to 50 cm over the road. They follow it now.
+- **A jagged sill where a bridge ramp starts (Keizersgracht at the Hartenstraat, 52.37236, 4.88514):** the ramps of the second round took the bridge's own end
+  ease on top, which squeezed their first metre and a half to 1 in 5. The ease now lies on the street before the ramp: steps over 5 cm in 30 cm at 101 of 285 ramps
+  before, 2 after. And up to 30 cm high a ramp keeps the cross slope of the street it starts on (`RAMP_FOOT_RISE_M`); level across, it stood 30 cm over the low side of a
+  quay (Kaasmarktsluis, 52.36481, 4.89606). Measured bridges climbing more than 16 %: 96 to 52 of 1,122.
+- **A crease across the street at every bridge's end:** on a deck the drawn ground takes the relief itself, elsewhere the land grid, which lies up to 5 cm off it, and
+  the one took over from the other in one step. `gridWeight` (surface.ts) lets the deck's own out over its end ease. Lips over 2.5 cm in cell -1_0: 3,966 to 3,000.
+- **Open sides of a ramp:** a pavement's free edge got a side only up to 30 cm over its neighbour; on a ramp it gets one up to 1.5 m now (`FREE_MAX_DZ_M`,
+  `onRamp`; 80 to 90 edges in each of cells -4_0 and -1_0). Not elsewhere: under a bridge such sides hung in the opening as curtains.
+- **Red that stopped at a ramped bridge (Hoofdweg at the Erasmusgracht, 52.3753, 4.8477, found by the blind reviewer):** the new ramps counted as the edge
+  of a bridge deck, over which no red is drawn across a side street's mouth. The ramp's own width is street now (`onRampRoad`). Rare: 2 mouths in seven square kilometres.
+- **Lanes that turned red halfway a bridge:** the plain lanes of the third round (`darkLanes.ts`) were greyed on the ground only; 9 pieces on bridges followed, 61 in all.
+- **A bridge's grey top through the bricks:** its corners lay under the street but the straight chord between them did not, on the side of a hump. `sinkUnderChords`
+  lowers such a corner. OSM7039534 (52.351181, 4.999131) 1.5 to 0.7 m2, cell -4_0 31.6 to 11.0 m2.
+- Over the nine cells round -4_0, with the round before: gaps without a kerb face 275 to 162 m, needles 295 to 10, share of wrong surface 0.526 to 0.525 %. Cut
+  road pieces now count in the cell they lie in (32,000 m2 more surveyed ground in these nine), so some cells' own counts rise a little: -4_0 has 3,151 m2 of
+  wrong surface against 3,078.
+
+## The Linnaeusstraat is back in the street data (2026-12-22)
+
+- **What was wrong:** between 52.3572 and 52.3623 the Linnaeusstraat had pavement and a cycle path but no street: no route, no name, no question, and shops
+  there faced a side street. OSM tags it highway=construction while it is dug up (until late 2027), and the extract skips that tag.
+- **Counted over the city:** 138 named streets carry the tag. Set against the city's road survey nearly all are streets still to be built; only the
+  Linnaeusstraat (965 m of carriageway lines) is a big gap, then seven bits of 44 to 77 m. The De Boelelaan has the tag too but the extract is older than its works.
+- **Fix:** no tag tells a dug-up street from an unbuilt one, so the ones to keep are listed with the reason (`routing/roadworks.ts`): the Linnaeusstraat, shown as
+  "Walk bikes in real life" because signs tell cyclists to get off, and the J.H. van Heekweg (an open cycle path runs beside it). The full extract build uses the
+  same rule; `scripts/routing/patch-roadworks.ts` put 11 ways into the published files. `roadworks.test.ts` holds the street unbroken.
+
+## Small broken road pieces, third round: rounded corners, and roads that vanished from afar (2026-12-22)
+
+Both rewrite roads-v1/cells-v3. The order after any rebuild of those cells is `build:flush-verges`, `build:road-tips`, `build:overhangs`; each has a check in the gate.
+
+- **Sharp raised corners (Jan Vrijmanstraat 52.34942, 5.00340):** the survey ends a pavement at a parking bay or a driveway in a needle or a square corner, and
+  we lift that 14 cm with a kerb. `roadTips.ts` rounds a pavement-level corner that lies between two pieces of road and gives the cut to the road: 28,610
+  corners in 247 cells, 5,025 m2. 929 stay sharp, because there is no room to round them.
+- **Roads that vanished from afar (Uitdammerdijk 52.38309, 5.00880; the slip roads at 52.3326, 5.0050):** the cell of a polygon's middle draws all of it, in full
+  only within 350 m of the rider. 1,944 polygons, 1.38 km2, reached over 50 m into another cell and left sky there while their own cell was far.
+  `overhangs.ts` cuts them on the borders; bridge decks stay whole. A part is marked `p: 1` and keeps the flush verdict of the whole verge: judged
+  alone, parts in 53 cells got another verdict and 1.7 km of kerb would have gone.
+  The spot audit reads one cell: footpaths cut into the Spaarndammerbuurt's cell split a void that the next cell's park covers, and 118 m2 read as cracks.
+  It now leaves out what a neighbour's area draws (`groundAudit.ts` `neighbour`). The Korte Prinsengracht kerb pin proves itself 130 m further up the quay.
+
+## Small broken road pieces, second round: bridge ramps, streets under high bridges (2026-12-22)
+
+Two causes found from David's 13 older ride notes about broken road (four of the places were neither kerbs nor land shards), and from Westerdokskade
+52.38215, 4.89025 heading 222: "better but still lots of little breaks/overlaps in the road".
+
+- **Buckled paving at bridges (Oude Hoogstraat 52.37096, 4.89889; Vondelpark 52.37349, 4.85234; Tooropstraat 52.37006, 4.83734; the Kaassluis on the Herengracht
+  52.36463, 4.89598):** the relief has no ramps beside the canals, so all of a measured bridge's climb fell inside the 2.5 m where the deck eases into the street:
+  30 to 50 % steep, with the paving and kerbs folded over it. `surface.ts` `rampEnds` now starts the climb on the street before the bridge, at most 10 %
+  steep and never above the measured height; it leaves a bridge alone where the step at its end is under 10 cm. Of 1,122 measured bridges, 573 climbed
+  more than 16 % over 2 m, now 96. `check:bridge-ramps` lists those 96 and only lets the list shrink. `approachRamps: false` gives the old ground.
+  Beside a ramp the ground falls at 1:2, and that slope fades into the bridge's own side over 6 m; in one step it stood as a wall. A wide bridge in a bend
+  keeps its old end (`rampCrowding`): on the inside of the bend a ramp has no length left. That rule leaves 15 bridges steep that a ramp would have eased.
+  Sideways steps over the whole city (`deck-cliff-census.ts`): 36 torn bridges before, 26 after; three small new ones are in TODO.
+- **Streets cut away under high bridges (Westerdokskade 52.38207, 4.89024):** a road polygon under a bridge is cut when the bridge lies on the ground
+  there. The bridge's rise was measured from the riding surface, which on a high bridge is the bridge itself, so the rise was nil and the street below went.
+  Fixed with the rule by place of PR 618 (`carryLand`); pinned here in check:ground-spots (`westerdokskade-berm`). With `surveyedUnder.ts` (a way
+  deck counts when the survey has a street polygon under its deck polygon) it covers the Ringweg-West over the Erasmusgracht too. Against PR 615, about
+  6,500 m2 of road and pavement is back in 21 cells with such bridges, cycle paths not counted.
+- `check:ground-spots` measures floating ground against the bare relief, which counted the two new ramps at Piet Kranenbergpad (BRU1696, BRU1697, 10 to
+  50 cm high) as faults. It now measures against `GroundSurface.meant`, the relief plus the ramps and their slopes: 313 m2 there; limit from 400 to 340.
+- Three older pins show their fault only on the old, short ramps (BRU0407 capSmooth, Korte Prinsengracht kerbLevels, Ryckerbrug deckBisect); their
+  "before" now also turns `approachRamps` off.
+- What the fixed places found in the above before it landed: a ramp took the bridge's surveyed width over its first station, so the terrace at the Doelensluis lost
+  2.7 m of quay (`decks.ts` `deckOver`: a ramp is ground); a grass strip ran 0 to 5 mm under the meadows of the Cornelis Lelylaan, so its covered corners now
+  lie 15 cm lower; the strips left out the ground under any road or green polygon, but near a bridge or a railway those are not drawn whole, which opened the
+  floor under four viaducts (Naaldwijkstraat 52.34587, 4.84188), so now nothing is left out
+  (`greenStrips.ts` `sunkParts`); beside a raised pavement a strip was a pit that kept a 74 m2 bed at the Haarlemmer Houttuinen 12 cm down (`greenBeds.test.ts`),
+  so there the land stays land (`raised`); `seamTears` took a side hung under one edge for the end of that border and reported its neighbour as torn; and
+  `junctionSunk` counted the foot of a pavement's side as sunk road. No limit was raised.
+- Parking bays and cycle paths may float over a hollow in the relief (`DRAPE_TOL`), and a ramp's foot is one: beside the Wielingenstraat bridge (52.344544,
+  4.885958) a bay ran straight on 15 cm over the asphalt. Nothing floats more than 3 cm now (fourth round).
+- **Loose scraps of red beside cycle paths:** the survey count (PR 601) found 958 red pieces of 0.4 to 4 m2 where the survey has no cycle path. In the 24
+  cells with most, 118 of 161 were the lane strip (`laneStrips.ts`): laid over the fietspad to carry it across side streets, held off the carriageway only,
+  so where the path narrows or bends it lay on the grass. It now stops where the red fietspad stops, and a path drawn grey gets none. Of the 56 such
+  scraps in grass, pavement or bare ground 7 are left. The other 62 lie on paths that turn grey with PR 601; 19 come from OSM area fills, not touched.
+- **Holes in the floor (9,428 counted by PR 601):** 1,586 of them, half the area, lie on a cell's border and are drawn by the neighbour (one checked; the
+  count is being corrected). Inside the cells one cause: the land grid leaves out a 5 m square when nine points of it lie on green, and a strip up to 2.7 m wide
+  between two meadows fell between those points (52.40018, 4.80992: 108 m2). `edgeSquares.ts` finds the squares a green's edge runs through and
+  those are asked every half metre. In nine cells 533 holes to 14, build time the same within the noise. The strips came out as paving, so
+  `greenStrips.ts` gives a bare strip with green within 3 m on one side and green or a road on the other the grass; wide bare places keep theirs.
+- **Sky under ditch walls (Golfbaanpad 52.28129, 4.95413):** water-levels.json gives polygons and shores their levels apart, and 117 of 12,484
+  shorelines (52 km) had another level than their own water; where higher, the wall ended above it. `shoreLevelsFromWater` takes the level from the water.
+  They lie 6 cm under the greens and only where nothing covers them; laid level with the greens they fought them (Lelylaan, Amstelveenseweg viaduct).
+- **Pavements without a side (6,984 height gaps counted by PR 601):** the seam pass closes a step between two neighbours that meet. A pavement 8 to 16 cm
+  over an OSM car park or yard meets nobody, because the fill runs on under it (52.37015, 4.83910; 52.29473, 4.97387). `seamTears.ts` `free` reads the
+  ground 6 cm outside each such edge and hangs a side over a drop of 4 cm or more; near cells only, 2 to 3 % more triangles. Of the counted gaps in
+  three cells 380 were open, now about 58.
+- **Red bike lanes that are not red (Haarlemmerstraat by the Ekoplaza 52.38128, 4.88973; David: "broken bike lane"):** BGT files the lane as a fietspad and
+  every fietspad was drawn red, so a red band filled half the road and stopped where the street turns to brick. Outside it is plain asphalt. `darkLanes.ts`
+  gives such strips the street's own surface: where OSM calls the lane black or grey (16 streets, of which four are red in the 2025 street photos and stay
+  red), and in ten streets whose lane has no colour in OSM and reads plain in the photos. 59 pieces, 6,200 m2. Lanes without a colour stay red otherwise:
+  528 red pieces, 72,000 m2, lie along them; of a random 48, 45 photos were readable and 40 show red. Kinkerstraat reads grey in low sun and is red: look at
+  every piece before adding a street. Four streets are pinned in check:ground-spots.
 ## Water over the quays while the city loads (2026-12-23)
 
 David: "lots of broken ground here - look at all that blue water poking through the ground" (Prins Hendrikkade, half a minute after opening). Fully loaded the place is whole.

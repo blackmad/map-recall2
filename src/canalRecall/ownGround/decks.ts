@@ -751,6 +751,27 @@ type CrossTest = (x: number, y: number) => boolean;
 const DRAWN_STREET_M = 0.25;
 /** Maximum extra sink when a drawn street lies below the riding surface, keeping total sink within STREET_OVER_TOP_M (0.33 m). */
 const MAX_DEFICIT_M = 0.15;
+/** The deepest a corner of a top goes under the riding surface: over STREET_OVER_TOP_M (0.25 m) the street reads as another level. */
+const MAX_TOP_SINK_M = 0.24;
+/**
+ * Between its corners a top's triangle is a straight chord, and the street on the side of a narrow hump is a hollow under
+ * it: the corners lay under the street, the grey between them up to 20 cm over the bricks (12.5 m² on OSM7039534,
+ * 52.351181, 4.999131). The corners of such a triangle go down by what its middle stands over the street.
+ */
+function sinkUnderChords(top: MeshArrays, height: HeightFn, drawn: HeightFn): void {
+  const P = top.positions, I = top.indices, down = new Map<number, number>();
+  for (let t = 0; t < I.length; t += 3) {
+    const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3];
+    let over = 0;
+    for (const [u, v] of [[1 / 3, 1 / 3], [0.5, 0], [0, 0.5], [0.5, 0.5]] as const) {
+      const w = 1 - u - v, x = P[a] * w + P[b] * u + P[c] * v, y = P[a + 1] * w + P[b + 1] * u + P[c + 1] * v, street = drawn(x, y);
+      if (street === -Infinity || street < height(x, y) - DRAWN_STREET_M) continue;
+      over = Math.max(over, P[a + 2] * w + P[b + 2] * u + P[c + 2] * v - street + 0.01);
+    }
+    if (over > 0.01) for (const v of [a, b, c]) down.set(v, Math.max(down.get(v) ?? 0, over));
+  }
+  for (const [v, d] of down) P[v + 2] = Math.min(P[v + 2], Math.max(P[v + 2] - d, height(P[v], P[v + 1]) - MAX_TOP_SINK_M));
+}
 /**
  * A bridge's plain top under the surveyed streets on it. The register's outline runs on over the bank, and the top stood
  * 4 to 14 mm over the paving there (a measured deck's side strips, at the deck's own level, up to 16 cm): flat grey
@@ -797,6 +818,7 @@ export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: Heig
       n++;
     }
   }
+  if (drawn) sinkUnderChords(top, height, drawn);
   return n;
 }
 
@@ -1051,12 +1073,15 @@ function deckOver(decks: readonly DeckSurface[], inset: number, pad: number): (x
     for (let k = 0; k < decks.length; k++) {
       const b = boxes[k];
       if (x < b[0] - 30 || x > b[2] + 30 || y < b[1] - 30 || y > b[3] + 30) continue;
-      const p = decks[k].profile, ext = p.water ?? p.deck;
+      // The bridge itself: its ramps (surface.ts rampEnds) are ground, and the quay goes on beside them.
+      const p = decks[k].profile, core = p.ramped ? p.core : undefined, ext = p.water ?? core ?? p.deck;
       let best = -1, bd = Infinity;
       for (let i = 0; i < p.s.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < bd) { bd = d; best = i; } }
       if (best < 0 || p.s[best] < ext[0] + inset || p.s[best] > ext[1] - inset) continue;
       // Which side of the road line, and that side's half-width (DeckProfile.sides).
-      const [dx, dy] = axisAt(p, best), l = Math.hypot(dx, dy) || 1, c = (-(x - p.x[best]) * dy + (y - p.y[best]) * dx) / l, [hl, hr] = sideWidths(p, best);
+      const [dx, dy] = axisAt(p, best), l = Math.hypot(dx, dy) || 1, c = (-(x - p.x[best]) * dy + (y - p.y[best]) * dx) / l, [wl, wr] = sideWidths(p, best);
+      // A ramp takes the bridge's surveyed width over its first station; the terrace beside it kept no quay (Doelensluis).
+      const ramp = core && (p.s[best] < core[0] || p.s[best] > core[1]), hl = ramp ? Math.min(wl, p.halfWidth[best]) : wl, hr = ramp ? Math.min(wr, p.halfWidth[best]) : wr;
       if ((c >= 0 ? c < hl + pad : -c < hr + pad)) return { deck: decks[k], axis: [dx / l, dy / l] };
     }
     return null;

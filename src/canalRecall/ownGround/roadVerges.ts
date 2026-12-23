@@ -105,10 +105,11 @@ export function flushVerges(cells: readonly RoadCell[]): { cells: RoadCell[]; st
     neighbours(i, (j, m) => { const c = polys[j].s.c; if (LOW.has(c)) road += m; else if (PAVEMENT.has(c)) pavement += m; if (flush[j]) beside = true; });
     return { few: pavement < FLUSH_MAX_PAVEMENT * (road + pavement) || road + pavement === 0, beside };
   };
-  polys.forEach(({ s, rings }, i) => { if (s.c !== 'verge' || s.h !== 0) return; stats.verges++; if (border(i).few && !(areaM2(rings) < TOWN_VERGE_MIN_M2 && inTown(rings))) { flush[i] = 1; stats.flushVerges++; } });
+  polys.forEach(({ s, rings }, i) => { if (s.c !== 'verge' || s.h !== 0) return; stats.verges++; if (s.p ? s.f === 1 : border(i).few && !(areaM2(rings) < TOWN_VERGE_MIN_M2 && inTown(rings))) { flush[i] = 1; stats.flushVerges++; } });
+  // A part of a cut polygon (overhangs.ts) keeps the verdict of the whole: alone, its piece of border says something else.
   // Decided on the verges alone (one step out, no chain), so the order of the polygons changes nothing.
   const beside: number[] = [];
-  polys.forEach(({ s, rings }, i) => { if (!BESIDE.has(s.c) || s.h !== 0) return; const b = border(i); if (b.few && b.beside && !inTown(rings)) beside.push(i); });
+  polys.forEach(({ s, rings }, i) => { if (!BESIDE.has(s.c) || s.h !== 0) return; if (s.p) { if (s.f) beside.push(i); return; } const b = border(i); if (b.few && b.beside && !inTown(rings)) beside.push(i); });
   for (const i of beside) { flush[i] = 1; stats.flushBeside[polys[i].s.c] = (stats.flushBeside[polys[i].s.c] ?? 0) + 1; }
 
   // Polygons by 20 m squares, for the kerb segments that lie on no polygon's edge.

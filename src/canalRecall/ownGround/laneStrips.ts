@@ -313,12 +313,14 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
   });
   // The row's reach to the left and right of its centre: off a mouth no farther than the surveyed fietspad (David
   // 2026-12-21, Kinkerstraat / Nassaukade: the cycleway lies some dm off the survey's edge, and the strip's part outside
-  // it stood in the asphalt as red wedges). Null: no fietspad to lie on.
+  // it stood in the asphalt as red wedges), and only where that fietspad is drawn red. Beside grass, a pavement or nothing
+  // at all the same part lay there as loose red scraps (2026-12-22, about three in four of 958). In a mouth it lies on the
+  // carriageway and its raised pieces too, never on the rest. Null: no fietspad to lie on.
   const reachAt = (p: Vec2, i: number, held: boolean): readonly [number, number] | null => {
     const h = wid[i] / 2;
-    if (!held) return [h, h];
+    const red = (x: number, y: number): boolean => { const c = index.classAt(x, y); return c === 'cycle' ? index.meshAt(x, y) === 'cycle' : !held && c !== null && MOUTH.has(c); };
     // Read halfway to the stations either side too: the quads between them stay off the asphalt where the edge bends.
-    const [nx, ny] = nrm[i], at = (t: number) => [0, 0.5, -0.5].every(o => index.classAt(p[0] + nx * t + ny * o * STRIP_STEP_M, p[1] + ny * t - nx * o * STRIP_STEP_M) !== 'carriage');
+    const [nx, ny] = nrm[i], at = (t: number) => (held ? [0, 0.5, -0.5] : [0]).every(o => red(p[0] + nx * t + ny * o * STRIP_STEP_M, p[1] + ny * t - nx * o * STRIP_STEP_M));
     if (!at(0)) return null;
     let l = 0, r = 0;
     while (l < h && at(Math.min(h, l + 0.05))) l = Math.min(h, l + 0.05);
@@ -340,7 +342,7 @@ function emit(m: MeshArrays, strip: Strip, height: HeightFn, index: RoadIndex, e
   for (let i = 0; i < n; i++) {
     if (!pinched[i]) continue;
     let j = i; while (j + 1 < n && (pinched[j + 1] || (j + 2 < n && pinched[j + 2]))) j++;
-    if (j - i + 1 >= STRIP_PINCH_MIN || longMouth(i - 1, -1) || longMouth(j + 1, 1)) for (let k = i; k <= j; k++) reach[k] = [wid[k] / 2, wid[k] / 2];
+    if (j - i + 1 >= STRIP_PINCH_MIN || longMouth(i - 1, -1) || longMouth(j + 1, 1)) for (let k = i; k <= j; k++) reach[k] = reachAt(pts[k], k, false);
     i = j;
   }
   // Three vertices per row (left, centre, right) cut transverse chord sag/float by 4x so wide strips hug road crowns

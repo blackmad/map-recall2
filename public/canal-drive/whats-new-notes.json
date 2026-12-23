@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Bridges climb smoothly out of the street",
+      "text": "The road, the bike lane and the pavement now run on over a bridge without a sill, a crease or a steel bar across them, on every bridge in the city. The thin lines of sky under the kerbs are closed too.",
+      "where": [
+        4.84765,
+        52.3753
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-bridge-ramp-hoofdweg-before.jpg",
+          "alt": "A dark steel bar across the road and the red bike lane where a bridge begins",
+          "caption": "Hoofdweg — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.53,
+              0.47,
+              0.09
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bridge-ramp-hoofdweg-after.jpg",
+          "alt": "The road and the red bike lane running on over the bridge",
+          "caption": "Hoofdweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "No more water over the quays while the city loads",
       "text": "In the first half minute of a ride, canals lay across streets and quays. The quick version of the ground that you see first had streets only, over a flat map twelve metres lower. It now has its own land, lawns, water and quay walls, everywhere in the city.",
       "where": [
@@ -476,6 +505,274 @@
           "src": "whats-new/2026-12-23-new-homepage-after.jpg",
           "alt": "The new homepage: the Reguliersgracht from the handlebars, with the question Which canal is this?",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Linnaeusstraat is a street again",
+      "text": "The Linnaeusstraat is dug up in real life, so our map had dropped its middle part: no name on the sign, no routes and blank walls where the shops are. It is back, with its shop fronts. The sign says to walk your bike, because outside you have to until the works end.",
+      "where": [
+        4.92575,
+        52.3595
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-linnaeusstraat-before.jpg",
+          "alt": "A broad street with blank brick ground floors and question marks on the street sign",
+          "caption": "Linnaeusstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.4,
+              0.2,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-linnaeusstraat-after.jpg",
+          "alt": "The same street with its name on the sign and a row of shop fronts",
+          "caption": "Linnaeusstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Kerb corners without a point",
+      "text": "Where a pavement ends beside a parking bay, its corner stuck out into the street as sharp as a knife. About 28,600 of those corners all over the city are now rounded off.",
+      "where": [
+        5.0034,
+        52.34942
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kerb-corner-before.jpg",
+          "alt": "A pale pavement ending in a sharp point on the brick street",
+          "caption": "Jan Vrijmanstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.72,
+              0.1,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-kerb-corner-after.jpg",
+          "alt": "The same pavement with a blunt, rounded corner",
+          "caption": "Jan Vrijmanstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more sky beside the dyke road",
+      "text": "On the Uitdammerdijk a pale strip of sky ran along the road until you came close. Long pieces of road and verge like that one are now there from far away too, in about 1,900 places.",
+      "where": [
+        5.0088,
+        52.38309
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-dyke-road-before.jpg",
+          "alt": "A dyke road with a flat pale blue strip between the asphalt and the grass",
+          "caption": "Uitdammerdijk — Before",
+          "guard": {
+            "target": [
+              0.075,
+              0.8,
+              0.1,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-dyke-road-after.jpg",
+          "alt": "The same dyke road with grass right up to the asphalt",
+          "caption": "Uitdammerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Bike lanes in their real colour",
+      "text": "The Haarlemmerstraat had a wide red bike lane that stopped dead where the street turns to brick. Outside it is plain asphalt with a bike sign, and now it is here too. So are the lanes in 21 other streets where the street photos show no red.",
+      "where": [
+        4.88973,
+        52.38128
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bike-lane-haarlemmerstraat-before.jpg",
+          "alt": "A shopping street with a wide red bike lane along the left kerb",
+          "caption": "Haarlemmerstraat — Before",
+          "guard": {
+            "target": [
+              0.575,
+              0.68,
+              0.2,
+              0.32
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bike-lane-haarlemmerstraat-after.jpg",
+          "alt": "The same street in plain grey asphalt from kerb to kerb",
+          "caption": "Haarlemmerstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Pavements with a side",
+      "text": "Where a raised pavement ran along a car park or a yard, its edge had no side, so the paving seemed to float over the asphalt. Those edges now have a stone side down to the ground.",
+      "where": [
+        4.839095,
+        52.370146
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-pavement-side-before.jpg",
+          "alt": "A pale pavement lying on dark asphalt like a flat cut-out",
+          "caption": "Car park in Nieuw-West — Before",
+          "guard": {
+            "target": [
+              0.025,
+              0.8,
+              0.2,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-pavement-side-after.jpg",
+          "alt": "The same pavement with a stone side down to the asphalt",
+          "caption": "Car park in Nieuw-West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Bridges climb gently",
+      "text": "Many canal bridges rose so steeply at their ends that the paving folded up like a carpet. The street now starts to climb before the bridge, as it does outside. Of the 1,122 measured bridges, 573 were too steep; 96 still are.",
+      "where": [
+        4.89889,
+        52.370962
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bridge-hoogstraat-before.jpg",
+          "alt": "A bridge with rippled brick paving and bent parapets",
+          "caption": "Oude Hoogstraat — Before",
+          "guard": {
+            "target": [
+              0.12,
+              0.4,
+              0.6,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bridge-hoogstraat-after.jpg",
+          "alt": "The same bridge with a smooth, nearly flat road",
+          "caption": "Oude Hoogstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bridge-kaassluis-before.jpg",
+          "alt": "A pavement folded into a steep hump on a canal bridge",
+          "caption": "Kaassluis, Herengracht — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.35,
+              0.35,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bridge-kaassluis-after.jpg",
+          "alt": "The same pavement rising gently onto the bridge",
+          "caption": "Kaassluis, Herengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Whole streets under high bridges",
+      "text": "Streets that run under a high bridge were partly cut away, so the paving there ended in loose pieces. The road, the pavement and their kerbs now run on underneath. About 6,500 m² of street is back, spread over the city.",
+      "where": [
+        4.89025,
+        52.38215
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-under-bridge-westerdok-before.jpg",
+          "alt": "A red cycle path under a bridge between jagged pieces of paving, without kerbs",
+          "caption": "Westerdokskade — Before",
+          "guard": {
+            "target": [
+              0,
+              0.5,
+              0.4,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-under-bridge-westerdok-after.jpg",
+          "alt": "The same cycle path between two clean kerbs",
+          "caption": "Westerdokskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more sky in the meadows",
+      "text": "Long sky-blue strips ran through the grass where the ground was missing between two fields, and along the foot of some ditch walls. The grass now runs on, and the walls reach down into the water.",
+      "where": [
+        4.778573,
+        52.372087
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-meadow-strip-before.jpg",
+          "alt": "A pale blue empty strip through the grass beside a cycle path",
+          "caption": "Bosch van Drakesteinpad — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.42,
+              0.65,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-meadow-strip-after.jpg",
+          "alt": "The same cycle path with whole grass beside it",
+          "caption": "Bosch van Drakesteinpad — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-ditch-wall-before.jpg",
+          "alt": "A ditch with a pale strip between its wall and the water",
+          "caption": "Golfbaanpad — Before",
+          "guard": {
+            "target": [
+              0,
+              0.6,
+              0.25,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-ditch-wall-after.jpg",
+          "alt": "The same ditch with its wall standing in the water",
+          "caption": "Golfbaanpad — After"
         }
       ]
     },

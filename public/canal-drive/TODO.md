@@ -160,10 +160,19 @@ Free for Antigravity:
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
 ### P0 small broken road pieces (plan doc section 16; HISTORY 2026-12-22 has what is done)
-- Sharp raised corners where parking bays and driveways end (Jan Vrijmanstraat 52.34942, 5.00340): BGT draws an inrit's flared ends, we lift them 14 cm
-  with a kerb. On the aerial the bays, inrit and footway are one level.
-- Toothed paving edge on the Westerdokskade (52.38215, 4.89025, heading 222), 0.5 to 0.9 m notches in the survey polygon.
+- 52 of 1,122 measured bridges still climb more than 16 % over 2 m (`scripts/own-ground/check-bridge-ramps.known.json`); not looked at one by one.
+- Small sideways steps at the quay corners of BRU0013, BRU0877 and BRU1331, new with the approach ramps (`deck-cliff-census.ts`: 4, 3 and 8 sample pairs).
 - Open steps that are left: 54 m in five test cells (3_-5, -3_-1, -1_0, 5_-1, 8_4), mostly ballast, track and deck tops.
+- Small holes at 52.3830, 4.9723 (the two of 241 and 211 m2 near 52.3326, 5.0050 are slip roads that cell 6_-5 draws: only open from afar, see the cut pieces
+  above).
+- A brick road with a narrow hump along its middle, 60 cm high and 1.5 m wide (OSM7039534, 52.351181, 4.999131): a deck kept to its core
+  (`narrowOnSurvey`) under a road surveyed at ground level. Count them again once PR 640 and 660 have landed.
+- **Streets under works** (`routing/roadworks.ts`): take the walk-your-bike notice off the Linnaeusstraat when the works end (late 2027). Still missing, 44 to
+  77 m each, no word found on whether a bike can pass: Emmakade, Hettenheuvelweg, Leo Hornstraat, Daniël Goedkoopstraat, Palarstraat, Vondelstraat (closed).
+- Gaps in height with no kerb face (PR 601 counted 6,984, before `seamTears.ts` `free`): recount with its counters, then trace what is left.
+- Bike lanes: Frederiksplein is part plain, part red (107 m2 plain at 52.3606, 4.8996), all drawn red. Not readable in the photos: Westermarkt,
+  Frans de Wollantstraat. Separate paths OSM calls black or grey (1,105 pieces) are left to the paving register (PR 601).
+- A pale hairline of bare land beside some paths (Golfbaanpad 52.28129, 4.95413, right edge 5 to 20 m ahead): look again after PR 614.
 - Then the finish test: 60 random rider frames, judged by someone who did not build it, under 1 in 20 with a broken piece.
 
 ### P1 open faults after PR 618 (owner: thread "Get the main checks green again")

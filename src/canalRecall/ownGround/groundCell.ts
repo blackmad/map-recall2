@@ -64,6 +64,12 @@ const STREET_TOPS: readonly GroundLayer[] = ['asphalt', 'klinker', 'brick', 'cyc
 const STREET_REACH_M = 300;
 
 export const HOLE_FINE_PAD_M = 10;
+/** The land under green fills is asked this densely where a fill's edge runs through (m): a strip this wide is seen. */
+const GREEN_GAP_M = 0.5;
+/** How far land under a green goes down where it is kept only for a strip beside it, metres (their triangles differ by up to 5 cm). */
+const GREEN_SINK_M = 0.06;
+/** And the corners of a grass strip under whatever covers them: roads and lawns are settled a few cm off the relief (Lelylaan). */
+const STRIP_SINK_M = 0.15;
 /** A road deck over land this far over the ground (metres) is one a track off the bridges passes under (groundCell railLand). */
 export const RAIL_UNDER_DECK_M = 2.5;
 import { ANCILLARY_CLASSES, type RoadCell } from './roadCells.js';
@@ -76,7 +82,7 @@ import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
 import { paveOffBanks } from './levels/slopePaving.js';
 import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
-import { seamPasses, skirtSeams, type SeamEdge } from './seamTears.js';
+import { seamPasses, skirtSeams, type SeamEdge, SEAM_MAX_DZ_M } from './seamTears.js';
 import { raiseGreenBeds } from './greenBeds.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
@@ -84,6 +90,9 @@ import { bayLinePaint, type BayLine } from '../paving/bayLines.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
 import { deckPad, type DeckSurface, type GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { surveyedUnder } from './surveyedUnder.js';
+import { edgeSquares } from './edgeSquares.js';
+import { splitGreenStrips } from './greenStrips.js';
+import { darkLanes } from './darkLanes.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
@@ -137,7 +146,7 @@ export interface BuiltCell {
   tiles?: Partial<Record<GroundLayer, import('./cellTiles.js').CellTile[] | null>>;
   /** Source code per triangle per layer (sourceTrace.ts), only when tracing is on (diagnostics). */
   sources?: Partial<Record<GroundLayer, Uint8Array>>;
-  stats: { triangles: number; byLayer: Record<string, number>; ways: number; areas: number; decks: number; flatDecks: number; buildMs: number; bytes: number; bridges: BridgeStats; parks: (ParkBuildStats & { ms: number; fillCulled?: number; landCulled?: number }) | null; pockets?: PocketStats | null; greenLandCulled?: number; /** OSM green rings cut out of the paved area fills (areas + holes). */ greenCut?: number; /** Build time per phase, ms (diagnostics). */ phases?: Record<string, number>; /** roads-v1 (roadSurfaces.ts): what the surveyed partition drew, the land quads culled under it, the street pass's clips. */ /** Rail viaducts over streets (railViaducts.ts) the cell drew: deck, wall and floor heights. */ viaducts?: ViaductBuild[]; /** OSM green fills drawn as courtyard `garden`. */ courtyardGreens?: number; roads?: (RoadBuildStats & { landCulled: number; coveredWays: number; clipped?: Record<string, number>; decksCovered: number; /** Footway islands between parking bays drawn as street. */ parkingIslands?: number; /** Footway strips across the road at a crossing drawn as carriageway. */ crossingStrips?: number; /** Fietsstraat sections drawn grey on the photo's evidence. */ greyFiets?: number; /** Road-level polygons drawn as pedestrian-zone plateaus (zonePlateaus.ts). */ zonePlateaus?: number; /** surveyMarkings.ts: what the survey-aware markings drew. */ markings?: SurveyMarkingStats | null; /** cycleThrough.ts: red bands across junction mouths. */ through?: ThroughStats | null; /** laneStrips.ts (`?laneStrips=1`): the cycle lane as strips. */ strips?: StripStats; /** stopIslands.ts (`?stopIslands=1`): tram-stop platforms raised. */ stopIslands?: StopIslandStats }) | null; courtyards?: number; /** open-ground-v1 areas the cell drew (groundSurface.ts). */ openGround?: number; /** ground-extras-v1 (groundExtras.ts): what the cell drew. */ extras?: GroundExtrasStats; /** G1 / G3 signs at the entries of roads closed to bikes. */ motorSigns?: number; /** Guardrail along them, metres. */ motorRailM?: number; /** railTracks.ts: what the cell's railway tracks drew. */ rails?: RailBuildStats; /** tunnels.ts clipMeshAtCuts: triangles split at the tunnel wall lines (R5-C2). */ portalClip?: PortalClipStats; /** seamTears.ts: seam edges that hung a skirt. */ seamSkirts?: number };
+  stats: { triangles: number; byLayer: Record<string, number>; ways: number; areas: number; decks: number; flatDecks: number; buildMs: number; bytes: number; bridges: BridgeStats; parks: (ParkBuildStats & { ms: number; fillCulled?: number; landCulled?: number }) | null; pockets?: PocketStats | null; greenLandCulled?: number; /** OSM green rings cut out of the paved area fills (areas + holes). */ greenCut?: number; /** Build time per phase, ms (diagnostics). */ phases?: Record<string, number>; /** roads-v1 (roadSurfaces.ts): what the surveyed partition drew, the land quads culled under it, the street pass's clips. */ /** Rail viaducts over streets (railViaducts.ts) the cell drew: deck, wall and floor heights. */ viaducts?: ViaductBuild[]; /** OSM green fills drawn as courtyard `garden`. */ courtyardGreens?: number; roads?: (RoadBuildStats & { landCulled: number; coveredWays: number; clipped?: Record<string, number>; decksCovered: number; /** Footway islands between parking bays drawn as street. */ parkingIslands?: number; /** Footway strips across the road at a crossing drawn as carriageway. */ crossingStrips?: number; /** Fietsstraat sections drawn grey on the photo's evidence. */ greyFiets?: number; /** Bike strips drawn as the street on the map's word (darkLanes.ts). */ greyLanes?: number; /** Road-level polygons drawn as pedestrian-zone plateaus (zonePlateaus.ts). */ zonePlateaus?: number; /** surveyMarkings.ts: what the survey-aware markings drew. */ markings?: SurveyMarkingStats | null; /** cycleThrough.ts: red bands across junction mouths. */ through?: ThroughStats | null; /** laneStrips.ts (`?laneStrips=1`): the cycle lane as strips. */ strips?: StripStats; /** stopIslands.ts (`?stopIslands=1`): tram-stop platforms raised. */ stopIslands?: StopIslandStats }) | null; courtyards?: number; /** open-ground-v1 areas the cell drew (groundSurface.ts). */ openGround?: number; /** ground-extras-v1 (groundExtras.ts): what the cell drew. */ extras?: GroundExtrasStats; /** G1 / G3 signs at the entries of roads closed to bikes. */ motorSigns?: number; /** Guardrail along them, metres. */ motorRailM?: number; /** railTracks.ts: what the cell's railway tracks drew. */ rails?: RailBuildStats; /** tunnels.ts clipMeshAtCuts: triangles split at the tunnel wall lines (R5-C2). */ portalClip?: PortalClipStats; /** seamTears.ts: seam edges that hung a skirt. */ seamSkirts?: number };
 }
 
 /** What the cell's bridges drew: deck tops, railing posts, piers, arches, abutments, movable frames (lane report, named regressions). */
@@ -182,6 +191,8 @@ export interface CellInput {
   underRail?: readonly UnderRailFloor[];
   /** Seam skirts (seamTears.ts, lane ground-tears-20261218, Vossiusstraat 0497d907); default on, off: `?seamSkirts=0`. */
   seamSkirts?: boolean;
+  /** Sides under pavement edges no neighbour meets (seamTears.ts `free`); default on, off for a before and after. */
+  freeEdges?: boolean;
   /** Green beds enclosed by paving lifted level with it (greenBeds.ts, lane green-beds-20261219); default on, off: `?greenBeds=0`. */
   greenBeds?: boolean;
   flatDecks: readonly Vec2[][];
@@ -494,7 +505,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const drapeBound = bound ? { floatM: FLOAT_BOUND_FILL_M, nodeStep: step / 2 } : undefined;
   // On a deck the measured surface wins (blended over the deck's lateral blend).
   const onLand = (x: number, y: number) => {
-    const w = surface.deckWeight(x, y);
+    const w = surface.gridWeight(x, y);
     // Off every deck (nearly every vertex) the riding surface is the relief: the land grid's own surface, one lookup;
     // in a tunnel cut's strip, its floor.
     if (w <= 0) { if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; } return landZ(x, y); }
@@ -511,7 +522,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const dryOverStreets = surface.decks.some(d => d.profile.family === DRY_WAY_DECK && !d.profile.registered && !!d.profile.under?.length && reachesCell(d.profile.bbox));
   const holeStreets = input.holeStreets !== false && (dryOverStreets || input.decks.some(d => d.profile.under));
   const onStreet = !holeStreets ? onLand : (x: number, y: number) => {
-    const w = surface.streetDeckWeight(x, y);
+    const w = surface.streetGridWeight(x, y);
     if (w <= 0) { if (cuts.length) { const f = surface.cutFloor(x, y); if (f === f) return f; } return landZ(x, y); }
     const h = surface.streetHeight(x, y);
     return w >= 1 ? h : h * w + (landZ(x, y) + h - surface.ground(x, y)) * (1 - w);
@@ -559,6 +570,8 @@ export function buildCell(input: CellInput): BuiltCell {
   const parkingIslands = roadIndex ? roadIndex.parkingIslands() : 0;
   // Fietsstraat sections the orthophoto shows grey draw as asphalt (photoEvidence greyFiets, RoadIndex.greyFietsstraat).
   const greyFiets = roadIndex && input.evidence ? roadIndex.greyFietsstraat(input.evidence.greyFiets) : 0;
+  // The survey's bike strips OSM calls black or grey are not red (darkLanes.ts, Haarlemmerstraat).
+  const greyLanes = roadIndex ? roadIndex.greyLanes(darkLanes(ways)) : 0;
   // Footway strips BGT maps across the road at a mapped crossing draw as the carriageway, zebra on them (crossingStrips).
   const crossingStrips = roadIndex && SURVEY_MARKINGS ? roadIndex.crossingStrips(crossingStripPoints(ways, input.marks ?? [])) : 0;
   // Road-level pieces inside a pedestrian zone draw as its flush plateau (zonePlateaus.ts, GROUND_TRIALS `zonePlateaus`).
@@ -596,7 +609,7 @@ export function buildCell(input: CellInput): BuiltCell {
       stopIslandStats = isl.stats;
     }
     roadSkipped = built.skipped; lowDeck = built.lowDeck;
-    roads = { ...built.stats, landCulled: 0, coveredWays: input.coverWays?.length ?? 0, decksCovered: 0, parkingIslands, crossingStrips, greyFiets, ...(zonePlateaus ? { zonePlateaus } : {}), markings: null };
+    roads = { ...built.stats, landCulled: 0, coveredWays: input.coverWays?.length ?? 0, decksCovered: 0, parkingIslands, crossingStrips, greyFiets, ...(greyLanes ? { greyLanes } : {}), ...(zonePlateaus ? { zonePlateaus } : {}), markings: null };
   }
   // One raster serves the street pass's point lookups (RoadIndex.prepareFast) and the land culling under the own polygons.
   phase('roads');
@@ -650,25 +663,39 @@ export function buildCell(input: CellInput): BuiltCell {
     .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1) }; }));
   // Open ground (open-ground-v1) likewise: drawn with its holes, so the land under it goes too.
   const openRings = [input.openGround, ...(input.openGroundAround ?? [])].filter((c, i, all): c is OpenGroundCell => !!c && all.indexOf(c) === i)
-    .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1) }; }));
-  const greenRings = [...greenAreas.filter(a => areaLayer[a.kind] === 'park').flatMap(a => a.rings.map(r => ({ pts: r.slice(0, -1).map(input.project), holes: [] as Vec2[][] }))), ...courtyardRings, ...openRings]
-    .filter(r => r.pts.length >= 3).map(({ pts, holes }) => ({ pts, holes, bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))] }))
-    .filter(g => g.bb[2] > x0 && g.bb[0] < x1 && g.bb[3] > y0 && g.bb[1] < y1 && g.bb[2] - g.bb[0] >= step + 0.5 && g.bb[3] - g.bb[1] >= step + 0.5);
+    .flatMap(c => c.areas.map(a => { const r = a.r.map(decodeLine); return { pts: r[0], holes: r.slice(1), bare: OPEN_GROUND_LAYER[a.k] === 'bare' }; }));
+  const drawnRings = [...greenAreas.filter(a => areaLayer[a.kind] === 'park').flatMap(a => a.rings.map(r => ({ pts: r.slice(0, -1).map(input.project), holes: [] as Vec2[][], bare: false }))), ...courtyardRings.map(r => ({ ...r, bare: false })), ...openRings]
+    .filter(r => r.pts.length >= 3).map(({ pts, holes, bare }) => ({ pts, holes, bare, bb: [Math.min(...pts.map(p => p[0])), Math.min(...pts.map(p => p[1])), Math.max(...pts.map(p => p[0])), Math.max(...pts.map(p => p[1]))] }))
+    .filter(g => g.bb[2] > x0 && g.bb[0] < x1 && g.bb[3] > y0 && g.bb[1] < y1);
+  const greenRings = drawnRings.filter(g => g.bb[2] - g.bb[0] >= step + 0.5 && g.bb[3] - g.bb[1] >= step + 0.5);
   let greenCulled = 0;
-  // The rings by GREEN_BIN_M squares: nine probes a land quad each walked every ring of the cell (1.5 s of two LOD 0
-  // cells, 2026-12-22). Any ring holding the point answers, so the order they are met in does not matter.
-  const GREEN_BIN_M = 32, greenBins = new Map<number, typeof greenRings>(), binKey = (i: number, j: number) => (i + 1_048_576) * 2_097_152 + (j + 1_048_576);
-  for (const g of greenRings) {
-    const i1 = Math.floor(Math.min(g.bb[2], x1 + 2 * step) / GREEN_BIN_M), j1 = Math.floor(Math.min(g.bb[3], y1 + 2 * step) / GREEN_BIN_M);
-    for (let i = Math.floor(Math.max(g.bb[0], x0 - 2 * step) / GREEN_BIN_M); i <= i1; i++) for (let j = Math.floor(Math.max(g.bb[1], y0 - 2 * step) / GREEN_BIN_M); j <= j1; j++) { const k = binKey(i, j), l = greenBins.get(k); if (l) l.push(g); else greenBins.set(k, [g]); }
-  }
-  // Asked only of the land grid's quads and their probes, within two steps of the cell (the bins' reach).
-  const inGreenUnion = (x: number, y: number) => {
-    const bin = greenBins.get(binKey(Math.floor(x / GREEN_BIN_M), Math.floor(y / GREEN_BIN_M)));
-    if (bin) for (const g of bin) {
-      if (x < g.bb[0] || x > g.bb[2] || y < g.bb[1] || y > g.bb[3]) continue;
-      if (pointInRing(g.pts, x, y) && !g.holes.some(h => pointInRing(h, x, y))) return true;
+  /** The ring a point lies in (its index), or -1. Asked a few hundred thousand times a cell, so the rings are filed by 40 m square. */
+  const ringAtOf = (rings: typeof greenRings) => {
+    const size = 40, filed = new Map<number, number[]>(), key = (i: number, j: number) => (i + 32768) * 65536 + (j + 32768);
+    for (const [n, g] of rings.entries()) {
+      const from = (v: number, lo: number) => Math.floor(Math.max(v, lo) / size), to = (v: number, hi: number) => Math.floor(Math.min(v, hi) / size);
+      for (let i = from(g.bb[0], x0 - size); i <= to(g.bb[2], x1 + size); i++) for (let j = from(g.bb[1], y0 - size); j <= to(g.bb[3], y1 + size); j++) (filed.get(key(i, j)) ?? filed.set(key(i, j), []).get(key(i, j))!).push(n);
     }
+    return (x: number, y: number) => {
+      for (const n of filed.get(key(Math.floor(x / size), Math.floor(y / size))) ?? []) {
+        const g = rings[n];
+        if (x < g.bb[0] || x > g.bb[2] || y < g.bb[1] || y > g.bb[3]) continue;
+        if (pointInRing(g.pts, x, y) && !g.holes.some(h => pointInRing(h, x, y))) return n;
+      }
+      return -1;
+    };
+  };
+  const greenAt = ringAtOf(greenRings), inGreenUnion = (x: number, y: number) => greenAt(x, y) >= 0;
+  /**
+   * Is part of a box no green ring's? The probes below stand 2.75 m apart, and a strip between two meadows (a path, a
+   * bank) fits between them: the land under it went too, and the sky showed (2026-12-22, 52.400182, 4.809922: 108 m²).
+   * Only a box that a ring's edge runs through can have one (greenEdges); it is asked every GREEN_GAP_M.
+   */
+  const greenEdges = greenRings.length ? edgeSquares(greenRings.flatMap(g => [g.pts, ...g.holes]), step) : null;
+  const greenGap = (ax: number, ay: number, bx: number, by: number): boolean => {
+    if (!greenEdges?.(ax, ay, bx, by)) return false;
+    const nx = Math.ceil((bx - ax) / GREEN_GAP_M), ny = Math.ceil((by - ay) / GREEN_GAP_M);
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (!inGreenUnion(ax + (i + 0.5) * (bx - ax) / nx, ay + (j + 0.5) * (by - ay) / ny)) return true;
     return false;
   };
   const underGreen = (x: number, y: number) => {
@@ -676,8 +703,10 @@ export function buildCell(input: CellInput): BuiltCell {
     const h = step / 2 + 0.25, probes: Vec2[] = [];
     for (const dx of [-h, 0, h]) for (const dy of [-h, 0, h]) probes.push([x + dx, y + dy]);
     if (cover && probes.some(q => cover!.find(q[0], q[1]) >= 0)) return false;
-    if (probes.every(([px, py]) => inGreenUnion(px, py))) { greenCulled++; return true; }
-    return false;
+    if (!probes.every(([px, py]) => inGreenUnion(px, py))) return false;
+    if (greenGap(x - step / 2, y - step / 2, x + step / 2, y + step / 2)) return false;
+    greenCulled++;
+    return true;
   };
   const keepLand = (x: number, y: number) => inCell(x, y) && (!mask || maskDistance(mask, x, y) > -(step * 0.71 + 0.2)) && (!cutMask || maskDistance(cutMask, x, y) > -(step * 0.71 + 0.2)) && !underOwnSurface(x, y) && !underGreen(x, y);
   // Ground v2 (groundV2Keep.ts): only the quads near where the worker keeps its own surface.
@@ -725,10 +754,35 @@ export function buildCell(input: CellInput): BuiltCell {
       const mx = (ax + bx + cx) / 3, my = (ay + by + cy) / 3;
       if (greenRings.length
         && !(cover && (cover.find(ax, ay) >= 0 || cover.find(bx, by) >= 0 || cover.find(cx, cy) >= 0 || cover.find(mx, my) >= 0))
-        && inGreenUnion(ax, ay) && inGreenUnion(bx, by) && inGreenUnion(cx, cy) && inGreenUnion(mx, my)) continue;
+        && inGreenUnion(ax, ay) && inGreenUnion(bx, by) && inGreenUnion(cx, cy) && inGreenUnion(mx, my)
+        && !greenGap(Math.min(ax, bx, cx), Math.min(ay, by, cy), Math.max(ax, bx, cx), Math.max(ay, by, cy))) continue;
       keep.push(idx[t], idx[t + 1], idx[t + 2]);
     }
     if (keep.length !== idx.length) landMesh = { ...landMesh, indices: keep };
+  }
+  // The land kept only for a strip between greens (greenGap) lies under those greens for the rest: both drape the same
+  // relief on their own triangles, and the land's came up to 5 cm through the grass (Amstelveenseweg 52.3421, 4.85748: 2,167 m²).
+  if (greenEdges && landMesh.indices.length) {
+    const p = landMesh.positions, idx = landMesh.indices, sink = new Set<number>();
+    for (let t = 0; t < idx.length; t += 3) {
+      const vs = [idx[t], idx[t + 1], idx[t + 2]], mx = (p[vs[0] * 3] + p[vs[1] * 3] + p[vs[2] * 3]) / 3, my = (p[vs[0] * 3 + 1] + p[vs[1] * 3 + 1] + p[vs[2] * 3 + 1]) / 3;
+      if (!greenEdges(Math.min(...vs.map(v => p[v * 3])), Math.min(...vs.map(v => p[v * 3 + 1])), Math.max(...vs.map(v => p[v * 3])), Math.max(...vs.map(v => p[v * 3 + 1])))) continue;
+      if (underDeckQuads.has(mx, my) || !inGreenUnion(mx, my) || !vs.every(v => inGreenUnion(p[v * 3], p[v * 3 + 1]))) continue;
+      for (const v of vs) sink.add(v);
+    }
+    if (sink.size) { const positions = Array.from(p); for (const v of sink) positions[v * 3 + 2] -= GREEN_SINK_M; landMesh = { ...landMesh, positions }; }
+  }
+  // What is left of it in a narrow strip between two greens is grass, not paving (greenStrips.ts).
+  if (greenEdges && landMesh.indices.length) {
+    const grass = greenRings.filter(g => !g.bare), kept = new Set(greenRings), other = drawnRings.filter(g => g.bare || !kept.has(g)), grassAt = ringAtOf(grass), otherAt = ringAtOf(other);
+    const split = splitGreenStrips(landMesh, step, {
+      green: (x, y) => grassAt(x, y) >= 0,
+      covered: (x, y) => otherAt(x, y) >= 0 || (roadCover?.find(x, y) ?? -1) >= 0 || (cover?.find(x, y) ?? -1) >= 0,
+      raised: (x, y) => { const k = roadCover?.find(x, y) ?? -1; return k >= 0 && !!roadIndex?.raised(k); },
+      edge: greenEdges, under: (x, y) => surface.height(x, y) - STRIP_SINK_M,
+    });
+    landMesh = split.land;
+    if (split.strips) add('garden', split.strips, 'land'); // under the greens (STRIP_SINK_M): where one covers it, it does not show
   }
   // Under a flush road piece the land and the grass fills go down (sinkUnderFlush.ts).
   const flushRoadAt = (x: number, y: number) => { const k = roadCover!.find(x, y); return k >= 0 && roadIndex!.records[k].f === 1 && roadIndex!.records[k].h === 0 && roadDrawn!(k); };
@@ -1053,7 +1107,8 @@ export function buildCell(input: CellInput): BuiltCell {
     if (trialOn(input.trials, 'laneStrips')) {
       // laneStrips: one strip per cycleway chain across the mouths; the bridge ways keep cycleThrough's carried bands.
       // Covered passages: no strip over a roof (a mouth there is the street over the roof; the survey's own fietspad is drawn on the passage floor).
-      const blendOff = holeStreets ? (x: number, y: number) => (surface.streetDeckWeight(x, y) > 0 && !roadIndex.onDeck(x, y)) || (surface.deckWeight(x, y) > 0 && surface.streetDeckWeight(x, y) === 0) : null;
+      // A bridge's ramp over the street before it is street: counted as blend, the red stopped at every crossing there (Hoofdweg 52.3753, 4.8477).
+      const blendOff = holeStreets ? (x: number, y: number) => (surface.streetDeckWeight(x, y) > 0 && !roadIndex.onDeck(x, y) && !surface.onRampRoad(x, y)) || (surface.deckWeight(x, y) > 0 && surface.streetDeckWeight(x, y) === 0) : null;
       const roofOff = coverRings.length ? (x: number, y: number) => { const z = surface.coverFloor(x, y, 1); return z === z; } : null;
       const offLimits = blendOff && roofOff ? (x: number, y: number) => blendOff(x, y) || roofOff(x, y) : blendOff ?? roofOff;
       strips = laneStrips(red, ways, roadIndex, onMark, { emits: p => p[0] >= x0 && p[0] < x1 && p[1] >= y0 && p[1] < y1, window: [x0, y0, x1, y1], ...(offLimits ? { offLimits } : {}), ...(surveyRed ? { owned: meshCover(surveyRed) } : {}) });
@@ -1322,7 +1377,10 @@ export function buildCell(input: CellInput): BuiltCell {
   // so every overlay stays byte-identical between the full and the baked-surface build (groundV2Runtime.test G2b).
   if (input.seamSkirts !== false && !input.bakedSurface) {
     const seams = seamPasses(built);
-    for (const e of seams.first.list) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
+    // And the pavements no neighbour meets (over a car park or a yard): near cells only, 10 cm is not seen from afar.
+    const listed = new Set(seams.first.list.map(e => `${e.layer}:${e.u}:${e.v}`));
+    const free = lod === 0 && input.freeEdges !== false ? seams.free(built).filter(e => !listed.has(`${e.layer}:${e.u}:${e.v}`) && (e.depth <= SEAM_MAX_DZ_M || surface.onRamp(e.x, e.y))) : [];
+    for (const e of [...seams.first.list, ...free]) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
     for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
     // Settled ground and lifted beds: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
     if ((settleGround && !tracing) || bedsFrom?.size) {
