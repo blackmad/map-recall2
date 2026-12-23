@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "No more blank walls in front of houses and shops",
+      "text": "Sometimes, mostly on a phone, a plain beige wall stood in front of a whole block of real houses, with only the shop signs and benches sticking out. It was the simple version of the city meant for far away, loaded twice at the start: one copy was put away, the other was forgotten and stayed for the whole ride. Each part is now loaded once, everywhere in the city.",
+      "where": [
+        4.891129,
+        52.374181
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-blank-wall-before.jpg",
+          "alt": "A coffee shop's sign on a blank beige wall without windows",
+          "caption": "Nieuwezijds Voorburgwal on a phone: Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-blank-wall-after.jpg",
+          "alt": "The same shop with its windows, door and brick upper floors",
+          "caption": "The same spot: After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The street under you is there when the ride begins",
       "text": "Streets, quays and parks are built in large squares, and nothing of a square showed until all of it was done. Now the 180 metres around you are built first and the rest follows. On our slow test computer your street is there 3 to 8 seconds before the ride begins; before, it came 6 to 9 seconds after.",
       "where": [

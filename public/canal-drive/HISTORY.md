@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## A far block left standing in front of the houses (2026-12-23)
+
+- **Seen:** on a phone a house stayed a blank beige wall with only its sign, planters and bench, in about half of the starts at Nieuwezijds Voorburgwal 52.374181, 4.891129.
+- **The cause:** a far cell (`engine/farShells.ts`) that has arrived waits in `readyQueue` when the frame has no upload room. A re-plan (the rider placed, the far radius
+  changed) looked only at the cells drawn and in flight, so it fetched the waiting ones again. The second install replaced the first in `residents`; the first mesh was never
+  hidden or dropped. The code dates from 6 December. The page held four doubles, as many as load at once (`FAR_SHELL_INFLIGHT`).
+- **The fix:** a waiting cell counts as asked for, and leaves the queue when it is no longer wanted. The baked coarse tier already did this.
+- **Checked:** doubles in 4 of 7 phone starts before, in 0 of 8 after. `farShells.test.ts` holds it.
+
 ## The street under the rider first (2026-12-23)
 
 - **Why:** David in the Houthavens: "ground is taking way too long to load". The ground is built in squares of about 1 km and nothing of a square is drawn until
