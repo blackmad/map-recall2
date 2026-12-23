@@ -663,7 +663,7 @@
     "house:kit-gaps": "node --import tsx scripts/house-line/kit-gaps.ts",
     "structure:baseline": "node --import tsx scripts/house-line/structure/baseline.ts",
     "structure:fit": "node --import tsx scripts/house-line/structure/fit.ts",
-    "test:markets": "node --import tsx --test src/canalRecall/markets/markets.test.ts src/canalRecall/markets/marketDays.test.ts src/canalRecall/markets/tracedRows.test.ts src/canalRecall/markets/waterlooSheds.test.ts",
+    "test:markets": "node --import tsx --test src/canalRecall/markets/markets.test.ts src/canalRecall/markets/marketDays.test.ts src/canalRecall/markets/tracedRows.test.ts src/canalRecall/markets/waterlooSheds.test.ts src/canalRecall/engine/marketGoodsBatch.test.ts",
     "test:terraces": "node --import tsx --test src/canalRecall/terraces/terraces.test.ts src/canalRecall/terraces/fallback.test.ts",
     "test:street-life": "node --import tsx --test src/canalRecall/parkedCars/parkedCars.test.ts",
     "street-life:cars": "tsx scripts/street-life/build-parked-cars.ts",
