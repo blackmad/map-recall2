@@ -635,6 +635,22 @@ const STUYT_TAGS: Readonly<Record<string, SlotTag>> = {
   pink: {slot: 'paint', measured: '#e6e4dd', why: 'palette name only: the white painted balcony rails'},
   glass: {slot: 'glass', why: 'window glass'},
 };
+// The Vincent van Goghstraat front on its own builder (stuyt-hilligaert-zuid-builder.ts); tones from its sunlit panoramas.
+const STUYT_ZUID_TAGS: Readonly<Record<string, SlotTag>> = {
+  brick: {slot: 'brick', measured: '#a07c6c', why: 'the red-brown brick of the sunlit street front'},
+  greyBrick: {slot: 'brick', measured: '#835e50', why: 'the darker upright bricks round the half-round panels and the sills'},
+  blue: {slot: 'brick', measured: '#504b4e', why: 'the two dark courses over the ground storey and the plinth'},
+  concrete: {slot: 'stone', measured: '#aca391', why: 'the concrete door slabs, corner corbels, balcony slabs and the bands of the corner buildings'},
+  frame: {slot: 'frame', measured: '#f7f5ee', why: 'the white window and door frames and the dormers'},
+  bronze: {slot: 'door', measured: '#24403a', why: 'palette name only: the dark green doors'},
+  stone: {slot: 'stucco', measured: '#d9d6cb', why: 'palette name only: the grey-white eaves boxes, gutters and downpipes'},
+  gold: {slot: 'stucco', measured: '#f2ebd4', why: 'palette name only: the cream half-round panels over the stair lights'},
+  ochre: {slot: 'brick', measured: '#d9ad58', why: 'the yellow brick zigzag under the eaves'},
+  red: {slot: 'roofTile', measured: '#b5603f', why: 'the orange-red pantiles'},
+  slate: {slot: 'bitumen', why: 'palette name only: the flat roofs behind the slopes (aerial view, not measured)'},
+  pink: {slot: 'paint', measured: '#dedcd4', why: 'palette name only: the white painted balcony rails'},
+  glass: {slot: 'glass', why: 'window glass'},
+};
 // Lane blocks-gratama-olympia-20261206: Gratama's H.A.G.A. complex (gemeentelijk monument 222149), five parts, one palette.
 const GRATAMA_HAGA: Readonly<Record<string, SlotTag>> = {
   brick: {slot: 'brick', measured: '#776a64', why: 'the red-grey brick (register 222149 "rood/grauwe baksteen"): sunlit Simsonstraat crop w02-213 light grey-brown, shaded Olympiakade crops #5c5e5c-#616766 cold; a dull grey-brown between them, checked on the sun=camera sheets (wall 216 / 305 / 126)'},
@@ -1918,7 +1934,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   'walenkamp-nova-zemblastraat': WALENKAMP_TAGS,
   'stuyt-israelskade': STUYT_TAGS,
   'stuyt-israelskade-noord': STUYT_TAGS,
-  'stuyt-hilligaert-zuid': STUYT_TAGS,
+  'stuyt-hilligaert-zuid': STUYT_ZUID_TAGS,
   'stuyt-hilligaert-noord': STUYT_TAGS,
   'gulden-helst-noord': GULDEN_PIJP,
   'gulden-mesdag-noord': GULDEN_PIJP,

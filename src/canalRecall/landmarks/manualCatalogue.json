@@ -150982,16 +150982,18 @@
     },
     "bagYear": 1923,
     "materialOverrides": {
-      "brick": "#957a70",
-      "greyBrick": "#6e4c40",
-      "blue": "#4a4544",
-      "concrete": "#a7a59d",
-      "frame": "#ebe9e2",
-      "dark": "#2a3538",
-      "stone": "#e4e2da",
-      "ochre": "#a48c68",
-      "red": "#8e4a3a",
-      "pink": "#e6e4dd",
+      "brick": "#a07c6c",
+      "greyBrick": "#835e50",
+      "blue": "#504b4e",
+      "concrete": "#aca391",
+      "frame": "#f7f5ee",
+      "bronze": "#24403a",
+      "stone": "#d9d6cb",
+      "gold": "#f2ebd4",
+      "ochre": "#d9ad58",
+      "red": "#b5603f",
+      "slate": "#6d6a67",
+      "pink": "#dedcd4",
       "glass": "#3e474c"
     },
     "attribution": {
@@ -151000,7 +151002,7 @@
       "sourceUrl": "https://maps.amsterdam.nl/open_geodata/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of red-brown brick with dark courses, portieken with paired dark doors in a grey concrete surround with two low gables and columns of oval stair lights under rowlock arches, three-light white windows, canted bays over three storeys with balconies on top, the middle house's balcony stack over a round-arched gate, an ochre header band under a deep white eaves box, red tiled roof with white dormers. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0), the front roof slopes laid by hand on the same heights: three-storey houses of red-brown brick with stair risalits (green doors under concrete slabs, paired narrow lights under striped half-round panels, own hipped roofs), white three-light windows, gabled white dormers with hoist beams, balconies on the party lines, a four-storey middle house and two taller corner buildings, dark brick courses, a yellow zigzag frieze under white eaves and orange-red pantiles. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "MultiPolygon",
