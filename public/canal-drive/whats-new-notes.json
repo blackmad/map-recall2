@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "Shop windows hold still",
+      "text": "Pictures, mirrors, labels and books inside shops flickered as you rode past. They now stay put, in every shop in the city.",
+      "where": [
+        4.88943,
+        52.36026
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+                0.085,
+                0.39,
+                0.19,
+                0.36
+              ]
+          },
+          "src": "whats-new/2026-12-23-shop-flicker-before.jpg",
+          "alt": "A shop's picture and pinboard with torn corners where the frame shows through",
+          "caption": "Stadhouderskade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-shop-flicker-after.jpg",
+          "alt": "The same picture and pinboard, whole",
+          "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
