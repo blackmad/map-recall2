@@ -9,6 +9,8 @@
 - **Not a default, on purpose:** 59 models would change. Of 14 Kinkerstraat blocks compared with their street photos, five are better for it (31-49,
   56-84, 186-202, 206-242, 315-359). At 1-29, 2-30, 86-110, 120-138 and the far end of 31-49 the side is brown or red brick and it is the front's own
   colour that is off; the rest showed no visible change.
+- **The other blocks:** a trial on 33 more, mostly canal rows, changed only five walls that face a street. One got worse (Vorkink, Burenstraat), three have
+  no photo that shows the wall and one looked slightly better (Rapenburgerstraat 4). None was switched on.
 
 ## Café tables clear of doors and steps (2026-12-23)
 
