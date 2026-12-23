@@ -1684,6 +1684,13 @@
       "kind": "shop-row",
       "why": "Five old houses with shops on the street floor; David said yes to live shopfronts on Haarlemmerstraat, Haarlemmerdijk, Damstraat, Oude Doelenstraat and Nieuwe Hoogstraat.",
       "approved": "2026-12-22"
+    },
+    "hotel-v-frederiksplein": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Hotel V's own lobby behind its four street windows, never another shop: David's ride note b155bb16, \"why flat windows, do we have a hotel lobby storefront\".",
+      "approved": "2026-12-23",
+      "nameCleared": "2026-12-23 David's ride note b155bb16 asks for the lobby in this building; the tenant is the hotel itself"
     }
   }
 }

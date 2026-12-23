@@ -7237,15 +7237,15 @@
   }
  },
  "hotel-v-frederiksplein": {
-  "sourceHash": "971b7cc03f4ff8cc",
+  "sourceHash": "bc80fab14aec037b",
   "buildVersion": 2,
-  "bytes": 62860,
-  "triangles": 2774,
+  "bytes": 63892,
+  "triangles": 2734,
   "lod2": {
-   "sourceHash": "971b7cc03f4ff8cc",
+   "sourceHash": "bc80fab14aec037b",
    "buildVersion": 6,
-   "bytes": 11312,
-   "triangles": 277
+   "bytes": 10572,
+   "triangles": 271
   }
  },
  "sarphatistraat-47": {

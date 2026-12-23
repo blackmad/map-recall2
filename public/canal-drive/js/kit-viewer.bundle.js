@@ -19521,7 +19521,7 @@ ${HIGHLIGHT_GLSL}`
       glazing: { riserM: 0.3, riserHex: "#2b2b2d", panes: 3, transom: false },
       door: { kind: "sliding", side: "centre", widthM: 1.6 },
       vinyl: [
-        { kind: "poster", hex: "#e30613", ink: W2, panes: [0], y0: 0.75, y1: 2.35, cover: 1, mark: "ring", text: "Kruidvat", words: true },
+        { kind: "poster", hex: "#e30613", ink: W2, panes: [0], y0: 0.75, y1: 2.35, cover: 1, mark: "ring", text: "Kruidvat" },
         { kind: "poster", hex: "#e30613", ink: W2, panes: [2], y0: 0.75, y1: 2.35, cover: 1, mark: "photo" }
       ],
       interior: { light: "bright", goods: "drugstore" },
@@ -19543,7 +19543,7 @@ ${HIGHLIGHT_GLSL}`
       fascia: { mount: "flush", heightM: 0.55 },
       glazing: { riserM: 0.1, riserHex: "#2b2b2b", panes: 3, transom: false },
       door: { kind: "sliding", side: "start", widthM: 1.8 },
-      vinyl: [{ kind: "band", hex: "#ffd200", ink: "#1d1d1b", panes: [0, 1, 2], y0: 1.05, y1: 1.3, cover: 1, mark: "word", text: "SUPERMARKT", words: true }],
+      vinyl: [{ kind: "band", hex: "#ffd200", ink: "#1d1d1b", panes: [1], y0: 1.05, y1: 1.3, cover: 1, mark: "word", text: "SUPERMARKT", words: true }],
       interior: { light: "bright", goods: "grocery" },
       notes: "Black frames in a dark monumental front (Nieuwezijds), a yellow band lettered across the windows at chest height, yellow flags; bright aisles behind glass to the floor.",
       source: { panos: ["recording_2025-07-03_03-29-47_02508", "recording_2025-06-16_04-42-37_00912", "recording_2025-07-03_06-23-16_01921"], pands: ["0363100012178236", "0363100012169023", "0363100012173580"] }

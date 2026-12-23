@@ -134792,7 +134792,7 @@
           4.89800053,
           52.35913057
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -9.536743306171047e-8,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -134803,20 +134803,20 @@
         "depthMetres": 26.34153461456299,
         "depthCoverage": 1.0209897137427515
       },
-      "triangles": 13884,
-      "bytes": 196212,
+      "triangles": 13592,
+      "bytes": 192764,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "971b7cc03f4ff8cc",
+        "sourceHash": "bc80fab14aec037b",
         "buildVersion": 2,
-        "bytes": 62860,
-        "triangles": 2774
+        "bytes": 63892,
+        "triangles": 2734
       },
       "lod2": {
-        "sourceHash": "971b7cc03f4ff8cc",
+        "sourceHash": "bc80fab14aec037b",
         "buildVersion": 6,
-        "bytes": 11312,
-        "triangles": 277
+        "bytes": 10572,
+        "triangles": 271
       }
     },
     "sarphatistraat-47": {

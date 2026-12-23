@@ -148,6 +148,9 @@ Free for Antigravity:
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
 
+12. **Second round of shop rooms, left over** (2026-12-23): 21 other hand-built hotels still have flat glass on the ground floor (Hotel V's builder shows how: a lobby,
+    a sidecar and an allow entry); Hotel V itself stands about 1 m too deep until the sunken-buildings work lands; NK Thai Noodles has blue painted bays beside
+    its front that the photo does not show; the wool shop (85,000 triangles), shoes (81,000) and wine shop (53,000) are the heaviest rooms.
 13. **Shops still hidden in custom models** (2026-12-22, lane house-bays): 50 converted per-house intents wait for their
     reinstall by "Fix weak large-building models" (list: /mnt/project-files/large-building-models/pand-list.json, second
     list); 56 kind "large" models with shop rows still bake their shopfronts (large kit, no retail bays yet); 4

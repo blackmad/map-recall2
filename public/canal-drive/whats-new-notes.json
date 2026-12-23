@@ -3,6 +3,161 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Shops with room to breathe",
+      "text": "Shops are less crowded: dentists are nearly empty, and a jeweller shows one bust instead of a row of them. Guitar shops, piano shops, cannabis coffeeshops and phone companies have interiors of their own. A shop that shares its building with others now stops at its own width, which covers 535 shops. Awnings are slimmer, and Hotel V has a lobby behind its windows.",
+      "where": [
+        4.89800053,
+        52.35913057
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-guitar-before.jpg",
+          "alt": "A guitar shop filled with shelves of small goods",
+          "caption": "Fern's Guitars, Weteringstraat — Before",
+          "guard": {
+            "target": [
+              0.34,
+              0.24,
+              0.31,
+              0.38
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-guitar-after.jpg",
+          "alt": "The same shop with guitars on the wall and on stands",
+          "caption": "Fern's Guitars, Weteringstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-dentist-before.jpg",
+          "alt": "A dentist with bookcases round the room",
+          "caption": "Dentist, Stadhouderskade — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.38,
+              0.31,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-dentist-after.jpg",
+          "alt": "The same dentist, white and nearly empty",
+          "caption": "Dentist, Stadhouderskade — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-jeweller-before.jpg",
+          "alt": "A jeweller with a row of busts in the window",
+          "caption": "Zazare — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0.15,
+              0.43,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-jeweller-after.jpg",
+          "alt": "The same jeweller with one bust, trays and rings",
+          "caption": "Zazare — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-phones-before.jpg",
+          "alt": "A phone company with walls full of phone cases",
+          "caption": "Odido — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.33,
+              0.6,
+              0.28
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-phones-after.jpg",
+          "alt": "The same shop with a few phones on show and a desk",
+          "caption": "Odido — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-coffeeshop-before.jpg",
+          "alt": "A coffeeshop with shelves of groceries",
+          "caption": "Club Media — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0.35,
+              0.38,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-coffeeshop-after.jpg",
+          "alt": "The same coffeeshop with a counter, green leaf signs and seats",
+          "caption": "Club Media — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-awning-before.jpg",
+          "alt": "A heavy blank awning hanging low over the window",
+          "caption": "NK Thai Noodles — Before",
+          "guard": {
+            "target": [
+              0.48,
+              0.32,
+              0.36,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-awning-after.jpg",
+          "alt": "A slim grey awning with the name on it",
+          "caption": "NK Thai Noodles — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-width-before.jpg",
+          "alt": "One restaurant front across the whole block",
+          "caption": "Akhi 'n Friends — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.1,
+              0.9,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-width-after.jpg",
+          "alt": "The restaurant at its own width, with house windows beside it",
+          "caption": "Akhi 'n Friends — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-hotel-before.jpg",
+          "alt": "Grey flat windows at the hotel",
+          "caption": "Hotel V, Weteringschans — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.35,
+              1,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-shops-room-to-breathe-hotel-after.jpg",
+          "alt": "A lobby with books, lamps and a desk behind the hotel windows",
+          "caption": "Hotel V, Weteringschans — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Shops that sell what they really sell",
       "text": "About 640 shops had the wrong goods inside. A coffee bar now has beans in the window, an art supplier has paint and easels, a tanning studio has a sunbed, and a warung has hot dishes behind glass. Butchers, fishmongers, delis, wine shops and tobacconists no longer share one window of jars. Of the 391 shops with an empty sign, 79 now show their name and 78 turned out to be houses.",
       "where": [
