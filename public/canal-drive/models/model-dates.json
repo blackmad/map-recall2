@@ -12876,14 +12876,34 @@
       "version": "2afb6e948a3a3780",
       "dateSource": "asset-update"
     },
+    "stettineiland-noordwest-oost.lod1": {
+      "updatedAt": "2026-12-23T07:25:18.818Z",
+      "version": "bb5e68c05b860e3a",
+      "dateSource": "asset-update"
+    },
+    "stettineiland-noordwest-oost.lod2": {
+      "updatedAt": "2026-12-23T07:25:23.854Z",
+      "version": "e0dce69e9e462c38",
+      "dateSource": "asset-update"
+    },
     "stettineiland-noordwest-west": {
       "updatedAt": "2026-12-23T07:24:36.790Z",
       "version": "a5660df6ef00492c",
       "dateSource": "asset-update"
     },
+    "stettineiland-noordwest-west.lod1": {
+      "updatedAt": "2026-12-23T07:25:18.738Z",
+      "version": "85f740d3ea76eb84",
+      "dateSource": "asset-update"
+    },
+    "stettineiland-noordwest-west.lod2": {
+      "updatedAt": "2026-12-23T07:25:22.178Z",
+      "version": "96702254af68642b",
+      "dateSource": "asset-update"
+    },
     "stettineiland-north": {
-      "updatedAt": "2026-12-23T06:42:24.678Z",
-      "version": "fa34fc142bf1367d",
+      "updatedAt": "2026-12-23T07:32:51.882Z",
+      "version": "f5d5178773242321",
       "dateSource": "asset-update"
     },
     "stettineiland-north.lod2": {
@@ -12892,8 +12912,8 @@
       "dateSource": "asset-update"
     },
     "stettineiland-south": {
-      "updatedAt": "2026-12-23T06:42:24.678Z",
-      "version": "47a4c8efd142663c",
+      "updatedAt": "2026-12-23T07:32:51.918Z",
+      "version": "9bdb46257d594e89",
       "dateSource": "asset-update"
     },
     "stettineiland-south.lod1": {
@@ -12911,9 +12931,29 @@
       "version": "f7018587f1fa927b",
       "dateSource": "asset-update"
     },
+    "stettineiland-zuidoost-oost.lod1": {
+      "updatedAt": "2026-12-23T07:25:18.646Z",
+      "version": "33a536a732d508a2",
+      "dateSource": "asset-update"
+    },
+    "stettineiland-zuidoost-oost.lod2": {
+      "updatedAt": "2026-12-23T07:25:20.518Z",
+      "version": "56355686407625d9",
+      "dateSource": "asset-update"
+    },
     "stettineiland-zuidoost-west": {
       "updatedAt": "2026-12-23T07:24:36.698Z",
       "version": "a2a683bb46054c44",
+      "dateSource": "asset-update"
+    },
+    "stettineiland-zuidoost-west.lod1": {
+      "updatedAt": "2026-12-23T07:25:18.902Z",
+      "version": "1e3f4c77de6a330f",
+      "dateSource": "asset-update"
+    },
+    "stettineiland-zuidoost-west.lod2": {
+      "updatedAt": "2026-12-23T07:25:25.446Z",
+      "version": "78a003493466fc50",
       "dateSource": "asset-update"
     },
     "straat-museum": {

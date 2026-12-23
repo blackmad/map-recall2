@@ -367122,6 +367122,7 @@
     },
     "stettineiland-north": {
       "id": "stettineiland-north",
+      "category": "ordinary",
       "name": "Stettineiland, the northern row of water houses",
       "modelUrl": "./models/stettineiland-north.glb",
       "suppressOsmIds": [
@@ -367163,7 +367164,7 @@
         "slate": "#45454a",
         "bronze": "#7b858a",
         "canopyGlass": "#b7c8cb",
-        "brick": "#b0503a",
+        "brick": "#a9543c",
         "concrete": "#dfdbcf",
         "white": "#ece8dd",
         "red": "#a83029",
@@ -367357,7 +367358,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -10.77763557434082,
@@ -367390,16 +367391,16 @@
       "bytes": 49932,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "fa34fc142bf1367d",
+        "sourceHash": "f5d5178773242321",
         "buildVersion": 6,
         "bytes": 10012,
         "triangles": 267,
         "cap": 420
-      },
-      "category": "ordinary"
+      }
     },
     "stettineiland-south": {
       "id": "stettineiland-south",
+      "category": "ordinary",
       "name": "Stettineiland, the southern row of water houses",
       "modelUrl": "./models/stettineiland-south.glb",
       "suppressOsmIds": [
@@ -367443,7 +367444,7 @@
         "slate": "#45454a",
         "bronze": "#7b858a",
         "canopyGlass": "#b7c8cb",
-        "brick": "#b0503a",
+        "brick": "#a9543c",
         "concrete": "#dfdbcf",
         "white": "#ece8dd",
         "red": "#a83029",
@@ -367713,7 +367714,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -5.293426036834717,
@@ -367743,22 +367744,21 @@
         "depthCoverage": 1.0315163624592316
       },
       "triangles": 3474,
-      "bytes": 59864,
+      "bytes": 59860,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "47a4c8efd142663c",
+        "sourceHash": "9bdb46257d594e89",
         "buildVersion": 2,
-        "bytes": 39980,
+        "bytes": 39976,
         "triangles": 1679
       },
       "lod2": {
-        "sourceHash": "47a4c8efd142663c",
+        "sourceHash": "9bdb46257d594e89",
         "buildVersion": 6,
         "bytes": 10524,
         "triangles": 330,
         "cap": 420
-      },
-      "category": "ordinary"
+      }
     },
     "wiborgeiland-solar": {
       "id": "wiborgeiland-solar",
@@ -369425,7 +369425,8 @@
         "bytes": 15316,
         "triangles": 651,
         "cap": 700
-      }
+      },
+      "category": "ordinary"
     },
     "stettineiland-noordwest-west": {
       "id": "stettineiland-noordwest-west",
@@ -370640,7 +370641,8 @@
         "bytes": 15492,
         "triangles": 649,
         "cap": 700
-      }
+      },
+      "category": "ordinary"
     },
     "stettineiland-noordwest-oost": {
       "id": "stettineiland-noordwest-oost",
@@ -372117,7 +372119,8 @@
         "bytes": 16572,
         "triangles": 684,
         "cap": 700
-      }
+      },
+      "category": "ordinary"
     },
     "stettineiland-zuidoost-west": {
       "id": "stettineiland-zuidoost-west",
@@ -373404,7 +373407,8 @@
         "bytes": 14868,
         "triangles": 641,
         "cap": 700
-      }
+      },
+      "category": "ordinary"
     }
   }
 }

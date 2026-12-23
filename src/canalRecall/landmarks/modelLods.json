@@ -13134,7 +13134,7 @@
  },
  "stettineiland-north": {
   "lod2": {
-   "sourceHash": "fa34fc142bf1367d",
+   "sourceHash": "f5d5178773242321",
    "buildVersion": 6,
    "bytes": 10012,
    "triangles": 267,
@@ -13142,12 +13142,12 @@
   }
  },
  "stettineiland-south": {
-  "sourceHash": "47a4c8efd142663c",
+  "sourceHash": "9bdb46257d594e89",
   "buildVersion": 2,
-  "bytes": 39980,
+  "bytes": 39976,
   "triangles": 1679,
   "lod2": {
-   "sourceHash": "47a4c8efd142663c",
+   "sourceHash": "9bdb46257d594e89",
    "buildVersion": 6,
    "bytes": 10524,
    "triangles": 330,

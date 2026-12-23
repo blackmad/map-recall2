@@ -1,5 +1,5 @@
 {
-  "toolchain": "d27bf837a4d26b5f9ca92477e35cadf79230011369d5e7c231cfb42cd8777ea5",
+  "toolchain": "5bdccafbe1d583e800cd2f3793e9ef5eb9995e5cd605c46be742ed796794b4dc",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -896,8 +896,8 @@
     "stedelijk-museum": "8e507a1bbedc534f33924306974f11e2265e394797184765803fa668e98be6ff",
     "stettineiland-noordwest-oost": "442d9cbcea8534fb30421c0ecc362aeb5c94f04ac204130ceb2ccc9bbae4e363",
     "stettineiland-noordwest-west": "b5a1c59f47f9fba7b3e023eaeb841bb8e24a6bcbf17ab52b1d1af2253547b00c",
-    "stettineiland-north": "2e0f8fdd61c22ac6ad2ecbb6181fc3c0df8fc754686e667a738cc7e39e4f3a53",
-    "stettineiland-south": "09513fc5fe429ebbdd19913f4d5933230e089fb97c2bd66dc66e6509d7987275",
+    "stettineiland-north": "7c01a79edc6efc47e50fe869752323d892f70dd935e77a16946b039e19646b21",
+    "stettineiland-south": "a9914660dd6061396d57848f1835344b00e2786d5adc92bc77c5172aa5dcc3e2",
     "stettineiland-zuidoost-oost": "1f002dc273cb774775a61f4be339297e97ffb0652707703ae9837d161e04c3a5",
     "stettineiland-zuidoost-west": "b1d23adcb6af17f72b34c762cc8bfbf8fb7550b6c02292258c19431b111c61e7",
     "straat-museum": "f5e52d8895a42ebef097035e91391040336f392416d269b8e89370cfa3127546",
