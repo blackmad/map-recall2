@@ -213,7 +213,10 @@ export function pui(F: Front, g: Pui) {
   const open = bays.map(([a, e, y = head]) => rect(a, e, y0, y)), cut = [...doors.map(doorHole), ...lights].map(h => outline(h)), deep = (i: number) => Math.max(0.24, (doors[i]?.depth ?? 0) + 0.02);
   F.face(rect(t0, t1, 0, top), [...open, ...cut], 0, c); cut.forEach((r, i) => F.rim(r, -deep(i), 0, c, true));
   bays.forEach(([a, e, y = head]) => openShop(F, a, e, [y0, y], c, bayDepth));
-  doors.forEach(d => stairDoor(F, {...d, ...(d.depth ? {} : {depth: 0.2})})); lights.forEach(h => sash(F, h, {frame, split: 0.72}));
+  doors.forEach(d => stairDoor(F, {...d, ...(d.depth ? {} : {depth: 0.2})})); lights.forEach(h => {
+    if (frame !== c) return sash(F, h, {frame, split: 0.72});
+    F.face(outline(h), [], -0.135, 'glass'); F.box(h.t - h.w / 2, h.t + h.w / 2, h.y0 + (h.y1 - h.y0) * 0.72, h.y0 + (h.y1 - h.y0) * 0.72 + 0.08, -0.135, -0.04, c); // glazed straight into the front's own timber
+  });
   const shut = [...bays.map(([a, e]): P2 => [a, e]), ...doors.map((d): P2 => [d.t - (d.w ?? 0.95) / 2, d.t + (d.w ?? 0.95) / 2])].sort((a, b) => a[0] - b[0]);
   if (plinth) { let t = t0; for (const [a, e] of [...shut, [t1, t1] as P2]) { if (a - t > 0.08) F.box(t, a, 0, 0.42, 0, 0.05, plinth); t = Math.max(t, e); } }
   if (trim) F.run([[0, top - 0.3], [0.1, top - 0.28], [0.13, top - 0.16], [0.3, top - 0.09], [0.32, top], [0, top + 0.05]], t0, t1, trim);

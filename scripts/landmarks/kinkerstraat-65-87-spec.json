@@ -14,14 +14,23 @@
   "monuments": "none"
  },
  "materialOverrides": {
-  "brick": "#7c5240",
-  "ochre": "#925740",
-  "greyBrick": "#5d4c42",
-  "stone": "#eceae0",
-  "frame": "#f1f0e8",
-  "red": "#8f322a",
-  "dark": "#26292b",
-  "slate": "#4d5257"
+  "brick": "#857066",
+  "ochre": "#786a62",
+  "greyBrick": "#6f605e",
+  "pink": "#8c6858",
+  "stone": "#ebe8dd",
+  "sandstone": "#ddd8c6",
+  "frame": "#f2f0e8",
+  "dark": "#26292c",
+  "bronze": "#25282b",
+  "blue": "#eceae2",
+  "red": "#d8c02e",
+  "green": "#7ea3a8",
+  "copper": "#a8946e",
+  "slate": "#555c62",
+  "concrete": "#8f8d88",
+  "gold": "#77756f",
+  "glass": "#4f6d80"
  },
  "attribution": {
   "title": "Kinkerstraat 65-87 (1893 historic commercial row)",
