@@ -1,5 +1,32 @@
 # Canal Recall — what is built
 
+## Windows set into the wall on 104 more landmarks, and Momo's corner (2026-12-23)
+
+David rode past Momo on the Stadhouderskade: "a lot of windows still feel painted on / too flat" (ride note c21a1a92). The window check counts, per
+model, how much of the glass stands outside the wall it belongs to; 376 of 1,127 models had a fifth or more, 310 now. This is the second
+batch of the set-in pass, nearest to that ride first, then in ride order (`SET_IN_BITS_2` in `set-in-parts.ts`). Glass, frame and bars stand back
+in a real hole; no sticker, byte or triangle limit was raised. Every result was looked at as a picture.
+
+- **Momo** (`park-centraal-stadhouderskade`): 92 windows go in, and the ground floor of the corner bay is rebuilt from the 2025 panoramas: stone foot,
+  white band, white-framed windows under sloped awnings, the corner door with its steps and canopy, balconies on the tower.
+- **One sheet per cut wall** (`relay`). Clipping triangle by triangle left dotted hairlines where the cuts met. The wall is now laid out once with
+  all its holes. The first batch keeps the clipping it was looked at with.
+- **Stone at a window** (`raised`). Most refusals were one of a few ways of drawing a window, each met in many models: a sill, lintel, keystone or
+  pilaster over the edge of the glass (the hole ends at the stone; Odeon), arch and course stones behind it (cut and lined), a flat stone plate behind it
+  and stone bars before it (NIOD), painted battens (the houseboats), a frame that shares its corners with the stone round it (pieces are now told
+  apart by material; Herengracht 475), a head board on top of the glass (Fire station Dirk), letters and awnings hanging clear of it.
+- **The lining takes the wall beside the hole**, and starts behind a flush sill or post, or the two flicker. Where a sill lies one to three centimetres
+  under the glass the hole runs on to it and the slit is closed (Andaz, De Burcht).
+- **Left on the wall on purpose:** glass in a door leaf (brick showed inside the Pianola Museum's door), glass seen only through another wall, and
+  walls where under two thirds of the windows can go in (`evenShare`).
+- **Two false alarms in the audit** (`geometryAudit.ts`). A pane set into a thin wall was read against the back of that wall (Van Loon), and a deep
+  frame board was read by its narrow face (Huis met de Kabouters). Both have a second reading, kept only when it is better, with a fixture of the
+  real building; a pane sunk behind bricked-up wall still fails.
+- A square pane behind a round ring gets a square hole: draw the pane round (`disc`, the coach house on Keizersgracht 607).
+
+Not in this batch: models that PR 619 changes too, stone surrounds on their own layer (Muiderpoort, Rembrandt House), models at their size limit
+(American Hotel, Silodam, De Piramides, Kohnstammhuis) and glass curtain walls.
+
 ## Every market stall differs from its neighbour (2026-12-23)
 
 David: "albert cuyp needs greater diversity of stalls, but looks good!"

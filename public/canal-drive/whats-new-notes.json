@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Windows sit in the wall at Momo and 104 more landmarks",
+      "text": "Many landmark windows were stuck on the outside of the wall and looked painted on. At Momo on the Stadhouderskade and 104 other buildings they now stand back in a real opening. Momo's corner was redrawn from street photos too, with its low windows, sloped awnings and small balconies.",
+      "where": [
+        4.88254,
+        52.36155
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-momo-windows-before.jpg",
+          "alt": "Momo's corner with tall flat panes on the brick",
+          "caption": "Momo, Stadhouderskade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-momo-windows-after.jpg",
+          "alt": "The same corner with framed windows set into the brick, black awnings and balconies",
+          "caption": "Momo, Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "No two market stalls alike, side by side",
       "text": "The Albert Cuyp sold six kinds of things, often the same at one stall after another. It now has 25 trades, read off photos of a real market day: nuts, olives, stroopwafels, spices, socks, phone cases, suitcases, a coffee cart. Common stalls come in two or three versions, some traders sell from a trailer or a tent, and in every market but the book market a stall never stands beside one of its own trade.",
       "where": [
