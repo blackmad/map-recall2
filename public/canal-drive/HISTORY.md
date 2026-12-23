@@ -26,18 +26,24 @@
 
 ## Five more shop buildings: Het Funen, the brewery depot, Haarlemmerdijk 1, Carl Denig, Jumbo (2026-12-23)
 
-- **Het Funen** (0363100012184743, 2002, 350 addresses, `funenpark-427-builder.ts`, about 42,000 triangles): the building that riders pass most of all
+- **Het Funen** (0363100012184743, 2002, 350 addresses, `funenpark-427-builder.ts`, just under 40,000 triangles): the building that riders pass most of all
   without a model of its own. 240 m of shutters over shopfronts on the Cruquiuskade, 305 m of glass teeth in a bend along the railway: `teeth()` walks the
   bend by distance and shares its corner points, so no tooth leaves a slit. The shutters slide; their places are only typical.
+  The park side was first drawn plain and `check:blank-walls` caught it: panoramas from inside the Funenpark (7 September 2020) show brick with dark
+  bands, tall windows, open galleries and a glazed bridge over the way through, all drawn now. Its brick override is greyer than the photo reading, because
+  the Bright sun warms it.
 - **Bilderdijkstraat 87-97 / Da Costakade 106-110** (0363100012233514, 1900, `bilderdijkstraat-91-builder.ts`): Coolblue and Cane & Grain in the depot of
   the Zuidhollandsche Bierbrouwerij, its name lettered over the gate. A 2.8 m strip of the cream neighbour belongs to the pand in the register, so it is
   drawn. Coolblue sells appliances: its fix names the template `appliance`, because `refine` only changes the main window.
 - **Haarlemmerdijk 1** (0363100012165204, 1967): Albert Heijn and Kaasland. An older ordinary model stood in the same place and both were drawn.
   `SHADOWED_BY_LANDMARK` now switches it off, and that of Het Funen; look there first when a new landmark shows blurred windows over its own.
-- **Weteringschans 113** (0363100012177023, 1867): Carl Denig. The scaffold of July 2025 is left out.
+- **Weteringschans 113** (0363100012177023, 1867): Carl Denig. The scaffold of July 2025 is left out. The water side (white arched
+  boarding, five-window annex, glazed veranda) follows older photos.
 - **Wolvenstraat 32** (0363100012169023, 1956): Jumbo.
 - Known from the panoramas only, not from a current listing: The Nail Spot, Cane & Grain, Kaasland.
-- Inferred: every court and garden side, both ends and the park side of Het Funen, the roofs behind the first slope.
+- Plain walls of 40 m2 and more on these 24 models: 29 are really blank, each with its panorama id in `blank-walls-confirmed.json`.
+- Inferred: the court sides no panorama shows; on Het Funen the exact place of each park window (the rhythm is right) and windows over lower roofs;
+  the depth of Carl Denig's veranda; the roofs behind the first slope.
 
 ## Gerrit van der Veenstraat 57: the shop block of the Beethovenstraat (2026-12-23)
 

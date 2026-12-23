@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {face, flushFaces, geom, opening, planFrame, resetFaces, sub, wall, type Col, type Face, type FR, type P2} from './modern-front-kit';
-import {ledgeStrip, slab} from './nearbar-kit';
+import {facePanel, ledgeStrip, slab} from './nearbar-kit';
 import {faceRetailBay} from './hand-block-kit';
 import {at, box} from './old-row-kit';
 import {storeSign, type Decal} from './store-sign-kit';
@@ -12,7 +12,8 @@ import {storeSign, type Decal} from './store-sign-kit';
  * Plan frame: (east, north) metres from the pand's vertex average, so (u, v) = (native x, -native z). y = 0 is the pavement (0.86 m NAP).
  * Measured on Gemeente Amsterdam panoramas (CC BY 4.0) of 30 January and 19 June 2025, laid flat on the BAG outline; storeys (3.0 m) and roof
  * heights from 3DBAG LoD2.2 (CC BY 4.0). The shutters slide, so their places are only typical of a day.
- * INFERRED: every wall on the park side and at both ends, the low roofs behind the Cruquiuskade.
+ * The park side: panoramas of 7 September 2020 (the only drive through the park), laid flat along it: storeys, window sizes and rhythm, the ways in,
+ * the open galleries and the glazed hall. Each window's own place is the rhythm, not a tracing. INFERRED: windows in the side walls over the lower roofs.
  */
 const {fr, capUp} = planFrame([0, 0], [1, 0], [0, -1]);
 const BRICK: Col = 'brick', STEEL: Col = 'slate', LOUVRE: Col = 'bronze', PALE: Col = 'stone', WOOD: Col = 'sandstone', SCREEN: Col = 'canopyGlass', PROFILED: Col = 'greyBrick', DARK: Col = 'copper', FLAT: Col = 'concrete', RED: Col = 'red', GREEN: Col = 'green', BLUE: Col = 'blue', YELLOW: Col = 'gold', ORANGE: Col = 'ochre', PINK: Col = 'pink';
@@ -36,7 +37,7 @@ function storeys(b: BuildingTools, X: Face, n: number, k0: number, t0: number) {
   for (let k = k0; k < n; k++) {
     const y = BASE + k * H + 0.42, h = 2.42, row = ROWS[k % ROWS.length], ch = (i: number) => row[(i + Math.round(t0 / MOD) + k * 7) % row.length]; slab(b, X.f, X.len / 2, BASE + k * H + 0.08, X.len, 0.26, 0.2, STEEL);
     for (let i = 0; i < m;) {
-      let j = i; if (ch(i) === 'P') { const c = 0.15 + (i + 0.5) * w; ledgeStrip(b, X.f, c, y - 0.03, w - 0.05, h + 0.06, 0.07, PALE); ledgeStrip(b, X.f, c, y + 0.04, w - 0.17, h - 0.08, 0.13, LOUVRE); for (let q = 1; q < 3; q++) ledgeStrip(b, X.f, c, y + q * h / 3, w - 0.2, 0.035, 0.18, PALE); i++; continue; }
+      let j = i; if (ch(i) === 'P') { const c = 0.15 + (i + 0.5) * w; ledgeStrip(b, X.f, c, y - 0.03, w - 0.05, h + 0.06, 0.07, PALE); ledgeStrip(b, X.f, c, y + 0.04, w - 0.17, h - 0.08, 0.13, LOUVRE); ledgeStrip(b, X.f, c, y + h / 2, w - 0.2, 0.05, 0.18, PALE); i++; continue; }
       while (j < m && ch(j) === 'W') j++; const a = 0.15 + i * w + 0.06, z = 0.15 + j * w - 0.06; opening(b, X, (a + z) / 2, y, z - a, h, {depth: 0.24, edge: 0.07, frame: DARK, cols: j - i}); ledgeStrip(b, X.f, (a + z) / 2, y + 0.95, z - a - 0.1, 0.04, 0.05, STEEL, -0.06); i = j;
     }
   }
@@ -59,6 +60,10 @@ const HALLS: [number, number, Col][] = [[29.6, 34.7, RED], [57.6, 62.4, GREEN], 
 /** The place in the plan behind the Cruquiuskade front: the park side of the long wing. */
 const rear = (t: number): P2 => { const p = at(S, t, 0), k = (p[0] + 228.045) / (11.502 + 228.045); return t < 0.01 ? [-211.365, -103.693] : t > S.len - 0.01 ? [-0.482, -102.96] : [Math.max(-211, Math.min(-1, p[0] + (1 - 2 * k) * 0)), -103.693 + (Math.max(-211, Math.min(-1, p[0])) + 211.365) * 0.733 / 210.883]; };
 
+/** Low blocks on the park side: height, and their tall wooden windows [middle, width, door] in metres west of the wing's east corner. */
+const LOW = 5.2, GLASS_FOOT = 10.7;
+const GARDEN: [number, number, true?][] = [[24.5, 2.8], [35.5, 6], [46.4, 2.6], [50, 2.6], [58.6, 2.3], [67.3, 2.4], [70.8, 2.6], [77.3, 2.6], [81.2, 2.4], [102.4, 2.4], [106.4, 2.3], [111.6, 2.5], [117.9, 2.3], [126.6, 2.6], [132.6, 2.4], [136.3, 2.8], [151, 2.4], [153.4, 2.4], [160, 2.4], [163.4, 2.3], [168.5, 2.3, true], [174, 2.6], [183.1, 3.2], [192, 2.5]];
+
 const m = (p: number, q: number) => Math.abs(p - q) < 0.01;
 function south(b: BuildingTools, decal: Decal) {
   // cut the front where the height changes and at the ways through
@@ -78,12 +83,27 @@ function south(b: BuildingTools, decal: Decal) {
       const w = t1 - t0, n = 8; for (let k = 0; k < n; k++) opening(b, X, w * (k + 0.5) / n, 6.6, w / n - 0.1, 3.3, {depth: 0.2, edge: 0.05, frame: STEEL, back: LOUVRE}); for (const y of [10.2, 13.6]) { for (let k = 0; k < n; k++) { opening(b, X, w * (k + 0.5) / n, y + 1.05, w / n - 0.1, 1.95, {depth: 0.2, edge: 0.06, frame: DARK, cols: 2}); slab(b, X.f, w * (k + 0.5) / n, y + 0.1, w / n - 0.1, 0.85, 0.05, LOUVRE); } } storeys(b, X, 7, 5, t0);
     }
     box(b, F, 0, F.len, -0.3, 0.06, top, cap, floors === 7 ? STEEL : BRICK); capUp(b, [a, c, r1, r0], top + 0.02, FLAT);
-    for (const [i, [p, q]] of ([[c, r1], [r0, a]] as [P2, P2][]).entries()) { const Z = face(fr(p, q), y0, top, BRICK); if (i && t0 === 0) for (const k of [0.25, 0.5, 0.75]) for (let y = 4.3; y < top - 1.5; y += H) opening(b, Z, Z.len * k, y, 1.9, 1.8, {depth: 0.16, edge: 0.07, frame: DARK}); } const R = face(fr(r1, r0), y0, top, BRICK), n = Math.floor(R.len / 5.4); for (let k = 0; k < n; k++) for (let y = 4.3; y < top - 1.5; y += H) if (y > y0) opening(b, R, R.len * (k + 0.5) / n, y, 2.6, 1.8, {depth: 0.16, edge: 0});
-    if (y0) b.add(geom([a, r0, r1, a, r1, c].flatMap(p => [p[0], y0, -p[1]])), DARK);
+    for (const [i, [p, q]] of ([[c, r1], [r0, a]] as [P2, P2][]).entries()) {
+      if (big) { const g = i ? [q, p] : [p, q], v = (e: P2, y: number) => [e[0], y, -e[1]], k = [v(g[0], y0), v(g[1], GLASS_FOOT), v(g[1], top), v(g[0], top)]; b.add(geom((i ? [k[0], k[2], k[1], k[0], k[3], k[2]] : [k[0], k[1], k[2], k[0], k[2], k[3]]).flat()), BRICK); continue; } // over the sloping underside
+      const Z = face(fr(p, q), y0, top, BRICK);
+      if (i && t0 === 0) { for (const k of [0.1, 0.3, 0.5, 0.7, 0.9]) { opening(b, Z, Z.len * k, 0.3, 3.2, 2.7, {depth: 0.16, edge: 0}); for (let y = 4.05; y + 2.4 < top; y += H) opening(b, Z, Z.len * k, y, k === 0.3 || k === 0.7 ? 2.5 : 1.35, 2.3, {depth: 0.16, edge: 0}); } }
+      if (i && t0 > 183 && t0 < 184) for (let y = 15.9; y + 2.4 < top; y += H) for (const k of [0.25, 0.7]) opening(b, Z, Z.len * k, y, k < 0.5 ? 2.5 : 1.35, 2.2, {depth: 0.16, edge: 0});
+    }
+    // The park side; the way into the park is open up to the glass bridge, whose underside climbs from the street to 10.7 m.
+    const back = big ? GLASS_FOOT : y0, R = face(fr(r1, r0), back, top, BRICK);
+    if (big) { const n = 6; for (const y of [10.95, 14.45]) for (let k = 0; k < n; k++) opening(b, R, R.len * (k + 0.5) / n, y, R.len / n - 0.1, 3.3, {depth: 0.14, edge: 0}); }
+    const n = Math.max(1, Math.round(R.len / 4));
+    for (let k = big ? 5 : 1; k < floors; k++) { const y = BASE + k * H + 0.35; const c = Math.ceil(R.len / 20); for (let q = 0; q < c; q++) ledgeStrip(b, R.f, R.len * (q + 0.5) / c, y - 0.33, R.len / c - 0.06, 0.2, 0.06, STEEL); for (let q = 0; q < n; q++) { const wide = (q + k) % 3 === 1; opening(b, R, R.len * (q + (k % 2 ? 0.44 : 0.56)) / n, y, wide ? 2.5 : 1.35, 2.35, {depth: 0.16, edge: 0}); } }
+    if (t0 === 0) opening(b, R, R.len / 2, 0.35, R.len - 0.8, 2.6, {depth: 0.2, edge: 0, cols: 4, frame: WOOD});
+    if (y0) b.add(geom([a, r0, r1, a, r1, c].flatMap(p => [p[0], p === a || p === c ? y0 : back, -p[1]])), big ? WOOD : DARK);
   }
   // set-back fifth floor, the low roofs behind
   const U = sub(S, 24, 54.7, -2), Y = face(U, 15.3, 18.3, STEEL); for (let k = 0; k < 13; k++) opening(b, Y, U.len * (k + 0.5) / 13, 16.4, 3.7, 1.5, {depth: 0.18, edge: 0.06, frame: DARK, cols: 3}); wall(b, fr(at(U, U.len, 0), at(U, U.len, -11)), 15.3, 18.3, BRICK); wall(b, fr(at(U, U.len, -11), at(U, 0, -11)), 15.3, 18.3, BRICK); capUp(b, [at(U, 0, 0), at(U, U.len, 0), at(U, U.len, -11), at(U, 0, -11)], 18.3, FLAT);
-  for (const [x0, x1, y] of [[-200.5, -150.4, -96.9], [-142.5, -95.2, -95.9], [-87.4, -20, -94.8]]) { const q: P2[] = [[x0, -103.9], [x1, -103.9], [x1, y], [x0, y]]; for (let k = 0; k < 4; k++) wall(b, fr(q[k], q[(k + 1) % 4]), 0, 3.7, BRICK); capUp(b, q, 3.7, FLAT); }
+  for (const [x0, x1, y] of [[-200.5, -150.4, -96.9], [-142.5, -95.2, -95.9], [-87.4, -20, -94.8]]) {
+    const q: P2[] = [[x0, -103.9], [x1, -103.9], [x1, y], [x0, y]]; for (const k of [0, 1, 3]) wall(b, fr(q[k], q[(k + 1) % 4]), 0, LOW, BRICK); capUp(b, q, LOW, FLAT);
+    const N = face(fr(q[2], q[3]), 0, LOW, BRICK); slab(b, N.f, N.len / 2, 3.95, N.len, 0.22, 0.07, STEEL); slab(b, N.f, N.len / 2, LOW + 0.45, N.len, 0.1, 0.07, DARK, -0.1); for (let t = 0.2; t < N.len; t += 6) ledgeStrip(b, N.f, t, LOW, 0.07, 0.46, 0.05, DARK, -0.09);
+    for (const [d, w, door] of GARDEN) { const t = x1 + 0.48 + d; if (t > 1.4 && t < N.len - 1.4) opening(b, N, t, 0.12, w, 3.75, door ? {depth: 0.25, edge: 0.08, frame: DARK, back: WOOD, bars: [2.7]} : {depth: 0.22, edge: 0.09, frame: WOOD, cols: w > 3 ? 4 : 2, bars: [2.6]}); }
+  }
 }
 const PITCH = 2.05, OUT = 0.62;
 /** Glass teeth from s0 to s1, storeys of height h from y0 up: every pane runs back from its south edge, with a dark return to the next. */
@@ -94,12 +114,25 @@ function teeth(b: BuildingTools, s0: number, s1: number, y0: number, floors: num
     const a = s0 + k * d, z = a + d, cut = skip && a + d / 2 > skip[0] && a + d / 2 < skip[1], p = OUTER[k], q = INNER[k + 1], e = OUTER[k + 1], i0 = WALL[k], i1 = WALL[k + 1];
     for (const [v0, v1] of (cut ? [[y0, skip![2]], [skip![3], y1]] : [[y0, y1]]) as Row[]) {
       if (v1 - v0 < 0.5) continue; const G = fr(p, q), rows = Math.round((v1 - v0) / h); wall(b, G, v0, v1, SCREEN); wall(b, fr(q, e), v0, v1, GREEN_EDGE); if (!k && !joined) wall(b, fr(i0, p), v0, v1, STEEL); if (k === n - 1) wall(b, fr(q, i1), v0, v1, STEEL);
-      for (let r = 0; r <= rows; r++) ledgeStrip(b, G.f, G.len / 2, v0 + r * h - (r === rows ? 0.2 : r ? 0.1 : 0), G.len, 0.2, 0.07, STEEL); ledgeStrip(b, G.f, 0.06, v0, 0.1, v1 - v0, 0.09, STEEL); if (k % 3 && h < 3.1) for (let r = 0; r < Math.min(2, rows); r++) ledgeStrip(b, G.f, G.len * (k % 2 ? 0.35 : 0.7), v0 + r * h + 0.2, 0.6, 2.15, 0.05, LOUVRE); // doors and walls of the galleries behind the glass
+      for (let r = 0; r <= rows; r++) facePanel(b, G.f, G.len / 2, v0 + r * h - (r === rows ? 0.2 : r ? 0.1 : 0), G.len, 0.2, STEEL, 0.05); facePanel(b, G.f, 0.06, v0, 0.1, v1 - v0, STEEL, 0.09); if (k % 3 && h < 3.1) for (let r = 0; r < Math.min(2, rows); r++) ledgeStrip(b, G.f, G.len * (k % 2 ? 0.35 : 0.7), v0 + r * h + 0.2, 0.6, 2.15, 0.05, LOUVRE); // doors and walls of the galleries behind the glass
       tri(STEEL, V(i0, v0), V(i1, v0), V(q, v0), V(p, v0)); tri(STEEL, V(p, v1), V(q, v1), V(i1, v1), V(i0, v1));
     }
   }
 }
 const GREEN_EDGE: Col = 'copper';
+
+/** Ways in, open galleries and the glazed hall on the park side: [from, to] metres along it from the south corner, bottom, top, filling. */
+const HOLES: [number, number, number, number, 'way' | 'gallery' | 'hall'][] = [[0.6, 11.6, 9.3, 15.4, 'gallery'], [50, 58, 0.05, 3, 'way'], [92.6, 96.5, 3.7, 11.9, 'gallery'], [137.2, 145.9, 0.05, 3, 'way'], [176.9, 185.9, 7, 15.4, 'gallery'], [224.4, 257.9, 0.3, 9.2, 'hall']];
+/** One stretch of the park side, its middle `mid` metres from the south corner: a wide and a narrow window on every storey, moved over by a metre on every other one. */
+function parkSide(b: BuildingTools, R: Face, mid: number, top: number, k: number) {
+  const L = R.len, from = mid + L / 2, holes = HOLES.map(([p, q, y0, y1, c]) => ({t0: Math.max(0.12, from - q), t1: Math.min(L - 0.12, from - p), y0, y1, c})).filter(h => h.t1 - h.t0 > 0.9), punched = mid > 258.9;
+  const free = (t: number, w: number, y: number, h: number) => !holes.some(o => o.t0 < t + w / 2 + 0.25 && o.t1 > t - w / 2 - 0.25 && o.y0 < y + h + 0.1 && o.y1 > y - 0.1);
+  for (const o of holes) { const w = o.t1 - o.t0, t = (o.t0 + o.t1) / 2; if (o.c === 'hall') opening(b, R, t, o.y0, w, o.y1 - o.y0, {depth: 0.35, edge: 0, frame: STEEL, cols: 3, bars: [2.2, 4.4, 6.6]}); else opening(b, R, t, o.y0, w, o.y1 - o.y0, {depth: o.c === 'way' ? 1.2 : 1.6, edge: 0, back: DARK}); if (o.c === 'gallery') slab(b, R.f, t, o.y0, w, 1, 0.05, SCREEN, -0.1); }
+  const put = (t: number, w: number, y: number, h: number, back?: Col) => { if (free(t, w, y, h)) opening(b, R, t, y, w, h, {depth: 0.16, edge: 0, ...(back ? {back} : {})}); };
+  if (punched) { for (let y = 1.2; y < top - 2.2; y += 3.05) for (const q of [0.22, 0.72]) put(L * q + (Math.round(y / 3.05) % 2 ? 0.4 : -0.4), 1.4, y, 2.1); return; }
+  put(L * 0.3, 2.5, 0.25, 2.6); put(L * (k % 2 ? 0.72 : 0.78), 1.15, 0.1, 2.7, WOOD);
+  for (let q = 0; BASE + (q + 1) * 3.02 < top - 0.8; q++) { const y = BASE + 0.4 + q * 3.02, d = q % 2 ? 0.55 : -0.35; if (!holes.some(o => o.y0 < y - 0.1 && o.y1 > y - 0.35)) ledgeStrip(b, R.f, L / 2, y - 0.33, L - 0.06, 0.2, 0.06, STEEL); put(L * 0.27 + d, 2.5, y, 2.4); put(L * 0.76 + d, 1.35, y, 2.4); }
+}
 
 /** The railway side: brick foot, coloured entrances, the glass teeth, brick park walls and flat roofs. */
 function railway(b: BuildingTools) {
@@ -108,10 +141,11 @@ function railway(b: BuildingTools) {
     const n = Math.max(1, Math.round((s1 - s0) / 8.2)), d = (s1 - s0) / n;
     for (let k = 0; k < n; k++) {
       const a = s0 + k * d, z = a + d, F = chord(a, z), foot = s0 === 188 && a > 236, X = face(F, 0, foot ? 9.3 : BASE, foot ? PROFILED : BRICK); wall(b, F, X.y1, top, STEEL); feet(b, X, a, z, foot);
-      const p = park(a), q = park(z), R = face(fr(q, p), 0, top, BRICK); for (let y = 1; y < top - 1.5; y += H) opening(b, R, R.len / 2, y, 4.4, 1.8, {depth: 0.16, edge: 0});
+      const p = park(a), q = park(z), R = face(fr(q, p), 0, top, BRICK); parkSide(b, R, (z + a) / 2 / END * PC[PC.length - 1], top, k);
       capUp(b, [rail(a), rail(z), q, p], top, FLAT);
     }
-    for (const s of [0, 1]) { const v = s ? s1 : s0; const Z = face(s ? fr(rail(v), park(v)) : fr(park(v), rail(v)), 0, top, BRICK); if (v === END) for (const k of [0.27, 0.51, 0.76]) for (let y = 4.35; y < top - 1.5; y += 3.05) opening(b, Z, Z.len * k, y, 2, 1.8, {depth: 0.16, edge: 0.07, frame: DARK}); }
+    for (const s of [0, 1]) { const v = s ? s1 : s0; const Z = face(s ? fr(rail(v), park(v)) : fr(park(v), rail(v)), 0, top, BRICK); if (v === END) for (const k of [0.1, 0.27, 0.51, 0.76, 0.92]) for (let y = 1.3; y < top - 1.5; y += 3.05) opening(b, Z, Z.len * k, y, 1.4, 2.1, {depth: 0.16, edge: 0});
+      if (v === 35.7 || v === 188) { const low = 18.3; if (top > low) for (let y = low + 0.6; y + 2.4 < top; y += H) for (const k of [0.13, 0.38, 0.63, 0.88]) opening(b, Z, Z.len * k, y, k < 0.2 || k > 0.6 && k < 0.7 ? 2.5 : 1.35, 2.2, {depth: 0.16, edge: 0}); } }
   }
   teeth(b, 1.1, 35.5, BASE, 7, H, [13.4, 19.6, BASE + 2 * H, BASE + 5 * H]); teeth(b, 35.9, 187.8, BASE + 0.04, 5, 2.975, [99.5, 110, BASE, BASE + 3 * H]); teeth(b, 188.2, 237.5, BASE, 8, H, [191, 197.2, BASE + H, BASE + 4 * H]); teeth(b, 237.5, 271.6, 9.3, 6, H, undefined, true); teeth(b, 272.6, END - 0.9, BASE, 6, 3.3);
   for (const [s0, s1, y0, y1, c] of [[13.4, 19.6, BASE + 2 * H, BASE + 5 * H, SCREEN], [99.5, 110, BASE, BASE + 3 * H, GREEN], [191, 197.2, BASE + H, BASE + 4 * H, SCREEN]] as [number, number, number, number, Col][]) { const F = chord(s0, s1), n = Math.round(F.len / 2.1); slab(b, F.f, F.len / 2, y0, F.len, y1 - y0, 0.1, SCREEN, 0.02); if (c === GREEN) for (const t of [0.12, 0.34]) slab(b, F.f, F.len * t, y0 + 0.2, 1.3, y1 - y0 - 0.4, 0.04, GREEN, 0.12); for (let k = 0; k <= n; k++) slab(b, F.f, F.len * k / n, y0, 0.06, y1 - y0, 0.09, STEEL, 0.12); for (let y = y0 + H; y < y1 - 1; y += H) slab(b, F.f, F.len / 2, y, F.len, 0.06, 0.05, STEEL, 0.18); }

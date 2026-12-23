@@ -316,6 +316,120 @@
      }
     }
    ]
+  },
+  {
+   "tag": "w04-359",
+   "bearing": 359,
+   "lengthM": 210.88,
+   "centre": [
+    4.93014,
+    52.36771
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001908_pano_0000_003400",
+   "capturedAt": "2020-09-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "park-windows",
+     "kind": "window-shape",
+     "where": "wide and narrow brown windows by turns, moved over on every other storey, a dark band under each",
+     "approxSizeM": [
+      2.5,
+      2.35
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001908_pano_0000_003400",
+     "how": "south(), the rhythm of the photos"
+    },
+    {
+     "id": "terraces",
+     "kind": "other",
+     "where": "low brick blocks with tall wooden windows and a rail round the terrace on top",
+     "approxSizeM": [
+      67,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001908_pano_0000_003400",
+     "how": "south(), GARDEN"
+    },
+    {
+     "id": "glass-bridge",
+     "kind": "other",
+     "where": "two storeys of glass over the way into the park, a wooden underside that climbs to it",
+     "approxSizeM": [
+      11.6,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001908_pano_0000_003400",
+     "how": "south()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-290",
+   "bearing": 285,
+   "lengthM": 275.84,
+   "centre": [
+    4.93236,
+    52.36927
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001908_pano_0000_003433",
+   "capturedAt": "2020-09-07",
+   "checked": true,
+   "items": [
+    {
+     "id": "park-side",
+     "kind": "window-shape",
+     "where": "wide and narrow windows by turns, moved over on every other storey, a dark band under each",
+     "approxSizeM": [
+      2.5,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001908_pano_0000_003433",
+     "how": "parkSide()"
+    },
+    {
+     "id": "homes",
+     "kind": "other",
+     "where": "wooden garden windows and front doors along the ground",
+     "approxSizeM": [
+      3.8,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001908_pano_0000_003433",
+     "how": "parkSide()"
+    },
+    {
+     "id": "galleries",
+     "kind": "other",
+     "where": "three open galleries behind glass rails",
+     "approxSizeM": [
+      10,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001908_pano_0000_003433",
+     "how": "HOLES"
+    },
+    {
+     "id": "glazed-hall",
+     "kind": "other",
+     "where": "hall front of glass, nine metres high; the closed ramp in front of it is left as glass",
+     "approxSizeM": [
+      33.5,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001908_pano_0000_003433",
+     "how": "HOLES"
+    }
+   ]
   }
  ]
 }

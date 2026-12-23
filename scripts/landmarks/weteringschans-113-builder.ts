@@ -12,12 +12,13 @@ import {storeSign, type Decal} from './store-sign-kit';
  * Plan frame: (east, north) metres from the pand's vertex average, so (u, v) = (native x, -native z). y = 0 is the pavement (1.2 m NAP).
  * Measured on Gemeente Amsterdam panoramas (CC BY 4.0): the front on 3 December 2024 and 14 July 2025, the garden side on 3 December 2024 and
  * 6 March 2023, laid flat on the BAG outline; roof from 3DBAG LoD2.2 (CC BY 4.0). The scaffold of July 2025 is left out.
- * INFERRED: the rear, its windows and the two low wings; how the tower is joined to the wall behind the porch.
+ * The rear and its low wings: panoramas of 18 February 2020 and 3 December 2024 from across the canal, before the scaffold.
+ * INFERRED: the depth of the veranda; how the tower is joined to the wall behind the porch.
  */
 const {fr, capUp} = planFrame([0, 0], [1, 0], [0, -1]);
 const BLACK: Col = 'greyBrick', WHITE: Col = 'stone', FOOT: Col = 'slate', TILE: Col = 'ochre', ZINC: Col = 'concrete', FLAT: Col = 'pink', IRON: Col = 'copper';
 const C: P2 = [-15.374, -7.954], E: P2 = [-5.677, -15.629], R1: P2 = [3.87, -3.78], R0: P2 = [-5.66, 4.09], RM: P2 = [2.3, -2.482], WN: P2 = [-0.706, 10.235], W1: P2 = [7.244, 3.825], W2: P2 = [8.892, 2.535];
-const F = fr(C, E), N = fr(R0, C), LOW = -0.9, EAVE = 16.05, FRIEZE = 14.4, TOP = 21;
+const F = fr(C, E), N = fr(R0, C), LOW = -0.9, EAVE = 16.05, FRIEZE = 14.4;
 /** Distance along the garden side as the photos were measured, from the rear corner of the low wing, turned into the main wall's own. */
 const n = (t: number) => t - (23.366 - N.len);
 const V = (p: P2, y: number) => [p[0], y, -p[1]];
@@ -126,16 +127,34 @@ function tower(b: BuildingTools) {
   for (let k = 0; k < 7; k++) box(b, N, t1 + 0.24 * k, t1 + 0.24 * (k + 1), 0.25, 1.3, LOW, Y - 0.06 - 0.2 * k, FOOT);
 }
 
+/** The garden ridge ends in a gable over the rear wall: apex `AP` metres along it, the flat part at its left up to `KNEE`. */
+const REAR = fr(R1, R0), RIDGE = 21.2, DECK = 17.4, AP = 8.76, KNEE = 5.9;
 function roof(b: BuildingTools) {
-  const F1 = 5.45, N1 = 3.6, G = 0.5, L = N.len, q = (t: number, o: number): P2 => at(F, t, -o), i0 = q(N1, F1), i1 = q(F.len, F1), i2 = at(N, 0, -N1), rear = fr(R1, R0), r2 = at(rear, rear.len - N1, 0), g0 = q(G, G), g1 = q(F.len, G), g2 = at(N, 0, -G); void i2; void L;
-  capUp(b, [C, E, g1, g0], EAVE - 0.01, ZINC); capUp(b, [C, g0, g2, R0], EAVE - 0.01, ZINC); tri(b, TILE, V(g0, EAVE), V(g1, EAVE), V(i1, TOP), V(i0, TOP)); tri(b, TILE, V(g2, EAVE), V(g0, EAVE), V(i0, TOP), V(r2, TOP)); capUp(b, [i0, i1, R1, r2], TOP, FLAT);
-  const e = [V(E, 0), V(R1, 0), V(R1, TOP), V(i1, TOP), V(g1, EAVE), V(E, EAVE)]; tri(b, BLACK, ...e);
-  const rx = face(sub(rear, 0, rear.len), 0, EAVE, BLACK); for (const t of [2.2, 4.8, 7.4, 10]) for (const y of [8.5, 11.7]) sash(b, rx, t, y, y + 2, 1.2); tri(b, BLACK, V(R1, EAVE), V(R0, EAVE), V(g2, EAVE), V(r2, TOP), V(R1, TOP));
+  const G = 0.5, q = (t: number, o: number): P2 => at(F, t, -o), side = fr(E, R1), g0 = q(G, G), g1 = q(F.len, G), g2 = at(N, 0, -G), p1: P2 = [-4.8, -9.4], p2: P2 = [-9.1, -5.9], p3 = at(REAR, AP, 0), j: P2 = [-4, -4.5], k = at(REAR, KNEE, 0), z = at(side, 8.6, 0);
+  capUp(b, [C, E, g1, g0], EAVE - 0.01, ZINC); capUp(b, [C, g0, g2, R0], EAVE - 0.01, ZINC);
+  tri(b, TILE, V(g0, EAVE), V(g1, EAVE), V(p1, RIDGE), V(p2, RIDGE)); tri(b, TILE, V(g2, EAVE), V(g0, EAVE), V(p2, RIDGE), V(p3, RIDGE)); tri(b, TILE, V(g1, EAVE), V(z, DECK), V(p1, RIDGE)); tri(b, FLAT, V(p1, RIDGE), V(z, DECK), V(j, DECK), V(p2, RIDGE)); tri(b, FLAT, V(p2, RIDGE), V(j, DECK), V(k, DECK), V(p3, RIDGE)); capUp(b, [j, z, R1, k], DECK, FLAT);
+  tri(b, BLACK, V(E, 0), V(R1, 0), V(R1, DECK), V(z, DECK), V(g1, EAVE), V(E, EAVE)); rear(b);
   // strip of attic windows between two chimneys, on the garden side
   const S = sub(N, n(13.5), 5.65, -0.34), X = face(S, EAVE - 0.01, 17.5, WHITE), w = S.len / 6; for (let k = 0; k < 6; k++) opening(b, X, w * (k + 0.5), EAVE + 0.2, w - 0.22, 1.05, {depth: 0.13, edge: 0.05, frame: WHITE, cols: 2, rows: 2, bar: 0.05}); box(b, S, -0.08, S.len + 0.08, -1.2, 0.12, 17.5, 17.62, WHITE); for (const s of [0, 1]) wall(b, s ? fr(at(S, S.len, 0), at(S, S.len, -1.2)) : fr(at(S, 0, -1.2), at(S, 0, 0)), EAVE, 17.5, WHITE);
   for (const [t, w0, y] of [[12.95, 0.85, 18.05], [19.55, 0.62, 19.3]]) { box(b, N, n(t) - w0 / 2, n(t) + w0 / 2, -1.7, -0.6, EAVE - 0.01, y, BLACK); box(b, N, n(t) - w0 / 2 - 0.06, n(t) + w0 / 2 + 0.06, -1.76, -0.54, y, y + 0.16, BLACK); } for (const o of [-1, -1.35]) box(b, N, n(19.55) - 0.12, n(19.55) + 0.12, o - 0.12, o + 0.12, 19.46, 19.95, BLACK);
-  // the two low wings behind
-  const wing = (p: P2[], y: number, open: number) => { p.forEach((a, i) => i !== open && wall(b, fr(a, p[(i + 1) % p.length]), i === p.length - 1 || y > 7 ? LOW : 0, y, BLACK)); capUp(b, p, y, FLAT); }; wing([RM, W1, WN, R0], 7.9, 3); wing([R1, W2, W1, RM], 4.7, 3);
+  // the two low wings behind: two rows of windows, a white glazed veranda on the roof
+  const A = fr(W1, WN), TOP1 = 5.5, X1 = face(A, LOW, TOP1, BLACK); wall(b, fr(RM, W1), LOW, TOP1, BLACK); wall(b, fr(WN, R0), LOW, TOP1, BLACK); capUp(b, [RM, W1, WN, R0], TOP1, FLAT); slab(b, A.f, A.len / 2, TOP1 - 0.1, A.len + 0.2, 0.2, 0.12, WHITE);
+  for (const t of [1.55, 3.45, 5.35, 7.2, 9.1]) for (const y of [-0.45, 2.6]) { opening(b, X1, t, y, 1.42, 1.9, {depth: 0.15, edge: 0.08, frame: WHITE, cols: 2, bars: [0.95], bar: 0.08}); slab(b, A.f, t, y - 0.08, 1.5, 0.08, 0.07, WHITE); }
+  const I = sub(A, 0.6, A.len - 1.1, -0.35), d = 3.6, Y = face(I, TOP1, 7.15, WHITE); opening(b, Y, 0.36, TOP1 + 0.1, 0.6, 1.45, {depth: 0.12, edge: 0.05, frame: WHITE}); opening(b, Y, I.len - 0.36, TOP1 + 0.1, 0.6, 1.45, {depth: 0.12, edge: 0.05, frame: WHITE}); for (let k = 1; k < 9; k++) slab(b, I.f, 0.8 + k * (I.len - 1.6) / 9, TOP1, 0.06, 1.6, 0.04, WHITE);
+  const a0 = at(I, 0, 0), a1 = at(I, I.len, 0), c0 = at(I, 0, -1), c1 = at(I, I.len, -1), e0 = at(I, 0, -d), e1 = at(I, I.len, -d); tri(b, 'glass', V(a0, 7.15), V(a1, 7.15), V(c1, 7.85), V(c0, 7.85)); for (let k = 0; k <= 10; k++) { const m = at(I, I.len * k / 10, 0), o = at(I, I.len * k / 10, -1), w = at(I, Math.min(I.len, I.len * k / 10 + 0.07), 0), v = at(I, Math.min(I.len, I.len * k / 10 + 0.07), -1); if (k < 10) tri(b, WHITE, V(m, 7.2), V(w, 7.2), V(v, 7.9), V(o, 7.9)); }
+  tri(b, WHITE, V(e0, TOP1), V(a0, TOP1), V(a0, 7.15), V(c0, 7.85), V(e0, 7.85)); tri(b, WHITE, V(a1, TOP1), V(e1, TOP1), V(e1, 7.85), V(c1, 7.85), V(a1, 7.15)); wall(b, fr(e1, e0), TOP1, 7.85, WHITE); capUp(b, [c0, c1, e1, e0], 7.85, ZINC);
+  const B = fr(W2, W1), X2 = face(B, LOW, 4.7, BLACK); wall(b, fr(R1, W2), LOW, 4.7, BLACK); capUp(b, [R1, W2, W1, RM], 4.7, FLAT); opening(b, X2, B.len / 2, 2.4, 0.42, 0.75, {depth: 0.14, edge: 0.06, frame: WHITE});
+}
+
+/** The rear above the low wing: stair windows at the left, a dormer balcony, the gable with its white boarding cut to an arch. */
+function rear(b: BuildingTools) {
+  const L = face(sub(REAR, 0, KNEE), 0, DECK, BLACK), M = sub(REAR, KNEE, REAR.len - KNEE), X = face(M, 0, EAVE, BLACK), p = (t: number, y: number) => V(at(REAR, t, 0), y);
+  for (const y of [8, 11.5, 15]) sash(b, L, 1.11, y, y + 1.4, 0.8); sash(b, L, 4.86, 10.2, 11.5, 0.88); sash(b, L, 4.81, 13.1, 14.75, 0.88); opening(b, L, 4.75, 15.6, 2, 0.66, {depth: 0.15, edge: 0.07, frame: WHITE, cols: 4}); slab(b, REAR.f, 4.75, 15.2, 2.4, 0.28, 0.4, WHITE); slab(b, REAR.f, 4.75, 16.26, 2.3, 0.12, 0.2, WHITE); box(b, REAR, 0, KNEE, -0.2, 0.08, DECK - 0.02, DECK + 0.12, ZINC);
+  sash(b, X, 7.01 - KNEE, 10.2, 11.5, 0.88); opening(b, X, 10.21 - KNEE, 10.2, 1.85, 1.3, {depth: 0.17, edge: 0.09, frame: WHITE, cols: 2, bars: [0.8], bar: 0.09}); opening(b, X, 8.66 - KNEE, 13.1, 2.35, 2.5, {depth: 0.17, edge: 0.1, frame: WHITE, cols: 3, bars: [0.8, 1.65], bar: 0.09}); slab(b, REAR.f, 8.66, 13, 2.45, 0.1, 0.08, WHITE);
+  const a = 7.7, z = 9.9, up = (t: number) => t < AP ? RIDGE - (AP - t) * (RIDGE - DECK) / (AP - KNEE) : RIDGE - (t - AP) * (RIDGE - EAVE) / (REAR.len - AP), H = face(sub(REAR, a, z - a), EAVE, 18.4, BLACK); opening(b, H, 8.66 - a, 16.9, 0.95, 1.3, {depth: 0.15, edge: 0.09, frame: WHITE, cols: 2, bars: [0.8], bar: 0.07});
+  tri(b, BLACK, p(KNEE, EAVE), p(a, EAVE), p(a, up(a)), p(KNEE, DECK)); tri(b, BLACK, p(a, 18.4), p(z, 18.4), p(z, up(z)), p(AP, RIDGE), p(a, up(a))); tri(b, BLACK, p(z, EAVE), p(REAR.len, EAVE), p(z, up(z)));
+  const O: P2[] = [[3, 16.7], [2.06, 18.45], [1.06, 20.2], [0, 21.95]], I: P2[] = [[2.6, 16.7], [1.86, 18.1], [1.06, 18.72], [0, 18.72]];
+  for (const s of [-1, 1]) for (let k = 0; k < 3; k++) { const r: [number, number][] = [O[k], O[k + 1], I[k + 1], I[k]].map(v => [v[0] * s, v[1]]); poly(b, REAR.f, AP, 0, r, 0.3, WHITE); }
 }
 
 export function buildWeteringschans113(b: BuildingTools, decal: Decal) { resetFaces(); front(b, decal); garden(b, decal); oriel(b); tower(b); roof(b); flushFaces(b); }

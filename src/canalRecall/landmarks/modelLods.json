@@ -12991,15 +12991,15 @@
   }
  },
  "weteringschans-113": {
-  "sourceHash": "c8ad9824b9249660",
+  "sourceHash": "0b4c482f36d560e4",
   "buildVersion": 2,
-  "bytes": 45640,
-  "triangles": 1906,
+  "bytes": 49696,
+  "triangles": 2180,
   "lod2": {
-   "sourceHash": "c8ad9824b9249660",
+   "sourceHash": "0b4c482f36d560e4",
    "buildVersion": 6,
-   "bytes": 14984,
-   "triangles": 537,
+   "bytes": 16100,
+   "triangles": 600,
    "cap": 600
   }
  },
@@ -13032,30 +13032,30 @@
   }
  },
  "funenpark-427": {
-  "sourceHash": "369728d3f3437630",
+  "sourceHash": "c2c6da6791fa6c4e",
   "buildVersion": 3,
-  "bytes": 234240,
-  "triangles": 17480,
+  "bytes": 274928,
+  "triangles": 21211,
   "far": true,
   "lod2": {
-   "sourceHash": "369728d3f3437630",
+   "sourceHash": "c2c6da6791fa6c4e",
    "buildVersion": 6,
-   "bytes": 19652,
-   "triangles": 632,
+   "bytes": 23244,
+   "triangles": 806,
    "cap": 350
   }
  },
  "van-bleiswijkstraat-10": {
-  "sourceHash": "28d026f8b18502e9",
+  "sourceHash": "e19b0d592a27e2cb",
   "buildVersion": 3,
-  "bytes": 96732,
-  "triangles": 5293,
+  "bytes": 97272,
+  "triangles": 5337,
   "far": true,
   "lod2": {
-   "sourceHash": "28d026f8b18502e9",
+   "sourceHash": "e19b0d592a27e2cb",
    "buildVersion": 6,
-   "bytes": 13200,
-   "triangles": 440,
+   "bytes": 13232,
+   "triangles": 442,
    "cap": 500
   }
  },

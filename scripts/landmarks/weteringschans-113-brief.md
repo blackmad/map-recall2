@@ -15,4 +15,6 @@ run round the corner.
 
 Signature: the white stair tower, the bay window on the corner, the bay up the side, the dormer with its pediment, the name.
 
-Inferred: the rear with its windows, the two low wings, the join between tower, porch and wall.
+The rear and the low wings are from panoramas of 18 February 2020 and 3 December 2024, taken across the canal before the scaffold; the roof forms from 3DBAG.
+
+Inferred: how deep the veranda is, the join between tower, porch and wall.

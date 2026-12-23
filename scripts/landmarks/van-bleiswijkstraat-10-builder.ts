@@ -13,7 +13,7 @@ import {signHeight, storeSign, type Decal} from './store-sign-kit';
  * Measured on Gemeente Amsterdam panoramas (CC BY 4.0) of 11 September 2024 and 2 October 2025, laid flat on the BAG outline; roof heights from
  * 3DBAG LoD2.2 (CC BY 4.0).
  * INFERRED: JYSK's boards (it took over from Leen Bakker after the last photo; they hang where Leen Bakker's hung), the east wall against the
- * neighbours, the brick behind the trees at the east end of the north front, what stands on the roof.
+ * neighbours, what stands on the roof.
  */
 const {fr, capUp} = planFrame([0, 0], [1, 0], [0, -1]);
 const BRICK: Col = 'brick', CLAY: Col = 'ochre', STEEL: Col = 'slate', PRINT: Col = 'stone', GLASS: Col = 'canopyGlass', CONCRETE: Col = 'greyBrick', DARK: Col = 'copper', DECK: Col = 'concrete', CYAN: Col = 'pink', BLUE: Col = 'blue', FRAME: Col = 'frame';
@@ -43,8 +43,10 @@ function clay(b: BuildingTools, F: FR, t0: number, t1: number) { for (let k = 0;
 
 function north(b: BuildingTools, decal: Decal) {
   const X = face(N, 0, TOWER, BRICK), g = (r: number) => r - 1;
-  opening(b, X, (g(5.7) + g(44.5)) / 2, FOOT + 0.2, 38.8, 8.5, {depth: BACK, edge: 0, back: DARK}); opening(b, X, g(45.95), FOOT - 0.1, 2.75, 8.7, {depth: 1.7, edge: 0, back: DARK}); opening(b, X, g(48.55), FOOT - 0.1, 2.35, 8.7, {depth: 0.5, edge: 0.07, frame: STEEL, cols: 2, bars: Array.from({length: 7}, (_, k) => 1.08 * (k + 1))});
+  opening(b, X, (g(4) + g(44.5)) / 2, FOOT + 0.2, 40.5, 8.5, {depth: BACK, edge: 0, back: DARK}); opening(b, X, g(45.95), FOOT - 0.1, 2.75, 8.7, {depth: 1.7, edge: 0, back: DARK}); opening(b, X, g(48.55), FOOT - 0.1, 2.35, 8.7, {depth: 0.5, edge: 0.07, frame: STEEL, cols: 2, bars: Array.from({length: 7}, (_, k) => 1.08 * (k + 1))});
   screens(b, N, g(5.7), g(44.5), false, 13.6);
+  // the first bay by the neighbour has no screens: open decks behind a rail (panoramas of 27 January and 8 May 2020)
+  for (let k = 0; k < 4; k++) { const y = FIRST + k * STOREY; box(b, N, g(4), g(5.7), -BACK, -0.45, y - 0.95, Math.min(y - 0.05, 13.5), CONCRETE); if (k < 3) for (const r of [0.55, 1.05]) ledgeStrip(b, N.f, g(4.85), y + r, 1.7, 0.06, 0.06, STEEL, -0.3); }
   drum(b, at(N, g(45.95), -1.6), 1.42, FOOT, 17.3);
   for (const r of [13.85, 17.35]) opening(b, X, g(r), 0.5, 1.1, 2.8, {depth: 0.18, edge: 0.07, frame: STEEL, back: DARK, bars: [2.2]});
   for (const [p, q] of [[6.2, 8.9], [10.2, 12.2], [14.5, 16], [18, 19.3]]) clay(b, N, g(p), g(q));

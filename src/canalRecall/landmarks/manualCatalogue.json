@@ -316897,11 +316897,11 @@
     "heightMetres": 27.7,
     "bagYear": 2002,
     "materialOverrides": {
-      "brick": "#6b4b41",
+      "brick": "#61504a",
       "slate": "#454c53",
       "bronze": "#8b897e",
       "stone": "#dde0e0",
-      "sandstone": "#77482f",
+      "sandstone": "#66493a",
       "canopyGlass": "#6f828c",
       "greyBrick": "#6c756f",
       "copper": "#282c2f",
@@ -317377,7 +317377,7 @@
     "heightMetres": 18.6,
     "bagYear": 1913,
     "materialOverrides": {
-      "brick": "#6e4a40",
+      "brick": "#695048",
       "ochre": "#a5603f",
       "slate": "#59646a",
       "stone": "#c9d0ce",

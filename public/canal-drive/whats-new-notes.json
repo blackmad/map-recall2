@@ -125,7 +125,7 @@
     {
       "date": "2026-12-23",
       "title": "Het Funen along the Cruquiuskade",
-      "text": "The long block beside the railway now has its sliding shutters, brown wooden shopfronts and coloured entrances on the Cruquiuskade, and the tall screen of glass teeth along the tracks. Warmteservice and The Nail Spot are open.",
+      "text": "The long block beside the railway now has its sliding shutters, brown wooden shopfronts and coloured entrances on the Cruquiuskade, and the tall screen of glass teeth along the tracks. On the park side it has its tall windows, open galleries and the glass bridge you ride under. Warmteservice and The Nail Spot are open.",
       "where": [
         4.92989,
         52.36755
@@ -150,6 +150,19 @@
           "src": "whats-new/2026-12-23-funen-rail-after.jpg",
           "alt": "A tall screen of glass teeth over a brick foot",
           "caption": "Along the railway — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-funen-park-before.jpg",
+          "alt": "Two plain walls with rows of the same window, no way through",
+          "caption": "From the Funenpark — Before",
+          "guard": {
+            "target": [0.56, 0.03, 0.2, 0.44]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-funen-park-after.jpg",
+          "alt": "Brick with dark bands and tall windows, a glass bridge over an open way through",
+          "caption": "From the Funenpark — After"
         }
       ]
     },
@@ -243,6 +256,16 @@
           "src": "whats-new/2026-12-23-denig-side-after.jpg",
           "alt": "A dark side wall with cream oriels and a stair tower",
           "caption": "From the side — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-denig-water-before.jpg",
+          "alt": "A brown block with rows of the same window over the canal",
+          "caption": "From the water side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-denig-water-after.jpg",
+          "alt": "The back of the house with white arched boarding and a glazed veranda",
+          "caption": "From the water side — After"
         }
       ]
     },

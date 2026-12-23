@@ -363490,11 +363490,11 @@
         "min": [
           -16.984790802001953,
           -0.9000000953674316,
-          -10.234999656677246
+          -10.39118480682373
         ],
         "max": [
           8.892000198364258,
-          21.40999984741211,
+          21.950000762939453,
           16.021059036254883
         ]
       },
@@ -363509,25 +363509,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 26.25605869293213,
-        "heightMetres": 22.30999994277954,
+        "widthMetres": 26.412243843078613,
+        "heightMetres": 22.850000858306885,
         "depthMetres": 25.87679100036621,
         "depthCoverage": 1.0350716400146485
       },
-      "triangles": 11847,
-      "bytes": 164616,
+      "triangles": 12789,
+      "bytes": 178540,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c8ad9824b9249660",
+        "sourceHash": "0b4c482f36d560e4",
         "buildVersion": 2,
-        "bytes": 45640,
-        "triangles": 1906
+        "bytes": 49696,
+        "triangles": 2180
       },
       "lod2": {
-        "sourceHash": "c8ad9824b9249660",
+        "sourceHash": "0b4c482f36d560e4",
         "buildVersion": 6,
-        "bytes": 14984,
-        "triangles": 537,
+        "bytes": 16100,
+        "triangles": 600,
         "cap": 600
       }
     },
@@ -363994,11 +363994,11 @@
       "heightMetres": 27.7,
       "bagYear": 2002,
       "materialOverrides": {
-        "brick": "#6b4b41",
+        "brick": "#61504a",
         "slate": "#454c53",
         "bronze": "#8b897e",
         "stone": "#dde0e0",
-        "sandstone": "#77482f",
+        "sandstone": "#66493a",
         "canopyGlass": "#6f828c",
         "greyBrick": "#6c756f",
         "copper": "#282c2f",
@@ -364472,21 +364472,21 @@
         "depthMetres": 300.19896697998047,
         "depthCoverage": 0.9973387607308322
       },
-      "triangles": 38164,
-      "bytes": 460644,
+      "triangles": 39768,
+      "bytes": 469916,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "369728d3f3437630",
+        "sourceHash": "c2c6da6791fa6c4e",
         "buildVersion": 3,
-        "bytes": 234240,
-        "triangles": 17480,
+        "bytes": 274928,
+        "triangles": 21211,
         "far": true
       },
       "lod2": {
-        "sourceHash": "369728d3f3437630",
+        "sourceHash": "c2c6da6791fa6c4e",
         "buildVersion": 6,
-        "bytes": 19652,
-        "triangles": 632,
+        "bytes": 23244,
+        "triangles": 806,
         "cap": 350
       }
     },
@@ -364520,7 +364520,7 @@
       "heightMetres": 18.6,
       "bagYear": 1913,
       "materialOverrides": {
-        "brick": "#6e4a40",
+        "brick": "#695048",
         "ochre": "#a5603f",
         "slate": "#59646a",
         "stone": "#c9d0ce",
@@ -364809,21 +364809,21 @@
         "depthMetres": 58.910874366760254,
         "depthCoverage": 1.0157047304613838
       },
-      "triangles": 22030,
-      "bytes": 258608,
+      "triangles": 22102,
+      "bytes": 259468,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "28d026f8b18502e9",
+        "sourceHash": "e19b0d592a27e2cb",
         "buildVersion": 3,
-        "bytes": 96732,
-        "triangles": 5293,
+        "bytes": 97272,
+        "triangles": 5337,
         "far": true
       },
       "lod2": {
-        "sourceHash": "28d026f8b18502e9",
+        "sourceHash": "e19b0d592a27e2cb",
         "buildVersion": 6,
-        "bytes": 13200,
-        "triangles": 440,
+        "bytes": 13232,
+        "triangles": 442,
         "cap": 500
       }
     },
