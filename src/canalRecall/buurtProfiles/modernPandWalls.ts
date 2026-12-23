@@ -6,6 +6,7 @@
  * its chunk worker.
  */
 import SET from './modern-pand-walls.json' with { type: 'json' };
+import { postwarWall } from '../look/postwarWalls.js';
 import CORRECTIONS from './modern-pand-wall-corrections.json' with { type: 'json' };
 
 export type ModernPandWallSet = { schemaVersion: 1; revision: string; licence?: string; walls: Record<string, string> };
@@ -35,9 +36,14 @@ export function validate(set: ModernPandWallSet): ModernPandWallSet {
   return set;
 }
 
-/** The building's own measured wall, or null. Accepts a full `NL.IMBAG.Pand.` id or the 16-digit tail. */
+/**
+ * The building's own wall, or null: a hand correction, else the colour read by eye off its complex (1945-84 housing,
+ * look/postwarWalls.ts), else the measured one. Accepts a full `NL.IMBAG.Pand.` id or the 16-digit tail.
+ */
 export function modernPandWall(id: string): OwnWall | null {
-  const key = id.startsWith('NL.IMBAG.Pand.') ? id.slice(14) : id, code = CORRECTED[key] ?? walls[key];
+  const key = id.startsWith('NL.IMBAG.Pand.') ? id.slice(14) : id, corrected = CORRECTED[key], read = corrected ? null : postwarWall(key);
+  if (read) return read;
+  const code = corrected ?? walls[key];
   return code ? { hex: `#${code.slice(1)}`, painted: code[0] === 'p' } : null;
 }
 

@@ -68,6 +68,10 @@ export type ExtraContext = {
   stoop?: StoopIntent;
   /** `?stoops=1` (canalStoops.ts): a panorama read says this house has no stoop; the dice stoops draw nothing. */
   noStoop?: true;
+  /** Upper storeys a street photo shows balconies on (houseLine/readFronts.ts; [] = seen, none). Absent: the dice. */
+  readBalconies?: readonly number[];
+  /** Whether a street photo of the row shows bay windows (houseLine/readFronts.ts). Absent: the dice. */
+  readBay?: boolean;
   /** `?stoops=1` (canalStoops.ts, round 3): the raised door over a stated stoop's landing (absolute z); the stoop wall's
    *  door-frame parts (door-surround, door-pediment, portiek...) frame it instead of the painted door. */
   liftDoorFrame?: { z0: number; z1: number; hw?: number };

@@ -19,6 +19,118 @@
   still in the way is recorded in `bores-known.json` and may only fall.
   On main's code it finds 20 faces across the Cuyperspassage and 23 bores with something in the way; now none there and 18.
 
+## Decks for bridges that lay on the street they cross (2026-12-22)
+
+- **Fault (David: "How do we still have missing viaducts"):** 741 bridge ways, 18.6 km, were drawn lying on the street under them; most are in no crossing record.
+- **Measured decks (`stackDecks.ts`, `stackDecks.json`, on by default):** 426 ways for cars get a deck (533 pieces, 39.4 km) at the height the national height model
+  gives the road surface. 37 low automatic decks go. The streets under them are lowered (`stackDeckFloors.json`), and 370 strips raise the road behind the
+  ends (`stackDeckRamps.json`). Reviewed crossing records keep priority; `dryWayDecks` is unchanged.
+- **Planning settles:** decks -> floors -> ramps -> decks (`npm run stage:stack-decks`, `stage:stack-floors`, `stage:stack-ramps`) until two passes are identical. A
+  floor stays while a bridge crosses it: without that, at the Ringweg-Oost (52.33495,4.936262) an older deck took over once the street was low, the floor went in
+  the next pass, and the cycle path ran up a wall. Found by a blind review, not by a check.
+- **`check-under-decks.ts` now covers the measured decks too** (it only knew rail and recorded decks). 30 decks came out because a street that joins them or
+  passes under them would have been blocked. Under the measured decks 153 of 2,376 crossings were blocked before, 103 now, 12 of them new: ten kerb or
+  paving slivers of 1 m or less on cycle and foot paths, and two motorway carriageways that lie beside a deck (Westrandweg 221381761, Ringweg-West 293658316).
+  Under the rail and recorded decks: 73 -> 72, none new.
+  `check:under-rail`: 21 -> 20, none new. It now judges a street on the lower line where a measured deck lowered it further.
+- **Ends:** the deck stops where the surveyed deck stops; the road surface is carried on over a slanted end (`endCarry`), the deck keeps its width (`squareEnds`).
+  Guard: `npm run check:stack-ends` (24 known steps over 0.4 m, at most 1.24 m).
+- **`check:undecked-bridges`:** 741 -> 432 ways, 18.6 -> 7.6 km. One way was added to the list by hand: 1175182752 (Geerdinkhofpad, 16 m) rode by accident on
+  a low automatic Gaasperdammerweg deck that is gone; a deck of its own would end in the air.
+- **Paths beside an arch (`stage-stack-decks.ts` `pathLevel`, 2026-12-23):** a path's level was a high quantile of the row of samples across it, and on the two
+  Zuiderzeeweg bridges that was the arch: 1 m of hump that is not there. It is now the highest level four samples agree on. Of all 47 paths staged again, one more
+  changed: the IJburglaan's (4869490) lay flat at 4.8 m, up to 2 m under the bridge it runs on (paving 5.2 to 6.9 m).
+- **Three street floors without a deck are gone:** left from decks taken out again, 1.7 km from any measured one, they let the Prins Hendrikkade down 2.5 m at the
+  end of a canal bridge (52.3711,4.9147). `stackDecks.test.ts` holds every floor to a deck, but for w27381000, kept on purpose.
+- **Gulden Kruispad (52.31158,4.95088):** the bank stood 8 m long in the right half of the cycle path under the Foppingadreef; the path has its own street floor now.
+- **Undersides (`bridgeKit.ts` `keepSoffit`, 2026-12-23):** ragged deck edges gave railings of up to 1,750 triangles, the 600 a bridge may use were gone, and the
+  builder cut the underside first: 12 of 56 decks in four cells had sky under the road (25,536 of 84,192 sampled m2; now 109 of 86,103). A measured deck keeps
+  its underside at every level of detail, two triangles a station.
+- **Guard for cliffs, `npm run check:deck-cliffs`:** 270 raised pieces of road have a step over 1.5 m (144 before: a bridge lying flat has no edge to show), and 42
+  bridge ways meet one on their middle line (28 before; 16 new, 2 gone). Both may only fall.
+- **Blind review by an agent that did not build it**, 15 places drawn at random over the city: new version better at 14, no difference at 1 (Bijlmerdreef, left out).
+## The tile compiler's reference runs everywhere (2026-12-22)
+
+`tileBuildings/golden.test.ts` asked for the source pack and skipped without it, so it ran on one Mac and had been wrong since 18 December (PR 434)
+unseen. It needs nothing outside the repository and now runs on every machine (35 s). What moved: ten Bilderdijkstraat houses whose baked shop
+fronts became open bays for the live shops (`retailSlot`). Their baked shop glass, frames and board went, the bays' dark linings came, and nothing
+else on the tile changed; the drawing is identical between 17 December (947234e15b) and today. The reference was renewed on that.
+
+## Road bridges stood as footbridges (2026-12-22)
+
+PR 618 keeps a recorded road deck to a 3 m core and lets the survey set its sides (`narrowOnSurvey`, Ringweg-Zuid 7381715). The bridge kit takes its
+kind from the same width, so 119 of the 130 decks it touched came out as 3 m footbridges: a thinner edge, footbridge railings, and those used up the
+triangles, so a longer one lost its underside and a rider under the Hoogoorddreef saw through it. The profile now keeps the road's own width
+(`DeckProfile.roadHalfWidth`) and `decks.ts` builds from that. Found because `check:ground-counters` rose at 3_-7.
+
+That rise itself was a miscount: a pavement on a deck is drawn 14 cm over the road and the hidden top lies 12 to 18 cm under it, and the counter
+called more than 25 cm two layers crossing. `STREET_OVER_TOP_M` is now 0.33 m, the sum of the two. The whole city was measured again and the ceilings of `cut`
+were lowered with it, from 344,553 to 281,246 m² together (188 cells); none was raised.
+
+## A road over its abutment is on the bridge (2026-12-22)
+
+`check:undecked-bridges` called motorway link 7047878 (52.32958, 4.91988) a new bridge without a deck. The deck is there and the road runs level over
+it; at the abutment the bank rises to the road, so the road stood less than 1.5 m over the ground and counted as undecked. A false strip of paving
+11 cm above it had hidden that until PR 618 removed it. A station now counts as decked too where the road runs on within 0.3 m of the level of a decked
+station (`undecked`, tested both ways: a road that slopes down to the street still counts). The known list was measured again and only shrank.
+
+## 170 tests nobody ran, and the three faults they knew about (2026-12-22)
+
+`unrun-tests.txt` still named 174 test files that no gate step ran. 170 need nothing but Node and are now `test:strays` in the core part (2 minutes);
+four stay out, they need a rules emulator. Fifteen of them were red. Three were right:
+
+- **Brick over basement windows and a door.** An exact frontage (compound, regular canal, repeated terrace) and a traced ground storey are drawn
+  whole, but since the warehouses (581d3d188, 20 December) the ordinary ground storey was drawn over them too: the new branch had cut the `else`
+  (`threeBuildingMesh.ts`). In the city this touches only Marnixstraat 124-138, and those eight stand behind their block model, so no picture changes.
+- **A shop board alone (`?modelFronts=1`, off by default) had no name** when that shop letters its name on the glass (`retailFront.ts`): Giant, Overtoom 197.
+- **Haarlemmerdijk 131** had lost its painted-brick finish and `roof.stepWeld` from its spec, so the dark front came out as white stucco. Put back;
+  it shows after the next `house:publish`.
+
+Also right: the analytics lists lacked the landmark questions, so those rides were counted as street questions.
+
+The others tested an older state: hashes pinned to a commit of weeks ago (`draw`, `gardenRooms`: they now compare two drawings made by the same
+code), the fog distances before the light haze, copings that share a budget with the whole chunk, a mirror the mesher now keeps apart by itself, a
+model whose material slots were filled in later, and a front trimmed off its block face.
+
+## Under the canal bridge at the Provincialeweg: the bank whole again, no kerb up a jump (2026-12-22)
+
+`check:viaducts` auto-tram-service-5127-4218 (52.33184, 4.97543) went from 224 to 281 m² of edge faults with the rule that keeps a surveyed street
+under a canal bridge (`surveyedUnder`). The street is right: main had left about 70 m² of it out. Two things came with it that are not:
+
+- **The bank's grass was drawn too** and crumpled where the street's level meets the bridge's lift. Under such a bridge only streets stay;
+  verges and berms are cut as before (`carryGreen`) and the relief shows.
+- **A kerb point on the corner of the lift stood 4 m up**, a spike from the street to the deck. Two bridge kerbs here had done the same before. A
+  kerb line now breaks where it would rise over 1 m at more than 60 % (`withoutJumps`), everywhere in the city.
+
+What is left of the count, 256 m², is main's own 224 plus 32 m² of thin triangles in the flat road that was missing.
+
+## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
+
+- **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's
+  richness, slightly simpler, brighter and more playful, never its darker mood.
+- **Light, default `bright` since David picked it (`?light=today|soft` for the others; `rendererShared/livelyLight.ts`, `contactAo.ts`):** the sky light leans toward the
+  sun, a tone curve warms and lifts, and a soft shade sits where walls, kerbs and ground meet. Constraint kept: a sunlit wall receives exactly what it
+  did. The shade is drawn between the main and the overlay pass, so labels and route keep their exact colours. It costs 17 MB at 2560 x 1600, and touch
+  devices go without it (`?contactAo=0|1` overrides). Node renders and `look=legacy` keep the old light.
+- **Textures, `?texCompress=0` turns it off (`look/blockCompress.ts`, `atlasCompress.ts`):** the facade cells are painted in the browser, so no
+  offline tool can compress them. A worker encodes them (BC7 colour, BC4 mask, 5.5 s in the background) after the plain ones are up, then swaps. The
+  facade atlas went from 104.6 to 31.4 MB decoded at De Clercqstraat (167.3 to 31.4 by the four-byte estimate the budget uses). Phones have no BC7
+  and keep the plain arrays. `glCounters` now counts block-compressed formats at their own size.
+- **Scanned brick, on (`?scans=0` turns it off; `look/scannedSurfaces.ts`):** one wall brick from Poly Haven (CC0), packed by
+  `scripts/look/build-scanned-surfaces.ts` into 155 KB. The scan gives tone, relief and warmth per brick; the palette keeps the hue and brightness.
+  The painted coursing is drawn at twice life size (14 cm a course), so the scan replaces it up close and cross-fades back to it where a course
+  falls under 2.5 to 5 pixels. David: "brick is way better".
+- **Scanned street clinker, on (407 KB; `?scans=brick` leaves it out):** the first version was "a little heavy" (David). A clean new pavement was scanned, with
+  wide dark joints and bricks all alike; Van Houweningenstraat in the 2024 city panorama has hardly a joint and no two bricks the same. The second
+  version lifts the joints to 94 % of the brick, halves the relief and gives each of the 286 bricks its own tone and warmth; David turned that one on.
+- The old look (`look=legacy`) keeps its own light however it is asked for: `lightLookFrom` read only the address, so a page
+  that set `window.__canalRecallLook` got the old colours under the Bright light. The parity harness (`lookParity.ts`) now gives
+  its generated wall the brick fit the game gives it, as models already had: 3.8 % apart became 0.2 % (`test:look-e2e`).
+- Found by the full gate on PR 594: the board along a cut roof's edge (`roofMesh.ts trimCutRoof`) was a front and a top only and is now a closed
+  box; shutters a source states hang folded in two where the measured, wider windows leave no pier for an open leaf (`wallDressFit.ts`), while dice
+  shutters are left off there (note 1122f31d). Het Veem's canal side had a 5 m stretch without its windows, hidden from
+  `check:blank-walls` while the wall was painted gold: it has its door and four windows from the photo now. `<id>-wall-windows.json` can state a brick
+  `surround` that stands out round the glass, for a projecting stair bay.
 ## Delivery: one continuous shift (2026-12-22)
 
 David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found
@@ -545,6 +657,157 @@ successor on its pand (`shopNoteFixesApply.ts`), so a tenant read at the door ca
 Nos. 79-109 followed the same day (`clercq-79-109`, read by the block thread and checked by date): Jinja Asian over 79-81,
 a greengrocer, Lyca Mobile, a tobacconist, Pazzi over 91-93, 97 vacant, Golden Nails, WAXination, Personality, Fabus.
 Then `clercq-111-129`: Artizara (111, furnishing) and Hiddenbody (121, trade unread, family front kept); the rest of 113-129 was already right.
+## 587 houses in the hand-made blocks take the brick of their photo (2026-12-22)
+
+The walls of the 254 installed street blocks came from a pixel reader, which open shade and low sun fool: brown brick measured pink or olive. All 1,273
+brick houses were laid beside their street photo and the colour the game draws, 70 to a sheet, and read by eye. 589 were wrong, whole streets
+at a time (Jan Evertsenstraat olive, Hasebroekstraat pink). Nearly every house has a wall hex of its own (1,023 for 1,273 houses), so no block is
+rebuilt: `look/face-walls.json` names the tone per built hex, and `stockBrickRead.ts readFaceWalls` moves the house to it while it keeps a
+part of its own lightness and hue, so a row is not one flat colour. A reading outranks a measurement, so its source, white point and exposure are dropped.
+Two houses share a hex with a neighbour of another colour and wait for a reinstall. Raw readings: project files, `street-colour/face-walls-read.txt`.
+
+## House blocks no longer orange: the brick cap comes last (2026-12-22)
+
+Seen while checking Nassaukade 145: brown rows drew bright orange. The cap on brick colour (`wallFit.ts capModelBrick`) ran before the gain that
+matches a block to the brightness of its street photo, and the gain pushed bricks past it again; walls marked as measured had no cap at all.
+
+- **Fix:** `cityLook.ts slotTintBytes` caps after the gain, measured walls too, and takes back half the lightness above 58 on a red or orange brick
+  that needed it. 241 wall colours on 140 block and house models change, 85 of them clearly (Nassaukade 145-146, Cornelis Schuytstraat 18-34,
+  Jacob van Lennepkade 1-17, Eerste Helmersstraat 79-97). Each was over what any photographed brick shows; five were compared with their photo.
+- **Kept:** paint. Geldersekade 114 is painted dark red and an orange brick front on Bilderdijkstraat (`face-bilder-166802-235892`) is that orange in its photo.
+
+## Thicker brackets under the balconies of Nassaukade 145 (2026-12-22)
+
+- **Note bf9e3654** ("balcony supports too narrow"): the timber brackets of `buildingRecipe/oudWest.ts` were 8 cm thick and are 16 cm on the panorama.
+  Of the five block faces that state this bracket only `nassau-145-152` is in the game, and only number 145 in it; the rest take it when installed.
+- **The block was blocked on triangles:** 147A had 3,034 of 3,000. Every bar of an iron guard drew a top and a bottom inside its two rails
+  (`amsterdamSchool.ts balconyRunGeometry`); without them no visible part had to go.
+
+## Small-paned windows at the share the photos show (2026-12-22)
+
+- **Measured** (`scripts/look/small-panes.ts`, 432 photo reads with a year and a place): a grid of small panes upstairs on 45 of
+  154 old-town fronts before 1860 (29 %) and 13 of 230 of 1860-1914 (6 %). Drawn, by the census over four tiles: 64 % and 0 %.
+- **Before 1860:** the canal presets with pale blocks and with dark frames take large panes under a toplight, in place, which
+  leaves 30 % (`look/smallPanes.ts`, `?smallPanes=0`).
+- **1860-1914:** there is now a small-paned window cell, drawn only where the house's own photo was read as small-paned. A
+  random 6 % was built and dropped: four of the houses it picked were looked up and all four have large panes. So the blind
+  judge's `canal-front-row` pose stays as it is unless its houses are read.
+- The array is full: canal presets 3 and 4 painted the same door twice, and the freed slot holds the new cell. Every other
+  layer keeps its index.
+
+## Bay windows, balconies and brick of 1870-1944 rows, read off photographs (2026-12-22)
+
+These parts were diced: a bay window on one house in five, wherever it stood. One photograph per row (`scripts/look/prewar-fronts.ts --list`,
+biggest rows first) is read by eye for its brick, bay windows and balconies, and the reading is spread over the row's homes.
+
+- **Fronts:** `rows` in `read-fronts.json` (`houseLine/readFronts.ts`, `?readFronts=0`). A house's own reading beats its row's. A row seen without
+  bays or balconies gets none, which is most of them. The bay itself is new (`read-bay` in `facadeOrnaments.ts`): canted, first floor to eaves, brick
+  with white frames between the wars, white timber before 1906, one per nine metres of front and only over whole windows.
+  1,849 photographs, one per row and the biggest rows first, are read now: 3,533 homes with bays, 4,951 with balconies, 225 with both and 19,747 with neither, of 45,020.
+- **Brick:** `look/prewarWalls.ts` (`?prewarWalls=0`). The drawn mix was hardly better than chance: brown fronts drew brown 39 % of the time (38 % of
+  all fronts did), yellow ones never yellow. A row of 1906-1944 is one builder's brick and draws one swatch; older rows vary house by house.
+- **Why some streets stayed near-black:** 6,568 of the 6,578 generated row records state a front colour with no source, 2,430 of them the same `#604c41`.
+  A photo reading now beats such a guess (`houseLine/rowFront.ts`, `look/readWall.ts`), and `unifyComplexWalls` no longer repaints a read house in its
+  neighbour's colour.
+- **Windows before 1860** were too narrow: 0.55 of the front, against 0.66 on 31 random fronts under a ruler (`scripts/look/front-rulers.ts`). The first
+  figure came from hand-made fronts, and 97 of the 180 widths stated there are the kit's own fallback. The figures for 1860-1944 held.
+- **The window beside a front door** took the width of the whole pair and lay over the door; it is now one window wide, under the windows above
+  (`bayDoorWindowGeometry`, `look/doorCells.test.ts` checks every door cell). Open shutters stay on the one design whose piers have room.
+- **Offices with window bands** drew blank wall on every piece shorter than one bay. A band can be cut anywhere (`windowlessFacet`): walls with an
+  empty column fell from 33 to 23 and from 119 to 58 on the two counted tiles.
+- **Het Veem in the sticker baseline, 0 to 0.863:** the model did not change shape. Its walls were tagged as paint, so the audit matched 28 of 231
+  panes to a wall; as brick it matches 205 and sees that they stand proud. For the window set-in lane.
+- **Diced out on the way:** orange window bars, navy and green tile feet and blue bay glass. None shows on the photographs.
+- Iron balconies now also draw on 1906-1944 houses that were read with them; the style table kept them to the 19th century.
+
+## Wall colours read off photographs: offices, post-war housing and hand-made models (2026-12-22)
+
+David: "surprising how much we're missing the vibe, textures, colors". Three causes, each fixed for its whole group.
+
+- **Offices (3,575):** an unread office draws its style and colour by chance. `scripts/industrial/front-photos.ts` photographs them twenty
+  to a sheet; 1,227 are read by eye into `industrial/office-fronts.json` (a wall and a window code, `officeFronts.ts`; `?officeFronts=0`).
+  A pixel reader was tried and dropped: concrete in open shade is as blue as glass.
+- **Housing of 1945-84 (25,500 buildings):** the measured post-war walls come from a pixel reader that takes brown brick in shade for grey or
+  paint: of 51 buildings it calls painted, the photos show 7. On 118 photographed fronts the game drew 43 grey, the photos show 5. An estate is
+  one brick, so one reading serves a complex: 960 photographed, 800 readable, spread over 17,400 buildings; 6,600 more take the nearest read complex
+  (right for 47 % when tested on the readings, chance is 23 %). `scripts/look/postwar-walls.ts`, `look/postwarWalls.ts`, `?postwarWalls=0`.
+- **Hand-made models:** (1) 106 carry the builders' stock red brick; 67 have a photo that shows another brick and take it (`look/stockBrickRead.ts`,
+  `?stockBrickRead=0`). (2) An unmeasured brick is never drawn with more chroma than a photographed one (`wallFit.ts capModelBrick`, 253 models).
+  (3) Fifteen drew walls in a palette name nobody looked at: Het Veem (707193ab, "too yellow") had 65 % of its walls in the paint called
+  `gold`, the Centrale Markthal was ochre and is dark red-brown. Read into `material-slot-tags.ts`, which now keeps the manifest's sizes in step.
+  (4) 126 more stated an orange or red from memory. Each was read beside its photo: 47 show another wall and take it (`READ_STATED`, keyed on
+  the stated hex, so a rebuilt model falls out), the others are red brick, have a useless photo or show another fault. This closes the
+  board's "orange sweep" of about 194 landmarks, which waited for a white reference to measure against; reading by eye needs none.
+- **Triage sheets show a model's base colour, not the measured one the game draws:** 172 of the 563 "wrong colour" flags are false alarms.
+- **Hoofdweg 458-576 (6fac7be6, "weird seam"):** the seam is real; the south end of the east wing is grey-green panels with storey-high glass
+  beside a blank brick end. Budget 31,000 triangles. Not drawn: the three dark rails per window.
+
+## Offices without a year, corner houses in two bricks, and six of David's older notes (2026-12-22)
+
+- **Buildings with no building year (David Ricardostraat, "sand-coloured office drawn as a white house"):** the facts tiles take
+  the year from OSM's `start_date`; 7,846 drawn pieces had none, and the pieces the tile build cuts off (`passage:`, `tower:`,
+  `part:`) were never looked up. No year means no period, and the office rule passes the building by. `scripts/fill-bag-years.ts`
+  asks the building register and fills 6,286 (the other 1,560 are gone from the register or unknown there; `--check` holds that
+  number). `extend-from-bag.ts` then finds 195 more offices. Rows go last in the tile: `rows` counts positions. Run it after
+  every `build:building-facts -- --publish`.
+- **Corner houses in two bricks (f047e3ca, "really two diff colors?"):** a hand-made block has one `wall` colour for every wall
+  without a measured front, so a brown corner house got the row's red round the corner. 19 corner houses in 15 of the 141 blocks;
+  photos show one brick on all sixteen that have one. `BlockOpts.sidesFollowFront` (hand-block-kit.ts `sideColours`) gives side
+  walls the building's own front colour; rear walls keep the block's.
+- **Stock brick:** 153 of 1,738 models draw the builders' default `#9a5240` or `#ac624e`, which nobody read off a photo. They now take
+  the approved brick correction at draw time (`wallFit.ts` `fitStockBrick`); stated colours stay.
+- **Blank brown boxes over shops (886a199c):** three in ten Amsterdam School walls got a 2.4 m brick parapet in the middle, window or
+  not. `brickBalconySpots` hangs it at a window, as wide as that window, never on a wall too narrow for it or straight over a shop. Tile
+  8412/5384: 487 walls, now 348.
+- **Black slabs in the arched windows of Bilderdijkstraat 157-167 (33667bc3)** were four doors drawn as whole boards; they are glazed now.
+- **Stoops beside Foam (e7e3e669)** ended at a window, with posts and no rail: now solid steps, a landing, a front door and handrails.
+- **`check:bare-fronts` measures boards against the slope that is left:** the new years gave four more houses a mansard whose fitted box
+  is far larger than the house, and losing half of that box's boards is right. With the roof fix off it still counts 907 of 1,407.
+- Looked right already at the note's pose: 14dc637f (Danzigerkade), 5236dc41, 50b2a137, 4e6f7a9b (the crossed door is gone; the
+  real stoop is still missing), 487614c2 and e52afef2.
+
+## Brick in the photos' colours, cornices back on cut roofs, no empty window columns (2026-12-22)
+
+- **Colours (David picked them for the whole city, 2026-12-22):** three faults, none in the palette. Described houses (1 in 5 in the
+  canal belt) skipped the brick correction and drew scarlet. A house in no wall run hashed its id unmixed, so neighbours all drew
+  the palest buff: whole rows of peach. Some measured runs had their colour strength doubled. `look/wallFit.ts` (`?wallFit=0` off)
+  corrects every generated brick wall towards the photographed ones under the Bright light and the scanned brick; paint, render,
+  measured walls and house specs keep theirs. Five streets: seen distance 10.6 to 5.4, paint distance 7.8 to 6.2. Shells further
+  away hold their colour, so this needs a world recompile, and it should land together with the Bright light.
+- **Bare roof edges (note 3b59f783, "these tops look way too flat"):** a fitted roof that hangs over a skewed outline is cut at the
+  walls, and the cut also dropped everything standing proud of them: cornice, barge boards, eaves boards. `roofs/cutEdges.ts` and
+  `trimCutRoof` build a street gable's crown again on the wall it stands on and give other bare edges a thin board. One city-centre
+  tile: 1,014 roofs without most of their edge, now 95. `?cutTrim=0` off.
+- **Empty window columns (note 2ff4eeb2):** a flat front traced in two pieces was judged piece by piece, and the short one drew
+  blank or half a window. `straightPieces` (bentFrontFacets.ts) judges the whole stretch. Two tiles: 535 blank pieces, now 152. The
+  two houses David named had another cause, fixed in PR 605.
+- **`check:bare-fronts`** counts both on two tiles; the counts may only fall.
+- **Closed roller shutters ("what's with the grey windows here?"):** four hand-made fronts drew the shutter of the photo's evening.
+  Oudezijds Achterburgwal 47 and 49 and Cornelis Schuytstraat 29 now have the windows behind it, and
+  `noRollerShutters.test.ts` keeps new ones out. P.C. Hooftstraat 121 has one dark pane left, behind its live shop front.
+  Reinstalling a face drops its `kitRetail` and `lod2` files without a word: run `kit-retail.ts --stage`, `install-variant.ts` and
+  `build:landmark-lods -- --chunks --only=` after it, or a side window or live shop disappears.
+- `DEV_NO_WATCH=1 npm run dev` serves without file watching, so a long shoot survives edits.
+
+## Windows the size they are, and the balconies the photos show (2026-12-22)
+
+- **Fault (David, 2026-12-22: "how much we're missing the vibe, textures, colors, window shapes"):** the generator's windows were
+  sized by eye. Against 1,789 hand-made fronts, 1860-1914 windows filled 66 % of their pitch (real: 58 %) and pre-1860 ones 43 %
+  (real: 55 %). Shapes hardly differ by district, so there is one table per period and none per district.
+- **Fix, sizes (`look/eraWindows.ts`, `?eraWindows=0` off):** the period's presets are corrected in place, so no house changes preset
+  and the full atlas keeps its layer count. Measured by `npm run look:window-shapes`.
+- **Fix, counts (`eraColumns`):** a front copied its column count from a similar house without checking the width. The Bestseller
+  corner (pand 0363100012159268) took four columns on 16.25 m, hence windows wider than tall; it now has eight, as in the photo.
+  A copied count stays when its pitch is one real fronts have; otherwise the period's pitch decides.
+- **Balconies and dormers from photos (`houseLine/readFronts.ts`, `read-fronts.json`, `?readFronts=0` off):** these readings were held
+  because their first test had 1-13 examples. On 186 houses that also have a hand-made front, balconies are right 25 of 28 times and
+  dormers 85 of 97. They now draw on 1,173 houses in place of the dice. Door surrounds (0 of 13) and bay windows (1 example) stay
+  held. One stack per three windows, on the middle one, ironwork 9 and 7 cm thick: at 6 and 4 cm it faded out across a street
+  (`look/thinFade.ts`). No diced erker beside a read balcony. These come with the baked cells, so they need `world:compile -- --changed`; the window sizes do not.
+- **Colour, measured but not changed (`docs/street-colour.md`, `npm run look:street-colour`):** 40 ordinary houses shot from panorama spots give a paint
+  distance of 9.0 (walls against the white woodwork in their own picture), colour about 1.5 times as strong as in the photos,
+  slightly darker, hue 6 degrees redder, and the same colour family in 30 % of houses (a first reading said 2.6 times: it took
+  brown brick in blue shade for grey). The refit waits for the new light.
 
 ## Leafy trees, one model per kind (2026-12-22)
 

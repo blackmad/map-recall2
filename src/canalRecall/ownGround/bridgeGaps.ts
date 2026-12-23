@@ -376,6 +376,46 @@ export function* surveyDeckEdgesSteps(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'ha
  */
 export const HOLE_CARRY_GAP_M = 1, HOLE_CARRY_CROSS_M = 5, HOLE_CARRY_CROSS_ANGLE = 0.5;
 export interface HoleCarry { cols: Float64Array; lo: Float64Array; hi: Float64Array }
+export const END_CARRY_M = 20, END_CARRY_GAP = 2, END_CARRY_LANES = 4, /** Shorter, and the lifted road is a fin at the deck's end. */ END_CARRY_MIN_M = 1.5;
+/** Past the surveyed deck a measured deck kept only its narrow core, with railings of its own: it keeps the width it has where the survey's deck carries its line, out to its end. */
+export function squareEnds(p: Pick<DeckProfile, 'x' | 'y' | 's'>, e: { left: Float64Array; right: Float64Array }, onDeck: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } {
+  const n = p.s.length, left = Float64Array.from(e.left), right = Float64Array.from(e.right);
+  for (const [end, dir] of [[0, 1], [n - 1, -1]] as const) {
+    let i = end; while (i >= 0 && i < n && Math.abs(p.s[i] - p.s[end]) <= END_CARRY_M && !onDeck(p.x[i], p.y[i])) i += dir;
+    if (i === end || i < 0 || i >= n || Math.abs(p.s[i] - p.s[end]) > END_CARRY_M) continue;
+    // The survey's own end may cut the corner of the deck: its width a little further in.
+    let k = i; while (k + dir >= 0 && k + dir < n && Math.abs(p.s[k] - p.s[i]) < 6) k += dir;
+    for (let j = end; j !== k; j += dir) { left[j] = Math.max(left[j], e.left[k]); right[j] = Math.max(right[j], e.right[k]); }
+  }
+  return { left, right };
+}
+/**
+ * A measured deck (stackDecks.ts) is cut off square at its ends, the surveyed deck under it often at a slant: between the two the survey still
+ * draws the road as ground level (`road`), and it stayed on the slope under the deck. Per lane column, from each end in, that road is
+ * carried on the deck up to where the surveyed deck (`onDeck`) begins, at most END_CARRY_M; a column that never meets it carries nothing.
+ */
+export function endCarry(p: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'edges' | 'under'>, road: (x: number, y: number, station: number) => boolean, onDeck: (x: number, y: number) => boolean): HoleCarry | undefined {
+  if (!p.under?.length) return undefined;
+  const n = p.s.length;
+  let reach = 0, any = false, gap = 0;
+  for (let i = 0; i < n; i++) reach = Math.max(reach, p.halfWidth[i], p.edges ? Math.max(p.edges.left[i], p.edges.right[i]) : 0);
+  const m = Math.floor(reach / HOLE_CARRY_COL_M), cols = Float64Array.from({ length: 2 * m + 1 }, (_, c) => (c - m) * HOLE_CARRY_COL_M), lo = new Float64Array(2 * m + 1).fill(-Infinity), hi = new Float64Array(2 * m + 1).fill(Infinity);
+  for (const [e, dir] of [[0, 1], [n - 1, -1]] as const) for (let c = 0; c < cols.length; c++) for (let i = e; i >= 0 && i < n && Math.abs(p.s[i] - p.s[e]) <= END_CARRY_M; i += dir) {
+    if (i === e) gap = 0;
+    const a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1), dx = p.x[b] - p.x[a], dy = p.y[b] - p.y[a], l = Math.hypot(dx, dy) || 1, x = p.x[i] - dy / l * cols[c], y = p.y[i] + dx / l * cols[c];
+    if (onDeck(x, y)) { if (Math.abs(p.s[i] - p.s[e]) > END_CARRY_MIN_M) { any = true; if (dir > 0) lo[c] = p.s[i]; else hi[c] = p.s[i]; } break; }
+    if (road(x, y, i)) gap = 0; else if (++gap > END_CARRY_GAP) break;
+  }
+  if (!any) return undefined;
+  // A lane with a hole in its survey goes with the lanes on both sides of it.
+  for (const [v, none, less] of [[lo, -Infinity, Math.min], [hi, Infinity, Math.max]] as const) for (let c = 0; c < v.length; c++) {
+    if (v[c] !== none) continue;
+    let b = c; while (b < v.length && v[b] === none) b++;
+    if (c > 0 && b < v.length && b - c <= END_CARRY_LANES) v.fill(less(v[c - 1], v[b]), c, b);
+    c = b;
+  }
+  return { cols, lo, hi };
+}
 /** Stations of the road line where a crosser line crosses it at more than HOLE_CARRY_CROSS_ANGLE (sine). */
 export function holeCrossStations(p: Pick<DeckProfile, 'x' | 'y' | 's'>, crossers: readonly (readonly (readonly [number, number])[])[]): number[] {
   const out: number[] = [], n = p.s.length;

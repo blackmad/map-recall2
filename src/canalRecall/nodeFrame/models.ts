@@ -23,6 +23,7 @@ import { worldOfLngLat } from './frame.ts';
 import type { WorldDraw } from './worldRaster.ts';
 import type { Atlas } from './atlas.ts';
 import type { WallExposure } from '../look/chunkWallExposure.ts';
+import type { ReadBrick } from '../look/stockBrickRead.ts';
 import { slotMaterial, slotPickFor } from './slotMaterial.ts';
 import { GLASS_NAME, GLASS_SKY_TINT } from '../landmarks/landmarkShading.ts';
 
@@ -97,7 +98,7 @@ const texCache = new WeakMap<object, Texture2D>();
 
 /** Draws of one placed GLB under the landmark look. `fog` is the landmark's (the limit ramp only, landmarkHaze). */
 /** The city look on a model's slot materials (slotMaterial.ts): the facade atlas and the placement's BAG year / wall exposure. */
-export type ModelDress = { atlas: Atlas; year?: number | null; exposure?: WallExposure | null };
+export type ModelDress = { atlas: Atlas; year?: number | null; exposure?: WallExposure | null; readBrick?: ReadBrick | null };
 
 export function modelDraws(g: GlbScene, M: number[], env: SurfaceEnv, name: string, dress?: ModelDress | null): WorldDraw[] {
   const metres = Math.hypot(M[0], M[4], M[8]);
@@ -126,7 +127,7 @@ export function modelDraws(g: GlbScene, M: number[], env: SurfaceEnv, name: stri
       map = texCache.get(m.baseColorTexture) ?? null;
       if (!map) { map = texture2D(m.baseColorTexture.rgba, m.baseColorTexture.width, m.baseColorTexture.height, false, false); texCache.set(m.baseColorTexture, map); }
     }
-    const pick = dress ? slotPickFor(m, p, { year: dress.year, exposure: dress.exposure }) : null;
+    const pick = dress ? slotPickFor(m, p, { year: dress.year, exposure: dress.exposure, readBrick: dress.readBrick }) : null;
     if (pick && dress) {
       draws.push({ positions: pos, indices, cull: m.doubleSided ? 'none' : 'back', name,
         material: slotMaterial(pick, dress.atlas, env, pos, nrm, p.uvs, { positions: p.positions, normals: p.normals, metres }) });

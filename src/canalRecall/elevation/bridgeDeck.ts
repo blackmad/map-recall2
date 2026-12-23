@@ -44,6 +44,8 @@ export interface DeckProfile {
   s: Float64Array;
   h: Float64Array;
   halfWidth: Float64Array;
+  /** The road's own half-width where halfWidth was narrowed to a core (wayDecks.ts narrowOnSurvey): the bridge under it is built for this. */
+  roadHalfWidth?: Float64Array;
   water: [number, number] | null;
   deck: [number, number];
   bbox: [number, number, number, number];
@@ -131,6 +133,8 @@ export interface DeckProfile {
    * a 5 m deep V into the void at 4.97228,52.36736).
    */
   voidJoinZ?: number;
+  /** The deck stays at its level at its first / last station: the next piece of the structure carries on there (stackDecks.ts). */
+  heldEnds?: readonly [boolean, boolean];
 }
 
 /** An outline this much wider than the road deck on a side widens the deck there (DeckProfile.sides), at most OUTLINE_REACH_MAX_M. */
