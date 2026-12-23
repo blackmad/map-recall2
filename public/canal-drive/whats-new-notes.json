@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Café Treffers on its corner",
+      "text": "The corner of the Willem de Zwijgerlaan and the Admiraal de Ruijterweg stands as Amsterdam School flats: purple and yellow brick, a round bay, white corner windows and deep eaves. Below are the Himalaya supermarket with its blue awning and café Treffers with its glass room.",
+      "where": [
+        4.86306,
+        52.37103
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-zwijgerlaan17-front-before.jpg",
+          "alt": "A plain brown block with the same window everywhere",
+          "caption": "Willem de Zwijgerlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-zwijgerlaan17-front-after.jpg",
+          "alt": "Purple and yellow brick flats over a supermarket with a blue awning and a cafe",
+          "caption": "Willem de Zwijgerlaan — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-zwijgerlaan17-corner-before.jpg",
+          "alt": "The corner of a plain block",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-zwijgerlaan17-corner-after.jpg",
+          "alt": "Yellow brick corner with white corner windows, balconies and a cafe with a glass room",
+          "caption": "The corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Old houses over the shops of the Bilderdijkstraat",
       "text": "The corner of the Bilderdijkstraat and De Clercqstraat has its twelve old houses back, with iron balconies, hoisting gables and one grey front over Albert Heijn, Etos and Decathlon. In 17 buildings across the city, every window of a chain now shows what that chain sells.",
       "where": [

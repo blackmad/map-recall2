@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Willem de Zwijgerlaan 17: café Treffers and the Himalaya supermarket (2026-12-23)
+
+- **One BAG pand, three fronts**: 0363100012104696 (1926): a purple front with a round oriel, the yellow corner house, and 30 m on the Admiraal de
+  Ruijterweg. `willem-de-zwijgerlaan-17-builder.ts`, about 11,000 triangles.
+- **How far a wall stands behind the outline** can be solved from two rows of panoramas at different distances (here 9.4 and 16 m): the same edge
+  measured on both gives the setback and the true height. The purple front is 1.1 m back; 3DBAG draws a slanted line there.
+- `eave-kit.ts`: a deep eave along a line of walls, one closed body.
+- A window that fills nearly all of its wall is not seen as standing in a wall by the openings gate; the corner bay is brick with windows, as built.
+- Inferred: the courtyard, two small top windows behind a tree.
+
 ## Bilderdijkstraat 37: twelve old houses over three chains (2026-12-23)
 
 - **One BAG pand, twelve houses of 1902**: 0363100012236605, corner of De Clercqstraat. `bilderdijkstraat-37-builder.ts` lists each house as data

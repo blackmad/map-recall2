@@ -1069,6 +1069,11 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "willem-de-zwijgerlaan-17": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Willem de Zwijgerlaan 17 (2026-12-23): the supermarket's window and the bar window of cafe Treffers are open and draw as live shops; the awning, the columns, the glass room and the letters are the building's own."
+    },
     "bilderdijkstraat-37": {
       "mode": "open",
       "kind": "mixed-block",

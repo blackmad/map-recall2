@@ -346691,6 +346691,216 @@
         "triangles": 593,
         "cap": 600
       }
+    },
+    "willem-de-zwijgerlaan-17": {
+      "id": "willem-de-zwijgerlaan-17",
+      "name": "Willem de Zwijgerlaan 17",
+      "modelUrl": "./models/willem-de-zwijgerlaan-17.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012104696"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.86311087,
+          52.37113666
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 41,
+        "widthMetres": 20
+      },
+      "surveyed": {
+        "anchor": [
+          4.86311087,
+          52.37113666
+        ],
+        "northOffsetDegrees": -0.403,
+        "source": "Vertex average of the BAG 0363100012104696 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.9 m NAP (scripts/landmarks/willem-de-zwijgerlaan-17-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/willem-de-zwijgerlaan-17-inventory.json. North offset -0.40: RD grid north against true north here."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17,
+      "bagYear": 1926,
+      "materialOverrides": {
+        "brick": "#85775d",
+        "red": "#645150",
+        "gold": "#75685a",
+        "stone": "#e6e5de",
+        "concrete": "#a19b90",
+        "slate": "#2b2e31",
+        "copper": "#24493f",
+        "blue": "#2d4a96",
+        "ochre": "#94805f",
+        "pink": "#8b8f90",
+        "greyBrick": "#4a4e50",
+        "canopyGlass": "#c4cfcf",
+        "frame": "#e6e5de",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "Willem de Zwijgerlaan 17 (1926)",
+        "author": "Map Recall",
+        "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012104696",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): Amsterdam School flats with a round oriel, a yellow corner house and deep white eaves over a supermarket and a cafe; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.86320931,
+              52.37135838
+            ],
+            [
+              4.86304056,
+              52.37135504
+            ],
+            [
+              4.86304354,
+              52.37129755
+            ],
+            [
+              4.86304645,
+              52.37124115
+            ],
+            [
+              4.86304825,
+              52.37124011
+            ],
+            [
+              4.86305401,
+              52.3712368
+            ],
+            [
+              4.86305669,
+              52.37118611
+            ],
+            [
+              4.86306602,
+              52.37118077
+            ],
+            [
+              4.86307161,
+              52.37118086
+            ],
+            [
+              4.86307267,
+              52.37116029
+            ],
+            [
+              4.86307435,
+              52.37112785
+            ],
+            [
+              4.86304708,
+              52.37113309
+            ],
+            [
+              4.86305148,
+              52.37114166
+            ],
+            [
+              4.86302548,
+              52.37114665
+            ],
+            [
+              4.86296737,
+              52.37103328
+            ],
+            [
+              4.86313595,
+              52.3710009
+            ],
+            [
+              4.86313882,
+              52.37100649
+            ],
+            [
+              4.8631608,
+              52.3710135
+            ],
+            [
+              4.86316988,
+              52.37101174
+            ],
+            [
+              4.86317344,
+              52.37101863
+            ],
+            [
+              4.86322262,
+              52.37100906
+            ],
+            [
+              4.86325587,
+              52.37107361
+            ],
+            [
+              4.86320648,
+              52.37108314
+            ],
+            [
+              4.8632098,
+              52.37108964
+            ],
+            [
+              4.86322317,
+              52.37109015
+            ],
+            [
+              4.86320931,
+              52.37135838
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.062016487121582,
+          -0.30000001192092896,
+          -24.64312744140625
+        ],
+        "max": [
+          9.940190315246582,
+          16.920000076293945,
+          16.789182662963867
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.86311087,
+          52.37113666
+        ],
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 89.59699999999998,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 41.43231010437012,
+        "heightMetres": 17.220000088214874,
+        "depthMetres": 20.002206802368164,
+        "depthCoverage": 1.0001103401184082
+      },
+      "triangles": 11321,
+      "bytes": 162084,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "e524f1f4f94d8e12",
+        "buildVersion": 2,
+        "bytes": 63680,
+        "triangles": 3155
+      },
+      "lod2": {
+        "sourceHash": "e524f1f4f94d8e12",
+        "buildVersion": 6,
+        "bytes": 14884,
+        "triangles": 500,
+        "cap": 500
+      }
     }
   }
 }

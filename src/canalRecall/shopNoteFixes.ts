@@ -70,6 +70,9 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
       { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
     ] },
+  { note: 'big-stores-20261223b', place: 'Willem de Zwijgerlaan 17', pand: P('012104696'), why: 'the supermarket under the blue awning and cafe Treffers on the corner of the Admiraal de Ruijterweg are open on the panoramas of 2025-07-31; the points are now the measured windows',
+    row: { template: 'minimarket', word: 'HIMALAYA', at: [4.863003, 52.371027] },
+    layout: [{ template: 'minimarket', word: 'HIMALAYA', s: [4.862971, 52.371033, 4.863035, 52.37102] }, { template: 'brownBar', word: 'TREFFERS', s: [4.863079, 52.371012, 4.863128, 52.371002] }] },
   { note: 'big-stores-20261223a', place: 'Bilderdijkstraat 37', pand: P('012236605'), why: 'Albert Heijn round the corner of De Clercqstraat and Etos at 45-47 are lettered on the panoramas of 2025-07-31; 49 was Casa, closed and to let on those, and is now Decathlon City (its own store page at decathlon.nl, read 2026-12-23), so Casa goes',
     row: { template: 'ah', word: '', at: [4.870643, 52.370832] },
     layout: [{ template: 'ah', word: '', s: [4.870822, 52.370929, 4.870674, 52.370896] }, { template: 'ah', word: '', s: [4.870651, 52.370878, 4.870634, 52.370785] }, { template: 'etos', word: '@etos', s: [4.870612, 52.370601, 4.870609, 52.370516] }, { template: 'clothes', word: '@decathlon', s: [4.870609, 52.370493, 4.87061, 52.370343] }] },

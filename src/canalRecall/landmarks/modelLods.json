@@ -12386,5 +12386,18 @@
    "triangles": 593,
    "cap": 600
   }
+ },
+ "willem-de-zwijgerlaan-17": {
+  "sourceHash": "e524f1f4f94d8e12",
+  "buildVersion": 2,
+  "bytes": 63680,
+  "triangles": 3155,
+  "lod2": {
+   "sourceHash": "e524f1f4f94d8e12",
+   "buildVersion": 6,
+   "bytes": 14884,
+   "triangles": 500,
+   "cap": 500
+  }
  }
 }

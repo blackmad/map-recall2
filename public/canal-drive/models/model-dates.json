@@ -1007,13 +1007,13 @@
       "dateSource": "asset-update"
     },
     "bilderdijkstraat-37.lod1": {
-      "updatedAt": "2026-12-23T00:13:06.952Z",
-      "version": "23e007aff40b3922",
+      "updatedAt": "2026-12-23T00:22:32.620Z",
+      "version": "e2eb87ed9001ce38",
       "dateSource": "asset-update"
     },
     "bilderdijkstraat-37.lod2": {
-      "updatedAt": "2026-12-23T00:13:08.656Z",
-      "version": "03f34052afa31bba",
+      "updatedAt": "2026-12-23T00:22:33.812Z",
+      "version": "bb1a2cfdcfd9b265",
       "dateSource": "asset-update"
     },
     "binnen-bantammerstraat-3-27": {
@@ -13954,6 +13954,21 @@
     "willem-de-zwijgerkerk.lod2": {
       "updatedAt": "2026-11-29T01:23:57.726Z",
       "version": "172d5e5d3a57aa17",
+      "dateSource": "asset-update"
+    },
+    "willem-de-zwijgerlaan-17": {
+      "updatedAt": "2026-12-23T00:47:57.176Z",
+      "version": "e524f1f4f94d8e12",
+      "dateSource": "asset-update"
+    },
+    "willem-de-zwijgerlaan-17.lod1": {
+      "updatedAt": "2026-12-23T00:48:09.728Z",
+      "version": "7a41d71373399a3a",
+      "dateSource": "asset-update"
+    },
+    "willem-de-zwijgerlaan-17.lod2": {
+      "updatedAt": "2026-12-23T00:48:10.304Z",
+      "version": "16bb634664bac3a6",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-350": {
