@@ -1239,6 +1239,17 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   kattenkabinet: {
     brick: {slot: 'brick', measured: '#846b58', why: 'the brown brick of Herengracht 497 (fronts/kk-193, BAG 0363100012168340 facing 193°). White: the cream window surrounds, 95th percentile. 2023-01-11 TMX…002925_pano_0002_000400 piers 388,500-405,640 and 740,500-765,640, spandrel 300,455-700,470 #856a58 / #96755f / #8e6e59 (0.47 / 0.53 / 0.50 of 640,480-740,620); 2024-12-03 b_20241203_0939_Track01_Sphere_00925 pier 766,500-785,640 and spandrel 300,463-520,484 #7a6c58 / #715d4e (0.47 / 0.42 of 640,490-760,640). Leaf-off tree in front; the 2025-06-16 frames are behind leaves. Drawn #b5614d (orange) before.'},
   },
+  'the-movies': {
+    bronze: {slot: 'roofTile', measured: '#a4583a', why: 'the orange pantiles of the four houses, aerial of 2024'},
+    red: {slot: 'accent', measured: '#a62a22', why: 'the red letters of the sign and the red posters, b_20241211_1256_Track12_Sphere_00583'},
+    copper: {slot: 'accent', measured: '#1e2022', why: 'black iron, the frame of the title board and the lobby, same panorama'},
+    green: {slot: 'door', measured: '#1d3329', why: 'the dark green doors and window frames, same panorama'},
+    blue: {slot: 'accent', measured: '#45602f', why: 'the ivy on the hall, b_20241216_0911_Track48_Sphere_00040'},
+    pink: {slot: 'accent', measured: '#5d8ea8', why: 'the blue film posters pasted on no. 163, b_20241211_1256_Track12_Sphere_00583'},
+    gold: {slot: 'accent', measured: '#e2a94c', why: 'the lit strips at the back of the lobby, same panorama'},
+    ochre: {slot: 'brick', measured: '#7a5a47', why: 'the lighter brown brick of no. 163 and the hall, same panorama'},
+    greyBrick: {slot: 'brick', measured: '#574840', why: 'the dark brown brick of the neck gable, same panorama'},
+  },
   'willet-holthuysen': {
     copper: {slot: 'accent', measured: '#22292a', why: 'the black iron of the stoop, balcony and window bars, b_20241203_0939_Track01_Sphere_00050'},
     bronze: {slot: 'accent', measured: '#4f8a76', why: 'the green copper hoods of the two lanterns, same panorama'},

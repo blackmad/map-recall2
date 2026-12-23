@@ -647,15 +647,41 @@
       "lengthMetres": 37.318300814398086,
       "widthMetres": 17.236152679607894
     },
+    "surveyed": {
+      "anchor": [
+        4.88449931907834,
+        52.38388108169651
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG outlines (CC0) in native east/south metres above the back street's pavement; fronts drawn from straightened Gemeente Amsterdam panoramas of December 2024 (CC BY 4.0), roofs and halls after 3DBAG (CC BY 4.0)"
+    },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "The Movies",
       "author": "Map Recall",
       "sourceUrl": "https://themovies.nl/special/the-movies-renoveert-2/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+      "modifications": "Texture-free reconstruction of the four fronts on the Haarlemmerdijk and the two on the back street, measured on Gemeente Amsterdam panoramas (CC BY 4.0), with BAG outlines and roofs simplified after 3DBAG (CC BY 4.0); the courtyard walls are plain"
+    },
+    "heightMetres": 14.9,
+    "materialOverrides": {
+      "brick": "#6b5347",
+      "greyBrick": "#574840",
+      "ochre": "#7a5a47",
+      "stone": "#e0dbc6",
+      "white": "#ebe8dc",
+      "bronze": "#a4583a",
+      "slate": "#5b5955",
+      "red": "#a62a22",
+      "copper": "#1e2022",
+      "green": "#1d3329",
+      "blue": "#45602f",
+      "pink": "#5d8ea8",
+      "gold": "#e2a94c",
+      "dark": "#24282a",
+      "glass": "#3d474e"
     },
     "bagYear": 1956
   },

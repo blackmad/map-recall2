@@ -361,6 +361,7 @@ import {buildOostIndischLandmark} from './oost-indisch-builders';
 import {buildParkPavilionLandmark} from './park-pavilion-builders';
 import {buildCanalStageLandmark} from './canal-stage-buildings';
 import {buildCanalRenaissanceLandmark} from './canal-renaissance-builders';
+import {buildTheMovies} from './the-movies-builder';
 import {buildWilletHolthuysen} from './willet-holthuysen-builder';
 import {buildScheltema} from './scheltema-builder';
 import {buildHuisDePinto} from './huis-de-pinto-builder';
@@ -1111,7 +1112,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
 }
 const manifest=JSON.parse(fs.readFileSync(path.join(out,'signature-landmarks.json'),'utf8'));
 const helpers={add,box,prism,gableRoof,hip,window,clock,sign};
-const venueIds=new Set(['embassy-free-mind','the-movies']);
+const venueIds=new Set(['embassy-free-mind']);
 const theaterIds=new Set(['felix-meritis','de-balie']);
 const houseMuseumIds=new Set(['anne-frank-house','moco-museum','museum-van-loon']);
 const civicIds=new Set(['amstelkerk','he-hua-temple']);
@@ -1389,6 +1390,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='agnietenkapel')buildAgnietenkapel(w,d,helpers);
     else if(id==='scheltema')buildScheltema(helpers);
     else if(['athenaeum','haarlemmermeerstation'].includes(id))buildBookshopsStationLandmark(id,w,d,helpers);
+    else if(id==='the-movies')buildTheMovies(helpers);
     else if(id==='willet-holthuysen')buildWilletHolthuysen(helpers);
     else if(id==='amsterdam-pipe-museum')buildCanalCollectionLandmark(id,w,d,helpers);
     else if(['groote-museum','artis-library'].includes(id))buildArtisHeritageLandmark(id,w,d,helpers);

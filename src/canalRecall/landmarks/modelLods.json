@@ -807,15 +807,16 @@
   }
  },
  "the-movies": {
-  "sourceHash": "f52bd9b6c9b05a2b",
+  "sourceHash": "d09a25cdf70196f9",
   "buildVersion": 2,
-  "bytes": 26004,
-  "triangles": 1028,
+  "bytes": 61128,
+  "triangles": 2407,
   "lod2": {
-   "sourceHash": "f52bd9b6c9b05a2b",
+   "sourceHash": "d09a25cdf70196f9",
    "buildVersion": 6,
-   "bytes": 5420,
-   "triangles": 90
+   "bytes": 11372,
+   "triangles": 276,
+   "cap": 280
   }
  },
  "delamar": {
