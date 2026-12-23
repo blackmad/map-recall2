@@ -945,15 +945,16 @@
   }
  },
  "haarlemmerpoort": {
-  "sourceHash": "a60fc7de798bc3da",
+  "sourceHash": "b1d8eef292614b7c",
   "buildVersion": 2,
-  "bytes": 19060,
-  "triangles": 632,
+  "bytes": 64544,
+  "triangles": 3128,
   "lod2": {
-   "sourceHash": "a60fc7de798bc3da",
+   "sourceHash": "b1d8eef292614b7c",
    "buildVersion": 6,
-   "bytes": 4492,
-   "triangles": 80
+   "bytes": 12452,
+   "triangles": 478,
+   "cap": 480
   }
  },
  "scheepvaarthuis": {

@@ -1630,15 +1630,59 @@
       "lengthMetres": 35.36444542075912,
       "widthMetres": 19.964773212277446
     },
+    "surveyed": {
+      "anchor": [
+        4.883079796368743,
+        52.384966999977514
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG outline (CC0) in native east/south metres above the pavement; four sides drawn from straightened Gemeente Amsterdam panoramas of 2021-2024 (CC BY 4.0), roof heights after 3DBAG (CC BY 4.0)"
+    },
+    "spatialSuppression": false,
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Haarlemmerpoort",
       "author": "Map Recall",
       "sourceUrl": "https://stadsherstel.nl/monumenten/haarlemmerpoort/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+      "modifications": "Texture-free reconstruction measured on Gemeente Amsterdam panoramas (CC BY 4.0) of all four sides, with BAG outline and 3DBAG heights (CC BY 4.0)"
+    },
+    "heightMetres": 14.9,
+    "throughPassages": [
+      {
+        "axisBearing": 133.0,
+        "corridor": [
+          [
+            3.53,
+            12.44
+          ],
+          [
+            13.21,
+            2.06
+          ],
+          [
+            -3.1,
+            -13.15
+          ],
+          [
+            -12.78,
+            -2.76
+          ]
+        ],
+        "evidence": "The open passage between the two pavilions, eight columns inside it: Gemeente Amsterdam panorama b_20241216_0911_Track51_Sphere_00047 (CC BY 4.0) looks right through it to the Westerpark."
+      }
+    ],
+    "materialOverrides": {
+      "ochre": "#d2c5a3",
+      "stone": "#a9a08c",
+      "sandstone": "#857c6a",
+      "green": "#2f2824",
+      "dark": "#2a2622",
+      "slate": "#6b6a66",
+      "gold": "#dcc27a",
+      "glass": "#39424a"
     },
     "bagYear": 1840
   },
