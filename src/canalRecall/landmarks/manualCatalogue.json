@@ -544,9 +544,40 @@
       "sourceUrl": "https://www.melkweg.nl/en/info/about-us/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: the hall with its blind arches, the gable with the neon script and glass foyer, the wing, and the six houses on the Marnixstraat, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
-    "bagYear": 1905
+    "bagYear": 1905,
+    "spatialSuppression": false,
+    "surveyed": {
+      "anchor": [
+        4.88123052,
+        52.36474916
+      ],
+      "northOffsetDegrees": 0,
+      "source": "BAG panden 0363100012168735 and 0363100012169859 (CC0) and 3DBAG LoD2.2 (CC BY 4.0; ground +0.226 m NAP) in native east/south metres from the vertex average of the first ring. Fronts measured on rectified Gemeente Amsterdam panoramas (CC BY 4.0) of 2024-12-03 and 2025-07-14."
+    },
+    "heightMetres": 24.9,
+    "galleryView": {
+      "theta": 0.95,
+      "phi": 1.2
+    },
+    "materialOverrides": {
+      "brick": "#ab7a62",
+      "greyBrick": "#a27c6b",
+      "red": "#96654f",
+      "stone": "#bab9ad",
+      "white": "#eceadf",
+      "concrete": "#9aa0a1",
+      "ochre": "#e8dfb4",
+      "slate": "#6e6458",
+      "blue": "#7f8f9f",
+      "copper": "#dfe2dc",
+      "bronze": "#33383a",
+      "dark": "#2c3235",
+      "gold": "#d2a548",
+      "canopyGlass": "#465a62",
+      "glass": "#6f8f9e"
+    }
   },
   {
     "id": "embassy-free-mind",
@@ -1422,7 +1453,23 @@
       "northOffsetDegrees": 59.387481311342526
     },
     "spatialSuppression": false,
-    "bagYear": 1906
+    "bagYear": 1906,
+    "materialOverrides": {
+      "brick": "#92766d",
+      "concrete": "#d0c9b8",
+      "ochre": "#cdbb95",
+      "stone": "#f2ebda",
+      "red": "#8c4b44",
+      "frame": "#f3efe4",
+      "glass": "#5f8494",
+      "dark": "#33302e",
+      "slate": "#87939a",
+      "copper": "#8a9c9b",
+      "bronze": "#5a656b",
+      "green": "#93ab79",
+      "pink": "#fb86c2",
+      "gold": "#fbf8f0"
+    }
   },
   {
     "id": "museum-van-loon",
@@ -1700,10 +1747,28 @@
       "sourceUrl": "https://www.amrathamsterdam.com/en/information/history/the-scheepvaarthuis",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly architectural reconstruction. Exact OpenStreetMap building polygons retain courtyards and offsets; heights and sculptural details are approximated from building tags and photographs."
+      "modifications": "Original texture-free reconstruction. Outline from OpenStreetMap / BAG, heights from 3DBAG, fronts measured on Gemeente Amsterdam street and canal panoramas (CC BY 4.0); sculpture simplified."
     },
     "spatialSuppression": false,
-    "bagYear": 1916
+    "bagYear": 1916,
+    "materialOverrides": {
+      "brick": "#867769",
+      "greyBrick": "#90826f",
+      "stone": "#a9a99c",
+      "concrete": "#aeb9bd",
+      "slate": "#8a959a",
+      "ochre": "#c08d58",
+      "copper": "#a8703f",
+      "gold": "#d3bb66",
+      "dark": "#454b4e",
+      "white": "#ecebe4",
+      "red": "#9a6b5d",
+      "pink": "#75615a",
+      "bronze": "#c2ae86",
+      "blue": "#3b5fa3",
+      "green": "#3f8f6a",
+      "glass": "#9ab1bd"
+    }
   },
   {
     "id": "rialto",
@@ -2403,6 +2468,24 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 90,
+    "materialOverrides": {
+      "brick": "#a48c78",
+      "white": "#efe9da",
+      "stone": "#e3dcc9",
+      "slate": "#636763",
+      "glass": "#5b7079",
+      "frame": "#4c3a3a",
+      "dark": "#2f2c2c",
+      "red": "#8f7163",
+      "bronze": "#742f30",
+      "blue": "#f4f1e8",
+      "green": "#383736",
+      "copper": "#863a39",
+      "concrete": "#a9a69e",
+      "greyBrick": "#98a1a3",
+      "ochre": "#b9b3a4",
+      "gold": "#c9a552"
+    },
     "attribution": {
       "title": "H'ART Museum — Amstelhof",
       "author": "Map Recall",
@@ -2489,7 +2572,26 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction guided by Office Winhov and museum official imagery; current BAG contours fetched 2026-10-04, no imported meshes/textures."
     },
-    "bagYear": 1932
+    "bagYear": 1932,
+    "materialOverrides": {
+      "brick": "#8f6f62",
+      "red": "#8a6152",
+      "ochre": "#f4eddc",
+      "frame": "#a39a89",
+      "dark": "#666155",
+      "glass": "#5f8290",
+      "canopyGlass": "#b7c8c9",
+      "slate": "#7f8a91",
+      "greyBrick": "#f0eadf",
+      "stone": "#dfd9cc",
+      "concrete": "#b5ab9e",
+      "bronze": "#76675b",
+      "pink": "#8f918d",
+      "blue": "#4279b5",
+      "green": "#58ac8b",
+      "gold": "#ecc63f",
+      "copper": "#8fc455"
+    }
   },
   {
     "id": "hollandsche-schouwburg",
@@ -2612,9 +2714,25 @@
       "sourceUrl": "https://jck.nl/en/press/beeldmateriaal/portuguese-synagogue",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction of the surveyed historic synagogue complex from actual OpenStreetMap polygons and official Jewish Cultural Quarter exterior photographs. Separate historic roof volumes, arched windows, classical stone cornices and entrance details; Esnoga courtyard kept open. Heights and ornament approximate."
+      "modifications": "Original texture-free reconstruction. Outline from OpenStreetMap / BAG, heights from 3DBAG, fronts measured on Gemeente Amsterdam street panoramas (CC BY 4.0); the court side is simplified."
     },
-    "bagYear": 1675
+    "bagYear": 1675,
+    "materialOverrides": {
+      "brick": "#957863",
+      "greyBrick": "#958779",
+      "stone": "#ddd0a9",
+      "ochre": "#d2c7b0",
+      "slate": "#66717b",
+      "concrete": "#6b7680",
+      "copper": "#8d9394",
+      "white": "#ecebe4",
+      "dark": "#454b4e",
+      "red": "#a07060",
+      "pink": "#75564b",
+      "bronze": "#4d4b47",
+      "gold": "#d9b24c",
+      "glass": "#58686e"
+    }
   },
   {
     "id": "homomonument",
@@ -2692,7 +2810,23 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction; no imported meshes or textures. Individual footprints preserve public Artisplein and neighboring Groote Museum."
     },
-    "bagYear": 1838
+    "bagYear": 1838,
+    "materialOverrides": {
+      "brick": "#998d7f",
+      "red": "#897868",
+      "stone": "#ddd4bf",
+      "ochre": "#d0bf94",
+      "pink": "#e6e3d8",
+      "concrete": "#c3c0b4",
+      "greyBrick": "#94968f",
+      "frame": "#6f5040",
+      "dark": "#33383b",
+      "copper": "#505c64",
+      "bronze": "#7b7973",
+      "green": "#c2bca3",
+      "slate": "#575d64",
+      "glass": "#5f7f8f"
+    }
   },
   {
     "id": "artis-entrance",
@@ -2772,7 +2906,27 @@
       "sourceUrl": "https://www.dehortus.nl/en/garden-and-greenhouses/climate-house/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction of three separate surveyed buildings with no garden parcel fill: the 1911 Palm House circular dome/perpendicular wings, 2025 Climate House ETFE canopy and retained external steel cable skeleton, and historic orangery. Actual OpenStreetMap building outlines; official Hortus aerial photography and ZJA 2025 architect plan/section references. Heights and ornamental details approximate."
+      "modifications": "Original texture-free reconstruction of three separate surveyed buildings with no garden parcel fill: the white orangery, the brick and steel Palm House with its round corner, and the Climate House with its folded cushion roof on masts. OpenStreetMap building outlines; fronts and heights read from Gemeente Amsterdam panoramas (CC BY 4.0). Garden sides inferred."
+    },
+    "materialOverrides": {
+      "white": "#faf8f2",
+      "stone": "#e4dcc6",
+      "slate": "#54575d",
+      "greyBrick": "#83867f",
+      "glass": "#5f8790",
+      "frame": "#f3f2ec",
+      "green": "#33433d",
+      "brick": "#a08878",
+      "ochre": "#cfa664",
+      "concrete": "#bccbc8",
+      "copper": "#b7d2cc",
+      "blue": "#c6dfec",
+      "pink": "#b0cfe0",
+      "bronze": "#d9e3df",
+      "dark": "#4a5256",
+      "red": "#aebcc6",
+      "sandstone": "#f7f5ef",
+      "gold": "#485054"
     },
     "bagYear": 1992
   },
@@ -2811,9 +2965,20 @@
       "sourceUrl": "https://www.renevanzuuk.nl/arcam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original simplified curved shell and window reconstruction. Footprint and height sourced; folds, seams and glass-opening contours approximate. No imported mesh or photo texture."
+      "modifications": "Built from measurements in municipal panoramas (contours, mullions, heights in arcam-survey.json). The street level is taken as ground; the quay side is 2.2 m shorter than in reality. No imported mesh or photo texture."
     },
-    "bagYear": 1996
+    "bagYear": 1996,
+    "materialOverrides": {
+      "copper": "#a3a6a3",
+      "bronze": "#8f9391",
+      "slate": "#6d7274",
+      "concrete": "#c3c5c0",
+      "dark": "#4b5255",
+      "red": "#d3d4d0",
+      "pink": "#f1eee4",
+      "stone": "#b9b2a2",
+      "glass": "#648290"
+    }
   },
   {
     "id": "brakke-grond",
@@ -3524,6 +3689,17 @@
       "northOffsetDegrees": 68.9
     },
     "groundAltitudeMetres": 0,
+    "materialOverrides": {
+      "brick": "#877b71",
+      "red": "#968b81",
+      "stone": "#aaa395",
+      "ochre": "#e8e1cb",
+      "frame": "#e9e4d4",
+      "dark": "#2b3234",
+      "glass": "#6f98a6",
+      "slate": "#5d5a5a",
+      "concrete": "#a5a49c"
+    },
     "facingOffsetDegrees": 73.47802998500472,
     "attribution": {
       "title": "Allard Pierson Museum",
@@ -3809,6 +3985,21 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0.3640842642053599,
+    "materialOverrides": {
+      "brick": "#7f6b66",
+      "greyBrick": "#6b5b57",
+      "pink": "#c9b88e",
+      "white": "#f1ecdd",
+      "stone": "#e9e3d2",
+      "concrete": "#aaa59a",
+      "bronze": "#b89c91",
+      "blue": "#a8a298",
+      "gold": "#cbbfae",
+      "slate": "#74777a",
+      "glass": "#6f8f9b",
+      "dark": "#2d3536",
+      "paintBlack": "#3b3936"
+    },
     "attribution": {
       "title": "ARTIS Library — Fauna Building",
       "author": "Map Recall",
@@ -5044,6 +5235,22 @@
       "northOffsetDegrees": 111.19999999999999,
       "source": "Current BAG/OSM exact parent footprint at native surveyed scale 1; original simplified volumes reconciled with 3DBAG LoD2.2 roof sections, heritage description and primary exterior photographs."
     },
+    "materialOverrides": {
+      "brick": "#9d8874",
+      "stone": "#a89e8b",
+      "sandstone": "#c3c4bf",
+      "greyBrick": "#77726b",
+      "slate": "#565c62",
+      "white": "#f3ecd2",
+      "ochre": "#efe5c0",
+      "pink": "#f4f1e6",
+      "glass": "#6b889b",
+      "dark": "#2f3133",
+      "bronze": "#4a4e50",
+      "copper": "#5f7a6c",
+      "red": "#8a3f34",
+      "gold": "#dcae45"
+    },
     "attribution": {
       "title": "Schreierstoren / Weepers Tower",
       "author": "Map Recall",
@@ -5091,7 +5298,22 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly facade, roof and ornament geometry; no imported mesh or image. Exact parent suppression retains neighboring buildings and public open space."
     },
-    "bagYear": 1927
+    "bagYear": 1927,
+    "materialOverrides": {
+      "brick": "#a59a89",
+      "bronze": "#bcb29c",
+      "greyBrick": "#7c7160",
+      "white": "#efece2",
+      "red": "#4b4f55",
+      "ochre": "#efece2",
+      "copper": "#2a57a5",
+      "slate": "#6c6b68",
+      "concrete": "#b3aa98",
+      "stone": "#ccd2d0",
+      "blue": "#2a57a5",
+      "dark": "#33363a",
+      "glass": "#5f7f8f"
+    }
   },
   {
     "id": "eye-filmmuseum",
@@ -5392,9 +5614,26 @@
       "sourceUrl": "https://westerkerk.nl/bezoek-de-westerkerk-amsterdam/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free shared-palette reconstruction from current mapped church/tower polygons and official church/municipal exterior references. Double-cross roof plan, Renaissance arched windows/pilasters, stone clock tiers and blue-gold imperial crown. No imported geometry or reference pixels. Ornamental details approximate; exact source grounds and neighboring buildings retained."
+      "modifications": "Original texture-free reconstruction on the current mapped church, tower and house outlines, with 3DBAG heights. Fronts, gables, doors, tower stages and crown read from Gemeente Amsterdam panoramas (CC BY 4.0). No imported geometry or reference pixels."
     },
-    "bagYear": 1631
+    "bagYear": 1631,
+    "materialOverrides": {
+      "brick": "#8a7264",
+      "ochre": "#968273",
+      "greyBrick": "#7f7c75",
+      "concrete": "#d3d0cb",
+      "stone": "#cfc5b0",
+      "frame": "#efeadd",
+      "slate": "#5e646b",
+      "glass": "#6d8391",
+      "dark": "#2f3437",
+      "green": "#2f3d3a",
+      "gold": "#dca93c",
+      "red": "#b5452f",
+      "blue": "#4d84c4",
+      "copper": "#6f7f6c",
+      "bronze": "#2f2e2c"
+    }
   },
   {
     "id": "sexmuseum-venustempel",
@@ -5470,9 +5709,22 @@
       "sourceUrl": "https://www.luthersamsterdam.nl/orgel",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free architectural reconstruction; no imported mesh or photograph. Exact current parent scope, neighboring narrow houses and mapped courts preserved."
+      "modifications": "Original texture-free reconstruction on the BAG outline with 3DBAG heights. The Spui side, the Singel front with its two gables and the Handboogstraat wing are read from Gemeente Amsterdam panoramas (CC BY 4.0); the wall on the south court is inferred. No imported mesh or photograph."
     },
-    "bagYear": 1633
+    "bagYear": 1633,
+    "materialOverrides": {
+      "brick": "#7d6a5d",
+      "greyBrick": "#7a7268",
+      "stone": "#d8cfbc",
+      "frame": "#faf8f2",
+      "glass": "#627a8c",
+      "slate": "#5e636a",
+      "green": "#29332f",
+      "bronze": "#2f2f2d",
+      "red": "#8c6152",
+      "copper": "#7c4029",
+      "concrete": "#8d8f8c"
+    }
   },
   {
     "id": "kattenkabinet",
@@ -6456,6 +6708,25 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": -90.01749239264024,
+    "materialOverrides": {
+     "brick": "#8e6050",
+     "ochre": "#b89268",
+     "red": "#7d4a3c",
+     "stone": "#8d867b",
+     "concrete": "#a3a8a4",
+     "greyBrick": "#e9e6dc",
+    "white": "#e9e6dc",
+     "frame": "#ece9e0",
+     "dark": "#363e43",
+     "bronze": "#454e54",
+     "glass": "#4a5a62",
+     "slate": "#5f6365",
+     "gold": "#b07256",
+     "copper": "#c8372f",
+     "pink": "#f0d9cd",
+     "blue": "#2c5668",
+     "green": "#4fb0c4"
+    },
     "attribution": {
       "title": "Theater De Krakeling",
       "author": "Map Recall",
@@ -7617,9 +7888,21 @@
       "sourceUrl": "https://betaboulders.nl/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original native texture-free surveyed shared building and photo-guided curtain walls. No imported mesh/photo pixels. Exact BAG parent only; other tenants retained."
+      "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights; fronts read from municipal street panoramas of 2019-2025. No imported mesh or photo pixels."
     },
-    "bagYear": 1964
+    "bagYear": 1964,
+    "materialOverrides": {
+      "stone": "#f8f7f2",
+      "frame": "#eef2f2",
+      "pink": "#b4c6cc",
+      "glass": "#83abbc",
+      "bronze": "#77818a",
+      "copper": "#566069",
+      "concrete": "#b4b3ac",
+      "ochre": "#d5dada",
+      "slate": "#6b6f71",
+      "gold": "#f2c230"
+    }
   },
   {
     "id": "beest-boulders",
@@ -8444,7 +8727,25 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free flat-color connected historic canal houses. Native currentBAG exteriors; original shells constructed from clipped survey roof-plane regions, four preserved sourcecourts, independently authored street elevations/windows/entries/plinths/crowns. Modern2016black entrance; diverse tuit/hals/klok/lijst family mixture; Saxenburg four-bay sandstonefront with attiek; Jansz corner/Reestraat row. Tinycarvedrelief and joinery spacing photo-guided; retiredaddress fuzzyfallbacks rejected. No downloadedmesh or photo pixels."
     },
-    "bagYear": 1625
+    "bagYear": 1625,
+    "materialOverrides": {
+      "brick": "#94775f",
+      "red": "#9a6f58",
+      "greyBrick": "#54555a",
+      "bronze": "#64524f",
+      "pink": "#8d8276",
+      "ochre": "#c4b48f",
+      "concrete": "#ddd1b8",
+      "stone": "#f0ebdd",
+      "frame": "#f2ede0",
+      "dark": "#383b41",
+      "green": "#333d39",
+      "blue": "#93a0ac",
+      "slate": "#666364",
+      "gold": "#b8694a",
+      "copper": "#7d7a76",
+      "glass": "#7c929d"
+    }
   },
   {
     "id": "de-gooyer",
@@ -21224,17 +21525,20 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#94594a",
-      "stone": "#e4dccb",
-      "slate": "#4a4f5a",
-      "glass": "#6b7f8c",
-      "frame": "#f2efe6",
-      "white": "#f4f1e8",
-      "dark": "#2a2c2f",
-      "copper": "#6aa593",
-      "greyBrick": "#8a8478",
-      "sandstone": "#d6cdb8",
-      "red": "#74463c"
+      "brick": "#a4645a",
+      "red": "#9a6955",
+      "stone": "#e2dbcc",
+      "frame": "#f4f1e8",
+      "pink": "#f2eee2",
+      "slate": "#5a616c",
+      "glass": "#6f8ba0",
+      "bronze": "#4a4039",
+      "copper": "#7fbfa6",
+      "ochre": "#d3c4a6",
+      "blue": "#6d4630",
+      "green": "#2f4d3f",
+      "concrete": "#8d9296",
+      "gold": "#d8b45c"
     },
     "attribution": {
       "title": "Hotel de l'Europe",
@@ -27627,14 +27931,24 @@
       "source": "PDOK BAG 0363100012165077 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
     },
     "materialOverrides": {
-      "brick": "#8a7566",
-      "sandstone": "#a89a8c",
-      "greyBrick": "#2c2f31",
-      "glass": "#6f8796",
-      "frame": "#5b3326",
-      "dark": "#1f2123",
-      "ochre": "#7d6a5c",
-      "slate": "#585c5e"
+      "brick": "#7c685c",
+      "stone": "#c2b8a6",
+      "ochre": "#b8ad9b",
+      "concrete": "#94897a",
+      "greyBrick": "#8b8d84",
+      "glass": "#7d99a8",
+      "canopyGlass": "#8fa6ad",
+      "blue": "#5f7f96",
+      "frame": "#95503c",
+      "dark": "#3a3d3e",
+      "copper": "#c9ccbd",
+      "bronze": "#83604a",
+      "green": "#48565a",
+      "pink": "#c4beb0",
+      "red": "#d2473a",
+      "white": "#e9e6dc",
+      "slate": "#8d8d88",
+      "gold": "#a99a8a"
     },
     "preservePositionPrecision": true,
     "attribution": {
@@ -28611,14 +28925,19 @@
       "source": "PDOK BAG 0363100012088027 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
     },
     "materialOverrides": {
-      "red": "#b25a3e",
-      "slate": "#58595b",
-      "concrete": "#8c8b8a",
-      "frame": "#d4d2cb",
-      "glass": "#6f8397",
-      "dark": "#34363a",
-      "white": "#eeeeea",
-      "gold": "#e6b830"
+      "red": "#cd6a43",
+      "brick": "#a07a66",
+      "concrete": "#b3b2ad",
+      "greyBrick": "#76787a",
+      "stone": "#d9d9d3",
+      "slate": "#5d5e60",
+      "frame": "#eceae2",
+      "glass": "#91aebd",
+      "dark": "#3a3f44",
+      "bronze": "#77746c",
+      "blue": "#38699b",
+      "copper": "#a3a8aa",
+      "ochre": "#e09a78"
     },
     "preservePositionPrecision": true,
     "attribution": {
@@ -31622,12 +31941,15 @@
       "source": "PDOK BAG 0363100012245513 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
     },
     "materialOverrides": {
-      "stone": "#d6d1c2",
-      "concrete": "#aeab9f",
-      "glass": "#7f9dab",
-      "frame": "#9a968a",
-      "dark": "#2f3235",
-      "white": "#ecebe5"
+      "stone": "#dedbce",
+      "concrete": "#b3b2ac",
+      "copper": "#969da0",
+      "pink": "#eeeee8",
+      "green": "#8fbcb4",
+      "ochre": "#b59a6c",
+      "frame": "#565e66",
+      "glass": "#7a8ca2",
+      "slate": "#9a9c98"
     },
     "preservePositionPrecision": true,
     "attribution": {
@@ -31636,7 +31958,7 @@
       "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012245513",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; facade rhythm counted by eye from municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with 3DBAG heights (CC BY 4.0); the window pattern of every storey was read bay by bay from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes. Ordinary large building, no POI or route destination."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -33769,19 +34091,24 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#7a6258",
-      "stone": "#f6e2c0",
-      "slate": "#5e6168",
-      "glass": "#2a3036",
-      "frame": "#e6e1d6",
-      "dark": "#2b2724",
-      "concrete": "#b9aba4",
-      "greyBrick": "#7a726c",
-      "pink": "#8d8780",
-      "copper": "#d8d4cc",
-      "blue": "#8e90a8",
-      "bronze": "#a1a7b9",
-      "gold": "#c9a24a"
+      "brick": "#a38f7c",
+      "greyBrick": "#c6b6ad",
+      "red": "#8e7a69",
+      "stone": "#f5e8c8",
+      "canopyGlass": "#dcc39a",
+      "white": "#f1efe6",
+      "concrete": "#aca8a5",
+      "pink": "#a3a19a",
+      "ochre": "#9a9c99",
+      "copper": "#e2ddd0",
+      "blue": "#7482a6",
+      "bronze": "#8f97a3",
+      "slate": "#666b71",
+      "green": "#33433f",
+      "dark": "#34383a",
+      "frame": "#e6e9e4",
+      "gold": "#d0a94f",
+      "glass": "#8ea8a6"
     },
     "attribution": {
       "title": "Mozes en Aäronkerk",
@@ -36054,15 +36381,24 @@
       "source": "PDOK BAG 0363100012185418 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
     },
     "materialOverrides": {
-      "brick": "#9a5a47",
-      "red": "#7f4a3c",
-      "stone": "#3f4246",
-      "concrete": "#b4a999",
-      "white": "#c9c2b6",
-      "slate": "#454848",
-      "dark": "#2c3236",
-      "glass": "#6a7d8a",
-      "frame": "#4a5358"
+      "brick": "#98665a",
+      "red": "#7d4c3f",
+      "greyBrick": "#62686d",
+      "stone": "#e6e3d8",
+      "concrete": "#cfc5b0",
+      "ochre": "#dedacb",
+      "slate": "#7b7d7d",
+      "copper": "#74838c",
+      "bronze": "#4b5459",
+      "pink": "#b89a7a",
+      "gold": "#f4bd22",
+      "blue": "#2f95c9",
+      "green": "#86dcc0",
+      "canopyGlass": "#4d9f97",
+      "white": "#f5f4ef",
+      "frame": "#5c6b76",
+      "dark": "#2b3034",
+      "glass": "#7d97a6"
     },
     "preservePositionPrecision": true,
     "attribution": {
@@ -36071,7 +36407,7 @@
       "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012185418",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; facade rhythm counted by eye from municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
+      "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; fronts measured on rectified municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -37819,14 +38155,22 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#8a5445",
-      "red": "#b3694f",
-      "white": "#e6dfcf",
-      "stone": "#cdbfa0",
-      "green": "#6d8a4f",
-      "bronze": "#3f3a42",
-      "dark": "#262b2f",
-      "concrete": "#a7a49c"
+      "sandstone": "#f6f4ec",
+      "greyBrick": "#8e9aa8",
+      "brick": "#92786a",
+      "bronze": "#987866",
+      "red": "#a66c5a",
+      "stone": "#d3c8b2",
+      "slate": "#66625f",
+      "ochre": "#8c6656",
+      "concrete": "#8f918f",
+      "copper": "#9c6539",
+      "gold": "#3c4147",
+      "dark": "#33383b",
+      "frame": "#fbfaf5",
+      "glass": "#5f7f92",
+      "green": "#7f9a62",
+      "blue": "#2b41c4"
     },
     "attribution": {
       "title": "Begijnhof court houses - original low-poly interpretation",
@@ -37834,7 +38178,7 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_(NL),_Begijnhof_--_2015_--_7220.jpg",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free houses extruded from BAG footprints and 3DBAG heights. Gable types, window rhythm, fences, trees and statue read from CC BY-SA photographs by Dietmar Rabich and Dennis G. Jarvis and Gemeente Amsterdam panoramas (CC BY 4.0); no pixels or third-party meshes imported."
+      "modifications": "Original texture-free houses on their BAG footprints with 3DBAG heights. Street fronts read house by house from Gemeente Amsterdam panoramas (CC BY 4.0); court fronts, which no street photo shows, are plain brick gables (inferred). No pixels or third-party meshes imported."
     },
     "siteModel": true
   },
@@ -46609,15 +46953,20 @@
     "heightMetres": 16.2,
     "bagYear": 1613,
     "materialOverrides": {
-      "brick": "#6e4c40",
-      "stone": "#d9d5ca",
-      "white": "#e8e5dc",
-      "slate": "#55595b",
-      "glass": "#3e494f",
-      "dark": "#2b2b2d",
-      "red": "#6e2e28",
-      "gold": "#a88d4f",
-      "bronze": "#242628"
+      "brick": "#86766a",
+      "stone": "#e9e5da",
+      "white": "#efece4",
+      "slate": "#66707a",
+      "glass": "#46525a",
+      "dark": "#2f3a38",
+      "red": "#8c3034",
+      "gold": "#d8b85e",
+      "bronze": "#2b302f",
+      "greyBrick": "#8b7869",
+      "concrete": "#b1aea5",
+      "copper": "#5d5e62",
+      "ochre": "#a5654a",
+      "pink": "#70757a"
     },
     "attribution": {
       "title": "Academie van Bouwkunst: Oudezijds Huiszittenhuis and Stadsturfpakhuizen (1610)",
@@ -60516,22 +60865,29 @@
         52.36679106
       ],
       "northOffsetDegrees": 0,
-      "source": "Vertex average of the BAG 0363100012242951 outline (RD, 3DBAG LoD0); volumes from the 3DBAG LoD2.2 roof and wall planes of that pand (CC BY 4.0): main roof 21.3 m, corner pieces to 23.8 m, courtyard deck 4.7 / 8.0 m, in native east/south metres (scripts/landmarks/de-makroon-prepare.ts). Storeys, window columns, bands, the slate entrance tower and the canopy measured on rectified Gemeente Amsterdam panorama crops (CC BY 4.0); palette and notes cross-checked with the uninstalled recipe scripts/building-recipes/houses/passeerdersstraat-242951 (scripts/landmarks/de-makroon-inventory.json)."
+      "source": "Vertex average of the BAG 0363100012242951 outline (RD, 3DBAG LoD0); volumes from the 3DBAG LoD2.2 roof and wall planes of that pand (CC BY 4.0): main roof 21.3 m, corner pieces to 23.8 m, courtyard deck 4.7 / 8.0 m, in native east/south metres (scripts/landmarks/de-makroon-prepare.ts). The canal front and the open corner by the bridge follow the LoD2.2 roof edge; storeys, window columns, bands, zinc slices, shops and awnings measured on Gemeente Amsterdam panoramas (CC BY 4.0) rectified on each wall plane (scripts/landmarks/de-makroon-builder.ts)."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "heightMetres": 23.8,
     "bagYear": 2015,
     "materialOverrides": {
-      "red": "#8d4a38",
-      "ochre": "#d2b48a",
-      "concrete": "#7a7c7a",
-      "stone": "#9a9792",
-      "glass": "#4f6570",
-      "frame": "#e8e6df",
-      "dark": "#2e3133",
-      "bronze": "#4a4c4e",
-      "slate": "#8a8782"
+      "brick": "#87705f",
+      "ochre": "#ece3c4",
+      "concrete": "#b3bfc1",
+      "greyBrick": "#667073",
+      "bronze": "#525b5e",
+      "stone": "#93989a",
+      "gold": "#f0d98f",
+      "slate": "#8a8c8a",
+      "frame": "#efede5",
+      "glass": "#7295a2",
+      "dark": "#2e3437",
+      "white": "#f0efea",
+      "red": "#d5d8d5",
+      "pink": "#6d574c",
+      "green": "#5fc0b0",
+      "blue": "#27303f"
     },
     "attribution": {
       "title": "De Makroon, Nieuwe Passeerdersstraat / Marnixstraat (2015-16, Architekten Cie. with Pi de Bruijn)",
@@ -60539,7 +60895,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Nieuwe_Passeerdersstraat",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) and 3DBAG LoD2.2 volumes (CC BY 4.0): the U-shaped red-brown brick block with its yellow-brick top storeys, stone bands, French windows with balconettes, top-floor balcony boxes, shopfronts on Nieuwe Passeerdersstraat and Marnixstraat, and the slate-clad entrance tower with its canopy lettered 'de MAKROON'; read for proportion only from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) and 3DBAG LoD2.2 volumes (CC BY 4.0): the U-shaped brown brick block with its pale yellow brick piers and corner pieces, set-back top storey, French windows with bowed railings and yellow awnings, shops, and the two zinc-clad slices, the entrance one with its canopy lettered 'de MAKROON'; read for proportion only from Gemeente Amsterdam panoramas (CC BY 4.0)."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -71504,14 +71860,15 @@
     "heightMetres": 26.8,
     "bagYear": 1981,
     "materialOverrides": {
-      "brick": "#574c48",
-      "white": "#e6eaea",
-      "slate": "#56585b",
-      "concrete": "#92908a",
-      "copper": "#6f8c86",
-      "glass": "#7d8a8e",
-      "dark": "#2a2c2b",
-      "frame": "#e6eaea"
+      "brick": "#75675f",
+      "copper": "#7fa595",
+      "concrete": "#b3b1a9",
+      "stone": "#dedbd1",
+      "bronze": "#5b595c",
+      "frame": "#ebe8de",
+      "dark": "#3a3d3d",
+      "glass": "#7d929b",
+      "slate": "#77777a"
     },
     "attribution": {
       "title": "Het Noortse Bosch, Vijzelgracht 46-58, Amsterdam (Cornelis Wegener Sleeswijk, 1981)",
@@ -75792,19 +76149,19 @@
     },
     "bagYear": 1898,
     "materialOverrides": {
-      "brick": "#7a4a3e",
-      "red": "#8e4636",
-      "stone": "#a8a294",
+      "brick": "#927363",
+      "red": "#ab6b53",
+      "stone": "#bab6aa",
       "white": "#ece9e0",
       "frame": "#e6e2d6",
-      "glass": "#4f6670",
-      "dark": "#2b2a29",
-      "slate": "#50555c",
-      "green": "#2f3d36",
-      "canopyGlass": "#9aa39d",
-      "bronze": "#5a4130",
+      "glass": "#6f8b99",
+      "dark": "#383634",
+      "slate": "#666c74",
+      "green": "#40554c",
+      "canopyGlass": "#b5cbc4",
+      "bronze": "#7a5a44",
       "gold": "#c9a24a",
-      "concrete": "#6f6e69"
+      "concrete": "#8c9391"
     },
     "attribution": {
       "title": "Winkelgalerij, Raadhuisstraat 23-55 / Herengracht 194 / Keizersgracht 197-201, Amsterdam (A.L. van Gendt for the Levensverzekering-Maatschappij \"Utrecht\", 1896-1898; Rijksmonument 46505)",
@@ -81789,21 +82146,28 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 42.6,
+    "heightMetres": 41.8,
     "galleryView": {
       "theta": 0.35,
       "phi": 1.1
     },
     "bagYear": 1916,
     "materialOverrides": {
-      "brick": "#6b4a43",
-      "stone": "#cbbfa6",
-      "white": "#e6e0d2",
-      "slate": "#45484d",
-      "glass": "#3a4547",
-      "frame": "#2f3433",
-      "dark": "#2c2b2a",
-      "gold": "#b8994a"
+      "brick": "#8f7a73",
+      "stone": "#d6cdb9",
+      "white": "#e9e4d6",
+      "slate": "#565c66",
+      "glass": "#526874",
+      "frame": "#5c4a3f",
+      "dark": "#34322f",
+      "gold": "#c9a552",
+      "ochre": "#cdbd98",
+      "copper": "#7c6560",
+      "concrete": "#847a70",
+      "bronze": "#77736d",
+      "greyBrick": "#3a3733",
+      "pink": "#7d8187",
+      "green": "#2d7a5c"
     },
     "attribution": {
       "title": "Koninklijke Industrieele Groote Club, Dam 27, Amsterdam: the club building of 1913-1916 with its tower and gable on the Dam",
@@ -86036,28 +86400,32 @@
         52.36800721
       ],
       "northOffsetDegrees": 0,
-      "source": "Vertex average of the BAG 0363100012180413 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/de-jaren-footprints.json, written by bag-shell-prepare.ts). The massing is the 3DBAG LoD2.2 shell (CC BY 4.0); the street front, the conservatory and the banded bay are drawn from rectified Gemeente Amsterdam panoramas (CC BY 4.0: TMX7316010203-002356_pano_0005_000346, TMX7316010203-001975_pano_0000_001174, TMX7316010203-001975_pano_0000_001280). Per wall in scripts/landmarks/de-jaren-inventory.json."
+      "source": "Vertex average of the BAG 0363100012180413 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the 3DBAG ground (scripts/landmarks/de-jaren-footprints.json). Heights from 3DBAG LoD2.2 (CC BY 4.0). Fronts measured on rectified Gemeente Amsterdam panoramas (CC BY 4.0) of 2021-01-22, 2022-04-26 and 2025-01-08."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 16.5,
+    "heightMetres": 20.5,
     "galleryView": {
       "theta": 0.6,
       "phi": 1.2
     },
     "materialOverrides": {
-      "brick": "#5f423c",
-      "stone": "#857669",
-      "greyBrick": "#4a3632",
-      "white": "#5c4239",
-      "glass": "#3a3e42",
-      "gold": "#c9b26a",
-      "blue": "#34466a",
-      "bronze": "#2f3234",
-      "concrete": "#e4e0d6",
-      "dark": "#2b2b2b",
-      "ochre": "#8a5c4a",
-      "copper": "#8e4a36"
+      "brick": "#8c7164",
+      "greyBrick": "#a0846f",
+      "red": "#865e50",
+      "stone": "#ab9a8c",
+      "ochre": "#ece7da",
+      "white": "#efece2",
+      "concrete": "#a3a6a3",
+      "copper": "#cdd2ce",
+      "slate": "#92533f",
+      "bronze": "#34433f",
+      "dark": "#2f3436",
+      "blue": "#8eaaa8",
+      "gold": "#dfbd63",
+      "green": "#5a7a70",
+      "pink": "#33436a",
+      "glass": "#6f8f9e"
     },
     "attribution": {
       "title": "Grand Cafe De Jaren, Nieuwe Doelenstraat 20-22: former bank building on the Amstel, cafe since 1990",
@@ -86065,7 +86433,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/De_Jaren",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with the 3DBAG LoD2.2 shell (CC BY 4.0): the entrance bay with its arched doorway, O&B mosaic panel and gable, window columns, arched ground-floor windows, parapet, blade sign, the glass conservatory with its terrace balustrade and the banded Amstel bay. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "modifications": "Original texture-free geometry on the BAG outline (CC0) and 3DBAG heights (CC BY 4.0): the street front with its porch, O&B mosaic, window groups, parapet and hanging sign; on the Amstel the narrow house, glass cafe hall with roof terrace, round glass stair, back front and white gable. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -86177,17 +86545,19 @@
     },
     "bagYear": 1912,
     "materialOverrides": {
-      "sandstone": "#c9bfa9",
-      "stone": "#b8ad97",
-      "slate": "#5a5f66",
-      "white": "#ece9e0",
-      "frame": "#4a2a20",
-      "glass": "#363b40",
-      "dark": "#2e2a28",
-      "bronze": "#2c2e2e",
-      "brick": "#5e4a42",
-      "greyBrick": "#34353a",
-      "pink": "#e4e0d4"
+      "sandstone": "#bfb7a7",
+      "stone": "#a09d95",
+      "slate": "#6a7078",
+      "white": "#f1eee6",
+      "frame": "#7d4735",
+      "glass": "#6b889b",
+      "dark": "#33302f",
+      "bronze": "#4a4f4e",
+      "brick": "#7a6053",
+      "greyBrick": "#7f878c",
+      "pink": "#e9e5da",
+      "ochre": "#d2a45c",
+      "red": "#a8583c"
     },
     "attribution": {
       "title": "Former Nederlandsch-Indische Handelsbank, Singel 250 (Van Rossem & Vuyk 1910-1912, extended by A.D.N. van Gendt 1925)",
@@ -94734,23 +95104,29 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 19.6,
+    "heightMetres": 18,
     "galleryView": {
       "theta": 0.55,
       "phi": 1.05
     },
     "bagYear": 1983,
     "materialOverrides": {
-      "concrete": "#cbc7bd",
-      "blue": "#b3bccd",
-      "green": "#9bb394",
-      "frame": "#e4e3dd",
-      "glass": "#8a96a1",
-      "slate": "#56585b",
-      "greyBrick": "#9d988e",
-      "red": "#b3362e",
-      "stone": "#e3e2dc",
-      "bronze": "#3c4145"
+      "concrete": "#cdc6b8",
+      "pink": "#e9f3f1",
+      "blue": "#9fcbe0",
+      "green": "#abd4b0",
+      "glass": "#7b929e",
+      "slate": "#77787a",
+      "greyBrick": "#c6c2b8",
+      "brick": "#dcd5c4",
+      "red": "#d2443a",
+      "stone": "#f3f2ec",
+      "bronze": "#5a98c6",
+      "copper": "#7fadc8",
+      "ochre": "#fbf2d6",
+      "dark": "#aab6c0",
+      "gold": "#34488c",
+      "white": "#c3cfd2"
     },
     "attribution": {
       "title": "Het Pentagon, Sint Antoniesbreestraat / Zwanenburgwal, Amsterdam (Theo Bosch, 1983)",
@@ -94758,7 +95134,7 @@
       "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/b_20250108_1349_Track02_Sphere_00036/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of BAG panden 0363100012171628 and 0363100012178153 (CC0): the exposed concrete frame with white-framed glazing and pale spandrel panels on every exposed wall, the Sint Antoniesbreestraat shop arcade with its raking white struts, clerestories, red shop frames and round columns, the curved and half-round balconies on round columns, read from Gemeente Amsterdam panoramas (CC BY 4.0) and the municipal monument register text. No pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outlines of panden 0363100012171628 and 0363100012178153 (CC0) as in 3DBAG LoD2.2 (CC BY 4.0): a slim concrete frame with a round column at the middle of every outer panel, white-framed glazing over pale mint, blue and green panels, recessed and stepped-out bays, rounded balconies with blue railings on every floor, two open passages to the courtyard, and the Sint Antoniesbreestraat arcade with its zigzag hanging glass screen, red, white and dark shopfronts and two shop signs, read from Gemeente Amsterdam panoramas (CC BY 4.0) and the municipal monument register text. No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "MultiPolygon",
@@ -96787,14 +97163,14 @@
     },
     "bagYear": 1932,
     "materialOverrides": {
-      "brick": "#74604c",
-      "slate": "#525457",
+      "brick": "#85766b",
+      "slate": "#62646a",
       "dark": "#353536",
-      "frame": "#e8e6de",
-      "glass": "#56636e",
-      "concrete": "#d6d2c6",
+      "frame": "#f4f2ea",
+      "glass": "#8299a8",
+      "concrete": "#f0ede4",
       "stone": "#cbc2ab",
-      "greyBrick": "#75716a"
+      "greyBrick": "#857f77"
     },
     "attribution": {
       "title": "Nieuwe Achtergracht 129 / Nieuwe Prinsengracht 130, Amsterdam (1930-1932)",
@@ -97580,20 +97956,23 @@
     },
     "bagYear": 1998,
     "materialOverrides": {
-      "brick": "#5e4039",
-      "red": "#6e4038",
-      "greyBrick": "#4a494c",
-      "sandstone": "#68615d",
-      "stone": "#e2e0da",
-      "ochre": "#56463f",
-      "concrete": "#b4b0a8",
-      "dark": "#34363a",
-      "frame": "#e6e4de",
-      "glass": "#47525a",
-      "copper": "#a4a5a1",
-      "bronze": "#8e8f8b",
-      "blue": "#46545c",
-      "slate": "#4a4a48"
+      "brick": "#80593f",
+      "red": "#a67b5c",
+      "greyBrick": "#656268",
+      "green": "#a0958c",
+      "ochre": "#6f625d",
+      "stone": "#f1efea",
+      "pink": "#c99f95",
+      "concrete": "#c3c3bd",
+      "copper": "#a5bfbe",
+      "bronze": "#8a9092",
+      "blue": "#3b5166",
+      "gold": "#d8a456",
+      "slate": "#2c3034",
+      "paintBlack": "#b53a34",
+      "dark": "#3a4147",
+      "frame": "#f0efe9",
+      "glass": "#728b98"
     },
     "attribution": {
       "title": "Valkenburgerstraat 69-165, Amsterdam (housing block, 1998)",
@@ -97601,7 +97980,7 @@
       "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002031_pano_0002_000075/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012185504 (CC0): the row of brick and render fronts with their windows, ribbons, glass-block panels, glazed bay stack, balconies, loggias, shopfronts and maisonette doors, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "modifications": "Original texture-free geometry on the BAG outline (CC0) and 3DBAG heights (CC BY 4.0) of pand 0363100012185504; fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2018-2025. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -102131,20 +102510,23 @@
     },
     "bagYear": 1998,
     "materialOverrides": {
-      "brick": "#6a4238",
-      "pink": "#8e6c64",
-      "concrete": "#a6a6a2",
-      "stone": "#e2e2dc",
-      "red": "#8a6658",
-      "greyBrick": "#7a746e",
-      "ochre": "#573c35",
-      "blue": "#4e4d4b",
-      "sandstone": "#9a9893",
-      "dark": "#34363a",
-      "frame": "#e6e4de",
-      "glass": "#47525a",
-      "bronze": "#8e8f8b",
-      "slate": "#4a4a48"
+      "brick": "#8d6a5e",
+      "pink": "#d3b8a9",
+      "concrete": "#bfc3c2",
+      "stone": "#eeece4",
+      "red": "#b78a74",
+      "greyBrick": "#98938d",
+      "ochre": "#8f6355",
+      "blue": "#5b595c",
+      "gold": "#e2dac8",
+      "sandstone": "#b4b6b3",
+      "dark": "#3f4446",
+      "frame": "#ecebe4",
+      "glass": "#7ea2ac",
+      "bronze": "#98a5aa",
+      "slate": "#6d6e6c",
+      "green": "#a9cbc6",
+      "copper": "#27467e"
     },
     "attribution": {
       "title": "Rapenburgerstraat 220-326, Amsterdam (housing block, 1998)",
@@ -110422,16 +110804,21 @@
     },
     "bagYear": 1995,
     "materialOverrides": {
-      "brick": "#958568",
-      "greyBrick": "#7a6656",
-      "frame": "#2f3a44",
-      "concrete": "#8c9294",
-      "red": "#b3141c",
-      "stone": "#c9c4b8",
-      "glass": "#47525a",
-      "blue": "#7f8a90",
-      "slate": "#4a4a48",
-      "sandstone": "#b7b2a7"
+      "brick": "#bba98f",
+      "greyBrick": "#c6bca6",
+      "green": "#2a3c54",
+      "frame": "#2a3c54",
+      "concrete": "#bccad4",
+      "red": "#de3b2e",
+      "stone": "#d9d4c6",
+      "glass": "#5a7082",
+      "blue": "#a7bac4",
+      "slate": "#74767a",
+      "gold": "#c2c4c1",
+      "ochre": "#e6e0d3",
+      "pink": "#727b84",
+      "copper": "#a3b3b8",
+      "bronze": "#b08a55"
     },
     "attribution": {
       "title": "Tweede Hugo de Grootstraat 43, Amsterdam (supermarket and housing, 1995)",
@@ -116725,9 +117112,9 @@
     },
     "bagYear": 1908,
     "materialOverrides": {
-      "brick": "#8f6f58",
+      "brick": "#8c7264",
       "stone": "#cdb88e",
-      "greyBrick": "#7a7468",
+      "greyBrick": "#8b8279",
       "frame": "#ece9e0",
       "glass": "#343e47",
       "dark": "#2b2b2d",
@@ -116738,7 +117125,9 @@
       "green": "#3aa3a8",
       "gold": "#e0c35a",
       "ochre": "#c9a24a",
-      "concrete": "#d9d6cc"
+      "concrete": "#e4e1d8",
+    "red": "#2d2f31",
+    "pink": "#383f82"
     },
     "attribution": {
       "title": "Vondelstraat 39-41, Amsterdam: Freemasons' lodge building with the round star window between two towers",
@@ -118510,16 +118899,19 @@
     },
     "bagYear": 2022,
     "materialOverrides": {
-      "greyBrick": "#9c9488",
-      "brick": "#ddd6c9",
-      "red": "#4e4844",
-      "stone": "#efede6",
-      "dark": "#2f3336",
-      "glass": "#4f5a60",
-      "bronze": "#2b2d2f",
-      "concrete": "#6e6b66",
-      "slate": "#8a8f91",
-      "frame": "#2f3336"
+      "brick": "#96887b",
+      "red": "#8a6f63",
+      "stone": "#efeadd",
+      "bronze": "#5f5650",
+      "copper": "#4b4a4b",
+      "glass": "#6f8b99",
+      "concrete": "#ddd6c9",
+      "ochre": "#b7aa94",
+      "blue": "#80868a",
+      "pink": "#c3d6d8",
+      "green": "#a3a19b",
+      "gold": "#a89f94",
+      "slate": "#5f666d"
     },
     "attribution": {
       "title": "De Nieuwe Sint Jacob, Plantage Middenlaan 50-54, Amsterdam (Pi de Bruijn, 2022)",
@@ -121558,23 +121950,33 @@
         52.39102771
       ],
       "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012243823 (3DBAG CC BY 4.0, BAG CC0: Volewijkshof 1-45) in native east/south metres (scripts/landmarks/volewijkshof-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified by landmark-brief.ts: recording_2025-06-30_10-32-24_00471 and _00388, recording_2025-06-30_07-34-08_00596 and _00607, recording_2025-10-01_11-02-55_00245, recording_2025-06-30_11-38-09_01500, _01822 and _01828 (2025), recording_2024-10-21_11-57-59_01423 and _01375 (2024); the tower above the 3DBAG roof read off the w05-298 panorama thumbnail. Window system in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json."
+      "source": "Plan and heights: BAG pand 0363100012243823 (CC0) and 3DBAG LoD2.2 (CC BY 4.0). Fronts: Gemeente Amsterdam panoramas (CC BY 4.0) of 2025-06-30, 2025-10-01, 2021-12-24 and 2019-12-12, listed in scripts/landmarks/volewijkshof-builder.ts; per wall in scripts/landmarks/volewijkshof-inventory.json."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 21,
+    "heightMetres": 18.8,
     "galleryView": {
       "theta": 0.9,
       "phi": 1.1
     },
     "bagYear": 2016,
     "materialOverrides": {
-      "brick": "#6a4f49",
-      "glass": "#3d5463",
-      "frame": "#2e3133",
+      "brick": "#6e564c",
+      "glass": "#4f7288",
+      "canopyGlass": "#a9c0c9",
+      "frame": "#363d41",
+      "bronze": "#3b4245",
       "dark": "#26282a",
-      "concrete": "#8e908c",
-      "slate": "#5d5f5c"
+      "slate": "#33383b",
+      "concrete": "#9b9d98",
+      "stone": "#cbcac3",
+      "copper": "#b5b2aa",
+      "ochre": "#b98a58",
+      "gold": "#dfb377",
+      "red": "#d63a2f",
+      "blue": "#3d8fbe",
+      "green": "#6b9152",
+      "pink": "#f2efe8"
     },
     "attribution": {
       "title": "Volewijkshof 1-45, Amsterdam-Noord (2016): shops and housing with its brick tower",
@@ -121582,7 +121984,7 @@
       "sourceUrl": "https://bag.basisregistraties.overheid.nl/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): dark red-brown brick, the glazed shop plinth and the all-glass shop front, tall punched windows, recessed loggias and wide windows set into the walls with reveals, and the flared brick tower with its sloping top and oval holes. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      "modifications": "Original flat-colour geometry on the BAG outline (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): warm red-brown brick, tall dark-framed windows, recessed loggias, a glazed shop floor, the open passage with stairs and escalators under a timber ceiling, and the leaning brick tower with its oval holes. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -123425,7 +123827,7 @@
         52.36404709
       ],
       "northOffsetDegrees": 0,
-      "source": "3DBAG LoD2.2 shell of BAG pand 0363100012169731 (3DBAG CC BY 4.0, BAG CC0: Weesperstraat 284-386) in native east/south metres (scripts/landmarks/weesperstraat-284-footprints.json, bag-shell-prepare.ts); facades from Gemeente Amsterdam panoramas (CC BY 4.0) rectified at 20 px/m: recording_2025-06-19_03-28-47_03591 and b_20241218_1119_Track06_Sphere_00087 (the Weesperstraat front), recording_2025-06-19_04-38-42_00455 (south), recording_2025-06-19_03-28-47_02546 (the north wing); window systems in scripts/landmarks/weesperstraat-284-builder.ts. Per wall in scripts/landmarks/weesperstraat-284-inventory.json."
+      "source": "BAG pand 0363100012169731 outline (CC0) and 3DBAG LoD2.2 heights (CC BY 4.0) in native east/south metres (scripts/landmarks/weesperstraat-284-footprints.json); fronts read from Gemeente Amsterdam panoramas (CC BY 4.0), named in scripts/landmarks/weesperstraat-284-builder.ts."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -123436,11 +123838,22 @@
     },
     "bagYear": 1992,
     "materialOverrides": {
-      "stone": "#dde1e3",
-      "brick": "#8a5a48",
+      "stone": "#dde0dc",
+      "concrete": "#e6e6df",
+      "ochre": "#99929c",
+      "brick": "#925c50",
+      "greyBrick": "#57504f",
+      "bronze": "#c6d3d3",
+      "copper": "#8b9498",
+      "pink": "#f4f3ec",
+      "white": "#eceae2",
+      "frame": "#3d4448",
+      "glass": "#7d9bac",
       "slate": "#8e908c",
-      "glass": "#3d5463",
-      "frame": "#3b3f42"
+      "red": "#d4475a",
+      "blue": "#3a9bd2",
+      "gold": "#edc23c",
+      "green": "#2f6a4c"
     },
     "attribution": {
       "title": "Weesperstraat 284-386, Amsterdam (1992): the precast housing slab on the Weesperstraat",
@@ -123448,7 +123861,7 @@
       "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012169731",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of the BAG outline (CC0): the 35 m pale precast slab with its grid of wide windows, the louvred stair slot, the column row in front of the recessed ground floor, and the red-brown brick north wing. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      "modifications": "Original texture-free flat-colour geometry on the BAG outline (CC0) with 3DBAG heights (CC BY 4.0): the 35 m concrete flat with its grid of eight bays, coloured side panels, the porch on tapered columns, the balcony stacks and pale screen of the north side, and the wing with its white-framed concrete head and red-brown brick front. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "Polygon",
@@ -130828,14 +131241,17 @@
     },
     "bagYear": 1926,
     "materialOverrides": {
-      "brick": "#8a5a48",
-      "greyBrick": "#4a403c",
-      "stone": "#e6e3da",
-      "frame": "#ebe9e2",
-      "slate": "#6f7376",
-      "dark": "#222527",
-      "glass": "#3e474c",
-      "red": "#6e4a3e"
+      "brick": "#a86c55",
+      "bronze": "#8c7867",
+      "greyBrick": "#5d5a5e",
+      "stone": "#efe9da",
+      "ochre": "#a3a595",
+      "frame": "#f3f0e6",
+      "slate": "#5c6058",
+      "pink": "#808384",
+      "dark": "#20262b",
+      "copper": "#20262b",
+      "glass": "#728998"
     },
     "attribution": {
       "title": "Harmoniehof, the 'red block' between the court, the Joh. M. Coenenstraat and the Gerard Terborgstraat, Amsterdam (B. van den Nieuwen Amstel jr., 1925-26)",
@@ -130843,7 +131259,7 @@
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/527816",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of orange-red brick under flat roofs, wide four-light windows set into the brick, dark-framed basement windows, the canted dark-brick stair towers with stacked oriel lights, a white soffit and a glazed lantern above the roof. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      "modifications": "Original texture-free geometry on the BAG outlines (CC0) and 3DBAG heights (CC BY 4.0); fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2024 and 2025. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "MultiPolygon",
@@ -131519,13 +131935,18 @@
     },
     "bagYear": 1924,
     "materialOverrides": {
-      "brick": "#8e877a",
-      "greyBrick": "#6a625c",
-      "stone": "#e6e3da",
-      "frame": "#ebe9e2",
-      "slate": "#6f7376",
-      "dark": "#222527",
-      "glass": "#3e474c"
+      "brick": "#b3a485",
+      "bronze": "#918475",
+      "red": "#765e57",
+      "greyBrick": "#7c665f",
+      "stone": "#f1ecd8",
+      "frame": "#f5f3ea",
+      "ochre": "#ece6bf",
+      "copper": "#b8692f",
+      "blue": "#2f86aa",
+      "glass": "#7390a0",
+      "slate": "#7e8589",
+      "pink": "#77797a"
     },
     "attribution": {
       "title": "Housing block on the Joh. M. Coenenstraat and the Harmoniehof, Amsterdam (J.F. Staal jr., 1922-24)",
@@ -131533,7 +131954,7 @@
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/505677",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shells (CC BY 4.0) of the BAG outlines (CC0): four storeys of light-brown brick over a dark brick base to the ground-window sills, the modular grid of small two-light windows set into the brick, a white canopy over the tower door, round stair towers corbelled out over the entrances and rising above the roof with a slit of glass and a white base ring, the cementijzer block stair light on the court side. Read from Gemeente Amsterdam panoramas (CC BY 4.0) for proportion and tone only. No photo pixels or imported meshes."
+      "modifications": "Original texture-free geometry on the BAG outlines (CC0) and 3DBAG heights (CC BY 4.0); fronts read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2025. No photo pixels or imported meshes."
     },
     "buildingFootprint": {
       "type": "MultiPolygon",
@@ -153365,19 +153786,19 @@
     },
     "bagYear": 1925,
     "materialOverrides": {
-      "brick": "#776a64",
-      "greyBrick": "#2e2a29",
-      "pink": "#5a4f55",
-      "ochre": "#b39a62",
-      "stone": "#e9e6dc",
-      "frame": "#ecebe4",
-      "bronze": "#6a2b23",
-      "gold": "#8c3a2c",
-      "red": "#9c4e3a",
-      "slate": "#5f6062",
-      "concrete": "#8b8780",
-      "dark": "#1f2324",
-      "glass": "#3e474c"
+      "brick": "#836d5f",
+      "greyBrick": "#3b3b41",
+      "pink": "#564c54",
+      "ochre": "#c0a36c",
+      "stone": "#f1eee4",
+      "frame": "#f4f2ea",
+      "bronze": "#9a2325",
+      "gold": "#a03c30",
+      "red": "#b75c40",
+      "slate": "#6b6c6e",
+      "concrete": "#96938c",
+      "dark": "#2b2f31",
+      "glass": "#7f95a3"
     },
     "attribution": {
       "title": "H.A.G.A. complex, Olympiaweg and Sportstraat east (J. Gratama), Amsterdam (1925)",
@@ -217671,11 +218092,21 @@
     },
     "bagYear": 1597,
     "materialOverrides": {
-      "brick": "#664d44",
-      "red": "#7d4c3e",
-      "greyBrick": "#2e2c2a",
-      "stone": "#e8e5dc",
-      "concrete": "#8a8d8f"
+      "brick": "#8a766a",
+      "red": "#987262",
+      "greyBrick": "#4a4341",
+      "ochre": "#b3805f",
+      "stone": "#ece7da",
+      "concrete": "#a3a6a5",
+      "frame": "#f1ecdf",
+      "dark": "#3a3f42",
+      "bronze": "#3d4a45",
+      "slate": "#696668",
+      "sandstone": "#85837f",
+      "glass": "#8197a1",
+      "blue": "#566673",
+      "green": "#6f7f70",
+      "gold": "#d8b35c"
     },
     "attribution": "BAG (CC0) & 3DBAG (CC BY 4.0) & Gemeente Amsterdam panoramas (CC BY 4.0)",
     "buildingFootprint": {
@@ -254532,16 +254963,17 @@
     },
     "bagYear": 1930,
     "materialOverrides": {
-      "brick": "#6c4436",
+      "brick": "#806252",
+      "red": "#94604a",
+      "greyBrick": "#5e443b",
       "ochre": "#c8bfae",
       "stone": "#a7a59d",
-      "frame": "#e8e8e2",
+      "frame": "#f0f0ea",
       "concrete": "#e4e2da",
-      "slate": "#45413f",
-      "glass": "#3b4448",
+      "slate": "#4d4a48",
+      "glass": "#4b565c",
       "bronze": "#6e2e26",
-      "dark": "#1e1d1c",
-      "greyBrick": "#4f3a33"
+      "dark": "#2a2928"
     },
     "attribution": {
       "title": "Surinamestraat housing (J.R. Roodenburgh, 1927 per the ordekaart; BAG 1930 and 1956): Surinameplein 2, Surinamestraat 2-40 (even), Baarsjesweg 310-314 (5 BAG panden)",
@@ -255353,21 +255785,22 @@
     },
     "bagYear": 1754,
     "materialOverrides": {
-      "brick": "#684d3c",
-      "stone": "#b9ad94",
-      "ochre": "#c4bdad",
-      "greyBrick": "#3d3129",
-      "concrete": "#8c857a",
-      "frame": "#efeee8",
-      "dark": "#24272b",
-      "bronze": "#2b2b2b",
-      "green": "#5f7058",
-      "gold": "#c9a65a",
-      "pink": "#5e4b43",
-      "slate": "#47494c",
-      "red": "#6b3a2e",
-      "copper": "#d9d7cf",
-      "white": "#e8e6de"
+      "brick": "#94705c",
+      "stone": "#d6ccb3",
+      "ochre": "#f1ebdb",
+      "copper": "#f6f4ee",
+      "greyBrick": "#8a7565",
+      "concrete": "#aca69b",
+      "frame": "#f4eedb",
+      "dark": "#2b2e33",
+      "bronze": "#2f3435",
+      "green": "#7f9c86",
+      "gold": "#d8b04e",
+      "pink": "#6b5348",
+      "slate": "#5a5d60",
+      "red": "#a0593a",
+      "blue": "#87929a",
+      "white": "#f0ede4"
     },
     "attribution": {
       "title": "Raadhuisstraat 38-50: 't Binnenhuis (Kropholler & Staal 1907, Rijksmonument 518375), Caron's no. 44, Duncker's no. 42, Ouendag's 38-40 (gemeentelijke monumenten 203044-203046)",
@@ -265414,7 +265847,7 @@
         52.36933338
       ],
       "northOffsetDegrees": 0,
-      "source": "BAG pand 0363100012169404 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden"
+      "source": "BAG pand 0363100012169404 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden; 330 (0363100012253892) from its BAG outline"
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
@@ -265425,16 +265858,22 @@
     },
     "bagYear": 1700,
     "materialOverrides": {
-      "greyBrick": "#5a4034",
-      "brick": "#55392f",
-      "red": "#7a4636",
-      "stone": "#e8e6df",
-      "sandstone": "#e2ddd0",
-      "concrete": "#7e7b75",
-      "frame": "#eceae3",
-      "dark": "#2b2d2f",
-      "slate": "#4a4846",
-      "ochre": "#9a4a32"
+      "greyBrick": "#8a6c5a",
+      "brick": "#98715c",
+      "red": "#bb947b",
+      "pink": "#e0b56c",
+      "stone": "#efede6",
+      "white": "#f3f1ea",
+      "concrete": "#b8b0a0",
+      "gold": "#efe5c4",
+      "dark": "#2d3234",
+      "glass": "#6f8f9b",
+      "slate": "#5a5a5e",
+      "ochre": "#b9653f",
+      "blue": "#6f6d6a",
+      "bronze": "#5d3b2c",
+      "copper": "#c4442f",
+      "green": "#2f463c"
     },
     "attribution": {
       "title": "Prinsengracht 318-332 and Looiersgracht 2-10",
@@ -265872,6 +266311,78 @@
             [
               4.8819895,
               52.3689938
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              4.8819407,
+              52.3690469
+            ],
+            [
+              4.8819888,
+              52.3689939
+            ],
+            [
+              4.8820751,
+              52.368991
+            ],
+            [
+              4.8820852,
+              52.3689799
+            ],
+            [
+              4.8820935,
+              52.3689827
+            ],
+            [
+              4.8821008,
+              52.3689761
+            ],
+            [
+              4.8821191,
+              52.3689754
+            ],
+            [
+              4.8821338,
+              52.368975
+            ],
+            [
+              4.8821306,
+              52.3689892
+            ],
+            [
+              4.8822841,
+              52.3689841
+            ],
+            [
+              4.8822897,
+              52.3690353
+            ],
+            [
+              4.8821257,
+              52.3690407
+            ],
+            [
+              4.8821225,
+              52.369012
+            ],
+            [
+              4.8820668,
+              52.3690139
+            ],
+            [
+              4.8820699,
+              52.3690426
+            ],
+            [
+              4.8820546,
+              52.3690431
+            ],
+            [
+              4.8819407,
+              52.3690469
             ]
           ]
         ]
@@ -273707,7 +274218,7 @@
     "heightMetres": 31.4,
     "bagYear": 1852,
     "materialOverrides": {
-      "brick": "#8c6a5c",
+      "brick": "#8f7163",
       "stone": "#d6d2c6",
       "slate": "#4b5159",
       "glass": "#5a6c78",

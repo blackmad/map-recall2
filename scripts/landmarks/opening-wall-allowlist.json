@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
@@ -61,9 +61,6 @@
   },
   "artis-entrance": {
    "poke": 3
-  },
-  "artis-library": {
-   "poke": 13
   },
   "athenaeum": {
    "poke": 1,
@@ -146,9 +143,6 @@
    "float": 2,
    "outside": 27
   },
-  "de-bazel": {
-   "poke": 55
-  },
   "de-bijenkorf": {
    "poke": 7,
    "outside": 41
@@ -158,9 +152,6 @@
   },
   "de-hallen": {
    "poke": 1
-  },
-  "de-krakeling": {
-   "outside": 1
   },
   "de-nederlandsche-bank": {
    "outside": 2
@@ -277,9 +268,6 @@
   "haarlemmerpoort": {
    "outside": 1
   },
-  "haarlemmerweg-333": {
-   "poke": 3
-  },
   "hannekes-boom": {
    "poke": 6,
    "outside": 3
@@ -362,9 +350,6 @@
    "poke": 17,
    "outside": 5
   },
-  "hva-rhijnspoorplein-2": {
-   "poke": 11
-  },
   "idfa-pavilion": {
    "outside": 12
   },
@@ -382,9 +367,6 @@
   "jewish-museum": {
    "poke": 8,
    "outside": 10
-  },
-  "jodenbreestraat-11": {
-   "poke": 27
   },
   "kattenkabinet": {
    "outside": 14
@@ -450,11 +432,6 @@
   "midwest": {
    "float": 12,
    "poke": 2
-  },
-  "moco-museum": {
-   "float": 6,
-   "poke": 14,
-   "outside": 9
   },
   "mondriaan-tower": {
    "poke": 6
@@ -565,10 +542,6 @@
    "poke": 3,
    "outside": 9
   },
-  "oude-lutherse-kerk": {
-   "float": 2,
-   "outside": 4
-  },
   "oudemanhuispoort": {
    "outside": 1
   },
@@ -603,7 +576,7 @@
   },
   "portuguese-synagogue": {
    "poke": 1,
-   "outside": 3
+   "outside": 1
   },
   "posthoornkerk": {
    "poke": 1,

@@ -27,15 +27,24 @@
     "source": "PDOK BAG 0363100012185418 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the footprint vertex mean."
   },
   "materialOverrides": {
-    "brick": "#9a5a47",
-    "red": "#7f4a3c",
-    "stone": "#3f4246",
-    "concrete": "#b4a999",
-    "white": "#c9c2b6",
-    "slate": "#454848",
-    "dark": "#2c3236",
-    "glass": "#6a7d8a",
-    "frame": "#4a5358"
+    "brick": "#98665a",
+    "red": "#7d4c3f",
+    "greyBrick": "#62686d",
+    "stone": "#e6e3d8",
+    "concrete": "#cfc5b0",
+    "ochre": "#dedacb",
+    "slate": "#7b7d7d",
+    "copper": "#74838c",
+    "bronze": "#4b5459",
+    "pink": "#b89a7a",
+    "gold": "#f4bd22",
+    "blue": "#2f95c9",
+    "green": "#86dcc0",
+    "canopyGlass": "#4d9f97",
+    "white": "#f5f4ef",
+    "frame": "#5c6b76",
+    "dark": "#2b3034",
+    "glass": "#7d97a6"
   },
   "preservePositionPrecision": true,
   "attribution": {
@@ -44,7 +53,7 @@
     "sourceUrl": "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012185418",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; facade rhythm counted by eye from municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
+    "modifications": "Original texture-free native metre geometry on the 3DBAG LoD2.2 massing; fronts measured on rectified municipal panoramas, no pixels or meshes imported. Ordinary large building, no POI or route destination."
   },
   "buildingFootprint": {
     "type": "Polygon",

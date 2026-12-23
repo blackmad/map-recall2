@@ -1,10 +1,12 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
+import {buildMocoMuseum} from './moco-museum-builder';
 
 /** Four original house-museum models. Width is the actual street-facing
  * frontage; depth follows the OSM plot, including Anne Frank's rear annex.
  * Photo references define architectural detail, never texture or geometry. */
 export function buildHouseMuseumLandmark(id:string,w:number,d:number,b:BuildingTools){
+ if(id==='moco-museum'){buildMocoMuseum(b);return;}
  const {box,add,prism,hip,sign,window}=b;
  function sash(x:number,y:number,z:number,width:number,height:number,c:'white'|'stone'='white'){
   box(x,y-.12,z,width+.27,height+.25,.2,c);box(x,y,z+.13,width,height,.12,'glass');
@@ -53,30 +55,6 @@ export function buildHouseMuseumLandmark(id:string,w:number,d:number,b:BuildingT
   for(let x of [-w*.37,w*.37]){box(x,17.4,d*.23,w*.16,3.1,d*.15,'stone');sash(x,17.6,d*.31,w*.09,2);prism(x,20.5,d*.23,w*.19,d*.16,.65,'stone');}
   for(let x of [-w*.23,w*.23]){box(x,20.3,-d*.1,.95,3.9,1.05,'brick');box(x,24.2,-d*.1,1.25,.3,1.35,'dark');}
   stairs(0,front+.3,w*.19,1.3);window(0,1.3,front+.4,w*.14,4.3);prism(0,5.7,front+.45,w*.29,.45,1.2,'stone');
- }else if(id==='moco-museum'){
-  box(0,0,0,w*.97,2.4,d*.94,'stone');box(0,2.4,0,w*.97,9,d*.94,'brick');
-  box(0,11.4,0,w*.99,2.7,d*.96,'white');hip(0,14.1,0,w,d,5.5,'slate');
-  const front=d*.485;
-  for(let side of [-1,1]){
-   const z=side*front;
-   for(let x=-w*.45;x<=w*.45;x+=2.05)box(x,11.4,z,.14,2.7,.18,'brick');
-   for(let y of [11.4,12.6,14])box(0,y,z,w,.14,.18,'brick');
-   for(let x of [-w*.36,-w*.12,w*.12,w*.36])for(let y of [3.4,7.5,11.8])sash(x,y,z+.09,1.55,y===11.8?1.8:2.6);
-  }
-  // Faceted bay, half-timbered front gable and steep roof cross-gables.
-  const bay=w*.15,bx=w*.2;
-  box(bx,2.4,front+.6,bay,8.9,1.7,'stone');
-  for(let y of [3.3,7.5]){sash(bx,y,front+1.5,bay*.63,2.9);for(let side of [-1,1])box(bx+side*bay*.43,y,front+.6,.16,2.9,1.05,'glass');}
-  box(bx,11.4,front+.6,w*.32,2.7,2,'white');prism(bx,14.1,front+.6,w*.33,3.4,4,'slate');prism(bx,14.1,front+2.35,w*.33,.18,4,'white');
-  for(let u of [-1.25,0,1.25])sash(bx+u,11.75,front+1.75,.95,1.95);
-  for(let x of [bx-w*.15,bx,bx+w*.15])box(x,11.4,front+2.5,.18,x===bx?6.7:2.7,.2,'brick');
-  box(bx,14.1,front+2.5,w*.33,.2,.2,'brick');
-  const r=w*.16,h=4;
-  for(let side of [-1,1]){const g=new T.BoxGeometry(Math.hypot(r,h),.19,.2);g.rotateZ(-side*Math.atan2(h,r));add(g,'brick',bx+side*r/2,14.1+h/2,front+2.5);}
-  for(let x of [-w*.32,w*.37]){box(x,12,0,1.15,10.6,1.15,'brick');box(x,22.6,0,1.45,.3,1.45,'stone');}
-  add(new T.CylinderGeometry(1.32,1.32,.35,16).rotateX(Math.PI/2),'brick',-w*.17,17.1,front*.42);add(new T.CylinderGeometry(1.08,1.08,.38,16).rotateX(Math.PI/2),'glass',-w*.17,17.1,front*.42+.16);
-  for(let u of [-.5,0,.5])box(-w*.17+u,16.05,front*.42+.39,.08,2.1,.1,'white');box(-w*.17,17.1,front*.42+.39,2.1,.08,.1,'white');
-  stairs(bx,front+1.65,2.5,2.4);window(bx,2.4,front+1.6,1.4,3.3);
  }else if(id==='museum-van-loon'){
   box(0,0,0,w,14.7,d,'brick');box(0,0,d/2-.1,w,14.7,.4,'stone');
   hip(0,14.7,0,w,d,3.7,'slate');

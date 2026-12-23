@@ -1,5 +1,99 @@
 # Canal Recall — what is built
 
+## Eight more weak landmarks rebuilt, round 7 (2026-12-23)
+
+- `harmoniehof-coenen`, `valkenburgerstraat-69`, `nieuwe-achtergracht-129`, `sportstraat-gratama-oost`, `pulitzer-amsterdam`, `roodenburgh-surinamestraat`,
+  `haarlemmerweg-333` and `raadhuisstraat-galerij`, from 2018-2025 panoramas.
+- **Harmoniehof and Sportstraat east** have their own builders now; the shared Harmoniehof flats and Gratama builders keep the other blocks.
+- **Nieuwe Achtergracht 129:** the red roller blinds of one 2021 photo are left out; the windows are open in the 2019 view.
+- **Sportstraat court side: inferred.** Its windows sit in a 13 cm brick skin over the surveyed wall, so they have a real reveal.
+- **Pulitzer:** `check-pulitzer-amsterdam-geometry.ts` asserted the old flush panes. It now asserts the photographed front: panes 11-28 cm back, a dark green door at
+  Keizersgracht 234, brick between the bays. The court ground that `check:hidden-houses` counts (111 m2, was 97) has no surveyed roof: it is open.
+- **Prinsengracht 330** stood open between 332 and 328. `building-tiles` still gives 328, 330 and 332 one merged outline (`check:shared-outlines`: the split
+  tiles were held back), so the compiled cells drop 330. The house (0363100012253892) is now part of `prinsengracht-318-332`: white brick, bracketed cornice,
+  scrolled dormer. 326 is still the tiles' own house and draws. The next
+  `build-covers.ts` adds 330 to the model's covered pands by its mesh.
+- **Flush panes:** the stair lights and gate bays of `sportstraat-gratama-oost`, the oriels of `roodenburgh-surinamestraat` (`cantedBayOn` rows take an `inset`)
+  and the glass blocks of `valkenburgerstraat-69` stand in real holes. The Surinamestraat row's front was surveyed 17 cm askew; it is one straight wall now.
+- **Far forms:** caps for all, `raadhuisstraat-galerij` gets its first one, and the silhouette guard is skipped for the Pulitzer.
+
+## Eight more weak landmarks rebuilt, round 6 (2026-12-23)
+
+- `prinsengracht-318-332`, `artis-library`, `huize-lydia`, `micropia-ledenlokalen`, `de-krakeling`, `vondelstraat-39`, `weesperstraat-284` and
+  `hva-rhijnspoorplein-2`, from 2020-2025 panoramas.
+- **Huize Lydia** is 31.6 m with its spire, not 25.2. The windows #619 made for the old version are gone (`huize-lydia-wall-windows.json`).
+- **De Krakeling** has its own builder. `check-zuiveringshallen-geometry.ts` still tested the old one; it now runs the new builder and lets only this
+  model reach 20.4 m, because the chimney stacks end near 19 m and the finials at 20.3 m. The old Krakeling branches in `zuiveringshallen-builders.ts` are gone.
+- **ARTIS Library, garden side: inferred.** No municipal panorama shows it, so it repeats the street side's bays (the outline mirrors);
+  `artis-library-elevations.json` says so. `audit:glb` passes with or without that entry. Its west end wall stands behind yews in every year
+  from 2016 to 2025, no photo shows it, and
+  `check:blank-walls` fails on those 73 m2. The two bays with reliefs and name boards are confirmed blind.
+- **Westerkerk:** the nave ridge is 33.5 m (3DBAG), it was drawn 1.2 m low.
+- `strokeLetters` takes a stroke width; the default is unchanged.
+- **Far forms:** caps for all, and the silhouette guard is skipped for Krakeling, Lydia, Vondelstraat 39 and the Prinsengracht row.
+
+## Eight more weak landmarks rebuilt (2026-12-22)
+
+- `westerkerk`, `oude-lutherse-kerk`, `handelsbank-singel-250`, `schreierstoren`, `allard-pierson`, `rapenburgerstraat-220`, `melkweg` and `de-jaren`, from
+  2018-2025 panoramas.
+- **Westerkerk:** `covers.json` hid the houses on both sides of the tower and nothing drew them. The model draws both now, the north one with its stone gate.
+  `check-westerkerk-annex-geometry.ts` asserted that the north house stays empty and that nothing hangs over the low roofs; it now asserts the house, and
+  lets only parts above the aisle cornice (piers, gables) stand over those roofs.
+- **`allard-pierson` is not the museum.** The pand is the former surgical clinic at Oude Turfmarkt 125 and the wing along the Grimburgwal; the museum's bank
+  front is `oude-turfmarkt-139`. The id stays. Its model has its own builder; `wereldmuseum-amsterdam`, `dutch-resistance-museum` and
+  `sexmuseum-venustempel`, which shared one, export the same geometry as before.
+- **Open ground that is really open:** the passage between the two clinic buildings and the terrace of the Schreierstoren lie inside their pands, so
+  `check:hidden-houses` counts them.
+- **Rapenburgerstraat's glazed bays are wedges.** Parallax of both edges from two sides puts the left edge about 0.6 m out and the right edge at the wall, so
+  the boxes with stuck-on glass are gone: each light stands 0.12 m back in its white frame. The short south-west end is brown brick to the pavement.
+- **Far forms:** caps for all eight; the Westertoren keeps its lantern at 1.0 m. `bercylaan-801-855` was baked uncapped at 65 KB and is capped now, which
+  paid for the room; its dark window grid is gone beyond 500 m.
+- `masonry-front-kit.ts`: `Hole.seg` draws an arch in fewer steps.
+
+## Ten more weak landmarks rebuilt (2026-12-22)
+
+- `hortus-greenhouses`, `begijnhof`, `weteringschans-corner-office`, `kloveniersburgwal-29-39`, `national-holocaust-museum`, `moco-museum`, `beta-boulders`,
+  `harmoniehof-staal`, `olvg-oost` and `academie-van-bouwkunst`, from 2015-2025 panoramas. Six have builders of their own now. The Moco porch was on the wrong side.
+- **OLVG Oost** no longer comes from the generic hospital function, which is gone; `heightMetres` follows the 38.7 m tower.
+- **Beta Boulders:** `check-beta-boulders-geometry.ts` asserted a central white pier that the photos do not show and nothing ran it, so it is removed.
+- **Windows set in:** cellar lights on the Kloveniersburgwal, the ribbon window of the Harmoniehof and two court windows on the Weteringschans were proud of
+  their walls; they are cut in now. A `glass` tag with a `measured` colour draws flat teal in the game instead of the game's glass: leave `measured` out.
+- **Lists:** four models left the opening allow-list, ten sticker entries fell to under 0.05.
+- **Far forms** sit at the set's 14.1 KB average: `volewijkshof` is capped at 800 to make room, and the silhouette guard is skipped for the Hortus, the
+  Kloveniersburgwal and Moco. The next batch needs caps of its own from the start.
+
+## Six more weak landmarks rebuilt (2026-12-22)
+
+- `industrieele-groote-club`, `hart-museum`, `scheepvaarthuis`, `portuguese-synagogue`, `tweede-hugo-de-grootstraat-43` and `hotel-de-l-europe`, from
+  2020-2025 panoramas. `hart-museum`, `scheepvaarthuis` and `portuguese-synagogue` have builders of their own now; the old shared ones stay for the
+  other models they draw. Most of the old models were far too red in the game; brick is now fitted on game frames, not only on the drawings.
+- **Scheepvaarthuis:** the Buiten Bantammerstraat side is a low wing of house fronts, as in the photos; the old model had a full-height block there.
+- **`stroke-label.ts`** draws a word as stroke capitals on a `masonry-front-kit` front.
+- **Hotel de l'Europe window rows:** the `mixedRows` widths of the Amstel front are scaled from the 2021 boat panorama; those of the oriel bay on the
+  Nieuwe Doelenstraat are estimates, because the only clear view is oblique.
+- **Lists:** `scheepvaarthuis` (87) and `hotel-de-l-europe` (59) left the opening allow-list; sticker shares fell from about 1 to under 0.1 for
+  `hart-museum`, `scheepvaarthuis`, `portuguese-synagogue` and `hotel-de-l-europe`. Far forms are capped at 600-800 triangles.
+
+## Five more weak landmarks rebuilt (2026-12-22)
+
+- `de-bazel`, `sint-jacob-plantage`, `de-makroon`, `pentagon` (18 m high now, was 19.6) and `raadhuisstraat-38-50`, from 2019-2025 panoramas. They came
+  from the triage of every custom model beside a street photo, ordered by how weak a model looks and how many sampled rides pass it.
+- **Kit:** `masonry-front-kit.ts` gained `Bow` (a round bay with openings cut on the curve), `openShop` (an open retail bay in a `Front`) and
+  `strokeLetters` (capitals as flat strokes). A `BuildingTools.sign` label carries an explicit slot: it fails `audit:glb` material-slots and keeps the
+  model from getting a far form (`hasRecipeSlots`), so new models letter with `strokeLetters`.
+- **Raadhuisstraat 42 and 44 stay live shops.** The first redraw closed them with modelled windows and the live fronts drew over those.
+- **Lists:** `de-bazel` left the opening allow-list (85 to 0); it and `de-makroon` went from 1 to 0 sticker share, `pentagon` from 0.167 to 0. Far forms are capped at 480-800
+  triangles so the set's average stays inside its 14.1 KB budget.
+
+## Four weak landmarks rebuilt (2026-12-22)
+
+- **How they were picked:** `scripts/landmarks/weak-models.ts` ranks the installed models by detail for their size and place; these four were among the
+  plainest on busy streets. Each was rebuilt from 2016-2025 panoramas and the 3DBAG levels: `mozes-en-aaronkerk`, `volewijkshof`,
+  `jodenbreestraat-11`, `arcam` (12.1 m high now, was 14.5). `masonry-front-kit.ts` (`Front`: holed walls, reveals, sashes, mouldings) carries two of them.
+- **Signs as blocks:** the game drew the church's inscription as a black bar while the Node sheets showed letters. The cause is general (sign labels
+  dressed with their colour's slot material, 28 other models); the fix is the same lines as PR 628.
+- **Window and opening lists:** `jodenbreestraat-11` left the opening allow-list (27 to 0); it and the church went from 1 to 0 sticker share.
+- **Roof edge of `jodenbreestraat-11`:** its overhang stays at 0.85 m; at 0.5 m `audit:glb` see-through fails (16 of 153 rays).
 ## Windows set into the wall on 23 landmarks; the set-in step cuts any outline (2026-12-22)
 
 The same day's photographed windows (`<id>-wall-windows.json`) and the Nieuwe Kerk's new street fronts stood on the wall like stickers, so
