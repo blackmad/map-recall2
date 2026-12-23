@@ -1461,15 +1461,16 @@
   }
  },
  "badhuistheater": {
-  "sourceHash": "eca9998fbd7d13a4",
+  "sourceHash": "eaa297b32a1ce3b8",
   "buildVersion": 2,
-  "bytes": 40584,
-  "triangles": 779,
+  "bytes": 53908,
+  "triangles": 2395,
   "lod2": {
-   "sourceHash": "eca9998fbd7d13a4",
+   "sourceHash": "eaa297b32a1ce3b8",
    "buildVersion": 6,
-   "bytes": 5744,
-   "triangles": 126
+   "bytes": 8716,
+   "triangles": 179,
+   "cap": 180
   }
  },
  "cinecenter": {
@@ -10039,16 +10040,16 @@
   }
  },
  "spiegelgracht-6-20": {
-  "sourceHash": "22854906e9ee5fb4",
+  "sourceHash": "7337a1db6a552bbf",
   "buildVersion": 2,
-  "bytes": 49676,
-  "triangles": 2243,
+  "bytes": 55324,
+  "triangles": 2479,
   "lod2": {
-   "sourceHash": "22854906e9ee5fb4",
+   "sourceHash": "7337a1db6a552bbf",
    "buildVersion": 6,
-   "bytes": 17168,
-   "triangles": 599,
-   "cap": 600
+   "bytes": 16988,
+   "triangles": 559,
+   "cap": 560
   }
  },
  "nieuwezijds-voorburgwal-159-177": {

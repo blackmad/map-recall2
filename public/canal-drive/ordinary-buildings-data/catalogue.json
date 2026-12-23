@@ -33513,10 +33513,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012118358",
       "name": "Stadsloket West, Bos en Lommerplein 250, Amsterdam (2003; shops, housing and the stadsdeel office in one pand)",
-      "hash": "a257c63cc73181699ea620034d493ed507a0cd8257ab256d66db8835d5fab790",
-      "sha256": "6fc72444f471ee878de78a3c8336e8bf4e8ac950ac95d819f9730ac3b1359b83",
-      "bytes": 253076,
-      "triangles": 9838,
+      "hash": "0dd28f102ba54fa1c699108316cd5271df03f5c53f4d6ac1059508f2c2a7a7c0",
+      "sha256": "0dd28f102ba54fa1c699108316cd5271df03f5c53f4d6ac1059508f2c2a7a7c0",
+      "bytes": 284844,
+      "triangles": 11196,
       "materials": 14,
       "textures": 0,
       "scale": 1,
@@ -33768,8 +33768,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012118358",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:09:38.104Z",
-      "meshHash": "ff9617fac52665a8",
+      "updatedAt": "2026-12-23T06:15:35.834Z",
+      "meshHash": "a329b26e48cbfc01",
       "plainMeshHash": "e329907dc0d99838"
     },
     {
@@ -33999,11 +33999,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012114605",
       "name": "Distelweg 88, Amsterdam-Noord: 1948 distribution warehouse clad in grey sandwich panels on the Buiksloterkanaal side (BAG: one industrial unit)",
-      "hash": "b395136c35a1a1d05fe7d777d1eeefde8ea47e184de11d824bec8dcc3c629a07",
-      "sha256": "efe495ed3e2eac89e4525126a82454f18382dfc44c0bcc471b445e872e19db99",
-      "bytes": 31236,
-      "triangles": 602,
-      "materials": 7,
+      "hash": "e6896c78a68d4c90c7f754f926da5f01f3a7c73b8d3ae00b3d70366f3f7270df",
+      "sha256": "e6896c78a68d4c90c7f754f926da5f01f3a7c73b8d3ae00b3d70366f3f7270df",
+      "bytes": 63496,
+      "triangles": 1821,
+      "materials": 8,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -34156,8 +34156,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012114605",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:09:43.161Z",
-      "meshHash": "4124daf57c04f744",
+      "updatedAt": "2026-12-23T06:18:44.140Z",
+      "meshHash": "df763fe60afb969d",
       "plainMeshHash": "4b2ecc20aa3edafe"
     },
     {

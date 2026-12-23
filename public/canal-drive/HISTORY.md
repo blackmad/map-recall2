@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Walls seen only from afar, the Spiegelgracht corner and the Badhuistheater (2026-12-23)
+
+`check:blank-walls` looked 60 m far, so a big plain wall across water or a park was never counted. It now also looks for walls of 150 m2 or more
+from up to 200 m (`far` in `blank-walls.ts`), with a debt list of its own (`far` in `blank-walls-allowlist.json`) that may only fall. The first
+count was 52 walls on 34 models. Seven are plain in the photo too, Distelweg 88 and the Stadsloket West office got windows read off boat and street
+panoramas, and 42 walls on 28 models are left, mostly hidden behind trees in every photo.
+
+`spiegelgracht-6-20-corner.ts` draws the corner house again: its alley wall was a plain slab with a step in it, but the step in the outline is
+only a low shed. Comparing how far the wall shifts between several panoramas gave the real plane. Three neighbours' windows moved to their
+photographed places. `badhuistheater-builder.ts` replaces the box and floating letters with the round building; its curved wall was read off
+panoramas unrolled around the outline's centre.
+
 ## Pieces hanging in open air: Frascati, Bloemgracht 121-129 and six more (2026-12-23)
 
 The floating-parts count (`check:floating-parts`, PR 601) lists 34 models. Bloemgracht 121-129 had its canal front drawn on a wall of the inner

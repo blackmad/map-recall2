@@ -752,18 +752,18 @@
       "dateSource": "asset-update"
     },
     "badhuistheater": {
-      "updatedAt": "2026-12-13T21:29:44.573Z",
-      "version": "eca9998fbd7d13a4",
+      "updatedAt": "2026-12-23T06:15:58.135Z",
+      "version": "eaa297b32a1ce3b8",
       "dateSource": "asset-update"
     },
     "badhuistheater.lod1": {
-      "updatedAt": "2026-12-13T22:08:44.517Z",
-      "version": "d6a1c4531a273e9c",
+      "updatedAt": "2026-12-23T05:46:33.043Z",
+      "version": "ca1d1fb385b05851",
       "dateSource": "asset-update"
     },
     "badhuistheater.lod2": {
-      "updatedAt": "2026-12-13T22:08:59.340Z",
-      "version": "efb045664d721a80",
+      "updatedAt": "2026-12-23T05:46:45.035Z",
+      "version": "8557d32a1f913670",
       "dateSource": "asset-update"
     },
     "banana-bar": {
@@ -3557,13 +3557,13 @@
       "dateSource": "asset-update"
     },
     "fire-station-pieter.lod1": {
-      "updatedAt": "2026-12-23T04:53:51.751Z",
-      "version": "75dbd985c2601e2e",
+      "updatedAt": "2026-12-23T05:25:54.475Z",
+      "version": "74c98719c476b30f",
       "dateSource": "asset-update"
     },
     "fire-station-pieter.lod2": {
-      "updatedAt": "2026-12-23T04:53:52.647Z",
-      "version": "62f98cad9191dbfc",
+      "updatedAt": "2026-12-23T05:25:55.107Z",
+      "version": "a82db7f7c351a197",
       "dateSource": "asset-update"
     },
     "fire-station-teunis": {
@@ -7982,13 +7982,13 @@
       "dateSource": "asset-update"
     },
     "luther-museum.lod1": {
-      "updatedAt": "2026-12-23T04:53:51.859Z",
-      "version": "544039c5eab7e88e",
+      "updatedAt": "2026-12-23T05:25:54.607Z",
+      "version": "30d447c7848cd2fb",
       "dateSource": "asset-update"
     },
     "luther-museum.lod2": {
-      "updatedAt": "2026-12-23T04:53:54.067Z",
-      "version": "0f7579c0e68e83d3",
+      "updatedAt": "2026-12-23T05:25:56.939Z",
+      "version": "1d648b8858bb20dc",
       "dateSource": "asset-update"
     },
     "maagdenhuis": {
@@ -11992,18 +11992,18 @@
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20": {
-      "updatedAt": "2026-12-22T16:43:13.783Z",
-      "version": "22854906e9ee5fb4",
+      "updatedAt": "2026-12-23T05:43:17.695Z",
+      "version": "7337a1db6a552bbf",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod1": {
-      "updatedAt": "2026-12-22T19:26:12.011Z",
-      "version": "268c6c05a3009668",
+      "updatedAt": "2026-12-23T05:46:33.171Z",
+      "version": "7cd6b19027019dc3",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod2": {
-      "updatedAt": "2026-12-22T19:26:25.907Z",
-      "version": "e094a93403434f7d",
+      "updatedAt": "2026-12-23T05:46:45.783Z",
+      "version": "7487ecf1466ef6ba",
       "dateSource": "asset-update"
     },
     "spiegelhof": {
@@ -12832,13 +12832,13 @@
       "dateSource": "asset-update"
     },
     "tobacco-theater.lod1": {
-      "updatedAt": "2026-12-23T04:53:51.631Z",
-      "version": "500b3deb71a1e73a",
+      "updatedAt": "2026-12-23T05:25:54.359Z",
+      "version": "6c4ccb0055b52a34",
       "dateSource": "asset-update"
     },
     "tobacco-theater.lod2": {
-      "updatedAt": "2026-12-23T04:53:52.439Z",
-      "version": "8d34269ccbcab1e4",
+      "updatedAt": "2026-12-23T05:25:54.859Z",
+      "version": "93b911308778f9a9",
       "dateSource": "asset-update"
     },
     "toekomstmuziek": {

@@ -9828,6 +9828,21 @@
         "lengthMetres": 19.31788960379386,
         "widthMetres": 19.040379422032384
       },
+      "materialOverrides": {
+        "brick": "#726a65",
+        "white": "#e6e8e0",
+        "stone": "#e6e8e0",
+        "bronze": "#4b2b25",
+        "concrete": "#7d7f7c",
+        "slate": "#50575e",
+        "glass": "#5f8597",
+        "dark": "#262a2d",
+        "red": "#a03a34",
+        "gold": "#c99a35",
+        "blue": "#5b7d92",
+        "ochre": "#a07f4c",
+        "green": "#56713f"
+      },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "spatialSuppression": false,
@@ -9851,14 +9866,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -9.704999923706055,
-          -0.020000003278255463,
-          -9.704999923706055
+          -9.924188613891602,
+          -0.1499999761581421,
+          -10.658662796020508
         ],
         "max": [
-          9.704999923706055,
-          11.699999809265137,
-          10.59000015258789
+          11.281243324279785,
+          11.420000076293945,
+          9.579999923706055
         ]
       },
       "placement": {
@@ -9866,31 +9881,32 @@
           4.912708742836539,
           52.35946578999055
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.1499999761581421,
         "modelRotationDegrees": 288.50870306777983,
         "facadeBearingDegrees": 18.508703067779834,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 20.295000076293945,
-        "heightMetres": 11.719999812543392,
-        "depthMetres": 19.40999984741211,
-        "depthCoverage": 1.0194124506233329
+        "widthMetres": 21.205431938171387,
+        "heightMetres": 11.570000052452087,
+        "depthMetres": 20.238662719726562,
+        "depthCoverage": 1.0629337930266032
       },
-      "triangles": 3190,
-      "bytes": 73020,
+      "triangles": 5298,
+      "bytes": 76528,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "eca9998fbd7d13a4",
+        "sourceHash": "eaa297b32a1ce3b8",
         "buildVersion": 2,
-        "bytes": 40584,
-        "triangles": 779
+        "bytes": 53908,
+        "triangles": 2395
       },
       "lod2": {
-        "sourceHash": "eca9998fbd7d13a4",
+        "sourceHash": "eaa297b32a1ce3b8",
         "buildVersion": 6,
-        "bytes": 5744,
-        "triangles": 126
+        "bytes": 8716,
+        "triangles": 179,
+        "cap": 180
       }
     },
     "cinecenter": {
@@ -258121,13 +258137,13 @@
       "bounds": {
         "min": [
           -10.194375038146973,
-          0,
+          -5.9604645663569045e-9,
           -20.53427505493164
         ],
         "max": [
-          15.163843154907227,
+          15.168761253356934,
           19.049999237060547,
-          18.421459197998047
+          18.464147567749023
         ]
       },
       "placement": {
@@ -258135,32 +258151,32 @@
           4.88719874,
           52.36245358
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -5.9604645663569045e-9,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 38.95573425292969,
-        "heightMetres": 19.049999237060547,
-        "depthMetres": 25.3582181930542,
-        "depthCoverage": 1.006278499724373
+        "widthMetres": 38.998422622680664,
+        "heightMetres": 19.049999243021013,
+        "depthMetres": 25.363136291503906,
+        "depthCoverage": 1.0064736623612662
       },
-      "triangles": 8232,
-      "bytes": 113264,
+      "triangles": 9408,
+      "bytes": 128308,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "22854906e9ee5fb4",
+        "sourceHash": "7337a1db6a552bbf",
         "buildVersion": 2,
-        "bytes": 49676,
-        "triangles": 2243
+        "bytes": 55324,
+        "triangles": 2479
       },
       "lod2": {
-        "sourceHash": "22854906e9ee5fb4",
+        "sourceHash": "7337a1db6a552bbf",
         "buildVersion": 6,
-        "bytes": 17168,
-        "triangles": 599,
-        "cap": 600
+        "bytes": 16988,
+        "triangles": 559,
+        "cap": 560
       }
     },
     "nieuwezijds-voorburgwal-159-177": {

@@ -1,5 +1,5 @@
 {
-  "toolchain": "d2fadbd0a949c9b11c247e7f6576af4abd25471401d8e98d43306383ffd2a405",
+  "toolchain": "62ab1033e6f2234beabb963ac40bf4b8d2e815f88ce2a16b8622bfcd5a080722",
   "models": {
     "abn-amro-hoofdkantoor": "45b3feae1ea8ef02e29c0fc98f379d434b5cde34b0cc79c09324d0ed4701eab5",
     "academie-theater-dans": "66bf3c04ec1164fc3ee4eb7d7dcfa74fa02a5cd9048a0644bf5e3fb1528f2488",
@@ -54,7 +54,7 @@
     "baanders-roosevelt-midden": "7bc6c2e56996915be93e1b38bcaee1ecaae69eee8b389c9a9fe04ad5f083ca07",
     "baanders-roosevelt-oost": "4ea2796cba680c259521a3061a857ceaeb71c588abc2ab35049649dea6be8d95",
     "baanders-roosevelt-west": "9a29ba23c9bff8864866eb585cdbe6cd861267ac3260dd7a976595d396d15887",
-    "badhuistheater": "961bba3f1be5da2df87a3b800c5e0421f700bc3bcae853ba274fd4d3db5eceee",
+    "badhuistheater": "2a47d6662d84e5a9a5b262a5f17be49069bdf18b32b360afe474d7954f07d035",
     "banana-bar": "8c4a1b0f924455e1ce3593bee038bbf4fde052129be8984b10fbdef79cec895d",
     "banks-mansion": "e952faf3f792b73acde303403d9ef05e070e67887aecdf0d5e48837d31a6b771",
     "barbizon-palace": "df15c239a81e474a3f68a13456200551d42c831eaeea5ce3b3930fe122433961",
@@ -831,7 +831,7 @@
     "spaarbank-singel-548": "5f5555ebab07d6004fab1ffa1ad663ce9da1566a045e5a160bf0fc034fd6d7d7",
     "spanjemonument": "6966ee696ac3ea0c4224b7200e6a8d5f6f28e93246fba3a3dd136bde3d37a0e3",
     "sphinx-hotel": "6a9b922ca58f22c2b8a2987d6ecb294d227982214ee459f20c4e506d0cb8c28a",
-    "spiegelgracht-6-20": "8e512a450c44de20e5dc73b069111e142ec3f7b66aef78686f499602600ee1aa",
+    "spiegelgracht-6-20": "d6b79f6deedd33a6ede90e951fcb649e9c9c8ac3a57fa1a56aa29bfe02515786",
     "spiegelhof": "69830116d7c746a7cf5229cbf2c62ba2723ac30c9d6d8fb442924b0cb52be0eb",
     "spinoza-lyceum": "7e6e193f07c8e65313626431e7a6ab38bc623e8be294c3a217ada9b5ff2d5933",
     "spinoza-standbeeld": "c9bddbc9849eb3f2abb70a90cf21f36ee07757f064d19268dd5e0f17e480a390",
