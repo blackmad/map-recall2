@@ -21,11 +21,11 @@ export const NORMAL_STEP_M = 2, NORMAL_KEEP_DEG = 30, NORMAL_NEAR_M = 0.4;
 
 /** The settled layers, highest owner first (groundAudit.ts SURFACE_RANK); pitches (turf, clay) and decks are left out. */
 export const SETTLE_RANK: Readonly<Record<string, number>> = {
-  cycle: 7, asphalt: 6, brick: 6, klinker: 6, paving: 5, gravel: 5, square: 3, parking: 3, parkPath: 2.4, parkGravel: 2.2,
-  lawn: 2, bed: 2, shrub: 2, bark: 2, park: 2, wood: 2, garden: 1.5, bare: 1, sand: 1, land: 0,
+  cycle: 7, asphalt: 6, brick: 6, klinker: 6, paving: 5, gravel: 5, square: 3, parking: 3, parkPath: 2.4,
+  lawn: 2, bed: 2, shrub: 2, bark: 2, park: 2, wood: 2, parkGravel: 1.9, garden: 1.5, bare: 1, sand: 1, land: 0,
 };
 /** Only these are moved (the open ground); the paved layers are cover only. */
-export const SETTLE_MOVES: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'park', 'wood', 'garden', 'bare', 'sand', 'land']);
+export const SETTLE_MOVES: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'park', 'wood', 'parkGravel', 'garden', 'bare', 'sand', 'land']);
 
 /** Layers the seam skirts leave alone (groundCell.ts): the ground beside them is not moved. */
 export const SETTLE_BESIDE: readonly string[] = ['ballast', 'track', 'deckTop'];
