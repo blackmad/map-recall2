@@ -232,18 +232,18 @@
       "dateSource": "asset-update"
     },
     "amstel-hotel": {
-      "updatedAt": "2026-10-13T20:17:51.781Z",
-      "version": "e41dd9b73159c0b8",
+      "updatedAt": "2026-12-23T04:04:56.930Z",
+      "version": "6c13235e5cab6630",
       "dateSource": "asset-update"
     },
     "amstel-hotel.lod1": {
-      "updatedAt": "2026-12-13T08:51:16.145Z",
-      "version": "c00c724a928042ce",
+      "updatedAt": "2026-12-23T07:30:14.874Z",
+      "version": "fbcd6a6a8589fa65",
       "dateSource": "asset-update"
     },
     "amstel-hotel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.130Z",
-      "version": "4141e35985632edd",
+      "updatedAt": "2026-12-23T07:30:14.878Z",
+      "version": "7f667632b01c5980",
       "dateSource": "asset-update"
     },
     "amstelkerk": {
@@ -1227,8 +1227,8 @@
       "dateSource": "asset-update"
     },
     "bloemgracht-121-129.lod2": {
-      "updatedAt": "2026-12-07T15:09:44.260Z",
-      "version": "bd37979bc2894623",
+      "updatedAt": "2026-12-23T07:30:14.878Z",
+      "version": "d1586daddc15d940",
       "dateSource": "asset-update"
     },
     "bloemgracht-20-36": {
@@ -2017,18 +2017,18 @@
       "dateSource": "asset-update"
     },
     "conservatorium": {
-      "updatedAt": "2026-12-22T12:38:42.972Z",
-      "version": "7bfa24618fe8730b",
+      "updatedAt": "2026-12-23T04:03:54.590Z",
+      "version": "abe0485db1bf86c7",
       "dateSource": "asset-update"
     },
     "conservatorium.lod1": {
-      "updatedAt": "2026-12-22T12:54:24.272Z",
-      "version": "6fa0302775abcf6e",
+      "updatedAt": "2026-12-23T07:30:14.886Z",
+      "version": "bf1e9b0b758f1e6c",
       "dateSource": "asset-update"
     },
     "conservatorium.lod2": {
-      "updatedAt": "2026-12-22T12:54:35.596Z",
-      "version": "32a84253f21f16bd",
+      "updatedAt": "2026-12-23T07:30:14.890Z",
+      "version": "3e4972731955c7a5",
       "dateSource": "asset-update"
     },
     "cooperatiehof-noord": {
@@ -3747,18 +3747,18 @@
       "dateSource": "asset-update"
     },
     "fatih-moskee": {
-      "updatedAt": "2026-10-20T10:16:53.380Z",
-      "version": "c4626b9ef776e46b",
+      "updatedAt": "2026-12-23T04:35:44.614Z",
+      "version": "6e80fd275eb522b7",
       "dateSource": "asset-update"
     },
     "fatih-moskee.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.351Z",
-      "version": "bd9cac36b7f86c6d",
+      "updatedAt": "2026-12-23T07:30:14.894Z",
+      "version": "1592a0adaec8e9b1",
       "dateSource": "asset-update"
     },
     "fatih-moskee.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.148Z",
-      "version": "dffc596881c211ed",
+      "updatedAt": "2026-12-23T07:30:14.894Z",
+      "version": "1188a1658acc3ca6",
       "dateSource": "asset-update"
     },
     "felix-meritis": {
@@ -3767,13 +3767,13 @@
       "dateSource": "asset-update"
     },
     "felix-meritis.lod1": {
-      "updatedAt": "2026-12-23T07:25:09.054Z",
-      "version": "982a190e030ad95e",
+      "updatedAt": "2026-12-23T07:26:34.862Z",
+      "version": "e289f38e0f75e2a2",
       "dateSource": "asset-update"
     },
     "felix-meritis.lod2": {
-      "updatedAt": "2026-12-23T07:25:13.718Z",
-      "version": "a004b06d6de75ed5",
+      "updatedAt": "2026-12-23T07:26:39.446Z",
+      "version": "74adfcd14c6164cd",
       "dateSource": "asset-update"
     },
     "figure-decoupee": {
@@ -6227,8 +6227,8 @@
       "dateSource": "asset-update"
     },
     "hoofdbureau-elandsgracht.lod2": {
-      "updatedAt": "2026-11-23T01:27:11.468Z",
-      "version": "205424b9ecab4a06",
+      "updatedAt": "2026-12-23T07:30:14.898Z",
+      "version": "94fff47c4b86339d",
       "dateSource": "asset-update"
     },
     "hoofdweg-kramer": {
@@ -6337,18 +6337,18 @@
       "dateSource": "asset-update"
     },
     "hotel-jakarta": {
-      "updatedAt": "2026-12-13T21:38:33.038Z",
-      "version": "a3c90950b8489ac9",
+      "updatedAt": "2026-12-23T04:39:22.562Z",
+      "version": "8007abbd94ff4dcd",
       "dateSource": "asset-update"
     },
     "hotel-jakarta.lod1": {
-      "updatedAt": "2026-12-13T22:08:46.464Z",
-      "version": "54a6e3b2ebc0155a",
+      "updatedAt": "2026-12-23T07:30:14.902Z",
+      "version": "72a7b51fa3357c1a",
       "dateSource": "asset-update"
     },
     "hotel-jakarta.lod2": {
-      "updatedAt": "2026-12-13T22:09:09.700Z",
-      "version": "b7274c573d706afd",
+      "updatedAt": "2026-12-23T07:30:14.902Z",
+      "version": "5530a6188c68acfd",
       "dateSource": "asset-update"
     },
     "hotel-notting-hill": {
@@ -10007,18 +10007,18 @@
       "dateSource": "asset-update"
     },
     "ndsm-warehouse-complex": {
-      "updatedAt": "2026-12-22T20:35:09.274Z",
-      "version": "469ab4e8fd283a52",
+      "updatedAt": "2026-12-23T05:14:07.690Z",
+      "version": "65ee4af7f730da40",
       "dateSource": "asset-update"
     },
     "ndsm-warehouse-complex.lod1": {
-      "updatedAt": "2026-12-22T20:35:09.274Z",
-      "version": "4d86351fc432e025",
+      "updatedAt": "2026-12-23T07:30:17.082Z",
+      "version": "7f7e1f59a90fc28e",
       "dateSource": "asset-update"
     },
     "ndsm-warehouse-complex.lod2": {
-      "updatedAt": "2026-12-22T20:35:09.274Z",
-      "version": "fb16b60dc613f63d",
+      "updatedAt": "2026-12-23T07:30:17.154Z",
+      "version": "c82cf74fb597329e",
       "dateSource": "asset-update"
     },
     "nemo": {
@@ -10107,18 +10107,18 @@
       "dateSource": "asset-update"
     },
     "nieuwe-doelenstraat-12": {
-      "updatedAt": "2026-11-22T20:01:37.649Z",
-      "version": "b6a7a27b02f56a1c",
+      "updatedAt": "2026-12-23T07:31:24.238Z",
+      "version": "81c848adbaabf59d",
       "dateSource": "asset-update"
     },
     "nieuwe-doelenstraat-12.lod1": {
-      "updatedAt": "2026-11-22T21:28:44.051Z",
-      "version": "1a7f751f60fbe2b2",
+      "updatedAt": "2026-12-23T07:30:14.910Z",
+      "version": "aba396187cd4fee0",
       "dateSource": "asset-update"
     },
     "nieuwe-doelenstraat-12.lod2": {
-      "updatedAt": "2026-11-22T21:28:44.052Z",
-      "version": "c038071235e3be4e",
+      "updatedAt": "2026-12-23T07:30:14.910Z",
+      "version": "e6a694b1d79e84fd",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-181-235": {
@@ -12637,18 +12637,18 @@
       "dateSource": "asset-update"
     },
     "rijksakademie": {
-      "updatedAt": "2026-11-14T07:37:00.516Z",
-      "version": "b8a59ba2871d4c35",
+      "updatedAt": "2026-12-23T04:46:45.274Z",
+      "version": "b6e60f31e3ee4231",
       "dateSource": "asset-update"
     },
     "rijksakademie.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.350Z",
-      "version": "7632b17e8e968ba4",
+      "updatedAt": "2026-12-23T07:30:14.918Z",
+      "version": "38964686b58e0c9d",
       "dateSource": "asset-update"
     },
     "rijksakademie.lod2": {
-      "updatedAt": "2026-11-14T10:46:20.475Z",
-      "version": "14a3de55b29c315a",
+      "updatedAt": "2026-12-23T07:30:14.918Z",
+      "version": "e6eba623d52786a0",
       "dateSource": "asset-update"
     },
     "rijksmuseum": {
@@ -13467,18 +13467,18 @@
       "dateSource": "asset-update"
     },
     "social-history": {
-      "updatedAt": "2026-12-22T22:39:50.211Z",
-      "version": "20f605e1381695f2",
+      "updatedAt": "2026-12-23T04:14:49.538Z",
+      "version": "0f1b9da4b72cfb46",
       "dateSource": "asset-update"
     },
     "social-history.lod1": {
-      "updatedAt": "2026-12-22T22:22:50.523Z",
-      "version": "672da1cef0c438a1",
+      "updatedAt": "2026-12-23T07:30:19.274Z",
+      "version": "86406e971970fe3d",
       "dateSource": "asset-update"
     },
     "social-history.lod2": {
-      "updatedAt": "2026-12-22T13:12:35.793Z",
-      "version": "c9e7e069b7d3d1a3",
+      "updatedAt": "2026-12-23T07:30:14.954Z",
+      "version": "d97733a3921ab835",
       "dateSource": "asset-update"
     },
     "soerabajastraat-4": {

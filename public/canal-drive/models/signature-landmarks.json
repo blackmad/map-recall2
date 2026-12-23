@@ -15891,20 +15891,20 @@
         "sourceUrl": "https://www.amstelhotel.com/history/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly architecture calibrated to the current canonical PDOK parent and large AHN5/3DBAG roof levels. Principal mansard roofs25.3–27.1m, end pavilions28.35m and central pavilion29.54m retain low3.5m terrace and8.5–11.5m river conservatory. Primary hotel/Intercontinental photos guide original masonry/window/dormer rhythm and simplified corner lion sculptures. Ornament and turrets approximate from photographs; no imported mesh or texture and no neighboring suppression."
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). All four sides drawn from straightened Gemeente Amsterdam panoramas (CC BY 4.0): red-brown brick with cream stone frames, yellow brick columns, iron balconies, the entrance porch, the river terrace and its glass lounge. The lions, capitals and city arms are simplified."
       },
       "bagYear": 1867,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -42.673248291015625,
-          0,
-          -13.260000228881836
+          -42.7400016784668,
+          -7.629394644936838e-7,
+          -17.8799991607666
         ],
         "max": [
-          43.91020965576172,
-          30.649999618530273,
-          17.475553512573242
+          44.040000915527344,
+          30.34000015258789,
+          17.65999984741211
         ]
       },
       "placement": {
@@ -15912,32 +15912,50 @@
           4.905142672706717,
           52.35999084096068
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -7.629394644936838e-7,
         "modelRotationDegrees": 163.21486459741868,
         "facadeBearingDegrees": 73.21486459741868,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 86.58345794677734,
-        "heightMetres": 30.649999618530273,
-        "depthMetres": 30.735553741455078,
-        "depthCoverage": 1.0101663724245769
+        "widthMetres": 86.78000259399414,
+        "heightMetres": 30.340000915527355,
+        "depthMetres": 35.53999900817871,
+        "depthCoverage": 1.1680710936937657
       },
-      "triangles": 20724,
-      "bytes": 251284,
+      "triangles": 39836,
+      "bytes": 420612,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "e41dd9b73159c0b8",
+        "sourceHash": "6c13235e5cab6630",
         "buildVersion": 3,
-        "bytes": 120876,
-        "triangles": 7547,
+        "bytes": 258060,
+        "triangles": 20002,
         "far": true
       },
       "lod2": {
-        "sourceHash": "e41dd9b73159c0b8",
+        "sourceHash": "6c13235e5cab6630",
         "buildVersion": 6,
-        "bytes": 14320,
-        "triangles": 820
+        "bytes": 19452,
+        "triangles": 995,
+        "cap": 1000
+      },
+      "materialOverrides": {
+        "brick": "#7a5146",
+        "ochre": "#b79a68",
+        "stone": "#d3c6a4",
+        "concrete": "#8f8a7c",
+        "bronze": "#3b403c",
+        "green": "#7c8279",
+        "frame": "#4a2a24",
+        "pink": "#ddd8c4",
+        "copper": "#5f7469",
+        "slate": "#5a6068",
+        "glass": "#3c4a50",
+        "white": "#dfddd0",
+        "gold": "#d8a83a",
+        "red": "#a8322c",
+        "canopyGlass": "#7f979b"
       }
     },
     "faralda-crane-hotel": {
@@ -16302,26 +16320,41 @@
         "northOffsetDegrees": 0,
         "source": "Native current BAG0363100012164130 footprint, current OSMw57859743. Facade assemblies and relative vertical dimensions from AtelierPRO references."
       },
+      "materialOverrides": {
+        "concrete": "#ddd6c8",
+        "stone": "#8d8078",
+        "brick": "#7c7672",
+        "ochre": "#4d4542",
+        "frame": "#393a3c",
+        "white": "#e6e6e2",
+        "glass": "#56666f",
+        "slate": "#6d7073",
+        "red": "#7f2434",
+        "green": "#9aa1a9",
+        "bronze": "#8a8f92",
+        "copper": "#6e7a4c",
+        "pink": "#e6e6e2"
+      },
       "attribution": {
         "title": "International Institute of Social History",
         "author": "Map Recall",
         "sourceUrl": "https://www.atelierpro.nl/projecten/internationaal-instituut-voor-sociale-geschiedenis",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free reconstruction of the1961 concrete cocoa warehouse transformed by AtelierPRO in1989; off-white vertical ribs, blind archives, raised entrance, library cantilever, tall harbour atrium and rounded glass pavilion. No imported meshes or image pixels. Exact BAG/OSM suppression preserves the adjacent historic warehouse and waterfront."
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). All four sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): ribbed concrete panels, the name band on round columns, the entrance steps, the window band along the water, the tall glass hall, the red-capped lobby and the red spiral stair."
       },
       "bagYear": 1905,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -38.32252883911133,
-          1.7881393032936899e-9,
-          -18.771163940429688
+          -41.400001525878906,
+          -7.629394644936838e-7,
+          -18.649999618530273
         ],
         "max": [
-          38.266510009765625,
-          25.649999618530273,
-          20.450000762939453
+          38.50102996826172,
+          28.5,
+          23.700000762939453
         ]
       },
       "placement": {
@@ -16329,33 +16362,34 @@
           4.939438,
           52.369089
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -7.629394644936838e-7,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 90,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 76.58903884887695,
-        "heightMetres": 25.649999616742136,
-        "depthMetres": 39.22116470336914,
-        "depthCoverage": 1.0431160825364132
+        "widthMetres": 79.90103149414062,
+        "heightMetres": 28.500000762939464,
+        "depthMetres": 42.35000038146973,
+        "depthCoverage": 1.1263297973795139
       },
-      "triangles": 5899,
-      "bytes": 74300,
+      "triangles": 15765,
+      "bytes": 192596,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "20f605e1381695f2",
+        "sourceHash": "0f1b9da4b72cfb46",
         "buildVersion": 2,
-        "bytes": 28544,
-        "triangles": 1424,
+        "bytes": 70668,
+        "triangles": 3504,
         "lod1SourceHash": "3d22ae7e2f796900"
       },
       "lod2": {
-        "sourceHash": "20f605e1381695f2",
+        "sourceHash": "0f1b9da4b72cfb46",
         "buildVersion": 6,
-        "bytes": 8188,
-        "triangles": 299,
-        "lod1SourceHash": "3d22ae7e2f796900"
+        "bytes": 16824,
+        "triangles": 699,
+        "lod1SourceHash": "3d22ae7e2f796900",
+        "cap": 700
       }
     },
     "dageraad": {
@@ -17163,20 +17197,20 @@
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/287",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-color architecture built at native surveyed BAG scope and scale1 with coherent footprint-clipped gable, hip and flattened-tent roofs calibrated to major AHN5 measurements, exposed arches and dormers, pale stone main gable, open polygonal corner turret and transparent courtyard frame. Thin ornament heights/spacing approximate from source photos. No neighboring rectangular suppression."
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). The three street sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): brown brick with stone bands and hoods, the stone middle with its tall gable, the two corner towers and the open bell turret, the plainer rear wing and the house beside it. The walls round the rear court are plain."
       },
       "bagYear": 1902,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -36.099998474121094,
-          -3.814697322468419e-7,
-          -26.579999923706055
+          -35.65998840332031,
+          -7.629394644936838e-7,
+          -27.553260803222656
         ],
         "max": [
-          31.070175170898438,
-          38.79999923706055,
-          42.6747932434082
+          31.200000762939453,
+          39.5,
+          42.42000961303711
         ]
       },
       "placement": {
@@ -17184,32 +17218,48 @@
           4.87881,
           52.35871
         ],
-        "altitudeMetres": -3.814697322468419e-7,
+        "altitudeMetres": -7.629394644936838e-7,
         "modelRotationDegrees": 335,
         "facadeBearingDegrees": 245,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 69.25479316711426,
-        "heightMetres": 38.79999961853028,
-        "depthMetres": 67.17017364501953,
-        "depthCoverage": 0.9595739092145648
+        "widthMetres": 69.97327041625977,
+        "heightMetres": 39.500000762939464,
+        "depthMetres": 66.85998916625977,
+        "depthCoverage": 0.9551427023751395
       },
-      "triangles": 28655,
-      "bytes": 319340,
+      "triangles": 31214,
+      "bytes": 356928,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7bfa24618fe8730b",
+        "sourceHash": "abe0485db1bf86c7",
         "buildVersion": 3,
-        "bytes": 190976,
-        "triangles": 11128,
+        "bytes": 238548,
+        "triangles": 15176,
         "far": true
       },
       "lod2": {
-        "sourceHash": "7bfa24618fe8730b",
+        "sourceHash": "abe0485db1bf86c7",
         "buildVersion": 6,
-        "bytes": 15324,
-        "triangles": 702
+        "bytes": 23352,
+        "triangles": 996,
+        "cap": 1000
+      },
+      "materialOverrides": {
+        "brick": "#8e6d5c",
+        "stone": "#cdc2a4",
+        "concrete": "#9b998c",
+        "ochre": "#8f7a63",
+        "frame": "#6b3322",
+        "white": "#e4e2d6",
+        "bronze": "#34383a",
+        "red": "#7a3020",
+        "slate": "#555b62",
+        "glass": "#46555c",
+        "dark": "#2b2a28",
+        "canopyGlass": "#9fb4b8",
+        "green": "#e4e2d6"
       }
     },
     "kinderkookkafe": {
@@ -17836,26 +17886,47 @@
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
+      "materialOverrides": {
+        "greyBrick": "#6c5850",
+        "brick": "#5e4642",
+        "pink": "#e6e4dc",
+        "frame": "#a8a69a",
+        "glass": "#535f67",
+        "blue": "#2f76b0",
+        "sandstone": "#5b9ccc",
+        "stone": "#a18d82",
+        "white": "#ecebe4",
+        "concrete": "#aeb2b3",
+        "ochre": "#a1987f",
+        "copper": "#d3793b",
+        "bronze": "#3d3f42",
+        "red": "#c2463d",
+        "green": "#4f9a69",
+        "gold": "#e2b33a",
+        "slate": "#4d4f52",
+        "canopyGlass": "#a5b1b5",
+        "voidLining": "#1d1f22"
+      },
       "attribution": {
         "title": "NDSM Scheepsbouwloods",
         "author": "Map Recall",
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/528251",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original flat-color native shipbuilding warehouse; survey-derived six-bay rooflights, high transverse mallenzolder and low attached halls. Brick/steel grid, tall glazed groups and blue doors, physical open entry. Independent shipyard buildings and existing Faralda/Treehouse retained; no downloaded mesh or photo pixels."
+        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 roofs; all four sides, the yard office and the transformer house measured on straightened 2021-2025 municipal panoramas; graffiti invented; no pixels or meshes imported."
       },
       "bagYear": 1900,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -102.4121322631836,
-          -4.5414762439577316e-7,
-          -99.01078033447266
+          -102.20460510253906,
+          0,
+          -99.22293853759766
         ],
         "max": [
-          102.43496704101562,
-          24.278945922851562,
-          99.47207641601562
+          102.66841888427734,
+          24.27899932861328,
+          99.24211883544922
         ]
       },
       "placement": {
@@ -17869,25 +17940,27 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 204.84709930419922,
-        "heightMetres": 24.278946376999187,
-        "depthMetres": 198.48285675048828,
-        "depthCoverage": 0.9974012902034587
+        "widthMetres": 204.8730239868164,
+        "heightMetres": 24.27899932861328,
+        "depthMetres": 198.46505737304688,
+        "depthCoverage": 0.997311846095713
       },
-      "triangles": 12804,
-      "bytes": 169076,
+      "triangles": 31347,
+      "bytes": 402884,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "469ab4e8fd283a52",
-        "buildVersion": 2,
-        "bytes": 45064,
-        "triangles": 2383
+        "sourceHash": "65ee4af7f730da40",
+        "buildVersion": 3,
+        "bytes": 160124,
+        "triangles": 8786,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "469ab4e8fd283a52",
+        "sourceHash": "65ee4af7f730da40",
         "buildVersion": 6,
-        "bytes": 29496,
-        "triangles": 1482
+        "bytes": 28620,
+        "triangles": 1144,
+        "cap": 1200
       }
     },
     "midwest": {
@@ -40327,15 +40400,25 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#6f4437",
-        "greyBrick": "#5f392f",
-        "stone": "#d3c8ae",
-        "slate": "#4b5159",
+        "brick": "#7a5344",
+        "greyBrick": "#574239",
+        "stone": "#d9d2c0",
+        "slate": "#555c64",
         "glass": "#566672",
-        "frame": "#d9d3c2",
+        "frame": "#e4dfd2",
         "dark": "#22262a",
         "white": "#e8e2d2",
-        "concrete": "#8e8f8c"
+        "concrete": "#6d7376",
+        "bronze": "#3a3532",
+        "ochre": "#a06a35",
+        "red": "#a8322c",
+        "pink": "#e6dcc8",
+        "blue": "#2446a8",
+        "gold": "#e8b53a",
+        "paintBlack": "#1f2022",
+        "copper": "#4c5f55",
+        "green": "#4d6b45",
+        "voidLining": "#17191a"
       },
       "attribution": {
         "title": "Fatih Mosque",
@@ -40343,7 +40426,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Fatih-moskee_(Amsterdam)",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the twin-tower front, pointed door arches, blind arcade, rose window, tower window pairs, belfries and caps measured by eye from the 2024-2025 municipal panoramas, no pixels or meshes imported."
+        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Rozengracht, Bloemstraat and Akoleienstraat walls measured on straightened 2018-2025 municipal panoramas, no pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -40508,14 +40591,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -18.402000427246094,
-          -4.7683716530855236e-8,
-          -33.90299987792969
+          -18.69671058654785,
+          -0.0520666129887104,
+          -33.914794921875
         ],
         "max": [
-          22.030242919921875,
-          39.099998474121094,
-          25.048999786376953
+          21.737817764282227,
+          40.5,
+          25.80982780456543
         ]
       },
       "placement": {
@@ -40523,31 +40606,32 @@
           4.878529449896342,
           52.37319802988356
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.0520666129887104,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 159.2579452957218,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 58.95199966430664,
-        "heightMetres": 39.09999852180481,
-        "depthMetres": 40.43224334716797,
-        "depthCoverage": 1.004028888680605
+        "widthMetres": 59.72462272644043,
+        "heightMetres": 40.55206661298871,
+        "depthMetres": 40.43452835083008,
+        "depthCoverage": 1.004085630763101
       },
-      "triangles": 16417,
-      "bytes": 201872,
+      "triangles": 18889,
+      "bytes": 237816,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c4626b9ef776e46b",
+        "sourceHash": "6e80fd275eb522b7",
         "buildVersion": 2,
-        "bytes": 64524,
-        "triangles": 2864
+        "bytes": 119616,
+        "triangles": 5734
       },
       "lod2": {
-        "sourceHash": "c4626b9ef776e46b",
+        "sourceHash": "6e80fd275eb522b7",
         "buildVersion": 6,
-        "bytes": 10284,
-        "triangles": 328
+        "bytes": 17892,
+        "triangles": 594,
+        "cap": 800
       }
     },
     "chassekerk": {
@@ -42223,18 +42307,16 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "slate": "#34383d",
-        "copper": "#8d7a5a",
-        "ochre": "#c99a5b",
-        "bronze": "#9a6f3e",
-        "glass": "#6e8497",
-        "green": "#6f8f84",
-        "frame": "#1f2226",
-        "dark": "#1a1c1f",
-        "concrete": "#8d8d89",
-        "red": "#7a4328",
-        "white": "#e8e4d8",
-        "greyBrick": "#6f6044"
+        "ochre": "#b98b58",
+        "bronze": "#4b4640",
+        "glass": "#5d6f7a",
+        "green": "#dfe2e2",
+        "frame": "#26292c",
+        "dark": "#1c1d1f",
+        "concrete": "#8b8c8a",
+        "greyBrick": "#54585d",
+        "stone": "#77787a",
+        "canopyGlass": "#93aeb3"
       },
       "attribution": {
         "title": "Hotel Jakarta",
@@ -42242,7 +42324,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Hotel_Jakarta",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the BAG footprint and 3DBAG LoD2.2 massing; glazed plinth, timber-lined loggia grid, perforated copper-coloured panels, rotating-door drum and timber-and-glass atrium roof measured by eye from Commons photographs (2022, 2023) and municipal panoramas (2024, 2025), no pixels or meshes imported."
+        "modifications": "Original texture-free flat-colour geometry on 3DBAG wall lines and roof heights (CC BY 4.0). All sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): stepped timber room boxes behind glass in grey and brown panels, the two-storey glass ground floor, the winter garden, the glass prow with its timber roof, the shaft with the name."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -42355,14 +42437,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -22.76300048828125,
-          -0.0010000000474974513,
-          -15.97599983215332
+          -23.030000686645508,
+          -3.814697322468419e-7,
+          -15.967903137207031
         ],
         "max": [
-          73.73126220703125,
-          32.900001525878906,
-          28.155000686645508
+          73.4179916381836,
+          33.099998474121094,
+          28.515369415283203
         ]
       },
       "placement": {
@@ -42370,31 +42452,32 @@
           4.921889467933162,
           52.37939697615155
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -3.814697322468419e-7,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 79.5,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 96.4942626953125,
-        "heightMetres": 32.901001525926404,
-        "depthMetres": 44.13100051879883,
-        "depthCoverage": 0.7033949716097996
+        "widthMetres": 96.4479923248291,
+        "heightMetres": 33.099998855590826,
+        "depthMetres": 44.483272552490234,
+        "depthCoverage": 0.7090097633485851
       },
-      "triangles": 18227,
-      "bytes": 286380,
+      "triangles": 17102,
+      "bytes": 212616,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a3c90950b8489ac9",
+        "sourceHash": "8007abbd94ff4dcd",
         "buildVersion": 2,
-        "bytes": 124692,
-        "triangles": 6373
+        "bytes": 109560,
+        "triangles": 5886
       },
       "lod2": {
-        "sourceHash": "a3c90950b8489ac9",
+        "sourceHash": "8007abbd94ff4dcd",
         "buildVersion": 6,
-        "bytes": 33248,
-        "triangles": 1473
+        "bytes": 20780,
+        "triangles": 790,
+        "cap": 700
       }
     },
     "odessa": {
@@ -52332,8 +52415,9 @@
       "lod2": {
         "sourceHash": "4fc0fcd2df2a866a",
         "buildVersion": 6,
-        "bytes": 34000,
-        "triangles": 1499
+        "bytes": 22904,
+        "triangles": 897,
+        "cap": 900
       }
     },
     "max-euwe-centrum": {
@@ -102984,12 +103068,19 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#6f5247",
-        "red": "#8b5040",
-        "white": "#eeebe2",
-        "stone": "#c9c4b6",
-        "glass": "#3d474c",
-        "dark": "#2c2f30"
+        "brick": "#7a665a",
+        "stone": "#93846c",
+        "glass": "#4a555c",
+        "greyBrick": "#564a43",
+        "slate": "#5a514c",
+        "frame": "#e9e7de",
+        "pink": "#e4e1d6",
+        "concrete": "#8b8f90",
+        "bronze": "#3b3d3e",
+        "ochre": "#e2ddcf",
+        "copper": "#8d7c68",
+        "canopyGlass": "#a9b6ba",
+        "voidLining": "#1c1e1f"
       },
       "attribution": {
         "title": "Rijksakademie van beeldende kunsten (Cavaleriekazerne)",
@@ -102997,7 +103088,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Sarphatistraat_470",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Sarphatistraat ranges, entrance pavilion, north-east gable and Singelgracht range laid out from the 2016-2021 municipal panoramas; no pixels or meshes imported."
+        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Sarphatistraat range, the riding hall, the Singelgracht range and the glass pavilion measured on straightened 2019-2021 municipal panoramas; no pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -103373,14 +103464,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -73.35199737548828,
-          0,
-          -48.64699935913086
+          -74.0135498046875,
+          -1.9073486612342094e-7,
+          -49.037113189697266
         ],
         "max": [
           47.4630012512207,
           21.444000244140625,
-          49.284000396728516
+          49.88143539428711
         ]
       },
       "placement": {
@@ -103388,32 +103479,32 @@
           4.91826111,
           52.36275879
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.9073486612342094e-7,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 71.07292522716045,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 120.81499862670898,
-        "heightMetres": 21.444000244140625,
-        "depthMetres": 97.93099975585938,
-        "depthCoverage": 1.3019276755631397
+        "widthMetres": 121.4765510559082,
+        "heightMetres": 21.44400043487549,
+        "depthMetres": 98.91854858398438,
+        "depthCoverage": 1.3150564821056152
       },
-      "triangles": 22527,
-      "bytes": 255284,
+      "triangles": 17990,
+      "bytes": 221824,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b8a59ba2871d4c35",
-        "buildVersion": 3,
-        "bytes": 144488,
-        "triangles": 8915,
-        "far": true
+        "sourceHash": "b6e60f31e3ee4231",
+        "buildVersion": 2,
+        "bytes": 74960,
+        "triangles": 3389
       },
       "lod2": {
-        "sourceHash": "b8a59ba2871d4c35",
+        "sourceHash": "b6e60f31e3ee4231",
         "buildVersion": 6,
-        "bytes": 12540,
-        "triangles": 450
+        "bytes": 21592,
+        "triangles": 898,
+        "cap": 900
       }
     },
     "werf-kromhout": {
@@ -135424,15 +135515,17 @@
       },
       "bagYear": 1890,
       "materialOverrides": {
-        "brick": "#7b4b49",
-        "stone": "#dccaa2",
-        "sandstone": "#c2b08a",
-        "white": "#ece8de",
-        "glass": "#7f9fa8",
-        "slate": "#6f7470",
-        "dark": "#2e3230",
-        "bronze": "#2e3230",
-        "greyBrick": "#7a7d7a"
+        "brick": "#7d4d47",
+        "greyBrick": "#6a4039",
+        "stone": "#b3a68e",
+        "sandstone": "#c6bba4",
+        "frame": "#ebe8de",
+        "pink": "#e2ded2",
+        "glass": "#5d6e78",
+        "slate": "#54585b",
+        "bronze": "#2f3331",
+        "copper": "#6d3a2a",
+        "concrete": "#8c8c86"
       },
       "attribution": {
         "title": "Kantoorgebouw Nieuwe Doelenstraat 12 / Binnen-Amstel, Amsterdam (F.W.M. Poggenbeek for Labouchere Oyens, 1889-1890)",
@@ -135528,14 +135621,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -12.76992130279541,
-          -9.536743306171047e-8,
-          -16.534780502319336
+          -13.047062873840332,
+          -4.768371808516747e-10,
+          -17.01384925842285
         ],
         "max": [
-          18.32429313659668,
+          18.446311950683594,
           23.208999633789062,
-          18.72270393371582
+          18.80718231201172
         ]
       },
       "placement": {
@@ -135543,31 +135636,32 @@
           4.89491089,
           52.36778226
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -4.768371808516747e-10,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 35.257484436035156,
-        "heightMetres": 23.208999729156496,
-        "depthMetres": 31.09421443939209,
-        "depthCoverage": 1.026211697669706
+        "widthMetres": 35.82103157043457,
+        "heightMetres": 23.2089996342659,
+        "depthMetres": 31.493374824523926,
+        "depthCoverage": 1.0393853077400634
       },
-      "triangles": 14330,
-      "bytes": 196356,
+      "triangles": 7901,
+      "bytes": 128312,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b6a7a27b02f56a1c",
+        "sourceHash": "81c848adbaabf59d",
         "buildVersion": 2,
-        "bytes": 54948,
-        "triangles": 2396
+        "bytes": 49556,
+        "triangles": 1873
       },
       "lod2": {
-        "sourceHash": "b6a7a27b02f56a1c",
+        "sourceHash": "81c848adbaabf59d",
         "buildVersion": 6,
-        "bytes": 10304,
-        "triangles": 286
+        "bytes": 14420,
+        "triangles": 500,
+        "cap": 500
       }
     },
     "school-raamplein-1": {
@@ -253197,8 +253291,9 @@
       "lod2": {
         "sourceHash": "c8868fac87e810bb",
         "buildVersion": 6,
-        "bytes": 33920,
-        "triangles": 1499
+        "bytes": 19508,
+        "triangles": 700,
+        "cap": 700
       }
     },
     "bloemgracht-20-36": {

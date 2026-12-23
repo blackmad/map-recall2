@@ -2171,16 +2171,17 @@
   }
  },
  "amstel-hotel": {
-  "sourceHash": "e41dd9b73159c0b8",
+  "sourceHash": "6c13235e5cab6630",
   "buildVersion": 3,
-  "bytes": 120876,
-  "triangles": 7547,
+  "bytes": 258060,
+  "triangles": 20002,
   "far": true,
   "lod2": {
-   "sourceHash": "e41dd9b73159c0b8",
+   "sourceHash": "6c13235e5cab6630",
    "buildVersion": 6,
-   "bytes": 14320,
-   "triangles": 820
+   "bytes": 19452,
+   "triangles": 995,
+   "cap": 1000
   }
  },
  "faralda-crane-hotel": {
@@ -2233,17 +2234,18 @@
   }
  },
  "social-history": {
-  "sourceHash": "20f605e1381695f2",
+  "sourceHash": "0f1b9da4b72cfb46",
   "buildVersion": 2,
-  "bytes": 28544,
-  "triangles": 1424,
+  "bytes": 70668,
+  "triangles": 3504,
   "lod1SourceHash": "3d22ae7e2f796900",
   "lod2": {
-   "sourceHash": "20f605e1381695f2",
+   "sourceHash": "0f1b9da4b72cfb46",
    "buildVersion": 6,
-   "bytes": 8188,
-   "triangles": 299,
-   "lod1SourceHash": "3d22ae7e2f796900"
+   "bytes": 16824,
+   "triangles": 699,
+   "lod1SourceHash": "3d22ae7e2f796900",
+   "cap": 700
   }
  },
  "dageraad": {
@@ -2356,16 +2358,17 @@
   }
  },
  "conservatorium": {
-  "sourceHash": "7bfa24618fe8730b",
+  "sourceHash": "abe0485db1bf86c7",
   "buildVersion": 3,
-  "bytes": 190976,
-  "triangles": 11128,
+  "bytes": 238548,
+  "triangles": 15176,
   "far": true,
   "lod2": {
-   "sourceHash": "7bfa24618fe8730b",
+   "sourceHash": "abe0485db1bf86c7",
    "buildVersion": 6,
-   "bytes": 15324,
-   "triangles": 702
+   "bytes": 23352,
+   "triangles": 996,
+   "cap": 1000
   }
  },
  "kinderkookkafe": {
@@ -2447,15 +2450,17 @@
   }
  },
  "ndsm-warehouse-complex": {
-  "sourceHash": "469ab4e8fd283a52",
-  "buildVersion": 2,
-  "bytes": 45064,
-  "triangles": 2383,
+  "sourceHash": "65ee4af7f730da40",
+  "buildVersion": 3,
+  "bytes": 160124,
+  "triangles": 8786,
+  "far": true,
   "lod2": {
-   "sourceHash": "469ab4e8fd283a52",
+   "sourceHash": "65ee4af7f730da40",
    "buildVersion": 6,
-   "bytes": 29496,
-   "triangles": 1482
+   "bytes": 28620,
+   "triangles": 1144,
+   "cap": 1200
   }
  },
  "midwest": {
@@ -3782,15 +3787,16 @@
   }
  },
  "fatih-moskee": {
-  "sourceHash": "c4626b9ef776e46b",
+  "sourceHash": "6e80fd275eb522b7",
   "buildVersion": 2,
-  "bytes": 64524,
-  "triangles": 2864,
+  "bytes": 119616,
+  "triangles": 5734,
   "lod2": {
-   "sourceHash": "c4626b9ef776e46b",
+   "sourceHash": "6e80fd275eb522b7",
    "buildVersion": 6,
-   "bytes": 10284,
-   "triangles": 328
+   "bytes": 17892,
+   "triangles": 594,
+   "cap": 800
   }
  },
  "chassekerk": {
@@ -3855,15 +3861,16 @@
   }
  },
  "hotel-jakarta": {
-  "sourceHash": "a3c90950b8489ac9",
+  "sourceHash": "8007abbd94ff4dcd",
   "buildVersion": 2,
-  "bytes": 124692,
-  "triangles": 6373,
+  "bytes": 109560,
+  "triangles": 5886,
   "lod2": {
-   "sourceHash": "a3c90950b8489ac9",
+   "sourceHash": "8007abbd94ff4dcd",
    "buildVersion": 6,
-   "bytes": 33248,
-   "triangles": 1473
+   "bytes": 20780,
+   "triangles": 790,
+   "cap": 700
   }
  },
  "odessa": {
@@ -4231,8 +4238,9 @@
   "lod2": {
    "sourceHash": "4fc0fcd2df2a866a",
    "buildVersion": 6,
-   "bytes": 34000,
-   "triangles": 1499
+   "bytes": 22904,
+   "triangles": 897,
+   "cap": 900
   }
  },
  "max-euwe-centrum": {
@@ -6200,16 +6208,16 @@
   }
  },
  "rijksakademie": {
-  "sourceHash": "b8a59ba2871d4c35",
-  "buildVersion": 3,
-  "bytes": 144488,
-  "triangles": 8915,
-  "far": true,
+  "sourceHash": "b6e60f31e3ee4231",
+  "buildVersion": 2,
+  "bytes": 74960,
+  "triangles": 3389,
   "lod2": {
-   "sourceHash": "b8a59ba2871d4c35",
+   "sourceHash": "b6e60f31e3ee4231",
    "buildVersion": 6,
-   "bytes": 12540,
-   "triangles": 450
+   "bytes": 21592,
+   "triangles": 898,
+   "cap": 900
   }
  },
  "werf-kromhout": {
@@ -7432,15 +7440,16 @@
   }
  },
  "nieuwe-doelenstraat-12": {
-  "sourceHash": "b6a7a27b02f56a1c",
+  "sourceHash": "81c848adbaabf59d",
   "buildVersion": 2,
-  "bytes": 54948,
-  "triangles": 2396,
+  "bytes": 49556,
+  "triangles": 1873,
   "lod2": {
-   "sourceHash": "b6a7a27b02f56a1c",
+   "sourceHash": "81c848adbaabf59d",
    "buildVersion": 6,
-   "bytes": 10304,
-   "triangles": 286
+   "bytes": 14420,
+   "triangles": 500,
+   "cap": 500
   }
  },
  "school-raamplein-1": {
@@ -9835,8 +9844,9 @@
   "lod2": {
    "sourceHash": "c8868fac87e810bb",
    "buildVersion": 6,
-   "bytes": 33920,
-   "triangles": 1499
+   "bytes": 19508,
+   "triangles": 700,
+   "cap": 700
   }
  },
  "bloemgracht-20-36": {
