@@ -14156,6 +14156,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var PILASTER_M = 0.42;
   var PILASTER_MIN_M = 0.2;
+  var PILASTER_MIN_STATED_M = 0.14;
   var PILASTER_CAP_M = 0.05;
   var PILASTER_CLEAR_M = 0.03;
   function pilasterFit(c2, x) {
@@ -14167,7 +14168,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     }
     if (a0 - PILASTER_CAP_M >= lo && a1 + PILASTER_CAP_M <= hi) return { a0, a1, cap: PILASTER_CAP_M };
     const b0 = Math.max(a0, lo + PILASTER_CLEAR_M), b1 = Math.min(a1, hi - PILASTER_CLEAR_M);
-    return b1 - b0 >= PILASTER_MIN_M ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
+    return b1 - b0 >= (c2.registerForce?.includes("corner-pilasters") ? PILASTER_MIN_STATED_M : PILASTER_MIN_M) ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
   }
   var ROW_FRAME_M = 0.07;
   function doorSpan(c2) {

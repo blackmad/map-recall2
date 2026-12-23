@@ -1375,7 +1375,8 @@
         "w749242498",
         "w749242497",
         "w747868956",
-        "w749242502"
+        "w749242502",
+        "w747868967"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -13372,7 +13373,8 @@
         "w749356522",
         "w749356523",
         "w749386975",
-        "w749386976"
+        "w749386976",
+        "NL.IMBAG.Pand.0363100012178656"
       ],
       "footprint": {
         "centre": [
@@ -13402,6 +13404,16 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The garden side, the courtyard side and the choir are guessed."
       },
+      "materialOverrides": {
+        "brick": "#6a564c",
+        "sandstone": "#e0d8bc",
+        "stone": "#ddd6bf",
+        "ochre": "#e9e4d3",
+        "bronze": "#85898b",
+        "slate": "#5b5a58",
+        "glass": "#6f7f88",
+        "concrete": "#8d8b86"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -13410,7 +13422,7 @@
           -24.297420501708984
         ],
         "max": [
-          12.710000038146973,
+          13.949999809265137,
           21.579999923706055,
           23.649999618530273
         ]
@@ -13428,33 +13440,23 @@
       "extent": {
         "widthMetres": 47.94742012023926,
         "heightMetres": 21.57999994754791,
-        "depthMetres": 43.00999927520752,
-        "depthCoverage": 1.0567652674401928
+        "depthMetres": 44.249999046325684,
+        "depthCoverage": 1.0872323381640656
       },
-      "triangles": 7572,
-      "bytes": 92788,
+      "triangles": 7596,
+      "bytes": 92936,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "lod2": {
-        "sourceHash": "4bb2fadd4ea6ab87",
-        "buildVersion": 6,
-        "bytes": 8728,
-        "triangles": 229
-      },
-      "materialOverrides": {
-        "brick": "#6a564c",
-        "sandstone": "#e0d8bc",
-        "stone": "#ddd6bf",
-        "ochre": "#e9e4d3",
-        "bronze": "#85898b",
-        "slate": "#5b5a58",
-        "glass": "#6f7f88",
-        "concrete": "#8d8b86"
-      },
       "lod1": {
-        "sourceHash": "4bb2fadd4ea6ab87",
+        "sourceHash": "d9a5f7bf71785412",
         "buildVersion": 2,
-        "bytes": 37216,
-        "triangles": 1544
+        "bytes": 37428,
+        "triangles": 1560
+      },
+      "lod2": {
+        "sourceHash": "d9a5f7bf71785412",
+        "buildVersion": 6,
+        "bytes": 9168,
+        "triangles": 253
       }
     },
     "schreierstoren": {
