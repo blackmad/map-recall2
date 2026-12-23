@@ -112,3 +112,48 @@ export function partyWallGaps(runs: readonly SharedRun[], cuts: (i: number, z: n
   }
   return out;
 }
+
+/** A slit you can look into: rays this far apart (m), started this far in front of the walls, followed this far in. */
+const RAY_STEP_M = 0.02, RAY_FRONT_M = 1, RAY_DEPTH_M = 3;
+/** Neighbouring rays that must all pass for a slit: under this it is a hairline no rider sees. */
+export const SLIT_M = 0.05;
+
+const crosses = (ax: number, ay: number, bx: number, by: number, s: Segment): boolean => {
+  const o = (x0: number, y0: number, x1: number, y1: number, x: number, y: number) => (x1 - x0) * (y - y0) - (y1 - y0) * (x - x0);
+  return o(ax, ay, bx, by, s[0], s[1]) * o(ax, ay, bx, by, s[2], s[3]) <= 0 && o(s[0], s[1], s[2], s[3], ax, ay) * o(s[0], s[1], s[2], s[3], bx, by) <= 0;
+};
+export const inRing = (x: number, y: number, ring: readonly XY[]): boolean => {
+  let c = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) if ((ring[i][1] > y) !== (ring[j][1] > y) && x < (ring[j][0] - ring[i][0]) * (y - ring[i][1]) / (ring[j][1] - ring[i][1]) + ring[i][0]) c = !c;
+  return c;
+};
+
+/**
+ * The width of the slit a passer-by sees at one end of a shared run (m, 0: closed). `gapNear` measures how far apart
+ * the two buildings' walls stand, so it also counts a run end inside a block, where neither draws its party wall and
+ * the nearest walls belong to another side. This looks: rays along the run from RAY_FRONT_M outside its end to
+ * RAY_DEPTH_M inside; a ray counts when it starts in the open (in none of `rings`) and crosses no wall of `walls`
+ * (every building's cut at this height, not the pair's alone). Only rays between the two outlines (and 10 cm
+ * beside them) count: beyond is one house set back behind the other, open air in life too.
+ */
+export function slitAt(run: SharedRun, end: 0 | 1, walls: readonly Segment[], rings: readonly (readonly XY[])[]): number {
+  const [p, q] = end ? [run.p1, run.p0] : [run.p0, run.p1], len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+  const ux = (q[0] - p[0]) / len, uy = (q[1] - p[1]) / len, wide = run.sep + 0.1, deep = Math.min(RAY_DEPTH_M, len * 0.9);
+  const reach = RAY_FRONT_M + wide;
+  const near = walls.filter(s => segPoint(s, p[0] + ux * deep / 2, p[1] + uy * deep / 2) <= deep / 2 + reach);
+  // Between two houses: one on each side of the run. Two outlines over each other share a line with open air beside it.
+  const mid: XY = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], side = run.sep + 0.3;
+  for (const o of [side, -side]) if (!rings.some(r => inRing(mid[0] - uy * o, mid[1] + ux * o, r))) return 0;
+  // The mouth, not a place deep in the slit where one run hands over to the next.
+  const front: XY = [p[0] - ux * RAY_FRONT_M, p[1] - uy * RAY_FRONT_M];
+  if (near.some(s => segPoint(s, front[0], front[1]) < Math.min(0.3, run.sep + 0.05))) return 0;
+  let best = 0, open = 0;
+  for (let k = Math.round(-wide / RAY_STEP_M); k <= wide / RAY_STEP_M; k++) {
+    const ox = p[0] - uy * k * RAY_STEP_M, oy = p[1] + ux * k * RAY_STEP_M;
+    const ax = ox - ux * RAY_FRONT_M, ay = oy - uy * RAY_FRONT_M, bx = ox + ux * deep, by = oy + uy * deep;
+    const free = !near.some(s => crosses(ax, ay, bx, by, s)) && !rings.some(r => inRing(ax, ay, r));
+    open = free ? open + RAY_STEP_M : 0;
+    best = Math.max(best, open);
+  }
+  return best;
+}
