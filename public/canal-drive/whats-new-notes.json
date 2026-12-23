@@ -3,6 +3,90 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The archive in the cocoa warehouse",
+      "text": "The Institute of Social History on the Cruquiusweg looks like the old cocoa warehouse it is: ribbed white concrete, small windows in threes, round columns under the name, and the wide steps with their planted walls. On the water side you find the long window band and the tall glass hall.",
+      "where": [
+        4.93944,
+        52.36909
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-social-history-before.jpg",
+          "alt": "A white block with four large glass bays that do not exist",
+          "caption": "Cruquiusweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-social-history-after.jpg",
+          "alt": "The white warehouse with windows in groups of three, round columns and the institute's name over the entrance",
+          "caption": "Cruquiusweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Hotel Jakarta, room by room",
+      "text": "The timber-lined rooms of Hotel Jakarta step left and right from floor to floor, as they do on the tip of the Java island. The glass corner, the indoor garden and the tall name on the north side are there too.",
+      "where": [
+        4.92189,
+        52.3794
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-hotel-jakarta-before.jpg",
+          "alt": "A dark building with an orange box for every room",
+          "caption": "Javakade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-hotel-jakarta-after.jpg",
+          "alt": "A grey and brown building with staggered timber-lined windows over a tall glass ground floor",
+          "caption": "Javakade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Conservatorium hotel in brick and stone",
+      "text": "The old savings bank on the Van Baerlestraat has its real front: wide arched windows under stone hoods, the carved entrance gable, turrets and the stone corner that you see from the Museumplein. It was plain red before.",
+      "where": [
+        4.87881,
+        52.35871
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-conservatorium-before.jpg",
+          "alt": "A bright red building with narrow round windows and a bare stone foot",
+          "caption": "Van Baerlestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-conservatorium-after.jpg",
+          "alt": "A brown brick and cream stone building with wide arched windows, stone hoods and turrets",
+          "caption": "Van Baerlestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Amstel Hotel from the river",
+      "text": "The Amstel Hotel was a grey-green box. Now it has its brown and yellow brick, balconies, attic windows and gilded name, with the terrace and glass lounge along the water and the iron canopy at the front door.",
+      "where": [
+        4.90514,
+        52.35999
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-amstel-hotel-before.jpg",
+          "alt": "A grey-green box on a plain stone foot",
+          "caption": "Amstel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-amstel-hotel-after.jpg",
+          "alt": "A brown and yellow brick hotel with balconies, attic windows and a glass lounge at the water",
+          "caption": "Amstel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Felix Meritis, a temple on the canal",
       "text": "The big stone front on the Keizersgracht now has its tall columns with leafy capitals, garlands over the windows and small panes in every sash, and the pediment on top. Round the back, the two houses on the Prinsengracht are there as well.",
       "where": [

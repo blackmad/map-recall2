@@ -41625,7 +41625,7 @@
       "facingOffsetDegrees": 0,
       "materialOverrides": {
         "ochre": "#b98b58",
-        "bronze": "#6d5d47",
+        "bronze": "#4b4640",
         "glass": "#5d6f7a",
         "green": "#dfe2e2",
         "frame": "#26292c",
@@ -41781,16 +41781,16 @@
         "depthCoverage": 0.7090097633485851
       },
       "triangles": 17102,
-      "bytes": 212612,
+      "bytes": 212616,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4d13b442d0d918dc",
+        "sourceHash": "8007abbd94ff4dcd",
         "buildVersion": 2,
         "bytes": 109560,
         "triangles": 5886
       },
       "lod2": {
-        "sourceHash": "4d13b442d0d918dc",
+        "sourceHash": "8007abbd94ff4dcd",
         "buildVersion": 6,
         "bytes": 20780,
         "triangles": 790,

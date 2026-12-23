@@ -3815,12 +3815,12 @@
   }
  },
  "hotel-jakarta": {
-  "sourceHash": "4d13b442d0d918dc",
+  "sourceHash": "8007abbd94ff4dcd",
   "buildVersion": 2,
   "bytes": 109560,
   "triangles": 5886,
   "lod2": {
-   "sourceHash": "4d13b442d0d918dc",
+   "sourceHash": "8007abbd94ff4dcd",
    "buildVersion": 6,
    "bytes": 20780,
    "triangles": 790,
