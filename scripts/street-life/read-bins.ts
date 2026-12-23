@@ -4,18 +4,21 @@
 //   curl -s 'https://api.data.amsterdam.nl/v1/objectenopenbareruimte/afvalbakken?_format=csv' -o bins.csv
 //   npx tsx scripts/street-life/read-bins.ts bins.csv        then bin-model.py, then build-street-bins.ts bins.csv
 //
+// With --containers types.csv it reads the underground waste containers instead (containerRecords.ts), for container-model.py.
+//
 // For each bin up to VIEWS photos: a strip of 5 by 2.8 m at the bin's distance, with the recorded place in the middle, 100 bins to
-// a file in artifacts/street-life/bins; <n>.json says for each [record, camera x, y (Rijksdriehoek), distance].
+// a file in artifacts/street-life/bins or /containers; <n>.json says for each [record, camera x, y (Rijksdriehoek), distance].
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 import { lngLatToRd, rdToLngLat } from '../../src/canalRecall/rdCoordinates.ts';
 import { toLocal } from '../../src/canalRecall/terraces/extract.ts';
 import { captureYear, listPanosNear } from '../panoramas/pick.ts';
 import { binRecords } from './binRecords.ts';
+import { containerRecords } from './containerRecords.ts';
 
 type P2 = readonly [number, number];
-const OUT = 'artifacts/street-life/bins', W = 250, H = 140, PER_M = 50, FOOT_M = 0.4, EYE_M = 2.44, VIEWS = 3, NEAR_M = 2.8, FAR_M = 9.5, APART_M = 2, JOBS = 10;
-const records = binRecords(readFileSync(process.argv[2], 'utf8'));
+const o = process.argv.indexOf('--containers'), CONTAINERS = o > 0, OUT = `artifacts/street-life/${CONTAINERS ? 'containers' : 'bins'}`, W = 250, H = 140, PER_M = 50, FOOT_M = 0.4, EYE_M = 2.44, VIEWS = CONTAINERS ? 2 : 3, NEAR_M = 2.8, FAR_M = 9.5, APART_M = 2, JOBS = 10;
+const text = readFileSync(process.argv[2], 'utf8'), records: { rd: readonly [number, number] }[] = CONTAINERS ? containerRecords(text, readFileSync(process.argv[o + 1], 'utf8')) : binRecords(text);
 mkdirSync(OUT, { recursive: true });
 interface Strip { record: number; rd: P2; d: number; px: Buffer }
 async function strips(record: number): Promise<Strip[]> {
@@ -45,5 +48,5 @@ for (let part = 0; part * PART < records.length; part++) {
   got.sort((a, b) => a.record - b.record);
   if (got.length) await sharp(Buffer.concat(got.map(s => s.px)), { raw: { width: W, height: H * got.length, channels: 3 } }).jpeg({ quality: 90 }).toFile(`${name}.jpg`);
   writeFileSync(`${name}.json`, JSON.stringify(got.map(s => [s.record, +s.rd[0].toFixed(2), +s.rd[1].toFixed(2), +s.d.toFixed(2)])));
-  if (part % 10 === 0) console.log(`${part * PART + todo.length} of ${records.length} bins, ${got.length} strips in this part`);
+  if (part % 10 === 0) console.log(`${part * PART + todo.length} of ${records.length}, ${got.length} strips in this part`);
 }

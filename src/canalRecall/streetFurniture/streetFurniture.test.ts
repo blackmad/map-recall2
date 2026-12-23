@@ -7,6 +7,7 @@ import { STREET_FURNITURE_TONES } from '../look/palette.ts';
 import { CONTAINER_DRUM_SHARE, HOOPS_PER_RACK, URINAL_PAIR_M, containerModelId, containerYaw, instancesOf } from './placement.ts';
 import { BGT_KIND, URINAL_SUBTYPE, containerSubtype, lampStyle, polygonTest, tileKeyOf, urinalCount } from './extract.ts';
 import { StreetIndex } from './streetIndex.ts';
+import { facing } from './frontReading.ts';
 import type { FurnitureRecord } from './extract.ts';
 
 /** Triangle counts per model: a change here is a deliberate geometry change (update with the reason). */
@@ -237,4 +238,14 @@ test('abri posters stand clear of the ad panel (feedback 35fab1ea)', () => {
   }
   assert.equal(near.length, 12, 'two posters, two triangles each');
   assert.ok(near.every(g => g >= 0.015), `poster offsets ${[...new Set(near.map(g => g.toFixed(3)))].join(', ')}`);
+});
+
+test('a container opens where the photos show it, square to its row, and keeps the guess when they disagree', () => {
+  const at = (back: number, turned: number, there = 0.9) => ({ back: back * Math.PI / 180, cos: Math.cos(turned * Math.PI / 180), sin: Math.sin(turned * Math.PI / 180), there });
+  // Seen from the east and the north-east, the opening to the camera's left and right: it looks north-east, the row runs 10 degrees off east.
+  const a = facing(10 * Math.PI / 180, [at(0, 80), at(120, -25)])!;
+  assert.ok(Math.abs(a * 180 / Math.PI - 100) < 0.01, String(a));
+  assert.equal(facing(0, [at(0, 0), at(0, 180)]), null);
+  assert.equal(facing(0, [at(0, 0, 0.1)]), null);
+  assert.equal(containerYaw({ id: 'a', kind: 'container', subtype: 'rest', lng: 4.9, lat: 52.37, heading: 20, facing: 110, front: 110 }), -110 * Math.PI / 180);
 });

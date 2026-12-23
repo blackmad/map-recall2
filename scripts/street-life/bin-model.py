@@ -3,7 +3,7 @@ what a ready-made picture network (MobileNet v2, trained on ImageNet, Apache 2.0
 
     venv/bin/python -I scripts/street-life/bin-model.py --test <labels dir>
     venv/bin/python -I scripts/street-life/bin-model.py --teach <labels dir>    # writes scripts/street-life/bin-rule.json
-    venv/bin/python -I scripts/street-life/bin-model.py [--shard 0/2]           # bins/<n>.jpg -> bins/<n>.sure.json
+    venv/bin/python -I scripts/street-life/bin-model.py                          # bins/<n>.jpg -> bins/<n>.sure.json
 
 A strip (read-bins.ts) is STRIP_W by STRIP_H, 50 pixels a metre at the distance of the recorded place, that place in the
 middle, one below the other. For each it writes how sure it is, in percent, at every STEP_M from -2.5 m to 2.5 m.
@@ -83,14 +83,13 @@ if '--test' in sys.argv or '--teach' in sys.argv:
 else:
     rule = json.load(open(RULE))
     flat, base = np.array(rule['flat']), rule['base']
-    mine, of = map(int, sys.argv[sys.argv.index('--shard') + 1].split('/')) if '--shard' in sys.argv else (0, 1)
-    for k, n in enumerate(sorted(n for n in os.listdir(BASE) if n.endswith('.jpg'))):
+    for n in sorted(n for n in os.listdir(BASE) if n.endswith('.jpg')):
         out = f'{BASE}/{n[:-4]}.sure.json'
-        if k % of != mine or os.path.exists(out):
+        if os.path.exists(out):
             continue
         s = Image.open(f'{BASE}/{n}').convert('RGB')
         ims = [s.crop((0, i * STRIP_H, STRIP_W, (i + 1) * STRIP_H)) for i in range(s.height // STRIP_H)]
-        p = np.concatenate([seen(ims[i:i + 20]) @ flat + base for i in range(0, len(ims), 20)])
+        p = np.concatenate([seen(ims[i:i + 5]) @ flat + base for i in range(0, len(ims), 5)])
         with open(out, 'w') as f:
             json.dump({'at': [round(float(v) / 50 - STRIP_W / 100, 3) for v in AT], 'sure': [[int(min(100, max(0, round(100 * v)))) for v in r] for r in p]}, f, separators=(',', ':'))
         print(n, len(ims), flush=True)
