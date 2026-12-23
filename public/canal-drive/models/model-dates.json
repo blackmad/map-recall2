@@ -6546,6 +6546,11 @@
       "version": "40be641726603959",
       "dateSource": "asset-update"
     },
+    "karlskrona-hof": {
+      "updatedAt": "2026-12-23T06:22:20.362Z",
+      "version": "8d3f77ca46c50d38",
+      "dateSource": "asset-update"
+    },
     "kattenkabinet": {
       "updatedAt": "2026-12-02T01:04:02.967Z",
       "version": "b7bbf9910863e3d7",
@@ -7936,6 +7941,31 @@
       "version": "a6f98135d3bd8452",
       "dateSource": "asset-update"
     },
+    "libau-loodsen": {
+      "updatedAt": "2026-12-23T06:13:50.694Z",
+      "version": "df937c766d2f97da",
+      "dateSource": "asset-update"
+    },
+    "libau-noord-oost": {
+      "updatedAt": "2026-12-23T06:09:52.978Z",
+      "version": "94b5d33a0ce46cd3",
+      "dateSource": "asset-update"
+    },
+    "libau-noord-west": {
+      "updatedAt": "2026-12-23T06:09:35.586Z",
+      "version": "a630633f3e0f39cd",
+      "dateSource": "asset-update"
+    },
+    "libau-park": {
+      "updatedAt": "2026-12-23T06:02:02.586Z",
+      "version": "347193a19de40e70",
+      "dateSource": "asset-update"
+    },
+    "libau-zuid": {
+      "updatedAt": "2026-12-23T06:17:20.526Z",
+      "version": "ac845c409a1269f5",
+      "dateSource": "asset-update"
+    },
     "lieverdje": {
       "updatedAt": "2026-10-17T12:49:20.334Z",
       "version": "f7a9c22f444051bc",
@@ -8454,6 +8484,16 @@
     "melkweg.lod1": {
       "updatedAt": "2026-12-14T08:41:12.744Z",
       "version": "79ec5f3733f4920f",
+      "dateSource": "asset-update"
+    },
+    "memel-153": {
+      "updatedAt": "2026-12-23T05:58:01.158Z",
+      "version": "78df6d8c68a21df1",
+      "dateSource": "asset-update"
+    },
+    "memel-west": {
+      "updatedAt": "2026-12-23T06:02:36.278Z",
+      "version": "cc9cc14e195cd3ca",
       "dateSource": "asset-update"
     },
     "mercatorplein-noordtoren": {
