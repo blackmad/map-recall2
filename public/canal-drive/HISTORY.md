@@ -1,5 +1,25 @@
 # Canal Recall — what is built
 
+## What stands, hangs and lies in the streets, from photos and registers (2026-12-23)
+
+- **Plants on the fronts, within 5 km of the Dam** (`front-leaves-v1`, `?frontLeaves=0`). `read-fronts.ts` lays two panoramas flat on each house wall and
+  keeps what is green in both; `plant-model.py` (a free picture model, DeepLab on MobileNet) judges each find. On a hand-read sample 94 of 100 are plants (74 by
+  colour alone) and 83 % of the plants are kept. 64,181 of 169,344 finds are drawn, as leaf tufts in the outline the photos show. A plant before a door the
+  game draws moves beside it or goes. A third of the shrubs hung half a metre to a metre and a half above the pavement, because a pot, a bicycle or a car hid
+  their foot: they now reach the ground, and scraps under six cells that hang higher go.
+- **Bollards** (`street-posts-v1`, `?streetPosts=0`). No register has the amsterdammertjes (BGT: 75). `read-posts.ts` finds dark uprights a metre high where the
+  sight lines of several panoramas cross, to about 20 cm; `post-model.py` judges them with a ridge rule on 280 labelled cut-outs (98 of 100 right, 93 % kept;
+  55 of 56 random finds right by eye): 8,533 in the 13 cells of the centre. The later city has other posts (brown and steel tubes, capped and stout
+  ones), which are not drawn yet. In the cells that were read (`readCells.json`) the game no longer invents rows along the canals.
+- **Waste bins** (`street-bins-v1`, `?streetBins=0`). The register has 9,329, a metre or more off and many gone: 2,643 are drawn, where a photo shows one.
+- **Underground containers** stood with their mouth to the nearest road. `container-fronts.ts` writes the direction the photos show into the furniture tiles:
+  3,422 of 13,253 turn, 1,852 of them half round. About 19 in 20 right by eye. Run it again after `scripts/street-furniture/build.ts`.
+- **Lamps on wires** (`hanging-lights-v1`, `?hangingLights=0`): 9,614 lamps and their wires from the lighting register. 20 of 24 sampled photos show the lamp
+  exactly there. Heights are a guess from the register's class (8 is drawn at 8.6 m), within a metre on seven photos.
+- **Covers** (`road-covers-v1`, `?roadCovers=0`): 116,979 manholes and 4,571 hydrants from Waternet's and the city's registers, 0.1 to 0.5 m from the photo's.
+- The hanging parts and covers draw near the rider only. Frame time on a real machine is not measured.
+- `npm run frame -- --before` reads the old files with one git call; one call a file took minutes once a change touched thousands.
+
 ## Brick colours read from the street panoramas (2026-12-23)
 
 - **Why.** Brick redness came from the aerial photo, which hardly knows: rank agreement 0.26 with 22 roads read by eye. A street could be half red, half
