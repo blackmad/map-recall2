@@ -512,6 +512,45 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Windows sit in the wall on 23 more landmarks",
+      "text": "On these buildings the glass and its white frame were stuck on the outside of the wall. Now each window stands back in a real opening, so you see the thickness of the brick around it. Among them are the Nieuwe Kerk, the Bijenkorf, the Concertgebouw, the Tropenmuseum and the warehouses on the Oostelijke Handelskade.",
+      "where": [
+        4.89181,
+        52.37427
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-windows-in-wall-gravenstraat-before.jpg",
+          "alt": "The brick hall of the Nieuwe Kerk with arched windows lying on the outside of the wall",
+          "caption": "Gravenstraat — Before",
+          "guard": {
+            "target": [
+              0.41,
+              0,
+              0.36,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-windows-in-wall-gravenstraat-after.jpg",
+          "alt": "The same hall with its arched windows set back behind the red brick arches",
+          "caption": "Gravenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-windows-in-wall-eggertstraat-before.jpg",
+          "alt": "Small brick shops against the Nieuwe Kerk with white window frames stuck on the wall",
+          "caption": "Eggertstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-windows-in-wall-eggertstraat-after.jpg",
+          "alt": "The same shops with their windows standing back between brick piers",
+          "caption": "Eggertstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Fewer small-paned windows on old houses",
       "text": "Old houses in the centre mostly have large panes under a small top light. The game drew a grid of small panes on two out of three houses from before 1860. It is now three in ten, the share we counted in street photos.",
       "where": [

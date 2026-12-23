@@ -599,15 +599,17 @@
     }
   },
   "concertgebouw": {
-    "sourceHash": "aee9cd05a4552c1c",
+    "sourceHash": "f1b68c4c3e69132e",
     "buildVersion": 2,
-    "bytes": 131764,
-    "triangles": 6958,
+    "bytes": 140832,
+    "triangles": 7673,
+    "lod1SourceHash": "3a4e50987721dfab",
     "lod2": {
-      "sourceHash": "aee9cd05a4552c1c",
+      "sourceHash": "f1b68c4c3e69132e",
       "buildVersion": 6,
-      "bytes": 32552,
-      "triangles": 1402
+      "bytes": 32696,
+      "triangles": 1413,
+      "lod1SourceHash": "3a4e50987721dfab"
     }
   },
   "heineken-experience-amsterdam": {
@@ -919,15 +921,17 @@
     }
   },
   "haarlemmerpoort": {
-    "sourceHash": "a60fc7de798bc3da",
+    "sourceHash": "1b1fc0878b79ef4f",
     "buildVersion": 2,
-    "bytes": 19060,
-    "triangles": 632,
+    "bytes": 19876,
+    "triangles": 688,
+    "lod1SourceHash": "e757752825dd162b",
     "lod2": {
-      "sourceHash": "a60fc7de798bc3da",
+      "sourceHash": "1b1fc0878b79ef4f",
       "buildVersion": 6,
-      "bytes": 4492,
-      "triangles": 80
+      "bytes": 4508,
+      "triangles": 80,
+      "lod1SourceHash": "e757752825dd162b"
     }
   },
   "scheepvaarthuis": {
@@ -978,16 +982,17 @@
     }
   },
   "de-bijenkorf": {
-    "sourceHash": "be425a43122036ae",
-    "buildVersion": 3,
-    "bytes": 158608,
-    "triangles": 9334,
-    "far": true,
+    "sourceHash": "f3ef298122ed4337",
+    "buildVersion": 2,
+    "bytes": 83296,
+    "triangles": 3690,
+    "lod1SourceHash": "fb94265abf2fda0e",
     "lod2": {
-      "sourceHash": "be425a43122036ae",
+      "sourceHash": "f3ef298122ed4337",
       "buildVersion": 6,
       "bytes": 30952,
-      "triangles": 1487
+      "triangles": 1487,
+      "lod1SourceHash": "fb94265abf2fda0e"
     }
   },
   "gashouder": {
@@ -1037,16 +1042,17 @@
     }
   },
   "nieuwe-kerk": {
-    "sourceHash": "c49b96114df384b4",
-    "buildVersion": 3,
-    "bytes": 142728,
-    "triangles": 8260,
-    "far": true,
+    "sourceHash": "ad1279b0567652f0",
+    "buildVersion": 2,
+    "bytes": 116652,
+    "triangles": 6411,
+    "lod1SourceHash": "c1d8ac22a33bef06",
     "lod2": {
-      "sourceHash": "c49b96114df384b4",
+      "sourceHash": "ad1279b0567652f0",
       "buildVersion": 6,
-      "bytes": 21728,
-      "triangles": 918
+      "bytes": 22204,
+      "triangles": 939,
+      "lod1SourceHash": "c1d8ac22a33bef06"
     }
   },
   "buiksloterkerk": {
@@ -1850,15 +1856,17 @@
     }
   },
   "huize-lydia": {
-    "sourceHash": "abd833b9f8937fb0",
+    "sourceHash": "f9b848da20dc1e65",
     "buildVersion": 2,
-    "bytes": 54812,
-    "triangles": 2862,
+    "bytes": 74336,
+    "triangles": 4538,
+    "lod1SourceHash": "db3ded995b3cbac9",
     "lod2": {
-      "sourceHash": "abd833b9f8937fb0",
+      "sourceHash": "f9b848da20dc1e65",
       "buildVersion": 6,
-      "bytes": 8092,
-      "triangles": 306
+      "bytes": 8136,
+      "triangles": 307,
+      "lod1SourceHash": "db3ded995b3cbac9"
     }
   },
   "eye-filmmuseum": {
@@ -1882,16 +1890,17 @@
     }
   },
   "sint-nicolaas": {
-    "sourceHash": "1d3e4d68af0b7185",
-    "buildVersion": 3,
-    "bytes": 166876,
-    "triangles": 9948,
-    "far": true,
+    "sourceHash": "d408635a0da17b62",
+    "buildVersion": 2,
+    "bytes": 125140,
+    "triangles": 7180,
+    "lod1SourceHash": "9b2f41ba9d4e690b",
     "lod2": {
-      "sourceHash": "1d3e4d68af0b7185",
+      "sourceHash": "d408635a0da17b62",
       "buildVersion": 6,
       "bytes": 18996,
-      "triangles": 948
+      "triangles": 948,
+      "lod1SourceHash": "9b2f41ba9d4e690b"
     }
   },
   "sexmuseum-venustempel": {
@@ -2150,15 +2159,17 @@
     }
   },
   "social-history": {
-    "sourceHash": "f973eebbd45c5181",
+    "sourceHash": "20f605e1381695f2",
     "buildVersion": 2,
-    "bytes": 21492,
-    "triangles": 833,
+    "bytes": 28544,
+    "triangles": 1424,
+    "lod1SourceHash": "3d22ae7e2f796900",
     "lod2": {
-      "sourceHash": "f973eebbd45c5181",
+      "sourceHash": "20f605e1381695f2",
       "buildVersion": 6,
       "bytes": 8188,
-      "triangles": 299
+      "triangles": 299,
+      "lod1SourceHash": "3d22ae7e2f796900"
     }
   },
   "dageraad": {
@@ -2307,11 +2318,11 @@
     }
   },
   "beest-boulders": {
-    "sourceHash": "9271394a61922c8a",
-    "buildVersion": 3,
-    "bytes": 147560,
-    "triangles": 9392,
-    "far": true
+    "sourceHash": "517681393723d674",
+    "buildVersion": 2,
+    "bytes": 109024,
+    "triangles": 6393,
+    "lod1SourceHash": "9271394a61922c8a"
   },
   "klimmuur-centraal": {
     "lod2": {
@@ -3470,16 +3481,17 @@
     }
   },
   "symphony": {
-    "sourceHash": "5a29a115a58cc54b",
-    "buildVersion": 3,
-    "bytes": 269920,
-    "triangles": 19447,
-    "far": true,
+    "sourceHash": "a56b15028beebb25",
+    "buildVersion": 2,
+    "bytes": 139428,
+    "triangles": 8991,
+    "lod1SourceHash": "cebe84e79a4158d6",
     "lod2": {
-      "sourceHash": "5a29a115a58cc54b",
+      "sourceHash": "a56b15028beebb25",
       "buildVersion": 6,
-      "bytes": 30460,
-      "triangles": 1490
+      "bytes": 30868,
+      "triangles": 1491,
+      "lod1SourceHash": "cebe84e79a4158d6"
     }
   },
   "ij-toren": {
@@ -4370,16 +4382,17 @@
     }
   },
   "tropenmuseum": {
-    "sourceHash": "4dfb465d22da447d",
-    "buildVersion": 3,
-    "bytes": 268988,
-    "triangles": 18519,
-    "far": true,
+    "sourceHash": "f920744d6291f7db",
+    "buildVersion": 2,
+    "bytes": 177876,
+    "triangles": 11683,
+    "lod1SourceHash": "1920ab1b157cc4fc",
     "lod2": {
-      "sourceHash": "4dfb465d22da447d",
+      "sourceHash": "f920744d6291f7db",
       "buildVersion": 6,
       "bytes": 33512,
-      "triangles": 1500
+      "triangles": 1500,
+      "lod1SourceHash": "1920ab1b157cc4fc"
     }
   },
   "roeterseiland-rec-a": {
@@ -4757,15 +4770,17 @@
     }
   },
   "abn-amro-hoofdkantoor": {
-    "sourceHash": "3b83fd89d6c7c5b9",
+    "sourceHash": "a8a36cbf403903f4",
     "buildVersion": 2,
-    "bytes": 112696,
-    "triangles": 6288,
+    "bytes": 142520,
+    "triangles": 8766,
+    "lod1SourceHash": "c1cefcc6fde03126",
     "lod2": {
-      "sourceHash": "3b83fd89d6c7c5b9",
+      "sourceHash": "a8a36cbf403903f4",
       "buildVersion": 6,
-      "bytes": 38760,
-      "triangles": 2382
+      "bytes": 39236,
+      "triangles": 2461,
+      "lod1SourceHash": "c1cefcc6fde03126"
     }
   },
   "wolkenkrabber": {
@@ -6079,16 +6094,17 @@
     }
   },
   "industrieele-groote-club": {
-    "sourceHash": "462f3daf5e712949",
-    "buildVersion": 3,
-    "bytes": 122460,
-    "triangles": 6957,
-    "far": true,
+    "sourceHash": "1d527ea715dcbad2",
+    "buildVersion": 2,
+    "bytes": 113712,
+    "triangles": 6416,
+    "lod1SourceHash": "172688679f5bce28",
     "lod2": {
-      "sourceHash": "462f3daf5e712949",
+      "sourceHash": "1d527ea715dcbad2",
       "buildVersion": 6,
-      "bytes": 11884,
-      "triangles": 457
+      "bytes": 11960,
+      "triangles": 461,
+      "lod1SourceHash": "172688679f5bce28"
     }
   },
   "splendor": {
@@ -6170,15 +6186,17 @@
     }
   },
   "meervaart": {
-    "sourceHash": "ba0441d4bf9950a1",
+    "sourceHash": "9aa7225f4879d32c",
     "buildVersion": 2,
-    "bytes": 45964,
-    "triangles": 1138,
+    "bytes": 46880,
+    "triangles": 1222,
+    "lod1SourceHash": "3ef7eefe5b66586a",
     "lod2": {
-      "sourceHash": "ba0441d4bf9950a1",
+      "sourceHash": "9aa7225f4879d32c",
       "buildVersion": 6,
-      "bytes": 9688,
-      "triangles": 287
+      "bytes": 9808,
+      "triangles": 295,
+      "lod1SourceHash": "3ef7eefe5b66586a"
     }
   },
   "universiteitstheater": {
@@ -6471,15 +6489,17 @@
     }
   },
   "oba-staatsliedenbuurt": {
-    "sourceHash": "4bf62c68cb43bf9f",
+    "sourceHash": "fe4a8c7942e02c5e",
     "buildVersion": 2,
-    "bytes": 75744,
-    "triangles": 3354,
+    "bytes": 104492,
+    "triangles": 5666,
+    "lod1SourceHash": "4f461ebf2bd01af8",
     "lod2": {
-      "sourceHash": "4bf62c68cb43bf9f",
+      "sourceHash": "fe4a8c7942e02c5e",
       "buildVersion": 6,
       "bytes": 13752,
-      "triangles": 402
+      "triangles": 402,
+      "lod1SourceHash": "4f461ebf2bd01af8"
     }
   },
   "room-mate-aitana": {
@@ -7135,16 +7155,17 @@
     }
   },
   "klapmutsenveem-30": {
-    "sourceHash": "c1615dba31223a3e",
-    "buildVersion": 3,
-    "bytes": 321252,
-    "triangles": 23766,
-    "far": true,
+    "sourceHash": "ebb243adb1b6d21e",
+    "buildVersion": 2,
+    "bytes": 288792,
+    "triangles": 21755,
+    "lod1SourceHash": "f71462c761951deb",
     "lod2": {
-      "sourceHash": "c1615dba31223a3e",
+      "sourceHash": "ebb243adb1b6d21e",
       "buildVersion": 6,
-      "bytes": 25400,
-      "triangles": 1500
+      "bytes": 25076,
+      "triangles": 1500,
+      "lod1SourceHash": "f71462c761951deb"
     }
   },
   "depot-scheepvaartmuseum": {
@@ -8088,16 +8109,17 @@
     }
   },
   "molenwerf-2-10": {
-    "sourceHash": "6bf156ec9075b6e0",
-    "buildVersion": 3,
-    "bytes": 266788,
-    "triangles": 21429,
-    "far": true,
+    "sourceHash": "c5e7098a3b72ac37",
+    "buildVersion": 2,
+    "bytes": 155764,
+    "triangles": 11496,
+    "lod1SourceHash": "9a79c8b645867abc",
     "lod2": {
-      "sourceHash": "6bf156ec9075b6e0",
+      "sourceHash": "c5e7098a3b72ac37",
       "buildVersion": 6,
-      "bytes": 26992,
-      "triangles": 1446
+      "bytes": 27208,
+      "triangles": 1457,
+      "lod1SourceHash": "9a79c8b645867abc"
     }
   },
   "hoofdweg-kramer": {
@@ -8275,16 +8297,17 @@
     }
   },
   "harmoniehof-staal": {
-    "sourceHash": "2028328064dde604",
-    "buildVersion": 3,
-    "bytes": 244464,
-    "triangles": 17991,
-    "far": true,
+    "sourceHash": "12a3d9391994c26e",
+    "buildVersion": 2,
+    "bytes": 218188,
+    "triangles": 16375,
+    "lod1SourceHash": "4795f7e7258dbe84",
     "lod2": {
-      "sourceHash": "2028328064dde604",
+      "sourceHash": "12a3d9391994c26e",
       "buildVersion": 6,
-      "bytes": 18872,
-      "triangles": 713,
+      "bytes": 18444,
+      "triangles": 695,
+      "lod1SourceHash": "4795f7e7258dbe84",
       "cap": 600
     }
   },
@@ -8480,16 +8503,17 @@
     }
   },
   "stuyt-hilligaert-noord": {
-    "sourceHash": "14ff398110924ee5",
-    "buildVersion": 3,
-    "bytes": 159324,
-    "triangles": 10961,
-    "far": true,
+    "sourceHash": "9319f36c57b188d4",
+    "buildVersion": 2,
+    "bytes": 129164,
+    "triangles": 8447,
+    "lod1SourceHash": "368bc20ab8dfa249",
     "lod2": {
-      "sourceHash": "14ff398110924ee5",
+      "sourceHash": "9319f36c57b188d4",
       "buildVersion": 6,
       "bytes": 15836,
       "triangles": 631,
+      "lod1SourceHash": "368bc20ab8dfa249",
       "cap": 700
     }
   },
@@ -8996,15 +9020,17 @@
     }
   },
   "epen-roelof-hartstraat": {
-    "sourceHash": "df0cd576380fa328",
+    "sourceHash": "7983b23ee24e0fb2",
     "buildVersion": 2,
-    "bytes": 68760,
-    "triangles": 4535,
+    "bytes": 74676,
+    "triangles": 5210,
+    "lod1SourceHash": "f28f5a9607576485",
     "lod2": {
-      "sourceHash": "df0cd576380fa328",
+      "sourceHash": "7983b23ee24e0fb2",
       "buildVersion": 6,
-      "bytes": 12308,
-      "triangles": 600,
+      "bytes": 12176,
+      "triangles": 599,
+      "lod1SourceHash": "f28f5a9607576485",
       "cap": 600
     }
   },
@@ -9061,15 +9087,17 @@
     }
   },
   "vorkink-burenstraat": {
-    "sourceHash": "7cb7eaba14bf01a0",
+    "sourceHash": "18a1092461cff8bc",
     "buildVersion": 2,
-    "bytes": 66708,
-    "triangles": 3725,
+    "bytes": 72008,
+    "triangles": 4141,
+    "lod1SourceHash": "8633f88b0eefa634",
     "lod2": {
-      "sourceHash": "7cb7eaba14bf01a0",
+      "sourceHash": "18a1092461cff8bc",
       "buildVersion": 6,
       "bytes": 14168,
       "triangles": 600,
+      "lod1SourceHash": "8633f88b0eefa634",
       "cap": 600
     }
   },
@@ -9087,15 +9115,17 @@
     }
   },
   "vorkink-doormanstraat": {
-    "sourceHash": "dae4284ede751f90",
+    "sourceHash": "04062a8966d3e098",
     "buildVersion": 2,
-    "bytes": 89188,
-    "triangles": 5446,
+    "bytes": 97072,
+    "triangles": 6088,
+    "lod1SourceHash": "9b5ffdefc9160f52",
     "lod2": {
-      "sourceHash": "dae4284ede751f90",
+      "sourceHash": "04062a8966d3e098",
       "buildVersion": 6,
       "bytes": 13716,
       "triangles": 599,
+      "lod1SourceHash": "9b5ffdefc9160f52",
       "cap": 600
     }
   },
@@ -9151,15 +9181,17 @@
     }
   },
   "peters-amstelveenseweg": {
-    "sourceHash": "f27813af217486a9",
+    "sourceHash": "ba9672ff084a8654",
     "buildVersion": 2,
-    "bytes": 80008,
-    "triangles": 4871,
+    "bytes": 85656,
+    "triangles": 5409,
+    "lod1SourceHash": "229d97783fc6bc4d",
     "lod2": {
-      "sourceHash": "f27813af217486a9",
+      "sourceHash": "ba9672ff084a8654",
       "buildVersion": 6,
       "bytes": 14140,
       "triangles": 598,
+      "lod1SourceHash": "229d97783fc6bc4d",
       "cap": 600
     }
   },
@@ -10413,15 +10445,17 @@
     }
   },
   "prins-hendrikkade-176": {
-    "sourceHash": "adedd94ce0723741",
+    "sourceHash": "245cee821278943f",
     "buildVersion": 2,
-    "bytes": 36780,
-    "triangles": 1384,
+    "bytes": 37036,
+    "triangles": 1408,
+    "lod1SourceHash": "1ae6242d49549dac",
     "lod2": {
-      "sourceHash": "adedd94ce0723741",
+      "sourceHash": "245cee821278943f",
       "buildVersion": 6,
       "bytes": 12744,
-      "triangles": 454
+      "triangles": 454,
+      "lod1SourceHash": "1ae6242d49549dac"
     }
   },
   "prins-hendrikkade-159-161": {
