@@ -357,6 +357,11 @@ class RecallStore {
       && routeNameKey(state.featureSnapshot.name) === key);
   }
 
+  /** Whether anything at all has been met in the city; false on a rider's first ride. */
+  hasMetAny(cityId: string): boolean {
+    return Object.values(this.states).some(state => state.featureSnapshot.cityId === cityId);
+  }
+
   /** Per-name familiarity used only as a small route preference. */
   routeMastery(cityId: string, now = Date.now()): Record<string, number> {
     return routeMasteryFromStates(Object.values(this.states), cityId, now);
