@@ -71,7 +71,8 @@ import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLook
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
 import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.js';
 import { paintNoise } from './groundNoise.js';
-import { FLAT_GROUND_GAIN } from './groundLight.js';
+import { FLAT_GROUND_GAIN, keepsLift, litGain } from './groundLight.js';
+import { lightLookFrom } from '../rendererShared/livelyLight.js';
 import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT } from './roadsFirst.js';
 import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTracks.js';
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
@@ -79,7 +80,7 @@ import { groundPrefetchFlag, prefetchStep, PREFETCH_MAX_MS, PREFETCH_POLL_MS, ty
 import { defaultGroundWorkers, FOCUS_RANK_BASE, AFFINITY_WINDOW, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, PULL_DEPTH, sharedNeighbours } from './groundWorkers.js';
 import { cutClone, fadeClone, groundProgram, type GroundMarking } from './groundMaterial.js';
 import { MARKING_FADE_STRENGTH } from '../look/markingFade.js';
-import { flatLayerTones } from '../overviewTiles/layerColours.js';
+import { flatLayerTones, toneRgb, VERTEX_TOP_TONES } from '../overviewTiles/layerColours.js';
 import { MotionEstimate, aheadRankXY, lookAheadEnabled } from '../streamingLookAhead.js';
 import { hitchBegin, hitchEnd, hitchMark } from '../engine/hitchRecorder.js';
 import { uploadCoordinator } from '../engine/uploadCoordinator.js';
@@ -469,6 +470,8 @@ const CUT: Partial<Record<GroundLayer, 'r' | 'g'>> = {
 /** Polygon-offset rank of coplanar ground layers (later wins), as the prototype. */
 /** Materials that are objects on the ground, not the ground: lit by the rig as is (no FLAT_GROUND_GAIN). */
 const UNGAINED = new Set(['hedge', 'furniture', 'bollard', 'tram', 'track']);
+/** Layers painted in the pavement tone of the road look (makeMaterials `pavingMap`). */
+const PAVEMENT_LAYERS = new Set(['land', 'paving', 'square']);
 const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
 /** redDedupe (lane R5-C1, issue #262): the red on its own plane, two offset steps over the asphalt (paint and rails above it); `?redDedupe=0` keeps OFFSET. */
 export const RED_OFFSET: Partial<Record<GroundLayer, number>> = { ...OFFSET, cycle: 4, paint: 5, tram: 6 };
@@ -700,7 +703,7 @@ export class OwnGround {
   private startWorkers(root: string, early: boolean, count: number): void {
     this.manifestFollows = early && this.railRetryOn && !!this.opts.rails;
     try {
-      const init = { type: 'init', root, ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
+      const init = { type: 'init', root, light: lightLookFrom(), ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
       for (let i = 0; i < count; i++) {
         const worker = new Worker(this.opts.workerUrl);
         const wi = i;
@@ -1442,6 +1445,15 @@ export class OwnGround {
     // The basemap's tones are look/sunny.ts `groundTokens` (basemapPalette.ts); the ground fades from the same strings.
     // One table with the overview tiles (overviewTiles/layerColours.ts), so the flat map and the fading ground agree.
     const flat = flatLayerTones(groundPalette(this.opts.groundLook)) as Record<string, readonly number[] | string | 'vertex'>;
+    // The livelier light lifts every tone; the pale and the coloured layers go back to their own (groundLight.ts litGain).
+    // Paving, bare land and squares are painted in the road look's pavement, bridge decks in their vertex tone.
+    for (const [layer, m] of Object.entries(M)) {
+      if (UNGAINED.has(layer) || keepsLift(layer)) continue;
+      const base = PAVEMENT_LAYERS.has(layer) ? lookTones.pavement : layer === 'deckTop' ? VERTEX_TOP_TONES.deckTop : flat[layer];
+      if (!base || base === 'vertex') continue;
+      const [r, g, b] = litGain(toneRgb(base));
+      m.color.r *= r; m.color.g *= g; m.color.b *= b;
+    }
     // Lever 2 of the #161 design note (look/markingFade.ts, `?markingFade=1`): far paint and cycle-path red fade into the
     // asphalt's albedo (its texture averages to the base tone; the material colour carries the ground gain).
     const asphaltAlbedo = new THREE.Color(`rgb(${asphaltBase.map(Math.round).join(',')})`).multiplyScalar(UNGAINED.has('asphalt') ? 1 : FLAT_GROUND_GAIN).toArray();
