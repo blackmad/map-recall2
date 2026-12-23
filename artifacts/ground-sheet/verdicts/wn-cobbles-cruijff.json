@@ -1,0 +1,18 @@
+{
+ "pair": "wn-cobbles-cruijff",
+ "sheet": "/tmp/blind6-key",
+ "n": 2,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the large flat grey slabs match the photo's dark slab square far better than 2's small cream bricks, but the photo's slabs are darker, cooler and look smaller",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "d47ba6d7f06d97986f75747adbcbd44280a97ec4",
+   "after": "8fde7f3b2e02615475b1fd080a7044e3da1731f4"
+  }
+ ],
+ "answer": "/tmp/blind6-key/answer.txt"
+}

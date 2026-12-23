@@ -10,6 +10,7 @@
 //   BGT scheiding           $BGT_SCHEIDING_DIR (default map-recall2-source-data/datasets/bgt-plazas-20261110/scheiding)
 //   rideable plazas         public/data/extracts/amsterdam/bgt-plazas-v1.json
 //   streets (site fences)   own-ground-osm-v1 ways, half-widths from osmGround.ts crossSection
+import { clearWalls } from '../../src/canalRecall/playPlaces/clearGeneric';
 import { copyFileSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -250,6 +251,7 @@ for (const k of keys) {
   const cell = out.get(k)!;
   cell.areas.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
   cell.lines.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+  cell.lines = clearWalls(cell.lines).lines; // no plaza wall where a real playground has its own
   const bytes = gzipSync(JSON.stringify(cell), { level: 9 });
   writeFileSync(join(STAGING, 'cells', `${k}.json.gz`), bytes);
   report.bytes += bytes.byteLength;

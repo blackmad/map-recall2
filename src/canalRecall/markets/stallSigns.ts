@@ -2,13 +2,13 @@
  * Lettered boards on the markets (lane markets-always-20261222): trade names over the stalls, the poffertjes stand and
  * the De Hallen entrance on the Ten Katestraat. Pure except paintSigns, which draws on the 2D context it is given.
  *
- * All words share one texture (ATLAS_PX square). A stall board's mesh points at the first cell; the instance colour's red
+ * All words share one texture (ATLAS_W x ATLAS_H). A stall board's mesh points at the first cell; the instance colour's red
  * and green carry the offset to its own cell (marketLayer.ts signMaterial), so all boards are one draw per shape. The
  * words are trades, not firms: no register says who stands where.
  */
 import { Soup, STALL, type GoodsKind, type MarketMesh } from './stallKit.js';
 
-export const ATLAS_PX = 1024;
+export const ATLAS_W = 1024, ATLAS_H = 1536;
 const CELL_W = 512, CELL_H = 80;
 export type SignCell = { text: string; bg: string; ink: string; font: string };
 export const SIGN_CELLS: readonly SignCell[] = [
@@ -24,16 +24,23 @@ export const SIGN_CELLS: readonly SignCell[] = [
   { text: 'STOFFEN', bg: '#7a3f8f', ink: '#ffeecb', font: '700 54px "Trebuchet MS", Arial, sans-serif' },
   { text: 'TASSEN & HOEDEN', bg: '#d1552d', ink: '#fff4df', font: '700 46px "Trebuchet MS", Arial, sans-serif' },
   { text: 'Poffertjes', bg: '#c22a30', ink: '#ffffff', font: 'italic 700 62px Georgia, serif' },
+  { text: 'Curiosa', bg: '#3f3226', ink: '#f0d9a0', font: 'italic 700 60px Georgia, serif' },
+  { text: 'VINTAGE', bg: '#e6b83c', ink: '#3a2430', font: '700 58px "Trebuchet MS", Arial, sans-serif' },
+  { text: 'BOEKEN', bg: '#1f3a33', ink: '#f3e6c2', font: '700 58px Georgia, serif' },
+  { text: 'PLANTEN', bg: '#3d7f45', ink: '#fdf6dc', font: '700 56px "Trebuchet MS", Arial, sans-serif' },
+  { text: 'KIP VAN \'T SPIT', bg: '#f2c531', ink: '#b3201f', font: '700 52px "Trebuchet MS", Arial, sans-serif' },
+  { text: 'Loempia\'s', bg: '#c8322b', ink: '#ffe9a0', font: 'italic 700 60px Georgia, serif' },
 ];
 export const POFFERTJES_CELL = 11;
 export const SIGN_OF_GOODS: Readonly<Record<GoodsKind, readonly number[]>> = {
   produce: [0, 1], fish: [2, 3], cheese: [4, 5], flowers: [6, 7], fabric: [8], rack: [8], bolts: [9], general: [10],
+  flea: [12], rails: [13], books: [14], plants: [15], snacks: [16, 17],
 };
 /** Texture offset of a cell from the first one (u to the right, v down). */
-export const signOffset = (cell: number): [number, number] => [(cell % 2) * CELL_W / ATLAS_PX, Math.floor(cell / 2) * CELL_H / ATLAS_PX];
+export const signOffset = (cell: number): [number, number] => [(cell % 2) * CELL_W / ATLAS_W, Math.floor(cell / 2) * CELL_H / ATLAS_H];
 
 /** The De Hallen board and the yellow bicycle-parking sign beside it (2018-07-29 panorama), below the stall boards. */
-const HALLEN = { x: 0, y: 512, w: 640, h: 400 }, BIKES = { x: 672, y: 512, w: 320, h: 320 };
+const HALLEN = { x: 0, y: 1024, w: 640, h: 400 }, BIKES = { x: 672, y: 1024, w: 320, h: 320 };
 
 export type SignMesh = MarketMesh & { uvs: Float32Array };
 /** Upright rectangle facing +y (its left edge, seen from the front, at the larger x) with an atlas rectangle on it. */
@@ -41,7 +48,7 @@ function board(faces: { x0: number; x1: number; y: number; z0: number; z1: numbe
   const b = new Soup(), uv: number[] = [];
   for (const { x0, x1, y, z0, z1, px } of faces) {
     b.quad([x1, y, z0], [x0, y, z0], [x0, y, z1], [x1, y, z1], '#ffffff');
-    const u0 = px.x / ATLAS_PX, u1 = (px.x + px.w) / ATLAS_PX, v0 = 1 - (px.y + px.h) / ATLAS_PX, v1 = 1 - px.y / ATLAS_PX;
+    const u0 = px.x / ATLAS_W, u1 = (px.x + px.w) / ATLAS_W, v0 = 1 - (px.y + px.h) / ATLAS_H, v1 = 1 - px.y / ATLAS_H;
     uv.push(u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1);
   }
   return { ...b.done(id), uvs: Float32Array.from(uv) };

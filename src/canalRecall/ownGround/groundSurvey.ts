@@ -15,7 +15,10 @@ import { RAIL_ON_DECK, STREET_OVER_TOP_M, SURFACE_RANK } from './groundAudit.js'
 import { decodeLine, SURFACE_LAYER } from './parks.js';
 import { OPEN_GROUND_LAYER } from './groundSurface.js';
 import { decodeRoadCell } from './roadCells.js';
-import { ASPHALT_SQUARE_MIN_M2, ringAreaM2, surfaceLayer } from './roadSurfaces.js';
+import { ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, surfaceLayer } from './roadSurfaces.js';
+import { darkLanes } from './darkLanes.js';
+import type { OsmWay } from './osmGround.js';
+import { prepareWays } from './streets.js';
 
 type Vec2 = [number, number];
 
@@ -81,7 +84,7 @@ export interface SurveyRaster {
   soft: Uint8Array;
 }
 /** What the survey says lies on top at every sample. A polygon is drawn whole by the cell of its interior point (roadCells.ts). */
-export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'parksAround' | 'courtyardsAround' | 'openGroundAround' | 'roadsAround'>, r: Raster): SurveyRaster {
+export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'parksAround' | 'courtyardsAround' | 'openGroundAround' | 'roadsAround'> & Partial<Pick<CellInput, 'osm' | 'osmAround' | 'project'>>, r: Raster): SurveyRaster {
   const cls = new Uint8Array(r.w * r.h), low = new Uint8Array(r.w * r.h), stack = new Uint8Array(r.w * r.h), other = new Uint8Array(r.w * r.h), raw = new Uint8Array(r.w * r.h), soft = new Uint8Array(r.w * r.h);
   const paint = (rings: readonly (readonly Vec2[])[], c: SurveyClass, key = input.key) => { const o = key === input.key ? 0 : 1; fillRings(r, rings, k => { cls[k] = C[c]; other[k] = o; raw[k] = 0; soft[k] = c === 'water' ? 0 : 1; }); };
   for (const g of input.waterAround) for (const rings of g.polygons) paint(rings, 'water');
@@ -92,6 +95,15 @@ export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'par
   for (const s of roads) {
     const own = C[s.k === 'grass' ? 'grass' : LAYER_CLASS[s.k]!], layer = s.c === 'square' && s.k === 'asphalt' && ringAreaM2(s.rings[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(s.c, s.k), c = C[LAYER_CLASS[layer as GroundLayer]!];
     fillRings(r, s.rings, k => { cls[k] = c; other[k] = s.o || (s.h >= 1 && (s.c === 'square' || s.c === 'parking') ? 2 : 0); raw[k] = own === c ? 0 : own; soft[k] = 0; if (s.h >= 1) { if (low[k]) stack[k] = 1; } else low[k] = 1; });
+  }
+  // A bike strip the street photos show in the street's own surface is no red path (darkLanes.ts): there the street is right.
+  const ways = new Map<number, OsmWay>();
+  for (const o of [input.osm, ...(input.osmAround ?? [])]) for (const w of o?.ways ?? []) ways.set(w.id, w);
+  const lanes = input.project && ways.size ? darkLanes(prepareWays([...ways.values()], input.project)) : [];
+  if (lanes.length) {
+    const index = new RoadIndex(input.roadsAround ?? []), cycle = index.records.map((_, k) => index.mesh(k) === 'cycle');
+    index.greyLanes(lanes);
+    cycle.forEach((was, k) => { if (was && index.mesh(k) !== 'cycle') fillRings(r, index.ringsOf(k), i => { if (cls[i] === C.cycle) cls[i] = C.road; }); });
   }
   return { cls, stack, other, raw, soft };
 }
@@ -123,14 +135,14 @@ function eachSample(r: Raster, P: ArrayLike<number>, I: ArrayLike<number>, put: 
 
 export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster): DrawnRaster {
   const n = r.w * r.h, top = new Float32Array(n).fill(-Infinity), low = new Float32Array(n).fill(Infinity), layer = new Uint8Array(n).fill(255), z = new Float32Array(n).fill(NaN), under = new Uint8Array(n).fill(255);
-  // The water cut per channel, as the shader discards it.
-  const cut = [new Uint8Array(n), new Uint8Array(n)];
-  if (cell.mask) for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) for (const ch of [0, 1] as const) if (maskChannelAt(cell.mask, r.x0 + (i + 0.5) * r.res, r.y0 + (j + 0.5) * r.res, ch) < 0.5) cut[ch][j * r.w + i] = 1;
-  const drawn = GROUND_LAYERS.flatMap((l, li) => { const m = cell.layers[l], ch = CUT_CHANNEL[l]; return m?.indices && LAYER_CLASS[l] ? [{ l, li, m, gone: ch === undefined ? null : cut[ch] }] : []; });
-  for (const { l, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => { if (gone?.[k]) return; if (h > top[k]) top[k] = h; if (l !== 'water' && h < low[k]) low[k] = h; });
+  // The water cut per channel, as the shader discards it: read where a layer it cuts is drawn, once a sample (1 kept, 2 cut).
+  const mask = cell.mask, cut = [new Uint8Array(n), new Uint8Array(n)];
+  const cutAt = (k: number, ch: 0 | 1): boolean => (cut[ch][k] ||= maskChannelAt(mask!, r.x0 + (k % r.w + 0.5) * r.res, r.y0 + (Math.floor(k / r.w) + 0.5) * r.res, ch) < 0.5 ? 2 : 1) === 2;
+  const drawn = GROUND_LAYERS.flatMap((l, li) => { const m = cell.layers[l], ch = CUT_CHANNEL[l]; return m?.indices && LAYER_CLASS[l] ? [{ l, li, m, gone: ch === undefined || !mask ? null : (k: number) => cutAt(k, ch) }] : []; });
+  for (const { l, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => { if (gone?.(k)) return; if (h > top[k]) top[k] = h; if (l !== 'water' && h < low[k]) low[k] = h; });
   // Of the layers level with the top, the highest draw rank is seen.
   for (const { l, li, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => {
-    if (gone?.[k] || h < top[k] - TIE_M) return;
+    if (h < top[k] - TIE_M || gone?.(k)) return;
     if (layer[k] === 255 || (DRAW_RANK[l] ?? 0) > (DRAW_RANK[GROUND_LAYERS[layer[k]]] ?? 0)) { layer[k] = li; z[k] = h; }
   });
   // And of those just under it, one that belongs over the seen layer means the two cross here.
@@ -139,7 +151,7 @@ export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster)
     if (rank === undefined) continue;
     eachSample(r, m.positions, m.indices, (k, h) => {
       const gap = top[k] - h;
-      if (gone?.[k] || gap <= TIE_M || gap > CUT_MAX_M || layer[k] === 255) return;
+      if (gap <= TIE_M || gap > CUT_MAX_M || layer[k] === 255 || gone?.(k)) return;
       const seen = GROUND_LAYERS[layer[k]], had = SURFACE_RANK[seen];
       if (had === undefined || had >= rank || (l === 'gravel' && RAIL_ON_DECK.has(seen)) || (l === 'deckTop' && (RAIL_ON_DECK.has(seen) || (PAVED.has(seen) && gap <= STREET_OVER_TOP_M)))) return;
       if (under[k] === 255 || rank > SURFACE_RANK[GROUND_LAYERS[under[k]]]!) under[k] = li;

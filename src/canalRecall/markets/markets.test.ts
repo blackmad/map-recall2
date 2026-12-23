@@ -4,9 +4,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import { GOODS_KINDS, MARKET_PART_IDS, MARKET_TRI_CAPS, STALL, STALL_TRI_CAP, VAN, goodsPart, isSlot, roofZ } from './stallKit.ts';
-import { MARKET_MODELS } from './marketModels.ts';
+import { MARKET_MODELS, NEAR_MODELS, NEAR_TRI_CAP } from './marketModels.ts';
 import { HALLEN_ENTRANCE, OPENING, hallenGateModel, hallenInstances } from './hallenEntrance.ts';
-import { NEAR_MODELS, NEAR_TRI_CAP } from './stallGoodsNear.ts';
 import { SIGN_CELLS, SIGN_OF_GOODS, paintSigns, signOffset, signTopModel, type Painter } from './stallSigns.ts';
 import {
   FRONT_SETBACK_M, MIN_DEPTH_M, PASSAGE_EVERY, PASSAGE_M, ROOF_CLEAR_M, STALL_GAP_M,
@@ -28,14 +27,15 @@ test('every kit part stays under its triangle cap; a whole stall under STALL_TRI
     assert.equal(m.colours.length, m.positions.length);
     assert.ok([...m.positions].every(Number.isFinite), id);
   }
-  const worstGoods = Math.max(...GOODS_KINDS.map(k => MARKET_MODELS[goodsPart(k)]().triangles));
+  // Clothes rails stand by themselves, without a frame or a canvas.
+  const worstGoods = Math.max(...GOODS_KINDS.filter(k => k !== 'rails').map(k => MARKET_MODELS[goodsPart(k)]().triangles));
   const stall = Math.max(MARKET_MODELS['stall-frame']().triangles, MARKET_MODELS['stall-table']().triangles)
     + Math.max(MARKET_MODELS['roof-striped']().triangles, MARKET_MODELS['roof-parasol']().triangles) + worstGoods;
   assert.ok(stall <= STALL_TRI_CAP, `stall ${stall} > ${STALL_TRI_CAP}`);
 });
 
 test('stall parts keep inside the frame footprint: nothing past the roof overhang toward the aisle, canvas only past the ends', () => {
-  const meshes = [...MARKET_PART_IDS.filter(i => i !== 'van' && !i.startsWith('hallen')).map(id => [id, MARKET_MODELS[id]()] as const), ...Object.entries(NEAR_MODELS).map(([id, f]) => [id, f()] as const)];
+  const meshes = [...MARKET_PART_IDS.filter(i => i !== 'van' && i !== 'wagon' && !i.startsWith('shed') && !i.startsWith('hallen')).map(id => [id, MARKET_MODELS[id]()] as const), ...Object.entries(NEAR_MODELS).map(([id, f]) => [id, f()] as const)];
   for (const [id, mesh] of meshes) {
     const p = mesh.positions;
     // Canvas roofs span the whole frame pitch so neighbours butt into one tunnel; parasols overhang the table ends.
@@ -205,11 +205,12 @@ test('canopies: the Cuyp is a canvas tunnel (no parasols), Ten Kate mostly green
 });
 
 test('measured lines: stall counts in the register\'s range (Cuyp ~260 standplaatsen; Ten Kate a pedestrian block)', () => {
-  assert.deepEqual(file.markets.map(m => m.id), ['albert-cuyp', 'ten-kate', 'dapper', 'westerstraat', 'noordermarkt', 'lindengracht']);
+  assert.deepEqual(file.markets.slice(0, 6).map(m => m.id), ['albert-cuyp', 'ten-kate', 'dapper', 'westerstraat', 'noordermarkt', 'lindengracht']);
   const cuyp = frames('albert-cuyp').length, kate = frames('ten-kate').length;
   assert.ok(cuyp >= 230 && cuyp <= 280, `cuyp ${cuyp}`);
   assert.ok(kate >= 45 && kate <= 75, `ten kate ${kate}`);
-  for (const m of file.markets) for (const s of m.sides) {
+  // A traced row (tracedRows.test.ts) may keep a piece too short for a stall, or none where a routed way runs through it.
+  for (const m of file.markets.filter(x => !x.sides.some(s => s.side.startsWith('row ')))) for (const s of m.sides) {
     assert.ok(s.depthM >= MIN_DEPTH_M, `${m.id} ${s.side} depth ${s.depthM}`);
     const total = localLine(s.kerb).cum.at(-1)!;
     for (const [a, b] of s.runs) assert.ok(a >= 0 && b <= total + 1e-6 && b - a >= STALL.length, `${m.id} ${s.side} run ${a}-${b}`);

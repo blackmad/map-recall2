@@ -34,11 +34,11 @@ if(address===85)test('official85 envelope retains original metadata, visible bod
  }
 });
 test(`${address} native regular panes and recessed door remain visible and textured in ordinary and coarse wall LOD`,()=>{
- assert.equal(feature.properties.constructionYear,address===85?1746:null,'native factual year retained');assert.equal(plan.axes.length,3);assert.equal(profile.recipes[0].recipe.regularCanalFrontage!.upperRows.length,address===85?3:4);assert.ok(plan);
+ assert.equal(feature.properties.constructionYear,address===85?1746:1732,'native factual year retained');assert.equal(plan.axes.length,3);assert.equal(profile.recipes[0].recipe.regularCanalFrontage!.upperRows.length,address===85?3:4);assert.ok(plan);
  for(const look of looks)for(const mode of ['walls','coarse'] as const){
   const wall=buildFeatureChunk([feature],look,mode,streets,[profile]);
   const chunk=mode==='walls'?[wall,buildFeatureChunk([feature],look,'extras',streets,[profile])]:wall;
-  const layers=bayLookFor(String(feature.properties.id),address===85?1746:null,Number(feature.properties.height),look,undefined,profile.recipes[0].recipe).layers;
+  const layers=bayLookFor(String(feature.properties.id),address===85?1746:1732,Number(feature.properties.height),look,undefined,profile.recipes[0].recipe).layers;
   const offset=0;
   for(const w of plan.windows){const{hit,layer}=firstHit(chunk,w.left+w.width*.41,w.bottom+w.height*.39);assert.ok(hit,`${look}/${mode}/${w.part}`);assert.equal(layer,layers.upper+offset,`${look}/${mode}/${w.part}: buried glazing`);assert.ok(Math.abs(hit.distance-(3-w.out))<.003);}
   const{hit,layer}=firstHit(chunk,plan.access.axis,plan.access.bottom+.95);assert.ok(hit);assert.equal(layer,layers.door+offset,'source access has a textured door');assert.ok(Math.abs(hit.distance-(3-plan.access.out-(address===85?.020:.008)))<.003,'ordinary parent does not close raised access');

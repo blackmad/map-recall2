@@ -70,12 +70,17 @@ async function arrive(page: Page) {
   await page.waitForFunction(() => (window as any).canalRecallGame.state === 5, null, { timeout: 30_000 });
   await page.waitForFunction(() => !!(window as any).canalRecallGame._finishButtonBounds?.length, null, { timeout: 10_000 });
   // The arrival's buurt stamp: the card draws it whenever this arrival stamped a buurt.
-  await page.evaluate(() => { (window as any).canalRecallGame._finishPassportFresh = ['Jordaan']; });
-  await page.waitForTimeout(300);
+  // Saving the arrival can clear it a frame or two later, so set it until the card shows it and keeps it.
+  const stamp = page.locator('#arrival-card .arrival-stamp');
+  await expect(async () => {
+    await page.evaluate(() => { (window as any).canalRecallGame._finishPassportFresh = ['Jordaan']; });
+    await page.waitForTimeout(500);
+    await expect(stamp).toContainText('Jordaan', { timeout: 500 });
+  }).toPass({ timeout: 20_000 });
 }
 
 for (const [name, { overrides, earned }] of Object.entries(SEEDS)) {
-  test(`seed ${name}: landing, arrival card and album all count ${earned} of 89`, async ({ page }) => {
+  test(`seed ${name}: landing and album count ${earned} of 89, the arrival card names the stamp`, async ({ page }) => {
     test.setTimeout(240_000);
     await seed(page, { ...landingFixtureEntries('returning', Date.now()), ...overrides });
 
@@ -85,14 +90,10 @@ for (const [name, { overrides, earned }] of Object.entries(SEEDS)) {
 
     await openRoute(page, { travelMode: 'car', viewMode: 'chase', query: '?landmarkQuestions=0' });
     await arrive(page);
-    // The card can redraw its stamp block a frame or two after the arrival saves.
-    let text: string[] = [];
-    await expect.poll(async () => {
-      await page.evaluate(() => { (window as any).canalRecallGame._finishPassportFresh = ['Jordaan']; });
-      text = await drawnText(page);
-      return text;
-    }, { timeout: 15_000 }).toContain(`${earned} of 89 buurt stamps`);
-    expect(text.join(' | ')).not.toMatch(/NEW STAMP|STAMP AGAIN|of 393(?! places)|of 101/);
+    // The card names the stamp; since 2026-12-17 it carries no tally, so none may show either.
+    const arrivalCard = page.locator('#arrival-card');
+    await expect(arrivalCard.locator('.arrival-stamp')).toContainText('Passport stamp: Jordaan');
+    expect(await arrivalCard.innerText()).not.toMatch(/NEW STAMP|STAMP AGAIN|of 393(?! places)|of 101/);
     if (name === 'spec') await page.screenshot({ path: shot(`02-arrival-${name}`) });
 
     await page.goto('/canal-drive/');
@@ -122,7 +123,7 @@ for (const [name, { overrides, earned }] of Object.entries(SEEDS)) {
 }
 
 // The review's English on the Dutch cards (#280 defect 6).
-const ENGLISH = ['End run', 'Route setup', 'RUN', 'NEW STAMP', 'Points', 'Time', 'Distance', 'Best streak', 'RUN COMPLETE', 'New run', 'Names', 'CITY KNOWLEDGE'];
+const ENGLISH = ['End run', 'Route setup', 'RUN', 'Run', 'NEW STAMP', 'Points', 'Time', 'Distance', 'Best streak', 'RUN COMPLETE', 'Run complete', 'New run', 'Names', 'CITY KNOWLEDGE', 'City knowledge'];
 
 test('Dutch: the arrival card and the run card are Dutch; a landmark choice reads Anne Frank Huis', async ({ page }) => {
   test.setTimeout(300_000);
@@ -165,16 +166,15 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
   await page.waitForTimeout(300);
 
   await arrive(page);
-  const arrival = await drawnText(page);
+  // The arrival card is a page element since 2026-12-17; its numbers sit behind "Meer details".
+  const arrivalCard = page.locator('#arrival-card');
+  await arrivalCard.locator('.arrival-details-toggle').click();
   await page.screenshot({ path: shot('05-arrival-nl') });
-  const joined = arrival.join(' | ');
-  for (const word of ENGLISH) expect(arrival, `arrival card: no "${word}"`).not.toContain(word);
-  expect(joined).not.toMatch(/\bneighborhoods?\b|NEW STAMP|\bof 89\b|\bpoints\b|\bchain\b/);
-  if (!phone) expect(arrival).toContain('Reeks beëindigen');
-  expect(arrival).toContain('REEKS');
-  expect(arrival).toEqual(expect.arrayContaining(['Punten', 'Tijd', 'Afstand', 'KENNIS VAN DE STAD']));
-  expect(joined).toMatch(/1 stop\s+·\s+1 naam\s+·\s+150 punten/);
-  expect(joined).toContain('3 van 89 buurtstempels');
+  const arrival = await arrivalCard.innerText();
+  for (const word of ENGLISH) expect(arrival.split('\n').map(line => line.trim()), `arrival card: no "${word}"`).not.toContain(word);
+  expect(arrival).not.toMatch(/\bneighborhoods?\b|NEW STAMP|\bof 89\b|\bpoints\b|\bchain\b/);
+  for (const word of ['Aangekomen', 'Verdiende bordjes', 'Paspoortstempel: Jordaan', 'Kennis van de stad', 'Reeks beëindigen']) expect(arrival).toContain(word);
+  expect(arrival).toMatch(/Reeks 1 stop\s+·\s+1 naam\s+·\s+150 punten/);
 
   // End run: the run card.
   if (phone) await page.evaluate(() => (window as any).canalRecallGame._runFinishTap('end'));
@@ -183,6 +183,7 @@ test('Dutch: the arrival card and the run card are Dutch; a landmark choice read
   const card = await drawnText(page);
   await page.screenshot({ path: shot('06-run-card-nl') });
   for (const word of ENGLISH) expect(card, `run card: no "${word}"`).not.toContain(word);
-  expect(card).toEqual(expect.arrayContaining(['REEKS VOLTOOID', '1 stop', 'STOPS', 'Punten', 'Beste reeks', 'Namen', 'Nieuwe reeks']));
-  expect(card.join(' | ')).toMatch(/Eén stop .*1( \| | )naam op de kaart\./);
+  expect(card).toEqual(expect.arrayContaining(['Reeks voltooid', '1 stop', 'Stops', 'Punten', 'Beste reeks', 'Namen', 'Nieuwe reeks']));
+  // The sentence wraps where the names of the ride make it.
+  expect(card.join(' ')).toMatch(/Eén stop .*1 naam op de kaart\./);
 });

@@ -41,6 +41,20 @@ export function homomonumentStones(): {tip: T.Vector2; left: T.Vector2; right: T
   return points.map((tip, i) => ({tip, left: tip.clone().lerp(points[(i + 1) % 3], 10 / tip.distanceTo(points[(i + 1) % 3])), right: tip.clone().lerp(points[(i + 2) % 3], 10 / tip.distanceTo(points[(i + 2) % 3]))}));
 }
 
+/**
+ * Four square timber posts with pale caps in the canal round the stepped stone, a chain hanging between them just over the water. Placed by
+ * two crossing sight lines from the boat panoramas TMX7316010203-001975_pano_0000_000226 and _000227 (22 January 2021), corrected by the
+ * same lines to the stone's own tip.
+ */
+function moorings(b: BuildingTools) {
+  const posts = [[14.2, 7.75], [20.4, 6.0], [21.1, 3.5], [16.5, -1.2]].map(([x, z]) => new T.Vector2(x, z)), turn = -0.29;
+  for (const p of posts) { b.box(p.x, -2.15, p.y, 0.34, 2.13, 0.34, 'ochre', turn); b.box(p.x, -0.02, p.y, 0.38, 0.14, 0.38, 'concrete', turn); }
+  for (let i = 0; i < 3; i++) {
+    const at = (t: number) => { const p = posts[i].clone().lerp(posts[i + 1], t); return new T.Vector3(p.x, -1.05 - 0.45 * (1 - (2 * t - 1) ** 2), p.y); };
+    for (let k = 0; k < 6; k++) { const p = at(k / 6), q = at((k + 1) / 6), d = q.clone().sub(p), g = new T.BoxGeometry(0.05, 0.05, d.length()); g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), d.normalize())); const m = p.add(q).multiplyScalar(0.5); b.add(g, 'bronze', m.x, m.y, m.z); }
+  }
+}
+
 /** Ground-level landmarks: only stonework, never a replacement building box. */
 export function buildMemorialLandmark(id: string, _w: number, _d: number, b: BuildingTools, stats: MemorialStats = {stones: 0, risers: 0, strips: 0}) {
   if (id !== 'homomonument') throw new Error(`Unknown memorial ${id}`);
@@ -66,6 +80,7 @@ export function buildMemorialLandmark(id: string, _w: number, _d: number, b: Bui
     for (let k = 1; k < H.risers; k++) { band(H.quayFromBaseM + (k - 1) * H.treadM, H.quayFromBaseM + k * H.treadM, H.flushY - k * drop); stats.risers++; }
     band(H.quayFromBaseM + (H.risers - 1) * H.treadM, height, H.platformY); stats.risers++;
     stats.stones++;
+    moorings(b);
   }
   // Thin granite lines join the stones along the big triangle's edges; they stop short so the stones stay separate parts.
   const stones = [north, east, southWest];

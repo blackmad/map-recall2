@@ -1,9 +1,9 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {geomOf} from './cut-face';
-import {letters, slab, poly, put, type Frame} from './nearbar-kit';
+import {ledgeStrip, letters, slab, poly, put, type Frame} from './nearbar-kit';
 import type {Surface} from './worship-shell';
-import {frameAt, type Chord, type Sec} from './street-front-kit';
+import {frameAt, type Chord, type FrontKit, type Sec} from './street-front-kit';
 import {glyphRuns, MIXED_CASE_GLYPHS} from './mixed-case-glyphs';
 import {bandQuads, frameAtArc, ledgeQuads, type BandQuad} from '../../src/canalRecall/landmarks/pathBand';
 
@@ -185,6 +185,18 @@ export function pedimentSolid(b: BuildingTools, f: Frame, t: number, y: number, 
 export function lettering(b: BuildingTools, f: Frame, text: string, t: number, y: number, px: number, d: number, c: Col, out = 0, track = 0) {
   if (track === 0 && typeof b.sign === 'function') {
     return letters(b, f, text, t, y, out, px, d, c);
+  }
+  // Spaced lettering in the same crisp face, one label a letter. It used to fall back to the 5x7 pixel glyphs below (David's ride
+  // note 7c6d4726, Escape); only builders without sign labels still do.
+  if (typeof b.sign === 'function') {
+    const chars = [...text], step = 6 * px + track, total = step * chars.length - px - track;
+    const angle = Math.atan2(f.n[0], f.n[1]);
+    // No width cap a letter: `letters` caps at five pixels, which shrank every O to a small "o" beside its neighbours.
+    chars.forEach((ch, i) => {
+      const u = t - total / 2 + 2.5 * px + i * step;
+      if (ch !== ' ') b.sign!(ch, f.origin[0] + f.tangent[0] * u + f.n[0] * out, y, f.origin[1] + f.tangent[1] * u + f.n[1] * out, px, c as never, undefined, angle);
+    });
+    return total;
   }
   let width = 0;
   const glyphs = [...text].map(ch => glyphRuns(ch, px, MIXED_CASE_GLYPHS));
@@ -438,4 +450,22 @@ export function roundedTowerCap(b: BuildingTools, f: Frame, t: number, out: numb
   at(new T.SphereGeometry(c.ballR, 10, 6).translate(0, c.ballR * 0.8, 0), top, col.ball);
   at(new T.CylinderGeometry(0.03, 0.05, c.spikeH, 6).translate(0, c.spikeH / 2, 0), top + c.ballR * 1.6, col.ball);
   return top + c.ballR * 1.6 + c.spikeH;
+}
+
+/**
+ * A panelled timber door in a cut opening: a leaf (or pair) in its own colour set back in the reveal, raised panels, a letter plate, and a
+ * proud frame. A door painted like the timber wall round it cannot be seen from the bike (Cafe Sameplace, David's ride note 56d184b2),
+ * so `leaf` and `frame` must differ from the wall's colour.
+ */
+export function timberDoor(K: FrontKit, b: BuildingTools, S: Sec, s: number, w: number, h: number, o: {leaf: Col; panel: Col; frame: Col; plate?: Col; leaves?: 1 | 2; light?: Col}) {
+  if (o.leaf === S.F.c) throw Error('timberDoor: the leaf has the colour of the wall round it');
+  const depth = 0.16, n = o.leaves ?? 1, lw = (w - 0.14) / n, f = K.faceFrame(S, -depth);
+  K.opening(S, s, 0, w, h, {frame: o.frame, back: o.leaf, depth, edge: 0.07});
+  for (let i = 0; i < n; i++) {
+    const c = s - (w - 0.14) / 2 + lw * (i + 0.5), pw = lw - 0.22;
+    slab(b, f, c, 0.28, pw, h * 0.3, 0.05, o.panel);
+    slab(b, f, c, 0.28 + h * 0.36, pw, h * 0.42, 0.05, o.light && i === 0 ? o.light : o.panel);
+  }
+  if (n === 2) ledgeStrip(b, f, s, 0.1, 0.05, h - 0.18, 0.08, o.frame);
+  if (o.plate) slab(b, f, s + (n === 2 ? -lw / 2 : 0), 0.28 + h * 0.305, 0.3, 0.07, 0.07, o.plate);
 }

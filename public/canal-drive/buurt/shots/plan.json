@@ -323,36 +323,36 @@
    "name": "Da Costabuurt",
    "shots": [
     {
-     "label": "De Clercqstraat 24-40",
-     "lat": 52.37138136,
-     "lng": 4.87137247,
+     "label": "Bilderdijkstraat 37",
+     "lat": 52.37059203,
+     "lng": 4.87084123,
      "view": "chase",
      "at": [
-      4.870346,
-      52.370799,
-      47
+      4.870559,
+      52.369843,
+      13
      ]
     },
     {
-     "label": "De Nieuwe Liefde",
-     "lat": 52.36978525,
-     "lng": 4.87149406,
+     "label": "Bilderdijkstraat 87-97",
+     "lat": 52.36950099,
+     "lng": 4.87150428,
      "view": "chase",
      "at": [
-      4.871596,
-      52.370216,
-      188
+      4.870972,
+      52.368824,
+      26
      ]
     },
     {
-     "label": "Eldering housing, Da Costaplein 1-3, Allard Piersonstraat 10",
-     "lat": 52.37056603,
-     "lng": 4.87322861,
+     "label": "De Liefde (Da Costakade 49-85)",
+     "lat": 52.37180352,
+     "lng": 4.87161318,
      "view": "chase",
      "at": [
-      4.873697,
-      52.370629,
-      258
+      4.873192,
+      52.371576,
+      283
      ]
     },
     {
@@ -640,14 +640,14 @@
    "name": "Funenpark",
    "shots": [
     {
-     "label": "Funenpark 427, Amsterdam (Funenpark / Oostelijke Handelskade side)",
-     "lat": 52.3686743,
-     "lng": 4.9317865,
+     "label": "Het Funen, Cruquiuskade",
+     "lat": 52.36863952,
+     "lng": 4.93169551,
      "view": "chase",
      "at": [
-      4.932386,
-      52.369604,
-      201
+      4.932022,
+      52.367666,
+      348
      ]
     },
     {
@@ -719,8 +719,8 @@
     },
     {
      "label": "De Kleine Komedie",
-     "lat": 52.3667881633722,
-     "lng": 4.896025930435051,
+     "lat": 52.36678815648692,
+     "lng": 4.896025822037456,
      "view": "chase",
      "at": [
       4.89587,
@@ -779,14 +779,14 @@
      ]
     },
     {
-     "label": "Snackbar Constantijn",
-     "lat": 52.36317742,
-     "lng": 4.87466564,
+     "label": "Overtoom 120",
+     "lat": 52.36302655,
+     "lng": 4.87448552,
      "view": "chase",
      "at": [
-      4.875025,
-      52.362894,
-      322
+      4.875647,
+      52.362782,
+      289
      ]
     },
     {
@@ -2086,17 +2086,6 @@
      ]
     },
     {
-     "label": "A’DAM Tower",
-     "lat": 52.383774274858496,
-     "lng": 4.902217394449075,
-     "view": "chase",
-     "at": [
-      4.901542,
-      52.38438,
-      146
-     ]
-    },
-    {
      "label": "Shell Technology Centre Amsterdam",
      "lat": 52.38844963907759,
      "lng": 4.900552231845359,
@@ -2105,6 +2094,17 @@
       4.901166,
       52.387536,
       338
+     ]
+    },
+    {
+     "label": "BOLD, Bercylaan 801-855",
+     "lat": 52.38551282628485,
+     "lng": 4.905399646658424,
+     "view": "chase",
+     "at": [
+      4.906708,
+      52.384927,
+      306
      ]
     },
     {

@@ -243,6 +243,12 @@ export class SurveyMarker {
     return k >= 0 && ix.records[k].h === 0 && ix.drawClass(k) === 'carriage';
   };
 
+  /** On clinkers (the fast raster, as onCarriage). */
+  onClinker = (x: number, y: number): boolean => {
+    const ix = this.input.index, k = ix.findAtLevel(x, y, false);
+    return k >= 0 && ix.mesh(k) === 'klinker';
+  };
+
   /**
    * On a ground carriageway polygon, exactly (no fast raster): the zebras are planned and clipped with it. A 0.5 m
    * raster beside 0.5 m stripes on a 1 m pitch aliased along an oblique kerb and dropped every other stripe, and two
@@ -1045,6 +1051,9 @@ export function buildSurveyMarkings(input: SurveyMarkingInput): { paint: MeshArr
       if (pts.length < 2 || pts.some(p => !p)) continue;
       if (shown && !inRuns(shown, s0 + CENTRE_DASH[0] / 2)) continue;
       const line = pts as Vec2[];
+      // Clinkers carry no centre line (lane small-pieces-20261222): the photo evidence reads their joints as one on 834
+      // ways (23 km, the Jan Vrijmanstraat); on none of 25 checked on the aerial photo is there one.
+      if (line.some(p => mk.onClinker(p[0], p[1]))) continue;
       if (line.some(p => quietAt(p) || nearTram(p))) continue;
       let pieces = 0;
       for (let k = 0; k + 1 < line.length; k++) pieces += mk.bar(mk.paint, line[k], line[k + 1], CENTRE_LINE_M, lift.paint, 0.5);
