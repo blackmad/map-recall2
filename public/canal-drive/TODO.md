@@ -157,7 +157,7 @@ Free for Antigravity:
   `npm run check:bores` prints each place and layer).
   Track parts at six places (425316696, 513872539, 529707940/1, 405890309, 553813489); at the rest kerbs and paving of a street nearby.
 - Cuyperspassage: posts stand on the kerb line (from a station model, not the ground), a slit of sky above the west wall, a small
-  scrap of paving on the tiled wall and a shard of red on the other one at the IJ side, a hairline seam in the road at the city side, a black strip
+  scrap of paving on the tiled wall at the IJ side, the other wall's foot there in broken shards at the path's edge with red through it (the worst), a hairline seam in the road at the city side, a black strip
   along the wall foot, a plain slab where the city entrance has a brick front with a round concrete frame, no tile pattern and no lamps.
 - Not counted yet: passages whose second way has no bore, and street highlights drawn well over or under the riding floor.
 
