@@ -321157,5 +321157,130 @@
     ]
    ]
   }
+ },
+ {
+  "id": "beursstraat-3-5",
+  "name": "Beursstraat 3 and 5",
+  "modelUrl": "./models/beursstraat-3-5.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012172023",
+   "NL.IMBAG.Pand.0363100012172029"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.89755346,
+    52.37506734
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 24.1,
+   "widthMetres": 35.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.89755346,
+    52.37506734
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012172023 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 15.6,
+  "galleryView": {
+   "yawDeg": -50,
+   "pitchDeg": 10
+  },
+  "bagYear": 1748,
+  "materialOverrides": {
+   "concrete": "#8e8b85",
+   "stone": "#e9e4d6",
+   "frame": "#ece8de",
+   "dark": "#25282a",
+   "slate": "#57483f",
+   "gold": "#2b2d2e",
+   "glass": "#4e5f68",
+   "brick": "#3f3f45",
+   "ochre": "#e0d6ad",
+   "sandstone": "#a59f93",
+   "blue": "#5b6f93"
+  },
+  "attribution": {
+   "title": "Beursstraat 3 and 5",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8972943,
+       52.3751996
+      ],
+      [
+       4.8972207,
+       52.3751603
+      ],
+      [
+       4.8976089,
+       52.3750165
+      ],
+      [
+       4.8976096,
+       52.3750161
+      ],
+      [
+       4.8976141,
+       52.375019
+      ],
+      [
+       4.8976131,
+       52.3750197
+      ],
+      [
+       4.8976707,
+       52.3750574
+      ],
+      [
+       4.8976718,
+       52.3750568
+      ],
+      [
+       4.8976779,
+       52.3750607
+      ],
+      [
+       4.8972943,
+       52.3751996
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8972207,
+       52.3751603
+      ],
+      [
+       4.8971575,
+       52.3751273
+      ],
+      [
+       4.8975581,
+       52.3749837
+      ],
+      [
+       4.8976089,
+       52.3750165
+      ],
+      [
+       4.8972207,
+       52.3751603
+      ]
+     ]
+    ]
+   ]
+  }
  }
 ]

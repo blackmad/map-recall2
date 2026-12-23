@@ -13367,5 +13367,18 @@
    "triangles": 319,
    "cap": 320
   }
+ },
+ "beursstraat-3-5": {
+  "sourceHash": "67334a0998979c8a",
+  "buildVersion": 2,
+  "bytes": 35416,
+  "triangles": 1327,
+  "lod2": {
+   "sourceHash": "67334a0998979c8a",
+   "buildVersion": 6,
+   "bytes": 11780,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }

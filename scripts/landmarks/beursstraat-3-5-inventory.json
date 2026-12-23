@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "beursstraat-3-5",
+ "pand": "0363100012172023",
+ "brief": "scripts/landmarks/beursstraat-3-5-brief.md",
+ "signature": [
+  "b3-windows",
+  "b5-storey",
+  "b5-pui"
+ ],
+ "walls": [
+  {
+   "tag": "w01-211",
+   "bearing": 211,
+   "lengthM": 30.9,
+   "centre": [
+    4.8974175,
+    52.3750905
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-134",
+   "bearing": 134,
+   "lengthM": 6.9,
+   "centre": [
+    4.8976465,
+    52.3750405
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-319",
+   "bearing": 319,
+   "lengthM": 6.7,
+   "centre": [
+    4.89726,
+    52.375182
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_02739",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "b3-windows",
+     "kind": "other",
+     "where": "3: two storeys of joined windows in one white frame",
+     "approxSizeM": [
+      5.1,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001055_pano_0000_000814",
+     "how": "cells, slab"
+    },
+    {
+     "id": "b5-storey",
+     "kind": "other",
+     "where": "5: blue-grey storey standing on the lijst",
+     "approxSizeM": [
+      5.6,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001055_pano_0000_000814",
+     "how": "slab"
+    },
+    {
+     "id": "b5-pui",
+     "kind": "other",
+     "where": "5: arched cafe front with FRISCO INN over it",
+     "approxSizeM": [
+      5.6,
+      5.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002031_pano_0003_000111",
+     "how": "poly, letters"
+    },
+    {
+     "id": "w68-front",
+     "kind": "other",
+     "where": "Warmoesstraat 68: grey stone front with rusticated corners",
+     "approxSizeM": [
+      6.8,
+      13.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001055_pano_0000_001032",
+     "how": "slab, lijst"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
