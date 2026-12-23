@@ -117,7 +117,10 @@
         {
           "src": "whats-new/2026-12-23-scheltema-rokin-before.jpg",
           "alt": "A flat red front with two blue awnings",
-          "caption": "Rokin — Before"
+          "caption": "Rokin — Before",
+          "guard": {
+            "target": [0.32, 0, 0.29, 0.6]
+          }
         },
         {
           "src": "whats-new/2026-12-23-scheltema-rokin-after.jpg",
@@ -171,7 +174,7 @@
           "alt": "A corner building with flat windows",
           "caption": "Muntplein — Before",
           "guard": {
-            "target": [0.37, 0, 0.35, 0.66]
+            "target": [0.5, 0, 0.16, 0.5]
           }
         },
         {
@@ -203,7 +206,10 @@
         {
           "src": "whats-new/2026-12-23-singelkerk-canal-before.jpg",
           "alt": "A plain red house with sky showing through its gate house",
-          "caption": "Singel — Before"
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [0.357, 0, 0.25, 0.64]
+          }
         },
         {
           "src": "whats-new/2026-12-23-singelkerk-canal-after.jpg",
@@ -255,7 +261,10 @@
         {
           "src": "whats-new/2026-12-23-de-gooyer-sw-before.jpg",
           "alt": "A round grey tower with a balcony",
-          "caption": "De Gooyer, from the south-west — Before"
+          "caption": "De Gooyer, from the south-west — Before",
+          "guard": {
+            "target": [0.357, 0, 0.22, 0.64]
+          }
         },
         {
           "src": "whats-new/2026-12-23-de-gooyer-sw-after.jpg",
@@ -265,7 +274,10 @@
         {
           "src": "whats-new/2026-12-23-de-gooyer-north-before.jpg",
           "alt": "A pale round tower with small sails",
-          "caption": "De Gooyer, across the water — Before"
+          "caption": "De Gooyer, across the water — Before",
+          "guard": {
+            "target": [0.39, 0, 0.21, 0.6]
+          }
         },
         {
           "src": "whats-new/2026-12-23-de-gooyer-north-after.jpg",
@@ -296,7 +308,10 @@
         {
           "src": "whats-new/2026-12-23-van-gogh-plein-before.jpg",
           "alt": "A tall grey drum with a blue wedge",
-          "caption": "Museumplein — Before"
+          "caption": "Museumplein — Before",
+          "guard": {
+            "target": [0.32, 0.2, 0.45, 0.42]
+          }
         },
         {
           "src": "whats-new/2026-12-23-van-gogh-plein-after.jpg",
