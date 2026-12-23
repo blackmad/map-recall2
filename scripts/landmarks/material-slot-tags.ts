@@ -715,6 +715,15 @@ const GULDEN_NIGELLE: Readonly<Record<string, SlotTag>> = {
 };
 
 export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string, SlotTag>>>> = {
+  flevoparkbad: {
+    brick: {slot: 'brick', measured: '#c0ab84', why: 'the yellow brick of the plant building and the caretaker house'},
+    stone: {slot: 'stucco', measured: '#edece4', why: 'palette name only: the white-painted brick of the wings and the roof letters'},
+    copper: {slot: 'paint', measured: '#72ccd2', why: 'palette name only: the turquoise band, downpipes and diving board'},
+    bronze: {slot: 'paint', measured: '#2f5c98', why: 'palette name only: the dark blue roof edge'},
+    slate: {slot: 'bitumen', measured: '#6e6a64', why: 'palette name only: the grey felt on the pyramid roofs'},
+    frame: {slot: 'frame', measured: '#f0f0ec', why: 'white frames, gates, posts and garage doors'},
+    red: {slot: 'door', measured: '#d9474c', why: 'the red door in the west wall'},
+  },
   // Esso on the Marnixstraat: a sheet-metal building, so nearly every palette name is paint.
   'esso-marnixstraat': {
     stone: {slot: 'paint', measured: '#eceeea', why: 'the white sheet-metal fascia, columns and wall panels'},

@@ -260,14 +260,15 @@ const STROKES: Record<string, P2[][]> = {
 };
 
 /** Cut-out capitals on a front, centred on t: `cap` high, squeezed to `max` metres, `stroke` half a stroke's width in cap heights. Flat faces, so they keep the slot of their colour
- * (`BuildingTools.sign` letters are a texture and take none). */
-export function strokeLetters(f: Front, text: string, t: number, y: number, o: number, cap: number, c: Col, max: number, stroke = 0.09) {
+ * (`BuildingTools.sign` letters are a texture and take none). `thick` makes them solid bars, for letters that stand free on a roof. */
+export function strokeLetters(f: Front, text: string, t: number, y: number, o: number, cap: number, c: Col, max: number, stroke = 0.09, thick = 0) {
   const step = 0.95 * cap, w = Math.min(0.62 * cap, 0.62 * cap * max / (text.length * step)), adv = Math.min(step, max / text.length), th = cap * stroke;
   [...text].forEach((ch, k) => {
     const x0 = t + (k - (text.length - 1) / 2) * adv - w / 2;
     for (const line of STROKES[ch] ?? []) for (let i = 1; i < line.length; i++) {
       const [p, q] = [line[i - 1], line[i]].map(([u, v]) => [x0 + u * w, y + (v - 0.5) * cap]), L = Math.hypot(q[0] - p[0], q[1] - p[1]), dx = (q[0] - p[0]) / L * th, dy = (q[1] - p[1]) / L * th, e = 0.9;
-      f.face([[p[0] - dx * e + dy, p[1] - dy * e - dx], [q[0] + dx * e + dy, q[1] + dy * e - dx], [q[0] + dx * e - dy, q[1] + dy * e + dx], [p[0] - dx * e - dy, p[1] - dy * e + dx]], [], o, c);
+      const bar: P2[] = [[p[0] - dx * e + dy, p[1] - dy * e - dx], [q[0] + dx * e + dy, q[1] + dy * e - dx], [q[0] + dx * e - dy, q[1] + dy * e + dx], [p[0] - dx * e - dy, p[1] - dy * e + dx]];
+      if (thick) f.prism(bar, o - thick, o, c); else f.face(bar, [], o, c);
     }
   });
 }

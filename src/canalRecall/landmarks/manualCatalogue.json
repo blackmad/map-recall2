@@ -89717,14 +89717,18 @@
     },
     "bagYear": 1967,
     "materialOverrides": {
-      "brick": "#7a5a48",
-      "slate": "#4a4d50",
+      "brick": "#c0ab84",
+      "slate": "#6e6a64",
       "blue": "#3cb4e0",
       "white": "#f1f1ec",
       "concrete": "#d2cdc2",
       "dark": "#3a3d40",
-      "copper": "#7cc3e6",
-      "frame": "#e8e8e4"
+      "copper": "#72ccd2",
+      "frame": "#f0f0ec",
+      "stone": "#edece4",
+      "bronze": "#2f5c98",
+      "red": "#d9474c",
+      "glass": "#4f6d7a"
     },
     "measuredOverrides": true,
     "attribution": {
