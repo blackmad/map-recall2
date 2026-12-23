@@ -133,6 +133,18 @@ test('survey edges stop at ground-level survey and reach farther with capM (dry 
   assert.equal(surveyDeckEdges(deck(), onDeck, undefined, 20)!.left[20], 15.25, 'capM: out to the polygon');
 });
 
+test('narrowOnSurvey: the bridge under a narrowed deck is a road bridge still, not a footbridge (Hoogoorddreef 457960793)', async () => {
+  const { dryWayDeckProfile, narrowOnSurvey, DRY_CORE_HALF_M } = await import('./wayDecks.js');
+  const { measuredDeckBody } = await import('./decks.js');
+  const make = () => { const p = dryWayDeckProfile({ id: 9, name: 'dreef', points: [[0, 0], [60, 0]] as [number, number][], halfWidth: 5.5 }, () => true, () => false)!; p.under = [[5, 55]]; return p; };
+  const kind = (p: ReturnType<typeof make>) => { const info: { kind: string }[] = []; measuredDeckBody({ profile: p, z: Float64Array.from(p.s, () => 5), ends: [5, 5], span: [0, p.s.length - 1], ease: [2.5, 2.5] }, () => 0, () => false, -1, undefined, info as never); return info[0].kind; };
+  const whole = make(), narrowed = make();
+  narrowOnSurvey(narrowed, () => true);
+  assert.ok(narrowed.halfWidth.every(h => h === DRY_CORE_HALF_M) && narrowed.roadHalfWidth!.every(h => h === 5.5));
+  assert.equal(kind(whole), 'girder');
+  assert.equal(kind(narrowed), 'girder', 'a road bridge, not a 3 m footbridge');
+});
+
 test('narrowDryDeck: a dry way deck keeps a core half-width so the survey polygon, not the OSM width, sets the sides (Ringweg-Zuid 7381715)', async () => {
   const { dryWayDeckProfile, narrowDryDeck, DRY_CORE_HALF_M } = await import('./wayDecks.js');
   const wide = dryWayDeckProfile({ id: 7, name: 'ring', points: [[0, 0], [60, 0]] as [number, number][], halfWidth: 10 }, () => true, () => false)!;
@@ -447,4 +459,7 @@ test('bankPasses: a bank stays open only where a street crosses the road on it (
   assert.deepEqual(bankPasses([[12.5, 45.4]], [[35, 52.4]], [26.8, 19.8, 31.9, 33.7, 36.1]), [[35, 45.4]]);
   // 7382981: Saskia van Uijlenburgkade crosses the south bank; the north bank is the carriageway coming down.
   assert.deepEqual(bankPasses([[15.5, 70.7]], [[6, 24.9], [54.2, 81.6]], [22, 27.2, 32.3]), [[15.5, 24.9]]);
+  // Ringweg-Oost 1485097481: no street crosses on the far bank, but the street's floor let its ground down 4 m.
+  assert.deepEqual(bankPasses([[14.9, 39]], [[6, 11], [36.5, 43.4]], [24.5]), []);
+  assert.deepEqual(bankPasses([[14.9, 39]], [[6, 11], [36.5, 43.4]], [24.5], lo => lo > 30), [[36.5, 39]]);
 });

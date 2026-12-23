@@ -25,7 +25,7 @@ import { pointInRing } from '../../src/canalRecall/ownGround/decks.ts';
 import { wayDeckHighway } from '../../src/canalRecall/ownGround/wayDecks.ts';
 import type { Vec2 } from '../../src/canalRecall/ownGround/surface.ts';
 
-export const STEP_M = 2, DECK_OVER_GROUND_M = 2, DECK_OVER_RELIEF_M = 1.5, MIN_STACK_M = 3, MIN_UNDECKED_M = 4, SLACK_M = 3;
+export const STEP_M = 2, DECK_OVER_GROUND_M = 2, DECK_OVER_RELIEF_M = 1.5, MIN_STACK_M = 3, MIN_UNDECKED_M = 4, SLACK_M = 3, LEVEL_ON_M = 0.3;
 /** Drawn on a surface, not one: these say nothing about where the road lies. */
 const NOT_SURFACE: ReadonlySet<string> = new Set(['deckBody', 'paint', 'kerb', 'bollard', 'furniture', 'hedge', 'water', 'quay', 'track', 'tram']);
 
@@ -71,6 +71,25 @@ export function drawnAt(layers: BuiltCell['layers'], pts: readonly { x: number; 
 
 export const isDecked = (d: { top: number; low: number; layer: string }, relief: number): boolean => d.layer === 'deckTop' || d.top - d.low >= DECK_OVER_GROUND_M || (Number.isFinite(relief) && d.top - relief >= DECK_OVER_RELIEF_M);
 
+/**
+ * The stations of one way without a deck, in the way's order. The road that runs on from a decked station at that
+ * station's own level (LEVEL_ON_M) is on the bridge too: at an abutment the bank rises to the road, so the road stands less than
+ * DECK_OVER_RELIEF_M over it (motorway link 7047878, 5.42 m on the deck and 5.42 m over a 4.35 m bank). Measured from the
+ * decked station, not from one station to the next, so a road that slopes down to the street does not pass.
+ */
+export function undecked(stations: readonly { top: number; low: number; layer: string; relief: number }[]): boolean[] {
+  const decked = stations.map(s => isDecked(s, s.relief)), on = decked.slice();
+  for (const [from, step] of [[0, 1], [stations.length - 1, -1]] as const) {
+    let level: number | null = null;
+    for (let i = from; i >= 0 && i < stations.length; i += step) {
+      if (decked[i]) level = stations[i].top;
+      else if (level !== null && Math.abs(stations[i].top - level) <= LEVEL_ON_M) on[i] = true;
+      else level = null;
+    }
+  }
+  return on.map(v => !v);
+}
+
 /** What the known list says about the measured ways: the lines to print as failures, and the list as it could now be. */
 export function judge(ways: readonly BridgeWay[], known: Known, measured: (id: string) => boolean = () => true): { fails: string[]; next: Record<string, number> } {
   const fails: string[] = [], next: Record<string, number> = {}, now = new Map(ways.filter(w => w.bad >= MIN_UNDECKED_M).map(w => [String(w.id), w]));
@@ -114,7 +133,8 @@ async function measure(cells: readonly string[]): Promise<BridgeWay[]> {
       await store.ensureRelief([x0 - 20, y0 - 20, x1 + 20, y1 + 20]);
       for (const [id, w] of ways) {
         let stack = 0, bad = 0, at: Vec2 | null = null;
-        st.forEach((s, i) => { if (s.way !== id) return; stack += s.d; if (!isDecked(drawn[i], store.surface.relief(s.x, s.y))) { bad += s.d; at ??= [s.x, s.y]; } });
+        const own = st.flatMap((s, i) => s.way === id ? [{ ...drawn[i], relief: store.surface.relief(s.x, s.y), s }] : []), without = undecked(own);
+        own.forEach(({ s }, i) => { stack += s.d; if (without[i]) { bad += s.d; at ??= [s.x, s.y]; } });
         const p = at ?? [st.find(s => s.way === id)!.x, st.find(s => s.way === id)!.y], [lng, lat] = fromLocal(p[0], p[1]);
         out.push({ id, ...w, stack, bad, at: [+lat.toFixed(6), +lng.toFixed(6)], cells: [key] });
       }

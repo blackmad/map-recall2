@@ -15,23 +15,28 @@ import type { MeshArrays } from '../drape.js';
 import { ChunkNodes } from './chunks.js';
 import type { HeightFn } from '../surface.js';
 
-export const SETTLE_RES_M = 0.5, SETTLE_EDGE_M = 0.75, SETTLE_UNDER_M = 0.02, SETTLE_FIGHT_M = 0.004, SETTLE_MAX_M = 1;
+export const SETTLE_RES_M = 0.5, SETTLE_EDGE_M = 0.75, SETTLE_UNDER_M = 0.02, SETTLE_FIGHT_M = 0.004, SETTLE_MAX_M = 1, SETTLE_HANG_M = 0.12;
 /** NORMAL_NEAR_M: a vertex farther than this off the field (a road on a deck) keeps its own normal. */
 export const NORMAL_STEP_M = 2, NORMAL_KEEP_DEG = 30, NORMAL_NEAR_M = 0.4;
 
 /** The settled layers, highest owner first (groundAudit.ts SURFACE_RANK); pitches (turf, clay) and decks are left out. */
 export const SETTLE_RANK: Readonly<Record<string, number>> = {
-  cycle: 7, asphalt: 6, brick: 6, klinker: 6, paving: 5, gravel: 5, square: 3, parking: 3, parkPath: 2.4, parkGravel: 2.2,
-  lawn: 2, bed: 2, shrub: 2, bark: 2, park: 2, wood: 2, garden: 1.5, bare: 1, sand: 1, land: 0,
+  cycle: 7, asphalt: 6, brick: 6, klinker: 6, paving: 5, gravel: 5, square: 3, parking: 3, parkPath: 2.4,
+  lawn: 2, bed: 2, shrub: 2, bark: 2, park: 2, wood: 2, parkGravel: 1.9, garden: 1.5, bare: 1, sand: 1, land: 0,
 };
 /** Only these are moved (the open ground); the paved layers are cover only. */
-export const SETTLE_MOVES: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'park', 'wood', 'garden', 'bare', 'sand', 'land']);
+export const SETTLE_MOVES: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'park', 'wood', 'parkGravel', 'garden', 'bare', 'sand', 'land']);
 
 /** Layers the seam skirts leave alone (groundCell.ts): the ground beside them is not moved. */
 export const SETTLE_BESIDE: readonly string[] = ['ballast', 'track', 'deckTop'];
 
-/** Settle the open-ground layers of one cell in place; returns how many triangles were split. */
-export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: readonly [number, number, number, number]): number {
+/** `coarse` for the phone build: 5 m pieces at the borders, hidden ones sunk whole: 4 to 6 % more triangles and 87 to 93 % less poke-through
+ * (the desktop's 0.75 m cuts cost it 30 to 55 % more; five cells, 2026-12-22). */
+export const SETTLE_TOUCH = { edgeM: 5, sinkM: 0.3 } as const;
+
+/** Settle the open-ground layers of one cell in place; returns how many triangles were split. `hang`: also lay a verge that hangs over its cover's border under it (the default game; the level model's own ground does not have them). */
+export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: readonly [number, number, number, number], hang = false, coarse?: Readonly<{ edgeM: number; sinkM: number }>): number {
+  const EDGE = coarse?.edgeM ?? SETTLE_EDGE_M;
   const R = SETTLE_RES_M, x0 = Math.floor(rect[0] / R) * R - 2, y0 = Math.floor(rect[1] / R) * R - 2, w = Math.ceil((rect[2] - x0 + 2) / R), h = Math.ceil((rect[3] - y0 + 2) / R);
   const cov = new Float32Array(w * h).fill(NaN);
   // Rail beds and deck tops take no seam skirt (groundCell.ts), so the ground beside them keeps its height: their samples and
@@ -80,6 +85,17 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
     for (const k of [j * w + i, j * w + i + 1, (j + 1) * w + i, (j + 1) * w + i + 1]) { const c = cov[k]; if (!(Math.abs(z - c) <= SETTLE_MAX_M)) return NaN; if (c < lo) lo = c; }
     return lo;
   };
+  /**
+   * A split's corner at the cover's border, SETTLE_HANG_M and more over it: the height that lays it under the cover its own samples have,
+   * else NaN. Left up, the verge hung over the path's edge in teeth (Uitdammerdijk, 52.385712,5.018465: 25-35 cm of lawn).
+   */
+  const hangAt = (x: number, y: number, z: number): number => {
+    const i = Math.floor((x - x0) / R - 0.5), j = Math.floor((y - y0) / R - 0.5);
+    if (i < 0 || j < 0 || i + 1 >= w || j + 1 >= h) return NaN;
+    let lo = Infinity;
+    for (const k of [j * w + i, j * w + i + 1, (j + 1) * w + i, (j + 1) * w + i + 1]) { const c = cov[k]; if (z - c >= SETTLE_HANG_M && z - c <= SETTLE_MAX_M && c < lo) lo = c; }
+    return lo === Infinity ? NaN : lo;
+  };
   for (const rank of ranks) {
     const names = Object.keys(SETTLE_RANK).filter(l => SETTLE_RANK[l] === rank && layers[l]?.indices.length);
     for (const name of names) {
@@ -103,6 +119,14 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
         for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const c = cov[j * w + i]; if (!(z - c <= SETTLE_MAX_M && c - lo <= SETTLE_MAX_M)) return null; }
         const v = [q, r, s].map(p0 => { const d = p0.slice(); d[2] = Math.min(d[2], coverAt(d[0], d[1], d[2]) - SETTLE_UNDER_M); return d; });
         if (v.some(d => d[2] !== d[2])) return null;
+        // `coarse`: a hidden piece goes as deep as its highest point asks, up to sinkM, instead of being split to follow the cover.
+        if (coarse) {
+          let up = 0;
+          scan(v[0][0], v[0][1], v[0][2], v[1][0], v[1][1], v[1][2], v[2][0], v[2][1], v[2][2], (k, zz) => { up = Math.max(up, zz - cov[k] + SETTLE_UNDER_M); }, 1);
+          if (up > coarse.sinkM) return null;
+          for (const d of v) d[2] -= up;
+          return v;
+        }
         let ok = true;
         scan(v[0][0], v[0][1], v[0][2], v[1][0], v[1][1], v[1][2], v[2][0], v[2][1], v[2][2], (k, zz) => { if (zz > cov[k] - SETTLE_FIGHT_M) ok = false; }, 1);
         return ok ? v : null;
@@ -122,13 +146,13 @@ export function settleLayers(layers: Partial<Record<string, MeshArrays>>, rect: 
           const [q, r, s] = stack.pop()!;
           if (touches(q[0], q[1], r[0], r[1], s[0], s[1])) {
             const e1 = Math.hypot(r[0] - q[0], r[1] - q[1]), e2 = Math.hypot(s[0] - r[0], s[1] - r[1]), e3 = Math.hypot(q[0] - s[0], q[1] - s[1]), e = Math.max(e1, e2, e3);
-            const whole = e > SETTLE_EDGE_M ? lowered(q, r, s) : null;
+            const whole = e > EDGE ? lowered(q, r, s) : null;
             if (whole) { moved = true; out.push(whole); continue; }
-            if (e > SETTLE_EDGE_M) {
+            if (e > EDGE) {
               if (e === e1) { const k = mid(q, r); stack.push([q, k, s], [k, r, s]); } else if (e === e2) { const k = mid(r, s); stack.push([q, r, k], [q, k, s]); } else { const k = mid(s, q); stack.push([q, r, k], [k, r, s]); }
               continue;
             }
-            const low = [q, r, s].map(v => { const lo = coverAt(v[0], v[1], v[2]); if (!(v[2] > lo - SETTLE_UNDER_M)) return v; moved = true; const d = v.slice(); d[2] = lo - SETTLE_UNDER_M; return d; });
+            const low = [q, r, s].map(v => { let lo = coverAt(v[0], v[1], v[2]); if (hang && lo !== lo) lo = hangAt(v[0], v[1], v[2]); if (!(v[2] > lo - SETTLE_UNDER_M)) return v; moved = true; const d = v.slice(); d[2] = lo - SETTLE_UNDER_M; return d; });
             out.push(low);
           } else out.push([q, r, s]);
         }

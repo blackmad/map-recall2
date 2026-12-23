@@ -83,6 +83,11 @@ Free for Antigravity:
    Europaboulevard 52.33894,4.891103, beside the cycle path); torn or bare grey deck ends on the upper road (Gooiseweg 52.348638,4.923662; Ringweg-Oost
    52.33495,4.936262; Langbroekdreef 52.303246,4.977396; Nieuwe Purmerweg 52.396752,4.928377); a pointed pillar (Jan Evertsenstraat 52.369193,4.842126);
    spikes in the bank (Oosterlengte 52.406918,4.921686); 24 deck ends with a step of 0.4 to 1.24 m (`check-stack-ends.known.json`).
+   Cliffs (`check:deck-cliffs`, 2026-12-23): 272 pieces, 42 bridge ways. New with the measured decks, middle line of the road: Gooilandseweg cycle path
+   52.302803,5.022175 (8.9 m, a gap between two pieces); motorway 52.328569,4.916946; Schiphol 52.307227,4.760405 and 52.308319,4.763298; Nieuwe Haagseweg
+   52.338587,4.841564 (takes the deck above it); Gooiseweg 52.348568,4.92354, 52.348761,4.923922 and 52.346861,4.927346; Nieuwe Hemweg 52.393008,4.86509 and
+   52.39297,4.864844; 52.364674,4.977154; 52.306129,5.039653; Johan van Hasseltweg 52.389691,4.918243 and 52.389748,4.917925; IJdoornlaan 52.400023,4.938502;
+   Gaasperdammerweg 52.317797,4.997626.
    **P0, measured against the survey** (`npm run ground:survey`, 2026-12-22, PDOK photo checked; causes not traced). After a fix: `check:ground-counters -- --all --update`.
    - The A10 between the blocks at Bos en Lommer is missing: 200 m of motorway drawn as a paved square (52.381132,4.844643; 6,200 m2 deckless).
    - Raised streets drawn as bare land: Zuidoost (52.316441,4.955357; 13,900 m2), Schiphol (52.309721,4.763656), Piet Heinkade (52.377773,4.909003), Sloterdijk (52.388984,4.837314).
@@ -90,9 +95,8 @@ Free for Antigravity:
    - The four half-round banks at the Henk Sneevlietweg (52.345652,4.841392) are pale paving; the photo shows overgrown banks.
    - A dam in the water is not drawn (52.366366,4.995816).
    - Artificial-turf pitches are drawn as asphalt or pale paving: most of the 1.23 km2 drawn paved where the spring photo shows green (52.311755,4.964185; 52.318702,4.891356).
-   **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
-   cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis
-   52.343750,4.793733. Grey wedges in road and slope: Oostzanerdijk 52.42530,4.87382; IJdoornlaan 52.402565,4.933162 (loose paving across the road at the
+   **P0, after the decks: loose kerbs and paving in the road** (named places from random rides, 2026-12-22; the shards in the green are fixed and all places
+   are pinned in `check:ground-mix`; these other causes are not traced). Grey wedges in road and slope: Oostzanerdijk 52.42530,4.87382; IJdoornlaan 52.402565,4.933162 (loose paving across the road at the
    bridge). Paving in the carriageway: Willinklaan 52.37123,4.80246; Vechtstroomlaan 52.32080,5.05425; Kanaalpad 52.32545,5.01844. Red strip drawn as a
    raised pavement: Hornweg 52.414654,4.800544. Pale-blue slivers: Provincialeweg 52.30274,5.01964; Spyridon Louisweg 52.40208,4.91850. Loose kerbs:
    Westerhoofd 52.41102,4.86203; Westhavenweg 52.41557,4.82292; Ookmeerweg 52.361704,4.783396. Saw-tooth road edge: Meibergdreef 52.296607,4.955582.
@@ -134,8 +138,19 @@ Free for Antigravity:
    Run `npm run check:bundles-fresh`; if you may not rebuild a bundle, say in the PR which are stale. Check the pictures from above as well.
    **Landed:** `lane/deck-ends-on-embankment-20261220` finished and landed in #519 (integrated 2026-12-20; `embankment.ts`, `embankments.json`, `stage-embankments.ts`), clearing all 5 Changiweg streets, Kranenbergpad busways, Europaboulevard, Carrascoplein footpath 437363914, slip 48748729, and `OSM474659915` in `bridgeGaps.test.ts`.
 5. **Ground heave under the ring-road decks**: Ringweg-West, Ringweg-Oost, Klimopbrug, Sloterdijk, Johan van Hasseltweg.
-6. **Green/grey ground patchiness**: landed behind `?groundSettle=1` (default off, #490); awaits David's frame review to decide whether to enable by default.
+6. **Ground at embankments, what is left** (`groundSettle` and `bankFacing` are on by default since 2026-12-22, HISTORY): the half-round banks at the A10
+   (52.345652,4.841392 and three beside it) are overgrown olive-brown in the photo and drawn as bare stone with a pale rim; the pale footway along the A10's
+   bridge decks is gone and one pale rectangle is left; a median by the lower road at the Amstelveenseweg has jagged asphalt teeth; thin broken kerb lines
+   where a shoulder was; steep stone banks are crumpled (Langbroekdreef). Unpaved berms still draw as pale paving (one-paving rule of 2026-10-29).
+   At the Barentszstraat (52.38683,4.88115) the kerb between the planted railway bank and the cycle path is in pieces, with dark teeth at the path's edge.
+   51,000 m2 of lower ground still comes through its cover (worst cells -4_3, 3_-2, 4_-8): `npm run check:ground-mix -- --city`.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
+
+### P1 open faults after PR 618 (owner: thread "Get the main checks green again")
+
+- **Canal houses against their reference** (`tileBuildings/golden.test.ts`, tile 16/33655/21538 first): per-pand geometry no longer matches
+  `pilot-golden.json`, on main before 618 too. Runs only where the source models are (David's Mac). Look at the houses before renewing the reference.
+- **`test:baked-fabric`** needs a real graphics card, so the `rest` part cannot pass on a cloud machine.
 
 ### P1 bridges
 - **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).

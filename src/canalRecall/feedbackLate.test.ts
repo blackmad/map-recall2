@@ -36,7 +36,8 @@ test('flags off (`?flowerFit=0` etc.): the old fixed placements come back', () =
   withFlags(off, () => {
     const slab = zs(build('entrance-slab', wall({ style: 'modern', period: 'modern' })));
     assert.deepEqual([Math.min(...slab), Math.max(...slab)], [2.6, 2.75]);
-    assert.ok(build('ground-flower-boxes', wall({ shopfront: true })).length > 0, 'the old rule boxes a shop wall');
+    assert.ok(build('ground-flower-boxes', wall()).length > 0, 'the old rule boxes a house wall');
+    assert.equal(build('ground-flower-boxes', wall({ shopfront: true })).length, 0, 'a shop wall has none, whatever the flag');
     assert.ok(build('corner-sculpture', wall({ style: 'school', period: 'school' })).length > 0, 'the old rule needs no corner');
   });
 });

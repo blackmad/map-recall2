@@ -6,7 +6,7 @@ import { emptyMesh, vertex, type MeshArrays } from '../drape.js';
 import { GroundStore, toLocal } from '../groundStore.js';
 import { buildCell } from '../groundCell.js';
 import { undeclaredSteps } from '../undeclaredSteps.js';
-import { BANK_LAYER, paveOffBanks } from './slopePaving.js';
+import { BANK_LAYER, faceBanks, motorEdges, paveOffBanks, type BankFacing } from './slopePaving.js';
 import { slopeField } from './settle.js';
 
 // A 40 m strip of paving over flat ground that climbs 4 m between x = 20 and x = 30.
@@ -43,4 +43,37 @@ test('levels: no paving up the bank at the two class j examples', { timeout: 180
     console.log(`${lat},${lng}: class j ${before.toFixed(0)} -> ${after.toFixed(0)} m2 within 60 m`);
     assert.ok(before > 50 && after <= before * 0.25, `${lat},${lng}: ${before} -> ${after}`);
   }
+});
+
+test('faceBanks: a marked bank takes its photo material on its own planes; a pale one and the cycle path beside it stay', () => {
+  const box: [number, number, number, number] = [20, 0, 30, 20], bank = (tone?: string): BankFacing[] => [{ rings: [[[20, 0], [30, 0], [30, 20], [20, 20], [20, 0]]], box, ...(tone ? { tone } : {}) }];
+  for (const [tone, to] of [['stone', 'brick'], ['green', BANK_LAYER], [undefined, 'brick']] as const) {
+    const layers: Record<string, MeshArrays> = { paving: strip(), cycle: strip() };
+    assert.ok(Math.abs(faceBanks(layers, bank(tone)) - 200) < 1e-3);
+    assert.ok(Math.abs(area(layers[to]) - 200) < 1e-3 && Math.abs(area(layers.paving) - 600) < 1e-3 && Math.abs(area(layers.cycle) - 800) < 1e-3);
+  }
+  const pale: Record<string, MeshArrays> = { paving: strip() };
+  assert.equal(faceBanks(pale, bank('pale')), 0);
+  assert.ok(Math.abs(area(pale.paving) - 800) < 1e-3);
+});
+
+test('faceBanks: a planted verge takes the bare land along its line with it, not the footpath beside it', () => {
+  const quad = (x: number, w: number) => [x, 0, 0, x + w, 0, 0, x + w, 4, 0, x, 4, 0], mesh = (...q: number[][]): MeshArrays => ({ positions: q.flat(), uvs: new Array(q.length * 8).fill(0), indices: q.flatMap((_, i) => [0, 1, 2, 0, 2, 3].map(v => v + i * 4)) });
+  const layers: Record<string, MeshArrays> = { paving: mesh(quad(0, 4), quad(4, 1)), land: mesh(quad(-1, 1), quad(-9, 2)) }, ring: [number, number][] = [[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]];
+  assert.ok(Math.abs(faceBanks(layers, [{ rings: [ring], box: [-2.5, -2.5, 6.5, 6.5], tone: 'bush', pad: 2.5 }]) - 20) < 1e-6);
+  assert.equal(layers.paving.indices.length, 6);
+  assert.equal(layers.land.indices.length, 6);
+  assert.equal(layers.shrub.indices.length, 12);
+});
+
+test('motorEdges: paving beside a motorway is asphalt, a street near it keeps its pavement, on a deck the motorway alone counts', () => {
+  const flat = () => 0, lift = (m: MeshArrays, z: number): MeshArrays => ({ ...m, positions: m.positions.map((v, i) => (i % 3 === 2 ? z : v)) });
+  const motor = { tags: { highway: 'motorway', lanes: '2' }, points: [[0, -5], [40, -5]] as [number, number][] }, street = { tags: { highway: 'residential' }, points: [[0, -5], [0, 25]] as [number, number][] };
+  const run = (m: MeshArrays, ways: (typeof motor | typeof street)[], edge = () => true) => { const layers: Record<string, MeshArrays> = { paving: m }; motorEdges(layers, flat, ways, edge); return area(layers.asphalt); };
+  const all = run(lift(strip(), 0), [motor]);
+  assert.ok(all > 100 && all < 600, `${all} m2`);
+  assert.ok(run(lift(strip(), 0), [motor, street]) < all);
+  assert.equal(run(lift(strip(), 5), [motor, street]), all);
+  assert.equal(run(lift(strip(), 0), [street]), 0);
+  assert.equal(run(lift(strip(), 0), [motor], () => false), 0, 'a footway beside it');
 });

@@ -9,10 +9,10 @@ const box = (x0: number, y0: number, x1: number, y1: number): V[] => [[x0, y0], 
 /** A quad over a box, its height given at the west and the east side. */
 const quad = (b: V[], w: number, e = w) => ({ positions: new Float32Array(b.flatMap((p, i) => [p[0], p[1], i === 0 || i === 3 ? w : e])), indices: new Uint32Array([0, 1, 2, 0, 2, 3]) });
 const r = rasterOf([0, 0, 40, 40]);
-const survey = (surfaces: { c: string; k: string; h?: number; b: V[] }[], key = '0_0', water: V[][] = []) => surveyRaster({
+const survey = (surfaces: { c: string; k: string; h?: number; b: V[] }[], key = '0_0', water: V[][] = [], ways: { tags: Record<string, string>; points: V[] }[] = [], slopes: { rings: V[][] }[] = []) => surveyRaster({
   key: '0_0', waterAround: water.length ? [{ polygons: water.map(b => [b]), shores: [] }] : [],
   roadsAround: [{ version: 2, key, surfaces: surfaces.map(s => ({ k: s.k, c: s.c, h: s.h ?? 0, r: [encodeLine(s.b)] })), kerbs: [], coverWays: [] }],
-} as never, r);
+} as never, r, ways, slopes);
 const drawn = (layers: object) => drawnRaster({ layers, mask: null } as never, r);
 const all = box(0, 0, 40, 40), flat = () => 0;
 
@@ -101,4 +101,34 @@ test('a ceiling only falls', () => {
   assert.equal(fails.length, 2); assert.match(fails[0], /cut: 30, ceiling 20/); assert.match(fails[1], /blocked: 2/); assert.equal(lower.length, 1);
   assert.deepEqual(next['0_0'], c({ steep: 40 }));
   assert.match(judgeCounters([{ key: '1_0', counters: c({}) }], known).fails[0], /no ceiling/);
+});
+
+// The survey's own class decides, not what the game painted: a road of 20 m with a strip of 20 m beside it, all drawn in asphalt.
+const beside = (strip: { c: string; k: string }, highway: string, tags: Record<string, string> = {}, h = 0) => judge(r, survey(
+  [{ c: 'carriage', k: 'asphalt', h, b: box(0, 0, 20, 40) }, { ...strip, b: box(20, 0, 40, 40) }], '0_0', [], [{ tags: { highway, ...tags }, points: [[10, 0], [10, 40]] }]), drawn({ asphalt: quad(all, 0) }), flat);
+test('a motorway shoulder, median or slip road verge drawn in its asphalt counts by rule, on a line of its own', () => {
+  for (const c of ['berm', 'verge', 'island']) for (const way of ['motorway', 'motorway_link']) {
+    const q = beside({ c, k: 'paving' }, way);
+    assert.equal(q.m2.mismatch, 0, `${c} ${way}`); assert.ok(q.motorEdge > 700, `${q.motorEdge}`);
+  }
+});
+test('a footway, cycle path or square beside a motorway still counts', () => {
+  for (const c of ['foot', 'pedestrian', 'square']) { const q = beside({ c, k: 'paving' }, 'motorway'); assert.ok(q.m2.mismatch > 700, c); assert.equal(q.motorEdge, 0, c); }
+  const q = beside({ c: 'cycle', k: 'cycle' }, 'motorway'); assert.ok(q.m2.mismatch > 700); assert.equal(q.motorEdge, 0);
+});
+test('a verge along an ordinary street still counts, also where a motorway crosses over that street', () => {
+  for (const way of ['residential', 'primary', 'trunk']) { const q = beside({ c: 'berm', k: 'paving' }, way); assert.ok(q.m2.mismatch > 700, way); assert.equal(q.motorEdge, 0, way); }
+  assert.equal(beside({ c: 'berm', k: 'paving' }, 'motorway', { bridge: 'yes' }).motorEdge, 0);
+});
+
+const bank = (c: string, k: string, marked: boolean, layer = 'brick') => judge(r, survey([{ c, k, b: all }], '0_0', [], [], marked ? [{ rings: [all] }] : []), drawn({ [layer]: quad(all, 0) }), flat);
+test('a paved slope of the survey drawn in stone counts by rule, on a line of its own', () => {
+  const q = bank('berm', 'paving', true); assert.equal(q.m2.mismatch, 0); assert.equal(q.stoneBank, 1600);
+  assert.equal(bank('berm', 'paving', true, 'asphalt').m2.mismatch, 1600, 'stone only: asphalt there is still wrong');
+});
+test('a green or loose slope drawn in stone still counts', () => {
+  for (const k of ['grass', 'gravel']) { const q = bank('verge', k, true); assert.equal(q.m2.mismatch, 1600, k); assert.equal(q.stoneBank, 0, k); }
+});
+test('a flat paved piece drawn in stone still counts', () => {
+  const q = bank('square', 'paving', false); assert.equal(q.m2.mismatch, 1600); assert.equal(q.stoneBank, 0);
 });
