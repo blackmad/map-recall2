@@ -53,7 +53,6 @@ export const NAMELESS_FIXES: readonly NoteFix[] = [
   { note: 'nameless-20261222', place: "Kinkerstraat 90", pand: P('012155794'), why: "sign; panorama 2025-06-30", row: { template: 'famHoreca', word: "E-CIGARETTESTORE" }, refine: 'vape' },
   { note: 'nameless-20261222', place: "Van Baerlestraat 44", pand: P('012156740'), why: "sign + FSQ 42-44; panorama 2025-07-31", row: { template: 'appliance', word: "MIELE" } },
   { note: 'nameless-20261222', place: "Eerste Van Swindenstraat 64", pand: P('012157454'), why: "sign, no. 64 on the glass; panorama 2025-09-26", row: { template: 'hairdresser', word: "HEAD 2 HEAD" } },
-  { note: 'nameless-20261222', place: "De Clercqstraat 6", pand: P('012157618'), why: "sign; panorama 2025-07-03", row: { template: 'bike', word: "MAURICEBIKES" } },
   { note: 'nameless-20261222', place: "Willemsparkweg 3", pand: P('012158950'), why: "sign; panorama 2025-07-30", row: { template: 'eatery', word: "SMALL TALK" } },
   { note: 'nameless-20261222', place: "Eerste Constantijn Huygensstraat 68", pand: P('012159023'), why: "sign + FSQ; panorama 2025-07-31", row: { template: 'practice', word: "MEIJER ORTHOPEDIE" } },
   { note: 'nameless-20261222', place: "Ceintuurbaan 214", pand: P('012159221'), why: "sign + FSQ; panorama 2025-07-15", row: { template: 'beautySalon', word: "THAI THAWEE" } },

@@ -1,0 +1,44 @@
+{
+ "id": "haarlemmerstraat-58-82",
+ "name": "Haarlemmerstraat 58-82",
+ "heightMetres": 21.0,
+ "galleryView": {
+  "yawDeg": 203,
+  "pitchDeg": 10
+ },
+ "bagYear": 1788,
+ "surveyedSource": "BAG pand 0363100012175207 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 11 panden",
+ "identity": {
+  "addresses": "panden 0363100012175207 Haarlemmerstraat 58; 0363100012175206 Haarlemmerstraat 60; 0363100012175204 Haarlemmerstraat 62; 0363100012175205 Haarlemmerstraat 64 and the slice beside 66; 0363100012175139 Haarlemmerstraat 66; 0363100012175140 Haarlemmerstraat 68-70; 0363100012175141 Haarlemmerstraat 72; 0363100012175142 Haarlemmerstraat 74-76; 0363100012175143 Haarlemmerstraat 78; 0363100012175144 Haarlemmerstraat 80; 0363100012167538 Haarlemmerstraat 82 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "red": "#a35a45",
+  "pink": "#8f675e",
+  "green": "#7f8069",
+  "brick": "#8d6257",
+  "ochre": "#c9a071",
+  "greyBrick": "#836a58",
+  "blue": "#3b4149",
+  "gold": "#7b7472",
+  "bronze": "#8a6356",
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "sandstone": "#6f7f8b",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#50535a",
+  "iron": "#2c2f30",
+  "copper": "#5f8a72",
+  "glass": "#54666f",
+  "white": "#3d6353"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 58-82",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  295
+ ]
+}

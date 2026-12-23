@@ -10,6 +10,7 @@
  * ROOF_CLEAR_M short of it: the carriageway, bike lane and aisle stay clear and the rider passes.
  */
 import { GOODS_KINDS, STALL, VAN, goodsPart, type GoodsKind, type MarketPartId } from './stallKit.js';
+import { POFFERTJES_CELL, SIGN_OF_GOODS } from './stallSigns.js';
 
 export type LngLat = [number, number];
 export type Weekday = 'Mo' | 'Tu' | 'We' | 'Th' | 'Fr' | 'Sa' | 'Su';
@@ -41,8 +42,8 @@ export type MarketLine = {
 
 export type MarketLinesFile = { version: 1; generated?: string; sources: string[]; markets: MarketLine[] };
 
-export type MarketInstance = { part: MarketPartId; lng: number; lat: number; yaw: number; colour: string | null; stall: string };
-export type PlacedStall = { id: string; market: string; side: string; s: number; goods: GoodsKind | 'van'; roof: RoofKind | null; colour: string };
+export type MarketInstance = { part: MarketPartId; lng: number; lat: number; yaw: number; colour: string | null; stall: string; sign?: number };
+export type PlacedStall = { id: string; market: string; side: string; s: number; goods: GoodsKind | 'van' | 'poffertjes'; roof: RoofKind | null; colour: string };
 
 /** Clearance between the roof's front edge and the kerb line (m). */
 export const ROOF_CLEAR_M = 0.3;
@@ -73,12 +74,16 @@ export type MarketPaletteId = 'cuyp' | 'tenkate' | 'dapper' | 'jordaan' | 'noord
 export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly RoofSwatch[]; goods: Readonly<Record<GoodsKind, number>>; vans: readonly string[]; extras?: MarketExtras }>> = {
   cuyp: {
     roofs: [
-      { hex: '#efede6', kind: 'plain', weight: 58 }, { hex: '#dcd7c9', kind: 'plain', weight: 16 }, { hex: '#c4c7c6', kind: 'plain', weight: 10 },
-      { hex: '#c0392f', kind: 'striped', weight: 5 }, { hex: '#b8322a', kind: 'plain', weight: 4 }, { hex: '#2f5e9e', kind: 'striped', weight: 2 },
-      { hex: '#e0bf2a', kind: 'plain', weight: 2 }, { hex: '#3d7a45', kind: 'striped', weight: 2 }, { hex: '#3d6b9e', kind: 'plain', weight: 1 },
+      // Open-backed since 2026-12-22: the 2020-2022 rows show the shop fronts through the frames, and closed back sheets
+      // read as a wall of blank boards from the pavement. A few keep their sheets.
+      { hex: '#f4f1e8', kind: 'open', weight: 44 }, { hex: '#e6dfcd', kind: 'open', weight: 14 }, { hex: '#efede6', kind: 'plain', weight: 5 },
+      { hex: '#c0392f', kind: 'open-striped', weight: 10 }, { hex: '#b8322a', kind: 'open', weight: 6 }, { hex: '#2f5e9e', kind: 'open-striped', weight: 6 },
+      { hex: '#ecc22e', kind: 'open', weight: 5 }, { hex: '#3d8a4a', kind: 'open-striped', weight: 6 }, { hex: '#3d6b9e', kind: 'open', weight: 4 },
     ],
     goods: { produce: 28, fabric: 24, general: 26, fish: 5, cheese: 10, flowers: 7, rack: 0, bolts: 0 },
     vans: ['#e8e8e4', '#e8e8e4', '#7a5636', '#b8322a'],
+    // Navy and red trade flags leaning out over the aisle (2021-04-23).
+    extras: { crates: 0.35, flags: 0.04, flagTones: ['#24365c', '#24365c', '#b8322a', '#1f2326'] },
   },
   // Lane tenkatemarkt-20261211 (2024-12-11 Kinkerstraat end, 2025-07-31 Bellamystraat end): the white frames have a level
   // canvas with a header board and black tarps down the back and ends (`flat`, not the Cuyp's sloped plain canvas with
@@ -87,8 +92,8 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
   tenkate: {
     roofs: [
       { hex: '#93b83e', kind: 'parasol', weight: 32 }, { hex: '#2f6b3a', kind: 'parasol', weight: 18 }, { hex: '#ebe8df', kind: 'parasol', weight: 10 },
-      { hex: '#ebe8df', kind: 'flat', weight: 18 }, { hex: '#e4e6e3', kind: 'flat', weight: 6 }, { hex: '#3f8a45', kind: 'striped', weight: 8 },
-      { hex: '#ebe8df', kind: 'plain', weight: 4 }, { hex: '#c0392f', kind: 'striped', weight: 4 },
+      { hex: '#ebe8df', kind: 'flat', weight: 8 }, { hex: '#f4f1e8', kind: 'open', weight: 14 }, { hex: '#3f8a45', kind: 'open-striped', weight: 10 },
+      { hex: '#c0392f', kind: 'open-striped', weight: 5 },
     ],
     goods: { produce: 45, fish: 10, flowers: 12, fabric: 13, general: 15, cheese: 5, rack: 0, bolts: 0 },
     vans: ['#e8e8e4', '#e2c22e'],
@@ -116,19 +121,29 @@ export const MARKET_PALETTES: Readonly<Record<MarketPaletteId, { roofs: readonly
   // Noordermarkt Monday (2019-05-13): beige and white canvas, the odd parasol; textiles, brocante and household goods.
   noorder: {
     roofs: [
-      { hex: '#d8c9a8', kind: 'plain', weight: 35 }, { hex: '#efede6', kind: 'plain', weight: 35 }, { hex: '#c9b38c', kind: 'plain', weight: 12 },
-      { hex: '#e7e2d6', kind: 'parasol', weight: 10 }, { hex: '#d9895c', kind: 'plain', weight: 8 },
+      { hex: '#dccba6', kind: 'open', weight: 35 }, { hex: '#f4f1e8', kind: 'open', weight: 35 }, { hex: '#c9b38c', kind: 'plain', weight: 12 },
+      { hex: '#e7e2d6', kind: 'parasol', weight: 10 }, { hex: '#d9895c', kind: 'open', weight: 8 },
     ],
     goods: { produce: 8, fabric: 46, general: 40, fish: 0, cheese: 3, flowers: 3, rack: 0, bolts: 0 },
     vans: ['#e8e8e4', '#d9d9d4'],
   },
   // Lindengracht Saturday (no market-hours capture; the general-goods Saturday mix of the register): white canvas.
   linden: {
-    roofs: [{ hex: '#efede6', kind: 'plain', weight: 62 }, { hex: '#dcd7c9', kind: 'plain', weight: 18 }, { hex: '#c0392f', kind: 'striped', weight: 8 }, { hex: '#3d7a45', kind: 'striped', weight: 6 }, { hex: '#c4c7c6', kind: 'plain', weight: 6 }],
+    roofs: [{ hex: '#f4f1e8', kind: 'open', weight: 60 }, { hex: '#e6dfcd', kind: 'open', weight: 18 }, { hex: '#c0392f', kind: 'open-striped', weight: 9 }, { hex: '#3d8a4a', kind: 'open-striped', weight: 7 }, { hex: '#efede6', kind: 'plain', weight: 6 }],
     goods: { produce: 30, fabric: 22, general: 18, fish: 8, cheese: 12, flowers: 10, rack: 0, bolts: 0 },
     vans: ['#e8e8e4'],
   },
 };
+
+/** Cloths over the counters' fronts. */
+const COUNTER_CLOTHS = ['#3f5a49', '#b33a32', '#2b4f7c', '#e9e2d0', '#2f7a45', '#d9a433', '#4a3f5e'] as const;
+/** Share of stalls with a lettered trade board (stallSigns.ts). */
+export const SIGN_SHARE = 0.5;
+/**
+ * Stands with a place of their own. The Cuyp's poffertjes stand: red canopy, brick-pattern sides and a red-white-blue
+ * skirt on the north row just east of the Eerste van der Helststraat, in every market-day capture from 2020 to 2022.
+ */
+export const LANDMARK_STANDS: readonly { market: string; side: string; at: LngLat }[] = [{ market: 'albert-cuyp', side: 'left', at: [4.89378, 52.355655] }];
 
 const SKIRTS = ['#a8322c', '#23324d', '#2a2a2c', '#8a2f3c', '#3a4f6b'] as const;
 
@@ -165,6 +180,17 @@ export function pointAt(l: ReturnType<typeof localLine>, s: number): { x: number
   const a = pts[i - 1], b = pts[i], seg = cum[i] - cum[i - 1] || 1, t = Math.min(1, Math.max(0, (s - cum[i - 1]) / seg));
   const tx = (b[0] - a[0]) / seg, ty = (b[1] - a[1]) / seg;
   return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, tx, ty };
+}
+
+/** Metres along the line of its point nearest `p`. */
+export function nearestS(l: ReturnType<typeof localLine>, p: LngLat): number {
+  const x = (p[0] - l.lng0) * KX(l.lat0), y = (p[1] - l.lat0) * KY;
+  let best = Infinity, at = 0;
+  for (let i = 1; i < l.pts.length; i++) {
+    const [ax, ay] = l.pts[i - 1], dx = l.pts[i][0] - ax, dy = l.pts[i][1] - ay, len2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len2)), d = Math.hypot(ax + t * dx - x, ay + t * dy - y);
+    if (d < best) { best = d; at = l.cum[i - 1] + t * Math.sqrt(len2); }
+  }
+  return at;
 }
 
 /** Stall centres (s along the run) for a run [s0, s1]: frames STALL_GAP_M apart with a passage every PASSAGE_EVERY. */
@@ -208,6 +234,8 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
       const bearing = Math.atan2(nx, ny); // compass bearing (rad) of the aisle direction
       return { lng, lat, yaw: -bearing };
     };
+    const special = LANDMARK_STANDS.find(x => x.market === m.id && x.side === side.side);
+    const specialS = special ? nearestS(line, special.at) : NaN;
     let prev: { roof: RoofSwatch; goods: GoodsKind } | null = null;
     side.runs.forEach(([s0, s1], ri) => {
       const vanStart = ri === 0 && side.vans?.includes('start'), vanEnd = ri === side.runs.length - 1 && side.vans?.includes('end');
@@ -236,7 +264,19 @@ export function placeMarket(m: MarketLine, state: MarketState = 'open'): { insta
           stalls.push({ id, market: m.id, side: side.side, s, goods: pick.goods, roof: null, colour: pick.roof.hex });
           continue;
         }
-        instances.push({ part: pick.roof.kind === 'parasol' ? 'stall-table' : 'stall-frame', lng: f.lng, lat: f.lat, yaw: f.yaw, colour: null, stall: id });
+        const on = { lng: f.lng, lat: f.lat, yaw: f.yaw, stall: id };
+        if (state === 'open' && Math.abs(s - specialS) <= (STALL.length + STALL_GAP_M) / 2) {
+          instances.push({ ...on, part: 'poffertjes', colour: null }, { ...on, part: 'sign-top', colour: null, sign: POFFERTJES_CELL });
+          stalls.push({ id, market: m.id, side: side.side, s, goods: 'poffertjes', roof: null, colour: '#c22a30' });
+          prev = null;
+          continue;
+        }
+        const parasol = pick.roof.kind === 'parasol';
+        instances.push({ ...on, part: parasol ? 'stall-table' : 'stall-frame', colour: COUNTER_CLOTHS[Math.floor(hash01(`${id}:cloth`) * COUNTER_CLOTHS.length)] });
+        instances.push({ ...on, part: 'stall-dress', colour: null });
+        const words = SIGN_OF_GOODS[pick.goods];
+        // Flower stalls keep their front for the buckets: no board on a parasol's counter there.
+        if (hash01(`${id}:sign`) < SIGN_SHARE && !(parasol && pick.goods === 'flowers')) instances.push({ ...on, part: parasol ? 'sign-skirt' : 'sign-top', colour: null, sign: words[Math.floor(hash01(`${id}:words`) * words.length)] });
         instances.push({ part: ROOF_PART[pick.roof.kind], lng: f.lng, lat: f.lat, yaw: f.yaw, colour: pick.roof.hex, stall: id });
         const goodsTone = pick.goods === 'general' ? ['#8a7a5c', '#2f4a6e', '#8c3a34', '#5a5560', '#3d5b4a'][Math.floor(hash01(`${id}:tone`) * 5)]
           // The table skirt under racks and fabric piles (2022-06-13: red; 2019-05-13: dark blue, black, red).

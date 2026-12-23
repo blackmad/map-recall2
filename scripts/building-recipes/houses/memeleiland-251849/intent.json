@@ -51,7 +51,7 @@
    "system": "brick-bay-grid",
    "storeys": 5,
    "palette": {
-    "brick": "#34343c",
+    "brick": "#3f3f42",
     "frame": "#3a3a3c"
    },
    "houses": [
@@ -106,7 +106,7 @@
     {
      "w": 0.49,
      "bays": 8,
-     "brick": "#4e2422",
+     "brick": "#5a3938",
      "frame": "#3a3a3c",
      "windowShape": {
       "w": 0.55,
@@ -124,6 +124,9 @@
       }
      }
     }
+   ],
+   "hand": [
+    "palette"
    ]
   },
   {
@@ -134,7 +137,7 @@
    "system": "brick-bay-grid",
    "storeys": 5,
    "palette": {
-    "brick": "#34343c",
+    "brick": "#3f3f42",
     "frame": "#3a3a3c"
    },
    "houses": [
@@ -186,7 +189,7 @@
     {
      "w": 0.107,
      "bays": 3,
-     "brick": "#4a2e34",
+     "brick": "#573b41",
      "frame": "#3a3a3c",
      "windowShape": {
       "w": 0.5,
@@ -210,7 +213,7 @@
     {
      "w": 0.233,
      "bays": 6,
-     "brick": "#4a2e34",
+     "brick": "#573b41",
      "frame": "#3a3a3c",
      "windowShape": {
       "w": 0.5,
@@ -231,20 +234,91 @@
       }
      }
     }
+   ],
+   "hand": [
+    "palette"
    ]
   }
  ],
- "otherWalls": "brick-bay-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  5,
+  6,
+  9,
+  10,
+  11,
+  12,
+  15,
+  16,
+  17,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  27,
+  28,
+  30,
+  31,
+  32,
+  33,
+  34,
+  37,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71
+ ],
  "palette": {
-  "brick": "#5a3430",
+  "brick": "#61423f",
   "frame": "#3a3a3c",
   "door": "#3a3634"
  },
  "closedBands": true,
  "layeredKit": true,
  "notes": [
-  "Rows 2026-11-20 (lane houthavens-memel-wiborg-20261120) from crops w01-320s1n/s2n/s3n (2022-06-22; the 2019-2020 crops show scaffolding). walls[0] the NE block's NW face (shell 1, 45.5 m): dark brick 0-15.6 m (6 bays in two triplets), dark brick 15.6-23.2 m (3 bays), red brick with pale strips beside the windows 23.2-45.5 m. walls[1] the SW block's NW face (shell 2, 68.3 m): dark brick 0-22.5 m (9 bays), buff brick with pale pilasters 22.5-45.1 m, dark purple-red 45.1-52.4 m (3 bays, lower) and 52.4-68.3 m (6 bays). The SE water side (balconies, set-back terraces; crop w02-140s1nL) is left to otherWalls in the dark red brick it shows."
+  "Rows 2026-11-20 (lane houthavens-memel-wiborg-20261120) from crops w01-320s1n/s2n/s3n (2022-06-22; the 2019-2020 crops show scaffolding). walls[0] the NE block's NW face (shell 1, 45.5 m): dark brick 0-15.6 m (6 bays in two triplets), dark brick 15.6-23.2 m (3 bays), red brick with pale strips beside the windows 23.2-45.5 m. walls[1] the SW block's NW face (shell 2, 68.3 m): dark brick 0-22.5 m (9 bays), buff brick with pale pilasters 22.5-45.1 m, dark purple-red 45.1-52.4 m (3 bays, lower) and 52.4-68.3 m (6 bays). The SE water side (balconies, set-back terraces; crop w02-140s1nL) is left to otherWalls in the dark red brick it shows.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): charcoal and red-brown brick."
  ],
  "budgetTriangles": 30000,
- "shellRepair": true
+ "shellRepair": true,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1
+  ],
+  "otherWalls": true
+ }
 }

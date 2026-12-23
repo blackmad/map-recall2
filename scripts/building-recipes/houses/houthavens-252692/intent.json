@@ -175,6 +175,12 @@
    }
   }
  ],
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
  "otherWalls": "curtain-wall",
  "palette": {
   "brick": "#2a2c30",

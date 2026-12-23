@@ -8,10 +8,11 @@ import {frontFrame, localToFrameMatrix, matchDesign, mirrorIntent, placementFor,
 import {SharedAssetCache} from '../landmarks/sharedAssetCache.ts';
 import {ordinarySpecFor, type Entry} from '../landmarks/ordinaryModels.ts';
 import {placementFor as runtimePlacement} from '../landmarks/signaturePlacement.ts';
+import {kitIntent} from './recipeFixtures.ts';
 import type {BuildingFacts} from './facts.ts';
 
 const HOUSES = 'scripts/building-recipes/houses';
-const raw = (id: string) => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/intent.json`, 'utf8'));
+const raw = kitIntent;
 const facts = (id: string): BuildingFacts => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8'));
 const intent = (id: string) => resolveIntent(raw(id), raw);
 

@@ -5,13 +5,13 @@
 // reads as an alley that is not there. Measured over tile 8414/5384: 893 of 1,079 run ends over 5 cm are such slivers.
 //
 // The fix closes the slit's mouths: where an outer edge of one building runs back along an outer edge of a neighbour
-// (directions within SLIVER_DEG of opposite), SLIVER_MIN_M to SLIVER_MAX_M outside it, over at least SLIVER_RUN_M, a
+// (directions within SLIVER_DEG of opposite), up to SLIVER_MAX_M outside it, over at least SLIVER_RUN_M, a
 // plain wall strip spans the gap at each end of the shared run, flush with the two fronts. Footprints are not moved
 // (bay layouts, roofs, surveyed envelopes and house rows key on them). Only one building of a pair draws its strips (the lower
 // id, else the other when that one has no plain wall), so two chunks never both draw one. No sliver, no strip: every other buffer is byte-identical.
 //
-// Wider gaps are left alone: an alley or a gang (0.8 m and up) is real, and a gap past SLIVER_MAX_M is no longer a
-// digitisation sliver. `?sliverSeams=0` (SLIVER_SEAMS=0) turns it off.
+// Wider gaps are left alone: an alley or a gang (0.8 m and up) is real. SLIVER_MAX_M was 0.4 until 2026-12-22: street
+// photographs of the 40-60 cm gaps on the centre's tile show the fronts meeting in every one that can be seen. `?sliverSeams=0` (SLIVER_SEAMS=0) turns it off.
 
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } } & Record<string, unknown>;
 let cached: boolean | undefined;
@@ -23,8 +23,10 @@ export function sliverSeamsOn(): boolean {
 }
 
 export const SLIVER_MIN_M = 0.02;
-export const SLIVER_MAX_M = 0.4;
+export const SLIVER_MAX_M = 0.6;
 export const SLIVER_RUN_M = 1.5;
+/** How far the two outlines may run over each other at the far end of a tapering slit. */
+export const SLIVER_LAP_M = 0.3;
 const SLIVER_DEG = 5;
 const COS = Math.cos(SLIVER_DEG * Math.PI / 180);
 
@@ -53,6 +55,17 @@ export class SeamIndex {
     for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (const c of this.cells.get(`${x},${y}`) ?? []) out.add(c);
     return [...out];
   }
+  private readonly strips = new Map<string, SeamStrip[]>();
+  /** The strips a building would draw for its own slits, remembered: neighbours ask for them. */
+  stripsOf(o: SeamOwner): SeamStrip[] {
+    let s = this.strips.get(o.id);
+    if (!s) this.strips.set(o.id, s = stripsBeside(o, this));
+    return s;
+  }
+  /** The buildings with an edge near this one that can draw. */
+  owners(e: SeamEdge): SeamOwner[] {
+    return [...new Set(this.near(e).map(c => c.o))].filter(o => o.draws !== false);
+  }
 }
 
 /**
@@ -73,7 +86,18 @@ function mergeStrips(strips: SeamStrip[]): SeamStrip[] {
     if (group.some(s => s.e.nx * first.e.nx + s.e.ny * first.e.ny < 0)) continue;
     out.push(group.length === 1 ? first : { ...first, z0: Math.min(...group.map(s => s.z0)), z1: Math.max(...group.map(s => s.z1)) });
   }
-  return out;
+  // Neighbours stacked on one footprint, their outlines a few centimetres apart: the strips lie on one line but end apart
+  // (pand 0363100012099406, tile 8413/5383). The tallest stays, a lower one inside its span would only repeat it.
+  out.sort((a, b) => b.z1 - a.z1 || b.gapM - a.gapM);
+  return out.filter((s, i) => !out.slice(0, i).some(t => t.z0 <= s.z0 + 0.01 && t.gapM > s.gapM - 0.06 && s.e.nx * t.e.nx + s.e.ny * t.e.ny > COS && onLine(s.e, t.e)));
+}
+/** Whether both ends of `a` lie on `b`, to 6 cm. */
+function onLine(a: SeamEdge, b: SeamEdge, tol = 0.06): boolean {
+  const on = (x: number, y: number) => {
+    const ux = (b.x1 - b.x0) / (b.len || 1), uy = (b.y1 - b.y0) / (b.len || 1), t = (x - b.x0) * ux + (y - b.y0) * uy;
+    return t > -0.06 && t < b.len + 0.06 && Math.abs((x - b.x0) * b.nx + (y - b.y0) * b.ny) < tol;
+  };
+  return on(a.x0, a.y0) && on(a.x1, a.y1);
 }
 
 /**
@@ -82,6 +106,26 @@ function mergeStrips(strips: SeamStrip[]): SeamStrip[] {
  * lower top. Each strip faces away from the run (the street or the yard the slit opens on).
  */
 export function sliverSeams(own: SeamOwner, index: SeamIndex): SeamStrip[] {
+  // A slit can hand over from one pair of buildings to the next, each strip drawn by another building: no mouth there
+  // either (tile 8412/5382, pands 0363100012103706, ...071986 and ...135719), so the strips of both go.
+  // Where one pair is taller, its strip stays above the other's.
+  return index.stripsOf(own).flatMap(s => {
+    // Another building's wall already stands across the mouth (OSM buildings drawn over register ones, tile 8415/5383).
+    if (index.near(s.e).some(({ o, e }) => o.id !== own.id && o.id !== s.other && o.base <= s.z0 + 0.1 && o.top >= s.z1 - 0.1 && e.nx * s.e.nx + e.ny * s.e.ny > COS && onLine(s.e, e, 0.35))) return [];
+    let z0 = s.z0;
+    for (const o of index.owners(s.e)) if (o.id !== own.id) for (const t of index.stripsOf(o)) {
+      const clash = sameLine(s.e, t.e) && (t.e.nx * s.e.nx + t.e.ny * s.e.ny < 0 || o.id < own.id);
+      if (clash && t.z0 <= z0 + 0.5 && t.z1 > z0) z0 = t.z1;
+    }
+    return s.z1 - z0 < 0.5 ? [] : [z0 === s.z0 ? s : { ...s, z0 }];
+  });
+}
+/** Two strips over the same line, to 3 cm at each end, whichever way they face. */
+function sameLine(a: SeamEdge, b: SeamEdge): boolean {
+  const near = (x: number, y: number, u: number, v: number) => Math.hypot(x - u, y - v) < 0.03;
+  return (near(a.x0, a.y0, b.x0, b.y0) && near(a.x1, a.y1, b.x1, b.y1)) || (near(a.x0, a.y0, b.x1, b.y1) && near(a.x1, a.y1, b.x0, b.y0));
+}
+function stripsBeside(own: SeamOwner, index: SeamIndex): SeamStrip[] {
   const out: SeamStrip[] = [];
   for (const e of own.edges) {
     if (e.hole || e.len < SLIVER_RUN_M) continue;
@@ -94,17 +138,21 @@ export function sliverSeams(own: SeamOwner, index: SeamIndex): SeamStrip[] {
       // f's ends in e's frame: along (t) and outward (d)
       const t0 = (f.x0 - e.x0) * ux + (f.y0 - e.y0) * uy, t1 = (f.x1 - e.x0) * ux + (f.y1 - e.y0) * uy;
       const d0 = (f.x0 - e.x0) * e.nx + (f.y0 - e.y0) * e.ny, d1 = (f.x1 - e.x0) * e.nx + (f.y1 - e.y0) * e.ny;
-      if (Math.min(d0, d1) < SLIVER_MIN_M || Math.max(d0, d1) > SLIVER_MAX_M) continue;
+      // Two outlines are seldom parallel to the centimetre: the slit tapers, and at one end they may touch or run over each
+      // other. Each mouth is judged by its own width below (two slits in three were left open for their narrow end).
+      if (Math.min(d0, d1) < -SLIVER_LAP_M || Math.max(d0, d1) > SLIVER_MAX_M) continue;
       // and e must lie outside f too (the neighbour's outward side faces back at e)
       const back = (e.x0 - f.x0) * f.nx + (e.y0 - f.y0) * f.ny;
-      if (back < SLIVER_MIN_M * 0.5) continue;
+      if (back < -SLIVER_LAP_M) continue;
       const lo = Math.max(0, Math.min(t0, t1)), hi = Math.min(e.len, Math.max(t0, t1));
       if (hi - lo < SLIVER_RUN_M) continue;
       const z0 = Math.max(own.base, o.base), z1 = Math.min(own.top, o.top);
       if (z1 - z0 < 0.5) continue;
       const dAt = (t: number) => d0 + (d1 - d0) * (t - t0) / (t1 - t0 || 1);
       for (const [t, facing] of [[lo, -1], [hi, 1]] as const) {
-        const d = dAt(t), px = e.x0 + ux * t, py = e.y0 + uy * t, qx = px + e.nx * d, qy = py + e.ny * d;
+        const d = dAt(t);
+        if (d < SLIVER_MIN_M) continue;
+        const px = e.x0 + ux * t, py = e.y0 + uy * t, qx = px + e.nx * d, qy = py + e.ny * d;
         // outward normal (mx, my) = facing * u; travel = left of it: (-my, mx)
         const mx = facing * ux, my = facing * uy, dx = -my, dy = mx;
         // from p to q or q to p, whichever runs along (dx, dy)

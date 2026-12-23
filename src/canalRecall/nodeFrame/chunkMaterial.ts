@@ -105,6 +105,8 @@ export function chunkMaterial(look: ChunkLook, a: ChunkArrays, positions: Float3
         }
       }
       const T = a.tints, A = a.accents;
+      // A name on glass (signFlush.ts GLASS_CUT_HEX): its plate is cut away.
+      if (T[i0 * 4] > 252 && T[i0 * 4 + 1] < 3 && T[i0 * 4 + 2] > 252) { if (m[0] > 0.5) return false; m[0] = 0; }
       const wg = 1 + (look.wallGain - 1) * m[0];
       let luma = 0;
       for (let k = 0; k < 3; k++) {

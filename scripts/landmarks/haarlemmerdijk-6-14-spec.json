@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerdijk-6-14",
+ "name": "Haarlemmerdijk 6-14",
+ "heightMetres": 13.5,
+ "galleryView": {
+  "yawDeg": 223,
+  "pitchDeg": 10
+ },
+ "bagYear": 1850,
+ "surveyedSource": "BAG pand 0363100012176172 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012176172 Haarlemmerdijk 6; 0363100012176101 Haarlemmerdijk 8; 0363100012176102 Haarlemmerdijk 10; 0363100012176103 Haarlemmerdijk 12; 0363100012176104 Haarlemmerdijk 14 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#7a6a60",
+  "pink": "#a8573d",
+  "bronze": "#6d4a3e",
+  "ochre": "#cdc9bb",
+  "blue": "#4a413d",
+  "green": "#6f9468",
+  "sandstone": "#d9d2bc"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 6-14",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

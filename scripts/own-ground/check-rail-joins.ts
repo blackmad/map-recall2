@@ -68,7 +68,9 @@ export async function run(opts: { /** GroundStore options (A/B of a flag). */ st
   const store = new GroundStore(readExtract, { roads: true, ...opts.store });
   await store.init();
   let keys = opts.keys ?? [...store.railCells].filter(k => store.covers(k)).sort();
-  if (opts.shard) keys = keys.filter((_, i) => i % opts.shard![1] === opts.shard![0]);
+  // A shard is one run of neighbouring cells: a join reads the cells round it, and with every n-th cell to a shard each
+  // shard built nearly the whole railway again.
+  if (opts.shard) { const [i, n] = opts.shard, at = (part: number) => Math.round(keys.length * part / n); keys = keys.slice(at(i), at(i + 1)); }
   // Built cells as tri indexes (bed, roads, land), least recently used dropped past CACHE.
   const CACHE = 24, cache = new Map<string, TriIndex | null>();
   const cell = async (k: string): Promise<TriIndex | null> => {

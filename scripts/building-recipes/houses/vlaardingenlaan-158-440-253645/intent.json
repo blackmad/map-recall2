@@ -77,7 +77,7 @@
      ],
      "w": 0.8,
      "h": 0.97,
-     "sill": 0.0
+     "sill": 0
     },
     {
      "storeys": [
@@ -93,12 +93,12 @@
      ],
      "w": 0.8,
      "h": 0.85,
-     "sill": 0.0
+     "sill": 0
     }
    ],
    "ground": "glazed",
    "palette": {
-    "brick": "#8c6e52",
+    "brick": "#948876",
     "frame": "#2e3033",
     "stone": "#a58a6c",
     "glass": "#394046"
@@ -159,7 +159,7 @@
      ],
      "w": 0.8,
      "h": 0.97,
-     "sill": 0.0
+     "sill": 0
     },
     {
      "storeys": [
@@ -175,12 +175,12 @@
      ],
      "w": 0.8,
      "h": 0.85,
-     "sill": 0.0
+     "sill": 0
     }
    ],
    "ground": "glazed",
    "palette": {
-    "brick": "#8c6e52",
+    "brick": "#948876",
     "frame": "#2e3033",
     "stone": "#a58a6c",
     "glass": "#394046"
@@ -219,7 +219,7 @@
      ],
      "w": 0.8,
      "h": 0.97,
-     "sill": 0.0
+     "sill": 0
     },
     {
      "storeys": [
@@ -235,12 +235,12 @@
      ],
      "w": 0.8,
      "h": 0.85,
-     "sill": 0.0
+     "sill": 0
     }
    ],
    "ground": "glazed",
    "palette": {
-    "brick": "#8c6e52",
+    "brick": "#948876",
     "frame": "#2e3033",
     "stone": "#a58a6c",
     "glass": "#394046"
@@ -279,12 +279,12 @@
      ],
      "w": 0.78,
      "h": 0.9,
-     "sill": 0.0
+     "sill": 0
     }
    ],
    "ground": "glazed",
    "palette": {
-    "brick": "#cbbd9e",
+    "brick": "#c4b99f",
     "frame": "#2e3033",
     "stone": "#d2c6aa",
     "glass": "#394046"
@@ -411,12 +411,12 @@
      ],
      "w": 0.78,
      "h": 0.9,
-     "sill": 0.0
+     "sill": 0
     }
    ],
    "ground": "glazed",
    "palette": {
-    "brick": "#b9a27c",
+    "brick": "#ada08a",
     "frame": "#3a3a38",
     "stone": "#cfc4a8",
     "glass": "#3d4448"
@@ -478,12 +478,12 @@
      ],
      "w": 0.78,
      "h": 0.9,
-     "sill": 0.0
+     "sill": 0
     }
    ],
    "ground": "glazed",
    "palette": {
-    "brick": "#b9a27c",
+    "brick": "#ada08a",
     "frame": "#3a3a38",
     "stone": "#cfc4a8",
     "glass": "#3d4448"
@@ -533,7 +533,7 @@
    },
    "ground": "glazed",
    "palette": {
-    "brick": "#cbbd9e",
+    "brick": "#c4b99f",
     "frame": "#2e3033",
     "stone": "#d2c6aa",
     "glass": "#394046"
@@ -545,9 +545,188 @@
    ]
   }
  ],
- "otherWalls": "window-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  6,
+  7,
+  12,
+  15,
+  18,
+  20,
+  24,
+  26,
+  27,
+  29,
+  30,
+  38,
+  41,
+  44,
+  46,
+  50,
+  52,
+  58,
+  63,
+  64,
+  65,
+  68,
+  71,
+  72,
+  73,
+  76,
+  84,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  101,
+  102,
+  103,
+  104,
+  105,
+  108,
+  109,
+  110,
+  111,
+  114,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  121,
+  122,
+  124,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  144,
+  145,
+  146,
+  150,
+  152,
+  153,
+  154,
+  155,
+  157,
+  158,
+  159,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  174,
+  176,
+  177,
+  178,
+  179,
+  180,
+  181,
+  183,
+  185,
+  186,
+  187,
+  189,
+  190,
+  191,
+  193,
+  195,
+  196,
+  197,
+  198,
+  199,
+  200,
+  201,
+  202,
+  203,
+  204,
+  205,
+  206,
+  208,
+  209,
+  210,
+  211,
+  212,
+  213,
+  214,
+  215,
+  216,
+  217,
+  218,
+  219,
+  220,
+  221,
+  222,
+  223,
+  224,
+  225,
+  226,
+  228,
+  232,
+  233,
+  234,
+  235,
+  236,
+  237,
+  238,
+  239,
+  240,
+  241,
+  242,
+  243,
+  244,
+  245,
+  246,
+  247,
+  248,
+  250,
+  251,
+  252,
+  253,
+  254,
+  255,
+  256,
+  257,
+  258,
+  259,
+  260,
+  261,
+  262,
+  263,
+  265
+ ],
  "palette": {
-  "brick": "#8c6e52",
+  "brick": "#8c745d",
   "frame": "#2e3033",
   "door": "#2a2a2a",
   "stone": "#a58a6c"
@@ -557,9 +736,24 @@
   "East wing S front (panel 139, surface 149) and middle block S front (panel 125, surface 135) from w02-180d25 2025-07-17 (re-cropped with --date; the default crop was the 2018 building site): five frame bays on the wing; twelve bays of cream brick on the middle block with a two-storey plinth frame.",
   "North block on Overschiestraat (panel 16, surfaces 17, 19) from w09-89 2025-08-01: white-glazed brick, a column of punched windows with French balconies at the south end, solid brick-fronted slab balconies with timber soffits over the other bays on storeys 1-4, the double-height pilotis passage under it (ground arcade, storeyFactor 2.2).",
   "Tower S front (panel 137, surface 147) from w07-180 2022-12-07 (excavator in front of the ground): pale ochre brick frame, a loggia behind a glass rail in every cell above a two-storey plinth frame. The tower W, E and N walls, and the middle block courtyard side have no usable crop (w06-270 is 2018 and 43 deg oblique; no 2023-2025 panorama found) and take the skin of the read fronts. The wing W side (panel 22, 22 m and 28 m eaves in one plane) takes otherWalls in the wing brick.",
-  "Not drawn: the double-height storeys inside the plinth and crown frames are two kit storeys with their windows run together; the loggias of the east wing (a few cells only) are not placed; the round pilotis columns of the north passage are square arcade piers; the 170 lettering."
+  "Not drawn: the double-height storeys inside the plinth and crown frames are two kit storeys with their windows run together; the loggias of the east wing (a few cells only) are not placed; the round pilotis columns of the north passage are square arcade piers; the 170 lettering.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): sand and grey-brown brick."
  ],
  "closedBands": true,
  "shellRepair": true,
- "budgetTriangles": 30000
+ "budgetTriangles": 38000,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "otherWalls": true
+ }
 }

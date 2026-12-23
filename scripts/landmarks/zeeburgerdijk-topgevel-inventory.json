@@ -1,0 +1,128 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-topgevel",
+ "pand": "0363100012098110",
+ "brief": "scripts/landmarks/zeeburgerdijk-topgevel-brief.md",
+ "signature": [
+  "gable",
+  "tall-windows",
+  "dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-179",
+   "bearing": 179,
+   "lengthM": 19.5,
+   "centre": [
+    4.938664,
+    52.366247
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00819",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "brick gable with cream verge boards and an attic light",
+     "approxSizeM": [
+      8,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00819",
+     "how": "pitched() and two closed boards"
+    },
+    {
+     "id": "tall-windows",
+     "kind": "other",
+     "where": "rows of tall windows in three lights",
+     "approxSizeM": [
+      1.06,
+      2.36
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00819",
+     "how": "openings with bars"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "small cream dormers on the dark roof",
+     "approxSizeM": [
+      1.05,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00819",
+     "how": "boxes with an opening"
+    }
+   ]
+  },
+  {
+   "tag": "w02-269",
+   "bearing": 269,
+   "lengthM": 16.9,
+   "centre": [
+    4.9385185,
+    52.366321
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01069",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-269",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      16.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00819",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-0",
+   "bearing": 0,
+   "lengthM": 12.2,
+   "centre": [
+    4.9387115,
+    52.3664265
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-359",
+   "bearing": 359,
+   "lengthM": 7.3,
+   "centre": [
+    4.9385695,
+    52.3663975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

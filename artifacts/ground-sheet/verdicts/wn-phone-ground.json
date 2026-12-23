@@ -1,0 +1,19 @@
+{
+ "pair": "wn-phone-ground",
+ "sheet": "blind-phone-ground-20261222",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "Blind review by a separate agent that did not build the change (shuffled, no key, the published JPEGs themselves, beside the 31 July 2025 panorama): in the before the fence, climbing mound, red disc, bandstand and near tree hang in the air; in the after they stand on the ground and nothing floats or is buried. Lesser faults named in the after: the near tree stands right of the gate instead of left, and the background is more open than in the photo.",
+ "valid": true,
+ "after": 1,
+ "before": 0,
+ "ties": 0,
+ "pairs": [
+  {
+   "row": "vondelpark-phone",
+   "before": "28d7106881576c559d4740ce50658577ad159982",
+   "after": "bb75aa5ec2ea273430a33389dce3f8ebc2a9ec36"
+  }
+ ]
+}

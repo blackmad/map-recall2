@@ -63,16 +63,21 @@ working behavior, and leave it easier for the next session to continue.
 - Playwright reuses any server already on its port, and other worktrees run
   dev servers. Set a private port (`PW_PORT=4388 npx playwright test …`) so
   e2e exercises this checkout, not someone else's.
-- `npm run check:canal` is the aggregate pre-integration gate for typed checks,
-  named driving/reachability regressions, and the production Storybook build.
+- Checks run on our own machines, and a landing on `main` needs their record (David, 2026-12-22). `npm run gate` on a
+  committed checkout runs every part and records the result for that exact tree; `-- --part=ground,joins` runs some, so
+  several machines can share one tree. `npm run gate:land -- --pr=N` says whether it may land: the head contains
+  current `main`, every part has a record, and nothing fails that `main`'s own record does not fail. `--merge` merges.
+  When `main` is green, nothing may fail. GitHub runs everything once a night, uncached; a red night is fixed that
+  morning. Records and remembered passes are shared through `/mnt/project-files/gate` (`GATE_SHARED`).
+- `npm run check:canal` is the runner underneath: typed checks, named driving/reachability regressions, the
+  production Storybook build, the city-wide ground checks and the boot smoke test. It writes no record.
 - Neither lint nor the gate repeats work it has already done (`scripts/gate/`).
   `npm run lint` skips the type-check when this exact tree was checked green
   before, in any worktree; `npm run check:canal` skips a unit while everything
   it read is unchanged. `--no-cache` forces a full run of either, and
   `npm run check:canal -- --plan` says what a gate on this tree would run and
-  why, before it is paid; `-- --explain=<unit>` answers for one unit. CI runs
-  everything uncached on main and saves the store; pull requests restore it
-  and run with the cache on. If a skip looks wrong, add the script to `NO_CACHE` in
+  why, before it is paid; `-- --explain=<unit>` answers for one unit. The nightly
+  GitHub run is uncached. If a skip looks wrong, add the script to `NO_CACHE` in
   `scripts/check-canal/steps.ts` and say so in the hand-back.
 - An audit over every item of a collection can remember each item's verdict
   (`scripts/gate/derived.ts`; the landmark abutter and under-model audits do).
