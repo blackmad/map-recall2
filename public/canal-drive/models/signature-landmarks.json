@@ -117768,8 +117768,9 @@
       "lod2": {
         "sourceHash": "37bc83628b0ebd78",
         "buildVersion": 6,
-        "bytes": 23900,
-        "triangles": 1070
+        "bytes": 50716,
+        "triangles": 2754,
+        "cap": 330
       }
     },
     "school-marnixstraat-2": {
