@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Shops by what they sell, and no board without a name (2026-12-23)
+
+- **Why:** David on the Elandsgracht: "what is in the front of the rum baba window?" (a coffee roaster filed as a deli, with the deli's jars), then "maybe use 4sq to
+  disambiguate cafes vs coffee", and ride notes 06a98110 (Van Beek looks like a bookshop), c6139a10 (a warung is no grocer), 0ee5deb1 (burger posters at the ice cream
+  parlour), d4aff636 (a tanning studio full of bottles) and 60684081 (a red restaurant without a name).
+- **Trades:** `scripts/retail-ground/settle-trades.ts` reads each named shop's Foursquare categories (already in `data/retail-ground/`, no key) beside its OSM tags;
+  the rules are in `roomKit/listedRooms.ts`. Foursquare files cannabis coffeeshops under "Coffee Shop" too, so the name or an OSM tag decides those. 11,283 of 11,797
+  named shops are on a list. About 640 change: 226 coffee bars, 133 warungs out of toko, takeaway and restaurant, 100 massage rooms, 24 bars, 19 tanning studios, 18
+  cannabis coffeeshops, 17 shops under paper goods, and sweet shops, bakeries and grocers. Only the room changes for most (`listedRooms.gen.ts`, by template and name); a new front goes
+  into the extract. Outside the inner city Foursquare is not in the file and OSM decides alone.
+- **Rooms:** art supplies, wool, tanning, massage, warung, coffee bar, nut shop and smartshop are new; butcher, fishmonger, deli, wine shop and tobacconist lost the
+  one window of jars that 453 shops shared. Packs `larder`, `nuts`, `smoke`, `craft`, `sun`, `warung` load only for the trades that use them.
+- **Empty boards:** 391 fronts had a painted kind and no row, so a front with an empty sign. The red one was Srikandi itself: its map point lies just inside the
+  house beside its address. `paintedNames.ts`: 79 take the name of the business in the building, 78 become houses (the business is drawn next door, or it is no shop), 226 stay blank and 8 are baked into a house model of their own.
+- **Checked** against the 2025 street photos at Srikandi, Van Beek, two Sunday's, Rum Baba, Coffee+Kids, Biblos, New Draver, Candy Pirates and Madelief: all right; receipts for every change in `data/retail-ground/settled-trades.json`.
+- Run it after any rebuild of `shop-templates.json`, then `world:compile`; a second run changes nothing more.
 ## The street under the rider first (2026-12-23)
 
 - **Why:** David in the Houthavens: "ground is taking way too long to load". The ground is built in squares of about 1 km and nothing of a square is drawn until
