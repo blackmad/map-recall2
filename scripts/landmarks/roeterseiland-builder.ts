@@ -6,14 +6,14 @@ import type {BuildingFacts} from '../../src/canalRecall/buildingRecipe/facts';
 import {drawOpening, solid, type PanelCtx} from '../../src/canalRecall/blockBuilding/compose';
 import {letteringGeometry} from '../../src/canalRecall/buildingRecipe/signage';
 import {pt, type Panel} from '../../src/canalRecall/blockBuilding/panels';
-import {drawCurtainGrid, drawLettering} from '../../src/canalRecall/blockBuilding/components';
+import {drawLettering} from '../../src/canalRecall/blockBuilding/components';
 import {fitsPanel, rectPoly} from '../../src/canalRecall/blockBuilding/panels';
 import {bearingOfNormal, panelEaves} from '../../src/canalRecall/buildingRecipe/fitLarge';
 import type {WinParams} from '../../src/canalRecall/blockBuilding/spec';
 import {BAR} from './tropenmuseum-kit';
-import {buildIntent, CITY_ROOM_STOREYS, STYLES} from './roeterseiland-groups';
+import {buildIntent, STYLES} from './roeterseiland-groups';
 import {loadOpened, type PartId} from './roeterseiland-parts';
-import {addPassage} from './roeterseiland-void';
+import {addPassage, SOFFIT, SOFFIT_M} from './roeterseiland-void';
 
 /**
  * UvA Roeterseilandcampus REC-A, Nieuwe Achtergracht 166 (BAG 0363100012185420; Amsterdam Law School tower, "De Brug" bridge block, 1990 pand
@@ -34,20 +34,20 @@ const PART_NAMES: Partial<Record<PartId, {wall: string; frame: string}>> = {
   'se-brick-wing': {wall: 'brick', frame: 'dark'}, 'west-beige': {wall: 'ochre', frame: 'dark'}, 'north-grey': {wall: 'concrete', frame: 'dark'}, 'north-mid': {wall: 'concrete', frame: 'dark'},
 };
 /** The Roetersstraat block's own slots (drawWestFront): the glass-block stair window and the dark overhanging roof edge. */
-const GLASS_BLOCK = 'glass@block', EAVE = 'slab@eave';
-const OWN_SLOTS: Record<string, string> = {[GLASS_BLOCK]: 'canopyGlass', [EAVE]: 'slate'};
+const GLASS_BLOCK = 'glass@block', EAVE = 'slab@eave', LOUVRE = 'slab@louvre';
+const OWN_SLOTS: Record<string, string> = {[GLASS_BLOCK]: 'canopyGlass', [EAVE]: 'slate', [LOUVRE]: 'slate', [SOFFIT]: 'bronze'};
 const BASE: Record<string, string> = {wall: 'greyBrick', frame: 'dark', stone: 'stone', glass: 'glass', door: 'dark', curtain: 'frame', sign: 'white', plant: 'concrete', board: 'white', 'board-text': 'dark', arch: 'greyBrick', band: 'stone', crest: 'stone', 'police-blue': 'blue', 'police-white': 'white', cross: 'dark', slab: 'stone', rail: 'dark'};
 
 /**
  * A flush window on the kit's sheet layers (frame 4.5 cm, glass 9 cm, bars 13.5 cm off the wall: `liftSheet` in compose.ts): four triangles for
  * frame and glass, two per bar. audit-glb-quality lists this model in LAYERED_SHEET_IDS (assemblies float up to 10 cm, as the other layered-kit models).
  */
-function sheetWindow(c: PanelCtx, slots: {frame: string; glass: string}, u0: number, u1: number, v0: number, v1: number, fw: number, mull = 0, transom = 0, lift = 0) {
-  c.quad(slots.frame, u0, v0, u1, v1, 0.02 + lift, c.part());
-  c.quad(slots.glass, u0 + fw, v0 + fw, u1 - fw, v1 - fw, 0.035 + lift, c.part());
+function sheetWindow(c: PanelCtx, slots: {frame: string; glass: string}, u0: number, u1: number, v0: number, v1: number, fw: number, mull = 0, transom = 0) {
+  c.quad(slots.frame, u0, v0, u1, v1, 0.02, c.part());
+  c.quad(slots.glass, u0 + fw, v0 + fw, u1 - fw, v1 - fw, 0.035, c.part());
   const bars = c.part();
-  for (let k = 1; k <= mull; k++) { const u = u0 + (u1 - u0) * k / (mull + 1); c.quad(slots.frame, u - fw / 2, v0 + fw, u + fw / 2, v1 - fw, 0.05 + lift, bars); }
-  if (transom) { const v = v0 + (v1 - v0) * transom; c.quad(slots.frame, u0 + fw, v - fw / 2, u1 - fw, v + fw / 2, 0.05 + lift, bars); }
+  for (let k = 1; k <= mull; k++) { const u = u0 + (u1 - u0) * k / (mull + 1); c.quad(slots.frame, u - fw / 2, v0 + fw, u + fw / 2, v1 - fw, 0.05, bars); }
+  if (transom) { const v = v0 + (v1 - v0) * transom; c.quad(slots.frame, u0 + fw, v - fw / 2, u1 - fw, v + fw / 2, 0.05, bars); }
 }
 
 /** Narrow stepped panels (under 6 m) get no hand-drawn windows: the audit reads the sheets on 3DBAG's skewed slivers as off the wall. */
@@ -152,6 +152,53 @@ const WEST_FRONTS: Record<number, {bearing: number; draw: (c: PanelCtx, s: Slots
   407: {bearing: 280, draw: drawRoetersstraatFront},
   284: {bearing: 167, draw: drawCanalFront},
 };
+/**
+ * The dark block's window grid (bridge and tall block), measured on the fronts rectified onto the 3DBAG wall lines: west
+ * TMX7316010203-001975_pano_0000_000895 and TMX7316010203-002047_pano_0000_001468, east TMX7316010203-001975_pano_0000_000884. Upright windows
+ * 1.02 x 2.95 m at a 1.82 m pitch, storeys 3.99 m apart with the top sill at 39.9 m; cut into the wall.
+ */
+const GRID = {pitch: 1.82, w: 1.02, h: 2.95, topSill: 39.9, storey: 3.99, rows: 11};
+/** The glazed city room over the canal: soffit to 23.2 m, floor edge and transom as fractions of its height. */
+const ROOM = {v0: 15.25, v1: 23.2, rowsAt: [0.11, 0.61]};
+/** Where the top storey has windows (u range); the rest of these panels is closed plant-room cladding. */
+const TOP_STOREY: Record<number, [number, number]> = {149: [99, 99], 455: [24.9, 99], 363: [0, 12.4], 355: [99, 99], 66: [99, 99], 65: [99, 99]};
+/** Fronts read from the canal and its quays: their windows carry a frame ring; elsewhere the glass fills the opening. */
+const CANAL_PANELS = new Set([149, 455, 339, 355, 363, 424, 118]);
+/** The two canal fronts, glazed from side to side between the soffit and 23.2 m. */
+const ROOM_PANELS = new Set([455, 355, 363]);
+function drawDarkFront(c: PanelCtx, s: Slots, stats: RoeterseilandStats) {
+  const {uMin, uMax} = c.p, room = ROOM_PANELS.has(c.p.index), stairs = c.p.index === 149, w = win(s.frame, s.glass, {frameW: CANAL_PANELS.has(c.p.index) ? 0.06 : 0, barD: 0.045});
+  const cut = (u0: number, u1: number, v0: number, v1: number, x: Partial<WinParams> = {}) => {
+    if (!fitsPanel(c.p, rectPoly(u0 - 0.12, u1 + 0.12, v0 - 0.12, v1 + 0.12), 0.02)) { stats.failed++; return; }
+    if (drawOpening(c, u0, u1, v0, v1, {...w, ...x}, 1) !== null) stats.openings++; else stats.failed++;
+  };
+  if (room) {
+    const n = Math.round((uMax - uMin) / GRID.pitch);
+    if (drawOpening(c, uMin + 0.05, uMax - 0.05, ROOM.v0, ROOM.v1, {...w, frameW: 0.05, mull: n - 1, rowsAt: ROOM.rowsAt}, 1) !== null) stats.cityRoom += n; else stats.failed++;
+  }
+  // the city-room glass turns down beside the south end of the opening
+  if (c.p.index === 339) cut(uMin + 0.13, uMin + 0.95, 10.7, ROOM.v1, {rows: 2});
+  // the closed part of the top storey: a band of dark upright louvres
+  const top = TOP_STOREY[c.p.index], louvre = (a: number, e: number) => { if (e - a > 1) cut(uMin + a, uMin + e, GRID.topSill, GRID.topSill + GRID.h, {glass: LOUVRE, frameW: 0.05, mull: Math.max(0, Math.round((e - a) / 1.5) - 1)}); };
+  if (top) { louvre(0.6, Math.min(top[0], uMax - uMin) - 0.6); if (top[1] < 90) louvre(top[1] + 0.4, uMax - uMin - 0.4); }
+  const n = Math.floor((uMax - uMin - 0.5) / GRID.pitch), lead = (uMax - uMin - n * GRID.pitch) / 2;
+  for (let k = 0; k < GRID.rows; k++) {
+    const v0 = Math.max(0.35, GRID.topSill - k * GRID.storey), v1 = GRID.topSill - k * GRID.storey + GRID.h;
+    if (v1 - v0 < 1.5 || (room && v0 < ROOM.v1)) continue;
+    if (stairs && k && v0 > 11) {
+      // study rooms beside the stair: four wide panes a storey between single windows
+      for (let i = 0; i < 4; i++) cut(uMin + 3.5 + i * 1.8, uMin + 5.12 + i * 1.8, v0 - 0.2, v1 + 0.25);
+      cut(uMin + 1.3, uMin + 2.32, v0, v1); cut(uMin + 11.7, uMin + 12.72, v0, v1);
+      continue;
+    }
+    for (let i = 0; i < n; i++) {
+      const m = uMin + lead + (i + 0.5) * GRID.pitch;
+      if (k === 0 && top && (m - uMin < top[0] || m - uMin > top[1])) continue;
+      if (c.p.index === 339 && v1 > 10.7 && v0 < ROOM.v1 && m - uMin < 1.7) continue;
+      cut(m - GRID.w / 2, m + GRID.w / 2, v0, v1);
+    }
+  }
+}
 const partOfGroup = (index: number | undefined): PartId | undefined => (index === undefined ? undefined : BUILT.groupParts[index]);
 const win = (frame: string, glass: string, extra: Partial<WinParams> = {}): WinParams => ({frame, glass, frameW: 0.04, mull: 0, ...extra});
 
@@ -162,7 +209,7 @@ export function roeterseilandHooks(stats: RoeterseilandStats): LargeCompileHooks
     afterCompose: (mesh, recipe) => {
       addPassage(mesh, PASSAGE);
       // compile-time swatches for the Roetersstraat block's own slots (the landmark colours come from BASE: canopyGlass, slate)
-      Object.assign(recipe.spec.palette, {[GLASS_BLOCK]: '#a9b3ad', [EAVE]: '#3a3d40'});
+      Object.assign(recipe.spec.palette, {[GLASS_BLOCK]: '#a9b3ad', [EAVE]: '#3a3d40', [LOUVRE]: '#3a3d40', [SOFFIT]: '#66594f'});
     },
     panelHook: (c: PanelCtx, info, g) => {
       const part = partOfGroup(g?.index);
@@ -185,7 +232,7 @@ export function roeterseilandHooks(stats: RoeterseilandStats): LargeCompileHooks
         }
       }
       const style = STYLES[part];
-      const cityRoom = part === 'bridge' || part === 'se-tall-block';
+      if ((part === 'bridge' || part === 'se-tall-block') && W >= MIN_FLUSH_PANEL_M) { drawDarkFront(c, g.slots, stats); return; }
       if (part === 'west-beige' && WEST_FRONTS[c.p.index] && Math.abs(bearingOfNormal(c.p.n) - WEST_FRONTS[c.p.index].bearing) < 4) {
         WEST_FRONTS[c.p.index].draw(c, g.slots, stats);
         return;
@@ -193,22 +240,14 @@ export function roeterseilandHooks(stats: RoeterseilandStats): LargeCompileHooks
       if (style?.flush && W >= MIN_FLUSH_PANEL_M) {
         const fl = style.flush;
         for (const cell of info.cells) {
-          if (cityRoom && CITY_ROOM_STOREYS.includes(cell.floor)) continue;
           const cw = cell.u1 - cell.u0, ch = cell.v1 - cell.v0, ww = cw * fl.w, u0 = (cell.u0 + cell.u1) / 2 - ww / 2, u1 = u0 + ww, v0 = cell.v0 + fl.sill, v1 = Math.min(v0 + ch * fl.h, cell.v1 - 0.25);
           if (v1 - v0 < 0.6 || ch < 2 || (part === 'west-beige' && v1 > eaves - 1.5) || !fitsPanel(c.p, rectPoly(u0 - 0.5, u1 + 0.5, v0 - 0.5, v1 + 0.5), 0.02)) { stats.failed++; continue; }
           // The long north wall (panel 529) is two 320 m2 triangles; the audit's wall raster has no solid cell under the windows on the east triangle.
           const wc = c.onWallAt((u0 + u1) / 2, (v0 + v1) / 2, 0);
           if (wc[2] < -70 && wc[0] > 2) { stats.failed++; continue; }
-          sheetWindow(c, g.slots, u0, u1, v0, v1, fl.frameW, fl.mull, fl.transom, part === 'bridge' && wc[2] > 40 ? 0.012 : 0);
+          sheetWindow(c, g.slots, u0, u1, v0, v1, fl.frameW, fl.mull, fl.transom);
           stats.openings++;
         }
-      }
-      if (cityRoom && W >= MIN_FLUSH_PANEL_M) {
-        // The glazed city room over the canal soffit: one glass sheet per bay and a closed-box mullion/transom grid (layered kit sheet layers).
-        const band = info.cells.filter(x => CITY_ROOM_STOREYS.includes(x.floor));
-        const cells = band.filter(x => fitsPanel(c.p, rectPoly(x.u0 - 0.3, x.u1 + 0.3, x.v0 - 0.3, x.v1 + 0.3), 0.02));
-        for (const x of cells) { c.quad(g.slots.glass, x.u0 + 0.02, x.v0 + 0.05, x.u1 - 0.02, x.v1 - 0.05, 0.075, c.part()); stats.cityRoom++; }
-        if (cells.length) drawCurtainGrid(c, cells, info.levels, g.slots.curtain, Math.max(...cells.map(x => x.v1)) - 0.05);
       }
       if (part === 'podium' && g.entrance?.panel === c.p.index && g.mainPanel === c.p.index) {
         const e = g.entrance, ec = info.cells.find(x => x.bay === e.bay && x.floor === 0);
@@ -249,10 +288,16 @@ export function buildRoeterseiland(_w: number, _d: number, b: BuildingTools) {
     for (let i = 0; i < pos.count; i += 3) {
       // the 3DBAG shell has sunken ramps below the street: the landmark ground is y = 0
       if (Math.max(pos.getY(i), pos.getY(i + 1), pos.getY(i + 2)) <= 0.01) continue;
+      // a 10 cm strip of 3DBAG roof at 8 m that the opened passage left hanging along its east front
+      if (name === 'sandstone' && [0, 1, 2].every(k => { const x = pos.getX(i + k), z = pos.getZ(i + k); return pos.getY(i + k) < 8.5 && z > 27.9 && z < 50.1 && Math.abs((x - 43.0) - (z - 28.1) * 0.3225) < 0.35; })) continue;
       // Podium curtain transoms poke 0.3-0.6 m above the 12.3 m podium roof on the skewed north bay; the audit reads them as floating trim.
       // They are clamped to 12.1 (not cut), so the boxes stay closed.
       const top = name === 'frame' ? 12.1 : Infinity;
       const tri: number[][] = [0, 1, 2].map(k => [pos.getX(i + k), Math.min(top, Math.max(0, pos.getY(i + k))), pos.getZ(i + k)]);
+      // and the 10 cm wall sliver at the joint of the two east-front faces, which hung down into the opening
+      if (tri.every(([x, , z]) => x > 42.8 && x < 43.4 && z > 27.9 && z < 28.25)) for (const v of tri) v[1] = Math.max(v[1], SOFFIT_M);
+      const [e, f] = [1, 2].map(k => tri[k].map((v, a) => v - tri[0][a]));
+      if (Math.hypot(e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]) < 1e-5) continue;
       for (const v of tri) keep.push(v[0], v[1], v[2]);
     }
     void a;
