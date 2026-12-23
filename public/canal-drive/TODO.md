@@ -449,6 +449,13 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - **More balcony and dormer readings.** 1,173 houses have one; `scripts/look/build-read-fronts.ts` adds new answers to the table.
 - Door surrounds and bay windows stay held until a reader gets them right.
 
+## Kalverstraat faults: what is left (P2, 2026-12-22) — HISTORY "Kalverstraat: Uniqlo, painted things drawn as brick"
+
+- 18 brick surfaces in a colour no Amsterdam brick has (`UNREAD_BRICK_COLOURS` in `scripts/landmarks/painted-not-brick.ts`): read each against a photo,
+  then tag it brick or paint. Silodam's containers and the Atrium's blue-grey walls first.
+- The paving's edge runs in teeth along the dark wall near Kalverstraat 150 (52.36880, 4.89110): ground work.
+- 23 shops in hand-built blocks (Menno Kroon, Cornelis Schuytstraat) have their name in the extract, but the block's own board is modelled blank.
+- Fronts with a trade word or an awning in place of a name: 395, list by `node --import tsx scripts/retail-ground/fill-by-address.ts`.
 ## Every building in the city: what is left (P1, 2026-12-22) — HISTORY "Zeeburgerdijk: 22 buildings from their street photos"
 
 David: "continue to try to march towards 100% coverage of the city buildings". `npm run check:building-coverage -- --rides` ranks what is uncovered by what riders see.

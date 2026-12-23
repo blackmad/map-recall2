@@ -1,5 +1,5 @@
 {
-  "toolchain": "32afc3967cb4a2668256c645948560a2a2c63009a330617930777905df75ded1",
+  "toolchain": "38af29668e3cb0d19dc15bbd4e1e499ce85733ba35e6c07a763df602c3cf5217",
   "models": {
     "abn-amro-hoofdkantoor": "45b3feae1ea8ef02e29c0fc98f379d434b5cde34b0cc79c09324d0ed4701eab5",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -36,7 +36,7 @@
     "arcam": "316dfdaae491cf3b5ee406047719d5abf1b41e653fd167d7ee84a627c80a17ba",
     "archipel-makassarplein": "ed6dc907e51ad5b58b740046928ab9eef3fc87e8180f1611ac639a45fc99f6d3",
     "aron-schuster-synagoge": "463cabcf9891bc150de6aa79b80eb150a177a0ce1c082b094d242d74df002b40",
-    "arti-et-amicitiae": "fd95357fc50401aa4f130606ca1e56dcfebf088719baf35804b1891cb2a959b4",
+    "arti-et-amicitiae": "53de46245d22090110b3f351375ce9420e8f84119acea10fa5b79ae805b4b224",
     "artis-aquarium": "7a2711217c311329fd86cbe57f90fcdf1ae47c0ac544160b09305bbec882db0e",
     "artis-entrance": "53a1ce6e3f16902ba2ed65ed71805cb07a3d22736aad8c0b7cd14a5907f395ed",
     "artis-library": "57ac1bfe0fe00b2f9fc9c78f441172e357e30c96a8a0af20a8df1596f6c77e0a",
@@ -431,7 +431,7 @@
     "joodse-invalide": "640dc143302089a754ee3a60d462796babc53acc227d94ec9758d2e51453cb92",
     "jungle-swindenstraat": "c91f6630e55d5cb709019f8e0fff04d4846014c07088d083d1d33b725dc4b58e",
     "kadijksplein-17-18": "e2bd8269a30e218229b94bf901ed4cf2dc185619c394eee4a7d028a150bcc5ec",
-    "kalvertoren": "3e9dfcef62ccd486bfb4b0b989a2e1c3c61ae2540c7db766937274a5c03683b1",
+    "kalvertoren": "cfc8b94df93e41b1acec87ec1e0d872ce2415a40d594d74e0aa5a33272191519",
     "kattenkabinet": "def0fb3317fdf90b1aae2ffb6994d0d74f5904862f300412a79a9e2ff6a721b9",
     "keith-haring-mural": "ad15e0000f4ddd81d3c98bb893976a8c3a82118843871a278946712c1bbba5c1",
     "keizersgracht-160-172": "bbef28ddeee9351392af2347e494a9bf7c364d440f107ab932de8d14cbdc061f",
@@ -777,7 +777,7 @@
     "rode-hoed": "53b85d29a605279a4f05aabddac4150477aa81e2f40809c029699dd3d9cc4184",
     "roeterseiland-rec-a": "019700c74ece909e53d2024a19f9677ea922f48643582b06a46c0e545acab421",
     "rokin-102-leesmuseum": "ebb38d82522144d976291df9aa0e4f685eacf4267dbb7185481b58f7fd9829fc",
-    "rokin-plaza": "f6e4cf6693c0dadd8f6bcb690dfc2e8f23d259f9835061d55b929e06ab0feddd",
+    "rokin-plaza": "6c67c9b8b549cc2c1013e84d4877577311316d3956d3794f5790ebea570169f4",
     "ronde-lutherse-kerk": "a0f348760c9a92ffab416a12fcf287bcd8a000fecc3804ddbd9a2d847612fecb",
     "roode-bioscoop": "11f1e038bf9dd28935868f2193935a7014e894d8fb65f1caca56b83429842356",
     "roode-leeuw-damrak": "bba3e1e57d5ca3592e82c9ce6abba4d4d65e93353d1b456c257c5cd0805429bb",

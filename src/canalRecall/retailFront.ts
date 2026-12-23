@@ -32,6 +32,7 @@ import { frontPieces } from './spanDoors.js';
 import { HOME_DOOR, homeDoorHex, piecesBeside, porchForm, type HomeBay } from './homeDoors.js';
 import { propPavementLift } from './shopPropGround.js';
 import { noEmptyBoardOn } from './shopFixFlags.js';
+import { namelessDress, namelessFrontsOn } from './namelessFronts.js';
 import { GLASS_CUT_HEX, logoTint, wordColours } from './signFlush.js';
 import { encodeShopRoomAccent, roomFamilyForTemplate, roomOverGoods, SHOP_ROOM_WARMTH, shopRoomCell } from './look/shopRoomAtlas.js';
 import { frontCoplanarOn, paneGlassOn, shopUpgradesOn } from './shopProps/flags.js';
@@ -648,6 +649,8 @@ export type RetailFrontInput = {
   /** Live retail beside a sign bay (retailBays/signBay.ts): the sign stands in the building's own slot (heights over this
    *  front's base), so the front draws no fascia board, awning or blade and its glass runs up to a plain head. */
   signBay?: SignBayIn;
+  /** Another bay or wall of the same shop carries its name: this one is its window, not a nameless shop. */
+  quietSign?: boolean;
   /** Lane 2d-h (specRooms.ts): a storefront spec's own glass colour, for the open pane and the room behind it
    *  (shopCellFillTris). Absent: as before. */
   glassTint?: string;
@@ -701,6 +704,9 @@ export type RetailFrontInput = {
    *  that shows behind letters on the wall. */
   brand?: string;
   wallHex?: string;
+  /** The front fills an opening of a custom model: with no name, its band takes the shopfront's own frame colour. The
+   *  pand's `wallHex` is not the model's wall there (a brown strip in Kinkerstraat's blue stone). */
+  bandInFrame?: true;
   /** Lane retail-real: the host front's ground-floor cells across [s0, s1] where a read or register traced them
    *  (specRecipe.groundBoxes); a red-light front puts one door in each. Absent: doors at the measured 1.15 m pitch. */
   bays?: number;
@@ -1340,6 +1346,13 @@ export function frontFaceTop(input: Pick<RetailFrontInput, 'host' | 'signOnly'>,
   const effGroundM = Math.min(groundM < 2.8 ? Math.max(2.2, groundM) : Math.max(2.8, groundM), 4.6);
   return base + effGroundM - FRONT.fasciaGapM;
 }
+/** Ink for loose letters: they lose their board, so an ink chosen against it can vanish on what is behind (Rancho's cream
+ *  letters on white stucco, Spui 3). Then the board's own colour is the ink, else plain dark or pale. */
+export function looseInk(hex: { board: string; ink: string }, behind: string): string {
+  const far = (h: string) => { const a = hexLuma(h) + 0.05, c = hexLuma(behind) + 0.05; return Math.max(a / c, c / a) > 2.2; };
+  return far(hex.ink) ? hex.ink : far(hex.board) ? hex.board : hexLuma(behind) < 0.35 ? '#f4f1ea' : '#2b2724';
+}
+
 /** The tenant's signs in the building's own slots (retailBays/signBay.ts), in the look this front resolved: the logo when
  *  there is one, else the name in the template's face. */
 function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, slot: SignBayIn, word: string | undefined, hex: { board: string; ink: string }, s0: number, s1: number, base: number): [number, number] | null {
@@ -1349,6 +1362,7 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   const letters = slot.main?.mount === 'letters', logo = letters && text ? undefined : input.logo, aspect = logo ? Math.max(0.05, logo.aspect) : 1;
   // The slot is as high as the real building's own sign place: one word may be as small there as several (0.24 m). On a
   // slot of 0.45 m the board kept WOK TO WALK and stayed away for ARGENTINOS (Damstraat, 2026-12-22).
+  const behind = slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4';
   // A face's smallest legible size is taller than some slots: the bold sans, which reads smaller, takes over there.
   const setIn = (avail: number, maxH: number) => { const h = Math.min(MAX_LETTER_H, maxH), o = { keepFullMultiWord: 'oneWordToo' as const }; return face && (fitWord(text!, avail, h, face.face, o) || input.letters === undefined) ? face : undefined; };
   const content: SignContent | null = logo ? {
@@ -1358,7 +1372,7 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   } : text && (face || input.letters !== undefined) ? {
     boardHex: hex.board, lit: look.lit,
     fit: (avail, maxH) => fitWord(text, avail, Math.min(MAX_LETTER_H, maxH), setIn(avail, maxH)?.face, { keepFullMultiWord: 'oneWordToo' as const }),
-    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), hex.ink, letters ? (slot.main?.behindHex ?? input.wallHex ?? '#cfc6b4') : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), 'oneWordToo'); },
+    draw: (a0, a1, zMid, o, maxH) => { b.word(text, a0, a1, zMid, o, Math.min(MAX_LETTER_H, maxH), letters ? looseInk(hex, behind) : hex.ink, letters ? behind : hex.board, look.lit, input.letters, setIn(a1 - a0, maxH), 'oneWordToo'); },
   } : null;
   const drawn = slot.main && content && !b.far ? drawMainSign(b, slot.main, content, s0, s1, base) : null;
   // The small sign under the canopy's edge: the name again, on a plate in the board's colours.
@@ -1374,8 +1388,15 @@ function signBaySigns(b: Builder, input: RetailFrontInput, look: TemplateLook, s
   return drawn;
 }
 
+/** A front with no name to letter takes its trade's word, or an awning where the trade is unknown too (namelessFronts.ts).
+ *  A quiet bay (another bay of the shop has its sign) and a vacant or unreadable front (neutral) are not nameless. */
+export function namelessInput(input: RetailFrontInput): RetailFrontInput {
+  if (!noEmptyBoardOn() || !namelessFrontsOn() || input.neutral || input.quietSign || input.signBay?.quiet || !unnamedBoard(input, chainLook(input))) return input;
+  const dress = namelessDress(input.template, input.seed ?? '');
+  return !dress ? input : 'word' in dress ? { ...input, word: dress.word } : input.awning ? input : { ...input, awning: dress.awning };
+}
 export function retailFrontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number, base: number, groundM: number): FrontTri[] {
-  const out0 = frontTris(input, e, s0, s1, base, groundM);
+  const out0 = frontTris(namelessInput(input), e, s0, s1, base, groundM);
   // Feedback dbe03a9d: parts of the front in one plane with another colour z-fought; the later one moves 4 mm out.
   const out = frontCoplanarOn() ? separateCoplanar(out0) : out0;
   // The near-room tier's rooms chunk carries the rooms and nothing else of the front.
@@ -1438,7 +1459,9 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   const onWall = look.mount === 'wall', wallHex = input.wallHex ?? '#cfc6b4';
   // Lane r25-h (spanDoors.ts): a span member's street door: the board, cap and bead stop either side of its bay.
   const sd = input.spanDoor, pieces = frontPieces(s0, s1, sd && [sd.a0, sd.a1]);
-  const unnamed = noEmptyBoardOn() && unnamedBoard(input, look);
+  // A name on the glass leaves no blank board above it either (David 2026-12-22, Gymshark, Kalverstraat: "leaving space
+  // for a sign when the text is now on the window").
+  const unnamed = noEmptyBoardOn() && (unnamedBoard(input, look) || (!!onGlass && look.board !== 'frame' && look.mount !== 'wall'));
   for (const [pi, [p0, p1]] of pieces.entries()) {
     // Lane fb-shop-extent-20261213 (note 769be519 Wiel tot Wiel): at a span join end, suppress interior fascia end-caps
     // and cornice overhang so adjacent pands form one seamless continuous fascia run without vertical seams or z-fighting.
@@ -1455,7 +1478,7 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
       // `?noEmptyBoard=1` (note 4c8f913e): no name to letter, no board: the cap closes the pui's head instead, and the
       // band above it is plain wall, flush, so the shop cell's painted fascia behind (in the board's colour) is covered.
       b.slab(cap0, cap1, 0.01, FRONT.capOutM, bottom, bottom + FRONT.capM, cap, 'bottom');
-      b.slab(cap0, cap1, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, wallHex, 'bottom', false);
+      b.slab(cap0, cap1, 0.005, 0.02, bottom + FRONT.capM, top + FRONT.capM, input.bandInFrame ? frame : wallHex, 'bottom', false);
     } else {
       b.slab(p0, p1, 0.01, boardOut, bottom, top, board, 'bottom', { start: !joinL, end: !joinR }, look.lit);
       if (flush) b.slab(p0, p1, 0.01, boardOut, top, top + FRONT.capM, frame, 'bottom');

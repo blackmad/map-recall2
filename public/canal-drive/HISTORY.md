@@ -1,5 +1,38 @@
 # Canal Recall — what is built
 
+## Kalverstraat: Uniqlo, painted things drawn as brick, smeared pillars, lost shop names (2026-12-22)
+
+David rode the Kalverstraat and sent ten pictures; his rule is to look for the citywide cause behind each one.
+
+- **Three blocks rebuilt from 2025 street photos.** Rokin Plaza (Uniqlo, Pull & Bear), the Kalvertoren's Kalverstraat side (The Sting's two old houses,
+  HEMA behind the passage columns) and the old houses west of Arti et Amicitiae (Rancho, Holland & Barrett), which were a blank wall. Old houses in a
+  custom model come from `scripts/landmarks/shop-house-front-kit.ts`; their shopfronts are live retail bays.
+- **Blurry glass.** A custom model's panes reflected soft bars made for house windows; on a flat pane of 10 m that read as grey stripes. 701 of 986 models
+  have such glass at street level. Slot panes now reflect a row of houses with windows and sky over its roofs, fixed in the world (`cityGlassRow`,
+  TS twin `glassRowInto`). It may read only `vSlotPos`, which it declares: three's and the chunk's varyings come later, and a compile error hides
+  every custom model without a word in the picture.
+- **Painted things drawn in brick.** The palette names `red` and `greyBrick` default to the brick slot, so logo squares, fire-station doors and boat hulls had
+  brick courses: 115 materials on 93 models now take `paint` (`painted-not-brick.ts`); 18 surfaces still to be checked against a photo are
+  listed there. The Kalvertoren's white bands left the `accent` slot for the same reason.
+- **Smeared pillars.** A short plain edge squeezed one 5 x 3 m brick cell into its width and stretched it over the whole height. `plainWallUv` and `unsmear`
+  keep brick to scale. About a quarter of the houses sampled had such a strip.
+- **Coloured strips beside shopfronts.** The 0.3 m of wall left beside a front kept the shop's paint on brick; it takes the wall's colour (`pierTint`).
+- **White lines with no window.** Sills and lintels hung on the window grid where a narrow or cut wall draws no window; they now follow the drawn cells
+  (`ExtraContext.glassCells`).
+- **Two fronts in one plane (note 3d969bc6, Gravenstraat).** Footprints of neighbours overlap in the register; the wall was cut there, the front was not, and two
+  shopfronts flickered. A front now ends at the neighbour's wall (`clearOfOtherWalls`, which PR 664 brought for the same fault): 74 of 2,584 shops in the centre tile.
+- **Shops without a name.** The 18 Dec trade refinement read a listing for the trade and never lettered its name: about 850 blank boards. 455 have their
+  name back (`fill-by-address.ts`, exact address; 23 of them stand in hand-built blocks whose boards carry no letters yet), 286 show their trade in Dutch, about 109 an awning and no board (`namelessFronts.ts`).
+  In an opening of a custom model a nameless front's band takes the shopfront's frame colour (`bandInFrame`), not the hidden pand's wall.
+- **Fronts beside their opening (Taft, Kalverstraat 109).** Every live bay in a custom model was up to 0.69 m off: 753 of 1,061 bays by over 10 cm. Two
+  slips: the sidecars use 110,540 m a degree where models stand on 111,195, and a street chunk's anchor is moved 0.3 m onto the tiles' datum, its bays
+  were not. `scripts/retail-bays/build.ts` now places them (`placedPoint`); the sidecars keep the frame they were written in.
+  `npm run check:bay-fit` measures every bay against its model's opening: 296 of 684 measurable ones slipped before, none of 1,051 now.
+- **Loose letters** without contrast to what is behind them take the board's colour (`looseInk`; Rancho's cream letters on white stucco).
+- Counted by `npm run check:facade-faults`, which may only fall. In the centre sample (570 houses): smeared triangles 1,610 to 0, painted strips 496 to
+  2, loose trims 138 to 11.
+- A name lettered on the glass (glassName.ts, at most 1,936 of 9,320 named rows) kept a blank board above it, Gymshark among them. It now gets the plain wall band an unnamed shop gets (`noEmptyBoard`). A sports shop never letters its glass; Gymshark is a sports shop with its name over the door.
+
 ## De Ateliers: the entrance (2026-12-23)
 
 David's ride note aab767b6 ("doors look weird"). The model had no door: three strips of glass, each cut by a dark band, and the name beside them. The

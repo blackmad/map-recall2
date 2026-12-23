@@ -16285,6 +16285,13 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return out;
   }
   function windowSpans(c2, s2) {
+    const all = gridSpans(c2, s2), cells = c2.glassCells;
+    return cells ? all.filter((w) => {
+      const z = (w.z0 + w.z1) / 2;
+      return cells.some(([a0, a1, z0, z1]) => w.x > a0 && w.x < a1 && z > z0 && z < z1);
+    }) : all;
+  }
+  function gridSpans(c2, s2) {
     const o = openingsOf(c2), l = c2.layout, bw = l.bayWidthM, g3 = l.gridStartM ?? 0, out = [];
     const doors = new Set(l.doorBays);
     for (let i = 0; i < l.bays; i++) {
@@ -16306,7 +16313,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return c2.layout.doorBays.map((b) => ({ x: g0 + (b + d.axis) * bw, hw: c2.doorAt?.hw ?? d.width * bw / 2, z0: c2.doorAt?.z0 ?? c2.base + d.bottom * g3, z1: c2.doorAt?.z1 ?? c2.base + d.top * g3 }));
   }
   function pierXs(c2) {
-    const xs = windowSpans(c2, 0).map((w) => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c2.f.len / 4)];
+    const xs = gridSpans(c2, 0).map((w) => w.x).sort((a, b) => a - b), out = [Math.min(0.2, c2.f.len / 4)];
     for (let i = 1; i < xs.length; i++) out.push((xs[i - 1] + xs[i]) / 2);
     out.push(c2.f.len - Math.min(0.2, c2.f.len / 4));
     return out;
@@ -19455,12 +19462,31 @@ vec3 cityGlassReflect(vec3 n, vec3 v, vec3 albedo, out vec3 keep) {
   var GLASS_VIEW_ROLLER_LINEAR = linHex(GLASS_VIEW.roller);
   var GLASS_VIEW_NET_LINEAR = linHex(GLASS_VIEW.net);
   var SKY0 = GLASS_REFLECT.skyline + bandWidth(GLASS_REFLECT.roughness) + 0.01;
+  var GLASS_ROW = { streetM: 10, houseM: 5.6, bayM: 2.8, storeyM: 3.2, winHalfM: 0.55, winLowM: 0.8, winHighM: 2.5, roofM: 9, roofVarM: 5, window: 0.74, minNv: 0.05, stepM: 1.7 };
+  var GLASS_ROW_GLSL = (
+    /* glsl */
+    `
+#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
+varying vec4 vSlotPos;
+// TS twin: glassRowInto.
+vec3 cityGlassRow(vec3 r, vec3 n, float dist) {
+  vec2 T = vec2(-n.y, n.x) / (length(n.xy) + 1e-6);
+  float t = ${f6(GLASS_ROW.streetM)} / max(dot(r, n), ${f6(GLASS_ROW.minNv)}), s = 0.05 + 0.0016 * (dist + t);
+  float X = dot(vSlotPos.xy + r.xy * t, T), Z = vSlotPos.z + r.z * t;
+  float h = fract(sin(floor(X / ${f6(GLASS_ROW.houseM)}) * 12.9898) * 43758.5453), top = ${f6(GLASS_ROW.roofM)} + ${f6(GLASS_ROW.roofVarM)} * fract(h * 7.7);
+  float cx = abs(fract(X / ${f6(GLASS_ROW.bayM)}) - 0.5) * ${f6(GLASS_ROW.bayM)}, cz = fract((Z + ${f6(GLASS_ROW.stepM)} * fract(h * 5.3)) / ${f6(GLASS_ROW.storeyM)}) * ${f6(GLASS_ROW.storeyM)}, wh = ${f6(GLASS_ROW.winHalfM)} * (0.75 + 0.5 * fract(h * 3.1));
+  float win = (1.0 - smoothstep(wh - s, wh + s, cx)) * smoothstep(${f6(GLASS_ROW.winLowM)} - s, ${f6(GLASS_ROW.winLowM)} + s, cz) * (1.0 - smoothstep(${f6(GLASS_ROW.winHighM)} - s, ${f6(GLASS_ROW.winHighM)} + s, cz)) * (1.0 - smoothstep(0.4, 1.2, s));
+  vec3 rowC = ${v33(linHex(GLASS_VIEW_COHERENT.rowTone))} * (0.75 + 0.55 * h) * (1.0 - ${f6(1 - GLASS_ROW.window)} * win);
+  return mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f6(SKY0)})), smoothstep(top - s, top + s, Z));
+}
+#endif`
+  );
   function glassViewGlsl(coherent) {
     const P2 = coherent ? GLASS_VIEW_COHERENT : GLASS_VIEW;
     const hasDepth = coherent && (P2.coverParallax > 0 || P2.roomDepth > 0);
     return (
       /* glsl */
-      `
+      `${coherent ? GLASS_ROW_GLSL : ""}
 float cityGlassHash(vec3 k) { return fract(sin(dot(k, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
 vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float paneM, " : ""}vec4 qa, float px, float ground, float muntin) {${coherent ? `
   // Coherent glass: the pane's tilt and room from its own hash (cityW), everything else from its house's, or its own on a depart share.
@@ -19474,7 +19500,10 @@ vec3 cityGlassView(vec3 n, vec3 v, float hash, ${coherent ? "float house, float 
   float bay = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(atan(r.y, r.x) * ${f6(P2.rowFreq)} + hash * 6.2831853));
   vec3 rowC = ${v33(linHex(P2.rowTone))} * (${f6(P2.rowLo)} + ${f6(P2.rowAmp)} * bay) * (0.8 + 0.2 * sin(r.z * ${f6(P2.rowStorey)} + hash * 17.0));
   vec3 env = mix(rowC, mix(${v33(GLASS_ENV_LINEAR.horizon)}, ${v33(GLASS_ENV_LINEAR.zenith)}, smoothstep(${f6(GLASS_REFLECT.skyline)}, 1.0, max(r.z, 0.0) + ${f6(SKY0)})), smoothstep(-${f6(P2.skyBlend)}, ${f6(P2.skyBlend)}, r.z)) * (1.0 + ${f6(P2.ramp)} * qa.y);
-  float s = fract(hash * 3.71), cs = mix(${f6(P2.coveredUpper)}, ${f6(P2.coveredGround)}, ground);
+${coherent ? `#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
+  if (abs(n.z) < 0.5) env = cityGlassRow(2.0 * nv * n - v, n, vSlotPos.w);
+#endif
+` : ""}  float s = fract(hash * 3.71), cs = mix(${f6(P2.coveredUpper)}, ${f6(P2.coveredGround)}, ground);
   float darkFloor = ${hasDepth ? "0.22 + 0.36 * (1.0 - smoothstep(10.0, 28.0, px))" : "0.0"};
   float R = s >= cs && s < cs + ${f6(P2.dark)} ? max(F, darkFloor) : min(1.0, max(F, ${f6(P2.reflMin)} + ${f6(P2.reflVar)} * (2.0 * fract(hash * 23.1) - 1.0)));
   vec3 roomC = ${v33(linHex(P2.interior))} * (1.0 + ${f6(P2.spread)} * (2.0 * fract(${coherent ? "cityW" : "hash"} * 7.13) - 1.0));${hasDepth ? `
@@ -19900,6 +19929,8 @@ varying float vFoot;
 #endif
 #ifndef CITY_SLOT
 varying vec3 vFacPos;
+#elif defined(CITY_GLASS_VIEW)
+varying vec4 vSlotPos;
 #endif
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
@@ -19966,6 +19997,10 @@ vFoot = foot;
   vLayer = layer;
   vFacUv = uv;
   vFacPos = position;
+#endif
+#if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
+  // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
+  vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
 #endif
 ${SHOP_INTERIOR_VERTEX_BODY}`
   );
@@ -20322,6 +20357,9 @@ ${HIGHLIGHT_GLSL}`
 
   // src/canalRecall/shopProps/archetypes/toTris.ts
   var TAU2 = Math.PI * 2;
+
+  // src/canalRecall/namelessFronts.ts
+  var namelessFrontsOn = flagDefaultOn2("__canalRecallNamelessFronts", "namelessFronts", "NAMELESS_FRONTS");
 
   // src/canalRecall/tradeSchemes.ts
   var s = (fascia2, letters, frame, face2) => ({ fascia: fascia2, letters, frame, ...face2 ? { face: face2 } : {} });
@@ -21225,6 +21263,9 @@ ${HIGHLIGHT_GLSL}`
   var FRONT_SNAP_M = 6;
   var NEAREST_STREET_M = FRONT_SNAP_M + 2;
 
+  // src/canalRecall/retailBays/frame.ts
+  var MODEL_M_PER_DEG = Math.PI * 63710088e-1 / 180;
+
   // src/canalRecall/archUnits.json
   var archUnits_default = {
     "NL.IMBAG.Pand.0363100012165207": { a: [-737.51, 1420.72], b: [-732.86, 1417.59], left: 0.79, right: 0.79, proudM: 0.74 },
@@ -21827,7 +21868,7 @@ ${HIGHLIGHT_GLSL}`
   }
   function windowXs(c2) {
     const xs = windowSpans(c2, 0).map((w) => w.x);
-    return xs.length ? xs : Array.from({ length: c2.layout.bays }, (_, i) => bayCentre(c2.layout, i));
+    return xs.length || c2.glassCells ? xs : Array.from({ length: c2.layout.bays }, (_, i) => bayCentre(c2.layout, i));
   }
   function brickBalconySpots(c2) {
     const mid = c2.f.len / 2, spans = windowSpans(c2, 0);

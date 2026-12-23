@@ -501,6 +501,7 @@ const KUIPERS_TALMA_TAGS: Readonly<Record<string, SlotTag>> = {
  * The city look is the default (`cityLookEnabled()` is true unless `?cityLook=0`), so these tags, and a `measured`
  * colour in particular, change what every player sees; `?cityLook=0` falls back to the GLB's base colours.
  */
+import {PAINTED_NOT_BRICK} from './painted-not-brick';
 import type {MaterialSlot} from '../../src/canalRecall/look/palette';
 
 /**
@@ -770,6 +771,13 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     brick: {slot: 'brick', measured: '#b0917a', why: 'the light brick of the school front'},
     red: {slot: 'brick', measured: '#a98870', why: 'palette name only: the light brick piers and arches'},
     ochre: {slot: 'brick', measured: '#cdb06a', why: 'the yellow glazed brick bands'},
+  },
+
+  // Kalverstraat ride notes (David, 2026-12-22): the Uniqlo squares drew the city's red brick (`red` is a masonry name in the palette).
+  'rokin-plaza': {
+    red: {slot: 'paint', why: 'the red Uniqlo lightboxes'},
+    gold: {slot: 'paint', why: 'the yellow Effectory entrance and the lamps of the shop floors'},
+    dark: {slot: 'paint', why: 'the black Pull&Bear sign boards and clothes rails'},
   },
 
   // RAI rework (feedback 2a71d5b3 / 089363e3, 2026-12-18): the hall roofs were `greyBrick` and drew the city's brick texture
@@ -3331,8 +3339,14 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     brick: {slot: 'brick', measured: '#846b66', why: 'muted mauve-brown brick of the hotel front: w01-348 (TMX7316010203-001900_pano_0005_000734, 2020-08-31) brick piers of the upper floors #816a67-#85726e (trimmed median), white frames #d4d4d7 as the 215 light-trim reference (measureFacade convention, gain 1.01). Was #5a3530, a blind read that drew saturated red (gain experiment 2026-11-16: photo #79635d, drawn #4e2c29)'},
     sandstone: {slot: 'stone', measured: '#b3a58e', why: 'pale beige-grey stone of the oriels, the corner tower and the window dressings (w01-348)'},
   },
+  'arti-et-amicitiae': {
+    ochre: {slot: 'brick', why: 'palette name only: the lighter brown brick of Kalverstraat 141 and 145 and the Spui steakhouse'},
+    bronze: {slot: 'brick', why: 'palette name only: the grey-painted brick of the Spui warehouse'},
+    green: {slot: 'door', why: 'the dark green loading doors of the Spui warehouse'},
+    white: {slot: 'stucco', why: 'white stucco and painted timber: the shopfronts of the Kalverstraat and Spui houses, the Rokin trim'},
+  },
   kalvertoren: {
-    white: {slot: 'accent', why: 'white stone bands, keystones, portals and gable dressings on the red-brick Singel range (w01-192L)'},
+    white: {slot: 'paint', why: 'white stone bands, keystones, portals and gable dressings on the red-brick Singel range (w01-192L), white window frames; the accent slot drew brick courses on them'},
     red: {slot: 'roofTile', why: 'red pantile saddle roofs behind the two Singel gables (tower-singel-even-e), not brick'},
     pink: {slot: 'paint', why: 'painted red shield of the Amsterdam arms over the west portal (w01-192)'},
     sandstone: {slot: 'stone', why: 'grey stone plinth of the Singel range'},
@@ -3340,6 +3354,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     bronze: {slot: 'slate', why: 'dark metal caps of the stone-block attic and the tower (w03-190, crown-singel-265) and the curtain spandrels'},
     canopyGlass: {slot: 'glass', why: 'glass balustrades, the lattice canopies and the cafe storey'},
     dark: {slot: 'frame', why: 'dark window frames, rails, mullions and door leaves'},
+    ochre: {slot: 'brick', why: 'palette name only: the brown brick of Kalverstraat 202'},
+    blue: {slot: 'paint', why: 'palette name only: the black timber shopfront of Kalverstraat 202'},
+    copper: {slot: 'stone', why: 'palette name only: the blue-grey hardstone shopfront of Kalverstraat 200'},
+    green: {slot: 'frame', why: 'the pale green window frames of Kalverstraat 200'},
   },
   'magere-brug': {
     green: {slot: 'paint', why: 'white-painted timber leaves, portals and balance beams (Magere brug amsterdam.jpg, Magerebrug.jpg); palette name only, the override colour is the measured white'},
@@ -5462,6 +5480,12 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     glass: {slot: 'glass', why: 'windows and shop glass'},
   },
 };
+
+// Painted things that the palette names made brick (painted-not-brick.ts); a model's own entry wins.
+for (const [id, names] of Object.entries(PAINTED_NOT_BRICK)) {
+  const own = (MATERIAL_SLOT_TAGS as Record<string, Record<string, SlotTag>>)[id] ??= {};
+  for (const name of names) own[name] ??= {slot: 'paint', why: 'painted, not brick (painted-not-brick.ts)'};
+}
 
 /**
  * The glTF extras a declared tag writes over the inferred ones (`base`: inferredSlotExtras of the palette name and colour).

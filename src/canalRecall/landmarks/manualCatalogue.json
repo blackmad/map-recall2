@@ -44783,6 +44783,10 @@
       "sandstone": "#8f8a83",
       "stone": "#d6ccb6",
       "greyBrick": "#a0968c",
+      "ochre": "#7a6354",
+      "blue": "#25282c",
+      "copper": "#8b959f",
+      "green": "#a9cdb6",
       "glass": "#5f6e72",
       "canopyGlass": "#9ca198",
       "frame": "#4a5a52",
@@ -81914,6 +81918,10 @@
       "blue": "#2d4f8c",
       "red": "#a8342c",
       "gold": "#cfa646",
+      "greyBrick": "#5f5750",
+      "ochre": "#8a6a50",
+      "bronze": "#45484a",
+      "green": "#2c3a33",
       "brick": "#7a4b3c"
     },
     "attribution": {

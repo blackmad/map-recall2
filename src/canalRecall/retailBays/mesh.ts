@@ -59,7 +59,7 @@ const along = (bay: RetailBay, p: LngLat) => { const L = bayLengthM(bay); const 
  *  a fixed-word look lettered its trade word on every window (PHONE x19); now nothing is lettered (`span.word` null)
  *  and the window has no door of its own (`bayWindow`: threeBuildingMesh sets span.word null and windowOnly); `bayAt` varies its display. */
 function quietFront(f: BayFrontIn, tenants: boolean, k: number): Partial<BayFrontIn> {
-  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, ...(f.chain ? { chain: blankChain(f.chain as { word: string }, f.template) } : {}) };
+  const q: Partial<BayFrontIn> = { word: undefined, logo: undefined, ownWord: undefined, quietSign: true, ...(f.chain ? { chain: blankChain(f.chain as { word: string }, f.template) } : {}) };
   // The business is still known to the bay's room: without it a named shop's second window was another, nameless shop.
   const word = (f.chain as { word?: string } | undefined)?.word ?? f.word;
   return tenants ? { ...q, bayWindow: `w${k}`, ...(word && oneShopOn() ? { shopWord: word } : {}) } : q;
