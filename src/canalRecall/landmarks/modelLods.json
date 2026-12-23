@@ -12399,5 +12399,18 @@
    "triangles": 500,
    "cap": 500
   }
+ },
+ "bos-en-lommerplein-1": {
+  "sourceHash": "80f9a50d1ad7d6ab",
+  "buildVersion": 2,
+  "bytes": 84976,
+  "triangles": 4840,
+  "lod2": {
+   "sourceHash": "80f9a50d1ad7d6ab",
+   "buildVersion": 6,
+   "bytes": 14840,
+   "triangles": 500,
+   "cap": 500
+  }
  }
 }

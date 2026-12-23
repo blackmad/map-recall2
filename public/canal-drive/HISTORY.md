@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Bos en Lommerplein 1: Dirk van den Broek with the round corner (2026-12-23)
+
+- **One BAG pand**: 0363100012095582 (1940): four floors of flats on the Bos en Lommerweg with sunk balconies, and a low hall behind them that turns
+  the south-west corner in a curve. `bos-en-lommerplein-1-builder.ts`, about 18,000 triangles.
+- **The street falls 0.6 m** along the front: y = 0 is the pavement at the shop's doors and the walls go on to -0.95 (`belowGroundMetres` in the spec).
+- **One tenant**: the shop list had "Blaauwe Hoofd" here as well; no photo of this building shows it, so it went.
+- Its many narrow windows are filmed over from inside, as on the photos; only the glass doors on the square are a live shop.
+- Inferred: a few top windows behind a tree.
+
 ## Willem de Zwijgerlaan 17: café Treffers and the Himalaya supermarket (2026-12-23)
 
 - **One BAG pand, three fronts**: 0363100012104696 (1926): a purple front with a round oriel, the yellow corner house, and 30 m on the Admiraal de

@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The Dirk with the round corner",
+      "text": "The Dirk van den Broek on the Bos en Lommerplein has its real building: brown brick flats with sunk balconies and a deep eave, and a low hall behind that turns the corner in a curve, with rows of narrow shop windows with a red foot.",
+      "where": [
+        4.84759,
+        52.37788
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-bosenlommer1-corner-before.jpg",
+          "alt": "A dark block with red shopfronts",
+          "caption": "The corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-bosenlommer1-corner-after.jpg",
+          "alt": "Brown brick flats with white balconies over a low hall with a round corner",
+          "caption": "The corner — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-bosenlommer1-north-before.jpg",
+          "alt": "A dark block with a cafe that is not there",
+          "caption": "Bos en Lommerweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-bosenlommer1-north-after.jpg",
+          "alt": "Brown brick flats with sunk balconies over a row of narrow shop windows",
+          "caption": "Bos en Lommerweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Café Treffers on its corner",
       "text": "The corner of the Willem de Zwijgerlaan and the Admiraal de Ruijterweg stands as Amsterdam School flats: purple and yellow brick, a round bay, white corner windows and deep eaves. Below are the Himalaya supermarket with its blue awning and café Treffers with its glass room.",
       "where": [

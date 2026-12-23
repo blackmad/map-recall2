@@ -70,6 +70,9 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       // the word is stated: a unit without one is taken for the pand's own row (Ekoplaza)
       { template: 'kruidvat', word: '@kruidvat', s: [4.902729, 52.368778, 4.902472, 52.368885] },
     ] },
+  { note: 'big-stores-20261223c', place: 'Bos en Lommerplein 1', pand: P('012095582'), why: 'Dirk van den Broek is lettered over its doors on the west side and on the Bos en Lommerweg on the panoramas of 2025-10-02 and fills the whole ground floor; opening-hours listings of December 2026 still hold it there. Nothing on the photos names Blaauwe Hoofd in this building',
+    row: { template: 'dirk', word: '', at: [4.847496, 52.377997] },
+    layout: [{ template: 'dirk', word: '', s: [4.84748, 52.378027, 4.847513, 52.377966] }] },
   { note: 'big-stores-20261223b', place: 'Willem de Zwijgerlaan 17', pand: P('012104696'), why: 'the supermarket under the blue awning and cafe Treffers on the corner of the Admiraal de Ruijterweg are open on the panoramas of 2025-07-31; the points are now the measured windows',
     row: { template: 'minimarket', word: 'HIMALAYA', at: [4.863003, 52.371027] },
     layout: [{ template: 'minimarket', word: 'HIMALAYA', s: [4.862971, 52.371033, 4.863035, 52.37102] }, { template: 'brownBar', word: 'TREFFERS', s: [4.863079, 52.371012, 4.863128, 52.371002] }] },

@@ -1,5 +1,5 @@
 {
-  "toolchain": "851df22ca51543378ea4c6742082668ce1c97810bca11a9656783fae452724ee",
+  "toolchain": "99b85219c5d553b7e0a789df45ac2f60a9e66eae70ab983b7a587011616d0a3f",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -89,6 +89,7 @@
     "booking-hq": "0e16c5ff9cfa3b8e9950016781f052e62d6d6e1f90205989fe748887097808b8",
     "boom-chicago": "cbda06da17019f58d2d90440d13d51984f6ab92f42dc62989a3d3d1d2abd56dc",
     "boomkerk": "6768ebcadabb46fed536d87006e2d5c15efb298471c7f1168c8b2b8a79b00651",
+    "bos-en-lommerplein-1": "8d0756f30f2ba960d8a9fd84db0baf22e16c010e7abf6e20fee5f0021765f89e",
     "bos-en-lommerplein-kantoor": "a75f15b2bb6c20d4de16ac4f0d11a2e5aad3cb00eee63f3db629b8aaaa50cbfe",
     "brakke-grond": "793a9053a687c55c95b79e971a5a194084f861c196c431243eb44bfc089380a1",
     "brand-bij-ca": "1d3c7715964da9a3e7ba1021f3b7b556a87329ca9e1ebaee1001751c06a955e7",

@@ -1069,6 +1069,11 @@
       "why": "Retail slots (2D sweep n, 2026-12-18): the last baked Evertsen face; 26 shopfronts on 24 pands migrated to retailSlot. Pand 140699's rigid canopy and glass-block band stop at its neighbour 142's side return (awning.extent from 0.07): drawn to the BAG front they ran 0.25 m into No. 142's mass.",
       "approved": "2026-12-17"
     },
+    "bos-en-lommerplein-1": {
+      "mode": "open",
+      "kind": "mixed-block",
+      "why": "Bos en Lommerplein 1 (2026-12-23): the glass front of the Dirk on the west side is open and draws as one live supermarket; its rows of filmed windows, boards and letters are the building's own."
+    },
     "willem-de-zwijgerlaan-17": {
       "mode": "open",
       "kind": "mixed-block",

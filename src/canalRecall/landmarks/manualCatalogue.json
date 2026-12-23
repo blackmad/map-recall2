@@ -302093,5 +302093,192 @@
         ]
       ]
     }
+  },
+  {
+    "id": "bos-en-lommerplein-1",
+    "name": "Bos en Lommerplein 1",
+    "modelUrl": "./models/bos-en-lommerplein-1.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012095582"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.84767279,
+        52.37791307
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 54,
+      "widthMetres": 22
+    },
+    "surveyed": {
+      "anchor": [
+        4.84767279,
+        52.37791307
+      ],
+      "northOffsetDegrees": -0.403,
+      "source": "Vertex average of the BAG 0363100012095582 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the pavement, 1.0 m NAP (scripts/landmarks/bos-en-lommerplein-1-footprints.json, written by sarphati-plaza-prepare.ts). Roof height from 3DBAG LoD2.2 (CC BY 4.0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/bos-en-lommerplein-1-inventory.json. North offset -0.40: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 16,
+    "bagYear": 1940,
+    "materialOverrides": {
+      "brick": "#80685a",
+      "greyBrick": "#4b4342",
+      "stone": "#e8e7e1",
+      "gold": "#dcd3bd",
+      "red": "#d8232a",
+      "slate": "#33353a",
+      "concrete": "#8c9094",
+      "pink": "#85888a",
+      "ochre": "#6b3423",
+      "green": "#2f5d3e",
+      "frame": "#e8e7e1",
+      "glass": "#5d6f7a"
+    },
+    "attribution": {
+      "title": "Bos en Lommerplein 1 (1940)",
+      "author": "Map Recall",
+      "sourceUrl": "https://api.data.amsterdam.nl/v1/bag/panden/0363100012095582",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG LoD2.2 heights (CC BY 4.0): brown brick flats with sunk balconies and a deep eave over a supermarket hall with a round corner; read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.84747859,
+            52.37802722
+          ],
+          [
+            4.84751252,
+            52.37796257
+          ],
+          [
+            4.84755445,
+            52.3778884
+          ],
+          [
+            4.84755518,
+            52.37788714
+          ],
+          [
+            4.84755599,
+            52.37788589
+          ],
+          [
+            4.84755687,
+            52.37788466
+          ],
+          [
+            4.84755781,
+            52.37788345
+          ],
+          [
+            4.84755882,
+            52.37788226
+          ],
+          [
+            4.84755991,
+            52.37788108
+          ],
+          [
+            4.84756282,
+            52.37787832
+          ],
+          [
+            4.84756609,
+            52.37787572
+          ],
+          [
+            4.84756972,
+            52.37787329
+          ],
+          [
+            4.84757366,
+            52.37787106
+          ],
+          [
+            4.84757789,
+            52.37786904
+          ],
+          [
+            4.84758239,
+            52.37786724
+          ],
+          [
+            4.84758719,
+            52.37786566
+          ],
+          [
+            4.8475922,
+            52.37786433
+          ],
+          [
+            4.84759738,
+            52.37786326
+          ],
+          [
+            4.84760268,
+            52.37786248
+          ],
+          [
+            4.84760807,
+            52.37786196
+          ],
+          [
+            4.84761352,
+            52.37786174
+          ],
+          [
+            4.84761899,
+            52.37786179
+          ],
+          [
+            4.84762442,
+            52.37786214
+          ],
+          [
+            4.84762977,
+            52.37786276
+          ],
+          [
+            4.84763503,
+            52.37786366
+          ],
+          [
+            4.84779802,
+            52.37789652
+          ],
+          [
+            4.84832995,
+            52.37800374
+          ],
+          [
+            4.84831117,
+            52.37803862
+          ],
+          [
+            4.84828407,
+            52.37808898
+          ],
+          [
+            4.84822894,
+            52.37819141
+          ],
+          [
+            4.84747242,
+            52.37803869
+          ],
+          [
+            4.84747859,
+            52.37802722
+          ]
+        ]
+      ]
+    }
   }
 ]
