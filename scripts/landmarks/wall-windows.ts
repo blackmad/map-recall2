@@ -14,7 +14,7 @@ import {seatOpenings, type WallRow, type WindowWall} from '../../src/canalRecall
 import {placementFor, type SignatureModelSpec} from '../../src/canalRecall/landmarks/signaturePlacement';
 
 export type WallWindowsFile = {walls: WindowWall[]};
-type Part<C extends string> = {g: T.BufferGeometry; c: C; hex?: string; unlit?: boolean; label?: boolean};
+export type Part<C extends string> = {g: T.BufferGeometry; c: C; hex?: string; unlit?: boolean; label?: boolean; /** With `hex`: the word its material is named by, so that it takes that slot (door, frame, stone). */ named?: string};
 
 export const wallWindowsFile = (root: string, id: string) => path.join(root, 'scripts/landmarks', `${id}-wall-windows.json`);
 
@@ -47,11 +47,8 @@ export function openingParts<C extends string>(row: WallRow, frame: C, pane: C, 
   return out;
 }
 
-/** Adds a model's photo-read openings to its parts; null when it has none. */
-export function addWallWindows<C extends string>(root: string, spec: SignatureModelSpec, parts: Part<C>[]): {placed: number; skipped: Record<string, number>; at: {wall: number; row: number; nth: number; centre: number[]}[]} | null {
-  const file = wallWindowsFile(root, spec.id);
-  if (!fs.existsSync(file)) return null;
-  const {walls} = JSON.parse(fs.readFileSync(file, 'utf8')) as WallWindowsFile;
+/** The finished parts as flat triangles, and the turn from world east/south metres round the anchor into the model's own frame. */
+export function modelFrame<C extends string>(spec: SignatureModelSpec, parts: Part<C>[]) {
   const flat = parts.map(p => (p.g.index ? p.g.toNonIndexed() : p.g).getAttribute('position').array as ArrayLike<number>), n = flat.reduce((s, a) => s + a.length, 0);
   const tris = new Float32Array(n), colours: string[] = [], min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   let o = 0; flat.forEach((a, i) => { tris.set(a, o); o += a.length; for (let t = 0; t < a.length / 9; t++) colours.push(parts[i].c); });
@@ -62,6 +59,15 @@ export function addWallWindows<C extends string>(root: string, spec: SignatureMo
   else { const p = placementFor(spec, {min: min as never, max: max as never}); anchor = p.anchor; deg = p.modelRotationDegrees - 90; k = p.scale; c = [(min[0] + max[0]) / 2, min[1], (min[2] + max[2]) / 2]; }
   const r = deg * Math.PI / 180, mir = spec.mirror ? -1 : 1;
   const toLocal = (e: number, s: number): [number, number] => [(Math.cos(r) * e + Math.sin(r) * s) / (k * mir), (-Math.sin(r) * e + Math.cos(r) * s) / k];
+  return {tris, colours, toLocal, anchor, k, c};
+}
+
+/** Adds a model's photo-read openings to its parts; null when it has none. */
+export function addWallWindows<C extends string>(root: string, spec: SignatureModelSpec, parts: Part<C>[]): {placed: number; skipped: Record<string, number>; at: {wall: number; row: number; nth: number; centre: number[]}[]} | null {
+  const file = wallWindowsFile(root, spec.id);
+  if (!fs.existsSync(file)) return null;
+  const {walls} = JSON.parse(fs.readFileSync(file, 'utf8')) as WallWindowsFile;
+  const {tris, colours, toLocal, anchor, k, c} = modelFrame(spec, parts);
   const {seats, skipped} = seatOpenings(walls, tris, colours, {toLocal, anchor, k, c});
   for (const s of seats) {
     const wall = walls[s.wall], row = wall.rows[s.row];
