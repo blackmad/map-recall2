@@ -13674,15 +13674,15 @@
   }
  },
  "haarlemmerdijk-164-168": {
-  "sourceHash": "c40410e76d31a6f8",
+  "sourceHash": "7018a8c64ef25172",
   "buildVersion": 2,
-  "bytes": 35652,
-  "triangles": 1142,
+  "bytes": 39412,
+  "triangles": 1395,
   "lod2": {
-   "sourceHash": "c40410e76d31a6f8",
+   "sourceHash": "7018a8c64ef25172",
    "buildVersion": 6,
-   "bytes": 12060,
-   "triangles": 349,
+   "bytes": 13048,
+   "triangles": 420,
    "cap": 420
   }
  },
@@ -13723,10 +13723,11 @@
  },
  "haarlemmerdijk-145": {
   "lod2": {
-   "sourceHash": "edb82d67c45b4adb",
+   "sourceHash": "a1873943777667ea",
    "buildVersion": 6,
-   "bytes": 9900,
+   "bytes": 9808,
    "triangles": 261,
+   "lod1SourceHash": "8e9aeeb0e0dd554a",
    "cap": 420
   }
  },
