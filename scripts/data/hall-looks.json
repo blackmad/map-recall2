@@ -253,6 +253,86 @@
    ],
    "photo": "recording_2025-07-14_12-49-24_00930"
   },
+  "w807090334": {
+   "wall": "#e4e6e3",
+   "bands": [
+    {
+     "from": 0.4,
+     "to": 3.0,
+     "hex": "#2f383d",
+     "posts": {
+      "every": 4,
+      "width": 0.45,
+      "hex": "#dcdedb"
+     }
+    },
+    {
+     "from": 3.0,
+     "to": 3.6,
+     "hex": "#eceeeb",
+     "proud": 0.2
+    },
+    {
+     "from": 3.6,
+     "to": 7.3,
+     "hex": "#46545e",
+     "posts": {
+      "every": 1.5,
+      "width": 0.1,
+      "hex": "#8b979c"
+     }
+    }
+   ],
+   "photo": "recording_2024-09-05_05-59-45_10497"
+  },
+  "w806961002": {
+   "wall": "#e4e6e3",
+   "bands": [
+    {
+     "from": 0.3,
+     "to": 3.2,
+     "hex": "#4a585e",
+     "posts": {
+      "every": 3,
+      "width": 0.25,
+      "hex": "#dfe1de"
+     }
+    },
+    {
+     "from": 3.2,
+     "to": 4.0,
+     "hex": "#f0f1ee",
+     "proud": 0.25
+    },
+    {
+     "from": 4.0,
+     "to": 7.3,
+     "hex": "#8fa3a6",
+     "posts": {
+      "every": 1.2,
+      "width": 0.12,
+      "hex": "#e6e8e5"
+     }
+    }
+   ],
+   "photo": "recording_2025-07-14_12-49-24_00891"
+  },
+  "w1487642121": {
+   "wall": "#2b302f",
+   "bands": [
+    {
+     "from": 5.0,
+     "to": 14.4,
+     "hex": "#3f6a5e",
+     "posts": {
+      "every": 1.8,
+      "width": 0.08,
+      "hex": "#2b302f"
+     }
+    }
+   ],
+   "photo": "b_20241211_1256_Track01_Sphere_00177"
+  },
   "w806904232": {
    "wall": "#4a4d4c",
    "bands": [
