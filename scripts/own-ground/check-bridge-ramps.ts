@@ -17,7 +17,7 @@ const ROOT = 'public/data/extracts/amsterdam', LIST = 'scripts/own-ground/check-
 const update = process.argv.includes('--update'), before = process.argv.includes('--before');
 const read = async (p: string) => { const f = join(ROOT, p); if (!existsSync(f)) throw new Error(`${p}: missing`); const b = readFileSync(f); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 
-const store = new GroundStore(read, { approachRamps: !before });
+const store = new GroundStore(read, { approachRamps: !before, wayDecks: false, tunnels: false });
 await store.init();
 const steep: Record<string, number> = {}, where: Record<string, string> = {};
 let bridges = 0;
@@ -28,7 +28,7 @@ const grade = (d: DeckSurface): number => {
   return worst;
 };
 for (const key of store.measuredCells()) {
-  await store.prepareCell(key, true);
+  await store.prepareCell(key);
   for (const d of store.decks(key)) {
     bridges++;
     const g = grade(d);

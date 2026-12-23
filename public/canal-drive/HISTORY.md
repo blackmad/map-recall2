@@ -545,6 +545,20 @@ panels at Brederodestraat 32-60 (a round-3 harm of `runDesign=houses`) are gone:
   eaves, so 12 towers hung 2.2 to 8.8 m above the walls beside the slope (Eikenplein 2-22 by 4.2 m; three of the 12 are under a model).
   `towerPodium.ts` `towersOnWalls` brings a tower down to its podium's walls when the chunk is meshed, near and far.
 
+## The stone edge of a quay runs on, and embankment decks lost their sill (2026-12-23)
+
+- **"Why doesn't the grey bar continue" (Weteringschans, 52.358156, 4.898509):** the coping of a quay took its height from the relief. The pavement is drawn up
+  to 25 cm over that and the land's own triangles 1 or 2 cm, so the coping showed only where neither covered it: in three cells of the old city 7 of 26 km of quay lay
+  buried. It now lies on the highest of what is drawn along the bank (`quayCap.ts`), at most 40 cm over the relief, with a wall to match. A bank that ends in grass
+  keeps its soft edge. `check:quay-coping` counts the buried metres per cell and may only fall.
+- **A sill of 6 to 19 cm at the ends of seven road decks on embankments** came from two of the fixes below. The finer road triangles followed the short climb on to
+  such a deck, which the long ones laid a slope over (`nearDryDecks`: not within 15 m of one), and the sinking of a bridge's slab under the bricks took the deck's end
+  7 to 14 cm under the road that meets it (`sinkCoveredTop` `chords`: not on a deck over dry land). Found by `check:viaducts`.
+- **Limits of five viaducts recorded again** (`check-viaducts.edges.json`): what rose there is `thin`, triangles under 50 cm wide inside a flat road, which every
+  rounded kerb corner adds; pokes and cracks fell. At the Ringweg-Noord five long road pieces were filed one cell away, where the check did not look.
+- **Where `check:bridge-ramps` stops:** another change took away the one-cell mode of `GroundStore.prepareCell` it leaned on, so it also judged the decks built from OSM bridge ways
+  (1,839 bridges for 1,122). It now asks for the measured bridges by option (`wayDecks: false, tunnels: false`): 51 steep ones, BRU1250 is off the list.
+
 ## Small broken road pieces, fourth round: lines of sky under kerbs, loose bays, lumpy tram stops (2026-12-23)
 
 All found while tracing one sky sliver at the Erasmusgracht (52.37512, 4.84325); each cause is general and fixed in the drawing code, so for the whole city.
@@ -652,6 +666,7 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   red), and in ten streets whose lane has no colour in OSM and reads plain in the photos. 59 pieces, 6,200 m2. Lanes without a colour stay red otherwise:
   528 red pieces, 72,000 m2, lie along them; of a random 48, 45 photos were readable and 40 show red. Kinkerstraat reads grey in low sun and is red: look at
   every piece before adding a street. Four streets are pinned in check:ground-spots.
+
 ## Water over the quays while the city loads (2026-12-23)
 
 David: "lots of broken ground here - look at all that blue water poking through the ground" (Prins Hendrikkade, half a minute after opening). Fully loaded the place is whole.
