@@ -1,0 +1,45 @@
+{"street": "Hazenstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_10-00-02_00528", "at": [4.8805519, 52.3697219], "items": [
+  [252,"shrub-wall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00532", "at": [4.8804312, 52.3698863], "items": [
+  [272,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00535", "at": [4.8803418, 52.3700117], "items": [
+  [64,"shrub-wall",{"scale":0.7}],
+  [73,"pot-tree",{"scale":1.1}],
+  [104,"shrub-wall",{"scale":0.6}],
+  [217,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00537", "at": [4.8802824, 52.370101], "items": [
+  [32,"climber-up",{"scale":1.2}],
+  [89,"pot-flowers",{"scale":0.8}],
+  [232,"climber-up",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00539", "at": [4.8802277, 52.3701902], "items": [
+  [32,"shrub-wall",{"scale":0.8}],
+  [51,"pot-flowers",{"scale":0.7}],
+  [74,"pot-flowers",{"scale":0.8}],
+  [110,"pot-tree"],
+  [212,"climber-up",{"scale":0.8}],
+  [224,"shrub-wall",{"scale":0.7}],
+  [262,"climber-up",{"scale":1.2}],
+  [285,"pot-tree",{"scale":0.8}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00546", "at": [4.8800397, 52.3704635], "items": [
+  [67,"pot-tree"],
+  [88,"shrub-wall",{"scale":0.8}],
+  [276,"shrub-wall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00555", "at": [4.8797889, 52.3708422], "items": [
+  [32,"bench"],
+  [71,"shrub-tall",{"scale":0.7}],
+  [104,"climber-up",{"scale":1.1}]
+ ]},
+ {"id": "recording_2025-07-03_10-00-02_00557", "at": [4.8797309, 52.3709285], "items": [
+  [38,"climber-up",{"scale":1.2}],
+  [68,"climber"],
+  [100,"climber-up",{"scale":1.2}],
+  [283,"shrub-wall",{"scale":0.8}]
+ ]}
+]}

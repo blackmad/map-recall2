@@ -1,0 +1,247 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-58-82",
+ "pand": "0363100012175207",
+ "brief": "scripts/landmarks/haarlemmerstraat-58-82-brief.md",
+ "signature": [
+  "b64-top",
+  "b66-gable",
+  "b62-crest",
+  "b60-dormer",
+  "b82-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-203",
+   "bearing": 203,
+   "lengthM": 5.7,
+   "centre": [
+    4.8923775,
+    52.380215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02614",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b82-balconies",
+     "kind": "other",
+     "where": "82: two iron balconies on stone brackets in the middle bay",
+     "approxSizeM": [
+      1.8,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "slabs"
+    },
+    {
+     "id": "b82-sign",
+     "kind": "sign",
+     "where": "82: hotel sign standing off the wall",
+     "approxSizeM": [
+      1.0,
+      3.0
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002620_pano_0006_000025",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant sign; the live shops draw their own"
+     }
+    },
+    {
+     "id": "b80-bands",
+     "kind": "relief",
+     "where": "80: white bands, keystones and brick arches",
+     "approxSizeM": [
+      5.9,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "stripesBetween, archBand"
+    },
+    {
+     "id": "b80-dormer",
+     "kind": "other",
+     "where": "80: white dormer over the wide cornice",
+     "approxSizeM": [
+      1.6,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "dormer"
+    },
+    {
+     "id": "b78-mansard",
+     "kind": "other",
+     "where": "78: mansard light of four panes",
+     "approxSizeM": [
+      3.6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "dormer"
+    },
+    {
+     "id": "b74-blocks",
+     "kind": "relief",
+     "where": "74: white blocks, keystones and iron anchors on yellow brick",
+     "approxSizeM": [
+      5.7,
+      8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "stripesBetween, discs; the carved heads are left plain"
+    },
+    {
+     "id": "b76-hoist",
+     "kind": "other",
+     "where": "76 and 74: hoist dormers with pediments",
+     "approxSizeM": [
+      1.6,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "dormer, drawHoistBeam"
+    },
+    {
+     "id": "b72-loft",
+     "kind": "other",
+     "where": "72: loft light breaking the white frieze",
+     "approxSizeM": [
+      1.3,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "slabs"
+    },
+    {
+     "id": "b68-dormers",
+     "kind": "other",
+     "where": "68-70: two round-topped dormers with hoist beams",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "dormer"
+    },
+    {
+     "id": "b66-gable",
+     "kind": "crest",
+     "where": "66: neck gable with white edges, scrolls and a round cap",
+     "approxSizeM": [
+      4.2,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "gableWall, ribbon, discs"
+    },
+    {
+     "id": "b64-stone",
+     "kind": "relief",
+     "where": "64: gable stone on the slice beside 66",
+     "approxSizeM": [
+      0.4,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "a plain stone; the picture is left off"
+    },
+    {
+     "id": "b64-top",
+     "kind": "crest",
+     "where": "64: white swept top with a cartouche and carved scrolls",
+     "approxSizeM": [
+      6.0,
+      4.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "gableWall, ribbon, discs"
+    },
+    {
+     "id": "b62-crest",
+     "kind": "crest",
+     "where": "62: ANNO 1745 in the frieze under a carved crest",
+     "approxSizeM": [
+      5.7,
+      3.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "longBand, letters, poly"
+    },
+    {
+     "id": "b60-dormer",
+     "kind": "other",
+     "where": "60: brick hoist dormer under a wide hood",
+     "approxSizeM": [
+      2.7,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "b60-tiles",
+     "kind": "relief",
+     "where": "60: green tile panels and round tile fields",
+     "approxSizeM": [
+      1.1,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "b58-urns",
+     "kind": "other",
+     "where": "58: urns on the consoles of the shop floor",
+     "approxSizeM": [
+      0.4,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000033",
+     "how": "urn"
+    }
+   ]
+  },
+  {
+   "tag": "w02-295",
+   "bearing": 295,
+   "lengthM": 4.3,
+   "centre": [
+    4.892474,
+    52.3803395
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

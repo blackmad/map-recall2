@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import '../../public/canal-drive/css/enamel.css';
 import '../../public/canal-drive/css/arrival-card.css';
+import '../../public/canal-drive/css/ui.css';
 import { ArrivalCard } from '../../src/canalRecall/overlay/ArrivalCard.tsx';
 import { inkMap, type ArrivalCardModel } from '../../src/canalRecall/game/arrivalCard.ts';
 import { setLanguage } from '../../src/i18n/index.ts';

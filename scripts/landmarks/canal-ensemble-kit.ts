@@ -86,6 +86,13 @@ export type HouseShell = {
    * draws the stoop. Absent: the outline as before, byte-identical.
    */
   jog?: {a: Pt; n: Pt; keep?: number};
+  /**
+   * hipped ends (2026-12-22: Singel 200-208 and other canal corners, which the kit could only close with an upright gable end):
+   * the roof also slopes up from the named sides, each over its own horizontal run (m), so a corner block turns its corner
+   * with a sloped roof. `left` / `right` as seen from the street, `front` / `back` for a ridge running back from it
+   * (`across`). All slopes start at `eaves`. Absent: the house as before, byte-identical.
+   */
+  hip?: {left?: number; right?: number; front?: number; back?: number};
 };
 export type StepBay = {a: Pt; b: Pt; top: number; depth: number; rise?: number};
 type Pt = [number, number];
@@ -174,6 +181,22 @@ export function houseShells<S extends Surf>(surfaces: S[], pandOf: number[], rin
       const lo0 = h.acrossOnFront ? Math.min(...us) - 1 : u0 - 1, hi1 = h.acrossOnFront ? Math.max(...us) + 1 : u1 + 1;
       regions = [[lo0, u0 + runA], ...(runA < half - 1e-3 ? [[u0 + runA, u1 - runA]] : []), [u1 - runA, hi1]]
         .map(([lo, hi]) => clipSlab(main[0][0], uOf, lo, hi));
+    }
+    if (h.hip && main.length) {
+      // every slope a plane rising from its own side; the roof is the lowest of them and each keeps the part where it is lowest
+      const uOf = (p: Pt) => (p[0] - st.a[0]) * u[0] + (p[1] - st.a[1]) * u[1], us = main[0][0].map(uOf), u0 = Math.min(...us), u1 = Math.max(...us), rise = h.ridge - h.eaves;
+      const side = (f: (p: Pt) => number, r: number, foot = h.eaves) => (p: Pt) => foot + (h.ridge - foot) * f(p) / r;
+      const runS = Math.min(h.run ?? (h.across ? (u1 - u0) / 2 : (d1 - d0) / 2), h.across ? (u1 - u0) / 2 : (d1 - d0) / 2);
+      const planes: ((p: Pt) => number)[] = h.across ? [side(p => uOf(p) - u0, runS), side(p => u1 - uOf(p), runS)] : [side(p => dOf(p) - d0, runS), side(p => d1 - dOf(p), runS, be)];
+      const {left, right, front, back} = h.hip;
+      // u runs to the viewer's left along the street line
+      if (left) planes.push(side(p => u1 - uOf(p), left));
+      if (right) planes.push(side(p => uOf(p) - u0, right));
+      if (front) planes.push(side(p => dOf(p) - d0, front));
+      if (back) planes.push(side(p => d1 - dOf(p), back));
+      if (rise > 0) planes.push(() => h.ridge);
+      height = (p: Pt) => Math.min(...planes.map(f => f(p)));
+      regions = planes.map((f, i) => planes.reduce<Pt[][][]>((mp, g, j) => (i === j || !mp.length ? mp : clipSlab(mp[0][0], p => g(p) - f(p), j < i ? 1e-6 : -1e-6, 1e9)), main)).filter(r => r.length);
     }
     // the wing's roof: given, or 3DBAG's highest roof corner of this pand behind the main body, at most the back eaves
     const wingYs = surfaces.flatMap((s, i) => (pandOf[i] === pand && s.type === 'RoofSurface' ? s.rings[0] : []))

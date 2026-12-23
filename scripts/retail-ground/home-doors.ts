@@ -14,7 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { planHomeDoors, type AddressUnit } from '../../src/canalRecall/homeDoors.ts';
+import { planHomeDoors, sameDoors, type ReadDoorAt, type AddressUnit, type HomePorch } from '../../src/canalRecall/homeDoors.ts';
 import { ORIGIN } from '../../src/canalRecall/threeBuildingFeatures.ts';
 
 /** threeBuildingMesh.ts's local metres. */
@@ -30,7 +30,7 @@ const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slic
 /** [unit id, pand, use, street, number, lng, lat] */
 type Unit = [string, string, string, string, number, number, number];
 /** t: the door's centre as a share of the front from its left end seen from the street; none: the photo shows no door. */
-type Read = { doors?: Array<{ t: number; leaves?: 2; hex?: string }>; none?: true; /** The shop fills the whole street run. */ whole?: true; pano: string; note?: string };
+type Read = { doors?: Array<{ t: number; leaves?: 2; hex?: string; porch?: HomePorch }>; /** The shop's own door, as `t`. */ shop?: number; /** The wall in the photo, its left end then its right seen from the street; `t` runs along it (else along the front the game draws). */ run?: [[number, number], [number, number]]; none?: true; /** The shop fills the whole street run. */ whole?: true; pano: string; note?: string };
 type Line = { id: string; L: number; s0: number; s1: number; line: { x0: number; y0: number; ux: number; uy: number } };
 
 async function box(w: number, s: number, e: number, n: number): Promise<any[]> {
@@ -55,13 +55,21 @@ async function tileUnits(x: number, y: number, fetchOk: boolean): Promise<Unit[]
   return out;
 }
 
-const staged = JSON.parse(fs.readFileSync(STAGING, 'utf8')) as { buildings: Record<string, [number, number, number]>; spans?: Record<string, unknown>; homeDoors?: Record<string, unknown>; homeWhole?: string[] };
+const staged = JSON.parse(fs.readFileSync(STAGING, 'utf8')) as { buildings: Record<string, [number, number, number]>; spans?: Record<string, unknown>; homeDoors?: Record<string, unknown>; homeWhole?: string[]; homeShopDoor?: Record<string, [number, number]> };
 const reads = (fs.existsSync(READS) ? JSON.parse(fs.readFileSync(READS, 'utf8')).reads : {}) as Record<string, Read>;
 const only = arg('only')?.split(',').map(p => `NL.IMBAG.Pand.${p}`), inBays = fs.readFileSync(BAYS, 'utf8');
-const lines = new Map<string, Line>();
+const lines = new Map<string, Line>(), KX = mPerDegLng(ORIGIN.lat);
+/** How far the shop's own point stands from a front (m). */
+const offFront = (l: Line): number => {
+  const b = staged.buildings[l.id]; if (!b) return 0;
+  const { x0, y0, ux, uy } = l.line, px = (b[1] - ORIGIN.lng) * KX - x0, py = (b[2] - ORIGIN.lat) * M_PER_DEG_LAT - y0, a = Math.max(l.s0, Math.min(l.s1, px * ux + py * uy));
+  return Math.hypot(px - a * ux, py - a * uy);
+};
 for (const f of (arg('lines') ?? '').split(',').filter(Boolean)) for (const l of JSON.parse(fs.readFileSync(f, 'utf8')) as Line[]) {
-  // A pand's front on its own shop's wall: the longest, where it wraps a corner or holds several units.
-  const had = lines.get(l.id); if (!had || l.s1 - l.s0 > had.s1 - had.s0 + 0.01) lines.set(l.id, l);
+  // A pand's front on its own shop's wall: the one by the shop's own point where it turns a corner or holds several
+  // units (Kaldi, Van Woustraat 199: its front on the side street is the longer), then the longest.
+  const had = lines.get(l.id), d = had ? offFront(l) - offFront(had) : 0;
+  if (!had || d < -0.5 || d < 0.5 && l.s1 - l.s0 > had.s1 - had.s0 + 0.01) lines.set(l.id, l);
 }
 if (!lines.size) throw new Error('--lines: run scripts/retail-ground/home-door-census.ts first');
 
@@ -77,7 +85,8 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   }
 }));
 
-const kx = mPerDegLng(ORIGIN.lat), out: Record<string, Array<[number, number, number?, string?]>> = {}, n: Record<string, number> = {};
+const kx = KX, out: Record<string, Array<[number, number, number?, (string | 0)?, string?]>> = {}, shopDoor: Record<string, [number, number]> = {}, n: Record<string, number> = {};
+const readAt: Array<ReadDoorAt & { i: number }> = [];
 const count = (k: string) => { n[k] = (n[k] ?? 0) + 1; };
 for (const id of Object.keys(staged.buildings).sort()) {
   const units = [...(byPand.get(id)?.values() ?? [])], bare = id.split('.').pop()!, shops = units.filter(u => !/woonfunctie/.test(u[2]));
@@ -88,21 +97,29 @@ for (const id of Object.keys(staged.buildings).sort()) {
   if (staged.spans?.[id]) { count('.. in a shop span (span-doors.ts)'); continue; }
   if (inBays.includes(bare)) { count('.. custom model'); continue; }
   const l = lines.get(id); if (!l) { count('.. no template front in the game'); continue; }
-  const read = reads[bare]; if (read?.none) { count('.. read: no door'); continue; }
+  const read = reads[bare]; if (read?.none) { count('.. read: no door'); if (!only || only.includes(id)) out[id] = []; continue; }
   const { x0, y0, ux, uy } = l.line, at = (lng: number, lat: number) => (((lng - ORIGIN.lng) * kx - x0) * ux + ((lat - ORIGIN.lat) * M_PER_DEG_LAT - y0) * uy) / l.L;
   const addr: AddressUnit[] = units.map(u => ({ street: u[3], nr: u[4], use: u[2], t: Math.max(0, Math.min(1, at(u[5], u[6]))) }));
   const doors = read?.doors ?? planHomeDoors(addr, street, l.L, Math.max(0, Math.min(1, at(staged.buildings[id][1], staged.buildings[id][2]))));
   if (!doors.length) { count('.. block with shared stairs, or front too short'); continue; }
   count(read ? '.. door read on a photo' : '.. door by rule'); n.doors = (n.doors ?? 0) + doors.length;
   if (only && !only.includes(id)) continue;
+  const run = read?.run, point = (t: number): [number, number] => run ? [+(run[0][0] + (run[1][0] - run[0][0]) * t).toFixed(7), +(run[0][1] + (run[1][1] - run[0][1]) * t).toFixed(7)] : [+(ORIGIN.lng + (x0 + ux * t * l.L) / kx).toFixed(7), +(ORIGIN.lat + (y0 + uy * t * l.L) / M_PER_DEG_LAT).toFixed(7)];
+  if (read) doors.forEach((d, i) => { const [lng, lat] = point(d.t), wide = run ? Math.hypot((run[1][0] - run[0][0]) * kx, (run[1][1] - run[0][1]) * M_PER_DEG_LAT) : l.L; readAt.push({ pand: id, i, x: lng * kx, y: lat * M_PER_DEG_LAT, inM: Math.min(d.t, 1 - d.t) * wide, ...((d as { porch?: HomePorch }).porch ? { porch: (d as { porch?: HomePorch }).porch } : {}) }); });
+  if (read?.shop !== undefined) shopDoor[id] = point(read.shop);
   out[id] = doors.map(d => {
-    const m = d.t * l.L, p: [number, number] = [+(ORIGIN.lng + (x0 + ux * m) / kx).toFixed(7), +(ORIGIN.lat + (y0 + uy * m) / M_PER_DEG_LAT).toFixed(7)], hex = (d as { hex?: string }).hex;
-    return hex ? [...p, d.leaves ?? 0, hex] : d.leaves ? [...p, d.leaves] : p;
+    const p = point(d.t), { hex, porch } = d as { hex?: string; porch?: HomePorch };
+    return porch ? [...p, d.leaves ?? 0, hex ?? 0, porch] : hex ? [...p, d.leaves ?? 0, hex] : d.leaves ? [...p, d.leaves] : p;
   });
 }
+// One door at a party wall, read in both neighbours' photos, is one door.
+const twice = sameDoors(readAt).map(i => readAt[i]);
+for (const id of new Set(twice.map(d => d.pand))) out[id] = out[id].filter((_, i) => !twice.some(d => d.pand === id && d.i === i));
+n['read twice, from both neighbours'] = twice.length; n.doors -= twice.length;
 staged.homeDoors = out;
+staged.homeShopDoor = shopDoor;
 staged.homeWhole = Object.keys(out).filter(id => reads[id.split('.').pop()!]?.whole);
 fs.writeFileSync(STAGING, JSON.stringify(staged));
 fs.writeFileSync(REPORT, `${JSON.stringify({ rule: 'src/canalRecall/homeDoors.ts; scripts/retail-ground/home-doors.ts', source: 'BAG verblijfsobjecten in use (Kadaster, CC0), PDOK BAG WFS v2', shopPands: Object.keys(staged.buildings).length, written: Object.keys(out).length, counts: n }, null, 1)}\n`);
-if (process.argv.includes('--publish')) { const p = JSON.parse(fs.readFileSync(PUBLISHED, 'utf8')); p.homeDoors = out; p.homeWhole = staged.homeWhole; fs.writeFileSync(PUBLISHED, JSON.stringify(p)); }
+if (process.argv.includes('--publish')) { const p = JSON.parse(fs.readFileSync(PUBLISHED, 'utf8')); p.homeDoors = out; p.homeWhole = staged.homeWhole; p.homeShopDoor = shopDoor; fs.writeFileSync(PUBLISHED, JSON.stringify(p)); }
 console.log(Object.keys(out).length, 'pands', n);

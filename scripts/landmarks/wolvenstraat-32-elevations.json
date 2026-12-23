@@ -1,0 +1,29 @@
+{
+ "id": "wolvenstraat-32",
+ "countedBy": "builder, 2026-12-23, from Gemeente Amsterdam panoramas TMX7316010203-002361_pano_0006_000040 to 56; not a blind count",
+ "facades": [
+  {
+   "name": "Keizersgracht, second front from the north, first and second floor",
+   "bearing": 276,
+   "photo": "TMX7316010203-002361_pano_0006_000051 and neighbours, laid flat on the BAG outline",
+   "heightM": [
+    6,
+    11.9
+   ],
+   "rows": [
+    7,
+    7
+   ],
+   "columns": 7,
+   "symmetric": false,
+   "openings": [
+    "glass"
+   ],
+   "note": "Seven windows a floor in the brown front with the tiled roof; the flagpole hangs before the middle one, so the two halves are not mirrored.",
+   "alongM": [
+    13.4,
+    30.4
+   ]
+  }
+ ]
+}

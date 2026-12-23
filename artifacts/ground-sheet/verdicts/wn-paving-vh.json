@@ -1,0 +1,18 @@
+{
+ "pair": "wn-paving-vh",
+ "sheet": "/tmp/blind-key",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer, both broken",
+ "reason": "1 has a brick road, reddish parking strips and brown brick pavement as in the photo, while 2 has asphalt and white paving; in both the near left kerb corner has a jagged, split lower edge",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "15440ce145c34fede32feb4695759ad93e6d9faa",
+   "after": "29894bf4c64ad625bb61dfd80ca0acf5c52d44a9"
+  }
+ ],
+ "answer": "/tmp/blind-key/answer.txt"
+}

@@ -51,7 +51,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -114,7 +114,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -151,7 +151,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -187,7 +187,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -252,7 +252,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -318,7 +318,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -383,7 +383,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -419,7 +419,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -456,7 +456,7 @@
     "sill": 0.18
    },
    "palette": {
-    "brick": "#8a4c36",
+    "brick": "#8a6254",
     "frame": "#e6e4de",
     "stone": "#8a4c36"
    },
@@ -478,9 +478,71 @@
    ]
   }
  ],
- "otherWalls": "window-grid",
+ "otherWalls": "like-fronts",
+ "likeFronts": {"minWidth": 0.8},
+ "courtyardWalls": [
+  1,
+  19,
+  31,
+  80,
+  89,
+  90,
+  91,
+  92,
+  93,
+  99,
+  100,
+  101,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  120,
+  121,
+  122,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  134,
+  135,
+  136,
+  139,
+  140,
+  141,
+  142,
+  143,
+  148,
+  150,
+  151,
+  152,
+  153,
+  154,
+  156,
+  160,
+  161,
+  162,
+  165,
+  166,
+  167,
+  168
+ ],
  "palette": {
-  "brick": "#8a4c36",
+  "brick": "#8a6254",
   "frame": "#e6e4de",
   "door": "#2e3133",
   "stone": "#8a4c36"
@@ -491,9 +553,27 @@
  ],
  "roof": {
   "material": "bitumen",
-  "flatHex": "#5f5d5a"
+  "flatHex": "#5f5d5a",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "closedBands": true,
  "shellRepair": true,
- "budgetTriangles": 30000
+ "budgetTriangles": 30000,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "otherWalls": true
+ }
 }

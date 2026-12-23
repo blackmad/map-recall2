@@ -325,7 +325,7 @@ function chain(ways: LngLat[][]): LngLat[] {
   return line;
 }
 
-function trees(bbox: number[]): LngLat[] {
+export function trees(bbox: number[]): LngLat[] {
   const index = JSON.parse(fs.readFileSync(path.join(TREES, 'index.json'), 'utf8'));
   const out: LngLat[] = [];
   for (const t of index.tiles) {

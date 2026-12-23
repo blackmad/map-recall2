@@ -6,7 +6,7 @@
  * overhang included (stallFootprint): a rider on the line never meets canvas, a frame or a van.
  */
 import { stallFootprint, type LngLat, type MarketInstance } from './placer.js';
-import { VAN } from './stallKit.js';
+import { STALL, VAN, WAGON } from './stallKit.js';
 
 /** Minimum distance (m) from any routed line to a stall footprint (the Albert Cuyp regression's floor). */
 export const ROUTE_CLEAR_M = 1.0;
@@ -55,9 +55,9 @@ const inside = (p: LngLat, poly: readonly LngLat[]): boolean => {
 export function routeConflicts(instances: readonly MarketInstance[], lines: readonly { id: string; name: string; highway: string; line: LngLat[] }[], clearM = ROUTE_CLEAR_M): RouteHit[] {
   const hits: RouteHit[] = [];
   for (const i of instances) {
-    const isVan = i.part === 'van';
+    const isVan = i.part === 'van' || i.part === 'wagon';
     if (!isVan && i.part !== 'stall-frame' && i.part !== 'stall-table' && i.part !== 'stall-bare' && i.part !== 'poffertjes') continue;
-    const poly = isVan ? vanFootprint(i) : stallFootprint(i), samples: LngLat[] = [];
+    const poly = i.part === 'van' ? vanFootprint(i) : i.part === 'wagon' ? wagonFootprint(i) : stallFootprint(i), samples: LngLat[] = [];
     for (let k = 0; k < 4; k++) {
       const a = poly[k], b = poly[(k + 1) % 4], n = 20;
       for (let t = 0; t < n; t++) samples.push([a[0] + (b[0] - a[0]) * t / n, a[1] + (b[1] - a[1]) * t / n]);
@@ -76,4 +76,9 @@ export function routeConflicts(instances: readonly MarketInstance[], lines: read
 export function vanFootprint(i: Pick<MarketInstance, 'lng' | 'lat' | 'yaw'>): LngLat[] {
   const kx = 111320 * Math.cos(i.lat * RAD), c = Math.cos(i.yaw), s = Math.sin(i.yaw), l = VAN.length / 2, w = VAN.width / 2 + 0.6;
   return ([[-l, -w], [l, -w], [l, w], [-l, w]] as [number, number][]).map(([x, y]) => [i.lng + (x * c - y * s) / kx, i.lat + (x * s + y * c) / KY]);
+}
+/** A sales wagon's footprint, its flap over the aisle included; its origin is a stall's (the counter's front). */
+export function wagonFootprint(i: Pick<MarketInstance, 'lng' | 'lat' | 'yaw'>): LngLat[] {
+  const kx = 111320 * Math.cos(i.lat * RAD), c = Math.cos(i.yaw), s = Math.sin(i.yaw), l = WAGON.length / 2;
+  return ([[-l, STALL.overhang], [l, STALL.overhang], [l, 0.06 - WAGON.width], [-l, 0.06 - WAGON.width]] as [number, number][]).map(([x, y]) => [i.lng + (x * c - y * s) / kx, i.lat + (x * s + y * c) / KY]);
 }

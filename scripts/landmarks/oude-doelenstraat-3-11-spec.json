@@ -1,0 +1,33 @@
+{
+ "id": "oude-doelenstraat-3-11",
+ "name": "Oude Doelenstraat 3-11",
+ "heightMetres": 17.5,
+ "galleryView": {
+  "yawDeg": 208,
+  "pitchDeg": 10
+ },
+ "bagYear": 1880,
+ "surveyedSource": "BAG pand 0363100012178833 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012178833 Oude Doelenstraat 3; 0363100012178832 Oude Doelenstraat 5-9; 0363100012178831 Oude Doelenstraat 11 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#d3cbbb",
+  "bronze": "#87796a",
+  "red": "#a02a30",
+  "pink": "#5b3a35"
+ },
+ "attribution": {
+  "title": "Oude Doelenstraat 3-11",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

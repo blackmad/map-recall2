@@ -32,6 +32,18 @@
     "sourceUrl": "https://betaboulders.nl/",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original native texture-free surveyed shared building and photo-guided curtain walls. No imported mesh/photo pixels. Exact BAG parent only; other tenants retained."
+    "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights; fronts read from municipal street panoramas of 2019-2025. No imported mesh or photo pixels."
+  },
+  "materialOverrides": {
+    "stone": "#f8f7f2",
+    "frame": "#eef2f2",
+    "pink": "#b4c6cc",
+    "glass": "#83abbc",
+    "bronze": "#77818a",
+    "copper": "#566069",
+    "concrete": "#b4b3ac",
+    "ochre": "#d5dada",
+    "slate": "#6b6f71",
+    "gold": "#f2c230"
   }
 }

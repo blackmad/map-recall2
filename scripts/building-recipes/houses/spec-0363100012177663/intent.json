@@ -30,15 +30,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#28282b",
-    "fascia": true,
-    "name": "Sabbatical",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "evidence": "auto-place: osm-only (woonfunctie, shop=clothes); fascia colour measured on the strip 2022-12-15 span 2420-2579"
-   },
    "storeyHeights": [
     4.5,
     2.9,
@@ -53,7 +44,11 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#28282b",
+    "evidence": "auto-place: osm-only (woonfunctie, shop=clothes); fascia colour measured on the strip 2022-12-15 span 2420-2579"
+   }
   }
  ],
  "roof": {

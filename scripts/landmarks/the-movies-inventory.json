@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "the-movies",
+ "pand": "0363100012172951",
+ "brief": "scripts/landmarks/the-movies-brief.md",
+ "signature": [
+  "sign",
+  "gable",
+  "stubs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 4,
+   "centre": [
+    4.8847205,
+    52.383987
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00289",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "sign",
+     "kind": "other",
+     "where": "161: red letters THE MOVIES on iron rails over a white programme board and canopy",
+     "approxSizeM": [
+      3.7,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00584",
+     "how": "poly, slab"
+    },
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "157: brown brick neck gable with a round head, white bands and a hoist beam",
+     "approxSizeM": [
+      4,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00584",
+     "how": "gableFace, drawHoistBeam"
+    },
+    {
+     "id": "stubs",
+     "kind": "other",
+     "where": "163: brown brick, two iron balconies, a parapet with four brick stubs",
+     "approxSizeM": [
+      5.55,
+      11.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00584",
+     "how": "ironRail, slab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-222",
+   "bearing": 222,
+   "lengthM": 3.9,
+   "centre": [
+    4.8845525,
+    52.3838715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

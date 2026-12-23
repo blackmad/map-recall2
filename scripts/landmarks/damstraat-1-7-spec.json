@@ -1,0 +1,34 @@
+{
+ "id": "damstraat-1-7",
+ "name": "Damstraat 1-7",
+ "heightMetres": 18.2,
+ "galleryView": {
+  "yawDeg": 211,
+  "pitchDeg": 10
+ },
+ "bagYear": 1880,
+ "surveyedSource": "BAG pand 0363100012179141 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012179141 Damstraat 1; 0363100012167912 Damstraat 3; 0363100012167921 Damstraat 5; 0363100012180386 Damstraat 7 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#8d9190",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#e8e9e3",
+  "sandstone": "#e2e1d6",
+  "red": "#b2353c",
+  "blue": "#74858e",
+  "gold": "#7a2529"
+ },
+ "attribution": {
+  "title": "Damstraat 1-7",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

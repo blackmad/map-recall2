@@ -1,0 +1,46 @@
+{
+  "id": "huis-marseille",
+  "countedBy": "counted on the rectified front panoramas TMX7316010203-001543_pano_0000_001691 (2020) and TMX7316010203-002865_pano_0013_000102 (2022), taken from across the canal",
+  "facades": [
+    {
+      "name": "Keizersgracht 399, brown brick",
+      "bearing": 273.2,
+      "photo": "TMX7316010203-002865_pano_0013_000102 rectified onto the front",
+      "rows": [
+        2,
+        3,
+        3,
+        3,
+        3
+      ],
+      "columns": 3,
+      "symmetric": false,
+      "gables": 1,
+      "alongM": [
+        0,
+        5.7
+      ],
+      "mixedRows": [
+        {
+          "row": 6,
+          "rowSizes": "mixed",
+          "evidence": "TMX7316010203-002865_pano_0013_000102: the middle attic window is half as tall again as the two beside it",
+          "openings": [
+            {
+              "kind": "low attic window",
+              "w": 1.22
+            },
+            {
+              "kind": "tall attic window under the hoist",
+              "w": 1.22
+            },
+            {
+              "kind": "low attic window",
+              "w": 1.22
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

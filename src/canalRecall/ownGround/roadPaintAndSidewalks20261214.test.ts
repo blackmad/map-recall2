@@ -227,3 +227,18 @@ test('cbb6c708 Leidseplein pinned on published extract: no pinched bike-lane mou
   }
   assert.equal(pinched, 0, `expected 0 pinched bike-lane mouths in cell -2_-1 (was 110), got ${pinched}`);
 });
+
+test('a grey fietspad gets no red strip, and a mouth is red only between two red stretches (David 2026-12-22, Slibveldenweg)', () => {
+  const west: Vec2[] = [[0, -1.5], [40, -1.5], [40, 1.5], [0, 1.5]], east: Vec2[] = [[48, -1.5], [88, -1.5], [88, 1.5], [48, 1.5]], road: Vec2[] = [[40, -6], [48, -6], [48, 6], [40, 6]];
+  const redFrom = (w: 'cycle' | 'asphalt', e: 'cycle' | 'asphalt'): [number, number] | null => {
+    const index = new RoadIndex([{ version: 1, key: '0_0', surfaces: [{ k: w, c: 'cycle', h: 0, r: [encodeLine(west)] }, { k: e, c: 'cycle', h: 0, r: [encodeLine(east)] }, { k: 'asphalt', c: 'carriage', h: 0, r: [encodeLine(road)] }], kerbs: [], coverWays: [] } as never]);
+    const [way] = prepareWays([{ id: 1, tags: { highway: 'cycleway' }, g: [[0, 0], [88, 0]] } as never], p => p as Vec2), m = emptyMesh();
+    laneStrips(m, [way], index, () => 0);
+    const xs = m.indices.map(i => m.positions[i * 3]);
+    return xs.length ? [Math.min(...xs), Math.max(...xs)] : null;
+  };
+  assert.ok(redFrom('cycle', 'cycle')![1] > 80, 'red all the way');
+  assert.equal(redFrom('asphalt', 'asphalt'), null);
+  assert.ok(redFrom('cycle', 'asphalt')![1] <= 40.5, 'stops at the road');
+  assert.ok(redFrom('asphalt', 'cycle')![0] >= 47.5);
+});

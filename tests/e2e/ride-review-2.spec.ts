@@ -129,7 +129,7 @@ const finishTap = (page: Page, id: string) => page.evaluate(want => (window as a
 async function pauseCard(page: Page, ride: string) {
   await page.keyboard.press('KeyP');
   await page.waitForTimeout(700);
-  fact(ride, 'pause', { state: await page.evaluate(() => (window as any).canalRecallGame.state), buttons: await page.evaluate(() => ((window as any).canalRecallGame._pauseButtonBounds || []).map((b: any) => ({ id: b.id, w: Math.round(b.w), h: Math.round(b.h) }))) });
+  fact(ride, 'pause', { state: await page.evaluate(() => (window as any).canalRecallGame.state), buttons: await page.evaluate(() => [...document.querySelectorAll('[data-pause-action]')].map(b => ({ id: (b as HTMLElement).dataset.pauseAction, w: Math.round(b.getBoundingClientRect().width), h: Math.round(b.getBoundingClientRect().height) }))) });
   await snap(page, ride, 'pause-card', true);
   await page.keyboard.press('KeyP');
   await page.waitForTimeout(500);

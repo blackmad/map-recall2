@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-13-19",
+ "pand": "0363100012167796",
+ "brief": "scripts/landmarks/haarlemmerdijk-13-19-brief.md",
+ "signature": [
+  "h13-bay",
+  "h13-loft"
+ ],
+ "walls": [
+  {
+   "tag": "w01-43",
+   "bearing": 43,
+   "lengthM": 17.2,
+   "centre": [
+    4.8886435,
+    52.381786
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00674",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h13-bay",
+     "kind": "other",
+     "where": "13-15: wide white bay window over two floors with a balcony on top",
+     "approxSizeM": [
+      5,
+      5.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0000_000046",
+     "how": "cantedBayOn, ironRail"
+    },
+    {
+     "id": "h13-loft",
+     "kind": "other",
+     "where": "13-15: wooden loft with six lights under a flat pediment",
+     "approxSizeM": [
+      6,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0000_000046",
+     "how": "gableFace"
+    }
+   ]
+  },
+  {
+   "tag": "w02-225",
+   "bearing": 225,
+   "lengthM": 11.3,
+   "centre": [
+    4.888385,
+    52.3816525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

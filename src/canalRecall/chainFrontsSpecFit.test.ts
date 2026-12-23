@@ -5,14 +5,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { CHAIN_SIBLING_M, chainFrontOnceEnabled, chainTemplateRow, legacyChainFate, rowIsChain } from './chainFrontOnce.js';
+import { CHAIN_SIBLING_M, chainFrontOnceEnabled, chainUnitsBeside, chainTemplateRow, legacyChainFate, rowIsChain } from './chainFrontOnce.js';
 import { fitSpec, nameMatches, slugName, specBeside, specFitEnabled, SPEC_TALL_OVER_M, type FrontSpecStamp, type UnitRow } from './storefrontSpecFit.js';
 import { STOREFRONT_SPECS } from './storefrontSpecs.js';
 import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
 import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
 import { compileStorefront } from './storefronts.js';
 import { RETAIL_TEMPLATES } from './retailTemplates.js';
-import { RETAIL_CHAINS } from './retailChains.js';
+import { RETAIL_CHAINS, unitChainKey } from './retailChains.js';
 import { decorateShopfront, setShopTemplates, setShopfronts, type ShopTemplateExtract, type ShopfrontExtract } from './shopfronts.js';
 
 const EX = 'public/data/extracts/amsterdam';
@@ -146,7 +146,7 @@ test('a single shop point outside an uncut span gets the rest of the wall', () =
 });
 
 test('chain units (batch 2, note 1fcd668d): the HEMA beside the AH row on Haarlemmerplein 10 is stamped and drawn on its own', async () => {
-  const { chainUnitsEnabled, chainUnitsBeside } = await import('./chainFrontOnce.js');
+  const { chainUnitsEnabled } = await import('./chainFrontOnce.js');
   const { CHAIN_TEMPLATES } = await import('./retailTemplates.js');
   assert.equal(chainUnitsEnabled(null, null), true);
   assert.equal(chainUnitsEnabled('?chainUnits=0', null), false);
@@ -187,6 +187,17 @@ test('hotels draw their own house front (batch 2, note fb253929, SWEETS)', async
   assert.equal(sweets.length, 5);
 });
 
+test('a hotel with no shop beside it is marked quiet, not a painted shop (fb253929 SWEETS, d4c6f05d)', () => {
+  setShopTemplates(templates); setShopfronts({ version: 1, source: 'test', kinds: ['groundShop'], buildings: {} } as never);
+  const at = (pand: string) => (decorateShopfront({ type: 'Feature', geometry: null, properties: { id: `NL.IMBAG.Pand.${pand}` } } as never) as { properties: Record<string, unknown> }).properties;
+  try {
+    for (const pand of ['0363100012196113', '0363100012171242']) { assert.equal(at(pand).shopQuiet, true, pand); assert.equal(at(pand).shopKind, undefined, pand); }
+    assert.equal(at('0363100012173841').shopKind, 'groundShop', 'Wiechmann shares its floor with the Amstelstroom');
+    g.__canalRecallHotelPlain = false;
+    assert.equal(at('0363100012196113').shopKind, 'groundShop', '?hotelPlain=0');
+  } finally { delete g.__canalRecallHotelPlain; setShopfronts(null); setShopTemplates(null); }
+});
+
 test('corner meet (batch 2, notes 82f80a53 STACH, df2059f4 Tea Stories): flag and which end is the corner', async () => {
   const { cornerMeetEnabled, cornerEnd, CHAMFER_FRONT_MIN_M } = await import('./cornerMeet.js');
   assert.equal(cornerMeetEnabled(null, null), true);
@@ -195,4 +206,18 @@ test('corner meet (batch 2, notes 82f80a53 STACH, df2059f4 Tea Stories): flag an
   assert.equal(cornerEnd(0, 0, 1, 0, 15, 14.8, 1.5), 'end');
   // Tea Stories' chamfer (pand 0363100012176654, 1.5 m between its 3.6 m and 4.8 m faces) carries a front piece.
   assert.ok(1.5 >= CHAMFER_FRONT_MIN_M);
+});
+
+test("a unit's chain: its '@<key>', or the chain of its own template with exactly its name", () => {
+  assert.equal(unitChainKey(RETAIL_CHAINS.mediamarkt.template, '@mediamarkt'), 'mediamarkt');
+  assert.equal(unitChainKey(RETAIL_CHAINS.lidl.template, 'Lidl'), 'lidl');
+  assert.equal(unitChainKey('cafe', 'LIDL'), null, 'a namesake of another trade is not the chain');
+  assert.equal(unitChainKey('supermarket', 'LIDL BAR'), null);
+  assert.equal(unitChainKey('supermarket', '@nochain'), null);
+  assert.equal(unitChainKey('supermarket', undefined), null);
+});
+
+test('the pand\'s own chain unit is told from another chain under the same template', () => {
+  const units = [{ template: 'electronics', word: 'B', chain: { word: 'B' } }, { template: 'electronics', word: 'A', chain: { word: 'A' } }];
+  assert.equal(chainUnitsBeside(units, { template: 'electronics', chain: { word: 'A' } }, [], true).own, units[1]);
 });

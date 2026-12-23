@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-153-156",
+ "pand": "0363100012182753",
+ "brief": "scripts/landmarks/prins-hendrikkade-153-156-brief.md",
+ "signature": [
+  "corner",
+  "gable",
+  "front"
+ ],
+ "walls": [
+  {
+   "tag": "w01-42",
+   "bearing": 42,
+   "lengthM": 4.2,
+   "centre": [
+    4.907133,
+    52.3729315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_00267",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "corner",
+     "kind": "other",
+     "where": "155 and 156: the corner house of the Kalkmarkt goes on, one cream dentil cornice, wide cream window frames, a round dormer and a chimney",
+     "approxSizeM": [
+      4.5,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08",
+     "how": "cornerCrown, wideFrame, cornerDormer"
+    },
+    {
+     "id": "gable",
+     "kind": "other",
+     "where": "154: narrow brick gable with a round top",
+     "approxSizeM": [
+      11.1,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08",
+     "how": "gableFace"
+    },
+    {
+     "id": "front",
+     "kind": "other",
+     "where": "155: cream wooden front with two doors",
+     "approxSizeM": [
+      6.8,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08",
+     "how": "slab, at"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

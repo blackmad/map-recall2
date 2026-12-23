@@ -3,6 +3,8 @@
  *
  *   node --import tsx scripts/industrial/office-fronts.ts --readings=readings.txt --sheets=artifacts/industrial-fronts/office-
  *
+ * Sheds and workshops: `--sheets=artifacts/industrial-fronts/` and `shed-0/003` for the sheet.
+ *
  * One line per sheet: `<shard>/<sheet>` and a code per cell in reading order (officeFronts.ts has the codes), `-` for a
  * cell that shows no wall. The sheet's .txt gives the building in each cell. A new reading replaces an older one.
  */

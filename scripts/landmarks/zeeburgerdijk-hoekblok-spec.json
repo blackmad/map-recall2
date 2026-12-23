@@ -1,0 +1,36 @@
+{
+ "id": "zeeburgerdijk-hoekblok",
+ "name": "Zeeburgerdijk 420-524",
+ "heightMetres": 17.3,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 12
+ },
+ "bagYear": 2016,
+ "surveyedSource": "BAG pand 0363100012243265 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "Zeeburgerdijk 420-524; pand 0363100012243265 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#875f53",
+  "greyBrick": "#6c5751",
+  "frame": "#ebe5d2",
+  "ochre": "#b98236",
+  "bronze": "#4b3a37",
+  "dark": "#2e2d2e",
+  "concrete": "#6e7277",
+  "stone": "#cfc8b8",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk 420-524",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  180,
+  270
+ ]
+}

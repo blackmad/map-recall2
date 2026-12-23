@@ -2,7 +2,7 @@
  * A street photo beside the model for each blank wall of blank-walls.ts, from the same spot and in the same direction,
  * so "is it really blank?" is one look. Photos: Gemeente Amsterdam panoramas (CC BY 4.0).
  *
- *   NODE_USE_ENV_PROXY=1 node --import tsx scripts/landmarks/blank-wall-photos.ts --list=<blank-walls --out json> --dir=<out> [--ids=a,b] [--from=0 --count=24] [--per=1]
+ *   NODE_USE_ENV_PROXY=1 node --import tsx scripts/landmarks/blank-wall-photos.ts --list=<blank-walls --out json> --dir=<out> [--ids=a,b] [--from=0 --count=24] [--per=1] [--staged]
  *
  * Writes <dir>/<model>-<n>.jpg (photo left, model right, the patch outlined in both) and <dir>/index.json.
  */
@@ -52,7 +52,11 @@ async function pair(p: SeenPatch, n: number, dir: string) {
   const full = Math.round(2 * H * HORIZON), f = W / 2 / Math.tan(FOV * Math.PI / 360), vfov = 2 * Math.atan(full / 2 / f) * 180 / Math.PI;
   const r = place.deg * Math.PI / 180, k = place.scale, o = place.origin, sx = k * (place.mirror ? -1 : 1);
   const at = (x: number, y: number, z: number): number[] => [Math.cos(r) * x - Math.sin(r) * z, y, Math.sin(r) * x + Math.cos(r) * z];
-  const [img] = await rasteriseModels([{file, rotationY: -r, scale: [sx, k, k], position: at(-o[0] * sx, -o[1] * k, -o[2] * k)}],
+  // The game shows a block's kit-retail variant where it has one (its corner shops are only in that file).
+  // `--staged`: a block just compiled and not installed yet (staging/block-face/<face>/chunk.glb).
+  const staged = process.argv.includes('--staged') ? path.join(ROOT, 'staging/block-face', p.id.replace(/^chunk-face-/, ''), 'chunk.glb') : '';
+  const drawn = staged && fs.existsSync(staged) ? staged : fs.existsSync(file.replace(/\.glb$/, '.kr.glb')) ? file.replace(/\.glb$/, '.kr.glb') : file;
+  const [img] = await rasteriseModels([{file: drawn, rotationY: -r, scale: [sx, k, k], position: at(-o[0] * sx, -o[1] * k, -o[2] * k)}],
     [{eye: [ex, EYE, ez], target: [ex + Math.sin(h), EYE, ez - Math.cos(h)], fov: vfov, width: W, height: full, near: 0.3, far: 3000}] as never, {look: 'recipe', windowGrid: true, supersample: 1});
   const model = await sharp(Buffer.from(img.rgba.buffer, img.rgba.byteOffset, img.rgba.byteLength), {raw: {width: W, height: full, channels: 4}}).extract({left: 0, top: 0, width: W, height: H}).removeAlpha().png().toBuffer();
   // The patch, projected with the same camera.

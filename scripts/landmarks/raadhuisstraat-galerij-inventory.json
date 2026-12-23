@@ -131,7 +131,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_03-46-32_01474",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c01-balcony-rail",
@@ -143,7 +143,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-16_03-46-32_01474",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c01-shopfront",
@@ -219,7 +219,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000563",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c02-balcony-rail",
@@ -231,7 +231,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002795_pano_0000_000563",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c02-shopfront",
@@ -267,7 +267,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000563",
-     "how": "three round arches (dark recess) in red rings rising from a stone balustrade on four stone columns, cornice swept along the curve; narrower on the 4.5 m house"
+     "how": "three or four round arches (dark recess) in red rings on stone columns over a stone balustrade, brick parapet to 18.9 m with stone lozenges and coping"
     },
     {
      "id": "c02-brick-bay",
@@ -279,7 +279,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000563",
-     "how": "brickBay(): brick bay on a stone corbel with three framed windows"
+     "how": "stoneBay(): shallow stone bay on consoles, three or four lights with small lights over them"
     },
     {
      "id": "c02-beast",
@@ -319,7 +319,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002862_pano_0001_000137",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c03-balcony-rail",
@@ -331,7 +331,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002862_pano_0001_000137",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c03-shopfront",
@@ -419,7 +419,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002538_pano_0000_001800",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c04-balcony-rail",
@@ -431,7 +431,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002538_pano_0000_001800",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c04-shopfront",
@@ -531,7 +531,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000559",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c05-balcony-rail",
@@ -543,7 +543,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002795_pano_0000_000559",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c05-shopfront",
@@ -579,7 +579,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000559",
-     "how": "three round arches (dark recess) in red rings rising from a stone balustrade on four stone columns, cornice swept along the curve; narrower on the 4.5 m house"
+     "how": "three or four round arches (dark recess) in red rings on stone columns over a stone balustrade, brick parapet to 18.9 m with stone lozenges and coping"
     },
     {
      "id": "c05-brick-bay",
@@ -591,7 +591,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000559",
-     "how": "brickBay(): brick bay on a stone corbel with three framed windows"
+     "how": "stoneBay(): shallow stone bay on consoles, three or four lights with small lights over them"
     },
     {
      "id": "c05-beast",
@@ -631,7 +631,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-16_03-46-32_01467",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c06-balcony-rail",
@@ -643,7 +643,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-16_03-46-32_01467",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c06-shopfront",
@@ -743,7 +743,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001178_pano_0001_000679",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c07-balcony-rail",
@@ -755,7 +755,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-001178_pano_0001_000679",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c07-shopfront",
@@ -843,7 +843,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002045_pano_0001_003055",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c08-balcony-rail",
@@ -855,7 +855,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002045_pano_0001_003055",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c08-shopfront",
@@ -891,7 +891,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002045_pano_0001_003055",
-     "how": "three round arches (dark recess) in red rings rising from a stone balustrade on four stone columns, cornice swept along the curve; narrower on the 4.5 m house"
+     "how": "three or four round arches (dark recess) in red rings on stone columns over a stone balustrade, brick parapet to 18.9 m with stone lozenges and coping"
     },
     {
      "id": "c08-brick-bay",
@@ -903,7 +903,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002045_pano_0001_003055",
-     "how": "brickBay(): brick bay on a stone corbel with three framed windows"
+     "how": "stoneBay(): shallow stone bay on consoles, three or four lights with small lights over them"
     },
     {
      "id": "c08-beast",
@@ -1019,7 +1019,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000553",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c10-balcony-rail",
@@ -1031,7 +1031,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002795_pano_0000_000553",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c10-shopfront",
@@ -1067,7 +1067,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000553",
-     "how": "three round arches (dark recess) in red rings rising from a stone balustrade on four stone columns, cornice swept along the curve; narrower on the 4.5 m house"
+     "how": "three or four round arches (dark recess) in red rings on stone columns over a stone balustrade, brick parapet to 18.9 m with stone lozenges and coping"
     },
     {
      "id": "c10-brick-bay",
@@ -1079,7 +1079,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000553",
-     "how": "brickBay(): brick bay on a stone corbel with three framed windows"
+     "how": "stoneBay(): shallow stone bay on consoles, three or four lights with small lights over them"
     },
     {
      "id": "c10-beast",
@@ -1119,7 +1119,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000552",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c11-balcony-rail",
@@ -1131,7 +1131,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002795_pano_0000_000552",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c11-shopfront",
@@ -1219,7 +1219,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002862_pano_0001_000148",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c12-balcony-rail",
@@ -1231,7 +1231,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002862_pano_0001_000148",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c12-shopfront",
@@ -1331,7 +1331,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002862_pano_0001_000149",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c13-balcony-rail",
@@ -1343,7 +1343,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002862_pano_0001_000149",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c13-shopfront",
@@ -1379,7 +1379,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002862_pano_0001_000149",
-     "how": "three round arches (dark recess) in red rings rising from a stone balustrade on four stone columns, cornice swept along the curve; narrower on the 4.5 m house"
+     "how": "three or four round arches (dark recess) in red rings on stone columns over a stone balustrade, brick parapet to 18.9 m with stone lozenges and coping"
     },
     {
      "id": "c13-brick-bay",
@@ -1391,7 +1391,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002862_pano_0001_000149",
-     "how": "brickBay(): brick bay on a stone corbel with three framed windows"
+     "how": "stoneBay(): shallow stone bay on consoles, three or four lights with small lights over them"
     },
     {
      "id": "c13-beast",
@@ -1431,7 +1431,7 @@
      ],
      "plan": "modelled",
      "seenIn": "b_20241216_0911_Track30_Sphere_00032",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c14-balcony-rail",
@@ -1443,7 +1443,7 @@
      ],
      "plan": "simplified",
      "seenIn": "b_20241216_0911_Track30_Sphere_00032",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c14-shopfront",
@@ -1543,7 +1543,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001540_pano_0000_000889",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c15-balcony-rail",
@@ -1555,7 +1555,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-001540_pano_0000_000889",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c15-shopfront",
@@ -1643,7 +1643,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001540_pano_0000_000890",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c16-balcony-rail",
@@ -1655,7 +1655,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-001540_pano_0000_000890",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c16-shopfront",
@@ -1691,7 +1691,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001540_pano_0000_000890",
-     "how": "three round arches (dark recess) in red rings rising from a stone balustrade on four stone columns, cornice swept along the curve; narrower on the 4.5 m house"
+     "how": "three or four round arches (dark recess) in red rings on stone columns over a stone balustrade, brick parapet to 18.9 m with stone lozenges and coping"
     },
     {
      "id": "c16-brick-bay",
@@ -1703,7 +1703,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001540_pano_0000_000890",
-     "how": "brickBay(): brick bay on a stone corbel with three framed windows"
+     "how": "stoneBay(): shallow stone bay on consoles, three or four lights with small lights over them"
     },
     {
      "id": "c16-beast",
@@ -1743,7 +1743,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000436",
-     "how": "gallery(): stone pier on every party wall (plinth, deep core, two engaged shafts, cube capital), segmental iron arch with wrought-iron spandrel, glass lean-to roof and frieze swept along the curve"
+     "how": "gallery(): slim pier of four stone shafts on every party wall (foot, cube capital, stone rib over the canopy to a post at the railing), thin segmental iron arch with uprights, steep canopy with standing seams, gutter beam and rail swept along the curve"
     },
     {
      "id": "c17-balcony-rail",
@@ -1755,7 +1755,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002795_pano_0000_000436",
-     "how": "top and bottom rails swept along the curve with balusters every 0.45 m; the Jugendstil scrollwork is not drawn"
+     "how": "top and bottom rails swept along the curve with balusters every 0.55 m; the Jugendstil scrollwork is not drawn"
     },
     {
      "id": "c17-shopfront",
@@ -1830,7 +1830,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002795_pano_0000_000436",
-     "how": "canopyGlass sheet swept along the curve from under the deck edge (7.2 m) to the street line (6.2 m, AHN4)"
+     "how": "canopyGlass sheet swept along the curve from under the deck edge (7.27 m) steeply down to the street line (5.2 m, measured on recording_2025-06-16_03-46-32_01469)"
     }
    ]
   },

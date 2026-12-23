@@ -92,8 +92,8 @@ test('shop props (lane shop-bikes): on a narrower pavement the side-on row sprea
     const t = outsideProps(SHOP_PROPS.bike, runs, seed, 2);
     // Bikes counted by their tyres.
     const per = PROP_COST.omafiets, bikes = Math.round(t.filter(q => q.hex === '#141414').length / TYRE_TRIS('shop'));
-    // 3.6 m run: (3.6 - 2.06) / 0.65 + 1 = 3 bikes; 3.4 m: 3; 6 in all, within the cap of 8.
-    assert.equal(bikes, 6, seed);
+    // 3.6 m run: (3.6 - 2.06) / 1.3 + 1 = 2 bikes; 3.4 m: 2; 4 in all, the cap (note 596f6b58 "too many bikes").
+    assert.equal(bikes, 4, seed);
     const frames = new Set(t.map(q => q.hex).filter(h => (BIKE_HEXES as readonly string[]).includes(h)));
     assert.ok(frames.size >= 2, `${seed}: ${[...frames]}`);
     // Bikes reach both ends of each run (spread, not clumped), and stay out of the gap.
@@ -104,9 +104,9 @@ test('shop props (lane shop-bikes): on a narrower pavement the side-on row sprea
     assert.ok(t.every(q => q.p.every(p => p[0] < 4.05 || p[0] > 5.15)));
     assert.ok(t.length <= 6 * per + 4 * PROP_COST.bikeRack && t.some(q => q.hex === '#8d9396'), `${seed}: ${t.length} tris and hoops`);
   }
-  // The cap: a 20 m frontage draws 8 bikes, shared over its runs, still reaching every run's ends.
+  // The cap: a 20 m frontage draws 4 bikes, shared over its runs, still reaching every run's ends.
   const long = outsideProps(SHOP_PROPS.bike, [[0, 9], [10, 20]], 'pand-9', 2);
-  assert.equal(Math.round(long.filter(q => q.hex === '#141414').length / TYRE_TRIS('shop')), 8);
+  assert.equal(Math.round(long.filter(q => q.hex === '#141414').length / TYRE_TRIS('shop')), 4);
 });
 
 test('shop props: placement is deterministic, stays in its runs and slots, and varies per bay', () => {

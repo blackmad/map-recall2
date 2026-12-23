@@ -1,0 +1,36 @@
+{
+ "id": "prinsengracht-533-551",
+ "name": "Prinsengracht 533-551",
+ "heightMetres": 19,
+ "galleryView": {
+  "yawDeg": -60,
+  "pitchDeg": 10
+ },
+ "bagYear": 1760,
+ "surveyedSource": "BAG pand 0363100012168874 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "panden 0363100012168874 Prinsengracht 551; 0363100012168875 Prinsengracht 549; 0363100012173546 Prinsengracht 547; 0363100012173549 Prinsengracht 545; 0363100012174945 Prinsengracht 543; 0363100012174946 Prinsengracht 537; 0363100012174954 Prinsengracht 535; 0363100012174940 Prinsengracht 533; 0363100012173562 Runstraat 33",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#665650",
+  "pink": "#87675a",
+  "bronze": "#3b3d43",
+  "green": "#4c5c38",
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Prinsengracht 533-551",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  180,
+  95
+ ]
+}

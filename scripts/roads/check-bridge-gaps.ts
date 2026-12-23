@@ -4,7 +4,8 @@
 //
 //   npx tsx scripts/roads/check-bridge-gaps.ts [--only=id,id] [--shard=i/n]
 //
-// --shard=i/n runs every n-th regression from the i-th (check:canal runs the shards side by side, 2026-11-29).
+// --shard=i/n runs every n-th cell's regressions from the i-th (check:canal runs the shards side by side, 2026-11-29).
+// By cell, because a built cell is the cost and three of the regressions share one.
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { join } from 'node:path';
@@ -37,12 +38,15 @@ const cached = (store: GroundStore) => {
 const on = new GroundStore(read, { roads: true }), dryOn = new GroundStore(read, { roads: true, dryWayDecks: true }), off = new GroundStore(read, { roads: true, coveredTops: false, bridgeGaps: false, pleinRails: false, bankClimb: false, deckSideFine: false, wetNearDecks: false, coveredTopTone: false, railCentre: false });
 await on.init(); await dryOn.init(); await off.init();
 const cellOn = cached(on), cellDry = cached(dryOn), cellOff = cached(off);
+const cellOf = (at: readonly [number, number]) => { const [x, y] = toLocal(at[0], at[1]); return on.cellAt(x, y); };
+const cells = [...new Set(BRIDGE_GAPS.map(reg => cellOf(reg.at)))];
 let failed = 0;
 const check = (ok: boolean, msg: string) => { console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); if (!ok) failed++; };
-for (const [index, reg] of BRIDGE_GAPS.entries()) {
+for (const reg of BRIDGE_GAPS) {
   if (only && !only.includes(reg.id)) continue;
-  if (shard && index % shard[1] !== shard[0]) continue;
-  const [x, y] = toLocal(reg.at[0], reg.at[1]), key = on.cellAt(x, y), ids = new Set([reg.way]);
+  const key = cellOf(reg.at);
+  if (shard && cells.indexOf(key) % shard[1] !== shard[0]) continue;
+  const ids = new Set([reg.way]);
   const [a] = reg.dry ? await probeCell(dryOn, key, cellDry, ids) : await probeCell(on, key, cellOn, ids), [b] = await probeCell(off, key, cellOff, ids);
   if (!a || !b) { check(false, `${reg.id}: way ${reg.way} not found as a bridge way in cell ${key}`); continue; }
   check(a.bandGapM2 <= reg.maxGapM2, `${reg.id}${reg.dry ? ' [dryWayDecks on]' : ''} (${reg.label}): ${a.bandGapM2} m² of carriageway off the road, centreline ${a.centreGapM} m (≤ ${reg.maxGapM2} m²; shows ${JSON.stringify(a.shows)})`);

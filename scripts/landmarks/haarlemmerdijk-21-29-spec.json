@@ -1,0 +1,40 @@
+{
+ "id": "haarlemmerdijk-21-29",
+ "name": "Haarlemmerdijk 21-29",
+ "heightMetres": 14,
+ "galleryView": {
+  "yawDeg": 43,
+  "pitchDeg": 10
+ },
+ "bagYear": 1725,
+ "surveyedSource": "BAG pand 0363100012177504 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012177504 Haarlemmerdijk 21; 0363100012177501 Haarlemmerdijk 23; 0363100012177502 Haarlemmerdijk 25; 0363100012177503 Haarlemmerdijk 27; 0363100012167795 Haarlemmerdijk 29 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#80594e",
+  "bronze": "#6c5447",
+  "blue": "#4a494c",
+  "pink": "#7a4a25",
+  "green": "#a5a390",
+  "ochre": "#4a4238",
+  "greyBrick": "#33506f"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 21-29",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  313,
+  133
+ ]
+}

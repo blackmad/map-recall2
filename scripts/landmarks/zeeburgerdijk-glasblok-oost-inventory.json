@@ -1,0 +1,233 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-glasblok-oost",
+ "pand": "0363100012129788",
+ "brief": "scripts/landmarks/zeeburgerdijk-glasblok-oost-brief.md",
+ "signature": [
+  "slab-edges",
+  "oval-panels",
+  "head-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-181",
+   "bearing": 181,
+   "lengthM": 60.6,
+   "centre": [
+    4.9469,
+    52.366318
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00931",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "slab-edges",
+     "kind": "other",
+     "where": "pale concrete slab edge at every storey",
+     "approxSizeM": [
+      60,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00931",
+     "how": "plate(): closed slabs standing out from the walls"
+    },
+    {
+     "id": "oval-panels",
+     "kind": "window-shape",
+     "where": "yellow-green panels with three oval lights between the panes",
+     "approxSizeM": [
+      1.3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00931",
+     "how": "oval fields of the strip"
+    },
+    {
+     "id": "head-balconies",
+     "kind": "balcony-ironwork",
+     "where": "balconies with glass sheets round the eight-storey head",
+     "approxSizeM": [
+      20,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00931",
+     "how": "balustrade()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-1",
+   "bearing": 1,
+   "lengthM": 40.4,
+   "centre": [
+    4.9470475,
+    52.3664675
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000040",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "strip-w02-1",
+     "kind": "other",
+     "where": "strips of panes and panels between slab edges",
+     "approxSizeM": [
+      40.4,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000040",
+     "how": "the side's strip in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w03-1",
+   "bearing": 1,
+   "lengthM": 21.9,
+   "centre": [
+    4.94659,
+    52.3665245
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000043",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "strip-w03-1",
+     "kind": "other",
+     "where": "strips of panes and panels between slab edges",
+     "approxSizeM": [
+      21.9,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000043",
+     "how": "the side's strip in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w04-90",
+   "bearing": 90,
+   "lengthM": 16.7,
+   "centre": [
+    4.9473445,
+    52.366392
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-32-36_00219",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "strip-w04-90",
+     "kind": "other",
+     "where": "strips of panes and panels between slab edges",
+     "approxSizeM": [
+      16.7,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-32-36_00219",
+     "how": "the side's strip in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w05-271",
+   "bearing": 271,
+   "lengthM": 13.8,
+   "centre": [
+    4.9464285,
+    52.366463
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-53-26_00252",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "strip-w05-271",
+     "kind": "other",
+     "where": "strips of panes and panels between slab edges",
+     "approxSizeM": [
+      13.8,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00252",
+     "how": "the side's strip in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w06-270",
+   "bearing": 270,
+   "lengthM": 9.1,
+   "centre": [
+    4.946455,
+    52.36636
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-53-26_00254",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "strip-w06-270",
+     "kind": "other",
+     "where": "strips of panes and panels between slab edges",
+     "approxSizeM": [
+      9.1,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00254",
+     "how": "the side's strip in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w07-90",
+   "bearing": 90,
+   "lengthM": 6.2,
+   "centre": [
+    4.946751,
+    52.366496
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000039",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "strip-w07-90",
+     "kind": "other",
+     "where": "strips of panes and panels between slab edges",
+     "approxSizeM": [
+      6.2,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000039",
+     "how": "the side's strip in the builder"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

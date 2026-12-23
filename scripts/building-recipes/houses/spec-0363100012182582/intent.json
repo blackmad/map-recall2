@@ -33,17 +33,14 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#ece9e2",
-    "fascia": false,
-    "displayWindows": 2,
-    "stallriser": "low"
-   },
    "storeys": 3,
    "street": "Kloveniersburgwal",
    "tallGround": true,
    "windowSurround": "none",
-   "windows": "sash"
+   "windows": "sash",
+   "retailSlot": {
+    "paint": "#ece9e2"
+   }
   }
  ],
  "roof": {

@@ -3,11 +3,13 @@
  "tiles": {
   "8414/5384": {
    "emptyColumns": 58,
-   "bareRoofs": 41
+   "stepWalls": 59,
+   "bareRoofs": 9
   },
   "8413/5384": {
    "emptyColumns": 23,
-   "bareRoofs": 70
+   "stepWalls": 10,
+   "bareRoofs": 10
   }
  }
 }
