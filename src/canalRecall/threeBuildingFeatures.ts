@@ -77,6 +77,8 @@ import { levelWallHex } from './look/paletteLevel.js';
 import { heldBrickWall } from './houseSpec/wallColour.js';
 import { periodWallList } from './look/brickLift.js';
 import { hashSeed } from './wallBays.js';
+import { isRoofSlab, ROOF_SLAB_HEX } from './roofSlab.js';
+import { readHallLook } from './industrial/hallLook.js';
 import { industrialKitEnabled, industrialMeshSpec, industrialWallHex } from './industrial/industrialKit.js';
 import { applyGlazing, glazingOf } from './glassParts.js';
 import { applyHouthavensCommercial, houthavensCommercialEnabled, shouldUseHouthavensCommercial } from './houthavensCommercial.js';
@@ -643,6 +645,14 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
     if (industrial === 'tank') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; }
     building.industrial = industrialMeshSpec(id, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone);
+    // A hall a street photo was read for: its own wall colour and bands, and no guessed doors.
+    const seen = industrial === 'shed' ? readHallLook(p.hallLook) : null;
+    if (seen) { building.wallHex = seen.wall; building.industrial.look = seen; }
+  }
+  if (!building.bare && isRoofSlab(p, minHeightM, heightM)) {
+    building.bare = true; building.plainWalls = false; building.wallHex = ROOF_SLAB_HEX; building.plainLayer = roofBase + 3;
+    building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
+    building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
   }
   // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).

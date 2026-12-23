@@ -15,6 +15,7 @@
  * 20261110.md): picked per building by hash from the kind's palette. `?industrialKit=0|1` (passed to the chunk
  * worker) decides; without the `industrial` stamp nothing here runs, so every other building is byte-identical.
  */
+import { bandHeights, type HallLook } from './hallLook.js';
 import type { IndustrialKind } from './industrialClass.js';
 
 /** The kinds the kit draws ('office' keeps the grammar; 'works' is a shed with an office front). */
@@ -76,6 +77,8 @@ export interface IndustrialMeshSpec {
   ribbon?: boolean;
   /** A 'works' hall: an office block with ribbon windows at one end of the street front. */
   officeFront?: boolean;
+  /** The bands a street photo shows; they take the place of the guessed doors, ribbon, plinth and coping. */
+  look?: HallLook;
   /** The trim colours in the building's look (INDUSTRIAL_TRIM through the look's tone). */
   trim: Record<keyof typeof INDUSTRIAL_TRIM, string>;
 }
@@ -154,6 +157,20 @@ export function industrialTris(i: KitTriInput): KitTri[] {
       const n: V3 = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
       const l = Math.hypot(...n) || 1, nn: V3 = [n[0] / l, n[1] / l, n[2] / l];
       out.push(nn[2] >= 0 ? { p: [A, B, apex], hex: roof, n: nn } : { p: [A, apex, B], hex: roof, n: [-nn[0], -nn[1], -nn[2]] });
+    }
+    return out;
+  }
+  if (i.spec.look) {
+    for (const e of exposed) {
+      if (e.len < 0.5) continue;
+      for (const b of i.spec.look.bands) {
+        const z = bandHeights(b, i.base, i.top), off = b.proud ?? 0.05;
+        if (!z) continue;
+        panel(e, 0, e.len, z[0], z[1], off, b.hex, out);
+        if (!b.posts) continue;
+        const n = Math.round(e.len / b.posts.every), w = b.posts.width / 2;
+        for (let k = 1; k < n; k++) panel(e, e.len * k / n - w, e.len * k / n + w, z[0], z[1], off + 0.04, b.posts.hex, out);
+      }
     }
     return out;
   }

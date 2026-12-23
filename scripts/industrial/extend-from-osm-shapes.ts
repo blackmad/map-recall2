@@ -2,6 +2,7 @@
 // kind (src/canalRecall/industrial/osmShapeRegister.ts), from scripts/data/osm-shape-register.json. Offline; rows already
 // in the table stay, and running it twice gives the same file. After --publish: a world compile.
 //   node --import tsx scripts/industrial/extend-from-osm-shapes.ts [--publish]
+import type { HallLook } from '../../src/canalRecall/industrial/hallLook.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -27,7 +28,10 @@ for (const [shape, all] of [...pieces].sort(([a], [b]) => (a < b ? -1 : 1))) {
   if (kind) for (const p of all) if (!table.ids[p.id]) { ids[p.id] = kind; counts[kind] = (counts[kind] ?? 0) + 1; }
 }
 const note = ' + scripts/industrial/extend-from-osm-shapes.ts: BAG WFS pand by place';
-const next: IndustrialTable = { version: 1, source: table.source.includes(note) ? table.source : table.source + note, ids, years };
+// Halls a street photo was read for (scripts/data/hall-looks.json) draw as halls, whatever the register calls them.
+const looks = (JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/data/hall-looks.json'), 'utf8')) as { looks: Record<string, HallLook> }).looks;
+for (const id of Object.keys(looks)) ids[id] = 'shed';
+const next: IndustrialTable = { version: 1, source: table.source.includes(note) ? table.source : table.source + note, ids, years, looks };
 const out = process.argv.includes('--publish') ? path.join(EXTRACT, INDUSTRIAL_FILE) : path.join(ROOT, 'artifacts/industrial/staging', INDUSTRIAL_FILE);
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, JSON.stringify(next));
