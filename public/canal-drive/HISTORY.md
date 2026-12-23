@@ -316,7 +316,9 @@ The same day's photographed windows (`<id>-wall-windows.json`) and the Nieuwe Ke
   audit already did: far from a model's origin one skewed sliver could move a facade's plane (Klapmutsenveem 30, five bay windows).
 
 By hand: the Nieuwe Kerk's Gravenstraat hall has a front wall with its arches cut out, the Eggertstraat shops have brick piers; Concertgebouw's glazed
-wing has 2.9 m windows so each bay keeps a pier; one Harmoniehof sill clears the plinth. Beest Boulders' doors stay as they were.
+wing has 2.9 m windows so each bay keeps a pier; one Harmoniehof sill clears the plinth. The Doormanstraat block (2026-12-23) gets the window column
+beside its right-hand stair and two ground-floor windows from the photos: its old proud windows had hidden a 4.8 m strip of plain wall from
+`check:blank-walls` (301 m2 seen, 238 now, 259 allowed). Beest Boulders' doors stay as they were.
 ## Cobbles, slabs and mixed paving (2026-12-22)
 
 - **What the register says.** `typePlus` says "stone" and `typePlus2` which, but the name says little about the look: "Natuursteenkei" was cobbles on 44 of 50

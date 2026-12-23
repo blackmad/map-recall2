@@ -231203,23 +231203,23 @@
         "depthMetres": 64.13174438476562,
         "depthCoverage": 1.0147427908981903
       },
-      "triangles": 18361,
-      "bytes": 216356,
+      "triangles": 18596,
+      "bytes": 219328,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "04062a8966d3e098",
+        "sourceHash": "ade4ae8b77b024ba",
         "buildVersion": 2,
-        "bytes": 97072,
-        "triangles": 6088,
-        "lod1SourceHash": "9b5ffdefc9160f52"
+        "bytes": 97972,
+        "triangles": 6152,
+        "lod1SourceHash": "5cd7d310922c082b"
       },
       "lod2": {
-        "sourceHash": "04062a8966d3e098",
+        "sourceHash": "ade4ae8b77b024ba",
         "buildVersion": 6,
         "bytes": 13716,
         "triangles": 599,
-        "cap": 600,
-        "lod1SourceHash": "9b5ffdefc9160f52"
+        "lod1SourceHash": "5cd7d310922c082b",
+        "cap": 600
       }
     },
     "vorkink-burenstraat-oost": {
