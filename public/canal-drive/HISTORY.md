@@ -569,6 +569,7 @@ panels at Brederodestraat 32-60 (a round-3 harm of `runDesign=houses`) are gone:
   7 to 14 cm under the road that meets it (`sinkCoveredTop` `chords`: not on a deck over dry land). Found by `check:viaducts`.
 - **Limits of five viaducts recorded again** (`check-viaducts.edges.json`): what rose there is `thin`, triangles under 50 cm wide inside a flat road, which every
   rounded kerb corner adds; pokes and cracks fell. At the Ringweg-Noord five long road pieces were filed one cell away, where the check did not look.
+- A sixth limit, `auto-rail-1466-658`, went from 69 to 88.4 m² for the same reason (thin 50 to 79; poke, z-fight, crack and float together 18 to 10). David allowed all six once, on a card (2026-12-23).
 - **Where `check:bridge-ramps` stops:** another change took away the one-cell mode of `GroundStore.prepareCell` it leaned on, so it also judged the decks built from OSM bridge ways
   (1,839 bridges for 1,122). It now asks for the measured bridges by option (`wayDecks: false, tunnels: false`): 51 steep ones, BRU1250 is off the list.
 
