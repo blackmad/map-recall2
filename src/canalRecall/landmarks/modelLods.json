@@ -693,9 +693,9 @@
   "lod2": {
    "sourceHash": "cae6b0ff0ef010ff",
    "buildVersion": 6,
-   "bytes": 15236,
-   "triangles": 459,
-   "cap": 460
+   "bytes": 13852,
+   "triangles": 397,
+   "cap": 400
   }
  },
  "stedelijk-museum": {
@@ -814,9 +814,9 @@
   "lod2": {
    "sourceHash": "d09a25cdf70196f9",
    "buildVersion": 6,
-   "bytes": 11372,
-   "triangles": 276,
-   "cap": 280
+   "bytes": 10520,
+   "triangles": 224,
+   "cap": 230
   }
  },
  "delamar": {
@@ -1606,9 +1606,9 @@
   "lod2": {
    "sourceHash": "54d528da6cf12a34",
    "buildVersion": 6,
-   "bytes": 9552,
-   "triangles": 299,
-   "cap": 300
+   "bytes": 9040,
+   "triangles": 259,
+   "cap": 260
   }
  },
  "amsterdam-tulip-museum": {
@@ -3269,9 +3269,9 @@
   "lod2": {
    "sourceHash": "53c12bbf1f77835f",
    "buildVersion": 6,
-   "bytes": 13860,
-   "triangles": 450,
-   "cap": 450
+   "bytes": 11824,
+   "triangles": 380,
+   "cap": 380
   }
  },
  "koningskerk": {
@@ -7574,8 +7574,9 @@
   "lod2": {
    "sourceHash": "2aa3811615415d1a",
    "buildVersion": 6,
-   "bytes": 12384,
-   "triangles": 330
+   "bytes": 11080,
+   "triangles": 270,
+   "cap": 270
   }
  },
  "koningsplein-1": {
