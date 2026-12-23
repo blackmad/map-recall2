@@ -2,11 +2,12 @@ import * as T from 'three';
 import polygonClipping from 'polygon-clipping';
 import type {BuildingTools} from './cultural-builders';
 import {frame} from './church-kit';
-import {archBand, archSlab, ledgeStrip, poly, put, segBand, setSink, slab, letters, type Frame} from './nearbar-kit';
+import {archBand, archSlab, ledgeStrip, poly, put, segBand, setSink, slab as closedBox, letters, type Frame} from './nearbar-kit';
 import {roofPrism} from './roof-prism-kit';
 import {sweepProfile, type ProfilePoint} from '../../src/canalRecall/landmarks/curvedFront';
 import {CUT_CORNER, front} from './raadhuisstraat-galerij-curve';
 import {declareRetailBay, RETAIL_BAY_DEPTH_M} from './hand-block-kit';
+import {Front, outline, round, type Hole} from './masonry-front-kit';
 import source from './raadhuisstraat-galerij-footprints.json' with {type: 'json'};
 
 /**
@@ -26,7 +27,7 @@ import source from './raadhuisstraat-galerij-footprints.json' with {type: 'json'
  *
  * Everything below is read from the rectified Gemeente Amsterdam panorama strip (CC BY 4.0,
  * scripts/landmarks/raadhuisstraat-galerij-strip.ts: one crop per BAG chord, 30 px/m) and AHN4 DSM sections across the
- * gallery (PDOK, CC0): the gallery deck at 7.6 m reaches 1.6 m out, the glass roof falls to 6.2 m at 3.5 m out and the
+ * gallery (PDOK, CC0): the gallery deck at 7.6 m reaches 1.6 m out, the canopy falls steeply to its street edge 3.5 m out and the
  * pavement starts 3.6 m from the BAG line. House types per chord (c00 at the tower .. c18 at the Herengracht):
  *   c00 corner 55 (tower) | c01 serre (53) | c02 L | c03 B | c04 G | c05 L | c06 G | c07 B | c08 L | c09 centre gate (37)
  *   c10 L | c11 B | c12 G | c13 L | c14 G | c15 B | c16 L (23) | c17 serre, c18 gable + cut corner (21)
@@ -48,14 +49,18 @@ const BASE = -0.5;           // walls start below the datum: the pavement falls 
 const SHOP_TOP = 4.3;        // shopfront head
 const ENT = [4.75, 6.5];     // entresol windows inside the gallery
 const DECK = 7.6, DECK_OUT = 1.65;   // gallery deck (balcony floor) and its reach (AHN 7.5 m at 0.5-1.5 m out)
-const ROOF_LOW = 6.2, GAL_OUT = 3.55;  // glass roof's outer edge (AHN) and the gallery's street line
+// The canopy falls about 48 degrees: its street edge is 5.2 m up, measured on panorama recording_2025-06-16_03-46-32_01469 (17 m away); the
+// AHN cell that gave 6.2 m there averages the slope.
+const ROOF_LOW = 5.2, GAL_OUT = 3.55;  // the canopy's outer edge and the gallery's street line
+const GATE_TOP = 7.6;        // the centre gate's balcony floor, level with the deck (strip c09, corrected for its 3.5 m stand-off)
+const PARAPET = 18.85, LOW_PARAPET = 17.0; // brick tops of the loggia houses and of the others (strip c02..c16)
 const PIER_OUT = 3.25;       // pier centre line
 const F1 = [8.35, 10.85];    // first-floor French windows (round heads)
 const F2 = [11.65, 14.15];   // second-floor T-windows
 const BELT = 15.0;           // stone band under the attic storey
 const TOP = 17.45;           // flat roof (3DBAG 17.2-17.7) and the loggia/serre attic line
 const MANS = {o0: -0.35, y0: 15.2, o1: -3.0}; // slate mansard behind the attic elements
-const SEG = 1.5;             // sweep station spacing (sagitta under 5 mm on the ~60 m radius)
+const SEG = 2.2;             // sweep station spacing (sagitta about 1 cm on the ~60 m radius)
 
 const F = front();
 /** The builder's shared triangle sink (set by buildRaadhuisstraatGalerij). */
@@ -101,6 +106,15 @@ const GAL_BAYS: GalBay[] = (() => {
 })();
 /** Frame on the curve at s, `o` out from the BAG line (church-kit convention: tangent = viewer's right). */
 const fr = (s: number, o = 0): Frame => { const a = F.at(s); return frame([a.p[0] + a.n[0] * o, a.p[1] + a.n[1] * o], a.n); };
+
+/** `slab` without the back face when it stands on a wall (nothing sees it there). */
+function slab(b: BuildingTools, f: Frame, t: number, y: number, w: number, h: number, d: number, colour: C, out = 0) {
+  const add = b.add.bind(b), lean: BuildingTools = out !== 0 ? b : {...b, add: ((g: T.BufferGeometry, ...rest: unknown[]) => {
+    const idx = g.getIndex(); if (idx) g.setIndex(Array.from(idx.array).slice(0, 30)); // BoxGeometry's face order ends with -z, the back
+    (add as (...a: unknown[]) => void)(g, ...rest);
+  }) as BuildingTools['add']};
+  closedBox(lean, f, t, y, w, h, d, colour, out);
+}
 
 class Mesh {
   tris = new Map<C, number[]>();
@@ -332,6 +346,19 @@ function bayVoid(m: Mesh, g: GalBay) {
   declareRetailBay({front: 'raadhuisstraat', s: [s0, s1], a: B.p, b: A.p, n: N, y0, y1, depthM: d, askedDepthM: d, wallCol: 'bronze'});
 }
 
+/** An upright iron bar facing the street. */
+function bar(m: Mesh, s: number, w: number, o: number, y0: number, y1: number, c: C = 'green') {
+  const a = F.at(s - w / 2), e = F.at(s + w / 2), P = (q: typeof a, y: number) => [q.p[0] + q.n[0] * o, y, q.p[1] + q.n[1] * o];
+  m.quad(c, P(a, y0), P(e, y0), P(e, y1), P(a, y1), [a.n[0], 0, a.n[1]]);
+}
+/** A stone fin across the front at s, `w` thick, from its outline in (o, y). */
+function rib(m: Mesh, s: number, w: number, pts: XZ[]) {
+  const a = F.at(s), P = ([o, y]: XZ, x: number) => [a.p[0] + a.n[0] * o + a.t[0] * x, y, a.p[1] + a.n[1] * o + a.t[1] * x];
+  const v = pts.map(p => new T.Vector2(...p)), ccw = T.ShapeUtils.area(v) > 0;
+  for (const [i, j, k] of T.ShapeUtils.triangulateShape(v, [])) for (const x of [-w / 2, w / 2]) m.tri('stone', P(pts[i], x), P(pts[j], x), P(pts[k], x), [a.t[0] * x, 0, a.t[1] * x]);
+  pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], no = (q[1] - p[1]) * (ccw ? 1 : -1), ny = -(q[0] - p[0]) * (ccw ? 1 : -1); m.quad('stone', P(p, -w / 2), P(p, w / 2), P(q, w / 2), P(q, -w / 2), [a.n[0] * no, ny, a.n[1] * no]); });
+}
+
 // ---- gallery ------------------------------------------------------------------------------------------------------------
 function gallery(b: BuildingTools, m: Mesh) {
   const centre = [CH[9], CH[10]];
@@ -339,44 +366,51 @@ function gallery(b: BuildingTools, m: Mesh) {
   const runs: [number, number][] = [[GAL0 + 0.3, centre[0]], [centre[1], GAL1 - 0.3]];
   for (const [s0, s1] of runs) {
     // deck: masonry vault top with a stone edge; the balcony floor of the houses above
-    sweep(m, 'stone', s0, s1, [[0, DECK - 0.35], [DECK_OUT, DECK - 0.35], [DECK_OUT, DECK], [0, DECK]]);
-    // glass lean-to roof from under the deck edge to the street line
-    sweep(m, 'canopyGlass', s0, s1, [[DECK_OUT - 0.05, DECK - 0.38], [GAL_OUT, ROOF_LOW], [GAL_OUT, ROOF_LOW - 0.06], [DECK_OUT - 0.05, DECK - 0.44]]);
-    // iron frieze along the street line under the roof edge, and the gutter
-    sweep(m, 'green', s0, s1, [[GAL_OUT - 0.12, ROOF_LOW - 0.5], [GAL_OUT, ROOF_LOW - 0.5], [GAL_OUT, ROOF_LOW + 0.04], [GAL_OUT - 0.12, ROOF_LOW + 0.04]]);
-    // balcony railing on the deck: top and bottom rails, balusters every 0.45 m
-    sweep(m, 'green', s0, s1, [[DECK_OUT - 0.12, DECK + 0.98], [DECK_OUT - 0.04, DECK + 0.98], [DECK_OUT - 0.04, DECK + 1.06], [DECK_OUT - 0.12, DECK + 1.06]]);
-    sweep(m, 'green', s0, s1, [[DECK_OUT - 0.12, DECK + 0.06], [DECK_OUT - 0.04, DECK + 0.06], [DECK_OUT - 0.04, DECK + 0.16], [DECK_OUT - 0.12, DECK + 0.16]]);
-    for (let s = s0 + 0.25; s < s1 - 0.2; s += 0.45) {
+    sweep(m, 'stone', s0, s1, [[0, DECK - 0.35], [DECK_OUT, DECK - 0.35], [DECK_OUT, DECK], [0, DECK]], {step: 3.2});
+    // steep canopy of pale metal and glass panels from under the deck edge to the street line, with a standing seam every 0.85 m
+    const top: XZ = [DECK_OUT - 0.05, DECK - 0.33], low: XZ = [GAL_OUT, ROOF_LOW];
+    sweep(m, 'canopyGlass', s0, s1, [[top[0] - 0.04, top[1] - 0.05], [low[0] - 0.04, low[1] - 0.05], low, top], {step: 3.2});
+    const n = Math.round((s1 - s0) / 0.85), d = Math.hypot(low[0] - top[0], top[1] - low[1]), up: XZ = [(top[1] - low[1]) / d * 0.055, (low[0] - top[0]) / d * 0.055];
+    for (let i = 1; i < n; i++) {
+      const s = s0 + (s1 - s0) * i / n, a = F.at(s - 0.03), c = F.at(s + 0.03), P = (q: typeof a, [o, y]: XZ) => [q.p[0] + q.n[0] * (o + up[0]), y + up[1], q.p[1] + q.n[1] * (o + up[0])];
+      m.quad('concrete', P(a, low), P(c, low), P(c, top), P(a, top), [a.n[0], 1, a.n[1]]);
+    }
+    // iron gutter beam under the canopy edge, the rail below it and the hangers between them
+    sweep(m, 'green', s0, s1, [[GAL_OUT - 0.14, ROOF_LOW - 0.26], [GAL_OUT + 0.03, ROOF_LOW - 0.26], [GAL_OUT + 0.03, ROOF_LOW + 0.02], [GAL_OUT - 0.14, ROOF_LOW + 0.02]], {step: 3.2});
+    sweep(m, 'green', s0, s1, [[GAL_OUT - 0.1, ROOF_LOW - 0.56], [GAL_OUT - 0.02, ROOF_LOW - 0.56], [GAL_OUT - 0.02, ROOF_LOW - 0.48], [GAL_OUT - 0.1, ROOF_LOW - 0.48]], {step: 3.2});
+    for (let s = s0 + 0.3; s < s1 - 0.2; s += 0.6) bar(m, s, 0.05, GAL_OUT - 0.06, ROOF_LOW - 0.48, ROOF_LOW - 0.26);
+    // balcony railing on the deck: top and bottom rails, balusters every 0.55 m
+    sweep(m, 'green', s0, s1, [[DECK_OUT - 0.12, DECK + 0.98], [DECK_OUT - 0.04, DECK + 0.98], [DECK_OUT - 0.04, DECK + 1.06], [DECK_OUT - 0.12, DECK + 1.06]], {step: 3.2});
+    sweep(m, 'green', s0, s1, [[DECK_OUT - 0.12, DECK + 0.06], [DECK_OUT - 0.04, DECK + 0.06], [DECK_OUT - 0.04, DECK + 0.16], [DECK_OUT - 0.12, DECK + 0.16]], {step: 3.2});
+    for (let s = s0 + 0.25; s < s1 - 0.2; s += 0.55) {
       const a = F.at(s - 0.02), c = F.at(s + 0.02), o = DECK_OUT - 0.08;
       m.quad('green', [a.p[0] + a.n[0] * o, DECK + 0.16, a.p[1] + a.n[1] * o], [c.p[0] + c.n[0] * o, DECK + 0.16, c.p[1] + c.n[1] * o], [c.p[0] + c.n[0] * o, DECK + 0.98, c.p[1] + c.n[1] * o], [a.p[0] + a.n[0] * o, DECK + 0.98, a.p[1] + a.n[1] * o], [a.n[0], 0, a.n[1]]);
     }
     // ceiling under the glass: the underside is the roof sheet itself; the vault soffit under the deck
   }
-  // piers: stone clustered piers on plinths with cube capitals; transverse brick arches back to the front; iron arches between
+  // piers: slim clusters of four stone shafts on a square foot, a cube capital, and over it a stone rib that climbs the canopy and ends as
+  // a capped post beside the balcony railing; a brick beam ties each pier to its party wall
   for (const s of PIERS) {
     if (s === GAL0 || s === GAL1) continue; // the end walls stand on the end piers' lines
-    const f = fr(s, PIER_OUT - 0.3);
-    // clustered pier: a core 0.8 m deep (the photos show it deeper than wide) with two engaged shafts on the street face
-    slab(b, f, 0, BASE, 0.75, 0.9 - BASE, 1.1, 'stone', -0.5);
-    slab(b, f, 0, 0.4, 0.5, 5.1, 0.97, 'stone', -0.42);
-    for (const sd of [-1, 1]) slab(b, f, sd * 0.29, 0.4, 0.12, 5.1, 0.3, 'stone', 0.15);
-    slab(b, f, 0, 5.5, 0.74, 0.5, 1.08, 'stone', -0.37);
-    // transverse arch (schoorboog): brick with stone blocks from the capital back to the front wall
-    slab(b, fr(s, 0), 0, 5.6, 0.36, 0.55, PIER_OUT - 0.2, 'brick', -0.02);
+    if (Math.abs(s - CH[9]) < 0.01 || Math.abs(s - CH[10]) < 0.01) continue; // the gate's own masonry
+    const f = fr(s, PIER_OUT);
+    slab(b, f, 0, BASE, 0.74, 0.5 - BASE, 0.74, 'stone', -0.37);
+    for (const x of [-1, 1]) for (const z of [-1, 1]) put(b, f, new T.CylinderGeometry(0.135, 0.135, 3.06, 6, 1, true).translate(x * 0.135, 1.53, z * 0.135), 0, 0.5, 0, 'stone');
+    slab(b, f, 0, 3.52, 0.6, 0.16, 0.6, 'stone', -0.3); slab(b, f, 0, 3.68, 0.7, 0.26, 0.7, 'stone', -0.35);
+    slab(b, f, 0, 3.94, 0.4, 1.5, 0.42, 'stone', -0.21);
+    rib(m, s, 0.34, [[3.62, 4.92], [3.72, 5.3], [3.5, 5.72], [2.2, 7.18], [1.98, 7.6], [1.98, 8.72], [1.56, 8.72], [1.56, 7.2], [3.1, 5.4], [3.1, 4.92]]);
+    slab(b, fr(s, 1.5), 0, 8.72, 0.46, 0.16, 0.56, 'stone');
+    slab(b, fr(s, 0), 0, 4.15, 0.26, 0.6, PIER_OUT - 0.15, 'brick', -0.02);
   }
   for (let i = 0; i + 1 < PIERS.length; i++) {
     const s0 = PIERS[i], s1 = PIERS[i + 1];
     if (s0 >= CH[9] - 0.01 && s1 <= CH[10] + 0.01) continue; // the stone gate
     // the end bays stop 0.35 m short of the end walls (0.6 m thick on the end-pier line)
     const a0 = s0 === GAL0 ? s0 + 0.35 : s0, a1 = s1 === GAL1 ? s1 - 0.35 : s1;
-    const sm = (a0 + a1) / 2, W = a1 - a0 - 0.75;
-    const f = fr(sm, GAL_OUT - 0.1);
-    segBand(b, f, 0, 4.7, W, 0.85, 0.14, 0.06, 'green');
-    // wrought-iron spandrels between the arch and the frieze
-    const R = (W * W / 4 + 0.85 * 0.85) / (2 * 0.85), arc: [number, number][] = [];
-    for (let i = 0; i <= 12; i++) { const x = -W / 2 + W * i / 12; arc.push([x, 0.85 - R + Math.sqrt(R * R - x * x)]); }
-    poly(b, f, 0, 4.7, [...arc, [W / 2, 1.0], [-W / 2, 1.0]], 0.03, 'green', 0.02);
+    // light iron arch from capital to capital, touching the rail at its crown, with uprights in its spandrels
+    const sm = (a0 + a1) / 2, W = a1 - a0 - 0.44, rise = 0.82, y0 = 3.74, R = (W * W / 4 + rise * rise) / (2 * rise);
+    segBand(b, fr(sm, GAL_OUT - 0.1), 0, y0, W, rise, 0.11, 0.08, 'green');
+    for (const u of [-0.78, -0.5, 0.5, 0.78]) { const x = u * W / 2; bar(m, sm + x, 0.05, GAL_OUT - 0.06, y0 + rise - R + Math.sqrt(R * R - x * x) + 0.05, ROOF_LOW - 0.54); }
   }
   // shopfronts under the gallery, entresol windows over them
   for (let k = 1; k < 18; k++) {
@@ -417,22 +451,35 @@ function gallery(b: BuildingTools, m: Mesh) {
 // ---- the centre gate (nr 37, chord c09) --------------------------------------------------------------------------------
 function centreGate(b: BuildingTools, m: Mesh) {
   const s0 = CH[9], s1 = CH[10], sm = (s0 + s1) / 2, W = s1 - s0, RIS = 1.0;
-  // stone gate block over the pavement: arched opening front and back, an openwork loggia on it, balcony on top
-  const fg = fr(sm, GAL_OUT);
+  // stone gate block over the pavement: a flattened arch on two columns, five openings in a row over it, a balcony on top (strip c09)
+  const fg = fr(sm, GAL_OUT), HW = 2.27, SPRING = 3.72, RISE = 1.1, R = (HW * HW + RISE * RISE) / (2 * RISE);
   const sh = new T.Shape();
-  sh.moveTo(-W / 2, BASE); sh.lineTo(W / 2, BASE); sh.lineTo(W / 2, 8.75); sh.lineTo(-W / 2, 8.75); sh.lineTo(-W / 2, BASE);
-  const hole = new T.Path(); hole.moveTo(-2.4, BASE); hole.lineTo(-2.4, 4.3); hole.absarc(0, 4.3, 2.4, Math.PI, 0, true); hole.lineTo(2.4, BASE); hole.lineTo(-2.4, BASE);
+  sh.moveTo(-W / 2, BASE); sh.lineTo(W / 2, BASE); sh.lineTo(W / 2, GATE_TOP); sh.lineTo(-W / 2, GATE_TOP); sh.lineTo(-W / 2, BASE);
+  const hole = new T.Path(); hole.moveTo(-HW, BASE); hole.lineTo(-HW, SPRING);
+  for (let i = 1; i <= 12; i++) { const x = -HW + 2 * HW * i / 12; hole.lineTo(x, SPRING + RISE - R + Math.sqrt(R * R - x * x)); }
+  hole.lineTo(HW, BASE); hole.lineTo(-HW, BASE);
   sh.holes.push(hole);
-  put(b, fg, new T.ExtrudeGeometry(sh, {depth: 0.7, bevelEnabled: false, curveSegments: 10}).translate(0, 0, -0.7), 0, 0, 0, 'stone');
-  archBand(b, fg, 0, 1.0, 5.4, 6.1, 0.45, 0.08, 'stone', 0, 10);
-  // loggia: dark openings between small columns over the arch
-  for (let i = -2; i <= 2; i++) { slab(b, fg, i * 0.95, 6.65, 0.62, 1.3, 0.04, 'dark'); }
-  for (let i = -2.5; i <= 2.5; i += 1) slab(b, fg, i * 0.95, 6.6, 0.16, 1.45, 0.12, 'stone');
+  for (let i = -2; i <= 2; i++) { const x = i * 1.02, p = new T.Path(); p.moveTo(x - 0.34, 5.45); p.lineTo(x - 0.34, 6.42); p.lineTo(x + 0.34, 6.42); p.lineTo(x + 0.34, 5.45); p.lineTo(x - 0.34, 5.45); sh.holes.push(p); }
+  put(b, fg, new T.ExtrudeGeometry(sh, {depth: 0.7, bevelEnabled: false}).translate(0, 0, -0.7), 0, 0, 0, 'stone');
+  for (let i = -2; i <= 2; i++) {
+    put(b, fg, new T.PlaneGeometry(0.68, 0.97), i * 1.02, 5.935, -0.45, 'dark');
+    ledgeStrip(b, fg, i * 1.02, 6.42, 0.86, 0.16, 0.12, 'stone'); // the little hood over each opening
+  }
+  segBand(b, fg, 0, SPRING + 0.46, 2 * HW + 0.3, RISE, 0.46, 0.1, 'stone');
+  ledgeStrip(b, fg, 0, SPRING + RISE - 0.05, 0.62, 0.62, 0.2, 'stone');
+  for (const sd of [-1, 1]) {
+    const x = sd * (HW + 0.1);
+    slab(b, fg, x, BASE, 0.7, 0.55 - BASE, 0.4, 'stone', -0.05);
+    put(b, fg, new T.CylinderGeometry(0.24, 0.24, 2.9, 10, 1, true).translate(0, 1.45, 0), x, 0.55, 0.08, 'stone');
+    slab(b, fg, x, 3.42, 0.66, 0.34, 0.4, 'stone', -0.05);
+    // the buttress at each end of the gate, stepped in twice on its way up
+    slab(b, fg, sd * (W / 2 - 0.42), BASE, 0.8, 3.6 - BASE, 0.3, 'stone'); slab(b, fg, sd * (W / 2 - 0.36), 3.6, 0.66, 3.5, 0.16, 'stone');
+  }
   // side walls of the gate block back to the front, and its roof (the balcony floor)
   for (const sd of [-1, 1]) {
     const sx = sm + sd * (W / 2 - 0.2), a = F.at(sx), n: XZ = [a.t[0] * sd, a.t[1] * sd];
     const f = frame([a.p[0] + a.n[0] * (GAL_OUT - 0.35) / 2, a.p[1] + a.n[1] * (GAL_OUT - 0.35) / 2], n);
-    slab(b, f, 0, BASE, GAL_OUT - 0.35, 8.75 - BASE, 0.4, 'stone', -0.4);
+    slab(b, f, 0, BASE, GAL_OUT - 0.35, GATE_TOP - BASE, 0.4, 'stone', -0.4);
   }
   // the shopfront under the gate, in the house wall behind the arch (strip c09: glazed front with a dark frame)
   // (an open retail bay, GAL_BAYS: the dark surround stays, 0.3 m each side and over the head, and the step under it; drawn
@@ -442,70 +489,85 @@ function centreGate(b: BuildingTools, m: Mesh) {
   trim(m, 'green', g.s1, g.s1 + 0.3, g.y0, SHOP_TOP, 0.15);
   trim(m, 'green', g.s0, g.s1, g.y1, SHOP_TOP, 0.15);
   trim(m, 'green', g.s0 - 0.3, g.s1 + 0.3, BASE, g.y0, 0.15);
-  sweep(m, 'stone', s0 + 0.05, s1 - 0.05, [[0, 8.45], [GAL_OUT + 0.05, 8.45], [GAL_OUT + 0.05, 8.8], [0, 8.8]]);
-  // balcony balustrade on the gate
-  sweep(m, 'stone', s0 + 0.3, s1 - 0.3, [[GAL_OUT - 0.25, 9.75], [GAL_OUT + 0.02, 9.75], [GAL_OUT + 0.02, 9.95], [GAL_OUT - 0.25, 9.95]]);
-  for (let s = s0 + 0.5; s < s1 - 0.35; s += 0.42) ledgeStrip(b, fr(s, GAL_OUT - 0.2), 0, 8.8, 0.13, 0.95, 0.16, 'stone');
-  // the risalit: stone-dressed front 1 m proud from the balcony up to the gable, with its own saddle roof (3DBAG 23.2)
-  const top = (s: number) => { const t = Math.abs(s - sm) / (W / 2); return t > 0.92 ? 19.6 : 19.6 + (23.2 - 19.6) * Math.min(1, (0.92 - t) / 0.92); };
-  ribbon(m, 'brick', s0 + 0.05, s1 - 0.05, RIS, 8.8, top, [sm]);
-  for (const sd of [-1, 1]) {
-    const sx = sd < 0 ? s0 + 0.05 : s1 - 0.05, a = F.at(sx), n: XZ = [a.t[0] * sd, a.t[1] * sd];
-    const f = frame([a.p[0] + a.n[0] * RIS / 2, a.p[1] + a.n[1] * RIS / 2], n);
-    slab(b, f, 0, 8.8, RIS, 19.6 - 8.8, 0.02, 'brick', -0.02);
+  sweep(m, 'stone', s0 + 0.05, s1 - 0.05, [[0, GATE_TOP - 0.3], [GAL_OUT + 0.22, GATE_TOP - 0.3], [GAL_OUT + 0.22, GATE_TOP + 0.05], [0, GATE_TOP + 0.05]]);
+  for (let i = 0; i < 13; i++) ledgeStrip(b, fr(s0 + (i + 0.5) * W / 13, GAL_OUT), 0, GATE_TOP - 0.48, 0.24, 0.18, 0.14, 'stone');
+  // balcony parapet: stone posts and rail with iron between them
+  sweep(m, 'stone', s0 + 0.1, s1 - 0.1, [[GAL_OUT - 0.2, 8.45], [GAL_OUT + 0.12, 8.45], [GAL_OUT + 0.12, 8.65], [GAL_OUT - 0.2, 8.65]]);
+  for (let i = 0; i <= 5; i++) slab(b, fr(s0 + 0.35 + (W - 0.7) * i / 5, GAL_OUT - 0.18), 0, GATE_TOP + 0.05, i % 5 ? 0.24 : 0.5, 0.8, 0.26, 'stone');
+  for (let s = s0 + 0.75; s < s1 - 0.6; s += 0.36) bar(m, s, 0.05, GAL_OUT - 0.05, GATE_TOP + 0.05, 8.45);
+  // the front above, 1 m proud: brick with stone corners, everything cut in, under its own gable and saddle roof (3DBAG 23.2)
+  const A = F.at(s1 - 0.05), E = F.at(s0 + 0.05), at = (q: typeof A): XZ => [q.p[0] + q.n[0] * RIS, q.p[1] + q.n[1] * RIS];
+  const G = new Front(b, at(A), at(E)), L = G.len, c = L / 2, EAVE = 20.1, APEX = 22.9, IN = 0.9;
+  const doors = [-2.05, 0, 2.05].map(t => round(c + t, 1.35, GATE_TOP + 0.1, 10.95));
+  const wins: Hole[] = [-1.95, 0, 1.95].map(t => ({t: c + t, w: t ? 1.06 : 1.25, y0: 12.15, y1: t ? 14.0 : 14.4}));
+  const arcade = [-2.5, -1.95, -1.4, -0.55, 0, 0.55, 1.4, 1.95, 2.5].map(t => round(c + t, 0.32, 16.0, 16.5)), slits = [-0.55, 0, 0.55].map(t => round(c + t, 0.3, 21.2, 21.8));
+  const niche: Hole = {t: c, w: 4.8, y0: 16.95, y1: 19.7, rise: 2.4}, cut = [...doors, ...wins, ...arcade, ...slits];
+  G.face([[0, GATE_TOP], [L, GATE_TOP], [L, EAVE], [L - IN, EAVE], [c + 0.35, APEX], [c - 0.35, APEX], [IN, EAVE], [0, EAVE]], [...cut, niche].map(h => outline(h)), 0, 'brick');
+  for (const h of cut) G.rim(outline(h), -0.24, 0, 'brick', true);
+  for (const h of [...arcade, ...slits]) G.blind(h, 'dark', 0.24);
+  for (const h of doors) { G.glaze(h, {frame: 'frame', lights: 2, transoms: [10.15], bar: 0.08}); G.surround(h, 'stone', 0.3, 0.07); }
+  for (const h of wins) { G.glaze(h, {frame: 'frame', lights: 2, transoms: [h.y1 - 0.6], bar: 0.08}); G.surround(h, 'stone', 0.2, 0.08); }
+  G.band(c - 2.75, c + 2.75, 11.9, 12.1, 0.18, 'stone'); G.hood({t: c, w: 5.2, y0: 14, y1: 15.25, rise: 0.75}, 'red', 0.28, 0.1);
+  G.band(c - 2.8, c + 2.8, 15.78, 15.95, 0.12, 'stone'); G.band(c - 2.5, c + 2.5, 16.72, 16.93, 0.16, 'stone'); G.box(c - 0.3, c + 0.3, 15.4, 16.0, 0, 0.16, 'stone');
+  // the great arched loggia: a real recess with three round windows at its back
+  G.rim(outline(niche), -0.95, 0, 'brick', true); G.surround(niche, 'stone', 0.4, 0.13);
+  const lights = [round(c, 1.25, 17.1, 18.45), round(c - 1.3, 0.62, 17.1, 17.95), round(c + 1.3, 0.62, 17.1, 17.95)];
+  G.wall(outline(niche), lights, 'red', -0.95, 0.12); for (const h of lights) G.glaze(h, {frame: 'frame', lights: h.w > 1 ? 2 : 1, depth: 0.12, bar: 0.07}, -0.95);
+  // toothed stone corners and the gable's coping
+  for (const sd of [0, 1]) {
+    const x = (t: number) => (sd ? L - t : t), box = (t0: number, t1: number, y0: number, y1: number) => G.box(Math.min(x(t0), x(t1)), Math.max(x(t0), x(t1)), y0, y1, 0, 0.07, 'stone');
+    box(0, 0.38, 8.7, EAVE); for (let y = 8.9; y < EAVE - 0.4; y += 1.02) box(0.38, 0.72, y, y + 0.5);
+    const ring: XZ[] = [[-0.15, EAVE + 0.2], [-0.15, EAVE - 0.05], [IN + 0.1, EAVE - 0.05], [c - 0.33, APEX - 0.12], [c, APEX - 0.12], [c, APEX + 0.15], [c - 0.45, APEX + 0.15], [IN - 0.05, EAVE + 0.2]];
+    G.slab(sd ? ring.map(([t, y]) => [L - t, y] as XZ).reverse() : ring, -0.3, 0.16, 'stone');
   }
-  // risalit roof: saddle from the gable back into the main roof
-  {
-    const a = F.at(sm), ap = [a.p[0] + a.n[0] * RIS, a.p[1] + a.n[1] * RIS];
-    const L = F.at(s0 + 0.05), R = F.at(s1 - 0.05);
-    const lp = [L.p[0] + L.n[0] * RIS, L.p[1] + L.n[1] * RIS], rp = [R.p[0] + R.n[0] * RIS, R.p[1] + R.n[1] * RIS];
-    const back = -4.5, bk = (p: number[], n: number[]) => [p[0] + n[0] * (back - RIS), p[1] + n[1] * (back - RIS)];
-    const ab = bk(ap, a.n), lb = bk(lp, L.n), rb = bk(rp, R.n);
-    m.quad('slate', [lp[0], 19.6, lp[1]], [ap[0], 23.2, ap[1]], [ab[0], 23.2, ab[1]], [lb[0], 19.6, lb[1]], [0, 1, 0]);
-    m.quad('slate', [rp[0], 19.6, rp[1]], [ap[0], 23.2, ap[1]], [ab[0], 23.2, ab[1]], [rb[0], 19.6, rb[1]], [0, 1, 0]);
-    m.tri('brick', [lb[0], 19.6, lb[1]], [ab[0], 23.2, ab[1]], [rb[0], 19.6, rb[1]], [-a.n[0], 0, -a.n[1]]);
-    m.quad('brick', [lb[0], TOP, lb[1]], [rb[0], TOP, rb[1]], [rb[0], 19.6, rb[1]], [lb[0], 19.6, lb[1]], [-a.n[0], 0, -a.n[1]]);
-    for (const [p, q, sd] of [[lp, lb, -1], [rp, rb, 1]] as [number[], number[], number][]) m.quad('brick', [p[0], TOP, p[1]], [q[0], TOP, q[1]], [q[0], 19.6, q[1]], [p[0], 19.6, p[1]], [a.t[0] * sd, 0, a.t[1] * sd]);
+  // side walls, saddle roof and the closed back above the main roof
+  const Q = (t: number, o: number, y: number) => { const g = G.at(t, o); return [g[0], y, g[1]]; }, BK = -5.5, n = [Q(0, 1, 0)[0] - Q(0, 0, 0)[0], Q(0, 1, 0)[2] - Q(0, 0, 0)[2]], tg = [(Q(L, 0, 0)[0] - Q(0, 0, 0)[0]) / L, (Q(L, 0, 0)[2] - Q(0, 0, 0)[2]) / L];
+  for (const [t, u, sd] of [[0, IN, -1], [L, L - IN, 1]] as const) {
+    for (const [o0, o1, y] of [[0, -RIS - 0.15, GATE_TOP], [-RIS - 0.15, BK, TOP - 0.02]]) m.quad('brick', Q(t, o0, y), Q(t, o1, y), Q(t, o1, EAVE), Q(t, o0, EAVE), [tg[0] * sd, 0, tg[1] * sd]);
+    m.quad('slate', Q(t, 0, EAVE), Q(u, 0, EAVE), Q(u, BK, EAVE), Q(t, BK, EAVE), [0, 1, 0]);
+    m.quad('slate', Q(u, 0, EAVE), Q(c - sd * -0.35, 0, APEX), Q(c - sd * -0.35, BK, APEX), Q(u, BK, EAVE), [0, 1, 0]);
   }
-  // stone dressings: corner piers, storey bands, window surrounds, the great arched niche of the gable
-  const fo = (s: number) => fr(s, RIS);
-  for (const sd of [-1, 1]) { const f = fo(sm + sd * (W / 2 - 0.4)); slab(b, f, 0, 8.8, 0.8, 11.6, 0.2, 'stone'); slab(b, f, 0, 20.3, 0.5, 1.1, 0.25, 'stone'); }
-  for (const y of [11.2, 14.7, 16.1]) sweep(m, 'stone', s0 + 0.9, s1 - 0.9, [[RIS, y], [RIS + 0.14, y], [RIS + 0.14, y + 0.28], [RIS, y + 0.28]]);
-  for (const t of [-1.8, 0, 1.8]) window(b, sm + t, 9.5, 11.0, 1.15, {head: 'round', out: RIS});
-  for (const t of [-1.8, 0, 1.8]) window(b, sm + t, 12.2, 14.55, t === 0 ? 1.3 : 1.05, {out: RIS, transom: 1.7});
-  // small arcade band and the great arched loggia niche (dark), its stone ring
-  for (let i = -3; i <= 3; i++) archSlab(b, fo(sm + i * 0.62), 0, 16.55, 0.34, 0.6, 0.06, 'dark', 0, 4);
-  archSlab(b, fo(sm), 0, 17.4, 4.8, 4.2, 0.05, 'dark', 0, 10);
-  archBand(b, fo(sm), 0, 17.4, 5.4, 4.5, 0.32, 0.16, 'stone', 0, 10);
-  slab(b, fo(sm), 0, 17.4, 4.9, 0.9, 0.12, 'stone');      // the loggia's balustrade
-  beast(b, sm, RIS, 23.15, 1.2);
-  for (const sd of [-1, 1]) beast(b, sm + sd * (W / 2 - 0.45), RIS + 0.1, 21.4, 0.9);
+  m.quad('slate', Q(c - 0.35, 0, APEX), Q(c + 0.35, 0, APEX), Q(c + 0.35, BK, APEX), Q(c - 0.35, BK, APEX), [0, 1, 0]);
+  m.quad('brick', Q(0, BK, TOP - 0.02), Q(L, BK, TOP - 0.02), Q(L, BK, EAVE), Q(0, BK, EAVE), [-n[0], 0, -n[1]]);
+  m.quad('brick', Q(IN, BK, EAVE), Q(L - IN, BK, EAVE), Q(c + 0.35, BK, APEX), Q(c - 0.35, BK, APEX), [-n[0], 0, -n[1]]);
+  const mid = G.at(c, -0.05), f0 = fr(sm);
+  beastAt(b, {...f0, origin: [mid[0], mid[1]]}, APEX + 0.1, 1.2);
 }
 
 // ---- house fronts -------------------------------------------------------------------------------------------------------
+/** Loggia houses: arches in the attic, and whether a stone bay stands under them (strip c02, c05, c08, c10, c13, c16). */
+const LOGGIA: Record<number, {n: number; bay: boolean}> = {2: {n: 3, bay: true}, 5: {n: 3, bay: false}, 8: {n: 4, bay: true}, 10: {n: 4, bay: true}, 13: {n: 3, bay: false}, 16: {n: 3, bay: true}};
+/** Gable houses: how far the gable and its oriel stand off the middle of the house (strip c04, c06, c12, c14). */
+const GABLE_AT: Record<number, number> = {4: -1.05, 6: 1.0, 12: -1.0, 14: 1.0};
 /** First and second floors common to the gallery houses: three French windows, three T-windows (or two). */
-function storeys(b: BuildingTools, s0: number, s1: number, kind: Kind, away = 0) {
-  const sm = (s0 + s1) / 2 + away, W = s1 - s0, dt = W / 3.4;
+function storeys(b: BuildingTools, k: number, s0: number, s1: number, kind: Kind, away = 0) {
+  const sm = (s0 + s1) / 2 + away, W = s1 - s0, dt = W / 3.4, g = GABLE_AT[k];
+  const top = (s: number) => { window(b, s, F2[0], F2[1], 1.05, {bars: 1, transom: 1.65}); relief(M, fr(s), 0, F2[1] + 0.05, ringOutline(1.5, 0.85, 0.2, 3), 0.1, 'red'); };
+  if (kind === 'G') {
+    // one wide three-light door under the oriel in a stone frame, one window axis beside it
+    const side = sm - Math.sign(g) * 1.85;
+    slab(b, fr(sm + g), 0, F1[1] + 0.06, 2.95, 0.28, 0.16, 'stone');
+    for (const x of [-1.36, 1.36]) ledgeStrip(b, fr(sm + g), x, F1[0], 0.22, F1[1] - F1[0] + 0.06, 0.12, 'stone');
+    window(b, sm + g, F1[0] + 0.05, F1[1], 2.3, {bars: 2, transom: 1.75, sill: false});
+    window(b, side, F1[0], F1[1], 1.05, {head: 'round', bars: 1, transom: 1.75}); top(side);
+    return;
+  }
   const ts = kind === 'serre' || kind === 'serre21' ? [-dt * 0.75, dt * 0.75] : [-dt, 0, dt];
   for (const t of [-dt, 0, dt]) window(b, sm + t, F1[0], F1[1], t === 0 && kind === 'L' ? 1.2 : 1.05, {head: 'round', bars: 1, transom: 1.75});
-  if (kind === 'L' || kind === 'G') return; // the bay / oriel on the second floor
-  for (const t of ts) {
-    window(b, sm + t, F2[0], F2[1], 1.05, {bars: 1, transom: 1.65});
-    relief(M, fr(sm + t), 0, F2[1] + 0.05, ringOutline(1.5, 0.85, 0.2, 3), 0.1, 'red'); // relieving arch over the T-window
-  }
+  if (LOGGIA[k]?.bay) return; // the stone bay on the second floor
+  for (const t of ts) top(sm + t);
 }
-/** Brick bay (erker) with three windows on the second floor of a loggia house, on a stone corbel. */
-function brickBay(b: BuildingTools, sm: number) {
-  const D = 0.55, w = 3.4;
-  const f = fr(sm);
-  slab(b, f, 0, F2[0] - 0.55, w + 0.2, 0.55, D + 0.12, 'stone');
-  slab(b, f, 0, F2[0], w, F2[1] - F2[0] + 0.35, D, 'brick');
-  slab(b, f, 0, F2[1] + 0.35, w + 0.2, 0.25, D + 0.1, 'stone');
-  for (const t of [-1.1, 0, 1.1]) {
-    const g = fr(sm + t, D);
-    slab(b, g, 0, F2[0] + 0.1, 0.95, F2[1] - F2[0] - 0.2, 0.08, 'frame');
-    slab(b, g, 0, F2[0] + 0.15, 0.82, F2[1] - F2[0] - 0.3, 0.13, 'glass');
-    slab(b, g, 0, F2[0] + 1.6, 0.82, 0.06, 0.18, 'frame');
+/** Shallow stone bay of a loggia house: n lights with small lights over them, on a sill with consoles. */
+function stoneBay(b: BuildingTools, sm: number, n: number, P: number) {
+  const D = 0.45, w = n * P + 0.06, f = fr(sm);
+  slab(b, f, 0, F2[0] + 0.2, w + 0.2, 0.22, D + 0.16, 'stone');
+  for (let i = 0; i < n - 1; i++) slab(b, fr(sm + (i - (n - 2) / 2) * P), 0, F2[0] - 0.2, 0.26, 0.4, D - 0.05, 'stone');
+  slab(b, f, 0, F2[0] + 0.42, w, 2.68, D, 'stone');
+  slab(b, f, 0, F2[0] + 2.02, w + 0.1, 0.12, D + 0.1, 'stone');
+  for (let i = 0; i < n; i++) {
+    const t = (i - (n - 1) / 2) * P, lw = P - 0.34; // on the bay's own flat front, not on the curve
+    for (const [y, h] of [[F2[0] + 0.5, 1.46], [F2[0] + 2.24, 0.62]]) { slab(b, f, t, y, lw, h, 0.06, 'frame', D); slab(b, f, t, y + 0.07, lw - 0.14, h - 0.14, 0.11, 'glass', D); }
+    ledgeStrip(b, f, t, F2[0] + 0.57, 0.05, 1.32, 0.16, 'frame', D);
   }
 }
 /** White timber three-sided oriel on stone consoles (gable houses, nr 21's Raadhuisstraat gable). */
@@ -541,42 +603,51 @@ function attic(b: BuildingTools, m: Mesh, k: number, kind: Kind) {
   // stone belt under the attic, swept per house
   sweep(m, 'stone', s0, s1, [[0, BELT], [0.14, BELT], [0.14, BELT + 0.3], [0, BELT + 0.3]]);
   if (kind === 'L' || kind === 'corner55') {
-    ribbon(m, 'brick', s0, s1, 0, BELT + 0.3, () => TOP);
-    sweep(m, 'stone', s0, s1, [[-0.05, TOP - 0.05], [0.16, TOP - 0.05], [0.16, TOP + 0.18], [-0.05, TOP + 0.18]]);
-    // loggia: three round arches on small stone columns over a stone balustrade, the recess dark
-    // narrow houses (nr 23-27's neighbour, 4.5 m) get a tighter loggia, clear of the party-wall pilasters
+    // the brick parapet stands clear above the flat roof (strip: 18.9 m), with a stone coping and three small stone lozenges
+    sweep(m, 'brick', s0, s1, [[0, BELT + 0.3], [0, PARAPET], [-0.4, PARAPET], [-0.4, BELT + 0.3]]);
+    sweep(m, 'stone', s0, s1, [[-0.46, PARAPET], [0.14, PARAPET], [0.14, PARAPET + 0.16], [-0.46, PARAPET + 0.16]]);
+    // loggia: round arches on small stone columns over a stone balustrade, the recess dark
     // on nr 55 the turret takes the first 3.3 m of the front: the loggia stands beside it
-    const l0 = kind === 'corner55' ? s0 + 3.3 : s0, lm = (l0 + s1) / 2;
-    const lw = Math.min(2.2, (s1 - l0) / 2 - 0.55), sp = lw * 2 / 3, aw = Math.min(1.15, sp - 0.3);
-    for (const t of [-sp, 0, sp]) { relief(m, fr(lm + t), 0, 16.0, archOutline(aw, 1.2), 0.05, 'dark'); relief(m, fr(lm + t), 0, 16.0, ringOutline(aw + 0.3, 1.35, 0.16), 0.12, 'red'); }
-    for (const t of [-lw, -lw / 3, lw / 3, lw]) slab(b, fr(lm + t), 0, 15.5, 0.24, 1.0, 0.16, 'stone');
-    sweep(m, 'stone', lm - lw, lm + lw, [[0, 15.55], [0.2, 15.55], [0.2, 16.0], [0, 16.0]]);
-    if (kind === 'L') brickBay(b, sm);
+    const {n, bay} = LOGGIA[k] ?? {n: 3, bay: false}, l0 = kind === 'corner55' ? s0 + 2.4 : s0, lm = (l0 + s1) / 2;
+    const sp = Math.min(1.42, (s1 - l0 - 0.75) / n), aw = sp - 0.42, x = (i: number) => lm + (i - (n - 1) / 2) * sp, hw = n * sp / 2;
+    for (let i = 0; i < n; i++) { relief(m, fr(x(i)), 0, 15.6, archOutline(aw, 1.5), 0.05, 'dark'); relief(m, fr(x(i)), 0, 16.5, ringOutline(aw + 0.42, 0.81, 0.21), 0.12, 'red'); }
+    for (let i = 0; i <= n; i++) { const c = fr(lm + (i - n / 2) * sp); slab(b, c, 0, 15.6, 0.2, 0.85, 0.16, 'stone'); slab(b, c, 0, 16.42, 0.36, 0.2, 0.2, 'stone'); }
+    if (bay || kind === 'corner55') {
+      sweep(m, 'stone', lm - hw, lm + hw, [[0, 15.72], [0.22, 15.72], [0.22, 15.84], [0, 15.84]]);
+      for (let i = 0; i < n; i++) for (let j = -1; j <= 1; j++) ledgeStrip(b, fr(x(i) + j * 0.3), 0, 15.3, 0.13, 0.42, 0.18, 'stone');
+    }
+    for (const t of [-1.45, 0, 1.45]) if (Math.abs(t) < hw) relief(m, fr(lm + t), 0, 17.95, [[-0.17, 0], [0, -0.17], [0.17, 0], [0, 0.17]], 0.05, 'stone');
+    if (bay) stoneBay(b, sm, n, sp);
   } else if (kind === 'B') {
-    ribbon(m, 'brick', s0, s1, 0, BELT + 0.3, () => 16.55);
-    sweep(m, 'stone', s0, s1, [[-0.05, 16.5], [0.14, 16.5], [0.14, 16.72], [-0.05, 16.72]]);
-    for (let i = -2; i <= 2; i++) relief(m, fr(sm + i * 0.95), 0, 15.75, archOutline(0.5, 0.62, 3), 0.05, 'dark');
+    ribbon(m, 'brick', s0, s1, 0, BELT + 0.3, () => LOW_PARAPET - 0.05);
+    sweep(m, 'stone', s0, s1, [[-0.05, LOW_PARAPET - 0.1], [0.14, LOW_PARAPET - 0.1], [0.14, LOW_PARAPET + 0.12], [-0.05, LOW_PARAPET + 0.12]]);
+    for (const t of [-1.95, -1.5, -0.45, 0, 0.45, 1.5, 1.95]) relief(m, fr(sm + t), 0, 15.75, archOutline(0.3, 0.6, 3), 0.05, 'dark');
   } else if (kind === 'G' || kind === 'gable21') {
-    const apex = kind === 'gable21' ? 19.0 : 19.3, half = W / 2 - 0.35, sh = 16.4;
-    const top = (s: number) => { const t = Math.abs(s - sm); return t >= half ? sh : sh + (apex - sh) * (1 - t / half); };
-    ribbon(m, 'brick', s0, s1, 0, BELT + 0.3, top, [sm, sm - half, sm + half]);
+    const apex = kind === 'gable21' ? 19.0 : 19.3, half = kind === 'G' ? 1.8 : W / 2 - 0.35, sh = kind === 'G' ? LOW_PARAPET : 16.4, gc = sm + (GABLE_AT[k] ?? 0);
+    const top = (s: number) => { const t = Math.abs(s - gc); return t >= half ? sh : sh + (apex - sh) * (1 - t / half); };
+    ribbon(m, 'brick', s0, s1, 0, BELT + 0.3, top, [gc, gc - half, gc + half]);
     // stone copings along both rakes, the apex finial and the corner piers (hoekpijlertjes)
-    const fm = fr(sm);
+    const fm = fr(gc);
     const rake = (sd: number): [number, number][] => [[0, apex - sh + 0.25], [sd * (half + 0.2), -0.05], [sd * (half + 0.2), -0.3], [0, apex - sh - 0.05]];
     for (const sd of [-1, 1]) poly(b, fm, 0, sh, rake(sd), 0.16, 'stone');
-    for (const sd of [-1, 1]) { slab(b, fr(sm + sd * (half + 0.12)), 0, BELT + 0.3, 0.45, sh + 0.9 - BELT - 0.3, 0.18, 'brick'); slab(b, fr(sm + sd * (half + 0.12)), 0, sh + 0.9, 0.55, 0.25, 0.24, 'stone'); }
-    beast(b, sm, 0.1, apex + 0.2, 0.9);
+    for (const sd of [-1, 1]) { slab(b, fr(gc + sd * (half + 0.12)), 0, BELT + 0.3, 0.45, sh + 0.9 - BELT - 0.3, 0.13, 'brick'); slab(b, fr(gc + sd * (half + 0.12)), 0, sh + 0.9, 0.55, 0.25, 0.28, 'stone'); }
+    beast(b, gc, 0.1, apex + 0.2, 0.9);
     // five-light window in an arched stone niche
     archSlab(b, fm, 0, 15.55, 2.4, 2.0, 0.05, 'stone', 0, 8);
-    for (let i = -2; i <= 2; i++) slab(b, fr(sm + i * 0.44), 0, 15.7, 0.36, 1.2, 0.12, 'glass');
+    for (let i = -2; i <= 2; i++) slab(b, fr(gc + i * 0.44), 0, 15.7, 0.36, 1.2, 0.12, 'glass');
     slab(b, fm, 0, 15.62, 2.3, 0.08, 0.16, 'stone');
+    if (kind === 'G') {
+      const lo = s0 + 0.2, hi = s1 - 0.2, sd = Math.sign(GABLE_AT[k]), e0 = sd > 0 ? lo : gc + half + 0.38, e1 = sd > 0 ? gc - half - 0.38 : hi;
+      sweep(m, 'stone', e0, e1, [[-0.05, sh], [0.14, sh], [0.14, sh + 0.16], [-0.05, sh + 0.16]]);
+      for (const t of [-0.4, 0, 0.4]) relief(m, fr((e0 + e1) / 2 + t), 0, 15.75, archOutline(0.28, 0.6, 3), 0.05, 'dark');
+    }
     // the cross roof (insteekkap) back into the mansard
-    const a = F.at(sm), L = F.at(sm - half), R = F.at(sm + half), bk = -3.0;
+    const a = F.at(gc), L = F.at(gc - half), R = F.at(gc + half), bk = -3.0;
     const P = (q: typeof a, o: number, y: number) => [q.p[0] + q.n[0] * o, y, q.p[1] + q.n[1] * o];
     m.quad('slate', P(L, -0.05, sh), P(a, -0.05, apex), P(a, bk, apex), P(L, bk, sh), [0, 1, 0]);
     m.quad('slate', P(R, -0.05, sh), P(a, -0.05, apex), P(a, bk, apex), P(R, bk, sh), [0, 1, 0]);
     m.tri('brick', P(L, bk, TOP), P(a, bk, apex), P(R, bk, TOP), [-a.n[0], 0, -a.n[1]]);
-    if (kind === 'G') timberOriel(b, sm); else timberOriel(b, sm, 11.9, 14.6);
+    if (kind === 'G') timberOriel(b, gc); else timberOriel(b, gc, 11.9, 14.6);
   } else if (kind === 'serre' || kind === 'serre21') {
     ribbon(m, 'brick', s0, s1, 0, BELT + 0.3, () => 15.75);
     // the later timber serre in the top: a white glazed box set back on the parapet
@@ -593,14 +664,15 @@ function attic(b: BuildingTools, m: Mesh, k: number, kind: Kind) {
 function houses(b: BuildingTools, m: Mesh) {
   for (let k = 0; k < KINDS.length; k++) {
     const kind = KINDS[k], s0 = CH[k], s1 = CH[k + 1], sm = (s0 + s1) / 2;
-    if (kind === 'centre') { pilaster(b, s0, DECK, TOP + 0.35); continue; }
+    if (kind === 'centre') { pilaster(b, s0, DECK, PARAPET + 0.45); continue; }
     attic(b, m, k, kind);
     if (kind === 'corner55') corner55(b, m, s0, s1);
     else if (kind === 'gable21') corner21(b, m, s0, s1);
-    else storeys(b, s0, s1, kind, k === 8 ? -0.3 : k === 10 ? 0.3 : 0);
+    else storeys(b, k, s0, s1, kind, k === 8 ? -0.3 : k === 10 ? 0.3 : 0);
     // the pilasters between houses rise above the attic to carry the beasts
-    if (k > 0) pilaster(b, s0, DECK, kind === 'G' ? 16.9 : TOP + 0.35);
-    if ((kind === 'L' || kind === 'B') && k > 0) beast(b, s0, 0.1, TOP + 0.57, 0.8);
+    const tall = [k - 1, k].some(i => KINDS[i] === 'L' || KINDS[i] === 'corner55');
+    if (k > 0) pilaster(b, s0, DECK, tall ? PARAPET + 0.45 : LOW_PARAPET + 0.3);
+    if (k > 0 && tall) beast(b, s0, 0.1, PARAPET + 0.67, 0.8);
     void sm;
   }
 }
@@ -618,7 +690,7 @@ function corner55(b: BuildingTools, m: Mesh, s0: number, s1: number) {
   trim(m, 'bronze', g.s0 - 0.15, g.s1 + 0.15, g.y1, g.y1 + 0.15, 0.08);
   trim(m, 'bronze', g.s0 - 0.15, g.s0, 0.9, g.y1, 0.08);
   trim(m, 'bronze', g.s1, g.s1 + 0.15, 0.9, g.y1, 0.08);
-  slab(b, f, -2.4, 0.4, 1.0, 2.6, 0.12, 'dark');
+  slab(b, f, 2.4, 0.1, 1.0, 2.9, 0.26, 'dark'); // left of the shop as seen from the street is +t: it stood across the open shop before
   segBand(b, f, 0, 7.6, 4.8, 0.6, 0.28, 0.12, 'red');
   slab(b, f, 0, 5.3, 4.4, 2.3, 0.08, 'frame'); slab(b, f, 0, 5.4, 4.2, 2.1, 0.13, 'glass');
   for (const t of [-0.8, 0.8]) slab(b, f, t, 5.4, 0.06, 2.1, 0.18, 'frame');
@@ -659,7 +731,7 @@ function tower(b: BuildingTools, m: Mesh) {
   }
   // rounded corner below: balcony on the entresol and the initialled shield (register)
   const cf = frame([-56.25, -42.55], [-0.6, -0.8]);
-  slab(b, cf, 0, 7.3, 2.0, 0.25, 0.9, 'stone');
+  slab(b, cf, 0, 7.3, 2.0, 0.25, 1.05, 'stone', -0.15);
   slab(b, cf, 0, 7.55, 2.0, 0.95, 0.06, 'green', 0.8);
   poly(b, cf, 0, 10.2, [[-0.45, 0.8], [0.45, 0.8], [0.45, 0.2], [0, -0.25], [-0.45, 0.2]], 0.16, 'stone');
 }
@@ -780,7 +852,7 @@ function canalFronts(b: BuildingTools, m: Mesh) {
   for (const t of [em - 2.2, em + 2.6]) slab(b, eAt(t), 0, 0.3, 1.0, 2.6, 0.22, 'dark');
   archSlab(b, eAt(em - 0.4), 0, 5.4, 3.0, 4.2, 0.08, 'frame', 0, 8); archSlab(b, eAt(em - 0.4), 0, 5.48, 2.84, 4.05, 0.13, 'glass', 0, 8);
   archBand(b, eAt(em - 0.4), 0, 5.4, 3.5, 4.45, 0.25, 0.1, 'red', 0, 8);
-  letters(b, eAt(em - 0.4), 'UTRECHT', 0, 10.85, 0.05, 0.075, 0.08, 'stone');
+  letters(b, eAt(em - 0.4), 'UTRECHT', 0, 10.85, 0.01, 0.075, 0.08, 'stone');
   canalFront(b, eN, eS, nE, [
     {y0: 12.0, y1: 13.7, ts: [em - 2.4, em + 0.0, em + 2.4], w: 1.0, head: 'round'},
     {y0: 14.8, y1: 16.6, ts: [em - 1.4, em + 1.4], w: 0.95},
