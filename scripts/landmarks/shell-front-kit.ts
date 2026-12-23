@@ -56,3 +56,18 @@ export function hull(b: BuildingTools, faces: readonly (readonly [P3[], Col])[])
     f.tris(n.reduce((a, v, k) => a + v * (p[k] - m[k]), 0) >= 0 ? [p, q, s] : [p, s, q], c);
   }
 }
+
+/** Tools that move every height with `map`: for a front whose street the game lays at another level than the photograph shows. */
+export function reheight(b: BuildingTools, map: (y: number) => number): BuildingTools {
+  return {...b, add(g, c) {
+    const p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) p.setY(i, map(p.getY(i)));
+    p.needsUpdate = true; g.computeVertexNormals(); b.add(g, c);
+  }};
+}
+/** An upright block over a plan of (along the front, out of it) points in counter-clockwise order seen from above, closed all round. */
+export function block(f: Front, plan: P2[], y0: number, y1: number, c: Col) {
+  const at = ([t, o]: P2, y: number): P3 => [t, y, o], v: P3[] = [];
+  plan.forEach((p, i) => { const q = plan[(i + 1) % plan.length]; v.push(at(p, y0), at(q, y0), at(q, y1), at(p, y0), at(q, y1), at(p, y1)); });
+  for (let i = 1; i + 1 < plan.length; i++) v.push(at(plan[0], y1), at(plan[i], y1), at(plan[i + 1], y1), at(plan[0], y0), at(plan[i + 1], y0), at(plan[i], y0));
+  f.tris(v, c);
+}

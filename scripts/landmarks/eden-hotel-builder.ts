@@ -4,6 +4,8 @@ import {addShell, type Surface} from './worship-shell';
 import {archBand, archSlab, getSink, letters, patternPanel, poly, put, ringFrame, segBand, setSink, slab, type Frame} from './nearbar-kit';
 import {speklagen, type BandOpening} from '../../src/canalRecall/landmarks/speklagen';
 import {scrollConsoleOutline} from '../../src/canalRecall/landmarks/scrollConsole';
+import {amstelstraat, CORNER, EAST, ENTRANCE, LONG, SIDE, WING} from './eden-hotel-amstelstraat';
+import {setBackShell} from './shell-front-kit';
 import source from './eden-hotel-footprints.json';
 
 /**
@@ -26,9 +28,7 @@ import source from './eden-hotel-footprints.json';
  *    TMX7316010203-002310_pano_0001_000655 (2021); red brick with cream courses (speklagen), a dark stone ground storey
  *    with arched recesses, an oriel, arched windows, a pointed gable with a pinnacle and a square tower with a copper cap.
  *  - The slot (edge 34): dark brick, a column of small windows and a glazed strip with red spandrel panels (2021 chord).
- *  - Amstelstraat, edges 5-6 (30 m, t from the west end): TMX7316010203-002865_pano_0002_000154 (2022, w01-185.jpg,
- *    h = (1038 - y) / 50 x 1.04 to the 3DBAG 19.2 m wall): the dark brick hotel wing with two pointed gables and shop
- *    bays, and the back entrance with a glazed bay, the lettered fascia EDEN HOTEL AMSTERDAM and a slotted parapet.
+ *  - Amstelstraat, the corner and the side street: eden-hotel-amstelstraat.ts.
  *  - The other walls (canal houses round the block): brick fronts with white-framed windows on their storeys, white
  *    plaster ground storeys and white cornices, from the brief's aimed views (scripts/landmarks/eden-hotel-brief.md).
  */
@@ -49,7 +49,9 @@ export function buildEdenHotel(_w: number, _d: number, b: BuildingTools) {
     const r = s.rings[0];
     return [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[2], 0) / r.length];
   };
-  addShell(b, src as never, {
+  // the flat roof over the hotel's back entrance lies behind its parapet, not above it
+  const low = (p: number[]) => (p[1] > 17.4 && p[2] > 33.5 && p[0] > -10.3 ? [p[0], 17.4, p[2]] : p), surfaces = src.surfaces.map(s => ({...s, rings: s.rings.map(r => r.map(low))}));
+  addShell(b, {...src, surfaces: setBackShell(setBackShell(surfaces, [[[-24.079, 34.842], [-14.2, 35.765], [-10.588, 35.99]]], 0.62), [SIDE, WING, CORNER, LONG, [LONG[1], ENTRANCE[0]], ENTRANCE, EAST])} as never, {
     wall: 'greyBrick', roof: 'slate',
     wallFor: s => {
       const [x, z] = c(s);
@@ -384,82 +386,6 @@ function slot(b: BuildingTools) {
   for (const t of [1.2, 1.8, 2.4].filter(t => t < L - 0.3)) sashWin(b, F, t - 0.4, 0.5, sc(375), sc(290), {sill: false, transom: false, panes: 1, sash: 'frame'});
 }
 
-// ------------------------------------------------------------------------------------------------------- Amstelstraat
-
-/** A frame for a distance along edges 5 and 6 (one straight 30 m run in the w01 crop, t from the west end). */
-function onAmstelstraat(t: number): {F: Frame; t: number} {
-  const e5 = E(5), e6 = E(6);
-  return t <= e5.len ? {F: e5.f, t} : {F: e6.f, t: t - e5.len};
-}
-function aSlab(b: BuildingTools, t: number, y: number, w: number, h: number, d: number, col: string, out = 0) {
-  const m = onAmstelstraat(t);
-  slab(b, m.F, m.t, y, w, h, d, col, out);
-}
-function aWin(b: BuildingTools, t: number, w: number, y0: number, y1: number, o: SashOpts = {}) {
-  const m = onAmstelstraat(t);
-  sashWin(b, m.F, m.t, w, y0, y1, {frame: 'dark', sash: 'dark', panes: w > 1.2 ? 2 : 1, transom: false, sill: 'blue', ...o});
-}
-
-function amstelstraat(b: BuildingTools) {
-  // the west wing's 3DBAG front stops at 15.5-16.7 m where the top storey stands behind it; the front rises to the gables
-  // (one facing over the wing: the 3DBAG wall steps back 0.3 m at t 3.3-11.7, so the openings stand on this plane)
-  const WO = 0.3, PAR = hA(122);
-  // (0.6 thick, run 0.3 m back into the shell: the windows' staggered sinks, up to 0.31 m, stay inside it)
-  aSlab(b, 13.26 / 2, 0, 13.26, PAR, 2 * WO, 'pink', -WO);
-  aSlab(b, 13.26 + 1.87, 0, 3.74, PAR, 2 * WO, 'pink', -WO);
-  // --- the west wing (t 0-17): window pairs on four rows, segmental bays under hoods on the top row, two pointed gables
-  const pairs = [67, 162, 237, 342, 417, 522, 597, 705, 780];
-  for (const x of pairs) for (const [ya, yb] of [[465, 370], [628, 535], [790, 698]]) aWin(b, px(x), 0.9, hA(ya), hA(yb), {out: WO});
-  for (const x of [67, 705, 780]) aWin(b, px(x), 0.9, hA(305), hA(240), {out: WO});
-  for (const [x0, x1] of [[165, 255], [335, 440], [510, 620]]) {
-    const t = px((x0 + x1) / 2), w = px(x1 - x0);
-    aSlab(b, t, hA(300), w + 0.3, 0.2, 0.3, 'blue', WO);
-    // shallow sink: the 3DBAG roof of the storey behind meets the wall at this height
-    const sk = getSink();
-    setSink(0.02);
-    aWin(b, t, w, hA(298), hA(258), {sill: false, out: WO});
-    setSink(sk, true);
-    aSlab(b, t, hA(258), w + 0.4, hA(215) - hA(258), 0.3, 'pink', WO);
-  }
-  for (const [x0, x1] of [[110, 285], [465, 640]]) {
-    const t = px((x0 + x1) / 2), w = px(x1 - x0), m = onAmstelstraat(t), y0 = PAR;
-    poly(b, m.F, m.t, y0 - 0.3, [[-w / 2, 0], [w / 2, 0], [0, hA(0) - y0 + 0.3]], WO, 'pink');
-    rake(b, m.F, m.t, w, y0, hA(0), 'blue');
-    sashWin(b, m.F, m.t, 0.75, hA(125), hA(65), {sill: false, transom: false, panes: 1, frame: 'dark', sash: 'dark', out: WO});
-    roofPrism(b, m.F, m.t, w, y0, hA(0) - 0.15, 0.4, 5, 'slate');
-  }
-  // shop bays: dark red-brown frames, glass, a fascia
-  for (const [x0, x1] of [[6, 92], [125, 265], [305, 445], [490, 630], [675, 810]]) {
-    const t = px((x0 + x1) / 2), w = px(x1 - x0);
-    aSlab(b, t, hA(1015), w, hA(865) - hA(1015), 0.06, 'bronze', WO);
-    aSlab(b, t, hA(1000), w - 0.2, hA(880) - hA(1000), 0.11, 'glass', WO);
-    for (const f of [-0.25, 0.25]) aSlab(b, t + f * w, hA(1000), 0.08, hA(880) - hA(1000), 0.16, 'bronze', WO);
-    aSlab(b, t, hA(865), w + 0.1, hA(850) - hA(865) + 0.05, 0.12, 'bronze', WO);
-  }
-  aSlab(b, px(428), PAR - 0.2, px(844), 0.25, 0.25, 'blue', WO);
-  // --- the hotel's back entrance (t 18.5-28.4)
-  for (const [x0, x1] of [[925, 1055], [1265, 1390]]) aSlab(b, px((x0 + x1) / 2), hA(165), px(x1 - x0), hA(130) - hA(165), 0.05, 'glass');
-  for (const x of [941, 989, 1035, 1112, 1160, 1207, 1277, 1325, 1374]) aWin(b, px(x), 0.5, hA(310), hA(230), {sill: false});
-  for (const [ya, yb] of [[480, 400], [640, 555], [790, 715]]) {
-    for (const [x, w] of [[940, 0.4], [1010, 1.4], [1295, 1.2], [1362, 0.5]] as const) aWin(b, px(x), w, hA(ya), hA(yb));
-  }
-  // the glazed bay: metal frame, glass, transoms
-  { const t = px(1170), w = px(140), y0 = hA(795), y1 = hA(380);
-    aSlab(b, t, y0, w + 0.1, y1 - y0, 0.3, 'green');
-    aSlab(b, t, y0 + 0.1, w - 0.15, y1 - y0 - 0.2, 0.05, 'glass', 0.3);
-    for (const f of [-0.25, 0, 0.25]) aSlab(b, t + f * w, y0, 0.06, y1 - y0, 0.1, 'green', 0.3);
-    for (const ya of [470, 545, 625, 700]) aSlab(b, t, hA(ya), w, 0.08, 0.1, 'green', 0.3); }
-  // fascia with gold letters and logo squares; glazed entrance front with two dark posts
-  { const t = px(1155), w = px(450);
-    aSlab(b, t, hA(870), w, hA(840) - hA(870), 0.25, 'green');
-    const m = onAmstelstraat(t);
-    letters(b, m.F, 'EDEN HOTEL AMSTERDAM', m.t + 0.3, hA(870) + 0.13, 0.25, 0.033, 0.04, 'gold');
-    for (const x of [945, 1365]) aSlab(b, px(x), hA(866), 0.32, 0.32, 0.06, 'gold', 0.25);
-    aSlab(b, t, hA(1015), w, hA(875) - hA(1015), 0.1, 'glass');
-    for (const x of [1075, 1245]) aSlab(b, px(x), hA(1015), 0.35, hA(845) - hA(1015), 0.25, 'green');
-    for (const x of [990, 1140, 1190, 1320]) aSlab(b, px(x), hA(1015), 0.06, hA(875) - hA(1015), 0.14, 'green'); }
-}
-
 // ---------------------------------------------------------------------------------------- the canal houses round the block
 
 /**
@@ -470,9 +396,9 @@ function amstelstraat(b: BuildingTools) {
  */
 function canalWalls(b: BuildingTools) {
   // [edge, wall top (3DBAG, m), bay pitch]
-  const WALLS: [number, number, number][] = [[22, 14.8, 2.25], [18, 14.2, 2.4], [21, 14.7, 2.6], [17, 14.1, 2.3], [23, 14.8, 2.1], [60, 16.8, 2.4], [47, 14.4, 2.2], [53, 17.4, 2.4], [20, 14.5, 1.7], [7, 19.2, 2.5]];
+  const WALLS: [number, number, number][] = [[22, 14.8, 2.25], [18, 14.2, 2.4], [21, 14.7, 2.6], [17, 14.1, 2.3], [23, 14.8, 2.1], [47, 14.4, 2.2], [53, 17.4, 2.4], [20, 14.5, 1.7]];
   // runs where two 3DBAG walls of different heights meet (the gate reads the seam as open): no window column there
-  const SEAMS: Record<number, [number, number][]> = {60: [[12.4, 14.8]], 17: [[6.1, 7.5]]};
+  const SEAMS: Record<number, [number, number][]> = {17: [[6.1, 7.5]]};
   for (const [i, top, pitch] of WALLS) {
     const {f: F, len: L} = E(i);
     const n = Math.max(1, Math.floor((L - 0.6) / pitch)), t0 = (L - (n - 1) * pitch) / 2;
