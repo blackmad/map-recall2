@@ -41,7 +41,8 @@ export type Column = {
 };
 export type Item = {t: number; w: number; y: [number, number]; /** `loggia`: a recess with glazing at its back and a rail; `balcony`: glazing to the floor behind a slab with a rail; `bay`: a glazed
    * box standing `deep` out of the wall; `hollow`: a recess with a bare back */
-  kind?: 'window' | 'panel' | 'door' | 'gate' | 'void' | 'loggia' | 'balcony' | 'bay' | 'hollow'} & Glaze & {c?: Col; deep?: number; rail?: RailKind; railC?: Col; railH?: number; slab?: Col; bw?: number; shift?: number; /** an arched head: its rise in metres */ arch?: number};
+  kind?: 'window' | 'panel' | 'door' | 'gate' | 'void' | 'loggia' | 'balcony' | 'bay' | 'hollow'} & Glaze & {c?: Col; deep?: number; rail?: RailKind; railC?: Col; railH?: number; slab?: Col; bw?: number; shift?: number; /** an arched head: its rise in metres */ arch?: number;
+  /** a French-window rail across the opening's foot, just before the wall: its kind, colour and height */ guard?: [RailKind, Col, number]};
 export type Design = Glaze & {
   wall: Col;
   /** finished floors, ground first; the last entry is the underside of the parapet zone */ floors: number[];
@@ -67,7 +68,8 @@ export type House = {
   /** width at the rear when the rear line is cut elsewhere */ rw?: number;
 };
 export type Side = Design | 'plain' | 'none';
-export type Row = {front: [P2, P2]; rear: [P2, P2]; houses: House[]; left?: Side; right?: Side; roof?: Col; /** foot of the walls, when a quay wall drops to the water */ foot?: number};
+export type Row = {front: [P2, P2]; rear: [P2, P2]; houses: House[]; left?: Side; right?: Side; roof?: Col; /** foot of the walls, when a quay wall drops to the water */ foot?: number; /** foot of the rear wall when it differs */ rearFoot?: number;
+  /** foot of the front wall when it differs */ frontFoot?: number};
 
 const lerp = (a: P2, c: P2, u: number): P2 => [a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u];
 const G = planFrame([0, 0], [1, 0], [0, 1]);
@@ -193,7 +195,8 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
   if (o.passage) holes.push({t: (o.passage[0] + o.passage[1]) / 2, w: o.passage[1] - o.passage[0], y: [y0, o.passage[2]], kind: 'void', deep: -1});
   for (let i = 0; i + 1 < cuts.length; i++) faces.push(face(F, cuts[i], cuts[i + 1], colourAt((cuts[i] + cuts[i + 1]) / 2)));
   for (const h of holes) {
-    const t0 = h.t - h.w / 2, t1 = h.t + h.w / 2, g: Glaze = {frame: d.frame, edge: d.edge, depth: d.depth, glass: d.glass, surround: d.surround, head: d.head, sill: d.sill, bars: d.bars, ...Object.fromEntries(Object.entries(h).filter(([k, v]) => v !== undefined && !['t', 'w', 'y', 'kind', 'c', 'deep', 'rail', 'railC', 'railH', 'slab', 'bw', 'shift', 'arch'].includes(k)))};
+    const t0 = h.t - h.w / 2, t1 = h.t + h.w / 2, g: Glaze = {frame: d.frame, edge: d.edge, depth: d.depth, glass: d.glass, surround: d.surround, head: d.head, sill: d.sill, bars: d.bars, ...Object.fromEntries(Object.entries(h).filter(([k, v]) => v !== undefined && !['t', 'w', 'y', 'kind', 'c', 'deep', 'rail', 'railC', 'railH', 'slab', 'bw', 'shift', 'arch', 'guard'].includes(k)))};
+    if (h.guard) { const [k, c, hh] = h.guard; later.push(() => rail(b, F, t0 - 0.05, t1 + 0.05, h.y[0], 0.07, k, c, false, hh)); }
     const on = faces.filter(f => h.y[0] < f.y1 - 1e-6 && h.y[1] > f.y0 + 1e-6);
     // an opening over a colour change is cut in the wall of the zone that holds most of it, and only the hole in the others
     const main = on.slice().sort((p, q) => Math.min(q.y1, h.y[1]) - Math.max(q.y0, h.y[0]) - (Math.min(p.y1, h.y[1]) - Math.max(p.y0, h.y[0])))[0];
@@ -301,9 +304,9 @@ export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
   r.houses.forEach((h, i) => {
     const c = cut[i], prev = r.houses[i - 1], next = r.houses[i + 1], F = G.fr(c.f0, c.f1), R = G.fr(c.r1, c.r0);
     const deep = Math.hypot((c.f0[0] + c.f1[0] - c.r0[0] - c.r1[0]) / 2, (c.f0[1] + c.f1[1] - c.r0[1] - c.r1[1]) / 2);
-    dress(b, F, h.front, foot, h.top, {passage: h.passage, depth: h.passage ? deep : undefined});
+    dress(b, F, h.front, r.frontFoot ?? foot, h.top, {passage: h.passage, depth: h.passage ? deep : undefined});
     const back = h.rear ?? {...mirror(h.front, F.len), boxes: undefined};
-    dress(b, R, back, foot, h.top, h.passage ? {passage: [R.len - h.passage[1] * R.len / F.len, R.len - h.passage[0] * R.len / F.len, h.passage[2]]} : {});
+    dress(b, R, back, r.rearFoot ?? foot, h.top, h.passage ? {passage: [R.len - h.passage[1] * R.len / F.len, R.len - h.passage[0] * R.len / F.len, h.passage[2]]} : {});
     const side = (Q: FR, what: Side | undefined, other?: House) => {
       if (other) { if (h.top > other.top + 0.02) wall(b, Q, other.top, h.top, h.front.wall); return; }
       if (what === 'none') return;
@@ -336,7 +339,10 @@ export function buildRow(b: BuildingTools, at: (p: P2) => P2, r: Row) {
       wall(b, G.fr(rr[0], ff[0]), y, Y, p.wall); wall(b, G.fr(ff[1], rr[1]), y, Y, p.wall);
       G.capUp(b, [ff[0], rr[0], rr[1], ff[1]], Y, roof);
       if (p.eave) for (const Q of [G.fr(ff[0], ff[1]), G.fr(rr[1], rr[0])]) box(b, Q, 0, Q.len, Y - 0.22, Y + 0.05, 0, p.eave, p.eaveC ?? p.wall);
-      if (p.rail && p.rail !== 'none') { rail(b, F, 0.1, F.len - 0.1, h.top, -0.25, p.rail, p.railC ?? 'bronze', false); if (p.rear > 1) rail(b, R, 0.1, R.len - 0.1, h.top, -0.25, p.rail, p.railC ?? 'bronze', false); }
+      if (p.rail && p.rail !== 'none') for (const Q of p.rear > 1 ? [F, R] : [F]) {
+        const n = Math.ceil(Q.len / 10), s = (Q.len - 0.2) / n;
+        for (let k = 0; k < n; k++) rail(b, Q, 0.1 + s * k + (k ? 0.03 : 0), 0.1 + s * (k + 1), h.top - 0.07, -0.25, p.rail, p.railC ?? 'bronze', false, 1.1);
+      }
     }
   });
   flushFaces(b);
