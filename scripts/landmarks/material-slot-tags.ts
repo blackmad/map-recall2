@@ -1505,6 +1505,7 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   'oude-turfmarkt-139': {
     stone: {slot: 'stone', measured: '#a39886', why: 'the grey-beige stone of the Froger bank front (32 % of the wall area), builder colour; the city stone rule drew it #bbb3a2'},
+    green: {slot: 'door', measured: '#4f5e4f', why: 'the dark green panelled doors of the north pavilion (recording_2025-07-03_03-29-47_03339) and the loading doors of the warehouse, builder colour; every green part of this model is a door leaf or its frame'},
   },
   blauwbrug: {
     stone: {slot: 'stone', measured: '#8f9493', why: 'the blue-grey hardstone piers, arches and deck faces (71 %), builder colour read from the boat panoramas TMX7316010203-000355_pano_0001_001567 and -000354_pano_0001_001572 (catalogue source); the city stone rule drew it #b3b2aa'},

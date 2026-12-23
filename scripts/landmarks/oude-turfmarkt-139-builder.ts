@@ -133,29 +133,63 @@ function wing(K: FrontKit, b: BuildingTools, c: Chord) {
   slopeBehind(K, c);
   return S;
 }
-function pavilion(K: FrontKit, b: BuildingTools, c: Chord, door: boolean) {
-  const L = chordLength(c), mid = L / 2;
-  const low = K.sec(c, 0, L, 0, 7.6, 'gold');                                    // the museum's painted lower storeys
-  const up = K.sec(c, 0, L, 7.6, 17.3, 'stone');
-  const f = K.faceFrame(low);
-  if (door) {
-    K.opening(low, mid, 0.45, 1.7, 3.1, {back: 'green', frame: 'gold', rows: 4, cols: 2, depth: 0.22});
-    for (const sd of [-0.5, 0.5]) K.opening(low, mid + sd, 4.3, 0.85, 1.0, {frame: 'bronze', depth: 0.14});
-    slab(b, f, mid, 3.75, 3.4, 0.25, 0.25, 'gold');
-  } else {
-    for (const s of [mid - 1.6, mid + 1.6]) K.opening(low, s, 1.3, 1.3, 2.4, {frame: 'bronze', cols: 2, rows: 2, depth: 0.18});
-    K.opening(low, mid, 4.2, 1.4, 2.4, {frame: 'bronze', cols: 2, rows: 2, depth: 0.18});
+/**
+ * A DNB end pavilion, the same on both ends: a white lower part with a tall portal (stone jambs with capitals, lintel, ledge,
+ * two small lights over it) between rusticated strips, a deep moulded band, and the upper storey with one window under a
+ * pediment on consoles. Measured on panorama TMX7316010203-001975 _001324 / _001319 rectified from across the water, and
+ * recording_2025-07-03_03-29-47 _03328 / _03339 close by. `green`: the north door's panelled leaves; the south one is glazed.
+ */
+function pavilion(K: FrontKit, b: BuildingTools, c: Chord, green: boolean) {
+  const L = chordLength(c), mid = L / 2, BAND = 7.8, UP = 8.2;
+  const low = K.sec(c, 0, L, 0, BAND, 'gold');
+  const up = K.sec(c, 0, L, BAND, 17.3, 'stone');
+  const f = K.faceFrame(low), fu = K.faceFrame(up);
+  // portal
+  const DW = 2.6, DH = 4.8, DEEP = 0.32;
+  if (green) {
+    K.opening(low, mid, 0.05, DW, DH, {back: 'green', frame: 'green', cols: 2, edge: 0.08, depth: DEEP, barW: 0.1});
+    for (const sd of [-1, 1]) for (let k = 0; k < 4; k++) slab(b, f, mid + sd * DW / 4, 0.62 + k * 1.12, 0.5, 0.5, 0.05, 'gold', -DEEP);   // gilt squares on the leaves
+  } else K.opening(low, mid, 0.05, DW, DH, {back: 'dark', frame: 'bronze', edge: 0.08, bars: [2.4], depth: DEEP});
+  for (const sd of [-1, 1]) {
+    slab(b, f, mid + sd * 1.65, 0, 0.8, 1.2, 0.2, 'gold');                          // plinth under the jamb
+    slab(b, f, mid + sd * 1.65, 1.2, 0.6, 3.5, 0.12, 'gold');
+    slab(b, f, mid + sd * 1.65, 4.7, 0.76, 0.22, 0.2, 'gold');                      // capital
+    K.opening(low, mid + sd * 0.8, 6.2, 0.95, 1.1, {frame: 'bronze', depth: 0.14});
   }
-  if (door) slab(b, f, mid, 0, 2.6, 0.4, 0.9, 'stone');                              // step to the museum door
-  const fu = K.faceFrame(up);
-  slab(b, fu, mid, 7.6, L, 0.5, 0.14, 'stone');
-  for (const s of [0.95, L - 0.95]) slab(b, fu, s, 8.6, 1.3, 4.6, 0.1, 'stone');   // the blind panels either side
-  K.opening(up, mid, 9.5, 1.6, 3.5, {frame: 'bronze', cols: 2, rows: 3, depth: 0.2, barW: 0.1});
-  for (const sd of [-1, 1]) slab(b, fu, mid + sd * 1.05, 9.3, 0.3, 4.1, 0.2, 'stone');   // pilasters of the aedicule
-  // pediment hood on the aedicule, balusters under the window
-  poly(b, fu, mid, 13.4, [[-1.35, 0], [1.35, 0], [0, 0.85]], 0.3, 'stone');
-  for (let k = 0; k < 5; k++) slab(b, fu, mid - 0.6 + k * 0.3, 8.35, 0.12, 0.85, 0.16, 'stone');
-  slab(b, fu, mid, 13.6, L, 0.3, 0.1, 'stone');
+  slab(b, f, mid, 4.92, 3.9, 0.7, 0.12, 'gold');                                    // lintel (the ARCHEOLOGISCH MUSEUM letters are 0.2 m)
+  slab(b, f, mid, 5.62, 4.5, 0.12, 0.3, 'gold');
+  slab(b, f, mid, 5.74, 4.6, 0.14, 0.42, 'gold');                                   // ledge over the portal
+  // rusticated strips at the corners on a stepped plinth
+  const RW = 1.45;
+  for (const s of [RW / 2 + 0.03, L - RW / 2 - 0.03]) {
+    slab(b, f, s, 0, RW, 0.95, 0.24, 'gold');
+    slab(b, f, s, 0.95, RW, 0.3, 0.16, 'gold');
+    for (let k = 0; k < 13; k++) slab(b, f, s, 1.36 + k * 0.49, RW - 0.1, 0.39, 0.07, 'gold');
+  }
+  // the moulded band between the white part and the bare stone above
+  slab(b, fu, mid, BAND, L, 0.16, 0.2, 'gold');
+  slab(b, fu, mid, BAND + 0.16, L, UP - BAND - 0.16, 0.42, 'gold');
+  // upper storey: balustrade panel, window in its architrave, blind panels in raised frames either side
+  slab(b, fu, mid, 9.28, L, 0.14, 0.14, 'stone');                                   // sill course
+  for (let k = 0; k < 6; k++) slab(b, fu, mid - 0.75 + k * 0.3, UP, 0.14, 1.08, 0.12, 'stone');
+  K.opening(up, mid, 9.55, 1.55, 3.3, {frame: 'bronze', cols: 2, bars: [2.3], depth: 0.14, barW: 0.09});
+  for (const sd of [-1, 1]) {
+    slab(b, fu, mid + sd * 0.98, 9.42, 0.36, 3.65, 0.06, 'stone');
+    slab(b, fu, mid + sd * 1.3, 12.7, 0.24, 1.5, 0.42, 'stone');                    // consoles carrying the pediment
+  }
+  slab(b, fu, mid, 13.07, 2.32, 0.24, 0.06, 'stone');
+  slab(b, fu, mid, 13.31, 2.32, 0.7, 0.06, 'stone');                                // frieze panel
+  slab(b, fu, mid, 14.2, 3.2, 0.18, 0.6, 'stone');                                  // pediment: bed, field, raking cornice, end and top ornaments
+  poly(b, fu, mid, 14.38, [[-1.35, 0], [1.35, 0], [0, 0.74]], 0.4, 'stone');
+  poly(b, fu, mid, 14.38, [[-1.6, 0], [-1.3, 0], [0, 0.72], [1.3, 0], [1.6, 0], [1.6, 0.1], [0, 0.98], [-1.6, 0.1]], 0.6, 'stone');
+  for (const [x, y, h] of [[-1.45, 14.5, 0.36], [1.45, 14.5, 0.36], [0, 15.2, 0.5]] as const) slab(b, fu, mid + x, y, 0.22, h, 0.3, 'stone');
+  for (const s of [1.0, L - 1.0]) {
+    for (const [y, h] of [[9.75, 4.8], [14.9, 1.0]] as const) {                     // tall panel and the small one over it
+      for (const sd of [-1, 1]) slab(b, fu, s + sd * 0.53, y, 0.14, h, 0.1, 'stone');
+      for (const yy of [y, y + h - 0.14]) slab(b, fu, s, yy, 0.92, 0.14, 0.1, 'stone');
+    }
+  }
+  slab(b, fu, mid, 16.1, L, 0.28, 0.12, 'stone');                                   // architrave under the frieze
   dnbCornice(K, up);
   slopeBehind(K, c);
 }
