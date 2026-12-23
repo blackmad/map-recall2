@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Shop windows hold still",
+      "text": "Pictures, mirrors, labels and books inside shops flickered as you rode past. They now stay put, in every shop in the city.",
+      "where": [
+        4.88943,
+        52.36026
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0.085,
+              0.39,
+              0.19,
+              0.36
+            ]
+          },
+          "src": "whats-new/2026-12-23-shop-flicker-before.jpg",
+          "alt": "A shop's picture and pinboard with torn corners where the frame shows through",
+          "caption": "Stadhouderskade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-shop-flicker-after.jpg",
+          "alt": "The same picture and pinboard, whole",
+          "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Trees no longer pop up",
       "text": "Trees used to appear in the middle of the view, or change shape as you came close. Now they stand up to 900 metres away and get their leaves gradually while you ride towards them. The far side of a lake or a long avenue has its trees from the start.",
       "where": [

@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Shop interiors no longer flicker (2026-12-23)
+
+- **Why:** eight ride notes on one morning ("paintings going crazy", "mirrors and handbags flashing", "strips on books flashing", "weird jitter on the
+  labels and boxes").
+- **Cause:** `roomKit/layer.ts` placed every room in the layer's own metres, more than a kilometre from their origin. Graphics cards count in 32-bit numbers,
+  which step by 0.1 to 0.5 mm out there, and a picture hangs 2 mm off its frame (some labels half a millimetre): the depth order changed as the camera moved.
+- **Fix, for every room in the city:** rooms are placed about a point near the rider, which moves on every 128 m. `scripts/frame/flicker.ts` counts the pixels
+  that change when only the near plane moves: Ekoplaza 9,108 to 73, Stromma 2,640 to 88, a clothes shop at the Weteringcircuit 2,148 to 227. Held by
+  `roomKit/layer.test.ts`.
+- **Looked at and left alone:** trees, street objects, stalls, terraces and the house fronts also count from a far origin, but nothing on them lies as close
+  together. Six more places (Albert Cuyp twice, Leidseplein, Rembrandtplein, Osdorp, Jan Pieter Heijestraat) show 10 to 240 such pixels of 1.3 million.
 ## Buildings with a road through them are one building again (2026-12-22)
 
 Started as "Ten Katestraat 73-99 draws brown, the photo is charcoal". The cause was not that house.

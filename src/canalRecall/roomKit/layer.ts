@@ -13,6 +13,12 @@ import { decodePack, LIGHT_MAX, UNITS_PER_M, type Pack, type PackModule } from '
 import type { KitRoom } from './slots.js';
 
 export const NEAR_M = 9, MID_M = 22, FAR_M = 140;
+/**
+ * Rooms are placed about a point near the rider, not about the layer's own origin kilometres away: there a graphics card's
+ * 32-bit numbers step by up to half a millimetre, and a picture on its frame or a label on its box flickered through it as
+ * the bike moved (ride notes of 2026-12-23). The point moves on when the rider is this far from it.
+ */
+const REBASE_M = 128;
 /** Rooms change level with this much slack, so a rider on the line does not flicker between two. */
 const SLACK_M = 1.5;
 const PALETTE_ROWS = 1024;
@@ -205,7 +211,9 @@ export class RoomKitLayer {
 
   /** Per frame: which rooms show at which level; instances are rewritten only when that changes. */
   update(eye: { x: number; y: number; z: number }, clipFromLocal: any): void {
-    this.uniforms.eye.value.set(eye.x, eye.y, eye.z);
+    const at = this.root.position;
+    if (Math.hypot(eye.x - at.x, eye.y - at.y) > REBASE_M) { at.set(Math.round(eye.x), Math.round(eye.y), 0); this.root.updateMatrix(); this.dirty = true; }
+    this.uniforms.eye.value.set(eye.x - at.x, eye.y - at.y, eye.z);
     const m = clipFromLocal.elements as number[], pick: string[] = [], list: Placed[] = [];
     for (const [chunk, rooms] of this.rooms) for (const [i, p] of rooms.entries()) {
       const dx = eye.x - p.cx, dy = eye.y - p.cy, d = Math.hypot(dx, dy), out = dx * p.room.ay[0] + dy * p.room.ay[1];
@@ -227,7 +235,7 @@ export class RoomKitLayer {
   private fill(list: Placed[]): void {
     const t0 = performance.now(), THREE = this.THREE, all = [this.shell, this.shadow, this.glass, ...this.batches.values()];
     for (const b of all) b.used = 0; this.made = 0;
-    const levels = [0, 0, 0];
+    const levels = [0, 0, 0], ox = this.root.position.x, oy = this.root.position.y;
     const add = (b: Batch, row: number, e: number[]): void => {
       if (b.used >= b.mesh.instanceMatrix.count) {
         const n = b.used * 2, im = new THREE.InstancedBufferAttribute(new Float32Array(n * 16), 16); im.array.set(b.mesh.instanceMatrix.array); b.mesh.instanceMatrix = im;
@@ -238,7 +246,7 @@ export class RoomKitLayer {
     for (const p of list) {
       const { room } = p, [ax, bx] = [room.ax, room.ay], z = room.z0 + p.z; levels[p.level]++;
       // Room frame to layer metres: x along ax, y along ay.
-      const mat = (x: number, y: number, zz: number, yaw: number, sx: number, sy: number, sz: number): number[] => { const c = Math.cos(yaw), s = Math.sin(yaw); return [(ax[0] * c + bx[0] * s) * sx, (ax[1] * c + bx[1] * s) * sx, 0, 0, (-ax[0] * s + bx[0] * c) * sy, (-ax[1] * s + bx[1] * c) * sy, 0, 0, 0, 0, sz, 0, room.at[0] + ax[0] * x + bx[0] * y, room.at[1] + ax[1] * x + bx[1] * y, z + zz, 1]; };
+      const mat = (x: number, y: number, zz: number, yaw: number, sx: number, sy: number, sz: number): number[] => { const c = Math.cos(yaw), s = Math.sin(yaw); return [(ax[0] * c + bx[0] * s) * sx, (ax[1] * c + bx[1] * s) * sx, 0, 0, (-ax[0] * s + bx[0] * c) * sy, (-ax[1] * s + bx[1] * c) * sy, 0, 0, 0, 0, sz, 0, room.at[0] - ox + ax[0] * x + bx[0] * y, room.at[1] - oy + ax[1] * x + bx[1] * y, z + zz, 1]; };
       const box = mat(0, 0, 0, 0, room.W, room.D, room.H); box[3] = (room.tl ?? 0) / room.W; box[7] = (room.tr ?? 0) / room.W; add(this.shell, p.row, box);
       for (const it of p.items) {
         const b = this.batch(it.id, p.level); if (!b) continue;
