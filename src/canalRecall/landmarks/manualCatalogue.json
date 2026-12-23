@@ -73490,15 +73490,15 @@
     "materialOverrides": {
       "bronze": "#9a9189",
       "glass": "#5c6f84",
-      "blue": "#6684a2",
+      "blue": "#33383e",
       "white": "#b8bfbf",
-      "canopyGlass": "#6f8396",
-      "frame": "#c4cbd0",
+      "canopyGlass": "#7f9db8",
+      "frame": "#e9eef0",
       "stone": "#9c8d80",
       "dark": "#3a4048",
       "concrete": "#a7a6a1",
       "slate": "#7b7e80",
-      "greyBrick": "#5f7182"
+      "greyBrick": "#87929b"
     },
     "attribution": {
       "title": "Atrium, Strawinskylaan (former NMB hoofdkantoor 1974, Zuidtoren 2018 and the 2018-2019 towers)",
