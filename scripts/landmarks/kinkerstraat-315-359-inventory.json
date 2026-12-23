@@ -12,10 +12,13 @@
   {
    "tag": "w01-339",
    "bearing": 339,
-   "lengthM": 29.0,
-   "centre": [4.8617, 52.3642],
+   "lengthM": 118.5,
+   "centre": [
+    4.8617,
+    52.3642
+   ],
    "evidence": "photo",
-   "panoId": "recording_2025-07-31_08-29-06_00084",
+   "panoId": "recording_2025-07-31_08-29-06_00090",
    "capturedAt": "2025-07-31",
    "checked": true,
    "items": [
@@ -23,28 +26,37 @@
      "id": "bestseller-curved-balcony-corner",
      "kind": "balcony-ironwork",
      "where": "Kinkerstraat 315-319 (s 0-21.0 m): 1985 olive-grey brick corner block with ground shopfront under gallery, 4 storeys of white-framed windows, and curved corner balcony stack",
-     "approxSizeM": [21.0, 15.5],
+     "approxSizeM": [
+      21.0,
+      15.5
+     ],
      "plan": "modelled",
-     "seenIn": "recording_2025-07-31_08-29-06_00084",
-     "how": "greyBrick corner block with concrete shopfront lintel, 4 window storeys, and stacked curved balconies"
+     "seenIn": "recording_2025-07-31_08-29-06_00090",
+     "how": "olive-grey brick with a round glazed bay on the corner, balcony recesses with bowed white railings on both streets, yellow and black panels, and a concrete gallery with balusters over the shops"
     },
     {
      "id": "balcony-axis-1902-row",
      "kind": "balcony-ironwork",
      "where": "Kinkerstraat 321-359 (s 21.0-117.4 m): 18-pand 1902 dark red-brown brick commercial row with 3-axis fronts and centre balconette stacks",
-     "approxSizeM": [96.4, 15.0],
+     "approxSizeM": [
+      96.4,
+      15.0
+     ],
      "plan": "modelled",
-     "seenIn": "recording_2025-07-31_08-29-06_00084",
-     "how": "18 measured 3-axis fronts with centre balconettes at storeys 1-3 and continuous cornice"
+     "seenIn": "recording_2025-07-31_08-29-06_00083",
+     "how": "every house on its measured axes: French windows with flat iron railings, arched heads with yellow mosaic to 341 and flat ones from 343, toothed frieze, cream gutter, zinc hoist dormers"
     },
     {
      "id": "pointed-and-pair-gables",
      "kind": "other",
-     "where": "Kinkerstraat 323, 327-331, 333, 343-345, 353: pointed 1902 gables and tall stepped/curved central gables alternating with roof dormers",
-     "approxSizeM": [96.4, 3.5],
+     "where": "Kinkerstraat 323, 331-333, 343-345 and 353: gables between the runs of roof dormers",
+     "approxSizeM": [
+      96.4,
+      3.5
+     ],
      "plan": "modelled",
-     "seenIn": "recording_2025-07-31_08-29-06_00084",
-     "how": "pointed & stepped gable crowns at measured pand centres + pediment dormers between them"
+     "seenIn": "recording_2025-07-31_08-29-06_00076",
+     "how": "pointed gables on 323 and 353, broad flat-topped double gables on 331/333 and 343/345 with arched attic windows, blind niches and a stone tablet"
     }
    ]
   }

@@ -1,29 +1,38 @@
 {
- "id": "kinkerstraat-315-359",
- "name": "Kinkerstraat 315-359 (Bestseller corner & 1902 balcony-axis row)",
- "category": "ordinary",
- "heightMetres": 18,
- "galleryView": {
-  "yawDeg": -25,
-  "pitchDeg": 16
- },
- "bagYear": 1902,
- "surveyedSource": "BAG panden 0363100012080487..0363100012155496 (19 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11, 2025-07-31).",
- "identity": {
-  "addresses": "Kinkerstraat 315-359 / Jan Pieter Heijestraat (19 BAG panden)",
-  "monuments": "none"
- },
- "materialOverrides": {
-  "brick": "#6d4939",
-  "greyBrick": "#6c6a5e",
-  "stone": "#eceae0",
-  "concrete": "#9a9b94",
-  "frame": "#f1f0e8",
-  "dark": "#26292b",
-  "slate": "#464a4e"
- },
- "attribution": {
-  "title": "Kinkerstraat 315-359 (1985 corner block & 1902 historic balcony-axis row)",
-  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
- }
+  "id": "kinkerstraat-315-359",
+  "name": "Kinkerstraat 315-359 (Bestseller corner & 1902 balcony-axis row)",
+  "category": "ordinary",
+  "heightMetres": 18,
+  "galleryView": {
+    "yawDeg": -25,
+    "pitchDeg": 16
+  },
+  "bagYear": 1902,
+  "surveyedSource": "BAG panden 0363100012080487..0363100012155496 (19 panden) merged via block-pands-prepare.ts (PDOK BAG WFS CC0, 3DBAG LoD2.2 CC BY 4.0); fronts measured from Gemeente Amsterdam panoramas (CC BY 4.0, 2024-12-11, 2025-07-31).",
+  "identity": {
+    "addresses": "Kinkerstraat 315-359 / Jan Pieter Heijestraat (19 BAG panden)",
+    "monuments": "none"
+  },
+  "materialOverrides": {
+    "brick": "#8a6558",
+    "greyBrick": "#8b867c",
+    "bronze": "#74483c",
+    "copper": "#b59c62",
+    "ochre": "#6b6258",
+    "gold": "#8f8574",
+    "stone": "#ebe6d8",
+    "frame": "#f2f0e8",
+    "paintBlack": "#25282b",
+    "concrete": "#a09d95",
+    "slate": "#4d5054",
+    "red": "#7a4a30",
+    "green": "#75695f",
+    "blue": "#a9b4ba",
+    "glass": "#4f6d80",
+    "dark": "#3d4144"
+  },
+  "attribution": {
+    "title": "Kinkerstraat 315-359 (1985 corner block & 1902 historic balcony-axis row)",
+    "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  }
 }
