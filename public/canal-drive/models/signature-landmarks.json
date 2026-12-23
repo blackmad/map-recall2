@@ -1434,21 +1434,21 @@
         "depthMetres": 66.90384674072266,
         "depthCoverage": 1.0458091426738276
       },
-      "triangles": 40951,
-      "bytes": 598516,
+      "triangles": 41921,
+      "bytes": 612680,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "1988126c8e71b45f",
+        "sourceHash": "ec18de5113851e29",
         "buildVersion": 3,
-        "bytes": 198216,
-        "triangles": 10894,
+        "bytes": 201116,
+        "triangles": 11074,
         "far": true
       },
       "lod2": {
-        "sourceHash": "1988126c8e71b45f",
+        "sourceHash": "ec18de5113851e29",
         "buildVersion": 6,
-        "bytes": 39904,
-        "triangles": 1721
+        "bytes": 40488,
+        "triangles": 1750
       }
     },
     "palace-on-the-dam": {
@@ -1807,7 +1807,7 @@
           52.367798989750916
         ],
         "northOffsetDegrees": 0,
-        "source": "Exact current two same-BAG parents and 23 mapped parts including recorded elevated volumes/glazed passage roofs; mapped heights5–22m, complex 3DBAG maximum not assigned to whole component."
+        "source": "Registered outline in 23 parts; roof heights from the national height survey (offices 22.9 m, foyer 15.2, auditorium 22.2, stage tower 31.8); walls read on 23 December 2026 off panoramas TMX7316010203-002541_pano_0001_000129, TMX7316010203-001981_pano_0000_000773, TMX7316010203-000998_pano_0004_001144, TMX7316010203-002310_pano_0000_000190, TMX7316010203-000355_pano_0001_001574, TMX7316010203-001658_pano_0000_001018 and TMX7316010203-002541_pano_0001_000020."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
@@ -1817,7 +1817,7 @@
         "sourceUrl": "https://www.operaballet.nl/stopera-amsterdam",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free shared-palette city-hall and opera ensemble, rebuilt against native current roof/part polygons. Curved marble foyer bays, brick auditorium, stepped office wings, glazed passage canopy and raised volumes preserve source apertures. No imported geometry/textures, whole-parcel cap or proposed future garden interiors."
+        "modifications": "Rebuilt by hand on 23 December 2026 from street panoramas and the height survey: six white marble slabs with great windows round the opera foyer, the brick auditorium and stage tower, brick office fronts with their glass stair drums, the covered street, the gate with the city arms and the marble and glass box over the Amstelhoek. No imported mesh or textures."
       },
       "materialOverrides": {
         "brick": "#8a4c3b",
@@ -1860,21 +1860,21 @@
         "depthMetres": 198.19144439697266,
         "depthCoverage": 1.0002111757851413
       },
-      "triangles": 31311,
-      "bytes": 423864,
+      "triangles": 32500,
+      "bytes": 435360,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "481a4c2736211e24",
+        "sourceHash": "06dcd73f1db906a8",
         "buildVersion": 3,
-        "bytes": 322312,
-        "triangles": 22524,
+        "bytes": 334960,
+        "triangles": 23426,
         "far": true
       },
       "lod2": {
-        "sourceHash": "481a4c2736211e24",
+        "sourceHash": "06dcd73f1db906a8",
         "buildVersion": 6,
-        "bytes": 61908,
-        "triangles": 3343
+        "bytes": 64620,
+        "triangles": 3443
       }
     },
     "teun-de-jager": {
@@ -3678,20 +3678,20 @@
         "depthMetres": 59.73587226867676,
         "depthCoverage": 0.9955978711446126
       },
-      "triangles": 8756,
-      "bytes": 121548,
+      "triangles": 9084,
+      "bytes": 125844,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "10fb28cef01c607c",
+        "sourceHash": "0e77da7e3af53a3a",
         "buildVersion": 2,
-        "bytes": 41088,
-        "triangles": 2112
+        "bytes": 42992,
+        "triangles": 2207
       },
       "lod2": {
-        "sourceHash": "10fb28cef01c607c",
+        "sourceHash": "0e77da7e3af53a3a",
         "buildVersion": 6,
-        "bytes": 16508,
-        "triangles": 844
+        "bytes": 17608,
+        "triangles": 896
       }
     },
     "pontsteiger": {
@@ -252785,13 +252785,13 @@
       "bounds": {
         "min": [
           -20.492151260375977,
-          -3.814697180359872e-8,
-          -21.946636199951172
+          0,
+          -21.764101028442383
         ],
         "max": [
           28.856000900268555,
           19.075000762939453,
-          16.52461051940918
+          16.487092971801758
         ]
       },
       "placement": {
@@ -252799,18 +252799,18 @@
           4.89850918,
           52.37011398
         ],
-        "altitudeMetres": -3.814697180359872e-8,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 49.34815216064453,
-        "heightMetres": 19.075000801086425,
-        "depthMetres": 38.47124671936035,
-        "depthCoverage": 0.780349832035707
+        "heightMetres": 19.075000762939453,
+        "depthMetres": 38.25119400024414,
+        "depthCoverage": 0.7758862880374066
       },
-      "triangles": 12811,
+      "triangles": 10633,
       "bytes": 158544,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {

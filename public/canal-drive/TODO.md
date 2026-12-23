@@ -1314,7 +1314,6 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 - **ATD leftovers:**
   - tighten its row in `geometry-audit-baseline.json` (overhang 5 → 3, zfight 488 → 23 m²);
   - serif lettering and curved glazing are kit gaps.
-- **Stopera leftovers:** the pale wing's shutters and louvres, a pale-panel curtain grid, and the windows under the glass street canopy.
 - **Hash debt:** `modelSourceHashes.json` per-model hashes do not match `computeSourceHashes` on main either (630 of 630 differ), so the next full `build-manual-landmarks` rebuilds every model. Scoping the hash of a shared module to the builders that import it would limit this (see manual-source-hash.ts `sharedNames`).
 
 ## New landmarks 2026-12-06: leftovers (P2)

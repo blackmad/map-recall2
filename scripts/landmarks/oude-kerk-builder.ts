@@ -78,7 +78,9 @@ function chapels(b: BuildingTools) {
   }
   wall(b, fr([-31.2, 16.4], [-31.2, 23.1]), 0, 14, PALE);
   const south1 = fr([0.9, 23.1], [0.9, 31.3]), south2 = fr([11.9, 31.3], [11.9, 16]);
-  for (const F of [south1, south2]) { wall(b, F, 0, 13.8, RED_BRICK); for (const y of [7.5, 8.9, 10.3, 11.7, 13]) band(b, F, 0.1, F.len - 0.1, y, y + 0.17, 0.045, STONE); band(b, F, 0, F.len, 13.5, 13.85, 0.16, STONE); }
+  // the canal side of the transept has a tall window of three lights and, by the choir, the head of a bricked-up one (panorama of 16 June 2025)
+  wall(b, south1, 0, 13.8, RED_BRICK); gothicWall(b, south2, [[0, 0], [south2.len, 0], [south2.len, 13.8], [0, 13.8]], [{t: 5, w: 3.5, y: 5.4, top: 12.7, arch: 0.62, depth: 0.45, tracery: {lights: 3, bars: 1.1}}, {t: 12.4, w: 2.6, y: 10.2, top: 12.5, arch: 0.62, depth: 0.3, tracery: {lights: 2}}], RED_BRICK);
+  for (const F of [south1, south2]) { for (const y of [7.5, 8.9, 10.3, 11.7, 13]) for (const [a, c] of F === south1 ? [[0.1, F.len - 0.1]] : [[0.1, 2.9], [7.1, 10.8], [13.95, F.len - 0.1]]) band(b, F, a, c, y, y + 0.17, 0.045, STONE); band(b, F, 0, F.len, 13.5, 13.85, 0.16, STONE); }
   const north: Bay[] = [
     {u0: -31, u1: -19, ridge: -24.7, v: -25.4, shoulder: 14.2, apex: 22.7, win: [6.2, 6.0, 17.4], wall: PALE},
     {u0: -19, u1: -9, ridge: -14.1, v: -25.4, shoulder: 14.2, apex: 22.7, win: [5.7, 6.0, 17.3], wall: PALE},

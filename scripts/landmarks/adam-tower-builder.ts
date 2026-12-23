@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import {addPolys, type Col, type FR} from './modern-front-kit';
-import {IRON, PALE, PLINTH, RELIEF, column, poly, ringSlab, slab, type Pt} from './monument-front-kit';
+import {IRON, PALE, PLINTH, RELIEF, column, poly, put, slab, type Pt} from './monument-front-kit';
 import {lettering} from './stroke-lettering';
 
 /**
@@ -52,37 +52,44 @@ function glassWall(b: BuildingTools, F: FR, y1 = 8.3, doors: number[] = [], y0 =
   poly(b, f, 0, 0, [[-0.15, at(0) - 0.75], [L + 0.15, at(L) - 0.75], [L + 0.15, at(L) + 0.05], [-0.15, at(0) + 0.05]], 0.34, PLINTH, 0);
   for (const t of doors) { slab(b, f, t, 0.5, 2.3, 2.75, 0.06, DARK, 0.02); for (const s of [-1, 0, 1]) slab(b, f, t + s * 1.1, 0.5, 0.12, 2.9, 0.24, METAL); slab(b, f, t, 3.25, 2.35, 0.14, 0.24, METAL); }
 }
-const hexagon = (b: BuildingTools, F: FR, t: number, y: number, r = 0.72) => { ringSlab(b, F.f, t, y, r, r + 0.13, 0.14, METAL, 0, 6); poly(b, F.f, t, y, Array.from({length: 6}, (_, i): Pt => [r * Math.cos(i * Math.PI / 3), r * Math.sin(i * Math.PI / 3)]), 0.06, 'glass'); };
+type Hole = {t: number; y: number; pts: Pt[]};
+const hexagon = (t: number, y: number, r = 0.72): Hole => ({t, y, pts: Array.from({length: 6}, (_, i): Pt => [r * Math.cos(i * Math.PI / 3), r * Math.sin(i * Math.PI / 3)])});
 /** Long six-sided window. */
-function boat(b: BuildingTools, F: FR, t: number, y: number, w: number, h: number) {
-  const P = (k: number): Pt[] => [[-w / 2 - k, 0], [-w / 2 + h / 3, -h / 2 - k], [w / 2 - h / 3, -h / 2 - k], [w / 2 + k, 0], [w / 2 - h / 3, h / 2 + k], [-w / 2 + h / 3, h / 2 + k]];
-  poly(b, F.f, t, y, P(0.13), 0.05, METAL); poly(b, F.f, t, y, P(0), 0.09, 'glass');
-}
-/** Board-marked dark concrete with its panel joints. */
-function concrete(b: BuildingTools, F: FR, y0: number, y1: number, step: [number, number] | null = null) {
-  const L = F.len, top = (t: number) => step ? (t < step[0] ? y0 : y1) : y0 + (y1 - y0) * t / L;
-  poly(b, F.f, 0, 0, step ? [[0, 0], [L, 0], [L, y1], [step[0], y1], [step[0], y0], [0, y0]] : [[0, 0], [L, 0], [L, y1], [0, y0]], 0.3, PLINTH, -0.3);
-  for (let y = 1.2; y < Math.min(y0, y1); y += 2.35) slab(b, F.f, L / 2, y, L, 0.05, 0.036, IRON, 0, true);
-  for (let t = 4.6; t < L - 1; t += 4.6) slab(b, F.f, t, 0, 0.05, top(t), 0.035, IRON, 0, 'post');
+const boat = (t: number, y: number, w: number, h: number): Hole => ({t, y, pts: [[w / 2, 0], [w / 2 - h / 3, h / 2], [-w / 2 + h / 3, h / 2], [-w / 2, 0], [-w / 2 + h / 3, -h / 2], [w / 2 - h / 3, -h / 2]]});
+/** Board-marked dark concrete with its panel joints; six-sided windows are cut through it, their glass 22 cm back in a light rim. */
+function concrete(b: BuildingTools, F: FR, y0: number, y1: number, holes: Hole[] = [], step: number | null = null) {
+  const L = F.len, D = 0.3, top = (t: number) => step !== null ? (t < step ? y0 : y1) : y0 + (y1 - y0) * t / L, v = (p: Pt) => new T.Vector2(p[0], p[1]);
+  const s = new T.Shape((step !== null ? [[0, 0], [L, 0], [L, y1], [step, y1], [step, y0], [0, y0]] as Pt[] : [[0, 0], [L, 0], [L, y1], [0, y0]] as Pt[]).map(v));
+  for (const h of holes) s.holes.push(new T.Path([...h.pts].reverse().map(p => v([p[0] + h.t, p[1] + h.y]))));
+  put(b, F.f, new T.ExtrudeGeometry(s, {depth: D, bevelEnabled: false}), 0, 0, -D, PLINTH);
+  for (const h of holes) {
+    const grow = (k: number) => h.pts.map((p): Pt => { const l = Math.hypot(p[0], p[1]); return [p[0] * (1 + k / l) + h.t, p[1] * (1 + k / l) + h.y]; }), a = grow(0), c = grow(0.13), n = a.length;
+    addPolys(b, F.f, [{pts: a.map(([t, y]): [number, number, number] => [t, y, -0.22])}], 'glass');
+    addPolys(b, F.f, a.flatMap((p, i) => { const q = a[(i + 1) % n], P = c[i], Q = c[(i + 1) % n], o = 0.09; return [{pts: [[p[0], p[1], o], [P[0], P[1], o], [Q[0], Q[1], o], [q[0], q[1], o]] as [number, number, number][]}, {pts: [[P[0], P[1], 0], [Q[0], Q[1], 0], [Q[0], Q[1], o], [P[0], P[1], o]] as [number, number, number][]}, {pts: [[q[0], q[1], 0], [p[0], p[1], 0], [p[0], p[1], o], [q[0], q[1], o]] as [number, number, number][]}]; }), METAL);
+  }
+  const clear = (y: number) => !holes.some(h => Math.abs(h.y - y) < 1);
+  for (let y = 1.2; y < Math.min(y0, y1); y += 2.35) if (clear(y)) slab(b, F.f, L / 2, y, L, 0.05, 0.036, IRON, 0, true);
+  for (let t = 4.6; t < L - 1; t += 4.6) if (!holes.some(h => h.pts.some(p => p[0] + h.t < t + 0.2) && h.pts.some(p => p[0] + h.t > t - 0.2))) slab(b, F.f, t, 0, 0.05, top(t), 0.035, IRON, 0, 'post');
 }
 
 function pavilion(b: BuildingTools) {
   const W: Pt = [-20.1, -6.2], N: Pt = [-9.8, -16.6], N2: Pt = [-6.3, -20.1], NE: Pt = [1, -12.7], E: Pt = [12.5, -1.3], E2: Pt = [12.7, 3.4], E3: Pt = [17.3, 3.4], E4: Pt = [20.6, 6.7], SE: Pt = [36.8, 23.1], S: Pt = [22.7, 37.1], S2: Pt = [3.3, 17.3], S3: Pt = [3.3, 13], SW: Pt = [-1.1, 12.9];
   const mid: Pt = [13.6, 27.7], midE: Pt = [27.5, 13.8], shrink = (P: Pt[], k: number): Pt[] => { const c: Pt = [P.reduce((a, p) => a + p[0], 0) / P.length, P.reduce((a, p) => a + p[1], 0) / P.length]; return P.map(p => [c[0] + (p[0] - c[0]) * k, c[1] + (p[1] - c[1]) * k]); };
-  column(b, shrink([W, SW, S3, S2, mid, midE, E4, E3, E2, E, NE, N], 0.975), 0.1, 8, IRON); column(b, shrink([mid, S, SE, midE], 0.97), 0.1, 11.2, IRON);
+  column(b, shrink([W, SW, S3, S2, mid, midE, E4, E3, E2, E, NE, N], 0.95), 0.1, 8, IRON); column(b, shrink([mid, S, SE, midE], 0.93), 0.1, 11.2, IRON);
   column(b, shrink([W, SW, S3, S2, mid, midE, E4, E3, E2, E, NE, N], 0.985), 8.1, 0.12, DECK); column(b, shrink([mid, S, SE, midE], 0.98), 11.3, 0.12, PLINTH);
   // grass slope against the north-west end
   b.add((() => { const g = new T.BufferGeometry(), a = [NE[0] - 0.6, 7.9, NE[1] + 0.6], c = [N[0] + 0.3, 7.9, N[1] + 0.5], d = [N2[0], 2.4, N2[1]]; g.setAttribute('position', new T.Float32BufferAttribute([...d, ...c, ...a, ...a, ...c, ...d], 3)); g.computeVertexNormals(); return g; })(), GRASS);
   const sw = wall(W, SW); glassWall(b, sw, 8.3, [15.2]); lettering(b, sw.f, 'LOOKOUT', 9.6, 5.35, 8.2, 1.45, 0.12, WHITE, 0.27);
   glassWall(b, wall(SW, S3)); glassWall(b, wall(S3, S2)); glassWall(b, wall(S2, mid)); glassWall(b, wall(mid, S), 11.6);
   // canal end: louvres over two pairs of doors
-  const end = wall([S[0] + 0.3, S[1] - 0.3], SE), side = wall(SE, E4), n = wall(NE, N2), nw = wall(N, W); concrete(b, end, 11.6, 11.6);
+  const end = wall([S[0] + 0.3, S[1] - 0.3], SE), side = wall(SE, E4), n = wall(NE, N2), nw = wall(N, W); concrete(b, end, 11.6, 11.6, [hexagon(2.4, 2.6, 0.85)]);
   for (const t of [4.4, 14.6]) { slab(b, end.f, t, 8.7, 4.4, 1.7, 0.09, DARK); for (let y = 8.85; y < 10.3; y += 0.24) slab(b, end.f, t, y, 4.4, 0.07, 0.13, IRON, 0, true); }
-  slab(b, end.f, 9.6, 5.1, 4.2, 1.6, 0.09, DARK); hexagon(b, end, 2.4, 2.6, 0.85); for (const t of [9, 14.2]) { slab(b, end.f, t, 0.1, 2.1, 2.5, 0.05, 'glass'); for (const s of [-1, 0, 1]) slab(b, end.f, t + s, 0.1, 0.14, 2.6, 0.13, WHITE); slab(b, end.f, t, 2.6, 2.14, 0.14, 0.13, WHITE); }
+  slab(b, end.f, 9.6, 5.1, 4.2, 1.6, 0.09, DARK); slab(b, end.f, 5.8, 0.3, 4.2, 2.4, 0.09, DARK); for (let y = 0.45; y < 2.6; y += 0.24) slab(b, end.f, 5.8, y, 4.2, 0.07, 0.14, IRON, 0, true);
+  for (const t of [9.4, 16]) { slab(b, end.f, t, 0.1, 2.1, 2.5, 0.05, 'glass'); for (const s of [-1, 0, 1]) slab(b, end.f, t + s, 0.1, 0.14, 2.6, 0.13, WHITE); slab(b, end.f, t, 2.6, 2.14, 0.14, 0.13, WHITE); }
   // plaza side: hexagons over long windows
-  concrete(b, side, 11.6, 8.3, [13.2, 0]); for (const t of [3, 5.3, 8, 11.2, 14, 17.6, 20.6]) hexagon(b, side, t, 5.9); for (const t of [4.2, 9.2, 14.4, 19.4]) boat(b, side, t, 2.4, 3.4, 1.15);
+  concrete(b, side, 11.6, 8.3, [...[3, 5.3, 8, 11.2, 14, 17.6, 20.6].map(t => hexagon(t, 5.9)), ...[4.2, 9.2, 14.4, 19.4].map(t => boat(t, 2.4, 3.4, 1.15))], 13.2);
   slab(b, side.f, 1.1, 4.4, 1.3, 0.22, 0.05, WHITE);
-  concrete(b, n, 8.3, 2.7); boat(b, n, 2.7, 5.4, 2.3, 0.9); for (const t of [2, 4.6]) slab(b, n.f, t, 0.1, 1.9, 2.6, 0.09, DARK); concrete(b, wall(N2, N), 2.7, 8.3);
+  concrete(b, n, 8.3, 2.7, [boat(2.7, 5.4, 2.3, 0.9)]); for (const t of [2, 4.6]) slab(b, n.f, t, 0.1, 1.9, 2.6, 0.09, DARK); concrete(b, wall(N2, N), 2.7, 8.3);
   glassWall(b, nw); glassWall(b, wall(E, NE)); glassWall(b, wall(E4, E3)); glassWall(b, wall(E3, E2)); glassWall(b, wall(E2, E));
   for (const p of [N, W, SW, S3, S2, E3, E4]) b.box(p[0], 0.4, p[1], 0.2, 7.5, 0.2, METAL, Math.PI / 4);
   b.box(S[0] + 0.12, 0, S[1] - 0.05, 0.76, 11.5, 0.76, PLINTH, Math.PI / 4);

@@ -510,16 +510,16 @@
   }
  },
  "oude-kerk": {
-  "sourceHash": "1988126c8e71b45f",
+  "sourceHash": "ec18de5113851e29",
   "buildVersion": 3,
-  "bytes": 198216,
-  "triangles": 10894,
+  "bytes": 201116,
+  "triangles": 11074,
   "far": true,
   "lod2": {
-   "sourceHash": "1988126c8e71b45f",
+   "sourceHash": "ec18de5113851e29",
    "buildVersion": 6,
-   "bytes": 39904,
-   "triangles": 1721
+   "bytes": 40488,
+   "triangles": 1750
   }
  },
  "palace-on-the-dam": {
@@ -561,16 +561,16 @@
   }
  },
  "stadhuis": {
-  "sourceHash": "481a4c2736211e24",
+  "sourceHash": "06dcd73f1db906a8",
   "buildVersion": 3,
-  "bytes": 322312,
-  "triangles": 22524,
+  "bytes": 334960,
+  "triangles": 23426,
   "far": true,
   "lod2": {
-   "sourceHash": "481a4c2736211e24",
+   "sourceHash": "06dcd73f1db906a8",
    "buildVersion": 6,
-   "bytes": 61908,
-   "triangles": 3343
+   "bytes": 64620,
+   "triangles": 3443
   }
  },
  "teun-de-jager": {
@@ -708,15 +708,15 @@
   }
  },
  "adam-tower": {
-  "sourceHash": "10fb28cef01c607c",
+  "sourceHash": "0e77da7e3af53a3a",
   "buildVersion": 2,
-  "bytes": 41088,
-  "triangles": 2112,
+  "bytes": 42992,
+  "triangles": 2207,
   "lod2": {
-   "sourceHash": "10fb28cef01c607c",
+   "sourceHash": "0e77da7e3af53a3a",
    "buildVersion": 6,
-   "bytes": 16508,
-   "triangles": 844
+   "bytes": 17608,
+   "triangles": 896
   }
  },
  "pontsteiger": {

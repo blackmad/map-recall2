@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## Famous buildings measured and rebuilt (2026-12-23)
+
+The triage of 22 December judged these hand-made models poor or silly although riders pass them daily (`routes: 0` in triage.json only meant the ride
+count was missing): De Dokwerker, Munttoren, National Monument, De Waag, Oude Kerk, NEMO, the statues and monuments in the parks, Rijksmuseum,
+Concertgebouw, City Hall and Opera, Zuiderkerk, Dominicuskerk, Walloon Church, Homomonument, Sint-Nicolaaskerk, De Bijenkorf, A'DAM tower.
+
+- **Method:** plan from the mapped outline, every height from the national height survey, every wall read off city panoramas laid on that wall with a
+  metre grid. The panoramas used are named at the top of each `*-builder.ts`. Shared parts: `monument-front-kit.ts` (skins with windows cut through),
+  `modern-front-kit.ts`, `gothic-wall.ts`, `stroke-lettering.ts` (solid letters).
+- **The blank-wall check finds missed windows.** Its photo pairs (`blank-wall-photos.ts`) showed a window row on the wrong floor of the Opera, a shop
+  window missing at City Hall and a tall chapel window missing on the Oude Kerk. Walls that really are plain are in `blank-walls-confirmed.json`.
+- **Limits raised, with reasons:** Oude Kerk 620 KB and Rijksmuseum 700 KB in `check-manual-landmarks.ts` (a whole church with its houses, a museum
+  180 m wide); sticker shares of five models in `window-sticker-baseline.json`, because the audit measures panes in a cut wall skin from its back.
+- **Traps:** a pale bar right in front of glass is moved by `snapOpenings` until it lies in the glass (use a dark frame colour); a colour name with
+  `glass`, `dark`, `frame` or `white` counts as an opening; a wall may not lie on the face of the solid behind it.
+
 ## Hand-made blocks read against street photos: doors, bases, switched-off cuts (2026-12-22)
 
 - **Prinsengracht 791-803** was measured from a boat photo with the wrong scale: its windows stood up to a metre too low, a grey 1 m base covered

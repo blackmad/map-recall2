@@ -26,6 +26,9 @@ const part = (F: FR, t0: number, t1: number): FR => ({f: {...F.f, origin: [F.f.o
 /** The plan point at t along a wall and `d` metres behind it. */
 const at = (F: FR, t: number, d: number): Pt => [F.f.origin[0] + F.f.tangent[0] * t - F.f.n[0] * d, F.f.origin[1] + F.f.tangent[1] * t - F.f.n[1] * d];
 
+/** The same wall one skin further out, for a front hung before a solid. */
+const before = (F: FR): FR => ({f: {...F.f, origin: at(F, 0, -SKIN - 0.03)}, len: F.len});
+
 /** Plan ring drawn in by `d` on every side. */
 function inset(r: Pt[], d: number): Pt[] {
   const s = Math.sign(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0));
@@ -58,18 +61,23 @@ function officeRun(b: BuildingTools, F: FR, o: {door?: [number, number]; /** wid
   const wins = ts.flatMap(t => [
     ...[-1, 0, 1].flatMap(k => [framed(t + k * p / 3, 19.65, 0.92, 1.6), framed(t + k * p / 3, 16.35, 0.92, 1.6)]),
     framed(t, 8.95, p - 0.55, 5.8),
-    ...(o.tall || !free(t, p) ? [] : [framed(t, 6.3, p - 0.55, 1.6), hole(t, 2.6, p - 0.6, 1.9, {back: 'dark'})]),
+    ...(o.tall || !free(t, p) ? [] : [framed(t, 6.3, p - 0.55, 1.6)]),
   ]);
-  const wide = o.tall ? Array.from({length: Math.max(1, Math.round(n / 2))}, (_, i, k = Math.max(1, Math.round(n / 2))) => ({t: F.len * (i + 0.5) / k, w: F.len / k - 1.1})).filter(q => free(q.t, q.w)) : [];
+  const reach = o.door ? o.door[0] - 0.4 : F.len, k = Math.max(1, Math.round(reach / 6.7));
+  const wide = o.tall ? Array.from({length: k}, (_, i) => ({t: reach * (i + 0.5) / k, w: reach / k - 1.1})) : [];
+  // elsewhere the shops have one window under every two bays
+  const m2 = Math.max(1, Math.round(n / 2)), shops = o.tall ? [] : Array.from({length: m2}, (_, i) => ({t: F.len * (i + 0.5) / m2, w: F.len / m2 - 1})).filter(q => free(q.t, q.w));
   for (const q of wide) wins.push(hole(q.t, 0.25, q.w, 7.2, {back: 'dark'}));
+  for (const q of shops) wins.push(hole(q.t, 0.8, q.w, 3.7, {back: 'dark'}));
   if (o.door) wins.push(hole((o.door[0] + o.door[1]) / 2, 0, o.door[1] - o.door[0], 7.6, {back: 'dark'}));
   cutWall(b, F, [[0, 0], [F.len, 0], [F.len, 22.7], [0, 22.7]], wins, BRICK);
   for (const t of ts) {
     for (const k of [-1, 0, 1]) for (const y of [19.65, 16.35]) lights(b, F, t + k * p / 3, y, 0.92, 1.6, 1);
     lights(b, F, t, 13.1, p - 0.55, 1.65, 3); lights(b, F, t, 9.0, p - 0.55, 1.7, 3); slab(b, F.f, t, 11.9, p - 0.55, 0.1, 0.12, PANEL, -0.24, true);
     for (const s of [-1, 1]) slab(b, F.f, t + s * (p - 0.6) / 6, 10.8, 0.08, 2.25, 0.1, STEEL, -0.24, 'post');
-    if (!o.tall && free(t, p)) { lights(b, F, t, 6.3, p - 0.55, 1.6, 3); for (const s of [-1, 0, 1]) slab(b, F.f, t + s * 0.8, 2.6, 0.08, 1.9, 0.08, STEEL, -0.25, 'post'); }
+    if (!o.tall && free(t, p)) { lights(b, F, t, 6.3, p - 0.55, 1.6, 3); }
   }
+  for (const q of shops) { slab(b, F.f, q.t, 4.5, q.w + 0.4, 0.3, 0.12, PANEL); bars(b, F, q.t, 0.8, q.w, 3.7, 4, [2.7]); }
   for (const q of wide) { slab(b, F.f, q.t, 7.45, q.w + 0.5, 0.5, 0.14, PANEL); bars(b, F, q.t, 0.25, q.w, 7.2, 5, [2.7, 4.1]); slab(b, F.f, q.t, 3.6, q.w, 0.7, 0.1, STEEL, -0.25); }
   if (o.door) { const m = (o.door[0] + o.door[1]) / 2, w = o.door[1] - o.door[0]; bars(b, F, m, 0, w, 7.6, 5, [2.4, 4.9]); slab(b, F.f, m, 7.6, w + 0.3, 0.3, 0.12, PANEL); slab(b, F.f, m, 2.4, w, 0.25, 1.1, GREEN, -0.25); }
 }
@@ -107,8 +115,9 @@ function offices(b: BuildingTools) {
   const neSlits: Pt[] = [[1.9, 8.1], [52.9, 59], [105.2, 111.3]], nwSlits: Pt[] = [[26.8, 33], [78.8, 85.8]], K = SKIN;
   // the mass, notched behind each slit and set back by the depth of the brick skin where the windows are cut
   const notch = (F: FR, s: Pt[]) => s.flatMap(([a, c]) => [at(F, a, K), at(F, a, deep), at(F, c, deep), at(F, c, K)]), corner = (F: FR, G: FR): Pt => { const p = at(F, F.len, K); return [p[0] - G.f.n[0] * K, p[1] - G.f.n[1] * K]; };
+  const E1 = wall([106.38, 4.94], [95.34, -2.52]);
   const start = at(NE, 0, K), c2 = corner(NW, SW), c1 = corner(NE, NW), end = at(SW, SW.len, K);
-  mass(b, [start, ...notch(NE, neSlits), c1, ...notch(NW, nwSlits), c2, end, [-32.34, -70.36], [-28.76, -75.77], [101.57, 12.11], [106.38, 4.94], [95.34, -2.52], [95.3, -12.1], [92.24, -14.29]], 0, 22.9, BRICK);
+  mass(b, [start, ...notch(NE, neSlits), c1, ...notch(NW, nwSlits), c2, end, [-32.34, -70.36], [-28.76, -75.77], [101.57, 12.11], at(E1, 0, K), at(E1, E1.len, K), [95.3, -12.1], [92.24, -14.29]], 0, 22.9, BRICK);
   const runs = (F: FR, s: Pt[]) => [0, ...s.map(q => q[1])].map((a, i): Pt => [a, s[i]?.[0] ?? F.len]);
   runs(NE, neSlits).forEach(([a, c], i) => { if (c - a < 3) { const P = part(NE, a, c); cutWall(b, P, [[0, 0], [P.len, 0], [P.len, 22.7], [0, 22.7]], [], BRICK); } else officeRun(b, part(NE, a, c), i === 1 ? {door: [c - a - 7.3, c - a - 1.1]} : i === 2 ? {door: [c - a - 7.1, c - a - 1]} : {}); });
   runs(NW, nwSlits).forEach(([a, c], i) => officeRun(b, part(NW, a, c), i === 0 ? {tall: true, door: [19.4, 25.6]} : i === 2 ? {tall: true} : {}));
@@ -123,8 +132,7 @@ function offices(b: BuildingTools) {
   slab(b, SW.f, big.t, 5.85, big.w + 0.5, 0.35, 0.14, PANEL); bars(b, SW, big.t, big.y, big.w, big.h, 6, [2.7, 3.6]); lights(b, SW, 6, 7.4, 5, 1.6, 3);
   for (const [t, w, y] of slots) bars(b, SW, t, y, w, 20 - y, w > 2 ? 3 : 1, [3, 6, 9], PANEL);
   // east end by the Waterlooplein, with the round stair standing free of it
-  const E1 = wall([106.38, 4.94], [95.34, -2.52]);
-  for (const y of [6.3, 9.6, 12.9, 16.35, 19.65]) for (let i = 0; i < 5; i++) { slab(b, E1.f, 1.6 + i * 2.5, y, 1.2, 1.6, 0.07, PANEL); slab(b, E1.f, 1.6 + i * 2.5, y + 0.12, 0.96, 1.36, 0.12, 'glass'); }
+  cutWall(b, part(E1, 0, E1.len), [[0, 0], [E1.len, 0], [E1.len, 22.7], [0, 22.7]], [hole(6.4, 0.3, 9.2, 4.9, {back: 'glass'})], BRICK); bars(b, E1, 6.4, 0.3, 9.2, 4.9, 6, [1.6, 3.2], IRON); slab(b, E1.f, 6.4, 5.2, 9.5, 0.2, 0.1, IRON);
   stairDrum(b, [98.6, -8.2], 4.5, 0.3, 22.5, 6); b.add(new T.CylinderGeometry(4.85, 4.85, 0.85, 20), BRICK, 98.6, 22.63, -8.2); b.add(new T.CylinderGeometry(4.8, 4.8, 0.4, 20), 'concrete', 98.6, 0.2, -8.2);
   // inner fronts: pale steel and glass over the lower roofs and the covered street
   curtain(b, wall([-79.2, -1.2], [-32.6, -70.0]), 12.5, 22.6); curtain(b, wall([-28.6, -75.65], [101.4, 12.0]), 5.4, 22.6);
@@ -144,13 +152,15 @@ function council(b: BuildingTools) {
   mass(b, [p[1], p[2], low[2], low[3], low[4], p[0]], 0, 8.9, BRICK);
   for (const [F, ts] of [[S, [4.2, 11.4, 18.7, 25.9, 33.2]], [W, [11.8, 19, 26]]] as [FR, number[]][]) {
     const w = 5.6;
-    cutWall(b, F, [[0, 0], [F.len, 0], [F.len, 8.7], [0, 8.7]], ts.flatMap(t => [framed(t, 5, w, 2.4), hole(t, 0.3, w, 3.4, {back: 'dark'})]), BRICK);
+    cutWall(b, F, [[0, 0], [F.len, 0], [F.len, 8.7], [0, 8.7]], [...(F === W ? [hole(3.3, 0.2, 6, 8.3, {back: 'glass'})] : []), ...ts.flatMap(t => [framed(t, 5, w, 2.4), hole(t, 0.3, w, 3.4, {back: 'dark'})])], BRICK);
     for (const t of ts) { lights(b, F, t, 5, w, 2.4, 5); slab(b, F.f, t, 6.05, w, 0.1, 0.1, PANEL, -0.23, true); slab(b, F.f, t, 7.4, w + 0.3, 0.2, 0.12, PANEL); bars(b, F, t, 0.3, w, 3.4, 6, [2.3]); }
     coping(b, F, 8.95);
     // the restaurant's dark steel awning
     const run = F === S ? 14 : F.len - 7, G = part(F, F === S ? 0 : 7, F === S ? 14 : F.len);
     slab(b, G.f, run / 2, 3.85, run, 0.28, 3.4, IRON); for (let t = 0.4; t < run; t += 3.3) slab(b, G.f, t, 0, 0.12, 3.85, 0.12, IRON, 3.1);
   }
+  // the glazed link to the offices, two storeys in a steel grid
+  bars(b, W, 3.3, 0.2, 6, 8.3, 4, [1.7, 3.5, 4.4, 6.4]); slab(b, W.f, 3.3, 3.75, 5.8, 0.85, 0.05, PANEL, -0.24, true);
   coping(b, I, 8.95);
   for (let t = 3; t < I.len - 2; t += 3.6) { slab(b, I.f, t, 5.8, 2.8, 1.9, 0.07, PANEL); for (const s of [-1, 0, 1]) slab(b, I.f, t + s * 0.9, 5.93, 0.8, 1.64, 0.12, 'glass'); }
   mass(b, ring('567321'), 8.8, 15.8, MARBLE); mass(b, ring('591419'), 15.6, 18.9, PALE_GLASS);
@@ -161,6 +171,7 @@ function council(b: BuildingTools) {
   // the single-storey link with the main entrance on the square
   const link = ring('559660'); mass(b, link, 0, 5.3, STEEL, MARBLE);
   const shop = wall([-65.03, 43.06], [-49.03, 19.5]), door = wall([-49.03, 19.5], [-29.35, 32.43]);
+  const end = wall([-71.01, 38.98], [-64.97, 43.06]); slab(b, end.f, end.len / 2, 0.15, end.len - 0.4, 3.95, 0.1, 'dark', 0.01); bars(b, end, end.len / 2, 0.15, end.len - 0.4, 3.95, 5, [2.4], STEEL, 0.1);
   for (const F of [shop, door]) {
     slab(b, F.f, F.len / 2, 4.1, F.len + (F === door ? 0.8 : -0.1), F === door ? 1.25 : 1.12, 1.6, MARBLE, -0.3); slab(b, F.f, F.len / 2, 0.15, F.len, 3.95, 0.1, 'dark', 0.01); bars(b, F, F.len / 2, 0, F.len, 4.1, Math.round(F.len / 1.6), [2.4], STEEL, 0.1);
     for (let t = 0.8; t < F.len; t += 5.9) { const [x, z] = at(F, t, -1.05); b.add(new T.CylinderGeometry(0.22, 0.22, 4.1, 10, 1, true), MARBLE, x, 2.05, z); }
@@ -168,10 +179,10 @@ function council(b: BuildingTools) {
 }
 
 /** One of the six marble slabs before the foyer: seven slots under the coping, then one, two or three storeys of great windows. */
-function marbleSlab(b: BuildingTools, a: Pt, c: Pt, kind: 'tall' | 'two' | 'grid') {
+function marbleSlab(b: BuildingTools, a: Pt, c: Pt, kind: 'full' | 'tall' | 'two' | 'grid') {
   const F = wall(a, c), d = 0.85, L = F.len, groups = [L * 0.28, L * 0.71], w = 6.3, small = 2.75, rows = [3.45, 6.9, 10.35];
   const pair = (y: number) => groups.flatMap(g => [-1, 1].map(s => hole(g + s * (w - small) / 2, y, small, 2.65, {depth: d - 0.05})));
-  const great = (y: number) => groups.map(g => hole(g, y, w, 13.2 - y, {depth: d - 0.05})), wins = [...groups.flatMap(g => [-1, 1].map(s => hole(g + s * (w - small) / 2, 0, small, 2.4, {depth: d - 0.05, back: 'dark'}))), ...(kind === 'tall' ? great(3.45) : kind === 'two' ? [...pair(3.45), ...great(6.9)] : rows.flatMap(pair))];
+  const great = (y: number) => groups.map(g => hole(g, y, w, 13.2 - y, {depth: d - 0.05})), wins = kind === 'full' ? great(0.25) : [...groups.flatMap(g => [-1, 1].map(s => hole(g + s * (w - small) / 2, 0, small, 2.4, {depth: d - 0.05, back: 'dark'}))), ...(kind === 'tall' ? great(3.45) : kind === 'two' ? [...pair(3.45), ...great(6.9)] : rows.flatMap(pair))];
   gothicWall(b, F, [[0, 0], [L, 0], [L, 14.6], [0, 14.6]], wins, MARBLE, d);
   for (const s of [-0.05, L + 0.05]) slab(b, F.f, s, 0, 0.1, 16.8, d - 0.03, MARBLE, -d, 'post');
   // steel lights and the tube rail before every window
@@ -189,7 +200,7 @@ function marbleSlab(b: BuildingTools, a: Pt, c: Pt, kind: 'tall' | 'two' | 'grid
 }
 
 function opera(b: BuildingTools) {
-  const face: [Pt, Pt, 'tall' | 'two' | 'grid'][] = [[[-32.9, 38.7], [-31.04, 57.75], 'tall'], [[-30.55, 59.29], [-21.26, 76.06], 'tall'], [[-20.27, 77.3], [-5.18, 89.05], 'tall'], [[-3.74, 89.77], [14.75, 94.63], 'two'], [[16.33, 94.67], [35.37, 91.82], 'grid'], [[36.81, 91.28], [52.85, 80.92], 'grid']];
+  const face: [Pt, Pt, 'full' | 'tall' | 'two' | 'grid'][] = [[[-32.9, 38.7], [-31.04, 57.75], 'full'], [[-30.55, 59.29], [-21.26, 76.06], 'tall'], [[-20.27, 77.3], [-5.18, 89.05], 'tall'], [[-3.74, 89.77], [14.75, 94.63], 'two'], [[16.33, 94.67], [35.37, 91.82], 'grid'], [[36.81, 91.28], [52.85, 80.92], 'grid']];
   // foyer behind the slabs: glass, with its floors showing in the gaps between them
   const foyer: Pt[] = [[-31.4, 38.4], [-30, 57.2], [-20.2, 75.4], [-4.7, 88], [15.2, 93.2], [35.3, 90.2], [51.3, 80.2], [47.6, 73], [-11.8, 26.9], [-15.9, 12.1]];
   mass(b, foyer, 0, 15.2, 'dark', ROOF);
@@ -207,21 +218,26 @@ function opera(b: BuildingTools) {
   // rehearsal fronts to the covered street and to the bridge
   const N = wall([89.4, 19.5], [16.91, -36.78]), side = wall([46.6, 71.7], [81.87, 26.09]), stage = ring('559654');
   mass(b, ring('567320'), 0, 8.85, BRICK); coping(b, N, 8.9);
-  for (let t = 5; t < N.len - 3; t += 1.65) { slab(b, N.f, t, 5.4, 1.15, 1.7, 0.07, PANEL); slab(b, N.f, t, 5.52, 0.92, 1.46, 0.12, 'glass'); }
+  // a brick skin before the hall, so the windows are cut into it
+  const Nf = before(N), nts = Array.from({length: Math.floor((N.len - 8) / 1.65) + 1}, (_, k) => 5 + k * 1.65);
+  cutWall(b, Nf, [[0, 4.7], [N.len, 4.7], [N.len, 7.8], [0, 7.8]], nts.map(t => framed(t, 5.4, 1.15, 1.7)), BRICK); for (const t of nts) lights(b, Nf, t, 5.4, 1.15, 1.7, 1);
   const A = wall([48.01, 73.18], [86.28, 23.55]), i0 = at(A, 0, SKIN), i1 = at(A, A.len, SKIN);
   mass(b, [stage[0], stage[1], stage[2], i0, i1, stage[5]], 0, 12.6, BRICK);
-  const low = Array.from({length: 24}, (_, i) => 5.5 + i * 1.72), ribbon = [9, 20, 31, 40], keep = (t: number, y: number) => y > 6 || t < 47 || t > 63, gaps = (t: number) => Math.floor((t - 5.5) / 1.72 + 0.01) % 6 !== 5;
-  const wins = [...low.filter(gaps).filter(t => t < 53).flatMap(t => [framed(t, 6.1, 1.3, 1.5), framed(t, 9.3, 1.3, 1.6)]), ...ribbon.map(t => framed(t, 2.9, 9, 1.15)), hole(51, 0, 5.4, 4.4, {back: 'dark'}), hole(59.6, 0, 9, 5.1, {back: 'dark'})];
-  cutWall(b, A, [[0, 0], [A.len, 0], [A.len, 12.4], [0, 12.4]], wins.filter(q => keep(q.t, q.y) || q.back === 'dark'), BRICK);
-  for (const t of low.filter(gaps).filter(t => t < 53)) { lights(b, A, t, 6.1, 1.3, 1.5, 1); lights(b, A, t, 9.3, 1.3, 1.6, 1); }
-  for (const t of ribbon) lights(b, A, t, 2.9, 9, 1.15, 8);
-  slab(b, A.f, 59.6, 5.1, 9.4, 0.3, 0.14, PANEL); for (const y of [1.2, 2.4, 3.6]) slab(b, A.f, 59.6, y, 9, 0.1, 0.08, GREEN, -0.25, true); bars(b, A, 51, 0, 5.4, 4.4, 4, [2.6]);
-  letters(b, A.f, 'NATIONALE OPERA & BALLET', 15.5, 8.05, 0.03, 0.115, 0.08, GILT); coping(b, A, 12.65);
+  // eight groups of four windows, the lower row only over the last five; a ribbon under the first seven; open piers under the eaves
+  const groups = Array.from({length: 8}, (_, k) => 6.4 + 6.2 * k), four = groups.flatMap((g, k) => [0.6, 2, 3.4, 4.8].flatMap(d => [[g + d, 9.1], ...(k > 2 ? [[g + d, 5.9]] : [])])) as Pt[], ribbon = groups.slice(0, 7).map(g => g + 2.7), loggia = Array.from({length: 8}, (_, k) => 9.1 + 6.2 * k);
+  const wins = [...four.map(([t, y]) => framed(t, y, 1.15, 1.45)), ...ribbon.map(t => framed(t, 2.4, 5.2, 1.1)), ...loggia.map(t => hole(t, 10.95, 4.9, 1.35, {back: 'dark'})), hole(52.25, 0.15, 5.3, 4, {back: 'dark'}), hole(2.9, 0.3, 5.4, 11.9, {back: 'glass'})];
+  cutWall(b, A, [[0, 0], [A.len, 0], [A.len, 12.4], [0, 12.4]], wins.sort((p, q) => p.t - q.t || p.y - q.y), BRICK);
+  for (const [t, y] of four) lights(b, A, t, y, 1.15, 1.45, 1);
+  for (const t of ribbon) lights(b, A, t, 2.4, 5.2, 1.1, 4); for (const t of loggia) bars(b, A, t, 10.95, 4.9, 1.35, 5, [0.6], PANEL);
+  bars(b, A, 2.9, 0.3, 5.4, 11.9, 3, [2.6, 4.5, 6.4, 8.3, 10.2]); slab(b, A.f, 30.2, 7.6, 47.6, 0.12, 0.08, PANEL);
+  slab(b, A.f, 52.25, 4.15, 5.5, 0.2, 0.12, PANEL); bars(b, A, 53.8, 0.15, 2.1, 4, 3, [1.4]); slab(b, A.f, 51.1, 0.15, 2.8, 1.1, 0.12, PANEL, -0.3);
+  slab(b, A.f, 59.1, 0.25, 6.4, 4, 0.07, 'dark'); for (const t of [57.2, 59.1, 61]) slab(b, A.f, t, 0.25, 0.08, 4, 0.12, IRON, 0, 'post');
+  letters(b, A.f, 'NATIONALE OPERA & BALLET', 15.6, 7.85, 0.03, 0.13, 0.08, GILT); coping(b, A, 12.65);
   // two pale storeys set back over them, the lower one between brick piers
-  slab(b, side.f, side.len / 2, 12.6, side.len, 6.95, 0.12, PANEL); coping(b, side, 19.65, PANEL);
-  for (let t = 1.6; t < side.len - 1; t += 1.75) for (const [y, h] of [[13.5, 1.6], [16.6, 1.45]]) if (y > 14 || t < side.len - 8) slab(b, side.f, t, y, 1.3, h, 0.1, 'glass', 0.1, true);
-  for (let t = 5.5; t < side.len - 8; t += 7) slab(b, side.f, t, 12.5, 1.1, 3.2, 0.4, BRICK); slab(b, side.f, side.len / 2, 15.65, side.len, 0.18, 0.3, PANEL);
-  slab(b, side.f, side.len - 3.6, 12.5, 7.2, 3.2, 0.42, BRICK);
+  const up = before(side), ups = Array.from({length: Math.floor((side.len - 2.6) / 1.75) + 1}, (_, k) => 1.6 + k * 1.75), rows = ups.flatMap(t => ([[13.6, 1.6], [16.6, 1.45]] as Pt[]).filter(([y]) => y > 14 || t < side.len - 8).map(([y, h]) => [t, y, h]));
+  cutWall(b, up, [[0, 12.6], [side.len, 12.6], [side.len, 19.5], [0, 19.5]], rows.map(([t, y, h]) => hole(t, y, 1.3, h)), PANEL); coping(b, up, 19.65, PANEL, 0.4);
+  for (let t = 5.5; t < side.len - 8; t += 7) slab(b, up.f, t, 12.5, 0.42, 3.2, 0.12, BRICK); slab(b, up.f, side.len / 2, 15.65, side.len, 0.18, 0.2, PANEL);
+  slab(b, up.f, side.len - 3.6, 12.5, 7.2, 3.2, 0.14, BRICK);
 }
 
 /** The covered street between offices and opera, and the brick gate with the city's arms at its mouth. */
