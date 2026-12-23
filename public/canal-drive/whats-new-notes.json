@@ -3,6 +3,116 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The Pulitzer's canal houses each get their own front",
+      "text": "The Pulitzer hotel's row on the Keizersgracht, the shopping arcade on the Raadhuisstraat, the old laboratory on the Nieuwe Achtergracht and the homes on the Surinamestraat are drawn again from street photos.",
+      "where": [
+        4.8839,
+        52.3727
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-pulitzer-amsterdam-before.jpg",
+          "alt": "Flat red and grey boxes in a row",
+          "caption": "Pulitzer Amsterdam, Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-pulitzer-amsterdam-after.jpg",
+          "alt": "Separate canal houses in black, brown, cream and white, with stoops, doors and tall windows",
+          "caption": "Pulitzer Amsterdam, Keizersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-raadhuisstraat-galerij-before.jpg",
+          "alt": "Red brick with a flat dark canopy on thick columns",
+          "caption": "Shopping arcade, Raadhuisstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-raadhuisstraat-galerij-after.jpg",
+          "alt": "A sloping glass canopy on slim columns, pale brick and a stone gate",
+          "caption": "Shopping arcade, Raadhuisstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-nieuwe-achtergracht-129-before.jpg",
+          "alt": "A plain brown wall with a small bent corner",
+          "caption": "Nieuwe Achtergracht 129 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-nieuwe-achtergracht-129-after.jpg",
+          "alt": "Grey-brown brick with white window boxes round the corner, a glass stair tower and the entrance steps",
+          "caption": "Nieuwe Achtergracht 129 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-roodenburgh-surinamestraat-before.jpg",
+          "alt": "A dark red block across the water",
+          "caption": "Surinamestraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              0.47,
+              0.37
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-roodenburgh-surinamestraat-after.jpg",
+          "alt": "A brown and an orange brick block with dark brick bands and a toothed roof edge across the water",
+          "caption": "Surinamestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A real arch into the Sportstraat court",
+      "text": "The Amsterdam School block on the Sportstraat has its round gate back. The red block at the Harmoniehof, the homes on the Valkenburgerstraat and the offices at Haarlemmerweg 333 are drawn again from street photos.",
+      "where": [
+        4.86046,
+        52.34766
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-sportstraat-gratama-oost-before.jpg",
+          "alt": "A broken gate and black strips along the ground floor",
+          "caption": "Sportstraat, Olympiaweg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-sportstraat-gratama-oost-after.jpg",
+          "alt": "A round brick arch into the court, red front doors and small-paned windows",
+          "caption": "Sportstraat, Olympiaweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-harmoniehof-coenen-before.jpg",
+          "alt": "A red wall with a few windows and no doors",
+          "caption": "Harmoniehof, Joh. M. Coenenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-harmoniehof-coenen-after.jpg",
+          "alt": "An orange-red front with full rows of windows, a stair tower and a white-framed door",
+          "caption": "Harmoniehof, Joh. M. Coenenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-valkenburgerstraat-69-before.jpg",
+          "alt": "A dark grey wall with a black strip over the shop windows",
+          "caption": "Valkenburgerstraat 69-165 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-valkenburgerstraat-69-after.jpg",
+          "alt": "Pale brick with a glass door, concrete bands and large shop windows",
+          "caption": "Valkenburgerstraat 69-165 — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerweg-333-before.jpg",
+          "alt": "Grey panels and a black stair window",
+          "caption": "Haarlemmerweg 333 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerweg-333-after.jpg",
+          "alt": "Orange terracotta over pale brick, with a blue glass stair and tall shop windows",
+          "caption": "Haarlemmerweg 333 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Artis library shows its animals",
       "text": "The Artis library has its relief panels, name boards and brick stripes. Micropia's neighbour, Huize Lydia and a row of canal houses on the Prinsengracht are drawn again from street photos too.",
       "where": [
