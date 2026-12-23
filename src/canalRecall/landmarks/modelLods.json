@@ -937,15 +937,15 @@
   }
  },
  "he-hua-temple": {
-  "sourceHash": "0e3729d623346c28",
+  "sourceHash": "a7b4a4420252d93d",
   "buildVersion": 3,
-  "bytes": 116576,
-  "triangles": 6012,
+  "bytes": 114688,
+  "triangles": 5950,
   "lod2": {
-   "sourceHash": "0e3729d623346c28",
+   "sourceHash": "a7b4a4420252d93d",
    "buildVersion": 6,
-   "bytes": 14636,
-   "triangles": 441,
+   "bytes": 13664,
+   "triangles": 396,
    "cap": 700
   },
   "far": true

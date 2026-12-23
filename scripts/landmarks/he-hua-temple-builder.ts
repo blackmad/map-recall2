@@ -1,5 +1,5 @@
 /**
- * FO GUANG SHAN HE HUA TEMPLE, Zeedijk 106-118 (BAG panden 0363100012177921 and 0363100012177927): the Chinese gate of three arches
+ * FO GUANG SHAN HE HUA TEMPLE, Zeedijk 106-118 (BAG pand 0363100012177921): the Chinese gate of three arches
  * between two cream wings with sweeping red gables, the red hall on its terrace in the court behind, and the brick house beside it.
  *
  * Read from Gemeente Amsterdam panoramas (CC BY 4.0) straightened on the BAG line: recording_2025-07-03_03-29-47_02862, _02863 and
@@ -18,7 +18,7 @@ import glyphs from './he-hua-temple-glyphs.json';
 
 type P3 = [number, number, number];
 type Shell = {nativeRing: number[][]; surfaces: Surface[]};
-const src = source as unknown as Shell & {rear: Shell};
+const src = source as unknown as Shell;
 const WALL: Col = 'sandstone', WARM: Col = 'pink', TILE: Col = 'ochre', RED: Col = 'red', BLUESTONE: Col = 'stone', SASH: Col = 'green', TEAL: Col = 'concrete', DEEP: Col = 'blue', GILT: Col = 'gold', INK: Col = 'bronze', BRICK: Col = 'brick', TRIM: Col = 'greyBrick';
 
 const win = (t: number, w: number, y0: number, y1: number): Hole => ({t, w, y0, y1});
@@ -29,7 +29,7 @@ export function buildHeHuaTemple(b: BuildingTools) {
   const fronts = [south, north, southSide, northSide, hall];
   const set = (s: Surface): Surface => ({...s, rings: s.rings.map(r => r.map(p => fronts.reduce(behind, p)))});
   const flat = (s: Surface) => { const y = s.rings[0].map(p => p[1]); return Math.max(...y) - Math.min(...y) < 0.35; };
-  for (const part of [src, src.rear]) addShell(b, {nativeRing: part.nativeRing, surfaces: part.surfaces.map(set)}, {wall: WALL, roof: TILE, roofFor: s => flat(s) || part === src.rear ? 'slate' : TILE});
+  addShell(b, {nativeRing: src.nativeRing, surfaces: src.surfaces.map(set)}, {wall: WALL, roof: TILE, roofFor: s => flat(s) ? 'slate' : TILE});
   wing(south, 6.2, south.len, -1); wing(north, 0, north.len, 1); brickHouse(south, 0.12, 6.2);
   sideWall(southSide, 0.36, southSide.len, 3.05); sideWall(northSide, 0, northSide.len - 0.36, 1.0);
   hallFront(hall); gate(new Front(b, [6.6, 8], [8.6, -13]));
