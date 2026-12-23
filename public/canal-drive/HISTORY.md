@@ -56,6 +56,20 @@ Two causes found from David's 13 older ride notes about broken road (four of the
 - **Not published yet, for the cells after PR 601 (`build:overhangs`, `overhangs.ts`):** a road polygon is drawn whole by the cell of its middle, in full only within
   350 m. 1,944 polygons reach over 50 m into another cell and leave sky there when their own is coarse (Uitdammerdijk 52.38309, 5.00880).
 
+## The land under flush verges, and grey cycle paths draped like red ones (2026-12-22)
+
+- `check:viaducts` failed at 13 viaducts on PR 601. Two causes, both in the drawing; no limit went up.
+- **Flush pieces on slopes.** A verge or the paving inside it lies 3 cm over the land since the dyke-road fix (`f: 1`, it was 10 cm), and the land is drawn in 5 m squares of its own,
+  so on an embankment the land came through the paving (auto-rail-5501-2163: 21 m2 before, 95 after). `sinkUnderFlush.ts` takes the land and the park fills 25 cm down under a flush
+  piece. Ground nothing else covers should stay within 2 cm of where it was: on slopes over 8 % the squares at the piece's edge are cut into sixteen first. In the squares of the
+  Nieuwe Haagseweg and rail-5501 about 950 m2 of land and park no longer comes through; about 215 m2 of open ground drops more than that (up to 25 cm), not visible in a frame there. A park fill goes no
+  further down than the land did round it (`landDrop`), or the land comes through the park (auto-subway-4240-3419, auto-rail-service-6385-2701). Tried instead: raising the
+  flush pieces 4 cm, draping them tighter, and lowering the land by 6 or 15 cm; none brought the test viaducts back.
+- `check:ground-counters`: in the seven panel cells cuts fall by about 730 m2 and shards by 157 m2. Two `steep` ceilings go up by hand (-5_-3 by 16 m2, 2_-4 by 4): sloping paving the land lay over is
+  counted now that it is seen. In the two cells looked at, 98 % or more of the new steep area was that. The city's other cells still have to be counted.
+- **Grey cycle paths.** The bounded drape and the pavement cut of `redDedupe` looked at the red mesh, so a path that turned grey by the paving register lost both
+  and left twice the thin slivers (auto-rail-2096-734, auto-subway-1136-2455). They go by the class `cycle` now, whatever the colour.
+
 ## Park paths in their own material (2026-12-22)
 
 - Every footpath drew as the one pale paving, whatever it is made of. The city's paving register (`Voetpad` rows) names asphalt, half paving (gravel, shells) and unpaved
@@ -132,6 +146,100 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   verges flush since PR 615 lie low enough for the bare land to come through them; those ceilings went up once, by hand.
 - **It does not see:** faults in the bridge and rail models, lane markings, and anything above the ground.
   Every cell is built at full detail, so it also misses pieces that vanish when a far cell is drawn coarse.
+
+## Delivery: one continuous shift (2026-12-22)
+
+David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found
+the door for you. Item 1 of the gameplay plan of 22 Dec (chosen on a card) replaces it, still behind `?delivery=1`; `&deliverySeed=N` repeats a shift.
+
+- **No screens between doors.** `deliveryRuntime.ts` loads into first person beside a stall (`deliveryScene/kit.ts`, `engine/deliveryLayer.ts`) with four
+  bags in the crate (`bikeHud.ts` `bikeCargoGeometry`). Each next bag is dealt and routed where the rider stands (10 to 90 ms), without a reload. One
+  arrival card after the fourth door.
+- **Directions are the game, and they must work.** `routeWay` (`delivery.ts`) names every turn with its side, from the way the bike faces, and never
+  drops one; a street that only changes its name is no turn: "Right along Herengracht, then left onto Nieuwe Spiegelstraat. It is off Spiegelgracht."
+  The first version named big streets without their turns, and on the first whole ride nobody could have followed it.
+- **A door is only handed out when the words lead there.** `wordRider.ts` sends a rider ahead who knows just the ticket and the corner signs; the
+  next door is picked from up to 40 while the customer talks (about 1 ms each). Before it 18 of 42 doors were reached, after it 59 of 60, at most
+  three turns each. Then four whole shifts with the bike's own physics, signed out, no jumping: 16 of 16 doors, 0.97 to 1.07 times the shortest
+  way, 19 to 57 s a door. That check reads the signs by the same rule as the game does, so it says nothing about a person missing one.
+- **Found by riding instead of jumping to doors:** a "Which waterway are you crossing?" card froze the bike on every bridge (`_openQuizPrompt` now
+  opens nothing on a delivery); routes began at the junction behind the rider, so the ticket opened with a false "turn round" (`pathFromRider`); the
+  bike was turned to face its way while drawing and turned back after it (`_faceTo` in game.js); and at 64 m/s a corner sign was gone in a second,
+  so a shift rides at 15 m/s (`?deliverySpeed=`).
+- **Help in steps, never spent:** the next turns in words, a 170 m circle on the minimap (off centre, so its middle is not the answer), the needle.
+  Only the needle costs the sign: the street is then filed as seen, not known. After it, H gives the words again.
+- **The door is a person.** They step out at 110 m, once the buildings there are loaded, and stand in view of where the bag changes hands (12 m): on the
+  pavement, else the edge of the carriageway, else the side of a lane. 16 of 16 doors placed in two test shifts; with pavement only, 5 of 8 Jordaan
+  doors had nobody. Without a place the finish marks the door as before.
+- **Corner signs:** the corner file has one entry per pair of streets, so where three meet the plates were drawn on top of each other and the address
+  itself could be hidden (Tweede Boomdwarsstraat at Lindenstraat). `signPosts` makes one post with all names.
+- The ticket is the riding screen's goal card (`_deliveryGoal`); the bag's heat, warmer/colder and the help strip with its costs are gone.
+
+## The riding screen: one sign, one card (2026-12-22)
+
+David on a delivery round: "look at this fuckin' UI", and on the destination card "what is the mystery street?". About ten plates in as many
+styles: the address twice, the compass beside a minimap with its own N, "0 / 0 named · 0 pts" and "0.00 km" before anything had happened.
+
+- **What a rider needs:** where am I, where am I going, and the map. `overlay/RideHud.tsx` draws the first two in the React overlay: the street
+  sign (blue enamel, the neighbourhood small on it as on the real ones) and one goal card (label, the place on a sign, needle and distance, one
+  sentence, one help button). `game/rideHud.ts` builds the model; the canvas keeps the minimap and what lives in the world.
+- **Said only when there is something to say:** the score after the first answer; the odometer is on the pause and arrival cards; the compass only
+  when no radar shows; keys in the help panel; boat docks within 40 m on a ride with a destination and never on an order; the neighbourhood's
+  photo card on riding into one, not at the start.
+- **Delivery:** the address is on the card once, help answers in place. "Bag hot" and "No closer" are gone from the screen (the warmth still
+  grades the order). The radar's rim arrow was a needle to a door the round hides, so it shows only when the needle does.
+- **The mystery street** was a review stop with its name withheld. The card now says "Ride to a street you have met" and that its name will be
+  asked there.
+- `hudLayout` takes the cards' measured heights (`rideCards`), so the phone's minimap and notices sit under them. `?rideHud=canvas` draws the old
+  plaque, destination card, compass and key strip.
+- **Faults found while playing, same change:** the old canvas title page (rules, a film quote) showed behind the delivery ticket: behind a start card
+  the canvas is now plain paper and the page is gone. Ferry stops, dock markers, the aboard notice and the neighbourhood on the street sign drop
+  a name that gives the open question away (the stop "Buiksloterweg" stood on screen while the Buiksloterweg was asked; `_placeNameNow`). Route
+  setup says which camera a ride opens in (first person, close, chase) instead of always "behind the vehicle". Ride times leave out the seconds
+  a question holds the bike still (`_rideSeconds`); `raceTime` itself still runs, the question budget and pacing count on it.
+- States in Storybook: Canal Drive / Riding screen.
+
+## Junction calls: a street you have met is asked with the handlebars (2026-12-22, behind `?teach=1&calls=1`)
+
+Part two of the same plan. Medium only, off by default. Rules in `game/junctionCall.ts`, the ride's side in `junctionCallRuntime.ts`.
+
+- **The call.** 30 to 140 m before the route turns onto a street met on an earlier ride, the plaque holds "Next: Prinsengracht",
+  every side street on the way to the corner has its own sign, and the route line stops at the first of them. The rider answers by riding into
+  one. The bike never stops.
+- **Only a real choice.** At least two other streets are signed, the next corner is a bend of 35 degrees or more, and it is over 150 m from the
+  destination, whose pin and arrow would answer it. Each street once a ride. 24 random routes of 0.9 to 2.7 km in the centre gave 36 calls.
+- **A wrong turn costs nothing.** The right sign lights for 8 s and the route is planned again from where the rider is. No attempt is counted.
+- **A right turn earns the sign** on the arrival card, and is filed as exposure rather than a name recalled: the signs were up.
+- **No street cards at all with it on.** A street entered without a call shows its sign. The asked name is withheld from map labels, the
+  destination and place names while the call is open; landmark and bridge questions wait.
+- The line is drawn on these rides even where the difficulty hides it, since where it stops is the question.
+- **Following the route is never wrong.** Within 12 m of it no turn is judged: Westeinde to the Weteringschans crosses a piece of the Frederiksplein.
+- **Bridge names are not streets.** The route names a deck after its bridge ("Brug 69"); a first version called that a turn, and following the
+  route was then judged wrong. Route names now give the street the deck carries.
+- `tests/e2e/junction-calls.spec.ts`: Weteringstraat to the Prinsengracht, one right and one wrong turn, and ten random rides that follow
+  the route exactly and may never be told they turned wrong.
+
+## Teach first, and a ride that starts at once (2026-12-22, behind `?teach=1` and `?ride=go`)
+
+Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; David picked it on a card), with change 7 of the
+17 December rethink. Off by default until David has played `/ride?teach=1&ride=go`. Rules in `game/teachFirst.ts`.
+
+- **Why.** Most streets read "???" on the plaque while the rider was on them, and the name came only after they had left. Cards asked
+  about streets the game had never shown, and the arrival card closed with a ribbon and percentages.
+- **A first ride asks nothing.** "First" is a recall store that holds nothing for the city when the ride is set up (`hasMetAny`). No street,
+  crossing or landmark question opens; the plaque counts streets met in place of "0 / 0 named, 0 pts".
+- **Only what was met is asked.** A street never met shows its name from the first frame on it, and its sign goes up where the question would
+  have opened. Bridges and the water under them are named the same way. A landmark counts as met once asked, noticed, or on a card on an
+  earlier ride.
+- **At most one street card a minute** (`TEACH_ASKS_PER_MINUTE`), or fewer if the rider set fewer: a first ride meets about ten streets, and the
+  ordinary five a minute would ask them all on the second. A met street that is not asked shows its sign at once, never "???" and the name later.
+- **A named place, always.** With it on, a review ride may not end on a due street with its name hidden ("the mystery street"); such a street
+  waits for a ride that passes it. The start line says how many streets on the way the rider has met.
+- **Arrival.** Signs earned, streets met and distance; no ribbon, percentages, fraction, points, time or personal best.
+- **`?ride=go`** starts without route setup or the flight over the city: saved settings, or the bike from behind on a surprise route for a new rider. Settings and route
+  setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
+  clears the address.
+- `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.
 
 ## Upstairs windows above shops are back (2026-12-22)
 
@@ -1231,8 +1339,6 @@ Both faults come from a random ride over 40 streets, one per 1.1 km cell, frames
 - `check:under-rail-edges` judges a faulty street with the cells round it: 90 hole points before, of which 89 were ground the next
   cell draws.
 
-
-
 ## Park walls open where a path crosses them (2026-12-19)
 
 - David on the Geert Geertsenbrug (feedback 9f353ddb): "this bridge has issues still (brown wall)". The survey's park wall ran
@@ -2305,7 +2411,6 @@ retail fit could not reach it: the kit gained clear panels with an interior, gla
   `bunkerstation-slurink` (on w280034281). New `scripts/landmarks/tall-ship-kit.ts` (square rig, furled yards,
   shrouds, stays, bowsprit; tested). Kit limits: no running rigging or set sails, simplified carving, boxed stern
   galleries, no lettering.
-
 
 ## Ground v2 re-landed (default off), viaduct census, hitch notes closed (2026-12-17)
 
@@ -5691,7 +5796,6 @@ The worst thing in frame was a blank slab at Kinkerstraat 86–88. It was not a 
 
 User on F1b: "these roads should probably figure out 'I don't dip down'" (Lelylaan slip 7382983 over the Slotervaart). `?bankClimb` (default on): where a way deck dips > 0.3 m below the line between its bank tops, the deck extends up the banks (≤ 30 m, > 4 % climb) and bundled dual carriageways climb as one deck (`wayDecks.ts`); embankment sides slope 1:2 up to 8 m (`surface.ts`); the bridge kit stays on the bridge itself (`groundCell.ts` `kitDeck`); a polygon inside one deck ignores a higher climbed deck it lies outside (`roadSurfaces.ts`). The first trial opened a hole beside the slip because the bundled main carriageway stayed low while `deckLevelHeight` lifted its asphalt to the slip. Crossings dipping > 0.3 m: 28 → 19; > 1 m: 10 → 4. Pins `BANK_DIPS` in bridge-feedback-pins; rail-joins allow-list 722 → 718.
 
-
 ## Café fronts glazed; signature awnings stop at corners (2026-11-14)
 
 This came from feedback 7be6c55a, about café Hendrix on the Bilderdijkkade / De Clercqstraat corner. Hendrix is an OSM `amenity=pub`, so it gets `shopBar`.
@@ -5717,7 +5821,6 @@ The new plan makes the row the unit. Unstated fields take the series value or a 
 ## Coarse shells per world cell (2026-11-14)
 
 Feedback 748b1a8f (bare blocks while panning). Reproduced on production only with a drag (`scripts/pan-fill.mjs`; a single jump filled in 0.2–2.2 s; the note's pan was 1.29 km, not 3.9). Network was not it (all CDN hits, ~20 ms). In storybook (no baked tier) the runtime coarse shell was one chunk per z14 tile; each world-cell top-up changed the tile's list, so the whole tile rebuilt (0.4–2.1 s) and the next top-up made it stale before it landed. `coarseSplit.ts` keys coarse shells `coarse:x/y~i_j` (tile ∩ world cell) so a top-up builds only the new cell (`?coarseSplit`, desktop on, touch off). Local A/B at production latency: bottom-of-screen bare-seconds during the drag 1.7–3.2 → 0.6–1.0, settle after the drag 1.6–5.8 s → 0.9–1.1 s; 0 stale builds; parked triangles 243k → 224k. Next levers: world-cell reads pinned to one worker queue behind coarse builds; own-ground workers saturated for the whole drag; `?asset=` models could be immutable.
-
 
 ## View priority while detached (2026-11-14)
 
@@ -5785,16 +5888,13 @@ User on F1b: "this is almost worse - before there was just a seam line, now ther
 
 The Pontsteiger's chequer (feedback a4013653) was `cultural-builders.ts` `grid()` laying a window grid on every face of every box; coplanar leg/skybridge faces got two grids out of phase. `landmarks/wallGrid.ts` `planWallGrids` merges coplanar faces (0.5 m) into one wall with one phase and drops panes at least half covered by another box; byte-identical for lone faces (only melkweg changed, 15 buried panes). The Pontsteiger got its own photo-based builder (`pontsteiger-builder.ts`) with new kit parts `staggeredOpenings.ts` and `warrenTruss.ts`. Massing (leg widths, ~51 m soffit vs OSM min_height 58) is a judgement call between photos and OSM.
 
-
 ## Unlisted walls take the window grid (2026-11-14)
 
 Feedback 21dc1e32 / 174d2455 / 9aa8d03b ("no windows, really?"): large recipes drew every wall not in `intent.walls` blank when `otherWalls` was `blank`, so walls nobody had a photo of became flat planes (Buitenzagerij 45's gallery spine, Kromhout's west halls); Kazerne Hendrik's builder had no openings on its curved west wall. `buildingRecipe/otherWalls.ts` now gives unlisted walls the shader grid unless the intent cites a photo in `blankWalls`; party panels never take it. Of 99 re-fitted installs, a Node before/after sheet with panorama crops (`_pruned-sheets/blank-walls/review/`) passed 60; 31 holds (metal/glass halls, car parks, tall single-room halls, photo-blind gables) and 8 needs-photo sit in `held-installs.json`. Pinned in `feedbackBlankWalls.test.ts`. Buitenzagerij's card said Jordaan; it now says Amsterdam-Noord.
 
-
 ## Set-back crowns need evidence (2026-11-14)
 
 Feedback 09e7bce0 / 6070a7e5: the blue glazed top storey on generic flat roofs was `contemporaryFamily.ts` drawing a set-back crown for 35 % of 2005+ housing pands ≥ 14 m by hash (852 pands); a 12-roof PDOK sample showed solar fields and plant, never an inset glass storey. Crowns now need the `setback` tag (`scripts/newbuild/front-tags.json` → `contemporary-walls.json`), seeded with Houthavenkade 26 and Revaleiland 437: 852 → 2. The crown was also its own `<pand>:setback` mesh range, so landmark suppression, ghosting and picking missed it and Grasweg 116-124's crown floated over `grasweg-116.glb`; `MeshBuilding.rangeOwner` folds it into its pand's range. Pinned by `check:roof-glazing` (in check:canal:rest).
-
 
 ## Box-UV landmark glass (2026-11-14)
 

@@ -357,6 +357,8 @@ export interface ReviewRouteInput {
   recentIds?: readonly string[];
   /** The rider's practised places, for the fame tier (none = a new rider). */
   samples?: readonly MasterySample[];
+  /** False: the ride may not end on a due street whose name is hidden (teachFirst.ts). Default true. */
+  allowStop?: boolean;
 }
 
 export interface ReviewRoutePick {
@@ -484,7 +486,8 @@ function pickReviewRouteUnfiltered(input: ReviewRouteInput): ReviewRoutePick | n
   // best such pair travels as the last runner-up, so it is planned only when
   // nothing ahead of it rides as many due names.
   let stopPair: Pair | null = null;
-  for (const from of froms) {
+  // Teach first: a ride always ends at a named place, so an uncovered name waits for a ride that passes it.
+  if (input.allowStop !== false) for (const from of froms) {
     for (const place of uncovered) {
       const km = kmBetween(from, place);
       if (km < REVIEW_MIN_TRIP_KM || km > maxKm) continue;
@@ -837,6 +840,7 @@ export {
   pointInGeocodeViewbox,
   resolveGpsOrigin,
 } from './gpsOrigin.ts';
+export { quickStartPatch } from './teachFirst.ts';
 export { FREE_RIDE_START_ROTATION, freeRideGpsStart, nextFreeRideStart } from './freeRideStart.ts';
 
 // Today's ride (dailyRide.ts): the surprise picker's draws seeded by the date,
