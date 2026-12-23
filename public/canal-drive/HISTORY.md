@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Click a shop, get the shop (2026-12-23)
+
+David: "when I click a business, I want the info card to be info about the business and a link to it somewhere". A click on any shopfront said only
+"BUILT 1635".
+
+- **Data** (`npm run shops:directory`, 12 s, no network; sources `data/shops/listings.json.gz`, refreshed by `npm run shops:listings`): every front the
+  ride letters, matched to OpenStreetMap or Overture. 13,229 fronts, 12,002 with a business: website 8,777 (52 of them the chain's), Wikipedia 940 (66
+  about the shop itself, the rest the chain), OpenStreetMap 10,394, Google Maps search link all, readable hours about 4,900. The 1,227 others (register
+  guesses, vacant, red light) get no business card. Tiles of about 8 KB load on the first click, nothing at the start.
+  **After a change to shop-templates.json run `npm run shops:directory`**; `check:shops-directory` fails otherwise. `shops/index.json` is for search.
+- **Which shop** (`shopDirectory/pick.ts`): the pick's real surface point (`surface`), up to 4.2 m above the street, against each shop's own span of wall.
+  Glass set back in an arcade counts when the look passes through the street wall (Kinkerstraat 89). Higher clicks stay the building's.
+- **Card** (`overlay/ShopCard.tsx`, model `shopDirectory/card.ts`, game side `game/shopRuntime.ts`): in the overlay, because its links must be links.
+  Hours that are not plain ("by appointment", weeks of the year) are left out rather than guessed.
+- **Spoilers:** on a ride with questions the address, Google Maps and OpenStreetMap follow the map labels' rule: only for a street already told or known,
+  never the asked one. A delivery round never shows them.
+- **Outline:** one frame round the shop's front (`HighlightFocus.front`); the old highlight traced every window bar and washed the pavement.
 ## Shops by what they sell, and no board without a name (2026-12-23)
 
 - **Why:** David on the Elandsgracht: "what is in the front of the rum baba window?" (a coffee roaster filed as a deli, with the deli's jars), then "maybe use 4sq to

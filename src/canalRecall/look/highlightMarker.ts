@@ -192,6 +192,30 @@ export function beaconAlpha(distanceM: number): number {
   return 1 - (1 - BEACON_FAR_ALPHA) * t * t * (3 - 2 * t);
 }
 
+export const FRONT_BAR_M = 0.09;
+export const FRONT_OFFSET_M = 0.3;
+/**
+ * A rectangle's outline (four bars, inside the span) on a wall from `a` to `b`, `offsetM` in front of it towards `from`: flat
+ * triangles, metres about the anchor.
+ */
+export function frontOutline(a: readonly [number, number], b: readonly [number, number], from: readonly [number, number], heightM: number,
+  barM = FRONT_BAR_M, offsetM = FRONT_OFFSET_M): number[] {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+  if (!(len > barM * 2)) return [];
+  const ux = (b[0] - a[0]) / len, uy = (b[1] - a[1]) / len;
+  const side = (from[0] - a[0]) * -uy + (from[1] - a[1]) * ux >= 0 ? 1 : -1, nx = -uy * side * offsetM, ny = ux * side * offsetM;
+  const out: number[] = [], foot = 0.18;
+  const quad = (s0: number, s1: number, z0: number, z1: number) => {
+    const at = (s: number, z: number) => [a[0] + ux * s + nx, a[1] + uy * s + ny, z];
+    out.push(...at(s0, z0), ...at(s1, z0), ...at(s1, z1), ...at(s0, z0), ...at(s1, z1), ...at(s0, z1));
+  };
+  quad(0, len, heightM - barM, heightM);
+  quad(0, len, foot, foot + barM);
+  quad(0, barM, foot + barM, heightM - barM);
+  quad(len - barM, len, foot + barM, heightM - barM);
+  return out;
+}
+
 const RING_VERTEX = /* glsl */ `
 attribute float aAlpha;
 varying float vAlpha;
@@ -230,7 +254,7 @@ void main() { gl_FragColor = vec4(accent, opacity * (1.0 - vUp) * (1.0 - vUp) * 
 export function focusKey(focus: HighlightFocus | null | undefined): string | null {
   if (!focus) return null;
   const f = focus as any;
-  return JSON.stringify([f.lngLat ?? null, f.ids ?? null, f.polygons ?? null, f.heightM ?? null, f.baseM ?? null, !!f.hull]);
+  return JSON.stringify([f.lngLat ?? null, f.ids ?? null, f.polygons ?? null, f.heightM ?? null, f.baseM ?? null, !!f.hull, ...(f.front ? [f.front.wall] : [])]);
 }
 
 export interface HighlightMarkerOptions {
@@ -268,7 +292,7 @@ export class HighlightMarker {
    * three's shader-stage ids, so an identical new one got a new program key and a fresh link (~60 links in 10 s while
    * the game re-set the same landmark during a zoom-out).
    */
-  private materials: { ring?: any; beacon?: any; hull?: any } = {};
+  private materials: { ring?: any; beacon?: any; hull?: any; front?: any; frontBehind?: any } = {};
   /** Last frame's small-target boost (footprint share of the frame, weight, shortfall). */
   lastBoost = { share: 0, weight: 0, shortfall: 0 };
   /** Small-target latch (smallTargetBoostLatched) and the two shares last measured (footprint, model extent). */
@@ -331,6 +355,7 @@ export class HighlightMarker {
     this.local = mercatorFromLocal(anchor, this.altitude);
     // Only a real footprint gets the small-target boost (the 12 m circle stands for "unknown").
     if (focus.polygons?.length) this.radiusM = Math.sqrt(ringsArea(focus.polygons.map(p => localRing(p[0] ?? [], anchor))) / Math.PI);
+    if (focus.front) { this.addFront(focus.front, anchor); this.map.triggerRepaint?.(); return; }
     if (this.recipe.ring) {
       const positions: number[] = [], alphas: number[] = [], index: number[] = [];
       for (const ring of ringOutlines(focus.polygons, anchor)) {
@@ -416,6 +441,26 @@ export class HighlightMarker {
       this.raf = requestAnimationFrame(tick);
     }
     this.map.triggerRepaint?.();
+  }
+
+  /** The outline of one shop's front; where an awning or a tree covers it, it still shows faintly. */
+  private addFront(front: NonNullable<HighlightFocus['front']>, anchor: LngLat): void {
+    const THREE = this.THREE, [x0, y0, x1, y1] = front.wall;
+    const [a, b, from] = localRing([[x0, y0], [x1, y1], front.from], anchor);
+    const positions = frontOutline(a, b, from, front.heightM);
+    if (!positions.length) return;
+    for (const [name, depthTest, opacity] of [['front', true, 1], ['frontBehind', false, 0.35]] as const) {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      g.setAttribute('aAlpha', new THREE.Float32BufferAttribute(new Array(positions.length / 3).fill(1), 1));
+      g.computeBoundingSphere();
+      const m = this.materials[name] ??= new THREE.ShaderMaterial({ uniforms: { accent: { value: this.accent }, opacity: { value: opacity } }, vertexShader: RING_VERTEX, fragmentShader: RING_FRAGMENT,
+        transparent: true, depthWrite: false, depthTest, side: THREE.DoubleSide });
+      const mesh = new THREE.Mesh(g, m);
+      mesh.name = `highlight-marker/${name}`;
+      mesh.renderOrder = 6;
+      this.root.add(mesh);
+    }
   }
 
   /** The highlighted building's anchor (footprint centroid) and roof height, metres; null when nothing is highlighted. */
