@@ -152,6 +152,8 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   // Two rows of house fronts that took ~33 KB each at the default cap (2026-12-23)
+  // Frascati (2026-12-23): plain volumes behind two fronts
+  'frascati': 500,
   'bloemgracht-121-129': 600, 'nieuwezijds-voorburgwal-159-177': 700,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 600,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,

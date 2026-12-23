@@ -497,6 +497,7 @@ import {buildDeKrakeling} from './de-krakeling-builder';
 import {buildParadiso} from './paradiso-builder';
 import {buildAllardPierson} from './allard-pierson-builder';
 import {buildMelkweg} from './melkweg-builder';
+import {buildFrascati} from './frascati-builder';
 import {buildHuizeLydia} from './huize-lydia-builder';
 import {buildMicropiaLedenlokalen} from './micropia-ledenlokalen-builder';
 import {buildStadsschouwburg} from './stadsschouwburg-builder';
@@ -1425,7 +1426,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='wg-pesthuislaan-2-88')buildWgPesthuislaan288(w,d,helpers);
     else if(['occii','ketelhuis'].includes(id))buildIndependentCinemaLandmark(id,w,d,helpers);
     else if(['wereldmuseum-amsterdam','dutch-resistance-museum'].includes(id))buildEasternBankMuseumLandmark(id,w,d,helpers);
-    else if(['brakke-grond','frascati','boom-chicago'].includes(id))buildNesRozentheaterLandmark(id,w,d,helpers);
+    else if(id==='frascati')buildFrascati(helpers);
+    else if(['brakke-grond','boom-chicago'].includes(id))buildNesRozentheaterLandmark(id,w,d,helpers);
     else if(['foam','huis-marseille','ons-lieve-heer-op-solder'].includes(id))buildCanalMuseumLandmark(id,w,d,helpers);
     else if(id==='rem-eiland')buildRemEiland(w,d,helpers);
     else if(id==='midwest')buildMidwest(w,d,helpers);

@@ -8383,20 +8383,38 @@
         "sourceUrl": "https://www.frascatitheater.nl/nl/contact-en-route-hvkz",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free low-poly reconstruction from primary venue/heritage architecture references, current BAG outlines and mapped 2025 3DBAG height; no imported meshes or textures."
+        "modifications": "Original texture-free geometry on the BAG outline and 3DBAG heights: the brick Nes front with its eight arches and the plastered canal house, read from Gemeente Amsterdam panoramas (CC BY 4.0) of 2021 and 2025. No imported mesh or photo pixels."
       },
       "bagYear": 1817,
+      "materialOverrides": {
+        "brick": "#a97c56",
+        "ochre": "#8f5a3a",
+        "white": "#e9e6db",
+        "concrete": "#77787a",
+        "stone": "#e5dfcc",
+        "greyBrick": "#54453c",
+        "slate": "#4d535b",
+        "glass": "#5f8597",
+        "dark": "#25292c",
+        "paintBlack": "#3a4046",
+        "red": "#b23a34",
+        "bronze": "#8a6a3c",
+        "green": "#5f8344",
+        "gold": "#d6a740",
+        "blue": "#3f7fa8",
+        "pink": "#cf8f95"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -18.929515838623047,
+          -18.899999618530273,
           0,
-          -27.70784568786621
+          -28.394989013671875
         ],
         "max": [
-          19.91385841369629,
-          19.450000762939453,
-          26.735000610351562
+          19.899999618530273,
+          16.100000381469727,
+          26.82844352722168
         ]
       },
       "placement": {
@@ -8410,25 +8428,26 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 54.44284629821777,
-        "heightMetres": 19.450000762939453,
-        "depthMetres": 38.843374252319336,
-        "depthCoverage": 1.01843754995969
+        "widthMetres": 55.223432540893555,
+        "heightMetres": 16.100000381469727,
+        "depthMetres": 38.79999923706055,
+        "depthCoverage": 1.0173002969501375
       },
-      "triangles": 3684,
-      "bytes": 71832,
+      "triangles": 7854,
+      "bytes": 127732,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c04d7e3fb2345dbc",
+        "sourceHash": "3396d9692ae9e186",
         "buildVersion": 2,
-        "bytes": 38876,
-        "triangles": 794
+        "bytes": 50100,
+        "triangles": 1810
       },
       "lod2": {
-        "sourceHash": "c04d7e3fb2345dbc",
+        "sourceHash": "3396d9692ae9e186",
         "buildVersion": 6,
-        "bytes": 6772,
-        "triangles": 207
+        "bytes": 13424,
+        "triangles": 480,
+        "cap": 500
       }
     },
     "boom-chicago": {

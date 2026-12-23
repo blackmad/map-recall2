@@ -84,6 +84,7 @@
   {"id": "fire-station-nico", "at": [4.909796, 52.370454], "bearing": 312.6, "width": 12, "bottom": 0, "height": 6.3, "what": "closed brick beside the engine doors", "photo": "recording_2025-06-19_06-21-49_01427", "date": "2025-06-19"},
   {"id": "fire-station-teunis", "at": [4.863544, 52.384506], "bearing": 177.1, "width": 12.5, "bottom": 0, "height": 7.3, "what": "plain wall", "photo": "2025_10_02_08_06_04_00477", "date": ""},
   {"id": "fire-station-zebra", "at": [4.95472, 52.396274], "bearing": 245.9, "width": 4.8, "bottom": 0, "height": 17.5, "what": "plain wall", "photo": "recording_2025-09-24_07-43-16_00274", "date": "2025-09-24"},
+  {"id": "frascati", "at": [4.893596, 52.370419], "bearing": 275, "width": 14.1, "bottom": 11, "height": 5.1, "what": "stage house 3 m behind the front; from the Nes only sky shows over the gutter", "photo": "recording_2025-06-30_05-16-46_01156", "date": "2025-06-30"},
   {"id": "garage-noord", "at": [4.925707, 52.385625], "bearing": 32.8, "width": 10, "bottom": 0, "height": 6.5, "what": "plain wall", "photo": "TMX7316060226-000022_pano_0008_004260", "date": ""},
   {"id": "gebouw-parnas", "at": [4.867716, 52.342648], "bearing": 177.1, "width": 14.5, "bottom": 14, "height": 17.5, "what": "white panel end wall", "photo": "recording_2025-09-29_14-53-32_02103", "date": "2025-09-29"},
   {"id": "gebouw-parnas", "at": [4.868764, 52.342961], "bearing": 177.1, "width": 14.5, "bottom": 14.3, "height": 17.3, "what": "curtain wall, already drawn", "photo": "recording_2025-07-29_10-56-07_01820", "date": "2025-07-29"},

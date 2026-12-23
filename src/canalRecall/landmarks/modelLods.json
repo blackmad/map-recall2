@@ -1289,15 +1289,16 @@
   }
  },
  "frascati": {
-  "sourceHash": "c04d7e3fb2345dbc",
+  "sourceHash": "3396d9692ae9e186",
   "buildVersion": 2,
-  "bytes": 38876,
-  "triangles": 794,
+  "bytes": 50100,
+  "triangles": 1810,
   "lod2": {
-   "sourceHash": "c04d7e3fb2345dbc",
+   "sourceHash": "3396d9692ae9e186",
    "buildVersion": 6,
-   "bytes": 6772,
-   "triangles": 207
+   "bytes": 13424,
+   "triangles": 480,
+   "cap": 500
   }
  },
  "boom-chicago": {
