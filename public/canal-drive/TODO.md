@@ -161,7 +161,7 @@ Free for Antigravity:
 
 ### P0 small broken road pieces (plan doc section 16; HISTORY 2026-12-22 has what is done)
 - 52 of 1,122 measured bridges still climb more than 16 % over 2 m (`scripts/own-ground/check-bridge-ramps.known.json`); not looked at one by one.
-- **Red cycle paths you can see but not ride (2026-12-23):** 227 pieces (5.7 ha) inside the riding network have no route way under them: 88 have no OSM way within 4 m, 58 lie on an OSM footway, 34 on an OSM cycleway the extract dropped, 20 on works, 27 other. Give them ways (as park paths have) and a check whose count may only fall. Found after ride note 87b4c64d (Weteringcircuit), which itself could not be repeated.
+- **Red cycle paths you can see but not ride, what is left (2026-12-23):** 216 pieces, 4.7 ha (`npm run check:red-paths -- --list`), after 109 fell away with `red-paths-v1`. Most have no OSM way within 4 m (along the A4 at Sloten 52.3393,4.8017; Duivendrecht 52.3388,4.9510): they need a centreline from the survey piece itself. The rest are works or closed to bikes.
 - **Tree islands and quay pavements that end in a blunt kerb (Nicolaas Witsenkade, 52.35811,4.89832, heading 69):** the raised kerb stops in mid-paving and road meets pavement in a straight line without one.
 - **Quay wall hole and a kink in the railing where the Wisbybrug lands** (Houthavens, 52.3953,4.8791, OSM way 840840180): the wall is in the built cell, so look at the game's picture first.
 - Small sideways steps at the quay corners of BRU0013, BRU0877 and BRU1331, new with the approach ramps (`deck-cliff-census.ts`: 4, 3 and 8 sample pairs).

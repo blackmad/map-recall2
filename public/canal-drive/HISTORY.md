@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Cycle paths you could see and not ride (2026-12-23)
+
+- **325 drawn cycle paths inside the network, 8.2 ha, had no way on them.** Found after ride note 87b4c64d ("not letting me bike here", Weteringcircuit; that spot itself could not be
+  repeated). The routing extract is older than the map the ground is drawn from, stops at the city's border, and holds some bridges only as their deck's outline, which the loader drops.
+- `red-paths-v1.json` (`redPaths.ts`, `stage-red-paths.ts`) brings in every OSM way with 60 % of its length on a drawn cycle path and no ban on bikes: 338 ways, 35.6 km, after the alleys so
+  every earlier way keeps its index, without a name so none is a quiz street. `?redPaths=0` leaves them out. A way that starts on the network and ends nowhere stays (`keepStubs`): a
+  path you can ride to its end beats one that stops you at its start.
+- 216 pieces, 4.7 ha are left: no OSM way near them, works, or closed to bikes. `check:red-paths` counts them per cell and may only fall.
+
 ## Pavement edges through the road on two decks (2026-12-24)
 
 - **Cause:** a pavement or square of the street below that runs in under an embankment deck takes the deck's height at its edge and dives from there.
