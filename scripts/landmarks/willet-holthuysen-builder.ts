@@ -3,7 +3,8 @@
  *
  * The front is read from Gemeente Amsterdam panoramas (CC BY 4.0) straightened on the BAG line: b_20250120_0926_Track30_Sphere_00022 from
  * across the canal (42 m, so hardly any parallax) and b_20241203_0939_Track01_Sphere_00050 from the street for the door case, the stoop and
- * the banners. Roof and rear follow 3DBAG (CC BY 4.0), redrawn as plain solids; no photograph shows the garden side, so it has no windows.
+ * the banners. Roof and rear follow 3DBAG (CC BY 4.0), redrawn as plain solids. The garden side is read through the fence
+ * on the Amstelstraat, 50 m away: TMX7316010203-002042_pano_0000_000443 and TMX7316010203-002865_pano_0002_000159, straightened.
  *
  * Native frame: x east, z south, y up from the pavement; `t` runs from the viewer's left (west).
  */
@@ -15,9 +16,10 @@ import {hull, letters, slabWall, solid} from './shell-front-kit';
 type P3 = [number, number, number];
 const BRICK: Col = 'brick', STONE: Col = 'sandstone', TRIM: Col = 'stone', FRAME: Col = 'white', IRON: Col = 'copper', DOOR: Col = 'green', TILE: Col = 'slate', STEP: Col = 'greyBrick', RED: Col = 'red', PINK: Col = 'pink', VERDI: Col = 'bronze';
 const WEST: P2 = [-3.2, 14.36], EAST: P2 = [11.05, 10.12], FOOT = -0.3, BASE = 2.2, TOP = 14.0, EAVE = 14.65, MID = 7.42;
+const DEEP = 17.95;
 const AXES = [1.56, 4.48, MID, 10.34, 13.24];
 
-export function buildWilletHolthuysen(b: BuildingTools) { const f = new Front(b, WEST, EAST); front(f); doorCase(f); stoop(f); banners(b, f); roofs(b, f); }
+export function buildWilletHolthuysen(b: BuildingTools) { const f = new Front(b, WEST, EAST); front(f); doorCase(f); stoop(f); banners(b, f); roofs(b, f); garden(b, f); }
 
 /** A sash in a deep white frame, five panes wide. */
 function sash(f: Front, h: Hole, rows: [number, number], cols = 5) {
@@ -130,11 +132,10 @@ function banners(b: BuildingTools, f: Front) {
 
 function roofs(b: BuildingTools, f: Front) {
   const L = f.len, up = ([x, z]: P2, y: number): P3 => [x, y, z], prism = (r0: P2[], y0: number, r1: P2[], y1: number, wall: Col, top: Col) => { const lo = r0.map(p => up(p, y0)), hi = r1.map(p => up(p, y1)); hull(b, [[lo, wall], [hi, top], ...lo.map((_, i) => { const j = (i + 1) % lo.length; return [[lo[i], lo[j], hi[j], hi[i]], wall] as [P3[], Col]; })]); };
-  const D = 17.95, ring = (g: number, o = g): P2[] => [f.at(g, -o), f.at(L - g, -o), f.at(L - g, -D + g), f.at(g, -D + g)];
+  const D = DEEP, ring = (g: number, o = g): P2[] => [f.at(g, -o), f.at(L - g, -o), f.at(L - g, -D + Math.max(g, 0.37)), f.at(g, -D + Math.max(g, 0.37))];
   prism(ring(0.02, 0.4), FOOT, ring(0.02, 0.4), EAVE - 0.02, BRICK, TILE); prism(ring(0.02, 0.34), EAVE - 0.02, ring(5.3), 19.8, TILE, TILE);
   solid(f, 6.1, 9.3, 19.7, 20.5, -11.6, -8.0, TRIM);
-  // garden room, service wing and the low passage at the back
-  prism([[-0.02, -8.35], [0.75, -5.3], [-3.3, -4.2], [-4.19, -7.08], [-5.6, -9.2], [-4.63, -10.81], [-2.15, -11.66], [-0.33, -10.85]], FOOT, [[-0.02, -8.35], [0.75, -5.3], [-3.3, -4.2], [-4.19, -7.08], [-5.6, -9.2], [-4.63, -10.81], [-2.15, -11.66], [-0.33, -10.85]], 10.1, BRICK, TILE);
+  // service wing and the low passage at the back
   prism([[3.82, -6.4], [1.77, -14.13], [3.59, -14.67], [5.95, -6.9]], FOOT, [[3.82, -6.4], [1.77, -14.13], [3.59, -14.67], [5.95, -6.9]], 9.4, BRICK, TILE);
   prism([[-8.6, -2.7], [-10.69, -10.43], [-8.97, -10.94], [-6.92, -3.2]], FOOT, [[-8.6, -2.7], [-10.69, -10.43], [-8.97, -10.94], [-6.92, -3.2]], 2.35, BRICK, TILE);
   // two dormers with scrolled sides, a curved head and a white hoisting beam
@@ -147,6 +148,31 @@ function roofs(b: BuildingTools, f: Front) {
   }
   // chimneys at both ends of the front ridge, each under a slate hood with a ball
   for (const t of [4.4, 10.35]) { solid(f, t - 0.42, t + 0.42, 17.6, 21.6, -6.5, -5.6, BRICK); solid(f, t - 0.55, t + 0.55, 21.45, 21.62, -6.62, -5.48, TRIM); f.put(new T.CylinderGeometry(0.1, 0.8, 0.8, 4).rotateY(Math.PI / 4).translate(t, 22.02, -6.05), TILE); f.put(new T.IcosahedronGeometry(0.12, 0).translate(t, 22.5, -6.05), VERDI); }
+}
+/** The garden side: five casements under the eaves, tall windows either side of a three-sided garden room of two storeys. */
+function garden(b: BuildingTools, f: Front) {
+  const g = new Front(b, f.at(f.len, -DEEP), f.at(0, -DEEP)), L = g.len, win = (t0: number, t1: number, y0: number, y1: number): Hole => ({t: (t0 + t1) / 2, w: t1 - t0, y0, y1});
+  const top = [[1.9, 3.4], [4.2, 5.7], [7.1, 8.6], [10.0, 11.5], [12.2, 13.7]].map(([a, e]) => win(a, e, 11.9, 13.5)), tall = [[2.7, 4.95], [11.6, 13.4]].flatMap(([a, e]) => [win(a, e, 7.9, 10.9), win(a, e, 2.6, 6.6)]), low = [[3.2, 4.6], [12.1, 13.4]].map(([a, e]) => win(a, e, 0.6, 1.7));
+  slabWall(g, rect(0.02, L - 0.02, FOOT, EAVE - 0.35), [...top, ...tall, ...low], BRICK, 0.26);
+  for (const h of [...top, ...low]) sash(g, h, [2, 2], 6); for (const h of tall) sash(g, h, [3, 3], 6);
+  for (const h of [...top, ...tall, ...low]) g.box(h.t - h.w / 2 - 0.06, h.t + h.w / 2 + 0.06, h.y0 - 0.1, h.y0, 0, 0.1, STONE);
+  g.run([[-0.34, EAVE - 0.36], [0, EAVE - 0.36], [0.06, EAVE - 0.3], [0.3, EAVE - 0.12], [0.32, EAVE + 0.02], [-0.34, EAVE + 0.04]], 0, L, TRIM);
+  for (const t of [4.75, 10.75]) {
+    const O = -0.42, h = win(t - 0.62, t + 0.62, 14.95, 16.3); g.wall(rect(t - 0.75, t + 0.75, 14.5, 16.5), [h], TRIM, O, 0.14); sash(new Shift(g, O + 0.06), h, [2, 2], 6);
+    solid(g, t - 0.75, t + 0.75, 14.5, 16.5, -3.0, O - 0.3, TILE); for (const s of [-1, 1]) solid(g, t + s * 0.72 - 0.03, t + s * 0.72 + 0.03, 14.5, 16.5, O - 0.31, O - 0.01, TRIM); solid(g, t - 0.88, t + 0.88, 16.5, 16.64, -3.0, O + 0.14, TRIM);
+  }
+  // the garden room: brick, three faces of windows, a lead roof
+  const face: P2[] = [[-0.02, -8.35], [-0.33, -10.85], [-2.15, -11.66], [-4.63, -10.81], [-5.6, -9.2], [-4.5, -7.6]], root: P2[] = [[-3.6, -5.4], [0.6, -6.5]], mid: P2 = [-2.3, -8.4], TOP_Y = 9.45;
+  const move = (k: number) => ([x, z]: P2): P2 => { const d = Math.hypot(x - mid[0], z - mid[1]); return [x + (x - mid[0]) / d * k, z + (z - mid[1]) / d * k]; }, up = (r: P2[], y: number) => r.map(([x, z]) => [x, y, z] as P3);
+  const block = (r0: P2[], y0: number, r1: P2[], y1: number, wall: Col, cap: Col) => { const lo = up(r0, y0), hi = up(r1, y1); hull(b, [[lo, wall], [hi, cap], ...lo.map((_, i) => { const j = (i + 1) % lo.length; return [[lo[i], lo[j], hi[j], hi[i]], wall] as [P3[], Col]; })]); };
+  const core = [...face.map(move(-0.42)), ...root]; block(core, FOOT, core, TOP_Y, BRICK, TILE);
+  const lid = [...face.map(move(0.16)), ...root]; block(lid, TOP_Y, lid, TOP_Y + 0.16, TRIM, TRIM); block([...face.map(move(0.06)), ...root], TOP_Y + 0.16, [...face.map(move(-1.3)), ...root], 10.2, TILE, TILE);
+  face.slice(1).forEach((q, i) => {
+    const w = new Front(b, face[i], q), n = w.len, blind = i === 0 || i === 4, m = Math.min(0.42, n * 0.18);
+    const holes = blind ? [] : [win(m, n - m, 7.6, 9.2), win(m, n - m, 2.7, 6.15), i === 2 ? win(m, n - m, -0.1, 1.85) : win(m + 0.15, n - m - 0.15, 0.6, 1.6)];
+    slabWall(w, rect(0, n, FOOT, TOP_Y), holes, BRICK, 0.26); for (const h of holes) sash(w, h, [2, 3], i === 2 ? 4 : 3);
+    w.box(0, n, 7.0, 7.14, 0, 0.06, STONE); if (i === 2) { solid(w, 0.15, n - 0.15, 2.2, 2.32, 0.02, 0.7, STONE); solid(w, 0.15, n - 0.15, 3.05, 3.1, 0.62, 0.67, IRON); for (let k = 0; k < 12; k++) { const t = 0.17 + k * (n - 0.36) / 11; solid(w, t, t + 0.025, 2.33, 3.04, 0.63, 0.66, IRON); } }
+  });
 }
 /** The same front seen from a plane set `o` metres back. */
 class Shift extends Front {
