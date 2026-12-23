@@ -6967,6 +6967,21 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     gold: {slot: 'paint', measured: '#9fb0b4', why: 'palette name only: the pale blue-grey zinc drainpipes'},
     frame: {slot: 'frame', measured: '#cdb98f', why: 'the sandstone mullions and transoms of the cross windows'},
   },
+  'diamant-museum': {
+    brick: {slot: 'brick', measured: '#978070', why: 'the warm grey-brown brick of all walls and chimneys (September 2025, sunlit turret and shaded west wall)'},
+    red: {slot: 'brick', measured: '#8f6552', why: 'palette name only: the redder brick arches, corbel tables and double courses'},
+    greyBrick: {slot: 'brick', measured: '#85736a', why: 'palette name only: the slightly darker brick plinth and the grey drainpipes on it'},
+    stone: {slot: 'stone', measured: '#d3ccbd', why: 'the pale stone sills, springers, entrance surround, balcony and gable copings'},
+    ochre: {slot: 'stucco', measured: '#a89f96', why: 'palette name only: the grey rendered parapet of the west annex'},
+    concrete: {slot: 'stucco', measured: '#b9c4c8', why: 'palette name only: the pale lead hips, ridge rolls and roof finials'},
+    white: {slot: 'frame', measured: '#ece8da', why: 'the cream window casings, lintels, gutters and dormers'},
+    green: {slot: 'paint', measured: '#34443f', why: 'the dark green sashes and front door'},
+    glass: {slot: 'glass', measured: '#53626d', why: 'window glass'},
+    blue: {slot: 'paint', measured: '#3d4460', why: 'palette name only: the dark blue sun blinds rolled out over the top lights'},
+    dark: {slot: 'paint', measured: '#2b2c2b', why: 'the iron balcony railing, hoist beam, lamps and wall anchor'},
+    slate: {slot: 'roofTile', measured: '#66727a', why: 'the blue-grey slates'},
+    gold: {slot: 'stucco', measured: '#f6f5ee', why: 'palette name only: the white DIAMOND MUSEUM letters'},
+  },
 };
 
 // Painted things that the palette names made brick (painted-not-brick.ts); a model's own entry wins.

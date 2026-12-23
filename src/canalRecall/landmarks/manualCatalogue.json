@@ -86272,16 +86272,19 @@
     },
     "bagYear": 1899,
     "materialOverrides": {
-      "brick": "#8c6a5a",
-      "red": "#6e4a3c",
-      "stone": "#d6d0c3",
-      "white": "#efece4",
-      "frame": "#f2f0ea",
-      "glass": "#3a434b",
-      "dark": "#252322",
-      "slate": "#4d535a",
-      "green": "#22302a",
-      "gold": "#f4f2ec"
+      "brick": "#978070",
+      "red": "#8f6552",
+      "greyBrick": "#85736a",
+      "stone": "#d3ccbd",
+      "ochre": "#a89f96",
+      "concrete": "#b9c4c8",
+      "white": "#ece8da",
+      "green": "#34443f",
+      "glass": "#53626d",
+      "blue": "#3d4460",
+      "dark": "#2b2c2b",
+      "slate": "#66727a",
+      "gold": "#f6f5ee"
     },
     "attribution": {
       "title": "Diamant Museum Amsterdam, Paulus Potterstraat 8: brick villa of 1899",
@@ -86289,7 +86292,7 @@
       "sourceUrl": "https://en.wikipedia.org/wiki/Diamond_Museum_Amsterdam",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with the 3DBAG LoD2.2 shell for the rear and flanks (CC BY 4.0): the steep front gable with its round-headed attic light and roundels, the white DIAMOND MUSEUM letters, the three-light French window on a corbelled stone balcony with a wrought-iron railing, the stone entrance surround lettered DIAMANT MUSEUM, segmental-headed windows, the diapered band, the cornice on its corbel table, the wall dormer, and the diagonal corner turret with its lettering and slate spire. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with roof heights from 3DBAG LoD2.2 (CC BY 4.0): the steep front gable with its round-headed attic light and roundels, the white DIAMOND MUSEUM letters, the three-light French window on a corbelled stone balcony with a wrought-iron railing, the stone entrance surround lettered DIAMANT MUSEUM, segmental-headed windows, the diapered band, the cornice on its corbel table, the wall dormer, and the diagonal corner turret with its lettering and slate spire, the west gable with its attic light, glazed dormers and annex, the east chimney and oriel. Measured from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",
