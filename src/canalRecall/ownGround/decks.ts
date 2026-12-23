@@ -781,7 +781,7 @@ function sinkUnderChords(top: MeshArrays, height: HeightFn, drawn: HeightFn): vo
  * corner over it. Where paving lies on every side it goes COVERED_DEEP_M down, and where `drawn` shows the street itself
  * sits lower than the riding surface it sinks further by that deficit (up to MAX_DEFICIT_M).
  */
-export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn): number {
+export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: HeightFn, bare?: BareStreets, drawn?: HeightFn, /** Also under the street between the corners (sinkUnderChords): not on a deck over dry land, whose end it pulled 7 to 14 cm under the road that meets it (Overschiestraat 52.343444, 4.840884). */ chords = true): number {
   let n = 0;
   const keep = bare?.points.length ? levelCorners(top, bare.points, bare.drawn) : undefined;
   for (let v = 0; v < top.positions.length; v += 3) {
@@ -818,7 +818,7 @@ export function sinkCoveredTop(top: MeshArrays, covered: CrossTest, height: Heig
       n++;
     }
   }
-  if (drawn) sinkUnderChords(top, height, drawn);
+  if (drawn && chords) sinkUnderChords(top, height, drawn);
   return n;
 }
 

@@ -77,6 +77,7 @@
     "test:walk-bridges": "node --import tsx --test src/canalRecall/routing/walkBridges.test.ts src/canalRecall/routing/walkAccessReview.test.ts src/canalRecall/routing/roadworks.test.ts",
     "build:walk-bridges": "node --max-old-space-size=12000 --import tsx scripts/routing/build-walk-bridges.ts",
     "build:road-tips": "node --import tsx scripts/own-ground/build-road-tips.ts",
+    "check:quay-coping": "node --import tsx scripts/own-ground/check-quay-coping.ts",
     "check:road-tips": "node --import tsx scripts/own-ground/build-road-tips.ts --check",
     "build:overhangs": "node --import tsx scripts/own-ground/build-overhangs.ts",
     "check:overhangs": "node --import tsx scripts/own-ground/build-overhangs.ts --check",

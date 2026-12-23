@@ -860,6 +860,22 @@ export function narrowOnSurvey(p: Pick<DeckProfile, 'x' | 'y' | 'halfWidth' | 'r
 }
 /** A dry way deck's family: no kit body or parapets (the survey draws its surface; the structure under it is not modelled, polish 2026-11-02: the pieces' parapets read as hairlines at the bus station). */
 export const DRY_WAY_DECK = 'dry-way-deck';
+/** The embankment's foot and head around a deck over dry land, metres. */
+const DRY_DECK_NEAR_M = 15;
+/**
+ * Is a point on one of these decks or within DRY_DECK_NEAR_M of it? There the measured relief is a guess (the survey has
+ * no ground under the abutment) and the deck's end climbs up to 25 cm in 2.5 m: what follows it closely gets a sill
+ * across the road (roadSurfaces.ts DRAPE_MISS_M). Null without decks.
+ */
+export function nearDryDecks(decks: readonly { profile: { x: ArrayLike<number>; y: ArrayLike<number>; halfWidth: ArrayLike<number> } }[]): ((x: number, y: number) => boolean) | null {
+  if (!decks.length) return null;
+  const size = 4, near = new Set<number>(), key = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
+  for (const { profile: p } of decks) for (let k = 0; k < p.x.length; k++) {
+    const r = p.halfWidth[k] + DRY_DECK_NEAR_M;
+    for (let i = Math.floor((p.x[k] - r) / size); i <= Math.floor((p.x[k] + r) / size); i++) for (let j = Math.floor((p.y[k] - r) / size); j <= Math.floor((p.y[k] + r) / size); j++) if (Math.hypot((i + 0.5) * size - p.x[k], (j + 0.5) * size - p.y[k]) <= r + size / 2) near.add(key(i, j));
+  }
+  return (x, y) => near.has(key(Math.floor(x / size), Math.floor(y / size)));
+}
 /** A way deck of either kind (over water, or dry). */
 export const isWayDeckFamily = (f: string): boolean => f === 'way-deck' || f === DRY_WAY_DECK;
 
