@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Vijzelgracht, Kloveniersburgwal 77–103, Kattenburgergracht and Nieuwe Herengracht, house by house (2026-12-23)
+
+- **19 models, 62 buildings:** both sides of the Vijzelgracht (1–63 and 2–26), Kloveniersburgwal 77–103, Kattenburgergracht 3–17 and Nieuwe Herengracht 14–20.
+  Measured on straightened panoramas (heights from across the water or the middle of the street, doors and cellars from close by) and checked against 3DBAG.
+- **Live shops on the Vijzelgracht** (David's yes of 23 December 2026): seven models leave their shop windows open. A bay has to be 1.8 m high or more with a sign
+  slot above it; three narrower ones stay plain windows. A name painted on a front must not stand where the live name comes: "Antiek" on 39 showed behind it.
+- **`hip-block-kit.ts`:** free-standing blocks. `hipBoxes` gives every house in a block its own tiled hip and mitres the shared one, `prisms` bends a corner,
+  `raiseBoxes` lifts a wall over its neighbour. The orphanage at 2 is one mitred U.
+- **Side walls:** each of these rows ends on a side street, so the ends are drawn from photographs square to them. Six walls that are blind on the photo are
+  listed one by one in `blank-walls-confirmed.json`, each with its photo.
+- **Left out:** rear walls and courts are inferred; carving is plain relief; the carved name over 97 cannot be read whole on the photos.
+
 ## Shops by what they sell, and no board without a name (2026-12-23)
 
 - **Why:** David on the Elandsgracht: "what is in the front of the rum baba window?" (a coffee roaster filed as a deli, with the deli's jars), then "maybe use 4sq to

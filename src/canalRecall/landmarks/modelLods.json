@@ -14522,13 +14522,13 @@
   }
  },
  "vijzelgracht-37-49": {
-  "sourceHash": "a2ab8b9796921b97",
+  "sourceHash": "abcb3bc84226ed8e",
   "buildVersion": 3,
-  "bytes": 128044,
-  "triangles": 5772,
+  "bytes": 112468,
+  "triangles": 5762,
   "far": true,
   "lod2": {
-   "sourceHash": "a2ab8b9796921b97",
+   "sourceHash": "abcb3bc84226ed8e",
    "buildVersion": 6,
    "bytes": 18304,
    "triangles": 600,
