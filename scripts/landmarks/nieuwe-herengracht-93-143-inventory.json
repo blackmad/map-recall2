@@ -32,20 +32,20 @@
       19.0
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-002541_pano_0000_000984",
-     "how": "cream stucco front, three wide bays over four storeys, carved door case (pilasters and arched head) over a stone stoop, cornice at 17.6 m, two chimneys (re-read 2026-12-09 from chord crops)"
+     "seenIn": "TMX7316010203-001975_pano_0000_000698",
+     "how": "cream stone front with rusticated edges, three wide bays, orange-brown doors under a fanlight between carved piers, curved hood, garlands beside the window above, swags below the sills, cornice on four consoles, two chimneys, iron rails"
     },
     {
      "id": "nh_speklagen_narrow_gable",
      "kind": "relief",
-     "where": "Narrow red-brown brick house banded with white sandstone speklagen courses beside grey stone mansion",
+     "where": "Narrow black-brown house laced with white stone, stepped white top",
      "approxSizeM": [
       7.4,
       14.2
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-002541_pano_0000_000984",
-     "how": "red brick with four white sandstone courses, three narrow bays, two small attic lights in a white-topped gable"
+     "seenIn": "TMX7316010203-001975_pano_0000_000697",
+     "how": "black-brown brick, arched windows under white stones, white piers, sills and capitals, three pointed attic lights, stepped white top with a small dark light"
     },
     {
      "id": "nh_white_cant_erker",
@@ -56,8 +56,8 @@
       4.0
      ],
      "plan": "modelled",
-     "seenIn": "TMX7316010203-002541_pano_0000_000984",
-     "how": "white box bay on two consoles over the middle bay of the erker house: base with a dark wrought-iron panel, glazed front with stone mullions, cornice; brown brick over a white stucco base, white attic with a crest"
+     "seenIn": "TMX7316010203-001975_pano_0000_000696",
+     "how": "glazed white box bay with side lights on two consoles, pierced black iron panel with a white shield, cornice; attic with an arched field and the red city arms"
     }
    ]
   },
@@ -83,24 +83,11 @@
     4.906996,
     52.3678215
    ],
-   "evidence": "photo",
-   "panoId": "recording_2025-06-19_06-21-49_00702",
-   "capturedAt": "2025-06-19",
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
    "checked": true,
-   "items": [
-    {
-     "id": "nh_sw_modern_shop_balcony",
-     "kind": "other",
-     "where": "White ground storefront fascia and upper brown brick facade with projecting balcony",
-     "approxSizeM": [
-      8.3,
-      13.2
-     ],
-     "plan": "modelled",
-     "seenIn": "recording_2025-06-19_06-21-49_00702",
-     "how": "the 1960s side on the Jonas Daniel Meijerplein across its full 28 m: shop glass under a white fascia, ribbon lights in the white first-floor band, wide windows above, the corner balcony with its bar railing"
-    }
-   ]
+   "items": []
   },
   {
    "tag": "w04-314",
@@ -138,8 +125,8 @@
       17.0
      ],
      "plan": "modelled",
-     "seenIn": "recording_2025-06-19_04-38-42_02040",
-     "how": "charcoal three-bay house with a white souterrain, cornice and a dormer in its red pantile roof; the five-bay brown brick house on a white base with basement lights, cornice at 13.6 m and two pedimented dormers"
+     "seenIn": "TMX7316010203-001975_pano_0000_000695",
+     "how": "charcoal house with panelled basement, stoop, door case, cornice and dormer in an orange roof; five bays on a white base, cornice with modillions, white verges, two pedimented dormers with hoist beams"
     }
    ]
   },
@@ -193,8 +180,8 @@
       4.2
      ],
      "plan": "simplified",
-     "seenIn": "recording_2025-06-19_04-38-42_02032",
-     "how": "the carved door case drawn as pilasters, an arched head and a stoop; the carving, fanlight grille and lanterns are not drawn"
+     "seenIn": "TMX7316010203-001975_pano_0000_000698",
+     "how": "door case, fanlight bars, bracket lanterns and rails drawn; the carving is plain raised shapes"
     }
    ]
   }
