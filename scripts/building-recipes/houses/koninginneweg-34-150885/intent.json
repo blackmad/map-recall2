@@ -1,114 +1,211 @@
 {
-  "schemaVersion": 1,
-  "kind": "large",
-  "id": "koninginneweg-34-150885",
-  "pandId": "0363100012150885",
-  "address": "Koninginneweg 34, Amsterdam-Zuid (Park Plaza hotel, 1983 brick block south of the Vondelpark; BAG pand 0363100012150885)",
-  "sources": [
-    {
-      "id": "pano-2024-11-12-w01-163",
-      "kind": "street-panorama",
-      "capturedAt": "2024-11-12",
-      "url": "https://api.data.amsterdam.nl/panorama/panoramas/b_20241112_0936_Track21_Sphere_00006/",
-      "image": "source-data://pand-reference-walls/0363100012150885/w01-163.jpg",
-      "sha256": "06ff57dfe5bd19bc869004fd69b9bf9332966315dd3c3f7773ace14794943908",
-      "license": "Gemeente Amsterdam panorama, CC BY 4.0"
-    },
-    {
-      "id": "pano-2020-02-18-w02-15",
-      "kind": "street-panorama",
-      "capturedAt": "2020-02-18",
-      "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001653_pano_0000_000032/",
-      "license": "Gemeente Amsterdam panorama, CC BY 4.0"
-    }
-  ],
-  "walls": [
-    {
-      "wallSurfaces": [
-        24
-      ],
-      "system": "brick-bay-grid",
-      "storeys": 5,
-      "groundFactor": 1.1,
-      "baysPerStorey": 2,
-      "ground": "system",
-      "windows": "plain",
-      "entrance": true,
-      "palette": {
-        "brick": "#8a5444",
-        "glass": "#4a5258"
-      },
-      "windowShape": {
-        "w": 0.68,
-        "h": 0.58,
-        "sill": 0.2
-      },
-      "storeyShapes": [
-        {
-          "storeys": [
-            4
-          ],
-          "w": 0.4,
-          "h": 0.5,
-          "sill": 0.25
-        }
-      ],
-      "dressings": {
-        "colour": "#ece8de",
-        "bands": {
-          "at": [
-            "sill"
-          ],
-          "storeys": [
-            1,
-            2,
-            3,
-            4
-          ]
-        },
-        "oriels": {
-          "bays": [
-            1
-          ],
-          "from": 1,
-          "to": 3,
-          "deep": 0.25,
-          "canted": true
-        }
-      },
-      "cornice": true,
-      "hand": [
-        "storeys",
-        "groundFactor",
-        "baysPerStorey",
-        "windowShape",
-        "storeyShapes",
-        "dressings",
-        "cornice",
-        "palette"
-      ]
-    }
-  ],
-  "otherWalls": "brick-bay-grid",
-  "palette": {
-    "brick": "#8a5444",
-    "frame": "#efece4",
-    "door": "#2a2a2a"
+ "schemaVersion": 1,
+ "kind": "large",
+ "id": "koninginneweg-34-150885",
+ "pandId": "0363100012150885",
+ "address": "Koninginneweg 34, Amsterdam-Zuid (Park Plaza hotel, 1983 brick block south of the Vondelpark; BAG pand 0363100012150885)",
+ "sources": [
+  {
+   "id": "pano-2024-11-12-w01-163",
+   "kind": "street-panorama",
+   "capturedAt": "2024-11-12",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/b_20241112_0936_Track21_Sphere_00006/",
+   "image": "source-data://pand-reference-walls/0363100012150885/w01-163.jpg",
+   "sha256": "06ff57dfe5bd19bc869004fd69b9bf9332966315dd3c3f7773ace14794943908",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   },
-  "notes": [
-    "Koninginneweg 34 (pand 0363100012150885, built 1983): the Park Plaza hotel's brick block on the Koninginneweg, south of the Vondelpark.",
-    "walls[0] Koninginneweg front (panel 23, 11.4 m; crops w01-163 2024-11-12 and w01-163w 2022-03-21): red-brown brick over a glazed ground storey; on the right half a white canted bay-window stack through the first to third floors (stone-coloured oriel set), on the left half flat white-framed windows; thin cream bands at the floor lines, an attic storey; rooftop plant and masts not drawn.",
-    "INFERRED: the side, rear and roof-storey walls (otherWalls brick grid).",
-    "roof.flatHex #5b5e61: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5385: slot slate, rgb 82/82/82, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
-    "roof.pitchedHex #5b5e61: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5385: slot slate, rgb 82/82/82, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
-  ],
-  "measured": {
-    "date": "2026-10-25",
-    "groups": []
-  },
-  "roof": {
-    "material": "bitumen",
-    "flatHex": "#5b5e61",
-    "pitchedHex": "#5b5e61"
+  {
+   "id": "pano-2020-02-18-w02-15",
+   "kind": "street-panorama",
+   "capturedAt": "2020-02-18",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-001653_pano_0000_000032/",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
+ ],
+ "walls": [
+  {
+   "wallSurfaces": [
+    24
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 5,
+   "groundFactor": 1.1,
+   "baysPerStorey": 2,
+   "ground": "system",
+   "windows": "three-light",
+   "entrance": true,
+   "palette": {
+    "brick": "#6a625e",
+    "glass": "#4a5258"
+   },
+   "windowShape": {
+    "w": 0.68,
+    "h": 0.58,
+    "sill": 0.2
+   },
+   "storeyShapes": [
+    {
+     "storeys": [
+      4
+     ],
+     "w": 0.4,
+     "h": 0.5,
+     "sill": 0.25
+    }
+   ],
+   "dressings": {
+    "colour": "#ece8de",
+    "bands": {
+     "at": [
+      "sill"
+     ],
+     "storeys": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "oriels": {
+     "bays": [
+      1
+     ],
+     "from": 1,
+     "to": 3,
+     "deep": 0.25,
+     "canted": true
+    }
+   },
+   "cornice": true,
+   "hand": [
+    "storeys",
+    "groundFactor",
+    "baysPerStorey",
+    "windowShape",
+    "storeyShapes",
+    "dressings",
+    "cornice",
+    "palette",
+    "windows"
+   ]
+  }
+ ],
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  6,
+  7,
+  11,
+  18,
+  31,
+  32,
+  35,
+  36,
+  37,
+  39,
+  45,
+  49,
+  50,
+  52,
+  53,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  72,
+  75,
+  76,
+  77,
+  79,
+  80,
+  84,
+  85,
+  86,
+  87,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111,
+  112,
+  113,
+  114,
+  115,
+  116,
+  117,
+  120,
+  121,
+  122,
+  123,
+  124,
+  125,
+  127,
+  128,
+  129,
+  130,
+  132,
+  133,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147
+ ],
+ "palette": {
+  "brick": "#6a625e",
+  "frame": "#efece4",
+  "door": "#2a2a2a"
+ },
+ "notes": [
+  "Koninginneweg 34 (pand 0363100012150885, built 1983): the Park Plaza hotel's brick block on the Koninginneweg, south of the Vondelpark.",
+  "walls[0] Koninginneweg front (panel 23, 11.4 m; crops w01-163 2024-11-12 and w01-163w 2022-03-21): red-brown brick over a glazed ground storey; on the right half a white canted bay-window stack through the first to third floors (stone-coloured oriel set), on the left half flat white-framed windows; thin cream bands at the floor lines, an attic storey; rooftop plant and masts not drawn.",
+  "INFERRED: the side, rear and roof-storey walls (otherWalls brick grid).",
+  "roof.flatHex #5b5e61: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5385: slot slate, rgb 82/82/82, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
+  "roof.pitchedHex #5b5e61: the PDOK orthophoto's reading of this pand (roof-facts 14/8413/5385: slot slate, rgb 82/82/82, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark brown-grey brick."
+ ],
+ "measured": {
+  "date": "2026-10-25",
+  "groups": [
+   0
+  ],
+  "otherWalls": true
+ },
+ "roof": {
+  "material": "bitumen",
+  "flatHex": "#5b5e61",
+  "pitchedHex": "#5b5e61",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ }
 }

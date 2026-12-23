@@ -34,19 +34,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#55524f",
-    "fascia": true,
-    "name": "SLA",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "residentialDoor": {
-     "side": "left",
-     "colour": "#2a2a2a"
-    },
-    "evidence": "auto-place: osm-only (bijeenkomstfunctie, woonfunctie, amenity=restaurant); fascia colour measured on the strip 2022-12-15 span 838-1064"
-   },
    "storeyHeights": [
     4.3,
     2.7,
@@ -61,7 +48,15 @@
    ],
    "windowShare": 0.74,
    "windowSurround": "sill",
-   "windows": "casement-sidelights-toplight"
+   "windows": "casement-sidelights-toplight",
+   "retailSlot": {
+    "paint": "#55524f",
+    "residentialDoor": {
+     "side": "left",
+     "colour": "#2a2a2a"
+    },
+    "evidence": "auto-place: osm-only (bijeenkomstfunctie, woonfunctie, amenity=restaurant); fascia colour measured on the strip 2022-12-15 span 838-1064"
+   }
   }
  ],
  "roof": {

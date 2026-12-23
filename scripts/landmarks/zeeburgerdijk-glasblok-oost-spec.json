@@ -1,0 +1,30 @@
+{
+ "id": "zeeburgerdijk-glasblok-oost",
+ "name": "Zeeburgerdijk glass block, east",
+ "heightMetres": 24.9,
+ "galleryView": {
+  "yawDeg": 200,
+  "pitchDeg": 10
+ },
+ "bagYear": 2006,
+ "surveyedSource": "BAG pand 0363100012129788 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts",
+ "identity": {
+  "addresses": "pand 0363100012129788 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "stone": "#c6c8c2",
+  "concrete": "#8d9190",
+  "sandstone": "#cbd6d2",
+  "green": "#8fa06a",
+  "slate": "#6d6c68",
+  "frame": "#c3c7c1",
+  "greyBrick": "#5c6062",
+  "glass": "#6f8286",
+  "pink": "#cfd8d2"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk glass block, east",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

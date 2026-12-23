@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-werkplaatsen",
+ "pand": "0363100012163232",
+ "brief": "scripts/landmarks/zeeburgerdijk-werkplaatsen-brief.md",
+ "signature": [
+  "concrete-frame",
+  "murals",
+  "window-bands",
+  "shield"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 54.7,
+   "centre": [
+    4.9438085,
+    52.366279
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_00889",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "concrete-frame",
+     "kind": "other",
+     "where": "pale concrete posts and beam round nine bays",
+     "approxSizeM": [
+      53.7,
+      8.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00889",
+     "how": "slabs"
+    },
+    {
+     "id": "murals",
+     "kind": "other",
+     "where": "painted figures over the lower windows",
+     "approxSizeM": [
+      12,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00889",
+     "how": "flat shapes in the mural colours"
+    },
+    {
+     "id": "window-bands",
+     "kind": "window-shape",
+     "where": "white hoods and sills over twelve narrow bays",
+     "approxSizeM": [
+      34,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00889",
+     "how": "openings and slabs"
+    },
+    {
+     "id": "shield",
+     "kind": "sign",
+     "where": "red Salvation Army shield on the dark entrance box",
+     "approxSizeM": [
+      0.5,
+      0.65
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_00889",
+     "how": "polygon"
+    }
+   ]
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 54.7,
+   "centre": [
+    4.9438065,
+    52.366461
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000062",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "windows-w02-0",
+     "kind": "other",
+     "where": "window rows of this side",
+     "approxSizeM": [
+      54.7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000062",
+     "how": "openings cut in the wall"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

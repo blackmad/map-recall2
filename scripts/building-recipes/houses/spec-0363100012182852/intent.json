@@ -28,20 +28,17 @@
    "hoist": false,
    "id": "front0",
    "share": 0.5,
-   "shopfront": {
-    "colour": "#3a2f28",
-    "fascia": false,
-    "entrance": "left",
-    "stallriser": "low",
-    "evidence": "cafe front behind a terrace, 2025-01-08"
-   },
    "storeys": 4,
    "street": "Nieuwmarkt",
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.66,
    "windowSurround": "sill",
-   "windows": "cross"
+   "windows": "cross",
+   "retailSlot": {
+    "paint": "#3a2f28",
+    "evidence": "cafe front behind a terrace, 2025-01-08"
+   }
   },
   {
    "atticWindows": 1,
@@ -54,20 +51,17 @@
    "hoist": false,
    "id": "front1",
    "share": 0.5,
-   "shopfront": {
-    "colour": "#3a2f28",
-    "fascia": false,
-    "entrance": "right",
-    "stallriser": "low",
-    "evidence": "cafe front behind a terrace, 2025-01-08"
-   },
    "storeys": 4,
    "street": "Nieuwmarkt",
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.66,
    "windowSurround": "sill",
-   "windows": "cross"
+   "windows": "cross",
+   "retailSlot": {
+    "paint": "#3a2f28",
+    "evidence": "cafe front behind a terrace, 2025-01-08"
+   }
   }
  ],
  "roof": {

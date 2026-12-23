@@ -3,6 +3,7 @@
  * unlisted walls stay blank geometry, take their own slot and carry `windowGrid` for the city look's shader grid.
  */
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {compileLargeBuilding} from './largeCompile.ts';
@@ -10,7 +11,7 @@ import {WINDOW_GRID_WALL_SLOT} from './fitLarge.ts';
 import {validateLargeIntent} from './largeIntent.ts';
 
 const HOUSE = 'scripts/building-recipes/houses/houthavenkade-26-247232';
-const intent = JSON.parse(readFileSync(`${HOUSE}/intent.json`, 'utf8'));
+const intent = kitIntent('houthavenkade-26-247232');
 const facts = JSON.parse(readFileSync(`${HOUSE}/facts.json`, 'utf8'));
 const triangles = (g: any) => { let n = 0; g.traverse((o: any) => { if (o.isMesh) n += o.geometry.getAttribute('position').count / 3; }); return n; };
 const meshes = (g: any) => { const out: any[] = []; g.traverse((o: any) => { if (o.isMesh) out.push(o); }); return out; };

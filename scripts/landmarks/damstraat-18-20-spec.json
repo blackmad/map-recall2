@@ -1,0 +1,35 @@
+{
+ "id": "damstraat-18-20",
+ "name": "Damstraat 18-20",
+ "heightMetres": 17,
+ "galleryView": {
+  "yawDeg": 28,
+  "pitchDeg": 10
+ },
+ "bagYear": 1895,
+ "surveyedSource": "BAG pand 0363100012167914 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012167914 Damstraat 20; 0363100012167922 Damstraat 18 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#94564b",
+  "pink": "#6f4a4a",
+  "sandstone": "#a9a08c",
+  "gold": "#6d3527",
+  "ochre": "#c9a13c",
+  "green": "#33464f"
+ },
+ "attribution": {
+  "title": "Damstraat 18-20",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

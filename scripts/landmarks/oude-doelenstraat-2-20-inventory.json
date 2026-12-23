@@ -1,0 +1,131 @@
+{
+ "schemaVersion": 1,
+ "id": "oude-doelenstraat-2-20",
+ "pand": "0363100012178755",
+ "brief": "scripts/landmarks/oude-doelenstraat-2-20-brief.md",
+ "signature": [
+  "o20-gable",
+  "o14-crest",
+  "o12-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-31",
+   "bearing": 31,
+   "lengthM": 5.6,
+   "centre": [
+    4.8963395,
+    52.371639
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250114_1026_Track13_Sphere_00010",
+   "capturedAt": "2025-01-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "o20-gable",
+     "kind": "crest",
+     "where": "20: white neck gable of 1650 with scrolls and a pediment, dated ANNO MDCL",
+     "approxSizeM": [
+      4.9,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001101",
+     "how": "scrollNeckGable; date tablet left blank"
+    },
+    {
+     "id": "o18-door",
+     "kind": "other",
+     "where": "18: white cornice broken by a loft door under a pediment",
+     "approxSizeM": [
+      3.3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001101",
+     "how": "corniceRun, dormer"
+    },
+    {
+     "id": "o16-crest",
+     "kind": "crest",
+     "where": "16: cornice rounded over an oval window, carved crest",
+     "approxSizeM": [
+      3.4,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001101",
+     "how": "ribbon, volute"
+    },
+    {
+     "id": "o14-crest",
+     "kind": "crest",
+     "where": "14: carved white crest with scrolls and an oval light",
+     "approxSizeM": [
+      3.1,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001101",
+     "how": "volute, leaf"
+    },
+    {
+     "id": "o12-gable",
+     "kind": "other",
+     "where": "12: brick front of about 1900 with a balcony, a loggia, a bay and an arched gable",
+     "approxSizeM": [
+      6.1,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001101",
+     "how": "gableFace, ironRail"
+    },
+    {
+     "id": "o6-gables",
+     "kind": "crest",
+     "where": "6 and 8: a bell gable and a spout gable over one oak shop front",
+     "approxSizeM": [
+      6.8,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001101",
+     "how": "gableFace"
+    },
+    {
+     "id": "o4-dormer",
+     "kind": "other",
+     "where": "4: white cornice broken by a rounded loft dormer",
+     "approxSizeM": [
+      4.8,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001101",
+     "how": "dormer"
+    },
+    {
+     "id": "o2-glass",
+     "kind": "other",
+     "where": "2: one floor of glass on branching posts, parapet with a raised middle",
+     "approxSizeM": [
+      8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001101",
+     "how": "openings"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

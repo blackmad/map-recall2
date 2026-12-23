@@ -12,7 +12,6 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as T from 'three';
 import {compileLargeBuilding} from './largeCompile.ts';
-import {WINDOW_GRID_WALL_SLOT} from './fitLarge.ts';
 import {validateLargeIntent} from './largeIntent.ts';
 import {buildFireStationHendrik} from '../../../scripts/landmarks/fire-station-hendrik-builder.ts';
 
@@ -24,15 +23,15 @@ const house = (id: string) => {
 };
 
 for (const id of ['buitenzagerij-45-100112', 'hamerkanaal-209-243116']) {
-  test(`${id}: the unphotographed walls carry the window grid, at no triangle cost`, () => {
+  // until 2026-12-22 these walls carried the painted window grid; now they repeat the nearest described front
+  test(`${id}: the unphotographed walls carry windows (like-fronts), within budget`, () => {
     const {intent, facts} = house(id);
-    const grid = compileLargeBuilding(intent, facts);
-    const wall = meshes(grid.group).find(m => m.name === `wall/${WINDOW_GRID_WALL_SLOT}`);
-    assert.ok(wall, 'the unlisted walls have the window-grid mesh');
-    assert.equal(wall.material.userData.windowGrid, true);
-    assert.ok(triangles(grid.group) <= grid.budgetTriangles);
-    const blind = compileLargeBuilding(validateLargeIntent({...intent, otherWalls: 'blank', blankWalls: {source: intent.sources[0].id}}), facts);
-    assert.equal(triangles(grid.group), triangles(blind.group));
+    assert.equal(intent.otherWalls, 'like-fronts');
+    const like = compileLargeBuilding(intent, facts);
+    assert.ok(like.recipe.groups.length > intent.walls.length, 'some unlisted walls copy a front');
+    assert.ok(triangles(like.group) <= like.budgetTriangles);
+    const blind = compileLargeBuilding(validateLargeIntent({...intent, courtyardWalls: undefined, otherWalls: 'blank', blankWalls: {source: intent.sources[0].id}}), facts);
+    assert.ok(triangles(like.group) > triangles(blind.group));
   });
 }
 
