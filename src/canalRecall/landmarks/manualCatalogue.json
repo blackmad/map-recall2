@@ -2668,9 +2668,27 @@
       "sourceUrl": "https://jck.nl/en/location/jewish-museum",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction of the surveyed historic synagogue complex from actual OpenStreetMap polygons and official Jewish Cultural Quarter exterior photographs. Separate historic roof volumes, arched windows, classical stone cornices and entrance details; Esnoga courtyard kept open. Heights and ornament approximate."
+      "modifications": "Original texture-free reconstruction from the BAG outline, 3DBAG heights and Gemeente Amsterdam panoramas (CC BY 4.0): Nieuwe, Grote, Obbene and Dritt Sjoel, the glass connector and the 1987 wing."
     },
-    "bagYear": 1671
+    "bagYear": 1671,
+    "materialOverrides": {
+      "brick": "#957f70",
+      "ochre": "#948474",
+      "red": "#957a6b",
+      "greyBrick": "#8a827b",
+      "stone": "#e0d8c3",
+      "white": "#f2eee3",
+      "concrete": "#aaa69d",
+      "slate": "#5f655e",
+      "copper": "#949ba0",
+      "gold": "#8a8a86",
+      "pink": "#b9b2a7",
+      "bronze": "#2f3a38",
+      "dark": "#33393b",
+      "paintBlack": "#2e3437",
+      "glass": "#67808c",
+      "blue": "#34489a"
+    }
   },
   {
     "id": "portuguese-synagogue",
