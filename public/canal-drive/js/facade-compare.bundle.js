@@ -19630,7 +19630,7 @@ ${HIGHLIGHT_GLSL}`
       glazing: { riserM: 0.3, riserHex: "#2b2b2d", panes: 3, transom: false },
       door: { kind: "sliding", side: "centre", widthM: 1.6 },
       vinyl: [
-        { kind: "poster", hex: "#e30613", ink: W2, panes: [0], y0: 0.75, y1: 2.35, cover: 1, mark: "ring", text: "Kruidvat" },
+        { kind: "poster", hex: "#e30613", ink: W2, panes: [0], y0: 0.75, y1: 2.35, cover: 1, mark: "ring", text: "Kruidvat", words: true },
         { kind: "poster", hex: "#e30613", ink: W2, panes: [2], y0: 0.75, y1: 2.35, cover: 1, mark: "photo" }
       ],
       interior: { light: "bright", goods: "drugstore" },
@@ -19652,7 +19652,7 @@ ${HIGHLIGHT_GLSL}`
       fascia: { mount: "flush", heightM: 0.55 },
       glazing: { riserM: 0.1, riserHex: "#2b2b2b", panes: 3, transom: false },
       door: { kind: "sliding", side: "start", widthM: 1.8 },
-      vinyl: [{ kind: "band", hex: "#ffd200", ink: "#1d1d1b", panes: [0, 1, 2], y0: 1.05, y1: 1.3, cover: 1, mark: "word", text: "SUPERMARKT" }],
+      vinyl: [{ kind: "band", hex: "#ffd200", ink: "#1d1d1b", panes: [0, 1, 2], y0: 1.05, y1: 1.3, cover: 1, mark: "word", text: "SUPERMARKT", words: true }],
       interior: { light: "bright", goods: "grocery" },
       notes: "Black frames in a dark monumental front (Nieuwezijds), a yellow band lettered across the windows at chest height, yellow flags; bright aisles behind glass to the floor.",
       source: { panos: ["recording_2025-07-03_03-29-47_02508", "recording_2025-06-16_04-42-37_00912", "recording_2025-07-03_06-23-16_01921"], pands: ["0363100012178236", "0363100012169023", "0363100012173580"] }
@@ -19697,7 +19697,7 @@ ${HIGHLIGHT_GLSL}`
       fascia: { mount: "flush", heightM: 0.55 },
       glazing: { riserM: 0.12, riserHex: "#2b2d31", panes: 3, transom: false },
       door: { kind: "sliding", side: "centre", widthM: 1.8 },
-      vinyl: [{ kind: "poster", hex: W2, ink: "#d7141a", panes: [2], y0: 0.9, y1: 1.9, cover: 0.6, mark: "price", text: "LAAGSTE PRIJS" }],
+      vinyl: [{ kind: "poster", hex: W2, ink: "#d7141a", panes: [2], y0: 0.9, y1: 1.9, cover: 0.6, mark: "price", text: "LAAGSTE PRIJS", words: true }],
       interior: { light: "bright", goods: "grocery" },
       notes: 'The red band with white "Dirk van den Broek" flush over the opening, a red-framed glass entrance with sliding doors in the middle, price posters on the glass, a red DIRK flag (Bilderdijkstraat, Kinkerstraat).',
       source: { panos: ["recording_2025-06-18_07-44-47_01675", "recording_2025-07-31_08-46-40_01984"], pands: ["0363100012140258", "0363100012156286"] }
@@ -19728,8 +19728,8 @@ ${HIGHLIGHT_GLSL}`
       glazing: { riserM: 0.15, riserHex: "#e6e6e2", panes: 2, transom: true },
       door: { kind: "swing", side: "end", widthM: 1 },
       vinyl: [
-        { kind: "sticker", hex: "#ffd200", ink: "#1e3c96", panes: [0], y0: 0.6, y1: 1.35, cover: 0.3, mark: "plain", text: "ATM" },
-        { kind: "poster", hex: "#f4f4f2", ink: "#1e3c96", panes: [1], y0: 0.45, y1: 1.05, cover: 0.55, mark: "tile", text: "PASFOTO'S" }
+        { kind: "sticker", hex: "#ffd200", ink: "#1e3c96", panes: [0], y0: 0.6, y1: 1.35, cover: 0.3, mark: "plain", text: "ATM", words: true },
+        { kind: "poster", hex: "#f4f4f2", ink: "#1e3c96", panes: [1], y0: 0.45, y1: 1.05, cover: 0.55, mark: "tile", text: "PASFOTO'S", words: true }
       ],
       interior: { light: "bright", goods: "tobacco" },
       notes: "White aluminium pui, the royal-blue Primera panel standing behind the upper glass, a yellow ATM and PostNL point in the window, stickers and posters on the lower glass, a bright shop of magazines and cards (Nieuwmarkt, Kinkerstraat).",
@@ -19819,7 +19819,7 @@ ${HIGHLIGHT_GLSL}`
   // src/canalRecall/roomKit/listedRooms.gen.ts
   var LISTED_ROOMS = {
     beautySalon: {
-      massage: "accupunctuur-massage-sheng amsterdamcityspa andr-broos-massagepraktijk andre-broos arigato asian-beauty-salon away-spa beijing-massage chada china-health-massage china-massage china-massage-city chinese chinese-beauty chinese-massage city-street claudia-geduld club21 corpus-rub cowshed-spa discover-shiatsu doctor doctor-feelgood firm-sport firm-sport-massage-gallery fit-well five-city-spa floatspa glow-well glowwell healthy healthy-massage-fang het-massagehuys himalaya house-of-rituals kim-ng-n-nails kim-ngan-nails koan-float lelie-massage les-visages linnaeusstraat linnaeusstraat-massage mahara mahara-holistic-lifestyle manman manman-beautycare massage massage-centrum massage-marin massage-salon massage-salon-oranje massage-ying massage-ying-ying massagehuys massagepraktij massagepraktijk-rust meng-si more nara-wellness nature-skins o-an-chi oasis-beauty oasis-beauty-club praktijk-rene praktijk-rene-wormhoudt rainbow raks-thai rebalance-massage rein-cityspa relax-lounge royal-thai royal-thai-massage sai-thong sala-thai sala-thai-wellness salomao-junior salomao-junior-massage samila-spa sara-thai-spa saranya-wellness-beauty scent-of-bali seloca-massage shanghai shiatsu shiatsu-natuurlijk silk-touch silkthai siya-lymfe solstice spa springlet studio-martine studio-martine-lunshof studio-vera studio-vera-visser sunny-days sunny-days-chineese-massage tara-massage thai-spa thai-spa-nirvana thai-thara thailand the-city-street-spa the-spa tibet-massage tibetan tibetan-massage-therapy tibetan-wellness-massages tilly-s-nailstudio tokai tokai-spiritual-life-care ton-pho-thai ton-pho-thai-massage vanessa-nail-co-spa veranda veranda-wellness-spa weleda-city weleda-city-spa westerstraat westerstraat-massage wirawellness yi-zhen yi-zhen-massagesalon yin-tui-na yindee yindee-wellness-massage zen-massage",
+      massage: "accupunctuur-massage-sheng amsterdamcityspa andr-broos-massagepraktijk andre-broos arigato asian-beauty-salon away-spa beijing-massage chada china-health-massage china-massage china-massage-city chinese chinese-beauty chinese-massage city-street claudia-geduld club21 corpus-rub cowshed-spa discover-shiatsu doctor doctor-feelgood energy-revival-health firm-sport firm-sport-massage-gallery fit-well five-city-spa floatspa glow-well glowwell healthy healthy-massage-fang het-massagehuys himalaya house-of-rituals kim-ng-n-nails kim-ngan-nails koan-float lelie-massage les-visages linnaeusstraat linnaeusstraat-massage mahara mahara-holistic-lifestyle manman manman-beautycare massage massage-centrum massage-marin massage-salon massage-salon-oranje massage-ying massage-ying-ying massagehuys massagepraktij massagepraktijk-rust meng-si more nara-wellness nature-skins o-an-chi oasis-beauty oasis-beauty-club praktijk-rene praktijk-rene-wormhoudt rainbow raks-thai rebalance-massage rein-cityspa relax-lounge royal-thai royal-thai-massage sai-thong sala-thai sala-thai-wellness salomao-junior salomao-junior-massage samila-spa sara-thai-spa saranya-wellness-beauty scent-of-bali seloca-massage shanghai shiatsu shiatsu-natuurlijk silk-touch silkthai siya-lymfe solstice spa springlet studio-martine studio-martine-lunshof studio-vera studio-vera-visser sunny-days sunny-days-chineese-massage tara-massage thai-spa thai-spa-nirvana thai-thara thailand the-city-street-spa the-spa tibet-massage tibetan tibetan-massage-therapy tibetan-wellness-massages tilly-s-nailstudio tokai tokai-spiritual-life-care ton-pho-thai ton-pho-thai-massage vanessa-nail-co-spa veranda veranda-wellness-spa weleda-city weleda-city-spa westerstraat westerstraat-massage wirawellness yi-zhen yi-zhen-massagesalon yin-tui-na yindee yindee-wellness-massage zen-massage",
       tanning: "clubtan sun-city sunday-s sundays sunfit sunfit-beauty sunfit-beauty-care the-sunflower tropics zonnestudio zonnestudio-spring"
     },
     boutique: {
@@ -19829,7 +19829,7 @@ ${HIGHLIGHT_GLSL}`
       coffeeBar: "bica blend-coffee-and-wine caf-bica caf-koffiebar-osdorp cafe-bloemenmarkt koffie koffie-academie koffiebar"
     },
     coffeeBar: {
-      coffeeBar: "4850 30ml akhi-n-friends al-ponte at-parq back-to-black bakhuys bakkie-noord baskets bendito berry bertus biba bites black-gold bluey-s-coffee-kitchen blushing boes-beis brandmeesters brasserie-b-ton break broody-s bru bruno-s-and-tea bruno-s-coffee-and-tea buno buno-coffee buongiorno buongiorno-espressobar caf-bask-ts cafe-caribe cafe-ristretto caffe-il caffe-il-momento cakes canal-coffee-co cartel catcha ceo-bubble-tea chateau cheeky clapham clapham-speciality-coffee cleen-coffee-cakes cloud coffe-tales coffeblends coffee-and-cakes-singel coffee-and-kids coffee-bites coffee-break coffee-bru coffee-cakes coffee-company coffee-corner coffee-juices coffee-room coffee-star coffee-tales coffeecompany coffeeconcepts coffeemania coffeemania-artemis concerto concerto-koffie corner cotti-coffee crew-de-la-crema cups-chapters cups-chapters-cafe daily-grind dak-showroom de-boshalte de-hoek de-jonge-admiraal de-koffie-broeder de-koffie-salon de-koffiesalon de-markt de-wasserette district doppio-espresso dubble duivenhuis eskina-brasil eurosoft ferment-wine ferment-wine-coffee ferment-wine-coffee-bar filt first first-coffee five-ways five-ways-coffee footnote footnote-coffee fred-s-koffie fuku geitenboerderi geitenboerderij-ridammerhoeve gentle-place-coffee get-down get-down-to-it good-beans good-day-coffee goodnews gratitude gratitude-espresso greek-embassy guji guji-coffee happiness harmani harvey hoek hummingbird illy ipo-s-coffee-gallery ipo-s-gallery jardin jonge-admiraal juices kafenion karl-lagerfeld karl-lagerfeld-cafe kiem-lokaal koffie koffie-broeder koffie-katoen koffie-salon koffie-zo koffiehuis koffiehuis-lamers koffiehuis-t koffiehuis-t-keldertje koffiesalon koffiespot latei li-s-house liever-hier lilo-s locals locals-coffee lucy-s luma luuk-s luuk-s-coffee maracuy markt marvin max-eten melly-s melly-s-cookie-bar mina miro mlt-bakery mlt-bakery-coffee modestraat mokafe moods-coffee-corner moods-corner motion motion-coffee mundi naked-espresso nana nini-s nini-s-coffeebar nomos nook noon-coffee-culture noon-culture nu-koffie nu-koffie-delicatessen ooo-out-of-office ooo-out-of-office-coffee pancakehouse pancakehouse-upstairs panke pantopia patisserie-by-barbara podieum priesthood-coffee quartier quartier-putain ramon-s-coffee-kiosk ramon-s-kiosk recover reload reload-coffee rhumaa-cacao rhumaa-cacao-bar room sam-s-coffee sam-s-koffie scandinavian scandinavian-embassy school-of-life screaming shell skina stadspaleis star starbucks-zuid stean-s-beans stones stones-cafe stroopist taal tazzina the-coffee-bridge the-coffee-district the-daily-grind the-greek-embassy the-school-of-life the-stroopist theetuin-t theetuin-t-einde toastable toki trakteren tula-cantina un-common vascobelo wandu westerperk westerperk-coffee-shop white-label-coffee ynk yusu zamalia zizou zizou-coffee zuivere-koffie",
+      coffeeBar: "4850 30ml akhi-n-friends al-ponte at-parq back-to-black bakhuys bakkie-noord baskets bendito berry bertus biba bites black-gold bluey-s-coffee-kitchen blushing boes-beis brandmeesters brasserie-b-ton break broody-s bru bruno-s-and-tea bruno-s-coffee-and-tea buno buno-coffee buongiorno buongiorno-espressobar caf-bask-ts cafe-caribe cafe-ristretto caffe-il caffe-il-momento cakes canal-coffee-co cartel catcha ceo-bubble-tea chateau cheeky clapham clapham-speciality-coffee cleen-coffee-cakes cloud coffe-tales coffeblends coffee-and-cakes-singel coffee-and-kids coffee-bites coffee-break coffee-bru coffee-cakes coffee-company coffee-corner coffee-juices coffee-room coffee-star coffee-tales coffeecompany coffeeconcepts coffeemania coffeemania-artemis concerto concerto-koffie corner cotti-coffee crew-de-la-crema cups-chapters cups-chapters-cafe daily-grind dak-showroom de-boshalte de-hoek de-jonge-admiraal de-koffie-broeder de-koffie-salon de-koffiesalon de-markt de-wasserette district doppio-espresso dubble duivenhuis eskina-brasil eurosoft ferment-wine ferment-wine-coffee ferment-wine-coffee-bar filt first first-coffee five-ways five-ways-coffee footnote footnote-coffee fred-s-koffie fuku geitenboerderi geitenboerderij-ridammerhoeve gentle-place-coffee get-down get-down-to-it good-beans good-day-coffee goodnews gratitude gratitude-espresso greek-embassy guji guji-coffee happiness harmani harvey hoek hummingbird illy ipo-s-coffee-gallery ipo-s-gallery jardin jonge-admiraal juices kafenion karl-lagerfeld karl-lagerfeld-cafe kiem-lokaal koffie koffie-broeder koffie-katoen koffie-salon koffie-zo koffiehuis koffiehuis-lamers koffiehuis-t koffiehuis-t-keldertje koffiesalon koffiespot latei li-s-house liever-hier lilo-s locals locals-coffee louffee lucy-s luma luuk-s luuk-s-coffee maracuy markt marvin max-eten melly-s melly-s-cookie-bar mina miro mlt-bakery mlt-bakery-coffee modestraat mokafe moods-coffee-corner moods-corner motion motion-coffee mundi naked-espresso nana nini-s nini-s-coffeebar nomos nook noon-coffee-culture noon-culture nu-koffie nu-koffie-delicatessen ooo-out-of-office ooo-out-of-office-coffee pancakehouse pancakehouse-upstairs panke pantopia patisserie-by-barbara podieum priesthood-coffee quartier quartier-putain ramon-s-coffee-kiosk ramon-s-kiosk recover reload reload-coffee rhumaa-cacao rhumaa-cacao-bar room sam-s-coffee sam-s-koffie scandinavian scandinavian-embassy school-of-life screaming shell skina stadspaleis star starbucks-zuid stean-s-beans stones stones-cafe stroopist taal tazzina the-coffee-bridge the-coffee-district the-daily-grind the-greek-embassy the-school-of-life the-stroopist theetuin-t theetuin-t-einde toastable toki trakteren tula-cantina un-common vascobelo virus wandu westerperk westerperk-coffee-shop white-label-coffee ynk yusu zamalia zizou zizou-coffee zuivere-koffie",
       roastery: "bocca-coffee-roasters bocca-roasters bunca coffeeroastery coffeeroastery-dacosta darras-coffee-roasters elevate-coffee-lab elevate-lab espressofabrie espressofabriek lot61-coffee-roasters lot61-roasters sango stooker stooker-roasting-company",
       warung: "eethuis-warung eethuis-warung-switie"
     },
@@ -19842,6 +19842,10 @@ ${HIGHLIGHT_GLSL}`
     eatery: {
       warung: "50-limapuluh benteng chinese chinese-indonesian-restaurant de-indo-van-jan-eef eethuis-frimangron eethuis-sie eethuis-sie-joe indo-van-jan queen-d sital-sranang waroeng waroeng-soerabaja warung-celebes warung-padi warung-redjo warung-redjo-kim-jane"
     },
+    electronics: {
+      phone: "aria-mobile b-kes-phonefix bekes-phonefix casa-repair easytell gsm-020 gsm-king hodo-mobile king-mobile phone-repair rns-telecom",
+      telecom: "odido vodafone-ziggo vodafoneziggo"
+    },
     famServices: {
       warung: "moksi roti-roti toko-bersama"
     },
@@ -19852,11 +19856,19 @@ ${HIGHLIGHT_GLSL}`
       butcher: "het-lange-mes lange-mes rief sara-supermarket-slagerij slagerij-rief slagerij-zagora zagora",
       cheeseShop: "willicroft willicroft-vegan-kaaswinkel"
     },
+    musicStore: {
+      pianos: "bart-boogaard bart-boogaard-piano-services"
+    },
     nuts: {
       candy: "alsham-delights candy-corner candy-lab candy-pirates captain-candy het-oud-hollandsch junior-s kingdom-of-candy kingdom-of-sweets l-amor leonidas life-is-so life-is-so-sweet oud-hollandsch papabubble-ii snoop sugar-shack sum-sum sweet-tree sweets-city the-candy-corner the-candy-lab the-junior-s",
       bakery: "andere-koek bakkerij-andere-koek koekemannetje",
       pastryShop: "arti-choc cup-a-la-cake martinez martinez-chocolade mr-nata polaberry puccini puccini-bomboni sea-salt sea-salt-chocolate sweet-atelier",
       iceCream: "delicious dolce-gelato ice-4-you"
+    },
+    recordShop: {
+      guitars: "axe-palace casa-guitarra de-plug dijkman fern-s-guitars la-guitarra la-guitarra-buena lidah-drums midi plug sacksioni sacksioni-guitarshop sound-plaza string terpstra terpstra-muziek-drumland the-string",
+      instruments: "bas-maas bas-maas-vioolbouw bol-sanders broekmans-van-poppel hampe het-strijkkwartet r-sonance resonance saxomania strijkkwartet",
+      pianos: "bockting-piano clavis van-kerkwijk van-kerkwijk-piano-s"
     },
     souvenir: {
       candy: "kruithof-souvenirs"
@@ -22251,8 +22263,8 @@ ${HIGHLIGHT_GLSL}`
     const awningAt = (ax0, ax1, label) => {
       switch (spec.awning ?? "none") {
         case "flat":
-          extrusions.push({ x0: ax0, x1: ax1, profile: [[OUT, aZ], [1.5, aZ - 0.5], [1.5, aZ - 0.75]], hex: aHex });
-          if (label) boxes.push(...textRects(label, ax0 + 0.2, ax1 - 0.2, aZ - 0.72, aZ - 0.53).map((r) => ({ ...r, out0: 1.5, out1: 1.515, hex: aLetters, face: true })));
+          extrusions.push({ x0: ax0, x1: ax1, profile: [[OUT, aZ], [1.15, aZ - 0.3], [1.15, aZ - 0.56]], hex: aHex });
+          if (label) boxes.push(...textRects(label, ax0 + 0.2, ax1 - 0.2, aZ - 0.52, aZ - 0.34).map((r) => ({ ...r, out0: 1.15, out1: 1.165, hex: aLetters, face: true })));
           break;
         case "box":
           extrusions.push({ x0: ax0, x1: ax1, profile: [[OUT, aZ + 0.3], [1, aZ + 0.3], [1, aZ - 0.05], [OUT, aZ - 0.05]], hex: aHex });
@@ -22285,8 +22297,9 @@ ${HIGHLIGHT_GLSL}`
         }
       }
     };
+    const mute = !signText && !spec.awningText && !spec.banner?.text && !(spec.signs ?? []).some((q2) => q2.z[1] > aZ + 0.1) ? spec.name.toUpperCase() : void 0;
     if (spec.awningSegments) for (const seg of spec.awningSegments) awningAt(Math.max(x0, seg.x[0] + sh), Math.min(x1, seg.x[1] + sh), seg.text);
-    else awningAt(...spec.awningOver ? [bays[spec.awningOver[0]].x0 - 0.05, bays[spec.awningOver[1]].x1 + 0.05] : [x0 + 0.1, x1 - 0.1], spec.awningText?.text);
+    else awningAt(...spec.awningOver ? [bays[spec.awningOver[0]].x0 - 0.05, bays[spec.awningOver[1]].x1 + 0.05] : [x0 + 0.1, x1 - 0.1], spec.awningText?.text ?? mute);
     const sAt = (spec.signAt ?? (door === "right" ? "left" : "right")) === "left" ? x0 + 0.25 : x1 - 0.25, sHex = spec.signHex ?? (fascia2 ?? frame);
     switch (spec.sign ?? "none") {
       case "round":
@@ -22672,7 +22685,7 @@ ${HIGHLIGHT_GLSL}`
     "nara-nara-81960": { name: "Nara Nara", frame: "#8fc8b0", wall: "#8fc8b0", fascia: "#ecebe6", fasciaH: 0.9, pattern: { kind: "zebra", a: "#ecebe6", b: "#1d1d1f", on: "fascia" }, text: "", span: [0, 15.5], bays: "W:2.7 P:0.6 W:6.9 B:2.1 W", grid: [2, 1], signs: [{ text: "LOCAL", x: [4, 6], z: [1.9, 2.4], letters: "#ecebe6" }], heightM: 4.6 },
     "nefis-etli-ekmek-59658": { name: "Nefis", frame: "#ecebe6", doorHex: "#ecebe6", wall: "#2a2c2e", fascia: false, text: "", span: [0, 5.2], bays: "W:1.9 C:1.4 W", grid: [2, 2], awning: "canopy", awningHex: "#9a1f2a", terrace: true, heightM: 4 },
     "nikotin-19058": { name: "Mok", frame: "#1d1d1f", wall: "#c8c4bc", pilaster: "#c8c4bc", buildingHex: "#c8c4bc", fascia: false, text: "", span: [0.6, 16.4], bays: "W:4.4 P:0.9 W:4.4 P:0.8 W", windows: "arched", grid: [5, 2], signs: [{ text: "MOK", x: [7.6, 8.8], z: [2, 2.4], letters: "#e8e6e0" }], terrace: true, heightM: 3.6, facade: { outline: [[0, 6.8], [16.4, 6.8]], hex: "#c8c4bc", windows: [{ xs: [3, 8.4, 13.7], rows: [[4.2, 6.2]], w: 4.2, frameHex: "#1d1d1f" }] } },
-    "nk-thai-noodles-68178": { name: "Thai Corner", frame: "#ecebe6", doorHex: "#8a4a28", wall: "#ecebe6", fascia: false, text: "", span: [1.5, 5.9], bays: "W:3.4 D:0.9", awning: "flat", awningHex: "#ecebe6", signs: [{ text: "THAI CORNER", x: [2.2, 4], z: [1.9, 2.3], letters: "#f2efe8" }], heightM: 3.6 },
+    "nk-thai-noodles-68178": { name: "NK Thai Noodles", frame: "#ecebe6", doorHex: "#8a4a28", wall: "#ecebe6", fascia: false, text: "", span: [1.5, 5.9], bays: "W:3.4 D:0.9", awning: "flat", awningHex: "#5f6b74", awningOver: [0, 0], heightM: 3.6 },
     "nnea-pizza-66802": { name: "NNea", frame: "#1f3a8a", doorHex: "#1f3a8a", wall: "#1f3a8a", fascia: "#1f3a8a", fasciaH: 0.6, text: "", span: [0.3, 4.8], bays: "W:2.6 B:0.2 W:0.6 D:0.9", signs: [{ text: "NNEA", x: [0.6, 2.2], z: [1.4, 1.9], letters: "#ecebe6" }], heightM: 4 },
     // r25-i 2026-11-29, newest panorama: orange frames and awning.
     "no-man-s-art-gallery-94050": { name: "No Man's Art", frame: "#c8502a", doorHex: "#c8502a", wall: "#ecebe6", fascia: false, text: "", span: [0.4, 5], bays: "W:1.6 D:0.8 W", transom: true, grid: [2, 1], awning: "flat", awningHex: "#d8582a", heightM: 4.6 },
