@@ -12,6 +12,8 @@
   `sexmuseum-venustempel`, which shared one, export the same geometry as before.
 - **Open ground that is really open:** the passage between the two clinic buildings and the terrace of the Schreierstoren lie inside their pands, so
   `check:hidden-houses` counts them.
+- **Rapenburgerstraat's glazed bays are wedges.** Parallax of both edges from two sides puts the left edge about 0.6 m out and the right edge at the wall, so
+  the boxes with stuck-on glass are gone: each light stands 0.12 m back in its white frame. The short south-west end is brown brick to the pavement.
 - **Far forms:** caps for all eight; the Westertoren keeps its lantern at 1.0 m. `bercylaan-801-855` was baked uncapped at 65 KB and is capped now, which
   paid for the room; its dark window grid is gone beyond 500 m.
 - `masonry-front-kit.ts`: `Hole.seg` draws an arch in fewer steps.

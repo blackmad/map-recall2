@@ -62,18 +62,29 @@ export function buildRapenburgerstraat220(_w: number, _d: number, b: BuildingToo
   // --- Valkenburgerstraat ---------------------------------------------------------------------------------------------------------------------
   const nw = front([0, 0], [64.86, 0]), TOP = 17.5, GF = 3.4;
   const G0 = 4.3, R0 = 12.4, B0 = 18.9, B1 = 40.4, D0 = 52.7, END = 64.86;
-  /** Glazed bay boxes stacked on a red-brown front, each a white frame of two by two panes. */
+  const BAYS: Row[] = [[3.8, 5.95], [6.5, 8.6], [9.15, 11.25], [11.85, 14.0]];
+  /**
+   * Glazed bays stacked on a red-brown front, wedge-shaped in plan: the left edge stands 0.6 m out and the right edge meets the wall (parallax of both
+   * edges against the neighbouring windows, recording_2025-06-17_08-04-10_03500 and recording_2025-06-19_06-21-49_00955 against pano_0000_001486).
+   * Each is a white frame of two by two panes on a dark tapering slab; the lowest slab runs on past the bay.
+   */
   const stack = (t0: number, t1: number) => {
-    const o = 0.55; for (const [y0, y1] of [[3.8, 5.95], [6.5, 8.6], [9.15, 11.25], [11.85, 14.0]] as Row[]) {
-      const m = (t0 + t1) / 2, h = y0 + (y1 - y0) * 0.45, panes = [[t0 + 0.1, m - 0.05], [m + 0.05, t1 - 0.1]].flatMap(([a, z]) => [win(a, z, [y0 + 0.12, h - 0.04]), win(a, z, [h + 0.04, y1 - 0.12])]);
-      nw.rim(rect(t0, t1, y0, y1), 0, o, 'frame'); nw.wall(rect(t0, t1, y0, y1), panes, 'frame', o, 0.08); nw.patch(t0, t1, y0, y1, o - 0.08, 'glass');
-      for (const t of [t0 - 0.05, t1]) nw.box(t, t + 0.05, y0 + 0.12, y1 - 0.12, 0.08, o - 0.08, 'glass');
-      nw.box(t0 - 0.05, t1 + 0.05, y0 - 0.22, y0 - 0.02, 0, o + 0.12, DARK);
-    }
+    const O = 0.6, E = 0.05, face = new Front(b, nw.at(t0, O), nw.at(t1, E)), side = new Front(b, nw.at(t0, 0), nw.at(t0, O)), L = face.len, m = L / 2;
+    const wedge = (a: number, z: number, y0: number, y1: number, o0: number, o1: number, c: Col) => {
+      nw.quad([a, y1, o0], [z, y1, o1], [z, y1, 0], [a, y1, 0], c); nw.quad([a, y0, 0], [z, y0, 0], [z, y0, o1], [a, y0, o0], c);
+    };
+    BAYS.forEach(([y0, y1], k) => {
+      const h = y0 + (y1 - y0) * 0.45, panes = [[0.17, m - 0.06], [m + 0.06, L - 0.17]].flatMap(([a, z]) => [win(a, z, [y0 + 0.14, h - 0.05]), win(a, z, [h + 0.05, y1 - 0.14])]);
+      face.wall(rect(0, L, y0, y1), panes, 'frame', 0, 0.12); for (const p of panes) face.patch(p.t - p.w / 2, p.t + p.w / 2, p.y0, p.y1, -0.12, 'glass');
+      side.face(rect(0, O, y0, y1), [], 0, 'frame'); wedge(t0, t1, y0, y1, O, E, 'frame');
+      const a = t0 - 0.05, z = t1 + (k ? 0.15 : 0.9), s = y0 - 0.22, e = y0 - 0.02, slab = new Front(b, nw.at(a, O + 0.12), nw.at(z, 0.03));
+      slab.face(rect(0, slab.len, s, e), [], 0, DARK); new Front(b, nw.at(a, 0), nw.at(a, O + 0.12)).face(rect(0, O + 0.12, s, e), [], 0, DARK); wedge(a, z, s, e, O + 0.12, 0.03, DARK);
+    });
     // the loggia over the stack with its bowed brick lintel
     const lo = win(t0 - 0.05, t1 + 0.05, [14.45, 16.7]); sashDeep(lo, 2); balcony(nw, t0 - 0.2, t1 + 0.2, 14.4, 0.7);
     const lip = new Bow(nw, t0 - 0.4, t1 + 0.7, 0.75); lip.box(0, lip.len, 16.75, 17.4, -0.1, 0, REDBROWN); lip.plate(17.4, 0, true, REDBROWN); lip.plate(16.75, 0, false, REDBROWN);
-    return lo;
+    // the bays are part of the rooms: the brick wall is open behind them
+    return [lo, ...BAYS.map(r => win(t0, t1, r))];
   };
   /** Side returns of an opening deeper than the wall's reveal. */
   const deepen = (f: Front, h: Hole, o0: number, o1: number, c: Col) => f.rim(rect(h.t - h.w / 2, h.t + h.w / 2, h.y0, h.y1), o0, o1, c, true);
@@ -94,9 +105,9 @@ export function buildRapenburgerstraat220(_w: number, _d: number, b: BuildingToo
   // red-brown brick, twice: glazed stack, window column; the second with a balcony stack
   const single = (t0: number, t1: number) => NW_ROWS.map(r => win(t0, t1, r));
   {
-    const col = single(16.7, 18.25), lo = stack(12.55, 15.6); nw.wall(rect(R0, B0, GF, TOP), [...col, lo], REDBROWN); col.forEach(h => sash(nw, h));
+    const col = single(16.7, 18.25), lo = stack(12.55, 15.6); nw.wall(rect(R0, B0, GF, TOP), [...col, ...lo], REDBROWN); col.forEach(h => sash(nw, h));
     const c2 = [...single(44.4, 45.95), ...single(50.85, 52.35)], l2 = stack(40.7, 43.4), bal = [3.75, 6.35, 9, 11.65, 14.3].map(y => win(47.05, 49.85, [y, y + 2.15]));
-    nw.wall(rect(B1, D0, 0, TOP), [...c2, l2, ...bal, win(41.0, 43.2, [0.15, 2.9]), win(44.3, 46, [0.25, 2.9]), win(46.8, 49.4, [0.3, 3.1]), win(49.8, 52.3, [0.3, 3.1])], REDBROWN); c2.forEach(h => sash(nw, h));
+    nw.wall(rect(B1, D0, 0, TOP), [...c2, ...l2, ...bal, win(41.0, 43.2, [0.15, 2.9]), win(44.3, 46, [0.25, 2.9]), win(46.8, 49.4, [0.3, 3.1]), win(49.8, 52.3, [0.3, 3.1])], REDBROWN); c2.forEach(h => sash(nw, h));
     bal.forEach((h, k) => { sashDeep(h, 3); balcony(nw, 46.7, 50.1, h.y0, k === 4 ? 0.8 : 1.0); });
     shop(nw, win(46.8, 49.4, [0.3, 3.1]), 2, 1); shop(nw, win(49.8, 52.3, [0.3, 3.1]), 2); for (const [a, z] of [[46.75, 49.45], [49.75, 52.35]]) nw.box(a, z, 2.72, 3.12, -0.1, 0.06, FROST);
     nw.glaze(win(41.0, 43.2, [0.15, 2.9]), {frame: DARK, lights: 2, transoms: [2.3]}); nw.face(rect(44.3, 46, 0.25, 2.9), [], -0.18, METAL); for (let k = 1; k < 5; k++) nw.box(44.3, 46, 0.25 + k * 0.53, 0.29 + k * 0.53, -0.18, -0.14, DARK);
@@ -250,7 +261,7 @@ export function buildRapenburgerstraat220(_w: number, _d: number, b: BuildingToo
     sw.box(D1, D3, 14.7, 14.82, o - 0.3, o + 0.08, LEDGE);
     const hi = grid([14.2, 17.4, 20.4], 1.6, [[15.6, 16.9]]); sw.wall(rect(D1, D2, 14.7, TOP), hi, BRICK, 0); hi.forEach(h => sash(sw, h)); coping(sw, D1, D2, TOP);
     // plain brick end on the Rapenburgerstraat corner
-    const e: Row[] = [[1.3, 2.9], ...rows], ew = [...grid([46.1, 48.6], 1.15, e), ...grid([53], 1.75, e)]; sw.wall(rect(D3, L, 0, 14.7), ew, BRICK); ew.forEach(h => sash(sw, h)); coping(sw, D3, L, 14.7); sw.box(D3, L, 0, 0.5, 0, 0.06, DARKBRICK);
+    const e: Row[] = [[1.9, 3.3], [4.6, 6], [7.3, 8.7], [9.9, 11.3], [12.6, 13.9]], ew = [...grid([D3 + 2.3, D3 + 4.5], 1.15, e), ...grid([D3 + 9.1], 1.75, e)]; sw.wall(rect(D3, L, 0, 14.7), ew, REDBROWN); ew.forEach(h => sash(sw, h)); coping(sw, D3, L, 14.7);
   }
 
   // --- courtyard and roofs ------------------------------------------------------------------------------------------------------------------------------------
