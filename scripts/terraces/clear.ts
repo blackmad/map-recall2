@@ -1,64 +1,68 @@
-// Takes the terrace units off the steps, stoops and plinths of the placed models (src/canalRecall/terraces/clearModels.ts).
-// Run after build.ts / build-fallback.ts, and again when models are added or changed.
-//   node --max-old-space-size=8192 --import tsx scripts/terraces/clear-models.ts [--check] [--list]
-//   --check: write nothing, fail when a unit stands on a model
+// Takes the terrace units out of the way of doors (doors.ts) and off the steps, landings and decks of the placed models
+// (src/canalRecall/terraces/clearModels.ts). A set slides to the nearest clear place inside its own permit; it goes only when
+// there is none. Run after build.ts / build-fallback.ts, and again when models or fronts near a terrace change:
+//   npm run terraces:doors && npm run terraces:clear        # -- [--check] [--list]; --check writes nothing and fails on a hit
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { NodeIO } from '@gltf-transform/core';
-import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
-import { MeshoptDecoder } from 'meshoptimizer';
-import { fromLocal, toLocal, type TerracesExtract, type Vec2 } from '../../src/canalRecall/terraces/extract.ts';
-import { LOW_PART_M, lowTriangles, standsOnModel } from '../../src/canalRecall/terraces/clearModels.ts';
-import { soupFootprint, type Footprint } from '../../src/canalRecall/landmarks/osmUnderModels.ts';
-import { soupFromDocument } from '../lib/glbSoup.ts';
-import { allSpecs, ROOT } from '../lib/placedFootprints.ts';
-import { PUBLISHED, STAGING } from './build.ts';
+import { distToPolygonEdge, inPolygon, toLocal, type Polygon, type TerracesExtract, type UnitRow, type Vec2 } from '../../src/canalRecall/terraces/extract.ts';
+import { movedClear, onTriangles, standsOnModel, unitPoints } from '../../src/canalRecall/terraces/clearModels.ts';
+import { blocksDoor, type Door } from '../../src/canalRecall/terraces/doors.ts';
+import { UNIT_SIZE } from '../../src/canalRecall/terraces/kit.ts';
+import { PUBLISHED, STAGING, SurveyProbe } from './build.ts';
+import { DOORS_FILE } from './doorsFile.ts';
+import { lowParts, placedNear, readPlaced } from './placed.ts';
 
-const check = process.argv.includes('--check'), list = process.argv.includes('--list'), CELL = 0.005;
-await MeshoptDecoder.ready;
-const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-const specs = new Map<string, ReturnType<typeof allSpecs>>(), low = new Map<string, Footprint | null>();
-for (const s of allSpecs()) {
-  if (!s.surveyed) continue;
-  const k = `${Math.floor(s.surveyed.anchor[0] / CELL)},${Math.floor(s.surveyed.anchor[1] / CELL)}`;
-  specs.set(k, [...(specs.get(k) ?? []), s]);
+const check = process.argv.includes('--check'), list = process.argv.includes('--list'), CELL = 10;
+if (!existsSync(DOORS_FILE)) throw new Error(`${DOORS_FILE} is missing: run npm run terraces:doors first`);
+class Grid<T> {
+  private cells = new Map<string, T[]>();
+  add(x0: number, y0: number, x1: number, y1: number, v: T) { for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++) for (let j = Math.floor(y0 / CELL); j <= Math.floor(y1 / CELL); j++) { const k = `${i},${j}`; (this.cells.get(k) ?? this.cells.set(k, []).get(k)!).push(v); } }
+  at(p: Vec2): T[] { return this.cells.get(`${Math.floor(p[0] / CELL)},${Math.floor(p[1] / CELL)}`) ?? []; }
 }
-/** The low parts of one model, read once. */
-async function lowOf(s: ReturnType<typeof allSpecs>[number]): Promise<Footprint | null> {
-  if (low.has(s.id)) return low.get(s.id)!;
-  const file = `${ROOT}/public/canal-drive/${s.modelUrl.replace(/^\.\//, '').replace(/\?.*$/, '')}`;
-  let f: Footprint | null = null;
-  if (existsSync(file)) {
-    const { positions, indices } = soupFromDocument(await io.read(file));
-    f = soupFootprint(positions, lowTriangles(positions, indices), s.surveyed!.anchor, s.surveyed!.northOffsetDegrees ?? 0, { mirror: s.mirror, basis: s.surveyed!.horizontalBasis, minTopMetres: LOW_PART_M[0], cellMetres: 0.25 });
-  }
-  low.set(s.id, f);
-  return f;
-}
-let stale = 0;
-for (const dir of [PUBLISHED, STAGING]) for (const file of ['index.json', 'fallback.json']) {
-  const path = `${dir}/${file}`;
-  if (!existsSync(path)) continue;
-  const before = readFileSync(path, 'utf8'), extract = JSON.parse(before) as TerracesExtract, by = new Map<string, number>();
-  let units = 0, gone = 0, emptied = 0;
+const doors = new Grid<Door>(), low = new Grid<number[]>(), probe = new SurveyProbe();
+for (const d of JSON.parse(readFileSync(DOORS_FILE, 'utf8')) as Door[]) { const r = (d.stepsM ?? 0) + 4; doors.add(d.x - r, d.y - r, d.x + r, d.y + r, d); }
+const files = [PUBLISHED, STAGING].flatMap(d => ['index.json', 'fallback.json'].map(f => `${d}/${f}`)).filter(existsSync);
+const anchors = files.filter(f => f.startsWith(PUBLISHED)).flatMap(f => (JSON.parse(readFileSync(f, 'utf8')) as TerracesExtract).terraces.filter(t => t.units.length).map(t => toLocal(t.lng, t.lat)));
+for (const s of placedNear(anchors)) { const doc = await readPlaced(s); if (doc) for (const t of lowParts(s, doc)) low.add(Math.min(t[0], t[2], t[4]), Math.min(t[1], t[3], t[5]), Math.max(t[0], t[2], t[4]), Math.max(t[1], t[3], t[5]), t); }
+
+let hits = 0;
+for (const path of files) {
+  const before = readFileSync(path, 'utf8'), extract = JSON.parse(before) as TerracesExtract, lines: string[] = [], n = { units: 0, door: 0, step: 0, moved: 0, gone: 0, terraces: 0, emptied: 0 };
   for (const t of extract.terraces) {
-    units += t.units.length;
-    if (!t.units.length) continue;
-    const near: { id: string; f: Footprint }[] = [], cx = Math.floor(t.lng / CELL), cy = Math.floor(t.lat / CELL);
-    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const s of specs.get(`${cx + i},${cy + j}`) ?? []) { const f = await lowOf(s); if (f) near.push({ id: s.id, f }); }
-    const at = toLocal(t.lng, t.lat);
-    const kept = t.units.filter(u => {
-      const on = near.find(({ f }) => standsOnModel(u, extract.models[u[0]], (p: Vec2) => { const q = fromLocal(at[0] + p[0] / 10, at[1] + p[1] / 10); return q[0] >= f.bounds.w && q[0] <= f.bounds.e && q[1] >= f.bounds.s && q[1] <= f.bounds.n && f.contains(q); }));
-      if (on) by.set(on.id, (by.get(on.id) ?? 0) + 1);
-      return !on;
-    });
-    if (kept.length === t.units.length) continue;
-    gone += t.units.length - kept.length;
-    if (!kept.length) emptied++;
-    t.units = kept;
+    n.units += t.units.length;
+    const at = toLocal(t.lng, t.lat), polys = (t.poly ?? []).map(p => p.map(r => r.map(([x, y]) => [x / 10, y / 10] as Vec2))) as Polygon[];
+    const world = (r: UnitRow) => unitPoints(r, extract.models[r[0]]).map(p => [at[0] + p[0] / 10, at[1] + p[1] / 10] as Vec2);
+    const doorOf = (r: UnitRow) => { const pts = world(r); return doors.at(pts[0]).find(d => blocksDoor(pts, d)); };
+    const onStep = (r: UnitRow) => standsOnModel(r, extract.models[r[0]], p => { const q: Vec2 = [at[0] + p[0] / 10, at[1] + p[1] / 10]; return onTriangles(q, low.at(q)); });
+    const isParasol = (r: UnitRow) => extract.models[r[0]] === 'parasol', key = (r: UnitRow) => `${r[1]},${r[2]}`;
+    // A parasol goes where its set goes: it stands on the same spot.
+    const sets = new Set(t.units.filter(r => !isParasol(r)).map(key)), bad = new Map<UnitRow, Vec2>();
+    for (const r of t.units) {
+      if (isParasol(r) && sets.has(key(r))) continue;
+      const d = doorOf(r), a = r[3] * Math.PI / 180;
+      if (d) { n.door++; bad.set(r, [-d.ny, d.nx]); } else if (onStep(r)) { n.step++; bad.set(r, [Math.cos(a), Math.sin(a)]); }
+    }
+    if (!bad.size) continue;
+    probe.ensure(at);
+    const kept = t.units.filter(r => !isParasol(r) && !bad.has(r)), to = new Map<string, UnitRow | null>();
+    for (const [r, along] of bad) {
+      const size = UNIT_SIZE[extract.models[r[0]] as keyof typeof UNIT_SIZE], apart = Math.min(size?.pitchX ?? 1.2, size?.pitchY ?? 1.2) * 9;
+      const next = extract.models[r[0]].startsWith('set-') ? movedClear(r, along, q => {
+        const pts = unitPoints(q, extract.models[q[0]]).map(p => [p[0] / 10, p[1] / 10] as Vec2);
+        return pts.every(p => !polys.length || polys.some(poly => inPolygon(p, poly) || distToPolygonEdge(p, poly) <= 0.1)) && kept.every(o => Math.hypot(o[1] - q[1], o[2] - q[2]) >= apart) &&
+          pts.every(p => { const k = probe.probe([at[0] + p[0], at[1] + p[1]]); return k !== 'road' && k !== 'water' && (k === 'parking') === !!r[5]; }) && !doorOf(q) && !onStep(q);
+      }) : null;
+      if (next) { n.moved++; kept.push(next); } else n.gone++;
+      to.set(key(r), next);
+    }
+    n.terraces++;
+    const units = t.units.flatMap(r => { const next = to.get(key(r)); if (next === undefined || (!bad.has(r) && !isParasol(r))) return [r]; if (!next) return []; const q = [...r] as UnitRow; q[1] = next[1]; q[2] = next[2]; return [q]; });
+    if (!units.length) n.emptied++;
+    lines.push(`  ${t.units.length} -> ${units.length}, ${bad.size} in the way: ${t.name} ${t.lat},${t.lng}`);
+    t.units = units;
   }
-  stale += gone;
-  console.log(`${path}: ${gone} of ${units} units stand on ${by.size} models; ${emptied} terraces left without furniture`);
-  if (list) for (const [id, n] of [...by].sort((a, b) => b[1] - a[1])) console.log(`  ${n} ${id}`);
-  if (!check && gone) writeFileSync(path, JSON.stringify(extract) + (before.endsWith('\n') ? '\n' : ''));
+  hits += n.door + n.step;
+  console.log(`${path}: ${JSON.stringify(n)}`);
+  if (list) console.log(lines.join('\n'));
+  if (!check && n.terraces) writeFileSync(path, JSON.stringify(extract) + (before.endsWith('\n') ? '\n' : ''));
 }
-if (check && stale) { console.error(`${stale} terrace units stand on a model: run scripts/terraces/clear-models.ts`); process.exitCode = 1; }
+if (check && hits) { console.error(`${hits} terrace units stand before a door or in a model's steps: npm run terraces:doors && npm run terraces:clear`); process.exitCode = 1; }

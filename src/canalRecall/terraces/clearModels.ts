@@ -1,7 +1,6 @@
 /**
- * Terrace units clear of what a building model stands on the ground (note 3fee40d1 "floating tables, blocked doors": the
- * Beurs van Berlage got its real steps on Beursplein, and a row of cafe tables was left on them before the doors). The
- * permits know nothing of a model's steps, stoops and plinths, so a unit that lands on them goes; the rest stay put.
+ * Terrace units clear of what a building model stands on the ground (note 3fee40d1 "floating tables, blocked doors"). The
+ * permits know nothing of a model's steps, landings and decks, so a unit laid inside one is moved or goes (movedClear).
  */
 import { UNIT_SIZE, type TerraceModelId } from './kit.js';
 import type { UnitRow, Vec2 } from './extract.js';
@@ -10,15 +9,27 @@ import type { UnitRow, Vec2 } from './extract.js';
  *  set sinks a little but belongs (Vondeltuin); over 1.9 m is an awning or a wall. */
 export const LOW_PART_M = [0.4, 1.9] as const;
 
-/** The flat triangles of a model under the top of LOW_PART_M: the treads of steps, landings and decks. A wall's foot does
- *  not count, or the tables along a front would go (Hans en Grietje, Spiegelgracht). */
+/** The level, upward-facing triangles of a model within LOW_PART_M that rest on the ground: treads, landings and decks. Not a
+ *  wall's foot, nor a flower box or sill, which has an underside with air below it (Hans en Grietje, Spiegelgracht). */
 export function lowTriangles(positions: ArrayLike<number>, indices: ArrayLike<number>): number[] {
-  const out: number[] = [];
+  const up: { t: number; top: number; at: Vec2 }[] = [], under: { y: number; tri: number[] }[] = [];
   for (let t = 0; t + 2 < indices.length; t += 3) {
-    const [a, b, c] = [indices[t] * 3, indices[t + 1] * 3, indices[t + 2] * 3], y = [positions[a + 1], positions[b + 1], positions[c + 1]];
-    if (Math.max(...y) <= LOW_PART_M[1] && Math.max(...y) - Math.min(...y) < 0.05) out.push(indices[t], indices[t + 1], indices[t + 2]);
+    const [a, b, c] = [indices[t] * 3, indices[t + 1] * 3, indices[t + 2] * 3], y = [positions[a + 1], positions[b + 1], positions[c + 1]], top = Math.max(...y);
+    if (top < 0.25 || top > LOW_PART_M[1] || top - Math.min(...y) >= 0.05) continue;
+    const facing = (positions[c] - positions[a]) * (positions[b + 2] - positions[a + 2]) - (positions[b] - positions[a]) * (positions[c + 2] - positions[a + 2]);
+    const tri = [a, b, c].flatMap(i => [positions[i], positions[i + 2]]);
+    if (facing < -0.002) under.push({ y: top, tri });
+    else if (facing > 0.002 && top >= LOW_PART_M[0]) up.push({ t, top, at: [(tri[0] + tri[2] + tri[4]) / 3, (tri[1] + tri[3] + tri[5]) / 3] });
   }
-  return out;
+  return up.filter(u => !under.some(d => d.y < u.top && onTriangles(u.at, [d.tri]))).flatMap(({ t }) => [indices[t], indices[t + 1], indices[t + 2]]);
+}
+
+/** Whether a point lies on one of a set of flat triangles, each six numbers (x, y three times). */
+export function onTriangles(p: Vec2, tris: readonly (readonly number[])[]): boolean {
+  return tris.some(([ax, ay, bx, by, cx, cy]) => {
+    const s = [(bx - ax) * (p[1] - ay) - (by - ay) * (p[0] - ax), (cx - bx) * (p[1] - by) - (cy - by) * (p[0] - bx), (ax - cx) * (p[1] - cy) - (ay - cy) * (p[0] - cx)];
+    return s.every(v => v >= -1e-6) || s.every(v => v <= 1e-6);
+  });
 }
 
 /** The points a unit stands on, in decimetres off the terrace's anchor: its middle, then the middles of its four sides. */
@@ -28,8 +39,21 @@ export function unitPoints(row: UnitRow, model: string): Vec2[] {
   return [[0, 0], [hx, 0], [-hx, 0], [0, hy], [0, -hy]].map(([u, v]) => [x + u * c - v * s, y + u * s + v * c] as Vec2);
 }
 
-/** Whether a unit stands on a low part: its middle does, or two of its sides do. */
+/** Whether a unit stands on a low part: its middle does, and a side each way. A ledge narrower than the set carries none. */
 export function standsOnModel(row: UnitRow, model: TerraceModelId | string, low: (p: Vec2) => boolean): boolean {
-  const [middle, ...sides] = unitPoints(row, model);
-  return low(middle) || sides.filter(low).length >= 2;
+  const [middle, ax, bx, ay, by] = unitPoints(row, model);
+  return low(middle) && (low(ax) || low(bx)) && (low(ay) || low(by));
+}
+
+/** How far a set may be moved to clear a door or a step, and the step it is tried in (m). */
+export const MOVE_MAX_M = 2.4, MOVE_STEP_M = 0.2;
+
+/** The nearest clear place for a unit, slid either way along `along` (a unit vector) and then across it; null when there is none. */
+export function movedClear(row: UnitRow, along: Vec2, clear: (r: UnitRow) => boolean): UnitRow | null {
+  for (let d = MOVE_STEP_M; d <= MOVE_MAX_M + 1e-6; d += MOVE_STEP_M) for (const [u, v] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    const next = [...row] as UnitRow;
+    next[1] = Math.round(row[1] + (along[0] * u - along[1] * v) * d * 10); next[2] = Math.round(row[2] + (along[1] * u + along[0] * v) * d * 10);
+    if (clear(next)) return next;
+  }
+  return null;
 }

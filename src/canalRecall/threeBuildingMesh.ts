@@ -449,6 +449,12 @@ export const windowlessProbe: { sink?: (id: string, lenM: number, street: boolea
  *  windows of the upper row that land on it. */
 /** Census hook (`?narrowFacetWindows`): a facet windowlessFacet blanks that draws one fitted window instead (its branch). */
 export const narrowFacetProbe: { sink?: (id: string, lenM: number, street: boolean, fit: NarrowFacetFit) => void; /** A fit left plain: the lowered band could not ride on its window cell. */ held?: (id: string, lenM: number) => void } = {};
+/** Census hook (scripts/terraces/doors.ts): every street door the walls draw, its middle in chunk metres, the wall's outward
+ *  normal and the opening's width. A cell's door reports a metre: the leaf is painted inside its bay. */
+export const doorProbe: { sink?: (d: { id: string; x: number; y: number; nx: number; ny: number; widthM: number }) => void } = {};
+const probeDoor = (id: string, e: Edge, a0: number, a1: number, widthM = Math.abs(a1 - a0) * e.len) => {
+  const t = (a0 + a1) / 2; doorProbe.sink?.({ id, x: e.x0 + (e.x1 - e.x0) * t, y: e.y0 + (e.y1 - e.y0) * t, nx: e.nx, ny: e.ny, widthM });
+};
 export const curvedFacetProbe: { sink?: (id: string, lenM: number, street: boolean, windows: number) => void } = {};
 export const lookVariant = (id: string) => Math.floor(hash01(`${id}:look`) * CELL_VARIANTS);
 
@@ -980,6 +986,7 @@ function retailFrontOn(front: NonNullable<MeshBuilding['retailFront']>, b: MeshB
     pieces.forEach(([q, a, z], k) => { if (q.backM < h.depthM) roomCuts.push({ e: q.e, cut: { a0: (a - q.t0) / q.e.len, a1: (z - q.t0) / q.e.len, z0: base - 1, z1: h.z1, other: `${b.id}:home-door${i}${k ? `-${k}` : ''}` } }); });
   }
   if (frontProbe.sink) frontProbe.sink({ id: b.id, path: 'template', template: front.template, rooms: rooms.length, ...(roomTier ? { tier: roomTier } : {}), ...(spanRun?.joinStart || spanRun?.joinEnd ? { joins: [!!spanRun.joinStart, !!spanRun.joinEnd] as [boolean, boolean] } : {}), e, L, s0, s1, z0: base, z1: frontFaceTop(input, base, groundM), tris, parts: fparts.map(p => ({ t0: p.t0, t1: p.t1, backM: p.backM })), jogsCut: new Set(roomCuts.filter(c => /-jog\d+-\d+$/.test(c.cut.other ?? '')).map(c => c.cut.other!.replace(/-\d+$/, ''))).size, cuts: probeCuts(fparts, [...roomCuts, ...(opening && part ? [{ e: part.e, cut: { a0: (opening.a0 - part.t0) / part.e.len, a1: (opening.a1 - part.t0) / part.e.len, z0: base - 1, z1: doorHead(base, groundM) } }] : [])]) });
+  if (doorProbe.sink && !roomTier) for (const c of roomCuts) if (/:(retail|span|home)-door\d*$/.test(c.cut.other ?? '')) probeDoor(b.id, c.e, c.cut.a0, c.cut.a1);
   const roomed = roomCuts.length ? { cuts: roomCuts } : {};
   // Lane shop-interiors-20261211 (shopCornerWrap.ts, `?shopCornerWrap=0` off; note 816c73b2, HEMA Kinkerstraat 313): a
   // front reaching its run's end at a corner fronts the other street's run from the corner too.
@@ -2463,6 +2470,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     }
   }
   // Contact shade: each wall piece's crown line, grid or decals (quadContact); null where nothing touches it.
+  if (doorProbe.sink && mode === 'walls') for (const { b, quads } of quadsByBuilding) for (const q of quads) if (q.kind === 'door' && q.z0 <= b.minHeightM + 1.6 && Math.abs(q.along1 - q.along0) * q.e.len >= 0.8) probeDoor(b.id, q.e, q.along0, q.along1, 1);
   const contacts: Array<Array<QuadContact | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadContact(q, shade.rects, shadeK, shadeUnder) : null)) : null;
   // `?wallOpenings=doors`: each door piece's recess (doorRecess); its grid replaces the piece's quad.
   const recesses: Array<Array<DoorRecess | null>> | null = doorsOn ? quadsByBuilding.map(({ quads }) => quads.map(q => doorRecess(q))) : null;

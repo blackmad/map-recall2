@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Café tables out of the doorway",
+      "text": "About 260 café tables, screens and planters stood right in front of a door, and nearly 40 sets were sunk into a building's steps, like these in Noord. They now stand beside it wherever there is room.",
+      "where": [
+        4.9067,
+        52.39657
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-cafe-tables-before.jpg",
+          "alt": "A step before a brick building with only the tops of tables showing",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-cafe-tables-after.jpg",
+          "alt": "The same step with whole tables and chairs in front of it",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "No more bare strip beside the windows",
       "text": "Some fronts had a bare strip where the map draws a dent the width of a hand. They are one flat front again, with a full row of windows, like this house on the Nieuwezijds Voorburgwal.",
       "where": [
