@@ -81,57 +81,7 @@ export function buildCanalStageLandmark(id: string, _width: number, _depth: numb
     const mid = start.add(end).multiplyScalar(.5); add(g,colour,mid.x,mid.y,mid.z);
   };
 
-  if (id === 'rode-hoed') {
-    // The individual parent includes three unequal canal houses and the transverse rear church.
-    body(rings,2.65); plane(rings,2.69);
-    const left = region(-9.2,-3.18,-12.1,.04), central = region(-3.18,3.8,-11.7,.04), right = region(3.8,9.2,-12.25,.1);
-    body([left],8.6); roofZ(-9.15,-3.18,-12.15,.12,8.6,4.2); gable(-6.165,8.6,.14,5.97,4.2);
-    body([central],12.58); roofZ(-3.18,3.8,-11.7,.12,12.58,2.7); gable(.31,12.58,.14,6.98,2.7);
-    body([right],10.75); roofZ(3.8,9.12,-12.25,.14,10.75,3.63);
-    const spine = region(-3.2,3.8,-27.7,-11.5);
-    body([spine],12.2); roofZ(-3.2,3.8,-25.35,-11.5,12.2,2.65);
-    const church = region(-17.2,3.7,-42.65,-22.45);
-    body([church],11.72); plane([church],11.76);
-    b.gableRoof(-6.77,11.84,-34.02,20.86,7.3,4.82,'slate');
-    const service = region(-19.7,-17.15,-43.5,-22.7); body([service],3.25); plane([service],3.29);
-    const end = region(-19.6,-14.85,-50.3,-44.3); body([end],4.2); plane([end],4.25);
-    const rightAnnex = region(3.7,9.2,-22.8,-13.5); body([rightAnnex],6.8); plane([rightAnnex],6.85);
-    // Sashes stand on the brick face (z 0.01): centred at .09 their 14 cm frames touch it; at .18-.21 they floated 10-13 cm
-    // off it (geometry audit 2026-10-13).
-    // Primary current facade: paired round portals, large upper arches, white name band and masonry piers.
-    for (const x of [-1.43,1.98]) {
-      arch(x,.08,.17,2.85,3.52,'stone'); arch(x,.23,.21,2.54,3.22,'dark');
-      box(x,.25,.28,.06,3.12,.05,'gold'); box(x,1.12,.28,2.54,.055,.05,'gold');
-      sash(x,4.33,.09,2.79,3.57);
-      arch(x,8.94,.18,3.1,3.69,'stone'); arch(x,9.12,.24,2.78,3.35,'glass');
-      box(x,9.14,.30,.07,3.10,.05,'frame'); box(x,10.91,.30,2.78,.06,.05,'frame');
-      for (const dx of [-.9,.9]) box(x+dx,9.15,.30,.05,2.65,.05,'frame');
-    }
-    box(.30,8.13,.27,7.02,.76,.16,'white'); sign('RODE HOED',.30,8.28,.40,.083,'red');
-    for (const x of [-3.18,.27,3.76]) {
-      box(x,3.63,.24,.30,9.14,.20,'stone'); box(x,8.05,.29,.64,.92,.25,'white');
-      box(x,12.49,.25,.63,.40,.26,'stone');
-    }
-    for (const x of [-2.4,-1.4,-.4,.6,1.6,2.6]) {
-      const top = 15.10 - Math.abs(x-.31)*.77;
-      arch(x,top-.66,.20,.48,.60,'dark');
-    }
-    for (const y of [3.84,8.7]) box(.28,y,.25,7.0,.12,.24,'stone');
-    for (const x of [-7.65,-4.62]) {
-      sash(x,.16,.09,2.19,2.58); sash(x,3.7,.09,2.19,2.92); arch(x,7.13,.18,2.29,2.53,'stone'); arch(x,7.27,.25,2.01,2.23,'glass');
-    }
-    box(-6.14,3.34,.21,6.0,.23,.23,'white'); box(-6.14,6.94,.23,6.0,.20,.24,'white');
-    for (const x of [4.68,6.51,8.30]) for (const y of [.23,3.71,7.14]) sash(x,y,.09,1.3,2.46);
-    box(6.46,10.65,.21,5.8,.45,.45,'white'); box(6.46,11.1,.27,6.0,.16,.56,'stone');
-    // Rear church windows and buttresses follow its own long axis; small legal notches are unfilled.
-    for (let x=-15.8;x<3.3;x+=3.4) {
-      arch(x,4.15,-42.7,2.15,5.8,'stone',Math.PI); arch(x,4.29,-42.76,1.89,5.49,'glass',Math.PI);
-      box(x,4.3,-42.81,.05,5.25,.05,'frame'); box(x,7.75,-42.81,1.89,.055,.05,'frame');
-      box(x-1.6,0,-42.85,.34,11.7,.4,'brick');
-    }
-    for (let z=-39.3;z< -24;z+=3.7) {arch(-17.25,4.1,z,2.15,5.85,'stone',-Math.PI/2);arch(-17.31,4.25,z,1.9,5.54,'glass',-Math.PI/2);}
-    box(-16.66,11.9,-23.2,.33,4.75,.45,'brick'); box(-16.66,16.65,-23.2,.52,.15,.62,'stone');
-  } else if (id === 'theater-amsterdam') {
+  if (id === 'theater-amsterdam') {
     // Glazing forms the actual foyer envelope rather than covering an opaque hall extrusion.
     const hall = region(-24,48,-84,-22.4), foyer = region(-21.6,21.6,-22.4,.12);
     body([hall],16.1,'dark'); plane([hall],16.15);

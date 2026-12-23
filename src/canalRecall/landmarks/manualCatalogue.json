@@ -5116,6 +5116,20 @@
       "northOffsetDegrees": -60.5,
       "source": "Individual current BAG parent, frontage surveyed against mapped street axis; primary current venue/architect photos and detailed AHN5/3DBAG roof surfaces above local terrain."
     },
+    "materialOverrides": {
+      "brick": "#a07a63",
+      "greyBrick": "#8d7564",
+      "stone": "#f0ece1",
+      "frame": "#f0ece1",
+      "concrete": "#8f8a81",
+      "dark": "#4b4a48",
+      "copper": "#3a3836",
+      "green": "#2f4038",
+      "red": "#c0392f",
+      "ochre": "#a85e42",
+      "slate": "#5d5a58",
+      "glass": "#54666f"
+    },
     "attribution": {
       "title": "De Rode Hoed / former Remonstrant church",
       "author": "Map Recall",

@@ -480,6 +480,7 @@ import {buildWarehouseTheatreLandmark} from './warehouse-theatre-builders';
 import {buildOostIndischLandmark} from './oost-indisch-builders';
 import {buildParkPavilionLandmark} from './park-pavilion-builders';
 import {buildCanalStageLandmark} from './canal-stage-buildings';
+import {buildRodeHoed} from './rode-hoed-builder';
 import {buildCanalRenaissanceLandmark} from './canal-renaissance-builders';
 import {buildPintoTulipLandmark} from './pinto-tulip-builders';
 import {buildCommunityMusicLandmark} from './community-music-builders';
@@ -1533,7 +1534,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['het-veem','tobacco-theater','plein-theater'].includes(id))buildWarehouseTheatreLandmark(id,w,d,helpers);
     else if(id==='oost-indisch-huis')buildOostIndischLandmark(id,w,d,helpers);
     else if(id==='vondelpark-bandstand')buildParkPavilionLandmark(id,w,d,helpers);
-    else if(['rode-hoed','theater-amsterdam','vondelpark-open-air-theater'].includes(id))buildCanalStageLandmark(id,w,d,helpers);
+    else if(id==='rode-hoed')buildRodeHoed(helpers);
+    else if(['theater-amsterdam','vondelpark-open-air-theater'].includes(id))buildCanalStageLandmark(id,w,d,helpers);
     else if(['huis-aan-drie-grachten','de-dolphijn'].includes(id))buildCanalRenaissanceLandmark(id,w,d,helpers);
     else if(['huis-de-pinto','amsterdam-tulip-museum'].includes(id))buildPintoTulipLandmark(id,w,d,helpers);
     else if(['ot301','cavia','orgelpark'].includes(id))buildCommunityMusicLandmark(id,w,d,helpers);
