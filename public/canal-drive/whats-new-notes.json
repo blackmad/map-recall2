@@ -2,6 +2,356 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "The Movies has its red letters back",
+      "text": "The cinema on the Haarlemmerdijk is a row of four old houses again: the white front with the big red sign, the film board and the open lobby, with a neck gable, a cornice house and number 163 beside it. Round the back, ivy covers the wall of the screening rooms.",
+      "where": [
+        4.88474,
+        52.38401
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-the-movies-front-before.jpg",
+          "alt": "A flat box with an empty film board and a strip of bulbs",
+          "caption": "Haarlemmerdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-the-movies-front-after.jpg",
+          "alt": "A row of old houses, the white one with the red sign THE MOVIES above a film board",
+          "caption": "Haarlemmerdijk — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-the-movies-back-before.jpg",
+          "alt": "A blank brick wall",
+          "caption": "The street behind — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-the-movies-back-after.jpg",
+          "alt": "A brown brick house with white windows beside a hall wall covered in ivy",
+          "caption": "The street behind — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Rembrandt House, stone and shutters",
+      "text": "The house where Rembrandt lived is the right size again, with small-paned windows, red shutters, arched stone bands and the green door up its steps. The museum wing stands beside it.",
+      "where": [
+        4.90125,
+        52.369444
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rembrandt-house-before.jpg",
+          "alt": "A front with oversized windows and flat red panels",
+          "caption": "Jodenbreestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-rembrandt-house-after.jpg",
+          "alt": "A grey-brown front with red shutters, small-paned windows and the museum wing beside it",
+          "caption": "Jodenbreestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Huis de Pinto shows its pilasters",
+      "text": "The pale stone front on the Sint Antoniesbreestraat has its tall pilasters, scrolled ironwork at the windows and the balustrade that hides the roof.",
+      "where": [
+        4.9008,
+        52.37015
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-huis-de-pinto-before.jpg",
+          "alt": "A pale front with wheel shapes standing before its windows",
+          "caption": "Sint Antoniesbreestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-huis-de-pinto-after.jpg",
+          "alt": "A pale stone front with small-paned windows, scrolled ironwork and a stone door case",
+          "caption": "Sint Antoniesbreestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Haarlemmerpoort, the last city gate",
+      "text": "The gate on the Haarlemmerplein has its tall columns with carved heads, doors and windows inside the deep passage, and the rounded bay on its side.",
+      "where": [
+        4.8831,
+        52.3849
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-haarlemmerpoort-city-before.jpg",
+          "alt": "A simple gate with flat windows",
+          "caption": "Haarlemmerplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerpoort-city-after.jpg",
+          "alt": "A classical gate whose columns have carved heads, with doors and arched windows inside the passage",
+          "caption": "Haarlemmerplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerpoort-side-before.jpg",
+          "alt": "A plain side wall",
+          "caption": "Haarlemmerpoort, the side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-haarlemmerpoort-side-after.jpg",
+          "alt": "The side with a rounded bay, stone corners and a deep cornice",
+          "caption": "Haarlemmerpoort, the side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Scheltema, all three streets",
+      "text": "The big bookshop on the Rokin has its brick and sandstone front of 1896, with two gables, carved beasts on the piers and the stone bay over the door. The back on the Nes has its white shopfront.",
+      "where": [
+        4.8933,
+        52.37218
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-scheltema-rokin-before.jpg",
+          "alt": "A flat red front with two blue awnings",
+          "caption": "Rokin — Before",
+          "guard": {
+            "target": [0.32, 0, 0.29, 0.6]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-scheltema-rokin-after.jpg",
+          "alt": "A brick and sandstone front with carved piers, and BOOKS and BOEKEN over the shop windows",
+          "caption": "Rokin — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-scheltema-nes-before.jpg",
+          "alt": "A bare red brick corner with nothing at street level",
+          "caption": "Nes — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-scheltema-nes-after.jpg",
+          "alt": "A corner with tall shop windows in a pale front under the name Scheltema",
+          "caption": "Nes — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A canal house you can look up at: Willet-Holthuysen",
+      "text": "The museum house on the Herengracht has its double steps, the carved balcony window, garlands under the sills and dormers with hoisting beams.",
+      "where": [
+        4.898971,
+        52.365687
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-willet-holthuysen-before.jpg",
+          "alt": "Loose posts and beams around a simple stair",
+          "caption": "Herengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-willet-holthuysen-after.jpg",
+          "alt": "A double stoop with iron rails, a tall stone door case, barred cellar windows and the red museum banner",
+          "caption": "Herengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The corner house at Muntplein 1",
+      "text": "The corner building across from the Munttoren has large windows in stone frames all the way up its cut-off corner, set back in the wall like the rest.",
+      "where": [
+        4.8937,
+        52.36705
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-muntplein-1-before.jpg",
+          "alt": "A corner building with flat windows",
+          "caption": "Muntplein — Before",
+          "guard": {
+            "target": [0.5, 0, 0.16, 0.5]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-muntplein-1-after.jpg",
+          "alt": "The corner building with windows set in the stone",
+          "caption": "Muntplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The hidden church on the Singel, from both sides",
+      "text": "The Singelkerk stands inside the block. From the Herengracht you now look through its iron fence, with lanterns at the gate, at the pale church front with its tall round-headed windows. On the Singel, the church house at number 452 has its big windows, white cornice and shop front.",
+      "where": [
+        4.8883,
+        52.367535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-singelkerk-heren-before.jpg",
+          "alt": "A pale front behind a low rail",
+          "caption": "Herengracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-singelkerk-heren-after.jpg",
+          "alt": "The church front with round-headed windows behind a spiked iron fence",
+          "caption": "Herengracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-singelkerk-canal-before.jpg",
+          "alt": "A plain red house with sky showing through its gate house",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [0.357, 0, 0.25, 0.64]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-singelkerk-canal-after.jpg",
+          "alt": "A dark brown brick house with six large windows under a white cornice",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Sint Olofskapel has its gates back",
+      "text": "The old chapel on the Zeedijk has its stone gate of 1671 with the date carved over it, tall windows set deep in the walls, buttresses, and the low houses with red shutters that lean against it.",
+      "where": [
+        4.900136,
+        52.376209
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-sint-olofskapel-steeg-before.jpg",
+          "alt": "A bare brick wall with one flat window",
+          "caption": "Sint Olofssteeg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-olofskapel-steeg-after.jpg",
+          "alt": "A heavy stone gate dated 1671 in the brick wall, windows and pilasters beyond",
+          "caption": "Sint Olofssteeg — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-olofskapel-zeedijk-before.jpg",
+          "alt": "A blank brick wall beside a square gate",
+          "caption": "Zeedijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-olofskapel-zeedijk-after.jpg",
+          "alt": "A lean-to with a slate roof, small windows with red shutters and a green door",
+          "caption": "Zeedijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "De Gooyer is a windmill you'd recognise",
+      "text": "The mill beside the brewery now stands on its square brick foot, with a dark thatched body narrowing to the cap, the wide balcony on white struts, and sails with open lattice.",
+      "where": [
+        4.926173,
+        52.366808
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-de-gooyer-sw-before.jpg",
+          "alt": "A round grey tower with a balcony",
+          "caption": "De Gooyer, from the south-west — Before",
+          "guard": {
+            "target": [0.357, 0, 0.22, 0.64]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-de-gooyer-sw-after.jpg",
+          "alt": "The mill, brick below and dark thatch above, with a wide balcony on white struts",
+          "caption": "De Gooyer, from the south-west — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-de-gooyer-north-before.jpg",
+          "alt": "A pale round tower with small sails",
+          "caption": "De Gooyer, across the water — Before",
+          "guard": {
+            "target": [0.39, 0, 0.21, 0.6]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-de-gooyer-north-after.jpg",
+          "alt": "The mill with a brick foot, a dark body, a wide balcony and its tail poles",
+          "caption": "De Gooyer, across the water — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Van Gogh Museum, both halves",
+      "text": "The main building has its stacked blocks, ribbon windows and entrance canopy. The round wing on Museumplein is the right height, with its grey titanium panels, tilted roof and glass entrance hall.",
+      "where": [
+        4.881111,
+        52.358389
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-van-gogh-potter-before.jpg",
+          "alt": "A sloping beige box with one glass strip",
+          "caption": "Paulus Potterstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-van-gogh-potter-after.jpg",
+          "alt": "Stacked pale blocks with ribbon windows, an entrance canopy and the museum sign",
+          "caption": "Paulus Potterstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-van-gogh-plein-before.jpg",
+          "alt": "A tall grey drum with a blue wedge",
+          "caption": "Museumplein — Before",
+          "guard": {
+            "target": [0.32, 0.2, 0.45, 0.42]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-van-gogh-plein-after.jpg",
+          "alt": "A low round wing of grey panels under a tilted roof, with a curved glass hall",
+          "caption": "Museumplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "EYE's folded white shape",
+      "text": "The film museum across the IJ is folded the way it really is: white tiles in a diamond pattern, the long overhang above the steps, and glass set in under it.",
+      "where": [
+        4.900836,
+        52.384347
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-eye-prow-before.jpg",
+          "alt": "A plain cream wedge over a grey wall",
+          "caption": "EYE, from the steps — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-eye-prow-after.jpg",
+          "alt": "White tiled planes folding out over the steps, with glass and the EYE sign beneath",
+          "caption": "EYE, from the steps — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-eye-quay-before.jpg",
+          "alt": "Cream bands and grey glass",
+          "caption": "EYE, the quay side — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-eye-quay-after.jpg",
+          "alt": "Tiled white folds above a long glass wall with green panels",
+          "caption": "EYE, the quay side — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "The doors of the Beurs van Berlage are free",
       "text": "The café tables on the steps stood right in front of the three big doors on Beursplein. They now stand in line with the brick piers, so you can walk straight in.",
