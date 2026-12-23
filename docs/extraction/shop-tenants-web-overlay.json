@@ -1,0 +1,506 @@
+[
+  {
+    "address": "Haarlemmerstraat 142",
+    "sources": [
+      {
+        "url": "https://www.fresha.com/lvp/hairstyling-manous-haarlemmerstraat-amsterdam-vvKMyG",
+        "date": "2026-12-23",
+        "says": "Fresha listing (retrieved 2026-12-23): Hairstyling Manous, Haarlemmerstraat 142, 1013 EZ Amsterdam"
+      }
+    ],
+    "note": "Web check 2026-12-23 confirms Hairstyling Manous at Haarlemmerstraat 142 (Fresha, Yelp 2026-02); no Koffiehuis there."
+  },
+  {
+    "address": "Kinkerstraat 21H",
+    "sources": [
+      {
+        "url": "https://restaurantguru.com/Salumeria-Italiana-Amsterdam",
+        "date": "2026-12-23",
+        "says": "RestaurantGuru/Tripadvisor (retrieved 2026-12-23): Salumeria Italiana, Kinkerstraat 21, 1053 DC Amsterdam"
+      }
+    ],
+    "note": "Web check 2026-12-23 confirms Salumeria Italiana at Kinkerstraat 21 (sources say 21, the BAG unit is 21H); Silkt Hai no longer there."
+  },
+  {
+    "address": "Kinkerstraat 58A",
+    "sources": [
+      {
+        "url": "https://teasdelight.com/contact/",
+        "date": "2026-12-23",
+        "says": "Tea's Delight own website (retrieved 2026-12-23): Kinkerstraat 58A, 1053 DZ Amsterdam"
+      }
+    ],
+    "note": "Web check 2026-12-23: Tea's Delight's own site confirms Kinkerstraat 58A. The game's generic word TEAHOUSE should letter the name."
+  },
+  {
+    "address": "Kinkerstraat 71A",
+    "sources": [
+      {
+        "url": "https://pokeperfect.nl/en/amsterdam/kinkerstraat/",
+        "date": "2026-12-23",
+        "says": "Poké Perfect own website (retrieved 2026-12-23): Kinkerstraat 71A, 1053 DG Amsterdam"
+      }
+    ],
+    "note": "Web check 2026-12-23: Poké Perfect's own site confirms 71A; Vitaminstore still trades on the Kinkerstraat at another number."
+  },
+  {
+    "address": "Kinkerstraat 99",
+    "sources": [
+      {
+        "url": "https://www.transfirm.nl/nl/organisatie/34271348-000011407298-%22alles%22-ongeregelde-goederen",
+        "date": "2026-12-23",
+        "says": "KvK-derived listing (retrieved 2026-12-23): \"Alles\" Ongeregelde Goederen, Kinkerstraat 99"
+      },
+      {
+        "url": "https://lowiekopie.nl/winkels/",
+        "date": "2026-12-23",
+        "says": "Lowie Kopie own website (retrieved 2026-12-23): its Amsterdam printshop is at Kinkerstraat 101-103, not 99"
+      }
+    ],
+    "note": "Web check 2026-12-23 confirms \"Alles\" Ongeregelde Goederen at 99; Lowie Kopie's own site puts the printshop at 101-103, so the game letters LOWIE KOPIE at the wrong number as well."
+  },
+  {
+    "address": "Kinkerstraat 110H",
+    "sources": [
+      {
+        "url": "https://www.iamsterdam.com/uit/agenda/eten-en-drinken/restaurants/coffee-room",
+        "date": "2026-12-23",
+        "says": "I amsterdam (retrieved 2026-12-23): Coffee Room, Kinkerstraat 110; own site coffeeroom.nl"
+      }
+    ],
+    "note": "Web check 2026-12-23: the tenant is the café Coffee Room (coffeeroom.nl); the game's word ROOM is the same business, abbreviated — lettering could read COFFEE ROOM. Tenant unchanged."
+  },
+  {
+    "address": "Kinkerstraat 237",
+    "sources": [
+      {
+        "url": "https://www.ferganza.com/contact/",
+        "date": "2026-12-23",
+        "says": "Ferganza own website contact page (retrieved 2026-12-23): Kinkerstraat 237, Amsterdam"
+      }
+    ],
+    "note": "Web check 2026-12-23: Ferganza's own site confirms 237; no Zeeman at this number (Zeeman has another Kinkerstraat branch)."
+  },
+  {
+    "address": "Kinkerstraat 256H",
+    "sources": [
+      {
+        "url": "https://www.tiendeo.nl/Winkels/amsterdam/intertoys-kinkerstraat/7771",
+        "date": "2026-12-23",
+        "says": "Intertoys store listings (retrieved 2026-12-23): Kinkerstraat 256-258, 1053 GA Amsterdam"
+      }
+    ],
+    "note": "Web check 2026-12-23 confirms Intertoys at Kinkerstraat 256-258; MAPFOUR no longer there."
+  },
+  {
+    "address": "Kinkerstraat 317",
+    "sources": [
+      {
+        "url": "http://beijingmassagekinkerstraat.nl/",
+        "date": "2026-12-23",
+        "says": "Beijing Massage own website (retrieved 2026-12-23): Kinkerstraat 317"
+      },
+      {
+        "url": "https://universal-nails.nl/en/home-english/",
+        "date": "2026-12-23",
+        "says": "Universal Nails own website (retrieved 2026-12-23): its salon is at Kinkerstraat 319, not 317"
+      }
+    ],
+    "note": "Web check 2026-12-23 confirms Beijing Massage at 317; Universal Nails' own site puts it at 319, so the game letters UNIVERSAL NAILS at the wrong number."
+  },
+  {
+    "address": "Kinkerstraat 149",
+    "status": "changed",
+    "current_name": "Bruna",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.yelp.com/biz/bruna-amsterdam-2",
+        "date": "2026-12-23",
+        "says": "Yelp (updated 2026-08, retrieved 2026-12-23) and locallio.nl list Bruna bookstore open at Kinkerstraat 149, 1053 DM, with opening hours"
+      }
+    ],
+    "note": "Web check 2026-12-23: Bruna is OPEN at Kinkerstraat 149 (Yelp 2026-08, locallio, opening-times directories). The FSQ record is self-contradictory (refreshed 2025-02-10 but 'closed 2016-06-25') and was overruled. Our vanHaren lettering is unconfirmed: Stadspas lists a vanHaren on the Kinkerstraat without a number."
+  },
+  {
+    "address": "Jan Evertsenstraat 129A",
+    "current_name": "Haarsalon Beauty - Kingsway Beauty Wholesale",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://www.yelp.com/biz/haarsalon-beauty-kingsway-beauty-wholesale-amsterdam",
+        "date": "2026-12-23",
+        "says": "Yelp (updated 2026-07, retrieved 2026-12-23) and beautywholesale.nl: Haarsalon Beauty - Kingsway Beauty Wholesale, Jan Evertsenstraat 129A, 1057 BV"
+      }
+    ],
+    "note": "Web check 2026-12-23: the hair business at 129A trades as Haarsalon Beauty / Kingsway Beauty Wholesale; the game's generic word HAARSALON should letter the name."
+  },
+  {
+    "address": "Ferdinand Bolstraat 1",
+    "sources": [
+      {
+        "url": "https://www.salsashop.com/locations/de-pijp",
+        "date": "2026-12-23",
+        "says": "Salsa Shop own website locations page (retrieved 2026-12-23): Ferdinand Bolstraat 1, De Pijp"
+      }
+    ],
+    "note": "Web check 2026-12-23: Salsa Shop's own site confirms Ferdinand Bolstraat 1; no PhotoQ bookshop there."
+  },
+  {
+    "address": "Ferdinand Bolstraat 75",
+    "sources": [
+      {
+        "url": "https://nl.polomap.com/amsterdam/284100",
+        "date": "2026-12-23",
+        "says": "Store listings (retrieved 2026-12-23): Vodafone en Ziggo winkel, Ferdinand Bolstraat 75; Rituals' Ferdinand Bolstraat branch is at 23"
+      }
+    ],
+    "note": "Web check 2026-12-23 confirms the Vodafone Ziggo store at 75; Rituals moved to Ferdinand Bolstraat 23."
+  },
+  {
+    "address": "Ferdinand Bolstraat 93A",
+    "sources": [
+      {
+        "url": "https://winkels.hema.nl/nl/amsterdam/hema-amsterdam-ferdinand-bolstraat",
+        "date": "2026-12-23",
+        "says": "HEMA own store locator (retrieved 2026-12-23): HEMA Amsterdam-Ferdinand Bolstraat at 93-93A"
+      },
+      {
+        "url": "https://ripsvintage.com/en",
+        "date": "2026-12-23",
+        "says": "Rips Vintage own website (retrieved 2026-12-23): its store is at Ferdinand Bolstraat 112"
+      }
+    ],
+    "note": "Web check 2026-12-23: HEMA's own locator puts HEMA at 93-93A; Rips Vintage's own site puts Rips at Ferdinand Bolstraat 112. The game letters RIPS VINTAGE at 93A — wrong tenant there."
+  },
+  {
+    "address": "Ferdinand Bolstraat 112H",
+    "status": "same",
+    "current_name": "Rips Vintage",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://ripsvintage.com/en",
+        "date": "2026-12-23",
+        "says": "Rips Vintage own website and Instagram (retrieved 2026-12-23): the store is at Ferdinand Bolstraat 112"
+      }
+    ],
+    "note": "Web check 2026-12-23: Rips Vintage's own website confirms Ferdinand Bolstraat 112, agreeing with OSM (2026-01-22) and Overture; the dissenting FSQ record (Slijterij Boorsma, refreshed 2026-02-18) is outweighed by the shop's own website. Our RIPS VINTAGE lettering here is correct."
+  },
+  {
+    "address": "Ferdinand Bolstraat 131",
+    "sources": [
+      {
+        "url": "https://kapper.kerastase.nl/79591-sessions-hairdressing",
+        "date": "2026-12-23",
+        "says": "Kérastase salon locator and Yelp (updated 2026-08, retrieved 2026-12-23): Sessions Hairdressing, Ferdinand Bolstraat 131, 1072 LG"
+      }
+    ],
+    "note": "Web check 2026-12-23 confirms Sessions Hairdressing at 131; no Kellys Expat Shopping there."
+  },
+  {
+    "address": "Utrechtsestraat 14H",
+    "sources": [
+      {
+        "url": "https://www.coffeeshopdirect.com/Sevilla.html",
+        "date": "2026-12-23",
+        "says": "Coffeeshop directory (retrieved 2026-12-23): the Sevilla at Utrechtsestraat 14 was renamed Hunter's Downtown, same address"
+      }
+    ],
+    "note": "Web check 2026-12-23: coffeeshop Sevilla at Utrechtsestraat 14 was renamed Hunter's Downtown (same premises); OSM (2025-03-15), the live horeca licence (Hunters V B.V.) and the 2025-06-19 panorama sign read agree. Our HUNTER'S lettering is current; the FSQ/Overture 'Sevilla' records are the old name."
+  },
+  {
+    "address": "Utrechtsestraat 34C",
+    "sources": [
+      {
+        "url": "https://www.samsoe.com",
+        "date": "2026-12-23",
+        "says": "Brand store listings (retrieved 2026-12-23): Samsøe Samsøe, Utrechtsestraat 34, 1017 VP Amsterdam"
+      }
+    ],
+    "note": "Web check 2026-12-23: Samsøe Samsøe trades at Utrechtsestraat 34 — the same tenant; the game's word 'SAMS E SAMS' misspells the brand and should be re-lettered. Tenant unchanged."
+  },
+  {
+    "address": "Utrechtsestraat 44A",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://www.enari.gallery/",
+        "date": "2026-12-23",
+        "says": "Web check (retrieved 2026-12-23): BOTH Drukkerij Joachimsthal (drukkerijjoachimsthal.nl) and Enari Gallery (enari.gallery, listed at 44-H) claim Utrechtsestraat 44"
+      }
+    ],
+    "note": "Web check 2026-12-23 is ambiguous: both the print shop and the gallery list Utrechtsestraat 44 (the gallery as 44-H). Which business occupies BAG unit 44A is unclear — needs a street photo before changing the game."
+  },
+  {
+    "address": "Utrechtsestraat 82",
+    "sources": [
+      {
+        "url": "https://vastgoedjournaal.nl/news/19294/rituals-en-holland-and-barrett-huren-in-de-utrechtsestraat",
+        "date": "2026-12-23",
+        "says": "Vastgoedjournaal (retrieved 2026-12-23): Rituals and Holland & Barrett rents in the Utrechtsestraat; H&B at 82"
+      },
+      {
+        "url": "https://www.rituals.com/en-us/store-detail?store=Amsterdam-Utrechtsestraat",
+        "date": "2026-12-23",
+        "says": "Rituals own store locator (retrieved 2026-12-23): Rituals Amsterdam-Utrechtsestraat is at 84hs"
+      }
+    ],
+    "note": "Web check 2026-12-23 confirms Holland & Barrett at 82; Rituals' own store locator puts its Utrechtsestraat branch at 84hs, so Rituals moved from 82."
+  },
+  {
+    "address": "Haarlemmerdijk 21",
+    "sources": [
+      {
+        "url": "https://www.evenstarslingerie.com/service/about/",
+        "date": "2026-12-23",
+        "says": "Web check (retrieved 2026-12-23): Evenstars Lingerie's own website is live; Mary-Ann Lingerie (maryann-lingerie.nl) also lists Haarlemmerdijk 21 — both brands associate with the address"
+      }
+    ],
+    "note": "Web check 2026-12-23 is inconclusive: both Evenstars and Mary-Ann Lingerie associate with Haarlemmerdijk 21; the FSQ Mary-Ann record is dated 2023-02-22. David's ride note of 2026-12-19 pins Evenstars here (note fix b72d59e7) — recorded, not disputed. A street photo would settle it."
+  },
+  {
+    "address": "Haarlemmerdijk 26H",
+    "confidence": "medium",
+    "sources": [
+      {
+        "url": "https://avalonplants.com/pages/store-locations",
+        "date": "2026-12-23",
+        "says": "Direct fetch 2026-12-23 of Avalon Plants' store-locations page could not confirm a Haarlemmerdijk branch (page is JS-rendered); a web search had claimed it lists Haarlemmerdijk 26"
+      }
+    ],
+    "note": "CONFLICT, unresolved: OSM (2025-03-29) names Avalon Plants at 26; FSQ (refreshed 2026-09-05) names VkusVill at 26; a web search claims Avalon's own site lists Haarlemmerdijk 26 but a direct fetch could not verify it. Newest dated evidence (VkusVill) leads per the job's rule, confidence capped at medium. Needs a street photo."
+  },
+  {
+    "address": "Kinkerstraat 55H",
+    "status": "unknown",
+    "current_name": "",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://www.nporadio1.nl/fragmenten/villa-vdb/0c2e2086-d3be-4eda-8d31-1b329f751390/2022-12-28-amsterdams-levend-museum-radio-rotor-stopt-ermee",
+        "date": "2026-12-23",
+        "says": "NPO Radio 1 (2022-12-28) and regio04: electronics shop Radio Rotor (since 1936) closed definitively on 2023-01-01"
+      }
+    ],
+    "note": "Blind re-check + targeted search 2026-12-23: Radio Rotor closed definitively 2023-01-01; the FSQ record (refreshed 2023-05-04) is stale. No current tenant found at 55H. Corrects pass 1, which named Radio Rotor as current."
+  },
+  {
+    "address": "Kinkerstraat 142H",
+    "status": "changed",
+    "current_name": "Dr. Pieper",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.yelp.com/biz/dr-pieper-amsterdam",
+        "date": "2026-12-23",
+        "says": "Yelp (updated 2025-07, retrieved 2026-12-23): Dr. Pieper fries salon at Kinkerstraat 142H, 1053 EG"
+      },
+      {
+        "url": "https://www.ubereats.com/nl-en/store/takumi-tonkotsu-ramen-amsterdam-kinkerstraat/_bgJhYbUUCud0nYNM9GxDA",
+        "date": "2026-12-23",
+        "says": "Uber Eats / De Westkrant (retrieved 2026-12-23): Takumi Tonkotsu Ramen is at Kinkerstraat 140A, not 142H"
+      }
+    ],
+    "note": "Blind re-check + targeted search 2026-12-23: Dr. Pieper trades at 142H; Takumi Ramen is at Kinkerstraat 140A a few doors down. The game letters TAKUMI RAMEN at the wrong number. Corrects pass 1 (no evidence)."
+  },
+  {
+    "address": "Kinkerstraat 209",
+    "status": "changed",
+    "current_name": "Specsavers",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.specsavers.nl/winkelzoeker/amsterdam-kinkerstraat",
+        "date": "2026-12-23",
+        "says": "Specsavers own store locator (retrieved 2026-12-23): Kinkerstraat 207-209, 1053 DS"
+      },
+      {
+        "url": "https://www.yelp.com/biz/specsavers-amsterdam-4",
+        "date": "2026-12-23",
+        "says": "Yelp (updated 2026-07, retrieved 2026-12-23): Specsavers at Kinkerstraat 207-209; Pearle Opticiens is at Kinkerstraat 211"
+      }
+    ],
+    "note": "Blind re-check + targeted search 2026-12-23: Specsavers occupies 207-209; Pearle is at Kinkerstraat 211. The game letters Pearle at the wrong number. Corrects pass 1 (no evidence)."
+  },
+  {
+    "address": "Kinkerstraat 161",
+    "status": "changed",
+    "current_name": "VILA Clothes",
+    "confidence": "high",
+    "sources": [
+      {
+        "url": "https://www.yelp.nl/biz/vila-amsterdam",
+        "date": "2026-12-23",
+        "says": "Yelp (updated 2026-09, retrieved 2026-12-23): VILA Clothes at Kinkerstraat 161, still active"
+      },
+      {
+        "url": "https://www.tiendeo.nl/Winkels/amsterdam/vila-clothes-kinkerstraat/48350",
+        "date": "2026-12-23",
+        "says": "Tiendeo (retrieved 2026-12-23): VILA Clothes Kinkerstraat 161, 1053 DN"
+      }
+    ],
+    "note": "Blind re-check + targeted search 2026-12-23: VILA Clothes trades at 161 (Yelp 2026-09, Tiendeo); the game's BEST STYLES rests on an undated Overture record and is stale. Corrects pass 1."
+  },
+  {
+    "address": "Haarlemmerdijk 1A",
+    "sources": [
+      {
+        "url": "https://www.oozo.nl/bedrijven/amsterdam/haarlemmerbuurt/haarlemmerbuurt-west/498806/kaasland-haarlemmerdijk-b-v",
+        "date": "2026-12-23",
+        "says": "Blind re-check (KvK-derived, retrieved 2026-12-23): Kaasland Haarlemmerdijk B.V. cheese shop at Haarlemmerdijk 1A; Albert Heijn is at number 1"
+      },
+      {
+        "url": "https://www.openstreetmap.org/node/567158331",
+        "date": "2026-10-03",
+        "says": "OSM node/567158331 names Kaasland at Haarlemmerdijk 1 (shop=cheese), last edit 2026-10-03"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23: unit 1A is likely the Kaasland cheese shop (KvK + OSM 2026-10-03), while the game letters Albert Heijn across the whole pand (units 1 and 1A). Needs a street photo to confirm which unit is whose."
+  },
+  {
+    "address": "Utrechtsestraat 128H",
+    "sources": [
+      {
+        "url": "https://copal.amsterdam/",
+        "date": "2026-12-23",
+        "says": "Blind re-check (retrieved 2026-12-23): Mexican restaurant Copal's own website places it at Utrechtsestraat 128 (suffix not confirmed); Overture also lists Copal undated"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 dissents: Copal (own site) at Utrechtsestraat 128. Pass 1 keeps Colima: the live horeca licence names Colima at 128-H specifically (term 2025-04-01..2030-04-01) and FSQ refreshed Colima 2025-06-15; Copal may be the base-number unit or a rename. Unresolved — street photo advised."
+  },
+  {
+    "address": "Jan Evertsenstraat 60H",
+    "sources": [
+      {
+        "url": "https://www.fresha.com/lvp/queen-g-nails-beauty-jan-evertsenstraat-amsterdam-G5ygQP",
+        "date": "2026-12-23",
+        "says": "Blind re-check (Fresha/Treatwell, retrieved 2026-12-23): Queen G Nails & Beauty at Jan Evertsenstraat 60H; Overture also lists Queen G and Panthera undated"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 dissents (Queen G Nails). Pass 1 keeps Magic Touch: FSQ refreshed 2026-05-16 is the newest dated record; Overture's rival salon names are undated. Salon turnover at this address — street photo advised."
+  },
+  {
+    "address": "Kinkerstraat 273",
+    "sources": [
+      {
+        "url": "https://www.openingstijden.com/o2070340/pro-shoes-kinkerstraat-273-amsterdam/",
+        "date": "2026-12-23",
+        "says": "Blind re-check (retrieved 2026-12-23): Pro-Shoes shoe store at Kinkerstraat 273 with current opening hours"
+      }
+    ],
+    "note": "Three conflicting claims: the game letters KOOKWINKEL DE MEESTERSLIJPERS; Overture (undated) names Eye Wish Opticiens; the blind re-check found Pro-Shoes. Unresolved — street photo needed."
+  },
+  {
+    "address": "Kinkerstraat 11",
+    "sources": [
+      {
+        "url": "https://www.iamsterdam.com/uit/agenda/eten-en-drinken/restaurants/coffee-room",
+        "date": "2026-12-23",
+        "says": "Blind re-check answered 'Coffee Room', but that cafe's own site (coffeeroom.nl) and I amsterdam place it at Kinkerstraat 110, not 11 — likely a misread"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 answered Coffee Room, but that cafe is at Kinkerstraat 110 (confirmed separately). Pass 1's weak evidence names Derma2care; the game letters DE HUIDKLINIEK. Unresolved — street photo needed."
+  },
+  {
+    "address": "Utrechtsestraat 26",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://www.tiendeo.nl/Winkels/amsterdam/new-balance-utrechtsestraat/62611",
+        "date": "2026-12-23",
+        "says": "Blind re-check (Tiendeo, retrieved 2026-12-23): New Balance store at Utrechtsestraat 26"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 dissents (New Balance). Pass 1's Mochi rests on OSM 2023-04 + undated Overture; FSQ holds a same-day closed record for 'Mr by Daniele Dentici' (2026-05-10, a data artifact). Confidence lowered to low — street photo advised."
+  },
+  {
+    "address": "Kinkerstraat 1A",
+    "sources": [
+      {
+        "url": "https://www.mapquest.com/nl/noord-holland/orange-copy-house-807643404",
+        "date": "2026-12-23",
+        "says": "Blind re-check answered 'Orange Copy House' from a single MapQuest directory, suffix A unconfirmed"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 dissents with one unconfirmed directory listing; pass 1 keeps The Doner Factory on the fresher evidence (FSQ refreshed 2026-10-23 at 1A + Overture). Suffix-unit addresses are rarely distinguished on the web."
+  },
+  {
+    "address": "Ferdinand Bolstraat 15H",
+    "sources": [
+      {
+        "url": "https://stroomindepijp.nl/",
+        "date": "2026-12-23",
+        "says": "Blind re-check answered 'STROOM' lunchroom from a single source, which itself notes the address was historically the first Bagels & Beans"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 dissents (STROOM, single source). Pass 1 keeps Soju Bar on the live horeca licence for 'Soju Bar Amsterdam' at 15-H (term from 2025-07-22) — the stronger dated evidence."
+  },
+  {
+    "address": "Kinkerstraat 96H",
+    "confidence": "low",
+    "sources": [
+      {
+        "url": "https://www.yelp.com/biz/best-kept-secret-amsterdam",
+        "date": "2026-12-23",
+        "says": "Blind re-check (Yelp updated 2026-10, retrieved 2026-12-23): Best Kept Secret womenswear at Kinkerstraat 96; a broker simultaneously advertises 96H as vacant retail"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 dissents: Yelp 2026-10 names Best Kept Secret at 96 while FSQ refreshed 2025-09-15 names Ins & Outs, and a broker advertises 96H as vacant. Confidence lowered to low — unresolved, street photo advised."
+  },
+  {
+    "address": "Kinkerstraat 390H",
+    "sources": [
+      {
+        "url": "https://amsterdam.opendi.nl/355118.html",
+        "date": "2026-12-23",
+        "says": "Blind re-check answered Café 't Wevertje from a single business-directory listing, currency unverified"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 dissents with one low-confidence directory (Café 't Wevertje) against pass 1's Café Loyalty. Unresolved — street photo advised."
+  },
+  {
+    "address": "Haarlemmerdijk 40",
+    "sources": [
+      {
+        "url": "https://www.bartsboekje.com/calisto-amsterdam/",
+        "date": "2026-12-23",
+        "says": "Blind re-check (Barts Boekje, retrieved 2026-12-23): Italian restaurant Calisto at Haarlemmerdijk 40, though an older broker listing advertised a horecazaak for sale there"
+      }
+    ],
+    "note": "Three claims at 40: the game letters HYPE; pass 1's weak evidence names This Is Happening; the blind re-check names Calisto (with its own uncertainty note). Unresolved — street photo needed."
+  },
+  {
+    "address": "Jan Evertsenstraat 100H",
+    "sources": [
+      {
+        "url": "https://www.dewestkrant.nl/7-x-shoppen-in-de-jan-eef/",
+        "date": "2026-12-23",
+        "says": "Blind re-check (De Westkrant shopping feature, retrieved 2026-12-23): baby and children's store Knotsknetter at Jan Evertsenstraat 100H"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 names Knotsknetter (baby/children's store) where pass 1 names Reisbaby — both baby stores, so possibly a rename or neighbouring units. Unresolved — street photo advised."
+  },
+  {
+    "address": "Haarlemmerstraat 38A",
+    "sources": [
+      {
+        "url": "https://www.bymarcha.nl/",
+        "date": "2026-12-23",
+        "says": "Blind re-check (own website, retrieved 2026-12-23): womenswear boutique 'by Marcha' at Haarlemmerstraat 38; suffix A unconfirmed"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 names by Marcha at 38 (suffix A unconfirmed) against pass 1's The Gift Lab at 38A. Possibly different suffix units — street photo advised."
+  },
+  {
+    "address": "Haarlemmerstraat 124B",
+    "sources": [
+      {
+        "url": "https://www.iamsterdam.com/uit/agenda/attracties-en-bezienswaardigheden/bezienswaardigheden/posthoornkerk",
+        "date": "2026-12-23",
+        "says": "Blind re-check (retrieved 2026-12-23): no retail tenant found at 124B; 124-126 is the Posthoornkerk, a former church used as an event venue"
+      }
+    ],
+    "note": "Blind re-check 2026-12-23 found no shop at 124B (the Posthoornkerk event venue occupies 124-126); pass 1's 'Zocus' rests on weak evidence. Unresolved — street photo advised."
+  }
+]
