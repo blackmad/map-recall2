@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Nine more landmarks rebuilt from photos: He Hua Temple, Tuschinski, Anne Frank House and more (2026-12-23)
+
+The next nine from the 22 December triage, measured the same way as the twelve below. Per building, what the old model had wrong:
+
+- **He Hua Temple** (`he-hua-temple-builder.ts`): the gate had red cubes for characters and rafters through its sign. It now has three arches, painted beams, tiled roofs
+  with swept corners (`chineseRoof`), the characters as solid glyphs (LXGW WenKai TC, `he-hua-temple-glyphs.json`), two wings, the red hall on its terrace and the brick
+  house beside it. The rear house on the Molensteeg (pand 0363100012177927) is a building of its own: the ordinary map draws it again. The hall's upper storey and the
+  terrace are read through the gate, so their measures are estimates.
+- **Arti et Amicitiae:** two blank brick walls, on the Rokin and in the Kalverstraat, were houses and shops nobody had drawn (`arti-kalverstraat-houses.ts`).
+- **Gebouw Batavia:** its second front, on the Oudezijds Kolk, was a blank wall; the inventory wrongly called it hidden.
+- **Hollandsche Schouwburg, Felix Meritis, Tuschinski, De Kroon, Anne Frank House:** each front drawn bay by bay with its openings cut in.
+- **In 't Aepjen:** every timber storey leans out over the one below, up to the hoisting hatch.
+- **Far models:** the set was at its average limit. Felix Meritis lost its own error limit (made for flat windows) and got a triangle cap like the others; three plain housing
+  blocks (Rapenburgerstraat 4 and 220, Stadhouderskade 105-114) went from 1,500 to 780 triangles to pay for the new ones.
+
 ## Twelve landmarks rebuilt from photos: Van Gogh Museum, EYE, De Gooyer, The Movies and more (2026-12-23)
 
 Twelve well-known buildings from the 22 December triage, each measured on straightened Gemeente Amsterdam panoramas and compared in the game before and after.

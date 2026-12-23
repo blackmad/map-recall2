@@ -3,6 +3,56 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Felix Meritis, a temple on the canal",
+      "text": "The big stone front on the Keizersgracht now has its tall columns with leafy capitals, garlands over the windows and small panes in every sash, and the pediment on top. Round the back, the two houses on the Prinsengracht are there as well.",
+      "where": [
+        4.88366,
+        52.37
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-felix-meritis-before.jpg",
+          "alt": "A plain stone front with flat dark windows between the trees across the canal",
+          "caption": "Keizersgracht — Before",
+          "guard": {
+            "target": [
+              0.53,
+              0.05,
+              0.22,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-felix-meritis-after.jpg",
+          "alt": "The same front with columns, paned windows, balconies and a carved pediment",
+          "caption": "Keizersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "In 't Aepjen, one of the last wooden houses",
+      "text": "The old café at Zeedijk 1 has its timber front back: each floor leans out over the one below, with the cream shop front, the bottles in the window and the hoisting hatch high up in the gable.",
+      "where": [
+        4.90014,
+        52.37629
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-in-t-aepjen-before.jpg",
+          "alt": "Four plain tall windows with the name running across a post",
+          "caption": "Zeedijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-in-t-aepjen-after.jpg",
+          "alt": "A cream wooden shop front with a door, bottles on a shelf and the café's name on the glass",
+          "caption": "Zeedijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The temple gate on the Zeedijk",
       "text": "The He Hua Temple has its real gate: three arches under sweeping tiled roofs, dragon beams in blue and green, and the name and wishes in Chinese characters. Look through the big arch to see the stairs and the red hall. The cream wings on both sides have their windows and curved gables too.",
       "where": [
