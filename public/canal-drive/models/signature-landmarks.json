@@ -366962,15 +366962,12 @@
     },
     "prinsengracht-646-652-vijzelgracht-1-7": {
       "id": "prinsengracht-646-652-vijzelgracht-1-7",
-      "name": "Prinsengracht 646-652 and Vijzelgracht 1-7",
+      "name": "Prinsengracht 646-650",
       "modelUrl": "./models/prinsengracht-646-652-vijzelgracht-1-7.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012179991",
         "NL.IMBAG.Pand.0363100012180001",
-        "NL.IMBAG.Pand.0363100012179916",
-        "NL.IMBAG.Pand.0363100012179914",
-        "NL.IMBAG.Pand.0363100012180000",
-        "NL.IMBAG.Pand.0363100012179999"
+        "NL.IMBAG.Pand.0363100012179916"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -366979,8 +366976,8 @@
           52.36180983
         ],
         "headingDegrees": 0,
-        "lengthMetres": 30.4,
-        "widthMetres": 28.9
+        "lengthMetres": 28.3,
+        "widthMetres": 17.2
       },
       "surveyed": {
         "anchor": [
@@ -366988,11 +366985,11 @@
           52.36180983
         ],
         "northOffsetDegrees": 0,
-        "source": "BAG pand 0363100012179991 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden"
+        "source": "BAG pand 0363100012179991 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
-      "heightMetres": 15.5,
+      "heightMetres": 14.3,
       "galleryView": {
         "yawDeg": -10,
         "pitchDeg": 10
@@ -367000,7 +366997,7 @@
       "bagYear": 1740,
       "materialOverrides": {
         "brick": "#6d5b52",
-        "pink": "#6b4038",
+        "pink": "#684640",
         "ochre": "#8d6b38",
         "concrete": "#8e8b85",
         "stone": "#e9e4d6",
@@ -367012,7 +367009,7 @@
         "bronze": "#51453e"
       },
       "attribution": {
-        "title": "Prinsengracht 646-652 and Vijzelgracht 1-7",
+        "title": "Prinsengracht 646-650",
         "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
       },
       "buildingFootprint": {
@@ -367165,159 +367162,19 @@
                 52.3619232
               ]
             ]
-          ],
-          [
-            [
-              [
-                4.8918593,
-                52.3619499
-              ],
-              [
-                4.8918448,
-                52.3619519
-              ],
-              [
-                4.8918417,
-                52.3619431
-              ],
-              [
-                4.8918407,
-                52.3619402
-              ],
-              [
-                4.8918281,
-                52.361905
-              ],
-              [
-                4.8919602,
-                52.3618874
-              ],
-              [
-                4.8919767,
-                52.3619337
-              ],
-              [
-                4.8919269,
-                52.3619406
-              ],
-              [
-                4.8919059,
-                52.3619435
-              ],
-              [
-                4.8918829,
-                52.3619466
-              ],
-              [
-                4.8918633,
-                52.3619494
-              ],
-              [
-                4.8918593,
-                52.3619499
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                4.8919551,
-                52.3618729
-              ],
-              [
-                4.8919602,
-                52.3618874
-              ],
-              [
-                4.8918281,
-                52.361905
-              ],
-              [
-                4.8918036,
-                52.3618344
-              ],
-              [
-                4.8919721,
-                52.3618119
-              ],
-              [
-                4.8919796,
-                52.361833
-              ],
-              [
-                4.8919846,
-                52.3618469
-              ],
-              [
-                4.8919476,
-                52.3618519
-              ],
-              [
-                4.8919551,
-                52.3618729
-              ]
-            ]
-          ],
-          [
-            [
-              [
-                4.8920255,
-                52.3618048
-              ],
-              [
-                4.8919721,
-                52.3618119
-              ],
-              [
-                4.8918036,
-                52.3618344
-              ],
-              [
-                4.8918023,
-                52.3618308
-              ],
-              [
-                4.8918037,
-                52.3618306
-              ],
-              [
-                4.8917868,
-                52.3617842
-              ],
-              [
-                4.8917854,
-                52.3617844
-              ],
-              [
-                4.8917834,
-                52.361779
-              ],
-              [
-                4.8920704,
-                52.3617407
-              ],
-              [
-                4.8920902,
-                52.3617962
-              ],
-              [
-                4.8920255,
-                52.3618048
-              ]
-            ]
           ]
         ]
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -23.459442138671875,
+          -11.652562141418457,
           -2.880096516832964e-8,
-          -16.358205795288086
+          -14.423503875732422
         ],
         "max": [
           5.560863971710205,
-          15.420000076293945,
+          14.649999618530273,
           14.502049446105957
         ]
       },
@@ -367332,24 +367189,24 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 30.860255241394043,
-        "heightMetres": 15.42000010509491,
-        "depthMetres": 29.02030611038208,
-        "depthCoverage": 1.0041628411896915
+        "widthMetres": 28.92555332183838,
+        "heightMetres": 14.649999647331239,
+        "depthMetres": 17.213426113128662,
+        "depthCoverage": 1.0007805879725966
       },
-      "triangles": 10869,
-      "bytes": 154192,
+      "triangles": 5371,
+      "bytes": 82684,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c09c52760bcd880e",
+        "sourceHash": "af7ddaa0f0cab245",
         "buildVersion": 2,
-        "bytes": 59012,
-        "triangles": 2816
+        "bytes": 35496,
+        "triangles": 1493
       },
       "lod2": {
-        "sourceHash": "c09c52760bcd880e",
+        "sourceHash": "af7ddaa0f0cab245",
         "buildVersion": 6,
-        "bytes": 10804,
+        "bytes": 10736,
         "triangles": 319,
         "cap": 320
       }

@@ -13284,14 +13284,14 @@
   }
  },
  "prinsengracht-646-652-vijzelgracht-1-7": {
-  "sourceHash": "c09c52760bcd880e",
+  "sourceHash": "af7ddaa0f0cab245",
   "buildVersion": 2,
-  "bytes": 59012,
-  "triangles": 2816,
+  "bytes": 35496,
+  "triangles": 1493,
   "lod2": {
-   "sourceHash": "c09c52760bcd880e",
+   "sourceHash": "af7ddaa0f0cab245",
    "buildVersion": 6,
-   "bytes": 10804,
+   "bytes": 10736,
    "triangles": 319,
    "cap": 320
   }
