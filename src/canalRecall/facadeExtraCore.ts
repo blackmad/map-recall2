@@ -27,6 +27,9 @@ export type ExtraContext = {
    *  the bay grid whose middle lies outside them is not drawn (the facet stays plain, a neighbour or a shopfront's end cut
    *  the column, or the grid runs past the wall), so it gets no sill, head, frame or balcony. Absent: not checked. */
   glassCells?: ReadonlyArray<readonly [number, number, number, number]>;
+  /** The lowest wall drawn on this frame: above `base` where a lower neighbour or wing stands against it. No band hangs
+   *  under it. Absent: not checked. */
+  wallFootZ?: number;
   recipe?: ArchitecturalRecipe;
   runStart?: boolean; runEnd?: boolean;
   /** cornerFit (feedbackLateFlags.ts, default on): which ends of this facet are a street corner (the ring turns onto another

@@ -14820,8 +14820,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     return [a0, a0 + h];
   }
   var runFloorZ = (c2, k) => c2.base + c2.bandRun.groundM + k * c2.bandRun.storeyM;
+  var underWall = (c2, z1) => c2.wallFootZ !== void 0 && z1 <= c2.wallFootZ;
   function runBand(c2, s2, z0, z1, out, hex) {
-    if (z1 > c2.top - 0.3 || z0 < c2.base + c2.layout.groundM - 0.5) return;
+    if (z1 > c2.top - 0.3 || z0 < c2.base + c2.layout.groundM - 0.5 || underWall(c2, z1)) return;
     const m = 0.02, holes = [];
     for (const o of wallOpeningRects(c2)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
     if (!holes.length) s2.strip(c2.f, 0, c2.f.len, out, z0, z1, hex);
@@ -14832,6 +14833,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
     const fit = fitBandToSpandrel(c2, k, z0, z1, minH, openings);
     if (!fit) return;
     const [bz0, bz1] = fit, m = 0.02;
+    if (underWall(c2, bz1)) return;
     const cutHoles = [];
     for (const o of openings) {
       if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
