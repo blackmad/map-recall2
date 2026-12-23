@@ -26,7 +26,7 @@
 // OSM stays for routing, paint and the fallback: covered ways (roadCells
 // coverWays) emit no bands; cells without the extract and the far ring keep bands.
 
-import { densify, densifyOnRelief, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
+import { densify, densifyOnRelief, withoutJumps, edgeWall, emptyMesh, ribbon, stations, vertex, type MeshArrays } from './drape.js';
 import { interiorPoint, SurfaceIndex, type SurfaceRaster } from './parks.js';
 import { bollards, LIFT, ROAD_MARK_LIFT } from './streets.js';
 import { ANCILLARY_CLASSES, KERB_LOW_CLASSES, type RoadCell, type RoadClass, type RoadMesh, type RoadSurface } from './roadCells.js';
@@ -35,6 +35,7 @@ import { traceMark, type GroundSource } from './sourceTrace.js';
 import type { DrapeSealCtx } from './drapeSeal.js';
 import { linesThroughRing, plateauVerdict, ringArea, ZONE_PLATEAU_MAX_M2, ZONE_PLATEAU_PASSES, ZONE_PLATEAU_PROBE_M, ZONE_PLATEAU_TRAM_M, type EdgeSide } from './zonePlateaus.js';
 import { clipToRings, cutUnderDecks, deckDecision, runsOutside, type CarryInput, type DeckDecision } from './deckCarry.js';
+import { SURVEYED_STREETS } from './surveyedUnder.js';
 import earcut from 'earcut';
 import { flatten } from './parks.js';
 import { litCycle, ROAD_LOOK_OPTIONS, roadLookTones, type RoadLookId, groundPalette, GROUND_LOOK_DEFAULT, type GroundPalette } from './groundLook.js';
@@ -694,6 +695,8 @@ export interface RoadBuildInput {
    * So does a cell with a dry way deck streets pass under (wayDecks.ts passesUnder; the Europaboulevard under the A10 was cut away).
    */
   carryLand?: HeightFn;
+  /** The same for cutting ground polygons that are no street (verges, berms); absent: as `carryLand`. */
+  carryGreen?: HeightFn;
   /** The riding surface with the decks (GroundSurface.height), for h ≥ 1 polygons; see `deckLevelHeight`. */
   deckHeight: HeightFn;
   /**
@@ -858,7 +861,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     return e;
   };
   /** Deck polygons (any cell) drawn low over the ground, with their boxes: the ground under them is cut. */
-  const lowDecks: { k: number; box: [number, number, number, number] }[] = [];
+  const lowDecks: { k: number; box: [number, number, number, number] }[] = [], deckBoxes: typeof lowDecks = [];
   if (carry) for (let k = 0; k < index.records.length; k++) {
     if (index.records[k].h < 1) continue;
     const ring = index.ringsOf(k)[0];
@@ -867,9 +870,12 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
     for (const p of ring) { box[0] = Math.min(box[0], p[0]); box[1] = Math.min(box[1], p[1]); box[2] = Math.max(box[2], p[0]); box[3] = Math.max(box[3], p[1]); }
     // Only a deck polygon that overlaps a ground polygon can be low; the decision walks its triangles.
     const d = decide(k).d;
+    deckBoxes.push({ k, box });
     if (d.draw && d.low) lowDecks.push({ k, box });
   }
   const lowDeckSet = new Set(lowDecks.map(l => l.k));
+  /** carryGreen: the deck polygons the green under them is cut for: also those drawn that are low over that land alone. */
+  const greenDecks = !carry || !input.carryGreen ? lowDecks : deckBoxes.filter(({ k }) => lowDeckSet.has(k) || (decide(k).d.draw && deckDecision(index, k, { ...carryIn, land: input.carryGreen! }, true).low));
   /** redDedupe: the red fietspad polygons' boxes by level (own and neighbours'), shrunk by RED_OVERLAP_MIN_M. */
   const redBoxes: { h: number; box: [number, number, number, number] }[] = [];
   if (redOwn) for (let j = 0; j < index.records.length; j++) {
@@ -988,7 +994,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const coverCutters = inStrips.length || coverDeckBoxes.some(c => hits(c.box)) ? [...inStrips, ...coverDeckBoxes.filter(c => hits(c.box)).map(c => index.ringsOf(c.k))] : [];
       if (inStrips.length) floorPieces = clipToRings(rings, inStrips);
       if (floorPieces.length) stats.coverFloor = (stats.coverFloor ?? 0) + 1;
-      const cutters = [...lowDecks.filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
+      const cutters = [...(SURVEYED_STREETS.has(rec.c) ? lowDecks : greenDecks).filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
       pieces = cutters.length ? cutUnderDecks(rings, cutters) : null;
       if (pieces && redCutters.length) stats.redCut = (stats.redCut ?? 0) + 1;
       if (pieces) {
@@ -1106,42 +1112,44 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       height = input.kerbLevels ? kerbLevel(on, streetHeight) : on;
     }
     // Decks hump within a span (DECK_DRAPE_MAX_EDGE_M); on land, no finer than the relief was measured.
-    const line = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
+    const whole = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
       : densifyOnRelief(run, height, KERB_RELIEF_TOL_M * (touch ? TOUCH_KERB_RELIEF_SCALE : 1), Math.max(KERB_PROBE_STEP_M / 2, input.dataStep?.(cx, cy) ?? 0), DRAPE_MAX_EDGE_M);
     stats.kerbs++; stats.kerbM += total;
-    if (!lowLeft && !lowRight) {
-      // No face: the line alone (a kerb between two pavements of different heights the survey does not say).
-      stats.kerbUnsided++;
-      ribbon(kerb, line, 0, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
-      return;
-    }
-    const facing: 1 | -1 = lowLeft ? 1 : -1, into = lowLeft ? -1 : 1; // `into`: toward the upper side (way-left is +)
-    edgeWall(kerb, line, 0, height, KERB_TOP, KERB_FACE_BOTTOM, facing, { step: Infinity });
-    ribbon(kerb, line, into * KERB_LINE_M / 2, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
-    // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
-    // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the
-    // level step vanished and the road grey ran into the pavement grey. A 0.45 m ramp from the groove tone at the face
-    // to none reads at chase distance and has no hard outer edge. `into` > 0: the upper side is the ribbon's left, so
-    // the face (and the dark end) is the ramp's left edge.
-    const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
-    const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
-    // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
-    const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
-    for (const { pts, end } of pieces) {
-      if (input.kerbGutter) {
-        // kerbGutter: a gutter-wide ramp only (KERB_GUTTER).
-        const w = Math.min(KERB_GUTTER.coreM, kerbShadowWidth);
-        ribbon(kerb, pts, -into * w / 2, w, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
-      } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
-    }
-    // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the
-    // kerbs of -1_-1 with those; the bollards stay at main's count, 25k against 24k triangles).
-    const upper = lowLeft ? right : left;
-    if (input.canalSide && input.lod === 0 && !(upper && ANCILLARY_CLASSES.includes(upper))) {
-      const before = get('bollard').positions.length;
-      traceMark(get('bollard'), 'bgtKerb');
-      bollards(get('bollard'), line, into * 0.3, height, KERB_TOP, input.canalSide);
-      stats.bollards += (get('bollard').positions.length - before) / 27;
+    if (!lowLeft && !lowRight) stats.kerbUnsided++;
+    for (const line of withoutJumps(whole, height)) {
+      if (!lowLeft && !lowRight) {
+        // No face: the line alone (a kerb between two pavements of different heights the survey does not say).
+        ribbon(kerb, line, 0, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
+        continue;
+      }
+      const facing: 1 | -1 = lowLeft ? 1 : -1, into = lowLeft ? -1 : 1; // `into`: toward the upper side (way-left is +)
+      edgeWall(kerb, line, 0, height, KERB_TOP, KERB_FACE_BOTTOM, facing, { step: Infinity });
+      ribbon(kerb, line, into * KERB_LINE_M / 2, KERB_LINE_M, height, KERB_LINE_Z, { step: Infinity });
+      // The shadow line on the low side at the face's foot, at the rails' lift over the relief (ROAD_MARK_LIFT.rail).
+      // Lane road-look-continuity 2026-10-29: 0.14 m of flat tint was under a pixel from the phone's chase camera, so the
+      // level step vanished and the road grey ran into the pavement grey. A 0.45 m ramp from the groove tone at the face
+      // to none reads at chase distance and has no hard outer edge. `into` > 0: the upper side is the ribbon's left, so
+      // the face (and the dark end) is the ramp's left edge.
+      const lowCls = (lowLeft ? left : right)!, lowMesh = index.meshAt(cx - into * nx * KERB_PROBE_M, cy - into * ny * KERB_PROBE_M, bridge) ?? 'asphalt';
+      const end = KERB_SHADOW_ENDS[surfaceLayer(lowCls, lowMesh)] ?? KERB_SHADOW_ENDS.asphalt!;
+      // kerbEnds: the ramp ends in the low side's tone where each piece of the run lies, not the run's middle probe's.
+      const pieces = input.kerbEnds ? kerbEndPieces(line, into, end, lowCls, (x, y) => { const c = index.classAt(x, y, bridge); return c && isLow(c) ? KERB_SHADOW_ENDS[surfaceLayer(c, index.meshAt(x, y, bridge) ?? 'asphalt')] ?? null : null; }) : [{ pts: line, end }];
+      for (const { pts, end } of pieces) {
+        if (input.kerbGutter) {
+          // kerbGutter: a gutter-wide ramp only (KERB_GUTTER).
+          const w = Math.min(KERB_GUTTER.coreM, kerbShadowWidth);
+          ribbon(kerb, pts, -into * w / 2, w, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+        } else ribbon(kerb, pts, -into * kerbShadowWidth / 2, kerbShadowWidth, height, ROAD_MARK_LIFT.rail, { step: Infinity, ramp: into > 0 ? { left: KERB_SHADOW_TINT, right: end } : { left: end, right: KERB_SHADOW_TINT } });
+      }
+      // Posts along the pavement's kerb, not round the planted berms, islands and squares (roads lane R1 doubled the
+      // kerbs of -1_-1 with those; the bollards stay at main's count, 25k against 24k triangles).
+      const upper = lowLeft ? right : left;
+      if (input.canalSide && input.lod === 0 && !(upper && ANCILLARY_CLASSES.includes(upper))) {
+        const before = get('bollard').positions.length;
+        traceMark(get('bollard'), 'bgtKerb');
+        bollards(get('bollard'), line, into * 0.3, height, KERB_TOP, input.canalSide);
+        stats.bollards += (get('bollard').positions.length - before) / 27;
+      }
     }
   };
   for (const e of cell.kerbs) for (const run of kerbRuns(e)) drawKerb(run);

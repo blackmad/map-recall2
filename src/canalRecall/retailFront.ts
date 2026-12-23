@@ -1385,7 +1385,8 @@ function frontTris(input: RetailFrontInput, e: WallFrame, s0: number, s1: number
   // Round 7: the chain's measured brand style over its template (retailBrandStyles.ts).
   const brand = input.brand && retailBrandOn() && brandAccepted(input.brand) ? brandLook(input.brand) : undefined, look1: TemplateLook = brand ? { ...look0, ...brand } : look0;
   // Lane generic-refine-20261218 (glassName.ts, `?glassName=0` off): some independents letter their name on the glass.
-  const onGlass = look1.glassWord ? null : glassNameFor(input.template, input.seed, { word: input.word, chain: !!(input.chain || brand || input.logo || input.board || input.span), fixed: look1.word !== 'name', spanM: s1 - s0 });
+  // A board on its own (signOnly) has no glass under it: its name stays on the board.
+  const onGlass = look1.glassWord || input.signOnly ? null : glassNameFor(input.template, input.seed, { word: input.word, chain: !!(input.chain || brand || input.logo || input.board || input.span), fixed: look1.word !== 'name', spanM: s1 - s0 });
   const look: TemplateLook = onGlass ? { ...look1, glassWord: onGlass } : look1;
   if (s1 - s0 < (input.minSpanM ?? 1.2)) return [];
   const b = new Builder(e), far = !!input.far;

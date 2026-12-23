@@ -1,5 +1,59 @@
 # Canal Recall — what is built
 
+## The tile compiler's reference runs everywhere (2026-12-22)
+
+`tileBuildings/golden.test.ts` asked for the source pack and skipped without it, so it ran on one Mac and had been wrong since 18 December (PR 434)
+unseen. It needs nothing outside the repository and now runs on every machine (35 s). What moved: ten Bilderdijkstraat houses whose baked shop
+fronts became open bays for the live shops (`retailSlot`). Their baked shop glass, frames and board went, the bays' dark linings came, and nothing
+else on the tile changed; the drawing is identical between 17 December (947234e15b) and today. The reference was renewed on that.
+
+## Road bridges stood as footbridges (2026-12-22)
+
+PR 618 keeps a recorded road deck to a 3 m core and lets the survey set its sides (`narrowOnSurvey`, Ringweg-Zuid 7381715). The bridge kit takes its
+kind from the same width, so 119 of the 130 decks it touched came out as 3 m footbridges: a thinner edge, footbridge railings, and those used up the
+triangles, so a longer one lost its underside and a rider under the Hoogoorddreef saw through it. The profile now keeps the road's own width
+(`DeckProfile.roadHalfWidth`) and `decks.ts` builds from that. Found because `check:ground-counters` rose at 3_-7.
+
+That rise itself was a miscount: a pavement on a deck is drawn 14 cm over the road and the hidden top lies 12 to 18 cm under it, and the counter
+called more than 25 cm two layers crossing. `STREET_OVER_TOP_M` is now 0.33 m, the sum of the two. The whole city was measured again and the ceilings of `cut`
+were lowered with it, from 344,553 to 281,246 m² together (188 cells); none was raised.
+
+## A road over its abutment is on the bridge (2026-12-22)
+
+`check:undecked-bridges` called motorway link 7047878 (52.32958, 4.91988) a new bridge without a deck. The deck is there and the road runs level over
+it; at the abutment the bank rises to the road, so the road stood less than 1.5 m over the ground and counted as undecked. A false strip of paving
+11 cm above it had hidden that until PR 618 removed it. A station now counts as decked too where the road runs on within 0.3 m of the level of a decked
+station (`undecked`, tested both ways: a road that slopes down to the street still counts). The known list was measured again and only shrank.
+
+## 170 tests nobody ran, and the three faults they knew about (2026-12-22)
+
+`unrun-tests.txt` still named 174 test files that no gate step ran. 170 need nothing but Node and are now `test:strays` in the core part (2 minutes);
+four stay out, they need a rules emulator. Fifteen of them were red. Three were right:
+
+- **Brick over basement windows and a door.** An exact frontage (compound, regular canal, repeated terrace) and a traced ground storey are drawn
+  whole, but since the warehouses (581d3d188, 20 December) the ordinary ground storey was drawn over them too: the new branch had cut the `else`
+  (`threeBuildingMesh.ts`). In the city this touches only Marnixstraat 124-138, and those eight stand behind their block model, so no picture changes.
+- **A shop board alone (`?modelFronts=1`, off by default) had no name** when that shop letters its name on the glass (`retailFront.ts`): Giant, Overtoom 197.
+- **Haarlemmerdijk 131** had lost its painted-brick finish and `roof.stepWeld` from its spec, so the dark front came out as white stucco. Put back;
+  it shows after the next `house:publish`.
+
+Also right: the analytics lists lacked the landmark questions, so those rides were counted as street questions.
+
+The others tested an older state: hashes pinned to a commit of weeks ago (`draw`, `gardenRooms`: they now compare two drawings made by the same
+code), the fog distances before the light haze, copings that share a budget with the whole chunk, a mirror the mesher now keeps apart by itself, a
+model whose material slots were filled in later, and a front trimmed off its block face.
+
+## Under the canal bridge at the Provincialeweg: the bank whole again, no kerb up a jump (2026-12-22)
+
+`check:viaducts` auto-tram-service-5127-4218 (52.33184, 4.97543) went from 224 to 281 m² of edge faults with the rule that keeps a surveyed street
+under a canal bridge (`surveyedUnder`). The street is right: main had left about 70 m² of it out. Two things came with it that are not:
+
+- **The bank's grass was drawn too** and crumpled where the street's level meets the bridge's lift. Under such a bridge only streets stay;
+  verges and berms are cut as before (`carryGreen`) and the relief shows.
+- **A kerb point on the corner of the lift stood 4 m up**, a spike from the street to the deck. Two bridge kerbs here had done the same before. A
+  kerb line now breaks where it would rise over 1 m at more than 60 % (`withoutJumps`), everywhere in the city.
+
+What is left of the count, 256 m², is main's own 224 plus 32 m² of thin triangles in the flat road that was missing.
 ## Softer edges: a shade line at the wall, lit corners, a darker brick foot (2026-12-22, Eggertstraat first)
 
 - **Why:** David on the Eggertstraat beside the Nieuwe Kerk: edges too "pixel-crisp, like where this building meets the road doesn't look right". A

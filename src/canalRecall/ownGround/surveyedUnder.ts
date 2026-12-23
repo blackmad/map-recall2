@@ -12,7 +12,7 @@ import type { RoadIndex } from './roadSurfaces.js';
 const STEP_M = 1;
 /** Metres of the ranges with a street below from which it counts: a cycle path crosses in 2 m or more. */
 export const SURVEYED_UNDER_MIN_M = 2;
-const STREETS: ReadonlySet<string> = new Set(['carriage', 'cycle', 'foot', 'pedestrian', 'parking']);
+export const SURVEYED_STREETS: ReadonlySet<string> = new Set(['carriage', 'cycle', 'foot', 'pedestrian', 'parking']);
 
 /** Lines tested, shares of the deck's half-width: a street may pass under one side alone, or the way's line lie in the median. */
 const ACROSS = [0, -0.45, 0.45, -0.9, 0.9];
@@ -25,7 +25,7 @@ function streetBelow(deck: DeckSurface, roads: Pick<RoadIndex, 'findAll' | 'reco
   const t = (q - s[i - 1]) / (s[i] - s[i - 1]), dx = x[i] - x[i - 1], dy = y[i] - y[i - 1], l = Math.hypot(dx, dy) || 1;
   const off = share * (share > 0 ? edges?.left[i] ?? halfWidth[i] : edges?.right[i] ?? halfWidth[i]);
   const at = roads.findAll(x[i - 1] + dx * t - dy / l * off, y[i - 1] + dy * t + dx / l * off).map(k => roads.records[k]);
-  return at.some(r => r.h >= 1) && at.some(r => r.h === 0 && STREETS.has(r.c));
+  return at.some(r => r.h >= 1) && at.some(r => r.h === 0 && SURVEYED_STREETS.has(r.c));
 }
 
 /** Whether a street passes under any of the lines across the deck at station `q`. */
