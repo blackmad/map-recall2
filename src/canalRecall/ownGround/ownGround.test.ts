@@ -2283,16 +2283,19 @@ test('source tracing: byte-identical build, every triangle tagged (De Clercqstra
   const store = new GroundStore(async path => { const b = readFileSync(`public/data/extracts/amsterdam/${path}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); }, { roads: true });
   await store.init();
   const [x, y] = storeToLocal(4.87059, 52.37102), key = store.cellAt(x, y);
-  const plain = buildCell(await store.cellInput(key, 0));
+  // Settling and recolouring rebuild the triangles, so a traced build leaves them out (groundCell.ts): the plain one does too here.
+  const input = { ...await store.cellInput(key, 0), trials: { groundSettle: false, bankFacing: false } };
+  const plain = buildCell(input);
   setSourceTracing(true);
   let traced: ReturnType<typeof buildCell>;
-  try { traced = buildCell(await store.cellInput(key, 0)); } finally { setSourceTracing(false); }
+  try { traced = buildCell(input); } finally { setSourceTracing(false); }
   assert.equal(plain.sources, undefined);
   const seen = new Set<string>();
   for (const [layer, m] of Object.entries(plain.layers)) {
     const t = traced.layers[layer as keyof typeof traced.layers]!;
-    assert.deepEqual(Buffer.from(t.positions.buffer), Buffer.from(m!.positions.buffer), `${layer} positions`);
-    assert.deepEqual(Buffer.from(t.indices.buffer), Buffer.from(m!.indices.buffer), `${layer} indices`);
+    // equals(), not deepEqual: printing the difference of two meshes ran the process out of memory.
+    assert.ok(Buffer.from(t.positions.buffer).equals(Buffer.from(m!.positions.buffer)), `${layer} positions`);
+    assert.ok(Buffer.from(t.indices.buffer).equals(Buffer.from(m!.indices.buffer)), `${layer} indices`);
     const src = traced.sources![layer as keyof typeof traced.layers]!;
     assert.equal(src.length, m!.indices.length / 3, `${layer}: one source per triangle`);
     for (const c of src) { assert.ok(c > 0, `${layer}: untagged triangle`); seen.add(`${layer}:${sourceOfCode(c)}`); }

@@ -1,5 +1,36 @@
 # Canal Recall — what is built
 
+## Bushes on the railway bank (2026-12-22)
+
+- **Fault (David's note 1bf42726, Barentszstraat 52.38683,4.88115):** paving stones on a 45 degree railway bank. The survey has it as a verge (`berm`), which
+  we draw in paving, and does not mark it as a slope.
+- **No general rule:** 389 verges and islands have 10 m2 or more steeper than 12 degrees (59 within 25 m of a track, 3,182 m2; 330 elsewhere, 17,563 m2). On the air
+  photo nearly all are carriageways, stairs, tunnel mouths and walls, where the climb is the height grid's own. Eight are planted banks (247 m2, three at the
+  Barentszstraat); `stage-steep-berms.ts` names them and fails when one is gone.
+- They draw as bushes (`bankFacings.json`, tone `bush`), with the bare land up to 2.5 m along their line: the survey leaves a strip there to nobody.
+- Blind review beside the street photo: better, high confidence. Left: the kerb along the path is in pieces, with dark teeth at the path's edge.
+
+## One ground at the embankments (2026-12-22)
+
+- **Fault (David: "the continuity of road colorings, grass, light grey etc is still weird at embankments"; frame: the A10 at the Sneevlietweg, 52.3458,4.841):**
+  three causes. (1) Land, park, lawn and paving are draped apart on a 5 m relief, so on a slope the lower layer came up through the upper one: 677,000 m2
+  over the city. (2) Every pavement-level class is one pale paving (rule of 2026-10-29, "why isn't the grey continuous?"), also on a bank: 200,000 m2 lay on
+  banks that are green or dull stone in the air photo. (3) A motorway's shoulder and median were that same pale paving, and stopped at every bridge.
+- **`groundSettle` is on by default** (`?groundSettle=0` off; it waited for a frame review since #490): the lower layer goes under its cover, the light follows
+  the slope, and the meadow has the park's green. New: `hangAt` also lays down a verge that hangs over the border of a narrow path (Uitdammerdijk, 25 to 35 cm).
+- **`bankFacing` is new, on by default** (`levels/slopePaving.ts`): paving the survey marks `op_talud` (`fetch-bgt-slopes.ts`; 1,174 banks) takes its material from
+  the PDOK air photo (`tone-bank-facings.ts`): 810 weathered stone, 23 green, 28 in shade (drawn as stone), 313 truly pale and kept. A motorway's shoulder and
+  median (survey classes berm and island only) are asphalt, and a bare deck top is toned toward the road.
+- **Phones** use a coarser cut (`SETTLE_TOUCH`): the desktop's cuts cost the phone cell 30 to 55 % more triangles, found by the detail-level test. Pieces are 5 m at
+  a border and a hidden one sinks whole: 4 to 6 % more triangles, 87 to 93 % less ground through its cover (five cells). Desktop: 2 to 10 % more triangles.
+- **Tried and dropped:** calling every paved face on a slope a bank (grass cut into cycle paths); brown brick for stone (it read as a brick floor); all paving
+  within 9 m of a motorway (footpaths and a plaza turned to asphalt).
+- **City count, before -> after:** lower ground through its cover 677,355 -> 50,993 m2; pale paving on green or stone banks 199,641 -> 0 m2.
+- **Gate: `npm run check:ground-mix`** holds 18 places people rode past or reported at their values, and `-- --city` every cell (`ground-mix-known.json`; may only fall).
+- **Pin:** `junctionSunk` counts a road corner that two materials share once (Ringweg-Noord 7376770: asphalt now meets paving there).
+- **Blind reviews by agents that did not build it**, 20 places (15 drawn at random), rider and aerial: first 14 better, 4 worse, 2 equal; after the fixes 19 better,
+  1 equal. The published pictures: 3 of 3. Named as the cost: the motorway's median is hard to see now.
+
 ## Decks for bridges that lay on the street they cross (2026-12-22)
 
 - **Fault (David: "How do we still have missing viaducts"):** 741 bridge ways, 18.6 km, were drawn lying on the street under them; most are in no crossing record.

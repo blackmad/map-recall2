@@ -276,13 +276,20 @@ export function junctionSunk(st: GroundStore, cell: ReturnType<typeof buildCell>
     return sunk > JUNCTION_SUNK_M ? sunk : 0;
   };
   let n = 0, maxM = 0, areaM2 = 0;
+  // A corner where two materials meet lies in both layers: one point of the road, counted once (motorEdges, 2026-12-22).
+  const earlier = new Set<string>();
   for (const layer of JUNCTION_LAYERS) {
+    const mine: string[] = [];
     const g = cell.layers[layer], pos = g?.positions, ix = g?.indices;
     if (!pos) continue;
     for (let i = 0; i < pos.length; i += 3) {
       const sunk = sunkAt(pos[i], pos[i + 1], pos[i + 2], true);
-      if (sunk) { n++; maxM = Math.max(maxM, sunk); }
+      if (!sunk) continue;
+      const k = `${pos[i].toFixed(3)},${pos[i + 1].toFixed(3)},${pos[i + 2].toFixed(3)}`;
+      mine.push(k); maxM = Math.max(maxM, sunk);
+      if (!earlier.has(k)) n++;
     }
+    for (const k of mine) earlier.add(k);
     // The shard is a few long triangles: their area, sampled at the centroid, reads it where a vertex count does not.
     if (ix) for (let t = 0; t < ix.length; t += 3) {
       const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;

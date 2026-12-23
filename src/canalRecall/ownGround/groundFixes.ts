@@ -121,12 +121,14 @@ export const GROUND_TRIALS = [
   'streetDips',
   /** Lane ground-patchiness-20261220 (TODO P0 #6): settle lower ground layers under higher cover (levels/settle.ts settleLayers), smooth drape normals from the relief gradient (gradientNormals), and tone open-ground meadows away from courtyard grey-green (groundLook.ts MEADOW_TONE) independently of ?levels=1. Default off (`?groundSettle=1`). */
   'groundSettle',
+  /** Lane banks-one-ground-20261222: the paved banks the survey marks (BGT op_talud) in their air-photo material, a motorway's paved edges and a car deck's bare top in the road's tone (levels/slopePaving.ts faceBanks, motorEdges). */
+  'bankFacing',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;
 
 /** The trials on by default (integrator 2026-12-11, after the note-pose pairs; kerbGutter after the phone pair at 92c11038; drapeSeal and zonePlateaus, lane feedback-late round 2, zonePlateaus after rides at Ten Katestraat, the Leidsestraat tram and a Nieuw-West forecourt; railLight, classicSpan and deckBisect after the 12-12 A/B round; laneStrips and stopIslands after lane street-leftovers round 3's first-person A/B, integrator round 47; streetDips after round 5 lifted the footways beside the Lelylaan culvert, its fills read from street-dips-v1, `?streetDips=0` turns it off). */
-export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter', 'drapeSeal', 'zonePlateaus', 'railLight', 'classicSpan', 'deckBisect', 'laneStrips', 'stopIslands', 'streetDips']);
+export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(['benchClear', 'beltArches', 'kerbEnds', 'kerbGutter', 'drapeSeal', 'zonePlateaus', 'railLight', 'classicSpan', 'deckBisect', 'laneStrips', 'stopIslands', 'streetDips', 'groundSettle', 'bankFacing']);
 
 /** Whether a trial is on for a cell: the page's word if it gave one, else the default. */
 export function trialOn(flags: GroundTrialFlags | undefined, t: GroundTrial): boolean {

@@ -72,8 +72,8 @@ import { isStreetUnderRail, passesAtGrade, streetHalfWidth, surveyedStreets, und
 import { underpassSpans, type RailSpan } from './railSpans.js';
 import { CROSSINGS, crossingIndex } from './crossings.js';
 import { sealTJunctions } from './tjSeal.js';
-import { paveOffBanks } from './levels/slopePaving.js';
-import { gradientNormals, settleLayers, SETTLE_RANK, slopeField } from './levels/settle.js';
+import { faceBanks, motorEdges, paveOffBanks, type BankFacing } from './levels/slopePaving.js';
+import { gradientNormals, settleLayers, SETTLE_RANK, SETTLE_TOUCH, slopeField } from './levels/settle.js';
 import { seamPasses, skirtSeams, type SeamEdge } from './seamTears.js';
 import { raiseGreenBeds } from './greenBeds.js';
 import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
@@ -136,6 +136,9 @@ export interface BuiltCell {
 /** What the cell's bridges drew: deck tops, railing posts, piers, arches, abutments, movable frames (lane report, named regressions). */
 export interface BridgeStats { tops: number; railed: number; railingPosts: number; piers: number; arches: number; abutments: number; frames: number; decks: DeckBuildInfo[]; flat: { id: string; railingPosts: number; frames: number }[]; /** Deck ends that float (decks.ts floatingEnds; flat footprints still over water past the reach): "id:end:reason". */ floating: string[]; /** Decks whose body a bespoke landmark model draws (bespokeBridges.ts): the kit drew only their top. */ bespoke?: string[]; /** Covered decks whose top took the survey's edge material (coveredTop.ts): "id:layer". */ toned?: string[] }
 
+/** The bare top of a motor road's deck against its own concrete tone: the asphalt's (read off the A10 at the Henk Sneevlietweg). */
+const BARE_TOP_TONE = 0.68;
+const MOTOR_ROAD = /^(motorway|trunk|primary|secondary|tertiary)(_link)?$/;
 export interface CellInput {
   key: string;
   lod: 0 | 1;
@@ -220,6 +223,8 @@ export interface CellInput {
   levelsEnvelopes?: EnvelopeRecord[];
   /** Street trials the page moved off their defaults (groundFixes.ts GROUND_TRIALS / trialOn, lane street-fixes-20261211); absent: the defaults. */
   trials?: GroundTrialFlags;
+  /** Paved polygons the survey marks as lying on a slope (bankFacings.ts); drawn as facing. */
+  bankFacings?: BankFacing[];
   /** Lane fb-night-20261130: a deck's reach finds the bank where the deck's own width is on land (decks.ts deckReach `deckWidth`); default on, false: `?reachDeckWidth=0`. */
   reachDeckWidth?: boolean;
   /** Lane G1 item D: the land grid split to half steps where it floats over the relief (drape.ts floatBoundGrid); default on, false: `?floatBound=0`. */
@@ -427,6 +432,8 @@ export function buildCell(input: CellInput): BuiltCell {
   const resolved = resolvePriorSidewalks(all);
   // No survey under the cell's streets (LOD 1, or a cell without roads-v1 while roads are on): plainSection.
   const unsurveyed = lod === 1 || (input.roadsAround !== undefined && !input.roads?.surfaces.length);
+  const bankFacing = !input.settle && trialOn(input.trials, 'bankFacing');
+  const carDeck = (id: string): boolean => { const n = Number(/^OSM(\d+)/.exec(id)?.[1]); return resolved.some(q => q.id === n && MOTOR_ROAD.test(q.tags.highway ?? '')); };
   const ways = lod === 0 ? (unsurveyed ? resolved.map(plainSection) : resolved) : resolved.map(w => farSection(plainSection(w)));
   const areas = input.osm?.areas ?? [];
 
@@ -1161,6 +1168,8 @@ export function buildCell(input: CellInput): BuiltCell {
     // edges. Not on a deck with streets under its hole ranges (a viaduct: its top in a road layer counts as a street over the relief).
     const topLayer = covered && !bespoke && !deck.profile.under && roadIndex && topWidths && input.coveredTopTone !== false ? (coveredTopLayer(deck.profile, topWidths, roadIndex, (c, m) => surfaceLayer(c as RoadClass, m as RoadMesh)) as GroundLayer | null) : null;
     if ((streetOn || drawnStreet) && !TOP_KEPT.has(deck.profile.id)) sinkCoveredTop(top, streetOn ?? (() => false), surface.height, deck.profile.family === DRY_WAY_DECK ? bare : undefined, drawnStreet);
+    // What the survey's road leaves bare of a motor road's deck reads as road too: the pale concrete showed as torn patches at the deck's ends.
+    if (bankFacing && !topLayer && top.colors && deck.profile.family === DRY_WAY_DECK && carDeck(deck.profile.id)) for (let q = 0; q < top.colors.length; q++) top.colors[q] *= BARE_TOP_TONE;
     if (top.indices.length) { add(topLayer ?? 'deckTop', topLayer ? { positions: top.positions, uvs: top.uvs, indices: top.indices } : top, 'deck'); bridges.tops++; if (topLayer) (bridges.toned ??= []).push(`${deck.profile.id}:${topLayer}`); }
   }
   for (const d of bridges.decks) { bridges.railingPosts += d.railingPosts; bridges.piers += d.piers; bridges.arches += d.arches; bridges.abutments += d.abutments; if (d.railingPosts) bridges.railed++; }
@@ -1280,9 +1289,10 @@ export function buildCell(input: CellInput): BuiltCell {
   wholeLand = undefined;
   if (sealDecks && !tracing && lod === 0) runOn(built, ways, inCell, noted, lowUnderDeck);
   if (input.settle && slope && lod === 0 && !input.bakedSurface) paveOffBanks(built, slope, ways.map(w => w.points));
+  if (bankFacing && lod === 0 && !tracing && !input.bakedSurface) { faceBanks(built, input.bankFacings ?? []); motorEdges(built, surface.ground, ways, (x, y, up) => { const k = roadIndex ? roadIndex.findAtLevel(x, y, up) : -1, c = k >= 0 ? roadIndex!.records[k].c : null; return c === 'berm' || c === 'island'; }); }
   // Open ground settled under the surfaces over it (levels/settle.ts), before the skirts so they close what it opens.
   // Not with tracing (the per-triangle sources follow the unsplit lists), nor on a baked surface (one partition already).
-  if (settleGround && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect);
+  if (settleGround && lod === 0 && !tracing && !input.bakedSurface) settleLayers(built, rect, !input.settle, touch ? SETTLE_TOUCH : undefined);
   // Green beds in the paving come up level with it (greenBeds.ts), before the skirts so they close what is left; near cells only (12 cm is not seen from afar).
   const bedsFrom = input.greenBeds !== false && lod === 0 && !touch && !input.bakedSurface ? raiseGreenBeds(built, rect).from : null;
   const restBy = new Map<GroundLayer, SeamEdge[]>();
