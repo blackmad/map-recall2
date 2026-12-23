@@ -76,6 +76,19 @@ test('the layer builds what is near one a frame, turns it to its bearing, stands
   let height: number | undefined = 3; layer.setGroundBase(() => height);
   const stood = crane.position.z; assert.ok(stood >= 3 && stood < 3.5);
   height = undefined; layer.refreshGroundBases(); assert.equal(crane.position.z, stood);
-  rider = [4.70, 52.30]; assert.equal(layer.update(40), 0); assert.equal(crane.visible, false);
+  // Finer relief that nobody announced: read again within a moment.
+  height = 3.5; layer.update(40); assert.ok(Math.abs(crane.position.z - stood - 0.5) < 1e-9);
+  rider = [4.70, 52.30]; assert.equal(layer.update(41), 0); assert.equal(crane.visible, false);
   layer.remove(); assert.equal(layer.scene.children.length, 0);
+});
+
+test('nothing shows at a guessed height while its ground is still loading', async () => {
+  const { StreetIconLayer } = await import('../engine/streetIconLayer');
+  const mercator = { MercatorCoordinate: { fromLngLat: ([lng, lat]: [number, number]) => ({ x: lng * 68000, y: -lat * 111320, z: 0, meterInMercatorCoordinateUnits: () => 1 }) } };
+  const layer: any = new StreetIconLayer({ triggerRepaint() {} }, mercator, { rider: () => HARBOUR_CRANES[0].at });
+  layer.load('/data/extracts/amsterdam');
+  let height: number | undefined; layer.setGroundBase(() => height);
+  assert.equal(layer.update(0), 0); assert.equal(layer.icons[0].built.group.visible, false);
+  height = 1.2; assert.ok(layer.update(1) > 0); assert.equal(layer.icons[0].built.group.visible, true);
+  layer.remove();
 });

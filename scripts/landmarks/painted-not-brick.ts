@@ -67,6 +67,7 @@ export const PAINTED_NOT_BRICK: Readonly<Record<string, readonly string[]>> = {
   'houseboat-veronica': ['red', 'greyBrick'],
   'houseboat-waternet-office': ['greyBrick', 'red'],
   'in-t-aepjen': ['red'],
+  'jan-van-galenstraat-168': ['red'],
   'kinkerstraat-32': ['red'],
   'kinkerstraat-89': ['red'],
   'kiosk-ramons-coffee': ['greyBrick'],

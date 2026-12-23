@@ -239,22 +239,21 @@ export function cornerWall<E extends RunEdge>(run: SteppedRun<E>, candidates: re
   return best?.e ?? null;
 }
 
-/** A front keeps at least this much wall (m) when its run is cut back to the open part, else the run stays whole. */
-const OPEN_RUN_MIN_M = 1.5;
+/** A front keeps at least this much wall when it makes way for a neighbour's (m); less, and it stays as it was. */
+export const CLEAR_WALL_MIN_M = 2;
 /**
- * The part of a run no neighbour's own wall stands in front of (`shut`, metres along each edge), the one nearest the shop's
- * point. Footprints of neighbours overlap in the register: the cocktail bar at Gravenstraat 24 drew its front over half of
- * no. 26's, in the same plane, and the two flickered (feedback 3d969bc6).
+ * The stretch [s0, s1] of a front without the pieces of its run that another building's wall covers at street level
+ * (coplanarSurfaces.ts sharedWallCuts): the free stretch nearest the shop's point. Unchanged when nothing covers it;
+ * null when what is left is too narrow for a front (a twin outline).
  */
-export function openRun<E extends { shut?: Array<[number, number]> }, R extends { x0: number; y0: number; ux: number; uy: number; len: number; parts: Array<{ e: E; t0: number; t1: number }> }>(run: R, at: readonly [number, number], origin: { lng: number; lat: number }): R {
-  const shut = run.parts.flatMap(p => (p.e.shut ?? []).map(([a, b]) => [p.t0 + a, p.t0 + b])).filter(([a, b]) => b - a > 0.3).sort((p, q) => p[0] - q[0]);
-  if (!shut.length) return run;
-  const open: Array<[number, number]> = [];
-  let from = 0;
-  for (const [a, b] of [...shut, [run.len, run.len]]) { if (a - from >= OPEN_RUN_MIN_M) open.push([from, a]); from = Math.max(from, b); }
-  if (!open.length) return run;
-  const along = (at[0] - origin.lng) * 111_320 * Math.cos(origin.lat * Math.PI / 180), north = (at[1] - origin.lat) * 110_540;
-  const t = (along - run.x0) * run.ux + (north - run.y0) * run.uy, off = ([a, b]: [number, number]) => Math.max(0, a - t, t - b);
-  const [lo, hi] = open.reduce((p, q) => off(q) < off(p) ? q : p);
-  return { ...run, x0: run.x0 + run.ux * lo, y0: run.y0 + run.uy * lo, len: hi - lo, parts: run.parts.map(p => ({ ...p, t0: p.t0 - lo, t1: p.t1 - lo })) };
+export function clearOfOtherWalls<E extends { len: number }>(parts: readonly { e: E; t0: number; t1: number }[], cuts: { get(e: E): readonly { a0: number; a1: number; z0: number; z1: number; other: string }[] | undefined }, id: string, s0: number, s1: number, along: number, base: number): [number, number] | null {
+  const taken = parts.flatMap(p => (cuts.get(p.e) ?? []).filter(c => c.other !== id && c.z0 <= base + 0.3 && c.z1 >= base + 2.2)
+    .map(c => [p.t0 + Math.max(0, c.a0) * p.e.len, p.t0 + Math.min(1, c.a1) * p.e.len] as [number, number])).filter(([a, z]) => z - a > 0.05 && a < s1 && z > s0).sort((a, b) => a[0] - b[0]);
+  if (!taken.length) return [s0, s1];
+  const free: [number, number][] = [];
+  let at = s0;
+  for (const [a, z] of taken) { if (a > at) free.push([at, a]); at = Math.max(at, z); }
+  if (at < s1) free.push([at, s1]);
+  const miss = ([a, z]: [number, number]) => Math.max(0, a - along, along - z);
+  return free.filter(([a, z]) => z - a >= CLEAR_WALL_MIN_M).sort((p, q) => miss(p) - miss(q) || (q[1] - q[0]) - (p[1] - p[0]))[0] ?? null;
 }

@@ -1,0 +1,18 @@
+{
+ "pair": "wn-cobbles-dam",
+ "sheet": "/tmp/blind6-key",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the small grey setts match the photo's cobbled square where 1 is cream paving, but the photo's setts look finer and more even in tone, with a slight green-grey cast",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "416d22e740a2fa8d18694a5f9bbe36db1c52892f",
+   "after": "d3cc88f3bfa11a4cd0267b103b7386537de18253"
+  }
+ ],
+ "answer": "/tmp/blind6-key/answer.txt"
+}

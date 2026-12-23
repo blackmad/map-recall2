@@ -96,13 +96,28 @@ class RoadNetwork {
   }
 
   /**
+   * The graph and surface index built in a worker (roadWorldClient.ts), with the packed `record` storeWorld wants, or
+   * null when the page has to build them: `?roadWorker=0`, an older bundle, a failed worker, a cancelled build.
+   */
+  static async buildWorldInWorker(segments, cache, cancelled) {
+    if (!GRAPH.buildRoadWorldInWorker) return null;
+    const fingerprint = cache ? cache.fingerprint : '';
+    const record = await GRAPH.buildRoadWorldInWorker(segments,
+      { mergeSize: 18, junctionStitchRadius: JUNCTION_STITCH_RADIUS, cellSize: ROAD_GRID_CELL }, fingerprint, cancelled);
+    if (!record || cancelled()) return null;
+    const built = GRAPH.unpackRoadWorld(record, fingerprint, routingSegmentsOf(segments).map(s => s.metadata), landOnly(segments));
+    if (!built) { console.warn(`Road worker's build refused (${GRAPH.lastRoadWorldRefusal()}); building on the page.`); return null; }
+    return { routingGraph: built.graph, surfaceIndex: built.surface, record };
+  }
+
+  /**
    * Store a fresh build for the next visit. Packed now, as built: the ride adds to what it is handed (a record packed
    * mid-ride failed its checks on restore). Written once the ride is under way (the structured clone is ~17 MB).
    */
-  static storeWorld(cache, segments, routingGraph, surfaceIndex) {
+  static storeWorld(cache, segments, routingGraph, surfaceIndex, packed = null) {
     if (!cache || !GRAPH.writeRoadWorld) return;
     let record;
-    try { record = GRAPH.packRoadWorld(routingGraph, surfaceIndex, cache.fingerprint, landOnly(segments)); } catch (error) {
+    try { record = packed || GRAPH.packRoadWorld(routingGraph, surfaceIndex, cache.fingerprint, landOnly(segments)); } catch (error) {
       console.warn('Road world not cached.', error);
       return;
     }
@@ -886,11 +901,11 @@ class RoadNetwork {
 
     // Free Ride has no start or finish to tag (game/freeRideRuntime.ts).
     // Gone once the rider is ~50 m on or the first question is up (startTagGone, vehicleScreenBox.ts, d18eca).
-    if (!this.hideStartTag && !this.startTagGone) this._drawScreenLabel(ctx, camera, this.startPoint, 'START', '#4CAF50', halfW, halfH);
+    if (!this.hideStartTag && !this.startTagGone) this._drawScreenLabel(ctx, camera, this.startPoint, 'START');
     else this._lastStartTagBox = null;
   }
 
-  _drawScreenLabel(ctx, camera, point, text, color, halfW, halfH) {
+  _drawScreenLabel(ctx, camera, point, text) {
     const z = camera.zoom || 1;
     const screen = camera.worldToScreen(point.x, point.y);
     const screenX = screen.x;
@@ -902,29 +917,33 @@ class RoadNetwork {
     }
 
     ctx.save();
-    const fs = Math.max(9, Math.round(12 * z));
-    ctx.font = `bold ${fs}px Arial, sans-serif`;
+    const surface = window.CanalRecallUi.hudSurface;
+    const shown = text === 'START' ? window.CanalI18n?.t?.('ride.startTag') || 'Start' : text;
+    ctx.font = `600 14px ${surface.fontUi}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
     const info = this.getNearestRoad(point.x, point.y);
     const w = info ? info.width : DEFAULT_ROAD_WIDTH;
     // Background pill
-    const tw = ctx.measureText(text).width;
-    const pw = tw + 16, ph = fs + 8;
+    const tw = ctx.measureText(shown).width;
+    const pw = tw + 22, ph = 30;
     // The presentation moves the START tag above the vehicle when they would overlap (vehicleScreenBox.ts).
     const defaultY = screenY - (w + 20) * z;
     const labelY = text === 'START' && typeof this.placeStartTag === 'function'
       ? this.placeStartTag(screenX, defaultY, { width: pw, height: ph })
       : defaultY;
     this._lastStartTagBox = text === 'START' ? { left: screenX - pw / 2, top: labelY - ph / 2, right: screenX + pw / 2, bottom: labelY + ph / 2 } : this._lastStartTagBox;
-    ctx.fillStyle = 'rgba(0,0,0,0.75)';
-    roundRect(ctx, screenX - pw / 2, labelY - ph / 2, pw, ph, 5);
+    // The same paper tag as game/mapMarker.ts.
+    ctx.shadowColor = surface.shadow;
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 2;
+    ctx.fillStyle = surface.cardSolid;
+    roundRect(ctx, screenX - pw / 2, labelY - ph / 2, pw, ph, 6);
     ctx.fill();
-
-    // Colored text
-    ctx.fillStyle = color;
-    ctx.fillText(text, screenX, labelY);
+    ctx.shadowColor = 'transparent';
+    ctx.fillStyle = surface.ink;
+    ctx.fillText(shown, screenX, labelY + 0.5);
     ctx.restore();
   }
 

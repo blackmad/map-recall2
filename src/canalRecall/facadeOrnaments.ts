@@ -27,7 +27,7 @@ import { computeWarehouseOpenings, WAREHOUSE_GLASS_HEX, WAREHOUSE_RECESS_M } fro
 
 // --- Palette ---------------------------------------------------------------------
 export const WHITE = '#efece4', CREAM = '#e4d9bf', STONE = '#cfc6b4', SANDSTONE = '#cdbb98', BLUESTONE = '#5b6066';
-const GLAZED_TILE = ['#3d5a4c', '#2f3f52', '#6b3f2e'], SCHOOL_FRAMES = [WHITE, WHITE, '#d9772e', '#e8e0c8'];
+const SCHOOL_FRAMES = [WHITE, WHITE, WHITE, '#e8e0c8'];
 const IRON = '#1f2124';
 const LUIKEN = ['#2c4f33', '#7a1f2b', '#1f2a2a', '#2c4f33'];
 const pickOf = <T>(list: readonly T[], r: number) => list[Math.floor(r * list.length) % list.length];
@@ -51,6 +51,34 @@ export const storeyZ = (c: ExtraContext, s: number) => c.base + c.layout.groundM
 
 export type Span = { x: number; hw: number; z0: number; z1: number };
 /** The window openings of one row across the wall: upper storey `s`, or the ground floor (s = -1). */
+/**
+ * Where a wall's iron balconies hang: upper storeys, and which windows of a storey. The rows a street photo shows
+ * (`readBalconies`, houseLine/readFronts.ts) take one stack per three window axes, on the middle one; else the dice's
+ * stack from the first floor up, or a grander front's whole first floor (`all`).
+ */
+export function ironBalconyPlaces(c: ExtraContext, r: number): { rows: number[]; all: boolean; on: (i: number, windows: number) => boolean } {
+  if (c.readBalconies?.length) return { rows: [...c.readBalconies], all: false, on: (i, windows) => windows < 3 ? i === 0 : i % 3 === 1 && i < windows - 1 };
+  const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick = per === 3 ? 1 : Math.floor(r * 7) % per;
+  return { rows: [0, 1, 2].filter(k => k < c.layout.storeys), all, on: i => all || i % per === pick };
+}
+const READ_BAY = { hw: 1.35, cant: 0.5, depth: 0.6, post: 0.09, rail: 0.08, perM: 9, glass: '#858d95' } as const;
+export interface ReadBay { x: number; hw: number; scale: number; z0: number; z1: number; rows: Array<{ z0: number; z1: number }> }
+/** Where the read bay windows stand: one per nine metres of front, over whole windows (projectionWindowFit.ts), or none. */
+export function readBays(c: ExtraContext): ReadBay[] {
+  if (!c.readBay || c.layout.storeys < 1 || c.f.len < 3.6) return [];
+  const spans = Array.from({ length: c.layout.storeys }, (_, k) => windowSpans(c, k)), n = Math.max(1, Math.round(c.f.len / READ_BAY.perM));
+  const out: ReadBay[] = [];
+  for (let i = 0; i < n; i++) {
+    // Beside read balconies the bay keeps to one side of its stretch, so both fit.
+    const at = c.f.len * (i + (c.readBalconies?.length ? 0.3 : 0.5)) / n;
+    const fit = fitProjectionFor(c.id, 'read-bay', at, READ_BAY.hw, spans.flat(), c.f.len);
+    if (!fit || out.some(b => Math.abs(b.x - fit.x) < 2 * READ_BAY.hw + 0.3)) continue;
+    const z0 = storeyZ(c, 0) + 0.1, z1 = Math.min(storeyZ(c, c.layout.storeys), c.top) - 0.45;
+    const rows = spans.map((row, k) => ({ z0: row[0]?.z0 ?? storeyZ(c, k) + 0.8, z1: Math.min(row[0]?.z1 ?? storeyZ(c, k + 1) - 0.5, z1 - 0.15) })).filter(r => r.z1 - r.z0 > 0.7);
+    if (z1 - z0 > 1.5 && rows.length) out.push({ x: fit.x, hw: READ_BAY.hw * fit.scale, scale: fit.scale, z0, z1, rows });
+  }
+  return out;
+}
 export function windowSpans(c: ExtraContext, s: number): Span[] {
   const all = gridSpans(c, s), cells = c.glassCells;
   return cells ? all.filter(w => { const z = (w.z0 + w.z1) / 2; return cells.some(([a0, a1, z0, z1]) => w.x > a0 && w.x < a1 && z > z0 && z < z1); }) : all;
@@ -1385,16 +1413,20 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     // slab on two corbels with a black iron railing of bars between two rails. A grander front
     // has one on every window of the first floor.
     if (c.layout.storeys < 1) return;
-    const per = openingsOf(c).upper.axes.length, all = r < 0.25, pick = per === 3 ? 1 : Math.floor(r * 7) % per;
-    const spans = (k: number) => windowSpans(c, k).filter((_, i) => all || i % per === pick);
-    const n = all ? 1 : Math.max(1, Math.min(3, c.layout.storeys, Math.floor(s.room() / Math.max(1, spans(0).length * 44))));
-    for (let k = 0; k < n; k++) for (const w of spans(k)) {
+    const { on, all, rows: placed } = ironBalconyPlaces(c, r);
+    const bays = readBays(c), clear = (w: Span) => bays.every(b => Math.abs(w.x - b.x) > b.hw + w.hw + 0.2);
+    const spans = (k: number) => { const free = windowSpans(c, k).filter(clear); return free.filter((_, i, all) => on(i, all.length)); };
+    const room = Math.floor(s.room() / Math.max(1, spans(0).length * 44));
+    const rows = placed.slice(0, all ? 1 : Math.max(1, room));
+    for (const k of rows) for (const w of spans(k)) {
       const a0 = w.x - w.hw - 0.12, a1 = w.x + w.hw + 0.12, z = w.z0 - 0.02;
       s.box(c.f, a0, a1, 0, 0.42, z - 0.1, z, STONE, true);
       for (const x of [a0 + 0.14, a1 - 0.14]) s.strip(c.f, x - 0.07, x + 0.07, 0.3, z - 0.32, z - 0.1, STONE);
-      s.strip(c.f, a0, a1, 0.4, z + 0.86, z + 0.92, IRON, 0.04);
-      s.strip(c.f, a0, a1, 0.4, z + 0.1, z + 0.14, IRON, 0.03);
-      for (let i = 0; i < 4; i++) { const x = a0 + 0.1 + ((a1 - a0 - 0.2) * i) / 3; s.strip(c.f, x - 0.02, x + 0.02, 0.4, z, z + 0.9, IRON, 0.03); }
+      // Read balconies are drawn bold: at 6 and 4 cm the ironwork faded out across a street (look/thinFade.ts).
+      const rail = c.readBalconies ? 0.09 : 0.06, bar = c.readBalconies ? 0.035 : 0.02;
+      s.strip(c.f, a0, a1, 0.4, z + 0.92 - rail, z + 0.92, IRON, 0.04);
+      s.strip(c.f, a0, a1, 0.4, z + 0.1, z + 0.08 + rail, IRON, 0.03);
+      for (let i = 0; i < 4; i++) { const x = a0 + 0.1 + ((a1 - a0 - 0.2) * i) / 3; s.strip(c.f, x - bar, x + bar, 0.4, z, z + 0.9, IRON, 0.03); }
     }
   } },
   // --- Windows ---------------------------------------------------------------------------------
@@ -1468,7 +1500,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     }
   } },
   { id: 'school-window-bars', styles: ['school'], p: 0.4, wide: true, build: (c, s, r) => {
-    // Small-paned windows: a transom and glazing bars in white or the School's orange.
+    // Small-paned windows: a transom and glazing bars in white or cream (900 photographed rows show no orange ones).
     const hex = pickOf(SCHOOL_FRAMES, r), n = storeysThatFit(c, s, 12, 4);
     for (let k = 0; k < n; k++) for (const w of windowSpans(c, k)) {
       const zt = w.z1 - (w.z1 - w.z0) * 0.3;
@@ -1559,6 +1591,32 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     for (const x of pierXs(c).slice(1, -1).slice(0, 8)) s.box(c.f, x - 0.11, x + 0.11, 0, 0.32, z0, c.top - 0.05, brick, true);
   } },
   // --- Projections --------------------------------------------------------------------------
+  { id: 'read-bay', styles: ['school', 'c19', 'canal'], p: 0, street: true, group: 'oriel', build: (c, s) => {
+    // The bay windows a street photo of the row shows (houseLine/readFronts.ts): canted, from the first floor to the
+    // eaves. Between the wars the bay is the wall's own brick with white window frames; before 1905 it is white timber.
+    const brick = (c.period ?? c.style) === 'school', B = READ_BAY;
+    for (const p of readBays(c)) {
+      const face = (a: [number, number], b: [number, number], u0: number, u1: number, out: number, z0: number, z1: number, hex: string) => {
+        const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l, no = dx / l, f = c.f;
+        const at = (u: number, z: number): [number, number, number] => { const x = a[0] + dx * u + nx * out, o = a[1] + dy * u + no * out; return [f.x0 + f.ux * x + f.nx * o, f.y0 + f.uy * x + f.ny * o, z]; };
+        s.quad(at(u0, z0), at(u1, z0), at(u1, z1), at(u0, z1), [f.ux * nx + f.nx * no, f.uy * nx + f.ny * no, 0], hex);
+      };
+      const cant = B.cant * p.scale, corners: Array<[number, number]> = [[p.x - p.hw, 0], [p.x - p.hw + cant, B.depth], [p.x + p.hw - cant, B.depth], [p.x + p.hw, 0]];
+      const sides = [0, 1, 2].map(i => [corners[i], corners[i + 1]] as const);
+      // The foot: a course round the canted plan, and its underside.
+      const at = ([x, o]: [number, number], z: number): [number, number, number] => [c.f.x0 + c.f.ux * x + c.f.nx * o, c.f.y0 + c.f.uy * x + c.f.ny * o, z];
+      for (const [a, b] of sides) face(a, b, 0, 1, 0.03, p.z0 - 0.14, p.z0, brick ? CREAM : WHITE);
+      s.quad(at(corners[0], p.z0 - 0.14), at(corners[3], p.z0 - 0.14), at(corners[2], p.z0 - 0.14), at(corners[1], p.z0 - 0.14), [0, 0, -1], brick ? CREAM : WHITE);
+      s.box(c.f, p.x - p.hw - 0.06, p.x + p.hw + 0.06, 0, B.depth + 0.08, p.z1, p.z1 + 0.14, WHITE, true);
+      for (const [a, b] of sides) face(a, b, 0, 1, 0, p.z0, p.z1, brick ? c.wallHex : WHITE);
+      for (const { z0, z1 } of p.rows) for (const [i, [a, b]] of sides.entries()) {
+        const edge = B.post / Math.hypot(b[0] - a[0], b[1] - a[1]);
+        face(a, b, 0.02, 0.98, 0.012, z0 - B.rail, z1 + B.rail, WHITE);
+        // The front light in two, its bar between; one light in each cheek.
+        for (const [u0, u1] of i === 1 ? [[edge, 0.5 - edge / 2], [0.5 + edge / 2, 1 - edge]] : [[edge, 1 - edge]]) face(a, b, u0, u1, 0.024, z0, z1, B.glass);
+      }
+    }
+  } },
   { id: 'oriel', styles: ['school', 'c19'], p: { school: 0.25, c19: 0.08 }, street: true, group: 'oriel', build: (c, s, r) => {
     // A rounded oriel over one or two storeys: three stepped boxes read as a curve, with glass
     // bands, a stone corbel under it and a cap.
@@ -1591,9 +1649,10 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.05)) s.strip(c.f, a0, a1, 0.08, top, top + 0.08, WHITE);
   } },
   { id: 'stone-plinth-band', styles: ['school'], p: 0.45, wide: true, group: 'plinth', build: (c, s, r) => {
-    // A band of natural stone or glazed tile along the foot, under a pale course.
+    // A band of natural stone or darker brick along the foot, under a pale course. Never glazed green or navy tile: the
+    // photo sheets of 1906-1944 rows (scripts/look/prewar-fronts.ts) show dark brick or stone.
     if (!c.groundLevel || c.shopfront) return;
-    const hex = r < 0.5 ? BLUESTONE : pickOf(GLAZED_TILE, r * 2);
+    const hex = r < 0.5 ? BLUESTONE : shadeHex(c.wallHex, 0.72);
     for (const [a0, a1] of aroundDoor(c, 0, c.f.len, 0.02)) { s.strip(c.f, a0, a1, 0.05, c.base, c.base + 0.85, hex); s.strip(c.f, a0, a1, 0.08, c.base + 0.85, c.base + 0.95, CREAM); }
   } },
   // --- Canal-house specials -----------------------------------------------------------------

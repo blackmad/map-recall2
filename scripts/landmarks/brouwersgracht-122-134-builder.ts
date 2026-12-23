@@ -1,9 +1,9 @@
 import type {BuildingTools} from './cultural-builders';
-import {disc, poly, ringSlab, slab} from './nearbar-kit';
+import {poly, slab} from './nearbar-kit';
 import {type Col, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, type Front, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, type Front, type P2, type Win} from './hand-block-kit';
 import {houseShells, isParty} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './brouwersgracht-122-134-footprints.json';
 
@@ -84,12 +84,12 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
   const U = norm2(25.13, 23.44);
   const N: P2 = [-U[1], U[0]];
   const L = 34.36;
-  const street = {a: A, n: N};
+  const street = {a: A, n: N}, on = (v: number): P2 => [A[0] + U[0] * v, A[1] + U[1] * v];
   const rings = raw0.nativeRings.map(r => cutStoops(r, A, N));
   const roofs = houseShells(feet, raw0.surfacePand, rings, street, {
     0: {depth: 10, eaves: 13.2, ridge: 14.8, rear: 11.3},
-    1: {depth: 10, eaves: 13.8, ridge: 15.7, rear: 8.5},
-    2: {depth: 10, eaves: 12.9, ridge: 15.3, rear: 7.5},
+    1: {depth: 10, eaves: 13.8, ridge: 15.6, rear: 8.5, across: true, steps: [gableSeat(on(23.4), on(29.1), 13.8)]},
+    2: {depth: 10, eaves: 12.9, ridge: 15.2, rear: 7.5, across: true, steps: [gableSeat(on(17.4), on(22.9), 12.9)]},
     3: {depth: 12, eaves: 13.9, ridge: 14.4, run: 1.2, rear: 12.6},
     4: {depth: 13, eaves: 14.3, ridge: 14.7, run: 2.5, rear: 7.4},
     5: {depth: 13, eaves: 14.3, ridge: 14.7, run: 2.5, rear: 11.3},
@@ -114,6 +114,7 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
     b: [A[0] + U[0] * L, A[1] + U[1] * L],
     n: N,
     ownEdge: true,
+    joinSplit: true,
     segs: [
       { // 130-134 (one front over three panden)
         s: [0, 11.3],
@@ -149,6 +150,7 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
           {s: 20.85, w: 2.5, y: [0.05, 2.9], o: {depth: 0.22, edge: 0.08, bar: 0.05, frame: C.frame, cols: 5, bars: [2.05], back: C.dark}, head: {spring: 2.5, segmental: true}},
           ...cells([18.9, 20.2, 21.5], 1.2, [[4.15, 5.4]], WHITE(2, 2)),
           ...cells([18.66, 21.84], 0.88, [[6.2, 8.0], [8.5, 10.3]], WHITE(2, 3)),
+          ...[g126 - 1.26, g126 + 1.26].map((s): Win => ({s, w: 0.52, y: [11.55, 12.25], o: {...WHITE(1, 1), edge: 0}, head: {spring: 11.9, oval: {frame: C.frame, ring: 0.09}}})),
           ...cells([g126], 1.35, [[6.0, 8.0], [8.3, 10.3], [10.85, 12.7]], {...WHITE(2, 3), bars: [0.55]}),
         ],
       },
@@ -209,18 +211,8 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
       slab(tools, F.f, 14.39, 13.45, 0.16, 0.16, 0.9, C.dark, 0);
       // ---- 126: pui cornice, window-band frame, gable shoulders, garlands up the neck, the segmental crown with its shell
       longBand(tools, F, 17.64, 22.66, 3.6, 3.95, 0.22, C.stone);
-      for (const s of [17.85, 22.45]) slab(tools, F.f, s, 12.9, 0.5, 0.15, 0.35, C.stone, -0.1);
-      // the neck (its own solids: the kit's claws meet the neck face to face), garlands hung against its sides standing proud
-      slab(tools, F.f, g126, 12.9, 2.5, 2.95, 0.4, C.b126, -0.4);
-      slab(tools, F.f, g126, 15.85, 2.9, 0.2, 0.7, C.stone, -0.4);
-      poly(tools, F.f, g126, 16.05, Array.from({length: 11}, (_, k) => { const x = 1.45 * (1 - 2 * k / 10); return [x, 0.7 * (1 - (x / 1.45) ** 2)] as [number, number]; }), 0.55, C.stone, -0.4);
-      for (const side of [-1, 1]) poly(tools, F.f, g126 + side * 1.25, 12.95,
-        ([[-0.08, 0], [0.42, 0], [0.32, 0.9], [0.22, 2.45], [-0.08, 2.45]] as [number, number][]).map(([x, y]) => [side * x, y] as [number, number]), 0.42, C.stone, -0.3);
-      slab(tools, F.f, g126, 16.05, 0.7, 0.45, 0.32, C.stone, 0);
-      for (const s of [g126 - 1.26, g126 + 1.26]) {
-        ringSlab(tools, F.f, s, 11.9, 0.24, 0.34, 0.08, C.frame, 0, 14);
-        disc(tools, F.f, s, 11.9, 0.24, 0.04, C.dark, 0);
-      }
+      scrollNeckGable(tools, F.f, {x0: 17.66, x1: 22.64, axis: g126, neckHalf: 1.27, shoulderY: 12.9, clawTopY: 15.8, corniceY: 15.85, corniceH: 0.24, corniceHalf: 1.52,
+        apexY: 16.95, crown: 'segment', thick: 0.45}, {flush: true, brick: C.b126, stone: C.stone, frame: C.frame, wings: 'garland', wingTop: 0.3});
       // ---- the 0.95 m gang front between 126 and 124 (no BAG pand; nothing else draws it): brick to 10 m under a small white
       // gable, a white-framed door and the six-pane light over it; 5 cm behind the row line so it never shares a plane with it
       slab(tools, F.f, 23.135, 0, 1.05, 10.0, 3.0, C.b124, -3.05);
@@ -233,13 +225,11 @@ export function buildBrouwersgracht122134(_w: number, _d: number, b: BuildingToo
       stoop(tools, F.f, {t0: 23.7, t1: 25.2, top: 1.4, depth: 1.3, flights: [{t: 25.2, dir: 1, n: 4}], stone: C.hard, rail: C.slate});
       for (const s of [23.9, 25.0]) slab(tools, F.f, s, 1.4, 0.22, 4.0, 0.1, C.stone, 0);
       slab(tools, F.f, 24.45, 5.3, 1.6, 0.4, 0.18, C.stone, 0);
-      neckGable(tools, F.f, {x0: 23.75, x1: 28.76, axis: 26.26, neckHalf: 1.1, shoulderY: 13.8, clawTopY: 15.0,
-        corniceY: 16.0, corniceH: 0.2, corniceHalf: 1.3, apexY: 17.15, crown: 'segment', thick: 0.4, footScroll: false},
-      {wall: C.stone, trim: C.stone, neck: C.b124});
-      slab(tools, F.f, 26.26, 16.25, 0.55, 0.55, 0.32, C.stone, 0);
-      slab(tools, F.f, 26.26, 14.25, 0.9, 0.95, 0.05, C.stone, 0);
-      slab(tools, F.f, 26.26, 14.35, 0.7, 0.75, 0.08, C.dark, 0);
-      slab(tools, F.f, 26.26, 15.45, 0.16, 0.16, 0.8, C.dark, 0);
+      // heights from the two leaf-off canal views (2017, 2021): the neck runs 0.5 m higher than the first pass had it
+      scrollNeckGable(tools, F.f, {x0: 23.68, x1: 28.84, axis: 26.26, neckHalf: 1.15, shoulderY: 13.8, clawTopY: 15.85, corniceY: 16.55, corniceH: 0.26, corniceHalf: 1.42,
+        apexY: 17.7, crown: 'segment', thick: 0.45}, {flush: true, brick: C.b124, stone: C.stone, frame: C.frame, scroll: 0.3, crest: {kind: 'palmette', h: 0.4},
+        lights: [{s: 26.26, w: 0.85, y: [13.95, 14.9], sill: C.stone}]});
+      drawHoistBeam(tools, F, 26.26, 15.75, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
       // ---- 122: door case and stoop, souterrain plinth ledge, shutters, consoles, carved frieze, cornice, raised middle, vase
       // landing before the door, the flight descending east to the souterrain doors, iron rails (recording_2025-06-16_03-46-32_02101)
       stoop(tools, F.f, {t0: 29.02, t1: 30.1, top: 1.3, depth: 1.3, flights: [{t: 30.1, dir: 1, n: 4}], stone: C.hard, rail: C.slate});

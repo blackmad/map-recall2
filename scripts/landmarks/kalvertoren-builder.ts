@@ -402,7 +402,7 @@ function kalverstraat() {
 /** A face of the plan as a cut-wall face, t from its first vertex (the viewer's left on the Kalverstraat). */
 const cutFace = (f: Face) => faceOf([f.P[0] + f.d[0] * f.len, f.P[1] + f.d[1] * f.len], f.P);
 /** The tenant's sign on a dark board or on the glass over the door. */
-const onDark = (y0: number, y1: number) => ({main: {y0, y1, outM: 0.09, mount: 'letters' as const, each: true as const, behindHex: '#1d1f22'}});
+const onDark = (y0: number, y1: number) => ({main: {y0, y1, outM: 0.09, mount: 'letters' as const, behindHex: '#1d1f22'}});
 
 /**
  * The street storey of the two brick blocks (2025-06-30 panoramas _01262, _01263, _01267): Fashion Deal's window with a black
@@ -478,7 +478,7 @@ function passage(w: W) {
   const ops = ([[0.35, m - 1.9], [m + 1.9, g.L - 0.35]] as const).map(([a, c]) => {
     const p = g.P(a, 0, 0), q = g.P(c, 0, 0);
     declareRetailBay({front: null, s: [a, c], a: [p[0], p[2]], b: [q[0], q[2]], n: [g.n[0], g.n[1]], y0: 0.12, y1: 3.4, depthM: 4, askedDepthM: 4, wallCol: 'concrete', paint: '#c8ccce', setbackM: deep,
-      signs: {main: {y0: 3.6, y1: 4.3, outM: 0.05, mount: 'letters', each: true, behindHex: '#ddd8cc'}}});
+      signs: {main: {y0: 3.6, y1: 4.3, outM: 0.05, mount: 'letters', behindHex: '#ddd8cc'}}});
     return {t0: a, t1: c, y0: 0.12, y1: 3.4, depth: 4, back: 'voidLining' as const, rev: 'voidLining' as const};
   });
   cutWall(acc, g, 0, 6.8, 'concrete', [...ops, {t0: m - 1.5, t1: m + 1.5, y0: 0.06, y1: 6.2, depth: 5, back: 'concrete', rev: 'concrete'}]);
@@ -509,7 +509,7 @@ function kalverNarrow() {
   houseFront(acc, f, {
     t0: 0, t1: S, top: 12.2, gable: {t: 2.6, y: 15.9}, wall: 'ochre', frame: 'white', sill: 'white', cap: 'white',
     surround: {top: 4.05, c: 'blue', piers: [[0.05, 0.4], [S - 0.4, S - 0.05]], cornice: 'blue'},
-    shops: [{t0: 0.45, t1: S - 0.45, y0: 0.12, y1: 3.4, depthM: 3, paint: '#23262a', signs: {main: {y0: 2.72, y1: 3.08, outM: 0.05, mount: 'letters', each: true, behindHex: '#2b3036'}}}],
+    shops: [{t0: 0.45, t1: S - 0.45, y0: 0.12, y1: 3.4, depthM: 3, paint: '#23262a', signs: {main: {y0: 2.72, y1: 3.08, outM: 0.05, mount: 'letters', behindHex: '#2b3036'}}}],
     windows: [
       ...[0.85, 2.25, 3.65].flatMap((t): HouseWindow[] => [
         {t, w: 1.0, y: [4.45, 6.75], transom: 0.7}, {t, w: 1.0, y: [7.75, 9.35], transom: 0.62}, {t, w: 1.0, y: [10.3, 11.45]}]),
@@ -518,7 +518,7 @@ function kalverNarrow() {
   const g = houseFront(acc, f, {
     t0: S, t1: N.len, top: 17.2, wall: 'brick', frame: 'green', sill: 'white', cap: 'white',
     surround: {top: 4.3, c: 'copper', piers: [[0.03, 0.55], [N.len - S - 0.55, N.len - S - 0.03]], plinth: 'copper', cornice: 'copper'},
-    shops: [{t0: 0.6, t1: N.len - S - 0.6, y0: 0.12, y1: 3.4, paint: '#23262a', signs: {main: {y0: 2.72, y1: 3.12, outM: 0.05, mount: 'letters', each: true, behindHex: '#2b3036'}}}],
+    shops: [{t0: 0.6, t1: N.len - S - 0.6, y0: 0.12, y1: 3.4, paint: '#23262a', signs: {main: {y0: 2.72, y1: 3.12, outM: 0.05, mount: 'letters', behindHex: '#2b3036'}}}],
     bands: {c: 'white', at: [5.0, 5.5, 6.0, 6.5, 8.3, 8.8, 9.3, 9.8, 11.9, 12.4, 12.9, 15.0, 15.5].map((y): [number, number] => [y, y + 0.16])},
     windows: [1.02, 2.82, 4.62].flatMap((t): HouseWindow[] => [
       {t, w: 1.2, y: [4.65, 6.95], transom: 0.7}, {t, w: 1.2, y: [7.9, 10.1], transom: 0.68}, {t, w: 1.1, y: [11.5, 13.2]}, {t, w: 0.9, y: [14.4, 15.8]}]),

@@ -3587,7 +3587,7 @@
       "bounds": {
         "min": [
           -19.2172908782959,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -13.932360649108887
         ],
         "max": [
@@ -9275,7 +9275,7 @@
       "bounds": {
         "min": [
           -19.893112182617188,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -17.881860733032227
         ],
         "max": [
@@ -9942,7 +9942,7 @@
       "bounds": {
         "min": [
           -17.276670455932617,
-          -5.2452087118126656e-8,
+          -5.2452087118126656e-08,
           -19.4085750579834
         ],
         "max": [
@@ -19715,7 +19715,7 @@
       "bounds": {
         "min": [
           -14.545639991760254,
-          9.536743306171047e-8,
+          9.536743306171047e-08,
           -16.488889694213867
         ],
         "max": [
@@ -19815,7 +19815,7 @@
       "bounds": {
         "min": [
           -19.340869903564453,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -29.3840274810791
         ],
         "max": [
@@ -20052,7 +20052,7 @@
       "bounds": {
         "min": [
           -22.37699317932129,
-          -1.9073486612342094e-7,
+          -1.9073486612342094e-07,
           -50.65300750732422
         ],
         "max": [
@@ -20269,7 +20269,7 @@
       "bounds": {
         "min": [
           -23.991369247436523,
-          -9.536743306171047e-8,
+          -9.536743306171047e-08,
           -15.057171821594238
         ],
         "max": [
@@ -20385,7 +20385,7 @@
       "bounds": {
         "min": [
           -14.917290687561035,
-          -3.814697322468419e-7,
+          -3.814697322468419e-07,
           -12.036028861999512
         ],
         "max": [
@@ -20492,7 +20492,7 @@
       "bounds": {
         "min": [
           -22.194652557373047,
-          -4.7683716530855236e-8,
+          -4.7683716530855236e-08,
           -8.861071586608887
         ],
         "max": [
@@ -83206,12 +83206,12 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012105724",
       "name": "Hoofdweg 458-576 / Elckerlijcstraat / Erasmusgracht, Bos en Lommer: 2008 courtyard block in dark red-brown brick with narrow French windows on dark vertical strips, staggered projecting glass-box loggias on alternate storeys, a crown frieze of white fins and a ground storey of shops on the Hoofdweg (kit batch 2005+, lane kit-batch-2005-20261121)",
-      "hash": "be1c99bcb7a22afa9017d6814b8570548c87d24310ca1b0257bc89f90bde5c0b",
-      "sha256": "be1c99bcb7a22afa9017d6814b8570548c87d24310ca1b0257bc89f90bde5c0b",
-      "meshHash": "233fd3b0132974b1",
-      "bytes": 1485292,
-      "triangles": 29633,
-      "materials": 15,
+      "hash": "e4cce12078898c74725221f91482eda4903016589108e1c3b6959362a27e8d78",
+      "sha256": "e4cce12078898c74725221f91482eda4903016589108e1c3b6959362a27e8d78",
+      "meshHash": "96f961b2ede3a1bf",
+      "bytes": 1561636,
+      "triangles": 30919,
+      "materials": 20,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -83305,7 +83305,7 @@
           "brick-bay-grid 5st 46b",
           "brick-bay-grid 7st 5b",
           "brick-bay-grid 1st 7b",
-          "brick-bay-grid 5st 4b"
+          "brick-bay-grid 5st 14b"
         ]
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
@@ -83314,14 +83314,16 @@
         "walls[1] not confirmed by the photo (FAIL (glazing storey band off by 0.19; storey 1: widest opening 17.1 m vs photo 8.1 m (a ribbon against windows); storey 3: widest opening 15.2 m vs photo 14.6 m (a ribbon against windows))); inferred: blind2 new preferred 2/2, Elckerlijcstraat E front read by hand from w02-72 2021-03-26 - 46 axes over a brick residential ground with glass boxes on storeys 1 and 3 and the fin crown on storey 4 - the judge reads the boxes as ribbons and cannot weigh the fins",
         "walls[2] not confirmed by the photo (FAIL (glazing storey band off by 0.39 mean 0.57 vs photo 0.36)); inferred: blind2 new preferred 2/2, Erasmusgracht S end of the W wing read by hand from w04-162 2020-05-11 - a brick frame round a pale-panelled glazed grid of four axes with fins top left and a ground ribbon window - crop is 33 degrees oblique so the judge's columns and glazing bands are unreliable",
         "walls[3] not confirmed by the photo (FAIL (wall hue -21 deg; glazing  mean 0.13 vs photo 0.01)); inferred: blind2 new preferred 2/2, low link on Erasmusgracht read by hand from w04-162 2020-05-11 - brick storey with a ribbon window - the car-park opening and the oblique crop leave the judge nothing to match",
-        "walls[4] not confirmed by the photo (FAIL (wall family paint vs photo brick; glazing storey band off by 0.42 mean 0.62 vs photo 0.33; window shape square vs photo tall; columns 4 vs photo 9)); inferred: blind2 new preferred 2/2, S end of the E wing read by hand from w05-162L 2019-12-10 - pale-panelled glazed grid of four axes with the brick return beside it - the judge classes the pale panels as a painted wall and counts each two-part window twice"
+        "walls[4] (S end of the E wing) read by eye from panorama 2025_10_02_06_52_49_00106, not judged by the likeness gate.",
+        "Facade systems are rule-fitted to the 3DBAG eaves and the counted storeys/bays, not rectified from the photographs.",
+        "Group 2: panel 0 surface 1 (Erasmusgracht S end of the W wing, 11.5 m) from w04-162 2020-05-11: brick frame round a pale-panelled glazed grid of four axes, fins at the top left, a ribbon window at the ground. Group 3: surface 25 (the 4.4 m link) from w04-162: brick with a ribbon window and the car-park entrance. Group 4: panel 28 (S end of the E wing, 11.7 m), reworked 2026-12-22 for feedback 6fac7be6 from panorama 2025_10_02_06_52_49_00106 (headings 330 and 20): grey-green panels with storey-high windows behind low glass, one narrow and two wide axes over the west 8.35 m, then a blank brick end of 3.3 m. The photo's three dark rails per window are not drawn. The N end (panel 30) has no crop and the courtyard (pale panel fronts seen obliquely in w04-162) takes otherWalls window-grid."
       ],
       "reviewState": "large-recipe-likeness-inferred",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012105724",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-11-21T22:30:36.378Z"
+      "updatedAt": "2026-12-22T16:50:58.013Z"
     },
     {
       "id": "ordinary-0363100012111255",

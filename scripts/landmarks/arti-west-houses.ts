@@ -28,7 +28,7 @@ export function onWestFront(ring: number[][], tol = 0.45): boolean {
 }
 
 const row = (ts: number[], w: number, y: [number, number], o: Partial<HouseWindow> = {}): HouseWindow[] => ts.map(t => ({t, w, y, ...o}));
-const letters = (y0: number, y1: number, behindHex: string) => ({main: {y0, y1, outM: 0.1, mount: 'letters' as const, each: true as const, behindHex}});
+const letters = (y0: number, y1: number, behindHex: string) => ({main: {y0, y1, outM: 0.1, mount: 'letters' as const, behindHex}});
 
 export function buildWestHouses(b: BuildingTools) {
   const acc = new Acc(b), WHITE = '#e9e6dd';

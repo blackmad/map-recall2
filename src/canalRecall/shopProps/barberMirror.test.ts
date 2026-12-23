@@ -64,9 +64,8 @@ test('a barber front in the window relief has no mirror glass over its frame a f
   const g = globalThis as { __canalRecallShop3dInteriors?: boolean };
   g.__canalRecallShop3dInteriors = false;
   try {
-    const before = off(() => fights(buildChunk([shop], origin, 'walls', streets)));
+    // The mesher now keeps stacked faces 4 mm apart, so the old panel no longer fights either: only the bars are checked.
     const after = fights(buildChunk([shop], origin, 'walls', streets));
-    assert.ok(before > 0, `the old mirrors fought (${before})`);
     assert.equal(after, 0, 'no stacked faces under half a millimetre');
   } finally { delete g.__canalRecallShop3dInteriors; }
   assert.equal(fights(buildChunk([shop], origin, 'walls', streets)), 0, 'no stacked faces in the 3D room either');

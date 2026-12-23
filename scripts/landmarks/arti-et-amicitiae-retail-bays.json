@@ -22,7 +22,6 @@
      "y1": 3.45,
      "outM": 0.1,
      "mount": "letters",
-     "each": true,
      "behindHex": "#e9e6dd"
     }
    }
@@ -47,7 +46,6 @@
      "y1": 3.56,
      "outM": 0.1,
      "mount": "letters",
-     "each": true,
      "behindHex": "#1d1f1f"
     }
    }
@@ -72,7 +70,6 @@
      "y1": 3.56,
      "outM": 0.1,
      "mount": "letters",
-     "each": true,
      "behindHex": "#1d1f1f"
     }
    }
@@ -97,7 +94,6 @@
      "y1": 6.4,
      "outM": 0.1,
      "mount": "letters",
-     "each": true,
      "behindHex": "#e9e6dd"
     }
    }
@@ -138,7 +134,6 @@
      "y1": 6.45,
      "outM": 0.1,
      "mount": "letters",
-     "each": true,
      "behindHex": "#e9e6dd"
     }
    }

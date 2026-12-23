@@ -1,0 +1,22 @@
+{
+  "licence": "CC0 1.0",
+  "library": "https://polyhaven.com/textures",
+  "script": "scripts/look/build-scanned-surfaces.ts",
+  "surfaces": {
+    "klinker": {
+      "source": "https://polyhaven.com/a/herringbone_pavement",
+      "file": "klinker.webp",
+      "metres": 2
+    },
+    "klinkerRun": {
+      "source": "https://polyhaven.com/a/brick_pavement_04",
+      "file": "klinker-run.webp",
+      "metres": 2
+    },
+    "brick": {
+      "source": "https://polyhaven.com/a/red_brick_03",
+      "file": "brick.webp",
+      "metres": 1
+    }
+  }
+}

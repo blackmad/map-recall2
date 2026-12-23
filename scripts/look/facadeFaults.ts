@@ -5,21 +5,25 @@ export interface Trim { frame: { x0: number; y0: number; ux: number; uy: number;
 /** The plain cell covers 5 m of wall by 3 m of height (threeBuildingMesh.ts, `plainWallUv`). */
 const CELL_W = 5, CELL_H = 3, SKEW = 2;
 
+/** A piece that starts this high stands on a roof (a lantern, a stair head): nobody rides past it. */
+const ROOF_M = 10;
+
 const steep = (t: WallTri) => {
   const [a, b, c] = t.p, u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
   const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(...n);
   return { n: n.map(x => x / (l || 1)), area: l / 2 };
 };
-/** The dark backing under a shopfront: no brick to see on it. It is written as [28, 26, 24] and the city look lifts it to
- *  [43, 39, 36]; a home's stair door cuts it into pieces narrow enough to pass for a pier. */
-const dark = (t: WallTri) => Math.max(...t.tint) < 48;
+/** The dark backing under a shopfront: no brick to see on it. It is written as [28, 26, 24] and the city's look lifts it
+ *  ([43, 39, 36] until 22 December 2026, [58, 55, 52] since the brighter light): a dark near-grey. A home's stair door cuts
+ *  it into pieces narrow enough to pass for a pier. */
+const dark = (t: WallTri) => Math.max(...t.tint) < 64 && Math.max(...t.tint) - Math.min(...t.tint) <= 8;
 const span = (xs: number[]) => Math.max(...xs) - Math.min(...xs);
 const widthOf = (t: WallTri) => Math.hypot(span(t.p.map(p => p[0])), span(t.p.map(p => p[1])));
 
 /** Roof parts (chimneys, gable edges) squeeze their brick too, but nobody rides past them: only the lowest 5 m counts. */
 export function smearedWall(t: WallTri, base: number): boolean {
   const { n, area } = steep(t), w = widthOf(t), h = span(t.p.map(p => p[2])), du = span(t.uv.map(q => q[0])), dv = span(t.uv.map(q => q[1]));
-  if (t.kind !== 'plain' || dark(t) || Math.min(...t.p.map(p => p[2])) > base + 5 || Math.abs(n[2]) > 0.2 || area < 0.05 || w < 0.05 || h < 0.3 || du < 1e-4 || dv < 1e-4) return false;
+  if (t.kind !== 'plain' || dark(t) || base > ROOF_M || Math.min(...t.p.map(p => p[2])) > base + 5 || Math.abs(n[2]) > 0.2 || area < 0.05 || w < 0.05 || h < 0.3 || du < 1e-4 || dv < 1e-4) return false;
   const skew = (w / (du * CELL_W)) / (h / (dv * CELL_H));
   return skew > SKEW || skew < 1 / SKEW;
 }
