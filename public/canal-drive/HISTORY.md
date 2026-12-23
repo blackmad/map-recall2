@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Beethovenstraat: the long rows on the west side and the hotel of 2013 (2026-12-23)
+
+Count 19,218 → 19,224. Seven models in `beethovenstraat-west-builder.ts`, across the street from the 1956 slabs and from the same kit: white balconies beside glass stairs, green and black half-round balconies in
+white frames, cream fronts with rows of holes, white concrete frames round a glass stair, the row over a yellow passage at the Stadionkade, and the hotel of white boxes with glass at four depths.
+
+- **Low decks** of garages or shops along the garden are separate low blocks that reach a little into the flats, so no two walls lie in one plane.
+- **Garden sides stand back** behind the outline: photo positions there were rescaled about the camera and checked against AHN roof heights.
+- **Guessed:** the garden side of the white-framed row past its first ten metres, and the west ends. **Not live:** shops are plain glass.
+
 ## Beethovenstraat: the open rows of 1956 and the tower of 1961, east side (2026-12-23)
 
 Count 19,208 → 19,218 (the twelve garages of the curved row are drawn too, but do not count as buildings). Seven models in `beethovenstraat-1956-builder.ts`: the row over a passage, balconies over red garage doors,

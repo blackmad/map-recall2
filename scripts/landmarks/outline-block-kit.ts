@@ -16,7 +16,7 @@ export type Range = [number, number];
  * floors, `C` glass corner over the upper floors, `D` entrance in the door colour, `V` second door colour, `G` grey store door, `K` dark
  * recess or passage, `X` shop glass (`Xd` in the door colour), `L` sunken balcony (`Lp` with closed panels, `L-` without its own slab and rail), `T` open terrace window, `W` closed panel, `P` wide window with a panel under it, `h` high strip light, `s` small square, `M` stair window half a floor up. `E` white glazed bay
  * before the wall, one box over its floors. Balconies in front of the wall: `B`
- * square with closed panels, `R` round corners, `Q` cut corners (`<` or `>` cuts one side), `I` bar rail; with `-` it hangs
+ * square with closed panels, `R` round corners, `Q` cut corners (`<` or `>` cuts one side), `I` bar rail, `O` round corners and bar rail; with `-` it hangs
  * inside a notch 2.6 m deep.
  */
 export type Item = [number, number, string, string];
@@ -95,8 +95,8 @@ export function outlineBlock(b: BuildingTools, o: Block, look: Look) {
         else if (K === 'W') later.push(() => slab(b, F.f, (t0 + t1) / 2, y0, t1 - t0, y1 - y0, 0.06, rail, -0.01));
         else if (K === 'L') { const y = r ? fl + 0.1 : y0; put(y, y1 + 0.15, {frame: 'bronze', cols: Math.max(2, Math.round((t1 - t0) / 1.6)), depth: 1.1, sill: false}); if (r && kind !== 'L-') later.push(() => { slab(b, F.f, (t0 + t1) / 2, fl - 0.16, t1 - t0 + 0.1, 0.24, 0.5, 'stone', 0.004); balcony(b, F, t0, t1 - t0, 0.42, fl + 0.09, {slab: 'stone', slabT: 0.05, railH: 0.95, ...(kind === 'Lp' ? {parapet: rail} : {rail: 'greyBrick'})}); }); }
         else { // balconies in front of the wall
-          const cut = K === 'Q' ? {steps: 1, rLeft: kind.includes('>') ? 0 : 1.0, rRight: kind.includes('<') ? 0 : 1.0} : K === 'R' ? {steps: 4, rLeft: 0.9, rRight: 0.9} : {}, back = kind.includes('-');
-          later.push(() => balcony(b, F, t0, t1 - t0, back ? 2.9 : deep, fl, {slab: 'stone', slabT: 0.26, railH: 1.0, ...cut, ...(back ? {o0: -2.55} : {}), ...(K === 'I' ? {rail: 'greyBrick'} : {parapet: rail})}));
+          const cut = K === 'Q' ? {steps: 1, rLeft: kind.includes('>') ? 0 : 1.0, rRight: kind.includes('<') ? 0 : 1.0} : K === 'R' || K === 'O' ? {steps: 4, rLeft: 0.9, rRight: 0.9} : {}, back = kind.includes('-');
+          later.push(() => balcony(b, F, t0, t1 - t0, back ? 2.9 : deep, fl, {slab: 'stone', slabT: 0.26, railH: 1.0, ...cut, ...(back ? {o0: -2.55} : {}), ...(K === 'I' || K === 'O' ? {rail: 'greyBrick'} : {parapet: rail})}));
           if (r === 1) bands.push([t0, t1]);
         }
       }

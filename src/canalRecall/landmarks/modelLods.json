@@ -13754,5 +13754,96 @@
    "triangles": 300,
    "cap": 300
   }
+ },
+ "beethovenstraat-west-trappen": {
+  "sourceHash": "762a8edec8d80f46",
+  "buildVersion": 2,
+  "bytes": 46728,
+  "triangles": 2422,
+  "lod2": {
+   "sourceHash": "762a8edec8d80f46",
+   "buildVersion": 6,
+   "bytes": 12696,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "beethovenstraat-west-groen": {
+  "sourceHash": "f395e09cad944b00",
+  "buildVersion": 2,
+  "bytes": 57108,
+  "triangles": 3342,
+  "lod2": {
+   "sourceHash": "f395e09cad944b00",
+   "buildVersion": 6,
+   "bytes": 12652,
+   "triangles": 498,
+   "cap": 500
+  }
+ },
+ "beethovenstraat-west-geperforeerd": {
+  "sourceHash": "c26a91d1c9ab8923",
+  "buildVersion": 2,
+  "bytes": 53496,
+  "triangles": 3027,
+  "lod2": {
+   "sourceHash": "c26a91d1c9ab8923",
+   "buildVersion": 6,
+   "bytes": 12948,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "beethovenstraat-west-rond": {
+  "sourceHash": "6418485dde1a26c9",
+  "buildVersion": 2,
+  "bytes": 59052,
+  "triangles": 3502,
+  "lod2": {
+   "sourceHash": "6418485dde1a26c9",
+   "buildVersion": 6,
+   "bytes": 12436,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "beethovenstraat-west-wit": {
+  "sourceHash": "6677db370ac9158b",
+  "buildVersion": 2,
+  "bytes": 49928,
+  "triangles": 2665,
+  "lod2": {
+   "sourceHash": "6677db370ac9158b",
+   "buildVersion": 6,
+   "bytes": 9972,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "beethovenstraat-hotel": {
+  "sourceHash": "d2d8e77fa167acca",
+  "buildVersion": 2,
+  "bytes": 47744,
+  "triangles": 2791,
+  "lod2": {
+   "sourceHash": "d2d8e77fa167acca",
+   "buildVersion": 6,
+   "bytes": 12444,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "beethovenstraat-west-stadionkade": {
+  "sourceHash": "5361f320d1d86fcd",
+  "buildVersion": 2,
+  "bytes": 63340,
+  "triangles": 4060,
+  "lod2": {
+   "sourceHash": "5361f320d1d86fcd",
+   "buildVersion": 6,
+   "bytes": 13724,
+   "triangles": 600,
+   "cap": 600
+  }
  }
 }

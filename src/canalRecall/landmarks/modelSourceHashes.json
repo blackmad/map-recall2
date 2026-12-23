@@ -1,5 +1,5 @@
 {
-  "toolchain": "c96225a0209cafc21aca9b2b66ac7cafd78a5100ca354b8bdfeddef10f41e9c5",
+  "toolchain": "77d01ad684a90ceccdc5f5c0b94ef8a010c31eff0ed95962ccd629644ff91d5c",
   "models": {
     "abn-amro-hoofdkantoor": "7c4d295be5942aea3f67bb7e27173678ee012e79581cd7a1435885812e58482d",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -69,6 +69,13 @@
     "beethovenstraat-1956-trappen": "36cb4ad51f321d8cc4cfb9dd6d0f8393c77185b1c9ef523059fd530e8a6fe8a9",
     "beethovenstraat-1961-boog": "a627238f7cf0f3f218a567c949304467852c037bc1ca71de0bbaeff70bae1540",
     "beethovenstraat-1961-toren": "32f649ab143381f1fec8f4bab0b0f96079893400e720fb755565f6ca8037ae56",
+    "beethovenstraat-hotel": "33b4d9a98a71c7ad7fc1b1f50a7c22136c7009756e864c84ddddf5abd7386441",
+    "beethovenstraat-west-geperforeerd": "e7cfcabb00d46c01cbc41afb4446d8d494dde8b4c94b68350c4eb176520b6902",
+    "beethovenstraat-west-groen": "e942cfdfee5c9482aab61dba3f52bf76417234d454110be3b8fe92d62c12b0cb",
+    "beethovenstraat-west-rond": "35a7293be8f70fa6bb45552e08595ab9f3f28099ac2d9d127792038eef26b7fb",
+    "beethovenstraat-west-stadionkade": "58f2ef6bdec26444332ac754c25e23747273d36bf22227f09649544ac5c85dda",
+    "beethovenstraat-west-trappen": "b8fa593f9157abd18bcec3c13f1d3ed147f44f14dd8f565439f9e475855ef5d5",
+    "beethovenstraat-west-wit": "7cd770ab9fa107ba812049fbfe8564ca5f4c6aaf6bb79dea84e1c1dff85d4c87",
     "begijnhof": "2c161d7096b02e5a55d688a5d151b5aea2cffc65b3e27c89db82ae307205a94d",
     "begijnhofkapel": "6558e9110d11cb9aa296e4efe9c0979fb1bd743ccbccb3b8ba16df70848520a7",
     "belastingdienst-amsterdam": "8753a094c607f0242eb68adf9661f328c87696f0c7cdbca6419d2f0f8de8d5aa",

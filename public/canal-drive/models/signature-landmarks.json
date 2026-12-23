@@ -383249,6 +383249,1592 @@
         "triangles": 300,
         "cap": 300
       }
+    },
+    "beethovenstraat-west-trappen": {
+      "id": "beethovenstraat-west-trappen",
+      "name": "Beethovenstraat: white balconies beside two glass stairs",
+      "modelUrl": "./models/beethovenstraat-west-trappen.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012132645"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87584597,
+          52.3437511
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17.5,
+        "widthMetres": 45
+      },
+      "surveyed": {
+        "anchor": [
+          4.87584597,
+          52.3437511
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012132645 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1956,
+      "materialOverrides": {
+        "brick": "#85766a",
+        "stone": "#e9e5da",
+        "bronze": "#3a3f45",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#7a4536",
+        "greyBrick": "#9aa3a5",
+        "concrete": "#d9d3c4",
+        "sandstone": "#8a5a38",
+        "pink": "#74383a",
+        "blue": "#8494a6"
+      },
+      "attribution": {
+        "title": "Beethovenstraat: white balconies beside two glass stairs",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8762243,
+              52.3438198
+            ],
+            [
+              4.8760117,
+              52.3438115
+            ],
+            [
+              4.875785,
+              52.3438028
+            ],
+            [
+              4.8756895,
+              52.3437991
+            ],
+            [
+              4.875687,
+              52.343799
+            ],
+            [
+              4.8755731,
+              52.3437945
+            ],
+            [
+              4.8755758,
+              52.3437677
+            ],
+            [
+              4.8755809,
+              52.3437139
+            ],
+            [
+              4.8755834,
+              52.3436867
+            ],
+            [
+              4.8755859,
+              52.3436602
+            ],
+            [
+              4.8762343,
+              52.3436849
+            ],
+            [
+              4.8762317,
+              52.3437121
+            ],
+            [
+              4.876235,
+              52.3437122
+            ],
+            [
+              4.8762243,
+              52.3438198
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -18.623271942138672,
+          -0.46000000834465027,
+          -8.664690971374512
+        ],
+        "max": [
+          27.690711975097656,
+          14.960000038146973,
+          10.093846321105957
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87584597,
+          52.3437511
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 46.31398391723633,
+        "heightMetres": 15.420000046491623,
+        "depthMetres": 18.75853729248047,
+        "depthCoverage": 0.41685638427734373
+      },
+      "triangles": 7240,
+      "bytes": 107036,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "762a8edec8d80f46",
+        "buildVersion": 2,
+        "bytes": 46728,
+        "triangles": 2422
+      },
+      "lod2": {
+        "sourceHash": "762a8edec8d80f46",
+        "buildVersion": 6,
+        "bytes": 12696,
+        "triangles": 450,
+        "cap": 450
+      }
+    },
+    "beethovenstraat-west-groen": {
+      "id": "beethovenstraat-west-groen",
+      "name": "Beethovenstraat: green half-round balconies in white frames",
+      "modelUrl": "./models/beethovenstraat-west-groen.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012120734"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87592659,
+          52.34339635
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 18.9,
+        "widthMetres": 59
+      },
+      "surveyed": {
+        "anchor": [
+          4.87592659,
+          52.34339635
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012120734 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1956,
+      "materialOverrides": {
+        "brick": "#85766a",
+        "stone": "#e9e5da",
+        "bronze": "#3a3f45",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#7a4536",
+        "greyBrick": "#c4c6c0",
+        "concrete": "#d9d3c4",
+        "sandstone": "#8a5a38",
+        "pink": "#74383a",
+        "blue": "#8494a6",
+        "green": "#5d8468",
+        "ochre": "#c9a640"
+      },
+      "attribution": {
+        "title": "Beethovenstraat: green half-round balconies in white frames",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8762481,
+              52.3433422
+            ],
+            [
+              4.8763063,
+              52.3433437
+            ],
+            [
+              4.8762925,
+              52.3434734
+            ],
+            [
+              4.8761549,
+              52.3434681
+            ],
+            [
+              4.876156,
+              52.3434574
+            ],
+            [
+              4.8761501,
+              52.3434571
+            ],
+            [
+              4.8760889,
+              52.3434548
+            ],
+            [
+              4.8759574,
+              52.3434498
+            ],
+            [
+              4.8758962,
+              52.3434474
+            ],
+            [
+              4.8756387,
+              52.3434376
+            ],
+            [
+              4.8755775,
+              52.3434352
+            ],
+            [
+              4.875521,
+              52.3434331
+            ],
+            [
+              4.8754485,
+              52.3434303
+            ],
+            [
+              4.8754572,
+              52.3433474
+            ],
+            [
+              4.8754398,
+              52.3433467
+            ],
+            [
+              4.8754445,
+              52.3432996
+            ],
+            [
+              4.8761274,
+              52.3433256
+            ],
+            [
+              4.8761279,
+              52.3433212
+            ],
+            [
+              4.8762497,
+              52.343326
+            ],
+            [
+              4.8762492,
+              52.3433304
+            ],
+            [
+              4.8762481,
+              52.3433422
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -32.925926208496094,
+          -0.46000000834465027,
+          -9.517998695373535
+        ],
+        "max": [
+          25.894922256469727,
+          14.84000015258789,
+          10.624893188476562
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87592659,
+          52.34339635
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 58.82084846496582,
+        "heightMetres": 15.300000160932541,
+        "depthMetres": 20.142891883850098,
+        "depthCoverage": 0.34140494718389996
+      },
+      "triangles": 9620,
+      "bytes": 135400,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f395e09cad944b00",
+        "buildVersion": 2,
+        "bytes": 57108,
+        "triangles": 3342
+      },
+      "lod2": {
+        "sourceHash": "f395e09cad944b00",
+        "buildVersion": 6,
+        "bytes": 12652,
+        "triangles": 498,
+        "cap": 500
+      }
+    },
+    "beethovenstraat-west-geperforeerd": {
+      "id": "beethovenstraat-west-geperforeerd",
+      "name": "Beethovenstraat: cream balcony fronts with rows of holes",
+      "modelUrl": "./models/beethovenstraat-west-geperforeerd.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012092162"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87585353,
+          52.34302174
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17.5,
+        "widthMetres": 56.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.87585353,
+          52.34302174
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012092162 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1955,
+      "materialOverrides": {
+        "brick": "#85766a",
+        "stone": "#e9e5da",
+        "bronze": "#3a3f45",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#7a4536",
+        "greyBrick": "#9aa3a5",
+        "concrete": "#d8ceb4",
+        "sandstone": "#8a5a38",
+        "pink": "#74383a",
+        "blue": "#8494a6"
+      },
+      "attribution": {
+        "title": "Beethovenstraat: cream balcony fronts with rows of holes",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8762966,
+              52.3431025
+            ],
+            [
+              4.8761654,
+              52.3430975
+            ],
+            [
+              4.8761351,
+              52.3430964
+            ],
+            [
+              4.8759935,
+              52.343091
+            ],
+            [
+              4.8759534,
+              52.3430894
+            ],
+            [
+              4.8756684,
+              52.3430786
+            ],
+            [
+              4.8756282,
+              52.343077
+            ],
+            [
+              4.8754832,
+              52.3430715
+            ],
+            [
+              4.8754929,
+              52.3429729
+            ],
+            [
+              4.8754945,
+              52.342973
+            ],
+            [
+              4.8754976,
+              52.3429421
+            ],
+            [
+              4.8755542,
+              52.3429443
+            ],
+            [
+              4.8755541,
+              52.3429453
+            ],
+            [
+              4.8755966,
+              52.3429639
+            ],
+            [
+              4.8761429,
+              52.342984
+            ],
+            [
+              4.8761481,
+              52.3429842
+            ],
+            [
+              4.876251,
+              52.3429879
+            ],
+            [
+              4.8763079,
+              52.34299
+            ],
+            [
+              4.8762966,
+              52.3431025
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -25.25546646118164,
+          -0.46000000834465027,
+          -9.989751815795898
+        ],
+        "max": [
+          32.09362030029297,
+          14.809999465942383,
+          8.369999885559082
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87585353,
+          52.34302174
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 57.34908676147461,
+        "heightMetres": 15.269999474287033,
+        "depthMetres": 18.35975170135498,
+        "depthCoverage": 0.3272683012719248
+      },
+      "triangles": 9587,
+      "bytes": 137100,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "c26a91d1c9ab8923",
+        "buildVersion": 2,
+        "bytes": 53496,
+        "triangles": 3027
+      },
+      "lod2": {
+        "sourceHash": "c26a91d1c9ab8923",
+        "buildVersion": 6,
+        "bytes": 12948,
+        "triangles": 500,
+        "cap": 500
+      }
+    },
+    "beethovenstraat-west-rond": {
+      "id": "beethovenstraat-west-rond",
+      "name": "Beethovenstraat: round balconies with black rails in white frames",
+      "modelUrl": "./models/beethovenstraat-west-rond.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012102017"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87595157,
+          52.34261599
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 20.1,
+        "widthMetres": 56
+      },
+      "surveyed": {
+        "anchor": [
+          4.87595157,
+          52.34261599
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012102017 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1956,
+      "materialOverrides": {
+        "brick": "#85766a",
+        "stone": "#e9e5da",
+        "bronze": "#3a3f45",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#7a4536",
+        "greyBrick": "#4a4f52",
+        "concrete": "#d9d3c4",
+        "sandstone": "#8a5a38",
+        "pink": "#74383a",
+        "blue": "#8494a6",
+        "green": "#5d8468",
+        "ochre": "#c9a640"
+      },
+      "attribution": {
+        "title": "Beethovenstraat: round balconies with black rails in white frames",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.876333,
+              52.3427441
+            ],
+            [
+              4.8755916,
+              52.3427157
+            ],
+            [
+              4.8755215,
+              52.342713
+            ],
+            [
+              4.8755324,
+              52.34261
+            ],
+            [
+              4.8755243,
+              52.3426095
+            ],
+            [
+              4.8755246,
+              52.3426068
+            ],
+            [
+              4.8755295,
+              52.3425626
+            ],
+            [
+              4.8755298,
+              52.34256
+            ],
+            [
+              4.8761064,
+              52.3425822
+            ],
+            [
+              4.8761671,
+              52.3425846
+            ],
+            [
+              4.8761679,
+              52.3425763
+            ],
+            [
+              4.8762044,
+              52.3425777
+            ],
+            [
+              4.8762041,
+              52.3425806
+            ],
+            [
+              4.8762447,
+              52.3425821
+            ],
+            [
+              4.8763282,
+              52.342585
+            ],
+            [
+              4.8763229,
+              52.3426403
+            ],
+            [
+              4.8763441,
+              52.3426411
+            ],
+            [
+              4.876333,
+              52.3427441
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -29.287410736083984,
+          -0.46000000834465027,
+          -15.276991844177246
+        ],
+        "max": [
+          27.97583770751953,
+          14.25,
+          6.126903057098389
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87595157,
+          52.34261599
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 57.263248443603516,
+        "heightMetres": 14.71000000834465,
+        "depthMetres": 21.403894901275635,
+        "depthCoverage": 0.3822124089513506
+      },
+      "triangles": 11702,
+      "bytes": 159308,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "6418485dde1a26c9",
+        "buildVersion": 2,
+        "bytes": 59052,
+        "triangles": 3502
+      },
+      "lod2": {
+        "sourceHash": "6418485dde1a26c9",
+        "buildVersion": 6,
+        "bytes": 12436,
+        "triangles": 500,
+        "cap": 500
+      }
+    },
+    "beethovenstraat-west-wit": {
+      "id": "beethovenstraat-west-wit",
+      "name": "Beethovenstraat: white concrete frames round glass stairs",
+      "modelUrl": "./models/beethovenstraat-west-wit.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012098335"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8759564,
+          52.34229462
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 16,
+        "widthMetres": 56.1
+      },
+      "surveyed": {
+        "anchor": [
+          4.8759564,
+          52.34229462
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012098335 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1961,
+      "materialOverrides": {
+        "brick": "#85735a",
+        "stone": "#e9e5da",
+        "bronze": "#3a3f45",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#7a4536",
+        "greyBrick": "#9aa3a5",
+        "concrete": "#b9ae98",
+        "sandstone": "#8a5a38",
+        "pink": "#5b4440",
+        "blue": "#8494a6"
+      },
+      "attribution": {
+        "title": "Beethovenstraat: white concrete frames round glass stairs",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8761397,
+              52.3422591
+            ],
+            [
+              4.8762152,
+              52.342262
+            ],
+            [
+              4.8763821,
+              52.3422684
+            ],
+            [
+              4.8763699,
+              52.3423848
+            ],
+            [
+              4.87608,
+              52.3423738
+            ],
+            [
+              4.8758462,
+              52.3423649
+            ],
+            [
+              4.8755575,
+              52.3423539
+            ],
+            [
+              4.8755696,
+              52.3422373
+            ],
+            [
+              4.8757363,
+              52.3422437
+            ],
+            [
+              4.8758117,
+              52.3422465
+            ],
+            [
+              4.8758122,
+              52.3422466
+            ],
+            [
+              4.8761397,
+              52.3422591
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -27.142000198364258,
+          -0.46000000834465027,
+          -9.874152183532715
+        ],
+        "max": [
+          29.750446319580078,
+          15.430000305175781,
+          6.367419242858887
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8759564,
+          52.34229462
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 56.892446517944336,
+        "heightMetres": 15.890000313520432,
+        "depthMetres": 16.2415714263916,
+        "depthCoverage": 0.28951107711927987
+      },
+      "triangles": 7542,
+      "bytes": 110288,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "6677db370ac9158b",
+        "buildVersion": 2,
+        "bytes": 49928,
+        "triangles": 2665
+      },
+      "lod2": {
+        "sourceHash": "6677db370ac9158b",
+        "buildVersion": 6,
+        "bytes": 9972,
+        "triangles": 450,
+        "cap": 450
+      }
+    },
+    "beethovenstraat-hotel": {
+      "id": "beethovenstraat-hotel",
+      "name": "Beethovenstraat: the hotel of 2013 in white boxes",
+      "modelUrl": "./models/beethovenstraat-hotel.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012089098"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87594919,
+          52.34193302
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17.6,
+        "widthMetres": 60.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87594919,
+          52.34193302
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012089098 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 2013,
+      "materialOverrides": {
+        "brick": "#85766a",
+        "stone": "#dcd8cc",
+        "bronze": "#3a3f45",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#7a4536",
+        "greyBrick": "#9aa3a5",
+        "concrete": "#d9d3c4",
+        "sandstone": "#8a5a38",
+        "pink": "#74383a",
+        "blue": "#8494a6"
+      },
+      "attribution": {
+        "title": "Beethovenstraat: the hotel of 2013 in white boxes",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8764039,
+              52.3420216
+            ],
+            [
+              4.8764038,
+              52.3420228
+            ],
+            [
+              4.87626,
+              52.3420173
+            ],
+            [
+              4.8762558,
+              52.3420171
+            ],
+            [
+              4.8761136,
+              52.3420117
+            ],
+            [
+              4.8759671,
+              52.3420061
+            ],
+            [
+              4.8758957,
+              52.3420035
+            ],
+            [
+              4.8758938,
+              52.3420034
+            ],
+            [
+              4.8758206,
+              52.3420006
+            ],
+            [
+              4.8758163,
+              52.3420004
+            ],
+            [
+              4.8757475,
+              52.3419978
+            ],
+            [
+              4.8757432,
+              52.3419976
+            ],
+            [
+              4.8756743,
+              52.341995
+            ],
+            [
+              4.87567,
+              52.3419948
+            ],
+            [
+              4.875601,
+              52.3419921
+            ],
+            [
+              4.8755968,
+              52.341992
+            ],
+            [
+              4.8755262,
+              52.3419893
+            ],
+            [
+              4.8755263,
+              52.3419881
+            ],
+            [
+              4.8755309,
+              52.341942
+            ],
+            [
+              4.8755282,
+              52.3419419
+            ],
+            [
+              4.8755289,
+              52.3419355
+            ],
+            [
+              4.8755315,
+              52.3419356
+            ],
+            [
+              4.8755336,
+              52.3419145
+            ],
+            [
+              4.8755309,
+              52.3419144
+            ],
+            [
+              4.8755315,
+              52.3419082
+            ],
+            [
+              4.8755342,
+              52.3419083
+            ],
+            [
+              4.8755349,
+              52.3419017
+            ],
+            [
+              4.8755388,
+              52.3418623
+            ],
+            [
+              4.8755389,
+              52.341861
+            ],
+            [
+              4.8756098,
+              52.3418637
+            ],
+            [
+              4.8756829,
+              52.3418665
+            ],
+            [
+              4.8756872,
+              52.3418667
+            ],
+            [
+              4.8757561,
+              52.3418693
+            ],
+            [
+              4.8757603,
+              52.3418695
+            ],
+            [
+              4.8758294,
+              52.3418721
+            ],
+            [
+              4.8759026,
+              52.341875
+            ],
+            [
+              4.8759069,
+              52.3418751
+            ],
+            [
+              4.875976,
+              52.3418777
+            ],
+            [
+              4.8759895,
+              52.3418783
+            ],
+            [
+              4.8759901,
+              52.3418739
+            ],
+            [
+              4.8760402,
+              52.3418759
+            ],
+            [
+              4.8760398,
+              52.3418801
+            ],
+            [
+              4.8761224,
+              52.3418833
+            ],
+            [
+              4.8761268,
+              52.3418835
+            ],
+            [
+              4.8761957,
+              52.3418861
+            ],
+            [
+              4.8762,
+              52.3418863
+            ],
+            [
+              4.8762689,
+              52.3418889
+            ],
+            [
+              4.8762731,
+              52.341889
+            ],
+            [
+              4.876342,
+              52.3418917
+            ],
+            [
+              4.8763463,
+              52.3418918
+            ],
+            [
+              4.8764168,
+              52.3418945
+            ],
+            [
+              4.8764167,
+              52.3418958
+            ],
+            [
+              4.876412,
+              52.3419418
+            ],
+            [
+              4.8764147,
+              52.3419419
+            ],
+            [
+              4.8764139,
+              52.3419483
+            ],
+            [
+              4.8764113,
+              52.3419482
+            ],
+            [
+              4.8764095,
+              52.3419689
+            ],
+            [
+              4.8764121,
+              52.3419691
+            ],
+            [
+              4.8764113,
+              52.3419756
+            ],
+            [
+              4.8764087,
+              52.3419755
+            ],
+            [
+              4.8764039,
+              52.3420216
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -28.814285278320312,
+          -0.46000000834465027,
+          -9.770000457763672
+        ],
+        "max": [
+          31.88014030456543,
+          20.549999237060547,
+          7.820000171661377
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87594919,
+          52.34193302
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 60.69442558288574,
+        "heightMetres": 21.009999245405197,
+        "depthMetres": 17.59000062942505,
+        "depthCoverage": 0.2902640367891922
+      },
+      "triangles": 7102,
+      "bytes": 100428,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "d2d8e77fa167acca",
+        "buildVersion": 2,
+        "bytes": 47744,
+        "triangles": 2791
+      },
+      "lod2": {
+        "sourceHash": "d2d8e77fa167acca",
+        "buildVersion": 6,
+        "bytes": 12444,
+        "triangles": 450,
+        "cap": 450
+      }
+    },
+    "beethovenstraat-west-stadionkade": {
+      "id": "beethovenstraat-west-stadionkade",
+      "name": "Beethovenstraat: brick bays and long balconies round a passage",
+      "modelUrl": "./models/beethovenstraat-west-stadionkade.glb",
+      "suppressOsmIds": [
+        "passage:NL.IMBAG.Pand.0363100012150001:0",
+        "passage:NL.IMBAG.Pand.0363100012150001:1",
+        "passage:NL.IMBAG.Pand.0363100012150001:2",
+        "NL.IMBAG.Pand.0363100012150001"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.87585457,
+          52.34411119
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 15.7,
+        "widthMetres": 71.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.87585457,
+          52.34411119
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012150001 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1955,
+      "materialOverrides": {
+        "brick": "#85766a",
+        "stone": "#e9e5da",
+        "bronze": "#3a3f45",
+        "slate": "#4f4f50",
+        "glass": "#647a84",
+        "copper": "#7a4536",
+        "greyBrick": "#9aa3a5",
+        "concrete": "#b3a68f",
+        "sandstone": "#8a5a38",
+        "pink": "#74383a",
+        "blue": "#8494a6",
+        "green": "#5d8468",
+        "ochre": "#c9a640"
+      },
+      "attribution": {
+        "title": "Beethovenstraat: brick bays and long balconies round a passage",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8760187,
+              52.344172
+            ],
+            [
+              4.8758788,
+              52.3441668
+            ],
+            [
+              4.8758695,
+              52.3441664
+            ],
+            [
+              4.8758412,
+              52.3441654
+            ],
+            [
+              4.8758366,
+              52.3441771
+            ],
+            [
+              4.8758347,
+              52.344177
+            ],
+            [
+              4.8757901,
+              52.3441753
+            ],
+            [
+              4.8757882,
+              52.3441752
+            ],
+            [
+              4.875786,
+              52.3441633
+            ],
+            [
+              4.8755155,
+              52.3441532
+            ],
+            [
+              4.875511,
+              52.3441649
+            ],
+            [
+              4.8755091,
+              52.3441648
+            ],
+            [
+              4.8754644,
+              52.3441632
+            ],
+            [
+              4.8754625,
+              52.3441631
+            ],
+            [
+              4.8754603,
+              52.3441511
+            ],
+            [
+              4.8753263,
+              52.3441461
+            ],
+            [
+              4.875322,
+              52.344146
+            ],
+            [
+              4.875323,
+              52.3441365
+            ],
+            [
+              4.8753199,
+              52.3441363
+            ],
+            [
+              4.8753233,
+              52.3441016
+            ],
+            [
+              4.8753264,
+              52.3441017
+            ],
+            [
+              4.8753286,
+              52.3440785
+            ],
+            [
+              4.8753128,
+              52.3440764
+            ],
+            [
+              4.8753236,
+              52.3440421
+            ],
+            [
+              4.8754298,
+              52.3440467
+            ],
+            [
+              4.8754309,
+              52.3440355
+            ],
+            [
+              4.8755006,
+              52.3440381
+            ],
+            [
+              4.8754995,
+              52.3440493
+            ],
+            [
+              4.8755942,
+              52.3440528
+            ],
+            [
+              4.8755953,
+              52.3440417
+            ],
+            [
+              4.875664,
+              52.3440443
+            ],
+            [
+              4.8756629,
+              52.3440553
+            ],
+            [
+              4.8757565,
+              52.3440588
+            ],
+            [
+              4.8757576,
+              52.3440477
+            ],
+            [
+              4.8758264,
+              52.3440503
+            ],
+            [
+              4.8758253,
+              52.3440614
+            ],
+            [
+              4.8758633,
+              52.3440629
+            ],
+            [
+              4.8758823,
+              52.3440636
+            ],
+            [
+              4.8758891,
+              52.3440638
+            ],
+            [
+              4.8758884,
+              52.3440708
+            ],
+            [
+              4.8760276,
+              52.344076
+            ],
+            [
+              4.8760298,
+              52.3440525
+            ],
+            [
+              4.87606,
+              52.3440536
+            ],
+            [
+              4.8760594,
+              52.344059
+            ],
+            [
+              4.8761009,
+              52.3440605
+            ],
+            [
+              4.8761293,
+              52.3440616
+            ],
+            [
+              4.8761304,
+              52.3440504
+            ],
+            [
+              4.8761992,
+              52.344053
+            ],
+            [
+              4.8761981,
+              52.344064
+            ],
+            [
+              4.8762926,
+              52.3440676
+            ],
+            [
+              4.8762937,
+              52.3440565
+            ],
+            [
+              4.8763594,
+              52.344059
+            ],
+            [
+              4.8763612,
+              52.344059
+            ],
+            [
+              4.8763546,
+              52.3441249
+            ],
+            [
+              4.8763633,
+              52.3441253
+            ],
+            [
+              4.8763594,
+              52.3441645
+            ],
+            [
+              4.8763507,
+              52.3441641
+            ],
+            [
+              4.8763498,
+              52.3441732
+            ],
+            [
+              4.8763437,
+              52.3441729
+            ],
+            [
+              4.876213,
+              52.3441681
+            ],
+            [
+              4.8762085,
+              52.3441798
+            ],
+            [
+              4.8762066,
+              52.3441797
+            ],
+            [
+              4.8761619,
+              52.344178
+            ],
+            [
+              4.87616,
+              52.3441779
+            ],
+            [
+              4.8761578,
+              52.3441661
+            ],
+            [
+              4.8760356,
+              52.3441615
+            ],
+            [
+              4.8760345,
+              52.3441726
+            ],
+            [
+              4.8760311,
+              52.3441724
+            ],
+            [
+              4.8760187,
+              52.344172
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -36.51997375488281,
+          -0.46000000834465027,
+          -10.079301834106445
+        ],
+        "max": [
+          34.70397186279297,
+          22.3799991607666,
+          8.458617210388184
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.87585457,
+          52.34411119
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 71.22394561767578,
+        "heightMetres": 22.839999169111252,
+        "depthMetres": 18.53791904449463,
+        "depthCoverage": 0.25890948386165685
+      },
+      "triangles": 10636,
+      "bytes": 149096,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "5361f320d1d86fcd",
+        "buildVersion": 2,
+        "bytes": 63340,
+        "triangles": 4060
+      },
+      "lod2": {
+        "sourceHash": "5361f320d1d86fcd",
+        "buildVersion": 6,
+        "bytes": 13724,
+        "triangles": 600,
+        "cap": 600
+      }
     }
   }
 }

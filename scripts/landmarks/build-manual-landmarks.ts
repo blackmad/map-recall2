@@ -122,6 +122,8 @@ import {buildBolstraat1986Noord, buildBolstraat1986Oost, buildBolstraat1986West,
 import {buildBolstraat1986Boogtrappen, buildBolstraat1986Erkers, buildBolstraat1986HalveManen, buildBolstraat1986Hoek, buildBolstraat1986Toren} from './bolstraat-1986-stegen-builder';
 import {buildBeethovenstraat1956Balkons, buildBeethovenstraat1956Glas, buildBeethovenstraat1956Noord, buildBeethovenstraat1956Raster, buildBeethovenstraat1956Trappen} from './beethovenstraat-1956-builder';
 import {buildBeethovenstraat1961Boog, buildBeethovenstraat1961Toren} from './beethovenstraat-1956-builder';
+import {buildBeethovenstraatWestGeperforeerd, buildBeethovenstraatWestGroen, buildBeethovenstraatWestRond, buildBeethovenstraatWestStadionkade, buildBeethovenstraatWestTrappen, buildBeethovenstraatWestWit} from './beethovenstraat-west-builder';
+import {buildBeethovenstraatHotel} from './beethovenstraat-west-builder';
 import {buildZeeburgerdijkToren} from './zeeburgerdijk-toren-builder';
 import {buildZeeburgerdijkRijen} from './zeeburgerdijk-rijen-builder';
 import {buildZeeburgerdijk59109} from './zeeburgerdijk-59-109-builder';
@@ -2097,6 +2099,13 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='beethovenstraat-1956-glas')buildBeethovenstraat1956Glas(helpers);
     else if(id==='beethovenstraat-1961-toren')buildBeethovenstraat1961Toren(helpers);
     else if(id==='beethovenstraat-1961-boog')buildBeethovenstraat1961Boog(helpers);
+    else if(id==='beethovenstraat-west-trappen')buildBeethovenstraatWestTrappen(helpers);
+    else if(id==='beethovenstraat-west-groen')buildBeethovenstraatWestGroen(helpers);
+    else if(id==='beethovenstraat-west-geperforeerd')buildBeethovenstraatWestGeperforeerd(helpers);
+    else if(id==='beethovenstraat-west-rond')buildBeethovenstraatWestRond(helpers);
+    else if(id==='beethovenstraat-west-wit')buildBeethovenstraatWestWit(helpers);
+    else if(id==='beethovenstraat-west-stadionkade')buildBeethovenstraatWestStadionkade(helpers);
+    else if(id==='beethovenstraat-hotel')buildBeethovenstraatHotel(helpers);
     else if(id==='zeeburgerdijk-toren')buildZeeburgerdijkToren(helpers);
     else if(id==='zeeburgerdijk-59-109')buildZeeburgerdijk59109(w,d,helpers);
     else if(id==='prins-hendrikkade-96-107')buildPrinsHendrikkade96107(w,d,helpers);

@@ -857,13 +857,13 @@
       "dateSource": "asset-update"
     },
     "beethovenstraat-1956-balkons.lod1": {
-      "updatedAt": "2026-12-23T00:06:54.279Z",
-      "version": "33bc70cd9d08dd25",
+      "updatedAt": "2026-12-23T00:16:03.927Z",
+      "version": "e1b65d314a5636a9",
       "dateSource": "asset-update"
     },
     "beethovenstraat-1956-balkons.lod2": {
-      "updatedAt": "2026-12-23T00:07:00.919Z",
-      "version": "5207a629810d1b59",
+      "updatedAt": "2026-12-23T00:16:04.591Z",
+      "version": "6615477b62cda245",
       "dateSource": "asset-update"
     },
     "beethovenstraat-1956-glas": {
@@ -949,6 +949,111 @@
     "beethovenstraat-1961-toren.lod2": {
       "updatedAt": "2026-12-23T00:07:02.399Z",
       "version": "05c5b7e51aa7ff4b",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-hotel": {
+      "updatedAt": "2026-12-23T00:20:16.331Z",
+      "version": "d2d8e77fa167acca",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-hotel.lod1": {
+      "updatedAt": "2026-12-23T00:29:08.243Z",
+      "version": "8835c8664154db26",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-hotel.lod2": {
+      "updatedAt": "2026-12-23T00:29:11.003Z",
+      "version": "8f729bcf1a996d29",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-geperforeerd": {
+      "updatedAt": "2026-12-23T00:23:14.683Z",
+      "version": "c26a91d1c9ab8923",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-geperforeerd.lod1": {
+      "updatedAt": "2026-12-23T00:29:07.951Z",
+      "version": "94c8cba1adc91bfa",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-geperforeerd.lod2": {
+      "updatedAt": "2026-12-23T00:29:09.911Z",
+      "version": "279b9b6c967a2408",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-groen": {
+      "updatedAt": "2026-12-23T00:38:34.423Z",
+      "version": "f395e09cad944b00",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-groen.lod1": {
+      "updatedAt": "2026-12-23T00:29:07.859Z",
+      "version": "1fdc12a7f04e1f7e",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-groen.lod2": {
+      "updatedAt": "2026-12-23T00:29:09.475Z",
+      "version": "c56944155ab97f88",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-rond": {
+      "updatedAt": "2026-12-23T00:38:50.307Z",
+      "version": "6418485dde1a26c9",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-rond.lod1": {
+      "updatedAt": "2026-12-23T00:29:08.047Z",
+      "version": "3c635a96abec6570",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-rond.lod2": {
+      "updatedAt": "2026-12-23T00:29:10.343Z",
+      "version": "9c480a92a7a5840d",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-stadionkade": {
+      "updatedAt": "2026-12-23T00:39:16.555Z",
+      "version": "5361f320d1d86fcd",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-stadionkade.lod1": {
+      "updatedAt": "2026-12-23T00:29:08.339Z",
+      "version": "203287a59da3376a",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-stadionkade.lod2": {
+      "updatedAt": "2026-12-23T00:29:11.511Z",
+      "version": "25e9e0de7f79c91a",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-trappen": {
+      "updatedAt": "2026-12-23T00:19:04.771Z",
+      "version": "762a8edec8d80f46",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-trappen.lod1": {
+      "updatedAt": "2026-12-23T00:29:07.755Z",
+      "version": "a68ec7c2b86e49c6",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-trappen.lod2": {
+      "updatedAt": "2026-12-23T00:29:09.015Z",
+      "version": "e04c402fe138a8c0",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-wit": {
+      "updatedAt": "2026-12-23T00:39:03.887Z",
+      "version": "6677db370ac9158b",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-wit.lod1": {
+      "updatedAt": "2026-12-23T00:29:08.143Z",
+      "version": "b26c15f36e3e5cb1",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-west-wit.lod2": {
+      "updatedAt": "2026-12-23T00:29:10.687Z",
+      "version": "d2c101d18e644991",
       "dateSource": "asset-update"
     },
     "begijnhof": {
