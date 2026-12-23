@@ -28,6 +28,7 @@ import path from 'node:path';
 
 import { Document, NodeIO, type Material } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { liftOverlaps } from '../../src/canalRecall/landmarks/liftOverlaps';
 import { createTransform, meshopt, normals, prune, simplify, simplifyPrimitive, textureCompress, unweld, weld } from '@gltf-transform/functions';
 import { lod1SimplifySource, lod1SourceHash } from './lod1-sources';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
@@ -407,6 +408,8 @@ async function bakeLod2(io: Io, id: string, source: string | Document, output: s
   const materialIds = new Map<Material | null, number>();
   const classOf = (t: number) => { const m = faces.faceMaterials[t]; let id = materialIds.get(m); if (id === undefined) materialIds.set(m, id = materialIds.size); return id; };
   const nearest = nearestSourceFaces(faces, { positions: facePositions, indices: Uint32Array.from({ length: kept.length }, (_, i) => i) }, classOf);
+  // What the simplifier laid on each other comes apart again (Valley's panes and wall).
+  liftOverlaps(facePositions, f => classOf(nearest[f]));
   const byMaterial = new Map<Material | null, number[]>();
   for (let f = 0; f < nearest.length; f++) {
     const m = faces.faceMaterials[nearest[f]];
