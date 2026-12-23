@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The Fatih Mosque has its shops and doors back",
+      "text": "The former church on the Rozengracht has its real front again: the round star window, pointed windows between bands of pale stone, the wooden mosque door and the shops under it. The dark brick houses beside it are real houses now instead of a bare red wall.",
+      "where": [
+        4.87853,
+        52.3732
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-fatih-moskee-before.jpg",
+          "alt": "A bright red front with empty dark shop bays and a boarded door",
+          "caption": "Rozengracht — Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.0,
+              0.68,
+              0.62
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-fatih-moskee-after.jpg",
+          "alt": "A brown brick front with a star window, a wooden door and shops under striped awnings",
+          "caption": "Rozengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The archive in the cocoa warehouse",
       "text": "The Institute of Social History on the Cruquiusweg looks like the old cocoa warehouse it is: ribbed white concrete, small windows in threes, round columns under the name, and the wide steps with their planted walls. On the water side you find the long window band and the tall glass hall.",
       "where": [
