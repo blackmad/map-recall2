@@ -62,7 +62,7 @@ const segGap = (p: P2, a: P2, b: P2) => { const L2 = (b[0] - a[0]) ** 2 + (b[1] 
  * neighbour's roof where that is lower, none where it is as high. Walls on a `street` line are left to the builder's Fronts. Free walls
  * two storeys high and up get plain court windows (`court`, no public view, inferred).
  */
-export function drawCells(b: BuildingTools, cells: Cell[], street: [P2, P2][], court: {rows: [number, number][]; frame: Col; w?: number; pitch?: number}) {
+export function drawCells(b: BuildingTools, cells: Cell[], street: [P2, P2][], court: {rows: [number, number][]; frame: Col; w?: number; pitch?: number; /** windows also in the walls that rise over a lower roof */ above?: boolean}) {
   const all = cells.flatMap(c => c.ring);
   for (const c of cells) {
     const tri = T.ShapeUtils.triangulateShape(c.ring.map(p => new T.Vector2(...p)), []);
@@ -79,8 +79,8 @@ export function drawCells(b: BuildingTools, cells: Cell[], street: [P2, P2][], c
         if (dp < 0.03 && dq < 0.03) continue;
         const x = dp > 0 && dq > 0 ? null : f.len * dp / (dp - dq); // where the two roofs cross
         if (x !== null) { const yx = p1 + (q1 - p1) * x / f.len; f.tris(dp > 0 ? [[0, p0, 0], [x, yx, 0], [0, p1, 0]] : [[x, yx, 0], [f.len, q0, 0], [f.len, q1, 0]], c.wall); continue; }
-        const n = nb || c.plain || f.len < 2.2 ? 0 : Math.floor((f.len - 0.7) / (court.pitch ?? 2.2)), top = Math.min(p1, q1);
-        const holes = court.rows.filter(r => r[1] < top - 0.4).flatMap(([y0, y1]) => Array.from({length: n}, (_, j): Hole => ({t: f.len * (j + 0.5) / n, w: court.w ?? 1.1, y0, y1})));
+        const n = (nb && !court.above) || c.plain || f.len < 2.2 ? 0 : Math.floor((f.len - 0.7) / (court.pitch ?? 2.2)), top = Math.min(p1, q1), low = nb ? Math.max(p0, q0) + 0.3 : -1;
+        const holes = court.rows.filter(r => r[1] < top - 0.4 && r[0] > low).flatMap(([y0, y1]) => Array.from({length: n}, (_, j): Hole => ({t: f.len * (j + 0.5) / n, w: court.w ?? 1.1, y0, y1})));
         f.wall([[0, p0], [f.len, q0], [f.len, q1], [0, p1]], holes, c.wall, 0, 0.14);
         for (const h of holes) sash(f, h, {frame: court.frame, split: 0.62});
       }
@@ -113,6 +113,30 @@ export function fan(F: Front, h: Hole, c: Col, {y = 0.08, th = 0.46, lean = 0.2,
   const y0 = h.y1 + y, y1 = y0 + th, s = h.y1 + Math.max(0.02, y - (h.rise ?? 0) * 0.5);
   F.slab([[h.t - key * 0.4, y0], [h.t + key * 0.4, y0], [h.t + key * 0.65, y1], [h.t - key * 0.65, y1]], 0, out + 0.02, c);
   for (const k of [-1, 1]) { const x = h.t + k * (h.w / 2 - 0.05), p: P2[] = [[x, s], [x + k * w, s], [x + k * (w + lean), y1], [x + k * lean, y1]]; F.slab(k > 0 ? p : p.reverse(), 0, out, c); }
+}
+/** A flat arch of alternating brick and stone: `n` splayed white voussoirs over an opening. */
+export function rays(F: Front, h: Hole, c: Col, {n = 5, y = 0.04, th = 0.46, w = 0.13, spread = 0.2, out = 0.05, over = 0.08}: {n?: number; y?: number; th?: number; w?: number; spread?: number; out?: number; over?: number} = {}) {
+  const y0 = h.y1 + y, y1 = y0 + th, half = h.w / 2 + over;
+  for (let i = 0; i < n; i++) { const k = 2 * i / (n - 1) - 1, a = h.t + k * (half - w), e = a + k * spread; F.slab([[a - w / 2, y0], [a + w / 2, y0], [e + w * 0.75, y1], [e - w * 0.75, y1]], 0, out + (k ? 0 : 0.02), c); }
+}
+/** A carved stone filling the arched head of a hole over its window: `h` the whole hole, the stone from `y0` up. */
+export function tympanum(F: Front, h: Hole, y0: number, c: Col, rib: Col) {
+  const r = h.w / 2, p: Hole = {...h, y0}; F.face(outline(p), [], -0.06, c); F.box(h.t - r, h.t + r, y0 - 0.06, y0 + 0.05, -0.12, -0.02, rib);
+  for (let i = 1; i < 6; i++) { const g = Math.PI * i / 6, e = (h.y1 - y0) * 0.82, x = Math.cos(g) * r * 0.75, v = 0.1 + Math.sin(g) * (e - 0.1); F.face([[h.t - 0.03, y0 + 0.08], [h.t + 0.03, y0 + 0.08], [h.t + x + 0.05, y0 + v], [h.t + x - 0.05, y0 + v]], [], -0.028, rib); }
+}
+/** A brick front gable: its outline from the lower left round (counter-clockwise), standing on the wall, `th` thick, with openings cut in. */
+export function frontGable(F: Front, ring: P2[], holes: Hole[], c: Col, th = 0.32) {
+  F.slab(ring, -th, 0, c, holes.map(h => outline(h))); F.tris(T.ShapeUtils.triangulateShape(ring.map(p => new T.Vector2(...p)), []).flatMap(k => [...k].reverse().map(i => [ring[i][0], ring[i][1], -th] as P3)), c);
+}
+/** Coping along gable edges: a line from left to right over the top. */
+export function coping(F: Front, line: P2[], c: Col, th = 0.13, out = 0.09, back = -0.38) {
+  for (let i = 1; i < line.length; i++) { const [p, q] = [line[i - 1], line[i]], L = Math.hypot(q[0] - p[0], q[1] - p[1]), n: P2 = [-(q[1] - p[1]) / L * th, (q[0] - p[0]) / L * th]; F.prism([[p[0] - n[0] * 0.2, p[1] - n[1] * 0.2], [q[0] - n[0] * 0.2, q[1] - n[1] * 0.2], [q[0] + n[0], q[1] + n[1]], [p[0] + n[0], p[1] + n[1]]], back, out, c); }
+}
+/** The little saddle roof running back from a gable into the main slope: ridge height, eave height at `half` either side, how far back. */
+export function saddle(F: Front, t: number, half: number, ridge: number, eave: number, depth: number, c: Col) {
+  for (const k of [-1, 1]) {
+    const q: P3[] = [[t, ridge, -0.3], [t, ridge, -depth], [t + k * half, eave, -depth], [t + k * half, eave, -0.3]]; F.tris(k > 0 ? [q[0], q[3], q[2], q[0], q[2], q[1]] : [q[0], q[2], q[3], q[0], q[1], q[2]], c);
+  }
 }
 /** Header course over an opening: a splayed flat arch, or a segmental one over an arched head, a little proud and in its own brick tone. */
 export function brickHead(F: Front, h: Hole, c: Col, th = 0.36, out = 0.04) {

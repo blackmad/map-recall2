@@ -292978,6 +292978,21 @@
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
+    "materialOverrides": {
+      "brick": "#978579",
+      "ochre": "#7f7069",
+      "pink": "#a08d80",
+      "greyBrick": "#56636c",
+      "stone": "#ebe8dd",
+      "sandstone": "#d9d2bf",
+      "frame": "#f2f0e8",
+      "slate": "#5a6167",
+      "concrete": "#8f8d88",
+      "bronze": "#24282b",
+      "blue": "#eceae2",
+      "gold": "#77756f",
+      "glass": "#4f6d80"
+    },
     "buildingFootprint": {
       "type": "MultiPolygon",
       "coordinates": [
