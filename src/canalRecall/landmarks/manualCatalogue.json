@@ -279113,35 +279113,362 @@
         52.39598414
       ],
       "headingDegrees": 0,
-      "lengthMetres": 39.3,
-      "widthMetres": 42.3
+      "lengthMetres": 42.3,
+      "widthMetres": 39.3
     },
-    "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 0,
-    "heightMetres": 44.1,
-    "bagYear": 2020,
     "surveyed": {
       "anchor": [
         4.88001399,
         52.39598414
       ],
-      "northOffsetDegrees": 0,
-      "source": "PDOK BAG 0363100012248827 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/haparandadam-2-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+      "northOffsetDegrees": -0.41,
+      "source": "BAG pand 0363100012248827 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002057_pano_0000_000290 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
     },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 44,
+    "galleryView": {
+      "yawDeg": 40,
+      "pitchDeg": 14
+    },
+    "bagYear": 2018,
     "materialOverrides": {
-      "bronze": "#594b44",
-      "stone": "#e0ddd6",
-      "glass": "#4b6a7a",
-      "frame": "#393432",
-      "slate": "#414548"
+      "frame": "#3b3432",
+      "glass": "#4f626c",
+      "dark": "#2b2e31",
+      "slate": "#4a4b4d",
+      "bronze": "#77645d",
+      "canopyGlass": "#a9b9bd",
+      "stone": "#dcd8ce"
     },
     "attribution": {
-      "title": "Haparandadam 2 (Semicircular bronze waterfront tower, Houthavens, 2020)",
-      "author": "Map Recall",
-      "sourceUrl": "https://bag.basisregistraties.overheid.nl/bag/id/pand/0363100012248827",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free flat-colour geometry on the exact 76-vertex semicircular BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0)."
+      "title": "Haparandadam 2",
+      "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+      "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002057_pano_0000_000290/",
+      "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.8801436,
+            52.395952
+          ],
+          [
+            4.8801335,
+            52.3959594
+          ],
+          [
+            4.8801272,
+            52.3959561
+          ],
+          [
+            4.880099,
+            52.3959765
+          ],
+          [
+            4.8801053,
+            52.3959797
+          ],
+          [
+            4.8800952,
+            52.395987
+          ],
+          [
+            4.880089,
+            52.3959837
+          ],
+          [
+            4.8800608,
+            52.396004
+          ],
+          [
+            4.8800671,
+            52.3960073
+          ],
+          [
+            4.8800587,
+            52.3960132
+          ],
+          [
+            4.880066,
+            52.396017
+          ],
+          [
+            4.8800342,
+            52.3960401
+          ],
+          [
+            4.8800268,
+            52.3960363
+          ],
+          [
+            4.8800203,
+            52.396041
+          ],
+          [
+            4.8800277,
+            52.3960449
+          ],
+          [
+            4.879996,
+            52.3960677
+          ],
+          [
+            4.8799886,
+            52.3960639
+          ],
+          [
+            4.8799802,
+            52.3960698
+          ],
+          [
+            4.879974,
+            52.3960666
+          ],
+          [
+            4.8799458,
+            52.3960869
+          ],
+          [
+            4.879952,
+            52.3960902
+          ],
+          [
+            4.8799419,
+            52.3960975
+          ],
+          [
+            4.8799357,
+            52.3960942
+          ],
+          [
+            4.8799076,
+            52.3961145
+          ],
+          [
+            4.8799138,
+            52.3961177
+          ],
+          [
+            4.8799037,
+            52.3961251
+          ],
+          [
+            4.8798975,
+            52.3961218
+          ],
+          [
+            4.8798692,
+            52.3961421
+          ],
+          [
+            4.8798754,
+            52.3961453
+          ],
+          [
+            4.8798671,
+            52.3961514
+          ],
+          [
+            4.879857,
+            52.3961462
+          ],
+          [
+            4.8798625,
+            52.3961423
+          ],
+          [
+            4.8798291,
+            52.396125
+          ],
+          [
+            4.8798236,
+            52.3961289
+          ],
+          [
+            4.8798118,
+            52.3961227
+          ],
+          [
+            4.8798172,
+            52.3961188
+          ],
+          [
+            4.8797836,
+            52.3961014
+          ],
+          [
+            4.8797782,
+            52.3961053
+          ],
+          [
+            4.8797682,
+            52.3961001
+          ],
+          [
+            4.8797619,
+            52.3961047
+          ],
+          [
+            4.8797242,
+            52.3960851
+          ],
+          [
+            4.8797306,
+            52.3960806
+          ],
+          [
+            4.8797233,
+            52.3960767
+          ],
+          [
+            4.879717,
+            52.3960812
+          ],
+          [
+            4.8796789,
+            52.3960616
+          ],
+          [
+            4.8796852,
+            52.396057
+          ],
+          [
+            4.8796777,
+            52.3960531
+          ],
+          [
+            4.8798516,
+            52.395928
+          ],
+          [
+            4.8800625,
+            52.3957761
+          ],
+          [
+            4.8800679,
+            52.3957722
+          ],
+          [
+            4.8800773,
+            52.3957774
+          ],
+          [
+            4.8800719,
+            52.3957812
+          ],
+          [
+            4.8801055,
+            52.3957985
+          ],
+          [
+            4.8801108,
+            52.3957947
+          ],
+          [
+            4.8801225,
+            52.395801
+          ],
+          [
+            4.8801172,
+            52.3958047
+          ],
+          [
+            4.8801508,
+            52.395822
+          ],
+          [
+            4.880156,
+            52.3958183
+          ],
+          [
+            4.880168,
+            52.3958244
+          ],
+          [
+            4.8801627,
+            52.3958282
+          ],
+          [
+            4.8801961,
+            52.3958456
+          ],
+          [
+            4.8802013,
+            52.3958418
+          ],
+          [
+            4.8802133,
+            52.395848
+          ],
+          [
+            4.8802081,
+            52.3958518
+          ],
+          [
+            4.8802415,
+            52.3958691
+          ],
+          [
+            4.8802467,
+            52.3958653
+          ],
+          [
+            4.8802567,
+            52.3958706
+          ],
+          [
+            4.8802481,
+            52.3958766
+          ],
+          [
+            4.880242,
+            52.3958734
+          ],
+          [
+            4.8802137,
+            52.3958938
+          ],
+          [
+            4.8802199,
+            52.395897
+          ],
+          [
+            4.8802101,
+            52.3959041
+          ],
+          [
+            4.8802038,
+            52.3959009
+          ],
+          [
+            4.8801757,
+            52.3959212
+          ],
+          [
+            4.8801818,
+            52.3959244
+          ],
+          [
+            4.8801718,
+            52.3959317
+          ],
+          [
+            4.8801656,
+            52.3959285
+          ],
+          [
+            4.8801374,
+            52.3959488
+          ],
+          [
+            4.8801436,
+            52.395952
+          ]
+        ]
+      ]
     }
   },
   {
