@@ -1,0 +1,21 @@
+{
+  "id": "wolvenstraat-32",
+  "pand": "0363100012169023",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Wolvenstraat 32 and the canal fronts beside it; 2 verblijfsobjecten in the BAG",
+    "bouwjaar": 1956,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: openingstijden.nl; lettered on 2025-06-16"
+  },
+  "streetNAP": 1.3,
+  "partyWallBearings": [
+    4,
+    94
+  ],
+  "partyWallNote": "The north end adjoins a block of 22 m; the garden side is closed off by houses.",
+  "zeroAt": [
+    4.88503,
+    52.37062
+  ]
+}

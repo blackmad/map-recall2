@@ -191,7 +191,7 @@ test('0052abb2 pinned on the published extract: the Ryckerbrug (BRU0167) riding 
   const ROOT = 'public/data/extracts/amsterdam';
   const read = async (path: string) => { const b = readFileSync(join(ROOT, path)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
   const cliffs = async (trials: { deckBisect: boolean }) => {
-    const store = new GroundStore(read, { roads: true, trials });
+    const store = new GroundStore(read, { roads: true, trials, ...(trials.deckBisect ? {} : { approachRamps: false }) }); // the cliffs stood on the short ramps of before 2026-12-22
     await store.init();
     await store.prepareCell('-2_0');
     const deck = store.surface.decks.find(d => d.profile.id === 'BRU0167');

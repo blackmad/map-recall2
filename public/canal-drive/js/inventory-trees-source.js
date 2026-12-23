@@ -1,6 +1,11 @@
-import {treeTypology,setTreeShaper} from '../da-costa-block/tree-typology.js';
+import {treeTypology,setTreeShaper,normalizedTreeName} from '../da-costa-block/tree-typology.js';
 // `?treeShape=1` (lane T-shape #371): measured crown silhouettes with per-tree jitter; off, the typology is unchanged.
-import {treeShaper} from '../../../src/canalRecall/trees/treeShape.ts';
+import {treeShaper,heightClassRange,measuredWidthRatio} from '../../../src/canalRecall/trees/treeShape.ts';
+// `?treeStyle=clean|leafy|lush` (trees/treeModels.ts, default lush, `0` the old crowns): authored trees, a crown of leaf clumps on limbs, one model per kind of tree.
+import {treeStyle,modelOf,modelMesh,modelScale,variantsOf} from '../../../src/canalRecall/trees/treeModels.ts';
+// Near, far and speck models blended by distance, and how far trees stand (trees/treeReach.ts).
+import {treeReachHere,reachScale,focalOf,STREET_FOCAL} from '../../../src/canalRecall/trees/treeReach.ts';
+import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
 import {ViewResidency,GridResidency} from '../../../src/canalRecall/viewResidency.ts';
@@ -18,17 +23,18 @@ import {InstanceCull} from '../../../src/canalRecall/rendererShared/instanceCull
 import {trunkGeometry} from '../../../src/canalRecall/rendererShared/trunkGeometry.ts';
 import {RebuildCoalescer,extrasRebuildSync} from '../../../src/canalRecall/rendererShared/rebuildCoalescer.ts';
 import {treeRebuildGap} from '../../../src/canalRecall/engine/arrivalPace.ts';
-import {isAerialView} from '../../../src/canalRecall/rendererShared/aerialView.ts';
+import {isAerialView,eyeHeightM} from '../../../src/canalRecall/rendererShared/aerialView.ts';
 import {treeKept} from '../../../src/canalRecall/engine/frameBudget.ts';
 import {TreeInstanceCache,groupOf,treesIncrementalFlag} from '../../../src/canalRecall/rendererShared/treeInstances.ts';
 import {TreeCellSet,BatchCull,compileCellSource,growBox,PLACE_PAD_M,DROP_PAD_M,FRUSTUM_PLACE_M,FRUSTUM_DROP_M,treesTilesFlag,treesAerialCellsFlag,PLACE_TREES_PER_SYNC,TREE_PLACE_MS,treeIdleBudgetMs} from '../../../src/canalRecall/rendererShared/treeCells.ts';
+import {TreeGround} from '../../../src/canalRecall/rendererShared/treeGround.ts';
 import {loadSliceOn} from '../../../src/canalRecall/engine/loadSlice.ts';
-import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
+import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,patchTreeBandMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
 // Trees on the water in the data are dropped at tile load (trees/wetTrees.ts, lane point-frame-20261201); `?wetTrees=1` keeps them.
 import {WET_TREES_FILE,wetTreesKept,wetTreeIndex,dropWetTrees} from '../../../src/canalRecall/trees/wetTrees.ts';
 const {THREE} = window.CanalRecallThree;
 const MIN_ZOOM = 15.5;
-const BUDGET = 12;
+const BUDGET = 14;
 // Rose bushes are ~0.7 m wide: draw them only once a bed reads as more than a speck.
 const ROSE_MIN_ZOOM = 16.5;
 // The crown geometry's detail step (faceted-detail at and above it).
@@ -70,6 +76,17 @@ function roseBushMaterial() {
   return material;
 }
 
+// The darkest greens (some limes, oaks) go black under their own shade on a leafy crown: lifted part way. Purple leaves stay.
+function freshGreen(c) {
+  const o=c.getHSL({},THREE.SRGBColorSpace);
+  return o.h>.15&&o.h<.5&&o.l<.42?c.setHSL(o.h,o.s,o.l+(.42-o.l)*.6,THREE.SRGBColorSpace):c;
+}
+// Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only.
+function barkColours(material) {
+  material.onBeforeCompile=shader=>{shader.vertexShader='attribute float bark;\n'+shader.vertexShader.replace('#include <color_vertex>','#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');};
+  material.customProgramCacheKey=()=>'canal-tree-bark';
+}
+
 /** Stream real municipal tree positions; at most seven instanced draws for the visible canopy. */
 export class InventoryTrees {
   constructor(map, maplibregl, onReady = () => {}, options = {}) {
@@ -82,6 +99,7 @@ export class InventoryTrees {
     // At street level the build area is a box round the rider snapped to a 128 m grid with one cell of hysteresis
     // (viewResidency.ts GridResidency): one rebuild per grid crossing, none for a turn; the per-frame cull (this.culls)
     // still draws only what is on screen. From the air the padded view box above. Opt in with `?treesGrid=1` (off by default, measured worse).
+    this.style=treeStyle();this.reach=treeReachHere();this.reachEdge=[...this.reach.bands[2]];this.focalNow=STREET_FOCAL;this.reachM=this.reach.reachM;this.lodEye=new THREE.Vector3();
     this.gridOn=treesGridFlag();this.grid=new GridResidency();
     // Tile arrivals, the ground hook and relief re-bases share one rebuild, in its own task after a frame (lane E6
     // #219, rendererShared/rebuildCoalescer.ts; `?extrasRebuild=sync` rebuilds at once). rebuild() itself stays synchronous.
@@ -115,7 +133,7 @@ export class InventoryTrees {
     // dropped a frame or more before the new one drew), and a tile, the ground or a view step from the air rebuilds nothing.
     // Any set still replaced whole (a reset, a swap with the flag off) is handed off: drawn until its replacement fills.
     this.tilesOn=!!this.sharedFrame&&treesTilesFlag();this.aerialCellsOn=treesAerialCellsFlag();this.handoff=null;this.debugHandoffs=0;this.cellsActive=false;this.cellSet=null;this.cellCulls=new Map();
-    this.cellCache=new WeakMap();this.cellIds=0;this.cellQueue=[];this.cellJob=null;this.cellEvict=[];this.cellRelift=-1;this.cellIdleHandle=0;this.cellKey=null;this.cellSig=null;this.cellSourcesVersion=0;
+    this.cellCache=new WeakMap();this.cellIds=0;this.cellQueue=[];this.cellJob=null;this.cellEvict=[];this.cellRelift=-1;this.cellGrounds=new TreeGround();this.cellGroundTimer=0;this.cellIdleHandle=0;this.cellKey=null;this.cellSig=null;this.cellSourcesVersion=0;
     this.cellEmit=(tree,push)=>{const shape=this.shapeOf(tree);if(!shape.t)return null;this.appendTree(shape,0,push);return {archetype:shape.t.archetype,authored:tree.source==='allotment-prior'};};
     this.roseEmit=(r,push)=>{const v=this.roseItem(r,false);v.color=new THREE.Color().set(v.color);push('rose-bush',v);return {archetype:'rose-bush',authored:false};};
     this.debugCells={syncs:0,placed:0,evicted:0,compiles:0,compileSlices:0,idleSlices:0,relifted:0,resets:0,capped:0,redetails:0};
@@ -138,11 +156,11 @@ export class InventoryTrees {
         const cells=live&&this.cellsActive&&!!this.cellSet;
         if(live&&(this.culls.length||cells)&&!this.cullTwinOnly){
           this.clipFromLocal.multiplyMatrices(ctx.clipFromWorld,ctx.worldFromMercator).multiply(this.transform);
-          const y0=performance.now();
+          this.setFocal();const y0=performance.now();
           if(cells){this.cullFrustum.setFromProjectionMatrix(this.clipFromLocal);this.syncCells(this.cullFrustum.planes);}
           // Only the instances on screen are drawn (rendererShared/instanceCull.ts); the shadow twins keep every one.
-          let c0=performance.now();const k0=c0;this.debugHookSync.push(y0,c0-y0);
-          for(const c of this.culls){c.update(this.clipFromLocal,this.cullFrustum);const c1=performance.now();if(c1-c0>4)hookMark(`hook-cull:${c.mesh?.userData?.groupKey??'?'}`,c0,c1);c0=c1;}
+          const eye=this.style?this.lodEyeAt():null;let c0=performance.now();const k0=c0;this.debugHookSync.push(y0,c0-y0);
+          for(const c of this.culls){c.update(this.clipFromLocal,this.cullFrustum,undefined,eye);const c1=performance.now();if(c1-c0>4)hookMark(`hook-cull:${c.mesh?.userData?.groupKey??'?'}`,c0,c1);c0=c1;}
           this.debugHookCull.push(k0,c0-k0);
         }
         this.debugHook.push(h0,performance.now()-h0);
@@ -154,12 +172,12 @@ export class InventoryTrees {
   /** Leave the frame and free every geometry and material (what the legacy layer's onRemove did). */
   remove() {
     if(this.cellIdleHandle){try{(typeof cancelIdleCallback==='function'?cancelIdleCallback:clearTimeout)(this.cellIdleHandle);}catch(_){}this.cellIdleHandle=0;}
-    this._unregister?.();this._unregister=null;
+    clearTimeout(this.cellGroundTimer);this._unregister?.();this._unregister=null;
     this.generation++;this.enabled=false;this.ready=false;
     this.clear();this.flushFades();this.map.off('moveend',this.move);
     for(const geometry of this.geometries.values())geometry.dispose();
     for(const material of this.materials.values())material.dispose();
-    this.geometries.clear();this.materials.clear();
+    this.geometries.clear();this.materials.clear();this.leafMap?.dispose();this.leafMap=null;
   }
   async load(root) {
     const generation=++this.generation;
@@ -185,7 +203,7 @@ export class InventoryTrees {
   setGroundBase(fn) {this.groundBase=fn||null;this.refreshGroundBases();}
   // A ground revision asks for its own rebuild (checked against the built lifts first); it no longer also invalidates the
   // residency, which made the next moveend ask again as 'view'.
-  refreshGroundBases() {this.groundRevision++;if(this.cellsActive){this.cellRelift=0;this.scheduleCellIdle();this.map.triggerRepaint();return;}if(this.enabled&&this.ready&&(this.meshes.length||this.rebuilds.pending))this.rebuilds.request('ground');this.map.triggerRepaint();}
+  refreshGroundBases() {this.groundRevision++;this.cellGrounds.revised();if(this.cellsActive){this.cellRelift=0;this.scheduleCellIdle();this.map.triggerRepaint();return;}if(this.enabled&&this.ready&&(this.meshes.length||this.rebuilds.pending))this.rebuilds.request('ground');this.map.triggerRepaint();}
   setAllotmentCanopyEnabled(value) {this.allotmentCanopyEnabled=!!value;this.residency.invalidate();if(this.enabled&&this.ready)this.rebuilds.request('setting');this.map.triggerRepaint();}
   setEnabled(value) {this.enabled=!!value;if(this.enabled)this.update();else this.clear();this.map.triggerRepaint();}
   setTheme(value) {
@@ -238,7 +256,9 @@ export class InventoryTrees {
     // The wanted tiles come from the area the next build covers: at street level the grid box, else the view box.
     const b=street?this.grid.wanted(c,view,buildKey):view;
     const tile=(lng,lat)=>[Math.floor((lng+180)/360*32768),Math.floor((1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*32768)];
-    const [x0,y1]=tile(b.west,b.south),[x1,y0]=tile(b.east,b.north),[cx,cy]=tile(c.lng,c.lat);
+    if(cells)this.setReach(c);
+    const area=cells?this.reachBox(b,c):b;
+    const [x0,y1]=tile(area.west,area.south),[x1,y0]=tile(area.east,area.north),[cx,cy]=tile(c.lng,c.lat);
     const wanted=[];
     for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const key=`15/${x}/${y}`;if(this.meta.has(key))wanted.push({key,d:(x-cx)**2+(y-cy)**2});}
     wanted.sort((a,b)=>a.d-b.d);const keys=new Set(wanted.slice(0,BUDGET).map(t=>t.key));
@@ -249,11 +269,29 @@ export class InventoryTrees {
     for(const [key,c] of this.pending)if(!keys.has(key)){c.abort();this.pending.delete(key);}
     this.queue=[...keys].filter(k=>!this.tiles.has(k)&&!this.pending.has(k));
     // The view boxes are read here, once per moveend; the frame's sync reuses them.
-    if(cells){this.cellNeed=growBox(view,PLACE_PAD_M);this.cellKeepBox=growBox(view,DROP_PAD_M);this.syncCells();this.pump();return;}
+    if(cells){this.cellNeed=growBox(area,PLACE_PAD_M);this.cellKeepBox=growBox(area,DROP_PAD_M);this.syncCells();this.pump();return;}
     // A waiting rebuild builds for the latest area anyway: no second reason for it.
     if(dropped)this.rebuilds.request('tile-drop');
     else if(!this.rebuilds.pending&&(street?this.grid.needsRebuild(c,view,buildKey):this.residency.needsRebuild(view,buildKey)))this.rebuilds.request('view');
     this.pump();
+  }
+  // How far trees stand from this eye: a street's reach near the ground, past the view from the air. The last model thins out there.
+  setReach(c) {
+    if(!this.style)return;
+    const k=reachScale(eyeHeightM(this.camera.zoom(),this.camera.pitch(),c.lat)),band=this.reach.bands[2];
+    band[2]=this.reachEdge[2]*k;band[3]=this.reachM=this.reachEdge[3]*k;
+  }
+  // A longer lens shows a far tree larger: the simplest model starts as much farther off.
+  setFocal() {
+    const f=focalOf(this.clipFromLocal.elements);if(!this.style||Math.abs(f-this.focalNow)<.01)return;
+    this.focalNow=f;const k=Math.max(1,f/STREET_FOCAL),b=this.reach.bands;
+    for(const i of [0,1])b[2][i]=b[1][i+2]=this.reachEdge[i]*k;
+  }
+  // The view box, and in a street the whole circle trees stand in: the view box ends at the ground some 230 m ahead of a rider.
+  reachBox(view,c) {
+    if(!this.style||this.reachM>this.reachEdge[3]*1.5)return view;
+    const box=growBox({west:c.lng,east:c.lng,south:c.lat,north:c.lat},this.reachM+48);
+    return {west:Math.min(view.west,box.west),east:Math.max(view.east,box.east),south:Math.min(view.south,box.south),north:Math.max(view.north,box.north)};
   }
   buildKey() {const z=this.camera.zoom();return `${z>=18}|${z>=ROSE_MIN_ZOOM}|${this.allotmentCanopyEnabled}${this.thin?`|thin${this.thin.beyondM}/${this.thin.keep}`:''}`;}
   // Frame budget notch 3 (src/canalRecall/engine/frameBudget.ts treeKept): beyond thin.beyondM of the view centre keep
@@ -302,7 +340,18 @@ export class InventoryTrees {
     const native=treeTypology({...tree,position:[x,south]});const t=variant?scopeAllotmentCrown(tree,native):native;
     const crownHex=t?(realLookOn('trees')?realFoliageHex(t.foliage,tree.id??`${tree.lng},${tree.lat}`):foliageDisplayHex(t.foliage)):null;
     const lobeColours=t?t.lobes.map(l=>new THREE.Color().set(treeCalmFlag()?calmFoliage(crownHex):crownHex).multiplyScalar([1,1.10,.86][l.tone])):null;
-    return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null};
+    return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null,model:t&&this.style?this.modelShape(tree,t,crownHex):null};
+  }
+  // `?treeStyle`: the tree's authored model, its size (height inside the inventory class, the species' measured crown
+  // width) and its crown colour, or null for the old crown.
+  modelShape(tree,t,crownHex) {
+    const species=normalizedTreeName(tree.species),kind=tree.source==='allotment-prior'?null:modelOf(species,t.archetype);if(!kind)return null;
+    let h=2166136261;for(const c of String(tree.id??`${tree.lng},${tree.lat}`))h=Math.imul(h^c.charCodeAt(0),16777619);
+    h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;h>>>=0;
+    const u=s=>((h>>>s)&255)/255,range=tree.height>0?heightClassRange(tree.heightClass):null;
+    const height=range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
+    const ratio=measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio);
+    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(.92+.16*u(8)),up,yaw:-u(16)*Math.PI*2,colour:freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23))};
   }
   rebuild() {
     // In cell mode the coalescer still carries setting / thin requests: their inputs are in buildKey, so syncCells resets.
@@ -365,7 +414,9 @@ export class InventoryTrees {
   }
   aerial() {try{const c=this.camera.center();return isAerialView(this.camera.zoom(),this.camera.pitch(),c.lat);}catch(_){return false;}}
   // One tree's instances (trunk, crown lobes, forks) at ground lift z0, as the rebuild appends them.
-  appendTree({x,south,t,lobeColours,bark},z0,append) {
+  appendTree({x,south,t,lobeColours,bark,model},z0,append) {
+    if(model){const p=[x,-south,z0],s=[model.side,model.side,model.up];
+      append(`tree-${model.kind}`,{p,s,rotation:model.yaw,color:model.colour});return;}
     append('wood',{p:[x,-south,z0+t.trunkHeight/2],s:[t.trunkWidth*2,t.trunkWidth*2,t.trunkHeight],color:bark});
     const co=Math.cos(t.rotation),si=Math.sin(t.rotation);
     for(let li=0;li<t.lobes.length;li++){const l=t.lobes[li];
@@ -468,8 +519,8 @@ export class InventoryTrees {
     this.cellQueue.push({trees,kind,key,variant:v});this.scheduleCellIdle();
   }
   // Each placed group's draw: a mesh at the batch's capacity, its fade attribute when dissolving is on.
-  cellMesh(key,cap,fades) {
-    const {wood,geometryKey,geometry,material}=this.groupDrawing(key);
+  cellMesh(key,cap,fades,lod) {
+    const {wood,geometryKey,geometry,material}=this.groupDrawing(key,lod);
     const m=new THREE.InstancedMesh(fades?fadeGeometry(THREE,geometry,fades):geometry,material,cap);
     m.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(3*cap),3);
     m.userData.wood=wood;m.userData.groupKey=key;m.userData.geometryKey=geometryKey;
@@ -484,7 +535,7 @@ export class InventoryTrees {
   syncCellMeshes() {
     for(const [key,b] of this.cellSet.batches){
       let c=this.cellCulls.get(key);
-      if(!c){c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades),true,this.groupDrawing(key).geometry);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
+      if(!c){const model=/^tree-/.test(key);c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades,model?'near':undefined),true,model?this.modelGeometry(key,'shadow'):this.groupDrawing(key).geometry,model?{shadowMaterial:this.groupDrawing(key,'shadow').material,bands:this.reach.bands,shadowM:()=>this.reach.shadowM*this.reachM/this.reachEdge[3],make:['far','speck'].map(l=>(cap,fades)=>this.cellMesh(key,cap,fades,l)),release:m=>{if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}}:null);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
       const r=c.regrown();if(!r)continue;
       for(const m of r.old){this.scene.remove(m);m.dispose?.();if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}
       this.meshes=this.meshes.filter(m=>!r.old.includes(m));this.meshes.push(c.mesh);for(const m of r.now)this.scene.add(m);
@@ -519,7 +570,7 @@ export class InventoryTrees {
     // uploaded). `?treesRedetailSwap=0`: every batch's meshes re-made, as before.
     if(this.redetailSwap){
       for(const [key,c] of this.cellCulls){
-        const d=this.groupDrawing(key);if(c.mesh.userData.geometryKey===d.geometryKey)continue;
+        if(c.far)continue;const d=this.groupDrawing(key);if(c.mesh.userData.geometryKey===d.geometryKey)continue;
         const fade=c.mesh.geometry.attributes.treeFade;
         const old=c.swapGeometry(fade?fadeGeometry(THREE,d.geometry,fade):d.geometry,d.geometry);
         c.mesh.userData.geometryKey=d.geometryKey;
@@ -541,7 +592,12 @@ export class InventoryTrees {
     if(!v.w)return null;const ex=v.x/v.w,ey=v.y/v.w;
     return {bands,eyeZ:Math.round(v.z/v.w),...this.cellSet.reach(ex,ey,bands)};
   }
-  cellGround() {const gb=this.groundBase;return gb?(lng,lat)=>gb([lng,lat])??0:null;}
+  // Placed on ground that has not loaded, a tree takes its neighbour's height and is read again (rendererShared/treeGround.ts).
+  cellGround() {let c=null;try{c=this.camera.center();}catch(_){/* no view yet */}return this.groundBase?this.cellGrounds.reader(this.groundBase,c):null;}
+  watchCellGround() {
+    const ms=this.cellGrounds.retryIn(performance.now());if(ms===null)return;
+    this.cellGroundTimer=setTimeout(()=>{this.cellGrounds.fired();if(this.cellsActive&&this.cellSet){this.cellRelift=0;this.scheduleCellIdle();}},ms);
+  }
   // Place the cells the view now needs, evict those it left. With `planes` (the frame's frustum, from beforeRender): every
   // frame, skipped when the clip matrix and the sources are unchanged. Without (moveend, an input change): the inputs are
   // checked (a reset) and a frame is asked for, which places.
@@ -557,7 +613,7 @@ export class InventoryTrees {
     this.cellSig=this.cellSourcesVersion;
     hitchBegin();
     try {
-      if(!this.cellNeed){const view=crownBounds(this.camera);this.cellNeed=growBox(view,PLACE_PAD_M);this.cellKeepBox=growBox(view,DROP_PAD_M);}
+      if(!this.cellNeed){const area=this.reachBox(crownBounds(this.camera),this.camera.center());this.cellNeed=growBox(area,PLACE_PAD_M);this.cellKeepBox=growBox(area,DROP_PAD_M);}
       // No dissolve while a handed-off set is drawn: the placed trees replace it where they stood.
       const now=performance.now(),fade=this.fadeOn&&!this.handoff&&!(now-(this.cellResetAt??-1e9)<50)?fadeClock(now):null;
       if(this.cellSet.leaving)this.cellSet.sweepLeaving(now);
@@ -570,11 +626,13 @@ export class InventoryTrees {
       // Lane tree-reach, opt-in (`?treesReach=1`; default off: every tree to the horizon): far cells thinned by the eye's distance (treeCells.ts REACH_BANDS).
       let reach=null;
       if(this.reachOn){const v=this.reachEye.set(0,0,1,0).applyMatrix4(this.reachInv.copy(this.clipFromLocal).invert());if(v.w)reach={ex:v.x/v.w,ey:v.y/v.w,ez:v.z/v.w};}
+      const eye=this.style?this.lodEyeAt():null;
       // Lane load-stretch (`?loadSlice` trees, engine/loadSlice.ts): placing also stops after TREE_PLACE_MS (the first cell always goes).
       const capped=!(this.handoff&&!this.handoffCap);
-      const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,capped?PLACE_TREES_PER_SYNC:Infinity,reach,capped&&this.placeSliceOn?s0+TREE_PLACE_MS:null);
+      const res=this.cellSet.sync(this.cellNeed,this.cellKeepBox,this.cellGround(),this.thinKeep(),fade,now,TREE_FADE_MS,{planes,margins:[FRUSTUM_PLACE_M,FRUSTUM_DROP_M]},evict,capped?PLACE_TREES_PER_SYNC:Infinity,reach,capped&&this.placeSliceOn?s0+TREE_PLACE_MS:null,undefined,this.style&&eye?{x:eye.x,y:eye.y,m:this.reachM}:null);
       hookMark(evict?'cells-sync-evict':res.placed?'cells-sync-place':'cells-sync',s0,performance.now());
       this.debugCells.syncs++;this.debugCells.rebanded=this.cellSet.stats.rebanded;this.debugCells.placed+=res.placed;this.debugCells.evicted+=res.evicted;
+      if(res.placed)this.watchCellGround();
       if(res.more){this.cellSig=null;this.debugCells.capped++;this.map.triggerRepaint();}
       if(res.placed||res.evicted){const m0=performance.now();this.syncCellMeshes();hookMark('cells-meshes',m0,performance.now());if(this.fadeOn){this.fadeUntil=Math.max(this.fadeUntil,now+TREE_FADE_MS+50);this.scheduleCellIdle();}this.map.triggerRepaint();}
       // The handed-off set goes once the cells hold the trees (every queued compile done, or 300 ms of compiles with some placed).
@@ -588,7 +646,7 @@ export class InventoryTrees {
     this.cellIdleHandle=typeof requestIdleCallback==='function'?requestIdleCallback(run,{timeout:250}):setTimeout(()=>run(null),16);
   }
   // Trees the view wants are still loading, compiling or being placed (tests wait for this before a picture).
-  busy() {return !!(this.enabled&&this.ready&&!this.suspended&&(this.pending.size||this.queue?.length||this.cellJob||this.cellQueue.length||this.handoff||this.rebuilds.pending||(this.cellsActive&&this.cellSig!==this.cellSourcesVersion)));}
+  busy() {return !!(this.enabled&&this.ready&&!this.suspended&&(this.pending.size||this.queue?.length||this.cellJob||this.cellQueue.length||this.handoff||this.rebuilds.pending||(this.cellsActive&&(this.cellSig!==this.cellSourcesVersion||this.cellRelift>=0||this.cellGrounds.waiting))));}
   // One idle slice of cell work, about a millisecond: dropped tiles evicted, then the nearest queued compile stepped,
   // then the ground re-lift, then dissolved cells swept. Reschedules itself while work remains.
   cellIdle(deadline) {
@@ -619,8 +677,9 @@ export class InventoryTrees {
         }
       }
       if(set&&this.cellRelift>=0&&left()){
-        const gb=this.cellGround();
+        const gb=this.cellGround();if(this.cellRelift===0)this.cellGrounds.begin();
         while(this.cellRelift>=0&&left()){const r=set.relift(gb,this.cellRelift,4);this.cellRelift=r.next;if(r.changed){this.debugCells.relifted+=r.changed;changed=true;}}
+        if(this.cellRelift<0)this.watchCellGround();
       }
       if(set?.leaving&&set.sweepLeaving(performance.now()))changed=true;
       if(changed&&set)this.syncCellMeshes();
@@ -631,7 +690,34 @@ export class InventoryTrees {
   }
   // One instanced draw for group `key` of `count` instances; `fill(mesh)` writes its matrices and colours.
   // Group `key`'s shared geometry and material (created once), and the geometry's key.
-  groupDrawing(key) {
+  // The eye in the batches' frame, from this frame's clip matrix.
+  lodEyeAt() {const v=this.reachEye.set(0,0,1,0).applyMatrix4(this.reachInv.copy(this.clipFromLocal).invert());return v.w?this.lodEye.set(v.x/v.w,v.y/v.w,v.z/v.w):null;}
+  leafTexture() {
+    if(this.leafMap)return this.leafMap;
+    const levels=leafAtlas(),t=new THREE.DataTexture(levels[0].data,levels[0].width,levels[0].height,THREE.RGBAFormat);
+    t.mipmaps=levels;t.generateMipmaps=false;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.needsUpdate=true;
+    return this.leafMap=t;
+  }
+  modelGeometry(key,lod) {
+    const id=`${key}/${lod}`;let g=this.geometries.get(id);
+    if(!g){const d=modelMesh(key,this.style??'clean',lod);g=new THREE.BufferGeometry();
+      for(const [name,a] of [['position',d.positions],['normal',d.normals],['color',d.colours]])g.setAttribute(name,new THREE.BufferAttribute(a,3));
+      g.setAttribute('bark',new THREE.BufferAttribute(d.bark,1));
+      if(d.uvs)g.setAttribute('uv',new THREE.BufferAttribute(d.uvs,2));
+      this.geometries.set(id,g);}
+    return g;
+  }
+  groupDrawing(key,lod='far') {
+    if(/^tree-/.test(key)){
+      // One material a model: each knows between which distances it is drawn.
+      const leaves=this.style==='lush'&&(lod==='near'||lod==='far'),name=`tree-${lod}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
+      if(!this.materials.has(name)){
+        const mat=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(leaves?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});
+        barkColours(mat);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});
+        this.materials.set(name,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);
+      }
+      return {wood:false,geometryKey:`${key}/${lod}`,geometry:this.modelGeometry(key,lod),material:this.materials.get(name)};
+    }
     const wood=key==='wood',cone=key.startsWith('cone-'),rose=key.startsWith('rose-');
     const geometryKey=wood?'wood':cone?'cone':rose?key:this.camera.zoom()>=18?'faceted-detail':'faceted';
     if(!this.geometries.has(geometryKey))this.geometries.set(geometryKey,

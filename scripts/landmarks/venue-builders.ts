@@ -8,7 +8,7 @@ import type {BuildingTools} from './cultural-builders';
 export const VENUE_WINDOW = {paneFront: 0.185, sillDepth: 0.46};
 /** Original silhouettes and facade details; no imported mesh or image textures. */
 export function buildVenueLandmark(id:string,w:number,d:number,b:BuildingTools){
- const shortFront=id==='embassy-free-mind'||id==='the-movies';
+ const shortFront=id==='embassy-free-mind';
  const angle=shortFront?Math.PI/2:0, width=shortFront?d:w, depth=shortFront?w:d;
  type Colour=Parameters<BuildingTools['add']>[1];
  let turn=0; // extra yaw for the end elevations
@@ -39,16 +39,5 @@ export function buildVenueLandmark(id:string,w:number,d:number,b:BuildingTools){
   for(const [a,y,h] of [[width*.69,14.8,3],[width*.45,17.8,3.1],[width*.25,20.9,1.9]]){box(0,y,z-.12,a,h,.6,'brick');box(0,y+h,z,a+.5,.22,.8,'stone');for(const x of [-a/2,a/2])box(x,y,z+.14,.3,h,.45,'stone');}
   win(0,15.3,z+.32,1.8,2.2,true);win(0,18.35,z+.32,1.3,2.2,true);gable(0,22.7,z,.24*width,1.2,.6,'stone');sphere(0,24.3,z,.28,'stone');
   for(const x of [-width*.44,width*.44]){box(x,16,0,.8,4,.8,'brick');box(x,20,0,1.1,.25,1.1,'stone');}
- }else if(id==='the-movies'){
-  // Low screening rooms behind the narrower white street house and marquee (Haarlemmerdijk 161, 0363100012171348,
-  // sits on the NW half of the combined footprint: x = -3.92 m, 9.26 m wide from lz = -0.71 m to +8.55 m).
-  box(0,0,-depth*.12,width*.95,7.3,depth*.72,'brick');box(0,7.3,-depth*.12,width*.96,.25,depth*.73,'slate');
-  const fw=9.26,fx=-3.92;box(fx,0,front-depth*.085,fw,13.7,depth*.16,'white');box(fx,13.7,front-depth*.085,fw+.3,.35,depth*.17,'stone');
-  for(const y of [5.9,9.7])for(const x of [fx-fw*.24,fx+fw*.24])win(x,y,front+.09,fw*.34,2.5);
-  box(fx,0,front+.1,fw*.86,3.4,.2,'dark');for(const x of [fx-fw*.23,fx+fw*.23])box(x,.2,front+.22,fw*.32,2.8,.15,'glass');
-  box(fx,3.5,front+.4,fw+.5,1.8,1.1,'stone');box(fx,3.7,front+1.02,fw+.2,1.4,.15,'white');
-  for(let y=3.85;y<4.9;y+=.25)box(fx,y,front+1.13,fw*.8,.04,.05,'dark');
-  for(let x=fx-fw/2;x<=fx+fw/2;x+=.5)for(const y of [3.56,5.14])sphere(x,y,front+1.13,.07,'gold');
-  sign('THE MOVIES',fx,5.2,front+.47,.12,'red');
  }else throw new Error(`No venue builder for ${id}`);
 }

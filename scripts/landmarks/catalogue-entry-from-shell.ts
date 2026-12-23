@@ -45,7 +45,9 @@ const entry: Record<string, unknown> = {
   ...(part ? {pandParts: [part]} : {}),
   spatialSuppression: false,
   footprint: {centre: src.anchor, headingDegrees: heading, lengthMetres: Math.round((Math.max(...zs) - Math.min(...zs)) * 10) / 10, widthMetres: Math.round((Math.max(...xs) - Math.min(...xs)) * 10) / 10},
-  surveyed: {anchor: src.anchor, northOffsetDegrees: 0, source: spec.surveyedSource},
+  // spec `northOffsetDegrees`: the native frame is the RD grid, which runs 0.41 deg off true north here; a row tens of metres long
+  // parts from its neighbours at the ends without it (-0.41 for Amsterdam)
+  surveyed: {anchor: src.anchor, northOffsetDegrees: typeof spec.northOffsetDegrees === 'number' ? spec.northOffsetDegrees : 0, source: spec.surveyedSource},
   // spec `groundAltitudeMetres`: a shell whose 3DBAG maaiveld lies below the street (a sunken court or basement read as
   // the pand's ground, Reade on the Overtoom 2026-12-12) is sunk by that much so its street wall stands on the pavement
   groundAltitudeMetres: typeof spec.groundAltitudeMetres === 'number' ? spec.groundAltitudeMetres : 0, facingOffsetDegrees: 0,
@@ -58,12 +60,14 @@ const cat = 'src/canalRecall/landmarks/manualCatalogue.json';
 // Textual union: the file carries Python-style floats (`8.0`) a JSON round trip would rewrite, so replace or append only this entry.
 let text = fs.readFileSync(cat, 'utf8');
 const list = JSON.parse(text) as {id: string}[];
-const body = JSON.stringify(entry, null, 1).split('\n').map(l => ' ' + l).join('\n');
+// some entries are indented by one space a level, some by two: an entry keeps its own
+const pad = (new RegExp(`\\n( +)"id": ${JSON.stringify(id)},`).exec(text)?.[1] ?? '  ').slice(0, -1).length > 1 ? '  ' : ' ';
+const body = JSON.stringify(entry, null, pad.length).split('\n').map(l => pad + l).join('\n');
 const at = list.findIndex(e => e.id === id);
 if (at >= 0) {
-  // entries are top-level objects opened by ' {' and closed by ' }' at indent 1; find this one by its id line
-  const start = text.lastIndexOf('\n {\n', text.indexOf(`\n  "id": ${JSON.stringify(id)},`));
-  const end = text.indexOf('\n }', start + 3) + 3;
+  // entries are top-level objects opened by '{' and closed by '}' at that indent; find this one by its id line
+  const start = text.lastIndexOf(`\n${pad}{\n`, text.indexOf(`\n${pad}${pad}"id": ${JSON.stringify(id)},`));
+  const end = text.indexOf(`\n${pad}}`, start + 3) + pad.length + 2;
   text = text.slice(0, start + 1) + body + text.slice(end);
 } else {
   const m = /\n {1,2}\}(?=\s*\]\s*$)/.exec(text);

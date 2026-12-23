@@ -25,14 +25,14 @@ import { LEGACY_LIGHT_RIG } from '../rendererShared/lightRig';
 import { GROUND_TONES, STREET_GROUND } from '../look/palette';
 import { BgtIndex, classOf, polygonBox, sectionWidths, toDm, wayWidths, type BgtPolygon, type SurfaceClass } from './bgtWidth';
 import { buildStreets, prepareWays, resolvePriorSidewalks, routeRibbon, shadowedWays, LIFT } from './streets';
-import { benchesAlong, bgtParkSurface, buildParks, cullCovered, decodeLine, encodeLine, playgroundKit, playgroundPiece, CULL_RES_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParksCell } from './parks';
+import { benchesAlong, bgtParkSurface, buildParks, cullCovered, decodeLine, encodeLine, playgroundPiece, CULL_RES_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParksCell } from './parks';
 import { closedRays, courtyardSurface, inBlockInterior, pixelVegetated, segmentsOf, vegetatedShare, BED_SHARE, COURTYARD_SURFACES, LAWN_SHARE, RAYS, SegmentIndex, type CourtyardsCell, type Segment as CourtyardSegment } from './courtyards';
 import { bandedInPolygon, buildWaterMask, maskDistance, midSpanLand, openUnderFootbridges, quayWallMesh, DITCH, QUAY, splitAtRings, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water';
 import { buildFarBlock, farBlockCells, farBlockOf, farBlocksWithin, farRadiusM, simplify, FAR_BLOCK_BUDGET, FAR_LIFT, FAR_MAX_M } from './farRing';
 import type { OsmGroundExtract, OsmWay } from './osmGround';
 import { bridgeWayBundles, capDeckSides, deckEdgeSides, roadEdgeSides, joinChains, setDeckSides, crossingDipOn, wayDeckGroups, wayDeckProfile, wayEndWindows, wayOpeningDeck, WAY_OPENING_PAST_M, WAY_OPENING_REACH_M } from './wayDecks';
 import { pointInRing, canalMouth, mouthFacts, parapetRuns, BAND_MARGIN_M, DECK_TOP_LIFT, FRAME, RAILING, WIDEN_PAST_WATER_M, WIDTH_PROBE_M, bandCorridor, deckWidths, flatDeckBody, isFlushDeck, movableLeaves, measuredDeckBody, measuredDeckTop, movableApproaches, movableFrame, APPROACH_MAX_M, type DeckBuildInfo } from './decks';
-import { binByBase, drapeFoot, drapeRange, DRAPE_MIN_M, DRAPE_SINK_M, footprintBase, frontBase, FRONT_MAX_RAISE_M, liftRanges } from './placement';
+import { binByBase, drapeFoot, drapeRange, DRAPE_MIN_M, DRAPE_SINK_M, footprintBase, frontBase, FRONT_MAX_RAISE_M, liftRanges, pieceBase, standsOn } from './placement';
 import { CAP_M, RAIL_VIADUCTS, STRIP_M, TOP_LIFT_M, capViaductFloor, floorZone, insideRing, planarRing, viaductMesh, type RailViaduct } from './railViaducts';
 import { routeAhead } from './route';
 import { PINNED_CROWNS, crownOverHigherEnd } from './bridgeCrowns';
@@ -1059,6 +1059,28 @@ test('front bases (lane F4): the street wall level over the yards, capped; feet 
   assert.deepEqual([grid[2], grid[5]], [Math.round((-1.5 - DRAPE_SINK_M) / 0.1), 50]);
 });
 
+test('standsOn: a tower takes the base of the building under it, everything else its own', () => {
+  const f = (id: string, pand?: string) => ({ properties: { id, ...(pand && { pand }) } });
+  const podium = f('NL.IMBAG.Pand.1'), tower = f('tower:NL.IMBAG.Pand.1', 'NL.IMBAG.Pand.1'), deck = f('passage:NL.IMBAG.Pand.1:1', 'NL.IMBAG.Pand.1');
+  const byId = (id: string) => (id === 'NL.IMBAG.Pand.1' ? podium : undefined);
+  assert.equal(standsOn(tower, byId), podium);
+  assert.equal(standsOn(tower, () => undefined), tower);
+  assert.equal(standsOn(deck, byId), deck);
+  assert.equal(standsOn(podium, byId), podium);
+});
+
+test('pieceBase: a building cut open for a street stands at one level, its deck clear of the street', () => {
+  const piece = (id: string, side: number, base: number | null | undefined, minHeight = 0) => ({ id, base, properties: { minHeight }, geometry: { type: 'Polygon', coordinates: [[[4.9, 52.3], [4.9 + side, 52.3], [4.9 + side, 52.3 + side], [4.9, 52.3 + side], [4.9, 52.3]]] } });
+  const base = (p: ReturnType<typeof piece>, all: ReturnType<typeof piece>[]) => pieceBase(p, all, f => f.base);
+  const a = piece('a', 4e-4, -1.16), b = piece('b', 3e-4, -4.04), sliver = piece('s', 4e-5, 2), deck = piece('d', 1e-4, -3.9, 4.5), high = piece('h', 1e-4, 0.5, 4.5);
+  const all = [a, b, sliver, deck, high];
+  assert.deepEqual([a, b, sliver, deck].map(p => base(p, all)), [-1.16, -1.16, -1.16, -1.16]);
+  assert.equal(base(high, all), 0.5, 'a street above the building keeps its headroom');
+  assert.equal(base(deck, [deck]), -3.9, 'no piece on the ground');
+  assert.equal(base(b, [piece('a', 4e-4, undefined), b]), undefined, 'waits for the relief');
+  assert.equal(base(piece('n', 4e-4, null), all), null);
+});
+
 test('shared-frame adapter maps the ground frame to Mercator like the facades', () => {
   const m = groundMercatorFromLocal();
   const [x, y] = [523.4, -1210.7], [lng, lat] = fromLocal(x, y);
@@ -1143,7 +1165,7 @@ test('regression: relief is present (Postjeskade polder side lower than the Here
 
 // ------------------------------------------------------------- streaming in the game (groundStore / groundCell)
 import { GroundStore, groundCrossing, toLocal as storeToLocal, fromLocal as storeFromLocal, GAME_ORIGIN } from './groundStore';
-import { buildCell, kitDeck as kitDeckOf, layersAt, packMesh, vertexNormals } from './groundCell';
+import { buildCell, type BuiltCell, kitDeck as kitDeckOf, layersAt, packMesh, vertexNormals } from './groundCell';
 import { ORIGIN } from '../threeBuildingFeatures';
 
 test('ground frame is the facades\' frame (duplicated to keep the worker bundle small)', () => {
@@ -1217,6 +1239,20 @@ const fsStore = () => new GroundStore(async path => {
   const bytes = readFileSync(`public/data/extracts/amsterdam/${path}`);
   return new Uint8Array(bytes[0] === 0x1f && bytes[1] === 0x8b ? gunzipSync(bytes) : bytes);
 });
+/**
+ * One store and its built cells for the tests that only read them: a 1 km cell takes ~15 s to build, and De Clercqstraat's
+ * was built seven times. A cell is the same whatever its store prepared before it (groundDeterminism.test.ts). A test
+ * that changes a cell, times a build or counts what a store did makes its own.
+ */
+let sharedStore: Promise<GroundStore> | undefined;
+const readStore = () => (sharedStore ??= (async () => { const store = fsStore(); await store.init(); return store; })());
+const sharedCells = new Map<string, Promise<BuiltCell>>();
+const readCell = (key: string, lod: 0 | 1 = 0): Promise<BuiltCell> => {
+  const id = `${key}/${lod}`;
+  let cell = sharedCells.get(id);
+  if (!cell) sharedCells.set(id, cell = readStore().then(async store => buildCell(await store.cellInput(key, lod))));
+  return cell;
+};
 
 // The main thread's store is prepareOnly (gameGround.ts): it keeps OSM ways without the areas and road surfaces without
 // kerbs and cover ways, because it only prepares cells. Preparing must come out the same as with the full extracts: the
@@ -1268,8 +1304,7 @@ test('GroundStore.init: a second call reuses the first load (the surface and its
 // byte-identical to the bridge lane's; the crown (1.66 m over the higher end) is pinned here, not only in pixels.
 for (const [id, lng, lat] of [['BRU0166', 4.87445, 52.37286], ['BRU0044', 4.8875, 52.3665], ['BRU0009', 4.88938, 52.37455]] as const) {
   test(`regression (streamed cell): ${id} deck is placed and street bands ride over it`, { skip: !haveCells }, async () => {
-    const store = fsStore();
-    await store.init();
+    const store = await readStore();
     const [x, y] = storeToLocal(lng, lat);
     let owner = '';
     for (const k of GroundStore.neighbours(store.cellAt(x, y))) { await store.prepareCell(k); if (store.decks(k).some(d => d.profile.id === id)) { owner = k; break; } }
@@ -1278,10 +1313,10 @@ for (const [id, lng, lat] of [['BRU0166', 4.87445, 52.37286], ['BRU0044', 4.8875
     let crown = -Infinity;
     for (let i = 0; i < deck.profile.x.length; i++) crown = Math.max(crown, store.surface.height(deck.profile.x[i], deck.profile.y[i]));
     assert.ok(crown - Math.max(...deck.ends) > 0.4, `crown ${crown.toFixed(2)} over ends ${deck.ends}`);
-    const cell = buildCell(await store.cellInput(owner, 0));
+    const cell = await readCell(owner, 0);
     assert.ok(cell.layers.deckBody && cell.layers.water && cell.layers.quay && cell.layers.land);
     assert.ok(cell.mask && cell.mask.texels.length === cell.mask.width * cell.mask.height * 2);
-    const far = buildCell(await store.cellInput(owner, 1));
+    const far = await readCell(owner, 1);
     assert.ok(far.stats.triangles < cell.stats.triangles * 0.6, 'LOD 1 lighter');
   });
 }
@@ -1292,8 +1327,7 @@ for (const [id, lng, lat] of [['BRU0166', 4.87445, 52.37286], ['BRU0044', 4.8875
  * `cutMesh` computes on the main thread from the geometry `gameGround.packedGeometry` builds (rawTiles).
  */
 test('worker-cut ground tiles are byte-identical to the main-thread cut (Jordaan + centre cells, packed and compact)', { skip: !haveCells }, async () => {
-  const store = fsStore();
-  await store.init();
+  const store = await readStore();
   const same = (a: ReturnType<typeof splitIntoTiles>, b: ReturnType<typeof splitIntoTiles>, what: string) => {
     if (a === null || b === null) { assert.equal(a, b, what); return; }
     assert.equal(a.length, b.length, `${what}: tile count`);
@@ -1309,7 +1343,7 @@ test('worker-cut ground tiles are byte-identical to the main-thread cut (Jordaan
   const keys = new Set([[4.8839, 52.3745], [4.8790, 52.3770], [4.8930, 52.3730]].map(([lng, lat]) => { const [x, y] = storeToLocal(lng, lat); return store.cellAt(x, y); }));
   let layers = 0, cut = 0;
   for (const key of keys) for (const lod of [0, 1] as const) {
-    const built = buildCell(await store.cellInput(key, lod));
+    const built = await readCell(key, lod);
     for (const cell of [built, compactCell(built)]) {
       const tiles = layerTiles(cell.layers, 3, 4000);
       assert.equal(tileTransferables(tiles).length, Object.values(tiles).reduce((n, t) => n + (t?.length ?? 0), 0));
@@ -1338,7 +1372,7 @@ test('detail level: a touch cell keeps every layer, with no bollards or furnitur
   const store = fsStore();
   await store.init();
   const [x, y] = storeToLocal(4.87445, 52.37286), key = store.cellAt(x, y);
-  const full = buildCell(await store.cellInput(key, 0)), touch = buildCell(await store.cellInput(key, 0, 'touch'));
+  const full = await readCell(key), touch = buildCell(await store.cellInput(key, 0, 'touch'));
   // Wall-clock build time is noisy under load (other test runs, other lanes): take the best of three interleaved builds of each.
   let fullMs = full.stats.buildMs, touchMs = touch.stats.buildMs;
   for (let i = 0; i < 2; i++) {
@@ -1357,8 +1391,8 @@ test('detail level: a touch cell keeps every layer, with no bollards or furnitur
   assert.ok(touchMs <= fullMs * 1.5, `touch build ${touchMs} ms against ${fullMs} (best of three)`);
 });
 
-test('regression (streamed cells): De Clercqstraat Bilderdijkstraat → Kostverlorenvaart reads as street at both LODs', { skip: !haveCells }, async () => {  const store = fsStore();
-  await store.init();
+test('regression (streamed cells): De Clercqstraat Bilderdijkstraat → Kostverlorenvaart reads as street at both LODs', { skip: !haveCells }, async () => {
+  const store = await readStore();
   const [x, y] = storeToLocal(DE_CLERCQSTRAAT.at[0], DE_CLERCQSTRAAT.at[1]), key = store.cellAt(x, y);
   const input = await store.cellInput(key, 0), ids = new Set(DE_CLERCQSTRAAT.ways), seen = new Set<number>();
   const ways = resolvePriorSidewalks([input.osm, ...input.osmAround].flatMap(e => (e ? prepareWays(e.ways, input.project) : [])).filter(w => !seen.has(w.id) && seen.add(w.id))).filter(w => ids.has(w.id));
@@ -1367,7 +1401,7 @@ test('regression (streamed cells): De Clercqstraat Bilderdijkstraat → Kostverl
   const keys = [key, ...GroundStore.neighbours(key).filter(k => k !== key && store.covers(k) && store.cellRect(k)[0] > store.cellRect(key)[0] && store.cellRect(k)[1] === store.cellRect(key)[1])];
   for (const lod of [0, 1] as const) {
     const cells = [];
-    for (const k of keys) cells.push(buildCell(await store.cellInput(k, lod)));
+    for (const k of keys) cells.push(await readCell(k, lod));
     const r = bandCoverage(cells, ways);
     assert.ok(r.share >= DE_CLERCQSTRAAT.minShare, `LOD ${lod}: ${(100 * r.share).toFixed(1)} % street, misses ${JSON.stringify(r.misses.slice(0, 5))}`);
   }
@@ -1533,13 +1567,7 @@ test('parks: BGT terrain classes map to park surfaces; streets and yards are not
   assert.equal(playgroundPiece('bench'), null);
 });
 
-test('parks: the default playground kit fits inside, apart and clear of the edge; benches follow a path at the spacing, facing it', () => {
-  const rect: Vec2[] = [[0, 0], [30, 0], [30, 20], [0, 20], [0, 0]];
-  const kit = playgroundKit([rect]);
-  assert.deepEqual(kit.map(k => k.k), ['sandpit', 'swing', 'slide']);
-  for (const k of kit) assert.ok(k.p[0] >= 2.2 && k.p[0] <= 27.8 && k.p[1] >= 2.2 && k.p[1] <= 17.8, `${k.k} inside`);
-  for (let i = 0; i < kit.length; i++) for (let j = i + 1; j < kit.length; j++) assert.ok(Math.hypot(kit[i].p[0] - kit[j].p[0], kit[i].p[1] - kit[j].p[1]) >= 6);
-  assert.equal(playgroundKit([[[0, 0], [4, 0], [4, 4], [0, 4], [0, 0]]]).length, 0, 'too small for a kit');
+test('parks: benches follow a path at the spacing, facing it', () => {
   const benches = benchesAlong([[[0, 0], [100, 0]]], 40, 2, () => true);
   assert.deepEqual(benches.map(b => b.p.map(v => +v.toFixed(3))), [[20, 2], [60, 2]]);
   // Left of an eastbound path, facing south (toward it): a = −π/2.
@@ -1571,6 +1599,10 @@ test('parks: surfaces drape between the OSM areas and the street bands; furnitur
   for (let i = 2; i < f.positions.length; i += 3) top = Math.max(top, f.positions[i]);
   assert.ok(top > 4.5 && top < 5, `lamp head ${top}`);
   const far = buildParks(cell, ground, 1);
+  // A park cycle path repeats a fietspad of the road survey and takes its colour: grey there, grey here (5_-2, Diemerpark).
+  const path: ParksCell = { ...cell, surfaces: [{ k: 'cycle', r: [sq(0, 0, 4)] }] };
+  assert.deepEqual(Object.keys(buildParks(path, ground, 0).layers).filter(l => l === 'cycle' || l === 'asphalt'), ['cycle']);
+  assert.deepEqual(Object.keys(buildParks(path, ground, 0, undefined, false, undefined, { greyCycle: x => x < 4 }).layers).filter(l => l === 'cycle' || l === 'asphalt'), ['asphalt']);
   assert.ok(far.layers.lawn && far.layers.hedge && !far.layers.furniture, 'far ring: surfaces and hedges, no furniture');
   assert.ok(far.layers.lawn!.indices.length < lawn.indices.length);
 });
@@ -1827,14 +1859,13 @@ test('houseboat berths: the polygon-box prefilter (lane E6 #219) gives the same 
 
 const haveBoats = existsSync('public/data/extracts/amsterdam/houseboats.json') && existsSync('public/data/extracts/amsterdam/own-ground-osm-v1/cells.json');
 test('regression (houseboats, user 2026-10-14): no houseboat in the Frederik Hendrikbuurt / Westerkanaal / Spaarndammerbuurt cells lies under land', { skip: !haveBoats }, async () => {
-  const store = fsStore();
-  await store.init();
+  const store = await readStore();
   const boats = (JSON.parse(readFileSync('public/data/extracts/amsterdam/houseboats.json', 'utf8')).boats as { id: string; ring: [number, number][] }[]).map(b => ({ id: b.id, ring: b.ring.map(([lng, lat]) => storeToLocal(lng, lat)) }));
   let total = 0;
   const covered: unknown[] = [];
   for (const key of HOUSEBOAT_LAND_CELLS) {
     if (!store.covers(key)) continue;
-    const r = houseboatsOnLand(buildCell(await store.cellInput(key, 0)), boats);
+    const r = houseboatsOnLand(await readCell(key), boats);
     total += r.boats; covered.push(...r.covered.map(c => ({ key, ...c })));
   }
   assert.ok(total > 300, `boats checked: ${total}`);
@@ -1935,10 +1966,9 @@ test('junction markings: a side street gives way with shark teeth, a signalised 
 });
 
 test('regression (Nassaukade / Frederik Hendrikplantsoen, OSM n2306196651, user 2026-10-14): the junction carries its road paint', { skip: !haveCells }, async () => {
-  const store = fsStore();
-  await store.init();
+  const store = await readStore();
   const [x, y] = storeToLocal(4.8776303, 52.3785795);
-  const cell = buildCell(await store.cellInput(store.cellAt(x, y), 0));
+  const cell = await readCell(store.cellAt(x, y));
   const area = (layer: 'paint' | 'cycle') => {
     const mesh = cell.layers[layer]!, p = mesh.positions, idx = mesh.indices;
     let a = 0;
@@ -2180,11 +2210,10 @@ test('regression (streamed cell): a courtyards-v1 lawn draws in the muted garden
 // the pair interleaved per triangle and the grass shimmered through the paving in shards that crawled with the
 // camera (Rembrandtplein, 2026-10-23). The paved fill is cut where the green is, so nothing is drawn over it.
 test('regression (streamed cell): Rembrandtplein\'s grass beds are cut out of the square\'s paving', { skip: !haveCells }, async () => {
-  const store = fsStore();
-  await store.init();
+  const store = await readStore();
   const [x, y] = storeToLocal(4.8966, 52.3662), key = store.cellAt(x, y);
   const input = await store.cellInput(key, 0);
-  const cell = buildCell(input);
+  const cell = await readCell(key);
   assert.ok((cell.stats.greenCut ?? 0) > 0, 'green rings are cut out of the paved fills');
   assert.ok((cell.stats.byLayer.square ?? 0) > 0, 'the square itself is still drawn');
   // Every OSM green ring near the square: no paved area triangle covers any point inside it.
@@ -2217,11 +2246,10 @@ test('regression (streamed cell): Rembrandtplein\'s grass beds are cut out of th
 // under it — 9 cm at p99 in the park cells — and the bare land poked through the grass as beige specks (the
 // Vondelpark lawn once its fill stopped hiding them). drapeBisect now splits a fill that would sag under the land.
 test('regression (streamed cell): no green fill sags under the land it covers (Vondelpark)', { skip: !haveCells }, async () => {
-  const store = fsStore();
-  await store.init();
+  const store = await readStore();
   const [x, y] = storeToLocal(4.8780, 52.35385), key = store.cellAt(x, y);
   const input = await store.cellInput(key, 0);
-  const cell = buildCell(input);
+  const cell = await readCell(key);
   const rings = [
     ...(input.osm?.areas ?? []).filter(a => a.kind === 'grass' || a.kind === 'park' || a.kind === 'wood')
       .flatMap(a => a.rings.map(r => r.slice(0, -1).map(q => input.project(q)))),
@@ -2677,7 +2705,7 @@ test('GroundStore: paced planning on the page places the same decks, cuts and wa
     const realSetTimeout = globalThis.setTimeout;
     if (paced) {
       g.document = {};
-      (globalThis as { setTimeout: unknown }).setTimeout = (fn: () => void, ms?: number) => { yields++; return realSetTimeout(fn, ms); };
+      (globalThis as { setTimeout: unknown }).setTimeout = (fn: () => void) => { yields++; return setImmediate(fn); }; // a task per step, without the timer's 1 ms wait
     }
     try {
       const keys = places.map(([lng, lat]) => { const [x, y] = storeToLocal(lng, lat); return store.cellAt(x, y); });

@@ -11,9 +11,11 @@
  *   sky      the clear colour (look/sunny.ts SKY.zenith); fog: the depth fade and draw limit (fog.ts).
  * The sun's shadow map covers the box the game fits about the view centre (shadow.ts).
  */
+import { readBrickOf } from '../look/stockBrickRead.ts';
 import { modelBaseOf } from '../ownGround/modelBases.ts';
 import { chunkFrontsOn } from '../ownGround/chunkBases.ts';
 import { frontBase } from '../ownGround/placement.ts';
+import { frontPointsOf, shopBaseOn, shopFrontBase } from '../ownGround/shopBase.js';
 import { levelRing } from '../ownGround/rowLevels.ts';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -139,11 +141,13 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   const riderGround = view.aerial || !fwd2 ? 0 : surfaceRiderPose(ground.store.surface.height.bind(ground.store.surface), cxl, cyl, fwd2, 1.2).z;
   N.riderGroundM = Number.isFinite(riderGround) ? Math.round(riderGround * 100) / 100 : 0;
   if (Number.isFinite(riderGround)) eye[2] += riderGround;
-  const baseOf = (ring: [number, number][]): number | null => {
+  const baseOf = (ring: [number, number][], props?: Record<string, unknown> | null): number | null => {
     const local = levelRing(ring.map(p => toLocal(p[0], p[1])));
     if (!ground.store.reliefCovered(local[0][0], local[0][1])) return null;
     if (!local.every(p => ground.store.hasRelief(p[0], p[1]))) return null;
-    return frontBase(local, height).base;
+    const base = frontBase(local, height).base;
+    const fronts = shopBaseOn() ? frontPointsOf(props) : null;
+    return fronts ? shopFrontBase(local, fronts.map(p => toLocal(p[0], p[1]) as [number, number]), base, height) : base;
   };
 
   // ---- world cells ------------------------------------------------------------------------------------------------
@@ -245,7 +249,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
   const byId = new Map([...detail, ...kitParts].map(f => [String(f.properties.id), f]));
   for (const ch of chunks) {
     const ranges = new Map(ch.ranges.filter(r => r.id).map(r => [String(r.id), { start: r.start, count: r.count }]));
-    liftRanges(ch.positions, ranges, [...ranges.keys()], new Map(), id => { const f = byId.get(id); return f ? baseOf(ringOf(f.geometry)) : null; }, Infinity, () => 0, 1, relief);
+    liftRanges(ch.positions, ranges, [...ranges.keys()], new Map(), id => { const f = byId.get(id); return f ? baseOf(ringOf(f.geometry), f.properties as any) : null; }, Infinity, () => 0, 1, relief);
   }
   T.detail = ms(t); N.detail = detail.length;
 
@@ -385,7 +389,7 @@ export async function renderNodeFrame(view: NodeView, opts: NodeFrameOptions): P
       }
       if (isChunk && fitScene) glb = { ...glb, materials: [...glb.materials, ...fitScene.materials], primitives: [...glb.primitives, ...fitScene.primitives.map(p => ({ ...p, material: p.material + glb.materials.length }))] };
       const chunk = isChunk ? await separateChunkPands(glb) : null;
-      const md = modelDraws(chunk ? chunk.scene : glb, M, envL, `model/${spec.id}`, { atlas, year: typeof (spec as any).bagYear === 'number' ? (spec as any).bagYear : null, exposure: (spec as any).wallExposure ?? null });
+      const md = modelDraws(chunk ? chunk.scene : glb, M, envL, `model/${spec.id}`, { atlas, year: typeof (spec as any).bagYear === 'number' ? (spec as any).bagYear : null, exposure: (spec as any).wallExposure ?? null, readBrick: readBrickOf(String(spec.id)) });
       if (!isChunk && fitScene) md.push(...modelDraws(fitScene, M, envL, `retail-fit/${spec.id}`));
       if (chunk) {
         const lifted = await liftChunkPands(md, chunk.owners, (x, y) => {

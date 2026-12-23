@@ -23,12 +23,14 @@
 import * as THREE from 'three';
 import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG, slotForMaterial, slotLayerOf, slotTintBytes, type SlotVariantHints } from '../look/cityLook.ts';
 import { isWhiteWord } from '../look/materialSlotInference.ts';
-import { glassCoherentEnabled, glassReflectInto, glassViewCoherentInto, glassViewEnabled, glassViewInto } from '../look/glassReflect.ts';
+import { glassCoherentEnabled, PANE_NONE, glassReflectInto, glassViewCoherentInto, glassViewEnabled, glassViewInto } from '../look/glassReflect.ts';
 import type { WallExposure } from '../look/chunkWallExposure.ts';
 import { sampleAtlas, type Atlas } from './atlas.ts';
 import { lambert, linearToSrgb, pow22, sunFacing } from './light.ts';
 import type { SurfaceEnv } from './surfaceMaterial.ts';
 import type { ShadeInput, WorldMaterial } from './worldRaster.ts';
+import { readHouseWall, readStockBrick } from '../look/wallFit.ts';
+import type { ReadBrick } from '../look/stockBrickRead.ts';
 import type { GlbScene } from '../glbRaster/load.ts';
 
 const SKY_TINT = [0.035, 0.05, 0.07];
@@ -42,7 +44,7 @@ type GlbPrimitive = GlbScene['primitives'][number];
 export type SlotPick = { layer: number; tint: [number, number, number]; flat?: { layer: number; tint: [number, number, number] }; reflect?: true };
 
 /** The slot a GLB material takes under the city look (dress with `infer`), or null when it keeps its own material. */
-export function slotPickFor(m: GlbMaterial, prim: Pick<GlbPrimitive, 'colors'>, context: { year?: number | null; exposure?: WallExposure | null } = {}): SlotPick | null {
+export function slotPickFor(m: GlbMaterial, prim: Pick<GlbPrimitive, 'colors'>, context: { year?: number | null; exposure?: WallExposure | null; readBrick?: ReadBrick | null } = {}): SlotPick | null {
   // GLTFLoader's material as slotForMaterial reads it: the linear factor as a Color (hex in sRGB), BLEND transparent.
   const fake = {
     name: m.name, userData: { ...(m.extras ?? {}) }, color: new THREE.Color().setRGB(m.baseColor[0], m.baseColor[1], m.baseColor[2], THREE.LinearSRGBColorSpace),
@@ -51,8 +53,11 @@ export function slotPickFor(m: GlbMaterial, prim: Pick<GlbPrimitive, 'colors'>, 
   };
   const found = slotForMaterial(fake, true);
   if (!found) return null;
+  const isWall = found.slot === 'brick' || found.slot === 'accent', house = isWall ? readHouseWall(found.tint, context.readBrick) : null;
+  if (house) Object.assign(found, { tint: house, source: null, white: null });
+  else if (!found.source && isWall) found.tint = readStockBrick(found.tint, context.readBrick);
   const hints: SlotVariantHints = { year: context.year ?? null, white: found.inferred && isWhiteWord(m.name), source: found.source,
-    ...(found.white ? { whitePoint: found.white } : {}), ...(context.exposure ? { exposure: context.exposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
+    ...(found.white ? { whitePoint: found.white } : {}), ...(context.exposure && !house ? { exposure: context.exposure } : {}), ...(found.windowGrid ? { windowGrid: true } : {}) };
   const t = slotTintBytes(found.slot, found.tint, hints.source, undefined, hints.whitePoint, hints.exposure, false, true);
   // The window-grid flag (cityWindowGrid) is not drawn here: the wall keeps its slot cell.
   const ordinal = slotLayerOf(found.slot, hints), layer = ordinal >= WINDOW_GRID_LAYER_FLAG ? ordinal - WINDOW_GRID_LAYER_FLAG : ordinal;
@@ -129,7 +134,7 @@ export function slotMaterial(pick: SlotPick, atlas: Atlas, env: SurfaceEnv, posi
       if (view && layer === STOCK_GLASS) {
         const ex = env.eye[0] - s.px, ey = env.eye[1] - s.py, ez = env.eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;
         rn[0] = nx; rn[1] = ny; rn[2] = nz; rv[0] = ex / el; rv[1] = ey / el; rv[2] = ez / el;
-        if (coherent) glassViewCoherentInto(rn, rv, 0.5, 0.5, radd); else glassViewInto(rn, rv, 0.5, radd);
+        if (coherent) glassViewCoherentInto(rn, rv, 0.5, 0.5, radd, { ...PANE_NONE, row: [s.px, s.py, s.pz, el] }); else glassViewInto(rn, rv, 0.5, radd);
         for (let k = 0; k < 3; k++) out[k] = linearToSrgb(radd[k]);
       } else if (pick.reflect && sky) {
         const ex = env.eye[0] - s.px, ey = env.eye[1] - s.py, ez = env.eye[2] - s.pz, el = Math.hypot(ex, ey, ez) || 1;

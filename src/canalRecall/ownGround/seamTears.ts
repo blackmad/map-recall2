@@ -9,8 +9,8 @@
 // The measure: every boundary edge of the ground surface layers (groundAudit.ts SURFACE_LAYERS) is compared with the
 // boundary edges running the other way along it within SEAM_ON_EDGE_M (its neighbours across the seam, any surface
 // layer). At its ends and at every neighbour vertex on it, the edge standing SEAM_MIN_DZ_M to SEAM_MAX_DZ_M over the
-// neighbour opens a slit under it: its area is the integral of that height difference along the edge. Each slit counts
-// once, from its higher side. A seam with a face drawn along it (kerb, quay, deck body, furniture: SEAM_FACE_LAYERS) is
+// neighbour, or half-way between two of those points, opens a slit under it: its area is the integral of that height
+// difference along the edge. Each slit counts once, from its higher side. A seam with a face drawn along it (kerb, quay, deck body, furniture: SEAM_FACE_LAYERS) is
 // closed.
 //
 // The fix (`skirtSeams`, default on, off: `?seamSkirts=0`): each such edge hangs a skirt, a vertical strip of its own
@@ -27,12 +27,19 @@ export const SEAM_ON_EDGE_M = 0.03;
 export const SEAM_MIN_DZ_M = 0.005;
 /** Steps over this are another class (a deck end, a quay), never skirted. */
 export const SEAM_MAX_DZ_M = 0.3;
-/** A skirt reaches this far under the neighbour's edge. */
-export const SKIRT_OVERLAP_M = 0.02;
+/** A skirt reaches this far under the neighbour's edge. 2 cm until 2026-12-23: a kerb strip's side then ended 1 to 3 cm over a
+ * street that lies a little lower beside its edge, a thin line of sky along 2.5 km of kerb in one kilometre square. */
+export const SKIRT_OVERLAP_M = 0.06;
 /** Layers whose near-vertical triangles close a seam they stand on. */
 export const SEAM_FACE_LAYERS: readonly GroundLayer[] = ['kerb', 'quay', 'deckBody', 'furniture', 'hedge'];
 /** Edges longer than this are not measured (a cell is 1 km). */
 const MAX_EDGE_M = 2000;
+/** Pavement whose edge no neighbour meets: over a car park or a yard that runs on under it, the step had no side at all. */
+export const FREE_EDGE_LAYERS: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['paving', 'klinker', 'brick', 'asphalt', 'cycle', 'garden', 'park', 'lawn']);
+/** The least step a free edge hangs a side over, and how far outside the edge the ground is read, metres. */
+export const FREE_MIN_DZ_M = 0.04, FREE_PROBE_M = 0.06;
+/** And the deepest: the side of a bridge's ramp stands up to a metre over the bank beside it (52.37536, 4.84768), where a seam's own limit left it open. groundCell.ts keeps the ones over SEAM_MAX_DZ_M on ramps only: elsewhere they hung as curtains in the opening under a bridge. */
+export const FREE_MAX_DZ_M = 1.5;
 /** A face this close (plan) to a seam point closes it. */
 const FACE_NEAR_M = 0.06;
 /** Vertical tolerance (m) for a face's z span to overlap a ground seam (rejects overhead viaduct walls metres above). */
@@ -62,7 +69,7 @@ export function seamTears(layers: Layers, surface: readonly GroundLayer[] = SEAM
  * a skirt has no area in plan, so it adds no border, and the edge it hangs from is no border any more; its faces close
  * seams (the kerb's). So only a neighbour of a skirted edge can gape anew; a tear the caller left unskirted is not listed.
  */
-export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEAM_LAYERS): { first: SeamTears; after(skirted: ReadonlySet<SeamEdge>, layers: Layers): SeamEdge[] } {
+export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEAM_LAYERS): { first: SeamTears; after(skirted: ReadonlySet<SeamEdge>, layers: Layers): SeamEdge[]; free(layers: Layers): SeamEdge[] } {
   const out: SeamTears = { m2: 0, edges: 0, byLayer: {}, list: [] };
   const Q = 100, B = 2;
   const gkey = (gx: number, gy: number) => (gx + 32768) * 65536 + (gy + 32768);
@@ -73,14 +80,20 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
   // each claiming the buckets within B/4.
   const bucketSeg = (grid: Map<number, number[]>, ax: number, ay: number, bx: number, by: number, i: number) => {
     const n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) / (B / 4))), pad = B / 4;
+    let px0 = NaN, px1 = NaN, py0 = NaN, py1 = NaN;
     for (let s = 0; s <= n; s++) {
       const x = ax + ((bx - ax) * s) / n, y = ay + ((by - ay) * s) / n;
-      for (let gx = Math.floor((x - pad) / B); gx <= Math.floor((x + pad) / B); gx++) for (let gy = Math.floor((y - pad) / B); gy <= Math.floor((y + pad) / B); gy++) {
+      const x0 = Math.floor((x - pad) / B), x1 = Math.floor((x + pad) / B), y0 = Math.floor((y - pad) / B), y1 = Math.floor((y + pad) / B);
+      if (x0 === px0 && x1 === px1 && y0 === py0 && y1 === py1) continue; // the sample before claimed these
+      px0 = x0; px1 = x1; py0 = y0; py1 = y1;
+      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
         const k = gkey(gx, gy), list = grid.get(k) ?? grid.set(k, []).get(k)!;
         if (list[list.length - 1] !== i) list.push(i);
       }
     }
   };
+  /** Edges with a side hung under them already. */
+  const closed = new Set<number>();
   for (const layer of surface) {
     const m = layers[layer]; if (!m) continue;
     const p = m.positions, ix = m.indices, nv = p.length / 3;
@@ -88,19 +101,25 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
     let nIds = 0;
     for (let v = 0; v < nv; v++) { const s = ids.slot(Math.round(p[v * 3] * Q), Math.round(p[v * 3 + 1] * Q)); if (ids.val[s] < 0) ids.val[s] = nIds++; canon[v] = ids.val[s]; }
     const count = new PairTable(ix.length);
-    for (let t = 0; t < ix.length; t += 3) for (let e = 0; e < 3; e++) { const a = canon[ix[t + e]], b = canon[ix[t + (e + 1) % 3]]; if (a !== b) { const s = a < b ? count.slot(a, b) : count.slot(b, a); count.val[s] = count.val[s] < 0 ? 1 : count.val[s] + 1; } }
+    // A side already hung under an edge (two vertical triangles) closes that edge, so it is not measured; but it stays a
+    // border, and a sliver beside it goes on finding it across (Vossiusstraat, 2026-12-22: 0.17 m2 reported on a closed seam).
+    const upright = (t: number) => { const i0 = ix[t] * 3, i1 = ix[t + 1] * 3, i2 = ix[t + 2] * 3; return Math.abs((p[i1] - p[i0]) * (p[i2 + 1] - p[i0 + 1]) - (p[i1 + 1] - p[i0 + 1]) * (p[i2] - p[i0])) < 1e-9; };
+    for (let t = 0; t < ix.length; t += 3) if (!upright(t)) for (let e = 0; e < 3; e++) { const a = canon[ix[t + e]], b = canon[ix[t + (e + 1) % 3]]; if (a !== b) { const s = a < b ? count.slot(a, b) : count.slot(b, a); count.val[s] = count.val[s] < 0 ? 1 : count.val[s] + 1; } }
+    const hung = new Set<number>();
+    for (let t = 0; t < ix.length; t += 3) if (upright(t)) for (let e = 0; e < 3; e++) { const a = canon[ix[t + e]], b = canon[ix[t + (e + 1) % 3]]; if (a !== b) hung.add(a < b ? count.slot(a, b) : count.slot(b, a)); }
     for (let t = 0; t < ix.length; t += 3) {
       const i0 = ix[t], i1 = ix[t + 1], i2 = ix[t + 2];
       const ccw = (p[i1 * 3] - p[i0 * 3]) * (p[i2 * 3 + 1] - p[i0 * 3 + 1]) - (p[i1 * 3 + 1] - p[i0 * 3 + 1]) * (p[i2 * 3] - p[i0 * 3]);
       if (Math.abs(ccw) < 1e-9) continue;
       const tri = ccw > 0 ? [i0, i1, i2] : [i0, i2, i1];
       for (let e = 0; e < 3; e++) {
-        const u = tri[e], v = tri[(e + 1) % 3], a = canon[u], b = canon[v];
-        if (a === b || count.val[a < b ? count.slot(a, b) : count.slot(b, a)] !== 1) continue;
+        const u = tri[e], v = tri[(e + 1) % 3], a = canon[u], b = canon[v], at = a < b ? count.slot(a, b) : count.slot(b, a);
+        if (a === b || count.val[at] !== 1) continue;
         const ax = p[u * 3], ay = p[u * 3 + 1], bx = p[v * 3], by = p[v * 3 + 1], dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
         // Over MAX_EDGE_M (or not finite) is no ground piece's border but a sentinel or a whole-cell quad: not measured.
         if (len < 0.05 || !(len <= MAX_EDGE_M)) continue;
         const i = edges.length;
+        if (hung.has(at)) closed.add(i);
         edges.push(layer, u, v, t / 3, ax, ay, p[u * 3 + 2], bx, by, p[v * 3 + 2], dx, dy, len);
         bucketSeg(egrid, ax, ay, bx, by, i);
       }
@@ -185,7 +204,8 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
       // Within reach of E's line at all.
       if (!again && segDist(F.ax, F.ay, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(F.bx, F.by, E.ax, E.ay, E.bx, E.by) > SEAM_ON_EDGE_M && segDist(E.ax, E.ay, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M && segDist(E.bx, E.by, F.ax, F.ay, F.bx, F.by) > SEAM_ON_EDGE_M) continue;
       opp.push(j);
-      for (const [x, y] of [[F.ax, F.ay], [F.bx, F.by]]) {
+      for (let end = 0; end < 2; end++) {
+        const x = end ? F.bx : F.ax, y = end ? F.by : F.ay;
         const t = ((x - E.ax) * E.dx + (y - E.ay) * E.dy) / (E.len * E.len);
         if (t <= 0 || t >= 1) continue;
         if (Math.abs((x - E.ax) * E.dy - (y - E.ay) * E.dx) / E.len > SEAM_ON_EDGE_M) continue;
@@ -194,6 +214,10 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
     }
     if (!again) for (const j of opp) opps.push(j);
     if (!opp.length) return null;
+    ts.sort((a, b) => a - b);
+    // And half-way between them: an edge that starts and ends at a kerb was read as closed though nothing stands along it
+    // (Dickenslaan 52.32378, 4.94575: pavement beside a crossing strip drawn as street, 5.6 m of sky under it).
+    for (let k = ts.length - 1; k > 0; k--) if ((ts[k] - ts[k - 1]) * E.len > 4 * FACE_NEAR_M) ts.push((ts[k] + ts[k - 1]) / 2);
     ts.sort((a, b) => a - b);
     let area = 0, depth = 0, prevT = -1, prevD = 0;
     for (const t of ts) {
@@ -211,7 +235,7 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
   for (let i = 0; i < edges.length; i++) {
     from[i] = opps.length;
     const e = tearOf(i, false);
-    if (!e) continue;
+    if (!e || closed.has(i)) continue;
     out.edges++; out.m2 += e.m2;
     out.byLayer[e.layer] = (out.byLayer[e.layer] ?? 0) + e.m2;
     out.list.push(e); listed.push(i);
@@ -219,12 +243,48 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
   from[edges.length] = opps.length;
   return {
     first: out,
+    /**
+     * The seams above need two borders that meet. A pavement along an OSM car park has none: the car park's fill runs on
+     * under it (citywide the most common step without a side, some 9 in 10 of those in Holendrecht). So every paved
+     * border edge no neighbour meets reads the surface just outside it, and where that lies lower, the step is listed.
+     */
+    free(now) {
+      const points: number[] = [], probes: { i: number; from: number; to: number }[] = [];
+      for (let i = 0; i < edges.length; i++) {
+        const E = edges.at(i, self);
+        if (closed.has(i) || !FREE_EDGE_LAYERS.has(E.layer) || E.len < 0.2) continue;
+        opp.length = 0;
+        for (let k = from[i]; k < from[i + 1]; k++) opp.push(opps[k]);
+        const n = Math.max(1, Math.min(200, Math.round(E.len))), at = points.length;
+        for (let s = 0; s < n; s++) {
+          const t = (s + 0.5) / n, x = E.ax + E.dx * t, y = E.ay + E.dy * t, z = across(x, y);
+          if (z === z) continue;
+          // The piece lies left of u → v: outside is to the right.
+          points.push(x + (E.dy / E.len) * FREE_PROBE_M, y - (E.dx / E.len) * FREE_PROBE_M);
+        }
+        if (points.length > at) probes.push({ i, from: at, to: points.length });
+      }
+      const below = surfaceBelow(now, surface, points), list: SeamEdge[] = [];
+      for (const q of probes) {
+        const E = edges.at(q.i, self);
+        let depth = 0, area = 0;
+        const step = E.len / Math.max(1, Math.min(200, Math.round(E.len)));
+        for (let k = q.from; k < q.to; k += 2) {
+          const x = points[k], y = points[k + 1], t = ((x - E.ax) * E.dx + (y - E.ay) * E.dy) / (E.len * E.len), z = E.az + (E.bz - E.az) * t, zo = below(x, y), d = z - zo;
+          if (!(d >= FREE_MIN_DZ_M && d <= FREE_MAX_DZ_M) || faced(E.ax + E.dx * t, E.ay + E.dy * t, zo, z)) continue;
+          if (d > depth) depth = d;
+          area += d * step;
+        }
+        if (depth > 0) list.push({ layer: E.layer, u: E.u, v: E.v, tri: E.tri, depth, m2: area, x: (E.ax + E.bx) / 2, y: (E.ay + E.by) / 2 });
+      }
+      return list;
+    },
     after(skirted, now) {
       out.list.forEach((e, k) => { if (skirted.has(e)) gone[listed[k]] = 1; });
       addFaces(now);
       const left: SeamEdge[] = [];
       for (let i = 0; i < edges.length; i++) {
-        if (gone[i]) continue;
+        if (gone[i] || closed.has(i)) continue;
         let near = false;
         for (let k = from[i]; k < from[i + 1] && !near; k++) near = gone[opps[k]] === 1;
         const e = near ? tearOf(i, true) : null;
@@ -232,6 +292,42 @@ export function seamPasses(layers: Layers, surface: readonly GroundLayer[] = SEA
       }
       return left;
     },
+  };
+}
+
+/**
+ * The surface under points beside a piece's edge: a lookup over the surface triangles of only the buckets asked for (a near
+ * cell has a few hundred thousand triangles; the free edges of its paving touch a small part of them).
+ */
+function surfaceBelow(layers: Layers, surface: readonly GroundLayer[], points: readonly number[]): (x: number, y: number) => number {
+  const B = 2, key = (gx: number, gy: number) => (gx + 32768) * 65536 + (gy + 32768), grid = new Map<number, number[]>();
+  for (let i = 0; i < points.length; i += 2) grid.set(key(Math.floor(points[i] / B), Math.floor(points[i + 1] / B)), []);
+  const tris: number[] = [];
+  for (const layer of surface) {
+    const m = layers[layer]; if (!m || layer === 'kerb') continue;
+    const p = m.positions, ix = m.indices;
+    for (let t = 0; t < ix.length; t += 3) {
+      const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3;
+      if (Math.abs((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) < 1e-6) continue;
+      const x0 = Math.floor(Math.min(p[a], p[b], p[c]) / B), x1 = Math.floor(Math.max(p[a], p[b], p[c]) / B), y0 = Math.floor(Math.min(p[a + 1], p[b + 1], p[c + 1]) / B), y1 = Math.floor(Math.max(p[a + 1], p[b + 1], p[c + 1]) / B);
+      let id = -1;
+      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) {
+        const list = grid.get(key(gx, gy)); if (!list) continue;
+        if (id < 0) { id = tris.length; tris.push(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2]); }
+        list.push(id);
+      }
+    }
+  }
+  return (x, y) => {
+    let z = NaN;
+    for (const i of grid.get(key(Math.floor(x / B), Math.floor(y / B))) ?? []) {
+      const ax = tris[i], ay = tris[i + 1], ux = tris[i + 3] - ax, uy = tris[i + 4] - ay, vx = tris[i + 6] - ax, vy = tris[i + 7] - ay, den = ux * vy - uy * vx;
+      const s = ((x - ax) * vy - (y - ay) * vx) / den, t = (ux * (y - ay) - uy * (x - ax)) / den;
+      if (s < -1e-6 || t < -1e-6 || s + t > 1 + 1e-6) continue;
+      const h = tris[i + 2] + s * (tris[i + 5] - tris[i + 2]) + t * (tris[i + 8] - tris[i + 2]);
+      if (!(h <= z)) z = h;
+    }
+    return z;
   };
 }
 

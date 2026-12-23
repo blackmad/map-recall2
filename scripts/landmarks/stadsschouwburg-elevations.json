@@ -3,9 +3,148 @@
   "countedBy": "pending blind count",
   "facades": [
     {
-      "name": "south (front)",
-      "bearing": 182.5,
-      "photo": "artifacts/landmark-lanes/stadsschouwburg/ref-s.jpg"
+      "name": "Leidseplein (front)",
+      "bearing": 143,
+      "photo": "artifacts/landmark-briefs/stadsschouwburg/w09-143.jpg",
+      "symmetric": true,
+      "mixedRows": [
+        {
+          "row": 0,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-14_05-25-22_01993 (Leidseplein, square on): one storey mixes the towers, the loggia and the stair turrets seen at an angle",
+          "openings": [
+            {
+              "kind": "turret side light",
+              "w": 0.35
+            },
+            {
+              "kind": "display window",
+              "w": 2.9
+            },
+            {
+              "kind": "side entrance",
+              "w": 1.3
+            },
+            {
+              "kind": "centre entrance",
+              "w": 2.2
+            },
+            {
+              "kind": "side entrance",
+              "w": 1.3
+            },
+            {
+              "kind": "display window",
+              "w": 2.9
+            },
+            {
+              "kind": "turret side light",
+              "w": 0.35
+            }
+          ]
+        },
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-14_05-25-22_01993 (Leidseplein, square on): one storey mixes the towers, the loggia and the stair turrets seen at an angle",
+          "openings": [
+            {
+              "kind": "turret light",
+              "w": 0.35
+            },
+            {
+              "kind": "tower light",
+              "w": 0.7
+            },
+            {
+              "kind": "tower light",
+              "w": 0.7
+            },
+            {
+              "kind": "mezzanine window",
+              "w": 1.4
+            },
+            {
+              "kind": "mezzanine window",
+              "w": 1.4
+            },
+            {
+              "kind": "mezzanine window",
+              "w": 1.4
+            },
+            {
+              "kind": "tower light",
+              "w": 0.7
+            },
+            {
+              "kind": "tower light",
+              "w": 0.7
+            },
+            {
+              "kind": "turret light",
+              "w": 0.35
+            }
+          ]
+        },
+        {
+          "row": 2,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-14_05-25-22_01993 (Leidseplein, square on): one storey mixes the towers, the loggia and the stair turrets seen at an angle",
+          "openings": [
+            {
+              "kind": "turret light",
+              "w": 0.35
+            },
+            {
+              "kind": "oriel light",
+              "w": 0.5
+            },
+            {
+              "kind": "loggia window",
+              "w": 2
+            },
+            {
+              "kind": "loggia window",
+              "w": 2
+            },
+            {
+              "kind": "loggia window",
+              "w": 2
+            },
+            {
+              "kind": "oriel light",
+              "w": 0.5
+            },
+            {
+              "kind": "turret light",
+              "w": 0.35
+            }
+          ]
+        },
+        {
+          "row": 4,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-14_05-25-22_01993 (Leidseplein, square on): one storey mixes the towers, the loggia and the stair turrets seen at an angle",
+          "openings": [
+            {
+              "kind": "tower window",
+              "w": 1.1
+            },
+            {
+              "kind": "round dormer",
+              "w": 0.9
+            },
+            {
+              "kind": "round dormer",
+              "w": 0.9
+            },
+            {
+              "kind": "tower window",
+              "w": 1.1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

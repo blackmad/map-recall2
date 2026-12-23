@@ -46,9 +46,12 @@ const flag = (on: boolean | undefined) => { if (on === undefined) delete G.__can
 const decorate = (fs: F[]) => { const d = gameDecorator(); return fs.map(f => d(f as never) as unknown as F); };
 const chunkHash = (fs: F[], mode: 'walls' | 'extras' = 'walls') => hash(buildFeatureChunk(fs as never, 'photo', mode));
 
-// Pinned on the branch base (81acb7d87 + the segments merge) before any renderer change, with the same fixture and code
-// path (scripts: the decorator chain, then buildFeatureChunk 'photo'): the flag-off world must not move.
-const BASE = { features: '671d748d15c7849e', walls: 'c29aa8a5f5f30c77', extras: '4d8cd0d48829b061' };
+// The street as drawn with the flag off and no segments installed, by the code under test itself: hashes pinned to an old
+// commit went stale with every change to the houses, and nobody could tell that from a leak of the flag.
+const drawn = () => { const out = decorate(features()); return { features: hash(out), walls: chunkHash(out), extras: chunkHash(out, 'extras') }; };
+setDesignSegments(null); flag(false);
+const BASE = drawn();
+flag(undefined);
 
 test('flag off: decorated features and mesh are byte-identical to the base, segments installed or not', () => {
   for (const installed of [false, true]) {

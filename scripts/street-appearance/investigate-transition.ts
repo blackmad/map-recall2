@@ -1,4 +1,5 @@
 /** Read-only source investigation; never updates runtime profiles or facts. */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { perspectiveCrop } from './perspective.ts';
@@ -18,7 +19,7 @@ for(const id of ids){
  const sourceUrl=metadata._links.equirectangular_medium.href;
  const sourceFile=path.join(output,id+'.jpg');
  let bytes:Buffer;
- try{bytes=await fs.readFile(sourceFile);}catch{const r=await fetch(sourceUrl,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error(`Source HTTP ${r.status}`);bytes=Buffer.from(await r.arrayBuffer());if(bytes[0]!==255||bytes[1]!==216)throw Error('Not JPEG');await fs.writeFile(sourceFile,bytes);}
+ try{bytes=await fs.readFile(sourceFile);}catch{const r=await fetchPanorama(sourceUrl,{signal:AbortSignal.timeout(30000)}, { exact: true });if(!r.ok)throw Error(`Source HTTP ${r.status}`);bytes=Buffer.from(await r.arrayBuffer());if(bytes[0]!==255||bytes[1]!==216)throw Error('Not JPEG');await fs.writeFile(sourceFile,bytes);}
  const perspective={headingDeg:206.8568220654033,width:1200,height:900,fovDeg:110,pitchDeg:35};
  const crop=perspectiveCrop(bytes,perspective.headingDeg,perspective.width,perspective.height,perspective.fovDeg,perspective.pitchDeg);
  const cropFile=path.join(output,id+'-side.jpg');await fs.writeFile(cropFile,crop);

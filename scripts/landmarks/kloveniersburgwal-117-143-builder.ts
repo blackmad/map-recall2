@@ -1,12 +1,12 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab} from './nearbar-kit';
 import {type Col, type FR, type OpenOpts} from './modern-front-kit';
-import {buildHandBlock, longBand, mergeGableHalves, retailBay, type Front, type P2, type Win, type Zone} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, longBand, mergeGableHalves, retailBay, type Front, type P2, type Win, type Zone} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {houseShells, isParty, scaleRows} from './canal-ensemble-kit';
-import {neckGable} from './neck-gable';
+import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import source from './kloveniersburgwal-117-143-footprints.json';
 
 /**
@@ -90,15 +90,20 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
   // its street at its front eaves (the cornice or gable-foot line), the rest of the lot behind it flat at 3DBAG's height;
   // the cafe (pand 7) flat at 18.1 m as 3DBAG drew it
   const staal = {a: [-7.68, 8.56] as P2, n: norm2(-0.103, 0.995)};
-  const roofs = houseShells(snapped, pandOf, raw0.nativeRings, {a: [-6.65, -15.70], n: norm2(-0.875, -0.485)}, {
+  const ES: P2 = [0.09, 9.25], EU = norm2(11.91 - 0.09, 10.59 - 9.25);
+  // a gable stands on its house's cut-down front, 0.3 m past the party lines; the roof runs back from it
+  const seat = (s0: number, s1: number, y: number) => ({across: true, acrossOnFront: true, steps: [gableSeat([ES[0] + EU[0] * (s0 - 0.3), ES[1] + EU[1] * (s0 - 0.3)], [ES[0] + EU[0] * (s1 + 0.3), ES[1] + EU[1] * (s1 + 0.3)], y)]});
+  // the red house's front, which BAG draws in seven short jogs, is one flat wall
+  const rings = raw0.nativeRings.map((r, i) => (i === 2 ? r.filter(p => p[1] < 9.2 || p[0] < -0.1 || p[0] > 4.19) : r));
+  const roofs = houseShells(snapped, pandOf, rings, {a: [-6.65, -15.70], n: norm2(-0.875, -0.485)}, {
     0: {depth: 11, eaves: 16.2, ridge: 19.2},
     1: {depth: 10, eaves: 13.5, ridge: 16.0},
     3: {depth: 10, eaves: 14.6, ridge: 17.0},
     4: {depth: 10, eaves: 13.5, ridge: 16.0},
     5: {depth: 6, eaves: 13.0, ridge: 15.2, street: staal},
-    2: {depth: 9, eaves: 14.6, ridge: 17.4, street: staal},
-    6: {depth: 9, eaves: 9.9, ridge: 12.4, street: staal},
-    8: {depth: 9, eaves: 10.0, ridge: 12.4, street: staal},
+    2: {depth: 9, eaves: 13.0, ridge: 15.8, street: staal, ...seat(0, 4.1, 11.75)},
+    6: {depth: 9, eaves: 8.05, ridge: 10.2, street: staal, ...seat(4.1, 8.4, 7.65)},
+    8: {depth: 9, eaves: 8.05, ridge: 10.2, street: staal, ...seat(8.4, 11.9, 7.65)},
     7: {depth: 99, eaves: 18.1, ridge: 18.1},
   });
   const partyWall = isParty(roofs.party);
@@ -109,7 +114,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     a: [-6.65, -15.70],
     b: [-18.53, 5.74],
     n: norm2(-0.875, -0.485),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       { // A: three bays, raised ground floor over a basement
         s: [0, 5.2],
@@ -194,7 +199,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     a: [-18.10, 7.20],
     b: [-7.87, 8.41],
     n: norm2(-0.12, 0.993),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [{
       s: [0, 10.3],
       bands: [[5.1, C.plinth], [99, C.brick]],
@@ -216,7 +221,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     a: [-7.68, 8.56],
     b: [-0.21, 9.33],
     n: norm2(-0.103, 0.995),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [{
       s: [0, 7.51],
       bands: [[1.0, C.plinth], [99, C.charcoal]],
@@ -241,7 +246,7 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     a: [0.09, 9.25],
     b: [11.91, 10.59],
     n: norm2(-0.09, 0.996),
-    ownEdge: true,
+    ownEdge: true, joinSplit: true,
     segs: [
       {
         s: [0, 4.1],
@@ -251,7 +256,6 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
           retailBay(2.8, 2.0, [0.35, 3.45]),
           {s: 2.05, w: 3.5, y: [3.95, 5.55], o: SASH(4, 1)},
           ...cells([1.2, 3.0], 1.15, [[9.3, 11.0], [6.7, 8.5]], () => SASH(2, 2)),
-          {s: 2.25, w: 1.2, y: [11.8, 13.3], o: SASH(2, 2)},
         ],
       },
       {
@@ -261,7 +265,6 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
           retailBay(5.3, 1.9, [0.35, 3.45]),
           {s: 7.4, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
           ...cells([5.5, 7.5], 1.2, [[4.6, 6.6]], () => SASH(2, 2)),
-          {s: 6.6, w: 1.0, y: [7.8, 9.0], o: SASH(2, 2)},
         ],
       },
       {
@@ -270,24 +273,24 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
         wins: [
           {s: 9.4, w: 1.0, y: [0.15, 3.45], o: DOOR(C.dark, 2.4)},
           retailBay(11.0, 1.3, [0.35, 3.45]),
-          ...cells([9.8, 11.3], 1.0, [[4.6, 6.6]], () => SASH(2, 2)),
-          {s: 10.8, w: 0.9, y: [7.9, 8.9], o: SASH(2, 2)},
+          ...cells([9.45, 10.9], 1.05, [[4.6, 6.6]], () => SASH(2, 2)),
         ],
       },
     ],
     extra: (tools, F) => {
       // the neck-gable house's white cornice at the gable foot; Mario Smartshop's red fascia
-      bar(tools, F, 0, 4.1, 13.45, 13.75, 0.2, C.stone);
       bar(tools, F, 4.3, 6.4, 2.95, 3.6, 0.18, C.awning);
-      // gable tops over 3DBAG's flat wall tops, read off the 2023 crop: the red neck gable (crop top ~19.5 m, scaled onto the
-      // 14.6 m wall) and the two charcoal bell gables, each crowned with a white cornice and arched cap
-      neckGable(tools, F.f, {x0: 0.05, x1: 4.05, axis: 2.05, neckHalf: 0.85, shoulderY: 14.6, clawTopY: 16.0, corniceY: 17.5, corniceH: 0.3,
-        corniceHalf: 1.05, apexY: 18.5, crown: 'segment', thick: 0.4}, {wall: C.brick, trim: C.stone});
-      for (const [x0, x1, y] of [[4.15, 8.35, 9.9], [8.45, 11.85, 10.0]] as const) {
-        const axis = (x0 + x1) / 2, half = (x1 - x0) / 2;
-        neckGable(tools, F.f, {x0, x1, axis, neckHalf: half * 0.55, shoulderY: y, clawTopY: y + 0.9, corniceY: y + 1.15, corniceH: 0.22,
-          corniceHalf: half * 0.62, apexY: y + 1.75, crown: 'segment', thick: 0.4, footScroll: false}, {wall: C.charcoal, trim: C.stone});
-      }
+      // the three gables (Staalstraat, TMX7316010203-002365_pano_0000_000083 and -001051_pano_0002_002047/2048, their heights taken in 4 %
+      // for the near, leaning camera): the red bell with its light, and the two charcoal ones, the second with a shell in its crown
+      bellGable(tools, F.f, {x0: 0.02, x1: 4.08, axis: 2.35, neckHalf: 1.02, shoulderY: 13.1, clawTopY: 15.4, corniceY: 16.35, corniceH: 0.24, corniceHalf: 1.24, apexY: 17.15, thick: 0.45},
+        {flush: true, brick: C.brick, stone: C.stone, frame: C.frame, footY: 11.75, band: 0.17, headIn: 0.16, feet: {kind: 'scroll', r: 0.24}, crest: {kind: 'palmette', h: 0.6}, lights: [{s: 2.35, w: 1.3, y: [11.9, 13.45], cols: 2, sill: C.stone}]});
+      drawHoistBeam(tools, F, 2.35, 16.1, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      bellGable(tools, F.f, {x0: 4.12, x1: 8.38, axis: 6.45, neckHalf: 0.92, shoulderY: 8.05, clawTopY: 9.6, corniceY: 10.0, corniceH: 0.2, corniceHalf: 1.14, apexY: 10.8, thick: 0.45},
+        {flush: true, brick: C.charcoal, stone: C.stone, frame: C.frame, footY: 7.65, band: 0.2, feet: {kind: 'carved', w: 1.05, h: 0.5}, lights: [{s: 6.45, w: 1.0, y: [7.8, 8.95], cols: 2, rows: 2, sill: C.stone}]});
+      drawHoistBeam(tools, F, 6.45, 9.6, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
+      scrollNeckGable(tools, F.f, {x0: 8.42, x1: 11.88, axis: 10.15, neckHalf: 0.86, shoulderY: 8.05, clawTopY: 9.8, corniceY: 10.05, corniceH: 0.2, corniceHalf: 1.05, apexY: 10.8, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.charcoal, stone: C.stone, frame: C.frame, footY: 7.65, scroll: 0.22, wingTop: 0.16, crownHalf: 0.75, shell: true, lights: [{s: 10.15, w: 0.95, y: [7.8, 8.9], cols: 2, rows: 1, sill: C.stone}]});
+      drawHoistBeam(tools, F, 10.15, 9.35, {c: C.stone, hookC: C.dark, hood: {}, hook: {}});
     },
   };
 
@@ -302,6 +305,8 @@ export function buildKloveniersburgwal117143(_w: number, _d: number, b: Building
     return {bands: [[99, C.charcoal]], rows: rows.map(y => ({y, pitch: 2.6, w: 1.1, o: SASH(2, 2)}))};
   };
 
+  // houseShells splits a front wall at its neighbours' roof corners: an opening across such a split is one window cut on both pieces
+  for (const f of [fEastS]) for (const g of f.segs) g.wins = g.wins.map(w => ({...w, across: true}));
   buildHandBlock(b, {
     src: src as never,
     fronts: [fCanal, fDoelenS, fMidS, fEastS],

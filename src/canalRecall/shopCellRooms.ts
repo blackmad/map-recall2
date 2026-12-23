@@ -53,6 +53,23 @@ export function cellGlassSpans(u0: number, u1: number, along0: number, along1: n
   return out;
 }
 
+/** Wall kept between a cell's glass and a homes' door beside it (m). */
+export const CELL_DOOR_GAP_M = 0.1;
+
+/**
+ * Cell panes [a0, a1] (m) kept clear of the homes' doors in the same wall (homeDoors.ts): a pane a door overlaps is
+ * narrowed to what is left on either side, each part at least `minM` wide. Without doors the panes come back as they are.
+ */
+export function clearOfDoors(spans: Array<[number, number]>, doors: ReadonlyArray<readonly [number, number]>, minM = CELL_GLASS_MIN_M): Array<[number, number]> {
+  let out = spans;
+  for (const [d0, d1] of doors) {
+    const lo = d0 - CELL_DOOR_GAP_M, hi = d1 + CELL_DOOR_GAP_M;
+    out = out.flatMap(([a0, a1]): Array<[number, number]> => (hi <= a0 || lo >= a1 ? [[a0, a1]]
+      : ([[a0, lo], [hi, a1]] as Array<[number, number]>).filter(([p, r]) => r - p >= minM)));
+  }
+  return out;
+}
+
 /** The glass's height on a cell [z0, z1] (the storey): from over the riser to under the band (PUI shares). */
 export function cellGlassZ(z0: number, z1: number, riser: number, glassTop: number): [number, number] {
   const h = z1 - z0;
@@ -227,6 +244,9 @@ export function cellRoomTilesOfFeature(f: { geometry: unknown }): readonly strin
 const CELL_TILE_STEP_M = 0.25;
 /** roomDepthIn: a crossing nearer than this of an edge parallel to the glass is a stepped piece of the front, skipped. */
 const STEP_IGNORE_M = 0.35;
+/** roomDepthIn: such a piece may lean this much (sine) to the glass: a front that bends (Our Closet, Haarlemmerdijk, note 0e03d1c8: 10 degrees; 0.1 took its
+ *  own second piece for the back wall and left the room no depth). */
+const BENT_FRONT_SLOPE = 0.3;
 
 /** A ring edge in local metres. */
 type Seg = { x0: number; y0: number; x1: number; y1: number };
@@ -254,7 +274,7 @@ export function roomDepthIn(edge: { x0: number; y0: number; ux: number; uy: numb
         const len = Math.hypot(ex, ey);
         const d0 = Math.abs((s.x0 - edge.x0) * edge.nx + (s.y0 - edge.y0) * edge.ny);
         const d1 = Math.abs((s.x1 - edge.x0) * edge.nx + (s.y1 - edge.y0) * edge.ny);
-        if (Math.abs(ex * edge.nx + ey * edge.ny) < 0.1 * len || (d0 < STEP_IGNORE_M && d1 < STEP_IGNORE_M)) continue;
+        if (Math.abs(ex * edge.nx + ey * edge.ny) < BENT_FRONT_SLOPE * len || (d0 < STEP_IGNORE_M && d1 < STEP_IGNORE_M)) continue;
       }
       best = t;
     }

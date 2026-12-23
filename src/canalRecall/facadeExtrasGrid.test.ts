@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ExtraSink, EXTRA_BUDGET, WALL_COMPONENTS, buildingWallExtras, extraUsage, grilleSpans, julietSpans, railBars, type ExtraContext } from './facadeExtras.js';
+import { ExtraSink, EXTRA_BUDGET, brickBalconySpots, WALL_COMPONENTS, buildingWallExtras, extraUsage, grilleSpans, julietSpans, railBars, type ExtraContext } from './facadeExtras.js';
 import { windowSpans } from './facadeOrnaments.js';
 
 // Lane shop-small-fixes-20261211, cluster R8 (`?extrasGrid=1`). Named regressions:
@@ -140,4 +140,13 @@ test('templateBladeAt (6a5d75e4): a blade keeps to a free end clear of the lette
   assert.equal(templateBladeAt('end', 0, 6, undefined, [1, 5], true), 5.7, 'clear of a centred word');
   assert.equal(templateBladeAt('end', 0, 6, undefined, [0.2, 5.8], true), null, 'a board-wide word: none');
   assert.equal(templateBladeAt('end', 0, 6, { word: [2, 10], joinEnd: true }, null, false), 5.7, 'off: the old end');
+});
+
+test('a brick balcony (886a199c, Jan van Galenstraat) hangs before a window, never on bare wall or straight over a shop', () => {
+  const c = wall({ style: 'school', period: 'school' }), xs = windowSpans(c, 0).map(w => w.x), spots = brickBalconySpots(c);
+  assert.deepEqual(spots.map(s => s.k), [1, 2]);
+  for (const s of spots) assert.ok(xs.includes(s.x));
+  assert.deepEqual(brickBalconySpots(wall({ style: 'school', period: 'school', shopfront: true })).map(s => s.k), [2]);
+  // a chamfered corner narrower than the parapet
+  assert.deepEqual(brickBalconySpots(wall({ f: { ...c.f, len: 1.4 }, layout: { ...c.layout, bays: 1, bayWidthM: 1.4, doorBays: [] } })), []);
 });

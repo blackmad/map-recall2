@@ -5,17 +5,8 @@
 // plaque), one reward (the signs earned), one copper action.
 import { useState } from 'react';
 import type { ArrivalActionId, ArrivalCardModel } from '../game/arrivalCard.ts';
+import { StreetSign } from './StreetSign.tsx';
 import { useT } from '../../i18n/useT.ts';
-
-export function EnamelSign({ name, small = false }: { name: string; small?: boolean }) {
-  return (
-    <span className={`enamel-sign${small ? ' small' : ''}`} title={name}>
-      <span className="enamel-sign-screw" aria-hidden="true" />
-      <span className="enamel-sign-name">{name}</span>
-      <span className="enamel-sign-screw" aria-hidden="true" />
-    </span>
-  );
-}
 
 export function ArrivalCard({
   model,
@@ -34,20 +25,29 @@ export function ArrivalCard({
     <div className={`arrival-scrim${compact ? ' compact' : ''}`}>
       <section id="arrival-card" className={`arrival-card${model.variant ? ` ${model.variant}` : ''}`} aria-live="polite" aria-label={model.header}>
         <div className="arrival-kicker">{model.header}</div>
-        <h2 className="arrival-place enamel-plaque enamel-framed">{model.place}</h2>
+        <h2 className="arrival-place"><StreetSign sign={{ name: model.place }} /></h2>
         {model.fromTo ? <div className="arrival-from-to">{model.fromTo}</div> : null}
 
         {model.variant === 'delivery' && !model.signs.length && !model.ink ? null : <div className="arrival-reward">
           <div className="arrival-signs">
-            <div className="arrival-label">{t('arrival.signsEarned')}</div>
+            {model.met && !model.signs.length ? null : <div className="arrival-label">{t('arrival.signsEarned')}</div>}
             {model.signs.length ? (
               <div className="arrival-sign-strip">
-                {model.signs.map(name => <EnamelSign key={name} name={name} small />)}
+                {model.signs.map(name => <StreetSign key={name} sign={{ name }} size="small" />)}
                 {model.moreSigns > 0 ? <span className="arrival-more">+{model.moreSigns}</span> : null}
               </div>
-            ) : (
+            ) : model.met ? null : (
               <p className="arrival-none">{t(model.variant === 'delivery' ? 'delivery.noSigns' : 'arrival.noSigns')}</p>
             )}
+            {model.met ? (
+              <>
+                <div className="arrival-label">{t('arrival.streetsMet')}</div>
+                <div className="arrival-sign-strip" id="arrival-met">
+                  {model.met.signs.map(name => <StreetSign key={name} sign={{ name }} size="small" />)}
+                  {model.met.more > 0 ? <span className="arrival-more">+{model.met.more}</span> : null}
+                </div>
+              </>
+            ) : null}
           </div>
           {model.ink ? (
             <svg

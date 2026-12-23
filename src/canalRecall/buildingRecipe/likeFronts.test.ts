@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import type {Panel} from '../blockBuilding/panels.ts';
 import type {LargeBuildingIntent, LargeWallIntent} from './intent.ts';
+import {MIN_LIGHT_M, panelRuns, runBayAxes, runLights} from '../blockBuilding/curve.ts';
 import {frontFor, likeFrontsIntent, likeKind, paintedWindow, repeatedFacade, wallChains, type FrontPanel} from './likeFronts.ts';
 
 /** A straight wall from a to b (plan x, z), outer side to the right of its run, `h` metres tall. */
@@ -80,4 +81,15 @@ test('no installed large building shows the generic window grid on walls nobody 
     return !i.blankWalls && [undefined, 'blank', 'brick-bay-grid', 'window-grid'].includes(i.otherWalls);
   });
   assert.ok(left.length <= DEFAULT_GRID_CEILING, `${left.length} with the generic grid: ${left.join(', ')}. Run scripts/building-recipes/courtyard-walls.ts --house=<id> --write and reinstall.`);
+});
+
+test('windows run round a bend in slices narrower than a window (Celebesstraat 104501)', () => {
+  // eight 1.6 m facets of a quarter circle: 12.8 m, 3.2 m bays, 1.8 m windows that no single facet can hold
+  const pts = Array.from({length: 9}, (_, i): [number, number] => { const a = i * 7 * Math.PI / 180, r = 1.6 / (2 * Math.sin(3.5 * Math.PI / 180)); return [r * Math.sin(a), r * (1 - Math.cos(a))]; });
+  const panels = pts.slice(0, -1).map((p, i) => ({...wall(i, p, pts[i + 1], 12), prev: i - 1, next: i < 7 ? i + 1 : -1}));
+  const [run] = panelRuns(panels, () => true);
+  assert.equal([...runBayAxes(panels, run, 4, 0.9, 0.12).values()].flat().length, 0);
+  const lights = runLights(panels, run, 4, 0.9);
+  assert.ok(lights.size >= 4, `${lights.size} lights`);
+  for (const [i, {centre, widthM}] of lights) assert.ok(widthM >= MIN_LIGHT_M && centre - widthM / 2 >= 0.079 && centre + widthM / 2 <= panels[i].uMax - panels[i].uMin - 0.079);
 });

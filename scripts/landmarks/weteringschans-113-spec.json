@@ -1,0 +1,22 @@
+{
+  "id": "weteringschans-113",
+  "pand": "0363100012177023",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Weteringschans 113-115; 1 verblijfsobject in the BAG",
+    "bouwjaar": 1867,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Carl Denig still listed at Weteringschans 113-115 (yelp.com, updated October 2026; cortazu.com); lettered on 2025-07-14"
+  },
+  "streetNAP": 1.2,
+  "belowGroundMetres": -0.95,
+  "belowGroundEvidence": "The garden on the north-west side lies lower than the Weteringschans: the foot of the wooden window box stands at about -0.3 m and still floats over the yard (b_20241203_1333_Track19_Sphere_00144).",
+  "partyWallBearings": [
+    129
+  ],
+  "partyWallNote": "The south-east side adjoins the next house, about 18 m high.",
+  "zeroAt": [
+    4.88842,
+    52.36045
+  ]
+}

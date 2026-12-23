@@ -1,0 +1,261 @@
+{
+ "schemaVersion": 1,
+ "id": "draaierweg-9",
+ "pand": "0363100012124847",
+ "brief": "scripts/landmarks/draaierweg-9-brief.md",
+ "signature": [
+  "board",
+  "awning",
+  "ribs",
+  "goods-door",
+  "annex"
+ ],
+ "walls": [
+  {
+   "tag": "w01-213",
+   "bearing": 213,
+   "lengthM": 32.25,
+   "centre": [
+    4.90309,
+    52.40037
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_08-29-54_00023",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "ribs",
+     "kind": "other",
+     "where": "pale profiled steel, upright ribs on the hall, lying ribs on the offices",
+     "approxSizeM": [
+      32,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-29-54_00023",
+     "how": "ribs()"
+    },
+    {
+     "id": "board",
+     "kind": "lettering",
+     "where": "praxis in red on a yellow board",
+     "approxSizeM": [
+      6,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-29-54_00023",
+     "how": "board(), a stock sans with the roof mark"
+    },
+    {
+     "id": "window",
+     "kind": "window-shape",
+     "where": "one window of four lights",
+     "approxSizeM": [
+      3.9,
+      1.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-29-54_00023",
+     "how": "opening()"
+    },
+    {
+     "id": "banner",
+     "kind": "lettering",
+     "where": "advertising banner",
+     "approxSizeM": [
+      4.9,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-16_08-29-54_00023",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes with the season"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-123",
+   "bearing": 123,
+   "lengthM": 38.84,
+   "centre": [
+    4.90344,
+    52.40044
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_08-29-54_00017",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "awning",
+     "kind": "other",
+     "where": "slatted timber awning on posts",
+     "approxSizeM": [
+      12.2,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-29-54_00017",
+     "how": "the boxes over the entrance"
+    },
+    {
+     "id": "board-e",
+     "kind": "lettering",
+     "where": "praxis in red on a yellow board",
+     "approxSizeM": [
+      5.2,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-29-54_00017",
+     "how": "board()"
+    },
+    {
+     "id": "offices",
+     "kind": "window-shape",
+     "where": "two office windows, one over the other, with shutter boxes",
+     "approxSizeM": [
+      4.6,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-29-54_00017",
+     "how": "opening()"
+    },
+    {
+     "id": "shopfront",
+     "kind": "other",
+     "where": "shop entrance with a red band above",
+     "approxSizeM": [
+      10.5,
+      2.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_08-29-54_00017",
+     "how": "live bays"
+    },
+    {
+     "id": "yard",
+     "kind": "other",
+     "where": "fence, pallets and garden goods before it",
+     "approxSizeM": [
+      20,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-16_08-29-54_00017",
+     "skip": {
+      "reason": "temporary",
+      "note": "goods in the yard"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-213",
+   "bearing": 213,
+   "lengthM": 44.77,
+   "centre": [
+    4.90387,
+    52.40048
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-15_12-05-19_00320",
+   "capturedAt": "2025-09-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "goods-door",
+     "kind": "other",
+     "where": "white goods door with three small windows",
+     "approxSizeM": [
+      3.5,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-15_12-05-19_00320",
+     "how": "opening()"
+    },
+    {
+     "id": "pipes",
+     "kind": "other",
+     "where": "dark rain pipes",
+     "approxSizeM": [
+      0.16,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-15_12-05-19_00320",
+     "how": "slab()"
+    },
+    {
+     "id": "side-door",
+     "kind": "other",
+     "where": "small white door",
+     "approxSizeM": [
+      1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-15_12-05-19_00320",
+     "how": "opening()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-122",
+   "bearing": 122,
+   "lengthM": 21.69,
+   "centre": [
+    4.90424,
+    52.40045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-15_12-05-19_00313",
+   "capturedAt": "2025-09-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "dark-end",
+     "kind": "other",
+     "where": "dark grey panels",
+     "approxSizeM": [
+      12,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-15_12-05-19_00313",
+     "how": "face(PANEL)"
+    },
+    {
+     "id": "board-s",
+     "kind": "lettering",
+     "where": "PRAXIS on a yellow board",
+     "approxSizeM": [
+      5.9,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-15_12-05-19_00313",
+     "how": "board()"
+    },
+    {
+     "id": "annex",
+     "kind": "other",
+     "where": "brick annex with a white roof edge",
+     "approxSizeM": [
+      9.4,
+      5.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-15_12-05-19_00313",
+     "how": "the boxes at the east end"
+    }
+   ]
+  }
+ ]
+}

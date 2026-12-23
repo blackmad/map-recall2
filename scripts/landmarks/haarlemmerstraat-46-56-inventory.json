@@ -1,0 +1,122 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-46-56",
+ "pand": "0363100012171144",
+ "brief": "scripts/landmarks/haarlemmerstraat-46-56-brief.md",
+ "signature": [
+  "b52-gable",
+  "b54-gable",
+  "b48-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-204",
+   "bearing": 204,
+   "lengthM": 4.8,
+   "centre": [
+    4.8925245,
+    52.3801785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02185",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b54-gable",
+     "kind": "crest",
+     "where": "54: bell gable on shell feet",
+     "approxSizeM": [
+      4.8,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001624",
+     "how": "bellGable"
+    },
+    {
+     "id": "b52-gable",
+     "kind": "crest",
+     "where": "52: tall gable with shell wings under a round head",
+     "approxSizeM": [
+      4.6,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001624",
+     "how": "bellGable"
+    },
+    {
+     "id": "b52-pui",
+     "kind": "other",
+     "where": "52: white timber front of two floors behind iron spikes",
+     "approxSizeM": [
+      4.6,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001624",
+     "how": "shopFrame"
+    },
+    {
+     "id": "b48-gable",
+     "kind": "crest",
+     "where": "48: low bell gable on scrolled feet",
+     "approxSizeM": [
+      4.6,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001624",
+     "how": "bellGable"
+    },
+    {
+     "id": "b48-shop",
+     "kind": "other",
+     "where": "48: cream shop front with red doors",
+     "approxSizeM": [
+      4.6,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001624",
+     "how": "shopFrame"
+    },
+    {
+     "id": "b46-cornice",
+     "kind": "other",
+     "where": "46: bracketed cornice round the corner",
+     "approxSizeM": [
+      4.7,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001624",
+     "how": "entablature"
+    }
+   ]
+  },
+  {
+   "tag": "w02-24",
+   "bearing": 24,
+   "lengthM": 4.8,
+   "centre": [
+    4.892607,
+    52.3802935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+// The darker brick foot (look/brickFoot.ts) on the models of the landmark layer: which models take it, and how high
+// each brick vertex stands above the street in front of it.
+//
+// A model stands on the lowest ground under it, so its own floor plane can be half a metre under the paving at the
+// other end of the wall. The foot has to follow the street, so once the relief is there the low walls' vertices are
+// measured against it. Only walls that reach the foot matter: a few hundred vertices of a model's thousands.
+
+import { SLOT_LAYERS, WINDOW_GRID_LAYER_FLAG } from '../look/cityLook.js';
+import { FOOT_M, footKind, footValue, measureFoot, softEdgesOn, type FootMeasure, type FootPart } from '../look/brickFoot.js';
+
+/** Vertices of brick triangles reaching below this are measured against the ground; the rest cannot show a foot. */
+const LOW_M = FOOT_M + 1;
+
+/** Kept on `geometry.userData.foot`: the vertices to measure, and what a few of them stood at when all were last measured. */
+export interface FootData { low: Uint32Array; seen?: string }
+
+/** Vertices asked first on a new pass: relief can arrive, or sharpen, without the model moving. */
+const PROBES = 12;
+
+/**
+ * Measure a dressed model (glTF: y up; the layer stands its lowest point on the ground) and, when its brick runs down
+ * to the street, give each mesh with brick the `foot` attribute. After the sibling merge, before the first upload.
+ */
+export function prepareFoot(THREE: any, root: any): FootMeasure | null {
+  if (!softEdgesOn() || !root.userData.recipeLook) return null;
+  root.updateWorldMatrix(true, true);
+  const inverse = new THREE.Matrix4().copy(root.matrixWorld).invert(), v = new THREE.Vector3(), rel = new THREE.Matrix4();
+  const parts: FootPart[] = [], brick: { mesh: any; y: Float32Array; index: number[] }[] = [];
+  let floor = Infinity;
+  root.traverse((o: any) => {
+    const position = o.isMesh && o.geometry?.getAttribute('position');
+    if (!position || o.isInstancedMesh || Array.isArray(o.material) || o.geometry.userData?.liftOnly) return;
+    const layer = o.material?.userData?.cityLook ? o.geometry.getAttribute('layer') : null;
+    const n = position.count, x = new Float32Array(n), y = new Float32Array(n), z = new Float32Array(n);
+    rel.copy(inverse).multiply(o.matrixWorld);
+    for (let i = 0; i < n; i++) { v.fromBufferAttribute(position, i).applyMatrix4(rel); x[i] = v.x; y[i] = v.y; z[i] = v.z; if (v.y < floor) floor = v.y; }
+    // Merged siblings mix slots in one mesh: sort its triangles by what they are made of.
+    const by: Record<FootPart['kind'], number[]> = { brick: [], base: [], other: [] }, ix = o.geometry.getIndex()?.array, m = ix ? ix.length : n;
+    for (let t = 0; t + 2 < m; t += 3) {
+      const a = ix ? ix[t] : t, ordinal = layer ? layer.getX(a) : -1;
+      const cell = ordinal < 0 ? null : ordinal >= 128 ? 'glass' : SLOT_LAYERS[ordinal % WINDOW_GRID_LAYER_FLAG]?.cell ?? null;
+      by[footKind(cell)].push(a, ix ? ix[t + 1] : t + 1, ix ? ix[t + 2] : t + 2);
+    }
+    for (const kind of ['brick', 'base'] as const) if (by[kind].length) parts.push({ kind, x, y, z, index: by[kind] });
+    if (by.brick.length) brick.push({ mesh: o, y, index: by.brick });
+  });
+  if (!parts.length) return null;
+  for (const p of new Set(parts.map(part => part.y as Float32Array))) for (let i = 0; i < p.length; i++) p[i] -= floor;
+  const measured = measureFoot(parts);
+  root.userData.brickFoot = measured.foot;
+  if (!measured.foot) return measured;
+  for (const { mesh, y, index } of brick) {
+    const values = new Uint16Array(y.length), low = new Set<number>();
+    for (let t = 0; t < index.length; t += 3) {
+      const reach = Math.min(y[index[t]], y[index[t + 1]], y[index[t + 2]]) < LOW_M;
+      for (let k = t; k < t + 3; k++) { values[index[k]] = footValue(y[index[k]]); if (reach) low.add(index[k]); }
+    }
+    if (!low.size) continue;
+    // One geometry drawn at two places in a model stands at two heights: the second mesh takes its own copy.
+    if (mesh.geometry.getAttribute('foot')) mesh.geometry = mesh.geometry.clone();
+    mesh.geometry.setAttribute('foot', new THREE.BufferAttribute(values, 1, false));
+    mesh.geometry.userData.foot = { low: Uint32Array.from(low).sort() } satisfies FootData;
+  }
+  return measured;
+}
+
+/** The vertices to measure after a street chunk's pands got their own (separated vertex → source vertex). */
+export function remapFoot(geometry: any, source: ArrayLike<number>): void {
+  const data = geometry.userData?.foot as FootData | undefined;
+  if (!data) return;
+  const was = new Set(data.low), low: number[] = [];
+  for (let v = 0; v < source.length; v++) if (was.has(source[v])) low.push(v);
+  geometry.userData.foot = { low: Uint32Array.from(low) } satisfies FootData;
+}
+
+/**
+ * Measure a mesh's low brick against the street: `ground(x, y)` in metres at a Mercator point, undefined while that
+ * relief is not resident. Cheap when nothing changed since the last call. Returns false when some of it was not (those vertices keep the model's own floor).
+ */
+export function drapeFoot(THREE: any, geometry: any, toMercator: any, units: number, ground: (x: number, y: number) => number | null | undefined): boolean {
+  const data = geometry.userData?.foot as FootData | undefined, foot = geometry.getAttribute('foot'), position = geometry.getAttribute('position');
+  if (!data || !foot?.array?.length || !position) return true;
+  const v = new THREE.Vector3(), seen = new Map<string, number | null | undefined>();
+  const probe: string[] = [], step = Math.max(1, Math.floor(data.low.length / PROBES));
+  for (let k = 0; k < data.low.length; k += step) { v.fromBufferAttribute(position, data.low[k]).applyMatrix4(toMercator); probe.push(((ground(v.x, v.y) ?? NaN) - v.z / units).toFixed(3)); }
+  const now = probe.join();
+  if (now === data.seen) return true;
+  let whole = true, changed = false;
+  for (const i of data.low) {
+    v.fromBufferAttribute(position, i).applyMatrix4(toMercator);
+    // A wall's corners share their point on the ground: one lookup each 10 cm.
+    const key = `${Math.round(v.x / units * 10)}|${Math.round(v.y / units * 10)}`;
+    if (!seen.has(key)) seen.set(key, ground(v.x, v.y));
+    const z = seen.get(key);
+    if (z === undefined) whole = false;
+    else { const value = footValue(v.z / units - (z ?? 0)); if (foot.array[i] !== value) { foot.array[i] = value; changed = true; } }
+  }
+  if (changed) foot.needsUpdate = true;
+  data.seen = whole ? now : undefined;
+  return whole;
+}

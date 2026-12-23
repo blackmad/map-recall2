@@ -220,13 +220,14 @@ export function liftRanges(positions: Float32Array | Int16Array, ranges: Readonl
 }
 
 /** A decoded, regrouped cell (world/worldCells.ts ShellCellData). */
-export type BakedCellData = { key: string; positions: Float32Array | Int16Array; positionUnit?: number; uvs: Float32Array; layers: Uint8Array; tints: Uint8Array; /** 3 or 4 bytes a vertex (`accentSize`; absent: 4). */ accents: Uint8Array; accentSize?: 3 | 4; indices: Uint16Array | Uint32Array; ranges: BakedRange[]; /** bakedCellArrays indexRuns (absent: no hidden skip). */ runs?: Uint32Array; triangles: number; gzBytes: number; /** look/thinFade.ts pairs, 2 per vertex (SHEL level 2). */ thin?: Uint8Array };
+type Placed = { placed?: boolean; sphere?: { center: [number, number, number]; radius: number } };
+export type BakedCellData = Placed & { key: string; positions: Float32Array | Int16Array; positionUnit?: number; uvs: Float32Array; layers: Uint8Array; tints: Uint8Array; /** 3 or 4 bytes a vertex (`accentSize`; absent: 4). */ accents: Uint8Array; accentSize?: 3 | 4; indices: Uint16Array | Uint32Array; ranges: BakedRange[]; /** bakedCellArrays indexRuns (absent: no hidden skip). */ runs?: Uint32Array; triangles: number; gzBytes: number; /** look/thinFade.ts pairs, 2 per vertex (SHEL level 2). */ thin?: Uint8Array };
 
 /**
  * A record shell cell (F1 #380, `?shaderFacades=1`; world/worldCells.ts RecordShellCellData): the level 3 mesh (wall
  * metres, record index and wall kind per vertex) and the cell's records, drawn by the record material.
  */
-export type BakedRecordCellData = { key: string; positions: Float32Array | Int16Array; positionUnit?: number; walls: Int16Array; wallUnit: number; recs: Uint16Array; wallKinds: Uint8Array; indices: Uint16Array | Uint32Array; ranges: BakedRange[]; runs?: Uint32Array; triangles: number; gzBytes: number; records: FacadeRecordSet };
+export type BakedRecordCellData = Placed & { key: string; positions: Float32Array | Int16Array; positionUnit?: number; walls: Int16Array; wallUnit: number; recs: Uint16Array; wallKinds: Uint8Array; indices: Uint16Array | Uint32Array; ranges: BakedRange[]; runs?: Uint32Array; triangles: number; gzBytes: number; records: FacadeRecordSet };
 const isRecordCell = (d: BakedCellData | BakedRecordCellData): d is BakedRecordCellData => 'walls' in d;
 
 /** One drawn cell as the facade layer sees it (ThreeBuildings applyHidden / paintShells read `mesh` and `ranges`). */
@@ -563,8 +564,9 @@ export class BakedCoarse {
     // A kept cell is drawn in absolute metres from ORIGIN at the mesh origin, as the runtime chunks are: the same
     // Float32 values through the same matrices rasterise the same silhouette, where a cell-local mesh offset by the
     // cell origin rounded its edges differently (s3-slab-user's slab edge through the swap dissolve).
-    const absolute = keepPositions;
-    if (absolute) { if (positions === data.positions) positions = Float32Array.from(positions); for (let k = 0; k < positions.length; k += 3) { positions[k] += ox; positions[k + 1] += oy; } }
+    // The worker has usually placed them already (worldCells.ts placeShell); such a cell stays there also when it is not kept.
+    const absolute = keepPositions || !!data.placed;
+    if (absolute && !data.placed) { if (positions === data.positions) positions = Float32Array.from(positions); for (let k = 0; k < positions.length; k += 3) { positions[k] += ox; positions[k + 1] += oy; } }
     const g = new THREE.BufferGeometry();
     const release = (a: any) => { a.onUpload(function (this: any) { this.array = null; }); return a; };
     const position = new THREE.BufferAttribute(positions, 3);
@@ -593,7 +595,8 @@ export class BakedCoarse {
     const runs = this.cellSkip && data.runs?.length ? new HiddenRunSkip(data.indices, data.runs, data.ranges.length) : null;
     const index = new THREE.BufferAttribute(data.indices, 1);
     g.setIndex(runs ? index : release(index));
-    computeBoundingSphereFast(THREE, g, this.fastBounds);
+    if (data.sphere && positions === data.positions && this.fastBounds && typeof THREE.Sphere === 'function') g.boundingSphere = new THREE.Sphere(new THREE.Vector3(...data.sphere.center), data.sphere.radius);
+    else computeBoundingSphereFast(THREE, g, this.fastBounds);
     if (keepPositions && g.boundingSphere) g.boundingSphere.radius += 5 / unit; // lifts are a few metres either way
     const old = this.residents.get(data.key);
     const clone = relift && old ? null : this.host.fadeMaterial(0, own ?? undefined);
@@ -727,6 +730,7 @@ export class BakedCoarse {
       this.liftCount.scanned += out.done;
       if (out.lifted) { attribute.needsUpdate = true; lifted += out.lifted; if (lift.uvs) { const uv = r.mesh.geometry.getAttribute('uv'); if (uv) uv.needsUpdate = true; } }
       if (lift.pending.length) remaining = true;
+      if (out.done === before && lift.pending.length) this.standIn(r);
       if (token !== undefined && out.done === before && lift.pending.length === before) lift.stalled = token;
     }
     budget.done = !remaining;
@@ -734,6 +738,19 @@ export class BakedCoarse {
     c.calls++; if (budget.restart) c.restarts++; if (remaining) c.busy++; c.lifted += lifted; c.ms += this.now() - t0;
     if (lifted) this.host.repaint();
     return lifted;
+  }
+
+  /**
+   * Buildings whose ground has not loaded (relief reaches less far than the lift radius) stand at their neighbours'
+   * median base until it does, not at 0: over a polder 2 to 5 m down they hung above the fields for the whole ride
+   * (Bloemendalergouw, 2026-12-22). They stay pending, so their own base moves them by the difference.
+   */
+  private standIn(r: Resident): void {
+    const lift = r.lift!, waiting = lift.pending.filter(id => !lift.applied.has(id));
+    if (!waiting.length || !lift.applied.size) return;
+    const known = [...lift.applied.values()].sort((a, b) => a - b), base = known[known.length >> 1];
+    const { lifted } = liftRanges(lift.positions, r.ranges, waiting, lift.applied, () => base, Infinity, this.now, lift.unit, null, 31, lift.uvs ?? null);
+    if (lifted) { r.mesh.geometry.getAttribute('position').needsUpdate = true; this.host.repaint(); }
   }
 
   /**

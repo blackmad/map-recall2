@@ -26,10 +26,16 @@ export type MaterialSoup = {
     tintSource?: 'measured';
     /** KHR_materials_unlit (decals, printed signs): exempt from slot coverage. */
     unlit?: boolean;
+    /** glTF extras `signLabel`: sign-font lettering, which must carry no slot: exempt from slot coverage too. */
+    signLabel?: boolean;
     /** glTF doubleSided: both sides are drawn, so a face can z-fight from behind (geometryAudit auditZFight). */
     doubleSided?: boolean;
     /** glTF extras `canalhouseSurface: "void"`: the lining of an open retail bay (buildingRecipe/retailSlot.ts), never a host wall. */
-    retailBay?: true}[];
+    retailBay?: true;
+    /** Has a base colour texture. */
+    textured?: true;
+    /** glTF extras `windowGrid`: the city look paints windows on this wall in the shader. */
+    windowGrid?: true}[];
 };
 
 export type FacadeInventory = {

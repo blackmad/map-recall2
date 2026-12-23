@@ -1,0 +1,34 @@
+{
+ "id": "damstraat-36-44",
+ "name": "Damstraat 36-44",
+ "heightMetres": 16.5,
+ "galleryView": {
+  "yawDeg": 28,
+  "pitchDeg": 10
+ },
+ "bagYear": 1750,
+ "surveyedSource": "BAG pand 0363100012180213 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012180213 Damstraat 44; 0363100012180148 Damstraat 42; 0363100012180143 Damstraat 40; 0363100012180212 Damstraat 38; 0363100012180142 Damstraat 36 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "ochre": "#e4e3d8",
+  "sandstone": "#d3d0bf",
+  "red": "#7c4a4a",
+  "green": "#2f6b45",
+  "pink": "#b5433c"
+ },
+ "attribution": {
+  "title": "Damstraat 36-44",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

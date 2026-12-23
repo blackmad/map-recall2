@@ -28,7 +28,7 @@ import {HOUSE_COMPONENT_KEYS, HOUSE_GROUNDS, hasHouseComponents, houseAsWall} fr
 
 const COORDINATE_KEYS = /^(x|y|z|left|right|top|bottom|width|height|depth|offset|position|coordinates|ring|vertices|plane)(M)?$|M$/;
 const WALL_KEYS = ['wallSurfaces', 'street', 'mainSurface', 'system', 'storeys', 'alignWith', 'baysPerStorey', 'ground', 'windows', 'entrance', 'signage', 'garageDoors', 'garageBays', 'stringCourses', 'cornice', 'piers', 'balconies', 'blankStoreys', 'glazedStoreys', 'police', 'palette', 'arches', 'hoist', 'sills', 'frames', 'deepBars', 'nameBoards', 'crosses', 'curve', 'wallMaterial', 'tiltedBays', 'screen', 'stoneStoreys', 'brickStoreys', 'pilasters', 'lantern', 'gateways', 'hallDoors', 'windowShape', 'windowPattern', 'hand', 'hall', 'columns', 'wallSplit', 'arcade', 'glazing', 'courses', 'souterrain', 'spandrels', 'floorBands', 'groundFactor', 'shell', 'openBays', 'meshScreen', 'loggias', 'plinth', 'houses', 'dressings', 'windowGroup', 'storeyShapes', 'cladding', 'arcadePiers', 'windowBox', 'storeyFactors', 'gallery', 'mansard', 'signBoards', 'falseFront', 'sideLight', 'bayWindows', 'loggiaBands', 'groundPiers', 'boxBalconies', 'stackedBlocks', 'balconyBands', 'wallFamily', 'ribbonStoreys', 'signs', 'wallLights', 'terraces', 'residential', 'renderPanels', 'accentPanels', 'windowHeads', 'julietRails'];
-const HOUSE_KEYS = ['schemaVersion', 'kind', 'id', 'pandId', 'address', 'sources', 'walls', 'retailBays', 'otherWalls', 'courtyardWalls', 'blankWalls', 'roofPlant', 'roof', 'palette', 'closedBands', 'layeredKit', 'shellRepair', 'shellClose', 'footprint', 'groundClamp', 'footprintParts', 'osmAliases', 'budgetTriangles', 'measured', 'draftedBy', 'crown', 'notes'];
+const HOUSE_KEYS = ['schemaVersion', 'kind', 'id', 'pandId', 'address', 'sources', 'walls', 'retailBays', 'otherWalls', 'courtyardWalls', 'likeFronts', 'blankWalls', 'roofPlant', 'roof', 'palette', 'closedBands', 'layeredKit', 'shellRepair', 'shellClose', 'footprint', 'groundClamp', 'footprintParts', 'osmAliases', 'budgetTriangles', 'measured', 'draftedBy', 'crown', 'notes'];
 const SIGN_TEXT = /^[A-Za-z0-9&'. -]{1,60}$/;
 
 export function validateLargeIntent(input: unknown): LargeBuildingIntent {
@@ -76,6 +76,11 @@ export function validateLargeIntent(input: unknown): LargeBuildingIntent {
   }
   if (intent?.draftedBy !== undefined) oneOf(intent.draftedBy, ['factory'], 'draftedBy');
   if (intent?.otherWalls !== undefined) oneOf(intent.otherWalls, [...LARGE_SYSTEMS, OTHER_WINDOW_GRID, OTHER_LIKE_FRONTS], 'otherWalls');
+  if (intent?.likeFronts !== undefined) {
+    const l = intent.likeFronts;
+    if (!l || typeof l !== 'object' || Object.keys(l).some(k => k !== 'minWidth' && k !== 'plainBends') || (l.minWidth !== undefined && !(l.minWidth >= 0.6 && l.minWidth <= 6)) || (l.plainBends !== undefined && l.plainBends !== true)) problems.push('likeFronts: {minWidth?: 0.6..6, plainBends?: true}');
+    if (intent.otherWalls !== OTHER_LIKE_FRONTS) problems.push(`likeFronts: only with otherWalls "${OTHER_LIKE_FRONTS}"`);
+  }
   if (intent?.courtyardWalls !== undefined) {
     if (!Array.isArray(intent.courtyardWalls) || !intent.courtyardWalls.every((s: unknown) => Number.isInteger(s))) problems.push('courtyardWalls: a list of 3DBAG wall surface numbers');
     if (intent.otherWalls !== OTHER_LIKE_FRONTS) problems.push(`courtyardWalls: only with otherWalls "${OTHER_LIKE_FRONTS}"`);

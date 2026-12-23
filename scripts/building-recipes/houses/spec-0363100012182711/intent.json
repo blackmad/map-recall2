@@ -37,16 +37,13 @@
    "gable": "bell",
    "hoist": true,
    "id": "front0",
-   "shopfront": {
-    "colour": "#3a3430",
-    "fascia": true,
-    "displayWindows": 2,
-    "stallriser": "low"
-   },
    "storeys": 5,
    "street": "Zeedijk",
    "windowSurround": "full-frame",
-   "windows": "sash"
+   "windows": "sash",
+   "retailSlot": {
+    "paint": "#3a3430"
+   }
   }
  ],
  "roof": {

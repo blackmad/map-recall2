@@ -67,28 +67,49 @@ export function roadDirOf(ways: readonly LocalWay[]): (p: Vec2) => Vec2 | null {
 
 export interface CityAudit { cells: number; crossings: number; /** Summed over the cells' neighbourhood plans (a candidate near an edge counts in each cell that plans it). */ plan?: Record<string, number>; counts: Record<AuditCategory, number>; flagged: (CrossingFinding & { key: string; lngLat: [number, number] })[] }
 
+/** How far past a cell's edge its zebras are compared with the neighbours', metres. */
+const REACH_M = 40;
+
 /**
  * The crossing audit over the given cells: every cell's drawn zebras (the overlap test sees the neighbours' too,
  * across cell edges), each cell's own measured against its exact polygons.
  */
 export async function auditCity(store: GroundStore, keys: readonly string[], opts: { build?: typeof buildSurveyMarkings; strips?: boolean; log?: (line: string) => void } = {}): Promise<CityAudit> {
-  const cells = (key: string) => cellCrossings(store, key, opts.build, opts.strips ?? true);
-  const byCell = new Map<string, DrawnCrossing[]>();
-  for (const key of keys) { const c = await cells(key); if (c) byCell.set(key, c.crossings); }
-  const everything = [...byCell.values()].flat();
-  const out: CityAudit = { cells: byCell.size, crossings: 0, counts: Object.fromEntries(AUDIT_CATEGORIES.map(k => [k, 0])) as Record<AuditCategory, number>, flagged: [] };
-  for (const key of byCell.keys()) {
-    const c = await cells(key);
-    if (!c) continue;
-    const [x0, y0, x1, y1] = c.rect;
-    const near = everything.filter(e => e.centre[0] > x0 - 40 && e.centre[0] < x1 + 40 && e.centre[1] > y0 - 40 && e.centre[1] < y1 + 40);
-    const mine = new Set(byCell.get(key));
-    if (c.plan) { out.plan ??= {}; for (const [k, v] of Object.entries(c.plan)) out.plan[k] = (out.plan[k] ?? 0) + v; }
+  // Each cell is built once and kept until the cells round it are built too, column by column: the overlap test looks
+  // REACH_M past a cell's edge. Two passes over the city made this the gate's longest unit (1,878 s, 2026-12-11).
+  const at = (key: string) => key.split('_').map(Number), wanted = new Set(keys);
+  const columns = [...new Set(keys.map(key => at(key)[0]))].sort((a, b) => a - b);
+  const held = new Map<string, CellCrossings>(), done = new Map<string, DrawnCrossing[]>(), byKey = new Map<string, Partial<CityAudit>>();
+  const out: CityAudit = { cells: 0, crossings: 0, counts: Object.fromEntries(AUDIT_CATEGORIES.map(k => [k, 0])) as Record<AuditCategory, number>, flagged: [] };
+  const judge = (key: string, c: CellCrossings) => {
+    const [cx, cy] = at(key), [x0, y0, x1, y1] = c.rect, near: DrawnCrossing[] = [];
+    for (let x = cx - 1; x <= cx + 1; x++) for (let y = cy - 1; y <= cy + 1; y++) for (const e of done.get(`${x}_${y}`) ?? []) {
+      if (e.centre[0] > x0 - REACH_M && e.centre[0] < x1 + REACH_M && e.centre[1] > y0 - REACH_M && e.centre[1] < y1 + REACH_M) near.push(e);
+    }
+    const mine = new Set(c.crossings);
     const r = auditCrossings(near, exactGround(c.index), ZEBRA, x => mine.has(x), roadDirOf(c.ways));
     out.crossings += r.crossings;
     for (const k of AUDIT_CATEGORIES) out.counts[k] += r.counts[k];
-    for (const f of r.flagged) out.flagged.push({ ...f, key, lngLat: fromLocal(f.at[0], f.at[1]).map(v => +v.toFixed(6)) as [number, number] });
+    byKey.set(key, { flagged: r.flagged.map(f => ({ ...f, key, lngLat: fromLocal(f.at[0], f.at[1]).map(v => +v.toFixed(6)) as [number, number] })) });
     opts.log?.(`${key} ${r.crossings} ${JSON.stringify(r.counts)}`);
+  };
+  for (const [i, column] of columns.entries()) {
+    for (const key of keys) if (at(key)[0] === column) {
+      const c = await cellCrossings(store, key, opts.build, opts.strips ?? true);
+      if (!c) continue;
+      const [x0, y0, x1, y1] = c.rect;
+      // A zebra drawn further out than the next cell's reach would be missed by the cells beyond it.
+      const far = c.crossings.find(e => e.centre[0] < x0 - REACH_M || e.centre[0] > x1 + REACH_M || e.centre[1] < y0 - REACH_M || e.centre[1] > y1 + REACH_M);
+      if (far) throw new Error(`auditCity: cell ${key} draws a zebra at ${far.centre}, more than ${REACH_M} m outside it`);
+      out.cells++;
+      if (c.plan) { out.plan ??= {}; for (const [k, v] of Object.entries(c.plan)) out.plan[k] = (out.plan[k] ?? 0) + v; }
+      done.set(key, c.crossings);
+      if (c.crossings.length) held.set(key, c);
+    }
+    // A cell of this column waits for the next one, unless that is a gap or the end.
+    const next = columns[i + 1] === column + 1 && i + 1 < columns.length;
+    for (const [key, c] of [...held]) if (at(key)[0] < column || !next) { judge(key, c); held.delete(key); }
   }
+  for (const key of wanted) out.flagged.push(...byKey.get(key)?.flagged ?? []);
   return out;
 }

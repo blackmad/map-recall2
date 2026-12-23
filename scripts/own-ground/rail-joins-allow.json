@@ -2,10 +2,6 @@
  "note": "check:rail-joins ratchet (lane R2-A 2026-11-13). May only shrink: fix a join and delete its line; add one only with an orthophoto verdict in its reason.",
  "allow": [
   {
-   "id": "join:rail:12049,-25884:12025,-25816",
-   "reason": "baseline 4.91773,52.34658: step 2.31 m; slope 1.176 > 0.045"
-  },
-  {
    "id": "crossing:road:subway:25429,-50799",
    "reason": "baseline 4.93741,52.32404: road deck -4.44 m over the ballast"
   },
@@ -94,22 +90,6 @@
    "reason": "baseline 4.84900,52.40044: road deck -0.32 m over the ballast"
   },
   {
-   "id": "crossing:road:rail:-34452,33622",
-   "reason": "baseline 4.84931,52.40042: road deck -0.32 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-34418,33667",
-   "reason": "baseline 4.84936,52.40046: road deck -0.32 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-35085,33953",
-   "reason": "baseline 4.84838,52.40072: road deck -0.32 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-35026,34032",
-   "reason": "baseline 4.84847,52.40079: road deck -0.32 m over the ballast"
-  },
-  {
    "id": "crossing:road:subway:45898,-44443",
    "reason": "baseline 4.96753,52.32979: road deck -0.32 m over the ballast"
   },
@@ -144,22 +124,6 @@
   {
    "id": "crossing:road:rail:-34830,33963",
    "reason": "baseline 4.84875,52.40072: road deck -0.31 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-34479,33586",
-   "reason": "baseline 4.84927,52.40038: road deck -0.31 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-34512,33542",
-   "reason": "baseline 4.84922,52.40034: road deck -0.31 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-35052,33997",
-   "reason": "baseline 4.84843,52.40076: road deck -0.31 m over the ballast"
-  },
-  {
-   "id": "crossing:road:rail:-34991,34079",
-   "reason": "baseline 4.84852,52.40083: road deck -0.31 m over the ballast"
   },
   {
    "id": "crossing:road:rail:-45253,24272",
@@ -330,24 +294,8 @@
    "reason": "baseline 4.92460,52.33598: no road deck over the track"
   },
   {
-   "id": "crossing:rail:rail:40782,-24327",
-   "reason": "baseline 4.96000,52.34799: ballast 0.01 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:40511,-24141",
-   "reason": "baseline 4.95960,52.34816: ballast 0.02 m over the road"
-  },
-  {
    "id": "crossing:rail:rail:99178,-64868",
    "reason": "baseline 5.04592,52.31132: ballast 0.02 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:40655,-24239",
-   "reason": "baseline 4.95982,52.34807: ballast 0.03 m over the road"
-  },
-  {
-   "id": "crossing:rail:rail:40970,-24406",
-   "reason": "baseline 4.96028,52.34792: ballast 0.03 m over the road"
   },
   {
    "id": "crossing:rail:rail:100997,-67125",
@@ -1070,20 +1018,8 @@
    "reason": "baseline 4.93143,52.36108: step 0.42 m; slope 0.212 > 0.045"
   },
   {
-   "id": "crossing:rail:tram:-55151,-13560",
-   "reason": "baseline 4.81886,52.35773: ballast 1.68 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
-  },
-  {
    "id": "crossing:rail:rail:41360,-23776",
    "reason": "baseline 4.96085,52.34849: ballast 1.69 m over the road"
-  },
-  {
-   "id": "crossing:rail:tram:-55151,-13593",
-   "reason": "baseline 4.81886,52.35770: ballast 1.70 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
-  },
-  {
-   "id": "crossing:rail:tram:-55027,-13557",
-   "reason": "baseline 4.81904,52.35774: ballast 1.71 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:road:tram:-41304,19488",
@@ -1104,10 +1040,6 @@
   {
    "id": "crossing:rail:rail:37762,-74261",
    "reason": "baseline 4.95556,52.30282: ballast 1.82 m over the road"
-  },
-  {
-   "id": "crossing:rail:tram:-55026,-13589",
-   "reason": "baseline 4.81904,52.35771: ballast 1.85 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "crossing:rail:rail:40870,-23560",
@@ -1274,16 +1206,8 @@
    "reason": "baseline 4.83651,52.37673: slope 0.097 > 0.045"
   },
   {
-   "id": "crossing:rail:tram:-55087,-13591",
-   "reason": "baseline 4.81895,52.35770: ballast 2.58 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
-  },
-  {
    "id": "crossing:rail:rail:41190,-23662",
    "reason": "baseline 4.96060,52.34859: ballast 2.60 m over the road"
-  },
-  {
-   "id": "crossing:rail:tram:-55088,-13559",
-   "reason": "baseline 4.81895,52.35773: ballast 2.61 m over the road [covered passages off by default (?coveredPassages=1, lane covered-passages-20261218 round 3): the passage clears 3 m only with the flag on]"
   },
   {
    "id": "join:rail:21562,-9861:21592,-9935",

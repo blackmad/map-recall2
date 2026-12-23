@@ -27,15 +27,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#a7a69b",
-    "fascia": true,
-    "name": "Bakkerij Mediterrane",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "evidence": "auto-place: osm-only (winkelfunctie, shop=bakery); fascia colour measured on the strip 2024-12-11 span 155-321"
-   },
    "storeyHeights": [
     4.5,
     2.9,
@@ -52,7 +43,11 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#a7a69b",
+    "evidence": "auto-place: osm-only (winkelfunctie, shop=bakery); fascia colour measured on the strip 2024-12-11 span 155-321"
+   }
   }
  ],
  "roof": {

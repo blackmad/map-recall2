@@ -46,14 +46,30 @@ for (const [id, tags] of Object.entries(MATERIAL_SLOT_TAGS)) {
     if (dirty) { changed++; if (write) fs.writeFileSync(file, writeGlb(json, rest)); }
   }
 }
+// A patched GLB is a few bytes longer or shorter, and check-manual-landmarks.ts holds the manifest to the exact size.
+const MANIFEST = path.join(MODELS, 'signature-landmarks.json'), manifestText = fs.readFileSync(MANIFEST, 'utf8');
+const manifest = JSON.parse(manifestText) as {models: Record<string, {bytes?: number}>};
 for (const id of Object.keys(MATERIAL_SLOT_TAGS)) {
   const file = path.join(MODELS, `${id}.glb`);
-  if (!fs.existsSync(file) || !(id in versions)) continue;
+  if (!fs.existsSync(file)) continue;
+  const entry = manifest.models[id], size = fs.statSync(file).size;
+  if (entry?.bytes !== undefined && entry.bytes !== size) { if (write) entry.bytes = size; else stale++; }
+  if (!(id in versions)) continue;
   const fingerprint = createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 16);
   if (versions[id] === fingerprint) continue;
   if (write) versions[id] = fingerprint; else stale++;
 }
+// The manifest records each model's size, which the patched JSON chunk changes.
+if (write) {
+  const at = path.join(MODELS, 'signature-landmarks.json'), text = fs.readFileSync(at, 'utf8'), manifest = JSON.parse(text) as {models: Record<string, {bytes?: number}>};
+  for (const id of Object.keys(MATERIAL_SLOT_TAGS)) {
+    const file = path.join(MODELS, `${id}.glb`), model = manifest.models[id];
+    if (model?.bytes !== undefined && fs.existsSync(file)) model.bytes = fs.statSync(file).size;
+  }
+  fs.writeFileSync(at, JSON.stringify(manifest, null, 2) + (text.endsWith('\n') ? '\n' : ''));
+}
 if (write) fs.writeFileSync(VERSIONS, JSON.stringify(versions, null, 2) + '\n');
-if (stale) console.log(`${stale} modelAssetVersions fingerprint(s) out of date`);
+if (write) fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 2) + (manifestText.endsWith('\n') ? '\n' : ''));
+if (stale) console.log(`${stale} manifest sizes or modelAssetVersions fingerprint(s) out of date`);
 console.log(`${changed} GLB(s) ${write ? 'patched' : check ? 'out of date' : 'would change'}${missing ? `; ${missing} tag(s) name a material the GLB lacks` : ''}`);
 if (check && (changed || missing || stale)) process.exit(1);

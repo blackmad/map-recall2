@@ -140,6 +140,25 @@ export function steppedRun<E extends RunEdge>(best: E, ring: readonly E[]): Step
   };
 }
 
+/** `?shopRunWall=0`, SHOP_RUN_WALL=0 in Node: a front's wall counts by its single piece again. On by default. */
+export function shopRunWallOn(): boolean {
+  const g = globalThis as { __canalRecallShopRunWall?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallShopRunWall === 'boolean') return g.__canalRecallShopRunWall;
+  return !/[?&]shopRunWall=0\b/.test(g.location?.search ?? '') && g.process?.env?.SHOP_RUN_WALL !== '0';
+}
+/** The shortest piece of a stepped wall that may carry its run's front (m): under this it is a jog or a corner cut. */
+export const RUN_PIECE_MIN_M = 0.5;
+/**
+ * The length that decides whether a wall is wide enough for a shopfront: its own, or its whole run's when it is one of
+ * several short pieces of a street wall. A ride note of 2026-12-22 (1e6caf10): the red-light window of Spuistraat 37
+ * (pand 0363100012170997) stood on Nieuwezijds Voorburgwal, 19 m through the block, because its own street wall is
+ * traced as 1.3 + 1.0 + 2.2 m and each piece alone is under the 2.5 m a front needs. Where every street wall is traced
+ * like that the shop had no front at all.
+ */
+export function frontWallLen<E extends RunEdge>(e: E, ring: readonly E[], minM: number, on: boolean = shopRunWallOn()): number {
+  return !on || e.len >= minM || e.len < RUN_PIECE_MIN_M ? e.len : steppedRun(e, ring).len;
+}
+
 /**
  * Lane shops-ride-review-20261211 (`?shopGroundWall=0`, SHOP_GROUND_WALL=0 in Node: off): a shopfront needs its ground
  * storey open. A `front: 'nearest'` POI (no mapped street wall within FRONT_SNAP_M at build time: every pand on the
@@ -218,4 +237,23 @@ export function cornerWall<E extends RunEdge>(run: SteppedRun<E>, candidates: re
     if (!best || r.len > best.len) best = { e: c, len: r.len };
   }
   return best?.e ?? null;
+}
+
+/** A front keeps at least this much wall when it makes way for a neighbour's (m); less, and it stays as it was. */
+export const CLEAR_WALL_MIN_M = 2;
+/**
+ * The stretch [s0, s1] of a front without the pieces of its run that another building's wall covers at street level
+ * (coplanarSurfaces.ts sharedWallCuts): the free stretch nearest the shop's point. Unchanged when nothing covers it;
+ * null when what is left is too narrow for a front (a twin outline).
+ */
+export function clearOfOtherWalls<E extends { len: number }>(parts: readonly { e: E; t0: number; t1: number }[], cuts: { get(e: E): readonly { a0: number; a1: number; z0: number; z1: number; other: string }[] | undefined }, id: string, s0: number, s1: number, along: number, base: number): [number, number] | null {
+  const taken = parts.flatMap(p => (cuts.get(p.e) ?? []).filter(c => c.other !== id && c.z0 <= base + 0.3 && c.z1 >= base + 2.2)
+    .map(c => [p.t0 + Math.max(0, c.a0) * p.e.len, p.t0 + Math.min(1, c.a1) * p.e.len] as [number, number])).filter(([a, z]) => z - a > 0.05 && a < s1 && z > s0).sort((a, b) => a[0] - b[0]);
+  if (!taken.length) return [s0, s1];
+  const free: [number, number][] = [];
+  let at = s0;
+  for (const [a, z] of taken) { if (a > at) free.push([at, a]); at = Math.max(at, z); }
+  if (at < s1) free.push([at, s1]);
+  const miss = ([a, z]: [number, number]) => Math.max(0, a - along, along - z);
+  return free.filter(([a, z]) => z - a >= CLEAR_WALL_MIN_M).sort((p, q) => miss(p) - miss(q) || (q[1] - q[0]) - (p[1] - p[0]))[0] ?? null;
 }

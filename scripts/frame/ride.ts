@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
 import sharp from 'sharp';
 import type { Cam, Device, Pose } from './options.ts';
+import { holesInShot, holesNote, SKY_MARK, type Holes } from './holes.ts';
 import type { Site } from './site.ts';
 
 const CHROMES = [process.env.PW_CHROME, process.env.PW_CHROMIUM, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/opt/pw-browsers/chromium'];
@@ -76,15 +77,15 @@ export function changedShare(a: Uint8Array, b: Uint8Array, tolerance = 14): numb
   return n / a.length;
 }
 
-export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null }
-export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; boat: boolean; timeoutMs: number }
+export interface Shot { image: Buffer; /** Why the picture cannot be trusted; empty when it can. */ problems: string[]; notes: string[]; buildings: number | null; seconds: number; vfovDeg: number | null; /** Sky showing below the horizon (holes.ts); null when the view has no sky to mark. */ holes: Holes | null }
+export interface RideOptions { site: Site; device: Device; cam: Cam; query: string; hud: boolean; boat: boolean; timeoutMs: number; /** Screen pixels per CSS pixel, when not the device's own here. */ dpr?: number }
 
 export class Ride {
   private readonly errors: string[] = [];
   private constructor(private readonly context: BrowserContext, private readonly page: Page, private readonly o: RideOptions) {}
 
   static async open(browser: Browser, o: RideOptions, first: Pose): Promise<Ride> {
-    const context = await browser.newContext(SCREENS[o.device]);
+    const context = await browser.newContext({ ...SCREENS[o.device], ...(o.dpr ? { deviceScaleFactor: o.dpr } : {}) });
     // Nothing outside the local site: no analytics from test rides, and no wait on a host the network refuses.
     await context.route(u => u.origin !== new URL(o.site.url).origin && /^https?:$/.test(u.protocol), r => r.abort());
     // tsx (esbuild keepNames) wraps the functions sent to the page in a helper the page does not have.
@@ -142,7 +143,7 @@ export class Ride {
       const vm = (window as any).canalRecallGame.vectorMap, w = vm.worldSettled(), tb = vm._threeBuildings, t = vm._inventoryTrees;
       const trees = !!t && (t.busy ? t.busy() : !!(t.enabled && (!t.ready || t.pending?.size || t.queue?.length || t.cellJob || t.cellQueue?.length || t.handoff || t.rebuilds?.pending)));
       vm.host?.triggerRepaint?.();
-      return { pending: [...['ground', 'city', 'buildings', 'far', 'baked'].filter(k => !w[k]), ...vm.pendingWork(), ...(tb?.loadingCount ? [`${tb.loadingCount} building chunks`] : []), ...(trees ? ['trees'] : [])], buildings: tb?.stats?.().buildings ?? null };
+      return { pending: [...['ground', 'city', 'buildings', 'far', 'baked'].filter(k => !w[k]), ...vm.pendingWork(), ...(tb?.loadingCount ? [`${tb.loadingCount} building chunks`] : []), ...(trees ? ['trees'] : []), ...((window as any).__canalPlanting?.busy ? ['planting'] : [])], buildings: tb?.stats?.().buildings ?? null };
     });
     if (this.o.site.traffic().idleMs < 1500) now.pending.push('downloads');
     return now as { pending: string[]; buildings: number | null };
@@ -166,6 +167,21 @@ export class Ride {
   /** Draw at this pixel ratio while loading; null is the screen's own, with live shadows, for the picture. */
   private pixelRatio(ratio: number | null): Promise<void> {
     return this.page.evaluate(r => { const w = window as any, h = w.canalRecallGame.vectorMap.host; h.setPixelRatio(r ?? w.__frameRatio); w.__frameLoading = r !== null; h.triggerRepaint(); }, ratio);
+  }
+
+  /** The same view with the sky painted a colour nothing else has: what of it shows below the horizon is a hole. */
+  private async holes(): Promise<Holes | null> {
+    const view = await this.page.evaluate(mark => {
+      const vm = (window as any).canalRecallGame.vectorMap, u = vm._sharedFrame?.scene?.getObjectByName?.('sky-gradient')?.material?.uniforms, c = vm.cameraMap?.camera;
+      if (!u?.uZenith || !u.uHorizon || !Number.isFinite(c?.pitch) || !Number.isFinite(c?.fovDeg)) return null;
+      const was = [u.uZenith.value.clone(), u.uHorizon.value.clone()];
+      for (const k of [u.uZenith, u.uHorizon]) k.value.setRGB(mark[0] / 255, mark[1] / 255, mark[2] / 255);
+      (window as any).__skyBack = () => { u.uZenith.value.copy(was[0]); u.uHorizon.value.copy(was[1]); vm.host.triggerRepaint(); };
+      vm.host.redraw();
+      return { pitch: c.pitch as number, vfov: c.fovDeg as number };
+    }, [...SKY_MARK]);
+    if (!view) return null;
+    try { return await holesInShot(await this.page.screenshot({ type: 'png' }), view.pitch, view.vfov); } finally { await this.page.evaluate(() => (window as any).__skyBack()); }
   }
 
   async shoot(p: Pose): Promise<Shot> {
@@ -195,6 +211,8 @@ export class Ride {
     }
     if (state.pending.length) problems.push(`not finished drawing, still waiting for ${[...new Set(state.pending)].join(', ')}`);
     else if (moved > STILL_SHARE) problems.push(`the picture was still changing (${(moved * 100).toFixed(1)} % between the last two shots)`);
+    const holes = await this.holes(), see = holes && holesNote(holes);
+    if (see) notes.push(see);
     await this.pixelRatio(LOADING_PIXEL_RATIO);
     const end = await this.page.evaluate(() => {
       const g = (window as any).canalRecallGame, [x, y, a] = g.__framePose, c = g.vectorMap.cameraMap?.camera;
@@ -204,6 +222,6 @@ export class Ride {
     if (end.driftM > 0.5 || end.turnedDeg > 1) problems.push(`the rider moved ${end.driftM.toFixed(1)} m and turned ${end.turnedDeg.toFixed(0)} degrees`);
     if (Array.isArray(end.failed) && end.failed.length) problems.push(`failed to load: ${end.failed.join(', ')}`);
     if (this.errors.length) notes.push(`page errors: ${[...new Set(this.errors)].join(' | ')}`);
-    return { image, problems, notes, buildings: state.buildings, seconds: (Date.now() - t0) / 1000, vfovDeg: end.vfovDeg };
+    return { image, problems, notes, buildings: state.buildings, seconds: (Date.now() - t0) / 1000, vfovDeg: end.vfovDeg, holes };
   }
 }

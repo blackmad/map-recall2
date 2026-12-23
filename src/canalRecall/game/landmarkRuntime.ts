@@ -9,6 +9,8 @@
 // Methods are copied onto `Game.prototype` by `game.js`, so `this` is the Game
 // instance. The interface merged into the class below is what types it.
 
+import { rideHudOn } from './rideHud';
+import { noticeOpacity, noticePlace, withoutPronunciation, type NoticeCardModel } from './noticeCard';
 import { noteCardShown, sharedLedger } from './labelDrawLedger';
 import { cardTitleSpoils, cardWithheldNames, screenCardText } from './cardSpoilers';
 import {
@@ -670,6 +672,8 @@ export class GameLandmarkRuntime {
     // trivia. A worthwhile postcard waits for the band to be free rather than
     // being lost to a quiz that happened to be open at the boundary.
     if (this.currentNeighborhood && this.currentNeighborhood !== this._previousNeighborhood) {
+      // Where the ride starts is on the street sign already; the photo card is for riding into somewhere.
+      const startedHere = rideHudOn() && !this.freeRide && !this._previousNeighborhood;
       this._previousNeighborhood = this.currentNeighborhood;
       this._neighborhoodEnteredAt = this.raceTime;
       const cityId = this.cityId || 'amsterdam';
@@ -680,7 +684,7 @@ export class GameLandmarkRuntime {
         cityId, this._neighborhoodEntries.counts, this.currentNeighborhood);
       // Free Ride's collection: every entry to a neighbourhood with a checklist says how far along it is.
       const checklistEntry = !!this.freeRide && !!this._freeRideChecklistCaption?.(this.currentNeighborhood);
-      this._postcardPending = checklistEntry || postcardOnEntry({
+      this._postcardPending = checklistEntry || !startedHere && postcardOnEntry({
         now: this.raceTime, priorEntries, lastTriviaAt: this._lastTriviaAt ?? null, lastPostcardAt: this._lastPostcardAt ?? null,
       }) ? this.currentNeighborhood : null;
     } else if (this.currentNeighborhood && !this._postcardPending && postcardForLull({
@@ -689,6 +693,8 @@ export class GameLandmarkRuntime {
     })) {
       this._postcardPending = this.currentNeighborhood;
     }
+    // An oliebollen order is found by looking at the street: no card over it.
+    if ((this as { _delivery?: unknown })._delivery && rideHudOn()) this._postcardPending = null;
     // One bottom card at a time, in every mode (G4's rule, #284): a landmark
     // card closes a postcard that is up (`_showLandmarkNotice`); a postcard
     // waits while a landmark card is open (and is dropped if the rider
@@ -812,6 +818,7 @@ export class GameLandmarkRuntime {
     this._landmarkCardBounds = null;
     this._landmarkCloseBounds = null;
     this._landmarkActionBounds = null;
+    this._noticeModel = null;
     if (!lm) return;
     if (!canShowTeachingCard(this._teachingGate())) return;
     const ctx = this.ctx;
@@ -830,6 +837,25 @@ export class GameLandmarkRuntime {
     const img = collapsed || shortPhone ? null : this._landmarkImages && this._landmarkImages.get(lm.id);
     const hasImage = !!(img && img.complete && img.naturalWidth > 0);
     const cards = window.CanalRecallCards;
+    if (rideHudOn()) {
+      const action = this._landmarkCardAction();
+      const full = withoutPronunciation(lm.longDetail || lm.detail
+        || cards.placeOnlyDetail(lm.type, this.currentNeighborhood, this._cityDisplayName()) || '');
+      const body = collapsed ? withoutPronunciation(foldedCardLine(lm)) : full;
+      const foreign = lm.extractLang && lm.extractLang !== 'en' && lm.extractLang !== language() ? lm.extractLang.toUpperCase() : '';
+      const compact = this.viewport.mode === 'compact';
+      const lines = collapsed ? FOLDED_BODY_LINES : compact ? (action ? 2 : 3) : hasImage ? 4 : 3;
+      this._noticeModel = {
+        kind: 'landmark',
+        label: [lm.type ? kindLabel(lm.type) : '', foreign].filter(Boolean).join('  ·  '),
+        name: placeName(lm.name || ''), body, lines,
+        photoUrl: hasImage && img ? img.currentSrc || img.src : '',
+        more: lm.wikipediaUrl || lm.sourceUrl || full.length > lines * 55 ? tr('card.more') : '',
+        action, inline: shortPhone, stamped: false, opacity: noticeOpacity(alpha),
+        place: this._noticePlace(),
+      };
+      return;
+    }
     const measure = (text: string, font: string): number => { ctx.font = font; return ctx.measureText(text).width; };
     // A drive-by card offers "Noticed" (G3): one tap counts it toward the buurt's passport.
     const action = this._landmarkCardAction();
@@ -919,15 +945,14 @@ export class GameLandmarkRuntime {
       badges.appendChild(chip);
     };
     if (lm.typeLabel) pushBadge(lm.typeLabel, 'category');
-    else if (lm.type) pushBadge(lm.type.toUpperCase().replace(/_/g, ' '), 'category');
-    if (lm.factKind) pushBadge(lm.factKind.toUpperCase(), 'fact');
+    else if (lm.type) pushBadge(kindLabel(lm.type), 'category');
     if (lm.extractLang && lm.extractLang !== 'en' && lm.extractLang !== language()) {
       // Say plainly that this is not the English article rather than leaving
       // the reader to work out why the text is Dutch.
-      pushBadge(`${lm.extractLang.toUpperCase()} — NOT TRANSLATED YET`, 'lang');
+      pushBadge(tr('card.notTranslated', { lang: lm.extractLang.toUpperCase() }), 'lang');
     }
 
-    const screened = screenCardText({ name: lm.name || '', detail: body }, cardWithheldNames(this));
+    const screened = screenCardText({ name: lm.name || '', detail: withoutPronunciation(body) }, cardWithheldNames(this));
     (panel.querySelector('#landmark-panel-title') as HTMLElement).textContent = placeName(screened.name || '');
     (panel.querySelector('#landmark-panel-body') as HTMLElement).textContent = screened.detail || '';
 
@@ -971,7 +996,63 @@ export class GameLandmarkRuntime {
     return true;
   }
 
+  _noticeModel?: NoticeCardModel | null;
+  _noticeKey?: string;
+  _noticeMeasureAt?: number;
+  _noticeRect?: { x: number; y: number; w: number; h: number } | null;
+
+  /** One place for both cards, whichever is up. */
+  _noticePlace(): NoticeCardModel['place'] {
+    const layout = window.CanalRecallUi.hudLayout({
+      viewport: this.viewport, tripWidth: 180,
+      landmarkWidth: window.CanalRecallUi.landmarkCardWidth(this.viewport), landmarkHeight: 100,
+      neighborhoodVisible: !!this.currentNeighborhood,
+      minimapVisible: canShowMiniMap(this.showMiniMap, this._teachingGate()),
+      touchHintVisible: !!this._touchHintShowing?.(),
+    });
+    return noticePlace(layout.landmark, this.canvas.getBoundingClientRect(), { width: CANVAS_W, height: CANVAS_H }, window.innerHeight);
+  }
+
+  /** Hand the card to the overlay when its words change, and keep its rectangle for whatever has to stay clear of it. */
+  _syncNotice(model: NoticeCardModel | null): void {
+    const key = model ? JSON.stringify(model) : '';
+    const now = performance.now();
+    if (key !== (this._noticeKey || '')) {
+      this._noticeKey = key;
+      this._overlay?.store?.setNotice?.(model);
+      this._noticeMeasureAt = 0;
+    }
+    if (!model) { this._noticeRect = null; return; }
+    if (now >= (this._noticeMeasureAt ?? 0)) {
+      this._noticeMeasureAt = this._noticeMeasureAt === 0 ? now + 60 : now + 500;
+      const card = document.getElementById('notice-card')?.getBoundingClientRect();
+      const canvas = this.canvas.getBoundingClientRect();
+      const kx = CANVAS_W / canvas.width, ky = CANVAS_H / canvas.height;
+      this._noticeRect = card ? { x: (card.left - canvas.left) * kx, y: (card.top - canvas.top) * ky, w: card.width * kx, h: card.height * ky } : null;
+    }
+    this._landmarkCardBounds = this._noticeRect ?? null;
+    if (this._noticeRect) (this as unknown as { hud: { noteCard?(rect: object): void } }).hud.noteCard?.(this._noticeRect);
+  }
+
   _renderNeighborhoodNotice(): void {
+    if (!rideHudOn()) { this._drawNeighborhoodNotice(); return; }
+    const hood = this._neighborhoodNotice;
+    if (!this._noticeModel && hood && this._neighborhoodNoticeTimer > 0 && canShowPostcard(this.viewport?.mode, this._teachingGate())) {
+      const img = this._neighborhoodImages?.get(hood.name);
+      this._noticeModel = {
+        kind: 'neighbourhood',
+        label: hood.stamped ? tr('postcard.stamp') : hood.kind ? tr('postcard.entering', { kind: kindLabel(hood.kind).toLowerCase() }) : tr('postcard.enteringNeighborhood'),
+        name: hood.name, body: this._freeRideChecklistCaption?.(hood.name) || '', lines: 2,
+        photoUrl: img?.complete && img.naturalWidth > 0 ? img.currentSrc || img.src : '',
+        more: '', action: null, inline: false, stamped: !!hood.stamped,
+        opacity: noticeOpacity(Math.min(1, this._neighborhoodNoticeTimer * 2.5, (NEIGHBORHOOD_NOTICE_SECONDS - this._neighborhoodNoticeTimer) * 2.5)),
+        place: this._noticePlace(),
+      };
+    }
+    this._syncNotice(this._noticeModel ?? null);
+  }
+
+  _drawNeighborhoodNotice(): void {
     const hood = this._neighborhoodNotice;
     if (!hood || this._neighborhoodNoticeTimer <= 0) return;
     if (!canShowPostcard(this.viewport?.mode, this._teachingGate())) return;

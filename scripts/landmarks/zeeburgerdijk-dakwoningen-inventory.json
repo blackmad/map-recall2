@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-dakwoningen",
+ "pand": "0363100012096397",
+ "brief": "scripts/landmarks/zeeburgerdijk-dakwoningen-brief.md",
+ "signature": [
+  "tiled-roof",
+  "balcony-storey"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 20,
+   "centre": [
+    4.939935,
+    52.3662585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_13-53-26_00343",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "tiled-roof",
+     "kind": "other",
+     "where": "steep red tiled roof, hipped at the west",
+     "approxSizeM": [
+      20,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00343",
+     "how": "closed slopes"
+    },
+    {
+     "id": "balcony-storey",
+     "kind": "other",
+     "where": "cream storey with two balconies and wide windows let into the roof",
+     "approxSizeM": [
+      17.8,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00343",
+     "how": "box with openings and slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-271",
+   "bearing": 271,
+   "lengthM": 19.9,
+   "centre": [
+    4.939789,
+    52.3663475
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_11-43-26_00615",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-271",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      19.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_13-53-26_00343",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-1",
+   "bearing": 1,
+   "lengthM": 19.7,
+   "centre": [
+    4.9399345,
+    52.366436
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -20,6 +20,7 @@
 import { compileTreeSourceSliced, lift, type Bounds, type TreeEmit, type TreeInstanceSource, type TreeRecord } from './treeInstances.ts';
 import { CULL_MARGIN, CULL_SHRINK, meets, type CullStats } from './instanceCull.ts';
 import { SHADOW_ONLY_LAYER } from './shadowStandIns.js';
+import type { Band } from '../trees/treeReach.ts';
 
 /** Cell side, metres. */
 export const TREE_CELL_M = 48;
@@ -30,6 +31,8 @@ export const DROP_PAD_M = 128;
 /** Within those boxes a cell is placed when its sphere is within this of the view frustum, evicted beyond FRUSTUM_DROP_M. */
 export const FRUSTUM_PLACE_M = 24;
 export const FRUSTUM_DROP_M = 64;
+/** Both margins grow by this much a metre of distance from the eye (about 6 degrees of turn). */
+export const TURN_MARGIN = 0.1;
 /**
  * Trees placed by one frame's sync at most (lane hitch-aerial-trees, 2026-11-30): from the air a turn or a climb brings
  * whole tiles of cells into view at once; the rest are placed on the next frames, nearest the view centre first. A sync
@@ -69,7 +72,7 @@ export const REACH_BANDS: readonly { fromM: number; keep: number }[] = [{ fromM:
  * shows covers about the same sky: the first cut (count only) read as gaps along the horizon tree line.
  */
 export const crownWiden = (keep: number): number => (keep < 1 ? 1 / Math.sqrt(keep) : 1);
-const isCrown = (key: string): boolean => key !== 'wood' && !key.startsWith('rose-');
+const isCrown = (key: string): boolean => !key.startsWith('wood') && !key.startsWith('rose-');
 export const REACH_EYE_REF_M = 30;
 /** A placed cell changes band only once it is this far past the band edge (no flicker on the edge). */
 export const REACH_HYST_M = 40;
@@ -365,20 +368,34 @@ export class TreeCellSet {
     /** The eye in the batches' frame: cells far from it are thinned (REACH_BANDS); null places every tree. */
     reach: Reach | null = null,
     /** performance.now() past which no further cell is placed (TREE_PLACE_MS); null: no time bound. */
-    deadline: number | null = null, now: () => number = () => performance.now()): { placed: number; evicted: number; more: boolean } {
+    deadline: number | null = null, now: () => number = () => performance.now(),
+    /** Cells wholly past this distance of the eye (`reachM`, trees/treeReach.ts) are not placed. */
+    disc: { x: number; y: number; m: number } | null = null): { placed: number; evicted: number; more: boolean } {
     let placed = 0, evicted = 0, trees = 0, more = false;
     const late = () => deadline !== null && (placed > 0 || trees > 0) && now() > deadline;
     const bandAt = (c: CellEntry, slack: number) => (reach ? reachKeep(Math.hypot(c.sphere[0] - reach.ex, c.sphere[1] - reach.ey) + slack, reach.ez, reach.bands) : 1);
     const seen = (c: CellEntry, m: number) => !frustum || (c.sphere[3] >= 0 && meets(frustum.planes, c.sphere[0], c.sphere[1], c.sphere[2], c.sphere[3] + m));
     const m0 = frustum ? frustum.margins[0] : 0;
-    for (const e of this.candidates(need)) {
+    const away = (c: CellEntry) => { if (!disc) return 0; const x = c.sphere[0] - disc.x, y = c.sphere[1] - disc.y; return Math.max(0, Math.sqrt(x * x + y * y) - c.sphere[3]); };
+    const list = this.candidates(need), flat = this.cand!.flat, planes = frustum?.planes;
+    for (let n = 0; n < list.length; n++) {
+      let far = 0;
+      if (disc) {
+        // A street's circle holds some 2,000 cells, looked at every frame: first against their packed spheres.
+        const x = flat[4 * n], y = flat[4 * n + 1], z = flat[4 * n + 2], r = flat[4 * n + 3], dx = x - disc.x, dy = y - disc.y;
+        far = Math.max(0, Math.sqrt(dx * dx + dy * dy) - r);
+        if (far > disc.m + LOD_SLACK_M || (planes && !meets(planes, x, y, z, r + m0 + far * TURN_MARGIN))) continue;
+      }
+      const e = list[n];
       const have = this.placed.get(e.s.id)?.get(e.ck);
       if (have && !have.leavingUntil) continue;
-      if (!seen(e.cell, m0)) continue;
+      // A turn sweeps far cells in faster than near ones.
+      if (!seen(e.cell, m0 + far * TURN_MARGIN)) continue;
       if (trees >= maxTrees || late()) { more = true; break; }
       if (have) this.unplaceNow(new Set([have.id]), [have]);
       const band = bandAt(e.cell, 0);
-      this.place(e.s, e.ck, e.cell, z0, keep, fadeNow, band);
+      // Only a cell already on screen dissolves in; one that waits outside it stands when the view gets there.
+      this.place(e.s, e.ck, e.cell, z0, keep, !disc || seen(e.cell, 0) ? fadeNow : null, band);
       placed++; trees += band === 1 ? e.cell.trees.length : Math.ceil(e.cell.trees.length * band);
     }
     if (!evict) { this.stats.placed += placed; return { placed, evicted, more }; }
@@ -387,7 +404,7 @@ export class TreeCellSet {
     for (const p of this.all()) {
       if (p.leavingUntil) continue;
       const i = Math.floor(p.cell / 2 ** 21) - HALF, j = (p.cell % 2 ** 21) - HALF;
-      if (i >= keepR.i0 && i <= keepR.i1 && j >= keepR.j0 && j <= keepR.j1 && seen(p.entry, frustum ? frustum.margins[1] : 0)) {
+      if (i >= keepR.i0 && i <= keepR.i1 && j >= keepR.j0 && j <= keepR.j1 && seen(p.entry, frustum ? frustum.margins[1] + away(p.entry) * TURN_MARGIN : 0)) {
         // Still wanted: re-placed denser once it is clearly in a nearer band (denser even REACH_HYST_M farther). A receding
         // cell keeps its trees until it is evicted (no pop-out; on the ride 5 harness thinning receding cells too doubled
         // the re-places for no fewer drawn trees: they are mostly behind the rider and leave the view soon).
@@ -448,7 +465,7 @@ export class TreeCellSet {
   }
 
   /** The resident cells in `need`'s cell range, cached until the range or the sources change (the frame sync's list). */
-  private cand: { sig: string; list: Candidate[] } | null = null;
+  private cand: { sig: string; list: Candidate[]; flat: Float64Array } | null = null;
   private sourcesVersion = 0;
   private candidates(need: Bounds): Candidate[] {
     const r = cellRange(need), sig = `${r.i0},${r.i1},${r.j0},${r.j1},${this.sourcesVersion}`;
@@ -466,7 +483,10 @@ export class TreeCellSet {
     // Nearest the box centre first (the order a per-sync cap cuts in); sorted once per range or source change.
     const ci = (r.i0 + r.i1) / 2, cj = (r.j0 + r.j1) / 2, d = (ck: number) => (Math.floor(ck / 2 ** 21) - HALF - ci) ** 2 + ((ck % 2 ** 21) - HALF - cj) ** 2;
     list.sort((a, b) => d(a.ck) - d(b.ck));
-    this.cand = { sig, list };
+    // Their spheres, packed: x, y, z, radius.
+    const flat = new Float64Array(4 * list.length);
+    list.forEach((c, i) => { const p = c.cell.sphere; flat[4 * i] = p[0]; flat[4 * i + 1] = p[1]; flat[4 * i + 2] = p[2]; flat[4 * i + 3] = p[3]; });
+    this.cand = { sig, list, flat };
     return list;
   }
   private batchOf(key: string): GroupBatch {
@@ -550,7 +570,19 @@ export class BatchCull {
    * is the per-instance test's, exactly: a segment's sphere holds each of its instance spheres.
    */
   bySegment = true;
-  constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private shadowGeometry: any) {
+  /** The view the kept set was last proved for with CULL_SLACK_M to spare: while the view stays within it, nothing is tested. */
+  readonly rest = new ViewRest();
+  /**
+   * More meshes for one batch (trees/treeReach.ts): `levels[0]` is `mesh`, the others are its children (added, removed and
+   * disposed with it). Each holds the trees its band may draw until the eye has moved LOD_SLACK_M; the material blends
+   * by the exact distance, so a tree near a line is in two of them.
+   */
+  levels: any[] = [];
+  get far(): any { return this.levels[1] ?? null; }
+  private readonly lodEye = { x: NaN, y: NaN, z: NaN };
+  private lodBands: number[] = [];
+  private shadowMatrices: Float32Array | null = null;
+  constructor(private readonly THREE: any, readonly batch: GroupBatch, private readonly make: (cap: number, fades: Float32Array | null) => any, private readonly castShadow: boolean, private shadowGeometry: any, private readonly lod: BatchLod | null = null) {
     this.mesh = null;
     this.rebuildMeshes();
   }
@@ -564,12 +596,23 @@ export class BatchCull {
     this.mesh.instanceColor.setUsage?.(T.DynamicDrawUsage);
     this.mesh.geometry.attributes.treeFade?.setUsage?.(T.DynamicDrawUsage);
     this.mesh.frustumCulled = false; this.mesh.userData.groupKey = b.key; this.mesh.userData.treeCells = true;
+    this.levels = [this.mesh]; this.lodEye.x = NaN;
+    for (const make of this.lod?.make ?? []) {
+      const far = make(b.cap, b.fades ? new Float32Array(b.cap) : null), release = this.lod!.release;
+      this.levels.push(far);
+      far.count = 0; far.instanceMatrix.setUsage?.(T.DynamicDrawUsage); far.instanceColor.setUsage?.(T.DynamicDrawUsage); far.geometry.attributes.treeFade?.setUsage?.(T.DynamicDrawUsage);
+      far.frustumCulled = false; far.castShadow = false; far.userData.groupKey = b.key; far.userData.treeCells = true; far.userData.treeFar = true;
+      this.mesh.add(far);
+      this.mesh.addEventListener('dispose', () => { far.dispose(); release?.(far); });
+    }
     this.shadow = null;
     if (this.castShadow) {
-      const twin = new T.InstancedMesh(this.shadowGeometry, this.mesh.material, b.cap);
-      twin.instanceMatrix = new T.InstancedBufferAttribute(b.matrices, 16);
+      const twin = new T.InstancedMesh(this.shadowGeometry, this.lod?.shadowMaterial ?? this.mesh.material, b.cap);
+      // With levels, only the trees near enough to cast one (fill).
+      this.shadowMatrices = this.lod ? new Float32Array(16 * b.cap) : null;
+      twin.instanceMatrix = new T.InstancedBufferAttribute(this.shadowMatrices ?? b.matrices, 16);
       twin.instanceMatrix.setUsage?.(T.DynamicDrawUsage);
-      twin.count = b.n;
+      twin.count = this.lod ? 0 : b.n;
       twin.frustumCulled = false; twin.castShadow = true; twin.receiveShadow = false;
       twin.layers.set(SHADOW_ONLY_LAYER);
       twin.name = `trees/${b.key}/shadow`; twin.userData.shadowTwin = true;
@@ -598,11 +641,11 @@ export class BatchCull {
     const old = this.rebuildMeshes();
     return { old, now: [this.mesh, this.shadow].filter(Boolean) };
   }
-  update(clipFromLocal: any, frustum = new this.THREE.Frustum(), now = performance.now()): boolean {
+  update(clipFromLocal: any, frustum = new this.THREE.Frustum(), now = performance.now(), eye: { x: number; y: number; z: number } | null = null): boolean {
     const b = this.batch, n = b.n, s = b.spheres;
     this.stats.instances = n;
     const changed = b.version !== this.seenVersion;
-    if (changed && this.shadow) {
+    if (changed && this.shadow && !(this.lod && eye)) {
       const from = b.takeDirty();
       this.shadow.count = n;
       const a = this.shadow.instanceMatrix;
@@ -611,8 +654,10 @@ export class BatchCull {
       if (n > from) a.needsUpdate = true;
     } else if (changed) b.takeDirty();
     frustum.setFromProjectionMatrix(clipFromLocal);
-    const planes = frustum.planes, segs = this.bySegment ? b.segs : null, flags = this.keptFlags;
+    const planes = frustum.planes, lod = eye ? this.lod : null, segs = this.bySegment || lod ? b.segs : null, flags = this.keptFlags;
     let needed = 0, missing = false;
+    if (lod && !(Math.hypot(eye!.x - this.lodEye.x, eye!.y - this.lodEye.y, eye!.z - this.lodEye.z) <= LOD_SLACK_M && lod.bands.every((b, i) => b.every((v, q) => Math.abs(v - this.lodBands[4 * i + q]) <= Math.max(LOD_SLACK_M / 2, Math.abs(v) * 0.02))))) missing = true;
+    if (!changed && !missing && this.keptCount >= 0 && this.rest.holds(planes, now)) return false;
     if (segs) {
       let at = 0;
       for (const sg of segs) {
@@ -632,11 +677,15 @@ export class BatchCull {
     }
     this.stats.needed = needed;
     const bloated = this.keptCount > CULL_SHRINK * Math.max(needed, 16) && now - this.shrinkAt > 1000;
-    if (this.keptCount >= 0 && !missing && !bloated && !changed) return false;
+    if (this.keptCount >= 0 && !missing && !bloated && !changed) {
+      this.rest.set(planes, segs && this.keepsWithin(planes, segs, CULL_SLACK_M) ? segs : null, CULL_SLACK_M, now);
+      return false;
+    }
     this.seenVersion = b.version;
     this.shrinkAt = now;
     const m = this.mesh.instanceMatrix.array as Float32Array, c = this.mesh.instanceColor.array as Float32Array;
     const fa = this.mesh.geometry.attributes.treeFade as any, f = fa ? (fa.array as Float32Array) : null;
+    if (lod) { this.fill(planes, eye!); this.rest.set(planes, segs, CULL_MARGIN, now); return true; }
     let k = 0;
     const one = (i: number) => {
       const keep = meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + CULL_MARGIN);
@@ -662,13 +711,106 @@ export class BatchCull {
         at = end;
       }
     } else for (let i = 0; i < n; i++) one(i);
+    this.rest.set(planes, segs, CULL_MARGIN, now);
     this.keptCount = k; this.mesh.count = k; this.stats.kept = k; this.stats.uploads++;
     upload(this.mesh.instanceMatrix, k * 16);
     upload(this.mesh.instanceColor, k * 3);
     if (fa) upload(fa, k);
     return true;
   }
+  /** Whether the kept set holds every instance the view grown by `slack` meets. */
+  private keepsWithin(planes: any[], segs: readonly BatchSeg[], slack: number): boolean {
+    const s = this.batch.spheres, flags = this.keptFlags;
+    let at = 0;
+    for (const sg of segs) {
+      const end = at + sg.count, side = segSide(planes, sg, slack);
+      if (side >= 0) for (let i = at; i < end; i++) if (!flags[i] && (side > 0 || meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + slack))) return false;
+      at = end;
+    }
+    return true;
+  }
+  /** The kept instances shared out between the levels by distance, and the shadow twin's trees. */
+  private fill(planes: any[], eye: { x: number; y: number; z: number }): void {
+    const b = this.batch, s = b.spheres, flags = this.keptFlags, src = b.matrices, lod = this.lod!, reach = lod.bands[lod.bands.length - 1][3];
+    const to = this.levels.map((mesh, i) => ({ mesh, m: mesh.instanceMatrix.array as Float32Array, c: mesh.instanceColor.array as Float32Array, f: (mesh.geometry.attributes.treeFade?.array ?? null) as Float32Array | null, from: lod.bands[i][0] - LOD_SLACK_M, till: lod.bands[i][3] + LOD_SLACK_M, k: 0 }));
+    const cast = this.shadowMatrices, castTo = lod.shadowM() + LOD_SLACK_M;
+    let at = 0, casting = 0, kept = 0;
+    for (const sg of b.segs) {
+      const end = at + sg.count, off = sg.r < 0 ? 0 : Math.hypot(sg.cx - eye.x, sg.cy - eye.y, sg.cz - eye.z) - sg.r;
+      const side = segSide(planes, sg, CULL_MARGIN), beyond = off > reach + LOD_SLACK_M;
+      if (beyond && off > castTo) { flags.fill(1, at, end); kept += sg.count; at = end; continue; }
+      for (let i = at; i < end; i++) {
+        const o = 16 * i, dx = src[o + 12] - eye.x, dy = src[o + 13] - eye.y, dz = src[o + 14] - eye.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (cast && d < castTo) { for (let q = 0; q < 16; q++) cast[16 * casting + q] = src[o + q]; casting++; }
+        const keep = side > 0 || (side === 0 && meets(planes, s[4 * i], s[4 * i + 1], s[4 * i + 2], s[4 * i + 3] + CULL_MARGIN));
+        flags[i] = keep ? 1 : 0;
+        if (!keep) continue;
+        kept++;
+        for (const l of to) {
+          if (d < l.from || d > l.till) continue;
+          for (let q = 0; q < 16; q++) l.m[16 * l.k + q] = src[o + q];
+          for (let q = 0; q < 3; q++) l.c[3 * l.k + q] = b.colours[3 * i + q];
+          if (l.f && b.fades) l.f[l.k] = b.fades[i];
+          l.k++;
+        }
+      }
+      at = end;
+    }
+    this.lodEye.x = eye.x; this.lodEye.y = eye.y; this.lodEye.z = eye.z; this.lodBands = lod.bands.flat();
+    this.keptCount = this.stats.kept = kept; this.stats.uploads++;
+    for (const { mesh, k } of to) {
+      mesh.count = k; upload(mesh.instanceMatrix, k * 16); upload(mesh.instanceColor, k * 3);
+      if (mesh.geometry.attributes.treeFade) upload(mesh.geometry.attributes.treeFade, k);
+    }
+    if (cast) { this.shadow.count = casting; upload(this.shadow.instanceMatrix, casting * 16); }
+  }
 }
+/** The level meshes after the first, each level's band (live: the reach grows from the air), and how far trees cast shadows. */
+export type BatchLod = { make: ((cap: number, fades: Float32Array | null) => any)[]; bands: readonly Band[]; shadowM: () => number; release?: (mesh: any) => void; shadowMaterial?: any };
+
+/** What a kept set must have to spare before the cull stops testing it, metres. Half the margin it is chosen with. */
+export const CULL_SLACK_M = CULL_MARGIN / 2;
+/** However still the view, the kept set is tested again after this long (it may have grown far bigger than needed). */
+export const CULL_REST_MS = 1000;
+
+/**
+ * A view a kept set was proved for with some metres to spare, and how far later views may move from it. Every frame of a
+ * ride tested thousands of instances only to find the set still good. A plane's distance to any point of the batch
+ * differs from the proved view's by at most `|n - n0| R + |(n - n0) C + d - d0|` over the ball (C, R) that holds the
+ * batch; while that is within the spare metres for all six planes, no instance can be missing.
+ */
+export class ViewRest {
+  private readonly planes = new Float64Array(24);
+  private cx = 0; private cy = 0; private cz = 0; private r = 0;
+  private slack = 0;
+  private until = -Infinity;
+  /** `segs` null: nothing is proved. */
+  set(planes: any[], segs: readonly BatchSeg[] | null, slack: number, now: number): void {
+    this.until = -Infinity;
+    if (!segs || !segs.length) return;
+    let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+    for (const g of segs) {
+      if (!(g.r >= 0)) return;
+      x0 = Math.min(x0, g.cx - g.r); y0 = Math.min(y0, g.cy - g.r); z0 = Math.min(z0, g.cz - g.r);
+      x1 = Math.max(x1, g.cx + g.r); y1 = Math.max(y1, g.cy + g.r); z1 = Math.max(z1, g.cz + g.r);
+    }
+    this.cx = (x0 + x1) / 2; this.cy = (y0 + y1) / 2; this.cz = (z0 + z1) / 2; this.r = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2;
+    for (let p = 0; p < 6; p++) { const n = planes[p].normal; this.planes[4 * p] = n.x; this.planes[4 * p + 1] = n.y; this.planes[4 * p + 2] = n.z; this.planes[4 * p + 3] = planes[p].constant; }
+    this.slack = slack; this.until = now + CULL_REST_MS;
+  }
+  holds(planes: any[], now: number): boolean {
+    if (!(now < this.until)) return false;
+    const q = this.planes;
+    for (let p = 0; p < 6; p++) {
+      const n = planes[p].normal, dx = n.x - q[4 * p], dy = n.y - q[4 * p + 1], dz = n.z - q[4 * p + 2];
+      const gain = dx * this.cx + dy * this.cy + dz * this.cz + planes[p].constant - q[4 * p + 3] + Math.sqrt(dx * dx + dy * dy + dz * dz) * this.r;
+      if (!(gain <= this.slack - 1e-3)) return false;
+    }
+    return true;
+  }
+}
+/** The levels are shared out again once the eye has moved this far; until then each holds that much more than its band. */
+export const LOD_SLACK_M = 8;
 
 /**
  * Where segment `sg`'s sphere lies against the view grown by `margin`: -1 wholly outside (no instance sphere meets it),

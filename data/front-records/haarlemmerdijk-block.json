@@ -13602,79 +13602,6 @@
    ]
   },
   {
-   "pandId": "0363100012165105",
-   "address": "Haarlemmerdijk 93B",
-   "street": "Haarlemmerdijk",
-   "face": "haarlemmerdijk-93-113",
-   "side": "odd",
-   "builtYear": 1825,
-   "bagWidthM": 3.07,
-   "datum": "street",
-   "streetGroundNAP": 1.443,
-   "groundNAP": 0.64,
-   "frontTopM": null,
-   "frontTopKind": null,
-   "threeDBag": {
-    "frontEavesM": 13.3,
-    "roofMinM": 8.22,
-    "dak50pM": 11.49,
-    "dak70pM": 12.98,
-    "roofMaxM": 14.33
-   },
-   "crown": {
-    "family": null,
-    "widthM": null,
-    "neckWidthM": null,
-    "shoulderM": null,
-    "topM": null,
-    "ornamentTopM": null,
-    "dormer": null,
-    "atticWindows": null,
-    "hoist": null,
-    "note": null
-   },
-   "storeys": null,
-   "groundStoreyTopM": null,
-   "rows": [],
-   "bays": null,
-   "wall": {
-    "hex": "#646d66",
-    "rawHex": "#6f7971",
-    "gain": 0.8,
-    "word": null,
-    "ref": "data/front-records/haarlemmerdijk-walls.json (lane WC exposure (c) on the strip, raw #6f7971, gain 0.8)",
-    "finish": "brick",
-    "finishFrom": "lightness",
-    "source": "strip-measured",
-    "confidence": "medium"
-   },
-   "trim": {
-    "hex": null,
-    "word": null,
-    "ref": null
-   },
-   "sources": [
-    {
-     "field": "wall.hex",
-     "ref": "data/front-records/haarlemmerdijk-walls.json (lane WC exposure (c) on the strip, raw #6f7971, gain 0.8)",
-     "kind": "strip-measure"
-    },
-    {
-     "field": "threeDBag",
-     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012165105/facts.json (3DBAG 2026-11-10)",
-     "kind": "3dbag"
-    }
-   ],
-   "confidence": "low",
-   "nothingLocal": false,
-   "conflicts": [],
-   "notes": [
-    "lane2: only part of the front is on the strip; not read",
-    "the pand's 3DBAG ground (0.64 m NAP) stands -0.8 m off the street ground (1.443 m NAP): heights here are above the street"
-   ],
-   "fallback": "row-line"
-  },
-  {
    "pandId": "0363100012176699",
    "address": "Haarlemmerdijk 95",
    "street": "Haarlemmerdijk",
@@ -13754,7 +13681,7 @@
     },
     {
      "field": "threeDBag",
-     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012176699/facts.json (3DBAG 2026-11-10)",
+     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012176699/facts.json (3DBAG 2026-12-14)",
      "kind": "3dbag"
     }
    ],
@@ -13821,7 +13748,7 @@
    "sources": [
     {
      "field": "threeDBag",
-     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012165106/facts.json (3DBAG 2026-11-10)",
+     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012165106/facts.json (3DBAG 2026-12-14)",
      "kind": "3dbag"
     }
    ],
@@ -14172,7 +14099,7 @@
    "sources": [
     {
      "field": "threeDBag",
-     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012176579/facts.json (3DBAG 2026-11-10)",
+     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012176579/facts.json (3DBAG 2026-12-14)",
      "kind": "3dbag"
     }
    ],
@@ -14437,7 +14364,7 @@
     },
     {
      "field": "threeDBag",
-     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012176578/facts.json (3DBAG 2026-11-10)",
+     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012176578/facts.json (3DBAG 2026-12-14)",
      "kind": "3dbag"
     }
    ],
@@ -14550,7 +14477,7 @@
     },
     {
      "field": "threeDBag",
-     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012176702/facts.json (3DBAG 2026-11-10)",
+     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012176702/facts.json (3DBAG 2026-12-14)",
      "kind": "3dbag"
     }
    ],
@@ -14558,6 +14485,79 @@
    "nothingLocal": false,
    "conflicts": [],
    "notes": []
+  },
+  {
+   "pandId": "0363100012165105",
+   "address": null,
+   "street": "Haarlemmerdijk",
+   "face": "haarlemmerdijk-93-113",
+   "side": null,
+   "builtYear": 1825,
+   "bagWidthM": 3.07,
+   "datum": "street",
+   "streetGroundNAP": 1.443,
+   "groundNAP": 0.64,
+   "frontTopM": null,
+   "frontTopKind": null,
+   "threeDBag": {
+    "frontEavesM": 13.3,
+    "roofMinM": 8.22,
+    "dak50pM": 11.49,
+    "dak70pM": 12.98,
+    "roofMaxM": 14.33
+   },
+   "crown": {
+    "family": null,
+    "widthM": null,
+    "neckWidthM": null,
+    "shoulderM": null,
+    "topM": null,
+    "ornamentTopM": null,
+    "dormer": null,
+    "atticWindows": null,
+    "hoist": null,
+    "note": null
+   },
+   "storeys": null,
+   "groundStoreyTopM": null,
+   "rows": [],
+   "bays": null,
+   "wall": {
+    "hex": "#646d66",
+    "rawHex": "#6f7971",
+    "gain": 0.8,
+    "word": null,
+    "ref": "data/front-records/haarlemmerdijk-walls.json (lane WC exposure (c) on the strip, raw #6f7971, gain 0.8)",
+    "finish": "brick",
+    "finishFrom": "lightness",
+    "source": "strip-measured",
+    "confidence": "medium"
+   },
+   "trim": {
+    "hex": null,
+    "word": null,
+    "ref": null
+   },
+   "sources": [
+    {
+     "field": "wall.hex",
+     "ref": "data/front-records/haarlemmerdijk-walls.json (lane WC exposure (c) on the strip, raw #6f7971, gain 0.8)",
+     "kind": "strip-measure"
+    },
+    {
+     "field": "threeDBag",
+     "ref": "scripts/block-face/faces/haarlemmerdijk-93-113/pands/0363100012165105/facts.json (3DBAG 2026-11-10)",
+     "kind": "3dbag"
+    }
+   ],
+   "confidence": "low",
+   "nothingLocal": false,
+   "conflicts": [],
+   "notes": [
+    "lane2: only part of the front is on the strip; not read",
+    "the pand's 3DBAG ground (0.64 m NAP) stands -0.8 m off the street ground (1.443 m NAP): heights here are above the street"
+   ],
+   "fallback": "row-line"
   },
   {
    "pandId": "0363100012176652",

@@ -1,0 +1,40 @@
+{
+ "id": "keizersgracht-464-484",
+ "name": "Keizersgracht 464-484",
+ "heightMetres": 19.8,
+ "galleryView": {
+  "yawDeg": 46,
+  "pitchDeg": 10
+ },
+ "bagYear": 1690,
+ "surveyedSource": "BAG pand 0363100012172156 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 10 panden",
+ "identity": {
+  "addresses": "panden 0363100012172156 Keizersgracht 484; 0363100012172160 Keizersgracht 482; 0363100012172207 Keizersgracht 480; 0363100012172208 Keizersgracht 478; 0363100012172209 Keizersgracht 476; 0363100012172210 Keizersgracht 474; 0363100012172211 Keizersgracht 472; 0363100012172216 Keizersgracht 470; 0363100012172217 Keizersgracht 466-468; 0363100012172218 Keizersgracht 464",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#75685d",
+  "bronze": "#454144",
+  "pink": "#664c4b",
+  "greyBrick": "#77736f",
+  "ochre": "#e3dcc2",
+  "red": "#59403a",
+  "concrete": "#8d8a84",
+  "stone": "#e9e5da",
+  "frame": "#eeebe2",
+  "dark": "#24272a",
+  "slate": "#4a4c52",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Keizersgracht 464-484",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  134,
+  314,
+  225,
+  240
+ ]
+}

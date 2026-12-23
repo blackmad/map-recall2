@@ -1,0 +1,107 @@
+{
+ "schemaVersion": 1,
+ "id": "damstraat-36-44",
+ "pand": "0363100012180143",
+ "brief": "scripts/landmarks/damstraat-36-44-brief.md",
+ "signature": [
+  "w44-gable",
+  "w40-cornice",
+  "w38-frame"
+ ],
+ "walls": [
+  {
+   "tag": "w01-26",
+   "bearing": 26,
+   "lengthM": 3.6,
+   "centre": [
+    4.8953805,
+    52.371964
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02255",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "w44-gable",
+     "kind": "crest",
+     "where": "44: white gable with hollow sides, a loft door and a hoist beam",
+     "approxSizeM": [
+      3.7,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "gableFace"
+    },
+    {
+     "id": "w42-top",
+     "kind": "other",
+     "where": "42: boarded cornice",
+     "approxSizeM": [
+      3.5,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "slab"
+    },
+    {
+     "id": "w40-cornice",
+     "kind": "other",
+     "where": "40: tall cornice on carved consoles over a triple loft window",
+     "approxSizeM": [
+      3.8,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "entablature"
+    },
+    {
+     "id": "w40-leaves",
+     "kind": "relief",
+     "where": "40: carved leaves over six windows",
+     "approxSizeM": [
+      0.5,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "flat leaf"
+    },
+    {
+     "id": "w38-frame",
+     "kind": "other",
+     "where": "38: twin windows with stained glass in one stucco frame",
+     "approxSizeM": [
+      2.4,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "slab"
+    },
+    {
+     "id": "w36-cornice",
+     "kind": "other",
+     "where": "36 and 38: one long bracketed cornice",
+     "approxSizeM": [
+      6.4,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "entablature"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

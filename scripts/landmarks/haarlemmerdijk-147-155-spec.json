@@ -1,0 +1,38 @@
+{
+ "id": "haarlemmerdijk-147-155",
+ "name": "Haarlemmerdijk 147-155",
+ "heightMetres": 15.7,
+ "galleryView": {
+  "yawDeg": 16,
+  "pitchDeg": 10
+ },
+ "bagYear": 1775,
+ "surveyedSource": "BAG pand 0363100012171353 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012171353 Haarlemmerdijk 147; 0363100012171352 Haarlemmerdijk 149; 0363100012173015 Haarlemmerdijk 151-155 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "pink": "#54443b",
+  "red": "#5d483d",
+  "greyBrick": "#4b4a4e",
+  "ochre": "#d8cbae",
+  "green": "#1f3a33",
+  "blue": "#5b5a58"
+ },
+ "attribution": {
+  "title": "Haarlemmerdijk 147-155",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+    313
+  ]
+}

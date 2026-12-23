@@ -9,6 +9,7 @@
  *
  * Without an intent.json, --pand and --street seed a new house directory.
  */
+import { fetchPanorama } from '../panoramas/archive/store.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {buildFacts, decodeThreeDBag, type BuildingFacts, type CityJsonItem, type RD, type StreetPath} from '../../src/canalRecall/buildingRecipe/facts.ts';
@@ -27,7 +28,7 @@ async function json<T>(file: string): Promise<T | null> {
 }
 async function fetchBytes(url: string, timeoutMs?: number): Promise<Buffer> {
   for (let attempt = 0; ; attempt++) {
-    const r = await fetch(url, timeoutMs ? {signal: AbortSignal.timeout(timeoutMs)} : undefined);
+    const r = await fetchPanorama(url, timeoutMs ? {signal: AbortSignal.timeout(timeoutMs)} : undefined);
     if (r.ok) return Buffer.from(await r.arrayBuffer());
     if (attempt >= 2) throw Error(`${r.status} ${url}`);
     await new Promise(res => setTimeout(res, 1000 * (attempt + 1)));
@@ -128,6 +129,8 @@ export async function prepareFacts(id: string, options: {pand?: string; streets?
     : {threeDBag: url, fetchedAt: raw.fetchedAt ?? 'unknown', streets: 'public/data/extracts/amsterdam/streets-routing.json'};
   const facts = buildFacts(pandId, raw, await streets(), frontStreets, toRD, meta, {walls: large, terrainAt: sharedTerrain()});
   if (large) facts.neighboursRD = await neighboursRD(pandId, raw!);
+  const read = await json<BuildingFacts>(path.join(dir, 'facts.json'));
+  if (read?.photoWindows) facts.photoWindows = read.photoWindows; // read off photos, not off 3DBAG: a refetch keeps them
   await fs.writeFile(path.join(dir, 'facts.json'), JSON.stringify(facts, null, 1) + '\n');
   const photos: PanoramaReference[] = [];
   if (options.photo !== false) {

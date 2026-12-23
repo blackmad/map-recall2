@@ -386,6 +386,7 @@
   }
  ],
  "otherWalls": "like-fronts",
+ "likeFronts": {"plainBends": true},
  "courtyardWalls": [
   2,
   7,

@@ -1,0 +1,356 @@
+{
+ "schemaVersion": 1,
+ "id": "bos-en-lommerplein-1",
+ "pand": "0363100012095582",
+ "brief": "scripts/landmarks/bos-en-lommerplein-1-brief.md",
+ "signature": [
+  "loggias",
+  "eave",
+  "shop-windows",
+  "curve"
+ ],
+ "walls": [
+  {
+   "tag": "w01-342",
+   "bearing": 342,
+   "lengthM": 54.2,
+   "centre": [
+    4.84785,
+    52.37812
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_06_52_49_00428",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "loggias",
+     "kind": "window-shape",
+     "where": "sunk balconies with a cream side and a thin rail",
+     "approxSizeM": [
+      3.02,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00428",
+     "how": "north()"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "upright windows in pairs with a dark sill",
+     "approxSizeM": [
+      1.08,
+      1.74
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00428",
+     "how": "north()"
+    },
+    {
+     "id": "attic",
+     "kind": "window-shape",
+     "where": "row of small windows under the eave",
+     "approxSizeM": [
+      0.95,
+      0.85
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00428",
+     "how": "north()"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "deep eave sloping down to its edge",
+     "approxSizeM": [
+      54,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_08-04-10_01555",
+     "how": "eave()"
+    },
+    {
+     "id": "shop-windows",
+     "kind": "window-shape",
+     "where": "upright shop windows, grey film with a red foot, some with a red Dirk bag",
+     "approxSizeM": [
+      0.75,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00428",
+     "how": "shopWindow()"
+    },
+    {
+     "id": "porches",
+     "kind": "other",
+     "where": "mahogany double doors set back in the wall",
+     "approxSizeM": [
+      1.85,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00428",
+     "how": "porch()"
+    },
+    {
+     "id": "dirk",
+     "kind": "lettering",
+     "where": "Dirk van den Broek in red letters",
+     "approxSizeM": [
+      5,
+      0.45
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00425",
+     "how": "storeSign(), a stock bold sans"
+    },
+    {
+     "id": "foot",
+     "kind": "other",
+     "where": "dark brick foot",
+     "approxSizeM": [
+      54,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00428",
+     "how": "north()"
+    },
+    {
+     "id": "air",
+     "kind": "other",
+     "where": "pairs of dark air boxes",
+     "approxSizeM": [
+      0.34,
+      0.26
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00428",
+     "how": "north()"
+    },
+    {
+     "id": "green-door",
+     "kind": "other",
+     "where": "green steel door",
+     "approxSizeM": [
+      1.35,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_06_52_49_00435",
+     "how": "north()"
+    },
+    {
+     "id": "loose",
+     "kind": "other",
+     "where": "flags, offer posters, cables, bicycles",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "2025_10_02_06_52_49_00428",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes every week"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-252",
+   "bearing": 252,
+   "lengthM": 17.6,
+   "centre": [
+    4.8475,
+    52.37796
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002943_pano_0010_000002",
+   "capturedAt": "2023-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "front",
+     "kind": "other",
+     "where": "glass shop front under a white board, a round post",
+     "approxSizeM": [
+      7,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000002",
+     "how": "west()"
+    },
+    {
+     "id": "dirk-west",
+     "kind": "lettering",
+     "where": "Dirk van den Broek in red letters",
+     "approxSizeM": [
+      5.3,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000002",
+     "how": "storeSign()"
+    },
+    {
+     "id": "wide",
+     "kind": "window-shape",
+     "where": "three-part windows of the flats",
+     "approxSizeM": [
+      3.55,
+      1.74
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000002",
+     "how": "west()"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "balconies with white bars",
+     "approxSizeM": [
+      2.8,
+      1.05
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000002",
+     "how": "balcony()"
+    },
+    {
+     "id": "step",
+     "kind": "other",
+     "where": "the roof steps down 2.3 m",
+     "approxSizeM": [
+      4.8,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000002",
+     "how": "roofs()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-215",
+   "bearing": 215,
+   "lengthM": 8,
+   "centre": [
+    4.84758,
+    52.37787
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002943_pano_0010_000005",
+   "capturedAt": "2023-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "curve",
+     "kind": "other",
+     "where": "the low hall turns the corner in a curve, three windows in it",
+     "approxSizeM": [
+      8,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000005",
+     "how": "hall()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-162",
+   "bearing": 162,
+   "lengthM": 49.8,
+   "centre": [
+    4.84798,
+    52.37793
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002943_pano_0010_000009",
+   "capturedAt": "2023-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "hall",
+     "kind": "window-shape",
+     "where": "rows of upright shop windows under a white eave with rafters",
+     "approxSizeM": [
+      49.8,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000009",
+     "how": "hall()"
+    },
+    {
+     "id": "white-doors",
+     "kind": "window-shape",
+     "where": "two white doors beside wide windows",
+     "approxSizeM": [
+      0.95,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000009",
+     "how": "hall()"
+    },
+    {
+     "id": "red-doors",
+     "kind": "other",
+     "where": "red double doors",
+     "approxSizeM": [
+      1.9,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000016",
+     "how": "hall()"
+    },
+    {
+     "id": "court",
+     "kind": "window-shape",
+     "where": "balcony doors and long balconies over the hall",
+     "approxSizeM": [
+      17,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000009",
+     "how": "court()"
+    },
+    {
+     "id": "coolers",
+     "kind": "other",
+     "where": "white coolers on the roof",
+     "approxSizeM": [
+      4.3,
+      1.25
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002943_pano_0010_000015",
+     "how": "hall()"
+    },
+    {
+     "id": "private",
+     "kind": "other",
+     "where": "dishes, screens, plants on the balconies",
+     "approxSizeM": [
+      1,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-002943_pano_0010_000009",
+     "skip": {
+      "reason": "temporary",
+      "note": "belongings of the flats"
+     }
+    }
+   ]
+  }
+ ]
+}

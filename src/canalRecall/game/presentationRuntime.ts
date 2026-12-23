@@ -53,6 +53,7 @@ import { installDelivery, type DeliveryRound } from './deliveryRuntime';
 import { installPlaceJump } from './placeJump';
 import { readSightings, sightingCredit } from './landmarkQuestion';
 import { withheldNames } from '../ownMap/labelPolicy';
+import { cardWithheldNames, textSpoils } from './cardSpoilers';
 import { zoomBadgeShouldFlash, zoomBadgeText } from '../hudCopy';
 import { travelProfile } from './travelProfile';
 import { routePlaqueName } from './recallRules';
@@ -90,11 +91,16 @@ import { formatRideDistance } from './rideDistance';
 import { remainingRouteDistance } from './routeRemaining';
 import { bendAhead, chaseCloseEnabled, closenessTarget, stepCloseness } from '../drive/chaseCloseness';
 import { arrivalActions, domToCanvasBounds, inkMap, numbersLine, signStrip, type ArrivalCardModel } from './arrivalCard';
-import { drawPauseCard, pauseCardLayout, pauseStatsText, type PauseAction } from './pauseCard';
+import { drawMapTag } from './mapMarker';
+import { measureRideCards, needleDegrees, rideHudModel, rideHudOn, type RideCards, type RideHudGoal } from './rideHud';
+import { pauseStatsText, type PauseAction, type PauseCardModel } from './pauseCard';
 
 let steepCapCache: { cap: number | null } | null = null;
 /** `?labelSteep` once per page (labels/labelSteep.ts). */
 const steepCap = (): number | null => (steepCapCache ??= { cap: (() => { try { return steepLineCapFromQuery(globalThis.location?.search ?? ''); } catch { return steepLineCapFromQuery(''); } })() }).cap;
+
+/** How near a boat dock has to be to show on a ride that is going somewhere else. */
+const RIDE_DOCK_M = 40;
 
 /** Safari's trackpad / multi-touch gesture event (not in lib.dom). */
 interface SafariGestureEvent extends UIEvent { rotation: number; scale: number }
@@ -433,24 +439,18 @@ export class GamePresentationRuntime {
     ctx.fill();
     ctx.stroke();
 
-    const tag = 'YOU';
-    ctx.font = `800 12px ${surface.fontPlaque}`;
-    const tagWidth = ctx.measureText(tag).width + 16;
-    const tagRect = { x: Math.round(here.x - tagWidth / 2), y: Math.round(here.y - 38), width: tagWidth, height: 20 };
-    this.hud.paperCard(ctx, tagRect, { solid: true, radius: 6 });
-    ctx.fillStyle = surface.ink;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(tag, here.x, tagRect.y + 11);
+    drawMapTag(ctx, { x: here.x, y: here.y - 32, text: tr('ride.you'), maxWidth: 120, within: CANVAS_W });
 
     // Skip affordance where the stick will be (it is not drawn yet), or in
     // the desktop controls-hint slot, which yields to it.
     const layout = this._hudRects();
     const hintY = layout.dpad ? layout.dpad.cy : CANVAS_H - 28;
-    const hint = layout.mode === 'compact' ? 'tap to start riding' : 'press any key to start';
-    ctx.font = `600 12px ${surface.fontUi}`;
+    const hint = tr(layout.mode === 'compact' ? 'ride.tapToStart' : 'ride.keyToStart');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `500 14px ${surface.fontUi}`;
     const hintWidth = ctx.measureText(hint).width + 24;
-    this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 12, width: hintWidth, height: 24 }, { radius: 9 });
+    this.hud.paperCard(ctx, { x: Math.round(CANVAS_W / 2 - hintWidth / 2), y: hintY - 16, width: hintWidth, height: 32 }, { radius: 6 });
     ctx.fillStyle = surface.inkMuted;
     ctx.fillText(hint, CANVAS_W / 2, hintY + 1);
     ctx.restore();
@@ -614,9 +614,7 @@ export class GamePresentationRuntime {
         const { x, y } = this._eventPoint(event);
         const hit = (bounds: { x: number; y: number; w: number; h: number }) => x >= bounds.x && x <= bounds.x + bounds.w && y >= bounds.y && y <= bounds.y + bounds.h;
         const finish = this.state === GameState.FINISHED && this._finishButtonBounds?.find(hit);
-        const pause = this.state === GameState.PAUSED && this._pauseButtonBounds?.find(hit);
         if (finish) this._runFinishTap(finish.id);
-        else if (pause && this._runPauseAction) this._runPauseAction(pause.id);
         else if (this._recenterBtnBounds && hit(this._recenterBtnBounds)) this._recenterCamera();
         else if (this._landmarkCloseBounds && hit(this._landmarkCloseBounds)) this._clearLandmarkNotice();
         else if (this._landmarkActionBounds && hit(this._landmarkActionBounds)) this._noticeLandmark();
@@ -628,11 +626,10 @@ export class GamePresentationRuntime {
     });
   }
 
-  /** The arrival or pause card action under a canvas point (logical units, as `_eventPoint` returns), or null. */
+  /** The canvas arrival card's action under a canvas point (logical units, as `_eventPoint` returns), or null. */
   _overCardAction(point: { x: number; y: number } | null | undefined): string | null {
     if (!point) return null;
-    const bounds = this.state === GameState.FINISHED ? this._finishButtonBounds
-      : this.state === GameState.PAUSED ? this._pauseButtonBounds : null;
+    const bounds = this.state === GameState.FINISHED ? this._finishButtonBounds : null;
     const hit = bounds?.find(b => point.x >= b.x && point.x <= b.x + b.w && point.y >= b.y && point.y <= b.y + b.h);
     return hit ? hit.id : null;
   }
@@ -655,8 +652,8 @@ export class GamePresentationRuntime {
     const panel = document.getElementById('landmark-panel');
     const landmarkPanelOpen = !!panel && getComputedStyle(panel).display !== 'none';
     return {
-      // A silent pass has no card; only its name is withheld.
-      quizOpen: !!this.quizPromptName && !this._silentPass,
+      // A silent pass has no card; only its name is withheld. A junction call has no card either, but it is a question.
+      quizOpen: (!!this.quizPromptName && !this._silentPass) || !!this._junctionAsked(),
       feedbackVisible: !!this.quizFeedback,
       promptVisible,
       utilityOpen: !!this._utilityOpen || landmarkPanelOpen,
@@ -713,7 +710,7 @@ export class GamePresentationRuntime {
     // street in the ride cut most destinations to "…kerk" for the whole ride
     // (user report 2026-09-28, "this should not cut off my destination");
     // the spoiler only matters while that street is being asked.
-    const asking = this.quizPromptName || '';
+    const asking = this.quizPromptName || this._junctionAsked();
     const key = `${name}|${asking}`;
     if (this._destinationLabelKey !== key) {
       this._destinationLabelKey = key;
@@ -733,6 +730,20 @@ export class GamePresentationRuntime {
     if (typeof this._resize === 'function') this._resize();
   }
 
+  _placeNameCache?: { key: string; spoils: Map<string, boolean> };
+
+  /** A pier, dock or neighbourhood as the ride may say it now: named, unless the name gives a question away (the stop
+   *  "Buiksloterweg" while the Buiksloterweg is asked, 2026-12-22). `fallback` is the plain word for it. */
+  _placeNameNow(name: string, fallback: string): string {
+    const names = cardWithheldNames(this);
+    if (!name || !names.length) return name;
+    const key = names.join('\u0000');
+    if (this._placeNameCache?.key !== key) this._placeNameCache = { key, spoils: new Map() };
+    const known = this._placeNameCache.spoils;
+    if (!known.has(name)) known.set(name, textSpoils(name, names));
+    return known.get(name) ? fallback : name;
+  }
+
   /**
    * The aboard notice: departure pier and allowed destination(s). On a phone it
    * sits below the plaque and minimap; on desktop between the top cards.
@@ -741,6 +752,7 @@ export class GamePresentationRuntime {
     // Free Ride: the vessel is free on the water and lands at any street-side
     // quay (ferry/travel.ts freeLanding), so there is no pier to steer for
     // (user 2026-11-09, "not force me along an invisible path").
+    this._ferryNoticeBottom = 0;
     if (this.freeRide) return;
     const handoverNotice = !player.ferryOrigin ? handoverNoticeState(player.ferryHandover) : null;
     if (!player.ferryOrigin && !handoverNotice) return;
@@ -748,37 +760,52 @@ export class GamePresentationRuntime {
     const layout = this._hudRects();
     const top = layout.mode === 'compact'
       ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 10
-      : 72;
+      : this.camera.detached ? 118 : rideHudOn() ? 16 : 72;
     let title: string;
-    let destination: string;
+    let line: string;
     let alpha = 1;
     if (handoverNotice) {
-      title = handoverNotice.title;
-      destination = handoverNotice.subtitle;
+      title = this._placeNameNow(handoverNotice.title, tr('ferry.docked'));
+      line = handoverNotice.subtitle;
       alpha = handoverNotice.alpha;
     } else {
       const origin = player.ferryOrigin!;
       const isCanalBoat = player.ferryVessel === 'boat';
-      title = isCanalBoat
-        ? `Canalboat from ${origin.name}`
-        : `Ferry from ${origin.name}`;
+      title = tr(isCanalBoat ? 'ferry.boatFrom' : 'ferry.ferryFrom', { name: this._placeNameNow(origin.name, tr('ferry.pier')) });
       // The vessel docks at any pier or canal dock (ferry/travel.ts): near one, say how.
       const near = player.ferryNearest && player.ferryNearest.distance <= FERRY_DOCK_HINT_PX ? player.ferryNearest : null;
-      destination = near
-        ? `${near.name} ${Math.max(1, Math.round(near.distance / PIXELS_PER_METER))} m: steer in to switch to bike`
+      line = near
+        ? tr('ferry.steerIn', { name: this._placeNameNow(near.name, tr('ferry.pier')), metres: Math.max(1, Math.round(near.distance / PIXELS_PER_METER)) })
         : isCanalBoat
-          ? 'Steer to any canal dock or ferry pier to return to your bike'
-          : `Dock at ${player.ferryDestinations || 'the connected terminal'} or any ferry pier`;
+          ? tr('ferry.anyDock')
+          : tr('ferry.dockAt', { name: this._placeNameNow(player.ferryDestinations || tr('ferry.otherSide'), tr('ferry.otherSide')) });
     }
+    const surface = window.CanalRecallUi.hudSurface;
+    const titleFont = `700 18px ${surface.fontPlaque}`, lineFont = `500 14px ${surface.fontUi}`;
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.font = '600 15px sans-serif';
-    const width = Math.min(CANVAS_W - 24, Math.max(ctx.measureText(title).width, ctx.measureText(destination).width) + 28);
-    ctx.fillStyle = '#f3ecdd'; ctx.fillRect((CANVAS_W - width) / 2, top, width, 50);
-    ctx.fillStyle = '#243a47'; ctx.textAlign = 'center'; ctx.fillText(title, CANVAS_W / 2, top + 20, width - 16);
-    ctx.font = '13px sans-serif'; ctx.fillText(destination, CANVAS_W / 2, top + 39, width - 16);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = titleFont;
+    const titleWidth = ctx.measureText(title).width;
+    ctx.font = lineFont;
+    const room = CANVAS_W - 24 - 28;
+    const lines = wrapText(ctx, line, Math.min(room, 420), 2);
+    const width = Math.min(room, Math.max(titleWidth, ...lines.map(text => ctx.measureText(text).width))) + 28;
+    const height = 38 + lines.length * 19;
+    const x = Math.round((CANVAS_W - width) / 2);
+    this.hud.paperCard(ctx, { x, y: top, width, height }, { solid: true, radius: 10 });
+    this._ferryNoticeBottom = top + height;
+    ctx.fillStyle = surface.ink;
+    ctx.font = titleFont;
+    ctx.fillText(title, x + 14, top + 25, width - 28);
+    ctx.font = lineFont;
+    ctx.fillStyle = surface.inkMuted;
+    lines.forEach((text, i) => ctx.fillText(text, x + 14, top + 45 + i * 19, width - 28));
     ctx.restore();
   }
+
+  _ferryNoticeBottom?: number;
 
   /**
    * Horizon & shoreline docking beacons:
@@ -798,7 +825,7 @@ export class GamePresentationRuntime {
     const hudBottom = layout.mode === 'compact'
       ? Math.max(layout.recall.y + layout.recall.height, showMiniMap ? layout.minimap.y + layout.minimap.height : 0) + 14
       : 78;
-    const topMargin = (player.ferryOrigin && !this.freeRide) ? hudBottom + 60 : hudBottom + 12;
+    const topMargin = Math.max(hudBottom, this._ferryNoticeBottom || 0) + 12;
     const viewport = {
       width: CANVAS_W,
       height: CANVAS_H,
@@ -818,101 +845,31 @@ export class GamePresentationRuntime {
       return;
     } else if (isCar(this.travelMode)) {
       beacons = bikeDockBeacons(player, piers, project, viewport);
+      // On a ride to somewhere a dock is news only when you are at it; on an oliebollen order it is not news at all.
+      if (rideHudOn() && !this.freeRide) beacons = this._delivery ? [] : beacons.filter(b => b.distanceM <= RIDE_DOCK_M);
     } else {
       return;
     }
     if (!beacons.length && !edgeHint) return;
 
     const formatDist = (m: number) => (m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m} m`);
-    const drawPill = (x: number, y: number, w: number, h: number, r: number) => {
-      const ctx = this.ctx;
-      ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
-    };
-
-    const ctx = this.ctx;
-    ctx.save();
     for (const b of beacons) {
-      const strong = b.primary || b.close;
       const isBoard = b.action === 'board-boat';
-      const icon = isBoard ? '⛵' : '🚲';
-      const label = `${icon} ${b.name} · ${formatDist(b.distanceM)}`;
-      ctx.font = strong ? '700 13px sans-serif' : '600 12px sans-serif';
-      const textW = ctx.measureText(label).width;
-      const padX = 11;
-      const pillW = Math.min(240, textW + padX * 2);
-      const pillH = strong ? 26 : 24;
-      const pillX = Math.max(12, Math.min(CANVAS_W - pillW - 12, b.anchorX - pillW / 2));
-      const pillY = b.badgeY - pillH / 2;
-
-      const fill = isBoard
-        ? (b.close ? '#185b73' : 'rgba(24, 72, 92, 0.90)')
-        : (strong ? '#1d4f60' : 'rgba(243, 236, 221, 0.94)');
-      const border = isBoard
-        ? '#f3ecdd'
-        : (strong ? '#f3ecdd' : '#243a47');
-      const textColor = (isBoard || strong) ? '#fffaf0' : '#1d3240';
-
-      // Vertical stem down to the shoreline anchor
-      ctx.strokeStyle = strong || isBoard ? 'rgba(255, 250, 240, 0.92)' : 'rgba(36, 58, 71, 0.72)';
-      ctx.lineWidth = strong ? 2.5 : 1.75;
-      ctx.beginPath();
-      ctx.moveTo(b.anchorX, pillY + pillH);
-      ctx.lineTo(b.anchorX, b.anchorY);
-      ctx.stroke();
-
-      // Shoreline anchor dot / ring
-      ctx.beginPath();
-      ctx.arc(b.anchorX, b.anchorY, b.close ? 6 : 4, 0, Math.PI * 2);
-      ctx.fillStyle = fill;
-      ctx.fill();
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = border;
-      ctx.stroke();
-
-      // Badge pill
-      ctx.shadowColor = 'rgba(12, 24, 34, 0.28)';
-      ctx.shadowBlur = 6;
-      ctx.shadowOffsetY = 2;
-      drawPill(pillX, pillY, pillW, pillH, pillH / 2);
-      ctx.fillStyle = fill;
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.lineWidth = strong ? 2 : 1.25;
-      ctx.strokeStyle = border;
-      ctx.stroke();
-
-      ctx.fillStyle = textColor;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+      drawMapTag(this.ctx, {
+        x: b.anchorX, y: b.badgeY, anchor: { x: b.anchorX, y: b.anchorY }, strong: b.primary || b.close,
+        lead: isBoard ? tr('ferry.boat') : tr('ferry.bike'),
+        text: `${this._placeNameNow(b.name, isBoard ? tr('ferry.boatDock') : tr('ferry.pier'))}  ·  ${formatDist(b.distanceM)}`,
+        maxWidth: 260, within: CANVAS_W,
+      });
     }
-
     if (edgeHint) {
-      const arrow = edgeHint.side === 'left' ? '◀ ' : ' ▶';
-      const core = `🚲 ${edgeHint.name} · ${formatDist(edgeHint.distanceM)}`;
-      const label = edgeHint.side === 'left' ? `${arrow}${core}` : `${core}${arrow}`;
-      ctx.font = '700 13px sans-serif';
-      const pillW = Math.min(250, ctx.measureText(label).width + 22);
-      const pillH = 28;
-      const pillX = edgeHint.side === 'left' ? 14 : CANVAS_W - pillW - 14;
-      const pillY = Math.max(topMargin + 12, Math.min(CANVAS_H * 0.42, CANVAS_H - 120));
-      ctx.shadowColor = 'rgba(12, 24, 34, 0.32)';
-      ctx.shadowBlur = 8;
-      ctx.shadowOffsetY = 2;
-      drawPill(pillX, pillY, pillW, pillH, pillH / 2);
-      ctx.fillStyle = '#1d4f60';
-      ctx.fill();
-      ctx.shadowColor = 'transparent';
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#f3ecdd';
-      ctx.stroke();
-      ctx.fillStyle = '#fffaf0';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5, pillW - 14);
+      const left = edgeHint.side === 'left';
+      const name = `${this._placeNameNow(edgeHint.name, tr('ferry.pier'))}  ·  ${formatDist(edgeHint.distanceM)}`;
+      drawMapTag(this.ctx, {
+        x: left ? 0 : CANVAS_W, y: Math.max(topMargin + 26, Math.min(CANVAS_H * 0.42, CANVAS_H - 120)),
+        text: left ? `←  ${name}` : `${name}  →`, strong: true, maxWidth: 260, within: CANVAS_W,
+      });
     }
-    ctx.restore();
   }
 
   /**
@@ -946,9 +903,15 @@ export class GamePresentationRuntime {
   // deliveryRuntime.ts (installDelivery)
   _delivery?: DeliveryRound | null;
   declare _deliveryTick: () => void;
-  declare _deliveryDistanceText: () => string | null;
+  declare _deliveryNeedle: () => boolean;
+  declare _deliveryArea: () => { lat: number; lng: number; radiusM: number } | null;
   declare _deliveryHidesDoor: () => boolean;
+  declare _deliveryGoal: (needleDeg: number | null) => RideHudGoal | null;
   declare _renderDeliveryCornerSigns: () => void;
+  // junctionCallRuntime.ts (mixed onto the recall runtime)
+  declare _renderJunctionSigns: () => void;
+  declare _routeLineShown: () => boolean;
+  declare _junctionAsked: () => string;
   declare _renderDeliveryFinish: () => void;
   _sightlineEngaged?: boolean;
 
@@ -961,9 +924,11 @@ export class GamePresentationRuntime {
   }
 
   _renderFrame(): void {
-    // A delivery round's ticket is an arrival card shown before any ride.
-    if (this.state !== GameState.FINISHED && this._arrivalKey && this._delivery?.phase !== 'ticket') this._clearArrivalCard();
+    if (this.state !== GameState.FINISHED && this._arrivalKey) this._clearArrivalCard();
     if (this._delivery) this._deliveryTick();
+    // The riding cards belong to a ride on screen, not to the menu, the loader, the start flight or the arrival card.
+    if ((this.state !== GameState.RACING && this.state !== GameState.PAUSED) || this._intro) this._clearRideHud();
+    if (this.state !== GameState.PAUSED) this._clearPauseCard();
     this._syncViewportSize();
     const ctx = this.ctx;
     const backingScale = this.viewport?.backingScale || 1;
@@ -1093,7 +1058,7 @@ export class GamePresentationRuntime {
     }
     // Free Ride has no route: its finish point is plumbing (freeRide.ts).
     const free = !!this.freeRide;
-    this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this.routeOptions.line);
+    this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
     // While a question is open this is the feature being asked about; for the
     // answer hold it is the feature just answered, so a miss shows where the
     // right one runs.
@@ -1109,7 +1074,7 @@ export class GamePresentationRuntime {
       this.vectorMap.setStreetHighlights(
         this.track, this.osmLoader, this.learnedNames,
         litName, litSegment,
-        this.routeOptions.line ? (this._liveRoutePath || this.routePath) : null,
+        this._routeLineShown() ? (this._liveRoutePath || this.routePath) : null,
         !doorHidden);
     }
     if (!boatMode) {
@@ -1119,6 +1084,7 @@ export class GamePresentationRuntime {
 
     if (!free && !doorHidden) this.renderer.drawTrack(this.camera, this.track);
     if (this._delivery) this._renderDeliveryCornerSigns();
+    this._renderJunctionSigns();
     if (boatMode && !draped) {
       this.renderer.drawQuestionFeature(
         this.camera, this.track, litName,
@@ -1162,7 +1128,8 @@ export class GamePresentationRuntime {
     }
     this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
     // The tag marks where the ride begins; once under way it only floats (d18eca).
-    this.track.startTagGone = !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
+    // The start flight says "You" at the same spot.
+    this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
 
 
     // Streets stay named on the map once you have been told the name, in the
@@ -1276,6 +1243,7 @@ export class GamePresentationRuntime {
         learned: !!roadName && this.learnedNames.has(roadName),
         // A bridge deck prints under its official spelling once it may show.
         shownName: roadName ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), roadName) : '',
+        teaches: !!roadName && !!(this as unknown as { _showsNameUnasked?(name: string): boolean })._showsNameUnasked?.(roadName),
       });
       visibleRouteName = plaque.routeName;
       routeAnswerHidden = plaque.answerHidden;
@@ -1294,13 +1262,27 @@ export class GamePresentationRuntime {
       : null;
     const destinationLabel = this._destinationLabel();
     const distanceToFinish = this._hudDistanceToFinishPx();
-    // In a delivery round the readout is the bag's warmth, not the distance: no beacon across the city.
-    const deliveryText = this._delivery ? this._deliveryDistanceText() : null;
     const merged = this._hudRects().destinationInRecall;
-    this.hud.drawPlaque(ctx, {
-      routeName: visibleRouteName,
-      neighborhood: this.currentNeighborhood,
-      answerHidden: routeAnswerHidden,
+    // While a junction call is open the sign holds the street to find, not the one underneath (junctionCallRuntime.ts).
+    const called = this._junctionAsked();
+    const calledName = called ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), called) : '';
+    // The canvas plaque has no room above its name, so "Next" stands on it; the overlay says so above the sign.
+    const signName = !called ? visibleRouteName : rideHudOn() ? calledName : tr('ride.call.plaque', { name: calledName });
+    const signHidden = !called && routeAnswerHidden;
+    const signRevealed = !!this._signReveal && !routeAnswerHidden
+      && (this._signReveal.name === (called || roadName) || (!called && this._signReveal.name === visibleRouteName));
+    const neighborhood = called ? '' : this.currentNeighborhood;
+    const teachTally = free ? null : (this as unknown as { _teachTally?(): string | null })._teachTally?.() ?? null;
+    // A delivery shift has only the goal card, also with the older canvas readouts asked for.
+    if (rideHudOn() || this._delivery) {
+      this._syncRideHud({
+        routeName: signName, answerHidden: signHidden, signRevealed, neighborhood, tally: called ? '' : teachTally, lead: called ? tr('ride.call.tally') : '',
+        feedback: free ? '' : feedback, restrictionNote, finishAngle, destinationLabel, distanceToFinish,
+      });
+    } else this.hud.drawPlaque(ctx, {
+      routeName: signName,
+      neighborhood,
+      answerHidden: signHidden,
       correct: this.quizCorrect,
       attempts: this.quizAttempts,
       points: this.quizPoints,
@@ -1309,24 +1291,23 @@ export class GamePresentationRuntime {
       trip: this.hud.tripText(player.speed, this._playerDistancePx()),
       feedback: free ? '' : feedback,
       restrictionNote,
-      tally: free ? this._freeRideTally() : null,
+      tally: free ? this._freeRideTally() : teachTally,
       // The sign goes up once, for the street just named; the plaque shows it by its shown spelling.
-      signRevealMs: this._signReveal && !routeAnswerHidden && (this._signReveal.name === roadName || this._signReveal.name === visibleRouteName)
-        ? performance.now() - this._signReveal.at : null,
+      signRevealMs: signRevealed ? performance.now() - this._signReveal!.at : null,
       destination: merged && !free ? {
         // "to your destination" says nothing; only a real name earns room.
         name: destinationLabel && destinationLabel !== 'your destination' ? destinationLabel : '',
         distancePx: distanceToFinish,
-        distanceText: deliveryText,
         arrowAngle: finishAngle,
       } : null,
     });
-    if (!merged && !free) {
+    if (!merged && !free && !this._delivery && !rideHudOn()) {
       this.hud.drawDestination(ctx, destinationLabel, distanceToFinish,
-        deliveryText ? null : this._routeLearningPlan?.expectedNovelty ?? null, finishAngle, deliveryText);
+        this._routeLearningPlan?.expectedNovelty ?? null, finishAngle);
     }
 
-    this.hud.drawCompass(ctx, this.camera);
+    // The radar carries its own N. The rose is for the rides without it.
+    if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
     if (showMiniMap) this._renderMinimap();
     this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
     if (free) {
@@ -1363,6 +1344,65 @@ export class GamePresentationRuntime {
     }
     if (this.state === GameState.PAUSED) this._renderPaused();
     if (this.state === GameState.FINISHED) this._renderFinish();
+  }
+
+  _rideCards?: RideCards | null;
+  _rideHudKey?: string;
+  _rideMeasureAt?: number;
+
+  /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
+  _syncRideHud(view: {
+    routeName: string; answerHidden: boolean; signRevealed: boolean; neighborhood: string; tally: string | null; lead: string; feedback: string; restrictionNote: string;
+    finishAngle: number | null; destinationLabel: string; distanceToFinish: number;
+  }): void {
+    const store = this._overlay?.store;
+    if (!store?.setRide) return;
+    const compact = this.viewport.mode === 'compact';
+    const free = !!this.freeRide;
+    const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
+    const goal: RideHudGoal | null = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
+      kind: 'ride',
+      label: stop ? tr('hud.rideToDue') : tr('hud.rideTo'),
+      sign: stop ? { name: '', hidden: true } : { name: view.destinationLabel },
+      distance: this.hud._destinationDistance?.(view.distanceToFinish) ?? '',
+      needleDeg: needleDegrees(view.finishAngle),
+      line: stop ? tr('hud.rideToDueLine') : undefined,
+    };
+    const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  ·  ${tr('hud.streakCompact', { streak: this.quizStreak })}` : '';
+    const model = rideHudModel({
+      compact, stacked: this._hudRects().destinationInRecall,
+      street: view.routeName, hidden: view.answerHidden, neighborhood: this._placeNameNow(view.neighborhood || '', ''), lead: view.lead, reveal: view.signRevealed,
+      // On a ride that teaches, the streets met; it has nothing to say before the first one.
+      score: free || this._delivery ? null : view.tally !== null ? view.tally
+        : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
+      attempts: view.tally !== null ? 1 : this.quizAttempts, rule: view.restrictionNote,
+      // The start's "Ride toward X" repeats the goal card beside it; a delivery says it all on its ticket.
+      // While the question card is up it says the result itself.
+      feedback: this._delivery || this._prompt?.style.display === 'flex' ? '' : this.quizAttempts === 0 && view.destinationLabel && view.feedback.includes(view.destinationLabel) ? '' : view.feedback,
+      goal,
+    });
+    const key = JSON.stringify(model);
+    if (key !== this._rideHudKey) {
+      this._rideHudKey = key;
+      store.setRide(model);
+      this._rideMeasureAt = 0;
+    }
+    // Reading the page's layout costs a reflow: when the words change, and twice a second for a late font or a resize.
+    const now = performance.now();
+    if (now >= (this._rideMeasureAt ?? 0)) {
+      this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
+      this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+    }
+    // Map labels keep out from under the cards, as they do for the canvas's own.
+    for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
+  }
+
+  _clearRideHud(): void {
+    this._syncNotice(null);
+    if (!this._rideHudKey) return;
+    this._rideHudKey = '';
+    this._rideCards = null;
+    this._overlay?.store.setRide?.(null);
   }
 
   /** Whether the touch hint strip is drawn over the d-pad. Parked at the
@@ -1435,7 +1475,8 @@ export class GamePresentationRuntime {
       minimapVisible,
       minimapShape: this._radarAvailable() ? 'radar' : 'city',
       zoomVisible: this._zoomBadgeTimer > 0,
-      controlsVisible: !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION,
+      controlsVisible: !rideHudOn() && !this.input.isMobile && this.raceTime < CONTROLS_HINT_DURATION,
+      rideCards: this._rideCards ? { here: this._rideCards.here, goal: this._rideCards.goal } : undefined,
     });
     this.hud.setLayout(this._hudLayoutCache);
   }
@@ -1475,18 +1516,18 @@ export class GamePresentationRuntime {
     const layout = this._hudRects();
     const compact = layout.mode === 'compact';
     // 44 px is the smallest reliable touch target; the desktop button was 28.
-    const width = compact ? 132 : 110, height = compact ? 44 : 28;
+    const width = compact ? 132 : 116, height = compact ? 44 : 36;
     const x = Math.round(CANVAS_W / 2 - width / 2);
     // Below the top card stack, which is taller on a phone than on desktop.
     const y = Math.round(compact ? layout.destination.y + layout.destination.height + 10 : 70);
     const surface = window.CanalRecallUi.hudSurface;
-    this.hud.paperCard(ctx, { x, y, width, height }, { solid: true, radius: compact ? 14 : 8 });
+    this.hud.paperCard(ctx, { x, y, width, height }, { solid: true, radius: 6 });
     ctx.save();
-    ctx.fillStyle = surface.accent;
-    ctx.font = `700 12px ${surface.fontPlaque}`;
+    ctx.fillStyle = surface.ink;
+    ctx.font = `600 14px ${surface.fontUi}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'alphabetic';
-    const label = 'RE-CENTER';
+    const label = tr('ride.recenter');
     const metrics = ctx.measureText(label);
     const textY = y + height / 2 + (metrics.actualBoundingBoxAscent - metrics.actualBoundingBoxDescent) / 2;
     ctx.fillText(label, CANVAS_W / 2, textY);
@@ -1529,7 +1570,12 @@ export class GamePresentationRuntime {
     const range = RADAR_RADIUS_M[layout.mode === 'compact' ? 'compact' : 'desktop'];
     const maxSpeed = (player as unknown as { maxSpeed?: number }).maxSpeed;
     const speedRatio = maxSpeed ? Math.abs(player.speed) / maxSpeed : 0;
-    const target = radarRadiusForSpeed(speedRatio, range);
+    const at = local(player.x, player.y);
+    // A delivery's lit area (deliveryRuntime.ts): the radar opens up until all of it is on the map.
+    const lit = this._delivery ? this._deliveryArea() : null;
+    const area = lit ? { at: radarLocal(lit.lng, lit.lat), radiusM: lit.radiusM } : null;
+    const target = Math.max(radarRadiusForSpeed(speedRatio, range),
+      area ? Math.hypot(area.at[0] - at[0], area.at[1] - at[1]) + area.radiusM * 1.1 : 0);
     // Eased, so the radar breathes with speed instead of pumping with the throttle.
     const now = performance.now();
     const dt = Math.min(0.1, Math.max(0, (now - (this._radarAt ?? now)) / 1000));
@@ -1544,7 +1590,6 @@ export class GamePresentationRuntime {
       cached = this._radarRoute = { source, offsetX: loader._lastOffsetX, offsetY: loader._lastOffsetY, local: flat };
       this._radarRouteIndex = 0;
     }
-    const at = local(player.x, player.y);
     const route = this.routeOptions?.line !== false && source && cached ? cached.local : null;
     if (route) this._radarRouteIndex = nearestRouteIndex(route, at, this._radarRouteIndex ?? 0);
     const finish = this.track.finishPoint;
@@ -1553,9 +1598,10 @@ export class GamePresentationRuntime {
       rotation: this.camera.rotation || 0,
       angle: player.angle,
       radiusM: this._radarRadiusM,
-      destination: finish && !this.freeRide ? local(finish.x, finish.y) : null,
+      destination: finish && !this.freeRide && (!this._delivery || this._deliveryNeedle()) ? local(finish.x, finish.y) : null,
       route,
       routeIndex: this._radarRouteIndex ?? 0,
+      area,
       places: this.freeRide ? this._freeRideRadarPlaces().map(p => local(p.x, p.y)) : null,
     }, range[0]);
   }
@@ -1567,7 +1613,8 @@ export class GamePresentationRuntime {
   /** Only while the player is settling in. It used to sit permanently on top
    *  of the recall panel. */
   _renderControlsHint(): void {
-    if (this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
+    // The keys are in the help panel (?); six of them across every start explained none.
+    if (rideHudOn() || this.input.isMobile || this.raceTime >= CONTROLS_HINT_DURATION || this._intro) return;
     const ctx = this.ctx;
     const rect = this._hudRects().controlsHint;
     const surface = window.CanalRecallUi.hudSurface;
@@ -1592,292 +1639,57 @@ export class GamePresentationRuntime {
     ctx.restore();
   }
 
+  /** Seconds spent riding: a question stops the bike, so reading it does not count against the ride (2026-12-22). */
+  _rideSeconds(): number {
+    return Math.max(0, this.raceTime - (this._heldTime || 0));
+  }
+
   // ---- Menu ----
 
+  /** What is behind the start screen, the delivery ticket and the loader's first frame: plain paper. The overlay owns the words. */
   _renderMenu(): void {
-    const ctx = this.ctx;
-    // HTML route setup owns the start screen. Drawing the old neon attract
-    // menu behind it produced two UIs at once (glow title + enamel rail).
-    const setup = document.getElementById('route-setup');
-    const setupOpen = !!setup && setup.style.display !== 'none';
-    if (setupOpen) {
-      ctx.fillStyle = '#f4efe5';
-      ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-      return;
-    }
-
-    const cx = CANVAS_W / 2;
-    ctx.fillStyle = '#071430';
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-
-    const t = Date.now() / 1000;
-    ctx.strokeStyle = 'rgba(33,150,243,0.06)';
-    ctx.lineWidth = 1;
-    for (let x = 0; x < CANVAS_W; x += 60) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, CANVAS_H); ctx.stroke();
-    }
-    for (let y = 0; y < CANVAS_H; y += 60) {
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(CANVAS_W, y); ctx.stroke();
-    }
-
-    const flash = Math.floor(t * 3) % 2;
-    for (let i = 0; i < 6; i++) {
-      const px = (i * 220 + t * 40) % (CANVAS_W + 200) - 100;
-      const py = 180 + Math.sin(i * 1.7 + t * 0.5) * 120;
-      ctx.beginPath();
-      ctx.arc(px, py + 200, 50, 0, Math.PI * 2);
-      ctx.fillStyle = (i + flash) % 2 === 0 ? 'rgba(33,100,243,0.08)' : 'rgba(244,67,54,0.06)';
-      ctx.fill();
-    }
-
-    const grad = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
-    grad.addColorStop(0, 'rgba(7,20,48,0.9)');
-    grad.addColorStop(0.4, 'rgba(7,20,48,0.7)');
-    grad.addColorStop(0.7, 'rgba(7,20,48,0.8)');
-    grad.addColorStop(1, 'rgba(7,20,48,0.95)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-
-    ctx.save();
-    ctx.textAlign = 'center';
-    ctx.font = 'bold 48px "Barlow Condensed", sans-serif';
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText('AMSTERDAM CANAL RECALL', cx, 70);
-    ctx.restore();
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = 'rgba(255,255,255,0.72)';
-    ctx.font = '14px system-ui, sans-serif';
-    const tagline = isTransit(this.travelMode)
-      ? 'Ride real tram corridors and name the lines and stops'
-      : isCar(this.travelMode)
-        ? tr('ride.introStreets')
-        : tr('ride.introCanals');
-    ctx.fillText(tagline, cx, 100);
-
-    ctx.fillStyle = 'rgba(11,58,140,0.88)';
-    roundRect(ctx, cx - 320, 120, 640, 160, 10);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-    ctx.lineWidth = 1;
-    roundRect(ctx, cx - 320, 120, 640, 160, 10);
-    ctx.stroke();
-
-    ctx.textAlign = 'left';
-    const rulesX = cx - 290;
-    ctx.fillStyle = '#c4a35a';
-    ctx.font = 'bold 13px "Barlow Condensed", sans-serif';
-    ctx.fillText(tr('ride.rules.title'), rulesX, 145);
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.font = '12px system-ui, sans-serif';
-    const rules = isTransit(this.travelMode)
-      ? [
-        '1. Use WASD or the arrow keys to ride the tram corridor',
-        '2. Stay on the mapped line — the guard keeps you on the shape',
-        '3. Name the line while moving, and stops as you approach them',
-        '4. Line colour and labels stay hidden until you answer',
-        '5. TAB toggles the overview map; -/+ changes zoom',
-        '6. Transit: tram + metro; change lines at hubs',
-      ]
-      : isCar(this.travelMode)
-        ? [
-          tr('ride.rules.bike1'),
-          tr('ride.rules.bike2'),
-          tr('ride.rules.bike3'),
-          tr('ride.rules.labels'),
-          tr('ride.rules.map'),
-          tr('ride.rules.prototype'),
-        ]
-        : [
-          tr('ride.rules.boat1'),
-          tr('ride.rules.boat2'),
-          tr('ride.rules.boat3'),
-          tr('ride.rules.labels'),
-          tr('ride.rules.map'),
-          tr('ride.rules.prototype'),
-        ];
-    rules.forEach((line, index) => ctx.fillText(line, rulesX, 165 + index * 18));
-
-    ctx.fillStyle = 'rgba(255,255,255,0.45)';
-    ctx.font = '11px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(this.input.isMobile
-      ? tr('ride.hint.touch')
-      : tr('ride.hint.keys'), cx, 298);
-
-    ctx.fillStyle = 'rgba(255,255,255,0.9)';
-    ctx.font = 'bold 22px "Barlow Condensed", sans-serif';
-    ctx.fillText(this.input.isMobile ? 'TAP TO START' : 'PRESS ENTER TO START', cx, CANVAS_H / 2 + 55);
-
-    if (!this._menuQuote) {
-      this._menuQuote = BANDIT_QUOTES[Math.floor(Math.random() * BANDIT_QUOTES.length)];
-    }
-    ctx.fillStyle = 'rgba(196,163,90,0.75)';
-    ctx.font = 'italic 13px system-ui, sans-serif';
-    ctx.fillText(`"${this._menuQuote.text}"`, cx, CANVAS_H / 2 + 90);
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.font = '11px system-ui, sans-serif';
-    ctx.fillText(`— ${this._menuQuote.character}`, cx, CANVAS_H / 2 + 107);
-
-    this._renderExplorationBadge(cx);
-    this._renderMenuChase(t);
-    this._renderMenuFooter(cx);
-  }
-
-  /** For a returning player: what they have collected so far. This used to be
-   *  wrapped in a `try/catch` around an undefined `cx`, so it silently never
-   *  drew at all. */
-  _renderExplorationBadge(cx: number): void {
-    const exploration = this._loadExploration();
-    if (exploration.totalRoutes <= 0) return;
-    const ctx = this.ctx;
-    const known = exploration.learnedWaterways.length + exploration.learnedStreets.length
-      + exploration.learnedTransitLines.length + exploration.learnedTransitStops.length;
-    const parts: string[] = [];
-    if (known > 0) parts.push(`${known} names`);
-    if (exploration.visitedNeighborhoods.length > 0) parts.push(`${exploration.visitedNeighborhoods.length} hoods`);
-    if (exploration.seenLandmarks.length > 0) parts.push(`${exploration.seenLandmarks.length} landmarks`);
-
-    ctx.fillStyle = 'rgba(11,58,140,.55)';
-    roundRect(ctx, cx - 200, CANVAS_H / 2 + 120, 400, 28, 6);
-    ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-    ctx.textAlign = 'center';
-    ctx.fillText(`${this._cityDisplayName()}: ${parts.join(' · ')} · ${exploration.totalRoutes} routes`,
-      cx, CANVAS_H / 2 + 138);
-  }
-
-  _renderMenuChase(t: number): void {
-    const ctx = this.ctx;
-    const chaseY = CANVAS_H - 130;
-    ctx.fillStyle = 'rgba(60,60,60,0.5)';
-    ctx.fillRect(0, chaseY - 15, CANVAS_W, 30);
-    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([20, 20]);
-    ctx.beginPath();
-    ctx.moveTo(0, chaseY);
-    ctx.lineTo(CANVAS_W, chaseY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    const carX = (t * 80) % (CANVAS_W + 300) - 100;
-    ctx.save();
-    ctx.translate(carX, chaseY);
-    ctx.fillStyle = '#FFD700';
-    roundRect(ctx, -15, -8, 30, 16, 3);
-    ctx.fill();
-    ctx.restore();
-
-    const copFlash = Math.floor(t * 8) % 2;
-    ctx.save();
-    ctx.translate(carX - 120, chaseY);
-    ctx.fillStyle = '#1A1A2E';
-    roundRect(ctx, -15, -8, 30, 16, 3);
-    ctx.fill();
-    ctx.fillStyle = copFlash === 0 ? '#2196F3' : '#F44336';
-    ctx.beginPath();
-    ctx.arc(0, 0, 4, 0, Math.PI * 2);
-    ctx.fill();
-    const radarPulse = 0.5 + 0.5 * Math.sin(t * 3);
-    ctx.beginPath();
-    ctx.arc(0, 0, 25 + radarPulse * 10, 0, Math.PI * 2);
-    ctx.strokeStyle = copFlash === 0 ? 'rgba(33,150,243,0.3)' : 'rgba(244,67,54,0.3)';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-    ctx.restore();
-
-    ctx.save();
-    ctx.translate(carX - 260, chaseY);
-    ctx.fillStyle = '#1A1A2E';
-    roundRect(ctx, -15, -8, 30, 16, 3);
-    ctx.fill();
-    ctx.fillStyle = copFlash === 1 ? '#2196F3' : '#F44336';
-    ctx.beginPath();
-    ctx.arc(0, 0, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.fillStyle = 'rgba(255,255,255,0.15)';
-    ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-    ctx.textAlign = 'center';
-    ['RICHMOND', 'CHICAGO', 'NEW YORK', 'LONDON', 'PARIS']
-      .forEach((name, index) => ctx.fillText(name, 130 + index * 230, CANVAS_H - 50));
-  }
-
-  _renderMenuFooter(cx: number): void {
-    const ctx = this.ctx;
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-    ctx.textAlign = 'center';
-    const creditText = 'Vibe coded by Alan and Claude — ';
-    const linkText = 'alan.is';
-    const creditWidth = ctx.measureText(creditText).width;
-    const linkWidth = ctx.measureText(linkText).width;
-    const startX = cx - (creditWidth + linkWidth) / 2;
-    ctx.textAlign = 'left';
-    ctx.fillText(creditText, startX, CANVAS_H - 15);
-    ctx.fillStyle = 'rgba(100,180,255,0.6)';
-    ctx.fillText(linkText, startX + creditWidth, CANVAS_H - 15);
-    ctx.fillRect(startX + creditWidth, CANVAS_H - 13, linkWidth, 1);
-    this._alanLinkBounds = { x: startX + creditWidth, y: CANVAS_H - 26, w: linkWidth, h: 16 };
-
-    ctx.fillStyle = 'rgba(255,255,255,0.25)';
-    ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-    ctx.textAlign = 'right';
-    ctx.fillText(`v${GAME_VERSION}`, CANVAS_W - 10, 15);
-
-    const ghText = 'GitHub';
-    ctx.font = `11px ${window.CanalRecallUi.hudSurface.fontMono}`;
-    const ghWidth = ctx.measureText(ghText).width;
-    const ghX = cx - ghWidth / 2;
-    ctx.fillStyle = 'rgba(100,180,255,0.6)';
-    ctx.textAlign = 'left';
-    ctx.fillText(ghText, ghX, CANVAS_H - 2);
-    ctx.fillRect(ghX, CANVAS_H, ghWidth, 1);
-    this._githubLinkBounds = { x: ghX, y: CANVAS_H - 13, w: ghWidth, h: 16 };
+    this.ctx.fillStyle = '#f4efe5';
+    this.ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
   }
 
   // ---- Pause ----
 
-  _renderPaused(): void {
-    const ctx = this.ctx;
-    const compact = this.viewport.mode === 'compact';
-    ctx.fillStyle = 'rgba(28,24,18,0.34)';
-    ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+  _pauseKey?: string;
 
-    // #319: the card hugs its content and centres every line (pauseCard.ts).
+  _renderPaused(): void {
     const actions: PauseAction[] = [
-      { id: 'resume', key: 'P / ESC', caption: tr('ride.resume') },
+      { id: 'resume', key: 'P', caption: tr('ride.resume'), primary: true },
       { id: 'route', key: 'M', caption: tr('ride.routeSetup') },
     ];
     const copied = this._copiedTimer > 0;
     if (this._shareUrl) actions.push({ id: 'copy', key: 'C', caption: copied ? tr('ride.linkCopied') : tr('ride.shareRoute') });
     const free = !!this.freeRide;
-    const destination = free ? '' : this._destinationLabel();
-    const subtitle = free
-      ? [tr('freeRide.badge'), this.currentNeighborhood].filter(Boolean).join('  ·  ')
-      : destination ? tr('hud.toDestination', { name: destination }) : '';
-    const stats = pauseStatsText((key, vars) => tr(key, vars), {
-      timeS: this.raceTime,
-      km: this._playerDistancePx() / PIXELS_PER_METER / 1000,
-      correct: this.quizCorrect,
-      attempts: this.quizAttempts,
-      freeRide: free,
-    });
-    const surface = window.CanalRecallUi.hudSurface;
-    const fonts = { plaque: surface.fontPlaque, ui: surface.fontUi, mono: surface.fontMono };
-    const measure = (text: string, font: string) => { ctx.font = font; return ctx.measureText(text).width; };
-    const layout = pauseCardLayout(measure, { title: tr('ride.paused'), subtitle, stats, actions }, { width: CANVAS_W, height: CANVAS_H, compact }, fonts);
-    this._pauseCardLayout = layout;
-    this._pauseButtonBounds = drawPauseCard(ctx, layout, actions, {
-      ink: INK, muted: MUTED, copper: COPPER, rule: RULE, good: GOOD, fontMono: surface.fontMono,
-      paper: rect => this.hud.paperCard(ctx, { x: rect.x, y: rect.y, width: rect.w, height: rect.h }, { solid: true, radius: 12 }),
-      roundRect,
-      doneId: copied ? 'copy' : null,
-      mouse: compact ? null : this.hud.hoverPoint,
-    });
+    const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
+    const name = free || stop ? '' : this._destinationLabel();
+    const model: PauseCardModel = {
+      title: tr('ride.paused'),
+      destination: name ? { label: tr('hud.rideTo'), name } : null,
+      subtitle: free ? [tr('freeRide.badge'), this.currentNeighborhood].filter(Boolean).join('  ·  ') : stop ? tr('hud.rideToDue') : '',
+      stats: pauseStatsText((key, vars) => tr(key, vars), {
+        timeS: this._rideSeconds(),
+        km: this._playerDistancePx() / PIXELS_PER_METER / 1000,
+        correct: this.quizCorrect,
+        attempts: this.quizAttempts,
+        freeRide: free || !!this._delivery,
+      }),
+      actions,
+      compact: this.viewport.mode === 'compact',
+    };
+    const key = JSON.stringify(model);
+    if (key === this._pauseKey) return;
+    this._pauseKey = key;
+    this._overlay?.store.setPause?.(model);
+  }
+
+  _clearPauseCard(): void {
+    if (!this._pauseKey) return;
+    this._pauseKey = '';
+    this._overlay?.store.setPause?.(null);
   }
 
   // ---- The arrival card ----
@@ -1964,7 +1776,7 @@ export class GamePresentationRuntime {
     const photoUrl = image && image.complete && image.naturalWidth > 0 ? image.src : null;
     let story: ArrivalCardModel['story'] = null;
     if (tour) {
-      const where = tr('ride.arrival.tourStop', { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+      const where = tr('ride.arrival.tourStop', { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
       story = { kicker: where, text: tour.why, photoUrl: null };
     } else if (buurt?.text) {
       story = { kicker: tr('ride.arrival.neighborhoodWiki'), text: buurt.text, photoUrl: null };
@@ -1976,12 +1788,16 @@ export class GamePresentationRuntime {
     // The signs: every street named right this ride, by its shown spelling.
     const shown = (name: string) => displayBridgeName(bridgeDisplayNamesOf(this.bridges), name) || name;
     const strip = signStrip((this._rideNamedNames || []).map(shown), compact ? 4 : 6);
+    // Teach first: what the ride showed for the first time, and no grade (teachFirst.ts).
+    const taught = this._teachRide || null;
+    const metStrip = taught ? signStrip(taught.metNames.map(shown), compact ? 4 : 6) : null;
 
     const profile = travelProfile(this.travelMode);
     const stats = [];
-    if (this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
-    if (gamey && this.quizAttempts > 0) stats.push({ label: tr('ride.stat.points').toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
-    stats.push({ label: '', value: this.hud.formatTime(this.raceTime).slice(0, -2) });
+    if (!taught && this.quizAttempts > 0) stats.push({ label: profile.recallNoun.toLowerCase(), value: `${this.quizCorrect}/${this.quizAttempts}` });
+    if (!taught && gamey && this.quizAttempts > 0) stats.push({ label: tr('ride.stat.points').toLowerCase(), value: String(this._runArrivalPoints() ?? this.quizPoints) });
+    // No stopwatch on a ride that teaches: a time is a grade too.
+    if (!taught) stats.push({ label: '', value: this.hud.formatTime(this._rideSeconds()).slice(0, -2) });
     stats.push({ label: '', value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1000).toFixed(2)} km` });
 
     const trail = this._shareTrail?.points && this._shareTrail.points.length >= 2 ? this._shareTrail.points : this.routePath;
@@ -1999,7 +1815,7 @@ export class GamePresentationRuntime {
     });
 
     // Details: what the old card spread over seven blocks.
-    const ribbon = gamey && this._ribbon ? {
+    const ribbon = !taught && gamey && this._ribbon ? {
       label: tr(`ribbon.${this._ribbon.id}` as MessageKey),
       score: this._ribbon.score,
       color: this._ribbon.color,
@@ -2029,9 +1845,9 @@ export class GamePresentationRuntime {
       if (this._finishPlaceStreakLabel) knowledge.push(this._finishPlaceStreakLabel);
     }
     let best: string | null = null;
-    if (this._raceKey) {
+    if (!taught && this._raceKey) {
       const stored = getBestTime(localStorage, this._raceKey);
-      if (stored && (this._bestJustSet || this.raceTime <= stored.time)) best = tr('ride.personalBest.new');
+      if (stored && (this._bestJustSet || this._rideSeconds() <= stored.time)) best = tr('ride.personalBest.new');
       else if (stored) best = tr('ride.personalBest.old', { time: this.hud.formatTime(stored.time) });
     }
     const difficultyKey = `setup.difficulty.${this.routeDifficulty}`;
@@ -2041,7 +1857,7 @@ export class GamePresentationRuntime {
       known(difficultyKey) ? tr(difficultyKey) : String(this.routeDifficulty || ''),
       profile.label,
       known(viewKey) ? tr(viewKey) : String(this.viewMode || ''),
-      gamey && this.quizBestStreak >= 2 ? tr('ride.bestStreak', { count: this.quizBestStreak }) : '',
+      !taught && gamey && this.quizBestStreak >= 2 ? tr('ride.bestStreak', { count: this.quizBestStreak }) : '',
     ].filter(Boolean).join('  ·  ');
     const passportFresh = this._finishPassportFresh || [];
 
@@ -2052,10 +1868,11 @@ export class GamePresentationRuntime {
       story,
       signs: strip.signs,
       moreSigns: strip.more,
+      met: metStrip?.signs.length ? { signs: metStrip.signs, more: metStrip.more } : null,
       ink: inkMap(trail),
       numbers: numbersLine(stats),
       actions,
-      details: { ribbon, run: runText, visit, knowledge, best, settings },
+      details: { ribbon, run: taught ? null : runText, visit, knowledge, best, settings },
       stamp: passportFresh.length ? { name: passportFresh[0], more: passportFresh.length - 1 } : null,
     };
   }
@@ -2101,7 +1918,7 @@ export class GamePresentationRuntime {
       const stored = getBestTime(localStorage, this._raceKey);
       // The timer ticks a few frames past the save (measured +0.05 s on 2026-11-09),
       // so a best set this ride read as an old one; the save records whether it wrote.
-      if (stored && (this._bestJustSet || this.raceTime <= stored.time)) bestText = tr('ride.personalBest.new');
+      if (stored && (this._bestJustSet || this._rideSeconds() <= stored.time)) bestText = tr('ride.personalBest.new');
       else if (stored) bestText = tr('ride.personalBest.old', { time: this.hud.formatTime(stored.time) });
     }
 
@@ -2158,9 +1975,9 @@ export class GamePresentationRuntime {
           ctx.textAlign = 'left';
           ctx.fillStyle = MUTED; ctx.font = `700 11px ${window.CanalRecallUi.hudSurface.fontMono}`;
           if (tour) {
-            const where = tr('ride.arrival.tourStop', { title: tour.title.toUpperCase(), stop: tour.stopIndex + 1, count: tour.stopCount });
+            const where = tr('ride.arrival.tourStop', { title: tour.title, stop: tour.stopIndex + 1, count: tour.stopCount });
             const credit = [tour.sourceHost, tour.checked].filter(Boolean).join('  ·  ');
-            ctx.fillText(wrapText(ctx, credit ? `${where}  ·  ${credit.toUpperCase()}` : where, textW, 1)[0], textX, top + 10);
+            ctx.fillText(wrapText(ctx, credit ? `${where}  ·  ${credit}` : where, textW, 1)[0], textX, top + 10);
           } else if (buurt) {
             ctx.fillText(tr('ride.arrival.neighborhoodWiki'), textX, top + 10);
           } else {
@@ -2182,7 +1999,7 @@ export class GamePresentationRuntime {
         { label: recallNoun, value: `${this.quizCorrect}/${this.quizAttempts}` },
       ] : [];
       stats.push(
-        { label: tr('ride.stat.time'), value: this.hud.formatTime(this.raceTime).slice(0, -2) },
+        { label: tr('ride.stat.time'), value: this.hud.formatTime(this._rideSeconds()).slice(0, -2) },
         { label: tr('ride.stat.distance'), value: `${(this._playerDistancePx() / PIXELS_PER_METER / 1000).toFixed(2)} km` },
       );
       // The run's scoring rule (chainedRun.ts scoreStop, #282): the bonus this stop earned is in its Points.
@@ -2711,7 +2528,7 @@ export class GamePresentationRuntime {
   _saveBestTime(): void {
     try {
       this._bestJustSet = recordBestTime(localStorage, this._raceKey, {
-        time: this.raceTime,
+        time: this._rideSeconds(),
         date: new Date().toISOString(),
         distance: pixelsToMiles(this._playerDistancePx(), PIXELS_PER_METER),
       });

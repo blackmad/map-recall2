@@ -9,7 +9,7 @@ export async function loadMaterialSoup(file: string): Promise<MaterialSoup> {
   const doc = await new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder': MeshoptDecoder}).read(file);
   const mats = doc.getRoot().listMaterials();
   const materials = mats.map(m => {
-    const extras = (m.getExtras() ?? {}) as {materialSlot?: unknown; tint?: unknown; materialSlotSource?: unknown; tintSource?: unknown; canalhouseSurface?: unknown};
+    const extras = (m.getExtras() ?? {}) as {materialSlot?: unknown; tint?: unknown; materialSlotSource?: unknown; tintSource?: unknown; canalhouseSurface?: unknown; windowGrid?: unknown};
     const slot = typeof extras.materialSlot === 'string' && extras.materialSlot ? extras.materialSlot : undefined;
     const tint = typeof extras.tint === 'string' && extras.tint ? extras.tint : undefined;
     return {name: m.getName() || 'unnamed', rgb: m.getBaseColorFactor().slice(0, 3).map(c => Math.round(255 * Math.pow(c, 1 / 2.2))) as [number, number, number],
@@ -19,8 +19,12 @@ export async function loadMaterialSoup(file: string): Promise<MaterialSoup> {
       ...(typeof extras.materialSlotSource === 'string' ? {materialSlotSource: extras.materialSlotSource} : {}),
       ...(extras.tintSource === 'measured' ? {tintSource: 'measured' as const} : {}),
       ...(m.getExtension('KHR_materials_unlit') ? {unlit: true} : {}),
+      ...((extras as {signLabel?: unknown}).signLabel === true ? {signLabel: true as const} : {}),
       ...(m.getDoubleSided() ? {doubleSided: true} : {}),
-      ...(extras.canalhouseSurface === 'void' ? {retailBay: true as const} : {})};
+      ...(extras.canalhouseSurface === 'void' ? {retailBay: true as const} : {}),
+      // A baked picture (older recipes paint their windows in it); below: the city look paints windows on this wall in the shader (glbRaster/windowGrid.ts).
+      ...(m.getBaseColorTexture() ? {textured: true as const} : {}),
+      ...(extras.windowGrid === true ? {windowGrid: true as const} : {})};
   });
   const positions: number[] = [], indices: number[] = [], triMaterial: number[] = [], normals: number[] = [];
   let haveNormals = true;

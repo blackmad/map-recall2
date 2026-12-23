@@ -29,13 +29,17 @@ import {
   TRAVEL_ICONS,
   VIEW_ICONS,
 } from './enamelIcons.tsx';
+import { camViewRequested } from '../engine/fpsCamera.ts';
 import { useT, type Translate } from '../../i18n/useT.ts';
 import { LanguageSwitch } from '../../components/LanguageSwitch.tsx';
 import { KnowledgeAtlas, useKnowledgeAtlasFilter } from './KnowledgeAtlas.tsx';
 import { ArrivalCard } from './ArrivalCard.tsx';
-import { DeliveryHelp } from './DeliveryHelp.tsx';
+import { NoticeCard } from './NoticeCard.tsx';
+import { PauseCard } from './PauseCard.tsx';
+import { RideHud } from './RideHud.tsx';
 import { SignWall } from './SignWall.tsx';
 import type { ArrivalActionId } from '../game/arrivalCard.ts';
+import type { PauseActionId } from '../game/pauseCard.ts';
 
 /** The ride's own links to the landing page and Map Quest, by where this page is served. */
 const siteLinksHere = canalPageLinks(typeof location === 'undefined' ? '/' : location.pathname);
@@ -56,8 +60,10 @@ export interface OverlayCallbacks {
   onNewRoute: () => void;
   /** An arrival-card action (the same ids as the game's ENTER / M / C / E). */
   onArrivalAction: (id: ArrivalActionId) => void;
-  /** A delivery round's help step (game/deliveryRuntime.ts). */
-  onDeliveryHelp?: (step: 'buurt' | 'ask' | 'show') => void;
+  onNotice?: (what: 'open' | 'close' | 'action') => void;
+  onPauseAction?: (id: PauseActionId) => void;
+  /** The delivery shift's next help step (game/deliveryRuntime.ts). */
+  onDeliveryHelp?: () => void;
 }
 
 /** An on/off setting drawn as the same paper tile as a choice. A real
@@ -286,10 +292,18 @@ const travelChoices = (t: Translate): Choice<CanalPreferences['travelMode']>[] =
   { value: 'transit', title: t('setup.travel.transit') },
 ];
 
+/** Chase opens in the camera last used (the V key), so the choice says which one that is. */
+function chaseChoice(t: Translate): { title: string; hint: string } {
+  let view = 'chase';
+  try { view = camViewRequested(window.location.search, window.localStorage.getItem('canalRecallCam')); } catch { /* storage may be blocked */ }
+  if (view === 'fps') return { title: t('setup.view.saddle'), hint: t('setup.view.saddleHint') };
+  return { title: t('setup.view.chase'), hint: t(view === 'close' ? 'setup.view.closeHint' : 'setup.view.chaseHint') };
+}
+
 const viewChoices = (t: Translate): Choice<CanalPreferences['viewMode']>[] => [
   { value: 'north', title: t('setup.view.north'), hint: t('setup.view.northHint') },
   { value: 'heading', title: t('setup.view.heading'), hint: t('setup.view.headingHint') },
-  { value: 'chase', title: t('setup.view.chase'), hint: t('setup.view.chaseHint') },
+  { value: 'chase', ...chaseChoice(t) },
 ];
 
 const routeChoices = (t: Translate): Choice<CanalPreferences['routePattern']>[] => [
@@ -1069,8 +1083,15 @@ export function OverlayApp({
         </div>
         <div className="enamel-setup-vista" aria-hidden="true" />
       </div>
-      {state.delivery && !state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
-        <DeliveryHelp hud={state.delivery} onHelp={step => callbacks.onDeliveryHelp?.(step)} />
+      {state.ride && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
+        <RideHud hud={state.ride} onHelp={() => callbacks.onDeliveryHelp?.()} />
+      ) : null}
+      {state.notice && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
+        <NoticeCard model={state.notice} onOpen={() => callbacks.onNotice?.('open')} onClose={() => callbacks.onNotice?.('close')}
+          onAction={() => callbacks.onNotice?.('action')} />
+      ) : null}
+      {state.pause && !state.arrival && !state.setupOpen && !state.knowledgeOpen && !state.settingsOpen ? (
+        <PauseCard model={state.pause} onAction={id => callbacks.onPauseAction?.(id)} />
       ) : null}
       {state.arrival && !state.knowledgeOpen && !state.settingsOpen ? (
         <ArrivalCard model={state.arrival} compact={state.arrivalCompact} onAction={id => callbacks.onArrivalAction(id)} />

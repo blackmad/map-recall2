@@ -1,0 +1,21 @@
+{
+  "id": "overtoom-2",
+  "pand": "0363100012072136",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Overtoom 2 and up, Nassaukade; 20 verblijfsobjecten in the BAG",
+    "bouwjaar": 1940,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "22 December 2026: Sports World and Urban E-bikes lettered on the panoramas of 2025-07-31; Perry and Plantage Boekhandel of 2019 are gone"
+  },
+  "streetNAP": 0.6,
+  "partyWallBearings": [
+    242,
+    344
+  ],
+  "partyWallNote": "The west end and the north end adjoin their neighbours (BAG 0363100012166053 and 0363100012236892).",
+  "zeroAt": [
+    4.8785,
+    52.36383
+  ]
+}

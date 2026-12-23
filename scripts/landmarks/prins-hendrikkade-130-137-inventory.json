@@ -1,0 +1,204 @@
+{
+ "schemaVersion": 1,
+ "id": "prins-hendrikkade-130-137",
+ "pand": "0363100012181947",
+ "brief": "scripts/landmarks/prins-hendrikkade-130-137-brief.md",
+ "signature": [
+  "p135-bell",
+  "p134-attic",
+  "p133-figures",
+  "p130-dormer"
+ ],
+ "walls": [
+  {
+   "tag": "w01-42",
+   "bearing": 42,
+   "lengthM": 6.2,
+   "centre": [
+    4.905384,
+    52.3739095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03905",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "p137-pui",
+     "kind": "other",
+     "where": "137: white pui with many-paned windows",
+     "approxSizeM": [
+      6.3,
+      6.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "cells, longBand, slabs"
+    },
+    {
+     "id": "p137-consoles",
+     "kind": "relief",
+     "where": "137: four carved consoles in the frieze",
+     "approxSizeM": [
+      0.35,
+      1.3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "stepped blocks, without the leaf carving"
+    },
+    {
+     "id": "p136-dormer",
+     "kind": "other",
+     "where": "136: hoist dormer with its beam before the tiled roof",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "slab, faceWindow, drawHoistBeam"
+    },
+    {
+     "id": "p136-lattice",
+     "kind": "other",
+     "where": "136: lattice in the lights over the double doors",
+     "approxSizeM": [
+      1,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "ribbon crosses"
+    },
+    {
+     "id": "p135-bell",
+     "kind": "crest",
+     "where": "135: bell gable with a white stone edge, shoulder blocks and a carved crest",
+     "approxSizeM": [
+      6.1,
+      4.4
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "scrollGable, discs and a finial for the carved crest"
+    },
+    {
+     "id": "p134-attic",
+     "kind": "crest",
+     "where": "134: white carved attic with S-shaped sides, scrolls and an oval light",
+     "approxSizeM": [
+      6.2,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "gableWall outline with moulded edge, scroll discs and curves; leaf carving left off"
+    },
+    {
+     "id": "p133-hood",
+     "kind": "relief",
+     "where": "133: hood on consoles between the ground and first floor, small hood above the first floor",
+     "approxSizeM": [
+      2.7,
+      1.1
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "ledges, consoles and a plain panel"
+    },
+    {
+     "id": "p133-door",
+     "kind": "window-shape",
+     "where": "133: round-headed door in a white case",
+     "approxSizeM": [
+      1.3,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "segmental head and ribbon case"
+    },
+    {
+     "id": "p133-figures",
+     "kind": "sculpture",
+     "where": "133: arms with a crown, two reclining figures and two vases on the attic",
+     "approxSizeM": [
+      5.9,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "discs, simple figure outlines and turned vases"
+    },
+    {
+     "id": "p132-frieze",
+     "kind": "relief",
+     "where": "132: consoles in the white frieze",
+     "approxSizeM": [
+      0.25,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "slabs"
+    },
+    {
+     "id": "p131-arches",
+     "kind": "window-shape",
+     "where": "131: red arch fields with keystones over two rows of many-paned windows",
+     "approxSizeM": [
+      1.3,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "poly fields and key blocks"
+    },
+    {
+     "id": "p131-panel",
+     "kind": "relief",
+     "where": "131: carved panel between ground and first floor",
+     "approxSizeM": [
+      1.3,
+      0.7
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "panel with a disc"
+    },
+    {
+     "id": "p130-dormer",
+     "kind": "other",
+     "where": "130: tall white dormer with a pediment and hoist beam in a steep tiled roof",
+     "approxSizeM": [
+      2.1,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "slab, poly, drawHoistBeam"
+    },
+    {
+     "id": "p130-sign",
+     "kind": "sign",
+     "where": "130: green HOTEL sign standing out from the wall",
+     "approxSizeM": [
+      0.7,
+      3.9
+     ],
+     "plan": "simplified",
+     "seenIn": "b_20250108_1041_Track08_Sphere_00160",
+     "how": "dark board without its letters"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

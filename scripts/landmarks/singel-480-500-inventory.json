@@ -1,0 +1,305 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-480-500",
+ "pand": "0363100012168479",
+ "brief": "scripts/landmarks/singel-480-500-brief.md",
+ "signature": [
+  "h500-neck",
+  "h496-bell",
+  "h494-dormer",
+  "h490-top",
+  "h486-neck",
+  "h484-neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-16",
+   "bearing": 16,
+   "lengthM": 27.6,
+   "centre": [
+    4.890175,
+    52.3668995
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001975_pano_0000_001364",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "h500-neck",
+     "kind": "crest",
+     "where": "500: brown brick neck between carved scrolled wings, brick round crown, the carved leaves the hoist beam sticks out of",
+     "approxSizeM": [
+      4.9,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001362",
+     "how": "scrollNeckGable with a brick tympanum, a palmette and a stone block on the neck"
+    },
+    {
+     "id": "h500-pui",
+     "kind": "other",
+     "where": "500: the white pui, cornice on five posts, round fanlight, cellar shop, stoop",
+     "approxSizeM": [
+      4.9,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002359_pano_0003_000040",
+     "how": "puiPosts, bands, a ring in the light over the door, stoop"
+    },
+    {
+     "id": "h498-lijst",
+     "kind": "other",
+     "where": "498: the deep white lijst with teeth and its hoist beam",
+     "approxSizeM": [
+      4.4,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002359_pano_0003_000041",
+     "how": "lijst with dentils, drawHoistBeam"
+    },
+    {
+     "id": "h496-bell",
+     "kind": "crest",
+     "where": "496: the bell with carved feet and a shell in its round crown",
+     "approxSizeM": [
+      4.4,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001363",
+     "how": "bellGable, carved feet, a palmette for the shell"
+    },
+    {
+     "id": "h496-pui",
+     "kind": "other",
+     "where": "496: two stoops, the white pui, blue panels with gold stars over the doors",
+     "approxSizeM": [
+      4.4,
+      5.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002359_pano_0003_000042",
+     "how": "puiPosts, panels with a disc for the star, two landings; the steps down between them are not drawn"
+    },
+    {
+     "id": "h494-front",
+     "kind": "other",
+     "where": "494: white blocks and keystones, wall anchors, bracketed lijst",
+     "approxSizeM": [
+      4.7,
+      7.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002359_pano_0003_000043",
+     "how": "stripesBetween, slabs, anchors, lijst with consoles"
+    },
+    {
+     "id": "h494-dormer",
+     "kind": "other",
+     "where": "494: slate mansard and the round-headed dormer with scrolled sides",
+     "approxSizeM": [
+      1.8,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001364",
+     "how": "slab, half-round pediment, volutes and leaves"
+    },
+    {
+     "id": "h492-top",
+     "kind": "other",
+     "where": "492: bracketed lijst with roundels, arched dormer",
+     "approxSizeM": [
+      4.6,
+      2.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001364",
+     "how": "lijst with consoles, dormer; the roundels in the frieze are not drawn"
+    },
+    {
+     "id": "h490-top",
+     "kind": "crest",
+     "where": "490: the stepped top of 1862, scrolls, pedimented window, the little temple with the year",
+     "approxSizeM": [
+      3.3,
+      4.3
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_001365",
+     "how": "bands, volutes, poly pediments; the year is a plain round panel"
+    },
+    {
+     "id": "h490-shells",
+     "kind": "relief",
+     "where": "490: shells and carved heads in the arches over the windows",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002359_pano_0003_000045",
+     "how": "a fan of five leaves in each arch"
+    },
+    {
+     "id": "h488-lijst",
+     "kind": "other",
+     "where": "488: the wide bracketed lijst, the hoist dormer behind it",
+     "approxSizeM": [
+      5.5,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002359_pano_0003_000045",
+     "how": "lijst with consoles, dormer"
+    }
+   ]
+  },
+  {
+   "tag": "w02-296",
+   "bearing": 296,
+   "lengthM": 20.7,
+   "centre": [
+    4.8898445,
+    52.366874
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; only the back of 480-482 is a street front and it is drawn from TMX7316010203-001047_pano_0000_003985"
+  },
+  {
+   "tag": "w03-116",
+   "bearing": 116,
+   "lengthM": 10.6,
+   "centre": [
+    4.8898797,
+    52.366805
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; only the back of 480-482 is a street front and it is drawn from TMX7316010203-001047_pano_0000_003985"
+  },
+  {
+   "tag": "w04-108",
+   "bearing": 108,
+   "lengthM": 10.2,
+   "centre": [
+    4.8902865,
+    52.3666975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; only the back of 480-482 is a street front and it is drawn from TMX7316010203-001047_pano_0000_003985"
+  },
+  {
+   "tag": "w05-196",
+   "bearing": 196,
+   "lengthM": 5.7,
+   "centre": [
+    4.8902335,
+    52.366702
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "side or back of the row; only the back of 480-482 is a street front and it is drawn from TMX7316010203-001047_pano_0000_003985"
+  },
+  {
+   "tag": "w06-31",
+   "bearing": 31,
+   "lengthM": 5.5,
+   "centre": [
+    4.889945,
+    52.3669455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_01527",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "h486-neck",
+     "kind": "crest",
+     "where": "486: a neck under a triangular pediment, scrolled wings, white shutters",
+     "approxSizeM": [
+      5.7,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_001365",
+     "how": "scrollNeckGable, slabs for the open shutters"
+    },
+    {
+     "id": "h486-pui",
+     "kind": "other",
+     "where": "486: the brown wooden shop front with its high transom lights",
+     "approxSizeM": [
+      5.7,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002359_pano_0003_000046",
+     "how": "openings in wood frames, posts and cornice; the two carved panels at the edges are not drawn"
+    },
+    {
+     "id": "h484-neck",
+     "kind": "crest",
+     "where": "484: a grey-painted neck with garlands down its sides, pediment",
+     "approxSizeM": [
+      5.0,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002359_pano_0003_000047",
+     "how": "scrollNeckGable with wings 'garland'"
+    },
+    {
+     "id": "h484-door",
+     "kind": "other",
+     "where": "484: the framed door over a stoop, iron window rails, the cheese sign",
+     "approxSizeM": [
+      1.9,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002359_pano_0003_000047",
+     "how": "posts with volutes, cornice, stoop, windowRail, a disc"
+    },
+    {
+     "id": "h482-frieze",
+     "kind": "other",
+     "where": "482: the frieze with garlands under a toothed lijst; 480 a plain lijst and a white attic",
+     "approxSizeM": [
+      7.0,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002359_pano_0003_000049",
+     "how": "lijst, garland, slab attic with a wide light"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

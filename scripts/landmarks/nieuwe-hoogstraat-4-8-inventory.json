@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-hoogstraat-4-8",
+ "pand": "0363100012182325",
+ "brief": "scripts/landmarks/nieuwe-hoogstraat-4-8-brief.md",
+ "signature": [
+  "h8-brick",
+  "h6-cornice",
+  "h4-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-22",
+   "bearing": 22,
+   "lengthM": 4.3,
+   "centre": [
+    4.8992905,
+    52.370815
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03156",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h8-brick",
+     "kind": "other",
+     "where": "8: red brick with green glazed edges, white stone bands, arches with keys and a brick corbel table",
+     "approxSizeM": [
+      4.8,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere",
+     "how": "archBand, longBand"
+    },
+    {
+     "id": "h6-cornice",
+     "kind": "other",
+     "where": "6: tall white cornice on carved brackets, broken by a round-headed hoist dormer",
+     "approxSizeM": [
+      5.3,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere",
+     "how": "entablature, dormer"
+    },
+    {
+     "id": "h4-gable",
+     "kind": "other",
+     "where": "4: spout gable in brown brick over windows with small panes",
+     "approxSizeM": [
+      4.4,
+      14.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250114_1026_Track14_Sphere",
+     "how": "gableFace"
+    }
+   ]
+  },
+  {
+   "tag": "w02-208",
+   "bearing": 208,
+   "lengthM": 4.3,
+   "centre": [
+    4.899185,
+    52.37069
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

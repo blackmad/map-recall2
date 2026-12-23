@@ -1,0 +1,116 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { drawnRaster, fillRings, judge, nearLines, pavedOnGrass, rasterOf, surveyRaster, worstSpots } from './groundSurvey';
+import { encodeLine } from './parks';
+import { judgeCounters, type Counters } from '../../../scripts/own-ground/ground-survey';
+
+type V = [number, number];
+const box = (x0: number, y0: number, x1: number, y1: number): V[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+/** A quad over a box, its height given at the west and the east side. */
+const quad = (b: V[], w: number, e = w) => ({ positions: new Float32Array(b.flatMap((p, i) => [p[0], p[1], i === 0 || i === 3 ? w : e])), indices: new Uint32Array([0, 1, 2, 0, 2, 3]) });
+const r = rasterOf([0, 0, 40, 40]);
+const survey = (surfaces: { c: string; k: string; h?: number; b: V[] }[], key = '0_0', water: V[][] = []) => surveyRaster({
+  key: '0_0', waterAround: water.length ? [{ polygons: water.map(b => [b]), shores: [] }] : [],
+  roadsAround: [{ version: 2, key, surfaces: surfaces.map(s => ({ k: s.k, c: s.c, h: s.h ?? 0, r: [encodeLine(s.b)] })), kerbs: [], coverWays: [] }],
+} as never, r);
+const drawn = (layers: object) => drawnRaster({ layers, mask: null } as never, r);
+const all = box(0, 0, 40, 40), flat = () => 0;
+
+test('rings fill their samples, holes left out', () => {
+  let n = 0; fillRings(r, [box(10, 10, 20, 20), box(12, 12, 14, 14)], () => { n++; });
+  assert.equal(n * r.res * r.res, 96);
+});
+
+test('a road drawn as a road is right; grass over it is a mismatch, counted by pair', () => {
+  const s = survey([{ c: 'carriage', k: 'asphalt', b: all }]);
+  assert.equal(judge(r, s, drawn({ asphalt: quad(all, 0) }), flat).m2.mismatch, 0);
+  const q = judge(r, s, drawn({ asphalt: quad(all, 0), lawn: quad(box(10, 10, 20, 20), 0.1) }), flat);
+  // One sample along the patch's edge is tolerated.
+  assert.equal(q.m2.mismatch, 81); assert.equal(q.pairs['road>grass'], 81); assert.equal(q.surveyed.road, 1600);
+  assert.equal(q.m2.cut, 100, 'grass 10 cm over the road shows through it');
+});
+
+test('open ground under a drawn path is two sources disagreeing; under nothing it is a hole', () => {
+  const s = surveyRaster({ key: '0_0', waterAround: [], openGroundAround: [{ version: 1, key: '0_0', areas: [{ id: 'a', k: 'meadow', r: [encodeLine(all)] }] }] } as never, r);
+  const q = judge(r, s, drawn({ paving: quad(all, 0) }), flat);
+  assert.equal(q.m2.mismatch, 0); assert.equal(q.disputed['grass>footway'], 1600);
+  assert.equal(judge(r, s, drawn({ land: quad(all, 0) }), flat).pairs['grass>none'], 1600);
+  assert.equal(judge(r, survey([{ c: 'verge', k: 'grass', b: all }]), drawn({ paving: quad(all, 0) }), flat).pairs['grass>footway'], 1600, 'a surveyed verge is a road surface');
+});
+
+test('a hole reads as nothing drawn, a neighbour cell\'s polygon is not judged', () => {
+  assert.equal(judge(r, survey([{ c: 'foot', k: 'paving', b: all }]), drawn({}), flat).pairs['footway>none'], 1600);
+  assert.deepEqual(judge(r, survey([{ c: 'foot', k: 'paving', b: all }], '1_0'), drawn({}), flat).surveyed, {});
+});
+
+test('the one-paving rule is not a fault, but is counted', () => {
+  const q = judge(r, survey([{ c: 'berm', k: 'asphalt', b: all }]), drawn({ paving: quad(all, 0) }), flat);
+  assert.equal(q.m2.mismatch, 0); assert.equal(q.byRule['road>footway'], 1600);
+});
+
+test('a raised road over a street needs its deck; a raised car park with nothing drawn is a roof', () => {
+  const s = survey([{ c: 'carriage', k: 'asphalt', b: all }, { c: 'carriage', k: 'asphalt', h: 1, b: box(0, 10, 40, 20) }]);
+  assert.equal(judge(r, s, drawn({ asphalt: quad(all, 0) }), flat).m2.deckless, 400);
+  assert.equal(judge(r, s, drawn({ asphalt: quad(all, 0), klinker: quad(box(0, 10, 40, 20), 5) }), flat).m2.deckless, 0);
+  assert.equal(judge(r, s, drawn({ asphalt: quad(all, 4) }), flat).m2.deckless, 0, 'the road stands over the relief');
+  const q = judge(r, survey([{ c: 'parking', k: 'asphalt', h: 1, b: all }]), drawn({ land: quad(all, 0) }), flat);
+  assert.equal(q.roofs, 1600); assert.equal(q.m2.mismatch, 0);
+});
+
+test('steep: paving on a sustained slope, not a kerb, not grass, not steps', () => {
+  const s = survey([]), slope = { paving: quad(all, 0, 12) };
+  assert.ok(judge(r, s, drawn(slope), flat).m2.steep > 1300);
+  assert.equal(judge(r, s, drawn({ paving: quad(all, 0, 4) }), flat).m2.steep, 0);
+  assert.equal(judge(r, s, drawn({ lawn: quad(all, 0, 12) }), flat).m2.steep, 0);
+  assert.equal(judge(r, s, drawn({ asphalt: quad(all, 0), paving: quad(box(20, 0, 40, 40), 0.5) }), flat).m2.steep, 0, 'a step is not a slope');
+  assert.equal(judge(r, s, drawn(slope), flat, nearLines(r, [[[0, 20], [40, 20]]], 25)).m2.steep, 0);
+});
+
+test('layers level within 2 cm go by draw rank, and levels over 1 m apart do not cross', () => {
+  const d = drawn({ land: quad(all, 0.01), asphalt: quad(all, 0) });
+  assert.equal(judge(r, survey([{ c: 'carriage', k: 'asphalt', b: all }]), d, flat).m2.mismatch, 0);
+  assert.equal(judge(r, survey([]), drawn({ lawn: quad(all, 3), asphalt: quad(all, 0) }), flat).m2.cut, 0);
+});
+
+test('a track bed on surveyed gravel is right, on a road it is not', () => {
+  const on = (k: string) => judge(r, survey([{ c: 'carriage', k, b: all }]), drawn({ [k]: quad(all, 0), ballast: quad(all, 0.2) }), flat).m2;
+  assert.deepEqual([on('gravel').mismatch, on('gravel').cut], [0, 0]); assert.deepEqual([on('asphalt').mismatch, on('asphalt').cut], [1600, 1600]);
+});
+
+test('jetties over water are not a fault; the worst spots name what is wrong', () => {
+  const s = survey([], '0_0', [all]);
+  assert.equal(judge(r, s, drawn({ deckTop: quad(all, 1) }), flat).m2.mismatch, 0);
+  const d = drawn({ paving: quad(box(0, 0, 10, 10), 0) , water: quad(all, -1) }), [w] = worstSpots(r, s, d, judge(r, s, d, flat).fault, 1);
+  assert.equal(w.what, 'water drawn as paving'); assert.ok(Math.abs(w.x - 4.75) < 0.6);
+});
+
+test('paving on what the photo shows as grass, a bare tree and a lone green pixel left out', () => {
+  const grass = [101, 118, 102], tree = [114, 115, 111], rgb = new Uint8Array(r.w * r.h * 3);
+  // North up: the southern half is grass.
+  for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) rgb.set(j >= r.h / 2 ? grass : tree, (j * r.w + i) * 3);
+  rgb.set(grass, (10 * r.w + 10) * 3);
+  const q = judge(r, survey([]), drawn({ paving: quad(box(0, 0, 20, 40), 0), lawn: quad(box(20, 0, 40, 40), 0) }), flat), m = pavedOnGrass(r, rgb, q.drawn);
+  assert.equal(m[10 * r.w + 10], 1, 'paved, on grass'); assert.equal(m[10 * r.w + 60], 0, 'drawn as grass'); assert.equal(m[60 * r.w + 10], 0, 'under a bare tree');
+});
+
+test('a ceiling only falls', () => {
+  const c = (o: Partial<Counters>): Counters => ({ mismatch: 100, deckless: 0, steep: 50, cut: 20, blocked: 1, hole: 0, gap: 30, hanging: 0, shard: 9, raised: 0, verge: 0, needle: 3, red: 0, ...o });
+  const known = { panel: [], cells: { '0_0': c({}) } };
+  assert.deepEqual(judgeCounters([{ key: '0_0', counters: c({ mismatch: 102 }) }], known).fails, []);
+  const { fails, lower, next } = judgeCounters([{ key: '0_0', counters: c({ steep: 40, cut: 30, blocked: 2 }) }], known);
+  assert.equal(fails.length, 2); assert.match(fails[0], /cut: 30, ceiling 20/); assert.match(fails[1], /blocked: 2/); assert.equal(lower.length, 1);
+  assert.deepEqual(next['0_0'], c({ steep: 40 }));
+  assert.match(judgeCounters([{ key: '0_0', counters: c({ needle: 4, gap: 31 }) }], known).fails.join(), /^0_0 needle: 4, ceiling 3$/);
+  assert.match(judgeCounters([{ key: '1_0', counters: c({}) }], known).fails[0], /no ceiling/);
+});
+
+test('a bike strip that is plain on the street is right in asphalt, any other cycle path is not', () => {
+  const road = { version: 2, key: '0_0', surfaces: [{ k: 'asphalt', c: 'carriage', h: 0, r: [encodeLine(box(0, 0, 40, 10))] }, { k: 'cycle', c: 'cycle', h: 0, r: [encodeLine(box(0, 10, 40, 12))] }], kerbs: [], coverWays: [] };
+  const seen = (name: string) => surveyRaster({
+    key: '0_0', waterAround: [], roadsAround: [road], project: (p: V) => p, osmAround: [],
+    osm: { ways: [{ id: 1, tags: { highway: 'tertiary', name, 'cycleway:left': 'lane' }, g: [[0, 5], [40, 5]] }], areas: [] },
+  } as never, r);
+  const grey = drawn({ asphalt: quad(all, 0) });
+  assert.equal(judge(r, seen('Distelweg'), grey, flat).pairs['cycle>road'], undefined);
+  assert.ok(judge(r, seen('Kinkerstraat'), grey, flat).pairs['cycle>road']! > 0);
+});

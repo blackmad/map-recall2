@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Install lightweight git hooks without husky.
- * pre-commit: typecheck. pre-push: typecheck + boot smoke e2e.
+ * pre-commit: typecheck. pre-push: typecheck + boot smoke e2e, and to main only what the gate passed.
  * Skip with --no-verify when you must.
  */
 import { chmodSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -26,6 +26,11 @@ npm run lint
 `,
   'pre-push': `#!/bin/sh
 # Canal Recall — catch blank-boot regressions before they leave the machine.
+# main takes only a commit the local gate has judged (scripts/gate/land.ts).
+while read -r _ sha ref _; do
+  [ "$ref" = refs/heads/main ] || continue
+  npm run --silent gate:land -- "--commit=$sha" </dev/null || exit 1
+done
 npm run lint || exit 1
 npm run test:e2e:smoke || exit 1
 `,

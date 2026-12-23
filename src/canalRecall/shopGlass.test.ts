@@ -20,17 +20,19 @@ const BASE: Record<string, string> = {
   // hema:rooms and hema:cellRooms re-taken 2026-12-22 (were 0b37fac839e357fb, 2159da351e13bebc): PR 566's unflagged HEMA
   // department windows (shopProps recipes-2.ts, `tpl === 'hema' && vi !== 0`: clothing, stationery, home textiles; David
   // 2026-12-21 "vary the windows") furnish HEMA's other windows; walls did not move.
-  'hema:walls': 'b56868f060a8de1c', 'hema:rooms': '676298eb5cf82454', 'hema:cellRooms': 'f06d0b8cc14e6b1f',
+  // hema:walls and club:walls re-taken 2026-12-22 (were b56868f060a8de1c, a14810e27a322a37): plain wall draws its brick to
+  // scale and a pier beside a front takes the wall's colour (threeBuildingMesh.ts plainWallUv, pierTint); no room moved.
+  'hema:walls': '0510d37bdac66a82', 'hema:rooms': '676298eb5cf82454', 'hema:cellRooms': 'f06d0b8cc14e6b1f',
   // club:walls re-taken 2026-12-17 (was edbac1cfa1da5c73): the unflagged 12-13/14 storefront fixes on main (frontage clamp,
   // sign flush, fascia clearances) moved Club 204's walls; the other five digests did not move.
   // club:cellRooms re-taken 2026-12-19 (was 607afcad07c764c9): the unflagged wheel-sized torus in shopProps toTris.ts (PR 455,
   // note 4656f826: 12 sides round, 3 round the tube) redraws a ring prop in Club 204's rooms; nothing else moved.
   // club:walls re-taken 2026-12-22 (was fc80b600153b75fa): PR 508's unflagged storefront reworks (retailFront.ts glass
   // names fitted per pane, tiled risers, chainLook) moved Club 204's walls; its rooms and cell rooms did not move.
-  'club:walls': 'a14810e27a322a37', 'club:rooms': '4f53cda18c2baa0c', 'club:cellRooms': '925aa4841851dfbd',
+  'club:walls': 'ee0c71a2f0663ffd', 'club:rooms': '4f53cda18c2baa0c', 'club:cellRooms': '925aa4841851dfbd',
 };
 // Lane storefront-20261217's flags (frontFit, paneGlass, frontTone, roomFade; default on, pinned in frontFit.test.ts).
-const STOREFRONT_20261217_OFF = { frontFit: false, paneGlass: false, frontTone: false, roomFade: false, roomBackstop: false, cutColumns: false } as const;
+const STOREFRONT_20261217_OFF = { frontFit: false, paneGlass: false, frontTone: false, roomFade: false, roomBackstop: false, cutColumns: false, businessRooms: false } as const;
 test('every lane flag off is byte-identical to the base on HEMA and Club 204', () => {
   for (const [name, b, s] of [['hema', hema, hemaStreets], ['club', club, clubStreets]] as const)
     for (const mode of ['walls', 'rooms', 'cellRooms'] as const) assert.equal(chunkDigest(build(b, s, mode, { ...LANE_OFF, chainFrontOnce: false, specFit: false, chainUnits: false, hotelPlain: false, cornerMeet: false, ...STOREFRONT_20261217_OFF, chainFronts: false })), BASE[`${name}:${mode}`], `${name} ${mode}`);
@@ -151,4 +153,11 @@ test('A3 the "half window" (60832119, cdcf78a1): paneFill shallows the shader ro
   const on = withFlags({ paneFill: true }, () => lookAtlasStamp(src, ''));
   assert.ok(on?.startsWith('abc123') && !on.includes('paneFill'));
   withFlags({ paneFill: false }, () => assert.equal(lookAtlasStamp(src, ''), `${on}~paneFill0`));
+});
+test('roomDepthIn: a front that bends 10 degrees is no back wall (Our Closet, Haarlemmerdijk, note 0e03d1c8 "why black?")', () => {
+  // The glass runs over 5 m; from 3 m on, the pand's own wall turns 10 degrees into the building.
+  const k = Math.tan(10 * Math.PI / 180), seg = (x0: number, y0: number, x1: number, y1: number) => ({ x0, y0, x1, y1 });
+  const ring = [seg(0, 0, 3, 0), seg(3, 0, 5, 2 * k), seg(5, 2 * k, 5, 12), seg(5, 12, 0, 12), seg(0, 12, 0, 0)];
+  const edge = { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1 };
+  assert.equal(roomDepthIn(edge, 1, 4.6, ring, 2.4, ring[0]), 2.4);
 });
