@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, windowKinds} from './canal-monument-row-kit';
 import {garland} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -136,7 +136,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
   { // ---- 447: brown brick, the white rounded oriel over the shop, a plain white attic with one light
     const c = [1.0, 2.75, 4.6];
     houses.push({k: 3, tag, at: line([-25.48, -7.31], [-21.45, -3.42]), wall: C.brown, pui: [3.0, C.hard],
-      wins: [...cells(c, 1.2, [pair(8.2, 10.3), pair(11.1, 12.95)], SASH(2, 2)), ...cells([c[0], c[2]], 1.2, [pair(13.7, 15.45)], SASH(2, 2)), at(2.75, 1.1, [13.3, 15.45], SASH(2, 2)), at(1.0, 1.2, [4.05, 6.8], SASH(1, 2)), at(1.0, 1.0, [0.12, 2.75], DOOR()), at(3.65, 2.8, [0.85, 2.7], SHOP(1))],
+      wins: [...cells(c, 1.2, [pair(8.2, 10.3), pair(11.1, 12.95)], SASH(2, 2)), ...cells([c[0], c[2]], 1.2, [pair(13.7, 15.45)], SASH(2, 2)), at(2.75, 1.1, [13.3, 15.45], SASH(2, 2)), at(1.0, 1.2, [4.05, 6.8], SASH(1, 2)), at(1.0, 1.0, [0.12, 2.75], DOOR()), retailBay(3.65, 2.8, [0.85, 2.7], {signs: {main: {y0: 2.85, y1: 3.05, outM: 0.26}}})],
       shell: {ridge: 19.0, eaves: 18.0, rear: 14}, cornice: {y: [15.95, 17.5, 18.05], proj: 0.4},
       extra: (t, f) => {
         oriel(t, f, 3.75, 3.3, [4.1, 6.85], 0.85, {wood: C.stone, frame: C.stone, dark: C.dark}, {breast: 0.8, foot: 0.12, n: 3}); slab(t, f.f, 3.75, 6.95, 3.4, 0.4, 0.9, C.stone, 0); slab(t, f.f, 3.75, 7.35, 3.65, 0.16, 1.02, C.stone, 0);

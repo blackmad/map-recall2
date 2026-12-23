@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {awning, disc, poly, ringSlab, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, stripesBetween, windowKinds} from './canal-monument-row-kit';
 import {crest, garland, leaf, scrollNeckGable, volute} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -49,7 +49,7 @@ export function buildSingel480500(_w: number, _d: number, b: BuildingTools) {
   // ---- 498: the low house, red sashes, the deep white lijst with its teeth, a wooden restaurant front -------------------------
   houses.push({k: 1, tag: 'w01-16', at: line([2.19, -14.94], [-2.02, -16.1]), wall: C.black, pui: [3.13, C.tea],
     wins: [...cells([1.17, 3.04], 1.33, [pair(3.74, 5.86), pair(6.46, 8.18)], SASH(2, 2, {frame: C.stone})),
-      at(1.23, 1.6, [0.1, 2.98], DOOR(2.2)), at(3.14, 1.87, [0.86, 2.98], SHOP(2, [1.45], C.tea))],
+      at(1.23, 1.6, [0.1, 2.98], DOOR(2.2)), retailBay(3.14, 1.87, [0.86, 2.98], {signs: {main: {y0: 3.12, y1: 3.44, outM: 0.26}}})],
     shell: {ridge: 10.5, eaves: 9.75, run: 1.6, rear: 5.5}, cornice: {y: [8.95, 9.4, 9.85], proj: 0.55, dentils: 0.2},
     extra: (t, F) => {
       longBand(t, F, 0, F.len, 3.08, 3.48, 0.24, C.iron); puiPosts(t, F, [[0.14, 0.26], [2.13, 0.2], [F.len - 0.14, 0.26]], 0.06, 3.03, C.tea);
@@ -113,7 +113,7 @@ export function buildSingel480500(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 490: 1862, red brick laced with white, shells over the windows, the stepped top with its date ----------------------------
   const w027: Win[] = [...cells([1.38, 3.19], 1.12, [pair(4.19, 6.01), pair(7.17, 8.99)], SASH(2, 2)),
-    at(2.31, 1.43, [10.35, 11.51], SASH(2, 1)), at(2.25, 3.63, [0.45, 2.37], SHOP(3)), at(2.25, 3.63, [2.47, 3.23], SASH(4, 2))];
+    at(2.31, 1.43, [10.35, 11.51], SASH(2, 1)), retailBay(2.25, 3.63, [0.45, 2.37], {signs: {main: {y0: 3.3, y1: 3.66, outM: 0.08}}}), at(2.25, 3.63, [2.47, 3.23], SASH(4, 2))];
   houses.push({k: 5, tag: 'w01-16', at: line([-15.27, -19.75], [-19.55, -21.18]), wall: C.red, pui: [3.74, C.stone], wins: w027,
     shell: {across: true, acrossOnFront: true, depth: 11.4, eaves: 10.5, ridge: 12.4, rear: 8, steps: []}, cornice: {y: [3.74, 3.99, 4.22], proj: 0.34},
     extra: (t, F) => {
@@ -142,7 +142,7 @@ export function buildSingel480500(_w: number, _d: number, b: BuildingTools) {
   houses.push({k: 6, tag: 'w01-16', at: line([-19.55, -21.18], [-24.29, -24.05]), wall: C.brown, pui: [3.64, C.stone],
     wins: [...cells([1.01, 2.63, 4.31], 1.17, [pair(4.16, 6.51), pair(7.42, 9.39)], SASH(2, 3), 0.15), ...cells([1.01, 2.63, 4.31], 1.17, [pair(10.3, 11.51)], SASH(2, 2), 0.13),
       at(0.71, 0.87, [0.06, 2.47], DOOR()), at(0.71, 0.87, [2.73, 3.25], SASH(3, 1), {head: {spring: 3.11, segmental: true}}),
-      at(2.72, 2.66, [0.96, 2.63], SHOP(2)), at(2.72, 2.66, [2.79, 3.41], SASH(2, 1), {head: {spring: 3.13, segmental: true}}),
+      retailBay(2.72, 2.66, [0.8, 2.63], {signs: {main: {y0: 3.6, y1: 3.83, outM: 0.17}}}), at(2.72, 2.66, [2.79, 3.41], SASH(2, 1), {head: {spring: 3.13, segmental: true}}),
       at(4.87, 1.03, [0.06, 2.58], DOOR()), at(4.87, 1.03, [2.79, 3.28], SASH(4, 1), {head: {spring: 3.13, segmental: true}})],
     shell: {ridge: 15.6, eaves: 13.2, rear: 10}, cornice: {y: [12.22, 12.75, 13.2], proj: 0.6, consoles: [0.27, 1.85, 3.58, 5.27]},
     extra: (t, F) => {
@@ -198,7 +198,7 @@ export function buildSingel480500(_w: number, _d: number, b: BuildingTools) {
   houses.push({k: 9, tag: 'w06-31', at: L252, wall: C.black, pui: [3.69, C.shop],
     wins: [
       ...cells([1.06, 2.65], 1.23, [pair(4.09, 6.01), pair(6.82, 8.23), pair(8.99, 10.2)], SASH(2, 2)), ...cells([4.55, 6.13], 1.25, [pair(4.09, 6.11), pair(6.87, 8.64)], SASH(2, 3)),
-      at(1.31, 1.5, [0.86, 2.58], SHOP(1, [0.85], C.shop)), at(3.73, 1.95, [0.15, 2.58], SHOP(2, [2.1], C.shop)), at(5.85, 1.5, [0.86, 2.58], SHOP(1, [0.85], C.shop)),
+      retailBay(1.31, 1.5, [0.75, 2.58], {signs: {}}), retailBay(3.73, 1.95, [0.15, 2.58], {signs: {main: {y0: 3.1, y1: 3.5, outM: 0.12}}}), retailBay(5.85, 1.5, [0.75, 2.58], {signs: {}}),
     ],
     shell: {ridge: 12.9, eaves: 12.3, run: 2.5, rear: 10},
     cornice: {y: [10.86, 11.65, 12.3], proj: 0.6, dentils: 0.16, t: [0, M]},

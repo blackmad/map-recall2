@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { retailFrontTris, type RetailFrontInput } from '../retailFront.js';
 import { luifelSignSlots } from '../buildingRecipe/luifel.js';
 import { bayFronts } from './mesh.js';
-import { signBoard, signSlotProblems, type SignContent } from './signBay.js';
+import { boardPadZ, SIGN_BAY, signBoard, signSlotProblems, type SignContent } from './signBay.js';
 import type { RetailBay, SignSlot } from './types.js';
 
 const wall = { x0: 0, y0: 0, x1: 10, y1: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 10 } as unknown as Parameters<typeof retailFrontTris>[1];
@@ -36,6 +36,15 @@ test('a front with a sign slot letters the slot and not its own fascia; a quiet 
 test('Volendam and Hoogstins (Kinkerstraat): a name the template\'s face cannot set in the slot falls back to the bold sans', () => {
   for (const [template, word] of [['fishmonger', 'VOLENDAM'], ['books', 'HOOGSTINS']] as const)
     assert.ok(front({ template, word, signBay: { main: board } }).some(t => t.layer !== undefined && out(t) > 2), word);
+});
+
+test('the thin beam of an old canal house still carries its shop\'s name, and a deep board keeps its margin', () => {
+  for (const h of [0.2, 0.3, 0.4]) {
+    const main: SignSlot = { ...board, y1: board.y0 + h }, ts = front({ word: 'AMIGO', signBay: { main } }).filter(t => t.layer !== undefined && out(t) > 2);
+    assert.ok(ts.length > 0, `${h} m`);
+    assert.ok(ts.every(t => t.p.every(p => p[2] > board.y0 - 0.01 && p[2] < board.y0 + h + 0.01)), `${h} m: letters inside the board`);
+  }
+  assert.equal(boardPadZ(0.6), SIGN_BAY.padZM);
 });
 
 test('loose letters on a beam: a chain\'s name goes before its logo card, on the beam\'s own colour', () => {

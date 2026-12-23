@@ -20,6 +20,12 @@ The next stretches of block D on the four canals, from the most-seen list down, 
   `retailBay` in the house's `wins`, the model writes `<id>-retail-bays.json` and stands in `scripts/retail-bays/allow.json`. First seven rows:
   Prinsengracht 176-182, 260-270, 284-288 and 290-294, Keizersgracht 467-471, Singel 413-419 and 426-428. A shop or cafe whose window stands more than
   1.6 m over the pavement keeps plain glass.
+- Twelve rows built before that yes got the same treatment: 30 shop windows (Singel 238-240, 381-385, 387-401, 390-408 and 480-500, Prinsengracht 186-192,
+  255-261, 375-411 and 646-652, Keizersgracht 431-453 and 486-506, Herengracht 441-453). Small-paned fronts (Prinsengracht 124
+  and 287) keep their measured panes: the front is the architecture there.
+- Shops in rebuilt rows had no name: a sign place took a board's 18 cm margin off its height and then a letter of at least 35 cm, so a beam under 53 cm stayed
+  empty. That was 54 of the 160 sign places in the city. `signBay.ts` now thins the margin on a thin beam (`boardPadZ`) and letters down to 19 cm
+  (`letterMinM`); boards of 53 cm and more are as before. A name still stays off where the bay is too narrow for it (Herengracht 445).
 - The street before a house can stand a metre over the ground 3DBAG gives it (Singel 426, beside a bridge). Heights then come from the street car, whose
   camera is 2.44 m over the pavement; the boat and the car across the water count from the map's ground.
 - 3DBAG has no Prinsengracht 180. Its body is the BAG outline as a flat block and the row's own shell in front (`sources` in the footprints file says so).

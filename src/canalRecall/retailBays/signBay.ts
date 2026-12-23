@@ -21,6 +21,9 @@ export const SIGN_BAY = {
   depthM: 0.14, padM: 0.28, padZM: 0.09, minWidthM: 1.6, endM: 0.25, legM: 0.05, legInM: 0.35, legBackM: 0.45,
   /** Narrower than this and the piece takes no board. */
   minSpanM: 1.2,
+  /** The smallest letter a building's own slot takes. A generated fascia is 0.6 m and drops a word under 0.35 m
+   *  (retailFront.ts MIN_LETTER_H); an old canal house gives its shop a beam of 0.2 to 0.4 m, and its sign is that small. */
+  letterMinM: 0.19,
   under: {maxWidthM: 1.5, padM: 0.1, letterMinM: 0.09, depthM: 0.05},
 } as const;
 const LEG_HEX = '#4b4f4e';
@@ -37,11 +40,15 @@ export interface SignContent {
 }
 export interface SignBoard {a0: number; a1: number; z0: number; z1: number; o0: number; o1: number; legs: number[]}
 
+/** The margin over and under the lettering on a board `h` high: the full margin as long as the letters keep 0.35 m, less on
+ *  a thinner one (a letter's quad has its own air: the caps are 0.725 of it). */
+export const boardPadZ = (h: number): number => Math.max(0, Math.min(SIGN_BAY.padZM, (h - 0.35) / 2));
+
 /** The main board over the piece [s0, s1], its heights over `base`: no wider than the sign needs, centred on the shop. */
 export function signBoard(slot: SignSlot, s0: number, s1: number, base: number, fit: SignContent['fit']): SignBoard | null {
   const S = SIGN_BAY, span = s1 - s0;
   if (span < S.minSpanM) return null;
-  const maxW = span - S.endM * 2, h = slot.y1 - slot.y0, size = fit(maxW - S.padM * 2, h - S.padZM * 2);
+  const maxW = span - S.endM * 2, h = slot.y1 - slot.y0, size = fit(maxW - S.padM * 2, h - boardPadZ(h) * 2);
   if (!size) return null;
   const w = Math.min(maxW, Math.max(S.minWidthM, size.widthM + S.padM * 2)), mid = (s0 + s1) / 2, a0 = mid - w / 2, a1 = mid + w / 2;
   const inM = Math.min(S.legInM, w / 4);
@@ -67,7 +74,7 @@ export function drawMainSign(pen: SignPen, slot: SignSlot, content: SignContent,
     // The stay behind it on the slab, so the board reads as standing there and not as floating.
     pen.box(x - w, x + w, b.o0 - S.legBackM, b.o0 + 0.02, foot, foot + S.legM, LEG_HEX);
   }
-  content.draw(b.a0 + S.padM, b.a1 - S.padM, (b.z0 + b.z1) / 2, b.o1 + 0.012, slot.y1 - slot.y0 - S.padZM * 2);
+  content.draw(b.a0 + S.padM, b.a1 - S.padM, (b.z0 + b.z1) / 2, b.o1 + 0.012, slot.y1 - slot.y0 - boardPadZ(slot.y1 - slot.y0) * 2);
   return [b.a0, b.a1];
 }
 

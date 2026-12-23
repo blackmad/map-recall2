@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {letters, poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {along, cells, line, windowKinds} from './canal-monument-row-kit';
 import {clipRing, lumps} from './canal-front-kit';
 import {canalRow, lijst, photoGrid, puiPosts, type CanalHouse, type RowSource} from './canal-house';
@@ -46,7 +46,7 @@ export function buildPrinsengracht255261(_w: number, _d: number, b: BuildingTool
   { // ---- 259: three plain bays
     const A = line(along(ROW, CUT[1]), R[1][1] as P2), L = A.L, c = [1.05, 2.72, 4.38], w = 1.3, T = g.y(2.75), y: [number, number, number] = [g.y(12.4), g.y(12.95), g.y(13.25)];
     houses.push({k: 2, tag, at: A, wall: C.warm, pui: [T, C.hard],
-      wins: [...cells(c, w, [g.p(3.7, 5.75), g.p(6.7, 8.8), g.p(9.75, 11.92)], SASH(2, 3, E)), at(0.88, 0.85, [0.12, 2.2], DOOR()), at(0.88, 0.85, [2.35, 2.95], SASH(1, 1, DF)), at(2.0, 0.55, [1.1, 2.95], SASH(1, 1, DF)), at(3.95, 2.6, [0.3, 2.95], SASH(3, 1, DF))],
+      wins: [...cells(c, w, [g.p(3.7, 5.75), g.p(6.7, 8.8), g.p(9.75, 11.92)], SASH(2, 3, E)), at(0.88, 0.85, [0.12, 2.2], DOOR()), at(0.88, 0.85, [2.35, 2.95], SASH(1, 1, DF)), at(2.0, 0.55, [1.1, 2.95], SASH(1, 1, DF)), retailBay(3.95, 2.6, [0.3, 2.95], {signs: {main: {y0: 3.02, y1: 3.26, outM: 0.08}}})],
       shell: {ridge: 14.0, eaves: y[2] - 0.05, run: 3, depth: 20.8}, cornice: {y, proj: 0.4},
       extra: (t, f) => { sills(t, f, c, w, [3.7, 6.7, 9.75], C.hard); longBand(t, f, 0, L, T, T + 0.28, 0.14, C.stone); longBand(t, f, 0, L, T + 0.28, T + 0.38, 0.26, C.stone); puiPosts(t, f, [[0.18, 0.3], [1.5, 0.2], [2.44, 0.2], [L - 0.14, 0.24]], 0.04, T, C.hard, 0.05); drawHoistBeam(t, f, 2.75, g.y(13.05), {c: C.stone, hookC: C.dark, reach: 1.1, out: 0.1, hook: {}}); }});
   }

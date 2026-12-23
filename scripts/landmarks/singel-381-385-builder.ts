@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {retailBay, drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, windowKinds} from './canal-monument-row-kit';
 import {leaf, volute} from './canal-gables';
 import {canalRow, type CanalHouse, type RowSource} from './canal-house';
@@ -48,7 +48,7 @@ export function buildSingel381385(_w: number, _d: number, b: BuildingTools) {
       slab(t, F.f, 3.65, 14.45, 0.95, 1.1, 1.2, C.stone, -1.6); faceWindow(t, F, 3.65, 14.6, 0.6, 0.7, -0.4, FD); slab(t, F.f, 3.65, 15.55, 1.15, 0.12, 1.4, C.dark, -1.65);
     }});
   houses.push({k: 0, tag: 'w02-278', at: line([-2.1, -2.42], [-2.56, 0.98]), wall: C.red, pui: [4.75, C.stone],
-    wins: [...cells([1.0, 2.3], 1.02, rows, SASH(1, 2)), ROUND(1.62, 2.1, 0.8, 2.95, SASH(2, 3))],
+    wins: [...cells([1.0, 2.3], 1.02, rows, SASH(1, 2)), retailBay(1.62, 2.1, [0.8, 2.82], {signs: {}}), ROUND(1.62, 2.1, 2.92, 2.95, SASH(2, 1))],
     shell: {ridge: 17.5, rear: 14, depth: 7.4},
     gable: {axis: 1.7, neckHalf: 0.5, shoulderY: 14.0, footY: 13.75, clawTopY: 17, corniceY: 17, corniceH: 0.1, corniceHalf: 0.6, apexY: 17.8, crown: 'triangle',
       step: {swept: true, steps: [[1.68, 14.0], [0.03, 17.8]], lights: [{s: 1.7, w: 0.72, y: [14.4, 15.9]}, {s: 0.84, w: 0.36, y: [14.4, 15.15]}, {s: 2.56, w: 0.36, y: [14.4, 15.15]}]}},
@@ -61,7 +61,7 @@ export function buildSingel381385(_w: number, _d: number, b: BuildingTools) {
   houses.push({k: 0, tag: 'w02-278', at: line([-2.67, 1.03], [-1.63, 2.37]), wall: C.red, pui: [4.75, C.stone], shell: null,
     wins: [...cells([0.85], 0.85, rows, SASH(1, 2)), at(0.85, 0.85, [0.12, 3.2], DOOR(2.3))], extra: (t, F) => longBand(t, F, 0, F.len, 4.72, 4.84, 0.12, C.stone)});
   houses.push({k: 0, tag: 'w02-278', at: line([-1.53, 2.3], [5.87, 0.54]), wall: C.red, pui: [4.75, C.stone], shell: null,
-    wins: [...cells([2.45], 1.05, [pair(4.95, 7.05), pair(8.1, 10.35), pair(11.3, 13.4)], SASH(1, 2)), ROUND(2.5, 2.2, 0.8, 2.95, SASH(3, 2))],
+    wins: [...cells([2.45], 1.05, [pair(4.95, 7.05), pair(8.1, 10.35), pair(11.3, 13.4)], SASH(1, 2)), retailBay(2.5, 2.2, [0.8, 2.82], {signs: {main: {y0: 4.2, y1: 4.55, outM: 0.08}}}), ROUND(2.5, 2.2, 2.92, 2.95, SASH(3, 1))],
     extra: (t, F) => { longBand(t, F, 0, F.len, 4.72, 4.84, 0.12, C.stone); teeth(t, F, 0.9, F.len); plinth(t, F, [[0, 1.35], [3.65, F.len]]); }});
   canalRow(b, source as unknown as RowSource, houses, {stone: C.stone, frame: C.frame, dark: C.dark, roof: C.slate});
 }

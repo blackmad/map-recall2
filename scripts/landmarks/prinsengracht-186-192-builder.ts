@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {awning, poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {longBand, type Win} from './hand-block-kit';
+import {longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, windowKinds} from './canal-monument-row-kit';
 import {canalRow, photoGrid, puiPosts, windowRail, type CanalHouse, type RowSource} from './canal-house';
 import source from './prinsengracht-186-192-footprints.json';
@@ -32,7 +32,7 @@ export function buildPrinsengracht186192(_w: number, _d: number, b: BuildingTool
     const cols = [3.2, 9.15];
     houses.push({k: 3, tag: 'w01-93', at: line([7.53, 12.29], [8.24, 0.01]), wall: C.red, pui: [3.1, C.hard],
       wins: [...cells(cols, 2.75, [u.p(2.95, 5.1), u.p(6.3, 8.05), u.p(9.2, 10.95)], SASH(4, 1)), ...cells([0.72, 6.5, 11.4], 0.36, [u.p(3.95, 4.55)], SASH(1, 1)),
-        at(3.4, 2.9, [0.25, 2.95], SHOP(3)), at(0.75, 0.8, [0.1, 2.3], DOOR()), at(5.5, 0.32, [0.95, 2.65], SASH(1, 1)), at(6.85, 0.36, [0.95, 2.65], SASH(1, 1)), at(9.35, 2.95, [0.12, 2.35], {...DOOR(), cols: 2}), at(9.35, 2.95, [2.45, 2.95], SASH(2, 1)), at(11.75, 0.75, [0.1, 2.3], DOOR())],
+        retailBay(3.4, 2.9, [0.25, 2.95], {signs: {main: {y0: 3, y1: 3.3, outM: 0.1}}}), at(0.75, 0.8, [0.1, 2.3], DOOR()), at(5.5, 0.32, [0.95, 2.65], SASH(1, 1)), at(6.85, 0.36, [0.95, 2.65], SASH(1, 1)), at(9.35, 2.95, [0.12, 2.35], {...DOOR(), cols: 2}), at(9.35, 2.95, [2.45, 2.95], SASH(2, 1)), at(11.75, 0.75, [0.1, 2.3], DOOR())],
       shell: {ridge: 14.2, eaves: 13.1, run: 3, rear: 10},
       extra: (t, F) => {
         cols.forEach((s, i) => {
@@ -50,7 +50,7 @@ export function buildPrinsengracht186192(_w: number, _d: number, b: BuildingTool
   { // ---- 188: 1930s bay of four-light windows with leaded tops, a brick point over it, the recessed stair side, a shop with a white lid
     const X = 2.45, rows = [u.p(3.5, 5.2), u.p(6.45, 8.25), u.p(9.5, 11.3)], w188: Win[] = rows.flatMap(([y0, y1]) => [at(X, 3.3, [y0, y0 + 1.05], SASH(4, 1)), at(X, 3.1, [y0 + 1.15, y1], SASH(8, 2, {bar: 0.03}))]);
     houses.push({k: 0, tag: 'w01-93', at: line([8.24, 0.01], [8.45, -5.15]), wall: C.red, pui: [3.45, C.stone],
-      wins: [...w188, at(0.7, 0.85, [0.1, 2.35], DOOR()), at(2.75, 3.0, [0.35, 2.75], SHOP(3, {frame: C.dark}))],
+      wins: [...w188, at(0.7, 0.85, [0.1, 2.35], DOOR()), retailBay(2.75, 3.0, [0.35, 2.75], {signs: {main: {y0: 2.88, y1: 3.28, outM: 0.1}}})],
       shell: {ridge: 13.35, eaves: 12.95, run: 3, rear: 12.9},
       extra: (t, F) => {
         for (const [y0] of rows) { slab(t, F.f, X, y0 - 0.2, 3.62, 0.16, 0.32, C.frame, 0); slab(t, F.f, X, y0 + 1.03, 3.62, 0.13, 0.32, C.frame, 0); for (const e of [-1, 1]) slab(t, F.f, X + e * 1.74, y0 - 0.04, 0.12, 1.08, 0.3, C.frame, 0); }
@@ -63,7 +63,7 @@ export function buildPrinsengracht186192(_w: number, _d: number, b: BuildingTool
   { // ---- 186: brown brick under a tall point with corbelled shoulders, the glazed oriel, the brick balcony over the restaurant's corner
     const lights: [number, number][] = [[2.3, 0.52], [3.25, 0.52], [4.2, 0.52]];
     houses.push({k: 2, tag: 'w01-93', at: line([8.55, -5.24], [8.78, -11.36]), wall: C.brown, pui: [3.4, C.hard],
-      wins: [...cells([1.75, 4.62], 1.12, [u.p(6.95, 8.65), u.p(9.95, 11.6)], SASH(1, 2)), at(4.6, 1.1, u.p(4.15, 5.7), SASH(2, 2)), at(2.15, 0.45, u.p(4.6, 5.35), SASH(1, 1)), at(0.7, 0.85, [0.1, 2.3], DOOR()), at(3.75, 3.5, [0.95, 3.1], SHOP(3, {frame: C.stone}))],
+      wins: [...cells([1.75, 4.62], 1.12, [u.p(6.95, 8.65), u.p(9.95, 11.6)], SASH(1, 2)), at(4.6, 1.1, u.p(4.15, 5.7), SASH(2, 2)), at(2.15, 0.45, u.p(4.6, 5.35), SASH(1, 1)), at(0.7, 0.85, [0.1, 2.3], DOOR()), retailBay(3.75, 3.5, [0.95, 3.1], {signs: {main: {y0: 3.74, y1: 3.94, outM: 0.86}}})],
       shell: {across: true, acrossOnFront: true, eaves: 13.0, ridge: 18.2, rear: 12},
       gable: {axis: 3.06, neckHalf: 1, shoulderY: 15.0, footY: 12.75, clawTopY: 18, corniceY: 18, corniceH: 0.1, corniceHalf: 0.6, apexY: 19.2, crown: 'triangle', step: {swept: true, steps: [[3.03, 15.0], [2.75, 15.05], [0.04, 19.2]], lights: lights.map(([s, w]) => ({s, w, y: [14.0, 14.85]}))}},
       extra: (t, F) => {
@@ -76,7 +76,7 @@ export function buildPrinsengracht186192(_w: number, _d: number, b: BuildingTool
     const rows = [pair(7.8, 9.55), pair(10.85, 12.45)];
     houses.push({k: 2, tag: 'w01-93', at: line([7.5, -12.27], [-1.14, -8.92]), wall: C.brown, pui: [3.4, C.hard], shell: null,
       wins: [...cells([1.6], 1.1, rows, SASH(1, 2)), at(1.6, 1.1, [4.85, 6.4], SASH(2, 1)), ...cells([3.55], 0.4, [pair(5.4, 5.75), pair(8.5, 8.9), pair(11.45, 11.85)], SASH(1, 1)), ...cells([5.6], 0.92, [pair(4.85, 6.4), ...rows], SASH(1, 2)), ...cells([7.7], 1.75, rows, SASH(3, 1)), at(7.7, 1.3, [5.05, 6.4], SASH(1, 2)),
-        at(2.3, 2.6, [0.75, 2.75], SHOP(3, {frame: C.stone})), at(4.65, 0.95, [0.1, 2.75], DOOR(2.1)), at(6.7, 2.2, [0.75, 2.75], SHOP(2, {frame: C.stone})), at(8.55, 0.8, [0.1, 2.5], DOOR())],
+        retailBay(2.3, 2.6, [0.75, 2.75], {signs: {}}), at(4.65, 0.95, [0.1, 2.75], DOOR(2.1)), retailBay(6.7, 2.2, [0.75, 2.75], {signs: {}}), at(8.55, 0.8, [0.1, 2.5], DOOR())],
       extra: (t, F) => {
         longBand(t, F, 0, 6.45, 12.72, 13.0, 0.4, C.stone); point(t, F, 7.85, 1.35, 12.9, 17.4, 2.4, C.brown); faceWindow(t, F, 7.85, 14.2, 0.62, 0.85, 0.08, FD);
         for (const s of [4.0, 5.25]) { slab(t, F.f, s, 13.4, 0.95, 1.3, 1.5, C.brown, -1.35); faceWindow(t, F, s, 13.5, 0.62, 0.9, 0.15, FD); slab(t, F.f, s, 14.7, 1.15, 0.1, 1.9, C.dark, -1.6); }

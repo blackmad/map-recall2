@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {awning, disc, poly, ringSlab, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, stripesBetween, windowKinds} from './canal-monument-row-kit';
 import {crest, leaf, volute} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -30,7 +30,7 @@ export function buildSingel387401(_w: number, _d: number, b: BuildingTools) {
     const w387: Win[] = [...cells([1.05, 2.45], 1.05, [pair(4.85, 7.5)], SASH(1, 2), 0.14), ...cells([1.05, 2.45], 1.05, [pair(8.3, 10.65)], SASH(1, 2), 0.42)];
     const top = {y: [11.95, 13.25, 13.9] as [number, number, number], proj: 0.55};
     houses.push({k: 7, tag: 'w05-228', at: line([-28.2, -25.99], [-26.12, -23.06]), wall: C.orange, pui: [4.55, C.stone],
-      wins: [...w387, at(1.25, 1.75, [0.75, 2.95], SHOP(2)), at(1.25, 1.75, [3.05, 3.4], SASH(4, 1)), at(2.95, 0.72, [0.12, 2.6], DOOR()), at(2.95, 0.72, [2.75, 3.4], SASH(2, 1))],
+      wins: [...w387, retailBay(1.25, 1.75, [0.75, 2.95], {signs: {main: {y0: 4.08, y1: 4.28, outM: 0.26}}}), at(1.25, 1.75, [3.05, 3.4], SASH(4, 1)), at(2.95, 0.72, [0.12, 2.6], DOOR()), at(2.95, 0.72, [2.75, 3.4], SASH(2, 1))],
       shell: {ridge: 14.3, eaves: 13.9, run: 1.2, rear: 13.5}, cornice: {...top, consoles: [0.25, 1.05, 1.75, 2.45, 3.3]},
       extra: (t, F) => {
         stripesBetween(t, F, LACE, w387, C.stone); for (const s of [1.05, 2.45]) for (const y of [7.6, 10.75]) keystone(t, F, s, y);
@@ -42,7 +42,7 @@ export function buildSingel387401(_w: number, _d: number, b: BuildingTools) {
     houses.push({k: 7, tag: 'w05-228', at: line([-27.46, -27.61], [-28.2, -25.99]), wall: C.orange, pui: [4.55, C.stone], shell: null,
       wins: [...wc, at(0.89, 1.0, [0.12, 3.4], DOOR(2.5))], cornice: {...top, consoles: [0.3, 1.48]},
       extra: (t, F) => { stripesBetween(t, F, LACE, wc, C.stone); for (const y of [7.6, 10.85]) slab(t, F.f, 0.89, y, 1.6, 0.2, 0.14, C.stone, 0); longBand(t, F, 0, F.len, 4.05, 4.3, 0.24, C.stone); longBand(t, F, 0, F.len, 4.3, 4.5, 0.4, C.stone); }});
-    const ws: Win[] = [...cells([1.55], 1.15, [pair(5.0, 7.6), pair(9.1, 11.6)], SASH(1, 2), 0.2), at(1.5, 1.6, [1.0, 3.0], SHOP(2)), at(5.6, 3.0, [0.8, 3.3], SHOP(3))];
+    const ws: Win[] = [...cells([1.55], 1.15, [pair(5.0, 7.6), pair(9.1, 11.6)], SASH(1, 2), 0.2), retailBay(1.5, 1.6, [1.0, 3.0], {signs: {}}), retailBay(5.6, 3.0, [0.8, 3.3], {signs: {main: {y0: 4.08, y1: 4.28, outM: 0.26}}})];
     houses.push({k: 7, tag: 'w04-334', at: line([-19.186, -30.13], [-27.466, -27.63]), wall: C.orange, shell: null, wins: ws, cornice: {...top, consoles: [0.3, 1.1, 1.9, 2.7, 3.5, 4.3, 5.1, 5.9, 6.7, 7.5, 8.3]},
       extra: (t, F) => {
         stripesBetween(t, F, LACE, ws, C.stone, 0.75); for (const y of [7.7, 11.7]) keystone(t, F, 1.55, y);

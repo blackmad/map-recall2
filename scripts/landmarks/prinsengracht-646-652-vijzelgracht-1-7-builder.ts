@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, windowKinds, type FR} from './canal-monument-row-kit';
 import {crest} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -77,7 +77,7 @@ export function buildPrinsengracht646652Vijzelgracht17(_w: number, _d: number, b
   { // ---- Vijzelgracht 5: two bays, a high white cornice, the tiled mansard between white parapets with a carved dormer
     const c = [1.2, 3.02];
     houses.push({k: 4, tag: street, at: line([-20.26, -10.73], [-21.12, -6.8]), wall: C.brown, pui: [4.15, C.stone],
-      wins: [...cells(c, 1.28, [pair(4.65, 6.7), pair(7.3, 9.2), pair(9.8, 11.2)], SASH(2, 2, {frame: C.frame})), at(1.25, 1.55, [1.2, 3.85], SHOP(1)), at(3.1, 1.5, [0.3, 2.95], DOOR(2.9)), at(3.1, 1.5, [3.05, 3.85], SASH(2, 1))],
+      wins: [...cells(c, 1.28, [pair(4.65, 6.7), pair(7.3, 9.2), pair(9.8, 11.2)], SASH(2, 2, {frame: C.frame})), retailBay(1.25, 1.55, [1.2, 3.85], {signs: {main: {y0: 4.12, y1: 4.33, outM: 0.31}}}), at(3.1, 1.5, [0.3, 2.95], DOOR(2.9)), at(3.1, 1.5, [3.05, 3.85], SASH(2, 1))],
       shell: {ridge: 14.2, eaves: 12.8, run: 0.9, rear: 11}, cornice: {y: [11.75, 12.3, 12.8], proj: 0.4},
       extra: (t, f) => {
         for (const s of [0.27, 3.75]) { slab(t, f.f, s, 12.75, 0.36, 0.6, 1.0, C.stone, -1.03); poly(t, f.f, s, 13.35, [[0.17, 0], [0.17, 0.75], [-0.17, 0.75], [-0.17, 0]], 0.5, C.stone, -1.05); }
@@ -96,7 +96,7 @@ export function buildPrinsengracht646652Vijzelgracht17(_w: number, _d: number, b
   { // ---- Vijzelgracht 1: stepped gable of about 1900, three round-headed lights under one white hood mould, tall cross windows, a grey showroom front
     const c = [1.35, 3.2, 5.05], m = 3.2;
     houses.push({k: 5, tag: street, at: line([-21.98, -2.88], [-23.4, 3.27]), wall: C.brown, pui: [4.65, C.hard],
-      wins: [...cells(c, 1.36, [pair(4.9, 7.95)], SASH(2, 2, {edge: 0.1, bar: 0.09})), at(m, 1.5, [9.42, 11.72], SASH(4, 4), {head: {spring: 10.97}}), at(m - 1.3, 0.84, [9.42, 11.3], SASH(3, 4), {head: {spring: 10.88}}), at(m + 1.3, 0.84, [9.42, 11.3], SASH(3, 4), {head: {spring: 10.88}}), at(1.1, 1.1, [0.3, 3.75], SHOP(1, DF)), at(3.0, 2.4, [0.3, 3.75], SHOP(2, DF)), at(4.95, 1.2, [0.3, 3.75], DOOR(2.5))],
+      wins: [...cells(c, 1.36, [pair(4.9, 7.95)], SASH(2, 2, {edge: 0.1, bar: 0.09})), at(m, 1.5, [9.42, 11.72], SASH(4, 4), {head: {spring: 10.97}}), at(m - 1.3, 0.84, [9.42, 11.3], SASH(3, 4), {head: {spring: 10.88}}), at(m + 1.3, 0.84, [9.42, 11.3], SASH(3, 4), {head: {spring: 10.88}}), retailBay(1.1, 1.1, [0.3, 3.75], {signs: {}}), retailBay(3.0, 2.4, [0.3, 3.75], {signs: {main: {y0: 4, y1: 4.45, outM: 0.12}}}), at(4.95, 1.2, [0.3, 3.75], DOOR(2.5))],
       shell: {ridge: 13.6, rear: 10.5},
       gable: {axis: m, neckHalf: 1, shoulderY: 11.85, footY: 11.8, clawTopY: 14, corniceY: 14, corniceH: 0.1, corniceHalf: 0.5, apexY: 14.2, crown: 'triangle', step: {coping: 0.09, steps: [[3.05, 11.95], [2.6, 12.35], [2.05, 12.85], [1.48, 13.3], [0.92, 13.75], [0.4, 14.15]]}},
       extra: (t, f) => {

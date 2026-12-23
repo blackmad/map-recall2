@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, windowKinds} from './canal-monument-row-kit';
 import {crest, garland} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -28,7 +28,7 @@ export function buildSingel238240(_w: number, _d: number, b: BuildingTools) {
   { // ---- 240, the Singel front: two bays of brown brick, a high white lijst with two lying attic lights
     const c = [1.35, 3.58];
     houses.push({k: 0, tag: 'w02-103', at: line([4.5, 3.35], [5.71, -2.23]), wall: C.brown, pui: [5.35, C.hard],
-      wins: [...cells(c, 1.42, [[6.1, 8.8], [9.55, 12.15], [13.1, 14.5]], SASH(2, 2, E)), at(2.45, 2.05, [0.6, 3.0], SHOP(1)), at(2.45, 2.05, [3.4, 5.0], SASH(4, 2, {edge: 0.09})), at(4.4, 0.86, [0.12, 2.35], DOOR()), at(4.4, 0.86, [2.45, 3.0], SASH(1, 1)), at(4.4, 0.86, [3.4, 5.0], SASH(2, 2)), at(0.62, 0.55, [3.4, 5.0], SASH(1, 2)), at(0.62, 0.55, [0.5, 3.0], SASH(1, 1))],
+      wins: [...cells(c, 1.42, [[6.1, 8.8], [9.55, 12.15], [13.1, 14.5]], SASH(2, 2, E)), retailBay(2.45, 2.05, [0.6, 3.0], {signs: {main: {y0: 3.06, y1: 3.34, outM: 0.08}}}), at(2.45, 2.05, [3.4, 5.0], SASH(4, 2, {edge: 0.09})), at(4.4, 0.86, [0.12, 2.35], DOOR()), at(4.4, 0.86, [2.45, 3.0], SASH(1, 1)), at(4.4, 0.86, [3.4, 5.0], SASH(2, 2)), at(0.62, 0.55, [3.4, 5.0], SASH(1, 2)), at(0.62, 0.55, [0.5, 3.0], SASH(1, 1))],
       shell: {ridge: 16.9, eaves: 14.56, across: true, acrossOnFront: true, depth: 16},
       extra: (t, f) => {
         slab(t, f.f, f.len / 2, 14.62, f.len - 0.02, 2.3, 0.45, C.brown, -0.4); slab(t, f.f, f.len / 2 + 0.2, 13.75, f.len - 0.45, 2.7, 2.9, C.tile, -3.3);
@@ -39,7 +39,7 @@ export function buildSingel238240(_w: number, _d: number, b: BuildingTools) {
   { // ---- its long white side on the Raadhuisstraat: tall black sashes, three small stair windows, a hoist dormer, the wall sweeping up to the front
     const c = [1.15, 4.95, 7.6, 11.35], L = 13.34, rows: [number, number][] = [[6.75, 9.4], [10.2, 12.8]];
     houses.push({k: 0, tag: 'w01-189', at: line([-8.67, 1.2], [4.5, 3.35]), wall: C.white, shell: null,
-      wins: [...cells(c, 1.42, rows, SASH(2, 2, DF)), ...cells(c.slice(0, 3), 1.42, [[2.6, 5.8]], SASH(2, 2, DF)), ...cells([2.95], 0.8, [[3.1, 4.0], [5.75, 6.7], [8.45, 9.3]], SASH(2, 1, DF)), ...cells([1.2, 4.6], 1.9, [[0.3, 1.55]], SASH(3, 1, DF)), at(6.65, 0.85, [0.12, 1.85], DOOR(undefined, )), at(10.3, 2.45, [0.6, 3.0], SHOP(1)), at(10.3, 2.45, [3.4, 5.0], SASH(5, 2, {edge: 0.09})), at(12.65, 0.7, [3.4, 5.0], SASH(1, 2)), at(12.65, 0.7, [0.5, 3.0], SASH(1, 1))],
+      wins: [...cells(c, 1.42, rows, SASH(2, 2, DF)), ...cells(c.slice(0, 3), 1.42, [[2.6, 5.8]], SASH(2, 2, DF)), ...cells([2.95], 0.8, [[3.1, 4.0], [5.75, 6.7], [8.45, 9.3]], SASH(2, 1, DF)), ...cells([1.2, 4.6], 1.9, [[0.3, 1.55]], SASH(3, 1, DF)), at(6.65, 0.85, [0.12, 1.85], DOOR(undefined, )), retailBay(10.3, 2.45, [0.6, 3.0], {signs: {main: {y0: 3.06, y1: 3.34, outM: 0.08}}}), at(10.3, 2.45, [3.4, 5.0], SASH(5, 2, {edge: 0.09})), at(12.65, 0.7, [3.4, 5.0], SASH(1, 2)), at(12.65, 0.7, [0.5, 3.0], SASH(1, 1))],
       extra: (t, f) => {
         for (const s of c) for (const y of s < 11 ? [2.6, 6.75, 10.2] : [6.75, 10.2]) slab(t, f.f, s, y - 0.13, 1.6, 0.13, 0.1, C.hard, 0); longBand(t, f, 0, 9.85, 13.5, 13.7, 0.16, C.stone); longBand(t, f, 0, 10.0, 13.7, 13.92, 0.36, C.stone); for (const [p, q] of [[0, 4.25], [5.75, 9.85]]) longBand(t, f, p, q, 13.92, 14.62, 0.08, C.tile);
         poly(t, f.f, 0, 0, [[9.85, 13.7], [L - 0.01, 13.7], [L - 0.01, 17.0], [12.2, 16.95], [11.7, 16.65], [11.2, 16.2], [10.7, 16.0], [9.85, 15.9]], 0.4, C.white, -0.4); slab(t, f.f, 5.0, 13.93, 1.5, 2.07, 1.8, C.stone, -1.65); faceWindow(t, f, 5.0, 14.05, 0.95, 1.6, 0.15, FD); slab(t, f.f, 5.0, 16.0, 1.8, 0.16, 2.1, C.stone, -1.7); slab(t, f.f, 5.0, 16.16, 0.4, 0.95, 0.5, C.stone, -0.4); drawHoistBeam(t, f, 5.0, 16.7, {c: C.stone, hookC: C.dark, reach: 1.0, out: 0.1, hook: {}});

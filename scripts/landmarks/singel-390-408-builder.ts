@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, windowKinds} from './canal-monument-row-kit';
 import {crest, garland, volute} from './canal-gables';
 import {cartouche, lumps, stoop} from './canal-front-kit';
@@ -46,7 +46,7 @@ export function buildSingel390408(_w: number, _d: number, b: BuildingTools) {
   { // ---- 404: the lunchroom: three narrow bays with keystones, a lijst on four brackets, a red mansard with a round-headed dormer, the red awning
     const g = photoGrid(-0.4, up), c = [0.95, 2.36, 3.77], L = 4.83, m = 2.36, half = (q: number, h: number) => Array.from({length: 13}, (_, i): [number, number] => [q * Math.cos(Math.PI * i / 12), h * Math.sin(Math.PI * i / 12)]);
     houses.push({k: 2, tag, at: line([6.79, -5.08], [7.29, -9.89]), wall: C.brown, pui: [g.y(3.85), C.stone], roof: C.red,
-      wins: [...cells(c, 0.95, [g.p(4.4, 6.35), g.p(7.2, 9.15), g.p(10.0, 11.9)], SASH(1, 2, E), 0.12), at(2.5, 1.95, [0.6, 3.1], SHOP(2)), at(0.75, 1.0, [0.12, 3.1], SHOP(1)), at(4.15, 0.78, [0.12, 2.3], DOOR()), at(4.15, 0.78, [2.4, 3.1], SASH(1, 1))],
+      wins: [...cells(c, 0.95, [g.p(4.4, 6.35), g.p(7.2, 9.15), g.p(10.0, 11.9)], SASH(1, 2, E), 0.12), retailBay(2.5, 1.95, [0.6, 3.1], {signs: {}}), at(0.75, 1.0, [0.12, 3.1], SHOP(1)), at(4.15, 0.78, [0.12, 2.3], DOOR()), at(4.15, 0.78, [2.4, 3.1], SASH(1, 1))],
       shell: {ridge: g.y(14.65), eaves: g.y(13.5), run: 0.7, hip: {left: 0.5, right: 0.5}, depth: 11}, cornice: {y: [g.y(12.4), g.y(13.15), g.y(13.5)], proj: 0.42, consoles: [0.15, 1.65, 3.07, 4.68]},
       extra: (t, f) => {
         keys(t, f, c, [6.3, 9.1, 11.85].map(g.y)); slab(t, f.f, m, g.y(13.5), 1.35, 1.35, 1.6, C.stone, -1.55); faceWindow(t, f, m, g.y(13.55), 0.85, 0.95, 0.05, FD); slab(t, f.f, m, g.y(13.65), 0.05, 0.9, 0.03, C.stone, 0.15); for (const e of [-1, 1]) { poly(t, f.f, m + e * 0.67, g.y(13.5), e > 0 ? [[0, 0], [0.2, 0], [0.1, 0.5], [0.16, 0.95], [0, 1.1]] : [[0, 0], [0, 1.1], [-0.16, 0.95], [-0.1, 0.5], [-0.2, 0]], 0.2, C.stone, -0.18); }
