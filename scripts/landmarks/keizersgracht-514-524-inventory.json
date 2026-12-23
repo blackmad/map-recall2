@@ -1,0 +1,265 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-514-524",
+ "pand": "0363100012176390",
+ "brief": "scripts/landmarks/keizersgracht-514-524-brief.md",
+ "signature": [
+  "k522-arch",
+  "k524-attic",
+  "k524-shutters",
+  "k516-gallery",
+  "k520-lijst"
+ ],
+ "walls": [
+  {
+   "tag": "w01-134",
+   "bearing": 134,
+   "lengthM": 27.6,
+   "centre": [
+    4.886527,
+    52.3654365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w02-44",
+   "bearing": 44,
+   "lengthM": 22.4,
+   "centre": [
+    4.8865465,
+    52.365596
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00175",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k524-attic",
+     "kind": "crest",
+     "where": "524: high cornice with attic lights between brackets and a parapet",
+     "approxSizeM": [
+      6.7,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000122",
+     "how": "lijst, slabs"
+    },
+    {
+     "id": "k524-shutters",
+     "kind": "other",
+     "where": "524: mauve shutters at the hoist windows",
+     "approxSizeM": [
+      2,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002632",
+     "how": "slabs"
+    },
+    {
+     "id": "k524-rosette",
+     "kind": "other",
+     "where": "524: iron rosette over the door",
+     "approxSizeM": [
+      1.2,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002632",
+     "how": "polys, ringSlab"
+    },
+    {
+     "id": "k522-arch",
+     "kind": "crest",
+     "where": "522: cornice arching over a round-headed light",
+     "approxSizeM": [
+      2.4,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000122",
+     "how": "polys"
+    },
+    {
+     "id": "k522-door",
+     "kind": "other",
+     "where": "522: carved white door frame with an oval light",
+     "approxSizeM": [
+      2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002632",
+     "how": "framedDoor, ringSlab"
+    },
+    {
+     "id": "k520-lijst",
+     "kind": "other",
+     "where": "520: lijst on four pairs of brackets",
+     "approxSizeM": [
+      6.6,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000123",
+     "how": "lijst consoles"
+    },
+    {
+     "id": "k518-front",
+     "kind": "other",
+     "where": "518: hardstone ground storey with columns",
+     "approxSizeM": [
+      5,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_002632",
+     "how": "puiPosts, longBand"
+    },
+    {
+     "id": "k516-gallery",
+     "kind": "other",
+     "where": "516: white gallery front with a panel across it",
+     "approxSizeM": [
+      4.4,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000124",
+     "how": "SHOP windows, slab"
+    },
+    {
+     "id": "k516-sign",
+     "kind": "sign",
+     "where": "516: BorzoGallery on the panel",
+     "approxSizeM": [
+      2,
+      0.35
+     ],
+     "plan": "skipped",
+     "seenIn": "TMX7316010203-001975_pano_0000_000124",
+     "skip": {
+      "reason": "temporary",
+      "note": "a tenant's name; the gallery has moved before"
+     }
+    },
+    {
+     "id": "k514-oval",
+     "kind": "other",
+     "where": "514: lying oval light in the frieze",
+     "approxSizeM": [
+      1.2,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000125",
+     "how": "poly"
+    }
+   ]
+  },
+  {
+   "tag": "w03-223",
+   "bearing": 223,
+   "lengthM": 11.6,
+   "centre": [
+    4.8863254,
+    52.3653815
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w04-223",
+   "bearing": 223,
+   "lengthM": 11.6,
+   "centre": [
+    4.886251,
+    52.3654855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w05-314",
+   "bearing": 314,
+   "lengthM": 11.3,
+   "centre": [
+    4.88632,
+    52.365454
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w06-134",
+   "bearing": 134,
+   "lengthM": 6.6,
+   "centre": [
+    4.886346,
+    52.3654715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w07-224",
+   "bearing": 224,
+   "lengthM": 5,
+   "centre": [
+    4.8864085,
+    52.3655185
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  },
+  {
+   "tag": "w08-142",
+   "bearing": 142,
+   "lengthM": 4.5,
+   "centre": [
+    4.8861629,
+    52.3655085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party or garden wall; plain painted brick"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

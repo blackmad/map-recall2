@@ -245,6 +245,11 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'oba-waterlandplein': 500, 'oba-postjesweg': 450, 'oba-bijlmerplein': 450, 'oba-ganzenhoef': 450,
   'stadsloket-nieuw-west': 450, 'hva-wibauthuis': 500, 'oba-buitenveldert': 450, 'oba-reigersbos': 450,
   'danzigerkade-165': 500, 'moermanskkade-241b': 450, 'huis-met-de-kabouters': 500, 'spinoza20first': 450,
+  // Canal rows of block D (2026-12-22): six to twelve houses each, 16-27 KB at the automatic cap; the roofs and gables' outlines read at 320
+  'herengracht-441-453': 320, 'singel-480-500': 320, 'prinsengracht-186-192': 320, 'prinsengracht-230-246': 320,
+  'keizersgracht-574-590': 320, 'keizersgracht-160-172': 320, 'singel-387-401': 320, 'keizersgracht-431-453': 320,
+  'keizersgracht-486-506': 320, 'prinsengracht-336-350': 320, 'prinsengracht-375-411': 320, 'prinsengracht-646-652-vijzelgracht-1-7': 320,
+  'keizersgracht-464-484': 320, 'keizersgracht-514-524': 320, 'prinsengracht-533-551': 320, 'keizersgracht-557-565': 320,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

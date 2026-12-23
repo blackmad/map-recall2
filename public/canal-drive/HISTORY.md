@@ -1,5 +1,49 @@
 # Canal Recall — what is built
 
+## A cornice on the second street of a house between two streets (2026-12-23)
+
+Ride note 3b59f783 (David, Beursstraat): "these tops look way too flat". Beursstraat 3 and 5 also front the Warmoesstraat.
+
+- Cause: `streetGableEnds` crowns only the nearer street (so no house shows its ornate gable twice) and treated the other street as
+  a rear: a bare brick triangle, whatever the house's stated cornice. 276 houses in the city stand between two streets.
+- Now `secondStreetFront` marks that end and `roofMesh.ts` draws a level cornice front there with the roof hipped behind it: the
+  cornice's own line on a cornice house, at most 1.2 m above the eaves under any other gable. `trimCutRoof` puts it back after a cut.
+- The random bracket belt and gutter no longer cross a front the roof crowns (`roofs/crownOnWall.ts`).
+- Count: `npx tsx scripts/audit-rear-crowns.ts` prints the through-lots and the street fronts without a full crown. Pinned in
+  `streetGableEnds.test.ts` with both houses' outlines.
+
+## 136 plain canal houses, one entry a house (2026-12-22)
+
+Block D of the coverage list: the most-seen plain houses of the Keizersgracht, Prinsengracht, Herengracht and Singel, 21 models of 1 to 12 houses.
+
+- `scripts/landmarks/canal-house.ts` (`canalRow`) builds a row from one entry a house: outline, wall colour, windows read off a photo grid, cornice or
+  gable, own roof tiles. Shared parts: `lijst` (dentils, brackets), `framedDoor`, `puiPosts`, `oriel`, `cantedBalcony`, `archMouth`, `ovalLight`,
+  swept and step gables. About ten houses in twenty minutes; a part a house needs and the kit lacks is added to the kit.
+- Photos: `scripts/landmarks/front-photo.ts` lays the front of any BAG pand flat under a metre grid. A boat gives places along the front, a car on the
+  other quay heights (right to 0.2 m), a car at the door only doors and cellars. Heights are checked against the 3DBAG eaves.
+- 3DBAG outlines may hold an alley (Prinsengracht 499), a second house (Vijzelgracht 3-5) or cellar steps as a wing (Leliegracht 36): the builder passes
+  its own ring to `canalRow` instead.
+- Another 33 finished rows got the real gables of the entry below. Far versions of the new rows are capped at 320 triangles to stay in the set's budget.
+- Ground floors with a shop show plain glass: live shop fronts on a new street need David's yes.
+
+## Real canal-house gables: finished pieces, four rows (2026-12-22)
+
+The hand-made canal rows drew every bell, scrolled and garlanded gable with one straight-sided neck and triangular claws. The real tops are now
+finished pieces of geometry (`scripts/landmarks/canal-gables.ts`), each read off a street photo laid flat beside the model at one scale
+(`scripts/landmarks/front-pair.ts`):
+
+- `bellGable`: one brick face swinging in to a waist and out to the ears under a round head, a moulded stone band along it; feet that roll up, carry a
+  vase, or are carved (Korte Prinsengracht 99, Oudezijds Achterburgwal 135 and 143).
+- `scrollNeckGable`: a brick neck between carved wings that roll up at the house's edge, or with garlands down its sides; crown, shell, palmette
+  (Singel 188 and 192, Brouwersgracht 124 and 126). Both cut their windows right through the gable; `gableSeat` starts the roof behind it, or the
+  shell's own gable end fills the hole.
+- `HouseShell.hip` (Singel 200-208's roof had a gable end the building lacks), `PointedHead.sash` (a window frame that follows its arch, Singel 194-198)
+  and `PointedHead.oval` (real oval lights).
+- `Front.joinSplit`: a window cut by a wall piece's end used to get two jambs side by side in its middle; it now keeps one window's frame and bars.
+  Opt-in, so models that do not ask for it build as before.
+- Carved stone stops 6 cm short of the brick's back: sharing that plane flickered. The arched frame was first wound inward, which the picture tool
+  (two-sided) hid and the openings gate caught; a test pins it.
+
 ## Livelier light, compressed textures and scanned brick and clinker (2026-12-22, De Clercqstraat first)
 
 - **Why:** David on the De Clercqstraat comparison: "surprising how much we're missing the vibe, textures, colors". Look wanted: near Bike NYC's

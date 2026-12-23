@@ -1,0 +1,39 @@
+{
+ "id": "keizersgracht-431-453",
+ "name": "Keizersgracht 431-453",
+ "heightMetres": 21,
+ "galleryView": {
+  "yawDeg": -135,
+  "pitchDeg": 10
+ },
+ "bagYear": 1725,
+ "surveyedSource": "BAG pand 0363100012176455 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 12 panden",
+ "identity": {
+  "addresses": "panden 0363100012176455 Keizersgracht 453; 0363100012176454 Keizersgracht 451; 0363100012176409 Keizersgracht 449; 0363100012176407 Keizersgracht 447; 0363100012176408 Keizersgracht 445; 0363100012176404 Keizersgracht 443; 0363100012176405 Keizersgracht 441; 0363100012169293 Keizersgracht 439; 0363100012169294 Keizersgracht 437; 0363100012169299 Keizersgracht 435; 0363100012169298 Keizersgracht 433; 0363100012169437 Keizersgracht 431",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#685850",
+  "pink": "#72584f",
+  "greyBrick": "#7a685e",
+  "bronze": "#423d3e",
+  "ochre": "#dfdacb",
+  "red": "#7a4f2e",
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68"
+ },
+ "attribution": {
+  "title": "Keizersgracht 431-453",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  313,
+  133,
+  43
+ ]
+}
