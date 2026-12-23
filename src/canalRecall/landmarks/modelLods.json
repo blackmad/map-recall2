@@ -13647,5 +13647,18 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "singel-413-419": {
+  "sourceHash": "8c21a7ef420b9211",
+  "buildVersion": 2,
+  "bytes": 56808,
+  "triangles": 2452,
+  "lod2": {
+   "sourceHash": "8c21a7ef420b9211",
+   "buildVersion": 6,
+   "bytes": 12184,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }
