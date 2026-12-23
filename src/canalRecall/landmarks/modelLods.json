@@ -13166,5 +13166,57 @@
    "triangles": 367,
    "cap": 420
   }
+ },
+ "stettineiland-zuidoost-oost": {
+  "sourceHash": "f7018587f1fa927b",
+  "buildVersion": 2,
+  "bytes": 95304,
+  "triangles": 5964,
+  "lod2": {
+   "sourceHash": "f7018587f1fa927b",
+   "buildVersion": 6,
+   "bytes": 15316,
+   "triangles": 651,
+   "cap": 700
+  }
+ },
+ "stettineiland-noordwest-west": {
+  "sourceHash": "a5660df6ef00492c",
+  "buildVersion": 2,
+  "bytes": 102432,
+  "triangles": 6207,
+  "lod2": {
+   "sourceHash": "a5660df6ef00492c",
+   "buildVersion": 6,
+   "bytes": 15492,
+   "triangles": 649,
+   "cap": 700
+  }
+ },
+ "stettineiland-noordwest-oost": {
+  "sourceHash": "2afb6e948a3a3780",
+  "buildVersion": 2,
+  "bytes": 98300,
+  "triangles": 5959,
+  "lod2": {
+   "sourceHash": "2afb6e948a3a3780",
+   "buildVersion": 6,
+   "bytes": 16572,
+   "triangles": 684,
+   "cap": 700
+  }
+ },
+ "stettineiland-zuidoost-west": {
+  "sourceHash": "a2a683bb46054c44",
+  "buildVersion": 2,
+  "bytes": 94700,
+  "triangles": 5942,
+  "lod2": {
+   "sourceHash": "a2a683bb46054c44",
+   "buildVersion": 6,
+   "bytes": 14868,
+   "triangles": 641,
+   "cap": 700
+  }
  }
 }

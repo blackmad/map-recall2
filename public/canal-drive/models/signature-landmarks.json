@@ -369412,7 +369412,20 @@
       },
       "triangles": 16051,
       "bytes": 196864,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "f7018587f1fa927b",
+        "buildVersion": 2,
+        "bytes": 95304,
+        "triangles": 5964
+      },
+      "lod2": {
+        "sourceHash": "f7018587f1fa927b",
+        "buildVersion": 6,
+        "bytes": 15316,
+        "triangles": 651,
+        "cap": 700
+      }
     },
     "stettineiland-noordwest-west": {
       "id": "stettineiland-noordwest-west",
@@ -370614,7 +370627,20 @@
       },
       "triangles": 16892,
       "bytes": 205556,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a5660df6ef00492c",
+        "buildVersion": 2,
+        "bytes": 102432,
+        "triangles": 6207
+      },
+      "lod2": {
+        "sourceHash": "a5660df6ef00492c",
+        "buildVersion": 6,
+        "bytes": 15492,
+        "triangles": 649,
+        "cap": 700
+      }
     },
     "stettineiland-noordwest-oost": {
       "id": "stettineiland-noordwest-oost",
@@ -372078,7 +372104,20 @@
       },
       "triangles": 16029,
       "bytes": 196192,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2afb6e948a3a3780",
+        "buildVersion": 2,
+        "bytes": 98300,
+        "triangles": 5959
+      },
+      "lod2": {
+        "sourceHash": "2afb6e948a3a3780",
+        "buildVersion": 6,
+        "bytes": 16572,
+        "triangles": 684,
+        "cap": 700
+      }
     },
     "stettineiland-zuidoost-west": {
       "id": "stettineiland-zuidoost-west",
@@ -373352,7 +373391,20 @@
       },
       "triangles": 16248,
       "bytes": 198688,
-      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "a2a683bb46054c44",
+        "buildVersion": 2,
+        "bytes": 94700,
+        "triangles": 5942
+      },
+      "lod2": {
+        "sourceHash": "a2a683bb46054c44",
+        "buildVersion": 6,
+        "bytes": 14868,
+        "triangles": 641,
+        "cap": 700
+      }
     }
   }
 }
