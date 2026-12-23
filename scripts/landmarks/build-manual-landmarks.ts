@@ -487,6 +487,7 @@ import {buildMontessorischoolDeEilanden} from './montessorischool-de-eilanden-bu
 import {buildValkenburgerstraat69} from './valkenburgerstraat-69-builder';
 import {buildRapenburgerstraat220} from './rapenburgerstraat-220-builder';
 import {buildTimorpleinSchool} from './timorplein-school-builder';
+import {buildAthenaeum} from './athenaeum-builder';
 import {buildWesterdoksdijk215} from './westerdoksdijk-215-builder';
 import {buildRapenburgerstraat4} from './rapenburgerstraat-4-builder';
 import {buildSintJacobPlantage} from './sint-jacob-plantage-builder';
@@ -977,7 +978,7 @@ function snapPartOpenings(id:string){
 const NORMAL8_IDS=new Set(['stadhuis']);
 // Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
 // (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
-const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof','cooperatiehof-noord','cooperatiehof-west','cooperatiehof-oost','diamantbuurt-amsteldijk','diamantbuurt-smaragdstraat','diamantbuurt-granaatstraat','diamantbuurt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid']);
+const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof','cooperatiehof-noord','cooperatiehof-oost','diamantbuurt-amsteldijk','diamantbuurt-smaragdstraat','diamantbuurt-granaatstraat','diamantbuurt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid']);
 for(const g of ['gulden-helst-noord','gulden-mesdag-noord','gulden-helst-zuid','gulden-mesdag-zuid'])THIN_SLIVER_IDS.add(g);
 for(const g of ['gulden-aurikel-noord','gulden-aurikel-zuid','gulden-nigellestraat','gulden-nigelle-aurikel','gulden-nigelle-fresia'])THIN_SLIVER_IDS.add(g);
 for(const g of ['lippits-israelskade','lippits-ruysdaelkade','lippits-hilligaert','lippits-vangogh-noord','lippits-vangogh-zuid'])THIN_SLIVER_IDS.add(g);
@@ -1032,7 +1033,9 @@ function dropNeedles(id:string){
 // Models built in this run with holes cut in their walls: their far stand-ins are simplified from the wall without the holes (lod1-sources.ts), or
 // the simplifier drops the glass before the hole and the street shows through (zwembad-bijlmer, 2026-12-22).
 const cutModels=new Set<string>();
-const CUT_14BIT_IDS=new Set(['boomkerk','royal-theater-carre','conservatorium','zwembad-bijlmer']);
+const CUT_14BIT_IDS=new Set(['boomkerk','royal-theater-carre','conservatorium','zwembad-bijlmer','american-hotel',
+ // Kept at the 14 bits they had: at 16 the rounding of their older windows changed and the sticker and openings checks read those as faults.
+ 'podium-mozaiek','kesbeke','posthoornkerk','tramremise-lekstraat','westerdok-748','belastingdienst-amsterdam','park-centraal-stadhouderskade','generator-mauritskade','jungle-swindenstraat','spuistraat-172','amstel-hotel','byzantium','herengracht-179','kweekschool-machinisten','opstandingskerk','pakhuis-australie','sofitel-the-grand-1926','tweede-atjehstraat-2','academie-theater-dans','chassekerk','oost-indisch-huis']);
 async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true,cut=true){
  triReport(id);
  if(snap)dropNeedles(id);
@@ -1380,7 +1383,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='hortus-greenhouses')buildHortusLandmark(id,w,d,helpers);
     else if(id==='arcam')buildArcam(w,d,helpers);
     else if(id==='agnietenkapel')buildAgnietenkapel(w,d,helpers);
-    else if(['athenaeum','scheltema','haarlemmermeerstation'].includes(id))buildBookshopsStationLandmark(id,w,d,helpers);
+    else if(id==='athenaeum')buildAthenaeum(w,d,helpers);
+    else if(['scheltema','haarlemmermeerstation'].includes(id))buildBookshopsStationLandmark(id,w,d,helpers);
     else if(['willet-holthuysen','amsterdam-pipe-museum'].includes(id))buildCanalCollectionLandmark(id,w,d,helpers);
     else if(['groote-museum','artis-library'].includes(id))buildArtisHeritageLandmark(id,w,d,helpers);
     else if(id==='dominicuskerk')buildDominicuskerk(w,d,helpers);

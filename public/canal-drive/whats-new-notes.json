@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The Athenaeum bookshop on the Spui looks like itself",
+      "text": "The bookshop is really five houses, and the game now draws each of them from measured street photos: the pale corner building with two pointed gables, a round corner and striped blinds, the brown Nieuwscentrum house with its white shopfront, and round the corner the house of 1693.",
+      "where": [
+        4.88901,
+        52.36872
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-athenaeum-before.jpg",
+          "alt": "A bright red house beside a beige one with rows of identical arched windows",
+          "caption": "Spui — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.05,
+              0.75,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-athenaeum-after.jpg",
+          "alt": "A brown brick house with a white shopfront beside a pale corner building with a balcony, a round corner and red and white blinds",
+          "caption": "Spui — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Windows on 133 more blank walls",
+      "text": "Walls that were left plain on landmarks all over the city now have their real windows and doors, 1,100 in all, each measured on a street photo. The picture shows the side of Blankenstraat 15.",
+      "where": [
+        4.92812,
+        52.36863
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-blankenstraat-before.jpg",
+          "alt": "A large brick wall without a single window",
+          "caption": "Blankenstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.05,
+              0.75,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-blankenstraat-after.jpg",
+          "alt": "The same wall with shop windows below and rows of tall windows above",
+          "caption": "Blankenstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The old technical school on the Timorplein looks like itself",
       "text": "Studio/K, the Stayokay hostel and the back of the building are drawn from measured street photos: brown brick, windows in threes, two gables, the entrance arch, the concrete top floor and the clock tower. It used to be an orange box with the same window all over. The police headquarters at the Elandsgracht also has all its round windows.",
       "where": [

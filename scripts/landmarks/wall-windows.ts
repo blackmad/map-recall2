@@ -7,16 +7,20 @@
  * from the street really hits (a bowed front gets each window turned to its own piece of wall); one that would hang
  * over an edge, bridge a step or land on an opening that is already there is left out and counted. The hole is cut into
  * the wall and the frame and glass stand back in it (cutOpening.ts); a board, an opening stated `proud`, or one the wall
- * cannot be cut for stands on the wall and is counted as `onWall`.
+ * cannot be cut for stands on the wall and is counted as `onWall` (with `setInOnly` the last kind is left out).
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import * as T from 'three';
-import {seatOpenings, type WallRow, type WindowWall} from '../../src/canalRecall/landmarks/wallOpenings';
+import {rowPitch, seatOpenings, type WallRow, type WindowWall} from '../../src/canalRecall/landmarks/wallOpenings';
 import {cutOpening, type CutFace, type P3} from '../../src/canalRecall/landmarks/cutOpening';
 import {placementFor, type SignatureModelSpec} from '../../src/canalRecall/landmarks/signaturePlacement';
 
-export type WallWindowsFile = {walls: WindowWall[]};
+export type WallWindowsFile = {
+  /** Leave out an opening the wall cannot be cut for, instead of standing it on the wall as a sticker (boards and `proud` ones stay). */
+  setInOnly?: boolean;
+  walls: WindowWall[];
+};
 type Part<C extends string> = {g: T.BufferGeometry; c: C; hex?: string; unlit?: boolean; label?: boolean};
 
 export const wallWindowsFile = (root: string, id: string) => path.join(root, 'scripts/landmarks', `${id}-wall-windows.json`);
@@ -61,7 +65,7 @@ function openingParts<C extends string>(row: WallRow, pitch: number, frame: C, p
 export function addWallWindows<C extends string>(root: string, spec: SignatureModelSpec, parts: Part<C>[], cut = true): {placed: number; /** Left standing on the wall, by reason. */ onWall: Record<string, number>; skipped: Record<string, number>; at: {wall: number; row: number; nth: number; centre: number[]}[]} | null {
   const file = wallWindowsFile(root, spec.id);
   if (!fs.existsSync(file)) return null;
-  const {walls} = JSON.parse(fs.readFileSync(file, 'utf8')) as WallWindowsFile;
+  const {walls, setInOnly} = JSON.parse(fs.readFileSync(file, 'utf8')) as WallWindowsFile;
   const flat = parts.map(p => (p.g.index ? p.g.toNonIndexed() : p.g).getAttribute('position').array as ArrayLike<number>), n = flat.reduce((s, a) => s + a.length, 0);
   const tris = new Float32Array(n), colours: string[] = [], min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
   let o = 0; flat.forEach((a, i) => { tris.set(a, o); o += a.length; for (let t = 0; t < a.length / 9; t++) colours.push(parts[i].c); });
@@ -73,9 +77,11 @@ export function addWallWindows<C extends string>(root: string, spec: SignatureMo
   const r = deg * Math.PI / 180, mir = spec.mirror ? -1 : 1;
   const toLocal = (e: number, s: number): [number, number] => [(Math.cos(r) * e + Math.sin(r) * s) / (k * mir), (-Math.sin(r) * e + Math.cos(r) * s) / k];
   const {seats, skipped} = seatOpenings(walls, tris, colours, {toLocal, anchor, k, c});
-  const onWall: Record<string, number> = {};
+  const onWall: Record<string, number> = {}, stands: typeof seats = [];
   for (const s of seats) {
-    const wall = walls[s.wall], row = wall.rows[s.row], pitch = row.n > 1 ? ((row.to ?? 1) - (row.from ?? 0)) * wall.width / row.n : Infinity, why = row.kind === 'board' ? 'board' : !cut ? 'far stand-in' : row.proud ? 'stated proud' : cutInto(parts, s.matrix, s.flip, row, pitch, wall.base), inWall = why === '';
+    const wall = walls[s.wall], row = wall.rows[s.row], pitch = rowPitch(row, wall.width), why = row.kind === 'board' ? 'board' : !cut ? 'far stand-in' : row.proud ? 'stated proud' : cutInto(parts, s.matrix, s.flip, row, pitch, wall.base), inWall = why === '';
+    if (setInOnly && !inWall && !['board', 'far stand-in', 'stated proud'].includes(why)) { skipped[why] = (skipped[why] ?? 0) + 1; continue; }
+    stands.push(s);
     if (!inWall) onWall[why] = (onWall[why] ?? 0) + 1;
     for (const p of openingParts(row, pitch, (wall.frame ?? 'white') as C, (row.fill ?? wall.pane ?? 'glass') as C, (row.fill ?? 'dark') as C)) {
       if (inWall) p.g.translate(0, 0, -SET_BACK_M);
@@ -85,7 +91,7 @@ export function addWallWindows<C extends string>(root: string, spec: SignatureMo
       parts.push({g: p.g, c: p.c});
     }
   }
-  return {placed: seats.length, onWall, skipped, at: seats.map(({wall, row, nth, centre}) => ({wall, row, nth, centre}))};
+  return {placed: stands.length, onWall, skipped, at: stands.map(({wall, row, nth, centre}) => ({wall, row, nth, centre}))};
 }
 
 const flipWinding = (g: T.BufferGeometry) => { const a = g.getAttribute('position').array as Float32Array; for (let i = 0; i < a.length; i += 9) for (let j = 0; j < 3; j++) { const t = a[i + 3 + j]; a[i + 3 + j] = a[i + 6 + j]; a[i + 6 + j] = t; } };

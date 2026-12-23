@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## The Athenaeum bookshop, and measured windows on 133 other blank landmarks (2026-12-23)
+
+844 plain walls were left in the count. The panorama nearest each one was flattened onto the wall's own plane, which gives window places to about
+0.2 m, and 726 of them could be read: 1,100 windows and doors went into 133 models through `<id>-wall-windows.json`, 145 walls are blank in the
+photo too (`blank-walls-confirmed.json`). The count fell from 2,544 to 2,287. A row can now give each window's measured centre (`at`) instead of an
+even spacing, and `setInOnly` leaves out a window its wall cannot be cut for: no new stickers. Cut models normally keep 16-bit corners, but 21 stay
+at 14 (`CUT_14BIT_IDS`): at 16 the rounding of their older windows changed and the sticker and openings checks read those as faults.
+
+The Athenaeum had one brick for five houses and invented arches. `athenaeum-builder.ts` draws each house from the same flattened photos: the 1904
+corner with its two gables and round corner, the Nieuwscentrum house, the spout gable of 1693, the low house beside it and the brown house on the
+east side. The walls round the yard are inferred.
+
 ## The Timorplein school from flattened photos (2026-12-23)
 
 Looking for blank walls turned up StudioK's yard side without a window, and the other fronts were guesses: one window repeated,

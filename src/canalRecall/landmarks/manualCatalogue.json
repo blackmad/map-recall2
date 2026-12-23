@@ -4013,7 +4013,18 @@
       "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amsterdam_Athenaeum_Boekhandel.jpg",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction; no imported meshes or photographic textures. Exact mapped parent retained with neighboring buildings excluded."
+      "modifications": "Original texture-free reconstruction laid out on metre grids of the city's 2025 street panoramas (CC BY 4.0), roof heights from 3DBAG; BAG footprint. No imported meshes."
+    },
+    "materialOverrides": {
+      "brick": "#6b5249",
+      "stone": "#b5a88f",
+      "white": "#ece7da",
+      "gold": "#dccb98",
+      "dark": "#24272a",
+      "slate": "#4b4f54",
+      "bronze": "#26302c",
+      "concrete": "#ebe5d6",
+      "red": "#b5322c"
     },
     "relatedLandmarkIds": [
       "osm_shop_3868737201"
