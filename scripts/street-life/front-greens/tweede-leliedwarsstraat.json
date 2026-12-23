@@ -1,0 +1,39 @@
+{"street": "Tweede Leliedwarsstraat", "read": "2026-12-22, by eye, from the city panoramas of 2025", "panos": [
+ {"id": "recording_2025-07-03_08-35-58_00224", "at": [4.8808349, 52.3753384], "items": [
+  [238,"pot-flowers"],
+  [262,"shrub-big",{"scale":0.8}],
+  [270,"shrub-tall",{"scale":1.3}],
+  [284,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00221", "at": [4.8807551, 52.3754694], "items": [
+  [26,"bench"],
+  [34,"shrub-wall",{"scale":0.5}],
+  [212,"pot-tree",{"scale":0.8}],
+  [277,"shrub-wall",{"scale":0.5}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00217", "at": [4.8806494, 52.375639], "items": [
+  [29,"pot-flowers",{"scale":0.9}],
+  [40,"bench"],
+  [57,"pot-flowers",{"scale":0.9}],
+  [70,"shrub-tall",{"scale":0.8}],
+  [239,"climber",{"scale":0.9}],
+  [262,"shrub-wall",{"scale":0.8}],
+  [280,"shrub-wall",{"scale":0.7}],
+  [292,"bench"]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00233", "at": [4.8810682, 52.3749493], "items": [
+  [38,"shrub-wall",{"scale":0.9}],
+  [56,"pot-flowers",{"scale":0.8}],
+  [96,"shrub-wall",{"scale":0.6}],
+  [108,"shrub-wall",{"scale":0.6}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00231", "at": [4.881013, 52.3750368], "items": [
+  [84,"shrub-wall",{"scale":0.3}],
+  [214,"climber-up",{"scale":1.1}],
+  [224,"climber-up"],
+  [270,"pot-tree",{"scale":1.6}]
+ ]},
+ {"id": "recording_2025-07-03_08-35-58_00226", "at": [4.8808871, 52.3752503], "items": [
+  [84,"shrub-wall",{"scale":0.7}]
+ ]}
+]}

@@ -3,6 +3,100 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Every street's own brick colour",
+      "text": "Brick roads, parking bays and pavements across the city have the colour they have on the street photos: grey, brown or red. The colour came from the aerial photo before, which left some streets half red and half grey and drew the parking bays on IJburg far too red.",
+      "where": [
+        4.91705,
+        52.38712
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-brick-colours-rietzanger-before.jpg",
+          "alt": "A car park, half of it red brick",
+          "caption": "Rietzangerweg, Noord — Before",
+          "guard": {
+            "target": [
+              0,
+              0.555,
+              0.7,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-brick-colours-rietzanger-after.jpg",
+          "alt": "The same car park in one grey-brown brick",
+          "caption": "Rietzangerweg, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Plants and benches on eight more streets",
+      "text": "The Tichelstraat, the Palestrinastraat, the Kwakersstraat, the Bloemstraat and four side streets in the Jordaan have the shrubs, climbers, pots and benches seen on the street photos, about 240 in all. Hedges and shrubs have fuller, finer leaves, and plants no longer stand in front of a house's door.",
+      "where": [
+        4.8807695,
+        52.379043
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-plants-tichelstraat-before.jpg",
+          "alt": "Tichelstraat before: bare walls on both sides",
+          "caption": "Tichelstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.55,
+              0.45,
+              0.44
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-tichelstraat-after.jpg",
+          "alt": "The same street with shrubs and climbers along the walls",
+          "caption": "Tichelstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-kwakersstraat-before.jpg",
+          "alt": "Kwakersstraat before: a bare row of houses",
+          "caption": "Kwakersstraat — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.35,
+              0.53,
+              0.37
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-kwakersstraat-after.jpg",
+          "alt": "The same houses with climbing roses and shrubs between the doors",
+          "caption": "Kwakersstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-schellingwouderdijk-before.jpg",
+          "alt": "Schellingwouderdijk before: hedges with a few large leaves on a flat green box",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              0.56,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-schellingwouderdijk-after.jpg",
+          "alt": "The same hedges covered in small leaves",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "No more blank walls in front of houses and shops",
       "text": "Sometimes, mostly on a phone, a plain beige wall stood in front of a whole block of real houses, with only the shop signs and benches sticking out. It was the simple version of the city meant for far away, loaded twice at the start: one copy was put away, the other was forgotten and stayed for the whole ride. Each part is now loaded once, everywhere in the city.",
       "where": [
