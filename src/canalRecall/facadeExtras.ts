@@ -423,7 +423,16 @@ const STREET_FURNITURE: readonly WallComponent[] = [
   // --- Street life ------------------------------------------------------------------
   // Parked bikes and racks were removed 2026-10-03: drawn per facade they stood out from the
   // wall as dark pickets on the pavement (user: "bunch of weird artifacts here too").
-  { id: 'bench', styles: ['canal', 'c19'], p: 0.1, build: (c, s) => { if (!c.groundLevel || c.shopfront) return; const x = c.f.len * 0.3; s.box(c.f, x - 0.8, x + 0.8, 0.1, 0.5, c.base, c.base + 0.45, WOOD); s.box(c.f, x - 0.8, x + 0.8, 0.05, 0.12, c.base + 0.45, c.base + 0.9, WOOD); } },
+  // Two boards on two legs, for no more triangles than the lump had (a wall's allowance is tight): a seat box down to the pavement read as a lump of wood (note d4525726 "what is this").
+  { id: 'bench', styles: ['canal', 'c19'], p: 0.1, build: (c, s) => {
+    if (!c.groundLevel || c.shopfront) return;
+    const x = c.f.len * 0.3, z = c.base;
+    s.begin();
+    s.box(c.f, x - 0.8, x + 0.8, 0.08, 0.5, z + 0.39, z + 0.45, WOOD);
+    s.strip(c.f, x - 0.8, x + 0.8, 0.1, z + 0.6, z + 0.85, WOOD);
+    for (const a of [x - 0.7, x + 0.6]) s.strip(c.f, a, a + 0.1, 0.42, z, z + 0.39, IRON);
+    s.commit();
+  } },
   { id: 'door-lantern', styles: ['canal', 'c19'], p: 0.3, build: (c, s) => {
     // A small black lantern on its bracket with a warm pane; a 20 cm yellow block read as a box (user 2026-10-03).
     const x = doorX(c); if (x == null) return; const z = c.base + 2.3; s.box(c.f, x + 0.6, x + 0.63, 0, 0.22, z + 0.26, z + 0.29, IRON);
