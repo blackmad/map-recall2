@@ -365104,6 +365104,409 @@
         "triangles": 245,
         "cap": 320
       }
+    },
+    "prinsengracht-355-357": {
+      "id": "prinsengracht-355-357",
+      "name": "Prinsengracht 355-357",
+      "modelUrl": "./models/prinsengracht-355-357.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012168601",
+        "NL.IMBAG.Pand.0363100012173596",
+        "NL.IMBAG.Pand.0363100012173595"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88338328,
+          52.37204475
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 17,
+        "widthMetres": 22
+      },
+      "surveyed": {
+        "anchor": [
+          4.88338328,
+          52.37204475
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012168601 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.7,
+      "galleryView": {
+        "yawDeg": -94,
+        "pitchDeg": 10
+      },
+      "bagYear": 1720,
+      "materialOverrides": {
+        "concrete": "#8e8b85",
+        "stone": "#e9e4d6",
+        "frame": "#ece8de",
+        "dark": "#25282a",
+        "slate": "#57483f",
+        "gold": "#2b2d2e",
+        "glass": "#4e5f68",
+        "brick": "#665753",
+        "ochre": "#5f5350",
+        "red": "#a3382c"
+      },
+      "attribution": {
+        "title": "Prinsengracht 355-357",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8834857,
+                52.3720596
+              ],
+              [
+                4.8834853,
+                52.3720552
+              ],
+              [
+                4.8832216,
+                52.3720641
+              ],
+              [
+                4.8832216,
+                52.3720626
+              ],
+              [
+                4.8832208,
+                52.3720494
+              ],
+              [
+                4.8832204,
+                52.3720419
+              ],
+              [
+                4.8832199,
+                52.3720328
+              ],
+              [
+                4.8832191,
+                52.3720191
+              ],
+              [
+                4.8834904,
+                52.37201
+              ],
+              [
+                4.8834929,
+                52.3720325
+              ],
+              [
+                4.8835284,
+                52.3720317
+              ],
+              [
+                4.8835297,
+                52.3720542
+              ],
+              [
+                4.883515,
+                52.3720545
+              ],
+              [
+                4.8835153,
+                52.372059
+              ],
+              [
+                4.8834857,
+                52.3720596
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8835051,
+                52.3720095
+              ],
+              [
+                4.8834904,
+                52.37201
+              ],
+              [
+                4.8832191,
+                52.3720191
+              ],
+              [
+                4.8832138,
+                52.3719704
+              ],
+              [
+                4.8834924,
+                52.371961
+              ],
+              [
+                4.8834997,
+                52.3719608
+              ],
+              [
+                4.8835051,
+                52.3720095
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8834924,
+                52.371961
+              ],
+              [
+                4.8832138,
+                52.3719704
+              ],
+              [
+                4.8832084,
+                52.3719216
+              ],
+              [
+                4.883487,
+                52.3719123
+              ],
+              [
+                4.8834924,
+                52.371961
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -12.817707061767578,
+          -9.53674295089968e-9,
+          -2.2260000705718994
+        ],
+        "max": [
+          10.055929183959961,
+          17.720245361328125,
+          14.794928550720215
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88338328,
+          52.37204475
+        ],
+        "altitudeMetres": -9.53674295089968e-9,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 22.87363624572754,
+        "heightMetres": 17.720245370864866,
+        "depthMetres": 17.020928621292114,
+        "depthCoverage": 0.7736785736950961
+      },
+      "triangles": 9288,
+      "bytes": 120944,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "5ce67b3b3929d269",
+        "buildVersion": 2,
+        "bytes": 46024,
+        "triangles": 2016
+      },
+      "lod2": {
+        "sourceHash": "5ce67b3b3929d269",
+        "buildVersion": 6,
+        "bytes": 10828,
+        "triangles": 320,
+        "cap": 320
+      }
+    },
+    "keizersgracht-463-465": {
+      "id": "keizersgracht-463-465",
+      "name": "Keizersgracht 463-465",
+      "modelUrl": "./models/keizersgracht-463-465.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012176400",
+        "NL.IMBAG.Pand.0363100012176401"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88696961,
+          52.36599896
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 14.8,
+        "widthMetres": 16.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.88696961,
+          52.36599896
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012176400 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.7,
+      "galleryView": {
+        "yawDeg": -137,
+        "pitchDeg": 10
+      },
+      "bagYear": 1730,
+      "materialOverrides": {
+        "concrete": "#8e8b85",
+        "stone": "#e9e4d6",
+        "frame": "#ece8de",
+        "dark": "#25282a",
+        "slate": "#57483f",
+        "gold": "#2b2d2e",
+        "glass": "#4e5f68",
+        "brick": "#7b5c4d",
+        "bronze": "#444448",
+        "red": "#a3202b"
+      },
+      "attribution": {
+        "title": "Keizersgracht 463-465",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8870994,
+                52.3660364
+              ],
+              [
+                4.8870553,
+                52.3660711
+              ],
+              [
+                4.8869025,
+                52.3659984
+              ],
+              [
+                4.8869192,
+                52.365989
+              ],
+              [
+                4.886931,
+                52.3659822
+              ],
+              [
+                4.8869385,
+                52.365978
+              ],
+              [
+                4.8869552,
+                52.3659685
+              ],
+              [
+                4.8869558,
+                52.3659681
+              ],
+              [
+                4.8870994,
+                52.3660364
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8871434,
+                52.3660016
+              ],
+              [
+                4.8870994,
+                52.3660364
+              ],
+              [
+                4.8869558,
+                52.3659681
+              ],
+              [
+                4.8869708,
+                52.3659596
+              ],
+              [
+                4.8869773,
+                52.3659559
+              ],
+              [
+                4.8869902,
+                52.3659486
+              ],
+              [
+                4.8870079,
+                52.3659385
+              ],
+              [
+                4.8870092,
+                52.3659378
+              ],
+              [
+                4.8871434,
+                52.3660016
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -4.98323392868042,
+          -2.317428560161261e-8,
+          -8.033641815185547
+        ],
+        "max": [
+          11.83899974822998,
+          18.700136184692383,
+          7.703985214233398
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88696961,
+          52.36599896
+        ],
+        "altitudeMetres": -2.317428560161261e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 16.8222336769104,
+        "heightMetres": 18.70013620786667,
+        "depthMetres": 15.737627029418945,
+        "depthCoverage": 0.9596114042328626
+      },
+      "triangles": 10007,
+      "bytes": 115084,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "2589a82535c2f8c3",
+        "buildVersion": 2,
+        "bytes": 49004,
+        "triangles": 2230
+      },
+      "lod2": {
+        "sourceHash": "2589a82535c2f8c3",
+        "buildVersion": 6,
+        "bytes": 10104,
+        "triangles": 276,
+        "cap": 320
+      }
     }
   }
 }
