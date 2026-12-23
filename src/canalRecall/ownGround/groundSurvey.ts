@@ -121,6 +121,8 @@ function eachSample(r: Raster, P: ArrayLike<number>, I: ArrayLike<number>, put: 
   }
 }
 
+/** A verge on a bridge hides the bridge's plain top as its pavement does (Jan van Galenstraat, 52.3724,4.8421: grass 0.15 m over it, nothing grey to see). */
+const VERGE: ReadonlySet<GroundLayer> = new Set<GroundLayer>(['lawn', 'shrub', 'garden']);
 export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster): DrawnRaster {
   const n = r.w * r.h, top = new Float32Array(n).fill(-Infinity), low = new Float32Array(n).fill(Infinity), layer = new Uint8Array(n).fill(255), z = new Float32Array(n).fill(NaN), under = new Uint8Array(n).fill(255);
   // The water cut per channel, as the shader discards it.
@@ -141,7 +143,7 @@ export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster)
       const gap = top[k] - h;
       if (gone?.[k] || gap <= TIE_M || gap > CUT_MAX_M || layer[k] === 255) return;
       const seen = GROUND_LAYERS[layer[k]], had = SURFACE_RANK[seen];
-      if (had === undefined || had >= rank || (l === 'gravel' && RAIL_ON_DECK.has(seen)) || (l === 'deckTop' && (RAIL_ON_DECK.has(seen) || (PAVED.has(seen) && gap <= STREET_OVER_TOP_M)))) return;
+      if (had === undefined || had >= rank || (l === 'gravel' && RAIL_ON_DECK.has(seen)) || (l === 'deckTop' && (RAIL_ON_DECK.has(seen) || ((PAVED.has(seen) || VERGE.has(seen)) && gap <= STREET_OVER_TOP_M)))) return;
       if (under[k] === 255 || rank > SURFACE_RANK[GROUND_LAYERS[under[k]]]!) under[k] = li;
     });
   }
