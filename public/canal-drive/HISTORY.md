@@ -22,6 +22,9 @@
   Zuiderzeeweg bridges that was the arch: 1 m of hump that is not there. It is now the highest level four samples agree on. Staged again for those 15 ways only.
 - **Three street floors without a deck are gone:** left from decks taken out again, 1.7 km from any measured one, they let the Prins Hendrikkade down 2.5 m at the
   end of a canal bridge (52.3711,4.9147). `stackDecks.test.ts` holds every floor to a deck, but for w27381000, kept on purpose.
+- **Gulden Kruispad (52.31158,4.95088):** the bank stood 8 m long in the right half of the cycle path under the Foppingadreef; the path has its own street floor now.
+- **`ground-survey` counts no crossing where a verge hides a bridge's plain top** (`groundSurvey.ts` `VERGE`), as it already did for paving: grass 0.1 to 0.3 m over it,
+  nothing grey to see (Jan van Galenstraat). A change in the count, not on the ground.
 - **Undersides (`bridgeKit.ts` `keepSoffit`, 2026-12-23):** ragged deck edges gave railings of up to 1,750 triangles, the 600 a bridge may use were gone, and the
   builder cut the underside first: 12 of 56 decks in four cells had sky under the road (25,536 of 84,192 sampled m2; now 109 of 86,103). A measured deck keeps
   its underside at every level of detail, two triangles a station.
