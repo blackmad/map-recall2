@@ -9116,8 +9116,22 @@
     "landmarkId": "w1163404107",
     "modelUrl": "./models/treehouse-ndsm.glb",
     "materialOverrides": {
-      "green": "#8fb4bc",
-      "blue": "#46566a"
+      "gold": "#cba23f",
+      "green": "#6fa584",
+      "blue": "#9dbcc3",
+      "pink": "#c98a74",
+      "ochre": "#d3c07a",
+      "copper": "#a9cbb4",
+      "red": "#d08a58",
+      "bronze": "#e0b45f",
+      "greyBrick": "#40506a",
+      "concrete": "#d3d9d7",
+      "stone": "#ddd4b4",
+      "frame": "#ecebe5",
+      "brick": "#4a5052",
+      "slate": "#a3aaa8",
+      "paintBlack": "#2d2b2f",
+      "glass": "#56707c"
     },
     "suppressOsmIds": [
       "w717022796",
