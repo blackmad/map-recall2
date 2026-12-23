@@ -361753,6 +361753,301 @@
         "triangles": 318,
         "cap": 320
       }
+    },
+    "keizersgracht-403-409": {
+      "id": "keizersgracht-403-409",
+      "name": "Keizersgracht 403-409",
+      "modelUrl": "./models/keizersgracht-403-409.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012172281",
+        "NL.IMBAG.Pand.0363100012172280",
+        "NL.IMBAG.Pand.0363100012172277",
+        "NL.IMBAG.Pand.0363100012169442"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88498112,
+          52.36738149
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 31.2,
+        "widthMetres": 29
+      },
+      "surveyed": {
+        "anchor": [
+          4.88498112,
+          52.36738149
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012172281 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 23.9,
+      "galleryView": {
+        "yawDeg": -77,
+        "pitchDeg": 10
+      },
+      "bagYear": 1730,
+      "materialOverrides": {
+        "concrete": "#8e8b85",
+        "stone": "#e9e4d6",
+        "frame": "#ece8de",
+        "dark": "#25282a",
+        "slate": "#57483f",
+        "gold": "#2b2d2e",
+        "glass": "#4e5f68",
+        "brick": "#665852",
+        "pink": "#e6e2d8",
+        "bronze": "#988f83"
+      },
+      "attribution": {
+        "title": "Keizersgracht 403-409",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8851221,
+                52.3673877
+              ],
+              [
+                4.8851542,
+                52.3673856
+              ],
+              [
+                4.8851469,
+                52.3673999
+              ],
+              [
+                4.8850533,
+                52.3674024
+              ],
+              [
+                4.8848339,
+                52.3674082
+              ],
+              [
+                4.884837,
+                52.367401
+              ],
+              [
+                4.8848438,
+                52.3673852
+              ],
+              [
+                4.8848515,
+                52.3673673
+              ],
+              [
+                4.8848582,
+                52.3673517
+              ],
+              [
+                4.8848696,
+                52.3673254
+              ],
+              [
+                4.8850344,
+                52.3673843
+              ],
+              [
+                4.8850473,
+                52.3673716
+              ],
+              [
+                4.8851024,
+                52.367389
+              ],
+              [
+                4.8851221,
+                52.3673877
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8851202,
+                52.3674647
+              ],
+              [
+                4.8850253,
+                52.3674674
+              ],
+              [
+                4.884969,
+                52.367469
+              ],
+              [
+                4.8848056,
+                52.3674737
+              ],
+              [
+                4.8848145,
+                52.3674531
+              ],
+              [
+                4.8848197,
+                52.3674412
+              ],
+              [
+                4.8848242,
+                52.3674307
+              ],
+              [
+                4.8848256,
+                52.3674275
+              ],
+              [
+                4.8848304,
+                52.3674164
+              ],
+              [
+                4.8848339,
+                52.3674082
+              ],
+              [
+                4.8850533,
+                52.3674024
+              ],
+              [
+                4.885054,
+                52.3674145
+              ],
+              [
+                4.8851171,
+                52.3674129
+              ],
+              [
+                4.8851202,
+                52.3674647
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8850253,
+                52.3674674
+              ],
+              [
+                4.8851202,
+                52.3674647
+              ],
+              [
+                4.8851894,
+                52.3674628
+              ],
+              [
+                4.8851949,
+                52.3675279
+              ],
+              [
+                4.8847855,
+                52.3675403
+              ],
+              [
+                4.8848056,
+                52.3674737
+              ],
+              [
+                4.884969,
+                52.367469
+              ],
+              [
+                4.8849718,
+                52.3675059
+              ],
+              [
+                4.8850282,
+                52.3675043
+              ],
+              [
+                4.8850253,
+                52.3674674
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8852106,
+                52.3675924
+              ],
+              [
+                4.8847853,
+                52.3676058
+              ],
+              [
+                4.8847855,
+                52.3675403
+              ],
+              [
+                4.8851949,
+                52.3675279
+              ],
+              [
+                4.885204,
+                52.3675276
+              ],
+              [
+                4.8852106,
+                52.3675924
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.131077766418457,
+          -1.1920929132713809e-8,
+          -25.048999786376953
+        ],
+        "max": [
+          15.874807357788086,
+          23.739999771118164,
+          6.3267035484313965
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88498112,
+          52.36738149
+        ],
+        "altitudeMetres": -1.1920929132713809e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 31.37570333480835,
+        "heightMetres": 23.739999783039092,
+        "depthMetres": 30.005885124206543,
+        "depthCoverage": 1.0346856939381566
+      },
+      "triangles": 9408,
+      "bytes": 133908,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b1648a5ea1c186ab",
+        "buildVersion": 2,
+        "bytes": 46496,
+        "triangles": 2178
+      },
+      "lod2": {
+        "sourceHash": "b1648a5ea1c186ab",
+        "buildVersion": 6,
+        "bytes": 10404,
+        "triangles": 319,
+        "cap": 320
+      }
     }
   }
 }

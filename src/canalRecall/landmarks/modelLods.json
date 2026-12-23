@@ -12942,5 +12942,18 @@
    "triangles": 318,
    "cap": 320
   }
+ },
+ "keizersgracht-403-409": {
+  "sourceHash": "b1648a5ea1c186ab",
+  "buildVersion": 2,
+  "bytes": 46496,
+  "triangles": 2178,
+  "lod2": {
+   "sourceHash": "b1648a5ea1c186ab",
+   "buildVersion": 6,
+   "bytes": 10404,
+   "triangles": 319,
+   "cap": 320
+  }
  }
 }
