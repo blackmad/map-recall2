@@ -8802,18 +8802,18 @@
       "dateSource": "asset-update"
     },
     "ndsm-warehouse-complex": {
-      "updatedAt": "2026-12-23T05:05:07.386Z",
-      "version": "bbe63da5ad21f36a",
+      "updatedAt": "2026-12-23T05:14:07.690Z",
+      "version": "65ee4af7f730da40",
       "dateSource": "asset-update"
     },
     "ndsm-warehouse-complex.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.424Z",
-      "version": "dbc21a1072b59666",
+      "updatedAt": "2026-12-23T05:06:13.938Z",
+      "version": "ea77daa93b54e230",
       "dateSource": "asset-update"
     },
     "ndsm-warehouse-complex.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.173Z",
-      "version": "6f77fb451d76514d",
+      "updatedAt": "2026-12-23T05:06:19.322Z",
+      "version": "83401130741c901f",
       "dateSource": "asset-update"
     },
     "nemo": {

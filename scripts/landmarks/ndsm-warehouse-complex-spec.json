@@ -36,8 +36,8 @@
     "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 roofs; all four sides, the yard office and the transformer house measured on straightened 2021-2025 municipal panoramas; graffiti invented; no pixels or meshes imported."
   },
   "materialOverrides": {
-    "greyBrick": "#75594d",
-    "brick": "#6a443c",
+    "greyBrick": "#6c5850",
+    "brick": "#5e4642",
     "pink": "#e6e4dc",
     "frame": "#a8a69a",
     "glass": "#535f67",

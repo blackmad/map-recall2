@@ -8509,8 +8509,8 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "greyBrick": "#75594d",
-      "brick": "#6a443c",
+      "greyBrick": "#6c5850",
+      "brick": "#5e4642",
       "pink": "#e6e4dc",
       "frame": "#a8a69a",
       "glass": "#535f67",

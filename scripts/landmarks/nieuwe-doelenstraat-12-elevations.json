@@ -89,16 +89,50 @@
       "photo": "recording_2025-07-03_03-29-47_03297 (straightened, 44 px/m)",
       "rows": [
         8,
-        4,
         5,
         5,
-        1
+        5,
+        2
       ],
       "columns": 5,
       "symmetric": true,
       "gables": 0,
       "openings": [
         "glass"
+      ],
+      "mixedRows": [
+        {
+          "row": 1,
+          "rowSizes": "mixed",
+          "evidence": "recording_2025-07-03_03-29-47_03297: the entrance fills the right bay, only the fanlight over its double door is glass",
+          "openings": [
+            {
+              "kind": "window",
+              "w": 1.2,
+              "h": 2.4
+            },
+            {
+              "kind": "window",
+              "w": 1.2,
+              "h": 2.4
+            },
+            {
+              "kind": "window",
+              "w": 1.2,
+              "h": 2.4
+            },
+            {
+              "kind": "window",
+              "w": 1.2,
+              "h": 2.4
+            },
+            {
+              "kind": "fanlight over the entrance",
+              "w": 1.6,
+              "h": 0.6
+            }
+          ]
+        }
       ]
     }
   ]

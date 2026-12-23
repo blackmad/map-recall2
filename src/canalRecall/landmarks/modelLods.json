@@ -2409,14 +2409,14 @@
   }
  },
  "ndsm-warehouse-complex": {
-  "sourceHash": "bbe63da5ad21f36a",
+  "sourceHash": "65ee4af7f730da40",
   "buildVersion": 3,
   "bytes": 160124,
   "triangles": 8786,
   "lod2": {
-   "sourceHash": "bbe63da5ad21f36a",
+   "sourceHash": "65ee4af7f730da40",
    "buildVersion": 6,
-   "bytes": 28624,
+   "bytes": 28620,
    "triangles": 1144,
    "cap": 1200
   },
