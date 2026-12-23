@@ -5629,9 +5629,9 @@
   "triangles": 8928,
   "far": true,
   "lod2": {
-   "sourceHash": "8c6176ccf630b90c",
+   "sourceHash": "daffa18523659df4",
    "buildVersion": 6,
-   "bytes": 34904,
+   "bytes": 34868,
    "triangles": 1500
   }
  },
@@ -6350,9 +6350,9 @@
   "bytes": 65432,
   "triangles": 2098,
   "lod2": {
-   "sourceHash": "d9cdc2527ca289aa",
+   "sourceHash": "0d9126b545fa2c22",
    "buildVersion": 6,
-   "bytes": 28452,
+   "bytes": 28504,
    "triangles": 323
   }
  },
