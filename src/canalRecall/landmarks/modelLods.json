@@ -1882,15 +1882,15 @@
   }
  },
  "walloon-church": {
-  "sourceHash": "4bb2fadd4ea6ab87",
+  "sourceHash": "d9a5f7bf71785412",
   "buildVersion": 2,
-  "bytes": 37216,
-  "triangles": 1544,
+  "bytes": 37428,
+  "triangles": 1560,
   "lod2": {
-   "sourceHash": "4bb2fadd4ea6ab87",
+   "sourceHash": "d9a5f7bf71785412",
    "buildVersion": 6,
-   "bytes": 8728,
-   "triangles": 229
+   "bytes": 9168,
+   "triangles": 253
   }
  },
  "schreierstoren": {

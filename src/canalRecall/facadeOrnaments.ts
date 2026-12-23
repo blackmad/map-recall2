@@ -99,11 +99,12 @@ function gridSpans(c: ExtraContext, s: number): Span[] {
   return out;
 }
 /** A pilaster's width, the least it narrows to, how far its capital stands out each side, and its distance to a window (m). */
-const PILASTER_M = 0.42, PILASTER_MIN_M = 0.2, PILASTER_CAP_M = 0.05, PILASTER_CLEAR_M = 0.03;
+const PILASTER_M = 0.42, PILASTER_MIN_M = 0.2, PILASTER_MIN_STATED_M = 0.14, PILASTER_CAP_M = 0.05, PILASTER_CLEAR_M = 0.03;
 /**
  * The pilaster at `x` along the wall: 0.42 m wide, narrowed to the brick the upper windows leave beside it. Its full
  * width reached their glass on 32 of 445 walls of four centre tiles and the whole pilaster was dropped, one end of the
- * front without its partner. Null under 0.2 m of brick.
+ * front without its partner. Null under 0.2 m of brick; one the monument register states stands down to 0.14 m, because a
+ * slim one is nearer the truth than none (six windows on a 6.4 m front leave 0.18 m beside the last).
  */
 export function pilasterFit(c: ExtraContext, x: number): { a0: number; a1: number; cap: number } | null {
   const a0 = Math.max(0, Math.min(c.f.len - PILASTER_M, x - PILASTER_M / 2)), a1 = a0 + PILASTER_M, mid = (a0 + a1) / 2;
@@ -113,7 +114,7 @@ export function pilasterFit(c: ExtraContext, x: number): { a0: number; a1: numbe
   }
   if (a0 - PILASTER_CAP_M >= lo && a1 + PILASTER_CAP_M <= hi) return { a0, a1, cap: PILASTER_CAP_M };
   const b0 = Math.max(a0, lo + PILASTER_CLEAR_M), b1 = Math.min(a1, hi - PILASTER_CLEAR_M);
-  return b1 - b0 >= PILASTER_MIN_M ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
+  return b1 - b0 >= (c.registerForce?.includes('corner-pilasters') ? PILASTER_MIN_STATED_M : PILASTER_MIN_M) ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
 }
 /** The frame width a widened row window keeps inside its share (m). */
 const ROW_FRAME_M = 0.07;
