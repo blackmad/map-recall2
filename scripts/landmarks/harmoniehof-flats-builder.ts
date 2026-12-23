@@ -43,8 +43,8 @@ export type Style = {
   /** a door bay (paired doors and a stair light above) every `doorEvery`-th column, counted from 1 */ doorEvery?: number;
   /** dark brick to this height (m) over the whole ground storey; absent: a 0.6 m plinth only */ groundBand?: number;
   /** the proud plinth band's height (m), capped under the run's ground-window sills; absent: 0.6 m, 8 cm proud */ plinthBand?: number;
-  /** every facet of the canted bays (isBayFacet) carries one window a storey, on the storey rows; absent: facets under
-   * `facetMin` stay blank */
+  /** the facets of the canted bays (isBayFacet) carry one window a storey, on the storey rows: `true` in place of whatever the
+   * style lays there, absent only on a facet the style leaves blank, `false` never */
   bayFacets?: boolean;
   towers: Tower[];
   /** 3DBAG wall pieces left without openings (end points in plan). Staal: one top light that pierces a lower roof, and a 3.1 m
@@ -102,7 +102,8 @@ export type Style = {
   seam?: number[][][];
   /** an opening may straddle the seam between two wall pieces of its run (3DBAG cuts these fronts into 1.5-5 m pieces; the
    * kit cuts the opening on each piece, the seam reads as a mullion) as long as pieces tall enough cover its whole width;
-   * absent: an opening stands on one piece, 0.12 m clear of its ends */
+   * `false`: an opening stands on one piece, 0.12 m clear of its ends, and a window that meets a seam is dropped. On by default since
+   * 2026-12-22: the dropped columns left some 300 blank strips on these blocks where the street photos show windows */
   straddle?: boolean;
   /** window and door columns of a run from its pand seams (`seams`: where the BAG outlines of the panden meet along the run,
    * interior only, metres from its start; `i` the run's index), in place of the centred `pitch` grid with a door every
@@ -360,7 +361,7 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
   // an opening stands on one 3DBAG wall piece 0.12 m clear of its ends, as on the north and south blocks
   const u: P2 = [(e.b[0] - e.a[0]) / e.len, (e.b[1] - e.a[1]) / e.len];
   const spans = (e.pieces ?? []).filter(pc => st.lowPieces || pc[2] >= 0.6 * top).map(([p, q, h]) => [...[p, q].map(v => (v[0] - e.a[0]) * u[0] + (v[1] - e.a[1]) * u[1]).sort((x, y) => x - y), h]);
-  const fits = (w: Win) => st.straddle ? covered(spans, w.s - w.w / 2, w.s + w.w / 2, w.y[1] + 0.25) : spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
+  const fits = (w: Win) => st.straddle !== false ? covered(spans, w.s - w.w / 2, w.s + w.w / 2, w.y[1] + 0.25) : spans.some(([p, q, h]) => w.s - w.w / 2 >= p + 0.12 && w.s + w.w / 2 <= q - 0.12 && w.y[1] <= h - 0.25);
   const lay = st.layout?.(e, seams, i) ?? null;
   const grid = lay ? lay.cols : tg ? towerColumns(e.len, towers.filter(t => t.kind !== 'box').map(t => t.s), tg) : columns(e.len, st.pitch, st.winW, st.facetMin), placedCols = st.nudge ? nudgeColumns(grid, st.winW, st.nudge, s => fits({s, w: st.winW, y: rows[rows.length - 1]})) : grid;
   const cols = placedCols.filter(c => (tg || towers.every(t => Math.abs(c - t.s) > (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + st.winW / 2)) && !blocked({s: c, w: st.winW, y: [-1, -1]}));
@@ -403,13 +404,14 @@ function front(st: Style, i: number, e: Run, top: number, towers: {s: number; ki
       wins.push({s, w: gg.w, y: rows[0], o: WIN({frame: gg.frame, cols: 1, bars: [0.7 * (rows[0][1] - rows[0][0])]})});
     }
   }
-  if (bayFacet) {
+  const facetWins = (): Win[] => {
     const {w, cols: lights} = facetWindow(e.len);
-    wins.length = 0;
-    for (const y of rows) wins.push({s: e.len / 2, w, y, o: WIN({frame: st.frame, ...(st.winEdge ? {edge: st.winEdge} : {}), cols: lights})});
-  }
+    return rows.map(y => ({s: e.len / 2, w, y, o: WIN({frame: st.frame, ...(st.winEdge ? {edge: st.winEdge} : {}), cols: lights})}));
+  };
+  if (bayFacet && st.bayFacets) wins.splice(0, wins.length, ...facetWins());
   if (st.runWins) wins.push(...st.runWins(e, top));
   for (let k = wins.length - 1; k >= 0; k--) if (!fits(wins[k]) || wins[k].y[1] > top - 0.25 || blocked(wins[k])) wins.splice(k, 1);
+  if (bayFacet && !wins.length) wins.push(...facetWins().filter(w => fits(w) && w.y[1] <= top - 0.25 && !blocked(w)));
   const kept = new Set(wins.map(w => Math.round(w.s * 100)));
   return {
     tag: `${st.tag}${i + 1}`, a: e.a, b: e.b, n: e.n, ownEdge: true,
@@ -505,7 +507,7 @@ export function build(b: BuildingTools, raw: Shell, st: Style) {
     });
     // a column within reach of a tower standing on a neighbouring run goes too (its cylinder or prism would bury it)
     const nearTower = (w: Win) => pts.some((t, k) => owners[k] && owners[k]!.i !== i && Math.hypot(e.a[0] + u[0] * w.s - t.p[0], e.a[1] + u[1] * w.s - t.p[1]) < (t.kind === 'round' ? 1.9 : t.kind === 'poly' ? 2.2 : 1.3) + w.w / 2);
-    return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w, st.frontClear)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : [], !!st.bayFacets && isBayFacet(runs, i));
+    return front(st.variant ? {...st, ...st.variant(e)} : st, i, e, top, on, w => (w.y[0] >= 0 && inFront(src, e, w, st.frontClear)) || nearHeld(w) || nearTower(w), st.layout ? runSeams(src.nativeRings, e) : [], st.bayFacets !== false && isBayFacet(runs, i));
   });
   buildHandBlock(b, {
     src, fronts, wall: st.brick, roof: st.roof, ...(st.roofFor ? {roofFor: st.roofFor} : {}), ...(st.shellWallFor ? {shellWallFor: st.shellWallFor} : {}), ledge: st.brick, setbackAbove: st.setbackAbove ?? 99, setbackColour: st.brick,
@@ -530,7 +532,7 @@ const WEST: Style = {
   // hw2 w01-326 (integrator photo review 2026-12-06): white casements with shallow top lights and broad white bars
   winEdge: 0.11, transom: 0.83, mullion: 0.09, doorNudge: 1.0,
   // the canted bays (Joh.M. Coenenstraat and court, recording_2025-07-30_09-59-09_00811): a window on each of the three facets
-  bayFacets: true, straddle: true,
+  bayFacets: true,
   rows: [[0.073, 0.168], [0.267, 0.369], [0.471, 0.571], [0.675, 0.773]], attic: [0.868, 0.912], towers: [],
 };
 const COENEN: Style = {
@@ -539,7 +541,7 @@ const COENEN: Style = {
   rows: [[0.08, 0.215], [0.293, 0.41], [0.53, 0.645], [0.77, 0.885]],
   // hc0 (integrator photo review 2026-12-06): three three-light windows a storey either side of the tower on a 3.4 m pitch, a
   // row of tall dark sashes on the ground storey, the white stone doorway at the tower foot, the tower in a darker red brick
-  towerGrid: {pitch: 3.4, w: 2.1, first: 3.2, cols: 3}, facetMin: 1.6, groundGrid: {pitch: 1.7, w: 1.0, frame: 'dark'}, towerDoor: {w: 1.1, nudge: 0.5}, towerBrick: 'red', straddle: true,
+  towerGrid: {pitch: 3.4, w: 2.1, first: 3.2, cols: 3}, facetMin: 1.6, groundGrid: {pitch: 1.7, w: 1.0, frame: 'dark'}, towerDoor: {w: 1.1, nudge: 0.5}, towerBrick: 'red',
   // hc0: pand 070818's Gerard Terborgstraat front (NE, 0.44 of 15.8 m); hc1: pand 149357's court front (SW, 0.30 of 15 m)
   towers: [{pand: 0, bearing: 56, frac: 0.44, kind: 'poly', len: 15.8}, {pand: 8, bearing: 234, frac: 0.3, kind: 'poly', len: 15},
     // and three more on the Joh.M. Coenenstraat (recording_2025-07-30_09-59-09): two on the long front, one by the corner

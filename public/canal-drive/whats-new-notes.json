@@ -2,16 +2,55 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "The Rooseveltlaan and the Diamantbuurt have their missing windows and doors",
+      "text": "Some fronts in the housing blocks of the 1920s were blank brick, with a step and no door. On the Rooseveltlaan the entrances, front doors and windows are back, and in the Diamantbuurt the bay windows have glass. About 30 blocks changed. Blankenstraat 15 and the houses beside the Nassaukerk and the Muiderkerk also have their windows, read from street photos.",
+      "where": [
+        4.89947,
+        52.343715
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rooseveltlaan-entrance-before.jpg",
+          "alt": "A blank brick wall beside a stair entrance, with no door or windows",
+          "caption": "Rooseveltlaan — Before",
+          "guard": {
+            "target": [
+              0.17,
+              0.05,
+              0.45,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rooseveltlaan-entrance-after.jpg",
+          "alt": "The same front with a door, a wide ground window, windows above and an open stair",
+          "caption": "Rooseveltlaan — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "The bay windows of the Harmoniehof have glass",
       "text": "The bay windows of four blocks round the Harmoniehof were plain brick columns. Each now has its windows on every storey and every side, with the front doors between them, and three stair towers on the Joh. M. Coenenstraat are back. The flats beside the Plein Theater, Stadsloket Noord and the Hudsonstraat side of the Mercatorplein shops got their windows too.",
-      "where": [4.880484, 52.351805],
+      "where": [
+        4.880484,
+        52.351805
+      ],
       "images": [
         {
           "src": "whats-new/2026-12-22-harmoniehof-bays-before.jpg",
           "alt": "A brick front with a wide blank strip where the bay window stands",
           "caption": "Joh. M. Coenenstraat — Before",
-          "guard": {"target": [0.35, 0.02, 0.25, 0.88]}
+          "guard": {
+            "target": [
+              0.35,
+              0.02,
+              0.25,
+              0.88
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-harmoniehof-bays-after.jpg",

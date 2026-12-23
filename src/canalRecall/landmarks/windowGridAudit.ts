@@ -378,7 +378,7 @@ export function attachGlassPanes(soup: MaterialSoup, options: Partial<WindowGrid
       const side = dot > 0 ? 0 : 1;
       if (!bySide[side] || reveal < bySide[side]!.reveal) bySide[side] = {run: r, reveal, ua: ruc};
     }
-    const best = bySide[0] && bySide[1] ? (Math.abs(bySide[0].reveal) <= Math.abs(bySide[1].reveal) ? bySide[0] : bySide[1]) : bySide[0] ?? bySide[1];
+    const best = bySide[0] && bySide[1] ? nearerSide(bySide[0], bySide[1], Math.abs(bySide[0].run.plane.d + bySide[1].run.plane.d) < 0.06) : bySide[0] ?? bySide[1];
     if (!best) continue;
     const rtx = -best.run.plane.nz, rtz = best.run.plane.nx;
     let ru0 = Infinity, ru1 = -Infinity, sx = 0, sz = 0;
@@ -458,6 +458,18 @@ export function measureWindowGrid(soup: MaterialSoup, options: Partial<WindowGri
   return {glassPanes, attached, runs: out, panes: panesN, driftFrac, offGrid, drift: wmean(r => r.drift, withDrift), stackDrift: wmean(r => r.stackDrift, withDrift), driftPanes: dN,
     stickerFrac, revealMedian: median(out.flatMap(r => r.panes.map(p => p.reveal))), score: windowGridScore(offGrid, stickerFrac)};
 }
+
+/**
+ * Which of a wall's two facings a pane belongs to: the nearer plane. A wall with both facings in one plane gives the same distance with
+ * opposite signs, and 16-bit rounding (a few mm) then decided whether a set-in window read as one standing 0.16 m proud. On such a
+ * tie (`onePlane`: no thickness between the two facings, so not a thin wall with a front and a back) the recessed reading wins; glass stuck on a wall stands a few centimetres proud, never `DEEP_TIE`, so it cannot hide here.
+ */
+export function nearerSide<T extends {reveal: number}>(a: T, b: T, onePlane: boolean): T {
+  const gap = Math.abs(a.reveal) - Math.abs(b.reveal);
+  if (onePlane && Math.abs(gap) < 0.02 && a.reveal * b.reveal < 0 && Math.min(Math.abs(a.reveal), Math.abs(b.reveal)) >= DEEP_TIE) return a.reveal < 0 ? a : b;
+  return gap <= 0 ? a : b;
+}
+const DEEP_TIE = 0.1;
 
 /** Combined score: half the share of sticker panes, half the share of panes off their column grid (saturating at 50 %:
  *  one column break on a ten-bay wall already flags a fifth of its panes and reads as wrong). */

@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Rooseveltlaan, the Diamantbuurt and 30 other blocks have their missing windows and doors (2026-12-23)
+
+- **Cause 1, wall pieces left plain:** `wallInfo()` (`hand-block-kit.ts`) rebuilt only walls whose every corner stood at one of the two ends. 3DBAG puts
+  extra points along the top edge where roof pieces meet, so such a wall stayed plain shell, without its windows and front door. Points along a level top
+  no longer count. 14 blocks changed; every builder of the kit was run to find them.
+- The Rooseveltlaan's open stair was cut in two by a pier at the seam of two houses: its openings now run on (`across`).
+- **Cause 2, the Harmoniehof's faults in sister blocks:** the bay facets and the windows on seams (below) are now on by default in
+  `harmoniehof-flats-builder.ts`: the Diamantbuurt, Van Epen's, Vorkink's and Peters' blocks.
+- **From photos:** 14 more blocks laid out by crop got `<id>-wall-windows.json`, and so did Blankenstraat 15, the houses at the Nassaukerk and Muiderkerk,
+  the Olympic Stadium's band over the entrance, the Van Gogh Museum's strip and Kinkerstraat 65-87. 9 walls were written down as really blank.
+- **Check repaired:** the sticker audit read some set-in windows as standing 0.16 m proud where a wall has both facings in one plane, by rounding
+  (`nearerSide()`, `windowGridAudit.ts`, tested). The limits only fell.
+- **Budgets:** diamantbuurt-amsteldijk 41,000 triangles, olympisch-stadion 515 KB. `diamantbuurt-granaatstraat` keeps the capped far copy.
+- **Not done:** Het Sieraad's bay, the ground glass of Rinus Michelslaan 1 and the Noorderparkbad: photographed windows there fail the openings check.
+
 ## The bay windows of the Harmoniehof have glass (2026-12-22)
 
 - **Cause:** the builders gave no window to a wall piece under 1.9 m, so every facet of a canted bay stayed brick, and dropped any window that met the

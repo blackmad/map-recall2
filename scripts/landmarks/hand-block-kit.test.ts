@@ -1463,3 +1463,11 @@ test('declareRetailBay registers a bay a bespoke builder cut itself; a bespoke f
   assert.deepEqual(footprintRings(fp), [A, B]);
   assert.equal(pandOfBay(fp, {a: [2.2, 0], b: [3.8, 0], n: [0, 1]}).pandId, 'b');
 });
+
+test('wallInfo: extra vertices along a level top leave the wall a rectangle; a sloped top does not', () => {
+  const wall = (ring: number[][]) => ({type: 'WallSurface', rings: [ring]}) as never;
+  const flat = wall([[0, 9.2, 0], [0, -0.07, 0], [6.87, -0.06, 0], [6.87, 0.18, 0], [6.87, 9.2, 0], [5.15, 9.2, 0], [3.44, 9.2, 0], [1.72, 9.2, 0]]);
+  const slope = wall([[0, 9.2, 0], [0, 0, 0], [6.87, 0, 0], [6.87, 7, 0], [3.44, 8.1, 0]]);
+  assert.equal(wallInfo({surfaces: [flat], nativeRing: []}, flat, 0)!.rect, true);
+  assert.equal(wallInfo({surfaces: [slope], nativeRing: []}, slope, 0)!.rect, false);
+});

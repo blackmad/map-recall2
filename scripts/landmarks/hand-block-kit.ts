@@ -313,7 +313,9 @@ export function wallInfo(src: Src, s: Surface, i: number): WallInfo | null {
   const f: Frame = {origin: [tangent[0] * t0 + n[0] * off, tangent[1] * t0 + n[1] * off], tangent, n};
   let area = 0;
   for (let k = 0; k < r.length; k++) { const c = (k + 1) % r.length; area += ts[k] * r[c][1] - ts[c] * r[k][1]; }
-  const rect = r.every((_, k) => Math.abs(ts[k] - t0) < 0.05 || Math.abs(ts[k] - t1) < 0.05)
+  // extra vertices along a level top (where 3DBAG's roof pieces meet) leave a rectangle a rectangle: until 2026-12-22 such a wall stayed
+  // plain shell, without its windows and door (diamantbuurt-israelskade i42)
+  const rect = r.every((p, k) => Math.abs(ts[k] - t0) < 0.05 || Math.abs(ts[k] - t1) < 0.05 || yt - p[1] < 0.02)
     && Math.abs(area / 2) > 0.985 * len * (yt - yb) && r.every(p => Math.abs(p[0] * n[0] + p[2] * n[1] - off) < 0.08);
   // a stepped or sloped top over a flat foot spanning the whole wall: the rectangle up to the lowest top vertex is rebuilt,
   // the rest of the ring above it is drawn as shell (the Valkenburgerstraat fix, generalised)
