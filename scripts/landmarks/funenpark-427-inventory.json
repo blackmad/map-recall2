@@ -1,0 +1,321 @@
+{
+ "schemaVersion": 1,
+ "id": "funenpark-427",
+ "pand": "0363100012184743",
+ "brief": "scripts/landmarks/funenpark-427-brief.md",
+ "signature": [
+  "shutters",
+  "teeth",
+  "entrances",
+  "bridge",
+  "shopfronts"
+ ],
+ "walls": [
+  {
+   "tag": "w01-179",
+   "bearing": 179,
+   "lengthM": 239.59,
+   "centre": [
+    4.93011,
+    52.36758
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250130_0915_Track08_Sphere_00247",
+   "capturedAt": "2025-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "shutters",
+     "kind": "other",
+     "where": "sliding louvred shutters in pale frames between groups of windows, four to seven floors",
+     "approxSizeM": [
+      1.45,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track08_Sphere_00247",
+     "how": "storeys(); their places are typical, they slide"
+    },
+    {
+     "id": "windows",
+     "kind": "window-shape",
+     "where": "storey-high windows in groups of two to four with a low rail",
+     "approxSizeM": [
+      4.3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track08_Sphere_00247",
+     "how": "storeys()"
+    },
+    {
+     "id": "bands",
+     "kind": "other",
+     "where": "dark steel band under every floor",
+     "approxSizeM": [
+      239,
+      0.26
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track08_Sphere_00247",
+     "how": "storeys()"
+    },
+    {
+     "id": "shopfronts",
+     "kind": "other",
+     "where": "brown wooden shopfronts with a door and a wide window between brick piers",
+     "approxSizeM": [
+      4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01557",
+     "how": "shopfront()"
+    },
+    {
+     "id": "entrances",
+     "kind": "other",
+     "where": "glazed entrances of two storeys, a red, green, yellow or blue wall inside",
+     "approxSizeM": [
+      5.2,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track08_Sphere_00247",
+     "how": "lobby()"
+    },
+    {
+     "id": "ways",
+     "kind": "other",
+     "where": "two passages to the park",
+     "approxSizeM": [
+      5,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track08_Sphere_00247",
+     "how": "south(), PASS"
+    },
+    {
+     "id": "bridge",
+     "kind": "other",
+     "where": "glazed bridge of three storeys over the wide way into the park",
+     "approxSizeM": [
+      11.6,
+      10.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track08_Sphere_00247",
+     "how": "south()"
+    },
+    {
+     "id": "garage",
+     "kind": "other",
+     "where": "two dark garage doors",
+     "approxSizeM": [
+      4.5,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track08_Sphere_00247",
+     "how": "south()"
+    },
+    {
+     "id": "warmteservice",
+     "kind": "lettering",
+     "where": "WARMTESERVICE in white on blue over four windows",
+     "approxSizeM": [
+      2.4,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01557",
+     "how": "storeSign(), a stock sans, without the shield"
+    },
+    {
+     "id": "nail-spot",
+     "kind": "lettering",
+     "where": "THE NAIL SPOT on the window",
+     "approxSizeM": [
+      2.2,
+      0.35
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_08-46-57_01557",
+     "how": "storeSign(), a stock sans"
+    },
+    {
+     "id": "films",
+     "kind": "lettering",
+     "where": "window films of Leefstijl, Microphone Media, a hairdresser and a payment firm",
+     "approxSizeM": [
+      2.5,
+      1.5
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_08-46-57_01557",
+     "skip": {
+      "reason": "temporary",
+      "note": "stickers of small offices, known from one day only"
+     }
+    },
+    {
+     "id": "flags",
+     "kind": "other",
+     "where": "flags at a few windows",
+     "approxSizeM": [
+      1,
+      0.7
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-06-19_08-46-57_01557",
+     "skip": {
+      "reason": "temporary",
+      "note": "changes"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w02-111",
+   "bearing": 111,
+   "lengthM": 131.12,
+   "centre": [
+    4.93219,
+    52.36815
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250130_0915_Track26_Sphere_00025",
+   "capturedAt": "2025-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "teeth",
+     "kind": "other",
+     "where": "toothed glass screen: storey-high panes that each run back from their south edge",
+     "approxSizeM": [
+      2.05,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00025",
+     "how": "teeth()"
+    },
+    {
+     "id": "brick-foot",
+     "kind": "other",
+     "where": "brick foot with wooden windows and slatted wooden doors",
+     "approxSizeM": [
+      131,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00025",
+     "how": "feet()"
+    },
+    {
+     "id": "green-hall",
+     "kind": "other",
+     "where": "flat glass three storeys high with green behind it over a green entrance",
+     "approxSizeM": [
+      10.5,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00025",
+     "how": "railway()"
+    },
+    {
+     "id": "notch",
+     "kind": "other",
+     "where": "the teeth stop for three storeys near the corner, flat glass behind",
+     "approxSizeM": [
+      6.2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00025",
+     "how": "railway()"
+    },
+    {
+     "id": "colours",
+     "kind": "other",
+     "where": "orange, blue, green and pink walls inside the entrances",
+     "approxSizeM": [
+      6,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00025",
+     "how": "feet()"
+    },
+    {
+     "id": "behind-glass",
+     "kind": "other",
+     "where": "wooden walls, doors and plants of the galleries behind the glass",
+     "approxSizeM": [
+      4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00025",
+     "how": "teeth(), as upright wooden strips on the two lowest storeys"
+    }
+   ]
+  },
+  {
+   "tag": "w03-94",
+   "bearing": 94,
+   "lengthM": 173.37,
+   "centre": [
+    4.93266,
+    52.36948
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250130_0915_Track26_Sphere_00062",
+   "capturedAt": "2025-01-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "high-teeth",
+     "kind": "other",
+     "where": "the same screen, eight storeys, then six higher ones",
+     "approxSizeM": [
+      2.05,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00062",
+     "how": "teeth()"
+    },
+    {
+     "id": "profiled",
+     "kind": "other",
+     "where": "grey profiled glass wall of 9 m under the teeth beside the viaduct",
+     "approxSizeM": [
+      34,
+      9.3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00062",
+     "how": "feet()"
+    },
+    {
+     "id": "graffiti",
+     "kind": "other",
+     "where": "graffiti on that wall",
+     "approxSizeM": [
+      20,
+      3
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250130_0915_Track26_Sphere_00062",
+     "skip": {
+      "reason": "temporary",
+      "note": "not part of the building"
+     }
+    }
+   ]
+  }
+ ]
+}
