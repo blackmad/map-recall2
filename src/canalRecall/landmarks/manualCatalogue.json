@@ -254959,16 +254959,17 @@
     },
     "bagYear": 1930,
     "materialOverrides": {
-      "brick": "#6c4436",
+      "brick": "#806252",
+      "red": "#94604a",
+      "greyBrick": "#5e443b",
       "ochre": "#c8bfae",
       "stone": "#a7a59d",
-      "frame": "#e8e8e2",
+      "frame": "#f0f0ea",
       "concrete": "#e4e2da",
-      "slate": "#45413f",
-      "glass": "#3b4448",
+      "slate": "#4d4a48",
+      "glass": "#4b565c",
       "bronze": "#6e2e26",
-      "dark": "#1e1d1c",
-      "greyBrick": "#4f3a33"
+      "dark": "#2a2928"
     },
     "attribution": {
       "title": "Surinamestraat housing (J.R. Roodenburgh, 1927 per the ordekaart; BAG 1930 and 1956): Surinameplein 2, Surinamestraat 2-40 (even), Baarsjesweg 310-314 (5 BAG panden)",
