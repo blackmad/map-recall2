@@ -1595,8 +1595,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
 
 ## Loading the first street (P1, 2026-12-22) — HISTORY "The first street, sooner"
 - **Time it on a real desktop and phone.** All numbers so far come from a 4-core cloud machine. Lab: `scripts/perf/load-lab/README.md`.
-- **Early loading on desktop is off** (`earlyLoad.ts`): it made the ride start 2 to 7 s later on a cloud machine. Time `?earlyLoad=1` against `0` on a real desktop
-  (`scripts/perf/load-lab` with `--gpu`), then turn it on or leave it.
+- **Early loading on desktop is off** (`earlyLoad.ts`): with the patch round the rider (HISTORY "The street under the rider first") it is not needed for the ground,
+  which is there before the ride starts either way, and the ride starts 1 to 2 s later with it on the cloud machine. Time `?earlyLoad=1` against `0` on a real desktop
+  (`scripts/perf/load-lab` with `--gpu`) before turning it on. Desktop runs need `--qs tier=high`: without a graphics card the page picks the phone's ground and one worker.
 - **Ready-painted facade pictures:** `?lookAtlas=extract` (with `signFlush=0`) makes a phone's houses drawable about 7 s sooner in the cloud, for 3 MB more download. Needs
   a rule that rebuilds the file whenever the painter changes, and flush signs in the file.
 - **A phone builds a shop's room and its house in separate jobs**, and the far shells of the neighbouring map squares only at about 30 s; the compiled city covers for them.
