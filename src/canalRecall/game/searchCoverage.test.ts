@@ -61,3 +61,16 @@ test('the Condomerie is found as David typed it, once, at its address', () => {
     assert.ok(!rest.some(place => place.name === 'Condomerie'), `${query}: listed once`);
   }
 });
+
+test('a shop is found by its other names and by its trade (David 2026-12-23)', () => {
+  const top = (query: string, n = 8) => searchPlaces(index, query, n).map(place => `${place.name}, ${place.address ?? ''}`);
+  for (const query of ['the plug', 'plug', 'de plug']) assert.ok(top(query).includes('De Plug, Ruysdaelkade 105'), `${query}: ${top(query)}`);
+  for (const query of ['the string', 'string guitar']) assert.equal(top(query)[0], 'The String, Van der Helstplein 11', query);
+  for (const query of ['Muziekhandel Sacksioni', 'sacksioni', 'guitar shop sacksioni']) assert.equal(top(query)[0], 'Sacksioni Guitarshop, Ruysdaelstraat 7', query);
+  for (const query of ['guitar', 'gitaar', 'guitar shop', 'muziekwinkel']) {
+    const found = top(query, 60);
+    for (const shop of ['De Plug', 'The String', 'Sacksioni Guitarshop']) assert.ok(found.some(row => row.startsWith(shop)), `${query}: ${shop}`);
+  }
+  const missed = shops.flatMap(shop => (shop.aliases ?? []).filter(alias => !searchPlaces(index, alias, 5000, null, false).some(hit => metersApart(hit, shop) < 150)).map(alias => `${shop.name}: ${alias}`));
+  assert.deepEqual(missed.slice(0, 20), [], `${missed.length} other names do not find their shop`);
+});

@@ -2250,8 +2250,8 @@
     ctx.fillStyle = "#1f1c17";
     ctx.font = '700 19px "Barlow Condensed", system-ui, sans-serif';
     ctx.fillText(input2.name, textX, y + 40, room3);
-    const held = !input2.held ? "" : input2.total ? t("stamps.heldOf", { count: input2.held, total: input2.total }) : t(input2.held === 1 ? "stamps.held.one" : "stamps.held.other", { count: input2.held });
-    const foot = [held, input2.more ? t("stamps.more", { count: input2.more }) : ""].filter(Boolean).join("  \xB7  ");
+    const held2 = !input2.held ? "" : input2.total ? t("stamps.heldOf", { count: input2.held, total: input2.total }) : t(input2.held === 1 ? "stamps.held.one" : "stamps.held.other", { count: input2.held });
+    const foot = [held2, input2.more ? t("stamps.more", { count: input2.more }) : ""].filter(Boolean).join("  \xB7  ");
     if (foot) {
       ctx.fillStyle = "#6d655a";
       ctx.font = "600 12px system-ui, sans-serif";
@@ -8277,6 +8277,119 @@
   var A_LIST_GROUP = /* @__PURE__ */ new Map();
   for (const entry of A_LIST) for (const name of [entry.name, ...entry.aliases ?? []]) A_LIST_GROUP.set(normaliseAnswer(name), entry.name);
 
+  // src/canalRecall/game/tradeTerms.ts
+  var TRADES = [
+    [/musical instrument|piano/, "music muziek muziekwinkel muziekhandel muziekinstrumenten instruments"],
+    [/musical instrument/, "guitar guitars gitaar gitaren drums"],
+    [/violin/, "viool vioolbouwer"],
+    [/music shop|record shop/, "records vinyl lp platen platenzaak platenwinkel cd music muziek"],
+    [/bicycle|bike/, "bike bikes bicycle cycle fiets fietsen fietsenwinkel fietsenmaker rijwielhandel"],
+    [/bicycle rental/, "rent hire fietsverhuur"],
+    [/bookshop/, "books bookstore boek boeken boekhandel boekwinkel"],
+    [/clothing|boutique|clothes/, "clothes fashion mode kleding kledingwinkel boutique"],
+    [/children’s clothing|baby goods/, "kids baby kinderkleding babywinkel"],
+    [/shoe shop/, "shoes sneakers schoenen schoenenwinkel"],
+    [/shoemaker|shoe repair/, "cobbler shoe repair schoenmaker"],
+    [/bakery|patisserie/, "baker bread pastry cake bakker bakkerij brood banket taart"],
+    [/butcher/, "meat slager slagerij vlees"],
+    [/fishmonger/, "fish herring vis viswinkel vishandel haring"],
+    [/cheese/, "kaas kaaswinkel"],
+    [/greengrocer/, "vegetables fruit groente groenteboer groentewinkel"],
+    [/supermarket|grocery/, "supermarkt groceries boodschappen"],
+    [/convenience store/, "night shop avondwinkel nachtwinkel minimarket buurtsuper"],
+    [/off-licence|wine shop|winery/, "liquor wine drinks slijterij wijn wijnhandel wijnwinkel"],
+    [/deli/, "delicatessen delicatessenwinkel traiteur"],
+    [/caterer/, "catering traiteur"],
+    [/chocolate/, "chocolade chocolaterie bonbons"],
+    [/sweet shop|nut and sweet|nuts shop/, "candy sweets nuts snoep snoepwinkel noten"],
+    [/ice-cream/, "ice cream icecream gelato ijs ijssalon ijswinkel"],
+    [/tea shop/, "thee theewinkel"],
+    [/waffle|pancake/, "waffles pancakes wafels pannenkoeken"],
+    [/café|coffee bar|coffee shop|internet cafe/, "cafe coffee espresso koffie koffiebar koffiezaak"],
+    [/coffeeshop|marihuana|hemp|growshop|headshop|drug paraphernalia/, "weed cannabis marijuana wiet coffeeshop"],
+    [/smartshop/, "truffles smartshop"],
+    [/pub|\bbar\b|brown café|nightclub/, "bar pub cafe kroeg beer bier drinks borrel"],
+    [/nightclub/, "club disco nachtclub"],
+    [/cocktail/, "cocktails"],
+    [/restaurant|place to eat|food court/, "restaurant food dinner lunch eten eethuis"],
+    [/fast-food|snack bar|takeaway|chip shop/, "fastfood snackbar snack fries chips friet patat frituur cafetaria afhaal"],
+    [/kebab/, "kebab doner shoarma"],
+    [/pizz/, "pizza pizzeria"],
+    [/toko/, "asian indonesian surinamese"],
+    [/hotel|hostel|guest house/, "hotel sleep overnachten bed breakfast accommodation"],
+    [/hairdress/, "hair haircut barber kapper kapsalon barbershop"],
+    [/beauty salon/, "nails beauty nagels nagelstudio schoonheidssalon"],
+    [/massage/, "spa massagesalon"],
+    [/tattoo/, "piercing tatoeage"],
+    [/chemist|pharmacy/, "drugstore drogist drogisterij apotheek medicine medicijnen"],
+    [/cosmetics|perfumery/, "makeup perfume parfum parfumerie"],
+    [/optician|sunglasses/, "glasses eyewear bril brillen opticien"],
+    [/hearing-aid/, "audicien hoortoestel hearing"],
+    [/jeweller|watch shop|gold buyer/, "jewelry jewellery jewels rings sieraden juwelier horloge horloges goud diamonds"],
+    [/florist/, "flowers flower plants bloemen bloemist bloemenwinkel planten"],
+    [/garden centre/, "plants tuincentrum planten"],
+    [/gift shop|tourist shop/, "gifts souvenir souvenirs cadeau cadeauwinkel"],
+    [/homeware|furniture|furnishing|bed shop|kitchen shop|lighting|carpet|flooring|curtain|bathroom/, "interior home interieur woonwinkel meubels"],
+    [/bed shop/, "mattress matras bedden slapen"],
+    [/kitchen shop/, "keuken keukens"],
+    [/lighting/, "lamps lamp lampen verlichting"],
+    [/carpet|flooring/, "rugs floor tapijt vloer vloeren"],
+    [/curtain|window blind/, "gordijnen curtains"],
+    [/bathroom/, "badkamer sanitair"],
+    [/hardware|DIY|paint shop|tool hire/, "tools paint diy gereedschap ijzerwaren ijzerhandel doe het zelf bouwmarkt verf verfwinkel"],
+    [/key cutter|locksmith/, "keys sleutels slotenmaker sleutelmaker"],
+    [/second-hand|charity|antiques/, "vintage thrift secondhand second hand tweedehands kringloop kringloopwinkel antiek"],
+    [/gallery|arts centre|atelier/, "art gallery kunst galerie"],
+    [/frame shop/, "framing lijst lijsten lijstenmaker"],
+    [/museum/, "museum art"],
+    [/toy shop|games shop|model shop/, "toys games speelgoed spellen speelgoedwinkel"],
+    [/pet shop|pet grooming/, "pets dog cat dierenwinkel huisdier trimsalon hond kat"],
+    [/\bvet\b/, "veterinary animal dierenarts"],
+    [/phone shop/, "mobile telecom telefoon telefoonwinkel"],
+    [/computer|electronics|appliance|hifi|electrical/, "electronics computers laptop audio elektronica witgoed"],
+    [/photo|camera/, "camera photography foto fotograaf fotowinkel"],
+    [/copy shop|printer ink/, "printing print copy drukkerij kopieerwinkel"],
+    [/stationery|craft shop/, "paper pens papier kantoorartikelen kantoorboekhandel hobby art supplies"],
+    [/fabric|sewing|wool/, "fabrics sewing knitting yarn stoffen stof naaimachine wol garen fournituren"],
+    [/tailor/, "alterations kleermaker kledingreparatie"],
+    [/laundry|dry clean/, "laundrette launderette dry cleaning wasserette stomerij wassalon"],
+    [/tobacconist|newsagent|kiosk|e-cigarette/, "tobacco cigarettes cigars vape magazines tabak sigaren sigarenwinkel tijdschriften"],
+    [/sports|outdoor|ski shop|scuba/, "sport sports sportwinkel outdoor"],
+    [/gym|sports centre/, "fitness sportschool"],
+    [/yoga/, "yoga pilates"],
+    [/bag shop|leather|accessories/, "bags bag tassen tassenwinkel leer handbags"],
+    [/dentist|dentures/, "dental tandarts tandartspraktijk"],
+    [/doctors|clinic|health (centre|practice)/, "doctor gp huisarts dokter kliniek"],
+    [/physiotherap/, "physio fysio fysiotherapie fysiotherapeut"],
+    [/psychotherap|counselling/, "psychologist psycholoog therapy therapie"],
+    [/midwife/, "verloskundige"],
+    [/childcare/, "daycare nursery kinderopvang kinderdagverblijf creche"],
+    [/estate agent/, "real estate makelaar makelaardij"],
+    [/travel agency/, "travel reisbureau reizen"],
+    [/money|currency exchange|\bbank\b/, "bank exchange wisselkantoor geld"],
+    [/garage|car (dealer|parts)|tyre/, "car cars auto autogarage garage banden autodealer"],
+    [/moped|scooter|motorcycle/, "scooter scooters moped motor motorbike brommer"],
+    [/filling station/, "petrol gas benzine tankstation"],
+    [/erotic|strip club/, "sex seksshop sexshop erotiek erotica"],
+    [/variety|department store|general shop/, "warenhuis department huishoudelijk"],
+    [/party shop/, "costumes feest feestwinkel"],
+    [/post office/, "post postkantoor"],
+    [/funeral/, "uitvaart begrafenis"],
+    [/upholsterer/, "stoffeerder upholstery"],
+    [/health food|supplements|vegan/, "organic biologisch natuurwinkel reformwinkel"]
+  ];
+  var held = /* @__PURE__ */ new Map();
+  function tradeTerms(kind, extra = "", name = "") {
+    if (kind.includes("musical instrument") && /viool|violin|strijk|cello|piano|vleugel/i.test(name)) kind = /piano|vleugel/i.test(name) ? "a piano shop" : "a violin shop, music";
+    let words2 = held.get(kind);
+    if (words2 === void 0) {
+      const own = kind.replace(/^an? /, "");
+      words2 = !own ? "" : [own, .../\bshop\b|\bstore\b/.test(own) ? ["shop store winkel"] : [], ...TRADES.filter(([says]) => says.test(own)).map(([, terms]) => terms)].join(" ");
+      held.set(kind, words2);
+    }
+    return extra ? `${words2} ${extra}` : words2;
+  }
+
   // src/canalRecall/game/placeSearch.ts
   function normalizeName(text) {
     const plain = /[^\x00-\x7f]/.test(text) ? text.normalize("NFD").replace(/[̀-ͯ]/g, "") : text;
@@ -8298,13 +8411,13 @@
     }
     return mask;
   }
-  function samePlace(held, next) {
-    const landmark = held.kind === "landmark" || next.kind === "landmark";
-    if (metersApart(held, next) >= (landmark ? LANDMARK_SPOT_M : SAME_SPOT_M)) return false;
+  function samePlace(held2, next) {
+    const landmark = held2.kind === "landmark" || next.kind === "landmark";
+    if (metersApart(held2, next) >= (landmark ? LANDMARK_SPOT_M : SAME_SPOT_M)) return false;
     const line = (kind) => kind === "street" || kind === "water" || kind === "area";
-    if (line(held.kind) || line(next.kind)) return held.kind === next.kind;
-    if (landmark || held.kind === "building") return held.kind !== next.kind || !held.address || !next.address || held.address === next.address;
-    return held.kind === next.kind;
+    if (line(held2.kind) || line(next.kind)) return held2.kind === next.kind;
+    if (landmark || held2.kind === "building") return held2.kind !== next.kind || !held2.address || !next.address || held2.address === next.address;
+    return held2.kind === next.kind;
   }
   function buildPlaceIndex(places) {
     const byName = /* @__PURE__ */ new Map();
@@ -8323,6 +8436,8 @@
       const n = normalizeName(text);
       return n ? idsOf(n) : [];
     }))];
+    const trades = /* @__PURE__ */ new Map();
+    const tradeIds = (trade) => trade ? trades.get(trade) ?? trades.set(trade, aliasIds([trade])).get(trade) : [];
     const out = [];
     for (const place of places) {
       if (!place.name || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue;
@@ -8330,26 +8445,27 @@
       if (!norm2) continue;
       const others = [...place.aliases ?? [], ...place.address ? [place.address] : []];
       const same = byName.get(norm2);
-      const held = same?.find((other) => samePlace(other, place));
-      if (held) {
-        if (place.aliases) held.aliasNorms.push(...place.aliases.map(normalizeName));
-        if (others.length) held.aliasWords = [.../* @__PURE__ */ new Set([...held.aliasWords, ...aliasIds(others)])];
-        held.address ??= place.address;
-        if (held.facing === void 0 && place.facing !== void 0) {
-          held.facing = place.facing;
-          held.lat = place.lat;
-          held.lng = place.lng;
+      const held2 = same?.find((other) => samePlace(other, place));
+      if (held2) {
+        if (place.aliases) held2.aliasNorms.push(...place.aliases.map(normalizeName));
+        if (others.length) held2.aliasWords = [.../* @__PURE__ */ new Set([...held2.aliasWords, ...aliasIds(others)])];
+        held2.address ??= place.address;
+        if (place.trade && !held2.tradeWords.length) held2.tradeWords = tradeIds(place.trade);
+        if (held2.facing === void 0 && place.facing !== void 0) {
+          held2.facing = place.facing;
+          held2.lat = place.lat;
+          held2.lng = place.lng;
         }
         continue;
       }
-      const entry = { ...place, norm: norm2, squash: norm2.replaceAll(" ", ""), aliasNorms: (place.aliases ?? []).map(normalizeName), words: idsOf(norm2), aliasWords: others.length ? aliasIds(others) : [] };
+      const entry = { ...place, norm: norm2, squash: norm2.replaceAll(" ", ""), aliasNorms: (place.aliases ?? []).map(normalizeName), words: idsOf(norm2), aliasWords: others.length ? aliasIds(others) : [], tradeWords: tradeIds(place.trade) };
       if (same) same.push(entry);
       else byName.set(norm2, [entry]);
       out.push(entry);
     }
     const users = vocab.map(() => []);
     out.forEach((place, i) => {
-      for (const word of /* @__PURE__ */ new Set([...place.words, ...place.aliasWords])) users[word].push(i);
+      for (const word of /* @__PURE__ */ new Set([...place.words, ...place.aliasWords, ...place.tradeWords])) users[word].push(i);
     });
     return { places: out, vocab, masks: Int32Array.from(vocab, letterMask), users };
   }
@@ -8376,6 +8492,9 @@
   }
   var NONE = 255;
   var TYPO = 20;
+  var TRADE = 10;
+  var ARTICLES = /* @__PURE__ */ new Set(["the", "de", "het", "een", "a", "t"]);
+  var OTHER_ARTICLE = 4;
   function wordScores(index2, token, typos) {
     const { vocab, masks } = index2;
     const scores = new Uint8Array(vocab.length).fill(NONE);
@@ -8417,6 +8536,10 @@
         if (best > 3) {
           for (const w of place.aliasWords) if (scores[w] !== 3 && scores[w] + 2 < best) best = scores[w] + 2;
         }
+        if (best > TRADE) {
+          for (const w of place.tradeWords) if (scores[w] !== 3 && scores[w] !== NONE) best = Math.min(best, scores[w] + TRADE - 2);
+        }
+        if (best > OTHER_ARTICLE && tokens2.length > 1 && ARTICLES.has(tokens2[t2])) best = OTHER_ARTICLE;
         score = best === NONE ? Infinity : score + best;
       }
       if (score === Infinity) continue;
@@ -8464,7 +8587,7 @@
       else rest.push(hit);
       if (first.length === limit) break;
     }
-    return [...first, ...rest].slice(0, limit).map(({ place: { norm: _n, squash: _s, aliasNorms: _o, words: _w, aliasWords: _a, ...shown } }) => shown);
+    return [...first, ...rest].slice(0, limit).map(({ place: { norm: _n, squash: _s, aliasNorms: _o, words: _w, aliasWords: _a, tradeWords: _t, trade: _r, ...shown } }) => shown);
   }
   function ringCentroid(ring) {
     if (!ring.length) return null;
@@ -8557,7 +8680,7 @@
     for (const row of input2.businesses ?? []) {
       const [osmId, name, lng, lat, , description, address] = row;
       if (!name) continue;
-      push({ id: `poi:${osmId}`, name, lat, lng, kind: "business", detail: description, ...address ? { address } : {} });
+      push({ id: `poi:${osmId}`, name, lat, lng, kind: "business", detail: description, trade: tradeTerms(description, "", name), ...address ? { address } : {} });
     }
     for (const point of input2.art ?? []) {
       if (!point.name || !Number.isFinite(point.lat) || !Number.isFinite(point.lng)) continue;
@@ -11445,7 +11568,7 @@
   }
 
   // src/canalRecall/retailStaleness.ts
-  var TRADE = /* @__PURE__ */ new Set(["steak", "steakhouse", "house", "food", "foods", "kitchen", "pizza", "pizzeria", "sushi", "grill", "shop", "store", "coffee", "wine", "deli", "bakery", "bakkerij", "bakker", "kapper", "kapsalon", "hair", "salon", "studio", "beauty", "nails", "fashion", "market", "markt", "supermarkt", "supermarket", "snack", "snackbar", "lunch", "lounge", "kebab", "shoarma", "burger", "burgers", "noodle", "noodles", "thai", "turkish", "italian", "indian", "china", "chinese", "japanese", "restaurant", "eethuis", "cafe", "bar", "amsterdam", "west", "oost", "noord", "zuid", "centrum", "firma", "store", "boutique", "mode", "optiek", "fietsen", "bikes", "dental", "tandarts", "apotheek", "drogist", "slagerij", "groente", "fruit", "bloemen", "flowers", "tattoo", "barber", "barbershop", "nail", "spa", "yoga", "gym", "fitness", "smoke", "tabak", "phone", "repair", "telecom", "travel", "reizen", "makelaar", "makelaardij", "company", "group", "design", "art", "gallery", "galerie", "van", "den", "der", "la", "le", "el", "il"]);
+  var TRADE2 = /* @__PURE__ */ new Set(["steak", "steakhouse", "house", "food", "foods", "kitchen", "pizza", "pizzeria", "sushi", "grill", "shop", "store", "coffee", "wine", "deli", "bakery", "bakkerij", "bakker", "kapper", "kapsalon", "hair", "salon", "studio", "beauty", "nails", "fashion", "market", "markt", "supermarkt", "supermarket", "snack", "snackbar", "lunch", "lounge", "kebab", "shoarma", "burger", "burgers", "noodle", "noodles", "thai", "turkish", "italian", "indian", "china", "chinese", "japanese", "restaurant", "eethuis", "cafe", "bar", "amsterdam", "west", "oost", "noord", "zuid", "centrum", "firma", "store", "boutique", "mode", "optiek", "fietsen", "bikes", "dental", "tandarts", "apotheek", "drogist", "slagerij", "groente", "fruit", "bloemen", "flowers", "tattoo", "barber", "barbershop", "nail", "spa", "yoga", "gym", "fitness", "smoke", "tabak", "phone", "repair", "telecom", "travel", "reizen", "makelaar", "makelaardij", "company", "group", "design", "art", "gallery", "galerie", "van", "den", "der", "la", "le", "el", "il"]);
   var tokens = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’`´]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
   function editWithin(a, b, k) {
     if (Math.abs(a.length - b.length) > k) return false;
@@ -11459,10 +11582,10 @@
   }
   function looseSameName(a, b) {
     if (sameName(a, b)) return true;
-    const x = tokens(a).filter((t2) => t2.length >= 4 && !TRADE.has(t2)), y = new Set(tokens(b).filter((t2) => t2.length >= 4 && !TRADE.has(t2)));
+    const x = tokens(a).filter((t2) => t2.length >= 4 && !TRADE2.has(t2)), y = new Set(tokens(b).filter((t2) => t2.length >= 4 && !TRADE2.has(t2)));
     if (x.some((t2) => y.has(t2) || [...y].some((u) => t2.length >= 4 && u.length >= 4 && t2[0] === u[0] && editWithin(t2, u, 1)) || [...y].some((u) => (u.startsWith(t2) || t2.startsWith(u)) && Math.min(t2.length, u.length) >= 5))) return true;
     const short = (p, q) => {
-      const w = tokens(p).filter((t2) => !TRADE.has(t2));
+      const w = tokens(p).filter((t2) => !TRADE2.has(t2));
       return w.length === 1 && w[0].length >= 3 && tokens(q).includes(w[0]);
     };
     if (short(a, b) || short(b, a)) return true;
@@ -11512,16 +11635,17 @@
     return out;
   }
   function shopPlaces(file) {
-    return file.rows.map(([key, name, detail, address, lng, lat, facing, aliases]) => ({
+    return file.rows.map(([key, name, detail, address, lng, lat, facing, aliases, trade]) => ({
       id: `shop:${key}`,
       name,
       lat,
       lng,
       kind: "business",
       detail,
+      trade: tradeTerms(detail, trade, name),
       ...address ? { address } : {},
       ...facing >= 0 ? { facing } : {},
-      ...aliases ? { aliases } : {}
+      ...aliases?.length ? { aliases } : {}
     }));
   }
   function currentBusinesses(rows, extract) {
@@ -11695,8 +11819,8 @@
   }
   var streetOf = /* @__PURE__ */ new Map();
   function streetName(g, place) {
-    const held = streetOf.get(place.id);
-    if (held !== void 0) return held;
+    const held2 = streetOf.get(place.id);
+    if (held2 !== void 0) return held2;
     const l = g.osmLoader, segments = l?._roadSnapSegments;
     if (!l || !segments?.length || !Number.isFinite(l._lastCenterLat) || !Number.isFinite(l._lastCenterLng)) return "";
     const lat0 = l._lastCenterLat, lng0 = l._lastCenterLng;
@@ -11983,18 +12107,18 @@
   var labelGrams = /* @__PURE__ */ new Map();
   var fullLengths = /* @__PURE__ */ new WeakMap();
   function labelSpoils(label, index2) {
-    let held = labelGrams.get(label);
-    if (!held) {
+    let held2 = labelGrams.get(label);
+    if (!held2) {
       const words2 = normaliseSpoilerName(label).split(" ").filter(Boolean), grams = [];
       for (let size = 1; size <= Math.min(SPOILER_MAX_WORDS, words2.length); size++)
         for (let start = 0; start + size <= words2.length; start++) grams.push(words2.slice(start, start + size).join(" "));
-      labelGrams.set(label, held = { words: words2, grams });
+      labelGrams.set(label, held2 = { words: words2, grams });
     }
-    for (const gram of held.grams) if (index2.names.has(gram)) return true;
+    for (const gram of held2.grams) if (index2.names.has(gram)) return true;
     if (index2.full && index2.full.size) {
       let lengths = fullLengths.get(index2.full);
       if (!lengths) fullLengths.set(index2.full, lengths = [...new Set([...index2.full].map((n) => n.length))].filter((n) => n >= SPOILER_MIN_LENGTH).sort((a, b) => a - b));
-      for (const word of held.words) {
+      for (const word of held2.words) {
         for (const n of lengths) {
           if (n >= word.length) break;
           if (index2.full.has(word.slice(0, n))) return true;
@@ -15079,8 +15203,8 @@
           }
         });
         const self2 = this;
-        const held = (self2._freeRidePlaqueHold ||= new PlaqueNameHold(HOLD_METRES * PIXELS_PER_METER)).update(named, player.x, player.y);
-        visibleRouteName = held ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), held) : "";
+        const held2 = (self2._freeRidePlaqueHold ||= new PlaqueNameHold(HOLD_METRES * PIXELS_PER_METER)).update(named, player.x, player.y);
+        visibleRouteName = held2 ? displayBridgeName(bridgeDisplayNamesOf(this.bridges), held2) : "";
       } else {
         const plaque = routePlaqueName({
           roadName: roadName || "",
@@ -16028,9 +16152,9 @@
             }
           } });
           if (stampCard) {
-            let held = { earned: 0, total: 0 };
+            let held2 = { earned: 0, total: 0 };
             try {
-              held = stampCount(localStorage);
+              held2 = stampCount(localStorage);
             } catch {
             }
             blocks2.push({ height: ARRIVAL_STAMP_HEIGHT + 12, rule: true, draw: (top) => {
@@ -16042,8 +16166,8 @@
                 width: innerW,
                 fontMono: window.CanalRecallUi.hudSurface.fontMono,
                 more: passportFresh.length - 1,
-                held: held.earned,
-                total: held.total
+                held: held2.earned,
+                total: held2.total
               });
             } });
           }

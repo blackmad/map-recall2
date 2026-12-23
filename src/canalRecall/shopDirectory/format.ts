@@ -9,8 +9,8 @@ export const SHOP_INDEX_PATH = 'shops/index.json';
 export const shopTilePath = (x: number, y: number): string => `shops/${SHOP_TILE_Z}/${x}/${y}.json`;
 
 /** Key (pand digits, `-<unit>` when the building holds several), name, kind phrase ("a café"), address, lng, lat (on the
- *  front's wall), compass bearing out of the front to the street (-1 when unknown), other names worth searching. */
-export type ShopIndexRow = [string, string, string, string, number, number, number, string[]?];
+ *  front's wall), compass bearing out of the front to the street (-1 when unknown), other names worth searching, its kitchen or finer trade ('sushi japanese'). */
+export type ShopIndexRow = [string, string, string, string, number, number, number, string[]?, string?];
 export interface ShopIndexFile { version: 1; source: string; /** Fingerprint of the drawn fronts this was built from. */ fronts: string; rows: ShopIndexRow[] }
 
 export interface ShopEntry {

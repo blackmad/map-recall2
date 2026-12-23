@@ -10,6 +10,8 @@
 // Artworks (feedback 82fa59f3, the Erotica sculpture on the Jan Tooropstraat)
 // are places like landmarks and match on their title and artist too.
 
+import { tradeTerms } from './tradeTerms';
+
 export type PlaceKind = 'area' | 'landmark' | 'street' | 'water' | 'art' | 'business' | 'building';
 
 export interface SearchPlace {
@@ -22,13 +24,15 @@ export interface SearchPlace {
   detail: string;
   /** Other names that find it, ranked below its own name: an artwork's title and artist. */
   aliases?: string[];
+  /** Words for its trade (tradeTerms.ts): "guitar" lists the guitar shops, after every place so named. */
+  trade?: string;
   /** Where it is, as written ("Warmoesstraat 141"): shown and searchable outside a quiz ride only, and the street a jump stands on. */
   address?: string;
   /** Compass bearing (degrees) out of its front, when known: the side a jump stands on (jumpStand.ts). */
   facing?: number;
 }
 
-interface Indexed extends SearchPlace { norm: string; squash: string; aliasNorms: string[]; words: number[]; aliasWords: number[] }
+interface Indexed extends SearchPlace { norm: string; squash: string; aliasNorms: string[]; words: number[]; aliasWords: number[]; tradeWords: readonly number[] }
 export interface PlaceIndex {
   places: Indexed[];
   /** Every distinct word of a name or an alias, once; places point into it. */
@@ -93,6 +97,9 @@ export function buildPlaceIndex(places: readonly SearchPlace[]): PlaceIndex {
     return id;
   });
   const aliasIds = (texts: readonly string[]): number[] => [...new Set(texts.flatMap(text => { const n = normalizeName(text); return n ? idsOf(n) : []; }))];
+  // A few hundred distinct trades serve all the shops.
+  const trades = new Map<string, number[]>();
+  const tradeIds = (trade: string | undefined): number[] => (trade ? trades.get(trade) ?? trades.set(trade, aliasIds([trade])).get(trade)! : []);
   const out: Indexed[] = [];
   for (const place of places) {
     if (!place.name || !Number.isFinite(place.lat) || !Number.isFinite(place.lng)) continue;
@@ -105,16 +112,17 @@ export function buildPlaceIndex(places: readonly SearchPlace[]): PlaceIndex {
       if (place.aliases) held.aliasNorms.push(...place.aliases.map(normalizeName));
       if (others.length) held.aliasWords = [...new Set([...held.aliasWords, ...aliasIds(others)])];
       held.address ??= place.address;
+      if (place.trade && !held.tradeWords.length) held.tradeWords = tradeIds(place.trade);
       // The shop's row knows its own front; a landmark's pin is the middle of the building.
       if (held.facing === undefined && place.facing !== undefined) { held.facing = place.facing; held.lat = place.lat; held.lng = place.lng; }
       continue;
     }
-    const entry: Indexed = { ...place, norm, squash: norm.replaceAll(' ', ''), aliasNorms: (place.aliases ?? []).map(normalizeName), words: idsOf(norm), aliasWords: others.length ? aliasIds(others) : [] };
+    const entry: Indexed = { ...place, norm, squash: norm.replaceAll(' ', ''), aliasNorms: (place.aliases ?? []).map(normalizeName), words: idsOf(norm), aliasWords: others.length ? aliasIds(others) : [], tradeWords: tradeIds(place.trade) };
     if (same) same.push(entry); else byName.set(norm, [entry]);
     out.push(entry);
   }
   const users: number[][] = vocab.map(() => []);
-  out.forEach((place, i) => { for (const word of new Set([...place.words, ...place.aliasWords])) users[word].push(i); });
+  out.forEach((place, i) => { for (const word of new Set([...place.words, ...place.aliasWords, ...place.tradeWords])) users[word].push(i); });
   return { places: out, vocab, masks: Int32Array.from(vocab, letterMask), users };
 }
 
@@ -148,6 +156,10 @@ export function prefixTypos(token: string, word: string, max: number): number {
 const NONE = 255;
 /** Score a typo adds to a word: any spelling-true match, on the name or an alias, stays above any corrected one. */
 const TYPO = 20;
+/** Score of a word that is only the place's trade: after every name and address, before any corrected spelling. */
+const TRADE = 10;
+/** "the plug" is De Plug's name in English: an article a name lacks costs little beside a word that fits. */
+const ARTICLES = new Set(['the', 'de', 'het', 'een', 'a', 't']), OTHER_ARTICLE = 4;
 
 /** Per vocabulary word, how well `token` matches it: 2 its beginning, 3 inside a compound, TYPO+ with typos, NONE not at all. */
 function wordScores(index: PlaceIndex, token: string, typos: boolean): Uint8Array {
@@ -191,6 +203,8 @@ function scoreByWord(index: PlaceIndex, norm: string, tokens: readonly string[],
       if (best === 2 && place.norm.startsWith(tokens[t])) best = 1;
       // An artwork's title or artist, a shop's address: "de vries" finds Erotica.
       if (best > 3) for (const w of place.aliasWords) if (scores[w] !== 3 && scores[w] + 2 < best) best = scores[w] + 2;
+      if (best > TRADE) for (const w of place.tradeWords) if (scores[w] !== 3 && scores[w] !== NONE) best = Math.min(best, scores[w] + TRADE - 2);
+      if (best > OTHER_ARTICLE && tokens.length > 1 && ARTICLES.has(tokens[t])) best = OTHER_ARTICLE;
       score = best === NONE ? Infinity : score + best;
     }
     if (score === Infinity) continue;
@@ -252,7 +266,7 @@ export function searchPlaces(index: PlaceIndex, query: string, limit = 8, near?:
     if (hit.score <= 0 || count < BRANCHES_FIRST) first.push(hit); else rest.push(hit);
     if (first.length === limit) break;
   }
-  return [...first, ...rest].slice(0, limit).map(({ place: { norm: _n, squash: _s, aliasNorms: _o, words: _w, aliasWords: _a, ...shown } }) => shown);
+  return [...first, ...rest].slice(0, limit).map(({ place: { norm: _n, squash: _s, aliasNorms: _o, words: _w, aliasWords: _a, tradeWords: _t, trade: _r, ...shown } }) => shown);
 }
 
 /** Centre of a polygon given as rings of [lat, lng] (outer ring first): area-weighted, mean of points if degenerate. */
@@ -387,7 +401,7 @@ export function placesFromSources(input: {
   for (const row of input.businesses ?? []) {
     const [osmId, name, lng, lat, , description, address] = row;
     if (!name) continue;
-    push({ id: `poi:${osmId}`, name, lat, lng, kind: 'business', detail: description, ...(address ? { address } : {}) });
+    push({ id: `poi:${osmId}`, name, lat, lng, kind: 'business', detail: description, trade: tradeTerms(description, '', name), ...(address ? { address } : {}) });
   }
   for (const point of input.art ?? []) {
     if (!point.name || !Number.isFinite(point.lat) || !Number.isFinite(point.lng)) continue;

@@ -4,6 +4,7 @@
 // Pure: placeJump.ts fetches, the build script and the coverage test (searchCoverage.test.ts) share it.
 import { retiredLabel, sureTierOf } from '../retailStaleness';
 import type { ShopIndexFile } from '../shopDirectory/format';
+import { tradeTerms } from './tradeTerms';
 import { metersApart, normalizeName, type ClickPoiRowLike, type SearchPlace } from './placeSearch';
 
 /** l a landmark, b another modelled building (a row, a block, a house), p a park, s a square. */
@@ -45,9 +46,9 @@ export function cataloguePlaces(file: SearchPlacesFile, listed: ReadonlySet<stri
 
 /** Every business the game letters on a front, standing on its own piece of street wall. */
 export function shopPlaces(file: Pick<ShopIndexFile, 'rows'>): SearchPlace[] {
-  return file.rows.map(([key, name, detail, address, lng, lat, facing, aliases]) => ({
-    id: `shop:${key}`, name, lat, lng, kind: 'business', detail,
-    ...(address ? { address } : {}), ...(facing >= 0 ? { facing } : {}), ...(aliases ? { aliases } : {}),
+  return file.rows.map(([key, name, detail, address, lng, lat, facing, aliases, trade]) => ({
+    id: `shop:${key}`, name, lat, lng, kind: 'business', detail, trade: tradeTerms(detail, trade, name),
+    ...(address ? { address } : {}), ...(facing >= 0 ? { facing } : {}), ...(aliases?.length ? { aliases } : {}),
   }));
 }
 

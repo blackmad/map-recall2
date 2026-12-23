@@ -22,9 +22,10 @@ import { routingWaySegments, type RoutingWay } from '../../src/canalRecall/routi
 import { classifyPoi } from '../../src/canalRecall/poiCatalog.ts';
 import { placeKindLabel } from '../../src/canalRecall/placeKind.ts';
 import {
-  LISTINGS_FILE, TEMPLATE_CHAIN_NAMES, cleanWebsite, commonHomepage, listingForWord, nameOfWord, osmKind, templateKind, usefulLine, websiteFrom, wikipediaUrl, wordIsOf,
+  categoryKind, LISTINGS_FILE, TEMPLATE_CHAIN_NAMES, cleanWebsite, commonHomepage, listingForWord, nameOfWord, osmKind, templateKind, usefulLine, websiteFrom, wikipediaUrl, wordIsOf,
   type Listing, type ListingsFile,
 } from '../../src/canalRecall/shopDirectory/listings.ts';
+import { addressFromOthers, isSameBusiness, nameKey, otherNames } from '../../src/canalRecall/shopDirectory/knownNames.ts';
 import { pandDigits, shopTileOf, shopTilePath, SHOP_INDEX_PATH, type ShopEntry, type ShopIndexFile, type ShopIndexRow, type ShopTileFile } from '../../src/canalRecall/shopDirectory/format.ts';
 
 const root = 'public/data/extracts/amsterdam';
@@ -96,11 +97,13 @@ const spell = (address: string | undefined): string => {
   const street = streetSpelling.get(a.street) ?? (address ?? '').replace(/\s*\d.*$/, '').trim();
   return `${street === street.toUpperCase() ? nameOfWord(street) : street} ${a.nr}${a.letter}`;
 };
-function addressOf(f: Front, listing: Listing | undefined): string {
+function addressOf(f: Front, listing: Listing | undefined, others: () => string): string {
   if (listing?.source !== 'gone' && listing?.address && parseGroundAddress(listing.address)) return spell(listing.address);
   const units = unitsOf.get(f.pand) ?? [], doors = new Map(units.map(u => [`${bag.streets[u[0]]} ${u[1]}${u[2] ?? ''}`, u]));
   if (doors.size === 1) return [...doors.keys()][0];
   // Several doors: a unit's own piece of wall picks the nearest; a front with only a point does not say which.
+  const said = others();
+  if (said) return spell(said);
   if (!f.wall) return '';
   const [x, y] = local(...f.at);
   return [...doors].map(([a, u]) => ({ a, m: Math.hypot(local(u[6], u[7])[0] - x, local(u[6], u[7])[1] - y) })).sort((a, b) => a.m - b.m)[0]?.a ?? '';
@@ -170,15 +173,29 @@ const branchSites = new Map<string, string[]>();
 for (const m of matched) if (m.chain && m.listing?.website) (branchSites.get(m.chain) ?? branchSites.set(m.chain, []).get(m.chain)!).push(m.listing.website);
 const homepage = new Map([...branchSites].map(([k, w]) => [k, commonHomepage(w)]));
 
+// The names the fronts themselves go by, with their place: a neighbour's own name is never another shop's alias.
+const nameOf = (m: (typeof matched)[number]) => m.chain ? chainName(m.chain) : m.listing?.name.trim() || nameOfWord(m.front.word);
+const named = matched.map(m => ({ m, key: nameKey(nameOf(m)), at: local(...m.front.at) })), namedCells = new Map<string, typeof named>();
+for (const n of named) { const k = n.at.map(v => Math.floor(v / CELL)).join(); (namedCells.get(k) ?? namedCells.set(k, []).get(k)!).push(n); }
+function takenNear(self: (typeof matched)[number]): Set<string> {
+  const [x, y] = local(...self.front.at).map(v => Math.floor(v / CELL)), own = nameKey(nameOf(self)), out = new Set<string>();
+  for (let i = x - 1; i <= x + 1; i++) for (let j = y - 1; j <= y + 1; j++) for (const n of namedCells.get(`${i},${j}`) ?? []) if (n.m !== self && n.key !== own) out.add(n.key);
+  return out;
+}
+
 const tiles = new Map<string, ShopTileFile>(), rows: Array<{ row: ShopIndexRow; id: string; m: number }> = [];
-const count = { fronts: fronts.length, noBusiness: left.length, shops: 0, listed: 0, loose: 0, website: 0, ownSite: 0, chainSite: 0, wikipedia: 0, ownArticle: 0, osm: 0, hours: 0, line: 0, kind: 0, address: 0, maps: 0 };
+const count = { fronts: fronts.length, noBusiness: left.length, shops: 0, listed: 0, loose: 0, website: 0, ownSite: 0, chainSite: 0, wikipedia: 0, ownArticle: 0, osm: 0, hours: 0, line: 0, kind: 0, address: 0, maps: 0, otherNames: 0 };
 const loose: Array<[string, string]> = [], unlisted: string[] = [];
-for (const { front, listing, exact, near: around, chain } of matched) {
+for (const match of matched) {
+  const { front, listing, exact, near: around, chain } = match;
   const name = chain ? chainName(chain) : listing?.name.trim() || nameOfWord(front.word), { at, bearing } = facing(front);
   const own = listing?.website || websiteFrom(name, around), site = own || (chain && homepage.get(chain)) || '';
+  const self = { name, address: listing?.address || '', website: listing?.website || '' };
+  const same = chain ? [] : around.filter(c => c.listing !== listing && isSameBusiness(self, c.listing, c.m));
+  const category = same.map(c => categoryKind(c.listing.category)).find(Boolean) || categoryKind(listing?.category);
   const tags = listing?.tags, article = wikipediaUrl(tags?.wikipedia), brand = wikipediaUrl(tags?.['brand:wikipedia'] ?? brandArticle.get(tags?.['brand:wikidata'] ?? RETAIL_CHAINS[chain]?.wikidata ?? ''));
   const entry: ShopEntry = {
-    key: front.key, name, kind: kindOf(listing) || templateKind(front.template), address: addressOf(front, listing), at: front.wall ? front.at : at,
+    key: front.key, name, kind: kindOf(listing) || templateKind(front.template) || category || '', address: addressOf(front, listing, () => chain ? '' : addressFromOthers(self, around)), at: front.wall ? front.at : at,
     ...(front.wall ? { wall: front.wall } : {}), ...(front.shared ? { shared: 1 as const } : {}),
     ...(usefulLine(tags) ? { line: usefulLine(tags) } : {}), ...(tags?.opening_hours && listing!.source === 'osm' ? { hours: tags.opening_hours } : {}),
     ...(site ? { website: site, ...(own ? {} : { chainSite: 1 as const }) } : {}),
@@ -197,9 +214,12 @@ for (const { front, listing, exact, near: around, chain } of matched) {
   const said = name.toLowerCase(), plainWord = front.word.startsWith('@') || !front.word || wordIsOf(front.word, name) ? '' : nameOfWord(front.word);
   const aliases = [...new Set([tags?.official_name, tags?.alt_name, tags?.old_name, tags?.short_name, tags?.['name:en'], chain && listing ? listing.name : '', plainWord]
     .flatMap(v => (v ?? '').split(';')).map(v => v.trim()).filter(v => v && v.toLowerCase() !== said))];
+  const known = new Set([nameKey(name), ...aliases.map(nameKey)]);
+  if (!chain) for (const other of otherNames({ ...self, address: entry.address }, around, takenNear(match))) if (!known.has(nameKey(other))) { known.add(nameKey(other)); aliases.push(other); count.otherNames++; }
+  const kitchen = (tags?.cuisine ?? '').replace(/[;,_]+/g, ' ').toLowerCase().trim(), finer = [kitchen, category && category !== entry.kind ? category.replace(/^an? /, '') : ''].filter(Boolean).join(' ');
   const span = ext.spans?.[`NL.IMBAG.Pand.${front.pand}`]?.join(',');
   rows.push({ id: listing?.osmId ?? (span ? `${span}|${front.word}` : front.key), m: listing ? around.find(c => c.listing === listing)?.m ?? 0 : 0,
-    row: [front.key, name, entry.kind, entry.address, entry.at[0], entry.at[1], bearing, ...(aliases.length ? [aliases] as const : [])] });
+    row: [front.key, name, entry.kind, entry.address, entry.at[0], entry.at[1], bearing, ...(finer ? [aliases, finer] as const : aliases.length ? [aliases] as const : [])] });
 }
 // One search row per business: a shop over several buildings, or on two walls of a corner, keeps the front nearest its record.
 const once = new Map<string, (typeof rows)[number]>();

@@ -123,6 +123,16 @@ export const osmKind = (value: string): string => OSM_KINDS[value.split(';')[0]]
 /** '' for a template that only says "some shop" (the families the register's use fills in). */
 export const templateKind = (template: string): string => TEMPLATE_KINDS[template] ?? '';
 
+/** Listing categories that name no trade. */
+const VAGUE = /^(retail|dining and drinking|office|miscellaneous store|market|business and professional services|building|landmarks and outdoors|structure|event space|community and government|arts and entertainment|health and medicine|company|shopping (mall|plaza)|fashion retail|food and beverage retail)$/i;
+/** "Retail > Fashion Retail > Bridal Store" -> "a bridal shop"; '' when it names no trade. */
+export function categoryKind(category: string | undefined): string {
+  const last = (category ?? '').split(' > ').pop()!.trim();
+  if (!last || VAGUE.test(last)) return '';
+  const words = last.toLowerCase().replace(/\bstore$/, 'shop').replace(/ and /g, ' and ');
+  return `${/^[aeiou]/.test(words) ? 'an' : 'a'} ${words}`;
+}
+
 /** The chains drawn by a template of their own carry no word on their row. */
 export const TEMPLATE_CHAIN_NAMES: Readonly<Record<string, string>> = {
   ah: 'Albert Heijn', jumbo: 'Jumbo', dirk: 'Dirk', etos: 'Etos', hema: 'HEMA', action: 'Action', febo: 'FEBO', stach: 'Stach', sla: 'SLA', bruna: 'Bruna', gallgall: 'Gall & Gall',
