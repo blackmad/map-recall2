@@ -14,7 +14,10 @@
    "tag": "w01-337",
    "bearing": 337,
    "lengthM": 120.9,
-   "centre": [4.868558, 52.366142],
+   "centre": [
+    4.868558,
+    52.366142
+   ],
    "evidence": "photo",
    "panoId": "recording_2025-06-30_05-16-46_00411",
    "capturedAt": "2025-06-30",
@@ -24,28 +27,37 @@
      "id": "two-storey-shop-arcade-and-gallery",
      "kind": "colonnade",
      "where": "entire 120.9 m Kinkerstraat front, storeys 0-1: recessed shopfronts and first-floor gallery behind dark concrete piers with gallery railings and a continuous top lintel beam",
-     "approxSizeM": [120.9, 6.3],
+     "approxSizeM": [
+      120.9,
+      6.3
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_05-16-46_00411",
-     "how": "24 deep ground shop openings + 24 recessed first-floor gallery bays + concrete slab edge, top lintel band, and dark gallery rails"
+     "how": "22 stone piers at their photographed places through both storeys, open shops 3 m back between concrete jambs, the flats' entrance in the middle, gallery with concrete posts, railings, doors and windows, closed white end bays"
     },
     {
      "id": "curved-cantilevered-drum-bay",
      "kind": "tower",
      "where": "centre of Kinkerstraat front over 125 (s 53.5-67.3, y 12.1-16.2 m): semicircular brick drum cantilevered ~2.3 m over a curved concrete slab, rising above the main parapet with five white-framed windows",
-     "approxSizeM": [13.8, 4.2],
+     "approxSizeM": [
+      13.8,
+      4.2
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_05-16-46_00411",
-     "how": "faceted curved drum geometry in extra() with curved concrete soffit slab, 5 glazed white-framed segments, and roof cap"
+     "how": "curved brick bay on a concrete edge with six cut-in white windows"
     },
     {
      "id": "roof-canopy-fins",
      "kind": "canopy",
      "where": "along the entire 120.9 m roofline outside the central drum: projecting concrete roof hood slabs over the top-storey windows",
-     "approxSizeM": [105.0, 1.4],
+     "approxSizeM": [
+      105.0,
+      1.4
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-30_05-16-46_00411",
-     "how": "projecting concrete hood slabs along y 14.8 m over each top-storey window bay"
+     "how": "short concrete hoods (0.8 m) over each pair of top windows"
     }
    ]
   },
@@ -53,7 +65,10 @@
    "tag": "w02-157",
    "bearing": 157,
    "lengthM": 94.8,
-   "centre": [4.8686235, 52.3659645],
+   "centre": [
+    4.8686235,
+    52.3659645
+   ],
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-53-44_00069",
    "capturedAt": "2025-07-31",
@@ -63,10 +78,13 @@
      "id": "w02-rear-bands",
      "kind": "window-shape",
      "where": "rear courtyard elevation: warm brown brick with continuous white horizontal floor bands and wide white-framed windows",
-     "approxSizeM": [94.8, 15.0],
+     "approxSizeM": [
+      94.8,
+      15.0
+     ],
      "plan": "simplified",
      "seenIn": "recording_2025-07-31_10-53-44_00069",
-     "how": "white floor bands and regular white-framed wide windows across the 94.8 m rear front"
+     "how": "court without a public view: 3DBAG steps with plain windows, inferred; the crop once read for it shows another building"
     }
    ]
   },
@@ -74,7 +92,10 @@
    "tag": "w03-67",
    "bearing": 67,
    "lengthM": 20.5,
-   "centre": [4.869488, 52.3662595],
+   "centre": [
+    4.869488,
+    52.3662595
+   ],
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-53-44_00440",
    "capturedAt": "2025-07-31",
@@ -84,10 +105,13 @@
      "id": "tollensstraat-balcony-decks",
      "kind": "balcony-ironwork",
      "where": "Tollensstraat east elevation: stepped cantilevered concrete balcony decks across storeys 2 and 3 plus corner balcony at storey 1, with vertical steel bar railings, over powder-blue doors and Simon Levelt shopfront",
-     "approxSizeM": [15.0, 7.0],
+     "approxSizeM": [
+      15.0,
+      7.0
+     ],
      "plan": "modelled",
      "seenIn": "recording_2025-07-31_10-53-44_00440",
-     "how": "cantilevered concrete balcony decks with bar railings at y 3.7, 6.6, and 9.5 m over measured ground doors and shopfront"
+     "how": "three lengths of concrete balconies with barred railings on two storeys and a corner one below, over garages, blue doors and the shop"
     }
    ]
   },
@@ -95,7 +119,10 @@
    "tag": "w04-247",
    "bearing": 247,
    "lengthM": 10.9,
-   "centre": [4.867755, 52.365845],
+   "centre": [
+    4.867755,
+    52.365845
+   ],
    "evidence": "photo",
    "panoId": "recording_2025-06-30_05-16-46_00393",
    "capturedAt": "2025-06-30",
@@ -106,7 +133,10 @@
    "tag": "w05-157",
    "bearing": 157,
    "lengthM": 9.1,
-   "centre": [4.869329, 52.3661415],
+   "centre": [
+    4.869329,
+    52.3661415
+   ],
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-53-44_00059",
    "capturedAt": "2025-07-31",
@@ -117,7 +147,10 @@
    "tag": "w06-67",
    "bearing": 67,
    "lengthM": 6.6,
-   "centre": [4.8695825, 52.366126],
+   "centre": [
+    4.8695825,
+    52.366126
+   ],
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-53-44_00437",
    "capturedAt": "2025-07-31",
@@ -128,7 +161,10 @@
    "tag": "w07-247",
    "bearing": 247,
    "lengthM": 6.2,
-   "centre": [4.869408, 52.3661325],
+   "centre": [
+    4.869408,
+    52.3661325
+   ],
    "evidence": "photo",
    "panoId": "TMX7316010203-001877_pano_0004_000567",
    "capturedAt": "2020-08-17",
@@ -139,7 +175,10 @@
    "tag": "w08-247",
    "bearing": 247,
    "lengthM": 5.7,
-   "centre": [4.8694814, 52.3660945],
+   "centre": [
+    4.8694814,
+    52.3660945
+   ],
    "evidence": "photo",
    "panoId": "recording_2025-07-31_10-53-44_00063",
    "capturedAt": "2025-07-31",

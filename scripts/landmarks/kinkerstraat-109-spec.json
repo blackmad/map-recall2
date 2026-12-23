@@ -14,15 +14,19 @@
   "monuments": "none"
  },
  "materialOverrides": {
-  "brick": "#6d5d52",
-  "concrete": "#92948f",
-  "stone": "#dfdfd6",
-  "frame": "#eaede8",
-  "blue": "#84a5b6",
-  "dark": "#2d3033",
-  "slate": "#525558",
-  "ochre": "#75645d",
-  "copper": "#5b6570"
+   "brick": "#7a655a",
+   "concrete": "#b0aca2",
+   "stone": "#e2e3dd",
+   "frame": "#f3f4f0",
+   "blue": "#7fa8b8",
+   "paintBlack": "#2b2f33",
+   "bronze": "#4a4f54",
+   "slate": "#77787a",
+   "ochre": "#a0897a",
+   "copper": "#69757f",
+   "red": "#a37d54",
+   "glass": "#4f6d80",
+   "gold": "#7d7b77"
  },
  "attribution": {
   "title": "Kinkerstraat 109-161 (1989 two-storey arcade housing block)",
