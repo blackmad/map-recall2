@@ -361840,6 +361840,268 @@
       "triangles": 5996,
       "bytes": 84112,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
+    },
+    "karlskrona-hof": {
+      "id": "karlskrona-hof",
+      "name": "Court at the Karlskrona side of Libau-eiland, round corners and waves",
+      "modelUrl": "./models/karlskrona-hof.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100100091337"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.8834089,
+          52.391746
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 47.7,
+        "widthMetres": 66.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.8834089,
+          52.391746
+        ],
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100100091337 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama recording_2025-06-17_10-48-55_00043 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 13.75,
+      "galleryView": {
+        "yawDeg": 340,
+        "pitchDeg": 14
+      },
+      "bagYear": 2025,
+      "materialOverrides": {
+        "frame": "#8d8a80",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4a4b4d",
+        "bronze": "#4b4742",
+        "canopyGlass": "#a9b9bd",
+        "brick": "#a4503f",
+        "greyBrick": "#aaa39b",
+        "gold": "#d9c49a",
+        "stone": "#e6e2d8",
+        "concrete": "#9f978c",
+        "green": "#b3bda0",
+        "pink": "#8d7466"
+      },
+      "attribution": {
+        "title": "Court at the Karlskrona side of Libau-eiland, round corners and waves",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+        "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/recording_2025-06-17_10-48-55_00043/",
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8831068,
+              52.3918253
+            ],
+            [
+              4.8830889,
+              52.391816
+            ],
+            [
+              4.8830743,
+              52.3918265
+            ],
+            [
+              4.8831153,
+              52.3918479
+            ],
+            [
+              4.8831438,
+              52.3918275
+            ],
+            [
+              4.8832268,
+              52.3918708
+            ],
+            [
+              4.8836715,
+              52.3917961
+            ],
+            [
+              4.8833896,
+              52.3916478
+            ],
+            [
+              4.8834183,
+              52.3916274
+            ],
+            [
+              4.883376,
+              52.3916051
+            ],
+            [
+              4.8833617,
+              52.3916153
+            ],
+            [
+              4.8833846,
+              52.3916274
+            ],
+            [
+              4.883323,
+              52.3916707
+            ],
+            [
+              4.8833173,
+              52.3916722
+            ],
+            [
+              4.8833111,
+              52.3916725
+            ],
+            [
+              4.883305,
+              52.3916716
+            ],
+            [
+              4.8832998,
+              52.3916695
+            ],
+            [
+              4.8832292,
+              52.3916319
+            ],
+            [
+              4.8833685,
+              52.3915292
+            ],
+            [
+              4.8834819,
+              52.3915816
+            ],
+            [
+              4.8834819,
+              52.3915872
+            ],
+            [
+              4.8835668,
+              52.3916259
+            ],
+            [
+              4.8835673,
+              52.3916321
+            ],
+            [
+              4.8836509,
+              52.3916704
+            ],
+            [
+              4.8836512,
+              52.3916762
+            ],
+            [
+              4.8837355,
+              52.3917154
+            ],
+            [
+              4.8837358,
+              52.3917211
+            ],
+            [
+              4.8838199,
+              52.3917596
+            ],
+            [
+              4.8838207,
+              52.3917658
+            ],
+            [
+              4.8839275,
+              52.3918184
+            ],
+            [
+              4.8839208,
+              52.391816
+            ],
+            [
+              4.883899,
+              52.3918398
+            ],
+            [
+              4.8839057,
+              52.3918422
+            ],
+            [
+              4.8838924,
+              52.3918449
+            ],
+            [
+              4.8832553,
+              52.3919518
+            ],
+            [
+              4.8832513,
+              52.3919572
+            ],
+            [
+              4.8831243,
+              52.3919255
+            ],
+            [
+              4.8830565,
+              52.39189
+            ],
+            [
+              4.8830479,
+              52.3918905
+            ],
+            [
+              4.882987,
+              52.3918533
+            ],
+            [
+              4.8829552,
+              52.3918363
+            ],
+            [
+              4.8831068,
+              52.3918253
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -32.515892028808594,
+          0,
+          -24.1236515045166
+        ],
+        "max": [
+          34.960121154785156,
+          13.760000228881836,
+          23.766952514648438
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.8834089,
+          52.391746
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 89.59000000000003,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 67.47601318359375,
+        "heightMetres": 13.760000228881836,
+        "depthMetres": 47.89060401916504,
+        "depthCoverage": 0.7234230214375383
+      },
+      "triangles": 19222,
+      "bytes": 225080,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
 }

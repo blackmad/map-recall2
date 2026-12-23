@@ -115,6 +115,7 @@ import {buildLibauNoordWest} from './libau-noord-builder';
 import {buildLibauNoordOost} from './libau-noord-builder';
 import {buildLibauLoodsen} from './libau-loodsen-builder';
 import {buildLibauZuid} from './libau-loodsen-builder';
+import {buildKarlskronaHof} from './karlskrona-hof-builder';
 import {buildPrinsHendrikkade96107} from './prins-hendrikkade-96-107-builder';
 import {buildPrinsHendrikkade120129} from './prins-hendrikkade-120-129-builder';
 import {buildPrinsHendrikkade130137, buildPrinsHendrikkade138141} from './prins-hendrikkade-130-141-builder';
@@ -2047,6 +2048,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='libau-noord-oost')buildLibauNoordOost(w,d,helpers);
     else if(id==='libau-loodsen')buildLibauLoodsen(w,d,helpers);
     else if(id==='libau-zuid')buildLibauZuid(w,d,helpers);
+    else if(id==='karlskrona-hof')buildKarlskronaHof(w,d,helpers);
     else if(id==='prins-hendrikkade-120-129')buildPrinsHendrikkade120129(w,d,helpers);
     else if(id==='prins-hendrikkade-130-137')buildPrinsHendrikkade130137(w,d,helpers);
     else if(id==='prins-hendrikkade-138-141')buildPrinsHendrikkade138141(w,d,helpers);

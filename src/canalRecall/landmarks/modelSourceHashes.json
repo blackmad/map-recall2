@@ -1,5 +1,5 @@
 {
-  "toolchain": "6a66c11fd6065cad1005305086d6859c4871006daa0dbd9e65725e3b0d7663e1",
+  "toolchain": "dd9017333b590ec0c102ace46c8bf04f82d17858aef388432a23d0c914923600",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -324,7 +324,7 @@
     "handelsbank-singel-250": "73728226807237b66b063af6cd85e6cb2f7607fe1aedd01f3bd7fab8bd4ce943",
     "hannekes-boom": "037eb8362d045a49658cb83c3a8e7e250cfdb7e50eb443b918e0bdaa98fa0489",
     "hans-en-grietje-spiegelgracht": "2106f60a4b54c739f1dec90cdfd7bb5fc5cba2f1140d1bdad5a23d3c69dd31fa",
-    "haparanda": "f5d0681afa253f89300a1e48fec0cee635a9b450e142d2cafdf99bd0b82f721a",
+    "haparanda": "88f3d5771301f67b46b2da3b0f1b6d4b9d99c77622c18bcfcb2478fd4250a62f",
     "haparandadam-2": "b0940fb269dd67e57728ce6343e1e20d3d1127e1f152aafa68308b0e5785f913",
     "haparandaweg-11": "76b3a7088c06319d7e6677d801aedeb038e7adda8d68e9ac1b2ed0082e2d3464",
     "haparandaweg-13": "bbf52880687b666c5fa6a57297f7cbf2dbd7254bb87484d95aabc113e15ccf25",
@@ -455,6 +455,7 @@
     "jungle-swindenstraat": "c91f6630e55d5cb709019f8e0fff04d4846014c07088d083d1d33b725dc4b58e",
     "kadijksplein-17-18": "e2bd8269a30e218229b94bf901ed4cf2dc185619c394eee4a7d028a150bcc5ec",
     "kalvertoren": "3e9dfcef62ccd486bfb4b0b989a2e1c3c61ae2540c7db766937274a5c03683b1",
+    "karlskrona-hof": "54017d4af73b25bfc109323a9216808cb14ed308b49fb3b74b913e2185a220d0",
     "kattenkabinet": "def0fb3317fdf90b1aae2ffb6994d0d74f5904862f300412a79a9e2ff6a721b9",
     "keith-haring-mural": "ad15e0000f4ddd81d3c98bb893976a8c3a82118843871a278946712c1bbba5c1",
     "keizersgracht-181-183": "2eed512b819b421195455312ea2085405baaf633847a73169c6bf8f7291278fd",
