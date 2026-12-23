@@ -363003,6 +363003,410 @@
         "triangles": 290,
         "cap": 320
       }
+    },
+    "prinsengracht-572-574": {
+      "id": "prinsengracht-572-574",
+      "name": "Prinsengracht 572-574",
+      "modelUrl": "./models/prinsengracht-572-574.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012177160",
+        "NL.IMBAG.Pand.0363100012177622"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88821339,
+          52.36236835
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 28.9,
+        "widthMetres": 18.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.88821339,
+          52.36236835
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012177160 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.6,
+      "galleryView": {
+        "yawDeg": 13,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "concrete": "#8e8b85",
+        "stone": "#e9e4d6",
+        "frame": "#ece8de",
+        "dark": "#25282a",
+        "slate": "#57483f",
+        "gold": "#2b2d2e",
+        "glass": "#4e5f68",
+        "brick": "#4d4443",
+        "pink": "#8a6250",
+        "bronze": "#a89b80",
+        "red": "#7d2a26",
+        "green": "#9a682f"
+      },
+      "attribution": {
+        "title": "Prinsengracht 572-574",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8882723,
+                52.3624408
+              ],
+              [
+                4.8882476,
+                52.3624442
+              ],
+              [
+                4.8881911,
+                52.3624519
+              ],
+              [
+                4.8881353,
+                52.3623003
+              ],
+              [
+                4.8881319,
+                52.3622911
+              ],
+              [
+                4.8882205,
+                52.3622789
+              ],
+              [
+                4.8882282,
+                52.3622999
+              ],
+              [
+                4.8882801,
+                52.3624397
+              ],
+              [
+                4.8882723,
+                52.3624408
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8881911,
+                52.3624519
+              ],
+              [
+                4.8881914,
+                52.3624527
+              ],
+              [
+                4.8880997,
+                52.3624653
+              ],
+              [
+                4.8880994,
+                52.3624644
+              ],
+              [
+                4.8880087,
+                52.3622178
+              ],
+              [
+                4.8880502,
+                52.3622121
+              ],
+              [
+                4.888099,
+                52.3622054
+              ],
+              [
+                4.8881005,
+                52.3622052
+              ],
+              [
+                4.8881133,
+                52.3622403
+              ],
+              [
+                4.8881144,
+                52.3622432
+              ],
+              [
+                4.8880642,
+                52.3622501
+              ],
+              [
+                4.8880851,
+                52.3623072
+              ],
+              [
+                4.8881353,
+                52.3623003
+              ],
+              [
+                4.8881911,
+                52.3624519
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -14.137921333312988,
+          0,
+          -11.401671409606934
+        ],
+        "max": [
+          4.6529717445373535,
+          17.559999465942383,
+          18.17993927001953
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88821339,
+          52.36236835
+        ],
+        "altitudeMetres": 0,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 29.581610679626465,
+        "heightMetres": 17.559999465942383,
+        "depthMetres": 18.790893077850342,
+        "depthCoverage": 1.004860592398414
+      },
+      "triangles": 8428,
+      "bytes": 115012,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "10a33680a43cdc5e",
+        "buildVersion": 2,
+        "bytes": 40112,
+        "triangles": 1577
+      },
+      "lod2": {
+        "sourceHash": "10a33680a43cdc5e",
+        "buildVersion": 6,
+        "bytes": 9576,
+        "triangles": 204,
+        "cap": 320
+      }
+    },
+    "prinsengracht-457-461": {
+      "id": "prinsengracht-457-461",
+      "name": "Prinsengracht 457-461",
+      "modelUrl": "./models/prinsengracht-457-461.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012174687",
+        "NL.IMBAG.Pand.0363100012174686",
+        "NL.IMBAG.Pand.0363100012169419"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88310197,
+          52.37033083
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 14.8,
+        "widthMetres": 11.7
+      },
+      "surveyed": {
+        "anchor": [
+          4.88310197,
+          52.37033083
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012174687 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 16,
+      "galleryView": {
+        "yawDeg": -85,
+        "pitchDeg": 10
+      },
+      "bagYear": 1700,
+      "materialOverrides": {
+        "concrete": "#8e8b85",
+        "stone": "#e9e4d6",
+        "frame": "#ece8de",
+        "dark": "#25282a",
+        "slate": "#57483f",
+        "gold": "#2b2d2e",
+        "glass": "#4e5f68",
+        "brick": "#6e5b55",
+        "bronze": "#45444a"
+      },
+      "attribution": {
+        "title": "Prinsengracht 457-461",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.883162,
+                52.3703451
+              ],
+              [
+                4.8830653,
+                52.3703492
+              ],
+              [
+                4.8830623,
+                52.3703271
+              ],
+              [
+                4.883061,
+                52.3703181
+              ],
+              [
+                4.8831592,
+                52.3703147
+              ],
+              [
+                4.883162,
+                52.3703451
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8832209,
+                52.3703125
+              ],
+              [
+                4.8831592,
+                52.3703147
+              ],
+              [
+                4.883061,
+                52.3703181
+              ],
+              [
+                4.8830592,
+                52.3703051
+              ],
+              [
+                4.8830547,
+                52.3702726
+              ],
+              [
+                4.8832167,
+                52.370267
+              ],
+              [
+                4.8832209,
+                52.3703125
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8832161,
+                52.3702602
+              ],
+              [
+                4.8832167,
+                52.370267
+              ],
+              [
+                4.8830547,
+                52.3702726
+              ],
+              [
+                4.8830532,
+                52.3702577
+              ],
+              [
+                4.8830521,
+                52.3702464
+              ],
+              [
+                4.88305,
+                52.3702264
+              ],
+              [
+                4.8830502,
+                52.3702253
+              ],
+              [
+                4.883212,
+                52.3702169
+              ],
+              [
+                4.8832161,
+                52.3702602
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -4.566676139831543,
+          -1.2254714576442893e-8,
+          -2.1070549488067627
+        ],
+        "max": [
+          8.166837692260742,
+          16.299999237060547,
+          12.736103057861328
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88310197,
+          52.37033083
+        ],
+        "altitudeMetres": -1.2254714576442893e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 14.84315800666809,
+        "heightMetres": 16.299999249315263,
+        "depthMetres": 12.733513832092285,
+        "depthCoverage": 1.0883345155634432
+      },
+      "triangles": 3760,
+      "bytes": 66692,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "0e0dc16826ba125e",
+        "buildVersion": 2,
+        "bytes": 28708,
+        "triangles": 1098
+      },
+      "lod2": {
+        "sourceHash": "0e0dc16826ba125e",
+        "buildVersion": 6,
+        "bytes": 10840,
+        "triangles": 320,
+        "cap": 320
+      }
     }
   }
 }

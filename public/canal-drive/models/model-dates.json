@@ -10956,6 +10956,11 @@
       "version": "dc1e7de91cd6b9de",
       "dateSource": "asset-update"
     },
+    "prinsengracht-457-461": {
+      "updatedAt": "2026-12-23T00:20:47.508Z",
+      "version": "0e0dc16826ba125e",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-499": {
       "updatedAt": "2026-12-22T19:59:37.939Z",
       "version": "38cd4bdc8ddba230",
@@ -11031,6 +11036,16 @@
       "version": "f2631a56a574d878",
       "dateSource": "asset-update"
     },
+    "prinsengracht-558-562.lod1": {
+      "updatedAt": "2026-12-23T00:16:52.148Z",
+      "version": "bf7d904a6a8a0b0a",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-558-562.lod2": {
+      "updatedAt": "2026-12-23T00:16:52.656Z",
+      "version": "a51e0c42f22fb8c8",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-571-573": {
       "updatedAt": "2026-12-22T19:03:09.451Z",
       "version": "4e70410abd215f18",
@@ -11044,6 +11059,11 @@
     "prinsengracht-571-573.lod2": {
       "updatedAt": "2026-12-22T19:26:52.495Z",
       "version": "0eac09442325c8c8",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-572-574": {
+      "updatedAt": "2026-12-23T00:20:47.436Z",
+      "version": "10a33680a43cdc5e",
       "dateSource": "asset-update"
     },
     "prinsengracht-646-652-vijzelgracht-1-7": {
@@ -11094,6 +11114,16 @@
     "prinsengracht-809-813": {
       "updatedAt": "2026-12-23T00:16:04.608Z",
       "version": "2e64c2fac0f1511f",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-809-813.lod1": {
+      "updatedAt": "2026-12-23T00:16:52.256Z",
+      "version": "4881ee4414e760ff",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-809-813.lod2": {
+      "updatedAt": "2026-12-23T00:16:53.064Z",
+      "version": "d288994ab79f7df3",
       "dateSource": "asset-update"
     },
     "pulitzer-amsterdam": {
