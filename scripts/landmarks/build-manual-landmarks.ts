@@ -321,6 +321,7 @@ import {buildBegijnhofkapel} from './begijnhofkapel-builder';
 import {buildHoutenHuys} from './houten-huys-builder';
 import {buildHerepoort} from './herepoort-builder';
 import {buildCarreLandmark} from './carre-builder';
+import {buildAdamTower} from './adam-tower-builder';
 import {buildBijenkorf} from './bijenkorf-builder';
 import {buildSintNicolaas} from './sint-nicolaas-builder';
 import {buildEye} from './eye-builder';
@@ -1333,6 +1334,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='houten-huys')buildHoutenHuys(w,d,helpers);
     else if(id==='herepoort-bergpoort')buildHerepoort(w,d,helpers);
     else if(id==='royal-theater-carre')buildCarreLandmark(id,w,d,helpers);
+    else if(id==='adam-tower')buildAdamTower(w,d,helpers);
     else if(id==='de-bijenkorf')buildBijenkorf(w,d,helpers);
     else if(id==='sint-nicolaas')buildSintNicolaas(w,d,helpers);
     else if(id==='eye-filmmuseum')buildEye(w,d,helpers);

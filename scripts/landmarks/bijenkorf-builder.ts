@@ -2,6 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import type {GothicWindow} from './gothic-wall';
 import {addPolys, type Col, type FR} from './modern-front-kit';
+import {lettering} from './stroke-lettering';
 import {BRICK, IRON, PALE, PLINTH, RELIEF, SKIN, SLATE, column, cutWall, disc, frustum, hole, poly, put, ringSlab, skin, slab, type Pt} from './monument-front-kit';
 
 /**
@@ -52,24 +53,6 @@ function shop(b: BuildingTools, F: FR, w: GothicWindow, k: Shop) {
 function swag(b: BuildingTools, F: FR, t: number, y: number, w = 1.7) {
   const n = 6, at = (i: number, k: number): Pt => { const u = i / n * 2 - 1; return [u * w / 2, -k * (1 - u * u) - 0.02]; };
   poly(b, F.f, t, y, [...Array.from({length: n + 1}, (_, i) => at(i, 0.42)), ...Array.from({length: n + 1}, (_, i): Pt => { const p = at(n - i, 0.14); return [p[0], p[1] + 0.12]; })], 0.13, RELIEF);
-}
-/** The white letters on the main cornice, as strokes in a 1 by 1 box. */
-const STROKES: Record<string, Pt[][]> = {
-  D: [[[0, 0], [0, 1], [0.55, 1], [0.92, 0.75], [0.92, 0.25], [0.55, 0], [0, 0]]], E: [[[0.85, 0], [0, 0], [0, 1], [0.85, 1]], [[0, 0.5], [0.75, 0.5]]], F: [[[0, 0], [0, 1], [0.85, 1]], [[0, 0.5], [0.75, 0.5]]],
-  B: [[[0, 0], [0, 1], [0.6, 1], [0.82, 0.76], [0.6, 0.53], [0, 0.53]], [[0.6, 0.53], [0.92, 0.27], [0.65, 0], [0, 0]]], I: [[[0, 0], [0, 1]]], J: [[[0.5, 1], [0.5, 0.25], [0.3, 0], [0, 0.05]]],
-  N: [[[0, 0], [0, 1], [0.85, 0], [0.85, 1]]], K: [[[0, 0], [0, 1]], [[0.85, 1], [0.05, 0.45]], [[0.3, 0.62], [0.9, 0]]], O: [[[0.3, 0], [0, 0.3], [0, 0.7], [0.3, 1], [0.65, 1], [0.95, 0.7], [0.95, 0.3], [0.65, 0], [0.3, 0]]],
-  R: [[[0, 0], [0, 1], [0.6, 1], [0.86, 0.75], [0.6, 0.47], [0, 0.47]], [[0.45, 0.47], [0.9, 0]]],
-};
-const WIDTH: Record<string, number> = {I: 0.5, J: 0.88, ' ': 0.3};
-function lettering(b: BuildingTools, F: FR, text: string, t: number, y: number, width: number, h: number, out: number) {
-  const adv = (c: string) => WIDTH[c] ?? 1.28, sum = [...text].reduce((n, c) => n + adv(c), -0.33), k = width / sum; let u = t - width / 2;
-  for (const c of text) {
-    for (const line of STROKES[c] ?? []) for (let i = 1; i < line.length; i++) {
-      const [p, q] = [line[i - 1], line[i]], dx = (q[0] - p[0]) * k, dy = (q[1] - p[1]) * h;
-      put(b, F.f, new T.BoxGeometry(Math.hypot(dx, dy) + 0.2, 0.23, 0.16).rotateZ(Math.atan2(dy, dx)), u + (p[0] + q[0]) / 2 * k, y + (p[1] + q[1]) / 2 * h, out + 0.002 * i, SASH);
-    }
-    u += adv(c) * k;
-  }
 }
 function dentils(b: BuildingTools, F: FR, t0: number, t1: number, y: number, out: number) {
   const n = Math.round((t1 - t0) / 0.5);
@@ -138,7 +121,7 @@ function pavilion(b: BuildingTools, F: FR, o: {shops: Shop[]; name?: boolean; po
   slab(b, f, m, 25.1, 3, 0.45, 0.2, RELIEF);
   if (o.portal) for (const k of [1, 2, 3]) balcony(b, F, at(k), 6.1, p - 1.02, 0.95, IRON); else balcony(b, F, at(2), 6.1, p - 1.02, 0.95, COPPER);
   for (const y of [10.35, 14.2]) balcony(b, F, at(2), y, 3.2, 0.85, COPPER);
-  if (o.name) lettering(b, F, 'DE BIJENKORF', m, 20.05, 14.2, 1.05, 0.95);
+  if (o.name) lettering(b, F.f, 'DE BIJENKORF', m, 20.05, 14.2, 1.05, 0.95, SASH);
   // the attic runs back as one block under a lead barrel roof
   const s = new T.Shape([[-half, 21], [half, 21], [half, 26.1], ...curve.map(([x, y]): Pt => [x, 26.1 + y]), [-half, 26.1]].map(q => new T.Vector2(q[0], q[1])));
   put(b, f, new T.ExtrudeGeometry(s, {depth: 4.6, bevelEnabled: false}), m, 0, -4.95, PALE);

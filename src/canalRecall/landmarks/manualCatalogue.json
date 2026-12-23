@@ -315,12 +315,12 @@
     ],
     "footprint": {
       "centre": [
-        4.902217394449075,
-        52.383774274858496
+        4.9021899,
+        52.3837811
       ],
-      "headingDegrees": 139.08611969097242,
-      "lengthMetres": 62.381961899454694,
-      "widthMetres": 36.20922563625085
+      "headingDegrees": 98.5,
+      "lengthMetres": 60,
+      "widthMetres": 60
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 90,
@@ -330,7 +330,28 @@
       "sourceUrl": "https://adamtoren.nl/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+      "modifications": "Original texture-free flat-colour geometry; municipal panoramas read for proportion and detail, no pixels or meshes imported."
+    },
+    "surveyed": {
+      "anchor": [
+        4.9021037,
+        52.3838549
+      ],
+      "northOffsetDegrees": 8.5,
+      "source": "OpenStreetMap parts w593068473/4, w750257534-7, w750296019/20; heights from the national height survey (AHN). Native +x runs along the shaft's south face at 98.5 degrees."
+    },
+    "materialOverrides": {
+      "stone": "#d9d6cf",
+      "sandstone": "#c9c2b2",
+      "concrete": "#686460",
+      "paintBlack": "#4a4541",
+      "bronze": "#a3a7a8",
+      "ochre": "#e9e6de",
+      "canopyGlass": "#9fb0b2",
+      "glass": "#6b7482",
+      "dark": "#2c2e30",
+      "green": "#6f7e4b",
+      "red": "#a8322a"
     }
   },
   {

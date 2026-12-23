@@ -3611,12 +3611,12 @@
       ],
       "footprint": {
         "centre": [
-          4.902217394449075,
-          52.383774274858496
+          4.9021899,
+          52.3837811
         ],
-        "headingDegrees": 139.08611969097242,
-        "lengthMetres": 62.381961899454694,
-        "widthMetres": 36.20922563625085
+        "headingDegrees": 98.5,
+        "lengthMetres": 60,
+        "widthMetres": 60
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 90,
@@ -3626,51 +3626,72 @@
         "sourceUrl": "https://adamtoren.nl/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original flat-colour low-poly reconstruction using visual references and OpenStreetMap footprint alignment. Approximate architectural dimensions, no reference image textures or imported geometry."
+        "modifications": "Original texture-free flat-colour geometry; municipal panoramas read for proportion and detail, no pixels or meshes imported."
+      },
+      "surveyed": {
+        "anchor": [
+          4.9021037,
+          52.3838549
+        ],
+        "northOffsetDegrees": 8.5,
+        "source": "OpenStreetMap parts w593068473/4, w750257534-7, w750296019/20; heights from the national height survey (AHN). Native +x runs along the shaft's south face at 98.5 degrees."
+      },
+      "materialOverrides": {
+        "stone": "#d9d6cf",
+        "sandstone": "#c9c2b2",
+        "concrete": "#686460",
+        "paintBlack": "#4a4541",
+        "bronze": "#a3a7a8",
+        "ochre": "#e9e6de",
+        "canopyGlass": "#9fb0b2",
+        "glass": "#6b7482",
+        "dark": "#2c2e30",
+        "green": "#6f7e4b",
+        "red": "#a8322a"
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -30.255250930786133,
-          -0.1537318229675293,
-          -19.52946662902832
+          -22.910261154174805,
+          -1.9073486612342094e-7,
+          -22.910261154174805
         ],
         "max": [
-          30.255250930786133,
-          88,
-          19.52946662902832
+          36.82561111450195,
+          91,
+          37.58740234375
         ]
       },
       "placement": {
         "anchor": [
-          4.902217394449075,
-          52.383774274858496
+          4.9021037,
+          52.3838549
         ],
-        "altitudeMetres": 0,
-        "modelRotationDegrees": 139.0861196909724,
-        "facadeBearingDegrees": 229.0861196909724,
-        "scale": 1.0309278551707224
+        "altitudeMetres": -1.9073486612342094e-7,
+        "modelRotationDegrees": 98.5,
+        "facadeBearingDegrees": 188.5,
+        "scale": 1
       },
       "extent": {
-        "widthMetres": 60.510501861572266,
-        "heightMetres": 88.15373182296753,
-        "depthMetres": 39.05893325805664,
-        "depthCoverage": 1.0787011478906858
+        "widthMetres": 60.497663497924805,
+        "heightMetres": 91.00000019073487,
+        "depthMetres": 59.73587226867676,
+        "depthCoverage": 0.9955978711446126
       },
-      "triangles": 10746,
-      "bytes": 182836,
+      "triangles": 8756,
+      "bytes": 121548,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "75c1c151711b11b3",
+        "sourceHash": "10fb28cef01c607c",
         "buildVersion": 2,
-        "bytes": 81864,
-        "triangles": 3166
+        "bytes": 41088,
+        "triangles": 2112
       },
       "lod2": {
-        "sourceHash": "75c1c151711b11b3",
+        "sourceHash": "10fb28cef01c607c",
         "buildVersion": 6,
-        "bytes": 7640,
-        "triangles": 264
+        "bytes": 16508,
+        "triangles": 844
       }
     },
     "pontsteiger": {
@@ -6275,17 +6296,17 @@
         "depthCoverage": 1.038462002012135
       },
       "triangles": 37930,
-      "bytes": 449228,
+      "bytes": 449224,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b7801f5a4ad1545f",
+        "sourceHash": "db7d2091ea1d7efb",
         "buildVersion": 3,
         "bytes": 224464,
         "triangles": 16048,
         "far": true
       },
       "lod2": {
-        "sourceHash": "b7801f5a4ad1545f",
+        "sourceHash": "db7d2091ea1d7efb",
         "buildVersion": 6,
         "bytes": 19012,
         "triangles": 915

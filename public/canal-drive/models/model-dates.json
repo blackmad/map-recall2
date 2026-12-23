@@ -47,18 +47,18 @@
       "dateSource": "asset-update"
     },
     "adam-tower": {
-      "updatedAt": "2026-12-13T21:27:35.501Z",
-      "version": "75c1c151711b11b3",
+      "updatedAt": "2026-12-23T02:20:48.466Z",
+      "version": "10fb28cef01c607c",
       "dateSource": "asset-update"
     },
     "adam-tower.lod1": {
-      "updatedAt": "2026-12-13T22:08:43.520Z",
-      "version": "1b5e3fbdd0b1d6d3",
+      "updatedAt": "2026-12-23T02:18:17.926Z",
+      "version": "f3cca56726baf2ee",
       "dateSource": "asset-update"
     },
     "adam-tower.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.129Z",
-      "version": "40e7f3c28483f61d",
+      "updatedAt": "2026-12-23T02:18:19.254Z",
+      "version": "a2ce4d7bd130a9fd",
       "dateSource": "asset-update"
     },
     "admiraliteitslijnbaan": {
@@ -2207,18 +2207,18 @@
       "dateSource": "asset-update"
     },
     "de-bijenkorf": {
-      "updatedAt": "2026-12-23T02:06:21.790Z",
-      "version": "b7801f5a4ad1545f",
+      "updatedAt": "2026-12-23T02:18:30.102Z",
+      "version": "db7d2091ea1d7efb",
       "dateSource": "asset-update"
     },
     "de-bijenkorf.lod1": {
-      "updatedAt": "2026-12-22T13:35:28.641Z",
-      "version": "1eb754179a9d66e5",
+      "updatedAt": "2026-12-23T02:18:55.930Z",
+      "version": "74dea0d8cb1a5a29",
       "dateSource": "asset-update"
     },
     "de-bijenkorf.lod2": {
-      "updatedAt": "2026-12-22T13:35:34.557Z",
-      "version": "0359055ddf8c4c3f",
+      "updatedAt": "2026-12-23T02:06:48.930Z",
+      "version": "cf9cc47602be29b4",
       "dateSource": "asset-update"
     },
     "de-bloem": {

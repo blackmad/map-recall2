@@ -708,15 +708,15 @@
   }
  },
  "adam-tower": {
-  "sourceHash": "75c1c151711b11b3",
+  "sourceHash": "10fb28cef01c607c",
   "buildVersion": 2,
-  "bytes": 81864,
-  "triangles": 3166,
+  "bytes": 41088,
+  "triangles": 2112,
   "lod2": {
-   "sourceHash": "75c1c151711b11b3",
+   "sourceHash": "10fb28cef01c607c",
    "buildVersion": 6,
-   "bytes": 7640,
-   "triangles": 264
+   "bytes": 16508,
+   "triangles": 844
   }
  },
  "pontsteiger": {
@@ -1000,13 +1000,13 @@
   }
  },
  "de-bijenkorf": {
-  "sourceHash": "b7801f5a4ad1545f",
+  "sourceHash": "db7d2091ea1d7efb",
   "buildVersion": 3,
   "bytes": 224464,
   "triangles": 16048,
   "far": true,
   "lod2": {
-   "sourceHash": "b7801f5a4ad1545f",
+   "sourceHash": "db7d2091ea1d7efb",
    "buildVersion": 6,
    "bytes": 19012,
    "triangles": 915
