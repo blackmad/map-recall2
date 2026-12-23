@@ -139,7 +139,7 @@ export function buildMemelWest(_w: number, _d: number, b: BuildingTools) {
   // the garage deck: five steps up into the passage, and the quay terrace on the water with its little cellar windows
   for (let i = 0; i < 5; i++) buildMass(b, at, {ring: [T(X[3] + 0.9, 0.2 + 0.35 * i), T(X[4] - 0.9, 0.2 + 0.35 * i), T(X[4] - 0.9, 0.55 + 0.35 * i), T(X[3] + 0.9, 0.55 + 0.35 * i)], top: 0.2 * (i + 1), c: 'brick', roof: 'brick', walls: ['plain', 'plain', 'none', 'plain']});
   buildMass(b, at, {ring: [T(X[3] - 0.05, 1.95), T(X[4] + 0.05, 1.95), T(X[4] + 0.05, REAR - 0.12), T(X[3] - 0.05, REAR - 0.12)], top: 1, c: 'brick', roof: 'brick', walls: ['plain', 'plain', 'plain', 'plain']});
-  const q = L - 12.6, quay: Design = {...BASE, wall: 'blue', base: undefined, items: Array.from({length: 17}, (_, i) => ({t: 1 + q * (i + 0.5) / 17.4, w: 1, y: [0.3, 0.75] as C, cols: 1, sill: undefined, edge: 0.06}))};
+  const q = L - 12.6, quay: Design = {...BASE, wall: 'blue', base: undefined, items: Array.from({length: 12}, (_, i) => ({t: 1 + q * (i + 0.5) / 12.3, w: 1, y: [0.3, 0.75] as C, cols: 1, sill: undefined, edge: 0.06}))};
   buildMass(b, at, {ring: [T(6.26, REAR - 0.1), T(L - 6.26, REAR - 0.1), T(L - 6.26, WATER - 0.02), T(6.26, WATER - 0.02)], top: 1.02, c: 'blue', roof: 'concrete', walls: ['plain', 'plain', quay, 'plain']});
   const Q = fr(T(L - 6.3, WATER), T(6.3, WATER)); for (const [s, e, n] of [[0.1, 64.7, 8], [70.7, Q.len - 0.1, 5]]) for (let i = 0; i < n; i++) rail(b, Q, s + (e - s) / n * i, s + (e - s) / n * (i + 1) - 0.06, 1.02, -0.1, 'glass', 'bronze', false);
   rail(b, Q, 64.7, 70.64, 1.02, -0.1, 'bars', 'bronze', false, 1.05, 0.3);

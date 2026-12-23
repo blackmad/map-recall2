@@ -7916,6 +7916,11 @@
       "version": "a6f98135d3bd8452",
       "dateSource": "asset-update"
     },
+    "libau-park": {
+      "updatedAt": "2026-12-23T06:02:02.586Z",
+      "version": "347193a19de40e70",
+      "dateSource": "asset-update"
+    },
     "lieverdje": {
       "updatedAt": "2026-10-17T12:49:20.334Z",
       "version": "f7a9c22f444051bc",
@@ -8442,8 +8447,8 @@
       "dateSource": "asset-update"
     },
     "memel-west": {
-      "updatedAt": "2026-12-23T05:57:36.150Z",
-      "version": "585eb9dedf1c5dd6",
+      "updatedAt": "2026-12-23T06:02:36.278Z",
+      "version": "cc9cc14e195cd3ca",
       "dateSource": "asset-update"
     },
     "mercatorplein-noordtoren": {

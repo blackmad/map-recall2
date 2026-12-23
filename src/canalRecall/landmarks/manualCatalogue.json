@@ -314384,5 +314384,209 @@
     ]
    ]
   }
+ },
+ {
+  "id": "libau-park",
+  "name": "Libau-eiland, park side",
+  "modelUrl": "./models/libau-park.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012251849"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88187358,
+    52.39227604
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 94.4,
+   "widthMetres": 107.3
+  },
+  "surveyed": {
+   "anchor": [
+    4.88187358,
+    52.39227604
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012251849 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00042 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.2,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2020,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "greyBrick": "#6b696e",
+   "brick": "#b0533f",
+   "blue": "#4d4e58",
+   "ochre": "#c4ae94",
+   "pink": "#844c47",
+   "green": "#97806f",
+   "gold": "#d0b98f",
+   "stone": "#e2dccd",
+   "concrete": "#c0bdb3"
+  },
+  "attribution": {
+   "title": "Libau-eiland, park side",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00042/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8812972,
+      52.3917965
+     ],
+     [
+      4.8813914,
+      52.391845
+     ],
+     [
+      4.8814754,
+      52.3918887
+     ],
+     [
+      4.8825,
+      52.3924207
+     ],
+     [
+      4.8826774,
+      52.3925133
+     ],
+     [
+      4.8826665,
+      52.3925212
+     ],
+     [
+      4.8826618,
+      52.3925246
+     ],
+     [
+      4.8826154,
+      52.3925582
+     ],
+     [
+      4.8825731,
+      52.392588
+     ],
+     [
+      4.8824872,
+      52.3926502
+     ],
+     [
+      4.8824737,
+      52.3926432
+     ],
+     [
+      4.8824316,
+      52.3926213
+     ],
+     [
+      4.8824244,
+      52.3926175
+     ],
+     [
+      4.8824068,
+      52.3926084
+     ],
+     [
+      4.8823984,
+      52.392604
+     ],
+     [
+      4.8821464,
+      52.3924732
+     ],
+     [
+      4.8821378,
+      52.3924687
+     ],
+     [
+      4.8820707,
+      52.3924338
+     ],
+     [
+      4.8820541,
+      52.3924252
+     ],
+     [
+      4.8818732,
+      52.3923312
+     ],
+     [
+      4.8818596,
+      52.3923242
+     ],
+     [
+      4.8817838,
+      52.3922848
+     ],
+     [
+      4.8817754,
+      52.3922804
+     ],
+     [
+      4.8814567,
+      52.3921149
+     ],
+     [
+      4.8814495,
+      52.3921111
+     ],
+     [
+      4.88128,
+      52.3920231
+     ],
+     [
+      4.8812716,
+      52.3920187
+     ],
+     [
+      4.8812046,
+      52.3919839
+     ],
+     [
+      4.8811876,
+      52.3919751
+     ],
+     [
+      4.8811701,
+      52.391966
+     ],
+     [
+      4.8811629,
+      52.3919623
+     ],
+     [
+      4.8811207,
+      52.3919404
+     ],
+     [
+      4.8811092,
+      52.3919344
+     ],
+     [
+      4.8811075,
+      52.3919335
+     ],
+     [
+      4.8812972,
+      52.3917965
+     ]
+    ]
+   ]
+  }
  }
 ]

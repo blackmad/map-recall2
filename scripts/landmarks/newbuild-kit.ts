@@ -50,7 +50,7 @@ export type Design = Glaze & {
   /** bands and piers: from, to (along), from, to (up), how far out, colour */ boxes?: [number, number, number, number, number, Col][];
   /** panes across, from an opening's width */ colsPerWindow?: (w: number) => number;
   railC?: Col; rail?: RailKind; /** metres between the bars of a rail (0.2) */ railStep?: number; slab?: Col; panel?: Col; door?: Col; gate?: Col; soffit?: Col;
-  /** the coping along the top: height, how far out, colour */ coping?: [number, number, Col];
+  /** the coping along the top: height, how far out, colour */ coping?: [number, number, Col]; /** close the coping's back, for long walls that turn a corner */ copingBack?: boolean;
   /** anything the letters cannot say (a frame of loggias, balcony posts, a wavy parapet), drawn on the finished wall */ extra?: (b: BuildingTools, F: FR) => void;
 };
 export type Penthouse = {
@@ -192,7 +192,7 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
     pane(b, main, t0, t1, h.y[0], h.y[1], {...g, cols: h.cols ?? d.colsPerWindow?.(h.w) ?? (h.w > 3.3 ? 3 : h.w > 1.45 ? 2 : 1)});
   }
   for (const [t0, t1, a, c, p, col] of d.boxes ?? []) if (a < y1) box(b, F, Math.max(0, t0), Math.min(F.len, t1), Math.max(a, y0), Math.min(c, y1 + 0.3), 0, p, col, !(d.thin && p <= 0.05));
-  if (d.coping) box(b, F, 0, F.len, y1 - d.coping[0], y1 + 0.06, 0, d.coping[1], d.coping[2]);
+  if (d.coping) box(b, F, 0, F.len, y1 - d.coping[0], y1 + 0.06, d.copingBack ? -0.05 : 0, d.coping[1], d.coping[2]);
   for (const f of later) f();
   d.extra?.(b, F);
 }
