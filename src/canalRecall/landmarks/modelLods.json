@@ -13380,5 +13380,31 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "prinsengracht-360-372": {
+  "sourceHash": "45c79289e4ba1432",
+  "buildVersion": 2,
+  "bytes": 75752,
+  "triangles": 2604,
+  "lod2": {
+   "sourceHash": "45c79289e4ba1432",
+   "buildVersion": 6,
+   "bytes": 29708,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "prinsengracht-382-398": {
+  "sourceHash": "81175009aac23bc2",
+  "buildVersion": 2,
+  "bytes": 59728,
+  "triangles": 2667,
+  "lod2": {
+   "sourceHash": "81175009aac23bc2",
+   "buildVersion": 6,
+   "bytes": 12576,
+   "triangles": 318,
+   "cap": 320
+  }
  }
 }

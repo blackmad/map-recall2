@@ -797,13 +797,13 @@
       "dateSource": "asset-update"
     },
     "barbizon-palace.lod1": {
-      "updatedAt": "2026-12-13T22:08:46.958Z",
-      "version": "02783138ba0fe139",
+      "updatedAt": "2026-12-23T03:38:06.872Z",
+      "version": "4b23b98bac0d1f73",
       "dateSource": "asset-update"
     },
     "barbizon-palace.lod2": {
-      "updatedAt": "2026-12-13T22:09:14.938Z",
-      "version": "e9e97d5c28ac6184",
+      "updatedAt": "2026-12-23T03:38:10.380Z",
+      "version": "2a274e615dc81793",
       "dateSource": "asset-update"
     },
     "barlaeus-gymnasium": {
@@ -1977,13 +1977,13 @@
       "dateSource": "asset-update"
     },
     "cromhouthuizen.lod1": {
-      "updatedAt": "2026-12-05T17:33:09.947Z",
-      "version": "7f07453047dd6d92",
+      "updatedAt": "2026-12-23T03:38:06.532Z",
+      "version": "93e6f26a7343367e",
       "dateSource": "asset-update"
     },
     "cromhouthuizen.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.142Z",
-      "version": "2e649cc3d8e45753",
+      "updatedAt": "2026-12-23T03:38:07.628Z",
+      "version": "9b69b6b5d16317be",
       "dateSource": "asset-update"
     },
     "d-admiraal": {
@@ -10027,13 +10027,13 @@
       "dateSource": "asset-update"
     },
     "odeon-singel.lod1": {
-      "updatedAt": "2026-11-01T22:22:57.924Z",
-      "version": "466beb103232e5fd",
+      "updatedAt": "2026-12-23T03:38:06.728Z",
+      "version": "07c18c8c3d38eda7",
       "dateSource": "asset-update"
     },
     "odeon-singel.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.174Z",
-      "version": "eb3b38ae78eec848",
+      "updatedAt": "2026-12-23T03:38:09.844Z",
+      "version": "f83425875e42c6b4",
       "dateSource": "asset-update"
     },
     "odessa": {
@@ -11311,6 +11311,11 @@
       "version": "dad08d966c862e63",
       "dateSource": "asset-update"
     },
+    "prinsengracht-360-372": {
+      "updatedAt": "2026-12-23T03:47:46.112Z",
+      "version": "45c79289e4ba1432",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-375-411": {
       "updatedAt": "2026-12-22T19:50:48.915Z",
       "version": "bc6ce4194c3a942f",
@@ -11324,6 +11329,11 @@
     "prinsengracht-375-411.lod2": {
       "updatedAt": "2026-12-23T02:10:35.107Z",
       "version": "dc1e7de91cd6b9de",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-382-398": {
+      "updatedAt": "2026-12-23T03:48:28.340Z",
+      "version": "81175009aac23bc2",
       "dateSource": "asset-update"
     },
     "prinsengracht-457-461": {
@@ -14572,13 +14582,13 @@
       "dateSource": "asset-update"
     },
     "waldorf-astoria-herengracht.lod1": {
-      "updatedAt": "2026-12-13T08:51:17.525Z",
-      "version": "1d687842f90009d3",
+      "updatedAt": "2026-12-23T03:38:06.648Z",
+      "version": "c9871564a0a20c23",
       "dateSource": "asset-update"
     },
     "waldorf-astoria-herengracht.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.198Z",
-      "version": "a71c5991d93a582f",
+      "updatedAt": "2026-12-23T03:38:09.456Z",
+      "version": "cccd3dd43eac0d68",
       "dateSource": "asset-update"
     },
     "walenkamp-bontekoestraat": {

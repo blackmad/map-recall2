@@ -1,6 +1,6 @@
 # Canal Recall — what is built
 
-## 172 more canal buildings, 62 models (2026-12-23)
+## 183 more canal buildings, 64 models (2026-12-23)
 
 The next stretches of block D on the four canals, from the most-seen list down, in the way of the entry of 22 December.
 
@@ -15,7 +15,7 @@ The next stretches of block D on the four canals, from the most-seen list down, 
 - Four older models whose gables were flat cut-outs (Cromhouthuizen, Odeon, Waldorf Astoria, Barbizon Palace) have carved claws now: `carvedClaws` in
   `canal-gables.ts`. The Waldorf's two hoist dormers got their round tops. Letters of the sign font no longer count as an untagged wall in `audit:glb`.
 - Ground floors with a shop or cafe show plain glass until David says yes to live fronts here: Wolvenstraat 32, Prinsengracht 122, 124, 166, 168, 204, 220,
-  287, 572, 574 and 811, Singel 422, 424 and 514, Herengracht 561, Keizersgracht 349, 465, 521, 542, 548 and 600, Prinsengracht 261. Rows that are mostly shops wait for that answer:
+  287, 572, 574 and 811, Singel 422, 424 and 514, Herengracht 561, Keizersgracht 349, 465, 521, 542, 548 and 600, Prinsengracht 261, Prinsengracht 366, 382, 390 and 392. Rows that are mostly shops wait for that answer:
   Prinsengracht 176-178, 266-270 and 290-294, Keizersgracht 467-471, Singel 426-428 and the burger restaurant on the Singel (pands 12175920, 12175922).
 
 ## A cornice on the second street of a house between two streets (2026-12-23)
