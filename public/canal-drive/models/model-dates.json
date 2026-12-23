@@ -52,8 +52,8 @@
       "dateSource": "asset-update"
     },
     "adam-tower.lod1": {
-      "updatedAt": "2026-12-23T03:08:14.344Z",
-      "version": "fd726b2caed66b79",
+      "updatedAt": "2026-12-23T07:25:05.776Z",
+      "version": "7868e08b4a3c7b2a",
       "dateSource": "asset-update"
     },
     "adam-tower.lod2": {
@@ -1197,18 +1197,18 @@
       "dateSource": "asset-update"
     },
     "bloemenmarkt-stalls": {
-      "updatedAt": "2026-12-22T12:42:20.991Z",
-      "version": "fc960ebc46a50dd6",
+      "updatedAt": "2026-12-23T07:33:01.164Z",
+      "version": "8c814f32a781de26",
       "dateSource": "asset-update"
     },
     "bloemenmarkt-stalls.lod1": {
-      "updatedAt": "2026-12-22T12:42:20.991Z",
-      "version": "3bad30df220642b5",
+      "updatedAt": "2026-12-23T07:31:21.968Z",
+      "version": "0054ca6b26ca97e0",
       "dateSource": "asset-update"
     },
     "bloemenmarkt-stalls.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.137Z",
-      "version": "aee24d124098bde7",
+      "updatedAt": "2026-12-23T07:31:50.060Z",
+      "version": "fdef60a44b1ebf53",
       "dateSource": "asset-update"
     },
     "bloemgracht-121-129": {
@@ -2007,13 +2007,13 @@
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam.lod1": {
-      "updatedAt": "2026-12-23T06:47:08.888Z",
-      "version": "c15d99816d5d587e",
+      "updatedAt": "2026-12-23T07:25:05.780Z",
+      "version": "abad1ecf1aaf675a",
       "dateSource": "asset-update"
     },
     "conservatorium-van-amsterdam.lod2": {
-      "updatedAt": "2026-12-23T06:47:10.884Z",
-      "version": "d1a0a06025dadbdc",
+      "updatedAt": "2026-12-23T07:25:05.780Z",
+      "version": "9cceb60630f9808d",
       "dateSource": "asset-update"
     },
     "conservatorium": {
@@ -16497,8 +16497,8 @@
       "dateSource": "asset-update"
     },
     "zuiderkerk.lod1": {
-      "updatedAt": "2026-12-23T01:30:45.502Z",
-      "version": "5fd9204c1e15303f",
+      "updatedAt": "2026-12-23T07:25:05.816Z",
+      "version": "2c0626ec00bb4a88",
       "dateSource": "asset-update"
     },
     "zuiderkerk.lod2": {

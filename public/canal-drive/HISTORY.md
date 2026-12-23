@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## The floating flower market, stall by stall (2026-12-23)
+
+The Bloemenmarkt was one stall copied sixteen times: a green and grey striped wall on the canal, coloured cubes on the street. `bloemenmarkt-stalls-builder.ts`
+now has a row per stall in `STALLS`, read from the boat panoramas of 2017 and 2021 and the street ones of January 2025.
+
+- **Canal side:** most owners hung a life-size photograph of a flower stall behind their glass. `print()` draws those as flat patches of leaves, packets and
+  blooms on the wall, two triangles each. 610 is milky plastic, 608 and 628 silver foil, 620 and 624 cream panels, 602 blue panels on a timber hull.
+- **Street side:** open shops 6.6 m deep with shelves, benches, racks and buckets. 622 to 624's four painted house gables stand on 624.
+- **Roof:** the aerial photograph shows four of the sixteen with a flat roof behind the first metres.
+- **Milky sheets use the `brick` slot name with a paint tag,** because `canopyGlass` and `white` are read as windows by the opening check.
+- Guessed: how the goods stand inside each shop.
+- 51,000 triangles and 724 KB for 216 m of market, so it has its own line in `OVER_BUDGET`; the first far model is 389 KB, the second 22 KB.
+
 ## Famous buildings, second batch: towers, metro entrances, Tropenmuseum, library (2026-12-23)
 
 Four metro entrances (Waterlooplein, Mauritskade, Wibautstraat east and west), Pakhuis Wilhelmina with Mezrab, the Rembrandt, Mondriaan and Breitner
