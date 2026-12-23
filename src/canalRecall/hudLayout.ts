@@ -92,6 +92,9 @@ export type HudLayoutInput = {
   /** The touch hint strip is up over the d-pad (hud.js drawTouchHint). On a
    *  portrait phone the bottom cards then stack above it, not under it (#286). */
   touchHintVisible?: boolean;
+  /** Heights of the overlay's riding cards as measured on the page (overlay/RideHud.tsx), in canvas units: the sign
+   *  with its notes, and the goal card. On a portrait phone they stack, so the slot is both. */
+  rideCards?: { here: number; goal: number };
 };
 
 const MARGIN = 12;
@@ -189,6 +192,7 @@ export function hudLayout({
   minimapShape = 'radar',
   plaqueExtraLines = feedbackVisible ? 1 : 0,
   touchHintVisible = false,
+  rideCards,
 }: HudLayoutInput): HudLayout {
   const band = hudBand(viewport);
   const width = band.width;
@@ -214,7 +218,7 @@ export function hudLayout({
       const extraLines = Math.max(0, Math.min(2, Math.round(plaqueExtraLines)));
       const recall = offsetRect({
         x: MARGIN, y: viewport.safeTop + MARGIN, width: rowWidth,
-        height: PORTRAIT_PLAQUE_H + extraLines * PORTRAIT_PLAQUE_LINE_H,
+        height: rideCards ? rideCards.here + rideCards.goal + (rideCards.here && rideCards.goal ? GAP : 0) : PORTRAIT_PLAQUE_H + extraLines * PORTRAIT_PLAQUE_LINE_H,
       }, left);
       const topBottom = recall.y + recall.height;
       // Compass top-right and the city overview top-left, one row under the
@@ -274,7 +278,7 @@ export function hudLayout({
     }, left);
     const destination = offsetRect({
       x: width - MARGIN - columnWidth, y: viewport.safeTop + MARGIN,
-      width: columnWidth, height: COMPACT_DESTINATION_H,
+      width: columnWidth, height: rideCards?.goal || COMPACT_DESTINATION_H,
     }, left);
     const compass = {
       x: destination.x + destination.width - COMPASS_SIZE_COMPACT,
@@ -324,7 +328,7 @@ export function hudLayout({
     left,
   );
   const destination = offsetRect(
-    { x: width - 350, y: 15, width: 335, height: 48 },
+    { x: width - 350, y: 15, width: 335, height: rideCards?.goal || 48 },
     left,
   );
   // Under the destination card on the right — next to where the finish arrow
