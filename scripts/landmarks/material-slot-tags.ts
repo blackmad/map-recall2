@@ -717,11 +717,6 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
   },
   // Read by eye off each model's street photo, 2026-12-22 (building triage, 'wrong colour'): walls drawn in a palette's
   // stock paint or in a guessed orange-red. Het Veem's whole front was the palette's gold paint (note 707193ab).
-  'het-veem': {
-    gold: {slot: 'brick', measured: '#998b76', why: 'palette name only: the buff brick of the walls, towers and gables (2025 street side, 2020 canal side), not gold'},
-    brick: {slot: 'brick', measured: '#6b574c', why: 'the brown brick bands and plinth'},
-    red: {slot: 'door', measured: '#6e3531', why: 'palette name only: the oxblood loading doors'},
-  },
   ketelhuis: {
     gold: {slot: 'stone', measured: '#c9b594', why: 'palette name only: the pale arches, bands and window frames, not gold'},
   },
