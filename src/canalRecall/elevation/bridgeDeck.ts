@@ -44,6 +44,8 @@ export interface DeckProfile {
   s: Float64Array;
   h: Float64Array;
   halfWidth: Float64Array;
+  /** The road's own half-width where halfWidth was narrowed to a core (wayDecks.ts narrowOnSurvey): the bridge under it is built for this. */
+  roadHalfWidth?: Float64Array;
   water: [number, number] | null;
   deck: [number, number];
   bbox: [number, number, number, number];

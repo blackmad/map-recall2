@@ -134,6 +134,14 @@ Free for Antigravity:
 6. **Green/grey ground patchiness**: landed behind `?groundSettle=1` (default off, #490); awaits David's frame review to decide whether to enable by default.
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
+### P1 open faults after PR 618 (owner: thread "Get the main checks green again")
+
+- **Tram viaduct at the Provincialeweg** (`check:viaducts` auto-tram-service-5127-4218): 256.4 m² against 226.4 + 5 %. The rest is thin triangles in
+  the street that was missing before; raising that one ceiling is David's to decide.
+- **Canal houses against their reference** (`tileBuildings/golden.test.ts`, tile 16/33655/21538 first): per-pand geometry no longer matches
+  `pilot-golden.json`, on main before 618 too. Runs only where the source models are (David's Mac). Look at the houses before renewing the reference.
+- **`test:baked-fabric`** needs a real graphics card, so the `rest` part cannot pass on a cloud machine.
+
 ### P1 bridges
 - **6a. Small gap at the Westerdok drawbridge (BRU0317):** landed in #509 (integrated 2026-12-20).
 

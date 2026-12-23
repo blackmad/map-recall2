@@ -1844,6 +1844,9 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         const groundWarehouseOps = warehouseOps?.filter(o => o.isGround);
         const upperWarehouseOps = warehouseOps?.filter(o => !o.isGround);
         if (warehousePlain) quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint, along0: 0, along1: 1, ...(groundWarehouseOps?.length ? { warehouseOpenings: groundWarehouseOps } : {}) });
+        // An exact frontage and a traced ground storey are drawn whole above. From 20 to 22 December the ordinary ground
+        // storey was drawn over them too (the warehouse branch had cut the `else`): brick over basement windows and doors.
+        else if (compound || regular || terrace || groundCut) { /* drawn above */ }
         else if (groundFacet === 'plain' || (b.underViaduct && !streetRun && b.plainLayer !== undefined)) quads.push({ kind: 'ground-wall', e, u0: s / 5, u1: (s + e.len) / 5, v0: base / 3, v1: groundTop / 3, layer: b.plainLayer!, accent, z0: base, z1: groundTop, tint: paint, along0: 0, along1: 1 });
         else if (groundFacet) quads.push({ kind: 'ground', e, u0: facetU(groundFacet, s, layout.lengthM), u1: facetU(groundFacet, s + e.len, layout.lengthM), v1: 1, tint: paint, layer: b.layers ? b.layers.ground : cellLayer(b.style, 'ground', variant), accent, z0: base, z1: groundTop, along0: 0, along1: 1 });
         else for (const piece of edgeGroundPieces(layout, k, e.len)) {

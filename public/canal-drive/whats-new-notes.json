@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "Road bridges are solid again",
+      "text": "For less than a day 119 road bridges stood as thin footbridges: no underside, a double set of railings, and daylight between the roads on them. They are full bridges again when you ride under them.",
+      "where": [
+        4.952748,
+        52.312533
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-road-bridges-before.jpg",
+          "alt": "A road bridge over a path with nothing between its two edges, so that the railing on the far side shows through",
+          "caption": "Hoogoorddreef — Before",
+          "guard": {
+            "target": [
+              0,
+              0.25,
+              1,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-road-bridges-after.jpg",
+          "alt": "The same bridge with a solid edge and a dark underside",
+          "caption": "Hoogoorddreef — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "Missing viaducts all over the city are back",
       "text": "All over the city, roads that should cross over a street lay flat across it, and cycle paths climbed over motorways. More than 300 stretches of road bridge now stand at their real height, and you ride under them. The banks beside some of them are still rough. Bridges for bikes and walkers come next.",
@@ -533,7 +562,15 @@
         {
           "src": "whats-new/2026-12-22-upstairs-windows-before.jpg",
           "alt": "A coffee bar with two windows above it and an empty white frame on the brick beside them",
-          "caption": "Willemsstraat — Before"
+          "caption": "Willemsstraat — Before",
+          "guard": {
+            "target": [
+              0.65,
+              0.02,
+              0.15,
+              0.38
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-upstairs-windows-after.jpg",
@@ -554,7 +591,15 @@
         {
           "src": "whats-new/2026-12-22-shop-interiors-bikes-before.jpg",
           "alt": "A bike shop with a dim, brown interior and a black door",
-          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before"
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.36,
+              0.36,
+              0.26
+            ]
+          }
         },
         {
           "src": "whats-new/2026-12-22-shop-interiors-bikes-after.jpg",

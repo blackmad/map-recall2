@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { drawnAt, isDecked, isStack, judge, mergeWays, type BridgeWay } from '../../../scripts/own-ground/check-undecked-bridges.ts';
+import { drawnAt, isDecked, undecked, isStack, judge, mergeWays, type BridgeWay } from '../../../scripts/own-ground/check-undecked-bridges.ts';
 
 const sq = (r: number): [number, number][] => [[-r, -r], [r, -r], [r, r], [-r, r]];
 const way = (id: number, bad: number, stack = 20): BridgeWay => ({ id, hw: 'secondary', stack, bad, at: [52.3, 4.9], cells: ['0_0'] });
@@ -33,4 +33,14 @@ test('the known list only shrinks', () => {
 test('a way through two cells is one way', () => {
   const [w] = mergeWays([{ ...way(1, 0, 10), at: [1, 1] }, { ...way(1, 6, 10), at: [2, 2], cells: ['1_0'] }]);
   assert.equal(w.stack, 20); assert.equal(w.bad, 6); assert.deepEqual(w.at, [2, 2]); assert.deepEqual(w.cells, ['0_0', '1_0']);
+});
+
+test('a road at the deck\'s own level over its abutment is on the bridge; one that sinks to the street is not', () => {
+  const at = (top: number, relief: number) => ({ top, low: top, layer: 'asphalt', relief });
+  // Motorway link 7047878 (52.329577,4.919881): the bank rises to the road at its south end.
+  assert.deepEqual(undecked([at(5.42, 4.35), at(5.42, 3.92), at(5.42, 3.5), at(5.42, 2.4)]), [false, false, false, false]);
+  // A road that slopes down from the deck: level with it for 0.3 m, then without a deck, however small each step is.
+  assert.deepEqual(undecked([at(5, 2), at(4.8, 3.7), at(4.6, 3.7), at(4.4, 3.7)]), [false, false, true, true]);
+  // A bridge drawn on the street has no decked station to run on from.
+  assert.deepEqual(undecked([at(1, 0.9), at(1, 0.9), at(1, 0.9)]), [true, true, true]);
 });
