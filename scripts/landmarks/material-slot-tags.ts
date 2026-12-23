@@ -717,6 +717,10 @@ export const MATERIAL_SLOT_TAGS: Readonly<Record<string, Readonly<Record<string,
     green: {slot: 'paint', measured: '#0b8a7b', why: 'the shield of the bank'},
     gold: {slot: 'paint', measured: '#e8b923', why: 'the shield of the bank'},
   },
+  'tropenmuseum': {
+    white: {slot: 'paint', measured: '#ece9df', why: 'white window bars (TMX7316010203-002468_pano_0001_000381)'},
+    green: {slot: 'paint', measured: '#2f4a3c', why: 'the green doors of the institute (TMX7316010203-002468_pano_0001_000388)'},
+  },
   'breitner-tower': {
     white: {slot: 'stone', measured: '#c9d0d4', why: 'pale metal floor edges and columns (recording_2025-06-20_12-01-53_01701)'},
     stone: {slot: 'stone', measured: '#dcdfe0', why: 'white panels of the middle slab (recording_2025-06-20_12-01-53_01828)'},

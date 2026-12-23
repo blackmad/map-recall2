@@ -55452,7 +55452,7 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#a28382",
+        "brick": "#9c8072",
         "stone": "#e2d6bc",
         "frame": "#efece3",
         "glass": "#4f6270",
@@ -55462,7 +55462,8 @@
         "gold": "#c9a23a",
         "white": "#f0ede4",
         "red": "#7a4a3a",
-        "concrete": "#a8a59c"
+        "concrete": "#a8a59c",
+        "green": "#2f4a3c"
       },
       "attribution": {
         "title": "Tropenmuseum / Koninklijk Instituut voor de Tropen, Linnaeusstraat 2",
@@ -56772,13 +56773,13 @@
       "bounds": {
         "min": [
           -75.11699676513672,
-          0,
+          -1.4901161415892261e-9,
           -51.17261505126953
         ],
         "max": [
           114.73087310791016,
           45.29999923706055,
-          42.310001373291016
+          43.17991256713867
         ]
       },
       "placement": {
@@ -56786,33 +56787,33 @@
           4.9213345,
           52.362506
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.4901161415892261e-9,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 61,
         "scale": 1
       },
       "extent": {
         "widthMetres": 189.84786987304688,
-        "heightMetres": 45.29999923706055,
-        "depthMetres": 93.48261642456055,
-        "depthCoverage": 0.7349262297528345
+        "heightMetres": 45.29999923855066,
+        "depthMetres": 94.3525276184082,
+        "depthCoverage": 0.7417651542327689
       },
-      "triangles": 36625,
-      "bytes": 460476,
+      "triangles": 47749,
+      "bytes": 574704,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f920744d6291f7db",
+        "sourceHash": "cf3b479236b4cdc8",
         "buildVersion": 2,
-        "bytes": 177876,
-        "triangles": 11683,
-        "lod1SourceHash": "1920ab1b157cc4fc"
+        "bytes": 223016,
+        "triangles": 14407,
+        "lod1SourceHash": "cf3b479236b4cdc8"
       },
       "lod2": {
-        "sourceHash": "f920744d6291f7db",
+        "sourceHash": "cf3b479236b4cdc8",
         "buildVersion": 6,
-        "bytes": 33512,
-        "triangles": 1500,
-        "lod1SourceHash": "1920ab1b157cc4fc"
+        "bytes": 34740,
+        "triangles": 1498,
+        "lod1SourceHash": "cf3b479236b4cdc8"
       }
     },
     "roeterseiland-rec-a": {

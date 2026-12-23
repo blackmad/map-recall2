@@ -1,5 +1,5 @@
 {
-  "toolchain": "57cc6c0be919ec41c087df8132c8fd9988b3b1519ae8e63379da6572bf2075c9",
+  "toolchain": "29fbe01d2c2f9d75901e2f3070a21374134a4ed70c432fcdd6f95b3d48c4a1c3",
   "models": {
     "abn-amro-hoofdkantoor": "7e413f6946ef2eee6650d39889e5b994d052a3b4076096db1103dfaad599f592",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -902,7 +902,7 @@
     "transvaal-kraaipan-noord": "8690dbd752a2dfef0bf8c8402d05495b193c85b414791934e1729ed373b39792",
     "treehouse-ndsm": "feac7b21723ad47d6d24d411ad994e0ecc88bce39ef0f6486a5f19507f97dc17",
     "trippenhuis": "d6f1cad7a42812946d4813c0e1896f87d8d9640976fe189d012594ffb5da870a",
-    "tropenmuseum": "1f918f61875d320835d22d07786380c64b593868f8facf0f6be592230d7783c9",
+    "tropenmuseum": "3886647470b9eb6ddea41290257eed43bbb1277f8bcff419d18aeb43b176da29",
     "tugelahuis-tugelaweg": "e1967fcb8d53beb4e01995e673169f18d555cf0aede9fc3c4c569991a0e25932",
     "tuschinski": "b97c40c78a7859da4912f992b329629ccb583985256c490622d713494f7d5a43",
     "tweede-atjehstraat-2": "8d2c33b44cd12b7fb94da26297e0ab6f85ce8d94474e8170566d29f12b9070fa",

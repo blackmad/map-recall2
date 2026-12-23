@@ -701,5 +701,10 @@
     0.52
    ]
   }
- ]
+ ],
+ "inUse": {
+  "brick": "#9c8072",
+  "since": "2026-12-23",
+  "why": "Halfway between the pooled measurement above (#a28382, which looked pink beside the street photos) and the earlier #a2856c. The Oosterpark side in TMX7316010203-002468_pano_0001_000381 to _000389 (23 March 2022) reads yellow-brown: about rgb(178,144,103) in sun and rgb(86,82,72) in shade. Chosen by eye, not measured."
+ }
 }

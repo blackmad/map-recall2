@@ -4443,17 +4443,17 @@
   }
  },
  "tropenmuseum": {
-  "sourceHash": "f920744d6291f7db",
+  "sourceHash": "cf3b479236b4cdc8",
   "buildVersion": 2,
-  "bytes": 177876,
-  "triangles": 11683,
-  "lod1SourceHash": "1920ab1b157cc4fc",
+  "bytes": 223016,
+  "triangles": 14407,
+  "lod1SourceHash": "cf3b479236b4cdc8",
   "lod2": {
-   "sourceHash": "f920744d6291f7db",
+   "sourceHash": "cf3b479236b4cdc8",
    "buildVersion": 6,
-   "bytes": 33512,
-   "triangles": 1500,
-   "lod1SourceHash": "1920ab1b157cc4fc"
+   "bytes": 34740,
+   "triangles": 1498,
+   "lod1SourceHash": "cf3b479236b4cdc8"
   }
  },
  "roeterseiland-rec-a": {

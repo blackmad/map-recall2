@@ -39541,7 +39541,7 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#a28382",
+      "brick": "#9c8072",
       "stone": "#e2d6bc",
       "frame": "#efece3",
       "glass": "#4f6270",
@@ -39551,7 +39551,8 @@
       "gold": "#c9a23a",
       "white": "#f0ede4",
       "red": "#7a4a3a",
-      "concrete": "#a8a59c"
+      "concrete": "#a8a59c",
+      "green": "#2f4a3c"
     },
     "attribution": {
       "title": "Tropenmuseum / Koninklijk Instituut voor de Tropen, Linnaeusstraat 2",
