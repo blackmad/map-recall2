@@ -24,6 +24,7 @@ export type CanalHouse = {
   /** index of the house's outline in the footprints file; a second front of one outline names it again, with `shell: null` */ k: number;
   tag: string; at: Line; wall: Col;
   /** what the ground storey is made of, up to this height */ pui?: [number, Col];
+  /** or the whole front in layers, from the pavement up: each one's top and its colour (`wall` above the last): an attic storey over the lijst */ layers?: [number, Col][];
   wins: Win[];
   shell: Partial<HouseShell> & {ridge: number; eaves?: number; depth?: number} | null;
   /** a gabled house; without it `cornice` */ gable?: HouseGable;
@@ -154,7 +155,7 @@ export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse
       ...(g ? {across: true, acrossOnFront: true, steps: [gableSeat(along(h.at, -0.3), along(h.at, h.at.L + 0.3), foot)]} : {}), ...h.shell};
   });
   const shells = houseShells(feet, source.surfacePand, rings, {a: houses[0].at.A, n: houses[0].at.N}, shell), partyWall = isParty(shells.party);
-  const fronts: Front[] = houses.map(h => ({...front(h.tag, h.at, h.pui ? [h.pui, [99, h.wall]] : [[99, h.wall]], h.wins.map(w => ({...w, across: true})), (t, F) => {
+  const fronts: Front[] = houses.map(h => ({...front(h.tag, h.at, [...(h.layers ?? (h.pui ? [h.pui] : [])), [99, h.wall]], h.wins.map(w => ({...w, across: true})), (t, F) => {
     if (h.cornice) lijst(t, F, h.cornice, c.stone);
     if (h.gable) standGable(t, F, h, h.gable, c);
     h.extra?.(t, F);

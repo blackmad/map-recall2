@@ -13753,5 +13753,45 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "keizersgracht-328-332": {
+  "sourceHash": "4b5be89b66759f64",
+  "buildVersion": 2,
+  "bytes": 37788,
+  "triangles": 1415,
+  "lod2": {
+   "sourceHash": "4b5be89b66759f64",
+   "buildVersion": 6,
+   "bytes": 11820,
+   "triangles": 319,
+   "cap": 320
+  }
+ },
+ "prinsengracht-697-699": {
+  "sourceHash": "af1fa1e018ab03f5",
+  "buildVersion": 2,
+  "bytes": 34816,
+  "triangles": 1210,
+  "lod2": {
+   "sourceHash": "af1fa1e018ab03f5",
+   "buildVersion": 6,
+   "bytes": 12520,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "herengracht-434-446": {
+  "sourceHash": "77a779ead03f9ec8",
+  "buildVersion": 3,
+  "bytes": 108580,
+  "triangles": 6092,
+  "far": true,
+  "lod2": {
+   "sourceHash": "77a779ead03f9ec8",
+   "buildVersion": 6,
+   "bytes": 12632,
+   "triangles": 316,
+   "cap": 320
+  }
  }
 }
