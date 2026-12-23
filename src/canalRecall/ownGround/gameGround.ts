@@ -532,6 +532,8 @@ export class OwnGround {
   ready = false;
   /** Bumped whenever more relief/decks are resident on the main thread (consumers re-query bases). */
   surfaceRevision = 0;
+  /** Relief tiles the main thread holds: a base may be known as soon as its tile is here, before `surfaceRevision` moves. */
+  get reliefTiles(): number { return this.ready ? this.store.reliefTileCount : 0; }
   private readonly THREE: any;
   private readonly frame: any;
   private readonly host: GroundHost;

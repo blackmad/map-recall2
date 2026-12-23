@@ -144,6 +144,8 @@ test('renderer: no record leaves the template front byte-identical', () => {
   // Chain fronts (retailChainFront.ts, `?chainFronts=0`, 2026-12-17) redraw chain templates such as ah from photos;
   // pinned by retailChainFront.test.ts, so off here.
   const g = globalThis as { __canalRecallChainFronts?: boolean; __canalRecallShop3dInteriors?: boolean; __canalRecallSignFlush?: boolean; __canalRecallNoEmptyBoard?: boolean; __canalRecallPropGround?: boolean; __canalRecallFrontCoplanar?: boolean; __canalRecallFrontTone?: boolean };
+  // tradeSchemes (2026-12-22, several fronts to a trade) is pinned by tradeSchemes.test.ts.
+  const schemes = globalThis as { __canalRecallTradeSchemes?: boolean }; schemes.__canalRecallTradeSchemes = false;
   g.__canalRecallChainFronts = false; g.__canalRecallShop3dInteriors = false; g.__canalRecallSignFlush = false; g.__canalRecallNoEmptyBoard = false; g.__canalRecallPropGround = false; g.__canalRecallFrontCoplanar = false; g.__canalRecallFrontTone = false;
   try {
     // florist re-taken 2026-12-18: the bike-through-glass fix (shopProps recipes-3/layout, live-retail lane) on top of main's re-take.
@@ -153,7 +155,7 @@ test('renderer: no record leaves the template front byte-identical', () => {
     const take = (t: string) => hash(retailFrontTris({ template: t as never, seed: 's' + t, word: 'Shop Name' }, E, 0, 6, 0, 3.4));
     if (process.env.WRITE_GOLDEN === '1') fs.writeFileSync(new URL('./fixtures/template-golden.json', import.meta.url), `${JSON.stringify(Object.fromEntries(Object.keys(golden).map(t => [t, take(t)])), null, 2)}\n`);
     else for (const [t, h] of Object.entries(golden)) assert.equal(take(t), h, t);
-  } finally { delete g.__canalRecallChainFronts; delete g.__canalRecallShop3dInteriors; delete g.__canalRecallSignFlush; delete g.__canalRecallNoEmptyBoard; delete g.__canalRecallPropGround; delete g.__canalRecallFrontCoplanar; delete g.__canalRecallFrontTone; }
+  } finally { delete schemes.__canalRecallTradeSchemes; delete g.__canalRecallChainFronts; delete g.__canalRecallShop3dInteriors; delete g.__canalRecallSignFlush; delete g.__canalRecallNoEmptyBoard; delete g.__canalRecallPropGround; delete g.__canalRecallFrontCoplanar; delete g.__canalRecallFrontTone; }
 });
 
 // Named regression dbe03a9d (David 12-11, Kinkerstraat by INDIANAWEG, "texture fighting"): with frontCoplanar on (the

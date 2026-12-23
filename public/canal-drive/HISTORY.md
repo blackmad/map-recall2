@@ -190,6 +190,206 @@ Gameplay pass 3, part 2 (https://claude.ai/artifact/Y3xY2Uk2TA9KuNce3v7DSJ; Davi
   setup stay on G. The parameter is dropped once used, so a reload is a plain reload. `?teach=` is kept for the tab, since route setup
   clears the address.
 - `tests/e2e/teach-first.spec.ts` walks a whole first ride, desktop and phone. Transit, Free Ride and delivery rounds are unchanged.
+## Shops by trade: the right goods, several fronts, chain logos (2026-12-22)
+
+David on the HEMA of the Jan Pieter Heijestraat: "this hema interiror is bad - reads too much like a souveneer store". And from the 19 December backlog:
+split "Boutique", rework the butcher, deli, wine and book fronts.
+- **Goods that don't fit (about 55 buildings).** The room kit had one kind, `variety`, for every general store, stocked from the gift shop (printed shirts,
+  teddy bears, spinners). HEMA is now `department`, Action and Zeeman `discount`, Blokker, Dille & Kamille and Duikelman `housewares`
+  (`roomKit/trades/dept.ts`: white shelves, one product in one colour to a stretch). HEMA was checked against photos of the Stansted, Schiphol and
+  Amsterdam Centraal branches on Commons: red offer signs over steel trays, small clothes on the wall. Found by listing each kind's most common chains; the same list showed
+  Simon Meijssen, a bakery, with dresses, and a GP's practice with dentist's chairs.
+- **Chains in their own colours.** `roomKit/chainRooms.ts` fixes a known chain's kind, look and accent; Lidl's was green in one street, orange in the next.
+  `chainRooms.test.ts` holds them to the chain table.
+- **Boutique split.** `scripts/retail-ground/build-boutique-split.ts --stage` moved 360 of 1,016 to what they sell, by name and source category
+  (receipts in `data/retail-ground/boutique-split.json`). New rooms for children's clothes, second-hand, bags and lingerie (`trades/wear.ts`).
+- **MediaMarkt and Decathlon.** De Opgang's window bays stand 0.62 m before its entrances, so one shop had two rooms. Bays of a shop within 1 m in depth
+  (`BAY_STEP_M`, roomKit/slots.ts) share a room that starts at the inner line; both chains have their own goods, not an office.
+- **Tea, coffee and herbs.** 91 rows read as a deli; about 40 sell one thing. Two new rooms (`trades/brew.ts`: `teaShop` with tins and little drawers,
+  `roastery` with bean silos and a drum roaster), and `CHAIN_ROOMS` sends each by the name on its board, checked against its OSM shop tag: Jacob Hooy, 't Zonnetje,
+  Badeta; espresso bars, cheese shops and Holland & Barrett go to rooms that were there. The front stays the deli's; no template was added.
+- **Several fronts to a trade.** `tradeSchemes.ts`: 12 trades have four to eight schemes of board, letters, frame and face, chosen by the shop's name and
+  building. A colour measured on a photo, a chain and a board survey win. `?tradeSchemes=0` is the old way.
+- **Logos.** 77 from the chains' own sites and Commons (`import-own-site-logos.ts`, then `build-chain-logos.ts --publish --incremental`). A shop with a chain's
+  name of eight letters or more is that chain whatever trade its row has (`chainWords.ts`): 224 more signs. The logo pages are layers of one texture array
+  that ends at 255, so these logos are packed smaller, five pages; the next batch needs room made first.
+
+## One shop behind all its bays (2026-12-22)
+
+David on MediaMarkt and Decathlon: "this is still doing the thing where the bays don't look continuous". In hand-made buildings 94 shops have two or more
+open bays side by side (228 bays). Two causes, both in the shared code:
+- **A window without a sign did not know its shop.** `quietFront` drops the word so that nothing is lettered, and the room kit named the room after the
+  word: the second window was a nameless shop with its own room, goods and colours. 67 of the 94. The bay now carries `shopWord`, which is never drawn.
+- **The building's dark lining stood between the bays.** Every open bay is a lined box in the model, so a joined room was cut up by dark walls. The lining
+  (`canalhouseSurface: 'void'`) is now a backdrop: near the camera only its depth is pushed back 14 m along the view ray (`CITY_LINING`, look/cityLook.ts),
+  so the live room draws over it, and where no room stands it still closes the building. No model was rebuilt.
+A room also runs on past piers up to 8 m wide (`BAY_MERGE_GAP_M`), never past another shop. `?oneShop=0` is the old way. Counted by
+`scripts/retail-bays/one-shop-census.ts`; `retailBays/oneShop.test.ts` holds the counts.
+
+## Whole names on signs, kiosks as stalls, names on glass (2026-12-22)
+
+From going round David's older shopfront notes at their real spots. Each cause was counted over the city.
+- **Names (3,951 signs):** the first data builder folded a name to bare capitals and cut it at 14 letters, and the later full-word map reached only shops
+  with a building of their own. `boardNames.ts` makes the sign from the business's name (article, &, apostrophe, accents kept; no street, canal or bridge
+  names, which the game asks for), `scripts/retail-ground/build-board-names.ts --stage` matches each sign to its OSM or Foursquare name. Rerun it after any
+  rebuild of the extract. `fitWord` never ends a shortened name on VAN or &, and drops THE before it drops the name.
+- **Hand-made fronts (note eccff7f9, De Aardige Pers):** one pane that lands on no wall kept a whole front's windows shut. Now only that pane stays shut
+  (`SPEC_DEAD_PANES`): five fronts open, eleven shop windows.
+  On a building with a second business the painted shop cell behind the front no longer opens in the window's place, and the room is the front's own
+  trade, not the neighbour's (32 fronts: bread in a restaurant, a hairdresser in a snack bar).
+- **Kiosks (note 55d1d06d):** a shop on under 25 m2 of its own, touching nothing, up to 5 m by laser, was a brick house in small. `shopKiosk.ts` draws a
+  painted box, 3.2 m at most, coloured by trade (`?shopKiosk=0`).
+- **Names on glass:** each letter carried a dark plate that only showed once the rooms behind got light. The plate is cut away in the facade shaders
+  (`GLASS_CUT_HEX`), only over a furnished room.
+- **No shopfront (`notShops.ts`):** holiday flats beside a shop had a hotel lobby (3), and the student club at the Leidsegracht (f823b322) a café front.
+## Arrivals cost the frame less: landmarks, street fronts, baked city cells (2026-12-22)
+
+Four things that arrive during a ride each held one frame. Same results, less work in the frame (4-core cloud, null GPU, one run each at the Dam):
+
+- **A baked city cell** (`bakedCoarse.ts` installNow), longest 89 to 20 ms: the worker that decodes the cell now also moves it to its place and
+  measures its bounding sphere (`worldCells.ts` placeShell), and an arriving cell's hidden flags are set from its own list instead of looking up
+  six names a building. Positions, flags and spheres of all six cells at the Dam are byte-identical.
+  On the one-minute ride of `free-ride-hitches.mjs --real`, two runs each: `baked-install` longest 88 and 80 to 5 and 9 ms, in total 520 and 505 to 35 and 66 ms.
+- **A landmark model** (`_add`), longest 57 to about 8 ms: its fade-in programs link one a task instead of all in the arrival's frame
+  (`DissolveWarmth.warmUp`; such a model still appears in one step, as before), and the building of the current destination is searched for only
+  when the resident houses have changed.
+- **House outlines for the view from high up** (`overviewFootprints.ts`), 20 to 70 ms a delivery: sorted by tile only once the camera is high enough
+  to draw them, one streamed tile a frame.
+- **A modelled street front** (`_applyChunkPandBases`), 74 to 36 ms: vertex heights are worked out once per mesh; positions hash the same.
+
+## Phones build the rider's street first, and once (2026-12-22)
+
+A touch device builds houses with one worker. It took the far shells first (1.3 to 2.7 s a tile), then the shop rooms, then the rider's own
+detail tiles (0.2 to 0.5 s), and once the ground was ready it built everything drawn so far again, to stand on it. Now:
+
+- A far shell gets no head start on touch (`coarseHoleBonusM`), and a room waits for the shell of the houses it belongs to (`shellMissingAt`);
+  without that second rule a shopping street had its rooms 15 s before its houses.
+- `ThreeBuildings.expectGround`: a chunk installed while the ground loads keeps its positions and is lifted in place. `ownWorldView`
+  `liftArrivedRelief` lifts as each relief tile arrives, in slices; `surfaceRevision` alone moved too late and left rooms too low.
+
+Load lab, phone size, 20 Mbps, null GPU, shipped branch before and this after: at Prins Hendrikkade 0 of 5 detail tiles were there when the ride
+started, now 3 to 5 (4 runs); on the Korte Stormsteeg 0 of 6, now 2 of 4 (one run each); houses built again 2 to 6 chunks, now none.
+The ride itself starts at the same time. The finished picture differs by 0.3 %, and all 871 buildings compared stand at the same height.
+The price: far shells other than the rider's own come later (1 of 4 at the start, was all 4); the compiled city draws them meanwhile.
+`groundLateLift.test.ts` pins the lifting. Desktop order is unchanged.
+
+## The street network is built in a worker (2026-12-22)
+
+`routing/roadWorldWorker.ts` turns the street file into the road graph, the surface index, the ferry links and the walking links, which took the
+main thread 3 to 5 s at every start. The record is byte-identical over the whole city (72,739 segments, 34 ferry links, 507 walking links); if
+the worker fails, the page builds it as before. `?roadWorker=0` turns it off. Load lab: a phone's ride starts at 19.2 and 19.3 s, before
+19.6 and 20.3; no change on desktop, where loading waits for the ground instead.
+
+## Early loading: phones only, until a desktop is timed (2026-12-22)
+
+Two of the changes below share the processor with the street graph and made a desktop ride start later on the cloud machine: the camera that
+heads for the start at once (1 to 2 s) and the facade pictures painted in a worker (2 to 7 s). `earlyLoad.ts` keeps both for touch devices;
+`?earlyLoad=1` turns them on anywhere, `?earlyLoad=0` off, `?atlasWorker=1|0` the second alone. The faster ground build, the preloaded street
+file and the setup picture stay on everywhere. Load lab, desktop as shipped, before and after in turns, two runs each:
+
+| Desktop, 50 Mbps | before | after |
+| --- | --- | --- |
+| Ride starts | 21.3 s; 20.5 s | 19.2 s; 20.2 s |
+| First ground cell drawn | 34.0 s; 41.9 s | 21.2 s; 22.1 s |
+
+So most of the desktop's gain came from the faster build. To turn it on there: `scripts/perf/load-lab` with `--gpu` on a real desktop,
+`--qs earlyLoad=1` against `--qs earlyLoad=0`.
+
+## Regrouping nearby houses: the shops' neighbours are remembered (2026-12-22)
+
+Every few seconds of a ride the set of shops that get a room changes, and each time every such shop's neighbours were searched again: an index
+over hundreds of houses and three rings of touching, about three quarters of the regroup. `RoomGrouper` (roomGroups.ts) keeps the index and
+the answers with the list they came from, which stays the same array until its houses change; a test rides past 60 shops, with a house
+replaced, a shop closed and an outline changed in between, and gets the lists worked out afresh every metre. One-minute ride in the cloud
+(`free-ride-hitches.mjs`, now with `PW_CHROME` and `PW_ANGLE=null`), one run each: `buildings.setDetailCentre` median 15 to 2.4 ms, longest 135 to
+10 ms, 869 to 106 ms in total. The machine draws about one frame a second, so the times compare with each other, not with a real ride; part
+of the gain is the facade painting that no longer shares the thread. Longest left there: `landmarks._add` 74 ms, `baked.frame` 42 ms.
+
+## Wall and window pictures painted in a worker (2026-12-22)
+
+No house is drawn before the 251 facade cells (walls, windows, roofs, shop fronts) are painted, and a first visit painted them on the main
+thread: 3 to 4 s of work in 6 ms slices, stretched to 20 s and more by a busy start. `look/atlasWorker.ts` now runs the same painter in a
+worker of its own, which ends when it is done (`look/atlasPaint.ts`; `?atlasWorker=0`, no OffscreenCanvas or a failed worker paint on the
+page as before). Load lab, cloud without a graphics card, two runs each: houses can be drawn after 16.2 and 16.5 s on a phone (23.0 and 25.0
+before), after 16.6 and 18.2 s on desktop (before: not within 12 s of the ride's start, 33 s). The phone's ride starts as before; the desktop's
+starts 2 to 7 s later there (23.5 and 27.3 s, from 20.4 and 21.1), because its houses are now put in place before the start instead of after it.
+Not timed on a real graphics card.
+- **The picture:** 0.3 % of the colour values differ, nearly all by under 10 of 255 along curtain and frame edges; masks are identical. The brick
+  photo is scaled on the page and sent along: a worker's bitmap scaled visibly rougher (up to 46 levels in the joints).
+- **Trap:** without GPU compositing, Chrome makes the first use of every worker canvas, and every draw from one worker canvas to another, wait for
+  the page's main thread: 27 s in one busy start. `atlasWorkerEnv.ts` reuses canvases and hands finished cells over as pixels.
+
+## Trees: the kept set rests (2026-12-22)
+
+Every frame of a ride tested every tree part near the view's edge only to find that the set drawn already held all of them. `ViewRest`
+(treeCells.ts) keeps the view the set was last proved for with 15 to 30 m to spare, and bounds how far the present view's planes have moved
+from it over the whole batch; within the spare metres nothing is tested, for a second at most. The picture is the same: a test rides 1,200
+frames, with a sharp turn and a jump, and checks every instance. `tree-hook-bench.ts --trees 8000`, now with a ten-second ride (cloud, two
+runs each): the trees' share of a frame, median 0.31 and 0.53 ms before, 0.05 ms after; mean 0.50 and 0.70 ms, now 0.28. The worst frames
+(p99 about 3 ms, when a set is chosen anew) are unchanged. The bench had stopped placing its trees; it waits for them again.
+
+## The first street, sooner (2026-12-22)
+
+Measured with a new load lab (`scripts/perf/load-lab/`: a local HTTP/2 server with a set bandwidth and delay, a browser driver, a per-thread
+profile reader; README there). Cold start of a share link at Prins Hendrikkade, 4-core cloud machine, null GPU, so slower than a real desktop:
+
+| | before | after |
+| --- | --- | --- |
+| Desktop, 50 Mbps: first ground cell drawn | 43.7 s; not within 47 s | 24.2 s; 25.3 s |
+| Desktop: ride starts | 20.9 s; 22.9 s | 23.0 s; 24.0 s |
+| Phone, 20 Mbps: first ground cell drawn | not within 37 s | 27.4 s |
+| Phone: ride starts | 23.1 s | 21.8 s |
+
+- **The cause:** the hold gives up after 10 s, and the ground was never near. The workers spent the first 10 s on the default city centre
+  (Rembrandtplein), because the view's camera went to the start only once the street graph stood; then one cell took 15 to 25 s of CPU.
+- **The camera goes to the start at once** (`engine/startCentre.ts`): from the `#race=` link when the view is made, else when a start is picked
+  (`headForStart`). The houses still wait for the real pose: planned that early they shared the main thread with the street graph, and the ride
+  started 1 to 2 s later with its walls no sooner.
+- **The street file is preloaded** from the page's head: in at 1.1 s, was asked for at 2.8 to 3.6 s. A share link no longer loads the setup's picture (0.5 MB).
+- **A cell builds in a little over half the time, byte for byte the same** (17 cells hashed, `hash-cells.ts --compare`): box rejects before segment
+  crossings, rings indexed by band or square, `GroundSurface.locate`'s index from 32 stations and its last eight answers kept.
+- **The price:** on four cores the ground now works beside the street graph, and a desktop ride starts 1 to 2 s later. Not timed on a real Mac or phone.
+- **Not worth it:** shipping built ground cells. One LOD 0 cell is 46 to 96 MB raw and 12 to 23 MB in brotli, against about 1.5 MB of sources.
+## Green brick and buildings that are gone (random ride 7, 2026-12-22)
+
+`ride:random -- --seed 419`, 11 pictures looked at.
+
+- **Green brick on homes built since 2005** (Meer en Vaart, 7,635 buildings; `contemporaryFamily.ts`, `greenBrick`). 85 % of them have no reading of their own
+  and drew one of 94 walls measured in the new districts. 16 of those readings are green to the eye: brown brick in open shade, or glass. 48 buildings that drew one were looked up on street
+  photos: none is green, most are red-brown, dark brown or buff. A green reading now stays on the building it was read from. Outside the new districts a building
+  takes its run's measured brick, else a brick of the period, because a third of the measured ones are IJburg's greys.
+- **Buildings that no longer stand** (`check:torn-down`, `scripts/remove-torn-down.ts`, list in `scripts/data/torn-down.json`). 1,372 buildings in our tiles are gone from the
+  register: 710 left nothing, 129 stood inside the building that replaced them, 273 are building sites. On 24 aerial photos about 18 plots are bare; the rest is newer than the photo.
+  260 are held: the register shows a finished new building there that we do not draw yet.
+- **Streets through solid buildings** (`check:street-passages`, `seenPassages.ts`, `scripts/find-street-passages.ts`). Grey squares in the sky at the Radioweg were a hall seen from inside. 349 stretches of street
+  run through 176 solid buildings with no passage tag in OpenStreetMap. A street panorama taken inside a building's outline proves the street goes through: 50 buildings, opened by `cut-building-passages.ts`
+  (Meerhuizenstraat, Potvisstraat, Slotermeerlaan, Discusstraat, Burgemeester Stramanweg). The other 126 are on the board.
+- **The split outlines of the false alleys are back** (held out of group 587). The overlap at pand 0363100012099406 was two closing strips on one line, one for each neighbour stacked on the same footprint. `sliverSeams.ts` now
+  draws one strip a mouth: none where a slit hands over to the next pair, none behind another building's wall, the tallest where strips lie on one line.
+
+## Gaps between houses, office entrances and closed gardens (random ride 6, 2026-12-22)
+
+Three open lines of the board, and a fault met on random ride 6 (`ride:random -- --seed 207` and `--seed 311`, 16 pictures looked at).
+
+- **Gaps between neighbouring houses: 1,495 that show from outside, now 92** (`check:house-slits`). The old audit's 5,800 measured how far apart
+  two buildings' nearest walls stand, which also counts places inside a block where neither draws its party wall. `slitAt`
+  (`partyWallGaps.ts`) looks instead: rays from a metre outside, between the two outlines, that cross no wall of any building.
+  The cause: `sliverSeams.ts` closes a slit with a strip at each mouth, but skipped the whole slit when one end was under 2 cm or the two
+  outlines crossed there. Two outlines are seldom parallel, so most were skipped. Each mouth is now judged alone, and up to 60 cm
+  (was 40): in the street photos of gaps that wide the fronts meet. In Durgerdam a few wooden houses really stand a hand apart; those close too.
+  The list `scripts/feedback/house-slits.known.json` covers the city, the gate runs two centre tiles, the whole city takes 11 minutes in four shards.
+- **One main entrance per office, school or hall** (`officeEntrance.ts`, `?officeEntrance=0` off). The house grammar gives every street wall a door,
+  and a long one a door every few bays: 20,620 on the city's offices, 5,213 now. It stands in the middle bay of the longest wall on the nearest
+  street, under a slab. Shops in the ground floor keep their own doors.
+- **Offices that stood as flats** (Ankerweg, pand 0363100012255036, 210,000 m2 of offices with sash windows and front doors). A pand cut
+  into pieces was judged piece by piece: a piece has no year in our facts, and one that starts above the street failed the rule. `extend-from-bag.ts` now takes
+  the register's year and judges the pieces as one building: 184 more buildings are offices.
+- **A building stored in pieces has one year and one wall** (`pieceOwnerId`, `pieceFacts.test.ts`). Pieces (`part:`, `passage:`, `tower:`, 1,755 citywide)
+  looked their facts up under their own id, so none had a building year: each drew as post-war housing in a wall colour of its own. They now take
+  their building's row, seed and wall run; a new building without a row uses the year on its pieces. Passages of OSM buildings without a known year still have none.
+- **Closed gardens are off the walk links.** The v2 links came from an extract without access tags. `review-walk-access.ts` read the tags of all
+  657 ways from OpenStreetMap: 27 are private or for customers only. The Hortus (1.1 km of paths behind its ticket desk) and customers-only grounds at the
+  Kruislaan are gone, one link lost 6 paths, 90 links are left.
 
 ## Upstairs windows above shops are back (2026-12-22)
 
