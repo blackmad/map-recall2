@@ -144,4 +144,6 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   // (David, 2026-12-23: "takumi is still there"), so no rename there.
   { note: 'jobA-20261223', place: 'Kinkerstraat 209 (Specsavers)', pand: P('012130890'), why: 'job A high-confidence (two independent sources agree): Specsavers at Kinkerstraat 209, not Pearle; chain word swap on the same optician row',
     row: { template: 'optician', word: '@specsavers' } },
+  { note: 'jobA-20261223', place: 'Kinkerstraat 21H (Salumeria Italiana)', pand: P('012165338'), why: 'job A high-confidence, confirmed by David 2026-12-23: Salumeria Italiana at Kinkerstraat 21H, not SILKTHAI; single row with no competing units, trade changed to an Italian deli',
+    row: { template: 'deli', word: 'SALUMERIA ITALIANA' } },
 ];
