@@ -1188,7 +1188,7 @@ function dropNeedles(id:string){
 // Models built in this run with holes cut in their walls: their far stand-ins are simplified from the wall without the holes (lod1-sources.ts), or
 // the simplifier drops the glass before the hole and the street shows through (zwembad-bijlmer, 2026-12-22).
 const cutModels=new Set<string>();
-const CUT_14BIT_IDS=new Set(['boomkerk','royal-theater-carre','conservatorium','zwembad-bijlmer']);
+const CUT_14BIT_IDS=new Set(['boomkerk','conservatorium','zwembad-bijlmer']);
 async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=true,cut=true){
  triReport(id);
  if(snap)dropNeedles(id);

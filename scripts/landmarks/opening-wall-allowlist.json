@@ -71,10 +71,6 @@
   "beest-het-lab": {
    "outside": 4
   },
-  "begijnhofkapel": {
-   "poke": 15,
-   "outside": 1
-  },
   "beta-boulders": {
    "outside": 1
   },
@@ -547,17 +543,9 @@
   "rembrandt-tower": {
    "float": 2
   },
-  "rode-hoed": {
-   "outside": 1
-  },
   "ronde-lutherse-kerk": {
    "poke": 4,
    "outside": 2
-  },
-  "royal-theater-carre": {
-   "float": 7,
-   "poke": 1,
-   "outside": 1
   },
   "scheepvaarthuis": {
    "outside": 85
@@ -704,10 +692,6 @@
   },
   "wtc-amsterdam": {
    "poke": 36
-  },
-  "zevenlandenhuizen": {
-   "poke": 11,
-   "outside": 22
   }
  }
 }

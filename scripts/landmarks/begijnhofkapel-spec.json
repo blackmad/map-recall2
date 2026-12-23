@@ -36,8 +36,8 @@
     "modifications": "Original texture-free reconstruction. Exact sharedBAG plan, two bent three-bay fronts, Empire windows and projecting stone portal. Authored simplified rear roof/wall divisions within current3DBAG height; church has no spire. EnglishReformedChurch and neighboring houses retained."
   },
   "materialOverrides": {
-    "brick": "#b08468",
-    "greyBrick": "#8a7265",
+    "brick": "#a0836f",
+    "greyBrick": "#80706a",
     "red": "#a8644e",
     "ochre": "#a87a5f",
     "stone": "#cdb98f",

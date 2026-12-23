@@ -4719,8 +4719,8 @@
     },
     "bagYear": 1671,
     "materialOverrides": {
-      "brick": "#b08468",
-      "greyBrick": "#8a7265",
+      "brick": "#a0836f",
+      "greyBrick": "#80706a",
       "red": "#a8644e",
       "ochre": "#a87a5f",
       "stone": "#cdb98f",

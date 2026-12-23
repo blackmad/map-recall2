@@ -206,6 +206,9 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // round 9 (2026-12-23)
   'de-balie': 600, ketelhuis: 450, 'madame-tussauds': 750, 'monk-amsterdam': 550, 'fire-station-willem': 600, muiderkerk: 1200, 'roeterseiland-rec-a': 700,
   'nfta-markenplein': 550, 'sint-nicolaaslyceum': 600, 'westerdok-4': 700,
+  // round 11 (2026-12-23)
+  'begijnhofkapel': 600, 'rode-hoed': 500, 'royal-theater-carre': 700, 'zevenlandenhuizen': 450, 'bitterzoet': 400, 'diamant-museum': 450,
+  'nieuwe-herengracht-93-143': 450,
   // round 10 (2026-12-23)
   'atrium-zuidas': 800, 'oude-turfmarkt-139': 800, 'binnengasthuis-kloveniersburgwal': 750, 'krakeling-passeerdersstraat': 700,
   'herengracht-155-165': 400,

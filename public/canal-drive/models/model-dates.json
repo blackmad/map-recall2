@@ -887,8 +887,8 @@
       "dateSource": "asset-update"
     },
     "begijnhofkapel": {
-      "updatedAt": "2026-10-20T10:12:58.040Z",
-      "version": "4c715175e2b3ccf9",
+      "updatedAt": "2026-12-23T07:35:37.781Z",
+      "version": "686ecdff173dc132",
       "dateSource": "asset-update"
     },
     "begijnhofkapel.lod1": {
@@ -1137,8 +1137,8 @@
       "dateSource": "asset-update"
     },
     "bitterzoet": {
-      "updatedAt": "2026-12-14T08:06:27.144Z",
-      "version": "6c90e377cc576263",
+      "updatedAt": "2026-12-23T07:34:20.833Z",
+      "version": "0dc7f50ade154174",
       "dateSource": "asset-update"
     },
     "bitterzoet.lod1": {
@@ -2967,8 +2967,8 @@
       "dateSource": "asset-update"
     },
     "diamant-museum": {
-      "updatedAt": "2026-12-13T21:53:05.313Z",
-      "version": "9f65c206c635c7e6",
+      "updatedAt": "2026-12-23T07:34:05.465Z",
+      "version": "cd8b914c07fc2da4",
       "dateSource": "asset-update"
     },
     "diamant-museum.lod1": {
@@ -3822,13 +3822,13 @@
       "dateSource": "asset-update"
     },
     "fire-station-hendrik.lod1": {
-      "updatedAt": "2026-12-23T03:35:58.032Z",
-      "version": "115ae01f51f1fd9b",
+      "updatedAt": "2026-12-23T07:20:42.101Z",
+      "version": "4caea95406941649",
       "dateSource": "asset-update"
     },
     "fire-station-hendrik.lod2": {
-      "updatedAt": "2026-12-23T03:57:29.480Z",
-      "version": "c21da439d7754aca",
+      "updatedAt": "2026-12-23T07:20:43.569Z",
+      "version": "c2b74c66afbcc3b9",
       "dateSource": "asset-update"
     },
     "fire-station-ijsbrand": {
@@ -4312,8 +4312,8 @@
       "dateSource": "asset-update"
     },
     "gratama-mozartkade": {
-      "updatedAt": "2026-12-09T13:08:57.041Z",
-      "version": "32ad14cd67bd40c8",
+      "updatedAt": "2026-12-23T07:34:24.737Z",
+      "version": "d41c104ea1326ef0",
       "dateSource": "asset-update"
     },
     "gratama-mozartkade.lod1": {
@@ -5617,8 +5617,8 @@
       "dateSource": "asset-update"
     },
     "harmoniehof-west": {
-      "updatedAt": "2026-12-06T21:29:30.826Z",
-      "version": "dd5818c73421184e",
+      "updatedAt": "2026-12-23T07:34:23.641Z",
+      "version": "c58ce74a847e756d",
       "dateSource": "asset-update"
     },
     "harmoniehof-west.lod1": {
@@ -7742,8 +7742,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-2-30": {
-      "updatedAt": "2026-12-22T15:03:28.453Z",
-      "version": "49cc3b4a5fc6c70c",
+      "updatedAt": "2026-12-23T07:34:26.621Z",
+      "version": "31f890af8d9f80e5",
       "dateSource": "asset-update"
     },
     "kinkerstraat-2-30.lod1": {
@@ -7962,8 +7962,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84": {
-      "updatedAt": "2026-12-22T15:03:28.557Z",
-      "version": "a1a7db0d9150b714",
+      "updatedAt": "2026-12-23T07:34:27.765Z",
+      "version": "84be7bfbf84bf178",
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84.lod1": {
@@ -7977,8 +7977,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-65-87": {
-      "updatedAt": "2026-12-22T15:03:27.401Z",
-      "version": "c080d8bbed86d8e4",
+      "updatedAt": "2026-12-23T07:34:29.341Z",
+      "version": "8177d9a390d335f9",
       "dateSource": "asset-update"
     },
     "kinkerstraat-65-87.lod1": {
@@ -10112,8 +10112,8 @@
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143": {
-      "updatedAt": "2026-12-11T10:41:53.820Z",
-      "version": "0614f86ed3db8281",
+      "updatedAt": "2026-12-23T07:34:25.685Z",
+      "version": "57169cb5153464e5",
       "dateSource": "asset-update"
     },
     "nieuwe-herengracht-93-143.lod1": {
@@ -12667,8 +12667,8 @@
       "dateSource": "asset-update"
     },
     "rode-hoed": {
-      "updatedAt": "2026-12-13T21:29:57.401Z",
-      "version": "aad40b55bc5a3e2d",
+      "updatedAt": "2026-12-23T07:34:08.309Z",
+      "version": "4d81635b0b611c31",
       "dateSource": "asset-update"
     },
     "rode-hoed.lod1": {
@@ -12877,8 +12877,8 @@
       "dateSource": "asset-update"
     },
     "royal-theater-carre": {
-      "updatedAt": "2026-12-13T21:30:16.161Z",
-      "version": "4b92e4ad24b08eb7",
+      "updatedAt": "2026-12-23T07:35:22.185Z",
+      "version": "5b531763a8b328ae",
       "dateSource": "asset-update"
     },
     "royal-theater-carre.lod1": {
@@ -16382,8 +16382,8 @@
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen": {
-      "updatedAt": "2026-12-22T15:51:41.709Z",
-      "version": "4a7ea9981a570681",
+      "updatedAt": "2026-12-23T07:34:09.881Z",
+      "version": "2fb615ebe1ddd2fc",
       "dateSource": "asset-update"
     },
     "zevenlandenhuizen.lod1": {

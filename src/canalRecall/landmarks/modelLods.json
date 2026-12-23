@@ -1612,15 +1612,16 @@
   }
  },
  "begijnhofkapel": {
-  "sourceHash": "4c715175e2b3ccf9",
+  "sourceHash": "686ecdff173dc132",
   "buildVersion": 2,
-  "bytes": 35248,
-  "triangles": 1589,
+  "bytes": 82720,
+  "triangles": 3744,
   "lod2": {
-   "sourceHash": "4c715175e2b3ccf9",
+   "sourceHash": "686ecdff173dc132",
    "buildVersion": 6,
-   "bytes": 6044,
-   "triangles": 232
+   "bytes": 15124,
+   "triangles": 426,
+   "cap": 600
   }
  },
  "huis-de-pinto": {
@@ -1726,15 +1727,16 @@
   }
  },
  "rode-hoed": {
-  "sourceHash": "aad40b55bc5a3e2d",
+  "sourceHash": "4d81635b0b611c31",
   "buildVersion": 2,
-  "bytes": 39576,
-  "triangles": 945,
+  "bytes": 44480,
+  "triangles": 2307,
   "lod2": {
-   "sourceHash": "aad40b55bc5a3e2d",
+   "sourceHash": "4d81635b0b611c31",
    "buildVersion": 6,
-   "bytes": 8948,
-   "triangles": 407
+   "bytes": 12552,
+   "triangles": 436,
+   "cap": 500
   }
  },
  "theater-amsterdam": {
@@ -1938,15 +1940,17 @@
   }
  },
  "royal-theater-carre": {
-  "sourceHash": "4b92e4ad24b08eb7",
-  "buildVersion": 2,
-  "bytes": 66004,
-  "triangles": 2307,
+  "sourceHash": "5b531763a8b328ae",
+  "buildVersion": 3,
+  "bytes": 153900,
+  "triangles": 11076,
+  "far": true,
   "lod2": {
-   "sourceHash": "4b92e4ad24b08eb7",
+   "sourceHash": "5b531763a8b328ae",
    "buildVersion": 6,
-   "bytes": 15776,
-   "triangles": 712
+   "bytes": 17588,
+   "triangles": 695,
+   "cap": 700
   }
  },
  "sint-nicolaas": {
@@ -3529,17 +3533,17 @@
   }
  },
  "zevenlandenhuizen": {
-  "sourceHash": "4a7ea9981a570681",
+  "sourceHash": "2fb615ebe1ddd2fc",
   "buildVersion": 3,
-  "bytes": 162944,
-  "triangles": 7852,
+  "bytes": 139452,
+  "triangles": 7530,
   "far": true,
   "lod2": {
-   "sourceHash": "4a7ea9981a570681",
+   "sourceHash": "2fb615ebe1ddd2fc",
    "buildVersion": 6,
-   "bytes": 14792,
-   "triangles": 404,
-   "cap": 600
+   "bytes": 17200,
+   "triangles": 432,
+   "cap": 450
   }
  },
  "klimhal": {
@@ -6282,15 +6286,16 @@
   }
  },
  "bitterzoet": {
-  "sourceHash": "6c90e377cc576263",
+  "sourceHash": "0dc7f50ade154174",
   "buildVersion": 2,
-  "bytes": 52164,
-  "triangles": 1203,
+  "bytes": 56236,
+  "triangles": 2314,
   "lod2": {
-   "sourceHash": "6c90e377cc576263",
+   "sourceHash": "0dc7f50ade154174",
    "buildVersion": 6,
-   "bytes": 7224,
-   "triangles": 146
+   "bytes": 11792,
+   "triangles": 341,
+   "cap": 400
   }
  },
  "skatecafe": {
@@ -6461,15 +6466,16 @@
   }
  },
  "diamant-museum": {
-  "sourceHash": "9f65c206c635c7e6",
+  "sourceHash": "cd8b914c07fc2da4",
   "buildVersion": 2,
-  "bytes": 74712,
-  "triangles": 2777,
+  "bytes": 59404,
+  "triangles": 2480,
   "lod2": {
-   "sourceHash": "9f65c206c635c7e6",
+   "sourceHash": "cd8b914c07fc2da4",
    "buildVersion": 6,
-   "bytes": 9092,
-   "triangles": 262
+   "bytes": 14996,
+   "triangles": 422,
+   "cap": 450
   }
  },
  "politiebureau-raampoort": {
@@ -8512,16 +8518,16 @@
   }
  },
  "harmoniehof-west": {
-  "sourceHash": "dd5818c73421184e",
+  "sourceHash": "c58ce74a847e756d",
   "buildVersion": 3,
-  "bytes": 184340,
-  "triangles": 13077,
+  "bytes": 315156,
+  "triangles": 22540,
   "far": true,
   "lod2": {
-   "sourceHash": "dd5818c73421184e",
+   "sourceHash": "c58ce74a847e756d",
    "buildVersion": 6,
-   "bytes": 18428,
-   "triangles": 741,
+   "bytes": 11012,
+   "triangles": 333,
    "cap": 600
   }
  },
@@ -9927,16 +9933,16 @@
   }
  },
  "nieuwe-herengracht-93-143": {
-  "sourceHash": "0614f86ed3db8281",
+  "sourceHash": "57169cb5153464e5",
   "buildVersion": 2,
-  "bytes": 55052,
-  "triangles": 2500,
+  "bytes": 124124,
+  "triangles": 6529,
   "lod2": {
-   "sourceHash": "0614f86ed3db8281",
+   "sourceHash": "57169cb5153464e5",
    "buildVersion": 6,
-   "bytes": 18164,
-   "triangles": 600,
-   "cap": 600
+   "bytes": 14636,
+   "triangles": 445,
+   "cap": 450
   }
  },
  "nieuwe-herengracht-181-235": {
@@ -10127,15 +10133,16 @@
   }
  },
  "gratama-mozartkade": {
-  "sourceHash": "32ad14cd67bd40c8",
-  "buildVersion": 2,
-  "bytes": 85560,
-  "triangles": 5452,
+  "sourceHash": "d41c104ea1326ef0",
+  "buildVersion": 3,
+  "bytes": 134664,
+  "triangles": 8253,
+  "far": true,
   "lod2": {
-   "sourceHash": "32ad14cd67bd40c8",
+   "sourceHash": "d41c104ea1326ef0",
    "buildVersion": 6,
-   "bytes": 16148,
-   "triangles": 597,
+   "bytes": 15128,
+   "triangles": 599,
    "cap": 600
   }
  },
@@ -11709,15 +11716,16 @@
   }
  },
  "kinkerstraat-65-87": {
-  "sourceHash": "c080d8bbed86d8e4",
-  "buildVersion": 2,
-  "bytes": 64380,
-  "triangles": 3700,
+  "sourceHash": "8177d9a390d335f9",
+  "buildVersion": 3,
+  "bytes": 238132,
+  "triangles": 14032,
+  "far": true,
   "lod2": {
-   "sourceHash": "c080d8bbed86d8e4",
+   "sourceHash": "8177d9a390d335f9",
    "buildVersion": 6,
-   "bytes": 12360,
-   "triangles": 400,
+   "bytes": 20568,
+   "triangles": 556,
    "cap": 400
   }
  },
@@ -11894,28 +11902,30 @@
   }
  },
  "kinkerstraat-2-30": {
-  "sourceHash": "49cc3b4a5fc6c70c",
-  "buildVersion": 2,
-  "bytes": 76952,
-  "triangles": 4613,
+  "sourceHash": "31f890af8d9f80e5",
+  "buildVersion": 3,
+  "bytes": 187432,
+  "triangles": 11626,
+  "far": true,
   "lod2": {
-   "sourceHash": "49cc3b4a5fc6c70c",
+   "sourceHash": "31f890af8d9f80e5",
    "buildVersion": 6,
-   "bytes": 12304,
-   "triangles": 399,
+   "bytes": 20612,
+   "triangles": 640,
    "cap": 400
   }
  },
  "kinkerstraat-56-84": {
-  "sourceHash": "a1a7db0d9150b714",
-  "buildVersion": 2,
-  "bytes": 71960,
-  "triangles": 4175,
+  "sourceHash": "84be7bfbf84bf178",
+  "buildVersion": 3,
+  "bytes": 188576,
+  "triangles": 11774,
+  "far": true,
   "lod2": {
-   "sourceHash": "a1a7db0d9150b714",
+   "sourceHash": "84be7bfbf84bf178",
    "buildVersion": 6,
-   "bytes": 12244,
-   "triangles": 398,
+   "bytes": 19456,
+   "triangles": 593,
    "cap": 400
   }
  },
