@@ -113,6 +113,8 @@ export const RADAR_COLORS = {
   rider: '#1f1c17',
   /** Free Ride's unopened places: the HUD copper (hudTheme daylight accent). */
   place: '#b4682c',
+  /** Over everything outside a lit area. */
+  areaShade: 'rgba(31,28,23,0.45)',
 } as const;
 
 /** Stroke widths in CSS px per class index (major, secondary, tertiary, minor, service, cycle). */
@@ -240,6 +242,8 @@ export interface RadarView {
   routeIndex: number;
   /** Free Ride's collection: places in this neighbourhood not yet opened, local metres. Never named. */
   places?: readonly Vec2[] | null;
+  /** A lit area (a delivery's "roughly where"): what lies outside it is shaded. */
+  area?: { at: Vec2; radiusM: number } | null;
 }
 
 type Canvas = HTMLCanvasElement | OffscreenCanvas;
@@ -462,6 +466,18 @@ export class RadarMap {
       pathOf(split, n);
       ctx.strokeStyle = RADAR_COLORS.routeCasing; ctx.lineWidth = 6.5; ctx.stroke();
       ctx.strokeStyle = RADAR_COLORS.route; ctx.lineWidth = 4; ctx.stroke();
+    }
+    if (view.area) {
+      const o = radarOffset([view.area.at[0] - view.at[0], view.area.at[1] - view.at[1]], view.rotation, scale);
+      const ringPx = view.area.radiusM * scale;
+      ctx.beginPath();
+      ctx.arc(cx, cy, inner, 0, Math.PI * 2);
+      ctx.moveTo(cx + o[0] + ringPx, cy + o[1]);
+      ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
+      ctx.fillStyle = RADAR_COLORS.areaShade;
+      ctx.fill('evenodd');
+      ctx.beginPath(); ctx.arc(cx + o[0], cy + o[1], ringPx, 0, Math.PI * 2);
+      ctx.strokeStyle = RADAR_COLORS.place; ctx.lineWidth = 2; ctx.stroke();
     }
     // Unopened places: small copper rings; one off the radar waits on the rim, fainter, in its direction.
     if (view.places?.length) {

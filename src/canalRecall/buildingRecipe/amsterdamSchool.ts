@@ -382,15 +382,15 @@ export function balconyRunGeometry(b: NonNullable<FitReport['fronts'][number]['b
   }
   const zf = z1 - B.insetM, runs: {along: 'x' | 'z'; a: number; c: number; at: number}[] = [
     {along: 'x', a: x0 + B.insetM, c: x1 - B.insetM, at: zf}, {along: 'z', a: 0.02, c: zf, at: x0 + B.insetM}, {along: 'z', a: 0.02, c: zf, at: x1 - B.insetM}];
-  const bar = (r: typeof runs[number], t0: number, t1: number, ya: number, yb: number, w: number) => {
+  const bar = (r: typeof runs[number], t0: number, t1: number, ya: number, yb: number, w: number, caps = true) => {
     const plan: [number, number][] = r.along === 'x' ? [[t0, r.at - w / 2], [t1, r.at - w / 2], [t1, r.at + w / 2], [t0, r.at + w / 2]] : [[r.at - w / 2, t0], [r.at + w / 2, t0], [r.at + w / 2, t1], [r.at - w / 2, t1]];
-    prism(guard, plan, ya, yb);
+    prism(guard, plan, ya, yb, {top: caps, bottom: caps});
   };
   for (const r of runs) {
     bar(r, r.a - B.railDM / 2, r.c + B.railDM / 2, top - B.railHM, top, B.railDM);
     bar(r, r.a, r.c, y, y + B.baseHM, B.railDM * 0.8);
     const count = Math.max(1, Math.floor((r.c - r.a) / B.pitchM));
-    for (let k = 1; k < count; k++) { const t = r.a + (r.c - r.a) * k / count; bar(r, t - B.barM / 2, t + B.barM / 2, y + B.baseHM, top - B.railHM, B.barM); }
+    for (let k = 1; k < count; k++) { const t = r.a + (r.c - r.a) * k / count; bar(r, t - B.barM / 2, t + B.barM / 2, y + B.baseHM, top - B.railHM, B.barM, false); } // both ends stand in a rail
   }
   return {slab, guard};
 }

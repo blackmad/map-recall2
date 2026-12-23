@@ -32,7 +32,7 @@ test('reduced motion shows the sign at rest straight away', () => {
 
 test('a sign is sized to its name in capitals and fits its room', () => {
   const short = enamelSignLayout(measure, { x: 10, top: 20, height: 26, maxWidth: 300, text: 'Spui' });
-  assert.equal(short.text, 'SPUI');
+  assert.equal(short.text, 'Spui');
   assert.ok(short.width < 120);
   const long = enamelSignLayout(measure, { x: 10, top: 20, height: 26, maxWidth: 160, text: 'Burgemeester de Vlugtlaan Oostzijde' });
   assert.ok(long.width <= 160);

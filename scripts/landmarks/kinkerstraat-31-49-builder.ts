@@ -82,7 +82,7 @@ const isParty31_33 = (g: {cx: number; cz: number; len: number}) => Math.hypot(g.
 
 export function buildKinkerstraat31_49(_w: number, _d: number, b: BuildingTools) {
   const rowZone = defaultRowZone(C.brick, C.frame, UPPER);
-  buildHandBlock(b, {
+  buildHandBlock(b, {sidesFollowFront: true,
     src, fronts: [W01], wall: C.brick, roof: C.roof, ledge: C.white, setbackAbove: 14.6,
     defaults: {edge: 0.06}, gridDefaults: {edge: 0.06},
     zoned: g => (isParty31_33(g) ? {bands: [[99, C.brick]], rows: []} : rowZone(g)),

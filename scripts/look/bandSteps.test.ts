@@ -17,6 +17,7 @@ test('a good terrace passes: one line, one line over a lower neighbour, a corner
   assert.equal(bandSteps([house(0, slab(3.4, 6.4, 9.4)), house(1, slab(3.4, 6.4), { top: 9 })]).steps.length, 0, 'the taller house alone has the top band');
   assert.equal(bandSteps([house(0, slab(3.4)), house(1, {}, { nx: 1, ny: 0 })]).pairs, 0);
   assert.equal(bandSteps([house(0, slab(3.4)), house(1, {}, { run: 'other' })]).pairs, 0);
+  assert.equal(bandSteps([house(0, slab(3.4), { pand: 'p1:0' }), house(1, slab(6.9), { pand: 'p1:1' })]).pairs, 0, 'two pieces of one building');
 });
 
 const wall = (id: string, style: ExtraContext['style'], over: Partial<ExtraContext>): ExtraContext => ({ id, style, period: style, wallKey: id, f: { x0: 0, y0: 0, ux: 1, uy: 0, nx: 0, ny: -1, len: 6 }, base: 0, top: 12.6,

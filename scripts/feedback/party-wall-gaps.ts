@@ -4,6 +4,8 @@
 // both buildings reach. Prints the count of run ends over 5 cm, the split by cause, and the worst.
 //   npx tsx scripts/feedback/party-wall-gaps.ts [--tiles=8413/5384,...|--at=lng,lat] [--json=out.json] [--top=20]
 //     [--pin=<idA>|<idB>,...]   named regressions: exit 1 when a pinned pair has a run end over 5 cm (any cause)
+//     [--known [--update]]      the slits a passer-by sees (slitAt) against house-slits.known.json: only fewer
+//   npm run check:house-slits     two centre tiles of that list, in the gate; the whole city without --tiles (20 min)
 //   npm run check:party-wall-gaps   the feedback pins (db01db2e Kinkerstraat, 5f6f820c Prinsengracht; its second pair,
 //   173855 | 253893, is a jagged boundary of sub-1.5 m edges the sliver seams do not reach)
 // Causes: `data` (the footprints themselves stand apart by more than 5 cm, BAG), `drawn` (the footprints touch, the
@@ -11,11 +13,13 @@
 import '../world/useBrowserMath.js';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ratchet } from '../lib/ratchet.js';
 import { EXTRACT, ROOT, gameChain, loadTile, type Feature } from '../world/pipeline.js';
 import { shellProfiles, shellStreets } from '../world/shellBake.js';
 import { ORIGIN, buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.js';
-import { GAP_M, partyWallGaps, sharedRuns, sliceAt, type Segment, type XY } from '../../src/canalRecall/partyWallGaps.js';
+import { GAP_M, SLIT_M, partyWallGaps, sharedRuns, sliceAt, slitAt, type Segment, type XY } from '../../src/canalRecall/partyWallGaps.js';
 
+const KNOWN = path.join(ROOT, 'scripts/feedback/house-slits.known.json');
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 const tileOf = (lng: number, lat: number) => {
   const n = 2 ** 14, r = lat * Math.PI / 180;
@@ -29,6 +33,8 @@ const toLocal = ([lng, lat]: number[]): XY => [(lng - ORIGIN.lng) * KX, (lat - O
 const toLngLat = ([x, y]: XY) => [+(ORIGIN.lng + x / KX).toFixed(6), +(ORIGIN.lat + y / KY).toFixed(6)];
 const baseId = (rangeId: string) => /^(NL\.IMBAG\.Pand\.\d+|[wr]\d+)/.exec(rangeId)?.[1] ?? rangeId;
 
+type Slit = { tile: string; a: string; b: string; at: number[]; z: number; slitM: number; sep: number; cause: 'data' | 'drawn' };
+const slits: Slit[] = [];
 type Row = { tile: string; a: string; b: string; at: number[]; z: number; gapM: number; sep: number; cause: 'data' | 'drawn' };
 const rows: Row[] = [];
 let runEnds = 0, judged = 0;
@@ -43,10 +49,11 @@ for (const tile of tiles) {
   const ids = features.map(f => String((f.properties as any)?.id ?? ''));
   ids.forEach((id, i) => index.set(id, i));
   for (const r of chunk.ranges) { const i = index.get(baseId(r.id)); if (i !== undefined) owner.fill(i, r.start, r.start + r.count); }
-  const trisOf = new Map<number, number[]>();
+  const trisOf = new Map<number, number[]>(), allTris = new Map<number, number[]>();
   for (let t = 0; t + 2 < chunk.indices.length; t += 3) {
     const o = owner[chunk.indices[t]];
     if (o < 0) continue;
+    (allTris.get(o) ?? allTris.set(o, []).get(o)!).push(chunk.indices[t], chunk.indices[t + 1], chunk.indices[t + 2]);
     // Walls only (a face within ~6 deg of vertical): above the eaves a pitched roof recedes from the front by design.
     const P = chunk.positions, [i0, i1, i2] = [chunk.indices[t], chunk.indices[t + 1], chunk.indices[t + 2]];
     const ux = P[i1 * 3] - P[i0 * 3], uy = P[i1 * 3 + 1] - P[i0 * 3 + 1], uz = P[i1 * 3 + 2] - P[i0 * 3 + 2];
@@ -71,6 +78,7 @@ for (const tile of tiles) {
     for (let gx = Math.floor(Math.min(...xs) / cell); gx <= Math.floor(Math.max(...xs) / cell); gx++)
       for (let gy = Math.floor(Math.min(...ys) / cell); gy <= Math.floor(Math.max(...ys) / cell); gy++) { const key = `${gx},${gy}`; (grid.get(key) ?? grid.set(key, []).get(key)!).push(k); }
   });
+  const wallGrid = new Map<string, number[]>();
   const pairs = new Set<string>();
   for (const list of grid.values()) for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) if (ringOwner[list[i]] !== ringOwner[list[j]]) pairs.add(list[i] < list[j] ? `${list[i]},${list[j]}` : `${list[j]},${list[i]}`);
   const runs = sharedRuns(rings, [...pairs].map(s => s.split(',').map(Number) as [number, number]))
@@ -92,10 +100,29 @@ for (const tile of tiles) {
   const found = partyWallGaps(runs, cuts, heights);
   judged += found.length;
   for (const g of found) if (g.gapM > GAP_M) rows.push({ tile, a: ids[g.a], b: ids[g.b], at: toLngLat(g.at), z: g.z, gapM: +g.gapM.toFixed(3), sep: +g.sep.toFixed(3), cause: g.sep > GAP_M ? 'data' : 'drawn' });
-  if (tiles.length > 1) process.stderr.write(`${tile}: ${runs.length} runs, ${rows.length} gaps so far\n`);
+  // The slits a passer-by sees (slitAt): against every wall near the run's end, not the pair's two.
+  for (const [i, tris] of allTris) { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const v of tris) { const x = chunk.positions[v * 3], y = chunk.positions[v * 3 + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    for (let gx = Math.floor((x0 - 5) / cell); gx <= Math.floor((x1 + 5) / cell); gx++) for (let gy = Math.floor((y0 - 5) / cell); gy <= Math.floor((y1 + 5) / cell); gy++) { const key = `${gx},${gy}`; (wallGrid.get(key) ?? wallGrid.set(key, []).get(key)!).push(i); } }
+  // Under both roofs: a steep roof stands back from its party wall by design. Roof faces close a slit as walls do.
+  const eaves = (i: number) => { const e = Number((features[i].properties as any)?.roofEavesHeightM); return zRange.get(i) ? zRange.get(i)![0] + (e > 0 ? e : Infinity) : Infinity; };
+  const allCache = new Map<string, Segment[]>();
+  const allCuts = (i: number, z: number) => { const k = `${i}@${z}`; let s = allCache.get(k); if (!s) allCache.set(k, s = sliceAt(chunk.positions, allTris.get(i) ?? [], z)); return s; };
+  for (const run of runs) for (const end of [0, 1] as const) {
+    const p = end ? run.p1 : run.p0, key = `${Math.floor(p[0] / cell)},${Math.floor(p[1] / cell)}`, by = wallGrid.get(key) ?? [];
+    let worst: { slitM: number; z: number } | null = null;
+    for (const z of heights(run.a, run.b)) {
+      if (z > Math.min(eaves(run.a), eaves(run.b)) - 0.4) continue;
+      const slitM = slitAt(run, end, by.flatMap(i => allCuts(i, z)), (grid.get(key) ?? []).map(k => rings[k]));
+      if (slitM >= SLIT_M && (!worst || slitM > worst.slitM)) worst = { slitM, z };
+    }
+    if (worst) { const at = toLngLat(p), id = [ids[run.a], ids[run.b]].sort(); if (!slits.some(s => s.tile === tile && Math.abs(s.at[0] - at[0]) < 5e-6 && Math.abs(s.at[1] - at[1]) < 3e-6)) slits.push({ tile, a: id[0], b: id[1], at, z: worst.z, slitM: +worst.slitM.toFixed(2), sep: +run.sep.toFixed(3), cause: run.sep > GAP_M ? 'data' : 'drawn' }); }
+  }
+  if (tiles.length > 1) process.stderr.write(`${tile}: ${runs.length} runs, ${rows.length} gaps, ${slits.length} slits so far\n`);
 }
 const by = (c: string) => rows.filter(r => r.cause === c);
 console.log(`party-wall run ends ${runEnds}, judged (both drawn) ${judged}, over ${GAP_M * 100} cm ${rows.length}: data ${by('data').length}, drawn ${by('drawn').length}`);
+console.log(`slits a passer-by sees, ${SLIT_M * 100} cm or wider: ${slits.length} (footprints apart ${slits.filter(s => s.cause === 'data').length}, footprints touching ${slits.filter(s => s.cause === 'drawn').length})`);
+for (const s of [...slits].sort((p, q) => q.slitM - p.slitM).slice(0, Number(arg('top') ?? 20))) console.log(`  ${s.cause} ${s.slitM} m (footprints ${s.sep} m) z ${s.z} at ${s.at.join(',')} ${s.a} | ${s.b}`);
 const top = Number(arg('top') ?? 20);
 for (const r of [...rows].sort((p, q) => q.gapM - p.gapM).slice(0, top)) console.log(`  ${r.cause} ${r.gapM} m (footprints ${r.sep} m) z ${r.z} at ${r.at.join(',')} ${r.a} | ${r.b}`);
 const pins = (arg('pin') ?? '').split(',').filter(Boolean).map(p => p.split('|').map(id => (id.startsWith('NL.') || /^[wr]\d/.test(id) ? id : `NL.IMBAG.Pand.${id}`)));
@@ -105,5 +132,18 @@ for (const [a, b] of pins) {
   console.log(`pin ${a} | ${b}: ${hit.length ? `FAIL ${hit.map(r => `${r.gapM} m at z ${r.z}`).join(', ')}` : 'meets within 5 cm'}`);
   if (hit.length) failed++;
 }
-if (arg('json')) fs.writeFileSync(arg('json')!, JSON.stringify(rows, null, 1));
+if (arg('json')) fs.writeFileSync(arg('json')!, JSON.stringify({ rows, slits }, null, 1));
+// The slits a passer-by sees may only become fewer (scripts/lib/ratchet.ts), pair by pair, on the tiles of this run.
+if (process.argv.includes('--known')) {
+  const all: Record<string, Record<string, number>> = fs.existsSync(KNOWN) ? JSON.parse(fs.readFileSync(KNOWN, 'utf8')) : {};
+  const short = (id: string) => id.replace('NL.IMBAG.Pand.', '');
+  for (const tile of tiles) {
+    const now: Record<string, number> = {};
+    for (const s of slits) if (s.tile === tile) { const k = `${short(s.a)} | ${short(s.b)}`; now[k] = Math.max(now[k] ?? 0, s.slitM); }
+    const { fails, next } = ratchet(fs.existsSync(KNOWN) ? all[tile] ?? {} : null, now, 0.03);
+    if (process.argv.includes('--update')) { if (Object.keys(next).length) all[tile] = next; else delete all[tile]; continue; }
+    for (const f of fails) { console.error(`${tile} ${f.key}: slit ${f.why}`); failed++; }
+  }
+  if (process.argv.includes('--update')) fs.writeFileSync(KNOWN, `${JSON.stringify(Object.fromEntries(Object.entries(all).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1)}\n`);
+}
 if (failed) process.exit(1);

@@ -151,9 +151,10 @@ const disc = (cx: number, cz: number, r: number, out: number, hex: string, n = 1
 
 /**
  * `opts.rooms` (specRooms.ts, `?specRooms`): the shop windows' glass is left open for a room behind it: no glass box or
- * sheen there, the wall slab cut round it, and the panes returned as the front's `roomGlass`. Absent, as before.
+ * sheen there, the wall slab cut round it, and the panes returned as the front's `roomGlass`. A function picks the panes by
+ * their number (specOpenPanes). Absent, as before.
  */
-export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: StorefrontWall, opts: { rooms?: boolean } = {}): Front {
+export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: StorefrontWall, opts: { rooms?: boolean | ((pane: number) => boolean) } = {}): Front {
   const GLASS = spec.glass ?? DARK_GLASS;
   const L = wall.lengthM, h = spec.heightM ?? 3.6;
   const half = Math.min(3.5, L / 2);
@@ -218,8 +219,9 @@ export function compileStorefront(_slug: string, spec: StorefrontSpec, wall: Sto
   // glass rather than a painted panel even in flat light.
   const REC = OUT - 0.045, SHEEN = mixHex(GLASS, '#c8d4de', 0.3);
   const roomGlass: SpecGlassRect[] = [];
+  let pane = 0;
   const glassPane = (g0: number, g1: number, z0: number, z1: number, out: number, room = false) => {
-    if (room && opts.rooms && !spec.rollers && !spec.facade) { roomGlass.push([g0, g1, z0, z1]); return; }
+    if (room && opts.rooms && !spec.rollers && !spec.facade && (opts.rooms === true || opts.rooms(pane++))) { roomGlass.push([g0, g1, z0, z1]); return; }
     boxes.push({ x0: g0, x1: g1, z0, z1, out0: WALL, out1: out, hex: GLASS });
     const w = g1 - g0, hh = z1 - z0;
     if (w > 0.4 && hh > 0.6) faces.push({ points: [[g0 + 0.55 * w, z1 - 0.04], [g0 + 0.8 * w, z1 - 0.04], [g0 + 0.38 * w, z0 + 0.3 * hh], [g0 + 0.13 * w, z0 + 0.3 * hh]], out: out + 0.002, hex: SHEEN });

@@ -53,9 +53,13 @@ test('pre-1945 pands in no run draw byte-identically; in a run they take the run
   const years = [1620, 1700, 1780, 1850, 1870, 1890, 1905, 1920, 1930, 1940, 1944];
   const solo = years.map((y, i) => pand(500 + i, y, 12, 6, 10, 'woonfunctie', null));
   const inRun = years.map((y, i) => pand(600 + i, y, 12, 6, 10, 'woonfunctie', 'run:test'));
+  // The brick refit draws a house in no run as a run of one (look/wallFit.ts), so this holds for `?wallFit=0`.
+  const w = globalThis as { __canalRecallWallFit?: boolean };
+  w.__canalRecallWallFit = false;
   resetWallRunsFlag(false); const off = solo.map(mesh), offRun = inRun.map(mesh);
   resetWallRunsFlag(true); const on = solo.map(mesh), onRun = inRun.map(mesh);
   resetWallRunsFlag();
+  delete w.__canalRecallWallFit;
   assert.deepEqual(on, off);
   assert.ok(onRun.filter((s, k) => s !== offRun[k] && s.includes('"wallRun":"run:test"')).length >= years.length - 1,
     'a pre-1945 pand with a run stamp takes the run seed under the flag');

@@ -39,15 +39,24 @@ export function ArrivalCard({
 
         {model.variant === 'delivery' && !model.signs.length && !model.ink ? null : <div className="arrival-reward">
           <div className="arrival-signs">
-            <div className="arrival-label">{t('arrival.signsEarned')}</div>
+            {model.met && !model.signs.length ? null : <div className="arrival-label">{t('arrival.signsEarned')}</div>}
             {model.signs.length ? (
               <div className="arrival-sign-strip">
                 {model.signs.map(name => <EnamelSign key={name} name={name} small />)}
                 {model.moreSigns > 0 ? <span className="arrival-more">+{model.moreSigns}</span> : null}
               </div>
-            ) : (
+            ) : model.met ? null : (
               <p className="arrival-none">{t(model.variant === 'delivery' ? 'delivery.noSigns' : 'arrival.noSigns')}</p>
             )}
+            {model.met ? (
+              <>
+                <div className="arrival-label">{t('arrival.streetsMet')}</div>
+                <div className="arrival-sign-strip" id="arrival-met">
+                  {model.met.signs.map(name => <EnamelSign key={name} name={name} small />)}
+                  {model.met.more > 0 ? <span className="arrival-more">+{model.met.more}</span> : null}
+                </div>
+              </>
+            ) : null}
           </div>
           {model.ink ? (
             <svg

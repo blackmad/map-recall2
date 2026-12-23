@@ -51,13 +51,14 @@ export function kioskExcluded(p: Record<string, unknown>): boolean {
     || Number(p.minHeight) > 0.5;
 }
 
-type KioskFeature = { properties: Record<string, unknown>; geometry: unknown };
+export type KioskFeature = { properties: Record<string, unknown>; geometry: unknown };
 const outer = (geometry: unknown): number[][] | null => { const g = geometry as { type?: string; coordinates?: unknown } | null; return g?.type === 'Polygon' ? (g.coordinates as number[][][])[0] : g?.type === 'MultiPolygon' ? (g.coordinates as number[][][][])[0][0] : null; };
 /**
  * Ids of the chunk's utility kiosks: small (< 25 m2), low (eaves 0-4 m), not excluded, and standing free of every other
  * footprint of the chunk and its context by KIOSK_CLEAR_M. `eaves` and `area` are gardenSheds.ts's own measures.
  */
-export function kioskIds(features: readonly KioskFeature[], context: readonly KioskFeature[], origin: { lng: number; lat: number }, eaves: (p: Record<string, unknown>) => number | null, area: (ring: number[][]) => number): Set<string> {
+export function kioskIds(features: readonly KioskFeature[], context: readonly KioskFeature[], origin: { lng: number; lat: number }, eaves: (p: Record<string, unknown>) => number | null, area: (ring: number[][]) => number,
+  rule: { excluded: (p: Record<string, unknown>) => boolean; maxEavesM: number; maxAreaM2: number } = { excluded: kioskExcluded, maxEavesM: KIOSK_MAX_EAVES_M, maxAreaM2: KIOSK_MAX_AREA_M2 }): Set<string> {
   const out = new Set<string>();
   const kx = 111_320 * Math.cos(origin.lat * Math.PI / 180), ky = 110_540;
   const local = (r: number[][]) => r.map(([lng, lat]) => [(lng - origin.lng) * kx, (lat - origin.lat) * ky] as [number, number]);
@@ -65,9 +66,9 @@ export function kioskIds(features: readonly KioskFeature[], context: readonly Ki
   let all: { id: unknown; ring: [number, number][]; box: number[] }[] | null = null;
   for (const f of features) {
     const p = f.properties, ring = outer(f.geometry);
-    if (!ring || kioskExcluded(p)) continue;
+    if (!ring || rule.excluded(p)) continue;
     const e = eaves(p) ?? 0;
-    if (!(e > 0 && e < KIOSK_MAX_EAVES_M) || !(area(ring) < KIOSK_MAX_AREA_M2)) continue;
+    if (!(e > 0 && e < rule.maxEavesM) || !(area(ring) < rule.maxAreaM2)) continue;
     all ??= [...features, ...context].flatMap(g => { const r = outer(g.geometry); if (!r) return []; const l = local(r); return [{ id: g.properties.id, ring: l, box: box(l) }]; });
     const mine = local(ring), [a, b, c, d] = box(mine), m = KIOSK_CLEAR_M + 0.01;
     const near = all.filter(o => o.id !== p.id && o.box[0] <= c + m && o.box[2] >= a - m && o.box[1] <= d + m && o.box[3] >= b - m).map(o => o.ring);
