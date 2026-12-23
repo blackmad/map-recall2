@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-23",
+      "title": "The RAI's white halls",
+      "text": "Behind the RAI the exhibition halls are white again, with their strip of windows under the roof, the low brick deck in front and the round ramps of the car park. They were drawn as a brick office. The same fix gave about a thousand other halls and offices walls that suit their age, and some two hundred their measured height.",
+      "where": [
+        4.88977,
+        52.33924
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rai-south-before.jpg",
+          "alt": "A long red-brown brick building with sash windows",
+          "caption": "RAI, south side — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rai-south-after.jpg",
+          "alt": "White halls with a strip of windows behind a low deck with a concrete edge",
+          "caption": "RAI, south side — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-22",
       "title": "The Haarlemmerstraat, house by house",
       "text": "Most of the Haarlemmerstraat now follows its real houses: numbers 4 to 148 on one side and 81 to 119 on the other. Tall windows, bay windows, neck gables, white cornices and hoisting beams stand where they stand in the street. The shops below still have their real names, and you can look in through their windows.",

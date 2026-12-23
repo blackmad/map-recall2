@@ -18,6 +18,12 @@ each citywide:
 `scripts/data/hall-looks.json`. The RAI's southern halls, their deck, the entrance building and the car park's three round ramps use it. It says bands
 that run round a whole building, nothing that differs per wall.
 
+**Hidden buildings stand whole in the tiles again.** A building cut for a street and later covered by a custom model lost its pieces without getting its
+outline back (19 of them). Nothing was missing in the game, but `check:blank-walls` no longer saw a neighbour and called shared walls bare.
+`cut-building-passages.ts` now puts the outline back and its `--check` names any building that is neither cut nor whole. Run order after a rebuild:
+cut passages, `measure-guessed-heights.ts --publish`, `build-roof-parts.ts --write`. Three walls did become visible when torn-down neighbours went: two
+got their photographed windows, the one at the Valentijnkade is a former party wall beside a demolition site.
+
 ## Delivery: one continuous shift (2026-12-22)
 
 David, playing v0 live: "the oliebollen dispatch screen is so weird", "doesn't feel like a game at all". The round was a form, then a needle that found
