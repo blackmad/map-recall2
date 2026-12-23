@@ -671,11 +671,6 @@
   "sint-olofskapel": {
    "poke": 1
   },
-  "social-history": {
-   "float": 25,
-   "poke": 3,
-   "outside": 9
-  },
   "stadhuis": {
    "outside": 2
   },

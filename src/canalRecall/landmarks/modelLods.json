@@ -2196,15 +2196,16 @@
   }
  },
  "social-history": {
-  "sourceHash": "f973eebbd45c5181",
+  "sourceHash": "0f1b9da4b72cfb46",
   "buildVersion": 2,
-  "bytes": 21492,
-  "triangles": 833,
+  "bytes": 70668,
+  "triangles": 3504,
   "lod2": {
-   "sourceHash": "f973eebbd45c5181",
+   "sourceHash": "0f1b9da4b72cfb46",
    "buildVersion": 6,
-   "bytes": 8188,
-   "triangles": 299
+   "bytes": 16824,
+   "triangles": 699,
+   "cap": 700
   }
  },
  "dageraad": {

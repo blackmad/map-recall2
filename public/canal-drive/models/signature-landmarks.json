@@ -15707,20 +15707,20 @@
         "sourceUrl": "https://www.atelierpro.nl/projecten/internationaal-instituut-voor-sociale-geschiedenis",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free reconstruction of the1961 concrete cocoa warehouse transformed by AtelierPRO in1989; off-white vertical ribs, blind archives, raised entrance, library cantilever, tall harbour atrium and rounded glass pavilion. No imported meshes or image pixels. Exact BAG/OSM suppression preserves the adjacent historic warehouse and waterfront."
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with 3DBAG roof heights (CC BY 4.0). All four sides are drawn window by window from straightened Gemeente Amsterdam panoramas (CC BY 4.0): ribbed concrete panels, the name band on round columns, the entrance steps, the window band along the water, the tall glass hall, the red-capped lobby and the red spiral stair."
       },
       "bagYear": 1905,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -38.44139862060547,
-          1.7881393032936899e-09,
-          -18.771163940429688
+          -41.400001525878906,
+          -7.629394644936838e-07,
+          -18.649999618530273
         ],
         "max": [
-          38.266510009765625,
-          25.649999618530273,
-          20.450000762939453
+          38.50102996826172,
+          28.5,
+          23.700000762939453
         ]
       },
       "placement": {
@@ -15728,31 +15728,47 @@
           4.939438,
           52.369089
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -7.629394644936838e-07,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 90,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 76.7079086303711,
-        "heightMetres": 25.649999616742136,
-        "depthMetres": 39.22116470336914,
-        "depthCoverage": 1.0431160825364132
+        "widthMetres": 79.90103149414062,
+        "heightMetres": 28.500000762939464,
+        "depthMetres": 42.35000038146973,
+        "depthCoverage": 1.1263297973795139
       },
-      "triangles": 4958,
-      "bytes": 72264,
+      "triangles": 15765,
+      "bytes": 192596,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f973eebbd45c5181",
+        "sourceHash": "0f1b9da4b72cfb46",
         "buildVersion": 2,
-        "bytes": 21492,
-        "triangles": 833
+        "bytes": 70668,
+        "triangles": 3504
       },
       "lod2": {
-        "sourceHash": "f973eebbd45c5181",
+        "sourceHash": "0f1b9da4b72cfb46",
         "buildVersion": 6,
-        "bytes": 8188,
-        "triangles": 299
+        "bytes": 16824,
+        "triangles": 699,
+        "cap": 700
+      },
+      "materialOverrides": {
+        "concrete": "#ddd6c8",
+        "stone": "#8d8078",
+        "brick": "#7c7672",
+        "ochre": "#4d4542",
+        "frame": "#393a3c",
+        "white": "#e6e6e2",
+        "glass": "#56666f",
+        "slate": "#6d7073",
+        "red": "#7f2434",
+        "green": "#9aa1a9",
+        "bronze": "#8a8f92",
+        "copper": "#6e7a4c",
+        "pink": "#e6e6e2"
       }
     },
     "dageraad": {
