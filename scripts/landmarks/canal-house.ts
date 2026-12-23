@@ -128,10 +128,10 @@ export const photoGrid = (ds: number, dy: number) => {
   return {s: (v: number) => r(v + ds), y: (v: number) => Math.max(0.06, r(v + dy)), p: (a: number, z: number): [number, number] => [Math.max(0.06, r(a + dy)), r(z + dy)], ss: (...v: number[]) => v.map(x => r(x + ds))};
 };
 /** An oval light in its carved cartouche, as beside the attic window of a neck gable. */
-export function ovalLight(b: BuildingTools, F: FR, s: number, y: number, c: {stone: Col; dark: Col}, h = 0.8) {
+export function ovalLight(b: BuildingTools, F: FR, s: number, y: number, c: {stone: Col; dark: Col}, h = 0.8, proud = 0.02) {
   const w = h * 0.68;
   poly(b, F.f, s, y, [[-0.36, -0.5], [0.36, -0.5], [0.5, -0.3], [0.42, 0], [0.5, 0.32], [0.3, 0.5], [-0.3, 0.5], [-0.5, 0.32], [-0.42, 0], [-0.5, -0.3]].map(([x, v]): [number, number] => [x * w, v * h]), 0.07, c.stone, 0);
-  poly(b, F.f, s, y, Array.from({length: 14}, (_, i): [number, number] => [0.23 * w * Math.cos(Math.PI * i / 7), 0.27 * h * Math.sin(Math.PI * i / 7)]), 0.02, c.dark, 0.07);
+  poly(b, F.f, s, y, Array.from({length: 14}, (_, i): [number, number] => [0.23 * w * Math.cos(Math.PI * i / 7), 0.27 * h * Math.sin(Math.PI * i / 7)]), proud, c.dark, 0.07);
   ringSlab(b, F.f, s, y - 0.42 * h, 0.04, 0.08, 0.04, c.stone, 0.07, 8);
 }
 /** The gable that stands on a house's cut-down front. */

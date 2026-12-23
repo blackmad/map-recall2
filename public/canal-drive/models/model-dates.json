@@ -6791,9 +6791,29 @@
       "version": "225a0fcdd8e4f965",
       "dateSource": "asset-update"
     },
+    "keizersgracht-536-540": {
+      "updatedAt": "2026-12-23T01:54:31.075Z",
+      "version": "1485957cf174187d",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-542-548": {
+      "updatedAt": "2026-12-23T01:54:30.995Z",
+      "version": "68e663c9a024a544",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-550-558": {
       "updatedAt": "2026-12-23T01:38:41.815Z",
       "version": "3c24fe886baee6c4",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-550-558.lod1": {
+      "updatedAt": "2026-12-23T01:39:19.015Z",
+      "version": "bb7a10ae9b79c4ff",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-550-558.lod2": {
+      "updatedAt": "2026-12-23T01:39:19.591Z",
+      "version": "2b99b7c739b448ca",
       "dateSource": "asset-update"
     },
     "keizersgracht-557-565": {
@@ -11074,6 +11094,11 @@
     "prinsengracht-241.lod2": {
       "updatedAt": "2026-12-22T21:35:34.300Z",
       "version": "6e9a17dc45aac61f",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-249-253": {
+      "updatedAt": "2026-12-23T01:54:31.131Z",
+      "version": "864ee6c2cfdbca6d",
       "dateSource": "asset-update"
     },
     "prinsengracht-255-261": {
