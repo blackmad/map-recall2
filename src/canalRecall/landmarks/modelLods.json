@@ -13686,5 +13686,18 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "prinsengracht-176-182": {
+  "sourceHash": "dc0b2bbf1a68917f",
+  "buildVersion": 2,
+  "bytes": 64224,
+  "triangles": 1726,
+  "lod2": {
+   "sourceHash": "dc0b2bbf1a68917f",
+   "buildVersion": 6,
+   "bytes": 12728,
+   "triangles": 320,
+   "cap": 320
+  }
  }
 }

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-176-182",
+ "pand": "0363100012168643",
+ "brief": "scripts/landmarks/prinsengracht-176-182-brief.md",
+ "signature": [
+  "gable-180",
+  "mansard-182"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 18.6,
+   "centre": [
+    4.882624,
+    52.3742075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-70",
+   "bearing": 70,
+   "lengthM": 6.5,
+   "centre": [
+    4.8824715,
+    52.3742405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_03142",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable-180",
+     "kind": "crest",
+     "where": "180: neck gable edged in white, KOFFIE KEIZER THEE in the brick",
+     "approxSizeM": [
+      5.7,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_000941",
+     "how": "sweptEdge, letters"
+    },
+    {
+     "id": "mansard-182",
+     "kind": "crest",
+     "where": "182: red mansard, white scrolled dormer, ANNO 1890 over the windows",
+     "approxSizeM": [
+      5.6,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-000205_pano_0000_000941",
+     "how": "slab, poly, letters"
+    }
+   ]
+  },
+  {
+   "tag": "w03-275",
+   "bearing": 275,
+   "lengthM": 5.5,
+   "centre": [
+    4.8825929,
+    52.3741334
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-94",
+   "bearing": 94,
+   "lengthM": 4.4,
+   "centre": [
+    4.882753,
+    52.3741325
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
