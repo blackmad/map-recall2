@@ -162,13 +162,16 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
   const holes: Item[] = [], fl = d.floors, n = fl.length - 1;
   const winAt = (k: number): [number, number] => { const w = d.win ?? [0.9, 2.5]; return Array.isArray(w[0]) ? (w as [number, number][])[Math.min(k, w.length - 1)] : w as [number, number]; };
   const later: (() => void)[] = [];
-  const add = (it: Item) => {
-    if (it.t - it.w / 2 < 0.04 || it.t + it.w / 2 > F.len - 0.04 || it.y[1] > y1 - 0.08) return;
+  // an opening written down by hand that cannot be cut is named; a letter of a repeated column just stays out
+  const add = (it: Item, stated = false) => {
+    const no = (what: string) => { if (stated) dropped(what, it); };
+    if (it.t - it.w / 2 < 0.04 || it.t + it.w / 2 > F.len - 0.04) return no(`past the end of its wall (${F.len.toFixed(2)})`);
+    if (it.y[1] > y1 - 0.08) return no(`over the top of its wall (${y1.toFixed(2)})`);
     if (o.passage && it.t + it.w / 2 > o.passage[0] - 0.05 && it.t - it.w / 2 < o.passage[1] + 0.05 && it.y[0] < o.passage[2] + 0.1) return;
-    if (holes.some(h => it.t - it.w / 2 < h.t + h.w / 2 + 0.02 && it.t + it.w / 2 > h.t - h.w / 2 - 0.02 && it.y[0] < h.y[1] + 0.02 && it.y[1] > h.y[0] - 0.02)) return;
+    if (holes.some(h => it.t - it.w / 2 < h.t + h.w / 2 + 0.02 && it.t + it.w / 2 > h.t - h.w / 2 - 0.02 && it.y[0] < h.y[1] + 0.02 && it.y[1] > h.y[0] - 0.02)) return no('over another opening');
     holes.push(it);
   };
-  for (const it of d.items ?? []) add({...it});
+  for (const it of d.items ?? []) add({...it}, true);
   for (const c of d.cols) for (let k = 0; k < Math.min(n, c.s.length); k++) {
     const L = c.s[k], f = fl[k], next = fl[k + 1], [sill, head] = winAt(k), {t, w, s, deep, bw, shift, rail: rk0, railC, slab, back, ...own} = c;
     const g: Glaze = own, rk = rk0 ?? d.rail ?? 'bars', rc = railC ?? d.railC ?? 'bronze', sc = slab ?? d.slab ?? 'concrete';
