@@ -1,6 +1,6 @@
 {
  "id": "nfta-markenplein",
- "countedBy": "lane #202 (opus) from the rectified crops before the model was rendered, per storey band (ground 0-4.9, then 3.3 m storeys); ribbon convention; bays split by 0.35 m piers count separately. Not a blind haiku count: the integrator may re-count. Ground storeys behind cars, bushes and trees are cropped out or null. Rows are rows of openings as the photo shows them (a row with no opening in the crop is not listed); the SE crop starts 5.2 m in because the obtuse south corner lets the first 10 m of the SW front show in the elevation.",
+ "countedBy": "lane #202 (opus) from the rectified crops before the model was rendered, per storey band (ground 0-4.9, then 3.3 m storeys); ribbon convention; bays split by 0.35 m piers count separately. Not a blind haiku count: the integrator may re-count. Ground storeys behind cars, bushes and trees are cropped out or null. Rows are rows of openings as the photo shows them (a row with no opening in the crop is not listed); the SE crop starts 5.2 m in because the obtuse south corner lets the first 10 m of the SW front show in the elevation. December 2026: NW, NE and SW rows re-read from panoramas rectified onto the BAG front lines (ids under each mixedRows evidence); the ribbons sit in irregular bays, so rows with deliberate gaps or two sizes are listed opening by opening.",
  "facades": [
   {
    "name": "NW end (w04), above the ground storey",
@@ -13,11 +13,102 @@
    "rows": [
     5,
     6,
-    5,
-    5
+    6,
+    6
    ],
    "symmetric": false,
-   "gables": 0
+   "gables": 0,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-17_08-04-10_03518 rectified: bays 1, 3, 4, 6, 7; the corner bay is narrower",
+     "openings": [
+      {
+       "kind": "ribbon",
+       "w": 1.8
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-17_08-04-10_03518 rectified: bays 1, 3, 4, 7, 8 (vent grilles above) and 11",
+     "openings": [
+      {
+       "kind": "ribbon",
+       "w": 1.8
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 1.8
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-17_08-04-10_03518 rectified: tall studio windows in bays 2-4, ribbons in bays 8, 9 and the narrow bay 11",
+     "openings": [
+      {
+       "kind": "studio",
+       "w": 2.75
+      },
+      {
+       "kind": "studio",
+       "w": 2.75
+      },
+      {
+       "kind": "studio",
+       "w": 2.75
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.65
+      },
+      {
+       "kind": "ribbon",
+       "w": 1.8
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "SE end (w03), bays 1-8 above the ground storey",
@@ -57,11 +148,52 @@
    "rows": [
     7,
     6,
-    null,
-    null
+    8,
+    6
    ],
    "symmetric": false,
-   "gables": 0
+   "gables": 0,
+   "mixedRows": [
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "recording_2025-06-19_06-21-49_00945 rectified: bays 6, 7, 10, 11, 13 by their vent grilles; 14-16 from w02-29.jpg",
+     "openings": [
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      }
+     ]
+    }
+   ]
   },
   {
    "name": "SW front (w01), bays 7-9 full height",
@@ -77,6 +209,7 @@
    ],
    "rows": [
     3,
+    1,
     2,
     3,
     3
@@ -97,11 +230,65 @@
     7.5
    ],
    "rows": [
-    10,
-    5
+    11,
+    1,
+    7
    ],
    "symmetric": false,
-   "gables": 0
+   "gables": 0,
+   "mixedRows": [
+    {
+     "row": 0,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002310_pano_0001_001370 and recording_2025-06-19_06-21-49_00599 rectified: bays 5-13 and 16, 17, plain glass in 14 and 15; the corner bay is narrower",
+     "openings": [
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 2.7
+      },
+      {
+       "kind": "ribbon",
+       "w": 1.9
+      }
+     ]
+    }
+   ]
   }
  ]
 }
