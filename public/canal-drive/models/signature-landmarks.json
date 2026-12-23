@@ -17258,20 +17258,20 @@
         "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/528251",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original flat-color native shipbuilding warehouse; survey-derived six-bay rooflights, high transverse mallenzolder and low attached halls. Brick/steel grid, tall glazed groups and blue doors, physical open entry. Independent shipyard buildings and existing Faralda/Treehouse retained; no downloaded mesh or photo pixels."
+        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 roofs; all four sides, the yard office and the transformer house measured on straightened 2021-2025 municipal panoramas; graffiti invented; no pixels or meshes imported."
       },
       "bagYear": 1900,
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -102.4121322631836,
-          -4.5414762439577316e-07,
-          -99.01078033447266
+          -102.20460510253906,
+          0,
+          -99.22293853759766
         ],
         "max": [
-          102.43496704101562,
-          24.278945922851562,
-          99.47207641601562
+          102.66841888427734,
+          24.27899932861328,
+          99.24211883544922
         ]
       },
       "placement": {
@@ -17285,25 +17285,48 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 204.84709930419922,
-        "heightMetres": 24.278946376999187,
-        "depthMetres": 198.48285675048828,
-        "depthCoverage": 0.9974012902034587
+        "widthMetres": 204.8730239868164,
+        "heightMetres": 24.27899932861328,
+        "depthMetres": 198.46505737304688,
+        "depthCoverage": 0.997311846095713
       },
-      "triangles": 12804,
-      "bytes": 168972,
+      "triangles": 31347,
+      "bytes": 402884,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "26713ac3d6ab6d35",
-        "buildVersion": 2,
-        "bytes": 44960,
-        "triangles": 2383
+        "sourceHash": "bbe63da5ad21f36a",
+        "buildVersion": 3,
+        "bytes": 160124,
+        "triangles": 8786,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "26713ac3d6ab6d35",
+        "sourceHash": "bbe63da5ad21f36a",
         "buildVersion": 6,
-        "bytes": 29392,
-        "triangles": 1482
+        "bytes": 28624,
+        "triangles": 1144,
+        "cap": 1200
+      },
+      "materialOverrides": {
+        "greyBrick": "#75594d",
+        "brick": "#6a443c",
+        "pink": "#e6e4dc",
+        "frame": "#a8a69a",
+        "glass": "#535f67",
+        "blue": "#2f76b0",
+        "sandstone": "#5b9ccc",
+        "stone": "#a18d82",
+        "white": "#ecebe4",
+        "concrete": "#aeb2b3",
+        "ochre": "#a1987f",
+        "copper": "#d3793b",
+        "bronze": "#3d3f42",
+        "red": "#c2463d",
+        "green": "#4f9a69",
+        "gold": "#e2b33a",
+        "slate": "#4d4f52",
+        "canopyGlass": "#a5b1b5",
+        "voidLining": "#1d1f22"
       }
     },
     "midwest": {

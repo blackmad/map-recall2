@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The Rijksakademie, a real cavalry barracks again",
+      "text": "The art academy on the Sarphatistraat has its dark tiled roofs, its pairs of arched windows and its iron outside stairs. The old riding hall beside it has the grey doors and the round window under the gable. Look at it from across the Singelgracht as well: there was one long blank wall, and now there are windows and the glass canteen.",
+      "where": [
+        4.91826,
+        52.36276
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rijksakademie-before.jpg",
+          "alt": "A red brick gable with a dark empty arch and bright orange roofs behind it",
+          "caption": "Sarphatistraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-rijksakademie-after.jpg",
+          "alt": "A brown brick gable with grey doors, a round window and stepped brick arches, with dark roofs behind it",
+          "caption": "Sarphatistraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "The Fatih Mosque has its shops and doors back",
       "text": "The former church on the Rozengracht has its real front again: the round star window, pointed windows between bands of pale stone, the wooden mosque door and the shops under it. The dark brick houses beside it are real houses now instead of a bare red wall.",
       "where": [

@@ -495,9 +495,6 @@
    "poke": 1,
    "outside": 102
   },
-  "ndsm-warehouse-complex": {
-   "outside": 3
-  },
   "nemo": {
    "float": 8,
    "poke": 10,

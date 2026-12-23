@@ -2409,16 +2409,18 @@
   }
  },
  "ndsm-warehouse-complex": {
-  "sourceHash": "26713ac3d6ab6d35",
-  "buildVersion": 2,
-  "bytes": 44960,
-  "triangles": 2383,
+  "sourceHash": "bbe63da5ad21f36a",
+  "buildVersion": 3,
+  "bytes": 160124,
+  "triangles": 8786,
   "lod2": {
-   "sourceHash": "26713ac3d6ab6d35",
+   "sourceHash": "bbe63da5ad21f36a",
    "buildVersion": 6,
-   "bytes": 29392,
-   "triangles": 1482
-  }
+   "bytes": 28624,
+   "triangles": 1144,
+   "cap": 1200
+  },
+  "far": true
  },
  "midwest": {
   "sourceHash": "1bd8d4fddaa797a5",
