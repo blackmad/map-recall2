@@ -87,7 +87,7 @@ const H7 = (): Design => { const cs: C[] = [[1.1, 1.05], [3.1, 1.05], [4.6, 1.05
     extra: all((b, F) => { for (const [t, w] of cs) for (const y of S) rail(b, F, t - w / 2 - 0.03, t + w / 2 + 0.03, y + 0.05, 0.07, 'glass', 'bronze', false, 0.85); box(b, F, 0, F.len, TOP - 0.5, TOP + 0.05, 0, 0.55, 'stone'); }, ...[2.1, 9.9, 11.7].flatMap(t => [diamond(t, 4.85, 0.2, 0.42), diamond(t, 2.1, 0.2, 0.42)]))}); };
 
 /** the water side: dark balconies with glass before wide glazing, changing places storey by storey */
-const WATERSIDE = (w: Col, W: number, k0: number): Design => { const n = Math.max(2, Math.round(W / 4.5)), s = W / n, it: Item[] = [], bal: Item[] = [];
+const WATERSIDE = (w: Col, W: number, k0: number): Design => { const n = Math.max(1, Math.round(W / 4.5)), s = W / n, it: Item[] = [], bal: Item[] = [];
   for (let k = 0; k < n; k++) for (const [i, y] of S.entries()) { const t = s * (k + 0.5), on = (k + i + k0) % 2 === 0;
     if (on) bal.push({t: t - 0.5, w: 2, y: [y - 0.1, y + H], kind: 'balcony', bw: 3.3, deep: 1.7, cols: 2, rail: 'glass', slab: 'bronze', railC: 'bronze', sill: undefined}, {t: t + 1.25, w: 0.75, y: [y, y + H], cols: 1});
     else it.push({t: t - 0.9, w: 1.5, y: [y, y + H], cols: 2}, {t: t + 0.9, w: 1.3, y: [y, y + H], cols: 1, ...TR}); }

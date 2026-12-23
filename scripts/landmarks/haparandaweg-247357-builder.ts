@@ -36,7 +36,7 @@ const ATTIC: Design = {wall: 'white', floors: [0], cols: [], frame: 'white', ite
 const BACK: Design = {wall: 'brick', floors: [0], cols: [], frame: 'white', items: [0, 1, 2].flatMap(k => [W(1 + HOUSE * k, 5.4 + HOUSE * k, 4.6, 6.9, 4), W(1 + HOUSE * k, 2.9 + HOUSE * k, 7.7, 9.8, 2), W(3.6 + HOUSE * k, 5.5 + HOUSE * k, 7.7, 9.8, 2), W(1.6 + HOUSE * k, 4.8 + HOUSE * k, 10.8, 13, 3)])};
 const CHEEK = (flip: boolean): Design => ({wall: 'brick', floors: [0], cols: [], frame: 'white', rail: 'glass', railC: 'white', items: [flip ? W(0.6, 2.6, 7.7, 9.9, 1, {kind: 'loggia', deep: 1.4, c: 'white'}) : W(8.9, 10.9, 7.7, 9.9, 1, {kind: 'loggia', deep: 1.4, c: 'white'}), W(5, 6.2, 5, 7, 1), W(5, 6.2, 7.9, 9.8, 1)]});
 const PLINTH_L: Design = {wall: 'stone', floors: [0], cols: [], frame: 'white', items: [W(0.9, 4.6, 0.35, 3.6, 4, {bars: [0.29]}), D(5.3), W(4.8, 5.8, 2.6, 3.6, 1)]};
-const PLINTH_R: Design = {wall: 'stone', floors: [0], cols: [], frame: 'white', items: [W(1.1, 5.3, 0.35, 3.6, 4, {bars: [0.29]}), D(6.5), W(6, 7, 2.6, 3.6, 1), W(7.2, 11.4, 0.35, 3.6, 4, {bars: [0.29]}), W(12.35, 14, 0.05, 3.4, 5, {kind: 'gate'})]};
+const PLINTH_R: Design = {wall: 'stone', floors: [0], cols: [], frame: 'white', items: [W(1.1, 5.3, 0.35, 3.6, 4, {bars: [0.29]}), D(6.5), W(6, 7, 2.6, 3.6, 1), W(7.2, 11.4, 0.35, 3.6, 4, {bars: [0.29]}), W(12, 13.55, 0.05, 3.4, 5, {kind: 'gate'})]};
 
 export function buildHaparandaweg247357(_w: number, _d: number, b: BuildingTools) {
   const at = placer(source.anchor), s = plot([-362.03, 228.92], [-390.68, 203.72]), q = plot([-363.98, 172.65], [-335.46, 197.61]), E = 38.15;

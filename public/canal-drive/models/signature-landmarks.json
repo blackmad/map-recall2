@@ -360808,6 +360808,7 @@
     },
     "haparandaweg-247357": {
       "id": "haparandaweg-247357",
+      "category": "ordinary",
       "name": "Haparandaweg and Houthavenkade, west of Haparandadam 2",
       "modelUrl": "./models/haparandaweg-247357.glb",
       "suppressOsmIds": [
@@ -361006,7 +361007,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -27.527732849121094,
@@ -361035,23 +361036,22 @@
         "depthMetres": 55.44700622558594,
         "depthCoverage": 1.0026583404265088
       },
-      "triangles": 7292,
-      "bytes": 106364,
+      "triangles": 7330,
+      "bytes": 108072,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c803a3d968116113",
+        "sourceHash": "4f8be205e33dcd74",
         "buildVersion": 2,
-        "bytes": 71876,
-        "triangles": 3884
+        "bytes": 73424,
+        "triangles": 3902
       },
       "lod2": {
-        "sourceHash": "c803a3d968116113",
+        "sourceHash": "4f8be205e33dcd74",
         "buildVersion": 6,
-        "bytes": 12764,
+        "bytes": 12804,
         "triangles": 420,
         "cap": 420
-      },
-      "category": "ordinary"
+      }
     },
     "haparandaweg-dok": {
       "id": "haparandaweg-dok",
@@ -363715,6 +363715,7 @@
     },
     "memel-west": {
       "id": "memel-west",
+      "category": "ordinary",
       "name": "Memeleiland west, two blocks and the bridge over the passage",
       "modelUrl": "./models/memel-west.glb",
       "suppressOsmIds": [
@@ -364220,7 +364221,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -70.78478240966797,
@@ -364249,24 +364250,23 @@
         "depthMetres": 94.4938735961914,
         "depthCoverage": 0.8864340862682121
       },
-      "triangles": 30006,
-      "bytes": 382820,
+      "triangles": 30138,
+      "bytes": 384392,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "fb150c3e78ca401e",
+        "sourceHash": "c43f1ebdc72c4c66",
         "buildVersion": 3,
-        "bytes": 186288,
-        "triangles": 12270,
+        "bytes": 187312,
+        "triangles": 12337,
         "far": true
       },
       "lod2": {
-        "sourceHash": "fb150c3e78ca401e",
+        "sourceHash": "c43f1ebdc72c4c66",
         "buildVersion": 6,
-        "bytes": 18040,
-        "triangles": 589,
+        "bytes": 18544,
+        "triangles": 596,
         "cap": 420
-      },
-      "category": "ordinary"
+      }
     },
     "narva-247036": {
       "id": "narva-247036",

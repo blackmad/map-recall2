@@ -12854,14 +12854,14 @@
   }
  },
  "haparandaweg-247357": {
-  "sourceHash": "c803a3d968116113",
+  "sourceHash": "4f8be205e33dcd74",
   "buildVersion": 2,
-  "bytes": 71876,
-  "triangles": 3884,
+  "bytes": 73424,
+  "triangles": 3902,
   "lod2": {
-   "sourceHash": "c803a3d968116113",
+   "sourceHash": "4f8be205e33dcd74",
    "buildVersion": 6,
-   "bytes": 12764,
+   "bytes": 12804,
    "triangles": 420,
    "cap": 420
   }
@@ -12999,16 +12999,16 @@
   }
  },
  "memel-west": {
-  "sourceHash": "fb150c3e78ca401e",
+  "sourceHash": "c43f1ebdc72c4c66",
   "buildVersion": 3,
-  "bytes": 186288,
-  "triangles": 12270,
+  "bytes": 187312,
+  "triangles": 12337,
   "far": true,
   "lod2": {
-   "sourceHash": "fb150c3e78ca401e",
+   "sourceHash": "c43f1ebdc72c4c66",
    "buildVersion": 6,
-   "bytes": 18040,
-   "triangles": 589,
+   "bytes": 18544,
+   "triangles": 596,
    "cap": 420
   }
  },

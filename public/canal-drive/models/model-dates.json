@@ -4717,8 +4717,8 @@
       "dateSource": "asset-update"
     },
     "haparandaweg-247357": {
-      "updatedAt": "2026-12-23T07:02:57.046Z",
-      "version": "c803a3d968116113",
+      "updatedAt": "2026-12-23T07:38:11.266Z",
+      "version": "4f8be205e33dcd74",
       "dateSource": "asset-update"
     },
     "haparandaweg-247357.lod1": {
@@ -8652,8 +8652,8 @@
       "dateSource": "asset-update"
     },
     "memel-west": {
-      "updatedAt": "2026-12-23T06:46:50.354Z",
-      "version": "fb150c3e78ca401e",
+      "updatedAt": "2026-12-23T07:38:11.446Z",
+      "version": "c43f1ebdc72c4c66",
       "dateSource": "asset-update"
     },
     "memel-west.lod1": {
@@ -12907,8 +12907,8 @@
       "dateSource": "asset-update"
     },
     "stettineiland-north.lod2": {
-      "updatedAt": "2026-12-23T06:55:02.266Z",
-      "version": "10ff8ba67dc0403f",
+      "updatedAt": "2026-12-23T07:32:55.186Z",
+      "version": "f9db2ef3d3e784eb",
       "dateSource": "asset-update"
     },
     "stettineiland-south": {
@@ -12917,13 +12917,13 @@
       "dateSource": "asset-update"
     },
     "stettineiland-south.lod1": {
-      "updatedAt": "2026-12-23T06:54:28.926Z",
-      "version": "bef81e94b63f7ccb",
+      "updatedAt": "2026-12-23T07:32:54.938Z",
+      "version": "43ad15ab1c41eb2d",
       "dateSource": "asset-update"
     },
     "stettineiland-south.lod2": {
-      "updatedAt": "2026-12-23T06:55:02.486Z",
-      "version": "a07ac9f742c604f4",
+      "updatedAt": "2026-12-23T07:32:55.418Z",
+      "version": "6c4041ac137a321e",
       "dateSource": "asset-update"
     },
     "stettineiland-zuidoost-oost": {
