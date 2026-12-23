@@ -2,8 +2,8 @@
   "description": "Model asset update dates, not historical building construction dates.",
   "models": {
     "abn-amro-hoofdkantoor": {
-      "updatedAt": "2026-12-22T22:39:50.210Z",
-      "version": "a8a36cbf403903f4",
+      "updatedAt": "2026-12-23T04:48:19.252Z",
+      "version": "01635baa2d5a7aff",
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod1": {
@@ -1332,18 +1332,18 @@
       "dateSource": "asset-update"
     },
     "breitner-tower": {
-      "updatedAt": "2026-10-20T10:13:08.725Z",
-      "version": "cbf28700115ee162",
+      "updatedAt": "2026-12-23T04:32:50.064Z",
+      "version": "ea3559a9f8713034",
       "dateSource": "asset-update"
     },
     "breitner-tower.lod1": {
-      "updatedAt": "2026-10-23T20:23:30.325Z",
-      "version": "893162b8a0892a7a",
+      "updatedAt": "2026-12-23T04:33:43.464Z",
+      "version": "10d376c1fa48370b",
       "dateSource": "asset-update"
     },
     "breitner-tower.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.138Z",
-      "version": "d208f720d12f00f5",
+      "updatedAt": "2026-12-23T04:33:44.156Z",
+      "version": "8c91c96a34d16d2b",
       "dateSource": "asset-update"
     },
     "broekmans-koningsplein": {
@@ -8537,13 +8537,13 @@
       "dateSource": "asset-update"
     },
     "mondriaan-tower.lod1": {
-      "updatedAt": "2026-12-13T22:08:45.865Z",
-      "version": "c3d123ba355b080c",
+      "updatedAt": "2026-12-23T04:28:02.448Z",
+      "version": "1a7671b4b9107476",
       "dateSource": "asset-update"
     },
     "mondriaan-tower.lod2": {
-      "updatedAt": "2026-12-13T22:09:04.055Z",
-      "version": "a4c941b33dbef178",
+      "updatedAt": "2026-12-23T04:28:08.844Z",
+      "version": "7b92ca16079a3925",
       "dateSource": "asset-update"
     },
     "monk-amsterdam": {

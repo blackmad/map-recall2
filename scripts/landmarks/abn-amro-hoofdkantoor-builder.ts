@@ -1,211 +1,166 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import type {Surface} from './worship-shell';
-import {gridFacade, roofPrism, type GridOptions} from './roof-prism-kit';
-import {faceWall, frameFromBearing, wallAwayFrom} from './modern-kit';
-import type {Wall} from './worship-walls';
-import {letters, poly, setSink, slab, type Frame} from './nearbar-kit';
-import {openTopPrism, upwardRoofPlane} from './house-geometry';
-import source from './abn-amro-hoofdkantoor-footprints.json';
+import {offset, rect, slabOf, storeys} from './glass-storey-kit';
+import type {Col, FR} from './modern-front-kit';
+import {frameFromBearing} from './modern-kit';
+import type {Pt} from './monument-front-kit';
+import {poly, setSink, type Frame} from './nearbar-kit';
+import {REVEAL, grid, panel, type Floor, type GridOptions} from './pier-grid-kit';
+import {lettering} from './stroke-lettering';
 
 /**
- * ABN AMRO hoofdkantoor, Gustav Mahlerlaan 10 (Pei Cobb Freed & Partners, 1999; BAG pand 0363100012146659, one pand
- * of 11,850 m2). Native east/south metres from the BAG vertex average, y above local ground (3DBAG b3_h_maaiveld).
+ * ABN AMRO head office, Gustav Mahlerlaan 10 (Pei Cobb Freed & Partners, 1999; BAG pand 0363100012146659).
  *
- * Massing from the 3DBAG LoD2.2 roof planes (scripts/landmarks/abn-amro-hoofdkantoor-footprints.json):
- *  - the main tower: a polished dark granite slab (x -62.8..-14.0, z -42.5..-26.8) to 107.5 m, with a curved glass
- *    volume on its north side and a straight glass volume on its south side, both to 96 m, so the granite slab stands
- *    above them as the crown (Commons photos ABN AMRO1-4, Headquarters Amsterdam);
- *  - the south-east tower: a granite L (A, B) to 70-72 m and a curved, pale banded volume (C) on its south-west, 69 m
- *    (panorama w12-90, Commons ABN AMRO5);
- *  - the low wings round the atrium (12-33 m): the 3DBAG shell, aluminium panels with ribbon windows over a granite
- *    plinth (panoramas w08-270, w28-271, w23-145); the entrance pavilion at the north-west in granite (w14-168, w27-267).
- * Signature items: the granite crown with its open frame at the east end, the shield logo and the ABN AMRO lettering on
- * the crown, the lettering on the entrance pavilion, the curved glass volumes.
+ * Two dark granite towers with curved glass volumes against them, tied together by a low ring of wings round an atrium. Every wing is built up
+ * the same way: a granite storey and a half with square windows, a strip of glass set back behind round columns, three pale floors with ribbon
+ * windows, and a thin roof over a set-back top floor. On the Beethovenstraat the ring bends inwards and stands open on columns.
+ *
+ * Plan from the BAG outline. Heights from the national height survey (AHN), above the pavement: the older version of this model took its heights
+ * from 3DBAG's lowest point, a loading court 3.4 m under the street, and stood that much too high. Facades read off flat pictures made from Gemeente
+ * Amsterdam panoramas (CC BY 4.0): TMX7316010203-002019_pano_0000_001904, _001907, _001923, _001927 (south, 19 February 2021),
+ * -002476_pano_0001_002644, _002647 (east, 24 March 2022), -002440_pano_0001_000217 and -002492_pano_0003_002010 (north, 2022),
+ * -002486_pano_0002_000368 (west, 29 March 2022). Guessed: the roofs inside the ring and the north sides behind trees.
+ *
+ * Model axes: x east, z south, metres from the anchor.
  */
-type Pt = [number, number];
-const src = source as unknown as {surfaces: Surface[]; nativeRing: number[][]};
-const topOf = (s: Surface) => Math.max(...s.rings[0].map(p => p[1]));
-const midOf = (s: Surface): Pt => {
-  const r = s.rings[0];
-  return [r.reduce((a, p) => a + p[0], 0) / r.length, r.reduce((a, p) => a + p[2], 0) / r.length];
-};
+const GRANITE: Col = 'stone', PALE: Col = 'concrete', GLASS: Col = 'glass', CLEAR: Col = 'canopyGlass', BAR: Col = 'bronze', ROOF: Col = 'slate', LIGHT: Col = 'white';
+/** Tower storeys: window heads at 8.22 + 3.78 k. */
+const head = (k: number) => 8.22 + 3.78 * k;
+const rows = (k0: number, k1: number): Floor[] => Array.from({length: k1 - k0 + 1}, (_, i) => ({sill: head(k0 + i) - 2.6, head: head(k0 + i)}));
+/** The two window rows in the granite foot of wings and towers. */
+const FOOT: Floor[] = [{sill: 1.2, head: 3.4}, {sill: 4.5, head: 7.2}];
+const T0 = REVEAL + 0.04;
 
-// ---- tower outlines (simplified from the 3DBAG roof unions; edges that meet another volume are tucked 0.4-0.5 m inside it) ----
-const SLAB = {x0: -62.8, x1: -13.6, z0: -42.5, z1: -26.8, top: 107.5};
-const smooth = (pts: Pt[], n: number): Pt[] => {
-  const c = new T.CatmullRomCurve3(pts.map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal');
-  return c.getPoints(n).map(v => [v.x, v.z] as Pt);
-};
-const NORTH_GLASS: Pt[] = [
-  [-69.9, -56.4], [-68.0, -56.0], [-68.0, -51.2], [-60.4, -51.0], [-60.4, -42.0], [-30.5, -42.0],
-  ...smooth([[-30.5, -42.6], [-38.1, -48.7], [-46.6, -53.3], [-55.9, -56.1], [-66.4, -57.0]], 14).slice(1),
-];
-const SOUTH_GLASS: Pt[] = [[-32.5, -27.3], [-14.5, -27.3], [-15.0, -24.1], [-16.0, -19.6], [-29.3, -20.0]];
-const SE_A = {x0: 44.4, x1: 57.7, z0: 26.0, z1: 48.6, top: 72};
-/** The thin granite fin the 3DBAG roof shows running west off tower A's south end (x 38.6..45.2, z 47.7..48.7). */
-const SE_FIN = {x0: 38.6, x1: 44.6, z0: 47.7, z1: 48.55, top: 66};
-const SE_B = {x0: 57.2, x1: 93.7, z0: 33.0, z1: 48.6, top: 70};
-const SE_C: Pt[] = [...smooth([[63.4, 43.8], [69.2, 49.2], [76.0, 53.5], [83.5, 56.5], [91.4, 58.1]], 12), [91.4, 43.5], [62.5, 43.5]];
-const TOWERS: Pt[][] = [
-  [[SLAB.x0, SLAB.z0], [SLAB.x1, SLAB.z0], [SLAB.x1, SLAB.z1], [SLAB.x0, SLAB.z1]], NORTH_GLASS, SOUTH_GLASS,
-  [[SE_A.x0, SE_A.z0], [SE_A.x1, SE_A.z0], [SE_A.x1, SE_A.z1], [SE_A.x0, SE_A.z1]],
-  [[SE_B.x0, SE_B.z0], [SE_B.x1, SE_B.z0], [SE_B.x1, SE_B.z1], [SE_B.x0, SE_B.z1]], SE_C,
-];
+/** The side from p to q, left to right as seen from outside; u runs from 0 at p. */
+function side(p: Pt, q: Pt): FR {
+  const l = Math.hypot(q[0] - p[0], q[1] - p[1]), t: Pt = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; return {f: {origin: p, tangent: t, n: [-t[1], t[0]]}, len: l};
+}
+const cols = (first: number, step: number, n: number) => Array.from({length: n}, (_, i) => first + step * i);
+const stone: GridOptions = {wall: GRANITE, sill: 0, panes: 2, frame: LIGHT};
+const block = (b: BuildingTools, x0: number, x1: number, z0: number, z1: number, y0: number, y1: number, c: Col) => b.box((x0 + x1) / 2, y0, (z0 + z1) / 2, x1 - x0, y1 - y0, z1 - z0, c);
+const post = (b: BuildingTools, x: number, z: number, r: number, y0: number, y1: number, c: Col = PALE) => b.add(new T.CylinderGeometry(r, r, y1 - y0, 14), c, x, (y0 + y1) / 2, z);
 
-function inPoly(x: number, z: number, r: number[][]) {
-  let c = false;
-  for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
-    const [xi, zi] = [r[i][0], r[i].length > 2 ? r[i][2] : r[i][1]], [xj, zj] = [r[j][0], r[j].length > 2 ? r[j][2] : r[j][1]];
-    if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c;
-  }
-  return c;
+/** The bank's shield: green above, yellow below, split on the diagonal. */
+function shield(b: BuildingTools, f: Frame, t: number, y: number, s: number, upper = 'green', lower = 'gold') {
+  poly(b, f, t - s / 2, y, [[0, s], [s, s], [0, 0]], 0.08, upper, 0);
+  poly(b, f, t - s / 2, y, [[s, s], [s, s * 0.15], [s * 0.5, -s * 0.2], [0, 0]], 0.08, lower, 0.06);
 }
-const roofs = src.surfaces.filter(s => s.type === 'RoofSurface').map(s => ({ring: s.rings[0], h: s.rings[0].reduce((a, p) => a + p[1], 0) / s.rings[0].length}));
-/** Is the point (x, y, z) inside the building: under a 3DBAG roof that is higher, or inside a tower outline? */
-/** Height of the building at (x, z): the highest 3DBAG roof over it, Infinity inside a tower, 0 in the open. */
-const heightAt = (x: number, z: number) => TOWERS.some(t => inPoly(x, z, t)) ? Infinity : roofs.reduce((h, r) => inPoly(x, z, r.ring) ? Math.max(h, r.h) : h, 0);
-const solidAt = (x: number, y: number, z: number) => TOWERS.some(t => inPoly(x, z, t)) || roofs.some(r => r.h > y && inPoly(x, z, r.ring));
 
-const shape = (pts: Pt[]) => new T.Shape(pts.map(([x, z]) => new T.Vector2(x, z)));
-const area = (pts: Pt[]) => pts.reduce((a, p, i) => { const q = pts[(i + 1) % pts.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0) / 2;
-/** Mitred outward offset of a simple polygon. */
-function offset(pts: Pt[], d: number): Pt[] {
-  const s = area(pts) > 0 ? 1 : -1, n = pts.length;
-  const nrm = (a: Pt, q: Pt): Pt => { const dx = q[0] - a[0], dz = q[1] - a[1], l = Math.hypot(dx, dz); return [s * dz / l, -s * dx / l]; };
-  return pts.map((p, i) => {
-    const a = nrm(pts[(i - 1 + n) % n], p), c = nrm(p, pts[(i + 1) % n]);
-    const k = d / Math.max(0.35, 1 + a[0] * c[0] + a[1] * c[1]);
-    return [p[0] + (a[0] + c[0]) * k, p[1] + (a[1] + c[1]) * k] as Pt;
-  });
+/** The main tower: a granite slab with a corner cut out of its crown, a curved glass volume on the north and a straight one on the south. */
+function mainTower(b: BuildingTools) {
+  const x0 = -62.8, x1 = -13.6, z0 = -42.5, z1 = -26.8, top = 104.1, cut = 91, R = REVEAL;
+  block(b, x0 + R, x1 - R, z0 + R, z1 - R, 0, cut, GRANITE);
+  // crown: solid in the south and west, a corner post and a beam round the open corner
+  block(b, x0 + R, -27, z0 + R, z1 - R, cut, top - 0.04, GRANITE); block(b, -27, x1 - R, -33, z1 - R, cut, top - 0.04, GRANITE);
+  block(b, -16.6, x1, z0, -39.5, cut, 100.6, GRANITE); block(b, -27, x1, z0, -33, 100.6, top, GRANITE);
+  const west = side([x0, z0], [x0, z1]), south = side([x0, z1], [x1, z1]), east = side([x1, z1], [x1, z0]), north = side([x1, z0], [x0, z0]);
+  const low = [FOOT[1], ...rows(1, 18)], three = cols(6.1, 3.7, 3);
+  grid(b, west, 0, 15.7, 0, 78, low, three, 2.8, stone);
+  grid(b, west, 0, 15.7, 78, top, [{sill: 80.6, head: 94.6}], [9.7], 8.8, {...stone, panes: 5}); for (const y of [83.9, 87.4, 90.9]) panel(b, west, 5.3, 14.1, y, y + 0.12, 0.2, LIGHT, -R + 0.2);
+  grid(b, south, 0, 30.4, 0, 78, [...FOOT, ...rows(1, 18)], cols(2.6, 3.7, 8), 2.8, {...stone, trimLeft: T0});
+  grid(b, south, 0, 11.3, 78, top, [{sill: 80.6, head: 94.6}], [6.3], 6.9, {...stone, trimLeft: T0, panes: 4}); for (const y of [83.9, 87.4, 90.9]) panel(b, south, 2.85, 9.75, y, y + 0.12, 0.2, LIGHT, -R + 0.2);
+  grid(b, south, 11.3, 30.4, 78, top, rows(19, 22), cols(13.7, 3.7, 5), 2.8, stone); panel(b, south, 30.4, x1 - x0 - T0, 92.6, top, R, GRANITE);
+  grid(b, east, 0, 15.7, 0, cut, [...FOOT, ...rows(1, 21)], cols(5, 3.7, 3), 2.8, stone); panel(b, east, 0, 6.2, cut, top, R, GRANITE);
+  grid(b, north, 0, 17.4, 0, cut, [...FOOT, ...rows(1, 21)], cols(3.6, 3.7, 4), 2.8, {...stone, trimLeft: T0}); panel(b, north, 13.4, x1 - x0 - T0, cut, top, R, GRANITE);
+  block(b, x0 + 1, -28, z0 + 1, z1 - 1, top, top + 0.06, ROOF);
+  const curve = new T.CatmullRomCurve3([[-30.5, -42.6], [-38.1, -48.7], [-46.6, -53.3], [-55.9, -56.1], [-66.4, -57]].map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal').getPoints(14).map((v): Pt => [v.x, v.z]);
+  const bands = [0, ...cols(head(0), 3.78, 23)];
+  storeys(b, [[-69.9, -56.4], [-68, -56], [-68, -51.2], [-60.4, -51], [-60.4, -42], [-30.5, -42], ...curve.slice(1)], 0, 92.6, bands, {band: 1.9, edge: PALE, bar: BAR, skip: (_x, z) => z > -42.2, pitch: 1.6});
+  storeys(b, [[-32.5, -27.3], [-14.6, -27.3], [-15, -24.1], [-16, -19.6], [-29.3, -20]], 0, 92.6, bands, {band: 1.9, edge: PALE, bar: BAR, skip: (_x, z) => z < -27.2, pitch: 1.6});
+  setSink(0.05);
+  const e = frameFromBearing([x1, z1], 90), n = frameFromBearing([x1, z0], 0), w = frameFromBearing([x0, z0], 270);
+  shield(b, e, 12.6, 101.2, 2.4); lettering(b, n, 'ABN AMRO', 19.4, 96.6, 13.4, 2.27, 0.1, 'white', 0.38); shield(b, n, 31.6, 96.9, 3.2); shield(b, w, 12.3, 98, 4.2);
 }
-/** A closed band round a volume: outer face `out` m proud, inner face hidden 0.3 m inside, from y to y + h. */
-function band(b: BuildingTools, pts: Pt[], y: number, h: number, out: number, colour: string) {
-  const s = shape(offset(pts, out));
-  s.holes.push(new T.Path(offset(pts, -0.3).map(([x, z]) => new T.Vector2(x, z))));
-  const g = new T.ExtrudeGeometry(s, {depth: h, bevelEnabled: false});
-  g.rotateX(Math.PI / 2); g.translate(0, y + h, 0);
-  b.add(g, colour as never);
+
+/** The south-east tower: granite on three sides, a curved pale front on the De Boelelaan standing on columns, and a glass volume in the north-west corner. */
+function cornerTower(b: BuildingTools) {
+  const x0 = 45, x1 = 93.5, z0 = 33.2, z1 = 48.7, top = 66.7, R = REVEAL, cap: Floor[] = [{sill: 62.7, head: 65.4}], all = [...FOOT, ...rows(1, 14)];
+  block(b, x0 + R, x1 - R, z0 + R, z1 - R, 0, top - 0.4, GRANITE); block(b, x0 + 1, x1 - 1, z0 + 1, z1 - 1, top - 0.4, top - 0.34, ROOF);
+  const west = side([x0, z0], [x0, z1]), south = side([x0, z1], [x1, z1]), east = side([x1, z1], [x1, z0]), north = side([x1, z0], [x0, z0]);
+  grid(b, west, 0, 15.5, 0, 62, all, cols(4, 3.75, 3), 2.7, stone); grid(b, west, 0, 15.5, 62, top, cap, [7.75], 11, {...stone, panes: 6});
+  grid(b, south, 0, 18.6, 0, 62, all, [3.7, 7.2, 11.2], 2.6, {...stone, trimLeft: T0}); grid(b, south, 0, 18.6, 62, top, cap, [7.9], 10, {...stone, trimLeft: T0, panes: 5});
+  grid(b, east, 0, 15.5, 8, 62, rows(1, 14), cols(4.3, 3.75, 3), 2.7, stone); grid(b, east, 0, 15.5, 62, top, cap, [8.05], 10.4, {...stone, panes: 6});
+  grid(b, east, 0, 15.5, 4, 8, [{sill: 4.7, head: 7.3}], [8.05], 10.2, {...stone, panes: 6}); grid(b, east, 0, 15.5, 0, 4, [FOOT[0]], cols(4.3, 3.75, 3), 2.7, stone);
+  grid(b, north, 0, 32.5, 0, 62, all, cols(3, 3.75, 8), 2.7, {...stone, trimLeft: T0}); grid(b, north, 0, 32.5, 62, top, cap, [16.1], 29, {...stone, trimLeft: T0, panes: 16});
+  panel(b, south, 18.6, x1 - x0 - T0, 0, top, R, GRANITE); panel(b, north, 32.5, x1 - x0 - T0, 0, top, R, GRANITE);
+  // curved front
+  const bow = new T.CatmullRomCurve3([[63.4, 44.4], [69.2, 49.6], [76, 53.8], [83.5, 56.7], [91.3, 58.3]].map(([x, z]) => new T.Vector3(x, 0, z)), false, 'centripetal').getPoints(12).map((v): Pt => [v.x, v.z]);
+  const ring: Pt[] = [...bow, [91.3, 45], [63.2, 44]];
+  storeys(b, ring, 8.7, 69.9, [8.7, ...cols(head(1), 3.78, 16)], {band: 1.88, edge: PALE, bar: LIGHT, skip: (_x, z) => z < 45.2}); slabOf(b, offset(ring, -0.5), 69.9, 70, ROOF);
+  slabOf(b, [[64, 44], [67, 46.4], [74, 48.9], [82, 50.6], [86.2, 51.2], [86.2, 45]], 0, 8.7, CLEAR); block(b, 86.2, 91.1, 47, 54.2, 0, 8.7, PALE);
+  for (const i of [1, 4, 7, 10, 12]) { const [x, z] = bow[i], [px, pz] = bow[Math.max(0, i - 1)], l = Math.hypot(x - px, z - pz); post(b, x + (z - pz) / l * 1.1 - (i === 12 ? 1 : 0), z - (x - px) / l * 1.1, 0.62, 0, 8.7); }
+  const rim = [...offset(ring, 1).slice(0, 13), [91.2, 54.4], [84, 52], [74, 49.6], [66, 46]] as Pt[]; slabOf(b, rim, 4.5, 4.8, PALE);
+  // glass volume over the wing in the north-west corner
+  storeys(b, [[46.6, 26], [56.8, 26], [58.4, 29], [62.4, 33.4], [62.4, 34], [46.6, 34]], 26.9, 69.9, [26.9, ...cols(head(5) + 1.2, 3.78, 11)], {band: 0.7, glass: CLEAR, edge: PALE, bar: BAR, skip: (_x, z) => z > 33.3});
+  setSink(0.05); const f = frameFromBearing([91.44, 58.3], 90); shield(b, f, 1.6, 67.6, 1.5); lettering(b, f, 'ABN AMRO', 7.2, 67.6, 6.4, 1.08, 0.1, 'green', 0.18);
 }
-/** A tower volume: open-top prism plus its own upward roof. */
-function volume(b: BuildingTools, pts: Pt[], top: number, wall: string, roof: string) {
-  b.add(openTopPrism(shape(pts), 0, top), wall as never);
-  b.add(upwardRoofPlane(shape(pts), top), roof as never);
+
+/** The upper part every wing shares: a glass strip set back behind columns, three pale floors with ribbon windows, a thin roof over a set-back floor. */
+function upper(b: BuildingTools, ring: Pt[], skip: (x: number, z: number) => boolean, roof = true) {
+  slabOf(b, offset(ring, -1), 8.5, 11.2, GLASS); storeys(b, ring, 11.2, 24.3, [11.2, 14.9, 18.5, 22.1], {band: 1.6, edge: PALE, bar: LIGHT, skip});
+  slabOf(b, offset(ring, 0.1), 23.7, 24.4, PALE); if (roof) { slabOf(b, offset(ring, -2.6), 24.4, 26.6, GLASS); slabOf(b, offset(ring, -0.7), 26.6, 26.95, PALE); }
 }
-const box = (b: BuildingTools, x0: number, x1: number, z0: number, z1: number, y0: number, y1: number, c: string) =>
-  b.add(new T.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), c as never, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
-/** The ABN AMRO shield: a square split on the diagonal, green over yellow. */
-function shield(b: BuildingTools, f: Frame, t: number, y: number, s: number, out: number, upper = 'green', lower = 'gold') {
-  poly(b, f, t - s / 2, y, [[0, s], [s, s], [0, 0]], 0.08, upper, out);
-  poly(b, f, t - s / 2, y, [[s, s], [s, s * 0.15], [s * 0.5, -s * 0.2], [0, 0]], 0.08, lower, out + 0.06);
+/** The top of the two corner blocks: a gallery with round columns under a pale box. */
+function gallery(b: BuildingTools, x0: number, x1: number, z0: number, z1: number, front: 1 | -1, split: number) {
+  block(b, x0 + 0.9, x1 - 0.9, z0 + 0.9, z1 - 0.9, 24.4, 26.4, GLASS); block(b, x0 - 0.1, x1 + 0.1, z0 - 0.1, z1 + 0.1, 26.4, 28.9, PALE);
+  const zf = front === 1 ? z1 - 0.45 : z0 + 0.45, [a, c] = split > (x0 + x1) / 2 ? [x0, split] : [split, x1];
+  block(b, a === x0 ? split : x0 + 0.02, a === x0 ? x1 - 0.02 : split, z0 + 0.02, z1 - 0.02, 24.4, 26.4, PALE); for (let x = a + 0.7; x < c; x += 10.1) post(b, x, zf, 0.38, 24.4, 26.4);
+}
+/** Granite foot with its square windows on one side of a wing; `glazed` gives the window centres. */
+function foot(b: BuildingTools, F: FR, glazed: number[], from = 0, to = F.len) { grid(b, F, from, to, 0, 8.5, FOOT, glazed, 2.7, stone); }
+
+function wings(b: BuildingTools) {
+  const R = REVEAL;
+  // south side, De Boelelaan
+  block(b, -47.4 + R, 36.6, 30 + R, 49 - R, 0, 8.46, GRANITE); const south = side([-47.4, 49], [36.6, 49]); foot(b, south, cols(41.4, 3.68, 12)); for (let x = -46.7; x < 36; x += 10.1) post(b, x, 48.55, 0.42, 8.5, 11.2);
+  foot(b, side([-47.4, 30], [-47.4, 49]), cols(3.2, 3.9, 4), 0, 19 - T0);
+  upper(b, rect(-47.4, -6.2, 30, 49), (x, z) => z < 30.5 || x > -6.6, false); gallery(b, -47.4, -6.2, 30, 49, 1, -16.5); upper(b, rect(-6.4, 36.8, 34, 48.9), (x, z) => z < 34.5 || x < -6 || x > 36.5);
+  block(b, 36.4, 38.7, 41, 49.4, 0, 27.9, GRANITE); // the fin beside the glass stair hall
+  storeys(b, rect(38.5, 45.2, 35, 47.9), 0, 23.4, [0, 4.4, 8.8, 13.2, 17.6, 22.4], {band: 0.35, glass: CLEAR, edge: LIGHT, bar: LIGHT, pitch: 1.6, skip: (x, z) => z < 35.4 || x < 38.7 || x > 45});
+  // the pale box over the car entrance, with one large window
+  const box: Pt[] = [[-39, 48], [-14.9, 48], [-16.5, 55.5], [-39, 55.5]]; slabOf(b, box, 3.8, 12.9, PALE); slabOf(b, offset(box, -1), 12.9, 12.96, ROOF);
+  const F = side([-39, 55.5], [-16.5, 55.5]); panel(b, F, 14.2, 19.4, 4.9, 10.2, 0.2, BAR, 0.14); for (const u of [14.45, 16.92]) for (const y of [5.1, 7.65]) panel(b, F, u, u + 2.3, y, y + 2.35, 0.2, CLEAR, 0.19);
+  setSink(0.05); const s = frameFromBearing([-47.4, 49], 180); lettering(b, s, 'ABN AMRO', 36.7, 5.6, 4.2, 0.7, 0.1, 'white', 0.12); shield(b, s, 33.6, 5.5, 1.1, 'white', 'white');
+  // west side, bending away from the square
+  const westRing: Pt[] = [[-32.6, -27.6], [-30.3, -21.8], [-28.6, -16.8], [-28, -12.7], [-28, 3], [-33.7, 3], [-33.6, 13.7], [-36.3, 17.3], [-41.3, 21.4], [-46.9, 24.8], [-44, 25.6], [-44, 31], [-14, 31], [-14, -27.6]];
+  slabOf(b, offset(westRing, -0.35), 0, 8.5, GRANITE); upper(b, westRing, (x, z) => x > -14.5 || z > 30 || z < -27); block(b, -36, -27.9, -12.6, 2.6, 0, 8, GLASS); block(b, -36.2, -27.8, -12.8, 2.8, 8, 8.5, PALE);
+  // north side and the north-east block
+  block(b, -8 + R, 37, -42.2 + R, -25.5, 0, 8.46, GRANITE); upper(b, rect(-8, 37, -42.2, -25), (x, z) => z > -26 || x > 36.6 || x < -7.6); block(b, -8.6, -6.2, -43, -35, 0, 27.6, GRANITE);
+  block(b, 36.4 + R, 78 - R, -42.4 + R, -27.2, 0, 8.46, GRANITE); foot(b, side([78, -42.4], [36.4, -42.4]), cols(3.6, 3.95, 9), T0); foot(b, side([78, -27], [78, -42.4]), cols(3, 3.95, 3));
+  upper(b, rect(36.4, 78, -42.4, -27), (x, z) => z > -27.4 || x < 36.8, false); gallery(b, 36.4, 78, -42.4, -27, -1, 47); for (let x = 77.3; x > 37; x -= 10.1) post(b, x, -41.95, 0.42, 8.5, 11.2);
+  // the glazed box on columns before the north side
+  const NB = rect(-6.5, 37.2, -59.7, -42); slabOf(b, offset(NB, -3), 0, 6.4, GRANITE); storeys(b, NB, 6.4, 12.8, [6.4, 12], {band: 0.8, glass: CLEAR, edge: PALE, bar: BAR, skip: (x, z) => z > -42.5 || x > 37});
+  block(b, 36.6, 37.6, -59.9, -42.3, 6.3, 12.95, PALE); const EB = side([37.6, -42.3], [37.6, -59.9]); for (const u of [4, 8.8, 13.6]) { panel(b, EB, u - 0.85, u + 0.85, 8.6, 10.3, 0.2, BAR, 0.04); panel(b, EB, u - 0.7, u + 0.7, 8.75, 10.15, 0.2, GLASS, 0.09); }
+  for (let x = -5.5; x < 37; x += 8.3) post(b, x, -58.7, 0.38, 0, 6.4); block(b, 37.4, 78, -59.8, -58.2, 0, 1.2, GRANITE);
+}
+
+/** The Beethovenstraat side: the wing bends inwards and stands on round columns; a pale wall closes the bend. */
+function bend(b: BuildingTools) {
+  const outer: Pt[] = [[60.2, 33], [58.5, 29.3], [57, 24.7], [56, 20], [55.5, 14.5], [55.7, 10.5], [56.2, 6.5], [57.1, 2.6], [58.4, -1.1], [60.1, -4.8], [62.1, -8.2], [64.4, -11.4], [66.8, -14.2]];
+  const ring: Pt[] = [...outer, [66.8, -27.4], [54, -27.4], [50, -14], [47, -2], [45.6, 14.5], [46.6, 24], [50, 33]], hidden = (x: number, z: number) => z > 32.6 || z < -27 || x > 66.5 || !outer.some(p => Math.hypot(p[0] - x, p[1] - z) < 3.2);
+  slabOf(b, offset(ring, -2.4), 0, 7.6, GLASS); for (const y of [0, 3.6]) slabOf(b, offset(ring, -2.26), y, y + 0.7, BAR); slabOf(b, offset(ring, 0.05), 7.5, 8.6, PALE);
+  upper(b, ring, hidden); for (const i of [1, 2, 3, 4, 6, 7, 9, 11]) { const [x, z] = offset(ring, -0.75)[i]; post(b, x, z, 0.4, 0, 7.6); post(b, x, z, 0.32, 8.5, 11.25); }
+  // pale wall with ribbon windows in its first half
+  const wall: Pt[] = [[66.9, -8.8], [70.4, -12.6], [74.3, -16], [78.1, -18.4], [75, -18.9], [75, -27.6], [64, -27.6], [64, -11]]; slabOf(b, wall, 0, 24.6, PALE);
+  const A = side([74.3, -16], [66.9, -8.8]); for (const y of [12.8, 16.5, 20.1]) { panel(b, A, 4.25, A.len - 0.3, y, y + 2, 0.5, GLASS, 0.35); for (let u = 4.45; u < A.len - 1; u += 1.65) panel(b, A, u - 0.04, u + 0.04, y, y + 2, 0.5, LIGHT, 0.42); }
+  const W = side([75, -18.9], [75, -27.6]);
+  for (const [y0, y1] of [[1.2, 3.3], [4.6, 12.2]]) { panel(b, W, 0.6, 7.9, y0, y1, 0.2, CLEAR, 0.1); for (const u of [0.6, 2.4, 5, 7.9]) panel(b, W, u - 0.05, u + 0.05, y0, y1, 0.2, BAR, 0.16); } panel(b, W, 0.6, 7.9, 7.6, 7.75, 0.2, BAR, 0.16);
+}
+
+/** The square on the west: a glass lobby, the dark entrance pavilion and the granite portal in front of the garden. */
+function entrance(b: BuildingTools) {
+  storeys(b, rect(-80, -67.5, -56.4, -51), 0, 8.2, [0, 7.6], {band: 0.6, glass: CLEAR, edge: BAR, bar: BAR, skip: x => x < -79.6 || x > -68});
+  block(b, -90.3, -79.6, -55.6, -44.9, 0, 11.3, GRANITE); block(b, -90, -80, -55.2, -45.2, 11.3, 11.36, ROOF);
+  const x = -92.9, X = -91.9; block(b, x, X, -49, -42, 0, 8.7, GRANITE); block(b, x, X, -42, -32, 6.4, 8.7, GRANITE); block(b, x, X, -32, -26.6, 0, 8.7, GRANITE); block(b, x + 0.3, -90.2, -49, -45.5, 8.1, 8.6, GRANITE);
+  const W = side([-90.3, -55.6], [-90.3, -49.4]); panel(b, W, 1.2, 4.8, 0.2, 7.6, 0.2, CLEAR, 0.05); for (const u of [1.2, 3, 4.8]) panel(b, W, u - 0.05, u + 0.05, 0.2, 7.6, 0.2, BAR, 0.12);
+  setSink(0.05); const f = frameFromBearing([x, -49], 270); lettering(b, f, 'ABN AMRO', 20.2, 6.6, 3.2, 0.54, 0.1, 'white', 0.09); shield(b, f, 17.9, 6.5, 0.8, 'white', 'white');
+}
+
+/** Roofs over the court inside the ring, which only show from above. */
+function court(b: BuildingTools) {
+  block(b, -14.4, 46.5, -25.6, 34.4, 0, 8.4, PALE); block(b, -14, 46, -25.2, 34.2, 8.3, 8.62, ROOF); block(b, 33, 48, -25.4, 33.8, 8.4, 12.3, PALE); block(b, -4, 28, -9, 12, 8.4, 9.3, CLEAR); block(b, 33, 41.5, -18, -9, 12.3, 15.5, PALE);
 }
 
 export function buildAbnAmroHoofdkantoor(_w: number, _d: number, b: BuildingTools & {mark?: (n: string) => void}) {
-  // ---- low wings: the 3DBAG shell below 40 m; granite for the entrance pavilion (x < -66), aluminium elsewhere ----
-  const pavilion = (s: Surface) => midOf(s)[0] < -66;
-  // One closed prism per 3DBAG roof plane under 40 m (walls from the ground to the roof edge, the roof plane itself, a
-  // floor): the single-part 3DBAG shell cannot lose its tower walls without leaving open edges round every tower.
-  for (const s of src.surfaces) if (s.type === 'RoofSurface' && topOf(s) < 40) roofPrism(b, s.rings, pavilion(s) ? 'dark' : 'concrete', 'slate');
-
-  // ---- main tower ----
-  const S = SLAB, open = {x0: -21.8, x1: -17.2, y0: 94, y1: 104};
-  box(b, S.x0, S.x1, S.z0, S.z1, 0, open.y0, 'dark');
-  box(b, S.x0, open.x0, S.z0, S.z1, open.y0 - 0.1, S.top, 'dark');
-  box(b, open.x1, S.x1, S.z0, S.z1, open.y0 - 0.1, S.top, 'dark');
-  box(b, open.x0 - 0.1, open.x1 + 0.1, S.z0, S.z1, open.y1, S.top - 0.05, 'dark');
-  volume(b, offset(NORTH_GLASS, 0.3), 96, 'canopyGlass', 'slate');
-  volume(b, offset(SOUTH_GLASS, 0.3), 96, 'canopyGlass', 'slate');
-  // ---- south-east tower ----
-  box(b, SE_A.x0, SE_A.x1, SE_A.z0, SE_A.z1, 0, SE_A.top, 'dark');
-  box(b, SE_B.x0, SE_B.x1, SE_B.z0, SE_B.z1, 0, SE_B.top, 'dark');
-  box(b, SE_FIN.x0, SE_FIN.x1, SE_FIN.z0, SE_FIN.z1, 0, SE_FIN.top, 'dark');
-  volume(b, SE_C, 69, 'glass', 'slate');
-  b.mark?.('shell');
-
-  // ---- granite punched facades: square windows on 2.0 m axes, 3.9 m floors over a 6 m ground storey ----
-  setSink(0.9);
-  const granite: GridOptions = {y0: 6, pitch: 3.9, colPitch: 2.0, pierW: 0.5, pierD: 0.14, winBottom: 0.95, winH: 2.0, pier: 'dark', glass: 'glass', ground: 'dark', margin: 1.0};
-  const faces: [Pt, number, number, number, number][] = [
-    // main slab: north (the part beside the curved glass), south (west of the glass volume), east and west ends
-    [[S.x1, S.z0], 0, 16.4, 33, 92.5],
-    [[S.x0, S.z1], 180, 30.2, 0, 92.5],
-    [[S.x0, S.z0], 270, S.z1 - S.z0, 0, 92.5],
-    // south-east tower A and B
-    [[SE_A.x0, SE_A.z0], 270, SE_A.z1 - SE_A.z0, 28, SE_A.top - 2],
-    [[SE_A.x1, SE_A.z0], 0, SE_A.x1 - SE_A.x0, 26, SE_A.top - 2],
-    [[SE_A.x0, SE_A.z1], 180, 10.6, 0, SE_A.top - 2],
-    [[SE_B.x1, SE_B.z0], 0, SE_B.x1 - SE_B.x0 - 0.6, 0, SE_B.top - 2],
-    [[SE_B.x1, SE_B.z1], 90, SE_B.z1 - SE_B.z0, 0, SE_B.top - 2],
-  ];
-  setSink(0.05);
-  for (const [o, bearing, len, y0, y1] of faces) gridFacade(b, faceWall(o, bearing, len, y0, y1), granite);
-  // East end (Commons ABN AMRO3): a blank granite strip on the south third, three wide window axes on the rest.
-  gridFacade(b, faceWall([S.x1, S.z1 - 5.6], 90, S.z1 - S.z0 - 5.6, 31, 92.5), {...granite, colPitch: 3.25, pierW: 0.95, margin: 0.4});
-
-  // ---- glass volumes: silver spandrel band per floor; the SE curve is pale stone with ribbon windows ----
-  for (let y = 6 + 2.9; y < 95; y += 3.9) {
-    band(b, NORTH_GLASS, y, 0.9, 0.42, 'concrete');
-    band(b, SOUTH_GLASS, y, 0.9, 0.42, 'concrete');
-  }
-  for (let y = 6; y < 68; y += 3.9) band(b, SE_C, y, 1.6, 0.14, 'stone');
-  band(b, SE_C, 0, 6, 0.14, 'stone');
-
-  // ---- crown: the open frame, the glazed top of the east end, the shield and the lettering ----
-  const east = frameFromBearing([S.x1, S.z1], 90);
-  slab(b, east, 10.65, 92.8, 9.7, 9.4, 0.1, 'canopyGlass');
-  shield(b, east, 14.0, 103.6, 2.8, 0);
-  const north = frameFromBearing([S.x1, S.z0], 0);
-  letters(b, north, 'ABN AMRO', 19.4, 99.3, 0, 0.42, 0.12, 'white');
-  shield(b, north, 31.6, 99.6, 3.2, 0);
-
-  // ---- low wings: aluminium with ribbon windows over a granite ground storey; granite pavilion with punched windows ----
-  setSink(0.12);
-  const ribbon: GridOptions = {y0: 4.5, pitch: 3.6, colPitch: 1.8, pierW: 0.1, pierD: 0.12, winBottom: 1.0, winH: 1.9, pier: 'frame', glass: 'glass', ground: 'dark', margin: 0.5};
-  // Entrance pavilion: blank polished granite (w14-168, w27-267) except the glazed box on its north side (w13-8).
-  const pav: GridOptions = {y0: 0.3, pitch: 3.6, colPitch: 1.8, pierW: 0.12, pierD: 0.12, winBottom: 0.1, winH: 3.3, pier: 'frame', glass: 'canopyGlass', margin: 0.3};
-  const cands: {w: Wall; pav: boolean}[] = [], pavWalls: {w: Wall; m: Pt}[] = [];
-  src.surfaces.forEach((s, i) => {
-    if (s.type !== 'WallSurface' || topOf(s) > 40) return;
-    const r = s.rings[0], lo = Math.min(...r.map(p => p[1])), hi = topOf(s);
-    if (hi - lo < 5) return;
-    const [mx, mz] = midOf(s), ym = (lo + hi) / 2;
-    const w0 = wallAwayFrom(s, i, [mx, mz + 1e-3]);
-    if (!w0 || w0.length < 6) return;
-    // The outward side is the lower one; a wall rising above a lower neighbour is dressed only above that roof.
-    const hA = heightAt(mx + w0.n[0] * 1.2, mz + w0.n[1] * 1.2), hB = heightAt(mx - w0.n[0] * 1.2, mz - w0.n[1] * 1.2);
-    const hOut = Math.min(hA, hB);
-    if (Math.abs(hA - hB) < 1 || hOut > hi - 4) return;
-    const inside: Pt = hA < hB ? [mx - w0.n[0] * 5, mz - w0.n[1] * 5] : [mx + w0.n[0] * 5, mz + w0.n[1] * 5];
-    const w1 = wallAwayFrom(s, i, inside);
-    if (!w1) return;
-    const w = hOut > 0.5 ? {...w1, base: Math.max(w1.base, hOut + 0.3)} : w1;
-    void ym;
-    if (pavilion(s)) pavWalls.push({w, m: [mx, mz]});
-    if (!pavilion(s) || w.n[1] < -0.7) cands.push({w, pav: pavilion(s)});
-  });
-  // 3DBAG often splits one facade into near-parallel pieces a few cm apart: dress only the front-most piece of such a stack.
-  const proj = (w: Wall, p: Pt) => (p[0] - w.origin[0]) * w.tangent[0] + (p[1] - w.origin[1]) * w.tangent[1];
-  for (const c of cands) {
-    const d0 = c.w.origin[0] * c.w.n[0] + c.w.origin[1] * c.w.n[1];
-    const behind = cands.some(o => {
-      if (o === c || o.w.n[0] * c.w.n[0] + o.w.n[1] * c.w.n[1] < 0.98) return false;
-      const dd = o.w.origin[0] * c.w.n[0] + o.w.origin[1] * c.w.n[1] - d0;
-      if (dd < -0.02 || dd > 0.9 || (dd <= 0.02 && o.w.length <= c.w.length)) return false;
-      const a = proj(c.w, o.w.origin), e = a + o.w.length * (o.w.tangent[0] * c.w.tangent[0] + o.w.tangent[1] * c.w.tangent[1]);
-      return Math.min(c.w.length, Math.max(a, e)) - Math.max(0, Math.min(a, e)) > 0.5;
-    });
-    if (!behind) gridFacade(b, c.w, c.pav ? pav : ribbon);
-  }
-
-  // ---- entrance pavilion lettering (w14-168) and the west canopy at the foot of the tower (w09-270) ----
-  const pw = pavWalls.filter(q => q.w.length > 6 && Math.hypot(q.m[0] + 74.6, q.m[1] + 49.9) < 6 && q.w.n[1] > 0.8)[0];
-  if (pw?.w) {
-    const top = Math.max(...pw.w.poly.map(p => p[1]));
-    letters(b, pw.w, 'ABN AMRO', pw.w.length / 2 + 1.0, top - 2.2, 0, 0.13, 0.06, 'white');
-    shield(b, pw.w, pw.w.length / 2 - 2.9, top - 2.1, 1.0, 0, 'white', 'white');
-  }
-  const west = frameFromBearing([S.x0, S.z0], 270);
-  slab(b, west, 7.85, 6.0, 11, 0.5, 4.5, 'frame');
-  for (const t of [3.0, 12.7]) b.add(new T.CylinderGeometry(0.18, 0.18, 6, 10), 'frame' as never, S.x0 - 4.2, 3, S.z0 + t);
-  setSink(0);
+  mainTower(b); cornerTower(b); wings(b); bend(b); entrance(b); court(b); setSink(0); b.mark?.('shell');
 }

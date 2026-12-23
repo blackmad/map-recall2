@@ -14175,7 +14175,7 @@
           52.34470057536986
         ],
         "northOffsetDegrees": -20.3,
-        "source": "Current BAG 0363100012070861 and exact OSM parent; native +X heading 69.7 degrees, scale 1. Original simplified roof/terrace massing based on 3DBAG/AHN measured envelope and primary architectural references; published architecture heights guide visible crowns rather than copying a third-party mesh."
+        "source": "Current BAG 0363100012070861 and exact OSM parent; native +X heading 69.7 degrees, scale 1. Plan and heights from AHN (0.5 m surface model). Floors, loggia, frames and columns read from Gemeente Amsterdam panoramas (CC BY 4.0) recording_2025-06-20_12-01-53_01670, _01682, _01701 and _01828."
       },
       "attribution": {
         "title": "Breitner Tower / Breitner Center",
@@ -14185,17 +14185,25 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modifications": "Original texture-free low-poly reconstruction. Exact physical parent scope; separate Blookerhuisje, Rotonda, neighbouring towers and the shared public square retained."
       },
+      "materialOverrides": {
+        "white": "#c9d0d4",
+        "glass": "#4c6b7e",
+        "stone": "#dcdfe0",
+        "bronze": "#8b979d",
+        "dark": "#2d3a42",
+        "slate": "#6b7277"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -13.674473762512207,
-          -0.0000015258789289873675,
-          -57.618064880371094
+          -13.350000381469727,
+          0,
+          -57.59354019165039
         ],
         "max": [
-          15.601152420043945,
+          16.149999618530273,
           95,
-          53.849124908447266
+          54.54999923706055
         ]
       },
       "placement": {
@@ -14209,25 +14217,25 @@
         "scale": 1
       },
       "extent": {
-        "widthMetres": 111.46718978881836,
-        "heightMetres": 95.00000152587893,
-        "depthMetres": 29.275626182556152,
-        "depthCoverage": 1.0209370429082893
+        "widthMetres": 112.14353942871094,
+        "heightMetres": 95,
+        "depthMetres": 29.5,
+        "depthCoverage": 1.0287616933618349
       },
-      "triangles": 13396,
-      "bytes": 176136,
+      "triangles": 8840,
+      "bytes": 105268,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "cbf28700115ee162",
+        "sourceHash": "ea3559a9f8713034",
         "buildVersion": 2,
-        "bytes": 38832,
-        "triangles": 2066
+        "bytes": 31292,
+        "triangles": 1356
       },
       "lod2": {
-        "sourceHash": "cbf28700115ee162",
+        "sourceHash": "ea3559a9f8713034",
         "buildVersion": 6,
-        "bytes": 6312,
-        "triangles": 210
+        "bytes": 21608,
+        "triangles": 1044
       }
     },
     "mondriaan-tower": {
@@ -64518,23 +64526,22 @@
           52.33743644116271
         ],
         "northOffsetDegrees": 0,
-        "source": "Vertex average of the BAG 0363100012146659 footprint; tower outlines simplified from the 3DBAG LoD2.2 roof planes, low wings are the 3DBAG LoD2.2 shell (scripts/landmarks/abn-amro-hoofdkantoor-footprints.json, modern-prepare.mjs), native east/south metres. Granite and glass volumes, window grid and crown read from Gemeente Amsterdam panoramas and Wikimedia Commons photographs (scripts/landmarks/abn-amro-hoofdkantoor-inventory.json)."
+        "source": "Vertex average of the BAG 0363100012146659 footprint, native east/south metres. Heights above the pavement from AHN (0.5 m surface model); the 3DBAG base lies in a loading court 3.4 m under the street. Facades read from Gemeente Amsterdam panoramas of 2021 and 2022 (listed in abn-amro-hoofdkantoor-builder.ts)."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
-      "heightMetres": 107.5,
+      "heightMetres": 104.1,
       "bagYear": 1999,
       "materialOverrides": {
-        "dark": "#3e4047",
         "glass": "#55626c",
         "canopyGlass": "#8d99a2",
-        "concrete": "#b8bcbf",
-        "stone": "#c4c1ba",
+        "concrete": "#aeb4b8",
+        "stone": "#46474c",
         "slate": "#6a6d70",
-        "frame": "#4a4f55",
         "white": "#e4e4e0",
         "green": "#0b8a7b",
-        "gold": "#e8b923"
+        "gold": "#e8b923",
+        "bronze": "#6a7076"
       },
       "attribution": {
         "title": "ABN AMRO hoofdkantoor (Pei Cobb Freed & Partners, 1999)",
@@ -66262,14 +66269,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -92.9280014038086,
-          0,
-          -60.112548828125
+          -93.09600067138672,
+          -0.0000015258789289873675,
+          -59.900001525878906
         ],
         "max": [
-          93.83999633789062,
-          107.5,
-          58.267757415771484
+          93.5,
+          104.16000366210938,
+          59.50311279296875
         ]
       },
       "placement": {
@@ -66277,33 +66284,33 @@
           4.8751607451871015,
           52.33743644116271
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -0.0000015258789289873675,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 186.76799774169922,
-        "heightMetres": 107.5,
-        "depthMetres": 118.38030624389648,
-        "depthCoverage": 1.0015254335355033
+        "widthMetres": 186.59600067138672,
+        "heightMetres": 104.1600051879883,
+        "depthMetres": 119.40311431884766,
+        "depthCoverage": 1.010178632139151
       },
-      "triangles": 19876,
-      "bytes": 229328,
+      "triangles": 23234,
+      "bytes": 239576,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a8a36cbf403903f4",
+        "sourceHash": "01635baa2d5a7aff",
         "buildVersion": 2,
-        "bytes": 142520,
-        "triangles": 8766,
-        "lod1SourceHash": "c1cefcc6fde03126"
+        "bytes": 97652,
+        "triangles": 5912,
+        "lod1SourceHash": "7b6acc763b830ad7"
       },
       "lod2": {
-        "sourceHash": "a8a36cbf403903f4",
+        "sourceHash": "01635baa2d5a7aff",
         "buildVersion": 6,
-        "bytes": 39236,
-        "triangles": 2461,
-        "lod1SourceHash": "c1cefcc6fde03126"
+        "bytes": 29512,
+        "triangles": 1498,
+        "lod1SourceHash": "7b6acc763b830ad7"
       }
     },
     "wolkenkrabber": {

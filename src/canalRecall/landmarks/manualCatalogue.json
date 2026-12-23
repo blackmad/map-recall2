@@ -6539,7 +6539,7 @@
         52.34470057536986
       ],
       "northOffsetDegrees": -20.3,
-      "source": "Current BAG 0363100012070861 and exact OSM parent; native +X heading 69.7 degrees, scale 1. Original simplified roof/terrace massing based on 3DBAG/AHN measured envelope and primary architectural references; published architecture heights guide visible crowns rather than copying a third-party mesh."
+      "source": "Current BAG 0363100012070861 and exact OSM parent; native +X heading 69.7 degrees, scale 1. Plan and heights from AHN (0.5 m surface model). Floors, loggia, frames and columns read from Gemeente Amsterdam panoramas (CC BY 4.0) recording_2025-06-20_12-01-53_01670, _01682, _01701 and _01828."
     },
     "attribution": {
       "title": "Breitner Tower / Breitner Center",
@@ -6548,6 +6548,14 @@
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction. Exact physical parent scope; separate Blookerhuisje, Rotonda, neighbouring towers and the shared public square retained."
+    },
+    "materialOverrides": {
+      "white": "#c9d0d4",
+      "glass": "#4c6b7e",
+      "stone": "#dcdfe0",
+      "bronze": "#8b979d",
+      "dark": "#2d3a42",
+      "slate": "#6b7277"
     }
   },
   {
@@ -47882,23 +47890,22 @@
         52.33743644116271
       ],
       "northOffsetDegrees": 0,
-      "source": "Vertex average of the BAG 0363100012146659 footprint; tower outlines simplified from the 3DBAG LoD2.2 roof planes, low wings are the 3DBAG LoD2.2 shell (scripts/landmarks/abn-amro-hoofdkantoor-footprints.json, modern-prepare.mjs), native east/south metres. Granite and glass volumes, window grid and crown read from Gemeente Amsterdam panoramas and Wikimedia Commons photographs (scripts/landmarks/abn-amro-hoofdkantoor-inventory.json)."
+      "source": "Vertex average of the BAG 0363100012146659 footprint, native east/south metres. Heights above the pavement from AHN (0.5 m surface model); the 3DBAG base lies in a loading court 3.4 m under the street. Facades read from Gemeente Amsterdam panoramas of 2021 and 2022 (listed in abn-amro-hoofdkantoor-builder.ts)."
     },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
-    "heightMetres": 107.5,
+    "heightMetres": 104.1,
     "bagYear": 1999,
     "materialOverrides": {
-      "dark": "#3e4047",
       "glass": "#55626c",
       "canopyGlass": "#8d99a2",
-      "concrete": "#b8bcbf",
-      "stone": "#c4c1ba",
+      "concrete": "#aeb4b8",
+      "stone": "#46474c",
       "slate": "#6a6d70",
-      "frame": "#4a4f55",
       "white": "#e4e4e0",
       "green": "#0b8a7b",
-      "gold": "#e8b923"
+      "gold": "#e8b923",
+      "bronze": "#6a7076"
     },
     "attribution": {
       "title": "ABN AMRO hoofdkantoor (Pei Cobb Freed & Partners, 1999)",

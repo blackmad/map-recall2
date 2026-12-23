@@ -1,0 +1,18 @@
+{
+ "standoffDecks": [
+  {
+   "bearing": 270,
+   "span": [[13.2, 19.5], [13.2, 54.4]],
+   "reach": 3.2,
+   "lateral": true,
+   "evidence": "The east slab oversails the glazed hall by about 3 m on five round columns, open to the pavement on three sides (panorama recording_2025-06-20_12-01-53_01701, 20 June 2025)."
+  },
+  {
+   "bearing": 270,
+   "span": [[8.3, -15.4], [8.3, 9.0]],
+   "reach": 3.8,
+   "lateral": true,
+   "evidence": "A flat porch on thin posts runs along the ground floor of the low wing, open underneath (panoramas recording_2025-06-20_12-01-53_01750 to _01759)."
+  }
+ ]
+}
