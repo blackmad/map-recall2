@@ -134737,15 +134737,17 @@
       },
       "bagYear": 1890,
       "materialOverrides": {
-        "brick": "#7b4b49",
-        "stone": "#dccaa2",
-        "sandstone": "#c2b08a",
-        "white": "#ece8de",
-        "glass": "#7f9fa8",
-        "slate": "#6f7470",
-        "dark": "#2e3230",
-        "bronze": "#2e3230",
-        "greyBrick": "#7a7d7a"
+        "brick": "#7d4d47",
+        "stone": "#b3a68e",
+        "sandstone": "#c6bba4",
+        "glass": "#5d6e78",
+        "slate": "#54585b",
+        "bronze": "#2f3331",
+        "greyBrick": "#6a4039",
+        "frame": "#ebe8de",
+        "pink": "#e2ded2",
+        "copper": "#6d3a2a",
+        "concrete": "#8c8c86"
       },
       "attribution": {
         "title": "Kantoorgebouw Nieuwe Doelenstraat 12 / Binnen-Amstel, Amsterdam (F.W.M. Poggenbeek for Labouchere Oyens, 1889-1890)",
@@ -134841,14 +134843,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -12.76992130279541,
-          -9.536743306171047e-08,
-          -16.534780502319336
+          -13.047062873840332,
+          -2.3841858265427618e-08,
+          -17.01384925842285
         ],
         "max": [
-          18.32429313659668,
+          18.446311950683594,
           23.208999633789062,
-          18.72270393371582
+          18.80718231201172
         ]
       },
       "placement": {
@@ -134856,31 +134858,32 @@
           4.89491089,
           52.36778226
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -2.3841858265427618e-08,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 35.257484436035156,
-        "heightMetres": 23.208999729156496,
-        "depthMetres": 31.09421443939209,
-        "depthCoverage": 1.026211697669706
+        "widthMetres": 35.82103157043457,
+        "heightMetres": 23.20899965763092,
+        "depthMetres": 31.493374824523926,
+        "depthCoverage": 1.0393853077400634
       },
-      "triangles": 14330,
-      "bytes": 196356,
+      "triangles": 7901,
+      "bytes": 123644,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b6a7a27b02f56a1c",
+        "sourceHash": "c968903760c7dd69",
         "buildVersion": 2,
-        "bytes": 54948,
-        "triangles": 2396
+        "bytes": 49296,
+        "triangles": 1878
       },
       "lod2": {
-        "sourceHash": "b6a7a27b02f56a1c",
+        "sourceHash": "c968903760c7dd69",
         "buildVersion": 6,
-        "bytes": 10304,
-        "triangles": 286
+        "bytes": 14412,
+        "triangles": 500,
+        "cap": 500
       }
     },
     "school-raamplein-1": {

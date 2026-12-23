@@ -7364,15 +7364,16 @@
   }
  },
  "nieuwe-doelenstraat-12": {
-  "sourceHash": "b6a7a27b02f56a1c",
+  "sourceHash": "c968903760c7dd69",
   "buildVersion": 2,
-  "bytes": 54948,
-  "triangles": 2396,
+  "bytes": 49296,
+  "triangles": 1878,
   "lod2": {
-   "sourceHash": "b6a7a27b02f56a1c",
+   "sourceHash": "c968903760c7dd69",
    "buildVersion": 6,
-   "bytes": 10304,
-   "triangles": 286
+   "bytes": 14412,
+   "triangles": 500,
+   "cap": 500
   }
  },
  "school-raamplein-1": {

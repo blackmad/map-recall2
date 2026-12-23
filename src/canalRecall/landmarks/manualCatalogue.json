@@ -108728,15 +108728,17 @@
     },
     "bagYear": 1890,
     "materialOverrides": {
-      "brick": "#7b4b49",
-      "stone": "#dccaa2",
-      "sandstone": "#c2b08a",
-      "white": "#ece8de",
-      "glass": "#7f9fa8",
-      "slate": "#6f7470",
-      "dark": "#2e3230",
-      "bronze": "#2e3230",
-      "greyBrick": "#7a7d7a"
+      "brick": "#7d4d47",
+      "greyBrick": "#6a4039",
+      "stone": "#b3a68e",
+      "sandstone": "#c6bba4",
+      "frame": "#ebe8de",
+      "pink": "#e2ded2",
+      "glass": "#5d6e78",
+      "slate": "#54585b",
+      "bronze": "#2f3331",
+      "copper": "#6d3a2a",
+      "concrete": "#8c8c86"
     },
     "attribution": {
       "title": "Kantoorgebouw Nieuwe Doelenstraat 12 / Binnen-Amstel, Amsterdam (F.W.M. Poggenbeek for Labouchere Oyens, 1889-1890)",

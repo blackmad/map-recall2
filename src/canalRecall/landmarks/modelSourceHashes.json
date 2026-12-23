@@ -1,5 +1,5 @@
 {
-  "toolchain": "02f38a8b69ec455344ba81cb3319991c529671d3f4577069ea868d1298a56846",
+  "toolchain": "85ecd63985ce1098d50b89b90423f849d00b9eb193a0710f6b15cc8de70b265c",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -614,7 +614,7 @@
     "nieuw-dakota": "1cd394fd72c675270062d41aa0165df1c236f7780dc9f79928fa155bf0231af3",
     "nieuw-engeland": "d3e3f1c077a18d030af9f6c7056fd7aadbece4f8363802fd7516930b81734488",
     "nieuwe-achtergracht-129": "aa69346dc74b4b27df6f9522f4aea929b49a4b6ede3312f007bb72427517a914",
-    "nieuwe-doelenstraat-12": "3d40e693096bae5793b4ddf87f76570bf065b596230a4d9da5fc062cfacfe286",
+    "nieuwe-doelenstraat-12": "b3dfe5145645e0b76d3500f06f60430601d3760cf0d0a82df5c4a9cf43521cee",
     "nieuwe-herengracht-181-235": "5cb5c6906f9827cfe85363249a6eacc23bc751ee0ea4b78f0733eded256a2934",
     "nieuwe-herengracht-93-143": "a77655ed3b1ac73b180a4f7df066dcf7bd9bed6334e90f0ebc0addc6a57de00b",
     "nieuwe-kerk": "f8aad1cf79af54b74823a51d2f9718ec385a81059f76c20ced61884b8375199c",
