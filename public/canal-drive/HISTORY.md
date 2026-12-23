@@ -1,5 +1,21 @@
 # Canal Recall — what is built
 
+## The street under the rider first (2026-12-23)
+
+- **Why:** David in the Houthavens: "ground is taking way too long to load". The ground is built in squares of about 1 km and nothing of a square is drawn until
+  it is finished. In the load lab (4-core cloud, 100 Mbps, `tier=high`) his start's own square took 4 to 5 s to read and 14 to 16 s to build, and came in
+  6 to 9 s after the ride had started.
+- **What:** a full-detail square that is not drawn yet and lies within 120 m of the rider first gets a patch (`ownGround/groundPatch.ts`): the same build on the box
+  180 m round the rider, with only the features that reach it. Cropping the box alone still took 7.6 of 11.8 s in Node; cropping the features too, 1.5 to 1.9 s. The
+  whole square follows and the patch goes once it has faded in. A patch is never `resident`, so what asks for finished ground still waits for the square.
+  `?groundPatch=0` turns it off, `?groundPatch=N` sets the half side.
+- **Measured:** the rider's own ground is ready at 18.4 to 19.7 s on a first visit (28.7 to 31.1 before) and 14.7 s on a repeat visit (28.0), against a ride start at 22 to 26 s.
+  On a phone 9.3 s against 13.2. The whole square comes about 1 to 3 s later than it did. Riding on for 80 s there was always ground under the rider and 400 m ahead.
+- **The same picture:** at 7 places (Houthavens, Jordaan, Muntplein, Weesperplein, Vondelpark, Centraal, Sloterdijk) at most 1 % of the points in the box differ from the whole
+  square's by layer or by 5 cm (`groundPatch.test.ts` holds the Houthavens).
+- **Also:** the desktop's camera waits at Rembrandtplein until the ride's streets are read, and the ground workers built that square first. They now wait for the start.
+  `?groundFirstAlone=1`, an unused earlier attempt (the whole square without its neighbours' data), is gone.
+
 ## Two Lidl blocks: Soerabajastraat 4 and Nobelweg 27 (2026-12-23)
 
 - **Soerabajastraat 4** (0363100012108575, 1984, `soerabajastraat-4-builder.ts`): `sweep()` carries a closed section along a path with mitred corners, so

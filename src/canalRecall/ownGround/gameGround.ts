@@ -43,7 +43,8 @@ import { COVERED_GROUND_INSTALLS_PER_FRAME } from '../engine/startHold';
 import { HIGH_ANISOTROPY, pageTextureParams } from '../look/texturePolicy.js';
 import { farRailDrapeFlag, farRailFlag, installRailStripes, railMinPxFlag, railStripesFlag } from './railStripes.js';
 import { GroundStore, httpFetchBytes, toLocal, fromLocal, WATER_Z, type ReliefTileLoader, type Rect } from './groundStore.js';
-import { BuildRetries, groundEarlyWorkersFlag, groundFirstAloneFlag, groundParallelInitFlag, groundRequeueFlag, railRetryFlag } from './groundResidency.js';
+import { groundPatchFlag, patchRect } from './groundPatch.js';
+import { BuildRetries, groundEarlyWorkersFlag, groundParallelInitFlag, groundRequeueFlag, railRetryFlag } from './groundResidency.js';
 import { applyLocalToRdInto, readGroundTile } from './heightField.js';
 import { baseChangedSince, takeBaseStamp, type BaseStamp } from './baseStamp.js';
 import { poolReliefLoader } from './reliefDecode.js';
@@ -577,17 +578,17 @@ export class OwnGround {
   private gameUpdated = false;
   private prefetchTimer: ReturnType<typeof setInterval> | null = null;
   private prefetchKey: string | null = null;
-  /** `?groundFirstAlone=1`: the first LOD 0 cell asked is drawn from its own data first (groundResidency.ts). */
-  private readonly firstAloneOn = groundFirstAloneFlag();
-  private aloneAsks = 0;
-  /**
-   * Whether this build ask gets a stand-in: full-detail LOD 0 asks until one stand-in is drawn, at most 3 (the start
-   * hold's camera-pose asks, groundPrefetch.ts, can go stale when the ride's ring replaces them).
-   */
-  private askAlone(lod: number, detail: CellDetail | undefined): boolean {
-    if (!this.firstAloneOn || this.startup.aloneAt != null || this.aloneAsks >= 3 || lod !== 0 || (detail ?? 'full') !== 'full') return false;
-    this.aloneAsks++;
-    return true;
+  /** The ground around the rider first (groundPatch.ts): half side of the box, 0 off (`?groundPatch=0`). */
+  private readonly patchHalfM = groundPatchFlag();
+  /** The patches drawn, each until its whole cell has dissolved in over it; they are not `resident`. */
+  private readonly patches = new Map<string, Resident>();
+  private readonly patchQueue: BuiltCell[] = [];
+  /** The box to build first when `key` is asked for: a full-detail cell beside the rider with nothing drawn yet. */
+  private patchFor(key: string, lod: number): Rect | null {
+    if (lod !== 0 || !this.patchHalfM || this.resident.has(key) || this.patches.has(key)) return null;
+    // The focus is the rider; an update without one leaves the last (the hold's camera, a kilometre off): then the centre.
+    const f = this.focus, c = this.centre, at = f && c && Math.hypot(f[0] - c[0], f[1] - c[1]) < 600 ? f : c;
+    return at ? patchRect(this.store.cellRect(key), at, this.patchHalfM) : null;
   }
   /** Meshes under the rider's distance limit (REACH_LAYERS of LOD 0 full-detail cells), by cell key. */
   private readonly reachMeshes = new Map<string, any[]>();
@@ -653,7 +654,7 @@ export class OwnGround {
    * init posted, the worker ready (and its own init ms), the first cell installed. `cells`: each install's split
    * (worker queue wait / data in / build / tiles, the main thread's request → install latency and install ms), last 200.
    */
-  readonly startup: { /** Ground workers created; each one's ready time (page ms). */ workers?: number; workerReady?: number[]; /** The hold's first camera-pose residency (groundPrefetch.ts) and its cell. */ prefetchAt?: number; prefetchKey?: string; loadAt?: number; storeReadyAt?: number; workerPostedAt?: number; workerReadyAt?: number; workerInitMs?: number; firstInstallAt?: number; /** The groundFirstAlone stand-in arrived (page ms). */ aloneAt?: number; cells: Record<string, unknown>[] } = { cells: [] };
+  readonly startup: { /** Ground workers created; each one's ready time (page ms). */ workers?: number; workerReady?: number[]; /** The hold's first camera-pose residency (groundPrefetch.ts) and its cell. */ prefetchAt?: number; prefetchKey?: string; loadAt?: number; storeReadyAt?: number; workerPostedAt?: number; workerReadyAt?: number; workerInitMs?: number; firstInstallAt?: number; /** The first patch around the rider (groundPatch.ts) drawn (page ms). */ patchAt?: number; cells: Record<string, unknown>[] } = { cells: [] };
   readonly stats = { cellsBuilt: 0, buildMs: [] as number[], installMs: [] as number[], latencyMs: [] as number[], errors: [] as string[], lastBuild: null as null | Record<string, unknown> };
 
   constructor(THREE: any, frame: any, host: GroundHost, options: OwnGroundOptions) {
@@ -747,6 +748,8 @@ export class OwnGround {
   dispose(full = true): void {
     for (const key of [...this.resident.keys()]) this.drop(key);
     for (const key of [...this.far.keys()]) this.dropFar(key);
+    for (const key of [...this.patches.keys()]) this.dropPatch(key);
+    this.patchQueue.length = 0;
     this.farPending.clear();
     this.farEmpty.clear();
     this.clearStandIns();
@@ -782,6 +785,7 @@ export class OwnGround {
     if (!this.opts.releaseArrays) { this.host.repaint(); return; }
     for (const key of [...this.resident.keys()]) this.drop(key);
     for (const key of [...this.far.keys()]) this.dropFar(key);
+    for (const key of [...this.patches.keys()]) this.dropPatch(key);
     this.clearStandIns();
     this.residencyAt = null;
     if (this.centre && this.ready) this.updateResidency();
@@ -888,7 +892,10 @@ export class OwnGround {
     // Roads-first stand-ins (roadsFirst.ts): one a frame beside the cell install (a stand-in is a few thousand triangles).
     const isCovered = this.covered();
     for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0 && this.standInQueue.length; n--) this.installStandIn(this.standInQueue.shift()!);
-    for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0 && this.installQueue.length; n--) {
+    // The patch around the rider goes before any whole cell (groundPatch.ts), and takes the frame's one install.
+    const patched = this.patchQueue.length > 0;
+    while (this.patchQueue.length) this.installPatch(this.patchQueue.shift()!);
+    for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : patched ? 0 : 1; n > 0 && this.installQueue.length; n--) {
       const next = this.installQueue[0];
       if (!uploadCoordinator().tryConsume(next.stats?.bytes ?? 0, isCovered)) break;
       this.installQueue.shift();
@@ -902,7 +909,7 @@ export class OwnGround {
     }
     if (visible && (this.overlayDirty || this.overlayRevision !== this.surfaceRevision)) { hitchBegin(); this.rebuildOverlays(); hitchEnd('ribbon-rebuild'); }
     this.setBasemapHidden(visible && this.coversRider());
-    return visible && this.resident.size > 0;
+    return visible && this.resident.size + this.patches.size > 0;
   }
 
   /**
@@ -1005,6 +1012,7 @@ export class OwnGround {
     const keep = new Set(wanted.map(w => w.key));
     this.wantedKeys = keep;
     for (const key of [...this.resident.keys()]) if (!keep.has(key)) this.drop(key);
+    for (const key of [...this.patches.keys()]) if (!keep.has(key)) this.dropPatch(key);
     for (const key of [...this.pending.keys()]) if (!keep.has(key)) { this.pending.delete(key); this.asks.delete(key); this.discards.unwanted++; this.retries.forget(key); }
     for (let i = this.installQueue.length - 1; i >= 0; i--) if (!keep.has(this.installQueue[i].key)) this.installQueue.splice(i, 1);
     for (const w of wanted) {
@@ -1056,7 +1064,8 @@ export class OwnGround {
       this.held[wi].add(key);
       this.sentTo.set(key, wi);
       this.workerOf.set(key, wi);
-      this.workers[wi].postMessage({ type: 'build', key, lod: ask.lod, detail: ask.detail, gen: this.gen, ...(this.askAlone(ask.lod, ask.detail) ? { alone: true } : {}) });
+      const patch = this.patchFor(key, ask.lod);
+      this.workers[wi].postMessage({ type: 'build', key, lod: ask.lod, detail: ask.detail, gen: this.gen, ...(patch ? { patch } : {}) });
     }
   }
 
@@ -1128,6 +1137,11 @@ export class OwnGround {
   /** A far part hides once the resident ring draws its cell (after the cell's dissolve). */
   private syncFar(): void {
     this.coverRevision++;
+    // A patch around the rider goes with its stand-in: once the whole cell has dissolved in, or the ring drops the cell.
+    for (const key of [...this.patches.keys()]) {
+      const r = this.resident.get(key);
+      if (standInFate(this.wantedKeys.has(key), !!r, !!r?.fade) === 'drop') this.dropPatch(key);
+    }
     // Roads first: a stand-in goes once its cell has dissolved in over it (the far part of that cell stays hidden under it).
     if (this.standIns.size) for (const key of [...this.standIns.keys()]) {
       const r = this.resident.get(key);
@@ -1246,13 +1260,12 @@ export class OwnGround {
   }
 
   private onWorker(msg: any, wi?: number): void {
-    // A stand-in (groundFirstAlone): drawn while the cell is still pending; the full build that follows replaces it.
-    if (msg.type === 'cell' && msg.provisional) {
+    // The patch around the rider (groundPatch.ts): drawn while the cell is still pending; the whole cell replaces it.
+    if (msg.type === 'patch') {
       const cell = msg.cell as BuiltCell;
-      if (msg.gen === this.gen && this.pending.get(cell.key) === levelOf(cell.lod, cell.detail) && !this.resident.has(cell.key)) {
-        this.startup.aloneAt ??= Math.round(performance.now());
-        (cell as BuiltCell & { arrival?: unknown }).arrival = { at: performance.now(), provisional: true, ...(msg.timing && typeof msg.timing === 'object' ? msg.timing as object : {}) };
-        this.installQueue.push(cell);
+      if (msg.gen === this.gen && this.pending.has(cell.key) && !this.resident.has(cell.key)) {
+        (cell as BuiltCell & { arrival?: unknown }).arrival = { at: performance.now(), patch: true, ...(msg.timing && typeof msg.timing === 'object' ? msg.timing as object : {}) };
+        this.patchQueue.push(cell);
         this.host.repaint();
       }
       return;
@@ -1548,7 +1561,7 @@ export class OwnGround {
     this.groundTransparent = on;
     const all = new Set<any>();
     for (const [layer, m] of Object.entries(this.base)) if (!['routeCasing', 'route', 'highlight', 'destination'].includes(layer)) all.add(m);
-    for (const r of this.resident.values()) {
+    for (const r of [...this.resident.values(), ...this.patches.values()]) {
       for (const m of r.materials) all.add(m);
       for (const f of r.fade?.meshes ?? []) all.add(f.clone);
     }
@@ -1666,11 +1679,56 @@ export class OwnGround {
       return;
     }
     const t0 = performance.now();
-    const THREE = this.THREE;
     // A cell swapping its LOD or its detail keeps the picture (same colours): only a cell new to the ring fades in.
     // Not under the loading screen: a dissolve nobody sees only kept settle.ts's ownGround check waiting (startHold.ts).
     const arriving = !this.resident.has(cell.key) && this.opts.fadeMs > 0 && !this.covered();
     this.drop(cell.key);
+    const { resident, bytes } = this.mount(cell, arriving);
+    this.resident.set(cell.key, resident);
+    if (resident.fade) this.fading.add(cell.key);
+    this.syncFar();
+    this.stats.installMs.push(performance.now() - t0);
+    hitchMark('ground-install', t0, performance.now() - t0, bytes, cell.key);
+    const asked = this.requestedAt.get(`${cell.key}:${levelOf(cell.lod, cell.detail)}`);
+    if (asked !== undefined) { this.stats.latencyMs.push(performance.now() - asked); this.requestedAt.delete(`${cell.key}:${levelOf(cell.lod, cell.detail)}`); }
+    this.noteInstall(cell, t0, asked);
+    this.frame.invalidateShadows?.();
+    this.host.repaint();
+  }
+
+  /** The start's record of one install (`startup.cells`). */
+  private noteInstall(cell: BuiltCell, t0: number, asked: number | undefined): void {
+    const now = performance.now(), arrival = (cell as BuiltCell & { arrival?: { at: number } }).arrival;
+    this.startup.firstInstallAt ??= now;
+    const { at: arrivedAt, ...timing } = arrival ?? { at: undefined };
+    this.startup.cells.push({ key: cell.key, lod: cell.lod, detail: cell.detail, installedAt: Math.round(now), latencyMs: asked === undefined ? null : Math.round(now - asked), ...timing, queuedMs: arrivedAt == null ? null : Math.round(t0 - arrivedAt), installMs: Math.round(now - t0) });
+    if (this.startup.cells.length > 200) this.startup.cells.shift();
+  }
+
+  /** The patch around the rider (groundPatch.ts): drawn until its whole cell is in, never `resident`. */
+  private installPatch(cell: BuiltCell): void {
+    if (this.resident.has(cell.key) || !this.wantedKeys.has(cell.key)) return;
+    const t0 = performance.now();
+    this.dropPatch(cell.key);
+    const { resident, bytes } = this.mount(cell, false, true);
+    this.patches.set(cell.key, resident);
+    this.startup.patchAt ??= Math.round(performance.now());
+    hitchMark('ground-install', t0, performance.now() - t0, bytes, `patch:${cell.key}`);
+    this.noteInstall(cell, t0, this.requestedAt.get(`${cell.key}:${levelOf(cell.lod, cell.detail)}`));
+    this.frame.invalidateShadows?.();
+    this.host.repaint();
+  }
+
+  private dropPatch(key: string): void {
+    const p = this.patches.get(key);
+    if (!p) return;
+    this.patches.delete(key);
+    this.release3d(p);
+  }
+
+  /** A built cell's meshes and materials, on the scene; `arriving`: dissolving in. */
+  private mount(cell: BuiltCell, arriving: boolean, patch = false): { resident: Resident; bytes: number } {
+    const THREE = this.THREE;
     const group = new THREE.Group();
     group.name = `own-ground/${cell.key}/lod${cell.lod}${cell.detail === 'touch' ? '-touch' : ''}`;
     const materials: any[] = [], textures: any[] = [];
@@ -1699,45 +1757,34 @@ export class OwnGround {
       mesh.castShadow = layer === 'deckBody' || layer === 'hedge' || layer === 'furniture';
       mesh.renderOrder = layer === 'water' || layer === 'quay' ? 0 : layer === 'land' ? 1 : 2;
       this.tile(mesh, cell.tiles ? cell.tiles[layer] ?? null : undefined, cellTileGrid(this.opts.tiles, this.opts.nearTiles, cell.lod, cell.detail));
-      if (this.reachM > 0 && cell.lod === 0 && cell.detail === 'full' && REACH_LAYERS.has(layer)) this.reachMeshes.set(cell.key, [...(this.reachMeshes.get(cell.key) ?? []), mesh]);
+      if (!patch && this.reachM > 0 && cell.lod === 0 && cell.detail === 'full' && REACH_LAYERS.has(layer)) this.reachMeshes.set(cell.key, [...(this.reachMeshes.get(cell.key) ?? []), mesh]);
       group.add(mesh);
       triangles += p.indices.length / 3;
       bytes += gpuMeshBytes(p as GpuMesh);
     }
     group.matrixAutoUpdate = false;
     this.root.add(group);
-    this.resident.set(cell.key, { key: cell.key, lod: cell.lod, detail: cell.detail, group, materials, textures, triangles, bytes, maskInfo: cell.mask ? { x0: cell.mask.x0, y0: cell.mask.y0, res: cell.mask.res } : null, fade });
-    if (fade) this.fading.add(cell.key);
-    this.syncFar();
-    this.stats.installMs.push(performance.now() - t0);
-    hitchMark('ground-install', t0, performance.now() - t0, bytes, cell.key);
-    const asked = this.requestedAt.get(`${cell.key}:${levelOf(cell.lod, cell.detail)}`);
-    // A groundFirstAlone stand-in leaves the ask open: the full build's latency is the one recorded.
-    const provisional = !!(cell as BuiltCell & { arrival?: { provisional?: boolean } }).arrival?.provisional;
-    if (asked !== undefined && !provisional) { this.stats.latencyMs.push(performance.now() - asked); this.requestedAt.delete(`${cell.key}:${levelOf(cell.lod, cell.detail)}`); }
-    const now = performance.now(), arrival = (cell as BuiltCell & { arrival?: { at: number } }).arrival;
-    this.startup.firstInstallAt ??= now;
-    const { at: arrivedAt, ...timing } = arrival ?? { at: undefined };
-    this.startup.cells.push({ key: cell.key, lod: cell.lod, detail: cell.detail, installedAt: Math.round(now), latencyMs: asked === undefined ? null : Math.round(now - asked), ...timing, queuedMs: arrivedAt == null ? null : Math.round(t0 - arrivedAt), installMs: Math.round(now - t0) });
-    if (this.startup.cells.length > 200) this.startup.cells.shift();
-    this.frame.invalidateShadows?.();
-    this.host.repaint();
+    return { resident: { key: cell.key, lod: cell.lod, detail: cell.detail, group, materials, textures, triangles, bytes, maskInfo: cell.mask ? { x0: cell.mask.x0, y0: cell.mask.y0, res: cell.mask.res } : null, fade }, bytes };
   }
 
   private drop(key: string): void {
     const r = this.resident.get(key);
     if (!r) return;
-    this.root.remove(r.group);
     this.reachMeshes.delete(key);
     this.fading.delete(key);
+    this.release3d(r);
+    this.resident.delete(key);
+    this.v2Poses.delete(key);
+    this.syncFar();
+  }
+
+  private release3d(r: Resident): void {
+    this.root.remove(r.group);
     for (const f of r.fade?.meshes ?? []) f.clone.dispose();
     r.group.traverse((o: any) => { if (o.isMesh && !o.userData?.tile) o.geometry.dispose(); });
     for (const o of [...r.group.children]) disposeTiles(o);
     for (const m of r.materials) m.dispose();
     for (const t of r.textures) t.dispose();
-    this.resident.delete(key);
-    this.v2Poses.delete(key);
-    this.syncFar();
   }
 
   // ------------------------------------------------------------------ surface queries

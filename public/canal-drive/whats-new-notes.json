@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The street under you is there when the ride begins",
+      "text": "Streets, quays and parks are built in large squares, and nothing of a square showed until all of it was done. Now the 180 metres around you are built first and the rest follows. On our slow test computer your street is there 3 to 8 seconds before the ride begins; before, it came 6 to 9 seconds after.",
+      "where": [
+        4.8835,
+        52.3935
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-street-at-start-before.jpg",
+          "alt": "The start of a ride in the Houthavens on a flat grey-brown map",
+          "caption": "Narva-eiland, as the ride begins, on a slow computer: Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-street-at-start-after.jpg",
+          "alt": "The same start with paving, lawns, bridges and quays",
+          "caption": "The same moment, on the same computer: After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Two Lidl buildings",
       "text": "Two Lidl stores and the homes above them now have their real buildings. The one on the Molukkenstraat has a white gallery that curves round every corner and prints of fruit on its windows. The one on the Nobelweg is a long block of yellow brick with a balcony for every home.",
       "where": [
