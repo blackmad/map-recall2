@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## Beethovenstraat: the open rows of 1956 and the tower of 1961, east side (2026-12-23)
+
+Count 19,208 → 19,218 (the twelve garages of the curved row are drawn too, but do not count as buildings). Seven models in `beethovenstraat-1956-builder.ts`: the row over a passage, balconies over red garage doors,
+glass stairs between white balconies, a white grid of balconies on the garden side, glass bays with grey panels, the tower with three wings, and the studio with its curved row of garages.
+
+- **One building read, two drawn:** each slab is two buildings that mirror each other; the second is the first list run backwards (`mir()`), checked against its own photo.
+- **The outline kit learned:** an eave standing out over the walls, pale lines at every floor, a block that starts above the ground (the passage), strip lights, stair windows half a floor up, and windows with a panel below.
+- **Heights** come from AHN's surface model a few metres behind each wall; the window rows are hung from those roofs. Photos of March 2022, before the leaves.
+- **Guessed:** two east ends no street sees, and one window beside the tower's entrance.
+
+## Ferdinand Bolstraat: the blocks of 1985 to 1987 (2026-12-22)
+
+Count 19,173 → 19,208. Nine models `bolstraat-1986-*`, 35 buildings, in `bolstraat-1986-builder.ts` and `bolstraat-1986-stegen-builder.ts`: glass stairs set back between curved balconies, a saw-toothed row with
+half-round concrete balconies, round glass porches, flats with stair towers, a dark block with white pointed bays, arched stairs, and the tall corner block with small bays.
+
+- **Colours were judged in the game, not on the sheet:** the first pictures came out too yellow with solid yellow doors; the brick is now the cream of the photos and the doors are glass in a yellow frame. The same check lightened the Spaarndammerbuurt bricks.
+- **Left out:** 098285, which no photo shows.
+- **Guessed:** yard sides, and the ground floor behind the building huts at 101514. **Not live:** shop fronts are plain glass.
+
 ## Spaarndammerbuurt: the blocks of 1975 to 1991, drawn from their outlines (2026-12-22)
 
 Count 19,125 → 19,173. Twelve models `spaarndammerbuurt-*`, 49 buildings, in `spaarndammerbuurt-builder.ts`: pale brown blocks with glass corners and stair glass, red-brown blocks

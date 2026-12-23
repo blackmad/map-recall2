@@ -13396,12 +13396,12 @@
   }
  },
  "spaarndammerbuurt-1988-zuid-1": {
-  "sourceHash": "99c4adaeb4927bdc",
+  "sourceHash": "2b6c717deaab755f",
   "buildVersion": 2,
   "bytes": 47796,
   "triangles": 2569,
   "lod2": {
-   "sourceHash": "99c4adaeb4927bdc",
+   "sourceHash": "2b6c717deaab755f",
    "buildVersion": 6,
    "bytes": 14240,
    "triangles": 550,
@@ -13409,12 +13409,12 @@
   }
  },
  "spaarndammerbuurt-1988-noord-1": {
-  "sourceHash": "45ec78e3d281ed54",
+  "sourceHash": "9b66724550cc0965",
   "buildVersion": 2,
   "bytes": 68892,
   "triangles": 4467,
   "lod2": {
-   "sourceHash": "45ec78e3d281ed54",
+   "sourceHash": "9b66724550cc0965",
    "buildVersion": 6,
    "bytes": 14456,
    "triangles": 600,
@@ -13422,12 +13422,12 @@
   }
  },
  "spaarndammerbuurt-1984-noord-1": {
-  "sourceHash": "b3dd7914ca77e812",
+  "sourceHash": "9087581b3b1af653",
   "buildVersion": 2,
-  "bytes": 60232,
-  "triangles": 3734,
+  "bytes": 60240,
+  "triangles": 3732,
   "lod2": {
-   "sourceHash": "b3dd7914ca77e812",
+   "sourceHash": "9087581b3b1af653",
    "buildVersion": 6,
    "bytes": 10584,
    "triangles": 447,
@@ -13435,25 +13435,25 @@
   }
  },
  "spaarndammerbuurt-1988-west-1": {
-  "sourceHash": "5390c62a9b120f06",
+  "sourceHash": "65a34c21b25faaa1",
   "buildVersion": 2,
-  "bytes": 66660,
-  "triangles": 3951,
+  "bytes": 65452,
+  "triangles": 3885,
   "lod2": {
-   "sourceHash": "5390c62a9b120f06",
+   "sourceHash": "65a34c21b25faaa1",
    "buildVersion": 6,
-   "bytes": 16960,
+   "bytes": 17232,
    "triangles": 700,
    "cap": 700
   }
  },
  "spaarndammerbuurt-1988-west-2": {
-  "sourceHash": "4dd4fdf6b164f5a5",
+  "sourceHash": "e15b025de8950272",
   "buildVersion": 2,
   "bytes": 59504,
   "triangles": 3412,
   "lod2": {
-   "sourceHash": "4dd4fdf6b164f5a5",
+   "sourceHash": "e15b025de8950272",
    "buildVersion": 6,
    "bytes": 14396,
    "triangles": 549,
@@ -13461,12 +13461,12 @@
   }
  },
  "spaarndammerbuurt-1991-west": {
-  "sourceHash": "97bc35be2e75448c",
+  "sourceHash": "38b1b41de7595b7d",
   "buildVersion": 2,
   "bytes": 72344,
   "triangles": 4674,
   "lod2": {
-   "sourceHash": "97bc35be2e75448c",
+   "sourceHash": "38b1b41de7595b7d",
    "buildVersion": 6,
    "bytes": 11868,
    "triangles": 500,
@@ -13474,12 +13474,12 @@
   }
  },
  "spaarndammerbuurt-1984-noord-2": {
-  "sourceHash": "ad8ccb53be006a95",
+  "sourceHash": "e096b2d5d756e050",
   "buildVersion": 2,
-  "bytes": 66692,
-  "triangles": 4150,
+  "bytes": 66652,
+  "triangles": 4148,
   "lod2": {
-   "sourceHash": "ad8ccb53be006a95",
+   "sourceHash": "e096b2d5d756e050",
    "buildVersion": 6,
    "bytes": 11276,
    "triangles": 498,
@@ -13487,12 +13487,12 @@
   }
  },
  "spaarndammerbuurt-1980": {
-  "sourceHash": "47010395865d5087",
+  "sourceHash": "b7d2f16d9bc7d895",
   "buildVersion": 2,
   "bytes": 84180,
   "triangles": 5462,
   "lod2": {
-   "sourceHash": "47010395865d5087",
+   "sourceHash": "b7d2f16d9bc7d895",
    "buildVersion": 6,
    "bytes": 14336,
    "triangles": 699,
@@ -13513,12 +13513,12 @@
   }
  },
  "spaarndammerbuurt-1984-oost": {
-  "sourceHash": "65646e7a8b7ff13b",
+  "sourceHash": "9dbe3b2066204f52",
   "buildVersion": 2,
   "bytes": 85344,
   "triangles": 5690,
   "lod2": {
-   "sourceHash": "65646e7a8b7ff13b",
+   "sourceHash": "9dbe3b2066204f52",
    "buildVersion": 6,
    "bytes": 15000,
    "triangles": 694,
@@ -13526,12 +13526,12 @@
   }
  },
  "spaarndammerbuurt-1988-zuid-2": {
-  "sourceHash": "0f3bbe8b03c726f3",
+  "sourceHash": "b27b007c24da561e",
   "buildVersion": 2,
-  "bytes": 67736,
+  "bytes": 67732,
   "triangles": 4201,
   "lod2": {
-   "sourceHash": "0f3bbe8b03c726f3",
+   "sourceHash": "b27b007c24da561e",
    "buildVersion": 6,
    "bytes": 14708,
    "triangles": 596,
@@ -13539,16 +13539,220 @@
   }
  },
  "spaarndammerbuurt-1988-noord-2": {
-  "sourceHash": "2dd9b63fb8ec5932",
+  "sourceHash": "d525dab6ec63c638",
   "buildVersion": 2,
   "bytes": 54504,
   "triangles": 3289,
   "lod2": {
-   "sourceHash": "2dd9b63fb8ec5932",
+   "sourceHash": "d525dab6ec63c638",
    "buildVersion": 6,
    "bytes": 11620,
    "triangles": 448,
    "cap": 450
+  }
+ },
+ "bolstraat-1986-west": {
+  "sourceHash": "23e8cfa0b65e5869",
+  "buildVersion": 2,
+  "bytes": 90768,
+  "triangles": 6168,
+  "lod2": {
+   "sourceHash": "23e8cfa0b65e5869",
+   "buildVersion": 6,
+   "bytes": 14376,
+   "triangles": 590,
+   "cap": 600
+  }
+ },
+ "bolstraat-1986-noord": {
+  "sourceHash": "a6a107d407589594",
+  "buildVersion": 2,
+  "bytes": 55408,
+  "triangles": 3550,
+  "lod2": {
+   "sourceHash": "a6a107d407589594",
+   "buildVersion": 6,
+   "bytes": 10468,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "bolstraat-1986-oost": {
+  "sourceHash": "b6b6d14c769de06e",
+  "buildVersion": 2,
+  "bytes": 53360,
+  "triangles": 3167,
+  "lod2": {
+   "sourceHash": "b6b6d14c769de06e",
+   "buildVersion": 6,
+   "bytes": 11200,
+   "triangles": 441,
+   "cap": 450
+  }
+ },
+ "bolstraat-1986-zuid": {
+  "sourceHash": "cb2d004863cd6260",
+  "buildVersion": 2,
+  "bytes": 39640,
+  "triangles": 2159,
+  "lod2": {
+   "sourceHash": "cb2d004863cd6260",
+   "buildVersion": 6,
+   "bytes": 12716,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "bolstraat-1986-halve-manen": {
+  "sourceHash": "947cf35924538ae9",
+  "buildVersion": 2,
+  "bytes": 83604,
+  "triangles": 5563,
+  "lod2": {
+   "sourceHash": "947cf35924538ae9",
+   "buildVersion": 6,
+   "bytes": 14228,
+   "triangles": 574,
+   "cap": 600
+  }
+ },
+ "bolstraat-1986-erkers": {
+  "sourceHash": "8e308f315ede15f1",
+  "buildVersion": 2,
+  "bytes": 50892,
+  "triangles": 3208,
+  "lod2": {
+   "sourceHash": "8e308f315ede15f1",
+   "buildVersion": 6,
+   "bytes": 11296,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "bolstraat-1986-toren": {
+  "sourceHash": "0a41ba4eda8909dd",
+  "buildVersion": 2,
+  "bytes": 93252,
+  "triangles": 5910,
+  "lod2": {
+   "sourceHash": "0a41ba4eda8909dd",
+   "buildVersion": 6,
+   "bytes": 14076,
+   "triangles": 593,
+   "cap": 600
+  }
+ },
+ "bolstraat-1986-hoek": {
+  "sourceHash": "889e750f2a769511",
+  "buildVersion": 2,
+  "bytes": 74620,
+  "triangles": 4751,
+  "lod2": {
+   "sourceHash": "889e750f2a769511",
+   "buildVersion": 6,
+   "bytes": 14320,
+   "triangles": 593,
+   "cap": 600
+  }
+ },
+ "bolstraat-1986-boogtrappen": {
+  "sourceHash": "9a5c68a9197c2a48",
+  "buildVersion": 2,
+  "bytes": 44780,
+  "triangles": 2543,
+  "lod2": {
+   "sourceHash": "9a5c68a9197c2a48",
+   "buildVersion": 6,
+   "bytes": 11144,
+   "triangles": 398,
+   "cap": 400
+  }
+ },
+ "beethovenstraat-1956-noord": {
+  "sourceHash": "0536941a7413a4f4",
+  "buildVersion": 2,
+  "bytes": 63876,
+  "triangles": 4077,
+  "lod2": {
+   "sourceHash": "0536941a7413a4f4",
+   "buildVersion": 6,
+   "bytes": 13248,
+   "triangles": 593,
+   "cap": 600
+  }
+ },
+ "beethovenstraat-1956-balkons": {
+  "sourceHash": "d8c42483b333c1e8",
+  "buildVersion": 2,
+  "bytes": 48124,
+  "triangles": 2772,
+  "lod2": {
+   "sourceHash": "d8c42483b333c1e8",
+   "buildVersion": 6,
+   "bytes": 10852,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "beethovenstraat-1956-trappen": {
+  "sourceHash": "5c4f872943cbebc5",
+  "buildVersion": 2,
+  "bytes": 44996,
+  "triangles": 2450,
+  "lod2": {
+   "sourceHash": "5c4f872943cbebc5",
+   "buildVersion": 6,
+   "bytes": 10372,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "beethovenstraat-1956-raster": {
+  "sourceHash": "285199b9767fea9e",
+  "buildVersion": 2,
+  "bytes": 51132,
+  "triangles": 2716,
+  "lod2": {
+   "sourceHash": "285199b9767fea9e",
+   "buildVersion": 6,
+   "bytes": 10576,
+   "triangles": 450,
+   "cap": 450
+  }
+ },
+ "beethovenstraat-1956-glas": {
+  "sourceHash": "2494a6ed3c59e437",
+  "buildVersion": 2,
+  "bytes": 47672,
+  "triangles": 2543,
+  "lod2": {
+   "sourceHash": "2494a6ed3c59e437",
+   "buildVersion": 6,
+   "bytes": 10388,
+   "triangles": 449,
+   "cap": 450
+  }
+ },
+ "beethovenstraat-1961-toren": {
+  "sourceHash": "ccd2259c9bd000c5",
+  "buildVersion": 2,
+  "bytes": 96588,
+  "triangles": 6058,
+  "lod2": {
+   "sourceHash": "ccd2259c9bd000c5",
+   "buildVersion": 6,
+   "bytes": 14716,
+   "triangles": 659,
+   "cap": 700
+  }
+ },
+ "beethovenstraat-1961-boog": {
+  "lod2": {
+   "sourceHash": "d83ce899733b7f21",
+   "buildVersion": 6,
+   "bytes": 9324,
+   "triangles": 300,
+   "cap": 300
   }
  }
 }

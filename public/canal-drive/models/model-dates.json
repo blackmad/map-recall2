@@ -851,6 +851,106 @@
       "version": "d5abcb6f041fa80a",
       "dateSource": "asset-update"
     },
+    "beethovenstraat-1956-balkons": {
+      "updatedAt": "2026-12-23T00:15:54.159Z",
+      "version": "d8c42483b333c1e8",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-balkons.lod1": {
+      "updatedAt": "2026-12-23T00:06:54.279Z",
+      "version": "33bc70cd9d08dd25",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-balkons.lod2": {
+      "updatedAt": "2026-12-23T00:07:00.919Z",
+      "version": "5207a629810d1b59",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-glas": {
+      "updatedAt": "2026-12-23T00:01:23.911Z",
+      "version": "2494a6ed3c59e437",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-glas.lod1": {
+      "updatedAt": "2026-12-23T00:06:54.599Z",
+      "version": "0d9d94c61574a6ea",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-glas.lod2": {
+      "updatedAt": "2026-12-23T00:07:01.923Z",
+      "version": "9bdefccca2c3a759",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-noord": {
+      "updatedAt": "2026-12-23T00:01:32.607Z",
+      "version": "0536941a7413a4f4",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-noord.lod1": {
+      "updatedAt": "2026-12-23T00:06:54.179Z",
+      "version": "fdc10eda5859a844",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-noord.lod2": {
+      "updatedAt": "2026-12-23T00:07:00.635Z",
+      "version": "b3f6c71cf641fe6f",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-raster": {
+      "updatedAt": "2026-12-23T00:02:19.115Z",
+      "version": "285199b9767fea9e",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-raster.lod1": {
+      "updatedAt": "2026-12-23T00:06:54.499Z",
+      "version": "c97410ce6aa96db9",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-raster.lod2": {
+      "updatedAt": "2026-12-23T00:07:01.623Z",
+      "version": "a28c435ce4d971ed",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-trappen": {
+      "updatedAt": "2026-12-23T00:01:15.199Z",
+      "version": "5c4f872943cbebc5",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-trappen.lod1": {
+      "updatedAt": "2026-12-23T00:06:54.391Z",
+      "version": "7ed14268177fddb0",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1956-trappen.lod2": {
+      "updatedAt": "2026-12-23T00:07:01.227Z",
+      "version": "bb3c242b5a07357e",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1961-boog": {
+      "updatedAt": "2026-12-23T00:01:06.247Z",
+      "version": "d83ce899733b7f21",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1961-boog.lod2": {
+      "updatedAt": "2026-12-23T00:07:02.595Z",
+      "version": "02f7883050c44528",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1961-toren": {
+      "updatedAt": "2026-12-22T23:59:42.627Z",
+      "version": "ccd2259c9bd000c5",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1961-toren.lod1": {
+      "updatedAt": "2026-12-23T00:06:54.707Z",
+      "version": "bd6355f19efbd9e4",
+      "dateSource": "asset-update"
+    },
+    "beethovenstraat-1961-toren.lod2": {
+      "updatedAt": "2026-12-23T00:07:02.399Z",
+      "version": "05c5b7e51aa7ff4b",
+      "dateSource": "asset-update"
+    },
     "begijnhof": {
       "updatedAt": "2026-10-13T21:43:21.455Z",
       "version": "f4572b102b6d517e",
@@ -1189,6 +1289,141 @@
     "bogortuin-101.lod2": {
       "updatedAt": "2026-11-07T14:08:58.137Z",
       "version": "305f01cea3e0cce2",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-boogtrappen": {
+      "updatedAt": "2026-12-23T00:03:38.035Z",
+      "version": "9a5c68a9197c2a48",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-boogtrappen.lod1": {
+      "updatedAt": "2026-12-23T00:06:54.067Z",
+      "version": "b018332a2f67549c",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-boogtrappen.lod2": {
+      "updatedAt": "2026-12-23T00:06:59.991Z",
+      "version": "42be49e96b047304",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-erkers": {
+      "updatedAt": "2026-12-23T00:03:18.699Z",
+      "version": "8e308f315ede15f1",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-erkers.lod1": {
+      "updatedAt": "2026-12-23T00:06:53.735Z",
+      "version": "aa9bb5cedd5e3bdd",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-erkers.lod2": {
+      "updatedAt": "2026-12-23T00:06:58.307Z",
+      "version": "5c29f44d63ff7925",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-halve-manen": {
+      "updatedAt": "2026-12-23T00:03:09.131Z",
+      "version": "947cf35924538ae9",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-halve-manen.lod1": {
+      "updatedAt": "2026-12-23T00:06:53.623Z",
+      "version": "d6d691fe725ec334",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-halve-manen.lod2": {
+      "updatedAt": "2026-12-23T00:06:58.003Z",
+      "version": "cf303b7952e7d1c4",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-hoek": {
+      "updatedAt": "2026-12-23T00:03:28.023Z",
+      "version": "889e750f2a769511",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-hoek.lod1": {
+      "updatedAt": "2026-12-23T00:06:53.959Z",
+      "version": "f9a7d592e1574238",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-hoek.lod2": {
+      "updatedAt": "2026-12-23T00:06:59.715Z",
+      "version": "1b2a53211fd1cbd3",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-noord": {
+      "updatedAt": "2026-12-23T00:02:40.967Z",
+      "version": "a6a107d407589594",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-noord.lod1": {
+      "updatedAt": "2026-12-23T00:06:53.319Z",
+      "version": "98bb4ed1c529fe0f",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-noord.lod2": {
+      "updatedAt": "2026-12-23T00:06:56.475Z",
+      "version": "d4abbf207a6582d1",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-oost": {
+      "updatedAt": "2026-12-23T00:05:22.703Z",
+      "version": "b6b6d14c769de06e",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-oost.lod1": {
+      "updatedAt": "2026-12-23T00:06:53.419Z",
+      "version": "966a668dc91fd0b3",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-oost.lod2": {
+      "updatedAt": "2026-12-23T00:06:56.787Z",
+      "version": "a39a7c364b1f539a",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-toren": {
+      "updatedAt": "2026-12-23T00:03:47.499Z",
+      "version": "0a41ba4eda8909dd",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-toren.lod1": {
+      "updatedAt": "2026-12-23T00:06:53.851Z",
+      "version": "3952d801a0873c35",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-toren.lod2": {
+      "updatedAt": "2026-12-23T00:06:59.147Z",
+      "version": "63501aca2abd19b2",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-west": {
+      "updatedAt": "2026-12-23T00:02:31.851Z",
+      "version": "23e8cfa0b65e5869",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-west.lod1": {
+      "updatedAt": "2026-12-23T00:06:53.207Z",
+      "version": "4cb8451a7d0d2524",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-west.lod2": {
+      "updatedAt": "2026-12-23T00:06:56.083Z",
+      "version": "71eb8772366bbab3",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-zuid": {
+      "updatedAt": "2026-12-23T00:02:59.847Z",
+      "version": "cb2d004863cd6260",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-zuid.lod1": {
+      "updatedAt": "2026-12-23T00:06:53.515Z",
+      "version": "faf6cead27661001",
+      "dateSource": "asset-update"
+    },
+    "bolstraat-1986-zuid.lod2": {
+      "updatedAt": "2026-12-23T00:06:57.115Z",
+      "version": "19d640d3b5f5251f",
       "dateSource": "asset-update"
     },
     "booking-hq": {
@@ -12396,59 +12631,179 @@
       "version": "b8c753bb85a1291a",
       "dateSource": "asset-update"
     },
+    "spaarndammerbuurt-1975.lod1": {
+      "updatedAt": "2026-12-22T23:09:13.442Z",
+      "version": "a2379abeca1fb31e",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1975.lod2": {
+      "updatedAt": "2026-12-22T23:09:19.638Z",
+      "version": "e4eadef640b2dba0",
+      "dateSource": "asset-update"
+    },
     "spaarndammerbuurt-1980": {
-      "updatedAt": "2026-12-22T23:03:59.654Z",
-      "version": "47010395865d5087",
+      "updatedAt": "2026-12-22T23:20:35.250Z",
+      "version": "b7d2f16d9bc7d895",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1980.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.647Z",
+      "version": "228c53376af23432",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1980.lod2": {
+      "updatedAt": "2026-12-22T23:39:58.671Z",
+      "version": "88c1b6c46ac59347",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1984-noord-1": {
-      "updatedAt": "2026-12-22T23:03:19.034Z",
-      "version": "b3dd7914ca77e812",
+      "updatedAt": "2026-12-22T23:19:49.318Z",
+      "version": "9087581b3b1af653",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1984-noord-1.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.147Z",
+      "version": "7ba680fc4a80d729",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1984-noord-1.lod2": {
+      "updatedAt": "2026-12-22T23:39:55.479Z",
+      "version": "dd928c7c853fb0a3",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1984-noord-2": {
-      "updatedAt": "2026-12-22T23:03:40.174Z",
-      "version": "ad8ccb53be006a95",
+      "updatedAt": "2026-12-22T23:19:57.762Z",
+      "version": "e096b2d5d756e050",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1984-noord-2.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.543Z",
+      "version": "a8f1ca4087620a51",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1984-noord-2.lod2": {
+      "updatedAt": "2026-12-22T23:39:57.547Z",
+      "version": "daddd2ae138016e5",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1984-oost": {
-      "updatedAt": "2026-12-22T23:08:20.006Z",
-      "version": "65646e7a8b7ff13b",
+      "updatedAt": "2026-12-22T23:20:25.606Z",
+      "version": "9dbe3b2066204f52",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1984-oost.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.747Z",
+      "version": "c5486f8073c40971",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1984-oost.lod2": {
+      "updatedAt": "2026-12-22T23:39:59.147Z",
+      "version": "be4d433ad79e0bd9",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1988-noord-1": {
-      "updatedAt": "2026-12-22T23:05:08.242Z",
-      "version": "45ec78e3d281ed54",
+      "updatedAt": "2026-12-22T23:20:06.234Z",
+      "version": "9b66724550cc0965",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-noord-1.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.055Z",
+      "version": "0e06956e06e5c5b2",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-noord-1.lod2": {
+      "updatedAt": "2026-12-22T23:39:55.083Z",
+      "version": "ae21a223db1a005b",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1988-noord-2": {
-      "updatedAt": "2026-12-22T23:04:59.142Z",
-      "version": "2dd9b63fb8ec5932",
+      "updatedAt": "2026-12-22T23:20:14.894Z",
+      "version": "d525dab6ec63c638",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-noord-2.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.939Z",
+      "version": "d1acdc3f2b21bb4b",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-noord-2.lod2": {
+      "updatedAt": "2026-12-22T23:39:59.951Z",
+      "version": "c645f7e27879e73b",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1988-west-1": {
-      "updatedAt": "2026-12-22T23:02:22.870Z",
-      "version": "5390c62a9b120f06",
+      "updatedAt": "2026-12-22T23:19:05.734Z",
+      "version": "65a34c21b25faaa1",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-west-1.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.239Z",
+      "version": "c4dbf1573e1cec2b",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-west-1.lod2": {
+      "updatedAt": "2026-12-22T23:39:56.059Z",
+      "version": "b9cbc0b84d93143c",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1988-west-2": {
-      "updatedAt": "2026-12-22T23:02:49.882Z",
-      "version": "4dd4fdf6b164f5a5",
+      "updatedAt": "2026-12-22T23:19:15.322Z",
+      "version": "e15b025de8950272",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-west-2.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.335Z",
+      "version": "c8c2b3e35c0699ad",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-west-2.lod2": {
+      "updatedAt": "2026-12-22T23:39:56.703Z",
+      "version": "c6587a923c194f28",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1988-zuid-1": {
-      "updatedAt": "2026-12-22T23:03:09.250Z",
-      "version": "99c4adaeb4927bdc",
+      "updatedAt": "2026-12-22T23:19:32.298Z",
+      "version": "2b6c717deaab755f",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-zuid-1.lod1": {
+      "updatedAt": "2026-12-22T23:39:51.939Z",
+      "version": "e41ad13bd2d5261a",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-zuid-1.lod2": {
+      "updatedAt": "2026-12-22T23:39:54.471Z",
+      "version": "4b82a70732b9302f",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1988-zuid-2": {
-      "updatedAt": "2026-12-22T23:02:03.226Z",
-      "version": "0f3bbe8b03c726f3",
+      "updatedAt": "2026-12-22T23:19:40.842Z",
+      "version": "b27b007c24da561e",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-zuid-2.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.847Z",
+      "version": "c5d1083f85f04930",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1988-zuid-2.lod2": {
+      "updatedAt": "2026-12-22T23:39:59.611Z",
+      "version": "ed233ac2131b4b97",
       "dateSource": "asset-update"
     },
     "spaarndammerbuurt-1991-west": {
-      "updatedAt": "2026-12-22T23:02:59.566Z",
-      "version": "97bc35be2e75448c",
+      "updatedAt": "2026-12-22T23:19:23.782Z",
+      "version": "38b1b41de7595b7d",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1991-west.lod1": {
+      "updatedAt": "2026-12-22T23:39:52.443Z",
+      "version": "77670624fdc7cea5",
+      "dateSource": "asset-update"
+    },
+    "spaarndammerbuurt-1991-west.lod2": {
+      "updatedAt": "2026-12-22T23:39:57.195Z",
+      "version": "daa01a50abff7b9c",
       "dateSource": "asset-update"
     },
     "spanjemonument": {
