@@ -360772,8 +360772,8 @@
         "depthMetres": 87.13665008544922,
         "depthCoverage": 0.9992735101542342
       },
-      "triangles": 20767,
-      "bytes": 271952,
+      "triangles": 20773,
+      "bytes": 271980,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     },
     "revaleiland-school": {
