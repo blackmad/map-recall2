@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-211",
+ "pand": "0363100012177523",
+ "brief": "scripts/landmarks/herengracht-211-brief.md",
+ "signature": [
+  "h211-head",
+  "h211-feet"
+ ],
+ "walls": [
+  {
+   "tag": "w01-190",
+   "bearing": 190,
+   "lengthM": 9.7,
+   "centre": [
+    4.887605,
+    52.3734755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-276",
+   "bearing": 276,
+   "lengthM": 5.7,
+   "centre": [
+    4.887539,
+    52.3735085
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01450",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h211-head",
+     "kind": "crest",
+     "where": "white head that steps up in scrolls to a shell",
+     "approxSizeM": [
+      2.8,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002045_pano_0001_003161",
+     "how": "poly, volute, leaf, crest"
+    },
+    {
+     "id": "h211-feet",
+     "kind": "crest",
+     "where": "two long carved feet with vases",
+     "approxSizeM": [
+      1.7,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002045_pano_0001_003161",
+     "how": "poly, leaf, crest"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

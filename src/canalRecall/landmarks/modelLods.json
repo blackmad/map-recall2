@@ -13150,5 +13150,31 @@
    "triangles": 276,
    "cap": 320
   }
+ },
+ "keizersgracht-345-349": {
+  "sourceHash": "4b40607cb880d977",
+  "buildVersion": 2,
+  "bytes": 31292,
+  "triangles": 1159,
+  "lod2": {
+   "sourceHash": "4b40607cb880d977",
+   "buildVersion": 6,
+   "bytes": 11916,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "herengracht-211": {
+  "sourceHash": "1dcccea31e15a882",
+  "buildVersion": 2,
+  "bytes": 26576,
+  "triangles": 943,
+  "lod2": {
+   "sourceHash": "1dcccea31e15a882",
+   "buildVersion": 6,
+   "bytes": 6844,
+   "triangles": 152,
+   "cap": 320
+  }
  }
 }
