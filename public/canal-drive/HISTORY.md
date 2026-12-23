@@ -9,6 +9,8 @@
 - **Red lanes the survey files as road:** 9,984 `carriage` pieces of asphalt under 5 m wide were measured the same way. 330 were pink and looked at: 222 (61,100 m²) are red asphalt, mostly the
   strips along dyke roads, 23 of them cycle paths by the register. Their mesh is `cycle` now, their class stays `carriage`. The other 108 are red-brown brick streets the survey calls asphalt, and tram
   beds: the same colour from above, so whole streets were judged by eye.
+- `check:ground-counters` on the 76 squares: wrong surface falls by 4,264 m2. 38 ceilings went up by hand (red 16, cut 10, mismatch 10, shard 1, steep 1): thin red slivers beside real lanes, and two paths
+  that are seen from above because the motorway deck over them is not drawn (52.421583,4.874031; it was counted as road while the path was grey).
 
 ## The land under flush verges, and grey cycle paths draped like red ones (2026-12-22)
 
