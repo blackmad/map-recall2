@@ -102304,12 +102304,19 @@
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
       "materialOverrides": {
-        "brick": "#6f5247",
-        "red": "#8b5040",
-        "white": "#eeebe2",
-        "stone": "#c9c4b6",
-        "glass": "#3d474c",
-        "dark": "#2c2f30"
+        "brick": "#7a665a",
+        "stone": "#93846c",
+        "glass": "#4a555c",
+        "greyBrick": "#564a43",
+        "slate": "#5a514c",
+        "frame": "#e9e7de",
+        "pink": "#e4e1d6",
+        "concrete": "#8b8f90",
+        "bronze": "#3b3d3e",
+        "ochre": "#e2ddcf",
+        "copper": "#8d7c68",
+        "canopyGlass": "#a9b6ba",
+        "voidLining": "#1c1e1f"
       },
       "attribution": {
         "title": "Rijksakademie van beeldende kunsten (Cavaleriekazerne)",
@@ -102317,7 +102324,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Sarphatistraat_470",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Sarphatistraat ranges, entrance pavilion, north-east gable and Singelgracht range laid out from the 2016-2021 municipal panoramas; no pixels or meshes imported."
+        "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Sarphatistraat range, the riding hall, the Singelgracht range and the glass pavilion measured on straightened 2019-2021 municipal panoramas; no pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -102693,14 +102700,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -73.35199737548828,
-          0,
-          -48.64699935913086
+          -74.0135498046875,
+          -1.9073486612342094e-07,
+          -49.037113189697266
         ],
         "max": [
           47.4630012512207,
           21.444000244140625,
-          49.284000396728516
+          49.88143539428711
         ]
       },
       "placement": {
@@ -102708,32 +102715,32 @@
           4.91826111,
           52.36275879
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.9073486612342094e-07,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 71.07292522716045,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 120.81499862670898,
-        "heightMetres": 21.444000244140625,
-        "depthMetres": 97.93099975585938,
-        "depthCoverage": 1.3019276755631397
+        "widthMetres": 121.4765510559082,
+        "heightMetres": 21.44400043487549,
+        "depthMetres": 98.91854858398438,
+        "depthCoverage": 1.3150564821056152
       },
-      "triangles": 22527,
-      "bytes": 255284,
+      "triangles": 17990,
+      "bytes": 221824,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b8a59ba2871d4c35",
-        "buildVersion": 3,
-        "bytes": 144488,
-        "triangles": 8915,
-        "far": true
+        "sourceHash": "b6e60f31e3ee4231",
+        "buildVersion": 2,
+        "bytes": 74960,
+        "triangles": 3389
       },
       "lod2": {
-        "sourceHash": "b8a59ba2871d4c35",
+        "sourceHash": "b6e60f31e3ee4231",
         "buildVersion": 6,
-        "bytes": 12540,
-        "triangles": 450
+        "bytes": 21592,
+        "triangles": 898,
+        "cap": 900
       }
     },
     "werf-kromhout": {

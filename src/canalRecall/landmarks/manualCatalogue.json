@@ -81376,12 +81376,19 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#6f5247",
-      "red": "#8b5040",
-      "white": "#eeebe2",
-      "stone": "#c9c4b6",
-      "glass": "#3d474c",
-      "dark": "#2c2f30"
+      "brick": "#7a665a",
+      "greyBrick": "#564a43",
+      "stone": "#93846c",
+      "slate": "#5a514c",
+      "glass": "#4a555c",
+      "frame": "#e9e7de",
+      "pink": "#e4e1d6",
+      "concrete": "#8b8f90",
+      "bronze": "#3b3d3e",
+      "ochre": "#e2ddcf",
+      "copper": "#8d7c68",
+      "canopyGlass": "#a9b6ba",
+      "voidLining": "#1c1e1f"
     },
     "attribution": {
       "title": "Rijksakademie van beeldende kunsten (Cavaleriekazerne)",
@@ -81389,7 +81396,7 @@
       "sourceUrl": "https://nl.wikipedia.org/wiki/Sarphatistraat_470",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Sarphatistraat ranges, entrance pavilion, north-east gable and Singelgracht range laid out from the 2016-2021 municipal panoramas; no pixels or meshes imported."
+      "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Sarphatistraat range, the riding hall, the Singelgracht range and the glass pavilion measured on straightened 2019-2021 municipal panoramas; no pixels or meshes imported."
     },
     "buildingFootprint": {
       "type": "Polygon",

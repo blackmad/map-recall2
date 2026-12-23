@@ -6142,16 +6142,16 @@
   }
  },
  "rijksakademie": {
-  "sourceHash": "b8a59ba2871d4c35",
-  "buildVersion": 3,
-  "bytes": 144488,
-  "triangles": 8915,
-  "far": true,
+  "sourceHash": "b6e60f31e3ee4231",
+  "buildVersion": 2,
+  "bytes": 74960,
+  "triangles": 3389,
   "lod2": {
-   "sourceHash": "b8a59ba2871d4c35",
+   "sourceHash": "b6e60f31e3ee4231",
    "buildVersion": 6,
-   "bytes": 12540,
-   "triangles": 450
+   "bytes": 21592,
+   "triangles": 898,
+   "cap": 900
   }
  },
  "werf-kromhout": {
