@@ -929,7 +929,8 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
 - **Post-war housing, left over** (fronts shipped 2026-12-23, HISTORY; sample and readings in `scripts/postwar-fronts/`): stair
   doors and garages stand above the pavement where the wall's foot shows; the bay beside a stair door keeps its house window; stair glazing is not drawn; low rows
   have flat roofs where photos show tiles; three-light windows are drawn as two; modern presets 2, 3 and 6 (smooth walls,
-  ribbons) are unchanged. Wall colours belong to the finish item above.
+  ribbons) are unchanged, so the homes whose photo reads plaster or concrete keep narrow windows (about 5,200 more since the photo wall
+  colours): they need a smooth twin of the post-war cells, and the atlas is full. Wall colours belong to the finish item above.
 - **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): about 2,800 plain walls on custom models are not yet compared with a
   photo. Next: large ordinary buildings held in `held-installs.json` with a plain wall (halls and car parks need their own wall type, not the
   window grid), and generated houses (`blank-walls-census.ts`). Eight shop-street blocks still need a recompile for their corner windows but fail

@@ -12,31 +12,13 @@
       "images": [
         {
           "src": "whats-new/2026-12-22-postwar-garages-before.jpg",
-          "alt": "Brown brick flats with living-room windows on the ground floor",
+          "alt": "Red-brown flats with narrow windows and flower boxes",
           "caption": "Naardermeerstraat — Before"
         },
         {
           "src": "whats-new/2026-12-22-postwar-garages-after.jpg",
           "alt": "The same flats with two pale garage doors",
           "caption": "Naardermeerstraat — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-postwar-small-windows-before.jpg",
-          "guard": {
-            "target": [
-              0,
-              0.3,
-              1,
-              0.24
-            ]
-          },
-          "alt": "Red-brown flats with wide windows on the ground floor",
-          "caption": "Slauerhoffstraat — Before"
-        },
-        {
-          "src": "whats-new/2026-12-22-postwar-small-windows-after.jpg",
-          "alt": "The same flats with small high windows on the ground floor",
-          "caption": "Slauerhoffstraat — After"
         }
       ]
     },
@@ -51,12 +33,12 @@
       "images": [
         {
           "src": "whats-new/2026-12-22-postwar-vlugtlaan-before.jpg",
-          "alt": "Grey-brick flats with tall narrow windows",
+          "alt": "Brown brick flats with tall narrow windows and flower boxes",
           "caption": "Burgemeester De Vlugtlaan — Before"
         },
         {
           "src": "whats-new/2026-12-22-postwar-vlugtlaan-after.jpg",
-          "alt": "The same flats with wide divided windows and two stacks of balconies",
+          "alt": "The same flats with wide divided windows, stacks of balconies and green storage doors",
           "caption": "Burgemeester De Vlugtlaan — After"
         },
         {
@@ -68,16 +50,6 @@
           "src": "whats-new/2026-12-22-postwar-nieuwersluishof-after.jpg",
           "alt": "The same flats with square windows, pale panels and green balcony fronts",
           "caption": "Nieuwersluishof — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-postwar-dalsteindreef-before.jpg",
-          "alt": "A brown brick block with narrow windows",
-          "caption": "Dalsteindreef — Before"
-        },
-        {
-          "src": "whats-new/2026-12-22-postwar-dalsteindreef-after.jpg",
-          "alt": "The same block with wide windows and pale panels under them",
-          "caption": "Dalsteindreef — After"
         }
       ]
     },
