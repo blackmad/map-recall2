@@ -83,7 +83,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001975_pano_0000_000883",
-     "how": "3DBAG tower volume; glass-block strip with a white grid, two framed small windows, canopy slab, dark door and stoop"
+     "how": "brick tower with two small windows and the dark opening over the terrace wall; the glazed stair stands beside it on the recessed west part and wraps the corner, a white grid over glass; round flue on the shaft behind"
     },
     {
      "id": "s-balcony-box",
@@ -144,12 +144,9 @@
       2,
       2.3
      ],
-     "plan": "skipped",
+     "plan": "modelled",
      "seenIn": "TMX7316010203-001975_pano_0000_000883",
-     "skip": {
-      "reason": "temporary",
-      "note": "blinds up in TMX7316010203-001644_pano_0002_000065 (2019)"
-     }
+     "how": "a few windows with the red sun blind half or fully down (TMX7316010203-001975_pano_0000_000885)"
     }
    ]
   },
@@ -248,7 +245,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-001975_pano_0000_001010",
-     "how": "brick pier, stone plinth slab, a standing block figure with a head block; the carving is not drawn"
+     "how": "brick pier hanging over the base wall, stone slab, a seated group in simple masses; the carving is not drawn"
     },
     {
      "id": "ne-entrance-canopy",
@@ -260,7 +257,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-001975_pano_0000_001010",
-     "how": "canopy slab 2.4 m deep, dark door, stoop slab; the recess itself is in the 3DBAG shell"
+     "how": "two-step canopy, landing with parapet, steps down to the west, glazed double door in the side of the stair block"
     },
     {
      "id": "ne-flue",
@@ -332,7 +329,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-001975_pano_0000_001003",
-     "how": "as s-oriel-strips; the curve (ring edges 3-6) gets two axes on its longest facet; the 2.9 m facets keep the plinth and eaves only (a light there overhangs the scanned facet)"
+     "how": "one flat facet with a full oriel strip per bay all round the curve (2021 panoramas 001002, 001004, 001005), eight strips on the straight wing, dormers over every bay"
     },
     {
      "id": "n-street-sign",

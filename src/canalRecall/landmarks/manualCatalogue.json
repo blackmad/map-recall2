@@ -97140,14 +97140,15 @@
     },
     "bagYear": 1932,
     "materialOverrides": {
-      "brick": "#74604c",
-      "slate": "#525457",
+      "brick": "#85766b",
+      "slate": "#62646a",
       "dark": "#353536",
-      "frame": "#e8e6de",
-      "glass": "#56636e",
-      "concrete": "#d6d2c6",
+      "frame": "#f4f2ea",
+      "glass": "#8299a8",
+      "concrete": "#f0ede4",
       "stone": "#cbc2ab",
-      "greyBrick": "#75716a"
+      "greyBrick": "#857f77",
+      "red": "#b4524c"
     },
     "attribution": {
       "title": "Nieuwe Achtergracht 129 / Nieuwe Prinsengracht 130, Amsterdam (1930-1932)",
