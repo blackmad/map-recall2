@@ -3,6 +3,241 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The Tropenmuseum from the Oosterpark",
+      "text": "Seen from the park the Tropenmuseum was a set of blank pink walls. Now the museum has its long front of arched windows between two towers, the middle wing its curved gable, and the institute its green doors between two round towers. The brick is the yellow-brown of the real one.",
+      "where": [
+        4.92133,
+        52.3625
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-tropen-entrance-before.jpg",
+          "alt": "A blank pink wall with four windows",
+          "caption": "The entrance on the park side — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.6,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-tropen-entrance-after.jpg",
+          "alt": "A brick entrance with three green doors, steps and two towers",
+          "caption": "The entrance on the park side — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-tropen-garden-before.jpg",
+          "alt": "Pink walls with a few scattered windows",
+          "caption": "The museum from the garden — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.9,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-tropen-garden-after.jpg",
+          "alt": "A front of arched windows between two towers, beside a curved gable",
+          "caption": "The museum from the garden — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "ABN AMRO on the Zuidas",
+      "text": "The bank's head office was a set of beige boxes. It has its dark granite towers with rows of windows again, the curved white tower on the corner that stands on round columns, the low wings and the letters over the door.",
+      "where": [
+        4.87516,
+        52.33744
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-abn-amro-curve-before.jpg",
+          "alt": "A plain beige wall",
+          "caption": "The Beethovenstraat side — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.5,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-abn-amro-curve-after.jpg",
+          "alt": "A curved front with bands of windows above a glass ground floor",
+          "caption": "The Beethovenstraat side — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-abn-amro-mahlerlaan-before.jpg",
+          "alt": "Beige offices above a black strip",
+          "caption": "Gustav Mahlerlaan — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-abn-amro-mahlerlaan-after.jpg",
+          "alt": "White floors with windows over a dark granite base with the bank's name",
+          "caption": "Gustav Mahlerlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Three towers by the Amstel station",
+      "text": "The Rembrandt, Mondriaan and Breitner towers were smooth blocks of glass. Each now has its own shape: stepped stone and a white crown, sand-coloured slabs with the bank's name, and white floors on tall round columns.",
+      "where": [
+        4.91665,
+        52.3445
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-mondriaan-tower-before.jpg",
+          "alt": "A smooth glass block with a beige band",
+          "caption": "Mondriaan tower — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.8,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-mondriaan-tower-after.jpg",
+          "alt": "A sand-coloured stone tower with large windows and the bank's name",
+          "caption": "Mondriaan tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-breitner-tower-before.jpg",
+          "alt": "A round grey glass block",
+          "caption": "Breitner tower — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.7,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-breitner-tower-after.jpg",
+          "alt": "White floors over a glass hall with round columns",
+          "caption": "Breitner tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-rembrandt-tower-before.jpg",
+          "alt": "A glass tower with beige stripes",
+          "caption": "Rembrandt tower — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.4,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rembrandt-tower-after.jpg",
+          "alt": "A pale stone tower that steps back as it rises",
+          "caption": "Rembrandt tower — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Metro entrances look like metro entrances",
+      "text": "At Waterlooplein, Mauritskade and Wibautstraat the way down to the metro was drawn as a small brick house with a front door. Now you see glass and concrete, the blue frames of the Waterlooplein and the M on its pole.",
+      "where": [
+        4.90195,
+        52.36721
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-metro-waterlooplein-before.jpg",
+          "alt": "A brick house with a front door",
+          "caption": "Waterlooplein — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-metro-waterlooplein-after.jpg",
+          "alt": "A glass entrance in blue frames with the metro sign",
+          "caption": "Waterlooplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-metro-wibautstraat-before.jpg",
+          "alt": "Two small brick houses",
+          "caption": "Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.2,
+              0.8,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-metro-wibautstraat-after.jpg",
+          "alt": "A low glass and concrete entrance with the metro sign",
+          "caption": "Wibautstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Mezrab and Pakhuis Wilhelmina",
+      "text": "The long warehouse on the Veemkade has its brown brick, the arched windows with their yellow stripes, the green loading doors, the iron anchors and the loading platform along the quay.",
+      "where": [
+        4.92778,
+        52.37599
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-mezrab-before.jpg",
+          "alt": "A flat dark red wall with small windows",
+          "caption": "Mezrab — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.8,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-mezrab-after.jpg",
+          "alt": "A brown brick warehouse with arches, green doors and a loading platform",
+          "caption": "Mezrab — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Rijksmuseum, brick by brick",
       "text": "The Rijksmuseum has its real fronts: pale bands in the brick, gilt tile pictures, the big window over the gate and the towers with their steep roofs. The passage you cycle through is an arcade again, with columns, arches and glass walls into the museum.",
       "where": [

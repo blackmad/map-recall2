@@ -1,7 +1,7 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import type {Col, FR} from './modern-front-kit';
-import {arched, cutWall, disc, finial, hole, poly, ringSlab, skin, slab, type Pt} from './monument-front-kit';
+import {arched, cutWall, finial, hole, poly, ringSlab, skin, slab, type Pt} from './monument-front-kit';
 import type {GothicWindow} from './gothic-wall';
 
 /**
@@ -139,10 +139,11 @@ function entrance(b: BuildingTools) {
   const F = skin([-18.3, 38.8], [-12.2, 35.4]), m = 3.5, fan = arched(m, 1.2, 1.55, 3.75, {back: 'dark'}), sides = [-2.4, 2.4].map(d => arched(m + d, 1.2, 1, 2.3, {back: 'dark'})), group: GothicWindow[] = [];
   for (const d of [-1.44, -0.48, 0.48, 1.44]) { group.push(hole(m + d, 6.85, 0.68, 1.25)); group.push(hole(m + d, 8.45, 0.68, 0.95)); if (Math.abs(d) < 1) group.push(hole(m + d, 9.7, 0.68, 0.85)); }
   const edge: Pt[] = [[3.5, 9.2], [3.25, 9.8], [2.8, 10.15], [2.35, 10.2], [2.35, 11.2], [1.8, 11.6], [1.45, 12.3], [1.2, 12.7], [0.95, 12.75], [0.95, 13.6], [1.05, 13.65], [0, 14.2]];
-  cutWall(b, F, [[0, 0], [F.len, 0], ...both(m, edge)], [fan, ...sides, ...group], BRICK); coping(b, F, edge.map(([h, y]): Pt => [m + h, y]), 0.18); coping(b, F, edge.map(([h, y]): Pt => [m - h, y]), 0.18);
+  cutWall(b, F, [[0, 0], [F.len, 0], ...both(m, edge)], [fan, ...sides, ...group, ...[-2.4, 2.4].map(d => hole(m + d, 4.36, 0.68, 0.68))], BRICK); coping(b, F, edge.map(([h, y]): Pt => [m + h, y]), 0.18); coping(b, F, edge.map(([h, y]): Pt => [m - h, y]), 0.18);
   for (const w of group) sash(b, F, w, {v: 1, h: [w.y + (w.top - w.y) / 2], accents: false, sill: false}); for (const y of [6.6, 8.2, 9.48]) slab(b, F.f, m, y, y > 9 ? 1.9 : 3.9, 0.18, 0.1, PALE);
   for (const w of [fan, ...sides]) { slab(b, F.f, w.t, 1.2, w.w - 0.1, w === fan ? 2.55 : 1.75, 0.1, DOOR, -0.24); const y = w === fan ? 3.8 : 3; sash(b, F, {...w, y}, {v: w === fan ? 3 : 1, h: [y], sill: false}); }
-  for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) slab(b, F.f, m + s * 0.98, 1.3 + i * 0.68, 0.36, 0.32, 0.08, PALE); disc(b, F.f, m + s * 2.4, 4.7, 0.36, 0.05, 'glass'); ringSlab(b, F.f, m + s * 2.4, 4.7, 0.34, 0.48, 0.1, PALE); anchor(b, F, m + s * 1.4, 5.3); anchor(b, F, m + s * 1.95, 9.9); slab(b, F.f, m + s * 2.6, 10.2, 0.22, 1.7, 0.22, PALE, -0.1); }
+  // round windows: the ring covers the corners of a square hole
+  for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) slab(b, F.f, m + s * 0.98, 1.3 + i * 0.68, 0.36, 0.32, 0.08, PALE); ringSlab(b, F.f, m + s * 2.4, 4.7, 0.34, 0.48, 0.1, PALE); anchor(b, F, m + s * 1.4, 5.3); anchor(b, F, m + s * 1.95, 9.9); slab(b, F.f, m + s * 2.6, 10.2, 0.22, 1.7, 0.22, PALE, -0.1); }
   for (let i = 0; i < 6; i++) slab(b, F.f, m, 0.2 * i, 7.6 - 0.35 * i, 0.2, 2.6 - 0.36 * i, PALE, 0);
   for (const p of ENTRANCE_TURRETS) turret(b, p, F.f.n, 2.55, 0, 10.85, 15.3, [0, 1, 7], l => [hole(l / 2, 2, 0.72, 1), hole(l / 2, 4.8, 0.72, 1.8), hole(l / 2, 7.1, 0.72, 1.3), arched(l / 2, 9.55, 0.6, 0.75)]);
 }

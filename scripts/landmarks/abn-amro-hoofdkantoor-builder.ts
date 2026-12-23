@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {cutWall, hole, skin, slab} from './monument-front-kit';
 import type {BuildingTools} from './cultural-builders';
 import {offset, rect, slabOf, storeys} from './glass-storey-kit';
 import type {Col, FR} from './modern-front-kit';
@@ -118,8 +119,9 @@ function wings(b: BuildingTools) {
   block(b, 36.4, 38.7, 41, 49.4, 0, 27.9, GRANITE); // the fin beside the glass stair hall
   storeys(b, rect(38.5, 45.2, 35, 47.9), 0, 23.4, [0, 4.4, 8.8, 13.2, 17.6, 22.4], {band: 0.35, glass: CLEAR, edge: LIGHT, bar: LIGHT, pitch: 1.6, skip: (x, z) => z < 35.4 || x < 38.7 || x > 45});
   // the pale box over the car entrance, with one large window
-  const box: Pt[] = [[-39, 48], [-14.9, 48], [-16.5, 55.5], [-39, 55.5]]; slabOf(b, box, 3.8, 12.9, PALE); slabOf(b, offset(box, -1), 12.9, 12.96, ROOF);
-  const F = side([-39, 55.5], [-16.5, 55.5]); panel(b, F, 14.2, 19.4, 4.9, 10.2, 0.2, BAR, 0.14); for (const u of [14.45, 16.92]) for (const y of [5.1, 7.65]) panel(b, F, u, u + 2.3, y, y + 2.35, 0.2, CLEAR, 0.19);
+  const box: Pt[] = [[-39, 48], [-14.9, 48], [-16.42, 55.15], [-39, 55.15]]; slabOf(b, box, 3.8, 12.9, PALE); slabOf(b, offset(box, -1), 12.9, 12.96, ROOF);
+  const F = skin([-39, 55.15], [-16.5, 55.15]); cutWall(b, F, [[0, 3.8], [F.len, 3.8], [F.len, 12.9], [0, 12.9]], [hole(16.8, 5, 5, 5.1, {back: CLEAR})], PALE);
+  for (const u of [14.4, 16.8, 19.2]) slab(b, F.f, u, 5, 0.16, 5.1, 0.12, BAR, -0.22, 'post'); for (const y of [5, 7.5, 9.94]) slab(b, F.f, 16.8, y, 5, 0.16, 0.14, BAR, -0.22);
   setSink(0.05); const s = frameFromBearing([-47.4, 49], 180); lettering(b, s, 'ABN AMRO', 36.7, 5.6, 4.2, 0.7, 0.1, 'white', 0.12); shield(b, s, 33.6, 5.5, 1.1, 'white', 'white');
   // west side, bending away from the square
   const westRing: Pt[] = [[-32.6, -27.6], [-30.3, -21.8], [-28.6, -16.8], [-28, -12.7], [-28, 3], [-33.7, 3], [-33.6, 13.7], [-36.3, 17.3], [-41.3, 21.4], [-46.9, 24.8], [-44, 25.6], [-44, 31], [-14, 31], [-14, -27.6]];

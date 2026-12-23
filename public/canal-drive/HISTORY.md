@@ -1,10 +1,14 @@
 # Canal Recall — what is built
 
-## Famous buildings, second batch: towers, metro entrances, Tropenmuseum (2026-12-23)
+## Famous buildings, second batch: towers, metro entrances, Tropenmuseum, library (2026-12-23)
 
 Four metro entrances (Waterlooplein, Mauritskade, Wibautstraat east and west), Pakhuis Wilhelmina with Mezrab, the Rembrandt, Mondriaan and Breitner
 towers, the ABN AMRO head office and the Oosterpark side of the Tropenmuseum. Same method as the first batch below.
 
+- **Central library (OBA) and Conservatorium:** the library stood 9 m too low, because its floors were counted instead of measured. The survey gives 35.4 m for
+  the canopy, 41 and 44.6 for the blocks behind it. Rebuilt from the 2021 water panoramas and the 2025 street ones: stone piers, wooden window frames with
+  sliding screens, the curved glass on the side street, the names as solid letters. The Conservatorium's panes each hang a little askew, so its walls are
+  rows of shallow teeth. Guessed: the closed yard north of the library.
 - **Metro entrances were drawn as houses.** Their outlines are ordinary buildings in the register, so the generator gave them a front door.
   `metro-entrance-builder.ts` draws the glass, the concrete and the pole with the M.
 - **Shared parts:** `pier-grid-kit.ts` (a stone grid with panes set back), `glass-storey-kit.ts` (glass storeys with pale floor edges on any outline).

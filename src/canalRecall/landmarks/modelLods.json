@@ -735,15 +735,15 @@
   }
  },
  "oba-oosterdok": {
-  "sourceHash": "e17fa33f00b2662b",
+  "sourceHash": "1406bab53f5655dc",
   "buildVersion": 2,
-  "bytes": 57092,
-  "triangles": 2930,
+  "bytes": 84716,
+  "triangles": 4842,
   "lod2": {
-   "sourceHash": "e17fa33f00b2662b",
+   "sourceHash": "1406bab53f5655dc",
    "buildVersion": 6,
-   "bytes": 11080,
-   "triangles": 356
+   "bytes": 25708,
+   "triangles": 1114
   }
  },
  "rem-eiland": {
@@ -2021,15 +2021,17 @@
   }
  },
  "breitner-tower": {
-  "sourceHash": "0714d8cf75cf7f37",
+  "sourceHash": "3f93f1ca1707c283",
   "buildVersion": 2,
-  "bytes": 35512,
-  "triangles": 1538,
+  "bytes": 45756,
+  "triangles": 2444,
+  "lod1SourceHash": "789b686b04397eb3",
   "lod2": {
-   "sourceHash": "0714d8cf75cf7f37",
+   "sourceHash": "3f93f1ca1707c283",
    "buildVersion": 6,
-   "bytes": 24484,
-   "triangles": 1182
+   "bytes": 24728,
+   "triangles": 1188,
+   "lod1SourceHash": "789b686b04397eb3"
   }
  },
  "mondriaan-tower": {
@@ -4443,17 +4445,17 @@
   }
  },
  "tropenmuseum": {
-  "sourceHash": "73051a1cc8120ef5",
+  "sourceHash": "121b110b18f851b2",
   "buildVersion": 2,
-  "bytes": 222992,
-  "triangles": 14406,
-  "lod1SourceHash": "2452ad4b6e0ebaa9",
+  "bytes": 222216,
+  "triangles": 14346,
+  "lod1SourceHash": "aa906469fa47b253",
   "lod2": {
-   "sourceHash": "73051a1cc8120ef5",
+   "sourceHash": "121b110b18f851b2",
    "buildVersion": 6,
-   "bytes": 34744,
+   "bytes": 34672,
    "triangles": 1498,
-   "lod1SourceHash": "2452ad4b6e0ebaa9"
+   "lod1SourceHash": "aa906469fa47b253"
   }
  },
  "roeterseiland-rec-a": {
@@ -4836,17 +4838,17 @@
   }
  },
  "abn-amro-hoofdkantoor": {
-  "sourceHash": "03a49389bf1b583c",
+  "sourceHash": "2edc183c1842b331",
   "buildVersion": 2,
-  "bytes": 99396,
-  "triangles": 6026,
-  "lod1SourceHash": "0669ad9b3797d5e9",
+  "bytes": 100824,
+  "triangles": 6044,
+  "lod1SourceHash": "d401bc58f6e3a36c",
   "lod2": {
-   "sourceHash": "03a49389bf1b583c",
+   "sourceHash": "2edc183c1842b331",
    "buildVersion": 6,
-   "bytes": 29704,
+   "bytes": 29712,
    "triangles": 1496,
-   "lod1SourceHash": "0669ad9b3797d5e9"
+   "lod1SourceHash": "d401bc58f6e3a36c"
   }
  },
  "wolkenkrabber": {
@@ -6188,11 +6190,15 @@
   }
  },
  "conservatorium-van-amsterdam": {
+  "sourceHash": "adea1d66e9b0d1a2",
+  "buildVersion": 2,
+  "bytes": 60780,
+  "triangles": 3502,
   "lod2": {
-   "sourceHash": "aae8398e6af7ef9f",
+   "sourceHash": "adea1d66e9b0d1a2",
    "buildVersion": 6,
-   "bytes": 3876,
-   "triangles": 60
+   "bytes": 18000,
+   "triangles": 908
   }
  },
  "arti-et-amicitiae": {

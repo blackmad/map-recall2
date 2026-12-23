@@ -418,6 +418,17 @@
       "lengthMetres": 64.40470560623255,
       "widthMetres": 38.70079461141226
     },
+    "materialOverrides": {
+      "stone": "#c9c2ae",
+      "red": "#8e4a2f",
+      "slate": "#33383a",
+      "white": "#8d9796",
+      "concrete": "#c3c6c4",
+      "glass": "#5d7d88",
+      "greyBrick": "#6f7778",
+      "pink": "#b32438",
+      "ochre": "#b08d45"
+    },
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "attribution": {
@@ -81753,13 +81764,15 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "glass": "#2f474b",
-      "dark": "#1f2629",
-      "concrete": "#a7aba9",
-      "white": "#f2f2ee",
-      "stone": "#f2f2ee",
-      "blue": "#2f6fb2",
-      "red": "#b9653b"
+      "glass": "#4f7c93",
+      "slate": "#23292c",
+      "greyBrick": "#3b474c",
+      "bronze": "#6b4630",
+      "concrete": "#a3abaa",
+      "red": "#a8492c",
+      "ochre": "#b59a3f",
+      "white": "#f0f2ee",
+      "blue": "#1f5fa8"
     },
     "attribution": {
       "title": "Conservatorium van Amsterdam",

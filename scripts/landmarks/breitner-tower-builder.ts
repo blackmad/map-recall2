@@ -49,7 +49,7 @@ function middle(b: BuildingTools) {
   slabOf(b, rect(x0, 1.2, z0, z1), 0, 90, PANEL); storeys(b, rect(1.2, x1, z0 + 0.4, z1 - 0.4), 0.02, 89.4, seen, (_x, z) => z > z0 + 1 && z < z1 - 1);
   b.box(x0 + 1.2, 90, (z0 + z1) / 2, 2.4, 2.6, z1 - z0, PANEL); b.box(3, 89.4, 37, 6.4, 1.2, 28, ROOF); b.box(1.6, 90.4, 43, 3.8, 4.6, 6, PANEL);
   // square windows on the two ends, one a storey
-  for (const y of seen) for (const [z, s] of [[z0, -1], [z1, 1]]) b.box(-1.5, y + 1.1, z + s * 0.02, 1.3, 1.4, 0.12, GLASS);
+  for (const [z, s] of [[z0, -1], [z1, 1]]) for (const y of seen.filter(v => s > 0 || v > 62)) b.box(-1.5, y + 1.1, z + s * 0.02, 1.3, 1.4, 0.12, GLASS);
   // west side: a long window bay and rows of small windows above the lower slab
   slabOf(b, round(x0 - 1.4, x0 + 1, 20.9, 45, 1.1), 85.4, 86.3, EDGE); slabOf(b, round(x0 - 1.3, x0 + 1, 21, 44.9, 1.0), 86.3, 88.2, GLASS); slabOf(b, round(x0 - 1.4, x0 + 1, 20.9, 45, 1.1), 88.2, 89.0, EDGE);
   for (const y of [79.3, 75.7, 72.2, 68.6, 65.1]) for (const [z, w, h] of [[23.4, 4.2, 1.5], [33.7, 0.6, 2.3], [49.9, 1.4, 1.5]]) b.box(x0, y, z, 0.12, h, w, GLASS);
@@ -72,8 +72,8 @@ function wing(b: BuildingTools) {
   slabOf(b, offset(ring, -0.9), 0, 4.5, DARK); storeys(b, ring, 4.5, 13.8, [4.5, 8.05, 11.6], undefined, 0.75); slabOf(b, offset(ring, 0.18), 13.8, 14.8, EDGE); slabOf(b, offset(ring, -0.4), 14.8, 14.9, ROOF);
   for (const [x, z] of [[1.2, -36.4], [-0.4, -43.6], [-3.9, -50.2], [-8.6, -56.1], [-12.5, -48], [-12.5, -41], [-12.5, -34], [-12.5, -27], [-12.5, -13], [-12.5, -6], [-12.5, 1], [-12.5, 8]]) b.add(new T.CylinderGeometry(0.33, 0.33, 4.5, 10), EDGE, x, 2.25, z);
   // foot of the east side: pale stone with two dark doorways
-  b.box(8.2, 0, -10, 0.6, 4.5, 38, WALL);
-  for (const [z0, z1] of [[-11.2, -3], [-19.4, -15.8]]) b.box(8.5, 0, (z0 + z1) / 2, 0.12, z1 - z0 > 5 ? 3.9 : 2.9, z1 - z0, DARK);
+  for (const [z0, z1, y] of [[-3, 9, 0], [-11.2, -3, 3.9], [-15.8, -11.2, 0], [-19.4, -15.8, 2.9], [-29, -19.4, 0]]) b.box(8.2, y, (z0 + z1) / 2, 0.6, 4.5 - y, z1 - z0, WALL);
+  b.box(8.05, 0, -7.1, 0.1, 3.9, 8.2, DARK); b.box(8.05, 0, -17.6, 0.1, 2.9, 3.6, DARK);
   // the tall glass hall hung on the front, one pane from floor to roof with a rail halfway
   slabOf(b, rect(8.6, 12, -15.3, 8.9), 5.4, 13.5, GLASS); slabOf(b, rect(8.6, 12.14, -15.44, 9.04), 4.5, 5.4, EDGE); slabOf(b, rect(8.6, 12.14, -15.44, 9.04), 13.5, 13.95, EDGE);
   for (const y of [8.9, 9.9]) slabOf(b, rect(8.6, 12.06, -15.36, 8.96), y, y + 0.08, BAR); for (let z = -13.3; z < 8.5; z += 2.02) b.box(12, 5.4, z, 0.14, 8.1, 0.08, BAR);
