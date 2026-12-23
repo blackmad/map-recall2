@@ -1,5 +1,50 @@
 # Canal Recall — what is built
 
+## Trees no longer pop (2026-12-23)
+
+David: "trees have a lot of pop-in". On a fixed ride down the Plantage (`npm run check:tree-pops`: the game's own tree layer and camera, 60 frames a
+second, no browser) a rider saw 894 trees appear and 251 change shape, each in one step or a 0.6 s dissolve.
+
+- **Two causes.** Whole 48 m squares of trees changed between the near and the far model at 60 m, in one frame, up to a quarter of the screen high. And trees
+  stood only where the camera's view box ends, some 230 m ahead of a rider plus padding, so rows began 415 to 570 m off in plain sight (haze starts
+  at 500 m). PR 631 (trees not tested every frame) had no part in it: the counts are the same with it off.
+- **By distance, not by clock** (`trees/treeReach.ts`). Round each line both models are drawn and share the pixels between them, more of the next with
+  every metre, tree by tree. The last model thins out the same way at 900 m (650 m on a phone), where a tree is under 2 % of the screen.
+- **A third model.** Past 190 m (120 on a phone; farther behind a longer lens) a tree is a `speck`: one closed crown of about 70 triangles, against 300
+  to 820, in the far model's mean colour. It pays for the longer reach.
+- **Measured**, same ride, before and after: pops 1,158 to 0; triangles a frame 423,000 to 289,000 (at most 789,000 to 416,000); trees drawn 558 to
+  1,858. From behind 283,000 to 172,000 triangles, on a phone 136,000 to 91,000 with 510 pops to 0. The tree step of a frame costs 0.3 ms more on the
+  processor on desktop. Not timed on a real graphics card.
+- **Shadows** are cast by trees within 450 m, further than the shadow box reaches.
+- **The check** keeps pops and triangles in `scripts/trees/tree-pops.known.json`; its test puts both old faults back and must see them.
+
+## Planting that stands up, and trees on their feet (2026-12-22)
+
+Beside street photos the parks and boulevards were bare under the trees: shrub beds were a flat dark green with ovals, hedges outside the parks were
+missing, hedges inside them plain boxes.
+
+- **Source.** The city's register of green (`objectenopenbareruimte/groenobjecten`) gives outline and kind of every planted bed, and most hedge heights.
+  `scripts/planting/build-planting.ts` makes `planting-v1` (1.5 MB, 715 cells of 500 m): 45,500 register beds and hedges, plus 2,190 BGT ones from
+  parks-v1 where the register has nothing (Amstelveen, Diemen). 13,800 are hedges. Grass is left to the ground.
+- **Real and authored.** Outline, kind and given heights are the city's. Where a plant stands in its bed, its size within the kind, and leaf and flower
+  colours are rules (`planting/plantingData.ts`, `plantingModels.ts`). Same leaf clumps and atlas as the trees.
+- **Hedge heights.** The register gives 6,000 hedges exactly 1 m. The national height survey puts those at 0.75 m (middle value), the same as hedges
+  with no height at all, while hedges registered at 0.8 m read 0.72: so 1 m is a default. `scripts/planting/measure-hedges.ts` finds each hedge's
+  clipped top in the survey (`planting/hedgeHeight.ts`): 5,295 of 13,801 measured, 1,972 keep the register's height, and 6,534 (under trees, too small
+  or too ragged) are 0.85 m, the measured middle. 18 street photos agree with the order: low ones knee-high, high ones chest-high. Run it after
+  `build-planting.ts`.
+- **Drawing** (`engine/plantingLayer.ts`): 32 m tiles, three levels by distance (18 / 70 / 240 m, phones 8 / 45 / 120), only tiles in view, one
+  instanced draw per shape and level: at most 15 draws, 9 to 12 seen. No shadows cast. Off: `?planting=0`.
+- **Cost.** Frame hook in Node over a ride through three parks: 0.06 ms median, 0.3 ms p95, 1.7 ms p99. Most triangles in one view on that ride: about
+  175k Rembrandtpark, 240k Vondelpark, 675k Westerpark (in the flower garden). Graphics-chip time not measured.
+- **Plants bend down round the bike.** Riding or landing in a bed filled the screen with leaves. A plant touching the rider lies low, and in a bed so
+  does everything within 7 m; from a path nothing changes.
+- **Floating trees.** On a first landing the Vondelpark's trees hung 2 m up. A tree placed before its relief had loaded stood at 0 m NAP and was read
+  again only on a ground revision, which can come before the last relief. An unknown place now takes the last height read and is asked again every
+  0.6 s (`rendererShared/treeGround.ts`); `InventoryTrees.busy` counts them, so pictures wait. Every tree placed on unloaded relief had this fault.
+- **One lamp per mast.** Street furniture and parks-v1 both carry the BGT's light masts, so 6,725 lamps in parks and gardens stood twice, a street pole
+  through a park lamp. `scripts/street-furniture/one-lamp-per-mast.ts` keeps the pole by a carriageway (2,794) and the low lamp elsewhere (3,931); run it
+  again after rebuilding either extract (`parkLamps.test.ts` fails otherwise).
 ## Sheds, workshops and the smaller pre-war rows, read off photographs (2026-12-23)
 
 - **Sheds and workshops (`industrial/officeFronts.ts`, `?officeFronts=0`):** every one of the 5,618 was ribbed metal in a colour drawn by chance, also
