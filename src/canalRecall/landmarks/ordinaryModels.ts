@@ -32,6 +32,8 @@ export const ordinarySpecFor = (m: Entry): SignatureModelSpec => ({
 /** Catalogue installs whose pand a bespoke landmark model already draws: the landmark wins and the install is not drawn
  * (both drew on the same ground). Keyed by ordinary id, valued by the landmark id; modelOverlap.test.ts pins each pair. */
 export const SHADOWED_BY_LANDMARK: Readonly<Record<string, string>> = {
+  // De Nieuwe Houthaven, Revaleiland: the hand model (Houthavens, 2026-12-23) draws every front from street photos.
+  'ordinary-0363100012250187': 'revaleiland-187',
   // Apollohal, Apollolaan 2 (large recipe): the bespoke landmark draws Albert Boeken's 1934 barrel-vaulted steel-and-glass hall,
   // cantilevered SE entrance canopy, APOLLOHAL lettering, arched porches and brick director's house with porthole window.
   'ordinary-0363100012134507': 'apollohal',

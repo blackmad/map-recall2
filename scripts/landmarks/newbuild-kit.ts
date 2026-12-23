@@ -117,6 +117,30 @@ export function bayBox(b: BuildingTools, F: FR, t0: number, t1: number, y0: numb
   const S = face(sub(F, t0, t1 - t0, D), y0, y1, c);
   pane(b, S, 0.08, S.len - 0.08, y0 + 0.12, y1 - 0.12, {...g, depth: 0.08, edge: 0.06});
 }
+/** A volume on any plan hung on a wall (a V-shaped bay, a tapering balcony slab): `plan` runs from the viewer's left to right as [along, out], its ends
+ *  on the wall. `glaze` cuts a pane between the stated heights in every front longer than a metre; `rail` runs along the edge on top. */
+export function prow(b: BuildingTools, F: FR, plan: [number, number][], y0: number, y1: number, c: Col, o: {glaze?: [number, number][]; g?: Glaze; margin?: number; rail?: RailKind; railC?: Col; railH?: number; top?: Col} = {}) {
+  const w = plan.map(([t, u]): P2 => [F.f.origin[0] + F.f.tangent[0] * t + F.f.n[0] * u, F.f.origin[1] + F.f.tangent[1] * t + F.f.n[1] * u]);
+  for (let k = 0; k + 1 < w.length; k++) {
+    const S = G.fr(w[k], w[k + 1]), m = o.margin ?? 0.14;
+    if (o.glaze && S.len > 1) { const f = face(S, y0, y1, c); for (const [a, z] of o.glaze) pane(b, f, m, S.len - m, a, z, {depth: 0.1, ...o.g}); } else wall(b, S, y0, y1, c);
+    if (o.rail) rail(b, S, 0.02, S.len - 0.02, y1, -0.05, o.rail, o.railC ?? 'bronze', false, o.railH ?? 1.05);
+  }
+  G.capUp(b, w, y1, o.top ?? c); G.capDown(b, w, y0, c);
+}
+/** Upright ribs on a wall (pleated brick, standing seams), left out where an opening [t0, t1, y0, y1] is. */
+export function ribs(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, step: number, w: number, out: number, c: Col, skip: [number, number, number, number][] = []) {
+  const q: {pts: Q3[]}[] = [], n = Math.round((t1 - t0) / step);
+  for (let k = 0; k <= n; k++) {
+    const t = t0 + w / 2 + (t1 - t0 - w) * k / n, a = t - w / 2, z = t + w / 2;
+    let runs: [number, number][] = [[y0, y1]];
+    for (const [s0, s1, u0, u1] of skip) if (z > s0 - 0.03 && a < s1 + 0.03) runs = runs.flatMap(([p, r]): [number, number][] => u1 <= p || u0 >= r ? [[p, r]] : [[p, u0 - 0.05], [u1 + 0.05, r]]).filter(([p, r]) => r - p > 0.15) as [number, number][];
+    for (const [p, r] of runs) q.push(rect(a, z, p, r, out), {pts: [[a, p, 0], [a, p, out], [a, r, out], [a, r, 0]]}, {pts: [[z, p, out], [z, p, 0], [z, r, 0], [z, r, out]]}, {pts: [[a, r, out], [z, r, out], [z, r, 0], [a, r, 0]]});
+  }
+  addPolys(b, F.f, q, c);
+}
+/** The wall frame between two local points, seen from outside. */
+export const front = (at: (p: P2) => P2, a: P2, c: P2): FR => G.fr(at(a), at(c));
 /** Openings on a grid: columns as [middle, width], storeys as [foot, head]. */
 export const grid = (cols: [number, number][], rows: [number, number][], more: Partial<Item> = {}): Item[] => rows.flatMap(y => cols.map(([t, w]) => ({t, w, y, ...more})));
 /** `n` storeys `step` apart, the first from y0 to y1. */
@@ -183,7 +207,7 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
       pane(b, B, m, S.len - m, h.y[0] + 0.08, h.y[1] - 0.2, {frame: g.frame, glass: g.glass, depth: 0.08, edge: 0.07, cols: g.cols && g.cols > 1 ? g.cols : Math.max(2, Math.round(S.len / 1.15))});
       continue;
     }
-    if (on.length > 1) for (const f of on) if (f !== main) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: g.depth ?? 0.18, back: g.glass ?? 'glass'});
+    if (on.length > 1) for (const f of on) if (f !== main) f.holes.push({t0, t1, y0: Math.max(h.y[0], f.y0), y1: Math.min(h.y[1], f.y1), depth: h.kind === 'panel' ? 0.08 : h.kind === 'door' ? 0.22 : h.kind === 'gate' ? 0.25 : g.depth ?? 0.18, back: h.kind === 'panel' ? h.c ?? d.panel ?? 'concrete' : h.kind === 'door' ? h.c ?? d.door ?? 'bronze' : h.kind === 'gate' ? 'dark' : g.glass ?? 'glass'});
     if (h.kind === 'panel') { main.holes.push({t0, t1, y0: h.y[0], y1: h.y[1], depth: 0.08, back: h.c ?? d.panel ?? 'concrete'}); continue; }
     if (h.kind === 'door') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: g.frame, edge: 0.07, depth: 0.22, cols: h.w > 1.5 ? 2 : 1, bars: [0.86], surround: g.surround}, h.c ?? d.door ?? 'bronze'); continue; }
     if (h.kind === 'gate') { pane(b, main, t0, t1, h.y[0], h.y[1], {frame: d.gate ?? 'bronze', edge: 0.08, depth: 0.25, cols: Math.max(2, Math.round(h.w / 0.6))}, 'dark'); continue; }
@@ -197,6 +221,10 @@ export function dress(b: BuildingTools, F: FR, d: Design, y0: number, y1: number
 export const mirror = (d: Design, w: number): Design => ({...d,
   cols: d.cols.map(c => ({...c, t: w - c.t, ...(c.shift ? {shift: -c.shift} : {})})), items: d.items?.map(i => ({...i, t: w - i.t})),
   boxes: d.boxes?.map(([a, c, ...r]) => [w - c, w - a, ...r] as [number, number, number, number, number, Col])});
+/** The stretch t0..t1 of a design as a design of its own (a dark foot under part of a wall, a wall that bends). An opening across the cut is left out. */
+export const slice = (d: Design, t0: number, t1: number, over: Partial<Design> = {}): Design => ({...d,
+  cols: d.cols.filter(c => c.t - c.w / 2 > t0 && c.t + c.w / 2 < t1).map(c => ({...c, t: c.t - t0})), items: d.items?.filter(i => i.t - i.w / 2 > t0 && i.t + i.w / 2 < t1).map(i => ({...i, t: i.t - t0})),
+  boxes: d.boxes?.filter(x => x[1] > t0 && x[0] < t1).map(([a, z, ...r]) => [Math.max(0, a - t0), Math.min(t1, z) - t0, ...r] as [number, number, number, number, number, Col]), ...over});
 /** Even columns: `n` windows `w` wide over a front `W` wide, all with the letters `s`. */
 export const even = (W: number, n: number, w: number, s: string, more: Partial<Column> = {}): Column[] => Array.from({length: n}, (_, k) => ({t: W * (k + 0.5) / n, w, s, ...more}));
 
