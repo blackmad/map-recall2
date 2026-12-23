@@ -11356,6 +11356,11 @@
       "version": "7255b0d75e527695",
       "dateSource": "asset-update"
     },
+    "prinsengracht-260-270": {
+      "updatedAt": "2026-12-23T05:24:40.917Z",
+      "version": "4b4634f724d34e7f",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-278-280": {
       "updatedAt": "2026-12-22T23:39:52.744Z",
       "version": "a768265a4e792ed1",
@@ -11374,6 +11379,11 @@
     "prinsengracht-284-288": {
       "updatedAt": "2026-12-23T05:18:54.661Z",
       "version": "54f50ee20d45fab6",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-284-288.lod2": {
+      "updatedAt": "2026-12-23T05:20:40.117Z",
+      "version": "e14d013d8e4e35a3",
       "dateSource": "asset-update"
     },
     "prinsengracht-285-287": {
@@ -11409,6 +11419,16 @@
     "prinsengracht-290-294": {
       "updatedAt": "2026-12-23T05:18:42.069Z",
       "version": "599618b74a31df62",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-290-294.lod1": {
+      "updatedAt": "2026-12-23T05:20:39.521Z",
+      "version": "09d96962d7ec4603",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-290-294.lod2": {
+      "updatedAt": "2026-12-23T05:20:39.893Z",
+      "version": "fa4ddb872947458d",
       "dateSource": "asset-update"
     },
     "prinsengracht-318-332": {
