@@ -1,5 +1,5 @@
 {
-  "toolchain": "aa01db86279efaeddb8233968c702999be08c6db1b9cbde863c272a241c0266c",
+  "toolchain": "211adb06e8cb66c3c484ce34a634ba6b6a4c520635f300a2bbad0a2220bb809d",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -342,6 +342,7 @@
     "haparandaweg-902-950": "d78448c2f1a4babd6d7388b20e6be4a5e0a16400a899722238c5a4e530c422d6",
     "haparandaweg-930-942": "2687bbb25e39b30cd517cddc37a7c4e3ccee3b268df408d87c31330ad8ced093",
     "haparandaweg-952-1002": "672f9d9c6efa518b84cdd0f91615d157eb961e481ac98e3c5fdb534a15c34140",
+    "haparandaweg-dok": "278318008e3c7f491f9861dcdae380e55f8cb08fe5e62943567d1b35ca3f3186",
     "harmoniehof-coenen": "a9f38ffcecf456b0e823cd191d8b8bd5866217a14c1bde5a6d79c95705c15417",
     "harmoniehof-noord": "96ecfef869e6e8c68e7149189c119bda9e61662285aa02f655644a057cc0cd65",
     "harmoniehof-staal": "fa13091ebba310b6c45040e8e93acdf8a9951f7164431637e81c468b8c00f5bf",

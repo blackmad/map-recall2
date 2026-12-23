@@ -314425,5 +314425,95 @@
     ]
    ]
   }
+ },
+ {
+  "id": "haparandaweg-dok",
+  "name": "Dok",
+  "modelUrl": "./models/haparandaweg-dok.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012255140"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.87518368,
+    52.3942112
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 57.8,
+   "widthMetres": 67.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.87518368,
+    52.3942112
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012255140 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_10_02_09_32_34_00464 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 30.6,
+  "galleryView": {
+   "yawDeg": 320,
+   "pitchDeg": 14
+  },
+  "bagYear": 2022,
+  "materialOverrides": {
+   "frame": "#8d8a80",
+   "glass": "#4f626c",
+   "dark": "#2b2e31",
+   "slate": "#4a4b4d",
+   "bronze": "#4b4742",
+   "canopyGlass": "#a9b9bd",
+   "brick": "#8f4c42",
+   "sandstone": "#d5c6a6",
+   "ochre": "#e3d8bf",
+   "white": "#e8e1d1",
+   "concrete": "#b9b5ab",
+   "iron": "#8b8d8a",
+   "green": "#7d8557"
+  },
+  "attribution": {
+   "title": "Dok",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+   "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_10_02_09_32_34_00464/",
+   "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8746263,
+      52.3944224
+     ],
+     [
+      4.8746064,
+      52.393917
+     ],
+     [
+      4.8753403,
+      52.3939062
+     ],
+     [
+      4.8753561,
+      52.3943083
+     ],
+     [
+      4.8755846,
+      52.3943049
+     ],
+     [
+      4.8755883,
+      52.3944083
+     ],
+     [
+      4.8746263,
+      52.3944224
+     ]
+    ]
+   ]
+  }
  }
 ]
