@@ -758,6 +758,8 @@ their islands, the shop, the piano showroom, and the garage's stair tower with i
 
 - **Height:** a model stands on the lowest relief within 3 m of its anchor, but this forecourt climbs 0.4 m under the canopy, which buried the pump
   islands. `forecourt()` in the builder follows the measured slope; the roof stays level.
+- **Plain walls (check:blank-walls, 112 m2):** both are windowless on panorama recording_2025-07-03_10-31-52_00222. The shop's street wall now has
+  the posters, blank panel, door, grille and lamp where the photo has them; the stair tower got its panel joints and is confirmed blank.
 - **Lettering:** `raisedLettering` takes an optional stroke `weight`; without it the letters are as before.
 - **The rest of the city:** the other stations get a generated roof and pumps from their BGT outline (`fuelStations.ts`, PR 592). Its list also
   holds this station, which must come out so that the roof is not drawn twice.
