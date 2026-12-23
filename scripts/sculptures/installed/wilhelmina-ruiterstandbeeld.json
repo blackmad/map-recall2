@@ -6,14 +6,15 @@
    "name": "horse-and-rider",
    "glb": "scripts/sculptures/installed/wilhelmina-ruiterstandbeeld/horse-and-rider.glb",
    "at": [
-    0.004,
-    3.56,
-    0.129
+    0.003,
+    2.4,
+    0.086
    ],
+   "scale": 0.664,
    "cut": {
     "min": [
      -3,
-     3.57,
+     2.41,
      -3
     ],
     "max": [

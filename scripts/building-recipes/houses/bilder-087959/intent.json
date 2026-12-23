@@ -38,23 +38,6 @@
     3
    ],
    "doorBay": 3,
-   "shopfront": {
-    "colour": "black",
-    "fascia": true,
-    "name": "Thai Thara - Thaise massage, spa & wellness",
-    "sign": {
-     "text": "Thai Thara",
-     "textColour": "#c8a24a",
-     "span": 0.7
-    },
-    "entrance": "centre-recessed",
-    "stallriser": "low",
-    "glazing": "split",
-    "residentialDoor": {
-     "side": "right"
-    },
-    "evidence": "pano 2022-04-29 + 2025-07-31"
-   },
    "balconies": {
     "storeys": [
      2,
@@ -78,7 +61,14 @@
      3
     ]
    },
-   "crownCapRise": "low"
+   "crownCapRise": "low",
+   "retailSlot": {
+    "paint": "black",
+    "residentialDoor": {
+     "side": "right"
+    },
+    "evidence": "pano 2022-04-29 + 2025-07-31"
+   }
   }
  ],
  "roof": {

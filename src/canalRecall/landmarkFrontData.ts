@@ -3,7 +3,7 @@
 // which are drawing references only: no pixels are used. x runs along the wall from
 // its start, z up from the pavement, both in metres.
 import { compileStorefront } from './storefronts.js';
-import { SPEC_ROOMS_SKIP, specGlassStamps, specRoomsOn } from './specRooms.js';
+import { specGlassStamps, specOpenPanes, specRoomsOn } from './specRooms.js';
 import { STOREFRONT_SPECS } from './storefrontSpecs.js';
 import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
 import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
@@ -394,7 +394,7 @@ export const STOREFRONT_BY_SLUG: ReadonlyMap<string, Front> = new Map(Object.ent
   const wall = STOREFRONT_WALLS[slug];
   if (!spec || !wall) return [];
   // Lane 2d-f (`?specRooms=0` off, specRooms.ts): the shop windows open onto a room in the carrying pand.
-  const opts = specRoomsOn() && !SPEC_ROOMS_SKIP.has(slug) ? { rooms: true } : {};
+  const opts = specRoomsOn() ? { rooms: specOpenPanes(slug) } : {};
   if (!specFitOn()) return [[slug, compileStorefront(slug, spec, wall, opts)] as const];
   const fit = STOREFRONT_SPEC_FIT[slug], front = compileStorefront(slug, fit ? fitSpec(spec, fit) : spec, wall, opts);
   if (front.storefront) SPEC_STAMP.set(front, [wall.start[0], wall.start[1], wall.end[0], wall.end[1], front.outline[0][0] / wall.lengthM, front.outline[front.outline.length - 1][0] / wall.lengthM, slug]);

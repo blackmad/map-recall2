@@ -3,6 +3,7 @@
  * (blockBuilding/arcadePiers.ts) and windowPattern together with openBays (blind bays in a mixed-width rhythm).
  */
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {validateLargeIntent} from './largeIntent.ts';
@@ -18,7 +19,7 @@ import {decodeTriangles} from '../../../scripts/building-recipes/compile.ts';
 import {meshHashOf} from '../../../scripts/building-recipes/mesh-hash.ts';
 
 const HOUSES = 'scripts/building-recipes/houses', ID = 'stadsloket-zuidoost';
-const raw = (id: string) => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/intent.json`, 'utf8'));
+const raw = (id: string) => kitIntent(id);
 const facts = (id: string): BuildingFacts => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8'));
 const slots = {frame: 'frame', stone: 'stone', glass: 'glass', door: 'door', curtain: 'frame'};
 

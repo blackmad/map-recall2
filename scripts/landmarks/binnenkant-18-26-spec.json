@@ -1,0 +1,41 @@
+{
+ "id": "binnenkant-18-26",
+ "name": "Binnenkant 18-26",
+ "heightMetres": 23.7,
+ "galleryView": {
+  "yawDeg": 222,
+  "pitchDeg": 10
+ },
+ "bagYear": 1905,
+ "surveyedSource": "BAG pand 0363100012182161 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "panden 0363100012182161 Binnenkant 18; 0363100012182162 Binnenkant 19; 0363100012182163 Binnenkant 20; 0363100012182186 Binnenkant 21; 0363100012182164 Binnenkant 22; 0363100012170450 Binnenkant 23; 0363100012170447 Binnenkant 24; 0363100012170451 Binnenkant 25; 0363100012170452 Binnenkant 26 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#79614f",
+  "pink": "#85594a",
+  "ochre": "#836052",
+  "copper": "#6b3f27",
+  "greyBrick": "#6d5b50",
+  "bronze": "#7b5f4e",
+  "red": "#83523f",
+  "green": "#67564a",
+  "gold": "#9c9382",
+  "sandstone": "#bfb198",
+  "stone": "#ebe7dc",
+  "concrete": "#8f8d86",
+  "frame": "#ece9e0",
+  "dark": "#2a2b2a",
+  "blue": "#453632",
+  "slate": "#50535a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353"
+ },
+ "attribution": {
+  "title": "Binnenkant 18-26",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

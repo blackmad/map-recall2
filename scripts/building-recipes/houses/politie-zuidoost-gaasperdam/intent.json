@@ -40,10 +40,11 @@
    "hand": [
     "baysPerStorey",
     "ground",
-    "windowShape"
+    "windowShape",
+    "palette"
    ],
    "palette": {
-    "brick": "#726f6f",
+    "brick": "#c6bfa6",
     "glass": "#55545c"
    },
    "windowShape": {
@@ -53,13 +54,20 @@
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  4,
+  18
+ ],
  "roof": {
   "material": "bitumen",
-  "flatHex": "#817c80"
+  "flatHex": "#817c80",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#6b4a40",
+  "brick": "#c6bfa6",
   "frame": "#7a7f84",
   "door": "#b8312a",
   "stone": "#c9c6c0",
@@ -71,13 +79,15 @@
   "No striped band, blue lamp, POLITIE lettering or garage doors are visible on this front, so police components and signage are not used.",
   "Other walls (north, east, south and the small wings) have no panorama in the cache and are left to otherWalls (blank).",
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] system curtain-wall -> brick-bay-grid (measured punched).",
-  "roof.flatHex #817c80: the PDOK orthophoto's reading of this pand (roof-facts 14/8418/5389: slot slate, rgb 132/123/123, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install."
+  "roof.flatHex #817c80: the PDOK orthophoto's reading of this pand (roof-facts 14/8418/5389: slot slate, rgb 132/123/123, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): pale yellow brick behind the glass front."
  ],
  "layeredKit": true,
  "measured": {
   "date": "2026-10-14",
   "groups": [
    0
-  ]
+  ],
+  "otherWalls": true
  }
 }

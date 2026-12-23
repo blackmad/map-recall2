@@ -225,6 +225,8 @@ export interface Hud {
   }): void;
   /** km → text for the destination readout (rideDistance.ts formatRideDistance, set by the presentation runtime). */
   formatKm?: (km: number) => string;
+  /** Metres or km left, as the destination readout prints it. */
+  _destinationDistance?(distancePx: number): string;
   /** Destination card; the finish arrow draws inside it when `arrowAngle` is set. */
   drawDestination(
     ctx: CanvasRenderingContext2D, name: string, distancePx: number,

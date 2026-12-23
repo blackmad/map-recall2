@@ -1,0 +1,134 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-34-44",
+ "pand": "0363100012179143",
+ "brief": "scripts/landmarks/haarlemmerstraat-34-44-brief.md",
+ "signature": [
+  "b44-gable",
+  "b40-ovals",
+  "b34-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-125",
+   "bearing": 125,
+   "lengthM": 11.6,
+   "centre": [
+    4.8932465,
+    52.37992
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-224",
+   "bearing": 224,
+   "lengthM": 6.2,
+   "centre": [
+    4.89315,
+    52.3799045
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02683",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b44-gable",
+     "kind": "crest",
+     "where": "44: neck gable of 1740 with scrolled wings",
+     "approxSizeM": [
+      4,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001626",
+     "how": "scrollNeckGable, letters"
+    },
+    {
+     "id": "b42-anchors",
+     "kind": "other",
+     "where": "42: nine black wall anchors",
+     "approxSizeM": [
+      4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001626",
+     "how": "slab"
+    },
+    {
+     "id": "b40-ovals",
+     "kind": "relief",
+     "where": "40: two carved oval frames",
+     "approxSizeM": [
+      3,
+      1.1
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002310_pano_0000_001626",
+     "how": "ovals with corner bosses"
+    },
+    {
+     "id": "b40-pui",
+     "kind": "other",
+     "where": "40: cream timber shop front of two floors",
+     "approxSizeM": [
+      4,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001626",
+     "how": "shopFrame"
+    },
+    {
+     "id": "b38-gable",
+     "kind": "crest",
+     "where": "38: neck gable under a white pediment",
+     "approxSizeM": [
+      5,
+      3.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001626",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "b34-gable",
+     "kind": "crest",
+     "where": "34: pointed gable with white toothing",
+     "approxSizeM": [
+      7.6,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002310_pano_0000_001626",
+     "how": "poly, ribbon"
+    },
+    {
+     "id": "b36-ivy",
+     "kind": "other",
+     "where": "36: ivy at both edges",
+     "approxSizeM": [
+      5,
+      11
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002310_pano_0000_001626",
+     "how": "leaf clumps"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

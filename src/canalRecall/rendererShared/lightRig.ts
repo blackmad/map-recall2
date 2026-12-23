@@ -6,6 +6,7 @@
 // Now there is one sky, one sun and one shadow map in an east/north/up world.
 
 import { lightHierarchyFlag, withLightHierarchy } from './lightHierarchy';
+import { LIVELY_LIGHTS, lightLookFrom, skyUp, withLivelyLight } from './livelyLight';
 import { shadowDepthFlag, withShadowDepth } from './shadowDepth';
 import type { Vec3 } from './frameMath.js';
 import { fitShadowCamera, shadowHalfSizeForZoom, type ShadowFit } from './shadowFit.js';
@@ -27,6 +28,8 @@ export type LightRigOptions = {
    * 1 = all of it (sky-only fill), 0 = no shadow. See `SHADOW_FILL`.
    */
   shadowIntensity?: number;
+  /** How far the hemisphere's "up" leans toward the sun's azimuth (livelyLight.ts); 0 = straight up. */
+  skyLean?: number;
 };
 
 /**
@@ -55,6 +58,7 @@ export const DEFAULT_LIGHT_RIG: Required<LightRigOptions> = {
   shadows: true,
   shadowMapSize: 2048,
   shadowIntensity: 1 - SHADOW_FILL,
+  skyLean: 0,
 };
 
 /** The 2026-10-14 rig by its look's name (`?look=legacy`). */
@@ -70,10 +74,11 @@ export const SUNNY_LIGHT_RIG: Required<LightRigOptions> = { ...DEFAULT_LIGHT_RIG
 /** The rig of a scene look. */
 export const lightRigFor = (look: SceneLook): Required<LightRigOptions> => (look === 'sunny' ? SUNNY_LIGHT_RIG : LEGACY_LIGHT_RIG);
 
-/** The rig the page draws with (`?look=`, default sunny; `?lightHier=1`; `?shadowDepth=`, which wins on shadow depth). */
+/** The rig the page draws with (`?look=`, default sunny; `?light=soft|bright`; `?lightHier=1`; `?shadowDepth=`, which wins on shadow depth). */
 export const activeLightRig = (search?: string): Required<LightRigOptions> => {
   const look = lightRigFor(sceneLookFrom(search));
-  const rig = lightHierarchyFlag(search) ? withLightHierarchy(look) : look;
+  const lively = lightLookFrom(search);
+  const rig = lively !== 'today' ? withLivelyLight(look, LIVELY_LIGHTS[lively]) : lightHierarchyFlag(search) ? withLightHierarchy(look) : look;
   const depth = shadowDepthFlag(search);
   return depth === null ? rig : withShadowDepth(rig, depth);
 };
@@ -202,7 +207,7 @@ export function createLightRig(THREE: any, overrides: LightRigOptions = {}, base
   const toSun = sunDirection(options.sunAzimuthDeg, options.sunElevationDeg);
   const sky = new THREE.HemisphereLight(options.skyColour, options.groundColour, options.skyIntensity);
   // HemisphereLight's "up" is its position; the shared world is z-up.
-  sky.position.set(0, 0, 1);
+  sky.position.set(...skyUp(options.skyLean, options.sunAzimuthDeg));
   const sun = new THREE.DirectionalLight(options.sunColour, options.sunIntensity);
   sun.castShadow = options.shadows;
   sun.shadow.mapSize.set(options.shadowMapSize, options.shadowMapSize);

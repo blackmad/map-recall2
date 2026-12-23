@@ -5,14 +5,14 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { CHAIN_SIBLING_M, chainFrontOnceEnabled, chainTemplateRow, legacyChainFate, rowIsChain } from './chainFrontOnce.js';
+import { CHAIN_SIBLING_M, chainFrontOnceEnabled, chainUnitsBeside, chainTemplateRow, legacyChainFate, rowIsChain } from './chainFrontOnce.js';
 import { fitSpec, nameMatches, slugName, specBeside, specFitEnabled, SPEC_TALL_OVER_M, type FrontSpecStamp, type UnitRow } from './storefrontSpecFit.js';
 import { STOREFRONT_SPECS } from './storefrontSpecs.js';
 import { STOREFRONT_WALLS } from './storefrontWalls.generated.js';
 import { STOREFRONT_SPEC_FIT } from './storefrontSpecFit.generated.js';
 import { compileStorefront } from './storefronts.js';
 import { RETAIL_TEMPLATES } from './retailTemplates.js';
-import { RETAIL_CHAINS } from './retailChains.js';
+import { RETAIL_CHAINS, unitChainKey } from './retailChains.js';
 import { decorateShopfront, setShopTemplates, setShopfronts, type ShopTemplateExtract, type ShopfrontExtract } from './shopfronts.js';
 
 const EX = 'public/data/extracts/amsterdam';
@@ -90,7 +90,7 @@ const rowOf = (slug: string) => templates.buildings[STOREFRONT_WALLS[slug].pand]
 
 test('names: a shared significant word, the spec name or its reference slug', () => {
   assert.ok(nameMatches('De Aardige Pers', 'AARDIGE PERS'));
-  assert.ok(!nameMatches('De Aardige Pers', 'SALVO ITALIAN'));
+  assert.ok(!nameMatches('De Aardige Pers', 'SALVO ITALIAN BAKEHOUSE'));
   assert.ok(nameMatches(['Golden Chopsticks', slugName('oriental-city-78751')], 'ORIENTAL CITY'));
   assert.ok(!nameMatches('De Aardige Pers', undefined));
 });
@@ -100,7 +100,7 @@ test('De Aardige Pers gives Salvo Italian its 4.4 m (notes 093d1931, eccff7f9)',
   assert.ok(b);
   const L = STOREFRONT_WALLS['de-aardige-pers-58278'].lengthM;
   assert.ok(Math.abs(b.span[0] * L - 4.47) < 0.05 && Math.abs(b.span[1] * L - L) < 0.05, `span ${b.span.map(v => (v * L).toFixed(2))}`);
-  assert.deepEqual(b.units.map(u => u[5]), ['SALVO ITALIAN']);
+  assert.deepEqual(b.units.map(u => u[5]), ['SALVO ITALIAN BAKEHOUSE']);
   assert.equal(templates.templates[b.row[0]], 'bakery');
   assert.deepEqual(STOREFRONT_SPEC_FIT['de-aardige-pers-58278'].span, [4.47, 11.04]);
   // The ODIN sign read on Salvo's stretch goes with it.
@@ -146,7 +146,7 @@ test('a single shop point outside an uncut span gets the rest of the wall', () =
 });
 
 test('chain units (batch 2, note 1fcd668d): the HEMA beside the AH row on Haarlemmerplein 10 is stamped and drawn on its own', async () => {
-  const { chainUnitsEnabled, chainUnitsBeside } = await import('./chainFrontOnce.js');
+  const { chainUnitsEnabled } = await import('./chainFrontOnce.js');
   const { CHAIN_TEMPLATES } = await import('./retailTemplates.js');
   assert.equal(chainUnitsEnabled(null, null), true);
   assert.equal(chainUnitsEnabled('?chainUnits=0', null), false);
@@ -195,4 +195,18 @@ test('corner meet (batch 2, notes 82f80a53 STACH, df2059f4 Tea Stories): flag an
   assert.equal(cornerEnd(0, 0, 1, 0, 15, 14.8, 1.5), 'end');
   // Tea Stories' chamfer (pand 0363100012176654, 1.5 m between its 3.6 m and 4.8 m faces) carries a front piece.
   assert.ok(1.5 >= CHAMFER_FRONT_MIN_M);
+});
+
+test("a unit's chain: its '@<key>', or the chain of its own template with exactly its name", () => {
+  assert.equal(unitChainKey(RETAIL_CHAINS.mediamarkt.template, '@mediamarkt'), 'mediamarkt');
+  assert.equal(unitChainKey(RETAIL_CHAINS.lidl.template, 'Lidl'), 'lidl');
+  assert.equal(unitChainKey('cafe', 'LIDL'), null, 'a namesake of another trade is not the chain');
+  assert.equal(unitChainKey('supermarket', 'LIDL BAR'), null);
+  assert.equal(unitChainKey('supermarket', '@nochain'), null);
+  assert.equal(unitChainKey('supermarket', undefined), null);
+});
+
+test('the pand\'s own chain unit is told from another chain under the same template', () => {
+  const units = [{ template: 'electronics', word: 'B', chain: { word: 'B' } }, { template: 'electronics', word: 'A', chain: { word: 'A' } }];
+  assert.equal(chainUnitsBeside(units, { template: 'electronics', chain: { word: 'A' } }, [], true).own, units[1]);
 });

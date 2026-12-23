@@ -1,0 +1,41 @@
+{
+ "id": "prins-hendrikkade-120-129",
+ "name": "Prins Hendrikkade 120-129",
+ "heightMetres": 20.2,
+ "galleryView": {
+  "yawDeg": 47,
+  "pitchDeg": 10
+ },
+ "bagYear": 1704,
+ "surveyedSource": "BAG pand 0363100012182190 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 10 panden",
+ "identity": {
+  "addresses": "panden 0363100012182190 Prins Hendrikkade 120; 0363100012170453 Prins Hendrikkade 121; 0363100012170457 Prins Hendrikkade 122; 0363100012170456 Prins Hendrikkade 123; 0363100012170521 Prins Hendrikkade 124; 0363100012170520 Prins Hendrikkade 125; 0363100012170514 Prins Hendrikkade 126; 0363100012170516 Prins Hendrikkade 127; 0363100012170515 Prins Hendrikkade 128; 0363100012170517 Prins Hendrikkade 129 (BAG)",
+  "monuments": "see monument-facts.json; 120 and 126 are not monuments"
+ },
+ "materialOverrides": {
+  "blue": "#3a3d43",
+  "pink": "#6d4439",
+  "ochre": "#85776d",
+  "greyBrick": "#82716a",
+  "copper": "#4d3f3a",
+  "bronze": "#55443b",
+  "green": "#a4a79f",
+  "sandstone": "#50555c",
+  "brick": "#71625a",
+  "gold": "#aa9b82",
+  "stone": "#ebe7dc",
+  "concrete": "#a9a8a1",
+  "frame": "#ece9e0",
+  "dark": "#2a2b2a",
+  "slate": "#565b5c",
+  "red": "#8f3f4c",
+  "glass": "#54666f",
+  "iron": "#2c2f30",
+  "white": "#ebe7dc"
+ },
+ "attribution": {
+  "title": "Prins Hendrikkade 120-129",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

@@ -41,6 +41,9 @@ function members(): Record<string | symbol, unknown> {
     // No frame host: game.js runs its own requestAnimationFrame loop only when `setLoop` is not a function. As a no-op
     // method the game handed its frame body to nothing and the ride never ticked (found by the nightly keyboard rides).
     setLoop: undefined,
+    // Nothing is drawn at a height, so every way is on the rider's level. As a no-op it said none was: the road network
+    // kept only the way he stood on, and the bike could not ride off it (nightly keyboard rides, 20-22 Dec 2026).
+    wayOnRiderLevel: () => true,
     // Promise-likes and iteration must not see a callable `then` / iterator.
     then: undefined,
     [Symbol.iterator]: undefined,

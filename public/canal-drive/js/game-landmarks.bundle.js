@@ -1,5 +1,18 @@
 "use strict";
 (() => {
+  // src/canalRecall/game/rideHud.ts
+  function rideHudOn() {
+    if (cachedOn === null) {
+      try {
+        cachedOn = new URLSearchParams(globalThis.location?.search ?? "").get("rideHud") !== "canvas";
+      } catch {
+        cachedOn = true;
+      }
+    }
+    return cachedOn;
+  }
+  var cachedOn = null;
+
   // src/canalRecall/featureFlags.ts
   var FREE_RIDE_LANDMARK_QUIZ_DEFAULT = false;
   function queryFlag(search2, name, fallback) {
@@ -267,6 +280,9 @@
     "setup.view.headingHint": "Flat map, turns with you",
     "setup.view.chase": "Chase",
     "setup.view.chaseHint": "Low 3D, behind the vehicle",
+    "setup.view.closeHint": "Low 3D, close behind you",
+    "setup.view.saddle": "First person",
+    "setup.view.saddleHint": "3D, from the saddle",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Low 3D, over the bumper",
     "setup.route": "Route",
@@ -474,6 +490,9 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} streak \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7streak",
+    "hud.rideTo": "Ride to",
+    "hud.rideToDue": "Ride to a street you have met",
+    "hud.rideToDueLine": "You will be asked its name when you get there.",
     "hud.toDestination": "to {name}",
     "hud.lap": "LAP {current} / {total}",
     "hud.complete": "{percent}% COMPLETE",
@@ -623,7 +642,7 @@
     "help.nameTitle": "Name it",
     "help.nameBody": "Turn onto a new canal or street and the ride stops to ask its name. Pick it, type it, or choose No idea \u2014 either way the answer is shown, and the right one lights up on the map. Nothing on screen names it before you answer.",
     "help.rememberTitle": "Remember it",
-    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due. \u201C% new\u201D on the destination card is how much of the route you have not ridden before.",
+    "help.rememberBody": "Names you get right come back later, just before you would forget them (spaced review). Knowledge on the setup screen shows what is due.",
     // --- Mission briefing -----------------------------------------------------
     "mission.destination": "your destination",
     "mission.city": "the city",
@@ -647,6 +666,23 @@
     "mission.reviewMany": "Review ride: {count} overdue names on the way",
     "mission.reviewFirstMinute": "A review waits in the first minute",
     "mission.warmUp": "Warm up with one overdue name",
+    // --- Teach first (gameplay pass 3, 2026-12-22): where to, and what the way holds ---
+    "mission.teach.first": "Every street shows you its sign",
+    "mission.teach.new": "Every street on the way is new to you",
+    "mission.teach.metOne": "You have met one street on the way",
+    "mission.teach.metMany": "You have met {count} streets on the way",
+    "hud.met.one": "{count} street met",
+    "hud.met.other": "{count} streets met",
+    "hud.namedAndMet": "{named} named  \xB7  {count} new",
+    "ride.call.next": "Which way to {name}?",
+    "ride.call.plaque": "Next: {name}",
+    "ride.call.tally": "Your next turn",
+    "ride.call.right": "Yes, {name}",
+    "ride.call.wrong": "This is {street}. {name} is the lit sign.",
+    "ride.call.passed": "You rode past it. {name} is the lit sign.",
+    "ride.teach.bridge": "This bridge is {name}",
+    "ride.teach.waterCrossed": "You are crossing {name}",
+    "ride.teach.waterUnder": "You are on {name}",
     "mission.arrive": "Arrive knowing more of {city}",
     // --- Map Quest quiz ------------------------------------------------------
     // Answer feedback (R2-2, #303): answerPath.ts composes these.
@@ -878,10 +914,6 @@
     "postcard.saveError": "Could not save, try again",
     "postcard.save": "Save postcard",
     "feedback.reportProblem": "Report a problem",
-    "ride.hint.keys": "Arrow Keys / WASD - Drive    SPACE - Drift    TAB - Map    -/+ Zoom",
-    "ride.hint.touch": "Left side: Steer    Right side: Gas/Brake    Double-tap: Drift",
-    "ride.introStreets": "Navigate the real street network and name each street after you turn",
-    "ride.introCanals": "Navigate the real canal network and name each waterway after you turn",
     "ride.introTransit": "Ride real tram corridors and name the lines and stops",
     "ride.nextRoute": "Next route",
     "ride.nextStop": "Next stop",
@@ -969,19 +1001,6 @@
     "poi.chip.market": "Market",
     "poi.chip.place": "Place",
     "poi.seriesPart": "Part {n} of {m} of {series}.",
-    "ride.rules.title": "HOW TO PLAY",
-    "ride.rules.bike1": "1. Use WASD or the arrow keys to steer the bike",
-    "ride.rules.bike2": "2. Stay on mapped streets; the road guard keeps you on the network",
-    "ride.rules.bike3": "3. After entering a differently named street, name it",
-    "ride.rules.boat1": "1. Use WASD or the arrow keys to steer the boat",
-    "ride.rules.boat2": "2. The boat slows dramatically when it leaves mapped water",
-    "ride.rules.boat3": "3. After entering a differently named waterway, name it",
-    "ride.rules.transit1": "1. Follow the mapped corridor toward the destination",
-    "ride.rules.transit2": "2. Stops and line names are the questions here",
-    "ride.rules.transit3": "3. After entering a differently named line, name it",
-    "ride.rules.labels": "4. Map labels are hidden: navigate from the shape of the city",
-    "ride.rules.map": "5. TAB toggles the overview map; -/+ changes zoom",
-    "ride.rules.prototype": "6. This is an early prototype \u2014 feedback is the point",
     "finish.destination": "your destination",
     "finish.newNames.one": "{count} new name",
     "finish.newNames.other": "{count} new names",
@@ -1040,6 +1059,7 @@
     "kind.suburb": "DISTRICT",
     // --- Arrival card in the overlay (design rethink 2026-12-17) ------------------
     "arrival.signsEarned": "SIGNS YOU EARNED",
+    "arrival.streetsMet": "STREETS YOU MET",
     "arrival.noSigns": "Name a street on the way and its sign goes up here.",
     "arrival.inkedRoute": "Your route, inked on the map",
     "arrival.stamp": "Passport stamp: {name}",
@@ -1067,54 +1087,50 @@
     "signWall.more": "+{count} more",
     "signWall.all": "Show all {count} neighbourhoods",
     "signWall.fewer": "Show fewer",
-    "delivery.ticket.header": "OLIEBOLLEN ROUND",
-    "delivery.ticket.kicker": "THE TICKET",
-    "delivery.ticket.story": "Four orders from the stand on {stand}. Pick the one to ride first. There is no clock: the bag only cools if you wander.",
-    "delivery.address.corner": "{street}, corner {cross}",
-    "delivery.address.buurt": "{street}, in {buurt}",
-    "delivery.next": "Next: {address}",
-    "delivery.end": "End round",
-    "delivery.again": "Another round",
-    "delivery.delivered.hot": "DELIVERED HOT",
-    "delivery.delivered.warm": "DELIVERED WARM",
-    "delivery.delivered.cold": "DELIVERED COLD",
-    "delivery.warmth.hot": "HOT",
-    "delivery.warmth.warm": "WARM",
-    "delivery.warmth.cold": "COLD",
-    "delivery.numbers.of": "{done} of {total} delivered",
-    "delivery.numbers.detour": "{ratio}\xD7 the shortest way",
-    "delivery.numbers.hot": "{count} hot",
-    "delivery.round.header": "ROUND DONE",
-    "delivery.round.place": "{hot} of {total} delivered hot",
-    "delivery.round.kicker": "THE ROUND",
-    "delivery.round.story": "From {stand}: {streets}.",
-    "delivery.story.kicker": "HOW YOU FOUND IT",
-    "delivery.story.clean": "Straight there from memory.",
-    "delivery.story.helped": "Help used: {steps}.",
-    "delivery.story.apprentice": "A street new to you: the needle showed the way, and now you have ridden it.",
-    "delivery.help.buurt": "Which buurt?",
+    "delivery.loading": "Filling the first bag\u2026",
+    "delivery.bagOf": "Bag {number} of {total}",
+    "delivery.corner": "corner {cross}",
+    "delivery.end": "Stop for today",
+    "delivery.again": "Four more bags",
+    "delivery.way.start.straight": "straight on along {name}",
+    "delivery.way.start.left": "left along {name}",
+    "delivery.way.start.right": "right along {name}",
+    "delivery.way.start.back": "turn round and go along {name}",
+    "delivery.way.turnRound": "turn round",
+    "delivery.way.off": "It is off {name}.",
+    "delivery.way.past": "It is where {name} ends.",
+    "delivery.way.corner": "It is at the corner on your ticket.",
+    "delivery.way.here.ahead": "It is straight ahead, in this same street.",
+    "delivery.way.here.back": "It is behind you, in this same street.",
     "delivery.help.ask": "Ask the way",
-    "delivery.help.show": "Show me",
-    "delivery.help.free": "free",
-    "delivery.help.step": "bag cools a step",
-    "delivery.help.cold": "arrives cold",
-    "delivery.help.inBuurt": "It is in {buurt}.",
-    "delivery.help.passerBy": "A passer-by: \u201C{words}\u201D",
-    "delivery.help.title": "HELP",
-    "delivery.deliverTo": "Deliver to",
-    "delivery.trend.warmer": "Getting warmer",
-    "delivery.trend.colder": "Getting colder",
-    "delivery.trend.steady": "No closer",
-    "delivery.help.spent": "No help left: the route is on the map.",
+    "delivery.help.area": "Show me roughly where",
+    "delivery.help.needle": "Point me there",
+    "delivery.said.area": "Somewhere in the lit part of the map.",
+    "delivery.said.needle": "Follow the needle.",
     "delivery.dir.left": "left onto {name}",
     "delivery.dir.right": "right onto {name}",
     "delivery.dir.straight": "straight on into {name}",
     "delivery.dir.then": ", then ",
+    "delivery.dir.left.unnamed": "left",
+    "delivery.dir.right.unnamed": "right",
+    "delivery.dir.straight.unnamed": "straight on",
     "delivery.dir.arrive": "you are there",
-    "delivery.noSigns": "Deliver a street you have met, without Show me, and its sign goes up here.",
+    "delivery.tip.hot": "Delivered, still hot",
+    "delivery.tip.warm": "Delivered, still warm",
+    "delivery.tip.cold": "Delivered",
+    "delivery.door.1": "\u201CYou found us! Here, keep the change.\u201D",
+    "delivery.door.2": "\u201COliebollen! The kids have been at the window all morning.\u201D",
+    "delivery.door.3": "\u201CI could smell them coming round the corner. Take one yourself.\u201D",
+    "delivery.door.4": "\u201CJust in time for coffee. Thank you!\u201D",
+    "delivery.door.sign": "On your sign wall",
+    "delivery.shift.header": "BASKET EMPTY",
+    "delivery.shift.place": "Every bag delivered",
+    "delivery.shift.kicker": "YOUR SHIFT",
+    "delivery.shift.story": "From the stand on {stand} to {streets}.",
+    "delivery.shift.numbers": "{doors} doors  \xB7  {km} km",
+    "delivery.noSigns": "Find a street without the needle and its sign goes up here.",
     "ride.secondChance": "You will meet it again before {place}.",
-    "ride.secondChance.end": "the end of the ride",
-    "delivery.bag": "BAG"
+    "ride.secondChance.end": "the end of the ride"
   };
 
   // src/i18n/messages/nl.ts
@@ -1144,6 +1160,9 @@
     "setup.view.headingHint": "Platte kaart, draait met je mee",
     "setup.view.chase": "Volgcam",
     "setup.view.chaseHint": "Laag 3D, achter het voertuig",
+    "setup.view.closeHint": "Laag 3D, vlak achter je",
+    "setup.view.saddle": "Eerste persoon",
+    "setup.view.saddleHint": "3D, vanuit het zadel",
     "setup.view.cockpit": "Cockpit",
     "setup.view.cockpitHint": "Laag 3D, over de motorkap",
     "setup.route": "Route",
@@ -1351,6 +1370,9 @@
     "hud.zoom": "Zoom {percent}%",
     "hud.streak": "{streak} op rij \xB7 {mult}\xD7",
     "hud.streakCompact": "{streak}\xD7op rij",
+    "hud.rideTo": "Rijd naar",
+    "hud.rideToDue": "Rijd naar een straat die je al kent",
+    "hud.rideToDueLine": "Je krijgt de naam als vraag zodra je er bent.",
     "hud.toDestination": "naar {name}",
     "hud.lap": "RONDE {current} / {total}",
     "hud.complete": "{percent}% VOLTOOID",
@@ -1500,7 +1522,7 @@
     "help.nameTitle": "Benoem het",
     "help.nameBody": "Sla je een nieuwe gracht of straat in, dan stopt de rit om de naam te vragen. Kies hem, typ hem, of kies Geen idee \u2014 hoe dan ook zie je het antwoord, en de juiste naam licht op de kaart op. Niets op het scherm verklapt de naam voor je antwoordt.",
     "help.rememberTitle": "Onthoud het",
-    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is. \u201C% nieuw\u201D op de bestemmingskaart is hoeveel van de route je nog niet eerder reed.",
+    "help.rememberBody": "Namen die je goed hebt, komen later terug, net voordat je ze zou vergeten (gespreide herhaling). Kennis op het startscherm laat zien wat er te doen is.",
     // --- Opdrachtregel --------------------------------------------------------
     "mission.destination": "je bestemming",
     "mission.city": "de stad",
@@ -1524,6 +1546,23 @@
     "mission.reviewMany": "Herhaalrit: {count} namen te laat onderweg",
     "mission.reviewFirstMinute": "In de eerste minuut wacht een herhaling",
     "mission.warmUp": "Warm op met \xE9\xE9n naam die te laat is",
+    // --- Teach first (gameplay pass 3, 2026-12-22) ---
+    "mission.teach.first": "Elke straat laat je zijn bordje zien",
+    "mission.teach.new": "Elke straat onderweg is nieuw voor je",
+    "mission.teach.metOne": "E\xE9n straat onderweg ken je al",
+    "mission.teach.metMany": "{count} straten onderweg ken je al",
+    "hud.met.one": "{count} straat ontmoet",
+    "hud.met.other": "{count} straten ontmoet",
+    "hud.namedAndMet": "{named} benoemd  \xB7  {count} nieuw",
+    "ride.call.next": "Welke kant op naar {name}?",
+    "ride.call.plaque": "Straks: {name}",
+    "ride.call.tally": "Je volgende afslag",
+    "ride.call.right": "Ja, {name}",
+    "ride.call.wrong": "Dit is {street}. {name} is het verlichte bordje.",
+    "ride.call.passed": "Je reed erlangs. {name} is het verlichte bordje.",
+    "ride.teach.bridge": "Deze brug heet {name}",
+    "ride.teach.waterCrossed": "Je steekt {name} over",
+    "ride.teach.waterUnder": "Je vaart op {name}",
     "mission.arrive": "Kom aan met meer kennis van {city}",
     // --- Map Quest-quiz ------------------------------------------------------
     // Antwoordfeedback (R2-2, #303).
@@ -1755,10 +1794,6 @@
     "postcard.saveError": "Opslaan mislukte, probeer opnieuw",
     "postcard.save": "Postkaart opslaan",
     "feedback.reportProblem": "Meld een probleem",
-    "ride.hint.keys": "Pijltjes / WASD - Rijden    SPATIE - Driften    TAB - Kaart    -/+ Zoom",
-    "ride.hint.touch": "Links: Sturen    Rechts: Gas/Rem    Dubbeltik: Driften",
-    "ride.introStreets": "Rijd door het echte stratennetwerk en benoem elke straat na de bocht",
-    "ride.introCanals": "Rijd door het echte grachtennetwerk en benoem elke waterweg na de bocht",
     "ride.introTransit": "Rijd echte tramcorridors en benoem de lijnen en haltes",
     "ride.nextRoute": "Volgende route",
     "ride.nextStop": "Volgende stop",
@@ -1846,19 +1881,6 @@
     "poi.chip.market": "Markt",
     "poi.chip.place": "Plek",
     "poi.seriesPart": "Deel {n} van {m} van {series}.",
-    "ride.rules.title": "HOE SPEEL JE",
-    "ride.rules.bike1": "1. Stuur de fiets met WASD of de pijltjestoetsen",
-    "ride.rules.bike2": "2. Blijf op gemapte straten; de wegbeveiliging houdt je op het netwerk",
-    "ride.rules.bike3": "3. Sla je een anders genoemde straat in, benoem die dan",
-    "ride.rules.boat1": "1. Stuur de boot met WASD of de pijltjestoetsen",
-    "ride.rules.boat2": "2. De boot vertraagt sterk zodra hij gemapt water verlaat",
-    "ride.rules.boat3": "3. Vaar je een anders genoemde waterweg in, benoem die dan",
-    "ride.rules.transit1": "1. Volg de gemapte corridor richting de bestemming",
-    "ride.rules.transit2": "2. Haltes en lijnnamen zijn hier de vragen",
-    "ride.rules.transit3": "3. Stap je over op een anders genoemde lijn, benoem die dan",
-    "ride.rules.labels": "4. Kaartlabels zijn verborgen: navigeer op de vorm van de stad",
-    "ride.rules.map": "5. TAB wisselt de overzichtskaart; -/+ verandert de zoom",
-    "ride.rules.prototype": "6. Dit is een vroeg prototype \u2014 feedback is het doel",
     "finish.destination": "je bestemming",
     "finish.newNames.one": "{count} nieuwe naam",
     "finish.newNames.other": "{count} nieuwe namen",
@@ -1915,6 +1937,7 @@
     "kind.suburb": "STADSDEEL",
     // --- Aankomstkaart in de overlay (2026-12-17) -----------------------------------
     "arrival.signsEarned": "VERDIENDE BORDJES",
+    "arrival.streetsMet": "NIEUWE STRATEN",
     "arrival.noSigns": "Noem onderweg een straat en het bordje komt hier te hangen.",
     "arrival.inkedRoute": "Je route, ingekleurd op de kaart",
     "arrival.stamp": "Paspoortstempel: {name}",
@@ -1942,54 +1965,50 @@
     "signWall.more": "+{count} meer",
     "signWall.all": "Alle {count} buurten tonen",
     "signWall.fewer": "Minder tonen",
-    "delivery.ticket.header": "OLIEBOLLENRONDE",
-    "delivery.ticket.kicker": "DE BON",
-    "delivery.ticket.story": "Vier bestellingen vanaf de kraam op de {stand}. Kies welke je eerst brengt. Er loopt geen klok: de zak koelt alleen af als je omrijdt.",
-    "delivery.address.corner": "{street}, hoek {cross}",
-    "delivery.address.buurt": "{street}, in {buurt}",
-    "delivery.next": "Volgende: {address}",
-    "delivery.end": "Ronde stoppen",
-    "delivery.again": "Nog een ronde",
-    "delivery.delivered.hot": "HEET BEZORGD",
-    "delivery.delivered.warm": "LAUW BEZORGD",
-    "delivery.delivered.cold": "KOUD BEZORGD",
-    "delivery.warmth.hot": "HEET",
-    "delivery.warmth.warm": "LAUW",
-    "delivery.warmth.cold": "KOUD",
-    "delivery.numbers.of": "{done} van {total} bezorgd",
-    "delivery.numbers.detour": "{ratio}\xD7 de kortste weg",
-    "delivery.numbers.hot": "{count} heet",
-    "delivery.round.header": "RONDE KLAAR",
-    "delivery.round.place": "{hot} van {total} heet bezorgd",
-    "delivery.round.kicker": "DE RONDE",
-    "delivery.round.story": "Vanaf de {stand}: {streets}.",
-    "delivery.story.kicker": "HOE JE HET VOND",
-    "delivery.story.clean": "Uit je hoofd, recht erheen.",
-    "delivery.story.helped": "Hulp gebruikt: {steps}.",
-    "delivery.story.apprentice": "Een straat die nieuw voor je was: de naald wees de weg, en nu ben je er geweest.",
-    "delivery.help.buurt": "Welke buurt?",
+    "delivery.loading": "De eerste zak wordt gevuld\u2026",
+    "delivery.bagOf": "Zak {number} van {total}",
+    "delivery.corner": "hoek {cross}",
+    "delivery.end": "Stoppen voor vandaag",
+    "delivery.again": "Nog vier zakken",
+    "delivery.way.start.straight": "rechtdoor over {name}",
+    "delivery.way.start.left": "linksaf over {name}",
+    "delivery.way.start.right": "rechtsaf over {name}",
+    "delivery.way.start.back": "keer om en ga over {name}",
+    "delivery.way.turnRound": "keer om",
+    "delivery.way.off": "Het is een zijstraat van {name}.",
+    "delivery.way.past": "Het is waar {name} ophoudt.",
+    "delivery.way.corner": "Het is op de hoek die op je bon staat.",
+    "delivery.way.here.ahead": "Het is rechtdoor, in deze zelfde straat.",
+    "delivery.way.here.back": "Het is achter je, in deze zelfde straat.",
     "delivery.help.ask": "Vraag de weg",
-    "delivery.help.show": "Laat zien",
-    "delivery.help.free": "gratis",
-    "delivery.help.step": "zak koelt af",
-    "delivery.help.cold": "komt koud aan",
-    "delivery.help.inBuurt": "Het is in {buurt}.",
-    "delivery.help.passerBy": "Een voorbijganger: \u201E{words}\u201D",
-    "delivery.help.title": "HULP",
-    "delivery.deliverTo": "Bezorgen bij",
-    "delivery.trend.warmer": "Warmer",
-    "delivery.trend.colder": "Kouder",
-    "delivery.trend.steady": "Niet dichterbij",
-    "delivery.help.spent": "Geen hulp meer: de route staat op de kaart.",
+    "delivery.help.area": "Laat zien waar ongeveer",
+    "delivery.help.needle": "Wijs me de weg",
+    "delivery.said.area": "Ergens in het verlichte stuk van de kaart.",
+    "delivery.said.needle": "Volg de naald.",
     "delivery.dir.left": "linksaf de {name} in",
     "delivery.dir.right": "rechtsaf de {name} in",
     "delivery.dir.straight": "rechtdoor de {name} in",
     "delivery.dir.then": ", dan ",
+    "delivery.dir.left.unnamed": "linksaf",
+    "delivery.dir.right.unnamed": "rechtsaf",
+    "delivery.dir.straight.unnamed": "rechtdoor",
     "delivery.dir.arrive": "je bent er",
-    "delivery.noSigns": "Bezorg in een straat die je kent, zonder Laat zien, en het bordje komt hier.",
+    "delivery.tip.hot": "Bezorgd, nog heet",
+    "delivery.tip.warm": "Bezorgd, nog warm",
+    "delivery.tip.cold": "Bezorgd",
+    "delivery.door.1": "\u201CJe hebt ons gevonden! Hou het wisselgeld maar.\u201D",
+    "delivery.door.2": "\u201COliebollen! De kinderen staan al de hele ochtend voor het raam.\u201D",
+    "delivery.door.3": "\u201CIk rook ze de hoek al om komen. Neem er zelf ook een.\u201D",
+    "delivery.door.4": "\u201CPrecies op tijd voor de koffie. Dank je wel!\u201D",
+    "delivery.door.sign": "Aan je bordenmuur",
+    "delivery.shift.header": "MAND LEEG",
+    "delivery.shift.place": "Alle zakken bezorgd",
+    "delivery.shift.kicker": "JE RONDE",
+    "delivery.shift.story": "Van de kraam op de {stand} naar {streets}.",
+    "delivery.shift.numbers": "{doors} deuren  \xB7  {km} kilometer",
+    "delivery.noSigns": "Vind een straat zonder de naald en het bordje komt hier.",
     "ride.secondChance": "Je komt hem weer tegen voor {place}.",
-    "ride.secondChance.end": "het einde van de rit",
-    "delivery.bag": "ZAK"
+    "ride.secondChance.end": "het einde van de rit"
   };
 
   // src/i18n/language.ts
@@ -8167,6 +8186,11 @@ ${register}` : detail,
   var A_LIST_GROUP = /* @__PURE__ */ new Map();
   for (const entry of A_LIST) for (const name of [entry.name, ...entry.aliases ?? []]) A_LIST_GROUP.set(normaliseAnswer(name), entry.name);
 
+  // src/canalRecall/game/teachFirst.ts
+  function landmarkMet(landmark, known) {
+    return !!known.reviews[landmark.id] || !!known.sightings[landmark.id] || known.seenNames.includes(landmark.name);
+  }
+
   // src/canalRecall/game/routeSelection.ts
   function nearestRouteIndex(route, player) {
     if (route.length === 1) return { index: 0, distance: Math.hypot(route[0].x - player.x, route[0].y - player.y) };
@@ -8550,6 +8574,47 @@ ${register}` : detail,
     return holdIsCurrent && !questionFreezesRide(questionOpen, silent);
   }
 
+  // src/canalRecall/game/progressStore.ts
+  var EXPLORATION_STORAGE_KEY = "canalRecall.exploration.v1";
+  function readJson(store, key, fallback) {
+    try {
+      const raw = store.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }
+  function emptyExploration() {
+    return {
+      learnedWaterways: [],
+      learnedStreets: [],
+      learnedTransitLines: [],
+      learnedTransitStops: [],
+      visitedNeighborhoods: [],
+      seenLandmarks: [],
+      totalRoutes: 0,
+      totalCorrect: 0,
+      totalAttempts: 0
+    };
+  }
+  function readExploration(store) {
+    const stored = readJson(store, EXPLORATION_STORAGE_KEY, {});
+    const base = emptyExploration();
+    return {
+      learnedWaterways: stored.learnedWaterways ?? base.learnedWaterways,
+      learnedStreets: stored.learnedStreets ?? base.learnedStreets,
+      learnedTransitLines: stored.learnedTransitLines ?? base.learnedTransitLines,
+      learnedTransitStops: stored.learnedTransitStops ?? base.learnedTransitStops,
+      visitedNeighborhoods: stored.visitedNeighborhoods ?? base.visitedNeighborhoods,
+      seenLandmarks: stored.seenLandmarks ?? base.seenLandmarks,
+      totalRoutes: stored.totalRoutes ?? base.totalRoutes,
+      totalCorrect: stored.totalCorrect ?? base.totalCorrect,
+      totalAttempts: stored.totalAttempts ?? base.totalAttempts
+    };
+  }
+
   // src/canalRecall/game/landmarkQuestionRuntime.ts
   var AHEAD_HALF_ANGLE = 15 * Math.PI / 180;
   var LANDMARK_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6"/><path d="M5 10v9M19 10v9M9.5 19v-5h5v5M3 20h18"/></svg>';
@@ -8577,6 +8642,8 @@ ${register}` : detail,
   var GameLandmarkQuestionRuntime = class {
     /** Whether this ride asks landmark questions (flag, Free Ride opt-in). */
     _landmarkQuestionsOn() {
+      if (this._teachRide?.firstRide) return false;
+      if (this._junctionLineEnd?.()) return false;
       const prefs = (this._overlay ?? window.CanalRecallOverlay?.getOverlay?.())?.store.getState().prefs;
       return landmarkQuestionsEnabled(search(), { freeRide: !!this.freeRide, freeRideQuiz: !!prefs?.landmarkQuiz });
     }
@@ -8670,6 +8737,16 @@ ${register}` : detail,
       bumpSessionCounter(window, "landmarksAsked");
       return true;
     }
+    /** Landmark names shown on earlier rides, read once per ride (this ride's own are saved on arrival). */
+    _landmarkNamesSeenBefore() {
+      const ride = this._teachRide;
+      if (!ride) return [];
+      if (this._landmarkSeenMemo?.ride !== ride) {
+        const store = storage2();
+        this._landmarkSeenMemo = { ride, names: store ? readExploration(store).seenLandmarks : [] };
+      }
+      return this._landmarkSeenMemo.names;
+    }
     /** Drop the approached candidate; its labels fade back in (#281). */
     _releaseLandmarkApproach() {
       if (!this._landmarkApproach && !this.landmarkApproachWithheld?.length) return;
@@ -8695,12 +8772,14 @@ ${register}` : detail,
       if (destination) skip.add(destination);
       const ledger = sharedLedger(window);
       const now = performance.now();
+      const met = this._teachRide ? { reviews, sightings: this._landmarkSightings(), seenNames: this._landmarkNamesSeenBefore() } : null;
       const session = window;
       const skipped = this._landmarkSkipsSeen ||= /* @__PURE__ */ new Set();
       const candidates = this.landmarks.filter((landmark) => {
         if (skip.has(landmark.id) || this._seenLandmarks.has(landmark.id) || reviewKind(reviews[landmark.id], wallNow) === "known") return false;
         if (Math.abs(landmark.x - player.x) > bandPx || Math.abs(landmark.y - player.y) > bandPx) return false;
         if (!isWorthACard(landmark) || !isBuildingLandmark(landmark) || !this._landmarkIsModelled(landmark.id)) return false;
+        if (met && !landmarkMet(landmark, met)) return false;
         if (landmark.name === this.routeTo?.name) return false;
         if (!inViewCone(player, landmark, bandPx) && !besideLandmark(player, landmark, PIXELS_PER_METER)) return false;
         const shown = landmarkDisplayName2(landmark.name, language());
@@ -9443,7 +9522,7 @@ ${register}` : detail,
   }
 
   // src/canalRecall/game/landmarkRuntime.ts
-  async function readJson(response, fallback) {
+  async function readJson2(response, fallback) {
     if (!response.ok) return fallback;
     try {
       return await response.json();
@@ -9773,11 +9852,11 @@ ${register}` : detail,
         ] = await Promise.all([
           landmarkResponse.json(),
           boundaryResponse.json(),
-          readJson(neighborhoodEnrichedResponse, []),
-          readJson(bridgeResponse, []),
-          readJson(crossingResponse, { bridges: {} }),
-          readJson(streetResponse, []),
-          readJson(waterResponse, [])
+          readJson2(neighborhoodEnrichedResponse, []),
+          readJson2(bridgeResponse, []),
+          readJson2(crossingResponse, { bridges: {} }),
+          readJson2(streetResponse, []),
+          readJson2(waterResponse, [])
         ]);
         const features = withDisplayNames(mergeManualPoiFeatures(rawFeatures, this.cityId || "amsterdam"));
         const streetKnowledge = [];
@@ -9788,7 +9867,7 @@ ${register}` : detail,
         const normalise = (name) => this._normaliseCanalName(name);
         const knowledge = buildRouteKnowledgeIndex(streetKnowledge, streetFeatures, waterFeatures, normalise, [], {}, bridgeFeatures);
         this.streetKnowledge = knowledge;
-        const deferredJson = (name) => fetch(url(name)).then((response) => readJson(response, null)).catch(() => null);
+        const deferredJson = (name) => fetch(url(name)).then((response) => readJson2(response, null)).catch(() => null);
         void Promise.all([
           deferredJson("street-name-origins.json"),
           deferredJson("bridge-register.json"),
@@ -9918,6 +9997,7 @@ ${register}` : detail,
       const hood = this.neighborhoods.find((area) => area.name === this.currentNeighborhood) || detectedHood;
       if (this.currentNeighborhood) this._visitedNeighborhoods.add(this.currentNeighborhood);
       if (this.currentNeighborhood && this.currentNeighborhood !== this._previousNeighborhood) {
+        const startedHere = rideHudOn() && !this.freeRide && !this._previousNeighborhood;
         this._previousNeighborhood = this.currentNeighborhood;
         this._neighborhoodEnteredAt = this.raceTime;
         const cityId = this.cityId || "amsterdam";
@@ -9931,7 +10011,7 @@ ${register}` : detail,
           this.currentNeighborhood
         );
         const checklistEntry = !!this.freeRide && !!this._freeRideChecklistCaption?.(this.currentNeighborhood);
-        this._postcardPending = checklistEntry || postcardOnEntry({
+        this._postcardPending = checklistEntry || !startedHere && postcardOnEntry({
           now: this.raceTime,
           priorEntries,
           lastTriviaAt: this._lastTriviaAt ?? null,
@@ -9945,6 +10025,7 @@ ${register}` : detail,
       })) {
         this._postcardPending = this.currentNeighborhood;
       }
+      if (this._delivery && rideHudOn()) this._postcardPending = null;
       if (this._neighborhoodNotice && (this._neighborhoodNoticeTimer <= 0 || this._landmarkNotice)) {
         this._neighborhoodNoticeTimer = 0;
         this._neighborhoodNotice = null;

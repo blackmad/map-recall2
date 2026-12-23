@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
+// The faceted crowns: `?treeStyle=0`. The leafy models have treeModels.test.ts and treeLayerHitch.test.ts.
+globalThis.__canalRecallTreeStyle='0';
 globalThis.window={CanalRecallThree:{THREE}};
 globalThis.location={href:'http://localhost/canal-drive/'};
 const {InventoryTrees}=await import('../public/canal-drive/js/inventory-trees-source.js');

@@ -20,17 +20,6 @@
    "gable": "cornice",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#2a2a2a",
-    "fascia": true,
-    "entrance": "left",
-    "stallriser": "low",
-    "sign": {
-     "text": "POCO LOCO",
-     "textColour": "#d9b24a"
-    },
-    "evidence": "dark cafe front with gold lettering (Poco Loco), 2025-01-08"
-   },
    "storeyHeights": [
     1.45,
     1.2,
@@ -48,7 +37,11 @@
    ],
    "windowShare": 0.6,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#2a2a2a",
+    "evidence": "dark cafe front with gold lettering (Poco Loco), 2025-01-08"
+   }
   }
  ],
  "roof": {

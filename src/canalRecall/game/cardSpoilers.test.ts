@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cardTitleSpoils, cardWithheldNames, screenCardText } from './cardSpoilers.ts';
+import { cardTitleSpoils, cardWithheldNames, screenCardText, textSpoils } from './cardSpoilers.ts';
 
 test('a silent pass, the settling candidate and the asked street are all withheld from cards', () => {
   assert.deepEqual(cardWithheldNames({ quizPromptName: 'Spuistraat', _silentPass: { name: 'Spuistraat' } }), ['Spuistraat']);
@@ -25,4 +25,12 @@ test('an open card masks the withheld name in its title and body, and is untouch
   assert.equal((screened as typeof card).id, 'x');
   assert.equal(screenCardText(card, []), card);
   assert.equal(screenCardText(card, ['Keizersgracht']), card);
+});
+
+test('regression (2026-12-22): the ferry stop Buiksloterweg is not named while the Buiksloterweg is asked', () => {
+  const names = cardWithheldNames({ quizPromptName: 'Buiksloterweg' });
+  assert.equal(textSpoils('Buiksloterweg', names), true);
+  assert.equal(textSpoils('Docked at Buiksloterweg', names), true);
+  assert.equal(textSpoils('Centraal Station', names), false);
+  assert.equal(textSpoils('Buiksloterweg', cardWithheldNames({})), false);
 });

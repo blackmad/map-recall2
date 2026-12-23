@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-6-14",
+ "pand": "0363100012176172",
+ "brief": "scripts/landmarks/haarlemmerdijk-6-14-brief.md",
+ "signature": [
+  "h14-oriel",
+  "h12-oriel",
+  "h8-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 4.3,
+   "centre": [
+    4.888985,
+    52.381736
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_06-23-16_00671",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h14-oriel",
+     "kind": "other",
+     "where": "14: green framed oriel over two floors with a balcony on top, under a cut-off gable",
+     "approxSizeM": [
+      3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00659",
+     "how": "cantedBayOn, ironRail"
+    },
+    {
+     "id": "h12-oriel",
+     "kind": "other",
+     "where": "12: narrow cream oriel in two tiers between round arches in orange brick",
+     "approxSizeM": [
+      1.5,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00659",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "h8-gable",
+     "kind": "crest",
+     "where": "8: plastered spout gable with a hatch and wall anchors",
+     "approxSizeM": [
+      4.4,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00659",
+     "how": "gableFace"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

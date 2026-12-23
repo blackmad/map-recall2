@@ -11,6 +11,7 @@
  * objects with an identical shader source and key reuses the program and draws with its own values.
  */
 
+import { SCAN_GLSL, SCAN_RELIEF } from '../look/scannedSurfaces.js';
 import { MARKING_FADE_FRAGMENT, MARKING_FADE_FRAGMENT_PARS, MARKING_FADE_VERTEX, MARKING_FADE_VERTEX_PARS, markingFadeFlag, markingFadeUniforms } from '../look/markingFade.js';
 
 /** A uniform the shader edits read. */
@@ -89,9 +90,10 @@ export interface GroundMarking { tone: readonly number[]; strength: number }
 /**
  * Install the ground's shader edits on a base material: the water cut (uniforms, off by default), the dissolve
  * (uniform `ownFade`, 1 by default) and, with
- * `blend`, the overview crossfade. Sets `customProgramCacheKey` to one key per kind.
+ * `blend`, the overview crossfade. With `scan`, the material's `map` is a scanned surface (look/scannedSurfaces.ts): tone
+ * and relief over the material's own colour. Sets `customProgramCacheKey` to one key per kind.
  */
-export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null, marking: GroundMarking | null = null): void {
+export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null, marking: GroundMarking | null = null, scan = false): void {
   const vertex = blend?.flat === 'vertex';
   // `?markingFade=1` (look/markingFade.ts): every ground program takes the edit, so the kinds keep one program each;
   // a layer that is not a marking draws with strength 0.
@@ -122,10 +124,15 @@ export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null
       common += MARKING_FADE_FRAGMENT_PARS;
       fragment = fragment.replace('#include <color_fragment>', `#include <color_fragment>${MARKING_FADE_FRAGMENT}`);
     }
+    if (scan) {
+      common += SCAN_GLSL;
+      fragment = fragment.replace('#include <map_fragment>', 'vec4 scanS = texture2D(map, vMapUv);\ndiffuseColor.rgb = scanApply(diffuseColor.rgb, scanS, 1.0);')
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nnormal = scanBend(normal, -vViewPosition, vMapUv, scanS, ${SCAN_RELIEF.klinker.toFixed(2)});`);
+    }
     shader.fragmentShader = fragment.replace('#include <common>', common)
       .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>\n${CUT_GLSL}\n${FADE_GLSL}`);
   };
-  const key = `ownGround-ground4-${m.type}${blend ? '-blend' : ''}`;
+  const key = `ownGround-ground4-${m.type}${blend ? '-blend' : ''}${scan ? '-scan' : ''}`;
   m.customProgramCacheKey = () => key;
 }
 

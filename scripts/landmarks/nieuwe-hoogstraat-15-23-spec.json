@@ -1,0 +1,41 @@
+{
+ "id": "nieuwe-hoogstraat-15-23",
+ "name": "Nieuwe Hoogstraat 15-23",
+ "heightMetres": 16,
+ "galleryView": {
+  "yawDeg": 203,
+  "pitchDeg": 10
+ },
+ "bagYear": 1820,
+ "surveyedSource": "BAG pand 0363100012182332 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012182332 Nieuwe Hoogstraat 15; 0363100012182504 Nieuwe Hoogstraat 17; 0363100012182506 Nieuwe Hoogstraat 19; 0363100012182242 Nieuwe Hoogstraat 21; 0363100012182246 Nieuwe Hoogstraat 23 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#96594b",
+  "pink": "#a5624f",
+  "blue": "#5a4b42",
+  "gold": "#b59a62",
+  "greyBrick": "#6f6259",
+  "ochre": "#dcdcd4",
+  "sandstone": "#d6cba4",
+  "bronze": "#4e2a2c"
+ },
+ "attribution": {
+  "title": "Nieuwe Hoogstraat 15-23",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  291,
+  109
+ ]
+}

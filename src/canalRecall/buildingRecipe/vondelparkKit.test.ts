@@ -5,6 +5,7 @@
  * Every addition is opt-in: absent, the mesh is unchanged.
  */
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {validateLargeIntent} from './largeIntent.ts';
@@ -15,7 +16,7 @@ import {GALLERY, archCurve, balusterCentres, fitGallery, galleryProblems} from '
 import {meshHashOf} from '../../../scripts/building-recipes/mesh-hash.ts';
 
 const HOUSES = 'scripts/building-recipes/houses';
-const raw = (id: string) => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/intent.json`, 'utf8'));
+const raw = (id: string) => kitIntent(id);
 const facts = (id: string): BuildingFacts => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8'));
 const K1 = 'koninginneweg-1-236925', VE97 = 'van-eeghenstraat-97-237151', PLAZA = 'koninginneweg-34-150885';
 

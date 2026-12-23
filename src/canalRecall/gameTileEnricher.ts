@@ -4,8 +4,10 @@
 // compiler (scripts/world/pipeline.ts, whose cells the runtime adopts without enriching) both call this, so the two
 // paths cannot drift: world-v1 cells baked without the rail table drew the viaducts as houses on the default world.
 // The facts library is passed in: the browser reads it from the facades bundle's global, the compiler imports it.
+import { fuelStationEnricher, fuelStationsEnabled } from './fuelStations.js';
 import { composeTileEnrichers, railInfraEnricher } from './railInfraBuildings.js';
 import { industrialEnricher } from './industrial/industrialTable.js';
+import { readFrontsEnricher, readFrontsOn } from './houseLine/readFronts.js';
 import { ridgeAxesEnabled, ridgeAxesEnricher } from './roofs/ridgeFacts.js';
 import { houseSpecEnricher, houseSpecsEnabled } from './houseSpec/decorate.js';
 
@@ -41,10 +43,14 @@ export function gameTileEnricher(lib: TileFactsLib, extractPath: string, options
   const facts = roofs ? lib.composeEnrichers!(years, lib.roofFactsEnricher!(extractPath, fetchImpl)) as Enricher : years;
   const json = fetchImpl ? (url: string) => fetchImpl(url).then(r => (r.ok ? r.json() : null)) : undefined;
   const tables0 = composeTileEnrichers(composeTileEnrichers(facts as any, railInfraEnricher(extractPath, json)), industrialEnricher(extractPath, json) as any) as Enricher;
+  // Petrol station roofs and pumps (fuelStations.ts; `?fuelStations=0` off).
+  const tables1 = fuelStationsEnabled(options.search) ? composeTileEnrichers(tables0 as any, fuelStationEnricher(extractPath, json) as any) as Enricher : tables0;
   // 3DBAG's measured ridge direction (roofs/ridgeFacts.ts; `?ridgeAxes=0` off): the roof planner draws the saddle along it.
-  const tables = (options.search === undefined ? ridgeAxesEnabled() : ridgeAxesEnabled(options.search)) ? composeTileEnrichers(tables0 as any, ridgeAxesEnricher(extractPath, fetchImpl, options.ridgeAxesDir) as any) as Enricher : tables0;
+  const tables = (options.search === undefined ? ridgeAxesEnabled() : ridgeAxesEnabled(options.search)) ? composeTileEnrichers(tables1 as any, ridgeAxesEnricher(extractPath, fetchImpl, options.ridgeAxesDir) as any) as Enricher : tables1;
   // HouseSpecs last: they stamp `p.houseSpec` on the pands that survive the rail table (house line H1).
   const page = options.search ?? (typeof location !== 'undefined' ? location.search : '');
+  // The balconies and dormers read from street photos (houseLine/readFronts.ts, `?readFronts=0` off).
+  const read = readFrontsOn(page) ? composeTileEnrichers(tables as any, readFrontsEnricher(extractPath, json) as any) as Enricher : tables;
   const specs = options.houseSpecs ?? houseSpecsEnabled(page);
-  return specs ? composeTileEnrichers(tables as any, houseSpecEnricher(extractPath, fetchImpl, options.houseSpecsDir) as any) as Enricher : tables;
+  return specs ? composeTileEnrichers(read as any, houseSpecEnricher(extractPath, fetchImpl, options.houseSpecsDir) as any) as Enricher : read;
 }

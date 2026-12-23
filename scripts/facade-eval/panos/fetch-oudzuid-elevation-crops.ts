@@ -30,6 +30,7 @@
  * Run: npx tsx scripts/facade-eval/panos/fetch-oudzuid-elevation-crops.ts
  *   [--headroom-m=6] [--out=DIR] [--only=<elevationId>]
  */
+import { fetchPanorama } from '../../panoramas/archive/store.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -100,7 +101,7 @@ async function fetchRetry(url: string, { binary = false, attempts = 4 }: { binar
   let lastError: unknown;
   for (let attempt = 0; attempt < attempts; attempt++) {
     let response: Response | undefined;
-    try { response = await fetch(url, { signal: AbortSignal.timeout(120_000), headers: { 'User-Agent': USER_AGENT } }); }
+    try { response = await fetchPanorama(url, { signal: AbortSignal.timeout(120_000), headers: { 'User-Agent': USER_AGENT } }, { exact: true }); }
     catch (e) { lastError = e; if (attempt === attempts - 1) break; await new Promise(r => setTimeout(r, 400 * 2 ** attempt)); continue; }
     if (response.ok) return binary ? new Uint8Array(await response.arrayBuffer()) : await response.json();
     if (![408, 429, 500, 502, 503, 504].includes(response.status) || attempt === attempts - 1) throw new Error(`HTTP ${response.status} ${url}`);
