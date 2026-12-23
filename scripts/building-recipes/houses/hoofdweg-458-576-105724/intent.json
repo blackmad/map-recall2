@@ -994,7 +994,9 @@
   },
   {
    "wallSurfaces": [
-    30
+    30,
+    27,
+    28
    ],
    "street": "Erasmusgracht",
    "system": "brick-bay-grid",
@@ -1008,23 +1010,10 @@
     "sill": 0.08
    },
    "ground": "system",
-   "renderPanels": [
-    {
-     "bays": [
-      0,
-      9
-     ],
-     "storeys": [
-      0,
-      4
-     ],
-     "colour": "#a8afa5"
-    }
-   ],
    "palette": {
-    "brick": "#5e3a31",
+    "brick": "#87938f",
     "frame": "#7d8583",
-    "stone": "#a8afa5",
+    "stone": "#87938f",
     "glass": "#56686a"
    },
    "hand": [
@@ -1092,7 +1081,7 @@
     "kind": "glass",
     "deep": 0.2,
     "rail": 0.33,
-    "colour": "#a8afa5",
+    "colour": "#87938f",
     "railColour": "#5b615f",
     "spans": [
      {
@@ -1148,7 +1137,71 @@
       ]
      }
     ]
-   }
+   },
+   "accentPanels": [
+    {
+     "bays": [
+      10,
+      13
+     ],
+     "storeys": [
+      0,
+      4
+     ],
+     "colour": "#5e3a31",
+     "finish": "brick",
+     "relief": "flush",
+     "each": false
+    }
+   ],
+   "wallMaterial": "stucco",
+   "mainSurface": 30
+  },
+  {
+   "wallSurfaces": [
+    70,
+    8
+   ],
+   "street": "Erasmusgracht",
+   "system": "brick-bay-grid",
+   "storeys": 5,
+   "baysPerStorey": 21,
+   "windows": "plain",
+   "sills": false,
+   "windowShape": {
+    "w": 0.42,
+    "h": 0.72,
+    "sill": 0.1
+   },
+   "ground": "system",
+   "accentPanels": [
+    {
+     "bays": [
+      0,
+      20
+     ],
+     "storeys": [
+      4,
+      4
+     ],
+     "colour": "#5e3a31",
+     "finish": "brick",
+     "relief": "flush",
+     "each": false,
+     "up": [
+      0.86,
+      1
+     ]
+    }
+   ],
+   "palette": {
+    "brick": "#87938f",
+    "frame": "#7d8583",
+    "stone": "#87938f",
+    "glass": "#56686a"
+   },
+   "wallMaterial": "stucco",
+   "mainSurface": 70
   }
  ],
  "otherWalls": "window-grid",
@@ -1161,10 +1214,12 @@
  "notes": [
   "Kit batch 2005+ (lane kit-batch-2005-20261121), hand-authored. Group 0: panel 6 (Hoofdweg W, 87.8 m) from w01-252L 2021-03-29 (leafless) checked against w01-252 2022-04-29: 46 window axes, shops at the ground, glass boxes on storeys 1, 3 and 5 staggered (three, four and four runs), white fin crown on storey 6. Group 1: panel 29 (Elckerlijcstraat E, 87.2 m) from w02-72 2021-03-26: 46 axes, brick residential ground, glass boxes on storeys 1 and 3, fin crown on storey 4.",
   "Group 2: panel 0 surface 1 (Erasmusgracht S end of the W wing, 11.5 m) from w04-162 2020-05-11: brick frame round a pale-panelled glazed grid of four axes, fins at the top left, a ribbon window at the ground. Group 3: surface 25 (the 4.4 m link) from w04-162: brick with a ribbon window and the car-park entrance. Group 4: panel 28 (S end of the E wing, 11.7 m), reworked 2026-12-22 for feedback 6fac7be6 from panorama 2025_10_02_06_52_49_00106 (headings 330 and 20): grey-green panels with storey-high windows behind low glass, one narrow and two wide axes over the west 8.35 m, then a blank brick end of 3.3 m. The photo's three dark rails per window are not drawn. The N end (panel 30) has no crop and the courtyard (pale panel fronts seen obliquely in w04-162) takes otherWalls window-grid.",
-  "Glass boxes are ribbonStoreys behind balconyBands spans (the floor slab with its glass rail, and the next storey's span as the box roof); the photo's boxes are closed glazed volumes about 1.5 m proud with returns, which the kit cannot draw as one component on several spans per storey."
+  "Glass boxes are ribbonStoreys behind balconyBands spans (the floor slab with its glass rail, and the next storey's span as the box roof); the photo's boxes are closed glazed volumes about 1.5 m proud with returns, which the kit cannot draw as one component on several spans per storey.",
+  "Group 5 (surface 70, 72.8 m, 2026-12-23, ride note 6fac7be6): the garden side of the east wing, read on the city panorama of 2025 beside the ride's position: the same grey-green panels as its end (surface 30), about 21 window axes per storey (fitted to the perspective of six of them) and a brick band under the roof edge. It stood as the default brick window grid, which met the panelled end in a hard seam. The dark rails before the windows are not drawn.",
+  "Budget 33,500 (was 31,000, 2026-12-23): the garden side's 105 windows are cut openings now. The block is two wings of 88 m and 73 m on three streets."
  ],
  "closedBands": true,
  "shellRepair": true,
- "budgetTriangles": 31000,
+ "budgetTriangles": 33500,
  "footprintParts": true
 }
