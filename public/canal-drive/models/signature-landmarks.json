@@ -354623,7 +354623,7 @@
       "bounds": {
         "min": [
           -9.8027982711792,
-          -5.9604645663569045e-09,
+          -5.9604645663569045e-9,
           -9.482282638549805
         ],
         "max": [
@@ -354637,7 +354637,7 @@
           4.88636129,
           52.38530986
         ],
-        "altitudeMetres": -5.9604645663569045e-09,
+        "altitudeMetres": -5.9604645663569045e-9,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -354648,8 +354648,8 @@
         "depthMetres": 18.164589881896973,
         "depthCoverage": 0.8860775552144865
       },
-      "triangles": 2544,
-      "bytes": 53868,
+      "triangles": 3473,
+      "bytes": 66792,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts"
     }
   }
