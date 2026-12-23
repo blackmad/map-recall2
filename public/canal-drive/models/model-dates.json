@@ -6856,6 +6856,16 @@
       "version": "ba4eea77351ce151",
       "dateSource": "asset-update"
     },
+    "keizersgracht-467-471.lod1": {
+      "updatedAt": "2026-12-23T05:32:03.721Z",
+      "version": "2269ea57d00990db",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-467-471.lod2": {
+      "updatedAt": "2026-12-23T05:32:04.181Z",
+      "version": "093d334ca68b75f5",
+      "dateSource": "asset-update"
+    },
     "keizersgracht-486-506": {
       "updatedAt": "2026-12-22T17:51:42.671Z",
       "version": "4afd0a7e39efb7e3",
@@ -12904,6 +12914,11 @@
     "singel-421.lod2": {
       "updatedAt": "2026-12-23T02:08:55.819Z",
       "version": "5ad3c9d9919c9353",
+      "dateSource": "asset-update"
+    },
+    "singel-426-428": {
+      "updatedAt": "2026-12-23T05:37:50.773Z",
+      "version": "afa6cb6eeec7a79e",
       "dateSource": "asset-update"
     },
     "singel-448-450": {
