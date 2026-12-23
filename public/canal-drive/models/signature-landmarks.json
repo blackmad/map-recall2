@@ -422794,6 +422794,126 @@
         "bytes": 9916,
         "triangles": 294
       }
+    },
+    "modern-papaverweg-36": {
+      "id": "modern-papaverweg-36",
+      "name": "Noord: workshop of 1961 with a cream office end, a green gable and ribbed metal sides",
+      "modelUrl": "./models/modern-papaverweg-36.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012084477"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.90770318,
+          52.39644307
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 56.3,
+        "widthMetres": 41.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.90770318,
+          52.39644307
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012084477 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 12,
+      "galleryView": {
+        "yawDeg": 225,
+        "pitchDeg": 12
+      },
+      "bagYear": 1961,
+      "materialOverrides": {
+        "brick": "#75594b",
+        "stone": "#dcd5c3",
+        "bronze": "#2b2d31",
+        "slate": "#66625f",
+        "glass": "#647a84",
+        "copper": "#94513b",
+        "greyBrick": "#454a4e",
+        "concrete": "#a9aaa2",
+        "green": "#6f8672"
+      },
+      "attribution": {
+        "title": "Noord: workshop of 1961 with a cream office end, a green gable and ribbed metal sides",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.9080036,
+              52.3966461
+            ],
+            [
+              4.9078717,
+              52.3966966
+            ],
+            [
+              4.9074028,
+              52.39624
+            ],
+            [
+              4.9075346,
+              52.3961896
+            ],
+            [
+              4.9080036,
+              52.3966461
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -20.935415267944336,
+          -0.46000000834465027,
+          -28.45720863342285
+        ],
+        "max": [
+          20.814552307128906,
+          8.859999656677246,
+          28.38492774963379
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.90770318,
+          52.39644307
+        ],
+        "altitudeMetres": -0.46000000834465027,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 56.84213638305664,
+        "heightMetres": 9.319999665021896,
+        "depthMetres": 41.74996757507324,
+        "depthCoverage": 1.0133487275503212
+      },
+      "triangles": 3452,
+      "bytes": 56676,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "8df8ac069f30a40b",
+        "buildVersion": 2,
+        "bytes": 21544,
+        "triangles": 913
+      },
+      "lod2": {
+        "sourceHash": "8df8ac069f30a40b",
+        "buildVersion": 6,
+        "bytes": 11028,
+        "triangles": 405
+      }
     }
   }
 }

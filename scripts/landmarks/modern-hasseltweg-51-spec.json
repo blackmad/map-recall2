@@ -1,0 +1,32 @@
+{
+ "id": "modern-hasseltweg-51",
+ "name": "Noord: car hall in pale metal behind a dark front with a strip of windows under a deep eave",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1993,
+ "surveyedSource": "BAG pand 0363100012113565 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012113565 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#4d4a49",
+  "stone": "#d3d3cd",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "concrete": "#b0b2af",
+  "red": "#b0584a"
+ },
+ "attribution": {
+  "title": "Noord: car hall in pale metal behind a dark front with a strip of windows under a deep eave",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

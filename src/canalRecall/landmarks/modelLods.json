@@ -15688,5 +15688,17 @@
    "bytes": 9916,
    "triangles": 294
   }
+ },
+ "modern-papaverweg-36": {
+  "sourceHash": "8df8ac069f30a40b",
+  "buildVersion": 2,
+  "bytes": 21544,
+  "triangles": 913,
+  "lod2": {
+   "sourceHash": "8df8ac069f30a40b",
+   "buildVersion": 6,
+   "bytes": 11028,
+   "triangles": 405
+  }
  }
 }

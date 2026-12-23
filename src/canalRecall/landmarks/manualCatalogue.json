@@ -366595,5 +366595,241 @@
     ]
    ]
   }
+ },
+ {
+  "id": "modern-hasseltweg-51",
+  "name": "Noord: car hall in pale metal behind a dark front with a strip of windows under a deep eave",
+  "modelUrl": "./models/modern-hasseltweg-51.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012113565"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.9262727,
+    52.38626961
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 55.4,
+   "widthMetres": 54.1
+  },
+  "surveyed": {
+   "anchor": [
+    4.9262727,
+    52.38626961
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012113565 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1993,
+  "materialOverrides": {
+   "brick": "#4d4a49",
+   "stone": "#d3d3cd",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#b0b2af",
+   "red": "#b0584a"
+  },
+  "attribution": {
+   "title": "Noord: car hall in pale metal behind a dark front with a strip of windows under a deep eave",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9265993,
+      52.3862871
+     ],
+     [
+      4.9265895,
+      52.3863135
+     ],
+     [
+      4.9265613,
+      52.3863898
+     ],
+     [
+      4.9263671,
+      52.3864646
+     ],
+     [
+      4.9263642,
+      52.3864613
+     ],
+     [
+      4.9263789,
+      52.3864555
+     ],
+     [
+      4.9263161,
+      52.3863947
+     ],
+     [
+      4.9262059,
+      52.3864375
+     ],
+     [
+      4.9260806,
+      52.3864858
+     ],
+     [
+      4.9260481,
+      52.3864983
+     ],
+     [
+      4.9260449,
+      52.3864951
+     ],
+     [
+      4.9258728,
+      52.3863277
+     ],
+     [
+      4.9258323,
+      52.3862885
+     ],
+     [
+      4.925972,
+      52.3862346
+     ],
+     [
+      4.9259562,
+      52.3862192
+     ],
+     [
+      4.9261377,
+      52.3861494
+     ],
+     [
+      4.9261103,
+      52.3861227
+     ],
+     [
+      4.9261975,
+      52.386089
+     ],
+     [
+      4.9261968,
+      52.3860882
+     ],
+     [
+      4.9264072,
+      52.3860072
+     ],
+     [
+      4.926404,
+      52.3860042
+     ],
+     [
+      4.9264091,
+      52.3860022
+     ],
+     [
+      4.9265681,
+      52.3861568
+     ],
+     [
+      4.9265704,
+      52.3861559
+     ],
+     [
+      4.9266274,
+      52.3862112
+     ],
+     [
+      4.9265993,
+      52.3862871
+     ]
+    ]
+   ]
+  }
+ },
+ {
+  "id": "modern-papaverweg-36",
+  "name": "Noord: workshop of 1961 with a cream office end, a green gable and ribbed metal sides",
+  "modelUrl": "./models/modern-papaverweg-36.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012084477"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.90770318,
+    52.39644307
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 56.3,
+   "widthMetres": 41.2
+  },
+  "surveyed": {
+   "anchor": [
+    4.90770318,
+    52.39644307
+   ],
+   "northOffsetDegrees": 0,
+   "source": "BAG pand 0363100012084477 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 12,
+  "galleryView": {
+   "yawDeg": 225,
+   "pitchDeg": 12
+  },
+  "bagYear": 1961,
+  "materialOverrides": {
+   "brick": "#75594b",
+   "stone": "#dcd5c3",
+   "bronze": "#2b2d31",
+   "slate": "#66625f",
+   "glass": "#647a84",
+   "copper": "#94513b",
+   "greyBrick": "#454a4e",
+   "concrete": "#a9aaa2",
+   "green": "#6f8672"
+  },
+  "attribution": {
+   "title": "Noord: workshop of 1961 with a cream office end, a green gable and ribbed metal sides",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9080036,
+      52.3966461
+     ],
+     [
+      4.9078717,
+      52.3966966
+     ],
+     [
+      4.9074028,
+      52.39624
+     ],
+     [
+      4.9075346,
+      52.3961896
+     ],
+     [
+      4.9080036,
+      52.3966461
+     ]
+    ]
+   ]
+  }
  }
 ]
