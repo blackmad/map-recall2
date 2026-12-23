@@ -66,6 +66,8 @@ export function buildPulitzerAmsterdam(_width: number, _depth: number, b: Buildi
     for (const [c, v] of walls) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); g.name = `pulitzer-shell:${index}`; b.add(g, c); }
     const s = new T.Shape(rings[0].map(p => new T.Vector2(...p))); s.holes = rings.slice(1).map(k => new T.Path(k.map(p => new T.Vector2(...p))));
     const sheet = upwardRoofPlane(s), p = sheet.getAttribute('position'); for (let i = 0; i < p.count; i++) p.setY(i, r.plane[0] * p.getX(i) + r.plane[1] * p.getZ(i) + r.plane[2]);
+    // a sliver folded by the set-back would face down: turn it
+    const ix = sheet.index; if (ix) for (let i = 0; i < ix.count; i += 3) { const [u, v, q] = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if ((p.getZ(v) - p.getZ(u)) * (p.getX(q) - p.getX(u)) - (p.getX(v) - p.getX(u)) * (p.getZ(q) - p.getZ(u)) < 0) { ix.setX(i + 1, q); ix.setX(i + 2, v); } }
     sheet.computeVertexNormals(); sheet.name = `pulitzer-roof:${index}`;
     const [x, z] = r.rings[0][0]; b.add(sheet, Math.hypot(r.plane[0], r.plane[1]) < 0.15 ? FLAT : x > 24 && z < 17 && z > -14 ? ORANGE : TILE);
   }
