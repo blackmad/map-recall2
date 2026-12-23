@@ -3,7 +3,7 @@
 // natural width, or plain wall.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bentFrontFacet, straightPieces, facetSpan, facetU, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
+import { bentFrontFacet, straightPieces, windowlessFacet, facetSpan, facetU, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
 import { wallRuns } from './threeBuildingMesh.js';
 import { presetOpenings } from './facadeOpenings.js';
 import { STYLE_DIMS } from './facadeCells.js';
@@ -100,4 +100,10 @@ test('straightPieces: a flat front traced in pieces keeps its windows; a chamfer
   assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [8.1, 0.04]]), 2, row)], [0, 1]);
   assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [7.8, 0.8]]), 2, row)], []);
   assert.equal(straightPieces(wall([[0, 0], [7, 0]]), 2, row).size, 0, 'one piece is judged by straightPieces, windowlessFacet');
+});
+
+test('a window band is cut by a narrow facet, never blanked', () => {
+  const band = { axes: [0.5], width: 1, sill: 0.3, head: 0.8 };
+  assert.equal(windowlessFacet(0.5, 1.2, 4.8, band), false);
+  assert.equal(windowlessFacet(0.5, 1.2, 4.8, { ...band, width: 0.6 }), true, 'a separate window still is');
 });

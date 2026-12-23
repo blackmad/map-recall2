@@ -352,4 +352,63 @@ export function bikeHudGeometry(): { steer: MeshArrays; frame: MeshArrays } {
   return { steer, frame };
 }
 
+/** Bags a crate holds, and where each stands in it (its foot, bike space). */
+export const BIKE_HUD_BAGS: readonly V3[] = [[-0.075, -0.34, -0.15], [0.08, -0.34, -0.155], [-0.08, -0.34, -0.275], [0.075, -0.34, -0.28]];
+
+/**
+ * The delivery shift's cargo (game/deliveryRuntime.ts): a wooden crate on the front of the bike, turning with the
+ * bars, and one paper bag of oliebollen (origin at its foot). Its rim stays under the bars' height, so the road ahead
+ * is only covered by the bags themselves.
+ */
+export function bikeCargoGeometry(): { crate: MeshArrays; bag: MeshArrays } {
+  const crate = newArrays(), bag = newArrays();
+  const wood: V3 = [0.42, 0.24, 0.1], pale: V3 = [0.55, 0.34, 0.16];
+  const quad = (m: MeshArrays, a: V3, b: V3, c: V3, d: V3, col: V3) => {
+    const n = norm(cross(sub(b, a), sub(d, a)));
+    tri(m, a, b, c, n, n, n, col); tri(m, a, c, d, n, n, n, col);
+  };
+  const box = (m: MeshArrays, [x0, y0, z0]: V3, [x1, y1, z1]: V3, col: V3) => {
+    quad(m, [x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], col);
+    quad(m, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], col);
+    quad(m, [x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], col);
+    quad(m, [x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], col);
+    quad(m, [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], col);
+  };
+  const X = 0.17, back = -0.08, front = -0.35, floor = -0.36, t = 0.012;
+  box(crate, [-X, floor, front], [X, floor + t, back], wood);
+  // Three slats a side with gaps, on corner posts.
+  for (let i = 0; i < 3; i++) {
+    const y0 = floor + 0.01 + i * 0.075, y1 = y0 + 0.058, col = i % 2 ? pale : wood;
+    box(crate, [-X, y0, front - t], [X, y1, front], col);
+    box(crate, [-X, y0, back], [X, y1, back + t], col);
+    for (const s of [-1, 1]) box(crate, [s * X - t / 2, y0, front], [s * X + t / 2, y1, back], col);
+  }
+  for (const sx of [-1, 1]) for (const z of [front + 0.015, back - 0.015]) box(crate, [sx * (X - 0.018) - 0.012, floor, z - 0.012], [sx * (X - 0.018) + 0.012, -0.14, z + 0.012], pale);
+  // The bag: an open paper sack, its mouth rolled back, oliebollen dusted with sugar on top.
+  const paper: V3 = [0.8, 0.68, 0.47], inside: V3 = [0.6, 0.47, 0.28], w = 0.058, d = 0.046, h = 0.2;
+  const ring = (y: number, k: number): V3[] => [[-w * k, y, d * k], [w * k, y, d * k], [w * k, y, -d * k], [-w * k, y, -d * k]];
+  const rings = [ring(0, 0.92), ring(h * 0.55, 1.04), ring(h, 1), ring(h - 0.03, 1.16)];
+  for (let r = 0; r + 1 < rings.length; r++) for (let k = 0; k < 4; k++) {
+    const n = (k + 1) % 4;
+    quad(bag, rings[r][k], rings[r][n], rings[r + 1][n], rings[r + 1][k], r === 2 ? inside : paper);
+    // The rolled mouth is seen from both sides.
+    if (r === 2) quad(bag, rings[r + 1][k], rings[r + 1][n], rings[r][n], rings[r][k], paper);
+  }
+  const dough: V3 = [0.5, 0.21, 0.05], sugar: V3 = [0.92, 0.86, 0.76];
+  for (const [x, z, y] of [[-0.024, 0.014, 0], [0.026, 0.01, 0.004], [0, -0.022, 0.012]]) {
+    dome(bag, [x, h - 0.022 + y, z], 0.031, dough, 8, 3);
+    dome(bag, [x, h - 0.004 + y, z], 0.019, sugar, 7, 2);
+  }
+  return { crate, bag };
+}
+
+/** A bag dropping into the crate: metres above its place `s` seconds after it lets go, with one small bounce. */
+export function bagDropM(s: number): number {
+  if (s <= 0) return 0.6;
+  const fall = 0.32;
+  if (s < fall) return 0.6 * (1 - (s / fall) ** 2);
+  const b = (s - fall) / 0.22;
+  return b < 1 ? 0.05 * 4 * b * (1 - b) : 0;
+}
+
 export const triangleCount = (m: MeshArrays): number => m.positions.length / 9;

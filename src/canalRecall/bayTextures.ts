@@ -7,6 +7,7 @@
  * (#405, photo look only). Browser only.
  */
 import { shopPassOn } from './shopProps/flags.js';
+import { ERA_SHAPE, SHUTTERED_OCCUPANCY } from './look/eraWindows.js';
 import { paintedShuttersClear, shutterDoorClearOn } from './shutterDoorClear.js';
 import { hashSeed } from './wallBays.js';
 import { PUI, RETAIL_HELD_KINDS, retailGroundOn } from './retailTemplates.js';
@@ -152,6 +153,9 @@ export function isDrawable(source: CanvasImageSource): boolean {
   return true;
 }
 
+/** The side of one tile of the brick photo on a bay cell, px. */
+export const BAY_BRICK_PX = 105;
+
 function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archetype: Archetype, material?: 'brick' | 'smooth', kind?: BayKind): void {
   const { ctx } = p;
   if (p.pass === 'mask') { p.fill('wall', ''); ctx.fillRect(0, 0, w, h); return; }
@@ -173,7 +177,7 @@ function wall(p: Painter, w: number, h: number, brick: CanvasImageSource, archet
     }
     return;
   }
-  for (let y = 0; y < h; y += 105) for (let x = 0; x < w; x += 105) ctx.drawImage(brick, x, y, 105, 105);
+  for (let y = 0; y < h; y += BAY_BRICK_PX) for (let x = 0; x < w; x += BAY_BRICK_PX) ctx.drawImage(brick, x, y, BAY_BRICK_PX, BAY_BRICK_PX);
   ctx.strokeStyle = 'rgba(235,223,205,0.18)'; ctx.lineWidth = 1.7;
   for (let row = 0, y = 6; y < h; y += 14, row++) {
     ctx.beginPath(); ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
@@ -428,9 +432,15 @@ export function bayDoorWindowGeometry(v: BayVariant, look: Look = 'photo') {
   if(v.groundAssembly) { const row=canalGroundGeometry(v); return {axis:row.axes[0],width:BAY_PX*row.width,y:GROUND_PX*(1-row.head),height:GROUND_PX*(row.head-row.sill)}; }
   if(v.entranceAssembly === 'raised-plain')return {axis:.335,width:BAY_PX*.205,y:78,height:166};
   if(v.entranceAssembly === 'raised-pilaster')return {axis:.68,width:BAY_PX*.205,y:78,height:166};
+  // The balcony door stands on the middle axis: the window keeps the side axis the storeys above have (layoutWindows).
+  if(v.facadeAssembly === 'stacked-open-balcony')return {axis:.83,width:BAY_PX*.145,y:88,height:166};
   if (quiet || v.head) return { axis: .66, width: v.family === 'punched' ? 160 : 170, y: 88, height: 166 };
-  const g = bayWindowGeometry({ ...v, windows: 1 }, 76, 150, look);
-  return { axis: .64, ...g };
+  // The door takes the place of the cell's other windows: the one beside it is as wide as each of them, not all together.
+  // A door cell paints no shutters, so there the shuttered design's window has the width of every other one.
+  const share = v.shutters && v.openingOccupancy === SHUTTERED_OCCUPANCY ? ERA_SHAPE.canal.occupancy : v.openingOccupancy;
+  const g = bayWindowGeometry({ ...v, windows: 1, ...(share === undefined ? {} : { openingOccupancy: share / v.windows }) }, 76, 150, look);
+  // A measured pair keeps its second axis, under the windows above; an unmeasured cell keeps the older off-centre window.
+  return { axis: v.openingOccupancy !== undefined && v.windows === 2 ? .75 : .64, ...g };
 }
 function quietDoorAt(p: Painter, v: BayVariant, groundY: number): void {
   const { ctx } = p, g = bayDoorGeometry(v), y = GROUND_PX - g.bottom - g.height;

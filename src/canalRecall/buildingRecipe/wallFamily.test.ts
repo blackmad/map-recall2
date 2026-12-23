@@ -4,6 +4,7 @@
  * proposal on synthetic flat, ribbed and brick-like crops.
  */
 import {test} from 'node:test';
+import {kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {validateLargeIntent} from './largeIntent.ts';
@@ -17,7 +18,7 @@ import {canalhouseGroupToGlb} from '../../../scripts/canalhouse-recipes/export-g
 import {decodeTriangles} from '../../../scripts/building-recipes/compile.ts';
 
 const HOUSES = 'scripts/building-recipes/houses', PLAIN = 'politie-van-leijenberghlaan';
-const raw = (id: string) => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/intent.json`, 'utf8'));
+const raw = (id: string) => kitIntent(id);
 const facts = (id: string): BuildingFacts => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8'));
 /** walls[0] without the fields a wall family excludes */
 const plainWall = () => { const {wallSplit: _s, cladding: _c, wallMaterial: _m, houses: _h, ...w} = raw(PLAIN).walls[0]; return w; };

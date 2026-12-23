@@ -96,9 +96,18 @@ export function coversPand(
   centroid: readonly [number, number],
   grid = 24,
 ): boolean {
-  if (footprint.contains(centroid)) return true;
-  return sampleShare(pandRings, footprint, grid) >= COVER_SHARE;
+  const share = sampleShare(pandRings, footprint, grid);
+  return share >= COVER_SHARE || (share >= TOUCH_SHARE && footprint.contains(centroid));
 }
+
+/**
+ * A pand with less than this under the model is not its building, whatever says so: the centroid of an L-shaped house can
+ * lie on its neighbour's ground (Staalstraat 13, hidden by the Groenburgwal row), and one old OSM outline can name two
+ * houses of which the model draws one (Keizersgracht 440 behind the Andaz, Kalverstraat 28 beside the Telegraaf).
+ */
+export const TOUCH_SHARE = 0.15;
+export const modelTouchesPand = (footprint: { contains(p: readonly [number, number]): boolean }, pandRings: readonly Ring[], grid = 24): boolean =>
+  sampleShare(pandRings, footprint, grid) >= TOUCH_SHARE;
 
 function sampleShare(subject: readonly Ring[], footprint: { contains(p: readonly [number, number]): boolean }, grid: number): number {
   const [w, s, e, n] = unionBbox(subject);

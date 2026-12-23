@@ -1,0 +1,1153 @@
+{
+ "schemaVersion": 1,
+ "id": "stadsschouwburg",
+ "pand": "0363100012168738",
+ "brief": "scripts/landmarks/stadsschouwburg-brief.md",
+ "signature": [
+  "lantern-towers",
+  "loggia",
+  "iron-canopy",
+  "oriels",
+  "arched-windows",
+  "rabozaal-box"
+ ],
+ "walls": [
+  {
+   "tag": "w01-52",
+   "bearing": 52,
+   "lengthM": 43.7,
+   "centre": [
+    4.8818445,
+    52.3646785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01814",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "rabozaal-box",
+     "kind": "other",
+     "where": "dark ribbed hall hanging over the quay",
+     "approxSizeM": [
+      34.7,
+      35.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01814"
+    },
+    {
+     "id": "foyer-glass",
+     "kind": "window-shape",
+     "where": "black-framed foyer glazing under a white slab edge",
+     "approxSizeM": [
+      32,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01814"
+    }
+   ]
+  },
+  {
+   "tag": "w02-232",
+   "bearing": 232,
+   "lengthM": 25.3,
+   "centre": [
+    4.88163,
+    52.3641865
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01932",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "iron-balconies",
+     "kind": "balcony-ironwork",
+     "where": "two long iron escape balconies",
+     "approxSizeM": [
+      10.4,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01932"
+    },
+    {
+     "id": "cellar-arches",
+     "kind": "window-shape",
+     "where": "half-round cellar lights with stone hoods",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01932"
+    },
+    {
+     "id": "hoist",
+     "kind": "other",
+     "where": "hoist arm above the loading doors",
+     "approxSizeM": [
+      1.5,
+      3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin steel arm against the wall"
+     },
+     "seenIn": "recording_2025-07-14_05-25-22_01932"
+    }
+   ]
+  },
+  {
+   "tag": "w03-54",
+   "bearing": 54,
+   "lengthM": 25.2,
+   "centre": [
+    4.8821494,
+    52.364431
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01806",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "iron-balconies-2",
+     "kind": "balcony-ironwork",
+     "where": "two long iron escape balconies",
+     "approxSizeM": [
+      10.4,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01806"
+    },
+    {
+     "id": "cellar-arches-2",
+     "kind": "window-shape",
+     "where": "half-round cellar lights with stone hoods",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01806"
+    },
+    {
+     "id": "hoist-2",
+     "kind": "other",
+     "where": "hoist arm above the loading doors",
+     "approxSizeM": [
+      1.5,
+      3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin steel arm against the wall"
+     },
+     "seenIn": "recording_2025-07-14_05-25-22_01806"
+    }
+   ]
+  },
+  {
+   "tag": "w04-233",
+   "bearing": 233,
+   "lengthM": 19.4,
+   "centre": [
+    4.8816135,
+    52.364484
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01866",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fire-gable",
+     "kind": "other",
+     "where": "shaped gable of the former fire station",
+     "approxSizeM": [
+      6.7,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01866"
+    },
+    {
+     "id": "fire-oriel",
+     "kind": "other",
+     "where": "black wooden oriel on stone corbels",
+     "approxSizeM": [
+      3.2,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01866"
+    },
+    {
+     "id": "fire-lettering",
+     "kind": "lettering",
+     "where": "carved name band over the main door",
+     "approxSizeM": [
+      3.4,
+      0.5
+     ],
+     "plan": "simplified",
+     "how": "yellow panel without the letters",
+     "seenIn": "recording_2025-07-14_05-25-22_01866"
+    }
+   ]
+  },
+  {
+   "tag": "w05-227",
+   "bearing": 227,
+   "lengthM": 18,
+   "centre": [
+    4.8813445,
+    52.364372
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01866",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fire-gable-2",
+     "kind": "other",
+     "where": "shaped gable of the former fire station",
+     "approxSizeM": [
+      6.7,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01866"
+    },
+    {
+     "id": "fire-oriel-2",
+     "kind": "other",
+     "where": "black wooden oriel on stone corbels",
+     "approxSizeM": [
+      3.2,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01866"
+    },
+    {
+     "id": "fire-lettering-2",
+     "kind": "lettering",
+     "where": "carved name band over the main door",
+     "approxSizeM": [
+      3.4,
+      0.5
+     ],
+     "plan": "simplified",
+     "how": "yellow panel without the letters",
+     "seenIn": "recording_2025-07-14_05-25-22_01866"
+    }
+   ]
+  },
+  {
+   "tag": "w06-235",
+   "bearing": 235,
+   "lengthM": 16.8,
+   "centre": [
+    4.881878,
+    52.363983
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01938",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-windows",
+     "kind": "window-shape",
+     "where": "great round-arched windows with striped arches",
+     "approxSizeM": [
+      2.4,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01938"
+    },
+    {
+     "id": "iron-porch",
+     "kind": "canopy",
+     "where": "iron-roofed porch between striped piers",
+     "approxSizeM": [
+      7.5,
+      7.3
+     ],
+     "plan": "simplified",
+     "how": "filigree valance as even teeth",
+     "seenIn": "recording_2025-07-14_05-25-22_01938"
+    },
+    {
+     "id": "marnix-dormers",
+     "kind": "other",
+     "where": "cream dormers behind the parapet",
+     "approxSizeM": [
+      1.5,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01938"
+    }
+   ]
+  },
+  {
+   "tag": "w07-52",
+   "bearing": 52,
+   "lengthM": 16.4,
+   "centre": [
+    4.881613,
+    52.364467
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01812",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "rabozaal-box-2",
+     "kind": "other",
+     "where": "dark ribbed hall hanging over the quay",
+     "approxSizeM": [
+      34.7,
+      35.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01812"
+    },
+    {
+     "id": "foyer-glass-2",
+     "kind": "window-shape",
+     "where": "black-framed foyer glazing under a white slab edge",
+     "approxSizeM": [
+      32,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01812"
+    }
+   ]
+  },
+  {
+   "tag": "w08-53",
+   "bearing": 53,
+   "lengthM": 16,
+   "centre": [
+    4.882462,
+    52.364312
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001674_pano_0000_002365",
+   "capturedAt": "2020-04-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "pavilion-windows",
+     "kind": "window-shape",
+     "where": "round-arched foyer windows between yellow brick pilasters",
+     "approxSizeM": [
+      2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001674_pano_0000_002365"
+    },
+    {
+     "id": "pavilion-balustrade",
+     "kind": "other",
+     "where": "stone balustrade with piers",
+     "approxSizeM": [
+      16,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001674_pano_0000_002365"
+    }
+   ]
+  },
+  {
+   "tag": "w09-143",
+   "bearing": 143,
+   "lengthM": 13.8,
+   "centre": [
+    4.882315,
+    52.363971
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_02077",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "loggia",
+     "kind": "window-shape",
+     "where": "three-arched loggia over the entrance",
+     "approxSizeM": [
+      13.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02077"
+    },
+    {
+     "id": "front-balustrade",
+     "kind": "other",
+     "where": "parapet over the loggia, with vases",
+     "approxSizeM": [
+      13.8,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02077"
+    },
+    {
+     "id": "crest-group",
+     "kind": "sculpture",
+     "where": "sculpture group on the central pedestal",
+     "approxSizeM": [
+      3,
+      3
+     ],
+     "plan": "simplified",
+     "how": "three figures as plain masses with spread wings; faces and drapery left out",
+     "seenIn": "recording_2025-07-14_05-25-22_02077"
+    },
+    {
+     "id": "iron-canopy",
+     "kind": "canopy",
+     "where": "cast-iron entrance canopy on six columns, terrace railing on top",
+     "approxSizeM": [
+      16,
+      7
+     ],
+     "plan": "simplified",
+     "how": "columns, brackets, valance and railing; the lace pattern as even teeth",
+     "seenIn": "recording_2025-07-14_05-25-22_02077"
+    },
+    {
+     "id": "candelabra",
+     "kind": "other",
+     "where": "white lamps in the loggia balcony",
+     "approxSizeM": [
+      0.7,
+      1.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02077"
+    }
+   ]
+  },
+  {
+   "tag": "w10-323",
+   "bearing": 323,
+   "lengthM": 13.8,
+   "centre": [
+    4.881567,
+    52.364795
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track07_Sphere_00014",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "rabozaal-box-3",
+     "kind": "other",
+     "where": "dark ribbed hall hanging over the quay",
+     "approxSizeM": [
+      34.7,
+      35.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track07_Sphere_00014"
+    },
+    {
+     "id": "foyer-glass-3",
+     "kind": "window-shape",
+     "where": "black-framed foyer glazing under a white slab edge",
+     "approxSizeM": [
+      32,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_0939_Track07_Sphere_00014"
+    }
+   ]
+  },
+  {
+   "tag": "w11-323",
+   "bearing": 323,
+   "lengthM": 13.1,
+   "centre": [
+    4.8815905,
+    52.364311
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01869",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "fire-gable-3",
+     "kind": "other",
+     "where": "shaped gable of the former fire station",
+     "approxSizeM": [
+      6.7,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01869"
+    },
+    {
+     "id": "fire-oriel-3",
+     "kind": "other",
+     "where": "black wooden oriel on stone corbels",
+     "approxSizeM": [
+      3.2,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01869"
+    },
+    {
+     "id": "fire-lettering-3",
+     "kind": "lettering",
+     "where": "carved name band over the main door",
+     "approxSizeM": [
+      3.4,
+      0.5
+     ],
+     "plan": "simplified",
+     "how": "yellow panel without the letters",
+     "seenIn": "recording_2025-07-14_05-25-22_01869"
+    }
+   ]
+  },
+  {
+   "tag": "w12-142",
+   "bearing": 142,
+   "lengthM": 12.6,
+   "centre": [
+    4.881553,
+    52.364345
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01859",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "iron-balconies-3",
+     "kind": "balcony-ironwork",
+     "where": "two long iron escape balconies",
+     "approxSizeM": [
+      10.4,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01859"
+    },
+    {
+     "id": "cellar-arches-3",
+     "kind": "window-shape",
+     "where": "half-round cellar lights with stone hoods",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01859"
+    },
+    {
+     "id": "hoist-3",
+     "kind": "other",
+     "where": "hoist arm above the loading doors",
+     "approxSizeM": [
+      1.5,
+      3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin steel arm against the wall"
+     },
+     "seenIn": "recording_2025-07-14_05-25-22_01859"
+    }
+   ]
+  },
+  {
+   "tag": "w13-143",
+   "bearing": 143,
+   "lengthM": 8.1,
+   "centre": [
+    4.882487,
+    52.364233
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01839",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pavilion-windows-2",
+     "kind": "window-shape",
+     "where": "round-arched foyer windows between yellow brick pilasters",
+     "approxSizeM": [
+      2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01839"
+    },
+    {
+     "id": "pavilion-balustrade-2",
+     "kind": "other",
+     "where": "stone balustrade with piers",
+     "approxSizeM": [
+      16,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01839"
+    }
+   ]
+  },
+  {
+   "tag": "w14-323",
+   "bearing": 323,
+   "lengthM": 8,
+   "centre": [
+    4.8823435,
+    52.364347
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01808",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "pavilion-windows-3",
+     "kind": "window-shape",
+     "where": "round-arched foyer windows between yellow brick pilasters",
+     "approxSizeM": [
+      2,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01808"
+    },
+    {
+     "id": "pavilion-balustrade-3",
+     "kind": "other",
+     "where": "stone balustrade with piers",
+     "approxSizeM": [
+      16,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01808"
+    }
+   ]
+  },
+  {
+   "tag": "w15-142",
+   "bearing": 142,
+   "lengthM": 7.8,
+   "centre": [
+    4.881997,
+    52.3645025
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01828",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "iron-balconies-4",
+     "kind": "balcony-ironwork",
+     "where": "two long iron escape balconies",
+     "approxSizeM": [
+      10.4,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01828"
+    },
+    {
+     "id": "cellar-arches-4",
+     "kind": "window-shape",
+     "where": "half-round cellar lights with stone hoods",
+     "approxSizeM": [
+      2,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01828"
+    },
+    {
+     "id": "hoist-4",
+     "kind": "other",
+     "where": "hoist arm above the loading doors",
+     "approxSizeM": [
+      1.5,
+      3
+     ],
+     "plan": "skipped",
+     "skip": {
+      "reason": "too-small",
+      "note": "thin steel arm against the wall"
+     },
+     "seenIn": "recording_2025-07-14_05-25-22_01828"
+    }
+   ]
+  },
+  {
+   "tag": "w16-323",
+   "bearing": 323,
+   "lengthM": 7.5,
+   "centre": [
+    4.8819955,
+    52.3645015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01813",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "rabozaal-box-4",
+     "kind": "other",
+     "where": "dark ribbed hall hanging over the quay",
+     "approxSizeM": [
+      34.7,
+      35.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01813"
+    },
+    {
+     "id": "foyer-glass-4",
+     "kind": "window-shape",
+     "where": "black-framed foyer glazing under a white slab edge",
+     "approxSizeM": [
+      32,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01813"
+    }
+   ]
+  },
+  {
+   "tag": "w17-141",
+   "bearing": 141,
+   "lengthM": 6.1,
+   "centre": [
+    4.8824375,
+    52.3640215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01842",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lantern-towers",
+     "kind": "tower",
+     "where": "corner towers with steep slate roof and open stone lantern",
+     "approxSizeM": [
+      6.2,
+      29
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01842"
+    },
+    {
+     "id": "niche-statues",
+     "kind": "sculpture",
+     "where": "statue niches under a pediment",
+     "approxSizeM": [
+      2.5,
+      5
+     ],
+     "plan": "simplified",
+     "how": "standing figure as a turned mass",
+     "seenIn": "recording_2025-07-14_05-25-22_01842"
+    },
+    {
+     "id": "quoins",
+     "kind": "other",
+     "where": "alternating stone blocks on every corner",
+     "approxSizeM": [
+      1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01842"
+    }
+   ]
+  },
+  {
+   "tag": "w18-144",
+   "bearing": 144,
+   "lengthM": 6.1,
+   "centre": [
+    4.882204,
+    52.363911
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_02079",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lantern-towers-2",
+     "kind": "tower",
+     "where": "corner towers with steep slate roof and open stone lantern",
+     "approxSizeM": [
+      6.2,
+      29
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02079"
+    },
+    {
+     "id": "niche-statues-2",
+     "kind": "sculpture",
+     "where": "statue niches under a pediment",
+     "approxSizeM": [
+      2.5,
+      5
+     ],
+     "plan": "simplified",
+     "how": "standing figure as a turned mass",
+     "seenIn": "recording_2025-07-14_05-25-22_02079"
+    },
+    {
+     "id": "quoins-2",
+     "kind": "other",
+     "where": "alternating stone blocks on every corner",
+     "approxSizeM": [
+      1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_02079"
+    }
+   ]
+  },
+  {
+   "tag": "w19-189",
+   "bearing": 189,
+   "lengthM": 5.5,
+   "centre": [
+    4.882053,
+    52.3639175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01851",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "oriels",
+     "kind": "other",
+     "where": "corbelled stone oriel with its small dome on both corner turrets",
+     "approxSizeM": [
+      2.9,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01851"
+    },
+    {
+     "id": "turret-quoins",
+     "kind": "other",
+     "where": "stone corner blocks",
+     "approxSizeM": [
+      0.7,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01851"
+    }
+   ]
+  },
+  {
+   "tag": "w20-98",
+   "bearing": 98,
+   "lengthM": 5.5,
+   "centre": [
+    4.882467,
+    52.3641125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01838",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "oriels-2",
+     "kind": "other",
+     "where": "corbelled stone oriel with its small dome on both corner turrets",
+     "approxSizeM": [
+      2.9,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01838"
+    },
+    {
+     "id": "turret-quoins-2",
+     "kind": "other",
+     "where": "stone corner blocks",
+     "approxSizeM": [
+      0.7,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01838"
+    }
+   ]
+  },
+  {
+   "tag": "w21-53",
+   "bearing": 53,
+   "lengthM": 5,
+   "centre": [
+    4.8824625,
+    52.364193
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01799",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lantern-towers-3",
+     "kind": "tower",
+     "where": "corner towers with steep slate roof and open stone lantern",
+     "approxSizeM": [
+      6.2,
+      29
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01799"
+    },
+    {
+     "id": "niche-statues-3",
+     "kind": "sculpture",
+     "where": "statue niches under a pediment",
+     "approxSizeM": [
+      2.5,
+      5
+     ],
+     "plan": "simplified",
+     "how": "standing figure as a turned mass",
+     "seenIn": "recording_2025-07-14_05-25-22_01799"
+    },
+    {
+     "id": "quoins-3",
+     "kind": "other",
+     "where": "alternating stone blocks on every corner",
+     "approxSizeM": [
+      1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01799"
+    }
+   ]
+  },
+  {
+   "tag": "w22-233",
+   "bearing": 233,
+   "lengthM": 5,
+   "centre": [
+    4.8821455,
+    52.363913
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01941",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lantern-towers-4",
+     "kind": "tower",
+     "where": "corner towers with steep slate roof and open stone lantern",
+     "approxSizeM": [
+      6.2,
+      29
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01941"
+    },
+    {
+     "id": "niche-statues-4",
+     "kind": "sculpture",
+     "where": "statue niches under a pediment",
+     "approxSizeM": [
+      2.5,
+      5
+     ],
+     "plan": "simplified",
+     "how": "standing figure as a turned mass",
+     "seenIn": "recording_2025-07-14_05-25-22_01941"
+    },
+    {
+     "id": "quoins-4",
+     "kind": "other",
+     "where": "alternating stone blocks on every corner",
+     "approxSizeM": [
+      1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01941"
+    }
+   ]
+  },
+  {
+   "tag": "w23-52",
+   "bearing": 52,
+   "lengthM": 5,
+   "centre": [
+    4.8824495,
+    52.3640565
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01797",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "lantern-towers-5",
+     "kind": "tower",
+     "where": "corner towers with steep slate roof and open stone lantern",
+     "approxSizeM": [
+      6.2,
+      29
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01797"
+    },
+    {
+     "id": "niche-statues-5",
+     "kind": "sculpture",
+     "where": "statue niches under a pediment",
+     "approxSizeM": [
+      2.5,
+      5
+     ],
+     "plan": "simplified",
+     "how": "standing figure as a turned mass",
+     "seenIn": "recording_2025-07-14_05-25-22_01797"
+    },
+    {
+     "id": "quoins-5",
+     "kind": "other",
+     "where": "alternating stone blocks on every corner",
+     "approxSizeM": [
+      1,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01797"
+    }
+   ]
+  },
+  {
+   "tag": "w24-233",
+   "bearing": 233,
+   "lengthM": 4.6,
+   "centre": [
+    4.8816465,
+    52.3643635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01864",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "service-tower",
+     "kind": "other",
+     "where": "plain service tower beside the slot, mostly hidden from the street",
+     "approxSizeM": [
+      17,
+      29
+     ],
+     "plan": "simplified",
+     "how": "window positions are estimated, no clear photo",
+     "seenIn": "recording_2025-07-14_05-25-22_01864"
+    }
+   ]
+  },
+  {
+   "tag": "w25-234",
+   "bearing": 234,
+   "lengthM": 4,
+   "centre": [
+    4.8817875,
+    52.3640585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_01936",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "arched-windows-2",
+     "kind": "window-shape",
+     "where": "great round-arched windows with striped arches",
+     "approxSizeM": [
+      2.4,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01936"
+    },
+    {
+     "id": "iron-porch-2",
+     "kind": "canopy",
+     "where": "iron-roofed porch between striped piers",
+     "approxSizeM": [
+      7.5,
+      7.3
+     ],
+     "plan": "simplified",
+     "how": "filigree valance as even teeth",
+     "seenIn": "recording_2025-07-14_05-25-22_01936"
+    },
+    {
+     "id": "marnix-dormers-2",
+     "kind": "other",
+     "where": "cream dormers behind the parapet",
+     "approxSizeM": [
+      1.5,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_05-25-22_01936"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

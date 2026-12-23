@@ -1,0 +1,39 @@
+{
+ "id": "clercq-24-40",
+ "name": "De Clercqstraat 24-40",
+ "heightMetres": 17.9,
+ "bagYear": 1901,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on the rectified Gemeente Amsterdam panoramas of 2025-07-03 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#6e5d57",
+  "greyBrick": "#62524c",
+  "red": "#7f5247",
+  "ochre": "#998268",
+  "pink": "#938974",
+  "canopyGlass": "#a9bcc2",
+  "gold": "#a69070",
+  "bronze": "#765f55",
+  "blue": "#3f4a47",
+  "white": "#e4e1d6",
+  "frame": "#e2e0d4",
+  "green": "#27352e",
+  "slate": "#3f4844",
+  "copper": "#55565a",
+  "stone": "#77746e",
+  "concrete": "#3d4246",
+  "dark": "#1f2422",
+  "glass": "#3b4448"
+ },
+ "attribution": {
+  "title": "De Clercqstraat 24-40 (1901)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

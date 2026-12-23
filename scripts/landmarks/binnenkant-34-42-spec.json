@@ -1,0 +1,44 @@
+{
+ "id": "binnenkant-34-42",
+ "name": "Binnenkant 34-42",
+ "heightMetres": 19.8,
+ "galleryView": {
+  "yawDeg": 222,
+  "pitchDeg": 10
+ },
+ "bagYear": 1878,
+ "surveyedSource": "BAG pand 0363100012181949 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 9 panden",
+ "identity": {
+  "addresses": "panden 0363100012181949 Binnenkant 34; 0363100012181948 Binnenkant 35; 0363100012170519 Binnenkant 36; 0363100012170510 Binnenkant 37; 0363100012170509 Binnenkant 38; 0363100012170458 Binnenkant 39; 0363100012170459 Binnenkant 40; 0363100012170507 Binnenkant 41; 0363100012181922 Binnenkant 42 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#7d6354",
+  "ochre": "#7a5a48",
+  "pink": "#80594a",
+  "greyBrick": "#7a5f52",
+  "bronze": "#7f5a4a",
+  "gold": "#965f46",
+  "green": "#66564b",
+  "red": "#624e43",
+  "blue": "#8a91a3",
+  "copper": "#9a5a2c",
+  "sandstone": "#9a9387",
+  "stone": "#ebe7dc",
+  "concrete": "#8f8d86",
+  "frame": "#ece9e0",
+  "dark": "#2a2b2a",
+  "slate": "#6d4f42",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353"
+ },
+ "attribution": {
+  "title": "Binnenkant 34-42",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  312
+ ]
+}

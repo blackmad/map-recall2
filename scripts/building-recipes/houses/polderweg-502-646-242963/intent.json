@@ -87,7 +87,7 @@
    },
    "ground": "system",
    "palette": {
-    "brick": "#a65a44",
+    "brick": "#87675c",
     "frame": "#b8b2a2",
     "stone": "#a29d92"
    },
@@ -101,7 +101,7 @@
       0,
       5
      ],
-     "colour": "#c4ae86",
+     "colour": "#a89a86",
      "finish": "brick",
      "relief": "flush",
      "along": [
@@ -122,7 +122,7 @@
       0,
       5
      ],
-     "colour": "#c4ae86",
+     "colour": "#a89a86",
      "finish": "brick",
      "relief": "flush",
      "along": [
@@ -143,7 +143,7 @@
       0,
       5
      ],
-     "colour": "#c4ae86",
+     "colour": "#a89a86",
      "finish": "brick",
      "relief": "flush",
      "along": [
@@ -299,7 +299,7 @@
    },
    "ground": "system",
    "palette": {
-    "brick": "#a65a44",
+    "brick": "#87675c",
     "frame": "#b8b2a2",
     "stone": "#a29d92"
    },
@@ -330,7 +330,7 @@
       0,
       5
      ],
-     "colour": "#c4ae86",
+     "colour": "#a89a86",
      "finish": "brick",
      "relief": "flush",
      "along": [
@@ -390,9 +390,46 @@
    ]
   }
  ],
- "otherWalls": "window-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  9,
+  10,
+  26,
+  32,
+  37,
+  41,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  66,
+  67
+ ],
  "palette": {
-  "brick": "#c4ae86",
+  "brick": "#87675c",
   "frame": "#b8b2a2",
   "door": "#3a3c3e",
   "stone": "#a29d92"
@@ -400,9 +437,18 @@
  "notes": [
   "Kit batch 2005+ (lane kit-batch-2005-20261121), hand-authored. The archived crop w01-215 (2025-06-20) is 47 deg oblique over the 90 m SW wall (panel 2), so the wall was re-cropped in four 22.6 m segments (all-walls --segment=30 --walls=1 --suffix=s, 2019-2025): s3s and s4s (2024-09-17, 1 deg oblique) show the block; s1s (2019-05-23) and s2s (2025-06-20) show only the low brick buildings that stand in front of the NW half, so panel 2's surfaces 37/59/4/3 have no usable photo and take otherWalls.",
   "Group 0: panel 2 surface 19 (51.9-90.5 m from the NW corner) from s3s and s4s: 14 bays in three units W B B W | W B B B B W | W B B W between red piers (wall-plane windows and piers measured; the balconies project and shift in a rectified crop, so their bays come from the window gaps), six storeys under a red parapet band (the group is red brick with buff brick render panels over the three units up to 0.62 of storey 5, so the piers, ends and parapet stay red). Group 1: surface 45 (37.3-51.9 m), the glazed central stair in its red frame from s3s 2024-09-17, the buff window bays west of it assumed from the module (that part is behind scaffolding in s2s).",
-  "Unphotographed: the NE sawtooth front (panels 4-34, alternating 31/39 deg) and the end walls take otherWalls."
+  "Unphotographed: the NE sawtooth front (panels 4-34, alternating 31/39 deg) and the end walls take otherWalls.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): red-brown brick piers, buff fields."
  ],
  "closedBands": true,
  "shellRepair": true,
- "budgetTriangles": 30000
+ "budgetTriangles": 30000,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1
+  ],
+  "otherWalls": true
+ }
 }

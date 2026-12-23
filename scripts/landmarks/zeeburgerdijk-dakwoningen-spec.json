@@ -1,0 +1,31 @@
+{
+ "id": "zeeburgerdijk-dakwoningen",
+ "name": "Zeeburgerdijk homes under a tiled roof",
+ "heightMetres": 15.3,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1972,
+ "surveyedSource": "BAG pand 0363100012096397 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012096397 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "greyBrick": "#6f5f59",
+  "copper": "#a4543c",
+  "slate": "#6d6b67",
+  "sandstone": "#dcd6c4",
+  "frame": "#e2ddcd",
+  "stone": "#b9b2a3",
+  "concrete": "#8b9091",
+  "green": "#79a886",
+  "blue": "#46546f",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk homes under a tiled roof",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ }
+}

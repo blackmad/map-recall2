@@ -1,10 +1,16 @@
 import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
-import source from './beurs-berlage-footprints.json';
+import mapped from './beurs-berlage-footprints.json';
+import {buildBeursFront,drawnHere,setBack} from './beurs-berlage-front';
 type Colour=Parameters<BuildingTools['add']>[1];
 /** Original Berlage exchange, built from forty current mapped roof/tower parts. */
 export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
  const {add,box}=b;
+ // The Beursplein front, the corner on the Beursstraat and the Damrak porch have walls of their own (beurs-berlage-front.ts):
+ // the massing stops behind them, and the slivers of the 14 m residual along them go.
+ const rings=(polys:number[][][][])=>polys.map(p=>p.map(setBack));
+ const source={...mapped,parts:mapped.parts.map(part=>part.osmId==='w749918639'?part:{...part,localPolygons:rings(part.localPolygons),roofPolygons:rings(part.roofPolygons)}),
+  residualParentPolygons:mapped.residualParentPolygons.filter(p=>!p[0].some((q,i)=>i&&Math.hypot(q[0]-p[0][i-1][0],q[1]-p[0][i-1][1])>1.5&&drawnHere(p[0][i-1],q)))} as unknown as typeof mapped;
  function shape(rings:number[][][]){const s=new T.Shape(rings[0].map(p=>new T.Vector2(p[0],p[1])));for(const ring of rings.slice(1))s.holes.push(new T.Path(ring.map(p=>new T.Vector2(p[0],p[1]))));return s;}
  function mesh(v:number[],c:Colour){if(!v.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();add(g,c);}
  // Explicit roof panels own the top surface. Retain extrusion walls/bottoms,
@@ -31,7 +37,7 @@ export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
    return top;
   };
   if(tags['roof:shape']==='pyramidal'){
-   const [x0,z0,x1,z1]=part.bounds,cx=(x0+x1)/2,cz=(z0+z1)/2;
+   const own=part.localPolygons[0][0],[x0,z0,x1,z1]=[Math.min(...own.map(q=>q[0])),Math.min(...own.map(q=>q[1])),Math.max(...own.map(q=>q[0])),Math.max(...own.map(q=>q[1]))],cx=(x0+x1)/2,cz=(z0+z1)/2;
    for(const p of part.localPolygons){const v:number[]=[];for(let i=0;i<p[0].length-1;i++)v.push(p[0][i][0],eaves,p[0][i][1],p[0][i+1][0],eaves,p[0][i+1][1],cx,top,cz);mesh(v,tags['roof:material']==='metal'?'frame':'red');}
   }else{
    for(const p of part.roofPolygons){const g=new T.ShapeGeometry(shape(p)),v=g.getAttribute('position');for(let i=0;i<v.count;i++){const x=v.getX(i),z=v.getY(i);v.setXYZ(i,x,roofHeight(x,z),z);}g.computeVertexNormals();add(g,glass?'glass':tags['roof:material']==='roof_tiles'?'red':'frame');}
@@ -108,7 +114,7 @@ export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
  // Exterior facade only. Source partitions and low interior courts are not
  // decorated or raised to the external wall height.
  for(let i=0;i<ring.length-1;i++){
-  const p=ring[i],q=ring[i+1],dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<2.3)continue;
+  const p=ring[i],q=ring[i+1],dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<2.3||drawnHere(p,q))continue;
   const a=-Math.atan2(dz,dx)+(winding>0?Math.PI:0),nx=Math.sin(a),nz=Math.cos(a),mx=(p[0]+q[0])/2,mz=(p[1]+q[1])/2;
   const covering=source.parts.filter(part=>!part.properties.min_height&&part.localPolygons.some(poly=>inside(mx-nx*.25,mz-nz*.25,poly[0])));
   const h=covering.length?Math.max(...covering.map(part=>Number(part.properties.height)-Number(part.properties['roof:height']||0))):14,tower=h>=30;
@@ -133,10 +139,12 @@ export function buildBeursBerlage(_w:number,_d:number,b:BuildingTools){
  const tw=Math.sign(r.slice(0,-1).reduce((s,p,i)=>s+p[0]*r[i+1][1]-r[i+1][0]*p[1],0))||1;
  for(let i=0;i<r.length-1;i++){
   const p=r[i],q=r[i+1],dx=q[0]-p[0],dz=q[1]-p[1],len=Math.hypot(dx,dz);if(len<5)continue;const a=-Math.atan2(dz,dx)+(tw>0?Math.PI:0),nx=Math.sin(a),nz=Math.cos(a),x=(p[0]+q[0])/2+nx*.14,z=(p[1]+q[1])/2+nz*.14;
-  box(x-nx*.08,26.1,z-nz*.08,4.8,4.8,.30,'stone',a);box(x+nx*.12,26.35,z+nz*.12,4.3,4.3,.12,'blue',a);
-  add(new T.CylinderGeometry(1.7,1.7,.14,16).rotateX(Math.PI/2),'gold',x+nx*.23,28.5,z+nz*.23,a);add(new T.CylinderGeometry(1.5,1.5,.15,16).rotateX(Math.PI/2),'red',x+nx*.33,28.5,z+nz*.33,a);
-  for(let k=0;k<12;k++){const t=k*Math.PI/6,u=1.25*Math.sin(t),v=1.25*Math.cos(t);box(x+nx*.44+Math.cos(a)*u,28.4+v,z+nz*.44-Math.sin(a)*u,.1,.22,.07,'gold',a);}box(x+nx*.46,28.5,z+nz*.46,.12,1.15,.08,'gold',a);
+  box(x+nx*.02,26.6,z+nz*.02,4.7,4.7,.30,'stone',a);for(const [u,v] of [[-1.85,-1.85],[1.85,-1.85],[-1.85,1.85],[1.85,1.85]])box(x+nx*.18+Math.cos(a)*u,28.6+v,z+nz*.18-Math.sin(a)*u,.7,.7,.1,'gold',a);
+  add(new T.CylinderGeometry(1.95,1.95,.14,20).rotateX(Math.PI/2),'gold',x+nx*.23,28.95,z+nz*.23,a);add(new T.CylinderGeometry(1.75,1.75,.15,20).rotateX(Math.PI/2),'pink',x+nx*.33,28.95,z+nz*.33,a);
+  for(let k=0;k<12;k++){const t=k*Math.PI/6,u=1.38*Math.sin(t),v=1.38*Math.cos(t);box(x+nx*.44+Math.cos(a)*u,28.84+v,z+nz*.44-Math.sin(a)*u,.1,.22,.07,'gold',a);}box(x+nx*.46,28.95,z+nz*.46,.12,1.15,.08,'gold',a);
+  add(new T.CylinderGeometry(.95,.95,.06,16).rotateX(Math.PI/2),'stone',x+nx*.42,28.95,z+nz*.42,a);
   arch(x,33,z,3.2,5.2,a,'stone',.17);arch(x+nx*.12,33.15,z+nz*.12,2.9,4.95,a,'dark',.05);
   for(let j=0;j<5;j++)box(p[0]+dx*(j+.5)/5,38.8,p[1]+dz*(j+.5)/5,.75,.65,.35,'stone',a);
  }
+ buildBeursFront(b);
 }

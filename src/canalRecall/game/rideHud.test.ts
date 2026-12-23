@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { hudLayout } from '../hudLayout.ts';
+import { resolveViewport } from '../viewport.ts';
+import { needleDegrees, rideHudModel, type RideHudInput } from './rideHud.ts';
+
+const input: RideHudInput = {
+  compact: false, stacked: false, street: 'Spui', hidden: false, neighborhood: 'Centrum', reveal: false,
+  score: '0 / 0 named', attempts: 0, rule: '', feedback: '', goal: null,
+};
+
+test('a ride that has asked nothing shows no score', () => {
+  assert.deepEqual(rideHudModel(input).notes, []);
+  assert.deepEqual(rideHudModel({ ...input, score: '1 / 1 named', attempts: 1 }).notes, [{ id: 'score', text: '1 / 1 named' }]);
+  assert.deepEqual(rideHudModel({ ...input, score: null, attempts: 3 }).notes, []);
+});
+
+test('the name under question never reaches the page', () => {
+  const model = rideHudModel({ ...input, street: 'Rozengracht', hidden: true });
+  assert.equal(model.here?.hidden, true);
+  assert.ok(!JSON.stringify(model).includes('Rozengracht'));
+});
+
+test('an unnamed way shows the neighbourhood, and nowhere shows nothing', () => {
+  assert.deepEqual(rideHudModel({ ...input, street: '' }).here, { name: 'Centrum' });
+  assert.equal(rideHudModel({ ...input, street: '', neighborhood: '' }).here, null);
+});
+
+test('the needle points up for straight ahead and turns in steps', () => {
+  assert.equal(needleDegrees(-Math.PI / 2), 0);
+  assert.equal(needleDegrees(0), 92);
+  assert.equal(needleDegrees(Math.PI), 272);
+  assert.equal(needleDegrees(null), null);
+  assert.equal(needleDegrees(-Math.PI / 2 + 0.01), needleDegrees(-Math.PI / 2 + 0.02));
+});
+
+test('on a portrait phone the minimap sits under the cards, however tall they are', () => {
+  const viewport = resolveViewport({ windowWidth: 390, windowHeight: 844, touch: true });
+  for (const rideCards of [{ here: 60, goal: 103 }, { here: 44, goal: 0 }, { here: 90, goal: 160 }]) {
+    const layout = hudLayout({ viewport, tripWidth: 180, rideCards });
+    assert.ok(layout.minimap.y >= layout.recall.y + rideCards.here + rideCards.goal, JSON.stringify(rideCards));
+  }
+});

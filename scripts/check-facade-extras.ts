@@ -15,7 +15,7 @@ import { resetWallPaletteFlag } from '../src/canalRecall/look/wallFamilies.ts';
 import { BAY_ENTRIES, bayVariant, paintedLayers } from '../src/canalRecall/bayLook.ts';
 import { bayVariantOpenings } from '../src/canalRecall/facadeOpenings.ts';
 import { noHouseFlagDiceOn } from '../src/canalRecall/shopProps/flags.ts';
-import { ERA_SHAPE } from '../src/canalRecall/look/eraWindows.ts';
+import { ERA_SHAPE, SHUTTERED_OCCUPANCY } from '../src/canalRecall/look/eraWindows.ts';
 import { extrasGridOn } from '../src/canalRecall/shopFixFlags.ts';
 import { garageFitOn } from '../src/canalRecall/feedbackLateFlags.ts';
 
@@ -31,7 +31,7 @@ const EXPLICIT_COMPONENTS: Partial<Record<string, NonNullable<ExtraContext['reci
 };
 // Components the dice never pick (p 0): drawn only when a register or a spec forces them (registerForce; houseSpec/routeAFields.ts), still built and checked here.
 // row-cornice, row-heads: house rows (lane R), drawn only when a row series states them (rowDress); never rolled.
-const FORCED_ONLY = new Set(['vertical-fins', 'rusticated-plinth', 'scaffolding', 'climbing-ivy', 'eared-surrounds', 'speklagen', 'row-cornice', 'row-heads', 'row-rustication', 'row-balcony', 'row-porch', 'row-stoop', 'row-glazing', 'row-shopfront', 'row-erker', 'row-floors', 'row-ground-wall', 'row-basement', 'row-sash', 'row-doorcase',
+const FORCED_ONLY = new Set(['read-bay', 'vertical-fins', 'rusticated-plinth', 'scaffolding', 'climbing-ivy', 'eared-surrounds', 'speklagen', 'row-cornice', 'row-heads', 'row-rustication', 'row-balcony', 'row-porch', 'row-stoop', 'row-glazing', 'row-shopfront', 'row-erker', 'row-floors', 'row-ground-wall', 'row-basement', 'row-sash', 'row-doorcase',
   // A converted pakhuis' loading-door bays (Prinseneiland, #516): stated by a row's design, never rolled.
   'row-warehouse-bay',
   // Generated housing of 1945-1984 (2026-12-22): the block's own draw in postwarKit/fronts.ts, never generic probability.
@@ -66,13 +66,17 @@ const rowDressFor = (c: ExtraContext): ExtraContext => {
 const STATED_FRONT: Readonly<Record<string, PostwarFront>> = { 'postwar-balcony-stacks': { balcony: 'framed', front: 'panel', frontHex: '#e4e2da' }, 'postwar-floor-bands': { bands: true }, 'postwar-window-panels': { panelHex: '#c3c8c8' }, 'postwar-closed-ground': { ground: 'garages', groundHex: '#2f5f93' } };
 const componentWall = (id: string, style: FacadeStyle): ExtraContext => {
   const recipe = EXPLICIT_COMPONENTS[id];
-  const c = wall(style, 'h1', recipe ? { recipe, openings: recipeBayOpenings('h1', recipe), streetSide: true } : {});
+  // Shutters need the shuttered design's piers (look/eraWindows.ts): the fixture is a house that draws it.
+  const house = id === 'shutters-3d' ? Array.from({ length: 256 }, (_, i) => `h${i}`).find(h => Math.abs(bayLookOpenings(h, 'canal').upper.width - SHUTTERED_OCCUPANCY / 2) < 1e-9)! : 'h1';
+  const c = wall(style, house, recipe ? { recipe, openings: recipeBayOpenings('h1', recipe), streetSide: true } : {});
   // Post-war colour kit components draw only with a pand's read (postwarKit/kit.ts); give them a measured-looking one.
   if (id.startsWith('postwar-') && !STATED_FRONT[id]) return { ...c, streetSide: true, postwarKit: { balconyHex: '#3f4244', pierHex: '#d9d4c8', ...(id === 'postwar-stair-glazing' ? { stair: 'glazed-strip' as const } : {}), ...(id === 'postwar-white-erkers' ? { erker: 'white-glass' as const } : {}), ...(id === 'postwar-brick-erkers' ? { erker: 'brick' as const } : {}) } };
   // Generated housing's own fronts (postwarKit/fronts.ts) draw only what the block's draw states.
   if (STATED_FRONT[id]) return { ...c, streetSide: true, f: { ...c.f, len: 15 }, layout: { ...c.layout, bays: 5, bayWidthM: 3 }, postwarFront: STATED_FRONT[id] };
   // Corner pieces stand only at a street corner (cornerFit, lane feedback-late-20261211): the fixture wall ends on one.
   if (id === 'corner-sculpture' || id === 'school-tower') return { ...c, streetCornerEnds: { start: false, end: true } };
+  // A read bay stands only where a photograph of the row shows one (houseLine/readFronts.ts).
+  if (id === 'read-bay') return { ...c, streetSide: true, readBay: true };
   return id.startsWith('row-') ? rowDressFor(c) : c;
 };
 const finite = (s: ExtraSink, what: string) => {
@@ -84,7 +88,7 @@ assert.equal(new Set([...WALL_COMPONENTS, ...ROOF_COMPONENTS].map(c => c.id)).si
 // Openings follow the painters (bayTextures.ts / facadeCells.ts).
 const two = Array.from({ length: 64 }, (_, i) => `b${i}`).map(id => bayLookOpenings(id, 'canal')).find(o => o.upper.axes.length === 2)!;
 assert.deepEqual(two.upper.axes, [0.25, 0.75], 'two bay-look canal windows on the quarter axes');
-// The measured canal window (look/eraWindows.ts): 0.67 of the storey, on the painter's centre line at 154 of 310 px.
+// The measured canal window (look/eraWindows.ts): its share of the storey, on the painter's centre line at 154 of 310 px.
 assert.ok(Math.abs((two.upper.sill + two.upper.head) / 2 - 154 / 310) < 1e-9 && Math.abs(two.upper.head - two.upper.sill - ERA_SHAPE.canal.height) < 1e-9, 'bay-look window takes the measured share of the storey');
 assert.ok(Math.abs(two.upper.width - ERA_SHAPE.canal.occupancy / 2) < 1e-9, 'bay-look window takes the measured share of its axis');
 assert.ok(new Set(Array.from({ length: 64 }, (_, i) => bayLookOpenings(`b${i}`, 'canal').upper.axes.length)).size >= 2, 'bay-look window count varies by house');

@@ -88,7 +88,7 @@
     "mount": "cornice"
    },
    "palette": {
-    "brick": "#9a5a44",
+    "brick": "#9a6f60",
     "frame": "#8ea8b4",
     "stone": "#c8c0ac",
     "glass": "#46545c"
@@ -110,7 +110,7 @@
     "canopy": true
    },
    "palette": {
-    "brick": "#a89070",
+    "brick": "#a89274",
     "frame": "#8ea8b4",
     "stone": "#c8c0ac"
    },
@@ -120,13 +120,69 @@
    ]
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  4,
+  5,
+  8,
+  10,
+  11,
+  14,
+  28,
+  29,
+  31,
+  36,
+  39,
+  41,
+  42,
+  45,
+  46,
+  49,
+  50,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  67,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  79,
+  80,
+  82,
+  83,
+  84,
+  85,
+  86,
+  88,
+  89,
+  91,
+  92,
+  96,
+  97,
+  98
+ ],
  "roof": {
   "material": "slate",
   "flatHex": "#e3e3e1"
  },
  "palette": {
-  "brick": "#a89070",
+  "brick": "#a89274",
   "frame": "#9ab0b8",
   "door": "#2a2a2a",
   "stone": "#c8c0ac",
@@ -138,8 +194,11 @@
   "date": "2026-10-14",
   "groups": [
    0,
-   1
-  ]
+   1,
+   2,
+   3
+  ],
+  "otherWalls": true
  },
  "notes": [
   "Apollolaan 4 / Stadionweg 5 (BAG pand 0363100012134507, built 1934, 98 3DBAG wall surfaces, roof max 14.5 m): the Apollohal, the 1934 sports hall of the Olympic quarter in Amsterdam-Zuid: a long brick hall with a glazed clerestory and a curved glass roof edge, flanked by two-storey brick annexes with round windows and a canopied glass entrance on the Stadionweg side. Photographed: the long south-west flank (w01-231, 2017-04-19), the north-west annexes and glazed gable (w04-321 and w05-321, 2020-05-13) and the glazed entrance (w06-231, 2024-11-05); w02-51 and w03-51 have no panorama within 35 m.",

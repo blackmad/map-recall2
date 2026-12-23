@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-100-122",
+ "pand": "0363100012179725",
+ "brief": "scripts/landmarks/haarlemmerstraat-100-122-brief.md",
+ "signature": [
+  "b110-gable",
+  "b116-block",
+  "b106-frame",
+  "b104-cornice",
+  "b102-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 5,
+   "centre": [
+    4.89091,
+    52.380652
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02160",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b122-cornice",
+     "kind": "other",
+     "where": "122: white entablature on consoles",
+     "approxSizeM": [
+      5,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "entablature, volute"
+    },
+    {
+     "id": "b116-block",
+     "kind": "other",
+     "where": "116-120: raised brick middle with corbelled hoods and balconies",
+     "approxSizeM": [
+      14.5,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "slabs"
+    },
+    {
+     "id": "b116-doors",
+     "kind": "other",
+     "where": "116-120: oak doors in the stone street floor",
+     "approxSizeM": [
+      13,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "slabs"
+    },
+    {
+     "id": "b116-pole",
+     "kind": "other",
+     "where": "116-120: flagpole",
+     "approxSizeM": [
+      0.15,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "slab"
+    },
+    {
+     "id": "b112-cornice",
+     "kind": "other",
+     "where": "112-114: cream entablature with carved ends",
+     "approxSizeM": [
+      7.1,
+      2.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "entablature, volute"
+    },
+    {
+     "id": "b112-dormer",
+     "kind": "other",
+     "where": "112-114: round-topped loft dormer",
+     "approxSizeM": [
+      1.4,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "dormer"
+    },
+    {
+     "id": "b110-gable",
+     "kind": "crest",
+     "where": "110: neck gable with carved wings and round crown",
+     "approxSizeM": [
+      7.2,
+      5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "b110-ovals",
+     "kind": "relief",
+     "where": "110: two oval stones in carved frames",
+     "approxSizeM": [
+      0.5,
+      1.2
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "slabs, poly"
+    },
+    {
+     "id": "b106-frame",
+     "kind": "other",
+     "where": "106-108: open concrete frame with balconies",
+     "approxSizeM": [
+      6.8,
+      10.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "slabs, openings"
+    },
+    {
+     "id": "b106-date",
+     "kind": "sign",
+     "where": "106-108: ANNO 2000",
+     "approxSizeM": [
+      1,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "letters"
+    },
+    {
+     "id": "b104-cornice",
+     "kind": "other",
+     "where": "104: heavy cream cornice",
+     "approxSizeM": [
+      7.3,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "entablature"
+    },
+    {
+     "id": "b102-gable",
+     "kind": "crest",
+     "where": "102: brown bell gable",
+     "approxSizeM": [
+      4.8,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "bellGable"
+    },
+    {
+     "id": "b100-dormer",
+     "kind": "other",
+     "where": "100: white loft dormer over the cornice",
+     "approxSizeM": [
+      1.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000008",
+     "how": "dormer"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

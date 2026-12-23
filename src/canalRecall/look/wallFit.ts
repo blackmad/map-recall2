@@ -16,6 +16,7 @@
 // walls are not brick and pass through. `?wallFit=0` is the walls as they were.
 
 import { labToRgb, rgbToLab } from './brickTone.js';
+import type { ReadBrick } from './stockBrickRead.ts';
 
 type FlagGlobals = { __canalRecallWallFit?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
 
@@ -68,7 +69,45 @@ export function fitWallHex(hex: string, on = wallFitOn()): string {
 /** The brick and red brick a hand-made model draws when its author stated no colour (build-manual-landmarks.ts `palette`): 166
  *  of the 986 models on 2026-12-22, Foam's houses among them. Nobody read them off a photo. */
 const STOCK_BRICKS: ReadonlySet<string> = new Set(['#9a5240', '#ac624e']);
+/** The same model's wall when somebody read its brick off a photo (stockBrickRead.ts); a stated colour is returned as it is. */
+export function readStockBrick(hex: string, read: ReadBrick | null | undefined): string {
+  const h = hex.toLowerCase();
+  if (read?.stated?.hex === h) return read.stated.brick;
+  return !read || !STOCK_BRICKS.has(h) ? hex : h === '#9a5240' ? read.brick : read.accent;
+}
+/** A street block's house whose photo shows another brick than it was built with, or null. It outranks a measured wall: the pixel
+ *  reader that measured it is what the reading corrects, so the caller drops that wall's source, white point and exposure too. */
+export function readHouseWall(hex: string, read: ReadBrick | null | undefined): string | null {
+  return read?.walls?.get(hex.toLowerCase()) ?? null;
+}
 /** A model's stock brick, fitted like a generated wall, so it does not stand orange beside its neighbours. Stated colours stay. */
 export function fitStockBrick(hex: string, on = wallFitOn()): string {
   return on && STOCK_BRICKS.has(hex.toLowerCase()) ? fitWallHex(hex, true) : hex;
+}
+
+/** Past this it is no brick at all but a painted or enamelled red (Klimhal, Volkshotel): those keep their colour. */
+const PAINT_FROM_C = 48;
+/** A dark, deep red is paint sooner: Geldersekade 114 is painted #7a2a22 in its photo. Red brick states a lighter or weaker one. */
+const RED_PAINT = { hueBelow: 38, fromC: 40, lightBelow: 33 } as const;
+/** The strongest chroma a fitted red brick wall is drawn with, after the city tint has lifted it. */
+export const DRAWN_BRICK_CAP = 27;
+const chromaHue = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16), [L, a, b] = rgbToLab([(n >> 16) & 255, (n >> 8) & 255, n & 255]);
+  return { L, a, b, C: Math.hypot(a, b), h: Math.atan2(b, a) * 180 / Math.PI };
+};
+/** A red or orange brick over the cap that also came out this light was lifted twice: half of what lies above goes. */
+const BRIGHT_BRICK = { fromL: 58, keep: 0.5, hueBelow: 70 } as const;
+/**
+ * The drawn colour of a brick the author of a hand-made model stated without measuring it, no stronger than the reddest wall
+ * the city draws from photographs. 253 of the 1,219 models with a brick stated one past that on 2026-12-22, up to twice as
+ * strong, and the lift of dark bricks (cityLook.ts) made them stronger still: Bilderdijkstraat's brown rows drew orange.
+ * Lightness and hue stay as stated. `trimL`: the last pass, after the wall gain of a street chunk (cityLook.ts slotTintBytes), which
+ * had pushed bricks past the cap again; it also trims the lightness that gain left (BRIGHT_BRICK).
+ */
+export function capModelBrick(drawn: string, stated: string, on = wallFitOn(), trimL = false): string {
+  if (!on || !/^#[0-9a-f]{6}$/i.test(stated) || !/^#[0-9a-f]{6}$/i.test(drawn)) return drawn;
+  const s = chromaHue(stated), d = chromaHue(drawn);
+  if (d.C <= DRAWN_BRICK_CAP || s.C > PAINT_FROM_C || (s.h < RED_PAINT.hueBelow && s.C > RED_PAINT.fromC && s.L < RED_PAINT.lightBelow) || s.h < BRICK_HUES[0] || s.h > BRICK_HUES[1]) return drawn;
+  const k = DRAWN_BRICK_CAP / d.C, L = trimL && d.h < BRIGHT_BRICK.hueBelow && d.L > BRIGHT_BRICK.fromL ? BRIGHT_BRICK.fromL + (d.L - BRIGHT_BRICK.fromL) * BRIGHT_BRICK.keep : d.L;
+  return '#' + labToRgb([L, d.a * k, d.b * k]).map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
 }

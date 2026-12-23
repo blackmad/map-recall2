@@ -4,7 +4,9 @@ import '../testing/glassViewOff.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { sunlitMeasuredWall } from './sunny.ts';
-import { fitStockBrick } from './wallFit.ts';
+import { DRAWN_BRICK_CAP, fitStockBrick } from './wallFit.ts';
+import { rgbToLab } from './brickTone.js';
+import { chunkWallExposure } from './chunkWallExposure.ts';
 import * as THREE from 'three';
 import { MATERIAL_SLOTS, CITY_ROOF, cityMeasuredGlassTint, cityTint, hexToRgb, rgbToHsl, PHOTO_WALL_CELL_MEAN, BRICK_CELL_MEAN, rgbToHex } from './palette.ts';
 import { BOX_PANE_UV, cityProgramKey, createCityLookMaterial, createCityUniforms, BRICK20_FROM, CITY_LIT_LEVEL, CITY_LIT_LEVELS, cityLitLevel, cityLookTint, SLOT_LAYERS, SLOT_LAYER_COUNT, cityLookEnabled, createCityLook, slotLayerOf, slotLayerBytes, slotParams, slotForMaterial, slotTintBytes, variantDefines, variantKey, type CityVariant } from './cityLook.ts';
@@ -67,7 +69,7 @@ test('variants: one program per (lit, kind, uv, highlight); side does not split 
   const own = (v: CityVariant) => Object.keys(variantDefines(v)).filter(k => !k.startsWith('HL_')).sort();
   assert.deepEqual(own({ lit: false, kind: 'slot', uv: 'box', highlight: true }), ['CITY_BOX_UV', 'CITY_HIGHLIGHT', 'CITY_SLOT', 'CITY_SLOT_COUNT']);
   // Lit: box UVs and the highlight state are uniforms (cityVariantUniforms), not defines.
-  assert.deepEqual(own({ lit: true, kind: 'slot', uv: 'box', highlight: true }), ['CITY_SLOT', 'CITY_SLOT_COUNT', 'CITY_VARIANT_UNIFORMS']);
+  assert.deepEqual(own({ lit: true, kind: 'slot', uv: 'box', highlight: true }), ['CITY_SCAN', 'CITY_SLOT', 'CITY_SLOT_COUNT', 'CITY_VARIANT_UNIFORMS']);
   assert.deepEqual(own({ lit: false, kind: 'chunk' }), ['CITY_SLOT_COUNT']);
 });
 
@@ -234,6 +236,8 @@ test('measured brick/accent: cell x tint lands on the authored hex; every unmeas
   const base = { materialSlot: 'brick', tint: '#3a2a28' };
   assert.deepEqual(slotForMaterial({ userData: { ...base, tintSource: 'measured' } }, false), { slot: 'brick', tint: '#3a2a28', inferred: false, source: 'measured' });
   assert.deepEqual(slotForMaterial({ userData: base }, false), { slot: 'brick', tint: '#3a2a28', inferred: false });
+  // Sign lettering keeps its own texture, also on models exported with a slot on it (Holocaust museum, 2026-12-22: the name was a black board).
+  assert.equal(slotForMaterial({ userData: { ...base, signLabel: true } }, true), null);
   assert.equal(slotForMaterial({ userData: { ...base, tintSource: 'prior' } }, false)!.source, undefined);
   // dress writes the measured tint into the geometry attribute.
   const city = createCityLook(THREE, { brick: null });
@@ -351,4 +355,30 @@ test('window grid: the flag rides on wall slot ordinals only, and absent changes
   // The GLB extra reaches the hints; a material without it is read as before.
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433', windowGrid: true } }, false), { slot: 'brick', tint: '#884433', inferred: false, windowGrid: true });
   assert.deepEqual(slotForMaterial({ userData: { materialSlot: 'brick', tint: '#884433' } }, false), { slot: 'brick', tint: '#884433', inferred: false });
+});
+
+test("an open bay's dark lining keeps its place on screen and gives way to the shop's room", () => {
+  const uniforms = createCityUniforms(THREE), slot: CityVariant = { lit: true, kind: 'slot', uv: 'box' };
+  const plain = createCityLookMaterial(THREE, slot, uniforms), lining = createCityLookMaterial(THREE, { ...slot, lining: true }, uniforms);
+  assert.ok('CITY_LINING' in lining.defines); assert.ok(!('CITY_LINING' in plain.defines));
+  assert.notEqual(lining.customProgramCacheKey(), plain.customProgramCacheKey());
+  const lib = THREE.ShaderLib.lambert, shader = { vertexShader: lib.vertexShader, fragmentShader: lib.fragmentShader, uniforms: THREE.UniformsUtils.clone(lib.uniforms) };
+  lining.onBeforeCompile(shader, null);
+  assert.match(shader.vertexShader, /#ifdef CITY_LINING[\s\S]*gl_Position\.z = /); assert.doesNotMatch(shader.vertexShader, /gl_Position\.[xyw]+ =/);
+});
+test('sign letters keep the font texture they are cut from, whatever slot their colour was given', () => {
+  const material = Object.assign(new THREE.MeshStandardMaterial({ map: new THREE.Texture() }), { userData: { signLabel: true, materialSlot: 'stucco', tint: '#ebe7e2' } });
+  assert.equal(slotForMaterial(material, true), null);
+  assert.equal(slotForMaterial(Object.assign(material, { userData: { materialSlot: 'stucco', tint: '#ebe7e2' } }), true)?.slot, 'stucco');
+});
+
+test('a chunk wall stays under the brick cap after its photo gain, measured or not', () => {
+  const chroma = ([r, g, b]: readonly number[]) => { const [, a, c] = rgbToLab([r, g, b]); return Math.hypot(a, c); };
+  const nassau = chunkWallExposure('face-nassau-145-152');
+  for (const [hex, source] of [['#9c674a', 'measured'], ['#a77457', 'measured'], ['#9c674a', null]] as const) {
+    const free = slotTintBytes('brick', hex, source, 'sunny', '#b8b897', nassau), held = slotTintBytes('brick', hex, source, 'sunny', '#b8b897', nassau, false, true);
+    assert.ok(chroma(held) <= DRAWN_BRICK_CAP + 0.7, `${hex} draws chroma ${chroma(held).toFixed(1)}`);
+    if (source) assert.ok(chroma(free) > 35, 'the fault: the gain alone draws orange');
+  }
+  assert.deepEqual(slotTintBytes('brick', '#745243', 'measured', 'sunny', '#bbb99a', nassau, false, true), slotTintBytes('brick', '#745243', 'measured', 'sunny', '#bbb99a', nassau), 'a brown wall is untouched');
 });

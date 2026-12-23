@@ -6,9 +6,10 @@ import fs from 'node:fs';
 import * as T from 'three';
 import {compileBuilding, resolveIntent} from './compile.ts';
 import {validateIntent} from './intent.ts';
+import {kitIntent} from './recipeFixtures.ts';
 import type {BuildingFacts} from './facts.ts';
 
-const raw = (id: string) => JSON.parse(fs.readFileSync(`scripts/building-recipes/houses/${id}/intent.json`, 'utf8'));
+const raw = kitIntent;
 const facts = (id: string): BuildingFacts => JSON.parse(fs.readFileSync(`scripts/building-recipes/houses/${id}/facts.json`, 'utf8'));
 const withFront = (patch: Record<string, unknown>) => { const i = raw('bilder-153622'); Object.assign(i.fronts[0], patch); return i; };
 const tris = (g: T.Object3D) => { let n = 0; g.traverse(o => { if (o instanceof T.Mesh) n += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; }); return n; };

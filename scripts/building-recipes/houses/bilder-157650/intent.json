@@ -25,11 +25,10 @@
    "storeys": 5,
    "bays": 2,
    "doorBay": 0,
-   "shopfront": {
-    "colour": "dark-green",
-    "fascia": false
-   },
-   "bands": "storey"
+   "bands": "storey",
+   "retailSlot": {
+    "paint": "dark-green"
+   }
   }
  ],
  "roof": {

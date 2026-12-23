@@ -10,6 +10,7 @@ import '../world/useBrowserMath.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PreviewSession } from '../house-preview/preview.ts';
+import { officeFront } from '../../src/canalRecall/industrial/officeFronts.ts';
 import { meshBuildingFor } from '../../src/canalRecall/threeBuildingFeatures.ts';
 
 const [part, parts] = (process.argv.find(a => a.startsWith('--part='))?.slice(7) ?? '0/1').split('/').map(Number);
@@ -29,6 +30,8 @@ for (const tile of tiles) for (const { styled } of await session.rows(tile)) {
   // A shed or garage draws no window: it keeps a bare wall, so nothing of it changes.
   if (b.bare || b.plainWalls || p.gardenShed) { add('bare'); continue; }
   add('windows');
+  // An office read off its photo (industrial/officeFronts.ts) keeps its own windows: this stays absent.
+  if (officeFront(id)) add('read offices');
   if (b.heightM - b.minHeightM < 4.5) add('one storey');
   if (b.readBalconies) add('readBalconies');
   if (b.postwarFront?.balcony) add(`balcony ${b.postwarFront.balcony}`);

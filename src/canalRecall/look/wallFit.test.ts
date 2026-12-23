@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { bayLookFor } from '../bayLook.ts';
 import { brickToneHex } from './c19Windows.ts';
-import { FIT_TONE, WALL_FIT_CAP, fitStockBrick, fitWallHex, wallFitOn } from './wallFit.ts';
+import FACE_WALLS from './face-walls.json' with { type: 'json' };
+import { FIT_TONE, WALL_FIT_CAP, DRAWN_BRICK_CAP, capModelBrick, fitStockBrick, fitWallHex, readHouseWall, readStockBrick, wallFitOn } from './wallFit.ts';
+import { STATED_BRICK_MODELS, STOCK_BRICK_MODELS, STOCK_BRICK_TONES, readBrickOf } from './stockBrickRead.ts';
+import { rgbToLab } from './brickTone.ts';
+import { cityLookTint } from './cityLook.ts';
+import fs from 'node:fs';
 import { labOf, wallFamilyFor } from './wallFamilies.ts';
 import TABLE from './wall-families.json' with { type: 'json' };
 
@@ -50,4 +55,58 @@ test('a hand-made model with no stated colour draws the fitted brick, a stated o
   assert.notEqual(fitStockBrick('#9a5240', true), '#9a5240');
   assert.equal(fitStockBrick('#8c5b4d', true), '#8c5b4d');
   assert.equal(fitStockBrick('#9a5240', false), '#9a5240');
+});
+
+test('a model that states no brick draws the one read off its photo; a stated brick stays', () => {
+  const read = readBrickOf('portuguese-synagogue');
+  assert.equal(readStockBrick('#9A5240', read), STOCK_BRICK_TONES.B.brick);
+  assert.equal(readStockBrick('#ac624e', read), STOCK_BRICK_TONES.B.accent);
+  assert.equal(readStockBrick('#8c5b4d', read), '#8c5b4d');
+  assert.equal(readBrickOf('het-schip'), null, 'Het Schip is red brick: it keeps the fitted stock brick');
+  assert.equal(readStockBrick('#9a5240', null), '#9a5240');
+  for (const id of STOCK_BRICK_MODELS) assert.ok(fs.existsSync(`public/canal-drive/models/${id}.glb`), id);
+});
+
+test('a stated model brick is drawn no stronger than a photographed one; quiet bricks and red paint keep their colour', () => {
+  const chroma = (hex: string) => { const [, a, b] = rgbToLab([1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))); return Math.hypot(a, b); };
+  assert.ok(chroma(capModelBrick('#8c4c39', '#6b3a2c', true)) <= DRAWN_BRICK_CAP + 0.5);
+  assert.ok(chroma(cityLookTint('brick', '#6b3a2c', undefined, undefined, undefined, false, true)) <= DRAWN_BRICK_CAP + 0.5);
+  assert.equal(capModelBrick('#947360', '#7b6050', true), '#947360');
+  assert.equal(capModelBrick('#b4423c', '#a8261f', true), '#b4423c');
+  assert.equal(capModelBrick('#8c4c39', '#6b3a2c', false), '#8c4c39');
+  assert.equal(capModelBrick('#7a2a22', '#7a2a22', true), '#7a2a22', 'Geldersekade 114 is painted red');
+});
+
+test('a brick stated from memory gives way to the one read off the photo, and only that hex', () => {
+  const read = readBrickOf('waldorf-astoria-herengracht');
+  assert.equal(readStockBrick('#6E4A3E', read), STOCK_BRICK_TONES.B.brick);
+  assert.equal(readStockBrick('#c4bca9', read), '#c4bca9');
+  assert.equal(readStockBrick('#9a5240', read), '#9a5240', 'its stock bricks stay with the fit');
+  for (const [id, { stated }] of STATED_BRICK_MODELS) {
+    assert.ok(fs.existsSync(`public/canal-drive/models/${id}.glb`), id);
+    assert.match(stated, /^#[0-9a-f]{6}$/, id);
+  }
+});
+
+test('a street block\'s house takes the brick its photo shows, and its neighbours stay apart', () => {
+  const faces = FACE_WALLS as Record<string, string>, bad: string[] = [];
+  let walls = 0;
+  for (const [face, list] of Object.entries(faces)) {
+    if (!fs.existsSync(`scripts/block-face/faces/${face}/install.json`)) bad.push(`${face} is not installed`);
+    const read = readBrickOf(`chunk-face-${face}`);
+    for (const x of list.split(' ')) {
+      walls++;
+      if (!/^[BDGCRK][0-9a-f]{6}$/.test(x)) { bad.push(`${face}: ${x}`); continue; }
+      if (!readHouseWall(`#${x.slice(1).toUpperCase()}`, read)) bad.push(`${face}: ${x} is not looked up`);
+    }
+  }
+  assert.deepEqual(bad, []);
+  assert.ok(walls > 400);
+  // Only the walls read: another colour of the same block, and the same colour elsewhere, stay.
+  const [face, list] = Object.entries(faces).find(([, l]) => l.split(' ').filter(x => x[0] === 'B').length > 3)!, read = readBrickOf(`chunk-face-${face}`);
+  assert.equal(readHouseWall('#123456', read), null);
+  assert.equal(readHouseWall(`#${list.slice(1, 7)}`, readBrickOf('foam')), null);
+  assert.equal(readBrickOf('chunk-face-not-there'), null);
+  const drawn = list.split(' ').filter(x => x[0] === 'B').map(x => readHouseWall(`#${x.slice(1)}`, read));
+  assert.ok(new Set(drawn).size > 1, 'a row is not one flat colour');
 });

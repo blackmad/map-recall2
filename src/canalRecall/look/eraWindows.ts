@@ -10,9 +10,15 @@
  *  - glazing, heads and frames from 1,360 opus photo reads (artifacts/describer-d1).
  *
  *                    axis pitch  window / axis  window / storey  height : width
- *   before 1860      1.94 m      0.55           0.67             1.8       drawn before: 0.43, 0.61
+ *   before 1860      1.94 m      0.66           0.74             1.8       drawn before: 0.43, 0.61
  *   1860-1914        2.03 m      0.58           0.67             2.1       drawn before: 0.66, 0.69
  *   1915-1944        1.94 m      0.60           0.55             1.7       drawn before: 0.29, 0.58 (generic presets)
+ *
+ * Checked again the same day, because 97 of the 180 widths stated in those intents are exactly 0.58, the kit's own
+ * fallback: 70-odd fronts picked at random and straightened under a ruler (scripts/look/front-rulers.ts, read by eye,
+ * frames included). 1860-1914 gave 0.57 and 0.69 (22 fronts), 1915-1944 gave 0.61 and 0.58 (20), so those stand.
+ * Before 1860 gave 0.66 and 0.74 (31), not the 0.55 and 0.67 first written here: the piers of the old houses are narrow.
+ * The painted upper storey has room for 0.716 (bayTextures.ts bayWindowGeometry), so 0.715 is drawn.
  *
  * So the 19th-century windows were too wide for their piers and read as squat, and the canal houses' too small. Arched
  * heads: 48 % of 1860-1914 fronts (43-50 % in every district read, but 19 % in the Jordaan), which the drawn pool
@@ -43,10 +49,12 @@ export function eraWindowsOn(search?: string): boolean {
 
 /** The measured medians per period: window axis pitch (m), window width / pitch, window height / storey. */
 export const ERA_SHAPE = {
-  canal: { pitchM: 1.94, occupancy: 0.55, height: 0.67 },
+  canal: { pitchM: 1.94, occupancy: 0.66, height: 0.715 },
   c19: { pitchM: 2.03, occupancy: 0.58, height: 0.69 },
   school: { pitchM: 1.94, occupancy: 0.6, height: 0.56 },
 } as const;
+/** Window width / pitch of the canal preset with shutters. */
+export const SHUTTERED_OCCUPANCY = 0.55;
 export type EraArchetype = keyof typeof ERA_SHAPE;
 const isEra = (a: string): a is EraArchetype => a in ERA_SHAPE;
 
@@ -62,8 +70,9 @@ export function eraPreset<P extends Preset>(archetype: string, style: number, pr
     return { ...preset, proportions: 'balanced', openingOccupancy: s.occupancy, openingHeight: s.height, sash: 'paired-transom', trimDensity: 'restrained', lintel: preset.lintel ?? 'none', frameCm: 9 };
   }
   if (archetype === 'c19') return preset.openingOccupancy !== undefined && preset.openingOccupancy > s.occupancy ? { ...preset, openingOccupancy: s.occupancy } : preset;
+  // A shuttered house keeps piers the open leaves fold back on (SHUTTERED_OCCUPANCY); its painted leaves would meet otherwise.
   // Canal: the presets that state no size (112 px of a 520 px bay) and the restrained ones alike.
-  return { ...preset, openingOccupancy: s.occupancy, openingHeight: Math.max(preset.openingHeight ?? 0, s.height) };
+  return { ...preset, openingOccupancy: preset.shutters ? SHUTTERED_OCCUPANCY : s.occupancy, openingHeight: Math.max(preset.openingHeight ?? 0, s.height) };
 }
 
 /** The axis pitches (m) real fronts span, 2nd to 90th percentile of the read houses (school to the 98th: its triple lights are wide). */

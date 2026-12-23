@@ -468,13 +468,13 @@ export const ROOF_COMPONENTS: readonly RoofComponent[] = [
  */
 /** `stoopWall`: what a spec stoop's street wall (K-stoep #360) may spend past `wall`, still inside `building`: a double
  *  flight is 15 tread/landing boxes (120 triangles) before its iron, 188 with plain rails, 212 with bars. */
-export const EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600 } as const;
+export const EXTRA_BUDGET = { wall: 180, sideWall: 30, building: 230, streetReserve: 160, stoopWall: 60, readBay: 130, rowWall: 1600, rowGlazing: 1600, rowWarehouseBay: 1600 } as const;
 
 /** Everything a wall can get: the architecture first (it is what reads from down the street), then the furniture. */
 // The budget runs out in this order, so the parts that read from down the street come first:
 // the crown, the front door and its stoop, the hoist beam, the sills and balconies.
 const FIRST = ['kroonlijst', 'console-cornice', 'corbel-roofline', 'stepped-parapet', 'white-fascia', 'door-surround', 'portiek', 'brick-door-arch',
-  'stoop', 'double-stoop', 'hoist-beam', 'hoist-hood', 'window-sills', 'iron-balconies', 'brick-fins'];
+  'stoop', 'double-stoop', 'hoist-beam', 'hoist-hood', 'read-bay', 'window-sills', 'iron-balconies', 'brick-fins'];
 // The post-1965 housing kit's components join only with its flag on (postwarKit/components.ts): off, the list is unchanged.
 const ALL_WALL = [...ORNAMENT_COMPONENTS, ...STREET_FURNITURE, ...(postwarKitEnabled() ? POSTWAR_COMPONENTS : []), ...(postwarFrontsOn() ? POSTWAR_FRONT_COMPONENTS : [])];
 export const WALL_COMPONENTS: readonly WallComponent[] = [...FIRST.map(id => ALL_WALL.find(c => c.id === id)!), ...ALL_WALL.filter(c => !FIRST.includes(c.id))];
@@ -495,7 +495,9 @@ export const HOME_EXTRAS: ReadonlySet<string> = new Set(['flower-boxes', 'ground
 const ATOMIC = new Set(ORNAMENT_COMPONENTS.map(c => c.id));
 // Building-wide choices of the original set (shutters, balcony slabs) use the building's roll so all its walls agree.
 /** Floor-line bands a wall run shares (ExtraContext.bandRun, note 85ec8220). */
-export const RUN_BAND_IDS: ReadonlySet<string> = new Set(['floor-cornices', 'string-courses']);
+export const RUN_BAND_IDS: ReadonlySet<string> = new Set(['floor-cornices', 'string-courses', 'floor-slab-edges', 'ribbon-bands']);
+/** Of those, the ones a house of its own in a row never rolls (ExtraContext.loneInRow). A canal house's own cornices stay. */
+export const LONE_BAND_IDS: ReadonlySet<string> = new Set(['floor-slab-edges', 'ribbon-bands']);
 const WIDE = new Set(['shutters-3d', 'balcony-slabs', 'gallery-walkway', 'glass-balconies', 'brick-bands', 'cornice-brackets', 'gutter', 'plinth', 'flower-boxes']);
 const streetDressed = new WeakSet<ExtraSink>();
 /** Tuning hook (scripts only): sees every wall's context and the components it got. */
@@ -585,7 +587,7 @@ export const windowPartDrops: { record: null | ((c: ExtraContext, id: string) =>
  * own projection, balcony glazing, scaffolding and ivy, and a house row's own glazing and sashes.
  */
 export const FRONT_OF_WINDOW: ReadonlySet<string> = new Set([...WINDOW_PARTS, ...WINDOW_TRIM_COMPONENTS, 'school-window-bars', 'warehouse-shutters',
-  'bay-window', 'oriel', 'glass-balconies', 'historic-balcony-stack', 'scaffolding', 'climbing-ivy', 'row-glazing', 'row-sash', 'row-erker', 'row-balcony', 'row-warehouse-bay',
+  'bay-window', 'read-bay', 'oriel', 'glass-balconies', 'historic-balcony-stack', 'scaffolding', 'climbing-ivy', 'row-glazing', 'row-sash', 'row-erker', 'row-balcony', 'row-warehouse-bay',
   'postwar-dark-erkers', 'postwar-white-erkers', 'postwar-brick-erkers', 'postwar-stair-glazing',
   // Integrator, 2026-12-12: parts that stand out from the wall along a floor line or at its foot and may pass in front of a
   // taller window (a balcony slab at a French window, a facade garden, a bench, a gallery, an entrance slab), and the crown,
@@ -707,11 +709,17 @@ function dressBuilding(contexts: readonly ExtraContext[], sink: ExtraSink, repla
   const warehouseBays = ordered.filter(({ c }) => c.rowDress?.warehouseBays?.length && isStreetWall(c)).reduce((n, { c }) => n + c.rowDress!.warehouseBays!.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0), 0) * EXTRA_BUDGET.rowWarehouseBay;
   // A kinked front (Kinkerstraat 126-138: three street walls and a side street) spent the two-wall cap on its first walls,
   // and the gable axes' arch rings on its last wall never drew (round 4): the cap grows with the row walls past two.
+  // Read bay windows (houseLine/readFronts.ts) come on top of the dice's trim, on the street walls that carry them.
+  sink.budget += ordered.filter(({ c }) => c.readBay && isStreetWall(c)).length * EXTRA_BUDGET.readBay;
   if (rowWalls) sink.budget = Math.max(sink.budget, Math.min(sink.tris.length + rowWalls * EXTRA_BUDGET.rowWall + glazed + warehouseBays, EXTRA_BUDGET.building + Math.max(2, rowWalls) * EXTRA_BUDGET.rowWall + glazed + warehouseBays));
   // A HouseSpec's stated parts (route A fields, houseSpec/routeAFields.ts) dress on every wall before any wall's dice trim
   // spends the building budget: Weteringschans 171192's stated bands never reached its 6.3 m front after two short street
   // walls had spent it (lane WG step 3). Absent `statedFirst`, nothing changes.
   for (const { c, state, replay } of ordered) if (c.statedFirst?.length) dressWall(c, sink, state, 'stated', replay);
+  // A terrace's bands likewise, on every street wall: a house of two street walls spent its allowance on the first one's
+  // balconies and its other front broke the terrace's line (scripts/look/check-band-steps.ts).
+  const bandWalls = ordered.filter(({ c }) => c.bandRun && !c.seriesId && isStreetWall(c));
+  if (bandWalls.length > 1) for (const { c, state, replay } of bandWalls) dressWall(c, sink, state, 'bands', replay);
   for (const { c, state, replay } of ordered) dressWall(c, sink, state, 'optional', replay);
   sink.budget = original;
   for (const { c, state } of ordered) extraUsage.record?.(c, state.used, state.spent);
@@ -778,13 +786,13 @@ export const DESIGN_MEMBER_COMPONENTS: ReadonlySet<string> = new Set(['kroonlijs
  * window trim rolls as ever on the wall's own openings, within the triangles the zeros trim drew on the wall, so the
  * flags neither crowd a part out nor add triangles.
  */
-function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase: 'all' | 'defining' | 'stated' | 'optional', replay: Replay = null): void {
+function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase: 'all' | 'defining' | 'stated' | 'bands' | 'optional', replay: Replay = null): void {
   const { used, groups } = state, beforeWall = sink.tris.length;
   // Contact shade (`?contactShade=1`, wallShadeGrid.ts): the parts drawn below register on this wall's base.
   if (sink.contact) { sink.contact.base = c.base; sink.contact.crown = false; }
   const street = isStreetWall(c), period = c.period ?? c.style, outer = sink.budget;
   const reserve = street || streetDressed.has(sink) ? 0 : EXTRA_BUDGET.streetReserve;
-  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit || c.postwarFront ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) : EXTRA_BUDGET.sideWall) - state.spent);
+  const remaining = Math.max(0, (street ? (c.rowDress || c.designMember || c.postwarKit || c.postwarFront ? EXTRA_BUDGET.rowWall + (c.rowDress?.glazing ? EXTRA_BUDGET.rowGlazing : 0) + (c.rowDress?.warehouseBays?.length ? c.rowDress.warehouseBays.reduce((m, w) => m + Math.max(1, w.sideBays ?? 1), 0) * EXTRA_BUDGET.rowWarehouseBay : 0) : EXTRA_BUDGET.wall) + (c.stoop ? EXTRA_BUDGET.stoopWall : 0) + (c.readBay ? EXTRA_BUDGET.readBay : 0) : EXTRA_BUDGET.sideWall) - state.spent);
   sink.budget = Math.max(sink.tris.length, Math.min(outer - reserve, sink.tris.length + remaining));
   if (replay) sink.budget = Number.MAX_SAFE_INTEGER;
   const kept = (id: string) => !replay || replay.used.has(id);
@@ -815,7 +823,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     windowPartDrops.record?.(c, `${id}:glass`);
     return false;
   };
-  if(phase!=='optional'&&phase!=='stated'&&street&&c.recipe?.shopCanopy&&(!c.onlyExtras||c.onlyExtras.includes('continuous-shop-canopy'))&&kept('continuous-shop-canopy')){
+  if(phase!=='optional'&&phase!=='stated'&&phase!=='bands'&&street&&c.recipe?.shopCanopy&&(!c.onlyExtras||c.onlyExtras.includes('continuous-shop-canopy'))&&kept('continuous-shop-canopy')){
     if(part('continuous-shop-canopy',()=>continuousShopCanopy(c,sink))){used.push('continuous-shop-canopy');groups.add('door-frame');}
   }
   if(c.groundFrontageActive){
@@ -823,13 +831,13 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     sink.budget=outer;if(street)streetDressed.add(sink);state.spent+=sink.tris.length-beforeWall;return;
   }
   const raisedEntry = street && !!(c.recipe?.entranceAssembly || c.recipe?.groundAssembly === 'tall-side-entry') && !c.shopfront;
-  if (raisedEntry && phase !== 'optional' && phase !== 'stated' && kept(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`)) {
+  if (raisedEntry && phase !== 'optional' && phase !== 'stated' && phase !== 'bands' && kept(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`)) {
     const entrance = `${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`;
     if (part(entrance, () => { if(c.recipe?.groundAssembly === 'tall-side-entry') canalSideEntrance(c,sink);
       else if (c.recipe?.entranceAssembly === 'raised-plain') raisedPlainEntrance(c, sink);
       else raisedPilasterEntrance(c, sink); })) { used.push(`${c.recipe!.entranceAssembly ?? c.recipe!.groundAssembly}-entrance`); groups.add('door-frame'); groups.add('stoop'); }
   }
-  if (phase !== 'defining' && phase !== 'stated' && street && !raisedEntry && c.recipe?.facadeAssembly !== 'stacked-iron-balcony' && c.recipe && (!c.onlyExtras || c.onlyExtras.includes('pale-masonry-accents')) && kept('pale-masonry-accents') && hash01(`${c.id}:pale-masonry-accents`) < (c.recipe.trim?.quoins ?? 0)) {
+  if (phase !== 'defining' && phase !== 'stated' && phase !== 'bands' && street && !raisedEntry && c.recipe?.facadeAssembly !== 'stacked-iron-balcony' && c.recipe && (!c.onlyExtras || c.onlyExtras.includes('pale-masonry-accents')) && kept('pale-masonry-accents') && hash01(`${c.id}:pale-masonry-accents`) < (c.recipe.trim?.quoins ?? 0)) {
     if (part('pale-masonry-accents', () => { sink.floorZ = shopFloor('pale-masonry-accents'); paleMasonryAccents(c, sink); sink.floorZ = null; })) used.push('pale-masonry-accents');
   }
   // Local assemblies spend their limited relief budget on their defining trim first.
@@ -850,12 +858,14 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (c.postwarFront && POSTWAR_FRONT_REPLACES.has(comp.id) && !c.registerForce?.includes(comp.id)) continue;
     // A diced erker on the balconies' axis covered the window behind them (Overtoom, pand 0363100012163406).
     if (c.readBalconies?.length && (comp.id === 'bay-window' || comp.id === 'oriel') && !c.registerForce?.includes(comp.id)) continue;
+    if (c.readBay !== undefined && (comp.id === 'bay-window' || comp.id === 'oriel') && !c.registerForce?.includes(comp.id)) continue;
     // A street photo's balcony read owns the wall's balconies: nothing diced beside or instead of it.
     if (c.readBalconies && !definingComponent && (comp.group === 'balcony' ? !(comp.id === 'iron-balconies' && c.readBalconies.length) : comp.id === 'brick-balcony' && !c.readBalconies.length)) continue;
     if (phase === 'defining' && !definingComponent || phase === 'optional' && definingComponent) continue;
     if (c.designMember && !DESIGN_MEMBER_COMPONENTS.has(comp.id)) continue;
+    if (c.loneInRow && LONE_BAND_IDS.has(comp.id) && !c.registerForce?.includes(comp.id) && !c.statedFirst?.includes(comp.id)) continue;
     // A spec's stated parts (`statedFirst`) dress in their own pass; a later pass never draws one twice.
-    if (phase === 'stated' ? !c.statedFirst?.includes(comp.id) : c.statedFirst && used.includes(comp.id)) continue;
+    if (phase === 'stated' ? !c.statedFirst?.includes(comp.id) : phase === 'bands' ? !RUN_BAND_IDS.has(comp.id) || used.includes(comp.id) : (c.statedFirst || c.bandRun) && used.includes(comp.id)) continue;
     // Ornaments follow the building's period; street furniture (a stoop, a hoist beam) also its
     // layout style, so a 19th-century house laid out as a canal house keeps its stoop.
     const as = comp.styles.includes(period) ? period : !ATOMIC.has(comp.id) && comp.styles.includes(c.style) ? c.style : null;
@@ -867,7 +877,7 @@ function dressWall(c: ExtraContext, sink: ExtraSink, state: DressingState, phase
     if (comp.id === 'flower-boxes' && used.includes('iron-balconies') && !c.registerForce?.includes('flower-boxes')) continue;
     if (raisedEntry && c.recipe?.entranceAssembly === 'raised-pilaster' && ['string-courses','floor-cornices','pale-masonry-accents'].includes(comp.id)) continue;
     // A register-stated component (hoist beam, stoop, cornice...) on a canal or 19th-century house is drawn even where the dice table lists another period.
-    const stated = !as && !!c.registerForce?.includes(comp.id) && (period === 'canal' || period === 'c19') ? period : null;
+    const stated = !as && !!c.registerForce?.includes(comp.id) && (period === 'canal' || period === 'c19' || comp.id === 'iron-balconies' && !!c.readBalconies?.length) ? period : null;
     const asStyle = as ?? stated;
     // Lane C: with the window flags on, a part that is not window trim draws iff the flags at 0 drew it here (replay); where
     // it goes is its own placement against the drawn openings (canal-front-row: a string course left at the zeros sill ran
