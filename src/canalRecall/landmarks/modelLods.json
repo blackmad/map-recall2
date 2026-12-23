@@ -851,15 +851,17 @@
   }
  },
  "felix-meritis": {
-  "sourceHash": "2941e111978e4d8a",
-  "buildVersion": 2,
-  "bytes": 39864,
-  "triangles": 1018,
+  "sourceHash": "e9b5a9f1159adc03",
+  "buildVersion": 3,
+  "bytes": 84640,
+  "triangles": 4738,
+  "far": true,
   "lod2": {
-   "sourceHash": "2941e111978e4d8a",
+   "sourceHash": "e9b5a9f1159adc03",
    "buildVersion": 6,
-   "bytes": 44208,
-   "triangles": 1563
+   "bytes": 18868,
+   "triangles": 849,
+   "cap": 850
   }
  },
  "kleine-komedie": {
@@ -889,10 +891,10 @@
  },
  "anne-frank-house": {
   "lod2": {
-   "sourceHash": "21746e3d0215d3a1",
+   "sourceHash": "04e3eadc31233de8",
    "buildVersion": 6,
-   "bytes": 3616,
-   "triangles": 48
+   "bytes": 9260,
+   "triangles": 268
   }
  },
  "rembrandt-house": {
@@ -942,15 +944,17 @@
   }
  },
  "he-hua-temple": {
-  "sourceHash": "d1a480d1464f4fdf",
-  "buildVersion": 2,
-  "bytes": 38828,
-  "triangles": 940,
+  "sourceHash": "d48d918882453169",
+  "buildVersion": 3,
+  "bytes": 114632,
+  "triangles": 5948,
+  "far": true,
   "lod2": {
-   "sourceHash": "d1a480d1464f4fdf",
+   "sourceHash": "d48d918882453169",
    "buildVersion": 6,
-   "bytes": 4792,
-   "triangles": 112
+   "bytes": 13576,
+   "triangles": 392,
+   "cap": 700
   }
  },
  "haarlemmerpoort": {
@@ -1057,15 +1061,17 @@
   }
  },
  "tuschinski": {
-  "sourceHash": "d13f2d9facd54834",
-  "buildVersion": 2,
-  "bytes": 51832,
-  "triangles": 2329,
+  "sourceHash": "75e513aac172d93a",
+  "buildVersion": 3,
+  "bytes": 100764,
+  "triangles": 5180,
+  "far": true,
   "lod2": {
-   "sourceHash": "d13f2d9facd54834",
+   "sourceHash": "75e513aac172d93a",
    "buildVersion": 6,
-   "bytes": 9408,
-   "triangles": 300
+   "bytes": 18312,
+   "triangles": 699,
+   "cap": 700
   }
  },
  "pathe-city": {
@@ -1192,15 +1198,15 @@
   }
  },
  "hollandsche-schouwburg": {
-  "sourceHash": "8e49862cadb52062",
+  "sourceHash": "ba789b836b636f4e",
   "buildVersion": 2,
-  "bytes": 21328,
-  "triangles": 818,
+  "bytes": 68868,
+  "triangles": 3022,
   "lod2": {
-   "sourceHash": "8e49862cadb52062",
+   "sourceHash": "ba789b836b636f4e",
    "buildVersion": 6,
-   "bytes": 4928,
-   "triangles": 101
+   "bytes": 14120,
+   "triangles": 474
   }
  },
  "jewish-museum": {
@@ -6769,15 +6775,16 @@
   }
  },
  "de-kroon-rembrandtplein": {
-  "sourceHash": "8c01dcec9aaaa2f9",
+  "sourceHash": "37bc83628b0ebd78",
   "buildVersion": 2,
-  "bytes": 49948,
-  "triangles": 2087,
+  "bytes": 89208,
+  "triangles": 4355,
   "lod2": {
-   "sourceHash": "8c01dcec9aaaa2f9",
+   "sourceHash": "37bc83628b0ebd78",
    "buildVersion": 6,
-   "bytes": 9660,
-   "triangles": 243
+   "bytes": 19980,
+   "triangles": 842,
+   "cap": 850
   }
  },
  "school-marnixstraat-2": {
@@ -6968,9 +6975,9 @@
   "lod2": {
    "sourceHash": "122debb1219306db",
    "buildVersion": 6,
-   "bytes": 17848,
-   "triangles": 564,
-   "cap": 700
+   "bytes": 17932,
+   "triangles": 570,
+   "cap": 780
   }
  },
  "rapenburgerstraat-4": {
@@ -6982,8 +6989,9 @@
   "lod2": {
    "sourceHash": "9455096f834bb8c1",
    "buildVersion": 6,
-   "bytes": 32464,
-   "triangles": 1499
+   "bytes": 19636,
+   "triangles": 779,
+   "cap": 780
   }
  },
  "westerdoksdijk-215": {
@@ -7710,15 +7718,15 @@
   }
  },
  "batavia-prins-hendrikkade": {
-  "sourceHash": "f46c14f631f9b35f",
+  "sourceHash": "110a999869eda301",
   "buildVersion": 2,
-  "bytes": 44492,
-  "triangles": 1056,
+  "bytes": 63576,
+  "triangles": 2796,
   "lod2": {
-   "sourceHash": "f46c14f631f9b35f",
+   "sourceHash": "110a999869eda301",
    "buildVersion": 6,
-   "bytes": 3976,
-   "triangles": 66
+   "bytes": 13516,
+   "triangles": 428
   }
  },
  "leidsestraat-1": {
@@ -7758,15 +7766,15 @@
   }
  },
  "in-t-aepjen": {
-  "sourceHash": "996a45a6b1e8ce63",
+  "sourceHash": "3403f39bd58f12a0",
   "buildVersion": 2,
-  "bytes": 46000,
-  "triangles": 1800,
+  "bytes": 65172,
+  "triangles": 2885,
   "lod2": {
-   "sourceHash": "996a45a6b1e8ce63",
+   "sourceHash": "3403f39bd58f12a0",
    "buildVersion": 6,
-   "bytes": 6800,
-   "triangles": 119
+   "bytes": 10064,
+   "triangles": 239
   }
  },
  "sluyswacht": {
@@ -8136,7 +8144,8 @@
    "sourceHash": "c2f6e0d37258b92c",
    "buildVersion": 6,
    "bytes": 32228,
-   "triangles": 1500
+   "triangles": 778,
+   "cap": 780
   }
  },
  "openbaar-ministerie-ijdok": {

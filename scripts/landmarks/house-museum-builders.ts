@@ -19,26 +19,7 @@ export function buildHouseMuseumLandmark(id:string,w:number,d:number,b:BuildingT
   add(new T.IcosahedronGeometry(.22,0),'stone',x,y+1.92,z);
   box(x-.3,y+.95,z,.18,.8,.22,'stone',.25);box(x+.3,y+1.2,z,.18,.6,.22,'stone',-.4);
  }
- if(id==='anne-frank-house'){
-  // A modest three-bay cornice house; the rear annex is a separate roof volume.
-  const frontDepth=d*.57,frontZ=d*.215,backDepth=d*.28,backZ=-d*.36;
-  box(0,0,frontZ,w,14.4,frontDepth,'brick');
-  box(0,14.4,frontZ,w+.05,.5,frontDepth+.08,'white');
-  prism(0,14.9,frontZ,w,frontDepth,3,'red');
-  // The false upper front conceals the pitched roof from the canal.
-  box(0,13.9,d/2-.16,w,2.2,.35,'brick');box(0,16.1,d/2,w+.12,.32,.5,'white');
-  box(0,0,backZ,w*.96,11.8,backDepth,'brick');prism(0,11.8,backZ,w*.98,backDepth,3.6,'red');
-  box(-w*.39,0,-d*.04,w*.22,10.5,d*.18,'brick');box(-w*.39,10.5,-d*.04,w*.24,.25,d*.18,'slate');
-  for(let x of [-w*.31,0,w*.31]){
-   for(let y of [4.4,8,11.5])sash(x,y,d/2+.05,w*.2,2.3);
-   box(x,0,d/2+.04,w*.26,3.5,.21,'dark');sash(x,2.55,d/2+.16,w*.19,.6,'frame');
-   box(x,1.0,d/2+.19,.045,1.1,.11,'gold');
-  }
-  for(let y of [3.9,7.5,11.05])for(let x of [-w*.43,w*.43]){box(x,y,d/2+.2,.07,.65,.1,'dark');box(x,y+.3,d/2+.2,.27,.06,.1,'dark');}
-  for(let x of [-w*.23,w*.23])for(let y of [3.7,7.1])sash(x,y,-d/2-.1,w*.29,2.2);
-  // Small door plaque is proportionate, rather than a fictional giant sign.
-  box(w*.31,3.27,d/2+.28,w*.26,.19,.04,'white');box(0,15.8,d/2+.37,.15,.15,.95,'dark');
- }else if(id==='museum-van-loon'){
+ if(id==='museum-van-loon'){
   box(0,0,0,w,14.7,d,'brick');box(0,0,d/2-.1,w,14.7,.4,'stone');
   hip(0,14.7,0,w,d,3.7,'slate');
   const front=d/2+.12;
