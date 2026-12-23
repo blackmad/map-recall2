@@ -220,6 +220,8 @@ export const DECK_SIDE_MIN_EDGE_M = 0.15;
  * metre, showed the sky under its edge (Erasmusgracht 52.37512, 4.84325).
  */
 export const DRAPE_MISS_M = 0.05, DRAPE_MISS_EDGE_M = 0.75;
+/** The shortest piece of a kerb line cut for that reason (densifyOnRelief `minStep`), metres. */
+export const KERB_MISS_STEP_M = 0.5;
 
 /**
  * Earcut triangles draped where the relief needs it: a triangle is split at its longest edge while that edge is
@@ -1156,8 +1158,11 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       height = input.kerbLevels ? kerbLevel(on, streetHeight) : on;
     }
     // Decks hump within a span (DECK_DRAPE_MAX_EDGE_M); on land, no finer than the relief was measured.
-    const line = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
+    // Near the rider a kerb that still misses the ground by DRAPE_MISS_M goes finer, as the street's triangles do: with a
+    // station every 4 m it stood 17 cm over the road at the foot of a ramp (Erasmusgracht 52.375372, 4.847540).
+    let line = bridge ? densifyOnRelief(run, height, KERB_RELIEF_TOL_M, 1, DECK_DRAPE_MAX_EDGE_M)
       : densifyOnRelief(run, height, KERB_RELIEF_TOL_M * (touch ? TOUCH_KERB_RELIEF_SCALE : 1), Math.max(KERB_PROBE_STEP_M / 2, input.dataStep?.(cx, cy) ?? 0), DRAPE_MAX_EDGE_M);
+    if (!bridge && !far && !touch) line = densifyOnRelief(line, height, DRAPE_MISS_M, KERB_MISS_STEP_M, DRAPE_MAX_EDGE_M);
     stats.kerbs++; stats.kerbM += total;
     if (!lowLeft && !lowRight) {
       // No face: the line alone (a kerb between two pavements of different heights the survey does not say).
