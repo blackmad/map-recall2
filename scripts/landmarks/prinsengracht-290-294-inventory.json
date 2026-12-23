@@ -1,0 +1,88 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-290-294",
+ "pand": "0363100012173896",
+ "brief": "scripts/landmarks/prinsengracht-290-294-brief.md",
+ "signature": [
+  "gable-292",
+  "mansard-294"
+ ],
+ "walls": [
+  {
+   "tag": "w01-332",
+   "bearing": 332,
+   "lengthM": 14.2,
+   "centre": [
+    4.8823275,
+    52.3704015
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 10,
+   "centre": [
+    4.8824155,
+    52.370387
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02301",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable-292",
+     "kind": "crest",
+     "where": "292: stepped gable through the lijst over three iron balconies",
+     "approxSizeM": [
+      2.6,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_000000",
+     "how": "slab, windowRail"
+    },
+    {
+     "id": "mansard-294",
+     "kind": "crest",
+     "where": "294: white dormer and iron cresting on a mansard over banded brick",
+     "approxSizeM": [
+      4.4,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_000000",
+     "how": "slab, poly"
+    }
+   ]
+  },
+  {
+   "tag": "w03-152",
+   "bearing": 152,
+   "lengthM": 7.5,
+   "centre": [
+    4.8823505,
+    52.370313
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

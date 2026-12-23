@@ -13612,5 +13612,27 @@
    "triangles": 320,
    "cap": 320
   }
+ },
+ "prinsengracht-290-294": {
+  "sourceHash": "599618b74a31df62",
+  "buildVersion": 2,
+  "bytes": 34008,
+  "triangles": 1093,
+  "lod2": {
+   "sourceHash": "599618b74a31df62",
+   "buildVersion": 6,
+   "bytes": 11692,
+   "triangles": 320,
+   "cap": 320
+  }
+ },
+ "prinsengracht-284-288": {
+  "lod2": {
+   "sourceHash": "54f50ee20d45fab6",
+   "buildVersion": 6,
+   "bytes": 10928,
+   "triangles": 306,
+   "cap": 320
+  }
  }
 }

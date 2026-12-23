@@ -377252,6 +377252,387 @@
         "triangles": 320,
         "cap": 320
       }
+    },
+    "prinsengracht-290-294": {
+      "id": "prinsengracht-290-294",
+      "name": "Prinsengracht 290-294",
+      "modelUrl": "./models/prinsengracht-290-294.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012173896",
+        "NL.IMBAG.Pand.0363100012173897",
+        "NL.IMBAG.Pand.0363100012173893"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88229773,
+          52.37041506
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 20.5,
+        "widthMetres": 15.2
+      },
+      "surveyed": {
+        "anchor": [
+          4.88229773,
+          52.37041506
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012173896 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.8,
+      "galleryView": {
+        "yawDeg": 94,
+        "pitchDeg": 10
+      },
+      "bagYear": 1810,
+      "materialOverrides": {
+        "concrete": "#8e8b85",
+        "stone": "#e9e4d6",
+        "frame": "#ece8de",
+        "dark": "#25282a",
+        "slate": "#57483f",
+        "gold": "#2b2d2e",
+        "glass": "#4e5f68",
+        "brick": "#6e5a51",
+        "greyBrick": "#7d5a4c",
+        "pink": "#3a434b",
+        "bronze": "#4a3f3e",
+        "blue": "#2a2f31"
+      },
+      "attribution": {
+        "title": "Prinsengracht 290-294",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8824223,
+                52.3704802
+              ],
+              [
+                4.8822003,
+                52.3704065
+              ],
+              [
+                4.882216,
+                52.3703887
+              ],
+              [
+                4.8822571,
+                52.3704023
+              ],
+              [
+                4.8822744,
+                52.3703828
+              ],
+              [
+                4.8824162,
+                52.3704298
+              ],
+              [
+                4.8824223,
+                52.3704802
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8824162,
+                52.3704298
+              ],
+              [
+                4.8822744,
+                52.3703828
+              ],
+              [
+                4.8822333,
+                52.3703692
+              ],
+              [
+                4.8822668,
+                52.3703314
+              ],
+              [
+                4.8824115,
+                52.3703794
+              ],
+              [
+                4.8824132,
+                52.3703793
+              ],
+              [
+                4.8824136,
+                52.3703833
+              ],
+              [
+                4.8824121,
+                52.3703833
+              ],
+              [
+                4.8824159,
+                52.3704261
+              ],
+              [
+                4.8824174,
+                52.370426
+              ],
+              [
+                4.8824177,
+                52.3704298
+              ],
+              [
+                4.8824162,
+                52.3704298
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8824115,
+                52.3703794
+              ],
+              [
+                4.8822668,
+                52.3703314
+              ],
+              [
+                4.882299,
+                52.370295
+              ],
+              [
+                4.8823729,
+                52.3703192
+              ],
+              [
+                4.882396,
+                52.3703265
+              ],
+              [
+                4.8824081,
+                52.3703393
+              ],
+              [
+                4.8824115,
+                52.3703794
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -6.714583396911621,
+          -4.7683716530855236e-8,
+          -7.195966720581055
+        ],
+        "max": [
+          9.207439422607422,
+          17.799999237060547,
+          13.4268217086792
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88229773,
+          52.37041506
+        ],
+        "altitudeMetres": -4.7683716530855236e-8,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 20.622788429260254,
+        "heightMetres": 17.799999284744263,
+        "depthMetres": 15.922022819519043,
+        "depthCoverage": 1.0475015012841475
+      },
+      "triangles": 5790,
+      "bytes": 98944,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "599618b74a31df62",
+        "buildVersion": 2,
+        "bytes": 34008,
+        "triangles": 1093
+      },
+      "lod2": {
+        "sourceHash": "599618b74a31df62",
+        "buildVersion": 6,
+        "bytes": 11692,
+        "triangles": 320,
+        "cap": 320
+      }
+    },
+    "prinsengracht-284-288": {
+      "id": "prinsengracht-284-288",
+      "name": "Prinsengracht 284-288",
+      "modelUrl": "./models/prinsengracht-284-288.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012173885"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88218353,
+          52.37048096
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 24.1,
+        "widthMetres": 27.8
+      },
+      "surveyed": {
+        "anchor": [
+          4.88218353,
+          52.37048096
+        ],
+        "northOffsetDegrees": 0,
+        "source": "BAG pand 0363100012173885 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 18.3,
+      "galleryView": {
+        "yawDeg": 94,
+        "pitchDeg": 10
+      },
+      "bagYear": 1920,
+      "materialOverrides": {
+        "concrete": "#5b5f63",
+        "stone": "#e9e4d6",
+        "frame": "#ece8de",
+        "dark": "#25282a",
+        "slate": "#57483f",
+        "gold": "#2b2d2e",
+        "glass": "#4e5f68",
+        "brick": "#6e5a51",
+        "greyBrick": "#8c5a49",
+        "bronze": "#4f443f",
+        "blue": "#3d5450"
+      },
+      "attribution": {
+        "title": "Prinsengracht 284-288",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8824274,
+              52.3705346
+            ],
+            [
+              4.882431,
+              52.3705746
+            ],
+            [
+              4.8824356,
+              52.3706243
+            ],
+            [
+              4.8820312,
+              52.3704901
+            ],
+            [
+              4.882034,
+              52.3704862
+            ],
+            [
+              4.8820288,
+              52.3704846
+            ],
+            [
+              4.8820305,
+              52.3704826
+            ],
+            [
+              4.8820451,
+              52.3704871
+            ],
+            [
+              4.8820594,
+              52.3704707
+            ],
+            [
+              4.8820983,
+              52.3704278
+            ],
+            [
+              4.8821427,
+              52.3704425
+            ],
+            [
+              4.8821732,
+              52.3704081
+            ],
+            [
+              4.882193,
+              52.3704147
+            ],
+            [
+              4.8822003,
+              52.3704065
+            ],
+            [
+              4.8824223,
+              52.3704802
+            ],
+            [
+              4.8824274,
+              52.3705346
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -10.53600025177002,
+          -3.814697322468419e-7,
+          -15.827022552490234
+        ],
+        "max": [
+          18.002229690551758,
+          18.299999237060547,
+          8.365593910217285
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88218353,
+          52.37048096
+        ],
+        "altitudeMetres": -3.814697322468419e-7,
+        "modelRotationDegrees": 90,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 28.538229942321777,
+        "heightMetres": 18.29999961853028,
+        "depthMetres": 24.19261646270752,
+        "depthCoverage": 0.8702380022556662
+      },
+      "triangles": 2513,
+      "bytes": 47968,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod2": {
+        "sourceHash": "54f50ee20d45fab6",
+        "buildVersion": 6,
+        "bytes": 10928,
+        "triangles": 306,
+        "cap": 320
+      }
     }
   }
 }

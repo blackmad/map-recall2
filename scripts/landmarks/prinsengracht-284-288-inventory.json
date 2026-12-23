@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-284-288",
+ "pand": "0363100012173885",
+ "brief": "scripts/landmarks/prinsengracht-284-288-brief.md",
+ "signature": [
+  "bays-284",
+  "balustrade-288"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 16.2,
+   "centre": [
+    4.8824315,
+    52.3705545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02301",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bays-284",
+     "kind": "other",
+     "where": "284: three glazed bays over a tall glass shopfront",
+     "approxSizeM": [
+      3.8,
+      12.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000782",
+     "how": "glassBay"
+    },
+    {
+     "id": "balustrade-288",
+     "kind": "crest",
+     "where": "288: white balustrade along the roof",
+     "approxSizeM": [
+      10.6,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001543_pano_0000_000000",
+     "how": "slab, longBand"
+    }
+   ]
+  },
+  {
+   "tag": "w02-242",
+   "bearing": 242,
+   "lengthM": 7.5,
+   "centre": [
+    4.8820745,
+    52.3704595
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
