@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-blauwehuis",
+ "pand": "0363100012163486",
+ "brief": "scripts/landmarks/zeeburgerdijk-blauwehuis-brief.md",
+ "signature": [
+  "veranders",
+  "black-foot",
+  "workshop-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-0",
+   "bearing": 0,
+   "lengthM": 30.1,
+   "centre": [
+    4.944429,
+    52.3664635
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-180",
+   "bearing": 180,
+   "lengthM": 30,
+   "centre": [
+    4.9444305,
+    52.366282
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-26_07-29-39_00902",
+   "capturedAt": "2025-09-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "veranders",
+     "kind": "other",
+     "where": "red letters VERANDERS on blue-white sheets",
+     "approxSizeM": [
+      8.9,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_07-29-39_00902",
+     "how": "raised letters"
+    },
+    {
+     "id": "black-foot",
+     "kind": "other",
+     "where": "black brick foot with red window strips and red doors",
+     "approxSizeM": [
+      24,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_07-29-39_00902",
+     "how": "openings and a second wall colour"
+    },
+    {
+     "id": "workshop-doors",
+     "kind": "other",
+     "where": "glazed workshop doors with small panes",
+     "approxSizeM": [
+      2.9,
+      3.15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-26_07-29-39_00902",
+     "how": "openings with bars"
+    }
+   ]
+  },
+  {
+   "tag": "w03-90",
+   "bearing": 90,
+   "lengthM": 20.1,
+   "centre": [
+    4.9446505,
+    52.3663735
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

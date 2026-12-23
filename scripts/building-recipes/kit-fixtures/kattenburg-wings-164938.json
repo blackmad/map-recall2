@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "kind": "large",
+ "id": "kattenburg-wings-164938",
+ "pandId": "0363100012164938",
+ "address": "Kattenburg (Marineterrein), Amsterdam: 1782 brick wings on Kattenburgerstraat and the canal",
+ "sources": [
+  {
+   "id": "pano-2018-05-08-w04-344",
+   "kind": "street-panorama",
+   "capturedAt": "2018-05-08",
+   "url": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-000711_pano_0000_000302/",
+   "image": "source-data://pand-reference-walls/0363100012164938/w04-344.jpg",
+   "sha256": "97e942fe5564cd6de7c7343dca005904a7f8bb7d908264de7fd78a6516bac4b4",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "walls": [
+  {
+   "wallSurfaces": [
+    50,
+    163,
+    229,
+    98,
+    204,
+    7,
+    10
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "baysPerStorey": 14,
+   "ground": "system",
+   "windows": "plain",
+   "cornice": true,
+   "palette": {
+    "brick": "#645f5f",
+    "frame": "#e8e6df",
+    "stone": "#6d6a64"
+   },
+   "hand": [
+    "system",
+    "baysPerStorey",
+    "windowShape"
+   ],
+   "windowShape": {
+    "w": 0.42,
+    "h": 0.55,
+    "sill": 0.25
+   }
+  },
+  {
+   "wallSurfaces": [
+    210,
+    73,
+    218,
+    15,
+    96
+   ],
+   "system": "brick-bay-grid",
+   "storeys": 4,
+   "baysPerStorey": 16,
+   "ground": "system",
+   "windows": "plain",
+   "cornice": true,
+   "palette": {
+    "brick": "#d2b47c",
+    "frame": "#e8e6df",
+    "stone": "#d8cfb8"
+   },
+   "hand": [
+    "system",
+    "baysPerStorey",
+    "palette.brick",
+    "windowShape"
+   ],
+   "windowShape": {
+    "w": 0.42,
+    "h": 0.58,
+    "sill": 0.22
+   }
+  }
+ ],
+ "otherWalls": "blank",
+ "roof": {
+  "material": "slate",
+  "flatHex": "#7a7c80",
+  "pitchedHex": "#7a7c80"
+ },
+ "palette": {
+  "brick": "dark-brown",
+  "frame": "#e8e6df",
+  "door": "#2a2a2a",
+  "stone": "grey-painted"
+ },
+ "notes": [
+  "Four-storey 1782 brick wings, two parallel ranges. Street (north, 344 deg) wings from the 2024-12-10 panorama (w02-344, rectified, 14 window axes, three rows visible above a 4 m boundary wall that hides the ground floor, white-framed small-pane sashes, white cornice, dark brown brick); canal (south, 164 deg) wings from the 2021-01-22 panorama (w01-164, 14 axes, four rows, lighter yellow-brown brick in sun, wrought iron fence in front). Colours differ between the two photos because of sun and brick weathering; the south wings use the sunlit tone, the north the shaded one.",
+  "Not modelled: the barred round-headed ground-floor openings in the boundary wall, the roof dormers, the downpipes, the blind 15th axis at the north wing's right end. Western and eastern gable ends, the rooftop volumes at 19.7 m (panels 49/164/75/64/51) and the courtyard walls have no panorama and are left blank. Name of the institution not established from the sources used.",
+  "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #4e585c not used (not darker than the wall #645f5f by 10 L*, or tinted): kit glass kept.",
+  "Refit 2026-10-25 (issue #59): walls[1] (w03-163, 2021-01-22) counts 16 window axes, not 14, of tall white-framed sashes (windowShape w 0.42, h 0.58, sill 0.22): columns, shape and glazing (0.23 vs 0.24) now match; the brick is the sunlit yellow-buff #d2b47c (the crop is 32 % washed out, so the gate returns NO EVIDENCE; allowed as inferred).",
+  "roof.flatHex #7a7c80: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5384: slot slate, rgb 123/123/123, confidence 1; roof-flat.ts), the colour the city drew it in before the install.",
+  "roof.pitchedHex #7a7c80: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5384: slot slate, rgb 123/123/123, confidence 1; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73)."
+ ],
+ "measured": {
+  "date": "2026-10-14",
+  "groups": [
+   0
+  ]
+ }
+}

@@ -12,7 +12,8 @@
  * so no cell is ever one long main-thread task. Without a worker (Node, a worker that failed) it all runs here.
  */
 import { decodeCell, decodeGlobalStrings, decodeShellCell, cellGlobalRef, GLOBAL_STRINGS_FILE, inflateCell, type GlobalStrings, rawFeature, styledFeature, WORLD_FORMAT_VERSIONS, type Cell, type Props, type Geometry } from './cellFormat.js';
-import { farCellArrays, type FarCellArrays } from './shellMesh.js';
+import { farCellArrays, shellOrigin, type FarCellArrays } from './shellMesh.js';
+import { boundingSphereOf } from '../geometryBounds.js';
 import { bakedCellArrays, bakedRecordArrays, type BakedCellArrays, type BakedRecordArrays } from './bakedCellArrays.js';
 import { frecCurrent, type CrownEntry, type FacadeRecordSet } from './facadeStreams.js';
 import { FACADE_RECORD_VERSION } from '../look/facadeRecord.js';
@@ -34,9 +35,11 @@ export type WorldIndex = { version: 1; format: number; compiler: string; tileCel
 /** A far cell decoded and extruded (world/shellMesh.ts farCellArrays), with the bytes fetched. */
 export type FarCell = FarCellArrays & { key: string; gzBytes: number };
 /** A baked coarse cell (SHEL, lane R4-A #243) decoded in the worker: per-building contiguous ranges named by building id. */
-export type ShellCellData = BakedCellArrays & { key: string; gzBytes: number };
+/** Set by the worker (placeShell): the positions already stand in metres from ORIGIN, and their bounding sphere. */
+export type PlacedShell = { placed?: boolean; sphere?: { center: [number, number, number]; radius: number } };
+export type ShellCellData = BakedCellArrays & PlacedShell & { key: string; gzBytes: number };
 /** A record shell (F1, `world-v1/facade/<key>.bin`): the level 3 mesh as uploaded, the cell's facade records and crowns. */
-export type RecordShellCellData = BakedRecordArrays & { key: string; gzBytes: number; records: FacadeRecordSet; crowns: CrownEntry[] };
+export type RecordShellCellData = BakedRecordArrays & PlacedShell & { key: string; gzBytes: number; records: FacadeRecordSet; crowns: CrownEntry[] };
 /** The record shell directory beside `shells/` (written by `world:compile --facade-records`). */
 export const FACADE_SHELL_DIR = 'facade';
 export type WorldFeature = { type: 'Feature'; properties: Props; geometry: Geometry };
@@ -242,6 +245,20 @@ const REQUEST_KINDS = new Set(['world-cell', 'world-abort', 'world-evict', 'worl
 export const shellTransfer = (s: ShellCellData | RecordShellCellData): ArrayBuffer[] => ('walls' in s
   ? [s.positions.buffer, s.walls.buffer, s.recs.buffer, s.wallKinds.buffer, s.indices.buffer, s.runs.buffer, s.records.bytes.buffer]
   : [s.positions.buffer, s.uvs.buffer, s.layers.buffer, s.tints.buffer, s.accents.buffer, s.indices.buffer, s.runs.buffer, ...(s.thin ? [s.thin.buffer] : [])]) as ArrayBuffer[];
+/**
+ * The per-vertex arithmetic of a baked cell's install, in the worker (2026-12-22: 170 of 254 ms of installs on the main
+ * thread): a cell at the exact unit is moved to metres from ORIGIN (`placed`, bakedCoarse.ts installNow says why), and
+ * its bounding sphere is measured on the positions as they leave.
+ */
+export function placeShell(shell: ShellCellData | RecordShellCellData): void {
+  const p = shell.positions;
+  if (p instanceof Float32Array && shell.positionUnit === 1) {
+    const [i, j] = parseCellKey(shell.key), [ox, oy] = shellOrigin(i, j);
+    for (let k = 0; k < p.length; k += 3) { p[k] += ox; p[k + 1] += oy; }
+    shell.placed = true;
+  }
+  if (p.length) shell.sphere = boundingSphereOf(p);
+}
 export const isRecordShell = (s: ShellCellData | RecordShellCellData): s is RecordShellCellData => 'walls' in s;
 export const isWorldRequest = (data: unknown): data is WorldRequest => !!data && typeof data === 'object' && REQUEST_KINDS.has(String((data as { kind?: unknown }).kind));
 export const isWorldReply = (data: unknown): data is WorldReply => !!data && typeof data === 'object' && typeof (data as { kind?: unknown }).kind === 'string' && String((data as { kind: string }).kind).startsWith('world-');
@@ -266,6 +283,7 @@ export class WorldCellWorkerHost {
       const reader = this.reader;
       const shell = records ? await reader.recordOrShell(cell, shellBase, controller.signal, exact, compact) : await reader.shell(cell, shellBase, controller.signal, exact, compact);
       if (controller.signal.aborted) return;
+      placeShell(shell);
       this.post({ kind: 'world-shell', id, shell }, shellTransfer(shell));
     } catch (error) {
       if (!controller.signal.aborted) this.post({ kind: 'world-error', id, message: error instanceof Error ? error.message : String(error) });

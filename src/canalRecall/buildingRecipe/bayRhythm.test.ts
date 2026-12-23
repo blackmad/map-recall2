@@ -14,10 +14,11 @@ import {compileBuilding} from './compile.ts';
 import {recipeSlotFor} from '../streetChunks/soup.ts';
 import {cityStuccoTint, cityTint, cityWallTint, hexToRgb, rgbToHsl} from '../look/palette.ts';
 import {fitHashes, readGolden} from '../../../scripts/building-recipes/fit-golden.ts';
+import {kitIntent} from './recipeFixtures.ts';
 import type {BuildingFacts} from './facts.ts';
 
 const H = 'scripts/building-recipes/houses/bilder-087959';
-const base = JSON.parse(fs.readFileSync(`${H}/intent.json`, 'utf8'));
+const base = kitIntent('bilder-087959');
 const facts: BuildingFacts = JSON.parse(fs.readFileSync(`${H}/facts.json`, 'utf8'));
 const plainFront = {id: 'front0', street: base.fronts[0].street, gable: 'flat', storeys: 4, bays: 3, doorBay: 0, basement: 'none', cornice: 'simple', windows: 'sash', hoist: false};
 const variant = (front: Record<string, unknown> = {}, house: Record<string, unknown> = {}): CanalHouseIntent => validateIntent({...base, ...house, fronts: [{...plainFront, ...front}]});

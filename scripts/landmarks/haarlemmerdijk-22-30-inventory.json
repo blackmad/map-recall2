@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerdijk-22-30",
+ "pand": "0363100012167819",
+ "brief": "scripts/landmarks/haarlemmerdijk-22-30-brief.md",
+ "signature": [
+  "h26-gable",
+  "h24-front",
+  "h28-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 7.7,
+   "centre": [
+    4.8886135,
+    52.3819455
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241211_1256_Track12_Sphere_00654",
+   "capturedAt": "2024-12-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "h26-gable",
+     "kind": "crest",
+     "where": "26: bell gable in brown brick on two stone scrolls",
+     "approxSizeM": [
+      3.8,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00653",
+     "how": "gableFace, volute"
+    },
+    {
+     "id": "h24-front",
+     "kind": "other",
+     "where": "24: orange-brown wooden front with a peaked row of upper lights, white cornice broken by a loft door",
+     "approxSizeM": [
+      3.8,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00653",
+     "how": "lights, corniceRun"
+    },
+    {
+     "id": "h28-balconies",
+     "kind": "other",
+     "where": "28: two iron balconies between narrow arched windows, dentilled cornice",
+     "approxSizeM": [
+      3.5,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_1256_Track12_Sphere_00653",
+     "how": "ironRail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-313",
+   "bearing": 313,
+   "lengthM": 5.3,
+   "centre": [
+    4.888841,
+    52.3820985
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-314",
+   "bearing": 314,
+   "lengthM": 4.9,
+   "centre": [
+    4.888816,
+    52.38205
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

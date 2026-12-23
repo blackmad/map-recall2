@@ -90,7 +90,7 @@
     "doors": "#9a6a3c"
    },
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -146,7 +146,7 @@
     "doors": "#9a5a34"
    },
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -291,7 +291,7 @@
     }
    ],
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -322,7 +322,7 @@
    },
    "ground": "plinth-shopfronts",
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -368,7 +368,7 @@
    },
    "ground": "plinth-shopfronts",
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -421,7 +421,7 @@
     "doors": "#9a6a3c"
    },
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -474,7 +474,7 @@
     "doors": "#9a6a3c"
    },
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -527,7 +527,7 @@
     "doors": "#9a6a3c"
    },
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -580,7 +580,7 @@
     "doors": "#9a6a3c"
    },
    "palette": {
-    "brick": "#45302d",
+    "brick": "#6c5852",
     "frame": "#ecebe6",
     "stone": "#8a8580"
    },
@@ -608,18 +608,99 @@
    ]
   }
  ],
- "otherWalls": "window-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  4,
+  5,
+  12,
+  13,
+  17,
+  18,
+  20,
+  24,
+  25,
+  27,
+  28,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  47,
+  48,
+  49,
+  50,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  60,
+  61,
+  62,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  87,
+  89,
+  90,
+  91
+ ],
  "palette": {
-  "brick": "#45302d",
+  "brick": "#6c5852",
   "frame": "#ecebe6",
   "door": "#9a6a3c",
   "stone": "#8a8580"
  },
  "notes": [
   "Kit batch 2005+ (lane kit-batch-2005-20261121), hand-authored from the archived crops: panel 31 (N, 73.7 m, west part with the cantilever stack over bays 2-8) and panel 30 (N, 25.5 m, east end) from w01-352 2022-01-03 (straight-on, overcast); panel 28 (E end, 18.2 m) from w05-106 2025-07-31; panel 82 (E, Witte de Withplein, 38.5 m) from w03-79 2022-12-14; panel 44 (S, Witte de Withplein, 35.6 m, the 6-storey part over 19-29 m) from w04-172 2022-12-14; the four 10.8 m Admiralengracht corner faces (panels 8, 7, 14, 18) from w08-260, w07-260, w06-260 2020-05-11 and w09-260 2022-05-02. The Van Kinsbergenstraat front (panel 59) has no usable panorama and takes otherWalls with the courtyards.",
-  "The cantilever balconies are balconyBands at the kit's deepest (0.7 of a storey, about 2.2 m); the photo's slabs are 3-4 m deep, wrap the saw-tooth corners and have sloping dark soffits, not modelled."
+  "The cantilever balconies are balconyBands at the kit's deepest (0.7 of a storey, about 2.2 m); the photo's slabs are 3-4 m deep, wrap the saw-tooth corners and have sloping dark soffits, not modelled.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): red-brown brick, white frames."
  ],
  "closedBands": true,
  "shellRepair": true,
- "budgetTriangles": 26000
+ "budgetTriangles": 26000,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "otherWalls": true
+ }
 }

@@ -1320,7 +1320,9 @@ export class SignatureLandmarks {
       if (!m.groundPoints) {
         const p = m.base, seen = new Set();
         m.groundPoints = [];
-        const ground = api.groundVertices(m.owner, i => v.set(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]).applyMatrix4(m.toMercator).z / entry.units);
+        const heights = m.heights ?? api.vertexHeights(p, m.toMercator.elements, entry.units);
+        m.heights = undefined;
+        const ground = api.groundVertices(m.owner, i => heights[i]);
         for (const [pand, list] of ground) for (const i of list) {
           v.set(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]).applyMatrix4(m.toMercator);
           const lngLat = new this.maplibregl.MercatorCoordinate(v.x, v.y, 0).toLngLat();
@@ -1415,8 +1417,10 @@ export class SignatureLandmarks {
           g.setAttribute(name, new THREE.BufferAttribute(out, size, a.normalized));
           continue;
         }
-        const out = new Float32Array(sep.source.length * size);
-        for (let v = 0; v < sep.source.length; v++) for (let c = 0; c < size; c++) out[v * size + c] = a[getters[c]](sep.source[v]);
+        // Plain floats (every chunk so far): the array itself, without three calls a vertex.
+        const plain = typed && a.array instanceof Float32Array && !a.isInterleavedBufferAttribute;
+        const out = plain ? api.remapAttribute(a.array, size, sep.source) : new Float32Array(sep.source.length * size);
+        if (!plain) for (let v = 0; v < sep.source.length; v++) for (let c = 0; c < size; c++) out[v * size + c] = a[getters[c]](sep.source[v]);
         g.setAttribute(name, new THREE.BufferAttribute(out, size, false));
       }
       g.setIndex(new THREE.BufferAttribute(typed ? api.compactIndex(sep.index, sep.source.length) : sep.index, 1));
@@ -1426,13 +1430,14 @@ export class SignatureLandmarks {
       const toMercator = new THREE.Matrix4().copy(entry.transform).multiply(entry.group.matrix).multiply(groupInverse).multiply(object.matrixWorld);
       const up = new THREE.Vector3(0, 0, entry.units).applyMatrix4(new THREE.Matrix4().copy(toMercator).invert().setPosition(0, 0, 0));
       const base = g.attributes.position.array.slice();
-      let feet = null;
+      let feet = null, heights;
       if (this._groundFront && api.footVertices && !g.userData?.liftOnly && g.attributes.normal) {
         // Read before the split attributes are released: which vertices are wall feet (ownGround/chunkBases.ts).
-        const n = g.attributes.normal, L = Math.hypot(up.x, up.y, up.z) || 1, w = new THREE.Vector3();
-        feet = api.footVertices(sep.owner, i => w.set(base[i * 3], base[i * 3 + 1], base[i * 3 + 2]).applyMatrix4(toMercator).z / entry.units, i => (n.getX(i) * up.x + n.getY(i) * up.y + n.getZ(i) * up.z) / L);
+        const n = g.attributes.normal, L = Math.hypot(up.x, up.y, up.z) || 1;
+        heights = api.vertexHeights(base, toMercator.elements, entry.units);
+        feet = api.footVertices(sep.owner, i => heights[i], i => (n.getX(i) * up.x + n.getY(i) * up.y + n.getZ(i) * up.z) / L);
       }
-      meshes.push({ geometry: g, owner: sep.owner, base, toMercator, dir: [up.x, up.y, up.z], liftOnly: !!g.userData?.liftOnly, feet });
+      meshes.push({ geometry: g, owner: sep.owner, base, toMercator, dir: [up.x, up.y, up.z], liftOnly: !!g.userData?.liftOnly, feet, heights });
     });
     return meshes;
   }

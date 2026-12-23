@@ -38,7 +38,7 @@
    "storeys": 4,
    "baysPerStorey": 15,
    "palette": {
-    "brick": "#b8946c",
+    "brick": "#b0927a",
     "frame": "#e8e6e0"
    },
    "windowShape": {
@@ -69,7 +69,10 @@
     "colour": "#3a3230",
     "from": 0,
     "to": 0.27
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -79,7 +82,7 @@
    "storeys": 5,
    "baysPerStorey": 9,
    "palette": {
-    "brick": "#6e7674",
+    "brick": "#9c8272",
     "frame": "#e8e6e0"
    },
    "windowShape": {
@@ -95,7 +98,8 @@
      4
     ],
     "bays": [
-     3
+     2,
+     5
     ],
     "rail": "glass",
     "pane": "clearGlass",
@@ -107,12 +111,80 @@
     "colour": "#3a3230",
     "from": 0,
     "to": 0.22
-   }
+   },
+   "hand": [
+    "palette",
+    "balconies"
+   ]
   }
  ],
- "otherWalls": "brick-bay-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  10,
+  58,
+  59,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  76,
+  81,
+  83,
+  84,
+  88,
+  89,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  101,
+  103,
+  104,
+  105,
+  106,
+  111,
+  113,
+  115,
+  116,
+  117,
+  118,
+  119,
+  120,
+  122,
+  123,
+  125,
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  134,
+  90000,
+  90001,
+  90002,
+  90003,
+  90004,
+  90006
+ ],
  "palette": {
-  "brick": "#9c8064",
+  "brick": "#a08674",
   "frame": "#e8e6e0",
   "door": "#a82a1a"
  },
@@ -126,8 +198,17 @@
   "Round 5 2026-11-20: released from hold with shellClose: the one leftover after shellRepair was a 1.44 m roof edge of a warped facet ending 6.3 cm above its neighbour's corner (open-edges 2.2 m against 2 m); the sliver triangle to that corner closes it.",
   "Round 5: the SE brick lightened to #b8946c (the photo reads buff-yellow; the likeness dL was -0.24), the NE surface 62 in the measured grey #717977 of w02-74s1L / w02-74s2.",
   "Round 6: the balconies are pale concrete slabs (edge #bcb4a4) with glass balustrades (pane \"glass\") in dark metal frames (colour #4a4c4e), as the SE panorama of the round-5 pair shows; the white frame-coloured boxes read as solid.",
-  "Round 7: pane \"clearGlass\": the balustrades in the pale clear-glass tint (round 6 judge: the window-glass panes read as solid grey)."
+  "Round 7: pane \"clearGlass\": the balustrades in the pale clear-glass tint (round 6 judge: the window-glass panes read as solid grey).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): buff and red-brown brick, no green."
  ],
  "groundClamp": true,
- "shellClose": true
+ "shellClose": true,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1
+  ],
+  "otherWalls": true
+ }
 }

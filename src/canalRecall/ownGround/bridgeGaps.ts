@@ -422,7 +422,10 @@ export function holeCrossStations(p: Pick<DeckProfile, 'x' | 'y' | 's'>, crosser
   for (const line of crossers) for (let j = 0; j + 1 < line.length; j++) {
     const [cx, cy] = line[j], [dx, dy] = line[j + 1], ex = dx - cx, ey = dy - cy, el = Math.hypot(ex, ey);
     if (el < 1e-9) continue;
+    const x0 = Math.min(cx, dx) - 1e-3, y0 = Math.min(cy, dy) - 1e-3, x1 = Math.max(cx, dx) + 1e-3, y1 = Math.max(cy, dy) + 1e-3;
     for (let i = 0; i + 1 < n; i++) {
+      const px = p.x[i], qx = p.x[i + 1], py = p.y[i], qy = p.y[i + 1];
+      if ((px < x0 && qx < x0) || (px > x1 && qx > x1) || (py < y0 && qy < y0) || (py > y1 && qy > y1)) continue;
       const ax = p.x[i], ay = p.y[i], rx = p.x[i + 1] - ax, ry = p.y[i + 1] - ay, rl = Math.hypot(rx, ry), den = rx * ey - ry * ex;
       if (rl < 1e-9 || Math.abs(den) / (rl * el) < HOLE_CARRY_CROSS_ANGLE) continue;
       const t = ((cx - ax) * ey - (cy - ay) * ex) / den, u = ((cx - ax) * ry - (cy - ay) * rx) / den;
