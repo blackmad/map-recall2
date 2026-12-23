@@ -15584,5 +15584,65 @@
    "triangles": 700,
    "cap": 700
   }
+ },
+ "modern-roeskestraat-115": {
+  "sourceHash": "2f28368fdad9fd07",
+  "buildVersion": 2,
+  "bytes": 67240,
+  "triangles": 4729,
+  "lod2": {
+   "sourceHash": "2f28368fdad9fd07",
+   "buildVersion": 6,
+   "bytes": 29276,
+   "triangles": 1500
+  }
+ },
+ "modern-buitenveldertselaan-5": {
+  "sourceHash": "b17025046f064b5b",
+  "buildVersion": 2,
+  "bytes": 38964,
+  "triangles": 2442,
+  "lod2": {
+   "sourceHash": "b17025046f064b5b",
+   "buildVersion": 6,
+   "bytes": 23728,
+   "triangles": 1214
+  }
+ },
+ "modern-bilderdijkstraat-1993": {
+  "sourceHash": "ac03763516d224cc",
+  "buildVersion": 2,
+  "bytes": 66080,
+  "triangles": 4024,
+  "lod2": {
+   "sourceHash": "ac03763516d224cc",
+   "buildVersion": 6,
+   "bytes": 30856,
+   "triangles": 1499
+  }
+ },
+ "modern-onneslaan-97": {
+  "sourceHash": "085d2dc654926c7e",
+  "buildVersion": 2,
+  "bytes": 37656,
+  "triangles": 2220,
+  "lod2": {
+   "sourceHash": "085d2dc654926c7e",
+   "buildVersion": 6,
+   "bytes": 18536,
+   "triangles": 874
+  }
+ },
+ "modern-dapperstraat-1985": {
+  "sourceHash": "449cbb5dc8186558",
+  "buildVersion": 2,
+  "bytes": 47052,
+  "triangles": 2276,
+  "lod2": {
+   "sourceHash": "449cbb5dc8186558",
+   "buildVersion": 6,
+   "bytes": 27520,
+   "triangles": 1254
+  }
  }
 }

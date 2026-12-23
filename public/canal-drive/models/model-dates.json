@@ -1607,13 +1607,13 @@
       "dateSource": "asset-update"
     },
     "bolstraat-1986-oost.lod1": {
-      "updatedAt": "2026-12-23T00:06:53.419Z",
-      "version": "966a668dc91fd0b3",
+      "updatedAt": "2026-12-23T06:46:21.259Z",
+      "version": "48662e3df31789ad",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-oost.lod2": {
-      "updatedAt": "2026-12-23T00:06:56.787Z",
-      "version": "a39a7c364b1f539a",
+      "updatedAt": "2026-12-23T06:46:23.283Z",
+      "version": "0e17687b35d9bab9",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-toren": {
@@ -1637,13 +1637,13 @@
       "dateSource": "asset-update"
     },
     "bolstraat-1986-west.lod1": {
-      "updatedAt": "2026-12-23T00:06:53.207Z",
-      "version": "4cb8451a7d0d2524",
+      "updatedAt": "2026-12-23T06:46:21.127Z",
+      "version": "a4cf5fb279559db5",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-west.lod2": {
-      "updatedAt": "2026-12-23T00:06:56.083Z",
-      "version": "71eb8772366bbab3",
+      "updatedAt": "2026-12-23T06:46:22.787Z",
+      "version": "487e5fa38c44cca9",
       "dateSource": "asset-update"
     },
     "bolstraat-1986-zuid": {
@@ -9251,6 +9251,21 @@
       "version": "dd1b19ea8e15e3fa",
       "dateSource": "asset-update"
     },
+    "modern-bilderdijkstraat-1993": {
+      "updatedAt": "2026-12-23T07:09:05.223Z",
+      "version": "ac03763516d224cc",
+      "dateSource": "asset-update"
+    },
+    "modern-bilderdijkstraat-1993.lod1": {
+      "updatedAt": "2026-12-23T07:17:42.171Z",
+      "version": "c990d3ec5f08b748",
+      "dateSource": "asset-update"
+    },
+    "modern-bilderdijkstraat-1993.lod2": {
+      "updatedAt": "2026-12-23T07:17:49.687Z",
+      "version": "7cc8de3af2bca97b",
+      "dateSource": "asset-update"
+    },
     "modern-bloemstraat-3": {
       "updatedAt": "2026-12-23T06:05:57.955Z",
       "version": "03b6e9eeb00d4f2d",
@@ -9306,6 +9321,21 @@
       "version": "fb99a1c19754403f",
       "dateSource": "asset-update"
     },
+    "modern-buitenveldertselaan-5": {
+      "updatedAt": "2026-12-23T07:21:44.111Z",
+      "version": "b17025046f064b5b",
+      "dateSource": "asset-update"
+    },
+    "modern-buitenveldertselaan-5.lod1": {
+      "updatedAt": "2026-12-23T07:20:04.283Z",
+      "version": "d000ce58bcecef48",
+      "dateSource": "asset-update"
+    },
+    "modern-buitenveldertselaan-5.lod2": {
+      "updatedAt": "2026-12-23T07:20:06.235Z",
+      "version": "29a1d0f5f3205c50",
+      "dateSource": "asset-update"
+    },
     "modern-danzigerkade": {
       "updatedAt": "2026-12-23T04:38:41.902Z",
       "version": "d4b2fa3c2c31864e",
@@ -9334,6 +9364,21 @@
     "modern-dapper-1997.lod2": {
       "updatedAt": "2026-12-23T04:07:39.194Z",
       "version": "6fef56860854a243",
+      "dateSource": "asset-update"
+    },
+    "modern-dapperstraat-1985": {
+      "updatedAt": "2026-12-23T07:19:13.403Z",
+      "version": "449cbb5dc8186558",
+      "dateSource": "asset-update"
+    },
+    "modern-dapperstraat-1985.lod1": {
+      "updatedAt": "2026-12-23T07:20:04.519Z",
+      "version": "f4ad0ac7f70cc4c7",
+      "dateSource": "asset-update"
+    },
+    "modern-dapperstraat-1985.lod2": {
+      "updatedAt": "2026-12-23T07:20:08.731Z",
+      "version": "46a440a838e4852e",
       "dateSource": "asset-update"
     },
     "modern-dapperstraat-271": {
@@ -9606,14 +9651,29 @@
       "version": "1926d40b61f3ea36",
       "dateSource": "asset-update"
     },
+    "modern-onneslaan-97": {
+      "updatedAt": "2026-12-23T07:19:53.871Z",
+      "version": "085d2dc654926c7e",
+      "dateSource": "asset-update"
+    },
+    "modern-onneslaan-97.lod1": {
+      "updatedAt": "2026-12-23T07:20:04.407Z",
+      "version": "6e09e4b64b650287",
+      "dateSource": "asset-update"
+    },
+    "modern-onneslaan-97.lod2": {
+      "updatedAt": "2026-12-23T07:20:07.571Z",
+      "version": "e353cded3f9b596c",
+      "dateSource": "asset-update"
+    },
     "modern-panamalaan": {
       "updatedAt": "2026-12-23T06:46:05.691Z",
       "version": "3348521cdbeb75dd",
       "dateSource": "asset-update"
     },
     "modern-panamalaan.lod1": {
-      "updatedAt": "2026-12-23T06:39:52.471Z",
-      "version": "5897492de7b01344",
+      "updatedAt": "2026-12-23T06:46:21.391Z",
+      "version": "e4335f53d3514034",
       "dateSource": "asset-update"
     },
     "modern-panamalaan.lod2": {
@@ -9664,6 +9724,21 @@
     "modern-rode-kruisstraat.lod2": {
       "updatedAt": "2026-12-23T06:41:07.343Z",
       "version": "8c51ea4896318230",
+      "dateSource": "asset-update"
+    },
+    "modern-roeskestraat-115": {
+      "updatedAt": "2026-12-23T07:10:43.755Z",
+      "version": "2f28368fdad9fd07",
+      "dateSource": "asset-update"
+    },
+    "modern-roeskestraat-115.lod1": {
+      "updatedAt": "2026-12-23T07:17:41.935Z",
+      "version": "454b2a772c1c3f91",
+      "dateSource": "asset-update"
+    },
+    "modern-roeskestraat-115.lod2": {
+      "updatedAt": "2026-12-23T07:17:45.051Z",
+      "version": "3da3a2d5fa256932",
       "dateSource": "asset-update"
     },
     "modern-roomtuintjes": {
