@@ -426,6 +426,96 @@
       "version": "effc3b0b61f45022",
       "dateSource": "asset-update"
     },
+    "antonies-1954": {
+      "updatedAt": "2026-12-23T02:42:13.914Z",
+      "version": "107ceba78211437e",
+      "dateSource": "asset-update"
+    },
+    "antonies-1954.lod1": {
+      "updatedAt": "2026-12-23T03:08:52.198Z",
+      "version": "8f90befe724305bf",
+      "dateSource": "asset-update"
+    },
+    "antonies-1954.lod2": {
+      "updatedAt": "2026-12-23T03:08:54.194Z",
+      "version": "3fbb9a9939788e33",
+      "dateSource": "asset-update"
+    },
+    "antonies-balkons": {
+      "updatedAt": "2026-12-23T02:06:35.103Z",
+      "version": "e672ea4b48f1926d",
+      "dateSource": "asset-update"
+    },
+    "antonies-balkons.lod1": {
+      "updatedAt": "2026-12-23T02:19:20.630Z",
+      "version": "aab196a064a6922a",
+      "dateSource": "asset-update"
+    },
+    "antonies-balkons.lod2": {
+      "updatedAt": "2026-12-23T02:19:34.450Z",
+      "version": "f339ea798a5a463f",
+      "dateSource": "asset-update"
+    },
+    "antonies-blauw": {
+      "updatedAt": "2026-12-23T02:06:55.715Z",
+      "version": "a15586173b4a9078",
+      "dateSource": "asset-update"
+    },
+    "antonies-blauw.lod1": {
+      "updatedAt": "2026-12-23T02:19:20.386Z",
+      "version": "a5dc3bf4b6dad30b",
+      "dateSource": "asset-update"
+    },
+    "antonies-blauw.lod2": {
+      "updatedAt": "2026-12-23T02:19:33.166Z",
+      "version": "b908f88d44987b6b",
+      "dateSource": "asset-update"
+    },
+    "antonies-noord": {
+      "updatedAt": "2026-12-23T02:02:36.371Z",
+      "version": "d5c15178b511cea3",
+      "dateSource": "asset-update"
+    },
+    "antonies-noord.lod1": {
+      "updatedAt": "2026-12-23T02:19:20.474Z",
+      "version": "5871799bbac1fa91",
+      "dateSource": "asset-update"
+    },
+    "antonies-noord.lod2": {
+      "updatedAt": "2026-12-23T02:19:33.662Z",
+      "version": "fca6944e148a4954",
+      "dateSource": "asset-update"
+    },
+    "antonies-roze": {
+      "updatedAt": "2026-12-23T02:19:04.694Z",
+      "version": "43dd0ed8375c3df7",
+      "dateSource": "asset-update"
+    },
+    "antonies-roze.lod1": {
+      "updatedAt": "2026-12-23T02:19:20.722Z",
+      "version": "e522fe7a46aa0688",
+      "dateSource": "asset-update"
+    },
+    "antonies-roze.lod2": {
+      "updatedAt": "2026-12-23T02:19:35.338Z",
+      "version": "36b9fa6a7ecde451",
+      "dateSource": "asset-update"
+    },
+    "antonies-wit": {
+      "updatedAt": "2026-12-23T02:13:59.610Z",
+      "version": "a62b194224dc4b5a",
+      "dateSource": "asset-update"
+    },
+    "antonies-wit.lod1": {
+      "updatedAt": "2026-12-23T02:19:20.554Z",
+      "version": "ad32d463a98a4df3",
+      "dateSource": "asset-update"
+    },
+    "antonies-wit.lod2": {
+      "updatedAt": "2026-12-23T02:19:34.090Z",
+      "version": "661a9a47a95aa843",
+      "dateSource": "asset-update"
+    },
     "apollo-hotel": {
       "updatedAt": "2026-12-13T21:52:59.272Z",
       "version": "4bb31820a7282b1c",
@@ -5546,6 +5636,21 @@
       "version": "b7274c573d706afd",
       "dateSource": "asset-update"
     },
+    "hotel-nieuwezijds": {
+      "updatedAt": "2026-12-23T03:02:39.522Z",
+      "version": "8e13e5419a46cd4a",
+      "dateSource": "asset-update"
+    },
+    "hotel-nieuwezijds.lod1": {
+      "updatedAt": "2026-12-23T03:08:53.318Z",
+      "version": "afce77711f7dbaec",
+      "dateSource": "asset-update"
+    },
+    "hotel-nieuwezijds.lod2": {
+      "updatedAt": "2026-12-23T03:09:02.834Z",
+      "version": "6441cd8e33304571",
+      "dateSource": "asset-update"
+    },
     "hotel-notting-hill": {
       "updatedAt": "2026-11-22T20:44:39.601Z",
       "version": "71d7b2e0878ed064",
@@ -5959,6 +6064,21 @@
     "houthavenkade-26.lod2": {
       "updatedAt": "2026-12-06T10:45:18.357Z",
       "version": "009a2dd0c3d22ba6",
+      "dateSource": "asset-update"
+    },
+    "houttuinen-gevelrij": {
+      "updatedAt": "2026-12-23T03:09:31.630Z",
+      "version": "c44d125fedb023c9",
+      "dateSource": "asset-update"
+    },
+    "houttuinen-gevelrij.lod1": {
+      "updatedAt": "2026-12-23T03:08:53.458Z",
+      "version": "fc20f21e83275d38",
+      "dateSource": "asset-update"
+    },
+    "houttuinen-gevelrij.lod2": {
+      "updatedAt": "2026-12-23T03:09:03.938Z",
+      "version": "c24dfcaf3e4ad0c2",
       "dateSource": "asset-update"
     },
     "houtveemloods": {
@@ -10916,6 +11036,96 @@
       "version": "192e9b1133f7b98a",
       "dateSource": "asset-update"
     },
+    "plein-euro": {
+      "updatedAt": "2026-12-23T02:46:11.470Z",
+      "version": "2fe33f2e33f5716f",
+      "dateSource": "asset-update"
+    },
+    "plein-euro.lod1": {
+      "updatedAt": "2026-12-23T03:08:52.898Z",
+      "version": "9b3d811e343a7eab",
+      "dateSource": "asset-update"
+    },
+    "plein-euro.lod2": {
+      "updatedAt": "2026-12-23T03:09:00.674Z",
+      "version": "3001073ce41ba46a",
+      "dateSource": "asset-update"
+    },
+    "plein-hendrikkade": {
+      "updatedAt": "2026-12-23T02:43:47.574Z",
+      "version": "283cc5d6feb1072b",
+      "dateSource": "asset-update"
+    },
+    "plein-hendrikkade.lod1": {
+      "updatedAt": "2026-12-23T03:08:53.190Z",
+      "version": "a2c471acbda803a1",
+      "dateSource": "asset-update"
+    },
+    "plein-hendrikkade.lod2": {
+      "updatedAt": "2026-12-23T03:09:02.010Z",
+      "version": "9922cee2e3ad21d8",
+      "dateSource": "asset-update"
+    },
+    "plein-herengracht": {
+      "updatedAt": "2026-12-23T02:43:36.842Z",
+      "version": "58fe3602c0e82d7c",
+      "dateSource": "asset-update"
+    },
+    "plein-herengracht.lod1": {
+      "updatedAt": "2026-12-23T03:08:53.082Z",
+      "version": "a25f29ba1e467d78",
+      "dateSource": "asset-update"
+    },
+    "plein-herengracht.lod2": {
+      "updatedAt": "2026-12-23T03:09:01.794Z",
+      "version": "54031a1ddf8243ae",
+      "dateSource": "asset-update"
+    },
+    "plein-muiderstraat": {
+      "updatedAt": "2026-12-23T02:46:22.050Z",
+      "version": "f0f6309a46122bd4",
+      "dateSource": "asset-update"
+    },
+    "plein-muiderstraat.lod1": {
+      "updatedAt": "2026-12-23T03:08:52.326Z",
+      "version": "607b6a9be2637102",
+      "dateSource": "asset-update"
+    },
+    "plein-muiderstraat.lod2": {
+      "updatedAt": "2026-12-23T03:08:55.622Z",
+      "version": "211ae241e990f753",
+      "dateSource": "asset-update"
+    },
+    "plein-pannen": {
+      "updatedAt": "2026-12-23T02:42:34.338Z",
+      "version": "915ff943b4515da8",
+      "dateSource": "asset-update"
+    },
+    "plein-pannen.lod1": {
+      "updatedAt": "2026-12-23T03:08:52.442Z",
+      "version": "7566af3c214ff072",
+      "dateSource": "asset-update"
+    },
+    "plein-pannen.lod2": {
+      "updatedAt": "2026-12-23T03:08:56.982Z",
+      "version": "04de101a1b17ee7c",
+      "dateSource": "asset-update"
+    },
+    "plein-raster": {
+      "updatedAt": "2026-12-23T02:42:55.778Z",
+      "version": "60af187630509bf4",
+      "dateSource": "asset-update"
+    },
+    "plein-raster.lod1": {
+      "updatedAt": "2026-12-23T03:08:52.670Z",
+      "version": "b13d202bd584fb67",
+      "dateSource": "asset-update"
+    },
+    "plein-raster.lod2": {
+      "updatedAt": "2026-12-23T03:08:58.322Z",
+      "version": "866ce440f0f1d13a",
+      "dateSource": "asset-update"
+    },
     "plein-theater": {
       "updatedAt": "2026-12-13T21:30:05.270Z",
       "version": "15c7bc139a13dded",
@@ -10929,6 +11139,51 @@
     "plein-theater.lod2": {
       "updatedAt": "2026-12-13T22:09:01.335Z",
       "version": "156f9f5fd3d5844d",
+      "dateSource": "asset-update"
+    },
+    "plein-uva": {
+      "updatedAt": "2026-12-23T02:48:08.886Z",
+      "version": "d08009524701282c",
+      "dateSource": "asset-update"
+    },
+    "plein-uva.lod1": {
+      "updatedAt": "2026-12-23T03:08:52.794Z",
+      "version": "cfc8b458c9a99167",
+      "dateSource": "asset-update"
+    },
+    "plein-uva.lod2": {
+      "updatedAt": "2026-12-23T03:08:59.422Z",
+      "version": "644613975dfcd997",
+      "dateSource": "asset-update"
+    },
+    "plein-weesper": {
+      "updatedAt": "2026-12-23T02:42:44.826Z",
+      "version": "1063fe7f3cbfe678",
+      "dateSource": "asset-update"
+    },
+    "plein-weesper.lod1": {
+      "updatedAt": "2026-12-23T03:08:52.554Z",
+      "version": "7dd7586754c146b9",
+      "dateSource": "asset-update"
+    },
+    "plein-weesper.lod2": {
+      "updatedAt": "2026-12-23T03:08:57.722Z",
+      "version": "4d8fd1e7eedf9e05",
+      "dateSource": "asset-update"
+    },
+    "plein-willemspoort": {
+      "updatedAt": "2026-12-23T02:43:26.398Z",
+      "version": "ebcc4ba7153cc333",
+      "dateSource": "asset-update"
+    },
+    "plein-willemspoort.lod1": {
+      "updatedAt": "2026-12-23T03:08:52.994Z",
+      "version": "591311079b6bb2c0",
+      "dateSource": "asset-update"
+    },
+    "plein-willemspoort.lod2": {
+      "updatedAt": "2026-12-23T03:09:01.534Z",
+      "version": "a06adedde95aa4c7",
       "dateSource": "asset-update"
     },
     "pllek": {
@@ -12007,8 +12262,8 @@
       "dateSource": "asset-update"
     },
     "sarphati-huis-1954.lod2": {
-      "updatedAt": "2026-12-23T01:46:03.379Z",
-      "version": "1edec21e0409d914",
+      "updatedAt": "2026-12-23T01:59:37.247Z",
+      "version": "c46c009c93521620",
       "dateSource": "asset-update"
     },
     "sarphati-hyatt": {
@@ -12017,13 +12272,13 @@
       "dateSource": "asset-update"
     },
     "sarphati-hyatt.lod1": {
-      "updatedAt": "2026-12-23T01:45:53.711Z",
-      "version": "c1fa3bbee993a361",
+      "updatedAt": "2026-12-23T01:59:35.047Z",
+      "version": "e2b21dc4443b2b72",
       "dateSource": "asset-update"
     },
     "sarphati-hyatt.lod2": {
-      "updatedAt": "2026-12-23T01:46:02.499Z",
-      "version": "b50fdc1ea14c0634",
+      "updatedAt": "2026-12-23T01:59:37.075Z",
+      "version": "23ce4aace55a6e9a",
       "dateSource": "asset-update"
     },
     "sarphati-kadehuis": {
@@ -12032,8 +12287,8 @@
       "dateSource": "asset-update"
     },
     "sarphati-kadehuis.lod2": {
-      "updatedAt": "2026-12-23T01:46:01.443Z",
-      "version": "b1b29baa936d5998",
+      "updatedAt": "2026-12-23T01:59:36.067Z",
+      "version": "024c31cee4e2b741",
       "dateSource": "asset-update"
     },
     "sarphati-nescio": {
@@ -12082,13 +12337,13 @@
       "dateSource": "asset-update"
     },
     "sarphati-roeterhoek.lod1": {
-      "updatedAt": "2026-12-23T01:45:53.579Z",
-      "version": "989a3000110ce88c",
+      "updatedAt": "2026-12-23T01:59:34.887Z",
+      "version": "c5ccda267e954f1a",
       "dateSource": "asset-update"
     },
     "sarphati-roeterhoek.lod2": {
-      "updatedAt": "2026-12-23T01:46:00.895Z",
-      "version": "d505ecaa7541f175",
+      "updatedAt": "2026-12-23T01:59:35.727Z",
+      "version": "e401756343968318",
       "dateSource": "asset-update"
     },
     "sarphati-spinozahuis": {

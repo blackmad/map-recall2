@@ -14149,5 +14149,226 @@
    "triangles": 191,
    "cap": 200
   }
+ },
+ "antonies-blauw": {
+  "sourceHash": "a15586173b4a9078",
+  "buildVersion": 2,
+  "bytes": 77320,
+  "triangles": 4027,
+  "lod2": {
+   "sourceHash": "a15586173b4a9078",
+   "buildVersion": 6,
+   "bytes": 17840,
+   "triangles": 698,
+   "cap": 700
+  }
+ },
+ "antonies-noord": {
+  "sourceHash": "d5c15178b511cea3",
+  "buildVersion": 2,
+  "bytes": 51288,
+  "triangles": 2421,
+  "lod2": {
+   "sourceHash": "d5c15178b511cea3",
+   "buildVersion": 6,
+   "bytes": 14192,
+   "triangles": 498,
+   "cap": 500
+  }
+ },
+ "antonies-wit": {
+  "sourceHash": "a62b194224dc4b5a",
+  "buildVersion": 2,
+  "bytes": 51952,
+  "triangles": 3092,
+  "lod2": {
+   "sourceHash": "a62b194224dc4b5a",
+   "buildVersion": 6,
+   "bytes": 14740,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "antonies-balkons": {
+  "sourceHash": "e672ea4b48f1926d",
+  "buildVersion": 2,
+  "bytes": 42988,
+  "triangles": 2143,
+  "lod2": {
+   "sourceHash": "e672ea4b48f1926d",
+   "buildVersion": 6,
+   "bytes": 14472,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "antonies-roze": {
+  "sourceHash": "43dd0ed8375c3df7",
+  "buildVersion": 2,
+  "bytes": 89320,
+  "triangles": 5850,
+  "lod2": {
+   "sourceHash": "43dd0ed8375c3df7",
+   "buildVersion": 6,
+   "bytes": 16772,
+   "triangles": 799,
+   "cap": 800
+  }
+ },
+ "antonies-1954": {
+  "sourceHash": "107ceba78211437e",
+  "buildVersion": 2,
+  "bytes": 30220,
+  "triangles": 1360,
+  "lod2": {
+   "sourceHash": "107ceba78211437e",
+   "buildVersion": 6,
+   "bytes": 11824,
+   "triangles": 400,
+   "cap": 400
+  }
+ },
+ "plein-muiderstraat": {
+  "sourceHash": "f0f6309a46122bd4",
+  "buildVersion": 2,
+  "bytes": 61384,
+  "triangles": 3662,
+  "lod2": {
+   "sourceHash": "f0f6309a46122bd4",
+   "buildVersion": 6,
+   "bytes": 14844,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "plein-pannen": {
+  "sourceHash": "915ff943b4515da8",
+  "buildVersion": 2,
+  "bytes": 43488,
+  "triangles": 2501,
+  "lod2": {
+   "sourceHash": "915ff943b4515da8",
+   "buildVersion": 6,
+   "bytes": 15220,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "plein-weesper": {
+  "sourceHash": "1063fe7f3cbfe678",
+  "buildVersion": 2,
+  "bytes": 49176,
+  "triangles": 3022,
+  "lod2": {
+   "sourceHash": "1063fe7f3cbfe678",
+   "buildVersion": 6,
+   "bytes": 12720,
+   "triangles": 500,
+   "cap": 500
+  }
+ },
+ "plein-raster": {
+  "sourceHash": "60af187630509bf4",
+  "buildVersion": 2,
+  "bytes": 57228,
+  "triangles": 3253,
+  "lod2": {
+   "sourceHash": "60af187630509bf4",
+   "buildVersion": 6,
+   "bytes": 14664,
+   "triangles": 600,
+   "cap": 600
+  }
+ },
+ "plein-uva": {
+  "sourceHash": "d08009524701282c",
+  "buildVersion": 2,
+  "bytes": 52704,
+  "triangles": 2927,
+  "lod2": {
+   "sourceHash": "d08009524701282c",
+   "buildVersion": 6,
+   "bytes": 15872,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "plein-euro": {
+  "sourceHash": "2fe33f2e33f5716f",
+  "buildVersion": 2,
+  "bytes": 51396,
+  "triangles": 2868,
+  "lod2": {
+   "sourceHash": "2fe33f2e33f5716f",
+   "buildVersion": 6,
+   "bytes": 15972,
+   "triangles": 599,
+   "cap": 600
+  }
+ },
+ "plein-willemspoort": {
+  "sourceHash": "ebcc4ba7153cc333",
+  "buildVersion": 2,
+  "bytes": 72232,
+  "triangles": 4352,
+  "lod2": {
+   "sourceHash": "ebcc4ba7153cc333",
+   "buildVersion": 6,
+   "bytes": 16688,
+   "triangles": 699,
+   "cap": 700
+  }
+ },
+ "plein-herengracht": {
+  "sourceHash": "58fe3602c0e82d7c",
+  "buildVersion": 2,
+  "bytes": 27112,
+  "triangles": 1244,
+  "lod2": {
+   "sourceHash": "58fe3602c0e82d7c",
+   "buildVersion": 6,
+   "bytes": 10896,
+   "triangles": 399,
+   "cap": 400
+  }
+ },
+ "plein-hendrikkade": {
+  "sourceHash": "283cc5d6feb1072b",
+  "buildVersion": 2,
+  "bytes": 27848,
+  "triangles": 1217,
+  "lod2": {
+   "sourceHash": "283cc5d6feb1072b",
+   "buildVersion": 6,
+   "bytes": 10340,
+   "triangles": 350,
+   "cap": 350
+  }
+ },
+ "hotel-nieuwezijds": {
+  "sourceHash": "8e13e5419a46cd4a",
+  "buildVersion": 2,
+  "bytes": 75020,
+  "triangles": 4928,
+  "lod2": {
+   "sourceHash": "8e13e5419a46cd4a",
+   "buildVersion": 6,
+   "bytes": 15092,
+   "triangles": 700,
+   "cap": 700
+  }
+ },
+ "houttuinen-gevelrij": {
+  "sourceHash": "c44d125fedb023c9",
+  "buildVersion": 2,
+  "bytes": 76608,
+  "triangles": 4513,
+  "lod2": {
+   "sourceHash": "c44d125fedb023c9",
+   "buildVersion": 6,
+   "bytes": 18256,
+   "triangles": 800,
+   "cap": 800
+  }
  }
 }

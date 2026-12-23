@@ -1,0 +1,153 @@
+{
+ "schemaVersion": 1,
+ "id": "plein-weesper",
+ "pand": "0363100012170850",
+ "brief": "scripts/landmarks/plein-weesper-brief.md",
+ "signature": [
+  "piers",
+  "office-floors",
+  "set-back-shops",
+  "north-end"
+ ],
+ "walls": [
+  {
+   "tag": "w01-71",
+   "bearing": 71,
+   "lengthM": 72.9,
+   "centre": [
+    4.9067495,
+    52.362923
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03564",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "piers",
+     "kind": "other",
+     "where": "heavy piers over the pavement",
+     "approxSizeM": [
+      0.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03564",
+     "how": "closed boxes"
+    },
+    {
+     "id": "office-floors",
+     "kind": "other",
+     "where": "three office floors with wide windows in pairs",
+     "approxSizeM": [
+      72,
+      11.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03564",
+     "how": "openings with sills"
+    },
+    {
+     "id": "set-back-shops",
+     "kind": "other",
+     "where": "glass shop floors behind the piers",
+     "approxSizeM": [
+      5.9,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03564",
+     "how": "deep openings"
+    },
+    {
+     "id": "north-end",
+     "kind": "other",
+     "where": "lower north end over a blue-grey shop floor",
+     "approxSizeM": [
+      7.2,
+      18.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03564",
+     "how": "tier() with openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-250",
+   "bearing": 250,
+   "lengthM": 31.6,
+   "centre": [
+    4.9064765,
+    52.3629825
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-341",
+   "bearing": 341,
+   "lengthM": 13,
+   "centre": [
+    4.906389,
+    52.363259
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03130",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-341",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      13,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03564",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-70",
+   "bearing": 70,
+   "lengthM": 7,
+   "centre": [
+    4.9064965,
+    52.3632485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_03572",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-70",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-19_03-28-47_03564",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

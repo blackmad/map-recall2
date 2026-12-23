@@ -1,0 +1,31 @@
+{
+ "id": "plein-muiderstraat",
+ "name": "Weesperstraat: flats over shops of 1961 with a tilted canopy over every roof terrace",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1961,
+ "surveyedSource": "BAG pand 0363100012164943 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012164943 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a5f58",
+  "stone": "#e2dfd6",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4b5254",
+  "blue": "#2f5d9b"
+ },
+ "attribution": {
+  "title": "Weesperstraat: flats over shops of 1961 with a tilted canopy over every roof terrace",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

@@ -1,0 +1,31 @@
+{
+ "id": "houttuinen-gevelrij",
+ "name": "Centre: row of brick houses with white hoisting cornices and balconies between them, rebuilt around 1980",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1956,
+ "surveyedSource": "BAG pand 0363100012169278 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012169278 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#614b45",
+  "stone": "#e2ded3",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#3e4144",
+  "sandstone": "#8f8a80"
+ },
+ "attribution": {
+  "title": "Centre: row of brick houses with white hoisting cornices and balconies between them, rebuilt around 1980",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

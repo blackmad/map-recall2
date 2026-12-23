@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Sint Antoniesbreestraat, Weesperstraat, Plantage and the hotel on the Nieuwezijds: seventeen modern blocks (2026-12-23)
+
+Count 19,255 → 19,272. Six blocks on the Sint Antoniesbreestraat (`antoniesbreestraat-builder.ts`, `-blokken-`), four round the Weesperplein (`weesperstraat-blokken-`), five in the Plantage, on the Haarlemmerplein, the Herengracht and
+the Prins Hendrikkade (`plantage-haarlemmerplein-`), the hotel of 1986 on the Nieuwezijds Voorburgwal and the row at the Haarlemmer Houttuinen (`nieuwendijk-houttuinen-`).
+
+- **`streetLine()` is the shared tool:** a body, box or front in metres along the street and behind it, so a new block is written straight off the photo grid.
+- **Heights are game heights:** photo grids and AHN minus 1.26 m already count from the game's own zero, so `up(tools, base, 0)`. Eleven models first stood 0.7 to 0.9 m too high; the roof levels of the built GLBs were read back against AHN.
+- **A ghost house** showed through the north row because the old map outline of the house of 1954 behind it also covers the row. That house is now a model too.
+- **Guessed:** yard sides, and the hotel's fronts on the Nieuwendijk and the alley. **Not live:** shops are plain glass.
+
 ## Sarphatistraat: flats, pavilions, a tower, the Hyatt and eight fronts (2026-12-23)
 
 Count 19,232 → 19,255. Eighteen models in `sarphatistraat-villas-builder.ts`, `-blokken-`, `-hyatt-`, `-huizen-` and `-hoeken-builder.ts`: the five pale flats of 1988 on the Singelgracht and their dark sister on the street (one design, six

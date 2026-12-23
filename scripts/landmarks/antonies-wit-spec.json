@@ -1,0 +1,31 @@
+{
+ "id": "antonies-wit",
+ "name": "Sint Antoniesbreestraat: white block of 1982 whose upper floors step out under roofs that fold upwards",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1982,
+ "surveyedSource": "BAG pand 0363100012171627 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012171627 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#dbd9d2",
+  "stone": "#dcdad2",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#4b5254",
+  "concrete": "#b9bab6"
+ },
+ "attribution": {
+  "title": "Sint Antoniesbreestraat: white block of 1982 whose upper floors step out under roofs that fold upwards",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}
