@@ -398,9 +398,13 @@ export function placesFromSources(input: {
   }
   for (const place of input.buildings ?? []) push(place);
   for (const place of input.shops ?? []) push(place);
+  // The street-art list knows an artwork's maker and year, so the bare map pin of the same work gives way to it.
+  const art = new Map<string, ArtPointLike[]>();
+  for (const point of input.art ?? []) if (point.name) { const key = normalizeName(point.name); art.set(key, [...art.get(key) ?? [], point]); }
   for (const row of input.businesses ?? []) {
     const [osmId, name, lng, lat, , description, address] = row;
     if (!name) continue;
+    if (/\bartwork$/.test(description ?? '') && art.get(normalizeName(name))?.some(point => metersApart(point, { lat, lng }) < SAME_SPOT_M)) continue;
     push({ id: `poi:${osmId}`, name, lat, lng, kind: 'business', detail: description, trade: tradeTerms(description, '', name), ...(address ? { address } : {}) });
   }
   for (const point of input.art ?? []) {

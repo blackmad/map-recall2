@@ -166,3 +166,13 @@ test('a quiz ride neither shows nor matches an address', () => {
   assert.equal(searchPlaces(quiz, 'westerstraat').length, 0);
   assert.equal(searchPlaces(quiz, 'albert heijn')[0].address, undefined);
 });
+
+test('an artwork on both the map and the street-art list is one answer, with its maker', () => {
+  const both = buildPlaceIndex(placesFromSources({
+    businesses: [['n9', 'Faun with guitar', 4.88, 52.35, 'other', 'an artwork', '', ''], ['n10', 'Faun with guitar', 4.93, 52.35, 'other', 'an artwork', '', '']],
+    art: [{ id: 'a1', name: 'Faun with Guitar', lat: 52.35, lng: 4.8801, k: 'statue', a: 'Hildo Krop', y: '1927' }],
+  }));
+  const found = searchPlaces(both, 'faun');
+  // The second pin is another spot, 3 km away: it stays.
+  assert.deepEqual(found.map(place => place.kind).sort(), ['art', 'business']);
+});

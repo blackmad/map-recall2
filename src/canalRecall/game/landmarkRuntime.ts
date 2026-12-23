@@ -72,6 +72,8 @@ import { language, t as tr } from '../../i18n/index.ts';
 import { localisedPlaces, placeName } from './landmarkNamesNl.ts';
 import { kindLabel } from '../cardKindLabel.ts';
 import { GameLandmarkQuestionRuntime, installLandmarkQuestion } from './landmarkQuestionRuntime';
+import { GameShopRuntime, installShops } from './shopRuntime';
+import { ShopTiles } from '../shopDirectory/tiles';
 import {
   buildCorridorStreetIndex,
   distanceToPath,
@@ -93,7 +95,7 @@ async function readJson<T>(response: Response, fallback: T): Promise<T> {
   }
 }
 
-export interface GameLandmarkRuntime extends LandmarkHost, GameLandmarkQuestionRuntime {}
+export interface GameLandmarkRuntime extends LandmarkHost, GameLandmarkQuestionRuntime, GameShopRuntime {}
 
 /** Files the ride start waits for, in the order `_loadLandmarks` reads them. */
 export const START_EXTRACTS = [
@@ -113,6 +115,9 @@ export class GameLandmarkRuntime {
     if (!this.player || this.quizPromptName || this._utilityOpen) return;
     const rect = this.canvas.getBoundingClientRect();
     const building = this.vectorMap.inspectBuilding(clientX - rect.left, clientY - rect.top, rect);
+
+    // A shopfront answers with its business; the floors above it, with the building.
+    if (this._openShopUnder?.(building)) return;
 
     // Exact mesh/label identity wins. Screen proximity to a ground centroid
     // cannot identify a facade under a pitched camera.
@@ -229,6 +234,7 @@ export class GameLandmarkRuntime {
     this._landmarkNoticeAlpha = 0;
     this._landmarkCardBounds = null;
     this._landmarkCloseBounds = null;
+    this._syncShopCard?.();
   }
 
   /** The piece of street art under a ground click, as a card; null when none is near. */
@@ -471,6 +477,8 @@ export class GameLandmarkRuntime {
       this._streetArt = null;
       if (this._buildingFacts) this._buildingFacts.setBase(factBase);
       else this._buildingFacts = new BuildingFactStore(factBase);
+      if (this._shopTiles) this._shopTiles.setBase(factBase);
+      else this._shopTiles = new ShopTiles(factBase);
       // Only what the start needs is awaited (START_EXTRACTS): the places,
       // areas and bridges the first seconds use, and every street and water
       // name, which must reach the spoiler list before any label is drawn.
@@ -632,7 +640,10 @@ export class GameLandmarkRuntime {
     // Keep the clicked-building facts for the tiles around the rider loaded.
     if (this._buildingFacts && this.player && this._toLatLon) {
       const at = this._toLatLon(this.player.x, this.player.y);
-      if (at) this._buildingFacts.prefetchAround(at[1], at[0]);
+      if (at) {
+        this._buildingFacts.prefetchAround(at[1], at[0]);
+        this._shopTiles?.follow(at[1], at[0]);
+      }
     }
     if (this._neighborhoodNoticeTimer > 0) this._neighborhoodNoticeTimer -= dt;
     if (this._landmarkNotice) {
@@ -817,7 +828,9 @@ export class GameLandmarkRuntime {
     this._landmarkCardBounds = null;
     this._landmarkCloseBounds = null;
     this._landmarkActionBounds = null;
-    if (!lm) return;
+    this._syncShopCard?.();
+    // A shop's card is the overlay's (overlay/ShopCard.tsx).
+    if (!lm || lm.shop) return;
     if (!canShowTeachingCard(this._teachingGate())) return;
     const ctx = this.ctx;
     const alpha = this._landmarkNoticeAlpha;
@@ -1032,6 +1045,7 @@ export class GameLandmarkRuntime {
 }
 
 installLandmarkQuestion(GameLandmarkRuntime);
+installShops(GameLandmarkRuntime);
 
 window.CanalRecallGameModules = window.CanalRecallGameModules || [];
 window.CanalRecallGameModules.push(GameLandmarkRuntime);

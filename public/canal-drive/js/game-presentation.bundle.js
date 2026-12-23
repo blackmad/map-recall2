@@ -1043,6 +1043,19 @@
     "arrival.stamp": "Passport stamp: {name}",
     "arrival.details": "Details",
     "arrival.hideDetails": "Hide details",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Open now",
+    "shop.closed": "Closed now",
+    "shop.today": "today {hours}",
+    "shop.closedToday": "closed all day today",
+    "shop.links": "Links to this business",
+    "shop.chainSite": "{site} (chain)",
+    "shop.wikipediaChain": "Wikipedia (chain)",
+    "shop.heldStreet": "The address and map links appear once you know this street.",
+    "shop.heldDelivery": "No address or map links during a delivery: finding the way is the game.",
+    "shop.building": "The building",
+    "shop.buildingArticle": "Wikipedia about the building",
+    "shop.close": "Close",
     // --- Sign wall on the knowledge screen (design rethink 2026-12-17) ------------
     "signWall.title": "Your street signs",
     "signWall.count.one": "{count} sign earned. Grey signs are the streets of that neighbourhood still to learn.",
@@ -1908,6 +1921,19 @@
     "arrival.stamp": "Paspoortstempel: {name}",
     "arrival.details": "Meer details",
     "arrival.hideDetails": "Details verbergen",
+    // --- The card of a clicked shop (overlay/ShopCard.tsx) ------------------------
+    "shop.open": "Nu open",
+    "shop.closed": "Nu gesloten",
+    "shop.today": "vandaag {hours}",
+    "shop.closedToday": "vandaag de hele dag gesloten",
+    "shop.links": "Links naar deze zaak",
+    "shop.chainSite": "{site} (keten)",
+    "shop.wikipediaChain": "Wikipedia (keten)",
+    "shop.heldStreet": "Het adres en de kaartlinks verschijnen zodra je deze straat kent.",
+    "shop.heldDelivery": "Geen adres of kaartlinks tijdens een bezorging: de weg vinden is het spel.",
+    "shop.building": "Het gebouw",
+    "shop.buildingArticle": "Wikipedia over het gebouw",
+    "shop.close": "Sluiten",
     // --- Bordjesmuur op het kennisscherm (2026-12-17) --------------------------------
     "signWall.title": "Jouw straatnaambordjes",
     "signWall.count.one": "{count} bordje verdiend. Grijze bordjes zijn de straten van die buurt die je nog leert.",
@@ -8683,9 +8709,15 @@
     }
     for (const place of input2.buildings ?? []) push(place);
     for (const place of input2.shops ?? []) push(place);
+    const art = /* @__PURE__ */ new Map();
+    for (const point of input2.art ?? []) if (point.name) {
+      const key = normalizeName(point.name);
+      art.set(key, [...art.get(key) ?? [], point]);
+    }
     for (const row of input2.businesses ?? []) {
       const [osmId, name, lng, lat, , description, address] = row;
       if (!name) continue;
+      if (/\bartwork$/.test(description ?? "") && art.get(normalizeName(name))?.some((point) => metersApart(point, { lat, lng }) < SAME_SPOT_M)) continue;
       push({ id: `poi:${osmId}`, name, lat, lng, kind: "business", detail: description, trade: tradeTerms(description, "", name), ...address ? { address } : {} });
     }
     for (const point of input2.art ?? []) {

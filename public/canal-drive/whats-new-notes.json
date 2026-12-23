@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Click a shop to see the shop",
+      "text": "Clicking a shopfront now opens a card about the business: what it is, its address, whether it is open, and links to its own website, Wikipedia, Google Maps and OpenStreetMap where we have them. Only that shop's front is outlined. The building's story is one tap further, and the floors above still open the building. On a ride with questions, the address and map links wait until you know the street.",
+      "where": [
+        4.89127,
+        52.3741
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-card-before.jpg",
+          "alt": "A coffee shop clicked, with a card that only says the building dates from 1635",
+          "caption": "Nieuwezijds Voorburgwal 133 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-card-after.jpg",
+          "alt": "The same coffee shop outlined, with a card giving its name, address, opening hours and links",
+          "caption": "Nieuwezijds Voorburgwal 133 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-card-phone-before.jpg",
+          "alt": "The building card on a phone",
+          "caption": "On a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-card-phone-after.jpg",
+          "alt": "The shop card on a phone, with large link buttons",
+          "caption": "On a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "83 nameless shops now have their name",
       "text": "Some shopfronts had a blank board because no list knew who was inside. For 83 of them the name was read off the shop's own sign in 2025 street photos, from De Ru and Zhembrovskyy on the Van Woustraat to Hawawshi and Monto Tabak. All of them can be found with Cmd-K, and all but seven show the name on the front. Fronts whose sign could not be read stay blank.",
       "where": [
@@ -40,6 +71,16 @@
           "src": "whats-new/2026-12-22-search-everything-after.jpg",
           "alt": "The search box with \"condomeria\" typed and the Condomerie, Warmoesstraat 141, 500 metres away, as the result",
           "caption": "Searching for \"condomeria\" — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-search-names-before.jpg",
+          "alt": "The search box with \"Muziekhandel Sacksioni\" typed and the message No place by that name",
+          "caption": "A shop by its other name — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-search-names-after.jpg",
+          "alt": "The same search with Sacksioni Guitarshop, Ruysdaelstraat 7, musical instrument shop, as the result",
+          "caption": "A shop by its other name — After"
         }
       ]
     },
