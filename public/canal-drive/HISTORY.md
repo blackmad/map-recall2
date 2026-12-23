@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Transformer and pump houses, and one-spot compiles that broke a tile (random ride 13, 2026-12-23)
+
+`ride:random -- --seed 977`, 12 places. A blank brick cube stood on the Mariotteplein (52.35159,4.93917) and another on the Petroleumhavenweg.
+
+- **Which:** no register names them. `scripts/industrial/utility-houses.ts` takes small, low, free-standing pands with no plot (`erf`) round them on the city's land map and no
+  address, or one without a stated use: 710 (`scripts/data/utility-houses.json`). Street photos of 100 agreed for about nine in ten of the ones in view. Pitched ones stay as they were.
+- **Look:** kind `utility` in `industrialKit.ts`: a concrete slab that stands out over plain brick, steel doors with louvres on the longest street wall, vent slots. Colours from 22 photos.
+- **One-spot compile:** `world:compile --at` gave the rebuilt cells new tile ordinals while the cells beside them kept the published ones. Once a tile lost a building, two
+  buildings had one number and the browser refused the tile: half walls and missing houses that looked like a fault of the change (52.34285,4.91035).
+  `scripts/world/spotOrdinals.ts` keeps the published numbers. Whole-city compiles never had it.
+- **Checks:** two tests in `industrial.test.ts`, `spotOrdinals.test.ts`. **Needs a world recompile.**
+
 ## Measured pitched roofs and greenhouses (random ride 12, 2026-12-23)
 
 Found at the Osdorp dike (52.37273,4.75901): the houses of Zwanenburg across the water were flat-topped city blocks, the greenhouse on the other side a brick row.

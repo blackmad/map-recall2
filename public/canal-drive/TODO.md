@@ -406,7 +406,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Measured roofs (ride 12): 10,812 pands with a slanted roof have no eaves in bag-tiles and stay flat; pre-war blocks with a slate slope and a flat top behind it
   (measured share over 0.82) still draw their roof by chance; hips are drawn as gables.
 - Greenhouses under 400 m2, or more than 700 m from a known one, are not read yet. Multi-ridge sheds in Aalsmeer draw a flat roof.
-- Paths of asphalt on dikes are drawn as slabs (Osdorp dike 52.37273,4.75901): check after PR 608.
+- Paths of asphalt on dikes are drawn as slabs (Osdorp dike 52.37273,4.75901), and the grass bank beside one as paving with grey shards on the path
+  (Kreugerlaan 52.29241,5.08492, heading 39): check after PR 608.
+- Pitched transformer houses still draw as little houses.
 
 - **Streets that still run through a solid building: 236 stretches, 126 buildings** (`check:street-passages` counts them). The camera car did not drive these (Radioweg 52.34826,4.94396, Hannie Dankbaarpassage 52.36645,4.86775,
   Esplanade de Meer, Waagdragerhof 52.37582,4.92737), so each needs a look at a photo: a walk-through goes in `passage-overrides.json`, a hall gets its street taken out of the routes.

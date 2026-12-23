@@ -180,3 +180,27 @@ test('greenhouse: every one read off the aerial photo is one in the table', () =
   assert.ok(ids.length >= 239);
   assert.deepEqual(ids.filter(id => table.ids[id] !== 'greenhouse'), [], 'run scripts/industrial/greenhouses.ts --write');
 });
+
+// Random city ride, 2026-12-23: transformer and pump houses stood on squares and in verges as blank brick cubes.
+test('utility house: a slab that stands out all round, steel doors on the street wall, every face outward', () => {
+  const ring = [[0, 0], [6, 0], [6, 4], [0, 4]];
+  const edges: KitEdge[] = ring.map(([x0, y0], k) => { const [x1, y1] = ring[(k + 1) % 4], len = Math.hypot(x1 - x0, y1 - y0); return { x0, y0, x1, y1, len, nx: (y1 - y0) / len, ny: -(x1 - x0) / len, hole: false }; });
+  const spec = industrialMeshSpec('u', 'utility', 3.2, 24), tris = industrialTris({ id: 'u', spec, wallHex: '#7a685b', edges, street: new Set([edges[1]]), hidden: () => false, base: 0, top: 3.2 });
+  const slab = tris.filter(t => t.p.some(v => v[2] > 3.2)).flatMap(t => t.p);
+  for (const [k, sign] of [[0, -1], [0, 1], [1, -1], [1, 1]]) assert.ok(Math.max(...slab.map(v => sign * v[k])) > (sign < 0 ? 0 : [6, 4][k]) + 0.1, 'the slab stands out over every wall');
+  const doors = tris.filter(t => t.p.some(v => v[2] < 1));
+  assert.ok(doors.length >= 6);
+  for (const t of doors) assert.ok(t.p.every(v => v[0] >= 6 && v[1] > 0 && v[1] < 4), 'doors on the street wall only, inside its ends');
+  for (const t of tris) {
+    const [a, b, c] = t.p, u = b.map((v, k) => v - a[k]), w = c.map((v, k) => v - a[k]);
+    assert.ok((u[1] * w[2] - u[2] * w[1]) * t.n[0] + (u[2] * w[0] - u[0] * w[2]) * t.n[1] + (u[0] * w[1] - u[1] * w[0]) * t.n[2] > 0, 'faces out');
+  }
+});
+
+test('utility house: every listed one is one in the table, and none a photo showed to be something else', () => {
+  const read = (f: string) => JSON.parse(readFileSync(new URL(`../../../${f}`, import.meta.url), 'utf8'));
+  const list = read('scripts/data/utility-houses.json') as { ids: string[]; not: Record<string, string> }, table = read('public/data/extracts/amsterdam/industrial-buildings.json') as IndustrialTable;
+  assert.ok(list.ids.length >= 700);
+  assert.deepEqual(list.ids.filter(id => table.ids[id] !== 'utility'), [], 'run scripts/industrial/utility-houses.ts --write');
+  assert.deepEqual(Object.keys(list.not).filter(id => table.ids[id] === 'utility'), []);
+});

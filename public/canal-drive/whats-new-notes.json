@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Transformer and pump houses look like what they are",
+      "text": "The small brick boxes on squares and beside paths were blank cubes. 710 of them across the city are transformer, gas or pump houses, and they now have steel doors, vents and a concrete roof edge, in the colours seen on street photos.",
+      "where": [
+        4.939173,
+        52.351588
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-pump-houses-before.jpg",
+          "alt": "A blank brick cube on a square",
+          "caption": "Mariotteplein — Before",
+          "guard": {
+            "target": [
+              0.37,
+              0.1,
+              0.37,
+              0.53
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-pump-houses-after.jpg",
+          "alt": "The same small building with grey steel doors, vents and a pale roof edge",
+          "caption": "Mariotteplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "72,000 houses get their real pitched roof",
       "text": "Most houses built after 1945 had a flat roof in the game, whatever stands there. The city was measured from the air by laser, so 72,000 of them now have the pitched roof that was measured, with the right height and direction.",
       "where": [

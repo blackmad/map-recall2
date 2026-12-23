@@ -9,6 +9,8 @@
  *           they read as the ribs of trapezoidal sheet), a concrete plinth, a coping band, and on the street side
  *           roller doors or raised loading docks, a personnel door and, on some, a short ribbon window. No shopfront,
  *           no punched windows, no facade extras.
+ *   utility a transformer, gas or pump house in public space: plain brick, a concrete roof slab that stands out over the
+ *           walls, a pair of steel doors on the street side and vent slots under the slab.
  *   office  keeps the grammar's windows; only the guessed shopfront goes (meshBuildingFor).
  *
  * Colours are measured from data.amsterdam.nl panoramas of the classified buildings (docs/reports/industrial-kit-
@@ -37,7 +39,7 @@ export function industrialKitEnabled(): boolean {
  * stainless (Isarweg, Petroleumhaven), white and pale-grey paint. Sheds: blue-grey and anthracite trapezoidal sheet,
  * pale grey and white sandwich panels, a few in green or beige. Silos: concrete.
  */
-export const INDUSTRIAL_PALETTES: Record<'tank' | 'silo' | 'shed' | 'greenhouse', readonly string[]> = {
+export const INDUSTRIAL_PALETTES: Record<'tank' | 'silo' | 'shed' | 'greenhouse' | 'utility', readonly string[]> = {
   tank: ['#e2e4e0', '#d4d7d6', '#c6cbcd', '#e2e4e0', '#b9bec0'],
   silo: ['#a9a69e', '#b8b4aa', '#9d9a93'],
   // Weighted by what the strip panoramas show: mostly pale grey and white sandwich panels (Minervahaven 1978
@@ -47,6 +49,8 @@ export const INDUSTRIAL_PALETTES: Record<'tank' | 'silo' | 'shed' | 'greenhouse'
   shed: ['#a3a4a0', '#b4b6b3', '#c9cccb', '#d6d7d3', '#dfe0dc', '#bfc3c2', '#aeb3b4', '#3e5665', '#4d6575', '#6d7378', '#6f7f72'],
   /** The frame between the panes: white or bare aluminium. */
   greenhouse: ['#dfe3e0', '#d3d8d6', '#c9cfcd'],
+  /** Of the 22 clear photos (2026-12-23): brown and grey-brown brick two in three, then pale concrete, then dark sheet. */
+  utility: ['#7a685b', '#6b5a50', '#8a7668', '#75675d', '#83705f', '#6f6259', '#bdb9ae', '#cbc8be', '#5a5e61'],
 };
 /** Trim: the plinth (concrete), door leaves, dock shelters and glass. */
 export const INDUSTRIAL_TRIM = { office: '#e3e3de', plinth: '#8f8c85', door: '#c3c5c4', doorDark: '#5c6266', dock: '#26292b', glass: '#3a4650', personnel: '#7a2e26', rail: '#b8473a', ladder: '#4a4f52' } as const;
@@ -57,6 +61,10 @@ export const SHED_SEAM_M = 0.6;
 export const TANK_CELL_M = 5;
 /** A greenhouse's glass, clear to whitewashed (growers paint the glass against the sun). */
 export const GREENHOUSE_GLASS = ['#93aaa4', '#9fb3ad', '#a9bab8', '#c3cecb', '#d6ddda'] as const;
+/** A utility house's steel doors: the network company's green most, blue, anthracite and grey. */
+export const UTILITY_DOORS = ['#2f6b3f', '#2f6b3f', '#36604a', '#2f6379', '#43494c', '#7d8588'] as const;
+/** The roof slab (m): how deep its edge is and how far it stands out; one door leaf; the slab and the slots under it. */
+export const UTILITY = { slabM: 0.26, outM: 0.16, leafM: 0.95, doorM: 2.3, slab: '#c4c1b8', under: '#77746d', slot: '#2f3133' } as const;
 /** One roof span (m), the rise of its ridge and the width of a wall pane. */
 export const GREENHOUSE_SPAN_M = 6.4, GREENHOUSE_RISE_M = 1.5, GREENHOUSE_PANE_M = 3.2;
 
@@ -75,7 +83,9 @@ export const greenhouseGlassHex = (id: string): string => GREENHOUSE_GLASS[Math.
 
 /** What the mesh builder needs for a kit building (threeBuildingMesh.ts MeshBuilding.industrial). */
 export interface IndustrialMeshSpec {
-  kind: 'tank' | 'silo' | 'shed' | 'greenhouse';
+  kind: 'tank' | 'silo' | 'shed' | 'greenhouse' | 'utility';
+  /** A utility house's door colour. */
+  door?: string;
   /** A greenhouse's glass colour. */
   glass?: string;
   /** Metres of wall one texture cell spans along the wall (bare quads; the default bare wall is 5). */
@@ -94,6 +104,7 @@ export function industrialMeshSpec(id: string, kind: KitKind, heightM: number, a
   const trim = Object.fromEntries(Object.entries(INDUSTRIAL_TRIM).map(([k, v]) => [k, tone(v)])) as IndustrialMeshSpec['trim'];
   if (kind === 'tank') return { kind, wallCellM: TANK_CELL_M, trim };
   if (kind === 'greenhouse') return { kind, wallCellM: 5, glass: tone(greenhouseGlassHex(id)), trim };
+  if (kind === 'utility') return { kind, wallCellM: 5, door: tone(UTILITY_DOORS[Math.floor(hash01(`${id}:utility-door`) * UTILITY_DOORS.length)]), trim };
   if (kind === 'silo') return { kind, wallCellM: 5, trim };
   // Distribution halls (large footprints) have dock doors; smaller workshops roller doors at grade.
   const doors = areaM2 >= 2500 ? (hash01(`${id}:doors`) < 0.75 ? 'dock' : 'roller') : hash01(`${id}:doors`) < 0.2 ? 'dock' : 'roller';
@@ -161,6 +172,39 @@ function greenhouseTris(i: KitTriInput, exposed: readonly KitEdge[], out: KitTri
   }
 }
 
+/**
+ * A utility house (random ride, 2026-12-23: a blank brick cube on the Mariotteplein). The slab runs round every wall, met
+ * at the corners, with a face below so it reads from the saddle. The doors stand off the middle of the longest wall on the
+ * street, as on most photos; a wall too short for two leaves takes one.
+ */
+function utilityTris(i: KitTriInput, exposed: readonly KitEdge[], out: KitTri[]): void {
+  const { slabM, outM, leafM, doorM, slab, under, slot } = UTILITY, z0 = i.top - slabM, h = i.top - i.base;
+  for (const e of exposed) {
+    if (e.len < 0.3) continue;
+    const ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len, P = (a: number, off: number, z: number): V3 => [e.x0 + ux * a + e.nx * off, e.y0 + uy * a + e.ny * off, z];
+    panel(e, -outM, e.len + outM, z0, i.top + 0.03, outM, slab, out);
+    face([P(-outM, 0, i.top + 0.03), P(e.len + outM, 0, i.top + 0.03), P(e.len + outM, outM, i.top + 0.03), P(-outM, outM, i.top + 0.03)], [0, 0, 1], slab, out);
+    face([P(-outM, 0, z0), P(e.len + outM, 0, z0), P(e.len + outM, outM, z0), P(-outM, outM, z0)], [0, 0, -1], under, out);
+  }
+  const street = exposed.filter(e => i.street.has(e) && e.len >= leafM + 0.5), pool = street.length ? street : exposed;
+  const e = pool.reduce((a, b) => (b.len > a.len ? b : a)), leaves = e.len >= 2 * leafM + 0.6 ? 2 : 1, w = leaves * leafM;
+  const door = i.spec.door ?? UTILITY_DOORS[0], dark = scaleHex(door, 0.62), dh = Math.min(doorM, z0 - i.base - 0.3);
+  if (e.len < leafM + 0.3 || dh < 1.5) return;
+  const spare = e.len - w - 0.5, a = 0.25 + spare * (spare < 0.8 ? 0.5 : hash01(`${i.id}:door-at`) < 0.5 ? 0.22 : 0.78), foot = i.base + 0.08;
+  panel(e, a - 0.06, a + w + 0.06, i.base, foot + dh + 0.06, 0.02, dark, out);
+  for (let k = 0; k < leaves; k++) {
+    const l = a + k * leafM + 0.02, r = a + (k + 1) * leafM - 0.02;
+    panel(e, l, r, foot, foot + dh, 0.04, door, out);
+    // Louvres in the head and the foot of each leaf: the transformer's cooling air.
+    for (const [z, n] of [[foot + dh - 0.55, 4], [foot + 0.2, 3]] as const) for (let s = 0; s < n; s++) panel(e, l + 0.14, r - 0.14, z + s * 0.1, z + s * 0.1 + 0.045, 0.05, dark, out);
+  }
+  if (h < 2.9) return;
+  for (const v of exposed) {
+    const n = Math.floor((v.len - 0.6) / 1.1);
+    for (let k = 0; k < n; k++) { const m = v.len * (k + 0.5) / n; panel(v, m - 0.22, m + 0.22, z0 - 0.24, z0 - 0.12, 0.02, slot, out); }
+  }
+}
+
 export interface KitTriInput {
   id: string;
   spec: IndustrialMeshSpec;
@@ -180,6 +224,7 @@ export function industrialTris(i: KitTriInput): KitTri[] {
   const exposed = i.edges.filter(e => !e.hole && !i.hidden(e));
   if (!exposed.length || h < 2) return out;
   if (i.spec.kind === 'greenhouse') { greenhouseTris(i, exposed, out); return out; }
+  if (i.spec.kind === 'utility') { utilityTris(i, exposed, out); return out; }
   if (i.spec.kind === 'tank') {
     const rim = scaleHex(i.wallHex, 0.82), rail = t.rail;
     for (const e of exposed) {

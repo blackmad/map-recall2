@@ -79,7 +79,7 @@ import { fitWallHex } from './look/wallFit.js';
 import { heldBrickWall } from './houseSpec/wallColour.js';
 import { periodWallList } from './look/brickLift.js';
 import { hashSeed } from './wallBays.js';
-import { industrialKitEnabled, industrialMeshSpec, industrialWallHex } from './industrial/industrialKit.js';
+import { UTILITY, industrialKitEnabled, industrialMeshSpec, industrialWallHex } from './industrial/industrialKit.js';
 import { applyGlazing, glazingOf } from './glassParts.js';
 import { applyHouthavensCommercial, houthavensCommercialEnabled, shouldUseHouthavensCommercial } from './houthavensCommercial.js';
 import { pavilionFrontOf } from './pavilionFronts.js';
@@ -627,16 +627,18 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (industrial === 'office') {
     building.notHome = true;
     if (!building.shopfront && !p.largeTier) { building.shop = false; if (building.layers && quietGround !== undefined) building.layers = { ...building.layers, ground: quietGround }; building.groundHex = undefined; }
-  } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works' || industrial === 'greenhouse') {
+  } else if (industrial === 'tank' || industrial === 'silo' || industrial === 'shed' || industrial === 'works' || industrial === 'greenhouse' || industrial === 'utility') {
     const cells = look, tone = (hex: string) => hex;
     building.bare = true; building.plainWalls = false;
     building.wallHex = (industrial === 'greenhouse' ? null : sourcedWall) ?? (hall?.hall ? hall.wall : tone(industrialWallHex(id, industrial)));
     const surface = (industrial === 'shed' || industrial === 'works') && flatRoofSurfaceEnabled() ? flatRoofSurfaceLayer() : null;
-    building.plainLayer = surface ?? roofBase + 3;
+    // A utility house is brick: it keeps the plain wall cell of its style.
+    if (industrial !== 'utility' || building.plainLayer === undefined) building.plainLayer = surface ?? roofBase + 3;
     building.layers = undefined; building.groundHex = undefined; building.openings = undefined; building.parapetM = undefined; building.layoutScale = undefined;
     building.shop = false; building.shopfront = false; building.signature = undefined; building.chain = undefined; building.retailFront = undefined;
     if (industrial === 'tank') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; }
     building.industrial = industrialMeshSpec(id, industrial, heightM - minHeightM, footprintAreaM2(feature.geometry), tone);
+    if (industrial === 'utility') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; building.lid = { hex: UTILITY.slab, flatLayer: roofBase + 3 }; }
     if (industrial === 'greenhouse') { building.roof = undefined; building.flatRoof = undefined; building.measuredRoof = undefined; building.lid = { hex: building.industrial.glass!, flatLayer: roofBase + 3 }; }
   }
   // Facade extras for every faced building.
