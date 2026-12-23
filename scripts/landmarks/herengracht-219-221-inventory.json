@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-219-221",
+ "pand": "0363100012167628",
+ "brief": "scripts/landmarks/herengracht-219-221-brief.md",
+ "signature": [
+  "k219-gable",
+  "k221-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-190",
+   "bearing": 190,
+   "lengthM": 19.9,
+   "centre": [
+    4.887611,
+    52.3729335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-275",
+   "bearing": 275,
+   "lengthM": 10.7,
+   "centre": [
+    4.8874735,
+    52.372996
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241203_0939_Track01_Sphere_00351",
+   "capturedAt": "2024-12-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "k219-gable",
+     "kind": "crest",
+     "where": "219: swept gable with a round light",
+     "approxSizeM": [
+      5.4,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000446",
+     "how": "step gable swept, ringSlab"
+    },
+    {
+     "id": "k221-gable",
+     "kind": "crest",
+     "where": "221: bell gable with stone shoulders",
+     "approxSizeM": [
+      5.1,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000446",
+     "how": "step gable swept"
+    },
+    {
+     "id": "k219-anno",
+     "kind": "sign",
+     "where": "219: stone reading ANNO 1683, in block letters",
+     "approxSizeM": [
+      1.6,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000446",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-100",
+   "bearing": 100,
+   "lengthM": 5.2,
+   "centre": [
+    4.8877615,
+    52.372942
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

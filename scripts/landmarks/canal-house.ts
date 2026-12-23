@@ -168,3 +168,20 @@ export function canalRow(b: BuildingTools, source: RowSource, houses: CanalHouse
     plain: w => partyWall(w) || !exposed(w) || w.len < 1.2,
   });
 }
+
+/**
+ * A front the map draws with a porch, a stoop or a shallow jog, which the photo shows as one plane: every corner of outline `k` that stands within
+ * `tol` metres of its line is laid on it.
+ */
+export function onOnePlane(src: RowSource, fronts: {k: number; at: Line; tol?: number}[]): RowSource {
+  const fix = (k: number, x: number, z: number): [number, number] => {
+    for (const {k: own, at: F, tol = 0.45} of fronts) {
+      if (own !== k) continue;
+      const s = (x - F.A[0]) * F.U[0] + (z - F.A[1]) * F.U[1], out = (x - F.A[0]) * F.N[0] + (z - F.A[1]) * F.N[1];
+      if (s > -0.3 && s < F.L + 0.3 && Math.abs(out) < tol) return along(F, Math.min(F.L, Math.max(0, s)));
+    }
+    return [x, z];
+  };
+  return {...src, nativeRings: src.nativeRings.map((r, k) => r.map(([x, z]) => fix(k, x, z))),
+    surfaces: src.surfaces.map((q, i) => ({...q, rings: q.rings.map(r => r.map(([x, y, z]) => { const [a, c] = fix(src.surfacePand[i], x, z); return [a, y, c]; }))}))};
+}

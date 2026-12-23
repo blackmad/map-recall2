@@ -4801,6 +4801,11 @@
       "version": "104578dbbc2c8d0a",
       "dateSource": "asset-update"
     },
+    "herengracht-219-221": {
+      "updatedAt": "2026-12-23T00:39:34.220Z",
+      "version": "f89aa1ac9f40cfb2",
+      "dateSource": "asset-update"
+    },
     "herengracht-293-297": {
       "updatedAt": "2026-12-22T22:14:21.324Z",
       "version": "684c7bc7b779d183",
@@ -4819,6 +4824,16 @@
     "herengracht-357-361": {
       "updatedAt": "2026-12-23T00:32:41.028Z",
       "version": "a55ee5111fc63979",
+      "dateSource": "asset-update"
+    },
+    "herengracht-357-361.lod1": {
+      "updatedAt": "2026-12-23T00:32:56.648Z",
+      "version": "6f359ce7a509aa88",
+      "dateSource": "asset-update"
+    },
+    "herengracht-357-361.lod2": {
+      "updatedAt": "2026-12-23T00:32:57.492Z",
+      "version": "e3397195050a85aa",
       "dateSource": "asset-update"
     },
     "herengracht-373-377": {
@@ -6504,6 +6519,16 @@
     "keizersgracht-351-355": {
       "updatedAt": "2026-12-23T00:32:40.880Z",
       "version": "ea95622273b17deb",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-351-355.lod1": {
+      "updatedAt": "2026-12-23T00:32:56.484Z",
+      "version": "6229d81e714512b7",
+      "dateSource": "asset-update"
+    },
+    "keizersgracht-351-355.lod2": {
+      "updatedAt": "2026-12-23T00:32:57.088Z",
+      "version": "c0ccfc5aa6ee9d1a",
       "dateSource": "asset-update"
     },
     "keizersgracht-385-397": {
@@ -10816,6 +10841,11 @@
       "version": "4662bb1992fa423c",
       "dateSource": "asset-update"
     },
+    "prinsengracht-120-124": {
+      "updatedAt": "2026-12-23T00:38:49.800Z",
+      "version": "83c147b563c1cfe9",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-164-168": {
       "updatedAt": "2026-12-23T00:25:38.712Z",
       "version": "ea4455192229cffa",
@@ -11124,6 +11154,11 @@
     "prinsengracht-572-574.lod2": {
       "updatedAt": "2026-12-23T00:21:12.260Z",
       "version": "1a794c5af2e19adc",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-578-580": {
+      "updatedAt": "2026-12-23T00:39:34.180Z",
+      "version": "9161dfe2073782ed",
       "dateSource": "asset-update"
     },
     "prinsengracht-646-652-vijzelgracht-1-7": {
