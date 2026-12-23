@@ -3,6 +3,429 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "Rijksmuseum, brick by brick",
+      "text": "The Rijksmuseum has its real fronts: pale bands in the brick, gilt tile pictures, the big window over the gate and the towers with their steep roofs. The passage you cycle through is an arcade again, with columns, arches and glass walls into the museum.",
+      "where": [
+        4.88522,
+        52.35997
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rijksmuseum-before.jpg",
+          "alt": "A flat red building with a few plain windows",
+          "caption": "Rijksmuseum — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.05,
+              0.9,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rijksmuseum-after.jpg",
+          "alt": "The museum with banded brick, tile pictures, the great window and its towers",
+          "caption": "Rijksmuseum — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-rijksmuseum-passage-before.jpg",
+          "alt": "A bare red tunnel",
+          "caption": "The passage — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rijksmuseum-passage-after.jpg",
+          "alt": "A vaulted arcade with columns, arches and glass walls",
+          "caption": "The passage — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "City Hall and the Opera",
+      "text": "The Stopera was a set of beige boxes. It now has its brick offices, the marble slabs before the glass foyer, the gate with the city arms and the covered street behind it. The Waterlooplein side follows the photographs window for window, down to the letters over the stage door.",
+      "where": [
+        4.90086,
+        52.3678
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-opera-square-before.jpg",
+          "alt": "A beige box with even rows of windows",
+          "caption": "The Opera from the Waterlooplein — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-opera-square-after.jpg",
+          "alt": "A brick front with grouped windows, white upper storeys and dark glass doors",
+          "caption": "The Opera from the Waterlooplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-city-hall-cafe-before.jpg",
+          "alt": "Beige offices beside a plain red block",
+          "caption": "The cafe on the Amstel corner — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-city-hall-cafe-after.jpg",
+          "alt": "Brick offices, a glazed link and the cafe under its dark awning",
+          "caption": "The cafe on the Amstel corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "De Bijenkorf and the monument on the Dam",
+      "text": "The department store has its stone front of 1914: tall bays, balconies, shop windows, the round gables and the name on the roof line. Across the square the National Monument is rebuilt too, with its reliefs, the four chained men, the lions and the curved wall.",
+      "where": [
+        4.89376,
+        52.37392
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-bijenkorf-before.jpg",
+          "alt": "Rows of black windows in a grid",
+          "caption": "De Bijenkorf — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bijenkorf-after.jpg",
+          "alt": "A stone front with tall bays, balconies, shop windows and three doors",
+          "caption": "De Bijenkorf — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-national-monument-before.jpg",
+          "alt": "A lumpy white pillar",
+          "caption": "National Monument — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.45,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-national-monument-after.jpg",
+          "alt": "The pillar with its figures and lions",
+          "caption": "National Monument — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Oude Kerk with its little houses",
+      "text": "The oldest church of the city was one red box. Now it has its grey tower, the pointed windows, the chapels with their stepped gables and the small houses that lean against it. The low roofs of the Oudekerksplein run right up to the church again.",
+      "where": [
+        4.89815,
+        52.37433
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-oude-kerk-before.jpg",
+          "alt": "A red wall with four tall dark windows",
+          "caption": "Oudekerksplein — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-oude-kerk-after.jpg",
+          "alt": "Small houses with red shutters in front of the chapels",
+          "caption": "Oudekerksplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-oude-kerk-canal-before.jpg",
+          "alt": "A plain church with round windows across the canal",
+          "caption": "From the Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-oude-kerk-canal-after.jpg",
+          "alt": "Pointed windows with stone tracery, buttresses and gables across the canal",
+          "caption": "From the Oudezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Four churches rebuilt",
+      "text": "The Sint-Nicolaaskerk by the station has its rose window, stone porch and two towers. The Dominicuskerk on the Spuistraat, the Walloon Church and the Zuiderkerk got their own windows, doors, buttresses and brick. All four were measured on street photos and the height survey.",
+      "where": [
+        4.90045,
+        52.3766
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-sint-nicolaaskerk-before.jpg",
+          "alt": "A red church front with two plain windows",
+          "caption": "Sint-Nicolaaskerk — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.35,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-sint-nicolaaskerk-after.jpg",
+          "alt": "The dark stone front with a rose window, porch and doors",
+          "caption": "Sint-Nicolaaskerk — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-dominicuskerk-before.jpg",
+          "alt": "A blank brick wall with thin pillars",
+          "caption": "Dominicuskerk — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0,
+              0.6,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-dominicuskerk-after.jpg",
+          "alt": "The same corner with a bay of tall windows, bands and buttresses",
+          "caption": "Dominicuskerk — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-walloon-church-before.jpg",
+          "alt": "A bright red wall with a flat door",
+          "caption": "Walloon Church — Before",
+          "guard": {
+            "target": [
+              0.3,
+              0,
+              0.5,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-walloon-church-after.jpg",
+          "alt": "A brown brick front with a carved porch, lantern and windows",
+          "caption": "Walloon Church — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "NEMO is a ship again",
+      "text": "The green museum over the tunnel has its curved copper hull with every seam, the overhanging bow, the brick base and the steps up to the roof square.",
+      "where": [
+        4.91233,
+        52.37411
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-nemo-before.jpg",
+          "alt": "Flat green and grey boxes",
+          "caption": "NEMO — Before",
+          "guard": {
+            "target": [
+              0,
+              0.1,
+              1,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-nemo-after.jpg",
+          "alt": "A curved copper hull with seams and a sharp bow",
+          "caption": "NEMO — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "A'DAM tower with its real shape",
+      "text": "The tower across the IJ stands on its slanted white legs again, turned the way it really is, with the dark grid of windows and the crown on top. The low building beside it has its six-sided windows.",
+      "where": [
+        4.9021,
+        52.38385
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-adam-tower-before.jpg",
+          "alt": "A grey glass tower standing flat on a low hall",
+          "caption": "A'DAM tower from the Buiksloterkanaal — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0,
+              0.25,
+              0.43
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-adam-tower-after.jpg",
+          "alt": "A dark tower on slanted white legs above a glass hall",
+          "caption": "A'DAM tower from the Buiksloterkanaal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Munttoren and the Waag",
+      "text": "The Munttoren has its open lantern, clocks and the stone guard house beside it. The Waag on the Nieuwmarkt has its round towers with pointed roofs, the small guild doors and the banded brick.",
+      "where": [
+        4.89314,
+        52.36702
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-munttoren-before.jpg",
+          "alt": "A red tower with a stubby top",
+          "caption": "Munttoren — Before",
+          "guard": {
+            "target": [
+              0.5,
+              0,
+              0.14,
+              0.46
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-munttoren-after.jpg",
+          "alt": "The brown brick tower with its pale top",
+          "caption": "Munttoren — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-waag-before.jpg",
+          "alt": "Grey towers with bare walls",
+          "caption": "De Waag — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-waag-after.jpg",
+          "alt": "Banded brick, pointed roofs, windows and guild doors",
+          "caption": "De Waag — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Statues that look like themselves",
+      "text": "Rembrandt stands on his real pedestal behind a low dark wall, and the Night Watch figures, which left the square years ago, are gone. The slavery monument in the Oosterpark, the Dokwerker, the Spanje monument and the Walraven van Hall tree were rebuilt from photographs, and the Homomonument has its pink granite.",
+      "where": [
+        4.89654,
+        52.366
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rembrandt-statue-before.jpg",
+          "alt": "A small statue behind a crowd of dark figures",
+          "caption": "Rembrandtplein — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.05,
+              0.9,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rembrandt-statue-after.jpg",
+          "alt": "The statue on its tall pedestal behind a low dark wall",
+          "caption": "Rembrandtplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-walraven-van-hall-before.jpg",
+          "alt": "A few loose branches on the paving",
+          "caption": "Walraven van Hall monument — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.1,
+              0.9,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-walraven-van-hall-after.jpg",
+          "alt": "A fallen bronze tree on a round red bed",
+          "caption": "Walraven van Hall monument — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-slavery-monument-before.jpg",
+          "alt": "A dark block of figures at the edge",
+          "caption": "Slavery monument — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.1,
+              0.8,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-slavery-monument-after.jpg",
+          "alt": "A row of figures, a gate and a tall figure on a round base",
+          "caption": "Slavery monument — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Bridges climb smoothly out of the street",
       "text": "The road, the bike lane and the pavement now run on over a bridge without a sill, a crease or a steel bar across them, on every bridge in the city. The thin lines of sky under the kerbs are closed too.",
       "where": [
@@ -505,6 +928,122 @@
           "src": "whats-new/2026-12-23-new-homepage-after.jpg",
           "alt": "The new homepage: the Reguliersgracht from the handlebars, with the question Which canal is this?",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Prinsengracht 791 to 803 as photographed",
+      "text": "Six canal houses beside the Nieuwe Spiegelstraat were measured again from street photos. The windows sat up to a metre too low and a grey base covered doors. Now there are proper front doors, a wide shop window at 799 and a stoop at 801. Doors and windows also came back on Stadhouderskade 105, Sumatrakade 1101 and Driekoningenstraat.",
+      "where": [
+        4.88771,
+        52.36306
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-prinsengracht-791-before.jpg",
+          "alt": "Canal houses with small square windows and doors above a grey base",
+          "caption": "Prinsengracht 791-803 — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.3,
+              0.9,
+              0.24
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-prinsengracht-791-after.jpg",
+          "alt": "The same houses with front doors down to the pavement, a shop window and a stoop",
+          "caption": "Prinsengracht 791-803 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Two front doors found",
+      "text": "Prins Hendrikkade 168 has its front door and garage doors, and the grey blocks that stood in front of it and its neighbours are gone. Herengracht 474 has its brown front door. We checked 19 canal fronts without a door against street photos: most of them really have none.",
+      "where": [
+        4.9095,
+        52.37192
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-doors-hendrikkade-before.jpg",
+          "alt": "A brown canal house with two small basement windows and grey blocks in front of it",
+          "caption": "Prins Hendrikkade 168 — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.4,
+              0.28,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-doors-hendrikkade-after.jpg",
+          "alt": "The same house with a front door and two garage doors",
+          "caption": "Prins Hendrikkade 168 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Canal houses get their own fronts back",
+      "text": "On the Bloemgracht a row of canal houses had its fronts the wrong way round: gables and shop windows sat on the neighbours, and one wall had no window at all. Every front is on its own house again. Twelve other hand-made blocks got back doors and windows that had gone missing, such as a front door on the Singel.",
+      "where": [
+        4.88161,
+        52.37458
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-fronts-bloemgracht-before.jpg",
+          "alt": "A row of canal houses with a blank brick wall on the left and shop fronts that do not match the houses above",
+          "caption": "Bloemgracht — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0,
+              0.72,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-fronts-bloemgracht-after.jpg",
+          "alt": "The same row: every house has its own windows, door and shop front",
+          "caption": "Bloemgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Towers no longer float",
+      "text": "Twelve towers around the city hung in the air above the building they belong to, some of them by several storeys. They now stand on it, for example at the Eikenplein. Forty towers also sat too high or too low on their building. The name labels of eight landmarks, such as the Anne Frank House and the Church of Our Lady, moved from beside the building onto it, and a ride to the Rijksmuseum now ends in its passage.",
+      "where": [
+        4.92126,
+        52.35805
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-towers-on-roofs-before.jpg",
+          "alt": "A piece of a brick tower hangs in the sky behind a row of houses",
+          "caption": "Eikenplein — Before",
+          "guard": {
+            "target": [
+              0.31,
+              0,
+              0.2,
+              0.17
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-towers-on-roofs-after.jpg",
+          "alt": "The same tower now rises from the building behind the houses",
+          "caption": "Eikenplein — After"
         }
       ]
     },

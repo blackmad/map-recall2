@@ -292,15 +292,18 @@ export const LOD2_CAP_ERROR_M = 3;
  * lanterns, and Centraal's storey bands (see LOD1_MAX_ERROR_BY_ID).
  */
 export const LOD2_MAX_ERROR_M_BY_ID: Readonly<Record<string, number>> = {
-  'centraal-station': 0.5, westerkerk: 1.0, rijksmuseum: 0.5,
+  'centraal-station': 0.5, westerkerk: 1.0,
+  // Rijksmuseum (rebuilt 2026-12-23 with cut windows): 0.5 m kept 132 KB; the towers and window rows still read at 0.8 m.
+  rijksmuseum: 0.8,
   // The open lantern is thin columns: at 0.75 m (the guard's bound) the shaft squares off and the lantern goes.
-  'munttoren-amsterdam': 0.2,
+  'munttoren-amsterdam': 0.25,
+  // The Waag's four corner spires, and the pylon on the Dam, go at the default bound (2026-12-22).
+  waag: 0.7, 'national-monument-on-the-dam': 1,
   // Felix Meritis (2026-12-01): at 1.25 m the front keeps only the arched row and the door; 0.25 m keeps all three window
   // rows, the half-columns and the drum's windows for ~1,550 triangles instead of ~540.
   'felix-meritis': 0.25,
-  // Stopera (2026-12-05): baked from its flat-openings lod1 source (lod1-sources.ts); at 1.25 m every wall went blank
-  // (1.5k triangles), at 0.3 m the window grid reads for 3.8k triangles / 50 KB (the old sticker-box lod2: 7.0k / 123 KB).
-  stadhuis: 0.3,
+  // Stopera (rebuilt 2026-12-23 with cut windows): at 0.3 m it kept 9.7k triangles; the marble slabs and window rows still read at 0.75 m.
+  stadhuis: 0.75,
   // Keizersgracht 557-567 (2026-12-09): at 1.25 m the guard read the three neck gables as lost and re-baked at 0.75 m
   // (866 triangles, 21 KB, the set average over its 14 KB budget); 1.0 m keeps the gables for 826 triangles / 19.6 KB.
   'keizersgracht-557-565': 1.0,
@@ -324,9 +327,11 @@ export const LOD2_MIN_ALPHA = 0.5;
  * 54 KB uncapped, a low tiled housing row the guard read as a tower. herengracht-155-165 (2026-12-11): 1,828 triangles,
  * 40 KB uncapped (4.4 % "lost", the bell and neck tops of a canal row), over the fleet's 14 KB average.
  * singel-184-208 (2026-12-12): 1,701 triangles, 38 KB uncapped (6.7 % "lost", the stoop flights and rails of a
- * canal row; capped 16 KB).
+ * canal row; capped 16 KB). prinsengracht-791-807 (8.0 % "lost", its stoop) and driekoningenstraat-1-17 (its bars and
+ * porches), 2026-12-22: 35 and 39 KB uncapped, 15 and 14 KB capped.
  */
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
+  'prinsengracht-791-807', 'driekoningenstraat-1-17',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
   // the Heineken brewery (2026-12-22): 40 KB uncapped; what the guard misses are the thin letters and posts, the five roofs stay

@@ -152,6 +152,7 @@ import {buildRaadhuisstraat3850} from './raadhuisstraat-38-50-builder';
 import {buildKeizersgracht181183} from './keizersgracht-181-183-builder';
 import {slotExtras} from '../../src/canalRecall/landmarks/materialSlots';
 import {snapDetachedParts,snapOpenings} from '../../src/canalRecall/landmarks/snapOpenings';
+import {buildOudeKerk} from './oude-kerk-builder';
 import {buildWaag} from './waag-builder';
 import {inferredSlotExtras} from '../../src/canalRecall/look/materialSlotInference';
 import {slotTagFor, statedOverrideExtras, tagExtras} from './material-slot-tags';
@@ -181,6 +182,7 @@ import {buildWestIndischPakhuis} from './west-indisch-pakhuis-builder';
 import {buildDeSchool} from './de-school-builder';
 import {buildSeaPalace} from './sea-palace-builder';
 import {buildZuiderkerk} from './zuiderkerk-builder';
+import {buildWalloonChurch} from './walloon-church-builder';
 import {buildAronSchusterSynagoge} from './aron-schuster-synagoge-builder';
 import {buildMuiderkerk} from './muiderkerk-builder';
 import {buildWillemDeZwijgerkerk} from './willem-de-zwijgerkerk-builder';
@@ -340,7 +342,7 @@ import {buildSignLabelGeometry, getSignFontAtlas, type SignFontAtlas} from './si
 const signLabelAtlas: SignFontAtlas | null = process.env.SIGN_LABEL !== '0' ? await getSignFontAtlas() : null;
 import {buildNieuweKerk} from './nieuwe-kerk-builder';
 import {buildConcertgebouw} from './concertgebouw-builder';
-import {buildStadhuis,setStoperaOpeningsMode} from './stadhuis-builder';
+import {buildStadhuis} from './stadhuis-builder';
 import {lod1SourcePath} from './lod1-sources';
 import {SET_IN_BITS, SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './set-in-parts';
 import {buildHeinekenExperience} from './heineken-builder';
@@ -386,6 +388,8 @@ import {buildBegijnhofkapel} from './begijnhofkapel-builder';
 import {buildHoutenHuys} from './houten-huys-builder';
 import {buildHerepoort} from './herepoort-builder';
 import {buildCarreLandmark} from './carre-builder';
+import {buildAdamTower} from './adam-tower-builder';
+import {buildBijenkorf} from './bijenkorf-builder';
 import {buildSintNicolaas} from './sint-nicolaas-builder';
 import {buildEye} from './eye-builder';
 import {buildRijksmuseum} from './rijksmuseum-builder';
@@ -1012,7 +1016,7 @@ function music(){box(0,0,0,70,1.1,43,'stone');box(0,1.1,0,66,18.7,40,'glass');bo
 const DROP_OVERHANG_IDS=new Map<string,number>([['fire-station-willem',4],['mountain-network',14],['valley',16],['rai-amsterdam',13],['beta-boulders',5],['stadhuis',6],['straat-museum',8],['hilton-amsterdam',5],['max-euwe-centrum',4]]); // id -> largest assembly (m) that may be dropped
 const DROP_MIN_OUTSIDE=new Map<string,number>([['beta-boulders',.25],['mountain-network',.15],['rai-amsterdam',.3],['max-euwe-centrum',.2]]); // default .35
 const SNAP_OPTS=new Map<string,{embed?:number;maxBuried?:number;maxFloat?:number;clearMargin?:number;keepLiftOverhang?:boolean;dropBuried?:{minHidden:number;maxExtent:number}}>([['oudemanhuispoort',{clearMargin:.08}],['haparandaweg-2-4',{maxBuried:1.2,keepLiftOverhang:true}],['american-hotel',{clearMargin:.08,keepLiftOverhang:true,dropBuried:{minHidden:.95,maxExtent:4}}],['hilton-amsterdam',{maxBuried:1.5,keepLiftOverhang:true}],['valley',{dropBuried:{minHidden:.95,maxExtent:14}}]]); // per-model snapOpenings overrides
-const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','de-bijenkorf','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
+const SNAP_OPENING_IDS=new Set(['hoofdbureau-elandsgracht','hotel-de-l-europe','max-euwe-centrum','academie-theater-dans','oude-kerk','beta-boulders','fire-station-willem','mountain-network','rai-amsterdam','westerkerk','valley','vredeskerk','madame-tussauds','stadhuis','heineken-experience-amsterdam','nieuwe-kerk','jewish-museum','dutch-resistance-museum','cinecenter','straat-museum','haparandaweg-2-4','fire-station-hendrik','fire-station-zebra','this-is-holland','posthoornkerk','petrus-en-paulus-kerk','oudemanhuispoort','american-hotel','krasnapolsky','hilton-amsterdam','booking-hq','scheepvaartmuseum','waag']);
 function snapPartOpenings(id:string){
  if(!SNAP_OPENING_IDS.has(id)||process.env.SNAP_SKIP===id)return;
  const positions:number[]=[],indices:number[]=[],triMaterial:number[]=[],names:string[]=[],spans:{g:T.BufferGeometry;from:number}[]=[];
@@ -1024,7 +1028,7 @@ function snapPartOpenings(id:string){
   for(let t=0;t<attr.count/3;t++){indices.push(base+t*3,base+t*3+1,base+t*3+2);triMaterial.push(m);}
  }
  const soup={positions,indices,triMaterial,materials:names.map(name=>({name,rgb:[128,128,128] as [number,number,number]}))};
- const detached=process.env.SNAP_NO_DETACHED?{moved:0,skipped:0}:snapDetachedParts(soup,{maxGap:id==='rai-amsterdam'?1.5:undefined}),report=snapOpenings(soup,{...SNAP_OPTS.get(id),clearMargin:id==='dominicuskerk'?.08:SNAP_OPTS.get(id)?.clearMargin,dropOverhang:DROP_OVERHANG_IDS.has(id)?{minOutside:DROP_MIN_OUTSIDE.get(id)??.35,maxExtent:DROP_OVERHANG_IDS.get(id)!}:undefined});
+ const detached=process.env.SNAP_NO_DETACHED?{moved:0,skipped:0}:snapDetachedParts(soup,{maxGap:id==='rai-amsterdam'?1.5:undefined}),report=snapOpenings(soup,{...SNAP_OPTS.get(id),dropOverhang:DROP_OVERHANG_IDS.has(id)?{minOutside:DROP_MIN_OUTSIDE.get(id)??.35,maxExtent:DROP_OVERHANG_IDS.get(id)!}:undefined});
  // Valley: the opening pass moves hundreds of panes, which leaves a few large panes hovering; close them once more.
  if(id==='valley'&&!process.env.SNAP_NO_DETACHED){detached.moved+=snapDetachedParts(soup,{}).moved;const r2=snapOpenings(soup,{dropBuried:{minHidden:.95,maxExtent:14},passes:0});report.dropped.push(...r2.dropped);}
  const dropped=new Set(report.dropped);
@@ -1041,7 +1045,7 @@ function snapPartOpenings(id:string){
 }
 // 8-bit normals (as street chunks, tiles and house recipes ship): flat-shaded walls lose nothing visible, and the vertex
 // stream shrinks by ~15 % (Stopera's window reveals, 2026-12-05: 491.7 -> 417 KB at the same 38k triangles).
-const NORMAL8_IDS=new Set(['stadhuis']);
+const NORMAL8_IDS=new Set<string>([]);
 // Multi-pand court blocks: their merged fronts leave zero-width wall strips where two cuts coincide, needles under 1 mm across
 // (twice the area over the longest edge) that the 1 mm export grid collapses into degenerate triangles. Dropped before export.
 const THIN_SLIVER_IDS=new Set(['harmoniehof-noord','harmoniehof-zuid','harmoniehof-west','harmoniehof-coenen','harmoniehof-staal','cooperatiehof','cooperatiehof-noord','cooperatiehof-west','cooperatiehof-oost','diamantbuurt-amsteldijk','diamantbuurt-smaragdstraat','diamantbuurt-granaatstraat','diamantbuurt-israelskade','stuyt-israelskade-noord','stuyt-hilligaert-zuid']);
@@ -1181,7 +1185,7 @@ const theaterIds=new Set(['felix-meritis','de-balie']);
 const houseMuseumIds=new Set(['anne-frank-house','rembrandt-house','moco-museum','museum-van-loon']);
 const civicIds=new Set(['amstelkerk','he-hua-temple','haarlemmerpoort']);
 const amsterdamSchoolIds=new Set(['het-schip']);
-const retailCinemaIds=new Set(['rialto','kriterion','de-bijenkorf']);
+const retailCinemaIds=new Set(['rialto','kriterion']);
 const industrialTheaterIds=new Set(['gashouder']);
 const cinemaPalaceIds=new Set(['pathe-city']);
 const historicChurchIds=new Set(['oude-kerk','nieuwe-kerk']);
@@ -1268,6 +1272,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='conservatorium-van-amsterdam')buildConservatoriumVanAmsterdam(w,d,helpers);
     else if(id==='toekomstmuziek')buildToekomstmuziek(w,d,helpers);
     else if(id==='waag')buildWaag(w,d,helpers);
+    else if(id==='oude-kerk')buildOudeKerk(w,d,helpers);
     else if(id==='scheepvaartmuseum')buildScheepvaartmuseum(w,d,helpers);
     else if(id==='odessa')buildOdessa(w,d,helpers);
     else if(id==='hotel-jakarta')buildHotelJakarta(w,d,helpers);
@@ -1408,6 +1413,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='houten-huys')buildHoutenHuys(w,d,helpers);
     else if(id==='herepoort-bergpoort')buildHerepoort(w,d,helpers);
     else if(id==='royal-theater-carre')buildCarreLandmark(id,w,d,helpers);
+    else if(id==='adam-tower')buildAdamTower(w,d,helpers);
+    else if(id==='de-bijenkorf')buildBijenkorf(w,d,helpers);
     else if(id==='sint-nicolaas')buildSintNicolaas(w,d,helpers);
     else if(id==='eye-filmmuseum')buildEye(w,d,helpers);
     else if(id==='rijksmuseum')buildRijksmuseum(w,d,helpers);
@@ -1437,7 +1444,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(['kattenkabinet','pianola-museum'].includes(id))buildSmallMuseumLandmark(id,w,d,helpers);
     else if(id==='sint-jorishof')buildSintJorishof(w,d,helpers);
     else if(id==='schreierstoren')buildSchreierstoren(helpers);
-    else if(id==='walloon-church')buildHistoricCivicLandmark(id,w,d,helpers);
+    else if(id==='walloon-church')buildWalloonChurch(w,d,helpers);
     else if(id==='amsterdam-dungeon')buildDungeonLandmark(id,w,d,helpers);
     else if(id==='madame-tussauds')buildTussaudsLandmark(id,w,d,helpers);
     else if(['hash-marihuana-hemp-museum','hemp-gallery'].includes(id))buildHashHempLandmark(id,w,d,helpers);
@@ -2188,7 +2195,6 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   {const prev=manifest.models[id];manifest.models[id]=await save(id);if(prev?.lod1)manifest.models[id].lod1=prev.lod1;if(prev?.lod2)manifest.models[id].lod2=prev.lod2;}
   if(preSetIn&&(SET_IN_FLAT_LOD1_IDS.has(id)||cutModels.has(id))){parts=preSetIn;await save(id,lod1SourcePath(id),true,false,false);}
   // Lod1 source (lod1-sources.ts): the same model with flat glass openings, which build-landmark-lods simplifies instead.
-  if(id==='stadhuis'){parts=[];setSink(0);setStoperaOpeningsMode('flat');try{const w=spec.footprint!.lengthMetres,d=spec.footprint!.widthMetres;buildStadhuis(w,d,helpers);}finally{setStoperaOpeningsMode('reveal');}await save(id,lod1SourcePath(id),false);}
 }
 // Record the source hash of every model this run built; skipped models already match. Models outside this run keep their recorded hash.
 {

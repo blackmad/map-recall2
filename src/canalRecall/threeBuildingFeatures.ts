@@ -1,5 +1,6 @@
 import { withRoofParts } from './roofPartsMesh.js';
 import { roofPartsOn } from './roofParts.js';
+import { towersOnWalls } from './towerPodium.js';
 import { tradeScheme } from './tradeSchemes.js';
 import { chainUnitsOn } from './chainFrontOnce.js';
 import { smoothJaggedPolygons } from './jaggedCurves.js';
@@ -977,6 +978,7 @@ function withoutRowedUnits(built: MeshBuilding[], pool: readonly Feature[]): Mes
 }
 
 export function buildFeatureChunk(features: readonly Feature[], look: BuildingLook, mode: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms' = 'walls', streets?: Float32Array, profiles: readonly StreetAppearanceProfile[] = [], contextFeatures: readonly Feature[] = [], hostOpenings: readonly ChunkHostOpeningConfig[] = [], surveyedEnvelopes: ReadonlyMap<string,SurveyedMeshBinding> = new Map(), chunkOptions: FeatureChunkOptions = {}): Chunk {
+  features = towersOnWalls(features, contextFeatures, wallTopHeightM);
   const garden = features.filter(isAllotmentHouse);
   // Garden sheds draw as low muted boxes in the near tier and not at all beyond it (gardenSheds.ts). Without the
   // chunk's streets nothing is classified, so a street kiosk is never dropped for want of a street file.

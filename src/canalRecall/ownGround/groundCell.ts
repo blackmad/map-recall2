@@ -95,6 +95,7 @@ import { splitGreenStrips } from './greenStrips.js';
 import { darkLanes } from './darkLanes.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
+import { trianglesNear } from './meshBins.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
 import { clipRingToBox, rasterAny, rasterBoxIn, type V2Raster } from './groundV2Keep.js';
 import { clipMeshAtCuts, cutCoverRing, cutMedianQuads, cutMeshes, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
@@ -1502,7 +1503,7 @@ export function compareHits(p: { layer: GroundLayer; z: number }, q: { layer: Gr
  * What a camera straight above sees at (x, y) in one built cell: every
  * triangle under the point, the mask discard applied as the shader does
  * (bilinear, < 0.5 discards), topmost first, ties within 2 cm to the higher
- * draw rank. For named regressions (walks every triangle).
+ * draw rank. For named regressions; a cell asked often is binned (meshBins.ts).
  */
 export function layersAt(cell: BuiltCell, x: number, y: number): { top: GroundLayer | null; hits: { layer: GroundLayer; z: number; cut: boolean }[] } {
   const hits: { layer: GroundLayer; z: number; cut: boolean; rank: number }[] = [];
@@ -1510,18 +1511,18 @@ export function layersAt(cell: BuiltCell, x: number, y: number): { top: GroundLa
     const m = cell.layers[layer];
     if (!m) continue;
     const pos = m.positions, idx = m.indices;
-    for (let t = 0; t < idx.length; t += 3) {
+    trianglesNear(m, x, y, t => {
       const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
-      if (Math.max(pos[a], pos[b], pos[c]) < x || Math.min(pos[a], pos[b], pos[c]) > x || Math.max(pos[a + 1], pos[b + 1], pos[c + 1]) < y || Math.min(pos[a + 1], pos[b + 1], pos[c + 1]) > y) continue;
+      if (Math.max(pos[a], pos[b], pos[c]) < x || Math.min(pos[a], pos[b], pos[c]) > x || Math.max(pos[a + 1], pos[b + 1], pos[c + 1]) < y || Math.min(pos[a + 1], pos[b + 1], pos[c + 1]) > y) return;
       const d = (pos[b + 1] - pos[c + 1]) * (pos[a] - pos[c]) + (pos[c] - pos[b]) * (pos[a + 1] - pos[c + 1]);
-      if (Math.abs(d) < 1e-12) continue;
+      if (Math.abs(d) < 1e-12) return;
       const u = ((pos[b + 1] - pos[c + 1]) * (x - pos[c]) + (pos[c] - pos[b]) * (y - pos[c + 1])) / d;
       const v = ((pos[c + 1] - pos[a + 1]) * (x - pos[c]) + (pos[a] - pos[c]) * (y - pos[c + 1])) / d;
-      if (u < 0 || v < 0 || u + v > 1) continue;
+      if (u < 0 || v < 0 || u + v > 1) return;
       const ch = CUT_CHANNEL[layer];
       const cut = ch !== undefined && !!cell.mask && maskChannelAt(cell.mask, x, y, ch) < 0.5;
       hits.push({ layer, z: u * pos[a + 2] + v * pos[b + 2] + (1 - u - v) * pos[c + 2], cut, rank: DRAW_RANK[layer] ?? 0 });
-    }
+    });
   }
   hits.sort(compareHits);
   return { top: hits.find(h => !h.cut && h.layer !== 'water')?.layer ?? null, hits: hits.map(({ layer, z, cut }) => ({ layer, z: +z.toFixed(3), cut })) };

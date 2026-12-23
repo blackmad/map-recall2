@@ -1,6 +1,6 @@
 import { stoopWorldOverlay } from './stoopWorldOverlay.js';
 import { glassCutGlsl } from './signFlush.js';
-import { drapeRange, FRONT_MAX_RAISE_M } from './ownGround/placement.js';
+import { drapeRange, FRONT_MAX_RAISE_M, pieceBase, standsOn } from './ownGround/placement.js';
 import { SegmentedGrouper, changedBySegments, segmentsOf, tilesPublishEnabled, type GroupingInputs } from './segmentedGrouping.js';
 import type { HeightFn } from './ownGround/surface.js';
 import { kitFadeFlag } from './engine/popFade';
@@ -1619,15 +1619,22 @@ export class ThreeBuildings {
   /** The baked tier's per-frame step (its dissolves), run with this layer's own fades in prepareFrame. */
   private bakedFrame: (() => void) | null = null;
   /** Resident feature by id (the baked tier's ground lift), indexed lazily per resident list. */
-  private featureIndex: { list: readonly Feature[]; byId: Map<string, Feature> } | null = null;
-  private featureById(id: string): Feature | undefined {
-    if (this.featureIndex?.list !== this.lastFeatures) {
-      const byId = new Map<string, Feature>();
-      for (const f of this.lastFeatures) byId.set(String(f.properties.id ?? ''), f);
-      this.featureIndex = { list: this.lastFeatures, byId };
+  private featureIndex: { list: readonly Feature[]; byId: Map<string, Feature>; pieces: Map<string, Feature[]> } | null = null;
+  private residentIndex(): { byId: Map<string, Feature>; pieces: Map<string, Feature[]> } {
+    if (this.featureIndex?.list === this.lastFeatures) return this.featureIndex;
+    const byId = new Map<string, Feature>(), pieces = new Map<string, Feature[]>();
+    for (const f of this.lastFeatures) {
+      byId.set(String(f.properties.id ?? ''), f);
+      if (f.properties.passage !== true) continue;
+      const pand = String(f.properties.pand), list = pieces.get(pand);
+      if (list) list.push(f); else pieces.set(pand, [f]);
     }
-    return this.featureIndex.byId.get(id);
+    this.featureIndex = { list: this.lastFeatures, byId, pieces };
+    return this.featureIndex;
   }
+  private featureById(id: string): Feature | undefined { return this.residentIndex().byId.get(id); }
+  /** The resident pieces of a building cut open for a street (`passage:` features), this one among them. */
+  private piecesOf(feature: Feature): readonly Feature[] | undefined { return this.residentIndex().pieces.get(String(feature.properties.pand)); }
 
   /**
    * Hide these buildings' facades for one `reason`: the answer building draws
@@ -2350,7 +2357,10 @@ export class ThreeBuildings {
    */
   setGroundBase(fn: GroundBaseFn | null): void {
     const had = !!this.groundBase;
-    this.groundBase = fn;
+    this.groundBase = fn && (feature => {
+      const pieces = feature.properties.passage === true ? this.piecesOf(feature) : undefined;
+      return pieces ? pieceBase(feature, pieces, fn) : fn(standsOn(feature, id => this.featureById(id)));
+    });
     // Lane R4-A (#243): a chunk installed before the ground was known has no lift and no CPU positions left, so it
     // would stay at z 0 under lifted neighbours for good (the swap-zfight excess at s1-hoftuin: the slab's extras sat
     // 0.6 m off its detail chunk once the baked shells let the city start before the ground). Rebuild those once.
