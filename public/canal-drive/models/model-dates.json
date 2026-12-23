@@ -11026,6 +11026,11 @@
       "version": "3f9c02b62015ce9d",
       "dateSource": "asset-update"
     },
+    "prinsengracht-558-562": {
+      "updatedAt": "2026-12-23T00:16:04.536Z",
+      "version": "f2631a56a574d878",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-571-573": {
       "updatedAt": "2026-12-22T19:03:09.451Z",
       "version": "4e70410abd215f18",
@@ -11084,6 +11089,11 @@
     "prinsengracht-808.lod2": {
       "updatedAt": "2026-11-29T03:42:35.289Z",
       "version": "a806cf2ea2da4781",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-809-813": {
+      "updatedAt": "2026-12-23T00:16:04.608Z",
+      "version": "2e64c2fac0f1511f",
       "dateSource": "asset-update"
     },
     "pulitzer-amsterdam": {
@@ -12126,6 +12136,16 @@
       "version": "edb0808a262bd9df",
       "dateSource": "asset-update"
     },
+    "singel-448-450.lod1": {
+      "updatedAt": "2026-12-23T00:11:02.124Z",
+      "version": "aef0d12694d69eb5",
+      "dateSource": "asset-update"
+    },
+    "singel-448-450.lod2": {
+      "updatedAt": "2026-12-23T00:11:02.616Z",
+      "version": "019cc9047de99cd1",
+      "dateSource": "asset-update"
+    },
     "singel-480-500": {
       "updatedAt": "2026-12-22T17:36:16.499Z",
       "version": "8d5a8e430007527c",
@@ -12144,6 +12164,16 @@
     "singel-512-514": {
       "updatedAt": "2026-12-23T00:10:37.572Z",
       "version": "cab7351427c8bb24",
+      "dateSource": "asset-update"
+    },
+    "singel-512-514.lod1": {
+      "updatedAt": "2026-12-23T00:11:02.236Z",
+      "version": "aca5d6525af22580",
+      "dateSource": "asset-update"
+    },
+    "singel-512-514.lod2": {
+      "updatedAt": "2026-12-23T00:11:02.952Z",
+      "version": "c6bd36ed9d6ac47b",
       "dateSource": "asset-update"
     },
     "singelkerk": {

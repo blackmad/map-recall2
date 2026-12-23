@@ -1,5 +1,5 @@
 {
-  "toolchain": "81445b2a6e024c86891b6211f2c8e467466460f18c6a650066d59738f33c5769",
+  "toolchain": "bd52488379ad6eb8d3f0b9295c7fa79680e171f8d722a93afe12d098cf7353fa",
   "models": {
     "abn-amro-hoofdkantoor": "d7a65c97bcf317b907e98bc1c28e40ea95ae8814cf39a380098b42cb17496cd9",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -764,10 +764,12 @@
     "prinsengracht-525-531": "4f0860d5e3213684e42680254e1b14f2c8380afe0cfb79ff8036ff94ee713c09",
     "prinsengracht-533-551": "4d1de451bf4e2e120b3ed9e61af941fc382690bb16169e93ea9ce375d18f5785",
     "prinsengracht-555": "ff0a837cce5d3f04de65f0c7b9306d8092be249ce95290eb1a903cf4f253a3d5",
+    "prinsengracht-558-562": "88ec71a61c7fcdddc46b6c81fb8783083ae6f19ecb42c4d3c2b0b301236c0787",
     "prinsengracht-571-573": "47725e7756ca4156833bc53c35a1191abd9927b0fddda3a02e39bda68c93074c",
     "prinsengracht-646-652-vijzelgracht-1-7": "405594942fe5f554e5aa2c2bd3e76019117217d96d4e4b54fc8dab0990cc4883",
     "prinsengracht-791-807": "db1f432d059a40b7fbbe2f564ae7dd247c5ba1cda3b4912f48ce175dc28b545c",
     "prinsengracht-808": "c830d852e2de104deaab5ff81101b590ea35cba62b1fe104d98a0403cd6940bb",
+    "prinsengracht-809-813": "b8a335fd711aa08a01ce7918e1c10778f64eb824edda46b3706d81ff7a8ec468",
     "pulitzer-amsterdam": "08fb035d5f9bf65fd5237802efb9307cc221bbbe0c20a38ca15fbc6b9b8a9f4f",
     "q-factory": "697dc46ebdeb2e9c9bd4051e43e761f838d1842d355a0034dbba106226a29eb3",
     "raadhuis-nieuwer-amstel": "2f913b7affce1f4318040ad4fb1804fb9a434cce2298ef449abb00f9bb3a0895",
