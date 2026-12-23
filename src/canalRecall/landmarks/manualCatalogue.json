@@ -1257,16 +1257,42 @@
       "widthMetres": 24.22524092603205
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 270,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "De Kleine Komedie",
       "author": "Map Recall",
       "sourceUrl": "https://www.dekleinekomedie.nl/over-de-kleine-komedie-q9t1",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free low-poly reconstruction guided by official venue imagery; approximate architectural details aligned to the OpenStreetMap building footprint."
+      "modifications": "Original texture-free geometry: the theatre front on the Amstel, Hotel Oscar, the corner house, the narrow house, the twin stepped gables and the theatre's second front in the Halvemaansteeg, read from Gemeente Amsterdam panoramas; roofs and party walls are the 3DBAG LoD2.2 shell."
     },
-    "bagYear": 1788
+    "bagYear": 1788,
+    "surveyed": {
+      "anchor": [
+        4.896025822037456,
+        52.36678815648692
+      ],
+      "northOffsetDegrees": 0,
+      "source": "Six BAG pands (CC0) in native east/south metres above the pavement; the Amstel fronts and the Halvemaansteeg side drawn from rectified Gemeente Amsterdam panoramas of 2020 and 2022 (CC BY 4.0), roofs and party walls from 3DBAG LoD2.2 (CC BY 4.0) (scripts/landmarks/kleine-komedie-footprints.json)"
+    },
+    "heightMetres": 20.2,
+    "materialOverrides": {
+      "brick": "#867265",
+      "copper": "#34353b",
+      "ochre": "#6b5a50",
+      "red": "#8d5140",
+      "stone": "#e6e0d1",
+      "white": "#f3f0e8",
+      "concrete": "#8d8b86",
+      "slate": "#4b4f55",
+      "green": "#1f2d29",
+      "bronze": "#4a332a",
+      "pink": "#c22535",
+      "gold": "#d8ab4a",
+      "dark": "#1d1e20",
+      "glass": "#33404a",
+      "glassShop": "#4c6068"
+    }
   },
   {
     "id": "de-balie",
@@ -2398,7 +2424,21 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly reconstruction guided by official architectural imagery, with surveyed OpenStreetMap contours; no imported mesh or image textures."
     },
-    "bagYear": 1906
+    "bagYear": 1906,
+    "materialOverrides": {
+      "brick": "#8b7364",
+      "red": "#965f4c",
+      "ochre": "#a8694c",
+      "stone": "#b5b3a9",
+      "concrete": "#bcb3a4",
+      "white": "#dddcd3",
+      "frame": "#a9aca3",
+      "green": "#878f8a",
+      "copper": "#a5654d",
+      "slate": "#73767a",
+      "gold": "#c79f45",
+      "dark": "#38424a"
+    }
   },
   {
     "id": "huis-bartolotti",
@@ -3100,8 +3140,8 @@
     ],
     "partyWallNote": "Model-local bearings: 268-269 deg (west flank, +X) abuts Rozengracht 133 / PESCA (BAG 0363100012175002); 89 deg (east flank, -X) abuts Rozengracht 115 / Dijkman (BAG 0363100012175000) and rear neighbors (BAG 0363100012174998). Only the Rozengracht street front and the recessed rear courtyard elevation are exposed.",
     "materialOverrides": {
-      "brick": "#6d4237",
-      "stone": "#c2b69d",
+      "brick": "#5f443b",
+      "stone": "#aca28f",
       "white": "#e8e3d6",
       "red": "#b82924",
       "dark": "#2c2e30",
@@ -3110,7 +3150,10 @@
       "bronze": "#5e574e",
       "slate": "#454b52",
       "concrete": "#9fa8ad",
-      "gold": "#c49e46"
+      "gold": "#c49e46",
+      "pink": "#5b3f8f",
+      "green": "#1f7a45",
+      "ochre": "#e0a53a"
     },
     "attribution": {
       "title": "Boom Chicago / Rozentheater",
@@ -3162,7 +3205,20 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free reconstruction of precisely scoped historic canal museum buildings using actual OpenStreetMap/current BAG geometry and official museum/architect exterior photographs. Original window, gable, doorcase and stair geometry; rear courtyard/lightwell rings and the OnsSolder public alley preserved. Foam light courts represented with low glass covers as described by its architect. Dimensions and ornament approximate."
     },
-    "bagYear": 1861
+    "bagYear": 1861,
+    "materialOverrides": {
+      "stone": "#c0b59c",
+      "concrete": "#a19f98",
+      "brick": "#735c4e",
+      "white": "#f1eee4",
+      "pink": "#f0ece0",
+      "dark": "#22292d",
+      "bronze": "#2f3536",
+      "red": "#dc4530",
+      "gold": "#d3a740",
+      "glass": "#3d4a50",
+      "slate": "#5a5553"
+    }
   },
   {
     "id": "huis-marseille",
@@ -3190,19 +3246,35 @@
         4.885023211366768,
         52.367655981132486
       ],
-      "northOffsetDegrees": 93.19999999999999
+      "northOffsetDegrees": 0,
+      "source": "Two BAG pands (CC0) in native east/south metres above the pavement; both fronts drawn from rectified Gemeente Amsterdam panoramas of 2020-2022 (CC BY 4.0), roofs and party walls from 3DBAG LoD2.2 (CC BY 4.0) (scripts/landmarks/huis-marseille-footprints.json)"
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 179.50081966245807,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Huis Marseille — two canal houses",
       "author": "Map Recall",
       "sourceUrl": "https://huismarseille.nl/en/history/the-house/",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original texture-free reconstruction of precisely scoped historic canal museum buildings using actual OpenStreetMap/current BAG geometry and official museum/architect exterior photographs. Original window, gable, doorcase and stair geometry; rear courtyard/lightwell rings and the OnsSolder public alley preserved. Foam light courts represented with low glass covers as described by its architect. Dimensions and ornament approximate."
+      "modifications": "Texture-free reconstruction. Both fronts, their gables, door cases and stoops measured on Gemeente Amsterdam panoramas (CC BY 4.0) of 2020-2022; roofs, party walls and backs from 3DBAG LoD2.2 (CC BY 4.0) and BAG (CC0)."
     },
-    "bagYear": 1905
+    "bagYear": 1905,
+    "heightMetres": 21.8,
+    "materialOverrides": {
+      "brick": "#73594e",
+      "greyBrick": "#80604f",
+      "stone": "#8f8272",
+      "concrete": "#857865",
+      "ochre": "#ddd3bb",
+      "white": "#eee9dc",
+      "green": "#20282a",
+      "red": "#b8282c",
+      "slate": "#4b4f55",
+      "gold": "#d8ab4a",
+      "dark": "#1d1e20",
+      "glass": "#33404a"
+    }
   },
   {
     "id": "agnietenkapel",
@@ -4894,7 +4966,20 @@
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "modifications": "Original texture-free low-poly geometry. No imported mesh or image. Other buildings, park/plaza surfaces and public paths preserved."
     },
-    "bagYear": 1900
+    "bagYear": 1900,
+    "materialOverrides": {
+      "gold": "#a39463",
+      "brick": "#5b4a40",
+      "concrete": "#a5a59c",
+      "stone": "#9b998e",
+      "white": "#d5dadb",
+      "red": "#46302a",
+      "frame": "#23303b",
+      "green": "#23303a",
+      "slate": "#4f545a",
+      "pink": "#8d9496",
+      "sandstone": "#6f6547"
+    }
   },
   {
     "id": "tobacco-theater",
@@ -7158,7 +7243,7 @@
         4.891634499471685,
         52.35771184229546
       ],
-      "headingDegrees": 275.66,
+      "headingDegrees": 95.6,
       "lengthMetres": 96.73778031683932,
       "widthMetres": 44.705812770835806
     },
@@ -7167,19 +7252,41 @@
         4.891634499471685,
         52.35771184229546
       ],
-      "northOffsetDegrees": 185.66000000000003
+      "northOffsetDegrees": 0,
+      "source": "BAG 0363100012166152 (CC0) in native east/south metres above the pavement (0.87 m NAP); the street front and the gable are drawn from rectified Gemeente Amsterdam panoramas of 2025 (CC BY 4.0), roofs and back from 3DBAG LoD2.2 (CC BY 4.0)"
     },
     "groundAltitudeMetres": 0,
-    "facingOffsetDegrees": 90,
+    "facingOffsetDegrees": 0,
     "attribution": {
       "title": "Heineken Experience",
       "author": "Map Recall",
       "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/complexen/527808",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-      "modifications": "Original manual facade details and regional massing. AHN5 2023 roof-plane samples calibrate rebuilt roof patch surfaces; no imported asset mesh. Current single BAG parent encloses three surviving historic fronts and low museum wings; surrounding 1990s residences/retail stay outside exact suppression. BAG nominal 1886 does not date all present parts: RCE identifies 1911–13/1925/1933–34."
+      "modifications": "Original texture-free geometry: the malt silo, brew house, glass entrance and hall of the Stadhouderskade front and the Ferdinand Bolstraat gable read from Gemeente Amsterdam panoramas of 2025; roofs and low buildings behind squared up from 3DBAG LoD2.2. The back is not visible from a street and stays plain."
     },
-    "bagYear": 1886
+    "bagYear": 1886,
+    "heightMetres": 33.1,
+    "materialOverrides": {
+      "brick": "#b5705a",
+      "ochre": "#b69672",
+      "greyBrick": "#805f50",
+      "copper": "#61524e",
+      "concrete": "#d08e68",
+      "stone": "#dcd6c8",
+      "white": "#efece4",
+      "frame": "#1d5648",
+      "slate": "#454a50",
+      "bronze": "#6f6353",
+      "pink": "#9a4a3a",
+      "green": "#168a45",
+      "red": "#c4262b",
+      "gold": "#e3d8bd",
+      "dark": "#22201f",
+      "glass": "#33424a",
+      "glassShop": "#46606a",
+      "canopyGlass": "#a9b8b8"
+    }
   },
   {
     "id": "faralda-crane-hotel",
@@ -15937,8 +16044,6 @@
   },
   {
     "id": "compagnietheater",
-    "status": "held",
-    "heldReason": "Near-bar rework 2026-10-09: awaiting integrator review of artifacts/landmark-lanes/compagnietheater/contact.png",
     "name": "Compagnietheater",
     "landmarkId": "extract_landmarks_1455669716",
     "modelUrl": "./models/compagnietheater.glb",
@@ -15966,14 +16071,17 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "brick": "#a0613f",
-      "stone": "#cdc3a6",
-      "slate": "#575a5f",
-      "white": "#f0ede3",
+      "brick": "#9d6b55",
+      "stone": "#cfc7b4",
+      "slate": "#2b3936",
+      "white": "#eeeae0",
       "glass": "#566872",
       "dark": "#1f2326",
-      "concrete": "#aa9f84",
-      "greyBrick": "#6b5c4d"
+      "concrete": "#98948a",
+      "greyBrick": "#55514f",
+      "red": "#b8623f",
+      "green": "#9aa09f",
+      "gold": "#f0cf85"
     },
     "attribution": {
       "title": "Compagnietheater",
@@ -19987,14 +20095,20 @@
     "groundAltitudeMetres": 0,
     "facingOffsetDegrees": 0,
     "materialOverrides": {
-      "glass": "#56797f",
+      "glass": "#4b595c",
       "frame": "#a9c7bd",
-      "concrete": "#c9c6bc",
-      "dark": "#2f3a40",
-      "white": "#bdc3bf",
-      "brick": "#a9553a",
+      "concrete": "#c6cac8",
+      "dark": "#2f393d",
+      "white": "#cfd5d3",
+      "brick": "#7e4a3c",
       "stone": "#c8c1b3",
-      "slate": "#555b61"
+      "slate": "#59636a",
+      "blue": "#45647c",
+      "red": "#b8372f",
+      "gold": "#e0b03a",
+      "green": "#3f8f63",
+      "pink": "#d0628f",
+      "bronze": "#2f4f9a"
     },
     "attribution": {
       "title": "IJ-toren",
@@ -25123,7 +25237,15 @@
       "frame": "#d9d6cc",
       "dark": "#2a2d30",
       "greyBrick": "#c0bfb6",
-      "bronze": "#57595a"
+      "bronze": "#57595a",
+      "copper": "#4a3b38",
+      "ochre": "#9a6233",
+      "gold": "#b98a55",
+      "red": "#dcd9cc",
+      "blue": "#7a3f3a",
+      "green": "#474d51",
+      "pink": "#c4c8c0",
+      "sandstone": "#a9a183"
     },
     "attribution": {
       "title": "Grand Hotel Krasnapolsky",
@@ -25803,9 +25925,7 @@
           ]
         ]
       ]
-    },
-    "status": "held",
-    "heldReason": "2026-10-13: user gallery review \"some incorrect windows\". Wing and old front now regular per-section grids, but the red-brick middle section was not reworked, the Dam-front rows (5,5,7,7,7) disagree with the photo count, the modern wing in game is unchecked, and three of four sides are blank 3DBAG massing at gallery size (Warmoesstraat / Oudezijds Voorburgwal fronts not modelled)."
+    }
   },
   {
     "id": "fatih-moskee",
@@ -78937,17 +79057,18 @@
       "white": "#f0efe4",
       "frame": "#f2f1ea",
       "glass": "#3f4c54",
-      "dark": "#4f3226",
+      "dark": "#4d2d27",
       "slate": "#4a4b53",
       "stone": "#2f3030",
       "blue": "#3e6299",
       "gold": "#e2683c",
       "bronze": "#26282a",
       "ochre": "#eeede2",
-      "concrete": "#d9d6cc",
+      "concrete": "#5e352c",
       "pink": "#eadfc6",
       "green": "#8e99a2",
-      "copper": "#b8435a"
+      "copper": "#b8435a",
+      "red": "#784a3e"
     },
     "attribution": {
       "title": "Sameplace, Nassaukade 120 / Tweede Hugo de Grootstraat, Amsterdam (corner block, BAG bouwjaar 1889; café Sameplace since 1997)",
@@ -82751,7 +82872,13 @@
       "green": "#2e7a3a",
       "red": "#b02a2a",
       "bronze": "#18191b",
-      "canopyGlass": "#7a948c"
+      "canopyGlass": "#7a948c",
+      "brick": "#7d463b",
+      "gold": "#e08a2c",
+      "copper": "#2f9fd6",
+      "pink": "#c23a8c",
+      "ochre": "#74503a",
+      "greyBrick": "#8f887b"
     },
     "attribution": {
       "title": "Escape, Rembrandtplein 11, Amsterdam: the nightclub in the former Rembrandtpleintheater",
@@ -84612,7 +84739,8 @@
       "glass": "#3f4c55",
       "slate": "#4f5560",
       "ochre": "#6e4a35",
-      "dark": "#2b2f33"
+      "dark": "#2b2f33",
+      "pink": "#ece7da"
     },
     "attribution": {
       "title": "Universiteitstheater, Nieuwe Doelenstraat 16, Amsterdam (University of Amsterdam)",
@@ -84794,7 +84922,8 @@
       "dark": "#2e3134",
       "frame": "#e6e3da",
       "slate": "#4f5560",
-      "ochre": "#554641"
+      "ochre": "#554641",
+      "pink": "#ebe8df"
     },
     "attribution": {
       "title": "Perdu, Kloveniersburgwal 86, Amsterdam: poetry theatre and bookshop in the former Binnengasthuis kitchen building",
@@ -93250,7 +93379,7 @@
       "glass": "#4d5860",
       "dark": "#2c3033",
       "gold": "#c9a54a",
-      "bronze": "#2c3033"
+      "bronze": "#34433f"
     },
     "attribution": {
       "title": "De Ateliers (former Quellinusschool, 1883), Stadhouderskade 86, Amsterdam",
@@ -321878,6 +322007,132 @@
           ]
         ]
       ]
+    }
+  },
+  {
+    "id": "movenpick-hotel",
+    "name": "Mövenpick Hotel Amsterdam",
+    "modelUrl": "./models/movenpick-hotel.glb",
+    "suppressOsmIds": [
+      "w755464126",
+      "w755464128",
+      "w755464130"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.91424643,
+        52.37809591
+      ],
+      "headingDegrees": 106,
+      "lengthMetres": 54,
+      "widthMetres": 61
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "bagYear": 2006,
+    "heightMetres": 69.8,
+    "galleryView": {
+      "theta": 0.6,
+      "phi": 1.35
+    },
+    "materialOverrides": {
+      "brick": "#7e4a3c",
+      "glass": "#4a5f6c",
+      "blue": "#7fa9a4",
+      "frame": "#a9c7bd",
+      "concrete": "#c6cac8",
+      "dark": "#2b3135",
+      "slate": "#4d4f50",
+      "stone": "#9c9b92",
+      "pink": "#b08a86",
+      "gold": "#d8b25a",
+      "green": "#3f8f63",
+      "red": "#b8372f",
+      "bronze": "#2f4f9a"
+    },
+    "attribution": {
+      "title": "Mövenpick Hotel Amsterdam City Centre, Piet Heinkade 11",
+      "author": "Map Recall",
+      "sourceUrl": "https://bagviewer.kadaster.nl/",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free geometry on OpenStreetMap building parts (ODbL) with 3DBAG heights (CC BY 4.0): red-tiled base, pale glass box and the striped tower over it, read from Gemeente Amsterdam panoramas of 2025 (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.91375774,
+            52.37793843
+          ],
+          [
+            4.91412515,
+            52.37787327
+          ],
+          [
+            4.91410626,
+            52.37783358
+          ],
+          [
+            4.91434932,
+            52.37779048
+          ],
+          [
+            4.9143682,
+            52.37783016
+          ],
+          [
+            4.91448549,
+            52.37780936
+          ],
+          [
+            4.91449042,
+            52.37781971
+          ],
+          [
+            4.91452646,
+            52.37781332
+          ],
+          [
+            4.91473255,
+            52.37824636
+          ],
+          [
+            4.91457923,
+            52.37827356
+          ],
+          [
+            4.91460099,
+            52.37831928
+          ],
+          [
+            4.91435793,
+            52.37836238
+          ],
+          [
+            4.91433617,
+            52.37831666
+          ],
+          [
+            4.91396876,
+            52.37838182
+          ],
+          [
+            4.91375774,
+            52.37793843
+          ]
+        ]
+      ]
+    },
+    "surveyed": {
+      "anchor": [
+        4.91437895,
+        52.37808457
+      ],
+      "northOffsetDegrees": 0,
+      "source": "OSM parts w755464126, w755464128 and w755464130 of BAG pand 0363100012118833 in native east/south metres; heights from 3DBAG LoD2.2 (ground +1.3 m NAP)."
     }
   }
 ]

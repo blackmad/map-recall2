@@ -783,6 +783,34 @@ vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 ${LINING_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`;
 
+/**
+ * Coplanar parts of a model stop flickering (David's note 4f960194, "texture tearing" on the Rijksmuseum's front: a
+ * pilaster's stone and the brick behind it in one plane). 253 landmark models had such pairs, 15,500 m2, in
+ * geometry-audit-baseline.json that day; the audit keeps new ones out. A slot mesh's vertex moves toward the eye by a share of its distance that grows with its
+ * slot's rank, so where a trim and a wall share a plane the trim always wins. Along the view ray the picture does not
+ * move, only the depth: with the eye at the origin (three's own camera, and the shared frame's eye-centred
+ * `clipFromWorld`, which carries the view's rotation in the projection) that is `projectionMatrix[3][2]` times the share.
+ * Never more than COPLANAR_MAX_M, less than the 2.5 cm the audit asks between two faces, so no real step inverts.
+ * Shares of the same rank part by their tint. Any other projection (orthographic, or an eye elsewhere) is left alone.
+ */
+export const COPLANAR_RANK: Readonly<Record<SlotLayer['cell'], number>> = {
+  brick: 0, brick20: 0, stucco: 0, whiteStucco: 0, tile: 0.2, slate: 0.2, flat: 0.2, stone: 1, glass: 1.5, glassTint: 1.5, door: 2, white: 2.5, frame: 2.5,
+};
+export const COPLANAR_SHARE = 2e-4, COPLANAR_MAX_M = 0.018;
+/** The share of its distance a vertex moves toward the eye (the GLSL's rule, for the test). `mix` is the tint's 0..1. */
+export function coplanarShare(cell: SlotLayer['cell'], distanceM: number, mix = 0): number {
+  const top = Math.max(...Object.values(COPLANAR_RANK)) + 0.4, rank = COPLANAR_RANK[cell] + 0.4 * mix;
+  return rank * Math.min(COPLANAR_SHARE, COPLANAR_MAX_M / top / Math.max(distanceM, 1e-3));
+}
+const VERTEX_COPLANAR = /* glsl */ `
+#ifdef CITY_SLOT
+if (layer < 128.0 && projectionMatrix[3][2] < 0.0 && dot(abs(projectionMatrix[3].xyw), vec3(1.0)) < 1e-3) {
+  const float cityRank[CITY_SLOT_COUNT] = float[CITY_SLOT_COUNT](${SLOT_LAYERS.map(l => glslFloat(COPLANAR_RANK[l.cell])).join(', ')});
+  float cityNudge = cityRank[int(vLayer - slotBase + 0.5)] + 0.4 * fract(dot(tint.rgb, vec3(3.7, 5.3, 7.9)));
+  gl_Position.z += projectionMatrix[3][2] * cityNudge * min(${COPLANAR_SHARE.toFixed(6)}, ${(COPLANAR_MAX_M / 2.9).toFixed(6)} / max(vFacDist, 0.001));
+}
+#endif`;
+
 const fragmentDecls = (windowSdf: string) => /* glsl */ `
 precision highp sampler2DArray;
 uniform sampler2DArray cells;
@@ -1119,7 +1147,7 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', `#include <common>${vDecls}`)
         .replace('#include <begin_vertex>', `#include <begin_vertex>${vBody}`)
-        .replace('#include <project_vertex>', `#include <project_vertex>${VERTEX_HIDE}`);
+        .replace('#include <project_vertex>', `#include <project_vertex>${VERTEX_HIDE}${VERTEX_COPLANAR}`);
       shader.fragmentShader = shader.fragmentShader
         .replace('#include <common>', `#include <common>${fDecls}
 float cityLuma;`)

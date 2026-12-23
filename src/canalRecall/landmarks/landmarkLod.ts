@@ -149,8 +149,8 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
-  // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap
-  'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
+  // Beurs van Berlage and the Stadsschouwburg with cut-in windows (2026-12-22): ~30 KB each at the default cap.
+  'de-beurs-van-berlage': 900, 'stadsschouwburg': 800,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 600,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
   // Zeeburgerdijk and Flevoparkweg (2026-12-22): long rows and blocks of one height, 23-32 KB each at 1,500 triangles
@@ -238,6 +238,11 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   // Prins Hendrikkade 142-152 (lane mon-binnenkant-20261211): eleven quay houses on one front. At 400 the 3 m bake stayed
   // under the cap and the guard re-baked at 0.75 m (3,143 triangles, 61 KB); at 300 the bake fills it: 373 triangles, 12.8 KB
   'prins-hendrikkade-142-152': 300,
+  // Hotel Krasnapolsky with its Dam and Warmoesstraat fronts cut in (2026-12-22): 33 KB uncapped put the set's average over 14.1 KB
+  'krasnapolsky': 850,
+  'de-hallen': 700, 'het-veem': 700, 'compagnietheater': 500, 'escape-rembrandtplein': 300, 'kleine-komedie': 360, 'huis-marseille': 300, 'heineken-experience-amsterdam': 650, 'foam': 320,
+  // models that got their lod2 back when sign letters stopped counting as a recipe look (2026-12-22)
+  'da-costakade-146': 450, 'nieuwezijds-voorburgwal-159-177': 450, 'sarphati-plaza': 450, 'andreas-ensemble': 450,
   // Brede School De Kinkerbuurt (lane models-kinker-wg-20261211): flat-roofed 1982 school, the fleet's 14 KB average
   'brede-school-kinkerbuurt': 350,
   // LAB111 rebuilt on its 3DBAG shell (same lane): 8k triangles, cap with the fleet
@@ -322,6 +327,12 @@ export const LOD2_MIN_ALPHA = 0.5;
 export const LOD2_GUARD_SKIP_IDS: ReadonlySet<string> = new Set(['molenwerf-2-10', 'staal-pythagoras-zuid', 'herengracht-155-165', 'singel-184-208',
   // low-poly upgrade 2026-12-17: podium-plus-slab blocks with no slender stage; the guard's uncapped re-bake doubled them
   'oba-bijlmerplein', 'oba-reigersbos', 'spinoza20first', 'oba-buitenveldert',
+  // the Heineken brewery (2026-12-22): 40 KB uncapped; what the guard misses are the thin letters and posts, the five roofs stay
+  'heineken-experience-amsterdam',
+  // Huis Marseille (2026-12-22): 19 KB uncapped; what the guard misses are the stoop rails, the banner and the steps of two neck gables
+  'huis-marseille',
+  // the theatre with the Rabozaal's front stage (2026-12-22): broad blocks, 4,836 triangles and 88 KB uncapped, ~20 KB capped
+  'stadsschouwburg',
   // weak landmarks round 4 (2026-12-22): cable masts over a folded roof, stoops and neck gables, the villa's chimneys and the Scheepvaarthuis turrets read as lost surface
   'hortus-greenhouses', 'kloveniersburgwal-29-39', 'moco-museum', 'scheepvaarthuis',
   // round 5 (2026-12-22): balcony stacks and roof storeys of a closed block, no slender stage

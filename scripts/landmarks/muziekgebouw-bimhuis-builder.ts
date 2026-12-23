@@ -147,7 +147,7 @@ function northPodium(c: Ctx) {
   const box = K.sec(N, N_HALL, N_BOX1, 12.2, TOP, 'green', 0.15);
   for (const y of [13.8, 17.0, 20.2]) for (const [s, w] of [[28.5, 4.2], [35.2, 5.2]] as const) K.opening(box, s, y, w, 1.1, {frame: 'frame', back: 'glass', depth: 0.14, edge: 0.05, cols: Math.round(w / 1.1)});
   // dark recess between the podium top and the box
-  slab(b, f, (N_HALL + N_BOX1) / 2, 10.52, N_BOX1 - N_HALL, 1.53, 0.05, 'dark', -0.1);
+  slab(b, f, (N_HALL + N_BOX1) / 2 + 0.55, 10.52, N_BOX1 - N_HALL - 1.1, 1.53, 0.05, 'dark', -0.1);
   slab(b, f, (N_HALL + N_BOX1) / 2, 12.05, N_BOX1 - N_HALL, 0.15, 0.3, 'green', -0.1);
 }
 

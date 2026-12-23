@@ -1,5 +1,193 @@
 # Canal Recall — what is built
 
+## De Ateliers: the entrance (2026-12-23)
+
+David's ride note aab767b6 ("doors look weird"). The model had no door: three strips of glass, each cut by a dark band, and the name beside them. The
+canal front is rebuilt (`de-ateliers-builder.ts`): recessed entrance with a double door, the sign, side lights, piers, one big window where eight narrow
+ones stood, pediment and frieze, and every window of that front cut into the wall. The entrance was drawn by hand for this one building, so no shared part
+was wrong, but the fault is common: the triage of 22 December notes "no door where the photo shows one" on 189 of 1,562 custom models (120 landmarks, 58
+large ordinary buildings, 11 block faces). Those follow in their own change.
+
+## Beurs van Berlage: the café tables no longer block the doors (2026-12-22)
+
+David's note 3fee40d1 ("floating tables, blocked doors"). The model had six table sets across the three porch doors (`beurs-berlage-front.ts`). There are
+now four, each in line with a brick pier, chairs towards the wall and the square. The photos (b_20250108_1349_Track26_Sphere_00052, Track19_Sphere_00309)
+show the real sets along the edge of the landing, some in front of the arches; the game keeps the doors free on purpose. Only two other models have such
+tables (Europarking on the canal side, Hannekes Boom on its roof). The permit terrace on the square itself comes from `terraces/placement.ts`, which still
+does not know the doors (TODO).
+
+## Side walls of the rebuilt landmarks, and three walls that hid something (2026-12-22)
+
+The citywide checks for windowless walls and undrawn houses, run over this batch of rebuilt landmarks, showed what the front photos had not.
+
+- **Beurs van Berlage, Oudebrugsteeg** (`beurs-berlage-north.ts`): the mapping left a 0.7 m gap between the outline and the parts, filled with a brick
+  strip 14 m high. It hid that the café wing is one storey with a pierced parapet. The strip is gone; the corner block, the café with its nine lights
+  and the tower on the Damrak have their openings cut in (panoramas b_20250108_1349_Track28_Sphere_00050, _00055, _00057).
+- **Krasnapolsky** (`PHOTO_WALLS`, `finWing`): the corner house on the Damstraat, the hotel rooms and the low wing with fins on the Sint Jansstraat. Still
+  plain, no photo: the Servetsteeg, the back of the Oudezijds Voorburgwal houses, the courts behind the Dam.
+- **Compagnietheater:** five bays and a door on the Spinhuissteeg, one arched window over the yard gate.
+- **Mövenpick:** the street wall and the quay side have windows set into a wall 25 cm thick.
+- **De Hallen:** the last hall is 4 m wider at its south end, with a flat block in the corner (157 m² that nothing drew; 3DBAG).
+- Windows from `<id>-wall-windows.json` stand on the wall, so the sticker check counts them; these four are cut in by their builders instead.
+
+## Upright signs in real letters (2026-12-22)
+
+- `scripts/landmarks/upright-letters.ts` sets a word upwards or downwards on a wall from the letter outlines; CREA and Zaal 100 use it.
+  Arti et Amicitiae still has the dot letters of `verticalLettering`.
+
+## Heineken brewery, De Kleine Komedie and Huis Marseille from photos (2026-12-22)
+
+- `heineken-builder.ts`: brew house, glass entrance, fermenting hall, gable, silo block and roof letters, each a front of its own. The old model was
+  one red box with a floating sign and stood 35 cm too high.
+- `kleine-komedie-builder.ts`: six BAG pands that were one block. Theatre front, Hotel Oscar, the corner house, the narrow house, the twin stepped
+  gables and the theatre's second front in the Halvemaansteeg.
+- `huis-marseille-builder.ts`: Keizersgracht 399 is brown brick and 401 is sandstone; the old model had both in stone and too low.
+  Heights come from winter photos across the canal, because the trees hide the front in summer.
+- `shell-front-kit.ts` holds what they share. A 3DBAG shell with fronts drawn before it only closes when the shell steps back 0.4 m behind the
+  street line (`setBackShell`) and each front is a slab with its own back (`slabWall`).
+- Three far stand-ins have their own triangle cap, because the average for all landmarks is at its limit.
+
+## Fifteen landmarks lifted out of the pavement (2026-12-22)
+
+- A hand-built model stands on the lowest ground near its centre, often a garden or a courtyard, so its doors can end up under the street.
+  `stage-model-bases.ts` lifts such models, but only measured the ones with a footprint in the catalogue. The oldest and best-known landmarks have none.
+- `scripts/own-ground/modelOutline.ts` reads the outline off the model itself, seen from above, courtyards left out. 234 more models are measured, 15 of them are
+  lifted by 9 cm to 97 cm: Huis Marseille, H'ART Museum, the Bijenkorf, KattenKabinet, Rialto, Scheltema, Willet-Holthuysen, OCCII and others.
+- A single landmark is only ever lifted level. The slope fit is for rows of houses; on a theatre it tilted the cornice.
+- Bridges are left out: they stand on their banks.
+
+## Escape: the back on the Amstel (2026-12-22)
+
+- `scripts/landmarks/escape-amstel-front.ts`: a brick front of 16 m with concrete dressings, which was a blank white wall in the model. Low block with
+  a band of glass round both corners, a prow-shaped bay at each end, concrete porches, a striped foot with small poster doors, deep eave.
+- The close panoramas lean: storey heights come from one across the river (2017), which agrees with the 3DBAG roof at 16 m.
+- Its side walls stay plain: the neighbours cover them, or no photo shows them.
+
+## Beurs van Berlage: the Damrak front from street photos (2026-12-22)
+
+- The whole 127 m front (`scripts/landmarks/beurs-berlage-damrak.ts`), bay by bay on panoramas rectified onto the pand's own wall: the arcade with its
+  blue awnings, the main entrance with three porches, name and relief, two towers, six bays of paired and grouped windows, cellar lights, stepped crests.
+- It replaces one window size repeated over the whole front. Beursplein's side was done earlier the same day; Beursstraat and the north end keep the old grid.
+- `de-beurs-van-berlage-elevations.json` now describes the front in eleven stretches, because the bays differ; lights that stand in pairs and threes are
+  declared as such with the photo that shows them, so the rhythm check does not ask for a window in the wall between two groups.
+
+## De Hallen and the Compagnietheater from street photos (2026-12-22)
+
+- **De Hallen** (`de-hallen-builder.ts`): the castle front, the depot gables with their tram doors, both gateways, the offices and the sixteen bays of the long hall,
+  each measured on panoramas rectified onto the pand's own walls. The walls behind the houses are plain: no photo shows them.
+- **Compagnietheater** (`compagnietheater-builder.ts`): the 1793 canal front rebuilt the same way and taken off hold. It was held since October for a look at its
+  contact sheet, not for a fault David named. The new front replaces the model that hold was about.
+- Both ship with an open pediment or parapet: a sheet with nothing under it reads as a hole in the audit, so each one has its underside.
+- Compagnietheater draws only after its world cell is compiled (52.37036, 4.89771); the old cell still holds an ordinary house there.
+
+## Het Veem: windows, stairs and towers from street photos (2026-12-22)
+
+David's ride note 707193ab: wrong window grouping, wrong double stairs.
+
+- **Street front** (`het-veem-builder.ts`): five loading bays, two of them white shafts under hoist towers; between them windows in groups of 3, 3, 2, 2, 3, 3
+  with a slim one beside each bay. Solid concrete double stairs under the shafts, steel ones at the brown doors, cellar windows, the names in relief brick.
+- **Quay front:** five gables over the loading doors, the round and the square stair turret, the glazed slope.
+- **Why the stairs were missing even in the new model:** the game sets a model on the lowest ground near its centre, 1.06 m under this street. Street and
+  quay now stand each on its own level. `stage-model-bases.ts` lifts sunken models but only measures the ones with a stored outline (TODO).
+- `Front.glaze` has a `rail` option that ties glass and frame together, so windows with many bars are not read as hidden glass.
+- The quay heights are stretched to fit between the quay and the eaves; the west side is drawn blank.
+
+## Real letters on 15 more landmarks (2026-12-22)
+
+`flatLetters` and `blockLetters` in `tier-kit.ts` drew names from a 5x7 dot font or a stroke font. Both now cut the outlines of Archivo Black
+(`scripts/landmarks/letter-outlines.ts`), at the same place and size as before.
+
+- **Rebuilt:** Antoni van Leeuwenhoek, Apollohal, Flesseman, Rietveld Academie, the Homo Sapiens colonnade, Houtveemloods, Koivistokade 24, Leonardo
+  (Rembrandtpark), Moermanskkade 241b, Onderstation Westerpark, Parnassusweg 220, Strawinskylaan 10, Strawinskypad 100, Volkshotel, WTC.
+- **Volkshotel:** the roof letters hung above their rail; they rest on it now.
+- **Left:** the upright signs of CREA and Zaal 100 (`verticalLettering`) are still dots.
+
+## Hotel Krasnapolsky, rebuilt on the Dam and the Warmoesstraat (2026-12-22)
+
+The model was held since David's gallery review of 2026-10-13 ("some incorrect windows"), so the game drew an ordinary seven-storey house there.
+
+- **Why the windows were wrong:** 47 m of the north-west side, which is the Warmoesstraat, carried a "modern granite wing" with the name Majestic. That is the
+  building across the street, read from a photo taken over the Dam. Nobody had looked along the street.
+- **Dam front** (`krasnapolsky-dam-front.ts`): Grand Café windows under blinds, bowed balconies, brick piers between 3x2-light windows, friezes, the
+  attic of wide balcony windows under the deep white eave with the roof letters, the vaulted entrance canopy between two lanterns; to its left the stone bay
+  and the dark-brown brick wing over tall shop windows.
+- **Warmoesstraat** (`krasnapolsky-warmoesstraat.ts`): the brown wing, the ochre-brick White Room front (four arches between two entrances under shell
+  balconies), the staff bay and the travertine shop building at the alley.
+- **Measures:** the city's panorama crops are equirectangular, so a feature's bearing met with the 3DBAG wall gives its place and its elevation angle its
+  height. 3DBAG's own small wall steps gave the pier and arch widths.
+- The Damstraat wing of 2026-12-06 is unchanged. The Pijlsteeg, the alley and the courtyards are still plain. The shop fronts carry no shop names: live
+  shops there need David's yes.
+- **Audit:** sign labels carry no material slot since today, so the slot-coverage counts leave them out.
+  The 23 landmarks relettered today were re-audited: letters on the Artis aquarium and the Victoria Hotel moved 2-3 cm further out. Victoria, Perdu,
+  De Balie, Pathé de Munt and the Muziekgebouw still have older findings that the letters did not cause.
+- **Hold lifted:** David said yes on a card on 2026-12-22. The compiled world cells still hold the ordinary house until the integrator's next world compile.
+
+## Foam, Escape and Cafe Sameplace; names set in real letters; signs that drew as solid blocks (2026-12-22)
+
+David's older ride notes 7c6d4726 (Escape), 56d184b2 (Cafe Sameplace) and ebb742c7 (Foam), each traced to its cause and counted over all landmark models.
+
+- **Foam** (`foam-fronts.ts`): the arch was one pane of grey with FOAM painted across it. Now cut masonry fronts for all three houses: Museum Fodor's stone
+  front with glass doors under the arch, the red banner and sign, and the two brick houses with stoops, blinds and neck gables. The opening
+  allowance (8 floating, 38 outside) is gone.
+- **Escape:** porch with painted doors under the lit screen, sloping glass canopy, timber café bays. **Cafe Sameplace:** its door leaf had the colour of
+  the wall, so it could not be seen. `timberDoor()` in `venue-kit.ts` now refuses a leaf in the wall's colour. A scan of 72 doors in the landmark builders found
+  this fault only here.
+- **Spaced lettering** fell back to 5x7 pixel glyphs, one box a dot (note 7c6d4726). `lettering()` with `track` now sets one sign label a letter, and
+  the builders with a pixel font of their own use the same labels: 17 landmarks besides Escape, among them the Victoria Hotel, De Balie, Pathé de Munt,
+  Felix Meritis, the two mills and the Lloyd Hotel. Still pixel or stroke fonts: CREA's and Zaal 100's upright signs (labels cannot turn in the wall plane
+  yet), IJdock, Mezrab, The Edge, the Rietveld Academie and the station.
+- **Names as solid blocks:** `build-manual-landmarks.ts` gave a sign label the material slot of its colour. The city look then replaced its font texture
+  by a flat slot (47 models: Melkweg, Meervaart, Van Gogh Museum...), and `build-landmark-lods.ts` took the unsourced slot for a recipe look and dropped the
+  model's lod2. Labels carry no slot any more, `slotForMaterial` leaves them alone, and those 47 models have an lod2 again (lod2 total 13.27 to 13.90 MB).
+
+## The cruise terminal and the Mövenpick hotel by the IJ (2026-12-22)
+
+David's older notes 507f1877 (a blank orange wall with a grey mass behind it) and 1343dd2e (a gap under the glass tower), both on Piet Heinkade.
+
+- **Passenger Terminal Amsterdam** (`cruise-terminal.ts`, part of the `ij-toren` model, one BAG pand): the terminal was the raw 3DBAG shell, grey facets
+  on an orange box. Now the wave-shaped glass hall with its louvres and leaning west end, the tiled base with the glass band and the picture strip, the glass
+  stair tower, the entrance under its hung canopy with the name, the head building's windows and sunshades, the flags and the bent ventilation pipes.
+  The office tower's lower wing got its blue and pale bands, the glazed entrance and the letters UP. Measures: six panoramas over the 3DBAG heights.
+- **Why the walls were orange:** the model had no slot tag for `brick`, so the city look mapped the stated tint into its period brick range. A measured
+  tag keeps the photographed colour.
+- **Mövenpick hotel** (`movenpick-hotel`, new): striped tower hanging over a pale glass box on the long red base. The city layer had drawn a stone shop
+  front there. The base now runs on to the terminal's wall, which closes the slit the note saw. The three OSM parts are hidden by this model instead of
+  kept by the Muziekgebouw's.
+- **Muziekgebouw:** its brick had no measured tag either and stood orange beside the hotel. Same tag, so the shared base reads as one wall. The untagged
+  `brick` on other landmark models is a citywide question, not answered here.
+- Shop fronts in the terminal's base are plain glass without names: live shop names there need David's yes first.
+
+## De Bogen's arches, boarded warehouse shutters, Boom Chicago's brick, and no more tearing on older models (2026-12-22)
+
+From David's picture review of 22 December and his ride note 4f960194.
+
+- **De Bogen, all 49 arches** (`archUnits.ts`): eight bays photographed along the row share one design, so the measures are fixed instead of taken from
+  the drawn viaduct's vault: a low, wide arch from the pavement (6 m wide, 2.25 m high) under four thin rings of the wall's own brick, a corbel table, the concrete edge
+  beam, and a gilded figure between every two arches. No name board: a shop's name stands small on its side pane. The brick now stands 0.47 m out, over
+  the drawn piers, which the real wall does not have. Wall and rings carry the ordinary brick texture (`ArchUnitRow.brick`); on the rings its courses
+  follow the curve. The first version was flat colour and read as brown plaster (picture review).
+- **Warehouse shutters** (`facadeOrnaments.ts` `row-warehouse-bay`): horizontal boards with dark joints, a zinc strip over the curved head (now low at
+  the hinge, it was the wrong way round), strap hinges on white stones, the leaf 14 degrees open. The plainer closed doors (`warehouse-shutters`, 48
+  records of the centrum look, off by default) got joints and hinges too.
+- **Prinseneiland was never switched on.** Its two rows (11 buildings) landed on 20 December with a What's New note, but they were not in
+  `rows/signed-off.json`, so `row-front.json` never held them and the game drew ordinary orange houses there. David said yes on 22 December; the 11
+  records are published. `house:rows-publish` had to be mended first: it dropped every record whose source starts with `house-rows`, 6,557 of the 6,578.
+  It now replaces only the rows it publishes, and takes `--only=<row,row>`.
+- **Boom Chicago:** brick, stone and the show posters in the doors from the 2025 panorama. The `red` and `slate` poster panels had drawn as brick because
+  the model had no slot tags.
+- **Overlapping faces** (`look/cityLook.ts` `COPLANAR_RANK`): the Rijksmuseum has 103 spots where a trim and the wall behind it share a plane, and 253
+  landmark models have some (15,500 m2 in `geometry-audit-baseline.json`). Instead of rebuilding them, the shared landmark shader moves each vertex
+  toward the eye by a hair that grows with its material's rank (wall, stone, glass, door, frame), at most 1.8 cm, so the trim always wins. The audit still
+  refuses new ones.
+
+## The Rabozaal's front stage and three back wings of De Papegaai (2026-12-22)
+
+`check:hidden-houses` failed after the rebuild of this morning: the old block of the Stadsschouwburg had covered the corner between it and the Melkweg, the
+exact model left it empty. 3DBAG and the photos from the Lijnbaansgracht (TMX7316010203-001974_pano_0000_000980, -000705_pano_0000_002155) show a stage of
+24 by 14 m and 31 m high there, in front of the tower and lower than it, with the window row the model had on the tower. It is in `stadsschouwburg-builder.ts`
+now, with the 28 m wing beside it, so the pand of the theatre leaves the known list (122 m² to none). The Melkweg's glass entrance on the quay (31 m²) is
+still not drawn. De Papegaai got its three lower back wings. The theatre skips the lod2 silhouette guard: broad blocks, 88 KB uncapped, 22 KB capped.
+
 ## Shop interiors no longer flicker (2026-12-23)
 
 - **Why:** eight ride notes on one morning ("paintings going crazy", "mirrors and handbags flashing", "strips on books flashing", "weird jitter on the

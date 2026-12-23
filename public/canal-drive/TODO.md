@@ -179,6 +179,7 @@ Free for Antigravity:
     live-retail thread adds large-kit bays on top of "Fix weak large-building models"' branch.
 
 ### P2 buildings (follow the modeling guide; acceptance is likeness to the photo)
+12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts). Published 2026-12-22 after David's yes. The compiled world shows them only after `npm run world:compile` (integrator), with `house:specs -- --publish` for their 11 specs.
 12. **Prinseneiland warehouse type**: landed in #481 (integrated 2026-12-20) — reusable `row-warehouse-bay` house-row component (centred loading-door bays, curved-top paired shutters with iron strap hinges, Juliet railings, `boogvensters`, spout-gable hoist beams + dark coping) with `prinseneiland-63-83` and `prinseneiland-5-25` (11 surveyed pands / 19 fronts).
 14. **Large ordinary buildings, what is left** (HISTORY "Large ordinary buildings", 2026-12-22): Haarlemmerweg 325 screens as separate decks,
     glass balconies on the Louise Wentstraat towers, Windroosplein roof slabs, yellow brick in the Akbarstraat courtyard; recipes for `pand-094874`
@@ -193,14 +194,13 @@ Free for Antigravity:
     walls while its own sheet marked 3, and its "street-level" frames were aerial. Every model PR needs real
     street-level frames (rider's eye height, in the game) beside the photos, and colour and glass likeness is part
     of the bar (there: ground-floor glass too dark, red brick too orange).
-    Ranked by how often they are ridden past and how well known they are (2026-12-22): Hotel Krasnapolsky (held: wrong windows), Heineken brewery,
-    De Hallen (ask the street-markets lane what stands on the Ten Katestraat side first), Van Gogh Museum, EYE, De Kleine Komedie,
-    Compagnietheater (held), Escape on the Rembrandtplein. Stadsschouwburg, Paradiso, De Papegaai, the
-    Beurs' Beursplein side and the Carrousel casino are done (HISTORY). From the picture review of 22 Dec: warehouse shutters look flat (Prinseneiland
-    63-69, every use of that part), Boom Chicago's brick is orange where the street is dark brown, De Bogen's arches are too tall and red.
-    The Beurs' water side, Beursstraat and north half still have the old window grid. David's older notes for this lane: ab794b31 (52.37278, 4.87885: beige building
-    with tall pilasters above Pesca wants a custom model), 507f1877 (52.37746, 4.91454: blank orange wall with a grey mass behind it), 1343dd2e
-    (52.37752, 4.91363: gap under the glass tower).
+    Ranked by how often they are ridden past and how well known they are (2026-12-22):
+    Van Gogh Museum, EYE (both built on branch claude/project-thread-8v15la). De Hallen still lacks the brick piers and iron fence round its yard (outside the pand,
+    2025 photos) and its walls towards the Kinkerstraat and the Ten Katestraat are plain. Stadsschouwburg, Paradiso, De Papegaai, the
+    Beurs' Beursplein side and the Carrousel casino are done (HISTORY).
+    The Beurs' Beursstraat side and its short north end still have the old window grid (the Damrak front is done). The model is at its size limit (499 of 500 KB), so that side needs a second
+    model or a lighter Damrak front; photos of all of it are in recording_2025-07-03_03-29-47_02715 to 02741. The cruise terminal
+    and the Mövenpick hotel on Piet Heinkade are done too; the low restaurant pavilion before them (sloping dark roof in the photos) is still a brick box.
 16. **Low-poly leftovers** on existing models: see "Low-poly landmark upgrade: what is left" (Lane K Kinkerstraat
     kit fix, "still unlike the photo" list).
 
@@ -213,8 +213,9 @@ Free for Antigravity:
 
 ## Hand-built models in the ground: what is left (updated 2026-12-20)
 
-- 78 models still have over 30 % of their walls more than 0.3 m under the drawn ground (down from 94/95 after #530 in Wave 8; 68 models moved, up from 51; `stage-model-bases.ts` lists why each is left).
-- 261 models in the ring have no footprint and were not measured.
+- 105 models of 908 still have over 30 % of their walls more than 0.3 m under the drawn ground (83 moved; more than the 78 of 2026-12-20 because 234 more are measured; `stage-model-bases.ts` lists why each is left).
+- Models without a catalogue footprint are measured on their own outline since 2026-12-22 (234 of them, 15 lifted). The 22 of those still low are the ones where one lift for
+  the whole building leaves another side hanging (mondriaan-tower, rembrandt-tower, the-movies, koivistokade-24, madame-tussauds): they need a floor per street side, as Het Veem has.
 - Seen in street frames: the 18 most-moved of the initial 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71), plus #530's 17 newly moved bases.
 ## Paving still under a bridge's grey top (updated 2026-12-20)
 
@@ -1250,7 +1251,6 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **Landmark tone picks left:**
     - **Orange brick:** the sweep is done by eye (HISTORY 2026-12-22, `look/stockBrickRead.ts`). Left: models whose triage photo is useless, which keep the capped brick; begijnhof is one brick mass and should be white houses beside the brown gate.
     - **Hard-coded builder colours:** brand-bij-ca, effectenbeurs, magna-plaza and waag need their own measured tags.
-    - **Krasnapolsky:** held; model its brick bays, then tag.
     - **Anne Frank House label:** sits about 26 m west and 22 m south of the house. The label comes from `landmarks.json` `extract_landmarks_614625734` `center`, while the model footprint centre is in `signature-landmarks.json`.
     - **audit:glb FAILs predating this work:** Munttoren (see-through, detached), Canals Museum (detached, opening-floating) and Anne Frank House (far-outside).
   - **Souterrains and stoops** (lane merged, see HISTORY): Koninginneweg 5–13 now draws its souterrains, stoop, street doors, white base and cornices, and flat roof. The judge passes every plot. It is held only on two kit gates: roof-under-crown 0.05 m on 162397, where the attic is squared to the chord; and a 0.04 m overhang at the 3.21 m eaves step between 159961 and 163144. A kit lane should loosen or fix those two gates.
@@ -1648,7 +1648,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - The low NW wing with the roof car park is a separate shell and isn't modelled.
   - The plaza ground meets its plinth in a wavy line.
 - **Bos en Lommerplein 281–307** (41 m offices, ride-visibility rank 56) is still unidentified; a brief and inventory were left untracked in the big-zuid-west lane worktree.
-- **krasnapolsky:** the model is still `held` (David's gallery review 2026-10-13: "some incorrect windows"; Dam-front row counts, the red-brick middle and the blank Warmoesstraat/OZ Voorburgwal sides), so the new Damstraat oriel wing is not in the game yet. Fix the held list, then ask David to lift the hold. Also, the 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal are still plain shell.
+- **Upright sign of Arti et Amicitiae:** `verticalLettering` still draws dots; use `uprightLetters` (upright-letters.ts).
+- **krasnapolsky:** switched on (2026-12-22, HISTORY); it shows once the world cells at 52.3727,4.8947 are compiled. Still plain shell: the Sint Jansstraat alley, the Pijlsteeg, the courtyards, 34 m of painted 19th-century Damstraat fronts and the buff-brick corner on the Oudezijds Voorburgwal.
+- **sint-jacob-plantage:** the corner balconies are drawn straight; there are no mansard dormers or roof terraces.
 - **stadhouderskade-105-114:**
   - No lettering (uns, Albert Heijn, Blokker).
   - The office-storey windows are narrower than in the photo, because the 3DBAG joints split them.

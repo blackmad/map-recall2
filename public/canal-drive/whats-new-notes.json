@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "A real front door for De Ateliers",
+      "text": "The art school on the Stadhouderskade had three strips of glass where its entrance should be. Now you ride past the dark green double door between its brick piers, with the name above it and the tall panes on both sides. Its windows sit in the walls too.",
+      "where": [
+        4.89467,
+        52.35767
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-de-ateliers-before.jpg",
+          "alt": "Three strips of glass in a brick wall, with small gold letters over one of them",
+          "caption": "Stadhouderskade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-de-ateliers-after.jpg",
+          "alt": "A dark green double door between brick piers, with the words de ateliers above it",
+          "caption": "Stadhouderskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Shop windows hold still",
       "text": "Pictures, mirrors, labels and books inside shops flickered as you rode past. They now stay put, in every shop in the city.",
       "where": [
@@ -426,6 +447,716 @@
           "src": "whats-new/2026-12-23-new-homepage-after.jpg",
           "alt": "The new homepage: the Reguliersgracht from the handlebars, with the question Which canal is this?",
           "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The doors of the Beurs van Berlage are free",
+      "text": "The café tables on the steps stood right in front of the three big doors on Beursplein. They now stand in line with the brick piers, so you can walk straight in.",
+      "where": [
+        4.89524,
+        52.374348
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-beurs-tables-before.jpg",
+          "alt": "A row of six café tables across three arched doors",
+          "caption": "Beursplein — Before",
+          "guard": {
+            "target": [
+              0.21,
+              0.56,
+              0.6,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-tables-after.jpg",
+          "alt": "Four café tables between the arched doors, the doors free",
+          "caption": "Beursplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Beurs van Berlage's low café wing is back",
+      "text": "On the Oudebrugsteeg a tall brick wall with made-up windows stood in front of the old exchange. It is gone. You now see the low café wing with its wide windows and arched door, and the tower on the corner. Krasnapolsky, the Compagnietheater and the Mövenpick hotel got their real side windows too.",
+      "where": [
+        4.89705,
+        52.375535
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-beurs-oudebrugsteeg-before.jpg",
+          "alt": "Two rows of equal windows in a tall brick wall",
+          "caption": "Oudebrugsteeg — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-oudebrugsteeg-after.jpg",
+          "alt": "Wide windows in stone frames and an arched door in a low brick wing",
+          "caption": "Oudebrugsteeg — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Rabozaal's missing front",
+      "text": "The dark concert hall behind the Stadsschouwburg was missing its front part, the wide block with a row of windows that stands over the corner of the Melkweg. It is there now, with the lower wing beside it.",
+      "where": [
+        4.88105,
+        52.3653
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-rabozaal-before.jpg",
+          "alt": "The dark tower of the Rabozaal at the end of the Lijnbaansgracht with an empty corner beside it",
+          "caption": "Lijnbaansgracht — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.1,
+              0.24,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-rabozaal-after.jpg",
+          "alt": "The same view with a wider dark block in front of the tower, a row of windows and a lower wing",
+          "caption": "Lijnbaansgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Zaal 100 and CREA have real letters on their upright signs",
+      "text": "The banner of Zaal 100 in the De Wittenstraat and the black sign of CREA on the Nieuwe Achtergracht were spelled in dots. They now use the same solid letters as the other landmarks.",
+      "where": [
+        4.87811,
+        52.38311
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-zaal-100-banner-before.jpg",
+          "alt": "A banner with letters made of dots",
+          "caption": "Zaal 100 — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0,
+              0.1,
+              0.36
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-zaal-100-banner-after.jpg",
+          "alt": "The same banner with real letters",
+          "caption": "Zaal 100 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-crea-sign-before.jpg",
+          "alt": "A small sign with letters made of dots",
+          "caption": "CREA — Before",
+          "guard": {
+            "target": [
+              0.475,
+              0.22,
+              0.05,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-crea-sign-after.jpg",
+          "alt": "The same sign with real letters",
+          "caption": "CREA — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Heineken brewery looks like the brewery",
+      "text": "The old brewery on the Stadhouderskade is rebuilt from street photos: the brew house with its yellow brick arches, the tall glass entrance, the dark hall with its white letters, and the green name with its red star on the roof.",
+      "where": [
+        4.8917,
+        52.35785
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-heineken-corner-before.jpg",
+          "alt": "A flat bright red box with a strip of beige",
+          "caption": "From the Ferdinand Bolstraat — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.0,
+              0.62,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-heineken-corner-after.jpg",
+          "alt": "The dark brick hall with white glazing, a tall name and a clock of dots",
+          "caption": "From the Ferdinand Bolstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-heineken-east-before.jpg",
+          "alt": "A red wall with plain windows",
+          "caption": "From the east — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-heineken-east-after.jpg",
+          "alt": "A brew house with yellow arches, a glass entrance and the green roof letters",
+          "caption": "From the east — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Kleine Komedie and its neighbours are separate houses",
+      "text": "The oldest theatre in the city was one long brick block. It now has its own front with five arched doors, posters, a glass porch and red letters, between black Hotel Oscar and the brown corner house. The twin stepped gables in the alley behind are there too.",
+      "where": [
+        4.89603,
+        52.36679
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-kleine-komedie-street-before.jpg",
+          "alt": "One long brick block with six arches",
+          "caption": "Along the Amstel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-kleine-komedie-street-after.jpg",
+          "alt": "A black hotel, then the theatre with its five arches, posters and iron porch",
+          "caption": "Along the Amstel — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-kleine-komedie-before.jpg",
+          "alt": "A brick block with a sign",
+          "caption": "From the corner — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-kleine-komedie-after.jpg",
+          "alt": "Hotel, theatre and corner house, each with its own front",
+          "caption": "From the corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Huis Marseille gets its two real fronts",
+      "text": "The photography museum on the Keizersgracht fills two very different canal houses: a brown brick one with a cream neck gable, and a stone one with tall pilasters, garlands and a high gable. Both now have their real windows, door cases and stoops.",
+      "where": [
+        4.88502,
+        52.36766
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-huis-marseille-before.jpg",
+          "alt": "A plain stone foot with a dark slab for a door",
+          "caption": "On the Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-huis-marseille-after.jpg",
+          "alt": "A brown brick house on a stone foot, with a stoop, iron rails and tall windows",
+          "caption": "On the Keizersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-huis-marseille-street-before.jpg",
+          "alt": "A flat stone front with two dark slabs",
+          "caption": "From the other side — Before",
+          "guard": {
+            "target": [
+              0.24,
+              0,
+              0.24,
+              0.56
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-huis-marseille-street-after.jpg",
+          "alt": "A stone front with a cornice, tall windows, a door above its stoop and a red banner",
+          "caption": "From the other side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Fifteen landmarks stand on the pavement again",
+      "text": "Huis Marseille, the H'ART Museum, the Bijenkorf and twelve others had sunk into their streets, by up to a metre. Each one now stands at the height of the pavement in front of it, so the lowest steps and the foot of the walls are back.",
+      "where": [
+        4.88502,
+        52.36766
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-lifted-huis-marseille-before.jpg",
+          "alt": "A stone front whose stairs start halfway in the pavement",
+          "caption": "Huis Marseille — Before",
+          "guard": {
+            "target": [
+              0.18,
+              0.04,
+              0.26,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-lifted-huis-marseille-after.jpg",
+          "alt": "The same front with its lowest steps on the pavement",
+          "caption": "Huis Marseille — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-lifted-hart-museum-before.jpg",
+          "alt": "A long brick front without a visible foot",
+          "caption": "H'ART Museum — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-lifted-hart-museum-after.jpg",
+          "alt": "The same front with its stone foot above the pavement",
+          "caption": "H'ART Museum — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The back of Escape on the Amstel has a real front",
+      "text": "The club on the Rembrandtplein reaches all the way to the Amstel, and its brick front there is now in the game: a wide band of glass over the stage door, a pointed bay up each side, concrete porches and a deep eave.",
+      "where": [
+        4.8963,
+        52.36701
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-escape-amstel-before.jpg",
+          "alt": "A tall blank pale wall without a window",
+          "caption": "From the water — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-escape-amstel-after.jpg",
+          "alt": "A brick front with a band of glass, grouped windows and concrete porches",
+          "caption": "From the water — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-escape-amstel-street-before.jpg",
+          "alt": "A blank pale wall along the street",
+          "caption": "Along the Amstel — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-escape-amstel-street-after.jpg",
+          "alt": "The brick front with its glass band and porch seen along the street",
+          "caption": "Along the Amstel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Beurs van Berlage has its real Damrak front",
+      "text": "Ride along the Damrak and the whole front of the old exchange is there: the arched windows under blue awnings, the three deep porches of the main entrance with the name above them, two towers, and the windows in the pairs and threes that Berlage drew.",
+      "where": [
+        4.89605,
+        52.3752
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-beurs-damrak-before.jpg",
+          "alt": "A brick front with one window size repeated and a single flat arch",
+          "caption": "Main entrance — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-damrak-after.jpg",
+          "alt": "Three deep porches with stone blocks, tall grouped windows and the name of the building",
+          "caption": "Main entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-damrak-arcade-before.jpg",
+          "alt": "Flat repeated windows along a long brick wall",
+          "caption": "Along the arcade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-beurs-damrak-arcade-after.jpg",
+          "alt": "Arched windows under a blue awning, with paired windows above",
+          "caption": "Along the arcade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Compagnietheater has its real front",
+      "text": "The old Lutheran church on the Kloveniersburgwal, now a theatre, is back as a full model: twelve tall church windows, the white pediment with its three figures and the year 1793 in Roman numerals, and two stone doorways between lanterns.",
+      "where": [
+        4.89777,
+        52.37036
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-compagnietheater-before.jpg",
+          "alt": "A blank dark brick block without a single window",
+          "caption": "Across the canal — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-compagnietheater-after.jpg",
+          "alt": "A brick and stone front with a white pediment, tall arched windows and two doorways",
+          "caption": "Across the canal — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-compagnietheater-door-before.jpg",
+          "alt": "A blank dark brick wall",
+          "caption": "Left door — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-compagnietheater-door-after.jpg",
+          "alt": "A green double door under a stone arch with a lantern on each side",
+          "caption": "Left door — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Hallen looks like the old tram depot",
+      "text": "The halls at the Bellamyplein were plain red walls with grey glass. Now the depot has its little castle, the brown brick gables with tall white tram doors, the stone gateway with the name inside, and the long pale hall with its high windows along the Hannie Dankbaarpassage.",
+      "where": [
+        4.86835,
+        52.3672
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-de-hallen-before.jpg",
+          "alt": "Red saw-tooth walls with grey windows",
+          "caption": "Bellamyplein — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-hallen-after.jpg",
+          "alt": "A brown brick castle front beside gabled tram sheds with white doors",
+          "caption": "Bellamyplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-hallen-gate-before.jpg",
+          "alt": "A bare red brick wall",
+          "caption": "Hannie Dankbaarpassage — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-hallen-gate-after.jpg",
+          "alt": "A stone arch with the name De Hallen over the way in",
+          "caption": "Hannie Dankbaarpassage — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Het Veem has its real windows and stairs",
+      "text": "The big warehouse on the Van Diemenstraat had windows in the wrong groups and doorsteps sunk in the pavement. Now the windows stand in threes and twos between the five loading bays, the stairs climb to the doors from both sides, and the cellar windows are above ground. The quay side has its row of gables too.",
+      "where": [
+        4.8872,
+        52.39037
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-het-veem-before.jpg",
+          "alt": "A bright yellow wall with wide grey windows and brick-filled arches",
+          "caption": "Van Diemenstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-het-veem-after.jpg",
+          "alt": "A yellow brick warehouse with dark small-paned windows and a double stair to a brown door",
+          "caption": "Van Diemenstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-het-veem-stairs-before.jpg",
+          "alt": "The same wall with its doors at pavement level and no stairs",
+          "caption": "Loading doors — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-het-veem-stairs-after.jpg",
+          "alt": "Loading doors on raised platforms with steel and concrete stairs over cellar windows",
+          "caption": "Loading doors — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Names on 15 more landmarks in real letters",
+      "text": "The names on buildings such as the Volkshotel, the WTC, the Apollohal and the colonnade at the Max Euweplein were built from little squares, like an old computer screen. They are proper printed letters now.",
+      "where": [
+        4.88335,
+        52.36288
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-landmark-letters-before.jpg",
+          "alt": "A stone colonnade with a Latin line in blocky pixel letters",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.13,
+              0.155,
+              0.76,
+              0.06
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-landmark-letters-after.jpg",
+          "alt": "The same colonnade with the line in solid printed capitals",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Hotel Krasnapolsky is back on the Dam",
+      "text": "The Dam showed an ordinary brown block where the grand hotel stands. Its pale stone front is there now, with brick piers, bowed balconies, dark blinds and the arched entrance. Ride round the corner for the White Room's striped arches in the Warmoesstraat.",
+      "where": [
+        4.8947,
+        52.37271
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-krasnapolsky-before.jpg",
+          "alt": "A plain brown brick block with shops",
+          "caption": "Dam — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-krasnapolsky-after.jpg",
+          "alt": "A pale stone hotel with balconies, dark blinds and an arched entrance",
+          "caption": "Dam — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-krasnapolsky-warmoesstraat-before.jpg",
+          "alt": "A narrow street along plain brown brick walls",
+          "caption": "Warmoesstraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-krasnapolsky-warmoesstraat-after.jpg",
+          "alt": "Arches with dark blinds and red-striped piers under a round balcony",
+          "caption": "Warmoesstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Foam has its real front door",
+      "text": "The photography museum on the Keizersgracht had a flat grey arch with its name painted on it. It has glass doors under the arch now, stone steps, the red banner, and its two brick neighbours with their high front steps.",
+      "where": [
+        4.89326,
+        52.36405
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-foam-before.jpg",
+          "alt": "A flat grey arch without a door",
+          "caption": "Keizersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-foam-after.jpg",
+          "alt": "Glass doors under a stone arch, a red banner and a house with high steps",
+          "caption": "Keizersgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Escape shows its name properly",
+      "text": "The club on the Rembrandtplein has crisp letters, a lit screen over its painted doors, a sloping glass canopy and the wooden café front beside it.",
+      "where": [
+        4.89637,
+        52.36655
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-escape-before.jpg",
+          "alt": "A pale front with solid blocks for names",
+          "caption": "Rembrandtplein — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.1,
+              0.55,
+              0.43
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-escape-after.jpg",
+          "alt": "ESCAPE in black letters over orange and blue doors and a glass canopy",
+          "caption": "Rembrandtplein — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Cafe Sameplace has a door again",
+      "text": "The corner café on the Nassaukade was a brown panel with no way in. It has its double corner door, dark red woodwork, slatted windows and its name above the door.",
+      "where": [
+        4.87465,
+        52.37406
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cafe-sameplace-before.jpg",
+          "alt": "A flat brown corner without a door",
+          "caption": "Nassaukade — Before",
+          "guard": {
+            "target": [
+              0.455,
+              0.3,
+              0.115,
+              0.31
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cafe-sameplace-after.jpg",
+          "alt": "A dark red wooden front with a double corner door and the name above it",
+          "caption": "Nassaukade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The cruise terminal by the IJ is a whale of glass",
+      "text": "The Passenger Terminal on the Piet Heinkade had blank orange walls. It has its long curved glass hall now, on a base of red-brown tiles, with the glazed entrance, the white air pipes, the flags and the brick wing beside it.",
+      "where": [
+        4.915,
+        52.3778
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cruise-terminal-before.jpg",
+          "alt": "A blank orange wall under a grey lump",
+          "caption": "Piet Heinkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-cruise-terminal-after.jpg",
+          "alt": "A curved glass hall with a white rim on a red-brown base",
+          "caption": "Piet Heinkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The Mövenpick hotel stands beside it",
+      "text": "The striped hotel tower by the Muziekgebouw rests on its glass box and red-brown base, with its name, flags and entrance, and the gap under the tower is closed.",
+      "where": [
+        4.9144,
+        52.3781
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-movenpick-hotel-before.jpg",
+          "alt": "A plain block over a pale office base",
+          "caption": "Piet Heinkade — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-movenpick-hotel-after.jpg",
+          "alt": "A striped tower on a glass box above a red-brown base with the hotel name",
+          "caption": "Piet Heinkade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "The warehouses on Prinseneiland are really there now",
+      "text": "Prinseneiland 5–25 and 63–83 show their tall dark and red fronts with loading doors and hoist beams instead of plain orange houses. The shutters are made of boards, with a thin metal edge over the curved top and iron hinges, and stand a little open.",
+      "where": [
+        4.8867,
+        52.3861
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-prinseneiland-warehouses-before.jpg",
+          "alt": "A plain orange brick block",
+          "caption": "Prinseneiland 63–83 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-prinseneiland-warehouses-after.jpg",
+          "alt": "Dark warehouses with brown-red boarded shutters beside white loading doors",
+          "caption": "Prinseneiland 63–83 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "De Bogen has its low brick arches",
+      "text": "All 49 shop arches under the railway by the Westerdoksdijk and the Haarlemmer Houttuinen are low and wide now, in grey-brown brick with four thin rings of the same brick over each one and a gold figure between them. The shops letter their names small on the glass.",
+      "where": [
+        4.8873,
+        52.3838
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-de-bogen-before.jpg",
+          "alt": "Tall red arches with a big name band",
+          "caption": "De Bogen, Westerdoksdijk — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-de-bogen-after.jpg",
+          "alt": "Low wide arches in grey-brown brick with gold figures between them",
+          "caption": "De Bogen, Westerdoksdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Boom Chicago in its own dark brick",
+      "text": "The theatre on the Rozengracht has dark brown brick and grey stone, and its purple, green and red show posters in the doors.",
+      "where": [
+        4.87914,
+        52.37267
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-boom-chicago-before.jpg",
+          "alt": "Orange-red brick towers beside the theatre's drum",
+          "caption": "Boom Chicago, Rozengracht — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.0,
+              0.17,
+              0.98
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-boom-chicago-after.jpg",
+          "alt": "Dark brown brick towers, show posters in the doors",
+          "caption": "Boom Chicago, Rozengracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "No more tearing on the Rijksmuseum",
+      "text": "Stone trims that lay in the same plane as the brick behind them flickered as you rode by. They stay whole now, on the Rijksmuseum and on 252 other hand-made buildings.",
+      "where": [
+        4.8853,
+        52.3604
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-rijksmuseum-pilaster-before.jpg",
+          "alt": "A stone strip broken up by brick",
+          "caption": "Rijksmuseum, beside the passage — Before",
+          "guard": {
+            "target": [
+              0.585,
+              0.41,
+              0.05,
+              0.57
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-rijksmuseum-pilaster-after.jpg",
+          "alt": "The same stone strip, whole",
+          "caption": "Rijksmuseum, beside the passage — After"
         }
       ]
     },

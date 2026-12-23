@@ -27,14 +27,17 @@
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
   "materialOverrides": {
-    "brick": "#a0613f",
-    "stone": "#cdc3a6",
-    "slate": "#575a5f",
-    "white": "#f0ede3",
+    "brick": "#9d6b55",
+    "stone": "#cfc7b4",
+    "concrete": "#98948a",
+    "white": "#eeeae0",
+    "slate": "#2b3936",
+    "greyBrick": "#55514f",
+    "red": "#b8623f",
+    "green": "#9aa09f",
+    "gold": "#f0cf85",
     "glass": "#566872",
-    "dark": "#1f2326",
-    "concrete": "#aa9f84",
-    "greyBrick": "#6b5c4d"
+    "dark": "#1f2326"
   },
   "attribution": {
     "title": "Compagnietheater",
