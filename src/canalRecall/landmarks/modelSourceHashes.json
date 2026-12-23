@@ -1,5 +1,5 @@
 {
-  "toolchain": "3bbd78329083b96dcd1c2822da83a1613944b49d9b130efc0f122ffbdce36ed5",
+  "toolchain": "220fe747abf622b390d99d8d017f81d75d9471fc8c7f95cd99221b0eefaa72d7",
   "models": {
     "abn-amro-hoofdkantoor": "45b3feae1ea8ef02e29c0fc98f379d434b5cde34b0cc79c09324d0ed4701eab5",
     "academie-theater-dans": "66bf3c04ec1164fc3ee4eb7d7dcfa74fa02a5cd9048a0644bf5e3fb1528f2488",
@@ -79,7 +79,7 @@
     "blauwbrug": "02d20468aa4963e2111341db0dfb76ae0082dd6b1fd741916e0d1799d0d474a9",
     "blauwe-theehuis": "129de17b1a4ac2276072a44039991710d9ca476ce4118eba79079b83f3a78393",
     "bloemenmarkt-stalls": "2b647b00f5ff6bd39d0e416f2e9894909f901e64a4e4ff2db1fc6ccd01623d99",
-    "bloemgracht-121-129": "58737046c1b81de7e3684a59fec487aaaa1c05ed14579109b75ed922dc78e7e1",
+    "bloemgracht-121-129": "b8fb128bb0f64dff0324d4c84373cdffb1ac73474955f9c47357c3d3670a869c",
     "bloemgracht-20-36": "ed44510e314295af0037220377ddc2e8a9e837a0bbff0217e960df6d324754a0",
     "bloemgracht-63-87": "781fc74dc6fdf6aad98495a9b5a6802b16e86e66c9e36286117d23ff19be422d",
     "bloemgrachtkerk": "8a85e8febbf7d7fc9d35068ed9bc9d259ce42d6997ed270547bde3f62cd56249",

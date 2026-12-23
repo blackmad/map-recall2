@@ -57,7 +57,7 @@ export function buildBloemgracht121129(b: BuildingTools) {
     // scroll stones on the shoulders, coping, hoisting beam in its white box
     for (const s of [0.34, AW - 0.34]) { solidBox(A, s - 0.3, s + 0.3, 15.1, 15.34, -0.3, 0.08, 'stone'); A.put(new T.CylinderGeometry(0.27, 0.27, 0.34, 10).rotateX(Math.PI / 2).translate(s, 15.6, -0.1), 'stone'); }
     solidBox(A, M - 0.95, M + 0.95, 17.44, 17.58, -0.4, 0.1, 'stone');
-    A.box(M - 0.17, M + 0.17, 16.75, 17.2, 0, 0.1, TRIM); solidBox(A, M - 0.08, M + 0.08, 16.85, 17.05, 0, 1.0, SHOP);
+    A.box(M - 0.17, M + 0.17, 16.75, 17.2, 0, 0.1, TRIM); solidBox(A, M - 0.08, M + 0.08, 16.85, 17.05, 0, 1.0, 'stone');
     const [p, q] = [A.at(0, -0.35), A.at(AW, -0.35)]; saddle([p, q], [back(A.a, 14.4), back(A.e, 14.4)], [13.4, 13], 17.1, BLACK, TILE);
     for (const [i, t] of [[0, 0], [1, AW]]) { const f = i ? new Front(b, A.at(t, 0), A.at(t, -0.35)) : new Front(b, A.at(t, -0.35), A.at(t, 0)); f.patch(0, 0.35, 0, 15.1, 0, BLACK); }
   }
@@ -89,7 +89,7 @@ export function buildBloemgracht121129(b: BuildingTools) {
     for (const t of [0.1, BW - 0.07]) solidBox(B, t - 0.13, t + 0.13, 11.2, 13.15, -1.3, 0.05, 'stone');
     const w = opening(BW / 2 - 0.5, BW / 2 + 0.5, 11.45, 12.45); B.wall(rect(BW / 2 - 0.72, BW / 2 + 0.72, 11.2, 12.7), [w], 'stone', -0.12, 0.12); B.glaze(w, {frame: TRIM, depth: 0.11, lights: 2, bar: 0.06}, -0.12);
     for (const k of [-1, 1]) { const t = BW / 2 + k * 0.72, c: P3[] = [[t, 11.2, -0.12], [t, 11.2, -1.3], [t, 12.7, -1.3], [t, 12.7, -0.12]]; if (k > 0) B.quad(c[0], c[1], c[2], c[3], 'stone'); else B.quad(c[3], c[2], c[1], c[0], 'stone'); }
-    solidBox(B, BW / 2 - 0.85, BW / 2 + 0.85, 12.7, 12.82, -1.3, 0.05, 'stone'); solidBox(B, BW / 2 - 0.08, BW / 2 + 0.08, 12.82, 13.02, -1.2, 0.95, SHOP);
+    solidBox(B, BW / 2 - 0.85, BW / 2 + 0.85, 12.7, 12.82, -1.3, 0.05, 'stone'); solidBox(B, BW / 2 - 0.08, BW / 2 + 0.08, 12.82, 13.02, -1.2, 0.95, 'stone');
   }
   // the lower back parts of the two canal houses
   { const a = back([1.5, -31.4], 9), c = back([-3.6, -29.6], 9), mid: P2[] = [a, c, back(c, 8.2), back(a, 8.2)] as P2[]; ringWalls(b, mid, 11, BROWN); deck(b, mid, 11, FLAT);
@@ -102,7 +102,7 @@ export function buildBloemgracht121129(b: BuildingTools) {
     const [nw, nm, ne] = [[-19.4, -6.9], [-12.6, -9.5], [-7.9, -11.2]] as P2[], [sw, sm, se] = [[-13.7, 8.3], [-7.0, 5.6], [-2.1, 3.7]] as P2[];
     const half = (l: P2, r: P2, bl: P2, br: P2, eL: number, eR: number, top: number, k: number) => {
       const N = new Front(b, r, l), S = new Front(b, bl, br), t = N.len * (1 - k), u = S.len * k, holes = (f: Front, m: number): Hole[] => [2.4, 5.6, 8.8, 12, 15].flatMap(y => [-1.35, 1.35].map(d => opening(m + d - 0.5, m + d + 0.5, y, y + 1.5)));
-      for (const [f, m, ring] of [[N, t, [[0, 0], [N.len, 0], [N.len, eL], [t, top], [0, eR]]], [S, u, [[0, 0], [S.len, 0], [S.len, eR], [u, top], [0, eL]]]] as [Front, number, P2[]][]) { const h = holes(f, m); f.wall(ring, h, WARM, 0, 0.18); for (const w of h) { f.glaze(w, {frame: TRIM, depth: 0.16, lights: 2, bar: 0.07, transoms: [w.y0 + 0.8]}); f.box(w.t - 0.6, w.t + 0.6, w.y0 - 0.1, w.y0, 0, 0.1, 'stone'); } solidBox(f, m - 0.09, m + 0.09, top - 1.1, top - 0.9, 0, 0.9, SHOP); }
+      for (const [f, m, ring] of [[N, t, [[0, 0], [N.len, 0], [N.len, eL], [t, top], [0, eR]]], [S, u, [[0, 0], [S.len, 0], [S.len, eR], [u, top], [0, eL]]]] as [Front, number, P2[]][]) { const h = holes(f, m); f.wall(ring, h, WARM, 0, 0.18); for (const w of h) { f.glaze(w, {frame: TRIM, depth: 0.16, lights: 2, bar: 0.07, transoms: [w.y0 + 0.8]}); f.box(w.t - 0.6, w.t + 0.6, w.y0 - 0.1, w.y0, 0, 0.1, 'stone'); } solidBox(f, m - 0.09, m + 0.09, top - 1.1, top - 0.9, 0, 0.9, 'stone'); }
       const p = lerp(l, r, k), q = lerp(bl, br, k); roof(b, [v(l, eL), v(p, top), v(q, top), v(bl, eL)], TILE); roof(b, [v(r, eR), v(p, top), v(q, top), v(br, eR)], TILE);
     };
     half(nw, nm, sw, sm, 16, 17.6, 21.8, 0.6); half(nm, ne, sm, se, 17.6, 16.2, 21, 0.45);

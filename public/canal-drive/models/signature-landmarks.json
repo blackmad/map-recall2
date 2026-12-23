@@ -252355,16 +252355,16 @@
         "depthCoverage": 0.9978991596638656
       },
       "triangles": 8888,
-      "bytes": 119804,
+      "bytes": 119832,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "28267705e677e220",
+        "sourceHash": "9ed45ab770ec5415",
         "buildVersion": 2,
-        "bytes": 70584,
-        "triangles": 2884
+        "bytes": 72480,
+        "triangles": 3028
       },
       "lod2": {
-        "sourceHash": "28267705e677e220",
+        "sourceHash": "9ed45ab770ec5415",
         "buildVersion": 6,
         "bytes": 18192,
         "triangles": 580,
