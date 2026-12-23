@@ -222,4 +222,22 @@ export function greatWindow(b: BuildingTools, F: FR, w: GothicWindow) {
 
 /** Carved dial or medallion. */
 export const medallion = (b: BuildingTools, F: FR, t: number, y: number, r: number, c: Col = RELIEF) => { disc(b, F.f, t, y, r, 0.12, c); ringSlab(b, F.f, t, y, r, r + 0.22, 0.2, PALE, 0, 10); };
+/** Builder tools for a building drawn along its own axes: everything added is turned by `turn` radians into the model's. Lettering falls back on solid strokes. */
+export function turnedTools(b: BuildingTools, turn: number): BuildingTools {
+  const add: BuildingTools['add'] = (g, c, x = 0, y = 0, z = 0, angle = 0) => {
+    if (angle) g.rotateY(angle);
+    g.translate(x, y, z).rotateY(turn);
+    // whole tenths of a millimetre, so parts that share an edge before the turn still share it after
+    const p = g.getAttribute('position');
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, Math.round(p.getX(i) * 1e4) / 1e4, Math.round(p.getY(i) * 1e4) / 1e4, Math.round(p.getZ(i) * 1e4) / 1e4);
+    b.add(g, c);
+  };
+  return {...b, sign: undefined as never, add, box: (x, y, z, w, h, d, c, angle = 0) => add(new T.BoxGeometry(w, h, d), c, x, y + h / 2, z, angle)};
+}
+
+/** A solid with a level polygon as its plan. */
+export function column(b: BuildingTools, plan: Pt[], y: number, h: number, c: Col, x = 0, z = 0) {
+  const s = new T.Shape(plan.map(p => new T.Vector2(p[0], -p[1])));
+  b.add(new T.ExtrudeGeometry(s, {depth: h, bevelEnabled: false}).rotateX(-Math.PI / 2), c, x, y, z);
+}
 export {put};

@@ -2,7 +2,7 @@ import * as T from 'three';
 import type {BuildingTools} from './cultural-builders';
 import type {GothicWindow} from './gothic-wall';
 import {addPolys, type Col, type FR} from './modern-front-kit';
-import {BRICK, IRON, PALE, SKIN, SLATE, archBand, arched, bands, cutWall, disc, hole, poly, put, ringSlab, skin, slab, type Pt} from './monument-front-kit';
+import {BRICK, IRON, PALE, SKIN, SLATE, archBand, arched, bands, column, cutWall, disc, hole, poly, put, ringSlab, skin, slab, turnedTools, type Pt} from './monument-front-kit';
 import {letters} from './nearbar-kit';
 
 /**
@@ -12,7 +12,7 @@ import {letters} from './nearbar-kit';
  *  - square (east): TMX7316010203-002031_pano_0000_001304 to _001308 (8 March 2021);
  *  - Zandstraat (south) and the tower foot: _001310 to _001315 of that run and TMX7316010203-000709_pano_0000_002126 (7 May 2018);
  *  - alley on the west: _001328 and _001330, and TMX7316010203-002791_pano_0001_000017 (5 September 2022).
- * Coordinates are the church's own: +x across to the square, +z along the nave to the tower end; `inChurchFrame` turns them into the model's.
+ * Coordinates are the church's own: +x across to the square, +z along the nave to the tower end; `turnedTools` turns them into the model's.
  * Guessed: the north gable, which stands against the houses of the Sint Antoniesbreestraat and is drawn as the south one without its rose.
  */
 const LEAD: Col = 'bronze', CREAM: Col = 'sandstone', TRIM: Col = 'white', SASH: Col = 'ochre', DARK: Col = 'dark', RED: Col = 'red', GILT: Col = 'gold';
@@ -22,24 +22,6 @@ const TURN = Math.asin(-0.4833);
 
 type P3 = [number, number, number];
 
-/** Everything added is turned from the church's frame (the nave runs 29 degrees off north) into the model's. */
-function inChurchFrame(b: BuildingTools): BuildingTools {
-  const add: BuildingTools['add'] = (g, c, x = 0, y = 0, z = 0, angle = 0) => {
-    if (angle) g.rotateY(angle);
-    g.translate(x, y, z).rotateY(TURN);
-    // whole tenths of a millimetre, so parts that share an edge before the turn still share it after
-    const p = g.getAttribute('position');
-    for (let i = 0; i < p.count; i++) p.setXYZ(i, Math.round(p.getX(i) * 1e4) / 1e4, Math.round(p.getY(i) * 1e4) / 1e4, Math.round(p.getZ(i) * 1e4) / 1e4);
-    b.add(g, c);
-  };
-  return {...b, sign: undefined as never, add, box: (x, y, z, w, h, d, c, angle = 0) => add(new T.BoxGeometry(w, h, d), c, x, y + h / 2, z, angle)};
-}
-
-/** A solid with a level polygon as its plan. */
-function column(b: BuildingTools, plan: Pt[], y: number, h: number, c: Col, x = 0, z = 0) {
-  const s = new T.Shape(plan.map(p => new T.Vector2(p[0], -p[1])));
-  b.add(new T.ExtrudeGeometry(s, {depth: h, bevelEnabled: false}).rotateX(-Math.PI / 2), c, x, y, z);
-}
 /** A solid with an upright polygon (x, y) as its section, run along the nave from z0 to z1. */
 function alongNave(b: BuildingTools, section: Pt[], z0: number, z1: number, c: Col) {
   b.add(new T.ExtrudeGeometry(new T.Shape(section.map(p => new T.Vector2(p[0], p[1]))), {depth: z1 - z0, bevelEnabled: false}), c, 0, 0, z0);
@@ -361,7 +343,7 @@ function tower(b0: BuildingTools) {
 }
 
 export function buildZuiderkerk(_w: number, _d: number, tools: BuildingTools) {
-  const b = inChurchFrame(tools), i = SKIN;
+  const b = turnedTools(tools, TURN), i = SKIN;
   b.box((X0 + X1) / 2, 0, (Z0 + Z1) / 2, X1 - X0 - 2 * i, 9.75, Z1 - Z0 - 2 * i, BRICK);
   roofs(b);
   const E = skin([X1 - i, Z1 - i], [X1 - i, Z0 + i], true, true), W = skin([X0 + i, Z0 + i], [X0 + i, 10.7], true, false);

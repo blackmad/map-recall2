@@ -9433,7 +9433,7 @@
           52.37694832
         ],
         "northOffsetDegrees": 0,
-        "source": "PDOK BAG 0363100012171033 (CC0) and 3DBAG LoD2.2 (CC BY 4.0) in scripts/landmarks/dominicuskerk-footprints.json; elevations measured from Gemeente Amsterdam panoramas (CC BY 4.0)."
+        "source": "Plan: registered outline (BAG 0363100012171033). Roof heights: 3DBAG LoD2.2 (CC BY 4.0) checked against the national height survey (AHN). Fronts: municipal street panoramas of 2018, 2019 and 2021 (CC BY 4.0), laid on the walls."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
@@ -9443,30 +9443,34 @@
         "sourceUrl": "https://dominicusamsterdam.nl/gebouw-en-historie/",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Refreshed bespoke Neo-Gothic Cuypers church on exact 114-vertex BAG footprint (CC0) with 3DBAG LoD2.2 roof heights (CC BY 4.0) and Gemeente Amsterdam panorama facade proportions (CC BY 4.0): Spuistraat aisle of seven bays on the BAG buttress grid with an openwork balustrade, a gableted portal and the south transept face (tall tracery window, crenellated top, corner pinnacles), six-bay Korte Korsjespoortsteeg aisle, stepped brick buttresses, stone pinnacles, pointed-arch windows, clerestory, steep pitched slate nave roof, twin NE chapels, and unfinished 28.6 m SW octagonal tower."
+        "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The niche statues and the carving inside the great portal are left out."
       },
       "heightMetres": 31.35,
       "bagYear": 1886,
       "materialOverrides": {
-        "brick": "#867c74",
+        "brick": "#7d7067",
         "stone": "#c9c0ad",
-        "slate": "#3c434a",
-        "concrete": "#8f908b",
-        "glass": "#395261",
+        "slate": "#565c63",
+        "concrete": "#6f6b64",
+        "glass": "#74838a",
         "dark": "#262b30",
-        "gold": "#d4ae48"
+        "gold": "#d4ae48",
+        "sandstone": "#b9a379",
+        "red": "#8a5d4b",
+        "bronze": "#a4aaab",
+        "copper": "#5b332b"
       },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -15.770999908447266,
-          -3.814697322468419e-7,
-          -28.658000946044922
+          -15.997099876403809,
+          0,
+          -29.118200302124023
         ],
         "max": [
-          34.4300651550293,
-          31.350000381469727,
-          15.414928436279297
+          34.202999114990234,
+          30.899999618530273,
+          14.855400085449219
         ]
       },
       "placement": {
@@ -9474,31 +9478,32 @@
           4.89315134,
           52.37694832
         ],
-        "altitudeMetres": -3.814697322468419e-7,
+        "altitudeMetres": 0,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 50.20106506347656,
-        "heightMetres": 31.35000076293946,
-        "depthMetres": 44.07292938232422,
-        "depthCoverage": 1.017850563102176
+        "widthMetres": 50.20009899139404,
+        "heightMetres": 30.899999618530273,
+        "depthMetres": 43.97360038757324,
+        "depthCoverage": 1.0155565909370265
       },
-      "triangles": 6252,
-      "bytes": 94140,
+      "triangles": 33052,
+      "bytes": 450560,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "8f84434ecf693cf8",
-        "buildVersion": 2,
-        "bytes": 32852,
-        "triangles": 1398
+        "sourceHash": "2556a146d041cf74",
+        "buildVersion": 3,
+        "bytes": 158524,
+        "triangles": 9105,
+        "far": true
       },
       "lod2": {
-        "sourceHash": "8f84434ecf693cf8",
+        "sourceHash": "2556a146d041cf74",
         "buildVersion": 6,
-        "bytes": 9072,
-        "triangles": 359
+        "bytes": 21544,
+        "triangles": 876
       }
     },
     "vredeskerk": {
@@ -30834,7 +30839,7 @@
           52.37027264228956
         ],
         "northOffsetDegrees": 0,
-        "source": "Current BAG 0363100012171559 footprint and 3DBAG LoD2.2 surfaces, native east/south metres from the anchor."
+        "source": "Plan: registered outline (BAG 0363100012171559). Heights of roofs and tower: national height survey (AHN). Fronts and tower: municipal street panoramas of 2018, 2021 and 2022, laid on the walls."
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
@@ -30858,7 +30863,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Zuiderkerk_(Amsterdam)",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry from BAG/3DBAG massing; reference photographs guided architectural detail, no pixels or meshes imported."
+        "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The north gable, hidden behind houses, is guessed."
       },
       "buildingFootprint": {
         "type": "Polygon",

@@ -1409,15 +1409,16 @@
   }
  },
  "dominicuskerk": {
-  "sourceHash": "8f84434ecf693cf8",
-  "buildVersion": 2,
-  "bytes": 32852,
-  "triangles": 1398,
+  "sourceHash": "2556a146d041cf74",
+  "buildVersion": 3,
+  "bytes": 158524,
+  "triangles": 9105,
+  "far": true,
   "lod2": {
-   "sourceHash": "8f84434ecf693cf8",
+   "sourceHash": "2556a146d041cf74",
    "buildVersion": 6,
-   "bytes": 9072,
-   "triangles": 359
+   "bytes": 21544,
+   "triangles": 876
   }
  },
  "vredeskerk": {
