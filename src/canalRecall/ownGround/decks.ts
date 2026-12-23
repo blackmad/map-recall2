@@ -1045,3 +1045,25 @@ export function underDeck(decks: readonly DeckSurface[], inset = 1.5, pad = 2): 
   };
 }
 
+/** The widest deck a canal is followed under, m (Torensluis is 42 m wide). */
+export const DECK_ACROSS_MAX_M = 60;
+
+/**
+ * What to do with a quay wall under a bridge: `false` draws it whole (not under a deck), `true` leaves it out (the
+ * canal goes on behind it: a shore the water polygons drew across the canal at the bridge's face), 'under' draws it up
+ * into the deck. `underDeck` alone left out every shore in the corridor, real banks too: where the bridge's own
+ * abutment stands further in, the sky showed under its edge (BRU0096, Prinsengracht at the Leidsegracht, 2026-12-23).
+ */
+export function quayUnderDeck(under: (x: number, y: number) => boolean, overWater: (x: number, y: number) => boolean): (x: number, y: number, nx: number, ny: number) => boolean | 'under' {
+  return (x, y, nx, ny) => {
+    if (!under(x, y)) return false;
+    // The first metre is the shore's own ragged line.
+    for (let d = 1.5; d <= DECK_ACROSS_MAX_M; d++) {
+      const px = x + nx * d, py = y + ny * d;
+      if (overWater(px, py)) return true;
+      if (!under(px, py)) return overWater(px + nx * 1.5, py + ny * 1.5) ? true : 'under';
+    }
+    return 'under';
+  };
+}
+

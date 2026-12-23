@@ -202,10 +202,22 @@ export const DITCH_BANK_M = 1.2;
  * the relief at the bank down past the water plane: coping, brick, algae band.
  * Banks that are not above the water (beaches, reed edges) get no wall.
  */
-/** `skip(x, y)`: leave out a shore segment whose middle lies there (under a bridge deck, decks.ts underDeck). */
-export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number) => boolean): MeshArrays {
+/** How far a bank's wall under a deck stops short of the deck's top, m: inside the slab, so nothing of it shows on the road. */
+const UNDER_DECK_TOP_M = 0.2;
+/** A deck this far over the bank is a viaduct: the bank under it is in plain view, and its wall ends at the bank. */
+const VIADUCT_OVER_BANK_M = 1.5;
+/** The top of a bank's wall under a deck: up into a low bridge's slab, or the bank itself under a viaduct. */
+export function underDeckTop(height: HeightFn, bank: HeightFn): HeightFn {
+  return (x, y) => { const h = height(x, y), b = bank(x, y); return h - b > VIADUCT_OVER_BANK_M ? b : Math.max(b, h - UNDER_DECK_TOP_M); };
+}
+
+/**
+ * `skip(x, y, nx, ny)`: leave out a shore segment whose middle lies there (under a bridge deck, decks.ts underDeck);
+ * (nx, ny) points inland. 'under' draws its wall without a cap, up to `under` (underDeckTop).
+ */
+export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ: number, step = 2, capWidthM = 0, skip?: (x: number, y: number, nx: number, ny: number) => boolean | 'under', under: HeightFn = ground): MeshArrays {
   const m = emptyMesh(true);
-  const topAt = (p: Vec2, nx: number, ny: number) => Math.max(ground(p[0] + nx * 0.5, p[1] + ny * 0.5), ground(p[0], p[1]));
+  const topAt = (p: Vec2, nx: number, ny: number, h: HeightFn = ground) => Math.max(h(p[0] + nx * 0.5, p[1] + ny * 0.5), h(p[0], p[1]));
   for (let li = 0; li < geo.shores.length; li++) {
     const line = geo.shores[li], waterZ = geo.shoreLevels?.[li] ?? defaultWaterZ;
     const coarse = densify(line, step);
@@ -226,10 +238,12 @@ export function quayWallMesh(geo: WaterGeometry, ground: HeightFn, defaultWaterZ
     }
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
-      if (len < 1e-3 || skip?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)) continue;
+      if (len < 1e-3) continue;
       // Sample the bank half a metre inland (right of a→b), so a filled canal never lowers the top.
-      const nx = dy / len, ny = -dx / len;
-      const ta = topAt(a, nx, ny), tb = topAt(b, nx, ny);
+      const nx = dy / len, ny = -dx / len, left = skip?.((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, nx, ny);
+      if (left === true) continue;
+      const capM = left === 'under' ? 0 : capWidthM, bank = left === 'under' ? under : ground;
+      const ta = topAt(a, nx, ny, bank), tb = topAt(b, nx, ny, bank);
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
       const ditch = waterZ < defaultWaterZ - 0.1 && Math.max(ta, tb) < waterZ + DITCH_BANK_M;
       const cap = ditch ? DITCH.grass : QUAY.coping;
