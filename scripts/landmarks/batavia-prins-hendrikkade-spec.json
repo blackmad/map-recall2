@@ -1,6 +1,8 @@
 {
  "id": "batavia-prins-hendrikkade",
  "name": "Gebouw Batavia",
+ "belowGroundMetres": -3.0,
+ "belowGroundEvidence": "The second front stands in the Oudezijds Kolk: the wall, its cellar windows and its fenders run down to the water, 2.9 m below the street (TMX7316010203-001981_pano_0000_000399, taken from a boat).",
  "heightMetres": 22,
  "bagYear": 1703,
  "galleryView": {
@@ -18,7 +20,12 @@
   "frame": "#8a7658",
   "ochre": "#9a7448",
   "gold": "#c8b07a",
-  "dark": "#26292b"
+  "dark": "#26292b",
+  "bronze": "#24262a",
+  "copper": "#6e4238",
+  "pink": "#c9bda0",
+  "green": "#2f7a55",
+  "greyBrick": "#8d959b"
  },
  "attribution": {
   "title": "Gebouw Batavia, Prins Hendrikkade, Amsterdam (rijksmonument 518460)",

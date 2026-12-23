@@ -141396,7 +141396,12 @@
         "frame": "#8a7658",
         "ochre": "#9a7448",
         "gold": "#c8b07a",
-        "dark": "#26292b"
+        "dark": "#26292b",
+        "bronze": "#24262a",
+        "copper": "#6e4238",
+        "pink": "#c9bda0",
+        "green": "#2f7a55",
+        "greyBrick": "#8d959b"
       },
       "attribution": {
         "title": "Gebouw Batavia, Prins Hendrikkade, Amsterdam (rijksmonument 518460)",
@@ -141484,14 +141489,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -9.583999633789062,
-          0,
-          -10.859166145324707
+          -9.530674934387207,
+          -3,
+          -11.225387573242188
         ],
         "max": [
-          15.675000190734863,
-          22.149999618530273,
-          19.089000701904297
+          16.012014389038086,
+          21.610000610351562,
+          19.152036666870117
         ]
       },
       "placement": {
@@ -141499,31 +141504,31 @@
           4.90167613,
           52.37664969
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -3,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 29.948166847229004,
-        "heightMetres": 22.149999618530273,
-        "depthMetres": 25.258999824523926,
-        "depthCoverage": 0.9983794397045029
+        "widthMetres": 30.377424240112305,
+        "heightMetres": 24.610000610351562,
+        "depthMetres": 25.542689323425293,
+        "depthCoverage": 1.0095924633764937
       },
-      "triangles": 3307,
-      "bytes": 73552,
+      "triangles": 15019,
+      "bytes": 183784,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "f46c14f631f9b35f",
+        "sourceHash": "110a999869eda301",
         "buildVersion": 2,
-        "bytes": 44492,
-        "triangles": 1056
+        "bytes": 63576,
+        "triangles": 2796
       },
       "lod2": {
-        "sourceHash": "f46c14f631f9b35f",
+        "sourceHash": "110a999869eda301",
         "buildVersion": 6,
-        "bytes": 3976,
-        "triangles": 66
+        "bytes": 13516,
+        "triangles": 428
       }
     },
     "leidsestraat-1": {

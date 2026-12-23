@@ -7633,15 +7633,15 @@
   }
  },
  "batavia-prins-hendrikkade": {
-  "sourceHash": "f46c14f631f9b35f",
+  "sourceHash": "110a999869eda301",
   "buildVersion": 2,
-  "bytes": 44492,
-  "triangles": 1056,
+  "bytes": 63576,
+  "triangles": 2796,
   "lod2": {
-   "sourceHash": "f46c14f631f9b35f",
+   "sourceHash": "110a999869eda301",
    "buildVersion": 6,
-   "bytes": 3976,
-   "triangles": 66
+   "bytes": 13516,
+   "triangles": 428
   }
  },
  "leidsestraat-1": {
