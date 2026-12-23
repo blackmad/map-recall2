@@ -635,7 +635,7 @@ import {buildSportstraatGratamaWest, buildTheseusstraatGratamaNoord, buildTheseu
 import {buildSportstraatGratamaNoord} from './sportstraat-gratama-noord-builder';
 import {buildSportstraatGratamaOost} from './sportstraat-gratama-oost-builder';
 import {buildHarmoniehofNoord, buildHarmoniehofZuid} from './harmoniehof-builder';
-import {buildHarmoniehofWest} from './harmoniehof-flats-builder';
+import {buildHarmoniehofWest} from './harmoniehof-west-builder';
 import {buildHarmoniehofStaal} from './harmoniehof-staal-builder';
 import {buildHarmoniehofCoenen} from './harmoniehof-coenen-builder';
 import {buildKuipers} from './kuipers-ingwersen-builder';

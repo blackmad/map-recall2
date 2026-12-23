@@ -130470,14 +130470,16 @@
     },
     "bagYear": 1923,
     "materialOverrides": {
-      "brick": "#7d6a60",
-      "greyBrick": "#4f433e",
-      "stone": "#e6e3da",
-      "frame": "#ebe9e2",
-      "slate": "#6f7376",
-      "dark": "#222527",
-      "glass": "#3e474c"
-    },
+      "brick": "#a08a7d",
+      "greyBrick": "#75645b",
+      "stone": "#eeece2",
+      "frame": "#f2f0e8",
+      "slate": "#74777a",
+      "pink": "#a9a69c",
+      "ochre": "#c08063",
+      "copper": "#22282a",
+      "glass": "#728998"
+     },
     "attribution": {
       "title": "Harmoniehof, west block on the Daniël de Langestraat, Amsterdam (J.C. van Epen with M.J.E. Lippits, 1922-23)",
       "author": "Map Recall",
