@@ -8186,6 +8186,9 @@ ${register}` : detail,
   var A_LIST_GROUP = /* @__PURE__ */ new Map();
   for (const entry of A_LIST) for (const name of [entry.name, ...entry.aliases ?? []]) A_LIST_GROUP.set(normaliseAnswer(name), entry.name);
 
+  // src/canalRecall/game/placeSearch.ts
+  var LOOSE_WORDS = new Set("cafe eetcafe bar restaurant hotel shop store winkel coffeeshop bakkerij bakery slagerij museum amsterdam de het een the t".split(" "));
+
   // src/canalRecall/game/teachFirst.ts
   function landmarkMet(landmark, known) {
     return !!known.reviews[landmark.id] || !!known.sightings[landmark.id] || known.seenNames.includes(landmark.name);

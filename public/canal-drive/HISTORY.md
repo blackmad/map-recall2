@@ -11,6 +11,7 @@ and it knew De Plug and Sacksioni Guitarshop by one name each.
 - **Addresses:** 404 shops without one take it from such a listing; 414 of 11,790 still have none.
 - **Trade** (`game/tradeTerms.ts`): English and Dutch words per kind ("guitar", "gitaar", "muziekwinkel") and the mapped kitchen ("sushi"), ranked after every
   match on a name or address. A violin or piano maker is not listed for "guitar", when its name says so.
+- `check:bundles-fresh` now also covers the four ride bundles (`esbuild-ride-bundle.mjs`): a merge had kept a stale route-selection bundle and every jump threw.
 - An artwork that was both a map pin and on the street-art list was listed twice; now once, with its maker.
 - **Tested:** 50 random shops: all 74 names they have in the listings find them in the first eight results; one abbreviation ("Awco" for Amsterdam Watch Company)
   does not.
