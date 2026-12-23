@@ -126996,7 +126996,7 @@
     },
     "wiborgeiland-76": {
       "id": "wiborgeiland-76",
-      "name": "Wiborgeiland 76-171 housing row",
+      "name": "Wiborgeiland, the long row of gables",
       "modelUrl": "./models/wiborgeiland-76.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012249707"
@@ -127016,40 +127016,40 @@
           4.87833156,
           52.3940991
         ],
-        "northOffsetDegrees": 0,
-        "source": "3DBAG LoD2.2 shell of BAG pand 0363100012249707 (3DBAG CC BY 4.0, BAG CC0) in native east/south metres (scripts/landmarks/wiborgeiland-76-footprints.json, bag-shell-prepare.ts); the north-west row of fronts read from the rectified Gemeente Amsterdam panoramas TMX7316010203-002854_pano_0023_000056 (2022) and TMX7316010203-002057_pano_0000_000536 (2021), the south-west corner from TMX7316010203-002026_pano_0000_002874 (2021), CC BY 4.0. The south-east side has only a 2019 building-site capture and is inferred. Per wall in scripts/landmarks/wiborgeiland-76-inventory.json."
+        "northOffsetDegrees": -0.41,
+        "source": "BAG pand 0363100012249707 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama TMX7316010203-002854_pano_0023_000056 (CC BY 4.0), heights 3DBAG (CC BY 4.0)"
       },
       "groundAltitudeMetres": 0,
       "facingOffsetDegrees": 0,
-      "heightMetres": 21,
+      "heightMetres": 18.9,
       "galleryView": {
-        "theta": 3.8,
-        "phi": 1.05
+        "yawDeg": 320,
+        "pitchDeg": 14
       },
-      "bagYear": 2021,
+      "bagYear": 2020,
       "materialOverrides": {
-        "ochre": "#664e42",
-        "red": "#7a4232",
-        "copper": "#6c463a",
-        "greyBrick": "#3a3232",
-        "sandstone": "#b29a7c",
-        "gold": "#a68a6a",
-        "brick": "#7a6454",
-        "stone": "#e4e2dc",
-        "slate": "#4c4e52",
-        "concrete": "#9a9894",
-        "dark": "#2e2c2c",
-        "pink": "#8e3a4a",
-        "frame": "#33312f",
-        "glass": "#4a555c"
+        "frame": "#4b5653",
+        "glass": "#4f626c",
+        "dark": "#2b2e31",
+        "slate": "#4b4a4c",
+        "bronze": "#46494a",
+        "canopyGlass": "#a9bcc0",
+        "brick": "#96594b",
+        "pink": "#b3573f",
+        "greyBrick": "#5f4c46",
+        "ochre": "#ae8862",
+        "sandstone": "#d3b283",
+        "concrete": "#bfae93",
+        "stone": "#efeae0",
+        "red": "#a83250",
+        "white": "#efece4",
+        "green": "#66724f"
       },
       "attribution": {
-        "title": "Wiborgeiland 76-171, Amsterdam (housing row, 2020)",
-        "author": "Map Recall",
+        "title": "Wiborgeiland, the long row of gables",
+        "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
         "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002854_pano_0023_000056/",
-        "licence": "CC BY 4.0",
-        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original texture-free flat-colour geometry on the 3DBAG LoD2.2 shell (CC BY 4.0) of BAG pand 0363100012249707 (CC0): the row of gabled, warehouse and white-bay fronts with their windows, gables, loggias, balconies, shutters and gateway, read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+        "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -127377,14 +127377,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -49.28694152832031,
+          -49.00703811645508,
           0,
-          -63.87272644042969
+          -64.38185119628906
         ],
         "max": [
-          73.04199981689453,
-          21.551000595092773,
-          48.64338302612305
+          72.62554168701172,
+          19.530000686645508,
+          49.022830963134766
         ]
       },
       "placement": {
@@ -127393,18 +127393,18 @@
           52.3940991
         ],
         "altitudeMetres": 0,
-        "modelRotationDegrees": 90,
+        "modelRotationDegrees": 89.59000000000003,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 122.32894134521484,
-        "heightMetres": 21.551000595092773,
-        "depthMetres": 112.51610946655273,
-        "depthCoverage": 0.921507858038925
+        "widthMetres": 121.6325798034668,
+        "heightMetres": 19.530000686645508,
+        "depthMetres": 113.40468215942383,
+        "depthCoverage": 0.9287852756709568
       },
-      "triangles": 29420,
-      "bytes": 393992,
+      "triangles": 30856,
+      "bytes": 377040,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "f70eb5bfc81d2e12",
