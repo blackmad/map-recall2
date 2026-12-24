@@ -14087,7 +14087,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
   }
   var PILASTER_M = 0.42;
   var PILASTER_MIN_M = 0.2;
-  var PILASTER_MIN_STATED_M = 0.14;
+  var PILASTER_MIN_STATED_M = 0.11;
   var PILASTER_CAP_M = 0.05;
   var PILASTER_CLEAR_M = 0.03;
   function pilasterFit(c2, x) {
