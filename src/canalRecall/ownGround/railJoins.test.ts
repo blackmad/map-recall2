@@ -164,3 +164,10 @@ test('a tram in the street under a road bridge keeps its rails under it (52.3365
   const top = Math.max(...m.track.positions.filter((_, i) => i % 3 === 2));
   assert.ok(m.track.indices.length && top < 0.2, `highest rail ${top}`);
 });
+
+test('a stub of bed on the street side of a set-in bridge is set in too, not the bridge given its bed back (52.37815, 4.90476)', () => {
+  const ways = [way([[-60, 0], [-20, 0], [-7, 0], [0, 0]], false, 'tram'), way([[0, 0], [30, 0]], true, 'tram')];
+  // The survey has no paving on the last 7 m before the bridge: more than a loose end's 4.5 m, less than a gap's 9 m.
+  const m = railMeshes({ ways, inCell: () => true, height: () => 0, bridgeEnd: p => Math.hypot(p[0], p[1]) < 0.1, paved: x => x <= -6.9, pavedDeck: () => 0 });
+  assert.equal(m.ballast.indices.length, 0);
+});
