@@ -1,7 +1,7 @@
 /*
  * The sign and the buttons are in ui.css.
  * The riding screen (overlay/RideHud.tsx): the sign of the street you are on, top left, and one paper card with where
- * you are going, top right (under the sign on a phone). Type: Barlow Condensed for names, system sans for sentences,
+ * you are going, top right (under the sign on a phone). Type: the sign's own letters for names (ui.css), system sans for sentences,
  * monospace for the distance, which ticks.
  */
 .ride-hud {
@@ -40,6 +40,8 @@
 .ride-goal-help:hover { background: var(--day-fill-hover); }
 .ride-goal-help:focus-visible { outline: 2px solid var(--day-accent-ink); outline-offset: 2px; }
 .compact .ride-goal { width: 280px; padding: 10px 12px 12px; }
+/* In a narrow window the card gives way, so that the longest name still fits its sign unbroken. */
+@media (max-width: 680px) { .ride-hud:not(.stacked) .ride-goal { width: 250px; } }
 /* A phone: label, sign and distance on one line where they fit, so the card costs the road as little as it can. */
 .stacked .ride-goal { width: auto; margin-left: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 8px 12px; }
 .stacked .ride-goal-top { display: contents; }

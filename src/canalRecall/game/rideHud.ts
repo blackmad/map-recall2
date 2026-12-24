@@ -117,6 +117,17 @@ export function measureRideCards(canvas: HTMLCanvasElement | null | undefined, c
   return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r): r is Rect => !!r) };
 }
 
+/** A name longer than this goes on two lines, as on the real signs (NIEUWE / KEIZERSGRACHT). */
+const ONE_LINE_LETTERS = 17;
+
+/** The name in the one or two lines a sign gives it: broken at the space that leaves the shortest longer line. */
+export function signLines(name: string): string[] {
+  const words = name.trim().split(/\s+/);
+  if (words.length < 2 || name.trim().length <= ONE_LINE_LETTERS) return [words.join(' ')];
+  const breaks = words.slice(1).map((_, i) => [words.slice(0, i + 1).join(' '), words.slice(i + 1).join(' ')]);
+  return breaks.reduce((best, lines) => (Math.max(...lines.map(l => l.length)) < Math.max(...best.map(l => l.length)) ? lines : best));
+}
+
 /** Letters in a name's longest word: what the sign sizes its type by, so that it never breaks a word in the middle. */
 export function longestWord(name: string): number {
   return Math.max(1, ...name.split(/[\s-]+/).map(word => word.length));

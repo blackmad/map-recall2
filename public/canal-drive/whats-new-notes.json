@@ -2,6 +2,27 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-24",
+      "title": "Street signs like the real ones",
+      "text": "The blue signs with street names now look like the ones on Amsterdam's walls: a plain deep blue plate without a white line, open capitals, the neighbourhood small at the lower right. A long name such as Nieuwe Keizersgracht takes two lines.",
+      "where": [
+        4.90515,
+        52.36455
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-street-signs-before.jpg",
+          "alt": "The sign of the Nieuwe Keizersgracht on a computer and a phone: bright blue, heavy narrow letters, a white line round it",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-street-signs-after.jpg",
+          "alt": "The same sign in deep blue, in open capitals on two lines, with Weesperbuurt small at the lower right",
+          "caption": "After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Free ride tells you things",
       "text": "Ride past a church, a museum or another known place in free ride and its card opens by itself, with a fact and a photo. Turn into a street and you read where its name comes from. Nothing is asked. On a phone the card is a small strip; tap it for the whole story. On every ride, a card now makes way for the next one, or closes once you have ridden well away from it.",

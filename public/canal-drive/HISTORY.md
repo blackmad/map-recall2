@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## Street signs drawn after the real ones (2026-12-24)
+
+David, with photographs of KEIZERSGRACHT / CENTRUM and a two-line NIEUWE KEIZERSGRACHT: "they're still slightly off from the font and colors and look gauche".
+
+- **What was off:** a white line round the plate (the real plates have none), heavy Barlow Condensed in small letters, a cobalt gradient (`#1450b8` to
+  `#0b3a8c`), and on the canvas version two screws in the middle.
+- **Blue:** `#1d2877`, read where the enamel reflects nothing: `#1b2673` to `#1e2b77` on one photograph, `#1f2157` in the shade of the other. The cobalt was the sky
+  in the enamel.
+- **Letters:** an open humanist face much like Gill Sans, regular weight, capitals about .13 of their height thick. Cabin (OFL, `fonts/`) is the free one closest to
+  it, at `condensed` width with .04em between letters. `enamelTheme.fontSign`; nothing else may use it.
+- **Layout:** the neighbourhood is small at the lower right; a name of more than 17 letters and several words takes two lines from the left (`rideHud.signLines`).
+- One look in `css/ui.css` (HTML) and `enamelSign.ts` (canvas: delivery corners, junction calls); the title plaque, My progress and the name labels of Map Quest follow it.
+- Capitals are wider, so in a window under 680 px the goal card is 250 px instead of 320 and the longest names still fit unbroken.
+- No building in the 3D city carries a street-name sign, so there was nothing to change there.
+
 ## Free Ride tells its facts, and lost its badge (2026-12-23)
 
 David: "don't need these controls", over the "Free ride" badge and the Exit button, and "free ride should show trivia".

@@ -2181,9 +2181,11 @@
 
   // src/canalRecall/hudTheme.ts
   var enamelTheme = {
-    enamel: "#0b3a8c",
-    enamelBright: "#1450b8",
-    enamelDeep: "#072861",
+    // The deep blue of the city's street signs, read off two photographs (2026-12-24): #1b2673 to #1e2b77 where nothing
+    // is reflected. The cobalt used before (#0b3a8c to #1450b8) was the sky in the enamel.
+    enamel: "#1d2877",
+    enamelBright: "#2a378f",
+    enamelDeep: "#151d59",
     night: "#071430",
     ink: "#ffffff",
     inkMuted: "rgba(255,255,255,0.72)",
@@ -2197,7 +2199,12 @@
     copperHi: "#d9a05b",
     copperDeep: "#8a5524",
     copperMid: "#c9844a",
-    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif'
+    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif',
+    /**
+     * Street signs only. Theirs is an open humanist face much like Gill Sans; Cabin is the free one closest to it, set
+     * narrower (`condensed`) and a little apart, in capitals, at a regular weight.
+     */
+    fontSign: '"Cabin", "Gill Sans", "Gill Sans Nova", "Barlow Condensed", sans-serif'
   };
   var daylightTheme = {
     paper: "#f4efe5",
