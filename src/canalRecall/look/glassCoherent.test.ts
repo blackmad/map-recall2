@@ -131,9 +131,13 @@ test('a large glazed unit (wider than coverMaxM) never draws a covered state; c1
   const luma = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   for (const h of covered.slice(0, 20)) {
     // The bay draws the house's reflecting glass: the same as a reflecting pane of its own hash bar the cover.
-    glassViewCoherentInto(n, v, h, h, big, { ...pane(0), wm: GLASS_VIEW_COHERENT.coverMaxM + 0.5 });
-    glassViewCoherentInto(n, v, h, h, ref, { ...pane(0), wm: 1.0 });
-    assert.ok(Math.abs(luma(big) - luma(ref)) > 1e-4, 'the cover is dropped');
+    // Somewhere on the pane: a parted curtain or a half-lowered blind (clearWindows.ts) leaves its middle or foot as glass.
+    const differs = [[0.2, 0.1], [-0.9, 0.1], [0.9, 0.1], [0.2, 0.9], [0.2, -0.9]].some(([qx, qy]) => {
+      glassViewCoherentInto(n, v, h, h, big, { ...pane(0), qx, qy, wm: GLASS_VIEW_COHERENT.coverMaxM + 0.5 });
+      glassViewCoherentInto(n, v, h, h, ref, { ...pane(0), qx, qy, wm: 1.0 });
+      return Math.abs(luma(big) - luma(ref)) > 1e-4;
+    });
+    assert.ok(differs, 'the cover is dropped');
   }
   assert.ok(GLASS_VIEW_COHERENT_GLSL.includes(`paneM <= ${GLASS_VIEW_COHERENT.coverMaxM.toFixed(1)}`));
   const k = { roller: 0, net: 0, curtain: 0, venetian: 0 }; for (const h of hashes) k[glassViewKind(h, 2, GLASS_VIEW_COHERENT)]++;
@@ -152,11 +156,12 @@ test('shares: covered ~0.34, reflect ~0.53, dark ~0.13 of panes (Brederodestraat
   assert.ok(Math.abs(s.covered - 0.36) < 0.03 && Math.abs(s.dark - 0.13) < 0.03 && Math.abs(s.reflect - 0.51) < 0.03, JSON.stringify(s));
 });
 
-test('the skyline: on a narrow street the row opposite fills the glass; the sky only softly, in panes seen steeply', () => {
+test('the skyline: the row opposite fills the glass seen level; the sky comes in softly above it', () => {
   const h = [0.5, 0.6, 0.7, 0.8].find(x => glassViewState(x, 0, GLASS_VIEW_COHERENT) === 'reflect')!, n = [0, 1, 0], o = [0, 0, 0];
   // The eye below the pane looking up at sin(elevation) s: blue over red, the sky's share of the reflection.
   const blue = (s: number) => { glassViewCoherentInto(n, [0, Math.sqrt(1 - s * s), -s], h, h, o, PANE_NONE); return o[2] / o[0]; };
-  for (let s = 0; s <= 0.45; s += 0.05) assert.ok(blue(s) < 1.2, `the row's neutral tone up to a steep view: ${s} ${blue(s)}`);
+  // Clear windows (David's yes, 2026-12-23): a dark pane with some sky in it from about 15 degrees up; the grey row filled it before.
+  for (let s = 0; s <= 0.2; s += 0.05) assert.ok(blue(s) < 1.4, `the row's tone seen level: ${s} ${blue(s)}`);
   assert.ok(blue(0.9) > 1.6, `sky high up ${blue(0.9)}`);
   for (let s = 0.3; s < 0.9; s += 0.05) assert.ok(blue(s + 0.05) - blue(s) < 0.3, `soft skyline at ${s}: ${blue(s)} -> ${blue(s + 0.05)}`);
 });

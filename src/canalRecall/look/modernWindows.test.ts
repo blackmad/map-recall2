@@ -1,4 +1,5 @@
 // Lane C pass 2 (2026-12-11): the corrected post-1945 window set, `?modernWindows=1`.
+import { frameColour } from './clearWindows.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn, MODERN_WINDOWS_DEFAULT } from './modernWindows.ts';
@@ -82,7 +83,7 @@ test('corrected presets: the photographed size, lights, frame and sill; trait si
     // The shader's window table reads the same frame colour and inset the painter uses.
     const w = canvasWindows({ archetype: 'modern', kind: 'upper', ...v }).windows[0];
     assert.equal(w.inset, v.frameCm);
-    assert.equal(w.frame, v.frameTone === 'dark' ? MODERN_DARK_FRAME : '#f1ede2');
+    assert.equal(w.frame, v.frameTone === 'dark' ? MODERN_DARK_FRAME : frameColour(v));
   }
 });
 
