@@ -16,8 +16,9 @@
   the strip gets one whole stair door (76); wider strips keep the house.
 - **"Something weird about the look of windows everywhere".** Beside street photos: foggy grey glass on every window, thin
   cream frames, an almost black line down the reveal, and one teal paint for the upper windows of described rows.
-  `look/clearWindows.ts` (`?clearWindows=1`) draws dark glass with some sky, curtains drawn back, half blinds and 9 cm white
-  frames. **Off until David has answered the card**; then set `CLEAR_WINDOWS_DEFAULT`.
+  `look/clearWindows.ts` draws dark glass with some sky, curtains drawn back, half blinds and 9 cm white
+  frames. On for the whole city since David's yes (card, 2026-12-23); `?clearWindows=0` draws the old ones. Six tests that pinned the
+  grey glass and thin bars follow the new look; the earlier limits against black holes and harsh contrast still hold.
 - Street recipes' own balcony stacks are never skipped by the post-war fronts (`facadeExtras.ts`, `definingComponent`).
 
 ## Closed ground floors under post-war flats (2026-12-22)

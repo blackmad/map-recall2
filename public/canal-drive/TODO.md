@@ -439,8 +439,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - Street furniture, flags and markets use the same 15 cm lift as the terraces did; not counted yet.
 ## Street look: what is left (P1, 2026-12-22) — HISTORY "Windows the size they are"
 
-- **Clear windows** (`?clearWindows=1`, 2026-12-23): waits for David's yes on two streets' before and after. On: set
-  `CLEAR_WINDOWS_DEFAULT`, re-record the frontage hashes, recompile the world.
+- **Clear windows:** the glass of oriels on described rows is still one flat teal (`facadeOrnaments.ts`).
 - 1,362 rows of 1945-1984 homes and 86 houses with a half window (a ground storey over a slope) are left.
 
 - **World recompile for the brick colours and roof edges** (`world:compile -- --changed`): near houses have them, baked shells do not.

@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-24",
+      "title": "Windows you can look at",
+      "text": "Windows on ordinary houses all over the city used to be one foggy grey, in thin cream frames with a dark line down the side. They are now clear and dark with a bit of sky in them, in proper white frames, and here and there you see a curtain or a blind pulled half down.",
+      "where": [
+        4.862055,
+        52.364029
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-clear-windows-before.jpg",
+          "alt": "A street of brick houses with foggy grey windows in thin cream frames",
+          "caption": "An ordinary street in West — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0,
+              0.4,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-24-clear-windows-after.jpg",
+          "alt": "The same street with clear dark windows, white frames, curtains and half-lowered blinds",
+          "caption": "An ordinary street in West — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Windows that belong to their house",
       "text": "Homes from 1985 to 2004 that were built as one complex now look like one complex: the same brick, the same wide windows, and floors that line up over the passage. Windows cut in half where two houses meet are gone too: 2,878 houses had one, and 86 are left. Schools and cinemas drawn without a photo got white windows with crossbars in place of dark slabs, and shopfronts now run to the corner of their house instead of leaving a slice of window beside them.",
