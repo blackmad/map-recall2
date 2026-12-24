@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Ground through the deck edges of four viaducts (2026-12-24)
+
+- **Cause:** `nearDryDecks` kept the finer road triangles (`DRAPE_MISS_M`) away from everything within 15 m of an embankment deck. Its ends need that, its
+  sides do not: there the long triangles cut the embankment's slope and came through the deck (Ringweg-Noord 1779-5729: 15 to 113 m²).
+- **Now** the exception is the road at a deck's end only, 3 m before it and 15 m on it, and there triangles still split down to 4 m (`DRAPE_CALM_EDGE_M`).
+  With no exception the sills came back (Ringweg-Noord 1191-6017, 5.5 m). Edge faults: 1779-5729 260.8 to 118.4 m², Van der Madeweg 2717-4506 204.9 to
+  under its limit, 940-5321 129.2 to 120.6, 935-5303 117 to under its limit. No limit raised.
+- 86 of 204 registered viaducts measured against the group before it: 43 better, 6 worse, 29,357 to 27,434 m² of edge faults, none over its limit.
+  **Worse, within the limits:** Henk Sneevlietweg (teeth at the deck ends 43 to 60 m, 69.3 to 71.5 m²), Ringweg-West 3928-671 (185 to 201 m²), and new
+  steps at a deck end of Ringweg-Noord 2035-4506 (2 m long, up to 0.37 m) and Nieuwe Leeuwarderweg 2658-4141 (1.5 m, up to 0.73 m).
+
 ## PR 615 in landing group 7: three checks (2026-12-24)
 
 - **A strip of the Westrandweg fell 1.6 m through its own deck** (52.39311, 4.80553; only with `dryWayDecks`; came with PR 601's `ownDeck.ts`). The rule

@@ -860,21 +860,27 @@ export function narrowOnSurvey(p: Pick<DeckProfile, 'x' | 'y' | 'halfWidth' | 'r
 }
 /** A dry way deck's family: no kit body or parapets (the survey draws its surface; the structure under it is not modelled, polish 2026-11-02: the pieces' parapets read as hairlines at the bus station). */
 export const DRY_WAY_DECK = 'dry-way-deck';
-/** The embankment's foot and head around a deck over dry land, metres. */
-const DRY_DECK_NEAR_M = 15;
+/** The road at a dry deck's end: this far before the deck and this far on it, metres. */
+const DRY_END_BEFORE_M = 3, DRY_END_ON_M = 15;
 /**
- * Is a point on one of these decks or within DRY_DECK_NEAR_M of it? There the measured relief is a guess (the survey has
- * no ground under the abutment) and the deck's end climbs up to 25 cm in 2.5 m: what follows it closely gets a sill
- * across the road (roadSurfaces.ts DRAPE_MISS_M). Null without decks.
+ * Is a point on the road at the end of one of these decks? There the measured relief is a guess (the survey has no ground
+ * under the abutment) and the deck's end climbs up to 25 cm in 2.5 m: what follows it closely gets a sill across the road
+ * (roadSurfaces.ts DRAPE_CALM_EDGE_M). Not beside the deck: on the embankment's side the long triangles cut the slope and
+ * came through the deck's edge (Ringweg-Noord, 15 to 113 m² on one viaduct, 2026-12-24). Null without decks.
  */
-export function nearDryDecks(decks: readonly { profile: { x: ArrayLike<number>; y: ArrayLike<number>; halfWidth: ArrayLike<number> } }[]): ((x: number, y: number) => boolean) | null {
+export function nearDryDecks(decks: readonly { profile: Pick<DeckProfile, 'x' | 'y' | 's' | 'halfWidth' | 'deck'> }[]): ((x: number, y: number) => boolean) | null {
   if (!decks.length) return null;
-  const size = 4, near = new Set<number>(), key = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
-  for (const { profile: p } of decks) for (let k = 0; k < p.x.length; k++) {
-    const r = p.halfWidth[k] + DRY_DECK_NEAR_M;
-    for (let i = Math.floor((p.x[k] - r) / size); i <= Math.floor((p.x[k] + r) / size); i++) for (let j = Math.floor((p.y[k] - r) / size); j <= Math.floor((p.y[k] + r) / size); j++) if (Math.hypot((i + 0.5) * size - p.x[k], (j + 0.5) * size - p.y[k]) <= r + size / 2) near.add(key(i, j));
+  const near = new Set<number>(), key = (x: number, y: number) => (Math.floor(x) + 32768) * 65536 + Math.floor(y) + 32768;
+  for (const { profile: p } of decks) for (const e of [0, 1] as const) {
+    // The last station on the deck at this end, and the one behind it: the way out over the road.
+    let at = -1;
+    for (let k = 0; k < p.s.length; k++) if (e ? p.s[k] <= p.deck[1] : at < 0 && p.s[k] >= p.deck[0]) at = k;
+    if (at < 0) continue;
+    const back = e ? Math.max(0, at - 1) : Math.min(p.s.length - 1, at + 1), dx = p.x[at] - p.x[back], dy = p.y[at] - p.y[back], l = Math.hypot(dx, dy);
+    if (!(l > 1e-6)) continue;
+    for (let a = -DRY_END_ON_M; a <= DRY_END_BEFORE_M; a += 0.5) for (let b = -p.halfWidth[at]; b <= p.halfWidth[at]; b += 0.5) near.add(key(p.x[at] + (dx * a - dy * b) / l, p.y[at] + (dy * a + dx * b) / l));
   }
-  return (x, y) => near.has(key(Math.floor(x / size), Math.floor(y / size)));
+  return (x, y) => near.has(key(x, y));
 }
 /** A way deck of either kind (over water, or dry). */
 export const isWayDeckFamily = (f: string): boolean => f === 'way-deck' || f === DRY_WAY_DECK;
