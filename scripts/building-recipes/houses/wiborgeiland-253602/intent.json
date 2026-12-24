@@ -62,7 +62,7 @@
    "storeys": 6,
    "baysPerStorey": 4,
    "palette": {
-    "brick": "#363335",
+    "brick": "#74605a",
     "frame": "#b4b4b0"
    },
    "windowShape": {
@@ -83,7 +83,10 @@
       4
      ]
     }
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -95,7 +98,7 @@
    "storeys": 6,
    "baysPerStorey": 4,
    "palette": {
-    "brick": "#363335",
+    "brick": "#74605a",
     "frame": "#b4b4b0"
    },
    "windowShape": {
@@ -116,7 +119,10 @@
       4
      ]
     }
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -128,7 +134,7 @@
    "storeys": 6,
    "baysPerStorey": 4,
    "palette": {
-    "brick": "#363335",
+    "brick": "#74605a",
     "frame": "#b4b4b0"
    },
    "windowShape": {
@@ -149,7 +155,10 @@
       4
      ]
     }
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -160,14 +169,17 @@
    "storeys": 6,
    "baysPerStorey": 3,
    "palette": {
-    "brick": "#363335",
+    "brick": "#74605a",
     "frame": "#b4b4b0"
    },
    "windowShape": {
     "w": 0.5,
     "h": 0.55,
     "sill": 0.2
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -179,26 +191,138 @@
    "storeys": 6,
    "baysPerStorey": 3,
    "palette": {
-    "brick": "#363335",
+    "brick": "#74605a",
     "frame": "#b4b4b0"
    },
    "windowShape": {
     "w": 0.5,
     "h": 0.55,
     "sill": 0.2
-   }
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
     19
    ],
    "system": "brick-bay-grid",
-   "storeys": 5
+   "storeys": 5,
+   "palette": {
+    "brick": "#74605a"
+   },
+   "hand": [
+    "palette"
+   ]
   }
  ],
- "otherWalls": "brick-bay-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  20,
+  21,
+  22,
+  23,
+  24,
+  26,
+  28,
+  30,
+  36,
+  52,
+  56,
+  82,
+  83,
+  90,
+  104,
+  105,
+  109,
+  110,
+  111,
+  112,
+  114,
+  117,
+  118,
+  119,
+  120,
+  121,
+  123,
+  124,
+  125,
+  126,
+  130,
+  133,
+  135,
+  136,
+  137,
+  138,
+  139,
+  140,
+  141,
+  142,
+  143,
+  144,
+  145,
+  146,
+  147,
+  148,
+  151,
+  152,
+  153,
+  154,
+  155,
+  158,
+  159,
+  160,
+  161,
+  162,
+  163,
+  164,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  174,
+  178,
+  179,
+  181,
+  182,
+  185,
+  186,
+  187,
+  188,
+  189,
+  190
+ ],
  "palette": {
-  "brick": "#363335",
+  "brick": "#74605a",
   "frame": "#b4b4b0",
   "door": "#2e2a28"
  },
@@ -206,8 +330,21 @@
  "layeredKit": true,
  "notes": [
   "Rows 2026-11-20 (lane houthavens-memel-wiborg-20261120): each NW gabled house is one LoD2.2 panel (8.3 m, eaves 19.5 m, gable to 23.0 m in 3DBAG): panels 69 and 71 from w02-320, 67 from w07-320, 60 from w06-320, 63 from w08-320 (all 2021-12-30). The SE side and the lower NW corner (panel 77) are left to otherWalls (no square crop).",
-  "Not drawn: the blind arch and brick relief in the gables; the large four-light window beside two small ones (drawn as three equal bays)."
+  "Not drawn: the blind arch and brick relief in the gables; the large four-light window beside two small ones (drawn as three equal bays).",
+  "Triage pass 2026-12-22 (seen beside the street panorama): red-brown brick."
  ],
  "shellRepair": true,
- "budgetTriangles": 16000
+ "budgetTriangles": 23000,
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "otherWalls": true
+ }
 }

@@ -48,6 +48,9 @@ export function paneUvs(positions: ArrayLike<number>): number[] {
   for (let i = 0; i < positions.length; i += 3) uv.push((positions[i + axis] - min[axis]) / w, (positions[i + 1] - min[1]) / h);
   return uv;
 }
+/** A painted grid wall's own window size and frame (windowGridGlsl.ts windowGridLook), when the recipe states them. */
+const ownWindow = (u: Record<string, unknown>) => u.windowGridW === undefined ? {} : {windowGridW: u.windowGridW, windowGridH: u.windowGridH, windowGridFrame: u.windowGridFrame};
+const gridSuffix = (u: Record<string, unknown>) => u.windowGridW === undefined ? '' : `_${u.windowGridW}x${u.windowGridH}_${u.windowGridFrame}`;
 export interface CanalhouseGlb { bytes: Uint8Array; triangles: number; materials: number }
 
 /** Bucket every mesh by colour, bake world transforms, and write one-mesh GLB bytes. */
@@ -65,7 +68,7 @@ export async function canalhouseGroupToGlb(id: string, group: T.Object3D, option
     if (material.map) throw Error('Canalhouse originals must be texture-free');
     const surface = object.userData.surface as string, preset = surface === 'roof' ? roofPreset : undefined;
     const slot = options.slotFor?.(object);
-    const key = material.color.getHexString() + (preset ? '_roof' : '') + (slot ? `_${slot}` : '') + (object.material.userData?.tintSource === 'measured' ? '_measured' + (object.material.userData?.tintWhitePoint ? `_wp${String(object.material.userData.tintWhitePoint).replace('#', '')}` : '') : '') + (object.material.userData?.windowGrid === true ? '_grid' : ''), bucket = buckets.get(key) ?? {material, positions: [], normals: [], uvs: [], surface, roofPreset: preset, slot};
+    const key = material.color.getHexString() + (preset ? '_roof' : '') + (slot ? `_${slot}` : '') + (object.material.userData?.tintSource === 'measured' ? '_measured' + (object.material.userData?.tintWhitePoint ? `_wp${String(object.material.userData.tintWhitePoint).replace('#', '')}` : '') : '') + (object.material.userData?.windowGrid === true ? `_grid${gridSuffix(object.material.userData)}` : ''), bucket = buckets.get(key) ?? {material, positions: [], normals: [], uvs: [], surface, roofPreset: preset, slot};
     buckets.set(key, bucket);
     const geometry: T.BufferGeometry = (object.geometry.index ? object.geometry.toNonIndexed() : object.geometry.clone()).applyMatrix4(object.matrixWorld);
     // Baking a reflected facade basis must also reverse its triangle winding.
@@ -91,7 +94,7 @@ export async function canalhouseGroupToGlb(id: string, group: T.Object3D, option
   });
   for (const [key, bucket] of buckets) {
     const c = bucket.material.color;
-    const material = doc.createMaterial(key).setExtras({canalhouseSurface: bucket.surface, ...(bucket.slot ? {materialSlot: bucket.slot, tint: '#' + c.getHexString(), ...(bucket.material.userData?.tintSource === 'measured' ? {tintSource: 'measured', ...(bucket.material.userData?.tintWhitePoint ? {tintWhitePoint: bucket.material.userData.tintWhitePoint} : {})} : {}), ...(bucket.material.userData?.windowGrid === true ? {windowGrid: true} : {})} : {})}).setBaseColorFactor([c.r, c.g, c.b, 1]).setMetallicFactor(0).setRoughnessFactor(.9);
+    const material = doc.createMaterial(key).setExtras({canalhouseSurface: bucket.surface, ...(bucket.slot ? {materialSlot: bucket.slot, tint: '#' + c.getHexString(), ...(bucket.material.userData?.tintSource === 'measured' ? {tintSource: 'measured', ...(bucket.material.userData?.tintWhitePoint ? {tintWhitePoint: bucket.material.userData.tintWhitePoint} : {})} : {}), ...(bucket.material.userData?.windowGrid === true ? {windowGrid: true, ...ownWindow(bucket.material.userData)} : {})} : {})}).setBaseColorFactor([c.r, c.g, c.b, 1]).setMetallicFactor(0).setRoughnessFactor(.9);
     const primitive = doc.createPrimitive().setMaterial(material)
       .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(Float32Array.from(bucket.positions)).setBuffer(buffer))
       .setAttribute('NORMAL', doc.createAccessor().setType('VEC3').setArray(Float32Array.from(bucket.normals)).setBuffer(buffer));

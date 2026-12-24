@@ -4,6 +4,7 @@
  * wall, reveal area = perimeter x depth, and a golden hash of the composed mesh.
  */
 import {test} from 'node:test';
+import {installedIntent, kitIntent} from './recipeFixtures.ts';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import {compose} from '../blockBuilding/compose.ts';
@@ -166,7 +167,7 @@ const GOLDEN = ['917:8dbd6058b4374935', '917:5ca94ea4d624d34f', '917:784723b7dcf
 
 // --- large tier: arches, portals, loading axes, name boards ---
 const HOUSES = 'scripts/building-recipes/houses';
-const rawIntent = (id: string) => JSON.parse(fs.readFileSync(`${HOUSES}/${id}/intent.json`, 'utf8'));
+const rawIntent = (id: string) => kitIntent(id);
 const ARCHED_LARGE = ['entrepotdok-164981', 'overtoom-283-084999', 'amstel-142-186290', 'nieuwpoortstraat-126319', 'ledenberch-38-243844'];
 
 test('large intent: arches, hoist and name boards are validated', () => {
@@ -181,13 +182,13 @@ test('large intent: arches, hoist and name boards are validated', () => {
   assert.throws(() => validateLargeIntent(bad({system: 'ribbon-windows', arches: {windows: 'round'}})), /brick-bay-grid/);
 });
 
-test('this lane\'s large recipes (Entrepotdok and the four probes) pass the large-tier gates within the 12k budget', async () => {
+test('this lane\'s large recipes (Entrepotdok and the four probes) pass the large-tier gates within the budget their intent states', async () => {
   for (const id of ARCHED_LARGE) {
-    const intent = validateLargeIntent(rawIntent(id)), facts = JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8'));
+    const intent = validateLargeIntent(installedIntent(id)), facts = JSON.parse(fs.readFileSync(`${HOUSES}/${id}/facts.json`, 'utf8'));
     const built = compileBuilding(intent, facts) as CompiledLargeBuilding;
     const glb = await canalhouseGroupToGlb(intent.id, built.group, {metreUvs: true, slotFor: m => m.userData.materialSlot as string, maxBytes: 2_000_000});
     const tris = await decodeTriangles(glb.bytes);
-    assert.ok(tris.length <= LARGE_BUDGET_TRIANGLES, `${id}: ${tris.length}`);
+    assert.ok(tris.length <= (intent.budgetTriangles ?? LARGE_BUDGET_TRIANGLES), `${id}: ${tris.length}`);
     assert.deepEqual(evaluateLargeGates(tris, built).gates.filter(g => !g.pass).map(g => g.id), [], id);
     if (id === 'entrepotdok-164981') assert.equal(built.components.nameBoards, 1);
   }

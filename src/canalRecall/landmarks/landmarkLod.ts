@@ -153,6 +153,11 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'de-beurs-van-berlage': 900, 'stadsschouwburg': 900,
   'sportstraat-gratama-west': 700, 'sportstraat-gratama-noord': 700, 'sportstraat-gratama-oost': 600,
   'theseusstraat-gratama-noord': 700, 'theseusstraat-gratama-zuid': 700,
+  // Zeeburgerdijk and Flevoparkweg (2026-12-22): long rows and blocks of one height, 23-32 KB each at 1,500 triangles
+  'zeeburgerdijk-rijen-west': 500, 'zeeburgerdijk-rijen-oost': 500, 'zeeburgerdijk-glasblok-oost': 600, 'zeeburgerdijk-glasblok-west': 600,
+  'zeeburgerdijk-werkplaatsen': 500, 'zeeburgerdijk-toren': 600, 'zeeburgerdijk-hoekblok': 500, 'flevoparkweg-hout': 500, 'sporthal-zeeburg': 500,
+  // merge group B (2026-12-22): the 28 old rows took the set over its average; two big blocks of one height, 32 and 20 KB
+  'de-opgang': 600, 'zeeburgerdijk-woningen': 600,
   // Peters' Amstelveenseweg complex (2026-12-07): two of its three pieces have under 6 pands, ~28 KB each at 1,500
   'peters-amstelveenseweg': 600, 'peters-eosstraat': 600,
   // Stuyt's Jozef Israëlskade blocks (2026-12-07): 140 m fronts of one height, 26 KB each at 1,500 triangles
@@ -267,6 +272,12 @@ export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
   'keizersgracht-574-590': 320, 'keizersgracht-160-172': 320, 'singel-387-401': 320, 'keizersgracht-431-453': 320,
   'keizersgracht-486-506': 320, 'prinsengracht-336-350': 320, 'prinsengracht-375-411': 320, 'prinsengracht-646-652-vijzelgracht-1-7': 320,
   'keizersgracht-464-484': 320, 'keizersgracht-514-524': 320, 'prinsengracht-533-551': 320, 'keizersgracht-557-565': 320,
+  // Rows of old canal and shop houses (2026-12-22): five to ten narrow fronts each, 17-27 KB at the default cap
+  'binnenkant-18-26': 420, 'binnenkant-34-42': 420, 'damstraat-1-7': 420, 'damstraat-2-16': 420,
+  'damstraat-22-34': 420, 'damstraat-36-44': 420, 'haarlemmerdijk-22-30': 420, 'haarlemmerstraat-20-32': 420,
+  'haarlemmerstraat-4-18': 420, 'haarlemmerstraat-46-56': 420, 'haarlemmerstraat-81-91': 420, 'haarlemmerstraat-84-96': 420,
+  'haarlemmerstraat-95-119': 420, 'nieuwe-hoogstraat-1-13': 420, 'nieuwe-hoogstraat-15-23': 420, 'oude-doelenstraat-2-20': 420,
+  'oude-doelenstraat-3-11': 420, 'prins-hendrikkade-130-137': 420,
 };
 export const LOD2_CAP_ERROR_M = 3;
 /**

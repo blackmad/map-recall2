@@ -1,0 +1,39 @@
+{
+ "id": "haarlemmerstraat-4-18",
+ "name": "Haarlemmerstraat 4-18",
+ "heightMetres": 15.8,
+ "galleryView": {
+  "yawDeg": 204,
+  "pitchDeg": 10
+ },
+ "bagYear": 1747,
+ "surveyedSource": "BAG pand 0363100012179490 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012179490 Haarlemmerstraat 4; 0363100012253820 Haarlemmerstraat 6; 0363100012178173 Haarlemmerstraat 8-10; 0363100012178174 Haarlemmerstraat 12; 0363100012179491 Haarlemmerstraat 14-16; 0363100012179492 Haarlemmerstraat 18 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "red": "#8a5f53",
+  "bronze": "#5a4a42",
+  "brick": "#6f584d",
+  "pink": "#8b6059",
+  "greyBrick": "#7e645a",
+  "sandstone": "#675851",
+  "ochre": "#e2d6bd",
+  "blue": "#a9c4cc",
+  "green": "#6b2430",
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#5a4a45",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "white": "#3d6353"
+ },
+ "attribution": {
+  "title": "Haarlemmerstraat 4-18",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41
+}

@@ -5,6 +5,7 @@
  * 2.3-6.2 m, no floating components, <= 2 m genuine open edge, and the block-kit attachment gate (every part within
  * 5 cm of the host or a part that is).
  */
+import * as T from 'three';
 import {modalLine} from './rowSplit.ts';
 import {footprintInside, footprintIoU, topology, type Gate, type Tri} from './gates.ts';
 import {roofHeightAt} from './facts.ts';
@@ -17,6 +18,19 @@ export const LARGE_BUDGET_TRIANGLES_MAX = 40000;
 export const LARGE_MAX_STOREY_M = 6.2;
 /** Lowest ground storey under a layered curtain wall whose ground is a mesh plinth (a raised plinth panel, not a storey). */
 export const LARGE_MIN_PLINTH_M = 1.2;
+
+const centroidKey = (...p: readonly (readonly number[])[]) => [0, 1, 2].map(i => Math.round((p[0][i] + p[1][i] + p[2][i]) / 3 * 200)).join(',');
+/** Where the triangles of the photo-read openings (`shell/photo-*`, blockFace/photoOpenings.ts) lie. */
+function photoOpeningKeys(group: T.Group): Set<string> {
+  const keys = new Set<string>(), v = [new T.Vector3(), new T.Vector3(), new T.Vector3()];
+  group.updateMatrixWorld(true);
+  group.traverse(o => {
+    if (!(o instanceof T.Mesh) || !o.name.startsWith('shell/photo-')) return;
+    const pos = (o.geometry as T.BufferGeometry).getAttribute('position');
+    for (let i = 0; i < pos.count; i += 3) keys.add(centroidKey(...v.map((q, k) => q.fromBufferAttribute(pos, i + k).applyMatrix4(o.matrixWorld).toArray())));
+  });
+  return keys;
+}
 
 export function evaluateLargeGates(tris: Tri[], built: CompiledLargeBuilding, opts: {budget?: number} = {}): {gates: Gate[]; topology: ReturnType<typeof topology>} {
   const gates: Gate[] = [], facts = built.facts, recipe = built.recipe, [ax, ay] = recipe.anchorRD;
@@ -50,6 +64,8 @@ export function evaluateLargeGates(tris: Tri[], built: CompiledLargeBuilding, op
   // Panel frames are rebuilt from the recipe (same buildHost as compose).
   for (const p of built.panels) panels.set(p.index, p);
   for (const grp of recipe.groups) {
+    // a wall that repeats a described front (`like-fronts`) stands on the 3DBAG shell as it is: no reading of its own to check
+    if (grp.likeFront) continue;
     const p = grp.mainPanel === null ? undefined : panels.get(grp.mainPanel);
     if (!p) { g(`eaves-vs-3dbag/walls[${grp.index}]`, false, 'no panel', 'the group owns at least one panel'); continue; }
     const roofP10 = (u0: number, u1: number, d = 0.08) => {
@@ -84,7 +100,9 @@ export function evaluateLargeGates(tris: Tri[], built: CompiledLargeBuilding, op
       g(`storey-height/walls[${grp.index}]`, uppers.every(h => h >= 2.3 && h <= LARGE_MAX_STOREY_M) && grp.storeyHeightsM[0] >= groundMin, grp.storeyHeightsM, `ground >= ${groundMin} m${grp.ground === 'mesh-plinth' ? ' (mesh plinth)' : ''}, upper storeys 2.3-${LARGE_MAX_STOREY_M} m`);
     }
   }
-  const topo = topology(tris);
+  // Openings read off a photo that lie on the finished wall are panes, not solids: the shell under them is what must be closed. Those cut into it (`shell/cut-*`) count.
+  const photo = built.photoOpenings?.placed ? photoOpeningKeys(built.group) : null;
+  const topo = topology(photo ? tris.filter(t => !photo.has(centroidKey(t.a, t.b, t.c))) : tris);
   g('no-floating-parts', topo.floating.length === 0, topo.floating.length, '0 components detached from ground/shell');
   g('open-edges', topo.openEdgeLengthM <= 2, {edges: topo.openEdges, lengthM: +topo.openEdgeLengthM.toFixed(1)}, '<= 2 m of genuine open edge above ground (T-junction seams excluded)');
   // shell repair (opt-in): the bare host's open edge and footprint IoU before and after the repair, for the record

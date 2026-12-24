@@ -24,9 +24,8 @@
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
- "otherWalls": "window-grid",
  "palette": {
-  "brick": "#493b31",
+  "brick": "#57473c",
   "frame": "#d8d0bc",
   "stone": "#b8b0a0",
   "door": "#3a2e28"
@@ -58,7 +57,7 @@
     "sill": 0.25
    },
    "palette": {
-    "brick": "#493b31",
+    "brick": "#57473c",
     "frame": "#d8d0bc",
     "stone": "#b8b0a0"
    },
@@ -93,7 +92,7 @@
     "sill": 0.25
    },
    "palette": {
-    "brick": "#493b31",
+    "brick": "#57473c",
     "frame": "#d8d0bc",
     "stone": "#b8b0a0"
    },
@@ -106,12 +105,61 @@
    ]
   }
  ],
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49
+ ],
  "measured": {
   "date": "2023-03-13",
   "groups": [
    0,
    1
-  ]
+  ],
+  "otherWalls": true
  },
  "notes": [
   "Lane large-buildings-20261120 (2026-11-20), backlog row 17 (generic, wrong period). The W canal front (w01-274, 2017-07-07; the 66 m crop also holds the neighbouring classical house on the left, which is not this pand): brown brick, about ten window axes, six storeys under a cornice, cream window frames, a stone ground storey with a carved entrance. Brick #493b31 sampled on the S front (w06-184L) between windows; stone and frame cream by eye.",

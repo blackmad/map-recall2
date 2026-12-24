@@ -44,7 +44,7 @@ test('an area card never says suburb: a stadsdeel is a district, the rest a neig
   setLanguage('en', { persist: false });
   assert.equal(kindLabel('suburb'), 'District');
   for (const kind of ['neighbourhood', 'neighborhood', 'quarter', 'city_block', 'locality']) assert.equal(kindLabel(kind), 'Neighbourhood', kind);
-  assert.equal(t('postcard.entering', { kind: kindLabel('suburb') }), 'Entering District');
+  assert.equal(t('postcard.entering', { kind: kindLabel('suburb').toLowerCase() }), 'Entering district');
   setLanguage('nl', { persist: false });
   assert.equal(kindLabel('suburb'), 'Stadsdeel');
   assert.equal(kindLabel('quarter'), 'Buurt');

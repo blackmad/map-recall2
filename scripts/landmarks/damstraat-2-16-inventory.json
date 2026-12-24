@@ -1,0 +1,186 @@
+{
+ "schemaVersion": 1,
+ "id": "damstraat-2-16",
+ "pand": "0363100012179175",
+ "brief": "scripts/landmarks/damstraat-2-16-brief.md",
+ "signature": [
+  "b2-corner",
+  "b6-bay",
+  "b16-blocks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-291",
+   "bearing": 291,
+   "lengthM": 15.3,
+   "centre": [
+    4.8939245,
+    52.3722765
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "nes-hotel",
+     "kind": "other",
+     "where": "6 on the Nes: hotel front with iron lilies and a wide bracketed cornice",
+     "approxSizeM": [
+      11,
+      17.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "front n292"
+    },
+    {
+     "id": "nes-9",
+     "kind": "other",
+     "where": "sandstone front with balconies and carved panels",
+     "approxSizeM": [
+      4.1,
+      13
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "carved panels as palmettes"
+    }
+   ],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-30",
+   "bearing": 30,
+   "lengthM": 4.2,
+   "centre": [
+    4.894285,
+    52.3723175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02272",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b2-corner",
+     "kind": "other",
+     "where": "2: white stucco corner with hoods, two balconies and a round dormer",
+     "approxSizeM": [
+      9.4,
+      16.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "hood, balcony, dormer"
+    },
+    {
+     "id": "b2-round",
+     "kind": "other",
+     "where": "2: rounded corner with curved glass",
+     "approxSizeM": [
+      1.6,
+      15
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "one flat face"
+    },
+    {
+     "id": "b6-bay",
+     "kind": "other",
+     "where": "6: round bay of two floors under a slotted balcony",
+     "approxSizeM": [
+      3.8,
+      7.9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "three-sided bay"
+    },
+    {
+     "id": "b16-blocks",
+     "kind": "relief",
+     "where": "16: white blocks, keystones and arches",
+     "approxSizeM": [
+      5.5,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "archBand, longBand"
+    },
+    {
+     "id": "b12-cornice",
+     "kind": "other",
+     "where": "12: cornice rounded over an oval window",
+     "approxSizeM": [
+      3.8,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "ribbon"
+    },
+    {
+     "id": "b14-cornice",
+     "kind": "other",
+     "where": "14: slotted brick cornice and brick dormer",
+     "approxSizeM": [
+      6.2,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "slab"
+    },
+    {
+     "id": "b10-bay",
+     "kind": "other",
+     "where": "10: glazed bay window",
+     "approxSizeM": [
+      3,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "b2r-gable",
+     "kind": "crest",
+     "where": "2 rear: brick bell gable",
+     "approxSizeM": [
+      4.6,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02271",
+     "how": "bellGable"
+    }
+   ]
+  },
+  {
+   "tag": "w03-114",
+   "bearing": 114,
+   "lengthM": 4,
+   "centre": [
+    4.894313,
+    52.3721575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

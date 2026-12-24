@@ -30,7 +30,7 @@
    "windows": "low",
    "deepBars": true,
    "palette": {
-    "brick": "#94736c",
+    "brick": "#4f4c4a",
     "frame": "#3a3e44",
     "stone": "#8a8e92",
     "glass": "#352f2f"
@@ -43,7 +43,8 @@
     "system",
     "baysPerStorey",
     "windowShape",
-    "palette.brick"
+    "palette.brick",
+    "palette"
    ],
    "windowShape": {
     "w": 0.7,
@@ -52,14 +53,79 @@
    }
   }
  ],
- "otherWalls": "blank",
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  5,
+  9,
+  17,
+  24,
+  25,
+  26,
+  29,
+  30,
+  36,
+  38,
+  41,
+  43,
+  49,
+  50,
+  51,
+  52,
+  55,
+  56,
+  57,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  92,
+  94,
+  95,
+  96,
+  97,
+  102,
+  103,
+  104,
+  105,
+  106,
+  108
+ ],
  "roof": {
   "material": "bitumen",
   "flatHex": "#6e7074",
-  "pitchedHex": "#6e7074"
+  "pitchedHex": "#6e7074",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
  },
  "palette": {
-  "brick": "#7a3c30",
+  "brick": "#4f4c4a",
   "frame": "#3a3e44",
   "door": "#2a2e32",
   "stone": "#8a8e92"
@@ -73,12 +139,14 @@
   "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0 take the photo's wall and glass colour, window shape, bay count and front class.",
   "roof.flatHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 107/107/107, confidence 0.9; roof-flat.ts), the colour the city drew it in before the install.",
   "roof.pitchedHex #6e7074: the PDOK orthophoto's reading of this pand (roof-facts 14/8415/5382: slot slate, rgb 107/107/107, confidence 0.9; roof-flat.ts --pitched), the colour the city drew its pitched roofs in (issue #73).",
-  "walls[0].palette.brick #57423e -> #94736c (sunlit-walls.ts, issue #73): measured from w02-74L in shade (brick luma 57); the same brick reads 127 in the sunlit crop w02-74 (2021-06-16); hue kept, drawn 71 -> 128."
+  "walls[0].palette.brick #57423e -> #94736c (sunlit-walls.ts, issue #73): measured from w02-74L in shade (brick luma 57); the same brick reads 127 in the sunlit crop w02-74 (2021-06-16); hue kept, drawn 71 -> 128.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): dark brown cladding."
  ],
  "measured": {
   "date": "2026-10-14",
   "groups": [
    0
-  ]
+  ],
+  "otherWalls": true
  }
 }

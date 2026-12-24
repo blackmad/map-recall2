@@ -141,6 +141,7 @@ export type RetailBayOpts = {
   signs?: SignSlots;
   /** How far the shopfront stands behind the pand's outline (an arcade): its business is then looked for that much further out. */
   setbackM?: number;
+  door?: false;
 };
 /** The bay's default void depth (m); the contract's RETAIL_BAY_DEFAULT_DEPTH_M (src/canalRecall/retailBays/types.ts). */
 export const RETAIL_BAY_DEPTH_M = RETAIL_BAY_DEFAULT_DEPTH_M;
@@ -170,7 +171,7 @@ export type CutRetailBay = {
   depthM: number; askedDepthM: number;
   /** The colour of the wall band the bay is cut in (the pui paint the model draws around it). */
   wallCol: Col;
-  paint?: string; storeys?: 1 | 2; canopySoffitM?: number; signs?: SignSlots; setbackM?: number;
+  paint?: string; storeys?: 1 | 2; canopySoffitM?: number; signs?: SignSlots; setbackM?: number; /** The photos show glass and no way in (retailBays/types.ts). */ door?: false;
 };
 let RETAIL_BAYS: CutRetailBay[] = [];
 /** The bays cut since the last call, in cut order; clears the collector (one model per build). */
@@ -199,6 +200,7 @@ export function faceRetailBay(b: BuildingTools, F: Face, t0: number, t1: number,
     ...(opts.canopySoffitM !== undefined ? {canopySoffitM: opts.canopySoffitM} : {}),
     ...(opts.signs ? {signs: opts.signs} : {}),
     ...(opts.setbackM ? {setbackM: opts.setbackM} : {}),
+    ...(opts.door === false ? {door: opts.door} : {}),
   };
   RETAIL_BAYS.push(bay);
   return bay;

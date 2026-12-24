@@ -1,0 +1,85 @@
+{
+ "schemaVersion": 1,
+ "id": "oude-doelenstraat-3-11",
+ "pand": "0363100012178831",
+ "brief": "scripts/landmarks/oude-doelenstraat-3-11-brief.md",
+ "signature": [
+  "o11-cornice",
+  "o11-centre"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 8.3,
+   "centre": [
+    4.8967295,
+    52.3716125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_01632",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "o3-cornice",
+     "kind": "other",
+     "where": "3 to 9: one long stepped cornice over four houses of one design, flat pilasters between them",
+     "approxSizeM": [
+      19.7,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001103",
+     "how": "entablature"
+    },
+    {
+     "id": "o11-cornice",
+     "kind": "other",
+     "where": "11: heavy cornice with loft lights in its frieze, stepping forward over the middle",
+     "approxSizeM": [
+      8.3,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001103",
+     "how": "corniceRun"
+    },
+    {
+     "id": "o11-centre",
+     "kind": "other",
+     "where": "11: white stone frame with a pediment round the middle window, balconies on carved consoles",
+     "approxSizeM": [
+      2,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002629_pano_0001_001103",
+     "how": "slab, ironRail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-125",
+   "bearing": 125,
+   "lengthM": 5,
+   "centre": [
+    4.896858,
+    52.3716415
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

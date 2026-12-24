@@ -1,0 +1,36 @@
+{
+ "id": "zeeburgerdijk-woningen",
+ "name": "Zeeburgerdijk homes of 1978-1982",
+ "heightMetres": 12.2,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 12
+ },
+ "bagYear": 1979,
+ "surveyedSource": "BAG pand 0363100012092612 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012092612, 0363100012105367, 0363100012100172 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#77615a",
+  "greyBrick": "#7d625a",
+  "frame": "#dcd8cb",
+  "sandstone": "#cfc7b6",
+  "stone": "#d8d4c8",
+  "bronze": "#3b3a3c",
+  "dark": "#2f2f31",
+  "concrete": "#85847f",
+  "red": "#7c3040",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk homes of 1978-1982",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  270
+ ]
+}

@@ -1,5 +1,6 @@
 {
- "sameAs": "bilder-092394",
+ "schemaVersion": 1,
+ "kind": "canal-house",
  "id": "bilder-092395",
  "pandId": "0363100012092395",
  "address": "Bilderdijkstraat (twin of 092394)",
@@ -12,26 +13,39 @@
    "license": "Gemeente Amsterdam panorama, CC BY 4.0"
   }
  ],
- "overrides": {
-  "fronts": [
-   {
-    "doorBay": null,
-    "shopfront": {
-     "colour": "brown",
-     "fascia": true,
-     "name": "BENU Apotheek",
-     "sign": {
-      "text": "BENU",
-      "textColour": "#1f5f9a",
-      "span": 0.4
-     },
-     "fasciaColour": "cream",
-     "entrance": "centre-recessed",
-     "glazing": "transom",
-     "stallriser": "low",
-     "evidence": "front-alt 2025-07-31: cream band with the oval BENU pharmacy sign, brown joinery, recessed glazed entrance in the middle. OSM node \"Benu\" (pharmacy) 1 m away. The oval sign and green cross are not modelled."
-    }
+ "fronts": [
+  {
+   "id": "front0",
+   "street": "Bilderdijkstraat",
+   "hoist": false,
+   "windows": "sash-small-panes",
+   "basement": "none",
+   "cornice": "simple",
+   "gable": "cornice",
+   "storeys": 5,
+   "bays": 3,
+   "doorBay": null,
+   "bands": "storey",
+   "retailSlot": {
+    "paint": "brown",
+    "residentialDoor": {
+     "side": "left",
+     "colour": "dark-red"
+    },
+    "evidence": "front-alt 2025-07-31: cream band with the oval BENU pharmacy sign, brown joinery, recessed glazed entrance in the middle. OSM node \"Benu\" (pharmacy) 1 m away. The oval sign and green cross are not modelled."
    }
-  ]
- }
+  }
+ ],
+ "roof": {
+  "material": "slate"
+ },
+ "palette": {
+  "brick": "red-brown",
+  "frame": "white",
+  "door": "dark-brown",
+  "stone": "sandstone"
+ },
+ "notes": [
+  "sameAs bilder-092394"
+ ]
 }

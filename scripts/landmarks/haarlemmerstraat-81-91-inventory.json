@@ -1,0 +1,119 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerstraat-81-91",
+ "pand": "0363100012168425",
+ "brief": "scripts/landmarks/haarlemmerstraat-81-91-brief.md",
+ "signature": [
+  "b81-gable",
+  "b83-front",
+  "b91-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-24",
+   "bearing": 24,
+   "lengthM": 5.6,
+   "centre": [
+    4.8914365,
+    52.380353
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02169",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "b81-gable",
+     "kind": "crest",
+     "where": "81: bell gable with carved ANNO feet",
+     "approxSizeM": [
+      5.5,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "bellGable"
+    },
+    {
+     "id": "b83-front",
+     "kind": "relief",
+     "where": "83: sandstone arch on whiplash stems, iron balcony, canted bay under a hood",
+     "approxSizeM": [
+      5.3,
+      8.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "poly, ribbon, cantedBayOn"
+    },
+    {
+     "id": "b85-shop",
+     "kind": "other",
+     "where": "85: white shop front with two finials",
+     "approxSizeM": [
+      5.2,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "shopFrame, urn"
+    },
+    {
+     "id": "b87-dormer",
+     "kind": "other",
+     "where": "87: gabled dormer over a white cornice, dark pilasters",
+     "approxSizeM": [
+      5.2,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "slab, ribbon"
+    },
+    {
+     "id": "b89-gable",
+     "kind": "crest",
+     "where": "89: low bell gable with vases",
+     "approxSizeM": [
+      5.3,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "bellGable"
+    },
+    {
+     "id": "b91-corner",
+     "kind": "other",
+     "where": "91: white glazed bay of three floors on the corner",
+     "approxSizeM": [
+      1.7,
+      9.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "b91-boards",
+     "kind": "sign",
+     "where": "91: painted boards on the side wall",
+     "approxSizeM": [
+      1.2,
+      8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002620_pano_0006_000021",
+     "how": "plain white boards, the lettering left off"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
