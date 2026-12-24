@@ -326,7 +326,21 @@ function v(m: MeshArrays, x: number, y: number, z: number, u: number, w: number,
 /** The tracks' meshes for one cell. */
 /** What a build notes about a tram way's end: the height of its rail heads there, and of the ones set into a street within SET_IN_JOIN.reachM. */
 interface TramEnd { head: number; /** The rails at the end itself are set in. */ sunk: boolean; setIn: { d: number; head: number }[]; bridge: boolean }
-const endKey = (p: Vec2): string => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`;
+const pointKey = (p: Vec2): string => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`;
+/** The map leaves up to this much between a tram bridge's end and the track it goes on in (52.35633, 4.79080: 2.2 m). */
+const SPLIT_END_M = 2.5;
+/** The name of a tram way's end: one for all that meet there, a bridge's end by a split in the map included. */
+function tramEndKeys(ways: readonly RailWay[]): (p: Vec2) => string {
+  const ends = ways.filter(w => w.kind === 'tram' && w.points.length > 1).flatMap((w, wi) => [w.points[0], w.points[w.points.length - 1]].map(p => ({ p, wi, bridge: w.bridge, key: pointKey(p) })));
+  const met = new Map<string, number>(), alias = new Map<string, string>();
+  for (const e of ends) met.set(e.key, (met.get(e.key) ?? 0) + 1);
+  for (const e of ends) if (e.bridge && met.get(e.key) === 1) {
+    let best = SPLIT_END_M, to = '';
+    for (const o of ends) { const d = Math.hypot(o.p[0] - e.p[0], o.p[1] - e.p[1]); if (o.wi !== e.wi && !o.bridge && met.get(o.key) === 1 && d < best) { best = d; to = o.key; } }
+    if (to) alias.set(e.key, to);
+  }
+  return p => alias.get(pointKey(p)) ?? pointKey(p);
+}
 /**
  * Rails set into the street may stand this much off a bridge's where the two meet, and `grade` more per metre before it,
  * looked at over `reachM`. Else both keep their bed, the street's as far as a tram climbs the difference at its grade.
@@ -340,9 +354,9 @@ export const SET_IN_JOIN = { stepM: 0.12, grade: 0.05, reachM: 20, leastM: 6 } a
  * 52.37815, 4.90476); the ways are then built again, at most a few times.
  */
 export function railMeshes(input: RailBuildInput): RailMeshes {
-  const keepBed = new Map<string, number>(), closed = new Set<string>();
+  const keepBed = new Map<string, number>(), closed = new Set<string>(), endKey = tramEndKeys(input.ways);
   for (let pass = 0; ; pass++) {
-    const ends = new Map<string, TramEnd[]>(), built = buildRailMeshes(input, keepBed, closed, ends), before = keepBed.size + closed.size;
+    const ends = new Map<string, TramEnd[]>(), built = buildRailMeshes(input, keepBed, closed, ends, endKey), before = keepBed.size + closed.size;
     if (pass < 5) for (const [k, list] of ends) {
       if (list.length < 2 || !list.some(e => e.bridge)) continue;
       const apart = list.some(e => e.setIn.some(q => list.some(o => o !== e && Math.abs(q.head - o.head) > SET_IN_JOIN.stepM + SET_IN_JOIN.grade * q.d)))
@@ -358,7 +372,7 @@ export function railMeshes(input: RailBuildInput): RailMeshes {
   }
 }
 
-function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, number>, closed: ReadonlySet<string>, ends: Map<string, TramEnd[]>): RailMeshes {
+function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, number>, closed: ReadonlySet<string>, ends: Map<string, TramEnd[]>, endKey: (p: Vec2) => string): RailMeshes {
   const S = RAIL_SECTION;
   const ballast = emptyMesh(), track = emptyMesh(), slab = emptyMesh(true), structure = emptyMesh(true);
   const stats: RailBuildStats = { ways: 0, metres: 0, bridgeMetres: 0, levelCrossingMetres: 0, byKind: {} };

@@ -182,3 +182,13 @@ test('a tram bridge set into the street for half its length has no step where it
   const first = Math.max(...bed.filter(b => b[0] === x0).map(b => b[1])), head = at.get(Math.round(x0 * 100) / 100)!;
   assert.ok(first <= head, `bed ${first} over the rail head ${head}`);
 });
+
+test('a street track that ends 2.2 m short of its bridge in the map meets it like one that touches (52.35633, 4.79080)', () => {
+  const bedNear = (gap: number) => {
+    const m = railMeshes({ ways: [way([[-60, 0], [0, 0]], false, 'tram'), way([[gap, 0], [40, 0]], true, 'tram')], inCell: () => true, height: () => 0, paved: x => x <= 0, pavedDeck: () => null });
+    return [...new Set(m.ballast.indices)].some(i => m.ballast.positions[i * 3] < -1 && m.ballast.positions[i * 3] > -10);
+  };
+  assert.ok(bedNear(0), 'touching: the street side keeps bed at the bridge');
+  assert.ok(bedNear(2.2), 'split: the same');
+  assert.ok(!bedNear(6), 'two tracks that end 6 m apart are not one');
+});

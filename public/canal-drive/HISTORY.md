@@ -56,6 +56,8 @@ Museumplein came back too: `check:hidden-houses` lists 71 m² of it, the foot of
 - **A stub is not a loose end:** near Centraal (52.37815, 4.90476) the step came from 5 m of bed left on the street before a set-in bridge. That stub is now set in like any gap up to 9 m; giving the
   bridges their bed back had put 395 m2 of gravel on the brick street.
 - **Half a bridge in the street:** a tram bridge set in for part of its length now eases into its bed like a track off the bridges does, instead of stepping 0.4 m (52.35077, 4.79362).
+- **A split in the map:** a bridge end up to 2.5 m short of its track counts as meeting it (52.35633, 4.79080: the step was 0.40 m, is 0.29 m again).
+- `check:rail-street` builds its "before" with tram beds in paved streets (`railPaved: false`); with set-in rails there it no longer showed the old faults, and four pins failed on that alone.
 
 ## Shopfront fit check sees columns, 24 store buildings are ordinary buildings (2026-12-23)
 
