@@ -491,7 +491,12 @@ function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, num
       const whole = on(0) && on(n - 1) && total <= PAVED_RAIL.maxSpan;
       for (let i = 0; i + 1 < n; i++) inStreet[i] = onDeck[i] || whole;
       const line = (i: number) => deck[0]! + (deck[n - 1]! - deck[0]!) * (total > 0 ? along[i] / total : 0);
-      for (let i = 0; i < n; i++) if (inStreet[i] || (i > 0 && inStreet[i - 1])) z[i] = whole ? Math.max(line(i), on(i) ? deck[i]! : -Infinity) : deck[i]!;
+      // Flat, as on the street: where only part of the bridge is set in, the next piece of bed rises from the rails there
+      // instead of standing 0.4 m over them (52.35077, 4.79362).
+      for (let i = 0; i < n; i++) if (inStreet[i] || (i > 0 && inStreet[i - 1])) {
+        z[i] = flatZ[i] = whole ? Math.max(line(i), on(i) ? deck[i]! : -Infinity) : deck[i]!;
+        flat[i] = true;
+      }
     }
     /** Is this station's rail set into a street, on either side of it? */
     const sunk = (i: number) => inStreet[i] || (i > 0 && inStreet[i - 1]);

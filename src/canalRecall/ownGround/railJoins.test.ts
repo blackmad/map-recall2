@@ -171,3 +171,14 @@ test('a stub of bed on the street side of a set-in bridge is set in too, not the
   const m = railMeshes({ ways, inCell: () => true, height: () => 0, bridgeEnd: p => Math.hypot(p[0], p[1]) < 0.1, paved: x => x <= -6.9, pavedDeck: () => 0 });
   assert.equal(m.ballast.indices.length, 0);
 });
+
+test('a tram bridge set into the street for half its length has no step where its bed begins (52.35077, 4.79362)', () => {
+  const m = railMeshes({ ways: [way([[0, 0], [60, 0]], true, 'tram')], inCell: () => true, height: () => 0, paved: () => true, pavedDeck: x => (x < 31 ? 0 : null) });
+  // The rail heads along the way: no two neighbouring stations further apart than the bed's own lift over one piece.
+  const at = new Map<number, number>();
+  for (let i = 0; i < m.track.positions.length; i += 3) { const x = Math.round(m.track.positions[i] * 100) / 100; at.set(x, Math.max(at.get(x) ?? -9, m.track.positions[i + 2])); }
+  const bed = [...new Set(m.ballast.indices)].map(i => [m.ballast.positions[i * 3], m.ballast.positions[i * 3 + 2]]), x0 = Math.min(...bed.map(b => b[0]));
+  assert.ok(x0 > 20 && x0 < 40, `the bed begins at ${x0}`);
+  const first = Math.max(...bed.filter(b => b[0] === x0).map(b => b[1])), head = at.get(Math.round(x0 * 100) / 100)!;
+  assert.ok(first <= head, `bed ${first} over the rail head ${head}`);
+});

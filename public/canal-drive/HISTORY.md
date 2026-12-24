@@ -55,6 +55,7 @@ Museumplein came back too: `check:hidden-houses` lists 71 m² of it, the foot of
   The rule looks at the whole 20 m, at a bridge joining a bridge too. A tram in the street under a road bridge keeps its rails under it (52.33656, 4.89007: they lay on the bridge, 6 m up).
 - **A stub is not a loose end:** near Centraal (52.37815, 4.90476) the step came from 5 m of bed left on the street before a set-in bridge. That stub is now set in like any gap up to 9 m; giving the
   bridges their bed back had put 395 m2 of gravel on the brick street.
+- **Half a bridge in the street:** a tram bridge set in for part of its length now eases into its bed like a track off the bridges does, instead of stepping 0.4 m (52.35077, 4.79362).
 
 ## Shopfront fit check sees columns, 24 store buildings are ordinary buildings (2026-12-23)
 
