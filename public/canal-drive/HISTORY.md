@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## PR 615 in landing group 7: three checks (2026-12-24)
+
+- **A strip of the Westrandweg fell 1.6 m through its own deck** (52.39311, 4.80553; only with `dryWayDecks`; came with PR 601's `ownDeck.ts`). The rule
+  that keeps a low bridge off the high one above it took the carriageway beside a lower one for a bridge over it. A deck now counts as over a polygon only
+  when it stands 2.5 m or more higher: nobody passes under less. All 291 cells: the three real cases stand 3.4 m or more over, the five others 1.6 m or less.
+  Westrandweg 29.3 to 2.5 m² off the road (limit 20).
+- **Nieuwe Leeuwarderweg pin:** the finer street triangles (`DRAPE_MISS_M`) close a quarter of that gap on their own, so the "before" build is now without
+  them (`drapeMiss: false`, also `?drapeMiss=0`): 316 m² again. The Langbroekdreef's
+  pin had the same fault (121 m², 150 needed) and also needs the grass strips off (`greenStrips: false`): 175 m². The pins' limits are unchanged.
+- **Quays with a baked ground surface** (off by default) keep the coping at the relief's height: there is no pavement built for it to lie on.
+- **Why `steep` rises in six map squares (nothing got steeper by a new slope):** road pieces cut at a map square's border are now drawn, and counted, by the
+  square they lie in. Counted with what the neighbours draw, square -3_-4 had 3,148 m² before and 3,222 now, against a count of 1,968 and 3,210. The rest
+  is the finer triangles following the relief (4_0: 187 m² of the 331).
+
 ## Trams set into the street meet their bridges (2026-12-23)
 
 - **Seen by:** check:rail-joins on group 7: 54 new failures on tram track, 8 of them at the pin `lelylaan-tram-decks`. Rails set into a paved street have no gravel bed any more (PR 601), and the check only knew gravel.
