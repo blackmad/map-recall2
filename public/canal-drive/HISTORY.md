@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## Pavement edges through the road on two decks (2026-12-24)
+
+- **Cause:** a pavement or square of the street below that runs in under an embankment deck takes the deck's height at its edge and dives from there.
+  The finer triangles (`DRAPE_MISS_M`) made that edge stand 8 to 10 cm out of the road above: footbridge 6187-297 (22 m from the deck's end) and
+  Hoogoorddreef 3562-6365 (6 m, twice). The narrower zone of the entry below had let them back in.
+- **Now** `calmZones` keeps three zones: roads at the deck's end as before, pavements along the whole deck and 3 m beside it, squares 8 m on from its
+  end; pavements and squares there are cut down to 8 m only (`DRAPE_CALM_WALK_EDGE_M`). One zone for all three does not fit: with squares calm for 15 m
+  Ringweg-Noord 940-5321 goes 0.6 m² over its limit, and without the 3 m Henk Sneevlietweg north keeps a 9 cm step.
+- Both pass, and so do the four viaducts below and the other sixteen checked with them (22 of 22). No limit raised.
+
 ## Ground through the deck edges of four viaducts (2026-12-24)
 
 - **Cause:** `nearDryDecks` kept the finer road triangles (`DRAPE_MISS_M`) away from everything within 15 m of an embankment deck. Its ends need that, its
