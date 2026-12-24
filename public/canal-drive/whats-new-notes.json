@@ -2,6 +2,35 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-24",
+      "title": "Buildings stand on the street with softer edges",
+      "text": "Walls met the paving in one hard line. There is now a soft shade where they meet, a little light on corners that stick out, and a darker brick foot on 940 buildings without a base of their own. Phones get the foot only.",
+      "where": [
+        4.8925,
+        52.37392
+      ],
+      "images": [
+        {
+          "guard": {
+            "target": [
+              0,
+              0.6,
+              0.6,
+              0.24
+            ]
+          },
+          "src": "whats-new/2026-12-24-softer-edges-before.jpg",
+          "alt": "The brick annexe of the Nieuwe Kerk on the Eggertstraat ending in a bare line on the paving",
+          "caption": "Eggertstraat, Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-softer-edges-after.jpg",
+          "alt": "The same wall with a darker brick foot and shade in its corners",
+          "caption": "Eggertstraat, After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Old rows, sheds and workshops as they really look",
       "text": "Every shed and workshop in the city used to be ribbed metal in a colour picked by chance. For 1,900 of them we looked at a street photo. They now have the colour it shows, 260 are brick, and 640 got the rows of windows they really have. The smaller rows of homes from before the war were read the same way: their own brick, with bay windows and balconies where the photo has them.",

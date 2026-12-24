@@ -153,9 +153,10 @@ What is left of the count, 256 m², is main's own 224 plus 32 m² of thin triang
   second, 0.6 m reach with 8 more depth samples, and a corner that stands proud catches a little light. Kerbs are left out (a rise under 22 cm, or an
   upright face that ends within 0.3 m, draws no line): the first version made them scruffy a few metres off. The blur now weighs a sample by its
   distance off the surface, not from the eye. Desktop only, like the contact shade itself.
-- **Foot, 600 of the 1,410 brick models (`look/brickFoot.ts`; count with `scripts/look/brick-foot-census.ts`):** brick within 0.45 m of the pavement
-  is drawn about 45 % darker. A model is cut at 0.3 and 1.8 m: if 30 % of what stands at the street is stone, render or a low brick course, it has a
-  base already and is left alone. Phones too. Generated houses are not touched.
+- **Foot, 940 of the 1,467 brick models (`look/brickFoot.ts`; count with `scripts/look/brick-foot-census.ts`):** brick within 0.45 m of the pavement
+  is drawn about 45 % darker. A model is cut at 0.3 and 1.8 m; where stone, render or a low brick course stands within 0.35 m of the brick, that brick has a
+  base. Under 30 % of it with a base, the model takes the foot. Until 2026-12-24 the share was taken over the whole building, wherever the stone stood, and
+  the Nieuwe Kerk, a third stone, lost its foot on the very street this began with (551 models by that rule). Phones too. Generated houses are not touched.
 - **The foot follows the street (`landmarks/footDrape.ts`):** a model stands on the lowest ground under it, so on a slope its own floor is up to half
   a metre under the paving and the foot sank with it. The low brick vertices are measured against the relief once that is there (at most 3 ms
   for the largest model in the centre).
