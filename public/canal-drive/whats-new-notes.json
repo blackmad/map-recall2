@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2026-12-23",
+      "title": "The RAI's white halls",
+      "text": "Behind the RAI the exhibition halls are white again, with their strip of windows under the roof, the low brick deck in front and the round ramps of the car park. They were drawn as a brick office. The same fix gave about a thousand other halls and offices walls that suit their age, and some two hundred their measured height.",
+      "where": [
+        4.88977,
+        52.33924
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rai-south-before.jpg",
+          "alt": "A long red-brown brick building with sash windows",
+          "caption": "RAI, south side — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rai-south-after.jpg",
+          "alt": "White halls with a strip of windows behind a low deck with a concrete edge",
+          "caption": "RAI, south side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Every street's own brick colour",
       "text": "Brick roads, parking bays and pavements across the city have the colour they have on the street photos: grey, brown or red. The colour came from the aerial photo before, which left some streets half red and half grey and drew the parking bays on IJburg far too red.",
       "where": [

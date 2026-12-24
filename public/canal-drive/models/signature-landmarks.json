@@ -66564,7 +66564,7 @@
       "bounds": {
         "min": [
           -92.9280014038086,
-          0,
+          -1.1102230246251565e-16,
           -60.112548828125
         ],
         "max": [
@@ -66578,7 +66578,7 @@
           4.8751607451871015,
           52.33743644116271
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.1102230246251565e-16,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -66589,22 +66589,22 @@
         "depthMetres": 118.38030624389648,
         "depthCoverage": 1.0015254335355033
       },
-      "triangles": 19876,
-      "bytes": 229328,
+      "triangles": 26469,
+      "bytes": 299024,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a8a36cbf403903f4",
+        "sourceHash": "4b918f4c140272ac",
         "buildVersion": 2,
-        "bytes": 142520,
-        "triangles": 8766,
-        "lod1SourceHash": "c1cefcc6fde03126"
+        "bytes": 152404,
+        "triangles": 9468,
+        "lod1SourceHash": "77ad8c4a6e1fd988"
       },
       "lod2": {
-        "sourceHash": "a8a36cbf403903f4",
+        "sourceHash": "4b918f4c140272ac",
         "buildVersion": 6,
-        "bytes": 39236,
-        "triangles": 2461,
-        "lod1SourceHash": "c1cefcc6fde03126"
+        "bytes": 39332,
+        "triangles": 2465,
+        "lod1SourceHash": "77ad8c4a6e1fd988"
       }
     },
     "wolkenkrabber": {
@@ -122042,16 +122042,17 @@
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "3319020fe8168d3e",
-        "buildVersion": 3,
-        "bytes": 203088,
-        "triangles": 13882,
-        "far": true
+        "buildVersion": 2,
+        "bytes": 145472,
+        "triangles": 9472,
+        "lod1SourceHash": "c2fe935136dac324"
       },
       "lod2": {
         "sourceHash": "3319020fe8168d3e",
         "buildVersion": 6,
-        "bytes": 18040,
-        "triangles": 732,
+        "bytes": 18032,
+        "triangles": 663,
+        "lod1SourceHash": "c2fe935136dac324",
         "cap": 800
       }
     },

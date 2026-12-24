@@ -2,8 +2,8 @@
   "description": "Model asset update dates, not historical building construction dates.",
   "models": {
     "abn-amro-hoofdkantoor": {
-      "updatedAt": "2026-12-22T22:39:50.210Z",
-      "version": "a8a36cbf403903f4",
+      "updatedAt": "2026-12-23T07:59:33.643Z",
+      "version": "4b918f4c140272ac",
       "dateSource": "asset-update"
     },
     "abn-amro-hoofdkantoor.lod1": {
@@ -3972,7 +3972,7 @@
       "dateSource": "asset-update"
     },
     "flesseman.lod1": {
-      "updatedAt": "2026-12-23T07:43:24.519Z",
+      "updatedAt": "2026-12-23T07:58:28.823Z",
       "version": "8d58af0c6e431fa4",
       "dateSource": "asset-update"
     },
@@ -6937,12 +6937,12 @@
       "dateSource": "asset-update"
     },
     "huize-lydia.lod1": {
-      "updatedAt": "2026-12-23T07:43:24.623Z",
+      "updatedAt": "2026-12-23T07:58:28.939Z",
       "version": "491cb2fccd66a038",
       "dateSource": "asset-update"
     },
     "huize-lydia.lod2": {
-      "updatedAt": "2026-12-23T07:43:24.623Z",
+      "updatedAt": "2026-12-23T07:58:28.939Z",
       "version": "697a689a377b1ad5",
       "dateSource": "asset-update"
     },
@@ -7152,7 +7152,7 @@
       "dateSource": "asset-update"
     },
     "jan-van-galenstraat-168.lod2": {
-      "updatedAt": "2026-12-23T07:43:24.635Z",
+      "updatedAt": "2026-12-23T07:58:28.955Z",
       "version": "939bbcc93e77ccd2",
       "dateSource": "asset-update"
     },
@@ -8802,7 +8802,7 @@
       "dateSource": "asset-update"
     },
     "leonardo-rembrandtpark.lod1": {
-      "updatedAt": "2026-12-23T07:43:24.687Z",
+      "updatedAt": "2026-12-23T07:58:29.011Z",
       "version": "4209037ab6da1e2e",
       "dateSource": "asset-update"
     },
@@ -10782,7 +10782,7 @@
       "dateSource": "asset-update"
     },
     "onderstation-westerpark.lod1": {
-      "updatedAt": "2026-12-23T07:43:24.743Z",
+      "updatedAt": "2026-12-23T07:58:29.067Z",
       "version": "c4541962232a71cc",
       "dateSource": "asset-update"
     },
@@ -12742,7 +12742,7 @@
       "dateSource": "asset-update"
     },
     "roode-bioscoop.lod2": {
-      "updatedAt": "2026-12-23T07:43:24.835Z",
+      "updatedAt": "2026-12-23T07:58:29.155Z",
       "version": "c2a067aea5e4766e",
       "dateSource": "asset-update"
     },
