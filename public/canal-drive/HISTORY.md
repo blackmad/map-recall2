@@ -165,8 +165,9 @@ What is left of the count, 256 m², is main's own 224 plus 32 m² of thin triang
   10 ms more a frame. The dear part was a 25-sample blur at full size. Occlusion and blur now run small (`shadeStep`: every third pixel there, every
   second at 900 rows), the surface's normal is kept beside the shade instead of worked out again, and the full size stops after one lookup where nothing
   is shaded. On the software renderer: 402 ms against 1,207, and 980 for the plain shade before; 0.04 % of the pixels differ by more than 8 of 255.
-- **Off by default (`?edges=1` shows it; `SOFT_EDGES_DEFAULT`)** until the cheaper pass is timed on a real graphics card. The cheaper contact shade itself and
-  the flowers are on for everyone.
+- **On since 2026-12-24 (`?edges=0` turns it off; `SOFT_EDGES_DEFAULT`).** Timed on David's Mac (M4 Pro, 2880 x 1800): the edges add 0.20 to 0.25 ms to the
+  pass, against 3 to 10 ms for the first version. The whole pass takes 4.9 ms on the Weteringschans and 6.0 on the Eggertstraat, over the 4.9 set as the aim,
+  but the plain shade that was already on takes 4.7 and 5.8 there. The flowers are on for everyone.
 - **Flowers in window boxes (`ExtraSink.flowers`, `facadeExtras.ts`):** "a bright magenta slab on a facade" in both timing pictures was a box's flowers:
   one flat block in one of six colours, one of them `#c04fd0`. About 44,000 houses have boxes upstairs and 9,200 at the ground. They are now leaves
   hanging over the edge with four blossoms in two colours, in the same eight triangles, so no house loses another part. Baked cells need a recompile.
