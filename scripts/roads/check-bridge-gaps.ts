@@ -35,7 +35,9 @@ const cached = (store: GroundStore) => {
 // And without the fb-bridges-20261119 options (groundFixes.ts): splitting ground across the deck side blend (deckSideFine)
 // closes part of the Nauernaseweg, Van der Madeweg and Langbroekdreef gaps on its own.
 // And without the sunk tops (decks.ts sinkCoveredTop, 2026-12-19): the grey top over BRU0007's carriageway was part of its gap.
-const on = new GroundStore(read, { roads: true }), dryOn = new GroundStore(read, { roads: true, dryWayDecks: true }), off = new GroundStore(read, { roads: true, coveredTops: false, bridgeGaps: false, pleinRails: false, bankClimb: false, deckSideFine: false, wetNearDecks: false, coveredTopTone: false, railCentre: false });
+// And without the finer drape (roadSurfaces.ts DRAPE_MISS_M, 2026-12-23): it closes a quarter of the Nieuwe Leeuwarderweg gap on its own (316 to 244 m²).
+// And without the grass strips (greenStrips.ts, 2026-12-22): with them less land lies over the road beside the Langbroekdreef (175 to 148 m²).
+const on = new GroundStore(read, { roads: true }), dryOn = new GroundStore(read, { roads: true, dryWayDecks: true }), off = new GroundStore(read, { roads: true, coveredTops: false, bridgeGaps: false, pleinRails: false, bankClimb: false, deckSideFine: false, wetNearDecks: false, coveredTopTone: false, railCentre: false, drapeMiss: false, greenStrips: false });
 await on.init(); await dryOn.init(); await off.init();
 const cellOn = cached(on), cellDry = cached(dryOn), cellOff = cached(off);
 const cellOf = (at: readonly [number, number]) => { const [x, y] = toLocal(at[0], at[1]); return on.cellAt(x, y); };
