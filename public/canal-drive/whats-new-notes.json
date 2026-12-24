@@ -2268,9 +2268,9 @@
       ]
     },
     {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "title": "Garages and storage under post-war flats",
-      "text": "Many flats from the fifties and sixties have no homes on the ground floor. About 5,700 of them now have garage doors, storage doors or small high windows there instead of living-room windows, about as often as in street photos.",
+      "text": "Many flats from the fifties and sixties have no homes on the ground floor. About 5,600 of them now have garage doors, storage doors or small high windows there instead of living-room windows, about as often as in street photos.",
       "where": [
         4.957024,
         52.389646
@@ -2278,38 +2278,20 @@
       "images": [
         {
           "src": "whats-new/2026-12-22-postwar-garages-before.jpg",
-          "alt": "Brown brick flats with living-room windows on the ground floor",
+          "alt": "Red-brown flats with narrow windows and flower boxes",
           "caption": "Naardermeerstraat — Before"
         },
         {
           "src": "whats-new/2026-12-22-postwar-garages-after.jpg",
-          "alt": "The same flats with two pale garage doors",
+          "alt": "The same flats with two green garage doors",
           "caption": "Naardermeerstraat — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-postwar-small-windows-before.jpg",
-          "guard": {
-            "target": [
-              0,
-              0.3,
-              1,
-              0.24
-            ]
-          },
-          "alt": "Red-brown flats with wide windows on the ground floor",
-          "caption": "Slauerhoffstraat — Before"
-        },
-        {
-          "src": "whats-new/2026-12-22-postwar-small-windows-after.jpg",
-          "alt": "The same flats with small high windows on the ground floor",
-          "caption": "Slauerhoffstraat — After"
         }
       ]
     },
     {
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "title": "Post-war flats look like post-war flats",
-      "text": "Flats and houses built between 1945 and 1984 had tall, narrow windows like a canal house. About 72,000 of them now have the wide, low windows you see on the street, divided into a large and a small pane. Many flats also have stacks of balconies, pale floor bands or coloured panels under the windows, about as often as in street photos.",
+      "text": "Flats and houses built between 1945 and 1984 had tall, narrow windows like a canal house. About 68,000 of them now have the wide, low windows you see on the street, divided into a large and a small pane. Many flats also have stacks of balconies, pale floor bands or coloured panels under the windows, about as often as in street photos.",
       "where": [
         4.8194,
         52.3834
@@ -2317,12 +2299,12 @@
       "images": [
         {
           "src": "whats-new/2026-12-22-postwar-vlugtlaan-before.jpg",
-          "alt": "Grey-brick flats with tall narrow windows",
+          "alt": "Brown brick flats with tall narrow windows and flower boxes",
           "caption": "Burgemeester De Vlugtlaan — Before"
         },
         {
           "src": "whats-new/2026-12-22-postwar-vlugtlaan-after.jpg",
-          "alt": "The same flats with wide divided windows and two stacks of balconies",
+          "alt": "The same flats with wide divided windows, balconies and small high windows on the ground floor",
           "caption": "Burgemeester De Vlugtlaan — After"
         },
         {
@@ -2332,18 +2314,8 @@
         },
         {
           "src": "whats-new/2026-12-22-postwar-nieuwersluishof-after.jpg",
-          "alt": "The same flats with square windows, pale panels and green balcony fronts",
+          "alt": "The same flats with square windows and a stack of balconies",
           "caption": "Nieuwersluishof — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-postwar-dalsteindreef-before.jpg",
-          "alt": "A brown brick block with narrow windows",
-          "caption": "Dalsteindreef — Before"
-        },
-        {
-          "src": "whats-new/2026-12-22-postwar-dalsteindreef-after.jpg",
-          "alt": "The same block with wide windows and pale panels under them",
-          "caption": "Dalsteindreef — After"
         }
       ]
     },

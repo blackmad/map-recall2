@@ -1,6 +1,7 @@
 // Windows of generated housing built 1945-1984 (look/postwarWindows.ts), `?postwarWindows=1`.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { officeFront } from '../industrial/officeFronts.ts';
 import fs from 'node:fs';
 import { POSTWAR_PRESETS, WIDE_NARROW_SHARE, postwarColumns, postwarStoreys, postwarWindowFor, postwarWindowsOn, unpainted } from './postwarWindows.ts';
 import { MUNTIN, canvasWindows } from './windowTable.ts';
@@ -15,8 +16,9 @@ const off = await import(offUrl) as typeof on;
 delete g.__canalRecallPostwarWindows;
 
 const facts = (i: number) => ({ footprintM2: 400, buildingType: 'apartments', at: [4.8 + i * 0.003, 52.36] as const });
-const look = (m: typeof on, i: number, year: number, spec?: { pale?: boolean }, described = false) => {
-  const id = `0363100012${100000 + i}`, f = facts(i);
+// Ids no real pand has: an office or a front read off its photo keeps its own windows.
+const look = (m: typeof on, i: number, year: number, spec?: { pale?: boolean }, described = false, id = `0363100099${100000 + i}`) => {
+  const f = facts(i);
   return m.bayLookFor(id, year, 14, 'photo', 'quiet', undefined, undefined, null, f, spec, f.at, id, null, described);
 };
 
@@ -53,6 +55,13 @@ test('housing of 1945-2004 takes the post-war cells; other years, and described 
   }
   assert.ok(lateN > 300, `${lateN} of 400 houses of 1995`);
   assert.ok(n > 300 && Math.abs(wide / n - WIDE_NARROW_SHARE) < 0.08, `${wide} of ${n}`);
+});
+
+test('an office read off its photo keeps its own windows', () => {
+  const id = '0363100012100079'; // industrial/office-fronts.json
+  assert.ok(officeFront(id));
+  assert.equal(look(on, 0, 1955, undefined, false, id).postwarGrid, undefined);
+  assert.ok(look(on, 0, 1955).postwarGrid || look(off, 0, 1955).style > 1);
 });
 
 test('one block, one window', () => {
