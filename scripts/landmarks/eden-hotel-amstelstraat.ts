@@ -36,7 +36,7 @@ function shop(f: Front, h: Hole, word = '') {
   for (const y of [0.34, 0.66]) f.box(a, e, y, y + 0.05, -0.12, -0.06, RED); solid(f, a - 0.02, e + 0.02, h.y1, h.y1 + 0.3, -0.1, 0.07, RED);
   if (word) letters(f, word, h.t, h.y1 + 0.07, 0.17, 1.1, 0.07, 0.09, PALE);
 }
-const pipe = (f: Front, t: number, y1: number) => solid(f, t - 0.05, t + 0.05, 0.3, y1, 0.02, 0.13, PIPE);
+const pipe = (f: Front, t: number, y1: number) => solid(f, t - 0.05, t + 0.05, 0.3, y1, 0.02, 0.13, METAL);
 /** Corbelled brick courses under a coping. */
 function corbels(f: Front, t0: number, t1: number, y: number) { for (const k of [0, 1]) strip(f, t0, t1, y + k * 0.14, y + k * 0.14 + 0.08, 0, 0.05 + k * 0.03, BROWN, true); }
 /** Upright pointed gable of brick with a small window, a stone edge and a block on top, in front of a short ridge. */
@@ -59,7 +59,7 @@ function long(b: BuildingTools) {
   const wins = bays.flatMap((p, i) => p.flatMap(t => [...ROWS.slice(i ? 0 : 1), ...(i % 4 ? [] : [[12.75, 14.05] as [number, number]])].map(([y0, y1]) => hole(t, 0.82, y0, y1)))), shops = mid.map(t => hole(t, 2.45, 0.05, 2.72)), big = hole(mid[0], 2.4, 3.3, 5.5), attics = [1, 2, 3].map(i => attic(mid[i], 2.2));
   slabWall(f, rect(0.01, W - 0.01, 0, 15.75), [...wins, ...shops, big, ...attics], DARK, 0.3);
   wins.forEach(h => sash(f, h)); shops.forEach((h, i) => shop(f, h, i ? '' : 'BRASSERIE')); panes(f, big, 5); attics.forEach(h => drawAttic(f, h));
-  const piers = [0.3, 3.6, 6.9, 10.2, 13.9, 17.1].map(at); piers.forEach((t, i) => { const w = i % 5 ? 0.36 : 0.28; f.box(t - w, t + w, 0, 15.5, 0, 0.09, DARK); solid(f, t - w - 0.04, t + w + 0.04, 15.5, 16, -0.36, 0.13, DARK); solid(f, t - w - 0.08, t + w + 0.08, 16, 16.1, -0.4, 0.17, STONE); if (i % 5) { f.box(t - 0.05, t + 0.05, 0.3, 14.7, 0.09, 0.19, PIPE); } });
+  const piers = [0.3, 3.6, 6.9, 10.2, 13.9, 17.1].map(at); piers.forEach((t, i) => { const w = i % 5 ? 0.36 : 0.28; f.box(t - w, t + w, 0, 15.5, 0, 0.09, DARK); solid(f, t - w - 0.04, t + w + 0.04, 15.5, 16, -0.36, 0.13, DARK); solid(f, t - w - 0.08, t + w + 0.08, 16, 16.1, -0.4, 0.17, STONE); if (i % 5) { f.box(t - 0.05, t + 0.05, 0.3, 14.7, 0.09, 0.19, METAL); } });
   for (const i of [0, 4]) { solid(f, mid[i] - 1.45, mid[i] + 1.42, 15.75, 15.87, -0.38, 0.08, STONE); corbels(f, mid[i] - 1.2, mid[i] + 1.2, 14.6); }
   solid(f, mid[2] - 1.35, mid[2] + 1.35, 15.3, 15.75, -0.05, 0.42, PALE); solid(f, mid[2] - 1.35, mid[2] + 1.35, 15.75, 15.85, -0.36, 0.45, PALE);
   gable(f, mid[1], 1.72, 15.75, 18.5); gable(f, mid[3], 1.72, 15.75, 18.5);
@@ -75,7 +75,7 @@ function side(b: BuildingTools) {
   const low = [hole(2.28, 3.2, 0.05, 2.72), hole(6.22, 2.45, 0.05, 2.72)], big = hole(6.22, 2.4, 3.3, 5.5), a = attic(2.28, 3); slabWall(g, rect(0.01, L - 0.01, 0, 15.75), [...up, ...low, big, a], DARK, 0.3);
   up.forEach(h => sash(g, h)); shop(g, low[0]); shop(g, low[1], 'BRASSERIE'); panes(g, big, 5); drawAttic(g, a);
   for (const t of [0.24, 4.5, L - 0.3]) { const w = t > 1 && t < 5 ? 0.36 : 0.22; g.box(t - w, t + w, 0, 15.5, 0, 0.09, DARK); solid(g, t - w - 0.04, t + w + 0.04, 15.5, 16, -0.36, 0.13, DARK); solid(g, t - w - 0.08, t + w + 0.08, 16, 16.1, -0.4, 0.17, STONE); }
-  g.box(4.45, 4.55, 0.3, 14.7, 0.09, 0.19, PIPE); solid(g, 4.9, L - 0.55, 15.75, 15.87, -0.38, 0.08, STONE); corbels(g, 5, 7.4, 14.6); gable(g, 2.28, 1.72, 15.75, 18.5);
+  g.box(4.45, 4.55, 0.3, 14.7, 0.09, 0.19, METAL); solid(g, 4.9, L - 0.55, 15.75, 15.87, -0.38, 0.08, STONE); corbels(g, 5, 7.4, 14.6); gable(g, 2.28, 1.72, 15.75, 18.5);
 }
 
 function corner(b: BuildingTools) {
@@ -102,7 +102,7 @@ function entrance(b: BuildingTools) {
   slots.forEach(h => f.blind(h, METAL, 0.28)); shops.forEach(h => f.glaze(h, {...metal, depth: 0.2, lights: 2, bar: 0.1})); f.glaze(door, {...metal, depth: 0.29, lights: 2, transoms: [2.25], bar: 0.12});
   for (const [a, e] of [[0.5, 2.9], [6.65, 9.02]]) { solid(f, a, e, 11.15, 11.32, -0.05, 0.12, PALE); solid(f, a, e, 15.08, 15.2, 0, 0.09, PALE); solid(f, a, e, 3.24, 3.36, -0.05, 0.1, PALE); }
   f.disc(4.76, 15.42, 0.24, 0.06, METAL, 12); solid(f, -0.03, W + 0.03, 16.1, 16.4, -0.38, 0.1, PIPE); for (const t of [0.3, 2.9, 4.1, 5.4, 6.6, 9.2]) solid(f, t - 0.12, t + 0.12, 15.95, 16.1, -0.05, 0.16, PIPE);
-  for (const t of [3.22, 6.3]) { solid(f, t - 0.05, t + 0.05, 0.3, 14.9, 0.02, 0.13, PIPE); solid(f, t - 0.32, t + 0.32, 0, 0.28, -0.05, 0.2, PIPE); }
+  for (const t of [3.22, 6.3]) { solid(f, t - 0.05, t + 0.05, 0.3, 14.9, 0.02, 0.13, METAL); solid(f, t - 0.32, t + 0.32, 0, 0.28, -0.05, 0.2, PIPE); }
   // glazed metal bay in the middle: windows on three floors, closed panels between
   const o = 0.5, a = 3.52, e = 5.98; solid(f, a, e, 4, 11.5, -0.02, o - 0.2, METAL); const g = f.sub([a, o], [e, o]), wins = rows.flatMap(([y0, y1]) => [[0.31, 0.5], [0.92, 0.56], [1.54, 0.56], [2.15, 0.5]].map(([t, w]) => hole(t, w, y0 + 0.02, y1 + 0.1)));
   g.wall(rect(0, e - a, 4, 11.5), wins, METAL, 0, 0.05); g.rim(rect(0, e - a, 4, 11.5), -0.2, 0, METAL); wins.forEach(h => g.face([[h.t - h.w / 2, h.y0], [h.t + h.w / 2, h.y0], [h.t + h.w / 2, h.y1], [h.t - h.w / 2, h.y1]], [], -0.045, 'glass')); for (const t of [0.62, 1.23, 1.84]) g.box(t - 0.03, t + 0.03, 4, 11.5, 0, 0.05, METAL);

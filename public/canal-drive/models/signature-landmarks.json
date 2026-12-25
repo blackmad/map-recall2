@@ -148085,14 +148085,14 @@
       "bytes": 493104,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "39f906d0f61c917d",
+        "sourceHash": "266e09aa0efd0e8f",
         "buildVersion": 3,
         "bytes": 228636,
         "triangles": 12349,
         "far": true
       },
       "lod2": {
-        "sourceHash": "39f906d0f61c917d",
+        "sourceHash": "266e09aa0efd0e8f",
         "buildVersion": 6,
         "bytes": 35764,
         "triangles": 1500
