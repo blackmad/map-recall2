@@ -82,7 +82,7 @@ export const SLOT_MAX_M = 150;
 /** A slot opens where the relief over the run rises at least this far above the line between its portal levels, metres. */
 export const SLOT_MIN_EXCESS_M = 1;
 /** A slot runs on this far past each portal (the DTM's smear of the embankment face lies over the road there), metres. */
-export const SLOT_EXT_M = 6, FOOT_EXT_MAX_M = 16;
+export const SLOT_EXT_M = 6, FOOT_EXT_MAX_M = 16, FOOT_EXT_MIN_M = 1;
 /** A slot's walls stand this far outside the way's drawn half-width (metres), at least SLOT_MIN_HALF_M from the centre. */
 export const SLOT_MARGIN_M = 0.5;
 export const SLOT_MIN_HALF_M = 1.6;
@@ -191,7 +191,7 @@ export interface CutPortal {
 }
 
 /** Planner options. `portalEnds` (#269, default off here; the stores turn it on, `?portalEnds=0` off): a mouth's top is the street's plateau within COVER_LID_MAX_M and its lid runs on to it. */
-export interface PlanOptions { /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean; /** Railway track polylines in the neighbourhood: non-tunnel roads crossing under a rail embankment get a slot cut. */ rails?: readonly (readonly Vec2[])[] }
+export interface PlanOptions { /** The roads on bridges around, asked for only by a passage with a foot side (slotCut). */ over?: () => readonly BridgeRoad[]; /** Yield inside a way's scan too (scanWaySteps; lane load-stretch, the page with `?loadSlice` ground). */ fine?: boolean; portalEnds?: boolean; /** #270 (default off here; the stores turn it on, `?rampGaps=0` off): scanWay bridges a long same-side wall gap where the bank carries on (bridgeBankGaps). */ rampGaps?: boolean; /** Lane G1 (#376; default off here, the stores turn it on, `?portalSanity=0` off): portal sanity (PORTAL_SANITY): a dark mouth only with a tunnel way ahead and both sides bounded, motor ramps bounded on both sides, parallel tunnel ways one slot, the slot floor the median of its samples. */ portalSanity?: boolean; /** Railway track polylines in the neighbourhood: non-tunnel roads crossing under a rail embankment get a slot cut. */ rails?: readonly (readonly Vec2[])[] }
 
 /**
  * Portal sanity (lane G1 of the Ground v2 plan, issue #376). G0's audit found closed mouths with no tunnel way within
@@ -371,6 +371,12 @@ export function scanSide(g: (t: number) => number, floor: number, half: number, 
  */
 function rescanSide(g: (t: number) => number, floor: number, half: number, shared: ((t: number) => boolean) | null, minRise: number, wallReach: number, spanScale: number): SideScan | null {
   return scanSide(g, floor, half, shared, minRise, wallReach, false, spanScale);
+}
+
+/** A road on a bridge (its centre line and drawn half-width): never a cut's own road (cutWays leaves it out). */
+export interface BridgeRoad { points: Vec2[]; half: number }
+export function bridgeRoads(ways: readonly OsmWay[], project: (p: [number, number]) => Vec2): BridgeRoad[] {
+  return ways.filter(w => w.g.length > 1 && roadLike(w.tags) && isBridgeTags(w.tags)).map(w => ({ points: w.g.map(project), half: drawnHalfWidth(w.tags) }));
 }
 
 export interface CutWay { id: number; tags: Record<string, string>; points: Vec2[]; half: number; tunnel: boolean }
@@ -689,7 +695,7 @@ const lengthOf = (pts: readonly Vec2[]) => pts.reduce((a, p, i) => (i ? a + Math
  * A slot through a rideable tunnel run (both ends portals, at most SLOT_MAX_M): the floor is the line between the
  * relief just outside its two portals, and it opens where the relief over the run rises SLOT_MIN_EXCESS_M over it.
  */
-export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, boolean] }, ground: HeightFn, sanity?: { cover: readonly { ways: CutWay[]; points: Vec2[] }[]; median: boolean }): Cut | null {
+export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, boolean] }, ground: HeightFn, sanity?: { cover: readonly { ways: CutWay[]; points: Vec2[] }[]; median: boolean; /** The roads on bridges around: no foot side's bore runs on under one. */ over?: () => readonly BridgeRoad[] }): Cut | null {
   if (!run.ends[0] || !run.ends[1] || !run.ways.every(w => rideableTags(w.tags) || UNDERPASS_CUT_WAYS.has(w.id))) return null;
   const L = lengthOf(run.points);
   if (L > SLOT_MAX_M || L < 4) return null;
@@ -700,10 +706,22 @@ export function slotCut(run: { ways: CutWay[]; points: Vec2[]; ends: [boolean, b
   const l0 = Math.hypot(p0[0] - p1[0], p0[1] - p1[1]) || 1, l1 = Math.hypot(q0[0] - q1[0], q0[1] - q1[1]) || 1;
   // With a foot side the bore is as wide as the bank's smear is long: it runs on to where the street is level (FOOT_EXT_MAX_M at
   // most) and eases to it, or the paving and the land it cuts stood up in shards at its ends.
-  const runOn = (p: Vec2, dx: number, dy: number): number => {
-    const z = (m: number) => ground(p[0] + dx * m, p[1] + dy * m);
-    for (let m = SLOT_EXT_M; m < FOOT_EXT_MAX_M; m += 2) if (Math.max(z(m - 2), z(m), z(m + 2), z(m + 4)) - Math.min(z(m - 2), z(m), z(m + 2), z(m + 4)) < 0.12) return m;
+  // It stops short of a bridge's road past the mouth: the De Ruijterkade busway crosses there, and the bore's end put a wall
+  // over its lanes and took the paving from under them (way 326971930, 52.38015, 4.89912).
+  const wide = foot.length ? Math.max(...foot.map(o => Math.max(...o.points.map(q => polylineDistance(run.points, q[0], q[1]))) + Math.max(...o.ways.map(w => w.half)))) + SLOT_MARGIN_M : 0;
+  const over = foot.length ? (sanity?.over?.() ?? []).filter(b => b.points.some((q, i) => i > 0 && polylineDistance([b.points[i - 1], q], (p0[0] + q0[0]) / 2, (p0[1] + q0[1]) / 2) < L)) : [];
+  const clearOf = (p: Vec2, dx: number, dy: number): number => {
+    for (let m = 1; m <= FOOT_EXT_MAX_M; m++) for (let o = -wide; o <= wide; o += 1) {
+      const x = p[0] + dx * m - dy * o, y = p[1] + dy * m + dx * o;
+      if (over.some(b => polylineDistance(b.points, x, y) < b.half)) return Math.max(FOOT_EXT_MIN_M, m - 1);
+    }
     return FOOT_EXT_MAX_M;
+  };
+  const runOn = (p: Vec2, dx: number, dy: number): number => {
+    const z = (m: number) => ground(p[0] + dx * m, p[1] + dy * m), most = clearOf(p, dx, dy);
+    if (most <= SLOT_EXT_M) return most;
+    for (let m = SLOT_EXT_M; m < most; m += 2) if (Math.max(z(m - 2), z(m), z(m + 2), z(m + 4)) - Math.min(z(m - 2), z(m), z(m + 2), z(m + 4)) < 0.12) return m;
+    return most;
   };
   const xa = foot.length ? runOn(p0, (p0[0] - p1[0]) / l0, (p0[1] - p1[1]) / l0) : SLOT_EXT_M, xb = foot.length ? runOn(q0, (q0[0] - q1[0]) / l1, (q0[1] - q1[1]) / l1) : SLOT_EXT_M;
   const a: Vec2 = [p0[0] + (p0[0] - p1[0]) / l0 * xa, p0[1] + (p0[1] - p1[1]) / l0 * xa], b: Vec2 = [q0[0] + (q0[0] - q1[0]) / l1 * xb, q0[1] + (q0[1] - q1[1]) / l1 * xb];
@@ -999,7 +1017,7 @@ export function* planCutsSteps(ways: readonly CutWay[], ground: HeightFn, within
   const runs = tunnelRuns(ways), groups = opts?.portalSanity ? parallelRuns(runs) : runs.map(r => ({ run: r, others: [] as typeof runs }));
   for (const { run, others } of groups) {
     if ([run, ...others].some(r => r.ways.some(w => skip.has(-w.id))) || ![run, ...others].some(r => r.points.some(within))) continue;
-    const slot = slotCut(run, ground, opts?.portalSanity ? { cover: others, median: true } : undefined);
+    const slot = slotCut(run, ground, opts?.portalSanity ? { cover: others, median: true, ...(opts.over ? { over: opts.over } : {}) } : undefined);
     for (const r of [run, ...others]) for (const w of r.ways) skip.add(-w.id);
     if (slot) cuts.push(slot);
     yield;

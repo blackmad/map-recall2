@@ -394,6 +394,11 @@ test('the foot side of a cycle passage lies in its bore, on its own side, raised
   assert.equal(groups.length, 1, 'one bore');
   assert.equal(groups[0].run.ways[0].id, 1, 'on the cycle path');
   const slot = slotCut(groups[0].run, x => relief(x), { cover: groups[0].others, median: true })!;
+  // Its run past a mouth stops short of a bridge's road there (the De Ruijterkade busway): the end wall stood across the lanes.
+  const sloped = (x: number) => relief(x) + 0.1 * Math.max(0, Math.abs(x) - 40);
+  const bridge = { points: [[48, -20], [48, 20]] as Vec2[], half: 3 }, past = (over?: () => (typeof bridge)[]) => slotCut(groups[0].run, sloped, { cover: groups[0].others, median: true, ...(over ? { over } : {}) })!.foot!.ext;
+  assert.ok(past()[1] >= 6 && past(() => [bridge])[1] <= 5 && past(() => [bridge])[1] >= 1, `runs on ${past()[1]} m, ${past(() => [bridge])[1]} m before a bridge`);
+  assert.equal(past(() => [bridge])[0], past()[0], 'the other mouth keeps its own');
   assert.ok(Math.abs(slot.left[10] - 6.5) < 0.01 && Math.abs(slot.right[10] - 2.5) < 0.01, `reach ${slot.left[10]} left, ${slot.right[10]} right`);
   assert.equal(slot.foot?.side, 1);
   const zs = cutMeshes(slot, () => true).foot.positions.filter((_, i) => i % 3 === 2);

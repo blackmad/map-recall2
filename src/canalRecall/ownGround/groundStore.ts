@@ -37,7 +37,7 @@ import { openUnderFootbridges, shoreLevelsFromWater, waterZAt, type OpeningDeck,
 import { openUnderHouseboats, type Boat } from './moorings.js';
 import type { CellDetail, CellInput } from './groundCell.js';
 import { farBlockCells, type FarBlockInput } from './farRing.js';
-import { cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
+import { bridgeRoads, cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
 import { CROSSINGS, crossingIndex, insideRing, slopeOf, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
 import { MODEL_ENVELOPES_PATH, RAIL_DECK_DEPTH_M, type EnvelopeRecord, type ModelEnvelopesFile } from './levels/envelopes.js';
 import { LEVELS_HEIGHTS_PATH, levelsDrawn, outsideLevelsOff, withLevelHeights, type LevelHeightsFile } from './levels/levelHeights.js';
@@ -952,8 +952,9 @@ export class GroundStore {
         // A covered passage record (crossings.ts game.passage) plans its slot in its first portal's cell.
         if (!osm?.ways.some(w => isTunnelTags(w.tags) || w.tags.railway === 'rail') && !this.crossings?.passageIn(this.cellRect(n))) return;
         const [x0, y0, x1, y1] = this.cellRect(n), box: Rect = [x0 - CUT_REACH_M, y0 - CUT_REACH_M, x1 + CUT_REACH_M, y1 + CUT_REACH_M];
-        const [around, railCells] = await Promise.all([
+        const [around, osms, railCells] = await Promise.all([
           Promise.all(GroundStore.neighbours(n).map(k => this.cutWaysOf(k))),
+          Promise.all(GroundStore.neighbours(n).map(k => this.osmCell(k))),
           Promise.all(GroundStore.neighbours(n).map(k => this.railCell(k).catch(() => [] as RailWay[]))),
           this.ensureRelief(box),
         ]);
@@ -972,7 +973,7 @@ export class GroundStore {
           // settles overlaps between plans by key; otherwise a way is scanned once, by the first plan to reach it.
           const skip = this.det ? new Set<number>() : this.cutScanned;
           const fine = loadSliceOn('ground') && pageFrameBudget() !== null;
-          const steps = planCutsSteps(ways, this.plannerRelief ?? this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
+          const steps = planCutsSteps(ways, this.plannerRelief ?? this.surface.relief, inCell, skip, box, { portalEnds: this.options.portalEnds !== false, rampGaps: this.options.rampGaps !== false, portalSanity: this.options.portalSanity !== false, rails: railLines, over: () => bridgeRoads(osms.flatMap(o => o?.ways ?? []), q => toLocal(q[0], q[1])), ...(fine ? { fine: true } : {}) }), pace = pacer(this.options.paceMs, 'cuts-plan');
           const scannedBefore = this.planTrace ? new Set(this.cutScanned) : null;
           for (let r = steps.next(); ; r = steps.next()) {
             if (r.done) {
