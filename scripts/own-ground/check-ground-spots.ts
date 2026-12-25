@@ -17,7 +17,7 @@ import { auditCell } from '../../src/canalRecall/ownGround/groundAudit.ts';
 import { FEEDBACK_GROUND_SPOTS, GROUND_SPOTS, GROUND_SPOT_RADIUS_M } from '../../src/canalRecall/ownGround/groundRegressions.ts';
 import { R2_GROUND_PROBES, R2_GROUND_SPOTS, R2_ROAD_PROBES, R2_ZFIGHT_M2 } from '../../src/canalRecall/ownGround/r2GroundRegressions.ts';
 import { OPEN_GROUND_LAYER } from '../../src/canalRecall/ownGround/groundSurface.ts';
-import { layersAt } from '../../src/canalRecall/ownGround/groundCell.ts';
+import { layersAt, type GroundLayer } from '../../src/canalRecall/ownGround/groundCell.ts';
 import { bridgeFeedbackRegressions } from './bridge-feedback-pins.ts';
 import { CROSSINGS } from '../../src/canalRecall/ownGround/crossings.ts';
 import { pointInRing } from '../../src/canalRecall/ownGround/decks.ts';
@@ -56,7 +56,8 @@ export const SPOT_SHARD_M2: Record<string, number> = {
   'radarweg-south-abutment': 8494, // 9,303
 };
 /** Kranenbergpad's ground under the ring and rail decks (G0: float 2,041, poke > 5 cm 93 at the best tile). */
-const KRANENBERG = { floatM2: 400, pokeSevereM2: 900 };
+/** 400 until 2026-12-22, when the audit still counted a bridge ramp and its slope as floating ground (GroundSurface.meant); 313 m2 measured then. */
+const KRANENBERG = { floatM2: 340, pokeSevereM2: 900 };
 const SLACK = 1.05;
 /** The Bilderdijkgracht end quay at De Clercqstraat (feedback 7be6c55a): the spot, the quay line's ends (m from the
  *  spot, east and north), a point under the bridge west of its pillar, and the wall the quay keeps outside the opening. */
@@ -75,7 +76,9 @@ async function feedbackPlaces(store: GroundStore): Promise<void> {
   for (const s of FEEDBACK_GROUND_SPOTS) { const [x, y] = toLocal(s.lng, s.lat), k = store.cellAt(x, y); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(s); }
   for (const [key, spots] of [...byCell].sort((a, b) => a[0].localeCompare(b[0]))) {
     const input = await store.cellInput(key, 0), cell = buildCell(input);
-    const audit = auditCell({ cell, dtm: store.surface.relief, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: s.r }; }), noTJunctions: true });
+    // The next square's parks reach over the border and are drawn whole: the Spaarndammerbuurt's is 8,200 m2 of one (2026-12-22).
+    const next = input.osmAround.flatMap(o => o.areas).map(a => a.rings.map(r => r.map(p => toLocal(p[0], p[1]))));
+    const audit = auditCell({ cell, neighbour: (x, y) => next.some(([outer, ...holes]) => pointInRing(outer, x, y) && !holes.some(h => pointInRing(h, x, y))), dtm: store.surface.relief, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: s.r }; }), noTJunctions: true });
     for (const s of spots) {
       const d = audit.windows[s.id].d, cap = s.shardM2 * SLACK;
       const line = `${s.id} [${s.notes.join(' ')}]: shard ${d.shardM2.toFixed(0)} m2 within ${s.r} m (poke ${d.pokeM2.toFixed(0)}, > 5 cm ${d.pokeSevereM2.toFixed(0)}, z-fight ${d.zfightM2.toFixed(0)}, crack ${d.crackM2.toFixed(0)}, float ${d.floatM2.toFixed(0)}, thin ${d.thinM2.toFixed(0)})`;
@@ -116,7 +119,7 @@ async function main(): Promise<void> {
   for (const s of GROUND_SPOTS) { if (only && s.id !== only) continue; const [x, y] = toLocal(s.lng, s.lat), k = store.cellAt(x, y); (byCell.get(k) ?? byCell.set(k, []).get(k)!).push(s); }
   for (const [key, spots] of byCell) {
     const input = await store.cellInput(key, 0), cell = buildCell(input);
-    const audit = auditCell({ cell, dtm: store.surface.relief, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: GROUND_SPOT_RADIUS_M }; }), noTJunctions: true });
+    const audit = auditCell({ cell, dtm: store.surface.meant, windows: spots.map(s => { const [x, y] = toLocal(s.lng, s.lat); return { id: s.id, x, y, r: GROUND_SPOT_RADIUS_M }; }), noTJunctions: true });
     for (const s of spots) {
       const d = audit.windows[s.id].d, cap = SPOT_SHARD_M2[s.id] * SLACK;
       check(d.shardM2 <= cap, `${s.id}: shard ${d.shardM2.toFixed(0)} m2 <= ${cap.toFixed(0)} (float ${d.floatM2.toFixed(0)}, poke ${d.pokeM2.toFixed(0)}, z-fight ${d.zfightM2.toFixed(0)}, thin ${d.thinM2.toFixed(0)})`);
@@ -197,6 +200,9 @@ async function main(): Promise<void> {
   await bridgeFeedbackRegressions(read, check);
   await feedbackPlaces(store);
   await seamTearPlaces(store);
+  await streetsUnderBridges(store);
+  await wholeFloor(store);
+  await laneColours(store);
   console.log(failed ? `${failed} ground spot pin(s) failed` : 'ground spot pins passed');
   if (failed) process.exitCode = 1;
 }
@@ -208,6 +214,48 @@ async function seamTearPlaces(store: GroundStore): Promise<void> {
     const t = seamTears(buildCell(await store.cellInput(key, 0)).layers);
     const m2 = t.list.reduce((a, e) => a + (Math.hypot(e.x - x, e.y - y) <= s.r ? e.m2 : 0), 0);
     check(m2 <= s.maxM2, `${s.id} (${s.notes.join(', ')}): seam tears ${m2.toFixed(3)} m2 within ${s.r} m <= ${s.maxM2}`);
+    store.forgetCells(new Set(GroundStore.neighbours(key)));
+  }
+}
+/**
+ * Paving that lies under a high bridge is drawn there (groundCell carryLand, 2026-12-22): the bridge's rise was measured
+ * from the riding surface, which is the bridge itself, so it counted as lying on the ground and the street under it was cut.
+ */
+const UNDER_BRIDGE: readonly { id: string; lng: number; lat: number; layer: GroundLayer; what: string }[] = [
+  { id: 'westerdokskade-berm', lng: 4.890238, lat: 52.382071, layer: 'paving', what: 'the strip between the red path and the clinkers, ragged where the cut ended' },
+];
+async function streetsUnderBridges(store: GroundStore): Promise<void> {
+  for (const s of UNDER_BRIDGE) {
+    const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y), { hits } = layersAt(buildCell(await store.cellInput(key, 0)), x, y);
+    const deck = hits.find(h => h.layer === 'deckBody')?.z ?? -Infinity, street = hits.find(h => h.layer === s.layer && h.z < deck - 2);
+    check(!!street, `${s.id}: ${s.layer} under the bridge (${s.what}); found ${hits.map(h => `${h.layer}@${h.z.toFixed(2)}`).join(' ')}`);
+    store.forgetCells(new Set(GroundStore.neighbours(key)));
+  }
+}
+/** Strips between two greens that the coarse land grid stepped over: the sky showed there (edgeSquares.ts, 2026-12-22). */
+const FLOOR_SPOTS: readonly { id: string; lng: number; lat: number }[] = [
+  { id: 'bosch-van-drakesteinpad-strip', lng: 4.778539, lat: 52.372163 }, // 158 m2 open
+  { id: 'nigtevechtsepad-strip', lng: 5.022866, lat: 52.283985 }, // 104 m2
+  { id: 'meadow-strip-cell-7-3', lng: 4.809922, lat: 52.400182 }, // 108 m2
+];
+async function wholeFloor(store: GroundStore): Promise<void> {
+  for (const s of FLOOR_SPOTS) {
+    const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y), { hits } = layersAt(buildCell(await store.cellInput(key, 0)), x, y);
+    check(hits.some(h => !h.cut), `${s.id}: a floor between the greens; found ${hits.map(h => h.layer).join(' ') || 'nothing'}`);
+    store.forgetCells(new Set(GroundStore.neighbours(key)));
+  }
+}
+/** Bike strips by street photo: plain ones carry no red layer, really red ones keep it (darkLanes.ts). */
+const LANE_SPOTS: readonly { id: string; lng: number; lat: number; red: boolean }[] = [
+  { id: 'haarlemmerstraat-ekoplaza', lng: 4.889975, lat: 52.381124, red: false }, // David 2026-12-22: "broken bike lane"
+  { id: 'tweede-nassaustraat', lng: 4.877483, lat: 52.38297, red: false },
+  { id: 'kinkerstraat', lng: 4.861649, lat: 52.364592, red: true },
+  { id: 'olympiaweg', lng: 4.860824, lat: 52.347073, red: true }, // OSM still says black
+];
+async function laneColours(store: GroundStore): Promise<void> {
+  for (const s of LANE_SPOTS) {
+    const [x, y] = toLocal(s.lng, s.lat), key = store.cellAt(x, y), { hits } = layersAt(buildCell(await store.cellInput(key, 0)), x, y);
+    check(hits.length > 0 && hits.some(h => h.layer === 'cycle') === s.red, `${s.id}: a ${s.red ? 'red' : 'plain'} bike strip; found ${hits.map(h => h.layer).join(' ') || 'nothing'}`);
     store.forgetCells(new Set(GroundStore.neighbours(key)));
   }
 }

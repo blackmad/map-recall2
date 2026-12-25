@@ -54,26 +54,29 @@ export function wgZone(g: {len: number; yb: number; yt: number}): Zone {
 }
 /**
  * The cast-iron gallery (gaanderij) along a wing's side: a white deck at 4.6-4.95 m standing `depth` out on slender columns,
- * an arched valance under the deck between the columns (drawn as a band), a rail on the deck. `s0..s1` along the front.
+ * an arched valance under the deck between the columns (drawn as a band), a rail on the deck. `s0..s1` along the front;
+ * `floor` is the height of the tiled floor under it (absent: columns from the ground, no floor).
  */
-export function wgGallery(s0: number, s1: number, depth = 2.2, pitch = 3.6) {
+export function wgGallery(s0: number, s1: number, depth = 2.2, pitch = 3.6, floor = 0) {
   return (b: BuildingTools, F: FR) => {
     // the deck runs 1.5 m into the wall so it stays seated where the wall bows off the measured line
     for (let t = s0; t < s1 - 1e-6; t += 12) boxBandOut(b, F, t, Math.min(s1, t + 12), 4.6, 4.95, -1.5, depth);
     longBand(b, F, s0, s1, 5.6, 5.68, depth - 0.05, WG.iron);
     const n = Math.max(1, Math.round((s1 - s0) / pitch)), p = (s1 - s0) / n;
+    // the tiled floor the ground-storey doors open on, in 12 m lengths as the deck
+    if (floor > 0) for (let t = s0; t < s1 - 1e-6; t += 12) boxBandOut(b, F, t, Math.min(s1, t + 12), 0, floor, -0.3, depth, WG.stone);
     for (let k = 0; k <= n; k++) {
       const s = s0 + k * p;
       // the column standing at the deck's outer edge: a box from depth-0.2 to depth out
-      boxBandOut(b, F, s - 0.09, s + 0.09, 0, 4.6, depth - 0.2, depth - 0.02);
+      boxBandOut(b, F, s - 0.09, s + 0.09, floor, 4.6, depth - 0.2, depth - 0.02);
       boxBandOut(b, F, s - 0.06, s + 0.06, 4.95, 5.6, depth - 0.15, depth - 0.05);
     }
   };
 }
 /** A box from `o0` to `o1` out of the wall (boxBand starts at the wall). */
-function boxBandOut(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number) {
+function boxBandOut(b: BuildingTools, F: FR, t0: number, t1: number, y0: number, y1: number, o0: number, o1: number, col: Col = WG.iron) {
   const f = F.f, shift = {f: {...f, origin: [f.origin[0] + f.n[0] * o0, f.origin[1] + f.n[1] * o0] as P2}, len: F.len};
-  boxBand(b, shift, t0, t1, y0, y1, o1 - o0, WG.iron);
+  boxBand(b, shift, t0, t1, y0, y1, o1 - o0, col);
 }
 
 /**

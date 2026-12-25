@@ -65,9 +65,10 @@ export function drawnTone(c: readonly number[], search?: string): [number, numbe
  * (exposure 1.35), so since 2026-12-22 every tone drew lighter than its palette value. On the sunlit surfaces of 45 places
  * on the city's aerial photo (2026-12-23, scripts/own-ground/measure-surface-tones.ts) asphalt has luma 156 to 175, road
  * clinker and paving about 150 and grass about 117: road look B's asphalt and clinker (95 and 107) are under that and stay lifted, with the
- * paint and rails on them; water is matched to photos of its own.
+ * paint and rails on them; water is matched to photos of its own. The pavings read off street photos (paving-v1) stay
+ * lifted too: their scans were tuned beside panoramas as the lifted light draws them.
  */
-const KEEPS_LIFT: ReadonlySet<string> = new Set(['asphalt', 'klinker', 'parking', 'paint', 'tram', 'track', 'ballast', 'water', 'pond']);
+const KEEPS_LIFT: ReadonlySet<string> = new Set(['asphalt', 'klinker', 'parking', 'paint', 'tram', 'track', 'ballast', 'water', 'pond', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab']);
 export const keepsLift = (layer: string): boolean => KEEPS_LIFT.has(layer);
 
 /**

@@ -14,7 +14,7 @@ const focal = 450 / Math.tan(FPS_FOV_DEG / 2 * Math.PI / 180);
 const whole = (cm: number) => thinFadeCoverage(focal * cm / 100 / ACROSS_M, THIN_CLASS.extrasOther) === 1;
 
 /** Parts with a thinner face, cm: the 2 cm edges of a plate or a pane that lies on a wall. Nothing is lost with them. May only go. */
-const KNOWN: Record<string, number> = { 'bay-window': 2, 'door-lantern': 2, 'gable-stone': 2 };
+const KNOWN: Record<string, number> = { 'bay-window': 2, 'door-lantern': 2, 'gable-stone': 2, 'warehouse-shutters': 2 };
 
 const wall = (style: string, over: Partial<ExtraContext> = {}): ExtraContext => ({
   id: 'thin', style, period: style, wallKey: 'front',

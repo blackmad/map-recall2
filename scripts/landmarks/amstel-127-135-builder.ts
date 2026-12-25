@@ -1,10 +1,10 @@
 import type {BuildingTools} from './cultural-builders';
 import {slab, poly} from './nearbar-kit';
 import {type Col, type OpenOpts, type FR} from './modern-front-kit';
-import {buildHandBlock, mergeGableHalves, flushFront, retailBay, ribbon, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win} from './hand-block-kit';
+import {buildHandBlock, drawHoistBeam, mergeGableHalves, flushFront, retailBay, ribbon, roofSlope, squareFrontTops, type Front, type FrontTop, type P2, type Win} from './hand-block-kit';
 import {dropDoubledWalls} from './leliman-tugela-builder';
 import {cornice, weldTJunctions} from './canal-front-kit';
-import {neckGable} from './neck-gable';
+import {scrollNeckGable} from './canal-gables';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {houseShells} from './canal-ensemble-kit';
 import source from './amstel-127-135-footprints.json';
@@ -131,7 +131,7 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
     ownEdge: true,
     segs: [
       // 127: neck gable, raised ground floor
-      {s: [0, 4.18], bands: [[1.9, C.plinth], [99, C.brick]], wins: [
+      {s: [0, 4.18], bands: [[1.9, C.plinth], [99, C.charcoal]], wins: [
         sash(1.3, 1.75, [2.9, 5.2], 2), {s: 3.35, w: 1.0, y: [2.2, 4.3], o: DOOR()}, {s: 3.35, w: 1.0, y: [4.4, 5.1], o: GLASS(1)},
         sash(1.1, 1.35, R1), sash(2.95, 1.45, R1),
         sash(0.65, 0.7, R2, 1), sash(1.95, 0.85, R2), sash(3.3, 0.8, R2, 1),
@@ -183,10 +183,9 @@ export function buildAmstel127135(_w: number, _d: number, b: BuildingTools) {
     ],
     extra: (t, F) => {
       // 127: neck gable over the 10.5 m shoulder line, its window in the neck; the stoop shared with 129
-      neckGable(t, F.f, {x0: 0.02, x1: 4.16, axis: 2.05, neckHalf: 0.85, shoulderY: 10.5, clawTopY: 12.0, corniceY: 13.15, corniceH: 0.22,
-        corniceHalf: 1.05, apexY: 14.3, crown: 'segment', footScroll: false, thick: 0.4}, {wall: C.brick, trim: C.stone, neck: C.brick});
-      slab(t, F.f, 2.05, 11.0, 0.8, 0.85, 0.06, C.dark, 0);
-      slab(t, F.f, 2.05, 10.95, 0.95, 0.06, 0.1, C.frame, 0);
+      scrollNeckGable(t, F.f, {x0: 0.02, x1: 4.16, axis: 2.05, neckHalf: 0.9, shoulderY: 10.5, clawTopY: 12.3, corniceY: 12.8, corniceH: 0.22, corniceHalf: 1.08, apexY: 13.4, crown: 'segment', thick: 0.45},
+        {flush: true, brick: C.charcoal, stone: C.stone, frame: C.frame, scroll: 0.3, wingTop: 0.2, crownHalf: 0.8, ledge: true, tympanum: C.charcoal, crest: {kind: 'palmette', h: 0.4}, lights: [{s: 2.05, w: 0.9, y: [10.62, 11.6], cols: 2, rows: 2, sill: C.stone}]});
+      drawHoistBeam(t, F, 2.05, 12.2, {c: C.stone, hookC: C.dark, hook: {}});
       slab(t, F.f, 3.95, 0, 3.3, 2.2, 1.6, C.plinth, -0.1);
       for (let k = 1; k <= 6; k++) for (const side of [-1, 1]) slab(t, F.f, 3.95 + side * (1.65 + 0.15 + 0.3 * (k - 1)), 0, 0.3, 2.2 - k * 0.32, 1.6, C.plinth, -0.1);
       doorCase(t, F, 3.35, 1.0, 2.2, 5.15, 0.14); doorCase(t, F, 4.85, 0.9, 2.2, 5.15, 0.14);

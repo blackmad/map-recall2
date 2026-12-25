@@ -2,29 +2,232 @@
   "id": "ij-toren",
   "detachedStructures": [
     {
-      "box": [-56, 22.5, -44.5, 32],
-      "evidence": "Glazed stair/lift entrance pavilion of the Piet Heinkade car park, standing on the pavement ~12 m south of the terminal (panoramas recording_2025-06-16_09-52-43_02209 heading 121 and _02200 heading 274: artifacts/landmark-lanes/ij-toren/new/s3.jpg, s4.jpg). BAG/3DBAG carry it as a separate part of the terminal pand."
+      "box": [
+        -58.1,
+        22.4,
+        -45.0,
+        31.0
+      ],
+      "evidence": "Glass pavilion of the Piet Heinkade car park and the three bent ventilation pipes west of it, standing on the forecourt (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0). BAG/3DBAG carry the pavilion as a separate part of the terminal pand."
     },
     {
-      "box": [-41, 27.5, -35, 33],
-      "evidence": "Three free-standing grey car-park ventilation chimneys beside the glass pavilion (same panoramas, s3.jpg and s4.jpg); 3DBAG part 548-553."
+      "box": [
+        -39.2,
+        27.8,
+        -35.1,
+        33.9
+      ],
+      "evidence": "The three bent ventilation pipes east of the pavilion (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0)."
+    },
+    {
+      "box": [
+        -31.3,
+        27.1,
+        -26.5,
+        30.5
+      ],
+      "evidence": "A flagpole of the row before the terminal's head building (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0)."
+    },
+    {
+      "box": [
+        -25.9,
+        28.7,
+        -21.0,
+        32.1
+      ],
+      "evidence": "A flagpole of the row before the terminal's head building (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0)."
+    },
+    {
+      "box": [
+        -20.4,
+        30.2,
+        -15.6,
+        33.7
+      ],
+      "evidence": "A flagpole of the row before the terminal's head building (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0)."
+    },
+    {
+      "box": [
+        -14.9,
+        31.8,
+        -10.1,
+        35.3
+      ],
+      "evidence": "A flagpole of the row before the terminal's head building (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0)."
+    },
+    {
+      "box": [
+        -9.5,
+        33.4,
+        -4.6,
+        36.8
+      ],
+      "evidence": "A flagpole of the row before the terminal's head building (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0)."
+    },
+    {
+      "box": [
+        -4.0,
+        35.0,
+        0.9,
+        38.4
+      ],
+      "evidence": "A flagpole of the row before the terminal's head building (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0)."
     }
   ],
   "throughPassages": [
     {
       "axisBearing": 16,
-      "corridor": [[63.9, -14.1], [165.9, 15.1], [168.1, 7.4], [66.1, -21.8]],
+      "corridor": [
+        [
+          63.9,
+          -14.1
+        ],
+        [
+          165.9,
+          15.1
+        ],
+        [
+          168.1,
+          7.4
+        ],
+        [
+          66.1,
+          -21.8
+        ]
+      ],
       "evidence": "Quay arcade east of the tower: a roofed steel canopy on free-standing white columns, open to the quay, in front of the glass-block wall (ref-east.jpg, panorama TMX7316010203-002532_pano_0000_002471, 2022). The footprint edge is the canopy edge; the glass-block wall stands ~6.3 m behind it, 0.3 m beyond the 6 m portico reach of the see-through check."
     },
     {
       "axisBearing": 106,
-      "corridor": [[63.9, -14.1], [165.9, 15.1], [168.1, 7.4], [66.1, -21.8]],
+      "corridor": [
+        [
+          63.9,
+          -14.1
+        ],
+        [
+          165.9,
+          15.1
+        ],
+        [
+          168.1,
+          7.4
+        ],
+        [
+          66.1,
+          -21.8
+        ]
+      ],
       "evidence": "Both ends of the same east quay arcade are open: the covered walkway runs on along the glass-block wall past the canopy end (ref-east.jpg looks along it to the open far end, panorama TMX7316010203-002532_pano_0000_002471, 2022)."
     },
     {
       "axisBearing": 16,
-      "corridor": [[-96.9, -61.0], [58.1, -16.6], [56.8, -11.8], [-98.2, -56.2]],
+      "corridor": [
+        [
+          -96.9,
+          -61.0
+        ],
+        [
+          58.1,
+          -16.6
+        ],
+        [
+          56.8,
+          -11.8
+        ],
+        [
+          -98.2,
+          -56.2
+        ]
+      ],
       "evidence": "North quay colonnade of the terminal: the footprint edge is the outer line of white steel columns carrying the glazed gallery; the brick wall with its windows, portholes and sliding gates stands about 3.7 m behind it, open to the quay (artifacts/landmark-lanes/ij-toren/new/q1.jpg, q3.jpg from panorama TMX7316010203-002532_pano_0000_002584, 2022; ref-north.jpg, 2016). Column pitch is not measurable from the photographs, so the model does not claim the dense column spacing the see-through check's portico rule needs."
+    },
+    {
+      "axisBearing": 16,
+      "corridor": [
+        [
+          -54.8,
+          11.2
+        ],
+        [
+          -30.2,
+          18.3
+        ],
+        [
+          -31.7,
+          23.6
+        ],
+        [
+          -56.3,
+          16.4
+        ]
+      ],
+      "evidence": "The forecourt under the entrance's suspended canopy is open: the canopy hangs on rods from the glass front, nothing stands under it (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0). The BAG ring follows the canopy's edge."
+    },
+    {
+      "axisBearing": 106,
+      "corridor": [
+        [
+          -54.8,
+          11.2
+        ],
+        [
+          -30.2,
+          18.3
+        ],
+        [
+          -31.7,
+          23.6
+        ],
+        [
+          -56.3,
+          16.4
+        ]
+      ],
+      "evidence": "The forecourt under the entrance's suspended canopy is open: the canopy hangs on rods from the glass front, nothing stands under it (panoramas recording_2025-06-17_09-10-34_01434 heading 0 and _01428 heading 0). The BAG ring follows the canopy's edge."
+    },
+    {
+      "axisBearing": 16,
+      "corridor": [
+        [
+          -98.1,
+          -1.4
+        ],
+        [
+          -69.7,
+          6.8
+        ],
+        [
+          -70.5,
+          9.7
+        ],
+        [
+          -98.9,
+          1.5
+        ]
+      ],
+      "evidence": "The pavement under the walkway with the picture strip is open (panoramas recording_2025-06-17_09-10-34_01447 heading 15 and _01440 heading 0). The BAG ring follows the walkway's edge."
+    },
+    {
+      "axisBearing": 106,
+      "corridor": [
+        [
+          -98.1,
+          -1.4
+        ],
+        [
+          -69.7,
+          6.8
+        ],
+        [
+          -70.5,
+          9.7
+        ],
+        [
+          -98.9,
+          1.5
+        ]
+      ],
+      "evidence": "The pavement under the walkway with the picture strip is open (panoramas recording_2025-06-17_09-10-34_01447 heading 15 and _01440 heading 0). The BAG ring follows the walkway's edge."
     }
   ],
   "name": "IJ-toren",
@@ -65,15 +268,20 @@
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
   "materialOverrides": {
-    "glass": "#3f6272",
-    "frame": "#8db6bf",
-    "dark": "#2a3d49",
-    "slate": "#43586e",
-    "copper": "#4f93a0",
-    "concrete": "#7d8283",
-    "white": "#cfd5d6",
-    "brick": "#a9553a",
-    "stone": "#c8c1b3"
+    "glass": "#4b595c",
+    "blue": "#45647c",
+    "frame": "#a9c7bd",
+    "white": "#cfd5d3",
+    "dark": "#2f393d",
+    "brick": "#7e4a3c",
+    "concrete": "#c6cac8",
+    "stone": "#c8c1b3",
+    "slate": "#59636a",
+    "red": "#b8372f",
+    "gold": "#e0b03a",
+    "green": "#3f8f63",
+    "pink": "#d0628f",
+    "bronze": "#2f4f9a"
   },
   "attribution": {
     "title": "IJ-toren",

@@ -16,6 +16,8 @@ import { shellStreets, shellProfiles } from '../world/shellBake.ts';
 import { EXTRACT, type Feature } from '../world/pipeline.ts';
 import { buildFeatureChunk, asPolygons, drawnOutline, ORIGIN } from '../../src/canalRecall/threeBuildingFeatures.ts';
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
+import { unpackRoofParts } from '../../src/canalRecall/roofParts.ts';
+import { takesRoofParts } from '../../src/canalRecall/roofPartsMesh.ts';
 import { openSeams, type SeamFootprint, type OpenSeam } from '../../src/canalRecall/partySeams.ts';
 
 const REPO_ROOT = new URL('../../', import.meta.url).pathname;
@@ -28,7 +30,11 @@ const KX = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), KY = 110_540;
 export function seamFootprints(f: Feature, pool: readonly Feature[]): SeamFootprint[] {
   const p = f.properties as Record<string, unknown>;
   const minM = Number(p.minHeight ?? 0) || 0, topM = Number(p.height ?? 0) || 0, eaves = p.roofPlanned ? Number(p.roofEavesHeightM) : 0;
-  return drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT)).map(poly => ({ id: String(p.id), minM, topM, ...(eaves > minM ? { eavesM: eaves } : {}), rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
+  // A building with separate roof parts is one volume per part: a wall over a lower part starts at that part's roof.
+  // The main part keeps its pitched roof, with the eaves as far under its own top (roofPartsMesh.ts withRoofParts).
+  const pieces = takesRoofParts(p) ? unpackRoofParts(p.roofParts, asPolygons(f.geometry as never)[0]?.[0]?.[0]) : null;
+  const volumes = pieces ? pieces.flatMap((q, i) => q.polygons.map(poly => ({ poly, top: q.heightM ?? topM, eaves: i ? 0 : eaves && eaves + (q.heightM ?? topM) - topM }))) : drawnOutline(f as never, pool as never, shellProfiles(REPO_ROOT)).map(poly => ({ poly, top: topM, eaves }));
+  return volumes.map(({ poly, top, eaves: from }) => ({ id: String(p.id), minM, topM: top, ...(from > minM ? { eavesM: from } : {}), rings: poly.map(ring => ring.map(([lng, lat]) => [(lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY] as [number, number])) }));
 }
 /** Landmark-covered pand and OSM part ids (covers.json `p`, `o`): their model draws them. */
 export function coveredPands(): Set<string> {

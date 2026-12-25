@@ -1,0 +1,18 @@
+{
+ "pair": "wn-cobbles-westermarkt",
+ "sheet": "/tmp/blind6-key",
+ "n": 4,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the grey setts on the side strip and the square match the photo where 2 has dark brown brick and near-white paving, but in both the main road is pinkish-tan where the photo's brick is darker grey-brown",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "e5bf84d528ba6ac0f1c592be5779960fd9d0d221",
+   "after": "3bfb1c00e4d112833ba821cee83e1b0bf1360633"
+  }
+ ],
+ "answer": "/tmp/blind6-key/answer.txt"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "funenpark-427",
+  "pand": "0363100012184743",
+  "replaces": "the large recipe of October 2026 (ordinary-0363100012184743), ribbon windows in a dark wall",
+  "identity": {
+    "addresses": "Cruquiuskade 45-309 and Funenpark; 350 verblijfsobjecten in the BAG",
+    "bouwjaar": 2002,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Warmteservice at Cruquiuskade 155 (openingstijden.nl); The Nail Spot lettered on 2025-06-19, no newer listing found"
+  },
+  "streetNAP": 0.86,
+  "partyWallBearings": [],
+  "throughPassages": [
+    {
+      "axisBearing": 178.9,
+      "corridor": [
+        [
+          -149.05,
+          119.1
+        ],
+        [
+          -143.85,
+          119.0
+        ],
+        [
+          -144.2,
+          100.51
+        ],
+        [
+          -149.4,
+          100.6
+        ]
+      ]
+    },
+    {
+      "axisBearing": 178.9,
+      "corridor": [
+        [
+          -93.86,
+          118.06
+        ],
+        [
+          -88.96,
+          117.97
+        ],
+        [
+          -89.31,
+          99.47
+        ],
+        [
+          -94.21,
+          99.56
+        ]
+      ]
+    },
+    {
+      "axisBearing": 178.9,
+      "corridor": [
+        [
+          -16.37,
+          116.6
+        ],
+        [
+          -4.78,
+          116.38
+        ],
+        [
+          -5.12,
+          97.89
+        ],
+        [
+          -16.72,
+          98.11
+        ]
+      ]
+    }
+  ],
+  "zeroAt": [
+    4.93075,
+    52.36752
+  ]
+}

@@ -1,0 +1,1217 @@
+{
+ "source": "Read by eye from Gemeente Amsterdam street panoramas (CC BY 4.0); see src/canalRecall/industrial/hallLook.ts",
+ "looks": {
+  "w548207839": {
+   "wall": "#e6e7e4",
+   "bands": [
+    {
+     "from": -4.2,
+     "to": -0.9,
+     "hex": "#5f6e76",
+     "posts": {
+      "every": 1.6,
+      "width": 0.14,
+      "hex": "#dfe1de"
+     }
+    },
+    {
+     "from": -0.9,
+     "to": 0,
+     "hex": "#f0f1ee",
+     "proud": 0.12
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "w548207840": {
+   "wall": "#e6e7e4",
+   "bands": [
+    {
+     "from": -4.2,
+     "to": -0.9,
+     "hex": "#5f6e76",
+     "posts": {
+      "every": 1.6,
+      "width": 0.14,
+      "hex": "#dfe1de"
+     }
+    },
+    {
+     "from": -0.9,
+     "to": 0,
+     "hex": "#f0f1ee",
+     "proud": 0.12
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "w548207841": {
+   "wall": "#e6e7e4",
+   "bands": [
+    {
+     "from": -4.2,
+     "to": -0.9,
+     "hex": "#5f6e76",
+     "posts": {
+      "every": 1.6,
+      "width": 0.14,
+      "hex": "#dfe1de"
+     }
+    },
+    {
+     "from": -0.9,
+     "to": 0,
+     "hex": "#f0f1ee",
+     "proud": 0.12
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "w806904235": {
+   "wall": "#e6e7e4",
+   "bands": [
+    {
+     "from": -4.2,
+     "to": -0.9,
+     "hex": "#5f6e76",
+     "posts": {
+      "every": 1.6,
+      "width": 0.14,
+      "hex": "#dfe1de"
+     }
+    },
+    {
+     "from": -0.9,
+     "to": 0,
+     "hex": "#f0f1ee",
+     "proud": 0.12
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "w199414695": {
+   "wall": "#e6e7e4",
+   "bands": [
+    {
+     "from": -4.2,
+     "to": -0.9,
+     "hex": "#5f6e76",
+     "posts": {
+      "every": 1.6,
+      "width": 0.14,
+      "hex": "#dfe1de"
+     }
+    },
+    {
+     "from": -0.9,
+     "to": 0,
+     "hex": "#f0f1ee",
+     "proud": 0.12
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "w1239504124": {
+   "wall": "#75664e",
+   "bands": [
+    {
+     "from": 1.95,
+     "to": 2.6,
+     "hex": "#38444a",
+     "posts": {
+      "every": 2.4,
+      "width": 0.12,
+      "hex": "#c9ccc8"
+     }
+    },
+    {
+     "from": -1.2,
+     "to": 0,
+     "hex": "#a9a69c",
+     "proud": 0.35
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "w1239504127": {
+   "wall": "#75664e",
+   "bands": [
+    {
+     "from": 1.95,
+     "to": 2.6,
+     "hex": "#38444a",
+     "posts": {
+      "every": 2.4,
+      "width": 0.12,
+      "hex": "#c9ccc8"
+     }
+    },
+    {
+     "from": -1.2,
+     "to": 0,
+     "hex": "#a9a69c",
+     "proud": 0.35
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "passage:w277270888:0": {
+   "wall": "#75664e",
+   "bands": [
+    {
+     "from": 1.6,
+     "to": 2.15,
+     "hex": "#38444a",
+     "posts": {
+      "every": 2.4,
+      "width": 0.12,
+      "hex": "#c9ccc8"
+     }
+    },
+    {
+     "from": -0.8,
+     "to": 0,
+     "hex": "#a9a69c",
+     "proud": 0.35
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "passage:w277270888:1": {
+   "wall": "#75664e",
+   "bands": [
+    {
+     "from": 1.6,
+     "to": 2.15,
+     "hex": "#38444a",
+     "posts": {
+      "every": 2.4,
+      "width": 0.12,
+      "hex": "#c9ccc8"
+     }
+    },
+    {
+     "from": -0.8,
+     "to": 0,
+     "hex": "#a9a69c",
+     "proud": 0.35
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "passage:w277270889:0": {
+   "wall": "#75664e",
+   "bands": [
+    {
+     "from": 1.6,
+     "to": 2.15,
+     "hex": "#38444a",
+     "posts": {
+      "every": 2.4,
+      "width": 0.12,
+      "hex": "#c9ccc8"
+     }
+    },
+    {
+     "from": -0.8,
+     "to": 0,
+     "hex": "#a9a69c",
+     "proud": 0.35
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00806"
+  },
+  "w1239504106": {
+   "wall": "#e2e4e1",
+   "bands": [
+    {
+     "from": 0.6,
+     "to": 3.0,
+     "hex": "#3f4a50",
+     "posts": {
+      "every": 3,
+      "width": 0.2,
+      "hex": "#d3d6d3"
+     }
+    },
+    {
+     "from": 3.0,
+     "to": 3.7,
+     "hex": "#c4c7c3",
+     "proud": 0.25
+    },
+    {
+     "from": 5.6,
+     "to": 7.6,
+     "hex": "#56646c",
+     "posts": {
+      "every": 1.5,
+      "width": 0.12,
+      "hex": "#dfe1de"
+     }
+    }
+   ],
+   "photo": "recording_2025-07-14_12-49-24_00930"
+  },
+  "w807090334": {
+   "wall": "#e4e6e3",
+   "bands": [
+    {
+     "from": 0.4,
+     "to": 3.0,
+     "hex": "#2f383d",
+     "posts": {
+      "every": 4,
+      "width": 0.45,
+      "hex": "#dcdedb"
+     }
+    },
+    {
+     "from": 3.0,
+     "to": 3.6,
+     "hex": "#eceeeb",
+     "proud": 0.2
+    },
+    {
+     "from": 3.6,
+     "to": 7.3,
+     "hex": "#46545e",
+     "posts": {
+      "every": 1.5,
+      "width": 0.1,
+      "hex": "#8b979c"
+     }
+    }
+   ],
+   "photo": "recording_2024-09-05_05-59-45_10497"
+  },
+  "w806961002": {
+   "wall": "#e4e6e3",
+   "bands": [
+    {
+     "from": 0.3,
+     "to": 3.2,
+     "hex": "#4a585e",
+     "posts": {
+      "every": 3,
+      "width": 0.25,
+      "hex": "#dfe1de"
+     }
+    },
+    {
+     "from": 3.2,
+     "to": 4.0,
+     "hex": "#f0f1ee",
+     "proud": 0.25
+    },
+    {
+     "from": 4.0,
+     "to": 7.3,
+     "hex": "#8fa3a6",
+     "posts": {
+      "every": 1.2,
+      "width": 0.12,
+      "hex": "#e6e8e5"
+     }
+    }
+   ],
+   "photo": "recording_2025-07-14_12-49-24_00891"
+  },
+  "w1487642121": {
+   "wall": "#2b302f",
+   "bands": [
+    {
+     "from": 5.0,
+     "to": 14.4,
+     "hex": "#3f6a5e",
+     "posts": {
+      "every": 1.8,
+      "width": 0.08,
+      "hex": "#2b302f"
+     }
+    }
+   ],
+   "photo": "b_20241211_1256_Track01_Sphere_00177"
+  },
+  "w806904232": {
+   "wall": "#4a4d4c",
+   "bands": [
+    {
+     "from": 0.25,
+     "to": 0.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 0.75,
+     "to": 1.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 3.25,
+     "to": 3.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 3.75,
+     "to": 4.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 6.25,
+     "to": 6.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 6.75,
+     "to": 7.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 9.25,
+     "to": 9.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 9.75,
+     "to": 10.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 12.25,
+     "to": 12.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 12.75,
+     "to": 13.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 15.25,
+     "to": 15.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 15.75,
+     "to": 16.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 18.25,
+     "to": 18.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 18.75,
+     "to": 19.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 21.25,
+     "to": 21.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 21.75,
+     "to": 22.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 24.25,
+     "to": 24.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 24.75,
+     "to": 25.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 27.25,
+     "to": 27.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 27.75,
+     "to": 28.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00754"
+  },
+  "w806904233": {
+   "wall": "#4a4d4c",
+   "bands": [
+    {
+     "from": 0.25,
+     "to": 0.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 0.75,
+     "to": 1.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 3.25,
+     "to": 3.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 3.75,
+     "to": 4.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 6.25,
+     "to": 6.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 6.75,
+     "to": 7.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 9.25,
+     "to": 9.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 9.75,
+     "to": 10.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 12.25,
+     "to": 12.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 12.75,
+     "to": 13.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 15.25,
+     "to": 15.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 15.75,
+     "to": 16.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 18.25,
+     "to": 18.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 18.75,
+     "to": 19.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 21.25,
+     "to": 21.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 21.75,
+     "to": 22.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 24.25,
+     "to": 24.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 24.75,
+     "to": 25.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 27.25,
+     "to": 27.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 27.75,
+     "to": 28.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00754"
+  },
+  "passage:w806904234:0": {
+   "wall": "#4a4d4c",
+   "bands": [
+    {
+     "from": 0.25,
+     "to": 0.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 0.75,
+     "to": 1.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 3.25,
+     "to": 3.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 3.75,
+     "to": 4.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 6.25,
+     "to": 6.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 6.75,
+     "to": 7.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 9.25,
+     "to": 9.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 9.75,
+     "to": 10.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 12.25,
+     "to": 12.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 12.75,
+     "to": 13.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 15.25,
+     "to": 15.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 15.75,
+     "to": 16.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 18.25,
+     "to": 18.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 18.75,
+     "to": 19.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 21.25,
+     "to": 21.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 21.75,
+     "to": 22.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 24.25,
+     "to": 24.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 24.75,
+     "to": 25.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 27.25,
+     "to": 27.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 27.75,
+     "to": 28.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00754"
+  },
+  "passage:w806904234:1": {
+   "wall": "#4a4d4c",
+   "bands": [
+    {
+     "from": 0.25,
+     "to": 0.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 0.75,
+     "to": 1.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 3.25,
+     "to": 3.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 3.75,
+     "to": 4.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 6.25,
+     "to": 6.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 6.75,
+     "to": 7.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 9.25,
+     "to": 9.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 9.75,
+     "to": 10.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 12.25,
+     "to": 12.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 12.75,
+     "to": 13.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 15.25,
+     "to": 15.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 15.75,
+     "to": 16.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 18.25,
+     "to": 18.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 18.75,
+     "to": 19.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 21.25,
+     "to": 21.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 21.75,
+     "to": 22.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 24.25,
+     "to": 24.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 24.75,
+     "to": 25.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 27.25,
+     "to": 27.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 27.75,
+     "to": 28.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00754"
+  },
+  "passage:w806904234:2": {
+   "wall": "#4a4d4c",
+   "bands": [
+    {
+     "from": 0.25,
+     "to": 0.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 0.75,
+     "to": 1.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 3.25,
+     "to": 3.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 3.75,
+     "to": 4.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 6.25,
+     "to": 6.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 6.75,
+     "to": 7.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 9.25,
+     "to": 9.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 9.75,
+     "to": 10.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 12.25,
+     "to": 12.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 12.75,
+     "to": 13.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 15.25,
+     "to": 15.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 15.75,
+     "to": 16.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 18.25,
+     "to": 18.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 18.75,
+     "to": 19.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 21.25,
+     "to": 21.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 21.75,
+     "to": 22.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 24.25,
+     "to": 24.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 24.75,
+     "to": 25.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    },
+    {
+     "from": 27.25,
+     "to": 27.75,
+     "hex": "#c9cbc6",
+     "proud": 0.3
+    },
+    {
+     "from": 27.75,
+     "to": 28.7,
+     "hex": "#8f999d",
+     "proud": 0.22,
+     "posts": {
+      "every": 0.5,
+      "width": 0.07,
+      "hex": "#b9c1c3"
+     }
+    }
+   ],
+   "photo": "recording_2025-09-29_14-53-32_00754"
+  }
+ }
+}

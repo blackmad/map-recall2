@@ -33,11 +33,12 @@
 // construction year (via `building-facts`), the rest is invented rhythm.
 
 import { seedIdOf } from './designUnits/drawProps.js';
+import { pandAreaOf, wholePandId } from './splitPands.js';
 import { measuredWallForYear, measuredWallsEnabled } from './look/measuredWalls.js';
 import { decodeWallRows, decodeWallRunHexes } from './look/wallRows.js';
 import { wallRunsOn } from './look/wallFamilies.js';
 import { CONTEXTUAL_BUILDING_COLOURS, FACADE_STYLE_COLOURS, PERIOD_FROM, materialWallDisplayPrior, type ContextualBuildingColour } from './look/palette.js';
-import { BUILDING_FACT_ZOOM, BUILDING_TYPES, drawnOwnerId, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
+import { BUILDING_FACT_ZOOM, BUILDING_TYPES, plausibleYear, shortBuildingId, type BuildingFactTile } from './buildingFacts.js';
 
 export const FACADE_STYLES = ['canal', 'c19', 'school', 'postwar', 'modern', 'tower'] as const;
 export type FacadeStyle = (typeof FACADE_STYLES)[number];
@@ -171,7 +172,8 @@ export function decorateFacade<T extends Feature>(feature: T): T {
   const heightM = Number(p.height), minHeightM = Number(p.minHeight) || 0;
   if (!Number.isFinite(heightM)) return feature;
   const year = Number.isFinite(Number(p.constructionYear)) && p.constructionYear !== null ? Number(p.constructionYear) : null;
-  const style = facadeStyleFor({ year, heightM, minHeightM, footprintM2: footprintAreaM2(feature.geometry) });
+  // The deck over a passage is the upper part of its house: it takes the house's style, not that of a 2.5 m high box.
+  const style = facadeStyleFor({ year, heightM, minHeightM: p.passage ? 0 : minHeightM, footprintM2: pandAreaOf(p) ?? footprintAreaM2(feature.geometry) });
   if (!style) return feature;
   const colours = FACADE_STYLE_COLOURS[style];
   // Design units (`?designUnits=1`): a segment member's wall family is its segment's (designUnits/drawProps.ts).
@@ -227,7 +229,7 @@ export function constructionYearEnricher(baseUrl: string, fetchImpl: typeof fetc
     return (features: Feature[]) => {
       if (!rows) return;
       for (const feature of features) {
-        const drawnId = String(feature.properties?.id ?? ''), id = drawnOwnerId(feature.properties);
+        const drawnId = String(feature.properties?.id ?? ''), id = wholePandId(feature.properties);
         const row = rows[shortBuildingId(drawnId)] ?? rows[shortBuildingId(id)];
         if (row && plausibleYear(row[0])) {
           feature.properties.constructionYear = row[0];

@@ -1,0 +1,39 @@
+{
+ "id": "keizersgracht-160-172",
+ "name": "Keizersgracht 160-172 and Leliegracht 36",
+ "heightMetres": 18,
+ "galleryView": {
+  "yawDeg": 60,
+  "pitchDeg": 10
+ },
+ "bagYear": 1730,
+ "surveyedSource": "BAG pand 0363100012169069 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 8 panden",
+ "identity": {
+  "addresses": "panden 0363100012169069 Leliegracht 36; 0363100012176481 Keizersgracht 172; 0363100012169072 Keizersgracht 170; 0363100012169073 Keizersgracht 168; 0363100012169251 Keizersgracht 166; 0363100012169074 Keizersgracht 164; 0363100012165024 Keizersgracht 162; 0363100012165025 Keizersgracht 160",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "bronze": "#4a4646",
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6b4a3d",
+  "pink": "#8e4a38",
+  "ochre": "#a5672f",
+  "red": "#8b3038"
+ },
+ "attribution": {
+  "title": "Keizersgracht 160-172 and Leliegracht 36",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  30,
+  300,
+  29,
+  299
+ ]
+}

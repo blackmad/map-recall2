@@ -52,7 +52,7 @@
     {
      "w": 0.255,
      "bays": 3,
-     "brick": "#c8ad7c",
+     "brick": "#c8b187",
      "frame": "#3c3a38",
      "windowShape": {
       "w": 0.45,
@@ -93,7 +93,7 @@
     {
      "w": 0.26,
      "bays": 3,
-     "brick": "#7a3a30",
+     "brick": "#7a514a",
      "frame": "#3c3c3c",
      "windowShape": {
       "w": 0.7,
@@ -110,7 +110,7 @@
     {
      "w": 0.23,
      "bays": 2,
-     "brick": "#cdb27e",
+     "brick": "#cdb68a",
      "frame": "#3c3a38",
      "windowShape": {
       "w": 0.85,
@@ -119,13 +119,25 @@
      }
     }
    ],
-   "storeys": 4
+   "storeys": 4,
+   "palette": {
+    "brick": "#7d6a60"
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
     60
    ],
-   "system": "brick-bay-grid"
+   "system": "brick-bay-grid",
+   "palette": {
+    "brick": "#7d6a60"
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
@@ -133,7 +145,7 @@
    ],
    "system": "brick-bay-grid",
    "palette": {
-    "brick": "#4a3a34",
+    "brick": "#7d6a60",
     "frame": "#6a5a4a"
    },
    "dressings": {
@@ -155,25 +167,147 @@
     "h": 0.55,
     "sill": 0.2
    },
-   "storeys": 4
+   "storeys": 4,
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
     80,
     82
    ],
-   "system": "brick-bay-grid"
+   "system": "brick-bay-grid",
+   "palette": {
+    "brick": "#7d6a60"
+   },
+   "hand": [
+    "palette"
+   ]
   },
   {
    "wallSurfaces": [
     36
    ],
-   "system": "brick-bay-grid"
+   "system": "brick-bay-grid",
+   "palette": {
+    "brick": "#7d6a60"
+   },
+   "hand": [
+    "palette"
+   ]
   }
  ],
- "otherWalls": "brick-bay-grid",
+ "roof": {
+  "material": "bitumen",
+  "tidy": {
+   "evidence": "triage 2026-12-22: 3DBAG roof scraps no photo shows"
+  }
+ },
+ "otherWalls": "like-fronts",
+ "courtyardWalls": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  37,
+  38,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107
+ ],
  "palette": {
-  "brick": "#5a4a44",
+  "brick": "#7d6a60",
   "frame": "#d8d4c8",
   "door": "#3a3634"
  },
@@ -181,6 +315,18 @@
  "layeredKit": true,
  "notes": [
   "Rows 2026-11-19 (lane narva-pilot-20261116): walls[0] from crop w01-320 (2018-06-21): four fronts at 5.3, 10.6 and 16.0 m of 20.8 m (yellow brick with three tall narrow windows and one pale-surround window, dark grey brick with pale frames, red brick with brick pilasters between the window columns, yellow brick with wide windows). walls[2] from w05-320: dark brown brick, brown frames, pale sill and head bands (its diamond brick panels over the doors: no kit part). walls[1] crop w04-321 (2017) shows the building under construction: nothing written.",
-  "The W wall (surfaces 12, 22) is left to otherWalls: its group read the set-back storey's 15.9 m eaves against the 12.9 m roof edge (eaves gate), and its crop w03-254 is 18 deg oblique."
- ]
+  "The W wall (surfaces 12, 22) is left to otherWalls: its group read the set-back storey's 15.9 m eaves against the 12.9 m roof edge (eaves gate), and its crop w03-254 is 18 deg oblique.",
+  "Triage pass 2026-12-22 (seen beside the street panorama): red-brown brick."
+ ],
+ "measured": {
+  "date": "2026-12-22",
+  "groups": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "otherWalls": true
+ }
 }

@@ -152,7 +152,7 @@ test('mesh: a stamped shed has no window or shop cells; a tank no window cells; 
       assert.ok(b.bare && b.industrial?.kind === 'shed' && !b.shop && !b.shopfront && !b.extras);
       const tank = meshBuildingFor(hall({ industrial: 'tank' }), look)!;
       assert.ok(tank.bare && tank.industrial?.kind === 'tank' && !tank.roof && !tank.flatRoof);
-      const office = meshBuildingFor(hall({ industrial: 'office' }), look)!;
+      const office = meshBuildingFor(hall({ id: 'NL.IMBAG.Pand.0000000000000001', industrial: 'office' }), look)!;
       assert.ok(!office.bare && office.layers && BAY_ENTRIES[office.layers.ground].kind === 'ground' && !office.shop);
     }
   } finally { delete g.__canalRecallIndustrialKit; }

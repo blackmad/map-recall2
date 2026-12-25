@@ -94,11 +94,23 @@ test('paving on what the photo shows as grass, a bare tree and a lone green pixe
 });
 
 test('a ceiling only falls', () => {
-  const c = (o: Partial<Counters>): Counters => ({ mismatch: 100, deckless: 0, steep: 50, cut: 20, blocked: 1, ...o });
+  const c = (o: Partial<Counters>): Counters => ({ mismatch: 100, deckless: 0, steep: 50, cut: 20, blocked: 1, hole: 0, gap: 30, hanging: 0, shard: 9, raised: 0, verge: 0, needle: 3, red: 0, ...o });
   const known = { panel: [], cells: { '0_0': c({}) } };
   assert.deepEqual(judgeCounters([{ key: '0_0', counters: c({ mismatch: 102 }) }], known).fails, []);
   const { fails, lower, next } = judgeCounters([{ key: '0_0', counters: c({ steep: 40, cut: 30, blocked: 2 }) }], known);
   assert.equal(fails.length, 2); assert.match(fails[0], /cut: 30, ceiling 20/); assert.match(fails[1], /blocked: 2/); assert.equal(lower.length, 1);
   assert.deepEqual(next['0_0'], c({ steep: 40 }));
+  assert.match(judgeCounters([{ key: '0_0', counters: c({ needle: 4, gap: 31 }) }], known).fails.join(), /^0_0 needle: 4, ceiling 3$/);
   assert.match(judgeCounters([{ key: '1_0', counters: c({}) }], known).fails[0], /no ceiling/);
+});
+
+test('a bike strip that is plain on the street is right in asphalt, any other cycle path is not', () => {
+  const road = { version: 2, key: '0_0', surfaces: [{ k: 'asphalt', c: 'carriage', h: 0, r: [encodeLine(box(0, 0, 40, 10))] }, { k: 'cycle', c: 'cycle', h: 0, r: [encodeLine(box(0, 10, 40, 12))] }], kerbs: [], coverWays: [] };
+  const seen = (name: string) => surveyRaster({
+    key: '0_0', waterAround: [], roadsAround: [road], project: (p: V) => p, osmAround: [],
+    osm: { ways: [{ id: 1, tags: { highway: 'tertiary', name, 'cycleway:left': 'lane' }, g: [[0, 5], [40, 5]] }], areas: [] },
+  } as never, r);
+  const grey = drawn({ asphalt: quad(all, 0) });
+  assert.equal(judge(r, seen('Distelweg'), grey, flat).pairs['cycle>road'], undefined);
+  assert.ok(judge(r, seen('Kinkerstraat'), grey, flat).pairs['cycle>road']! > 0);
 });

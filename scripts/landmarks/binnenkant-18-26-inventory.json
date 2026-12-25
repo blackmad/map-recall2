@@ -1,0 +1,208 @@
+{
+ "schemaVersion": 1,
+ "id": "binnenkant-18-26",
+ "pand": "0363100012182161",
+ "brief": "scripts/landmarks/binnenkant-18-26-brief.md",
+ "signature": [
+  "b23-gable",
+  "b25-neck",
+  "b19-mansard",
+  "b21-aprons",
+  "b26-attic"
+ ],
+ "walls": [
+  {
+   "tag": "w01-223",
+   "bearing": 223,
+   "lengthM": 6.2,
+   "centre": [
+    4.9041595,
+    52.373756
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_08-04-10_03999",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "b18-pui",
+     "kind": "other",
+     "where": "18: white pui with paired posts and a moulded cornice",
+     "approxSizeM": [
+      6.2,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "slabs, longBand"
+    },
+    {
+     "id": "b19-arches",
+     "kind": "relief",
+     "where": "19: stone arch fields with keystones over ground and first floor",
+     "approxSizeM": [
+      1.4,
+      0.5
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "plain fields; the tile mosaic is left off"
+    },
+    {
+     "id": "b19-mansard",
+     "kind": "other",
+     "where": "19: slate mansard with a pedimented white dormer and two small ones",
+     "approxSizeM": [
+      6.3,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "houseShells deck, slabs, poly"
+    },
+    {
+     "id": "b20-heads",
+     "kind": "window-shape",
+     "where": "20: round-headed ground floor, arch fields and segmental heads above",
+     "approxSizeM": [
+      1.4,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "pointed-head cut, ribbon rings"
+    },
+    {
+     "id": "b20-rail",
+     "kind": "other",
+     "where": "20: white balustrade on the cornice",
+     "approxSizeM": [
+      6.3,
+      0.75
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "slabs"
+    },
+    {
+     "id": "b21-aprons",
+     "kind": "relief",
+     "where": "21: white carved aprons and keystones at every window",
+     "approxSizeM": [
+      1.7,
+      0.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "stepped slabs; the scrolls are left off"
+    },
+    {
+     "id": "b22-door",
+     "kind": "other",
+     "where": "22: white round-headed door case with pilasters and a cornice",
+     "approxSizeM": [
+      2.6,
+      4.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "head cut, ribbon, slabs"
+    },
+    {
+     "id": "b23-gable",
+     "kind": "crest",
+     "where": "23: gable with straight sides to a square top, stone stripes and coping",
+     "approxSizeM": [
+      6.6,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "gableWall outline, slabs, ribbon"
+    },
+    {
+     "id": "b23-doors",
+     "kind": "other",
+     "where": "23: varnished oak double doors",
+     "approxSizeM": [
+      1.2,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "slabs"
+    },
+    {
+     "id": "b24-door",
+     "kind": "other",
+     "where": "24: white door case with a rayed fanlight",
+     "approxSizeM": [
+      2.1,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "slabs, ribbon rays"
+    },
+    {
+     "id": "b25-neck",
+     "kind": "crest",
+     "where": "25: neck gable with white claws and an arched crown",
+     "approxSizeM": [
+      5.6,
+      3.9
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "neckGable, discs; the carving on the claws is left off"
+    },
+    {
+     "id": "b26-hood",
+     "kind": "relief",
+     "where": "26: carved hood over the middle first-floor window",
+     "approxSizeM": [
+      2.2,
+      0.8
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "ledge and a plain curved panel"
+    },
+    {
+     "id": "b26-attic",
+     "kind": "crest",
+     "where": "26: attic with a plain middle, balusters and corner vases",
+     "approxSizeM": [
+      6.3,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001981_pano_0000_000534",
+     "how": "slabs, urn"
+    },
+    {
+     "id": "b26-lamp",
+     "kind": "lamp",
+     "where": "26: wall lantern on a bracket",
+     "approxSizeM": [
+      0.4,
+      0.9
+     ],
+     "plan": "skipped",
+     "seenIn": "b_20250108_1349_Track09_Sphere_00087",
+     "skip": {
+      "reason": "too-small",
+      "note": "one lantern 40 cm wide"
+     }
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

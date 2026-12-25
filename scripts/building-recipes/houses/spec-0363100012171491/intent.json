@@ -21,21 +21,16 @@
    "gable": "bell",
    "hoist": false,
    "id": "front0",
-   "shopfront": {
-    "colour": "#b02020",
-    "fascia": false,
-    "glazing": "transom",
-    "entrance": "left",
-    "stallriser": "low",
-    "displayWindows": 1,
-    "evidence": "red pui and door, 2022-04-26"
-   },
    "storeys": 4,
    "street": "Geldersekade",
    "tallGround": true,
    "windowHeights": "diminishing",
    "windowShare": 0.62,
-   "windows": "casement-toplight"
+   "windows": "casement-toplight",
+   "retailSlot": {
+    "paint": "#b02020",
+    "evidence": "red pui and door, 2022-04-26"
+   }
   }
  ],
  "roof": {

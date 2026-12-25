@@ -21,9 +21,9 @@
 //
 // `?stopIslands=1` (groundFixes.ts GROUND_TRIALS); off, nothing is drawn.
 import earcut from 'earcut';
-import { drapeTriangles, edgeWall, emptyMesh, ribbon, type MeshArrays } from './drape.js';
+import { edgeWall, emptyMesh, ribbon, type MeshArrays } from './drape.js';
 import type { HeightFn, Vec2 } from './surface.js';
-import { KERB_FACE_BOTTOM, type RoadIndex } from './roadSurfaces.js';
+import { drapeAdaptive, KERB_FACE_BOTTOM, type RoadIndex } from './roadSurfaces.js';
 import { LIFT } from './streets.js';
 import { linesThroughRing } from './zonePlateaus.js';
 
@@ -38,11 +38,17 @@ export const STOP_TRAM_M = 3.5;
 /** Share of the ring's length against road classes (carriage, parking, cycle, or nothing surveyed). */
 export const STOP_LOW_SHARE = 0.7;
 /**
- * Paving and kerb sampling, metres. An island is short and near flat; earcut splits a slender island into long slivers,
+ * The longest paving edge and the kerb's sampling, metres. An island is short and near flat; earcut splits a slender island into long slivers,
  * and drapeTriangles' n² split at 2 m made 1.7k triangles an island (round 3 cost: +142k triangles a central cell).
  */
 export const STOP_DRAPE_M = 8;
-export const STOP_KERB_STEP_M = 3;
+export const STOP_KERB_STEP_M = 1;
+/**
+ * A platform's triangles are halved, down to STOP_MIN_EDGE_M, while they miss the street by more than this. Undivided
+ * they were planes of up to 8 m, and over the bend at the foot of a bridge's ramp (surface.ts rampEnds) they stood
+ * 40 to 50 cm over the asphalt instead of 25 (beside BRU0162 at the Erasmusgracht, 52.375359, 4.847547).
+ */
+export const STOP_DRAPE_TOL_M = 0.015, STOP_MIN_EDGE_M = 0.75;
 /** Width of the white edge line along the track side, metres. */
 export const STOP_EDGE_LINE_M = 0.3;
 /** Across an edge the neighbour class is read this far out. */
@@ -146,7 +152,7 @@ export function stopIslandMeshes(index: RoadIndex, islands: readonly number[], t
     const flat: number[] = []; for (const p of ring) flat.push(p[0], p[1]);
     const tris = earcut(flat);
     if (!tris.length) continue;
-    drapeTriangles(paving, flat, tris, height, top, STOP_DRAPE_M);
+    drapeAdaptive(paving, flat, tris, height, top, STOP_DRAPE_M, STOP_DRAPE_TOL_M, STOP_MIN_EDGE_M);
     const closed = [...ring, ring[0]];
     const ccw = ringArea(ring) > 0;
     // edgeWall's offset is along the left normal; for a counter-clockwise ring the outside is on the right (facing −1).

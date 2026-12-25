@@ -1,0 +1,21 @@
+{
+  "id": "bilderdijkstraat-91",
+  "pand": "0363100012233514",
+  "replaces": "the generated block the city data drew",
+  "identity": {
+    "addresses": "Bilderdijkstraat 87-97 and Da Costakade 106-110; 30 verblijfsobjecten in the BAG",
+    "bouwjaar": 1900,
+    "architect": "not named by the BAG; unconfirmed",
+    "tenantsChecked": "23 December 2026: Coolblue lists its Amsterdam West store (coolblue.nl); Cane & Grain lettered on 2025-07-31, no newer listing found"
+  },
+  "streetNAP": 0.45,
+  "partyWallBearings": [
+    340,
+    160
+  ],
+  "partyWallNote": "The north side adjoins Bilderdijkstraat 85 (17 m); the south side a school of 12 m.",
+  "zeroAt": [
+    4.87078,
+    52.36932
+  ]
+}

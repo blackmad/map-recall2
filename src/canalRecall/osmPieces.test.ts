@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { isPieceOf, settlePiece, type PieceInput } from './osmPieces.js';
-import { drawnOwnerId } from './buildingFacts.js';
+import { wholePandId } from './splitPands.js';
 
 const roof = (height: number) => ({ groundNap: 0, height, eaves: height - 0.3, ridge: height + 0.5, samples: 400 });
 const piece = (over: Partial<PieceInput>): PieceInput => ({ tags: { building: 'yes' }, areaM2: 500, built: 1997, ahn4: null, bag3d: null, host: null, raisedM: null, partsShare: 0, ...over });
@@ -41,6 +41,6 @@ test('a piece belongs to the building with its register number, and draws as tha
   assert.equal(isPieceOf(tags, 5, '0363100012125442', 60), true);
   assert.equal(isPieceOf(tags, 5, '0363100012125443', 60), false);
   assert.equal(isPieceOf({ building: 'shed' }, 3, null, 60), false);
-  assert.equal(drawnOwnerId({ id: 'w1387086974', pieceOf: 'w282295689' }), 'w282295689');
-  assert.equal(drawnOwnerId({ id: 'tower:w12' }), 'w12');
+  assert.equal(wholePandId({ id: 'w1387086974', pieceOf: 'w282295689' }), 'w282295689');
+  assert.equal(wholePandId({ id: 'tower:w12' }), 'w12');
 });

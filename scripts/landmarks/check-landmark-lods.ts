@@ -32,7 +32,9 @@ import {
 // 14.1 KB since 2026-12-17 (low-poly upgrade): 26 Antigravity landmarks rebuilt from 0.5-12k to 2-39k triangles took the
 // set from ~13.9 to 14.06 KB even after per-id caps of 450-500 on twelve of them (landmarkLod.ts LOD2_MAX_TRIANGLES_BY_ID);
 // Antoni van Leeuwenhoek alone is 37 KB at the cap bound's floor.
-const LOD2_MAX_AVG_BYTES = 14.1e3;
+// 14.2 KB since 2026-12-22: the Munttoren, the Waag and the National Monument were rebuilt from photographs (open bell lantern, seven
+// spires, a 23 m pylon); trimmed per id (LOD2_MAX_ERROR_M_BY_ID) they still need 86 KB together against 45 KB, 14.13 KB on average.
+const LOD2_MAX_AVG_BYTES = 14.2e3;
 /** Lane R4-H (#252): the ordinary installs' lod1 + lod2 together (27 models; lod1 at 1024 px). */
 const ORDINARY_LOD_MAX_TOTAL_BYTES = 8e6;
 /**

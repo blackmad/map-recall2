@@ -34,6 +34,7 @@
 // supplies the camera; `GroundHost` is the thin adapter the page implements
 // (repaint, hiding the basemap's own ground). THREE is injected.
 
+import { shopBaseOn, shopFrontBase } from './shopBase.js';
 import { RiderLevel, sameLevel } from './riderLevel.js';
 import { groundFixFlags, groundFixOptions, groundTrialFlags, groundTrialOptions, trialOn } from './groundFixes.js';
 import { railLightTone } from './railLight.js';
@@ -42,7 +43,8 @@ import { COVERED_GROUND_INSTALLS_PER_FRAME } from '../engine/startHold';
 import { HIGH_ANISOTROPY, pageTextureParams } from '../look/texturePolicy.js';
 import { farRailDrapeFlag, farRailFlag, installRailStripes, railMinPxFlag, railStripesFlag } from './railStripes.js';
 import { GroundStore, httpFetchBytes, toLocal, fromLocal, WATER_Z, type ReliefTileLoader, type Rect } from './groundStore.js';
-import { BuildRetries, groundEarlyWorkersFlag, groundFirstAloneFlag, groundParallelInitFlag, groundRequeueFlag, railRetryFlag } from './groundResidency.js';
+import { groundPatchFlag, patchRect } from './groundPatch.js';
+import { BuildRetries, groundEarlyWorkersFlag, groundParallelInitFlag, groundRequeueFlag, railRetryFlag } from './groundResidency.js';
 import { applyLocalToRdInto, readGroundTile } from './heightField.js';
 import { baseChangedSince, takeBaseStamp, type BaseStamp } from './baseStamp.js';
 import { poolReliefLoader } from './reliefDecode.js';
@@ -73,12 +75,15 @@ import { SCANNED_SURFACES, scanTexture, scanOn } from '../look/scannedSurfaces.j
 import { paintNoise } from './groundNoise.js';
 import { FLAT_GROUND_GAIN, keepsLift, litGain } from './groundLight.js';
 import { lightLookFrom } from '../rendererShared/livelyLight.js';
-import { roadsFirstFlag, standInAsks, standInFate, standInWorker, STAND_IN_IN_FLIGHT } from './roadsFirst.js';
+import { SETT_SCAN, settScan } from '../look/settScan.js';
+import { SLAB_SCAN, slabScan, TILE_SCAN, tileScan } from '../look/tileScan.js';
+import { bayLinesFlag, pavingLooksFlag } from '../paving/load.js';
+import { roadsFirstFlag, standInAsks, standInFate, sinkBoxes, standInWorker, STAND_IN_IN_FLIGHT, STAND_IN_SINK_M } from './roadsFirst.js';
 import { RAIL_STRIPE, RAIL_TONES, railStripes, SLEEPER_TILE_M } from './railTracks.js';
 import { OverviewBlend, presenceOf, transitionOn } from '../overviewTransition/blend.js';
 import { groundPrefetchFlag, prefetchStep, PREFETCH_MAX_MS, PREFETCH_POLL_MS, type StartView } from './groundPrefetch.js';
 import { defaultGroundWorkers, FOCUS_RANK_BASE, AFFINITY_WINDOW, dispatchTier, groundWorkersFlag, inFocusBlock, nextDispatch, PULL_DEPTH, sharedNeighbours } from './groundWorkers.js';
-import { cutClone, fadeClone, groundProgram, type GroundMarking } from './groundMaterial.js';
+import { cutClone, fadeClone, groundProgram, type GroundMarking, sinkInBoxes, SINK_BOXES } from './groundMaterial.js';
 import { MARKING_FADE_STRENGTH } from '../look/markingFade.js';
 import { flatLayerTones, toneRgb, VERTEX_TOP_TONES } from '../overviewTiles/layerColours.js';
 import { MotionEstimate, aheadRankXY, lookAheadEnabled } from '../streamingLookAhead.js';
@@ -465,14 +470,15 @@ const RESIDENCY_STEP_M = 60;
 const CUT: Partial<Record<GroundLayer, 'r' | 'g'>> = {
   land: 'r', park: 'r', garden: 'r', wood: 'r', square: 'r', parking: 'r',
   lawn: 'r', bed: 'r', shrub: 'r', bark: 'r', sand: 'r', parkGravel: 'r', parkPath: 'r', pond: 'r', bare: 'r', turf: 'r', clay: 'r',
-  asphalt: 'g', klinker: 'g', brick: 'g', cycle: 'g', paving: 'g', gravel: 'g', kerb: 'g', paint: 'g', tram: 'g', bollard: 'g',
+  asphalt: 'g', klinker: 'g', brick: 'g', cycle: 'g', paving: 'g', klinkerRun: 'g', pavingTile: 'g', pavingSett: 'g', pavingSlab: 'g', gravel: 'g', kerb: 'g', paint: 'g', tram: 'g', bollard: 'g',
 };
-/** Polygon-offset rank of coplanar ground layers (later wins), as the prototype. */
+/** Polygon-offset rank of coplanar ground layers (later wins), as the prototype. The kerb's stone lies in the pavement's
+ *  own plane: without a rank over it the pavement drew over the stone from some metres off, in a saw-toothed end. */
 /** Materials that are objects on the ground, not the ground: lit by the rig as is (no FLAT_GROUND_GAIN). */
 const UNGAINED = new Set(['hedge', 'furniture', 'bollard', 'tram', 'track']);
 /** Layers painted in the pavement tone of the road look (makeMaterials `pavingMap`). */
 const PAVEMENT_LAYERS = new Set(['land', 'paving', 'square']);
-const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
+const OFFSET: Partial<Record<GroundLayer, number>> = { deckTop: 1, park: 1, wood: 1, square: 1, parking: 1, ...PARK_RANK, klinker: 2, brick: 2, asphalt: 2, gravel: 3, cycle: 3, paving: 3, klinkerRun: 3, pavingTile: 3, pavingSett: 3, pavingSlab: 3, kerb: 3.5, paint: 4, tram: 5, turf: 3.5, clay: 3.5 };
 /** redDedupe (lane R5-C1, issue #262): the red on its own plane, two offset steps over the asphalt (paint and rails above it); `?redDedupe=0` keeps OFFSET. */
 export const RED_OFFSET: Partial<Record<GroundLayer, number>> = { ...OFFSET, cycle: 4, paint: 5, tram: 6 };
 /**
@@ -575,17 +581,20 @@ export class OwnGround {
   private gameUpdated = false;
   private prefetchTimer: ReturnType<typeof setInterval> | null = null;
   private prefetchKey: string | null = null;
-  /** `?groundFirstAlone=1`: the first LOD 0 cell asked is drawn from its own data first (groundResidency.ts). */
-  private readonly firstAloneOn = groundFirstAloneFlag();
-  private aloneAsks = 0;
-  /**
-   * Whether this build ask gets a stand-in: full-detail LOD 0 asks until one stand-in is drawn, at most 3 (the start
-   * hold's camera-pose asks, groundPrefetch.ts, can go stale when the ride's ring replaces them).
-   */
-  private askAlone(lod: number, detail: CellDetail | undefined): boolean {
-    if (!this.firstAloneOn || this.startup.aloneAt != null || this.aloneAsks >= 3 || lod !== 0 || (detail ?? 'full') !== 'full') return false;
-    this.aloneAsks++;
-    return true;
+  /** The ground around the rider first (groundPatch.ts): half side of the box, 0 off (`?groundPatch=0`). */
+  private readonly patchHalfM = groundPatchFlag();
+  /** The patches drawn, each until its whole cell has dissolved in over it; they are not `resident`. */
+  private readonly patches = new Map<string, Resident>();
+  private readonly patchQueue: { cell: BuiltCell; rect: Rect }[] = [];
+  /** Where the stand-ins lie lower, under the patches drawn (roadsFirst.ts sinkBoxes). */
+  private readonly patchRects = new Map<string, Rect>();
+  private readonly sunkBoxes = { value: sinkBoxes([], SINK_BOXES) };
+  /** The box to build first when `key` is asked for: a full-detail cell beside the rider with nothing drawn yet. */
+  private patchFor(key: string, lod: number): Rect | null {
+    if (lod !== 0 || !this.patchHalfM || this.resident.has(key) || this.patches.has(key)) return null;
+    // The focus is the rider; an update without one leaves the last (the hold's camera, a kilometre off): then the centre.
+    const f = this.focus, c = this.centre, at = f && c && Math.hypot(f[0] - c[0], f[1] - c[1]) < 600 ? f : c;
+    return at ? patchRect(this.store.cellRect(key), at, this.patchHalfM) : null;
   }
   /** Meshes under the rider's distance limit (REACH_LAYERS of LOD 0 full-detail cells), by cell key. */
   private readonly reachMeshes = new Map<string, any[]>();
@@ -651,7 +660,7 @@ export class OwnGround {
    * init posted, the worker ready (and its own init ms), the first cell installed. `cells`: each install's split
    * (worker queue wait / data in / build / tiles, the main thread's request → install latency and install ms), last 200.
    */
-  readonly startup: { /** Ground workers created; each one's ready time (page ms). */ workers?: number; workerReady?: number[]; /** The hold's first camera-pose residency (groundPrefetch.ts) and its cell. */ prefetchAt?: number; prefetchKey?: string; loadAt?: number; storeReadyAt?: number; workerPostedAt?: number; workerReadyAt?: number; workerInitMs?: number; firstInstallAt?: number; /** The groundFirstAlone stand-in arrived (page ms). */ aloneAt?: number; cells: Record<string, unknown>[] } = { cells: [] };
+  readonly startup: { /** Ground workers created; each one's ready time (page ms). */ workers?: number; workerReady?: number[]; /** The hold's first camera-pose residency (groundPrefetch.ts) and its cell. */ prefetchAt?: number; prefetchKey?: string; loadAt?: number; storeReadyAt?: number; workerPostedAt?: number; workerReadyAt?: number; workerInitMs?: number; firstInstallAt?: number; /** The first patch around the rider (groundPatch.ts) drawn (page ms). */ patchAt?: number; cells: Record<string, unknown>[] } = { cells: [] };
   readonly stats = { cellsBuilt: 0, buildMs: [] as number[], installMs: [] as number[], latencyMs: [] as number[], errors: [] as string[], lastBuild: null as null | Record<string, unknown> };
 
   constructor(THREE: any, frame: any, host: GroundHost, options: OwnGroundOptions) {
@@ -705,7 +714,7 @@ export class OwnGround {
   private startWorkers(root: string, early: boolean, count: number): void {
     this.manifestFollows = early && this.railRetryOn && !!this.opts.rails;
     try {
-      const init = { type: 'init', root, light: lightLookFrom(), ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
+      const init = { type: 'init', root, light: lightLookFrom(), ...(groundParallelInitFlag() ? {} : { parallelInit: false }), planShare: groundPlanShareFlag(), deterministic: groundDeterministicFlag(), parks: this.opts.parks, rails: this.opts.rails, railRetry: this.railRetryOn, ...(this.railRetryOn && this.opts.rails ? (early ? { railManifestFollows: true } : { railManifest: [...this.store.railCells] }) : {}), farRails: farRailFlag(), farRailDrape: farRailDrapeFlag(), roads: this.opts.roads, bridgeGaps: bridgeGapsFlag(), dryWayDecks: dryWayDecksFlag(), bridgeCarry: bridgeCarryFlag(), redDedupe: redDedupeFlag(), portalClip: portalClipFlag(), portalEnds: portalEndsFlag(), rampGaps: rampGapsFlag(), groundFixes: groundFixFlags(), ...(Object.keys(groundTrialFlags()).length ? { groundTrials: groundTrialFlags() } : {}), crossings: crossingsFlag(), ...(coveredPassagesFlag() ? { coveredPassages: true } : {}), ...(levelsFlag() ? { levels: true, ...(levelsSmoothFlag() ? {} : { levelsSmooth: false }), ...(levelsHoldFlag() ? { levelsHold: true } : {}) } : {}), roadSlivers: roadSliversFlag(), openGround: openGroundFlag(), ...(groundV2Flag() ? { groundV2: true, ...(groundV2ZoneFlag() ? { groundV2Zone: groundV2ZoneFlag() } : {}) } : {}), groundExtras: groundExtrasFlag(), motorSigns: motorSignsFlag(), laneAlign: !/[?&]laneAlign=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), berthReach: !/[?&]berthReach=(0|false|off)\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? ''), railSpans: railSpansFlag(), railDecks: railDecksFlag(), pavingLooks: pavingLooksFlag() && scanOn('klinker'), bayLines: bayLinesFlag(), groundLook: this.opts.groundLook, compact: compactFlag(), detail: this.opts.detail, roadLook: roadLookFlag(), tiles: this.opts.tiles, nearTiles: this.opts.nearTiles, tileMin: TILE_MIN_TRIANGLES };
       for (let i = 0; i < count; i++) {
         const worker = new Worker(this.opts.workerUrl);
         const wi = i;
@@ -745,6 +754,8 @@ export class OwnGround {
   dispose(full = true): void {
     for (const key of [...this.resident.keys()]) this.drop(key);
     for (const key of [...this.far.keys()]) this.dropFar(key);
+    for (const key of [...this.patches.keys()]) this.dropPatch(key);
+    this.patchQueue.length = 0;
     this.farPending.clear();
     this.farEmpty.clear();
     this.clearStandIns();
@@ -780,6 +791,7 @@ export class OwnGround {
     if (!this.opts.releaseArrays) { this.host.repaint(); return; }
     for (const key of [...this.resident.keys()]) this.drop(key);
     for (const key of [...this.far.keys()]) this.dropFar(key);
+    for (const key of [...this.patches.keys()]) this.dropPatch(key);
     this.clearStandIns();
     this.residencyAt = null;
     if (this.centre && this.ready) this.updateResidency();
@@ -886,7 +898,10 @@ export class OwnGround {
     // Roads-first stand-ins (roadsFirst.ts): one a frame beside the cell install (a stand-in is a few thousand triangles).
     const isCovered = this.covered();
     for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0 && this.standInQueue.length; n--) this.installStandIn(this.standInQueue.shift()!);
-    for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : 1; n > 0 && this.installQueue.length; n--) {
+    // The patch around the rider goes before any whole cell (groundPatch.ts), and takes the frame's one install.
+    const patched = this.patchQueue.length > 0;
+    while (this.patchQueue.length) this.installPatch(this.patchQueue.shift()!);
+    for (let n = isCovered ? COVERED_GROUND_INSTALLS_PER_FRAME : patched ? 0 : 1; n > 0 && this.installQueue.length; n--) {
       const next = this.installQueue[0];
       if (!uploadCoordinator().tryConsume(next.stats?.bytes ?? 0, isCovered)) break;
       this.installQueue.shift();
@@ -900,7 +915,7 @@ export class OwnGround {
     }
     if (visible && (this.overlayDirty || this.overlayRevision !== this.surfaceRevision)) { hitchBegin(); this.rebuildOverlays(); hitchEnd('ribbon-rebuild'); }
     this.setBasemapHidden(visible && this.coversRider());
-    return visible && this.resident.size > 0;
+    return visible && this.resident.size + this.patches.size > 0;
   }
 
   /**
@@ -1003,6 +1018,7 @@ export class OwnGround {
     const keep = new Set(wanted.map(w => w.key));
     this.wantedKeys = keep;
     for (const key of [...this.resident.keys()]) if (!keep.has(key)) this.drop(key);
+    for (const key of [...this.patches.keys()]) if (!keep.has(key)) this.dropPatch(key);
     for (const key of [...this.pending.keys()]) if (!keep.has(key)) { this.pending.delete(key); this.asks.delete(key); this.discards.unwanted++; this.retries.forget(key); }
     for (let i = this.installQueue.length - 1; i >= 0; i--) if (!keep.has(this.installQueue[i].key)) this.installQueue.splice(i, 1);
     for (const w of wanted) {
@@ -1050,11 +1066,13 @@ export class OwnGround {
       if (!ask) continue;
       this.asks.delete(key);
       for (const n of GroundStore.neighbours(key)) this.loadedBy[wi].add(n);
-      if (!this.held[wi].size) this.startedNow.add(key);
+      const patch = this.patchFor(key, ask.lod);
+      // One with a patch does get a stand-in at once: around and under the patch the overview's water showed on the streets.
+      if (!this.held[wi].size && !patch) this.startedNow.add(key);
       this.held[wi].add(key);
       this.sentTo.set(key, wi);
       this.workerOf.set(key, wi);
-      this.workers[wi].postMessage({ type: 'build', key, lod: ask.lod, detail: ask.detail, gen: this.gen, ...(this.askAlone(ask.lod, ask.detail) ? { alone: true } : {}) });
+      this.workers[wi].postMessage({ type: 'build', key, lod: ask.lod, detail: ask.detail, gen: this.gen, ...(patch ? { patch } : {}) });
     }
   }
 
@@ -1126,10 +1144,17 @@ export class OwnGround {
   /** A far part hides once the resident ring draws its cell (after the cell's dissolve). */
   private syncFar(): void {
     this.coverRevision++;
+    // A patch around the rider goes with its stand-in: once the whole cell has dissolved in, or the ring drops the cell.
+    for (const key of [...this.patches.keys()]) {
+      const r = this.resident.get(key);
+      if (standInFate(this.wantedKeys.has(key), !!r, !!r?.fade) === 'drop') this.dropPatch(key);
+    }
     // Roads first: a stand-in goes once its cell has dissolved in over it (the far part of that cell stays hidden under it).
     if (this.standIns.size) for (const key of [...this.standIns.keys()]) {
       const r = this.resident.get(key);
-      if (standInFate(true, !!r, !!r?.fade) === 'drop') { this.dropStandIn(key); this.standInStats.replaced++; }
+      const waits = GroundStore.neighbours(key).some(k => this.wantedKeys.has(k) && this.store.covers(k) && !this.resident.has(k));
+      const fate = standInFate(true, !!r, !!r?.fade, waits), mesh = this.standIns.get(key)!.mesh;
+      if (fate === 'drop') { this.dropStandIn(key); this.standInStats.replaced++; } else if (fate === 'sink' && mesh.position.z === 0) { mesh.position.z = -STAND_IN_SINK_M; mesh.updateMatrix(); mesh.updateMatrixWorld(true); }
     }
     for (const f of this.far.values()) for (const [key, mesh] of f.parts) {
       const r = this.resident.get(key);
@@ -1188,6 +1213,7 @@ export class OwnGround {
       this.base.standIn = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
       this.base.standIn.color.multiplyScalar(FLAT_GROUND_GAIN);
       this.blendMaterial(this.base.standIn, 'vertex');
+      sinkInBoxes(this.base.standIn, this.sunkBoxes, STAND_IN_SINK_M);
     }
     if (!this.standInGroup) { this.standInGroup = new THREE.Group(); this.standInGroup.name = 'own-ground/roads-first'; this.standInGroup.matrixAutoUpdate = false; this.root.add(this.standInGroup); }
     const part = b.parts[0];
@@ -1242,13 +1268,12 @@ export class OwnGround {
   }
 
   private onWorker(msg: any, wi?: number): void {
-    // A stand-in (groundFirstAlone): drawn while the cell is still pending; the full build that follows replaces it.
-    if (msg.type === 'cell' && msg.provisional) {
+    // The patch around the rider (groundPatch.ts): drawn while the cell is still pending; the whole cell replaces it.
+    if (msg.type === 'patch') {
       const cell = msg.cell as BuiltCell;
-      if (msg.gen === this.gen && this.pending.get(cell.key) === levelOf(cell.lod, cell.detail) && !this.resident.has(cell.key)) {
-        this.startup.aloneAt ??= Math.round(performance.now());
-        (cell as BuiltCell & { arrival?: unknown }).arrival = { at: performance.now(), provisional: true, ...(msg.timing && typeof msg.timing === 'object' ? msg.timing as object : {}) };
-        this.installQueue.push(cell);
+      if (msg.gen === this.gen && this.pending.has(cell.key) && !this.resident.has(cell.key)) {
+        (cell as BuiltCell & { arrival?: unknown }).arrival = { at: performance.now(), patch: true, ...(msg.timing && typeof msg.timing === 'object' ? msg.timing as object : {}) };
+        this.patchQueue.push({ cell, rect: msg.rect as Rect });
         this.host.repaint();
       }
       return;
@@ -1433,11 +1458,22 @@ export class OwnGround {
     };
     // `?scans=` (look/scannedSurfaces.ts): the brick streets and bays take one scanned herringbone with relief, in their
     // own colours. Set after the table, so every painted texture keeps its random stream; the two painted ones are never uploaded.
-    const scanned = scanOn('klinker') ? ['klinker', 'brick'] : [];
+    const scanned = scanOn('klinker') ? ['klinker', 'brick', 'klinkerRun', 'pavingTile', 'pavingSett', 'pavingSlab'] : [];
     if (scanned.length) {
       const map = scanTexture(THREE, 'klinker', pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, () => this.host.repaint());
       map.repeat.setScalar(1 / SCANNED_SURFACES.klinker.metres);
-      for (const layer of scanned) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${(layer === 'klinker' ? lookTones.klinker : STREET_GROUND.brick.base).map(Math.round).join(',')})`); }
+      // Pavements by the city's paving register (paving/looks.ts): brick in running bond, concrete tiles. Their colour
+      // comes with each surface; the palette's pavement stands in for a surface without one.
+      const anisotropy = pageTextureParams('ground', HIGH_ANISOTROPY).anisotropy, run = scanTexture(THREE, 'klinkerRun', anisotropy, () => this.host.repaint());
+      run.repeat.set(1 / SCANNED_SURFACES.klinkerRun.metres, 1 / SCANNED_SURFACES.klinkerRun.across);
+      const drawn = (pixels: Uint8Array, { px, metres }: { px: number; metres: number }) => {
+        const t = new THREE.DataTexture(pixels, px, px, THREE.RGBAFormat);
+        Object.assign(t, { wrapS: THREE.RepeatWrapping, wrapT: THREE.RepeatWrapping, magFilter: THREE.LinearFilter, minFilter: THREE.LinearMipmapLinearFilter, generateMipmaps: true, anisotropy, needsUpdate: true });
+        t.repeat.setScalar(1 / metres);
+        return t;
+      };
+      for (const [layer, map] of [['klinkerRun', run], ['pavingTile', drawn(tileScan(), TILE_SCAN)], ['pavingSett', drawn(settScan(), SETT_SCAN)], ['pavingSlab', drawn(slabScan(), SLAB_SCAN)]] as const) M[layer] = std({ map, color: `rgb(${lookTones.pavement.map(Math.round).join(',')})` });
+      for (const layer of ['klinker', 'brick']) { M[layer].map.dispose(); M[layer].map = map; M[layer].color.set(`rgb(${(layer === 'klinker' ? lookTones.klinker : STREET_GROUND.brick.base).map(Math.round).join(',')})`); }
     }
     for (const [layer, k] of Object.entries({ ...(redDedupeFlag() ? RED_OFFSET : OFFSET), ...(railOffsetFlag() ? RAIL_OFFSET : {}) })) Object.assign(M[layer], { polygonOffset: true, polygonOffsetFactor: -k!, polygonOffsetUnits: -2 * k! });
     // Level sunlit ground draws its palette luminance (groundLight.ts); objects standing on it keep the rig's light as the buildings do.
@@ -1460,7 +1496,7 @@ export class OwnGround {
     // asphalt's albedo (its texture averages to the base tone; the material colour carries the ground gain).
     const asphaltAlbedo = new THREE.Color(`rgb(${asphaltBase.map(Math.round).join(',')})`).multiplyScalar(UNGAINED.has('asphalt') ? 1 : FLAT_GROUND_GAIN).toArray();
     const marking = (layer: string) => (layer in MARKING_FADE_STRENGTH ? { tone: asphaltAlbedo, strength: MARKING_FADE_STRENGTH[layer as keyof typeof MARKING_FADE_STRENGTH] } : null);
-    for (const [layer, m] of Object.entries(M)) this.blendMaterial(m, flat[layer] ?? 'vertex', marking(layer), scanned.includes(layer));
+    for (const [layer, m] of Object.entries(M)) this.blendMaterial(m, flat[layer] ?? 'vertex', marking(layer), scanned.includes(layer), layer === 'paint');
     // Rails as their own layer on the bed (railStripes.ts, lane R1-B #224); off: the baked tile above, nothing installed.
     installRailStripes(M.ballast, this.railStripes);
     // Overlays: the game's own route / active-street colours (vector-map.js), draped.
@@ -1542,7 +1578,7 @@ export class OwnGround {
     this.groundTransparent = on;
     const all = new Set<any>();
     for (const [layer, m] of Object.entries(this.base)) if (!['routeCasing', 'route', 'highlight', 'destination'].includes(layer)) all.add(m);
-    for (const r of this.resident.values()) {
+    for (const r of [...this.resident.values(), ...this.patches.values()]) {
       for (const m of r.materials) all.add(m);
       for (const f of r.fade?.meshes ?? []) all.add(f.clone);
     }
@@ -1555,10 +1591,10 @@ export class OwnGround {
    * (`presenceOf(b)`, blended only while `setGroundTransparent`), and its output colour mixes from `flat` (the palette tone the basemap draws, sRGB; 'vertex' =
    * its own vertex colour) to the lit, textured ground by `b`.
    */
-  private blendMaterial(m: any, flat: readonly number[] | string | 'vertex', marking: GroundMarking | null = null, scan = false): void {
-    if (!this.opts.transition) { groundProgram(m, null, marking, scan); return; }
+  private blendMaterial(m: any, flat: readonly number[] | string | 'vertex', marking: GroundMarking | null = null, scan = false, bays = false): void {
+    if (!this.opts.transition) { groundProgram(m, null, marking, scan, bays); return; }
     const rgb = flat === 'vertex' ? 'vertex' : typeof flat === 'string' ? new this.THREE.Color(flat).convertLinearToSRGB().toArray() : (flat as number[]).map(v => v / 255);
-    groundProgram(m, { blend: this.blendUniform, presence: this.presenceUniform, flat: rgb }, marking, scan);
+    groundProgram(m, { blend: this.blendUniform, presence: this.presenceUniform, flat: rgb }, marking, scan, bays);
   }
 
   /**
@@ -1628,6 +1664,7 @@ export class OwnGround {
       g.setAttribute('uv', p.uvs ? new THREE.BufferAttribute(p.uvs, 2) : new THREE.InterleavedBufferAttribute(shared, 2, 0));
       g.setAttribute('normal', new THREE.BufferAttribute(p.normals, 3, true));
       if (p.colors) g.setAttribute('color', new THREE.BufferAttribute(p.colors, 3, true));
+      if (p.look) g.setAttribute('surfaceLook', new THREE.BufferAttribute(p.look, 4, true));
       g.setIndex(new THREE.BufferAttribute(p.indices, 1));
       const sphere = boundingSphereOf(p.positions);
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(...sphere.center), sphere.radius);
@@ -1636,6 +1673,7 @@ export class OwnGround {
     g.setAttribute('position', new THREE.BufferAttribute(p.positions, 3));
     g.setAttribute('normal', new THREE.BufferAttribute(p.normals, 3));
     g.setAttribute('uv', new THREE.BufferAttribute(p.uvs, 2));
+    if (p.look) g.setAttribute('surfaceLook', new THREE.BufferAttribute(p.look, 4, true));
     if (p.colors) {
       // Vertex colours are authored in sRGB; three expects linear.
       const c = p.colors;
@@ -1658,11 +1696,60 @@ export class OwnGround {
       return;
     }
     const t0 = performance.now();
-    const THREE = this.THREE;
     // A cell swapping its LOD or its detail keeps the picture (same colours): only a cell new to the ring fades in.
     // Not under the loading screen: a dissolve nobody sees only kept settle.ts's ownGround check waiting (startHold.ts).
     const arriving = !this.resident.has(cell.key) && this.opts.fadeMs > 0 && !this.covered();
     this.drop(cell.key);
+    const { resident, bytes } = this.mount(cell, arriving);
+    this.resident.set(cell.key, resident);
+    if (resident.fade) this.fading.add(cell.key);
+    this.syncFar();
+    this.stats.installMs.push(performance.now() - t0);
+    hitchMark('ground-install', t0, performance.now() - t0, bytes, cell.key);
+    const asked = this.requestedAt.get(`${cell.key}:${levelOf(cell.lod, cell.detail)}`);
+    if (asked !== undefined) { this.stats.latencyMs.push(performance.now() - asked); this.requestedAt.delete(`${cell.key}:${levelOf(cell.lod, cell.detail)}`); }
+    this.noteInstall(cell, t0, asked);
+    this.frame.invalidateShadows?.();
+    this.host.repaint();
+  }
+
+  /** The start's record of one install (`startup.cells`). */
+  private noteInstall(cell: BuiltCell, t0: number, asked: number | undefined): void {
+    const now = performance.now(), arrival = (cell as BuiltCell & { arrival?: { at: number } }).arrival;
+    this.startup.firstInstallAt ??= now;
+    const { at: arrivedAt, ...timing } = arrival ?? { at: undefined };
+    this.startup.cells.push({ key: cell.key, lod: cell.lod, detail: cell.detail, installedAt: Math.round(now), latencyMs: asked === undefined ? null : Math.round(now - asked), ...timing, queuedMs: arrivedAt == null ? null : Math.round(t0 - arrivedAt), installMs: Math.round(now - t0) });
+    if (this.startup.cells.length > 200) this.startup.cells.shift();
+  }
+
+  /** The patch around the rider (groundPatch.ts): drawn until its whole cell is in, never `resident`. */
+  private installPatch({ cell, rect }: { cell: BuiltCell; rect: Rect }): void {
+    if (this.resident.has(cell.key) || !this.wantedKeys.has(cell.key)) return;
+    const t0 = performance.now();
+    this.dropPatch(cell.key);
+    const { resident, bytes } = this.mount(cell, false, true);
+    this.patches.set(cell.key, resident);
+    this.patchRects.set(cell.key, rect);
+    this.sunkBoxes.value = sinkBoxes(this.patchRects.values(), SINK_BOXES);
+    this.startup.patchAt ??= Math.round(performance.now());
+    hitchMark('ground-install', t0, performance.now() - t0, bytes, `patch:${cell.key}`);
+    this.noteInstall(cell, t0, this.requestedAt.get(`${cell.key}:${levelOf(cell.lod, cell.detail)}`));
+    this.frame.invalidateShadows?.();
+    this.host.repaint();
+  }
+
+  private dropPatch(key: string): void {
+    const p = this.patches.get(key);
+    if (!p) return;
+    this.patches.delete(key);
+    this.patchRects.delete(key);
+    this.sunkBoxes.value = sinkBoxes(this.patchRects.values(), SINK_BOXES);
+    this.release3d(p);
+  }
+
+  /** A built cell's meshes and materials, on the scene; `arriving`: dissolving in. */
+  private mount(cell: BuiltCell, arriving: boolean, patch = false): { resident: Resident; bytes: number } {
+    const THREE = this.THREE;
     const group = new THREE.Group();
     group.name = `own-ground/${cell.key}/lod${cell.lod}${cell.detail === 'touch' ? '-touch' : ''}`;
     const materials: any[] = [], textures: any[] = [];
@@ -1691,45 +1778,34 @@ export class OwnGround {
       mesh.castShadow = layer === 'deckBody' || layer === 'hedge' || layer === 'furniture';
       mesh.renderOrder = layer === 'water' || layer === 'quay' ? 0 : layer === 'land' ? 1 : 2;
       this.tile(mesh, cell.tiles ? cell.tiles[layer] ?? null : undefined, cellTileGrid(this.opts.tiles, this.opts.nearTiles, cell.lod, cell.detail));
-      if (this.reachM > 0 && cell.lod === 0 && cell.detail === 'full' && REACH_LAYERS.has(layer)) this.reachMeshes.set(cell.key, [...(this.reachMeshes.get(cell.key) ?? []), mesh]);
+      if (!patch && this.reachM > 0 && cell.lod === 0 && cell.detail === 'full' && REACH_LAYERS.has(layer)) this.reachMeshes.set(cell.key, [...(this.reachMeshes.get(cell.key) ?? []), mesh]);
       group.add(mesh);
       triangles += p.indices.length / 3;
       bytes += gpuMeshBytes(p as GpuMesh);
     }
     group.matrixAutoUpdate = false;
     this.root.add(group);
-    this.resident.set(cell.key, { key: cell.key, lod: cell.lod, detail: cell.detail, group, materials, textures, triangles, bytes, maskInfo: cell.mask ? { x0: cell.mask.x0, y0: cell.mask.y0, res: cell.mask.res } : null, fade });
-    if (fade) this.fading.add(cell.key);
-    this.syncFar();
-    this.stats.installMs.push(performance.now() - t0);
-    hitchMark('ground-install', t0, performance.now() - t0, bytes, cell.key);
-    const asked = this.requestedAt.get(`${cell.key}:${levelOf(cell.lod, cell.detail)}`);
-    // A groundFirstAlone stand-in leaves the ask open: the full build's latency is the one recorded.
-    const provisional = !!(cell as BuiltCell & { arrival?: { provisional?: boolean } }).arrival?.provisional;
-    if (asked !== undefined && !provisional) { this.stats.latencyMs.push(performance.now() - asked); this.requestedAt.delete(`${cell.key}:${levelOf(cell.lod, cell.detail)}`); }
-    const now = performance.now(), arrival = (cell as BuiltCell & { arrival?: { at: number } }).arrival;
-    this.startup.firstInstallAt ??= now;
-    const { at: arrivedAt, ...timing } = arrival ?? { at: undefined };
-    this.startup.cells.push({ key: cell.key, lod: cell.lod, detail: cell.detail, installedAt: Math.round(now), latencyMs: asked === undefined ? null : Math.round(now - asked), ...timing, queuedMs: arrivedAt == null ? null : Math.round(t0 - arrivedAt), installMs: Math.round(now - t0) });
-    if (this.startup.cells.length > 200) this.startup.cells.shift();
-    this.frame.invalidateShadows?.();
-    this.host.repaint();
+    return { resident: { key: cell.key, lod: cell.lod, detail: cell.detail, group, materials, textures, triangles, bytes, maskInfo: cell.mask ? { x0: cell.mask.x0, y0: cell.mask.y0, res: cell.mask.res } : null, fade }, bytes };
   }
 
   private drop(key: string): void {
     const r = this.resident.get(key);
     if (!r) return;
-    this.root.remove(r.group);
     this.reachMeshes.delete(key);
     this.fading.delete(key);
+    this.release3d(r);
+    this.resident.delete(key);
+    this.v2Poses.delete(key);
+    this.syncFar();
+  }
+
+  private release3d(r: Resident): void {
+    this.root.remove(r.group);
     for (const f of r.fade?.meshes ?? []) f.clone.dispose();
     r.group.traverse((o: any) => { if (o.isMesh && !o.userData?.tile) o.geometry.dispose(); });
     for (const o of [...r.group.children]) disposeTiles(o);
     for (const m of r.materials) m.dispose();
     for (const t of r.textures) t.dispose();
-    this.resident.delete(key);
-    this.v2Poses.delete(key);
-    this.syncFar();
   }
 
   // ------------------------------------------------------------------ surface queries
@@ -1765,27 +1841,28 @@ export class OwnGround {
   }
   private readonly stampRd = new Float64Array(2);
 
-  footprintBase(ring: readonly LngLat[]): number | null | undefined {
+  footprintBase(ring: readonly LngLat[], fronts0: readonly LngLat[] | null = null): number | null | undefined {
     if (!this.ready || ring.length < 3) return undefined;
     // Lane r24-c (note c361c847): a booth on or beside a bridge deck sits on the deck top (bridgeHouses.ts).
     if (bridgeHousesOn()) { const seat = this.bridgeHouse(ring); if (seat) return seat.base; }
-    if (!baseMemoOn()) return this.computeFootprintBase(ring, null);
+    const at = shopBaseOn() ? fronts0 : null, atKey = at?.length ?? 0;
+    if (!baseMemoOn()) return this.computeFootprintBase(ring, null, at);
     const store = this.store, fronts = groundFrontsOn(), field = store.field;
     const v0 = field.version, v1 = store.surface.cutVersion, v2 = store.surface.fallbackZ;
     const hit = this.baseMemo.get(ring);
     // Good while no relief tile under it changed (tiles land and leave all ride long, mostly elsewhere), the cuts and
     // the fallback are the ones it was taken with, and the store is the same.
-    if (hit && hit.cuts === v1 && hit.fallback === v2 && hit.fronts === fronts && hit.store === store && hit.surface === store.surface && hit.f === field
+    if (hit && hit.at === atKey && hit.cuts === v1 && hit.fallback === v2 && hit.fronts === fronts && hit.store === store && hit.surface === store.surface && hit.f === field
       && (hit.field === v0 || !field.changedSince(hit.field, hit.box[0], hit.box[1], hit.box[2], hit.box[3]))) {
       hit.field = v0;
       this.baseMemoStats.hits++;
       return hit.base;
     }
     const box = new Float64Array(4);
-    const base = this.computeFootprintBase(ring, box);
+    const base = this.computeFootprintBase(ring, box, at);
     this.baseMemoStats.misses++;
     // Not resident yet (undefined) is not remembered: it changes as tiles land without a version a ring could miss.
-    if (base !== undefined) this.baseMemo.set(ring, { field: v0, cuts: v1, fallback: v2, fronts, store, surface: store.surface, f: field, base, box });
+    if (base !== undefined) this.baseMemo.set(ring, { at: atKey, field: v0, cuts: v1, fallback: v2, fronts, store, surface: store.surface, f: field, base, box });
     return base;
   }
   /**
@@ -1856,11 +1933,11 @@ export class OwnGround {
     this.frame?.invalidateShadows?.();
   }
 
-  private baseMemo = new WeakMap<readonly LngLat[], { field: number; cuts: number; fallback: number; fronts: boolean; store: GroundStore; surface: unknown; f: unknown; base: number | null; box: Float64Array }>();
+  private baseMemo = new WeakMap<readonly LngLat[], { at: number; field: number; cuts: number; fallback: number; fronts: boolean; store: GroundStore; surface: unknown; f: unknown; base: number | null; box: Float64Array }>();
   /** footprintBase memo hits and misses (diagnostics, the desktop-power probe). */
   readonly baseMemoStats = { hits: 0, misses: 0 };
   /** `box` (when given) gets the RD extent the base read: the footprint's, widened past the outside samples. */
-  private computeFootprintBase(ring: readonly LngLat[], box: Float64Array | null): number | null | undefined {
+  private computeFootprintBase(ring: readonly LngLat[], box: Float64Array | null, at: readonly LngLat[] | null): number | null | undefined {
     const local = levelRing(ring.map(p => toLocal(p[0], p[1])));
     if (box) {
       const rd = new Float64Array(2), m = this.store.surface.localToRd;
@@ -1876,7 +1953,9 @@ export class OwnGround {
     // Outside the relief extract: street level for good (null), not "later".
     if (!this.store.reliefCovered(local[0][0], local[0][1])) return null;
     if (!local.every(p => this.store.hasRelief(p[0], p[1]))) return undefined;
-    return groundFrontsOn() ? frontBase(local, this.store.surface.ground).base : footprintBase(local, this.store.surface.ground).base;
+    if (!groundFrontsOn()) return footprintBase(local, this.store.surface.ground).base;
+    const base = frontBase(local, this.store.surface.ground).base;
+    return at ? shopFrontBase(local, at.map(p => toLocal(p[0], p[1]) as Vec2), base, this.store.surface.ground) : base;
   }
 
   /**

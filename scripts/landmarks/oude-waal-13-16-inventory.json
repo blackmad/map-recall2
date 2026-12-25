@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "oude-waal-13-16",
+ "pand": "0363100012171766",
+ "brief": "scripts/landmarks/oude-waal-13-16-brief.md",
+ "signature": [
+  "h16",
+  "h15",
+  "h13"
+ ],
+ "walls": [
+  {
+   "tag": "w01-132",
+   "bearing": 132,
+   "lengthM": 12.9,
+   "centre": [
+    4.903713,
+    52.3729865
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-223",
+   "bearing": 223,
+   "lengthM": 4.8,
+   "centre": [
+    4.903624,
+    52.3729575
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-43",
+   "bearing": 43,
+   "lengthM": 4.8,
+   "centre": [
+    4.90375,
+    52.3730445
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_02000",
+   "capturedAt": "2025-06-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "h16",
+     "kind": "other",
+     "where": "16: white carved bell gable with vases on its shoulders over a cream wooden front",
+     "approxSizeM": [
+      30.6,
+      11
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "bellGable"
+    },
+    {
+     "id": "h15",
+     "kind": "other",
+     "where": "15: bell gable with two oval stone portraits",
+     "approxSizeM": [
+      35.2,
+      10.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "bellGable, poly"
+    },
+    {
+     "id": "h13",
+     "kind": "other",
+     "where": "13: near-black bell gable over dark green workshop doors",
+     "approxSizeM": [
+      44.3,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1349_Track12",
+     "how": "bellGable"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

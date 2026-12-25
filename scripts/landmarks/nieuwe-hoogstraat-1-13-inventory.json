@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-hoogstraat-1-13",
+ "pand": "0363100012182578",
+ "brief": "scripts/landmarks/nieuwe-hoogstraat-1-13-brief.md",
+ "signature": [
+  "h1-balconies",
+  "h3-front",
+  "h11-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-200",
+   "bearing": 200,
+   "lengthM": 6.4,
+   "centre": [
+    4.8992045,
+    52.3709195
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_03-29-47_03179",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "h1-balconies",
+     "kind": "other",
+     "where": "1: pointed white balconies in a slot of the white brick front, a tower part beside the lower right part",
+     "approxSizeM": [
+      2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "h3-front",
+     "kind": "other",
+     "where": "3: brown brick with white blocks, carved keystones and a heavy white cornice on consoles, black shop front between white pilasters",
+     "approxSizeM": [
+      6,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47",
+     "how": "entablature, shopFrame"
+    },
+    {
+     "id": "h11-bays",
+     "kind": "other",
+     "where": "9 to 13: white brick of 1983 with red window frames, box bays with rails, two shallow gables and hoist beams",
+     "approxSizeM": [
+      19.7,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_03-29-47",
+     "how": "cantedBayOn, ironRail"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

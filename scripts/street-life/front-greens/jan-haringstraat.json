@@ -1,0 +1,37 @@
+{"street": "Jan Haringstraat", "read": "2026-12-22, by eye, from the city panoramas of _07_41_39_", "panos": [
+ {"id": "2025_09_26_07_41_39_00817", "at": [4.8611576, 52.3759468], "items": [
+  [226,"shrub-wall"],
+  [264,"pot-flowers",{"scale":0.7}],
+  [270,"bench"],
+  [276,"pot-flowers",{"scale":0.6}]
+ ]},
+ {"id": "2025_09_26_07_41_39_00803", "at": [4.8609513, 52.3765538], "items": [
+  [261,"shrub-tall",{"scale":1.2}],
+  [281,"pot-flowers",{"scale":0.8}],
+  [286,"pot-flowers",{"scale":0.8}],
+  [293,"pot-flowers",{"scale":0.8}],
+  [297,"pot-flowers",{"scale":0.7}]
+ ]},
+ {"id": "2025_09_26_07_41_39_00801", "at": [4.8609181, 52.3766382], "items": [
+  [274,"bench"]
+ ]},
+ {"id": "2025_09_26_07_41_39_00798", "at": [4.860867, 52.3767836], "items": [
+  [245,"shrub-wall",{"scale":0.7}],
+  [257,"shrub-tall"]
+ ]},
+ {"id": "2025_09_26_07_41_39_00796", "at": [4.860837, 52.3768744], "items": [
+  [258,"bench"],
+  [270,"shrub-tall",{"scale":0.9}],
+  [277,"bench"],
+  [288,"shrub-tall",{"scale":1.1}],
+  [297,"climber-up",{"scale":0.8}]
+ ]},
+ {"id": "2025_09_26_07_41_39_00794", "at": [4.8608082, 52.3769593], "items": [
+  [260,"pot-flowers",{"scale":0.8}],
+  [265,"pot-flowers",{"scale":0.8}],
+  [270,"pot-flowers",{"scale":0.7}],
+  [277,"pot-flowers",{"scale":0.7}],
+  [287,"bench"],
+  [300,"shrub-wall",{"scale":0.6}]
+ ]}
+]}

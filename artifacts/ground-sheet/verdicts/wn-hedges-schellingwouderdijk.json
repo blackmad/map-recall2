@@ -1,0 +1,18 @@
+{
+ "pair": "wn-hedges-schellingwouderdijk",
+ "sheet": "/tmp/blind4-key",
+ "n": 3,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "The photo has long hedges along the right-hand pavement, which 1 shows (blocky, with oversized leaves) and 2 replaces with bare grass; the ground is identical.",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "b1813cca4010c2045ecbd7979485419e13ed1645",
+   "after": "e4c76ed96d5b103a557d3531843df56f194e4d84"
+  }
+ ],
+ "answer": "/tmp/blind4-key/answer.txt"
+}

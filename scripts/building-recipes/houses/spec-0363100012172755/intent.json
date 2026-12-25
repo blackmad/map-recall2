@@ -40,15 +40,6 @@
    "hoist": false,
    "id": "front0",
    "partyClip": true,
-   "shopfront": {
-    "colour": "#3e362a",
-    "fascia": true,
-    "name": "Lova",
-    "entrance": "centre",
-    "glazing": "split",
-    "stallriser": "low",
-    "evidence": "auto-place: osm-only (bijeenkomstfunctie, amenity=cafe); fascia colour measured on the strip 2024-12-11 span 321-493"
-   },
    "storeyHeights": [
     4.5,
     2.9,
@@ -63,7 +54,11 @@
    ],
    "windowShare": 0.52,
    "windowSurround": "sill",
-   "windows": "t-window"
+   "windows": "t-window",
+   "retailSlot": {
+    "paint": "#3e362a",
+    "evidence": "auto-place: osm-only (bijeenkomstfunctie, amenity=cafe); fascia colour measured on the strip 2024-12-11 span 321-493"
+   }
   }
  ],
  "roof": {

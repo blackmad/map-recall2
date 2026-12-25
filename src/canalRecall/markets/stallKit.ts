@@ -43,6 +43,9 @@ export const STALL = {
 /** Van / food truck at a row end (the 2021 Albert Cuypstraat west-end capture: a coffee trailer and a white van). */
 export const VAN = { length: 5.4, width: 2.05, height: 2.55, cabLength: 1.25, wheelR: 0.36 } as const;
 
+/** Sales wagon with one long side open over the aisle (Nieuwmarkt, Buikslotermeerplein): squareGoods.ts builds it. */
+export const WAGON = { length: 7.2, width: 2.4, height: 2.8 } as const;
+
 export const MARKET_TONES = {
   steel: '#9a9d9b',
   steelDark: '#6d706f',
@@ -93,12 +96,23 @@ export type MarketPartId =
   | 'goods-produce' | 'goods-fabric' | 'goods-fish' | 'goods-general' | 'goods-cheese' | 'goods-flowers'
   | 'van' | 'stall-bare' | 'roof-open' | 'roof-open-striped' | 'goods-rack' | 'goods-bolts'
   | 'roof-flat' | 'stall-crates' | 'flag-feather'
-  | 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign';
+  | 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign'
+  | 'wagon' | 'goods-flea' | 'goods-rails' | 'goods-books' | 'goods-plants' | 'goods-snacks' | 'shed' | 'shed-clothes' | 'shed-books'
+  | 'goods-bread' | 'goods-nuts' | 'goods-olives' | 'goods-waffles' | 'goods-juice' | 'goods-spices' | 'goods-care' | 'goods-socks' | 'goods-phones' | 'goods-sausage' | 'goods-hotfood' | 'goods-wool' | 'goods-bags' | 'goods-jewels' | 'goods-coffee'
+  | 'trailer' | 'roof-tent' | 'chalk-board';
 /** `roof-flat`, `stall-crates`, `flag-feather` (lane tenkatemarkt-20261211): the Ten Katemarkt's own stall fronts. */
-export const MARKET_PART_IDS: readonly MarketPartId[] = ['stall-frame', 'stall-table', 'roof-plain', 'roof-striped', 'roof-parasol', 'goods-produce', 'goods-fabric', 'goods-fish', 'goods-general', 'goods-cheese', 'goods-flowers', 'van', 'stall-bare', 'roof-open', 'roof-open-striped', 'goods-rack', 'goods-bolts', 'roof-flat', 'stall-crates', 'flag-feather', 'stall-dress', 'sign-top', 'sign-skirt', 'poffertjes', 'hallen-gate', 'hallen-sign'];
+export const MARKET_PART_IDS: readonly MarketPartId[] = ['stall-frame', 'stall-table', 'roof-plain', 'roof-striped', 'roof-parasol', 'goods-produce', 'goods-fabric', 'goods-fish', 'goods-general', 'goods-cheese', 'goods-flowers', 'van', 'stall-bare', 'roof-open', 'roof-open-striped', 'goods-rack', 'goods-bolts', 'roof-flat', 'stall-crates', 'flag-feather', 'stall-dress', 'sign-top', 'sign-skirt', 'poffertjes', 'hallen-gate', 'hallen-sign', 'wagon', 'goods-flea', 'goods-rails', 'goods-books', 'goods-plants', 'goods-snacks', 'shed', 'shed-clothes', 'shed-books',
+  'goods-bread', 'goods-nuts', 'goods-olives', 'goods-waffles', 'goods-juice', 'goods-spices', 'goods-care', 'goods-socks', 'goods-phones', 'goods-sausage', 'goods-hotfood', 'goods-wool', 'goods-bags', 'goods-jewels', 'goods-coffee', 'trailer', 'roof-tent', 'chalk-board'];
+/** `flea` on (lane square-markets-20261222): the squares' own trades, squareGoods.ts. */
 /** `rack` and `bolts` (lane market-stalls-20261120): the Dappermarkt's clothes rails and the Westerstraat's fabric piles. */
-export type GoodsKind = 'produce' | 'fabric' | 'fish' | 'general' | 'cheese' | 'flowers' | 'rack' | 'bolts';
-export const GOODS_KINDS: readonly GoodsKind[] = ['produce', 'fabric', 'fish', 'general', 'cheese', 'flowers', 'rack', 'bolts'];
+/** `bread` on (lane stall-variety-20261223): the trades of the Cuyp's 2021-04-23 market day, tradeGoods.ts. */
+export type GoodsKind = 'produce' | 'fabric' | 'fish' | 'general' | 'cheese' | 'flowers' | 'rack' | 'bolts' | 'flea' | 'rails' | 'books' | 'plants' | 'snacks'
+  | 'bread' | 'nuts' | 'olives' | 'waffles' | 'juice' | 'spices' | 'care' | 'socks' | 'phones' | 'sausage' | 'hotfood' | 'wool' | 'bags' | 'jewels' | 'coffee';
+export const GOODS_KINDS: readonly GoodsKind[] = ['produce', 'fabric', 'fish', 'general', 'cheese', 'flowers', 'rack', 'bolts', 'flea', 'rails', 'books', 'plants', 'snacks',
+  'bread', 'nuts', 'olives', 'waffles', 'juice', 'spices', 'care', 'socks', 'phones', 'sausage', 'hotfood', 'wool', 'bags', 'jewels', 'coffee'];
+
+/** The part that stands on the ground of a trading stall, one per stall: a frame, a table, a trailer or a coffee cart. */
+export const STAND_PARTS: ReadonlySet<MarketPartId> = new Set<MarketPartId>(['stall-frame', 'stall-table', 'trailer', 'goods-coffee']);
 
 /**
  * Per-part triangle caps (the street-furniture rule: one instanced draw per part, so a part's triangles multiply by
@@ -109,8 +123,11 @@ export const MARKET_TRI_CAPS: Readonly<Record<MarketPartId, number>> = {
   'goods-produce': 140, 'goods-fabric': 160, 'goods-fish': 120, 'goods-general': 140, 'goods-cheese': 140, 'goods-flowers': 140,
   van: 160, 'stall-bare': 120, 'roof-open': 140, 'roof-open-striped': 140, 'goods-rack': 160, 'goods-bolts': 144,
   'roof-flat': 48, 'stall-crates': 80, 'flag-feather': 48,
-  // One of each in the city, or (`stall-dress`) no far model: stallGoodsNear.ts draws it on near stalls only.
-  'stall-dress': 0, 'sign-top': 2, 'sign-skirt': 2, poffertjes: 1800, 'hallen-gate': 900, 'hallen-sign': 4,
+  // One of each in the city, or (`stall-dress`, `chalk-board`) no far model: stallGoodsNear.ts draws it on near stalls only.
+  'stall-dress': 0, 'sign-top': 2, 'sign-skirt': 2, poffertjes: 1800, 'hallen-gate': 900, 'hallen-sign': 4, shed: 360, 'shed-clothes': 1000, 'shed-books': 1900,
+  wagon: 140, 'goods-flea': 144, 'goods-rails': 240, 'goods-books': 160, 'goods-plants': 160, 'goods-snacks': 48,
+  'goods-bread': 160, 'goods-nuts': 160, 'goods-olives': 160, 'goods-waffles': 160, 'goods-juice': 160, 'goods-spices': 160, 'goods-care': 160, 'goods-socks': 160, 'goods-phones': 160, 'goods-sausage': 160, 'goods-hotfood': 160, 'goods-wool': 160, 'goods-bags': 160, 'goods-jewels': 160, 'goods-coffee': 160,
+  trailer: 152, 'roof-tent': 72, 'chalk-board': 0,
 };
 export const STALL_TRI_CAP = 360;
 /**
@@ -256,9 +273,10 @@ export function produceModel(): MarketMesh {
   for (let r = 0; r < rows; r++) for (let i = 0; i < cols; i++) {
     const xa = gx0 + i * w + 0.02, xb = xa + w - 0.04, yb = gy1 - r * dRow, ya = yb - dRow + 0.03, zc = top + r * 0.13;
     const fruit = PRODUCE[(r * 7 + i * 3 + (i >> 1)) % PRODUCE.length], ym = (ya + yb) / 2, zm = zc + 0.17;
-    b.quad([xa, yb, zc - 0.02], [xb, yb, zc - 0.02], [xb, yb, zc + 0.09], [xa, yb, zc + 0.09], T.crate); // crate front
-    b.quad([xa, yb, zc + 0.09], [xb, yb, zc + 0.09], [xb, ym, zm], [xa, ym, zm], shadeOf(fruit, 1.12)); // heap, aisle side
-    b.quad([xa, ym, zm], [xb, ym, zm], [xb, ya, zc + 0.1], [xa, ya, zc + 0.1], shadeOf(fruit, 0.78)); // heap, back
+    // Wound to face up and out: until 2026-12-23 they faced down, and a fruit stall beyond NEAR_M was a bare counter.
+    b.quad([xb, yb, zc - 0.02], [xa, yb, zc - 0.02], [xa, yb, zc + 0.09], [xb, yb, zc + 0.09], T.crate); // crate front
+    b.quad([xb, yb, zc + 0.09], [xa, yb, zc + 0.09], [xa, ym, zm], [xb, ym, zm], shadeOf(fruit, 1.12)); // heap, aisle side
+    b.quad([xb, ym, zm], [xa, ym, zm], [xa, ya, zc + 0.1], [xb, ya, zc + 0.1], shadeOf(fruit, 0.78)); // heap, back
   }
   b.box(-L + 0.3, -S.depth + 0.15, 0, -L + 0.9, -S.depth + 0.6, 0.85, T.crateGreen);
   b.box(L - 0.9, -S.depth + 0.15, 0, L - 0.3, -S.depth + 0.6, 0.55, T.crate);
@@ -282,7 +300,7 @@ export function fabricModel(): MarketMesh {
   return b.done('goods-fabric');
 }
 
-/** Fish: a white ice tray sloping to the aisle, rows of silver and salmon fillets, a glass sneeze guard. */
+/** Fish: a white ice tray sloping to the aisle, rows of silver and salmon fillets, the tray's low front (a dark guard hid the fish). */
 export function fishModel(): MarketMesh {
   const b = new Soup(), T = MARKET_TONES;
   b.box(gx0, gy0, top, gx1, gy1, top + 0.12, T.ice);
@@ -292,7 +310,7 @@ export function fishModel(): MarketMesh {
     const zr = top + 0.3 - (0.17 * (ya - gy0) / (gy1 - gy0));
     b.quad([xa, ya, zr + 0.03], [xb, ya, zr + 0.03], [xb, yb, zr - 0.02], [xa, yb, zr - 0.02], (r + i) % 3 === 0 ? T.fishPink : T.fish);
   }
-  b.quad2([gx0, gy1 + 0.04, top + 0.15], [gx1, gy1 + 0.04, top + 0.15], [gx1, gy1 - 0.1, top + 0.5], [gx0, gy1 - 0.1, top + 0.5], T.glass);
+  b.quad2([gx0, gy1 + 0.04, top + 0.15], [gx1, gy1 + 0.04, top + 0.15], [gx1, gy1 - 0.1, top + 0.26], [gx0, gy1 - 0.1, top + 0.26], T.ice);
   return b.done('goods-fish');
 }
 
@@ -482,8 +500,10 @@ export function featherFlagModel(): MarketMesh {
   return b.done('flag-feather');
 }
 
-/** Models built in their own modules (stallSigns.ts, poffertjesStand.ts, hallenEntrance.ts) join in marketModels.ts. */
-export const KIT_MODELS: Readonly<Record<Exclude<MarketPartId, 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign'>, () => MarketMesh>> = {
+/** Models built in their own modules (stallSigns.ts, poffertjesStand.ts, hallenEntrance.ts, squareGoods.ts, tradeGoods.ts, stallLooks.ts) join in marketModels.ts. */
+export const KIT_MODELS: Readonly<Record<Exclude<MarketPartId, 'stall-dress' | 'sign-top' | 'sign-skirt' | 'poffertjes' | 'hallen-gate' | 'hallen-sign'
+  | 'wagon' | 'goods-flea' | 'goods-rails' | 'goods-books' | 'goods-plants' | 'goods-snacks' | 'shed' | 'shed-clothes' | 'shed-books'
+  | 'goods-bread' | 'goods-nuts' | 'goods-olives' | 'goods-waffles' | 'goods-juice' | 'goods-spices' | 'goods-care' | 'goods-socks' | 'goods-phones' | 'goods-sausage' | 'goods-hotfood' | 'goods-wool' | 'goods-bags' | 'goods-jewels' | 'goods-coffee' | 'trailer' | 'roof-tent' | 'chalk-board'>, () => MarketMesh>> = {
   'stall-frame': frameModel, 'stall-table': tableModel, 'roof-plain': roofPlainModel, 'roof-striped': roofStripedModel, 'roof-parasol': parasolModel,
   'goods-produce': produceModel, 'goods-fabric': fabricModel, 'goods-fish': fishModel, 'goods-general': generalModel,
   'goods-cheese': cheeseModel, 'goods-flowers': flowersModel, van: vanModel, 'stall-bare': bareModel,

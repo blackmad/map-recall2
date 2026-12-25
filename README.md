@@ -7,7 +7,7 @@ question, and the map keeps the name to itself until you answer.
 Play it at **[rideamsterdam.nl](https://rideamsterdam.nl)**. It's free, runs
 in the browser on desktop or phone, and needs no account.
 
-![Riding along a canal in Ride Amsterdam](public/canal-drive/assets/landing/ride-desktop.webp)
+![Riding along a canal in Ride Amsterdam](public/canal-drive/assets/landing/hero-desktop.webp)
 
 ## What's in it
 
@@ -26,7 +26,7 @@ in the browser on desktop or phone, and needs no account.
 - **Progress** (`/progress`): what you know, synced across devices if you
   sign in.
 
-![Answering a street-name question](public/canal-drive/assets/landing/question-desktop.webp)
+![Answering a street-name question](public/canal-drive/assets/landing/question.webp)
 
 ## Built from open data only
 

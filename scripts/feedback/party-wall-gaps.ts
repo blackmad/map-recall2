@@ -17,7 +17,8 @@ import { ratchet } from '../lib/ratchet.js';
 import { EXTRACT, ROOT, gameChain, loadTile, type Feature } from '../world/pipeline.js';
 import { shellProfiles, shellStreets } from '../world/shellBake.js';
 import { ORIGIN, buildFeatureChunk } from '../../src/canalRecall/threeBuildingFeatures.js';
-import { GAP_M, SLIT_M, partyWallGaps, sharedRuns, sliceAt, slitAt, type Segment, type XY } from '../../src/canalRecall/partyWallGaps.js';
+import { roofPartsOn, unpackRoofParts } from '../../src/canalRecall/roofParts.js';
+import { GAP_M, SLIT_M, heightAtCorner, partyWallGaps, sharedRuns, sliceAt, slitAt, type Segment, type XY } from '../../src/canalRecall/partyWallGaps.js';
 
 const KNOWN = path.join(ROOT, 'scripts/feedback/house-slits.known.json');
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
@@ -105,13 +106,19 @@ for (const tile of tiles) {
     for (let gx = Math.floor((x0 - 5) / cell); gx <= Math.floor((x1 + 5) / cell); gx++) for (let gy = Math.floor((y0 - 5) / cell); gy <= Math.floor((y1 + 5) / cell); gy++) { const key = `${gx},${gy}`; (wallGrid.get(key) ?? wallGrid.set(key, []).get(key)!).push(i); } }
   // Under both roofs: a steep roof stands back from its party wall by design. Roof faces close a slit as walls do.
   const eaves = (i: number) => { const e = Number((features[i].properties as any)?.roofEavesHeightM); return zRange.get(i) ? zRange.get(i)![0] + (e > 0 ? e : Infinity) : Infinity; };
+  // A building with parts of their own height (roofParts.ts) ends lower at a low wing's corner than its published height.
+  const partsOf = features.map(f => {
+    const p = f.properties as any, g: any = f.geometry, origin = g?.type === 'Polygon' ? g.coordinates[0]?.[0] : g?.coordinates?.[0]?.[0]?.[0];
+    return (roofPartsOn() ? unpackRoofParts(p?.roofParts, origin) : null)?.map(piece => ({ heightM: piece.heightM ?? Number(p.height), rings: piece.polygons.flat().map(r => r.map(toLocal)) })) ?? null;
+  });
+  const cornerTop = (i: number, p: XY) => { const h = partsOf[i] && heightAtCorner(partsOf[i], p); return h && zRange.get(i) ? zRange.get(i)![0] + h : Infinity; };
   const allCache = new Map<string, Segment[]>();
   const allCuts = (i: number, z: number) => { const k = `${i}@${z}`; let s = allCache.get(k); if (!s) allCache.set(k, s = sliceAt(chunk.positions, allTris.get(i) ?? [], z)); return s; };
   for (const run of runs) for (const end of [0, 1] as const) {
-    const p = end ? run.p1 : run.p0, key = `${Math.floor(p[0] / cell)},${Math.floor(p[1] / cell)}`, by = wallGrid.get(key) ?? [];
+    const p = end ? run.p1 : run.p0, roof = Math.min(eaves(run.a), eaves(run.b), cornerTop(run.a, p), cornerTop(run.b, p)), key = `${Math.floor(p[0] / cell)},${Math.floor(p[1] / cell)}`, by = wallGrid.get(key) ?? [];
     let worst: { slitM: number; z: number } | null = null;
     for (const z of heights(run.a, run.b)) {
-      if (z > Math.min(eaves(run.a), eaves(run.b)) - 0.4) continue;
+      if (z > roof - 0.4) continue;
       const slitM = slitAt(run, end, by.flatMap(i => allCuts(i, z)), (grid.get(key) ?? []).map(k => rings[k]));
       if (slitM >= SLIT_M && (!worst || slitM > worst.slitM)) worst = { slitM, z };
     }

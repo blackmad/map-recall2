@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "id": "damstraat-18-20",
+ "pand": "0363100012167914",
+ "brief": "scripts/landmarks/damstraat-18-20-brief.md",
+ "signature": [
+  "r20-oriel",
+  "r18-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-118",
+   "bearing": 118,
+   "lengthM": 20.3,
+   "centre": [
+    4.894668,
+    52.372091
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-27",
+   "bearing": 27,
+   "lengthM": 4.4,
+   "centre": [
+    4.894707,
+    52.372181
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_02265",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "r20-oriel",
+     "kind": "other",
+     "where": "20: white timber oriel under an iron balcony",
+     "approxSizeM": [
+      2.8,
+      4.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "r20-corner",
+     "kind": "other",
+     "where": "20: rounded corner with curved windows at the alley",
+     "approxSizeM": [
+      1,
+      9
+     ],
+     "plan": "simplified",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "one flat face"
+    },
+    {
+     "id": "r20-gable",
+     "kind": "crest",
+     "where": "20: clipped brick gable with a round window",
+     "approxSizeM": [
+      2.8,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "gableFace"
+    },
+    {
+     "id": "r18-gable",
+     "kind": "crest",
+     "where": "18: brick gable with stepped shoulders and a round window",
+     "approxSizeM": [
+      3.9,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "gableFace"
+    },
+    {
+     "id": "r18-blocks",
+     "kind": "relief",
+     "where": "18: white blocks and hanging brick arches",
+     "approxSizeM": [
+      4,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40_02267",
+     "how": "archBand"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

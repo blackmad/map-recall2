@@ -23,18 +23,6 @@
    "gable": "bell",
    "hoist": true,
    "id": "front0",
-   "shopfront": {
-    "colour": "#e6e2d8",
-    "fascia": true,
-    "entrance": "left",
-    "stallriser": "low",
-    "displayWindows": 3,
-    "awning": {
-     "style": "fabric-straight",
-     "colour": "#222222"
-    },
-    "evidence": "white pui with pilasters, entresol lights, black awning (coffeeshop), 2025-01-08"
-   },
    "storeyHeights": [
     2,
     1,
@@ -46,7 +34,11 @@
    "windowHeights": "diminishing",
    "windowShare": 0.62,
    "windowSurround": "sill",
-   "windows": "sash-small-panes"
+   "windows": "sash-small-panes",
+   "retailSlot": {
+    "paint": "#e6e2d8",
+    "evidence": "white pui with pilasters, entresol lights, black awning (coffeeshop), 2025-01-08"
+   }
   }
  ],
  "roof": {
