@@ -49,6 +49,12 @@ Eight leaves stand for 1,600 species names (`leafOf`); the next worth drawing ar
 The widest level of the city's beds is still our own shape; so would be palms, firs, weeping, pruned and trained trees with the grown ones on.
 The "sill of flowers" of Keizersgracht 468 is still a plain stone panel. Pots at shop doors stand on their building's own level, so beside a bridge slope they hang a little above the pavement (Oudezijds Voorburgwal, 52.371754,4.895966 heading 128).
 
+## Hand-read shop fronts still drawn as a relief (P2, 2026-12-25) — HISTORY "Hand-read shop fronts draw as live fronts"
+
+59 of 291, listed with their reasons at the end of `storefrontLive.generated.ts`. About 22 hang on a name: the reading and the shop data name different businesses (Mamas & Tapas against
+Viswinkel Tol), so look at the newest street photo and settle which one is there. The rest need something the live front can't draw yet: tile letters, arched signs, whole painted facades, patterns.
+An awning over one window only (NK Thai Noodles) is drawn over the whole front.
+
 ## Street life: one street first (Claude, lane street-realism)
 
 24 streets have plants and benches read from photos (HISTORY 2026-12-23; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).
@@ -586,6 +592,9 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 - A world recompile, so the cells take the moved bays and the chains' names. If triangles hurt, `NEAR_M` in `roomKit/layer.ts` first.
 - Record sleeves, magazines and the pictures in galleries are still plain shapes; `shopArt.ts` has no free cells, so they need a taller sheet.
 - Doors of the ground-floor records (`groundFloorFrontTris`) still draw a panel, not the shop behind it.
+- 73 shop windows stay flat (HISTORY "Shop windows that stayed flat"). Most stand over a wall with a 0.35 to 0.9 m gap between two pieces, where the wall turns inward: Nudie Jeans, DC Store, Ernos, Simply Fish. `roomPieces`
+  could cross such a gap where `jogEdges` finds the wall between the two pieces.
+- Kinderboekwinkel, Rozengracht (0363100012167939, David's note 1bf13ccb): about 1 m of a painted cell stands beside the front, a window without a frame, and its cream name is hard to read before the lit shelves.
 
 ## Sign bays and overhangs: what is left (P2, 2026-12-22) — HISTORY "One row, one level"
 

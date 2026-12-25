@@ -1,5 +1,26 @@
 # Canal Recall — what is built
 
+## Shop windows that stayed flat, and tall bays with a black gap (2026-12-25)
+
+- **Why:** David on Thaise Afhaal Dong Son: "can we get rid of these flat blurry ones entirely?". With the shared-goods rooms on, 617 shop windows in 508 buildings still fell back to the flat picture; 73 do now. Counted by meshing
+  every tile with a shop and noting each bay that asks for a room and gets none. Three causes:
+  - **A shallow end.** The painted cells and the hand-read glass gave the kit one depth for the whole pane, the shallowest. They pass `roomDepthM` now, so a side wall follows the slant (`roomKit/fit.ts`), and a cell is opened
+    when a slanted room fits, not only when its shallowest end is deep enough (698 cells citywide).
+  - **A stepped wall.** A bay over a wall more than 0.3 m back got no room (LOS, Reguliersbreestraat, 0363100012179632: 0.51 m). The kit's rooms close their own sides, so `KIT_ROOM_STEP_MAX_M` is 1.3 m.
+  - **Its own wall.** The depth of such a room was measured to the front's own stepped wall. Those pieces and their jogs are cut open, so they no longer count as the back wall.
+- **Black gap above a front in a custom building.** A live front was at most 4.6 m high; 19 open bays are taller (Cartier, P.C. Hooftstraat, 5.44 m). A bay's front may be 9 m now (`tall`: a second row of lights), and in a lower bay a
+  strip closes what is left under the lintel (`bayHead`; Gallery 3, Bilderdijkstraat).
+- No world recompile: rooms and bay fronts are made at run time.
+
+## Hand-read shop fronts draw as live fronts (2026-12-25)
+
+- **Why:** David on Brut de Mer: "looks weird". 291 fronts read by hand from photos (`storefrontSpecs.ts`) were drawn as a relief: flat boxes, block letters, painted glass.
+  Every other shop has had the live front (`retailFront.ts`) for months, with a lettered board, glass and a room.
+- 232 of them are live fronts now, with what the photo reading knew: frame and board colours, awning, the painted house wall (`facadeMappedColour`) and the doors to the homes
+  above (126 shops). `scripts/storefronts/build-live.ts --write` makes `storefrontLive.generated.ts`; run it after a change to the specs, the shop data or the names.
+- 59 stay a relief, each with its reason in the generated file. `?specLive=0` draws all 291 as before.
+- Changing a front changes the house around it too (window count above, bay width): the mesher lays out the wall from the front it is given.
+
 ## 2026-12-25: The things on deck follow the new houseboat shapes
 
 - The new shapes (PR 737) and the birds and clutter (PR 767) landed in one group, so the things still stood where the old boats had room: 1,740 of
