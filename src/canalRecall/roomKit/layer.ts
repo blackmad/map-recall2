@@ -8,7 +8,7 @@
  */
 import { layoutRoom, recipeFor, type Item, type Recipe } from './layout.js';
 import type { Trade } from './common.js';
-import { CELL_H, CELL_W, LABEL_COLS, LABEL_ROWS, paintLabels } from './labels.js';
+import { CELL_H, CELL_W, LABEL_COLS, LABEL_ROWS, PACK_ART, PACK_ART_ROWS, paintLabels } from './labels.js';
 import { PLANS } from './plans.js';
 import { decodePack, LIGHT_MAX, UNITS_PER_M, type Pack, type PackModule } from './pack.js';
 import type { KitRoom } from './slots.js';
@@ -140,8 +140,18 @@ function labelTexture(THREE: any): any {
   return t;
 }
 
+/** The pictured fronts over the painted ones, once they are here; without them the painted labels stay. */
+function packArt(texture: any, url: string, done: () => void): void {
+  const ink = (texture.image as HTMLCanvasElement).getContext?.('2d'); if (!ink) return;
+  const img = new Image();
+  img.onload = () => { ink.drawImage(img, 0, 0, CELL_W * LABEL_COLS, CELL_H * PACK_ART_ROWS); texture.needsUpdate = true; done(); };
+  img.onerror = () => console.warn('room kit: pack pictures unavailable');
+  img.src = url;
+}
+
 export class RoomKitLayer {
   readonly root: any;
+  private artAsked = false;
   private readonly rooms = new Map<string, Placed[]>();
   private readonly packs = new Map<string, Pack | 'loading' | 'failed'>();
   private readonly batches = new Map<string, Batch>();
@@ -193,6 +203,7 @@ export class RoomKitLayer {
   want(trade: Trade | 'any'): void {
     if (this.packs.has(trade)) return;
     this.packs.set(trade, 'loading');
+    if (!this.artAsked) { this.artAsked = true; packArt(this.uniforms.labels.value, `${this.opts.base}/${PACK_ART}`, () => { this.dirty = true; this.opts.repaint(); }); }
     const t0 = performance.now();
     void fetch(`${this.opts.base}/${trade}.bin`).then(r => { if (!r.ok) throw new Error(`${r.status}`); return r.arrayBuffer(); }).then(b => {
       const pack = decodePack(b); this.packs.set(trade, pack); for (const m of pack.modules) this.module.set(m.id, { pack, m });

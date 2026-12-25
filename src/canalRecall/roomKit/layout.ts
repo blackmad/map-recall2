@@ -61,7 +61,7 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
     const l = left(0.6), b = right(0.6) - l; put(plan.bar, b > 4.4 ? l + 1.9 + (from / 2) * (b - 3.8) : l + b / 2, 1.0, 0, { sx: Math.min(1, (b - 0.2) / 2.5), shadow: [1.25, 0.4] }); front = 1.75;
   }
   const free = D - wd - 0.3 - front, [px, py] = plan.pitch ?? [2.05, 1.45], tables: Array<[number, number]> = []; let place = 0;
-  if (free > (plan.pitch ? py - 0.2 : 1.1)) {
+  if (plan.floor.length && free > (plan.pitch ? py - 0.2 : 1.1)) {
     const kinds = plan.floor, rows = Math.max(1, Math.floor(free / py));
     for (let r = 0; r < rows; r++) {
       const y = front + free * (r + 0.5) / rows, yb = Math.max(0, y - 0.5), mid = (left(yb) + right(yb)) / 2, inner = right(yb) - left(yb) - (benches ? 3.1 : walled ? 1.1 : 0.3), c = benches && inner < 0.8 ? 0 : Math.max(1, Math.floor(inner / px));
@@ -70,6 +70,15 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
         const x = mid - inner / 2 + (i + 0.5) * inner / c + (plan.pitch ? 0 : r % 2 ? 0.2 : -0.1); tables.push([x, y]);
         put(id, x, y - d / 2, plan.turn ? (roll() - 0.5) * plan.turn : 0, { shadow: [plan.pitch ? pw / 2 : 0.75, d / 2] });
       }
+    }
+  }
+  // A supermarket's double shelves, end on to the street: as many as leave a metre to walk between them.
+  if (plan.aisles) {
+    const { run, end, w, endD } = plan.aisles, y0 = 1.25, y1 = D - (win.ids.length ? wd + 0.12 : 0) - 0.75, long = y1 - endD - y0, l = left(y0) + 0.42, inner = right(y0) - 0.42 - l, c = walled && long > 0.7 ? Math.floor((inner - 0.95) / (w + 0.95)) : 0, k = Math.max(1, Math.round(long / MODULE_W));
+    for (let i = 0; i < c; i++) {
+      const x = l + inner * (i + 1) / (c + 1);
+      for (let r = 0; r < k; r++) put(run[(i + r) % run.length], x, y0 + r * long / k, 0, { sy: long / k / MODULE_W, sz, shadow: [w / 2, long / k / 2] });
+      put(end[(i + from) % end.length], x, y1 - endD, 0, { sz, shadow: [w / 2, endD / 2] });
     }
   }
   // The window: what the shop puts at the glass, bay by bay.

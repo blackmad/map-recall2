@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Supermarkets that look like supermarkets
+
+- **Why:** David of the calmer Albert Heijn: "it's just a grocery store", with some thirty photos of real ones. The room was the corner shop's: pale shelves, low steps of packets at the glass.
+- New pack `trades/super.ts` and kinds `albertHeijn` and `supermarket` (`plans.ts`), 287 shops, 149 of them Albert Heijn: dark shelves with price tickets, a wall of beer, lit cheese and dairy
+  coolers, banks of fruit at the glass, and double shelves that run away from the street (`Plan.aisles`, `layout.ts`) with the week's offer on their street end. Bonus is Albert Heijn's; the others say
+  Actie on a white card in their own colour. Night shops, corner shops and tokos keep the grocer's room.
+- The label sheet is 1024 x 2048 now, 8 x 8 cells: 56 packs and seven signs, which lie on their side (`KitMesh.sign`). More rows change every baked label, so all packs with labels were baked again.
+- The packs' fronts are pictures of invented products made with Antigravity's image model (`pack-art.webp`; prompts in `docs/pack-art-prompts.md`, cut by `scripts/room-kit/pack-art.py`). Until they
+  arrive, or without them, the painted labels show.
+
 ## 2026-12-25: The Shopfronts page draws the game's own fronts
 
 - **Why:** David: "I thought we did a fair bit of remodeling of storefronts?" The page had 1,600 lines of its own 3D shopfront, so work on the game's fronts never showed there.

@@ -18,7 +18,7 @@ test('every label has its own cell on the sheet, and its bytes stay inside it', 
 
 test('a baked label still points at one cell of the sheet', () => {
   let seen = 0;
-  for (const name of ['grocer', 'care', 'salon', 'dept']) {
+  for (const name of ['grocer', 'super', 'care', 'salon', 'dept']) {
     const file = readFileSync(`public/canal-drive/room-kit/${name}.bin`), pack = decodePack(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer);
     for (const m of pack.modules) for (const l of m.levels) {
       const vertex = new Uint8Array(pack.buffer, l.v, l.vn * VERTEX_BYTES), index = new Uint16Array(pack.buffer, l.i, l.in);

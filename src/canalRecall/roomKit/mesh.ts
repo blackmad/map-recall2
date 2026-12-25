@@ -82,6 +82,13 @@ export class KitMesh {
     this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
     return this;
   }
+  /** A board of the sheet's signs on the same corners: it lies on its side in its cell, so the reader's right is down the sheet. */
+  sign(o: V3, u: V3, v: V3, cell: number, c: Paint): this {
+    const [a, b, top, foot] = labelBytes(cell), n = unit(cross(u, v)), base = this.vertexCount;
+    for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 1]] as const) this.vert([0, 1, 2].map(k => o[k] + u[k] * i + v[k] * j) as V3, n, { ...c, label: true, rgb: [1, (j ? b : a) / 255, (i ? foot : top) / 255] });
+    this.idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+    return this;
+  }
   /** A box; `r` rounds its edges (a chamfer with smooth normals: two triangles more per edge, a soft highlight). `skip` drops faces: any of `-x +x -y +y -z +z`. */
   box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, c: Paint, o: { r?: number; skip?: string; step?: number } = {}): this {
     const r = this.lod === 0 ? Math.min(o.r ?? 0, (x1 - x0) / 2.01, (y1 - y0) / 2.01, (z1 - z0) / 2.01) : 0, skip = o.skip ?? '';

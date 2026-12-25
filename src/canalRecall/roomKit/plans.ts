@@ -13,6 +13,7 @@ export type Plan = {
   back: readonly string[]; sides: readonly string[]; wallH: number; /** A table set before each stretch of side-wall bench. */ benchTables?: string;
   floor: readonly FloorPiece[]; /** Room a floor piece takes along the window and into the room (m). */ pitch?: readonly [number, number]; /** Turn of a floor piece, at most (rad). */ turn?: number; /** Leave every other place empty. */ sparse?: boolean;
   /** A bar across the back of the floor. */ bar?: string;
+  /** Double shelves that run from the window to the back in place of floor pieces, one 1.2 m module after another, `end` at the street. */ aisles?: { run: readonly string[]; end: readonly string[]; w: number; endD: number };
   /** At the glass: modules in turn, their depth; `deck` lifts them to the sill, `each` is the room one takes. */
   window: { ids: readonly string[]; d: number; w: number; each: number; deck: boolean; figures?: boolean; fit?: readonly [number, number] };
   lamp: { id: string; each: number };
@@ -51,6 +52,12 @@ const GROCERY = {
   packs: ['grocer'], wallH: 2.3, back: ['grocer-fridge', 'grocer-shelves', 'grocer-fridge'], sides: ['grocer-shelves', 'grocer-fruit', 'grocer-shelves-b'],
   floor: [['grocer-gondola', 1.5, 0.75], ['grocer-checkout', 1.7, 0.75]], window: baskets('grocer-window-packs'), lamp: { id: 'any-track', each: 1.9 },
 } satisfies Omit<Plan, 'looks'>;
+/** A supermarket: long double shelves with an offer at the street end of each, beer, cheese and dairy on the walls, fruit at the glass. */
+const superPlan = (offer: string): Omit<Plan, 'looks'> => ({
+  packs: ['super'], wallH: 2.3, back: ['super-cheese', 'super-beer', 'super-dairy'], sides: ['super-beer', 'super-dry', 'super-home'], floor: [],
+  aisles: { run: ['super-run'], end: [`super-end-${offer}`], w: 0.84, endD: 0.42 },
+  window: { ids: ['super-bananas', 'super-pallet', 'super-apples'], d: 0.8, w: 1.6, each: 1.75, deck: false, fit: [0.8, 1.12] }, lamp: { id: 'super-strip', each: 1.9 },
+});
 const TAKE = {
   packs: ['takeaway', 'cafe'], wallH: 2.3, back: ['take-kitchen'], sides: ['take-ledge', 'take-drinks'], bar: 'take-counter',
   floor: [['cafe-table', 1.5, 0.75]], turn: 0.4, window: { ids: ['cafe-window-bar'], d: 0.5, w: 1.6, each: 2, deck: false }, lamp: { id: 'any-pendant', each: 1.4 },
@@ -223,6 +230,14 @@ const PLAN_LIST = {
     { palette: P('#eef2ee', '#d8dcd8', '#2f86c0', '#f0a030', '#d8d6cc', ['#c9473d', '#e59a3e', '#2f86c0', '#5f9a58', '#f7f2e2', '#7f5a90', '#e9c652', '#66442f'], '#f5f6f2'), floor: 'tiles', wall: 'plain' },
     { palette: P('#f3eee0', '#c49a68', '#3f8a4a', '#e86a3a', '#d6ccb8', ['#e86a3a', '#3f8a4a', '#f2c840', '#3a78b0', '#f7f1e0', '#b8344a', '#8ab050', '#6a4a8a'], '#f8f3e6'), floor: 'tiles', wall: 'plain' },
     { palette: P('#e8edf2', '#cfd6da', '#d8443a', '#2f6aa8', '#d4d6d4', ['#2f6aa8', '#d8443a', '#f2c23a', '#f5f1e6', '#48a070', '#e88a4a', '#7a5aa0', '#3a3a44'], '#f2f4f5'), floor: 'tiles', wall: 'panels' },
+  ] },
+  albertHeijn: { ...superPlan('bonus'), looks: [
+    { palette: P('#6f6256', '#4b4d50', '#0a9bdc', '#f07d1a', '#b9ab98', ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'], '#4a4642'), floor: 'tiles', wall: 'plain' },
+  ] },
+  supermarket: { ...superPlan('actie'), looks: [
+    { palette: P('#e4e0d8', '#8f9396', '#d8443a', '#d8443a', '#c9c5bc', ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'], '#d9d7d2'), floor: 'tiles', wall: 'plain' },
+    { palette: P('#e9ece4', '#55595a', '#3f8a4a', '#f0c93a', '#cfcabd', ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'], '#dfe0da'), floor: 'tiles', wall: 'plain' },
+    { palette: P('#dfe5ea', '#8f9396', '#2a6fb4', '#ee8a2a', '#c3c4c2', ['#cf3a2c', '#ee8a2a', '#2a6fb4', '#4f9a45', '#f5efdc', '#7b4f92', '#f0c93a', '#5d3b26'], '#d6dade'), floor: 'tiles', wall: 'plain' },
   ] },
   toko: { ...GROCERY, sides: ['grocer-shelves-b', 'grocer-shelves', 'grocer-fruit'], looks: [
     { palette: P('#f7e8c8', '#a8683a', '#c8352c', '#2f8a6a', '#c8a882', ['#c8352c', '#f2b830', '#2f8a6a', '#f7ecd2', '#e8743a', '#3f6fa0', '#8a3a5a', '#a8b83a'], '#f8ecd2'), floor: 'tiles', wall: 'plain' },
