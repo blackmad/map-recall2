@@ -2,6 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {archBand, disc, getSink, poly, ringFrame, ringSlab, setSink, slab, type Frame} from './nearbar-kit';
 import {arcPts, frameRing, mosaicPanel, signText, timberWindow} from './wallen-more-kit';
+import {markWindowBox, PETALS} from './plant-marks';
 import source from './bulldog-first-footprints.json';
 
 /**
@@ -109,12 +110,10 @@ function windows(b: BuildingTools, f: Frame) {
   }
 }
 
-/** Dark zinc window box (0.28 m high, 0.3 m deep) hung under a sill, green leaves and a band of red geraniums spilling over it. */
+/** Dark zinc window box (0.28 m high, 0.3 m deep) hung under a sill, red geraniums (planted by the game) spilling over it. */
 function flowerBox(b: BuildingTools, f: Frame, t: number, yTop: number, w: number) {
   slab(b, f, t, yTop - 0.3, w, 0.28, 0.3, 'concrete', 0.02);
-  slab(b, f, t, yTop - 0.04, w - 0.04, 0.12, 0.26, 'green', 0.06);
-  slab(b, f, t, yTop + 0.06, w - 0.14, 0.14, 0.2, 'red', 0.08);
-  for (const k of [-0.32, 0.05, 0.38]) slab(b, f, t + k * w, yTop + 0.18, 0.22 * w, 0.08, 0.14, 'red', 0.1);
+  markWindowBox(f, t, yTop - 0.02, w - 0.04, 0.3, PETALS.red);
 }
 
 /**
