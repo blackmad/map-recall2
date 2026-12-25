@@ -9,8 +9,9 @@ David, on a picture of the Archimedesplantsoen: "ground looks bad here". Four ca
   plants from the city's own purchase list, tree-pit guide and a neighbourhood's planting plan (links in the file). The register gives a bed's kind, never its species, so which plant
   stands where is a rule: one kind in a block for shrubs, a handful in patches for perennials. 1,631 beds became ornamental grass, prairie planting or ground-covering perennials, which the
   register does tell apart (`build-planting.ts --kinds`). Shapes: small-leaved and broad-leaved shrub, leafy mat, mat with a few flowers, flower spikes, tussock; their leaves are drawn in
-  `scripts/free-plants/bed-leaves.ts`. 85 street photos were the yardstick: closed green mats, few and muted flowers. Photos of 420 beds are cut in `/mnt/project-files/plant-beds`, to
-  read what really stands there; panoramas can be 3 m out, so a bed may lie beside its outline.
+  `scripts/free-plants/bed-leaves.ts`. 85 street photos were the yardstick: closed green mats, few and muted flowers. How often each occurs follows
+  photos of 420 random beds read by Antigravity (45 of 53 known ones right; 177 name a plant with enough certainty; the rest mostly show no bed, as panoramas can be 3 m out): mostly small-leaved
+  shrubs of about 0.7 m, little laurel, lavender in 1 perennial bed in 20. Photos and answers: `/mnt/project-files/plant-beds`.
 - **Soil as separate plates, or none** (33,886 beds): the earth was a disc per plant, and the free models had lost it, so grass or paving showed between the plants. `planting/soil.ts`:
   a patch per plant, as wide as the bed allows, whose crumbs and edge depend on the place in the city, so patches run together. One draw, two triangles a plant, out to 70 m.
 - **Hedges in steps** (13,801 hedges, 633,000 pieces): each piece stood flat on the ground under its middle. It leans between the ground at its two ends now.

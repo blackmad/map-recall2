@@ -8,7 +8,9 @@
  *    https://weerproof.nl/app/uploads/2025/06/boomspiegelgids_AmsterdamWeerproof.pdf
  *  - Gemeente Amsterdam, planting of the Weespertrekvaartbuurt (hedges), December 2024
  *    https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/424077/documenten/14173182/content
- *  - 80 street photos of beds picked at random from the register, by kind: closed green mats, few flowers, muted.
+ *  - How often each look occurs, and the heights: 177 beds read from street photos of 420 picked at random (Antigravity, 45 of
+ *    53 known ones right). Shrubs and ground cover are mostly small-leaved, 0.7 m; laurel and mahonia 1 bed in 15; lavender
+ *    and its like 1 in 20 of the perennial beds; 8 beds in 10 show no flower.
  *
  * Pure: no THREE, no DOM. Tested in planting.test.ts.
  */
@@ -38,16 +40,16 @@ export const SPECIES: Record<PlantKind, readonly Species[]> = {
   wood: [s('Corylus avellana', 'bush0', '#7ea256', 2.2, 3.3, 3), s('Crataegus monogyna', 'bush0', '#6d9449', 2, 3.2, 2), s('Cornus sanguinea', 'bush0', '#88a457', 1.9, 2.8, 2), s('Acer campestre', 'bush0', '#8aa851', 2.2, 3.3), s('Prunus padus', 'bush1', '#6c9350', 2.2, 3.2), s('Ilex aquifolium', 'bush1', '#557d47', 1.9, 2.8)],
   tall: [s('Prunus laurocerasus', 'bush1', '#6b9749', 1.4, 2, 3), s('Cotoneaster salicifolius', 'bush0', '#6f8f4f', 1.5, 2.1, 2), s('Elaeagnus ebbingei', 'bush1', '#93a57a', 1.5, 2.1, 2), s('Kerria japonica', 'bush0', '#92ae58', 1.4, 1.9), s('Weigela', 'bush0', '#86a45a', 1.4, 1.9), s('Hydrangea paniculata', 'bloom', '#e6e2d0', 1.3, 1.7)],
   shrub: [
-    s('Symphoricarpos chenaultii Hancock', 'bush0', '#84a562', 0.75, 1.05, 4), s('Cotoneaster', 'bush0', '#6f9152', 0.8, 1.2, 3), s('Lonicera nitida', 'bush0', '#8ea653', 0.8, 1.15, 2), s('Prunus laurocerasus Otto Luyken', 'bush1', '#648f47', 0.85, 1.2, 3),
-    s('Mahonia aquifolium', 'bush1', '#6a8c4c', 0.8, 1.1, 2), s('Spiraea japonica', 'bloom', '#cf8fa6', 0.7, 0.95), s('Ribes alpinum', 'bush0', '#92ad5a', 0.9, 1.3), s('Deutzia gracilis', 'bush0', '#89a95b', 0.8, 1.1), s('Sorbaria sorbifolia Sem', 'leafy', '#98ab57', 0.8, 1.1),
+    s('Symphoricarpos chenaultii Hancock', 'bush0', '#84a562', 0.75, 1.05, 5), s('Cotoneaster', 'bush0', '#6f9152', 0.6, 1.0, 5), s('Lonicera nitida', 'bush0', '#8ea653', 0.6, 0.95, 3), s('Prunus laurocerasus Otto Luyken', 'bush1', '#648f47', 0.85, 1.2, 1),
+    s('Mahonia aquifolium', 'bush1', '#6a8c4c', 0.8, 1.1, 1), s('Spiraea japonica', 'bloom', '#cf8fa6', 0.7, 0.95, 0.7), s('Ribes alpinum', 'bush0', '#92ad5a', 0.9, 1.3), s('Deutzia gracilis', 'bush0', '#89a95b', 0.8, 1.1), s('Sorbaria sorbifolia Sem', 'leafy', '#98ab57', 0.8, 1.1, 1.5),
   ],
   cover: [
-    s('Symphoricarpos chenaultii Hancock Low', 'leafy', '#84a562', 0.4, 0.6, 3), s('Cotoneaster dammeri', 'leafy', '#66894a', 0.3, 0.45, 3), s('Lonicera nitida Maigruen', 'leafy', '#93ab55', 0.4, 0.6, 2), s('Hedera helix', 'leafy', '#5c8449', 0.25, 0.35, 2),
-    s('Vinca minor', 'leafy', '#648d50', 0.22, 0.32), s('Rubus tricolor', 'leafy', '#71934f', 0.3, 0.45), s('Hypericum calycinum', 'bloom', '#d9b84a', 0.35, 0.45), s('Potentilla fruticosa', 'bloom', '#e3d9a2', 0.45, 0.6),
+    s('Symphoricarpos chenaultii Hancock Low', 'leafy', '#84a562', 0.5, 0.8, 5), s('Cotoneaster dammeri', 'leafy', '#66894a', 0.3, 0.45, 4), s('Lonicera nitida Maigruen', 'leafy', '#93ab55', 0.4, 0.6, 2), s('Hedera helix', 'leafy', '#5c8449', 0.25, 0.35, 2),
+    s('Vinca minor', 'leafy', '#648d50', 0.22, 0.32), s('Rubus tricolor', 'leafy', '#71934f', 0.3, 0.45), s('Hypericum calycinum', 'bloom', '#d9b84a', 0.35, 0.45, 0.5), s('Potentilla fruticosa', 'bloom', '#e3d9a2', 0.45, 0.6, 0.5),
   ],
   perennial: [
-    ...MAT, s('Nepeta faassenii', 'spike', '#9b95c9', 0.4, 0.6, 2), s('Lavandula angustifolia', 'spike', '#8f84bd', 0.45, 0.6, 2), s('Salvia nemorosa', 'spike', '#7c68ac', 0.45, 0.65), s('Persicaria amplexicaulis', 'spike', '#b8637c', 0.75, 1.05),
-    s('Aster ageratoides', 'bloom', '#dcd8e4', 0.55, 0.8, 2), s('Hemerocallis', 'tussock', '#8bab55', 0.5, 0.7, 2), s('Carex morrowii', 'tussock', '#7f9c58', 0.35, 0.5, 2), s('Deschampsia cespitosa', 'tussock', '#9cab62', 0.6, 0.85),
+    ...MAT, s('Nepeta faassenii', 'spike', '#9b95c9', 0.4, 0.6, 0.6), s('Lavandula angustifolia', 'spike', '#8f84bd', 0.45, 0.6, 0.6), s('Salvia nemorosa', 'spike', '#7c68ac', 0.45, 0.65, 0.4), s('Persicaria amplexicaulis', 'spike', '#b8637c', 0.75, 1.05, 0.4),
+    s('Aster ageratoides', 'bloom', '#dcd8e4', 0.55, 0.8, 2), s('Hemerocallis', 'tussock', '#8bab55', 0.5, 0.7, 2.5), s('Carex morrowii', 'tussock', '#7f9c58', 0.35, 0.5, 2), s('Deschampsia cespitosa', 'tussock', '#9cab62', 0.6, 0.85),
   ],
   rose: [s('Rosa rugosa Dagmar Hastrup', 'bloom', '#e3b6c6', 0.8, 1.05, 3), s('Rosa The Fairy', 'bloom', '#dd9fb0', 0.55, 0.75, 2), s('Rosa, white ground cover', 'bloom', '#ece8dc', 0.5, 0.7, 2), s('Rosa, red', 'bloom', '#b8434e', 0.6, 0.85)],
   annual: [s('Pelargonium', 'bloom', '#cc5a62', 0.3, 0.4), s('Begonia', 'bloom', '#e6a9b4', 0.25, 0.35), s('Tagetes', 'bloom', '#e0a63c', 0.25, 0.35), s('Petunia', 'bloom', '#a06bb0', 0.25, 0.35)],
