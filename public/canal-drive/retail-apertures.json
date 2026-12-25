@@ -31793,6 +31793,86 @@
     "isShopGlass": true,
     "pand": 9
    }
+  ],
+  "gunters-meuser": [
+   {
+    "id": "162:-2.3",
+    "base": [
+     1.1583,
+     0.8777,
+     11.0007
+    ],
+    "n": [
+     0.3048,
+     0.9524
+    ],
+    "t": [
+     0.9524,
+     -0.3048
+    ],
+    "widthM": 2.3293,
+    "sillM": 0.8777,
+    "springM": 2.6522,
+    "crownM": 2.6522,
+    "head": "flat",
+    "bearing": 162.2517,
+    "areaM2": 4.1333,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "162:2.4",
+    "base": [
+     5.5684,
+     0.8777,
+     9.5881
+    ],
+    "n": [
+     0.3048,
+     0.9524
+    ],
+    "t": [
+     0.9524,
+     -0.3048
+    ],
+    "widthM": 2.3296,
+    "sillM": 0.8777,
+    "springM": 2.6522,
+    "crownM": 2.6522,
+    "head": "flat",
+    "bearing": 162.2541,
+    "areaM2": 4.1338,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   },
+   {
+    "id": "162:0.1",
+    "base": [
+     3.3574,
+     0.0206,
+     10.2756
+    ],
+    "n": [
+     0.3047,
+     0.9525
+    ],
+    "t": [
+     0.9525,
+     -0.3047
+    ],
+    "widthM": 1.5009,
+    "sillM": 0.0206,
+    "springM": 2.4172,
+    "crownM": 2.4172,
+    "head": "flat",
+    "bearing": 162.2624,
+    "areaM2": 3.5969,
+    "hasHostMullions": true,
+    "isShopGlass": true,
+    "pand": 0
+   }
   ]
  }
 }
