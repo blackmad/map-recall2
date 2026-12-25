@@ -226,14 +226,14 @@ export const REST_CHECKS = [
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */
 /** The gate judges check:viaducts' registered state alone; the other one only prints today's default beside it, and
  *  measuring both ran past CI's 120 min job limit from 2026-12-20 on, so the check's verdict was never seen. */
-export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only'];
+export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only', 'check:deck-cliffs', 'check:bores'];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
 export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke']);
 
 /** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
-export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'check:viaducts', 'test:own-ground']);
+export const EARLY = new Set(['check:bridge-gaps', 'check:rail-street', 'check:rail-joins', 'check:ground-spots', 'check:tunnels', 'check:viaducts', 'check:deck-cliffs', 'check:bores', 'test:own-ground']);
 
 /**
  * Scripts the result cache (scripts/gate/results.ts) must never answer for, whatever their trace says. The tracer

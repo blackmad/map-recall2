@@ -121,9 +121,11 @@ function triHeight(s: readonly number[], x: number, y: number): number {
 const CRUMB_M2 = 4;
 /** A street triangle rising more than this, metres, and steeper than CLIFF_NZ (its normal's vertical part: 60 degrees) is no street. */
 export const CLIFF_M = 1.2, CLIFF_NZ = 0.5;
+/** A kerb face no taller than this, metres, up on a deck is that deck's kerb, also where its line runs on down a cliff. */
+export const DECK_KERB_M = 0.3;
 const STREET = ['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'tram', 'kerb', 'parking', 'square'] as const;
 /** Street triangles hanging between a deck and the ground under it; `noted`: land is drawn there. Returns how many went. */
-export function dropCliffs(built: Record<string, MeshArrays | undefined>, noted: (x: number, y: number) => boolean): number {
+export function dropCliffs(built: Record<string, MeshArrays | undefined>, noted: (x: number, y: number) => boolean, isLow?: (x: number, y: number, z: number) => boolean): number {
   let gone = 0;
   for (const l of STREET) {
     const m = built[l]; if (!m) continue;
@@ -134,6 +136,8 @@ export function dropCliffs(built: Record<string, MeshArrays | undefined>, noted:
       const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = zb - za, vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = zc - za;
       const nz = ux * vy - uy * vx, nl = Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, nz);
       if (!(Math.abs(nz) <= CLIFF_NZ * nl)) continue;
+      const top = Math.max(za, zb, zc);
+      if (l === 'kerb' && isLow && top - Math.min(za, zb, zc) <= DECK_KERB_M && !isLow((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3, top)) { steep[t] = 3; continue; }
       steep[t] = 1;
       for (let k = 0; k < 3; k++) { const q = corner(ix[t * 3 + k]); (at.get(q) ?? at.set(q, []).get(q)!).push(t); }
       if (Math.max(za, zb, zc) - Math.min(za, zb, zc) > CLIFF_M && noted((p[a] + p[b] + p[c]) / 3, (p[a + 1] + p[b + 1] + p[c + 1]) / 3)) seeds.push(t);
@@ -144,7 +148,7 @@ export function dropCliffs(built: Record<string, MeshArrays | undefined>, noted:
     // And the crumbs: what is left of its edge, joined to nothing else, would float.
     if (steep.includes(2)) {
       const all = new Map<string, number[]>(), seen = new Uint8Array(n), torn = new Set<string>();
-      for (let t = 0; t < n; t++) for (let k = 0; k < 3; k++) { const q = corner(ix[t * 3 + k]); if (steep[t] === 2) torn.add(q); else (all.get(q) ?? all.set(q, []).get(q)!).push(t); }
+      for (let t = 0; t < n; t++) for (let k = 0; k < 3; k++) { const q = corner(ix[t * 3 + k]); if (steep[t] === 2) torn.add(q); else if (steep[t] !== 3) (all.get(q) ?? all.set(q, []).get(q)!).push(t); }
       for (const q of torn) for (const first of all.get(q) ?? []) {
         if (seen[first]) continue;
         const part = [first]; seen[first] = 1; let area = 0;

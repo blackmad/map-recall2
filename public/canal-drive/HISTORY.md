@@ -7,6 +7,11 @@
   behind the face in front, and the result counts only when no flicker, no hole and no worse window reading is left. 3 cm is what holds at 200 m with today's camera
   (`scripts/landmarks/depth-probe.ts`).
 - `npm run check:model-flicker`, in the gate, gives new models no allowance; `model-flicker.known.json` may only shrink. Report: `docs/reports/face-resolver.md`.
+## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
+
+- The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in
+  software. It now has the same patience as the wait for the rider after it (60 to 90 s). What the drives must achieve is unchanged.
+- The nightly job's log now names the failed test and line. Before, only the bare error reached it and the rest sat in the artifact.
 
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
@@ -15,6 +20,49 @@
   (`parkedCars/tilePacks.ts`; an index with `pack` says so, and a set of single tiles still loads). The builders write packs through `scripts/street-life/write-tiles.ts`.
 - `firebase.json` keeps two extracts off the site that the ride does not fetch: `bag-facts` (nothing reads it in the browser) and `open-ground-v1` (v2 replaced it; `?openGroundClip=0` finds nothing on the live site).
 - `npm run check:site-files`, in the gate, fails before a deploy would.
+## 2026-12-25: The tree hand-off test no longer fails on a busy machine
+
+- `treeLayerHandoff.test.ts` gave each crossing 40 frames of 8 ms. Beside other checks the whole rebuild from the air took
+  longer, so it failed about one run in three on unchanged code. It now rides on until the rebuild is in and the old set is
+  released (20 s at most), and those extra frames must draw crowns too. Nine runs, three at a time, all passed.
+
+## 2026-12-25: Seven buildings with a bare wall on a street
+
+- **Why:** `check:blank-walls` was the last check red on main: rows built while the check was being written landed after it, without entries.
+- **Cause of the largest:** the builders of the canal rows drew the canal front and the side in the alley, not a house's second front. Singel 397
+  runs through to the Spui (Cafe Luxembourg), and its whole front there was plain brick. The other ends of these rows stand against a neighbour.
+- **Built from photos:** Singel 397's Spui front (`singel-387-401-builder.ts`: two storeys of cross windows, the crowstep gable beside a white
+  lijst, the terrace under its awning); the second pair of windows and the pointed gable of Singel 385 in the Wijde Heisteeg; Spiegelgracht 6
+  on its corner, taken over from PR 681 with its kit helpers.
+- **Recorded as bare, with the photo:** seven walls on five models. Two of them (Prinsengracht 499 and 549) are hidden by the house next door.
+- **Still a debt:** the north-west wall of Nieuwe Achtergracht 129 (116 m2) has no street photo.
+## Cuyperspassage: open end to end, with its foot side (2026-12-22)
+
+- **Fault (David: "broken pavement and a lot of walls when you go through the tunnel"):** the side walls of the raised tracks
+  over it stood across the bore, twenty of them; its ways carry `tunnel=yes`, which the lists of streets under tracks leave out.
+  The foot side (382853417) had no bore at all, so its paving and the street highlight on it climbed up to 5.3 m over the floor.
+- **Tracks know the bores** (`groundCell.ts` `bores`, `inBore`): a slot cut counts as a street under them over its whole width, and
+  a deck piece over it keeps the deck's depth. Before, a piece between a station over the bore and one beside it sloped 2.7 m down
+  through the passage.
+- **One bore for both ways** (`tunnels.ts` `footBeside`, `parallelRuns`, `slotCut`): a sidewalk tunnel beside a rideable one widens
+  its side of the cut, raised 0.13 m behind a kerb. Its wall is pale; the tiles' pattern is not drawn. Under three or more tracks the
+  walls reach the decks (`wallsToDecks`). Each end runs on 6 to 16 m until the street is level (`runOn`).
+- **Its ends (2026-12-23):** a paving corner exactly on the wall line took the floor's level while its triangle lay outside, and stood up as a spike of up to
+  4 m; `clipMeshAtCuts` now gives it the level of the side the triangle lies on, at every tunnel. The parapets of a passage with a foot side rise with
+  the wall. The fill of a street dip at its mouth is not drawn (`surface.ts` `atMouth`: a ridge of 0.24 m at the city end). The asphalt floor stops at the
+  kerb. Only a cycle passage gets a foot side: the Overschiestraat, a road, had paving laid over it in an earlier version of this change.
+- **`npm run check:bores`:** looks along every tunnel's lane, and its foot side, for faces standing across it. 67 bores; what is
+  still in the way is recorded in `bores-known.json` and may only fall.
+  On main's code it finds 20 faces across the Cuyperspassage and 23 bores with something in the way; now none there and 18 (9 on 2026-12-25, with main's groups 6 to 10 and the measured decks in).
+
+## Feedback buttons in What's New (2026-12-25)
+
+- **Why:** David, 2026-12-25: "Add a feedback button per what's new. On every photo in what's new. Etc."
+- Every entry, every photo (also opened large) and every 3D model card has a Feedback button. It opens the ride's own form, so the notes land
+  in the same queue (`scripts/feedback/queue.mjs pull`). `src/canalRecall/whatsNewFeedback.ts` names what a note is about: target ids start
+  with `whats-new:`, `whats-new-photo:` or `whats-new-model:`, and `context.whatsNew` holds the entry, photo or model.
+- A photo's note carries the picture and the marked spot. That needs the thumbnail loaded with CORS, which raw.githubusercontent.com allows.
+- "Report a problem" stands in this page's footer, not floating, so it does not cover the buttons on a phone.
 
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
@@ -2178,6 +2226,12 @@ under a canal bridge (`surveyedUnder`). The street is right: main had left about
   kerb line now breaks where it would rise over 1 m at more than 60 % (`withoutJumps`), everywhere in the city.
 
 What is left of the count, 256 m², is main's own 224 plus 32 m² of thin triangles in the flat road that was missing.
+- **Rounder triangles under such a bridge (`flipThin.ts`, 2026-12-23):** the street put back was ear-clipped into fans up to 20 m long and 0.3 m high along its bends.
+  The ground polygons within 10 m of where a surveyed street passes under a canal bridge (`rounderNear`) get their inner diagonals turned (constrained Delaunay)
+  where that stays level (under 0.15); corners, outline and area stay. Here 256.4 -> 235.0 m² of edge faults (thin 124.4 -> 101.8), under the 226.4 + 5 % it had to
+  meet. Tried and dropped, each lower here and worse elsewhere: turning uneven quads too (a 4 m fin of asphalt against the abutment, which the count called
+  better); every bridge in the city (2_-4 +86 m² of layers crossing); the bridges' whole length (30 m² in 2_-8); and slopes (4 to 5 m² steeper in three cells).
+
 ## Softer edges: a shade line at the wall, lit corners, a darker brick foot (2026-12-22, Eggertstraat first)
 
 - **Why:** David on the Eggertstraat beside the Nieuwe Kerk: edges too "pixel-crisp, like where this building meets the road doesn't look right". A
@@ -2924,6 +2978,9 @@ E Goli. They look like water but are the sky, seen through a gap in the ground. 
 - **Limit:** some steep paving is real (tiled abutment slopes, 52.33921,4.83099; rubble heaps in Westpoort, 52.40362,4.796823). The count is a ceiling, not a target of zero.
 
 ## Decks for bridges that lay on the street they cross (2026-12-22)
+- **No raised paving on the car park beside a deck (2026-12-25).** Where a deck stands over a street, paving of the raised level was drawn whole, also past the deck: 376 m² on a car park in cell 3_-7 (52.31512, 4.95628). Over roads on the ground it is now cut away outside the deck's footprint (`standingFeet`), and such a deck never makes a polygon low (`CarryInput.standing`).
+- **Kerbs on decks that stand over a street (2026-12-25).** The kerb's two sides were read from the street under the deck first, so a kerb between road and island up there was left out (`deckKerb`, Flierbosdreef 52.31369, 4.95743). And `dropCliffs` ran from a wall under the deck's end along the deck's own kerb and took it all (Bijlmerdreef 52.31487, 4.95071). In 3_-7 steps without a face: 35 to 7 m.
+
 ## Notes nobody owned: a false alley, petrol stations, and land under bridges (2026-12-22)
 
 Eight of David's older notes had no owner. Four were already right (the quay wall at Prins Hendrikkade, the WorkCycles bikes, Sweets hotel, the hitch
