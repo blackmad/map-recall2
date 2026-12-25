@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## Six buildings that had only a rule-made kit are real models (2026-12-25)
+
+- **Question (David):** "landmark kits [...] should we make those all real models?" Counted: 548 buildings carry a rule-made tower, dome, hall or roof; 156 also have
+  a model of their own, 392 do not. The list, ranked by rides, height and register text, is `building-triage/rule-made-only.json` in the project files. The first six are
+  built here; Varenweg 2-6, Reijnier Vinkeleskade 53, the Ransdorp tower and the Laurenskerk in Weesp come next.
+- **Models:** `pathe-de-munt` (was on hold for review), `waterlooplein-205`, `augustinuskerk-nieuwendam`, `nieuwendammerdijk-437`, `montessori-lyceum-hobbemakade`,
+  `metis-montessori-mauritskade`. 2,300 to 21,800 triangles each. Fronts measured on panoramas laid flat, roofs on the national height scan (AHN).
+- **Not on any photo, so inferred:** the yard sides of both schools. The third wing of the Montessori Lyceum in the register is a building site on the photos of July
+  2025; nothing stands there.
+- **A shaft in front of the school:** the register has a 2 by 4 m building (0363100012213294) inside the Montessori Lyceum. It was drawn as an orange pillar before the
+  front; the model covers it now.
+- **Parts to reuse:** `scripts/landmarks/flat-block-kit.ts` gained `turned` (axes along the street), `volume` and `pierced`.
+
 ## Walls that ended 46 cm down reach the ground too (2026-12-25)
 
 - `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end
