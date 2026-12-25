@@ -1,5 +1,24 @@
 # Canal Recall — what is built
 
+## What stands, hangs and lies in the streets, from photos and registers (2026-12-23)
+
+- **Plants on the fronts, within 5 km of the Dam** (`front-leaves-v1`, `?frontLeaves=0`). `read-fronts.ts` lays two panoramas flat on each house wall and
+  keeps what is green in both; `plant-model.py` (a free picture model, DeepLab on MobileNet) judges each find. On a hand-read sample 94 of 100 are plants (74 by
+  colour alone) and 83 % of the plants are kept. 64,181 of 169,344 finds are drawn, as leaf tufts in the outline the photos show. A plant before a door the
+  game draws moves beside it or goes. A third of the shrubs hung half a metre to a metre and a half above the pavement, because a pot, a bicycle or a car hid
+  their foot: they now reach the ground, and scraps under six cells that hang higher go.
+- **Bollards** (`street-posts-v1`, `?streetPosts=0`). No register has the amsterdammertjes (BGT: 75). `read-posts.ts` finds dark uprights a metre high where the
+  sight lines of several panoramas cross, to about 20 cm; `post-model.py` judges them with a ridge rule on 280 labelled cut-outs (98 of 100 right, 93 % kept;
+  55 of 56 random finds right by eye): 8,533 in the 13 cells of the centre. The later city has other posts (brown and steel tubes, capped and stout
+  ones), which are not drawn yet. In the cells that were read (`readCells.json`) the game no longer invents rows along the canals.
+- **Waste bins** (`street-bins-v1`, `?streetBins=0`). The register has 9,329, a metre or more off and many gone: 2,643 are drawn, where a photo shows one.
+- **Underground containers** stood with their mouth to the nearest road. `container-fronts.ts` writes the direction the photos show into the furniture tiles:
+  3,422 of 13,253 turn, 1,852 of them half round. About 19 in 20 right by eye. Run it again after `scripts/street-furniture/build.ts`.
+- **Lamps on wires** (`hanging-lights-v1`, `?hangingLights=0`): 9,614 lamps and their wires from the lighting register. 20 of 24 sampled photos show the lamp
+  exactly there. Heights are a guess from the register's class (8 is drawn at 8.6 m), within a metre on seven photos.
+- **Covers** (`road-covers-v1`, `?roadCovers=0`): 116,979 manholes and 4,571 hydrants from Waternet's and the city's registers, 0.1 to 0.5 m from the photo's.
+- The hanging parts and covers draw near the rider only. Frame time on a real machine is not measured.
+- `npm run frame -- --before` reads the old files with one git call; one call a file took minutes once a change touched thousands.
 ## 2026-12-25: Three faults the landing group's gate found in the random rides
 
 - Eleven mapped columns under a canopy stood as high as the building beside them (28 m through a deck at 4 m). A column
@@ -468,11 +487,11 @@ Museumplein came back too: `check:hidden-houses` lists 71 m² of it, the foot of
 ## Plants on eight more streets, off the doors, with finer leaves (2026-12-23)
 
 - **Read by eye** from the 2025 panoramas: Tichelstraat, Palestrinastraat, Kwakersstraat, Bloemstraat, Eerste and Tweede Leliedwarsstraat, Tweede
-  Egelantiersdwarsstraat, Tweede Looiersdwarsstraat. 247 readings; 24 streets and 1,137 things in all.
+  Egelantiersdwarsstraat, Tweede Looiersdwarsstraat. 247 readings; 24 streets and 1,140 things in all.
 - **Doors.** A plant read beside a door in the photo stood in front of the door the game draws, because a generated front puts its door where its own
   bays say. `front-doors.ts` lists the drawn doors near the readings (1,577; not those of custom models, block faces and shop fronts) by running the
-  mesher's own extras pass, and `build-front-greens.ts` moves a thing at most 1.6 m to the side (`offDoors.ts`): 320 moved, 47 plants drawn smaller to
-  fit between two doors, 35 left out. Run `front-doors.ts` first when a street is added or fronts change.
+  mesher's own extras pass, and `build-front-greens.ts` moves a thing at most 1.6 m to the side (`offDoors.ts`): 308 moved, 43 plants drawn smaller to
+  fit between two doors, 32 left out. Run `front-doors.ts` first when a street is added or fronts change.
 - **Leaves** within 26 m (14 m on a phone) are smaller and nearly four times as many, seen from outside only. Fewer small leaves were tried first and
   showed the dark mass behind them. A hedge piece is 2,010 triangles close by, was 1,090; far shapes are unchanged. Frame time is not measured.
 

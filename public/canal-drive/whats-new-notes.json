@@ -482,6 +482,129 @@
     },
     {
       "date": "2026-12-23",
+      "title": "Lamps on wires, real bollards and manhole covers",
+      "text": "Street lamps hang on wires over the street where the city's register has them: 9,614 lamps across Amsterdam. The Amsterdammertjes in the centre stand where the street photos show them, about 8,500 in place of the made-up rows along the canals, and 121,550 manhole and hydrant covers lie at their real places.",
+      "where": [
+        4.881719,
+        52.367869
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-things-passeerdersstraat-before.jpg",
+          "alt": "A bare narrow street in the Jordaan",
+          "caption": "Passeerdersstraat — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.6,
+              0.08,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-things-passeerdersstraat-after.jpg",
+          "alt": "The same street with rows of bollards, a manhole cover and a lamp on a wire",
+          "caption": "Passeerdersstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Plants on the house fronts, street after street",
+      "text": "Climbers, shrubs and pots grow on the house fronts where the street photos show them, within about 5 km of the Dam: some 64,000 plants, each in the outline it has on the photo and none in front of a door.",
+      "where": [
+        4.908961,
+        52.3648
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-leaves-nieuwe-kerkstraat-before.jpg",
+          "alt": "A street with bare walls",
+          "caption": "Nieuwe Kerkstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.0,
+              0.33,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-leaves-nieuwe-kerkstraat-after.jpg",
+          "alt": "The same street with a long wall under climbers",
+          "caption": "Nieuwe Kerkstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-leaves-singel-before.jpg",
+          "alt": "A bare warehouse front on a canal",
+          "caption": "Singel — Before",
+          "guard": {
+            "target": [
+              0.55,
+              0.2,
+              0.45,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-leaves-singel-after.jpg",
+          "alt": "The same front with vines along its beams",
+          "caption": "Singel — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Waste bins, and containers the right way round",
+      "text": "2,643 waste bins stand where the street photos show them. Of the 13,253 underground containers, 3,422 stood with their back or side to you: they now face the way they do in the street.",
+      "where": [
+        4.91702,
+        52.371723
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-containers-kattenburgerstraat-before.jpg",
+          "alt": "A row of waste containers seen from behind",
+          "caption": "Kattenburgerstraat — Before",
+          "guard": {
+            "target": [
+              0.65,
+              0.45,
+              0.2,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-containers-kattenburgerstraat-after.jpg",
+          "alt": "The same containers with their openings to the cycle path",
+          "caption": "Kattenburgerstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-bin-damrak-before.jpg",
+          "alt": "An empty kerb on the Damrak",
+          "caption": "Damrak — Before",
+          "guard": {
+            "target": [
+              0.47,
+              0.45,
+              0.06,
+              0.14
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-bin-damrak-after.jpg",
+          "alt": "The same kerb with a waste bin",
+          "caption": "Damrak — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Every street's own brick colour",
       "text": "Brick roads, parking bays and pavements across the city have the colour they have on the street photos: grey, brown or red. The colour came from the aerial photo before, which left some streets half red and half grey and drew the parking bays on IJburg far too red.",
       "where": [

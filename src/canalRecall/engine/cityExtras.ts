@@ -22,7 +22,7 @@ import { TerraceLayer, terraceLayerFlag } from './terraceLayer';
 import { FlagLayer, flagMastsOn } from './flagLayer';
 import { TurbineLayer, windTurbinesOn } from './turbineLayer';
 import { StreetIconLayer, fishStallsOn, harbourCranesOn, playPlacesOn } from './streetIconLayer';
-import { FRONT_GREENS, PARKED_CARS, StreetLifeLayer, frontGreensOn, parkedCarsOn } from './streetLifeLayer';
+import { FRONT_GREENS, FRONT_LEAVES, HANGING_LIGHTS, PARKED_CARS, ROAD_COVERS, STREET_BINS, STREET_POSTS, StreetLifeLayer, frontGreensOn, frontLeavesOn, hangingLightsOn, parkedCarsOn, roadCoversOn, streetBinsOn, streetPostsOn } from './streetLifeLayer';
 import { PlantingLayer, plantingOn } from './plantingLayer';
 import { chunkFrontsOn } from '../ownGround/chunkBases';
 import { segmentsOf, tilesPublishEnabled } from '../segmentedGrouping';
@@ -69,7 +69,7 @@ export class CityExtras {
   turbines: TurbineLayer | null = null;
   /** The harbour cranes, the herring stalls and the real playgrounds and farms (streetIconLayer.ts); `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`. */
   icons: StreetIconLayer | null = null;
-  /** Cars in the real parking bays, plants and benches along the fronts (streetLifeLayer.ts); the cars only with `?parkedCars=1`, the rest unless `?frontGreens=0`. */
+  /** Cars in the real parking bays, plants and benches along the fronts, posts along the kerbs, waste bins (streetLifeLayer.ts); the cars only with `?parkedCars=1`, the rest unless `?frontGreens=0` or `?frontLeaves=0`. */
   streetLife: StreetLifeLayer[] = [];
   /** Shrubs, flower beds and hedges from the city's green register (plantingLayer.ts); `?planting=0` never builds it. */
   planting: PlantingLayer | null = null;
@@ -200,7 +200,7 @@ export class CityExtras {
         this.icons.load(h.extractPath());
       } catch (error) { h.fail('street icons', error); }
     }
-    if (three) for (const set of [...(parkedCarsOn() ? [PARKED_CARS] : []), ...(frontGreensOn() ? [FRONT_GREENS] : [])]) {
+    if (three) for (const set of [...(parkedCarsOn() ? [PARKED_CARS] : []), ...(frontGreensOn() ? [FRONT_GREENS] : []), ...(frontLeavesOn() ? [FRONT_LEAVES] : []), ...(streetPostsOn() ? [STREET_POSTS] : []), ...(streetBinsOn() ? [STREET_BINS] : []), ...(hangingLightsOn() ? [HANGING_LIGHTS] : []), ...(roadCoversOn() ? [ROAD_COVERS] : [])]) {
       try {
         const layer = new StreetLifeLayer(set, h.cameraMap, h.mercator, { sharedFrame: h.sharedFrame, camera: h.cameraMap.api, rider: h.rider ? () => h.rider!() : undefined });
         this.streetLife.push(layer); W().__canalStreetLife = this.streetLife;
