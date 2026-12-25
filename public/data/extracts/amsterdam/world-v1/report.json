@@ -329,8 +329,8 @@
   "noCell": 0,
   "geometryChangedByDecorator": 0,
   "styledChanged": 350796,
-  "pipelineMs": 14516,
-  "roofMs": 33,
+  "pipelineMs": 18607,
+  "roofMs": 44,
   "hiddenIds": 6962,
   "hiddenPlaced": 6752,
   "against": {
@@ -369,24 +369,24 @@
     "sha256": "f3fcb68126b7a0803cae9293c27e23d8ddcefaf5757e3167c85da5ebde50b821"
   },
   "bytes": {
-    "writtenRaw": 26362225,
-    "writtenGz": 12262116,
-    "maxCellGz": 243989,
-    "allCellsGz": 12262116,
+    "writtenRaw": 26369942,
+    "writtenGz": 12265306,
+    "maxCellGz": 244025,
+    "allCellsGz": 12265306,
     "stringsGz": 25090,
-    "cityTotalGz": 12287206,
+    "cityTotalGz": 12290396,
     "perStream": {
       "STRS": {
-        "raw": 1328402,
-        "gz": 624170
+        "raw": 1328619,
+        "gz": 624277
       },
       "FOOT": {
         "raw": 10922047,
         "gz": 5695758
       },
       "STYL": {
-        "raw": 12471380,
-        "gz": 5174909
+        "raw": 12478880,
+        "gz": 5177957
       },
       "ROOF": {
         "raw": 603,
@@ -394,19 +394,19 @@
       },
       "GRP": {
         "raw": 1569172,
-        "gz": 615614
+        "gz": 615610
       },
       "HIDE": {
         "raw": 41175,
-        "gz": 29765
+        "gz": 29759
       },
       "SHEL": {
-        "raw": 340135928,
-        "gz": 108565300
+        "raw": 340419074,
+        "gz": 108557740
       },
       "SHL1": {
         "raw": 6919560,
-        "gz": 4835269
+        "gz": 4835270
       }
     }
   },
@@ -417,18 +417,18 @@
     "baked": 603,
     "groupsBaked": 295,
     "jobs": 4,
-    "bakeCode": "128f5cd8a4fa992d2bb27f803ee27d52",
+    "bakeCode": "b62b091d1c3faf274c9ffd148039304c",
     "beyondReach": 40,
     "reachKm": 5,
-    "coarseTriangles": 14067399,
+    "coarseTriangles": 14078968,
     "farPrisms": 282347,
-    "wallMs": 208937,
+    "wallMs": 275259,
     "shelGzMedian": 55971,
-    "shelGzMax": 3022466,
-    "shelGzTotal": 108574844,
+    "shelGzMax": 3020383,
+    "shelGzTotal": 108567394,
     "farGzMedian": 2327,
     "farGzMax": 70906,
-    "farGzTotal": 4844066
+    "farGzTotal": 4844067
   },
-  "ms": 248821
+  "ms": 325275
 }
