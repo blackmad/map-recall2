@@ -809,8 +809,9 @@ export class ViewRest {
     return true;
   }
 }
-/** The levels are shared out again once the eye has moved this far; until then each holds that much more than its band. */
-export const LOD_SLACK_M = 8;
+/** The levels are shared out again once the eye has moved this far; until then each holds that much more than its band.
+ * 6 m, not 8: 2 % fewer triangles over a ride, and a peak that does not hang on which tile came first (check:tree-pops). */
+export const LOD_SLACK_M = 6;
 
 /**
  * Where segment `sg`'s sphere lies against the view grown by `margin`: -1 wholly outside (no instance sphere meets it),

@@ -22,56 +22,62 @@ export const BOAT = { length: 15.2, width: 3.7 };
 export interface Lettering { face: 'board' | 'poster' | 'side' | 'banner'; corners: [V, V, V, V] }
 export interface MooringPart { solid: IconArrays; glass: IconArrays | null; lettering: Lettering[] }
 
+/** How one company's glass-roofed boats look: hull, the band under the deck's edge, the cabin's ribs, the seats. */
+export interface BoatLook { hull: string; band: string; frame: string; frameTop: string; seat: string; }
+export const LOVERS_BOAT: BoatLook = { hull: HULL, band: ORANGE, frame: ORANGE, frameTop: '#f08a3e', seat: SEAT };
+
 /** Origin on the water line. */
-export function cruiseBoat(): MooringPart {
-  const s = new IconSoup(), g = new IconSoup(), L = BOAT.length / 2, W = BOAT.width / 2;
+export function cruiseBoat(look: BoatLook = LOVERS_BOAT, dims: { length: number; width: number } = BOAT): MooringPart {
+  const s = new IconSoup(), g = new IconSoup(), L = dims.length / 2, W = dims.width / 2;
   // Hull: rings from stern to bow. [x, half width at the deck, at the water, deck height]
   const rings = [[-L, W * 0.72, W * 0.6, 0.72], [-L + 0.9, W * 0.95, W * 0.85, 0.66], [-L + 2.2, W, W * 0.92, 0.62], [L - 4, W, W * 0.92, 0.62], [L - 1.9, W * 0.84, W * 0.66, 0.72], [L - 0.7, W * 0.46, W * 0.26, 0.86], [L, 0.05, 0.03, 0.98]];
   const side = (r: number[], y: 1 | -1, k: 0 | 1 | 2): V => [k === 2 ? r[0] : r[0] * (k ? 0.99 : 0.97), y * (k === 2 ? r[1] : k ? r[1] * 0.99 : r[2]), k === 2 ? r[3] : k ? r[3] - 0.14 : -0.5];
   rings.forEach((r, i) => {
     const n = rings[i + 1]; if (!n) return;
     for (const k of [0, 1] as const) {
-      const hex = k ? ORANGE : HULL, up = (k + 1) as 1 | 2;
+      const hex = k ? look.band : look.hull, up = (k + 1) as 1 | 2;
       s.quad(side(r, -1, k), side(n, -1, k), side(n, -1, up), side(r, -1, up), hex);
       s.quad(side(n, 1, k), side(r, 1, k), side(r, 1, up), side(n, 1, up), hex);
     }
     s.quad(side(r, -1, 2), side(n, -1, 2), side(n, 1, 2), side(r, 1, 2), DECK);
   });
-  s.quad(side(rings[0], 1, 0), side(rings[0], -1, 0), side(rings[0], -1, 2), side(rings[0], 1, 2), HULL);
+  // The stem closes the bow.
+  const stem = rings[rings.length - 1]; for (const k of [0, 1] as const) s.quad(side(stem, -1, k), side(stem, 1, k), side(stem, 1, (k + 1) as 1 | 2), side(stem, -1, (k + 1) as 1 | 2), k ? look.band : look.hull);
+  s.quad(side(rings[0], 1, 0), side(rings[0], -1, 0), side(rings[0], -1, 2), side(rings[0], 1, 2), look.hull);
   // Cabin: orange ribs over a glass skin, the roof folded once each side.
   const x0 = -L + 1.5, x1 = L - 2.9, front = x1 + 0.75, sill = 0.92, eave = 1.52, top = 1.98, wy = W - 0.22, sy = 0.95;
   for (const y of [-1, 1]) {
-    s.box(x0, y * wy - 0.04, 0.6, x1, y * wy + 0.04, sill, ORANGE);
-    s.bar([x0, y * wy, eave], [x1, y * wy, eave], 0.09, ORANGE); s.bar([x0, y * sy, top], [x1, y * sy, top], 0.08, ORANGE);
+    s.box(x0, y * wy - 0.04, 0.6, x1, y * wy + 0.04, sill, look.frame);
+    s.bar([x0, y * wy, eave], [x1, y * wy, eave], 0.09, look.frame); s.bar([x0, y * sy, top], [x1, y * sy, top], 0.08, look.frame);
   }
-  const N = 9;
+  const N = Math.round(9 * dims.length / BOAT.length), mid = Math.floor(N / 2);
   for (let i = 0; i <= N; i++) {
     const x = x0 + (x1 - x0) * i / N;
-    for (const y of [-1, 1]) { s.bar([x, y * wy, sill], [x, y * wy, eave], 0.08, ORANGE); s.bar([x, y * wy, eave], [x, y * sy, top], 0.08, ORANGE); }
-    s.bar([x, -sy, top], [x, sy, top], 0.08, ORANGE);
+    for (const y of [-1, 1]) { s.bar([x, y * wy, sill], [x, y * wy, eave], 0.08, look.frame); s.bar([x, y * wy, eave], [x, y * sy, top], 0.08, look.frame); }
+    s.bar([x, -sy, top], [x, sy, top], 0.08, look.frame);
   }
   // Closed roof over the middle and the skipper, glass elsewhere.
-  for (const [a, b] of [[0, 1], [4, 5], [8, 9]]) { const p = x0 + (x1 - x0) * a / N, q = x0 + (x1 - x0) * b / N; s.box(p, -sy, top - 0.03, q, sy, top + 0.05, ORANGE, '#f08a3e'); }
+  for (const [a, b] of [[0, 1], [mid, mid + 1], [N - 1, N]]) { const p = x0 + (x1 - x0) * a / N, q = x0 + (x1 - x0) * b / N; s.box(p, -sy, top - 0.03, q, sy, top + 0.05, look.frame, look.frameTop); }
   g.sheet([x0, -sy, top], [x1, -sy, top], [x1, sy, top], [x0, sy, top], '#cfe6ee');
   for (const y of [-1, 1]) {
     g.sheet([x0, y * wy, sill], [x1, y * wy, sill], [x1, y * wy, eave], [x0, y * wy, eave], '#a9ccd8');
     g.sheet([x0, y * wy, eave], [x1, y * wy, eave], [x1, y * sy, top], [x0, y * sy, top], '#cfe6ee');
-    s.bar([front, y * (wy - 0.2), 0.66], [x1, y * sy, top], 0.09, ORANGE); s.bar([front, y * (wy - 0.2), 0.66], [x1, y * wy, sill], 0.09, ORANGE);
+    s.bar([front, y * (wy - 0.2), 0.66], [x1, y * sy, top], 0.09, look.frame); s.bar([front, y * (wy - 0.2), 0.66], [x1, y * wy, sill], 0.09, look.frame);
     g.sheet([front, y * (wy - 0.2), 0.7], [x1, y * wy, sill], [x1, y * wy, eave], [x1, y * sy, top], '#a9ccd8');
   }
   g.sheet([front, -wy + 0.2, 0.7], [front, wy - 0.2, 0.7], [x1, sy, top], [x1, -sy, top], '#a9ccd8');
-  s.box(front - 0.06, -wy + 0.2, 0.6, front + 0.06, wy - 0.2, 0.74, ORANGE);
-  s.quad([x0, wy, 0.6], [x0, -wy, 0.6], [x0, -wy, eave], [x0, wy, eave], ORANGE); s.quad([x0, wy, eave], [x0, -wy, eave], [x0, -sy, top], [x0, sy, top], ORANGE);
+  s.box(front - 0.06, -wy + 0.2, 0.6, front + 0.06, wy - 0.2, 0.74, look.frame);
+  s.quad([x0, wy, 0.6], [x0, -wy, 0.6], [x0, -wy, eave], [x0, wy, eave], look.frame); s.quad([x0, wy, eave], [x0, -wy, eave], [x0, -sy, top], [x0, sy, top], look.frame);
   // Benches with a table between them, both sides of the aisle, and the skipper's desk.
-  for (let i = 0; i < 6; i++) for (const y of [-1, 1]) {
+  for (let i = 0, n = Math.floor((x1 - x0 - 2.2) / 1.42); i < n; i++) for (const y of [-1, 1]) {
     const x = x0 + 0.75 + i * 1.42, a = y > 0 ? 0.4 : -1.45, b = y > 0 ? 1.45 : -0.4;
-    for (const dx of [0, 1]) s.box(x + dx, a, 0.62, x + dx + 0.16, b, 1.22, SEAT);
+    for (const dx of [0, 1]) s.box(x + dx, a, 0.62, x + dx + 0.16, b, 1.22, look.seat);
     s.box(x + 0.42, a, 0.98, x + 0.86, b, 1.03, WHITE);
   }
   s.box(x1 - 0.5, 0.1, 0.62, x1 - 0.15, 1.1, 1.2, SLATE);
   // Bow and stern gear, fenders on the quay side.
   s.bar([L - 0.9, 0, 0.8], [L - 0.9, 0, 1.15], 0.12, WHITE, 6); s.bar([-L + 0.3, 0, 0.7], [-L + 0.3, 0, 1.75], 0.05, WHITE);
-  s.sheet([-L + 0.3, 0, 1.3], [-L - 0.4, 0.1, 1.25], [-L - 0.4, 0.1, 1.7], [-L + 0.3, 0, 1.74], ORANGE);
+  s.sheet([-L + 0.3, 0, 1.3], [-L - 0.4, 0.1, 1.25], [-L - 0.4, 0.1, 1.7], [-L + 0.3, 0, 1.74], look.frame);
   for (const x of [-4.5, 0, 3]) s.bar([x, -W - 0.08, 0.05], [x, -W - 0.08, 0.6], 0.18, WHITE, 6);
   const lettering = [-1, 1].map((y): Lettering => {
     // On the straight middle of the hull, which leans in towards the water. The reader's left is the stern from starboard, the bow from port.

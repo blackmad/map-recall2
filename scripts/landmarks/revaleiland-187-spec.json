@@ -1,0 +1,36 @@
+{
+ "id": "revaleiland-187",
+ "name": "De Nieuwe Houthaven, Revaleiland",
+ "heightMetres": 19.5,
+ "galleryView": {
+  "yawDeg": 140,
+  "pitchDeg": 14
+ },
+ "bagYear": 2019,
+ "surveyedSource": "BAG pand 0363100012250187 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00081 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012250187 Revaleiland / Memeleiland, 143 homes and service point (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#4a4b4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#b7c8cb",
+  "brick": "#cda27e",
+  "ochre": "#c6a681",
+  "greyBrick": "#75605a",
+  "white": "#efede7",
+  "red": "#a02c42",
+  "concrete": "#e4e3dd"
+ },
+ "attribution": {
+  "title": "De Nieuwe Houthaven, Revaleiland",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00081/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}

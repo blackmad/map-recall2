@@ -22,7 +22,7 @@
  *                 Bloemenmarkt's quay-side deck, battered hull, roller tube, fascia panels and front posts; unset, the
  *                 output is byte-identical to the original variant (pinned digests in kioskKit.test.ts).
  */
-import {BoxGeometry, BufferGeometry, CylinderGeometry, Float32BufferAttribute, Matrix4, ShapeGeometry, ShapePath, ShapeUtils, Vector2, Vector3} from 'three';
+import {BoxGeometry, BufferGeometry, CylinderGeometry, Float32BufferAttribute, Matrix4, ShapeGeometry, ShapePath, ShapeUtils, Vector2, Vector3, Path, Shape} from 'three';
 
 export type Pt = [number, number];
 export type KioskVariant = 'glass' | 'herring' | 'trailer' | 'flower-stall';
@@ -91,8 +91,11 @@ export interface KioskPanel {
  * (`KioskSign.decals`) layer 0 lies 5 cm off the board, in the plane of its lettering, and each layer adds 5 cm.
  */
 export interface KioskDecal {
-  role: KioskRole; shape: 'rect' | 'ellipse' | 'star'; along: number; bottom: number; width: number; height: number;
+  role: KioskRole; shape: 'rect' | 'ellipse' | 'star' | 'outline'; along: number; bottom: number; width: number; height: number;
   angleDeg?: number; layer?: 0 | 1;
+  /** shape 'outline' only: a closed line of [right, up] fractions 0..1 of `width` and `height`, and the holes in it, in the
+   *  same fractions (painted letters and tags on a stall's closed wall; Stubbe's Haring) */
+  points?: [number, number][]; holes?: [number, number][][];
 }
 /** Glyph outlines of one line of text at any scale, in opentype path commands (y down), so the kit needs no font file. */
 export interface KioskOutline {
@@ -650,6 +653,7 @@ export function liningQuads(outline: Pt[], o0: number, o1: number): [number, num
 
 /** A flat convex vinyl shape facing out of face `f` at `out` metres off the wall plane (a triangle fan). */
 function decal(s: KioskSpec, f: FaceName, d: KioskDecal, out: number): BufferGeometry {
+  if (d.shape === 'outline') return outlineDecal(s, f, d, out);
   const cx = d.along, cy = d.bottom + d.height / 2, a = (d.angleDeg ?? 0) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a);
   const ring: Pt[] = d.shape === 'ellipse'
     ? Array.from({length: 16}, (_, k) => [Math.cos(2 * Math.PI * k / 16) * d.width / 2, Math.sin(2 * Math.PI * k / 16) * d.height / 2] as Pt)
@@ -661,6 +665,18 @@ function decal(s: KioskSpec, f: FaceName, d: KioskDecal, out: number): BufferGeo
   // a star is concave: fan it from its centre (one triangle per edge); convex shapes fan from their first corner
   if (d.shape === 'star') for (let k = 0; k < pts.length; k++) tris.push([cx, cy, out], [...pts[k], out], [...pts[(k + 1) % pts.length], out]);
   else for (let k = 1; k + 1 < pts.length; k++) tris.push([...pts[0], out], [...pts[k], out], [...pts[k + 1], out]);
+  return faceSolid(s, f, tris);
+}
+
+/** A flat painted shape with a free outline and holes, facing out of face `f`. */
+function outlineDecal(s: KioskSpec, f: FaceName, d: KioskDecal, out: number): BufferGeometry {
+  if (!d.points || d.points.length < 3) throw Error(`face ${f}: an outline decal needs at least 3 points`);
+  const a = (d.angleDeg ?? 0) * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), cy = d.bottom + d.height / 2;
+  const at = ([u, v]: [number, number]) => { const x = (u - 0.5) * d.width, y = (v - 0.5) * d.height; return new Vector2(d.along + x * ca - y * sa, cy + x * sa + y * ca); };
+  const shape = new Shape(d.points.map(at));
+  for (const h of d.holes ?? []) shape.holes.push(new Path(h.map(at)));
+  const p = new ShapeGeometry(shape).toNonIndexed().getAttribute('position').array as Float32Array, tris: [number, number, number][] = [];
+  for (let i = 0; i < p.length; i += 3) tris.push([p[i], p[i + 1], out]);
   return faceSolid(s, f, tris);
 }
 

@@ -1,23 +1,27 @@
 // Things of Amsterdam that are not buildings and stand in one known spot: harbour cranes, herring stalls, cruise
-// moorings, rental sloops and the I amsterdam letters
+// moorings, rental sloops, the I amsterdam letters and the bronze lizards by the Leidseplein
 // (streetIcons/ has the shapes and the places). One mesh each, built when the rider first comes near and drawn only
 // within its range; a working crane has a second mesh that turns or runs on the frame's own clock, as the wind turbines'
 // rotors do (a still frame costs nothing and nothing asks for repaints).
 // The real playgrounds and children's farms (playPlaces/) stand here too, one mesh a part so each finds its own ground.
-// `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`, `?cruiseMoorings=0`, `?rentalSloops=0` and `?cityLetters=0` leave each out.
+// `?harbourCranes=0`, `?fishStalls=0`, `?playPlaces=0`, `?cruiseMoorings=0`, `?rentalSloops=0`, `?cityLetters=0`
+// and `?lizards=0` leave each out.
 import { RIDE_BASE_LIFT_M } from '../streetFurniture/models';
 import { CRUISE_MOORINGS, cruiseBoat, cruiseBooth, cruiseJetty, type CruiseMooring, type Lettering, type MooringPart } from '../streetIcons/cruiseMooring';
 import { CITY_LETTERS, cityLetters } from '../streetIcons/cityLetters';
 import { FISH_STALLS, signRect, stallModel, type FishStall } from '../streetIcons/fishStalls';
+import { LIZARD_BED, lizardGarden } from '../streetIcons/lizards';
 import { HARBOUR_CRANES, craneAt, craneModel, type CraneMotion } from '../streetIcons/harbourCranes';
 import { PLAY_PLACES } from '../playPlaces';
 import { SLOOP_SPOTS, sloopFleet } from '../streetIcons/rentalSloops';
-import { IconSoup, offsetFrom, yawOf, type IconArrays } from '../streetIcons/soup';
+import { IconSoup, offsetFrom, yawOf, type IconArrays, type V } from '../streetIcons/soup';
 import { paintMooringSigns, signUv } from './mooringSigns';
+import { dockSignUv, paintDockSigns } from './dockSigns';
+import { CRUISE_DOCKS, dockModel, type CruiseDock } from '../streetIcons/cruiseDocks';
 
 const W = () => globalThis as any;
 /** Cranes stand over the flat harbour like the turbines; a stall is street furniture. */
-export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, MOORING_RANGE_M = 700, LETTERS_RANGE_M = 900, SLOOPS_RANGE_M = 450, PLAY_RANGE_M = 320, MIN_ZOOM = 13;
+export const CRANE_RANGE_M = 3000, STALL_RANGE_M = 450, MOORING_RANGE_M = 700, LETTERS_RANGE_M = 900, SLOOPS_RANGE_M = 450, DOCK_RANGE_M = 500, PLAY_RANGE_M = 320, LIZARD_RANGE_M = 300, MIN_ZOOM = 13;
 /** How often what is near reads its ground again, s. */
 const STAND_EVERY_S = 0.25;
 type G = { location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -30,6 +34,7 @@ export const fishStallsOn = (): boolean => on('fishStalls', 'FISH_STALLS');
 export const cruiseMooringsOn = (): boolean => on('cruiseMoorings', 'CRUISE_MOORINGS');
 export const rentalSloopsOn = (): boolean => on('rentalSloops', 'RENTAL_SLOOPS');
 export const cityLettersOn = (): boolean => on('cityLetters', 'CITY_LETTERS');
+export const lizardsOn = (): boolean => on('lizards', 'LIZARDS');
 export const playPlacesOn = (): boolean => on('playPlaces', 'PLAY_PLACES');
 
 /** A stall's level is the pavement its customers stand on: behind it is often the canal, where the relief falls away. */
@@ -84,8 +89,10 @@ export class StreetIconLayer {
       const quay = mooringPoint(m, m.jetty.gate, m.jetty.quay + 1.2), booth = mooringPoint(m, ...m.booth);
       add('boat', m.at, m.at, cruiseBoat, true); add('jetty', m.at, quay, () => cruiseJetty(m)); add('booth', booth, booth, cruiseBooth);
     }
+    if (cruiseMooringsOn()) for (const d of CRUISE_DOCKS) { const at: [number, number] = [d.at[0], d.at[1]], [e, n] = d.boats[0].bow, near = offsetFrom(at[1], at[0], e, n); this.icons.push({ id: d.id, at, foot: near, yaw: 0, range: DOCK_RANGE_M, phase: 0, afloat: true, built: null, build: () => this.dock(d) }); }
     if (rentalSloopsOn()) for (const s of SLOOP_SPOTS) this.icons.push({ id: s.id, at: s.at, foot: s.at, yaw: 0, range: SLOOPS_RANGE_M, phase: 0, afloat: true, built: null, build: () => this.assemble(s.id, sloopFleet(s), null, null) });
     if (cityLettersOn()) this.icons.push({ id: CITY_LETTERS.id, at: CITY_LETTERS.at, foot: CITY_LETTERS.at, yaw: yawOf(CITY_LETTERS.bearing), range: LETTERS_RANGE_M, phase: 0, built: null, build: () => this.assemble(CITY_LETTERS.id, cityLetters(), null, null) });
+    if (lizardsOn()) this.icons.push({ id: LIZARD_BED.id, at: LIZARD_BED.at, foot: LIZARD_BED.at, yaw: 0, range: LIZARD_RANGE_M, phase: 0, built: null, build: () => this.assemble(LIZARD_BED.id, lizardGarden(), null, null) });
     if (playPlacesOn()) for (const p of PLAY_PLACES) for (const part of p.parts) {
       const at = offsetFrom(p.origin[0], p.origin[1], ...part.foot), id = `${p.id}/${part.id}`;
       this.icons.push({ id, at, foot: at, yaw: part.yaw ?? 0, range: PLAY_RANGE_M, phase: 0, built: null, build: () => { const b = new IconSoup(); part.build(b); return this.assemble(id, b.done(), null, null); } });
@@ -96,7 +103,7 @@ export class StreetIconLayer {
   /** Register boxes a stall or a farm's own model replaces, to hide. */
   hiddenPands(): string[] {
     if (!this.icons.length) return [];
-    return [...(fishStallsOn() ? FISH_STALLS.flatMap(s => s.pand ? [s.pand] : []) : []), ...(playPlacesOn() ? PLAY_PLACES.flatMap(p => p.pands) : [])];
+    return [...(fishStallsOn() ? FISH_STALLS.flatMap(s => s.pand ? [s.pand] : []) : []), ...(playPlacesOn() ? PLAY_PLACES.flatMap(p => p.pands) : []), ...(cruiseMooringsOn() ? CRUISE_DOCKS.flatMap(d => d.pands) : [])];
   }
   setGroundBase(fn: GroundBase | null, water: GroundBase | null = null): void { this.groundBase = fn; this.waterBase = water; this.refreshGroundBases(); }
   /** Stand every built icon on the ground known under it; one whose ground has not loaded keeps the height it had. */
@@ -148,7 +155,7 @@ export class StreetIconLayer {
     const mesh = (a: IconArrays, name: string) => {
       const g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(a.positions, 3)); g.setAttribute('color', new THREE.BufferAttribute(a.colours, 3));
-      g.computeVertexNormals();
+      if (a.normals) g.setAttribute('normal', new THREE.BufferAttribute(a.normals, 3)); else g.computeVertexNormals();
       const m = new THREE.Mesh(g, this.material); m.name = `street-icons/${name}`; m.frustumCulled = false; m.castShadow = false; m.receiveShadow = !!this.opts.sharedFrame;
       return m;
     };
@@ -185,27 +192,37 @@ export class StreetIconLayer {
     return m;
   }
   private mooringPart(id: string, m: CruiseMooring, part: MooringPart): Built {
-    const { THREE } = W().CanalRecallThree, b = this.assemble(id, part.solid, null, null);
-    if (part.glass) {
-      this.glass ??= new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0, vertexColors: true, transparent: true, opacity: 0.38, depthWrite: false });
-      const pane = this.assemble(`${id}/glass`, part.glass, null, null).group.children[0];
-      pane.material = this.glass; b.group.add(pane); b.triangles += part.glass.triangles;
-    }
+    const b = this.assemble(id, part.solid, null, null); this.pane(b, id, part.glass);
     const signs = this.lettering(id, m, part.lettering); if (signs) b.group.add(signs);
     return b;
   }
-  private lettering(id: string, m: CruiseMooring, faces: Lettering[]): any {
+  private pane(b: Built, id: string, glass: IconArrays | null): void {
+    if (!glass) return;
+    const { THREE } = W().CanalRecallThree;
+    this.glass ??= new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0, vertexColors: true, transparent: true, opacity: 0.38, depthWrite: false });
+    const pane = this.assemble(`${id}/glass`, glass, null, null).group.children[0];
+    pane.material = this.glass; b.group.add(pane); b.triangles += glass.triangles;
+  }
+  /** A cruise company's landing: planks, cabins, signs and boats as one still piece on the water. */
+  private dock(d: CruiseDock): Built {
+    const m = dockModel(d), b = this.assemble(d.id, m.solid, null, null); this.pane(b, d.id, m.glass);
+    const signs = this.letteredMesh(d.id, `dock/${d.operator}`, doc => paintDockSigns(doc, d.operator), m.signs.map(f => ({ corners: f.corners, uv: dockSignUv(d.operator, f.face) }))); if (signs) b.group.add(signs);
+    return b;
+  }
+  private lettering(id: string, m: CruiseMooring, faces: Lettering[]): any { return this.letteredMesh(id, m.operator, doc => paintMooringSigns(doc, m.operator), faces.map(f => ({ corners: f.corners, uv: signUv(f.face) }))); }
+  /** Lettered rectangles reading from one painted sheet, kept by `key`. */
+  private letteredMesh(id: string, key: string, paint: (doc: any) => any, faces: { corners: V[]; uv: [number, number][] }[]): any {
     const { THREE } = W().CanalRecallThree, doc = W().document;
     if (!doc?.createElement || !faces.length) return null;
-    if (!this.mooringSigns.has(m.operator)) {
-      const canvas = paintMooringSigns(doc, m.operator); if (!canvas) return null;
+    if (!this.mooringSigns.has(key)) {
+      const canvas = paint(doc); if (!canvas) return null;
       const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
-      this.mooringSigns.set(m.operator, new THREE.MeshStandardMaterial({ map, roughness: 0.7, metalness: 0 }));
+      this.mooringSigns.set(key, new THREE.MeshStandardMaterial({ map, roughness: 0.7, metalness: 0, alphaTest: 0.5 }));
     }
     const order = [0, 1, 2, 0, 2, 3], g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(faces.flatMap(f => order.flatMap(k => f.corners[k]))), 3));
-    g.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(faces.flatMap(f => { const uv = signUv(f.face); return order.flatMap(k => uv[k]); })), 2)); g.computeVertexNormals();
-    const mesh = new THREE.Mesh(g, this.mooringSigns.get(m.operator)); mesh.name = `street-icons/${id}/lettering`; mesh.frustumCulled = false;
+    g.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(faces.flatMap(f => order.flatMap(k => f.uv[k]))), 2)); g.computeVertexNormals();
+    const mesh = new THREE.Mesh(g, this.mooringSigns.get(key)); mesh.name = `street-icons/${id}/lettering`; mesh.frustumCulled = false;
     return mesh;
   }
 }

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerbocht-41",
+ "pand": "0363100012249736",
+ "brief": "scripts/landmarks/danzigerbocht-41-brief.md",
+ "signature": [
+  "db41-floors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-142",
+   "bearing": 142,
+   "lengthM": 51.1,
+   "centre": [
+    4.8741175,
+    52.396819
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-322",
+   "bearing": 322,
+   "lengthM": 51.1,
+   "centre": [
+    4.8738455,
+    52.397026
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-232",
+   "bearing": 232,
+   "lengthM": 29.6,
+   "centre": [
+    4.873689,
+    52.3967785
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-52",
+   "bearing": 52,
+   "lengthM": 29.6,
+   "centre": [
+    4.874274,
+    52.3970665
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00017",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "db41-floors",
+     "kind": "other",
+     "where": "white glass floors set back on a dark brick plinth",
+     "approxSizeM": [
+      29.5,
+      14.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002026_pano_0000_002240",
+     "how": "glazed() floors between deck() slabs with rails"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -7,7 +7,7 @@ import {weldTJunctions} from './canal-front-kit';
 import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {pandSpans} from './gratama-haga-builder';
 import {dropDoubledWalls} from './leliman-tugela-builder';
-import bellamySource from './noorlander-bellamystraat-footprints.json';
+import {buildNoorlanderBellamy} from './noorlander-bellamystraat-builder';
 import hasebroekSource from './noorlander-hasebroekstraat-footprints.json';
 
 /**
@@ -114,28 +114,7 @@ function streetLines(runs: Run[]): Line[] {
 type Layout = {a: P2; b: P2; big?: number[]; upper?: number[]; small?: number[]; doors?: number[]; single?: number[]; gwin?: number[];
   dormers?: number[]; top5?: number[]};
 
-const LAYOUTS: Record<'bellamy' | 'hasebroek', Layout[]> = {
-  bellamy: [
-    /** w01-336 (recording_2025-07-31_10-03-10_01301; the 2024 b_20241211_0838_Track41_Sphere_00338 alt, leaf-off): the
-     * Bellamystraat west of Van Effenstraat 2, east to west: gables at 3.6, 10.4, 17.2, 24.1 and 32.1 m. */
-    {a: [8.38, -24.33], b: [-28.17, -8.23],
-      big: [2.7, 4.56, 7.16, 9.6, 11.32, 16.4, 18.14, 20.6, 23.16, 24.96, 31.24, 32.96, 35.8, 37.54], small: [0.8, 13.3, 14.56, 26.9, 28.7],
-      doors: [7.6, 13.9, 21.2, 27.8], gwin: [], dormers: [7.4, 13.4, 14.7, 20.6, 26.7, 28.4, 35.8]},
-    /** w02-298 (_01312): the Tweede Kostverlorenkade from the Bellamystraat corner south; the rounded corner under one eaves. */
-    {a: [-28.17, -8.23], b: [-41.36, 16.15],
-      big: [1.5, 6.3, 10.5, 12.3, 14.4, 16.1, 20.2, 22.7, 24.4], small: [4.2, 8.7, 18.0, 26.6],
-      doors: [8.9, 18.0, 26.5], gwin: [4.2], dormers: [4.8, 7.0, 9.1, 17.8, 20.2, 26.1]},
-    /** w05-336 (_01292): the Bellamystraat at the Van Effenstraat corner, east to west. */
-    {a: [25.15, -34.55], b: [7.38, -26.67],
-      big: [0.8, 2.56, 8.4, 10.1, 12.5, 15.0, 16.8], small: [4.8, 6.6, 18.6],
-      doors: [4.45, 12.7], single: [6.6, 18.6], dormers: [5.1, 6.8, 12.7]},
-    /** w07-66 (_01413): the Van Effenstraat end, Van Effenstraat 2: a door pair, then two windows a storey. */
-    {a: [29.23, -25.29], b: [25.15, -34.55], big: [4.0, 6.9], small: [1.3], doors: [1.3], dormers: [5.4]},
-    /** The Van Effenstraat front, south to north (no brief crop: read off the review sheet's camera-matched 2025 panorama
-     * recording_2025-07-31_10-03-10 at 7 m, 9 deg oblique, so to about 0.5 m): window pairs either side of a stair bay with a
-     * door pair, the pair under the 3DBAG gable at 12.4 m, a stair bay and a pair at the Bellamystraat corner. */
-    {a: [46.97, -19.82], b: [38.99, -40.27], big: [1.9, 3.7, 11.5, 13.3, 17.9, 19.7, 21.3], small: [5.6, 8.6, 15.6], doors: [5.6, 15.6], gwin: [8.6]},
-  ],
+const LAYOUTS: Record<'hasebroek', Layout[]> = {
   hasebroek: [
     /** w02-159 (recording_2025-07-31_10-03-10_01393; 2024 alt b_20241211_0838_Track49_Sphere_00016, leaf-off): the
      * Hasebroekstraat on the square, west to east; the raised middle bay at 11.2-14.6 m. */
@@ -298,7 +277,7 @@ function dormer(b: BuildingTools, src: Shell, L: Line, s: number, top: number) {
     lights: [{s, w: 0.95, y: [y0 + 0.3, y1 - 0.25], o: {depth: 0.1, edge: 0.07, frame: C.sash, bars: [0.55]}}]});
 }
 
-function build(b: BuildingTools, raw0: Src, part: 'bellamy' | 'hasebroek') {
+function build(b: BuildingTools, raw0: Src, part: 'hasebroek') {
   const dd = dropDoubledWalls(raw0.surfaces as {type: string; rings: number[][][]}[], raw0.surfacePand);
   const feet = dd.surfaces.map(f => ({...f, rings: f.rings.map(r => r.map(p => (p[1] < 0.35 ? [p[0], 0, p[2]] : p)))}));
   const mg = mergeGableHalves(feet as never, dd.pands);
@@ -327,5 +306,6 @@ function build(b: BuildingTools, raw0: Src, part: 'bellamy' | 'hasebroek') {
 }
 
 export const NOORLANDER_IDS = ['noorlander-bellamystraat', 'noorlander-hasebroekstraat'] as const;
+/** The Bellamystraat part has its own hand-placed builder. */
 export const buildNoorlander = (id: string) => (_w: number, _d: number, b: BuildingTools) =>
-  build(b, (id === 'noorlander-bellamystraat' ? bellamySource : hasebroekSource) as unknown as Src, id === 'noorlander-bellamystraat' ? 'bellamy' : 'hasebroek');
+  id === 'noorlander-bellamystraat' ? buildNoorlanderBellamy(b) : build(b, hasebroekSource as unknown as Src, 'hasebroek');

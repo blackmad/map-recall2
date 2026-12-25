@@ -181,7 +181,7 @@ function jodenbreestraat(b: BuildingTools, decal: Decal) {
   faceRetailBay(b, G, at(18.4), at(20.5), y, {...o, door: false, signs: {}}); faceRetailBay(b, G, at(21.1), at(24.25), y, {...o, door: false, signs: {}});
   for (const t of [6.4, 10.52, 14.6, 20.8, 24.55]) slab(b, G.f, at(t), NORTH, 0.42, 2.55, 0.05, 'concrete');
   // Kruidvat's red strip over the entrance
-  slab(b, G.f, at(12.52), 3.6, 3.4, 0.42, 0.09, 'red'); storeSign(decal, 'kruidvat', '#f4f1ec', G.f, at(12.52), 3.65, 1.25, 0.095, 0.02);
+  slab(b, G.f, at(12.52), 3.6, 3.4, 0.42, 0.13, 'red'); storeSign(decal, 'kruidvat', '#f4f1ec', G.f, at(12.52), 3.67, 1.25, 0.135, 0.02);
   // the cash machines
   opening(b, G, at(26.1), NORTH + 0.05, 1.4, 2.55, {depth: 0.07, edge: 0.05, frame: 'copper', back: 'copper', cols: 2}); slab(b, G.f, at(25.95), NORTH + 0.95, 0.6, 0.72, 0.1, 'concrete');
   slab(b, G.f, at(29.9), NORTH + 0.05, 2.6, 2.2, 0.05, 'copper');

@@ -42,3 +42,12 @@ test('a model with a longer foot still stands at the height it stood at', () => 
   assert.ok(minY() < before - 0.5);
   assert.ok(Math.abs(standingMinY(root.clone(true), minY()) - before) < 1e-6);
 });
+
+test('walls a kit ends 0.46 m down run on too, and the model stands where it stood; a real foundation is left', () => {
+  const at = (low: number) => { const box = new THREE.BoxGeometry(1, 1 - low, 1); box.translate(0, (1 + low) / 2, 0); const root = new THREE.Group(); root.add(new THREE.Mesh(box)); return { box, root, moved: sinkFoot(THREE, root) }; };
+  const kit = at(-0.46);
+  assert.equal(kit.moved, 12);
+  assert.ok(Math.abs(kit.box.boundingBox!.min.y + 0.46 + FOOT.deepM) < 1e-6);
+  assert.ok(Math.abs(standingMinY(kit.root, kit.box.boundingBox!.min.y) + 0.46) < 1e-6);
+  assert.equal(at(-1.3).moved, 0);
+});
