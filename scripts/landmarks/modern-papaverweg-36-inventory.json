@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-papaverweg-36",
+ "pand": "0363100012084477",
+ "brief": "scripts/landmarks/modern-papaverweg-36-brief.md",
+ "signature": [
+  "green-gable",
+  "office-end",
+  "strip"
+ ],
+ "walls": [
+  {
+   "tag": "w01-302",
+   "bearing": 302,
+   "lengthM": 60,
+   "centre": [
+    4.9076395,
+    52.3964705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-123",
+   "bearing": 123,
+   "lengthM": 59.9,
+   "centre": [
+    4.9077715,
+    52.39642
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-34-18_00557",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "green-gable",
+     "kind": "other",
+     "where": "green ribbed boards in the gable",
+     "approxSizeM": [
+      10.6,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00557",
+     "how": "pitched() and slab()"
+    },
+    {
+     "id": "office-end",
+     "kind": "other",
+     "where": "cream office end with dark windows",
+     "approxSizeM": [
+      10.6,
+      5.75
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00557",
+     "how": "openings"
+    },
+    {
+     "id": "strip",
+     "kind": "other",
+     "where": "strip of windows over ribbed metal",
+     "approxSizeM": [
+      51.7,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00557",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w03-212",
+   "bearing": 212,
+   "lengthM": 10.6,
+   "centre": [
+    4.907471,
+    52.396217
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-16_07-34-18_00125",
+   "capturedAt": "2025-09-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-212",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-16_07-34-18_00557",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -19,22 +19,7 @@ export function buildNeighbourhoodVenueLandmark(id:string,_w:number,_d:number,b:
  const arch=(x:number,y:number,z:number,w:number,hh:number,c:C,angle=0)=>{const r=w/2,sh=new T.Shape();sh.moveTo(-r,0);sh.lineTo(r,0);sh.lineTo(r,hh-r);sh.absarc(0,hh-r,r,0,Math.PI,false);sh.closePath();const g=new T.ShapeGeometry(sh);g.rotateY(angle);add(g,c,x,y,z);};
  const tri=(x:number,y:number,z:number,w:number,rise:number,c:C,angle=0)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-w/2,0,0,w/2,0,0,0,rise,0],3));g.computeVertexNormals();g.rotateY(angle);add(g,c,x,y,z);};
  const ownClock=(x:number,y:number,z:number,angle=0)=>{const g=new T.CircleGeometry(.94,16);g.rotateY(angle);add(g,'stone',x,y,z);const dx=Math.sin(angle),dz=Math.cos(angle),ux=Math.cos(angle),uz=-Math.sin(angle);for(let i=0;i<12;i++){const aa=i*Math.PI/6,gg=new T.CircleGeometry(.055,6);gg.rotateY(angle);add(gg,'dark',x+ux*Math.sin(aa)*.72+dx*.05,y+Math.cos(aa)*.72,z+uz*Math.sin(aa)*.72+dz*.05);}box(x+dx*.08,y,z+dz*.08,.045,.63,.045,'dark',angle);box(x+ux*.18+dx*.08,y-.03,z+uz*.18+dz*.08,.42,.05,.045,'dark',angle);};
- if(id==='badhuistheater'){
-  // The exact almost-circular 19m outline includes two slightly projecting entrance edges.
-  body(rings,3.15,'brick',true);plane(rings,3.15);
-  const shell=(top:number,bottom:number,y:number,hh:number,c:C)=>add(new T.CylinderGeometry(top,bottom,hh,8,1,false),'slate',0,y+hh/2,0);
-  shell(7.9,9.45,3.15,.65,'slate');add(new T.CylinderGeometry(7.75,7.75,.9,16),'stone',0,4.22,0);
-  for(let i=0;i<16;i++){const aa=i*Math.PI/8,x=Math.sin(aa)*7.86,z=Math.cos(aa)*7.86;sash(x,3.92,z,2.45,.48,aa);}
-  // Eight bent shingles panels around central chimney, with four segment dormers.
-  shell(6.2,7.8,4.7,3.1,'slate');shell(1.45,6.2,7.8,1.15,'slate');
-  for(let i=0;i<4;i++){const aa=i*Math.PI/2,x=Math.sin(aa)*5.35,z=Math.cos(aa)*5.35;arch(x,7.72,z,1.65,.85,'stone',aa);arch(x+Math.sin(aa)*.05,7.79,z+Math.cos(aa)*.05,1.42,.68,'glass',aa);}
-  add(new T.CylinderGeometry(.76,.76,2.6,8),'brick',0,10.12,0);add(new T.CylinderGeometry(.87,.87,.18,8),'stone',0,11.47,0);box(0,11.56,0,.12,.14,.12,'dark');
-  // Repeated small square windows and dark rollaag plinth follow the circumference.
-  for(let i=0;i<20;i++){const aa=i*Math.PI/10,x=Math.sin(aa)*9.53,z=Math.cos(aa)*9.53;if(z>7.7&&Math.abs(x)<6)continue;sash(x,1.75,z,1.1,.85,aa);}
-  add(new T.CylinderGeometry(9.52,9.52,.23,32,1,true),'dark',0,.12,0);
-  for(const x of [-3.25,3.25]){const z=9.66;box(x,.05,z+.04,1.7,2.65,.14,'dark');box(x,2.72,z+.13,2.1,.19,.34,'stone');box(x,-.02,z+.48,1.9,.18,.9,'stone');}
-  sign('GEMEENTE BADHUIS',0,3.13,9.8,.11,'stone');sign('BADHUISTHEATER',0,1.37,9.8,.055,'white');
- }else if(id==='cinecenter'){
+ if(id==='cinecenter'){
   // Current 1981 apartment/cinema parent, retaining the irregular rear setback.
   body(rings,17.6,'brick',true);plane(rings,17.6);
   const upper=region(-13,-5,-14,14.9);body([upper],20.55,'brick',true);plane([upper],20.55);

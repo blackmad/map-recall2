@@ -3,7 +3,7 @@
 // natural width, or plain wall.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bentFrontFacet, straightPieces, windowlessFacet, facetSpan, facetU, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
+import { bentFrontFacet, straightPieces, windowlessFacet, facetSpan, facetU, flattenRecesses, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
 import { wallRuns } from './threeBuildingMesh.js';
 import { presetOpenings } from './facadeOpenings.js';
 import { STYLE_DIMS } from './facadeCells.js';
@@ -91,6 +91,22 @@ test('the shell spreads whole cells over a curve instead of one squeezed cell pe
   assert.deepEqual([...cells.keys()], [1, 2, 3, 4], 'flat walls keep their own cells');
   assert.deepEqual([...cells.values()].map(c => c.map(u => +u.toFixed(6))), [[0, 0.25], [0.25, 0.5], [0.5, 0.75], [0.75, 1]]);
   assert.equal(shellCurveCells(lens, 2, new Set()).size, 0);
+});
+
+test('flattenRecesses: a short piece a hand behind a level front is one flat wall (Nieuwezijds Voorburgwal, note f46f3753)', () => {
+  // 0.9 m, 13 cm back, 1.1 m, out again, 7.2 m; the front faces +y
+  const front = (depth: number, middle = 1.1, end = 0) => {
+    const pts = [[0, end], [0.9, end], [0.9, -depth], [0.9 + middle, -depth], [0.9 + middle, 0], [9.2, 0]];
+    return pts.slice(1).map(([x1, y1], k) => { const [x0, y0] = pts[k], len = Math.hypot(x1 - x0, y1 - y0); return [{ e: { x0, y0, x1, y1, len, nx: -(y1 - y0) / len, ny: (x1 - x0) / len } }]; });
+  };
+  const cos = Math.cos(25 * Math.PI / 180), flat = flattenRecesses(front(0.13), cos);
+  assert.equal(flat.length, 1);
+  assert.deepEqual([flat[0].length, flat[0][0].e.x0, flat[0][0].e.x1, flat[0][0].e.len], [1, 0, 9.2, 9.2]);
+  assert.equal(flattenRecesses(front(0.13), cos, e => e.len > 7).length, 5, 'a wall a neighbour cuts stays');
+  assert.equal(flattenRecesses(front(0.4), cos).length, 5, 'a deep recess stays');
+  assert.equal(flattenRecesses(front(-0.13), cos).length, 5, 'a piece that stands out stays');
+  assert.equal(flattenRecesses(front(0.13, 2.4), cos).length, 5, 'a piece that holds its own window stays');
+  assert.equal(flattenRecesses(front(0.13, 1.1, -0.2), cos).length, 5, 'a step at the end of the front stays');
 });
 
 // Ride note 2ff4eeb2 (2026-12-22, Damrak): a flat front traced in pieces drew an empty column on its short piece.

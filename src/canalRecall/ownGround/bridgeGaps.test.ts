@@ -459,4 +459,7 @@ test('bankPasses: a bank stays open only where a street crosses the road on it (
   assert.deepEqual(bankPasses([[12.5, 45.4]], [[35, 52.4]], [26.8, 19.8, 31.9, 33.7, 36.1]), [[35, 45.4]]);
   // 7382981: Saskia van Uijlenburgkade crosses the south bank; the north bank is the carriageway coming down.
   assert.deepEqual(bankPasses([[15.5, 70.7]], [[6, 24.9], [54.2, 81.6]], [22, 27.2, 32.3]), [[15.5, 24.9]]);
+  // Ringweg-Oost 1485097481: no street crosses on the far bank, but the street's floor let its ground down 4 m.
+  assert.deepEqual(bankPasses([[14.9, 39]], [[6, 11], [36.5, 43.4]], [24.5]), []);
+  assert.deepEqual(bankPasses([[14.9, 39]], [[6, 11], [36.5, 43.4]], [24.5], lo => lo > 30), [[36.5, 39]]);
 });

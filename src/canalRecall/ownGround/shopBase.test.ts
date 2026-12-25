@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { frontBase } from './placement.ts';
 import type { Vec2 } from './surface.js';
-import { frontPointsOf, SHOP_BURY_M, shopFrontBase } from './shopBase.ts';
+import { frontPointsOf, SHOP_BURY_M, shopFrontBase, YARD_BURY_M } from './shopBase.ts';
 
 const HOUSE: Vec2[] = [[0, 0], [10, 0], [10, 10], [0, 10]], SHOP: Vec2[] = [[5, 1]];
 /** The shop's street (south) at 0, the street behind the house at `north`. */
@@ -25,10 +25,10 @@ test('a shop on the high side, a kerb of difference and unknown relief change no
   assert.equal(shopFrontBase(HOUSE, SHOP, 0.7, () => NaN), 0.7);
 });
 test('a shop with bikes before it stands on its own pavement to a few centimetres, up as well as down (note 3f050446)', () => {
-  assert.equal(shopFrontBase(HOUSE, SHOP, 0.1, slope(0.1), true), 0);
-  assert.equal(shopFrontBase(HOUSE, SHOP, -0.15, slope(0), true), 0);
-  assert.equal(shopFrontBase(HOUSE, SHOP, 0.02, slope(0), true), 0.02);
-  assert.equal(shopFrontBase(HOUSE, SHOP, -1, slope(0), true), -0.6, 'no more than the limit');
+  assert.equal(shopFrontBase(HOUSE, SHOP, 0.1, slope(0.1), SHOP_BURY_M, true), 0);
+  assert.equal(shopFrontBase(HOUSE, SHOP, -0.15, slope(0), SHOP_BURY_M, true), 0);
+  assert.equal(shopFrontBase(HOUSE, SHOP, 0.02, slope(0), SHOP_BURY_M, true), 0.02);
+  assert.equal(shopFrontBase(HOUSE, SHOP, -1, slope(0), SHOP_BURY_M, true), -0.6, 'no more than the limit');
   assert.equal(frontPointsOf({ shopTemplate: ['bike', 4, 52] })?.level, true);
   assert.equal(frontPointsOf({ shopTemplate: ['eatery', 4, 52] })?.level, undefined);
 });
@@ -40,6 +40,15 @@ test('with a front on both streets the building stays with the higher one', () =
 });
 test('the fronts: every shop of the pand, else the street walls stamped on a house', () => {
   assert.deepEqual(frontPointsOf({ shopTemplate: ['eatery', 4, 52], shopUnits: [['bar', 4, 52, 6, 54, 'LA VIE']], frontAt: [[1, 1]] }), [[4, 52], [5, 53]]);
-  assert.deepEqual(frontPointsOf({ frontAt: [[1, 2]] }), [[1, 2]]);
+  const house = frontPointsOf({ frontAt: [[1, 2]] })!;
+  assert.deepEqual([...house], [[1, 2]]);
+  assert.equal(house.buryM, YARD_BURY_M, 'a house may bury its yard deeper than a shop its other walls');
   assert.equal(frontPointsOf({ shopKind: 1 }), null);
+});
+
+test('a raised yard does not hold a house above its own pavement (Weteringschans, note e98847fd)', () => {
+  // A 10 x 20 m block: the street before y = 0 at -0.1 m, a garage deck behind y = 20 at 1.2 m.
+  const ring: [number, number][] = [[0, 0], [10, 0], [10, 20], [0, 20]], ground = (_x: number, y: number) => (y > 20 ? 1.2 : -0.1);
+  assert.ok(Math.abs(shopFrontBase(ring, [[5, 0]], 1.2, ground, YARD_BURY_M) + 0.1) < 1e-9);
+  assert.ok(shopFrontBase(ring, [[5, 0]], 1.2, ground) > 0.6, 'a shop keeps its other walls within half a metre');
 });

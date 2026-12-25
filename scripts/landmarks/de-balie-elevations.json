@@ -1,11 +1,287 @@
 {
-  "id": "de-balie",
-  "countedBy": "pending blind count",
-  "facades": [
+ "id": "de-balie",
+ "countedBy": "lane, from the rectified Gemeente Amsterdam panorama TMX7316010203-002857_pano_0005_000076 (2022-12-14); not a blind count",
+ "facades": [
+  {
+   "name": "front (Kleine-Gartmanplantsoen)",
+   "bearing": 65,
+   "photo": "TMX7316010203-002857_pano_0005_000076",
+   "symmetric": true,
+   "depthBand": 2.5,
+   "mixedRows": [
     {
-      "name": "east (front)",
-      "bearing": 92.5,
-      "photo": "artifacts/landmark-lanes/de-balie/ref-e.jpg"
+     "row": 1,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002857_pano_0005_000076 (2022-12-14), rectified on the front at 50 px/m; light edges read in px: south pavilion 87-130, 142-188, 203-246; bays 380-424, 440-484, 566-610, 625-671, 753-798, 814-860, 944-990, 1006-1052, 1134-1178, 1194-1240; north pavilion the same as the south; door 725-830 in b_20241211_0954_Track09_Sphere_00216",
+     "openings": [
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "entrance door",
+       "w": 2.0
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      }
+     ]
+    },
+    {
+     "row": 2,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002857_pano_0005_000076 (2022-12-14), rectified on the front at 50 px/m; light edges read in px: south pavilion 87-130, 142-188, 203-246; bays 380-424, 440-484, 566-610, 625-671, 753-798, 814-860, 944-990, 1006-1052, 1134-1178, 1194-1240; north pavilion the same as the south",
+     "openings": [
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      }
+     ]
+    },
+    {
+     "row": 3,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002857_pano_0005_000076 (2022-12-14), rectified on the front at 50 px/m; light edges read in px: south pavilion 87-130, 142-188, 203-246; bays 380-424, 440-484, 566-610, 625-671, 753-798, 814-860, 944-990, 1006-1052, 1134-1178, 1194-1240; north pavilion the same as the south",
+     "openings": [
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      }
+     ]
+    },
+    {
+     "row": 4,
+     "rowSizes": "mixed",
+     "evidence": "TMX7316010203-002857_pano_0005_000076 (2022-12-14), rectified on the front at 50 px/m; light edges read in px: south pavilion 87-130, 142-188, 203-246; bays 380-424, 440-484, 566-610, 625-671, 753-798, 814-860, 944-990, 1006-1052, 1134-1178, 1194-1240; north pavilion the same as the south",
+     "openings": [
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "bay light",
+       "w": 0.9
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      },
+      {
+       "kind": "pavilion light",
+       "w": 0.88
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

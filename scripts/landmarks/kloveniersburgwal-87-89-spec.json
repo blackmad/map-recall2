@@ -1,0 +1,39 @@
+{
+ "id": "kloveniersburgwal-87-89",
+ "name": "Kloveniersburgwal 87-89",
+ "heightMetres": 23,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 10
+ },
+ "bagYear": 1883,
+ "surveyedSource": "BAG pand 0363100012171184 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012171184 Kloveniersburgwal 87-89 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#96503a",
+  "sandstone": "#b3a68d",
+  "brick": "#4a3d38",
+  "green": "#38413c",
+  "gold": "#a98f55",
+  "ochre": "#bfb08a"
+ },
+ "attribution": {
+  "title": "Kloveniersburgwal 87-89",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  30,
+  210
+ ]
+}

@@ -1,0 +1,29 @@
+// The places of the borrowed clutter and birds (scripts/city-life/place.ts writes them, engine/cityLifeLayer.ts draws them).
+import { fromLocal } from '../terraces/extract';
+
+export const CITY_LIFE_EXTRACT = 'city-life-v1.json';
+/** Off until David has seen it: `?cityLife=1` for all of it, `=clutter` or `=birds` for one half. */
+export const CITY_LIFE_DEFAULT = false;
+/** What a thing stands on: the pavement, the water, or a boat (its height is then over the water). */
+export const LEVELS = ['ground', 'water', 'boat'] as const;
+export type Level = (typeof LEVELS)[number];
+export interface LifeItem { model: string; lng: number; lat: number; /** Radians, ccw from east. */ yaw: number; level: Level; /** Metres over the level. */ z: number; /** Leans back this far against a wall, radians. */ lean: number }
+/** `items`: model, x and y in centimetres from the city's origin, yaw in degrees, level, height in centimetres, lean in degrees. */
+export interface CityLifeExtract { version: 1; models: string[]; items: [number, number, number, number, number, number?, number?][] }
+
+export function decodeLife(ex: CityLifeExtract): LifeItem[] {
+  if (ex.version !== 1 || !Array.isArray(ex.items)) throw new Error('Invalid city life extract');
+  return ex.items.map(([m, x, y, deg, level, z = 0, lean = 0]) => {
+    const [lng, lat] = fromLocal(x / 100, y / 100);
+    return { model: ex.models[m], lng, lat, yaw: deg * Math.PI / 180, level: LEVELS[level], z: z / 100, lean: lean * Math.PI / 180 };
+  });
+}
+
+export type LifePart = 'clutter' | 'bird';
+/** Which halves the address asks for. */
+export function lifeParts(search: string | null | undefined, dflt = CITY_LIFE_DEFAULT): Set<LifePart> {
+  const v = new URLSearchParams(search ?? '').get('cityLife');
+  if (v === 'clutter') return new Set(['clutter']);
+  if (v === 'birds') return new Set(['bird']);
+  return v === '1' || (v === null && dflt) ? new Set(['clutter', 'bird']) : new Set();
+}

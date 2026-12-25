@@ -14,6 +14,7 @@
  * a teal outline toggle (`?desc=0` off) and, when the extract carries a staged preview, `?staged=1` adds the not-live set.
  * Test contract: window.coveragePage = {ready, errors, selected, select(code), ownList()}.
  */
+import { TILE_SETS, TileBundleReader } from '../tileBundles.js';
 import { CONTENT_KINDS, TIERS, parseClusterKey, type BuurtContent, type BuurtCoverage, type TierId } from './coverage';
 import type { ContentItems, Link, LookThumb, Thumb } from './contents';
 import { LOOK_LEGEND, lookBin, noLook, rideHref, type OwnLook } from './ownLook';
@@ -181,6 +182,7 @@ async function main() {
     return JSON.parse(new TextDecoder().decode(bytes));
   }
 
+  const pandBundles = new TileBundleReader(DATA, TILE_SETS.coveragePands);
   const tileCache = new Map<string, VectorPand[] | 'loading' | null>();
   let visibleTileKeys: string[] = [];
 
@@ -191,7 +193,7 @@ async function main() {
     try {
       const [bagRaw, modesRaw] = await Promise.all([
         readGzJson(`${BAG_TILES}${x}/${y}.geojson.gz`),
-        readGzJson(`${DATA}pands/14/${x}/${y}.json.gz`),
+        pandBundles.tile(`14/${key}`).catch(() => null),
       ]);
       const features = (bagRaw as { features?: Array<{ properties?: Record<string, unknown>; geometry?: { type?: string; coordinates?: unknown } }> } | null)?.features;
       if (!features?.length) { tileCache.set(key, null); return; }

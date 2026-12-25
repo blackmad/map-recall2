@@ -29,7 +29,9 @@ export function ribbonStoreysProblems(w: LargeWallIntent, at: string): string[] 
       int(s, 0, 39, `${a}.storeys`);
       if (seen.has(s)) p.push(`${a}.storeys: storey ${s} is in two ribbon entries`); seen.add(s);
       if (claimed(s)) p.push(`${a}.storeys: storey ${s} is also a blank, glazed, balcony, loggia, plinth, shaped or bay-window storey`);
-      if (s === 0 && (w.hoist || w.gateways || w.hallDoors || w.souterrain || w.garageDoors || w.garageBays || (w.ground !== undefined && w.ground !== 'system'))) p.push(`${a}.storeys: a ground ribbon not with hoist, gateways, hallDoors, souterrain, garage doors or a ground other than "system"`);
+      // beside hall doors in other bays the rest of the ground may be blank (a shop band next to a round-arched entrance)
+      const besideDoors = !!w.hallDoors && Array.isArray(r.bays) && Array.isArray(w.hallDoors.bays) && !r.bays.some(b => w.hallDoors!.bays.includes(b)) && (w.ground === undefined || w.ground === 'system' || w.ground === 'blank');
+      if (s === 0 && !(besideDoors && !w.hoist && !w.gateways && !w.souterrain && !w.garageDoors && !w.garageBays) && (w.hoist || w.gateways || w.hallDoors || w.souterrain || w.garageDoors || w.garageBays || (w.ground !== undefined && w.ground !== 'system'))) p.push(`${a}.storeys: a ground ribbon not with hoist, gateways, hallDoors, souterrain, garage doors or a ground other than "system"`);
     }
     if (r.bays !== undefined) {
       if (!Array.isArray(r.bays) || !r.bays.length) p.push(`${a}.bays: list of bay indices`);

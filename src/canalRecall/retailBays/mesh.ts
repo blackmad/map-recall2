@@ -164,7 +164,7 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
         if (doorless) f = { ...f, noDoor: true };
         if (bayTenantsOn()) f = { ...f, bayAt: k };
       }
-      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k, shop: p.key });
+      out.push({ edge: piece(bay, p.s0, p.s1, origin), front: { ...f, meet: 'both', minSpanM: BAY_MIN_SPAN_M, ...sill, ...signs(silent), ...(bay.glass ? { glass: { ...bay.glass, ...(bay.glass.headM !== undefined ? { headM: bay.glass.headM + foot - y0 } : {}) } } : {}), ...(bay.clearM !== undefined ? { bayClearM: bay.clearM } : {}) }, y0, groundM, pandBay: k, shop: p.key });
     });
   }
   return out;
