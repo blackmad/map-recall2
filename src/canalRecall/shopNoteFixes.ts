@@ -3,6 +3,8 @@
 // with the evidence that settled it. Foursquare OS Places (data/retail-ground/fsq-places-amsterdam-20261117.json) named
 // most of them. shopNoteFixes.test.ts checks that the published extract says what each fix says.
 
+import { SOUVENIR_FIXES } from './shopNoteFixesSouvenir.js';
+
 export type NoteUnit = { template: string; word: string; /** Stretch the unit to end at another unit's far end (that unit is removed). */ through?: number };
 export type NoteFix = {
   note: string; place: string; pand: string; why: string;
@@ -332,4 +334,6 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'telecom', word: '@mediamarkt', s: [4.938242, 52.397528, 4.938573, 52.397394] },
       { template: 'clothes', word: '@decathlon', s: [4.938574, 52.397395, 4.938674, 52.397355] },
     ] },
+  // Lane souvenir-fronts (2026-12-22): fronts drawn as souvenir shops that are another trade.
+  ...SOUVENIR_FIXES,
 ];
