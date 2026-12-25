@@ -337126,20 +337126,22 @@
         "depthMetres": 7.278348445892334,
         "depthCoverage": 1.2791473542868776
       },
-      "triangles": 3266,
-      "bytes": 57092,
+      "triangles": 3446,
+      "bytes": 52852,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c08271043d03d3f9",
+        "sourceHash": "873b9f3ccb12ba5f",
         "buildVersion": 2,
-        "bytes": 24164,
-        "triangles": 620
+        "bytes": 25304,
+        "triangles": 724,
+        "lod1SourceHash": "a41aba047e2c782f"
       },
       "lod2": {
-        "sourceHash": "c08271043d03d3f9",
+        "sourceHash": "873b9f3ccb12ba5f",
         "buildVersion": 6,
-        "bytes": 5464,
-        "triangles": 64
+        "bytes": 4708,
+        "triangles": 64,
+        "lod1SourceHash": "a41aba047e2c782f"
       }
     },
     "houseboat-schoonschip-north": {
@@ -338551,20 +338553,22 @@
         "depthMetres": 6.919891357421875,
         "depthCoverage": 1.3307483379657452
       },
-      "triangles": 11790,
-      "bytes": 193104,
+      "triangles": 11978,
+      "bytes": 163012,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "61909ffdbf2b1a14",
+        "sourceHash": "535a2e84fb0a622f",
         "buildVersion": 2,
-        "bytes": 47036,
-        "triangles": 1782
+        "bytes": 53960,
+        "triangles": 2349,
+        "lod1SourceHash": "d9da4294aedbbb29"
       },
       "lod2": {
-        "sourceHash": "61909ffdbf2b1a14",
+        "sourceHash": "535a2e84fb0a622f",
         "buildVersion": 6,
-        "bytes": 10212,
-        "triangles": 231
+        "bytes": 10324,
+        "triangles": 234,
+        "lod1SourceHash": "d9da4294aedbbb29"
       }
     },
     "houseboat-ark-van-amstel": {
