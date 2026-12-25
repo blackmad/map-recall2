@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 2026-12-25: A speed test for a real phone
+
+- **Why:** David asked how the game does on phones, and nobody had measured one; emulated phones say nothing about a phone's graphics or memory.
+- `phone-test.html` (live: `/phone-test`) rides one fixed minute through the centre on the device that opens it, then shows frames a second, the slowest 5 %, pauses, loading time, sharpness
+  steps, and a crash or reload if there was one (`src/canalRecall/phoneTest/`). "Compare" adds rides with shop interiors, living rooms and birds, each only once this site's engine has it, and the
+  plain ride again at the end to show how much a warm phone slows down. Nothing is sent; the player's saves are put back afterwards.
+- The rider moves by the clock, not the game's step, so a slow phone passes the same places in the same time. A page that dies leaves its last beat, and the next page reports it.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in

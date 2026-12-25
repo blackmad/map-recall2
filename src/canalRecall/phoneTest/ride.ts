@@ -1,0 +1,148 @@
+/**
+ * The phone test's ride (model.ts says what it is for). index.html loads this only with `?phoneTest=<ride>`, after the
+ * game's own scripts and before the page's `load`, when the game starts: a Free Ride from the Westerkerk that steers
+ * itself through the centre for a minute, then goes back to phone-test.html with the figures.
+ */
+import { metresPerDegreeLng } from '../osm/roadProjection.ts';
+import { BEAT_MS, type Beat, RIDE_S, STATE_KEY, type TestState, type XY, frameFigures, nextRide, parseState, rail, railAt, settleUnfinished, withOutcome, type Outcome } from './model.ts';
+
+/** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
+const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
+  [52.37437, 4.88373], [52.36413, 4.88262], [52.36626, 4.8966], [52.36752, 4.9025], [52.37272, 4.90032], [52.37791, 4.8995], [52.37306, 4.89263], [52.37466, 4.88382],
+];
+const LOAD_LIMIT_S = 180;
+/** The game's own drawing of the world after the start; then the ride sets off. */
+const STAND_STILL_S = 3;
+const RACING = 4, PX_PER_M = 3;
+
+interface Loader { _lastCenterLat: number; _lastCenterLng: number; _lastOffsetX: number; _lastOffsetY: number; latLngToWorld(lat: number, lng: number): XY }
+interface Player extends XY { angle: number; speed: number; vx: number; vy: number; maxSpeed?: number; update(dt: number): void; handleInput(): void }
+interface GameLike {
+  state: number; freeRide?: boolean; player: Player; osmLoader: Loader; camera?: { introOverview?: unknown };
+  track: { findRoute(a: XY, b: XY): XY[] };
+  _quizFreezesRide(): boolean;
+  vectorMap?: { host?: { on(event: string, fn: () => void): void } };
+}
+declare const Game: { prototype: Record<string, unknown> };
+type W = Window & { canalRecallGame?: GameLike; __canalPerf?: { snapshot?(): { dpr: number | null; tier: string | null } }; __canalRecallLoadSteps?: Array<[string, number]> };
+const w = window as W;
+
+const read = (): TestState | null => parseState(localStorage.getItem(STATE_KEY));
+const write = (s: TestState) => localStorage.setItem(STATE_KEY, JSON.stringify(s));
+const back = () => location.replace(new URL('phone-test.html', location.href).href.replace(/\.html$/, location.pathname.includes('/canal-drive/') ? '.html' : ''));
+
+/** What the player has saved, put back when the ride ends: the test's streets, stops and settings are not theirs. */
+const saved = new Map<string, string>();
+function keepSaves(): void { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k !== STATE_KEY) saved.set(k, localStorage.getItem(k) ?? ''); } }
+function restoreSaves(): void {
+  for (const k of Object.keys(localStorage)) if (k !== STATE_KEY && !saved.has(k)) localStorage.removeItem(k);
+  for (const [k, v] of saved) if (localStorage.getItem(k) !== v) localStorage.setItem(k, v);
+}
+
+function run(state: TestState, variant: string): void {
+  keepSaves();
+  const t0 = performance.now(), clock = () => performance.now();
+  let phase: Beat['phase'] = 'loading', over = false, setOff = 0, startedAt = 0, hidden = document.hidden;
+  const beat = () => {
+    if (over) return;
+    const step = w.__canalRecallLoadSteps?.at(-1)?.[0];
+    state = { ...state, beat: { at: Date.now(), phase, step, s: Math.round((clock() - (phase === 'loading' ? 0 : setOff)) / 1000) }, left: document.hidden || undefined };
+    write(state);
+  };
+  const finish = (o: Outcome) => { if (over) return; over = true; clearInterval(timer); restoreSaves(); write(withOutcome(state, o)); back(); };
+  const timer = setInterval(() => {
+    beat();
+    if (phase === 'loading' && clock() - t0 > LOAD_LIMIT_S * 1000) finish({ variant, kind: 'failed', why: `not ready after ${LOAD_LIMIT_S} s (${state.beat?.step ?? 'no step'})` });
+    if (phase === 'loading' && w.canalRecallGame) tryStart(w.canalRecallGame);
+  }, BEAT_MS);
+  beat();
+  addEventListener('pagehide', () => { if (!over) { restoreSaves(); write({ ...state, left: true }); } });
+  // Another app or a locked screen stops the frames: the figures would be wrong, not slow, and a page the phone drops then did not crash.
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hidden = true; beat(); });
+  document.addEventListener('webglcontextlost', () => finish({ variant, kind: 'crashed', phase, s: state.beat?.s ?? 0, step: 'the graphics were taken away' }), true);
+
+  // One start for every ride, whatever the rider's location or the last start was; the ride page asks for no location.
+  Game.prototype._freeRideStart = async () => ({ id: 'phone-test', name: 'Westerkerk', lat: WAYPOINTS[0][0], lng: WAYPOINTS[0][1] });
+  keepAwake();
+  banner();
+
+  function tryStart(g: GameLike): void {
+    if (g.state !== RACING || !g.freeRide || !g.player || g.camera?.introOverview) return;
+    phase = 'riding'; startedAt = clock();
+    const loadS = Math.round((startedAt) / 100) / 10;
+    setOff = startedAt + STAND_STILL_S * 1000;
+    const l = g.osmLoader, p = g.player;
+    const frame = () => [l._lastCenterLat, l._lastCenterLng, l._lastOffsetX, l._lastOffsetY] as const;
+    // The road loader may move its world's centre under way, so the rail is kept in degrees.
+    const degrees = (q: XY): [number, number] => { const [lat, lng, ox, oy] = frame(); return [lat - (q.y - oy) / (111320 * PX_PER_M), lng + (q.x - ox) / (metresPerDegreeLng(lat) * PX_PER_M)]; };
+    const ends = [{ x: p.x, y: p.y }, ...WAYPOINTS.slice(1).map(([lat, lng]) => l.latLngToWorld(lat, lng))];
+    const path: XY[] = [];
+    for (let i = 0; i + 1 < ends.length; i++) { const leg = g.track.findRoute(ends[i], ends[i + 1]); path.push(...(leg.length > 1 ? leg : [ends[i], ends[i + 1]])); }
+    const line = path.map(degrees);
+    let built = '', r = rail(path);
+    const v = p.maxSpeed || 260;
+    let along = 0, last = 0;
+    g._quizFreezesRide = () => false;
+    p.handleInput = () => {};
+    p.update = function (this: Player) {
+      const now = clock(), key = frame().join();
+      if (key !== built) { r = rail(line.map(([lat, lng]) => l.latLngToWorld(lat, lng))); built = key; }
+      // By the clock, not by the game's step (it holds back after a slow frame): every ride passes the same places in the same time.
+      if (now >= setOff) along += v * Math.min(0.5, last ? (now - last) / 1000 : 0);
+      last = now;
+      const at = railAt(r, along);
+      let d = at.angle - this.angle; d = Math.atan2(Math.sin(d), Math.cos(d));
+      this.x = at.x; this.y = at.y; this.angle += d * 0.1;
+      const moving = now >= setOff && !at.done ? v : 0;
+      this.speed = moving; this.vx = Math.cos(this.angle) * moving; this.vy = Math.sin(this.angle) * moving;
+      if (at.done) end();
+    };
+    const intervals: number[] = [];
+    let prev = 0;
+    const snap = () => { try { return w.__canalPerf?.snapshot?.() ?? null; } catch { return null; } };
+    const first = snap();
+    const drawn = () => {
+      const now = clock();
+      if (now < setOff) return;
+      if (prev) intervals.push(now - prev);
+      prev = now;
+      if (now - setOff > RIDE_S * 1000) end();
+    };
+    const host = g.vectorMap?.host;
+    if (host) host.on('render', drawn);
+    else { const tick = () => { drawn(); if (!over) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+    const end = () => {
+      if (over) return;
+      if (hidden) { finish({ variant, kind: 'interrupted' }); return; }
+      const s = snap();
+      finish({ variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null } });
+    };
+  }
+}
+
+/** Phones lock their screen after half a minute without a touch. Where the page may not prevent it, a tap does. */
+function keepAwake(): void {
+  const ask = () => { void navigator.wakeLock?.request('screen').catch(() => { /* asks again on the next tap */ }); };
+  ask();
+  addEventListener('pointerdown', ask, { passive: true });
+}
+
+function banner(): void {
+  const el = document.createElement('div');
+  el.id = 'phone-test-banner';
+  el.textContent = 'Speed test: it steers itself. Tap now and then so the screen stays on.';
+  el.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(180px + env(safe-area-inset-top));z-index:10000;max-width:min(92vw,420px);padding:8px 14px;border-radius:10px;'
+    + 'background:#123f6b;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;pointer-events:none';
+  document.body.appendChild(el);
+}
+
+const asked = new URLSearchParams(location.search).get('phoneTest');
+const found = read();
+if (!found) back();
+else {
+  // This address again with a ride under way: the browser reloaded a page that died.
+  const state = settleUnfinished(found), ride = nextRide(state);
+  write(state);
+  if (state.results.length !== found.results.length || ride !== asked) back();
+  else if (ride) run(state, ride);
+}
