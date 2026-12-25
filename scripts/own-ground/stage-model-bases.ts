@@ -143,8 +143,6 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'mar-341-345': { lift: -0.03, gx: 0.0003, gy: 0.0016 },
   'zee-27-41': { lift: 0.04, gx: -0.0186, gy: -0.0018 },
   'zee-43-49': { lift: -0.01, gx: -0.02, gy: -0.0022 },
-  'zee-56-68': { lift: 0.93, gx: 0.0111, gy: 0.0232 },
-  'zee-72-82': { lift: 1.53, gx: -0.0002, gy: -0.0001 },
   'dac-53-65': { lift: 1.33, gx: 0.0118, gy: 0.0175 },
   'dac-67-81': { lift: 0.2, gx: 0.0118, gy: -0.0018 },
   'dac-83-87': { lift: 0.61, gx: 0.0129, gy: 0.0032 },
@@ -173,6 +171,9 @@ const SET: Record<string, { lift: number; gx: number; gy: number }> = {
   'clercq-111-129': { lift: 0.18, gx: -0.0138, gy: 0.0208 },
   'clercq-79-93': { lift: 0.29, gx: 0.0081, gy: 0.0247 },
   'clercq-95-109': { lift: 0.04, gx: -0.0062, gy: 0.0146 },
+  // Between the measured rows of the Zeeburgerdijk and the Sarphatistraat: they stood 0.8 to 1.4 m deep in the pavement (2026-12-25)
+  'zeeburgerdijk-zuid-west': { lift: 0.54, gx: 0.0203, gy: 0 }, 'zeeburgerdijk-zuid-oost': { lift: 1.09, gx: -0.0019, gy: 0 },
+  'sarphati-dubbelgevel': { lift: 0.92, gx: 0, gy: 0 }, 'sarphati-grachtenpand': { lift: 0.83, gx: 0, gy: 0 },
   // wide flat monuments on a foot of their own (onFoot in scripts/landmarks/memorial-frame.ts): the foot goes into the ground, the floor lies just over it
   'rembrandtmonument': { lift: -0.12, gx: 0, gy: 0 }, 'slavernijmonument': { lift: -0.15, gx: 0, gy: 0 }, 'spanjemonument': { lift: -0.18, gx: 0, gy: 0 }, 'walraven-van-hall': { lift: -0.2, gx: 0, gy: 0 },
   'rijksmuseum': { lift: -1.3, gx: 0, gy: 0 }, 'de-schreeuw-oosterpark': { lift: 0.12, gx: 0, gy: 0 },
