@@ -25,6 +25,8 @@ It is built and off (`?groundWhole=1`). It goes on when the trial squares (-5_-3
 - **Views:** 9 of 100 still faulty: steep paving 6, no deck 3 and wrong surface 2. The pass cannot cure those: data and decks.
 - **Beside railways at Centraal** the ballast and deck tops still overlap, and pieces that cross two squares are only closed on one side.
 - **Steep relief under real streets, no deck there:** -8_3 (port yard, 52.403621,4.796821), 10_-5 (brick parking), 8_2 (Uitdammerdijk). Give them a level or smooth them.
+- **Test places from the weird-ground lane:** the bank beside the Houtmankade (52.38640,4.88262, heading 180: paving and grass tear through each other), the heaped pavement at Tussen de
+  Bogen, the brick wall on the bus-station side of Centraal, the flickering alley floor in the Museumkwartier.
 - **Cornelis Lelylaan, both tram bridges** (52.35782,4.84213 and 52.35815,4.84286): the street meets the deck at 3.97 m and dips to 3.2 m within 5 m. Let the ramp ends run on at
   deck level; the gravel patches of PR 763 can go then.
 
