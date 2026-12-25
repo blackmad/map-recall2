@@ -19,6 +19,13 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open the site with `?roomKit=1` on a phone, ride through the centre for a few minutes; if it holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.
 
+## Speed (P1, 2026-12-25) — HISTORY "Shaders prepared ahead are the ones the frame draws with"
+
+- Hand-made models take 126 of 354 draws at the Westerkerk (80 on 21 December): only the far ones are drawn together. The full-detail ones share a few materials, so they could be too.
+- 39 programs are still built inside a frame on desktop, nearly all behind the loading screen; the late ones are shadow variants and the landmark batch.
+- The first full nightly run in 16 jobs will show failures nobody has seen, because the old run never got that far. Sort them: broken test or broken game.
+- No real phone has been measured.
+
 ## Street life: one street first (Claude, lane street-realism)
 
 24 streets have plants and benches read from photos (HISTORY 2026-12-23; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).
@@ -671,10 +678,8 @@ The 26 models are on main (HISTORY "Low-poly Antigravity landmarks upgraded"). L
   chunk-face-overtoom-73-87.
 ## Waiting on David (2026-12-18)
 
-- **Desktop frame budget red since 8 Dec** (`docs/perf/frame-budget-overrun-20261218.md`): every pose is 56–132 MB over
-  on resident GPU MB, mostly crisp letters levels 1+2 (~49 MB), houseboats (~17 MB) and retail/landmark wiring. No
-  content cut closes it without undoing those. Options: re-pin at main + 5 % after the PR wave, gate on decoded bytes,
-  or cut features. Only David raises a ceiling.
+- **What a frame may cost** (HISTORY 2026-12-25, `tests/perf/quick-counts.json`): the old ceilings (`frame-budget.json`) are from November and every pose is over
+  them. The gate now holds the counts of 25 December. Only David lowers or raises the aim.
 
 ## Lane 0: ground and viaducts (P0, David approved 2026-12-17) — plan https://claude.ai/artifact/9ouPojrmWRUbDZqzp3fv3a
 

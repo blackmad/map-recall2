@@ -1,5 +1,19 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Shaders prepared ahead are the ones the frame draws with; what a frame costs is checked before a landing
+
+- **The fault:** three.js keys a program by the renderer's tone mapping. The Bright light (22 December) switches its curve on only while the main pass draws, so
+  every precompile outside that pass built a program nothing used, and the first draw built the real one inside the frame. The room kit's warm-up missed the
+  scene's fog and lights as well. Both go through `withDrawTone` / `SharedFrame.compile` now. Westerkerk, desktop: 103 programs to 78, built inside a frame 64 to 39;
+  phone: 71 to 57 and 45 to 28. Pixels do not change.
+- **How it went unseen:** the frame counts took 20 to 80 minutes a pose on software GL, only reported, and left poses unmeasured every night. `npm run perf:quick`
+  makes WebGL's draw calls do nothing under the game's own counters, so four views take about 4 minutes in the cloud, and it runs in the gate (part smoke). Growth past a small
+  slack fails until it is recorded with a reason (`-- --record "<why>"`, kept in `tests/perf/quick-counts.json`). Counts, not times: a slow machine cannot fail it.
+- From 17 to 25 December the Westerkerk frame grew from 2.44 to 3.13 M triangles and from 257 to 354 draws (own ground, hand-made models, facades).
+- **Browser tests without drawing:** `npm run test:e2e:state` (`NO_DRAW=1`) runs the specs that read no pixels, `test:e2e:pixels` the rest; `tests/e2e/pixelSpecs.ts` sorts them.
+  The whole of canal-recall.spec.ts is in the gate (3 min). The nightly full run is 16 jobs: as one it was cut off after 3 h every night, at about the letter f.
+- The nightly frame counts run by hand only now.
+
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in
