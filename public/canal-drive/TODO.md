@@ -1088,6 +1088,7 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   have flat roofs where photos show tiles; three-light windows are drawn as two; modern presets 2, 3 and 6 (smooth walls,
   ribbons) are unchanged, so the homes whose photo reads plaster or concrete keep narrow windows (about 5,200 more since the photo wall
   colours): they need a smooth twin of the post-war cells, and the atlas is full. Wall colours belong to the finish item above.
+  End walls (HISTORY 2026-12-25) are a draw per block, not read per building: the few with a front door, stair glazing or a brick chimney breast are plain, and the ends of flats that stand alone keep a full front.
 - **Windowless walls** (`npm run check:blank-walls`, HISTORY 2026-12-22): about 2,800 plain walls on custom models are not yet compared with a
   photo. Next: large ordinary buildings held in `held-installs.json` with a plain wall (halls and car parks need their own wall type, not the
   window grid), and generated houses (`blank-walls-census.ts`). Eight shop-street blocks still need a recompile for their corner windows but fail

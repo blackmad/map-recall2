@@ -415,7 +415,8 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   if (wallRun && bay.wallRun) building.wallRun = wallRun.seed;
   // Lane retail-look round 3c (`?retailGround=1`): bay.groundHex here is the shop grammar's guess (no recipe is passed),
   // so a pale one goes dark; a measured paint (spec shopHex, row-front trace, a street recipe's groundWallHex) wins later.
-  if (bay.postwarGrid) building.postwarGrid = bay.postwarGrid;
+  // With the measured ridge, so an end wall is told from a front (postwarKit/endWalls.ts).
+  if (bay.postwarGrid) building.postwarGrid = typeof p.roofRidgeDeg === 'number' ? { ...bay.postwarGrid, ridgeDeg: p.roofRidgeDeg } : bay.postwarGrid;
   // Over a passage the building starts on one of its own floor lines (passageFloors.ts).
   if (building.postwarGrid && wholeWindowsOn() && isPassageDeck(id, minHeightM)) building.minHeightM = deckFloorM(heightM, postwarStoreys(heightM), minHeightM);
   const storeyScale = storeyScaleOf(profile?.eras[bay.archetype], STYLE_DIMS[bay.layout].storey);

@@ -2,6 +2,53 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The ends of post-war rows are quiet brick",
+      "text": "Ride past the end of a row of houses or flats built after the war and you now see mostly brick, as in the street, with a few small windows on some. Before, about 22,000 buildings had a front door, wide windows and sometimes balconies on their end wall.",
+      "where": [
+        4.94507,
+        52.35266
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-end-walls-flat-before.jpg",
+          "alt": "The end of a flat with a door, twelve windows and two balconies",
+          "caption": "Archimedesplantsoen — Before",
+          "guard": {
+            "target": [
+              0.28,
+              0,
+              0.44,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-end-walls-flat-after.jpg",
+          "alt": "The same end in plain brick with one small window on each floor",
+          "caption": "Archimedesplantsoen — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-end-walls-row-before.jpg",
+          "alt": "The end of a row of houses with a front door and three wide windows",
+          "caption": "Diemen — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.1,
+              0.28,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-end-walls-row-after.jpg",
+          "alt": "The same end in plain brick with two small windows",
+          "caption": "Diemen — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
