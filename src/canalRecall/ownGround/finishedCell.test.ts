@@ -91,11 +91,11 @@ test('a file for other settings, a broken file and a missing one are refused', a
   assert.throws(() => readFinishedCell(file.slice(20), sign, MeshoptDecoder), /not a finished cell/);
 });
 
-test('finished cells are standard on the live site on a computer, and nowhere else unasked', () => {
+test('finished cells are standard on the live site, and nowhere else unasked', () => {
   const g = globalThis as { location?: unknown }, before = g.location;
-  const from = (hostname: string, search: string, detail: 'full' | 'touch' = 'full') => { g.location = { hostname, search }; return finishedGroundFlag(detail); };
+  const from = (hostname: string, search: string) => { g.location = { hostname, search }; return finishedGroundFlag(); };
   try {
-    assert.deepEqual([from('rideamsterdam.nl', ''), from('rideamsterdam.nl', '', 'touch'), from('rideamsterdam.nl', '?finishedGround=0')], ['site', null, null]);
+    assert.deepEqual([from('rideamsterdam.nl', ''), from('rideamsterdam.nl', '?finishedGround=0')], ['site', null]);
     assert.deepEqual([from('localhost', ''), from('localhost', '?finishedGround=1'), from('localhost', '?a=1&finishedGround=site')], [null, 'local', 'site']);
   } finally { g.location = before; }
   assert.deepEqual([connectionFits(undefined), connectionFits({ effectiveType: '4g' }), connectionFits({ effectiveType: '3g' }), connectionFits({ effectiveType: '4g', saveData: true })], [true, true, false, false]);

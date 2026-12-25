@@ -1,6 +1,7 @@
 /**
  * Finished ground cells in the worker: a cell listed in the index is fetched and unpacked (finishedCell.ts) instead of
- * built, so nothing of its own data is read. Standard on computers on the live site (David, 2026-12-25);
+ * built, so nothing of its own data is read. Standard on the live site (David, 2026-12-25), on phones too: building
+ * took the page 0.3-0.6 GB there, and an iPhone closes a page at 2 GB;
  * `?finishedGround=0` builds every cell as before. The files hold what this worker would have sent. They are used only
  * when they were built from this site's own ground code and data (`source`) with this page's settings (`sign`); in any
  * other case, and for a file that is missing or does not read, the cell is built.
@@ -10,7 +11,7 @@ import type { BuiltCell, CellDetail } from './groundCell.js';
 import { readFinishedCell, type FinishedDecoder } from './finishedCell.js';
 
 export const FINISHED_EXTRACT = 'finished-ground';
-/** A hosting project of their own: 580 files that change with every ground change, outside git and the site's 20,000. */
+/** A hosting project of their own: about 1,160 files that change with every ground change, outside git and the site's 20,000. */
 export const FINISHED_HOST = 'https://rideamsterdam-ground.pages.dev';
 /** On the site only, beside the extracts: the ground code and data it was deployed with (scripts/own-ground/finishedSource.ts). */
 export const FINISHED_SOURCE_FILE = 'finished-ground.json';
@@ -20,15 +21,14 @@ export interface FinishedIndex { version: 2; source: string; sign: string; cells
 /** Where finished cells come from: the live store, or this checkout's own build (`source` is not compared then). */
 export type FinishedFrom = 'site' | 'local';
 const SITES = new Set(['rideamsterdam.nl', 'www.rideamsterdam.nl', 'rideamsterdam.pages.dev']);
-/** `?finishedGround=0|1|site` (or `window.__canalRecallFinishedGround`); without it only the live site, on a computer. */
-export function finishedGroundFlag(detail: CellDetail): FinishedFrom | null {
+/** `?finishedGround=0|1|site` (or `window.__canalRecallFinishedGround`); without it only the live site. */
+export function finishedGroundFlag(): FinishedFrom | null {
   const g = globalThis as { __canalRecallFinishedGround?: boolean; location?: { search?: string; hostname?: string } };
   const site = SITES.has(g.location?.hostname ?? ''), asked = g.__canalRecallFinishedGround ?? /[?&]finishedGround=(\w+)/.exec(g.location?.search ?? '')?.[1];
   if (asked === false || asked === '0' || asked === 'false' || asked === 'off') return null;
   if (asked === 'site') return 'site';
   if (asked !== undefined) return site ? 'site' : 'local';
-  // Touch devices ask for coarser cells far from the rider, which are not built beforehand yet.
-  return site && detail === 'full' ? 'site' : null;
+  return site ? 'site' : null;
 }
 
 /** The part of the Network Information API read here; browsers without it say nothing. */

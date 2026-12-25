@@ -128,14 +128,15 @@ async function main(): Promise<void> {
   const near = arg('near')?.split('_').map(Number), reach = Number(arg('reach') ?? 1), keys = near ? [] as string[] : process.argv.includes('--all') ? (JSON.parse(readFileSync(join(ROOT, 'own-ground-osm-v1/cells.json'), 'utf8')) as { cells: string[] }).cells : list('cells', '0_0');
   if (near) for (let x = -reach; x <= reach; x++) for (let y = -reach; y <= reach; y++) keys.push(`${near[0] + x}_${near[1] + y}`);
   const [shard, of] = (arg('shard') ?? '1/1').split('/').map(Number);
-  const names = keys.flatMap(k => list('lods', '0,1').flatMap(l => list('details', 'full').map(d => finishedName(k, Number(l) as 0 | 1, d as CellDetail)))).filter((_, i) => Math.floor(i / 2) % of === shard - 1);
+  // What belongs to one cell stays together: its other versions find its data loaded.
+  const each = list('lods', '0,1').length * list('details', 'full').length;
+  const names = keys.flatMap(k => list('lods', '0,1').flatMap(l => list('details', 'full').map(d => finishedName(k, Number(l) as 0 | 1, d as CellDetail)))).filter((_, i) => Math.floor(i / each) % of === shard - 1);
   const sign = groundSign(init), source = groundSource();
   rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
   const initFile = join(out, 'init.json'); writeFileSync(initFile, JSON.stringify(init));
   const jobs = Math.max(1, Math.min(names.length, Number(arg('jobs') ?? 3)));
   await Promise.all(Array.from({ length: jobs }, async (_, j) => {
-    // Pairs stay together: a cell's far version finds its data loaded.
-    const mine = names.filter((_n, i) => Math.floor(i / 2) % jobs === j);
+    const mine = names.filter((_n, i) => Math.floor(i / each) % jobs === j);
     if (!mine.length) return;
     const run = promisify(execFile)(process.execPath, ['--import', 'tsx', '--max-old-space-size=6000', fileURLToPath(import.meta.url), `--names=${mine.join(',')}`, `--init=${initFile}`, `--dir=${out}`, ...(process.argv.includes('--check') ? ['--check'] : [])], { maxBuffer: 1 << 26 });
     run.child.stdout?.pipe(process.stdout); run.child.stderr?.pipe(process.stderr);
