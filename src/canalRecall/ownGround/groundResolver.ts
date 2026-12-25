@@ -24,6 +24,8 @@ import { GROUND_SURFACES, LEVEL_M, validateGround, type OpenStep, type ValidateO
 export const WELD_M = 0.05;
 /** Corners closer together than this are one corner: the survey's pieces miss each other by a few millimetres, metres. */
 const JOIN_M = 0.012;
+/** Land goes from under anything up to this high over it, metres: nobody sees it there (a railway's ballast bed). */
+const LAND_UNDER_M = 1;
 /** Points per metre of the grid: a float holds them exactly up to 16 km from the origin. */
 const Q = 256;
 /** The bridge slab lies under whatever is laid on it, and over the greens and the land. */
@@ -98,14 +100,14 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
   const rim: number[] = []; for (let t = 0; t < nT; t++) for (let e = 0; e < 3; e++) { const o = half.get(id[T[t * 3 + (e + 1) % 3]] * N + id[T[t * 3 + e]]); if (o === undefined || o < 0) rim.push(t * 3 + e); }
   phase('outlines');
 
-  const WATER = names.indexOf('water');
+  const WATER = names.indexOf('water'), levelOf = Float64Array.from(names, n => (n === 'land' ? LAND_UNDER_M : LEVEL_M));
   const triBox = (t: number, o: Float64Array): boolean => { const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2]; o[0] = Math.min(x[a], x[b], x[c]); o[1] = Math.min(y[a], y[b], y[c]); o[2] = Math.max(x[a], x[b], x[c]); o[3] = Math.max(y[a], y[b], y[c]); return true; };
   const boxes = new Float64Array(nT * 4), tmp = new Float64Array(4); for (let t = 0; t < nT; t++) { triBox(t, tmp); boxes.set(tmp, t * 4); }
   const tris = new Grid(X0, Y0, W, H, nT, triBox);
   const rims = new Grid(X0, Y0, W, H, rim.length, (i, o) => { const e = rim[i], t = (e / 3 | 0) * 3, a = T[e], b = T[t + (e + 1) % 3]; o[0] = Math.min(x[a], x[b]); o[1] = Math.min(y[a], y[b]); o[2] = Math.max(x[a], x[b]); o[3] = Math.max(y[a], y[b]); return true; });
   const zAt = (t: number, X: number, Y: number): number => { const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2], d = cross(x[a], y[a], x[b], y[b], x[c], y[c]), u = cross(X, Y, x[b], y[b], x[c], y[c]) / d, v = cross(X, Y, x[c], y[c], x[a], y[a]) / d; return u * z[a] + v * z[b] + (1 - u - v) * z[c]; };
   const holds = (t: number, X: number, Y: number): boolean => { const a = T[t * 3], b = T[t * 3 + 1], c = T[t * 3 + 2]; return cross(x[a], y[a], x[b], y[b], X, Y) >= -1e-9 && cross(x[b], y[b], x[c], y[c], X, Y) >= -1e-9 && cross(x[c], y[c], x[a], y[a], X, Y) >= -1e-9; };
-  const ownerAt = (t: number, X: number, Y: number, Z: number): boolean => tris.some(X, Y, o => prio[o] > prio[t] && (own[t] !== WATER || own[o] === WATER) && X >= boxes[o * 4] && X <= boxes[o * 4 + 2] && Y >= boxes[o * 4 + 1] && Y <= boxes[o * 4 + 3] && holds(o, X, Y) && Math.abs(zAt(o, X, Y) - Z) < LEVEL_M);
+  const ownerAt = (t: number, X: number, Y: number, Z: number): boolean => tris.some(X, Y, o => prio[o] > prio[t] && (own[t] !== WATER || own[o] === WATER) && X >= boxes[o * 4] && X <= boxes[o * 4 + 2] && Y >= boxes[o * 4 + 1] && Y <= boxes[o * 4 + 3] && holds(o, X, Y) && Math.abs(zAt(o, X, Y) - Z) < levelOf[own[t]]);
   phase('grid');
 
   // 2. Each triangle against the outlines of its owners.
@@ -125,7 +127,7 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
       const o = e / 3 | 0, p = T[e], q = T[o * 3 + (e + 1) % 3]; let s = 0, f = 1; const dx = x[q] - x[p], dy = y[q] - y[p];
       for (let k = 0; k < 3 && s < f; k++) { const m = (k + 1) % 3, d0 = cross(cx[k], cy[k], cx[m], cy[m], x[p], y[p]), d1 = cross(cx[k], cy[k], cx[m], cy[m], x[q], y[q]); if (d0 < 0 && d1 < 0) { s = 1; f = 0; } else if (d0 < 0) s = Math.max(s, d0 / (d0 - d1)); else if (d1 < 0) f = Math.min(f, d0 / (d0 - d1)); }
       if (!(f - s > 1e-9)) continue;
-      const mx = x[p] + dx * (s + f) / 2, my = y[p] + dy * (s + f) / 2; if (Math.abs(z[p] + (z[q] - z[p]) * (s + f) / 2 - zAt(t, mx, my)) >= LEVEL_M) continue;
+      const mx = x[p] + dx * (s + f) / 2, my = y[p] + dy * (s + f) / 2; if (Math.abs(z[p] + (z[q] - z[p]) * (s + f) / 2 - zAt(t, mx, my)) >= levelOf[li]) continue;
       // The crossing is reckoned from the edge's lower end, so the triangle on the other side finds the same point.
       const i = add(snap(x[p] + dx * s), snap(y[p] + dy * s)), j = add(snap(x[p] + dx * f), snap(y[p] + dy * f)); if (i !== j) segs.push([i, j]);
     }
@@ -253,17 +255,17 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
 /** A face hangs this far below what it stands on, metres: relief between two asked places does not open its foot. */
 const FACE_FOOT_M = 0.04;
 /** A slit between two surfaces up to this wide is filled by its rim, metres; a wider one is a hole with a cause of its own. */
-const SLIT_M = 0.3;
+const SLIT_M = 0.6;
 /** A strip runs on this far under its neighbour, so that the owner's outline cuts it, metres. */
 const SLIT_LAP_M = 0.03;
 /** Rules 2 and 3: a strip over every slit, and a face of the upper surface's own material under every edge that stands open over its neighbour. */
-export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], o: Pick<ValidateOptions, 'mask'>, what: 'slits' | 'steps' = 'steps'): { layers: Partial<Record<GroundLayer, PackedMesh>>; faces: number } {
+export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], o: Pick<ValidateOptions, 'mask'>, what: 'slits' | 'all' = 'all'): { layers: Partial<Record<GroundLayer, PackedMesh>>; faces: number } {
   const by = new Map<GroundLayer, (OpenStep & { d: number })[]>(); let faces = 0;
   /** How far past the edge the next surface starts, and its height there. */
   const across = slitFinder(layers);
   validateGround(layers, rect, { mask: o.mask, onStep: s => {
     let d = 0, below = s.below;
-    if ((below !== below) !== (what === 'slits')) return;
+    if (below === below && what === 'slits') return;
     if (below !== below) { const q = across((s.ax + s.bx) / 2, (s.ay + s.by) / 2, (s.az + s.bz) / 2, s.ox, s.oy); if (!q) return; d = q.d + SLIT_LAP_M; below = q.z; }
     const l = by.get(s.layer), t = { ...s, d, below }; if (l) l.push(t); else by.set(s.layer, [t]); faces++;
   } });

@@ -33,8 +33,6 @@ export const THIN_M = 0.006;
 export const CROSS_M = 0.003;
 /** Paving steeper than this is no street, ramp or stair (rise over run). */
 export const CLIFF_SLOPE = 0.5;
-/** Within this of a cell's border its neighbour draws part of the ground (the land grid, a road filed next door), so nothing beside an edge is no hole there, metres. */
-export const BORDER_M = 15;
 /** Along an edge a place is asked every this many metres, this far outside and inside it. */
 export const EDGE_STEP_M = 0.5, EDGE_OUT_M = 0.02;
 /** An upright face this near an edge closes it; it may leave this much open at its top or foot, metres. */
@@ -55,7 +53,7 @@ export const JOIN_BESIDE_M = 12;
 export const JOIN_REACH_M = 3, JOIN_STEP_M = 0.25, JOIN_JUMP_M = 0.08;
 /** A kerb's rise (kerbs of 12 to 16 cm). */
 const KERB_RISE_M = 0.16;
-export interface ValidateOptions { mask?: GroundMask | null; /** Nobody sees the ground here: under a building. */ hidden?: (x: number, y: number) => boolean; ends?: readonly DeckEnd[]; /** Every step and open seam without a face, with the stretch of edge it was asked for: what a face needs to close it. */ onStep?: (s: OpenStep) => void }
+export interface ValidateOptions { mask?: GroundMask | null; /** Nobody sees the ground here: under a building. */ hidden?: (x: number, y: number) => boolean; ends?: readonly DeckEnd[]; /** Every step and open seam without a face, with the stretch of edge it was asked for: what a face needs to close it. */ onStep?: (s: OpenStep) => void; /** Every stretch of edge with nothing drawn beside it, by this cell: a neighbour may draw there (an area belongs whole to one cell). */ onHole?: (x: number, y: number, ox: number, oy: number, len: number, layer: GroundLayer) => void }
 /** The upper edge from (ax, ay, az) to (bx, by, bz), looking out along (ox, oy) at ground on height `below` (NaN: at nothing). */
 export interface OpenStep { layer: GroundLayer; ax: number; ay: number; az: number; bx: number; by: number; bz: number; ox: number; oy: number; below: number; /** A corner of the triangle it belongs to, in its layer's mesh. */ corner: number }
 
@@ -124,7 +122,7 @@ function maskEdges(m: GroundMask, rect: readonly [number, number, number, number
 /** Faults of one kind within `SPOT_M` of each other and between the same layers are one spot in the list. */
 const SPOT_M = 2;
 
-export function validateGround(layers: Layers, rect: readonly [number, number, number, number], { mask = null, hidden = () => false, ends = [], onStep }: ValidateOptions = {}): Validation {
+export function validateGround(layers: Layers, rect: readonly [number, number, number, number], { mask = null, hidden = () => false, ends = [], onStep, onHole }: ValidateOptions = {}): Validation {
   /** Not drawn here: the shader's water cut. */
   const cut = (l: GroundLayer, x: number, y: number): boolean => { const ch = CUT_CHANNEL[l]; return !!mask && ch !== undefined && maskChannelAt(mask, x, y, ch) < 0.5; };
   const names = [...GROUND_SURFACES, ...STONES].filter(l => layers[l]?.indices.length), stone = names.map(l => STONES.includes(l)), flat = new TriGrid(), up = new TriGrid(), upN: number[] = [], flatCorner: number[] = [];
@@ -228,7 +226,7 @@ export function validateGround(layers: Layers, rect: readonly [number, number, n
     }
     if (near === near) { report(Math.abs(near - z) >= SEAM_M ? 'seam' : 'weld', len, Math.abs(near - z), x, y, name < names[nl] ? `${name}/${names[nl]}` : `${names[nl]}/${name}`); return; }
     if (over) return; // The low side of a step: asked from above.
-    if (below === -Infinity) { if (inside(x, y, BORDER_M) && facesAt(x, y, ox, oy, z - 3 * STEP_M, z) !== 'closed') { open(NaN); report('hole', len, 0, x, y, name); } return; }
+    if (below === -Infinity) { if (facesAt(x, y, ox, oy, z - 3 * STEP_M, z) !== 'closed') { open(NaN); report('hole', len, 0, x, y, name); onHole?.(x, y, ox, oy, len, name); } return; }
     const face = facesAt(x, y, ox, oy, below, z);
     if (face !== 'closed') open(below);
     if (face !== 'closed') report('step', len, z - below, x, y, `${name}>${names[bl]}${face === 'turned' ? ' (face turned away)' : ''}`);

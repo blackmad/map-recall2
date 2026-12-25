@@ -2,24 +2,25 @@
 // with the coordinates of every fault. It counts; it fixes nothing and holds no ceilings.
 //
 //   node --import tsx scripts/own-ground/check-ground-whole.ts                      the whole city
-//   … --cells=<key>,…  --jobs=<n> (3)  --out=<dir> (artifacts/ground-whole)
+//   … --cells=<key>,…  --jobs=<n> (3)  --out=<dir> (artifacts/ground-whole)  --resume
 //   … --near=<lat>,<lng>[,<metres>];…                                              the faults round these places
 //   … --opts='<GroundStore options as JSON>'                                       another ground, for a before and after
 //
 // Writes <out>/cells.json (per cell the totals and the pairs of layers) and <out>/<cell>.json.gz: rows of
 // [kind, size, height difference, lat, lng, what], largest first. Kinds and units: groundValidator.ts.
 // `border` (m) is measured here: along the line between two cells, each side as its own cell draws it.
+// A hole near another cell is only certain when that cell is counted too: it may draw there (an area belongs whole to one cell).
 // Rule 5, bridges without a deck, is check-undecked-bridges.ts.
 import { fork } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { buildCell, layersAt, type BuiltCell } from '../../src/canalRecall/ownGround/groundCell.ts';
+import { buildCell, CUT_CHANNEL, layersAt, maskChannelAt, type BuiltCell } from '../../src/canalRecall/ownGround/groundCell.ts';
 import type { DeckSurface } from '../../src/canalRecall/ownGround/surface.ts';
 import { rasterOf } from '../../src/canalRecall/ownGround/groundSurvey.ts';
-import { EDGE_OUT_M, EDGE_STEP_M, FAULT_KINDS, LEVEL_M, STEP_M, validateGround, type DeckEnd, type FaultKind } from '../../src/canalRecall/ownGround/groundValidator.ts';
+import { EDGE_OUT_M, EDGE_STEP_M, FAULT_KINDS, GROUND_SURFACES, LEVEL_M, STEP_M, STONES, validateGround, type DeckEnd, type FaultKind } from '../../src/canalRecall/ownGround/groundValidator.ts';
 import { builtRaster } from './built-raster.ts';
 
 const ROOT = 'public/data/extracts/amsterdam';
@@ -52,16 +53,43 @@ function rim(cell: BuiltCell, hidden: (x: number, y: number) => boolean): CellWh
   return { w: side(() => x0, t => y0 + t, 1, 0, y1 - y0), e: side(() => x1, t => y0 + t, -1, 0, y1 - y0), s: side(t => x0 + t, () => y0, 0, 1, x1 - x0), n: side(t => x0 + t, () => y1, 0, -1, x1 - x0) };
 }
 
+/** What a cell draws outside its own square, for the cells whose square that is: per cell, spots of COVER_M. */
+const COVER_M = 0.25;
+type Hole = [x: number, y: number, ox: number, oy: number, len: number, layer: string];
+export function coverOutside(cell: BuiltCell, cellAt: (x: number, y: number) => string, key: string): Record<string, number[]> {
+  const out = new Map<string, Set<number>>(), [x0, y0, x1, y1] = cell.rect;
+  for (const name of [...GROUND_SURFACES, ...STONES]) {
+    const m = cell.layers[name]; if (!m) continue; const p = m.positions, ix = m.indices, ch = CUT_CHANNEL[name];
+    for (let t = 0; t < ix.length; t += 3) {
+      const [ax, ay, bx, by, cx, cy] = [0, 1, 2].flatMap(e => [p[ix[t + e] * 3], p[ix[t + e] * 3 + 1]]), l = Math.min(ax, bx, cx), r = Math.max(ax, bx, cx), b = Math.min(ay, by, cy), u = Math.max(ay, by, cy);
+      if (l >= x0 && r <= x1 && b >= y0 && u <= y1) continue;
+      const det = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy); if (Math.abs(det) < 1e-6) continue;
+      for (let i = Math.floor(l / COVER_M); i * COVER_M <= r; i++) for (let j = Math.floor(b / COVER_M); j * COVER_M <= u; j++) {
+        const x = (i + 0.5) * COVER_M, y = (j + 0.5) * COVER_M; if (x > x0 && x < x1 && y > y0 && y < y1) continue;
+        const f = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / det, g = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / det;
+        if (f < 0 || g < 0 || f + g > 1 || cell.mask && ch !== undefined && maskChannelAt(cell.mask, x, y, ch) < 0.5) continue;
+        const k = cellAt(x, y); if (k === key) continue; let s = out.get(k); if (!s) out.set(k, s = new Set()); s.add(spot(i, j));
+      }
+    }
+  }
+  return Object.fromEntries([...out].map(([k, s]) => [k, [...s]]));
+}
+const spot = (i: number, j: number): number => (i + 2 ** 20) * 2 ** 21 + j + 2 ** 20;
+/** Does a neighbour draw beside this edge? */
+export const covered = (h: Hole, cover: ReadonlySet<number>): boolean => { const i = Math.floor((h[0] + h[2] * COVER_M / 2) / COVER_M), j = Math.floor((h[1] + h[3] * COVER_M / 2) / COVER_M); for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) if (cover.has(spot(i + a, j + b))) return true; return false; };
+
 async function measure(key: string, out: string): Promise<CellWhole> {
   // A store of its own for every cell, as the ground survey does: a cell has to measure the same whoever measured before it.
   const store = new GroundStore(read, { parks: true, roads: true, rails: true, ...(arg('opts') ? JSON.parse(arg('opts')!) as object : {}) }); await store.init();
   const input = await store.cellInput(key, 0), t0 = Date.now(), cell = buildCell(input), t1 = Date.now();
   const r = rasterOf(store.cellRect(key)), built = builtRaster(r);
   const hidden = (x: number, y: number) => built[Math.max(0, Math.min(r.h - 1, Math.floor((y - r.y0) / r.res))) * r.w + Math.max(0, Math.min(r.w - 1, Math.floor((x - r.x0) / r.res)))] === 1;
-  const v = validateGround(cell.layers, cell.rect, { mask: cell.mask, hidden, ends: input.decks.flatMap(deckEnds) });
-  const rows: Row[] = v.faults.map(f => { const [lng, lat] = fromLocal(f.x, f.y); return [f.kind, +f.size.toFixed(2), +f.dz.toFixed(3), +lat.toFixed(6), +lng.toFixed(6), f.what]; });
+  const holes: Hole[] = [], v = validateGround(cell.layers, cell.rect, { mask: cell.mask, hidden, ends: input.decks.flatMap(deckEnds), onHole: (...h) => { holes.push(h); } });
+  writeFileSync(join(out, `${key}.edges.gz`), gzipSync(JSON.stringify({ holes, cover: coverOutside(cell, (x, y) => store.cellAt(x, y), key) }), { level: 1 }));
+  const rows: Row[] = v.faults.filter(f => f.kind !== 'hole').map(f => { const [lng, lat] = fromLocal(f.x, f.y); return [f.kind, +f.size.toFixed(2), +f.dz.toFixed(3), +lat.toFixed(6), +lng.toFixed(6), f.what]; });
   writeFileSync(join(out, `${key}.json.gz`), gzipSync(JSON.stringify(rows)));
-  return { key, buildMs: t1 - t0, ms: Date.now() - t1, total: round(v.total), pairs: Object.fromEntries(Object.entries(v.pairs).map(([k, o]) => [k, round(o)])), rims: rim(cell, hidden) };
+  const cellWhole: CellWhole = { key, buildMs: t1 - t0, ms: Date.now() - t1, total: round(v.total), pairs: Object.fromEntries(Object.entries(v.pairs).map(([k, o]) => [k, round(o)])), rims: rim(cell, hidden) };
+  writeFileSync(join(out, `${key}.part.json`), JSON.stringify(cellWhole)); return cellWhole;
 }
 
 /** Where two cells meet: the higher of what both draw on each side of the line, a step or nothing at all on one side. */
@@ -78,7 +106,9 @@ export function borderFaults(a: Rim, b: Rim): { k: number; dz: number }[] {
 }
 
 async function city(cells: readonly string[], jobs: number, out: string): Promise<CellWhole[]> {
-  const queue = [...cells], done: CellWhole[] = [], t0 = Date.now();
+  // --resume goes on with a count that was cut short: the cells it has measured are not measured again.
+  const part = (k: string) => join(out, `${k}.part.json`), had = process.argv.includes('--resume') ? cells.filter(k => existsSync(part(k))) : [];
+  const queue = cells.filter(k => !had.includes(k)), done = had.map(k => JSON.parse(readFileSync(part(k), 'utf8')) as CellWhole), t0 = Date.now();
   await Promise.all(Array.from({ length: Math.min(jobs, cells.length) }, () => new Promise<void>((ok, no) => {
     const c = fork(fileURLToPath(import.meta.url), [...process.argv.slice(2), `--out=${out}`], { execArgv: ['--max-old-space-size=3500', '--import', 'tsx'] }); let busy = false;
     const next = () => { const k = queue.shift(); busy = k !== undefined; c.send(k ?? ''); };
@@ -87,6 +117,20 @@ async function city(cells: readonly string[], jobs: number, out: string): Promis
     next();
   })));
   const by = new Map(done.map(c => [c.key, c])), store = new GroundStore(read, {}); await store.init();
+  // A hole counts where no neighbour that was built draws either.
+  const cover = new Map<string, Set<number>>(), edges = (key: string) => JSON.parse(gunzipSync(readFileSync(join(out, `${key}.edges.gz`))).toString()) as { holes: Hole[]; cover: Record<string, number[]> };
+  for (const c of done) for (const [k, l] of Object.entries(edges(c.key).cover)) { if (!by.has(k)) continue; let s = cover.get(k); if (!s) cover.set(k, s = new Set()); for (const q of l) s.add(q); }
+  for (const c of done) {
+    const spots = new Map<string, Row>(); c.total.hole = 0; c.pairs.hole = {};
+    for (const h of edges(c.key).holes) {
+      if (cover.has(c.key) && covered(h, cover.get(c.key)!)) continue;
+      c.total.hole += h[4]; c.pairs.hole[h[5]] = (c.pairs.hole[h[5]] ?? 0) + h[4];
+      const k = `${h[5]} ${Math.floor(h[0] / 2)} ${Math.floor(h[1] / 2)}`, s = spots.get(k); if (s) { s[1] = +(s[1] + h[4]).toFixed(2); continue; }
+      const [lng, lat] = fromLocal(h[0], h[1]); spots.set(k, ['hole', +h[4].toFixed(2), 0, +lat.toFixed(6), +lng.toFixed(6), h[5]]);
+    }
+    c.pairs.hole = round(c.pairs.hole); 
+    const file = join(out, `${c.key}.json.gz`); writeFileSync(file, gzipSync(JSON.stringify([...[...spots.values()].sort((a, b) => b[1] - a[1]), ...JSON.parse(gunzipSync(readFileSync(file)).toString()) as Row[]])));
+  }
   for (const c of done) {
     const [i, j] = c.key.split('_').map(Number), [x0, y0, x1, y1] = store.cellRect(c.key), rows: Row[] = [];
     for (const [other, mine, theirs, at] of [[by.get(`${i + 1}_${j}`), 'e', 'w', (t: number) => [x1, y0 + t]], [by.get(`${i}_${j + 1}`), 'n', 's', (t: number) => [x0 + t, y1]]] as const) {
@@ -97,6 +141,7 @@ async function city(cells: readonly string[], jobs: number, out: string): Promis
     c.total.border = rows.length * EDGE_STEP_M;
     const file = join(out, `${c.key}.json.gz`); writeFileSync(file, gzipSync(JSON.stringify([...rows, ...JSON.parse(gunzipSync(readFileSync(file)).toString()) as Row[]])));
   }
+  for (const c of done) { rmSync(join(out, `${c.key}.edges.gz`)); rmSync(part(c.key)); }
   return done.sort((a, b) => (a.key < b.key ? -1 : 1));
 }
 

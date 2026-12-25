@@ -32,7 +32,7 @@ test('a step needs a face, and one that looks at the low side', () => {
 });
 test('a surface that ends over nothing is a hole; under a building nobody sees it', () => {
   assert.equal(size({ land: pad(0, 0, 10, 20, 0) }, {}, WIDE).hole, 60);
-  assert.equal(size({ land: pad(-1, -1, 10, 21, 0) }).hole, undefined, 'by the border the neighbour may draw there');
+  let told = 0; size({ land: pad(-1, -1, 10, 21, 0) }, { onHole: (_x, _y, ox, _oy, len) => { assert.equal(ox, 1); told += len; } }); assert.ok(Math.abs(told - 19.4) <= 1, 'every place is told, for the neighbours to answer');
   assert.deepEqual(size({ land: pad(-1, -1, 10, 21, 0) }, { hidden: () => true }), {});
 });
 test('a step smeared into a slope of paving is a cliff', () => {
