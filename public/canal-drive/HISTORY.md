@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## 2026-12-25: The quick frame check waits until the count holds still
+
+- In a gate it once measured 3,592,810 triangles at the Westerkerk (+6.9 %), and 3,365,412 on the same tree right after. A busy machine alone does not do that: two runs side by side with two
+  more busy cores both gave 3,365,300. The cause was not caught.
+- `perf:quick` now measures only when the same steady frame comes back two seconds later, says so in its log when the count was still changing, and fails as "not measured" after 15 tries.
+- When a view is too heavy it always saves what it drew, so the next odd one can be compared instead of repeated.
+
 ## 2026-12-25: The phone test sends its own results
 
 - David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):
