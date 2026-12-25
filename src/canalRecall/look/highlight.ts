@@ -313,6 +313,8 @@ export interface HighlightFocus {
    * (`HULL_SOURCE`) when `polygons` are not given.
    */
   hull?: boolean;
+  /** One shop's front instead of a building: an outline standing just off this wall, on the side of `from`. */
+  front?: { wall: readonly [number, number, number, number]; heightM: number; from: LngLat };
   /** Bottom of the hull, metres above the ground (a building on stilts). */
   baseM?: number;
 }

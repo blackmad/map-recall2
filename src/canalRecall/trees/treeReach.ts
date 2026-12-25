@@ -11,7 +11,7 @@ export type Band = [number, number, number, number];
 export type TreeReach = { bands: [near: Band, far: Band, speck: Band]; reachM: number; /** Trees that cast a shadow. */ shadowM: number };
 
 /** Middle of each change and half the width of its blend, metres. */
-const DESKTOP = { near: 80, nearHalf: 7, far: 190, farHalf: 12, reach: 900, thin: 160 };
+const DESKTOP = { near: 76, nearHalf: 7, far: 180, farHalf: 12, reach: 900, thin: 160 };
 /** A phone holds the leafy model only close by. The blends are short: standing in one, the crown edge shows a fine grain. */
 const TOUCH = { near: 34, nearHalf: 5, far: 120, farHalf: 10, reach: 650, thin: 120 };
 /** The shadow box never reaches further than this from the eye (shadowFit.ts). */

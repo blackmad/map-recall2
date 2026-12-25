@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-1",
+ "pand": "0363100012111503",
+ "brief": "scripts/landmarks/schellingwouderdijk-1-brief.md",
+ "signature": [
+  "kinked-pairs",
+  "brick-piers",
+  "arched-windows",
+  "bays-1933"
+ ],
+ "walls": [
+  {
+   "tag": "w01-270",
+   "bearing": 270,
+   "lengthM": 8.7,
+   "centre": [
+    4.954113,
+    52.386477
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-17-59_00217",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "kinked-pairs",
+     "kind": "other",
+     "where": "street side: three white pairs with kinked gables that meet in a valley",
+     "approxSizeM": [
+      11.1,
+      6.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00217",
+     "how": "kink()"
+    },
+    {
+     "id": "brick-piers",
+     "kind": "other",
+     "where": "street side: pink brick piers between the fronts of one pair",
+     "approxSizeM": [
+      0.55,
+      6.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00217",
+     "how": "extrudes"
+    },
+    {
+     "id": "arched-windows",
+     "kind": "other",
+     "where": "street side: wide arched windows with sage green frames",
+     "approxSizeM": [
+      1.95,
+      1.65
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00217",
+     "how": "openings and archHead()"
+    },
+    {
+     "id": "bays-1933",
+     "kind": "other",
+     "where": "street side: white bays with balconies on the pair of 1933",
+     "approxSizeM": [
+      2.5,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-17-59_00217",
+     "how": "tier() and balcony()"
+    }
+   ],
+   "note": "the brief lists only the side and back of the first house; the street fronts are noted here"
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 5.1,
+   "centre": [
+    4.9541505,
+    52.386516
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "garden side; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

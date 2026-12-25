@@ -1,0 +1,166 @@
+{
+ "schemaVersion": 1,
+ "id": "beethovenstraat-west-geperforeerd",
+ "pand": "0363100012092162",
+ "brief": "scripts/landmarks/beethovenstraat-west-geperforeerd-brief.md",
+ "signature": [
+  "cream-balconies",
+  "porch-roofs",
+  "stair-windows",
+  "eave",
+  "deck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 55.5,
+   "centre": [
+    4.8758925,
+    52.3430895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00587",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "cream-balconies",
+     "kind": "other",
+     "where": "cream balcony fronts with rows of holes",
+     "approxSizeM": [
+      3.3,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00587",
+     "how": "balcony() and small slabs"
+    },
+    {
+     "id": "porch-roofs",
+     "kind": "other",
+     "where": "concrete roof over each entrance",
+     "approxSizeM": [
+      3.6,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00587",
+     "how": "slabs"
+    },
+    {
+     "id": "stair-windows",
+     "kind": "other",
+     "where": "wide stair windows half a floor up",
+     "approxSizeM": [
+      2,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00587",
+     "how": "openings"
+    },
+    {
+     "id": "eave",
+     "kind": "other",
+     "where": "flat roof standing far out",
+     "approxSizeM": [
+      45,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00587",
+     "how": "slabs"
+    },
+    {
+     "id": "deck",
+     "kind": "other",
+     "where": "low deck of garages along the garden",
+     "approxSizeM": [
+      55,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00587",
+     "how": "separate low block"
+    }
+   ]
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 48.6,
+   "centre": [
+    4.875955,
+    52.342979
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00605",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-177",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      48.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00587",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-267",
+   "bearing": 267,
+   "lengthM": 14.5,
+   "centre": [
+    4.875493,
+    52.343009
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 12.6,
+   "centre": [
+    4.876305,
+    52.3430485
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_10-56-07_00839",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-87",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_10-56-07_00587",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

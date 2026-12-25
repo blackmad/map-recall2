@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-444-458",
+ "pand": "0363100012088813",
+ "brief": "scripts/landmarks/overtoom-builder.ts",
+ "signature": [
+  "brick-arch-gutters",
+  "street-gables",
+  "keyhole-arches",
+  "iron-balconies",
+  "wide-arches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 159,
+   "lengthM": 55.1,
+   "centre": [
+    4.862313,
+    52.3596861
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00200",
+   "capturedAt": "2025-07-31T07:51:40Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "brick-arch-gutters",
+     "kind": "other",
+     "where": "white gutter on a row of small brick arches",
+     "approxSizeM": [
+      5.7,
+      0.5
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00200",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "broad brick gables with three small windows",
+     "approxSizeM": [
+      5.4,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00200",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "keyhole-arches",
+     "kind": "other",
+     "where": "open stairs behind keyhole brick arches",
+     "approxSizeM": [
+      1.4,
+      3.6
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00200",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00200",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "wide-arches",
+     "kind": "other",
+     "where": "triple balcony windows under wide brick arches",
+     "approxSizeM": [
+      1.95,
+      2.4
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00200",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00200",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

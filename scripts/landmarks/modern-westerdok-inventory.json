@@ -1,0 +1,111 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-westerdok",
+ "pand": "0363100012186002",
+ "brief": "scripts/landmarks/modern-westerdok-brief.md",
+ "signature": [
+  "window-grid",
+  "balconies",
+  "pale-strip",
+  "corner-decks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-75",
+   "bearing": 75,
+   "lengthM": 74.1,
+   "centre": [
+    4.89217,
+    52.3874175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_09-10-34_01970",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "window-grid",
+     "kind": "other",
+     "where": "even rows of pale windows in red-brown brick",
+     "approxSizeM": [
+      69,
+      30
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01970",
+     "how": "openings"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "broad glass balconies that jump from floor to floor",
+     "approxSizeM": [
+      4.5,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01970",
+     "how": "slabs"
+    },
+    {
+     "id": "pale-strip",
+     "kind": "other",
+     "where": "long pale window strip half way up",
+     "approxSizeM": [
+      60,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01970",
+     "how": "openings"
+    },
+    {
+     "id": "corner-decks",
+     "kind": "other",
+     "where": "deep decks on the glazed corner",
+     "approxSizeM": [
+      9,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01970",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w02-275",
+   "bearing": 275,
+   "lengthM": 69.7,
+   "centre": [
+    4.891978,
+    52.3874245
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_10-16-05_00002",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-275",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      69.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-17_09-10-34_01970",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

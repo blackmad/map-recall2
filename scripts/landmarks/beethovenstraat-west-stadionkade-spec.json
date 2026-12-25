@@ -1,0 +1,36 @@
+{
+ "id": "beethovenstraat-west-stadionkade",
+ "name": "Beethovenstraat: brick bays and long balconies round a passage",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1955,
+ "surveyedSource": "BAG pand 0363100012150001 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012150001 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#85766a",
+  "stone": "#e9e5da",
+  "bronze": "#3a3f45",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#7a4536",
+  "greyBrick": "#9aa3a5",
+  "concrete": "#b3a68f",
+  "sandstone": "#8a5a38",
+  "pink": "#74383a",
+  "blue": "#8494a6",
+  "green": "#5d8468",
+  "ochre": "#c9a640"
+ },
+ "attribution": {
+  "title": "Beethovenstraat: brick bays and long balconies round a passage",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

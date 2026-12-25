@@ -34,7 +34,7 @@
     "sourceUrl": "https://oba.nl/nl/locaties/oba-oosterdok",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free native surveyed model: pale limestone portal and thin cantilever canopy, recessed cedar square window bays, glass plinth and stairs, open side terraces, stepped restaurant/theatre roofs and separate north stair core. Current OSM footprint parts own scope; model scale1. Upper facade arrangements and roof thickness approximate from architect photographs; no imported mesh or photo pixels."
+    "modifications": "Original geometry without textures, on the OpenStreetMap building parts and the heights of the national survey (AHN); fronts laid out from the 2021 and 2025 municipal street panoramas. No meshes or photo pixels imported."
   },
   "spatialSuppression": false,
   "surveyed": {
@@ -44,5 +44,53 @@
     ],
     "northOffsetDegrees": 0,
     "source": "Current OSM twelve exact building parts, native east/south; BAG envelope shared with college is intentionally not suppressed."
-  }
+  },
+  "materialOverrides": {
+    "stone": "#c9c2ae",
+    "red": "#8e4a2f",
+    "slate": "#33383a",
+    "white": "#8d9796",
+    "concrete": "#c3c6c4",
+    "glass": "#5d7d88",
+    "greyBrick": "#6f7778",
+    "pink": "#b32438",
+    "ochre": "#b08d45"
+  },
+  "partyWallBearings": [
+    356
+  ],
+  "standoffDecks": [
+    {
+      "bearing": 0,
+      "span": [
+        [
+          -15,
+          23
+        ],
+        [
+          23,
+          23
+        ]
+      ],
+      "reach": 16,
+      "lateral": true,
+      "evidence": "The stone canopy on two piers reaches 9 to 15 m in front of the glass (recording_2025-06-17_09-10-34_00653)."
+    },
+    {
+      "bearing": 270,
+      "span": [
+        [
+          15.5,
+          6
+        ],
+        [
+          14.2,
+          -35
+        ]
+      ],
+      "reach": 7,
+      "lateral": true,
+      "evidence": "The stone upper storeys overhang the lane beside the Conservatorium (recording_2025-06-17_09-10-34_00601)."
+    }
+  ]
 }

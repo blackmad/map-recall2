@@ -1,0 +1,258 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1991-west",
+ "pand": "0363100012094781",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1991-west-brief.md",
+ "signature": [
+  "stacked-balconies",
+  "small-top-windows",
+  "twin-stairs",
+  "stair-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-102",
+   "bearing": 102,
+   "lengthM": 28.8,
+   "centre": [
+    4.880226,
+    52.3902055
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00226",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stacked-balconies",
+     "kind": "other",
+     "where": "two stacks of balconies with bar rails",
+     "approxSizeM": [
+      5.3,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00226",
+     "how": "balcony()"
+    },
+    {
+     "id": "small-top-windows",
+     "kind": "other",
+     "where": "row of small windows on the top floor",
+     "approxSizeM": [
+      1.4,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00226",
+     "how": "openings"
+    },
+    {
+     "id": "twin-stairs",
+     "kind": "other",
+     "where": "narrow stair strips either side of the purple door",
+     "approxSizeM": [
+      0.65,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00226",
+     "how": "tall openings"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass over the stairs",
+     "approxSizeM": [
+      2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00226",
+     "how": "one tall opening with bars"
+    }
+   ]
+  },
+  {
+   "tag": "w02-283",
+   "bearing": 283,
+   "lengthM": 24.1,
+   "centre": [
+    4.8801035,
+    52.390242
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-12",
+   "bearing": 12,
+   "lengthM": 16.1,
+   "centre": [
+    4.880226,
+    52.390551
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-102",
+   "bearing": 102,
+   "lengthM": 15.4,
+   "centre": [
+    4.8803715,
+    52.3904235
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00222",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-102",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00226",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-192",
+   "bearing": 192,
+   "lengthM": 9.9,
+   "centre": [
+    4.8801465,
+    52.390461
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w06-283",
+   "bearing": 283,
+   "lengthM": 7.9,
+   "centre": [
+    4.880205,
+    52.3904175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w07-298",
+   "bearing": 298,
+   "lengthM": 4.6,
+   "centre": [
+    4.8801305,
+    52.3903705
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w08-12",
+   "bearing": 12,
+   "lengthM": 4.6,
+   "centre": [
+    4.880362,
+    52.390495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w09-282",
+   "bearing": 282,
+   "lengthM": 4.6,
+   "centre": [
+    4.880005,
+    52.390123
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w10-103",
+   "bearing": 103,
+   "lengthM": 4.2,
+   "centre": [
+    4.8803355,
+    52.3905175
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_09_32_34_00129",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w10-103",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00226",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w11-128",
+   "bearing": 128,
+   "lengthM": 4.1,
+   "centre": [
+    4.880311,
+    52.3903445
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -41,6 +41,10 @@ export const DeliveryWithNeedle: Story = { args: { goal: { ...order, line: 'Foll
 export const DeliveryAtTheDoor: Story = { args: { goal: atDoor } };
 export const PhoneDeliveryAtTheDoor: Story = { args: { compact: true, stacked: true, goal: atDoor }, parameters: phone };
 export const FreeRide: Story = { args: { goal: null } };
+/** A narrow window that is not a phone: the sign has under 200 px beside the card. */
+export const NarrowLongName: Story = {
+  args: { here: { name: 'Utrechtsestraat', sub: 'De Weteringschans' } }, parameters: { viewport: { options: { narrow: { name: 'Narrow', styles: { width: '540px', height: '700px' } } } } }, globals: { viewport: { value: 'narrow' } },
+};
 export const Phone: Story = { args: { compact: true, stacked: true }, parameters: phone };
 export const PhoneDeliveryLongNames: Story = {
   args: { compact: true, stacked: true, here: { name: 'Eerste Weteringdwarsstraat', sub: 'De Weteringschans' }, notes: [{ id: 'rule', text: 'No cycling here: walk the bike' }], goal: order },

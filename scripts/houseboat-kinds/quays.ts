@@ -42,7 +42,7 @@ export function groundProbe(store: GroundStore, boats: readonly { id: string; ri
     for (const b of grid.get(`${Math.floor(x / G)},${Math.floor(y / G)}`) ?? []) if (x >= b.box[0] && x <= b.box[2] && y >= b.box[1] && y <= b.box[3] && inRing(b.ring, x, y)) return { kind: 'boat', id: b.id };
     const wet = store.wetAt(x, y);
     if (wet !== false) {
-      for (const p of store.piersNear([x, y, x, y], 0, [store.cellAt(x, y)])) if (inRing(p.ring, x, y)) return { kind: 'pier', top: p.floating ? PIER_FREEBOARD_M.floating : PIER_FREEBOARD_M.fixed };
+      for (const p of store.piersNear([x, y, x, y], 0, [store.cellAt(x, y)])) if (inRing(p.ring, x, y)) return { kind: 'pier', top: p.floating ? PIER_FREEBOARD_M.floating : p.jetty ? PIER_FREEBOARD_M.jetty : PIER_FREEBOARD_M.fixed };
       return { kind: 'water' };
     }
     return { kind: 'land', top: top(x, y) };

@@ -1,0 +1,116 @@
+{
+ "schemaVersion": 1,
+ "id": "bolstraat-1986-erkers",
+ "pand": "0363100012088879",
+ "brief": "scripts/landmarks/bolstraat-1986-erkers-brief.md",
+ "signature": [
+  "round-porches",
+  "ribbon",
+  "garages"
+ ],
+ "walls": [
+  {
+   "tag": "w01-5",
+   "bearing": 5,
+   "lengthM": 13.9,
+   "centre": [
+    4.893365,
+    52.350429
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_06-46-33_00057",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-porches",
+     "kind": "other",
+     "where": "half-round glass porch over the entrance",
+     "approxSizeM": [
+      2.7,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00057",
+     "how": "tier() with glass"
+    },
+    {
+     "id": "ribbon",
+     "kind": "other",
+     "where": "row of wide windows on the top floor",
+     "approxSizeM": [
+      13,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00057",
+     "how": "openings"
+    },
+    {
+     "id": "garages",
+     "kind": "other",
+     "where": "grey garage door beside the entrance",
+     "approxSizeM": [
+      2,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-29_06-46-33_00057",
+     "how": "openings"
+    }
+   ]
+  },
+  {
+   "tag": "w02-185",
+   "bearing": 185,
+   "lengthM": 5.6,
+   "centre": [
+    4.89335,
+    52.350317
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-185",
+   "bearing": 185,
+   "lengthM": 4.2,
+   "centre": [
+    4.8932795,
+    52.3503345
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-185",
+   "bearing": 185,
+   "lengthM": 4.1,
+   "centre": [
+    4.893423,
+    52.3503265
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

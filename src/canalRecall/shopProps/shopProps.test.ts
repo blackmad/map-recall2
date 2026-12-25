@@ -1,10 +1,12 @@
 // Shop props kit (lane shop-goods-20261116): stated costs, footprints, determinism and per-bay variety.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bakfiets, barberStation, bike, BIKE_HEXES, bikeHex, bikeRack, bucketTier, bucketTierCost, counter, crate, omafiets, OMAFIETS_SIZE, plant, postcardSpinner, PROP_COST, rail, washBasin } from './props.js';
+import { bakfiets, barberStation, BIKE_HEXES, bikeHex, bikeRack, bucketTier, bucketTierCost, counter, crate, omafiets, OMAFIETS_SIZE, plant, postcardSpinner, PROP_COST, rail, washBasin } from './props.js';
 import { insideProps, outsideProps, SHOP_PROPS } from './layout.js';
 import { hash01 } from './kit.js';
 import { goodsTileRect } from './variety.js';
+
+const TYRE_TRIS = (lod: 'perp' | 'shop') => omafiets('#161616', lod).filter(q => q.hex === '#141414').length;
 
 test('shop props: each builder costs what PROP_COST states', () => {
   assert.equal(omafiets('#161616').length, PROP_COST.omafiets);
@@ -12,8 +14,6 @@ test('shop props: each builder costs what PROP_COST states', () => {
   assert.equal(bikeRack(undefined, true).length, PROP_COST.bikeRackPerp);
   assert.equal(omafiets('#161616', 'window').length, PROP_COST.omafietsWindow);
   assert.equal(bikeRack().length, PROP_COST.bikeRack);
-  assert.equal(bike('#1a1a1a').length, PROP_COST.bike);
-  assert.equal(bike('#1a1a1a', true).length, PROP_COST.bike);
   assert.equal(bakfiets('#8a6a44').length, PROP_COST.bakfiets);
   assert.equal(rail(2).length, PROP_COST.rail);
   assert.equal(crate('apples').length, PROP_COST.crate);
@@ -27,17 +27,9 @@ test('shop props: each builder costs what PROP_COST states', () => {
   for (const w of [0.6, 1.2]) assert.equal(bucketTier(w, 's').length, bucketTierCost(w));
 });
 
-test('shop props: a bike is a real bike: two wheels a wheelbase apart, a frame between, a bar across', () => {
-  const t = bike('#9c2a26'), xs = t.flatMap(q => q.p.map(p => p[0])), ys = t.flatMap(q => q.p.map(p => p[1])), zs = t.flatMap(q => q.p.map(p => p[2]));
-  assert.ok(Math.max(...xs) - Math.min(...xs) > 1.6 && Math.max(...xs) - Math.min(...xs) < 1.8, 'about 1.74 m long');
-  assert.ok(Math.max(...ys) - Math.min(...ys) > 0.5, 'the handlebar stands across');
-  assert.ok(Math.min(...zs) < 0.03 && Math.max(...zs) > 0.95 && Math.max(...zs) < 1.1, 'tyres on the ground, bar about 1 m up');
-  assert.ok(t.some(q => q.hex === '#9c2a26'), 'the frame in its colour');
-});
-
-test('shop props (lane shop-bikes): the baked omafiets is a city bike within its budget, its frame in the stated colour', () => {
-  // The pavement LOD 150-300 tris (the player's 18,188-tri omafiets simplified), the window LOD under half of it.
-  assert.ok(PROP_COST.omafiets >= 150 && PROP_COST.omafiets <= 300, `${PROP_COST.omafiets}`);
+test('shop props (lane shop-bikes): the parked bike is a city bike within its budget, its frame in the stated colour', () => {
+  // Side-on under 380 tris, behind the glass under half of it.
+  assert.ok(PROP_COST.omafiets >= 150 && PROP_COST.omafiets <= 380, `${PROP_COST.omafiets}`);
   assert.ok(PROP_COST.omafietsWindow <= PROP_COST.omafiets / 2, `${PROP_COST.omafietsWindow}`);
   for (const lod of ['shop', 'window'] as const) {
     const t = omafiets('#6b1e2a', lod), xs = t.flatMap(q => q.p.map(p => p[0])), zs = t.flatMap(q => q.p.map(p => p[2]));
@@ -55,19 +47,19 @@ test('shop props (lane shop-bikes): the baked omafiets is a city bike within its
 });
 
 test('shop props (lane shop-bikes-perp): bikes park perpendicular, nose to the wall, both runs used, the door kept clear', () => {
-  // Both flanks drawn: the perpendicular bike shows faces either way across it, none turned to the wall (-x) or down.
+  // Drawn whole: one in seven stands backed in, its front to the street, where the faces once cut from it showed as holes.
   const pb = omafiets('#161616', 'perp');
-  assert.ok(pb.some(q => q.n[1] > 0.9) && pb.some(q => q.n[1] < -0.9) && pb.every(q => q.n[0] >= -0.86 && q.n[2] >= -0.81));
-  assert.ok(PROP_COST.omafietsPerp <= 340, `${PROP_COST.omafietsPerp}`);
+  assert.ok(pb.some(q => q.n[1] > 0.9) && pb.some(q => q.n[1] < -0.9) && pb.some(q => q.n[0] < -0.9) && pb.some(q => q.n[2] < -0.9));
+  assert.ok(PROP_COST.omafietsPerp <= 520, `${PROP_COST.omafietsPerp}`);
   let nose = 0, all = 0;
   for (const seed of ['pand-1', 'pand-2', 'pand-3', 'pand-4', 'gallery-bike', 'x', 'y', 'z']) {
     // Runs either side of a door at 4.0-5.2 (runs end 0.12 m short of it, as retailFront.ts cuts them).
     const runs: Array<[number, number]> = [[0.4, 3.88], [5.32, 7.0]];
     const t = outsideProps(SHOP_PROPS.bike, runs, seed), tyres = t.filter(q => q.hex === '#141414');
-    // Each bike's tyres (2 x 12 x 2 x 2 = 96 tris), grouped along the wall: each group long across the pavement, narrow along it.
+    // Each bike's tyres (TYRE_TRIS), grouped along the wall: each group long across the pavement, narrow along it.
     const xs = tyres.map(q => (q.p[0][0] + q.p[1][0] + q.p[2][0]) / 3).sort((a, b) => a - b), groups: number[][] = [];
     for (const x of xs) { const g = groups[groups.length - 1]; if (g && x - g[g.length - 1] < 0.25) g.push(x); else groups.push([x]); }
-    assert.equal(groups.length, tyres.length / 96, `${seed}: one tyre group per bike`);
+    assert.equal(groups.length, tyres.length / TYRE_TRIS('perp'), `${seed}: one tyre group per bike`);
     // 5.1 m of runs: one bike per 1.3 m, 3; both runs get one.
     assert.equal(groups.length, 3, seed);
     for (const [r0, r1] of runs) assert.ok(groups.some(g => g[0] >= r0 && g[0] <= r1), `${seed}: a bike on ${r0}-${r1}`);
@@ -88,9 +80,9 @@ test('shop props (lane shop-bikes-perp): bikes park perpendicular, nose to the w
 test('shop props (lane shop-bikes-perp): the pavement decides: perpendicular from 2.5 m, side-on from 1 m, none under', () => {
   const runs: Array<[number, number]> = [[0.4, 4.0]], tyres = (d: number) => outsideProps(SHOP_PROPS.bike, runs, 'pand-1', d).filter(q => q.hex === '#141414');
   assert.equal(tyres(3).length, tyres(Infinity).length);
-  assert.ok(tyres(3).length % 96 === 0 && tyres(3).length > 0);
+  assert.ok(tyres(3).length % TYRE_TRIS('perp') === 0 && tyres(3).length > 0);
   const side = tyres(2);
-  assert.ok(side.length > 0 && side.length % 48 === 0 && side.every(q => q.p.every(p => p[1] < 1.0)), 'side-on within 1 m');
+  assert.ok(side.length > 0 && side.length % TYRE_TRIS('shop') === 0 && side.every(q => q.p.every(p => p[1] < 1.0)), 'side-on within 1 m');
   assert.equal(tyres(0.8).length, 0);
 });
 
@@ -98,8 +90,8 @@ test('shop props (lane shop-bikes): on a narrower pavement the side-on row sprea
   for (const seed of ['pand-1', 'pand-2', 'gallery-bike']) {
     const runs: Array<[number, number]> = [[0.4, 4.0], [5.2, 8.6]];
     const t = outsideProps(SHOP_PROPS.bike, runs, seed, 2);
-    // Each pavement bike has 2 x 12 x 2 = 48 tyre triangles.
-    const per = PROP_COST.omafiets, bikes = Math.round(t.filter(q => q.hex === '#141414').length / 48);
+    // Bikes counted by their tyres.
+    const per = PROP_COST.omafiets, bikes = Math.round(t.filter(q => q.hex === '#141414').length / TYRE_TRIS('shop'));
     // 3.6 m run: (3.6 - 2.06) / 1.3 + 1 = 2 bikes; 3.4 m: 2; 4 in all, the cap (note 596f6b58 "too many bikes").
     assert.equal(bikes, 4, seed);
     const frames = new Set(t.map(q => q.hex).filter(h => (BIKE_HEXES as readonly string[]).includes(h)));
@@ -114,7 +106,7 @@ test('shop props (lane shop-bikes): on a narrower pavement the side-on row sprea
   }
   // The cap: a 20 m frontage draws 4 bikes, shared over its runs, still reaching every run's ends.
   const long = outsideProps(SHOP_PROPS.bike, [[0, 9], [10, 20]], 'pand-9', 2);
-  assert.equal(Math.round(long.filter(q => q.hex === '#141414').length / 48), 4);
+  assert.equal(Math.round(long.filter(q => q.hex === '#141414').length / TYRE_TRIS('shop')), 4);
 });
 
 test('shop props: placement is deterministic, stays in its runs and slots, and varies per bay', () => {

@@ -1,0 +1,191 @@
+{
+ "schemaVersion": 1,
+ "id": "weteringschans-villa",
+ "pand": "0363100012173420",
+ "brief": "scripts/landmarks/weteringschans-villa-brief.md",
+ "signature": [
+  "white-front",
+  "stair-front",
+  "cornice",
+  "mansard",
+  "side-bays",
+  "quoins"
+ ],
+ "walls": [
+  {
+   "tag": "w01-218",
+   "bearing": 218,
+   "lengthM": 16,
+   "centre": [
+    4.885096,
+    52.3616
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001968_pano_0000_000160",
+   "capturedAt": "2021-01-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-218",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      16,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-38",
+   "bearing": 38,
+   "lengthM": 16,
+   "centre": [
+    4.885209,
+    52.36169
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_00150",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-front",
+     "kind": "other",
+     "where": "cream street front in three bands",
+     "approxSizeM": [
+      16,
+      15.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "tier() and slabs"
+    },
+    {
+     "id": "stair-front",
+     "kind": "other",
+     "where": "white middle of the canal front with arched windows two by two",
+     "approxSizeM": [
+      5.9,
+      14.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "tier() and archHead()"
+    },
+    {
+     "id": "cornice",
+     "kind": "other",
+     "where": "heavy cornice on brackets",
+     "approxSizeM": [
+      17.3,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "slabs"
+    },
+    {
+     "id": "mansard",
+     "kind": "other",
+     "where": "slate mansard with four stone dormers",
+     "approxSizeM": [
+      16,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "pitched() and lidDormer()"
+    },
+    {
+     "id": "side-bays",
+     "kind": "other",
+     "where": "white bays in the brick side walls",
+     "approxSizeM": [
+      2.8,
+      9.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "tier()"
+    },
+    {
+     "id": "quoins",
+     "kind": "other",
+     "where": "cream corners on the brick",
+     "approxSizeM": [
+      0.7,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-128",
+   "bearing": 128,
+   "lengthM": 7.8,
+   "centre": [
+    4.885224,
+    52.361584
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_00056",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-128",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-308",
+   "bearing": 308,
+   "lengthM": 7.8,
+   "centre": [
+    4.885038,
+    52.3616715
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_02134",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-308",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.8,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_06-43-08_00150",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

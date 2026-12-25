@@ -5,6 +5,7 @@
  */
 import { CHAIN_ROOMS } from './chainRooms.js';
 import { COL } from './common.js';
+import { FILL, filled, restsOf } from './density.js';
 import { dice } from './mesh.js';
 import { PLANS, type Kind, type Look } from './plans.js';
 
@@ -29,13 +30,15 @@ const MODULE_W = 1.2;
 const BACK_M = 0.35;
 
 export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
-  const plan = PLANS[kind], { W, D, H } = room, out: Item[] = [], roll = dice(seed ^ 0x51ed), from = Math.floor(roll() * 3), sz = Math.min(1, (H - 0.06) / plan.wallH);
+  const plan = PLANS[kind], fill = FILL[kind], rests = restsOf(kind), { W, D, H } = room, out: Item[] = [], roll = dice(seed ^ 0x51ed), from = Math.floor(roll() * 3), sz = Math.min(1, (H - 0.06) / plan.wallH);
+  /** The module of place `i` of `n` along a wall: goods, or one of the trade's rests. */
+  const wallAt = (list: readonly string[], i: number, n: number, k: number): string => (filled(i, n, fill, k) ? list[(i + k) % list.length] : rests[(i + k) % rests.length]);
   const put = (id: string, x: number, y: number, yaw = 0, o: Partial<Item> = {}): void => { out.push({ id, x, y, z: 0, yaw, sx: 1, sy: 1, sz: 1, ...o }); };
   // Where the side walls stand at depth y; a slanted plot narrows toward the back.
   const tl = room.tl ?? 0, tr = room.tr ?? 0, left = (y: number): number => -W / 2 + tl * (1 - y / D), right = (y: number): number => W / 2 - tr * (1 - y / D), slim = W - (tl + tr) / 2;
   // The back wall, filled from side to side.
   const n = Math.max(1, Math.round((W - tl - tr) / MODULE_W)), w = (W - tl - tr) / n;
-  for (let i = 0; i < n; i++) put(plan.back[(i + from) % plan.back.length], left(0) + (i + 0.5) * w, 0, 0, { sx: w / MODULE_W, sz });
+  for (let i = 0; i < n; i++) put(wallAt(plan.back, i, n, from), left(0) + (i + 0.5) * w, 0, 0, { sx: w / MODULE_W, sz });
   if (room.aisle) { put(plan.lamp.id, 0, D * 0.6, 0, { z: H }); return out; }
   const win = D < BACK_M + plan.window.d + 0.12 ? { ...plan.window, ids: [] } : plan.window, wd = win.d, glassY = D - 0.12, walled = slim > 2.6 && D > 2.4, benches = walled && slim > 4.2 ? plan.benchTables : undefined;
   // Side walls, from the back shelving to a step short of the window.
@@ -47,20 +50,23 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
     // Along a slant the shelves run longer than the room is deep, and their fronts lean toward the glass.
     const y0 = 0.55, y1 = D - 0.35 - 0.4 * t / D, long = (y1 - y0) / Math.cos(turn), k = Math.max(1, Math.round(long / MODULE_W)), ww = (y1 - y0) / k;
     for (let i = 0; i < k; i++) {
-      put(plan.sides[(i + from + (s > 0 ? 1 : 0)) % plan.sides.length], x(y0 + (i + 0.5) * ww), y0 + (i + 0.5) * ww, yaw, { sx: long / k / MODULE_W, sz });
+      put(plan.benchTables ? plan.sides[(i + from + (s > 0 ? 1 : 0)) % plan.sides.length] : wallAt(plan.sides, i, k, from + (s > 0 ? 1 : 0)), x(y0 + (i + 0.5) * ww), y0 + (i + 0.5) * ww, yaw, { sx: long / k / MODULE_W, sz });
       const y = y0 + (i + 0.5) * ww; if (benches && y > 1 && y < D - wd - 0.75) put(benches, x(y) - s * 0.5, y, yaw, { shadow: [0.36, 0.5] });
     }
   }
   // The middle of the floor: a cafe's bar across the back, tables before it; elsewhere tables in the open.
   let front = plan.benchTables ? 0.75 : 0.5;
-  if (plan.bar && D > 2.2) { const l = left(0.6), b = right(0.6) - l, bars = Math.max(1, Math.floor((b - 0.6) / 2.6)); for (let i = 0; i < bars; i++) put(plan.bar, bars === 1 && b > 4.4 ? l + 1.9 : l + (i + 0.5) * b / bars, 1.0, 0, { sx: Math.min(1, (b - 0.2) / 2.5), shadow: [1.25, 0.4] }); front = 1.75; }
-  const free = D - wd - 0.3 - front, [px, py] = plan.pitch ?? [2.05, 1.45], tables: Array<[number, number]> = [];
+  if (plan.bar && D > 2.2) {
+    // One counter, however wide the shop: a row of them made a long cafe a repeat of itself (note 0e9cbce2).
+    const l = left(0.6), b = right(0.6) - l; put(plan.bar, b > 4.4 ? l + 1.9 + (from / 2) * (b - 3.8) : l + b / 2, 1.0, 0, { sx: Math.min(1, (b - 0.2) / 2.5), shadow: [1.25, 0.4] }); front = 1.75;
+  }
+  const free = D - wd - 0.3 - front, [px, py] = plan.pitch ?? [2.05, 1.45], tables: Array<[number, number]> = []; let place = 0;
   if (free > (plan.pitch ? py - 0.2 : 1.1)) {
     const kinds = plan.floor, rows = Math.max(1, Math.floor(free / py));
     for (let r = 0; r < rows; r++) {
       const y = front + free * (r + 0.5) / rows, yb = Math.max(0, y - 0.5), mid = (left(yb) + right(yb)) / 2, inner = right(yb) - left(yb) - (benches ? 3.1 : walled ? 1.1 : 0.3), c = benches && inner < 0.8 ? 0 : Math.max(1, Math.floor(inner / px));
       for (let i = 0; i < c; i++) {
-        const pick = kinds[(i + r + (plan.pitch ? from : 0)) % kinds.length], [id, pw, d] = pick[1] > inner / c ? kinds[0] : pick; if (plan.sparse && (i + r) % 2) continue;
+        const pick = kinds[(i + r + (plan.pitch ? from : 0)) % kinds.length], [id, pw, d] = pick[1] > inner / c ? kinds[0] : pick; if (plan.sparse ? (i + r) % 2 : c * rows > 1 && !filled(place++, c * rows, fill, from)) continue;
         const x = mid - inner / 2 + (i + 0.5) * inner / c + (plan.pitch ? 0 : r % 2 ? 0.2 : -0.1); tables.push([x, y]);
         put(id, x, y - d / 2, plan.turn ? (roll() - 0.5) * plan.turn : 0, { shadow: [plan.pitch ? pw / 2 : 0.75, d / 2] });
       }
@@ -73,8 +79,8 @@ export function layoutRoom(kind: Kind, room: RoomShape, seed: number): Item[] {
     // A deck at the sill carries it, so nothing hides below the glass; stools stand on the floor.
     const z = win.deck ? Math.max(0, Math.min(0.75, room.sill - 0.02)) : 0;
     if (z > 0.08) put('any-deck', (x0 + x1) / 2, D - wd - 0.18, 0, { sx: bw, sy: wd + 0.16, sz: z });
-    if (win.figures) { const c = Math.max(1, Math.floor(bw / win.each)); for (let i = 0; i < c; i++) put(win.ids[(i + b * 2 + from) % win.ids.length], x0 + (i + 0.5) * bw / c, glassY - 0.5 - (i % 2) * 0.1, 0, { z, sz: Math.min(1, (H - z - 0.1) / 1.84), shadow: [0.26, 0.22] }); continue; }
-    const c = Math.max(1, Math.round(bw / win.each)), sx = Math.min(1.12, bw / c / win.w);
+    if (win.figures) { const c = Math.max(1, Math.floor(bw / win.each * (0.55 + 0.45 * fill))); for (let i = 0; i < c; i++) put(win.ids[(i + b * 2 + from) % win.ids.length], x0 + (i + 0.5) * bw / c, glassY - 0.5 - (i % 2) * 0.1, 0, { z, sz: Math.min(1, (H - z - 0.1) / 1.84), shadow: [0.26, 0.22] }); continue; }
+    const c = Math.max(1, Math.round(bw / win.each * (0.55 + 0.45 * fill))), sx = Math.min(1.12, bw / c / win.w);
     for (let i = 0; i < c; i++) put(win.ids[(i + b + from) % win.ids.length], x0 + (i + 0.5) * bw / c, glassY - wd, 0, { z, sx: win.fit ? Math.max(win.fit[0], Math.min(win.fit[1], sx)) : sx, shadow: [win.w * 0.4875 * sx, wd / 2] });
   }
   // Light over it all: spots on a track, or pendants over the tables.

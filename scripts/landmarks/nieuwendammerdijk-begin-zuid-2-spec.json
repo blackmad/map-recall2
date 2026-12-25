@@ -1,0 +1,33 @@
+{
+ "id": "nieuwendammerdijk-begin-zuid-2",
+ "name": "Nieuwendammerdijk: a tiny black clock gable",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1984,
+ "surveyedSource": "BAG pand 0363100012158318 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012158318, 0363100012160385, 0363100012160176, 0363100012075181 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#76594f",
+  "stone": "#e9e5da",
+  "bronze": "#2b2c2d",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#9a5640",
+  "greyBrick": "#666a70",
+  "sandstone": "#bfc3c4",
+  "green": "#2e3d38",
+  "pink": "#7d4236"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: a tiny black clock gable",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Four BAG panden in four separate volumes, 1 to 5 m apart (footprints file; panoramas of 2025-09-24)."
+}

@@ -1,0 +1,33 @@
+{
+ "id": "modern-kattenburgerplein",
+ "name": "Centre: cafe corner of 1970 in brown and red brick with blue French windows beside an old cornice house",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1970,
+ "surveyedSource": "BAG pand 0363100012181328 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012181328 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6b5549",
+  "stone": "#dad7cc",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "red": "#76473c",
+  "ochre": "#94775a",
+  "blue": "#3f5f93"
+ },
+ "attribution": {
+  "title": "Centre: cafe corner of 1970 in brown and red brick with blue French windows beside an old cornice house",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

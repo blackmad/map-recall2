@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "spa-23-25",
+ "pand": "0363100012153255",
+ "brief": "scripts/landmarks/spaarndammerstraat-builder.ts",
+ "signature": [
+  "white-gateway",
+  "broad-windows",
+  "street-gables",
+  "basement-windows",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 64,
+   "lengthM": 11.5,
+   "centre": [
+    4.8800251,
+    52.3884279
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_05_45_16_00722",
+   "capturedAt": "2025-09-29T07:03:48Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-gateway",
+     "kind": "other",
+     "where": "white arched gateway before the front doors",
+     "approxSizeM": [
+      4.0,
+      4.5
+     ],
+     "seenIn": "2025_09_29_05_45_16_00722",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "broad-windows",
+     "kind": "other",
+     "where": "broad windows in two lights",
+     "approxSizeM": [
+      2.1,
+      2.0
+     ],
+     "seenIn": "2025_09_29_05_45_16_00722",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "tall brick gable in the middle",
+     "approxSizeM": [
+      3.8,
+      3.3
+     ],
+     "seenIn": "2025_09_29_05_45_16_00722",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "low basement windows in the stone foot",
+     "approxSizeM": [
+      1.1,
+      0.7
+     ],
+     "seenIn": "2025_09_29_05_45_16_00722",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "2025_09_29_05_45_16_00722",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

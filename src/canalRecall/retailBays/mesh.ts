@@ -79,7 +79,8 @@ export function bayFronts(bays: readonly RetailBay[], front: BayFrontIn | undefi
   // The pand's own row among its units: same template and word, or (lane bay-tenants) the unit with no word, which
   // template-units.ts writes only for the own row; its sign word may have come since from the extract's `names`
   // (GSM WEST on Kinkerstraat 227) and its template from `trade`, so it no longer matches.
-  const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (!!u.chain && u.template === front.template && u.chain.word === (front.chain as { word?: string } | undefined)?.word) || (bayTenantsOn() && !u.word));
+  // An empty shop has no word either, but it is never the row's business (Bos en Lommerweg 357: a second bakery).
+  const isOwn = (u: Unit) => !!front && ((u.template === front.template && (u.word ?? '') === (front.word ?? '')) || (!!u.chain && u.template === front.template && u.chain.word === (front.chain as { word?: string } | undefined)?.word) || (bayTenantsOn() && !u.word && u.template !== 'vacant'));
   const signBay = front && open.length > 1 ? open.reduce((best, b) => { const m = pointOnBay(b, bayLengthM(b) / 2), d = Math.hypot(m[0] - front.at[0], (m[1] - front.at[1]) * 1.6); return d < best.d ? { b, d } : best; }, { b: open[0], d: Infinity }).b : undefined;
   const tenants = bayTenantsOn() && !!front?.units?.length;
   const plan: Array<{ bay: RetailBay; k: number; pieces: Array<{ key: string; u?: Unit; s0: number; s1: number }> }> = [];

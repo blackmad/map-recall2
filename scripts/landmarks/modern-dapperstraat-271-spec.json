@@ -1,0 +1,33 @@
+{
+ "id": "modern-dapperstraat-271",
+ "name": "Oost: brick corner of 1983 with portrait panels, dark red balconies and white boxes on a slate roof",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1983,
+ "surveyedSource": "BAG pand 0363100012101512 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012101512 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7b5a4d",
+  "stone": "#d9d6ca",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "sandstone": "#cfcabd",
+  "blue": "#5d94a0",
+  "pink": "#a8545a"
+ },
+ "attribution": {
+  "title": "Oost: brick corner of 1983 with portrait panels, dark red balconies and white boxes on a slate roof",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

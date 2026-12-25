@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-84-94",
+ "pand": "0363100012113152",
+ "brief": "scripts/landmarks/clercq-84-builder.ts",
+ "signature": [
+  "wide-arched-doors",
+  "iron-balconies",
+  "stone-window-blocks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 161,
+   "lengthM": 42.5,
+   "centre": [
+    4.8675191,
+    52.37043
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_01077",
+   "capturedAt": "2025-07-03T11:37:03Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "wide-arched-doors",
+     "kind": "other",
+     "where": "wide segment-arched balcony doors on three storeys",
+     "approxSizeM": [
+      2.6,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01077",
+     "plan": "modelled",
+     "how": "clercq-84-builder.ts arched"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies across the wide doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01077",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "stone-window-blocks",
+     "kind": "other",
+     "where": "pale stone blocks at the corners of the brick window heads",
+     "approxSizeM": [
+      1.3,
+      0.4
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01077",
+     "plan": "modelled",
+     "how": "pieces.ts sashWindow and the heads of the builder"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_01077",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  }
+ ]
+}

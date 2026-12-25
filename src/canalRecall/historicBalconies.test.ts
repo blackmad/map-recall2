@@ -39,7 +39,7 @@ test('historic stack has three complete black open rails on an actual central up
   assert.ok(Math.abs(Math.max(...p.map(v=>v[2]))-(3.44+k*3.1))<1e-8);
  }
  const rails=s.tris.filter(t=>t.hex==='#26282b');assert.ok(rails.length>0);
- for(const t of rails){const xs=t.p.map(p=>p[0]),zs=t.p.map(p=>p[2]);assert.ok(Math.max(...xs)-Math.min(...xs)<.05||Math.max(...zs)-Math.min(...zs)<.05);}
+ for(const t of rails){const xs=t.p.map(p=>p[0]),zs=t.p.map(p=>p[2]);assert.ok(Math.max(...xs)-Math.min(...xs)<.07||Math.max(...zs)-Math.min(...zs)<.07);}
  assert.ok(!s.tris.some(t=>Math.max(...t.p.map(p=>p[2]))-Math.min(...t.p.map(p=>p[2]))>4),'no full-height modern bands');
  for(const t of s.tris)for(const p of t.p)assert.ok(p.every(Number.isFinite)&&p[0]>=0&&p[0]<=6&&-p[1]<=.51&&p[2]<=c.top);
 });

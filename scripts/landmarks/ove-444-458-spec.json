@@ -1,0 +1,39 @@
+{
+ "id": "ove-444-458",
+ "name": "Overtoom 444-458",
+ "heightMetres": 17.5,
+ "bagYear": 1907,
+ "galleryView": {
+  "theta": 0.6,
+  "phi": 1.2
+ },
+ "surveyedSource": "BAG panden (CC0) for the outlines; the fronts measured on rectified Gemeente Amsterdam panoramas of 2025-06 to 2025-09 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#857b73",
+  "greyBrick": "#94503c",
+  "sandstone": "#6f5a4e",
+  "red": "#8c4a3c",
+  "slate": "#5a5c5d",
+  "ochre": "#dfdccf",
+  "white": "#e4e1d6",
+  "frame": "#e4e2d8",
+  "green": "#2b3230",
+  "bronze": "#7a5136",
+  "copper": "#55565a",
+  "stone": "#a5a49c",
+  "concrete": "#6d7478",
+  "dark": "#1f2422",
+  "pink": "#938974",
+  "gold": "#c4a57c",
+  "glass": "#3b4448",
+  "blue": "#454c4c"
+ },
+ "attribution": {
+  "title": "Overtoom 444-458 (1907)",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free geometry on the BAG outlines (CC0), measured from Gemeente Amsterdam panoramas (CC BY 4.0). No photo pixels or imported meshes."
+ }
+}

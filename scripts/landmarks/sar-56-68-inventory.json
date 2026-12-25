@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-56-68",
+ "pand": "0363100012181692",
+ "brief": "scripts/landmarks/sarphatistraat-builder.ts",
+ "signature": [
+  "white-cornices",
+  "hood-moulds",
+  "white-balconies",
+  "basement-windows",
+  "white-hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 342,
+   "lengthM": 56.4,
+   "centre": [
+    4.9090201,
+    52.3612381
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03106",
+   "capturedAt": "2025-06-19T05:46:58Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hood-moulds",
+     "kind": "other",
+     "where": "white surrounds, hood moulds and pointed lids round the windows",
+     "approxSizeM": [
+      1.8,
+      3
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-balconies",
+     "kind": "other",
+     "where": "white balconies on brackets",
+     "approxSizeM": [
+      2.5,
+      1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "barred basement windows in a stone base",
+     "approxSizeM": [
+      1.1,
+      0.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers",
+     "approxSizeM": [
+      1.3,
+      1.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03106",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    }
+   ]
+  }
+ ]
+}

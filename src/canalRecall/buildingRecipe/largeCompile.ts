@@ -30,6 +30,9 @@ import {addPhotoOpenings, type PhotoOpeningReport} from '../blockFace/photoOpeni
 import {windowWallProblems} from '../landmarks/wallOpenings.ts';
 import {WINDOW_GRID_WALL_SLOT, fitLarge, panelEaves, type LargeBuildingRecipe, type LargeFitReport, type LargeGroupFit, type LargeRoofFit} from './fitLarge.ts';
 import {applyCrownCantilever, type CrownReport} from './crownCantilever.ts';
+import {largeRetailPicker, localShops, toLocal, type ExtractShops} from './largeRetailBays.ts';
+import {lngLatToRd} from '../facade/rdNew.ts';
+import type {ComposedRetailVoid} from '../blockBuilding/compose.ts';
 
 export interface LargeComponentCounts { facePanels?: number; claddingLines?: number; wallLights?: number; terraces?: number; signBoards?: number; falseFronts?: number; brickStoreys?: number; arcades?: number; glazedHalls?: number; glassColumns?: number; arcadePiers?: number; windowBoxes?: number; galleries?: number; boxBalconies?: number; balconyBands?: number; stackedBlocks?: number; stackedBalconies?: number; mansards?: number; curtainGrids?: number; spandrels?: number; floorBands?: number; meshScreens?: number; plinths?: number; screens?: number; portals?: number; nameBands?: number; stoneStoreys?: number; pilasters?: number; lanterns?: number; dressings?: number; crowns?: number; nameBoards: number; entrances: number; halls: number; canopies: number; garageDoors: number; letters: number; cornices: number; fascias: number; policeStripes: number; lamps: number; roofPlant: number }
 export interface CompiledLargeBuilding {
@@ -48,6 +51,8 @@ export interface CompiledLargeBuilding {
   footprintParts?: true;
   /** block-kit wall panels (index = `recipe.panelGroup` index) */
   panels: Panel[];
+  /** open retail bays cut (`intent.retailBays` with `LargeCompileHooks.retailShops`), local frame */
+  retailVoids?: ComposedRetailVoid[];
 }
 
 /** Block-kit slot → recipe material slot (recipeLook RECIPE_SLOTS) and surface. Roofs are split by slope separately. */
@@ -525,6 +530,8 @@ export interface LargeCompileHooks {
   skipCell?: (p: Panel, floor: number, bay: number, bays: number, group: LargeGroupFit | undefined) => boolean;
   /** leave this panel's string courses and cornice out (a court face no camera sees; the Tropenmuseum's hidden panels) */
   skipBands?: (p: Panel) => boolean;
+  /** the pand's row and units in the shop extract (largeRetailBays.ts); used only with `intent.retailBays` */
+  retailShops?: ExtractShops;
 }
 
 export function compileLargeBuilding(intent: LargeBuildingIntent, inputFacts: BuildingFacts, hooks: LargeCompileHooks = {}): CompiledLargeBuilding {
@@ -558,6 +565,7 @@ export function compileLargeBuilding(intent: LargeBuildingIntent, inputFacts: Bu
       return !!(g.garage?.panel === p.index && floor === 0 && g.garage.bays.includes(bay));
     },
     ...(hooks.skipBands ? {skipBands: hooks.skipBands} : {}),
+    ...(intent.retailBays && hooks.retailShops ? {retailVoid: largeRetailPicker(localShops(hooks.retailShops.row, hooks.retailShops.units, toLocal(lngLatToRd, recipe.anchorRD)), recipe.set.ground)} : {}),
     panelHook: (c, info) => { decorate(c, info, groupOf(c.p.index), counts, !!hooks.skipBands?.(c.p), blockPlans); hooks.panelHook?.(c, info, groupOf(c.p.index)); },
   });
   drawRoofBoxes(res.mesh, recipe.roofPlant, 'plant');
@@ -580,7 +588,7 @@ export function compileLargeBuilding(intent: LargeBuildingIntent, inputFacts: Bu
   const openings = (g: T.Group, cut: boolean) => addPhotoOpenings(g, intent.pandId, recipe.anchorRD, photoWalls!, {trim: recipe.spec.palette.frame, glass: recipe.spec.palette.glass}, {cut});
   let photoOpenings = photoWalls ? openings(group, true) : null, finished = group;
   if (photoOpenings && trianglesOf(group) - trianglesOf(uncut) > room) { finished = uncut; photoOpenings = {...openings(uncut, false), onWall: {'triangle budget': photoOpenings.placed}}; }
-  return {kind: 'large', group: finished, ...(photoOpenings ? {photoOpenings} : {}), recipe, fit: report, anchorRD: recipe.anchorRD, facts, stats: res.stats, components: counts, blockGates, budgetTriangles, panels: res.panels, ...(crown ? {crown} : {}), ...(blockPlans.length ? {blockPlans} : {}), ...(intent.footprintParts ? {footprintParts: true as const} : {})};
+  return {kind: 'large', group: finished, ...(photoOpenings ? {photoOpenings} : {}), recipe, fit: report, anchorRD: recipe.anchorRD, facts, stats: res.stats, components: counts, blockGates, budgetTriangles, panels: res.panels, ...(crown ? {crown} : {}), ...(blockPlans.length ? {blockPlans} : {}), ...(intent.footprintParts ? {footprintParts: true as const} : {}), ...(res.retailVoids ? {retailVoids: res.retailVoids} : {})};
 }
 
 const trianglesOf = (g: T.Object3D) => { let n = 0; g.traverse(o => { if (o instanceof T.Mesh) { const b = o.geometry as T.BufferGeometry; n += (b.index ?? b.getAttribute('position')).count / 3; } }); return n; };

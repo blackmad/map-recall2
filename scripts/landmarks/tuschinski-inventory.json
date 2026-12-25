@@ -54,7 +54,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_03-28-47_01697",
-     "how": "diamond poly and band in palette green (measured tile tag) with letters() in dark"
+     "how": "raised brick frame, pale tile with 14 turquoise strips, letter board on a ledge with solid letters; the ribbed brick field steps round the heads"
     },
     {
      "id": "rear-windows",
@@ -66,7 +66,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_03-28-47_01697",
-     "how": "framed glass"
+     "how": "openings cut in, orange two-light frames, brick sills and heads; three more in the round stair turret"
     },
     {
      "id": "rear-doors",
@@ -78,7 +78,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_03-28-47_01697",
-     "how": "door slabs in palette red (measured door tag)"
+     "how": "four recessed double doors in orange between grey posts"
     },
     {
      "id": "rear-band",
@@ -90,7 +90,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_03-28-47_01697",
-     "how": "dark course"
+     "how": "two raised brick courses, and a moulded band under the roof with fourteen green tiles"
     }
    ]
   },
@@ -117,7 +117,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "solid shafts on the BAG tower plans, the body roof cut open under them"
+     "how": "slab fronts on the BAG line with triple round shafts at both edges, a closed body behind"
     },
     {
      "id": "tower-crowns",
@@ -129,7 +129,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "finCrown(): six fins per face, middle 1.6 m, corners 2.7 m, from 20.4 m"
+     "how": "caps of stepped pointed scales over the shafts, a fluted parapet and green finials between them"
     },
     {
      "id": "domes",
@@ -141,7 +141,7 @@
      ],
      "plan": "modelled",
      "seenIn": "recording_2025-06-19_03-28-47_01618",
-     "how": "drum with 12 flutes, domeProfile() lathe in copper with 8 bronze meridian ribs, gilt ring"
+     "how": "drum with 12 flutes, 12-sided lathed helmet in green copper with ribs, gilt collar"
     },
     {
      "id": "lanterns-spires",
@@ -153,7 +153,7 @@
      ],
      "plan": "simplified",
      "seenIn": "recording_2025-06-19_03-28-47_01602",
-     "how": "four copper ribs, a gilt torus, a gilt spire and ball; the small finial figure is drawn as the ball"
+     "how": "gilt lathed lantern between four green ribs, spire; no finial figure"
     },
     {
      "id": "tower-oriels",
@@ -165,7 +165,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "cantedBay outline prisms with glazed facets, mullion and transom, stepped stone aprons"
+     "how": "square bay with a leaded window, then two pointed oriels with green frames, louvres in the lower one"
     },
     {
      "id": "tower-fin-bays",
@@ -177,7 +177,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "small canted glazed bay with three diagonal copper ribs"
+     "how": "eight green staffs fanning up from the oriel point, flagpole, recessed top window under a dark lintel"
     },
     {
      "id": "wave-shelves",
@@ -189,7 +189,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "five (three) stacked courses, each further out"
+     "how": "seven stacked wavy layers that grow outward, five more under the oriel"
     },
     {
      "id": "pilaster-bundles",
@@ -201,7 +201,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "a broad strip with two narrow ribs per corner"
+     "how": "three round shafts per edge"
     },
     {
      "id": "canopy",
@@ -213,7 +213,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "bronze deck and fascia, gilt edge strip, letters() PATHE"
+     "how": "three-sided slate-blue canopy with gilded PATHÉ"
     },
     {
      "id": "lettering",
@@ -225,7 +225,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "letters() 5x7 capitals stretched to the measured height (approximate font match: the real face is a decorative art-deco display letter)"
+     "how": "solid gilded capitals on an iron rail; the real display face is not matched"
     },
     {
      "id": "tusk-corbels",
@@ -237,7 +237,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "tuskCorbelProfile(): tapered ribbed profile, extruded 0.56 m; four framed lights between"
+     "how": "four consoles of seven overlapping scales each, three leaded windows and globe lamps between"
     },
     {
      "id": "bow-oriel",
@@ -249,7 +249,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "bowBayOutline() prism with apron and cap, glazing on four facets"
+     "how": "five-sided bay with leaded lights in green frames, round posts at the corners"
     },
     {
      "id": "balcony-arch",
@@ -261,7 +261,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "archSlab recess and lunette, archBand ring, rail posts and top rail along the bow"
+     "how": "arched recess with four curved green rails, toothed edge, beaded cords down both sides"
     },
     {
      "id": "mask",
@@ -273,7 +273,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "keystone block with a flattened sphere"
+     "how": "faceted head with headdress, nose, eyes and mouth"
     },
     {
      "id": "scale-frieze",
@@ -285,7 +285,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "corbelled panel with six rows of downward-pointing stone teeth, offset row by row"
+     "how": "projecting panel with four rows of sixteen hanging scales"
     },
     {
      "id": "fan-railing",
@@ -297,7 +297,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "fanRailing(): five fans of five ribs with rims, posts, top and foot rails; gilt cones at the joints"
+     "how": "six openwork fans of seven ribs with ringed tips, gilded drops"
     },
     {
      "id": "lamp-standards",
@@ -309,7 +309,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002537_pano_0000_000577",
-     "how": "pedestal with poster panel, banded bronze column, arm and three globe lamps; the sculpted figures on the columns are not drawn as figures"
+     "how": "paired segmented colonnettes on a carved foot, green iron cone, three bell lamps with white globes; figures not drawn"
     },
     {
      "id": "entrance-lanterns",
@@ -321,7 +321,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "gilt cylinder with cone cap and drop on a bronze bracket"
+     "how": "amber eight-sided lantern in iron rings"
     },
     {
      "id": "entrance-gate",
@@ -333,7 +333,7 @@
      ],
      "plan": "simplified",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "dark recess with bronze bars and rails; three stone steps"
+     "how": "recessed dark hall with gates and gilded studs, four steps"
     },
     {
      "id": "tower-doors",
@@ -345,7 +345,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "dark leaf in a stone surround"
+     "how": "recessed dark door with a green leaf, steps, carved jambs"
     },
     {
      "id": "poster-cases",
@@ -357,7 +357,7 @@
      ],
      "plan": "modelled",
      "seenIn": "TMX7316010203-002858_pano_0000_000014",
-     "how": "dark frame with a red panel on each pedestal"
+     "how": "black frame with an orange and white poster"
     }
    ]
   }

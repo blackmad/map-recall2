@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "sluisstraat-noord",
+ "pand": "0363100012243732",
+ "brief": "scripts/landmarks/sluisstraat-noord-brief.md",
+ "signature": [
+  "chequered-balconies",
+  "steel-gallery",
+  "deep-entrance"
+ ],
+ "walls": [
+  {
+   "tag": "w01-302",
+   "bearing": 302,
+   "lengthM": 43,
+   "centre": [
+    4.964217,
+    52.375596
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-25_09-56-37_00219",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "chequered-balconies",
+     "kind": "other",
+     "where": "balconies standing out at every other door, a floor up and a floor down in turn",
+     "approxSizeM": [
+      4.1,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_09-56-37_00219",
+     "how": "balcony()"
+    },
+    {
+     "id": "steel-gallery",
+     "kind": "other",
+     "where": "open steel frame with galleries over the passage",
+     "approxSizeM": [
+      14.4,
+      12.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_09-56-37_00219",
+     "how": "struts and thin decks"
+    },
+    {
+     "id": "deep-entrance",
+     "kind": "other",
+     "where": "entrance cut two floors high into the front",
+     "approxSizeM": [
+      4.4,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_09-56-37_00219",
+     "how": "deep opening"
+    }
+   ]
+  },
+  {
+   "tag": "w02-122",
+   "bearing": 122,
+   "lengthM": 39.5,
+   "centre": [
+    4.9644655,
+    52.3754835
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w03-42",
+   "bearing": 42,
+   "lengthM": 21.3,
+   "centre": [
+    4.9644995,
+    52.375698
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-25_09-56-37_00230",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-42",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      21.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-25_09-56-37_00219",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

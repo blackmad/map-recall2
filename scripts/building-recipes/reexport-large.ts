@@ -11,6 +11,7 @@
  * hash/sha256/bytes/materials/triangles. Photo-read openings (`facts.photoWindows`) are the one mesh change it takes: the house without them must
  * still hash to the reviewed install, so nothing else moved; the golden and the entry then get the new hash. Rebuild covers afterwards (build-covers + check:covers).
  */
+import {largeRetailHooks} from './large-retail-shops.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
@@ -47,7 +48,7 @@ for (const id of ids) {
   const entry = catalogue.models.find((m: any) => m.id === `ordinary-${intent.pandId}`);
   const file = path.join(MODELS, `recipe-large-${id}.glb`);
   if (!entry || entry.modelUrl !== `./models/ordinary-buildings/recipe-large-${id}.glb`) { console.log(`${id}: not installed`); continue; }
-  const meshHash = meshHashOf(compileLargeBuilding(intent, facts, {budget: 1e9}).group);
+  const meshHash = meshHashOf(compileLargeBuilding(intent, facts, {budget: 1e9, ...largeRetailHooks(intent)}).group);
   const expected = entry.meshHash ?? golden[id];
   const plain = facts.photoWindows ? meshHashOf(compileLargeBuilding(intent, {...facts, photoWindows: undefined}, {budget: 1e9}).group) : meshHash;
   if (meshHash !== expected && plain !== (entry.plainMeshHash ?? expected)) { console.log(`${id}: REFUSED, mesh changed (${expected} -> ${meshHash}); reinstall with install-large.ts`); refused++; continue; }

@@ -1,0 +1,32 @@
+{
+ "id": "modern-ruijterkade-6",
+ "name": "Centre: office of the 1960s in new grey-brown bands with glass rooms that hang out over the quay",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1965,
+ "surveyedSource": "BAG pand 0363100012165120 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012165120 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#b9b3a8",
+  "bronze": "#2b2d31",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#3f454b",
+  "sandstone": "#8d857b",
+  "concrete": "#8f8e8a"
+ },
+ "attribution": {
+  "title": "Centre: office of the 1960s in new grey-brown bands with glass rooms that hang out over the quay",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

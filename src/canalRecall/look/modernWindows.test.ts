@@ -1,14 +1,16 @@
 // Lane C pass 2 (2026-12-11): the corrected post-1945 window set, `?modernWindows=1`.
+import { frameColour } from './clearWindows.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MODERN_CORRECTED, MODERN_DARK_FRAME, MODERN_DARK_KEEP, MODERN_FRAME_READINGS, modernBlockSeed, modernFrameStyle, modernWindowsOn, MODERN_WINDOWS_DEFAULT } from './modernWindows.ts';
+import { POSTWAR_PRESETS } from './postwarWindows.ts';
 import READINGS from './modern-frame-readings.json' with { type: 'json' };
 import { presetGeometry } from './c19Windows.ts';
 import { MUNTIN, canvasWindows } from './windowTable.ts';
 import { bayVariantOpenings } from '../facadeOpenings.ts';
 // Pass 4: the three flags are on by default. `off` is bayLook evaluated with all three set to 0 (the earlier draw).
 const g0 = globalThis as Record<string, unknown>;
-g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0;
+g0.__canalRecallC19Windows = false; g0.__canalRecallModernWindows = false; g0.__canalRecallBrickTone = 0; g0.__canalRecallPostwarWindows = false;
 const offUrl = '../bayLook.ts?off';
 const off = await import(offUrl) as typeof import('../bayLook.ts');
 
@@ -23,6 +25,7 @@ test('flag takes its named default (pass 4) and reads the URL; zero restores the
 test('off: every modern cell is the preset as listed, no frame hex, no sill', () => {
   for (const e of off.BAY_ENTRIES) if (e.archetype === 'modern') {
     const v = off.bayVariant(e);
+    if (POSTWAR_PRESETS[e.style]) continue; // the post-war cells state their frame (postwarWindows.ts)
     assert.equal(v.frameHex, undefined); assert.equal(v.sill, undefined);
   }
 });
@@ -80,7 +83,7 @@ test('corrected presets: the photographed size, lights, frame and sill; trait si
     // The shader's window table reads the same frame colour and inset the painter uses.
     const w = canvasWindows({ archetype: 'modern', kind: 'upper', ...v }).windows[0];
     assert.equal(w.inset, v.frameCm);
-    assert.equal(w.frame, v.frameTone === 'dark' ? MODERN_DARK_FRAME : '#f1ede2');
+    assert.equal(w.frame, v.frameTone === 'dark' ? MODERN_DARK_FRAME : frameColour(v));
   }
 });
 

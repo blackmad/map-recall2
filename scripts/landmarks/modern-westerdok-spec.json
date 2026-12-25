@@ -1,0 +1,32 @@
+{
+ "id": "modern-westerdok",
+ "name": "Westerdok: wedge of flats of 2009 in dark red brick with stacked glass balconies and a glazed white storey",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 2009,
+ "surveyedSource": "BAG pand 0363100012186002 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012186002 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#6b433a",
+  "stone": "#d9d6cc",
+  "bronze": "#5a4a40",
+  "slate": "#66625f",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454a4e",
+  "concrete": "#c9ccca",
+  "blue": "#a9bfc2"
+ },
+ "attribution": {
+  "title": "Westerdok: wedge of flats of 2009 in dark red brick with stacked glass balconies and a glazed white storey",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

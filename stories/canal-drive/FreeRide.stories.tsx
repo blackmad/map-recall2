@@ -139,10 +139,6 @@ function FreeRideFrame({ scenario, touch = false }: FreeRideStoryArgs) {
         if (game._neighborhoodNotice && (!touch || game._neighborhoodNotice.stamped)) game._renderNeighborhoodNotice();
         game.hud.drawStick(ctx, null);
         game.state = 4;
-        game._showFreeRideBar(true);
-        game._placeFreeRideBar();
-        const bar = doc.getElementById('free-ride-bar');
-        if (bar) bar.hidden = false;
       };
       if (collecting) {
         // Markers fade in over a few frames (labels/labelFade.ts): paint until they have settled.

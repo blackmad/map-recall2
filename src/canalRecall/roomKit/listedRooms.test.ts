@@ -39,3 +39,15 @@ test('every listed room exists, furnishes, and reaches the shop by its name', ()
   assert.ok(n > 500, String(n)); assert.equal(listedKind('deli', 'rum-baba'), 'coffeeBar');
   for (const k of ['warung', 'artSupplies', 'yarnShop', 'tanning', 'massage', 'coffeeBar', 'nutShop', 'smartshop'] as const) assert.ok(recipeFor(k, 'x', 1).palette.length >= 8, k);
 });
+
+test('instruments are not records, and a network is not a repairer (David 2026-12-23)', () => {
+  const l = (name: string, osm: Record<string, string> = {}, ...fsq: string[]) => ({ name, osm, fsq });
+  assert.deepEqual(listedRoom('recordShop', l('THE STRING', { shop: 'musical_instrument' }, 'Music Store')), { kind: 'guitars' });
+  assert.deepEqual(listedRoom('recordShop', l('CLAVIS', { shop: 'musical_instrument' })), { kind: 'pianos' });
+  assert.deepEqual(listedRoom('recordShop', l('HET STRIJKKWARTET', { shop: 'musical_instrument' })), { kind: 'instruments' });
+  assert.equal(listedRoom('recordShop', l('RUSH HOUR', { shop: 'music' }, 'Record Store', 'Music Store')), null);
+  assert.equal(listedRoom('recordShop', l('CHARLES KLASSIEK EN FOLKLORE', { shop: 'music' }, 'Record Store')), null);
+  assert.deepEqual(listedRoom('electronics', l('ODIDO', { shop: 'mobile_phone' }, 'Mobile Phone Store')), { kind: 'telecom' });
+  assert.deepEqual(listedRoom('electronics', l('GSM KING', { craft: 'electronics_repair' })), { kind: 'phone' });
+  assert.equal(listedRoom('electronics', l('APPLE STORE', { shop: 'electronics' }, 'Mobile Phone Store')), null);
+});

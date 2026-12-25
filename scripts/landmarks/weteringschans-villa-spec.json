@@ -1,0 +1,31 @@
+{
+ "id": "weteringschans-villa",
+ "name": "Weteringschans: a white double villa with brick sides",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1990,
+ "surveyedSource": "BAG pand 0363100012173420 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012173420 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#8c5447",
+  "stone": "#e3ddcb",
+  "bronze": "#2b2d31",
+  "slate": "#565a62",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#5d6062",
+  "concrete": "#d9d5c9"
+ },
+ "attribution": {
+  "title": "Weteringschans: a white double villa with brick sides",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "1 BAG panden of one closed block"
+}

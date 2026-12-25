@@ -1,0 +1,27 @@
+{
+  "id": "haarlemmerpoort",
+  "throughPassages": [
+    {
+      "axisBearing": 133.0,
+      "corridor": [
+        [
+          3.53,
+          12.44
+        ],
+        [
+          13.21,
+          2.06
+        ],
+        [
+          -3.1,
+          -13.15
+        ],
+        [
+          -12.78,
+          -2.76
+        ]
+      ],
+      "evidence": "The open passage between the two pavilions, eight columns inside it: Gemeente Amsterdam panorama b_20241216_0911_Track51_Sphere_00047 (CC BY 4.0) looks right through it to the Westerpark."
+    }
+  ]
+}
