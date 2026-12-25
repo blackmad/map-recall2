@@ -665,16 +665,17 @@
   }
  },
  "olvg-west": {
-  "sourceHash": "66b51000f2f3d933",
-  "buildVersion": 3,
-  "bytes": 143420,
-  "triangles": 10784,
-  "far": true,
+  "sourceHash": "f76cbe085ba57bae",
+  "buildVersion": 2,
+  "bytes": 115524,
+  "triangles": 8361,
+  "lod1SourceHash": "2c7c4bcb8bc39ebf",
   "lod2": {
-   "sourceHash": "66b51000f2f3d933",
+   "sourceHash": "f76cbe085ba57bae",
    "buildVersion": 6,
-   "bytes": 30744,
-   "triangles": 1499
+   "bytes": 30772,
+   "triangles": 1499,
+   "lod1SourceHash": "2c7c4bcb8bc39ebf"
   }
  },
  "olvg-oost": {
