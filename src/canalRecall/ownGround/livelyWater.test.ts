@@ -31,6 +31,10 @@ test('a phone reads five textures a pixel, the shore among them, and computes no
 
 test('from the air the water keeps the tone the far ring draws', () => {
   assert.equal(LIVELY_WATER.above, CANAL_WATER.above);
+  assert.equal(LIVELY_WATER.far, CANAL_WATER.body);
+  // By height, not by slant: a rider on a bridge who looks straight down sees the murk, not the sky's blue.
+  const from = Number(/smoothstep\((\d+\.\d+), \d+\.\d+, vCanalEye\.z\)/.exec(livelyGlsl(false).light)?.[1]);
+  assert.ok(from > 15, `the tone from the air starts at ${from} m`);
 });
 
 test('the ripple tile repeats without a seam and leans no way', () => {

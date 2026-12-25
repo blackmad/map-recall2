@@ -10,6 +10,7 @@
  * David asked for no mirror and no sun disc on the water (2026-10-13): nothing here draws the sun, and what is copied has
  * lost its windows and edges before the water reads it.
  */
+import { CANAL_WATER } from './canalSurfaces.js';
 import type { SurfaceEdit, Uniform } from './groundMaterial.js';
 
 export function livelyWaterOn(search?: string): boolean {
@@ -24,8 +25,10 @@ export const copiesFrame = (on = livelyWaterOn(), touch = coarsePointer()): bool
 
 type RGB = readonly [number, number, number];
 export interface LivelyWater {
-  /** The murk, sRGB hex, and what it looks like from the air (canalSurfaces.ts `above`). */
-  readonly body: string; readonly above: string;
+  /** The murk up close, sRGB hex. */
+  readonly body: string;
+  /** From the air: at a slant and straight down (the body and `above` of canalSurfaces.ts), or canals read as dark roads. */
+  readonly far: string; readonly above: string;
   /** Linear tones the ripples pick up where no frame is copied: the houses, the sky over the roofs, the sky overhead. */
   readonly bank: RGB; readonly horizon: RGB; readonly zenith: RGB;
   /** The foot of the quay in the water, linear, and how many metres out it reaches (the mask knows up to 4). */
@@ -36,7 +39,7 @@ export interface LivelyWater {
   readonly acrossM: number; readonly smear: number;
 }
 export const LIVELY_WATER: LivelyWater = {
-  body: '#302f1f', above: '#3b5661',
+  body: '#302f1f', far: CANAL_WATER.body, above: CANAL_WATER.above,
   bank: [0.085, 0.082, 0.045], horizon: [0.44, 0.52, 0.5], zenith: [0.22, 0.34, 0.42],
   foot: [0.03, 0.026, 0.016], footM: 3.4,
   ripple: 0.26, drift: 1, acrossM: 26, smear: 0.85,
@@ -96,7 +99,7 @@ const SHEETS = [
 ] as const;
 
 export function livelyGlsl(copied: boolean, w: LivelyWater = LIVELY_WATER): { pars: string; light: string } {
-  const above = linear(w.above), body = linear(w.body);
+  const body = linear(w.body), over = (hex: string): string => v3(linear(hex).map((v, i) => v / body[i]) as unknown as RGB);
   return {
     pars: /* glsl */ `
 uniform float canalTime;
@@ -138,7 +141,8 @@ ${copied ? `  // What stood that way in the last frame. Which way is exact whate
   float out4 = 4.0;
   if (vMaskUV.x > 0.0 && vMaskUV.y > 0.0 && vMaskUV.x < 1.0 && vMaskUV.y < 1.0) out4 = clamp((0.5 - texture2D(waterMask, vMaskUV).r) * 8.0, 0.0, 4.0);
   float open = smoothstep(0.0, ${n(w.footM)}, out4 + dot(sum.xy, vec2(0.6)));
-  outgoingLight *= mix(vec3(1.0), ${v3(above.map((v, i) => v / body[i]) as unknown as RGB)}, smoothstep(0.55, 0.95, eye.z));
+  // By the eye's height over the water, not by the slant alone: looking down from a bridge the water stays murky.
+  outgoingLight *= mix(vec3(1.0), mix(${over(w.far)}, ${over(w.above)}, smoothstep(0.55, 0.95, eye.z)), smoothstep(25.0, 120.0, vCanalEye.z));
   outgoingLight *= (0.72 + 0.56 * silt) * mix(0.45, 1.0, open);
   seen = mix(${v3(w.foot)}, seen, mix(0.35, 1.0, open));
   outgoingLight = mix(outgoingLight, seen, mirror);

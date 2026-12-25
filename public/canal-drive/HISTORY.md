@@ -10,7 +10,8 @@
   so turning does not drag the colours along (4 degrees on an old copy differ from a fresh one by 0.4 of 255). Touch devices never copy.
 - **Cost**, M4 Pro, 3024 x 1800, ms for a full screen of water: before 1.54, now 0.61 (0.48 without the copied frame), plus 1.0 for each copy.
   With water over half the view that is 0.65 on average against 0.77. Not timed on a phone.
-- Off: `?water=0`. From the air the water keeps the tone the far ring draws.
+- Off: `?water=0`. From 25 to 120 m up it takes the old water's tones, by the eye's height and not by the slant: by slant alone the dark body
+  jumped to blue in the middle of an air view, and would have done so under a rider looking down from a bridge.
 
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
