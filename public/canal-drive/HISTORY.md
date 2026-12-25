@@ -3,17 +3,28 @@
 ## End walls of post-war housing read from photos, and flats that lost their top floor (2026-12-25)
 
 - **"is this building really single windows on that wall?" (David, Archimedesplantsoen, pand 0363100012105838):** yes, four, one a floor, but by the right-hand corner; the
-  draw of earlier today had put them in the middle. A draw per block has the right number of windows for the city and the wrong wall nearly everywhere: only @@CH@@ of the
+  draw of earlier today had put them in the middle. A draw per block has the right number of windows for the city and the wrong wall nearly everywhere: only about one in eight of the
   windows stood where the photo has one.
 - **Read instead:** `end-walls-list.ts` lists the walls, `end-wall-photos.ts` cuts each out of a panorama, straight and to scale, `end-wall-model.py` finds windows and doors
   (Faster R-CNN on Open Images, Apache 2.0, on this machine's processor: no paid reading), `end-wall-reads.ts` cleans them and publishes `ends` in `read-fronts.json`.
-  Of 8,825 walls in Amsterdam @@READ@@ are read, @@BLANK@@ of them blank; @@TWIN@@ that no photo shows take the reading of the nearest wall of the same size and year within 150 m,
-  mirrored when it looks the other way (@@TW@@ of the openings agree where both are read); @@REST@@ keep the draw, and so do the towns around the city.
+  Of 8,825 walls in Amsterdam 3,378 are read, 658 of them blank; 2,572 that no photo shows take the reading of the nearest wall of the same size and year within 150 m,
+  mirrored when it looks the other way (46 % of the openings agree where both are read); 2,875 keep the draw, and so do the towns around the city.
 - 108 random walls beside their photos: about 95 right or nearly so. The rest mostly miss a small, round or ribbon window.
 - **What did not work:** four photos on one sheet (half the windows lost), a smaller picture or fewer proposals (5 to 20 % lost), a blank verdict from more than 22 m off or
   behind greenery (left unsettled now). Half precision on the processor doubles the speed for one box in 71.
 - **Flats without their top floor:** the same block drew a steep tiled roof by chance and took 4.2 m of wall for it. Post-war flats of 10.5 m or more on which the laser saw no
   saddle keep their wall up to their height now (`postwarFlat`, roofMesh.ts): 316 in Amsterdam. On photos of 20 of them every wall that could be seen runs to the top.
+## 2026-12-25: The phone test sends its own results
+
+- David: "why not have the phone-test automatically report/upload the stats results". Each ride goes to the Firestore collection `phoneTests` as soon as the page shows it (`src/canalRecall/phoneTest/send.ts`):
+  the figures or the crash, the system, the screen size and the site's version. A ride that crashed is sent when the page opens again, one that found no connection too. The page says so before the start;
+  a test begun when it still said "nothing is sent" stays on the phone. Only the live site sends.
+- The page has no sign-in, so `firestore.rules` lets anyone add one (David's yes on a card): only new documents of that shape, under today's day number and a number below 1,000, so at most 1,000 a day.
+  Nobody can read or change one through it. The rules are deployed by hand: `npx firebase-tools@15 deploy --only firestore:rules --project map-recall2-blackmad`. `npx firebase-tools@15 emulators:exec --only firestore --project demo-canal-feedback --config firebase.feedback.json 'node scripts/phone-test/rules.test.mjs'` checks them.
+- **Every ride gets a browser process of its own** (`Cross-Origin-Opener-Policy` on `/phone-test`, pages-rules.json). David's iPhone closes a page at 2 GB, and in one tab the next
+  ride began with the last one's memory: in WebKit on Linux 2.7-3.0 GB within 10 s, against 2.1-2.4 at the highest with the header. A first ride is as heavy as before.
+- "It crashes: find out why" makes five short rides with parts switched off, the barest first: every load crashed on David's iPhone that evening, and nothing here can show that.
+- `node scripts/phone-test/results.mjs` prints what came in (with the operator's gcloud account).
 
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
