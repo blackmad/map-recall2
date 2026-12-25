@@ -1,6 +1,6 @@
 import type {BuildingTools} from './cultural-builders';
 import {band, face, flushFaces, geom, opening, pipe, planFrame, resetFaces, sub, wall, type Col, type Face, type FR, type P2} from './modern-front-kit';
-import {archBand, ledgeStrip, poly, slab} from './nearbar-kit';
+import {archBand, ledgeStrip, ringSlab, poly, slab} from './nearbar-kit';
 import {faceRetailBay} from './hand-block-kit';
 import {at, box} from './old-row-kit';
 import {storeSign, type Decal} from './store-sign-kit';
@@ -42,11 +42,12 @@ function front(b: BuildingTools, decal: Decal) {
     if (!k) balcony(b, t);
   }
   slab(b, F.f, 6.6, 3.82, 11.3, 0.17, 0.12, WHITE); for (const t of [4.32, 8.4]) slab(b, F.f, t, 4, 0.14, FRIEZE - 4, 0.06, BLACK);
-  // three shop windows under one white transom each, the door at the right
-  for (const [t0, t1] of [[1.1, 4.02], [4.9, 8.06], [8.78, 10.74]] as P2[]) { const w = t1 - t0; faceRetailBay(b, X, t0, t1, [0.04, 3.2], {front: 'sportsShop', paint: '#e9e6dc', signs: {}, door: false}); slab(b, F.f, (t0 + t1) / 2, 2.02, w, 0.13, 0.05, WHITE); frame(b, t0, t1, 0.5, 3.2); }
+  // three shop windows, one pane under one top light, on a stone foot; the door at the right
+  for (const [t0, t1] of [[1.1, 4.02], [4.9, 8.06], [8.78, 10.74]] as P2[]) { const w = t1 - t0; faceRetailBay(b, X, t0, t1, [0.5, 3.2], {front: 'sportsShop', paint: '#e9e6dc', signs: {}, door: false, glass: {paneM: w, headM: 2.04, riserM: 0.06}}); frame(b, t0, t1, 0.5, 3.2); }
   opening(b, X, 11.28, 0.04, 0.98, 3.16, {depth: 0.25, edge: 0.09, frame: WHITE, bars: [2.05], bar: 0.12}); frame(b, 10.79, 11.77, 0.04, 3.2);
   band(b, F, 0, 10.7, 0, 0.5, 0.06, FOOT); pipe(b, F, 12.22, 0, 15.4, ZINC);
-  storeSign(decal, 'carl-denig', '#f4f3ee', F.f, 6.48, 2.72, 2.05, 0.05, 0.02); storeSign(decal, 'since-1912', '#f4f3ee', F.f, 6.48, 2.36, 0.85, 0.05, 0.02); for (const s of [-1, 1]) slab(b, F.f, 6.48 + s * 0.78, 2.4, 0.6, 0.02, 0.02, WHITE, 0.05);
+  // the neon name in the middle top light: a ring over its I
+  storeSign(decal, 'carl-denig-neon', '#fbf7e4', F.f, 6.48, 2.62, 2.0, 0.05, 0.02); ringSlab(b, F.f, 7.22, 2.97, 0.055, 0.078, 0.02, WHITE, 0.05, 14); storeSign(decal, 'since-1912', '#fbf7e4', F.f, 6.48, 2.4, 0.76, 0.05, 0.02); for (const s of [-1, 1]) slab(b, F.f, 6.48 + s * 0.72, 2.445, 0.56, 0.02, 0.02, WHITE, 0.05);
   cornice(b, F, 0, F.len, [1, 0]); box(b, F, 4.3, 8.4, 0.1, 0.2, FRIEZE + 0.1, 15.5, WHITE); storeSign(decal, 'carl-denig', '#2a2b2e', F.f, 6.45, 14.95, 2.6, 0.2, 0.05);
   // brick dormer with a pediment, over the two middle windows
   const D = sub(F, 4.4, 3.95, -0.05), W = D.len, G = face(D, EAVE, 18.3, BLACK); for (const t of [1.12, 2.83]) { sash(b, G, t, 16.22, 17.4, 0.92); archBand(b, D.f, t, 17.4, 1.14, 0.57, 0.1, 0.05, BLACK); }

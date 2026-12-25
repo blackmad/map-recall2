@@ -387574,6 +387574,7 @@
     "gerrit-van-der-veenstraat-57": {
       "id": "gerrit-van-der-veenstraat-57",
       "name": "Gerrit van der Veenstraat 57",
+      "category": "ordinary",
       "modelUrl": "./models/gerrit-van-der-veenstraat-57.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012098993"
@@ -387767,7 +387768,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -40.40312957763672,
@@ -387796,24 +387797,23 @@
         "depthMetres": 49.96369934082031,
         "depthCoverage": 1.0196673334861288
       },
-      "triangles": 25038,
-      "bytes": 327500,
+      "triangles": 27130,
+      "bytes": 349724,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "4d149be3f531667c",
+        "sourceHash": "385321703d873a84",
         "buildVersion": 3,
-        "bytes": 129920,
-        "triangles": 7339,
+        "bytes": 138016,
+        "triangles": 7644,
         "far": true
       },
       "lod2": {
-        "sourceHash": "4d149be3f531667c",
+        "sourceHash": "385321703d873a84",
         "buildVersion": 6,
-        "bytes": 14308,
+        "bytes": 14316,
         "triangles": 499,
         "cap": 500
-      },
-      "category": "ordinary"
+      }
     },
     "wolvenstraat-32": {
       "id": "wolvenstraat-32",
@@ -388109,6 +388109,7 @@
     "weteringschans-113": {
       "id": "weteringschans-113",
       "name": "Weteringschans 113",
+      "category": "ordinary",
       "modelUrl": "./models/weteringschans-113.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012177023"
@@ -388205,7 +388206,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -16.984790802001953,
@@ -388234,23 +388235,22 @@
         "depthMetres": 25.87679100036621,
         "depthCoverage": 1.0350716400146485
       },
-      "triangles": 12789,
-      "bytes": 178540,
+      "triangles": 12985,
+      "bytes": 180004,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0b4c482f36d560e4",
+        "sourceHash": "3682dc1e7c4d7ac1",
         "buildVersion": 2,
-        "bytes": 49696,
-        "triangles": 2180
+        "bytes": 49964,
+        "triangles": 2202
       },
       "lod2": {
-        "sourceHash": "0b4c482f36d560e4",
+        "sourceHash": "3682dc1e7c4d7ac1",
         "buildVersion": 6,
-        "bytes": 16100,
-        "triangles": 600,
+        "bytes": 16040,
+        "triangles": 599,
         "cap": 600
-      },
-      "category": "ordinary"
+      }
     },
     "haarlemmerdijk-1": {
       "id": "haarlemmerdijk-1",
@@ -388436,6 +388436,7 @@
     "bilderdijkstraat-91": {
       "id": "bilderdijkstraat-91",
       "name": "Bilderdijkstraat 87-97",
+      "category": "ordinary",
       "modelUrl": "./models/bilderdijkstraat-91.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012233514"
@@ -388639,17 +388640,17 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -43.87226104736328,
-          -7.1525572131747595e-9,
+          -7.450580707946131e-10,
           -16.5150146484375
         ],
         "max": [
           20.793725967407227,
           19.670000076293945,
-          33.00734329223633
+          32.997047424316406
         ]
       },
       "placement": {
@@ -388657,35 +388658,34 @@
           4.87150428,
           52.36950099
         ],
-        "altitudeMetres": -7.1525572131747595e-9,
+        "altitudeMetres": -7.450580707946131e-10,
         "modelRotationDegrees": 89.606,
         "facadeBearingDegrees": 0,
         "scale": 1
       },
       "extent": {
         "widthMetres": 64.66598701477051,
-        "heightMetres": 19.670000083446503,
-        "depthMetres": 49.52235794067383,
-        "depthCoverage": 0.9904471588134766
+        "heightMetres": 19.670000077039003,
+        "depthMetres": 49.512062072753906,
+        "depthCoverage": 0.9902412414550781
       },
-      "triangles": 31339,
-      "bytes": 383668,
+      "triangles": 34271,
+      "bytes": 414964,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "833a86eaa464c197",
+        "sourceHash": "fd744c507b681bf6",
         "buildVersion": 3,
-        "bytes": 109292,
-        "triangles": 5569,
+        "bytes": 114452,
+        "triangles": 5963,
         "far": true
       },
       "lod2": {
-        "sourceHash": "833a86eaa464c197",
+        "sourceHash": "fd744c507b681bf6",
         "buildVersion": 6,
-        "bytes": 14168,
+        "bytes": 14472,
         "triangles": 500,
         "cap": 500
-      },
-      "category": "ordinary"
+      }
     },
     "funenpark-427": {
       "id": "funenpark-427",
