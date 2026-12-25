@@ -543,5 +543,7 @@
   {"id": "el-hijra-mosque", "at": [4.828278, 52.376135], "bearing": 318.4, "width": 14.8, "bottom": 3.3, "height": 8.3, "what": "plain brick around the fin windows of the north-western sides", "photo": "recording_2025-06-18_12-13-00_00602", "date": "2025-06-18"},
   {"id": "el-hijra-mosque", "at": [4.828225, 52.376014], "bearing": 228, "width": 8.8, "bottom": 4.5, "height": 6.5, "what": "plain brick end wall above the porch", "photo": "TMX7316010203-001635_pano_0002_000012", "date": "2020-02-11"},
   {"id": "el-hijra-mosque", "at": [4.828481, 52.376152], "bearing": 48, "width": 8.8, "bottom": 3.5, "height": 7.5, "what": "plain brick end wall above the back door", "photo": "recording_2025-06-18_12-13-00_00167", "date": "2025-06-18"},
-  {"id": "el-hijra-mosque", "at": [4.828373, 52.376014], "bearing": 178.2, "width": 7.3, "bottom": 3.3, "height": 8.5, "what": "plain brick between the fin windows of the south-eastern sides", "photo": "TMX7316010203-001635_pano_0002_000015", "date": "2020-02-11"}
+  {"id": "el-hijra-mosque", "at": [4.828373, 52.376014], "bearing": 178.2, "width": 7.3, "bottom": 3.3, "height": 8.5, "what": "plain brick between the fin windows of the south-eastern sides", "photo": "TMX7316010203-001635_pano_0002_000015", "date": "2020-02-11"},
+  {"id": "heilige-familiekerk", "at": [4.93905, 52.339902], "bearing": 225.3, "width": 4.8, "bottom": 0, "height": 8.8, "what": "plain brick of the south-western gable beside its windows", "photo": "TMX7316010203-001692_pano_0000_002870", "date": "2020-05-07"},
+  {"id": "heilige-familiekerk", "at": [4.939463, 52.3401], "bearing": 45.3, "width": 5.3, "bottom": 0, "height": 8.5, "what": "plain middle face of the choir", "photo": "recording_2025-06-20_06-03-21_02891", "date": "2025-06-20"}
  ]}

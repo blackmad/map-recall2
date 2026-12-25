@@ -455068,5 +455068,183 @@
     ]
    ]
   }
+ },
+ {
+  "id": "heilige-familiekerk",
+  "name": "Heilige Familiekerk",
+  "modelUrl": "./models/heilige-familiekerk.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012137751"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.93930741,
+    52.34006437
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 49.1,
+   "widthMetres": 31
+  },
+  "surveyed": {
+   "anchor": [
+    4.93930741,
+    52.34006437
+   ],
+   "northOffsetDegrees": -0.41,
+   "source": "BAG pand 0363100012137751 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden"
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17,
+  "galleryView": {
+   "yawDeg": 0,
+   "pitchDeg": 10
+  },
+  "bagYear": 1952,
+  "materialOverrides": {
+   "brick": "#83624f",
+   "greyBrick": "#75543f",
+   "stone": "#a8a093",
+   "concrete": "#7a746b",
+   "slate": "#5f5d59",
+   "pink": "#77756f",
+   "bronze": "#7d3f1f",
+   "copper": "#2c3834",
+   "white": "#e8e6df",
+   "glass": "#59666b",
+   "ochre": "#4a4b49"
+  },
+  "attribution": {
+   "title": "Heilige Familiekerk",
+   "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.9394775,
+      52.3400555
+     ],
+     [
+      4.9394781,
+      52.3400857
+     ],
+     [
+      4.9394432,
+      52.3401077
+     ],
+     [
+      4.9393938,
+      52.3401076
+     ],
+     [
+      4.9393922,
+      52.3401067
+     ],
+     [
+      4.9393803,
+      52.340114
+     ],
+     [
+      4.9393474,
+      52.3401343
+     ],
+     [
+      4.9393341,
+      52.3401425
+     ],
+     [
+      4.939318,
+      52.3401525
+     ],
+     [
+      4.9393311,
+      52.3401603
+     ],
+     [
+      4.9393571,
+      52.3401758
+     ],
+     [
+      4.9394205,
+      52.3402136
+     ],
+     [
+      4.9393335,
+      52.3402684
+     ],
+     [
+      4.9392979,
+      52.3402471
+     ],
+     [
+      4.9392797,
+      52.3402586
+     ],
+     [
+      4.939142,
+      52.340176
+     ],
+     [
+      4.9392445,
+      52.3401115
+     ],
+     [
+      4.9391867,
+      52.3400767
+     ],
+     [
+      4.9392382,
+      52.3400447
+     ],
+     [
+      4.9391106,
+      52.3399678
+     ],
+     [
+      4.9390243,
+      52.3399159
+     ],
+     [
+      4.9391572,
+      52.3398333
+     ],
+     [
+      4.9391939,
+      52.3398554
+     ],
+     [
+      4.9392401,
+      52.3398266
+     ],
+     [
+      4.9392897,
+      52.3398564
+     ],
+     [
+      4.9392687,
+      52.3398694
+     ],
+     [
+      4.9392434,
+      52.3398852
+     ],
+     [
+      4.9394686,
+      52.3400209
+     ],
+     [
+      4.9394448,
+      52.3400358
+     ],
+     [
+      4.9394775,
+      52.3400555
+     ]
+    ]
+   ]
+  }
  }
 ]

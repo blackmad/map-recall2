@@ -1,5 +1,5 @@
 {
-  "toolchain": "10ee1b5a8002cdd9a5bc6a348782f6fa65e6422186e9b2f46e33d40c62e20429",
+  "toolchain": "ca9e9e5927a3939cbc0b630c1f1e1be83f6b5b6d5b34cc2648fffbee827f5c8a",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "fad3698bdfc7ea9044d5a42e897df35bc50e1a0068186f19a6d3d1dde1973ec1",
@@ -524,6 +524,7 @@
     "hash-marihuana-hemp-museum": "7df8ce46b99751a71622703fa371b2fc96579671918bc1074933e0becb8146ee",
     "havengebouw": "6e3cf93e26cecb60284945155a0a9fbbd1f2e85e62c249c1ebd524e07a935c43",
     "he-hua-temple": "88ae41d9e5b43aedca77a7021c597de11ea8c0e372fa508c02ee50c71eb1b3bd",
+    "heilige-familiekerk": "f0e6c83124bbf9c7c3f52ce158c0e8ce4710bfb109b9918fe58fde65b0bbc799",
     "heineken-experience-amsterdam": "65ec674ad9afa2cc84c4eaa9faf7eb8086840b1ce1e359e436b282f97a4eac87",
     "heinekenplein-block": "98ab001416559d21247abea0c6ffca5cd075ba95d03a2d7d829dd583c0715758",
     "hemp-gallery": "772a46da8f6a91a3e43b28dd2626ff8d0660f56511dfc3b900e33b2004216a4d",
