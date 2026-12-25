@@ -36,7 +36,9 @@ export function deckEnds(d: DeckSurface): DeckEnd[] {
   return [0, 1].map(side => {
     const s = p.deck[side]; let i = 0; while (i < n - 2 && p.s[i + 1] < s) i++;
     const f = Math.max(0, Math.min(1, (s - p.s[i]) / (p.s[i + 1] - p.s[i] || 1))), dx = p.x[i + 1] - p.x[i], dy = p.y[i + 1] - p.y[i], l = Math.hypot(dx, dy) || 1, out = side ? 1 : -1;
-    return { id: p.id, x: p.x[i] + dx * f, y: p.y[i] + dy * f, ox: out * dx / l, oy: out * dy / l, half: p.halfWidth[i] + (p.halfWidth[i + 1] - p.halfWidth[i]) * f, z: d.z[i] + (d.z[i + 1] - d.z[i]) * f };
+    // The ridden edges where they are measured: on a way deck halfWidth is its narrow core.
+    const e = p.rideEdges ?? p.edges, at = (a: ArrayLike<number>) => a[i] + (a[i + 1] - a[i]) * f, l0 = Math.max(at(p.halfWidth), e ? at(e.left) : 0), r0 = Math.max(at(p.halfWidth), e ? at(e.right) : 0);
+    return { id: p.id, x: p.x[i] + dx * f, y: p.y[i] + dy * f, ox: out * dx / l, oy: out * dy / l, left: side ? l0 : r0, right: side ? r0 : l0, z: d.z[i] + (d.z[i + 1] - d.z[i]) * f };
   });
 }
 
