@@ -54,6 +54,7 @@ import { BOX_MIN_M2, LIP_MIN_M2, flatRoofSurfaceEnabled, flatRoofSurfaceLayer } 
 import { isRoofSlot } from './roofs/roofFacts.js';
 import { largeTierSystem, plinthHex } from './largeBuildingTier.js';
 import type { Look, ShopKind } from './bayTextures.js';
+import { isGrandHome } from './look/grandHomes.js';
 import { buildChunk, lookVariant, wallTopHeightM, type Chunk, type ChunkOptions, type MeshBuilding } from './threeBuildingMesh.js';
 import { FACADE_STYLES, footprintAreaM2, type FacadeStyle } from './genericFacades.js';
 import { profilesNearBuilding } from './streetFacadeRendering.js';
@@ -684,6 +685,7 @@ export function meshBuildingFor(feature: Feature, look: BuildingLook, coarse = f
   // Facade extras for every faced building.
   // Never on a landmark kit's walls: church hosts drew hoist beams and stray strips (user 2026-10-03).
   if ((building.notHome || p.largeTier === 'school') && !building.shop && !building.shopfront) building.noRooms = true;
+  else if (at && isGrandHome(pandId, at[0], at[1])) building.grandRooms = true;
   building.extras = !building.bare && !p.kitWall && !p.largeTier && !p.underViaduct;
   // Occupied units under a rail viaduct (e.g. Haarlemmer Houttuinen "De Bogen"): flat-topped, no pitched roof or
   // parapet lip poking into the viaduct soffit, and a cohesive muted brick/infill tone.
