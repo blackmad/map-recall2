@@ -17,6 +17,12 @@ the pane nearest its point (`POINT_TENANT_REACH_M`; Heinekenplein is one pand an
 a tall, narrow pane at the model's lowest sill is a door, not a shop window (a separate reviewer caught a lit side door on
 the Haarlemmerplein). 13 models matched no tenant (list in TODO 11c); 6 were refused (open mode needs a builder void, or
 protected). 613 -> 533.
+Group B, first batch (row by row against 2025 street photos, a separate reviewer reading game beside photo): 12 rows tried,
+4 open (prinsengracht-186-192, singel-480-500, keizersgracht-431-453, keizersgracht-486-506). `skipApertures` in an allow
+entry drops an opening the photo shows is not shop glass (Mister B's blue garage doors). Held: epen-roelof-hartstraat (the
+model has small house windows where the photo shows wide shop fronts: builder work), prinsengracht-230-246 and -375-411
+(photo did not show the opened panes), oostenburgergracht-west and singel-387-401 (pose did not show them), kleine-komedie,
+geldersekade-2-16 (no glass), oudezijds-achterburgwal-74-82 (open mode). 533 -> 519.
 ## The site fits its host again: street tiles in packs (2026-12-25)
 
 - **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.

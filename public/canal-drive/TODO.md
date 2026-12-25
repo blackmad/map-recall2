@@ -209,10 +209,10 @@ Free for Antigravity:
   brown timber with a mural of a VW bus.
 11. **Per-trade templates for the remaining unknown shops** (list: `generic-shops/unknown-shops-20261218.csv`
     in the project files, ask David if you cannot reach it). (Items 7–10 and the Dec 18 ride shop notes landed in the 2026-12-20 batch.)
-11c. **Shops hidden by custom models** (`npm run check:hidden-shops`, 533 on 2026-12-25, may only fall; David said yes to
-    cutting them all and approved the plan, 2026-12-25 14:44 UTC). Done: group A, 72 ordinary shop floors (allGlass). Left:
+11c. **Shops hidden by custom models** (`npm run check:hidden-shops`, 519 on 2026-12-25, may only fall; David said yes to
+    cutting them all and approved the plan, 2026-12-25 14:44 UTC). Done: group A, 72 ordinary shop floors (allGlass); group B batch 1, 4 rows (HISTORY). Left:
     60 per-house (10 canal houses with no shop in the intent, 33 large models already read in 11b, 14 with no intent), 26 block
-    faces, 447 in hand-made models: group B row by row with photo pairs (Mister B, prinsengracht-186-192, first), group D own
+    faces, 447 in hand-made models: group B row by row with photo pairs (8 held from batch 1, reasons in HISTORY), group D own
     rooms (Stedelijk pilot branch claude/stedelijk-rooms-179820375831881 waits for David), group C name on the building's card,
     42 records that are not shops to drop (groups in /mnt/project-files/retail-bays/tenants-20261225/handmade-groups.json).
     Group A models that matched no tenant: byzantium, europarking-marnixstraat, haarlemmerdijk-139, haarlemmerplein-2,

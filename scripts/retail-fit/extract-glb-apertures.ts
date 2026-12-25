@@ -174,6 +174,8 @@ async function main() {
     try {
       ops = await extractModelApertures(glbPath, optInModels.has(id));
       scanned++;
+      const skip = allow.models[id]?.skipApertures;
+      if (skip) ops = ops.filter(o => !(o.id in skip));
     } catch {
       continue; // Skip malformed/non-standard GLBs
     }

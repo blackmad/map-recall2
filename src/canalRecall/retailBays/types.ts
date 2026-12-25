@@ -124,6 +124,9 @@ export interface RetailBaysAllowList {
     /** Aperture mode: every eligible ground glass of the model is a candidate opening, not only builder-tagged shop glass
      *  (hidden shops plan, David 2026-12-25: "Sounds good"). A pane shows a room only where it matches a live tenant of its pand. */
     allGlass?: boolean;
+    /** Aperture mode: opening ids (`<pane>:<u>`, as retail-apertures.json writes them) that a street photo shows are not
+     *  shop glass, such as Mister B's blue garage doors; each with the reason. */
+    skipApertures?: Record<string, string>;
   }>;
 }
 

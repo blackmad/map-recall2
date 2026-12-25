@@ -9,7 +9,7 @@ import { gameModels } from '../../src/canalRecall/nodeFrame/models.ts';
 import { hiddenShops } from '../../src/canalRecall/retailBays/hiddenShops.ts';
 
 /** 2026-12-25: 655 at first count; 616 after 39 per-house models were reinstalled with bays; 613 once hand-fitted landmarks (Hirschgebouw, American Hotel, Magna Plaza) count as shown. */
-export const HIDDEN_SHOPS_CEILING = 533;
+export const HIDDEN_SHOPS_CEILING = 519;
 
 const ROOT = process.cwd();
 const read = (p: string) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));

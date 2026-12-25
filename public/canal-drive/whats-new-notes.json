@@ -3,6 +3,16 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Mister B and its neighbours open on the Prinsengracht",
+      "text": "Four hand-built canal rows hid their shops behind dark glass. Mister B, Amigo and the pizza places on the Prinsengracht, the Old Amsterdam Cheese Store and Starbucks on the Singel, and shops on two Keizersgracht rows now show their rooms and names. Each was checked against a street photo: Mister B's blue garage doors stay doors.",
+      "where": [4.882912, 52.373677],
+      "images": [
+        { "src": "whats-new/2026-12-25-mister-b-before.jpg", "guard": { "target": [0.01, 0.36, 0.81, 0.18] }, "alt": "Prinsengracht 186-192 with dark ground-floor windows", "caption": "Prinsengracht 186-192 — Before" },
+        { "src": "whats-new/2026-12-25-mister-b-after.jpg", "alt": "The same row with Mister B and Amigo lit and lettered", "caption": "Prinsengracht 186-192 — After" }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Shops in 72 modern blocks light up",
       "text": "Modern blocks drawn by hand, like the Haarlemmerplein, the Spaarndammerbuurt and Plein '40-'45, kept their shop windows dark and empty. Their own ground-floor glass now shows the shop that is really there, with its room and sign, and only where that shop is: house doors and windows of other homes stay as they were.",
       "where": [4.884359, 52.385204],
