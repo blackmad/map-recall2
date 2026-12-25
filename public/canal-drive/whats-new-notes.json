@@ -2,6 +2,18 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "A restaurant and a lobby behind the Stedelijk's glass",
+      "text": "The Stedelijk's glass ground floor was a dark wall. On the Museumplein side, west of the entrance, you now look into Cafe Restaurant Sandberg, and through the lobby glass you see the museum's white hall with its yellow wall and ticket desks. The museum's outside is unchanged and carries no shop sign.",
+      "where": [4.87952, 52.35759],
+      "images": [
+        { "src": "whats-new/2026-12-25-stedelijk-before.jpg", "alt": "The Stedelijk's dark glass ground floor behind café tables", "caption": "Museumplein side — Before" },
+        { "src": "whats-new/2026-12-25-stedelijk-after.jpg", "alt": "The same glass showing a lit restaurant room", "caption": "Museumplein side — After" },
+        { "src": "whats-new/2026-12-25-stedelijk-lobby-before.jpg", "alt": "The lobby glass as a dark wall", "caption": "Lobby — Before" },
+        { "src": "whats-new/2026-12-25-stedelijk-lobby-after.jpg", "alt": "Clear lobby glass showing a white hall and yellow wall", "caption": "Lobby — After" }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
