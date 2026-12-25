@@ -1,5 +1,22 @@
 # Canal Recall — what is built
 
+## Cycle paths across driveways, pavements drawn once, and a passage floor on the street (2026-12-25)
+
+David, on the picture of Park Centraal's passage (Stadhouderskade, 52.36157, 4.88320): "still some bad terrain here". Three causes, each checked against
+the 2025 street photo, two of them citywide.
+
+- **The red path stopped on both sides of the garage entrance.** The survey gives an entrance its own polygon ("inrit") from the road to the gate, and often
+  the crossing itself as one more. `pathsThrough.ts` finds a path that ends on an entrance and goes on across it, and gives the strip between the two ends to
+  the path. The entrance is split, not covered: the pieces share their edges, and the kerbs across the path go. 236 places, 2.5 km; in 4 more the strip does not fit
+  and nothing is done. `npm run build:paths-through` after `build:road-tips` and before `build:overhangs`; `check:paths-through` is in the gate.
+- **The hotel's pavement was drawn twice, 15 cm apart.** `stopIslands.ts` raises a slender piece of pavement near a tram when most of its edge borders road. Its
+  `ringArea` had the wrong sign, so the probe "outside" an edge fell inside, found nothing, and nothing counts as road. It passed every slender pavement near a
+  tram, and the platforms' kerb faces and white lines were on the wrong side too. With the sign right, a piece with over a quarter of its edge along houses is
+  no island either (`STOP_HOUSE_SHARE`). 1,244 islands become 1,005: 239 pavements, 3.0 ha, are drawn once.
+- **The passage's floor lay 28 cm under the pavement,** because a model stands on the lowest ground near its middle, and the street's paving covers half of the passage.
+  The floor now lies just over the pavement (`FLOOR` in the builder).
+- The dark patches in the pavement are real covers (`road-covers-v1`); the photo shows them.
+
 ## 2026-12-25: The ground count sees the neighbour's bridges
 
 - A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
