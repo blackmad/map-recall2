@@ -1,0 +1,31 @@
+{
+ "id": "tweede-boerhaavestraat-51",
+ "name": "Tweede Boerhaavestraat 47-51, former school",
+ "heightMetres": 21.6,
+ "bagYear": 1899,
+ "galleryView": {
+  "yawDeg": 200,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012236586 (CC0, built 1899) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2022 and 2023 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#7a4a3e",
+  "ochre": "#a89465",
+  "greyBrick": "#5a4440",
+  "white": "#e9e5da",
+  "stone": "#8d8a83",
+  "copper": "#9aa0a3",
+  "green": "#2c3b36",
+  "slate": "#5b5a57",
+  "dark": "#25282a",
+  "glass": "#4a5a66"
+ },
+ "attribution": {
+  "title": "Tweede Boerhaavestraat 47-51, former school, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002907_pano_0002_000058/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012236586 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}

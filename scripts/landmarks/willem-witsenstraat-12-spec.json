@@ -1,0 +1,31 @@
+{
+ "id": "willem-witsenstraat-12",
+ "name": "Willemspark school, Willem Witsenstraat 12",
+ "heightMetres": 14.2,
+ "bagYear": 1983,
+ "galleryView": {
+  "yawDeg": 250,
+  "pitchDeg": 16
+ },
+ "surveyedSource": "BAG pand 0363100012112226 (CC0, built 1983) in native east/south metres; heights from AHN; fronts from rectified Gemeente Amsterdam panoramas of 2019 and 2022 (CC BY 4.0)",
+ "materialOverrides": {
+  "brick": "#a3947d",
+  "stone": "#c9c3b4",
+  "concrete": "#948874",
+  "white": "#ecebe4",
+  "dark": "#25282a",
+  "glass": "#4a5a66",
+  "slate": "#5b5a57",
+  "copper": "#9aa0a3",
+  "red": "#c03426",
+  "green": "#7f9a92"
+ },
+ "attribution": {
+  "title": "Willemspark school, Willem Witsenstraat 12, Amsterdam",
+  "author": "Map Recall",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/TMX7316010203-002457_pano_0000_000964/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Texture-free geometry on the BAG pand 0363100012112226 (CC0), heights from AHN (CC0), fronts read from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels, logos or meshes imported."
+ }
+}
