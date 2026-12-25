@@ -186,10 +186,11 @@ export class RoomKitLayer {
     }).catch(e => { this.packs.set(trade, 'failed'); console.warn(`room kit: ${trade} unavailable`, e); });
   }
   get loading(): boolean { return [...this.packs.values()].includes('loading'); }
-  /** Compile the kit's programs while the ride loads, not in the first frame that shows a shop. */
-  warm(renderer: any, camera: any): void {
+  /** Compile the kit's programs while the ride loads, not in the first frame that shows a shop. `compile` must be the shared
+   *  frame's: a program is keyed by the scene's lights, fog and tone curve, so one built against a bare scene is never used. */
+  warm(compile: (object: any) => void): void {
     const spare = this.instanced(new this.THREE.BufferGeometry(), this.material, 'warm', true), held = [this.shell, this.shadow, this.glass, spare].map(b => { const v = b.mesh.visible; b.mesh.visible = true; return v; });
-    renderer.compile(this.root, camera);
+    compile(this.root);
     [this.shell, this.shadow, this.glass, spare].forEach((b, i) => { b.mesh.visible = held[i]; }); this.root.remove(spare.mesh); spare.mesh.geometry.dispose();
   }
   private made = 0;
