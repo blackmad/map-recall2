@@ -6,7 +6,7 @@ import { layoutRoom, recipeFor } from './layout.js';
 import { MODULES } from './modules.js';
 import { PLANS, type Kind } from './plans.js';
 import { decodePack } from './pack.js';
-import { BAY_MERGE_GAP_M, collectSlots, recordSlot, roomsOfSlots, type RoomSlot } from './slots.js';
+import { BAY_MERGE_GAP_M, HALL_DEPTH_M, KIT_DEPTH_M, collectSlots, recordSlot, roomDepthOf, roomsOfSlots, type RoomSlot } from './slots.js';
 import { kitSlot } from './shopSlot.js';
 import { shopCellFillTris } from '../retailFront.js';
 
@@ -110,4 +110,17 @@ test('a painted cell\'s window shallow at one end still gets its room (The Barbe
     assert.equal(ask({ roomDepthM }), 1);
     assert.equal(ask({}), 0, 'without the depths along the glass it reads as shallow all along');
   } finally { g.__canalRecallRoomKit = before; }
+});
+
+test('a supermarket is one deep hall with its way in open (David 2026-12-25)', () => {
+  assert.equal(roomDepthOf('albertHeijn', 40), HALL_DEPTH_M); assert.equal(roomDepthOf('albertHeijn', 10), 5.5); assert.equal(roomDepthOf('albertHeijn', 3), 3); assert.equal(roomDepthOf('cafe', 40), KIT_DEPTH_M);
+  const ah = (o: Partial<RoomSlot>): RoomSlot => slot({ trade: 'albertHeijn', key: 'ah', depth: HALL_DEPTH_M, ...o }), door = ah({ c0: 0, c1: 1.8, r0: 0, r1: 1.8, z0: 0.02, door: { recess: 0.14, tl: 0, tr: 0 } }), glass = ah({ c0: 1.86, c1: 7, r0: 1.86, r1: 7 });
+  const [room, ...more] = roomsOfSlots([door, glass]);
+  assert.equal(more.length, 0, 'no closet behind the door'); assert.equal(room.W, 7); assert.equal(room.D, HALL_DEPTH_M); assert.equal(room.bays.length, 1); assert.equal(room.doors?.length, 1);
+  const [[d0, d1]] = room.doors!;
+  for (const kind of ['albertHeijn', 'supermarket', 'discounter', 'organicShop'] as const) for (const i of layoutRoom(kind, room, 7)) if (i.id !== 'super-strip' && i.y > 1 && Math.abs(i.yaw) < 0.1) assert.ok(i.x + 0.42 <= d0 + 0.45 || i.x - 0.42 >= d1 - 1e-6, `${kind}: ${i.id} at ${i.x} before the door ${d0}..${d1}`);
+  assert.ok(layoutRoom('albertHeijn', room, 7).some(i => i.id === 'super-end-bonus'));
+  // Windows round the corner: the hall stops before the room behind them.
+  const side = ah({ e: { x0: 10, y0: 9, ux: 0, uy: 1, nx: -1, ny: 0 }, c0: 0, c1: 3, r0: 0, r1: 3, depth: KIT_DEPTH_M }), [hall] = roomsOfSlots([door, glass, side]);
+  assert.ok(hall.D >= KIT_DEPTH_M && hall.D <= 4.5, String(hall.D));
 });

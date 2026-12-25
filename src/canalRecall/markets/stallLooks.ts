@@ -5,7 +5,7 @@
  * A look is a close-up model only. Beyond NEAR_M every look of a trade draws the trade's one plain model, so a look costs
  * a draw only while such a stall is near (marketLayer.ts). The placer gives neighbours of one trade different looks.
  */
-import { FABRIC_BRIGHT, MARKET_TONES, SLOT, STALL, Soup, shadeOf, skirt, type MarketMesh } from './stallKit.js';
+import { FABRIC_BRIGHT, MARKET_TONES, SLOT, STALL, SKIRT_FOOT, SKIRT_X, Soup, stripedDrape, shadeOf, skirt, type MarketMesh } from './stallKit.js';
 import { card, crate, dome, drum, dress, dressNear, gem, jit, piles, rail } from './stallGoodsNear.js';
 import { cloth } from './tradeGoods.js';
 
@@ -200,7 +200,7 @@ export function generalToys(): MarketMesh {
 /** Chips and fried snacks: two fryers, paper cones in a rack, sauce pumps, a menu over the back. */
 export function snacksFries(): MarketMesh {
   const b = new Soup();
-  for (let i = 0; i < 12; i++) b.quad([-L + 0.42 + i * 0.32, 0.056, 0.04], [-L + 0.1 + i * 0.32, 0.056, 0.04], [-L + 0.1 + i * 0.32, 0.056, TOP], [-L + 0.42 + i * 0.32, 0.056, TOP], i % 2 ? '#f4f1ea' : '#f07a2c');
+  stripedDrape(b, ['#f07a2c', '#f4f1ea'], 12, TOP);
   b.box(-L + 0.2, -1.6, TOP - 0.03, L - 0.2, -0.95, TOP + 0.12, '#c9ccc8');
   for (let i = 0; i < 3; i++) { const xa = -L + 0.4 + i * 0.75; b.box(xa, -1.5, TOP + 0.12, xa + 0.6, -1.05, TOP + 0.13, '#a8742a'); for (let k = 0; k < 46; k++) { const x = xa + 0.06 + jit(k * 3 + i) * 0.45, y = -1.45 + jit(k * 7 + i) * 0.33, z = TOP + 0.13 + jit(k * 5) * 0.09; if (k % 2) b.box(x, y, z, x + 0.09, y + 0.014, z + 0.014, k % 3 ? '#f2cc62' : '#e6b23e'); else b.box(x, y, z, x + 0.014, y + 0.09, z + 0.014, '#f0c452'); } b.box(xa + 0.27, -1.05, TOP + 0.24, xa + 0.33, -0.8, TOP + 0.27, '#2b2d2f', true, true); }
   b.box(-L + 0.2, -0.75, TOP, L - 0.2, 0.0, TOP + 0.04, '#d8dcdc');
@@ -262,8 +262,10 @@ export function railsSurplus(): MarketMesh {
  * (2021-04-23: a mint coffee trailer, red grill wagons, a white one with a red check, a black one with nuts).
  */
 export function trailerModel(): MarketMesh {
-  const b = new Soup(), y0 = -S.depth + 0.02, y1 = 0.075, l = L, z0 = 0.36, sill = TOP - 0.03, open = 2.18, inside = '#efece2', n = 5;
+  const b = new Soup(), y0 = -S.depth + 0.02, y1 = 0.075, l = SKIRT_X + 0.008, z0 = SKIRT_FOOT, sill = TOP - 0.03, open = 2.18, inside = '#efece2', n = 5;
   const prof = Array.from({ length: n + 1 }, (_, i): [number, number] => { const a = Math.PI * i / n; return [(y0 + y1) / 2 - Math.cos(a) * (y1 - y0) / 2, open + 0.12 + Math.sin(a) * 0.4]; });
+  // Skirted to the ground all round (David, 2026-12-25): the wheels stood in an open gap
+  // under the floor, and the cloth its goods bring along showed there as a ragged edge. Wide enough to hide that cloth.
   b.quad([l, y1, z0], [-l, y1, z0], [-l, y1, sill], [l, y1, sill], SLOT);
   b.quad([l, y1 + 0.005, 0.58], [-l, y1 + 0.005, 0.58], [-l, y1 + 0.005, 0.68], [l, y1 + 0.005, 0.68], T.white);
   b.quad([-l, y0, z0], [l, y0, z0], [l, y0, open + 0.12], [-l, y0, open + 0.12], SLOT);
@@ -278,8 +280,6 @@ export function trailerModel(): MarketMesh {
   b.box(-l, y0 + e, TOP - 0.04, l, y1 + 0.05, TOP, T.steel, true, true);
   // The awning over the aisle, striped, where the board hangs.
   for (let i = 0; i < 8; i++) { const xa = -l + i * l / 4, xb = xa + l / 4, hex = i % 2 ? T.white : SLOT; b.quad2([xa, y1, open + 0.3], [xb, y1, open + 0.3], [xb, S.overhang, open + 0.12], [xa, S.overhang, open + 0.12], hex); b.quad2([xa, S.overhang, open - 0.04], [xb, S.overhang, open - 0.04], [xb, S.overhang, open + 0.12], [xa, S.overhang, open + 0.12], hex); }
-  for (const x of [-0.72, 0.1]) b.box(x, y1 - 0.27, 0, x + 0.6, y1 - 0.03, 0.34, T.tyre);
-  for (const x of [-l + 0.2, l - 0.28]) b.box(x, y1 - 0.3, 0, x + 0.08, y1 - 0.22, z0, T.steelDark, false);
   return b.done('trailer');
 }
 /** A pop-up tent: four legs, a pointed canvas, a cut-out valance. Stands over a table. */

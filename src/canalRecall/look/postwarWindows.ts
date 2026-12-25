@@ -57,7 +57,7 @@ export const POSTWAR_PRESETS: Readonly<Record<number, Preset>> = {
 /** Share of blocks on the wide-and-narrow window; the rest take equal lights (37 and 33 of the 106 read fronts). */
 export const WIDE_NARROW_SHARE = 37 / 70;
 
-export type PostwarGrid = { /** Window axis pitch (m). */ pitchM: number; /** The block's seed, for the rest of its front (postwarKit/fronts.ts). */ seed: string; /** A house from before the war, rebuilt inside in 1985-2004: nothing of a new front is drawn on it. */ old?: true };
+export type PostwarGrid = { /** Window axis pitch (m). */ pitchM: number; /** The block's seed, for the rest of its front (postwarKit/fronts.ts). */ seed: string; /** A house from before the war, rebuilt inside in 1985-2004: nothing of a new front is drawn on it. */ old?: true; /** The cell is the wide light beside a narrow casement (preset 4). */ casement?: true; /** The roof's measured ridge (degrees ccw from east), where it is a plain saddle. */ ridgeDeg?: number };
 /** Pitches a block draws from (m): the middle half of the measured spacings. */
 const PITCHES = [2.6, 2.85, 3.05] as const;
 /** 1985-2004, off 45 straightened fronts: windows 1.65 m wide and 1.3 m high in low rows, 1.8 by 1.5 m in flats. */
@@ -77,10 +77,10 @@ const RESHAPED: ReadonlySet<number> = new Set([0, 1, 2, 3, 8]);
 export function postwarWindowFor(style: number, year: number | null, blockSeed: string, id = blockSeed): { style: number; grid: PostwarGrid } | null {
   if (year !== null && year >= LATE_YEARS.from && year <= LATE_YEARS.to) return lateWindowFor(style, id, blockSeed);
   if (year === null || year < POSTWAR_YEARS.from || year > POSTWAR_YEARS.to || !RESHAPED.has(style)) return null;
-  const h = hashSeed(`postwar|${blockSeed}`);
+  const h = hashSeed(`postwar|${blockSeed}`), casement = (h >>> 6) % 1000 < WIDE_NARROW_SHARE * 1000;
   return {
-    style: (h >>> 6) % 1000 < WIDE_NARROW_SHARE * 1000 ? 4 : 5,
-    grid: { pitchM: PITCHES[(h >>> 17) % PITCHES.length], seed: blockSeed },
+    style: casement ? 4 : 5,
+    grid: { pitchM: PITCHES[(h >>> 17) % PITCHES.length], seed: blockSeed, ...(casement ? { casement } : {}) },
   };
 }
 
@@ -92,7 +92,9 @@ function lateWindowFor(style: number, id: string, blockSeed: string): { style: n
   if (!RESHAPED.has(style)) return null;
   const code = lateWindow(id, blockSeed), h = hashSeed(`late|${blockSeed}`), dark = code === 'W' || code === 'U', wide = code === 'w' || code === 'W';
   const grid: PostwarGrid = { pitchM: wide ? LATE_PITCHES[(h >>> 17) % LATE_PITCHES.length] : UPRIGHT_PITCH, seed: blockSeed, ...(code === 'p' ? { old: true as const } : {}) };
-  return { style: !wide ? (style === 2 || style === 3 ? 2 : 0) + (dark ? 1 : 0) : dark ? (newbuildFamilyEnabled() ? LATE_DARK_STYLE : 1) : (h >>> 6) % 1000 < WIDE_NARROW_SHARE * 1000 ? 4 : 5, grid };
+  const casement = wide && !dark && (h >>> 6) % 1000 < WIDE_NARROW_SHARE * 1000;
+  if (casement) grid.casement = true;
+  return { style: !wide ? (style === 2 || style === 3 ? 2 : 0) + (dark ? 1 : 0) : dark ? (newbuildFamilyEnabled() ? LATE_DARK_STYLE : 1) : casement ? 4 : 5, grid };
 }
 
 /**

@@ -39,7 +39,7 @@
  },
  {
   "slug": "buitenveldert",
-  "buildings": 5,
+  "buildings": 6,
   "kits": 0,
   "facts": 49,
   "origins": 174,
@@ -50,7 +50,7 @@
  },
  {
   "slug": "buitenveldert-west",
-  "buildings": 3,
+  "buildings": 4,
   "kits": 0,
   "facts": 32,
   "origins": 119,
@@ -85,7 +85,7 @@
  },
  {
   "slug": "da-costabuurt",
-  "buildings": 44,
+  "buildings": 45,
   "kits": 0,
   "facts": 15,
   "origins": 22,
@@ -180,13 +180,13 @@
  },
  {
   "slug": "gelderlandpleinbuurt",
-  "buildings": 1,
+  "buildings": 2,
   "kits": 0,
   "facts": 13,
   "origins": 27,
   "bridges": 1,
   "shots": 3,
-  "plan": 3,
+  "plan": 4,
   "lacks": [
    "photo borrowed from Buitenveldert"
   ]
@@ -241,7 +241,7 @@
  },
  {
   "slug": "houthaven",
-  "buildings": 27,
+  "buildings": 58,
   "kits": 0,
   "facts": 8,
   "origins": 45,
@@ -288,7 +288,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 75,
+  "buildings": 76,
   "kits": 0,
   "facts": 96,
   "origins": 140,
@@ -310,7 +310,7 @@
  },
  {
   "slug": "karlskrona-eiland",
-  "buildings": 0,
+  "buildings": 1,
   "kits": 0,
   "facts": 1,
   "origins": 4,
@@ -319,13 +319,12 @@
   "plan": 2,
   "lacks": [
    "photo borrowed from Houthaven",
-   "buildings",
    "bridges"
   ]
  },
  {
   "slug": "kattenburg",
-  "buildings": 2,
+  "buildings": 4,
   "kits": 0,
   "facts": 24,
   "origins": 20,
@@ -373,7 +372,7 @@
  },
  {
   "slug": "libau-eiland",
-  "buildings": 0,
+  "buildings": 2,
   "kits": 0,
   "facts": 1,
   "origins": 4,
@@ -382,7 +381,6 @@
   "plan": 2,
   "lacks": [
    "photo borrowed from Houthaven",
-   "buildings",
    "bridges"
   ]
  },
@@ -399,13 +397,13 @@
  },
  {
   "slug": "memeleiland",
-  "buildings": 1,
+  "buildings": 6,
   "kits": 0,
   "facts": 5,
   "origins": 4,
   "bridges": 0,
   "shots": 2,
-  "plan": 2,
+  "plan": 3,
   "lacks": [
    "bridges"
   ]
@@ -425,7 +423,7 @@
  },
  {
   "slug": "museumkwartier",
-  "buildings": 68,
+  "buildings": 69,
   "kits": 0,
   "facts": 69,
   "origins": 84,
@@ -436,13 +434,13 @@
  },
  {
   "slug": "narva-eiland",
-  "buildings": 3,
+  "buildings": 9,
   "kits": 0,
   "facts": 1,
   "origins": 3,
   "bridges": 0,
   "shots": 2,
-  "plan": 2,
+  "plan": 3,
   "lacks": [
    "photo borrowed from Houthaven",
    "bridges"
@@ -463,7 +461,7 @@
  },
  {
   "slug": "nieuwmarkt-lastage",
-  "buildings": 136,
+  "buildings": 141,
   "kits": 0,
   "facts": 172,
   "origins": 145,
@@ -485,7 +483,7 @@
  },
  {
   "slug": "oostelijk-havengebied",
-  "buildings": 37,
+  "buildings": 38,
   "kits": 29,
   "facts": 69,
   "origins": 117,
@@ -498,7 +496,7 @@
  },
  {
   "slug": "oostelijke-eilanden",
-  "buildings": 36,
+  "buildings": 38,
   "kits": 0,
   "facts": 67,
   "origins": 98,
@@ -531,7 +529,7 @@
  },
  {
   "slug": "oud-zuid",
-  "buildings": 133,
+  "buildings": 134,
   "kits": 0,
   "facts": 158,
   "origins": 286,
@@ -610,7 +608,7 @@
  },
  {
   "slug": "revaleiland",
-  "buildings": 6,
+  "buildings": 8,
   "kits": 0,
   "facts": 5,
   "origins": 5,
@@ -637,7 +635,7 @@
  },
  {
   "slug": "rivierenbuurt",
-  "buildings": 28,
+  "buildings": 29,
   "kits": 0,
   "facts": 17,
   "origins": 93,
@@ -650,7 +648,7 @@
  },
  {
   "slug": "scheldebuurt",
-  "buildings": 14,
+  "buildings": 15,
   "kits": 0,
   "facts": 13,
   "origins": 60,
@@ -702,7 +700,7 @@
  },
  {
   "slug": "spaarndammerbuurt",
-  "buildings": 54,
+  "buildings": 55,
   "kits": 0,
   "facts": 14,
   "origins": 35,
@@ -759,16 +757,15 @@
  },
  {
   "slug": "stettineiland",
-  "buildings": 0,
+  "buildings": 4,
   "kits": 0,
   "facts": 1,
   "origins": 3,
   "bridges": 0,
   "shots": 2,
-  "plan": 2,
+  "plan": 3,
   "lacks": [
    "photo borrowed from Houthaven",
-   "buildings",
    "bridges"
   ]
  },
@@ -878,7 +875,7 @@
  },
  {
   "slug": "weesperbuurt",
-  "buildings": 56,
+  "buildings": 58,
   "kits": 0,
   "facts": 63,
   "origins": 42,
@@ -906,7 +903,7 @@
  },
  {
   "slug": "wiborgeiland",
-  "buildings": 5,
+  "buildings": 8,
   "kits": 0,
   "facts": 1,
   "origins": 4,
@@ -944,7 +941,7 @@
  },
  {
   "slug": "zuidas",
-  "buildings": 24,
+  "buildings": 25,
   "kits": 0,
   "facts": 59,
   "origins": 56,

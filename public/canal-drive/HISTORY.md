@@ -21,6 +21,754 @@
 - 59 stay a relief, each with its reason in the generated file. `?specLive=0` draws all 291 as before.
 - Changing a front changes the house around it too (window count above, bay width): the mesher lays out the wall from the front it is given.
 
+## 2026-12-25: The ground count sees the neighbour's bridges
+
+- A bridge is built whole by the cell its first station lies in. `ground-survey.ts` drew one cell at a time, so a street under a bridge from next door
+  read as open ground: 8_-5 had 359 m² of "steep" under the A1 that lies under a deck. The count now builds those neighbours' deck tops too
+  (131 of 291 cells have one), once per process.
+- 8_-5 "steep" falls from 3,487 to 3,114 m², 2_4 from 883 to 744; no counter goes over a ceiling that held before.
+- They count only where they pass 2 m or more over the cell's own ground, and not for the small pieces (a lawn half under a bridge is no shard). No ceiling was raised. **Not counted, and real enough to look at:** at a cell's edge the
+  neighbour's deck can lie level with this cell's street and cross it (a cell sinks its deck tops only under its own streets).
+- The nightly count runs in three shards (`--shard=1/3`): one machine needed 77 of its 90 minutes before this.
+
+## Terraces on a model's raised square (2026-12-25)
+
+- **Papillon lost its whole terrace:** its permit lies on the raised square of the rebuilt Republica, 1.65 m over the street, half over the wide steps. `clear.ts` took
+  its seven sets for tables in a flight of steps. A low part of 40 m2 or more is a deck now (`withDecks`, `deckOf`): a set that has no room on the street goes up onto it,
+  at most 1.2 m past its permit, and the unit row carries the height as a seventh number (cm) that `terraceLayer.ts` draws it at.
+- **Planters before doors** move aside too; before, only table sets did. Room inside the permit still decides: seven pieces are gone (six at Le Patron Anonyme, one at
+  Café Cenc), where the models of the Vijzelgracht have doors right behind the permit.
+
+## Raised doors, half windows beside a neighbour, P.C. Hooftstraat 99, OLVG West (2026-12-25)
+
+- **"weird looking door, what's the cross piece?" (4e6f7a9b):** a door lifted onto a stoop kept its surround, pediment or portiek at the height it had before.
+  `facadeExtras.ts` now draws the stoop first and stands the surround round the raised door (`plainLiftOf`; `stoopDoor.test.ts`), for every such house.
+- **"broken window" (0c70aa89, Lauriergracht, pand 0363100012173909):** where a house stands a little forward of its neighbour, the bay grid of the whole side wall ran
+  on over the strip that shows, so 1.1 m took half a window on every storey. A piece too narrow for a window that carries straight on from a party wall (60 % or more
+  of it covered, to over half the height) is bare wall now (`stripsBesideParty`, `partyShare`), and the covered wall's crossing sill stays off it (`bareEnd`).
+- **"no windows?" (428d7b28, P.C. Hooftstraat 99):** the side wall drew a guessed grid of 4 by 2. It has what the leafless panoramas of 2024-12-11 show: the shop window
+  round the corner with its board, one window on the second upper storey, a small one at street level (`faces/hooft-67-99/wall-windows.json`).
+- **"I think we failed to build the entrance?" (36515e24, OLVG West):** the entrance was there. The block beside it had a window row where the name stands; it carries
+  the name and the red cross now, from the street panorama of 2025.
+## 2026-12-25: Scanned bread
+
+- **Why:** David of the supermarket's bakery corner: "brood looks bad", then "couldn't the bread come from pre-made models, or no because we're using shader tricks?" It was a row of five-sided balls; bakeries had tubes with bars on top.
+- "Baked goods" by Rigsters (CC BY 4.0, on `credits.html`): `scripts/room-kit/scan-bread.ts` puts each loaf's photo on its corners as colour, thins it to three levels and writes `breadScans.json`. The kit keeps its one
+  drawing per module without a texture. At 380 triangles a loaf still shows its flour and cuts; at 150, in a bakery's baskets, its crust.
+- The scan has no baguettes and no sliced tin loaves: `bread.ts` models those. The fruit at the supermarket's glass went from five sides to eight.
+
+## 2026-12-25: Supermarkets that look like supermarkets
+
+- **Why:** David of the calmer Albert Heijn: "it's just a grocery store", with some thirty photos of real ones. The room was the corner shop's: pale shelves, low steps of packets at the glass.
+- New pack `trades/super.ts` for 287 shops, 149 of them Albert Heijn, in four plans (`plans.ts`): `albertHeijn` (dark shelves, Bonus ends), `supermarket` (Jumbo, Dirk, Vomar, Plus, Spar, Deka:
+  Actie on a white card in their own colour), `discounter` (Lidl, Aldi: cartons on pallets, bread by the door), `organicShop` (Ekoplaza, Odin: wood, crates of greens). Night shops, corner shops and
+  tokos keep the grocer's room.
+- David of the first version: "somewhat better". A supermarket's room is a hall now: up to 11 m deep where the building leaves 4.5 m behind it (`roomDepthOf`), one room behind windows and doors
+  together (`KitRoom.doors`), with a lane kept open from the door to the back wall. A room round a corner makes it stop short. Goods more than 4.5 m behind the glass take the next plainer model.
+- The ground is one sheet that also fills in under buildings; at Damrak 89 it stood 0.2 m over the floor 9 m in, and the back of the shop had grey street for a floor. A room's floor now climbs just enough
+  to stay over it, at most 5 cm a metre (`floorClimb.ts`). This holds for every furnished shop.
+- The label sheet is 1024 x 2048 now, 8 x 8 cells: 56 packs and seven signs, which lie on their side (`KitMesh.sign`). More rows change every baked label, so all packs with labels were baked again.
+- The packs' fronts are pictures made with Antigravity's image model (`pack-art.webp`; prompts in `sources/pack-art/prompts.md` of the screenshots repository, cut by `scripts/room-kit/pack-art.py`). Until they
+  arrive (263 KB, once, with the first shop's room) the painted labels show. 22 of the 56 name a Dutch brand (David, 25 Dec) in plain letters: no logo, mascot or copied pack.
+
+## 2026-12-25: Real doors and glass on the chains' fronts
+
+- **Why:** David: "I thought we did a fair bit of remodeling of storefronts?" The chain records (`retailChainFront.ts`, 13 chains) said what door and glass a chain has, and the game ignored it.
+- `retailDoor` takes the record's kind, width and side where no photo traced a door: sliding glass leaves on the glass line at Albert Heijn, Jumbo, Etos, Kruidvat, Dirk and others. Panes follow the record's count.
+- The black strip under those windows was the wall: it was cut at the plain front's 0.45 m riser while the chain's glass starts at 0.12 m. `retailGlassSpan` gives both the same lines.
+- Racks, stands and boards on the pavement keep off the door (`standsClearOf`): Kruidvat's stood before its own. This one holds for every shop.
+- Jumbo's "Supermarkt" strip and Dirk's price poster are off the glass: they hid the shop and looked stuck on.
+- Shows in the streets after a world recompile.
+
+## 2026-12-25: The Shopfronts page draws the game's own fronts
+
+- **Why:** David: "I thought we did a fair bit of remodeling of storefronts?" The page had 1,600 lines of its own 3D shopfront, so work on the game's fronts never showed there.
+- `shopfrontScene.ts` builds one house between two neighbours with the front in its shop row, through the game's decoration and chunk builder; `shopfrontGallery.ts`
+  draws it with the game's materials and room kit. On a computer the cards in view are redrawn live; phones show the stored pictures.
+- `npm run shopfronts:gallery` writes the index (353 fronts; the counts were a week old), `npm run shopfronts:thumbs3d` the pictures. A full set takes about 4 minutes.
+- The pages that share `galleryGl.ts` (building and landmark galleries, house playground) did not set six of the wall shader's newer uniforms, and walls without them are not drawn. It sets them now.
+- Found by looking at all fronts together, and fixed: Claudia Straeter's logo was white on white; Dirck III had no room. A test now asks for a room behind every chain's own front.
+
+## 2026-12-25: Labels on the packs, and calmer shelves
+
+- **Why:** David of the Albert Heijn: "the boxes don't have labels? looks a little too chaotic". Shelves drew four random kinds of pack in eight bright colours.
+- One 1024 x 1024 sheet of 32 labels (`roomKit/labels.ts`, painted at run time) is shared by every room. A vertex with slot bit 64 keeps its place on the sheet in
+  two of its colour bytes, so a label adds no draw call; the Albert Heijn's room still has 13 and about as many triangles. Where the sheet is clear the shop's own colour shows.
+- `roomKit/stock.ts` fills a shelf with whole blocks of one product. Used by the grocer, care, salon and dept packs: about 2,290 shops, 860 of them supermarkets,
+  night shops, tokos and drugstores. The drugstore no longer borrows the grocer's shelves.
+- No interior photo of an Albert Heijn could be had, so its look is a judgement, not a likeness. The tobacconist's cigarette wall is still busy.
+
+## Monk's factory rebuilt, with its wall on the square (2026-12-25)
+
+- `monk-amsterdam` (Aambeeldstraat 10-26, one factory shared by Monk, FC Hyena, PLAAT and the Skatecafe) has the fronts of its panoramas in place of a black box.
+- **The wall on the square** (BAG edge 4) had been left blank as "no photo". The 2025 panoramas on the Gedempt Hamerkanaal see its west half from 125 m through
+  the gap beside the Norm building (`recording_2025-09-04_07-46-10_00831`, `00953` to `00955`): brown brick, two rows of windows in bays of three, an outside stair with a yellow
+  rail, a yellow banner. The three bays behind trees repeat the read ones.
+- **The Skatecafe's front** is in no panorama. Its outline and slope come from the national height scan and the aerial photos of 2021-2026, its material (glass, a timber
+  frame with horizontal slats) from the architect's text. The six lights and the wood's shade are guesses. The long wing east of the square has no photo and stays plain.
+- **Lesson:** before writing "no photo", list the panoramas up to 200 m off on the wall's open side and look through the gaps; at 8,000 px a 125 m shot still gives 0.1 m.
+## The end walls of post-war rows and flats (2026-12-25)
+
+- **What was wrong:** the mesher laid a full front on every free wall of a generated house, so the end of a terrace got a front door and a row of wide windows (52.2972, 4.9938 looking north),
+  and the end of a flat got balconies too.
+- **Read first:** 86 walls across from a neighbour, straightened from city panoramas (`scripts/postwar-fronts/end-walls.ts`, readings in `end-walls.json`). Of 21 ends of low rows 8 are blank, 5 have
+  one window, 3 one column of windows, 5 two; of 29 ends of flats 5, 0, 16 and 8. Four of the 50 have a front door, which is not drawn.
+- **The rule** (`postwarKit/endWalls.ts`, `?postwarEnds=0` off): an end is the free wall opposite a neighbour of similar height, with both long walls free, and not along the measured ridge. It takes 43 of the
+  50 read ends and 2 of the 31 read fronts. Where the ridge is known, neighbour and ridge agreed for 91 in 100; the other 1,321 walls stay as they were. One draw per block. Floor bands and a flat roof's pale edge still turn the corner.
+- **Reach** (`end-walls-census.ts`): 21,951 buildings of 1945-2004: 7,916 blank, 4,299 one window, 5,774 one column, 3,962 two. Shops, described houses, offices and walls with something built against them are unchanged.
+- **Neighbours by reach, not by shared corners:** many BAG neighbours share no corner, so the party-wall key missed them and took 5 real fronts for ends in the first run; the test now looks 0.5 m out from the wall.
+## One or two bikes at a bike shop, nose to the wall, on round wheels (2026-12-25)
+
+- **David:** "bike wheels aren't hexes" (554fe5dc, 4656f826), "bikes intersecting with ground" (3f050446), "this is a jumble" (a13394c1) and, on 2026-12-23,
+  "still too many bikes, going kinda the wrong way ... can we really not model circles in GLBs?". All 263 bike shops changed.
+- **How many, which way:** up to six bikes across the pavement, or four along the wall on one narrower than 2.5 m, are now one or two, square to the wall. On a
+  pavement shorter than a bike they slant just enough to stay off the kerb (`parkingSlant`, `shopProps/layout.ts`); one lies along the wall on 1 to 1.5 m; under 1 m none.
+- **Wheels:** `cityBike('show')` has 24 sides before a shop (was 14), `'window'` 20 behind its glass (was 9). Rack bikes keep 14 (up to 150 at once). Two bikes
+  cost less than the four they replace; a whole 6 m front went from 1,944 to about 2,100 triangles because of the window bikes.
+- **In the ground, in the air:** a building stands on the high ground round all its walls, so 78 of the 263 bike shops had their bikes more than 5 cm up in
+  the air and 10 as deep in the pavement. A shop with bikes before it now stands on its own pavement (`ownGround/shopBase.ts`, `level`), and the props' lift is 0.15 m again.
+## Canal bridges: brick, round arches, and quays that run on to them (2026-12-25)
+
+David on the Leidsegracht picture: "please really finally fix bridges - lack of texture, weird colors, mixing with the street, gaps, doesn't look
+continuous". Each fault had its own cause, and each cause is fixed for every bridge in the city, not for that one:
+
+- **Flat, bright orange.** The bridge body was the one large surface without a scan, and the city's wall tint turned its red orange. It now has the
+  quay's own scanned brick, moss, wet foot and stone blocks (`canalSurfaces.ts bridgeSurface`), which finds brick and stone by vertex colour
+  (`bridgeKit.ts MASONRY`, `BRIDGE_TONES`). The reds are read beside the city's photos from the water. A new masonry colour must go in those lists,
+  or it stays flat.
+- **Angular arches, stepped coping, sparse railings.** More segments, a stone ring of one width, a third rail: up to 2,200 triangles a bridge
+  (3,600 for the named ones), and the far ring is unchanged.
+- **Stone balustrades on steel bridges.** A humped belt deck of steel or concrete is girders on brick piers: 110 of the 159 whose face was read from
+  photos are (`decks.ts steelFacts`). A face read from a photo always wins.
+- **Pale sheets across the arches.** The land under a deck was cut only where the map draws water, and the map stops its water at a bridge
+  (`underBridgeWater.ts cutLandUnderBridges`).
+- **Railings and edges in stairs.** The deck's width came from walks in half-metre steps. `deckLine.ts` finds the survey's edge itself and lays the
+  stations on straight lines through it. Bridges over water only: a dry viaduct's streets are fitted to the walk's width, and paving showed through its wider top.
+- **Gaps between quay and bridge.** The quays come from the map's shoreline, the bridge from the height survey, and neither knew of the other. The kit now
+  reports where its faces stand in the water (`KitInfo.feet`), and `bridgeFeet.ts` runs the quay on to them, opens the water to the arches' own width,
+  and closes shorelines that break off beside a bridge. It works across the borders of the city's squares (`CellInput.decksAround`).
+- **Sky through a skewed bridge.** Its two faces could get a different number of arches; now both take the wider one's.
+- **Loose walls in the canal.** The shoreline runs out along a line and straight back in 309 places in the city; both ways got a wall (`withoutSpikes`).
+
+`scripts/own-ground/bridge-join-faults.ts` counts them per bridge. All 949 bridges with a measured or
+registered body, before and after: open wall ends at the 154 arch bridges 662 → 267 (fewer at 128 of them, more at 8), land under the bridge 38 → 19 (arches
+21 → 2), a stepped railing 350 → 236. Not every open end left is a slit one can see; BRU0073 and BRU0051 are the arches with land still under them.
+Two things that went wrong on the way, both pinned in `bridgeFeet.test.ts`: a line laid inside the walk's edge no longer "saw" the water and the railing
+stopped (so the water is asked for at the walk's own edge, `Widths.walked`), and a path along the bank under a bridge (Haarlemmer Houttuinen, BRU0095) lies
+inside its openings, so there the map's own bank stays.
+Each part has an off switch in `buildCell` (`cutUnderBridges`, `deckLines`, `bridgeFeet`), so a check can build the ground as it was.
+A lab or a check that builds cells must open `GroundStore` with `{parks: true, roads: true, rails: true}`: without the surveyed streets the bridge ends
+show faults the game doesn't have.
+
+## 2026-12-25: Livelier canal water
+
+- David asked for "some water shaders" and picked "Breeze" from three looks shown beside his photo from the Leliegracht bridge.
+- `livelyWater.ts`: ripples from one tileable texture made at load, dark green-brown water, darker within 3.4 m of a quay (the cell's own shore
+  mask), and patches of wind that roughen one stretch and leave the next calm. The ripples' lost slope is kept in the texture's mips, so far water is soft and does not flicker.
+- **House colours without a mirror** (his rule of 13 October: no reflection, no sun disc): on a computer the ripples break up an earlier frame,
+  shrunk eight times and smeared up and down (`canalSeen.ts`). No second render of the city. A copy serves three frames; it remembers which way it looked,
+  so turning does not drag the colours along (4 degrees on an old copy differ from a fresh one by 0.4 of 255). Touch devices never copy.
+- **Cost**, M4 Pro, 3024 x 1800, ms for a full screen of water: before 1.54, now 0.61 (0.48 without the copied frame), plus 1.0 for each copy.
+  With water over half the view that is 0.65 on average against 0.77. Not timed on a phone.
+- Off: `?water=0`. From 25 to 120 m up it takes the old water's tones, by the eye's height and not by the slant: by slant alone the dark body
+  jumped to blue in the middle of an air view, and would have done so under a rider looking down from a bridge.
+
+## 2026-12-25: Carved gables, read panes and upstairs windows on old canal houses
+
+- **Why:** David, with a photo of Prinsengracht 128-116: "have we properly captured the very ornamented gables and also the windows with lots of panes?"
+  We had not. He chose to fix it on all old houses without a model of their own.
+- **Blank fronts:** Prinsengracht 126 and 114 had no upstairs window. The register files their flat fronts as pieces of 0.4 to 1.9 m with
+  13 cm steps, and each piece was judged too narrow for a window. `joggedFronts.ts` draws such a front as one line (about 500 walls in the six
+  central tiles, some at the back). A piece wide enough for its own window, and any point a neighbour stands on, stays as filed.
+- **Roof on the house:** a roof plan is placed from the outline's first point. A redrawn outline can lose that point, and the roof then stood beside
+  the house and was cut away. `planOnOutline` (roofMesh.ts) moves the plan along.
+- **Carving:** `gableCarving.ts` adds scrolls, a cap and an attic light to every gable the monuments register calls neck or bell; a crest and vases
+  where the register names carving (254 houses); a carved attic over a cornice only where a photo showed it (Prinsengracht 126). `?carvedGables=0` turns it off.
+- **Panes:** answers already read from photos now reach the windows (`w` in read-fronts.json: 71 houses with small panes, 473 with large).
+- **Cost:** 6,600 triangles more (8 %) on the 508 houses round the Leliegracht, near the rider only; the far and middle models are unchanged.
+- `check:bare-fronts` also counts stepped fronts and roofs cut away, and covers tile 8414/5383. No roof is lost in its three tiles.
+- A shop whose front is whole again stands at its own address, on 30 houses another wall than before, so the stair doors of the homes above were planned
+  again (`home-doors.ts --only`): 24 are back. A front whose wall changes needs that run, then `terraces:doors` and `terraces:clear`.
+
+## Houseboats carry their own windows (2026-12-25)
+
+- **Why:** David, 2026-12-25: "Put real Boats on the backlog ... Can we use cheaper models for vision", then the go-ahead for all of them on API credits.
+- **Reading:** `scripts/houseboat-kinds/windows/read.py` sent 1,927 photos taken from the water to Claude Haiku 5.5, and 822 odd answers again to Sonnet 5.6:
+  $4.40, 11,029 openings (`windows-read.json`). On 50 boats labelled by eye Haiku found 94 % of the openings and 94 % of what it named is there. Sonnet's second
+  readings are not scored.
+- **Drawing:** `place.ts` turns a photo into metres along the wall (`houseboatWindows.ts`): 10,411 windows, doors and portholes on 1,797 of 2,857 boats. Only the side
+  in the photo; the other side and whatever lies past the photo's edge keep made-up windows. No made-up shutters or door on a photographed side.
+- **Left as they were:** 60 boats half hidden with under four openings (the wall came out nearly blank), 42 without an opening, 12 seen from an end, 11 whose photo
+  does not fit the outline, 5 not drawn with cabins.
+- **Flower boxes on roofs:** one flat roof in twenty instead of one in five; the photos show them rarely.
+- **Off:** `?boatWindows=0`. Far triangles of these boats 390,961 to 377,715. Frame time on a real graphics card not measured.
+
+## Houseboat levels, hulls and colours from the photos (2026-12-25)
+
+- **Why:** David, 2026-12-25: "are there that many two-story/multi-level houseboats? are those all long-boat shaped? ... I think this needs a redo", and of the
+  23 December boards, colours and roofs: "was good", so those stay.
+- **Cause:** the height model takes branches over a boat for roof. 258 of 1,288 photographed one-level boats (20 %) had a raised part or a step over 1.2 m.
+- **Reading:** Claude Sonnet read hull, raised part and its place off 2,020 photos taken from the water, 1,923 of them clear (`scripts/houseboat-kinds/looks/tops.py`
+  has the brief, `water-read.json` the answers). Against a second reading of 51 Brouwersgracht boats: 49 hulls and 50 roofs agree. Of the clear ones 34 % are
+  ships, 15 % have a second level, 17 % a wheelhouse.
+- **Shape:** `settleVolumes` (`houseboatShape.ts`) keeps one main roof and raises a part only where the photo shows one; a volume says what it is (`role`), so the
+  drawing no longer guesses a wheelhouse from its size. 92 boats changed hull. Some 930 boats have no clear photo: heights under stricter limits, an estimate.
+- **Colours:** `looks/colours.py`. Where two photos of a boat disagreed it had a colour by chance. 1,313 boats were named with certainty and 248 changed, only on a
+  clear difference; wrong readings had mostly caught the hull, a blind or a neighbour.
+- **Also:** the picture called "Brouwersgracht" on 24 December is the Prinsengracht seen from its corner with it; caption corrected.
+- **Cost:** far mesh 235 triangles a boat, near 1,012 (largest 2,697). Still by the boat's id: windows, wall make, plants.
+
+## 2026-12-25: Birds and deck clutter on for computers
+
+- `CITY_LIFE_DEFAULT` in `cityLife/extract.ts`: on for computers, off on touch devices until a real phone was tried. Timed with
+  `scripts/perf/city-life-ab.mjs` on an M4 Pro (two runs, two
+  busy canal places, 1512x900 at pixel ratio 2): main thread -0.1 to 0.3 ms, graphics -0.29 to 0.09 ms, at most 0.35 ms together. The bar was 0.5.
+  The Mac was busy with its own indexing (load 13 to 18), so read it as "too small to see", not as an exact number.
+- At most 30,000 triangles in the busy centre (36 things near one view), a median of 6,400 for the birds alone.
+
+## 2026-12-25: The first scanned statue, Hildo Krop's "Hands of the creator"
+
+- Found while going through Sketchfab's Amsterdam models: Kusjekusje's CC BY 4.0 photo scan of the 1940 sculpture on the Joep Langebrug (bridge
+  417), which the game only had as a click card.
+- **Place:** nine city panoramas (2017-2024) meet within 0.2 m, 2.7 m west of the OpenStreetMap node; slab top 1.39 m, statue top 2.28 m.
+- **The scan** leaned 4.4 degrees, stopped 0.7 m under the slab and had the day's light baked in. `scripts/city-life/krop-hands.ts` levels it on the
+  joint between stone and brick, evens the light out by the way each face looks, and carries the brick down with the scan's own bricks.
+- It rides on the borrowed-model layer (`STATUES` in `cityLife/models.ts`), so the credit is written and checked with the others. Always drawn,
+  phones too: 114 kB, fetched within 250 m (150 m on a phone). `?cityLife=0` takes it away.
+## The free trees and bushes, made cheaper (2026-12-25)
+
+- **Why:** beside the Sarphatipark on David's Mac the free bushes cost 0.9 ms a frame and the free trees 2.4 ms. Timed again: trees 0.1 ms and small plants 0.7 ms, so the trees are on, except on a touch device
+  (no phone has been timed).
+- **What it was:** not triangles but pixels. A leaf card is paid for whole, its empty part too, and EZ-Tree's pictures fill 16 % (ash) and 26 % (oak) of their card; an oak-leaved
+  tree filled 1.6 times the pixels of our own model near and 1.9 times far off. The bushes filled 2 to 3 times those of our own.
+- **Trees:** the picture is now a sprig that fills half its card (`scripts/free-plants/build-leaves.ts`), and `DETAIL.cards` in `grownTrees.ts` holds a crown to so many layers of cards:
+  17 to 53 % of our own model's pixels near, 26 to 80 % far. Triangles on the two fixed computer rides: 261,000 and 163,000 a frame (our own 288,000 and 164,000). A crown is lit
+  as one round shape, with each card a little lighter or darker than the next.
+- **Bushes, hedges, climbers, window boxes:** the leaf cards lost their empty margin (`trimmed` in `build-fronts.ts`), and bushes have a quarter fewer cards near. A bush fills
+  what our own did; it filled more than twice that. Then the same again: only the front of each leaf is drawn (`put` turns it to its light normal), which halves the pixels once more;
+  the leaves on the far side of a bush were paid for and hardly seen. Grass blades keep both sides.
+- To try a change: `area` in `freePlants/pack.test.ts` holds the trees to this; judge the look at 52.35437,4.8990 heading 270, against `--query 'freePlants=0'`.
+
+## Real plants on hand-made models (2026-12-25)
+
+- **Why:** David on the flowers in window boxes: "still terrible". The generated houses were done first; four hand-made buildings (`bulldog-first`, `hans-en-grietje-spiegelgracht`,
+  `oudezijds-voorburgwal-181`, `hannekes-boom`) and fifteen boats (`houseboat-museum`, fourteen of `iconic-houseboats-builder.ts`) had flowers of blocks and balls in their GLB.
+- A builder now draws only the trough or the pot and marks where its flowers stand (`scripts/landmarks/plant-marks.ts`: `markWindowBox`, `markPlant`). The build writes the marks to
+  `src/canalRecall/landmarks/modelPlants.json`, and `freePlants/modelPlants.ts` puts the same leaves and flowers there as on the generated houses, beside the model in its holder,
+  so highlights, levels of detail and batches never touch them. They are not drawn at lod2 (the view from the air). A new builder with flowers does the same: never blocks.
+- The nineteen GLBs got 3 to 29 % smaller. The flowers' colours are those the builders already had.
+- Café terraces (`engine/terraceLayer.ts`): the 461 planters, green blocks until now, wear the pack's box hedge within 60 m (not on a touch device).
+- **Potted trees at shop doors:** the 11,986 small ones beside generated shop fronts (`shopProps/props.ts` `planterBox`) and the 248 larger ones of 62 storefronts read from photos
+  (`storefrontPlanter.ts`) had crowns of a few flat facets. `housePlants.ts` `findPottedTrees` knows them by the two browns of their stem, folds the crown and puts leaves there; pot
+  and stem stay. The small ones take the light shape (106 triangles, not 348): the busiest tile (14/8414/5384) has 2,687 of them. No world recompile is needed.
+
+## Free plant models across the city (2026-12-25)
+
+- **Why:** David on hedges and climbers: "plants still look bad"; on window boxes: "those triangle flower windowboxes are still terrible". He chose trees, hedges and
+  bushes for the whole city after a one-street trial. `?freePlants=0` draws our own models again, `=all` adds the trees, `=trees`, `=boxes` or `=beds` draws one part (`freePlants/pack.ts`).
+- **The trees are off by default.** With everything on, a standing frame on David's Mac (M4 Pro) took 3.2 ms more graphics time beside the Sarphatipark (12.7 to 15.9 ms) and
+  0.5 ms more on the Geldersekade, with about 10 % more triangles in the park. David asked for speed the same day, so the small plants go first and the trees wait until they are cheaper.
+  Timed apart at the same spot: small plants 0.9 ms (7 %), trees 2.4 ms (18 %). On a touch device only window boxes and pots are new: no phone has been timed.
+- **Trees are grown, not downloaded:** EZ-Tree (MIT, `src/vendor/ez-tree`, only its leaf picture is sent, 94 kB) grows 13 shapes for ten kinds while the tree lists load,
+  about 0.2 s in Node (`grownTrees.ts`). The trial's file was 1.4 MB. Each is 1 high and as wide as our own model of its kind, so measured sizes hold.
+- **Fewer triangles than the trial:** every third leaf and half the trunk's sides near, the 36 thickest branches far. On the three fixed rides trees draw 22 to 45 % more
+  triangles a frame than ours did (rider 288,000 to 353,000, behind 164,000 to 239,000, phone 95,000 to 117,000), and none pops (`npm run check:tree-pops -- --query 'freePlants=all'`).
+- **Bushes, hedges, climbers, flower beds, pots:** leaves of Quaternius' Stylized Nature MegaKit (CC0), 0.5 MB, built by `scripts/free-plants/build-fronts.ts`. It has no hedge
+  and no climber; those are its leaves over a clipped box and a thin dark body. Without that body the wall showed through a climber seen from the road.
+- **Window boxes (`housePlants.ts`):** the mesher gives a box eight flat triangles, too few for a flower. They stay in the mesh as a marker: where a chunk of facade parts is
+  installed they are found by colour and shape, folded away, and one instanced draw puts leaves and five-petalled flowers in every box. The plants follow their house when it is
+  lifted or hidden. In the tile round the Amstel (14/8415/5384) 533 of 2,918 buildings have boxes, 1,192 in all. No world recompile is needed. Pots and roof boxes of 1,240
+  generated houseboats go the same way.
+## Kloveniersburgwal 105-115, six canal houses (2026-12-25)
+
+- **Found by the landmark ranking:** four of these fronts were generated from a description that had the storeys, windows, doors and colours wrong (107 was a cream
+  brick house with a black door at the wrong end). Numbers 109 and 111 had no model of their own at all.
+- **Built:** one row (`kloveniersburgwal-105-115`, 20,520 triangles, 300 KB) measured on photos taken from a boat 22 m off: the white blocks and rays of 105, the white
+  plaster, bracketed cornice and balcony of 107, the red small-paned sashes and double door of 109, the stone foot of 111, the bell-shaped dormer of 113, the garage door of 115.
+  Roofs and rear buildings follow the national height scan (AHN). The four old installs are on hold (`held.json`).
+- **Not known:** the lettering on the frieze of 107 cannot be read on any photo, so it is left out. Walls facing the courts are inferred.
+- **For the next row:** 3DBAG is out of reach from the cloud, so the outline file is written from the BAG and the row stands on plain boxes (`hipBoxes`), each leaning with its party wall.
+## The Eden Hotel's Amstelstraat wing and corner (2026-12-25)
+
+- **Found by the landmark ranking:** the corner of the Amstelstraat was a blank brick wall, the restaurant front had plain panes, and every window of the wing
+  was painted on. Rebuilt from straightened street photos (`eden-hotel-amstelstraat.ts`): the oriel on its three stepped brick bands, the bricked corner door,
+  the large windows of small panes, restaurant bays with panels under the glass, set-in windows with sills and lintels, buttresses, downpipes and gables.
+- **Checked:** beside the photos of the front and the corner. The model's share of painted-on windows (`check:window-stickers`) fell from 0.984 to 0.538; the Rembrandtplein
+  side was not touched. 33,451 triangles, 493 KB.
+- **Not built:** a live room behind the restaurant glass. The corner door is dark, on the photo it is green.
+- **A build that always failed at the end:** `model-dates.ts` read the git history of the models into a 1 MB buffer, and the history has outgrown it. It has 64 MB now.
+## Gunters & Meuser on the Egelantiersgracht (2026-12-25)
+
+- **Why:** David asked for this building. The game drew a generated red brick house with a gabled roof where the ironmongers' shop of 1917 stands (Vorkink and Wormser,
+  rijksmonument 518321).
+- `scripts/landmarks/gunters-meuser-builder.ts`, measured on city panoramas of 16 June 2025: dark brick with a stepped top, 25 white windows that come to a point, folded
+  brick under them, a strip of loading doors with iron rods on either side, black beam houses, and the white shop with its long window. 8,918 triangles.
+- New piece: `scripts/landmarks/iron-letters.ts` draws words bent from iron rod (one rod or two side by side). It holds only the capitals used here; add others as a building needs them.
+- Not seen on any photo: the two walls to the courtyard, which got plain windows. The shop windows are glass with the open grille of the photo; no live room stands behind them.
+
+## The What's New page counts buildings, not files (2026-12-25)
+
+- **Why:** David asked what "landmark kits" are and why the total was so low. The boxes counted model files, and one file holds up to a whole block.
+- `check:building-coverage -- --update` now also writes `data/building-count.json`, and the check fails while that is out of date. Each building counts once, for the
+  first model that claims it: 20,844 of 133,709.
+- 93 of these stand for buildings the register tiles do not hold, only OSM does (Paleis op de Dam, Rijksmuseum, Centraal). The per-area counts still leave them out.
+- "Landmark kits" is gone from the page: 407 rule-built towers, domes and roofs on generated buildings, from a census of 8 December. They are not evidence about a
+  building, so they are in no count. The 401 landmarks also held statues, bridges and other things that are no building.
+- 142 per-house recipe models that no block face replaced are drawn, yet the count took them for undrawn; they are in the house rows now. The covered total did not move.
+## A tram bridge that misses its street at one end keeps its road (2026-12-25)
+
+- Since "Trams set into the street meet their bridges" (group 7) a tram bridge got its gravel bed back over its whole length when one end did not meet the
+  rails in the street. On the Cornelis Lelylaan (52.35782, 4.84250) that laid gravel over the road on two bridges of 50 m, and along 12-20 m of street.
+- **Now** (`railTracks.ts` `TramBed`) the street's side alone keeps a bed, only as far as the last rail the bridge can't be reached from, rising from the
+  bridge's own rails. The bridge gets its bed back only if the two still don't meet, or if it is under 10 m long.
+- Ground counters, before and after: -4_-2 mismatch 2,166 to 1,775 and cut 2,114 to 1,679; -2_-4 1,952 to 1,893 and 851 to 822; -8_-3 669 to 627 and 630
+  to 576; 0_0 4,875 to 4,837 and 4,584 to 4,545. 0_0 reads 8 m² more steep (5,775, limit 5,778) and one more
+  metre of hanging edge (8, limit 7 and the check's 2 of slack). The other 15 cells with a tram bridge measure the same.
+- **Left:** -4_-2 stays 42 m² over its mismatch limit (1,733). Behind each end of those bridges the paved street drops 0.4 to 0.8 m within 5 m and comes back
+  up by 9 m; the bed fills that dip. It goes when the street itself runs on to its bridge (bridge ends, step 7 of the gaps plan).
+
+## 2026-12-25: No grass under the sand
+
+PR 615 draws narrow strips of bare land between two greens as grass, 6 cm under what covers them. They ran on under
+bare earth and sand too, which the ground counters call a cut: grass belongs over sand, so it counts as buried. Six
+squares went over their `cut` ceilings by 6,500 m² together. Nobody saw it: the sheet lies under the sand.
+
+A part of a strip wholly under bare earth or sand is land again, and a part on their edge is halved down to 15 cm so that
+only the outer sliver stays grass. The sheet keeps its shape and height, so nothing opens. `cut`, before and after:
+8_-2 3,015 to 1,150, 7_-3 2,023 to 824, 7_-6 1,693 to 407, 6_-10 1,035 to 91, -3_1 880 to 362, 4_-5 2,709 to 2,085.
+Five are under their ceilings; 6_-10 is 56 m² over (ceiling 35). Halving once more would halve that and cost 4 % more
+triangles in a meadow square, for something no rider can see.
+
+The rise in `steep` that came with the same pull request (-8_3, 8_-5, 8_2, 10_-5 and others) is no new slope. Sample by
+sample against the road pieces from before the border cuts, 58 to 98 % of the extra area is street that used to be drawn
+as grass, land or a hole. The height map was that steep already. Those pieces need a deck or an agreed level.
+
+## 2026-12-25: The ground count no longer takes a verge on a bridge for torn ground
+
+- `cut` counts places where one ground layer comes through another. It let a street lie over a deck's hidden top, but counted the grass
+  between two carriageways, 14 cm above that top (Daalwijkdreef, 52.325633, 4.962258).
+- A surveyed verge 10 to 33 cm above the top is now left out (`groundSurvey.ts` `vergeOnDeck`). Where the grass anywhere comes down to the
+  top, the whole patch still counts. Nothing drawn has changed, and no ceiling moves.
+
+## 2026-12-25: The live site's caching rules and /progress are back
+
+- **The fault:** cache lifetimes and page routing stood in `firebase.json`. On 13 December the old Firebase host became a plain redirect and they went with it, while the
+  Cloudflare build still read them from there. Since then the browser asked the host again for every file on every visit, scripts named after their own content included, and
+  rideamsterdam.nl/progress answered 404. Nothing checked what the build writes.
+- They stand in `scripts/hosting/pages-rules.json` now. Scripts and styles named after their content are kept for a year; models, map data and shop goods for ten minutes, so a landing still
+  shows within ten minutes. `build-pages-site.test.ts` (in `test:stamps`) reads the written rules back, and holds them under the 100 the host accepts (it drops the rest silently).
+
+## 2026-12-25: Shaders prepared ahead are the ones the frame draws with; what a frame costs is checked before a landing
+
+- **The fault:** three.js keys a program by the renderer's tone mapping. The Bright light (22 December) switches its curve on only while the main pass draws, so
+  every precompile outside that pass built a program nothing used, and the first draw built the real one inside the frame. The room kit's warm-up missed the
+  scene's fog and lights as well. Both go through `withDrawTone` / `SharedFrame.compile` now. Westerkerk, desktop: 103 programs to 78, built inside a frame 64 to 39;
+  phone: 71 to 57 and 45 to 28. Pixels do not change.
+- **How it went unseen:** the frame counts took 20 to 80 minutes a pose on software GL, only reported, and left poses unmeasured every night. `npm run perf:quick`
+  makes WebGL's draw calls do nothing under the game's own counters, so four views take about 4 minutes in the cloud, and it runs in the gate (part smoke). Growth past a small
+  slack fails until it is recorded with a reason (`-- --record "<why>"`, kept in `tests/perf/quick-counts.json`). Counts, not times: a slow machine cannot fail it.
+- From 17 to 25 December the Westerkerk frame grew from 2.44 to 3.13 M triangles and from 257 to 354 draws (own ground, hand-made models, facades).
+- **Browser tests without drawing:** `npm run test:e2e:state` (`NO_DRAW=1`) runs the specs that read no pixels, `test:e2e:pixels` the rest; `tests/e2e/pixelSpecs.ts` sorts them.
+  The whole of canal-recall.spec.ts is in the gate (3 min). The nightly full run is 16 jobs: as one it was cut off after 3 h every night, at about the letter f.
+- The nightly frame counts run by hand only now.
+
+## 2026-12-25: A speed test for a real phone
+
+- **Why:** David asked how the game does on phones, and nobody had measured one; emulated phones say nothing about a phone's graphics or memory.
+- `phone-test.html` (live: `/phone-test`) rides one fixed minute through the centre on the device that opens it, then shows frames a second, the slowest 5 %, pauses, loading time, sharpness
+  steps, and a crash or reload if there was one (`src/canalRecall/phoneTest/`). "Compare" adds rides with shop interiors, living rooms and birds, each only once this site's engine has it, and the
+  plain ride again at the end to show how much a warm phone slows down. Nothing is sent; the player's saves are put back afterwards.
+- The rider moves by the clock, not the game's step, so a slow phone passes the same places in the same time. A page that dies leaves its last beat, and the next page reports it.
+- **Tried in Safari on a simulated iPhone:** no crash, but it rode the boat: `?ride=free` ignored `&travel=`. It takes it now, and the test refuses to measure anything but the bike. The welcome
+  cards of a first visit stay away during the test, and the result names the phone's real iOS version.
+
+## Walls that ended 46 cm down reach the ground too (2026-12-25)
+
+- `sinkFoot` runs a model's walls 0.6 m into the ground, but skipped every model with parts over 0.3 m down, taking those for its own foundation. The modern-block kits end
+  their walls 0.46 m down, so their long fronts on a sloping street stood over it by up to 0.6 m. The limit is 0.49 m now (`FOOT.ownFootM`); about 190 such models go down.
+- `check:hovering-models`: five new blocks no longer hover, 50 older entries leave the known list (203 to 153) and 11 get smaller. No model was rebuilt or moved.
+
+## Gates across alleys, the Nieuwe Kerk's porch, a black slab on the Stadhouderskade (2026-12-25)
+
+- **"is there really an alley here?" (0019fa3d, Lauriergracht):** no, a wall with a green double door closes it. The game drew every gap between two houses as an
+  open passage to the yards. The city's base map (BGT `scheiding`, muur or hek) has the wall as a line from the corner of one house to the next.
+  `scripts/own-ground/build-alley-gates.ts` takes a line 0.6 to 5 m long that ends at two different houses, opens on a street within 18 m on one side only,
+  and that no mapped way crosses: 602 in the city, 343 walls and 259 iron gates (`alley-gates.json`, drawn by `alleyGates.ts` with the ground extras).
+  - **Checked:** 20 of them against street photos. A wall or gate shows in 10, one is open in real life, the rest are hidden or unclear.
+  - **Not known:** height and door. They are defaults read off those photos: a wall of 2.5 m, one door or two leaves by width, door paint by the line's id.
+  - **Not covered:** gaps under 0.6 m, and closed alleys the base map has no line for (6f5ad74e, at 52.38079,4.88268).
+- **"brick walls cutting off the arch" (c8ad4d7a, Nieuwe Kerk):** the west porch was a 13 m brick block with a notch open to the sky and two church windows on it.
+  It is one sandstone front in three bays now: the middle an open pointed arch, the outer two blind niches between stepped buttresses, a balustrade with pinnacles on
+  top. Beside it the end window of the aisle, the small white-fronted room under it, and stone courses in the brick of the aisles and nave (panorama
+  recording_2025-06-16_06-42-40_02393). The exhibition posters in the niches are not drawn.
+- **"what's this black?" (c0c2f0d0, Park Centraal):** a 8 m black slab stood for a roller shutter and an open passage. Both are built. The sky line in the corner
+  beside it (fe988c08) was a 1 cm gap between the shell and the first pier.
+- **The Node renderer** (`node-frame.ts`) failed on every pose since the paving became a data texture; it reads those pixels now.
+
+## Walls that flicker, containers in the road, brick kiosks, a bench like a crate (2026-12-23)
+
+- **Flicker on walls (d8fff53b, 7fae2c25, e9563738, b5cc9728):** two causes. In the first-person view the near plane stood 17 cm
+  before the eye, so at 60 m the depth buffer could not tell surfaces 1.2 mm apart. It stands at 69 cm now unless a building is at
+  arm's length (`fpsNearDivisor`, `?fpsNear=1`: as before). And surfaces in exactly one plane had no order: each lit material
+  now comes forward by a tiny share of its distance, wall, stone, glass, door, frame (`SLOT_RANK`, `?slotRank=0`).
+  Pixels that change with depth alone: Rijksmuseum 2,125 to 207, Haparandaweg 1,656 to 427 and 1,208 to 575, 57 stays (468 to
+  433: a line where the canopy top meets the wall). A larger share was tried and dropped: many models have the frame a
+  millimetre behind the pane.
+- **Containers in the road (b82e5627, De Tabakshoek):** the register gives a point, and 2,045 of 14,149 containers had a corner of
+  their plate over a carriageway, bay or cycle path. `scripts/street-furniture/off-road.ts` moves each row sideways off it, at most
+  2 m (3 m for one alone), and turns it along its kerb where that helps: 352 are left. Run it once after a new publish.
+- **"this probably doesn't look like this" (3307ab81, Ferdinand Bolstraat):** a kiosk drawn as a brick house. About 2,000 small huts that
+  stand alone by a street are painted boxes with a pale flat roof that sticks out and one door (`utilityKiosk.ts`, on by default,
+  `?utilityKiosk=0`). Their paint is a guess from a few street photos; posters are not drawn.
+- **A brown block before a house (d4525726):** a bench drawn as one lump; it has a seat, a back and legs.
+
+## Doors stand on the street (2026-12-23)
+
+- **Why:** three ride notes on one morning (e98847fd Weteringschans "door not at street levle", 3aa19bd8 and 16d61410 "not on ground").
+- **Whole blocks held up by their yard:** a house comes down to the pavement at its street walls, but no other wall was let more than 0.5 m under its
+  ground, so a garage deck behind kept the block at the Weteringschans 1.2 m up. A yard wall may go 1.5 m under now (`ownGround/shopBase.ts YARD_BURY_M`);
+  shops keep the half metre, because their other walls can stand on a street. `house-fronts.json` rebuilt: 8,882 houses.
+- **Bare wall under every door:** a wall reaches down to a falling pavement and its door does not, and the plain painted door stands 24 cm up its cell.
+  Every street door of a generated house has a stone step whose foot reaches down with the wall (`doorFoot.ts`), on its own allowance, so no house changes
+  its other parts. Stoops, raised entrances, porches and shops bring their own.
+- **Counted** on the 171,805 doors near a cafe table: more than 15 cm up 14,567 to 13,526, more than half a metre 3,833 to 3,173; those stand on their step.
+  What is left lies between two streets at different levels, which one storey line cannot both meet.
+
+## Balcony brackets, corner sign boards, a panelled block and black corners (2026-12-23)
+
+- **"supports too narrow" (bf9e3654, Nassaukade 145):** an earlier pass made the brackets 16 cm wide and the picture did not change. Every face across
+  that width was wound inside out (`buildingRecipe/oudWest.ts`), so the game drew only the thin sides, for timber, stone and iron brackets alike.
+  Twelve installed blocks have such balconies and are exported again; a test now checks that every bracket face points outward.
+  Damrak 31-32, Helmersstraat 79-97, Ten Katestraat 25-31, Ruyschstraat, Ruysdaelkade and Schuytstraat also took small kit changes made since
+  their last export. In Schuytstraat a flat canopy over Gall & Gall is gone and the balcony shows, as on the photo.
+- **"blank brown boxes" (886a199c, Jan van Galenstraat 173):** two rules worked against each other. The corner rule gives the wall between a shop's two
+  faces the shop's board without letters; the rule against empty boards then painted that board out in flat wall colour. A shop with a name keeps
+  its board there now (`cornerBoardOf`). Counted over
+  every shop tile: 258 corner shops had such a painted-out board.
+- **Kinkerstraat 31 and 242 (Sun City):** main already took the front's colour round the corner (`sidesFollowFront`), so an own version of that was
+  dropped. Added on top: the measured black instead of the roof's blue-grey, and the white blind windows (`blindCorner`).
+
+## Café tables clear of doors and steps (2026-12-23)
+
+- **"floating tables, blocked doors" (3fee40d1, Beursplein):** the permits do not say where the doors are. `npm run terraces:doors` now lists every
+  street door the game draws near a terrace (`doorProbe` in `threeBuildingMesh.ts` for drawn houses and live shops, the `door` material of a placed
+  model) and `npm run terraces:clear` keeps the way out free: 1.6 m deep, measured from the end of a model's steps.
+- **Citywide:** 280 of 18,983 pieces stood before a door and 56 sets inside a model's steps or deck, on 221 terraces. 143 slid aside within their own
+  permit, 193 had no room and are gone; 21 small terraces (most of them one table before the door) are left without furniture. Run again on the
+  shop doors of 23 December: those had moved, and 154 pieces cleared for the old doors stood before a new one.
+- **It cannot come back unseen:** `npm run check:terrace-doors` (gate, part rest, about 4 minutes) lists the doors afresh and counts the pieces in
+  the way. The counts are pinned in `scripts/terraces/in-the-way.json`, both at 0, and may only fall.
+- **What went wrong on the way:** the first step rule used a half-metre grid and any low surface, so it took good tables from under flower boxes
+  (Hans en Grietje) and from a wall's foot (Apollo hotel). Only level parts that rest on the ground count now.
+- The six tables on the Beurs landing are part of the model; the landmarks lane moved those (PR 655).
+
+## The empty column on the Nieuwezijds Voorburgwal (2026-12-23)
+
+- **"looks stretched also why empty column?" (f46f3753):** PR 605 fixed a neighbour, not the house David marked; checking the live game against
+  the mark in his note showed it. The red house (0363100012171028) has a 9.2 m front that BAG traces as 0.9 + 1.1 + 7.2 m, the middle piece 13 cm
+  back. Pieces that short hold no window, so 2 m stood bare.
+- **Now** a short piece up to 25 cm behind a front that is level at both its ends is drawn flush, as one wall (`flattenRecesses`). On the
+  footprints alone that is 160 buildings. Joining every stepped front (`?steppedFronts=1`) lost its blind earlier and stays off.
+- **What went wrong on the way:** a wall cut by a neighbour must stay as traced, because the cut is measured from the wall's own start
+  (0363100012237728 opened by 0.9 m). The seam check now also counts a piece as closed when a wall of up to 25 cm before it covers it.
+  Open seams on eight tiles, 45,063 buildings: 254 before, the same 254 after.
+- **Live look at PR 604 and 605:** 474a38e2, 7bc94695, 1e6caf10 and 9f736f75 closed. 3fee40d1 stays open: the tables stand on the ground, but before the doors.
+
+## Paint on the herring stall, and what does not help flicker (2026-12-22)
+
+- **Stubbe's Haring needed detail (2203c245):** its bare back wall has the red word and tags of the 2025 photo, the seam at counter height and a darker
+  roof. An earlier pass left the paint out because it changes between photos; the stall is painted over in every one, so blank was the wrong pick.
+- **New in the kiosk kit:** decal shape `outline` (any closed line with holes), for painted walls on any stall.
+- **`?thinFade=pixel` does not help** (aabfa8b4, 7f9ec75c; `scripts/frame/crawl.ts`): 4.26 to 4.18 % and 2.23 to 2.25 % of the pixels beyond 40 m
+  flicker, so it stays off and is not worth timing.
+
+## Eendrachtstraat 10-24: a whole block, not a gym (2026-12-22)
+
+- **"Does Happy Bodies really take up the entire street?" (f80c544f):** no, about 28 m of a 95 m building from 1993. It is a large recipe now
+  (`eendrachtstraat-gym`), read off leaf-off 2017 crops, with the tenants from 2025. The two street walls and the towers' street sides pass the
+  likeness check. Three groups are installed as inferred, each with its reason in the catalogue entry: a 2.4 m bay of loggias, the east tower's side
+  and the west wing (a tree trunk stands in front of it).
+- **New in the large kit, for any building (absent = the same bytes):** `bowBalconies` (a stack of round balconies with canopy, column and brick
+  skirt, `blockBuilding/bowBalcony.ts`); `hallDoors.w / at / frame` (a glazed arch wider than its bay); a ground `ribbonStoreys` band beside
+  hall doors; `bayWindows` on storeys that also hold loggias or balconies in other bays (their pattern entry is `w: 0`); `groundPiers.h`.
+- Not drawn: the dark entrance recess under the round balconies, the concrete corner columns and the bow windows on the towers' top storeys.
+## Shops hidden by custom models (2026-12-25)
+
+David's notes on Mister B, Soundgarden and the Haarlemmerplein: a model that replaces a generated building takes its shop
+front with it, and the live shop layer draws only where the model has a retail bay. 655 shop pands on record were hidden that
+way (530 in hand-made models, 99 per-house, 26 block faces; the P.C. Hooftstraat baked-room faces are left out on purpose).
+`check:hidden-shops` counts them and may only fall (`src/canalRecall/retailBays/hiddenShops.ts`). David said yes to cutting
+them all (2026-12-25), with a plan first for hand-made landmarks (museum cafés stay behind their own entrance; famous interiors
+get their own room). First step: 39 per-house models that the house-bays lane had converted to retail slots but never
+reinstalled; reinstalled and published. 655 -> 616 (613 once the three hand-fitted landmarks count as shown).
+First step for hand-made models, group A of the approved plan (David 2026-12-25 14:44 UTC "Sounds good"): 72 ordinary
+shop floors opt into all-glass apertures (`allGlass` in `scripts/retail-bays/allow.json`). Their ground glass, builder-tagged
+or not, and the flat `dark` panels many builders drew for a shop window become apertures; the pane's own pand gives its live
+tenant. Two rules came from the pictures: a pand point tenant (one shop, no unit spans) fills only the panes within 9 m of
+the pane nearest its point (`POINT_TENANT_REACH_M`; Heinekenplein is one pand and lettered one chemist into 24 windows), and
+a tall, narrow pane at the model's lowest sill is a door, not a shop window (a separate reviewer caught a lit side door on
+the Haarlemmerplein). 13 models matched no tenant (list in TODO 11c); 6 were refused (open mode needs a builder void, or
+protected). 613 -> 533.
+Group 14 (integrator): gunters-meuser (PR 749) opens GUNTERS EN MEUSER through its own shop glass (allGlass). eden-hotel's
+Brasserie Flo stays hidden: the allow list refuses the hotel as protected until David clears that one name.
+Group B, first batch (row by row against 2025 street photos, a separate reviewer reading game beside photo): 12 rows tried,
+4 open (prinsengracht-186-192, singel-480-500, keizersgracht-431-453, keizersgracht-486-506). `skipApertures` in an allow
+entry drops an opening the photo shows is not shop glass (Mister B's blue garage doors). Held: epen-roelof-hartstraat (the
+model has small house windows where the photo shows wide shop fronts: builder work), prinsengracht-230-246 and -375-411
+(photo did not show the opened panes), oostenburgergracht-west and singel-387-401 (pose did not show them), kleine-komedie,
+geldersekade-2-16 (no glass), oudezijds-achterburgwal-74-82 (open mode). 533 -> 519.
+## Ten more modern buildings that riders pass often (2026-12-25)
+
+- Roeskestraat 115, Buitenveldertselaan 5, the corner of 1993 on the Bilderdijkstraat, the white block of 1985 on the Dapperstraat, Kamerlingh Onneslaan 97, the school on the
+  Zaandijkstraat, the boat club on the Hobbemakade, the flats with the steel tulip on the Marcantilaan, the garages on the Veemarkt and the workshop at Papaverweg 36. Same
+  method and kits as "Fifty-three modern buildings" below. Count: 20,548 of 133,613 (15.4 %).
+- **Letters:** `wallWord` in `zaandijkstraat-hobbemakade-builder.ts` sets lower-case letters on a wall from the outlines of `letter-outlines.ts`; the other wall lettering knows capitals only.
+- **Goods of a hidden shop:** the shared-goods rooms asked whether `<pand>:part1` was hidden, while hiding goes by the pand. So a shop in the second piece of a building of two
+  heights kept its stools and walls inside the model that replaced it (seen at Hobbemakade 122; about 67 replaced buildings), and never took its building's lift (266 shops).
+  `roomOwnerId` in `roomKit/slots.ts` names the pand; `layer.test.ts` holds it.
+- **Left out:** the car hall at Johan van Hasseltweg 51 builds, but eight of its walls are plain without a photo that proves it. It waits on branch `claude/coverage-batch-5`.
+## Five more markets on their numbered pitches (2026-12-25)
+
+David's rule is to apply a fix citywide, so the markets with the same kind of decision got the same treatment.
+
+- **Built:** Dappermarkt (175 pitches, Gemeenteblad 2025 nr. 446390), Westerstraat on Monday (139, 2026 nr. 209909), Lindengracht on Saturday (224, 2025 nr. 420920),
+  Haarlemmerplein (32, 2026 nr. 213624) and Plein '40-'45 (150, 2024 nr. 286837). Plans in `pitchPlan.ts`, middles in `pitches.json`.
+- **Left alone,** because the photos show another market than the map: Tussen Meer (2023 nr. 443010 draws rows on both sides of the street; the panoramas of 2019 and
+  2025 have one, along the arcade) and Lambertus Zijlplein (2024 nr. 420745 is for a temporary place on Plein '40-'45).
+- **Westerstraat stood the wrong way round.** The aerial of 2022 was flown on a Monday: the canvas edges and the shoppers are in the middle, the vans outside. The
+  rows now face each other over that walkway.
+- **Dappermarkt:** the aerial of September 2024 shows the canvases up to 3 m further into the street than ours; the rows went 2 m forward.
+- **Lindengracht:** the map draws the house blocks as plain rectangles, so the order and the gaps are the map's and the places lie between the real side streets (1.5 m at worst).
+  The rows stand behind the trees instead of breaking at each one: 217 stalls and wagons where there were 83.
+- **Squares:** numbers from the map, places from the canvas on the 2026 aerial (`traced-rows.json`, republish that first, then `real-pitches.ts --only=…`).
+- **One wagon over pitches let together** (`wagons` in the plan): fish, fries and chicken on the Dappermarkt, the four on the Haarlemmerplein's aerial, three on the Lindengracht.
+- **Empty pitches** (`blocked`): six where the way round the Dapperplein crosses the market, two at the Brouwersgracht corner of the Lindengracht.
+- Long blocks have no room for our 4.3 m frame step: `GROW` lets the canvases overlap a little, and every other stall stands 5 cm back so that two never share a plane.
+
+## Vijzelgracht, Kloveniersburgwal 77–103, Kattenburgergracht and Nieuwe Herengracht, house by house (2026-12-23)
+
+- **19 models, 62 buildings:** both sides of the Vijzelgracht (1–63 and 2–26), Kloveniersburgwal 77–103, Kattenburgergracht 3–17 and Nieuwe Herengracht 14–20.
+  Measured on straightened panoramas (heights from across the water or the middle of the street, doors and cellars from close by) and checked against 3DBAG.
+- **Live shops on the Vijzelgracht** (David's yes of 23 December 2026): seven models leave their shop windows open. A bay has to be 1.8 m high or more with a sign
+  slot above it; three narrower ones stay plain windows. A name painted on a front must not stand where the live name comes: "Antiek" on 39 showed behind it.
+- **`hip-block-kit.ts`:** free-standing blocks. `hipBoxes` gives every house in a block its own tiled hip and mitres the shared one, `prisms` bends a corner,
+  `raiseBoxes` lifts a wall over its neighbour. The orphanage at 2 is one mitred U.
+- **Side walls:** each of these rows ends on a side street, so the ends are drawn from photographs square to them. Six walls that are blind on the photo are
+  listed one by one in `blank-walls-confirmed.json`, each with its photo.
+- **Left out:** rear walls and courts are inferred; carving is plain relief; the carved name over 97 cannot be read whole on the photos.
+
+Main had meanwhile modelled two of these buildings alone: `plein-herengracht` (Nieuwe Herengracht 20) and
+`modern-vijzelgracht-51` (Vijzelgracht 51-55). Compared beside the street photo, the rows were closer, so the two single
+models are held (2026-12-25).
+
+The shop names follow the photos: at Vijzelgracht 3-5, 13, 19, 43 and 59 the name is on the glass, not on a board above it,
+and the awnings of 35 and 59 hang higher, clear of the names (2026-12-25). `model-dates.ts` had stopped every model build at
+the end, before the openings gate: the git history it reads had passed 1 MB.
+## Canal cruise landings at Damrak, Rokin, Prins Hendrikkade and Stadhouderskade (2026-12-25)
+
+- **Asked by David on 2026-12-25** ("Moorings yes") after the one at Leidseplein. 13 landings with some 30 boats: six piers of three companies on the Damrak,
+  the landing house on the Rokin, four on the Prins Hendrikkade, and on the Stadhouderskade the ones by the Max Euweplein and before the Rijksmuseum.
+- **Only what is there:** every pier, hut, pontoon and boat was read off the 2026 aerial photo and then on street and canal panoramas.
+- **Three-storey houses in the water:** the city's building register holds the ticket houses as buildings, so the game drew brick houses on the piers.
+  `pands` on each landing (`streetIcons/cruiseDocks.ts`) hides those boxes; the landing draws the real hut in their place.
+- **How they are written:** one icon per landing, in metres over the water, from parts (deck, ramp, rail, cabin, parasol, boat). Lettering is one painted
+  sheet per company (`engine/dockSigns.ts`), without prices. About 55,000 triangles in all, drawn within 500 m. `?cruiseMoorings=0` turns all off.
+## Nine more weak landmarks rebuilt, round 10 (2026-12-23)
+
+- `flevoparkbad`, `krakeling-passeerdersstraat`, `atrium-zuidas`, `noorlander-bellamystraat`, `jan-swammerdam-complex`, `oude-turfmarkt-139`,
+  `prins-hendrikkade-96-107`, `wittenburgergracht-5-71` and `binnengasthuis-kloveniersburgwal`, from municipal panoramas.
+- **Kloveniersburgwal:** the loose white slab was the front of pand 0363100012171168, a house of its own that the game already draws. It is gone from the model.
+- **Old gymnasium:** the De Krakeling letters are gone since the theatre left; the row widths in its elevations file come from the panorama of 2024-12-16.
+- **Bellamystraat** has its own builder now; `noorlander-hasebroek-builder.ts` only draws the Hasebroekstraat.
+- **Hotel Mosaic:** the roof ladder makes the model 29.9 m high. The silhouette guard would keep 7,900 far triangles for it, so it is skipped.
+- **Blank walls:** seven patches are confirmed, each with the panorama that shows it.
+- **Prins Hendrikkade:** two adjoining shop bays of number 97 are one bay now: world cells and `retail-bays.json` need their rebuild.
+- **On main of 25 December:** the westernmost diamond windows of the Roeterseiland's round corner moved 0.5 m inward, because their glass ran past the end of the wall.
+  `neckGable` can cut attic lights through its neck (`lights`); two houses on the Oude Turfmarkt use it. Holland Casino left the set-in list: its windows are cut by its builder.
+
+## Twelve more weak landmarks rebuilt, round 9 (2026-12-23)
+
+- `madame-tussauds`, `nfta-markenplein`, `roeterseiland-rec-a`, `fire-station-willem`, `zeeburgerdijk-59-109`, `republica`, `ketelhuis`, `muiderkerk`,
+  `westerdok-4`, `de-balie` and `sint-nicolaaslyceum`, from municipal panoramas. The new `monk-amsterdam` follows in its own change, with its yard wall.
+- **Roeterseiland:** the round canal corner is grey metal with diamond windows (photo of 2021-03-18), not a blank dark wall. The towers' short sides have
+  one bar per light, to stay under 500 KB.
+- **Westerdok:** the three raised boxes are `standoffDecks`. The court side of the east box partly follows the 3D BAG edge, no photo shows it. Shopfronts moved:
+  world cells and `retail-bays.json` need their rebuild.
+- **Zeeburgerdijk:** the brick colours are medians from the photos. A flat review sheet shows the shaded north front much darker than the game does.
+- **Blank walls:** five patches at Republica and the lyceum are confirmed, each with the panorama that shows it.
+- **Far forms:** caps for ten of the twelve; the silhouette guard is skipped for the Muiderkerk.
+
+## Eight more weak landmarks rebuilt, round 8 (2026-12-23)
+
+- `jewish-museum`, `fire-station-hendrik`, `sportstraat-gratama-noord`, `stuyt-hilligaert-zuid`, `amsterdam-in-motion`, `zuiveringshal-west`,
+  `holland-casino-amsterdam` and `pathe-city`, from 2018-2025 panoramas.
+- **Gasworks halls** share `scripts/landmarks/gasworks-kit.ts` with De Krakeling, whose model did not change. The old Zuiveringshallen builder is gone.
+  `check-zuiveringshallen-geometry.ts` asserted the old shape: it now finds the wing's surveyed 10.55 m ridge itself, allows the shared end gable's
+  finials (20.28 m) and the landmark budget of 40,000 triangles.
+- **Pathé City** stands on its surveyed BAG footprint now, a few metres from where the old model stood; `cinema-palace-builders.ts` had no users left and is gone.
+- **Holland Casino:** the old model gave it houses and a glass front that belong to its neighbours. The Lido canopy is open underneath (`standoffDecks`).
+- **Sportstraat north:** ten live shopfronts moved to the photographed piers; world cells and `retail-bays.json` need their rebuild.
+- **Far forms:** caps for all eight; `pulitzer-amsterdam`, `valkenburgerstraat-69`, `roodenburgh-surinamestraat` and `nieuwe-achtergracht-129` got lower ones
+  to keep the set average under 14.1 KB.
+## 25 December 2026: the Houthavens' west side
+
+Six blocks by the Danzigerbocht and the Rigakade replaced: Salt (Danzigerbocht 39), Danzigerbocht 41 and 45, Rigakade 20, Koivistokade 60-82 and the
+student hotel (Archangelkade 20). They were `recipe-large` models described from one photographed front, with 18 blank street walls between them. Every wall on a
+public street is now read from straightened Gemeente Amsterdam panoramas, the massing from 3DBAG; walls no public camera sees repeat the design of the ones it does.
+`newbuild-kit.ts` got `offset()` (an outline pushed out, corners mitred) and `deck()` (a slab right round a building with its rail). Rigakade 20 carries its own
+grass bank: 3DBAG puts its ground 1.3 m over the street, the game's ground there is flat. Tenants' names are left out, house numbers stay.
+
+## Stettineiland: 120 houses in four rows (2026-12-23)
+
+David: "some of the islands of houthavens have a repeated look, maybe will help you model the whole thing".
+
+- **Two designs, one file:** `scripts/landmarks/stettineiland-rows.ts` draws a row from its house widths and a list of groups (`tall`, `dormers`,
+  `low`, `wide`); the four builders hold only those lists. The rows across the inner street are the same drawing in mirror image.
+- **The inner street is open.** The register has two garages under it (247673, 249553), already on the underground list; the footbridge path
+  crosses both western rows through their real slanted gaps.
+- **Colour:** a stated brick stronger than chroma 48 counts as painted enamel (`capModelBrick`) and skips the brick cap, so the two water-house
+  blocks (`stettineiland-north`, `-south`) drew bright orange. No other new Houthavens model is over the line.
+- **Kit:** `newbuild-kit.ts` now names every opening written down by hand that cannot be cut (past its wall, over its top, over another one).
+- **Same cause elsewhere:** plain walls on large ordinary buildings that were described from one photographed front: 86 buildings, 232 walls seen
+  from a street outside the Houthavens (`check:blank-walls`), being worked through with photographed windows (PR 619).
+
+## Houthavens: 38 buildings from photographs, passages open (2026-12-23)
+
+David, riding there: "why no windows? houthavens needs a redo", "I think a cut through?", "there should be a custom building here with a hole".
+
+- **Cause of the blank walls:** these panden were `recipe-large` models whose description held one photographed quay front; the other walls fell
+  back to plain brick. The gate block and the Haparanda had no passage because a recipe cannot say one. They are hand models now, with every wall
+  read from its own panorama strip (`blank-walls-confirmed.json` lists the nine that are plain in the photo too).
+- **Shared kit, `scripts/landmarks/newbuild-kit.ts`:** post-2005 blocks in a few lines: `buildMass` takes any outline with a design per wall and an
+  open passage, `buildRow` a street of houses, items are windows, bays, loggias, balconies, gates and doors, all cut in. It prints `DROPPED` when an
+  opening stands across a seam or past the end of its wall; dropping them silently had cost two buildings a column of windows.
+- **Passages you can ride through:** Houthavenkade under pand 247232 (6.5 m clear, on columns), HAPARANDA through 247438, and the road under the new
+  building on the Houthavenweg (255140, still going up in the 2025 photos, so its heights are estimates).
+- Left out: 092285 and 571467 on Karlskrona-eiland (in scaffolding on every photo). Tools and one config per building: `/mnt/project-files/houthavens`.
+## Monuments stand on the ground round them (2026-12-25)
+
+- **Report:** David on the What's New picture of the National Monument on the Dam: "floating". The lowest step hung over the paving with its shadow under it.
+- **Cause:** a hand-built model stands on the lowest ground within 3 m of its middle. The height survey holds the monument's round steps as a mound of 1 m, so the
+  model stood on top of its own steps, 0.94 m over the square. `stage-model-bases.ts` left every monument over 6 m wide out ("a foot instead of walls" was for small ones).
+- **Fix:** a wide monument is measured along its edge (`landmarks/modelEdge.ts`) and comes down when half its edge hangs over 0.3 m, onto the
+  pavement, which is drawn 0.14 m over the survey (0.80 m down here). Of 15 wide ones two
+  move: this one, and the Holocaust Names Monument by 0.1 m, whose foot ended just over the pavement at one end.
+- **Its name** was printed on the paving 19 m before the pillar, where its map point lies. That name and two others (Slavernijmonument, Mama Baranka) now stand on
+  their monument (`labels/monumentLabelPoints.ts`); the other 15 modelled monuments with a name were within 5 m or, the Homomonument, among its parts.
+- **Why no check caught it:** `check:floating-parts` looks at a model alone and calls whatever touches its lowest 1.2 m grounded; it never sees the game's ground.
+  `check:hovering-models` lays every model's foot on that ground. 203 of 1,488 have daylight under some wall, all buildings, most between a street and a lower yard
+  or quay; the list may only shrink, and a monument may not be on it. Longer feet for buildings are in PR 687.
+## The floating flower market, stall by stall (2026-12-23)
+
+The Bloemenmarkt was one stall copied sixteen times: a green and grey striped wall on the canal, coloured cubes on the street. `bloemenmarkt-stalls-builder.ts`
+now has a row per stall in `STALLS`, read from the boat panoramas of 2017 and 2021 and the street ones of January 2025.
+
+- **Canal side:** most owners hung a life-size photograph of a flower stall behind their glass. `print()` draws those as flat patches of leaves, packets and
+  blooms on the wall, two triangles each. 610 is milky plastic, 608 and 628 silver foil, 620 and 624 cream panels, 602 blue panels on a timber hull.
+- **Street side:** open shops 6.6 m deep with shelves, benches, racks and buckets. 622 to 624's four painted house gables stand on 624.
+- **Roof:** the aerial photograph shows four of the sixteen with a flat roof behind the first metres.
+- **Milky sheets use the `brick` slot name with a paint tag,** because `canopyGlass` and `white` are read as windows by the opening check.
+- Guessed: how the goods stand inside each shop.
+- 51,000 triangles and 724 KB for 216 m of market, so it has its own line in `OVER_BUDGET`; the first far model is 389 KB, the second 22 KB.
+## Shop names on hand-made buildings can be read again (2026-12-25)
+
+David, on the What's New pictures: "cool blue looks bad, cane and grain sign looks bad", "bad sign" (Carl Denig), "signs look a little off" (the Albert
+Heijn corner on the Beethovenstraat). The three buildings redrawn from the 2025 street photos, and the causes looked for in all 382 models that carry a
+name: about 27 had one that was hidden, cut, too small or drawn twice. 18 more were corrected.
+
+- **`storeSign`'s y is the foot of the letters**, and builders used it as the middle: names rose over their board and under the canopy. `boardSign`
+  (`store-sign-kit.ts`) centres a name on its board and stops the build when it does not fit.
+- **Names in plain type where the chain's drawing was there** (`data/retail-ground/chain-logos`): Albert Heijn on eight buildings, Coolblue, Pearle.
+- **The live shop drew its own window bars through a name on the glass.** A bay may now say its own `glass`: pane width, crossbar height, foot, frame
+  colour and dark top lights (`BayGlass`, `retailBays/types.ts`). A bay without it draws as before.
+- **`npm run check:shop-signs`** (23 s, part of the gate) counts names hidden by another part of the building, cut by window bars, too small, or lettered
+  twice. `scripts/shop-signs/known.json` may only shrink. It holds graffiti strokes and the like, and 33 live name boards behind an awning of the model (TODO).
+## Real doors on 44 landmarks that had none (2026-12-25)
+
+David's ride note "doors look weird" at De Ateliers. The triage of 22 December names a missing door on 189 of 1,562 custom models: 120 landmarks, 58 large
+ordinary buildings, 11 block faces. This does 44 of the landmarks, 126 doors.
+
+- **Reading** (`scripts/landmarks/door-from-photo.ts`): each door is a point on the wall, a size, leaves, colours and the panorama it was read on, in
+  `<id>-doors.json`.
+- **Building** (`scripts/landmarks/photo-doors.ts`, after the set-in pass): the wall is cut open and the door stands 24 cm back in it. On the wall it would count as
+  a sticker. A 6 cm strip of wall stays under the door, or the openings check reads it as past the wall.
+- **Left out**, the doors do not fit the wall their builder draws: Jeruzalemkerk, De Dolphijn, Hemp Gallery, Rialto, Sexmuseum, Burgerweeshuis, the Osdorp fire station,
+  the Leonardo Rembrandtpark, the Amsterdam Museum, the Witte Boei, Jacob Bontiusplaats 9, the Granaatstraat. The Conservatorium van Amsterdam got its own rebuild.
+
+## Eight more landmarks rebuilt from photos: Amstel Hotel, Fatih Mosque, NDSM warehouse, Nieuwe Doelenstraat 12 and more (2026-12-23)
+
+The next eight from the 22 December triage, measured like the two groups below. Per building, what the old model had wrong or what is special now:
+
+- **Amstel Hotel, Conservatorium Hotel:** every window cut in, courses and cornices from `street-course-kit.ts`; the Conservatorium's glass hall is see-through.
+- **Institute of Social History, Hotel Jakarta:** the plain walls are plain on the photos too and are confirmed in `blank-walls-confirmed.json`.
+- **Fatih Mosque:** pointed openings (`Hole.pointed` in `masonry-front-kit.ts`). The church is cut out of the 3DBAG shell and the rest closed again with `capCut` in
+  `shell-carve.ts`. The dark brick houses beside it were one bare red wall.
+- **Rijksakademie:** 3DBAG puts the eaves of the front range a metre too high, so that range is drawn by hand. The Singelgracht side was one blank wall. Its west side and
+  the courts cannot be seen from a street and stay plain.
+- **NDSM warehouse:** all four sides, 570 m of front, are measured. The footprint file was turned 0.4 degrees against true north, up to 0.7 m at the corners; it is fetched
+  again. The faded company names, the four white letters N D S M, the Vervako sign and the round sign on the water side are real. The graffiti is invented on purpose: the
+  real walls are painted over all the time. The old geometry script tested the earlier shape and was run by no gate, so it is gone.
+- **Far models:** all have a cap in `LOD2_MAX_TRIANGLES_BY_ID`.
+- **Nieuwe Doelenstraat 12:** the street front was drawn mirrored. It is measured from the water side, 1.2 m under the pavement of the street, and the game lays both sides
+  level; `reheight` in `shell-front-kit.ts` stretches its storeys down to the ground, so the stone portal stands on the pavement.
+## Post-war balconies with a door and a railing you can see (2026-12-25)
+
+David, on the What's New picture of the Burgemeester De Vlugtlaan: "balconies look too low".
+
+- **Measured first** (straightened fronts, `scripts/postwar-fronts/rectified.ts`): a slab's top is 0.52-0.80 m under the sills beside it, 0.70 on the
+  loggias, where nothing leans forward. Ours was 0.74, so the slab was not the fault; it is 0.70 now. The rail is 1.0-1.07 m high in the photos.
+- **What was wrong:** no door, only a dark panel under an ordinary window, and a rail of 6 cm with 3.6 cm bars, thinner than a pixel from across the
+  street. What was left to see was a shelf under a window. `STACK_DOOR`: one door leaf from the slab to the window's head, in the place of the
+  casement where the window has one. Bars are 5 cm every 21 cm, with side rails (`EXTRA_BUDGET.balconyStacks` pays for them).
+- **That block has no balconies on the street.** The draw puts them on 56 % of such flats, and it overruled our own reading of this front. Fronts
+  read as bare (64 pands) now go into `read-fronts.json` through `build-read-fronts.ts`, which the generator already obeys.
+- **City:** 9,744 generated flats draw these stacks (6,245 of 1945-84, 3,499 of 1985-2004; `census.ts`). The 281 long slabs with a full-length
+  balustrade are unchanged.
+## Stalls on the city's own numbered pitches, and skirts closed to the ground (2026-12-25)
+
+David: "is there a register of the actual stalls or are ours kind of random?", "Real pitches yes", "gaps in the skirt look bad".
+
+- **The register:** the city publishes a layout decision per market with a map of numbered pitches. Albert Cuyp:
+  [Gemeenteblad 2026 nr. 344512](https://zoek.officielebekendmakingen.nl/gmb-2026-344512.pdf), 264 pitches. Ten Kate:
+  [Gemeenteblad 2026 nr. 206713](https://zoek.officielebekendmakingen.nl/gmb-2026-206713.pdf), 86 pitches in three blocks (we had only the middle one).
+- **Where:** each map panel was fitted to the building register's outlines; the middles are in `scripts/data/markets/pitches.json`.
+  `scripts/markets/real-pitches.ts --publish` puts them on the kerb lines (`side.pitches`). Run it again after `build-lines.ts` or a hand edit, on the
+  lines without pitches. Its `STEP` table moves eight blocks 0.2-1.4 m for street trees and one side path.
+- **What:** `pitchPlan.ts` holds the named trades (55 pitches on the Cuyp, 40 at Ten Kate), where baking is allowed and where a trader may bring a
+  trailer. The rest keep the random mix, within those rules and the
+  Cuyp's caps ([nr. 344530](https://zoek.officielebekendmakingen.nl/gmb-2026-344530.pdf): two spring roll stalls, three for fries, five for stroopwafels). Pitches side by side for one trade share a canvas and a board. The decisions name no
+  firms, so the boards don't either. Pitches 60, 89, 91, 220 and 222 are benches on the map (the text also lists 89 and 91 for fish): no stall.
+- **New stalls** (`officialLooks.ts`): fried fish, churros and oliebollen, souvenirs. Only a decision places them (`CHANCE_LOOKS`).
+- **Skirts, all 21 markets:** three causes. The cloths ended 2-5 cm above the stall's foot and 8-10 cm short of the posts, had no ends, and a
+  stall stands at one height on a sloping street. Trailers and wagons stood open on their wheels, with the goods' own cloth showing below as a ragged
+  edge. `drape()` in `stallKit.ts` now runs every skirt 0.3 m into the paving, so the street trims it, round both ends, and to half the frame pitch, so
+  neighbours close up. Held by the test "gaps in the skirt look bad".
+## The bronze lizards by the Leidseplein (2026-12-25)
+
+- **Blauw Jan** (Hans van Houwelingen, 1994) had an info card but no model. `streetIcons/lizards.ts` now draws 35 of the 40: 15 on the granite rim, 20 on the lawn.
+  `?lizards=0` leaves them out.
+- **Places:** read off the 2026 aerial (PDOK) and checked against panoramas of 2024-12-11 and 2025-07-14 laid flat on the rim's plane. Heads and poses follow the
+  panoramas where they show, else the Commons photographs; those were looked at only, nothing is copied from them. The other five are not in sight from the street.
+- **The bed:** the game had a flat patch of grass. It is now 0.43 m up in a granite rim of 0.45 m, with the wall over the parking's ramp and the ventilation ring. The ramp
+  itself is still flat paving in the game.
+- **Shading:** `IconSoup.done(60)` gives rounded normals; without the argument a street icon is flat-shaded as before. The whole bed is one draw of about 55,000 triangles, within 300 m.
+## Mistral's tenant changes checked on street photos (2026-12-25)
+
+Mistral's job A (branch `mistral/shop-tenants`) listed 20 web-checked tenant changes on six shop streets. Each was read on
+the newest street panorama (`scripts/landmarks/front-photo.ts --street`) against the game's own rows and units. Five hold and
+are note fixes (`tenants-20261225`). The four "wrong house number" claims were the extraction's own mistake: on shared panden
+the game already letters each unit at its own place (Pearle at Kinkerstraat 209, Takumi Ramen at 140A-142, Beijing Massage
+beside Universal Nails at 317, HEMA at Ferdinand Bolstraat 93A), so `mistral/fixes-a-b`'s Specsavers swap at 209 is wrong.
+Verdicts with photo dates: /mnt/project-files/retail-bays/tenants-20261225/verdicts.json.
+## Trees, street furniture and the coverage page in tile bundles (2026-12-25)
+
+- **Why:** with the street tiles packed the site stood at 18,996 of the 20,000 files its host takes, and the pull requests waiting that day add about 1,500. It is about 17,850 now.
+- The single tiles stay in the repository, since some thirty builders and audits read them, but not on the site. The game reads bundles made from them (`tileBundles.ts`; `npm run tiles:bundle`):
+  two by two for trees and furniture (898 files to 285), four by four for the coverage page (272 to 30). A bundle holds a line per tile, so a tile that arrives still costs one tile's parse.
+- **After any script that writes one of those sets, or a merge that touches one:** `npm run tiles:bundle`. `check:tile-bundles`, in the gate, fails when they differ.
+- `roads-v1/cells` (version 2) is off the site too: the game reads `cells-v3`, so `?roadSlivers=0` finds no surveyed roads on the live site.
+- Next candidates if it fills up again: `planting-v1` (715), `overview-tiles-v1` (816), `elevation-v1` (607), `ridge-axes` (261).
+- The What's New note about going back to the older shop interiors is gone: that change was undone the same day.
 ## 2026-12-25: The nightly drive waits as long for the game to start as for the rider
 
 - The driving harness ended before its first drive on 25 December: `openRoute` gave the start-up the default 10 s, on a hosted runner that draws in
@@ -50,6 +798,15 @@
   on its corner, taken over from PR 681 with its kit helpers.
 - **Recorded as bare, with the photo:** seven walls on five models. Two of them (Prinsengracht 499 and 549) are hidden by the house next door.
 - **Still a debt:** the north-west wall of Nieuwe Achtergracht 129 (116 m2) has no street photo.
+## Walls seen only from afar, and the Badhuistheater (2026-12-23)
+
+`check:blank-walls` looked 60 m far, so a big plain wall across water or a park was never counted. It now also looks for walls of 150 m2 or more
+from up to 200 m (`far` in `blank-walls.ts`), with a debt list of its own (`far` in `blank-walls-allowlist.json`) that may only fall. Six such
+walls are plain in the photo too; 49 walls on 32 models are left, mostly hidden behind trees in every photo.
+
+`badhuistheater-builder.ts` replaces the box and floating letters with the round building; its curved wall was read off panoramas unrolled
+around the outline's centre.
+
 ## Cuyperspassage: open end to end, with its foot side (2026-12-22)
 
 - **Fault (David: "broken pavement and a lot of walls when you go through the tunnel"):** the side walls of the raised tracks
@@ -1768,10 +2525,10 @@ ones stood, pediment and frieze, and every window of that front cut into the wal
 was wrong, but the fault is common: the triage of 22 December notes "no door where the photo shows one" on 189 of 1,562 custom models (120 landmarks, 58
 large ordinary buildings, 11 block faces). Those follow in their own change.
 
-## Eleven landmarks rebuilt from photos: Van Gogh Museum, EYE, De Gooyer, Rembrandt House and more (2026-12-23)
-Eleven well-known buildings from the 22 December triage, each measured on straightened Gemeente Amsterdam panoramas and compared in the game before and after.
 ## Eight more landmarks rebuilt from photos: He Hua Temple, Tuschinski, Anne Frank House and more (2026-12-23)
+
 The next eight from the 22 December triage, measured the same way as the eleven below. Per building, what the old model had wrong:
+
 - **He Hua Temple** (`he-hua-temple-builder.ts`): the gate had red cubes for characters and rafters through its sign. It now has three arches, painted beams, tiled roofs
   with swept corners (`chineseRoof`), the characters as solid glyphs (LXGW WenKai TC, `he-hua-temple-glyphs.json`), two wings, the red hall on its terrace and the brick
   house beside it. The rear house on the Molensteeg (pand 0363100012177927) is a building of its own: the ordinary map draws it again. The hall's upper storey and the
@@ -1781,6 +2538,9 @@ The next eight from the 22 December triage, measured the same way as the eleven 
 - **In 't Aepjen:** every timber storey leans out over the one below, up to the hoisting hatch.
 - **Far models:** the set was at its average limit. Felix Meritis lost its own error limit (made for flat windows) and got a triangle cap like the others; three plain housing
   blocks (Rapenburgerstraat 4 and 220, Stadhouderskade 105-114) went from 1,500 to 780 triangles to pay for the new ones.
+
+## Eleven landmarks rebuilt from photos: Van Gogh Museum, EYE, De Gooyer, Rembrandt House and more (2026-12-23)
+Eleven well-known buildings from the 22 December triage, each measured on straightened Gemeente Amsterdam panoramas and compared in the game before and after.
 - **Van Gogh Museum, EYE:** taken over from branch `claude/project-thread-8v15la`, finished and checked.
 - **De Gooyer:** the smock was a round tower. It is now the thatched octagon on the square brick foot, with gallery, tail poles and sails. The far
   models dropped the sails and lattice, so the mill has its own error limits in `landmarkLod.ts` (`LOD1_MAX_ERROR_BY_ID`, `LOD2_MAX_ERROR_M_BY_ID`).
@@ -1797,6 +2557,7 @@ The next eight from the 22 December triage, measured the same way as the eleven 
   `LOD2_MAX_TRIANGLES_BY_ID`.
 - Counts that went down with them: window stickers (eight models, five of them to 0), openings off their wall, blank walls, two hidden houses. The Van
   Gogh Museum's four plain walls are confirmed on photos in `blank-walls-confirmed.json`.
+
 ## Beurs van Berlage: the café tables no longer block the doors (2026-12-22)
 
 David's note 3fee40d1 ("floating tables, blocked doors"). The model had six table sets across the three porch doors (`beurs-berlage-front.ts`). There are

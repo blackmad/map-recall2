@@ -11,12 +11,14 @@
 //   walls     BGT `scheiding` muur / hek at ground level along a rideable BGT plaza (bgt-plazas-v1): the plaza guard
 //             already cuts the plaza at them (bgtPlazas.ts PLAZA_CUTTING_SCHEIDING), so a rider met an invisible wall
 //             (48c3a4fe "need to not get stuck here": the Oosterdok quay's seat wall, 0.6 m on the 2025 panorama).
+//   gates     the walls and gates that close an alley between two houses (alleyGates.ts).
 //
 // The cell file (ground-extras-v1/cells/<key>.json.gz) is in the game's local frame as parks-v1 is (parks.ts encodeLine:
 // whole decimetres, delta-encoded). `?groundExtras=0` (or `window.__canalRecallGroundExtras = false`) draws none of it:
 // a cell without extras builds byte-identical to before.
 
 import earcut from 'earcut';
+import { alleyGate, type AlleyGateKind } from './alleyGates.js';
 import { emptyMesh, vertex, type MeshArrays } from './drape.js';
 import { beam, decodeLine, drapeBisect, fence, flatten, strip, type DrapeBound } from './parks.js';
 import type { HeightFn, Vec2 } from './surface.js';
@@ -26,8 +28,8 @@ export const GROUND_EXTRAS_EXTRACT = 'ground-extras-v1';
 /** How an extra area is drawn: pitch turf (artificial or grass), clay / tartan red, a building site. */
 export type ExtraCover = 'turf' | 'clay' | 'site';
 export const EXTRA_COVERS: readonly ExtraCover[] = ['turf', 'clay', 'site'];
-/** `wall` / `fence`: BGT muur / hek along a plaza; `site`: a building site's fence. */
-export type ExtraLineKind = 'fence' | 'wall' | 'site';
+/** `wall` / `fence`: BGT muur / hek along a plaza; `site`: a building site's fence; `gate` / `bars`: a closed alley. */
+export type ExtraLineKind = 'fence' | 'wall' | 'site' | AlleyGateKind;
 
 export interface GroundExtrasCell {
   version: 1;
@@ -149,7 +151,7 @@ export const PLAZA_WALL_H = 0.75;
 /** A building-site fence (bouwhek): 3.5 m panels, 2 m high, posts on concrete feet. */
 export const SITE_FENCE = { panel: 3.5, h: 2, post: 0.05 } as const;
 
-export interface GroundExtrasStats { turf: number; clay: number; marked: number; walls: number; wallM: number; fenceM: number }
+export interface GroundExtrasStats { turf: number; clay: number; marked: number; walls: number; wallM: number; fenceM: number; gates: number }
 
 /** A site fence along a polyline: posts on feet every panel, a top, middle and bottom rail per panel. */
 function siteFence(m: MeshArrays, line: readonly Vec2[], height: HeightFn): number {
@@ -360,7 +362,7 @@ export function buildGroundExtras(cell: GroundExtrasCell, height: HeightFn, lod:
   const fine = lod === 0;
   const layers: Partial<Record<'turf' | 'clay' | 'paint' | 'furniture', MeshArrays>> = {};
   const get = (k: 'turf' | 'clay' | 'paint' | 'furniture', colours = false) => (layers[k] ??= emptyMesh(colours));
-  const stats: GroundExtrasStats = { turf: 0, clay: 0, marked: 0, walls: 0, wallM: 0, fenceM: 0 };
+  const stats: GroundExtrasStats = { turf: 0, clay: 0, marked: 0, walls: 0, wallM: 0, fenceM: 0, gates: 0 };
   for (const a of cell.areas) {
     if (a.k !== 'turf' && a.k !== 'clay') continue;
     const rings = a.r.map(decodeLine);
@@ -378,6 +380,10 @@ export function buildGroundExtras(cell: GroundExtrasCell, height: HeightFn, lod:
     const pts = decodeLine(l.g);
     const furniture = get('furniture', true);
     const blocked = clip ? (x: number, y: number) => clip.blocked(x, y, l.k) : null;
+    if (l.k === 'gate' || l.k === 'bars') { // chosen where no street or alley runs through: never clipped
+      if (alleyGate(furniture, pts[0], pts[pts.length - 1], l.k, l.id, height)) stats.gates++;
+      continue;
+    }
     if (l.k === 'site') {
       const runs = blocked ? clipBarrierPolyline(pts, blocked) : [pts];
       for (const run of runs) stats.fenceM += siteFence(furniture, run, height);

@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "haparandaweg-247357",
+ "pand": "0363100012247357",
+ "brief": "scripts/landmarks/haparandaweg-247357-brief.md",
+ "signature": [
+  "balcony-stack",
+  "fins"
+ ],
+ "walls": [
+  {
+   "tag": "w01-139",
+   "bearing": 139,
+   "lengthM": 37.9,
+   "centre": [
+    4.879855,
+    52.395666
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00858",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 15.7,
+   "centre": [
+    4.87934,
+    52.3958785
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00735",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-stack",
+     "kind": "other",
+     "where": "eight glazed balconies between concrete bands",
+     "approxSizeM": [
+      6.4,
+      24
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00738",
+     "how": "STACK design"
+    },
+    {
+     "id": "fins",
+     "kind": "other",
+     "where": "party walls of the quay houses standing up as brick fins",
+     "approxSizeM": [
+      18.2,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00738",
+     "how": "four slabs over the front terraces"
+    }
+   ]
+  },
+  {
+   "tag": "w03-320",
+   "bearing": 320,
+   "lengthM": 8.6,
+   "centre": [
+    4.8795485,
+    52.395987
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00739",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-320",
+   "bearing": 320,
+   "lengthM": 6.5,
+   "centre": [
+    4.879483,
+    52.395929
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00738",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

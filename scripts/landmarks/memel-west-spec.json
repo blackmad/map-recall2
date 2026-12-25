@@ -1,0 +1,39 @@
+{
+ "id": "memel-west",
+ "name": "Memeleiland west, two blocks and the bridge over the passage",
+ "heightMetres": 17.05,
+ "galleryView": {
+  "yawDeg": 140,
+  "pitchDeg": 14
+ },
+ "bagYear": 2018,
+ "surveyedSource": "BAG pand 0363100012247159 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 pand(en); fronts read from Gemeente Amsterdam panorama 2025_09_29_07_54_42_00034 (CC BY 4.0), heights 3DBAG (CC BY 4.0)",
+ "identity": {
+  "addresses": "panden 0363100012247159 Memeleiland, eastern block; 0363100012247158 Memeleiland, western block; 0363100012247250 garage under both (BAG)",
+  "monuments": "none (new-build)"
+ },
+ "materialOverrides": {
+  "frame": "#8d8a80",
+  "glass": "#4f626c",
+  "dark": "#2b2e31",
+  "slate": "#4a4b4d",
+  "bronze": "#4b4742",
+  "canopyGlass": "#a9b9bd",
+  "brick": "#a94c3c",
+  "ochre": "#98806a",
+  "pink": "#7d5f54",
+  "red": "#9a5247",
+  "gold": "#d6c5a0",
+  "blue": "#6b727c",
+  "stone": "#f0ece2",
+  "white": "#eeece5",
+  "concrete": "#b1b2ad"
+ },
+ "attribution": {
+  "title": "Memeleiland west, two blocks and the bridge over the passage",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)",
+  "sourceUrl": "https://api.data.amsterdam.nl/panorama/panoramas/2025_09_29_07_54_42_00034/",
+  "modifications": "Original texture-free flat-colour geometry; proportions read from Gemeente Amsterdam panoramas (CC BY 4.0), heights from 3DBAG (CC BY 4.0), outline from BAG (CC0). No pixels or meshes imported."
+ },
+ "northOffsetDegrees": -0.41
+}

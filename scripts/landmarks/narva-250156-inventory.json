@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "id": "narva-250156",
+ "pand": "0363100012250156",
+ "brief": "scripts/landmarks/narva-250156-brief.md",
+ "signature": [
+  "narva-striped-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 22.5,
+   "centre": [
+    4.880092,
+    52.3925445
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000895",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 21.6,
+   "centre": [
+    4.879695,
+    52.392533
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00089",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "narva-striped-corner",
+     "kind": "other",
+     "where": "the corner on the footbridge, white stripes over five storeys and two loggias",
+     "approxSizeM": [
+      8.8,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00081",
+     "how": "stripes() zones and loggias"
+    }
+   ]
+  },
+  {
+   "tag": "w03-320",
+   "bearing": 320,
+   "lengthM": 21.6,
+   "centre": [
+    4.8799605,
+    52.3926415
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00085",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-74",
+   "bearing": 74,
+   "lengthM": 15.1,
+   "centre": [
+    4.880241,
+    52.392735
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000887",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-320",
+   "bearing": 320,
+   "lengthM": 13.5,
+   "centre": [
+    4.880134,
+    52.392761
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00081",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-230",
+   "bearing": 230,
+   "lengthM": 11.8,
+   "centre": [
+    4.8795875,
+    52.3923785
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001596_pano_0000_000401",
+   "capturedAt": "2020-01-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-140",
+   "bearing": 140,
+   "lengthM": 11.6,
+   "centre": [
+    4.87979,
+    52.3923875
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000900",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-140",
+   "bearing": 140,
+   "lengthM": 9.9,
+   "centre": [
+    4.8798845,
+    52.392469
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000898",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w09-140",
+   "bearing": 140,
+   "lengthM": 7.2,
+   "centre": [
+    4.8802315,
+    52.392649
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000892",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
