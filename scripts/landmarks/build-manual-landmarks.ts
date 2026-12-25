@@ -516,6 +516,7 @@ import {buildSilodam} from './silodam-builder';
 import {buildVenueLandmark} from './venue-builders';
 import {buildDelamar} from './delamar-builder';
 import {buildEssoMarnixstraat} from './esso-marnixstraat-builder';
+import {buildMetroEntrance} from './metro-entrance-builder';
 import {buildEuroparkingMarnixstraat} from './europarking-marnixstraat-builder';
 import {buildHirschgebouw} from './hirschgebouw-builder';
 import {buildKalvertoren} from './kalvertoren-builder';
@@ -1576,6 +1577,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='ons-lieve-heer-op-solder')buildOurLordAttic(w,d,helpers);
     else if(id==='silodam')buildSilodam(w,d,helpers);
     else if(id==='delamar')buildDelamar(w,d,helpers);
+    else if(id.startsWith('metro-'))buildMetroEntrance(id,helpers);
     else if(id==='esso-marnixstraat')buildEssoMarnixstraat(w,d,helpers);
     else if(id==='europarking-marnixstraat')buildEuroparkingMarnixstraat(w,d,helpers);
     else if(id==='hirschgebouw')buildHirschgebouw(w,d,helpers);

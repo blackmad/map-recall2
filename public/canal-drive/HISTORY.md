@@ -1,5 +1,23 @@
 # Canal Recall — what is built
 
+## Famous buildings, second batch: towers, metro entrances, Tropenmuseum, library (2026-12-23)
+
+Four metro entrances (Waterlooplein, Mauritskade, Wibautstraat east and west), Pakhuis Wilhelmina with Mezrab, the Rembrandt, Mondriaan and Breitner
+towers, the ABN AMRO head office and the Oosterpark side of the Tropenmuseum. Same method as the first batch below.
+
+- **Central library (OBA) and Conservatorium:** the library stood 9 m too low, because its floors were counted instead of measured. The survey gives 35.4 m for
+  the canopy, 41 and 44.6 for the blocks behind it. Rebuilt from the 2021 water panoramas and the 2025 street ones: stone piers, wooden window frames with
+  sliding screens, the curved glass on the side street, the names as solid letters. The Conservatorium's panes each hang a little askew, so its walls are
+  rows of shallow teeth. Guessed: the closed yard north of the library.
+- **Metro entrances were drawn as houses.** Their outlines are ordinary buildings in the register, so the generator gave them a front door.
+  `metro-entrance-builder.ts` draws the glass, the concrete and the pole with the M.
+- **Shared parts:** `pier-grid-kit.ts` (a stone grid with panes set back), `glass-storey-kit.ts` (glass storeys with pale floor edges on any outline).
+- **Heights and outlines from the height survey, not from 3DBAG alone.** ABN AMRO stood 3.4 m too tall, because 3DBAG measures from a sunken court, and the
+  curved tower on its corner was 5 m too shallow: the survey and the photos show it that much further out. Breitner's stair core on the north side had been guessed as a blank slab;
+  the photo pairs of the blank-wall check showed banded glass with a round nose.
+- **Tropenmuseum:** 3DBAG had drawn tree crowns as wedges against the garden front and one stray point as a 45 m needle; `pressShell` in
+  `tropenmuseum-garden.ts` moves those points back. The pooled brick measurement (#a28382) came out pink in the game; the value in use and the reason are in
+  `tropenmuseum-brick-tone.json` under `inUse`. Its build takes minutes, because the window set-in pass tries each group of older windows separately.
 ## Fifty-three modern buildings all over the city, the most ridden past first (2026-12-23)
 
 Count 19,272 → 19,325 (19,512 with what landed on main meanwhile). The list is now ordered by how often riders pass a building that has no evidence yet, wherever it stands, so these run from the Westerdok to Betondorp. The new builders

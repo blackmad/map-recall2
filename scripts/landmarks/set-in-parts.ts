@@ -62,7 +62,7 @@ export const SET_IN_FLAT_LOD1_IDS = new Set<string>([
  */
 export const SET_IN_BITS = new Map<string, number>([
   // 2026-12-22: windows added from photos the same day (`<id>-wall-windows.json`) and the Nieuwe Kerk's new street fronts
-  ['abn-amro-hoofdkantoor', 16], ['beest-boulders', 16], ['epen-roelof-hartstraat', 16],
+  ['abn-amro-hoofdkantoor', 16], ['beest-boulders', 16], ['breitner-tower', 16], ['epen-roelof-hartstraat', 16], ['haarlemmerpoort', 16],
   ['harmoniehof-staal', 16], ['huize-lydia', 16], ['klapmutsenveem-30', 16], ['meervaart', 16], ['molenwerf-2-10', 16],
   ['nieuwe-kerk', 16], ['peters-amstelveenseweg', 16], ['stuyt-hilligaert-noord', 16], ['symphony', 16], ['vorkink-burenstraat', 16],
   ['vorkink-doormanstraat', 16],

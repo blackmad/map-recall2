@@ -2,6 +2,395 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "The older shop interiors are back for now",
+      "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
+      "where": [
+        4.891486,
+        52.374776
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-older-interiors-bikes-before.jpg",
+          "alt": "The same shop, brightly lit: red bikes in the window, wheels and tools on an orange wall, the shop seen through its glass door",
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.38,
+              0.37,
+              0.33,
+              0.21
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-older-interiors-bikes-after.jpg",
+          "alt": "A bike shop with a dim, brown interior and a black door",
+          "caption": "Black Bikes, Nieuwezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "No two houseboats alike",
+      "text": "You asked for more realistic, varied houseboats. Every boat was one box with one flat roof. Now each has its own cabins, heights and roof, measured from the city's height map: upper floors, roof terraces, tiled roofs, and wheelhouses where they really stand. Walls are boards, metal, brick or panels, with five kinds of windows. All 2,857 houseboats changed. 2,573 are measured; the other 284 borrow the shape of a similar boat.",
+      "where": [
+        4.88945,
+        52.37925
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-houseboats-brouwersgracht-before.jpg",
+          "alt": "Barges on the Brouwersgracht with the same hold and small wheelhouse each",
+          "caption": "Brouwersgracht — Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-houseboats-brouwersgracht-after.jpg",
+          "alt": "The same barges with wheelhouses of different heights and places, hatches and painted bands",
+          "caption": "Brouwersgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-24-houseboats-noord-before.jpg",
+          "alt": "Box-shaped arks of one height with flat roofs",
+          "caption": "Noord — Before"
+        },
+        {
+          "src": "whats-new/2026-12-24-houseboats-noord-after.jpg",
+          "alt": "The same arks with upper floors, a tiled roof, roof terraces and different walls and windows",
+          "caption": "Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "title": "Windows you can look at",
+      "text": "Windows on ordinary houses all over the city used to be one foggy grey, in thin cream frames with a dark line down the side. They are now clear and dark with a bit of sky in them, in proper white frames, and here and there you see a curtain or a blind pulled half down.",
+      "where": [
+        4.862055,
+        52.364029
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-24-clear-windows-before.jpg",
+          "alt": "A street of brick houses with foggy grey windows in thin cream frames",
+          "caption": "An ordinary street in West — Before",
+          "guard": {
+            "target": [
+              0.45,
+              0,
+              0.4,
+              0.75
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-24-clear-windows-after.jpg",
+          "alt": "The same street with clear dark windows, white frames, curtains and half-lowered blinds",
+          "caption": "An ordinary street in West — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The central library and the Conservatorium",
+      "text": "The library on the Oosterdokskade stood nine metres too low. It has its full height again, with the stone roof on its big piers, wooden window frames, the steps and the red letters over the door. Beside it the Conservatorium has its glass front, its orange fins and its name on the wall.",
+      "where": [
+        4.9083,
+        52.37601
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-central-library-before.jpg",
+          "alt": "A bare glass box behind a stone wall, no door",
+          "caption": "Central library, the entrance — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.7,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-central-library-after.jpg",
+          "alt": "A glass entrance with steps, columns and the red letters oba, under rows of wooden window frames",
+          "caption": "Central library, the entrance — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-conservatorium-before.jpg",
+          "alt": "A flat black grid of windows beside an orange wall",
+          "caption": "Conservatorium — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.55,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-conservatorium-after.jpg",
+          "alt": "A glass front that leans out over the entrance, with orange fins along it",
+          "caption": "Conservatorium — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-library-and-conservatorium-before.jpg",
+          "alt": "A smooth library and a black glass box with thin letters",
+          "caption": "Both from the Oosterdokskade — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0,
+              0.55,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-library-and-conservatorium-after.jpg",
+          "alt": "The library with wooden windows, and the grey glass Conservatorium with large white letters",
+          "caption": "Both from the Oosterdokskade — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The Tropenmuseum from the Oosterpark",
+      "text": "Seen from the park the Tropenmuseum was a set of blank pink walls. Now the museum has its long front of arched windows between two towers, the middle wing its curved gable, and the institute its green doors between two round towers. The brick is the yellow-brown of the real one.",
+      "where": [
+        4.92133,
+        52.3625
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-tropen-entrance-before.jpg",
+          "alt": "A blank pink wall with four windows",
+          "caption": "The entrance on the park side — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0,
+              0.6,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-tropen-entrance-after.jpg",
+          "alt": "A brick entrance with three green doors, steps and two towers",
+          "caption": "The entrance on the park side — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-tropen-garden-before.jpg",
+          "alt": "Pink walls with a few scattered windows",
+          "caption": "The museum from the garden — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.9,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-tropen-garden-after.jpg",
+          "alt": "A front of arched windows between two towers, beside a curved gable",
+          "caption": "The museum from the garden — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "ABN AMRO on the Zuidas",
+      "text": "The bank's head office was a set of beige boxes. It has its dark granite towers with rows of windows again, the curved white tower on the corner that stands on round columns, the low wings and the letters over the door.",
+      "where": [
+        4.87516,
+        52.33744
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-abn-amro-curve-before.jpg",
+          "alt": "A plain beige wall",
+          "caption": "The Beethovenstraat side — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.5,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-abn-amro-curve-after.jpg",
+          "alt": "A curved front with bands of windows above a glass ground floor",
+          "caption": "The Beethovenstraat side — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-abn-amro-mahlerlaan-before.jpg",
+          "alt": "Beige offices above a black strip",
+          "caption": "Gustav Mahlerlaan — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-abn-amro-mahlerlaan-after.jpg",
+          "alt": "White floors with windows over a dark granite base with the bank's name",
+          "caption": "Gustav Mahlerlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Three towers by the Amstel station",
+      "text": "The Rembrandt, Mondriaan and Breitner towers were smooth blocks of glass. Each now has its own shape: stepped stone and a white crown, sand-coloured slabs with the bank's name, and white floors on tall round columns.",
+      "where": [
+        4.91665,
+        52.3445
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-mondriaan-tower-before.jpg",
+          "alt": "A smooth glass block with a beige band",
+          "caption": "Mondriaan tower — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0,
+              0.8,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-mondriaan-tower-after.jpg",
+          "alt": "A sand-coloured stone tower with large windows and the bank's name",
+          "caption": "Mondriaan tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-breitner-tower-before.jpg",
+          "alt": "A round grey glass block",
+          "caption": "Breitner tower — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.7,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-breitner-tower-after.jpg",
+          "alt": "White floors over a glass hall with round columns",
+          "caption": "Breitner tower — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-rembrandt-tower-before.jpg",
+          "alt": "A glass tower with beige stripes",
+          "caption": "Rembrandt tower — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0,
+              0.4,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rembrandt-tower-after.jpg",
+          "alt": "A pale stone tower that steps back as it rises",
+          "caption": "Rembrandt tower — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Metro entrances look like metro entrances",
+      "text": "At Waterlooplein, Mauritskade and Wibautstraat the way down to the metro was drawn as a small brick house with a front door. Now you see glass and concrete, the blue frames of the Waterlooplein and the M on its pole.",
+      "where": [
+        4.90195,
+        52.36721
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-metro-waterlooplein-before.jpg",
+          "alt": "A brick house with a front door",
+          "caption": "Waterlooplein — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-metro-waterlooplein-after.jpg",
+          "alt": "A glass entrance in blue frames with the metro sign",
+          "caption": "Waterlooplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-metro-wibautstraat-before.jpg",
+          "alt": "Two small brick houses",
+          "caption": "Wibautstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.2,
+              0.8,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-metro-wibautstraat-after.jpg",
+          "alt": "A low glass and concrete entrance with the metro sign",
+          "caption": "Wibautstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Mezrab and Pakhuis Wilhelmina",
+      "text": "The long warehouse on the Veemkade has its brown brick, the arched windows with their yellow stripes, the green loading doors, the iron anchors and the loading platform along the quay.",
+      "where": [
+        4.92778,
+        52.37599
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-mezrab-before.jpg",
+          "alt": "A flat dark red wall with small windows",
+          "caption": "Mezrab — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              0.8,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-mezrab-after.jpg",
+          "alt": "A brown brick warehouse with arches, green doors and a loading platform",
+          "caption": "Mezrab — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "The Zeeburgerpad, building by building",
       "text": "All 41 buildings along the path beside the canal are modelled from street photos: boarded workshops, painted sheds, the hall with arches and the office tower. The shops that had a real room behind the glass keep it.",
@@ -248,95 +637,6 @@
           "src": "whats-new/2026-12-23-oostenburgergracht-after.jpg",
           "alt": "The old Werkspoor offices with arched windows and yellow brick bands",
           "caption": "Oostenburgergracht — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "title": "The older shop interiors are back for now",
-      "text": "Some rides through the centre with the new shop interiors ended in a page that stopped working. Until that is solved, shops show the plainer rooms they had before.",
-      "where": [
-        4.891486,
-        52.374776
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-25-older-interiors-bikes-before.jpg",
-          "alt": "The same shop, brightly lit: red bikes in the window, wheels and tools on an orange wall, the shop seen through its glass door",
-          "caption": "Black Bikes, Nieuwezijds Voorburgwal — Before",
-          "guard": {
-            "target": [
-              0.38,
-              0.37,
-              0.33,
-              0.21
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-25-older-interiors-bikes-after.jpg",
-          "alt": "A bike shop with a dim, brown interior and a black door",
-          "caption": "Black Bikes, Nieuwezijds Voorburgwal — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-24",
-      "title": "No two houseboats alike",
-      "text": "You asked for more realistic, varied houseboats. Every boat was one box with one flat roof. Now each has its own cabins, heights and roof, measured from the city's height map: upper floors, roof terraces, tiled roofs, and wheelhouses where they really stand. Walls are boards, metal, brick or panels, with five kinds of windows. All 2,857 houseboats changed. 2,573 are measured; the other 284 borrow the shape of a similar boat.",
-      "where": [
-        4.88945,
-        52.37925
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-24-houseboats-brouwersgracht-before.jpg",
-          "alt": "Barges on the Brouwersgracht with the same hold and small wheelhouse each",
-          "caption": "Brouwersgracht — Before"
-        },
-        {
-          "src": "whats-new/2026-12-24-houseboats-brouwersgracht-after.jpg",
-          "alt": "The same barges with wheelhouses of different heights and places, hatches and painted bands",
-          "caption": "Brouwersgracht — After"
-        },
-        {
-          "src": "whats-new/2026-12-24-houseboats-noord-before.jpg",
-          "alt": "Box-shaped arks of one height with flat roofs",
-          "caption": "Noord — Before"
-        },
-        {
-          "src": "whats-new/2026-12-24-houseboats-noord-after.jpg",
-          "alt": "The same arks with upper floors, a tiled roof, roof terraces and different walls and windows",
-          "caption": "Noord — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-24",
-      "title": "Windows you can look at",
-      "text": "Windows on ordinary houses all over the city used to be one foggy grey, in thin cream frames with a dark line down the side. They are now clear and dark with a bit of sky in them, in proper white frames, and here and there you see a curtain or a blind pulled half down.",
-      "where": [
-        4.862055,
-        52.364029
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-24-clear-windows-before.jpg",
-          "alt": "A street of brick houses with foggy grey windows in thin cream frames",
-          "caption": "An ordinary street in West — Before",
-          "guard": {
-            "target": [
-              0.45,
-              0,
-              0.4,
-              0.75
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-24-clear-windows-after.jpg",
-          "alt": "The same street with clear dark windows, white frames, curtains and half-lowered blinds",
-          "caption": "An ordinary street in West — After"
         }
       ]
     },
@@ -1597,147 +1897,6 @@
           "src": "whats-new/2026-12-23-bike-tyres-after.jpg",
           "alt": "The same bike with a thick black tyre",
           "caption": "Swapfiets, Ceintuurbaan — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Bikes in the bike racks",
-      "text": "The city's outdoor bike racks are full of bikes: about 74,000 places on the map, three in four taken. Most bikes are black, some have a crate on the front. Look at the long rows on the Rokin, or the bike deck on the water at Koningsplein.",
-      "where": [
-        4.89312,
-        52.371599
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-bike-racks-before.jpg",
-          "alt": "The Rokin with an empty pavement",
-          "caption": "Rokin — Before",
-          "guard": {
-            "target": [
-              0.2,
-              0.45,
-              0.6,
-              0.4
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-bike-racks-after.jpg",
-          "alt": "The same pavement full of parked bikes in long rows",
-          "caption": "Rokin — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Sloops, a canal cruise and the I amsterdam letters",
-      "text": "The rental sloops lie at 11 of the city's boat hirers, 115 of them. At Leidseplein a glass-roofed canal cruise boat waits at its jetty beside the ticket booth. And the red and white I amsterdam letters stand by the Sloterplas.",
-      "where": [
-        4.880995,
-        52.363698
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-cruise-mooring-before.jpg",
-          "alt": "A quay at Leidseplein with empty water beside it",
-          "caption": "Leidseplein — Before",
-          "guard": {
-            "target": [
-              0.0,
-              0.1,
-              0.45,
-              0.6
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-cruise-mooring-after.jpg",
-          "alt": "The same quay with a jetty, an orange flag, a cruise boat and a ticket booth",
-          "caption": "Leidseplein — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-city-letters-before.jpg",
-          "alt": "An empty square by the Sloterplas",
-          "caption": "Sloterplas — Before",
-          "guard": {
-            "target": [
-              0.0,
-              0.3,
-              0.75,
-              0.5
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-city-letters-after.jpg",
-          "alt": "Red and white letters as tall as a person on a dark rubber floor, with the lake behind",
-          "caption": "Sloterplas — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-rental-sloops-before.jpg",
-          "alt": "A solid brown block in the Singelgracht and no boats",
-          "caption": "Singelgracht — Before",
-          "guard": {
-            "target": [
-              0.15,
-              0.45,
-              0.85,
-              0.3
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-rental-sloops-after.jpg",
-          "alt": "A low plank jetty with white open boats side by side, each with an outboard motor",
-          "caption": "Singelgracht — After"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "title": "Plank jetties, and the Sloterplas is water again",
-      "text": "The city's 4,000 small jetties were solid brown blocks. They are now low plank decks on posts, with a gangway where they lie clear of the quay. The Sloterplas had grass drawn over its south side; it is a lake again, and so are 38 smaller stretches of water that grass or paving covered.",
-      "where": [
-        4.813527,
-        52.357804
-      ],
-      "images": [
-        {
-          "src": "whats-new/2026-12-22-jetty-before.jpg",
-          "alt": "A solid brown block standing in the canal",
-          "caption": "Singelgracht — Before",
-          "guard": {
-            "target": [
-              0.1,
-              0.4,
-              0.8,
-              0.4
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-jetty-after.jpg",
-          "alt": "A low deck of planks on posts, with a gangway to the quay",
-          "caption": "Singelgracht — After"
-        },
-        {
-          "src": "whats-new/2026-12-22-sloterplas-before.jpg",
-          "alt": "Grass up to the horizon behind an empty square",
-          "caption": "Sloterplas — Before",
-          "guard": {
-            "target": [
-              0.0,
-              0.3,
-              1.0,
-              0.6
-            ]
-          }
-        },
-        {
-          "src": "whats-new/2026-12-22-sloterplas-after.jpg",
-          "alt": "Blue water behind the I amsterdam letters, up to the far shore",
-          "caption": "Sloterplas — After"
         }
       ]
     },
@@ -3603,6 +3762,147 @@
           "src": "whats-new/2026-12-23-large-shop-bays-after.jpg",
           "alt": "The same block with lettered, lit shop fronts",
           "caption": "Hoofdweg 578-720 — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Bikes in the bike racks",
+      "text": "The city's outdoor bike racks are full of bikes: about 74,000 places on the map, three in four taken. Most bikes are black, some have a crate on the front. Look at the long rows on the Rokin, or the bike deck on the water at Koningsplein.",
+      "where": [
+        4.89312,
+        52.371599
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bike-racks-before.jpg",
+          "alt": "The Rokin with an empty pavement",
+          "caption": "Rokin — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.45,
+              0.6,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bike-racks-after.jpg",
+          "alt": "The same pavement full of parked bikes in long rows",
+          "caption": "Rokin — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Sloops, a canal cruise and the I amsterdam letters",
+      "text": "The rental sloops lie at 11 of the city's boat hirers, 115 of them. At Leidseplein a glass-roofed canal cruise boat waits at its jetty beside the ticket booth. And the red and white I amsterdam letters stand by the Sloterplas.",
+      "where": [
+        4.880995,
+        52.363698
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-cruise-mooring-before.jpg",
+          "alt": "A quay at Leidseplein with empty water beside it",
+          "caption": "Leidseplein — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.1,
+              0.45,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-cruise-mooring-after.jpg",
+          "alt": "The same quay with a jetty, an orange flag, a cruise boat and a ticket booth",
+          "caption": "Leidseplein — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-city-letters-before.jpg",
+          "alt": "An empty square by the Sloterplas",
+          "caption": "Sloterplas — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              0.75,
+              0.5
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-city-letters-after.jpg",
+          "alt": "Red and white letters as tall as a person on a dark rubber floor, with the lake behind",
+          "caption": "Sloterplas — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-rental-sloops-before.jpg",
+          "alt": "A solid brown block in the Singelgracht and no boats",
+          "caption": "Singelgracht — Before",
+          "guard": {
+            "target": [
+              0.15,
+              0.45,
+              0.85,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-rental-sloops-after.jpg",
+          "alt": "A low plank jetty with white open boats side by side, each with an outboard motor",
+          "caption": "Singelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "title": "Plank jetties, and the Sloterplas is water again",
+      "text": "The city's 4,000 small jetties were solid brown blocks. They are now low plank decks on posts, with a gangway where they lie clear of the quay. The Sloterplas had grass drawn over its south side; it is a lake again, and so are 38 smaller stretches of water that grass or paving covered.",
+      "where": [
+        4.813527,
+        52.357804
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-jetty-before.jpg",
+          "alt": "A solid brown block standing in the canal",
+          "caption": "Singelgracht — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.4,
+              0.8,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-jetty-after.jpg",
+          "alt": "A low deck of planks on posts, with a gangway to the quay",
+          "caption": "Singelgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-sloterplas-before.jpg",
+          "alt": "Grass up to the horizon behind an empty square",
+          "caption": "Sloterplas — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.3,
+              1.0,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-sloterplas-after.jpg",
+          "alt": "Blue water behind the I amsterdam letters, up to the far shore",
+          "caption": "Sloterplas — After"
         }
       ]
     },

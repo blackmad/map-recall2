@@ -87,10 +87,6 @@
    "poke": 2,
    "outside": 18
   },
-  "breitner-tower": {
-   "poke": 14,
-   "outside": 1
-  },
   "brouwerij-het-ij": {
    "outside": 17
   },
@@ -378,9 +374,6 @@
   "midwest": {
    "poke": 2
   },
-  "mondriaan-tower": {
-   "poke": 6
-  },
   "monk-amsterdam": {
    "float": 13
   },
@@ -431,8 +424,7 @@
    "outside": 2
   },
   "oba-oosterdok": {
-   "poke": 3,
-   "outside": 11
+   "outside": 1
   },
   "obrechtkerk": {
    "outside": 10
@@ -511,9 +503,6 @@
    "float": 1,
    "poke": 2,
    "outside": 1
-  },
-  "rembrandt-tower": {
-   "float": 2
   },
   "rode-hoed": {
    "outside": 1
