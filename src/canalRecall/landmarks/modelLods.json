@@ -5849,16 +5849,16 @@
     }
   },
   "bloemenmarkt-stalls": {
-    "sourceHash": "fc960ebc46a50dd6",
+    "sourceHash": "8c814f32a781de26",
     "buildVersion": 3,
-    "bytes": 133624,
-    "triangles": 7654,
+    "bytes": 379244,
+    "triangles": 26502,
     "far": true,
     "lod2": {
-      "sourceHash": "fc960ebc46a50dd6",
+      "sourceHash": "8c814f32a781de26",
       "buildVersion": 6,
-      "bytes": 12100,
-      "triangles": 528
+      "bytes": 22528,
+      "triangles": 1024
     }
   },
   "kiosk-park-bea": {

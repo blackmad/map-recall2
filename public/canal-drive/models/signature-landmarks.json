@@ -91300,22 +91300,25 @@
       "heightMetres": 3.6,
       "assetKind": "building",
       "materialOverrides": {
-        "white": "#d6dbd0",
-        "glass": "#627268",
-        "canopyGlass": "#7d8f8c",
-        "dark": "#4a5e45",
-        "green": "#55703f",
-        "pink": "#7d8f8c",
-        "red": "#b8423a",
-        "gold": "#d7b13e",
-        "stone": "#a9aea6",
-        "greyBrick": "#2a2b26",
-        "concrete": "#6a6a62",
-        "bronze": "#d6dbd0",
-        "frame": "#b4b6ae",
+        "white": "#dcdfd6",
+        "canopyGlass": "#c6d0ca",
+        "stone": "#d3cfbf",
         "slate": "#3e4246",
-        "blue": "#5d7284",
-        "ochre": "#3d7794"
+        "greyBrick": "#35352f",
+        "concrete": "#8d8a80",
+        "green": "#3f5c36",
+        "copper": "#7a9c52",
+        "red": "#c03a36",
+        "gold": "#e2b73a",
+        "pink": "#d87aa2",
+        "ochre": "#dc8a3e",
+        "bronze": "#a67c50",
+        "brick": "#c9d2cc",
+        "blue": "#2c70ad",
+        "paintBlack": "#24282a",
+        "glass": "#5d6f70",
+        "dark": "#3a3f3c",
+        "frame": "#b7bab2"
       },
       "attribution": {
         "title": "Bloemenmarkt, Singel 600-630",
@@ -91323,7 +91326,7 @@
         "sourceUrl": "https://nl.wikipedia.org/wiki/Bloemenmarkt",
         "licence": "CC BY 4.0",
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-        "modifications": "Original low-poly reconstruction from the typed kiosk kit's flower-stall variant with its greenhouse roof: sixteen stalls on their BAG ligplaatsen (CC0), each a row of glass gables with pale frames on a dark pontoon, a glass canal wall with the plants inside showing as flat colour, and an open street front with the awning roller tube, fascia, posts, tiered displays and buckets. Proportions and tints from Gemeente Amsterdam panoramas (CC BY 4.0) and the PDOK orthophoto (CC BY 4.0). No photo pixels or imported meshes."
+        "modifications": "Original low-poly reconstruction: sixteen stalls on their BAG ligplaatsen (CC0), each a row of glass gables on a barge with its own canal wall (photographs of flowers behind glass, milky sheets, foil, painted panels) and an open shop on the street with shelves, benches, racks and buckets of flowers. Inside arrangement guessed. Proportions and tints from Gemeente Amsterdam panoramas (CC BY 4.0) and the PDOK orthophoto (CC BY 4.0). No photo pixels or imported meshes."
       },
       "buildingFootprint": {
         "type": "Polygon",
@@ -91407,14 +91410,14 @@
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
-          -91.56887817382812,
+          -91.5317153930664,
           -1.9700000286102295,
-          -27.533246994018555
+          -27.465375900268555
         ],
         "max": [
-          136.37869262695312,
-          3.5350000858306885,
-          26.088212966918945
+          136.3695831298828,
+          4.599999904632568,
+          25.164609909057617
         ]
       },
       "placement": {
@@ -91422,32 +91425,32 @@
           4.8910718,
           52.3669248
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.9700000286102295,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 190,
         "scale": 1
       },
       "extent": {
-        "widthMetres": 227.94757080078125,
-        "heightMetres": 5.505000114440918,
-        "depthMetres": 53.6214599609375,
-        "depthCoverage": 3.5747639973958334
+        "widthMetres": 227.90129852294922,
+        "heightMetres": 6.569999933242798,
+        "depthMetres": 52.62998580932617,
+        "depthCoverage": 3.5086657206217446
       },
-      "triangles": 26416,
-      "bytes": 362236,
+      "triangles": 51293,
+      "bytes": 723868,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "fc960ebc46a50dd6",
+        "sourceHash": "8c814f32a781de26",
         "buildVersion": 3,
-        "bytes": 133624,
-        "triangles": 7654,
+        "bytes": 379244,
+        "triangles": 26502,
         "far": true
       },
       "lod2": {
-        "sourceHash": "fc960ebc46a50dd6",
+        "sourceHash": "8c814f32a781de26",
         "buildVersion": 6,
-        "bytes": 12100,
-        "triangles": 528
+        "bytes": 22528,
+        "triangles": 1024
       }
     },
     "kiosk-park-bea": {
