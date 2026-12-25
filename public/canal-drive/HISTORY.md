@@ -13,6 +13,8 @@
 - Where a declared end lies on the ground, the pavement and streets of the level below are cut from under the bridge's road
   (`roadSurfaces.ts` `landedEnds`). A raised road is one long polygon, high over most of what it crosses, so the rule for low decks never
   took it. Not measured yet.
+- Where the survey has a street below as well, the road carried in from a declared end stops right there. Its 1 m pad lifted the first
+  metre of the path under the Karspeldreef to the bridge's level (4_-7, 52.311478,4.965833). Read on the levels, not counted yet.
 - **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving
   touches, both now lean evenly to the mean height halfway between them: 195 lines, 9.1 km (Zuiderzeeweg, 52.366974, 4.961463).
 

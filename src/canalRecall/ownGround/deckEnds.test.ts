@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, landedStretches, placeStackDecks, stackDeckProfile, type DeckEnd } from './stackDecks.js';
 import { endCarry } from './bridgeGaps.js';
-import { GroundSurface, LANDING_TAIL_M, type Vec2 } from './surface.js';
+import { GroundSurface, HOLE_CARRY_PAD_M, LANDING_TAIL_M, type Vec2 } from './surface.js';
 import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
 import { encodeLine } from './parks.js';
 import type { RoadCell } from './roadCells.js';
@@ -49,6 +49,10 @@ test('the pavement and the cycle path beside the road are carried to the line wi
   const c = endCarry(p, () => true, x => x <= 16)!;
   assert.ok([...c.hi].every(v => v === 16), 'every lane, 24 m from the profile\'s end');
   assert.equal(endCarry({ ...p, landing: undefined }, () => true, x => x <= 16), undefined);
+  // A path lies clear below right behind the measured end (34 m): the road is carried to there and not over the path.
+  const over = endCarry(p, x => x > 34, x => x <= 32, x => x <= 34)!;
+  assert.ok([...over.hi].every(v => v === 34.5 + HOLE_CARRY_PAD_M), 'under from the measured end on, the pad taken off');
+  assert.ok([...endCarry(p, x => x > 34, x => x <= 32)!.hi].every(v => v === 32), 'before: over the path as well');
 });
 
 test('two decks side by side take one height where they touch, and none is given across a gap', () => {
