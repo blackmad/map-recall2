@@ -108,6 +108,6 @@ test('a letter painted 5 mm in front of its board and lost in it fails the proof
     assert.ok(bad.worstPixels <= HOLE_PX, 'the hole test alone lets it pass');
     assert.ok(Math.abs(bad.paintedOver - 0.72) < 0.1, `${bad.paintedOver} m2 painted over`);
     assert.equal(good.paintedPixels, 0);
-    assert.ok(!proven({after: 0, holes: bad, openingsWorse: []}));
+    assert.ok(!proven({after: 0, holes: bad, openingsWorse: [], overLimit: []}));
   } finally { for (const f of [from, lost, clear]) fs.rmSync(f, {force: true}); }
 });
