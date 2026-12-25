@@ -600,8 +600,8 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
 
 ## Iconic things in the street and on the water: what is left (P2, 2026-12-22) — HISTORY "Harbour cranes and herring stalls"
 
-- David said no to street organs, herons and opening drawbridges, and maybe to canal cruise boats. One mooring (Leidseplein) is built for him to judge;
-  the others (Damrak, Prins Hendrikkade, Rokin, Stadhouderskade) and sailing boats wait for his answer.
+- David said no to street organs, herons and opening drawbridges. Canal cruise landings are built at Leidseplein, Damrak, Rokin, Prins Hendrikkade and
+  Stadhouderskade; boats that sail wait for his answer.
 - Bike racks: OpenStreetMap maps few in some quarters, so those stay bare; look for a city register. Parkings mapped as a point follow the street as a guess.
 - He did not pick pedal boats, barges, a cruise ship, planes, climbing frames, post boxes, book cases or clocks.
 - 22 mapped cranes were left out because no photo confirmed them.

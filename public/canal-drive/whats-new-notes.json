@@ -2,6 +2,43 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2026-12-25",
+      "title": "Canal cruise boats at their real landings",
+      "text": "The canal cruise companies now have their landings on the Damrak, the Rokin, the Prins Hendrikkade and the Stadhouderskade, with ticket huts, signs, terraces and some thirty boats. Before, a few brick houses stood in the water there.",
+      "where": [
+        4.89776,
+        52.37646
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-cruise-damrak-before.jpg",
+          "alt": "A narrow brick house standing on a bare pier",
+          "caption": "Damrak — Before",
+          "guard": {
+            "target": [0.2, 0, 0.8, 0.7]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-cruise-damrak-after.jpg",
+          "alt": "A yellow gate, a terrace and glass-roofed boats at the pier",
+          "caption": "Damrak — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-cruise-rokin-before.jpg",
+          "alt": "A small brick house at the water's edge",
+          "caption": "Rokin — Before",
+          "guard": {
+            "target": [0.38, 0.3, 0.6, 0.22]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-cruise-rokin-after.jpg",
+          "alt": "The cream landing house with a red awning and a boat beside it",
+          "caption": "Rokin — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "title": "Ten more streets with their own houses",
       "text": "About 610 houses on ten busy streets now follow the real ones, front by front: Overtoom, Admiraal de Ruijterweg, Zeeburgerdijk, Da Costakade, Weteringschans, Marnixstraat, Sarphatistraat, Spaarndammerstraat, Beethovenstraat and Ferdinand Bolstraat. Look for the balconies, gables, stair porches and brick colours, with live shop fronts below.",
