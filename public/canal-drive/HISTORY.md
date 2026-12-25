@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## 2026-12-26: Viaducts stand on their pillars
+
+- **What was missing.** A road viaduct over streets was drawn as a slab with nothing under it (`slabOnly`): a guessed row of piers had stood in the streets below. The city's
+  survey has every pillar's outline (BGT overbruggingsdelen, type pijler: 5,933), so none has to be guessed. `viaduct-pillars-v1` (122 KB, `fetch-viaduct-pillars.ts`) holds them.
+- **How tall.** `viaductPillars.ts` raises each outline from the ground to the underside of the deck, read from the deck's mesh as drawn: a pillar can neither end in the air nor
+  come through the road. Where the game draws no road deck over it there is none; most of those carry the railway and the metro, which draw their own (`railBridge.ts`).
+- **Count.** PILLARCOUNT Off: `viaductPillars: false`. Pin: `check:viaduct-pillars` (Basisweg, Diemerzeedijk); `--city` counts all.
+
 ## 2026-12-25: No bridge you can see in behind, straight railings (second bridge pass)
 
 - **A better measure first.** The first pass counted loose ends of walls; most of those lie hidden in the bank, and a whole stretch with no wall has none.

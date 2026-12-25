@@ -61,6 +61,7 @@ import { ChunkNodes } from './levels/chunks.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
+import { onLine, pillarMesh, undersides, type PlacedPillar } from './viaductPillars.js';
 import { DRY_WAY_DECK, calmZones } from './wayDecks.js';
 /** deckSideFine skips ground polygons within this of a deck with hole ranges (its box), metres. */
 /** The layers a street, path or pavement is drawn in. */
@@ -160,7 +161,7 @@ export interface BuiltCell {
 }
 
 /** What the cell's bridges drew: deck tops, railing posts, piers, arches, abutments, movable frames (lane report, named regressions). */
-export interface BridgeStats { tops: number; railed: number; railingPosts: number; piers: number; arches: number; abutments: number; frames: number; decks: DeckBuildInfo[]; flat: { id: string; railingPosts: number; frames: number }[]; /** Deck ends that float (decks.ts floatingEnds; flat footprints still over water past the reach): "id:end:reason". */ floating: string[]; /** Decks whose body a bespoke landmark model draws (bespokeBridges.ts): the kit drew only their top. */ bespoke?: string[]; /** Covered decks whose top took the survey's edge material (coveredTop.ts): "id:layer". */ toned?: string[]; /** Quays carried on to a bridge face (bridgeFeet.ts quayJoins). */ quayJoins?: number; landEdges?: number }
+export interface BridgeStats { /** The survey's pillars under these decks (viaductPillars.ts), their middles. */ pillars?: Vec2[]; tops: number; railed: number; railingPosts: number; piers: number; arches: number; abutments: number; frames: number; decks: DeckBuildInfo[]; flat: { id: string; railingPosts: number; frames: number }[]; /** Deck ends that float (decks.ts floatingEnds; flat footprints still over water past the reach): "id:end:reason". */ floating: string[]; /** Decks whose body a bespoke landmark model draws (bespokeBridges.ts): the kit drew only their top. */ bespoke?: string[]; /** Covered decks whose top took the survey's edge material (coveredTop.ts): "id:layer". */ toned?: string[]; /** Quays carried on to a bridge face (bridgeFeet.ts quayJoins). */ quayJoins?: number; landEdges?: number }
 
 export interface CellInput {
   key: string;
@@ -220,6 +221,8 @@ export interface CellInput {
   flatDeckMeta?: readonly { id: string; movable: boolean }[];
   /** OSM piers near the cell (piers.ts, game frame): drawn as low decks where they stand over the cell's water. */
   piers?: readonly PlacedPier[];
+  /** The survey's pillars in this cell and those around (viaductPillars.ts), drawn under the decks this cell draws. */
+  pillars?: readonly PlacedPillar[];
   /** Landed platforms (landedPlatforms.ts, game frame): the quay wall leaves out shore segments inside them. */
   landedPlatforms?: readonly (readonly Vec2[])[];
   osm: OsmGroundExtract | null;
@@ -1373,6 +1376,10 @@ export function buildCell(input: CellInput): BuiltCell {
     const deck = kitDeck(placed);
     bodyOf(deck, deckReach(deck, overWater, input.reachDeckWidth !== false).reach, feetAround);
   }
+  /** Ways on the ground: no pillar in the middle of one. */
+  const waysBelow = input.pillars?.length ? all.filter(w => !isBridgeWay(w) && !w.tags.tunnel && !(Number(w.tags.layer) > 0)).map(w => w.points) : [];
+  /** Pillars that carry a deck already. */
+  const carrying = new Set<number>();
   for (const placed of input.decks) {
     // An overFlat way deck (wayDecks.ts WAY_END_DIP_M) only lifts the surface: its flat footprint draws the bridge on it.
     if (placed.profile.overFlat) continue;
@@ -1389,7 +1396,17 @@ export function buildCell(input: CellInput): BuiltCell {
     // A dry way deck (bridgeGaps step 3) has no kit: the survey draws its surface, the structure under it is not modelled.
     // A registered one (registeredDecks.ts, `?dryWayDecks=registered`) has: its parapets stand over the streets under it.
     // So has one with streets passing under it (wayDecks.ts passesUnder): the rider below looks up at its underside.
-    else if (deck.profile.family !== 'dry-way-deck' || deck.profile.registered || deck.profile.under) add('deckBody', bodyOf(deck, reach, bridges.decks), 'deck');
+    else if (deck.profile.family !== 'dry-way-deck' || deck.profile.registered || deck.profile.under) {
+      const body = bodyOf(deck, reach, bridges.decks);
+      add('deckBody', body, 'deck');
+      const [bx0, by0, bx1, by1] = deck.profile.bbox, near = (input.pillars ?? []).filter(({ centre: [x, y] }) => x > bx0 - 5 && x < bx1 + 5 && y > by0 - 5 && y < by1 + 5 && !carrying.has(x * 1e5 + y));
+      if (near.length) {
+        // In the water a bridge has the piers of its kit; a viaduct's slab has none.
+        const kitPiers = !!bridges.decks[bridges.decks.length - 1]?.piers, { mesh, drawn } = pillarMesh(near, undersides(body), surface.ground, ({ centre: [x, y] }) => !(kitPiers && overWater(x, y)) && !onLine(waysBelow, x, y));
+        for (const { centre: [x, y] } of drawn) carrying.add(x * 1e5 + y);
+        if (drawn.length) { add('deckBody', mesh, 'deck'); (bridges.pillars ??= []).push(...drawn.map(p => p.centre)); }
+      }
+    }
     // A bespoke model (bespokeBridges.ts) carries its own deck slab to its parapets: the top keeps to the road's half-width,
     // so the register outline's sides (BRU0236: 4 m north of the OSM/BGT bridge) never overhang the model's face.
     const covered = roadsOnDeck(deck);
