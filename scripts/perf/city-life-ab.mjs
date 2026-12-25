@@ -13,8 +13,8 @@ const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf(`--
 const out = argv[0]?.startsWith('--') ? null : argv[0], n = Number(opt('n', '400')), given = argv.flatMap((a, i) => a === '--at' ? [argv[i + 1]] : []);
 // The two busiest canal places near the middle of town: 32 and 36 things, 30,000 triangles.
 const places = given.length ? given : ['52.378958,4.886585,0', '52.374202,4.906676,0'], origin = process.env.ORIGIN ?? 'http://127.0.0.1:4633';
-const MAC = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', mac = existsSync(MAC);
-const browser = await chromium.launch({ headless: true, ...(mac ? { executablePath: MAC } : {}), args: mac ? ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+const MAC = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', mac = existsSync(MAC), exe = mac ? MAC : process.env.PW_CHROME;
+const browser = await chromium.launch({ headless: true, ...(exe ? { executablePath: exe } : {}), args: mac ? ['--use-angle=metal', '--ignore-gpu-blocklist', '--enable-gpu'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const results = [];
 for (const at of places) {
   const page = await browser.newPage({ viewport: { width: 1512, height: 900 }, deviceScaleFactor: Number(opt('dpr', '2')) });
