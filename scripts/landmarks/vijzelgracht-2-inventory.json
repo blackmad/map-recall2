@@ -1,0 +1,131 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-2",
+ "pand": "0363100012176050",
+ "brief": "scripts/landmarks/vijzelgracht-2-brief.md",
+ "signature": [
+  "front",
+  "doors",
+  "wings"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 45.6,
+   "centre": [
+    4.8906244,
+    52.3619066
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-193",
+   "bearing": 193,
+   "lengthM": 45.2,
+   "centre": [
+    4.890876,
+    52.3616623
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-13",
+   "bearing": 13,
+   "lengthM": 45,
+   "centre": [
+    4.8910187,
+    52.3620628
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-103",
+   "bearing": 103,
+   "lengthM": 37.4,
+   "centre": [
+    4.8912831,
+    52.3618546
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00177",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front",
+     "kind": "other",
+     "where": "three floors of fourteen cross windows under a deep cream cornice on blocks, brick corner strips",
+     "approxSizeM": [
+      45.5,
+      14.5
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "at, slab"
+    },
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "two tall cream door cases with an arched light, steps and lanterns",
+     "approxSizeM": [
+      4.2,
+      6.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "archBand, stoop"
+    },
+    {
+     "id": "wings",
+     "kind": "other",
+     "where": "lower wings along both side streets, arched twin doors on the north side",
+     "approxSizeM": [
+      28,
+      8.8
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "front"
+    }
+   ]
+  },
+  {
+   "tag": "w05-100",
+   "bearing": 100,
+   "lengthM": 8.2,
+   "centre": [
+    4.8912098,
+    52.3616548
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "schemaVersion": 1,
+ "id": "libau-loodsen",
+ "pand": "0363100012254563",
+ "brief": "scripts/landmarks/libau-loodsen-brief.md",
+ "signature": [
+  "libau-letters",
+  "libau-roofs"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 151.6,
+   "centre": [
+    4.883869,
+    52.392919
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 142,
+   "centre": [
+    4.8841315,
+    52.392664
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001596_pano_0000_000309",
+   "capturedAt": "2020-01-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-50",
+   "bearing": 50,
+   "lengthM": 22.6,
+   "centre": [
+    4.88482,
+    52.3931545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-230",
+   "bearing": 230,
+   "lengthM": 11.8,
+   "centre": [
+    4.8832865,
+    52.3924205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_10-48-55_00053",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "libau-letters",
+     "kind": "other",
+     "where": "LIBAU in white letters on the wine red gable",
+     "approxSizeM": [
+      4.1,
+      1.25
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00049",
+     "how": "wallLetters"
+    },
+    {
+     "id": "libau-roofs",
+     "kind": "other",
+     "where": "low pitched metal roofs with wide eaves, high and low in turn",
+     "approxSizeM": [
+      151,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00049",
+     "how": "shed()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-50",
+   "bearing": 50,
+   "lengthM": 10.6,
+   "centre": [
+    4.8847685,
+    52.3933235
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-140",
+   "bearing": 140,
+   "lengthM": 9.5,
+   "centre": [
+    4.884766,
+    52.3932595
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-230",
+   "bearing": 230,
+   "lengthM": 9.1,
+   "centre": [
+    4.8832925,
+    52.392282
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_10-48-55_00050",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-230",
+   "bearing": 230,
+   "lengthM": 9.1,
+   "centre": [
+    4.8830635,
+    52.392447
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00047",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w09-320",
+   "bearing": 320,
+   "lengthM": 7.3,
+   "centre": [
+    4.883302,
+    52.392359
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00047",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w10-140",
+   "bearing": 140,
+   "lengthM": 7.1,
+   "centre": [
+    4.88319,
+    52.3924405
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-17_10-48-55_00051",
+   "capturedAt": "2025-06-17",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

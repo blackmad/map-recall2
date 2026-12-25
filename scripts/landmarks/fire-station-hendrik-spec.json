@@ -360,10 +360,15 @@
   },
   "materialOverrides": {
     "red": "#cb1724",
-    "brick": "#985849",
+    "brick": "#8a6a5c",
     "white": "#eee8d6",
-    "slate": "#4b5053",
-    "glass": "#415763",
-    "blue": "#263e53"
+    "slate": "#565c60",
+    "glass": "#4f6975",
+    "blue": "#263e53",
+    "pink": "#a5202a",
+    "copper": "#8f979a",
+    "bronze": "#7d4a3e",
+    "ochre": "#a9a499",
+    "gold": "#eee8d6"
   }
 }

@@ -335,6 +335,15 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
     }
     // Neighbouring pieces share their corners: each took its own inland direction, and a hairline of pavement showed at every bend.
     const inland = pts.length > 1 ? cornersInland(pts) : [];
+    /** The coping's height at a shore point, the same for the pieces on either side of it: over what lies inland of each, and of their corner. */
+    const crest = (i: number): number => {
+      const p = pts[i], ways = [inland[i]]; let z = -Infinity;
+      // A ring's first and last point are one corner.
+      const last = pts.length - 1, ring = (i === 0 || i === last) && Math.hypot(pts[0][0] - pts[last][0], pts[0][1] - pts[last][1]) < 1e-6;
+      for (const k of ring ? [last - 1, 0] : [i - 1, i]) if (k >= 0 && k + 1 < pts.length) { const dx = pts[k + 1][0] - pts[k][0], dy = pts[k + 1][1] - pts[k][1], len = Math.hypot(dx, dy); if (len >= 1e-3) ways.push([dy / len, -dx / len]); }
+      ways.forEach(([x, y], k) => { if (!ways.slice(0, k).some(w => Math.hypot(w[0] - x, w[1] - y) < 0.05)) z = Math.max(z, baseAt(p, x, y, topAt(p, x, y))); });
+      return z;
+    };
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
       if (len < 1e-3) continue;
@@ -347,10 +356,7 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
       const ditch = waterZ < defaultWaterZ - 0.1 && Math.max(ta, tb) < waterZ + DITCH_BANK_M;
       const cap = ditch ? DITCH.grass : QUAY.coping;
-      if (base && !under && !below && !ditch) {
-        const [ma, mb] = [inland[i], inland[i + 1]];
-        ta = baseAt(a, ma[0], ma[1], topAt(a, ma[0], ma[1])); tb = baseAt(b, mb[0], mb[1], topAt(b, mb[0], mb[1]));
-      }
+      if (base && !under && !below && !ditch) { ta = crest(i); tb = crest(i + 1); }
       const rows = (t: number) => {
         const coping = Math.max(t - 0.25, waterZ + 0.36), algae = waterZ + 0.35;
         return [t, Math.min(t, coping), Math.min(t, algae), waterZ - 0.25];

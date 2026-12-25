@@ -1,0 +1,233 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-veemarkt-44",
+ "pand": "0363100012083428",
+ "brief": "scripts/landmarks/modern-veemarkt-44-brief.md",
+ "signature": [
+  "garage-gates",
+  "old-house",
+  "dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-89",
+   "bearing": 89,
+   "lengthM": 34.3,
+   "centre": [
+    4.934851,
+    52.367605
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_12-22-09_01428",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "garage-gates",
+     "kind": "other",
+     "where": "white garage gates with a row of small lights",
+     "approxSizeM": [
+      3.8,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "openings"
+    },
+    {
+     "id": "old-house",
+     "kind": "other",
+     "where": "old brick house with a tiled roof and cream boards",
+     "approxSizeM": [
+      14.2,
+      10.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "closed bodies and pitched()"
+    },
+    {
+     "id": "dormers",
+     "kind": "other",
+     "where": "four cream dormers on the slope",
+     "approxSizeM": [
+      1.5,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-269",
+   "bearing": 269,
+   "lengthM": 21.5,
+   "centre": [
+    4.9344235,
+    52.3676575
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01158",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-269",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      21.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-179",
+   "bearing": 179,
+   "lengthM": 19.6,
+   "centre": [
+    4.934711,
+    52.367449
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001983_pano_0001_000204",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-179",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      19.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-270",
+   "bearing": 270,
+   "lengthM": 10.9,
+   "centre": [
+    4.93436,
+    52.367512
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01155",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-270",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      10.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-180",
+   "bearing": 180,
+   "lengthM": 9.4,
+   "centre": [
+    4.934498,
+    52.367445
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001983_pano_0001_000202",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-180",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      9.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-180",
+   "bearing": 180,
+   "lengthM": 4.6,
+   "centre": [
+    4.934395,
+    52.367463
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001983_pano_0001_000202",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-180",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-0",
+   "bearing": 0,
+   "lengthM": 4.6,
+   "centre": [
+    4.9343925,
+    52.367561
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001983_pano_0001_001697",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w07-0",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      4.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_12-22-09_01428",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

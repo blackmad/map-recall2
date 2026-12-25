@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "kattenburgergracht-3-9",
+ "pand": "0363100012164986",
+ "brief": "scripts/landmarks/kattenburgergracht-3-9-brief.md",
+ "signature": [
+  "h9",
+  "h7",
+  "h3"
+ ],
+ "walls": [
+  {
+   "tag": "w01-210",
+   "bearing": 210,
+   "lengthM": 6.2,
+   "centre": [
+    4.9165295,
+    52.3707495
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_08-46-57_00143",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "h9",
+     "kind": "other",
+     "where": "9: brown step gable with carved oval lights over a cream wooden front of two floors",
+     "approxSizeM": [
+      6.3,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track09",
+     "how": "gableFace"
+    },
+    {
+     "id": "h7",
+     "kind": "other",
+     "where": "7: black brick under a tall cream cornice, yellow glazed brick below",
+     "approxSizeM": [
+      6.2,
+      12.6
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track09",
+     "how": "entablature"
+    },
+    {
+     "id": "h3",
+     "kind": "other",
+     "where": "3: white painted front of 1940 with bands of windows and blue balcony doors",
+     "approxSizeM": [
+      6.1,
+      13.2
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250130_0915_Track09",
+     "how": "ironRail"
+    }
+   ]
+  },
+  {
+   "tag": "w02-29",
+   "bearing": 29,
+   "lengthM": 6.1,
+   "centre": [
+    4.9166295,
+    52.370861
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

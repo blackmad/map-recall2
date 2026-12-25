@@ -1,0 +1,148 @@
+{
+ "schemaVersion": 1,
+ "id": "houthavenweg-gables",
+ "pand": "0363100012247551",
+ "brief": "scripts/landmarks/houthavenweg-gables-brief.md",
+ "signature": [
+  "houthavenweg-gables-gables",
+  "houthavenweg-gables-shutters"
+ ],
+ "walls": [
+  {
+   "tag": "w01-140",
+   "bearing": 140,
+   "lengthM": 58,
+   "centre": [
+    4.8773562,
+    52.3934276
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-320",
+   "bearing": 320,
+   "lengthM": 47.1,
+   "centre": [
+    4.8768849,
+    52.3936905
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_09_32_34_00442",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-230",
+   "bearing": 230,
+   "lengthM": 42.1,
+   "centre": [
+    4.8768314,
+    52.3934032
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002497_pano_0006_000573",
+   "capturedAt": "2022-04-08",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-50",
+   "bearing": 50,
+   "lengthM": 16.9,
+   "centre": [
+    4.877584,
+    52.3936661
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00920",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "houthavenweg-gables-gables",
+     "kind": "other",
+     "where": "row of dark spout gables with hung glass balconies on both water sides",
+     "approxSizeM": [
+      23,
+      19
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_02699",
+     "how": "GABLE and SMALL in buildRow"
+    },
+    {
+     "id": "houthavenweg-gables-shutters",
+     "kind": "other",
+     "where": "orange shutters on the street wing",
+     "approxSizeM": [
+      12,
+      17
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-16_06-25-31_02699",
+     "how": "boxes on WING designs"
+    }
+   ]
+  },
+  {
+   "tag": "w05-320",
+   "bearing": 320,
+   "lengthM": 12.3,
+   "centre": [
+    4.8774348,
+    52.3936884
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00916",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-50",
+   "bearing": 50,
+   "lengthM": 10.8,
+   "centre": [
+    4.8772009,
+    52.3937901
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00916",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-50",
+   "bearing": 50,
+   "lengthM": 10.5,
+   "centre": [
+    4.8772862,
+    52.3937085
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00918",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

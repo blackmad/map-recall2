@@ -1,0 +1,150 @@
+{
+ "schemaVersion": 1,
+ "id": "narva-247037",
+ "pand": "0363100012247037",
+ "brief": "scripts/landmarks/narva-247037-brief.md",
+ "signature": [
+  "narva-yellow-bridge-corner"
+ ],
+ "walls": [
+  {
+   "tag": "w01-320",
+   "bearing": 320,
+   "lengthM": 44.6,
+   "centre": [
+    4.880676,
+    52.3926705
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000887",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 24.1,
+   "centre": [
+    4.880909,
+    52.392645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "narva-yellow-bridge-corner",
+     "kind": "other",
+     "where": "yellow corner on the footbridge with a white frame round two storeys of loggias",
+     "approxSizeM": [
+      8.5,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "2022-06-22_03-002621_pano_0006_000148",
+     "how": "bridge()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-254",
+   "bearing": 254,
+   "lengthM": 14.8,
+   "centre": [
+    4.8804565,
+    52.392477
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000896",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-141",
+   "bearing": 141,
+   "lengthM": 13.3,
+   "centre": [
+    4.8806435,
+    52.392507
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w05-50",
+   "bearing": 50,
+   "lengthM": 10.8,
+   "centre": [
+    4.8810785,
+    52.392851
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000877",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w06-321",
+   "bearing": 321,
+   "lengthM": 8.9,
+   "centre": [
+    4.880947,
+    52.3928465
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000802_pano_0000_000883",
+   "capturedAt": "2018-06-21",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w07-140",
+   "bearing": 140,
+   "lengthM": 8.2,
+   "centre": [
+    4.880533,
+    52.392437
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w08-140",
+   "bearing": 140,
+   "lengthM": 6,
+   "centre": [
+    4.881088,
+    52.3927255
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

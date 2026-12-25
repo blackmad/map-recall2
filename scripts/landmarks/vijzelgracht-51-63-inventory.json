@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "vijzelgracht-51-63",
+ "pand": "0363100012168285",
+ "brief": "scripts/landmarks/vijzelgracht-51-63-brief.md",
+ "signature": [
+  "h51",
+  "h61",
+  "h63"
+ ],
+ "walls": [
+  {
+   "tag": "w01-283",
+   "bearing": 283,
+   "lengthM": 17.4,
+   "centre": [
+    4.891298,
+    52.3603785
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_05-25-22_00619",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "h51",
+     "kind": "other",
+     "where": "51-55: cream concrete office with four rows of deep windows over a glazed shop floor",
+     "approxSizeM": [
+      17.5,
+      18.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "at, slab"
+    },
+    {
+     "id": "h61",
+     "kind": "other",
+     "where": "61: brown brick with a big arch over a white three-sided oriel and a balcony",
+     "approxSizeM": [
+      4.1,
+      13.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "poly, archBand"
+    },
+    {
+     "id": "h63",
+     "kind": "other",
+     "where": "63: dark brown brick and sandstone, scrolled gable, cafe arches under green hoods",
+     "approxSizeM": [
+      4.5,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241203_1333_Track15",
+     "how": "archAwningOn, gableFace"
+    }
+   ]
+  },
+  {
+   "tag": "w02-96",
+   "bearing": 96,
+   "lengthM": 11.2,
+   "centre": [
+    4.89147,
+    52.360333
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-9",
+   "bearing": 9,
+   "lengthM": 8.7,
+   "centre": [
+    4.891397,
+    52.360453
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
