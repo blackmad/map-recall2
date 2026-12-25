@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import type { GroundLayer, PackedMesh } from './groundCell.js';
+import { ownerOrder, resolveGround, wholeGround } from './groundResolver.js';
+import { validateGround } from './groundValidator.js';
+
+type Layers = Partial<Record<GroundLayer, PackedMesh>>;
+const RECT = [0, 0, 20, 20] as const;
+/** A flat or tilted rectangle: its height at x0 and x1. */
+const pad = (x0: number, y0: number, x1: number, y1: number, za: number, zb = za): PackedMesh => ({ positions: Float32Array.from([x0, y0, za, x1, y0, zb, x1, y1, zb, x0, y1, za]), normals: Float32Array.from([0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1]), uvs: Float32Array.from([x0, y0, x1, y0, x1, y1, x0, y1]), indices: Uint32Array.from([0, 1, 2, 0, 2, 3]) });
+const faults = (l: Layers) => Object.fromEntries(Object.entries(validateGround(l, RECT).total).filter(([, v]) => v > 0.05).map(([k, v]) => [k, Math.round(v * 10) / 10]));
+/** Seen from above. */
+const area = (m?: PackedMesh) => { let s = 0; if (m) for (let t = 0; t < m.indices.length; t += 3) { const [a, b, c] = [0, 1, 2].map(k => m.indices[t + k] * 3), p = m.positions; s += Math.abs((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) / 2; } return s; };
+
+test('a street owns its place whatever the drapes came out at, and the land round it joins up', () => {
+  for (const z of [0.02, -0.02]) {
+    const l = wholeGround({ land: pad(-1, -1, 21, 21, 0), klinker: pad(5, 5, 15, 15, z) }, RECT, null);
+    assert.ok(Math.abs(area(l.klinker) - 100) < 0.2, 'the street is whole'); assert.ok(Math.abs(area(l.land) - 384) < 0.2, 'the land is gone under it');
+    assert.deepEqual(faults(l), {});
+  }
+});
+test('a pavement a kerb higher keeps its height and gets a face', () => {
+  const l = wholeGround({ land: pad(-1, -1, 21, 21, 0), paving: pad(5, 5, 15, 15, 0.14) }, RECT, null);
+  assert.deepEqual(faults(l), {}); const p = l.paving!.positions; assert.ok([...l.paving!.indices].some(i => p[i * 3 + 2] < 0), 'the face reaches under the land');
+});
+test('one long edge over level ground takes one face, not one for every place asked', () => {
+  const l = wholeGround({ land: pad(-1, -1, 21, 21, 0), paving: pad(5, 5, 15, 15, 0.14) }, RECT, null);
+  assert.ok(l.paving!.indices.length / 3 <= 2 + 8);
+});
+test('a slit between two surfaces is filled; a wide gap is left as it is', () => {
+  assert.deepEqual(faults(wholeGround({ cycle: pad(-1, -1, 9.8, 21, 0), paving: pad(10, -1, 21, 21, 0.01) }, RECT, null)), {});
+  assert.ok(faults(wholeGround({ cycle: pad(-1, -1, 8, 21, 0), paving: pad(10, -1, 21, 21, 0) }, RECT, null)).hole > 30);
+});
+test('a deck over a street leaves it alone', () => {
+  const l = resolveGround({ klinker: pad(-1, -1, 21, 21, 0), deckTop: pad(5, 5, 15, 15, 4) }).layers;
+  assert.equal(area(l.klinker), 484);
+});
+test('water only answers to water', () => {
+  assert.equal(area(resolveGround({ water: pad(0, 0, 20, 20, 0), land: pad(5, 0, 20, 20, 0.1) }).layers.water), 400);
+  assert.equal(ownerOrder()[0], 'water');
+});
+test('what lies on the ground passes through untouched', () => {
+  const paint = pad(1, 1, 2, 2, 0.01); assert.equal(resolveGround({ land: pad(0, 0, 20, 20, 0), paint }).layers.paint, paint);
+});

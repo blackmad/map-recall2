@@ -289,7 +289,17 @@ export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rec
     // Asked at the corners, so two strips side by side share one.
     const m = foot((s.ax + s.bx) / 2, (s.ay + s.by) / 2, (s.az + s.bz) / 2, s); if (m) push({ ...s, feet: [foot(s.ax, s.ay, s.az, s) ?? m, foot(s.bx, s.by, s.bz, s) ?? m] });
   } });
-  function push(s: OpenStep & { feet?: readonly [Foot, Foot] }): void { const l = by.get(s.layer); if (l) l.push(s); else by.set(s.layer, [s]); faces++; }
+  function push(s: OpenStep & { feet?: readonly [Foot, Foot] }): void {
+    faces++; const l = by.get(s.layer); if (!l) { by.set(s.layer, [{ ...s }]); return; }
+    // The next stretch of the same edge over the same ground: one face.
+    const p = l[l.length - 1];
+    if (!s.feet && !p.feet && p.corner === s.corner && p.ox === s.ox && p.oy === s.oy && Math.abs(p.below - s.below) < FACE_FOOT_M / 2) {
+      const on = Math.abs(p.bx - s.ax) + Math.abs(p.by - s.ay) < 1e-4, back = !on && Math.abs(p.ax - s.bx) + Math.abs(p.ay - s.by) < 1e-4;
+      if (on) { p.bx = s.bx; p.by = s.by; p.bz = s.bz; } else if (back) { p.ax = s.ax; p.ay = s.ay; p.az = s.az; }
+      if (on || back) { p.below = Math.min(p.below, s.below); return; }
+    }
+    l.push({ ...s });
+  }
   const out = { ...layers };
   for (const [name, list] of by) {
     const m = layers[name]!, n = m.positions.length / 3, add = list.length * 4, grow = <T extends Float32Array | Uint8Array>(a: T, size: number): T => { const b = new (a.constructor as new (n: number) => T)(a.length + add * size); b.set(a); return b; };
@@ -327,7 +337,11 @@ function slitFinder(layers: Partial<Record<GroundLayer, PackedMesh>>): (x: numbe
   };
 }
 
+/** How far past its square a cell's own pieces are followed, metres. */
+const PAST_M = 500;
 /** The whole pass, as the cell's build runs it: slits filled, every spot given one owner, and what still stands open closed. */
 export function wholeGround(layers: Partial<Record<GroundLayer, PackedMesh>>, rect: readonly [number, number, number, number], mask: GroundMask | null): Partial<Record<GroundLayer, PackedMesh>> {
-  return closeSteps(resolveGround(closeSteps(layers, rect, { mask }, 'slits').layers).layers, rect, { mask }).layers;
+  // A cell draws its own roads and areas whole, past its square: their edges there are closed too.
+  const wide = [rect[0] - PAST_M, rect[1] - PAST_M, rect[2] + PAST_M, rect[3] + PAST_M] as const;
+  return closeSteps(resolveGround(closeSteps(layers, wide, { mask }, 'slits').layers).layers, wide, { mask }).layers;
 }
