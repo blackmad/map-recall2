@@ -66,6 +66,212 @@
     },
     {
       "date": "2026-12-23",
+      "title": "The RAI's white halls",
+      "text": "Behind the RAI the exhibition halls are white again, with their strip of windows under the roof, the low brick deck in front and the round ramps of the car park. They were drawn as a brick office. The same fix gave about a thousand other halls and offices walls that suit their age, and some two hundred their measured height.",
+      "where": [
+        4.88977,
+        52.33924
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-rai-south-before.jpg",
+          "alt": "A long red-brown brick building with sash windows",
+          "caption": "RAI, south side — Before",
+          "guard": {
+            "target": [
+              0,
+              0,
+              1,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-rai-south-after.jpg",
+          "alt": "White halls with a strip of windows behind a low deck with a concrete edge",
+          "caption": "RAI, south side — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Every street's own brick colour",
+      "text": "Brick roads, parking bays and pavements across the city have the colour they have on the street photos: grey, brown or red. The colour came from the aerial photo before, which left some streets half red and half grey and drew the parking bays on IJburg far too red.",
+      "where": [
+        4.91705,
+        52.38712
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-brick-colours-rietzanger-before.jpg",
+          "alt": "A car park, half of it red brick",
+          "caption": "Rietzangerweg, Noord — Before",
+          "guard": {
+            "target": [
+              0,
+              0.555,
+              0.7,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-brick-colours-rietzanger-after.jpg",
+          "alt": "The same car park in one grey-brown brick",
+          "caption": "Rietzangerweg, Noord — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Plants and benches on eight more streets",
+      "text": "The Tichelstraat, the Palestrinastraat, the Kwakersstraat, the Bloemstraat and four side streets in the Jordaan have the shrubs, climbers, pots and benches seen on the street photos, about 240 in all. Hedges and shrubs have fuller, finer leaves, and plants no longer stand in front of a house's door.",
+      "where": [
+        4.8807695,
+        52.379043
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-plants-tichelstraat-before.jpg",
+          "alt": "Tichelstraat before: bare walls on both sides",
+          "caption": "Tichelstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.55,
+              0.45,
+              0.44
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-tichelstraat-after.jpg",
+          "alt": "The same street with shrubs and climbers along the walls",
+          "caption": "Tichelstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-kwakersstraat-before.jpg",
+          "alt": "Kwakersstraat before: a bare row of houses",
+          "caption": "Kwakersstraat — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.35,
+              0.53,
+              0.37
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-kwakersstraat-after.jpg",
+          "alt": "The same houses with climbing roses and shrubs between the doors",
+          "caption": "Kwakersstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-schellingwouderdijk-before.jpg",
+          "alt": "Schellingwouderdijk before: hedges with a few large leaves on a flat green box",
+          "caption": "Schellingwouderdijk — Before",
+          "guard": {
+            "target": [
+              0,
+              0.45,
+              0.56,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-plants-schellingwouderdijk-after.jpg",
+          "alt": "The same hedges covered in small leaves",
+          "caption": "Schellingwouderdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "No more blank walls in front of houses and shops",
+      "text": "Sometimes, mostly on a phone, a plain beige wall stood in front of a whole block of real houses, with only the shop signs and benches sticking out. It was the simple version of the city meant for far away, loaded twice at the start: one copy was put away, the other was forgotten and stayed for the whole ride. Each part is now loaded once, everywhere in the city.",
+      "where": [
+        4.891129,
+        52.374181
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-blank-wall-before.jpg",
+          "alt": "A coffee shop's sign on a blank beige wall without windows",
+          "caption": "Nieuwezijds Voorburgwal on a phone: Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-blank-wall-after.jpg",
+          "alt": "The same shop with its windows, door and brick upper floors",
+          "caption": "The same spot: After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "No two market stalls alike, side by side",
+      "text": "The Albert Cuyp sold six kinds of things, often the same at one stall after another. It now has 25 trades, read off photos of a real market day: nuts, olives, stroopwafels, spices, socks, phone cases, suitcases, a coffee cart. Common stalls come in two or three versions, some traders sell from a trailer or a tent, and in every market but the book market a stall never stands beside one of its own trade.",
+      "where": [
+        4.89765,
+        52.3566
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-stall-variety-cuyp-before.jpg",
+          "alt": "Market stalls down both sides of the street, many of them alike",
+          "caption": "Albert Cuyp — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-stall-variety-cuyp-after.jpg",
+          "alt": "The same street with fish, hot food, coats, flowers and toys, each stall different",
+          "caption": "Albert Cuyp — After"
+        },
+        {
+          "src": "whats-new/2026-12-23-stall-variety-tenkate-before.jpg",
+          "alt": "Green parasols over fruit stalls",
+          "caption": "Ten Katestraat — Before"
+        },
+        {
+          "src": "whats-new/2026-12-23-stall-variety-tenkate-after.jpg",
+          "alt": "Stroopwafels, fresh juice, farm vegetables and spices under the same parasols",
+          "caption": "Ten Katestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Click a shop to see the shop",
+      "text": "Clicking a shopfront now opens a card about the business: what it is, its address, whether it is open, and links to its own website, Wikipedia, Google Maps and OpenStreetMap where we have them. Only that shop's front is outlined. The building's story is one tap further, and the floors above still open the building. On a ride with questions, the address and map links wait until you know the street.",
+      "where": [
+        4.89127,
+        52.3741
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-shop-card-before.jpg",
+          "alt": "A coffee shop clicked, with a card that only says the building dates from 1635",
+          "caption": "Nieuwezijds Voorburgwal 133 — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-card-after.jpg",
+          "alt": "The same coffee shop outlined, with a card giving its name, address, opening hours and links",
+          "caption": "Nieuwezijds Voorburgwal 133 — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-card-phone-before.jpg",
+          "alt": "The building card on a phone",
+          "caption": "On a phone — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-shop-card-phone-after.jpg",
+          "alt": "The shop card on a phone, with large link buttons",
+          "caption": "On a phone — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
       "title": "Shops that sell what they really sell",
       "text": "About 640 shops had the wrong goods inside. A coffee bar now has beans in the window, an art supplier has paint and easels, a tanning studio has a sunbed, and a warung has hot dishes behind glass. Butchers, fishmongers, delis, wine shops and tobacconists no longer share one window of jars. Of the 391 shops with an empty sign, 79 now show their name and 78 turned out to be houses.",
       "where": [
@@ -1361,6 +1567,35 @@
           "src": "whats-new/2026-12-23-slavery-monument-after.jpg",
           "alt": "A row of figures, a gate and a tall figure on a round base",
           "caption": "Slavery monument — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "title": "The stone edge of the quay runs on",
+      "text": "Along the canals the stone edge of the quay used to stop where the pavement lies a little higher than the wall. It now lies on the pavement and runs on, everywhere in the city.",
+      "where": [
+        4.898319,
+        52.358106
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-23-quay-edge-singel-before.jpg",
+          "alt": "The stone edge of the quay stops halfway and bare pavement meets the water",
+          "caption": "Nicolaas Witsenkade — Before",
+          "guard": {
+            "target": [
+              0.72,
+              0.8,
+              0.14,
+              0.19
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-23-quay-edge-singel-after.jpg",
+          "alt": "The stone edge of the quay runs on along the water",
+          "caption": "Nicolaas Witsenkade — After"
         }
       ]
     },

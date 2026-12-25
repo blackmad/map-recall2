@@ -34,6 +34,8 @@ export const SET_IN_IDS = new Map<string, SetInPartsOptions>([
   // Esso on the Marnixstraat 2026-12-22: the two shop windows on the garage side
   ['esso-marnixstraat', {}],
   // landmarks from street photos 2026-12-22: Foam's 59 windows, the Carrousel casino's side windows, Sameplace, and 19 of art'otel's 64
+  // two houses of the Haarlemmerdijk 2026-12-23: the windows of the storeys behind the roof terraces and in the wall over the passage
+  ['haarlemmerdijk-145', {}], ['haarlemmerdijk-164-168', {}],
   ['foam', {}], ['carrousel-casino', {}], ['sameplace', {}], ['lloyd-prins-hendrikkade-33', {}],
 ]);
 /**

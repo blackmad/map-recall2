@@ -1,0 +1,18 @@
+{
+ "pair": "wn-brick-colours-ijburg",
+ "sheet": "/tmp/blind11-key",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the parking strips are muted grey-brown, nearer the photo's grey strips; in 1 they are too red",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "6c44ec00ed2ade357616fa5edbe1208804dfecd1",
+   "after": "397e9afc87adb94279381be8ad70338dbbc44d2a"
+  }
+ ],
+ "answer": "/tmp/blind11-key/answer.txt"
+}

@@ -99,11 +99,13 @@ function gridSpans(c: ExtraContext, s: number): Span[] {
   return out;
 }
 /** A pilaster's width, the least it narrows to, how far its capital stands out each side, and its distance to a window (m). */
-const PILASTER_M = 0.42, PILASTER_MIN_M = 0.2, PILASTER_CAP_M = 0.05, PILASTER_CLEAR_M = 0.03;
+const PILASTER_M = 0.42, PILASTER_MIN_M = 0.2, PILASTER_MIN_STATED_M = 0.11, PILASTER_CAP_M = 0.05, PILASTER_CLEAR_M = 0.03;
 /**
  * The pilaster at `x` along the wall: 0.42 m wide, narrowed to the brick the upper windows leave beside it. Its full
  * width reached their glass on 32 of 445 walls of four centre tiles and the whole pilaster was dropped, one end of the
- * front without its partner. Null under 0.2 m of brick.
+ * front without its partner. Null under 0.2 m of brick; one the monument register states stands down to 0.11 m, the
+ * width of one brick's head, because a slim one is nearer the truth than none (six windows on a 6.4 m front leave 0.18 m
+ * beside the last; the Schatkamer on the Haarlemmerdijk has 0.145 m of brick before its first window).
  */
 export function pilasterFit(c: ExtraContext, x: number): { a0: number; a1: number; cap: number } | null {
   const a0 = Math.max(0, Math.min(c.f.len - PILASTER_M, x - PILASTER_M / 2)), a1 = a0 + PILASTER_M, mid = (a0 + a1) / 2;
@@ -113,7 +115,7 @@ export function pilasterFit(c: ExtraContext, x: number): { a0: number; a1: numbe
   }
   if (a0 - PILASTER_CAP_M >= lo && a1 + PILASTER_CAP_M <= hi) return { a0, a1, cap: PILASTER_CAP_M };
   const b0 = Math.max(a0, lo + PILASTER_CLEAR_M), b1 = Math.min(a1, hi - PILASTER_CLEAR_M);
-  return b1 - b0 >= PILASTER_MIN_M ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
+  return b1 - b0 >= (c.registerForce?.includes('corner-pilasters') ? PILASTER_MIN_STATED_M : PILASTER_MIN_M) ? { a0: b0, a1: b1, cap: PILASTER_CLEAR_M / 2 } : null;
 }
 /** The frame width a widened row window keeps inside its share (m). */
 const ROW_FRAME_M = 0.07;
@@ -980,11 +982,14 @@ export function fitBandToSpandrel(c: ExtraContext, k: number, z0: number, z1: nu
 /** Draw a horizontal band across the wall in storey `k`'s spandrel, breaking around any opening it would still intersect. */
 /** A run's floor line k (ExtraContext.bandRun): the run's nominal ground and storey pitch, the same on every member. */
 const runFloorZ = (c: ExtraContext, k: number) => c.base + c.bandRun!.groundM + k * c.bandRun!.storeyM;
+/** Whether a band up to z1 lies under the drawn wall, inside the lower building against it (Moychay, pand 12174079: a sill
+ *  course at 4.0 m on walls that start at 4.3 m). */
+const underWall = (c: ExtraContext, z1: number) => c.wallFootZ !== undefined && z1 <= c.wallFootZ;
 /** A run band at [z0, z1]: across the wall at the run's height, broken around this house's own openings, never refitted to
  *  its spandrel (that refit is what stepped the stripes at every party wall). Above the wall top or in the ground floor:
  *  none, so callers count floors on the run, never this house's own storeys (one fewer dropped the top band). */
 function runBand(c: ExtraContext, s: ExtraSink, z0: number, z1: number, out: number, hex: string): void {
-  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5) return;
+  if (z1 > c.top - 0.3 || z0 < c.base + c.layout.groundM - 0.5 || underWall(c, z1)) return;
   const m = 0.02, holes: Array<readonly [number, number, number, number]> = [];
   for (const o of wallOpeningRects(c)) if (o.z0 < z1 + 0.01 && o.z1 > z0 - 0.01) holes.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
   if (!holes.length) s.strip(c.f, 0, c.f.len, out, z0, z1, hex);
@@ -995,6 +1000,7 @@ function drawClearBand(c: ExtraContext, s: ExtraSink, k: number, z0: number, z1:
   const fit = fitBandToSpandrel(c, k, z0, z1, minH, openings);
   if (!fit) return;
   const [bz0, bz1] = fit, m = 0.02;
+  if (underWall(c, bz1)) return;
   const cutHoles: Array<readonly [number, number, number, number]> = [];
   for (const o of openings) {
     if (o.z0 < bz1 + 0.01 && o.z1 > bz0 - 0.01) cutHoles.push([o.a0 - m, o.a1 + m, o.z0 - m, o.z1 + m]);
