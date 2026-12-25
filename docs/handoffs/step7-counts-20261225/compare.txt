@@ -1,0 +1,19 @@
+measure main 1f263f596 | be 8055628267 | cut 6b04d3922 (m2, 80 cells)
+blocked 47 49 49
+cut 56163 64013 62876
+deckless 81462 81175 81189
+gap 1164 1090 1089
+hanging 395 359 358
+hole 509 503 504
+mismatch 123531 122758 122509
+needle 21 21 21
+raised 1418 1452 1452
+red 153 156 156
+shard 7224 7368 7104
+steep 155434 154196 154167
+verge 103583 103583 103583
+cells over a limit main 31
+cells over a limit be 56
+cells over a limit cut 48
+newly over in cut vs main {'gap': 7, 'shard': 22, 'deckless': 3, 'mismatch': 16, 'cut': 9, 'steep': 5, 'raised': 2, 'hanging': 5, 'hole': 1, 'red': 1, 'blocked': 1}
+worst [(10, '-4_-4', 'raised'), (10, '-9_-3', 'shard'), (11, '-4_-4', 'deckless'), (12, '-1_5', 'shard'), (15, '10_-5', 'steep'), (15, '5_-7', 'cut'), (16, '-1_5', 'cut'), (16, '5_-1', 'mismatch'), (24, '2_3', 'raised'), (32, '-9_-3', 'steep'), (90, '2_3', 'mismatch'), (107, '0_3', 'cut'), (139, '4_2', 'cut'), (375, '8_-5', 'steep'), (537, '4_-5', 'cut')]
