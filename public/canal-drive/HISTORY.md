@@ -1,9 +1,9 @@
 # Canal Recall — what is built
 
-## Windows set into the wall on 104 more landmarks, and Momo's corner (2026-12-23)
+## Windows set into the wall on 104 more landmarks, and Momo's corner (2026-12-25)
 
 David rode past Momo on the Stadhouderskade: "a lot of windows still feel painted on / too flat" (ride note c21a1a92). The window check counts, per
-model, how much of the glass stands outside the wall it belongs to; 376 of 1,127 models had a fifth or more, 310 now. This is the second
+model, how much of the glass stands outside the wall it belongs to; 378 of 1,133 models had a fifth or more, 313 now. This is the second
 batch of the set-in pass, nearest to that ride first, then in ride order (`SET_IN_BITS_2` in `set-in-parts.ts`). Glass, frame and bars stand back
 in a real hole; no sticker, byte or triangle limit was raised. Every result was looked at as a picture.
 
@@ -20,12 +20,137 @@ in a real hole; no sticker, byte or triangle limit was raised. Every result was 
 - **Left on the wall on purpose:** glass in a door leaf (brick showed inside the Pianola Museum's door), glass seen only through another wall, and
   walls where under two thirds of the windows can go in (`evenShare`).
 - **Two false alarms in the audit** (`geometryAudit.ts`). A pane set into a thin wall was read against the back of that wall (Van Loon), and a deep
-  frame board was read by its narrow face (Huis met de Kabouters). Both have a second reading, kept only when it is better, with a fixture of the
+  frame board was read by its narrow face (Huis met de Kabouters). Both have a second reading, used only when neither measure gets worse, with a fixture of the
   real building; a pane sunk behind bricked-up wall still fails.
 - A square pane behind a round ring gets a square hole: draw the pane round (`disc`, the coach house on Keizersgracht 607).
 
 Not in this batch: models that PR 619 changes too, stone surrounds on their own layer (Muiderpoort, Rembrandt House), models at their size limit
 (American Hotel, Silodam, De Piramides, Kohnstammhuis) and glass curtain walls.
+
+## Pavement edges through the road on two decks (2026-12-24)
+
+- **Cause:** a pavement or square of the street below that runs in under an embankment deck takes the deck's height at its edge and dives from there.
+  The finer triangles (`DRAPE_MISS_M`) made that edge stand 8 to 10 cm out of the road above: footbridge 6187-297 (22 m from the deck's end) and
+  Hoogoorddreef 3562-6365 (6 m, twice). The narrower zone of the entry below had let them back in.
+- **Now** `calmZones` keeps three zones: roads at the deck's end as before, pavements along the whole deck and 3 m beside it, squares 8 m on from its
+  end; pavements and squares there are cut down to 8 m only (`DRAPE_CALM_WALK_EDGE_M`). One zone for all three does not fit: with squares calm for 15 m
+  Ringweg-Noord 940-5321 goes 0.6 m² over its limit, and without the 3 m Henk Sneevlietweg north keeps a 9 cm step.
+- Both pass, and so do the four viaducts below and the other sixteen checked with them (22 of 22). No limit raised.
+
+## Ground through the deck edges of four viaducts (2026-12-24)
+
+- **Cause:** `nearDryDecks` kept the finer road triangles (`DRAPE_MISS_M`) away from everything within 15 m of an embankment deck. Its ends need that, its
+  sides do not: there the long triangles cut the embankment's slope and came through the deck (Ringweg-Noord 1779-5729: 15 to 113 m²).
+- **Now** the exception is the road at a deck's end only, 3 m before it and 15 m on it, and there triangles still split down to 4 m (`DRAPE_CALM_EDGE_M`).
+  With no exception the sills came back (Ringweg-Noord 1191-6017, 5.5 m). Edge faults: 1779-5729 260.8 to 118.4 m², Van der Madeweg 2717-4506 204.9 to
+  under its limit, 940-5321 129.2 to 120.6, 935-5303 117 to under its limit. No limit raised.
+- 86 of 204 registered viaducts measured against the group before it: 43 better, 6 worse, 29,357 to 27,434 m² of edge faults, none over its limit.
+  **Worse, within the limits:** Henk Sneevlietweg (teeth at the deck ends 43 to 60 m, 69.3 to 71.5 m²), Ringweg-West 3928-671 (185 to 201 m²), and new
+  steps at a deck end of Ringweg-Noord 2035-4506 (2 m long, up to 0.37 m) and Nieuwe Leeuwarderweg 2658-4141 (1.5 m, up to 0.73 m).
+
+## PR 615 in landing group 7: three checks (2026-12-24)
+
+- **A strip of the Westrandweg fell 1.6 m through its own deck** (52.39311, 4.80553; only with `dryWayDecks`; came with PR 601's `ownDeck.ts`). The rule
+  that keeps a low bridge off the high one above it took the carriageway beside a lower one for a bridge over it. A deck now counts as over a polygon only
+  when it stands 2.5 m or more higher: nobody passes under less. All 291 cells: the three real cases stand 3.4 m or more over, the five others 1.6 m or less.
+  Westrandweg 29.3 to 2.5 m² off the road (limit 20).
+- **Nieuwe Leeuwarderweg pin:** the finer street triangles (`DRAPE_MISS_M`) close a quarter of that gap on their own, so the "before" build is now without
+  them (`drapeMiss: false`, also `?drapeMiss=0`): 316 m² again. The Langbroekdreef's
+  pin had the same fault (121 m², 150 needed) and also needs the grass strips off (`greenStrips: false`): 175 m². The pins' limits are unchanged.
+- **Quays with a baked ground surface** (off by default) keep the coping at the relief's height: there is no pavement built for it to lie on.
+- **Why `steep` rises in six map squares (nothing got steeper by a new slope):** road pieces cut at a map square's border are now drawn, and counted, by the
+  square they lie in. Counted with what the neighbours draw, square -3_-4 had 3,148 m² before and 3,222 now, against a count of 1,968 and 3,210. The rest
+  is the finer triangles following the relief (4_0: 187 m² of the 331).
+
+## Parts of a building reach their corners (2026-12-23)
+
+Cutting a building into parts of their own height (roofParts.ts) dropped the thin wedges the cut left along a wall, so a
+part's wall stopped up to half a metre short of the corner and showed a slit beside the neighbour. About 1,400 of 6,712
+buildings had one of 5 cm or wider. `closeCorners` gives each wedge to the piece it leans on;
+`build-roof-parts.ts --close` repaired the stored parts, whose 3DBAG faces were no longer at hand. The three slits this left
+in the two gate tiles of `check:house-slits` are closed.
+
+## Halls and offices drawn from OpenStreetMap outlines (2026-12-23)
+
+A ride past the RAI's south side (52.33924, 4.88977) showed a red-brown brick block with sash windows where white exhibition halls stand. Three causes,
+each citywide:
+
+- **No year, no use.** `extend-from-bag.ts` knows a building by its register number, and an outline that came from OpenStreetMap (`w123`, `r9`) has
+  none, so 1,321 of 200 m² or more fell through to the house grammar. `match-osm-shapes.ts` now looks up which registered building lies under at least
+  half of the outline (`scripts/data/osm-shape-register.json`, 2,423 of 2,565 found); `extend-from-osm-shapes.ts` writes its year and, where the
+  register or the size says so, `office` or `shed` into `industrial-buildings.json`.
+- **A default 9 m.** 205 of those outlines stood at the 9 m the tiles use when nobody measured. `measure-guessed-heights.ts --register` reads the city
+  height model for the ones the register dates before the flight: 200 measured, the RAI deck is 3.8 m.
+- **Thin roofs in the air.** 234 canopies and covered platforms (a base of 3 m or more, up to 1.6 m thick, no stated colour) were a brick storey.
+  `roofSlab.ts` paints them as pale metal.
+
+`hallLook.ts` is new in the shed kit: a wall colour plus bands (glass, concrete, railing, with uprights) read off a street photo, listed by outline in
+`scripts/data/hall-looks.json`. The RAI's halls, their deck, the entrance building, the car park's three round ramps and the hall at the Oosterdok use it. It says bands
+that run round a whole building, nothing that differs per wall.
+
+**Hidden buildings stand whole in the tiles again.** A building cut for a street and later covered by a custom model lost its pieces without getting its
+outline back (19 of them). Nothing was missing in the game, but `check:blank-walls` no longer saw a neighbour and called shared walls bare.
+`cut-building-passages.ts` now puts the outline back and its `--check` names any building that is neither cut nor whole. Run order after a rebuild:
+cut passages, `measure-guessed-heights.ts --publish`, `build-roof-parts.ts --write`. Three walls did become visible when torn-down neighbours went: two
+got their photographed windows, the one at the Valentijnkade is a former party wall beside a demolition site. The Albert Heijn at the
+Museumplein came back too: `check:hidden-houses` lists 71 m² of it, the foot of its grass roof where the slope meets the park, rightly open.
+## Trams set into the street meet their bridges (2026-12-23)
+
+- **Seen by:** check:rail-joins on group 7: 54 new failures on tram track, 8 of them at the pin `lelylaan-tram-decks`. Rails set into a paved street have no gravel bed any more (PR 601), and the check only knew gravel.
+- **Mostly false, partly real:** the check now follows a tram's own rails where there is no bed (`railJoins.ts` `bedOrSetInRails`: both rails, one gauge apart; a gap, a step or a slope still fails;
+  trains still need their bed). What was left were real steps of 0.3 to 0.9 m by the Cornelis Lelylaan viaduct, where the street is drawn lower than the tram's deck.
+- **The fix:** `railTracks.ts` `SET_IN_JOIN`: where the rails of a street and of a tram bridge would meet more than 12 cm apart, both keep their bed there, the street's as far as a tram climbs the difference (6 to 20 m), and the bed ramps between them as before.
+  The rule looks at the whole 20 m, at a bridge joining a bridge too. A tram in the street under a road bridge keeps its rails under it (52.33656, 4.89007: they lay on the bridge, 6 m up).
+- **A stub is not a loose end:** near Centraal (52.37815, 4.90476) the step came from 5 m of bed left on the street before a set-in bridge. That stub is now set in like any gap up to 9 m; giving the
+  bridges their bed back had put 395 m2 of gravel on the brick street.
+- **Half a bridge in the street:** a tram bridge set in for part of its length now eases into its bed like a track off the bridges does, instead of stepping 0.4 m (52.35077, 4.79362).
+- **A split in the map:** a bridge end up to 2.5 m short of its track counts as meeting it (52.35633, 4.79080: the step was 0.40 m, is 0.29 m again).
+- `check:rail-street` builds its "before" with tram beds in paved streets (`railPaved: false`); with set-in rails there it no longer showed the old faults, and four pins failed on that alone.
+
+## Shopfront fit check sees columns, 24 store buildings are ordinary buildings (2026-12-23)
+
+- `check:bay-fit` could not measure 21 bays: a column before the glass counted as wall across the middle, and a 5 cm corner post was thrown away because
+  a rectangle is cut as two triangles. Pieces are joined first and a column free of both ends is skipped: 10 left, none slipped.
+- The 24 store buildings of PR 668 are category `ordinary`: drawn as before, never a landmark, card or destination.
+
+## Brick colours read from the street panoramas (2026-12-23)
+
+- **Why.** Brick redness came from the aerial photo, which hardly knows: rank agreement 0.26 with 22 roads read by eye. A street could be half red, half
+  grey, and red brick was drawn about twice as red as it is (IJburg's bays, the Westermarkt).
+- **How.** `read-ground-photos.ts` lays one panorama per 14 m flat on the road (level, north-aligned, camera 2.44 m up) and keeps each surface's median
+  colour. `groundTone.ts` turns that into a tone: redness across the line that shade moves grey ground along, against the asphalt and grey tiles of the same
+  drive (each drive has its own white balance), pooled over the street's 60 m and pulled towards the usual brick where readings are few. Two drives past one
+  street then agree at about 0.6 (0.2 for the raw colour of one surface). Against the eye: 17 of 22, grey never taken for red, rank agreement 0.73.
+- **What it says.** Grey brick has the colour of the asphalt beside it, the usual brick is 0.05 redder, red brick 0.1, all as light as asphalt. The game takes
+  that a third stronger, a little warmer and darker, because its brighter light turned it pink. Brick no panorama shows takes the nearest of its use within
+  60 m, else a small step from the aerial. 384,846 sights; 37,971 brick surfaces have a tone
+  of their own, 24,603 their street's, 26,051 (mostly off the car's route) the aerial's. Blind check beside the photos: 4 of 4 closer (IJburg, Lijnbaansgracht,
+  Rietzangerweg, Gedempt Hamerkanaal).
+- **Brick gutters: dropped.** The same pass reads the cross-section of asphalt edges. Of the 24 likeliest places about two had a strip of brick, the rest
+  leaves, dirt or shade: too rare to draw. The readings stay in the files (`edges`).
+- **After a road rebuild** `carry-paving.ts --from <revision>` gives each redrawn surface the look of the old one it lies on, in a minute and without
+  the register or the photos (288 redrawn cells on 23 December: 5,790 looks carried); then `read-red.ts`. Before, the looks of redrawn surfaces were lost.
+- The readings (`artifacts/street-life/ground-photos`) are not in the repository: about 20 GB of photos, an hour and a half for the city with three readers.
+
+## Plants on eight more streets, off the doors, with finer leaves (2026-12-23)
+
+- **Read by eye** from the 2025 panoramas: Tichelstraat, Palestrinastraat, Kwakersstraat, Bloemstraat, Eerste and Tweede Leliedwarsstraat, Tweede
+  Egelantiersdwarsstraat, Tweede Looiersdwarsstraat. 247 readings; 24 streets and 1,137 things in all.
+- **Doors.** A plant read beside a door in the photo stood in front of the door the game draws, because a generated front puts its door where its own
+  bays say. `front-doors.ts` lists the drawn doors near the readings (1,577; not those of custom models, block faces and shop fronts) by running the
+  mesher's own extras pass, and `build-front-greens.ts` moves a thing at most 1.6 m to the side (`offDoors.ts`): 320 moved, 47 plants drawn smaller to
+  fit between two doors, 35 left out. Run `front-doors.ts` first when a street is added or fronts change.
+- **Leaves** within 26 m (14 m on a phone) are smaller and nearly four times as many, seen from outside only. Fewer small leaves were tried first and
+  showed the dark mass behind them. A hedge piece is 2,010 triangles close by, was 1,090; far shapes are unchanged. Frame time is not measured.
+
+## A far block left standing in front of the houses (2026-12-23)
+
+- **Seen:** on a phone a house stayed a blank beige wall with only its sign, planters and bench, in about half of the starts at Nieuwezijds Voorburgwal 52.374181, 4.891129.
+- **The cause:** a far cell (`engine/farShells.ts`) that has arrived waits in `readyQueue` when the frame has no upload room. A re-plan (the rider placed, the far radius
+  changed) looked only at the cells drawn and in flight, so it fetched the waiting ones again. The second install replaced the first in `residents`; the first mesh was never
+  hidden or dropped. The code dates from 6 December. The page held four doubles, as many as load at once (`FAR_SHELL_INFLIGHT`).
+- **The fix:** a waiting cell counts as asked for, and leaves the queue when it is no longer wanted. The baked coarse tier already did this.
+- **Checked:** doubles in 4 of 7 phone starts before, in 0 of 8 after. `farShells.test.ts` holds it.
 
 ## Every market stall differs from its neighbour (2026-12-23)
 
@@ -533,6 +658,21 @@ panels at Brederodestraat 32-60 (a round-3 harm of `runDesign=houses`) are gone:
   eaves, so 12 towers hung 2.2 to 8.8 m above the walls beside the slope (Eikenplein 2-22 by 4.2 m; three of the 12 are under a model).
   `towerPodium.ts` `towersOnWalls` brings a tower down to its podium's walls when the chunk is meshed, near and far.
 
+## The stone edge of a quay runs on, and embankment decks lost their sill (2026-12-23)
+
+- **"Why doesn't the grey bar continue" (Weteringschans, 52.358156, 4.898509):** the coping of a quay took its height from the relief. The pavement is drawn up
+  to 25 cm over that and the land's own triangles 1 or 2 cm, so the coping showed only where neither covered it: in three cells of the old city 7 of 26 km of quay lay
+  buried. It now lies on the highest of what is drawn along the bank (`quayCap.ts`), at most 40 cm over the relief, with a wall to match. A bank that ends in grass
+  keeps its soft edge. `check:quay-coping` counts the buried metres per cell and may only fall.
+- **A sill of 6 to 19 cm at the ends of seven road decks on embankments** came from two of the fixes below. The finer road triangles followed the short climb on to
+  such a deck, which the long ones laid a slope over (`nearDryDecks`: not within 15 m of one), and the sinking of a bridge's slab under the bricks took the deck's end
+  7 to 14 cm under the road that meets it (`sinkCoveredTop` `chords`: not on a deck over dry land). Found by `check:viaducts`.
+- **Limits of five viaducts recorded again** (`check-viaducts.edges.json`): what rose there is `thin`, triangles under 50 cm wide inside a flat road, which every
+  rounded kerb corner adds; pokes and cracks fell. At the Ringweg-Noord five long road pieces were filed one cell away, where the check did not look.
+- A sixth limit, `auto-rail-1466-658`, went from 69 to 88.4 m² for the same reason (thin 50 to 79; poke, z-fight, crack and float together 18 to 10). David allowed all six once, on a card (2026-12-23).
+- **Where `check:bridge-ramps` stops:** another change took away the one-cell mode of `GroundStore.prepareCell` it leaned on, so it also judged the decks built from OSM bridge ways
+  (1,839 bridges for 1,122). It now asks for the measured bridges by option (`wayDecks: false, tunnels: false`): 51 steep ones, BRU1250 is off the list.
+
 ## Small broken road pieces, fourth round: lines of sky under kerbs, loose bays, lumpy tram stops (2026-12-23)
 
 All found while tracing one sky sliver at the Erasmusgracht (52.37512, 4.84325); each cause is general and fixed in the drawing code, so for the whole city.
@@ -640,6 +780,7 @@ Two causes found from David's 13 older ride notes about broken road (four of the
   red), and in ten streets whose lane has no colour in OSM and reads plain in the photos. 59 pieces, 6,200 m2. Lanes without a colour stay red otherwise:
   528 red pieces, 72,000 m2, lie along them; of a random 48, 45 photos were readable and 40 show red. Kinkerstraat reads grey in low sun and is red: look at
   every piece before adding a street. Four streets are pinned in check:ground-spots.
+
 ## Water over the quays while the city loads (2026-12-23)
 
 David: "lots of broken ground here - look at all that blue water poking through the ground" (Prins Hendrikkade, half a minute after opening). Fully loaded the place is whole.
@@ -787,6 +928,8 @@ David rode the Kalverstraat and sent ten pictures; his rule is to look for the c
 - **Loose letters** without contrast to what is behind them take the board's colour (`looseInk`; Rancho's cream letters on white stucco).
 - Counted by `npm run check:facade-faults`, which may only fall. In the centre sample (570 houses): smeared triangles 1,610 to 0, painted strips 496 to
   2, loose trims 138 to 11.
+- 23 Dec, merge group 7: a shop cell whose window a front cuts keeps its rest as plain wall, and that rest kept the shop's paint too; it now takes the wall's
+  colour. Bands under the lowest drawn wall (inside a lower building against it) are left out (`wallFootZ`). All three counts are 0.
 - A name lettered on the glass (glassName.ts, at most 1,936 of 9,320 named rows) kept a blank board above it, Gymshark among them. It now gets the plain wall band an unnamed shop gets (`noEmptyBoard`). A sports shop never letters its glass; Gymshark is a sports shop with its name over the door.
 
 ## De Ateliers: the entrance (2026-12-23)

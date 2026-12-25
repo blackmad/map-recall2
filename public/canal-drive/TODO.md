@@ -17,8 +17,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ## Street life: one street first (Claude, lane street-realism)
 
-Eight streets have plants and benches read from photos (HISTORY 2026-12-22; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).
-Left: brick on IJburg and in the centre that is redder than on the photo, red cycle asphalt more worn, stone gutters, parking lines in streets the aerial shows in shade (two thirds of the edges, 85 % of the dividers), roads the register leaves out (the Polsbroekstraat may be asphalt), coarse leaves on hedges and big shrubs close by, and a panorama reader for what stands in front of the houses elsewhere.
+24 streets have plants and benches read from photos (HISTORY 2026-12-23; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).
+Left: red cycle asphalt is far duller in the city (redness 0.12 beside asphalt on 12,854 sights; the game draws about 0.9, which also tells riders where the path is: a choice for David), parking lines in streets the aerial shows in shade (two thirds of the edges, 85 % of the dividers), roads the register leaves out (the Polsbroekstraat may be asphalt), and a panorama reader for what stands in front of the houses elsewhere.
 Parked cars are built but off: David said "don't put cars in the city yet" (2026-12-22). Before any later yes is carried out, time a frame with them on a real phone.
 
 ## Building heights: what is left (P2, 2026-12-22) — HISTORY "Buildings with more than one height"
@@ -161,6 +161,9 @@ Free for Antigravity:
 
 ### P0 small broken road pieces (plan doc section 16; HISTORY 2026-12-22 has what is done)
 - 52 of 1,122 measured bridges still climb more than 16 % over 2 m (`scripts/own-ground/check-bridge-ramps.known.json`); not looked at one by one.
+- **Red cycle paths you can see but not ride (2026-12-23):** 227 pieces (5.7 ha) inside the riding network have no route way under them: 88 have no OSM way within 4 m, 58 lie on an OSM footway, 34 on an OSM cycleway the extract dropped, 20 on works, 27 other. Give them ways (as park paths have) and a check whose count may only fall. Found after ride note 87b4c64d (Weteringcircuit), which itself could not be repeated.
+- **Tree islands and quay pavements that end in a blunt kerb (Nicolaas Witsenkade, 52.35811,4.89832, heading 69):** the raised kerb stops in mid-paving and road meets pavement in a straight line without one.
+- **Quay wall hole and a kink in the railing where the Wisbybrug lands** (Houthavens, 52.3953,4.8791, OSM way 840840180): the wall is in the built cell, so look at the game's picture first.
 - Small sideways steps at the quay corners of BRU0013, BRU0877 and BRU1331, new with the approach ramps (`deck-cliff-census.ts`: 4, 3 and 8 sample pairs).
 - Open steps that are left: 54 m in five test cells (3_-5, -3_-1, -1_0, 5_-1, 8_4), mostly ballast, track and deck tops.
 - Small holes at 52.3830, 4.9723 (the two of 241 and 211 m2 near 52.3326, 5.0050 are slip roads that cell 6_-5 draws: only open from afar, see the cut pieces
@@ -1432,9 +1435,9 @@ Plan `docs/handoffs/faces-and-smoothness-plan-20261129.md`, executor brief `docs
   - **6 were not tried** (they mention a browser, the network, a server or the emulator). Each needs a decision: gate, or stay listed with the reason.
 - **For David:** Spotlight indexes every worktree (`mds_stores` at 17 % CPU). Adding `~/Code/map-recall2-worktrees` to Spotlight's privacy list in System Settings stops that.
 
-## Window set-in pass (P2; batch 1 merged 2026-12-05, 12 models; re-grid of the modern fronts merged 2026-12-06; 23 more 2026-12-22, 105 more 2026-12-23, further batches in ride order)
+## Window set-in pass (P2; batch 1 merged 2026-12-05, 12 models; re-grid of the modern fronts merged 2026-12-06; 23 more 2026-12-22, 105 more 2026-12-25, further batches in ride order)
 
-- **Goal:** set the existing proud "sticker" glass into a reveal on the landmark GLBs that still have it (310 of 1,127 models with 20 % or
+- **Goal:** set the existing proud "sticker" glass into a reveal on the landmark GLBs that still have it (313 of 1,133 models with 20 % or
   more on 2026-12-23) without re-laying their grids. Lane: "Set landmark windows into their walls".
   - Add the id to `SET_IN_BITS_2` (`set-in-parts.ts`) with 16 bits, or 15 or 14 where the openings gate needs it, and look at a picture: a
     front where only every other window goes in is worse than before.

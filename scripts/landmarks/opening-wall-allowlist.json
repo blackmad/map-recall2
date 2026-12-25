@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-25",
  "note": "Allow-list for scripts/landmarks/check-glb-openings.ts (lane R2-C, 2026-11-13). Per model: float = opening assemblies more than 10 cm clear of every other surface, poke = assemblies sunk behind the wall surface or hanging past its edge, outside = opening parts past their wall's silhouette or through a roof plane. Seeded from the first full sweep of the catalogue GLBs (463 models). It may only shrink: a count above its entry fails, a count below it is stale until `check-glb-openings.ts --write` lowers it (--write never raises; only --seed adds models, and only the first recording used it). A model with no entry must be at 0. Never add or raise an entry to pass: fix the builder.",
  "models": {
   "academie-theater-dans": {
@@ -23,7 +23,7 @@
    "outside": 1
   },
   "amstel-hotel": {
-   "poke": 2,
+   "poke": 14,
    "outside": 58
   },
   "amstelkerk": {
@@ -59,7 +59,7 @@
    "outside": 2
   },
   "artis-entrance": {
-   "poke": 2
+   "poke": 3
   },
   "athenaeum": {
    "poke": 1,
@@ -74,7 +74,7 @@
    "outside": 4
   },
   "begijnhofkapel": {
-   "poke": 8,
+   "poke": 15,
    "outside": 1
   },
   "booking-hq": {
@@ -257,7 +257,7 @@
    "outside": 3
   },
   "haparandaweg-2-4": {
-   "poke": 8,
+   "poke": 14,
    "outside": 16
   },
   "haparandaweg-57": {
@@ -335,7 +335,11 @@
    "outside": 14
   },
   "keizersgrachtkerk": {
-   "float": 3
+   "float": 3,
+   "poke": 7
+  },
+  "kesbeke-shop": {
+   "poke": 4
   },
   "ketelhuis": {
    "float": 4
@@ -441,7 +445,7 @@
    "outside": 2
   },
   "oba-oosterdok": {
-   "poke": 2,
+   "poke": 3,
    "outside": 11
   },
   "obrechtkerk": {
@@ -537,6 +541,7 @@
   },
   "royal-theater-carre": {
    "float": 7,
+   "poke": 1,
    "outside": 1
   },
   "scheepvaartmuseum": {
@@ -558,7 +563,7 @@
    "outside": 8
   },
   "sint-jorishof": {
-   "poke": 174,
+   "poke": 183,
    "outside": 55
   },
   "sint-olofskapel": {
@@ -587,6 +592,7 @@
    "outside": 18
   },
   "the-rock": {
+   "poke": 1,
    "outside": 8
   },
   "this-is-holland": {

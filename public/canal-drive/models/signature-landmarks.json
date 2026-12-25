@@ -1375,7 +1375,8 @@
         "w749242498",
         "w749242497",
         "w747868956",
-        "w749242502"
+        "w749242502",
+        "w747868967"
       ],
       "spatialSuppression": false,
       "footprint": {
@@ -3724,16 +3725,16 @@
         "depthCoverage": 0.9955978711446126
       },
       "triangles": 9084,
-      "bytes": 125844,
+      "bytes": 125872,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "0e77da7e3af53a3a",
+        "sourceHash": "fefecb273b40499b",
         "buildVersion": 2,
-        "bytes": 42992,
+        "bytes": 43020,
         "triangles": 2207
       },
       "lod2": {
-        "sourceHash": "0e77da7e3af53a3a",
+        "sourceHash": "fefecb273b40499b",
         "buildVersion": 6,
         "bytes": 17608,
         "triangles": 896
@@ -13392,7 +13393,8 @@
         "w749356522",
         "w749356523",
         "w749386975",
-        "w749386976"
+        "w749386976",
+        "NL.IMBAG.Pand.0363100012178656"
       ],
       "footprint": {
         "centre": [
@@ -13422,6 +13424,16 @@
         "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modifications": "Original texture-free flat-colour geometry; reference photographs guided the architectural detail, no pixels or meshes imported. The garden side, the courtyard side and the choir are guessed."
       },
+      "materialOverrides": {
+        "brick": "#6a564c",
+        "sandstone": "#e0d8bc",
+        "stone": "#ddd6bf",
+        "ochre": "#e9e4d3",
+        "bronze": "#85898b",
+        "slate": "#5b5a58",
+        "glass": "#6f7f88",
+        "concrete": "#8d8b86"
+      },
       "buildingCategory": "landmark",
       "bounds": {
         "min": [
@@ -13430,7 +13442,7 @@
           -24.297420501708984
         ],
         "max": [
-          12.710000038146973,
+          13.949999809265137,
           21.579999923706055,
           23.649999618530273
         ]
@@ -13448,33 +13460,23 @@
       "extent": {
         "widthMetres": 47.94742012023926,
         "heightMetres": 21.57999994754791,
-        "depthMetres": 43.00999927520752,
-        "depthCoverage": 1.0567652674401928
+        "depthMetres": 44.249999046325684,
+        "depthCoverage": 1.0872323381640656
       },
-      "triangles": 7572,
-      "bytes": 92788,
+      "triangles": 7596,
+      "bytes": 92936,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
-      "lod2": {
-        "sourceHash": "4bb2fadd4ea6ab87",
-        "buildVersion": 6,
-        "bytes": 8728,
-        "triangles": 229
-      },
-      "materialOverrides": {
-        "brick": "#6a564c",
-        "sandstone": "#e0d8bc",
-        "stone": "#ddd6bf",
-        "ochre": "#e9e4d3",
-        "bronze": "#85898b",
-        "slate": "#5b5a58",
-        "glass": "#6f7f88",
-        "concrete": "#8d8b86"
-      },
       "lod1": {
-        "sourceHash": "4bb2fadd4ea6ab87",
+        "sourceHash": "d9a5f7bf71785412",
         "buildVersion": 2,
-        "bytes": 37216,
-        "triangles": 1544
+        "bytes": 37428,
+        "triangles": 1560
+      },
+      "lod2": {
+        "sourceHash": "d9a5f7bf71785412",
+        "buildVersion": 6,
+        "bytes": 9168,
+        "triangles": 253
       }
     },
     "schreierstoren": {
@@ -31958,17 +31960,17 @@
         "depthCoverage": 1.0113166570663452
       },
       "triangles": 22777,
-      "bytes": 289540,
+      "bytes": 289568,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "37e8ba8770a448cc",
+        "sourceHash": "5b5ce246b856805e",
         "buildVersion": 3,
-        "bytes": 147884,
+        "bytes": 147912,
         "triangles": 8659,
         "far": true
       },
       "lod2": {
-        "sourceHash": "37e8ba8770a448cc",
+        "sourceHash": "5b5ce246b856805e",
         "buildVersion": 6,
         "bytes": 18048,
         "triangles": 695
@@ -66647,7 +66649,7 @@
       "bounds": {
         "min": [
           -92.9280014038086,
-          0,
+          -1.1102230246251565e-16,
           -60.112548828125
         ],
         "max": [
@@ -66661,7 +66663,7 @@
           4.8751607451871015,
           52.33743644116271
         ],
-        "altitudeMetres": 0,
+        "altitudeMetres": -1.1102230246251565e-16,
         "modelRotationDegrees": 90,
         "facadeBearingDegrees": 0,
         "scale": 1
@@ -66672,22 +66674,22 @@
         "depthMetres": 118.38030624389648,
         "depthCoverage": 1.0015254335355033
       },
-      "triangles": 19876,
-      "bytes": 229328,
+      "triangles": 26469,
+      "bytes": 299024,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "a8a36cbf403903f4",
+        "sourceHash": "4b918f4c140272ac",
         "buildVersion": 2,
-        "bytes": 142520,
-        "triangles": 8766,
-        "lod1SourceHash": "c1cefcc6fde03126"
+        "bytes": 152404,
+        "triangles": 9468,
+        "lod1SourceHash": "77ad8c4a6e1fd988"
       },
       "lod2": {
-        "sourceHash": "a8a36cbf403903f4",
+        "sourceHash": "4b918f4c140272ac",
         "buildVersion": 6,
-        "bytes": 39236,
-        "triangles": 2461,
-        "lod1SourceHash": "c1cefcc6fde03126"
+        "bytes": 39332,
+        "triangles": 2465,
+        "lod1SourceHash": "77ad8c4a6e1fd988"
       }
     },
     "wolkenkrabber": {
@@ -122165,16 +122167,17 @@
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "3319020fe8168d3e",
-        "buildVersion": 3,
-        "bytes": 203088,
-        "triangles": 13882,
-        "far": true
+        "buildVersion": 2,
+        "bytes": 145472,
+        "triangles": 9472,
+        "lod1SourceHash": "c2fe935136dac324"
       },
       "lod2": {
         "sourceHash": "3319020fe8168d3e",
         "buildVersion": 6,
-        "bytes": 18040,
-        "triangles": 732,
+        "bytes": 18032,
+        "triangles": 663,
+        "lod1SourceHash": "c2fe935136dac324",
         "cap": 800
       }
     },
@@ -375809,20 +375812,20 @@
         "depthMetres": 38.02502632141113,
         "depthCoverage": 0.9876630213353541
       },
-      "triangles": 3968,
-      "bytes": 74172,
+      "triangles": 4438,
+      "bytes": 80740,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "c40410e76d31a6f8",
+        "sourceHash": "7018a8c64ef25172",
         "buildVersion": 2,
-        "bytes": 35652,
-        "triangles": 1142
+        "bytes": 39412,
+        "triangles": 1395
       },
       "lod2": {
-        "sourceHash": "c40410e76d31a6f8",
+        "sourceHash": "7018a8c64ef25172",
         "buildVersion": 6,
-        "bytes": 12060,
-        "triangles": 349,
+        "bytes": 13048,
+        "triangles": 420,
         "cap": 420
       }
     },
@@ -376566,14 +376569,15 @@
         "depthMetres": 11.16346788406372,
         "depthCoverage": 0.987917511864046
       },
-      "triangles": 2511,
-      "bytes": 51156,
+      "triangles": 2659,
+      "bytes": 53200,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod2": {
-        "sourceHash": "edb82d67c45b4adb",
+        "sourceHash": "a1873943777667ea",
         "buildVersion": 6,
-        "bytes": 9900,
+        "bytes": 9808,
         "triangles": 261,
+        "lod1SourceHash": "8e9aeeb0e0dd554a",
         "cap": 420
       }
     },
@@ -383980,7 +383984,8 @@
         "buildVersion": 6,
         "bytes": 18028,
         "triangles": 734
-      }
+      },
+      "category": "ordinary"
     },
     "haarlemmerstraat-165": {
       "id": "haarlemmerstraat-165",
@@ -384247,7 +384252,8 @@
         "bytes": 12416,
         "triangles": 450,
         "cap": 450
-      }
+      },
+      "category": "ordinary"
     },
     "sarphatistraat-141": {
       "id": "sarphatistraat-141",
@@ -384381,7 +384387,8 @@
         "buildVersion": 6,
         "bytes": 15664,
         "triangles": 572
-      }
+      },
+      "category": "ordinary"
     },
     "waterlooplein-131": {
       "id": "waterlooplein-131",
@@ -384755,7 +384762,8 @@
         "bytes": 15596,
         "triangles": 699,
         "cap": 700
-      }
+      },
+      "category": "ordinary"
     },
     "hugo-de-groot-68": {
       "id": "hugo-de-groot-68",
@@ -385197,7 +385205,8 @@
         "bytes": 14068,
         "triangles": 430,
         "cap": 450
-      }
+      },
+      "category": "ordinary"
     },
     "zeeburgerpad-94": {
       "id": "zeeburgerpad-94",
@@ -385340,7 +385349,8 @@
         "bytes": 9904,
         "triangles": 299,
         "cap": 300
-      }
+      },
+      "category": "ordinary"
     },
     "spaarndammerdijk-3": {
       "id": "spaarndammerdijk-3",
@@ -385561,7 +385571,8 @@
         "bytes": 13808,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "overtoom-2": {
       "id": "overtoom-2",
@@ -385807,7 +385818,8 @@
         "bytes": 13804,
         "triangles": 499,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "tweede-nassaustraat-23": {
       "id": "tweede-nassaustraat-23",
@@ -386004,7 +386016,8 @@
         "bytes": 13212,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "overtoom-120": {
       "id": "overtoom-120",
@@ -386239,7 +386252,8 @@
         "bytes": 15432,
         "triangles": 497,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "bilderdijkstraat-37": {
       "id": "bilderdijkstraat-37",
@@ -386468,7 +386482,8 @@
         "bytes": 14432,
         "triangles": 593,
         "cap": 600
-      }
+      },
+      "category": "ordinary"
     },
     "willem-de-zwijgerlaan-17": {
       "id": "willem-de-zwijgerlaan-17",
@@ -386678,7 +386693,8 @@
         "bytes": 14884,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "bos-en-lommerplein-1": {
       "id": "bos-en-lommerplein-1",
@@ -386910,7 +386926,8 @@
         "bytes": 14840,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "gerrit-van-der-veenstraat-57": {
       "id": "gerrit-van-der-veenstraat-57",
@@ -387153,7 +387170,8 @@
         "bytes": 14308,
         "triangles": 499,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "wolvenstraat-32": {
       "id": "wolvenstraat-32",
@@ -387443,7 +387461,8 @@
         "bytes": 16708,
         "triangles": 592,
         "cap": 600
-      }
+      },
+      "category": "ordinary"
     },
     "weteringschans-113": {
       "id": "weteringschans-113",
@@ -387588,7 +387607,8 @@
         "bytes": 16100,
         "triangles": 600,
         "cap": 600
-      }
+      },
+      "category": "ordinary"
     },
     "haarlemmerdijk-1": {
       "id": "haarlemmerdijk-1",
@@ -387768,7 +387788,8 @@
         "bytes": 14856,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "bilderdijkstraat-91": {
       "id": "bilderdijkstraat-91",
@@ -388021,7 +388042,8 @@
         "bytes": 14168,
         "triangles": 500,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "funenpark-427": {
       "id": "funenpark-427",
@@ -388547,7 +388569,8 @@
         "bytes": 23244,
         "triangles": 806,
         "cap": 350
-      }
+      },
+      "category": "ordinary"
     },
     "van-bleiswijkstraat-10": {
       "id": "van-bleiswijkstraat-10",
@@ -388884,7 +388907,8 @@
         "bytes": 13232,
         "triangles": 442,
         "cap": 500
-      }
+      },
+      "category": "ordinary"
     },
     "molukkenstraat-190": {
       "id": "molukkenstraat-190",
@@ -389042,11 +389066,13 @@
         "bytes": 6476,
         "triangles": 144,
         "cap": 400
-      }
+      },
+      "category": "ordinary"
     },
     "draaierweg-9": {
       "id": "draaierweg-9",
       "name": "Praxis, Draaierweg 9",
+      "category": "ordinary",
       "modelUrl": "./models/draaierweg-9.glb",
       "suppressOsmIds": [
         "NL.IMBAG.Pand.0363100012124847"
@@ -389185,7 +389211,7 @@
           ]
         ]
       },
-      "buildingCategory": "landmark",
+      "buildingCategory": "ordinary",
       "bounds": {
         "min": [
           -51.46044921875,
@@ -389214,20 +389240,20 @@
         "depthMetres": 64.05687713623047,
         "depthCoverage": 1.000888705253601
       },
-      "triangles": 7821,
-      "bytes": 123520,
+      "triangles": 7857,
+      "bytes": 124016,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b72dd63281fd9c96",
+        "sourceHash": "762e80ec5c3379e2",
         "buildVersion": 2,
-        "bytes": 40140,
-        "triangles": 1245
+        "bytes": 40596,
+        "triangles": 1281
       },
       "lod2": {
-        "sourceHash": "b72dd63281fd9c96",
+        "sourceHash": "762e80ec5c3379e2",
         "buildVersion": 6,
-        "bytes": 8416,
-        "triangles": 155,
+        "bytes": 8456,
+        "triangles": 157,
         "cap": 400
       }
     },
@@ -389446,7 +389472,8 @@
         "bytes": 13356,
         "triangles": 391,
         "cap": 400
-      }
+      },
+      "category": "ordinary"
     },
     "nobelweg-27": {
       "id": "nobelweg-27",
@@ -389737,7 +389764,8 @@
         "bytes": 13824,
         "triangles": 384,
         "cap": 400
-      }
+      },
+      "category": "ordinary"
     }
   }
 }

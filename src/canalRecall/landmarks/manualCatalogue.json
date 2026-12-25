@@ -2391,7 +2391,8 @@
       "w749242498",
       "w749242497",
       "w747868956",
-      "w749242502"
+      "w749242502",
+      "w747868967"
     ],
     "spatialSuppression": false,
     "footprint": {
@@ -5499,7 +5500,8 @@
       "w749356522",
       "w749356523",
       "w749386975",
-      "w749386976"
+      "w749386976",
+      "NL.IMBAG.Pand.0363100012178656"
     ],
     "footprint": {
       "centre": [
@@ -333672,6 +333674,7 @@
   {
     "id": "weteringschans-165",
     "name": "Weteringschans 165",
+    "category": "ordinary",
     "modelUrl": "./models/weteringschans-165.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012168275"
@@ -333780,6 +333783,7 @@
   {
     "id": "haarlemmerstraat-165",
     "name": "Haarlemmerstraat 165",
+    "category": "ordinary",
     "modelUrl": "./models/haarlemmerstraat-165.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012169278"
@@ -334002,6 +334006,7 @@
   {
     "id": "sarphatistraat-141",
     "name": "Sarphatistraat 131-141",
+    "category": "ordinary",
     "modelUrl": "./models/sarphatistraat-141.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012170471"
@@ -334092,6 +334097,7 @@
   {
     "id": "waterlooplein-131",
     "name": "Waterlooplein 129-165",
+    "category": "ordinary",
     "modelUrl": "./models/waterlooplein-131.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012171991"
@@ -334420,6 +334426,7 @@
   {
     "id": "hugo-de-groot-68",
     "name": "Tweede Hugo de Grootstraat 58-80",
+    "category": "ordinary",
     "modelUrl": "./models/hugo-de-groot-68.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012236745"
@@ -334817,6 +334824,7 @@
   {
     "id": "zeeburgerpad-94",
     "name": "Zeeburgerpad 94",
+    "category": "ordinary",
     "modelUrl": "./models/zeeburgerpad-94.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012145763"
@@ -334915,6 +334923,7 @@
   {
     "id": "spaarndammerdijk-3",
     "name": "Spaarndammerdijk 3",
+    "category": "ordinary",
     "modelUrl": "./models/spaarndammerdijk-3.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012095236"
@@ -335091,6 +335100,7 @@
   {
     "id": "overtoom-2",
     "name": "Overtoom 2",
+    "category": "ordinary",
     "modelUrl": "./models/overtoom-2.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012072136"
@@ -335292,6 +335302,7 @@
   {
     "id": "tweede-nassaustraat-23",
     "name": "Tweede Nassaustraat 23",
+    "category": "ordinary",
     "modelUrl": "./models/tweede-nassaustraat-23.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012140258"
@@ -335444,6 +335455,7 @@
   {
     "id": "overtoom-120",
     "name": "Overtoom 120",
+    "category": "ordinary",
     "modelUrl": "./models/overtoom-120.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012089314"
@@ -335634,6 +335646,7 @@
   {
     "id": "bilderdijkstraat-37",
     "name": "Bilderdijkstraat 37",
+    "category": "ordinary",
     "modelUrl": "./models/bilderdijkstraat-37.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012236605"
@@ -335817,6 +335830,7 @@
   {
     "id": "willem-de-zwijgerlaan-17",
     "name": "Willem de Zwijgerlaan 17",
+    "category": "ordinary",
     "modelUrl": "./models/willem-de-zwijgerlaan-17.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012104696"
@@ -335982,6 +335996,7 @@
   {
     "id": "bos-en-lommerplein-1",
     "name": "Bos en Lommerplein 1",
+    "category": "ordinary",
     "modelUrl": "./models/bos-en-lommerplein-1.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012095582"
@@ -336169,6 +336184,7 @@
   {
     "id": "gerrit-van-der-veenstraat-57",
     "name": "Gerrit van der Veenstraat 57",
+    "category": "ordinary",
     "modelUrl": "./models/gerrit-van-der-veenstraat-57.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012098993"
@@ -336366,6 +336382,7 @@
   {
     "id": "wolvenstraat-32",
     "name": "Wolvenstraat 32",
+    "category": "ordinary",
     "modelUrl": "./models/wolvenstraat-32.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012169023"
@@ -336611,6 +336628,7 @@
   {
     "id": "weteringschans-113",
     "name": "Weteringschans 113",
+    "category": "ordinary",
     "modelUrl": "./models/weteringschans-113.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012177023"
@@ -336711,6 +336729,7 @@
   {
     "id": "haarlemmerdijk-1",
     "name": "Haarlemmerdijk 1",
+    "category": "ordinary",
     "modelUrl": "./models/haarlemmerdijk-1.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012165204"
@@ -336845,6 +336864,7 @@
   {
     "id": "bilderdijkstraat-91",
     "name": "Bilderdijkstraat 87-97",
+    "category": "ordinary",
     "modelUrl": "./models/bilderdijkstraat-91.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012233514"
@@ -337052,6 +337072,7 @@
   {
     "id": "funenpark-427",
     "name": "Het Funen, Cruquiuskade",
+    "category": "ordinary",
     "modelUrl": "./models/funenpark-427.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012184743"
@@ -337532,6 +337553,7 @@
   {
     "id": "van-bleiswijkstraat-10",
     "name": "Van Bleiswijkstraat 10, JYSK and Sanidirect",
+    "category": "ordinary",
     "modelUrl": "./models/van-bleiswijkstraat-10.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012110408"
@@ -337823,6 +337845,7 @@
   {
     "id": "molukkenstraat-190",
     "name": "Praxis, Molukkenstraat 190",
+    "category": "ordinary",
     "modelUrl": "./models/molukkenstraat-190.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012148668"
@@ -337936,6 +337959,7 @@
   {
     "id": "draaierweg-9",
     "name": "Praxis, Draaierweg 9",
+    "category": "ordinary",
     "modelUrl": "./models/draaierweg-9.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012124847"
@@ -338078,6 +338102,7 @@
   {
     "id": "soerabajastraat-4",
     "name": "Lidl, Soerabajastraat 4",
+    "category": "ordinary",
     "modelUrl": "./models/soerabajastraat-4.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012108575"
@@ -338249,6 +338274,7 @@
   {
     "id": "nobelweg-27",
     "name": "Lidl, Nobelweg 27",
+    "category": "ordinary",
     "modelUrl": "./models/nobelweg-27.glb",
     "suppressOsmIds": [
       "NL.IMBAG.Pand.0363100012075250"

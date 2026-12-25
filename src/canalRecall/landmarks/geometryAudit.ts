@@ -737,15 +737,16 @@ export function auditOpenings(s: MaterialSoup, th: GeometryAuditThresholds = GEO
 
     // Third reading, kept when it is better: only the walls the opening is parallel to (5 degrees), and of those the ones facing the
     // way the larger wall does, seen from outside. A window set into its wall stands behind that wall's face, so the back of the same
-    // wall (Museum Van Loon) or of the panes and bands beside it (Andaz Prinsengracht) can be nearer than the wall it is in.
-    if (best && (outside > 0 || buried > 0)) {
+    // wall (Museum Van Loon) or of the panes and bands beside it (Andaz Prinsengracht) can be nearer than the wall it is in. A part that
+    // touches nothing keeps its plain verdict, and neither share may rise (Rasphuispoort, OBA Oosterdok).
+    if (best && gap <= tol && (outside > 0 || buried > 0)) {
       const [ax, az] = axisStrength > 0.3 ? axis : best.n;
       const own3 = cands.filter(x => !x.bare && Math.abs(x.w.n[0] * ax + x.w.n[1] * az) > 0.996 && !enclosed(c, [x.w.n[0], 0, x.w.n[1]])).map(x => x.w);
       const large = own3.reduce<WallSegment | undefined>((a, w) => (a && a.area >= w.area ? a : w), undefined);
       const side = large ? own3.filter(w => w.n[0] * large.n[0] + w.n[1] * large.n[1] > 0) : [];
       if (large && side[0] !== best) {
         const r = sample(side[0], side, 0.8);
-        if (r.outside + r.buried < outside + buried) ({outside, buried, clearance} = r);
+        if (r.outside <= outside && r.buried <= buried && r.outside + r.buried < outside + buried) ({outside, buried, clearance} = r);
       }
     }
 
