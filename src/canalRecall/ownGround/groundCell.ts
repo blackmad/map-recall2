@@ -27,16 +27,17 @@ import earcut from 'earcut';
 import { FILL_SINK_VISIBLE_M, FLUSH_SINK_VISIBLE_M, landDrop, sinkUnderFlush } from './sinkUnderFlush.js';
 import { trialOn, type GroundTrialFlags } from './groundFixes.js';
 import { RAIL_LIGHT_M } from './railLight.js';
-import { buildWaterMask, maskDistance, maskTexels, quayWallMesh, splitShoresAtRings, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water.js';
+import { buildWaterMask, maskDistance, maskTexels, quayWallMesh, underDeckTop, splitShoresAtRings, waterSurfaceMesh, waterZAt, type WaterGeometry } from './water.js';
 import { insideRings, liftLandInRings, wetGroundShores } from './wetGroundEdges.js';
 import { WET_CLEAR_M } from './wetGround.js';
-import { drapeTriangles, emptyMesh, floatBoundGrid, gridHeight, merge, reliefGrid, type MeshArrays } from './drape.js';
+import { drapeTriangles, emptyMesh, floatBoundGrid, gridHeight, merge, offHeap, onHeap, reliefGrid, type MeshArrays } from './drape.js';
 import { buildStreets, isBridgeWay, prepareWays, resolvePriorSidewalks, LIFT, ROAD_MARK_LIFT, type LocalWay } from './streets.js';
-import { bandCorridor, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, bankUnderDeck, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
+import { bandCorridor, capWidths, COVERED_TOP_SINK_M, DECK_REACH_MAX_M, deckReach, deckWidths, drawnOver, flatDeckBody, floatingEnds, footprintAxis, measuredDeckBody, measuredDeckTop, movableFrame, movableLeaves, pointInRing, bareBeside, sinkCoveredTop, TOP_KEPT, bankUnderDeck, DECK_ACROSS_MAX_M, quayUnderDeck, underDeck, type DeckBuildInfo, type WaterTest } from './decks.js';
 import { crossingWays } from './railingRuns.js';
 import { inLandedPlatform } from './landedPlatforms.js';
+import { cutPastMask } from './maskOverhang.js';
 import { foreignDecks, ownSlabHeight } from './ownDeck.js';
-import { pierBankZ, pierMesh, pierOverWater, type PlacedPier } from './piers.js';
+import { gangwayMesh, pierBankZ, pierDeckZ, pierGangways, pierMesh, pierOverWater, type PlacedPier } from './piers.js';
 import { pavedAreaSurface, type OsmGroundExtract } from './osmGround.js';
 import { BARRIER_BLOCKED_ROAD_CLASSES, buildGroundExtras, drawMotorRail, drawMotorSign, motorEntrySigns, motorRails, wayBarrierBlocker, type ExtraLineKind, type GroundExtrasCell, type GroundExtrasStats } from './groundExtras.js';
 import { buildParks, cullCovered, decodeLine, drapeBisect, flatten, CULL_MARGIN_M, CULL_RES_M, CLEARANCE_M, CLEARANCE_FAR_M, PARK_LIFT, SURFACE_LAYER, SurfaceIndex, type ParkBuildStats, type ParksCell, type SurfaceRaster } from './parks.js';
@@ -48,6 +49,7 @@ import { findStopIslands, stopIslandMeshes, type Platform, type StopIslandStats 
 import { fillPockets, POCKET_LIFT, type PocketCover, type PocketStats, type SurveyGap, SURVEY_GAP_MIN_R } from './pockets.js';
 import { buildRoadSurfaces, deckLevelHeight, RoadIndex, surfaceLayer, type RoadBuildStats } from './roadSurfaces.js';
 import { dropCoveredLand, keepsLandCulled, UnderDeckQuads } from './levels/underDeckLand.js';
+import { carryUnderBridges, finerUnderDecks } from './underBridgeWater.js';
 import { dropCliffs, dropSlots, runOn, sealUnderDeck } from './underDeckSeal.js';
 import { isDryOverpass } from './dryOverpasses.js';
 import { beforeWalls, underRailWalls, type UnderRailFloor } from './underRail.js';
@@ -56,9 +58,10 @@ import { ChunkNodes } from './levels/chunks.js';
 import { clearEnvelope, envelopeAt, type ClearStats, type EnvelopeRecord } from './levels/envelopes.js';
 import type { RoadClass, RoadMesh } from './roadCells.js';
 import { coveredTopLayer } from './coveredTop.js';
-import { DRY_WAY_DECK } from './wayDecks.js';
+import { DRY_WAY_DECK, calmZones } from './wayDecks.js';
 /** deckSideFine skips ground polygons within this of a deck with hole ranges (its box), metres. */
 /** The layers a street, path or pavement is drawn in. */
+const READ_POST_CELLS: ReadonlySet<string> = new Set(readPostCells as string[]);
 const STREET_TOPS: readonly GroundLayer[] = ['asphalt', 'klinker', 'brick', 'cycle', 'paving', 'gravel', 'square', 'parking', 'kerb'];
 /** A cell's street polygons reach at most this far (m) outside its square, for the decks they can pass under. */
 const STREET_REACH_M = 300;
@@ -88,18 +91,21 @@ import { V2_SURFACE_LAYERS } from './groundV2Loader.js';
 import type { PhotoEvidence } from './photoEvidence.js';
 import { bayLinePaint, type BayLine } from '../paving/bayLines.js';
 import { buildSurveyMarkings, crossingStripPoints, SURVEY_MARKINGS, type SurveyMarkingStats } from './surveyMarkings.js';
-import { deckPad, type DeckSurface, type GroundSurface, type HeightFn, type Vec2 } from './surface.js';
+import { standingReaches } from './stackDecks.js';
+import { deckPad, type DeckSurface, GroundSurface, type HeightFn, type Vec2 } from './surface.js';
 import { surveyedUnder } from './surveyedUnder.js';
 import { edgeSquares } from './edgeSquares.js';
 import { splitGreenStrips } from './greenStrips.js';
 import { darkLanes } from './darkLanes.js';
+import { COPING_ON, COPING_UNDER, copingBase } from './quayCap.js';
 import { sourceTracing, triangleSources, type GroundSource } from './sourceTrace.js';
 import type { Rect } from './groundStore.js';
 import { trianglesNear } from './meshBins.js';
 import { RAIL_VIADUCTS, viaductMesh, type ViaductBuild } from './railViaducts.js';
 import { clipRingToBox, rasterAny, rasterBoxIn, type V2Raster } from './groundV2Keep.js';
-import { clipMeshAtCuts, cutCoverRing, cutMedianQuads, cutMeshes, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
+import { clipMeshAtCuts, cutCoverRing, cutMedianQuads, cutMeshes, wallsToDecks, cutOpenRings, locateCut, openInCut, type Cut, type PortalClipStats } from './tunnels.js';
 import { bespokeBridge } from './bespokeBridges.js';
+import readPostCells from '../streetPosts/readCells.json' with { type: 'json' };
 
 export type GroundLayer =
   | 'land' | 'park' | 'wood' | 'square' | 'parking'
@@ -174,10 +180,16 @@ export interface CellInput {
   pleinRails?: boolean;
   /** Ground polygons split across a measured deck's lateral blend (roadSurfaces.ts DeckSideFine, lane fb-bridges-20261119, De Clercqstraat 3b8ca68b); default on, off: `?deckSideFine=0`. */
   deckSideFine?: boolean;
+  /** Street triangles and kerbs that miss the ground by DRAPE_MISS_M are halved near the rider (roadSurfaces.ts); default on, off: `?drapeMiss=0`. */
+  drapeMiss?: boolean;
+  /** The land in a narrow strip between two greens is kept, as grass (edgeSquares.ts, greenStrips.ts); default on, off: `?greenStrips=0`. */
+  greenStrips?: boolean;
   /** The land's water cut lifted inside the wet-ground rings (wetGroundEdges.ts liftLandInRings, lane fb-ground2-20261120, the Doelensluis 4c1344ce); default on, off: `?wetHoles=0`. */
   wetHoles?: boolean;
   /** Quay faces along the wet-ground rings' edges over open water; the OSM shore under a ring buried (wetGroundEdges.ts, lane fb-ground2-20261120, 4c1344ce); default on, off: `?wetFaces=0`. */
   wetFaces?: boolean;
+  /** The coping of a quay lies on the pavement and the land as drawn (quayCap.ts); false: at the relief's height, for the count. */
+  copingOnPaving?: boolean;
   /** Tram rails centred in their carriageway within RAIL_CENTRE_TOL_M (railCentre.ts, lane fb-bridges-20261119, Vijzelstraat 62d5a35f); default on, off: `?railCentre=0`. */
   railCentre?: boolean;
   /** A covered deck's top drawn in the survey's material at its edges (groundCell coveredTopLayer, lane fb-bridges-20261119, the Oost-Indische Huisbrug 935a6807); default on, off: `?coveredTopTone=0`. */
@@ -219,6 +231,8 @@ export interface CellInput {
   clipDecks?: boolean;
   /** One width per deck side and the survey's deck polygons on every deck drawn (bridgeGaps.ts, issue #178); default on, false: the pre-fix build (`?bridgeGaps=0`). */
   bridgeGaps?: boolean;
+  /** Real banks under a bridge deck keep their quay wall (decks.ts quayUnderDeck); false leaves every shore there out. */
+  quayUnderDeck?: boolean;
   /** Road surfaces carried across bridges (deckCarry.ts, lane R5-C1 issue #262); default on (with bridgeGaps: `?bridgeGaps=0` turns both off), false: the build before it (`?bridgeCarry=0`). */
   bridgeCarry?: boolean;
   /** One red owner per junction mouth and the red on its own plane (lane R5-C1 issue #262); default on, false: before (`?redDedupe=0`). */
@@ -282,6 +296,8 @@ export interface CellInput {
   railLegacy?: boolean;
   /** Rails flat on the street they lie on or cross within the bed's reach (railTracks.ts onStreetTest; default on, false: the centreline-crossing test only, for measuring). */
   railOnStreet?: boolean;
+  /** A tram in a paved street draws only its rails, no bed (railTracks.ts PAVED_RAIL); default on, false: a bed everywhere, as before 2026-12-22 (the checks' before). */
+  railPaved?: boolean;
   /** A street UNDER_STREET_M or more under the bed's level passes under it, not across at grade (railTracks.ts, lane R2-A); default on, false: the before (for measuring). */
   railUnderStreets?: boolean;
   /** Short runs off the bridges between bridges levelled with them (railProfile.ts ISLAND_M, lane R2-A); default on, false: the before (for measuring). */
@@ -417,6 +433,15 @@ export function kitDeck(deck: DeckSurface): DeckSurface {
   return { ...deck, profile: { ...deck.profile, deck: core }, span: [Math.max(deck.span[0], core[0]), Math.min(deck.span[1], core[1])] };
 }
 
+/** The footprints of the decks standing over streets (stackDecks.ts), as far as they stand off the ground: at a landing the street is the ground's. */
+const FOOT_CLEAR_M = 0.75;
+function standingFeet(surface: GroundSurface): Vec2[][] {
+  return surface.decks.filter(d => d.profile.heldEnds).flatMap(d => {
+    const p = d.profile, up = Array.from(p.s).filter((s, i) => { const at = GroundSurface.locate(d, p.x[i], p.y[i]); return at.d !== Infinity && at.z - surface.ground(p.x[i], p.y[i]) >= FOOT_CLEAR_M; });
+    return up.length > 1 ? [GroundSurface.footprint({ ...d, span: [up[0], up[up.length - 1]] })] : [];
+  });
+}
+
 export function buildCell(input: CellInput): BuiltCell {
   const t0 = Date.now();
   const { key, lod, rect, surface } = input;
@@ -430,7 +455,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const tracing = sourceTracing(), from: Partial<Record<GroundLayer, GroundSource[]>> = {};
   /** The OSM area fills in the street layers (squares, parking): a baked surface builds only some of them (drawnStreet). */
   const fillMeshes = new Set<MeshArrays>();
-  const add = (layer: GroundLayer, m: MeshArrays, src: GroundSource = 'other') => { if (m.indices.length) { (parts[layer] ??= []).push(m); if (src === 'osmArea') fillMeshes.add(m); if (tracing) (from[layer] ??= []).push(src); } };
+  const add = (layer: GroundLayer, mesh: MeshArrays, src: GroundSource = 'other') => { if (mesh.indices.length) { const m = tracing ? mesh : offHeap(mesh); (parts[layer] ??= []).push(m); if (src === 'osmArea') fillMeshes.add(m); if (tracing) (from[layer] ??= []).push(src); } };
   /** A step's own layers, handed over: the engine keeps a finished block's variables alive, and with them every piece. */
   const addAll = (layers: Partial<Record<string, MeshArrays>>, src: GroundSource) => { for (const l of Object.keys(layers)) { if (layers[l]) add(l as GroundLayer, layers[l]!, src); delete layers[l]; } };
   const phases: Record<string, number> = {};
@@ -581,7 +606,8 @@ export function buildCell(input: CellInput): BuiltCell {
   phase('roadIndex');
   let roads: BuiltCell['stats']['roads'] = null, stopIslandStats: StopIslandStats | null = null;
   let roadCover: SurfaceRaster | null = null, roadSkipped: ReadonlySet<number> = new Set(), lowDeck: ((k: number) => boolean) | undefined;
-  const canalSide = fine && mask ? (x: number, y: number) => { const d = maskDistance(mask, x, y); return d > 0 && d < MASK_RANGE_M - 0.2; } : undefined;
+  // The rows of bollards along a canal are a guess: where the street photos were read the real ones stand (street-posts-v1).
+  const canalSide = fine && mask && !READ_POST_CELLS.has(`${Math.round(x0 / 1000)}_${Math.round(y0 / 1000)}`) ? (x: number, y: number) => { const d = maskDistance(mask, x, y); return d > 0 && d < MASK_RANGE_M - 0.2; } : undefined;
   // deckSideFine leaves the ground near a deck with hole ranges (a viaduct over streets) as it was: the streets under it
   // drape on the relief (holeStreets) and a finer split there sampled the deck's lateral blend (Lelylaan 07ec0473).
   const holeDeckBoxes = surface.decks.filter(d => d.profile.under?.length).map(d => d.profile.bbox);
@@ -593,14 +619,24 @@ export function buildCell(input: CellInput): BuiltCell {
   // the Ringweg-West's bridge over the Erasmusgracht was cut away as if it were the bridge's bank (52.37512, 4.84325).
   const boxes = (decks: readonly DeckSurface[]) => decks.filter(d => reachesCell(d.profile.bbox)).map(d => d.profile.bbox);
   const passDecks = boxes(surface.decks.filter(d => d.profile.registered || (d.profile.under?.length && d.profile.family !== 'way-deck')));
-  const canalDecks = roadIndex ? boxes(surface.decks.filter(d => !d.profile.registered && d.profile.under?.length && d.profile.family === 'way-deck' && surveyedUnder(d, roadIndex))) : [];
+  const canalBridges = roadIndex ? surface.decks.filter(d => !d.profile.registered && d.profile.under?.length && d.profile.family === 'way-deck' && surveyedUnder(d, roadIndex)) : [], canalDecks = boxes(canalBridges);
   const streetNear = (decks: readonly (readonly number[])[]): HeightFn => (x, y) => (decks.some(b => x >= b[0] - HOLE_FINE_PAD_M && x <= b[2] + HOLE_FINE_PAD_M && y >= b[1] - HOLE_FINE_PAD_M && y <= b[3] + HOLE_FINE_PAD_M) ? onStreet : onLand)(x, y);
+  // rounderNear: only where the street passes below. Along the whole bridge, slopes crossed the land more in five cells.
+  const underBoxes = canalBridges.flatMap(({ profile: { x, y, s, halfWidth, under } }) => (under ?? []).map(([p, q]) => {
+    const b = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < s.length; i++) if (s[Math.min(i + 1, s.length - 1)] >= p && s[Math.max(i - 1, 0)] <= q) { const w = halfWidth[i]; b[0] = Math.min(b[0], x[i] - w); b[1] = Math.min(b[1], y[i] - w); b[2] = Math.max(b[2], x[i] + w); b[3] = Math.max(b[3], y[i] + w); }
+    return b;
+  }));
   const streetDecks = [...passDecks, ...canalDecks], carryLand = streetNear(streetDecks);
   // The green of a bank under such a canal bridge stays cut there: drawn, it crumpled where the street's level meets the
   // lift (the tram viaduct over the Provincialeweg, 52.33184, 4.97543: 224 to 281 m2 of edge faults). The relief shows.
   const carryGreen = canalDecks.length ? streetNear(passDecks) : undefined;
   if (roadIndex && input.roads) {
-    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && streetDecks.length ? { carryLand, ...(carryGreen ? { carryGreen } : {}) } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, onLand), deckHeightFor: (flat: readonly number[], tris: readonly number[]) => { const without = (not: ReadonlySet<DeckSurface>) => deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, not.size ? landZ : onLand, not), not = foreignDecks(surface.decks, flat, tris, without); return not.size ? without(not) : null; }, ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
+    // Only the standing decks this cell loads itself: the store holds every deck its earlier cells loaded, and one far away switched
+    // the kerb rule on at the Haarlemmer Houttuinen viaduct, so the cell hung on the order of building (groundDeterminism.test.ts).
+    const otherDecks = surface.decks.filter(d => !d.profile.heldEnds), standing = surface.decks.some(d => d.profile.heldEnds && standingReaches(d.profile, rect));
+    const calm = calmZones(surface.decks.filter(d => d.profile.family === DRY_WAY_DECK && reachesCell(d.profile.bbox)));
+    const built = buildRoadSurfaces(input.roads, roadIndex, { height: onLand, ...(calm ? { calm } : {}), ...(input.drapeMiss === false ? { drapeMiss: false } : {}), ...(holeStreets ? { streetHeight: onStreet } : {}), ...(holeStreets && streetDecks.length ? { carryLand, ...(carryGreen ? { carryGreen } : {}) } : {}), ...(underBoxes.length ? { rounderNear: underBoxes } : {}), deckHeight: deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, onLand), deckHeightFor: (flat: readonly number[], tris: readonly number[]) => { const without = (not: ReadonlySet<DeckSurface>) => deckLevelHeight(surface, rect, 60, input.deckLevelReach !== false, not.size ? landZ : onLand, not), not = foreignDecks(surface.decks, flat, tris, without); return not.size ? without(not) : null; }, ...(coverRings.length ? { covers: { rings: coverRings, floor: surface.coverFloor } } : {}), deckWeight: surface.deckWeight, ...(standing ? { standingFeet: standingFeet(surface), standingDeck: (x: number, y: number) => surface.deckWeight(x, y) > 0 && !otherDecks.some(d => { const at = GroundSurface.locate(d, x, y); return at.d !== Infinity && at.lateral <= at.halfWidth + deckPad(d.profile); }) } : {}), ...(input.deckSideFine !== false && lod === 0 ? { decksNear: (a: number, b: number, c: number, d: number) => surface.decksIn(a, b, c, d) && !holeDeckBoxes.some(q => q[0] <= c + HOLE_FINE_PAD_M && q[2] >= a - HOLE_FINE_PAD_M && q[1] <= d + HOLE_FINE_PAD_M && q[3] >= b - HOLE_FINE_PAD_M) } : {}), overWater, lod, ...(input.bridgeGaps !== false && input.flatDecksAround?.length ? { onFlatDeck: flatDeckTest(input.flatDecksAround) } : {}), ...(input.bridgeGaps !== false ? { bridgeGaps: true } : {}), ...(input.bridgeGaps !== false && input.bridgeCarry !== false ? { bridgeCarry: true } : {}), ...(input.redDedupe !== false ? { redDedupe: true } : {}), canalSide, dataStep: (x, y) => surface.dataStepAt(x, y), ...(input.roadStrips !== false ? { roadStrips: true } : {}), ...(input.kerbLevels !== false ? { kerbLevels: true } : {}), ...(trialOn(input.trials, 'kerbGutter') ? { kerbGutter: true } : {}), ...(trialOn(input.trials, 'kerbEnds') ? { kerbEnds: true } : {}), ...(trialOn(input.trials, 'drapeSeal') ? { drapeSeal: true } : {}), ...(touch ? { detail: 'touch' as const } : {}), ...(input.drape ?? {}) });
     addAll(built.layers, 'bgtCarriage');
     // stopIslands: tram-stop platforms raised over the survey's pavement with kerb faces and a track-side line (stopIslands.ts).
     if (lod === 0 && trialOn(input.trials, 'stopIslands')) {
@@ -692,7 +728,7 @@ export function buildCell(input: CellInput): BuiltCell {
    * bank) fits between them: the land under it went too, and the sky showed (2026-12-22, 52.400182, 4.809922: 108 m²).
    * Only a box that a ring's edge runs through can have one (greenEdges); it is asked every GREEN_GAP_M.
    */
-  const greenEdges = greenRings.length ? edgeSquares(greenRings.flatMap(g => [g.pts, ...g.holes]), step) : null;
+  const greenEdges = greenRings.length && input.greenStrips !== false ? edgeSquares(greenRings.flatMap(g => [g.pts, ...g.holes]), step) : null;
   const greenGap = (ax: number, ay: number, bx: number, by: number): boolean => {
     if (!greenEdges?.(ax, ay, bx, by)) return false;
     const nx = Math.ceil((bx - ax) / GREEN_GAP_M), ny = Math.ceil((by - ay) / GREEN_GAP_M);
@@ -859,6 +895,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // neighbour with a baked surface draws them only in its own zone (the Overschiestraat cap's corners, a garden of -5_-4).
   const around = <T,>(own: T[], more: T[]): T[] => v2Keep ? [...new Set([...own, ...more])] : own;
   const ownFills = new Set<unknown>(input.bakedSurface ? [...areas, ...(input.courtyards?.areas ?? []), ...(input.openGround?.areas ?? [])] : []);
+  const maskBox = mask ? [mask.x0, mask.y0, mask.x0 + mask.width * mask.res, mask.y0 + mask.height * mask.res] as const : null;
   for (const a of input.bakedSurface ? around(areas, (input.osmAround ?? []).flatMap(o => o.areas)) : areas) {
     let layer = a.kind === 'paved' ? pavedAreaSurface(a) : areaLayer[a.kind];
     if (!layer) continue;
@@ -885,6 +922,7 @@ export function buildCell(input: CellInput): BuiltCell {
     }
     if (cover && (layer === 'park' || layer === 'garden')) { const r = cullCovered(m, cover); m = r.mesh; parkFillCulled += r.dropped; }
     m = cullUnderRoads(m);
+    m = cutPastMask(m, maskBox, input.waterAround).mesh;
     if (underFlush && m.indices.length && (layer === 'park' || layer === 'wood' || layer === 'garden')) m = sinkUnderFlush(m, flushRoadAt, roadDrawnAt, FILL_SINK_VISIBLE_M, fillMost);
     add(layer, m, 'osmArea');
   }
@@ -1034,6 +1072,15 @@ export function buildCell(input: CellInput): BuiltCell {
       };
     })() : railLand;
     const profile = input.railLevels === false || input.railLegacy ? null : railLevels(input.rails, input.railsAround ?? [], levelLand, [x0 - PROFILE_PAD_M, y0 - PROFILE_PAD_M, x1 + PROFILE_PAD_M, y1 + PROFILE_PAD_M], measured, (x, y) => surface.deckWeight(x, y) > 0.5 && railLand(x, y) === onLand(x, y), input.railPlatforms, { ...(input.railIslands === false ? { islands: false } : {}), ...(input.railAbutments === false ? { abutments: false } : {}), ...(input.railGrades?.length ? { grades: input.railGrades } : {}) });
+    // A tunnel's bore (tunnels.ts slots) is a street under the tracks too, over its whole width. Its ways carry tunnel=yes,
+    // which the lists below leave out: twenty side walls of raised tracks stood across the Cuyperspassage (2026-12-22).
+    const bores = cuts.filter(c => c.kind === 'slot').map(c => { const n = c.x.length - 1; return { points: c.x.map((x, i): Vec2 => { const a = Math.max(0, i - 1), b = Math.min(n, i + 1), dx = c.x[b] - c.x[a], dy = c.y[b] - c.y[a], l = Math.hypot(dx, dy) || 1, off = (c.left[i] - c.right[i]) / 2; return [x - dy / l * off, c.y[i] + dx / l * off]; }), half: Math.max(...c.left.map((v, i) => (v + c.right[i]) / 2)) }; });
+    const inBore = (x: number, y: number): boolean => bores.some(b => b.points.some((p, i) => {
+      const q = b.points[i + 1];
+      if (!q) return false;
+      const dx = q[0] - p[0], dy = q[1] - p[1], l2 = dx * dx + dy * dy || 1, t = ((x - p[0]) * dx + (y - p[1]) * dy) / l2;
+      return t >= 0 && t <= 1 && Math.abs((x - p[0]) * dy - (y - p[1]) * dx) <= (b.half + 0.3) * Math.sqrt(l2);
+    }));
     // Under the bridge decks (railBridge.ts): water, the streets and the tracks at grade, where no pier may stand.
     // Union of PR 474 (at-grade streets and building passages) and PR 479 (low road/footway bridges, layer <= 1).
     const streetsUnder = ways.filter(w => (w.tags.highway && !isBridgeWay(w) && passesAtGrade(w.tags)) || isStreetUnderRail(w.tags as Record<string, string>)).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands) }));
@@ -1044,13 +1091,14 @@ export function buildCell(input: CellInput): BuiltCell {
       const low = e.ways.filter(w => Number(w.tags.layer) < 0 && !w.tags.bridge && !(w.tags.tunnel && w.tags.tunnel !== 'no') && !sunk.has(w.id)).map(w => (sunk.add(w.id), { ...w, tags: { ...w.tags, layer: '0' } }));
       for (const w of prepareWays(low, input.project)) streetsUnder.push({ points: w.points, half: streetHalfWidth(w.section.bands) });
     }
+    streetsUnder.push(...bores);
     const under = input.railBridges === false ? undefined : underTest(overWater, streetsUnder, (input.railsAround ?? input.rails).filter(w => !w.bridge).map(w => w.points));
     // The surveyed roadway and cycle paths, which the drawn street follows: at Ganzenhoef the red path runs 3 m beside its
     // mapped line and a column stood in it. Only where this cell's rail runs reach.
     const surveyed = under ? surveyedStreets([input.roads, ...(input.roadsAround ?? [])], input.rails.map(w => w.points)) : undefined;
     // Untagged viaducts (railSpans.ts): a track off the bridges is a deck where a street or station building passage passes under its bed.
     const spans = new Map<RailWay, RailSpan[]>();
-    const spanStreets = profile && input.railSpans !== false ? ways.filter(w => w.tags.highway && !isBridgeWay(w) && (!w.tags.tunnel || w.tags.tunnel === 'no' || w.tags.tunnel === 'building_passage')).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands), ...(w.tags.embedded_rails ? { embedded: true } : {}) })) : [];
+    const spanStreets = profile && input.railSpans !== false ? [...ways.filter(w => w.tags.highway && !isBridgeWay(w) && (!w.tags.tunnel || w.tags.tunnel === 'no' || w.tags.tunnel === 'building_passage')).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands), ...(w.tags.embedded_rails ? { embedded: true } : {}) })), ...bores] : [];
     // The crossing register (crossings.ts): a record's zone takes its spans from the record, not the inference.
     const register = input.crossings ? crossingIndex(CROSSINGS, input.project) : null;
     if (profile && input.railSpans !== false) for (const w of input.rails) {
@@ -1066,10 +1114,10 @@ export function buildCell(input: CellInput): BuiltCell {
     const meets = onStreet ? (a: Vec2, b: Vec2, za?: number, zb?: number) => { const c = crossing(a, b, za, zb), o = onStreet(a, b, za, zb); return c === false ? o : o === false ? c : typeof c === 'number' && typeof o === 'number' ? Math.max(c, o) : true; } : crossing;
     // Include pedestrian/footway building passages (e.g. Amstel Julianapassage w422954807) in openUnder so station
     // decks and platforms never drop curtain walls across them, while keeping passesAtGrade unchanged for masonry viaduct piers.
-    const passageWalkways = ways.filter(w => w.tags.highway && !isBridgeWay(w) && w.tags.tunnel === 'building_passage' && !passesAtGrade(w.tags)).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands) }));
+    const passageWalkways = [...ways.filter(w => w.tags.highway && !isBridgeWay(w) && w.tags.tunnel === 'building_passage' && !passesAtGrade(w.tags)).map(w => ({ points: w.points, half: streetHalfWidth(w.section.bands) })), ...bores];
     const passageUnder = passageWalkways.length ? underTest(() => false, passageWalkways, []) : undefined;
     const openUnder = under ? (x: number, y: number) => { const u = under(x, y); return u === 'road' || u === 'water' || !!surveyed?.(x, y) || passageUnder?.(x, y) === 'road'; } : undefined;
-    const r = railMeshes({ ways: input.rails, /* nothing inside a plaza over the railway */ inCell: (x, y) => inCell(x, y) && !underRailLid(x, y), height: railLand, ...(drop ? { bedLand: levelLand } : {}), beforeWall: beforeWalls(input.underRail), ...(deckEnds?.size ? { bridgeEnd: (p: Vec2) => deckEnds.has(`${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`) } : {}), ...(spans.size ? { spans, ...(spanUnder ? { spanUnder } : {}) } : {}), atGrade: meets, ...(roadIndex ? { paved: (x: number, y: number) => pavedStreet(roadIndex, x, y), pavedDeck: (x: number, y: number) => (surface.deckWeight(x, y) > 0.5 && pavedStreet(roadIndex, x, y, true) ? surface.height(x, y) : pavedStreet(roadIndex, x, y) ? streetTop(x, y) : null) } : {}), far: lod === 1, ...(under && profile ? { under, ...(surveyed ? { surveyed } : {}), ...(openUnder ? { openUnder } : {}) } : {}), ...(profile ? { levels: profile.levels, ...(measured ? { measured } : {}), ...(input.railPlatforms?.length ? { onPlatform: platformTest(input.railPlatforms, PLATFORM_EDGE_M) } : {}) } : { floor: false }), ...(input.railLegacy ? { legacy: true } : {}), ...(input.railRamps === false ? { ramps: false } : {}) });
+    const r = railMeshes({ ways: input.rails, /* nothing inside a plaza over the railway */ inCell: (x, y) => inCell(x, y) && !underRailLid(x, y), height: railLand, ...(drop ? { bedLand: levelLand } : {}), beforeWall: beforeWalls(input.underRail), ...(bores.length ? { inBore } : {}), ...(deckEnds?.size ? { bridgeEnd: (p: Vec2) => deckEnds.has(`${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`) } : {}), ...(spans.size ? { spans, ...(spanUnder ? { spanUnder } : {}) } : {}), atGrade: meets, ...(roadIndex && input.railPaved !== false ? { paved: (x: number, y: number) => pavedStreet(roadIndex, x, y), pavedDeck: (x: number, y: number) => (surface.deckWeight(x, y) > 0.5 && pavedStreet(roadIndex, x, y, true) ? surface.height(x, y) : pavedStreet(roadIndex, x, y) ? streetTop(x, y) : null) } : {}), far: lod === 1, ...(under && profile ? { under, ...(surveyed ? { surveyed } : {}), ...(openUnder ? { openUnder } : {}) } : {}), ...(profile ? { levels: profile.levels, ...(measured ? { measured } : {}), ...(input.railPlatforms?.length ? { onPlatform: platformTest(input.railPlatforms, PLATFORM_EDGE_M) } : {}) } : { floor: false }), ...(input.railLegacy ? { legacy: true } : {}), ...(input.railRamps === false ? { ramps: false } : {}) });
     add('ballast', r.ballast); add('track', r.track); add('deckBody', r.slab); add('deckBody', r.structure);
     // Platforms beside heavy-rail track, at the rails' level (railTracks.ts platformMeshes).
     if (profile && input.railPlatforms?.length) {
@@ -1138,8 +1186,20 @@ export function buildCell(input: CellInput): BuiltCell {
     const wetFaces = input.wetFaces !== false && !!input.wetGround?.length, inWet = wetFaces ? insideRings(input.wetGround!) : null;
     const banks = input.decks.length ? bankUnderDeck(input.decks) : null;
     const quayStep = fine ? 4 : touch ? TOUCH_QUAY_STEP_M : 8;
-    const quayShores = wetFaces ? splitShoresAtRings(input.water.shores, input.wetGround!) : input.water.shores;
-    add('quay', quayWallMesh({ polygons: [], shores: quayShores, shoreLevels: input.water.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y) => onPlatform(x, y) || !!underDecks?.(x, y) || !!inWet?.(x, y), (x, y, nx, ny) => !!banks?.(x, y, nx, ny) || (!!roadIndex && streetOver(roadIndex, x, y, nx, ny)), banks ? (x, y, nx, ny) => !onPlatform(x, y) && !inWet?.(x, y) && banks(x, y, nx, ny) : undefined), 'quay');
+    // The coping lies on the pavement and the land as drawn: at the relief's height it was buried along half of the quays (quayCap.ts).
+    const drawnAs = (ls: readonly GroundLayer[]) => ls.flatMap(l => parts[l] ?? []);
+    // A baked surface has no pavement here to lie on: at the relief's height there, as before.
+    const coping = (shores: readonly Vec2[][]) => (input.copingOnPaving === false || input.bakedSurface ? undefined : copingBase(drawnAs(COPING_ON), drawnAs(COPING_UNDER), shores, surface.height));
+    const wholeShores = wetFaces ? splitShoresAtRings(input.water.shores, input.wetGround!) : input.water.shores, carry = !!underDecks && input.quayUnderDeck !== false;
+    const quayShores = carry ? finerUnderDecks(wholeShores, underDecks!) : wholeShores;
+    // Under a deck: a shore the canal goes on behind is left out, a bank gets its wall up into the deck (decks.ts quayUnderDeck).
+    const quayUnder: ReturnType<typeof quayUnderDeck> | undefined = carry ? quayUnderDeck(underDecks!, overWater) : underDecks, underTop = underDeckTop(surface.height, surface.ground);
+    add('quay', quayWallMesh({ polygons: [], shores: quayShores, shoreLevels: input.water.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, QUAY_CAP_M, (x, y, nx, ny) => onPlatform(x, y) || !!inWet?.(x, y) || (quayUnder?.(x, y, nx, ny) ?? false), (x, y, nx, ny) => !!banks?.(x, y, nx, ny) || (!!roadIndex && streetOver(roadIndex, x, y, nx, ny)), banks ? (x, y, nx, ny) => !onPlatform(x, y) && !inWet?.(x, y) && banks(x, y, nx, ny) : undefined, coping(quayShores), underTop), 'quay');
+    if (carry) {
+      const carried = carryUnderBridges({ shores: quayShores, shoreLevels: input.water.shoreLevels }, (x, y, nx, ny) => quayUnder!(x, y, nx, ny) === true && !banks?.(x, y, nx, ny), overWater, CANAL_WATER_Z, DECK_ACROSS_MAX_M);
+      add('water', carried.water, 'water');
+      if (carried.shores.length) add('quay', quayWallMesh({ polygons: [], shores: carried.shores, shoreLevels: carried.shoreLevels }, surface.height, CANAL_WATER_Z, quayStep, 0, () => 'under', undefined, undefined, undefined, underTop), 'quay');
+    }
     if (wetFaces) {
       // Tiny h ≥ 1 BGT quay overhangs/landings (< 12 m², e.g. the 3.5 m² pad beside Torensluis) carry no bridge kit
       // body underneath; letting them suppress wetGroundShores punches a vertical sky gap into the quay wall behind them.
@@ -1151,16 +1211,26 @@ export function buildCell(input: CellInput): BuiltCell {
       const onDeckRing = insideRings(input.deckRingsAround.filter(r => ringArea(r) >= 12));
       const open = (x: number, y: number) => overWater(x, y) && !onDeckRing(x, y) && !(roadIndex && roadIndex.findAll(x, y).some(k => roadIndex.records[k].h === 0 || ringArea(roadIndex.ringsOf(k)[0]) >= 12)) && !onPlatform(x, y);
       const shores = wetGroundShores(input.wetGround!, open);
-      if (shores.length) add('quay', quayWallMesh({ polygons: [], shores, shoreLevels: shores.map(l => waterZAt(input.waterAround, l[0][0], l[0][1], CANAL_WATER_Z)) }, surface.height, CANAL_WATER_Z, Math.min(quayStep, 2), QUAY_CAP_M, (x, y) => !!underDecks?.(x, y)), 'quay');
+      if (shores.length) add('quay', quayWallMesh({ polygons: [], shores, shoreLevels: shores.map(l => waterZAt(input.waterAround, l[0][0], l[0][1], CANAL_WATER_Z)) }, surface.height, CANAL_WATER_Z, Math.min(quayStep, 2), QUAY_CAP_M, (x, y) => !!underDecks?.(x, y), undefined, undefined, coping(shores)), 'quay');
     }
   }
   // Piers and pontoons over the water (piers.ts, feedback ee2b30): only their parts over the cell's own water.
   if (input.water && input.piers?.length) {
     const parts = input.piers.flatMap(p => {
       const bankZ = pierBankZ(p.ring, surface.height, overWater);
-      return pierOverWater(p, [input.water!], CANAL_WATER_Z, input.rect).map(q => ({ ...q, floating: p.floating, bankZ }));
+      return pierOverWater(p, [input.water!], CANAL_WATER_Z, input.rect).map(q => ({ ...q, floating: p.floating, jetty: p.jetty, bankZ }));
     });
-    if (parts.length) { const m = pierMesh(parts); add('deckTop', m.top, 'deck'); add('deckBody', m.body, 'deck'); }
+    if (parts.length) {
+      const m = pierMesh(parts, !fine);
+      for (const g of pierGangways(input.piers, input.water.shores, overWater)) {
+        // The cell its shore end lies in draws it.
+        if (input.rect && (g.to[0] < input.rect[0] || g.to[0] >= input.rect[2] || g.to[1] < input.rect[1] || g.to[1] >= input.rect[3])) continue;
+        const l = Math.hypot(g.to[0] - g.from[0], g.to[1] - g.from[1]), z1 = surface.height(g.to[0] + (g.to[0] - g.from[0]) / l * 0.5, g.to[1] + (g.to[1] - g.from[1]) / l * 0.5);
+        const z0 = pierDeckZ(g.pier.floating, waterZAt(input.waterAround, g.from[0], g.from[1], CANAL_WATER_Z), pierBankZ(g.pier.ring, surface.height, overWater), g.pier.jetty);
+        if (Number.isFinite(z1)) gangwayMesh(g, z0, z1, m);
+      }
+      add('deckTop', m.top, 'deck'); add('deckBody', m.body, 'deck');
+    }
   }
   const bridges: BridgeStats = { tops: 0, railed: 0, railingPosts: 0, piers: 0, arches: 0, abutments: 0, frames: 0, decks: [], flat: [], floating: [] };
   // The street bands of the bridge ways: on land the deck top stays under them (decks.ts deckWidths, ride review J6).
@@ -1242,7 +1312,7 @@ export function buildCell(input: CellInput): BuiltCell {
     // coveredTopTone (coveredTop.ts, lane fb-bridges-20261119): a covered top in the material the survey draws at the deck's
     // edges. Not on a deck with streets under its hole ranges (a viaduct: its top in a road layer counts as a street over the relief).
     const topLayer = covered && !bespoke && !deck.profile.under && roadIndex && topWidths && input.coveredTopTone !== false ? (coveredTopLayer(deck.profile, topWidths, roadIndex, (c, m) => surfaceLayer(c as RoadClass, m as RoadMesh)) as GroundLayer | null) : null;
-    if ((streetOn || drawnStreet) && !TOP_KEPT.has(deck.profile.id)) sinkCoveredTop(top, streetOn ?? (() => false), surface.height, deck.profile.family === DRY_WAY_DECK ? bare : undefined, drawnStreet);
+    if ((streetOn || drawnStreet) && !TOP_KEPT.has(deck.profile.id)) sinkCoveredTop(top, streetOn ?? (() => false), surface.height, deck.profile.family === DRY_WAY_DECK ? bare : undefined, drawnStreet, deck.profile.family !== DRY_WAY_DECK);
     if (top.indices.length) { add(topLayer ?? 'deckTop', topLayer ? { positions: top.positions, uvs: top.uvs, indices: top.indices } : top, 'deck'); bridges.tops++; if (topLayer) (bridges.toned ??= []).push(`${deck.profile.id}:${topLayer}`); }
   }
   for (const d of bridges.decks) { bridges.railingPosts += d.railingPosts; bridges.piers += d.piers; bridges.arches += d.arches; bridges.abutments += d.abutments; if (d.railingPosts) bridges.railed++; }
@@ -1282,9 +1352,10 @@ export function buildCell(input: CellInput): BuiltCell {
 
   if (input.rails?.length || input.railsAround?.length) { const w = underRailWalls(inCell, surface.datumNAP, input.underRail); if (w.indices.length) add('deckBody', w, 'deck'); }
   // Tunnel cuts: walls, parapets and portals (deckBody, vertex-coloured), the floor under the bands (asphalt).
+  const tracksOver = (input.railsAround ?? input.rails ?? []).filter(w => w.kind !== 'tram').map(w => w.points);
   for (const c of cuts) {
-    const m = cutMeshes(c, inCell);
-    add('deckBody', m.walls, 'deck'); add('asphalt', m.floor, 'band');
+    const m = cutMeshes(wallsToDecks(c, tracksOver), inCell);
+    add('deckBody', m.walls, 'deck'); add('asphalt', m.floor, 'band'); if (m.foot.indices.length) add('paving', m.foot, 'band');
     // The verges between merged carriageways (tunnels.ts cutMedianQuads): grass on the land, which lies on the floors.
     const quads = cutMedianQuads(c, inCell);
     if (quads.length) {
@@ -1294,6 +1365,7 @@ export function buildCell(input: CellInput): BuiltCell {
     }
   }
 
+  drawnStreet = undefined; // its lookup over the street's triangles, 25 MB in town
   phase('waterDecks');
   // Land pockets near junctions (pockets.ts): bare land every layer around encloses, paved under the bands. Near ring only.
   let pockets: PocketStats | null = null;
@@ -1333,7 +1405,7 @@ export function buildCell(input: CellInput): BuiltCell {
   for (const layer of GROUND_LAYERS) {
     const list = parts[layer];
     if (!list?.length) continue;
-    let m = list.length === 1 ? list[0] : merge(list);
+    let m = list.length === 1 ? onHeap(list[0]) : merge(list);
     // Tunnel walls (R5-C2): no ground triangle hangs across a wall line; the land's and the fills' pieces inside the
     // strip go (the cut mask discards them there anyway), the street surfaces' pieces lie on the floor.
     if (clipCuts.length && !NO_PORTAL_CLIP.has(layer)) m = clipMeshAtCuts(m, clipCuts, landZ, CUT_CHANNEL[layer] !== 0, portalClip, clipOpts);
@@ -1343,7 +1415,8 @@ export function buildCell(input: CellInput): BuiltCell {
     // tjSeal (registered decks): the polygons' drapes share their borders' split points (not with tracing: the per-triangle
     // sources follow the unsealed lists).
     if (input.tjSeal && !tracing && SEALED_LAYERS.has(layer)) m = sealTJunctions(m);
-    built[layer] = m;
+    // The passes below read them and write copies; only the settled ground is changed in place.
+    built[layer] = input.settle || trialOn(input.trials, 'groundSettle') ? m : offHeap(m);
     // The pieces are merged: a near cell in town holds 150 MB of them, and the page's workers share one 4 GB heap.
     if (!tracing) { list.length = 0; delete parts[layer]; }
   }
@@ -1356,7 +1429,7 @@ export function buildCell(input: CellInput): BuiltCell {
   const noted = (x: number, y: number) => underDeckQuads.has(x, y);
   // With tracing the per-triangle sources follow the undropped lists; the level model settles its own street pieces.
   const sealDecks = !input.settle && underDeckQuads.size > 0, onDeck = (x: number, y: number) => surface.deckWeight(x, y) > 0;
-  if (sealDecks && !tracing) { dropCliffs(built, noted); dropSlots(built, noted, lowUnderDeck, onDeck); }
+  if (sealDecks && !tracing) { dropCliffs(built, noted, lowUnderDeck); dropSlots(built, noted, lowUnderDeck, onDeck); }
   dropCoveredLand(built, underDeckQuads, lowUnderDeck);
   // The pieces a street only partly covers come back under its edge, or the sky shows along it (underDeckSeal.ts).
   if (underDeckQuads.size > 0) sealUnderDeck(built, wholeLand, noted, lowUnderDeck);
@@ -1377,16 +1450,18 @@ export function buildCell(input: CellInput): BuiltCell {
   // A surface pass (the bake's layers only): skipped with a baked surface, and never on an overlay layer such as ballast,
   // so every overlay stays byte-identical between the full and the baked-surface build (groundV2Runtime.test G2b).
   if (input.seamSkirts !== false && !input.bakedSurface) {
+    // From here the layers are only read, or copied with their skirts.
+    for (const layer of GROUND_LAYERS) if (built[layer]) built[layer] = offHeap(built[layer]!);
     const seams = seamPasses(built);
     // And the pavements no neighbour meets (over a car park or a yard): near cells only, 10 cm is not seen from afar.
     const listed = new Set(seams.first.list.map(e => `${e.layer}:${e.u}:${e.v}`));
     const free = lod === 0 && input.freeEdges !== false ? seams.free(built).filter(e => !listed.has(`${e.layer}:${e.u}:${e.v}`) && (e.depth <= SEAM_MAX_DZ_M || surface.onRamp(e.x, e.y))) : [];
     for (const e of [...seams.first.list, ...free]) if (V2_SURFACE_LAYERS.has(e.layer)) (skirtsBy.get(e.layer) ?? skirtsBy.set(e.layer, []).get(e.layer)!).push(e);
-    for (const [layer, list] of skirtsBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
+    for (const [layer, list] of skirtsBy) { built[layer] = offHeap(skirtSeams(built[layer]!, list)); seamSkirts += list.length; }
     // Settled ground and lifted beds: a second pass closes what the first one's own ends left (the splits under a cover meet unsplit edges).
     if ((settleGround && !tracing) || bedsFrom?.size) {
       for (const e of seams.after(new Set([...skirtsBy.values()].flat()), built)) if (V2_SURFACE_LAYERS.has(e.layer)) (restBy.get(e.layer) ?? restBy.set(e.layer, []).get(e.layer)!).push(e);
-      for (const [layer, list] of restBy) { built[layer] = skirtSeams(built[layer]!, list); seamSkirts += list.length; }
+      for (const [layer, list] of restBy) { built[layer] = offHeap(skirtSeams(built[layer]!, list)); seamSkirts += list.length; }
     }
   }
   for (const layer of GROUND_LAYERS) {

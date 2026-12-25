@@ -13,7 +13,7 @@
 // up the Spaarndammerstraat mound goes past its ceiling. Runs before the seam skirts. Default on, off: `?greenBeds=0`.
 // Pure, Node or worker.
 
-import type { MeshArrays } from './drape.js';
+import { onHeap, type MeshArrays } from './drape.js';
 import type { GroundLayer } from './groundCell.js';
 import { SURFACE_LAYERS } from './groundAudit.js';
 
@@ -274,8 +274,8 @@ export function raiseGreenBeds(layers: Layers, rect: readonly [number, number, n
   }
   if (!beds) return { beds, from };
   for (const name of BED_LAYERS) {
-    const m = layers[name]; if (!m?.indices.length) continue;
-    const p = m.positions, uv = m.uvs, col = m.colors, ix = m.indices, uses = new Uint8Array(p.length / 3);
+    if (!layers[name]?.indices.length) continue;
+    const m = layers[name] = onHeap(layers[name]!), p = m.positions, uv = m.uvs, col = m.colors, ix = m.indices, uses = new Uint8Array(p.length / 3);
     for (const v of ix) if (uses[v] < 2) uses[v]++;
     const out: number[] = [], src: number[] = [];
     let changed = false;

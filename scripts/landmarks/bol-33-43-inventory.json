@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "bol-33-43",
+ "pand": "0363100012236036",
+ "brief": "scripts/landmarks/ferdinandbolstraat-builder.ts",
+ "signature": [
+  "white-glass-bay",
+  "street-gables",
+  "white-window-frames",
+  "white-cornices",
+  "hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 276,
+   "lengthM": 32.6,
+   "centre": [
+    4.8905817,
+    52.3556861
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_00940",
+   "capturedAt": "2025-09-29T09:36:07Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-glass-bay",
+     "kind": "other",
+     "where": "white glass bay with a balcony on top",
+     "approxSizeM": [
+      3.6,
+      3.8
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "pointed timber gables with white boards and brackets",
+     "approxSizeM": [
+      3.8,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "white-window-frames",
+     "kind": "other",
+     "where": "windows by threes in white frames",
+     "approxSizeM": [
+      1.5,
+      2.5
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers on the roof edge",
+     "approxSizeM": [
+      1.5,
+      1.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_00940",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

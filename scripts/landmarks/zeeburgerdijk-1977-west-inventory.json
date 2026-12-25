@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "zeeburgerdijk-1977-west",
+ "pand": "0363100012120831",
+ "brief": "scripts/landmarks/zeeburgerdijk-1977-west-brief.md",
+ "signature": [
+  "stair-strip",
+  "white-canopy",
+  "white-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-180",
+   "bearing": 180,
+   "lengthM": 14.8,
+   "centre": [
+    4.9406805,
+    52.3659055
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 14.8,
+   "centre": [
+    4.9406795,
+    52.3660155
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_08-26-12_01036",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-strip",
+     "kind": "other",
+     "where": "lower strip standing out with narrow stair windows and a dormer over a white cornice",
+     "approxSizeM": [
+      5.6,
+      10.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01036",
+     "how": "plain, extrude and lidDormer"
+    },
+    {
+     "id": "white-canopy",
+     "kind": "other",
+     "where": "white canopy over the letterboxes and the door",
+     "approxSizeM": [
+      2.85,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01036",
+     "how": "slab"
+    },
+    {
+     "id": "white-cornice",
+     "kind": "other",
+     "where": "white cornice on the flat bays",
+     "approxSizeM": [
+      5,
+      0.32
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_08-26-12_01036",
+     "how": "slab"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

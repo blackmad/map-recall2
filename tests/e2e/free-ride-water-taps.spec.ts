@@ -72,7 +72,6 @@ async function candidates(page: Page): Promise<{ water: Candidate[]; land: Candi
     const layout = g._hudRects?.() || {};
     const boxes = [layout.recall, layout.compass, layout.minimap, layout.dpad?.bounds].filter(Boolean)
       .map((r: any) => ({ x: r.x, y: r.y, w: r.width ?? r.w, h: r.height ?? r.h }));
-    if (g._freeRideBarRect?.()) boxes.push(g._freeRideBarRect());
     const inBox = (x: number, y: number) => boxes.some((b: any) => x >= b.x - 8 && x <= b.x + b.w + 8 && y >= b.y - 8 && y <= b.y + b.h + 8);
     const water: any[] = [], land: any[] = [];
     const step = Math.max(10, Math.round(W / 70));

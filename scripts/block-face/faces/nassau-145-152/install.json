@@ -3,14 +3,14 @@
  "face": "nassau-145-152",
  "chunks": [
   {
-   "seq": 252,
+   "seq": 111,
    "entry": {
     "id": "chunk-face-nassau-145-152",
     "category": "street-survey",
     "name": "face-nassau-145-152",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-145-152.glb?asset=41208c6469f88d88",
-    "sha256": "41208c6469f88d88edd820df1b77cfb0f4c662ef2d2743526880779b196c7804",
-    "bytes": 393388,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-nassau-145-152.glb?asset=24d7fdc6565af3e3",
+    "sha256": "24d7fdc6565af3e326dbe24586e9c90418f5dd076e7ee0b38f2b4fcf275a113e",
+    "bytes": 393380,
     "triangles": 15165,
     "primitives": 35,
     "instance": {
@@ -710,10 +710,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "41208c6469f88d88",
+     "sourceHash": "24d7fdc6565af3e3",
      "buildVersion": 4,
-     "bytes": 46560,
-     "triangles": 1486
+     "bytes": 50768,
+     "triangles": 1492
     }
    }
   }

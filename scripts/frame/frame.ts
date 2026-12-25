@@ -13,7 +13,7 @@ import { restartBehindProxy, streetPhoto, type Photo } from './photo.ts';
 import { randomPoses } from './random.ts';
 import { changedShare, launchBrowser, Ride, type Shot } from './ride.ts';
 import { sheet, type Tile } from './sheet.ts';
-import { changedFiles, fileAt, resolveRef, serveSite } from './site.ts';
+import { changedFiles, filesAt, resolveRef, serveSite } from './site.ts';
 import { staleBundles, staleWorldInputs } from './stale.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -44,7 +44,7 @@ async function main(o: Options): Promise<boolean> {
     if (o.before) {
       const files = changed.filter(f => f.startsWith('public/') && !f.endsWith('.md'));
       if (!files.length) throw new Error(`nothing the game loads differs from ${base.slice(0, 9)}: before and after would be the same picture`);
-      swapped = new Map(files.map(f => [f, fileAt(ROOT, base, f)]));
+      swapped = filesAt(ROOT, base, files);
       console.log(`before: ${base.slice(0, 9)}, ${files.length} files swapped`);
     }
   }
@@ -84,7 +84,7 @@ async function main(o: Options): Promise<boolean> {
     const size = await sharp(pair[0].shot.image).metadata(), row: Tile[] = [];
     if (o.photo) {
       let photo: Photo | null = null, why = 'no street photo within 30 m';
-      try { photo = await streetPhoto(p, pair[0].shot.vfovDeg ?? 65, size.width! / size.height!); } catch (e) { why = `street photo failed: ${String((e as Error).message).slice(0, 120)}`; }
+      try { photo = await streetPhoto(p, pair[0].shot.vfovDeg ?? 65, size.width! / size.height!, o.boat); } catch (e) { why = `street photo failed: ${String((e as Error).message).slice(0, 120)}`; }
       if (photo) fs.writeFileSync(path.join(out, `${p.name}-${device}-photo.jpg`), photo.image); else console.log(`${p.name}: ${why}`);
       row.push({ image: photo?.image ?? null, caption: photo ? `street ${photo.year}, taken ${photo.distM.toFixed(0)} m away` : why });
     }

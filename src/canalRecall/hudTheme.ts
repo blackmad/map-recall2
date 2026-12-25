@@ -19,9 +19,11 @@ import { HIGHLIGHT_CORAL } from './look/palette';
 
 /** Cobalt plaque fills and accents used by stop surfaces (setup, dialogs). */
 export const enamelTheme = {
-  enamel: '#0b3a8c',
-  enamelBright: '#1450b8',
-  enamelDeep: '#072861',
+  // The deep blue of the city's street signs, read off two photographs (2026-12-24): #1b2673 to #1e2b77 where nothing
+  // is reflected. The cobalt used before (#0b3a8c to #1450b8) was the sky in the enamel.
+  enamel: '#1d2877',
+  enamelBright: '#2a378f',
+  enamelDeep: '#151d59',
   night: '#071430',
   ink: '#ffffff',
   inkMuted: 'rgba(255,255,255,0.72)',
@@ -36,6 +38,11 @@ export const enamelTheme = {
   copperDeep: '#8a5524',
   copperMid: '#c9844a',
   fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif',
+  /**
+   * Street signs only. Theirs is an open humanist face much like Gill Sans; Cabin is the free one closest to it, set
+   * narrower (`condensed`) and a little apart, in capitals, at a regular weight.
+   */
+  fontSign: '"Cabin", "Gill Sans", "Gill Sans Nova", "Barlow Condensed", sans-serif',
 } as const;
 
 /**
@@ -148,6 +155,7 @@ export function enamelCssVariables(): Record<string, string> {
     '--enamel-copper-mid': enamelTheme.copperMid,
     '--enamel-copper-deep': enamelTheme.copperDeep,
     '--font-plaque': enamelTheme.fontPlaque,
+    '--font-sign': enamelTheme.fontSign,
     '--accent': daylightTheme.accent,
     /* Daylight paper, the surface for both products. */
     '--day-paper': daylightTheme.paper,

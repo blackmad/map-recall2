@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-183-197",
+ "pand": "0363100012181464",
+ "brief": "scripts/landmarks/sarphatistraat-builder.ts",
+ "signature": [
+  "gabled-pairs",
+  "stair-towers",
+  "yellow-bands",
+  "arched-door-pairs",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 162,
+   "lengthM": 19.4,
+   "centre": [
+    4.9149067,
+    52.3627497
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002373_pano_0006_000057",
+   "capturedAt": "2021-12-31T09:53:02.516250Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "gabled-pairs",
+     "kind": "other",
+     "where": "brick gable with a flat top behind a lower stair block that stands forward",
+     "approxSizeM": [
+      12.5,
+      2.1
+     ],
+     "seenIn": "TMX7316010203-002373_pano_0006_000057",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stair-towers",
+     "kind": "other",
+     "where": "stair bays rising as towers in pairs, white eaves on brackets",
+     "approxSizeM": [
+      5.9,
+      2.4
+     ],
+     "seenIn": "TMX7316010203-002373_pano_0006_000057",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "yellow-bands",
+     "kind": "other",
+     "where": "thin yellow brick bands across every front",
+     "approxSizeM": [
+      6.4,
+      0.08
+     ],
+     "seenIn": "TMX7316010203-002373_pano_0006_000057",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "arched-door-pairs",
+     "kind": "other",
+     "where": "pairs of front doors under one round brick arch",
+     "approxSizeM": [
+      1.7,
+      3.9
+     ],
+     "seenIn": "TMX7316010203-002373_pano_0006_000057",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002373_pano_0006_000057",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002373_pano_0006_000057",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

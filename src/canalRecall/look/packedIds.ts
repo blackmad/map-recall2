@@ -9,3 +9,5 @@ export function unpackIds(packed: string): string[] {
   let last = 0;
   return packed ? packed.split(' ').map(d => CITY + String(last += parseInt(d, 36)).padStart(12, '0')) : [];
 }
+/** The 16 digits of a building: of its full `NL.IMBAG.Pand.` id, of a drawn piece (`passage:NL.IMBAG.Pand.…:1`), or as given. */
+export const pandDigits = (id: string): string => /NL\.IMBAG\.Pand\.(\d{16})/.exec(id)?.[1] ?? id;

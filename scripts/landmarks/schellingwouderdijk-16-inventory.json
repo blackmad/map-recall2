@@ -1,0 +1,113 @@
+{
+ "schemaVersion": 1,
+ "id": "schellingwouderdijk-16",
+ "pand": "0363100012246476",
+ "brief": "scripts/landmarks/schellingwouderdijk-16-brief.md",
+ "signature": [
+  "pointed-arches",
+  "brick-centre",
+  "timber-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-331",
+   "bearing": 331,
+   "lengthM": 18,
+   "centre": [
+    4.9652575,
+    52.3826885
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00081",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-331",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      18,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00076",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-241",
+   "bearing": 241,
+   "lengthM": 4.6,
+   "centre": [
+    4.9651585,
+    52.382631
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_13-07-46_00076",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "pointed-arches",
+     "kind": "other",
+     "where": "two timber houses under pointed arched roofs with broad white edges",
+     "approxSizeM": [
+      10,
+      7.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00076",
+     "how": "extrudes along a curve"
+    },
+    {
+     "id": "brick-centre",
+     "kind": "other",
+     "where": "raised brick middle with three posts and an open frieze",
+     "approxSizeM": [
+      3.65,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00076",
+     "how": "tier() and extrudes"
+    },
+    {
+     "id": "timber-dormers",
+     "kind": "other",
+     "where": "small timber dormers on the long low house",
+     "approxSizeM": [
+      1.35,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_13-07-46_00076",
+     "how": "dormer()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-61",
+   "bearing": 61,
+   "lengthM": 4.6,
+   "centre": [
+    4.9653895,
+    52.38271
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

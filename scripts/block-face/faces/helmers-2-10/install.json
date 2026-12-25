@@ -3,13 +3,13 @@
  "face": "helmers-2-10",
  "chunks": [
   {
-   "seq": 108,
+   "seq": 114,
    "entry": {
     "id": "chunk-face-helmers-2-10",
     "category": "street-survey",
     "name": "face-helmers-2-10",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helmers-2-10.glb?asset=ce0d1e35301ca274",
-    "sha256": "ce0d1e35301ca27455103f123b8e8dd604aaf50d981fac80a238b82f83fb48f3",
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-helmers-2-10.glb?asset=62f1269800bf20f9",
+    "sha256": "62f1269800bf20f92a63219931c5cbf5c19a0df0334279dd4b47eb7b5bf32917",
     "bytes": 284376,
     "triangles": 11539,
     "primitives": 23,
@@ -593,13 +593,7 @@
        }
       ]
      }
-    ],
-    "lod2": {
-     "sourceHash": "ce0d1e35301ca274",
-     "buildVersion": 4,
-     "bytes": 41920,
-     "triangles": 1500
-    }
+    ]
    }
   }
  ]

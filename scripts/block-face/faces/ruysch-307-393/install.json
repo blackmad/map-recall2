@@ -3,14 +3,14 @@
  "face": "ruysch-307-393",
  "chunks": [
   {
-   "seq": 149,
+   "seq": 113,
    "entry": {
     "id": "chunk-face-ruysch-307-393",
     "category": "street-survey",
     "name": "face-ruysch-307-393",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-ruysch-307-393.glb?asset=6191cf1ebbfade4e",
-    "sha256": "6191cf1ebbfade4e1e94265f58fd11e254e8ce92ba5ca9e7005a882da930ae5a",
-    "bytes": 698952,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-ruysch-307-393.glb?asset=56312b5f7151d8c1",
+    "sha256": "56312b5f7151d8c18ce3479c7ca6bb35664430fa3d0a318e11aef99e278b7125",
+    "bytes": 698972,
     "triangles": 30200,
     "primitives": 47,
     "instance": {
@@ -1377,10 +1377,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "6191cf1ebbfade4e",
+     "sourceHash": "56312b5f7151d8c1",
      "buildVersion": 4,
-     "bytes": 37880,
-     "triangles": 1062
+     "bytes": 42888,
+     "triangles": 1464
     }
    }
   }

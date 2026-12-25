@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "dac-67-81",
+ "pand": "0363100012166084",
+ "brief": "scripts/landmarks/da-costakade-builder.ts",
+ "signature": [
+  "street-gables",
+  "stair-porches",
+  "relieving-arches",
+  "broad-windows",
+  "iron-balconies",
+  "paired-front-doors"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 279,
+   "lengthM": 51.0,
+   "centre": [
+    4.8722849,
+    52.3706183
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_10-58-37_00710",
+   "capturedAt": "2025-07-03T11:25:29Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped and bell-shaped brick attic fronts",
+     "approxSizeM": [
+      2.8,
+      3.6
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00710",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "stair-porches",
+     "kind": "other",
+     "where": "open stairs to the homes above behind a brick arch",
+     "approxSizeM": [
+      1.3,
+      4.4
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00710",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "relieving-arches",
+     "kind": "other",
+     "where": "shallow brick arches over every window",
+     "approxSizeM": [
+      1.4,
+      0.4
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00710",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "broad-windows",
+     "kind": "other",
+     "where": "three-part windows as wide as two bays",
+     "approxSizeM": [
+      3.0,
+      2.1
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00710",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00710",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "paired-front-doors",
+     "kind": "other",
+     "where": "pairs of wooden front doors with a light above",
+     "approxSizeM": [
+      1.6,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00710",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts doors"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-03_10-58-37_00710",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

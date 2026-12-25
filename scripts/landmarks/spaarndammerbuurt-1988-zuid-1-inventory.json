@@ -1,0 +1,141 @@
+{
+ "schemaVersion": 1,
+ "id": "spaarndammerbuurt-1988-zuid-1",
+ "pand": "0363100012147695",
+ "brief": "scripts/landmarks/spaarndammerbuurt-1988-zuid-1-brief.md",
+ "signature": [
+  "round-balconies",
+  "glass-corner",
+  "set-back-top",
+  "stair-glass"
+ ],
+ "walls": [
+  {
+   "tag": "w01-334",
+   "bearing": 334,
+   "lengthM": 14.5,
+   "centre": [
+    4.880367,
+    52.38916
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00084",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-balconies",
+     "kind": "other",
+     "where": "long pale balconies with round ends",
+     "approxSizeM": [
+      8.6,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00084",
+     "how": "balcony() with rounded corners"
+    },
+    {
+     "id": "glass-corner",
+     "kind": "other",
+     "where": "glass corner at the end of the row",
+     "approxSizeM": [
+      1.4,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00084",
+     "how": "openings on both walls of the corner"
+    },
+    {
+     "id": "set-back-top",
+     "kind": "other",
+     "where": "top floor behind a terrace",
+     "approxSizeM": [
+      17,
+      2.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00084",
+     "how": "notch in the outline"
+    },
+    {
+     "id": "stair-glass",
+     "kind": "other",
+     "where": "tall glass over the stairs",
+     "approxSizeM": [
+      2,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00084",
+     "how": "one tall opening with bars"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 12.7,
+   "centre": [
+    4.880553,
+    52.389177
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00080",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-13",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      12.7,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_20_07_00084",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-154",
+   "bearing": 154,
+   "lengthM": 10.3,
+   "centre": [
+    4.880418,
+    52.3890545
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w04-193",
+   "bearing": 193,
+   "lengthM": 8.4,
+   "centre": [
+    4.8805465,
+    52.389067
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

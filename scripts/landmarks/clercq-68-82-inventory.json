@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "clercq-68-82",
+ "pand": "0363100012081848",
+ "brief": "scripts/landmarks/clercq-even-builder.ts",
+ "signature": [
+  "street-gables",
+  "iron-balconies",
+  "white-cornice"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 160,
+   "lengthM": 47.0,
+   "centre": [
+    4.8689317,
+    52.3707458
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_08-56-14_02652",
+   "capturedAt": "2025-06-18T10:05:21Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped gables with hoist beams",
+     "approxSizeM": [
+      3.0,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02652",
+     "plan": "modelled",
+     "how": "pieces.ts gable and archedLight"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies with double doors on the middle bays",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02652",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "white-cornice",
+     "kind": "other",
+     "where": "white cornice on small blocks along the eaves",
+     "approxSizeM": [
+      5.6,
+      0.6
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02652",
+     "plan": "simplified",
+     "how": "pieces.ts consoleCornice; carving left plain"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.5
+     ],
+     "seenIn": "recording_2025-06-18_08-56-14_02652",
+     "plan": "modelled",
+     "how": "retail bays and doors in the builder's ground storey"
+    }
+   ]
+  }
+ ]
+}

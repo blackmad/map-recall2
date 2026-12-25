@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "bol-2-8",
+ "pand": "0363100012166420",
+ "brief": "scripts/landmarks/ferdinandbolstraat-builder.ts",
+ "signature": [
+  "white-middle-bays",
+  "white-cornices",
+  "hoist-dormers",
+  "street-gables",
+  "round-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 96,
+   "lengthM": 25.3,
+   "centre": [
+    4.8906911,
+    52.3577597
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-29_09-14-27_01484",
+   "capturedAt": "2025-09-29T09:57:55Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-middle-bays",
+     "kind": "other",
+     "where": "white middle bay and end posts on black brick, three houses alike",
+     "approxSizeM": [
+      6,
+      7.8
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01484",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01484",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers on the roof edge",
+     "approxSizeM": [
+      1.5,
+      1.9
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01484",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "small castle top between stone turrets over no. 8",
+     "approxSizeM": [
+      6.4,
+      4
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01484",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "round-windows",
+     "kind": "other",
+     "where": "round-headed windows between stone strings",
+     "approxSizeM": [
+      1.2,
+      2.0
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01484",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-09-29_09-14-27_01484",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

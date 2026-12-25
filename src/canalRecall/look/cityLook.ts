@@ -63,9 +63,11 @@ import { capModelBrick, fitStockBrick, readHouseWall, readStockBrick } from './w
 import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
+import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
 import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
+import { CLEAR_WINDOWS } from './clearWindows.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
@@ -508,6 +510,7 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
     if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
+    if (v.kind === 'slot' && slotRankOn()) d.CITY_SLOT_RANK = '';
     return { ...d, ...highlightDefines() };
   }
   if (v.kind === 'slot' && v.uv === 'box') d.CITY_BOX_UV = '';
@@ -553,7 +556,7 @@ const GLASS_REFLECT_EMISSIVE = /* glsl */ `else {
  * so the colour divided by (1 - share) is the frame/wall the pixel's remainder shows, drawn in linear light.
  */
 const GLASS_VIEW_SLOT_SHARE = /* glsl */ `
-cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : 0.0;`;
+cityGlassK = vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glass}.0) < 0.5 ? 1.0 : ${CLEAR_WINDOWS ? `vSlot.w > 0.5 && abs(vLayer - slotBase - ${CELL_ORDINAL.glassTint}.0) < 0.5 ? 0.75 : ` : ''}0.0;`;
 const GLASS_VIEW_CHUNK_SHARE = /* glsl */ `
 cityC /= max(1.0 - cityGlassK, 1e-4);`;
 /**
@@ -762,7 +765,7 @@ vFoot = foot;
   vSlot = vec4(1.0, 0.0, 1.0, 0.0);
   vLayer = layer;
   vFacUv = uv;
-  vFacPos = position;
+  vFacPos = position;${BOARDS_VERTEX}
 #endif
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
@@ -785,9 +788,31 @@ const LINING_PUSH = /* glsl */ `
   if (gl_Position.w > 0.0 && liningClip.w > 0.0) gl_Position.z = liningClip.z / liningClip.w * gl_Position.w;
 }
 #endif`;
+/**
+ * Which of two surfaces in one plane shows (notes d8fff53b, 7fae2c25: "flicker"). Many models lay a frame, a band or a pane
+ * flat on a wall (660 of 1,424, zfight-survey.ts): neither is in front, so the pair changed places as the camera moved.
+ * Each slot cell has a fixed rank here, the thing laid on before what it is laid on; two tints of one cell go by lightness.
+ */
+const SLOT_RANK: Readonly<Record<SlotLayer['cell'], number>> = { brick: 0, brick20: 0, tile: 1, slate: 1, flat: 1, stucco: 1, whiteStucco: 1, stone: 2, glass: 3, glassTint: 3, door: 4, white: 5, frame: 5 };
+/**
+ * Share of its distance a face comes forward per rank: 3 mm at 30 m between a wall and the frame on it. Just over what the
+ * depth buffer resolves (24 bits, near plane 0.17 m: 0.3 mm at 30 m, 1.2 mm at 60 m), because surfaces a millimetre apart
+ * lie either way round (frame before glass 5,700 m2, behind it 5,800) and a larger share would swap those. A constant in
+ * clip z does exactly this (z / w is linear in 1 / distance), so a flat face stays flat whatever its triangles.
+ */
+const SLOT_RANK_DEPTH = 2e-5;
+const slotRankOn = (): boolean => !/[?&]slotRank=0\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+const SLOT_RANK_PUSH = /* glsl */ `
+#ifdef CITY_SLOT_RANK
+if (layer < 128.0) {
+  const float slotRank[${SLOT_LAYER_COUNT}] = float[${SLOT_LAYER_COUNT}](${SLOT_LAYERS.map(l => glslFloat(SLOT_RANK[l.cell])).join(', ')});
+  gl_Position.z += projectionMatrix[3][2] * ${SLOT_RANK_DEPTH.toExponential()} * (slotRank[int(vLayer - slotBase + 0.5)] + 0.8 * dot(tint.rgb, vec3(0.333)));
+}
+#endif`;
 const VERTEX_HIDE = /* glsl */ `
 vFacDist = length((modelViewMatrix * vec4(position, 1.0)).xyz);
 ${LINING_PUSH}
+${SLOT_RANK_PUSH}
 if (hidden > 0.5 && hidden < 1.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);`;
 
 /**
@@ -923,6 +948,8 @@ if (vFoot > 0.5) footK = cityM.r * (1.0 - vGrid) * (1.0 - smoothstep(-0.006, 0.0
 cityG = cityGrain(cityC);
 ${glassCutGlsl('cityM')}
 cityC *= mix(vec3(1.0), vTint, cityM.r) * mix(vec3(1.0), vAccent, cityM.g);
+#ifndef CITY_SLOT${BOARDS_FRAGMENT}
+#endif
 }`;
 
 const UNLIT_VERTEX = /* glsl */ `

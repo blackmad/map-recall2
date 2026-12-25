@@ -926,7 +926,6 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     const boundaryDist = (x: number, z: number, rr: number[][][]) => Math.min(...rr.flatMap(r => r.map((p, k) => { const q = r[(k + 1) % r.length], dx = q[0] - p[0], dz = q[1] - p[1], l2 = dx * dx + dz * dz || 1, u = Math.max(0, Math.min(1, ((x - p[0]) * dx + (z - p[1]) * dz) / l2)); return Math.hypot(x - p[0] - u * dx, z - p[1] - u * dz); })));
     const deepInside = (t: Tri, rr: number[][][]) => boundaryDist((t.p[0][0] + t.p[1][0] + t.p[2][0]) / 3, (t.p[0][2] + t.p[1][2] + t.p[2][2]) / 3, rr) > 0.03;
     const penetration = (a: Tri[], rr: number[][][], toward: number) => a.filter(t => t.p.every(v => inside([v[0] - toward * 0.05, v[1], v[2]], rr)) && deepInside(t, rr)).reduce((s, t) => s + area3(t), 0);
-    const leftIntoRight = penetration(L, rings[i + 1], 1), rightIntoLeft = penetration(R, rings[i], -1);
     // Street-side details: in front of the frontage plane (z > 0.02), reaching past the party line.
     // Street-side details (not the shell or roof, which end on the party wall by construction) that reach past the
     // party line. The line is the front-most shared footprint edge of the pair (frame plan), not the frame x: fronts
@@ -955,6 +954,12 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     const slitCorner = slitClosed ? ringToFrame([ground.facts[i + 1].fronts[0].endpointsRD[0]], frame)[0] : null;
     const slitShift = slitCorner ? acrossBag([slitCorner[0], 0, slitCorner[1]]) : 0;
     const across = (v: number[]) => acrossBag(v) - slitShift;
+    // Faces ON the closed slit's shared corner plane (within 1 cm, every vertex) are the pair's party line, built there by
+    // closeFrontSlits, even where a BAG lip of the neighbour's ring runs past that corner (P.C. Hooftstraat 89-91,
+    // 166585|160724, 2026-12-22: a 25 x 20 cm lip of 166585 in front of 160724's corner; 160724's pui end faces lay on the
+    // shared corner, 0.4 m2 counted as inside the neighbour). Pairs without a closed slit measure as before.
+    const onSlitLine = (t: Tri) => slitClosed && t.p.every(v => Math.abs(across(v)) <= 0.01);
+    const leftIntoRight = penetration(L.filter(t => !onSlitLine(t)), rings[i + 1], 1), rightIntoLeft = penetration(R.filter(t => !onSlitLine(t)), rings[i], -1);
     const overL = Math.max(0, ...detail(L, i).flatMap(t => t.p.map(v => across(v)))), overR = Math.max(0, ...detail(R, i + 1).flatMap(t => t.p.map(v => -across(v))));
     const near = (a: Tri[]) => a.filter(t => t.p.some(v => Math.abs(v[0] - xLine) < 1.5));
     // Facade z-fighting fails at 1 dm2; roof planes (3DBAG partitions that overlap by centimetres at the party line) at 5 dm2.

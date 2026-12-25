@@ -1,0 +1,32 @@
+{
+ "id": "schellingwouderdijk-14",
+ "name": "Schellingwouderdijk: the large brick pair, a fretted white gable and two low houses",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1920,
+ "surveyedSource": "BAG pand 0363100012073871 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012073871, 0363100012099143, 0363100012153408, 0363100012124607, 0363100012155768 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7a6456",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#a05a3e",
+  "greyBrick": "#6c6f6e",
+  "concrete": "#c9c6bd",
+  "ochre": "#8a5a34"
+ },
+ "attribution": {
+  "title": "Schellingwouderdijk: the large brick pair, a fretted white gable and two low houses",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Five BAG panden in four volumes (footprints file; panoramas of 2016 to 2025)."
+}

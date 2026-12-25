@@ -1,0 +1,103 @@
+{
+ "schemaVersion": 1,
+ "id": "wiborgeiland-solar",
+ "pand": "0363100012247676",
+ "brief": "scripts/landmarks/wiborgeiland-solar-brief.md",
+ "signature": [
+  "wiborgeiland-solar-panels",
+  "wiborgeiland-solar-roof"
+ ],
+ "walls": [
+  {
+   "tag": "w01-254",
+   "bearing": 254,
+   "lengthM": 21.9,
+   "centre": [
+    4.879431,
+    52.3946225
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00946",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 21.5,
+   "centre": [
+    4.879596,
+    52.3945905
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00964",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-50",
+   "bearing": 50,
+   "lengthM": 20,
+   "centre": [
+    4.8796205,
+    52.3947215
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00957",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "wiborgeiland-solar-panels",
+     "kind": "other",
+     "where": "strips of near-black solar panels between white French windows on all four walls",
+     "approxSizeM": [
+      20,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002051_pano_0000_000544",
+     "how": "pv boxes"
+    },
+    {
+     "id": "wiborgeiland-solar-roof",
+     "kind": "other",
+     "where": "tilted roof with a flaring green underside",
+     "approxSizeM": [
+      20,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002051_pano_0000_000544",
+     "how": "polygons over the upper storey"
+    }
+   ]
+  },
+  {
+   "tag": "w04-320",
+   "bearing": 320,
+   "lengthM": 12.5,
+   "centre": [
+    4.8794555,
+    52.3947535
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_20_07_00951",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

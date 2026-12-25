@@ -102,6 +102,12 @@ class OSMLoader {
         ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.ALLEYS_EXTRACT}`, window.location.href))
           .then(response => (response.ok ? response.json() : null)))
         : null;
+      // Cycle paths the game draws and the routing extract left out (redPaths.ts): on unless `?redPaths=0`; missing data only loses them.
+      const redPathsLoad = travelMode === 'car' && city.id === 'amsterdam' && SURFACE
+        && typeof SURFACE.redPathsEnabled === 'function' && SURFACE.redPathsEnabled(window.location.search)
+        ? settle(fetch(new URL(`${city.extractPath}/${SURFACE.RED_PATHS_EXTRACT}`, window.location.href))
+          .then(response => (response.ok ? response.json() : null)))
+        : null;
       const ferryLoad = travelMode === 'car' && city.id === 'amsterdam'
         ? settle(fetch(new URL(`${city.extractPath}/transit-network.json`, window.location.href))
           .then(response => {
@@ -200,11 +206,17 @@ class OSMLoader {
         if (parkPaths.error) console.warn('Park paths unavailable; park footways stay closed.', parkPaths.error);
         else if (parkPaths.value) ways.push(...SURFACE.parkPathWays(parkPaths.value));
       }
-      // Alleys last, so every way before them keeps its index.
+      // Alleys after them, so every way before them keeps its index.
       if (alleysLoad) {
         const alleys = await alleysLoad;
         if (alleys.error) console.warn('Alleys unavailable; alleys mapped as footways stay closed.', alleys.error);
         else if (alleys.value) ways.push(...SURFACE.alleyWays(alleys.value));
+      }
+      // The red paths after them, for the same reason.
+      if (redPathsLoad) {
+        const redPaths = await redPathsLoad;
+        if (redPaths.error) console.warn('Red paths unavailable; some drawn cycle paths stay closed.', redPaths.error);
+        else if (redPaths.value) ways.push(...SURFACE.redPathWays(redPaths.value));
       }
       // Open squares are rideable paving (pedestrianAreas.ts); the guard
       // reads them after projection. Missing data only loses the squares.

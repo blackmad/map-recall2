@@ -219,6 +219,9 @@ function rampCrowding(p: DeckProfile, at: number, core: readonly [number, number
   return Math.min(turn, 2 * Math.PI - turn) / Math.max(1e-6, p.s[b] - p.s[a]) * half;
 }
 
+/** A street dip's fill this near a passage's mouth is not drawn (GroundSurface.atMouth), metres. */
+const MOUTH_FILL_M = 8;
+
 export class GroundSurface {
   readonly decks: DeckSurface[] = [];
   /** Decks by BUCKET_M square, keyed bucketKey(bx, by) (a number: the template-string key allocated on every lookup). */
@@ -344,11 +347,26 @@ export class GroundSurface {
         (this.fillBuckets.get(k) ?? this.fillBuckets.set(k, []).get(k)!).push(f);
       }
   }
+  /**
+   * Does a fill lie at the mouth of a passage with a foot side (tunnels.ts Cut.foot)? The street's dip there is the way down
+   * into it, not a culvert: filled, it stood as a ridge 0.24 m high across the city end of the Cuyperspassage.
+   */
+  private atMouth(f: Fill): boolean {
+    if (this.mouths.version !== this.cutVersion) this.mouths = { version: this.cutVersion, at: this.cuts.filter(c => c.foot).flatMap(c => [0, c.x.length - 1].map((i): Vec2 => [c.x[i], c.y[i]])), of: new WeakMap() };
+    if (!this.mouths.at.length) return false;
+    const was = this.mouths.of.get(f);
+    if (was !== undefined) return was;
+    const is = f.pts.some(p => this.mouths.at.some(q => Math.hypot(p[0] - q[0], p[1] - q[1]) < MOUTH_FILL_M));
+    this.mouths.of.set(f, is);
+    return is;
+  }
+  private mouths: { version: number; at: Vec2[]; of: WeakMap<Fill, boolean> } = { version: -1, at: [], of: new WeakMap() };
+
   private filled(x: number, y: number, r: number): number {
     const list = this.fillBuckets.get(bucketKey(Math.floor(x / BUCKET_M), Math.floor(y / BUCKET_M)));
     if (!list) return r;
     let z = r;
-    for (const f of list) { const v = fillAt(f, x, y, r); if (v === v && v > z) z = v; }
+    for (const f of list) { const v = fillAt(f, x, y, r); if (v === v && v > z && !this.atMouth(f)) z = v; }
     return z;
   }
 
@@ -453,7 +471,8 @@ export class GroundSurface {
    * so a deck does not depend on which cuts were planned before it).
    */
   addDeck(measured: DeckProfile, ground: (x: number, y: number) => number = this.ground, ramps = false): DeckSurface {
-    const profile: DeckProfile = { ...measured, h: clampDeckGrade(measured.s, measured.h, measured.deck, DECK_MAX_GRADE) };
+    // Measured levels (heldEnds, stackDecks.ts) stand as they are: h is over the chord between two grounds that may lie metres apart.
+    const profile: DeckProfile = { ...measured, h: measured.heldEnds ? measured.h : clampDeckGrade(measured.s, measured.h, measured.deck, DECK_MAX_GRADE) };
     const n = profile.x.length;
     // A void end meeting another piece's (DeckProfile.voidJoinZ): the deck runs to the end station.
     const joinV: 0 | 1 | null = profile.voidEnds && profile.voidEnds[0] !== profile.voidEnds[1] && profile.voidJoinZ !== undefined ? (profile.voidEnds[0] ? 0 : 1) : null;
@@ -486,8 +505,8 @@ export class GroundSurface {
     // No ease down to the ground at a joined end: the other piece carries on at the same level.
     // Same for a registered deck whose end lies inside a ring over a lowered street (h > 0.5 at the line end):
     // easing it down to ground drops the deck into the street below (Europaboulevard OSM495530119).
-    const holdStart = joinV === 0 || (!!profile.registered && span[0] <= 1e-6 && profile.h[0] > 0.5);
-    const holdEnd = joinV === 1 || (!!profile.registered && span[1] >= profile.s[n - 1] - 1e-6 && profile.h[n - 1] > 0.5);
+    const holdStart = joinV === 0 || !!profile.heldEnds?.[0] || (!!profile.registered && span[0] <= 1e-6 && profile.h[0] > 0.5);
+    const holdEnd = joinV === 1 || !!profile.heldEnds?.[1] || (!!profile.registered && span[1] >= profile.s[n - 1] - 1e-6 && profile.h[n - 1] > 0.5);
     if (holdStart) ease[0] = 1e-6;
     if (holdEnd) ease[1] = 1e-6;
     // Nor where an embankment is raised to the bridge (embankment.ts): the ground under the last metres of the deck is the street below.
@@ -772,7 +791,7 @@ export class GroundSurface {
       if (x < x0 - pad || x > x1 + pad || y < y0 - pad || y > y1 + pad) continue;
       const at = GroundSurface.locate(deck, x, y);
       if (at.d === Infinity) continue;
-      if (over?.has(deck)) continue;
+      if (over?.has(deck) || at.d - at.halfWidth >= BANK_SIDE_MAX_M) continue;
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
       if (!skipUnder && !over && heading && GroundSurface.inUnderStreets(deck, at.s, x, y)) {
         const n = p.s.length;
@@ -854,8 +873,12 @@ export class GroundSurface {
       if (at.s < deck.span[0] - 1 || at.s > deck.span[1] + 1) continue;
       if (skipUnder && GroundSurface.inUnderStreets(deck, at.s, x, y)) continue;
       // Beside a bank climb the weight falls over the embankment's side (blendAt), as the surface does.
+      // On the deck's own width it is whole and past the widest side nothing, whatever the slope: the relief is dear to ask.
+      const beside = at.lateral - at.halfWidth, whole = eased ? GroundSurface.easeWeight(at.s, deck.span, deck.ease) : 1;
+      if (beside >= BANK_SIDE_MAX_M || whole <= best) continue;
+      if (beside <= 0) { best = whole; continue; }
       const blend = p.banks && (p.ramped || inBank(p, at.s)) ? blendAt(p, at.s, at.z - this.ground(x, y)) : DECK_BLEND_M;
-      best = Math.max(best, (1 - smoothstep((at.lateral - at.halfWidth) / blend)) * (eased ? GroundSurface.easeWeight(at.s, deck.span, deck.ease) : 1));
+      best = Math.max(best, (1 - smoothstep(beside / blend)) * whole);
     }
     return best;
   }

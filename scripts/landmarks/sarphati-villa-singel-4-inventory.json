@@ -1,0 +1,248 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphati-villa-singel-4",
+ "pand": "0363100012181381",
+ "brief": "scripts/landmarks/sarphati-villa-singel-4-brief.md",
+ "signature": [
+  "red-rail-balconies",
+  "glass-top-rooms",
+  "corner-windows",
+  "strip-windows",
+  "entrance",
+  "dark-foot"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 12.4,
+   "centre": [
+    4.9141865,
+    52.361718
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000282",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-rail-balconies",
+     "kind": "other",
+     "where": "deep balconies with red bar rails beside the brick middle",
+     "approxSizeM": [
+      2.4,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "balcony() in recesses"
+    },
+    {
+     "id": "glass-top-rooms",
+     "kind": "other",
+     "where": "glass rooms behind railed terraces on the top floor",
+     "approxSizeM": [
+      5.4,
+      2.05
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "tier() with a ribbon of glass"
+    },
+    {
+     "id": "corner-windows",
+     "kind": "other",
+     "where": "narrow windows wrapping the corners",
+     "approxSizeM": [
+      0.65,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "openings either side of the corner"
+    },
+    {
+     "id": "strip-windows",
+     "kind": "other",
+     "where": "low strip window beside two square ones",
+     "approxSizeM": [
+      1.8,
+      0.95
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "openings"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "entrance in a recess between the two arms",
+     "approxSizeM": [
+      2.4,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "opening with doors"
+    },
+    {
+     "id": "dark-foot",
+     "kind": "other",
+     "where": "dark foot set back under the canal side",
+     "approxSizeM": [
+      19.4,
+      1.75
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "tier()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 11.4,
+   "centre": [
+    4.914211,
+    52.3618665
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03598",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-342",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-342",
+   "bearing": 342,
+   "lengthM": 11.3,
+   "centre": [
+    4.91402,
+    52.361827
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03593",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-342",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      11.3,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-252",
+   "bearing": 252,
+   "lengthM": 8.4,
+   "centre": [
+    4.9140295,
+    52.361718
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  },
+  {
+   "tag": "w05-72",
+   "bearing": 72,
+   "lengthM": 8.4,
+   "centre": [
+    4.9143115,
+    52.361776
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001984_pano_0000_000278",
+   "capturedAt": "2021-01-26",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-72",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      8.4,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w06-72",
+   "bearing": 72,
+   "lengthM": 7.6,
+   "centre": [
+    4.9143075,
+    52.3618505
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-000221_pano_0000_000373",
+   "capturedAt": "2017-03-23",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w06-72",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001984_pano_0000_000282",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w07-251",
+   "bearing": 251,
+   "lengthM": 7.5,
+   "centre": [
+    4.913959,
+    52.361779
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party wall or back; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

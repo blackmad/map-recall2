@@ -1,0 +1,35 @@
+{
+ "id": "zeeburgerpad-hallen",
+ "name": "Zeeburgerpad halls, east",
+ "heightMetres": 10.4,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1900,
+ "surveyedSource": "BAG pand 0363100012163722 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012163722, 0363100012162384, 0363100012239866, 0363100012093771, 0363100012119968, 0363100012079078 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "greyBrick": "#676d72",
+  "blue": "#8ea3b3",
+  "bronze": "#393b40",
+  "stone": "#e2e0d8",
+  "sandstone": "#cbc2a8",
+  "concrete": "#8b9094",
+  "red": "#6d2f3c",
+  "frame": "#dedcd4",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerpad halls, east",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  270
+ ]
+}

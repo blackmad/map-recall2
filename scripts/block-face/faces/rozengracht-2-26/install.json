@@ -3,14 +3,14 @@
  "face": "rozengracht-2-26",
  "chunks": [
   {
-   "seq": 231,
+   "seq": 241,
    "entry": {
     "id": "chunk-face-rozengracht-2-26",
     "category": "street-survey",
     "name": "face-rozengracht-2-26",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-2-26.glb?asset=3735912c763e0061",
-    "sha256": "3735912c763e006148c2874af20030e747adc166eb637c0d1416563ceafafe52",
-    "bytes": 356320,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-rozengracht-2-26.glb?asset=bd18639c57db3de2",
+    "sha256": "bd18639c57db3de2f7f4b06cc32c5bb7083cb54cf4e0613b9e44296c3eaddbcc",
+    "bytes": 356328,
     "triangles": 14439,
     "primitives": 37,
     "instance": {
@@ -927,10 +927,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "3735912c763e0061",
+     "sourceHash": "bd18639c57db3de2",
      "buildVersion": 4,
-     "bytes": 41560,
-     "triangles": 1464
+     "bytes": 44484,
+     "triangles": 1493
     }
    }
   }

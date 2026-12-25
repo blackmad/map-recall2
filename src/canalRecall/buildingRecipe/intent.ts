@@ -12,6 +12,7 @@ import type {LuifelIntent} from './luifel.ts';
 import {ERKER_PLANS, type ErkerPlan} from './erkerPlan.ts';
 import type {RosetteIntent} from './rosettes.ts';
 import type {BoxBalconyIntent} from '../blockBuilding/boxBalcony.ts';
+import type {BowBalconyIntent} from '../blockBuilding/bowBalcony.ts';
 import type {BalconyBandsIntent} from '../blockBuilding/balconyBands.ts';
 import type {StackedBlocksIntent} from '../blockBuilding/stackedBlocks.ts';
 import type {RoofLevelIntent} from './roofLevel.ts';
@@ -1662,7 +1663,8 @@ export interface LargeWallIntent {
    * white-framed glazed leaves between side windows): `h` of the ground storey (default 0.78), `lights` x `rows` panes
    * per leaf (default 2 x 4), square-headed unless `arch`; the other ground bays keep the ground row. brick-bay-grid only.
    */
-  hallDoors?: {bays: number[]; arch?: ArchKind; lights?: number; rows?: number; h?: number};
+  hallDoors?: {bays: number[]; arch?: ArchKind; lights?: number; rows?: number; h?: number;
+    /** `w` bays wide (0.5..2) centred `at` bays off the bay axis (-1..1), over the plain wall beside it: the 5 m round arches of Eendrachtstraat 10-24 (w02-185, 2025); `frame` the leaves' own colour. Absent: byte-identical. */ w?: number; at?: number; frame?: string};
   /** false = no projecting stone sills under the punched windows (brick sills, flush heads). */
   sills?: boolean;
   /** false = no frame ring round the glass (dark frames that read as glass); glazing bars stay. */
@@ -1823,7 +1825,7 @@ export interface LargeWallIntent {
    * ground to the top of the ground storey, in `colour`; `plinth` a strip `h` of the ground storey tall along the ground
    * in its own `colour` (a vent grille). Needs baysPerStorey. Absent: byte-identical.
    */
-  groundPiers?: {every: number; first?: number; w: number; colour: string; plinth?: {h: number; colour: string}};
+  groundPiers?: {every: number; first?: number; w: number; /** their height as a fraction of the ground storey (0.4..1, default 1) */ h?: number; colour: string; plinth?: {h: number; colour: string}};
   /**
    * A glazed plinth under the group's system: on the listed `storeys` (default [0]; 0 = ground) one glazed opening per bay
    * (or the listed `bays`) leaving `pier` of the bay as wall, from `sill` to `sill + h` of the storey, in `lights` equal
@@ -1932,6 +1934,8 @@ export interface LargeWallIntent {
   gallery?: GalleryIntent | GalleryIntent[];
   /** Closed box balconies on scattered (storey, bay) cells of the main panel (blockBuilding/boxBalcony.ts, Haarlemmerweg 778 "Pepper"). Absent: byte-identical. */
   boxBalconies?: BoxBalconyIntent;
+  /** A stack of round balconies on or beside the main panel, with a canopy, a column and a brick skirt (blockBuilding/bowBalcony.ts, Eendrachtstraat 10-24). Absent: byte-identical. */
+  bowBalconies?: BowBalconyIntent;
   /**
    * Balcony bands (blockBuilding/balconyBands.ts, GitHub #126): on each listed storey one continuous slab across the
    * group's walls with a parapet (solid, glass or bars) along its front, in front of the storey's own row, which it never
@@ -2051,6 +2055,12 @@ export interface LargeBuildingIntent {
    * 40,000 for a tall block whose facade rhythm, loggias and crown the 12k kit cannot draw). It only raises the budget:
    * the validator accepts 12,000..40,000, and every house without the field keeps the default and byte-identical output.
    */
+  /**
+   * Open retail bays (largeRetailBays.ts, lane large-bays-20261222): ground windows of shopfront and glazed grounds that
+   * reach a live shop unit (the shop extract, read at install) become lined voids the live retail layer fills, and the
+   * install writes their sidecar. Absent: byte-identical.
+   */
+  retailBays?: true;
   budgetTriangles?: number;
   /**
    * The intent carries values measured from the rectified photos (`measure.ts --write`, the evidence in

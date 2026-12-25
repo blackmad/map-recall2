@@ -3,14 +3,14 @@
  "face": "damrak-31-32",
  "chunks": [
   {
-   "seq": 185,
+   "seq": 155,
    "entry": {
     "id": "chunk-face-damrak-31-32",
     "category": "street-survey",
     "name": "face-damrak-31-32",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-damrak-31-32.glb?asset=894598745c7d51fb",
-    "sha256": "894598745c7d51fbfc4adfade905cbac601d4c0bbdab8558eb3135bb7bf516e8",
-    "bytes": 82760,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-damrak-31-32.glb?asset=0151d4cc5511be42",
+    "sha256": "0151d4cc5511be420689182ab0b9595c43cc3cc4706ef0f89723a73a856dcb35",
+    "bytes": 82772,
     "triangles": 2383,
     "primitives": 18,
     "instance": {
@@ -260,9 +260,9 @@
      }
     ],
     "lod2": {
-     "sourceHash": "894598745c7d51fb",
+     "sourceHash": "0151d4cc5511be42",
      "buildVersion": 4,
-     "bytes": 33580,
+     "bytes": 33528,
      "triangles": 1498
     }
    }

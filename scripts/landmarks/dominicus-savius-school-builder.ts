@@ -218,12 +218,12 @@ function hook(acc: Acc, b: BuildingTools) {
   }
   roof(b, shape(HOOK), H.hook, 'slate');
   // the rooftop sign at the street front's roof edge (w02, 2025): 'Vliegbasis' in white capitals (its east half behind the
-  // tree), then the pink 'deHuygens' panel 40.1-45.5 m from the east end; standing on the roof 0.5 m behind the fascia
+  // tree), then the pink 'deHuygens' panel 40.1-45.5 m from the east end; standing on the fascia's top edge, so the street sees it whole
   {
     const front = edges(HOOK).find(x => x.n[1] < -0.9 && x.f.L > 50)!.f;
-    bar(acc, 'red', front, 40.1, 45.5, H.hook, H.hook + 1.1, -0.75, -0.55);
-    b.sign('DEHUYGENS', ...signAt(front, 42.8, H.hook + 0.3, -0.5), 0.07, 'white', 5.0, signAngle(front));
-    b.sign('VLIEGBASIS', ...signAt(front, 35.6, H.hook, -0.6), 0.12, 'white', 8.4, signAngle(front));
+    bar(acc, 'red', front, 40.1, 45.5, H.hook + 0.35, H.hook + 1.45, -0.1, 0.06);
+    b.sign('DEHUYGENS', ...signAt(front, 42.8, H.hook + 0.65, 0.08), 0.07, 'white', 5.0, signAngle(front));
+    b.sign('VLIEGBASIS', ...signAt(front, 35.6, H.hook + 0.37, 0.02), 0.12, 'white', 8.4, signAngle(front));
   }
 }
 

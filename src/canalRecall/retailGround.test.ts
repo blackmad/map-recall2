@@ -17,7 +17,7 @@ import { wordColours } from './signFlush.js';
 import { LOGOS, LOGO_GRID, glyphCellBox, glyphLayout, logoFor, retailLogoLayer } from './retailLogos.js';
 import { PARTY, hostOnFront, ringEdges, segDist, steppedRun } from './retailHosting.js';
 import fs from 'node:fs';
-import { PROP_COST } from './shopProps/props.js';
+import { omafiets, PROP_COST } from './shopProps/props.js';
 import { SHOP_PROPS, shopPropsFor } from './shopProps/layout.js';
 import { decorateShopfront, setShopfronts, setShopTemplates } from './shopfronts.js';
 import { bayTextures, type BayVariant } from './bayTextures.js';
@@ -427,9 +427,10 @@ test('round 3c cost: panes are one interior quad of the shop cell; every templat
     // glass within 300; a greengrocer's two tilted crate rows within 700. Lane shop-bikes: a bike shop's baked omafietsen
     // (220 tris each, 3-4 on the pavement at about 0.65 m), hoop racks and 1-2 outline bikes behind each window within
     // 1250 on 6 m (measured 913-1202); the 800 asked for would allow two pavement bikes. Lane shop-bikes-perp: three
-    // perpendicular bikes (325 tris, both flanks) and a hoop on 6 m, 1188-1293 measured: within 1300.
+    // perpendicular bikes (325 tris, both flanks) and a hoop on 6 m, 1188-1293 measured: within 1300. One city bike with real tyres
+    // (bikes/cityBike.ts, 508 tris; 2026-12-23): 1944 measured, within 2000.
     if (t === 'hairdresser') assert.ok(tris.length <= 320, `${t}: ${tris.length} tris`);
-    if (t === 'bike') assert.ok(tris.length <= 1300, `${t}: ${tris.length} tris`);
+    if (t === 'bike') assert.ok(tris.length <= 2000, `${t}: ${tris.length} tris`);
     if (t === 'greengrocer') assert.ok(tris.length <= 712, `${t}: ${tris.length} tris`);
     // Lane retail-real: tattoo and the snackbar exist only under ?retailReal (REAL_ONLY_TEMPLATES), where panes show goods.
     if (!props && !REAL_ONLY_TEMPLATES.includes(t)) assert.ok(tris.some(tri => tri.layer === 7) && !tris.some(tri => /^#7d878e$/i.test(tri.hex)), `${t}: the shop cell's interior, not flat goods`);
@@ -573,12 +574,12 @@ test('round 6: bikes stand on the pavement beside the door, perpendicular (side-
     }
     // Pavement props (more than 0.1 m out, below the fascia) stand at least 0.3 m either side of the door.
     const outside = on.filter(t => t.p.every(p => -p[1] > 0.1 && p[2] < 1.3));
-    const bikes = outside.filter(t => t.hex === '#141414').length / 96;
+    const bikes = outside.filter(t => t.hex === '#141414').length / omafiets('#161616', 'perp').filter(t => t.hex === '#141414').length;
     assert.ok(Number.isInteger(bikes) && bikes >= 2 && bikes <= 4, `${cls}: ${bikes} perpendicular bikes`);
     for (const t of outside) for (const [x] of t.p) assert.ok(x <= door.a0 - 0.3 + 1e-6 || x >= door.a1 + 0.3 - 1e-6, `${cls}: within 0.3 m of the door at ${x}`);
     // A 2 m pavement: side-on bikes within 0.95 m of the wall; 0.8 m: none.
     const narrow = retailFrontTris({ ...input, pavementM: 2 }, e, 0.3, 6.3, 0, 3.6).filter(t => t.p.every(p => -p[1] > 0.25 && p[2] < 1.2));
-    assert.ok(narrow.filter(t => t.hex === '#141414').length >= 2 * 48 && narrow.every(t => t.p.every(p => -p[1] <= 0.95)), `${cls}: side-on on a 2 m pavement`);
+    assert.ok(narrow.filter(t => t.hex === '#141414').length >= 2 * omafiets('#161616', 'shop').filter(t => t.hex === '#141414').length && narrow.every(t => t.p.every(p => -p[1] <= 0.95)), `${cls}: side-on on a 2 m pavement`);
     assert.equal(retailFrontTris({ ...input, pavementM: 0.8 }, e, 0.3, 6.3, 0, 3.6).filter(t => t.hex === '#141414' && t.p.every(p => -p[1] > 0.1)).length, 0);
     if (cls === 'rental') assert.ok(outside.some(t => t.hex === '#f2c21b'));
   }

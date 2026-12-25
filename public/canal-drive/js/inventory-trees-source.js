@@ -5,6 +5,7 @@ import {treeShaper,heightClassRange,measuredWidthRatio} from '../../../src/canal
 import {treeStyle,modelOf,modelMesh,modelScale,variantsOf} from '../../../src/canalRecall/trees/treeModels.ts';
 // Near, far and speck models blended by distance, and how far trees stand (trees/treeReach.ts).
 import {treeReachHere,reachScale,focalOf,STREET_FOCAL} from '../../../src/canalRecall/trees/treeReach.ts';
+import {trainedRows} from '../../../src/canalRecall/trees/trainedRows.ts';
 import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
@@ -32,6 +33,7 @@ import {loadSliceOn} from '../../../src/canalRecall/engine/loadSlice.ts';
 import {TREE_FADE_MS,treeFadeFlag,fadeClock,diffGroup,leavingArrays,patchTreeFadeMaterial,patchTreeBandMaterial,fadeGeometry,releaseFadeGeometry} from '../../../src/canalRecall/rendererShared/treeFade.ts';
 // Trees on the water in the data are dropped at tile load (trees/wetTrees.ts, lane point-frame-20261201); `?wetTrees=1` keeps them.
 import {WET_TREES_FILE,wetTreesKept,wetTreeIndex,dropWetTrees} from '../../../src/canalRecall/trees/wetTrees.ts';
+import {TILE_SETS,TileBundleReader} from '../../../src/canalRecall/tileBundles.ts';
 const {THREE} = window.CanalRecallThree;
 const MIN_ZOOM = 15.5;
 const BUDGET = 14;
@@ -183,7 +185,7 @@ export class InventoryTrees {
     const generation=++this.generation;
     this.clear();this.ready=false;this.index=null;this.onReady(false);
     if (!root.endsWith('/amsterdam')) return;
-    this.root=new URL(`${root}/municipal-trees/`,location.href);
+    this.root=new URL(`${root}/municipal-trees/`,location.href);this.bundles=new TileBundleReader(this.root,TILE_SETS.trees);
     try {
       const wet=wetTreesKept(location.search)?null:fetch(new URL(WET_TREES_FILE,this.root)).then(r=>r.ok?r.json():null).catch(()=>null);
       const response=await fetch(new URL('index.json',this.root));
@@ -312,13 +314,11 @@ export class InventoryTrees {
   async fetchTile(key) {
     const controller=new AbortController(),generation=this.generation;this.pending.set(key,controller);
     try {
-      const response=await fetch(new URL(this.meta.get(key).url,this.root),{signal:controller.signal});
-      if(!response.ok)throw Error('Missing municipal tree tile');
-      const bytes=new Uint8Array(await response.arrayBuffer());
-      const text=bytes[0]===0x1f&&bytes[1]===0x8b ? await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(bytes);
-      const data=JSON.parse(text);
+      const data=await this.bundles.tile(key); // shared with the tiles beside it, so it is not aborted with this one
+      if(controller.signal.aborted)return;
       if(data.version!==1||data.key!==key||!Array.isArray(data.trees))throw Error('Invalid municipal tree tile');
       data.trees=dropWetTrees(data.trees,this.wetTrees,key);
+      for(const [tree,yaw] of trainedRows(data.trees))(this.rows??=new WeakMap()).set(tree,yaw);
       // With cells on, every tile compiles in idle slices on arrival, from the air too: landing finds it compiled.
       if(!controller.signal.aborted&&generation===this.generation&&this.tilesOn)this.queueCellSource(data.trees,'tile',key);
       if(!controller.signal.aborted&&generation===this.generation&&this.cellsActive)this.tiles.set(key,data.trees);
@@ -342,16 +342,17 @@ export class InventoryTrees {
     const lobeColours=t?t.lobes.map(l=>new THREE.Color().set(treeCalmFlag()?calmFoliage(crownHex):crownHex).multiplyScalar([1,1.10,.86][l.tone])):null;
     return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null,model:t&&this.style?this.modelShape(tree,t,crownHex):null};
   }
-  // `?treeStyle`: the tree's authored model, its size (height inside the inventory class, the species' measured crown
-  // width) and its crown colour, or null for the old crown.
+  // `?treeStyle`: the tree's authored model, its size (the tree's own measured height and crown width,
+  // trees/treeSize.ts; without them a height inside the inventory class and the species' width) and its crown colour, or null for the old crown.
   modelShape(tree,t,crownHex) {
-    const species=normalizedTreeName(tree.species),kind=tree.source==='allotment-prior'?null:modelOf(species,t.archetype);if(!kind)return null;
+    const species=normalizedTreeName(tree.species),authored=tree.source==='allotment-prior',kind=modelOf(species,t.archetype);if(!kind)return null;
     let h=2166136261;for(const c of String(tree.id??`${tree.lng},${tree.lat}`))h=Math.imul(h^c.charCodeAt(0),16777619);
     h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;h>>>=0;
     const u=s=>((h>>>s)&255)/255,range=tree.height>0?heightClassRange(tree.heightClass):null;
-    const height=range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
-    const ratio=measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio);
-    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(.92+.16*u(8)),up,yaw:-u(16)*Math.PI*2,colour:freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23))};
+    const sized=tree.h>0,height=sized?tree.h:range?t.height+(u(0)-.5)*.6*(range[1]-range[0]):t.height*(.93+.14*u(0));
+    // A trained tree lies along its row; an allotment's own trees are wide for their height, as from the air.
+    const row=kind==='trained'?this.rows?.get(tree):undefined,ratio=authored?.8:kind==='trained'||kind==='palm'?null:tree.w>0?tree.w/height:measuredWidthRatio(species,t.archetype),[side,up]=modelScale(kind,height,ratio,sized&&tree.w>0);
+    return {kind:`${kind}-${h%variantsOf(kind)}`,side:side*(sized&&tree.w>0?1:.92+.16*u(8)),up,yaw:row??-u(16)*Math.PI*2,colour:freshGreen(new THREE.Color(crownHex)).multiplyScalar(.93+.16*u(23))};
   }
   rebuild() {
     // In cell mode the coalescer still carries setting / thin requests: their inputs are in buildKey, so syncCells resets.
@@ -710,7 +711,7 @@ export class InventoryTrees {
   groupDrawing(key,lod='far') {
     if(/^tree-/.test(key)){
       // One material a model: each knows between which distances it is drawn.
-      const leaves=this.style==='lush'&&(lod==='near'||lod==='far'),name=`tree-${lod}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
+      const leaves=this.style==='lush'&&lod!=='shadow',name=`tree-${lod}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
       if(!this.materials.has(name)){
         const mat=new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(leaves?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});
         barkColours(mat);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});

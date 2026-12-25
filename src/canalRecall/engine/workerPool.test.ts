@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { TOUCH_POOL_WORKERS, WorkerPool, existingWorkerPool, pagePoolSize, poolWorkerUrl, sharedWorkerPool, withWorkerFlags } from './workerPool.js';
+import { roomKitOn } from '../roomKit/roomKitOn.js';
 
 class Echo {
   onmessage: ((event: { data: unknown }) => void) | null = null;
@@ -49,6 +50,25 @@ test('pool: worker URL next to any bundle, with the building A/B flags', () => {
   assert.equal(withWorkerFlags('w.js', '?barberMirror=0'), 'w.js?barberMirror=0');
   // Lane facade-fits-20261212: the shop pilaster stop (shopVerticals.ts) and the shutters' door clearance (wallDressFit.ts).
   assert.equal(withWorkerFlags('w.js', '?world=live&shopPilaster=0&shutterDoorClear=0&pilasterRunEnds=0'), 'w.js?shopPilaster=0&shutterDoorClear=0&pilasterRunEnds=0');
+});
+
+test('a touch page tells its workers to keep the old shop interiors; a desktop page and the switch say what they mean', t => {
+  const g = globalThis as { matchMedia?: unknown; location?: unknown };
+  const was = { matchMedia: Object.getOwnPropertyDescriptor(g, 'matchMedia'), location: Object.getOwnPropertyDescriptor(g, 'location') };
+  t.after(() => { for (const k of ['matchMedia', 'location'] as const) { const d = was[k]; if (d) Object.defineProperty(g, k, d); else delete g[k]; } });
+  const page = (coarse: boolean, search: string) => {
+    Object.defineProperty(g, 'matchMedia', { configurable: true, value: () => ({ matches: coarse }) });
+    Object.defineProperty(g, 'location', { configurable: true, value: { search } });
+    return [roomKitOn(), withWorkerFlags('w.js', search)];
+  };
+  assert.deepEqual(page(false, ''), [true, 'w.js']);
+  assert.deepEqual(page(true, ''), [false, 'w.js?roomKit=0']);
+  assert.deepEqual(page(true, '?roomKit=1'), [true, 'w.js?roomKit=1']);
+  assert.deepEqual(page(false, '?roomKit=0'), [false, 'w.js?roomKit=0']);
+  // In a worker: no pointer to ask, so its own address decides, and without a word the rooms are on.
+  delete g.matchMedia;
+  Object.defineProperty(g, 'location', { configurable: true, value: { search: '?v=2&roomKit=0' } });
+  assert.equal(roomKitOn(), false);
 });
 
 test('pool: the page shares one; none without Worker', () => {

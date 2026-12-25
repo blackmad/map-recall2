@@ -1,0 +1,98 @@
+{
+ "schemaVersion": 1,
+ "id": "marnixstraat-1994-zuid",
+ "pand": "0363100012172798",
+ "brief": "scripts/landmarks/marnixstraat-1994-zuid-brief.md",
+ "signature": [
+  "tilted-roof",
+  "glass-porches",
+  "balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-112",
+   "bearing": 112,
+   "lengthM": 14.1,
+   "centre": [
+    4.8821515,
+    52.382698
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_04-36-25_02655",
+   "capturedAt": "2025-07-03",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w01-112",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      14.1,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00367",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w02-291",
+   "bearing": 291,
+   "lengthM": 14.1,
+   "centre": [
+    4.881995,
+    52.382735
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_10-57-50_00367",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "tilted-roof",
+     "kind": "other",
+     "where": "top flats under a wide tilted roof on the end block",
+     "approxSizeM": [
+      10.2,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00367",
+     "how": "extrude()"
+    },
+    {
+     "id": "glass-porches",
+     "kind": "other",
+     "where": "double-height glass porches with a white canopy",
+     "approxSizeM": [
+      5.4,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00367",
+     "how": "openings and strips"
+    },
+    {
+     "id": "balconies",
+     "kind": "other",
+     "where": "balconies on every floor of the orange garden side",
+     "approxSizeM": [
+      2.3,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_10-57-50_00367",
+     "how": "balcony()"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

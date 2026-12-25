@@ -3,14 +3,14 @@
  "face": "schuyt-18-34",
  "chunks": [
   {
-   "seq": 247,
+   "seq": 209,
    "entry": {
     "id": "chunk-face-schuyt-18-34",
     "category": "street-survey",
     "name": "face-schuyt-18-34",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.glb?asset=2a64e74115f8be9c",
-    "sha256": "2a64e74115f8be9cf600459009eed96e2c2648bda10f273b7c8ce950a977b95b",
-    "bytes": 373116,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.glb?asset=95c3c65cfddbb54f",
+    "sha256": "95c3c65cfddbb54f775aaaf2f872fe449d529a9685e015db97feabcc12c6b1e0",
+    "bytes": 373108,
     "triangles": 14976,
     "primitives": 38,
     "instance": {
@@ -867,17 +867,17 @@
      }
     ],
     "kitRetail": {
-     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.kr.glb?asset=2a64e74115f8be9c",
-     "sha256": "2a64e74115f8be9cf600459009eed96e2c2648bda10f273b7c8ce950a977b95b",
-     "bytes": 373116,
-     "triangles": 14976,
+     "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-schuyt-18-34.kr.glb?asset=47b0ad29694148de",
+     "sha256": "47b0ad29694148de99a7e9d1b2ad645e100b4c2ed66d5beaa952eccdea638a0a",
+     "bytes": 377316,
+     "triangles": 15118,
      "asOf": "2026-11-14"
     },
     "lod2": {
-     "sourceHash": "2a64e74115f8be9c",
+     "sourceHash": "95c3c65cfddbb54f",
      "buildVersion": 4,
-     "bytes": 44816,
-     "triangles": 1492
+     "bytes": 46604,
+     "triangles": 1486
     }
    }
   }

@@ -1,0 +1,33 @@
+{
+ "id": "nieuwendammerdijk-zuid",
+ "name": "Nieuwendammerdijk: plastered terrace at the water",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1955,
+ "surveyedSource": "BAG pand 0363100012154157 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012154157, 0363100012153207, 0363100012160505, 0363100012152822, 0363100012205080, 0363100012167353 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#5f4d45",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "green": "#2f3331",
+  "greyBrick": "#59626b",
+  "sandstone": "#c9c1ae",
+  "ochre": "#75675d"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: plastered terrace at the water",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Six BAG panden in three separate volumes: the terrace of four, the garage 205080 9 m west of it and the villa 167353 11 m further (footprints file; panoramas of 2019-12-12 and 2021-06-15)."
+}

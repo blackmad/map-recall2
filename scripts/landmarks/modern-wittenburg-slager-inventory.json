@@ -1,0 +1,125 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-wittenburg-slager",
+ "pand": "0363100012170324",
+ "brief": "scripts/landmarks/modern-wittenburg-slager-brief.md",
+ "signature": [
+  "balcony-bay",
+  "shop-awning",
+  "top-floor"
+ ],
+ "walls": [
+  {
+   "tag": "w01-211",
+   "bearing": 211,
+   "lengthM": 12,
+   "centre": [
+    4.919496,
+    52.36973
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-10-01_08-38-59_00111",
+   "capturedAt": "2025-10-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "balcony-bay",
+     "kind": "other",
+     "where": "balconies between the two brick fronts",
+     "approxSizeM": [
+      3.35,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00111",
+     "how": "slabs"
+    },
+    {
+     "id": "shop-awning",
+     "kind": "other",
+     "where": "dark awning over the butcher shop",
+     "approxSizeM": [
+      11.7,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00111",
+     "how": "extrude()"
+    },
+    {
+     "id": "top-floor",
+     "kind": "other",
+     "where": "grey top floor set back",
+     "approxSizeM": [
+      10,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00111",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-315",
+   "bearing": 315,
+   "lengthM": 7.9,
+   "centre": [
+    4.9195475,
+    52.3698365
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001195_pano_0001_000440",
+   "capturedAt": "2019-05-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-315",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      7.9,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00111",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-315",
+   "bearing": 315,
+   "lengthM": 5.5,
+   "centre": [
+    4.919448,
+    52.3697745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_07-14-50_01572",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-315",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      5.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-10-01_08-38-59_00111",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

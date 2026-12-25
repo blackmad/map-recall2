@@ -1,0 +1,33 @@
+{
+ "id": "zeeburgerdijk-1914-midden",
+ "name": "Zeeburgerdijk: row of 1914, middle part",
+ "heightMetres": 16.8,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 12
+ },
+ "bagYear": 1914,
+ "surveyedSource": "BAG pand 0363100012107958 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012107958, 0363100012153934, 0363100012128400, 0363100012125164 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#7d6152",
+  "stone": "#ddd8ca",
+  "bronze": "#2f2e2d",
+  "sandstone": "#8f9194",
+  "copper": "#64483d",
+  "frame": "#e6e2d8",
+  "slate": "#6d6b67",
+  "glass": "#647a84"
+ },
+ "attribution": {
+  "title": "Zeeburgerdijk: row of 1914, middle part",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "partyWallBearings": [
+  90,
+  270
+ ]
+}

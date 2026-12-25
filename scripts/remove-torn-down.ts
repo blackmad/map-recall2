@@ -17,7 +17,8 @@ import { fateOf, registerIdOf, type Fate, type Successor } from '../src/canalRec
 const ROOT = path.resolve(import.meta.dirname, '..'), EXTRACT = path.join(ROOT, 'public/data/extracts/amsterdam');
 const LIST = path.join(ROOT, 'scripts/data/torn-down.json'), DIRS = ['building-tiles', 'bag-tiles'] as const;
 const has = (k: string) => process.argv.includes(`--${k}`);
-interface Row { fate: Fate; m2: number; at: [number, number] }
+/** `seen`: the register still lists it, but the aerial photo shows bare land (greenhouses, mostly). */
+interface Row { fate: Fate; m2: number; at: [number, number]; seen?: string }
 interface List { asOf: string; source: string; buildings: Record<string, Row> }
 type Feature = { properties: { id?: unknown }; geometry: { type: string; coordinates: any } };
 const tileFiles = (dir: string) => (fs.readdirSync(path.join(EXTRACT, dir, '14'), { recursive: true }) as string[]).filter(f => f.endsWith('.geojson.gz')).map(f => path.join(EXTRACT, dir, '14', f)).sort();
@@ -78,7 +79,7 @@ async function fetchList(): Promise<void> {
   });
   // A rebuilt list keeps what an earlier one took out: those are no longer in the tiles to be found again.
   const old = fs.existsSync(LIST) ? (JSON.parse(fs.readFileSync(LIST, 'utf8')) as List).buildings : {};
-  for (const [id, row] of Object.entries(old)) if (!buildings[id] && row.fate !== 'held' && !known.has(id)) buildings[id] = row;
+  for (const [id, row] of Object.entries(old)) if (!buildings[id] && row.fate !== 'held' && (row.seen || !known.has(id))) buildings[id] = row;
   const rows = Object.entries(buildings).sort(([a], [b]) => a.localeCompare(b));
   fs.writeFileSync(LIST, `{"asOf":"${new Date().toISOString().slice(0, 10)}","source":"BAG, ${WFS} (public domain)","buildings":{\n${rows.map(([id, r]) => `${JSON.stringify(id)}:${JSON.stringify(r)}`).join(',\n')}\n}}\n`);
   const count = (f: Fate) => rows.filter(([, r]) => r.fate === f).length;

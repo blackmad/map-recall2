@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
-import { emptyMesh, vertex, type MeshArrays } from './drape.js';
+import { emptyMesh, offHeap, onHeap, vertex, type MeshArrays } from './drape.js';
 import { BED_UNDER_M, raiseGreenBeds } from './greenBeds.js';
 import { buildCell } from './groundCell.js';
 import { GroundStore, toLocal } from './groundStore.js';
@@ -134,4 +134,16 @@ test('Haarlemmer Houttuinen and narrow-strip beds: no enclosed bed lies more tha
   const s2On = bedsOn.find(b => Math.hypot(b.x - s2[0], b.y - s2[1]) < 1.5);
   assert.ok(s2Off && s2Off.drop > 0.1, `expected pit before at 4.889526,52.380163: ${s2Off?.drop}`);
   assert.ok(s2On && s2On.drop <= 0.05, `expected lifted bed at 4.889526,52.380163: ${s2On?.drop}`);
+});
+
+test('a bed handed over in typed buffers comes up the same, to the bit', () => {
+  const bed = emptyMesh();
+  for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) quad(bed, 8 + i * 0.4, 8 + j * 0.4, 8.4 + i * 0.4, 8.4 + j * 0.4, x => 0.02 + x / 30);
+  const typed = offHeap(bed);
+  assert.ok((typed.positions as unknown) instanceof Float64Array && (typed.indices as unknown) instanceof Uint32Array);
+  assert.deepEqual(onHeap(typed), { ...bed });
+  const paving = round(x => 0.14 + x / 30), lists = { paving, park: onHeap(typed) }, buffers = { paving, park: typed };
+  assert.equal(raiseGreenBeds(lists, rect).beds, 1);
+  assert.equal(raiseGreenBeds(buffers, rect).beds, 1);
+  assert.deepEqual(buffers.park, lists.park);
 });

@@ -27,15 +27,25 @@
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
   "materialOverrides": {
-    "brick": "#6f4437",
-    "greyBrick": "#5f392f",
-    "stone": "#d3c8ae",
-    "slate": "#4b5159",
+    "brick": "#7a5344",
+    "greyBrick": "#574239",
+    "stone": "#d9d2c0",
+    "slate": "#555c64",
     "glass": "#566672",
-    "frame": "#d9d3c2",
+    "frame": "#e4dfd2",
     "dark": "#22262a",
     "white": "#e8e2d2",
-    "concrete": "#8e8f8c"
+    "concrete": "#6d7376",
+    "bronze": "#3a3532",
+    "ochre": "#a06a35",
+    "red": "#a8322c",
+    "pink": "#e6dcc8",
+    "blue": "#2446a8",
+    "gold": "#e8b53a",
+    "paintBlack": "#1f2022",
+    "copper": "#4c5f55",
+    "green": "#4d6b45",
+    "voidLining": "#17191a"
   },
   "attribution": {
     "title": "Fatih Mosque",
@@ -43,7 +53,7 @@
     "sourceUrl": "https://nl.wikipedia.org/wiki/Fatih-moskee_(Amsterdam)",
     "licence": "CC BY 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the twin-tower front, pointed door arches, blind arcade, rose window, tower window pairs, belfries and caps measured by eye from the 2024-2025 municipal panoramas, no pixels or meshes imported."
+    "modifications": "Original texture-free geometry on the BAG footprint and 3DBAG LoD2.2 massing; the Rozengracht, Bloemstraat and Akoleienstraat walls measured on straightened 2018-2025 municipal panoramas, no pixels or meshes imported."
   },
   "buildingFootprint": {
     "type": "Polygon",

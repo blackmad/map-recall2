@@ -1,0 +1,33 @@
+{
+ "id": "nieuwendammerdijk-begin-zuid-3",
+ "name": "Nieuwendammerdijk: brick houses of 1922 to 1957",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1935,
+ "surveyedSource": "BAG pand 0363100012073183 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 5 panden",
+ "identity": {
+  "addresses": "panden 0363100012073183, 0363100012067181, 0363100012147710, 0363100012124927, 0363100012072800 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75604f",
+  "stone": "#e9e5da",
+  "bronze": "#2b2d31",
+  "slate": "#4f4f50",
+  "glass": "#647a84",
+  "copper": "#9a5640",
+  "greyBrick": "#76685b",
+  "sandstone": "#8b7a66",
+  "red": "#a53137",
+  "ochre": "#8a5632"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk: brick houses of 1922 to 1957",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "Five BAG panden in three separate volumes, 0.5 to 1 m apart (footprints file; panoramas of 2025-09-24)."
+}

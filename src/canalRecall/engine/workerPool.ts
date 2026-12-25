@@ -11,6 +11,7 @@
  */
 import { poolSize } from './worldStreamer.js';
 import { markLoadStep } from '../loadSteps';
+import { roomKitOn } from '../roomKit/roomKitOn';
 
 export type PoolMessage = (data: unknown, worker: number) => boolean;
 export type PoolFailure = (worker: number, error: unknown) => void;
@@ -75,7 +76,7 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   let flags: string[] = [];
   try {
     const q = new URLSearchParams(search);
-    flags = ['roofParts', 'eraWindows', 'cutTrim', 'wallFit', 'buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'houthavensCommercial', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'retailIndie3', 'retailFsq', 'shopSpan', 'shopFill', 'spanDoors', 'spanEven', 'salon3', 'shopBoard', 'tplBlade', 'hbMark', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun', 'shopCornice', 'barberMirror', 'farFronts', 'shopStale', 'shedEaves', 'utilityKiosk', 'shopKiosk', 'extrasGrid', 'signFlush', 'noEmptyBoard', 'propGround', 'shopGroundWall', 'shopHost', 'hostPui', 'shopRooms2', 'shop3dInteriors', 'shopKinds2', 'queerFlags', 'nearRooms', 'wallRuns', 'c19Windows', 'brickTone', 'modernWindows', 'flowerFit', 'doorHeadFit', 'cornerFit', 'streetAnnex', 'shopCornerWrap', 'shopCellRooms', 'cellCutPanes', 'bladeClear', 'shopTrades', 'garageFit', 'frontGround', 'oneRoom', 'roomCoplanar', 'flagCloth', 'houseFlagDice', 'frontCoplanar', 'shopGapSure', 'modelFronts', 'contactShade', 'contactShadeK', 'contactShadeUnder', 'wallOpenings', 'wallSurface', 'runBuff', 'runDesign', 'chunkReturns', 'curvedFronts', 'flatRoofs', 'annexes', 'narrowFacetWindows', 'paintedFronts', 'cellRoomCells', 'cellPaneGoods', 'roomGlass', 'roomClip', 'paneFill', 'chainFrontOnce', 'specFit', 'chainUnits', 'hotelPlain', 'cornerMeet', 'shopPilaster', 'shutterDoorClear', 'pilasterRunEnds', 'stoneAccents', 'stoops', 'shopUpgrades', 'windowRecess', 'sliverSeams', 'frontFit', 'paneGlass', 'doorRecess', 'roofDepth', 'retailBays', 'oneShop', 'tradeSchemes', 'paintedShops', 'specRooms', 'bespokeRooms', 'glassName', 'cutColumns', 'businessRooms', 'storefrontPlanters', 'brandRooms', 'homeDoors', 'roomKit', 'namelessFronts'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
+    flags = ['roofParts', 'eraWindows', 'cutTrim', 'wallFit', 'buurtProfiles', 'flatRoofTone', 'flatRoofSurface', 'newbuildFamily', 'paletteLevel', 'industrialKit', 'houthavensCommercial', 'look', 'roofFamily', 'treeCalm', 'brickLift', 'specWalls', 'wallPool', 'wallVariety', 'structurePrior', 'storeyGuard', 'specFields', 'specTemplateFill', 'wallExposure', 'wallFinish', 'modelWallFloor', 'pilasterTone', 'realLook', 'retailGround', 'retailReal', 'retailIndie', 'retailIndie2', 'retailIndie3', 'retailFsq', 'shopSpan', 'shopFill', 'spanDoors', 'spanEven', 'salon3', 'shopBoard', 'tplBlade', 'hbMark', 'signBlade', 'chainBoard', 'retailNotes', 'retailBrand', 'groundFloor', 'shopPass', 'shopInteriors', 'shopVariety', 'postwarKit', 'retailFit', 'shopRun', 'shopCornice', 'barberMirror', 'farFronts', 'shopStale', 'shedEaves', 'utilityKiosk', 'shopKiosk', 'extrasGrid', 'signFlush', 'noEmptyBoard', 'propGround', 'shopGroundWall', 'shopHost', 'hostPui', 'shopRooms2', 'shop3dInteriors', 'shopKinds2', 'queerFlags', 'nearRooms', 'wallRuns', 'c19Windows', 'brickTone', 'modernWindows', 'flowerFit', 'doorHeadFit', 'cornerFit', 'streetAnnex', 'shopCornerWrap', 'shopCellRooms', 'cellCutPanes', 'bladeClear', 'shopTrades', 'garageFit', 'frontGround', 'oneRoom', 'roomCoplanar', 'flagCloth', 'houseFlagDice', 'frontCoplanar', 'shopGapSure', 'modelFronts', 'contactShade', 'contactShadeK', 'contactShadeUnder', 'wallOpenings', 'wallSurface', 'runBuff', 'runDesign', 'chunkReturns', 'curvedFronts', 'flatRoofs', 'annexes', 'narrowFacetWindows', 'paintedFronts', 'cellRoomCells', 'cellPaneGoods', 'roomGlass', 'roomClip', 'paneFill', 'chainFrontOnce', 'specFit', 'chainUnits', 'hotelPlain', 'cornerMeet', 'shopPilaster', 'shutterDoorClear', 'pilasterRunEnds', 'stoneAccents', 'stoops', 'shopUpgrades', 'windowRecess', 'sliverSeams', 'frontFit', 'paneGlass', 'doorRecess', 'roofDepth', 'retailBays', 'oneShop', 'tradeSchemes', 'paintedShops', 'specRooms', 'bespokeRooms', 'glassName', 'cutColumns', 'businessRooms', 'storefrontPlanters', 'brandRooms', 'homeDoors', 'roomKit', 'namelessFronts', 'postwarWindows', 'postwarFronts', 'housingBlocks', 'clearWindows', 'wholeWindows'].flatMap(name => { const v = q.get(name); return v ? [`${name}=${encodeURIComponent(v)}`] : []; });
   } catch { /* no location */ }
   // Runs are on by default (look/wallFamilies.ts): a page that turns them off with the global tells its workers too.
   const runs = (globalThis as { __canalRecallWallRuns?: unknown }).__canalRecallWallRuns;
@@ -88,6 +89,10 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   if (typeof g.__canalRecallModernWindows === 'boolean') fwd('modernWindows', g.__canalRecallModernWindows);
   const ew = (globalThis as { __canalRecallEraWindows?: unknown }).__canalRecallEraWindows;
   if (typeof ew === 'boolean') fwd('eraWindows', ew);
+  const pw = (globalThis as { __canalRecallPostwarWindows?: unknown }).__canalRecallPostwarWindows;
+  if (typeof pw === 'boolean') fwd('postwarWindows', pw);
+  const pf = (globalThis as { __canalRecallPostwarFronts?: unknown }).__canalRecallPostwarFronts;
+  if (typeof pf === 'boolean') fwd('postwarFronts', pf);
   const wf = (globalThis as { __canalRecallWallFit?: unknown }).__canalRecallWallFit;
   if (typeof wf === 'boolean') fwd('wallFit', wf);
   // Lane E (`?wallSurface`, look/wallSurface.ts): the page global reaches the workers too.
@@ -105,6 +110,8 @@ export function withWorkerFlags(url: string, search: string = typeof location !=
   // Lane canal-stoops (`?stoops=1`, canalStoops.ts): the hardstone is drawn in the worker; the page global reaches it too.
   const st = (globalThis as { __canalRecallStoops?: unknown }).__canalRecallStoops;
   if (typeof st === 'boolean') fwd('stoops', st);
+  // The shop interiors differ between touch and desktop (roomKit/roomKitOn.ts), and a worker can't see the pointer.
+  if (!roomKitOn() || typeof (globalThis as { __canalRecallRoomKit?: unknown }).__canalRecallRoomKit === 'boolean') fwd('roomKit', roomKitOn());
   return flags.length ? `${url}${url.includes('?') ? '&' : '?'}${flags.join('&')}` : url;
 }
 

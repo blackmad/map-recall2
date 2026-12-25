@@ -3,14 +3,14 @@
  "face": "overtoom-93-101",
  "chunks": [
   {
-   "seq": 227,
+   "seq": 240,
    "entry": {
     "id": "chunk-face-overtoom-93-101",
     "category": "street-survey",
     "name": "face-overtoom-93-101",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-overtoom-93-101.glb?asset=96804620fc5ac3b4",
-    "sha256": "96804620fc5ac3b470af20c1b0fa11f4d532410692eb48f8c49bacba6015357d",
-    "bytes": 211180,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-overtoom-93-101.glb?asset=64d2c29658bddd59",
+    "sha256": "64d2c29658bddd592f26f9ab85437643348a08276abf9a60a94e352f581e7d26",
+    "bytes": 211176,
     "triangles": 7686,
     "primitives": 27,
     "instance": {
@@ -540,10 +540,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "96804620fc5ac3b4",
+     "sourceHash": "64d2c29658bddd59",
      "buildVersion": 4,
-     "bytes": 36664,
-     "triangles": 1105
+     "bytes": 37368,
+     "triangles": 1133
     }
    }
   }

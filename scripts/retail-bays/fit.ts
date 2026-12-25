@@ -46,7 +46,7 @@ for (const [id, list] of [...byModel].sort()) {
         const q = [0, 1, 2].map(k => { const i = g.indices[t * 3 + k], x = at[i][0] - ax, y = at[i][1] - ay; return [x * ux + y * uy, y * ux - x * uy, g.positions[i * 3 + 1]]; });
         if (q.some(v => Math.abs(v[1]) > planeM)) continue;
         const xs = q.flatMap((p, k) => { const r = q[(k + 1) % 3]; return (p[2] - h) * (r[2] - h) < 0 ? [p[0] + (r[0] - p[0]) * (h - p[2]) / (r[2] - p[2])] : []; });
-        if (xs.length === 2 && Math.abs(xs[0] - xs[1]) > 0.03 && Math.max(...xs) > -3 && Math.min(...xs) < len + 3) spans.push([Math.min(...xs), Math.max(...xs)]);
+        if (xs.length === 2 && Math.abs(xs[0] - xs[1]) > 0.002 && Math.max(...xs) > -3 && Math.min(...xs) < len + 3) spans.push([Math.min(...xs), Math.max(...xs)]);
       }
       return spans;
     };

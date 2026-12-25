@@ -3,14 +3,14 @@
  "face": "kate-8-16",
  "chunks": [
   {
-   "seq": 214,
+   "seq": 232,
    "entry": {
     "id": "chunk-face-kate-8-16",
     "category": "street-survey",
     "name": "face-kate-8-16",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kate-8-16.glb?asset=871ac46d5102adbb",
-    "sha256": "871ac46d5102adbba575d92d7139fa24b882f9fb804e111eb129da7762a2a4b4",
-    "bytes": 222668,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-kate-8-16.glb?asset=bb8d72de36002541",
+    "sha256": "bb8d72de36002541245280e03cd983c57ec4320c679663d428be872f832cbd1c",
+    "bytes": 222664,
     "triangles": 8343,
     "primitives": 28,
     "instance": {
@@ -527,10 +527,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "871ac46d5102adbb",
+     "sourceHash": "bb8d72de36002541",
      "buildVersion": 4,
-     "bytes": 41036,
-     "triangles": 1386
+     "bytes": 39100,
+     "triangles": 1218
     }
    }
   }

@@ -153,6 +153,12 @@ test('f0863d66 (Lunchroom Wilhelmina), 5e3c2e7f (Checkpoint Charlie), 251aa6a2 (
   // Miuz (251aa6a2): fullSignWord keeps MIUZ and boardWord letters it over GELATO when ownWord is set.
   assert.equal(fullSignWord('Miuz Gelato Artigianale'), 'MIUZ');
   assert.equal(boardWord(TEMPLATE_LOOKS.gelato, 'MIUZ', true), 'MIUZ');
+  // Souvenir fronts (lane souvenir-fronts 2026-12-22): a named one letters its own name, a nameless one SOUVENIRS;
+  // GELATO, a plain fixed-word look, still ignores the row's word without ownWord.
+  assert.equal(boardWord(TEMPLATE_LOOKS.souvenir, 'STAR SOUVENIRS'), 'STAR SOUVENIRS');
+  assert.equal(boardWord(TEMPLATE_LOOKS.souvenir, ''), 'SOUVENIRS');
+  assert.equal(boardWord(TEMPLATE_LOOKS.souvenir, undefined), 'SOUVENIRS');
+  assert.equal(boardWord(TEMPLATE_LOOKS.gelato, 'MIUZ'), 'GELATO');
 });
 
 // ---------------------------------------------------------------------------

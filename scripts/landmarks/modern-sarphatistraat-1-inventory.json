@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "modern-sarphatistraat-1",
+ "pand": "0363100012165431",
+ "brief": "scripts/landmarks/modern-sarphatistraat-1-brief.md",
+ "signature": [
+  "bronze-grid",
+  "ochre-bands",
+  "back-steps"
+ ],
+ "walls": [
+  {
+   "tag": "w01-343",
+   "bearing": 343,
+   "lengthM": 31.7,
+   "centre": [
+    4.901738,
+    52.360442
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_07-34-51_00128",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "bronze-grid",
+     "kind": "other",
+     "where": "bronze grid hung before the glass",
+     "approxSizeM": [
+      24,
+      10.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00128",
+     "how": "slabs"
+    },
+    {
+     "id": "ochre-bands",
+     "kind": "other",
+     "where": "ochre bands over the ground floors",
+     "approxSizeM": [
+      24,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00128",
+     "how": "slabs"
+    },
+    {
+     "id": "back-steps",
+     "kind": "other",
+     "where": "back that steps down in terraces",
+     "approxSizeM": [
+      31,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00128",
+     "how": "closed bodies"
+    }
+   ]
+  },
+  {
+   "tag": "w02-165",
+   "bearing": 165,
+   "lengthM": 24.2,
+   "centre": [
+    4.9014525,
+    52.360147
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02922",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w02-165",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      24.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00128",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w03-166",
+   "bearing": 166,
+   "lengthM": 24.2,
+   "centre": [
+    4.9018875,
+    52.3602175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02916",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w03-166",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      24.2,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00128",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w04-256",
+   "bearing": 256,
+   "lengthM": 15.6,
+   "centre": [
+    4.9012535,
+    52.360187
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_06-43-08_01088",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w04-256",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      15.6,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00128",
+     "how": "part of the model"
+    }
+   ]
+  },
+  {
+   "tag": "w05-165",
+   "bearing": 165,
+   "lengthM": 6.5,
+   "centre": [
+    4.901674,
+    52.3601745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_02919",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "front-w05-165",
+     "kind": "other",
+     "where": "piece of the same building seen from the street",
+     "approxSizeM": [
+      6.5,
+      6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_07-34-51_00128",
+     "how": "part of the model"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
