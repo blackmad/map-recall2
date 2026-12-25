@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Seven buildings with a bare wall on a street
+
+- **Why:** `check:blank-walls` was the last check red on main: rows built while the check was being written landed after it, without entries.
+- **Cause of the largest:** the builders of the canal rows drew the canal front and the side in the alley, not a house's second front. Singel 397
+  runs through to the Spui (Cafe Luxembourg), and its whole front there was plain brick. The other ends of these rows stand against a neighbour.
+- **Built from photos:** Singel 397's Spui front (`singel-387-401-builder.ts`: two storeys of cross windows, the crowstep gable beside a white
+  lijst, the terrace under its awning); the second pair of windows and the pointed gable of Singel 385 in the Wijde Heisteeg; Spiegelgracht 6
+  on its corner, taken over from PR 681 with its kit helpers.
+- **Recorded as bare, with the photo:** seven walls on five models. Two of them (Prinsengracht 499 and 549) are hidden by the house next door.
+- **Still a debt:** the north-west wall of Nieuwe Achtergracht 129 (116 m2) has no street photo.
+
 ## 2026-12-25: Three faults the landing group's gate found in the random rides
 
 - Eleven mapped columns under a canopy stood as high as the building beside them (28 m through a deck at 4 m). A column

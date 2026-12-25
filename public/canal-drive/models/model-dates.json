@@ -6407,13 +6407,13 @@
       "dateSource": "asset-update"
     },
     "hotel-v-frederiksplein.lod1": {
-      "updatedAt": "2026-12-25T02:53:37.300Z",
-      "version": "22567d0ff617cc54",
+      "updatedAt": "2026-12-25T08:26:52.260Z",
+      "version": "bb8a47b17405d598",
       "dateSource": "asset-update"
     },
     "hotel-v-frederiksplein.lod2": {
-      "updatedAt": "2026-12-25T02:53:37.300Z",
-      "version": "b74ea3b7473e4763",
+      "updatedAt": "2026-12-25T08:26:52.260Z",
+      "version": "901b0aa8f89b48e4",
       "dateSource": "asset-update"
     },
     "houseboat-angeline": {
@@ -13242,33 +13242,33 @@
       "dateSource": "asset-update"
     },
     "singel-381-385": {
-      "updatedAt": "2026-12-22T18:04:02.051Z",
-      "version": "1b6066c7fea32a28",
+      "updatedAt": "2026-12-25T08:30:44.388Z",
+      "version": "7161893b8c1dbb57",
       "dateSource": "asset-update"
     },
     "singel-381-385.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.247Z",
-      "version": "149a7d1923107da9",
+      "updatedAt": "2026-12-25T08:32:19.224Z",
+      "version": "4f08797a5bbfec6a",
       "dateSource": "asset-update"
     },
     "singel-381-385.lod2": {
-      "updatedAt": "2026-12-22T19:26:49.479Z",
-      "version": "d11c70cb22f26217",
+      "updatedAt": "2026-12-25T08:32:21.860Z",
+      "version": "2322d3a6c308d677",
       "dateSource": "asset-update"
     },
     "singel-387-401": {
-      "updatedAt": "2026-12-22T18:04:41.807Z",
-      "version": "e40647dd5d9cd0c6",
+      "updatedAt": "2026-12-25T08:35:25.256Z",
+      "version": "0d199e0c642ac914",
       "dateSource": "asset-update"
     },
     "singel-387-401.lod1": {
-      "updatedAt": "2026-12-22T19:26:16.079Z",
-      "version": "8ea0d513eb8fb626",
+      "updatedAt": "2026-12-25T08:34:36.720Z",
+      "version": "5daaf7e21ac46e4f",
       "dateSource": "asset-update"
     },
     "singel-387-401.lod2": {
-      "updatedAt": "2026-12-23T02:10:35.635Z",
-      "version": "ab137dcbb0075c00",
+      "updatedAt": "2026-12-25T08:34:38.268Z",
+      "version": "c15d4809866fd268",
       "dateSource": "asset-update"
     },
     "singel-480-500": {
@@ -13592,18 +13592,18 @@
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20": {
-      "updatedAt": "2026-12-22T16:43:13.783Z",
-      "version": "22854906e9ee5fb4",
+      "updatedAt": "2026-12-25T08:30:55.724Z",
+      "version": "7337a1db6a552bbf",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod1": {
-      "updatedAt": "2026-12-22T19:26:12.011Z",
-      "version": "268c6c05a3009668",
+      "updatedAt": "2026-12-25T08:32:19.012Z",
+      "version": "7cd6b19027019dc3",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod2": {
-      "updatedAt": "2026-12-22T19:26:25.907Z",
-      "version": "e094a93403434f7d",
+      "updatedAt": "2026-12-25T08:32:19.736Z",
+      "version": "00702740aebbd6fa",
       "dateSource": "asset-update"
     },
     "spiegelhof": {
