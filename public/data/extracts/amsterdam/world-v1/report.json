@@ -329,8 +329,8 @@
   "noCell": 0,
   "geometryChangedByDecorator": 0,
   "styledChanged": 350796,
-  "pipelineMs": 16462,
-  "roofMs": 36,
+  "pipelineMs": 34575,
+  "roofMs": 40,
   "hiddenIds": 8753,
   "hiddenPlaced": 8525,
   "against": {
@@ -369,24 +369,24 @@
     "sha256": "f3fcb68126b7a0803cae9293c27e23d8ddcefaf5757e3167c85da5ebde50b821"
   },
   "bytes": {
-    "writtenRaw": 26652238,
-    "writtenGz": 12399651,
+    "writtenRaw": 26652600,
+    "writtenGz": 12399786,
     "maxCellGz": 244310,
-    "allCellsGz": 12399651,
+    "allCellsGz": 12399786,
     "stringsGz": 25090,
-    "cityTotalGz": 12424741,
+    "cityTotalGz": 12424876,
     "perStream": {
       "STRS": {
-        "raw": 1400085,
-        "gz": 636904
+        "raw": 1400118,
+        "gz": 636899
       },
       "FOOT": {
         "raw": 10922047,
         "gz": 5695758
       },
       "STYL": {
-        "raw": 12679051,
-        "gz": 5293021
+        "raw": 12679380,
+        "gz": 5293157
       },
       "ROOF": {
         "raw": 603,
@@ -394,15 +394,15 @@
       },
       "GRP": {
         "raw": 1569172,
-        "gz": 615623
+        "gz": 615627
       },
       "HIDE": {
         "raw": 51822,
         "gz": 33978
       },
       "SHEL": {
-        "raw": 339847855,
-        "gz": 107676922
+        "raw": 339852706,
+        "gz": 107679091
       },
       "SHL1": {
         "raw": 6865691,
@@ -413,22 +413,22 @@
   "shells": {
     "look": "photo",
     "cells": 603,
-    "kept": 0,
-    "baked": 603,
-    "groupsBaked": 295,
-    "jobs": 4,
+    "kept": 593,
+    "baked": 10,
+    "groupsBaked": 14,
+    "jobs": 1,
     "bakeCode": "dcee4303a85536656f825868a5486abb",
     "beyondReach": 40,
     "reachKm": 5,
-    "coarseTriangles": 14176893,
+    "coarseTriangles": 14177034,
     "farPrisms": 280302,
-    "wallMs": 281427,
+    "wallMs": 306915,
     "shelGzMedian": 54908,
     "shelGzMax": 3003059,
-    "shelGzTotal": 107686445,
+    "shelGzTotal": 107688608,
     "farGzMedian": 2334,
     "farGzMax": 71036,
     "farGzTotal": 4815176
   },
-  "ms": 325463
+  "ms": 372666
 }

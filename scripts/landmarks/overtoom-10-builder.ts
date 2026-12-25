@@ -13,6 +13,7 @@ import {awnings, bay, cornerBody, doorArch} from './amsterdam-1930-row';
 import {flatDormer} from './clercq-even-builder';
 import {fan, hoist, roundHoist, stoop} from './overtoom-200-builder';
 import {slats} from './overtoom-builder';
+import {founded} from './plain-front-kit';
 
 const STREET = 'Overtoom', BROWN: Look = {...BRICK, arch: 'brick'}, RED: Look = {...BRICK, wall: 'greyBrick', arch: 'greyBrick'}, DARK: Look = {...BRICK, wall: 'sandstone', arch: 'sandstone'}, WHITE: Look = {...BRICK, wall: TRIM, arch: TRIM, trim: TRIM, sill: TRIM}, BLACK: Look = {...BRICK, wall: 'blue', arch: 'blue'};
 const FLAT: Head[] = ['flat', 'flat', 'flat', 'flat'], ARCH: Head[] = ['arch', 'arch', 'arch', 'arch'], BLOCKS: Head[] = ['blocks', 'blocks', 'blocks', 'blocks'], LINTEL: Head[] = ['lintel', 'lintel', 'lintel', 'lintel'];
@@ -139,15 +140,16 @@ function trimmed(W: number, left: boolean): Line {
 function five(W: number, store: boolean): Line {
   const m = W / 2, e = 17.4, T = [m - 1.72, m, m + 1.72];
   return {k: DARK, S: storeys([4.7, 7.8, 11.0, 14.3], [6.7, 9.9, 13.2, 15.8]), e, slope: roof(e, 0.4, 0.6), foot: 4.1, heads: ['flat', 'flat', 'flat', 'round'], gutter: 'coping', bays: [...on([0, 1, 2], at([T[0], T[2]], 1.15)), ...on([3], at([T[0], T[2]], 0.85)), {t: m, w: 1.15}],
-    more: all(p => { for (const [y0, y1] of [[4.5, 7.15], [7.43, 13.9]]) for (const s of [-1, 1]) p.box(m + s * 0.85 - 0.16, m + s * 0.85 + 0.16, y0, y1, 0, y0 < 5 ? 0.3 : 0.18, 'sandstone'); for (const y of [7.15, 13.9]) p.box(m - 1.05, m + 1.05, y, y + 0.28, 0, 0.42, STONE); p.box(m - 1.05, m + 1.05, 16.9, 17.8, -0.3, 0.16, 'sandstone'); p.box(m - 1.1, m + 1.1, 17.75, 17.9, -0.35, 0.22, STONE); }, ...(store ? [awnings([2.35], 4.5, 2.9, TRIM, 0.5)] : [fan(m, 2.9, 2.7, 2.75, 3.85), p => { for (const t of [T[0] - 0.4, T[2] + 0.4]) p.face(rect(t - 0.2, t + 0.2, 2.7, 3.7), [], 0.015, 'green'); }])),
+    more: all(p => { for (const [y0, y1] of [[4.5, 7.15], [7.43, 13.9]]) for (const s of [-1, 1]) p.box(m + s * 0.85 - 0.16, m + s * 0.85 + 0.16, y0, y1, 0, y0 < 5 ? 0.3 : 0.18, 'sandstone'); for (const y of [7.15, 13.9]) p.box(m - 1.05, m + 1.05, y, y + 0.28, 0, 0.42, STONE); p.box(m - 1.05, m + 1.05, 16.9, 17.8, -0.3, 0.16, 'sandstone'); p.box(m - 1.1, m + 1.1, 17.75, 17.9, -0.35, 0.22, STONE); }, ...(store ? [awnings([2.35], 4.5, 3.75, TRIM, 0.45)] : [fan(m, 2.9, 2.7, 2.75, 3.85), p => { for (const t of [T[0] - 0.4, T[2] + 0.4]) p.face(rect(t - 0.2, t + 0.2, 2.7, 3.7), [], 0.015, 'green'); }])),
     g: store ? {shops: [shop(0.4, 4.4, STONE, 0.4, 2.7, 0.4)], doors: dk(4.75, 1, 0.75)} : {shops: [shop(m - 1.35, m + 1.35, 'dark', 0.5, 2.5, 0.1)], piers: true, doors: [...dk(0.3, 1, 0.75), ...dk(W - 1.05, 1, 0.75)]}};
 }
-export function buildOve148Row(_w: number, _d: number, b: BuildingTools) {
+export function buildOve148Row(_w: number, _d: number, tools: BuildingTools) {
+  const b = founded(tools, 1.2); // the yards lie 1 m under the street
   const cafe = (left: boolean): Line['g'] => ({paint: [[0, 5.9]], col: WOOD, shops: [left ? shop(1.6, 5.4, WOOD, 0.7, 2.6, 0.6) : shop(0.5, 4.3, WOOD, 0.7, 2.6, 0.6)], doors: doors(left ? 0.5 : 4.6, 1, WOOD, 0.85)});
   loose(b, STREET, [[[-58.05, 34.14], [-52.90, 31.90]], [[-52.90, 31.90], [-47.75, 29.66]], [[-47.75, 29.66], [-42.60, 27.41]], [[-42.60, 27.41], [-37.45, 25.19]], [[-37.45, 25.19], [-32.44, 23.02]], [[-32.44, 23.02], [-27.24, 20.77]], [[-27.24, 20.77], [-21.98, 18.51]], [[-21.98, 18.51], [-16.56, 16.17]], [[-16.56, 16.17], [-11.14, 13.82]], [[-11.14, 13.82], [-5.18, 11.27]], [[-5.18, 11.27], [0.50, 8.83]], [[0.50, 8.83], [5.78, 6.56]]], [
     five(5.62, true), five(5.62, false), five(5.62, false), trimmed(5.59, false), trimmed(5.46, true), trimmed(5.67, false), trimmed(5.72, true),
-    plain(5.9, cafe(true), awnings([2.95], 5.4, 3.0, 'green', 0.6)), plain(5.91, cafe(false), awnings([2.95], 5.4, 3.0, 'green', 0.6)),
-    plain(6.48, {paint: [[0, 6.48]], col: STONE, windows: [win(1.4, 1.25, 0.9, 2.7), win(3.25, 1.25, 0.9, 2.7)], doors: dk(4.4, 2, 0.75)}), plain(6.18, {shops: [shop(0.5, 4.7, 'dark', 0.4, 3.0, 0.2)], doors: dk(5.1, 1, 0.8)}),
+    plain(5.9, cafe(true), awnings([2.95], 5.4, 3.3, 'green', 0.5)), plain(5.91, cafe(false), awnings([2.95], 5.4, 3.3, 'green', 0.5)),
+    plain(6.48, {paint: [[0, 6.48]], col: 'dark', shops: [shop(0.4, 4.1, 'dark', 0.6, 2.8, 0.6)], doors: dk(4.5, 2, 0.75)}), plain(6.18, {shops: [shop(0.5, 4.7, 'dark', 0.4, 3.0, 0.2)], doors: dk(5.1, 1, 0.8)}),
     plain(5.75, {windows: [win(2.9, 1.25, 1.2, 3.1), win(4.7, 1.25, 1.2, 3.1)], doors: dk(0.4, 2, 0.75)}, course([3.65], STONE, 0.2, 0.1)),
   ]);
 }
