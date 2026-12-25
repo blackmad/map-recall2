@@ -12,8 +12,9 @@ import { freePlantsOn, KEEP_NORMAL, loadPack, packTexture, type PlantPack } from
 
 /** What a chunk draws: a box is eight triangles in a row, a bush eighteen; three corners each. */
 const BOX_CORNERS = 3 * (4 + BLOSSOMS), BUSH_CORNERS = 3 * 18;
+export type PlantModel = 'window-box/near' | 'plant-flower/near' | 'plant-mound/near';
 export interface HousePlant {
-  /** Its shape in the pack. */ model: 'window-box/near' | 'plant-flower/near' | 'plant-mound/near';
+  /** Its shape in the pack. */ model: PlantModel;
   /** Its corners in the chunk, and how far the first stands above `z`. */ at: number; corners: number; low: number;
   /** Where it stands, chunk metres, and its size: a box's `deep` and `high` are its own. */ x: number; y: number; z: number; width: number; deep: number; high: number;
   /** Outward direction. */ nx: number; ny: number;
@@ -56,23 +57,49 @@ export function foldPlants(positions: Float32Array, plants: readonly HousePlant[
   for (const b of plants) for (let k = 1; k < b.corners; k++) for (let q = 0; q < 3; q++) positions[3 * (b.at + k) + q] = positions[3 * b.at + q];
 }
 
+/** The shapes and the one leaf material these plants are drawn with, read once a page and never disposed. */
+export class PlantParts {
+  private pack: PlantPack | null = null; private readonly shapes = new Map<string, any>(); private material: any = null;
+  constructor(private readonly THREE: any, private readonly root: string) {}
+  get here(): boolean { return !!this.pack; }
+  /** Whether they can be drawn, once read. */
+  async ready(): Promise<boolean> { this.pack ??= await loadPack(this.root); return this.here; }
+
+  shape(model: string): any {
+    let g = this.shapes.get(model); if (g) return g;
+    const m = this.pack!.meshes.get(model)!; g = new this.THREE.BufferGeometry();
+    for (const [name, a, size] of [['position', m.positions, 3], ['normal', m.normals, 3], ['color', m.colours, 3], ['uv', m.uvs, 2], ['bark', m.bark, 1]] as const) g.setAttribute(name, new this.THREE.BufferAttribute(a, size));
+    this.shapes.set(model, g); return g;
+  }
+  leaves(): any {
+    if (this.material) return this.material;
+    const { THREE } = this, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, vertexColors: true, map: packTexture(THREE, this.pack!), alphaTest: 0.4, side: THREE.DoubleSide });
+    m.onBeforeCompile = (shader: any) => {
+      shader.vertexShader = 'attribute float bark;\n' + shader.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');
+      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
+    };
+    m.customProgramCacheKey = () => 'canal-house-plants';
+    return (this.material = m);
+  }
+}
+
 type Held = { mesh: any; plants: HousePlant[] };
 export class HousePlants {
-  private pack: PlantPack | null = null; private asked = false; private readonly shapes = new Map<string, any>(); private material: any = null; private readonly waiting = new Map<any, HousePlant[]>();
-  constructor(private readonly THREE: any, private readonly root: string, private readonly arrived: () => void) {}
+  private readonly parts: PlantParts; private asked = false; private readonly waiting = new Map<any, HousePlant[]>();
+  constructor(private readonly THREE: any, root: string, private readonly arrived: () => void) { this.parts = new PlantParts(THREE, root); }
   static on = (): boolean => freePlantsOn('fronts');
 
   /** Plants for a chunk's mesh, over triangles already folded away. */
   plant(chunk: any, all: HousePlant[]): void {
     if (!all.length) return;
-    if (!this.pack) {
+    if (!this.parts.here) {
       this.waiting.set(chunk, all);
-      if (!this.asked) { this.asked = true; void loadPack(this.root).then(p => { this.pack = p; if (!p) return; for (const [c, a] of this.waiting) this.plant(c, a); this.waiting.clear(); this.arrived(); }); }
+      if (!this.asked) { this.asked = true; void this.parts.ready().then(ok => { if (!ok) return; for (const [c, a] of this.waiting) this.plant(c, a); this.waiting.clear(); this.arrived(); }); }
       return;
     }
     const { THREE } = this, colour = new THREE.Color(), held: Held[] = [];
     for (const model of new Set(all.map(p => p.model))) {
-      const plants = all.filter(p => p.model === model), mesh = new THREE.InstancedMesh(this.shape(model), this.leaves(), plants.length);
+      const plants = all.filter(p => p.model === model), mesh = new THREE.InstancedMesh(this.parts.shape(model), this.parts.leaves(), plants.length);
       plants.forEach((p, i) => mesh.setColorAt(i, colour.setRGB(p.colour[0] / 255, p.colour[1] / 255, p.colour[2] / 255, THREE.SRGBColorSpace)));
       mesh.castShadow = false; mesh.receiveShadow = true; mesh.name = 'house-plants'; chunk.add(mesh); held.push({ mesh, plants });
     }
@@ -96,22 +123,5 @@ export class HousePlants {
     this.waiting.delete(chunk);
     for (const { mesh } of (chunk?.userData?.housePlants as Held[] | undefined) ?? []) { chunk.remove(mesh); mesh.dispose(); }
     if (chunk?.userData) chunk.userData.housePlants = undefined;
-  }
-
-  private shape(model: string): any {
-    let g = this.shapes.get(model); if (g) return g;
-    const m = this.pack!.meshes.get(model)!; g = new this.THREE.BufferGeometry();
-    for (const [name, a, size] of [['position', m.positions, 3], ['normal', m.normals, 3], ['color', m.colours, 3], ['uv', m.uvs, 2], ['bark', m.bark, 1]] as const) g.setAttribute(name, new this.THREE.BufferAttribute(a, size));
-    this.shapes.set(model, g); return g;
-  }
-  private leaves(): any {
-    if (this.material) return this.material;
-    const { THREE } = this, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, vertexColors: true, map: packTexture(THREE, this.pack!), alphaTest: 0.4, side: THREE.DoubleSide });
-    m.onBeforeCompile = (shader: any) => {
-      shader.vertexShader = 'attribute float bark;\n' + shader.vertexShader.replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);');
-      shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
-    };
-    m.customProgramCacheKey = () => 'canal-house-plants';
-    return (this.material = m);
   }
 }

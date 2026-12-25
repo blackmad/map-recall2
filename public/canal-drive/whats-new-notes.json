@@ -3,6 +3,71 @@
   "notes": [
     {
       "date": "2026-12-25",
+      "title": "Flowers on landmarks and famous houseboats",
+      "text": "The Bulldog, the Hans en Grietje café, Hannekes Boom and the house at Oudezijds Voorburgwal 181 have real leaves and flowers in their window boxes instead of coloured blocks. So do the Poezenboot, the Houseboat Museum and thirteen other houseboats, in their pots and window boxes. The planters round café terraces are leafy hedges now.",
+      "where": [
+        4.88724,
+        52.361708
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-hans-en-grietje-before.jpg",
+          "alt": "Window boxes with a flat red strip for flowers",
+          "caption": "Hans en Grietje, Spiegelgracht — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.38,
+              0.56,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-hans-en-grietje-after.jpg",
+          "alt": "The same window boxes full of leaves and flowers",
+          "caption": "Hans en Grietje, Spiegelgracht — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-poezenboot-before.jpg",
+          "alt": "A window box with red and yellow balls on green ones",
+          "caption": "De Poezenboot, Singel — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.43,
+              0.16,
+              0.12
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-poezenboot-after.jpg",
+          "alt": "The same window box with leaves and red flowers",
+          "caption": "De Poezenboot, Singel — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-bulldog-before.jpg",
+          "alt": "Red blocks in the window boxes and green blocks in the terrace planters",
+          "caption": "The Bulldog, Oudezijds Voorburgwal — Before",
+          "guard": {
+            "target": [
+              0.53,
+              0.61,
+              0.44,
+              0.2
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-bulldog-after.jpg",
+          "alt": "Geraniums in the window boxes and leafy hedges in the terrace planters",
+          "caption": "The Bulldog, Oudezijds Voorburgwal — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-25",
       "title": "Real flowers in the window boxes",
       "text": "Window boxes on houses all over the city now hold leaves and five-petalled flowers instead of flat coloured triangles. The pots and flower boxes on most houseboats got the same plants.",
       "where": [

@@ -10,6 +10,7 @@
 // no sorting). Rebuilt (coalesced, off the game frame) when the rider has moved REBUILD_M or the ground re-based.
 // Stands on the own ground's riding surface like the street furniture: pavement units at RIDE_BASE_LIFT_M, units on a
 // parking bay at the carriageway plane. Registered with the shared frame (order 33, after the furniture's 32).
+import { HousePlants, PlantParts } from '../freePlants/housePlants';
 import { RebuildCoalescer, extrasRebuildSync } from '../rendererShared/rebuildCoalescer';
 import { onKnownGround } from '../rendererShared/knownGround';
 import { InstanceCull } from '../rendererShared/instanceCull';
@@ -24,6 +25,8 @@ export const terraceLayerFlag = terracesFlag;
 export const MIN_ZOOM = 16;
 export const RADIUS_M = 150;
 export const NEAR_M = 60;
+/** The box hedge's leaves (about 1.3 x 1.3 x 1.1) over the 0.88 x 0.34 x 0.40 m block of the kit's planter, well proud of it, so no edge of the block shows. */
+const HEDGE = [0.84, 0.44, 0.47] as const, HEDGE_FOOT_M = 0.41, HEDGE_GREENS = ['#6c9c4a', '#5c8d47', '#4f8246'];
 export const FADE_FROM_M = 110;
 export const REBUILD_M = 20;
 export const BUCKET_M = 50;
@@ -202,6 +205,7 @@ export class TerraceLayer {
   }
   async load(extractPath: string): Promise<void> {
     if (!extractPath.endsWith('/amsterdam')) return;
+    this.root = extractPath;
     try {
       const res = await fetch(new URL(`${extractPath}/${TERRACES_EXTRACT}/index.json`, location.href));
       if (!res.ok) return;
@@ -225,7 +229,7 @@ export class TerraceLayer {
       this.rebuilds.request(); this.cameraMap.triggerRepaint?.();
     } catch (error) { console.warn('Terraces unavailable.', error); }
   }
-  private colours: string[] = [];
+  private colours: string[] = []; private root = ''; private plants: PlantParts | null = null; private plantsAsked = false;
   setGroundBase(fn: ((p: [number, number]) => number | undefined) | null): void { this.groundBase = fn; this.refreshGroundBases(); }
   refreshGroundBases(): void { if (this.debug.ready) { this.builtAt = null; this.rebuilds.request(); } }
   /**
@@ -272,6 +276,19 @@ export class TerraceLayer {
     Object.assign(this.debug, { instances: near.length + far.length, near: near.length, far: far.length, byModel, rebuilds: this.debug.rebuilds + 1, buildMs: +(performance.now() - t0).toFixed(2) });
     this.cameraMap.triggerRepaint?.();
   }
+  /** Real leaves over the green block of every near planter (the free models' box hedge, freePlants/pack.ts); the block stays as its dark inside. */
+  private plantHedges(THREE: any, near: number[]): void {
+    const some = near.filter(i => TERRACE_MODEL_IDS[this.units[i].m] === 'planter'); if (!some.length) return;
+    this.plants ??= new PlantParts(THREE, this.root);
+    if (!this.plants.here) { if (!this.plantsAsked) { this.plantsAsked = true; void this.plants.ready().then(ok => { if (ok) { this.builtAt = null; this.rebuilds.request(); this.cameraMap.triggerRepaint?.(); } }); } return; }
+    const mesh = new THREE.InstancedMesh(this.plants.shape('plant-hedge/near'), this.plants.leaves(), some.length), m = new THREE.Matrix4(), green = new THREE.Color();
+    some.forEach((i, j) => {
+      const u = this.units[i], c = Math.cos(u.yaw), s = Math.sin(u.yaw), base = this.groundBase ? (this.groundBase([u.lng, u.lat]) ?? 0) + unitLiftM(u.level) : 0;
+      mesh.setMatrixAt(j, m.set(c * HEDGE[0], -s * HEDGE[1], 0, this.pos[2 * i], s * HEDGE[0], c * HEDGE[1], 0, this.pos[2 * i + 1], 0, 0, HEDGE[2], base + HEDGE_FOOT_M, 0, 0, 0, 1)); mesh.setColorAt(j, green.set(HEDGE_GREENS[i % HEDGE_GREENS.length]));
+    });
+    mesh.name = 'terraces/hedges'; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame; mesh.computeBoundingSphere();
+    this.scene.add(mesh); this.meshes.push(mesh);
+  }
   private rebuild(): void {
     if (!this.debug.ready || this.suspended) return;
     const t0 = performance.now();
@@ -285,6 +302,7 @@ export class TerraceLayer {
     const picked = selectUnits(this.pos, this.buckets, c[0], c[1]);
     const known = (ids: number[]) => ids.filter(i => onKnownGround([this.units[i]], this.groundBase).length > 0);
     const near = known(picked.near), far = known(picked.far);
+    if (HousePlants.on()) this.plantHedges(THREE, near);
     if (merge) { this.rebuildMerged(THREE, near, far, t0); return; }
     const groups = new Map<string, { id: TerraceModelId; lo: boolean; items: number[] }>();
     for (const [list, lo] of [[near, false], [far, true]] as const) for (const i of list) {

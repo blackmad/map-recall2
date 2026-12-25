@@ -22,7 +22,7 @@ On for desktop, off on touch devices: nobody has ridden with them on a real phon
 ## Free plant models: what is left (P2, 2026-12-25)
 
 On everywhere since 2026-12-25 (HISTORY). Left: no frame timed on a phone or on David's Mac; the widest level of the city's beds and the farthest trees are still our own shapes, as are palms, firs, weeping, pruned and trained trees.
-Hand-made models draw flowers of their own, as blocks or facets, and each needs a rebuild: `bulldog-first`, `hans-en-grietje-spiegelgracht`, `oudezijds-voorburgwal-181`, `hannekes-boom`, `houseboat-museum`, and the 15 boats of `iconic-houseboats-builder.ts` with `planters` (`houseboat-kit.ts` `flowerbox`, `addDeckPlanter`).
+Also ours still: the faceted little trees in pots at shop doors (`storefrontPlanter.ts`) and the "sill of flowers" of Keizersgracht 468, a plain stone panel.
 
 ## Street life: one street first (Claude, lane street-realism)
 
