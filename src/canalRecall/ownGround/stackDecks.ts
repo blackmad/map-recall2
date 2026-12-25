@@ -101,6 +101,16 @@ export function reachesPiece(b: Box, rect: Box, past: readonly Box[] = []): bool
 export function standingReaches(p: Pick<DeckProfile, 'x' | 'y'>, rect: Box, past: readonly Box[] = []): boolean {
   return reachesPiece([Math.min(...p.x), Math.min(...p.y), Math.max(...p.x), Math.max(...p.y)], rect, past);
 }
+/**
+ * The stretches at a deck's declared ends that lie on the ground or just over it, as stations: from the profile's end to where it stands
+ * clear of a street below (DeckProfile.under). There one surface shows, the bridge's own road.
+ */
+export function landedStretches(p: Pick<DeckProfile, 's' | 'under' | 'landing'>): [number, number][] {
+  const last = p.s[p.s.length - 1], under = p.under ?? [], out: [number, number][] = [];
+  if (p.landing?.[0]) out.push([0, Math.min(last, ...under.map(u => u[0]))]);
+  if (p.landing?.[1]) out.push([Math.max(0, ...under.map(u => u[1])), last]);
+  return out.filter(([a, b]) => b - a > 0.5);
+}
 /** An end this far over the ground is held: the next piece, or the next way's deck, carries on there. */
 export const HELD_END_M = 0.5;
 /** Two pieces meet where their ends lie this near each other, metres. */

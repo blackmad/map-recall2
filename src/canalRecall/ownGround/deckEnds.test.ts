@@ -1,9 +1,12 @@
 // The measured decks' declared ends and side lines (deckEnds.json, stage-deck-ends.ts; step 7).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, placeStackDecks, stackDeckProfile, type DeckEnd } from './stackDecks.js';
+import { DECK_ENDS, DECK_SIDES, STACK_DECKS, deckEndsNear, landedStretches, placeStackDecks, stackDeckProfile, type DeckEnd } from './stackDecks.js';
 import { endCarry } from './bridgeGaps.js';
 import { GroundSurface, LANDING_TAIL_M, type Vec2 } from './surface.js';
+import { buildRoadSurfaces, RoadIndex } from './roadSurfaces.js';
+import { encodeLine } from './parks.js';
+import type { RoadCell } from './roadCells.js';
 import { landingAt, levelsTo, sideLines, soundAcross } from '../../../scripts/own-ground/stage-deck-ends.js';
 
 const flat = (q: readonly number[]) => [q[0], q[1]] as Vec2;
@@ -73,4 +76,20 @@ test('the file: every line belongs to a deck, its levels run down to its pin at 
   for (const s of DECK_SIDES) assert.ok(s.decks.every(id => decks.has(id)) && s.line.length > 1);
   const near = deckEndsNear([{ line: [[0, 0], [0, 10]] }], flat)!;
   assert.ok(near(7, 5) && near(-7, 5) && !near(8, 5) && !near(0, 18));
+});
+
+test('at a landed end the pavement of the street below is cut from under the bridge\'s road, and stays where the bridge stands clear', () => {
+  const s = Float64Array.from({ length: 121 }, (_, i) => i / 2);
+  assert.deepEqual(landedStretches({ s, under: [[10, 45]], landing: [0, 6] }), [[45, 60]]);
+  assert.deepEqual(landedStretches({ s, under: [[10, 45]] }), [], 'only at a declared end');
+  // The bridge's road runs from 0 to 60 m, 5 m up to 45 m and on the ground past it; a path on the ground runs along under all of it.
+  const polys = [{ c: 'carriage', k: 'asphalt', h: 1, ring: [[0, -4], [60, -4], [60, 4], [0, 4]] }, { c: 'foot', k: 'paving', h: 0, ring: [[2, -1], [58, -1], [58, 1], [2, 1]] }];
+  const cell = { version: 1, key: '0_0', surfaces: polys.map(p => ({ k: p.k, c: p.c, h: p.h, r: [encodeLine(p.ring as Vec2[])] })), kerbs: [], coverWays: [] } as unknown as RoadCell;
+  const up = (x: number) => (x < 45 ? 5 : 0), on = (x: number, y: number) => x > 0 && x < 60 && Math.abs(y) < 4.5;
+  const paving = (landed: boolean) => {
+    const m = buildRoadSurfaces(cell, new RoadIndex([cell]), { height: () => 0, deckHeight: up, deckWeight: (x: number, y: number) => (on(x, y) ? 1 : 0), overWater: () => false, bridgeGaps: true, bridgeCarry: true, ...(landed ? { landedEnds: [[[45, -4], [60, -4], [60, 4], [45, 4]]] } : {}) } as never).layers.paving!, x: number[] = [];
+    for (let i = 0; i < m.positions.length; i += 3) x.push(m.positions[i]);
+    return [Math.min(...x), Math.max(...x)].map(v => Math.round(v * 10) / 10);
+  };
+  assert.deepEqual(paving(false), [2, 58]); assert.deepEqual(paving(true), [2, 45]);
 });

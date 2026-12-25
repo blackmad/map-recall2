@@ -10,6 +10,9 @@
 - Measured on the drawn triangles at 449 of them, in 59 squares, with the lines and without: street that jumps over 1 m went from 183 m
   of width to 14.5 m, over 30 cm from 498.5 m to 44.5 m. In 57 squares: steep paving -1,485 m2, holes -25, gaps -70, hanging edges -107;
   crossing layers +498 m2 and small broken pieces +198 m2, still to be solved.
+- Where a declared end lies on the ground, the pavement and streets of the level below are cut from under the bridge's road
+  (`roadSurfaces.ts` `landedEnds`). A raised road is one long polygon, high over most of what it crosses, so the rule for low decks never
+  took it. Not measured yet.
 - **Side lines.** The road and the cycle paths of a bridge are often decks of their own at different heights. Where their surveyed paving
   touches, both now lean evenly to the mean height halfway between them: 195 lines, 9.1 km (Zuiderzeeweg, 52.366974, 4.961463).
 

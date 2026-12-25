@@ -763,6 +763,12 @@ export interface RoadBuildInput {
   standingDeck?: (x: number, y: number) => boolean;
   /** The footprints of the decks standing over streets: beside them no raised paving is drawn over a road on the ground. */
   standingFeet?: readonly (readonly Vec2[])[];
+  /**
+   * The footprints of those decks' declared ends, as far as they lie on the ground (stackDecks.ts landedStretches). A raised road is one
+   * long polygon, high over most of what it crosses, so the rule for low decks (deckCarry.ts) never took it: at its end the pavement of
+   * the street below lay in the road at the same height. In these rings the ground polygons under it are cut as under a low deck.
+   */
+  landedEnds?: readonly (readonly Vec2[])[];
   /** deckSideFine (lane fb-bridges-20261119): is a measured deck near this box (GroundSurface.decksIn)? A ground polygon near one splits across the deck's lateral blend to DECK_SIDE_MIN_EDGE_M. Absent: as before (`?deckSideFine=0`). */
   decksNear?: (x0: number, y0: number, x1: number, y1: number) => boolean;
   overWater: (x: number, y: number) => boolean;
@@ -883,6 +889,7 @@ export function deckShare(flat: readonly number[], tris: readonly number[], onDe
 const KERB_CLEAR_M = 0.75;
 /** How near a `rounderNear` box a ground polygon's own box comes, metres. */
 const AT_BRIDGE_M = 10;
+const pointInFlat = (r: readonly Vec2[], x: number, y: number): boolean => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
 const boxOfFlat = (f: ArrayLike<number>): [number, number, number, number] => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (let i = 0; i < f.length; i += 2) { x0 = Math.min(x0, f[i]); y0 = Math.min(y0, f[i + 1]); x1 = Math.max(x1, f[i]); y1 = Math.max(y1, f[i + 1]); } return [x0, y0, x1, y1]; };
 
 export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadBuildInput): { layers: Partial<Record<RoadLayer, MeshArrays>>; stats: RoadBuildStats; skipped: Set<number>; /** bridgeCarry: a deck polygon of any cell of the index that is drawn low over the ground (the land under it may go). */ lowDeck?: (k: number) => boolean } {
@@ -954,6 +961,19 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const standingFeet = far ? [] : (input.standingFeet ?? []).filter(r => r.length > 2).map(ring => ({ ring, box: boxOfFlat(ring.flat()) }));
   let streets: { k: number; box: [number, number, number, number] }[] | undefined;
   const streetBoxes = () => (streets ??= index.records.flatMap((r, j) => (r.h === 0 && (r.c === 'carriage' || r.c === 'parking' || r.c === 'cycle') && index.ringsOf(j)[0]?.length > 2 ? [{ k: j, box: boxOfFlat(index.ringsOf(j)[0].flat()) }] : [])));
+  /** landedEnds: the parts of the drawn raised polygons in those rings, and which polygons have one. */
+  const landedParts: { k: number; rings: Vec2[][]; box: [number, number, number, number] }[] = [], landedSet = new Set<number>();
+  const landedRings = !carry ? [] : (input.landedEnds ?? []).filter(r => r.length > 2).map(ring => ({ ring, box: boxOfFlat(ring.flat()) }));
+  const inLanded = (x: number, y: number) => landedRings.some(r => x >= r.box[0] && x <= r.box[2] && y >= r.box[1] && y <= r.box[3] && pointInFlat(r.ring, x, y));
+  if (landedRings.length) for (const { k, box } of deckBoxes) {
+    if (lowDeckSet.has(k)) continue;
+    const near = landedRings.filter(r => r.box[0] < box[2] && r.box[2] > box[0] && r.box[1] < box[3] && r.box[3] > box[1]);
+    if (!near.length) continue;
+    // Only one that is drawn with all its triangles: under one left out over a ground polygon the cut would be a hole.
+    const { d, before } = decide(k);
+    if (!d.draw || (before && before.length !== index.flatOf(k).tris.length)) continue;
+    for (const rings of clipToRings(index.ringsOf(k), near.map(r => [r.ring]))) { landedParts.push({ k, rings, box: boxOfFlat(rings[0].flat()) }); landedSet.add(k); }
+  }
   /** carryGreen: the deck polygons the green under them is cut for: also those drawn that are low over that land alone. */
   const greenDecks = !carry || !input.carryGreen ? lowDecks : deckBoxes.filter(({ k }) => lowDeckSet.has(k) || (decide(k).d.draw && deckDecision(index, k, { ...carryIn, land: input.carryGreen! }, true).low));
   /** redDedupe: the fietspad polygons' boxes, red or grey, by level (own and neighbours'), shrunk by RED_OVERLAP_MIN_M. */
@@ -977,7 +997,8 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   /** Inside a low deck polygon by more than KERB_ON_DECK_EDGE_M from its rings (a ground kerb the deck covers). */
   /** kerbLevels: `deck` where a deck polygon lies under the point or within KERB_PROBE_M of it, `street` elsewhere. */
   const kerbLevel = (deck: HeightFn, street: HeightFn): HeightFn => (x, y) => (KERB_LEVEL_PROBES.some(([dx, dy]) => index.onDeck(x + dx, y + dy)) ? deck(x, y) : street(x, y));
-  const insideLowDeck = (x: number, y: number) => lowDecks.length > 0 && index.findAll(x, y).some(j => lowDeckSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M);
+  const insideLowDeck = (x: number, y: number) => (lowDecks.length > 0 && index.findAll(x, y).some(j => lowDeckSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M))
+    || (landedParts.length > 0 && inLanded(x, y) && index.findAll(x, y).some(j => landedSet.has(j) && ringDistance(index.ringsOf(j), x, y) > KERB_ON_DECK_EDGE_M));
   // covers: the deck polygons (any cell's) over a passage's roof with no deck under them, drawn on the roof's top; the
   // ground polygons under them and inside the strips are cut there (`coverCutters`), the parts in the strips drawn on the floor.
   const covers = input.covers?.rings.length && !far ? input.covers : null;
@@ -1070,7 +1091,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
         pieces = cutters.length ? cutUnderDecks(index.ringsOf(k), cutters) : null;
       }
     }
-    if (rec.h === 0 && (lowDecks.length || redCutters.length || covers)) {
+    if (rec.h === 0 && (lowDecks.length || landedParts.length || redCutters.length || covers)) {
       // bridgeCarry: a ground polygon under a low deck polygon loses the part under it (a polygon difference).
       const rings = index.ringsOf(k), ring = rings[0];
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
@@ -1082,7 +1103,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
       const coverCutters = inStrips.length || coverDeckBoxes.some(c => hits(c.box)) ? [...inStrips, ...coverDeckBoxes.filter(c => hits(c.box)).map(c => index.ringsOf(c.k))] : [];
       if (inStrips.length) floorPieces = clipToRings(rings, inStrips);
       if (floorPieces.length) stats.coverFloor = (stats.coverFloor ?? 0) + 1;
-      const cutters = [...(SURVEYED_STREETS.has(rec.c) ? lowDecks : greenDecks).filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
+      const cutters = [...(SURVEYED_STREETS.has(rec.c) ? lowDecks : greenDecks).filter(l => l.box[0] < x1 && l.box[2] > x0 && l.box[1] < y1 && l.box[3] > y0).map(l => index.ringsOf(l.k)), ...landedParts.filter(l => hits(l.box)).map(l => l.rings), ...redCutters.map(j => index.ringsOf(j)), ...coverCutters];
       pieces = cutters.length ? cutUnderDecks(rings, cutters) : null;
       if (pieces && redCutters.length) stats.redCut = (stats.redCut ?? 0) + 1;
       if (pieces) {
@@ -1156,7 +1177,7 @@ export function buildRoadSurfaces(cell: RoadCell, index: RoadIndex, input: RoadB
   const kerbRuns = (e: readonly number[]): Vec2[][] => {
     const run = decodeKerb(e, touch ? KERB_SIMPLIFY_M * TOUCH_KERB_SIMPLIFY_SCALE : KERB_SIMPLIFY_M);
     let parts: Vec2[][];
-    if (!lowDecks.length || run.length < 2) parts = [run];
+    if ((!lowDecks.length && !landedParts.length) || run.length < 2) parts = [run];
     else {
       // bridgeCarry: a ground-level kerb inside a low deck polygon is not drawn (the ground it divides was cut away). A
       // kerb on a deck polygon's own edge (the deck's kerbs, or a ground kerb meeting the deck) lies on its ring: kept.
