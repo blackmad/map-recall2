@@ -14,6 +14,7 @@
 import { radiusCentre } from '../rendererShared/riderViewBox';
 import { fromLocal, toLocal } from '../ownGround/gameFrame';
 import { LEAF_ALPHA_TEST, leafAtlas } from '../trees/leafAtlas';
+import { KEEP_NORMAL, loadPack, plantTrialOn, type TrialPack } from '../plantTrial/trial';
 import { PLANTING_CELL_M, PLANTING_DIR, decodeArea, plantArea, type EncodedArea, type Plant, type PlantArea, type PlantingCell, type PlantingIndex } from '../planting/plantingData';
 import { PLANT_LODS, PLANT_MODELS, modelFor, plantColour, plantMesh, type PlantLod, type PlantModel } from '../planting/plantingModels';
 
@@ -63,6 +64,8 @@ export class PlantingLayer {
   private readonly scene: any; private readonly transform: any; private readonly origin: any; private readonly scale: number;
   private readonly clipFromLocal: any; private readonly frustum: any; private readonly sphere: any; private readonly tint: any;
   private unregister: (() => void) | null; private material: any = null; private leafMap: any = null;
+  /** `?plantTrial=fronts` (plantTrial/trial.ts): bushes and hedges in the trial's shapes. */
+  private pack: TrialPack | null = null; private trialMaterial: any = null;
   private readonly range = (globalThis as G).matchMedia?.('(pointer: coarse)')?.matches ? RANGES.touch : RANGES.desktop;
   private root: string | null = null; private index: Set<string> | null = null;
   private readonly cells = new Map<string, { id: number; area: PlantArea; state: 'new' | 'queued' | 'done' }[] | null>();
@@ -95,6 +98,7 @@ export class PlantingLayer {
     if (!extractPath.endsWith('/amsterdam')) return;
     try {
       this.root = `${extractPath}/${PLANTING_DIR}`;
+      if (plantTrialOn('fronts')) this.pack ??= await loadPack(extractPath, 'fronts');
       const index = await this.json(`${this.root}/cells.json`) as PlantingIndex | null;
       if (!index) return;
       if (index.version !== 1 || !Array.isArray(index.cells)) throw new Error('Invalid planting index');
@@ -120,6 +124,7 @@ export class PlantingLayer {
     this.unregister?.(); this.unregister = null; this.index = null; this.queue = []; this.job = null; this.tiles.clear(); this.cells.clear();
     for (const b of this.batches.values()) { this.scene.remove(b.mesh); b.mesh.geometry.dispose(); b.mesh.dispose?.(); }
     this.batches.clear(); this.material?.dispose(); this.leafMap?.dispose(); this.material = this.leafMap = null;
+    this.trialMaterial?.map?.dispose(); this.trialMaterial?.dispose(); this.trialMaterial = null;
   }
 
   private rider(): [number, number] | null {
@@ -303,11 +308,11 @@ export class PlantingLayer {
     const { THREE } = W().CanalRecallThree, cap = Math.max(256, 2 ** Math.ceil(Math.log2(n)));
     let geometry = held?.mesh.geometry;
     if (!geometry) {
-      const d = plantMesh(model, lod);
+      const d = this.pack?.meshes.get(`plant-${model}/${lod}`) ?? plantMesh(model, lod);
       geometry = new THREE.BufferGeometry();
       for (const [name, a, w] of [['position', d.positions, 3], ['normal', d.normals, 3], ['color', d.colours, 3], ['bark', d.bark, 1], ['uv', d.uvs, 2]] as [string, Float32Array, number][]) geometry.setAttribute(name, new THREE.BufferAttribute(a, w));
     }
-    const mesh = new THREE.InstancedMesh(geometry, this.leaves(), cap);
+    const mesh = new THREE.InstancedMesh(geometry, this.leaves(!!this.pack?.meshes.has(`plant-${model}/${lod}`)), cap);
     mesh.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3 * cap), 3);
     mesh.instanceMatrix.setUsage?.(THREE.DynamicDrawUsage); mesh.instanceColor.setUsage?.(THREE.DynamicDrawUsage);
     mesh.name = `planting/${id}`; mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame; mesh.userData.triangles = geometry.attributes.position.count / 3;
@@ -318,14 +323,18 @@ export class PlantingLayer {
     return b;
   }
   /** The trees' leaf material (inventory-trees-source.js `leaves`): leaf atlas, alpha test, fixed colours where `bark` is 1. */
-  private leaves(): any {
+  private leaves(trial = false): any {
+    if (trial) return this.trialMaterial ??= this.leafMaterial(Object.assign(new (W().CanalRecallThree.THREE.Texture)(this.pack!.picture), { flipY: false, anisotropy: 4, colorSpace: W().CanalRecallThree.THREE.SRGBColorSpace, needsUpdate: true }), true);
     if (this.material) return this.material;
     const { THREE } = W().CanalRecallThree, levels = leafAtlas(), map = new THREE.DataTexture(levels[0].data, levels[0].width, levels[0].height, THREE.RGBAFormat);
     map.mipmaps = levels; map.generateMipmaps = false; map.minFilter = THREE.LinearMipmapLinearFilter; map.magFilter = THREE.LinearFilter; map.needsUpdate = true;
     this.leafMap = map;
-    const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.93, vertexColors: true, map, alphaTest: LEAF_ALPHA_TEST });
-    m.onBeforeCompile = (shader: any) => { shader.uniforms.uRider = this.part; shader.vertexShader = 'attribute float bark;\nuniform vec3 uRider;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n${PART_GLSL}`).replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);'); };
-    m.customProgramCacheKey = () => 'canal-planting';
-    return (this.material = m);
+    return (this.material = this.leafMaterial(map, false));
+  }
+  private leafMaterial(map: any, trial: boolean): any {
+    const { THREE } = W().CanalRecallThree, m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.93, vertexColors: true, map, alphaTest: trial ? 0.4 : LEAF_ALPHA_TEST, ...(trial ? { side: THREE.DoubleSide } : {}) });
+    m.onBeforeCompile = (shader: any) => { if (trial) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin)); shader.uniforms.uRider = this.part; shader.vertexShader = 'attribute float bark;\nuniform vec3 uRider;\n' + shader.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n${PART_GLSL}`).replace('#include <color_vertex>', '#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);'); };
+    m.customProgramCacheKey = () => (trial ? 'canal-planting-trial' : 'canal-planting');
+    return m;
   }
 }

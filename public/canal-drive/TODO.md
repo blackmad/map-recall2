@@ -19,6 +19,12 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 On for desktop, off on touch devices: nobody has ridden with them on a real phone. On a phone-sized page they made the full view about 4 s later (28.8 against 24.8 s) and the download 15 MB larger. Open the site with `?roomKit=1` on a phone, ride through the centre for a few minutes; if it holds, drop the touch test in `roomKit/roomKitOn.ts`. The longest single frame on a Mac has not been timed again since the rooms' work is spread over frames.
 
+## Free plant models: a trial, off (P2, 2026-12-25)
+
+`?plantTrial=1` (or `=trees` / `=fronts`) draws the same plants with EZ-Tree's crowns (MIT) and Quaternius' Stylized Nature kit (CC0): `plantTrial/trial.ts`, built by `scripts/plant-trial/`. David decides whether any of it becomes the default.
+Measured: 4 to 6 % more triangles in a view and no more draws; trees 1.5 MB to download, bushes and hedges 0.46 MB, today's nothing. A tree close by has about twice the triangles of ours.
+Left before a default: grow the trees in the browser instead of sending them, one shape a kind now (ours has two), climbers too thin from afar, flower mounds and the widest bush level still ours, no frame timed on a phone.
+
 ## Street life: one street first (Claude, lane street-realism)
 
 24 streets have plants and benches read from photos (HISTORY 2026-12-23; `front-sheet.ts --rank 25` lists the next). The whole city has its own bricks and tiles (`paving-v1`).

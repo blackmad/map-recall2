@@ -23,6 +23,7 @@ import { HANGING_LIGHTS_EXTRACT, decodeLights } from '../hangingLights/extract';
 import { lightMesh } from '../hangingLights/models';
 import { ROAD_COVERS_EXTRACT, coverMesh, decodeCovers } from '../roadCovers/extract';
 import { GREEN_SHADE, greenModel, type GreenModelId } from '../frontGreens/models';
+import { KEEP_NORMAL, loadPack, plantTrialOn, type TrialMesh, type TrialPack } from '../plantTrial/trial';
 
 const W = () => globalThis as any;
 function flagOn(name: string, env: string, kill: string, dflt: boolean): boolean {
@@ -45,6 +46,8 @@ export interface StreetSet {
   name: string; extract: string; order: number; roughness: number;
   /** Draw all items as one mesh: fewer draws where few items share a model. */
   merged?: boolean;
+  /** `?plantTrial=fronts` (plantTrial/trial.ts, off by default): its plants take the shapes and picture of the trial extract. */
+  trial?: boolean;
   /** Lies flat on the ground: drawn over the surface it is in. */
   flat?: boolean;
   /** A touch screen keeps fewer. */
@@ -63,12 +66,12 @@ export const PARKED_CARS: StreetSet = {
   shade: m => { const s = CAR_SHAPES[m as CarModelId]; return [s.length, s.width, 0]; },
 };
 export const FRONT_GREENS: StreetSet = {
-  name: 'front-greens', extract: FRONT_GREENS_EXTRACT, order: 35, roughness: 0.85, merged: true, lift: SIDEWALK_TOP,
+  name: 'front-greens', extract: FRONT_GREENS_EXTRACT, trial: true, order: 35, roughness: 0.85, merged: true, lift: SIDEWALK_TOP,
   range: { desktop: { radius: 120, fade: 90, near: 26 }, touch: { radius: 75, fade: 55, near: 14 } },
   decode: decodeGreens, mesh: (m, lo) => greenModel(m as GreenModelId, lo), shade: m => GREEN_SHADE[m as GreenModelId],
 };
 export const FRONT_LEAVES: StreetSet = {
-  name: 'front-leaves', extract: FRONT_LEAVES_EXTRACT, order: 35, roughness: 0.85, lift: SIDEWALK_TOP,
+  name: 'front-leaves', extract: FRONT_LEAVES_EXTRACT, trial: true, order: 35, roughness: 0.85, lift: SIDEWALK_TOP,
   range: { desktop: { radius: 120, fade: 90, near: 22 }, touch: { radius: 70, fade: 50, near: 12 } },
   decode: decodeLeaves, mesh: (m, lo) => tuftModel(m as Tuft, lo),
 };
@@ -94,6 +97,8 @@ export const ROAD_COVERS: StreetSet = {
   decode: decodeCovers, mesh: coverMesh,
 };
 export const MIN_ZOOM = 16;
+/** The trial picture's last texel is white: what our own models point at. */
+const WHITE_UV = 0.999;
 export const REBUILD_M = 15;
 
 /** The items to draw round (x, y): those within `radius`, the nearest in full shape. */
@@ -116,6 +121,7 @@ export class StreetLifeLayer {
   private meshes: any[] = []; private culls: InstanceCull[] = [];
   private readonly rider: { value: any }; private builtAt: [number, number] | null = null; private suspended = false;
   private groundBase: ((p: [number, number]) => number | undefined) | null = null;
+  private pack: TrialPack | null = null; private map: any = null;
   private readonly wait = new GroundWait(() => { this.rebuilds.request('ground'); this.cameraMap.triggerRepaint?.(); });
   private readonly rebuilds: RebuildCoalescer; private readonly clip: any; private readonly frustum: any;
 
@@ -135,6 +141,7 @@ export class StreetLifeLayer {
     if (!extractPath.endsWith('/amsterdam')) return;
     try {
       this.base = `${extractPath}/${this.set.extract}`;
+      if (this.set.trial && plantTrialOn('fronts')) this.pack ??= await loadPack(extractPath, 'fronts');
       const res = await fetch(new URL(`${this.base}/index.json`, location.href));
       if (!res.ok) return;
       const index = await res.json() as { version: number; tiles: string[] };
@@ -149,7 +156,7 @@ export class StreetLifeLayer {
   remove(): void {
     this.unregister?.(); this.unregister = null; this.rebuilds.cancel(); this.wait.cancel(); this.clear();
     for (const g of this.geometries.values()) g.dispose(); this.geometries.clear();
-    this.patch?.dispose(); this.material?.dispose(); this.patchMaterial?.dispose(); this.patch = this.material = this.patchMaterial = null;
+    this.patch?.dispose(); this.material?.dispose(); this.patchMaterial?.dispose(); this.map?.dispose(); this.map = null; this.patch = this.material = this.patchMaterial = null;
   }
 
   private local(lng: number, lat: number): [number, number] {
@@ -200,16 +207,21 @@ export class StreetLifeLayer {
     return all;
   }
   private clear(): void { for (const m of this.meshes) { this.scene.remove(m); if (m.userData.merged) m.geometry.dispose(); else m.dispose?.(); } this.meshes = []; this.culls = []; }
+  /** The item's shape: the trial's where it has one, else our own (whose texture coordinate is the picture's white corner). */
+  private shape(id: string, lo: boolean): CarMesh & { uvs?: Float32Array } { const t: TrialMesh | undefined = this.pack?.meshes.get(`${id}/${lo ? 'far' : 'near'}`); return t ?? this.set.mesh(id, lo); }
+  private uvsOf(m: CarMesh & { uvs?: Float32Array }): Float32Array { return m.uvs ?? new Float32Array(m.positions.length / 3 * 2).fill(WHITE_UV); }
   private geometry(id: string, lo: boolean): any {
     const key = `${id}${lo ? '-lo' : ''}`, hit = this.geometries.get(key); if (hit) return hit;
-    const { THREE } = W().CanalRecallThree, m = this.set.mesh(id, lo), g = new THREE.BufferGeometry();
+    const { THREE } = W().CanalRecallThree, m = this.shape(id, lo), g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(m.positions, 3)); g.setAttribute('normal', new THREE.BufferAttribute(m.normals, 3)); g.setAttribute('color', new THREE.BufferAttribute(m.colours, 3));
+    if (this.pack) g.setAttribute('uv', new THREE.BufferAttribute(this.uvsOf(m), 2));
     g.computeBoundingSphere(); g.userData.triangles = m.triangles; this.geometries.set(key, g);
     return g;
   }
   private materials(THREE: any): void {
     if (this.material) return;
-    const { radius, fade } = this.range;
+    const { radius, fade } = this.range, pack = this.pack;
+    if (pack) this.map = Object.assign(new THREE.Texture(pack.picture), { flipY: false, anisotropy: 4, colorSpace: THREE.SRGBColorSpace, needsUpdate: true });
     const dither = (m: any, key: string, paint: boolean) => {
       m.onBeforeCompile = (s: any) => {
         s.uniforms.uItemRider = this.rider;
@@ -219,6 +231,7 @@ export class StreetLifeLayer {
 #ifdef USE_INSTANCING_COLOR
  vColor.rgb = mix(color.rgb, instanceColor.rgb, step(0.98, color.r) * step(color.g, 0.02) * step(0.98, color.b));
 #endif`);
+        if (pack && paint) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));
         s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vItemFade;')
           .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
  if (vItemFade < 0.999 && fract(52.9829189 * fract(dot(floor(gl_FragCoord.xy), vec2(0.06711056, 0.00583715)))) >= vItemFade) discard;`);
@@ -226,7 +239,7 @@ export class StreetLifeLayer {
       m.customProgramCacheKey = () => key;
       return m;
     };
-    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}`, true);
+    this.material = dither(new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: this.set.roughness, metalness: 0, vertexColors: true, ...(pack ? { map: this.map, alphaTest: 0.4, side: THREE.DoubleSide } : {}), ...(this.set.flat ? { polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 } : {}) }), `canal-street-life-${radius}-${fade}${pack ? '-trial' : ''}`, true);
     this.patchMaterial = dither(new THREE.MeshBasicMaterial({ color: '#0c0d10', transparent: true, depthWrite: false, vertexColors: true, polygonOffset: true, polygonOffsetFactor: -8, polygonOffsetUnits: -16 }), `canal-street-life-patch-${radius}-${fade}`, false);
     // The patch: dark under the body, gone a hand's breadth outside it (alpha in the vertex colour).
     const inner = 0.40, outer = 0.60, pos: number[] = [], col: number[] = [], ring = (s: number): [number, number][] => [[-s, -s], [s, -s], [s, s], [-s, s]];
@@ -240,14 +253,14 @@ export class StreetLifeLayer {
   private foot(item: StreetItem): number { return (this.groundBase?.([item.lng, item.lat]) ?? 0) + this.set.lift + (item.z ?? 0); }
   /** All items as one mesh, in place. */
   private merge(THREE: any, near: readonly number[], far: readonly number[]): void {
-    const parts = [...near.map(i => ({ i, lo: false })), ...far.map(i => ({ i, lo: true }))].map(({ i, lo }) => ({ ...this.items[i], m: this.set.mesh(this.items[i].item.model, lo) }));
+    const parts = [...near.map(i => ({ i, lo: false })), ...far.map(i => ({ i, lo: true }))].map(({ i, lo }) => ({ ...this.items[i], m: this.shape(this.items[i].item.model, lo) }));
     const size = parts.reduce((n, p) => n + p.m.positions.length, 0);
     if (!size) return;
-    const pos = new Float32Array(size), nor = new Float32Array(size), col = new Float32Array(size), paint = new THREE.Color();
+    const pos = new Float32Array(size), nor = new Float32Array(size), col = new Float32Array(size), uvs = this.pack ? new Float32Array(size / 3 * 2) : null, paint = new THREE.Color();
     let at = 0;
     for (const { item, x, y, m } of parts) {
       const c = Math.cos(item.yaw), s = Math.sin(item.yaw), k = item.scale ?? 1, z = this.foot(item), { positions: p, normals: n, colours } = m;
-      col.set(colours, at); paint.set(CAR_PAINTS[item.paint]);
+      uvs?.set(this.uvsOf(m), at / 3 * 2); col.set(colours, at); paint.set(CAR_PAINTS[item.paint]);
       for (let v = 0; v < p.length; v += 3) {
         const o = at + v;
         pos[o] = x + (p[v] * c - p[v + 1] * s) * k; pos[o + 1] = y + (p[v] * s + p[v + 1] * c) * k; pos[o + 2] = z + p[v + 2] * k;
@@ -258,6 +271,7 @@ export class StreetLifeLayer {
     }
     const g = new THREE.BufferGeometry(), mesh = new THREE.Mesh(g, this.material);
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    if (uvs) g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
     g.userData.triangles = size / 9; mesh.name = `${this.set.name}/all`; mesh.userData.merged = true;
     mesh.frustumCulled = false; mesh.castShadow = false; mesh.receiveShadow = !!this.opts.sharedFrame;
     this.scene.add(mesh); this.meshes.push(mesh);
