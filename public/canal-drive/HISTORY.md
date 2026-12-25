@@ -1,5 +1,18 @@
 # Canal Recall — what is built
 
+## 2026-12-25: Book covers and shop posters
+
+- **Why:** David, on invented pictures from the image model in his Antigravity plan: "seem worth driving". Books stood in shop windows as plain blocks with a dot, and posters were two blocks of colour.
+- One 1024 px sheet for the city (`room-kit/shop-art.webp`, 209 KB): 32 book covers and 16 posters, all invented, with no real title, film, act, brand or person. It is a file of its own because the label sheet is
+  full. A vertex marks it with gloss, glow and label together (`roomKit/shopArt.ts`), so the goods stay one material and one draw a module. The layer fetches it with the first pictured module within 22 m; until then a
+  cover has one of the shop's own colours, and beyond 22 m the picture's average colour (`shopArtTones.json`).
+- A picture is the front itself (`KitMesh.art`): the box or frame leaves that face out, so nothing lies behind it to flicker through. A cover takes fewer triangles than the dot and stripes did.
+- **Where:** face-out books on shelves, tables and in windows; one or two posters in cafés, brown bars and restaurants; a new pack `posters` for sixteen trades (`POSTERED` in `density.ts`), which takes places that held a plain
+  print or bare wall, so no room got fuller. The back and side walls show different ones. The pack every shop loads has none, or the sheet would come down in every street.
+- David once found bookshops "always blue": the covers run through all colours, and bookshop rooms have four colour schemes, not two. The fronts already had seven (`tradeSchemes.ts`).
+- A record shop had books in its window and on its side walls; it has sleeves there now.
+- **More:** `agy` draws 4 x 2 sheets (prompts in `sources/shop-art` of the screenshots repository), `scripts/room-kit/shop-art.py` finds the gaps and packs them, then bake `gifts`, `cafe`, `bar`, `restaurant` and `posters` again.
+
 ## 2026-12-25: Scanned bread
 
 - **Why:** David of the supermarket's bakery corner: "brood looks bad", then "couldn't the bread come from pre-made models, or no because we're using shader tricks?" It was a row of five-sided balls; bakeries had tubes with bars on top.

@@ -512,6 +512,7 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   doors together; other shops still show a separate aisle through the door.
 - Time the worst single frame on a real graphics card again (0.4-0.5 s before it was spread over frames), and a ride on a phone.
 - A world recompile, so the cells take the moved bays and the chains' names. If triangles hurt, `NEAR_M` in `roomKit/layer.ts` first.
+- Record sleeves, magazines and the pictures in galleries are still plain shapes; `shopArt.ts` has no free cells, so they need a taller sheet. The cover "Tien eendjes" shows six ducklings.
 - Doors of the ground-floor records (`groundFloorFrontTris`) still draw a panel, not the shop behind it.
 
 ## Sign bays and overhangs: what is left (P2, 2026-12-22) — HISTORY "One row, one level"

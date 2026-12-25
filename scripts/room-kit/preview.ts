@@ -14,6 +14,7 @@ w.shoot = async (rooms, cam, size) => {
   const c = new THREE.PerspectiveCamera(cam.fov, size[0] / size[1], 0.05, 300); c.up.set(0, 0, 1); c.position.set(cam.eye[0], cam.eye[1], cam.eye[2]); c.lookAt(cam.at[0], cam.at[1], cam.at[2]); c.updateMatrixWorld(); c.updateProjectionMatrix();
   // The layer makes a few new meshes a frame: a still waits for all of them.
   for (let i = 0; i < 8; i++) layer.update(c.position, new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse));
+  while (layer.loading) await new Promise(r => setTimeout(r, 20)); // the covers and posters, asked for by the first mesh that has them
   renderer.setSize(size[0], size[1], false); renderer.render(scene, c);
   return renderer.domElement.toDataURL('image/jpeg', 0.92);
 };
