@@ -18,7 +18,7 @@ import Delaunator from 'delaunator';
 import Constrainautor from '@kninnug/constrainautor';
 import { DRAW_RANK, type GroundLayer, type GroundMask, type PackedMesh } from './groundCell.js';
 import { SURFACE_RANK } from './groundAudit.js';
-import { BoxGrid, Floats, Ints, Keys, Pairs } from './typedTables.js';
+import { BoxGrid, Floats, Ints, Keys, Pairs, Singles } from './typedTables.js';
 import { GROUND_SURFACES, LEVEL_M, TriGrid, validateGround, type OpenStep, type ValidateOptions } from './groundValidator.js';
 
 /** Two surfaces that meet closer in height than this meet at one height, metres: over a drape's lift, under a kerb. */
@@ -111,9 +111,9 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
 
   // 2. Each triangle against the outlines of its owners.
   /** What is left: per piece its triangle, per corner the place, the height, and the weights of the triangle's first two corners. */
-  const mT = new Ints(nT * 2), mP = new Ints(nT * 6), mZ = new Floats(nT * 6), mF = new Floats(nT * 6), mG = new Floats(nT * 6), put = (p: number, Z: number, f: number, g: number): void => { mP.push(p); mZ.push(Z); mF.push(f); mG.push(g); };
+  const mT = new Ints(nT * 2), mP = new Ints(nT * 6), mZ = new Singles(nT * 6), mF = new Singles(nT * 6), mG = new Singles(nT * 6), put = (p: number, Z: number, f: number, g: number): void => { mP.push(p); mZ.push(Z); mF.push(f); mG.push(g); };
   /** The heights offered at each place, and the owner who set each. */
-  const hZ = new Floats(corners), hP = new Floats(corners), hNext = new Ints(corners);
+  const hZ = new Singles(corners), hP = new Floats(corners), hNext = new Ints(corners);
   const heightAt = (p: number, Z: number): number => { let h = head.a[p]; while (h >= 0 && Math.abs(hZ.a[h] - Z) > WELD_M) h = hNext.a[h]; return h; };
   const offer = (p: number, Z: number, by: number): void => { const h = heightAt(p, Z); if (h < 0) { hNext.push(head.a[p]); head.a[p] = hZ.n; hZ.push(Z); hP.push(by); } else if (by > hP.a[h]) { hZ.a[h] = Z; hP.a[h] = by; } };
   const TOL = JOIN_M * 1.2, stamp = new Int32Array(rimN).fill(-1), crossing: number[] = [];
@@ -133,15 +133,35 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
       const h = (s + f) / 2; if (Math.abs(z[p] + (z[q] - z[p]) * h - zAt(t, xp + dx * h, yp + dy * h)) >= level) continue;
       crossing.push(m, s, f);
     }
-    if (!crossing.length) {
+    const at: number[] = [VP[a], VP[b], VP[c]], pts: number[] = [ax, ay, bx, by, cx, cy], add = (X: number, Y: number): number => { const p = place(X, Y), was = at.indexOf(p); if (was >= 0) return was; at.push(p); pts.push(PX.a[p], PY.a[p]); return at.length - 1; };
+    const segs: [number, number][] = [];
+    // One that runs along a side of the triangle, corner to corner, cuts nothing.
+    for (let k = 0; k < crossing.length; k += 3) { const p = rimP[crossing[k]], q = rimQ[crossing[k]], s = crossing[k + 1], f = crossing[k + 2], dx = x[q] - x[p], dy = y[q] - y[p], i = add(x[p] + dx * s, y[p] + dy * s), j = add(x[p] + dx * f, y[p] + dy * f); if (i !== j && (i > 2 || j > 2)) segs.push([i, j]); }
+    if (!segs.length && at.length === 3) {
       if (ownerAt(t, (ax + bx + cx) / 3, (ay + by + cy) / 3, (z[a] + z[b] + z[c]) / 3)) { stats.dropped++; continue; }
       mT.push(t); put(VP[a], z[a], 1, 0); put(VP[b], z[b], 0, 1); put(VP[c], z[c], 0, 0);
       offer(VP[a], z[a], P); offer(VP[b], z[b], P); offer(VP[c], z[c], P);
       continue;
     }
-    const at: number[] = [VP[a], VP[b], VP[c]], pts: number[] = [ax, ay, bx, by, cx, cy], add = (X: number, Y: number): number => { const p = place(X, Y), was = at.indexOf(p); if (was >= 0) return was; at.push(p); pts.push(PX.a[p], PY.a[p]); return at.length - 1; };
-    const segs: [number, number][] = [];
-    for (let k = 0; k < crossing.length; k += 3) { const p = rimP[crossing[k]], q = rimQ[crossing[k]], s = crossing[k + 1], f = crossing[k + 2], dx = x[q] - x[p], dy = y[q] - y[p], i = add(x[p] + dx * s, y[p] + dy * s), j = add(x[p] + dx * f, y[p] + dy * f); if (i !== j) segs.push([i, j]); }
+    const det = cross(ax, ay, bx, by, cx, cy); let kept = 0;
+    /** One piece of it, unless an owner has the place. */
+    const piece = (u: number, v: number, w: number, area: number): void => {
+      const X = (pts[u * 2] + pts[v * 2] + pts[w * 2]) / 3, Y = (pts[u * 2 + 1] + pts[v * 2 + 1] + pts[w * 2 + 1]) / 3; if (ownerAt(t, X, Y, zAt(t, X, Y))) return;
+      mT.push(t); kept++;
+      for (let q = 0; q < 3; q++) { const i = q === 0 ? u : (q === 1) === (area > 0) ? v : w, X2 = pts[i * 2], Y2 = pts[i * 2 + 1], f = cross(X2, Y2, bx, by, cx, cy) / det, g = cross(X2, Y2, cx, cy, ax, ay) / det, Z = f * z[a] + g * z[b] + (1 - f - g) * z[c]; put(at[i], Z, f, g); offer(at[i], Z, P); }
+    };
+    // One line from side to side, the usual case: the corners and its ends in order, a fan on either side of it.
+    if (segs.length === 1) {
+      const [i, j] = segs[0], loop: number[] = []; let on = 0;
+      for (let e = 0; e < 3; e++) {
+        const g = (e + 1) % 3, dx = pts[g * 2] - pts[e * 2], dy = pts[g * 2 + 1] - pts[e * 2 + 1], off = TOL * Math.sqrt(dx * dx + dy * dy), along = (k: number): number => { if (k < 3 || Math.abs(dx * (pts[k * 2 + 1] - pts[e * 2 + 1]) - dy * (pts[k * 2] - pts[e * 2])) >= off) return -1; const f = ((pts[k * 2] - pts[e * 2]) * dx + (pts[k * 2 + 1] - pts[e * 2 + 1]) * dy) / (dx * dx + dy * dy); return f > 0 && f < 1 ? f : -1; };
+        loop.push(e); const fi = along(i), fj = along(j); if (fi >= 0 && fj >= 0) { on = -9; break; } if (fi >= 0) { loop.push(i); on++; } if (fj >= 0) { loop.push(j); on++; }
+      }
+      if (on === (i > 2 ? 1 : 0) + (j > 2 ? 1 : 0) && loop.length === at.length) {
+        const n = loop.length, fan = (from: number, to: number): void => { const p = loop.indexOf(from), m = (loop.indexOf(to) - p + n) % n; for (let k = 1; k < m; k++) { const v = loop[(p + k) % n], w = loop[(p + k + 1) % n], area = cross(pts[from * 2], pts[from * 2 + 1], pts[v * 2], pts[v * 2 + 1], pts[w * 2], pts[w * 2 + 1]); if (Math.abs(area) >= 1e-12) piece(from, v, w, area); } };
+        fan(i, j); fan(j, i); if (kept) stats.cut++; else stats.dropped++; continue;
+      }
+    }
     // Outlines that cross each other inside it.
     const n0 = segs.length;
     for (let i = 0; i < n0; i++) for (let j = i + 1; j < n0; j++) {
@@ -162,16 +182,13 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
     let parts: ArrayLike<number> | null = null;
     try { const del = new Delaunator(Float64Array.from(pts)), con = new Constrainautor(del); for (const l of lines) con.constrainOne(Math.floor(l / 4096), l % 4096); parts = del.triangles; } catch { stats.failed++; }
     if (!parts) { mT.push(t); put(VP[a], z[a], 1, 0); put(VP[b], z[b], 0, 1); put(VP[c], z[c], 0, 0); continue; }
-    const det = cross(ax, ay, bx, by, cx, cy); let kept = 0;
     for (let k = 0; k < parts.length; k += 3) {
       const u = parts[k], v = parts[k + 2], w = parts[k + 1], area = cross(pts[u * 2], pts[u * 2 + 1], pts[v * 2], pts[v * 2 + 1], pts[w * 2], pts[w * 2 + 1]);
       if (Math.abs(area) < 1e-12) continue;
       const X = (pts[u * 2] + pts[v * 2] + pts[w * 2]) / 3, Y = (pts[u * 2 + 1] + pts[v * 2 + 1] + pts[w * 2 + 1]) / 3;
       // Outside the triangle's own outline (it bends a millimetre through the points on it).
       let inside = false; for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) { const qx = pts[outline[i] * 2], qy = pts[outline[i] * 2 + 1], ex = pts[outline[j] * 2], ey = pts[outline[j] * 2 + 1]; if (qy > Y !== ey > Y && X < (ex - qx) * (Y - qy) / (ey - qy) + qx) inside = !inside; }
-      if (!inside || ownerAt(t, X, Y, zAt(t, X, Y))) continue;
-      mT.push(t); kept++;
-      for (let q = 0; q < 3; q++) { const i = q === 0 ? u : (q === 1) === (area > 0) ? v : w, X2 = pts[i * 2], Y2 = pts[i * 2 + 1], f = cross(X2, Y2, bx, by, cx, cy) / det, g = cross(X2, Y2, cx, cy, ax, ay) / det, Z = f * z[a] + g * z[b] + (1 - f - g) * z[c]; put(at[i], Z, f, g); offer(at[i], Z, P); }
+      if (inside) piece(u, v, w, area);
     }
     if (kept) stats.cut++; else stats.dropped++;
   }
@@ -212,7 +229,7 @@ export function resolveGround(layers: Partial<Record<GroundLayer, PackedMesh>>):
   const postOf = new Ints(), known = new Uint8Array(NN); for (let m = 0; m < nM; m++) if (open[m]) for (let i = m * 3; i < m * 3 + 3; i++) if (!known[node[i]]) { known[node[i]] = 1; postOf.push(i); }
   const postBox = new Float64Array(postOf.n * 4); for (let k = 0; k < postOf.n; k++) { const p = mP.a[postOf.a[k]]; postBox[k * 4] = postBox[k * 4 + 2] = PX.a[p]; postBox[k * 4 + 1] = postBox[k * 4 + 3] = PY.a[p]; }
   const posts = new BoxGrid(X0, Y0, W, H, G, postBox, postOf.n);
-  const fT = new Ints(nM * 2), fP = new Ints(nM * 6), fZ = new Floats(nM * 6), fF = new Floats(nM * 6), fG = new Floats(nM * 6);
+  const fT = new Ints(nM * 2), fP = new Ints(nM * 6), fZ = new Singles(nM * 6), fF = new Singles(nM * 6), fG = new Singles(nM * 6);
   type Corner = readonly [place: number, z: number, f: number, g: number];
   const face = (t: number, a: Corner, b: Corner, c: Corner): void => { fT.push(t); for (const q of [a, b, c]) { fP.push(q[0]); fZ.push(q[1]); fF.push(q[2]); fG.push(q[3]); } };
   for (let m = 0; m < nM; m++) {
@@ -322,7 +339,7 @@ export function closeSteps(layers: Partial<Record<GroundLayer, PackedMesh>>, rec
 }
 
 function slitFinder(layers: Partial<Record<GroundLayer, PackedMesh>>): (x: number, y: number, z: number, ox: number, oy: number) => { d: number; z: number } | null {
-  const flat = new TriGrid();
+  const flat = new TriGrid(400000);
   for (const l of [...GROUND_SURFACES, 'kerb', 'quay'] as GroundLayer[]) {
     const m = l === 'water' ? undefined : layers[l]; if (!m) continue; const p = m.positions, ix = m.indices;
     for (let t = 0; t < ix.length; t += 3) { const a = ix[t] * 3, b = ix[t + 1] * 3, c = ix[t + 2] * 3; if (Math.abs(cross(p[a], p[a + 1], p[b], p[b + 1], p[c], p[c + 1])) >= 1e-7) flat.add(p[a], p[a + 1], p[a + 2], p[b], p[b + 1], p[b + 2], p[c], p[c + 1], p[c + 2], 0); }

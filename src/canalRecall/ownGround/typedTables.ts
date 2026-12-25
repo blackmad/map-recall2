@@ -26,6 +26,7 @@ export class Keys {
 
 /** A list that grows, of floats or (Ints) of whole numbers. */
 export class Floats { a: Float64Array; n = 0; constructor(room = 4096) { this.a = new Float64Array(room); } push(v: number): void { if (this.n === this.a.length) { const b = new Float64Array(this.n * 2); b.set(this.a); this.a = b; } this.a[this.n++] = v; } }
+export class Singles { a: Float32Array; n = 0; constructor(room = 4096) { this.a = new Float32Array(room); } push(v: number): void { if (this.n === this.a.length) { const b = new Float32Array(this.n * 2); b.set(this.a); this.a = b; } this.a[this.n++] = v; } }
 export class Ints { a: Int32Array; n = 0; constructor(room = 4096) { this.a = new Int32Array(room); } push(v: number): void { if (this.n === this.a.length) { const b = new Int32Array(this.n * 2); b.set(this.a); this.a = b; } this.a[this.n++] = v; } }
 
 /** Pairs of numbers (an edge's two points) to a value, filed by the first: neighbours in a mesh lie near each other in memory, which a hash throws away. */

@@ -75,7 +75,8 @@ const G = 2;
 
 /** Triangles filed on a G-metre grid: `add` them all, then ask. */
 export class TriGrid {
-  private readonly corners = new Floats(1 << 16); private readonly layers = new Ints(1 << 14); private readonly bb = new Floats(1 << 16); private filed: BoxGrid | null = null;
+  private readonly corners: Floats; private readonly layers: Ints; private readonly bb: Floats; private filed: BoxGrid | null = null;
+  constructor(room = 4096) { this.corners = new Floats(room * 9); this.layers = new Ints(room); this.bb = new Floats(room * 4); }
   add(ax: number, ay: number, az: number, bx: number, by: number, bz: number, cx: number, cy: number, cz: number, layer: number): void {
     const t = this.corners, b = this.bb; t.push(ax); t.push(ay); t.push(az); t.push(bx); t.push(by); t.push(bz); t.push(cx); t.push(cy); t.push(cz); this.layers.push(layer);
     b.push(Math.min(ax, bx, cx)); b.push(Math.min(ay, by, cy)); b.push(Math.max(ax, bx, cx)); b.push(Math.max(ay, by, cy)); this.filed = null;
@@ -127,7 +128,7 @@ function maskEdges(m: GroundMask, rect: readonly [number, number, number, number
 const SPOT_M = 2;
 
 export function validateGround(layers: Layers, rect: readonly [number, number, number, number], { mask = null, hidden = () => false, ends = [], edgesOnly = false, onStep, onHole }: ValidateOptions = {}): Validation {
-  const names = [...GROUND_SURFACES, ...STONES].filter(l => layers[l]?.indices.length), stone = names.map(l => STONES.includes(l)), flat = new TriGrid(), up = new TriGrid(), upN: number[] = [], flatCorner: number[] = [];
+  const names = [...GROUND_SURFACES, ...STONES].filter(l => layers[l]?.indices.length), stone = names.map(l => STONES.includes(l)), flat = new TriGrid(names.reduce((s, l) => s + layers[l]!.indices.length / 3, 0)), up = new TriGrid(), upN: number[] = [], flatCorner: number[] = [];
   /** Not drawn here: the shader's water cut. */
   const channel = names.map(l => (mask ? CUT_CHANNEL[l] ?? -1 : -1)), cut = (li: number, x: number, y: number): boolean => channel[li] >= 0 && maskChannelAt(mask!, x, y, channel[li] as 0 | 1) < 0.5;
   const zero = <T>(v: () => T) => Object.fromEntries(FAULT_KINDS.map(k => [k, v()])) as Record<FaultKind, T>;
