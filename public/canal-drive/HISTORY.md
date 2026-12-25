@@ -18,6 +18,14 @@
   gives them a few per cent of that. Not timed on a phone, which draws none. Rides through the centre on that Mac, first person: 54.2 frames a second with rooms, 53.6 without
   (18.2 ms median both); a repeat with rooms gave 51.9 and one 735 ms stall nobody traced. Three more rides overlapped other jobs. No crash in six.
 
+## The site fits its host again: street tiles in packs (2026-12-25)
+
+- **Why:** main at 51cd96134a never reached rideamsterdam.nl. Cloudflare Pages takes 20,000 files in a deploy and got 20,943; the landing before it fitted with about 670 to spare.
+- Road covers, bins, leaves on fronts, hanging lights and bollards were 1,617 files, many under 200 bytes. They are 191 now: sixteen tiles (4 by 4) to a pack
+  (`parkedCars/tilePacks.ts`; an index with `pack` says so, and a set of single tiles still loads). The builders write packs through `scripts/street-life/write-tiles.ts`.
+- `firebase.json` keeps two extracts off the site that the ride does not fetch: `bag-facts` (nothing reads it in the browser) and `open-ground-v1` (v2 replaced it; `?openGroundClip=0` finds nothing on the live site).
+- `npm run check:site-files`, in the gate, fails before a deploy would.
+
 ## The shared-goods shop interiors are on again, on computers (2026-12-25)
 
 - **Why now:** the crash that switched them off was the page running out of the ~4 GB of JavaScript memory it shares with its workers. The ground workers' share is cut
