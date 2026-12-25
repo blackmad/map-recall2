@@ -4169,6 +4169,63 @@
     },
     {
       "date": "2026-12-22",
+      "title": "Missing viaducts all over the city are back",
+      "text": "All over the city, roads that should cross over a street lay flat across it, and cycle paths climbed over motorways. More than 300 stretches of road bridge now stand at their real height, and you ride under them. The banks beside some of them are still rough. Bridges for bikes and walkers come next.",
+      "where": [
+        5.013084,
+        52.332365
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-measured-decks-kanaaldijk-before.jpg",
+          "alt": "The motorway lies across the street like a field of asphalt",
+          "caption": "Kanaaldijk, under the motorway — Before"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-kanaaldijk-after.jpg",
+          "alt": "The motorway crosses overhead on piers and the street runs on under it",
+          "caption": "Kanaaldijk, under the motorway — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-molenwijk-before.jpg",
+          "alt": "The Stellingweg lies across the cycle path at street level, with no bridge",
+          "caption": "Molenwijk, under the Stellingweg — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.34,
+              0.5,
+              0.16
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-molenwijk-after.jpg",
+          "alt": "The Stellingweg crosses over the cycle path and the street on a bridge with railings",
+          "caption": "Molenwijk, under the Stellingweg — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-karspeldreef-before.jpg",
+          "alt": "The cycle path climbs over a hump with no bridge in sight",
+          "caption": "Abcouderpad, under the Karspeldreef — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.3,
+              0.6,
+              0.25
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-measured-decks-karspeldreef-after.jpg",
+          "alt": "The Karspeldreef crosses over the level cycle path on a bridge",
+          "caption": "Abcouderpad, under the Karspeldreef — After"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
       "title": "Buildings at their real height",
       "text": "Almost 600 buildings and parts of buildings had no known height and were all drawn three floors high, and 123 offices and labs were too low. They now have a measured height: the Parnassustoren is 57 metres tall again, and the odd coloured towers beside low houses are gone. Bay windows also have the brick of their own house.",
       "where": [

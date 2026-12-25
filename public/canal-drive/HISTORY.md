@@ -2171,6 +2171,12 @@ under a canal bridge (`surveyedUnder`). The street is right: main had left about
   kerb line now breaks where it would rise over 1 m at more than 60 % (`withoutJumps`), everywhere in the city.
 
 What is left of the count, 256 m², is main's own 224 plus 32 m² of thin triangles in the flat road that was missing.
+- **Rounder triangles under such a bridge (`flipThin.ts`, 2026-12-23):** the street put back was ear-clipped into fans up to 20 m long and 0.3 m high along its bends.
+  The ground polygons within 10 m of where a surveyed street passes under a canal bridge (`rounderNear`) get their inner diagonals turned (constrained Delaunay)
+  where that stays level (under 0.15); corners, outline and area stay. Here 256.4 -> 235.0 m² of edge faults (thin 124.4 -> 101.8), under the 226.4 + 5 % it had to
+  meet. Tried and dropped, each lower here and worse elsewhere: turning uneven quads too (a 4 m fin of asphalt against the abutment, which the count called
+  better); every bridge in the city (2_-4 +86 m² of layers crossing); the bridges' whole length (30 m² in 2_-8); and slopes (4 to 5 m² steeper in three cells).
+
 ## Softer edges: a shade line at the wall, lit corners, a darker brick foot (2026-12-22, Eggertstraat first)
 
 - **Why:** David on the Eggertstraat beside the Nieuwe Kerk: edges too "pixel-crisp, like where this building meets the road doesn't look right". A
@@ -2917,6 +2923,9 @@ E Goli. They look like water but are the sky, seen through a gap in the ground. 
 - **Limit:** some steep paving is real (tiled abutment slopes, 52.33921,4.83099; rubble heaps in Westpoort, 52.40362,4.796823). The count is a ceiling, not a target of zero.
 
 ## Decks for bridges that lay on the street they cross (2026-12-22)
+- **No raised paving on the car park beside a deck (2026-12-25).** Where a deck stands over a street, paving of the raised level was drawn whole, also past the deck: 376 m² on a car park in cell 3_-7 (52.31512, 4.95628). Over roads on the ground it is now cut away outside the deck's footprint (`standingFeet`), and such a deck never makes a polygon low (`CarryInput.standing`).
+- **Kerbs on decks that stand over a street (2026-12-25).** The kerb's two sides were read from the street under the deck first, so a kerb between road and island up there was left out (`deckKerb`, Flierbosdreef 52.31369, 4.95743). And `dropCliffs` ran from a wall under the deck's end along the deck's own kerb and took it all (Bijlmerdreef 52.31487, 4.95071). In 3_-7 steps without a face: 35 to 7 m.
+
 ## Notes nobody owned: a false alley, petrol stations, and land under bridges (2026-12-22)
 
 Eight of David's older notes had no owner. Four were already right (the quay wall at Prins Hendrikkade, the WorkCycles bikes, Sweets hotel, the hitch
